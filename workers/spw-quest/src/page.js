@@ -6,9 +6,10 @@ import { DISPLAY_CSS, DISPLAY_HEAD } from "./display.js";
 import { PAPER_HEAD } from "./paper.js";
 import { APP_HEAD } from "./quest-manifest.js";
 import { WALK_HEAD } from "./walk.js";
+import { FLAG_CSS, FLAG_HEAD } from "./flags.js";
 
-/** Every quest page's head: the site's faces, the app manifest, the reader's display choices applied before the body paints, and this address added to the walk. */
-export const QUEST_HEAD = `${PAPER_HEAD}\n  ${APP_HEAD}\n  ${DISPLAY_HEAD}\n  ${WALK_HEAD}`;
+/** Every quest page's head: the site's faces, the app manifest, the reader's display choices applied before the body paints, this address added to the walk, and the experiments this browser turned on (flags.js). */
+export const QUEST_HEAD = `${PAPER_HEAD}\n  ${APP_HEAD}\n  ${DISPLAY_HEAD}\n  ${WALK_HEAD}\n  ${FLAG_HEAD}`;
 
 /**
  * spw.quest's pages set the site's faces, read the app manifest, let the browser
@@ -158,5 +159,6 @@ export const PAGE_CSS = `main { width: min(72rem, calc(100% - 2rem)); padding-to
     .shell-line { position: fixed; inset-inline: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 5; margin: 0; padding: .55rem .9rem; border: 1px solid var(--edge, var(--line)); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--fg); font-size: .92rem; }
     html:not(.js) [data-tool="copy"] { display: none; }
     .also { margin: 2.5rem 0 0; color: var(--muted); font-size: .9rem; }
+    ${FLAG_CSS}
     footer { margin-top: 2rem; }
     ${DISPLAY_CSS}`;

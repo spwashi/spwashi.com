@@ -62,6 +62,33 @@
   const detail = (String(raw || "").toLowerCase().match(/[a-z][a-z0-9_]*/) || [""])[0].slice(0, 24);
   return detail ? { room: room[0], detail, kind: room[2] } : { room: room[0] };
 });</script>
+  <script>(function applyFlags(key, known, persist) {
+  let on = [];
+  try {
+    if (persist) {
+      const kept = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(kept)) on = kept.filter((id) => known.includes(id));
+    }
+  } catch {
+    // Storage refused: only the address can turn a flag on, for this page.
+  }
+  const asked = [new URLSearchParams(location.search).get("flags"), new URLSearchParams(location.hash.slice(1)).get("flags")]
+    .filter(Boolean).join(",").split(",").map((word) => word.trim()).filter(Boolean);
+  for (const word of asked) {
+    if (word === "none") on = [];
+    else if (word[0] === "-") on = on.filter((id) => id !== word.slice(1));
+    else if (known.includes(word) && !on.includes(word)) on.push(word);
+  }
+  if (persist && asked.length) {
+    try {
+      localStorage.setItem(key, JSON.stringify(on));
+    } catch {
+      // Not kept; the page still shows what the address asked for.
+    }
+  }
+  if (on.length) document.documentElement.dataset.flags = on.join(" ");
+  else delete document.documentElement.dataset.flags;
+})("spw.quest.flags/1", ["hear"], true);</script>
   <script>
     // esbuild names serialized functions with __name; define it before any inline script in the body runs.
     var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
@@ -563,6 +590,7 @@
     .shell-line { position: fixed; inset-inline: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 5; margin: 0; padding: .55rem .9rem; border: 1px solid var(--edge, var(--line)); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--fg); font-size: .92rem; }
     html:not(.js) [data-tool="copy"] { display: none; }
     .also { margin: 2.5rem 0 0; color: var(--muted); font-size: .9rem; }
+    html:not([data-flags~="hear"]) [data-flag~="hear"] { display: none !important; }
     footer { margin-top: 2rem; }
     html[data-display-size="70"] { font-size: 70%; }
     html[data-display-size="80"] { font-size: 80%; }
@@ -703,7 +731,7 @@
 <header>
   <h1>Arcs in season</h1>
   <p class="lede">Which shapes of Spw the site has been writing lately. Each line is counted once, on the day it first appeared on a page, over the last 7, 30 and 90 days. A count says how often a hand reached for it, not how good it is.</p>
-  <p>Read from the site's history up to <time datetime="2026-11-27">2026-11-27</time>: 16 new lines this week, 128 this month, 670 this season. <em>Rising</em> marks an arc whose share of this week is well above its share of the month. Each arc opens the lines that answer it.</p>
+  <p>Read from the site's history up to <time datetime="2026-11-28">2026-11-28</time>: 16 new lines this week, 128 this month, 670 this season. <em>Rising</em> marks an arc whose share of this week is well above its share of the month. Each arc opens the lines that answer it.</p>
 </header>
 <section class="arcs-section" aria-labelledby="arcs-lenses">
   <h2 id="arcs-lenses">Lenses</h2>

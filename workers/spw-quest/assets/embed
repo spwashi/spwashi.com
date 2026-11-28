@@ -4,11 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>spw.quest — a line of Spw</title>
-  <meta name="description" content="One line of Spw, painted and read back, with a way to take it apart and a way to see it move.">
+  <meta name="description" content="One line of Spw, painted, with a way to take it apart and a way to see it move.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://spw.quest/embed">
   <link rel="preload" href="/fonts/newsreader-latin.01817351be.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono-latin.2c32b9b3ee.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function applyFlags(key, known, persist) {
+  let on = [];
+  try {
+    if (persist) {
+      const kept = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(kept)) on = kept.filter((id) => known.includes(id));
+    }
+  } catch {
+    // Storage refused: only the address can turn a flag on, for this page.
+  }
+  const asked = [new URLSearchParams(location.search).get("flags"), new URLSearchParams(location.hash.slice(1)).get("flags")]
+    .filter(Boolean).join(",").split(",").map((word) => word.trim()).filter(Boolean);
+  for (const word of asked) {
+    if (word === "none") on = [];
+    else if (word[0] === "-") on = on.filter((id) => id !== word.slice(1));
+    else if (known.includes(word) && !on.includes(word)) on.push(word);
+  }
+  if (persist && asked.length) {
+    try {
+      localStorage.setItem(key, JSON.stringify(on));
+    } catch {
+      // Not kept; the page still shows what the address asked for.
+    }
+  }
+  if (on.length) document.documentElement.dataset.flags = on.join(" ");
+  else delete document.documentElement.dataset.flags;
+})("spw.quest.flags/1", ["hear"], false);</script>
   <script>
     // esbuild names serialized functions with __name; define it before any inline script in the body runs.
     var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
@@ -498,12 +525,13 @@
     .doors a:hover, .doors a:focus-visible { text-decoration: underline; }
     .doors .brand { margin-left: auto; color: var(--muted); font: 500 .8rem/1 var(--mono); }
     @media (pointer: coarse) { .doors a { min-height: 44px; } }
-    noscript p { margin: 0; color: var(--muted); font-size: .8rem; }</style>
+    noscript p { margin: 0; color: var(--muted); font-size: .8rem; }
+    html:not([data-flags~="hear"]) [data-flag~="hear"] { display: none !important; }</style>
 </head>
 <body class="embed" data-spw-climate="garden" data-weather="clear">
   <main id="main" tabindex="-1"><figure class="card">
   <pre class="line" aria-label="Spw: ~launch(soft)[beta]{waitlist, story, proof}&lt;audience&gt;"><code data-embed-line><span data-t="potential">~</span>launch<span data-t="b-scene">(</span>soft<span data-t="b-scene">)</span><span data-t="b-mode">[</span>beta<span data-t="b-mode">]</span><span data-t="b-direction">{</span>waitlist, story, proof<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>audience<span data-t="b-concept">&gt;</span></code></pre>
-  <figcaption class="hear"><strong>Hear</strong><span data-embed-said>potential launch, scene soft, mode beta, definition, list of 3: waitlist, story, proof; concept audience</span></figcaption>
+  <figcaption class="hear" data-flag="hear"><strong>Hear</strong><span data-embed-said>potential launch, scene soft, mode beta, definition, list of 3: waitlist, story, proof; concept audience</span></figcaption>
   <p class="doors"><a data-embed-build href="https://spw.quest/build?script=~launch(soft)%5Bbeta%5D%7Bwaitlist%2C%20story%2C%20proof%7D%3Caudience%3E#build" target="_blank" rel="noopener">Take it apart ↗</a><a data-embed-canvas href="https://factshift.center/#spw64=fmxhdW5jaChzb2Z0KVtiZXRhXXt3YWl0bGlzdCwgc3RvcnksIHByb29mfTxhdWRpZW5jZT4" target="_blank" rel="noopener">See it move ↗</a><a class="brand" href="https://spw.quest/" target="_blank" rel="noopener">spw.quest</a></p>
   <noscript><p>This card shows its own line with scripts off; the line in the address shows with scripts on.</p></noscript>
 </figure>
@@ -1117,7 +1145,36 @@ const tell = (line) => {
   parent.postMessage({ type: "spw-embed", height: Math.ceil(document.documentElement.getBoundingClientRect().height), line }, "*");
 };
 show();
-addEventListener("hashchange", show);
+addEventListener("hashchange", () => {
+  (function applyFlags(key, known, persist) {
+  let on = [];
+  try {
+    if (persist) {
+      const kept = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(kept)) on = kept.filter((id) => known.includes(id));
+    }
+  } catch {
+    // Storage refused: only the address can turn a flag on, for this page.
+  }
+  const asked = [new URLSearchParams(location.search).get("flags"), new URLSearchParams(location.hash.slice(1)).get("flags")]
+    .filter(Boolean).join(",").split(",").map((word) => word.trim()).filter(Boolean);
+  for (const word of asked) {
+    if (word === "none") on = [];
+    else if (word[0] === "-") on = on.filter((id) => id !== word.slice(1));
+    else if (known.includes(word) && !on.includes(word)) on.push(word);
+  }
+  if (persist && asked.length) {
+    try {
+      localStorage.setItem(key, JSON.stringify(on));
+    } catch {
+      // Not kept; the page still shows what the address asked for.
+    }
+  }
+  if (on.length) document.documentElement.dataset.flags = on.join(" ");
+  else delete document.documentElement.dataset.flags;
+})("spw.quest.flags/1", ["hear"], false);
+  show();
+});
 new ResizeObserver(() => tell()).observe(document.documentElement);
 </script>
     <footer>

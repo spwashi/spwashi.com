@@ -1,11 +1,13 @@
-// The card another page frames: one line of Spw, painted, said back in words,
-// and two doors out (take it apart here, see it move on factshift.center).
+// The card another page frames: one line of Spw, painted, and two doors out
+// (take it apart here, see it move on factshift.center).
 // It is the only spw.quest page a frame may hold, and it holds nothing a frame
 // could abuse: no form, no field, every link opening a new tab.
 //
 // The line rides in the fragment, which no server reads:
 //   https://spw.quest/embed#line=garden%5Bcare%5D%7Bseed%2C%20water%7D
 //   https://spw.quest/embed#spw64=<base64url>   (the form the canvas takes)
+// Experiments ride there too and nothing is kept (flags.js): #…&flags=hear
+// shows the line's spoken reading under it.
 // The worker renders the card with a default line, carry-rooms.mjs keeps it as
 // a file, and the page's module reads the fragment with /parser.js. With
 // scripts off the default line shows, painted and said, with its doors.
@@ -17,6 +19,8 @@ import { spokenLine } from "../../../public/js/semantic/spw-workbench-reader.js"
 import { FILE_DATA, fileKit, paintFile, readFile } from "./file-reader.js";
 import { PAPER_CSS, PAPER_HEAD } from "./paper.js";
 import { factshiftScriptHref } from "./build.js";
+import { applyFlags } from "../../lib/flags.js";
+import { FLAG_CSS, FLAG_KEY, FRAMED_FLAG_HEAD, QUEST_FLAGS } from "./flags.js";
 
 /** The card's line when the address names none. */
 export const EMBED_DEFAULT = "~launch(soft)[beta]{waitlist, story, proof}<audience>";
@@ -53,7 +57,7 @@ const EMBED_CSS = `html, body { margin: 0; background: transparent; }
     noscript p { margin: 0; color: var(--muted); font-size: .8rem; }`;
 
 /** Runs in the card: reads the fragment, paints and says the line, sets the doors, and tells the parent its height. */
-export function embedClient(kitSource, data, defaults) {
+export function embedClient(kitSource, data, defaults, flags) {
   return `<script type="module">
 import { parse, spokenLine } from "/parser.js";
 const kit = (${kitSource})(${JSON.stringify(data)});
@@ -92,7 +96,10 @@ const tell = (line) => {
   parent.postMessage({ type: "spw-embed", height: Math.ceil(document.documentElement.getBoundingClientRect().height), line }, "*");
 };
 show();
-addEventListener("hashchange", show);
+addEventListener("hashchange", () => {
+  (${flags.apply})(${JSON.stringify(flags.key)}, ${JSON.stringify(flags.ids)}, false);
+  show();
+});
 new ResizeObserver(() => tell()).observe(document.documentElement);
 </script>`;
 }
@@ -103,20 +110,21 @@ export function renderEmbed() {
   const painted = paintFile({ text: line, tokens: readFile(line).tokens });
   return layout({
     title: "spw.quest — a line of Spw",
-    description: "One line of Spw, painted and read back, with a way to take it apart and a way to see it move.",
+    description: "One line of Spw, painted, with a way to take it apart and a way to see it move.",
     canonical: "https://spw.quest/embed",
-    head: PAPER_HEAD,
+    head: `${PAPER_HEAD}\n  ${FRAMED_FLAG_HEAD}`,
     embed: true,
     themeCss: `${PAPER_CSS}
-    ${EMBED_CSS}`,
+    ${EMBED_CSS}
+    ${FLAG_CSS}`,
     script: "",
     body: `<figure class="card">
   <pre class="line" aria-label="Spw: ${escapeHtml(line)}"><code data-embed-line>${painted}</code></pre>
-  <figcaption class="hear"><strong>Hear</strong><span data-embed-said>${escapeHtml(saidOf(line))}</span></figcaption>
+  <figcaption class="hear" data-flag="hear"><strong>Hear</strong><span data-embed-said>${escapeHtml(saidOf(line))}</span></figcaption>
   <p class="doors"><a data-embed-build href="${escapeHtml(buildHref(line))}" target="_blank" rel="noopener">Take it apart ↗</a><a data-embed-canvas href="${escapeHtml(factshiftScriptHref(line))}" target="_blank" rel="noopener">See it move ↗</a><a class="brand" href="https://spw.quest/" target="_blank" rel="noopener">spw.quest</a></p>
   <noscript><p>This card shows its own line with scripts off; the line in the address shows with scripts on.</p></noscript>
 </figure>
-${embedClient(fileKit.toString(), FILE_DATA, { fallback: EMBED_DEFAULT, limit: EMBED_LIMIT })}`,
+${embedClient(fileKit.toString(), FILE_DATA, { fallback: EMBED_DEFAULT, limit: EMBED_LIMIT }, { apply: applyFlags.toString(), key: FLAG_KEY, ids: QUEST_FLAGS.map((flag) => flag.id) })}`,
   });
 }
 

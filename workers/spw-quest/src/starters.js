@@ -84,8 +84,9 @@ export const STARTERS = Object.freeze([
 
 /**
  * The section the guide shows under its opening. `href` builders come from the worker so links stay in one form.
- * `sayLine` (the reader's spokenLine) gives each line a fourth verb, Hear: the line as a tool reads it aloud,
- * printed under the line and named as the line's description, so a screen reader hears the reading, not the marks.
+ * `sayLine` (the reader's spokenLine) gives each line a fourth verb, Hear: the line as a tool reads it aloud.
+ * Hear is an experiment (flags.js, off until a reader adds ?flags=hear), so it is printed hidden and
+ * names nothing as the line's description until it earns a place.
  */
 export function startersSection(escapeHtml, { editHref, exampleHref, canvasHref, tabOf, paintLine, sayLine }) {
   const cards = STARTERS.map((s) => {
@@ -94,8 +95,8 @@ export function startersSection(escapeHtml, { editHref, exampleHref, canvasHref,
     const saidId = `said-${escapeHtml(s.id)}`;
     return `<article class="door starter" id="start-${escapeHtml(s.id)}">
       <h3>${escapeHtml(s.setting)}</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr="${escapeHtml(s.line)}"${said ? ` aria-describedby="${saidId}"` : ""}>${painted}</code><button type="button" class="copy-expr" data-copy-line="${escapeHtml(s.line)}" aria-label="Copy ${escapeHtml(s.setting)} line">Copy</button></p>${said ? `
-      <p class="said" id="${saidId}"><strong>Hear</strong> ${escapeHtml(said)}</p>` : ""}
+      <p class="expr-row"><code class="spw-expr" data-spw-expr="${escapeHtml(s.line)}">${painted}</code><button type="button" class="copy-expr" data-copy-line="${escapeHtml(s.line)}" aria-label="Copy ${escapeHtml(s.setting)} line">Copy</button></p>${said ? `
+      <p class="said" id="${saidId}" data-flag="hear"><strong>Hear</strong> ${escapeHtml(said)}</p>` : ""}
       <p><strong>Ask</strong> ${escapeHtml(s.ask)}</p>
       <p><strong>Talk</strong> ${escapeHtml(s.talk)}</p>
       <p><strong>Build</strong> ${escapeHtml(s.build)}</p>
