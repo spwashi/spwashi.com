@@ -121,6 +121,23 @@ export function masthead(current = "") {
 </header>`;
 }
 
+/**
+ * The one rule a phone keeps for chrome: a set you pick from is one row that
+ * scrolls sideways, and text you read stacks. The row's right edge fades while
+ * more waits past it; its end padding lets the last choice scroll clear of the
+ * fade. It does not snap: a row whose script reveals a choice (Display) would
+ * snap back to the choice it last rested on. Each component passes its own
+ * row (the shelf's rooms, the lenses, a file's tools, a group of files), so
+ * the rule has one writer.
+ */
+export function pickRow(selector) {
+  return `@media (max-width: 40rem) {
+      ${selector} { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px; padding-inline-end: 1.75rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); }
+      ${selector.split(",").map((one) => `${one.trim()}::-webkit-scrollbar`).join(", ")} { display: none; }
+      ${selector.split(",").map((one) => `${one.trim()} > *`).join(", ")} { flex: none; }
+    }`;
+}
+
 /** Shared by every HTML page: the masthead, the measure, and the quiet buttons. */
 export const PAGE_CSS = `main { width: min(72rem, calc(100% - 2rem)); padding-top: 1rem; }
     .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.2rem; margin: 0 0 1.6rem; padding: 0 0 .7rem; border-bottom: 1px solid var(--line); }
@@ -132,6 +149,7 @@ export const PAGE_CSS = `main { width: min(72rem, calc(100% - 2rem)); padding-to
     .masthead .shelf-rooms { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: .1rem; margin: 0 0 0 -.6rem; }
     .masthead .shelf-rooms a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: var(--muted); font-size: .88rem; text-decoration: none; }
     .masthead .shelf-rooms a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+    ${pickRow(".masthead .shelf-rooms")}
     .measure { max-width: 46rem; }
     .file-actions a { display: inline-flex; align-items: center; text-decoration: none; }
     .quiet-button, .file-actions button, .file-actions a { min-height: 36px; margin: 0; padding: .2rem .75rem; border: 1px solid transparent; border-radius: var(--pill); background: transparent; color: var(--accent); font: 500 .88rem/1 var(--font); cursor: pointer; }

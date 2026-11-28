@@ -550,6 +550,11 @@
     .masthead .shelf-rooms { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: .1rem; margin: 0 0 0 -.6rem; }
     .masthead .shelf-rooms a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: var(--muted); font-size: .88rem; text-decoration: none; }
     .masthead .shelf-rooms a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+    @media (max-width: 40rem) {
+      .masthead .shelf-rooms { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px; padding-inline-end: 1.75rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); }
+      .masthead .shelf-rooms::-webkit-scrollbar { display: none; }
+      .masthead .shelf-rooms > * { flex: none; }
+    }
     .measure { max-width: 46rem; }
     .file-actions a { display: inline-flex; align-items: center; text-decoration: none; }
     .quiet-button, .file-actions button, .file-actions a { min-height: 36px; margin: 0; padding: .2rem .75rem; border: 1px solid transparent; border-radius: var(--pill); background: transparent; color: var(--accent); font: 500 .88rem/1 var(--font); cursor: pointer; }
@@ -682,6 +687,11 @@
     .lens-chips a:hover, .lens-chips a:focus-visible { color: var(--fg); border-color: var(--accent); }
     .lens-chips a[aria-current="true"] { background: var(--accent); color: var(--field); border-color: var(--accent); }
     @media (pointer: coarse) { .lens-chips a, .lens-clear { min-height: 44px; } }
+    @media (max-width: 40rem) {
+      .lens-chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px; padding-inline-end: 1.75rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); }
+      .lens-chips::-webkit-scrollbar { display: none; }
+      .lens-chips > * { flex: none; }
+    }
     /* Noise reduction when a domain lens focuses the field */
     :is(html[data-domain-lens][data-lens-quiet="true"], .lens-scope[data-domain-lens][data-lens-quiet="true"]) .door.starter { opacity: .48; transition: opacity 160ms ease, border-color 160ms ease; }
     :is(html[data-domain-lens][data-lens-quiet="true"], .lens-scope[data-domain-lens][data-lens-quiet="true"]) .door.starter:hover,
@@ -817,6 +827,14 @@
   <nav class="shelf-rooms" aria-label="The shelf"><a href="/specimens">Specimens</a><a href="/constructs">Constructs</a><a href="/pivot" aria-current="page">Pivot</a><a href="/physics">Physics</a><a href="/forms/">Forms</a><a href="/arcs/">Arcs</a><a href="/bench/">Bench</a></nav>
 </header>
 <div class="lens-scope">
+<section class="opening" aria-labelledby="pivot-title">
+  <h1 id="pivot-title">Pivot a line</h1>
+  <p class="lede">Change one slot, keep the rest, and see the line before you go. <a href="/forms/">Forms, side by side</a> shows what each slot does.</p>
+  <form class="find" method="get" action="/pivot">
+    <label for="line">A line to pivot</label>
+    <div class="find-row"><input id="line" name="line" type="text" value="" maxlength="200" autocomplete="off" spellcheck="false" placeholder="home[hook]{software.art.practice}&lt;person&gt;"><button type="submit">Pivot</button></div>
+  </form>
+</section>
 <aside id="domain-lenses" class="lens-bar" aria-label="Domain lenses">
   <div class="lens-head">
     <p class="lens-status" data-lens-status><span class="lens-says">Pick a domain lens to filter examples and spotlight matching Spw handles across the page.</span></p>
@@ -827,14 +845,6 @@
   </div>
   <nav class="lens-chips" aria-label="Choose a lens"><a href="/?lens=career#try" data-lens-pick="career">Career</a><a href="/?lens=study#try" data-lens-pick="study">Academic</a><a href="/?lens=rhetoric#try" data-lens-pick="rhetoric">Rhetoric</a><a href="/?lens=prompting#try" data-lens-pick="prompting">Prompting</a><a href="/?lens=scene#try" data-lens-pick="scene">Scene</a><a href="/?lens=material#try" data-lens-pick="material">Material</a><a href="/?lens=concurrency#try" data-lens-pick="concurrency">Pipeline</a><a href="/?lens=editorial#try" data-lens-pick="editorial">Editorial</a></nav>
 </aside>
-<section class="opening" aria-labelledby="pivot-title">
-  <h1 id="pivot-title">Pivot a line</h1>
-  <p class="lede">Change one slot, keep the rest, and see the line before you go. <a href="/forms/">Forms, side by side</a> shows what each slot does.</p>
-  <form class="find" method="get" action="/pivot">
-    <label for="line">A line to pivot</label>
-    <div class="find-row"><input id="line" name="line" type="text" value="" maxlength="200" autocomplete="off" spellcheck="false" placeholder="home[hook]{software.art.practice}&lt;person&gt;"><button type="submit">Pivot</button></div>
-  </form>
-</section>
 <section class="band" aria-labelledby="starts-title">
   <h2 id="starts-title">Start from one of these</h2>
   <ul class="starts">

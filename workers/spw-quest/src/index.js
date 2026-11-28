@@ -10,7 +10,7 @@ import { noteBootScript } from "./note.js";
 import { PANEL_CSS, QUEST_WORD, carriedWord, stepSurface, withWord } from "./panel.js";
 import { BUILD_CSS, BUILD_DEFAULTS, MAX_SCRIPT, assemble, buildFrom, buildSurface, factshiftScriptHref, focusLines, focusSlots, formatScript, readSpw64, safeName, toolActions } from "./build.js";
 import { PAPER_CSS, PAPER_THEME } from "./paper.js";
-import { LIVE_CSP, PAGE_CSS, QUEST_HEAD, masthead, page } from "./page.js";
+import { LIVE_CSP, PAGE_CSS, QUEST_HEAD, masthead, page, pickRow } from "./page.js";
 import { displayMenu, displayScript } from "./display.js";
 import { handleParser, isParserPath } from "./parser-releases.js";
 import { SWITCH_CSS, parserSwitch, switchBanner, switchLoader, switchModulePath } from "./parser-switch.js";
@@ -48,6 +48,11 @@ const FEEDBACK_CONFIG = {
 const SIGIL_TYPES = new Map(PEER_SIGILS.map(({ sigil, type }) => [sigil, type]));
 const BRACE_TYPES = new Map(PEER_BRACES.map(({ open, type }) => [open, type]));
 const OP_BY_NAME = new Map(OPERATORS.map((op) => [op.name, op]));
+/** The six symmetry pairs, each mark over its partner, in the order guide.js names them. */
+const SIGIL_PAIRS = ["~", "?", "#", "^", "*", "="].map((sigil) => {
+  const op = OPERATORS.find((each) => each.sigil === sigil);
+  return [op, OP_BY_NAME.get(op.partner)];
+});
 const PAINTED_CACHE = new Map();
 const paintOneLine = (line) => {
   // paintFile takes a reading ({ text, tokens }) since the syntax was unified (d060ab15); called with a bare line it painted nothing.
@@ -514,10 +519,38 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     .interpret-dock-actions button:disabled { opacity: .4; cursor: default; }
     .interpret-dock-count { color: var(--muted); font: .78rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
     .interpret-dock-close { margin-left: auto; }
+    /* On a phone the trace is a strip, not half the screen: one head row with the close at its end, the reading in three lines (Definition opens the rest), and the acts one row. */
+    @media (max-width: 40rem) {
+      .interpret-dock { grid-template-columns: minmax(0, 1fr); bottom: max(.5rem, env(safe-area-inset-bottom)); gap: .3rem; padding: .5rem .7rem .55rem; }
+      .interpret-dock-head { flex-wrap: nowrap; gap: .5rem; }
+      .interpret-dock-meta { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .interpret-dock-reads { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; }
+    }
+    ${pickRow(".interpret-dock-actions")}
     #reading .pairs li, #reading .frames li, #reading .entries li, #reading .facts .q { cursor: pointer; border-radius: 3px; }
     #reading .pairs li:hover, #reading .frames li:hover, #reading .entries li:hover, #reading .facts .q:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
     .sigils .note { margin-top: .35rem; padding-top: .35rem; border-top: 1px dashed color-mix(in srgb, var(--line) 75%, transparent); font-size: .8rem; line-height: 1.42; color: var(--ink-soft); }
-    @media (max-width: 40rem) { .sigils { gap: 0; } .sigils li { padding: .75rem 0 .8rem; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; } .sigils li:hover, .sigils li:focus-within { transform: none; box-shadow: none; } .sigils li:target { box-shadow: inset 3px 0 0 var(--accent); padding-left: .65rem; } }
+    /* The pair map: six columns on a wide screen, three on a phone; each mark over its partner, the axis they share under them. */
+    .sigil-pairs { margin: 1.3rem 0 0; }
+    .sigil-pairs ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+    .sigil-pairs li { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 2px; margin: 0; padding: .3rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+    .sigil-pairs a { display: flex; align-items: center; gap: .45rem; min-height: 36px; padding: .15rem .4rem; border-radius: calc(var(--radius) - 3px); color: var(--fg); text-decoration: none; }
+    .sigil-pairs a + a { border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); border-radius: 0 0 calc(var(--radius) - 3px) calc(var(--radius) - 3px); }
+    .sigil-pairs a:hover, .sigil-pairs a:focus-visible { background: var(--accent-soft); }
+    .sigil-pairs .glyph { width: 1.2em; font: 700 1.3rem/1 var(--mono); text-align: center; }
+    .sigil-pairs .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: .76rem/1.2 var(--mono); color: var(--ink-soft); }
+    .sigil-pairs .axis { padding: .15rem .4rem 0; color: var(--muted); font: .68rem/1.25 var(--mono); }
+    ${OPERATORS.map((op) => `body:has(#op-${op.name}:target) .sigil-pairs a[href="#op-${op.name}"]`).join(",\n    ")} { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    @media (pointer: coarse) { .sigil-pairs a { min-height: 44px; } }
+    @media (max-width: 52rem) { .sigil-pairs ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 30rem) { .sigil-pairs ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* On a phone the twelve cards are one row that snaps a card at a time (as the starters do); the pair map above is the way to any one of them. */
+    @media (max-width: 40rem) {
+      .sigils { display: flex; gap: .7rem; margin-right: -1rem; padding: 4px 1.2rem .5rem 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .sigils::-webkit-scrollbar { display: none; }
+      .sigils li { flex: 0 0 min(86%, 21rem); scroll-snap-align: start; }
+      .sigils li:hover, .sigils li:focus-within { transform: none; }
+    }
     .sigils .in-file { grid-column: 2; font: .78rem/1.2 var(--mono); }
     .sigils .in-file a { display: inline-flex; align-items: center; gap: .3rem; min-height: 32px; text-decoration: none; }
     .sigils .in-file .count { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -585,6 +618,9 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
       <p class="edges-in">${panelLinks(EDGES_IN.ops.get(op.name))}</p>` : ""}${inFile(op.name)}
     </li>`;
   }).join("\n    ");
+  // The overview of the twelve: each pair a column, the mark over its partner, each a way to its card.
+  const pairMark = (op) => `<a href="#op-${escapeHtml(op.name)}"><span class="glyph" data-t="${escapeHtml(SIGIL_TYPES.get(op.sigil) || "")}" aria-hidden="true">${escapeHtml(op.sigil)}</span><span class="nm">${escapeHtml(op.name)}</span></a>`;
+  const pairs = SIGIL_PAIRS.map(([op, partner]) => `<li>${pairMark(op)}${pairMark(partner)}<span class="axis">${escapeHtml(op.axis)}</span></li>`).join("\n      ");
   const braces = CONTAINERS.map((c) => {
     const btok = `b-${BRACE_TYPES.get(c.open) || ""}`;
     return `<li id="brace-${escapeHtml(c.name)}">
@@ -674,6 +710,11 @@ ${fileWorkspace(example, at)}
 <section id="operators" class="band" aria-labelledby="operators-title">
   <h2 id="operators-title">Marks and braces${selfLink("operators", "operators-title")}</h2>
   <p>Twelve marks organized as six dimensional symmetry pairs — each with its spatial axis, elemental valence, partner, and a live specimen line you can copy, edit, or open on <code>factshift.center</code>. Click <strong>Find on page</strong> on any card (or click any colored mark inside an expression) to trace where it appears.</p>
+  <nav class="sigil-pairs" aria-label="The twelve marks, as six pairs">
+    <ol>
+      ${pairs}
+    </ol>
+  </nav>
   <ul class="sigils">
     ${sigils}
   </ul>

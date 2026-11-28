@@ -10,6 +10,7 @@ const quietParse = (text) => parse(text, { eventPolicy: "none" });
 import { PEER_BRACES, PEER_SIGILS } from "../../lib/peer-kit.js";
 import { escapeHtml } from "../../lib/shell.js";
 import { noteKit } from "./note.js";
+import { pickRow } from "./page.js";
 import { CONTAINERS, OPERATORS } from "./guide.js";
 
 export const FILE_LIMIT = 65536;
@@ -1039,7 +1040,9 @@ export const FILE_CSS = `.try { margin: 0; }
     .examples-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: start; gap: .35rem; }
     .examples-group { padding-top: .75rem; color: var(--muted); font: .74rem/1.2 var(--mono); text-transform: lowercase; }
     .examples-files { display: flex; flex-wrap: wrap; gap: .35rem; }
-    @media (max-width: 22rem) { .examples-row { grid-template-columns: minmax(0, 1fr); } .examples-group { padding-top: 0; } }
+    /* On a phone a group's name sits over its files, and the files are one row, so 42 files are eight short rows, not two screens of a single column. */
+    @media (max-width: 40rem) { .examples { gap: .55rem; } .examples-row { grid-template-columns: minmax(0, 1fr); gap: .2rem; } .examples-group { padding-top: 0; } }
+    ${pickRow(".examples-files")}
     .examples a { display: grid; gap: .05rem; min-height: 44px; padding: .4rem .8rem .45rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 55%, transparent); color: var(--fg); text-decoration: none; transition: transform .16s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
     .examples .tab { font-weight: 600; font-size: .95rem; line-height: 1.2; }
     .examples .file { color: var(--muted); font: .74rem/1.2 var(--mono); }
@@ -1061,6 +1064,7 @@ export const FILE_CSS = `.try { margin: 0; }
     .file-name { margin: 0; }
     .file-name code { font-size: .86rem; font-weight: 600; padding: .15rem .45rem; border-radius: 4px; background: color-mix(in srgb, var(--line) 35%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); font-variant-ligatures: none; }
     .file-actions { display: flex; flex-wrap: wrap; gap: .15rem; }
+    ${pickRow(".file-actions")}
     .file-actions a.file-canvas, .file-actions a.file-site { border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); transition: transform .14s ease, background-color .14s ease, border-color .14s ease, box-shadow .14s ease; }
     .file-actions a.file-canvas:hover, .file-actions a.file-canvas:focus-visible, .file-actions a.file-site:hover, .file-actions a.file-site:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--accent) 25%, transparent); transform: translateY(-1px); }
     .file-actions a.file-canvas:active, .file-actions a.file-site:active { transform: translateY(1px); box-shadow: none; }

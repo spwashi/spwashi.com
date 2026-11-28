@@ -551,6 +551,11 @@
     .masthead .shelf-rooms { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: .1rem; margin: 0 0 0 -.6rem; }
     .masthead .shelf-rooms a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: var(--muted); font-size: .88rem; text-decoration: none; }
     .masthead .shelf-rooms a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+    @media (max-width: 40rem) {
+      .masthead .shelf-rooms { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px; padding-inline-end: 1.75rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); }
+      .masthead .shelf-rooms::-webkit-scrollbar { display: none; }
+      .masthead .shelf-rooms > * { flex: none; }
+    }
     .measure { max-width: 46rem; }
     .file-actions a { display: inline-flex; align-items: center; text-decoration: none; }
     .quiet-button, .file-actions button, .file-actions a { min-height: 36px; margin: 0; padding: .2rem .75rem; border: 1px solid transparent; border-radius: var(--pill); background: transparent; color: var(--accent); font: 500 .88rem/1 var(--font); cursor: pointer; }
@@ -587,7 +592,13 @@
     .examples-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: start; gap: .35rem; }
     .examples-group { padding-top: .75rem; color: var(--muted); font: .74rem/1.2 var(--mono); text-transform: lowercase; }
     .examples-files { display: flex; flex-wrap: wrap; gap: .35rem; }
-    @media (max-width: 22rem) { .examples-row { grid-template-columns: minmax(0, 1fr); } .examples-group { padding-top: 0; } }
+    /* On a phone a group's name sits over its files, and the files are one row, so 42 files are eight short rows, not two screens of a single column. */
+    @media (max-width: 40rem) { .examples { gap: .55rem; } .examples-row { grid-template-columns: minmax(0, 1fr); gap: .2rem; } .examples-group { padding-top: 0; } }
+    @media (max-width: 40rem) {
+      .examples-files { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px; padding-inline-end: 1.75rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); }
+      .examples-files::-webkit-scrollbar { display: none; }
+      .examples-files > * { flex: none; }
+    }
     .examples a { display: grid; gap: .05rem; min-height: 44px; padding: .4rem .8rem .45rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 55%, transparent); color: var(--fg); text-decoration: none; transition: transform .16s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
     .examples .tab { font-weight: 600; font-size: .95rem; line-height: 1.2; }
     .examples .file { color: var(--muted); font: .74rem/1.2 var(--mono); }
@@ -609,6 +620,11 @@
     .file-name { margin: 0; }
     .file-name code { font-size: .86rem; font-weight: 600; padding: .15rem .45rem; border-radius: 4px; background: color-mix(in srgb, var(--line) 35%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); font-variant-ligatures: none; }
     .file-actions { display: flex; flex-wrap: wrap; gap: .15rem; }
+    @media (max-width: 40rem) {
+      .file-actions { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px; padding-inline-end: 1.75rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); }
+      .file-actions::-webkit-scrollbar { display: none; }
+      .file-actions > * { flex: none; }
+    }
     .file-actions a.file-canvas, .file-actions a.file-site { border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); transition: transform .14s ease, background-color .14s ease, border-color .14s ease, box-shadow .14s ease; }
     .file-actions a.file-canvas:hover, .file-actions a.file-canvas:focus-visible, .file-actions a.file-site:hover, .file-actions a.file-site:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--accent) 25%, transparent); transform: translateY(-1px); }
     .file-actions a.file-canvas:active, .file-actions a.file-site:active { transform: translateY(1px); box-shadow: none; }
@@ -788,10 +804,53 @@
     .interpret-dock-actions button:disabled { opacity: .4; cursor: default; }
     .interpret-dock-count { color: var(--muted); font: .78rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
     .interpret-dock-close { margin-left: auto; }
+    /* On a phone the trace is a strip, not half the screen: one head row with the close at its end, the reading in three lines (Definition opens the rest), and the acts one row. */
+    @media (max-width: 40rem) {
+      .interpret-dock { grid-template-columns: minmax(0, 1fr); bottom: max(.5rem, env(safe-area-inset-bottom)); gap: .3rem; padding: .5rem .7rem .55rem; }
+      .interpret-dock-head { flex-wrap: nowrap; gap: .5rem; }
+      .interpret-dock-meta { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .interpret-dock-reads { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; }
+    }
+    @media (max-width: 40rem) {
+      .interpret-dock-actions { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px; padding-inline-end: 1.75rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); }
+      .interpret-dock-actions::-webkit-scrollbar { display: none; }
+      .interpret-dock-actions > * { flex: none; }
+    }
     #reading .pairs li, #reading .frames li, #reading .entries li, #reading .facts .q { cursor: pointer; border-radius: 3px; }
     #reading .pairs li:hover, #reading .frames li:hover, #reading .entries li:hover, #reading .facts .q:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
     .sigils .note { margin-top: .35rem; padding-top: .35rem; border-top: 1px dashed color-mix(in srgb, var(--line) 75%, transparent); font-size: .8rem; line-height: 1.42; color: var(--ink-soft); }
-    @media (max-width: 40rem) { .sigils { gap: 0; } .sigils li { padding: .75rem 0 .8rem; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; } .sigils li:hover, .sigils li:focus-within { transform: none; box-shadow: none; } .sigils li:target { box-shadow: inset 3px 0 0 var(--accent); padding-left: .65rem; } }
+    /* The pair map: six columns on a wide screen, three on a phone; each mark over its partner, the axis they share under them. */
+    .sigil-pairs { margin: 1.3rem 0 0; }
+    .sigil-pairs ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+    .sigil-pairs li { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 2px; margin: 0; padding: .3rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+    .sigil-pairs a { display: flex; align-items: center; gap: .45rem; min-height: 36px; padding: .15rem .4rem; border-radius: calc(var(--radius) - 3px); color: var(--fg); text-decoration: none; }
+    .sigil-pairs a + a { border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); border-radius: 0 0 calc(var(--radius) - 3px) calc(var(--radius) - 3px); }
+    .sigil-pairs a:hover, .sigil-pairs a:focus-visible { background: var(--accent-soft); }
+    .sigil-pairs .glyph { width: 1.2em; font: 700 1.3rem/1 var(--mono); text-align: center; }
+    .sigil-pairs .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: .76rem/1.2 var(--mono); color: var(--ink-soft); }
+    .sigil-pairs .axis { padding: .15rem .4rem 0; color: var(--muted); font: .68rem/1.25 var(--mono); }
+    body:has(#op-potential:target) .sigil-pairs a[href="#op-potential"],
+    body:has(#op-wonder:target) .sigil-pairs a[href="#op-wonder"],
+    body:has(#op-action:target) .sigil-pairs a[href="#op-action"],
+    body:has(#op-value:target) .sigil-pairs a[href="#op-value"],
+    body:has(#op-ground:target) .sigil-pairs a[href="#op-ground"],
+    body:has(#op-ascension:target) .sigil-pairs a[href="#op-ascension"],
+    body:has(#op-vibration:target) .sigil-pairs a[href="#op-vibration"],
+    body:has(#op-perspective:target) .sigil-pairs a[href="#op-perspective"],
+    body:has(#op-subject:target) .sigil-pairs a[href="#op-subject"],
+    body:has(#op-configuration:target) .sigil-pairs a[href="#op-configuration"],
+    body:has(#op-measure:target) .sigil-pairs a[href="#op-measure"],
+    body:has(#op-substrate:target) .sigil-pairs a[href="#op-substrate"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    @media (pointer: coarse) { .sigil-pairs a { min-height: 44px; } }
+    @media (max-width: 52rem) { .sigil-pairs ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 30rem) { .sigil-pairs ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* On a phone the twelve cards are one row that snaps a card at a time (as the starters do); the pair map above is the way to any one of them. */
+    @media (max-width: 40rem) {
+      .sigils { display: flex; gap: .7rem; margin-right: -1rem; padding: 4px 1.2rem .5rem 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .sigils::-webkit-scrollbar { display: none; }
+      .sigils li { flex: 0 0 min(86%, 21rem); scroll-snap-align: start; }
+      .sigils li:hover, .sigils li:focus-within { transform: none; }
+    }
     .sigils .in-file { grid-column: 2; font: .78rem/1.2 var(--mono); }
     .sigils .in-file a { display: inline-flex; align-items: center; gap: .3rem; min-height: 32px; text-decoration: none; }
     .sigils .in-file .count { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -867,6 +926,11 @@
     .lens-chips a:hover, .lens-chips a:focus-visible { color: var(--fg); border-color: var(--accent); }
     .lens-chips a[aria-current="true"] { background: var(--accent); color: var(--field); border-color: var(--accent); }
     @media (pointer: coarse) { .lens-chips a, .lens-clear { min-height: 44px; } }
+    @media (max-width: 40rem) {
+      .lens-chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px; padding-inline-end: 1.75rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent); }
+      .lens-chips::-webkit-scrollbar { display: none; }
+      .lens-chips > * { flex: none; }
+    }
     /* Noise reduction when a domain lens focuses the field */
     :is(html[data-domain-lens][data-lens-quiet="true"], .lens-scope[data-domain-lens][data-lens-quiet="true"]) .door.starter { opacity: .48; transition: opacity 160ms ease, border-color 160ms ease; }
     :is(html[data-domain-lens][data-lens-quiet="true"], .lens-scope[data-domain-lens][data-lens-quiet="true"]) .door.starter:hover,
@@ -1515,6 +1579,16 @@ you<span data-t="perspective">@</span>guide
 <section id="operators" class="band" aria-labelledby="operators-title">
   <h2 id="operators-title">Marks and braces<a class="self" href="#operators" aria-labelledby="operators-title">#</a></h2>
   <p>Twelve marks organized as six dimensional symmetry pairs — each with its spatial axis, elemental valence, partner, and a live specimen line you can copy, edit, or open on <code>factshift.center</code>. Click <strong>Find on page</strong> on any card (or click any colored mark inside an expression) to trace where it appears.</p>
+  <nav class="sigil-pairs" aria-label="The twelve marks, as six pairs">
+    <ol>
+      <li><a href="#op-potential"><span class="glyph" data-t="potential" aria-hidden="true">~</span><span class="nm">potential</span></a><a href="#op-perspective"><span class="glyph" data-t="perspective" aria-hidden="true">@</span><span class="nm">perspective</span></a><span class="axis">Field ↔ Vantage</span></li>
+      <li><a href="#op-wonder"><span class="glyph" data-t="wonder" aria-hidden="true">?</span><span class="nm">wonder</span></a><a href="#op-action"><span class="glyph" data-t="action" aria-hidden="true">!</span><span class="nm">action</span></a><span class="axis">Aperture ↔ Impulse</span></li>
+      <li><a href="#op-vibration"><span class="glyph" data-t="vibration" aria-hidden="true">#</span><span class="nm">vibration</span></a><a href="#op-ground"><span class="glyph" data-t="ground" aria-hidden="true">.</span><span class="nm">ground</span></a><span class="axis">Resonance ↔ Ground</span></li>
+      <li><a href="#op-ascension"><span class="glyph" data-t="integration" aria-hidden="true">^</span><span class="nm">ascension</span></a><a href="#op-subject"><span class="glyph" data-t="subject" aria-hidden="true">&amp;</span><span class="nm">subject</span></a><span class="axis">Lift ↔ Confluence</span></li>
+      <li><a href="#op-value"><span class="glyph" data-t="value" aria-hidden="true">*</span><span class="nm">value</span></a><a href="#op-substrate"><span class="glyph" data-t="substrate" aria-hidden="true">$</span><span class="nm">substrate</span></a><span class="axis">Worth ↔ Carrier</span></li>
+      <li><a href="#op-configuration"><span class="glyph" data-t="binding" aria-hidden="true">=</span><span class="nm">configuration</span></a><a href="#op-measure"><span class="glyph" data-t="normalize" aria-hidden="true">%</span><span class="nm">measure</span></a><span class="axis">Pin ↔ Scale</span></li>
+    </ol>
+  </nav>
   <ul class="sigils">
     <li id="op-potential">
       <span class="sigil" data-t="potential" aria-hidden="true">~</span>

@@ -8,6 +8,7 @@
 import { PEER_BRACES, PEER_SIGILS } from "../../lib/peer-kit.js";
 import { escapeHtml } from "../../lib/shell.js";
 import { EXAMPLES } from "./examples.js";
+import { pickRow } from "./page.js";
 
 const SIGIL_TO_TYPE = Object.freeze(Object.fromEntries(PEER_SIGILS.map(({ sigil, type }) => [sigil, type])));
 const BRACE_TO_TYPE = Object.freeze(Object.fromEntries(PEER_BRACES.map(({ open, type }) => [open, `b-${type}`])));
@@ -264,6 +265,7 @@ export function lensCss() {
     .lens-chips a:hover, .lens-chips a:focus-visible { color: var(--fg); border-color: var(--accent); }
     .lens-chips a[aria-current="true"] { background: var(--accent); color: var(--field); border-color: var(--accent); }
     @media (pointer: coarse) { .lens-chips a, .lens-clear { min-height: 44px; } }
+    ${pickRow(".lens-chips")}
     /* Noise reduction when a domain lens focuses the field */
     ${scope(`[data-domain-lens][data-lens-quiet="true"]`)} .door.starter { opacity: .48; transition: opacity 160ms ease, border-color 160ms ease; }
     ${scope(`[data-domain-lens][data-lens-quiet="true"]`)} .door.starter:hover,

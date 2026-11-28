@@ -412,14 +412,15 @@ function form(state) {
   </form>`;
 }
 
-export function pivotBody(state, lens = null) {
+export function pivotBody(state, lens = null, lensBar = "") {
+  // The room's name and its one field come first; the lenses follow, as on the guide and /build.
   const opening = `<section class="opening" aria-labelledby="pivot-title">
   <h1 id="pivot-title">Pivot a line</h1>
   <p class="lede">Change one slot, keep the rest, and see the line before you go. <a href="/forms/">Forms, side by side</a> shows what each slot does.</p>
   ${form(state)}${state.refused ? `
   <p class="note">${escapeHtml(state.refused)}.</p>` : ""}${state.cut ? `
   <p class="note">Only the first ${PIVOT_LIMIT} characters are read.</p>` : ""}
-</section>`;
+</section>${lensBar ? `\n${lensBar}` : ""}`;
   if (!state.line) {
     const base = `<li class="base-form"><a href="${escapeHtml(pivotHref(BASE_FORM))}"><code>${readSpecimen(BASE_FORM).paint}</code></a> <span class="says">the base form: one pair of walls around &amp;, the subject. Tap the walls to turn them.</span></li>`;
     const starts = [base, ...STARTS.map(specimenById).filter(Boolean).map((specimen) => `<li><a href="/pivot?s=${escapeHtml(specimen.id)}"><code>${specimen.reading.paint}</code></a></li>`)].join("\n    ");
@@ -702,8 +703,7 @@ export function renderPivot(state, lens = null) {
     script: [state.line ? `(${instrument.toString()})();` : "", lensScript].filter(Boolean).join("\n"),
     body: `${masthead("/pivot")}
 <div class="lens-scope"${scopeAttr}>
-${lensBarHtml(lens)}
-${pivotBody(state, lens)}
+${pivotBody(state, lens, lensBarHtml(lens))}
 </div>
 <p class="also"><a href="/constructs">Constructs</a> · <a href="/specimens">Specimens</a> · <a href="/build">Take one line apart</a> · <a href="/learn">Learn it a mark at a time</a></p>`,
   });
