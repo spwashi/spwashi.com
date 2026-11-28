@@ -106,7 +106,7 @@ const DEFAULT_FEED = Object.freeze({
         offer: 'The signature mark beside five scans where it was doodled',
         proof: 'The logos page sets the mark beside five scanned drawings, each linked to its place on the shelf.',
         objection: 'Look first; nothing here asks anything of you.',
-        urgency: 'The A-cycle closed November 13. The next close is November 26.',
+        urgency: 'The B-cycle closed November 26. The next close is December 13.',
         tone: 'clear',
         theme: 'glass',
         handles: ['mark', 'scans', 'art', 'cycle'],
