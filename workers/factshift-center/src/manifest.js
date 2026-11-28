@@ -3,6 +3,24 @@
 // The snapshot supplies the app's name and colors. The site carries the artwork
 // and the fields that describe how the canvas launches and receives a line.
 
+import { PEER_ALIASES, PEER_DARK, PEER_LIGHT, PEER_SIGILS } from "../../lib/peer-kit.js";
+
+/**
+ * The language's colour for each single mark, as the site's dark material
+ * resolves it (the canvas is a dark stage), one custom property per mark type
+ * (--spw-op-potential, --spw-op-wonder, …). The app's shine.scss colours a
+ * mark's seat from these and keeps its own colour where a host carries none.
+ */
+export function markPalette() {
+  const props = new Map();
+  for (const block of [PEER_LIGHT, PEER_ALIASES, PEER_DARK]) {
+    for (const [, name, value] of block.matchAll(/(--[\w-]+):\s*([^;]+);/g)) props.set(name, value.trim());
+  }
+  const resolve = (value, depth = 0) => value.replace(/var\((--[\w-]+)\)/g, (whole, name) => (depth > 8 || !props.has(name) ? whole : resolve(props.get(name), depth + 1)));
+  const marks = PEER_SIGILS.filter((mark) => /^[~?!*.^#@&=%$]$/.test(mark.sigil) && props.has(mark.color));
+  return `<style id="spw-marks">:root { ${marks.map((mark) => `--spw-op-${mark.type}: ${resolve(props.get(mark.color))};`).join(" ")} }</style>`;
+}
+
 /** The app's own sentence, from the snapshot's <meta name="description">. */
 export const DESCRIPTION = "Lay out an idea as nodes to move, link, and rewrite.";
 
@@ -99,6 +117,7 @@ export function headLines(manifest = {}, document = "/") {
     `<meta name="twitter:card" content="summary_large_image">`,
     `<link rel="canonical" href="${ORIGIN}${document}">`,
     `<meta name="robots" content="${INDEXED.includes(document) ? "index, follow" : "noindex, follow"}">`,
+    markPalette(),
   ].join("\n    ");
 }
 

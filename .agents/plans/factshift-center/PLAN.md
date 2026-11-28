@@ -29,8 +29,10 @@ A waiting shell is now offered (`A new canvas is saved`, `Reload to use it`) rat
 
 ```text
 pins (2026-11-26; app hashes resolve in workers/factshift-center/app, deploy versions outside the repository)
-app carried    61d5bfd (2026-11-28: a realistic file arrives whole on a phone; title in three lines, strip in its
-               width, the reading framed above the strip, step arrows 1.9rem under a thumb; not deployed)
+app carried    4dd6511 (2026-11-28: the menu makes way for what it sows, a step stays in its file, each held line
+               fitted, mark seats in the language's colours from the shell's palette; not deployed)
+               61d5bfd (2026-11-28: a realistic file arrives whole on a phone; title in three lines, strip in its
+               width, the reading framed above the strip, step arrows 1.9rem under a thumb; deployed 2026-11-28)
                9623a10 (2026-11-27 evening: layers at the edges, two-tap link, hold time, menu by moment)
                fcd21f0 (2026-11-27: 113a807 description, 857407e mark seats and contours, 33b56ed scene tune,
                c07213f copy stage on the hash, fcd21f0 landmarks answer; built from a clean worktree)

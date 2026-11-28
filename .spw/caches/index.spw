@@ -173,6 +173,7 @@
 @ecosystem_roundtrip_architecture_2026_11: ~"./ecosystem-roundtrip-architecture-2026-11.spw"  # cache: four-leg round-trip architecture (ecosystem -> factshift.center -> spw-workbench -> return into spwashi.com and peers) sequencing shared gesture kernel, per-frame clocks, upstream operator/grain/typed-reader asks, and site return-leg cleanup
 @curiosity_physics_wonder_2026_11: ~"./curiosity-physics-wonder-2026-11.spw"  # cache: curiosity as directional gradient across information gaps (.ground -> ~gap -> ~#expect -> ~>hinge -> !act -> *precipitate -> ?wonder), five curiosity laws, and falsification rules
 @spw_cms_mirrors_cauldron_2026_11: ~"./spw-cms-mirrors-cauldron-2026-11.spw"  # cache: Spw as build-time CMS ecosystem (.spw/cms -> _partials/cms), route-family genres, attention.productions theater endpoint, native peer mirrors tuning seed, and post-refactor ground-up cauldron register
+@behavior_loops_2026_11: ~"./behavior-loops-2026-11.spw"  # audit: the loops, arcs and cognitive pumps of factshift.center and spw.quest (cue, act, answer, pull back), what leaks (an answer landing out of sight, an arc walking into another file, a check gone silent), the runtime loops that run unasked, and six proposals led by pointers you can touch and a guess before the reveal
 
 operation = "align"
 fixity = "tending"
@@ -286,6 +287,7 @@ fixity = "tending"
   ecosystem_roundtrip_architecture_2026_11 = @ecosystem_roundtrip_architecture_2026_11
   curiosity_physics_wonder_2026_11 = @curiosity_physics_wonder_2026_11
   spw_cms_mirrors_cauldron_2026_11 = @spw_cms_mirrors_cauldron_2026_11
+  behavior_loops_2026_11 = @behavior_loops_2026_11
 }[reg=facet]
 
 ^"cache_rules"{
