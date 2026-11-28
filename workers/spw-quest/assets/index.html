@@ -790,6 +790,9 @@
       #start .door { flex: 0 0 min(84%, 20rem); scroll-snap-align: start; }
     }
     .starter p { font-size: .9rem; }
+    /* Hear: the line as the reader says it, the quiet gloss under the line it reads. */
+    .starter .said { margin-top: -.15rem; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+    .starter .said strong { color: var(--ink-soft); }
     .starter strong { margin-right: .3rem; color: var(--fg); }
     .starter .starter-ways { margin-top: .35rem; font-size: .85rem; }
     .interpret-dock { position: sticky; bottom: .75rem; z-index: 20; max-width: 54rem; margin: 1.4rem auto 0; padding: .7rem .95rem; border: 1px solid var(--accent); border-radius: var(--radius); background: color-mix(in srgb, var(--field) 96%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 10px 28px -6px rgba(0, 0, 0, .2); display: grid; gap: .35rem; }
@@ -1106,7 +1109,8 @@
   <div class="doors">
     <article class="door starter" id="start-marketing">
       <h3>Marketing</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr="~launch(soft)[beta]{waitlist, story, proof}&lt;audience&gt;"><span data-t="potential">~</span>launch<span data-t="b-scene">(</span>soft<span data-t="b-scene">)</span><span data-t="b-mode">[</span>beta<span data-t="b-mode">]</span><span data-t="b-direction">{</span>waitlist, story, proof<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>audience<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="~launch(soft)[beta]{waitlist, story, proof}&lt;audience&gt;" aria-label="Copy Marketing line">Copy</button></p>
+      <p class="expr-row"><code class="spw-expr" data-spw-expr="~launch(soft)[beta]{waitlist, story, proof}&lt;audience&gt;" aria-describedby="said-marketing"><span data-t="potential">~</span>launch<span data-t="b-scene">(</span>soft<span data-t="b-scene">)</span><span data-t="b-mode">[</span>beta<span data-t="b-mode">]</span><span data-t="b-direction">{</span>waitlist, story, proof<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>audience<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="~launch(soft)[beta]{waitlist, story, proof}&lt;audience&gt;" aria-label="Copy Marketing line">Copy</button></p>
+      <p class="said" id="said-marketing"><strong>Hear</strong> potential launch, scene soft, mode beta, definition, list of 3: waitlist, story, proof; concept audience</p>
       <p><strong>Ask</strong> Which of the three would you cut first?</p>
       <p><strong>Talk</strong> Change ~ to ! and soft to loud — say what each part has to become.</p>
       <p><strong>Build</strong> One line per launch you have run, so the next one starts from them.</p>
@@ -1114,7 +1118,8 @@
     </article>
     <article class="door starter" id="start-editorial">
       <h3>Editorial cut</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr="^cut(deadline)[rough]{pacing ~&gt; sound ~&gt; locked}&lt;reel&gt;"><span data-t="integration">^</span>cut<span data-t="b-scene">(</span>deadline<span data-t="b-scene">)</span><span data-t="b-mode">[</span>rough<span data-t="b-mode">]</span><span data-t="b-direction">{</span>pacing ~&gt; sound ~&gt; locked<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>reel<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="^cut(deadline)[rough]{pacing ~&gt; sound ~&gt; locked}&lt;reel&gt;" aria-label="Copy Editorial cut line">Copy</button></p>
+      <p class="expr-row"><code class="spw-expr" data-spw-expr="^cut(deadline)[rough]{pacing ~&gt; sound ~&gt; locked}&lt;reel&gt;" aria-describedby="said-editorial"><span data-t="integration">^</span>cut<span data-t="b-scene">(</span>deadline<span data-t="b-scene">)</span><span data-t="b-mode">[</span>rough<span data-t="b-mode">]</span><span data-t="b-direction">{</span>pacing ~&gt; sound ~&gt; locked<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>reel<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="^cut(deadline)[rough]{pacing ~&gt; sound ~&gt; locked}&lt;reel&gt;" aria-label="Copy Editorial cut line">Copy</button></p>
+      <p class="said" id="said-editorial"><strong>Hear</strong> ascension cut, scene deadline, mode rough, definition, movement of 3: pacing, sound, locked; concept reel</p>
       <p><strong>Ask</strong> What breaks the pacing between rough and locked?</p>
       <p><strong>Talk</strong> Change rough to fine and add the one cue that holds the cut together.</p>
       <p><strong>Build</strong> A scene sheet keeping cut stage, pacing notes, and sound cues together.</p>
@@ -1122,7 +1127,8 @@
     </article>
     <article class="door starter" id="start-growth">
       <h3>Growth</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr="%funnel(weekly)[cohort]{visit ~&gt; signup ~&gt; paid}&lt;growth&gt;"><span data-t="normalize">%</span>funnel<span data-t="b-scene">(</span>weekly<span data-t="b-scene">)</span><span data-t="b-mode">[</span>cohort<span data-t="b-mode">]</span><span data-t="b-direction">{</span>visit ~&gt; signup ~&gt; paid<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>growth<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="%funnel(weekly)[cohort]{visit ~&gt; signup ~&gt; paid}&lt;growth&gt;" aria-label="Copy Growth line">Copy</button></p>
+      <p class="expr-row"><code class="spw-expr" data-spw-expr="%funnel(weekly)[cohort]{visit ~&gt; signup ~&gt; paid}&lt;growth&gt;" aria-describedby="said-growth"><span data-t="normalize">%</span>funnel<span data-t="b-scene">(</span>weekly<span data-t="b-scene">)</span><span data-t="b-mode">[</span>cohort<span data-t="b-mode">]</span><span data-t="b-direction">{</span>visit ~&gt; signup ~&gt; paid<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>growth<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="%funnel(weekly)[cohort]{visit ~&gt; signup ~&gt; paid}&lt;growth&gt;" aria-label="Copy Growth line">Copy</button></p>
+      <p class="said" id="said-growth"><strong>Hear</strong> measure funnel, scene weekly, mode cohort, definition, movement of 3: visit, signup, paid; concept growth</p>
       <p><strong>Ask</strong> Where does this funnel leak most?</p>
       <p><strong>Talk</strong> Add a step between signup and paid, and say what it measures.</p>
       <p><strong>Build</strong> A pipeline that counts each step by cohort, week over week.</p>
@@ -1130,7 +1136,8 @@
     </article>
     <article class="door starter" id="start-frontend">
       <h3>Frontend</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr="bane page[slow]{bundle, images, fonts}&lt;phone&gt;">bane page<span data-t="b-mode">[</span>slow<span data-t="b-mode">]</span><span data-t="b-direction">{</span>bundle, images, fonts<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>phone<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="bane page[slow]{bundle, images, fonts}&lt;phone&gt;" aria-label="Copy Frontend line">Copy</button></p>
+      <p class="expr-row"><code class="spw-expr" data-spw-expr="bane page[slow]{bundle, images, fonts}&lt;phone&gt;" aria-describedby="said-frontend">bane page<span data-t="b-mode">[</span>slow<span data-t="b-mode">]</span><span data-t="b-direction">{</span>bundle, images, fonts<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>phone<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="bane page[slow]{bundle, images, fonts}&lt;phone&gt;" aria-label="Copy Frontend line">Copy</button></p>
+      <p class="said" id="said-frontend"><strong>Hear</strong> charge bane page, mode slow, definition, list of 3: bundle, images, fonts; concept phone</p>
       <p><strong>Ask</strong> Which of these would you measure first?</p>
       <p><strong>Talk</strong> Change bane to boon and slow to crisp — say what made the difference.</p>
       <p><strong>Build</strong> A record of each fix: the metric, the diff, and the test run.</p>
@@ -1138,7 +1145,8 @@
     </article>
     <article class="door starter" id="start-hiring">
       <h3>Finding talent</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr="=role(team)[frontend]{react, a11y, design}&lt;hiring&gt;"><span data-t="binding">=</span>role<span data-t="b-scene">(</span>team<span data-t="b-scene">)</span><span data-t="b-mode">[</span>frontend<span data-t="b-mode">]</span><span data-t="b-direction">{</span>react, a11y, design<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>hiring<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="=role(team)[frontend]{react, a11y, design}&lt;hiring&gt;" aria-label="Copy Finding talent line">Copy</button></p>
+      <p class="expr-row"><code class="spw-expr" data-spw-expr="=role(team)[frontend]{react, a11y, design}&lt;hiring&gt;" aria-describedby="said-hiring"><span data-t="binding">=</span>role<span data-t="b-scene">(</span>team<span data-t="b-scene">)</span><span data-t="b-mode">[</span>frontend<span data-t="b-mode">]</span><span data-t="b-direction">{</span>react, a11y, design<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>hiring<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="=role(team)[frontend]{react, a11y, design}&lt;hiring&gt;" aria-label="Copy Finding talent line">Copy</button></p>
+      <p class="said" id="said-hiring"><strong>Hear</strong> configuration role, scene team, mode frontend, definition, list of 3: react, a11y, design; concept hiring</p>
       <p><strong>Ask</strong> Which skill is this role really asking for?</p>
       <p><strong>Talk</strong> Write the same role at junior and at senior, and say which parts move.</p>
       <p><strong>Build</strong> A role card per person, pointing to the snippets they kept.</p>
@@ -1146,7 +1154,8 @@
     </article>
     <article class="door starter" id="start-search">
       <h3>Finding a company</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr=".search(senior)[open]{fit, pay, growth}&lt;company&gt;"><span data-t="ground">.</span>search<span data-t="b-scene">(</span>senior<span data-t="b-scene">)</span><span data-t="b-mode">[</span>open<span data-t="b-mode">]</span><span data-t="b-direction">{</span>fit, pay, growth<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>company<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line=".search(senior)[open]{fit, pay, growth}&lt;company&gt;" aria-label="Copy Finding a company line">Copy</button></p>
+      <p class="expr-row"><code class="spw-expr" data-spw-expr=".search(senior)[open]{fit, pay, growth}&lt;company&gt;" aria-describedby="said-search"><span data-t="ground">.</span>search<span data-t="b-scene">(</span>senior<span data-t="b-scene">)</span><span data-t="b-mode">[</span>open<span data-t="b-mode">]</span><span data-t="b-direction">{</span>fit, pay, growth<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>company<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line=".search(senior)[open]{fit, pay, growth}&lt;company&gt;" aria-label="Copy Finding a company line">Copy</button></p>
+      <p class="said" id="said-search"><strong>Hear</strong> ground search, scene senior, mode open, definition, list of 3: fit, pay, growth; concept company</p>
       <p><strong>Ask</strong> Which of the three would you trade first?</p>
       <p><strong>Talk</strong> Add a fourth part, and say what it costs the other three.</p>
       <p><strong>Build</strong> One line per company you talk to, compared two at a time.</p>
@@ -1154,7 +1163,8 @@
     </article>
     <article class="door starter" id="start-incident">
       <h3>Incident triage</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr="!outage(p1)[active]{triage ~&gt; isolate ~&gt; verify}&lt;checkout&gt;"><span data-t="action">!</span>outage<span data-t="b-scene">(</span>p1<span data-t="b-scene">)</span><span data-t="b-mode">[</span>active<span data-t="b-mode">]</span><span data-t="b-direction">{</span>triage ~&gt; isolate ~&gt; verify<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>checkout<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="!outage(p1)[active]{triage ~&gt; isolate ~&gt; verify}&lt;checkout&gt;" aria-label="Copy Incident triage line">Copy</button></p>
+      <p class="expr-row"><code class="spw-expr" data-spw-expr="!outage(p1)[active]{triage ~&gt; isolate ~&gt; verify}&lt;checkout&gt;" aria-describedby="said-incident"><span data-t="action">!</span>outage<span data-t="b-scene">(</span>p1<span data-t="b-scene">)</span><span data-t="b-mode">[</span>active<span data-t="b-mode">]</span><span data-t="b-direction">{</span>triage ~&gt; isolate ~&gt; verify<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>checkout<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="!outage(p1)[active]{triage ~&gt; isolate ~&gt; verify}&lt;checkout&gt;" aria-label="Copy Incident triage line">Copy</button></p>
+      <p class="said" id="said-incident"><strong>Hear</strong> action outage, scene p1, mode active, definition, movement of 3: triage, isolate, verify; concept checkout</p>
       <p><strong>Ask</strong> Which signal tells you the blast radius stopped growing?</p>
       <p><strong>Talk</strong> Turn p1 to drill and add the exact smoke check you would automate.</p>
       <p><strong>Build</strong> A blameless postmortem keeping latency bounds, owners, and timeline together.</p>
@@ -1162,7 +1172,8 @@
     </article>
     <article class="door starter" id="start-community">
       <h3>Organizing a gathering</h3>
-      <p class="expr-row"><code class="spw-expr" data-spw-expr="*gathering(monthly)[open]{host, access, food}&lt;neighbors&gt;"><span data-t="value">*</span>gathering<span data-t="b-scene">(</span>monthly<span data-t="b-scene">)</span><span data-t="b-mode">[</span>open<span data-t="b-mode">]</span><span data-t="b-direction">{</span>host, access, food<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>neighbors<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="*gathering(monthly)[open]{host, access, food}&lt;neighbors&gt;" aria-label="Copy Organizing a gathering line">Copy</button></p>
+      <p class="expr-row"><code class="spw-expr" data-spw-expr="*gathering(monthly)[open]{host, access, food}&lt;neighbors&gt;" aria-describedby="said-community"><span data-t="value">*</span>gathering<span data-t="b-scene">(</span>monthly<span data-t="b-scene">)</span><span data-t="b-mode">[</span>open<span data-t="b-mode">]</span><span data-t="b-direction">{</span>host, access, food<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>neighbors<span data-t="b-concept">&gt;</span></code><button type="button" class="copy-expr" data-copy-line="*gathering(monthly)[open]{host, access, food}&lt;neighbors&gt;" aria-label="Copy Organizing a gathering line">Copy</button></p>
+      <p class="said" id="said-community"><strong>Hear</strong> value gathering, scene monthly, mode open, definition, list of 3: host, access, food; concept neighbors</p>
       <p><strong>Ask</strong> Who cannot participate if one default assumption stays unspoken?</p>
       <p><strong>Talk</strong> Change monthly to weekly and trim setup so one host can close in 15 minutes.</p>
       <p><strong>Build</strong> A lightweight charter naming access promises, shared roles, and cleanup steps.</p>

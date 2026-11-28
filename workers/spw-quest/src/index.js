@@ -3,6 +3,7 @@ import { startersSection } from "./starters.js";
 import { EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
 import { STEPS } from "./steps.js";
+import { spokenLine } from "../../../public/js/semantic/spw-workbench-reader.js";
 import { LINE_LIMIT, liveScript } from "./reader.js";
 import { FILE_CSS, FILE_LIMIT, editorField, handBar, keepReadings, landingLine, liveFileScript, outlineFile, paintFile, readFile } from "./file-reader.js";
 import { PANEL_EDGES, SHELF_LINKS } from "./readings-data.js";
@@ -505,6 +506,9 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
       #start .door { flex: 0 0 min(84%, 20rem); scroll-snap-align: start; }
     }
     .starter p { font-size: .9rem; }
+    /* Hear: the line as the reader says it, the quiet gloss under the line it reads. */
+    .starter .said { margin-top: -.15rem; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+    .starter .said strong { color: var(--ink-soft); }
     .starter strong { margin-right: .3rem; color: var(--fg); }
     .starter .starter-ways { margin-top: .35rem; font-size: .85rem; }
     .interpret-dock { position: sticky; bottom: .75rem; z-index: 20; max-width: 54rem; margin: 1.4rem auto 0; padding: .7rem .95rem; border: 1px solid var(--accent); border-radius: var(--radius); background: color-mix(in srgb, var(--field) 96%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 10px 28px -6px rgba(0, 0, 0, .2); display: grid; gap: .35rem; }
@@ -703,6 +707,7 @@ ${startersSection(escapeHtml, {
   canvasHref: (line) => factshiftScriptHref(line),
   tabOf: (id) => (EXAMPLES.find((item) => item.id === id) || { tab: id }).tab,
   paintLine: paintOneLine,
+  sayLine: (line) => spokenLine(line).text,
 })}
 ${walkSection()}
 ${fileWorkspace(example, at)}
