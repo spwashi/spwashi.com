@@ -1,0 +1,115 @@
+#>ecosystem_nesting
+#:audit #!statements #!blocks #!expressions #!depth
+
+expression = ^nesting[corpus]{statements, blocks, expressions}<depth>
+
+summary = #[
+  `The .spw tree is a record format: 24,679 bindings and 6,620
+    colon fields inside 3,316 facets, most files two or three braces
+    deep, and 52 percent of its bytes in prose strings.`,
+  `The language's own statements are rare in it: 314 wonders, 316
+    choice sets, 60 dated entries, 38 value lines, 8 concept blocks.
+    Its reasons are prose; its marks mostly sit in headers.`,
+  `Page handles do not nest: 912 of 914 distinct route expressions
+    are one level deep, 945 of 976 lead with a word, three templates
+    cover 76 percent, and 323 use tight dots for siblings.`,
+  `What nesting affords is shown on spw.quest's bench and read
+    whole by factshift.center, but spw.quest's own reader stops at a
+    nested brace. The copy unit's dotted tree mirrors the page; the
+    expression tree does not.`,
+][reg=set]
+
+contents = #[
+  ~"./nesting.spw#statements",
+  ~"./nesting.spw#blocks",
+  ~"./nesting.spw#expressions",
+  ~"./nesting.spw#affordance",
+  ~"./nesting.spw#exemplar",
+][reg=set]
+
+^"statements"{
+  ~#note: "Line-leading statement kinds in the 521 authored .spw files (gen/ and the workbench left out), by first match."
+  counts = #[
+    `binding (name = value) 24,679`, `colon field (name: value) 6,620`, `handle declaration (@name:) 5,678`, `facet block (^"name"{) 3,316`,
+    `claim header (#:layer #!word) 2,373`, `annotation (~#name:) 1,696`, `ground block (.{) 1,563`, `frame (#>name) 821`,
+    `action block (!name{) 331`, `choice set ($%[) 316`, `wonder (?[) 314`, `probe target (~<) 64`, `dated entry (>>[) 60`,
+    `value line (*name) 38`, `concept block (<name>{) 8`,
+  ][reg=set]
+  registers = `[reg=facet] 4,463 · [reg=set] 3,286 · [reg=list] 111 · [reg=map] 2`
+  vocabulary = `The fields that carry reasons: claim 767, evidence 291, rule 179, refuse 145, hypothesis 138, falsification 125, risk 67, why 48, verdict 10, because 0. The corpus argues by claim and evidence; it rarely says why in a field of that name.`
+  reading = `Spw's marks do the corpus's bookkeeping (frames, claims, handles, facets) while its meaning travels in backtick prose. That is a fine record format and a weak demonstration of the language: a reader learns Spw's syntax from the tree, not its semantics.`
+}[reg=facet]
+
+^"blocks"{
+  depth = `deepest nesting per file: 1 brace 63 files · 2: 277 · 3: 138 · 4: 36 · 5: 5 · 6: 1 · 7: 1`
+  by_directory = `mean deepest: root files 3.3 (to 7) · reviews 2.7 · conventions 2.6 · audits 2.6 · philosophy 2.5 · surfaces 2.4 · caches 2.1 · language 2.0 · production 2.0 · slices 1.7 · scenes 1.4`
+  shape = `The dominant block is ^"facet"{ field = backtick prose }[reg=facet]. A facet holds fields; a field rarely holds a block. Two levels carry almost everything.`
+  prose = `2.89 MB of 5.60 MB is inside backticks, 403,834 words.`
+}[reg=facet]
+
+^"expressions"{
+  spw_lines = .{
+    count = `443 expression = lines, about one per file`
+    templates = `w[w]{w.w}<w> 240 (54 percent) · w[w]{w} 101 · w[w]{w}<w> 11 · w[w]{w,w}<w> 9 · w[w]{w.w}(w)<w> 9 · ?w[w]{w.w}<w> 8 · w[w]{w;w}<w> 5`
+    slots = `mode, body and concept 309 · mode and body 108 · with a scene 21`
+    marks = `a leading mark on 35 of 443`
+  }[reg=facet]
+  page_handles = .{
+    count = `976 data-spw-semantic-expression on routes, 914 distinct`
+    templates = `w[w]{w.w} 318 · w[w]{w} 206 · w[w]{w.w}<w> 171 (76 percent together) · w[w]{w}<w> 46 · w[w]{w;w}<w> 22 · w[w]{w.w}(w)<w> 17`
+    depth = `912 of 914 never nest a brace inside a brace`
+    marks = `945 of 976 lead with a word; ? 9, ~ 6, ^ 6, @ 5, ! 3, #> 1, * 1`
+    joins = `323 bodies of three or more tight dots, 59 with a semicolon, 30 with a comma`
+  }[reg=facet]
+  tight_dots = .{
+    examples = #[`cheese[occasion]{sharp.soft.rich}`, `workbench[improvement]{reproduce.measure.repair}`, `principle[petroleum_system]{source.reservoir.seal.trap}<timing>`, `quest[agent]{try.check.refuse}(sensor)<map>`, `#>spw_quest[clarity]{guide.pivot.build}(worker)<language> (@site_cluster)`][reg=set]
+    owner_says = `Tight dots are one identifier; comma is company; semicolon is a schedule; tight dots used as siblings are the refuse (@joins thesis, forms list).`
+    reading = `Each example reads as company or as an order by its words and is written as one name by its join. Either the handles or the rule should move; the creator rules (findings ea-003).`
+  }[reg=facet]
+  ecology = `The language ecology finds 145 uses of an unknown operator, state, and objective braces (211) ahead of subjective (173) across all scanned HTML.`
+}[reg=facet]
+
+^"affordance"{
+  bench = `spw.quest's bench presses nested lines and records where its reader and the canvas part: garden[care]{seed[slow]{root}<shoot>, water}, kitchen{bread{flour, water}, soup{stock}}, house{kitchen{shelf{jar{salt}}}}. Its own note: spw.quest stops at the nested brace and reads no body; the canvas reads it whole (@bench).`
+  reading = `The set's tools disagree about nesting: the canvas reads it, the guide's reader stops. That may be part of why the site's own handles stay flat: a nested handle would read worse in the room meant to teach it. Unconfirmed; the reader is the workbench's, so a fix is an upstream ask, never a site edit.`
+  mirror = `@copy_accessor two_projections nested_hosts: a copy unit nested in another extends the outer id, so the DOM tree and the dotted tree agree, and the audit flags nest-off-tree when they do not. Expressions have no such rule: a section's expression and its page's expression are siblings in the attribute space, so the architecture of a page (page holds region holds chip) is visible in the markup and in the keys but not in the language.`
+}[reg=facet]
+
+^"exemplar"{
+  claim = `@lock is the set's clearest Spw: a host's rule in nine statements, each mark doing one job, its open question written as a wonder.`
+  lines = #[
+    `^lock{hold, rest, wait}<attention> (integration gathers the parts)`,
+    `=holders[one]{frame} (a binding fixes one holder)`,
+    `$clock[utc]{13th, 26th, last_day} (the substrate it runs on)`,
+    `!hold{close ~> close} (the act, with its path)`,
+    `.rest[folio]{A, B, C} (the ground when nothing holds)`,
+    `~wait[public]{queue} (potential, held)`,
+    `%release{now ~> close}<days> (the measure)`,
+    `@attention.productions{frame} (who looks at it)`,
+    `&frame{holder, close, queue} (the subject)`,
+  ][reg=set]
+  why = `Read in order, the marks are the argument: what gathers, what binds, what it runs on, what acts, what rests, what waits, how it is measured, who sees it, what it is about. architecture.spw writes the set the same way.`
+}[reg=facet]
+
+#>wonder_nested_handles
+?["Should a page's expression hold its regions' expressions as parts, so the language shows the page's architecture?"]{
+  #:depth #!semantic ~#lens(projection)
+  ~#with: @copy_accessor @bench
+  ~#hypothesis: "If a region's handle extends its page's the way a nested copy unit extends its outer key, the expression tree agrees with the DOM tree and a reader can see a page's structure in Spw."
+  ~#expect: "912 of 914 route handles are flat; the copy-unit tree already mirrors the DOM; spw.quest's reader stops at a nested brace."
+  ~#probe(read)
+  !probe{ "Write about/domains/spw.quest/'s handles as one nested expression on paper. Say whether it reads better than its siblings, and what spw.quest's reader would show of it today." }
+  $%[nesting.page_holds_regions, nesting.region_names_parent, nesting.flat]
+}
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Counted by a scratch reader that strips backtick and quoted strings and comments before counting braces; statement kinds by the first pattern a line matches; page handles from every route's index.html outside workers, design and public. 2026-11-28.`
+
+# Handles.
+@lock: ~"../../../workers/mutex-buzz/src/lock.spw"
+@bench: ~"../../../workers/spw-quest/src/bench.js"
+@joins: ~"../../language/dot-join.spw"
+@copy_accessor: ~"../../conventions/copy-accessor.spw"
+@site_cluster: ~"../../surfaces/site-cluster.spw"

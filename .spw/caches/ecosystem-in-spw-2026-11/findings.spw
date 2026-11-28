@@ -1,0 +1,170 @@
+#>ecosystem_in_spw_findings
+#:audit #!findings #!proposals #!checks
+
+expression = !findings[ranked]{expected; evidence; gap; falsification}<next_patch>
+
+summary = #[
+  `Fourteen findings, ranked by how much of the architecture each
+    would make legible in Spw for the least new surface. Each names
+    the pattern expected, the evidence, the gap and how it would be
+    proven wrong (@capacity audit).`,
+  `Six proposals, led by writing each host's rule in Spw beside its
+    code, the way mutex.buzz already does, and naming one registry
+    for the set.`,
+  `Five checks would hold the patterns. Nothing here edits a page,
+    a worker or the workbench.`,
+][reg=set]
+
+contents = #[
+  ~"./findings.spw#findings",
+  ~"./findings.spw#proposals",
+  ~"./findings.spw#checks",
+][reg=set]
+
+^"findings"{
+  ea_001 = .{
+    claim = `The architecture's reasons are prose in records, not readable in the marks.`
+    expected = `A reader can recover why a host or rule exists from its statements, as @lock allows.`
+    evidence = `52 percent of the tree is backtick prose; 24,679 bindings and 3,316 facets carry it; 35 of 443 expression lines lead with a mark; why appears as a field 48 times and because never (nesting.spw statements).`
+    gap = `Spw describes the ecosystem without demonstrating it; architecture.spw is the only place the set is written statement by statement.`
+    falsification = `Give a reader five expression lines from a cache and ask what the file argues; if they recover it without the prose, this finding is wrong.`
+    where = ~"./nesting.spw#statements"
+  }[reg=facet]
+  ea_002 = .{
+    claim = `Page handles are flat labels.`
+    expected = `A handle uses the language's slots and marks to say a region's job and its place in the page.`
+    evidence = `912 of 914 distinct route handles are one level deep; 945 of 976 lead with a word; three templates cover 76 percent (nesting.spw expressions).`
+    gap = `The copy unit's dotted tree mirrors the DOM; the expression tree does not, so a page's architecture is invisible in its Spw.`
+    falsification = `If kinship or packing would read worse with nested or marked handles, flat is the right choice and this becomes a note.`
+    where = ~"./nesting.spw#affordance"
+  }[reg=facet]
+  ea_003 = .{
+    claim = `A third of page handles use tight dots for siblings, which the site's join theory refuses.`
+    expected = `Commas for company, semicolons for an order, tight dots for one name (@joins).`
+    evidence = `323 of 976 route handles have three or more tight dots in the body, against 30 with commas and 59 with semicolons; examples read as lists (nesting.spw tight_dots). @site_cluster's own roles write {guide.pivot.build}.`
+    gap = `The language's most teachable distinction, company against order against one name, is contradicted in its own house.`
+    falsification = `If the creator means tight dots as facets of one practice, the rule in @joins is what should change, not the handles.`
+    where = ~"./nesting.spw#expressions"
+  }[reg=facet]
+  ea_004 = .{
+    claim = `Five registries say what the set is, and none owns the others.`
+    expected = `One list owns membership and each host's line; the others read it or are checked against it.`
+    evidence = `ecosystem.json 9, the ring 7, cluster.json 19 hosts, site-cluster.spw 3 roles, spw.quest's lens table 10; mutex.buzz and tealstripesvibes.com have no job line; spwashi.com is in no ring (references.spw registries).`
+    gap = `A host's line can only be said once if there is one place to say it.`
+    falsification = `If each list's scope is deliberate and documented where it lives, the disagreement is design; today none says so.`
+    where = ~"./references.spw#registries"
+  }[reg=facet]
+  ea_005 = .{
+    claim = `The copy theory is spwashi.com's alone.`
+    expected = `The theory of copy covers the set, pointing at each host's own room.`
+    evidence = `No copy convention names another host; wap.mom, attention.productions, texture.website, tealstripesvibes, spw.quest and autonomous.feedback keep their words in JavaScript tables; only mutex.buzz writes its rule in Spw (copy-theory.spw voices).`
+    gap = `A writer on one host cannot find the set's house rules from the theory, and the hosts' rules cannot be read as Spw.`
+    falsification = `If each host's room is meant to stand alone, a one-line pointer still costs nothing and makes that choice visible.`
+    where = ~"./copy-theory.spw#voices"
+  }[reg=facet]
+  ea_006 = .{
+    claim = `References point inward.`
+    expected = `The reasons cite the places they explain.`
+    evidence = `5,934 of 7,957 path citations reach another .spw file; 286 reach a page and 179 a worker; the hubs are theory files, never a page or host (references.spw graph).`
+    gap = `The theory explains itself to itself; site-cluster.spw, which says why the hosts relate, is a minor node.`
+    falsification = `If page and worker citations live in plans (.agents) instead, count them there before acting.`
+    where = ~"./references.spw#graph"
+  }[reg=facet]
+  ea_007 = .{
+    claim = `Declared handles go unused.`
+    expected = `Every handle a file declares is used beside the claim it supports (@first_screen).`
+    evidence = `2,488 of 5,678 declared handles are never used in their file's body, in 455 of 521 files (references.spw kinds).`
+    gap = `Link lists on a first screen read as references and are not.`
+    falsification = `If the editor's link following is the handles' whole job, unused is fine; then they belong at the end, which most files already do.`
+    where = ~"./references.spw#kinds"
+  }[reg=facet]
+  ea_008 = .{
+    claim = `Restatement drifts.`
+    expected = `A fact about a host is said once by its owner and pointed at elsewhere.`
+    evidence = `about/domains pages share 0–7 percent phrasing with their hosts and quote no job line; 38 and 42 on one page; autonomous.feedback's job still offers a retired desk (references.spw say_once; @visit va-001).`
+    gap = `The principle that answers it has no owner (copy-theory.spw say_once_where_it_lives).`
+    falsification = `A host page that quotes its host's line and holds one live reference reads as well to the creator as the essay it replaces.`
+    where = ~"./references.spw#say_once"
+  }[reg=facet]
+  ea_009 = .{
+    claim = `smut.today carries a second Spw grammar.`
+    expected = `One reader for the set; a dialect is declared as one (@joins house: do not invent a second grammar).`
+    evidence = `workers/smut-today/src/spw.js (11 KB) parses, evaluates and highlights presets such as @mood{ warm } ~pause{ 2200ms } !words{…} >focus{…}; spw.quest and factshift.center carry the workbench reader.`
+    gap = `Its marks may drift from canon unseen; nothing compares them.`
+    falsification = `If smut.today's presets parse the same with the workbench reader, the parser is a convenience and only needs a test.`
+    where = ~"./architecture.spw#hosts"
+  }[reg=facet]
+  ea_010 = .{
+    claim = `The set's tools disagree about nesting.`
+    expected = `A nested line reads the same in the guide and on the canvas.`
+    evidence = `spw.quest's bench: its reader stops at a nested brace and reads no body; the canvas reads it whole (nesting.spw affordance).`
+    gap = `A nested handle would read worse in the room meant to teach it; plausibly part of why handles stay flat.`
+    falsification = `If the guide's reader is upgraded and handles still stay flat, the cause is elsewhere.`
+    where = ~"./nesting.spw#affordance"
+  }[reg=facet]
+  ea_011 = .{
+    claim = `Most copy principles are written, not sensed.`
+    expected = `Each principle that can be checked cheaply has a sensor.`
+    evidence = `3 of 18 sensed and 2 in part (copy-theory.spw held_or_written).`
+    gap = `Joins, host-stand openers and drifted numbers are cheap to report and unreported.`
+    falsification = `If a sensor's reports are mostly noise for the creator, the principle stays written.`
+    where = ~"./copy-theory.spw#held_or_written"
+  }[reg=facet]
+  ea_012 = .{
+    claim = `The ring is named by seven hosts and shown by four.`
+    expected = `Every host in SET carries the ring.`
+    evidence = `check:workers kinship: set-ring copied into attention.productions, mutex.buzz, tealstripesvibes, texture.website (architecture.spw edges).`
+    gap = `The carrying lines never start on spw.quest, factshift.center or wap.mom.`
+    falsification = `If those three omit it by choice, SET should say so.`
+    where = ~"./architecture.spw#edges"
+  }[reg=facet]
+  ea_013 = .{
+    claim = `145 page operators are unknown.`
+    expected = `Every data-spw-operator is a canon type.`
+    evidence = `ecology:language: state 145 (nesting.spw expressions ecology); already named in @roundtrip leg 4.`
+    gap = `Held for that plan.`
+    falsification = `ecology:language reports none.`
+    where = ~"./nesting.spw#expressions"
+  }[reg=facet]
+  ea_014 = .{
+    claim = `Thirteen production files are cited by none.`
+    expected = `Every authored .spw is reachable from an index.`
+    evidence = `13 orphans, all under production/ (references.spw graph).`
+    gap = `Unreached files are unread files.`
+    falsification = `If production/ is a working folder by design, its index should say so.`
+    where = ~"./references.spw#graph"
+  }[reg=facet]
+}[reg=facet]
+
+^"proposals"{
+  ~#note: "Ranked. Each names its first safe patch. Copy and handle changes reach the creator as one page or one host first."
+  p1_host_rules_in_spw = `Write each host's rule in Spw beside its code, the way @lock does: six to twelve statements, one mark per job, a ~#why under each, citing the code that makes it true. The words stay in the host's room (room.js, vocabulary.js, vibe.js); the .spw says what the parts are and why, and points at the room. architecture.spw is the draft for every host. First patch: wap.mom, whose room already has a house style to point at.`
+  p2_one_registry = `Name one registry for the set. Recommended: ecosystem.json owns membership and each host's line (it is already carried to every door and read by agents). The ring and the lens table are checked against it, and cluster.json keeps units and tiers. Add job lines for mutex.buzz and tealstripesvibes.com, decide smut.today's, and fix autonomous.feedback's. First patch: the check (k2) reporting every disagreement with its reason.`
+  p3_joins_say_what_they_mean = `The creator rules on ea-003: either the 323 tight-dot sibling bodies move to commas or semicolons, cluster by cluster (@copy_accessor clustered_update), or @joins admits facets of one practice. First patch: the report (k3), so the ruling is made on the real list.`
+  p4_say_once = `Give say once, where it lives an owner: a line in copy-accessor or copy-ecology. Pilot it on about/domains/spw.quest/: quote the host's line, hold one live reference (the embed with a line), point agents at /llms.txt, and fold the rest (@visit proposals p1).`
+  p5_reasons_beside_statements = `Adopt ~#why: a reason line belongs to the statement above it, in new caches and host rule files. Declare only handles the body uses in new and touched files, and leave existing files until they are touched.`
+  p6_nested_handles = `After the guide's reader reads a nested body (an upstream ask to the workbench, recorded in the upstream recommendations, never a site edit), pilot one page whose regions' handles nest in its own, the way nested copy units extend their outer key. First patch: the wonder in nesting.spw, answered on paper.`
+}[reg=facet]
+
+^"checks"{
+  k1_corpus_shape = `A zero-dependency sensor printing this audit's measures for the .spw tree and route handles (statement kinds, deepest nesting, prose share, unused handles, expression templates, leading marks, reason fields). Headline on green, rows on failure. Scripts hold measurements and caches hold judgments (cache rule r2).`
+  k2_registry_agreement = `check:workers compares ecosystem.json, SET, cluster.json and spw.quest's lens hosts, and names each difference that no allow-list explains.`
+  k3_join_report = `audit:copy:accessor reports route handles whose body is three or more tight dots, as a list for the creator, not a failure.`
+  k4_host_rule_present = `check:workers asserts that each page-serving unit has a host rule .spw whose frame names its host and whose citations resolve (spw:integrity already follows them).`
+  k5_handles_in_use = `The structural pre-commit check reports declared handles unused in the body of a new or touched .spw file.`
+}[reg=facet]
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Ranked from architecture.spw, copy-theory.spw, references.spw and nesting.spw on 2026-11-28.`
+
+# Handles.
+@capacity: ~"../../conventions/semantic-capacity.spw"
+@lock: ~"../../../workers/mutex-buzz/src/lock.spw"
+@joins: ~"../../language/dot-join.spw"
+@site_cluster: ~"../../surfaces/site-cluster.spw"
+@copy_accessor: ~"../../conventions/copy-accessor.spw"
+@first_screen: ~"../../reviews/spw-tree-dx-2026-10.spw"
+@roundtrip: ~"../ecosystem-roundtrip-architecture-2026-11.spw"
+@visit: ~"../visit-anatomy-2026-11.spw"

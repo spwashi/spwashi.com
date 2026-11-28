@@ -1,0 +1,163 @@
+#>ecosystem_architecture
+#:architecture #!hosts #!carries #!perspectives #!reasons
+
+expression = ^ecosystem[set]{ground, substrate, hosts, edges, perspectives}<one_language>
+
+summary = #[
+  `The set said the way @lock says a lock: one statement per part,
+    one mark per job, and its reason on the ~#why line beneath it.`,
+  `spwashi.com is the ground (.), workers/lib the substrate ($),
+    each host a subject (&) whose scene is how it is served and
+    whose concept is its job, carries and handoffs the edges (~>),
+    audiences the perspectives (@), the shared budget the measure
+    (%).`,
+  `Every reason cites the file that makes it true, so a line can be
+    checked against the code. Where the set disagrees with itself, a
+    ~#gap line says so and findings.spw holds it.`,
+][reg=set]
+
+contents = #[
+  ~"./architecture.spw#legend",
+  ~"./architecture.spw#ground_and_substrate",
+  ~"./architecture.spw#bindings",
+  ~"./architecture.spw#hosts",
+  ~"./architecture.spw#edges",
+  ~"./architecture.spw#perspectives",
+  ~"./architecture.spw#patterns",
+][reg=set]
+
+^"legend"{
+  ~#note: "Taught once. Marks follow the runtime canon (@canon); the spirit words in brackets gloss them for a first reading."
+  marks = `. ground (what everything rests on) · $ substrate (what runs underneath) · % normalize (the measure all share) · = binding (a rule that holds) · ! action (what runs when asked) · & subject (a host) · ~ potential (held, not yet a place) · ~> a path between hosts · ^ integration (what gathers) · @ perspective (who is looking) · * value (what is yielded) · ? wonder (open)`
+  slots = `name[mode]{parts}(scene)<concept>: for a host, mode is what it is, parts are its rooms, scene is how it is served (files, mixed, script, pages), concept is what it is for. Commas hold company; semicolons count an order (@joins).`
+  reasons = `A ~#why line belongs to the statement above it. ~#job quotes the host's own line from @ecosystem_json; ~#voice names where its words are kept; ~#gap names a disagreement.`
+}[reg=facet]
+
+#>ground_and_substrate
+.spwashi_com[source]{routes, runtime, spw_tree, plans}(pages)<atlas>
+  ~#job: "Software and art. The place the other names prove themselves."
+  ~#why: "Every carry reads spwashi.com and writes a file another host serves, and a check fails when the two drift (@site_cluster carries). The tokens, the reader and the lines all start here."
+$kit[workers_lib]{stance, shell, carry, peer_kit, ring, pinch, text_scale, clean_still, slot_scrub}
+  ~#why: "One stance (@http), one quiet shell, one carry rule (@carry), and the browser runtime copied byte for byte, held by check:workers. The kit carries sameness so each host can keep its own material and voice."
+$clock[utc]{13th; 26th}
+  ~#why: "spwashi.com closes on the 13th and the 26th and mutex.buzz's lock runs on the same clock (@lock); the season is one rhythm the hosts read."
+%budget[daily]{script_requests}<every_host>
+  ~#why: "One daily request budget is shared by every scripted host; a file costs none. This one measure explains the files-first tiers in @cluster."
+
+#>bindings
+=answer[file]{fixed}
+  ~#why: "A file answers what never changes per request: faster, cached cleanly, still answering when a script cannot (@carry)."
+!script[compute]{post, query, day, card}
+  ~#why: "The script runs only for what computes. A query on a file path is never seen (@routes rp-001), so a view that reads its address belongs to the script."
+~carry[script]{peer_kit, reader, specimens, answers, rooms} ~> files
+  ~#why: "A carry renders a source or a unit's own answer into a file, and --check holds the two equal, so a fixed answer has one owner and one copy."
+
+#>hosts
+&spw_quest[path]{guide, rooms, build, payloads}(mixed)<language>
+  ~#job: "A path into Spw. Copy one setup, for yourself or for an agent, and stop before any commit."
+  ~#voice: "a tool described to a new colleague: a link is a call and a page its result (@quest_addresses)"
+&factshift_center[frame]{canvas, tools}(files)<physics>
+  ~#job: "One concept on a neutral frame. A query on the URL is the physics."
+  ~#voice: "the app's own tool notes, outside this repository; taught twice, then quiet (@loops)"
+&attention_productions[pictures]{shot, light, lens, material}(files)<frame>
+  ~#job: "The pictures. A feature in 2027, and a season of daily promo from October 1 through New Year."
+  ~#voice: "ladders and phrases, with no lettering in a picture (@attention_vocabulary)"
+&texture_website[grain]{material, rule, tile}(files)<your_words>
+  ~#job: "Grain you can try under your own words, take as one rule and one tile, or commission."
+  ~#voice: "every word concrete, tactile and viable for an image model (@texture_vocabulary)"
+&mutex_buzz[lock]{hold, rest, wait}(files)<attention>
+  ~#job: "none in @ecosystem_json; its own first statement is this line (@lock)"
+  ~#voice: "the rule written in Spw, every mark doing one job (@lock)"
+  ~#gap: "absent from ecosystem.json, present in the ring, the lens table and cluster.json"
+&tealstripesvibes[vibe]{seed, mask, filters}(files)<hour>
+  ~#job: "none in @ecosystem_json"
+  ~#voice: "three seeds, each a mood (@vibe)"
+  ~#gap: "absent from ecosystem.json, present in the ring, the lens table and cluster.json"
+&wap_mom[periodical]{issues, figures, corrections}(files)<record>
+  ~#job: "A periodical of record about π and pie."
+  ~#voice: "Every sentence is meant. The periodical does not wink. (@room)"
+&smut_today[fiction]{today, letter, shelf}(script)<quiet>
+  ~#job: "none in @ecosystem_json; robots asks every crawler to stay away"
+  ~#voice: "its own Spw presets and parser (@smut_spw)"
+  ~#gap: "a second Spw grammar beside the workbench reader the other hosts carry"
+&autonomous_feedback[card]{kind, note, card}(script)<own_sites>
+  ~#job: "A note any website can take. A desk is kept only when the site asks for one."
+  ~#voice: "kinds and labels in @feedback_model"
+  ~#gap: "the job still offers a desk; the desk was retired on 2026-11-27"
+&lore_land[show]{book, serial, gifts}(pages)<reader>
+  ~#job: "A show that is also a book."
+  ~#voice: "what a gift does is said; the story stays open (@lore_page)"
+~doors[held]{boon_land, bane_land, bone_land, rpgwednesday_shop, trope_wiki, newyear_life, brainstorm_monster, spw_rest, spwashi_biz, spwashi_click}(files)
+  ~#why: "A held name is potential, not yet a place: a file of its own, never a redirect that would show who holds it (@cluster)."
+!hub[www]{redirect}(script)
+  ~#why: "site-hub-next acts only to send www to an apex; each of its answers spends the shared budget."
+
+#>edges
+~line[spw64]{spwashi_com ~> factshift_center, spwashi_com ~> spw_quest, spw_quest ~> factshift_center, factshift_center ~> spw_quest}
+  ~#why: "One lossless fragment form every peer reads (@set_ring spw64, @ecosystem_links toSpw64); the text never reaches a server."
+^ring[set]{attention_productions, mutex_buzz, tealstripesvibes, factshift_center, spw_quest, wap_mom, texture_website}
+  ~#why: "The ring gathers the set and says what a reader would carry from here to there (@set_ring)."
+  ~#gap: "carried by four of its seven hosts; spw.quest, factshift.center and wap.mom name it and do not show it"
+*payload[schema]{llms_txt, quest_json, specimens_json, now_json, ecosystem_json, feed_xml}
+  ~#why: "The same facts for agents, mirrored from a page; @routes gives the grammar."
+
+#>perspectives
+@reader{hold, pinch, scrub, copy, keep}
+@agent{llms_txt, payloads, query}
+@unfurler{og_image}
+@framing_host{embed, now}
+  ~#why: "Who an address is for decides whether it is a page, a payload, a picture or a frame (@visit audiences)."
+
+^"patterns"{
+  ~#note: "The architecture's recurring moves, each with its reason. A pattern marked partial is held by some hosts and not others."
+  drift_contract = `ground ~> carry ~> file ~> check. A copy that can drift is checked against its source, so the cluster's contract is its checks (@site_cluster carries).`
+  files_first = `=answer[file]{fixed} before !script[compute]: the shared %budget makes a fixed answer that runs a script a cost every host pays.`
+  one_stance_many_voices = `$kit carries the stance, tokens and runtime; each & host keeps its material, type and words. Sameness lives in the light and the marks, voice in the host.`
+  one_lossless_handoff = `#spw64 crosses every edge; a readable query form rides only where a script reads it (@routes grammar).`
+  place_answers_unasked = `a route answers with nothing asked of it; anything asked is seen by what answers or kept in the fragment (@routes grammar).`
+  teach_once = `partial: mutex.buzz folds its explanation for a returning reader and factshift.center's landmarks speak twice; the other hosts repeat theirs (@visit visit_and_return).`
+  say_once = `partial, and contradicted: the set says what a host is in five registries and twice in prose (findings ea-004, ea-008).`
+}[reg=facet]
+
+#>wonder_one_registry
+?["Which list says what the set is?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @ecosystem_json @set_ring @cluster @site_cluster
+  ~#hypothesis: "One registry owns membership and each host's line; the ring, the lens table and the site-cluster roles read it or are checked against it."
+  ~#expect: "ecosystem.json names 9, the ring 7, cluster.json 19 hosts, site-cluster.spw 3 roles, spw.quest's lens table 10; no two agree."
+  ~#probe(read)
+  !probe{ "Compare the five lists (findings ea-004) and name which one the others should follow." }
+  $%[registry.ecosystem_json, registry.cluster_json, registry.new_surface]
+}
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Read from the tree at 20a94dab4 on 2026-11-28; jobs quoted from ecosystem.json as carried to every door host.`
+
+# Handles: the set's own sources.
+@lock: ~"../../../workers/mutex-buzz/src/lock.spw"
+@ecosystem_json: ~"../../../workers/boon-land/assets/ecosystem.json"
+@cluster: ~"../../../workers/cluster.json"
+@site_cluster: ~"../../surfaces/site-cluster.spw"
+@set_ring: ~"../../../workers/lib/set-ring.js"
+@http: ~"../../../workers/lib/http.js"
+@carry: ~"../../../workers/lib/carry.js"
+@ecosystem_links: ~"../../../public/js/kernel/ecosystem-links.js"
+@canon: ~"../../../public/js/kernel/operator-detection.js"
+@joins: ~"../../language/dot-join.spw"
+
+# Handles: where each host keeps its words.
+@quest_addresses: ~"../../../workers/spw-quest/src/addresses.js"
+@attention_vocabulary: ~"../../../workers/attention-productions/src/vocabulary.js"
+@texture_vocabulary: ~"../../../workers/texture-website/src/vocabulary.js"
+@vibe: ~"../../../workers/tealstripesvibes/src/vibe.js"
+@room: ~"../../../workers/wap-mom/src/room.js"
+@smut_spw: ~"../../../workers/smut-today/src/spw.js"
+@feedback_model: ~"../../../workers/autonomous-feedback/src/model.js"
+@lore_page: ~"../../../about/domains/lore.land/index.html"
+
+# Handles: sibling caches.
+@routes: ~"../routes-and-payloads-2026-11.spw"
+@visit: ~"../visit-anatomy-2026-11.spw"
+@loops: ~"../behavior-loops-2026-11.spw"

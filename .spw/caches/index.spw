@@ -177,6 +177,7 @@
 @set_marks_render_brief_2026_11: ~"./set-marks-render-brief-2026-11.spw"  # prime: the set's marks and share pictures as a brief an image model can render: one silhouette per site, one material per site, one light from the upper left for all, no lettering; what each host lacks (seven share cards, autonomous.feedback, the ten doors); paste-ready prompts per site; where renders land and how one constant re-versions every og:image
 @routes_and_payloads_2026_11: ~"./routes-and-payloads-2026-11.spw"  # prime: routes and payloads across the set: a four-part address grammar (route a place, query what a script must see, fragment private page state, payload for agents; a switch is none of them), every route per host, nine findings led by spw.quest rooms served as files that drop their query, five ranked changes (Hear into Display before 20a94dab4 is pushed), and eight checks
 @visit_anatomy_2026_11: ~"./visit-anatomy-2026-11.spw"  # audit: 93 pages measured; verbosity is restatement (host pages re-describe hosts in a second voice, quote none of their own job lines, and drift), agent facts on reader pages, apparatus that never folds on return; entertainment and occupation per host; what a revisit meets; which regions theme and share; five proposals led by host pages as references
+@ecosystem_in_spw_2026_11: ~"./ecosystem-in-spw-2026-11/index.spw"  # audit directory: the theory behind the copy (18 principles, 3 sensed), ten kinds of reference and five registries that disagree, the statements, blocks and expressions the ecosystem is written in (records with prose reasons, flat page handles, tight dots as siblings), and the whole set written in Spw after mutex.buzz's lock.spw; 14 findings, 6 proposals, 5 checks
 
 operation = "align"
 fixity = "tending"
@@ -294,6 +295,7 @@ fixity = "tending"
   set_marks_render_brief_2026_11 = @set_marks_render_brief_2026_11
   routes_and_payloads_2026_11 = @routes_and_payloads_2026_11
   visit_anatomy_2026_11 = @visit_anatomy_2026_11
+  ecosystem_in_spw_2026_11 = @ecosystem_in_spw_2026_11
 }[reg=facet]
 
 ^"cache_rules"{

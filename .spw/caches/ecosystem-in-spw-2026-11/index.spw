@@ -1,0 +1,78 @@
+#>ecosystem_in_spw_2026_11
+#:audit #!copy #!references #!nesting #!architecture
+#:index #!cache
+
+expression = ^ecosystem[reasons]{copy, references, nesting}<apparent>
+
+summary = #[
+  `The ecosystem is written in Spw as records whose reasons are
+    prose: 52 percent of the tree sits in strings, and its own marks
+    mostly do bookkeeping.`,
+  `Its references point inward (286 of 7,957 citations reach a
+    page), 44 percent of declared handles go unused, and five
+    registries disagree about what the set is.`,
+  `Its page handles are flat labels (912 of 914 never nest), and a
+    third use tight dots for siblings, which its own join theory
+    refuses.`,
+  `The pattern that makes reasons apparent already exists in
+    mutex.buzz's lock.spw. architecture.spw writes the whole set
+    that way; findings.spw ranks what would spread it.`,
+][reg=set]
+
+contents = #[
+  ~"./architecture.spw",
+  ~"./copy-theory.spw",
+  ~"./references.spw",
+  ~"./nesting.spw",
+  ~"./findings.spw",
+][reg=set]
+
+^"the_set_in_one_expression"{
+  ~#note: "The architecture as one nested line, three braces deep: the ground, the substrate, the subjects with their concepts, the held names, and who looks. architecture.spw unfolds each part with its reason."
+  ecosystem = ^set[one_language]{
+    .spwashi_com[source]{routes, runtime, spw_tree, plans}<atlas>,
+    $kit[workers_lib]{stance, shell, carry, peer_kit, ring},
+    &hosts[subjects]{spw_quest<language>, factshift_center<physics>, attention_productions<frame>, texture_website<your_words>, mutex_buzz<attention>, tealstripesvibes<hour>, wap_mom<record>, smut_today<quiet>, autonomous_feedback<own_sites>, lore_land<reader>},
+    ~doors[held]{boon_land, bane_land, bone_land, rpgwednesday_shop, trope_wiki, newyear_life, brainstorm_monster, spw_rest, spwashi_biz, spwashi_click},
+    @perspectives{reader, agent, unfurler, framing_host}
+  }<apparent>
+  why = `Commas hold company here because the parts stand beside each other; each host's concept is its job in one word; the doors are potential because a held name is not yet a place. Read aloud, the line is the set's architecture.`
+}[reg=facet]
+
+^"reading_order"{
+  first = `architecture.spw: the set said statement by statement, a mark per job and a reason beneath each, with its gaps marked where the set disagrees with itself.`
+  then = `copy-theory.spw (why the words are as they are), references.spw (how the parts point at each other), nesting.spw (what shapes the statements, blocks and expressions take).`
+  last = `findings.spw: fourteen findings in the audit shape, six proposals, five checks.`
+  siblings = `@routes (addresses and payloads) and @visit (reader, agent, return, theme, share) were written the same day; this directory refers to them rather than restating them.`
+}[reg=facet]
+
+^"sensed"{
+  ~#note: "Instruments run on 2026-11-28 before any reading. Gate: AGENTS.md Open first and Sense first."
+  copy_accessor = `audit:copy:accessor: 214 pages, 412 units, 153 with an expression, 189 triple, 223 nested, 70 unclustered on 14 routes.`
+  language = `ecology:language: 787 .spw files, 5,371 expression attributes in 1,201 HTML files, an unknown operator state 145 times, 191 owner claims, 155 probe_ref, 140 hypotheses.`
+  structure = `audit:page-structure: 212 routes, no unbalanced tags, raw capsules or heading skips; 233 script-only affordances.`
+  integrity = `spw:integrity: 7,963 references across 520 surfaces, all resolving (run with the routes cache).`
+  workers = `check:workers: 20 units, 19 hosts, green.`
+  scratch = `A scratch reader counted statement kinds, nesting depth, prose share, handle use, reference targets, expression templates and joins; it is not committed (findings k1 proposes it).`
+}[reg=facet]
+
+^"holds"{
+  owners = `Copy is each host's; the theory of copy is the conventions'; the language is the workbench's, read here and never edited. Operators follow the runtime canon in public/js/kernel/operator-detection.js.`
+  opens = `No new data-spw-* family, no package, no page or worker edit. One new annotation is proposed, not adopted: ~#why beneath the statement it explains (findings p5).`
+  structure = `A directory because the audit is one pass-family with five faces; one index, five files, registered once in the caches index (cache rule r1).`
+}[reg=facet]
+
+^"stream"{
+ >>[2026-11-28 12:11] audit — measured the authored .spw tree and every route's handles, read the copy theory from its owners and the hosts' rooms, mapped ten kinds of reference and five registries, and wrote the set in Spw, statement by statement, after mutex.buzz's lock.
+}
+
+~#taste: "A reason belongs beside its statement, and a statement's first character should say what job it does."
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `The creator, 2026-11-28: "I'd like a comprehensive cache directory auditing the spwashi.com ecosystem for the theory behind the copy, references, and nested expressions/blocks/statements; aim to make the patterns and reason of the ecosystem architecture more apparent via Spw".`
+
+# Handles.
+@routes: ~"../routes-and-payloads-2026-11.spw"
+@visit: ~"../visit-anatomy-2026-11.spw"
