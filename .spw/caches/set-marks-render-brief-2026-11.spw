@@ -1,0 +1,77 @@
+# The set's marks and share pictures, as a brief an image model can render (2026-11-28) — prime
+#
+# The creator: "I'm interested in revising the theory of the icons to ask GPT to
+# render the assets that are missing." Read from the set's eight install marks
+# at 512 px, the three share pictures that exist (spwashi.com, lore.land,
+# factshift.center), each worker's head lines, and the lighting rule the set
+# took on 2026-11-27 (@kit_plan, "the seven install marks use upper-left light
+# with material-specific shading").
+#
+# Until now a mark was a render this repository drew (png.js, app-icon.svg) and
+# a share picture was a crop of a studio render (home-og-card.spw). This keeps
+# both and adds a third way: a written brief an image model renders, which a
+# person reviews and the carries install. The brief is the theory said so a
+# model can follow it; the review is where taste stays.
+
+#>set_marks_render_brief_2026_11
+#:prime #!marks #!share #!icons #!workers #!render
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@kit_plan: ~"../../.agents/plans/workers-wonder-kit/PLAN.md"
+@home_card: ~"../../public/images/assets/illustrations/home-og-card.spw"
+@versions: ~"../../workers/lib/http.js"
+@factshift_manifest: ~"../../workers/factshift-center/src/manifest.js"
+@art_direction: ~"./home-renovation-2026-11.spw#folio_physics"
+
+operation = "prime"
+fixity = "experimental"
+expression = ^marks[render]{silhouette.material.light}<brief>
+
+^"theory"{
+  ~#note: "Three things make a mark one of the set's; a share picture is the same three, given room."
+  silhouette = `One shape per site, taken from what the site does, never a letter of its name: spw.quest the frame mark #>, factshift.center a plus in a framed square (a node added to a frame), attention.productions a viewfinder, texture.website a weave, mutex.buzz a hexagon cut in three (one lock, three holds), wap.mom π, tealstripesvibes diagonal stripes, smut.today a target. The shape is read at 48 px on a launcher, so it is one solid figure with at most two inner strokes.`
+  material = `One medium per site, from the site's own subject: Quest's cream enamel on teal, factshift's slate tile on oxblood, attention's plum glass, texture's woven cloth, mutex's amber resin on dark wood, wap.mom's letterpress ink on cream stock, tealstripes' lacquered stripes, smut.today's coral on wine felt. The material is the site's voice; the set's sameness is in the light.`
+  light = `One soft key light from the upper left at about 45 degrees: a highlight along upper-left edges, a short soft shadow toward the lower right, a faint emboss. No gloss streaks, no rim light, no second source. This is the rule that makes eight marks one set on a home screen.`
+  field = `Full bleed, square, no border and no rounded corners (the launcher rounds them), the figure centred inside a circle 80 percent of the side (the maskable safe circle), the field one colour of the site's palette with a gentle falloff toward the lower right.`
+  words = `No lettering in a mark or a share picture. A share card's words are its og:title and og:description, which x.com and the others print under the picture; letters in the picture misspell, crop and do not translate.`
+  share = `A share picture is the mark as a physical object made of the site's material, in a quiet scene of that material, at 1200 by 630: the object left of centre, room to the right, everything that matters inside the middle 1100 by 520 (x.com shows a large card at 2:1 and trims the edges). The same light. The studio's art (papergami, laminated folios, cut paper, washes) is the scene's ground when the site has no medium of its own.`
+  review = `A person looks at every render at its real sizes before it is installed: 48 and 192 px for a mark, the maskable crop at 512, the share card at 600 by 315 beside the site's title. A render that fails at 48 px is redrawn, not sharpened.`
+}
+
+^"missing"{
+  ~#note: "What each host lacks, 2026-11-28. Marks exist for the eight install sites; share pictures exist for spwashi.com, lore.land and factshift.center."
+  share_cards = #[
+    `spw.quest (its answer pages use the 512 mark as a summary card; the guide names none)`,
+    `attention.productions`, `texture.website`, `mutex.buzz`, `wap.mom`, `smut.today`,
+    `tealstripesvibes.com (it names an SVG, which x.com does not show; a PNG default for the host)`,
+  ][reg=set]
+  marks_and_cards = #[
+    `autonomous.feedback (no mark, no card)`,
+    `the ten door hosts (boon.land, bane.land, bone.land, rpgwednesday.shop, trope.wiki, newyear.life, brainstorm.monster, spw.rest, spwashi.biz, spwashi.click): a favicon each, no mark, no card; their silhouettes and materials are the creator's to name before any brief`,
+  ][reg=set]
+}[reg=facet]
+
+^"prompts"{
+  ~#note: "Paste the preamble, then one site's line. Ask for PNG. Marks at 1024 square (the carries scale to 512, 192, 180, 96, 32); share cards at 1536 by 804 or larger, cropped to 1200 by 630 on intake."
+  preamble_mark = `Square app icon, 1024 by 1024 pixels, full bleed. One centred emblem filling about 60 percent of the square and staying inside a centred circle 80 percent of the width. Lit by one soft key light from the upper left at 45 degrees: soft highlight on upper-left edges, short soft shadow toward the lower right, a faint emboss, fine tactile grain. No text or letters, no border, no rounded corners, no gloss streaks, no second light, no background scene.`
+  preamble_share = `Wide social preview image, 1536 by 804 pixels (1.91:1). The emblem below made physical in its material, set left of centre in a quiet scene of the same material, with calm space to the right. Keep everything important inside the middle 92 by 82 percent. Lit by one soft key light from the upper left at 45 degrees with soft shadows toward the lower right. Tactile, handmade, slightly papery, photographed straight on. No text, letters, logos or watermarks.`
+  spw_quest = `Emblem: the two-character mark #> (a hash and a right-pointing chevron) in raised cream enamel on deep teal. Scene: the mark as a cream enamel tile resting on a deep teal desk among a few loose cut-paper brackets { } [ ] ( ) < > in cream and teal.`
+  attention_productions = `Emblem: a camera viewfinder, a rounded rectangle with rule-of-thirds lines, a small lime focus ring in the upper right third and a slider with a lime knob beneath, in plum smoked glass. Scene: the viewfinder as a plum glass plate standing on a dark stage floor, a single warm spotlight pool behind it.`
+  texture_website = `Emblem: a tight basket weave of sage green and natural linen strips with one rust red band across the lower third. Scene: a swatch of that woven cloth laid on a cutting mat beside two smaller swatches, one risograph-printed and one holographic foil.`
+  mutex_buzz = `Emblem: an amber resin hexagon cut horizontally into three bars, on dark walnut. Scene: three amber resin bars stacked into the hexagon on a walnut bench, a fourth bar set aside, waiting.`
+  wap_mom = `Emblem: the Greek letter pi letterpressed in deep brown-black ink into thick cream cotton stock. Scene: a cream letterpress card with a debossed pi beside a slice of pie on a plain plate and a pencil, on warm linen.`
+  tealstripesvibes = `Emblem: bold diagonal stripes from lower left to upper right, alternating lacquered teal, deep green and cream. Scene: a lacquered tile of those stripes leaning on a cream wall, its stripes catching the light.`
+  smut_today = `Emblem: a target of two coral rings and a coral centre on dark wine felt. Scene: the coral target as a felt badge pinned to wine velvet beside an old paperback lying closed, its cover blank.`
+  autonomous_feedback = `Emblem (a proposal; the creator names it): a folded paper note with one corner turned up, cream paper on muted slate blue. Scene: that note resting on a slate desk beside a closed envelope.`
+}[reg=facet]
+
+^"intake"{
+  ~#note: "So a render lands in one place and the next redraw is one constant."
+  where = `Each render goes to its unit's artwork, beside the sources it replaces: workers/<unit>/artwork/share.png (the factshift-center precedent) and, for a new mark, artwork/icon-1024.png. Raw renders wait in public/images/renders/_raw/<date>-gpt/, which git ignores, until a person has looked at them at size.`
+  wiring = `A unit with a new share picture adds an og:image head line through socialImage() in workers/lib/http.js, with og:image:width 1200, height 630, type image/png and an alt that says what the picture shows; twitter:card becomes summary_large_image. Its carry copies the file into assets, and check:workers holds the head line.`
+  version = `When pictures change, bump SOCIAL_IMAGE_VERSION in workers/lib/http.js once; every og:image's address changes with it, and x.com fetches the new picture.`
+}[reg=facet]
+
+~#taste: "The light is the set's signature; the material is each site's voice; the words stay in the card's title, where they can be read."
