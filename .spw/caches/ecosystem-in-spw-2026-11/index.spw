@@ -25,6 +25,7 @@ contents = #[
   ~"./references.spw",
   ~"./nesting.spw",
   ~"./findings.spw",
+  ~"./tight-dots.spw",
 ][reg=set]
 
 ^"the_set_in_one_expression"{
@@ -42,7 +43,7 @@ contents = #[
 ^"reading_order"{
   first = `architecture.spw: the set said statement by statement, a mark per job and a reason beneath each, with its gaps marked where the set disagrees with itself.`
   then = `copy-theory.spw (why the words are as they are), references.spw (how the parts point at each other), nesting.spw (what shapes the statements, blocks and expressions take).`
-  last = `findings.spw: fourteen findings in the audit shape, six proposals, five checks.`
+  last = `findings.spw: fourteen findings in the audit shape, six proposals, five checks. tight-dots.spw: the 323 cases behind ea-003, each read, for the creator's ruling.`
   siblings = `@routes (addresses and payloads) and @visit (reader, agent, return, theme, share) were written the same day; this directory refers to them rather than restating them.`
 }[reg=facet]
 

@@ -45,6 +45,8 @@ contents = #[
     gap = `The language's most teachable distinction, company against order against one name, is contradicted in its own house.`
     falsification = `If the creator means tight dots as facets of one practice, the rule in @joins is what should change, not the handles.`
     where = ~"./nesting.spw#expressions"
+    report = ~"./tight-dots.spw"
+    status = `reported 2026-11-28: 299 of 323 read as more than one part; the reader takes each as one identifier; awaiting the ruling`
   }[reg=facet]
   ea_004 = .{
     claim = `Five registries say what the set is, and none owns the others.`
@@ -149,7 +151,7 @@ contents = #[
 ^"checks"{
   k1_corpus_shape = `A zero-dependency sensor printing this audit's measures for the .spw tree and route handles (statement kinds, deepest nesting, prose share, unused handles, expression templates, leading marks, reason fields). Headline on green, rows on failure. Scripts hold measurements and caches hold judgments (cache rule r2).`
   k2_registry_agreement = `check:workers compares ecosystem.json, SET, cluster.json and spw.quest's lens hosts, and names each difference that no allow-list explains.`
-  k3_join_report = `audit:copy:accessor reports route handles whose body is three or more tight dots, as a list for the creator, not a failure.`
+  k3_join_report = `audit:copy:accessor reports route handles whose body is three or more tight dots, as a list for the creator, not a failure. The first list is tight-dots.spw.`
   k4_host_rule_present = `check:workers asserts that each page-serving unit has a host rule .spw whose frame names its host and whose citations resolve (spw:integrity already follows them).`
   k5_handles_in_use = `The structural pre-commit check reports declared handles unused in the body of a new or touched .spw file.`
 }[reg=facet]

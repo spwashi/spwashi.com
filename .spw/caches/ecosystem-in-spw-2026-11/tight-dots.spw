@@ -1,0 +1,553 @@
+#>tight_dots_report
+#:audit #!joins #!handles #!report
+
+expression = ?joins[tight_dots]{company, order, path, name}<ruling>
+
+summary = #[
+  `323 route handles (318 distinct, on 62 routes) write their body
+    as three or more tight dots. The pinned reader takes each body
+    as one identifier: to every tool, {sharp.soft.rich} is one part
+    named sharp.soft.rich.`,
+  `Read by their words: 189 hold company (commas), 100 an order
+    (semicolons), 10 a path (~>), 1 a nesting, 13 are one name or
+    one phrase, 10 are unclear. 299 of 323 mean more than one part.`,
+  `The ruling is the creator's: move the handles to the join their
+    words mean, or let the join rule admit a practice named by its
+    parts. The crux is the rule's own example, {mill.laminate.cure},
+    which is a process.`,
+  `Every reading here is a proposal. The list below is the
+    evidence, grouped by route with its line, for the ruling to be
+    made case by case or by family.`,
+][reg=set]
+
+contents = #[
+  ~"./tight-dots.spw#method",
+  ~"./tight-dots.spw#readings",
+  ~"./tight-dots.spw#crux",
+  ~"./tight-dots.spw#options",
+  ~"./tight-dots.spw#cases",
+][reg=set]
+
+^"method"{
+  found = `Every data-spw-semantic-expression on a route's index.html (outside workers, design and public) whose body is a word followed by two or more .word segments, the measure behind findings ea-003. Line numbers are the host element's line on 2026-11-28.`
+  reader = `The site's pinned reader (public/js/semantic/spw-workbench-reader.js) tokenizes {sharp.soft.rich} as IDENTIFIER "sharp.soft.rich"; {sharp, soft, rich} as three identifiers with COMMA; {reproduce; measure; repair} with CONNECTOR ";"; {source ~> tokens ~> ast} with CONNECTOR "~>". Every join form a migration would need already reads, with no diagnostics.`
+  readings = `C company: parts beside each other, any order (comma). O order: steps, stages or a schedule (semicolon). P path: each becomes the next (~>). N one name or one phrase: tight dots are honest. X nesting: one part inside the next. U unclear: the words do not decide it. Assigned by reading each handle's words in its place; they are this audit's, not the creator's.`
+}[reg=facet]
+
+^"readings"{
+  totals = `C 189 · O 100 · P 10 · N 13 · U 10 · X 1`
+  by_family = #[
+    `fields 67: C 46, O 17, P 2, U 1, X 1`,
+    `topics 55: C 43, P 6, O 4, N 2`,
+    `recipes 51: C 28, O 19, U 3, N 1`,
+    `play 32: C 17, O 14, U 1`,
+    `other 24: C 13, O 9, U 2`,
+    `spw_and_workbench 24: C 15, O 7, U 1, N 1`,
+    `search_and_pedagogy 19: N 8, O 7, C 4`,
+    `tools 17: C 7, O 6, P 2, U 2`,
+    `about 14: O 7, C 6, N 1`,
+    `home 13: C 7, O 6`,
+    `membership 7: O 4, C 3`,
+  ][reg=set]
+  where_order_lives = `Order clusters where the site describes practice: the season and holiday handles on /recipes/ (ink; write; release; coda), workflows on /about/domains/spw.quest/ (mount; doctor; guide), learning loops on /topics/pedagogy/ and /topics/search/ (notice; name; gather; compare; compose; publish; return), the workbench's repair loop, and staged theories in /topics/fields/ (search; tame; forget; return).`
+  where_company_lives = `Company is the default for catalogs and atlases: /topics/ (sigils, braces, projections), the fields' principles (divergence, curl, field), recipe clusters (oil, lemon, herb), tool references (material, light, palette).`
+  where_paths_live = `Paths are causal chains in the sciences and in the parser: atp ~> coupling ~> work, donor ~> acceptor ~> gradient, mold ~> enzyme ~> fermentation, source ~> tokens ~> ast.`
+}[reg=facet]
+
+^"crux"{
+  the_rules_own_example = `@joins gives {mill.laminate.cure} as the model of one identifier, and it appears twice on routes (/about/domains/spw.quest/, /topics/software/spw/). Read by its words it is a process: mill, then laminate, then cure. The rule's example is the ambiguity in miniature: is a practice named by its stages one name, or a schedule?`
+  phrases = `Nine of the thirteen N cases (eight phrases, one of them on two routes) are sentences written with dots, and each carries a relation word Spw has a mark for: picture.then.formalism (then is ;), curiosity.to.output (to is ~>), subject.and.partner (and is ,), remember.by.handle, miss.teaches.term, artifact.makes.return, place.changes.behavior, prep.before.fire. As phrases they are honest one-identifier names; as Spw they spell a join in English instead of using the join.`
+  nesting = `principle[nested_systems]{family.community.culture}<context> names a nesting (family inside community inside culture). Neither a comma nor a semicolon says that; a nested body does: culture{community{family}}.`
+  other_slots = `Twelve of the cases also use tight dots in the subject or mode (cheese.bread[occasion], bread.pastry[culture], loop[budget.pantry], hold[seed.season.table], beat[unary.pair.season]). The ruling would apply there too, and is out of this report's count.`
+  stale_note = `@joins forms ordinal says the default lexer drops the semicolon. The pinned reader keeps it as a connector (method reader), so that note is stale and the order migration has no reader blocker.`
+  teaching = `spw.quest's guide tells readers: joins stay distinct, so a comparison can say which relation moved. On the canvas and in a pivot, each of these 323 bodies is one part today, so no relation can move.`
+}[reg=facet]
+
+^"options"{
+  by_meaning = .{
+    rule = `Each handle takes the join its words mean: 189 to commas, 100 to semicolons, 10 to ~>, the nesting to a nested body; the 13 names and phrases stay; the 10 unclear go to the creator one by one.`
+    examples = #[`cheese[occasion]{sharp, soft, rich}`, `workbench[improvement]{reproduce; measure; repair}`, `proof[parser]{source ~> tokens ~> ast}`, `principle[nested_systems]{culture{community{family}}}<context>`][reg=set]
+    cost = `Edits on 62 routes, migrated cluster by cluster (@copy_accessor clustered_update), each with manifest:staged, since the expression manifest plans layout from the tokens (@joins house). The canvas and the pivot gain parts to move.`
+    keeps = `@joins as written, and the guide's promise that joins stay distinct.`
+  }[reg=facet]
+  practice_names = .{
+    rule = `@joins admits a third meaning for tight dots inside a body: a practice named by its parts, one identifier on purpose (mill.laminate.cure as the craft's name). The handles stay.`
+    cost = `One edit to @joins; the refuse rule and the eat-pray-love example are rewritten. Every tool keeps reading one part per body, so company and order stay invisible in page handles.`
+    keeps = `Every route as it is.`
+  }[reg=facet]
+  hybrid = .{
+    rule = `Order and paths move (110 handles, where sequence is the meaning and the reader can show it); company may stay tight as a practice's name or move to commas family by family; phrases stay.`
+    cost = `About a third of the edits of by_meaning, chosen where a join carries the most meaning.`
+  }[reg=facet]
+}[reg=facet]
+
+#>wonder_tight_dots_ruling
+?["Which way do tight dots inside a page handle's body read?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @joins @copy_accessor
+  ~#hypothesis: "Most of these bodies list parts, and a reader of the language learns more from a handle whose join says company or order than from one that names a practice."
+  ~#expect: "299 of 323 read as more than one part; the reader takes each as one identifier; the rule's own example is a process."
+  ~#probe(read)
+  !probe{ "Read the cases below by family; rule by_meaning, practice_names or hybrid, and name any family that takes the other way." }
+  $%[joins.by_meaning, joins.practice_names, joins.hybrid]
+}
+
+^"cases"{
+  ~#note: "reading · handle · line. Grouped by route in tree order."
+  home = #[
+    `C · components[discover]{image.route.region} · /:628`,
+    `O · concepts[atlas]{discover.use.extend} · /:1246`,
+    `O · attention[posture]{self.local.global} · /:1388`,
+    `O · operator[handle]{address.probe.commit} · /:1402`,
+    `O · climate[reading]{orient.anchor.offer} · /:1430`,
+    `C · town[atlas]{place.rule.guide} · /:1444`,
+    `O · proof[card]{claim.evidence.action} · /:1458`,
+    `C · atlas[integration]{loop.category.behavior.tool} · /:1978`,
+    `O · pantry[loop]{scarcity.substitute.trade} · /:2016`,
+    `C · recipe[category]{technique.scene.prompt} · /:2021`,
+    `C · svg[behavior]{path.field.handoff} · /:2026`,
+    `C · css[behavior]{state.charge.gesture} · /:2031`,
+    `C · character[hook]{pressure.voice.proof} · /:2036`,
+  ][reg=set]
+  about = #[
+    `C · factoid[discovery]{material.process.screenshot} · /about/:1614`,
+    `O · attention[analytical]{convert.name.decide}<asset> · /about/:1661`,
+  ][reg=set]
+  about_domains_spw_quest = #[
+    `O · quest[spw]{mount.doctor.guide} · /about/domains/spw.quest/:43`,
+    `O · quest[spw]{mount.doctor.stop}<guide> · /about/domains/spw.quest/:49`,
+    `O · quest[install]{choose.copy.run}(root)<doctor> · /about/domains/spw.quest/:52`,
+    `C · quest[start]{shell.claude.codex}<mount> · /about/domains/spw.quest/:74`,
+    `O · quest[start]{choose.copy.run}(root)<doctor> · /about/domains/spw.quest/:79`,
+    `N · board[workshop]{mill.laminate.cure} · /about/domains/spw.quest/:156`,
+    `O · quest[agent]{try.check.refuse}(sensor)<map> · /about/domains/spw.quest/:199`,
+  ][reg=set]
+  about_domains_texture_website = #[
+    `C · studio[material]{address.ladder.pivot} · /about/domains/texture.website/:43`,
+    `C · ~prompt[address]{material.relation.ladder}<midjourney> · /about/domains/texture.website/:49`,
+  ][reg=set]
+  about_domains_wap_mom = #[
+    `C · periodical[pi]{issue.figure.uses} · /about/domains/wap.mom/:43`,
+    `C · wap[periodical]{pi.pie.e}(issue)<record> · /about/domains/wap.mom/:49`,
+  ][reg=set]
+  about_plans = #[
+    `O · plans[production]{seed.frame.anchor}<strategic> · /about/plans/:302`,
+  ][reg=set]
+  care = #[
+    `C · care[handle]{state.practice.toward.witness}<form> · /care/:88`,
+    `O · care[handle]{choose.fill.say.type}<form> · /care/:93`,
+  ][reg=set]
+  contact = #[
+    `C · contact[inquiry]{name.context.need.constraint} · /contact/:103`,
+  ][reg=set]
+  curriculum = #[
+    `C · curriculum[map]{mechanism.analogy.boundary} · /curriculum/:72`,
+  ][reg=set]
+  holidays_costuming = #[
+    `O · way[regard]{appear.affirm.stay.learn}(costuming)<perspective> · /holidays/costuming/:57`,
+    `C · costume[sheet]{appeared.affirms.source.stayed.learning}(costuming)<regard> · /holidays/costuming/:70`,
+  ][reg=set]
+  membership = #[
+    `C · membership[return]{depth.loop.evidence} · /membership/:176`,
+    `O · loop[reference]{cite.archive.clarify} · /membership/:183`,
+    `C · loop[kitchen]{category.scene.host} · /membership/:188`,
+    `O · loop[economics]{budget.trade.sprint} · /membership/:193`,
+    `C · loop[behavior]{svg.css.gesture} · /membership/:198`,
+    `O · loop[character]{hook.sheet.cast} ~ play[character]{hook.sheet.cast} · /membership/:203`,
+    `O · loop[creative]{prompt.artifact.publish} · /membership/:208`,
+  ][reg=set]
+  open = #[
+    `O · document[spw]{parse.room.export}<local> · /open/:61`,
+  ][reg=set]
+  play = #[
+    `C · play[catalog]{campaign.tool.not-yet-game} · /play/:179`,
+    `O · soup[system]{base.integrate.serve} · /play/:228`,
+    `C · play[integration]{recipe.svg.tool.character} · /play/:372`,
+    `C · play[recipe]{technique.prop.festival} · /play/:379`,
+    `C · play[svg]{bubble.token.silhouette} · /play/:384`,
+    `C · play[css]{charge.state.cauldron} · /play/:389`,
+    `O · play[character]{hook.sheet.cast} ~ loop[character]{hook.sheet.cast} · /play/:394`,
+  ][reg=set]
+  play_rpg_wednesday = #[
+    `C · trope[ingredient]{dose.timing.service} · /play/rpg-wednesday/:246`,
+    `O · cadence[play]{close.reflect.produce} · /play/rpg-wednesday/:289`,
+    `O · analog[worldbuilding]{study.play.return} · /play/rpg-wednesday/:315`,
+    `O · image[publishing]{render.session.memory} · /play/rpg-wednesday/:353`,
+    `O · soup[topic]{base.integrate.serve} · /play/rpg-wednesday/:425`,
+    `C · pie[attention]{background.motion.service} · /play/rpg-wednesday/:435`,
+    `C · boonwap[prototype]{ar.story.restaurant} · /play/rpg-wednesday/:440`,
+    `C · language_evolution[posture]{linguistics.storytelling.communication} · /play/rpg-wednesday/:732`,
+    `O · boonhonk[cluster]{pressure.associate.name} · /play/rpg-wednesday/:775`,
+    `C · concept_matrix[palette]{mark.layer.orbit} · /play/rpg-wednesday/:778`,
+    `O · dimension_rail[concept]{select.read.shift} ~ rail[dimension]{select.read.shift} · /play/rpg-wednesday/:781`,
+    `C · matrix[concept]{slot.mark.orbit} · /play/rpg-wednesday/:809`,
+    `C · topic[rigor]{route.evidence.limit} · /play/rpg-wednesday/:824`,
+    `C · render[packet]{light.palette.material} · /play/rpg-wednesday/:829`,
+    `O · canon[promote]{repeat.cite.share} · /play/rpg-wednesday/:834`,
+    `C · investor[proof]{audience.offer.evidence} · /play/rpg-wednesday/:845`,
+    `O · storyboard[copy]{panel.layout.handoff} · /play/rpg-wednesday/:1085`,
+    `C · boonwap[protagonist]{ar.story.gustation} · /play/rpg-wednesday/:1172`,
+    `C · bonewap[scientist]{trope.magic.invent} · /play/rpg-wednesday/:1187`,
+    `O · joke[prep]{hide.reveal.reuse} · /play/rpg-wednesday/:1207`,
+    `U · mime[faction]{oppose.trigger.protect.person} · /play/rpg-wednesday/:1245`,
+  ][reg=set]
+  play_rpg_wednesday_library = #[
+    `O · library[analog]{study.quest.play} · /play/rpg-wednesday/library/:78`,
+    `C · garden[memory]{mix.tend.plant} · /play/rpg-wednesday/library/:313`,
+    `O · trail[attention]{follow.replay.share} · /play/rpg-wednesday/library/:314`,
+  ][reg=set]
+  play_rpg_wednesday_world = #[
+    `O · world[analog]{promote.test.play} · /play/rpg-wednesday/world/:67`,
+  ][reg=set]
+  projects = #[
+    `U · projects[lineage]{tag.fit.learner}<record> · /projects/:125`,
+  ][reg=set]
+  projects_folios = #[
+    `O · folio[practice]{paint.seal.repaint}<artifact> · /projects/folios/:41`,
+  ][reg=set]
+  projects_spw_workbench = #[
+    `O · workbench[mount]{parse.run.answer}<tool> · /projects/spw-workbench/:41`,
+    `C · workbench[direction]{kernel.policy.slots}<align> · /projects/spw-workbench/:90`,
+    `C · kernel[separation]{seed.policy.tokens}<align> · /projects/spw-workbench/:95`,
+    `C · workbench[issues]{digraph.escape.slot}<audit> · /projects/spw-workbench/:122`,
+    `O · corpus[parse]{clean.error.degrade}<audit> · /projects/spw-workbench/:127`,
+    `C · workbench[backlog]{seed.cli.lsp.contracts}<handoff> · /projects/spw-workbench/:163`,
+  ][reg=set]
+  projects_spwashi_com = #[
+    `O · site[surface]{write.publish.check}<person> · /projects/spwashi-com/:41`,
+    `O · site[practice]{write.measure.claim}<record> · /projects/spwashi-com/:83`,
+  ][reg=set]
+  recipes = #[
+    `O · recipe[cook]{mise.timing.execution} · /recipes/:124`,
+    `C · recipe[theory]{flavor.chemistry.grammar} · /recipes/:133`,
+    `C · recipe[garden]{soil.companion.season} · /recipes/:142`,
+    `C · recipe[hospitality]{service.pacing.room} · /recipes/:151`,
+    `O · cauldron[recipe]{collect.return.cast} · /recipes/:193`,
+    `C · sensory[dimensions]{appetizer.service.bake} · /recipes/:195`,
+    `O · agriculture[process]{soil.seed.product.factoid} · /recipes/:201`,
+    `O · inline[vocab]{tag.collect.project} · /recipes/:224`,
+    `C · technique[shopping-list]{prompt.character.scene} · /recipes/:250`,
+    `C · family[nutrition]{plan.preference.recover} · /recipes/:272`,
+    `C · batch[base]{portion.share.freeze}(family-table) · /recipes/:277`,
+    `C · byproduct[magic]{recover.realm.character} · /recipes/:283`,
+    `C · meal.cluster[planning]{list.character.route} · /recipes/:290`,
+    `C · romance[fantasy]{freshen.attention.service} · /recipes/:296`,
+    `C · cheese.bread[occasion]{texture.preference.service} · /recipes/:308`,
+    `C · appetizer[service]{arrival.preference.skill} · /recipes/:314`,
+    `O · bread.pastry[culture]{proof.layer.remember} · /recipes/:321`,
+    `C · cuisine[base]{mastery.palette.staple} · /recipes/:328`,
+    `C · recipe[genre]{mise.reduce.ferment.share} · /recipes/:372`,
+    `C · classic[pivot]{amount.story.screenshot} · /recipes/:390`,
+    `C · sauce[classic]{consistency.pivot.rehearse} · /recipes/:436`,
+    `O · stock[recovery]{bones.trim.simmer} · /recipes/:443`,
+    `O · snack[rotation]{crunch.dip.return} · /recipes/:450`,
+    `C · bread.cheese[occasion]{share.texture.pause} · /recipes/:457`,
+    `C · prep[trope]{ingredient.character.dialogue} · /recipes/:474`,
+    `C · cheese[occasion]{sharp.soft.rich} · /recipes/:500`,
+    `O · pastry[attention]{frame.fill.reveal} · /recipes/:510`,
+    `U · character[art]{context.hydrate.scene} · /recipes/:517`,
+    `C · dialogue[bubble]{intent.timing.repair} · /recipes/:527`,
+    `N · mise[practice]{lower.search.cost} · /recipes/:540`,
+    `C · shopping[list]{ingredient.character.scene} · /recipes/:561`,
+    `C · base[batch]{portion.freeze.share} · /recipes/:566`,
+    `O · cuisine[taxonomy]{notice.combine.share} · /recipes/:577`,
+    `C · mediterranean[cluster]{oil.lemon.herb} · /recipes/:615`,
+    `C · american[cluster]{region.memory.practice} · /recipes/:623`,
+    `O · soup[system]{base.integrate.serve} · /recipes/:643`,
+    `C · batch[base]{portion.store.return} · /recipes/:647`,
+    `U · component[occasion]{update.rhythm.return} · /recipes/:692`,
+    `C · mascot[guide]{garden.vocabulary.wonder} · /recipes/:767`,
+    `O · pantry[traveling]{stock.trade.prepare} · /recipes/:786`,
+    `U · grower[start]{source.exchange.horizon} · /recipes/:1266`,
+    `O · season[production]{ink.write.release.coda}<tradition> · /recipes/:1587`,
+    `O · october[ink]{mark.gather.halloween} · /recipes/:1610`,
+    `O · november[novel]{draft.episode.release} · /recipes/:1618`,
+    `O · december[holiday]{close.host.return} · /recipes/:1626`,
+    `O · january[coda]{archive.thank.rest} · /recipes/:1634`,
+    `O · halloween[episode]{roast.share.release}<tradition> · /recipes/:1642`,
+    `O · tradition[local]{cook.table.close} · /recipes/:1656`,
+    `C · tradition[hybrid]{host.witness.contribute} · /recipes/:1660`,
+    `O · tradition[remote]{cook.exchange.compare} · /recipes/:1664`,
+    `C · culture[publisher]{generous.precise.gather}<scene> · /recipes/:1847`,
+  ][reg=set]
+  research = #[
+    `C · research[decide]{ladder.signal.record} · /research/:76`,
+  ][reg=set]
+  rpg = #[
+    `C · rpg[portal]{campaign.character_sheet.sessions} · /rpg/:55`,
+  ][reg=set]
+  services = #[
+    `O · services[bundle]{compose.range.send}<product> · /services/:435`,
+    `C · services[bundle]{art.page.software}(person)<ladder> · /services/:451`,
+  ][reg=set]
+  services_creator = #[
+    `U · beat[unary.pair.season]{close.pieces.portfolio}<offer> · /services/creator/:239`,
+    `C · creator[beat]{voices.scenes.porch} · /services/creator/:252`,
+  ][reg=set]
+  services_ecosystem = #[
+    `C · orbit[region]{studio.table.lab}<relation> · /services/ecosystem/:118`,
+    `C · region[vault]{seed.season.table}<policy> · /services/ecosystem/:146`,
+  ][reg=set]
+  settings = #[
+    `O · specimen[settings]{tune.link.build} · /settings/:815`,
+    `C · appetizer[service]{arrival.preference.room} · /settings/:1759`,
+    `O · bread.pastry[culture]{proof.layer.remember} · /settings/:1763`,
+  ][reg=set]
+  tools = #[
+    `P · proof[parser]{source.tokens.ast} · /tools/:98`,
+    `O · loop[profile.character]{identity.play.proof} · /tools/:195`,
+    `C · loop[image.prompt]{svg.midjourney.scene} · /tools/:199`,
+    `U · loop[css.gesture]{state.cauldron.learn} · /tools/:203`,
+    `O · loop[budget.pantry]{scarcity.trade.sprint} · /tools/:207`,
+    `P · loop[source.parser]{tokens.ast.app} · /tools/:211`,
+  ][reg=set]
+  tools_midjourney = #[
+    `O · prompt-axis[substrate]{receive.sustain.mutate} · /tools/midjourney/:280`,
+    `O · prompt-axis[operation]{sustain.mutate.release} · /tools/midjourney/:285`,
+    `O · image-resource[manifest]{scan.classify.write} · /tools/midjourney/:320`,
+    `C · image-resource[filter]{concept.role.format} · /tools/midjourney/:325`,
+    `O · image-resource[swap]{choose.alt.caption.route} · /tools/midjourney/:330`,
+    `U · image-resource[live]{reference.update.inspire} · /tools/midjourney/:335`,
+    `C · style-ref[image]{material.light.palette} · /tools/midjourney/:359`,
+    `C · identity-ref[character]{silhouette.gesture.prop} · /tools/midjourney/:364`,
+    `C · omni-ref[world]{light.motif.rule} · /tools/midjourney/:369`,
+    `C · shotboard[scene]{sequence.camera.caption} · /tools/midjourney/:374`,
+    `C · generator-shelf[prompt]{travel.season.compare} · /tools/midjourney/:379`,
+  ][reg=set]
+  tools_spw_parser = #[
+    `C · literal_parser[source]{tokens.ast.diagnostics.reconstruction} · /tools/spw-parser/:100`,
+    `C · workbench[v04]{claims.profiles.crawl.stems} · /tools/spw-parser/:281`,
+    `C · proof[boundary]{works.claims.not_claimed} · /tools/spw-parser/:350`,
+  ][reg=set]
+  topics = #[
+    `C · craft[author]{files.fragments.svg} · /topics/:355`,
+    `C · software[runtime]{parsers.algorithms.lattices} · /topics/:372`,
+    `C · spw[atlas]{sigils.braces.projections} · /topics/:400`,
+    `C · knowledge[bases]{markdown.notes.curriculum} · /topics/:409`,
+    `C · blog[interpret]{fragments.wonder.essays} · /topics/:425`,
+    `C · rpg[wednesday]{sessions.cast.world} · /topics/:437`,
+    `C · graphics[renderers]{transforms.shaping.gpu} · /topics/:473`,
+    `C · space[hyperbolic]{manifolds.poincare.projection} · /topics/:480`,
+    `C · time[schedulers]{multitasking.queues.eventloop} · /topics/:487`,
+    `C · systems[architecture]{protocols.localfirst.observability} · /topics/:494`,
+    `C · learning[pedagogy]{science.play.depth} · /topics/:501`,
+    `C · cinema[film]{shotlanguage.editing.storyboard} · /topics/:538`,
+    `C · care[mentalhealth]{support.continuity.practice} · /topics/:553`,
+    `C · site[guide]{pwa.frames.exploration} · /topics/:565`,
+    `C · design[topography]{layout.palettes.components} · /topics/:572`,
+    `C · math[signals]{topology.calculus.fields} · /topics/:587`,
+  ][reg=set]
+  topics_andragogy = #[
+    `C · theory[folk_high_school]{conversation.no_exams.enlightenment}<denmark> · /topics/andragogy/:149`,
+    `C · theory[critical_pedagogy]{reading_the_word.reading_the_world.dialogue}<brazil> · /topics/andragogy/:154`,
+  ][reg=set]
+  topics_biochemistry = #[
+    `P · pattern[energy_currency]{atp.coupling.work}<cell> · /topics/biochemistry/:70`,
+    `P · pattern[redox_flow]{donor.acceptor.gradient}<cell> · /topics/biochemistry/:75`,
+    `C · pattern[enzyme_selection]{catalysis.specificity.regulation}<cell> · /topics/biochemistry/:80`,
+    `C · pattern[metabolic_network]{nodes.reactions.routing}<cell> · /topics/biochemistry/:85`,
+    `P · pattern[light_harvesting]{pigment.electron.donor}<cell> · /topics/biochemistry/:90`,
+    `P · theory[qu_koji]{mold.enzyme.fermentation}<china> · /topics/biochemistry/:142`,
+    `P · theory[artemisinin]{ancient_text.extraction.malaria}<china> · /topics/biochemistry/:147`,
+  ][reg=set]
+  topics_craft = #[
+    `C · craft[tactile]{touch.material.paper} · /topics/craft/:92`,
+    `C · craft[fragments]{html.css.specimens} · /topics/craft/:101`,
+    `C · craft[svg]{vector.motif.illustrator} · /topics/craft/:110`,
+    `C · craft[collaboration]{author.illustrator.developer} · /topics/craft/:119`,
+    `C · collaboration[craft]{factoid.material.process} · /topics/craft/:228`,
+  ][reg=set]
+  topics_fields_counseling = #[
+    `O · principle[cbt]{thought.evidence.action}<method> · /topics/fields/counseling/:70`,
+    `O · principle[motivational_interviewing]{ask.reflect.own_reasons}<method> · /topics/fields/counseling/:75`,
+    `C · principle[crisis_988]{call.text.support}<now> · /topics/fields/counseling/:80`,
+    `C · theory[friendship_bench]{lay_workers.problem_solving.community}<zimbabwe> · /topics/fields/counseling/:95`,
+    `U · theory[vipassana]{observe.sensation.equanimity}<india> · /topics/fields/counseling/:100`,
+  ][reg=set]
+  topics_fields_cultural_infrastructure = #[
+    `C · model[muralism]{public_wall.history.civic}<mexico> · /topics/fields/cultural-infrastructure/:70`,
+    `C · model[el_sistema]{ensemble.youth.social}<venezuela> · /topics/fields/cultural-infrastructure/:75`,
+    `P · model[theatre_of_the_oppressed]{spect_actor.rehearsal.change}<brazil> · /topics/fields/cultural-infrastructure/:80`,
+    `C · theory[maya_zero]{place_value.zero.long_count}<mesoamerica> · /topics/fields/cultural-infrastructure/:85`,
+  ][reg=set]
+  topics_fields_culture = #[
+    `O · culture[tradition]{met.taught.stayed}<source> · /topics/fields/culture/:56`,
+    `C · way[tradition]{regard.gather.give.cross.keep_time.remember}<practice> · /topics/fields/culture/:69`,
+    `C · way[regard]{costume.name.light}<perspective> · /topics/fields/culture/:71`,
+    `C · way[gather]{table.dish.seat}<kin> · /topics/fields/culture/:76`,
+    `C · way[give]{gift.recipe.offering}<reader> · /topics/fields/culture/:81`,
+    `O · way[cross]{threshold.vow.revisit}<charge> · /topics/fields/culture/:86`,
+    `C · way[keep_time]{week.market.close}<register> · /topics/fields/culture/:91`,
+    `C · way[remember]{name.anniversary.dish}<anchor> · /topics/fields/culture/:96`,
+    `O · reflection[card]{met.taught.not_mine.stayed}<source> · /topics/fields/culture/:108`,
+  ][reg=set]
+  topics_fields_development = #[
+    `O · principle[psychosocial_crisis]{stage.tension.resolution}<life> · /topics/fields/development/:70`,
+    `C · principle[return_version]{history.revert.safety}<software> · /topics/fields/development/:75`,
+    `C · principle[faith_stages]{meaning.stage.maturity}<spirit> · /topics/fields/development/:80`,
+    `O · theory[ox_herding]{search.tame.forget.return}<china> · /topics/fields/development/:95`,
+    `O · theory[ashramas]{student.householder.retreat.renunciation}<india> · /topics/fields/development/:100`,
+  ][reg=set]
+  topics_fields_educational_psychology = #[
+    `C · principle[construction_integration]{proposition.situation_model.prior_knowledge}<comprehension> · /topics/fields/educational-psychology/:70`,
+    `C · principle[testing_effect]{retrieval.spacing.memory}<learning> · /topics/fields/educational-psychology/:75`,
+    `C · principle[working_memory]{chunks.load.budget}<limit> · /topics/fields/educational-psychology/:80`,
+    `C · place[adult_learning_lab]{assessment.aging.reading}<illinois> · /topics/fields/educational-psychology/:85`,
+    `C · theory[analects_2_15]{learning.thought.balance}<china> · /topics/fields/educational-psychology/:100`,
+    `C · theory[sankofa]{return.retrieval.heritage}<ghana> · /topics/fields/educational-psychology/:105`,
+  ][reg=set]
+  topics_fields_electrical_engineering = #[
+    `C · principle[kirchhoff]{node_current.loop_voltage.conservation}<circuit> · /topics/fields/electrical-engineering/:70`,
+    `O · principle[mosfet_switch]{cutoff.triode.saturation}<logic> · /topics/fields/electrical-engineering/:75`,
+    `C · principle[nyquist_rate]{sample_rate.bandwidth.aliasing}<signal> · /topics/fields/electrical-engineering/:80`,
+    `C · principle[maxwell_local]{divergence.curl.field}<electromagnetism> · /topics/fields/electrical-engineering/:85`,
+    `C · theory[bose_millimeter_waves]{waveguide.detector.microwave}<india> · /topics/fields/electrical-engineering/:100`,
+    `C · theory[shen_kuo_compass]{magnetic_needle.declination.navigation}<china> · /topics/fields/electrical-engineering/:105`,
+    `O · learning[depth]{scaffold.retrieve.transfer}<index> · /topics/fields/electrical-engineering/:111`,
+  ][reg=set]
+  topics_fields_geology = #[
+    `C · principle[superposition]{layer.depth.age}<time> · /topics/fields/geology/:70`,
+    `C · principle[petroleum_system]{source.reservoir.seal.trap}<timing> · /topics/fields/geology/:75`,
+    `O · principle[filing_sequence]{receive.catalog.cross_reference.shelve}<archive> · /topics/fields/geology/:80`,
+    `C · theory[seismoscope]{vessel.direction.earthquake}<china> · /topics/fields/geology/:95`,
+    `C · theory[shen_kuo_landforms]{fossils.sediment.uplift}<china> · /topics/fields/geology/:100`,
+  ][reg=set]
+  topics_fields_global_technical_exchange = #[
+    `O · channel[tsinghua_indemnity]{preparatory_school.scholarship.exchange}<china_us> · /topics/fields/global-technical-exchange/:70`,
+    `C · channel[kanpur_programme]{consortium.laboratories.curriculum}<india_us> · /topics/fields/global-technical-exchange/:75`,
+    `C · channel[student_flows]{enrollment.graduate.stem}<india_china_us> · /topics/fields/global-technical-exchange/:80`,
+    `C · theory[upi]{public_rail.interoperability.payments}<india> · /topics/fields/global-technical-exchange/:95`,
+    `C · theory[super_app]{messaging.payments.services}<china> · /topics/fields/global-technical-exchange/:100`,
+  ][reg=set]
+  topics_fields_human_development = #[
+    `P · principle[serve_and_return]{reach.response.architecture}<childhood> · /topics/fields/human-development/:70`,
+    `X · principle[nested_systems]{family.community.culture}<context> · /topics/fields/human-development/:75`,
+    `O · principle[scaffold]{support.fade.independence}<growth> · /topics/fields/human-development/:80`,
+    `C · theory[ubuntu]{personhood.relation.community}<africa> · /topics/fields/human-development/:95`,
+    `O · theory[analects_2_4]{learning.standing.discernment}<china> · /topics/fields/human-development/:100`,
+  ][reg=set]
+  topics_fields_industrial_engineering = #[
+    `C · principle[littles_law]{work_in_progress.arrival_rate.time_in_system}<flow> · /topics/fields/industrial-engineering/:70`,
+    `C · principle[linear_program]{objective.constraints.decisions}<choice> · /topics/fields/industrial-engineering/:75`,
+    `C · principle[forecast_baseline]{naive.seasonal_naive.holdout}<trust> · /topics/fields/industrial-engineering/:80`,
+    `C · theory[dabbawala]{flow.coding.reliability}<india> · /topics/fields/industrial-engineering/:95`,
+    `C · theory[m_pesa]{agents.phones.payments}<kenya> · /topics/fields/industrial-engineering/:100`,
+  ][reg=set]
+  topics_fields_social_infrastructure = #[
+    `C · model[social_insurance]{sickness.accident.old_age}<germany> · /topics/fields/social-infrastructure/:70`,
+    `C · model[folk_high_school]{conversation.no_exams.adults}<denmark> · /topics/fields/social-infrastructure/:75`,
+    `C · model[australian_commons]{medicare.compulsory_voting.turnout}<australia> · /topics/fields/social-infrastructure/:80`,
+    `C · model[umuganda]{shared_work.community.monthly}<rwanda> · /topics/fields/social-infrastructure/:85`,
+    `O · model[truth_reconciliation]{testimony.amnesty.repair}<south_africa> · /topics/fields/social-infrastructure/:90`,
+  ][reg=set]
+  topics_fields_teaching = #[
+    `O · principle[backward_design]{understanding.evidence.activities}<plan> · /topics/fields/teaching/:70`,
+    `O · principle[formative_evidence]{check.feedback.adjust}<classroom> · /topics/fields/teaching/:75`,
+    `C · principle[district_access]{budget.calendar.staff}<district> · /topics/fields/teaching/:80`,
+    `C · theory[critical_pedagogy]{dialogue.problem_posing.literacy}<brazil> · /topics/fields/teaching/:95`,
+    `C · theory[school_of_the_air]{distance.radio.public}<australia> · /topics/fields/teaching/:101`,
+    `C · theory[santiniketan]{open_air.art.freedom}<india> · /topics/fields/teaching/:106`,
+  ][reg=set]
+  topics_film_scene_composition_mise_en_scene = #[
+    `N · scene[mise]{prep.before.fire} · /topics/film/scene-composition/mise-en-scene/:32`,
+  ][reg=set]
+  topics_hypermedia = #[
+    `C · medium[open]{surface.capability.receipt}<host> · /topics/hypermedia/:41`,
+    `C · medium[open]{surface.capability.receipt}<host> · /topics/hypermedia/:43`,
+    `C · grammar[spw]{sigil.handle.expression}<move> · /topics/hypermedia/:83`,
+  ][reg=set]
+  topics_knowledge_bases = #[
+    `C · hold[seed.season.table]{identity.boundary.ledger}<policy> · /topics/knowledge-bases/:211`,
+    `C · medium[open]{surface.capability.receipt}<host> · /topics/knowledge-bases/:242`,
+  ][reg=set]
+  topics_materials = #[
+    `O · materials[hook]{paper.laminate.tempera.varnish}(year)<folio> · /topics/materials/:68`,
+  ][reg=set]
+  topics_math = #[
+    `C · math[atlas]{count.rate.invariant.receipt} · /topics/math/:69`,
+    `N · math[reading]{picture.then.formalism}(turn)<paragraph> · /topics/math/:399`,
+  ][reg=set]
+  topics_math_combinatorics = #[
+    `C · count[structure]{paths.partitions.graphs}<lab> · /topics/math/combinatorics/:45`,
+  ][reg=set]
+  topics_math_linear_algebra = #[
+    `O · theory[fangcheng]{coefficient_grid.elimination.systems}<china> · /topics/math/linear-algebra/:95`,
+  ][reg=set]
+  topics_math_logic = #[
+    `C · theory[nyaya]{pramana.inference.example}<india> · /topics/math/logic/:122`,
+    `C · theory[mohist_logic]{names.distinctions.analogy}<china> · /topics/math/logic/:127`,
+  ][reg=set]
+  topics_mental_health = #[
+    `C · mental[return]{wonder.receipt.card}(walk)<care> · /topics/mental-health/:57`,
+    `O · mental[walk]{stabilize.wonder.receipt}<now> · /topics/mental-health/:58`,
+  ][reg=set]
+  topics_pedagogy = #[
+    `O · learning[depth]{scaffold.retrieve.transfer} · /topics/pedagogy/:82`,
+    `O · learning[search]{retrieve.reformulate.interleave.publish} · /topics/pedagogy/:276`,
+    `N · learning[retrieval_cue]{remember.by.handle} ~ term[retrieval_cue]{remember.by.handle} · /topics/pedagogy/:283`,
+    `N · learning[query_reformulation]{miss.teaches.term} · /topics/pedagogy/:287`,
+    `N · learning[interleaving]{neighboring.practice.fields} · /topics/pedagogy/:291`,
+    `N · learning[production_event]{artifact.makes.return} · /topics/pedagogy/:295`,
+  ][reg=set]
+  topics_search = #[
+    `O · term[substrate]{receive.sustain.mutate} · /topics/search/:110`,
+    `C · term[arc]{sequence.return.transform} · /topics/search/:114`,
+    `N · term[conduit]{curiosity.to.output} · /topics/search/:118`,
+    `N · term[retrieval_cue]{remember.by.handle} ~ learning[retrieval_cue]{remember.by.handle} · /topics/search/:122`,
+    `N · term[region]{place.changes.behavior} · /topics/search/:126`,
+    `O · term[proof]{show.result.return} · /topics/search/:130`,
+    `N · term[pair]{subject.and.partner} · /topics/search/:134`,
+    `O · search[loop]{notice.name.gather.compare.compose.publish.return} · /topics/search/:186`,
+    `C · spell[anchor]{route.fragment.return} · /topics/search/:204`,
+    `O · spell[cluster]{terms.relate.transfer} · /topics/search/:208`,
+    `C · spell[component]{slot.kind.behavior} · /topics/search/:212`,
+    `C · spell[settings]{density.climate.visibility} · /topics/search/:216`,
+    `O · spell[event]{curiosity.output.return} · /topics/search/:224`,
+  ][reg=set]
+  topics_site_design = #[
+    `C · design[integration]{svg.css.recipe.play.tool} · /topics/site-design/:219`,
+    `C · behavior[svg]{path.label.handoff} · /topics/site-design/:226`,
+    `C · behavior[css]{charge.gesture.cauldron} · /topics/site-design/:231`,
+    `C · behavior[recipe]{texture.service.scene} · /topics/site-design/:236`,
+    `C · behavior[play]{consequence.memory.tool} · /topics/site-design/:241`,
+  ][reg=set]
+  topics_slop = #[
+    `O · slop[field]{feeling.tell.measure}<reader> · /topics/slop/:41`,
+    `C · slop[feeling]{cheap.cheerful.interchangeable}<feed> · /topics/slop/:43`,
+    `P · slop[climate]{platform.fatigue.accusation}<feed> · /topics/slop/:55`,
+    `C · slop[tell]{emptiness.glue.shape}<paragraph> · /topics/slop/:65`,
+    `C · measure[borrow]{journey.ratchet.ritual}<project> · /topics/slop/:99`,
+  ][reg=set]
+  topics_software = #[
+    `U · cookbook[theory]{adult.study.practice} · /topics/software/:88`,
+    `C · software[model]{constraint.resource.projection} · /topics/software/:95`,
+    `O · runtime[projection]{schedule.render.inspect} · /topics/software/:140`,
+    `C · expression[dimension]{handle.vector.form.field.path}<channel> · /topics/software/:313`,
+  ][reg=set]
+  topics_software_spw = #[
+    `O · boonhonk[genre]{combine.discover.reward} · /topics/software/spw/:83`,
+    `C · operators[square]{rotate.reflect.compare} · /topics/software/spw/:153`,
+    `N · board[workshop]{mill.laminate.cure} · /topics/software/spw/:265`,
+    `C · medium[living]{page.parser.sidecar} · /topics/software/spw/:1205`,
+    `C · workbench[mounted]{cli.lsp.editors} · /topics/software/spw/:1231`,
+    `O · workbench[improvement]{reproduce.measure.repair} · /topics/software/spw/:1254`,
+    `O · workbench[consumer]{report.measure.repair} · /topics/software/spw/:1256`,
+    `C · workbench[cost]{scan.memo.boot} · /topics/software/spw/:1267`,
+    `O · workbench[loop]{edit.outline.instrument} · /topics/software/spw/:1268`,
+    `C · workbench[sensor]{probe.claim.kin.axes} · /topics/software/spw/:1269`,
+    `C · workbench[target]{path.force.wonder} · /topics/software/spw/:1270`,
+  ][reg=set]
+  town = #[
+    `C · town[visitor]{library.table.card} · /town/:89`,
+    `C · town[world]{districts.factions.sessions} · /town/:92`,
+  ][reg=set]
+}[reg=facet]
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Found and read on 2026-11-28 from the routes on disk; readings assigned by hand from each handle's words; reader behaviour checked with the site's pinned bundle the same day.`
+
+# Handles.
+@joins: ~"../../language/dot-join.spw"
+@copy_accessor: ~"../../conventions/copy-accessor.spw"
