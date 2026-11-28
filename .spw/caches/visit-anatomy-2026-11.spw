@@ -1,0 +1,199 @@
+# Visit anatomy across the set: verbose or referential, reader or agent, entertainment and occupation, first visit and return, themable and shareable (2026-11-28) — audit
+#
+# The creator, in one sitting: "the pages across the ecosystem feel verbose
+# instead of referential"; then "consider which pages contain information for
+# agents and which interactions make the route feel practical; I now recognize
+# that entertainment and occupation are integral dimensions of my broader
+# ecosystem experience, and I want to be mindful of the natural experience of
+# visiting and revisiting a page"; then "I wonder about the architecture of the
+# workers, which routes and interactions are likely for humans or agents, which
+# pages and regions are themable and shareable".
+#
+# Measured, not judged by eye: 93 pages (every carried worker page, ten pages
+# only a script renders, spwashi.com's home, /now/ and /about/domains/*), read
+# with scripts, styles and heads removed, for words, links per hundred words,
+# paragraph length, controls, sentences aimed at agents, sentences repeated
+# across pages, and shared five-word phrases between spwashi.com's page about a
+# host and the host's own pages. The scripts sat in the session's scratch and
+# are not committed; k1 proposes the sensor. Readings are marked; the creator's
+# words above are the only confirmed direction. The route inventory is
+# @routes#inventory_quest and the sections after it; this file refers there
+# rather than restating it.
+
+#>visit_anatomy_2026_11
+#:audit #!copy #!agents #!revisit #!theme #!share #!workers #!cluster
+#:operation #!audit
+#:fixity #!tending
+#:layer #!pragmatics
+
+@routes: ~"./routes-and-payloads-2026-11.spw"
+@loops: ~"./behavior-loops-2026-11.spw"
+@marks: ~"./set-marks-render-brief-2026-11.spw"
+@workers_readme: ~"../../workers/README.md"
+@cluster: ~"../../workers/cluster.json"
+@ecosystem_json: ~"../../workers/boon-land/assets/ecosystem.json"
+@mutex_visit: ~"../../workers/mutex-buzz/assets/visit-head.js"
+@familiarity: ~"../../public/js/runtime/memory/familiarity-gate.js"
+@domains: ~"../../about/domains/index.html"
+@microstates: ~"../conventions/interaction-microstates.spw"
+
+operation = "audit"
+fixity = "tending"
+expression = ^visit[anatomy]{reader, agent, return}<referential>
+
+summary = #[
+  `Verbosity in the set is restatement, not repetition. Only one sentence of 208 that recur appears on two hosts. The verbose pages describe in fresh prose what another place already owns: spwashi.com's page about each host shares 0–7 percent of its five-word phrases with that host's own pages, quotes none of the one-line jobs in ecosystem.json, and has drifted (about/domains/spw.quest/ says 38 interactive files and 42 examples; the guide carries 42).`,
+  `Referential pages already exist, and they are the ones that give something to do: attention.productions (33.6 links per hundred words), texture.website (30.9), /shelf/ and /pivot (24), /card (20), /forms/ (19.6). The eleven about/domains pages have no button, form or input among them and 2.5 to 6.3 links per hundred words. boon.land's, bane.land's and bone.land's run 335–371 words, with one link each, about doors that say 21 to 29 words themselves.`,
+  `Agent text lives on reader pages in two places: spw.quest/install (18 of 78 sentences, purposeful, since a reader there hands a job to an agent) and about/domains/spw.quest/ (12 of 61, which restate /init, git.md and quest.json). @routes's grammar gives those facts a home as payload fields; a reader page needs one reference line.`,
+  `A return visit meets the same explanations as a first visit everywhere except mutex.buzz, whose visit-head.js folds the explanation for a reader who has looked before, from the first frame, so nothing moves; factshift.center's taught-twice landmarks are the other precedent. spwashi.com's familiarity ladder makes pages denser as a reader learns them, but never quieter.`,
+  `Themable and shareable are uneven by host: share pictures on three hosts of nine (one of them an SVG most previews ignore), the set's ring and screenshot stages on four hosts of seven, a reader's Display only on spw.quest, and a host's theme only on autonomous.feedback's form and on spw.quest's lens.`,
+][reg=set]
+
+contents = #[
+  ~"./visit-anatomy-2026-11.spw#measure",
+  ~"./visit-anatomy-2026-11.spw#architecture",
+  ~"./visit-anatomy-2026-11.spw#audiences",
+  ~"./visit-anatomy-2026-11.spw#verbose_or_referential",
+  ~"./visit-anatomy-2026-11.spw#dimensions",
+  ~"./visit-anatomy-2026-11.spw#visit_and_return",
+  ~"./visit-anatomy-2026-11.spw#themable",
+  ~"./visit-anatomy-2026-11.spw#shareable",
+  ~"./visit-anatomy-2026-11.spw#proposals",
+  ~"./visit-anatomy-2026-11.spw#checks",
+][reg=set]
+
+^"measure"{
+  ~#note: "words · links · links per 100 words · longest paragraph in words · paragraphs of 40+ words · controls (buttons, forms, inputs). Worker pages as carried on 2026-11-28 at 20a94dab4; script pages rendered in node."
+  heaviest = #[
+    `spw.quest /specimens · 6003 · 762 · 12.7 · 52 · 2 · a shelf: long and referential at once`,
+    `spwashi.com / · 5047 · 330 · 6.5 · 59 · 10 · 25 buttons`,
+    `spw.quest / (guide) · 3064 · 207 · 6.8 · 51 · 5 · 63 buttons`,
+    `spw.quest /constructs · 2432 · 167 · 6.9 · 49 · 3 · no controls`,
+    `spw.quest /bench/ · 1601 · 63 · 3.9 · 61 · 7 · no controls`,
+    `spwashi.com /now/ · 1163 · 92 · 7.9 · 49 · 6 · no controls`,
+    `smut.today / · 1101 · 44 · 4.0 · 30 · 0 · fiction and its apparatus`,
+    `about/domains/spw.quest/ · 1026 · 38 · 3.7 · 54 · 5 · no controls; 12 agent sentences`,
+    `about/domains/lore.land/ · 1002 · 25 · 2.5 · 143 · 8 · no controls; a 143-word paragraph with no link`,
+    `spw.quest /install · 887 · 18 · 2.0 · 49 · 1 · 15 buttons, 8 copy; 18 agent sentences`,
+  ][reg=set]
+  lightest_and_most_referential = `attention.productions 280 words, 33.6 per hundred; texture.website 640, 30.9; /shelf/ 130, 24.6; /pivot 146, 24.0; /card 118, 20.3; /forms/ 586, 19.6; the ten doors a median 21 words; mutex.buzz/now/ 18; spw.quest/embed 61; factshift.center's canvas 88 words and 70 buttons.`
+  repetition = `208 sentences recur on two or more pages; one crosses hosts (boon, bane and bone.land: "a concept stays words until a viewport is sponsored to show a picture"). Within a host: tealstripesvibes' 58-word key line on all four pages, spw.quest's lens instruction on three, smut.today's promises (grown, yes; no ads; the door does not lock) on three, which are trust lines that belong on every page.`
+}[reg=facet]
+
+^"architecture"{
+  ~#note: "The workers as they bear on readers, agents, themes and shares. How units are built is @workers_readme; tiers are @cluster serving.tiers."
+  shape = `A unit answers from files first; a carry script renders the unit's own answers into files with their headers, and the script runs only for what computes (@routes#grammar budget). workers/lib carries what the set shares: the stance (http.js), the quiet layout (shell.js), the set's tokens, faces and mark colours built from spwashi.com's core.css (peer-kit), and the browser runtime copied byte for byte (set-ring, pinch, text-scale, clean-still, slot-scrub).`
+  theme_flow = `spwashi.com's tokens → peer-kit → each unit's light, dark and --spw-op-<mark> colours. Each unit keeps its own material and type (@marks#theory). So the set looks related through its marks' colours and its light, while each host keeps its own voice.`
+  share_flow = `og:image through socialImage() and SOCIAL_IMAGE_VERSION (http.js); missing pictures briefed in @marks; cross-host carrying through set-ring's "what you would carry there from here" lines and #spw64= (@routes#grammar handoffs).`
+  agent_flow = `llms.txt on five page hosts (spw.quest, attention.productions, mutex.buzz, tealstripesvibes, texture.website), absent on factshift.center and wap.mom; payload files per host (@routes#inventory_set).`
+  kinship_gap = `check:workers' kinship shows set-ring and clean-still copied into attention.productions, mutex.buzz, tealstripesvibes and texture.website only. spw.quest, factshift.center and wap.mom are in set-ring.js's SET, yet a reader on them has no ring, and its carrying lines never start there.`
+}[reg=facet]
+
+^"audiences"{
+  ~#note: "Who a route or interaction is likely for. Four audiences, since a share has its own reader: the platform's bot that unfurls a link."
+  reader = `Interactions a person does with a hand: hold, pinch, scrub, drag, tap a mark to trace it, step a line, stamp, copy, keep a dog-ear, write a card. Every room, the canvas, the shot and vibe pages, issues, fiction, the feedback form.`
+  agent = `Addresses fetched without scripts: llms.txt and llms-full.txt, /init and git.md, quest.json, prompts.json, specimens.json, /card.txt, /tuple with a text Accept, now.json, lock.js, closes.ics, vocabulary.json, texture's .txt and .spw per material, feed.xml, ecosystem.json. An agent also reads any room by query, which is why @routes rp-001 matters to agents first.`
+  unfurler = `A share's bot reads og: and twitter: lines and the picture, nothing else: /card (built to unfurl), factshift.center (a large picture), spwashi.com (its card), tealstripesvibes (an SVG most previews ignore). The rest unfurl as a bare title.`
+  framing_host = `spw.quest/embed and mutex.buzz/now/ (@routes rp-006).`
+  hybrids = `spw.quest/install is a reader page whose job is an agent's: a person copies a set and hands it over. That is occupation for the reader, and its agent sentences are its content. about/domains/spw.quest/ is a reader page carrying an agent's paragraph ("For an agent reading this without a browser…"), which is a payload in the wrong place.`
+}[reg=facet]
+
+^"verbose_or_referential"{
+  ~#note: "Ids are stable; status in place. A referential page names a thing once where it lives and points there; a verbose page re-describes it."
+  va_001 = `open: spwashi.com's pages about each host are a second description in a second voice. 0–7 percent shared five-word phrases with the host's own pages (spw.quest 3, wap.mom 7, the rest 0); none quotes its host's job line from ecosystem.json; one link to the host on each of boon, bane and bone.land's pages; numbers drift (38 and 42 on about/domains/spw.quest/). The hosts already say what they are in one line (ecosystem.json job, each llms.txt's first line, each page's description), and that line has drifted too: autonomous.feedback's job still offers "a desk", retired 2026-11-27.`
+  va_002 = `open: agent facts restated on a reader page (about/domains/spw.quest/, 12 of 61 sentences). /init, git.md and quest.json own them; the page needs "for agents: spw.quest/llms.txt".`
+  va_003 = `reading: apparatus is verbose, content is not. wap.mom's earnest periodical (median 230 words an issue), smut.today's fiction and lore.land's story are the work, and their length is the entertainment. The verbosity the creator names is apparatus: prose about the notation, the controls, the other hosts and the site itself. A cut belongs only to apparatus; content moves to the host that owns it (lore.land's 143-word gift paragraph is lore.land's), and magic copy is not flattened.`
+  va_004 = `open: controls explained in prose on every visit. tealstripesvibes prints its 58-word key line on each page; the guide's operator section leads each card with a 50-word explainer; spw.quest /install leads 8 copy buttons with 887 words.`
+  va_005 = `noted: the notation itself is shown more than told. Only four pages define marks and braces in prose (the guide, about/domains/spw.quest/, about/domains/factshift.center/, about/domains/). The language already refers by showing.`
+}[reg=facet]
+
+^"dimensions"{
+  ~#note: "Reading, unconfirmed: entertainment is a visit worth having for itself; occupation is a visit that gives the hands and the day something to do, the visitor's own work included. A page that gives neither is the one that reads as verbose."
+  entertainment = `tealstripesvibes' hourly vibe, mutex.buzz's hold, attention.productions' shots, texture.website's grains under your own words, the factshift canvas, lore.land's gifts and chapters, wap.mom's issues, smut.today's fiction.`
+  occupation = `spw.quest's Build, Pivot, Learn and Physics, the install sets, texture.website's rule and tile to take, attention.productions' shot address as a brief for a shoot, autonomous.feedback's card, wap.mom's dog-ears and margin notes, mutex.buzz's calendar to subscribe to.`
+  neither = `spwashi.com's eleven about/domains pages and /now/: description with no control, which is where the measure finds the least reference per word. spw.quest's /bench/ and /constructs are reference tables, read for occupation elsewhere.`
+  both = `The strongest pages pair them: the canvas (play that does work on a line), the walk on spw.quest (a set to finish, written in the language being learned, @loops#intentional_quest), tealstripes' stamp (a vibe kept as an object).`
+}[reg=facet]
+
+^"visit_and_return"{
+  ~#note: "What a reader meets the second time. Memory kept in the reader's browser only, as every host already does."
+  mutex_buzz = `the model: visit-head.js reads mutex.buzz:seen before first paint; a returning reader sees the lock and this moment first, with the explanation folded, laid out that way from its first frame so nothing moves. Scripts off reads as a first visit.`
+  factshift_center = `handle-said TAUGHT = 2: a landmark's words show twice, then the landmark answers alone. Kept lines last across visits but nothing on the stage shows they are there (@loops kept).`
+  spw_quest = `the walk with "Still open", the note, the hand, Display, the lens and the release notice remember; the guide's 3064 words and its explainers come back unchanged.`
+  wap_mom = `dog-ears and margin notes stay (set.wap-dogear/1, set.wap-margin/1); a new issue is the return's reason.`
+  tealstripesvibes = `the hour changes the vibe (/@<hour>), so a return shows something new without remembering anything; its key line comes back on every page.`
+  smut_today = `the day changes; the room's choices stay (set.spw-room/1).`
+  attention_texture = `nothing folds; the screenshot stage's auto choice is kept (set.clean-still-auto/1).`
+  spwashi_com = `familiarity-gate.js reads the ladder (fresh, familiar, practiced, fluent, habitual) and brings expert modules sooner as it rises. The site gets denser with familiarity; no explanation gets quieter.`
+  text_size = `set.text-scale/1 is one key name on six hosts, but each host's storage is its own, so a reader sets their size again on each host.`
+}[reg=facet]
+
+^"themable"{
+  set = `The set's tokens and mark colours on every carrying unit (peer-kit); one light for every install mark (@marks).`
+  reader = `spw.quest's Display (size, wrap, mark colours, spacing), kept on the device; the text ladder on six hosts; smut.today's room; the screenshot stage's auto choice. Regions a reader themes: the text, the line's marks, the spacing of lines.`
+  host = `autonomous.feedback's per-site client file (heading, kinds, theme tokens; colours below contrast replaced). spw.quest's lens, chosen by ?from= or the referrer (lens.js hosts: spwashi.com creator, attention.productions scene, texture.website material, tealstripesvibes rhythm, mutex.buzz concurrency, wap.mom and smut.today editorial, factshift.center spatial, autonomous.feedback and lore.land field), so where a visitor came from tints the guide. The embed takes no theme from its host beyond a transparent background.`
+  content_as_theme = `tealstripesvibes' seeds and masks, attention.productions' lights and materials, texture.website's grains, mutex.buzz's holds: here the theme is the work, and an address names it.`
+}[reg=facet]
+
+^"shareable"{
+  ~#note: "Five ways a visit leaves the page: a picture that unfurls, a frame, a link that is the state, a capture, a takeaway."
+  spw_quest = `unfurl: /card (the 512 mark as a summary card; the guide names none) · frame: /embed · link as state: /build?script=, /card?line=, the line as a path · takeaway: copy sets, /script.spw · share sheet in two places · no screenshot stages`
+  factshift_center = `unfurl: a large share picture · link as state: ?spw= and #spw64= · no ring, no screenshot stages`
+  attention_productions = `link as state: the shot's query · screenshot stages · ring · no share picture`
+  mutex_buzz = `frame: /now/ · takeaway: closes.ics, lock.js · screenshot stages · ring · no share picture`
+  tealstripesvibes = `link as state: the path · takeaway: /stamp/* and signed masks /m/* · unfurl: /og/<seed>/<mask>.svg, which most previews ignore · share sheet · screenshot stages · ring`
+  texture_website = `takeaway: a rule and a tile per material (.png, .spw, .txt) · screenshot stages · ring · no share picture`
+  wap_mom = `takeaway: an offprint and a clipping card per issue, made to be printed and passed on · no share picture, no ring`
+  autonomous_feedback = `the card itself is the share: save as an image, share sheet, post, copy`
+  smut_today = `quiet on purpose: robots says Disallow: /, and nothing unfurls`
+}[reg=facet]
+
+^"proposals"{
+  ~#note: "Ranked by how much verbosity each turns into reference for the least new surface. Proposals only. Copy changes reach the creator as one page first; sensation changes get a demo (no reflow, @microstates)."
+  p1_host_pages_as_references = `spwashi.com's page about a host leads with the host's own line, quoted verbatim from ecosystem.json (fix the stale autonomous.feedback job first), its mark, one live reference the host offers (spw.quest/embed holding a line; mutex.buzz/now/; a factshift.center door carrying a line; tealstripes' hour; wap.mom's newest issue), and its doors. What only spwashi.com can say (why this host is part of the creator's work) stays as one short paragraph. Facts the host should own move to the host, and the rest folds under a details. Pilot on about/domains/spw.quest/, which has the drift and the agent paragraph. Measure after: words down, links per hundred up, the host's line present, no number that disagrees with its source.`
+  p2_agent_text_to_payloads = `A reader page carries at most one agent line, a reference ("for agents: <host>/llms.txt"); the facts live in the payloads @routes#changes c2 extends. spw.quest/install keeps its sets, since handing a job to an agent is the reader's occupation there, but points at /init and git.md for the facts instead of restating them.`
+  p3_teach_once_fold_on_return = `Lift mutex.buzz's visit-head pattern into workers/lib beside text-scale-head.js: a per-host seen key read before first paint, a class on <html>, and apparatus prose folded by CSS from the first frame. With scripts off, every visit reads as a first. Apply it to the apparatus va-004 names (tealstripes' key line, the guide's operator explainers, /install's preamble). On spwashi.com, let the familiarity ladder fold explanation as well as bring modules, so learning the site makes it quieter as well as denser. No new data-spw-* family: a class and the ladder that exists.`
+  p4_complete_the_set = `The ring on spw.quest, factshift.center and wap.mom, so every SET host starts the carrying lines. Share pictures for the six hosts without one, through @marks, and a PNG default for tealstripesvibes. Screenshot stages where a capture is the share (spw.quest's card and embed, wap.mom's offprint). The embed takes a framing host's theme as a fragment key (#theme=paper|dark|light, @routes#grammar fragment). The text ladder's hint says the size is kept per site, since storage cannot carry it across hosts.`
+  p5_one_audience_table = `Each unit declares, beside its file list and carry pages, every route's audience (reader, agent, unfurler, framing host) and dimension (entertainment, occupation, reference). llms.txt, the sitemap and k1 read it, so a page is held to its audience: an agent route sends no page markup, and a reader page carries no agent paragraph unless it is declared a hybrid.`
+}[reg=facet]
+
+^"checks"{
+  k1_page_sensor = `A zero-dependency sensor (proposed as scripts/audit-ecosystem-pages.mjs, wired beside check:workers, not into check:local until thresholds settle) prints, for each carried page, rendered script page and spwashi.com host page: words, links per hundred, longest paragraph, controls, agent sentences, and shared phrasing with the host. On green it prints only the headline; it prints rows on failure. Thresholds to start: a reader page has at most one agent sentence unless declared a hybrid; a host page quotes its host's line and holds one live reference; no number on a page disagrees with its source.`
+  k2_job_line_drift = `ecosystem.json's job per host against that host's description and its llms.txt's first line; a job naming something the host no longer offers (autonomous.feedback's desk) fails.`
+  k3_return_parity = `A page with a return class lays out the same in its first frame with and without the seen key: two stills and the reflow attribution the repo already has, so folding never moves the page.`
+  k4_set_kinship = `check:workers' kinship flags a SET host with no ring, and a page host with no share picture or llms.txt, each naming the brief or plan that owns the gap.`
+}[reg=facet]
+
+#>wonder_occupation_reading
+?["Is occupation, for the set, the work a visit gives the hands, the visitor's own work, or both?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @loops @routes
+  ~#hypothesis: "Both, and the pages that read as verbose give neither: they describe a place instead of handing the visitor something to do or to enjoy there."
+  ~#expect: "The eleven about/domains pages have no control; the most referential pages are the ones with the most to do."
+  ~#probe(read)
+  !probe{ "Ask the creator which they meant; then reread va-003 and the dimensions facet against the answer." }
+  $%[occupation.hands, occupation.work, occupation.both]
+}
+
+#>wonder_fold_on_return
+?["Should apparatus prose fold for a returning reader across the set, the way mutex.buzz's does?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @mutex_visit @familiarity
+  ~#hypothesis: "A returning reader wants the thing first and the explanation on request; folding from the first frame keeps a revisit natural without a jump."
+  ~#expect: "mutex.buzz folds on return with no reflow; no other host does; spwashi.com's ladder only adds."
+  ~#probe(read)
+  !probe{ "Read visit-head.js and familiarity-gate.js. Say which apparatus on the guide and on tealstripesvibes could fold with one class, and what a still would show." }
+  $%[fold.set_wide, fold.per_host, fold.none]
+  ~<"../../workers/mutex-buzz/assets/visit-head.js">
+}
+
+^"holds"{
+  owners = `Copy on a host is the host's; spwashi.com's host pages are spwashi.com's and follow copy-accessor and copy-flow; payloads follow @routes. Nothing here edits a page.`
+  opens = `No new data-spw-* family, no package, no route, no deploy; no copy cut from content (va-003).`
+}[reg=facet]
+
+^"stream"{
+ >>[2026-11-28 11:57] audit — measured 93 pages for words, reference, controls, agent sentences and shared phrasing; found restatement rather than repetition (va-001), agent facts on a reader page (va-002), apparatus that never folds (va-004); read entertainment and occupation per host, what a return visit meets, and which regions theme and share; proposed five changes led by host pages as references, and four checks.
+}
+
+~#taste: "Say a thing once, where it lives; everywhere else, point to it, and give the hands something to do."
