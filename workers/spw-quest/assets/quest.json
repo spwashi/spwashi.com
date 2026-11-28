@@ -3,12 +3,12 @@
   "schema": "quest.v2",
   "designer": "Spwashi",
   "repository": "https://github.com/spwashi/spw-workbench",
-  "revision": "850077ab48e02c58c2b55787075a7b97c9e4bf4f",
+  "revision": "39bea1bec51c8793b7c93be0e6b99a31ec5249a7",
   "mount": ".spw/_workbench",
   "node": "^20.19.0 || >=22.12.0",
   "entrypoint": "https://spw.quest/init",
-  "source": "https://github.com/spwashi/spw-workbench/blob/850077ab48e02c58c2b55787075a7b97c9e4bf4f/docs/runtime/md/quick-start.md",
-  "ownership": "https://github.com/spwashi/spw-workbench/blob/850077ab48e02c58c2b55787075a7b97c9e4bf4f/docs/runtime/md/mounted-workbench.md",
+  "source": "https://github.com/spwashi/spw-workbench/blob/39bea1bec51c8793b7c93be0e6b99a31ec5249a7/docs/runtime/md/quick-start.md",
+  "ownership": "https://github.com/spwashi/spw-workbench/blob/39bea1bec51c8793b7c93be0e6b99a31ec5249a7/docs/runtime/md/mounted-workbench.md",
   "prompts": [
     {
       "id": "init-repo",
@@ -20,13 +20,13 @@
       "id": "shell",
       "title": "Shell",
       "hint": "The same setup without a model.",
-      "body": "test -d .git || git init\ngit submodule add https://github.com/spwashi/spw-workbench .spw/_workbench\ngit -C .spw/_workbench checkout 850077ab48e02c58c2b55787075a7b97c9e4bf4f\nnpm --prefix .spw/_workbench ci --ignore-scripts\nnpm --prefix .spw/_workbench run spw:init -- ../.. --preset quest\nnpm --prefix .spw/_workbench run spw:doctor -- ../..\ngit diff --check\n"
+      "body": "test -d .git || git init\ngit submodule add https://github.com/spwashi/spw-workbench .spw/_workbench\ngit -C .spw/_workbench checkout 39bea1bec51c8793b7c93be0e6b99a31ec5249a7\nnpm --prefix .spw/_workbench ci --ignore-scripts\nnpm --prefix .spw/_workbench run spw:init -- ../.. --preset quest\nnpm --prefix .spw/_workbench run spw:doctor -- ../..\ngit diff --check\n"
     },
     {
       "id": "git",
       "title": "Git, in this order",
       "hint": "What each git command is for.",
-      "body": "test -d .git || git init\ngit submodule add https://github.com/spwashi/spw-workbench .spw/_workbench\ngit -C .spw/_workbench checkout 850077ab48e02c58c2b55787075a7b97c9e4bf4f\ngit submodule update --init -- .spw/_workbench\ngit diff --check\n"
+      "body": "test -d .git || git init\ngit submodule add https://github.com/spwashi/spw-workbench .spw/_workbench\ngit -C .spw/_workbench checkout 39bea1bec51c8793b7c93be0e6b99a31ec5249a7\ngit submodule update --init -- .spw/_workbench\ngit diff --check\n"
     },
     {
       "id": "first-patch",

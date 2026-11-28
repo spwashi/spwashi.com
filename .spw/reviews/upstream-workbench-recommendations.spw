@@ -474,6 +474,26 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
   consume = `Return leg tracked in @roundtrip_cache#leg_4_return: promote gesture-measure.js into peer-kit now, unify spwashi.com's three charge writers and closed bus loops, consume upstream operator_table and grainsAt once shipped, activate already-bundled spokenLine/pairSound/readNumberForm exports, and land ungated homonym-renaming + brace-semantics cleanup slices.`
 }[reg=facet]
 
+^"week_2026_11_28"{
+  standing = `Measured with the mount at upstream main 39bea1bec51c while bringing spw.quest's reader forward, and with the canvas holding realistic files from spw.quest's shelf (incident.spw, lab-notebook.spw, pipeline.spw). Two findings; the site's reader bundle stays at bcf0da18b840 until the second is decided.`
+  proposals = #[
+    `![lite] Read ~> as one connector in lite/scan.ts before operators match: today ~ matches as the potential mark and > as a capsule close, so topLevel() drops depth inside any pair holding ~>, and readLine cuts a tight dot after it. _{a[0.1 ~> 4.8] b} reads as parts "a[0.1 ~> 4" and "8] b"; on factshift.center %errors[0.1 ~> 4.8%] draws an unread box and a stray 8%] node. The fix is five lines before matchOperator plus one readLine test; seed tests in a scratch copy: 1326 pass, the one failure (pivots byte-identical over theory and canon) fails without it too, and the new test fails without the fix :: lite[connector]{tilde.arrow.depth}<agree>`,
+    `?[seed] Decide what an undated entry is. Since bcf0da18, >> at a line start is an entry only before [ (stream-entry.ts, as in October); otherwise it now lexes as two CAPSULE_CLOSE, where bcf0da18 still gave a Bullet. A file with one >>measure — … line falls back to prose whole, so spwashi.com's and spw.quest's log check ("1 of 4 entries has no [date] and kind yet") goes silent exactly when it should speak. Ask: keep the rest of the file read, with that line as a prose chunk or a diagnostic, rather than the whole file as prose :: entry[undated]{line.local.fallback}<speak>`,
+  ][reg=set]
+  measured = .{
+    pin = `mount 39bea1bec51c (upstream main); site reader bundle and spw.quest /parser.js held at bcf0da18b840; spw.quest /init pin moved from 850077ab to 39bea1be after its recipe ran clean in a scratch repository (six expected files plus asks, experiments, forks, shelves and wonders under .spw/quest/)`
+    tilde_connector_repros = `_{a[x ~> y.z] b}, _{a(x ~> y.z) b}, _{a{x ~> y.z} b} each split at the dot; _{a[x -> y.z] b} does not`
+    undated_entry_repros = `^"s"{ >>a } is Sequence at bcf0da18 and Prose at 39bea1be; ^"s"{ >>[d] a } is Sequence at both`
+    failing_consumer_tests = `workers/spw-quest/test/genre.test.mjs (2), scripts/tests/spw-literal-parser-tool.test.mjs (1) when the bundle is built at 39bea1be`
+  }[reg=facet]
+  probes = #[
+    `node --input-type=module -e "const m = await import('./public/js/semantic/spw-workbench-reader.js'); console.log(m.readLine('_{a[0.1 ~> 4.8] b}').parts.map(p => p.text), m.parse('^\"s\"{\\n >>a\\n}').ast.expression?.type)"`,
+    `npm run build:spw-parser && node --test workers/spw-quest/test/genre.test.mjs`,
+  ][reg=set]
+  ~#taste: "A reader that loses one line should keep the file: the check that names the missing date is the lesson."
+  consume = `Rebuild the bundle (npm run build:spw-parser, then carry-parser and carry-answers) once an undated entry no longer takes the file with it, or once the genre checks learn the new rule; factshift.center's vendored reader takes the ~> fix with its next bundle:parser.`
+}[reg=facet]
+
 ^"validation"{
   probe: `npm run spw:integrity && npm run test:modules`
   falsification: "A recommendation here is falsified if upstream implements a command or fix that achieves equal or better developer experience, performance, and composability without regressions."
