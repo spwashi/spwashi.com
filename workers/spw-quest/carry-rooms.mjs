@@ -1,5 +1,6 @@
 // Writes the rooms that answer one page ("/pivot", "/specimens", "/physics",
-// "/constructs") out of the worker into extensionless files under assets/, so
+// "/constructs", and since 2026-11-28 "/embed", the card other pages frame)
+// out of the worker into extensionless files under assets/, so
 // the assets layer answers them without running the worker. Each file is the
 // page the worker renders for that path with no query. A query on the same
 // path opens that file: a negative run_worker_first pattern matches the path,
@@ -14,7 +15,7 @@ import worker from "./src/index.js";
 
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), "assets");
 const NO_ASSETS = { fetch: async () => new Response("Not found", { status: 404 }) };
-const ROOMS = ["/pivot", "/specimens", "/physics", "/constructs"];
+const ROOMS = ["/pivot", "/specimens", "/physics", "/constructs", "/embed"];
 const check = process.argv.includes("--check");
 
 let drift = 0;

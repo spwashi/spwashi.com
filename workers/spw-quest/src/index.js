@@ -4,6 +4,7 @@ import { EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
 import { STEPS } from "./steps.js";
 import { spokenLine } from "../../../public/js/semantic/spw-workbench-reader.js";
+import { embedResponse } from "./embed.js";
 import { LINE_LIMIT, liveScript } from "./reader.js";
 import { FILE_CSS, FILE_LIMIT, editorField, handBar, keepReadings, landingLine, liveFileScript, outlineFile, paintFile, readFile } from "./file-reader.js";
 import { PANEL_EDGES, SHELF_LINKS } from "./readings-data.js";
@@ -757,6 +758,7 @@ ${fileWorkspace(example, at)}
     <article class="door"><h3><a href="https://factshift.center" target="_blank" rel="noopener">Canvas on factshift.center</a></h3><p>Spatial canvas: lay any Spw line or script out as movable connected nodes.</p></article>
     <article class="door"><h3><a href="/install#phone">Keep it on your phone</a></h3><p>Install the guide. It opens in its own window.</p></article>
     <article class="door"><h3><a href="/install#repository">Keep it in a repository</a></h3><p>Parser, CLI, and editor tooling at <code>.spw/_workbench</code>.</p></article>
+    <article class="door" id="embed"><h3><a href="/embed#line=garden%5Bcare%5D%7Bseed%2C%20water%2C%20sun%7D%3Cspring%3E">Put a line on your page</a></h3><p>One line, painted and read back, with a way to take it apart and a way to see it move. Any page can frame it; the line rides in the address after #.</p><p class="expr-row"><code>&lt;iframe src=&quot;https://spw.quest/embed#line=garden%5Bcare%5D%7Bseed%2C%20water%2C%20sun%7D%3Cspring%3E&quot; title=&quot;A line of Spw&quot; width=&quot;100%&quot; height=&quot;170&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code><button type="button" class="copy-expr" data-copy-line="&lt;iframe src=&quot;https://spw.quest/embed#line=garden%5Bcare%5D%7Bseed%2C%20water%2C%20sun%7D%3Cspring%3E&quot; title=&quot;A line of Spw&quot; width=&quot;100%&quot; height=&quot;170&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;" aria-label="Copy the embed snippet">Copy</button></p></article>
     <article class="door"><h3><a href="/parser/">Read it on your own page</a></h3><p>Dated parser builds. Each build has an integrity hash.</p></article>
   </div>
 </section>
@@ -1104,6 +1106,9 @@ async function handleQuest(request, url) {
   } else if (url.pathname === "/physics") {
     // A line at rest: the worker reads it and draws it still; the page's hand reads with /parser.js.
     response = page(renderPhysics(physicsState(url.searchParams)), { cache: "public, max-age=300" }, LIVE_CSP);
+  } else if (url.pathname === "/embed") {
+    // The card another page frames (embed.js): the only page a frame may hold. Carried as a file (carry-rooms.mjs).
+    response = embedResponse();
   } else if (url.pathname === "/card.txt" || url.pathname === "/card" || lineFromPath(url.pathname)) {
     // A line as a card. A path may be the line itself: spw.quest/rpgwednesday<card>.
     const reading = cardReading(lineFromPath(url.pathname) || url.searchParams.get("line"));

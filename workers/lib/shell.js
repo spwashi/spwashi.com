@@ -404,8 +404,8 @@ export function layout({ title, description, canonical, climate, body, quiet = f
   </script>
   <style>${SHELL}</style>${themeCss ? `\n  <style>${themeCss}</style>` : ""}
 </head>
-<body class="${[embed ? "embed" : "", quiet ? "quiet" : ""].filter(Boolean).join(" ")}" data-spw-climate="${escapeHtml(spwClimate)}" data-weather="${escapeHtml(weather)}">
-  ${embed ? "" : `<a class="skip" href="#main">Skip to content</a>`}
+<body class="${[embed ? "embed" : "", quiet ? "quiet" : ""].filter(Boolean).join(" ")}" data-spw-climate="${escapeHtml(spwClimate)}" data-weather="${escapeHtml(weather)}">${embed ? "" : `
+  <a class="skip" href="#main">Skip to content</a>`}
   <main id="main" tabindex="-1">${body}
     <footer>
       <p>${quiet ? "autonomous.feedback" : `Made by Spwashi. <a href="https://spwashi.com/">spwashi.com</a>`}</p>
