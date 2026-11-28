@@ -22,7 +22,7 @@
  * Signing uses env.TSV_SIGNING_KEY (a Worker secret). Without it, signed
  * routes answer 503 and cards say "unsigned".
  */
-import { escapeHtml, securityHeaders } from "../../lib/http.js";
+import { escapeHtml, securityHeaders, socialImage } from "../../lib/http.js";
 // The pure part is ./vibe.js, which the page runs too; this module keeps the routes, the signing and the server-rendered page.
 import { ALL, FACETS, FILTERS, GROUND, HOST, SEEDS, SHADER, TUPLE_NAMES, canonicalPath, expressionOf, filterLabel, grainUri, hourOf, maskLabel, moodOf, nextHour, ogSvg, parseFilters, parseMask, readStamp, seedForMoment, stampOf, stripeGradient, tupleOf, vibe } from "./vibe.js";
 export { FACETS, FILTERS, GROUND, HOST, SEEDS, TUPLE_NAMES, canonicalPath, expressionOf, hourOf, maskLabel, moodOf, parseFilters, parseMask, readStamp, seedForMoment, stampOf, tupleOf, vibe };
@@ -195,7 +195,7 @@ function renderVibe({ seed, mask, filters, v, hour, stamp, stampHref, href, stat
 <link rel="canonical" href="${escapeHtml(href)}">
 <meta property="og:title" content="${escapeHtml(`Teal Stripes Vibes — ${seed}`)}">
 <meta property="og:description" content="${escapeHtml(SEEDS[seed].mood)}">
-<meta property="og:image" content="${escapeHtml(`https://${HOST}/og/${seed}/${maskLabel(mask)}.svg`)}">
+<meta property="og:image" content="${escapeHtml(socialImage(`https://${HOST}/og/${seed}/${maskLabel(mask)}.svg`))}">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='${v.palette[0]}'/><path d='M6 26 26 6M-2 18 18-2M14 34 34 14' stroke='${v.palette[1]}' stroke-width='5'/></svg>`)}">
 <style>
   :root { color-scheme: dark; --ink: #f4fbfa; --muted: rgba(244,251,250,.72); --glass: rgba(4,14,16,.62); --line: rgba(230,255,251,.22); }

@@ -6,6 +6,17 @@
 
 export const PERMISSIONS_POLICY = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";
 
+/**
+ * The day the set's share pictures were last redrawn. A share card's image
+ * carries it as ?v=, so a site that keeps previews by address (x.com keeps a
+ * card's picture for days) fetches the new one; the file at the path is the
+ * same file. Bump it whenever a site's share picture or mark changes.
+ */
+export const SOCIAL_IMAGE_VERSION = "2026-11-28";
+
+/** A share picture's address with the set's version on it. */
+export const socialImage = (url) => `${url}${String(url).includes("?") ? "&" : "?"}v=${SOCIAL_IMAGE_VERSION}`;
+
 export const escapeHtml = (value) =>
   String(value)
     .replaceAll("&", "&amp;")

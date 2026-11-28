@@ -17,7 +17,7 @@ import { peerScriptPath } from "../lib/peer-kit.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { escapeHtml } from "../lib/http.js";
+import { escapeHtml, socialImage } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
 import { assertIconPng } from "../lib/png.js";
 import { ecosystemJson } from "../site-hub-next/src/hosts/ecosystem.js";
@@ -57,7 +57,7 @@ function shell({ seed, mask, filters, title, mood, canonical, ground = false }) 
 <link rel="canonical" href="${escapeHtml(canonical)}">
 <meta property="og:title" content="${escapeHtml(ground ? "Teal Stripes Vibes" : `Teal Stripes Vibes — ${seed}`)}">
 <meta property="og:description" content="${escapeHtml(mood)}">
-<meta property="og:image" content="${escapeHtml(`${ORIGIN}${og}`)}">
+<meta property="og:image" content="${escapeHtml(socialImage(`${ORIGIN}${og}`))}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">

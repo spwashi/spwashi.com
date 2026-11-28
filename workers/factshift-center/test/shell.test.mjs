@@ -226,7 +226,7 @@ test('the canvas head gains a bar color, an iOS icon and a preview, once', async
   assert.match(head, /<link rel="apple-touch-icon" sizes="180x180" href="\/branding\/icon-180\.png">/);
   assert.equal(head.split('rel="icon"').length - 1, 1);
   assert.match(head, /rel="icon"[^>]+href="\/branding\/icon-32\.png"/);
-  assert.match(head, /property="og:image" content="https:\/\/factshift\.center\/branding\/share\.png"/);
+  assert.match(head, /property="og:image" content="https:\/\/factshift\.center\/branding\/share\.png\?v=\d{4}-\d{2}-\d{2}"/);
   assert.match(head, /name="twitter:card" content="summary_large_image"/);
   const share = readFileSync(new URL('assets/branding/share.png', root));
   assert.equal(share.readUInt32BE(16), 1200);

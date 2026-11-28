@@ -4,6 +4,7 @@
 // and the fields that describe how the canvas launches and receives a line.
 
 import { PEER_ALIASES, PEER_DARK, PEER_LIGHT, PEER_SIGILS } from "../../lib/peer-kit.js";
+import { socialImage } from "../../lib/http.js";
 
 /**
  * The language's colour for each single mark, as the site's dark material
@@ -109,7 +110,7 @@ export function headLines(manifest = {}, document = "/") {
     `<meta property="og:title" content="factshift.center">`,
     `<meta property="og:description" content="${DESCRIPTION}">`,
     `<meta property="og:url" content="${ORIGIN}${document}">`,
-    `<meta property="og:image" content="${ORIGIN}${SOCIAL_IMAGE}">`,
+    `<meta property="og:image" content="${socialImage(`${ORIGIN}${SOCIAL_IMAGE}`)}">`,
     `<meta property="og:image:type" content="image/png">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,

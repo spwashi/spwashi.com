@@ -10,6 +10,7 @@
 // Examples are indented, not fenced, and quoted with double quotes: this text
 // is a template literal, and an answer may land where backticks mean code.
 // test/answer.test.mjs reads every example with the parser.
+import { socialImage } from "../../lib/http.js";
 import { escapeHtml, layout } from "../../lib/shell.js";
 import { CARD_CSS, cardLink, questCard } from "./cards.js";
 import { EXAMPLES } from "./examples.js";
@@ -218,7 +219,7 @@ export function renderCard(reading) {
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonical)}">
-  <meta property="og:image" content="${ORIGIN}/icons/quest-512.png">
+  <meta property="og:image" content="${socialImage(`${ORIGIN}/icons/quest-512.png`)}">
   <meta property="og:image:alt" content="The spw.quest mark">`;
   const doors = line ? [
     cardLink(`/pivot?${lineParam(line)}`, "Turn one slot"),
