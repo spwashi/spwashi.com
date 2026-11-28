@@ -93,6 +93,7 @@ source = "review 2026-09-10: interactive design of spells, cauldron, chips, brac
   proposal = `spell:cast fires a project discharge carrying the cast's own operator set. The receipt @cauldron_dynamics already asks for (which ingredients participated, what changed, what can be replayed) is the consequence the field should name.`
   gate = `This changes what a cast feels like. Proposal and demo, browser approval before it lands.`
   refuse = `Do not wire the other six events at the same time. Cast is the one with a named kind waiting for it.`
+  status = `open on 2026-11-28: spell:cast is still emitted from kernel/shared.js and unheard by charge-field.js; carried as a1 in @charge_space`
 }[reg=facet]
 
 ^"es-005_two_tables_one_key"{
@@ -113,6 +114,7 @@ source = "review 2026-09-10: interactive design of spells, cauldron, chips, brac
   proposal = `A discharge carries its valence. One field on the event, read from the table that already exists. The ring can then read commitment differently from inquiry without a second charge attribute or a new sigil.`
   relation = `This is @still_alignment#al-001 in another register: one judgment, restated in two places, drifting because nothing makes them meet.`
   refuse = `Do not merge the tables. They answer different questions and should stay separately readable. Make the event carry both.`
+  status = `open on 2026-11-28: charge-field.js reads no valence; carried as a6 in @charge_space`
 }[reg=facet]
 
 ^"es-006_dead_and_near_dead_outputs"{
@@ -196,3 +198,5 @@ source = "review 2026-09-10: interactive design of spells, cauldron, chips, brac
   validation = `npm run check:local ; npm run spw:integrity`
   concurrent = `Multiple sessions commit to main in this tree. Never git stash here.`
 }[reg=facet]
+
+@charge_space: ~"./charge-across-semantic-space-2026-11.spw"
