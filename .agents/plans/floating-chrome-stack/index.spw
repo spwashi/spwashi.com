@@ -86,6 +86,7 @@ invariants: #[
   ~#expect: "floating-chrome.css assigns --spw-floating-control-size only in its Control size block, compact by default (:108), and whimsy.css:403-407 still lifts every button, chip and label to --touch-target-min below 48rem, over the token."
   ~#probe(run)
   !probe{ "rg -n 'spw-floating-control-size|touch-target-compact' public/css/components/floating-chrome.css; sed -n 403,407p public/css/ornament/whimsy.css" }
+  ~#answer(2026-11-28): "console.compact. The creator: 44px on every button, chip and label was a mistake. The whimsy floor now applies on a coarse pointer to standalone buttons and chips only, outside [data-spw-floating-chrome] and .spw-section-handle-shell, so the control-size token holds in pocket chrome. At 390 with a coarse pointer the section-handle steps and the inspector launch went from 44px to 34px; standalone chips and page buttons stay 44px."
   $%[console.compact, console.ground_target, console.pointer_step]
   ~<"./FIX.md"> ~<"../../../CLAUDE.md">
 }

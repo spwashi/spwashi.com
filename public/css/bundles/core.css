@@ -46995,10 +46995,20 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
     }
 }
 
-@media (max-width: 48rem) {
-    /* A chip inside a hook's sentence is an inline target, exempt from the
-       floor (handles/operators/sigils-and-chips.css, prose chips). */
-    :where(button, .spw-chip, label):not(:where(.hook-lede, .hook-sub, .hook-invitation:not([data-spw-feature="wrap-jobs"])) > .spw-chip) {
+/* Ground control on a coarse pointer (CLAUDE.md): standalone buttons and
+   chips take the 44px target. It sits in this last layer because the handles
+   layer sizes .spw-chip after components/foundation.css sets the floor.
+   Pocket chrome keeps --touch-target-compact; a label is not a target; a chip
+   inside a hook's sentence is inline (handles/operators/sigils-and-chips.css).
+   Until 2026-11-28 this lifted every button, chip and label below 48rem,
+   pocket chrome and fine pointers included. The creator: a mistake. */
+@media (pointer: coarse) {
+    :where(button, .spw-chip):not(:where(
+        [data-spw-floating-chrome],
+        [data-spw-floating-chrome] *,
+        .spw-section-handle-shell *,
+        :is(.hook-lede, .hook-sub, .hook-invitation:not([data-spw-feature="wrap-jobs"])) > .spw-chip
+    )) {
         min-height: var(--touch-target-min, 2.75rem);
     }
 }

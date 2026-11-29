@@ -240,10 +240,11 @@
     "Spirit phase visual hints (top accent bars)",
     "Footer whimsy (glowing border, fade effects)",
     "Accessibility (prefers-reduced-motion, color-scheme)",
-    "Mobile adjustments (reduced animations, bigger touch targets)"
+    "Mobile adjustments (reduced animations; on a coarse pointer, the 44px ground-control target for standalone buttons and chips only, never pocket chrome, labels or a chip in a sentence)"
   ]
 
   integration: "Imported through public/css/style.css in the layer that owns the behavior; route-local whimsy should not override shared accessibility or spacing contracts."
+  amended_2026_11_28: "The mobile line said bigger touch targets, and ornament/whimsy.css lifted every button, chip and label to 44px below 48rem, pocket chrome and fine pointers included. The creator: 44px on every button, chip and label was a mistake. The floor now holds CLAUDE.md's ground-control rule and nothing wider."
   naming_convention: "Classes are semantic (plan-card, operator-chip, frame-sigil) not decorative"
 }
 

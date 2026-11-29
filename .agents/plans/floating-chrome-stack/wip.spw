@@ -23,19 +23,20 @@ fixity = "tending"
  >>[2026-11-05 23:58] cache — the creator: the floating chrome should be more useful, the UI more Spw native, and more intentional in developing the theory of Spw; visitors rarely arrive holding Spw. FIX.md now reads the rail, satchel and chip as they are (section-handle.js:494-541: Spw kin moves hidden as advanced, an id before a heading in the label) and proposes each piece as one Spw expression whose slots are its controls, the satchel offering the page's own Spw first. Operators per piece are #>wonder_floating_chrome_stack_piece_operators.
  >>[2026-11-06 00:20] land — at the creator's proceed: the satchel launch and title read $satchel (the mark aria-hidden, the name read as satchel), and its first row is the page's own Spw, the expression nearest the middle of the screen as code, then copy page Spw, pivot on spw.quest and take apart on spw.quest; the cauldron chip writes .cauldron{n} and then its verb, as its dialog does. Pocket demo on Home with three held: the chip reads .cauldron{3} CAST and the satchel hands over home[hook]{orient}<atlas> with working links. The rail is unchanged: its kin moves and toggle wait on a look, since more cells crowd a phone row.
  >>[2026-11-06 12:40] probe — wonder_floating_chrome_stack_console_size: floating-chrome.css assigns --spw-floating-control-size in one block, compact (var(--touch-target-compact, 2.15rem), :108); whimsy.css:403-407 still sets :where(button, .spw-chip, label) to --touch-target-min below 48rem, so the token loses on every pocket control until Step 2. FIX.md's 402-406 citation moved to 403-407, and its chip lines now cite f0f19ef3.
+ >>[2026-11-28 23:40] align — the creator: 44px on every button, chip and label was a mistake. whimsy.css's floor moved from max-width 48rem to a coarse pointer, and from every button, chip and label to standalone buttons and chips outside floating chrome, the section-handle shell and a hook's sentence. It stays in the ornament layer because the handles layer sizes .spw-chip after foundation.css. Pocket controls measured 44 to 34px at 390; standalone chips and page buttons hold 44px. console_size answered: compact.
 }
 
 ^"open"{
  console_size = ~"./index.spw#wonder_floating_chrome_stack_console_size"
- whimsy_reach = "Should whimsy.css's 48rem min-height keep reaching floating chrome? Settled in the Step 2 demo; the feel is the creator's call."
+ whimsy_reach = "Settled 2026-11-28 by the creator (a mistake): whimsy.css's floor no longer reaches floating chrome, labels or fine pointers."
  corner_sharing = "How do the promo, satchel, cauldron and travel rail share the pocket corner? A design pass after Step 2, ending at a browser demo for the creator."
  theory_revision = ~"../../../.spw/caches/chrome-ecology-2026-11.spw#revision"
 }
 
 ^"cache"{
  ~#status: "waiting"
- ~#next_commit: "+[chrome] Demo one floating control size: a compact base, and a step up for a coarse pointer"
+ ~#next_commit: "+[chrome] Demo how the promo, satchel, cauldron and travel rail share the pocket corner, on the compact control size"
  ~#files_hot: "public/css/components/floating-chrome.css, public/css/ornament/whimsy.css, public/css/components/runtime-states.css"
- ~#gate: "the creator's answer on console button size, then a sensation review of the demo in the browser"
- ~#last_stream: "2026-11-06"
+ ~#gate: "a sensation review of the demo in the browser (console size answered compact, 2026-11-28)"
+ ~#last_stream: "2026-11-28"
 }
