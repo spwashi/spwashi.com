@@ -180,6 +180,7 @@
 @ecosystem_in_spw_2026_11: ~"./ecosystem-in-spw-2026-11/index.spw"  # audit directory: the theory behind the copy (18 principles, 3 sensed), ten kinds of reference and five registries that disagree, the statements, blocks and expressions the ecosystem is written in (records with prose reasons, flat page handles, tight dots as siblings), and the whole set written in Spw after mutex.buzz's lock.spw; 14 findings, 6 proposals, 5 checks
 @charge_across_semantic_space_2026_11: ~"./charge-across-semantic-space-2026-11.spw"  # prime: operator consequence as affordance; where charge is stored from element to visit, a circuit reading of the marks (mnemonic gloss on discharge kind and valence), nine gaps (salience never leaks, a cast fires no discharge, four vocabularies in data-spw-charge), seven affordances led by a cast that discharges into a receipt
 @cauldron_design_theory_2026_11: ~"./cauldron-design-theory-2026-11.spw"  # prime: the cauldron as one Spw line whose slots are its controls (prefix state, [mode] lens, body of held expressions joined by meaning, <projection> as conduit); today measured at 390 and 1280 with three held; nine findings; the nine verbs folded into ! cast, ~ carry, #> keep, . clear and = pin by their charge laws; a five-step sequence ending in a demo
+@design_constants_and_realities_2026_11: ~"./design-constants-and-realities-2026-11.spw"  # audit: which reality re-binds each design constant (material, light, body, room, motion, reading, role); materials bind paint only, geometry is literal scatter (76 control heights, 134 pill radii), and runtime-written description paints through four presence selectors, the role edge widest
 
 operation = "align"
 fixity = "tending"
@@ -300,6 +301,7 @@ fixity = "tending"
   ecosystem_in_spw_2026_11 = @ecosystem_in_spw_2026_11
   charge_across_semantic_space_2026_11 = @charge_across_semantic_space_2026_11
   cauldron_design_theory_2026_11 = @cauldron_design_theory_2026_11
+  design_constants_and_realities_2026_11 = @design_constants_and_realities_2026_11
 }[reg=facet]
 
 ^"cache_rules"{

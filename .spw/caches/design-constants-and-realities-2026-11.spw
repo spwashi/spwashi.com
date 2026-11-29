@@ -1,0 +1,201 @@
+# Design constants and the realities they answer to
+# (2026-11-28) — audit
+#
+# The creator, after a blanket 44px floor was ruled a mistake: "there
+# are probably a few other rules that overspecify design constraints..
+# though thinking on it more I don't know which constants are related
+# to which material or metamaterial realities". This audit maps each
+# constant to the condition that re-binds it, and names the rules that
+# set a constant wider than its owner.
+#
+# Read: every declaration in the 32 built bundles (31,386 after
+# de-duplication, from 158 source files), tagged with its source file,
+# layer, selector and enclosing conditions. Seen: headless probes at
+# 390 px with a coarse pointer on /, /about/, /services/ and /design/,
+# comparing the served HTML with the live DOM and removing runtime-only
+# attributes to see what paint they alone create.
+
+#>design_constants_and_realities_2026_11
+#:audit #!tokens #!material #!geometry #!runtime #!paint
+#:operation #!audit
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = %constant[reality]{material, light, body, room, motion, reading, role}<owner>
+
+summary = #[
+  `A reality is a condition under which a constant changes: the
+    material a surface is made of, the light the reader sits in, the
+    body they touch with, the room on screen, motion, how much they
+    ask to read, and the role an element plays. Of 1,023 tokens, 827
+    change under none of these; light re-binds 127, motion 37,
+    reading 24, room 11, pointer 3 and material none.`,
+  `Materials re-bind paint only: surface, border, shadow, veil and
+    the four chip intents. No material sets an optics number
+    (specular, transmission, blur), though @material_physics says the
+    difference between glass and matte is a number, and no material
+    touches geometry.`,
+  `Geometry answers to body, room and role, and is mostly written as
+    literals: 194 literal min-heights with 76 distinct values, 134
+    literal 999px radii. The touch ladder has two values and four
+    names, and nothing re-binds it.`,
+  `The widest overspecification is description becoming paint:
+    scripts write role, component-kind, consequence and route-state
+    onto hundreds of elements, and late layers paint on their mere
+    presence. The role edge alone draws 210 hairlines on Home.`,
+][reg=set]
+
+contents = #[
+  ~"./design-constants-and-realities-2026-11.spw#realities",
+  ~"./design-constants-and-realities-2026-11.spw#map",
+  ~"./design-constants-and-realities-2026-11.spw#findings",
+  ~"./design-constants-and-realities-2026-11.spw#proposals",
+  ~"./design-constants-and-realities-2026-11.spw#checks",
+][reg=set]
+
+^"realities"{
+  ~#note: "Each reality is a condition the CSS can see. A constant (most are defined in @tokens) belongs to a reality when a rule under that condition re-binds it."
+  material = `what the surface does with light: [data-spw-metamaterial] and [data-spw-base-metamaterial], nine values (matte, glass, paper, ledger, field, bioplastic, contrast, signal, shell)`
+  light = `where the reader sits: color mode, the OS scheme, theme packs, lamplight and daylight`
+  body = `how the reader touches: (pointer: coarse), (hover: hover), html[data-spw-pointer-mode]`
+  room = `how much space there is: width media queries and container queries`
+  motion = `prefers-reduced-motion`
+  reading = `how much the reader asks for: semantic density, legibility, copy depth, the reading groove`
+  role = `what the element is for: ground control, pocket chrome, an inline target, a seam, a card (CLAUDE.md; component taxonomy)`
+  none = `a universal constant: nothing re-binds it`
+}[reg=facet]
+
+^"map"{
+  ~#note: "The creator's question answered from the bundles: which constants belong to which reality today. Counts are tokens defined in the tokens layer and re-bound under that condition (a token can answer to more than one)."
+  material = `paint only, 18 properties across nine materials: --material-local-background and -border-color (eight materials), --material-local-shadow (glass, matte, contrast), --material-veil-opacity (glass), --component-material-bg and -border, --component-surface and -ink, the four --operator-chip-*-intent (six materials), matte's highlight and secondary shadow, glass's backdrop-filter`
+  light = `127 tokens: ink, grounds, surfaces, lines, accents; the laminate glare scales with it`
+  motion = `37 tokens: durations and eases`
+  reading = `24 tokens: density, legibility and copy-depth spacing`
+  room = `11 tokens: gutters and a few column measures`
+  body = `3 tokens; target size is chosen by rule (min or compact), not re-bound`
+  role = `the shape ladder (--shape-element, -component, -control, -surface, -floating) and the touch pair; written as role names, re-bound by nothing`
+  none = `827 tokens, among them the optics numbers (--material-specular 0.28, --material-blur 8px), the type and spacing scales and the px radius ladder`
+}[reg=facet]
+
+^"findings"{
+  dc_001 = .{
+    claim = `Materials bind paint and nothing else. No metamaterial sets transmission, specular or blur, so glass and matte differ by hand-painted surface tokens rather than by the optics numbers @material_physics declares.`
+    evidence = `83 custom-property declarations under a metamaterial selector, 18 distinct properties, all surface, border, shadow, veil or chip intent; --material-specular, --material-blur have one definition each, at :root`
+    reading = `@material_physics#wonder_material_physics_1 already asks whether specular belongs to the material or the light; the bundles answer: today, to neither`
+  }[reg=facet]
+  dc_002 = .{
+    claim = `Geometry has no material reality. No material sets a radius, a padding, a size or a type size.`
+    reading = `that may be right (a material is what a surface does with light) or a gap (paper cut square, bioplastic molded round): the creator's call, wonder_material_geometry`
+  }[reg=facet]
+  dc_003 = .{
+    claim = `The body reality is expressed by choosing between tokens in rules, not by re-binding one: --touch-target-min (2.75rem, 61 uses) and --touch-target-compact (2.15rem, 29 uses) are re-bound by nothing, and two more names repeat their values: --spw-medium-touch-min (2.75rem, 8 uses, @dimensions) and --spw-control-min-height (2.15rem, 13 uses).`
+    history = `the blanket floor in @whimsy keyed body to width (max-width 48rem) and reached every button, chip and label; narrowed on 2026-11-28 to standalone buttons and chips on a coarse pointer`
+  }[reg=facet]
+  dc_004 = .{
+    claim = `Control heights are a scatter: 367 min-height or min-block-size declarations, 194 of them literal, with 76 distinct literal values; 2.75rem is written as a literal 17 times beside its token.`
+    reading = `each control sets its own floor, so a change to the ground-control size cannot reach them; the floating chrome plan's Step 1 gathered one family behind --spw-floating-control-size (@floating_fix)`
+  }[reg=facet]
+  dc_005 = .{
+    claim = `Radius runs on two ladders: px sizes (--radius-2xs to -xl, -pill) and role names (--shape-*). Six radius tokens have no consumer (the four --ornament-radius-*, --radius-2xs, --shape-cinematic), and 999px is written as a literal 134 times beside --radius-pill's 7 uses.`
+  }[reg=facet]
+  dc_006 = .{
+    claim = `Description becomes paint. Scripts write descriptive attributes onto hundreds of elements, and late layers paint on their presence: the role edge (@whimsy, every [data-spw-role]::before), the card baseline (@material_css, [data-spw-kind] and [data-spw-component-kind]), the consequence edge color (@wonder_css), the route marker (@signals).`
+    evidence = `Home at 390: role on 86 authored elements and 245 live; component-kind 0 and 245; route-state 0 and 245; consequence 15 and 224; kind 82 and 107. About: role 89 and 217, component-kind 0 and 217, consequence 47 and 189.`
+    paint = `the role edge draws on 210 elements on Home (189 full-width), 184 on About, 89 on Services; 15 of Home's anchor to an ancestor's top because their host is static, which stacks hairlines. Removing component-kind alone changes the computed border, fill or shadow of 13 elements on Home (by value: component 3, nav 3, slot 4, surface 2, aside 1) and 10 on About.`
+    owners = `role: @region_profiler, @component_semantics and @page_metadata; component-kind: @component_semantics, @dom_contracts and @semantic_chrome; consequence: @page_metadata`
+    contradiction = `the runtime atlas files component-kind under the structural channel, "layout and meaning: the page is wrong without these" (@legibility), yet no page authors it; with scripts off every page lacks it`
+    landed = `two cases closed on 2026-11-28 (a4fa7d5b6): slots left the card baseline, and the route marker draws only where its ::before is free`
+  }[reg=facet]
+  dc_007 = .{
+    claim = `Attribute-presence geometry is sound where the attribute is authored: copy-depth, copy-lens and living-term carry padding, margin and radius, and their authored and live counts match on every probed page.`
+    reading = `the line between a decision and an overspecification is who wrote the attribute, not the selector's breadth`
+  }[reg=facet]
+  dc_008 = .{
+    claim = `387 of the 1,023 tokens have no var() consumer in any bundle.`
+    reading = `@material_physics integrity: a defined-and-unused token is a claim about the model that nothing tests`
+  }[reg=facet]
+}[reg=facet]
+
+^"proposals"{
+  ~#note: "Ranked by how much overspecification each removes for its size. p2, p3 and the duplicate names change no pixel; p1 and p4 change what a reader sees and end at a demo."
+  p1 = .{
+    move = `description never paints: an attribute the runtime infers may set custom properties at most; borders, fills, edges and pseudo content key on authored classes and attributes`
+    first_slice = `the card baseline drops [data-spw-component-kind] (always runtime); the role edge keys on frames and cards, or retires`
+    gate = `a demo at 390 and 1280 for the creator's look: Home loses up to 189 hairlines and the paint component-kind adds to 13 elements`
+  }[reg=facet]
+  p2 = .{
+    move = `one control size, re-bound by body and role: compact by default, the coarse pointer lifts ground controls, pocket and inline keep their own`
+    first_slice = `alias --spw-medium-touch-min and --spw-control-min-height to the pair, and replace the 17 literal 2.75rem min-heights with the token`
+    gate = `none for the aliases and literals (equal values); the re-binding is the floating chrome plan's Step 2 (@floating_fix)`
+  }[reg=facet]
+  p3 = .{
+    move = `one radius ladder named by role: --shape-* is the public ladder and --radius-* its private scale`
+    first_slice = `retire the six unconsumed radius tokens and write the 134 literal 999px as --radius-pill`
+    gate = `none (equal values)`
+  }[reg=facet]
+  p4 = .{
+    move = `optics per material: each metamaterial sets transmission, specular and blur, and the surface paint derives from them`
+    gate = `wonder_material_physics_1 and the materials bench (@material_physics operators_on_material), then a demo`
+  }[reg=facet]
+  p5 = .{
+    move = `a sensor listing unconsumed tokens by family, retired family by family with the owner's word`
+  }[reg=facet]
+}[reg=facet]
+
+^"checks"{
+  k1 = `reparse the bundles and recount: tokens per reality, material properties, literal min-heights and radii (scratch scanner; a script under scripts/ if p5 lands)`
+  k2 = `at 390 with a coarse pointer, remove data-spw-component-kind and count elements whose border, fill or shadow changes: 13 on Home today, 0 after p1`
+  k3 = `count role edges drawn per page: 210 on Home today`
+  k4 = `rg -c 'min-(height|block-size): 2.75rem' public/css (excluding bundles) reaches 0 after p2`
+}[reg=facet]
+
+#>wonder_material_geometry
+?["Does a material own its corners and edges, or only its paint?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @material_physics
+  ~#hypothesis: "A material is what a surface does with light, so geometry belongs to role, body and room; a material that wants a corner gets it through the role it plays."
+  ~#tension: "Paper is cut and bioplastic is molded; a reader may read the corner before the color."
+  ~#expect: "No metamaterial selector sets border-radius, padding or a size in any bundle today."
+  ~#probe(run)
+  !probe{ "rg -n 'metamaterial' public/css -g '!bundles/**' | rg 'radius|padding|size'" }
+  $%[geometry.role_only, geometry.material_corner, geometry.material_edge]
+}
+
+#>wonder_description_paint
+?["May an attribute the runtime infers paint a surface?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @legibility @whimsy @material_css
+  ~#hypothesis: "Paint keyed on an inferred attribute changes the page after load and differs from the page with scripts off; inferred description should tune custom properties and leave paint to authored stems."
+  ~#tension: "Some inferred attributes carry real meaning (a role the author forgot), and a reader may like the edges that arrive."
+  ~#expect: "role, component-kind, consequence and route-state are written by scripts on most of their carriers; the role edge and the card baseline paint on presence."
+  ~#probe(run)
+  !probe{ "remove one runtime attribute at 390 and count elements whose border, fill, shadow or ::before changes (k2)" }
+  $%[paint.authored_only, paint.inferred_tunes_only, paint.per_attribute]
+}
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Bundles read on 2026-11-28 at a4fa7d5b6 plus the narrowed whimsy floor; probes at 390 px with a coarse pointer.`
+
+# Handles: the model and the sheets.
+@material_physics: ~"../conventions/material-physics.spw"
+@tokens: ~"../../public/css/tokens/core.css"
+@dimensions: ~"../../public/css/tokens/dimensions.css"
+@material_css: ~"../../public/css/effects/material.css"
+@wonder_css: ~"../../public/css/effects/wonder.css"
+@whimsy: ~"../../public/css/ornament/whimsy.css"
+@signals: ~"../../public/css/components/signals.css"
+@legibility: ~"../../scripts/build-legibility-lens.mjs"
+
+# Handles: the writers.
+@page_metadata: ~"../../public/js/semantic/page-metadata.js"
+@semantic_chrome: ~"../../public/js/interface/semantic-chrome.js"
+@region_profiler: ~"../../public/js/runtime/regions/region-profiler.js"
+@component_semantics: ~"../../public/js/semantic/component-semantics.js"
+@dom_contracts: ~"../../public/js/kernel/dom-contracts.js"
+
+# Handles: plans and siblings.
+@floating_fix: ~"../../.agents/plans/floating-chrome-stack/FIX.md"
+
+>>[2026-11-28 23:55] audit — mapped 1,023 tokens to the realities that re-bind them; materials bind paint only; control heights and radii are literal scatters; runtime-written description paints through four presence selectors, the role edge widest.
