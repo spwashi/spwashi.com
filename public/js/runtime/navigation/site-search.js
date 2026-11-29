@@ -425,6 +425,7 @@ function loadIndex() {
     })
     .catch((error) => {
       console.warn('[site-search] index load failed', error);
+      indexPromise = null;
       entries = [];
       facetsMeta = null;
       geometryLegend = null;
@@ -675,6 +676,7 @@ function renderResults() {
   activeIndex = ranked.length ? 0 : -1;
 
   if (!ranked.length) {
+    input?.removeAttribute('aria-activedescendant');
     status.textContent = filterText.trim()
       ? `Nothing matches “${filterText.trim()}”. Try a frame sigil (#>), a nest (topics), or a wrap ([reading]).`
       : entries.length
@@ -771,6 +773,12 @@ function activateActive() {
 }
 
 function handleInputKeydown(event) {
+  if (event.isComposing) return;
+  if (debounceTimer && ['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) {
+    window.clearTimeout(debounceTimer);
+    debounceTimer = 0;
+    renderResults();
+  }
   if (event.key === 'ArrowDown') {
     event.preventDefault();
     setActive(activeIndex < 0 ? 0 : activeIndex + 1);
@@ -793,7 +801,7 @@ function handleInputKeydown(event) {
 }
 
 function handleListKeydown(event) {
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === 'Escape') {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Escape') {
     handleInputKeydown(event);
   }
 }
@@ -867,6 +875,8 @@ export async function openSearch({ query = '', facet = null, source = 'api' } = 
 
 export function closeSearch({ restoreFocus = true } = {}) {
   if (!dialog) return;
+  window.clearTimeout(debounceTimer);
+  debounceTimer = 0;
   dialog.hidden = true;
   dialog.setAttribute(ROOT_ATTR, 'closed');
   delete document.documentElement.dataset.spwSiteSearch;
@@ -994,8 +1004,6 @@ export function initSiteSearch(ctx, root) {
   initialized = true;
 
   const controller = new AbortController();
-  ensureDialog();
-  loadIndex();
   bindOpeners(root);
   root.querySelectorAll(HOST_SELECTOR).forEach(hydrateHost);
 
