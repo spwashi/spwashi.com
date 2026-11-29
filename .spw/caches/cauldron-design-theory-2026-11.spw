@@ -1,0 +1,225 @@
+# The cauldron's design and interaction theory, worked through
+# (2026-11-28) — prime
+#
+# The creator: "let's work through the design and interaction theory
+# of the cauldron on spwashi.com". Four surfaces already point one
+# way and none is built: @spellcraft (the expression is the
+# component; operators, not verbs), @renovation (one component, the
+# tape as a measure), @ground_up (a four-slot register), and
+# @lens_plan's slice 2 (the lens is the [mode] slot). This prime
+# reads the cauldron as it stands, consolidates those four into one
+# theory, and leaves the decisions that are the creator's.
+#
+# Read: @dynamics, @registers, @lens_plan, @spellcraft and its
+# operator-moves wonder, the runtime (composition.js, contract.js,
+# storage.js, live-expression.js), the footer partial. Seen: the
+# home-cauldron-open still at pocket, and a scratch probe holding
+# three home fragments at 390 and 1280 px.
+
+#>cauldron_design_theory_2026_11
+#:prime #!cauldron #!spellcraft #!interaction #!charge #!joins
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = ^cauldron[theory]{line, slots, moves, memory}<one_component>
+
+summary = #[
+  `The theory in one sentence: the cauldron is one Spw line the
+    reader writes by holding things, and its marks are the controls.
+    Prefix is state, [mode] is the lens, the body holds the held
+    expressions joined by meaning, <projection> is where the line
+    goes; every panel today is a view of that line.`,
+  `Today the line is unreadable (held labels slugged and chained
+    with tight dots, one identifier to every tool), the act sits two
+    screens below it on a phone, nine verbs wear marks that do not
+    predict them, and a cassette takes the most room per fragment.`,
+  `The held rows become the body's lines, the lens and intent
+    selects become the [mode] slot and the joins, the tape becomes a
+    fill on each closing brace, and the nine verbs fold into four
+    handles and a projection, each chosen by its charge law.`,
+  `What is the creator's: the prefix as state or also as button,
+    the vessels' fate, compare as an intent, and the half-life.`,
+][reg=set]
+
+contents = #[
+  ~"./cauldron-design-theory-2026-11.spw#purpose",
+  ~"./cauldron-design-theory-2026-11.spw#today",
+  ~"./cauldron-design-theory-2026-11.spw#findings",
+  ~"./cauldron-design-theory-2026-11.spw#theory",
+  ~"./cauldron-design-theory-2026-11.spw#anatomy",
+  ~"./cauldron-design-theory-2026-11.spw#moves",
+  ~"./cauldron-design-theory-2026-11.spw#gestures",
+  ~"./cauldron-design-theory-2026-11.spw#memory",
+  ~"./cauldron-design-theory-2026-11.spw#sequence",
+][reg=set]
+
+^"purpose"{
+  reader = `Hold what struck you as you move through the site, see what the pieces make together, keep what works, and carry it somewhere it can be used: spw.quest to take it apart, factshift.center to see it move, a prompt, a note, a friend. The home page says it as a bed at the foot of every page: hold a word and it lands there; hold two and they make a mix.`
+  dimensions = `Entertainment is the combination itself and its felt transition (@spellcraft step 3, magic as a transition). Occupation is the working set, the kept spell, the carried line. A return visit finds what was kept, and how often each piece was returned to.`
+  metabolism = `@dynamics: intake (capture), digestion (nearest authored payload), absorption (salience to the token and its kin), return (compost). The theory below changes the surface, not the metabolism.`
+}[reg=facet]
+
+^"today"{
+  ~#note: "Measured 2026-11-28 with three home fragments held: #>home_frame{ software, art, spw }<atlas>, nav[section]{scope}, kernel[entry]{orient}."
+  places = `a footer bed on every page (reads with scripts off: .cauldron{} and one instruction), a floating chip that writes the same line, and a native dialog`
+  line = `*cauldron{sparse_home_frame.home_frame.spwashi_software_art_spw} · 3 held · forces: #>`
+  held = `each fragment a card: index A·n, its expression, a cassette (two reels, "new tape"), its age, its source kind, its address`
+  compose = `a fieldset with two selects: Page lens (Choose a working view: Study.reading) and Intent (Connect, Compare, Apply)`
+  notation = `Vessel & Spw notation: EXTENSION DRAFT · 3 FRAGMENTS · SPELL-READY and #> → extension draft`
+  verbs = `! Mix fragments; [tend] ~ Nourish, ~ Find a prompt; [keep] ^ Save trail, > Share, ? Copy Spw; [sweep] ! Undo, ! Prune, ! Clear`
+  vessels = `garden, soup, salad, toolbox, workbench: each changes the kicker, the vessel line and two verb labels, nothing else`
+  size = `pocket: the dialog holds 1,766 px of content in 812; the line is screen one, Mix screen two and a half; a fragment card is about 300 px tall. laptop: fragments truncate (#>home_fra…, nav[sectio…) beside their reels`
+  attributes = `36 distinct data-spw-cauldron-* names across the runtime, the partial and cauldron.css`
+}[reg=facet]
+
+^"findings"{
+  cd_001 = `The line, the theory's centre, says nothing. composeLiveExpression slugs each held label and joins them with tight dots, so three fragments read as one identifier to the reader, the canvas (one node when carried) and the pivot. The held expressions themselves, with their own marks and braces, never appear in it.`
+  cd_002 = `The ladder and the copy disagree. The status says two make a mix; the prefix reaches ready (*) only at three.`
+  cd_003 = `The act is far from its object. On a phone the line is read on one screen and acted on two and a half screens later.`
+  cd_004 = `The marks on the verbs do not predict them. Mix, Undo, Prune and Clear all wear !; Copy wears ?; Share wears the concept edge >; Save trail wears ^ for what is a keep. A reader who learns marks from this panel learns them wrong.`
+  cd_005 = `Two selects do what the line's slots mean. The lens is the [mode] slot; Connect and Apply are joins between held parts.`
+  cd_006 = `Schema words reach the reader: EXTENSION DRAFT, SPELL-READY, address-source, THIS ISSUE, Study.reading.`
+  cd_007 = `The cassette is the largest thing on a card and says least: new tape on every new fragment (@renovation tape_is_a_cassette).`
+  cd_008 = `forces: #> names one force for three fragments, because two arrived without a leading mark; the summary says less than the parts.`
+  cd_009 = `Five vessels multiply words over one mechanism, and one element tree carries two joins for the same words: the host cauldron{ sow; tend; harvest } and the vessel line cauldron[garden]{sow.tend.harvest}.`
+}[reg=facet]
+
+^"theory"{
+  claim = `The cauldron is one line: prefix cauldron[mode]{held, held, held}<projection>. The line is the interface, its marks are the controls, its joins are the composition, and its projection is where it discharges. Everything the panel shows is either a slot of that line or a view of one.`
+  nesting = `The held parts keep their own marks and braces, so the cauldron is where the site's flat handles finally nest: ~cauldron[study]{#>home_frame{software, art, spw}<atlas>, nav[section]{scope}, kernel[entry]{orient}}<canvas>. A reader sees composition as Spw shows it, one brace inside another (@ecosystem nesting).`
+  layout = `On a phone the body opens one held part per line, as spw.quest paints a file and the plan's character grid already sets rows: index, mark, expression, join at the line's end, the closing brace and <projection> on the last line. The held list is the body; there is no second list.`
+  charge = `Each slot obeys its mark's charge law (@charge circuit): held parts are stored potential (~, carried without spending), a cast gathers them into one (^, what is lifted is kept), its receipt is where charge does visible work (*), keeping anchors it at an address (#>), clearing grounds it (.).`
+  learning = `Reading the panel teaches the language: four states, three joins, a nested body, a projection. The 2026-10-06 rule holds: plain words appear as captions on first touch and then step back (taught once).`
+}[reg=facet]
+
+^"anatomy"{
+  prefix = .{
+    states = `.cauldron{} nothing held · ~cauldron{a} holding · ~cauldron{a, b} a cast is possible from two · ^cauldron{a, b} cast, gathered into one · and beneath it *receipt{…}`
+    change = `Today's ladder puts * (ready) before ^ (mixed) and needs three. Read by canon and charge, readiness is not a state of its own: two held is ~ with the cast handle lit, a cast produces ^, and * is the receipt line the cast leaves (@charge a1).`
+    tap = `the creator's decision (wonder_prefix_or_handles)`
+  }[reg=facet]
+  subject = .{
+    word = `cauldron while open; a kept spell takes the reader's own name, #>name[mode]{…}<projection>, and reopening parses it back into the slots (@ground_up: decompose is parse, mix is serialize)`
+  }[reg=facet]
+  mode = .{
+    slot = `[study] [build] [play] [studio]: the page's lens, read from the active lens and changed by tapping the slot, which offers the four as its alternatives (as spw.quest's pivot offers a slot's alternatives)`
+    replaces = `the Page lens select (cd_005); @lens_plan slice 2`
+  }[reg=facet]
+  body = .{
+    parts = `each held expression whole, with its own marks and braces; tapping a part opens where it was held (hyperanatomy: its route and place, its age, its returns)`
+    joins = `between parts, tappable: , connect (company) · ; sequence (an order) · ~> apply (one acts on the next). The joins are the intent; @joins rules them and the 323-case ruling applies here first (@tight_dots).`
+    order = `drag or move with the keyboard; order matters to ; and ~>`
+    replaces = `the Intent select, Nourish, the vessel line`
+  }[reg=facet]
+  projection = .{
+    values = `<copy> as text · <quest> spw.quest/build#spw64 · <canvas> factshift.center/#spw64 · <prompt> an image brief · <share> the system sheet · <note> a field on this page (@dynamics field_handoff)`
+    tap = `cycles the destination; the carry handle sends it there`
+    replaces = `Share, Copy Spw, Find a prompt and the carry sentence`
+  }[reg=facet]
+  closing_brace = .{
+    returns = `each part's } fills with spaced returns in its mark's colour, read %returns{n of 4} (@renovation proposal_tape; the rehearsal ledger unchanged)`
+    replaces = `the cassette`
+  }[reg=facet]
+}[reg=facet]
+
+^"moves"{
+  ~#note: "An answer proposed to @spellcraft's wonder_spellcraft_operator_moves, derived from the canon tables rather than taste: each move takes the mark whose discharge kind (charge-field.js) and sign (registers.js) match its consequence."
+  cast = `! (action, release, −1): spends the held potential into one act; the result is ^ (integration, +1), so the ledger balances: held spent, artifact kept. Replaces Mix.`
+  carry = `~ (potential, transfer, 0): sends the line to its <projection> without spending it. Replaces Share, Copy Spw, Find a prompt.`
+  keep = `#> (frame, ground): names the line and keeps it as an address the reader can return to; the shelf is a list of such lines. Replaces Save trail.`
+  clear = `. (ground, 0): returns the vessel or one part to baseline, with undo on the receipt. Replaces Clear and Prune.`
+  pin = `= (binding, ground, −1): holds one part against the leak; a commitment costs. Replaces Nourish, which only refreshed a part's age.`
+  undo = `not a mark: a word on the receipt line after every move`
+  why = `The four handles beside the line are the 2026-10-06 sketch's (! cast, ~ carry, #> keep, . clear) with ! for the chemistry word, which is the wonder's own hypothesis; pin is the fifth, on a part rather than the line.`
+}[reg=facet]
+
+^"gestures"{
+  ~#note: "@words interaction_ladder applied per slot: quiet, lean (preview while down), hold (survives lift), commit (durable)."
+  gather = `anywhere on the site, press and hold a highlighted handle (existing): hold is the landing; the chip's line gains a part`
+  lean = `over a join, the line previews how it reads with the next join; over the projection, the address it would open; over cast, the receipt's first line. Previews are pulse-shaped and bank nothing (@consequence two_timescales).`
+  commit = `tap cast, carry, keep or clear; tap a join or the [mode] slot to change it; long-press a part to pin or clear it`
+  keyboard = `the line is one focusable group; arrows move between slots, Enter changes the focused slot, and the four handles take their marks as keys`
+  pocket = `the line stays at the dialog's top, the handles in one row beneath it within thumb reach; three held parts fit one screen`
+  motion = `a cast shows the prefix becoming the next one and the parts settling into the braces; reduced motion and capture mode get the end state (@spellcraft step 3)`
+}[reg=facet]
+
+^"memory"{
+  held = `spw-cauldron, unchanged: held parts are stored potential with a leak; today's 30-day prune becomes the leak made visible as a part's brace emptying, and pin (=) holds against it (@charge a3)`
+  cast = `spell:cast discharges as project into a receipt naming the parts, the joins, what changed, and how to replay (@charge a1, @spend es-004); the receipt also says what the registers compose (@registers: the most tangible phase present, the liminality span, the least settled fixity), so the theory shows where it has been computed all along`
+  shelf = `kept lines (#>name) are the spells; reopening parses the line back into slots`
+  seen = `the kept-charge view shows the shelf and the warmest tokens with one forget per store (@charge a2)`
+  storage = `no new key, no new data-spw-* family; the 36 cauldron attributes shrink as slots replace panels`
+}[reg=facet]
+
+^"sequence"{
+  ~#note: "@ground_up sequenced the rebuild after the route, copy and lens refactor. Steps 1 and 2 are small and readable either way; the rest wait on that refactor and on a demo the creator approves."
+  step_1 = `the line reads its parts: held expressions whole, joined with commas (or the join the ruling picks), so the carried line has as many parts as the cauldron holds`
+  step_2 = `the ladder agrees with the copy: a cast is possible from two`
+  step_3 = `a demo of the one-line cauldron: a lab instrument holding three parts, with the slots, joins, handles and receipt working on stored data only; the creator's eye on feel at 390 and 1280`
+  step_4 = `fold the panels into slots behind the approved demo: lens and intent selects, the notation details, the nine verbs`
+  step_5 = `the closing-brace fill replaces the cassette; the cast discharges into its receipt`
+}[reg=facet]
+
+#>wonder_prefix_or_handles
+?["Is the prefix only the state, or also the button that performs the next move?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @spellcraft
+  ~#hypothesis: "Keep one meaning per glyph: the prefix shows the state, the four handles make the moves, and tapping the prefix is a shortcut to the lit handle, so a reader never sees a mark do something its kind does not."
+  ~#expect: "The 2026-10-06 sketch put the next operation in the prefix; the wonder names the blur between reading and doing."
+  ~#probe(read)
+  !probe{ "In the step 3 demo, try both on a phone; keep the one where a first-time reader casts without a caption." }
+  $%[moves.prefix, moves.handles, moves.both]
+}
+
+#>wonder_vessels
+?["What becomes of the five vessels?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @dynamics @renovation
+  ~#hypothesis: "They retire: the [mode] slot is the lens, the subject is the reader's name for a kept spell, and garden, soup, salad, toolbox and workbench were words over one mechanism."
+  ~#expect: "Each vessel changes the kicker, the vessel line and two labels only."
+  ~#probe(read)
+  !probe{ "Ask whether any vessel carries meaning a lens does not; if one does, it becomes a lens." }
+  $%[vessels.retire, vessels.as_lenses, vessels.keep]
+}
+
+#>wonder_compare
+?["Is compare an intent, a join, or a reading of the receipt?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @joins
+  ~#hypothesis: "Compare is a reading: any two parts can be compared by the receipt (shared slots, where they part), as spw.quest's Compare does, so it needs no join of its own."
+  ~#expect: "Intent offers Connect, Compare and Apply; joins offer company, order and path."
+  ~#probe(read)
+  !probe{ "Hold two parts and read spw.quest's /specimens compare for them; say whether the receipt can carry it." }
+  $%[compare.receipt, compare.join, compare.intent]
+}
+
+~#taste: "A cauldron worth opening is a line worth reading: what it holds, how the pieces join, and where it goes, in the marks that do it."
+
+^"stream"{
+ >>[2026-11-28 19:35] prime — read the cauldron's contracts, plans and runtime, took stills with three fragments held at 390 and 1280, and consolidated four proposals into one line whose slots are the controls; proposed an answer to the operator-moves wonder from the canon tables.
+ >>[2026-11-28 21:10] align — step_1 and step_2 landed in @live_expression: held expressions sit whole in the braces, joined with commas, and the carried line holds every part; ready (*) from two, as the copy says. Seen at 390 with two held: *cauldron{#>home_frame{ software, art, spw }<atlas>, nav[section]{scope}}. The status sentence keeps its leading (inline links), and the force note has its space.
+}
+
+# About this file.
+operation = "prime"
+fixity = "experimental"
+source = `Read and seen on 2026-11-28 at 760f526c0; stills from visual:checks (home-cauldron-open) and a scratch probe that seeded three held fragments.`
+
+# Handles: the cauldron's owners.
+@dynamics: ~"../conventions/cauldron-dynamics.spw"
+@registers: ~"../conventions/cauldron-registers.spw"
+@words: ~"../conventions/word-sets.spw"
+@live_expression: ~"../../public/js/interface/cauldron/live-expression.js"
+@lens_plan: ~"../../.agents/plans/cauldron-lens-composition/PLAN.md"
+@spellcraft: ~"../../.agents/plans/spellcraft-authoring/PLAN.md"
+@consequence: ~"../conventions/semantic-expression-consequence.spw"
+
+# Handles: the proposals this consolidates and the primes it uses.
+@renovation: ~"./home-renovation-2026-11.spw"
+@ground_up: ~"./spw-cms-mirrors-cauldron-2026-11.spw"
+@charge: ~"./charge-across-semantic-space-2026-11.spw"
+@spend: ~"./electrostatic-spend-2026-09.spw"
+@joins: ~"../language/dot-join.spw"
+@tight_dots: ~"./ecosystem-in-spw-2026-11/tight-dots.spw"
+@ecosystem: ~"./ecosystem-in-spw-2026-11/nesting.spw"

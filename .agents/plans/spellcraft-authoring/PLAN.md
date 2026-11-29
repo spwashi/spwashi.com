@@ -21,7 +21,7 @@ The creator: the cauldron verbs are not clear and should rather be operators; th
 
 Where it stands:
 
-- The panel already writes the cauldron's state as one live expression whose prefix is the state: `.cauldron{}` nothing held, `~cauldron{a}` one held, `*cauldron{a.b.c}` ready, `^cauldron{…}` mixed (`interface/cauldron/live-expression.js`, since 2026-10-06).
+- The panel already writes the cauldron's state as one live expression whose prefix is the state: `.cauldron{}` nothing held, `~cauldron{a}` one held, `*cauldron{a, b}` ready from two, `^cauldron{…}` mixed (`interface/cauldron/live-expression.js`, since 2026-10-06; held expressions whole and comma-joined since 2026-11-28).
 - Landed 2026-11-06: the floating chip writes that same expression and lost its four verbs (gather, prime, compose, cast), retired first in `.spw/conventions/word-sets.spw#cauldron_progress`. Its accessible name says the state in words. `chipPhase` and `chipCount` left the contract with their last writer, two fewer cauldron attribute names.
 - Still verbs: the status lines ("Hold one more to make a mix"), and the nine action buttons in `_partials/site-footer.html` (Mix, then the tend, keep and sweep groups), whose labels pair a glyph with a cooking or garden word ("! Mix fragments", "~ Nourish", "^ Save trail").
 

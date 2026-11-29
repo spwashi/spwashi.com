@@ -1187,6 +1187,15 @@ html[data-spw-cauldron-resonance-operators] .site-footer__cauldron[data-spw-caul
   min-block-size: var(--touch-target-min, 2.75rem);
 }
 
+/* The two links inside the status sentence are inline targets. An inline
+   box's padding widens what a finger hits without lifting the line, so the
+   sentence keeps its leading instead of opening a 44px gap under each row. */
+.spw-cauldron-dialog .site-footer__cauldron-status .cauldron-instruction-link {
+  display: inline;
+  min-block-size: 0;
+  padding-block: 0.6em;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .spw-cauldron-dialog .spw-chip[data-spw-action-tier="cleanup"] {
     min-block-size: var(--touch-target-compact, 2.15rem);

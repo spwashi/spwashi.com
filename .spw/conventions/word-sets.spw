@@ -37,6 +37,7 @@
 @charge_bridge: ~"../_workbench/docs/theory/spw/charge-valence-brace-bridge.spw"
 @ecosystem_audit: ~"../audits/ecosystem-planes-pivots-ontologies-2026-11.spw"
 @aperture_cache: ~"../caches/factshift-aperture-rederivation-2026-11.spw"
+@cauldron_theory: ~"../caches/cauldron-design-theory-2026-11.spw"
 
 operation = "contract"
 fixity = "tending"
@@ -64,9 +65,10 @@ source = "creator, 2026-10-06: sets of words like live/cooling/projected should 
   coordinate = `the state of what is held, read as the prefix of one live expression`
   owner = @live_expression
   words = #[`. resting`, `~ held`, `* ready`, `^ mixed`][reg=set]
-  thresholds = `nothing held; one or two held; three or more held; a mix of two or more is showing`
+  thresholds = `nothing held; one held; two or more held; a mix of two or more is showing`
   status = "in use"
   reading = `landed 2026-10-06 as the count line of the panel: .cauldron{} becomes ~cauldron{costume}, then *cauldron{costume.recipe.ink}, then ^cauldron{...} while a mix shows. The four prefixes are canon operators (ground, potential, value, integration), so the line teaches them. It replaces the sentence that repeated the count, and since the same day it stands in for the phase rail.`
+  revised_2026_11_28 = `ready from two, as the status copy and the Mix button already said ("Two make a mix"); the braces hold each held expression whole, joined with commas, so ~cauldron{costume} becomes *cauldron{costume, #>home_frame{software, art, spw}<atlas>} and a tool reads as many parts as are held (@cauldron_theory step_1, step_2)`
 }[reg=facet]
 
 ^"cauldron_tape"{

@@ -993,7 +993,7 @@ function syncCauldronState() {
      (it did — browser check, 2026-07-03). */
   document.querySelectorAll('[data-spw-cauldron-operators]:not(html):not([data-spw-cauldron])').forEach((node) => {
     const operators = root.dataset.spwCauldronOperators;
-    node.textContent = operators ? `· forces: ${operators}` : '';
+    node.textContent = operators ? ` · forces: ${operators}` : '';
   });
   document.querySelectorAll('[data-spw-cauldron-action="prune"], [data-spw-cauldron-action="nourish"], [data-spw-cauldron-action="plant"], [data-spw-cauldron-action="vision"]')
     .forEach((button) => {
