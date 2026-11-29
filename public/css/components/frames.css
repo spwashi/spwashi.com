@@ -724,6 +724,9 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   );
   --surface-gap: 0.7rem;
   --surface-padding: clamp(0.85rem, 1.6vw, 1.2rem);
+  /* The hook is a bordered card; without this its text sat on the border
+     (services, design, home: 2026-11-28). Routes that pad their hook keep theirs. */
+  padding: var(--surface-padding);
   box-shadow: var(--component-frame-shadow);
 
   /* Layout hygiene: proper containment when used as grid/flex child inside hero bodies or split layouts */

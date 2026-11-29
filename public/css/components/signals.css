@@ -49,15 +49,20 @@
   --component-route-accent: var(--component-feature-accent, var(--component-accent));
 }
 
+/* Room for the marker, reserved only where the marker draws (below). */
 :where(
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state]:not([data-spw-route-state="none"]) {
+)[data-spw-route-state]:not([data-spw-route-state="none"]):not([data-spw-role]) {
   padding-block-start: calc(var(--component-pad) + 0.82rem);
 }
 
+/* The marker draws only where its ::before is free. On a region with a role,
+   the ornament role edge and the effects grain claim the same ::before in
+   later layers: they blanked the marker's words and stretched its pill
+   into an empty bar across the top of each frame (2026-11-28). */
 :where(
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state]:not([data-spw-route-state="none"]):not(.media-focus-card):not(.plan-card)::before,
+)[data-spw-route-state]:not([data-spw-route-state="none"]):not(.media-focus-card):not(.plan-card):not([data-spw-role])::before,
 :where(.media-focus-card, .plan-card)[data-spw-route-state]:not([data-spw-route-state="none"])::after {
   content: attr(data-spw-route-marker);
   position: absolute;

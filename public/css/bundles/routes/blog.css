@@ -480,6 +480,13 @@
   text-decoration: none;
 }
 
+/* A section name is one row: its dot beside the name, not on a row above it. */
+:where(body[data-spw-surface="blog"] .page-index a) {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+}
+
 :where(body[data-spw-surface="blog"] .blog-hero-svg) {
   display: block;
   width: 100%;
@@ -789,6 +796,13 @@
          body[data-spw-surface="blog"] .specimen-index-card,
          body[data-spw-surface="blog"] .theme-swatch) {
     padding: 0.62rem 0.72rem;
+  }
+
+  /* The section index wraps as a cloud of names on a phone; one per row
+     made eleven stacked pills before the first section. */
+  :where(body[data-spw-surface="blog"] .page-index ul) {
+    display: flex;
+    flex-wrap: wrap;
   }
 }
 }

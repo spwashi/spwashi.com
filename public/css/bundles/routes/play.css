@@ -333,7 +333,9 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
    9. Controls + toggles
    ========================================================================== */
 
-:where(body[data-spw-surface="play"] :is(button:not(.mode-switch *):not(.frame-sigil), .phase-menu-trigger, .session-action, .play-action)) {
+/* Scoped to main: unscoped, the route's controls took the shell's menu
+   toggle (136px wide, white) and the footer's buttons too (2026-11-28). */
+:where(body[data-spw-surface="play"] main :is(button:not(.mode-switch *):not(.frame-sigil), .phase-menu-trigger, .session-action, .play-action)) {
   min-width: var(--play-control-min-width);
   min-height: var(--play-control-min-height);
   padding: 0.42rem 0.72rem;
@@ -346,12 +348,12 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
     transform var(--duration-fast, 120ms) var(--ease-mechanical, ease);
 }
 
-:where(body[data-spw-surface="play"] :is(button:hover, .mode-switch button:hover, [data-mode-group][data-set-mode]:hover, .phase-menu-trigger:hover)) {
+:where(body[data-spw-surface="play"] main :is(button:hover, .mode-switch button:hover, [data-mode-group][data-set-mode]:hover, .phase-menu-trigger:hover)) {
   border-color: color-mix(in srgb, var(--play-accent) 44%, var(--line));
   background: color-mix(in srgb, var(--surface-strong) 88%, var(--play-accent-soft));
 }
 
-:where(body[data-spw-surface="play"] :is(button:focus-visible, .mode-switch button:focus-visible, [data-mode-group][data-set-mode]:focus-visible, .phase-menu-trigger:focus-visible)) {
+:where(body[data-spw-surface="play"] main :is(button:focus-visible, .mode-switch button:focus-visible, [data-mode-group][data-set-mode]:focus-visible, .phase-menu-trigger:focus-visible)) {
   outline: var(--play-focus-outline, 2px solid #008080);
   outline-offset: 3px;
   box-shadow: var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18));

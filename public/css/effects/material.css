@@ -59,9 +59,12 @@
   .operator-card,
   :is(.spw-panel, .frame-panel),
   .mode-panel,
-  /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind. */
-  [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading),
-  [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading),
+  /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind.
+     A slot is a seam too: semantic chrome writes component-kind="slot" on body, header and
+     footer slots after load, and as a card each grew a border, a fill and a consequence-colored
+     edge its text sat flush against (2026-11-28). The region profiler never writes kind="slot". */
+  [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
+  [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
   .design-promo-specimen
 ) {
   /* Debug / inspection */
@@ -530,7 +533,7 @@
    paint; every other base-metamaterial rule in the tree already keys on html.
    Children inherit the matte projection, and an explicit data-spw-metamaterial on
    a child still wins on cascade and specificity. */
-:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading), [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading)) {
+:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]), [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"])) {
   /* When matte + high-contrast, force the strongest clear ink for the treatment. */
   color: var(--material-ink-matte-strong);
 }

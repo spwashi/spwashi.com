@@ -899,3 +899,21 @@ html[data-spw-debug-mode="on"] :where(.spw-component-tag, .spw-guide-chip)[data-
     box-shadow: none;
   }
 }
+
+/* Prose chips. A chip inside a hook's sentence ("Sketch the brief on the
+   ?character_sheet or ?budgeting_bench") is an inline target: the ground-
+   control floor is for standalone chips (CLAUDE.md), and at 44px each chip
+   broke its sentence into a stack on a phone. It flows as a word in its box;
+   an inline box's padding widens what a finger hits without lifting the
+   line. Home's chip row (wrap-jobs) stays standalone. */
+:is(.hook-lede, .hook-sub, .hook-invitation:not([data-spw-feature="wrap-jobs"])) > .spw-chip {
+  display: inline;
+  min-block-size: 0;
+  min-inline-size: 0;
+  min-height: 0;
+  padding-block: 0.14em;
+  line-height: inherit;
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

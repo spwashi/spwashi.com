@@ -4531,7 +4531,9 @@ main :where(article > ul, article > ol, section > ul, section > ol) {
   min-height: 1.7rem;
   padding: 0.14rem 0.54rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 16%, transparent);
-  border-radius: 999px;
+  /* Half the one-line height: a pill on one line, a rounded card when a
+     dated kicker wraps (999px made a two-line kicker a lozenge). */
+  border-radius: 0.85rem;
   background: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 92%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -18010,15 +18012,20 @@ html[data-spw-color-mode="dark"] :where(
   --component-route-accent: var(--component-feature-accent, var(--component-accent));
 }
 
+/* Room for the marker, reserved only where the marker draws (below). */
 :where(
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state]:not([data-spw-route-state="none"]) {
+)[data-spw-route-state]:not([data-spw-route-state="none"]):not([data-spw-role]) {
   padding-block-start: calc(var(--component-pad) + 0.82rem);
 }
 
+/* The marker draws only where its ::before is free. On a region with a role,
+   the ornament role edge and the effects grain claim the same ::before in
+   later layers: they blanked the marker's words and stretched its pill
+   into an empty bar across the top of each frame (2026-11-28). */
 :where(
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state]:not([data-spw-route-state="none"]):not(.media-focus-card):not(.plan-card)::before,
+)[data-spw-route-state]:not([data-spw-route-state="none"]):not(.media-focus-card):not(.plan-card):not([data-spw-role])::before,
 :where(.media-focus-card, .plan-card)[data-spw-route-state]:not([data-spw-route-state="none"])::after {
   content: attr(data-spw-route-marker);
   position: absolute;
@@ -22048,6 +22055,9 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   );
   --surface-gap: 0.7rem;
   --surface-padding: clamp(0.85rem, 1.6vw, 1.2rem);
+  /* The hook is a bordered card; without this its text sat on the border
+     (services, design, home: 2026-11-28). Routes that pad their hook keep theirs. */
+  padding: var(--surface-padding);
   box-shadow: var(--component-frame-shadow);
 
   /* Layout hygiene: proper containment when used as grid/flex child inside hero bodies or split layouts */
@@ -41612,6 +41622,24 @@ html[data-spw-debug-mode="on"] :where(.spw-component-tag, .spw-guide-chip)[data-
     box-shadow: none;
   }
 }
+
+/* Prose chips. A chip inside a hook's sentence ("Sketch the brief on the
+   ?character_sheet or ?budgeting_bench") is an inline target: the ground-
+   control floor is for standalone chips (CLAUDE.md), and at 44px each chip
+   broke its sentence into a stack on a phone. It flows as a word in its box;
+   an inline box's padding widens what a finger hits without lifting the
+   line. Home's chip row (wrap-jobs) stays standalone. */
+:is(.hook-lede, .hook-sub, .hook-invitation:not([data-spw-feature="wrap-jobs"])) > .spw-chip {
+  display: inline;
+  min-block-size: 0;
+  min-inline-size: 0;
+  min-height: 0;
+  padding-block: 0.14em;
+  line-height: inherit;
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 }
 
 /* /public/css/handles/operators/attention-states.css */
@@ -45913,9 +45941,12 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .operator-card,
   :is(.spw-panel, .frame-panel),
   .mode-panel,
-  /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind. */
-  [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading),
-  [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading),
+  /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind.
+     A slot is a seam too: semantic chrome writes component-kind="slot" on body, header and
+     footer slots after load, and as a card each grew a border, a fill and a consequence-colored
+     edge its text sat flush against (2026-11-28). The region profiler never writes kind="slot". */
+  [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
+  [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
   .design-promo-specimen
 ) {
   /* Debug / inspection */
@@ -46384,7 +46415,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
    paint; every other base-metamaterial rule in the tree already keys on html.
    Children inherit the matte projection, and an explicit data-spw-metamaterial on
    a child still wins on cascade and specificity. */
-:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading), [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading)) {
+:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]), [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"])) {
   /* When matte + high-contrast, force the strongest clear ink for the treatment. */
   color: var(--material-ink-matte-strong);
 }
@@ -46965,7 +46996,9 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 }
 
 @media (max-width: 48rem) {
-    :where(button, .spw-chip, label) {
+    /* A chip inside a hook's sentence is an inline target, exempt from the
+       floor (handles/operators/sigils-and-chips.css, prose chips). */
+    :where(button, .spw-chip, label):not(:where(.hook-lede, .hook-sub, .hook-invitation:not([data-spw-feature="wrap-jobs"])) > .spw-chip) {
         min-height: var(--touch-target-min, 2.75rem);
     }
 }

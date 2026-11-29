@@ -658,7 +658,9 @@ main :where(article > ul, article > ol, section > ul, section > ol) {
   min-height: 1.7rem;
   padding: 0.14rem 0.54rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 16%, transparent);
-  border-radius: 999px;
+  /* Half the one-line height: a pill on one line, a rounded card when a
+     dated kicker wraps (999px made a two-line kicker a lozenge). */
+  border-radius: 0.85rem;
   background: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 92%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
