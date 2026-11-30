@@ -1,0 +1,205 @@
+# Component assumptions, read through their germs
+# (2026-11-29) — audit
+#
+# The creator: "I'd like to revisit the assumptions made across the
+# components; I'd also appreciate improvements to the component snapshots
+# flow", and then: "my goal is to be able to use page, region, and component
+# snapshots as prompts or seeds for more creatively connected design". The
+# capture now writes a germ beside each page, region and component still
+# (@pipeline#germs): where it sits, what it leans on, what may re-stage it.
+# The germs are the instrument here: what they record about each subject is
+# what that subject assumes.
+#
+# Seen: the germs profile at pocket and broadsheet, 113 stills of 16 routes
+# (111 germs: home's whole-page still was asked for twice per frame), 79 read
+# in the page; a first run of 132 stills before the capture fixes; a static
+# pass over the 97 fixtures and recipes. Load average 3 to 10.
+
+#>component_assumptions_and_germs_2026_11
+#:audit #!components #!assumptions #!capture #!germs
+#:operation #!audit
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = ?assumptions[germ]{scripts, description, voice, material, pseudo, containment, room, capture}<connected_design>
+
+summary = #[
+  `A captured subject is mostly made of what scripts write: the median read
+    subject carries 158 runtime-written data-spw-* attributes (the home frame
+    goes from 17 authored to 220), and of the 297 distinct names written on
+    captured subjects, 139 appear in any stylesheet selector.`,
+  `No captured component owns its material: 78 of 79 read subjects inherit
+    glass from the root. The profiler's voice is mostly its own fallback:
+    canopy never leaves "clearing" and tempo says "base" for 42 of 50, so a
+    germ treats fallbacks as silence.`,
+  `The capture tool's assumptions failed in four places: its handle-clip
+    check had not fired since 2026-09-12, a subject's box was assumed to hold
+    still between measure and shutter (lazy frames slid it off-screen and five
+    broadsheet stills came back blank), a JSON plan was assumed to fit one
+    pipe, and a component was assumed to be at least 40 px tall. The first
+    three are fixed; the fourth is a proposal.`,
+  `Germs connect the stills: 107 of 111 link to another captured still by
+    containment or kin. The corpus leans on home (27 of 111 germs, 43 of 97
+    fixtures and recipes).`,
+][reg=set]
+
+contents = #[
+  ~"./component-assumptions-and-germs-2026-11.spw#assumptions",
+  ~"./component-assumptions-and-germs-2026-11.spw#capture",
+  ~"./component-assumptions-and-germs-2026-11.spw#proposals",
+  ~"./component-assumptions-and-germs-2026-11.spw#checks",
+][reg=set]
+
+^"assumptions"{
+  ~#note: "What each captured subject relies on, as its germ records it. Counts are of the 79 subjects read in the page unless they say otherwise."
+  ca_001 = .{
+    assumes = `scripts finish the subject`
+    found = `80 of 111 germs lean on scripts; 6 subjects exist only with them (the cauldron dialog, a living-term note, a pronunciation hint, the region menu, a topic note: all on home); none of the 111 was captured with scripts off, so no germ yet seeds a scripts-off variation`
+  }[reg=facet]
+  ca_002 = .{
+    assumes = `the runtime describes every subject at length`
+    found = `median 158 runtime-written data-spw-* attributes per read subject (min 0, max 211; 8 carry none); the home frame has 17 authored and 220 settled; module-trigger, semantic and component families lead; 297 distinct names on run 1's subjects, 139 of them in any stylesheet selector, so 158 paint nothing (a script may still read them)`
+    tie = `@arrival as_001 found eleven undeclared writes among the fifteen that move or paint`
+  }[reg=facet]
+  ca_003 = .{
+    assumes = `the region profiler's voice (harmony, tempo, canopy) describes the subject`
+    found = `29 read subjects carry no voice; of 50 that do, canopy is "clearing" for all 50 (it counts direct cards and turns only at six), tempo is "base" for 42, and harmony is anchored 24, measured 10, ambient (its fallback) 8, indexed 5, editorial 3; the voice is inferred from role and kind (@profiler), not authored`
+    landed = `germs treat the three fallbacks as silence: no line word, no prompt, no kin`
+  }[reg=facet]
+  ca_004 = .{
+    assumes = `a component owns its material`
+    found = `78 of 79 inherit glass from the root (html's base metamaterial); one owns shell; @constants p6 (materials own their corners and edges) has no component-level material to stand on yet`
+  }[reg=facet]
+  ca_005 = .{
+    assumes = `a subject's pseudo-elements and layout are its own`
+    found = `60 of 79 draw ::before or ::after (55 both); 64 are contained, 53 of those with contain: layout style from region-state (@arrival av_002, av_004)`
+  }[reg=facet]
+  ca_006 = .{
+    assumes = `a subject carries its own Spw line`
+    found = `38 of 111 germs have an authored line (28 on the subject, 10 on the region around it); the live page also carries generated lines (@link_copy writes nav[...] on links, a chip's own among them), so a germ reads its own line only from the served HTML and a subject the served page cannot match claims none; of the lines a first read took from the live page, those not in the route's HTML were dropped`
+  }[reg=facet]
+  ca_007 = .{
+    assumes = `fixtures name their room and their scale`
+    found = `97 fixtures and recipes: 43 on home, 11 on /design/folios/, 8 on /about/; 9 select something only scripts make; two recipes name themselves as their fixture (now-opening, rpg-wrap-jobs); the home seat line (20 to 24 px tall) and the operator chip at broadsheet (27 px) starve under the 40 px floor, so line-scale components never become stills`
+  }[reg=facet]
+}[reg=facet]
+
+^"capture"{
+  ~#note: "What the capture tool assumed about the page, checked."
+  cap_001 = .{
+    assumed = `the handle-clip check guards stills against clipped handles`
+    found = `since 7c4f60a13 (2026-09-12) it could not fire: the culprit read returned before the line that set the flag. Restored, it threw 15 stills, mostly pictures cropped by 2 to 3 px inside their figures (the crop working) and SVG text`
+    landed = `restored and narrowed to what it is named for: 3 px or more, not media, not SVG. A recapture of the 16 stills that missed threw only its two real catches: home's working-view intro overflows its frame by 31 px; the about frame sigil is clipped by 6 px on hover at pocket`
+  }[reg=facet]
+  cap_002 = .{
+    assumed = `a subject's box holds still between measure and shutter`
+    found = `frames lay out lazily (@frames, content-visibility: auto at an estimated 16rem, 12rem in the newspaper layout); a jump scroll slides the subject up to 3,298 px as frames it passes take their real heights, and off-screen it is not painted, so five broadsheet clips came back blank`
+    landed = `each page lays every frame out for real once at navigation; the measure waits until two reads of the box agree and records how far it slid; all five former blanks capture. Laying frames out inside the measure instead timed out 7 measures at 10 s; at navigation, 2 in the recapture (home-entry-loops at broadsheet, rpg-boonhonk). #entry-loops still reads empty at broadsheet in some runs and holds in others`
+  }[reg=facet]
+  cap_003 = .{
+    assumed = `a dry plan's JSON fits the pipe`
+    found = `--dry-plan --json cut off at 64 KB when piped; the process exited before stdout drained`
+    landed = `exit after stdout drains`
+  }[reg=facet]
+  cap_004 = .{
+    assumed = `one fixture, one whole-page still`
+    found = `every fixture on a route asks for the route's page still, so home is shot twice per frame (run 1 named it a collision, as it did town-opening against page-town); germ ids now carry the flow (region and component stills of one fixture shared an id) and one germ stands for one page`
+  }[reg=facet]
+}[reg=facet]
+
+^"proposals"{
+  ~#note: "g1 and g2 landed with this file; the rest change what a reader sees or what a fixture says, and end at a look or the creator's word."
+  g1 = .{
+    move = `germs beside every page, region and component still; a local ledger of them in the capture root's own git history; a shelf of chosen ones in the site (design/components/germs.spw); a navigate section for a model new to the capture (@pipeline#navigate)`
+    status = `landed 2026-11-29`
+  }[reg=facet]
+  g2 = .{
+    move = `the capture fixes in ^capture: handle clip, real geometry and settle, stdout drain, flow in the germ id`
+    status = `landed 2026-11-29`
+  }[reg=facet]
+  g3 = .{
+    move = `a fixture names its scale (line, card, region) and the starved floor reads it, so the seat line and the operator chip become stills and germs`
+    gate = `none; fixture data and one check`
+  }[reg=facet]
+  g4 = .{
+    move = `the plan asks for one whole-page still per route and frame, whatever number of fixtures sit there`
+    gate = `none`
+  }[reg=facet]
+  g5 = .{
+    move = `capture mode lays frames out for real in the site's own CSS (html in screenshot capture mode sets content-visibility: visible on frames), so a reader's full-page screenshot gets real geometry, not only the harness's`
+    gate = `the creator's screenshot habits: it costs layout on long pages while capture mode is on`
+  }[reg=facet]
+  g6 = .{
+    move = `components that should differ in material say so on themselves, so @constants p6 has somewhere to stand`
+    gate = `the p6 demo`
+  }[reg=facet]
+  g7 = .{
+    move = `the profiler's voice either earns its words (authored where it matters, canopy counting what a frame holds) or leaves the profile; 50 subjects carry a canopy that never changes`
+    gate = `wonder_germ_identity`
+  }[reg=facet]
+  g8 = .{
+    move = `one region fixture per route family beyond home, so kin crosses routes by operator and seat rather than by sharing home`
+    gate = `none`
+  }[reg=facet]
+  g9 = .{
+    move = `name a reader (stylesheet or script) for each runtime-written attribute and retire the unread, starting with the module-trigger family`
+    gate = `@arrival r4 first`
+  }[reg=facet]
+  g10 = .{
+    move = `fix the two real clips the restored check found: home's working-view intro (31 px) and the about frame sigil on hover (6 to 7 px)`
+    gate = `the creator's look`
+  }[reg=facet]
+}[reg=facet]
+
+^"checks"{
+  k1 = `a germs run at pocket and broadsheet returns no blank still`
+  k2 = `germs.spw, the ledger's germs/<profile>.spw and the shelf read as complete Spw with no warnings`
+  k3 = `an unchanged reading makes no ledger commit; the site repository never gains one`
+  k4 = `every germ id in a run is unique`
+}[reg=facet]
+
+#>wonder_germ_identity
+?["What must a variation keep to still be this component?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @pipeline @profiler @constants
+  ~#hypothesis: "Its operator, its seat and what it holds; material, light and room are free."
+  ~#tension: "The voice that would distinguish one region from another is inferred and mostly fallback, so today identity rests on structure alone."
+  ~#expect: "Restage prompts keep operator, seat, holdings and an owned material; one in 79 subjects owns a material."
+  ~#probe(run)
+  !probe{ "npm run visual:germs, then read the restage prompts in the gallery" }
+  $%[identity.structure, identity.voice, identity.authored_line]
+}
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Capture runs on 2026-11-29 against the tree at 1505f4a2a with this file's capture changes; packs and the ledger stay in design/components/captures (ignored).`
+
+# Handles: the capture.
+@pipeline: ~"../conventions/component-capture-pipeline.spw"
+@germs_lib: ~"../../scripts/lib/visual-capture-germs.mjs"
+@keeping_lib: ~"../../scripts/lib/visual-capture-germ-keeping.mjs"
+@snapshots: ~"../../scripts/component-snapshots.mjs"
+@fixtures: ~"../../public/ts/component-fixtures.ts"
+@recipes: ~"../../scripts/lib/viewport-still-recipes.mjs"
+
+# Handles: what the germs read.
+@profiler: ~"../../public/js/runtime/regions/region-profiler.js"
+@link_copy: ~"../../public/js/semantic/link-copy.js"
+@frames: ~"../../public/css/components/frames.css"
+
+# Handles: siblings.
+@constants: ~"./design-constants-and-realities-2026-11.spw"
+@arrival: ~"./arrival-and-volatility-2026-11.spw"
+@screenshot_plan: ~"../../.agents/plans/screenshot-semantics/index.spw"
+
+dispatch: .{
+  capture = @snapshots
+  germs = @germs_lib
+  keeping = @keeping_lib
+  fixtures = @fixtures
+  recipes = @recipes
+  plan = @screenshot_plan
+}[reg=facet]
+
+>>[2026-11-29 22:10] audit — germs as the instrument: subjects are mostly runtime description (median 158 written attributes), inherit their material from the root, and speak in the profiler's fallback voice; the capture's own assumptions failed in four places, three fixed; 107 of 111 germs link to another still.
