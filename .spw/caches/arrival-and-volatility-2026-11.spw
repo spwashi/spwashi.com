@@ -1,0 +1,207 @@
+# Arrival, assumptions and component volatility
+# (2026-11-29) — audit
+#
+# The creator: "I am interested in runtime improvements related to
+# assumptions, reflow, and component stability/volatility". This audit
+# measures what moves after first paint, names the owner of each move,
+# and checks what the runtime and its sensors assume against what runs.
+# It builds on @arrival_perceptibility (arrival is scheduled but not
+# composed) and @constants (description becoming paint).
+#
+# Seen: headless Chrome at 390, 430, 768 and 1280 px on /, /about/,
+# /services/, /design/ and /topics/, comparing scripts off with settled,
+# recording every layout shift with its sources, the shell header's
+# height each frame, each region's own size every 120 ms for 12 s, the
+# attributes written on it, and when each stylesheet arrived; ablations
+# by blocking the flourish pack and by clearing one property in place.
+# Load average 10 to 24 throughout, so timings drift between runs;
+# counts and paired comparisons are what this file trusts.
+
+#>arrival_and_volatility_2026_11
+#:audit #!arrival #!reflow #!assumptions #!volatility #!runtime
+#:operation #!audit
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = ~arrival[settle]{header, pack, containment, description, stability}<first_paint>
+
+summary = #[
+  `Arrival moves the page through four channels: the shell header's
+    grid, the deferred flourish pack, layout containment the module
+    loader brings with it, and descriptive attributes the runtime
+    writes. Each is one rule with one owner.`,
+  `The header shifted every route on phones (5.2 px) and touch tablets
+    (6.6 px) because the scripts-off reservation and the settled grid
+    disagreed on one row gap; that is fixed here and measured equal
+    from first parse at 390, 430 and 768. At 1280 it still grows 8.9 px
+    when the loader marks the nav links as regions.`,
+  `The flourish pack is not paint-only: when it lands (2.6 to 4.8 s)
+    it rewrites the pseudo-elements of every frame, card and chip and
+    repositions their children. Chrome scores that as a layout shift
+    of up to 0.86 on /services/ and /design/ (it varies by run);
+    blocking the pack removes
+    it. It also reflows /design/'s specimen stage by 5,257 px.`,
+  `Declared stability predicts nothing: regions authored
+    fixity-tier="stable" change their own size after first paint more
+    often (55%) than untiered ones (37%). The sensors that guard
+    arrival read only declared writes, and most writes that move
+    things are undeclared.`,
+][reg=set]
+
+contents = #[
+  ~"./arrival-and-volatility-2026-11.spw#channels",
+  ~"./arrival-and-volatility-2026-11.spw#assumptions",
+  ~"./arrival-and-volatility-2026-11.spw#volatility",
+  ~"./arrival-and-volatility-2026-11.spw#proposals",
+  ~"./arrival-and-volatility-2026-11.spw#checks",
+][reg=set]
+
+^"channels"{
+  ~#note: "What moves after first paint, by owner. Each finding names the ablation that proved it."
+  av_001 = .{
+    claim = `The shell header grew after scripts on every route at pocket widths.`
+    phone = `scripts off 51.6 px, settled 56.8 px: the settled toggle field keeps a 0.32rem row gap above its empty tools row (@adaptive), and the pre-init reservation set row-gap 0 (@section_context, from aeb0c3281, which fixed a ~55 px version of the same shift)`
+    tablet = `768 px with a coarse pointer: 50.5 px, settled 57.1 px; the toggle shows before init under (pointer: coarse), (max-width: 45rem), the reservation covered only max-width 45rem, and the settled toggle field runs to 56rem`
+    landed = `2026-11-29: the reservation keeps the settled gap and also covers a coarse pointer to 56rem. Header height equal from first parse at 390 (56.75), 430 (57.28) and 768 (57.08); the 5 px whole-page shift is gone from all five routes`
+  }[reg=facet]
+  av_002 = .{
+    claim = `At 1280 the header grows 8.9 px (56.9 to 65.8) when the module loader writes data-spw-region-state on the nav links.`
+    mechanism = `@foundation gives every region-state carrier contain: layout style; on an inline-flex link layout containment removes the baseline, so the list item's line adds strut descent below it (li 30.4 to 39.3 px). Clearing contain on the link restores 30.4; clearing overflow, container-type or display does not; blocking the flourish pack does not`
+    reach = `region-state carriers per page: 738 on /, 584 on /about/, 306 on /services/; inline-level among them 128, 144 and 70 (links, spans, buttons). Exempting the inline ones changes the height of 23 to 64 elements per page, 5 to 32 of them lines of prose, and shortens each page by 8 to 63 px`
+    writer = `@loader setRegionState (queued, hydrating, then its state) on every module root`
+  }[reg=facet]
+  av_003 = .{
+    claim = `The deferred flourish pack (@flourish_pack, loaded idle by deferred-styles) changes geometry, not only paint.`
+    pseudo = `@grain gives ::before and ::after of every frame, card, panel and chip content, position absolute and inset 0, replacing the frame's seam line (@frames, a 1 px line at 1rem) and the module rail (@foundation, a 3 px ::after); the seam and rail show until the pack lands, then vanish`
+    children = `@grain also gives every child of those hosts position: relative and a z-index`
+    shift = `Chrome scores the frame ::after's new box as a layout shift with no node (a pseudo-element): on /services/ 0.0047 to 0.8523 across seven runs (0.8523 in four), on /design/ 0.75 to 0.86, on / 0.0024 to 0.035, on /about/ 0.0047; with the pack blocked the shift is gone`
+    reflow = `/design/: the ecology stage shrinks 5,257 px and its chat bubbles widen 238 px at the pack's arrival; owner within the pack not yet named`
+  }[reg=facet]
+  av_004 = .{
+    claim = `Four sheets claim the same pseudo-elements on a frame, and whichever loads or matches last wins.`
+    before = `seam (@frames), route marker (@signals, scoped on 2026-11-28 to hosts without a role), role edge (@whimsy), grain surface (@grain, deferred)`
+    after = `module rail (@foundation), media shade (effects), grain panel (@grain, deferred)`
+    seen = `at about 3 s a script writes data-spw-role and the role edge takes the frame's ::before from the seam (shift source: a 1 px box moving from 85 to 69)`
+  }[reg=facet]
+  av_005 = .{
+    claim = `Content regions keep changing size well after arrival.`
+    topics = `the topics register frame changes size eight times and ends 3,441 px taller; CLS 0.21, most of it (0.167) one 4 px move of the hero copy at 3.7 s across a large area`
+    about = `the about hook changes height by 21 to 24 px at 3.2 to 11 s and the page shifts with it each time`
+  }[reg=facet]
+}[reg=facet]
+
+^"assumptions"{
+  ~#note: "What the runtime and its sensors take for granted, checked against the page."
+  as_001 = .{
+    assumes = `the arrival-geometry audit (@arrival_audit, in check:local) assumes the catalog's declared updates are the runtime's writes; its baseline holds 171 couplings to shrink toward zero`
+    found = `of fifteen attributes that move or paint regions, eleven are declared by no catalog entry: region-state, module-trigger and its status, role, context, surface, tempo, attentional-weight, gradient-boundary, resolved-composition-stability, consequence, route-state. Only component-kind, harmony and density are declared. The audit cannot see av_002 or av_004`
+  }[reg=facet]
+  as_002 = .{
+    assumes = `the layout-shift audit (@shift_audit) attributes each shift to the module that just mounted`
+    found = `it mounts only under ?debug=layout, and the largest shifts come from a stylesheet (the pack) and from containment the loader adds, neither of which is a mounting module`
+  }[reg=facet]
+  as_003 = .{
+    assumes = `the late layout pass (@assumptions_pass) records layout assumptions, compromises and corrections`
+    found = `its seven assumption ids are all floating chrome (bottom lane, travel row, clearance, crowding, stranding, satchel position); no assumption covers content or header arrival`
+  }[reg=facet]
+  as_004 = .{
+    assumes = `deferred CSS is atmosphere: @flourish_pack's header calls @layer cascade geology, not a load schedule`
+    found = `the pack carries pseudo-element geometry, child positioning and a 5,257 px reflow (av_003)`
+  }[reg=facet]
+}[reg=facet]
+
+^"volatility"{
+  ~#note: "Own size only (height and width), so a region is not counted for moving when something above it grows. 838 regions present at first parse on five routes at 390 px."
+  measured = `342 changed their own size after first paint (41%); 124 of those changes fell within 400 ms of the flourish pack's arrival; 173 changed with no attribute written on themselves (content or a stylesheet arriving); one returned to an earlier size`
+  by_tier = `fixity-tier stable: 92 of 167 changed (55%); untiered: 244 of 664 (37%); tending: 6 of 7`
+  reading = `the stable tier marks frames, which are containers, so they absorb every change inside them; the tier describes authorial intent, and nothing holds the page to it`
+  coincident = `the attributes written on a region within 300 ms of its own change are mostly the region profiler's (surface, harmony, tempo, density, attentional-weight, gradient-boundary) and semantic writes (seed, promptability, affordance, collectability, consequence); they arrive in waves with everything else, so coincidence is not cause, except where an ablation says so (av_002)`
+}[reg=facet]
+
+^"proposals"{
+  ~#note: "Ranked by reach for their size. r1 landed; r2 and r3 change what a reader sees and end at a look."
+  r1 = .{
+    move = `the header reservation matches the settled grid at every pocket width (av_001)`
+    status = `landed 2026-11-29`
+  }[reg=facet]
+  r2 = .{
+    move = `region-state containment stops at inline boxes: [data-spw-region-state] keeps contain: layout style on block-level regions, and inline carriers (a, span, button) take contain: style or none`
+    effect = `the 1280 header no longer grows (av_002); 23 to 64 elements per page return to their authored height, including lines of prose; pages 8 to 63 px shorter`
+    gate = `the creator's look at 1280 and 390; check that no absolutely positioned child of an inline carrier relied on it as its containing block`
+  }[reg=facet]
+  r3 = .{
+    move = `deferred CSS adds paint, never geometry: the grain scaffolding (content, position, inset, child stacking) is present from first paint or moves off the pseudo-elements, and the pack brings only background, opacity and blend`
+    first_slice = `name the pack rule behind /design/'s 5,257 px reflow`
+    gate = `wonder_pseudo_ownership, then a demo, since the seam and rail stop appearing and vanishing`
+  }[reg=facet]
+  r4 = .{
+    move = `declare every runtime write the CSS reads: the loader's region-state and module-trigger, the region profiler's descriptive set, page metadata's role and consequence; the arrival-geometry audit then sees av_002 and av_004`
+    gate = `none; the baseline grows when the writes become visible, which is the point`
+  }[reg=facet]
+  r5 = .{
+    move = `a runtime arrival sensor in the sense harness: per route and width, shifts by source with the pack blocked and unblocked, header height scripts off against settled, own-size changes by declared tier, written as a receipt`
+    gate = `none; it reads only`
+  }[reg=facet]
+  r6 = .{
+    move = `give fixity-tier a measurable meaning: stable means own size unchanged after first paint, and the sensor (r5) lists stable regions that change; or retire the declared tier where it is only intent`
+    gate = `wonder_stable_means`
+  }[reg=facet]
+}[reg=facet]
+
+^"checks"{
+  k1 = `header height equal scripts off and settled at 390, 430, 768 and 1280 (three of four today; 1280 after r2)`
+  k2 = `with the pack loaded, no layout shift whose source is a pseudo-element of a frame (after r3)`
+  k3 = `every attribute in the arrival-geometry baseline's key space has a declaring catalog entry (after r4)`
+  k4 = `own-size changes after first paint among fixity-tier stable regions fall below the untiered rate (after r6)`
+}[reg=facet]
+
+#>wonder_pseudo_ownership
+?["Which one thing owns a frame's ::before, and which its ::after?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @frames @foundation @grain @whimsy @signals
+  ~#hypothesis: "One owner per pseudo-element per host: structure (the seam or the role edge) takes ::before, texture (grain and panel light) takes ::after, and a marker that needs a box gets an element."
+  ~#tension: "Grain on the host's own background stack would free both pseudo-elements, but the host's background belongs to its material (@constants p6)."
+  ~#expect: "On /design/'s hub frame four matched rules set ::before (seam, route marker, grain, role edge) and three set ::after (module rail, media shade, grain panel); a one-line search finds frame pseudo-elements in ten sheets for ::before and eight for ::after, route sheets included."
+  ~#probe(run)
+  !probe{ "rg -n 'spw-frame[^{]*::(before|after)' public/css -g '!bundles/**'" }
+  $%[pseudo.structure_before_texture_after, pseudo.texture_on_background, pseudo.one_sheet_owns]
+}
+
+#>wonder_stable_means
+?["What should fixity-tier=\"stable\" promise a reader?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @constants
+  ~#hypothesis: "Stable is a measurable promise: its own box does not change after first paint, so a reader's place on it holds."
+  ~#tension: "A stable frame is a container; holding its size means reserving space for everything that arrives inside it."
+  ~#expect: "55% of stable regions change their own size after first paint today."
+  ~#probe(run)
+  !probe{ "own-size volatility by tier at 390 on five routes (r5)" }
+  $%[stable.box_holds, stable.content_holds, stable.retire_tier]
+}
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Probes on 2026-11-29 against the tree at 3e066999f with the 2026-11-28 token edits and this file's header fix; scratch probes kept under .agents/state/runtime/probe (ignored).`
+
+# Handles: rules and sheets.
+@section_context: ~"../../public/css/shell/chrome/section-context.css"
+@adaptive: ~"../../public/css/shell/chrome/adaptive.css"
+@foundation: ~"../../public/css/components/foundation.css"
+@frames: ~"../../public/css/components/frames.css"
+@signals: ~"../../public/css/components/signals.css"
+@whimsy: ~"../../public/css/ornament/whimsy.css"
+@grain: ~"../../public/css/effects/grain-texture.css"
+@flourish_pack: ~"../../public/css/effects/flourish-pack.css"
+
+# Handles: runtime and sensors.
+@loader: ~"../../public/js/runtime/orchestration/loader.js"
+@arrival_audit: ~"../../scripts/audit-arrival-geometry.mjs"
+@shift_audit: ~"../../public/js/runtime/diagnostics/layout-shift-audit.js"
+@assumptions_pass: ~"../../public/js/runtime/regions/layout-assumptions.js"
+
+# Handles: siblings.
+@arrival_perceptibility: ~"./arrival-perceptibility-2026-08.spw"
+@constants: ~"./design-constants-and-realities-2026-11.spw"
+
+>>[2026-11-29 10:40] audit — four arrival channels named by ablation (header grid, flourish pack, region-state containment, descriptive writes); the pocket header shift fixed and measured equal at 390, 430 and 768; declared stability measured against own-size change; eleven undeclared writes the arrival sensor cannot see.
