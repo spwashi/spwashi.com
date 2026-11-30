@@ -63,6 +63,7 @@ Explore/plan do not write. Patch is the only write role. `npm run harness` · `n
 | literate CSS / selector kinship | `.agents/plans/css-architecture-readability/PLAN.md` |
 | catalog selector vs public HTML hosts | `.spw/audits/module-selector-depth-2026-09.spw` plus `npm run audit:module-selectors` |
 | opacity / lighting ignoring attention | `.spw/conventions/attention-field.spw#ink_and_light_spend` plus `npm run visual:checks` |
+| stills, germs, capture packs | `.spw/conventions/component-capture-pipeline.spw#navigate` plus `npm run visual:plan` |
 | wonder types / field / ornament / doctrine | `.spw/conventions/wonder-architecture.spw` — six altitudes; do not add `data-spw-wonder-type` |
 | pocket chrome missing or off-screen | `.spw/conventions/css-instruction.spw#flow_ownership` — do not `contain` or `position:relative` `html` / floating chrome |
 | always-on context / token spend | `.spw/caches/agent-markdown-spend-2026-09.spw` plus `npm run check:agents` — I/O is not thinking |

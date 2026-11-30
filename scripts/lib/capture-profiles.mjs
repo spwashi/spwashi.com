@@ -95,6 +95,15 @@ export const CAPTURE_PROFILES = Object.freeze({
     count: 6,
     description: 'A seeded handful of odd stills: one or two unusual axes each, pocket-first, at least one picture. --seed replays it.',
   }),
+  germs: Object.freeze({
+    id: 'germs',
+    label: 'germs',
+    stills: true,
+    checks: false,
+    walk: false,
+    viewports: Object.freeze(['pocket', 'broadsheet']),
+    description: 'Page, region and component stills at pocket and broadsheet, each read for what holds it, what it holds and what it leans on: germs.json and germs.spw to prompt from.',
+  }),
 });
 
 export function readableSlug(value, fallback = 'ad-hoc') {

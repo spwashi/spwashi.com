@@ -32,6 +32,7 @@ import {
   SOCIAL_ASPECTS,
   VISIBILITY_LENSES,
   sha8,
+  routePath,
   shouldSkipJob,
   fingerprintJob,
   socialViewport,
@@ -60,7 +61,6 @@ import {
   evaluateTimeoutMsFor,
   screenshotTimeoutMsFor,
   REVIEW_CHAPTERS,
-  CAPTURE_FAILURE_KINDS,
   classifyCaptureFailure,
   attentionMissError,
   attentionReceipt,
@@ -92,6 +92,16 @@ import {
   writeRunsIndex,
 } from './lib/capture-profiles.mjs';
 import {
+  GERM_CONTEXT_READ_EXPRESSION,
+  buildGerms,
+  formatGermsSpw,
+  routeSubjectSelectors,
+  germIdFor,
+  germName,
+  summarizeGerms,
+} from './lib/visual-capture-germs.mjs';
+import { recordGermLedger, siteStamp } from './lib/visual-capture-germ-keeping.mjs';
+import {
   archiveKeptPack,
   writeArchiveIndex,
   pruneArchivePacks,
@@ -120,6 +130,9 @@ import {
   ROOT,
 } from './lib/chrome-headless-harness.mjs';
 
+/** The capture root: gitignored by the site, and the home of the germ ledger. */
+const DEFAULT_PACK_ROOT = path.join(ROOT, 'design/components/captures');
+
 function parseArgs(argv) {
   const options = {
     aspects: [],
@@ -135,12 +148,14 @@ function parseArgs(argv) {
     json: false,
     keep: false,
     prune: false,
+    rebuildGerms: false,
+    noLedger: false,
     index: false,
     seal: false,
     retain: 12,
     lenses: [],
     noComponents: false,
-    out: path.join(ROOT, 'design/components/captures'),
+    out: DEFAULT_PACK_ROOT,
     port: 0,
     precipitate: false,
     quality: 70,
@@ -195,6 +210,8 @@ function parseArgs(argv) {
     else if (arg === '--prune') options.prune = true;
     else if (arg === '--index') options.index = true;
     else if (arg === '--seal') options.seal = true;
+    else if (arg === '--rebuild-germs') options.rebuildGerms = true;
+    else if (arg === '--no-ledger') options.noLedger = true;
     else if (arg === '--retain' && argv[i + 1]) options.retain = Number(argv[++i]) || 12;
     else if (arg.startsWith('--retain=')) options.retain = Number(arg.slice(9)) || 12;
     else if (arg === '--quick') options.quick = true;
@@ -295,7 +312,8 @@ function parseArgs(argv) {
     options.noComponents = true;
   }
   const flowsPassed = argv.some((arg) => arg === '--flows' || arg.startsWith('--flows='));
-  const iterateProfile = options.profile === 'explore' || options.profile === 'stabilize';
+  // Germs want all three scales, so a page still can name its regions and parts.
+  const iterateProfile = ['explore', 'stabilize', 'germs'].includes(options.profile);
   if ((options.stills || options.walk) && !flowsPassed && !iterateProfile) {
     options.flows = ['page'];
     options.noComponents = true;
@@ -368,7 +386,7 @@ Options:
   --stills           Named viewport stills (device frame after scroll/prepare). Default flow is page.
   --checks           Route/env/theme/attention pin stills (deep link, probe, focus spend, dark, reduced motion).
   --walk             Viewport-tall slices to the bottom of core routes.
-  --profile name     explore | stabilize | ambient | walk | checks | survey | wander
+  --profile name     explore | stabilize | ambient | walk | checks | survey | wander | germs
   --seed VALUE       Wander seed (default: UTC date). Same seed, same batch. Implies --profile wander.
   --count N          Wander batch size (default ${WANDER_DEFAULT_COUNT})
   --budget N         Cap specimen navs (explore default 12). Drops lowest-priority combinations.
@@ -383,6 +401,8 @@ Options:
   --prune            Drop oldest dated archive packs; keep --retain (default 12). Alone: prune without capturing.
   --index            Rebuild archive/index.html from dated stills. No Chrome.
   --seal             Move archive/images/_wip into archive/images/<commit>/. No Chrome.
+  --rebuild-germs    Rebuild germs.json, germs.spw and the gallery for the latest run (or --out). No Chrome.
+  --no-ledger        Skip the germ ledger commit (the pack root's own local git history).
   --retain N         How many dated packs to keep with --prune
   --dry-plan         Print navigation groups, no Chrome
   --quick            region+component, phone+desktop, jpeg
@@ -394,6 +414,12 @@ Clips: region/component use the element's document box (beyond the viewport).
 Runs nest as runs/<day>/<profile>/<clock>--<hash>/. Viewport folders use readable names (pocket, pocket--dark-mode).
 Walks write home--00000.jpg, home--00844.jpg so slices sort down the page.
 JSON stays at pack root. Blanks/misses go in captures/errors/.
+Every pack writes germs.json and germs.spw: each page, region and component still
+with what holds it, what it holds, its kin, what it leans on, and the axes free to
+re-stage it, plus restage / connect / vary prompts. npm run visual:germs captures
+all three scales at pocket and broadsheet. The pack root is its own local git repo
+(ignored by the site): each run commits germs/<profile>.spw there, so git log -p
+shows how a germ moved. npm run visual:keep -- <germ id> shelves one in the site.
 Retries keep the clip. Header-only hits are miss--, not specimen stills.
 `);
 }
@@ -560,6 +586,61 @@ function pinVisitorOverlaysScript({ assert = false } = {}) {
   })()`;
 }
 
+/**
+ * Frames lay out lazily (content-visibility: auto with an estimated size), so
+ * a jump scroll slides the subject as the frames it passes take their real
+ * heights, and an off-screen subject is not painted: a document clip lands on
+ * an empty box. A still shows what a reader sees once there, so each page
+ * lays every frame out for real once, at navigation, before any measure.
+ */
+const REAL_GEOMETRY_EXPRESSION = `(async () => {
+  if (!document.getElementById('spw-capture-real-geometry')) {
+    const style = document.createElement('style');
+    style.id = 'spw-capture-real-geometry';
+    style.textContent = ':where(.spw-frame, [data-spw-kind="frame"]) { content-visibility: visible !important; }';
+    document.head.append(style);
+  }
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  return { frames: document.querySelectorAll('.spw-frame, [data-spw-kind="frame"]').length };
+})()`;
+
+async function layOutFramesForReal(session) {
+  try {
+    await evaluateProbe(session, REAL_GEOMETRY_EXPRESSION, 15000);
+  } catch (error) {
+    if (isChromeSessionError(error)) throw error;
+    // The measure injects the same style if this missed; it only costs that measure more.
+  }
+}
+
+/**
+ * The still's germ: where the subject sits among the route's known subjects
+ * and what it leans on. Its own evaluate, after the measure, so a slow served
+ * fetch never costs the still; a miss leaves the germ unread.
+ */
+const GERM_READ_TIMEOUT_MS = 10000;
+
+async function readGermContextFor(session, selector, germSubjects) {
+  if (!selector || !Array.isArray(germSubjects)) return null;
+  try {
+    const { result, exceptionDetails } = await session.send('Runtime.evaluate', {
+      expression: `(async () => {
+        ${GERM_CONTEXT_READ_EXPRESSION}
+        const el = document.querySelector(${JSON.stringify(selector)});
+        if (!el) return null;
+        return readGermContext(el, ${JSON.stringify(selector)}, ${JSON.stringify(germSubjects)});
+      })()`,
+      returnByValue: true,
+      awaitPromise: true,
+    }, GERM_READ_TIMEOUT_MS);
+    if (exceptionDetails) return null;
+    return result?.value || null;
+  } catch {
+    // A wedged session shows itself on the next screenshot; the germ only goes unread.
+    return null;
+  }
+}
+
 async function measureSelector(session, selector, timeoutMs = CAPTURE_MEASURE.evaluateTimeoutMs, { skipScroll = false } = {}) {
   const { result, exceptionDetails } = await session.send('Runtime.evaluate', {
     expression: `(async () => {
@@ -574,6 +655,19 @@ async function measureSelector(session, selector, timeoutMs = CAPTURE_MEASURE.ev
       const body = document.body;
       if (html) html.setAttribute('data-spw-capture-mode', 'screenshot');
       if (body) body.setAttribute('data-spw-capture-mode', 'screenshot');
+      // Frames lay out lazily (content-visibility: auto with an estimated size).
+      // A jump scroll then slides the subject as the frames it passes take their
+      // real heights, and an off-screen subject is not painted, so a document
+      // clip lands on an empty box. A still shows what a reader sees once
+      // there, so the capture lays every frame out for real first.
+      const lazyFrames = document.querySelectorAll('.spw-frame, [data-spw-kind="frame"]').length;
+      if (!document.getElementById('spw-capture-real-geometry')) {
+        const realGeometry = document.createElement('style');
+        realGeometry.id = 'spw-capture-real-geometry';
+        realGeometry.textContent = ':where(.spw-frame, [data-spw-kind="frame"]) { content-visibility: visible !important; }';
+        document.head.append(realGeometry);
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
       if (!${JSON.stringify(Boolean(skipScroll))}) {
         try { el.scrollIntoView({ behavior: 'auto', block: 'start', inline: 'nearest' }); }
         catch { el.scrollIntoView(true); }
@@ -586,6 +680,42 @@ async function measureSelector(session, selector, timeoutMs = CAPTURE_MEASURE.ev
         await race(Promise.allSettled(pendingImages.map((img) => img.decode ? img.decode() : new Promise((res) => { img.onload = img.onerror = res; }))), ${CAPTURE_MEASURE.imageWaitMs});
       }
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      // Off-screen frames lay out lazily (content-visibility: auto with an
+      // estimated size), so a jump scroll can slide the subject for a beat.
+      // Measure once two reads of its document box agree; a clip taken from a
+      // moving box lands on empty ground.
+      const settleStart = performance.now();
+      const docBox = () => {
+        const b = el.getBoundingClientRect();
+        return { top: b.top + window.scrollY, height: b.height };
+      };
+      let prevBox = docBox();
+      let moved = 0;
+      let agreed = 0;
+      while (agreed < 2 && performance.now() - settleStart < ${CAPTURE_MEASURE.settleBoxMs}) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        const nextBox = docBox();
+        const delta = Math.abs(nextBox.top - prevBox.top) + Math.abs(nextBox.height - prevBox.height);
+        if (delta < 1) agreed += 1;
+        else {
+          agreed = 0;
+          moved = Math.max(moved, delta);
+        }
+        prevBox = nextBox;
+      }
+      if (moved >= 1 && !${JSON.stringify(Boolean(skipScroll))}) {
+        // It slid out of the frame it was scrolled to; bring it back before the shutter.
+        try { el.scrollIntoView({ behavior: 'auto', block: 'start', inline: 'nearest' }); }
+        catch { el.scrollIntoView(true); }
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
+      // Timers stretch on a busy main thread, so the last agreeing pair is the verdict.
+      const boxSettle = {
+        ms: Math.round(performance.now() - settleStart),
+        moved: Math.round(moved),
+        settled: agreed >= 1,
+        lazyFrames,
+      };
       const r = el.getBoundingClientRect();
       const ds = el.dataset || {};
       const text = (el.innerText || '').trim();
@@ -671,8 +801,9 @@ async function measureSelector(session, selector, timeoutMs = CAPTURE_MEASURE.ev
         measurementError = String(error?.message || error || 'measurement module unavailable');
       }
 
-      return {
+      const res = {
         found: true,
+        boxSettle,
         x: r.left + window.scrollX,
         y: r.top + window.scrollY,
         viewportX: r.left,
@@ -710,12 +841,16 @@ async function measureSelector(session, selector, timeoutMs = CAPTURE_MEASURE.ev
             if (hr.right > r.right + 2 || hr.left < r.left - 2) return 'handle-sigil:' + node.textContent;
           }
           for (const node of el.querySelectorAll('*')) {
+            // A picture cropped by its figure is the crop working, and SVG
+            // boxes have no scroll width worth reading; neither is a clipped handle.
+            if (node instanceof SVGElement || node.matches('picture, img, video, canvas, iframe')) continue;
             const cs = getComputedStyle(node);
             if (cs.display === 'inline' || cs.display === 'none' || cs.visibility === 'hidden') continue;
             if (node.clientWidth < 2) continue;
             const scrollsX = cs.overflowX === 'auto' || cs.overflowX === 'scroll';
             if (scrollsX) continue;
-            if (node.scrollWidth > Math.ceil(node.clientWidth + 1)) {
+            // Two pixels is subpixel rounding; three is a word losing a letter.
+            if (node.scrollWidth >= node.clientWidth + 3) {
               let p = node;
               while (p && p !== el.parentElement) {
                 const ps = getComputedStyle(p);
@@ -743,12 +878,65 @@ async function measureSelector(session, selector, timeoutMs = CAPTURE_MEASURE.ev
   return result?.value || null;
 }
 
-function galleryHtml(manifest) {
+function escapeGalleryText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+}
+
+function galleryRecipe(capture) {
+  const { specimenRoute, selector, prepare, conditions } = capture;
+  if (!specimenRoute && !selector && !prepare && !conditions) return '';
+  const recipe = JSON.stringify({ specimenRoute, selector, prepare, conditions }, null, 2);
+  return `<details><summary>Capture recipe</summary><pre>${escapeGalleryText(recipe)}</pre></details>`;
+}
+
+function stillAnchor(germId) {
+  return `still-${germName(germId)}`;
+}
+
+function galleryGermLinks(entries = []) {
+  return entries.map((entry) => {
+    const label = escapeGalleryText(entry.label || entry.germId || entry.name);
+    const shared = entry.shared?.length ? ` <span class="meta">(${escapeGalleryText(entry.shared.join(', '))})</span>` : '';
+    return entry.germId ? `<a href="#${stillAnchor(entry.germId)}">${label}</a>${shared}` : `${label}${shared}`;
+  }).join(', ');
+}
+
+/** A still's germ, folded under its caption: line, relations, leanings, prompts to copy. */
+function galleryGerm(germ) {
+  if (!germ) return '';
+  const own = germ.subject.authoredLine;
+  const rows = [
+    own?.text && `<dt>Own line</dt><dd><code>${escapeGalleryText(own.text)}</code> <span class="meta">(${escapeGalleryText(own.from)})</span></dd>`,
+    germ.within.length && `<dt>Inside</dt><dd>${galleryGermLinks(germ.within)}</dd>`,
+    germ.holds.length && `<dt>Holds</dt><dd>${galleryGermLinks(germ.holds)}</dd>`,
+    germ.kin.length && `<dt>Kin</dt><dd>${galleryGermLinks(germ.kin)}</dd>`,
+    `<dt>Free</dt><dd>${escapeGalleryText([...new Set(germ.free.map((f) => f.reality))].join(', ') || 'nothing in this frame')}</dd>`,
+  ].filter(Boolean).join('');
+  const prompt = (name, text) => `
+          <p class="prompt"><span class="meta">${name}</span> ${escapeGalleryText(text)}
+            <button type="button" class="copy" data-copy="${escapeGalleryText(text)}">copy</button></p>`;
+  return `
+        <details class="germ">
+          <summary>Germ</summary>
+          <p><code>${escapeGalleryText(germ.line)}</code>
+            <button type="button" class="copy" data-copy="${escapeGalleryText(germ.line)}">copy</button></p>
+          <dl>${rows}</dl>
+          ${prompt('restage', germ.prompts.restage)}
+          ${prompt('connect', germ.prompts.connect)}
+          ${prompt('vary', germ.prompts.vary)}
+        </details>`;
+}
+
+function galleryHtml(manifest, germs = []) {
+  const germById = new Map(germs.map((germ) => [germ.germId, germ]));
+  const linked = germs.filter((s) => s.within.length || s.holds.length || s.kin.length).length;
   const cards = (manifest.captures || []).map((c) => `
-    <figure class="card" data-flow="${c.flow}" data-track="${c.track || 'qa'}" data-aspect="${c.aspect || 'qa'}" data-chapter="${c.chapter || ''}" data-fixture="${c.fixtureId || c.id || ''}">
-      <img src="${c.file}" alt="${c.alt || ''}" loading="lazy" width="${c.clip?.width || ''}" height="${c.clip?.height || ''}"/>
+    <figure class="card" id="${stillAnchor(germIdFor(c))}" data-flow="${c.flow}" data-track="${c.track || 'qa'}" data-aspect="${c.aspect || 'qa'}" data-chapter="${c.chapter || ''}" data-fixture="${c.fixtureId || c.id || ''}">
+      <a href="${escapeGalleryText(c.file)}"><img src="${escapeGalleryText(c.file)}" alt="${escapeGalleryText(c.alt || c.id)}" loading="lazy" width="${c.clip?.width || ''}" height="${c.clip?.height || ''}"/></a>
       <figcaption>
-        <strong>${c.fixtureId || c.id}</strong> · ${c.chapter || 'page'} · ${c.track || 'qa'} · ${c.flow} · ${c.aspect || c.viewport || ''}
+        <strong>${escapeGalleryText(c.id || c.fixtureId)}</strong> · ${c.chapter || 'page'} · ${c.track || 'qa'} · ${c.flow} · ${c.aspect || c.viewport || ''}
         <br/><span class="meta">${c.wonder || c.label || ''}</span>
         ${c.ratioLabel ? `<br/><code>${c.ratioLabel}</code>` : ''}
         ${c.clip?.coordinateSpace ? `<br/><code>${c.clip.coordinateSpace} ${Math.round(c.clip.x)},${Math.round(c.clip.y)} ${Math.round(c.clip.width)}×${Math.round(c.clip.height)}</code>` : ''}
@@ -757,21 +945,26 @@ function galleryHtml(manifest) {
         ${c.captureOccupancy?.occupancy ? `<br/><span class="meta">occupancy: ${c.captureOccupancy.occupancy}${c.captureOccupancy.reason ? ` · ${c.captureOccupancy.reason}` : ''}</span>` : ''}
         ${c.attention?.verdict && c.attention.verdict !== 'skip' ? `<br/><span class="meta">attention: ${c.attention.verdict}${c.attention.reason ? ` · ${c.attention.reason}` : ''}${c.attention.opacity != null ? ` · opacity ${c.attention.opacity}` : ''}</span>` : ''}
         ${c.textPreview ? `<br/><span class="meta">${String(c.textPreview).replace(/</g, '&lt;').slice(0, 160)}</span>` : ''}
+        ${c.hint ? `<p>${escapeGalleryText(c.hint)}</p>` : ''}
+        ${galleryGerm(germById.get(germIdFor(c)))}
+        ${galleryRecipe(c)}
       </figcaption>
     </figure>`).join('\n');
 
   const errorCards = (manifest.errorArtifacts || []).map((e) => {
     const isImage = /\.(png|jpe?g|webp)$/i.test(e.file || '');
     const media = isImage
-      ? `<img src="${e.file}" alt="${e.kind} ${e.id || ''}" loading="lazy"/>`
-      : `<pre>${String(e.message || e.kind).replace(/</g, '&lt;')}</pre>`;
+      ? `<a href="${escapeGalleryText(e.file)}"><img src="${escapeGalleryText(e.file)}" alt="${escapeGalleryText(`${e.kind} ${e.id || ''}`)}" loading="lazy"/></a>`
+      : '';
     return `
-    <figure class="card card--error" data-error="${e.kind}">
+    <figure class="card card--error">
       ${media}
       <figcaption>
         <strong>${e.kind}</strong> · ${e.id || ''} · ${e.viewport || ''} · ${e.flow || ''}
-        <br/><code>${e.file}</code>
+        <p>${escapeGalleryText(e.message || e.kind)}</p>
+        <a href="${escapeGalleryText(e.file)}">Open artifact</a>
         ${e.twin ? `<br/><span class="meta">twin of ${e.twin}</span>` : ''}
+        ${galleryRecipe(e)}
       </figcaption>
     </figure>`;
   }).join('\n');
@@ -792,47 +985,65 @@ function galleryHtml(manifest) {
     .card { margin: 0; background: #fff; border: 1px solid #ddd4c4; border-radius: 0.5rem; overflow: hidden; }
     .card img { display: block; width: 100%; max-height: 14rem; height: auto; object-fit: contain; background: #eee; }
     .card--error { border-color: #c47a3a; }
-    .card--error pre { margin: 0; padding: 0.75rem; font-size: 0.75rem; white-space: pre-wrap; background: #f3ece3; }
+    .card pre { margin: 0; padding: 0.75rem; font-size: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; background: #f3ece3; }
     figcaption { padding: 0.65rem 0.75rem 0.85rem; font-size: 0.82rem; line-height: 1.35; }
     code { font-size: 0.75rem; color: #444; }
     .errors { margin-top: 2rem; }
     .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
     .filters button { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 0.25rem 0.7rem; cursor: pointer; }
     .filters button[aria-pressed="true"] { background: #1a9999; color: #fff; border-color: #1a9999; }
+    .card:target { outline: 3px solid #1a9999; outline-offset: 2px; }
+    .germ { margin-top: 0.5rem; }
+    .germ summary { cursor: pointer; font-weight: 600; }
+    .germ dl { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.5rem; margin: 0.4rem 0; }
+    .germ dt { font-weight: 600; }
+    .germ dd { margin: 0; }
+    .germ code { overflow-wrap: anywhere; }
+    .prompt { margin: 0.35rem 0; }
+    .copy { font: inherit; font-size: 0.72rem; border: 1px solid #ccc; background: #fff; border-radius: 0.3rem; padding: 0 0.35rem; cursor: pointer; }
   </style>
 </head>
 <body>
   <header>
     <h1>Visual capture pack</h1>
     <p class="meta">Generated ${manifest.at || ''} · ${manifest.captures?.length || 0} stills · ${manifest.errors?.length || 0} named misses · chapters ${REVIEW_CHAPTERS.join(' → ')}</p>
-    <p class="meta">Walk the review arc, then recapture misses with <code>npm run visual:stabilize</code>. Theme checks stay pocket unless a profile widens them. Pixels stay gitignored.</p>
+    ${germs.length ? `<p class="meta">${germs.length} germs · ${linked} linked to another still · <a href="germs.json">germs.json</a> · <a href="germs.spw">germs.spw</a></p>` : ''}
+    ${errorCards ? '<p><a href="#findings">Review capture findings</a></p>' : ''}
     <p class="meta"><a href="${manifest.archiveIndex || 'archive/index.html'}">Archive skim</a> · <a href="index.json">index.json</a> — stills cluster as <code>captures/&lt;viewport&gt;/NN-id.jpg</code>. Blanks, misses, and gone tabs live in <code>captures/errors/</code>.</p>
+  </header>
+  ${errorCards ? `<section class="errors" id="findings"><h2>Capture findings</h2><div class="grid">${errorCards}</div></section>` : ''}
+  <section aria-labelledby="stills-title">
+    <h2 id="stills-title">Captured stills</h2>
     <div class="filters" role="group" aria-label="Filter stills">
       <button type="button" data-filter="all" aria-pressed="true">all</button>
       ${REVIEW_CHAPTERS.map((chapter) => `<button type="button" data-filter="${chapter}">${chapter}</button>`).join('\n      ')}
       <button type="button" data-filter="qa">qa</button>
+      <button type="button" data-filter="page">page</button>
       <button type="button" data-filter="region">region</button>
       <button type="button" data-filter="component">component</button>
     </div>
-  </header>
-  <div class="grid" id="grid">${cards || '<p class="meta">No stills in this pack.</p>'}</div>
-  ${errorCards ? `<section class="errors"><h2>Errors</h2><p class="meta">Named glitches: ${CAPTURE_FAILURE_KINDS.join(', ')}. Recapture with <code>npm run visual:stabilize</code>.</p><div class="grid">${errorCards}</div></section>` : ''}
+    <div class="grid" id="grid">${cards || '<p class="meta">No stills in this pack.</p>'}</div>
+  </section>
   <script>
     document.querySelectorAll('.filters button').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filters button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         const f = btn.dataset.filter;
-        document.querySelectorAll('.card').forEach((card) => {
-          if (card.dataset.error) {
-            card.hidden = f !== 'all' && card.dataset.error !== f;
-            return;
-          }
+        document.querySelectorAll('#grid .card').forEach((card) => {
           card.hidden = f !== 'all'
             && card.dataset.chapter !== f
             && card.dataset.track !== f
             && card.dataset.flow !== f
             && card.dataset.aspect !== f;
         });
+      });
+    });
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('button.copy');
+      if (!button || !navigator.clipboard) return;
+      navigator.clipboard.writeText(button.dataset.copy || '').then(() => {
+        button.textContent = 'copied';
+        setTimeout(() => { button.textContent = 'copy'; }, 1200);
       });
     });
   </script>
@@ -870,8 +1081,106 @@ async function writeErrorArtifact(outDir, kind, job, { buffer, message, twin, at
     fixtureId: job.fixtureId,
     viewport: job.viewportId,
     flow: job.flow,
+    specimenRoute: job.specimenRoute,
+    selector: job.selector,
+    prepare: job.prepare,
+    conditions: job.conditions,
     attention: attention || null,
   };
+}
+
+/** Fixtures and recipes a germ may name: parents, children, rooms. */
+function germSubjectSources() {
+  return [
+    COMPONENT_FIXTURES,
+    REGION_ECOLOGY_FIXTURES,
+    VIEWPORT_STILL_RECIPES,
+    VIEWPORT_STILL_CHECKS,
+    VIEWPORT_STILL_WANDERS,
+  ];
+}
+
+/** The rooms a subject declares, by id, for germs read from a manifest. */
+function germRoomsById() {
+  const rooms = new Map();
+  for (const list of germSubjectSources()) {
+    for (const entry of list) {
+      if (entry?.id && entry.layoutScenarios && !rooms.has(entry.id)) rooms.set(entry.id, [...entry.layoutScenarios]);
+    }
+  }
+  return rooms;
+}
+
+/** germs.json, germs.spw, and the gallery that shows them, for one pack. */
+async function writeGermOutputs(outDir, manifest) {
+  const rooms = germRoomsById();
+  const subjects = germSubjectSources().flat();
+  const captures = (manifest.captures || []).map((capture) => ({
+    ...capture,
+    layoutScenarios: capture.layoutScenarios
+      || rooms.get(capture.id)
+      || (capture.fixtureId ? rooms.get(capture.fixtureId) : null)
+      || null,
+  }));
+  const germs = buildGerms(captures, {
+    subjects,
+    viewports: (manifest.viewports || []).map((v) => v.id),
+  });
+  const summary = summarizeGerms(germs);
+  await writeFile(
+    path.join(outDir, 'germs.json'),
+    `${JSON.stringify({
+      kind: 'visual-capture-germs',
+      schema: germs[0]?.schema || null,
+      at: manifest.at,
+      run: manifest.run?.rel || null,
+      note: 'Each still as a prompt: where it sits (within, holds, kin), what it leans on (assumes), and what may re-stage it (free). Pixels stay in the gitignored pack.',
+      summary,
+      germs,
+    }, null, 2)}\n`,
+  );
+  await writeFile(
+    path.join(outDir, 'germs.spw'),
+    formatGermsSpw(germs, { at: manifest.at, run: manifest.run?.rel || '' }),
+  );
+  return { germs, summary };
+}
+
+/**
+ * Commit a pack's stable germs to the capture root's own local repository.
+ * Any pack under the default capture root is recorded (a run, or a rebuild of
+ * one); a pack written elsewhere (--out to a scratch folder) is not. A
+ * failure is reported and never fails the run.
+ */
+async function recordLedger(options, packDir, manifest, germs, { replace }) {
+  const inside = path.resolve(packDir) === DEFAULT_PACK_ROOT
+    || path.resolve(packDir).startsWith(`${DEFAULT_PACK_ROOT}${path.sep}`);
+  if (!inside || options.noLedger || !germs.length) return;
+  try {
+    const result = await recordGermLedger(DEFAULT_PACK_ROOT, {
+      profile: manifest.profile || manifest.run?.profile || 'capture',
+      run: manifest.run?.rel || path.relative(DEFAULT_PACK_ROOT, packDir) || null,
+      germs,
+      replace,
+      stamp: siteStamp(ROOT),
+    });
+    process.stdout.write(result.committed
+      ? `[visual:germs] ledger ${result.sha} · ${result.entries.length} germs · git -C ${path.relative(ROOT, DEFAULT_PACK_ROOT)} log -p germs/\n`
+      : '[visual:germs] ledger unchanged\n');
+  } catch (error) {
+    process.stderr.write(`[visual:germs] ledger skipped: ${error.message}\n`);
+  }
+}
+
+/** The pack a no-Chrome step reads: an explicit --out, else the latest run. */
+async function resolvePackDir(packRoot, outExplicit) {
+  if (outExplicit) return packRoot;
+  try {
+    const latest = JSON.parse(await readFile(path.join(packRoot, 'runs', 'latest.json'), 'utf8'));
+    return path.join(packRoot, latest.path);
+  } catch {
+    return packRoot;
+  }
 }
 
 async function loadLatestErrorIds(packRoot) {
@@ -1408,6 +1717,10 @@ async function captureJob(session, job, {
     buffer = await screenshotBuffer(session, { format, quality, clip, timeoutMs: shotTimeoutMs });
   }
   const sha256 = createHash('sha256').update(buffer).digest('hex');
+  // After the shutter, so the read can never touch what the still shows.
+  const germContext = job.canvas === 'card' || !box
+    ? null
+    : await readGermContextFor(session, job.selector, job.germSubjects);
   const snapshot = { ...(box?.pretext || {}), ...(box || {}) };
   if (prepareReport?.step) {
     snapshot.attention = {
@@ -1444,6 +1757,7 @@ async function captureJob(session, job, {
     ratioLabel: clip?.ratioLabel || (box ? `${Math.round((box.width / box.height) * 100) / 100}` : null),
     semantics: box?.semantics || null,
     componentExpression: box?.componentExpression || null,
+    germContext: germContext ? { ...germContext, boxSettle: box?.boxSettle || null } : null,
     composition: box?.composition || null,
     pretext: box?.pretext || null,
     measurementError: box?.measurementError || null,
@@ -1508,6 +1822,22 @@ async function main() {
     }
     await writeArchiveIndex(options.out);
     process.stdout.write(`[visual:archive] skim ${path.join(options.out, 'archive', 'index.html')}\n`);
+    return 0;
+  }
+
+  if (options.rebuildGerms) {
+    const dir = await resolvePackDir(options.out, options.outExplicit);
+    const manifest = await readPriorManifest(dir);
+    if (!manifest) {
+      console.error(`[visual:germs] no manifest.json in ${path.relative(ROOT, dir) || dir}`);
+      return 1;
+    }
+    const { germs, summary } = await writeGermOutputs(dir, manifest);
+    await writeFile(path.join(dir, 'index.html'), galleryHtml(manifest, germs));
+    process.stdout.write(
+      `[visual:germs] ${summary.germs} germs from ${path.relative(ROOT, dir)} · ${summary.read} read in the page · gallery ${path.join(dir, 'index.html')}\n`,
+    );
+    await recordLedger(options, dir, manifest, germs, { replace: false });
     return 0;
   }
 
@@ -1596,6 +1926,14 @@ async function main() {
   });
 
   if (!plan.jobs.length) throw new Error('No capture jobs selected');
+
+  // Every known subject on a route, so a still can name what holds it and what it holds.
+  const germSources = germSubjectSources();
+  const subjectsByRoute = routeSubjectSelectors(germSources);
+  for (const job of plan.jobs) {
+    if (!job.specimenRoute || job.canvas === 'card') continue;
+    job.germSubjects = subjectsByRoute.get(routePath(job.specimenRoute)) || [];
+  }
 
   const cost = estimatePlanCost(plan.jobs);
   process.stderr.write(
@@ -1745,6 +2083,7 @@ async function main() {
           // (checked: inline, module and defer), so the page stays JS-off.
           if (scriptOff) await applyScriptExecution(session, {});
           await awaitCaptureTheme(session, job.conditions || {}, evaluateTimeoutMsFor(job));
+          await layOutFramesForReal(session);
         }
 
         async function shotWithRecover(job, jobViewport) {
@@ -1911,8 +2250,10 @@ async function main() {
               subjectFit: shot.subjectFit || null,
               still: Boolean(job.still),
               chapter: job.chapter || reviewChapterFor(job),
+              liminality: job.liminality || null,
               captureExpression: shot.captureExpression,
               componentExpression: shot.componentExpression,
+              germContext: shot.germContext || null,
               hint: shot.hint,
               prompt: shot.prompt,
               prompts: shot.prompts,
@@ -1924,6 +2265,8 @@ async function main() {
               textPreview: shot.textPreview,
               selector: job.selector,
               specimenRoute: job.specimenRoute,
+              prepare: job.prepare,
+              conditions: job.conditions,
               publish: job.publish,
               alt: [
                 job.label,
@@ -2006,7 +2349,12 @@ async function main() {
       `${JSON.stringify(attentionReceipt({ errorArtifacts, captures }), null, 2)}\n`,
     );
     await writeFile(path.join(options.out, 'index.json'), `${JSON.stringify(captureIndex, null, 2)}\n`);
-    await writeFile(path.join(options.out, 'index.html'), galleryHtml(manifest));
+    const { germs, summary: germSummary } = await writeGermOutputs(options.out, manifest);
+    // A full profile run replaces its ledger; --ids, --changed and retries update their own germs.
+    await recordLedger(options, options.out, manifest, germs, {
+      replace: !options.ids?.length && !options.changed && !options.retryErrors,
+    });
+    await writeFile(path.join(options.out, 'index.html'), galleryHtml(manifest, germs));
     if (runLayout) {
       await writeFile(
         path.join(options.out, 'profile.json'),
@@ -2050,6 +2398,8 @@ async function main() {
         manifest: 'manifest.json',
         precipitate: 'precipitate.json',
         review: 'review.json',
+        germs: 'germs.json',
+        germsSpw: 'germs.spw',
         capturesDir: 'captures/',
         publishHints: {
           qa: 'device-reason packing, layout QA, agent briefs',
@@ -2135,6 +2485,12 @@ async function main() {
       process.stdout.write(
         `[visual:capture] ${captures.length} stills · ${skipped} skipped · ${errors.length} errors · gallery ${path.join(options.out, 'index.html')}\n`,
       );
+      if (germSummary.germs) {
+        const linked = germSummary.germs - germSummary.connected.alone;
+        process.stdout.write(
+          `[visual:germs] ${germSummary.germs} germs · ${linked} linked to another still · ${germSummary.writtenBy} lean on runtime-written attributes · ${path.join(options.out, 'germs.json')}\n`,
+        );
+      }
       if (errors.length) {
         for (const err of errors) process.stderr.write(`  ! ${err}\n`);
       }
@@ -2169,4 +2525,8 @@ function routeHref(route, base) {
   return route.startsWith('http') ? route : route;
 }
 
-main().then((code) => process.exit(code ?? 0));
+// Exit once stdout drains: a piped --json plan is longer than one pipe buffer.
+main().then((code) => {
+  process.exitCode = code ?? 0;
+  process.stdout.write('', () => process.exit(process.exitCode));
+});

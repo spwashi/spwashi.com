@@ -32,7 +32,8 @@ export const LAYOUT_STACK = Object.freeze(['posture', 'seat', 'pack', 'gravity',
 export const DEFAULT_SOCIAL_ASPECTS = Object.freeze(['fit', 'square']);
 /** Live capture must not inherit the 60s CDP default. Font/image waits race these caps. */
 export const CAPTURE_MEASURE = Object.freeze({
-  evaluateTimeoutMs: 8000,
+  /** Fonts, images, the box settle and the measurement modules each get their own wait inside this. */
+  evaluateTimeoutMs: 10000,
   pageEvaluateTimeoutMs: 16000,
   pagePrepareEvaluateTimeoutMs: 24000,
   screenshotTimeoutMs: 12000,
@@ -40,6 +41,8 @@ export const CAPTURE_MEASURE = Object.freeze({
   fontWaitMs: 1200,
   imageWaitMs: 2000,
   importWaitMs: 2500,
+  /** A subject that slides after a jump scroll (lazy frames above it) gets this long to land. */
+  settleBoxMs: 1500,
 });
 
 /** Page stills of `/` measured 9–12s; click-prepare notes need the longer clip. */

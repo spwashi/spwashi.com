@@ -21,6 +21,8 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/recipe-semantics.test.mjs',
   'scripts/tests/visual-capture-plan.test.mjs',
   'scripts/tests/wander-batch.test.mjs',
+  'scripts/tests/visual-capture-germs.test.mjs',
+  'scripts/tests/visual-capture-germ-keeping.test.mjs',
   'scripts/tests/module-selector-audit.test.mjs',
   'scripts/tests/css-bundle-filter.test.mjs',
   'scripts/tests/css-layer-ablation.test.mjs',

@@ -22,6 +22,13 @@
 @layout_qa: ~"../audits/layout-qa-measurement-2026-07/index.spw"
 @perf_matrix: ~"../../scripts/perf-matrix.mjs"
 @visual_plan: ~"../../.agents/plans/archive/visual-capture-ecology/PLAN.md"
+@recipes: ~"../../scripts/lib/viewport-still-recipes.mjs"
+@profiles: ~"../../scripts/lib/capture-profiles.mjs"
+@germs_lib: ~"../../scripts/lib/visual-capture-germs.mjs"
+@keeping_lib: ~"../../scripts/lib/visual-capture-germ-keeping.mjs"
+@keep_script: ~"../../scripts/keep-germs.mjs"
+@constants: ~"../caches/design-constants-and-realities-2026-11.spw"
+@screenshot_semantics: ~"../../.agents/plans/screenshot-semantics/index.spw"
 
 ^"thesis"{
   claim = `Screenshot value comes from named capture *tracks* (qa device-reason vs social content-fit) plus a manifest agents can read — not from dumping full-page PNGs into git.`
@@ -30,12 +37,27 @@
   refuse_storybook = `Do not stand up Storybook. Specimens live on routes. Situations are stills of those specimens in a room.`
 }[reg=facet]
 
+^"navigate"{
+  ~#note: "For a model new to the capture: each key is a question, its value is where to look. Read it once, top to bottom, then follow one line."
+  what_is_a_still = `^asset_names below: print, situation, set, clip, page, and germ (the reading beside a still)`
+  which_stills_exist = `@fixtures (components), @ecology_fixtures (regions, each in a seat), @recipes (page stills, checks, wanders); npm run visual:plan -- --profile germs lists a run's jobs without Chrome`
+  how_a_run_is_shaped = `@profiles: ambient, walk, checks, survey, explore, stabilize, wander, germs; a profile picks stills, checks, walks and frames`
+  where_a_run_lands = `design/components/captures/runs/<day>/<profile>/<clock>--<hash>/, and runs/latest.json points at the newest; stills sit at captures/<frame>/NN-<id>.jpg, misses at captures/errors/<frame>--<kind>--<id>`
+  what_a_still_connects_to = `germs.json in the run (^germs)`
+  how_a_germ_moved = `the ledger in the pack root's own git history (^germ_keeping)`
+  what_the_creator_kept = `design/components/germs.spw, written by npm run visual:keep (^germ_keeping)`
+  names = `ids are kebab-case (home-hook); Spw names are snake_case (home_hook); a germ id is <flow>/<id>@<frame> (region/home-hook@pocket), since one fixture can be both a region and a component still; frames are pocket, phablet, fold, broadsheet, or a social aspect; flows are page, region, component, template; seats are hook, hub, cluster, path, read, wide; realities are light, room, reading, motion, arrival (@constants)`
+  vocabularies = `technical flows (page, region, component, template) and public names (print, situation, set) name the same things; germ names the reading, not the image; seed already means the wander's random seed (--seed) and capture-ecology's media seeds`
+  next_heading = `to change what is captured, edit a fixture or recipe; to change what a germ reads, @germs_lib; to change where germs are kept, @keeping_lib or @keep_script; then npm run visual:germs -- --ids <id> and read the gallery`
+}[reg=facet]
+
 ^"asset_names"{
   print = `Isolated card on the compose.css bed — the manufactured part. Additive: you deposit the object, you do not mill the factory.`
   situation = `Component + live copy seated in an environmental context (a region/room). The still shows how the component works there. Not a Storybook story.`
   set = `A plate of situations for review and direction — the Midjourney move of generating many and screenshotting the grid.`
   clip = `Anatomy without the room.`
   page = `Whole-route still. Chrome noise. Use sparingly.`
+  germ = `A still read as a prompt for connected design: where it sits (within, holds, kin), what it leans on, what may re-stage it, and restage, connect and vary prompts. Named apart from the wander's --seed and capture-ecology's media seeds.`
   technical = `flows stay page|region|component|template. Public speech uses print|situation|set.`
   b2b = `Hand the print or the situation, not a dump of the shop. A frontend team ships a part; a studio reviews a set, then locks one print.`
 }[reg=facet]
@@ -193,6 +215,30 @@
   ][reg=set]
 }[reg=facet]
 
+^"germs"{
+  claim = `A still serves connected design when it says what it is, where it sits and how it may change. The capture writes that beside every page, region and component still.`
+  id = `<flow>/<still id>@<frame>, e.g. region/home-hook@pocket; the still id is a fixture or recipe id, and the flow keeps a fixture's region and component stills apart`
+  line = `~subject[flow]{what it holds}<the realities that may re-stage it>, e.g. ~home_hook[region]{frame, hook, measured, clearing}<room, light, motion, reading>`
+  own_line = `the author's data-spw-semantic-expression, read from the served HTML: the subject's own, else the region around it, else the first inside; lines scripts write (link-copy's nav[...]) never count`
+  relations = `within and holds test every known fixture and recipe selector on the route; a whole-page still holds everything captured on its route and frame; kin share an operator, seat, region voice (harmony, tempo, canopy) or a material the subject owns, and a material inherited from the root makes no kin`
+  assumes = `scripts (they make it, finish it, or it reads either way), runtime-written data-spw-* attributes, claimed ::before and ::after, containment, and how far the box slid before it settled`
+  free = `the wander axes the still's conditions leave open, grouped by the reality that re-binds them; a scripts-off still keeps only script-free axes`
+  prompts = `restage keeps its operator, seat, holdings and owned material and makes one deterministic move; connect says where it sits and names kin; vary says what it leans on and what is free`
+  files = `germs.json and germs.spw beside each run's manifest.json; the gallery folds each germ under its still with copy buttons`
+  commands = #[`npm run visual:germs`, `npm run visual:capture -- --rebuild-germs`, `npm run visual:keep -- <germ id> --note "why"`][reg=set]
+  lib = @germs_lib
+}[reg=facet]
+
+^"germ_keeping"{
+  ledger = `design/components/captures/ (ignored by the site) is its own local git repository; each run (and each --rebuild-germs of a run kept there) commits germs/<profile>.spw and .json with the site commit in the message; a full profile run replaces its ledger, --ids, --changed and retries update their own germs; a pack written elsewhere with --out records nothing, and --no-ledger skips it; git -C design/components/captures log -p germs/germs.spw shows how a germ moved`
+  shelf = `design/components/germs.spw in the site holds germs the creator chose, one block each, with an optional note; npm run visual:keep writes it and a re-keep keeps the note`
+  stable = `line, own line, route, selector, subject (kind, seat, operator, voice, owned material), within, holds, kin, leans (scripts, made, pseudo, contain), free realities, restage, connect`
+  volatile = `attribute counts, slide and settle times, geometry and the vary prompt move with machine load, so they stay in the run`
+  refuse = `No submodule: it would publish a local path or the stills. Pixels never enter the site.`
+  lib = @keeping_lib
+  script = @keep_script
+}[reg=facet]
+
 ^"output_pack"{
   command = `npm run visual:capture`
   plan = `npm run visual:plan`
@@ -201,7 +247,7 @@
   review = `npm run visual:review`
   auto_server = `omit --base to spawn dev-server`
   directory = `design/components/captures/`
-  files = #[`manifest.json`, `pipeline.json`, `precipitate.json`, `review.json`, `index.html`, `captures/*`][reg=set]
+  files = #[`manifest.json`, `pipeline.json`, `precipitate.json`, `review.json`, `germs.json`, `germs.spw`, `index.html`, `captures/*`][reg=set]
   gitignore = `design/components/captures/ — packs are local/CI artifacts by default`
   value_fields = #[`track`, `flow`, `viewport`, `aspect`, `sizeReason`, `sizeToken`, `expression`, `componentExpression`, `composition`, `pretext`, `occupancy`, `prompt`, `hint`, `sha256`, `publish[]`][reg=set]
 }[reg=facet]
@@ -253,3 +299,5 @@
     `test -f design/components/captures/precipitate.json`
   ][reg=set]
 }[reg=facet]
+
+>>[2026-11-29 21:20] align — germs: each page, region and component still writes where it sits, what it leans on and what may re-stage it (^germs); the pack root keeps a local git ledger of them and the site keeps a shelf of chosen ones (^germ_keeping); ^navigate routes a new model by question. Plan: @screenshot_semantics.
