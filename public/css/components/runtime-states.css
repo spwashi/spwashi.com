@@ -280,7 +280,7 @@ html[data-spw-debug-mode="on"] :where(
   max-inline-size: min(16rem, 70vw);
   padding: 0.14rem 0.38rem;
   border: 1px solid color-mix(in srgb, var(--state-inspector-accent) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--state-inspector-accent) 8%);
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.72)) 86%, var(--state-inspector-accent) 14%);
   font-size: 0.58rem;
@@ -574,7 +574,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     min-inline-size: max-content;
     max-inline-size: min(14rem, calc(100vw - 1.6rem));
     padding: 0.28rem 0.56rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill, 999px);
     box-shadow:
       0 0.45rem 1.1rem color-mix(in srgb, var(--shadow-color, #111111) 18%, transparent),
       inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
@@ -645,7 +645,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     inset-block: 1rem;
     inset-inline-start: 0.55rem;
     width: 0.16rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill, 999px);
     background: color-mix(in oklab, var(--component-accent) 46%, transparent);
     opacity: 0;
     transform: scaleY(0.24);
@@ -1343,7 +1343,7 @@ html[data-spw-site-rhythm-authority="runtime"] {
   max-inline-size: min(22rem, 78vw);
   padding: 0.12rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--spw-module-updates-accent) 28%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--spw-module-updates-accent) 8%);
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.72)) 82%, var(--spw-module-updates-accent) 18%);
   font-family: var(--site-mono-font, monospace);

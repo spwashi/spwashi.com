@@ -1404,7 +1404,7 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
   justify-self: end;
   padding: 0.18rem 0.34rem;
   border: 1px solid color-mix(in srgb, var(--spw-dimension-color) 26%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--spw-dimension-color) 7%, transparent);
   white-space: nowrap;
 }
@@ -1531,7 +1531,7 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
 
 .operator-symmetry__moves button {
   font: inherit;
-  min-block-size: 2.75rem;
+  min-block-size: var(--touch-target-min, 2.75rem);
 }
 
 .operator-symmetry__reading output {

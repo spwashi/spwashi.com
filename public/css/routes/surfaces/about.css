@@ -569,7 +569,7 @@ body[data-spw-surface="about"] {
 [data-spw-surface="about"] .about-story-map__cue {
   width: fit-content;
   padding: 0.12rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--about-accent) 9%, transparent);
   color: color-mix(in srgb, var(--about-accent) 84%, var(--about-ink));
   font-family: var(--grammar-mono-font, var(--site-mono-font, monospace));
@@ -803,7 +803,7 @@ body[data-spw-surface="about"] {
 }
 
 [data-spw-surface="about"] .spw-chip {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, rgba(255,255,255,0.18), transparent 62%),
     color-mix(in srgb, var(--about-accent) 7%, transparent);

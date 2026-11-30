@@ -134,7 +134,7 @@
   min-height: auto;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--ink-soft);
   font: inherit;
@@ -171,7 +171,7 @@
   margin-inline-start: auto;
   padding: 0.18rem 0.52rem;
   border: 1px solid color-mix(in srgb, var(--op-action-color, #0d7a72) 28%, var(--line, rgba(14, 18, 20, 0.14)) 72%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 58%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 92%, var(--op-action-color, #0d7a72) 8%);
@@ -377,7 +377,7 @@
   min-height: 1.84rem;
   padding: 0.14rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 82%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--teal, #008080) 8%);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   text-decoration: none;
@@ -435,7 +435,7 @@
   min-width: 0;
   padding: calc(var(--spw-control-padding-block, 0.22rem) + 0.02rem) calc(var(--spw-control-padding-inline, 0.48rem) - 0.04rem);
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--ink, rgba(14, 18, 20, 0.92));
   font: inherit;
@@ -558,7 +558,7 @@
   margin: 0.12rem 0 0;
   padding: 0.2rem 0.46rem;
   border: 1px solid color-mix(in srgb, var(--teal, #008080) 14%, var(--line, rgba(14, 18, 20, 0.14)) 86%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--teal, #008080) 8%);
   font-size: 0.64rem;
 }
@@ -808,7 +808,7 @@ a.spell-ingredient:hover {
   align-items: center;
   gap: 0.24rem;
   padding: 0.16rem 0.46rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface, #fff) 92%, transparent);
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 74%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));

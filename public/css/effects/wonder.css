@@ -756,7 +756,7 @@ html[data-spw-semantic-density="minimal"] .persona-selector-mount {
   min-height: 1.95rem;
   padding: 0.2rem 0.58rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal-soft, #1a9999)) 22%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 92%, transparent);
   color: color-mix(in srgb, var(--active-op-color, var(--teal-soft, #1a9999)) 84%, var(--ink, currentColor));
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);

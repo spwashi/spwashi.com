@@ -671,7 +671,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   gap: 0.2rem;
   padding: 0.14rem;
   border: 1px solid var(--line, rgba(20, 24, 28, 0.16));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-soft, transparent) 70%, transparent);
 }
 
@@ -682,7 +682,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
 :where(.spw-triptych__tab) {
   appearance: none;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   padding: 0.22rem 0.52rem;
   min-block-size: 1.75rem;
   background: transparent;
@@ -804,7 +804,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   appearance: none;
   text-align: start;
   padding: 0.58rem 0.75rem;
-  min-block-size: 2.75rem;
+  min-block-size: var(--touch-target-min, 2.75rem);
   border-radius: 8px;
   border: 1px solid var(--line, rgba(20, 24, 28, 0.18));
   background: var(--surface-strong, #fff);

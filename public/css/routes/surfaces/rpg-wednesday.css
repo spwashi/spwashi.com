@@ -484,7 +484,7 @@
   width: fit-content;
   max-width: 100%;
   padding: 0.34rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--rpg-accent) 14%, rgba(18, 24, 28, 0.08));
   background: rgba(245, 250, 246, 0.92);
   color: rgba(31, 36, 35, 0.76);
@@ -661,7 +661,7 @@
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   border: 1px solid color-mix(in srgb, var(--rpg-bench-brass) 22%, var(--rpg-line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(90deg, color-mix(in srgb, var(--rpg-bench-brass) 7%, transparent), transparent 38%),
     rgba(255, 255, 255, 0.84);
@@ -686,7 +686,7 @@
   min-height: 2.1rem;
   padding: 0.28rem 0.62rem;
   border: 1px solid color-mix(in srgb, var(--rpg-accent) 22%, rgba(18, 24, 28, 0.12));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: rgba(255, 255, 255, 0.9);
   color: inherit;
   cursor: pointer;

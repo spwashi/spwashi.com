@@ -100,7 +100,7 @@
   flex: 0 0 auto;
   padding: 0.12rem 0.42rem;
   border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: color-mix(in srgb, currentColor 74%, var(--ink-soft));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: 0.72rem;

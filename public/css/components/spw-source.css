@@ -145,7 +145,7 @@
     margin: 0;
     padding: 0 0.6rem;
     border: 1px solid rgba(249, 232, 191, 0.28);
-    border-radius: 999px;
+    border-radius: var(--radius-pill, 999px);
     background: rgba(18, 23, 27, 0.92);
     color: var(--spw-source-ink, #f9e8bf);
     font: 500 0.75rem/1 var(--font-sans, system-ui, sans-serif);

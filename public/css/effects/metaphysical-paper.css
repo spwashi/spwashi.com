@@ -503,7 +503,7 @@ html[data-spw-pointer-mode="coarse"] .spw-metaphysics-host .spw-image-hint {
 
 .spw-image-helper__stop {
   height: 0.28rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--spw-image-accent) 10%, rgba(255, 255, 255, 0.16));
   opacity: 0.72;
   transition:

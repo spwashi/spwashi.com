@@ -544,7 +544,7 @@
   --spw-shell-link-gap: calc(var(--spw-rhythm-unit) * 0.38);
 
   --spw-control-gap: calc(var(--spw-rhythm-unit) * 0.28);
-  --spw-control-min-height: 2.15rem;
+  --spw-control-min-height: var(--touch-target-compact, 2.15rem);
   --spw-control-padding-block: calc(var(--spw-rhythm-unit) * 0.26);
   --spw-control-padding-inline: calc(var(--spw-rhythm-unit) * 0.68);
   --spw-control-line-height: 1.04;
@@ -668,7 +668,6 @@
   --grid-min-reading: calc(var(--spw-rhythm-unit) * 28);
 
   /* -- Shape Primitives -- */
-  --radius-2xs: 3px;
   --radius-xs: 4px;
   --radius-sm: 5px;
   --radius-md: 8px;
@@ -682,7 +681,6 @@
   --shape-control: clamp(0.54rem, 0.5rem + 0.14vw, 0.68rem);
   --shape-surface: var(--radius-md);
   --shape-floating: var(--radius-lg);
-  --shape-cinematic: var(--radius-xl);
 }
 
 /* Local-first channels → inheriting reports. Spend ink/light from these,

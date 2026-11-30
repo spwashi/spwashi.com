@@ -711,7 +711,7 @@
 .cauldron-ingredient-meta,
 .cauldron-origin {
   padding: 0.05rem 0.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 12%, transparent);
   font-size: 0.68em;
   letter-spacing: 0.02em;
@@ -819,7 +819,7 @@ a.cauldron-ingredient-meta.cauldron-deep-link:focus-visible {
   line-height: 1;
   cursor: pointer;
   padding: 0 0.15rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   transition: opacity var(--spw-control-transition-fast), color var(--spw-control-transition-fast);
   align-self: flex-end; /* button alignment at bottom of cauldron chip / footer layout */
   min-width: 1.5rem;
@@ -1002,7 +1002,7 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
   min-height: 1.65rem;
   padding: 0.16rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 14%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: var(--text-size-2xs, 0.72rem);

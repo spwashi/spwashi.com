@@ -74,7 +74,7 @@
   min-block-size: 2.1rem;
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--care-handle-line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--surface-strong, #fff);
   font-size: var(--text-size-sm, 0.9rem);
   line-height: 1.2;

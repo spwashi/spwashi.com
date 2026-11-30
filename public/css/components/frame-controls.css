@@ -9,7 +9,7 @@
   --spw-control-axis: lens;
   --spw-control-axis-color: var(--op-probe-color, #4a2180);
   padding: 0.14rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--spw-control-axis-color) 22%, var(--line, rgba(14, 18, 20, 0.14)) 78%);
   background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 90%, var(--spw-control-axis-color) 10%);
 }
@@ -57,7 +57,7 @@
   align-items: center;
   margin-inline-start: auto;
   padding: 0.1rem 0.38rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px dashed color-mix(in srgb, var(--spw-control-axis-color) 28%, transparent);
   color: color-mix(in srgb, var(--spw-control-axis-color) 68%, var(--ink-soft) 32%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);

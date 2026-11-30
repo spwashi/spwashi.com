@@ -71,7 +71,7 @@
   inset: auto 0.28rem 0.16rem auto;
   width: 0.36rem;
   height: 0.36rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--amber, #ffaa00) 72%, transparent);
   opacity: 0.82;
 }
@@ -185,7 +185,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   overflow: hidden;
   padding: 0.14rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow: var(--spw-chassis-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.2));
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.72)) 82%, var(--active-op-color, var(--teal)) 18%);
   font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
@@ -215,7 +215,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   max-inline-size: min(100%, 24ch);
   overflow: hidden;
   padding: 0.14rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: color-mix(in srgb, var(--ink-muted, rgba(14, 18, 20, 0.64)) 78%, var(--spw-lens-cascade-color) 22%);
   font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
   font-size: 0.6rem;
@@ -357,7 +357,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
     inset-block-start: calc(anchor(bottom) - 0.46rem);
     inline-size: calc(anchor-size(width) - 0.84rem);
     block-size: 0.18rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill, 999px);
     background: var(--spw-lens-seat-color);
     pointer-events: none;
     z-index: 1;
@@ -795,7 +795,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   inline-size: 0.38rem;
   block-size: 0.38rem;
   margin-inline-start: 0.38rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: currentColor;
   opacity: 0.18;
   transform: scale(0.72);
@@ -977,7 +977,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   overflow: hidden;
   padding: 0.12rem 0.38rem;
   border: 1px dashed color-mix(in srgb, var(--spw-lens-cascade-color) 26%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: color-mix(in srgb, var(--ink-soft, currentColor) 74%, var(--spw-lens-cascade-color) 26%);
   font-family: var(--handle-meta-font);
   font-size: 0.56rem;

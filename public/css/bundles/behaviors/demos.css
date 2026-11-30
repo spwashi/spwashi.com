@@ -368,7 +368,7 @@
   text-transform: uppercase;
   background: color-mix(in srgb, var(--spw-demo-accent) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--spw-demo-accent) 22%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 :where(.spw-demo-card:is([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"])) { --spw-demo-accent: var(--op-action-color, #005959); }

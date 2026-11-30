@@ -572,7 +572,7 @@ body[data-spw-surface="about"] {
 [data-spw-surface="about"] .about-story-map__cue {
   width: fit-content;
   padding: 0.12rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--about-accent) 9%, transparent);
   color: color-mix(in srgb, var(--about-accent) 84%, var(--about-ink));
   font-family: var(--grammar-mono-font, var(--site-mono-font, monospace));
@@ -806,7 +806,7 @@ body[data-spw-surface="about"] {
 }
 
 [data-spw-surface="about"] .spw-chip {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, rgba(255,255,255,0.18), transparent 62%),
     color-mix(in srgb, var(--about-accent) 7%, transparent);
@@ -1844,7 +1844,7 @@ body[data-spw-surface="about"] {
   width: fit-content;
   padding: 0.18rem 0.5rem;
   border: 1px solid color-mix(in oklab, var(--bhm-accent) 18%, var(--bhm-line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--bhm-bg) 78%, transparent);
   color: var(--bhm-text-soft);
   font-family: var(--site-mono-font, var(--font-mono, monospace));
@@ -1980,7 +1980,7 @@ body[data-spw-surface="about"] {
   min-height: 1.55rem;
   padding: 0.14rem 0.44rem;
   border: 1px solid color-mix(in oklab, var(--bhm-accent) 16%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--page-bg, #f8f7f5) 92%, transparent);
   color: var(--bhm-text-soft);
   font-family: var(--site-mono-font, var(--font-mono, monospace));

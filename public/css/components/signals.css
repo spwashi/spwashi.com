@@ -75,7 +75,7 @@
   padding: 0.08rem 0.42rem;
   overflow: hidden;
   border: 1px solid var(--component-route-marker-line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--component-route-marker-bg);
   color: var(--component-route-marker-text);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);

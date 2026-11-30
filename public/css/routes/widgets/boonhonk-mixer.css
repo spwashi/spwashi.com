@@ -546,7 +546,7 @@
   width: fit-content;
   padding: 0.18rem 0.5rem;
   border: 1px solid color-mix(in oklab, var(--bhm-accent) 18%, var(--bhm-line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--bhm-bg) 78%, transparent);
   color: var(--bhm-text-soft);
   font-family: var(--site-mono-font, var(--font-mono, monospace));
@@ -682,7 +682,7 @@
   min-height: 1.55rem;
   padding: 0.14rem 0.44rem;
   border: 1px solid color-mix(in oklab, var(--bhm-accent) 16%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--page-bg, #f8f7f5) 92%, transparent);
   color: var(--bhm-text-soft);
   font-family: var(--site-mono-font, var(--font-mono, monospace));

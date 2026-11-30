@@ -1355,7 +1355,7 @@ body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm__nod
   min-block-size: 2.4rem;
   padding: 0 0.85rem;
   border: 1px solid var(--line-strong, var(--line, #ccc));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--surface-strong, #fff);
   color: var(--ink, #222);
   font-size: 0.86rem;
@@ -1484,7 +1484,7 @@ body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm__nod
   inset-block-start: -0.6rem;
   inset-inline-end: 0.45rem;
   padding: 0.05rem 0.4rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--settings-shelf-accent);
   color: var(--paper, #fff);
   font: 600 0.62rem/1.4 var(--site-mono-font, monospace);
@@ -1553,7 +1553,7 @@ body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm__nod
 .settings-shelf__swatch-chips i {
   inline-size: 1.1rem;
   block-size: 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--teal, teal);
 }
 
@@ -1620,7 +1620,7 @@ body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm__nod
 
 .settings-shelf__contents span {
   padding: 0.05rem 0.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--settings-shelf-accent) 12%, transparent);
   font: 0.62rem/1.5 var(--site-mono-font, monospace);
 }
@@ -1646,7 +1646,7 @@ body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm__nod
   min-block-size: 2.4rem;
   padding: 0 0.85rem;
   border: 1px solid var(--line-strong, #bbb);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--surface-strong, #fff);
   color: var(--ink, #222);
   font: inherit;
@@ -1726,7 +1726,7 @@ body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm__nod
 .settings-shelf__window-chips span {
   padding: 0.1rem 0.45rem;
   border: 1px solid var(--line-strong, #bbb);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: var(--teal, teal);
   font: 0.72rem/1.4 var(--site-mono-font, monospace);
 }

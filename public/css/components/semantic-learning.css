@@ -70,7 +70,7 @@
   place-items: center;
   inline-size: 1.65rem;
   block-size: 1.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--spw-learning-accent) 18%, transparent);
   color: color-mix(in srgb, var(--ink, #111) 72%, var(--spw-learning-accent) 28%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -203,7 +203,7 @@
   position: absolute;
   inset: 0.18rem auto 0.18rem 0;
   inline-size: 0.22rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--active-op-color, var(--component-accent)) 48%, transparent);
   opacity: var(--spw-resonance-axis-opacity, 0.58);
 }

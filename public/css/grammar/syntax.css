@@ -512,7 +512,7 @@
   inline-size: 1rem;
   block-size: 1rem;
   border: 1px solid color-mix(in srgb, var(--spw-operator-color, var(--active-op-color, var(--teal, #008080))) 42%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 86%, var(--spw-operator-color, var(--active-op-color, var(--teal, #008080))) 14%);
   color: color-mix(in srgb, var(--ink, #111) 72%, var(--spw-operator-color, var(--active-op-color, var(--teal, #008080))) 28%);
   font: 800 0.62rem/1 var(--grammar-mono-font);
@@ -661,7 +661,7 @@
   min-block-size: 1.85rem;
   padding: 0.22rem 0.44rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14))));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 84%, transparent);
   color: var(--ink-soft);
   cursor: pointer;
@@ -762,7 +762,7 @@
   justify-content: center;
   min-block-size: 1.85rem;
   padding: 0.22rem 0.44rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   font-size: 0.62rem;
 }
 
@@ -899,7 +899,7 @@
   min-block-size: 1.62rem !important;
   padding: 0.12rem 0.48rem !important;
   border: 1px dashed color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14)))) !important;
-  border-radius: 999px !important;
+  border-radius: var(--radius-pill, 999px) !important;
   background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent) !important;
   color: color-mix(in srgb, var(--ink) 82%, var(--active-op-color, var(--teal, #008080)) 18%) !important;
   font-size: 0.65rem !important;
@@ -1798,7 +1798,7 @@
   .frame-topline > .spw-component-tag,
   .frame-heading > .spw-component-tag
 ) {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 :where(.frame-topline > .spw-component-meta > .spw-component-tag,

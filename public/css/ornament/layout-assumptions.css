@@ -80,7 +80,7 @@ html[data-spw-debug-mode="on"][data-spw-layout-assumptions-active="true"]::befor
   z-index: calc(var(--z-priority, 2000) + 24);
   padding: 0.18rem 0.5rem;
   border: 1px solid color-mix(in srgb, var(--spw-assumption-correction-accent) 36%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 90%, var(--spw-assumption-correction-accent) 10%);
   color: var(--spw-assumption-correction-ink);
   font-family: var(--site-mono-font, monospace);

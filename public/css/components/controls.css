@@ -437,7 +437,7 @@
   height: 1rem;
   display: grid;
   place-items: center;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   font-size: 0.68rem;
   font-weight: 800;
   line-height: 1;

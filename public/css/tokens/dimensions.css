@@ -128,7 +128,7 @@
   --spw-typography-rank-4: 0.64;
 
   /* Interactive medium — device + entertainment register (spent in systems layer) */
-  --spw-medium-touch-min: 2.75rem;
+  --spw-medium-touch-min: var(--touch-target-min, 2.75rem);
   --spw-medium-lane-pad: 0.55rem;
   --spw-medium-layout-gap-scale: 1;
   --spw-medium-reveal-stagger-step: 72ms;

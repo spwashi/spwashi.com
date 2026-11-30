@@ -250,7 +250,7 @@ body[data-spw-surface="contact"] {
 }
 
 [data-spw-surface="contact"] .spw-chip {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, rgba(255,255,255,0.18), transparent 62%),
     color-mix(in srgb, var(--contact-accent) 7%, transparent);

@@ -53,7 +53,7 @@
   }
 
   & .spw-chip {
-    border-radius: 999px;
+    border-radius: var(--radius-pill, 999px);
     background: color-mix(in srgb, var(--plans-surface-strong) 94%, var(--plans-accent) 6%);
     border-color: color-mix(in srgb, var(--plans-accent) 18%, transparent);
     color: color-mix(in srgb, var(--plans-accent) 86%, var(--plans-ink));

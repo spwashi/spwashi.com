@@ -457,7 +457,7 @@
 .svc-readout__bar {
   position: relative;
   height: 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   overflow: hidden;
   background: color-mix(in oklab, var(--svc-accent) 8%, transparent);
 

@@ -57,7 +57,7 @@
   inline-size: 1.42rem;
   block-size: 1.42rem;
   border: 1px solid color-mix(in oklab, var(--spw-shell-chrome-accent-local) 22%, var(--line, rgba(14,18,20,0.14)) 78%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     radial-gradient(circle at 34% 28%, rgba(255,255,255,0.42), transparent 58%),
     conic-gradient(
@@ -250,7 +250,7 @@
 }
 
 .spw-utility-cluster[data-spw-utility-cluster="color-mode"] {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   padding: 0.1rem;
   background:
     linear-gradient(180deg, rgba(255,255,255,0.2), transparent 62%),
@@ -268,7 +268,7 @@
   flex: 0 0 auto;
   inline-size: 0.18rem;
   block-size: 0.18rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 28%, transparent);
   opacity: 0.5;
 }
@@ -324,7 +324,7 @@
 .spw-shell-utility-button[data-spw-shell-action^="color-"] {
   min-width: 1.62rem;
   padding-inline: 0.28rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 .spw-utility-cluster[data-spw-utility-cluster="color-mode"] .spw-shell-utility-button[aria-pressed="true"] {
@@ -337,7 +337,7 @@
 
 .spw-utility-cluster[data-spw-utility-cluster="typography-scale"] .spw-shell-utility-button[data-spw-shell-action="font-down"],
 .spw-utility-cluster[data-spw-utility-cluster="typography-scale"] .spw-shell-utility-button[data-spw-shell-action="font-up"] {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   min-inline-size: 1.72rem;
 }
 
@@ -508,7 +508,7 @@ html[data-spw-high-contrast="on"] .spw-shell-utility-button[aria-pressed="true"]
   inset-block-end: 0.2rem;
   inset-inline: 0.42rem;
   block-size: 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 72%, var(--ink, currentColor) 28%);
 }
 

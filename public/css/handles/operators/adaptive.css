@@ -359,7 +359,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   min-height: 1.35rem;
   padding: 0.08rem 0.38rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 94%, transparent);
   font-size: 0.65rem;
   white-space: nowrap;
@@ -382,7 +382,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   font-family: inherit;
   font-size: 0.64rem;
   padding: 0.1rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   cursor: pointer;
   transition: background 120ms ease, border-color 120ms ease;
 }
@@ -533,7 +533,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   align-items: center;
   padding: 0.06rem 0.32rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 95%, transparent);
   font-size: 0.63rem;
   white-space: nowrap;

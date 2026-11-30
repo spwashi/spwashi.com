@@ -164,7 +164,7 @@
   min-width: 2.75rem;
   padding: 0.34rem 0.72rem;
   border: 1px solid color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 24%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 12%, transparent), transparent 58%),
     color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
@@ -438,7 +438,7 @@
   align-items: center;
   gap: 0.28rem;
   padding: 0.14rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--ink, #161c1d) 8%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
   font-size: 0.78em;
@@ -576,7 +576,7 @@
   min-height: 1.25rem;
   padding: 0 0.18rem;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--ink-muted, rgba(14, 18, 20, 0.52));
   font-size: 0.95rem;

@@ -9,8 +9,10 @@
 # set a constant wider than its owner.
 #
 # Read: every declaration in the 32 built bundles (31,386 after
-# de-duplication, from 158 source files), tagged with its source file,
-# layer, selector and enclosing conditions. Seen: headless probes at
+# de-duplication, from 158 source files) and in the 31 sources loaded
+# outside them (the flourish pack, the theme packs, idle ornament),
+# 35,668 in all, tagged with its source file, layer (the importer's
+# assignment where the file declares none), selector and conditions. Seen: headless probes at
 # 390 px with a coarse pointer on /, /about/, /services/ and /design/,
 # comparing the served HTML with the live DOM and removing runtime-only
 # attributes to see what paint they alone create.
@@ -27,18 +29,18 @@ summary = #[
   `A reality is a condition under which a constant changes: the
     material a surface is made of, the light the reader sits in, the
     body they touch with, the room on screen, motion, how much they
-    ask to read, and the role an element plays. Of 1,023 tokens, 827
-    change under none of these; light re-binds 127, motion 37,
-    reading 24, room 11, pointer 3 and material none.`,
+    ask to read, and the role an element plays. Of 1,053 tokens, 805
+    change under none of these; light re-binds 164, motion 39,
+    reading 33, contrast 29, room 11, pointer 3 and material none.`,
   `Materials re-bind paint only: surface, border, shadow, veil and
-    the four chip intents. No material sets an optics number
-    (specular, transmission, blur), though @material_physics says the
-    difference between glass and matte is a number, and no material
-    touches geometry.`,
+    the four chip intents. No material sets an optics number, though
+    @material_physics says the difference between glass and matte is
+    a number: transmission and blur move with the theme pack instead,
+    so the optics answer to light. No material touches geometry.`,
   `Geometry answers to body, room and role, and is mostly written as
-    literals: 194 literal min-heights with 76 distinct values, 134
-    literal 999px radii. The touch ladder has two values and four
-    names, and nothing re-binds it.`,
+    literals: 206 literal min-heights with 80 distinct values, 156
+    literal 999px radii. The touch pair has two values, and nothing
+    re-binds it by pointer.`,
   `The widest overspecification is description becoming paint:
     scripts write role, component-kind, consequence and route-state
     onto hundreds of elements, and late layers paint on their mere
@@ -67,36 +69,38 @@ contents = #[
 
 ^"map"{
   ~#note: "The creator's question answered from the bundles: which constants belong to which reality today. Counts are tokens defined in the tokens layer and re-bound under that condition (a token can answer to more than one)."
-  material = `paint only, 18 properties across nine materials: --material-local-background and -border-color (eight materials), --material-local-shadow (glass, matte, contrast), --material-veil-opacity (glass), --component-material-bg and -border, --component-surface and -ink, the four --operator-chip-*-intent (six materials), matte's highlight and secondary shadow, glass's backdrop-filter`
-  light = `127 tokens: ink, grounds, surfaces, lines, accents; the laminate glare scales with it`
-  motion = `37 tokens: durations and eases`
-  reading = `24 tokens: density, legibility and copy-depth spacing`
+  material = `paint only, 20 properties across nine materials: --material-local-background and -border-color (eight materials), --material-local-shadow (glass, matte, contrast), --material-veil-opacity (glass), --component-material-bg and -border, --component-surface and -ink, the four --operator-chip-*-intent (six materials), matte's highlight and secondary shadow, glass's backdrop-filter, and in the flourish pack a texture-slice opacity and a debug color`
+  light = `164 tokens: ink, grounds, surfaces, lines, accents, and the optics --material-transmission and --material-blur (three theme packs); the laminate glare scales with it`
+  contrast = `29 tokens: forced colors and the high-contrast setting`
+  motion = `39 tokens: durations and eases`
+  reading = `33 tokens: density, legibility and copy-depth spacing`
   room = `11 tokens: gutters and a few column measures`
   body = `3 tokens; target size is chosen by rule (min or compact), not re-bound`
   role = `the shape ladder (--shape-element, -component, -control, -surface, -floating) and the touch pair; written as role names, re-bound by nothing`
-  none = `827 tokens, among them the optics numbers (--material-specular 0.28, --material-blur 8px), the type and spacing scales and the px radius ladder`
+  none = `805 tokens, among them --material-specular 0.28, the type and spacing scales and the px radius ladder`
 }[reg=facet]
 
 ^"findings"{
   dc_001 = .{
     claim = `Materials bind paint and nothing else. No metamaterial sets transmission, specular or blur, so glass and matte differ by hand-painted surface tokens rather than by the optics numbers @material_physics declares.`
-    evidence = `83 custom-property declarations under a metamaterial selector, 18 distinct properties, all surface, border, shadow, veil or chip intent; --material-specular, --material-blur have one definition each, at :root`
-    reading = `@material_physics#wonder_material_physics_1 already asks whether specular belongs to the material or the light; the bundles answer: today, to neither`
+    evidence = `86 custom-property declarations under a metamaterial selector, 20 distinct properties, all surface, border, shadow, veil, chip intent, a texture-slice opacity or a debug color; --material-specular has one definition, at :root; --material-transmission and --material-blur are re-bound by the glass-console and banked-ember packs and a light-mode pack (@packs)`
+    reading = `@material_physics#wonder_material_physics_1 asks whether specular belongs to the material or the light; the sheets answer that transmission and blur already follow the light, and specular follows nothing`
   }[reg=facet]
   dc_002 = .{
     claim = `Geometry has no material reality. No material sets a radius, a padding, a size or a type size.`
     reading = `that may be right (a material is what a surface does with light) or a gap (paper cut square, bioplastic molded round): the creator's call, wonder_material_geometry`
+    ruling = `2026-11-28: a gap. Materials should own their corners and edges (p6)`
   }[reg=facet]
   dc_003 = .{
-    claim = `The body reality is expressed by choosing between tokens in rules, not by re-binding one: --touch-target-min (2.75rem, 61 uses) and --touch-target-compact (2.15rem, 29 uses) are re-bound by nothing, and two more names repeat their values: --spw-medium-touch-min (2.75rem, 8 uses, @dimensions) and --spw-control-min-height (2.15rem, 13 uses).`
+    claim = `The body reality is expressed by choosing between tokens in rules, not by re-binding one: --touch-target-min (2.75rem, 71 uses) and --touch-target-compact (2.15rem, 33 uses) are re-bound by nothing. Two local knobs default to the same values: --spw-medium-touch-min (2.75rem in @dimensions, re-derived per register in the interactive medium) and --spw-control-min-height (2.15rem, re-bound to 1.6rem on compact chips and 2.57rem on RPG Wednesday).`
     history = `the blanket floor in @whimsy keyed body to width (max-width 48rem) and reached every button, chip and label; narrowed on 2026-11-28 to standalone buttons and chips on a coarse pointer`
   }[reg=facet]
   dc_004 = .{
-    claim = `Control heights are a scatter: 367 min-height or min-block-size declarations, 194 of them literal, with 76 distinct literal values; 2.75rem is written as a literal 17 times beside its token.`
+    claim = `Control heights are a scatter: 397 min-height or min-block-size declarations, 206 of them literal, with 80 distinct literal values; 2.75rem is written as a literal 19 times beside its token.`
     reading = `each control sets its own floor, so a change to the ground-control size cannot reach them; the floating chrome plan's Step 1 gathered one family behind --spw-floating-control-size (@floating_fix)`
   }[reg=facet]
   dc_005 = .{
-    claim = `Radius runs on two ladders: px sizes (--radius-2xs to -xl, -pill) and role names (--shape-*). Six radius tokens have no consumer (the four --ornament-radius-*, --radius-2xs, --shape-cinematic), and 999px is written as a literal 134 times beside --radius-pill's 7 uses.`
+    claim = `Radius runs on two ladders: px sizes (--radius-2xs to -xl, -pill) and role names (--shape-*), with an ornament ladder that idle ornament reads. Three radius tokens have no consumer (--ornament-radius-tight, --radius-2xs, --shape-cinematic), and 999px is written as a literal 156 times beside --radius-pill's 8 uses.`
   }[reg=facet]
   dc_006 = .{
     claim = `Description becomes paint. Scripts write descriptive attributes onto hundreds of elements, and late layers paint on their presence: the role edge (@whimsy, every [data-spw-role]::before), the card baseline (@material_css, [data-spw-kind] and [data-spw-component-kind]), the consequence edge color (@wonder_css), the route marker (@signals).`
@@ -111,7 +115,7 @@ contents = #[
     reading = `the line between a decision and an overspecification is who wrote the attribute, not the selector's breadth`
   }[reg=facet]
   dc_008 = .{
-    claim = `387 of the 1,023 tokens have no var() consumer in any bundle.`
+    claim = `283 of the 1,053 tokens have no var() consumer in any sheet.`
     reading = `@material_physics integrity: a defined-and-unused token is a claim about the model that nothing tests`
   }[reg=facet]
 }[reg=facet]
@@ -125,12 +129,12 @@ contents = #[
   }[reg=facet]
   p2 = .{
     move = `one control size, re-bound by body and role: compact by default, the coarse pointer lifts ground controls, pocket and inline keep their own`
-    first_slice = `alias --spw-medium-touch-min and --spw-control-min-height to the pair, and replace the 17 literal 2.75rem min-heights with the token`
+    first_slice = `point the two knobs' defaults at the pair, and replace the literal 2.75rem on controls with the token`
     gate = `none for the aliases and literals (equal values); the re-binding is the floating chrome plan's Step 2 (@floating_fix)`
   }[reg=facet]
   p3 = .{
     move = `one radius ladder named by role: --shape-* is the public ladder and --radius-* its private scale`
-    first_slice = `retire the six unconsumed radius tokens and write the 134 literal 999px as --radius-pill`
+    first_slice = `retire the three unconsumed radius tokens and write the 156 literal 999px as --radius-pill`
     gate = `none (equal values)`
   }[reg=facet]
   p4 = .{
@@ -139,6 +143,11 @@ contents = #[
   }[reg=facet]
   p5 = .{
     move = `a sensor listing unconsumed tokens by family, retired family by family with the owner's word`
+  }[reg=facet]
+  p6 = .{
+    move = `materials own their corners and edges (wonder_material_geometry): each metamaterial re-binds the radius and edge tokens on its host (paper cut, bioplastic molded, glass softened, ledger ruled), beside the paint it already sets`
+    precondition = `consumers read the tokens directly rather than through :root aliases, which would not follow a host's re-binding; p2 and p3 do this`
+    gate = `the materials bench at /design/materials/ (@material_physics operators_on_material), then the creator's look`
   }[reg=facet]
 }[reg=facet]
 
@@ -158,6 +167,7 @@ contents = #[
   ~#expect: "No metamaterial selector sets border-radius, padding or a size in any bundle today."
   ~#probe(run)
   !probe{ "rg -n 'metamaterial' public/css -g '!bundles/**' | rg 'radius|padding|size'" }
+  ~#answer(2026-11-28): "geometry.material_corner and geometry.material_edge. The creator: materials should own their corners and edges. Role names the corner's place (control, surface, pill) and the material sets its value, so consumers read the tokens directly and each material host re-binds them; edges (border width and style, the rim) move with the corners. p3 routes literal corners through tokens first, since a literal cannot be re-bound; p6 is the material half."
   $%[geometry.role_only, geometry.material_corner, geometry.material_edge]
 }
 
@@ -176,12 +186,13 @@ contents = #[
 # About this file.
 operation = "audit"
 fixity = "experimental"
-source = `Bundles read on 2026-11-28 at a4fa7d5b6 plus the narrowed whimsy floor; probes at 390 px with a coarse pointer.`
+source = `Sheets read on 2026-11-28 at a4fa7d5b6 plus the narrowed whimsy floor; the first pass read bundles only and was corrected the same night to include the 31 sources loaded outside them; probes at 390 px with a coarse pointer.`
 
 # Handles: the model and the sheets.
 @material_physics: ~"../conventions/material-physics.spw"
 @tokens: ~"../../public/css/tokens/core.css"
 @dimensions: ~"../../public/css/tokens/dimensions.css"
+@packs: ~"../../public/css/themes/packs.css"
 @material_css: ~"../../public/css/effects/material.css"
 @wonder_css: ~"../../public/css/effects/wonder.css"
 @whimsy: ~"../../public/css/ornament/whimsy.css"
@@ -198,4 +209,5 @@ source = `Bundles read on 2026-11-28 at a4fa7d5b6 plus the narrowed whimsy floor
 # Handles: plans and siblings.
 @floating_fix: ~"../../.agents/plans/floating-chrome-stack/FIX.md"
 
->>[2026-11-28 23:55] audit — mapped 1,023 tokens to the realities that re-bind them; materials bind paint only; control heights and radii are literal scatters; runtime-written description paints through four presence selectors, the role edge widest.
+>>[2026-11-28 23:55] audit — mapped 1,053 tokens (bundles and the 31 sheets outside them) to the realities that re-bind them; materials bind paint only; control heights and radii are literal scatters; runtime-written description paints through four presence selectors, the role edge widest.
+>>[2026-11-29 01:10] align — p2 and p3 applied at the creator's word, pixel-neutral: the two knobs' defaults read the pair; 15 control literals read --touch-target-min (four left: the cauldron chip and the reward-dock trigger are pocket chrome that should read the floating control size, a visible change for the corner demo; a settings box and a budget message are not controls); 156 literal pill radii read --radius-pill; --ornament-radius-tight, --radius-2xs and --shape-cinematic retired. Proof: each token has one definition, at :root, no @property and no script write; computed corners, min sizes and edge widths of every element on nine routes at 390 and 1280 differ between the edited CSS and a clean worktree at HEAD by 203 properties, against 211 between two loads of HEAD itself, so the edit sits at the noise floor.

@@ -140,7 +140,7 @@
   grid-template-columns: minmax(2.4rem, auto) minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.35rem 0.55rem;
-  min-block-size: 2.75rem;
+  min-block-size: var(--touch-target-min, 2.75rem);
   min-inline-size: 0;
   padding: 0.38rem 0.55rem;
   border: 1px solid color-mix(in srgb, var(--spw-dimension-color) 24%, var(--line, rgba(0, 0, 0, 0.12)));
@@ -198,7 +198,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.35rem;
-  min-block-size: 2.75rem;
+  min-block-size: var(--touch-target-min, 2.75rem);
   min-inline-size: 0;
   padding: 0.32rem 0.5rem;
   border: 1px solid var(--line, rgba(0, 0, 0, 0.12));
@@ -237,7 +237,7 @@
 }
 
 :where(.spw-suggestion-chip) {
-  min-block-size: 2.75rem;
+  min-block-size: var(--touch-target-min, 2.75rem);
   padding: 0.2rem 0.45rem;
   border: 1px solid var(--line, rgba(0, 0, 0, 0.12));
   border-radius: 4px;
@@ -268,7 +268,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-block-size: 2.75rem;
+  min-block-size: var(--touch-target-min, 2.75rem);
   padding: 0.25rem 0.5rem;
   border: 1px solid var(--active-op-color, #008080);
   border-radius: 4px;
@@ -289,7 +289,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  min-block-size: 2.75rem;
+  min-block-size: var(--touch-target-min, 2.75rem);
   padding: 0.25rem 0.5rem;
   border: 1px solid var(--line, rgba(0, 0, 0, 0.15));
   border-radius: 4px;

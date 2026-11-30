@@ -84,7 +84,7 @@
   min-height: 2rem;
   padding: 0.22rem 0.7rem;
   border: 1px solid var(--care-line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--component-surface-soft, rgba(255, 255, 255, 0.72));
   color: var(--ink, rgba(14, 18, 20, 0.88));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -518,7 +518,7 @@
   min-block-size: 2.1rem;
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--care-handle-line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--surface-strong, #fff);
   font-size: var(--text-size-sm, 0.9rem);
   line-height: 1.2;

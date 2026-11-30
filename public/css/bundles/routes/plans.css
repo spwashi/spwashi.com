@@ -453,7 +453,7 @@ body[data-spw-surface="plans"] {
   align-items: center;
   min-height: 1.6rem;
   padding: 0.18rem 0.58rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: 0.68rem;
   font-weight: 600;
@@ -518,7 +518,7 @@ body[data-spw-surface="plans"] {
 }
 
 [data-spw-surface="plans"] .plan-verb-strip .spec-pill {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: 0.66rem;
   letter-spacing: 0.04em;
@@ -662,7 +662,7 @@ body[data-spw-surface="plans"] {
   }
 
   & .spw-chip {
-    border-radius: 999px;
+    border-radius: var(--radius-pill, 999px);
     background: color-mix(in srgb, var(--plans-surface-strong) 94%, var(--plans-accent) 6%);
     border-color: color-mix(in srgb, var(--plans-accent) 18%, transparent);
     color: color-mix(in srgb, var(--plans-accent) 86%, var(--plans-ink));

@@ -143,7 +143,7 @@
       min-height: 2.25rem;
       padding: 0.38rem 0.72rem;
       border: 1px solid var(--literal-parser-line);
-      border-radius: 999px;
+      border-radius: var(--radius-pill, 999px);
       background: var(--literal-parser-surface-soft);
       color: var(--literal-parser-ink);
       cursor: pointer;
@@ -646,7 +646,7 @@
 
 @media (pointer: coarse) {
   :where(body[data-spw-surface="tools-spw-parser"]) :is(.literal-parser-samples button, .literal-parser-tool-btn, .literal-parser-file-action, .literal-parser-view-bar button) {
-    min-block-size: 2.75rem;
+    min-block-size: var(--touch-target-min, 2.75rem);
   }
 }
 

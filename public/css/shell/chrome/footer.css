@@ -745,7 +745,7 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   margin-bottom: -0.3rem;
   padding: 0.18rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 64%, var(--ink-soft, rgba(14, 18, 20, 0.72)) 36%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: var(--text-size-2xs, 0.72rem);
@@ -803,7 +803,7 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   block-size: 1.85rem;
   margin-inline-end: -0.3rem;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
   font: inherit;
@@ -1043,7 +1043,7 @@ html[data-spw-color-mode="dark"] .spw-discovery-notice__meta-value {
   letter-spacing: 0.03em;
   background: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.94)) 94%, transparent);
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 70%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.06);
   color: var(--ink-soft, rgba(14,18,20,0.72));
   backdrop-filter: blur(6px);
@@ -1083,7 +1083,7 @@ html[data-spw-color-mode="dark"] .spw-discovery-notice__meta-value {
   min-height: 1.65rem;
   padding: 0.2rem 0.55rem;
   font-size: 0.68rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 /* Matte high-contrast variant for credits (clear, premium, readable on any material) */
@@ -1156,7 +1156,7 @@ html[data-spw-base-metamaterial="matte"] .spw-discovery-notice .spw-discovery-no
 
 @media (pointer: coarse) {
   .site-footer :is(button, select, input, .site-footer__nav a, .site-footer__settings-link, .site-footer__return-top) {
-    min-block-size: 2.75rem;
+    min-block-size: var(--touch-target-min, 2.75rem);
   }
 }
 
@@ -1186,7 +1186,7 @@ html[data-spw-base-metamaterial="matte"] .spw-discovery-notice .spw-discovery-no
   inline-size: 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
-  min-block-size: 2.75rem;
+  min-block-size: var(--touch-target-min, 2.75rem);
   padding: 0.5rem;
   font: inherit;
   color: var(--ink);

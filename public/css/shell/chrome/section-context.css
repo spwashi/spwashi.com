@@ -86,7 +86,7 @@
   max-width: var(--spw-floating-handle-max-inline-size, calc(100vw - 2rem));
   padding: 0.36rem 0.84rem;
 
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--card-border, rgba(0, 0, 0, 0.12)));
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 62%),
@@ -272,7 +272,7 @@ html[data-spw-reduce-motion="on"] .spw-section-handle-shell[data-spw-cauldron-re
   inset-inline-start: 0.42rem;
   inset-inline-end: 0.42rem;
   block-size: 0.12rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   pointer-events: none;
 }
 
@@ -539,7 +539,7 @@ html[data-spw-page-section-direction="back"] .spw-section-handle-shell {
   gap: 0.16rem;
   padding: 0.03rem 0.28rem;
   border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 66%, var(--ink-soft, #555));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: 0.55rem;
@@ -560,7 +560,7 @@ html[data-spw-page-section-direction="back"] .spw-section-handle-shell {
   align-items: center;
   gap: 0.16rem;
   padding: 0.04rem 0.28rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 28%, transparent);
   color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 88%, var(--ink, #111) 12%);

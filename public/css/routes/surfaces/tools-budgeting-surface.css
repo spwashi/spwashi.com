@@ -72,7 +72,7 @@
     & .budget-reset {
       appearance: none;
       border: 1px solid color-mix(in srgb, var(--line, rgba(18, 52, 50, 0.16)) 100%, transparent);
-      border-radius: 999px;
+      border-radius: var(--radius-pill, 999px);
       background: color-mix(in srgb, var(--page-bg, #f8f7f5) 82%, white 18%);
       color: var(--ink, #122420);
       cursor: pointer;
@@ -201,7 +201,7 @@
       position: relative;
       overflow: hidden;
       height: 0.9rem;
-      border-radius: 999px;
+      border-radius: var(--radius-pill, 999px);
       background: color-mix(in srgb, var(--line, rgba(18, 52, 50, 0.16)) 32%, white 68%);
     }
 
@@ -298,7 +298,7 @@
       display: flex;
       align-items: flex-start;
       gap: 0.5rem;
-      min-height: 2.75rem;
+      min-height: var(--touch-target-min, 2.75rem);
       padding-block: 0.45rem;
       padding-inline: 0.1rem;
       font-size: 0.92rem;

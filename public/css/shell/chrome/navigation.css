@@ -240,7 +240,7 @@
   position: absolute;
   inset: -18% -10% auto;
   block-size: 56%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   pointer-events: none;
   opacity: calc(var(--spw-nav-field-depth, 0) * 0.78);
   background:
@@ -619,7 +619,7 @@
   position: absolute;
   inset: auto 0.62rem 0.32rem;
   height: var(--spw-shell-link-trace-weight, 1.5px);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 70%, transparent);
   opacity: var(--spw-shell-link-trace-opacity, 0);
   transform: scaleX(var(--spw-shell-link-trace-scale, 0.24));

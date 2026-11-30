@@ -178,7 +178,7 @@
   content: "";
   width: var(--ornament-node-size);
   height: var(--ornament-node-size);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: currentColor;
   box-shadow: var(--ornament-node-ring);
   opacity: 0.72;
@@ -273,7 +273,7 @@
   bottom: 0.15rem;
   width: var(--ornament-rail-thickness);
   background: color-mix(in srgb, var(--ornament-accent) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 .spw-ornament-ladder > *::after {
@@ -398,7 +398,7 @@
 .spw-ornament-meter__track {
   position: relative;
   height: 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--ornament-local-accent) 10%, transparent);
   overflow: hidden;
 }
@@ -852,7 +852,7 @@
   right: calc(var(--ornament-pad-1, 0.12rem) * -1);
   width: var(--ornament-collection-dot-size, 0.38rem);
   height: var(--ornament-collection-dot-size, 0.38rem);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(
     in srgb,
     var(--spw-collection-intention-color, var(--wonder-accent-color, currentColor)) 70%,
@@ -1041,7 +1041,7 @@
   height: 0.32rem;
   min-width: 3.8rem;
   padding-inline: 0.18rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, currentColor 9%, transparent);
   overflow: hidden;
 }
@@ -1050,7 +1050,7 @@
 .spw-site-rhythm__node {
   width: 0.18rem;
   height: 0.18rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: currentColor;
   opacity: 0.48;
   margin-inline: 0.08rem;
@@ -1160,7 +1160,7 @@
   justify-self: start;
   padding-block: 0.12rem;
   padding-inline: 0.36rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background-color: color-mix(in srgb, var(--rpg-accent, var(--active-op-color, #4bcedd)) 13%, transparent);
   color: color-mix(in srgb, var(--rpg-accent, var(--active-op-color, #4bcedd)) 72%, var(--ink, #eae4dc) 28%);
   text-decoration-color: color-mix(in srgb, var(--rpg-accent, var(--active-op-color, #4bcedd)) 44%, transparent);
@@ -1188,7 +1188,7 @@ body[data-spw-surface="topics"] #topics-register.spw-frame:has(> :where(.frame-t
   inline-size: clamp(1.4rem, 3vw, 2.6rem);
   block-size: 1px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(
       90deg,
@@ -1473,7 +1473,7 @@ hr[data-spw-ornament="rule"]::before {
   inset-inline-start: 0;
   block-size: 3px;
   inline-size: calc(1.4rem + (2.2rem * clamp(0, max(var(--ornament-resonance, 0), var(--spw-resonance, 0), var(--ornament-landing, 0)), 1)));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--ornament-local-accent, var(--ornament-accent, var(--active-op-color, #008080)));
   opacity: calc(0.72 + (var(--ornament-rule-light) * 0.28));
   transition:

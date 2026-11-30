@@ -136,7 +136,7 @@ html[data-spw-anatomy-theme-link*="semantics"] {
   max-inline-size: min(100%, 16rem);
   overflow: hidden;
   padding: 0.08rem 0.34rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--gesture-anatomy-accent) 20%, transparent);
   background: color-mix(in srgb, var(--gesture-anatomy-surface) 90%, var(--gesture-anatomy-accent) 10%);
   color: color-mix(in srgb, var(--gesture-anatomy-accent) 62%, var(--gesture-anatomy-ink-soft) 38%);
@@ -170,7 +170,7 @@ html[data-spw-anatomy-theme-link*="semantics"] {
   max-inline-size: min(100%, 16rem);
   overflow: hidden;
   padding: 0.08rem 0.34rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--gesture-anatomy-accent) 20%, transparent);
   background: color-mix(in srgb, var(--gesture-anatomy-surface) 90%, var(--gesture-anatomy-accent) 10%);
   color: color-mix(in srgb, var(--gesture-anatomy-accent) 62%, var(--gesture-anatomy-ink-soft) 38%);
@@ -333,7 +333,7 @@ html[data-spw-anatomy-theme-link*="semantics"] {
   inset-inline-start: 50%;
   inline-size: min(4.8rem, 34%);
   block-size: 0.18rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--active-op-color) 26%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--surface-strong) 52%, transparent);
   opacity: 0.28;

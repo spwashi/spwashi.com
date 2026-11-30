@@ -229,7 +229,7 @@
   inline-size: 2rem;
   block-size: 2rem;
   border: 1px solid color-mix(in srgb, var(--home-accent-primary) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--home-surface-bg-muted);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
   cursor: pointer;
@@ -441,7 +441,7 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
   justify-content: center;
   min-height: 1.5rem;
   padding: 0.02rem 0.34rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--home-accent-primary) 8%, transparent);
   color: color-mix(in srgb, var(--home-accent-primary) 78%, var(--ink, #1b1f23) 22%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);

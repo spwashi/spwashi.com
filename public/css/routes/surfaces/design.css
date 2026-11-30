@@ -909,7 +909,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   overflow: hidden;
   padding-inline: 0.5rem;
   border: 1px solid color-mix(in srgb, var(--design-ecology-accent) 24%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--design-surface-base-strong) 88%, transparent);
 }
 
@@ -1416,7 +1416,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   min-height: 44px;
   padding-inline: 0.7rem;
   border: 1px solid var(--folio-probe-edge, color-mix(in srgb, var(--line) 80%, transparent));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent);
   cursor: pointer;
   font-size: 0.84rem;
@@ -1455,7 +1455,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   inset-block: 0.75rem;
   inset-inline-start: 0;
   width: 0.28rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--op-object-color, #c58b2a);
   transition: inset-block 280ms ease, width 280ms ease;
 }

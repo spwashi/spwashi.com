@@ -686,7 +686,7 @@ a.spw-chip:visited {
   inset-inline-end: 0.2rem;
   inline-size: 0.36rem;
   block-size: 0.36rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   pointer-events: none;
   background:
     radial-gradient(circle at 35% 35%, rgba(255,255,255,0.8), transparent 38%),

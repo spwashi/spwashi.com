@@ -88,7 +88,7 @@
   --readout-chip: var(--readout-chip-accent, var(--component-accent, var(--active-op-color, var(--teal, #0f6f6c))));
   padding: 0 0.42em;
   border: 1px solid color-mix(in srgb, var(--readout-chip) 34%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--readout-chip) 8%, transparent);
   color: color-mix(in srgb, var(--readout-chip) 82%, var(--ink, currentColor));
   font-size: 0.9em;

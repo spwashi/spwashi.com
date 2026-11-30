@@ -451,7 +451,7 @@
   inset: 0.45rem 0.65rem auto auto;
   width: 0.34rem;
   height: 0.34rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--profile-accent) 68%, transparent);
   opacity: 0.72;
 }
@@ -1065,7 +1065,7 @@
   height: 2px;
   width: calc(18% + (min(var(--card-charge), 1) * 42%));
   background: color-mix(in srgb, var(--profile-accent) 28%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   pointer-events: none;
 }
 

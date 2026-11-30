@@ -102,7 +102,7 @@
   min-height: 2rem;
   padding: 0.35rem 0.6rem;
   border: 1px solid color-mix(in srgb, var(--review-rail-line) 86%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.88)) 94%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-size: 0.82rem;

@@ -76,7 +76,7 @@
   :where(.design-studio-controls :is(input:not([type="color"]), select), .design-studio-values) {
     box-sizing: border-box;
     width: 100%;
-    min-height: 2.75rem;
+    min-height: var(--touch-target-min, 2.75rem);
     padding: 0.5rem;
     font: inherit;
   }
@@ -157,6 +157,6 @@
   }
 
   :where(.design-studio-preset) { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  :where(.design-studio-preset button) { min-height: 2.75rem; padding-inline: 0.75rem; }
+  :where(.design-studio-preset button) { min-height: var(--touch-target-min, 2.75rem); padding-inline: 0.75rem; }
   :where(.design-studio-values) { margin-block-start: 0.35rem; }
 }

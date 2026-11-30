@@ -449,7 +449,7 @@ code {
 
 ::-webkit-scrollbar-thumb {
   background: rgba(0, 128, 128, 0.22);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 ::-webkit-scrollbar-thumb:hover {

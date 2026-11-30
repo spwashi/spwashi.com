@@ -403,8 +403,9 @@
 /* Ground control on a coarse pointer (CLAUDE.md): standalone buttons and
    chips take the 44px target. It sits in this last layer because the handles
    layer sizes .spw-chip after components/foundation.css sets the floor.
-   Pocket chrome keeps --touch-target-compact; a label is not a target; a chip
-   inside a hook's sentence is inline (handles/operators/sigils-and-chips.css).
+   Pocket chrome keeps --touch-target-compact; a label takes the target only
+   where it wraps its own control and its own rule says so; a chip inside a
+   hook's sentence is inline (handles/operators/sigils-and-chips.css).
    Until 2026-11-28 this lifted every button, chip and label below 48rem,
    pocket chrome and fine pointers included. The creator: a mistake. */
 @media (pointer: coarse) {

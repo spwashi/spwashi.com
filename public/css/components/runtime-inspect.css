@@ -30,7 +30,7 @@
   margin-inline-start: auto;
   padding: 0.18rem 0.44rem;
   border: 1px solid color-mix(in srgb, var(--spw-module-trigger-color) 28%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--spw-module-trigger-color) 8%);
   color: color-mix(in srgb, var(--ink, #111) 84%, var(--spw-module-trigger-color) 16%);
   font-family: var(--site-mono-font, monospace);
@@ -79,7 +79,7 @@
   max-inline-size: min(28ch, calc(100vw - 1.5rem));
   padding: 0.35rem 0.55rem;
   border: 1px solid color-mix(in srgb, var(--op-probe-color, #7a4fb5) 36%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--op-probe-color, #7a4fb5) 8%);
   color: color-mix(in srgb, var(--ink, #111) 82%, var(--op-probe-color, #7a4fb5) 18%);
   font-family: var(--site-mono-font, monospace);
@@ -100,7 +100,7 @@
   inset-inline-start: 0.55rem;
   z-index: 40;
   padding: 0.3rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--op-action-color, #006666) 30%, transparent);
   background: color-mix(in srgb, var(--surface-strong, #fff) 90%, var(--op-action-color, #006666) 10%);
   color: color-mix(in srgb, var(--ink, #111) 80%, var(--op-action-color, #006666) 20%);
@@ -160,7 +160,7 @@
   inset-inline-end: 0.2rem;
   max-inline-size: min(18rem, 70vw);
   padding: 0.1rem 0.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--op-object-color, #c9862a) 30%, transparent);
   background: color-mix(in srgb, var(--surface-strong, #fff) 90%, var(--op-object-color, #c9862a) 10%);
   color: color-mix(in srgb, var(--ink, #111) 78%, var(--op-object-color, #c9862a) 22%);
@@ -210,7 +210,7 @@
   max-inline-size: min(42ch, calc(100vw - 1.5rem));
   padding: 0.28rem 0.55rem;
   border: 1px solid color-mix(in srgb, var(--op-action-color, #006666) 28%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--op-action-color, #006666) 8%);
   color: color-mix(in srgb, var(--ink, #111) 82%, var(--op-action-color, #006666) 18%);
   font-family: var(--site-mono-font, monospace);
@@ -235,7 +235,7 @@ html[data-spw-reduce-motion="on"][data-spw-module-visuals="on"][data-spw-runtime
   inset-inline-start: 0.55rem;
   z-index: 40;
   padding: 0.28rem 0.48rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--spw-idle-chunk-accent) 34%, transparent);
   background: color-mix(in srgb, var(--surface-strong, #fff) 90%, var(--spw-idle-chunk-accent) 10%);
   color: color-mix(in srgb, var(--ink, #111) 80%, var(--spw-idle-chunk-accent) 20%);

@@ -199,7 +199,7 @@ html[data-spw-theme-pack="glass-console"] {
 :where(.palette-probe-chip--depth-shadow, .palette-probe-chip--depth-highlight, .palette-probe-chip--depth-glow) {
   inline-size: 1.02rem;
   block-size: 1.02rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 :where(.palette-probe-swatches) {
@@ -274,7 +274,7 @@ html[data-spw-theme-pack="glass-console"] {
   gap: 0.18rem;
   padding: 0.1rem;
   border: 1px solid color-mix(in srgb, var(--spw-palette-probe-1) 14%, var(--spw-shell-line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, var(--spw-palette-depth-highlight), transparent 58%),
     color-mix(in srgb, var(--surface-strong) 88%, var(--spw-palette-depth-wash) 12%);
@@ -284,7 +284,7 @@ html[data-spw-theme-pack="glass-console"] {
 :where(.spw-shell-theme-utility .theme-pack-chip-btn) {
   inline-size: 1.22rem;
   block-size: 1.22rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     0 2px 5px color-mix(in srgb, var(--spw-palette-depth-shadow) 18%, transparent);
@@ -303,7 +303,7 @@ html[data-spw-theme-pack="glass-console"] {
   gap: 0.1rem;
   padding: 0.1rem 0.14rem;
   border: 1px solid color-mix(in srgb, var(--spw-palette-probe-1) 12%, var(--spw-shell-line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     radial-gradient(circle at 80% 12%, var(--spw-palette-depth-glow), transparent 58%),
     color-mix(in srgb, var(--surface-strong) 90%, var(--spw-palette-depth-wash) 10%);
@@ -313,7 +313,7 @@ html[data-spw-theme-pack="glass-console"] {
 :where(.spw-shell-resonance-utility .palette-probe-chip--shell) {
   inline-size: 0.68rem;
   block-size: 0.68rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 1px 3px color-mix(in srgb, var(--spw-palette-depth-shadow) 14%, transparent);

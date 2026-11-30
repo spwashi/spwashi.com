@@ -327,7 +327,7 @@ body[data-spw-surface="craft"] {
   min-height: 2rem;
   align-items: center;
   border: 1px solid color-mix(in srgb, var(--craft-fold-edge) 20%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   padding: 0.2rem 0.75rem;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.38), transparent 62%),
@@ -588,7 +588,7 @@ body[data-spw-surface="craft"] {
 [data-spw-surface="craft"] .craft-page-mark {
   justify-self: start;
   border: 1px solid color-mix(in srgb, var(--craft-fold-edge) 20%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   padding: 0.2rem 0.7rem;
   background:
     linear-gradient(180deg, rgba(255,255,255,0.3), transparent 56%),

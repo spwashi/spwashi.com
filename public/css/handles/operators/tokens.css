@@ -70,7 +70,7 @@
   min-height: var(--touch-target-compact, 2.15rem);
   padding: 0.28rem 0.62rem;
   border: 1px solid color-mix(in srgb, var(--spw-nav-accent) 28%, var(--line, rgba(14, 18, 20, 0.14)) 72%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 58%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 94%, var(--spw-nav-accent) 6%);
@@ -279,7 +279,7 @@
   min-width: 1.35rem;
   padding: 0.1rem 0.28rem;
   border: 1px solid color-mix(in srgb, var(--spw-operator-color, var(--spw-nav-accent)) 22%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--spw-operator-color, var(--spw-nav-accent)) 10%, transparent);
   color: var(--spw-operator-color, var(--spw-nav-accent));
   font-size: 0.66rem;
@@ -457,7 +457,7 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
 .spw-console.is-collapsed {
   inline-size: min(18rem, calc(100vw - 1.2rem));
   min-block-size: 2.35rem; /* match satchel launch height for resonance */
-  border-radius: 999px; /* full pill like satchel launch */
+  border-radius: var(--radius-pill, 999px); /* full pill like satchel launch */
   box-shadow: 0 8px 32px color-mix(in srgb, var(--shadow-color, #111) 22%, transparent);
   /* Ephemeral chrome resonance + ergonomics: pill shape, height, shadow match satchel launch for family feel;
      layout of the bar inside is compact prompt + action chevron, baseline aligned, good tap target for expand.

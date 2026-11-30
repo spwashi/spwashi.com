@@ -118,7 +118,7 @@
   min-height: 1.9rem;
   padding: 0.22rem 0.55rem;
   border: 1px solid color-mix(in oklab, var(--line, rgba(14, 18, 20, 0.14)) 82%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--surface, #fff) 94%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);

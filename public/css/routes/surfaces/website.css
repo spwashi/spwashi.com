@@ -415,7 +415,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   inset: auto 0.7rem 0.7rem auto;
   width: 0.52rem;
   height: 0.52rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--op-surface-color, #178282) 62%, var(--website-surface-strong) 38%);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--op-surface-color, #178282) 10%, transparent);
   pointer-events: none;
@@ -743,7 +743,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   min-block-size: 1.7rem;
   margin: 0;
   aspect-ratio: auto;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 :where(body[data-spw-page-role="composition-reference"] #composition-title) {

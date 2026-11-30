@@ -685,7 +685,7 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
   gap: 0.4rem;
   padding: 0.3rem 0.7rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface, #fbfaf7) 86%, var(--teal, #008080) 6%);
   color: var(--ink, #1b2a2a);
   font: inherit;
@@ -778,7 +778,7 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
 }
 :where(.spw-reward-kind) {
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   font-size: 0.74rem;
   /* Chips are single tokens; never let ambient layout squeeze them into
      letter-stacks. */

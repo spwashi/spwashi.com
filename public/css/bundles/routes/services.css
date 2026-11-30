@@ -965,7 +965,7 @@
 }
 
 .support-doors .spw-chip {
-  min-height: 2.75rem;
+  min-height: var(--touch-target-min, 2.75rem);
   padding-inline: 1.05rem;
   font-size: 1rem;
 }
@@ -1031,7 +1031,7 @@
   gap: 0.22rem;
   padding: 0.16rem 0.42rem;
   border: 1px solid color-mix(in oklab, var(--teal, #1a9999) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--page-bg, #f8f7f5) 92%, transparent);
   color: var(--card-text-soft);
   font-family: var(--card-font);
@@ -1085,7 +1085,7 @@
   gap: 0.3rem;
   min-height: 1.5rem;
   padding: 0.14rem 0.4rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in oklab, var(--teal, #1a9999) 14%, transparent);
   background: transparent;
   color: var(--card-text-faint);
@@ -1095,7 +1095,7 @@
   content: "";
   width: 0.34rem;
   height: 0.34rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: currentColor;
   opacity: 0.34;
 }
@@ -1383,7 +1383,7 @@
   content: "";
   width: 0.34rem;
   height: 0.34rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: currentColor;
   opacity: 0.38;
 }
@@ -1417,7 +1417,7 @@
   min-height: 1.5rem;
   padding: 0.14rem 0.42rem;
   border: 1px solid color-mix(in oklab, var(--teal, #1a9999) 14%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--page-bg, #f8f7f5) 94%, transparent);
   color: var(--card-text-soft);
   font-family: var(--card-font);
@@ -2649,7 +2649,7 @@
 .svc-readout__bar {
   position: relative;
   height: 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   overflow: hidden;
   background: color-mix(in oklab, var(--svc-accent) 8%, transparent);
 
