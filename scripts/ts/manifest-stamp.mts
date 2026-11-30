@@ -1,9 +1,18 @@
 /**
  * Content stamp for the route manifest and the committed search index.
  *
- * The gitignored agent cache is a shared local shortcut. The committed
- * public/data/site-search-index.json sourceStamp is what fails a clean
- * checkout. A matching stamp younger than one hour reuses that cache.
+ * The gitignored agent cache is a shared local shortcut. The committed stamp
+ * is what fails a clean checkout. It lives beside the index, in
+ * public/data/site-search-index.stamp.json, so a change that moves the stamp
+ * without changing the index commits a few bytes, not a new 1.5 MB line; an
+ * index older than the sidecar carries its stamp inside, and readers fall back
+ * to it. A matching stamp younger than one hour reuses the cache.
+ *
+ * The stamp hashes what the generator reads: route pages, the partials that
+ * templates and living terms read, the catalog families it reads as text, and
+ * every repo module it imports, found by walking its static imports. A hand
+ * list drifted both ways (a 2,600-line capture library for one function, and
+ * none of the fixture data, partials or site contracts).
  *
  * Two readings of the same inputs: the working tree (check-site, the
  * generators, the local cache) and the git index (the pre-commit check).
@@ -12,7 +21,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { promises as fs } from 'node:fs';
+import { promises as fs, readFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -25,19 +34,75 @@ export const ROUTE_MANIFEST_CACHE = path.join(ROOT, '.agents/state/runtime/route
 export const MANIFEST_STAMP_PATH = path.join(ROOT, '.agents/state/runtime/route-runtime-manifest.stamp.json');
 export const MANIFEST_CACHE_WINDOW_MS = Number(process.env.SPW_MANIFEST_CACHE_WINDOW_MS) || 60 * 60 * 1000;
 export const SEARCH_INDEX_RELATIVE = 'public/data/site-search-index.json';
+export const SEARCH_INDEX_STAMP_RELATIVE = 'public/data/site-search-index.stamp.json';
+export const SEARCH_INDEX_STAMP_PATH = path.join(ROOT, SEARCH_INDEX_STAMP_RELATIVE);
+export const SEARCH_INDEX_GENERATOR = 'scripts/generate-site-search-index.mjs';
 
-const EXTRA_INPUTS = Object.freeze([
+/** Files the generator reads as data, not imports: the catalog families, read as text by the site contracts. */
+const DATA_INPUTS = Object.freeze([
   'public/js/runtime/catalog/core.js',
   'public/js/runtime/catalog/feature.js',
   'public/js/runtime/catalog/region.js',
   'public/js/runtime/catalog/enhancement.js',
-  'public/js/kernel/component-fixtures.js',
-  'public/js/kernel/region-ecology-fixtures.js',
-  'scripts/generate-site-search-index.mjs',
-  'scripts/lib/visual-capture-plan.mjs',
-  'scripts/lib/manifest-stamp.mjs',
-  'scripts/ts/manifest-stamp.mts',
 ]);
+
+/** Partials: templates render them into pages, and living terms read them. */
+export function isPartialInput(relativePath: string): boolean {
+  return relativePath.startsWith('_partials/') && relativePath.endsWith('.html');
+}
+
+const IMPORT_SPECIFIER = /(?:^|[\s;])(?:import|export)\s+(?:[^'"`;]*?\s+from\s+)?['"](\.{1,2}\/[^'"]+)['"]/g;
+
+/** The relative specifiers of a module's static imports and re-exports. Dynamic import() is not followed. */
+export function relativeImports(source: string): string[] {
+  const found: string[] = [];
+  for (const match of source.matchAll(IMPORT_SPECIFIER)) found.push(match[1]);
+  return found;
+}
+
+/**
+ * Every repo module the generator imports, directly or not, read through
+ * `readMany` (the working tree, or the git index for a commit). Walks level by
+ * level so a staged reading costs one batch per level.
+ */
+export function moduleGraph(
+  readMany: (relativePaths: string[]) => Map<string, string>,
+  entry = SEARCH_INDEX_GENERATOR,
+): string[] {
+  const seen = new Set<string>();
+  let frontier = [entry];
+  while (frontier.length) {
+    const sources = readMany(frontier.filter((relativePath) => !seen.has(relativePath)));
+    const next = new Set<string>();
+    for (const [relativePath, source] of sources) {
+      seen.add(relativePath);
+      for (const specifier of relativeImports(source)) {
+        const target = path.posix.normalize(path.posix.join(path.posix.dirname(relativePath), specifier));
+        if (target.startsWith('../') || target.includes('node_modules/') || seen.has(target)) continue;
+        next.add(target);
+      }
+    }
+    frontier = [...next];
+  }
+  return [...seen].sort();
+}
+
+function readWorktreeMany(relativePaths: string[]): Map<string, string> {
+  const sources = new Map<string, string>();
+  for (const relativePath of relativePaths) {
+    try {
+      sources.set(relativePath, readFileSync(path.join(ROOT, relativePath), 'utf8'));
+    } catch {
+      // Not a file in this tree (a specifier that resolves elsewhere); not an input.
+    }
+  }
+  return sources;
+}
+
+function readStagedMany(relativePaths: string[]): Map<string, string> {
+  const blobs = readStagedBlobs(relativePaths);
+  return new Map([...blobs].map(([relativePath, blob]) => [relativePath, blob.toString('utf8')]));
+}
 
 type StampEntry = { path: string; content: string | Buffer };
 type IndexStatus = 'fresh' | 'stale' | 'unstamped';
@@ -89,6 +154,10 @@ async function walkIndexHtml(directory: string, results: string[] = []): Promise
   for (const entry of entries) {
     const absolute = path.join(directory, entry.name);
     const relative = toPosixPath(path.relative(ROOT, absolute));
+    if (isPartialInput(relative) && entry.isFile()) {
+      results.push(relative);
+      continue;
+    }
     if (shouldIgnoreValidationPath(relative)) continue;
     if (entry.isDirectory()) {
       await walkIndexHtml(absolute, results);
@@ -99,9 +168,10 @@ async function walkIndexHtml(directory: string, results: string[] = []): Promise
   return results;
 }
 
+/** The working tree's inputs: routes, partials, data files and the generator's module graph. */
 export async function listManifestStampInputs(): Promise<string[]> {
-  const routes = await walkIndexHtml(ROOT);
-  return [...new Set([...routes, ...EXTRA_INPUTS])].sort();
+  const pages = await walkIndexHtml(ROOT);
+  return [...new Set([...pages, ...DATA_INPUTS, ...moduleGraph(readWorktreeMany)])].sort();
 }
 
 export const EXPRESSION_MANIFEST_RELATIVE = 'public/js/generated/spw-expressions.js';
@@ -172,14 +242,23 @@ export function expressionStampFromText(text: string | null | undefined): string
   return text?.match(/sourceStamp:\s*'([a-f0-9]{64})'/)?.[1] || null;
 }
 
-/** Inputs as the git index holds them: tracked routes plus the extra inputs that are staged. */
-export function listStagedManifestStampInputs(indexPaths: readonly string[]): string[] {
-  const extras = new Set<string>(EXTRA_INPUTS);
+/**
+ * Inputs as the git index holds them: tracked routes and partials, the data
+ * files, and `codeInputs` (the generator's module graph read from the index).
+ */
+export function listStagedManifestStampInputs(indexPaths: readonly string[], codeInputs: readonly string[] = []): string[] {
+  const named = new Set<string>([...DATA_INPUTS, ...codeInputs]);
   return [...new Set(indexPaths.filter((relativePath) => {
-    if (extras.has(relativePath)) return true;
+    if (named.has(relativePath)) return true;
+    if (isPartialInput(relativePath)) return true;
     if (shouldIgnoreValidationPath(relativePath)) return false;
     return relativePath === 'index.html' || relativePath.endsWith('/index.html');
   }))].sort();
+}
+
+/** The staged input list, with the module graph walked through the git index. */
+function stagedInputs(indexPaths: readonly string[]): string[] {
+  return listStagedManifestStampInputs(indexPaths, moduleGraph(readStagedMany));
 }
 
 /** path → staged blob, read in one `git cat-file --batch` pass. */
@@ -222,8 +301,7 @@ function listIndexPaths(): string[] {
 }
 
 /** The stamp of the routes a commit would record, read from the git index. */
-export function computeStagedManifestSourceStamp(): string {
-  const inputs = listStagedManifestStampInputs(listIndexPaths());
+export function computeStagedManifestSourceStamp(inputs = stagedInputs(listIndexPaths())): string {
   const blobs = readStagedBlobs(inputs);
   return stampFromEntries(inputs.filter((relativePath) => blobs.has(relativePath))
     .map((relativePath) => ({ path: relativePath, content: blobs.get(relativePath) as Buffer })));
@@ -240,20 +318,46 @@ export function evaluateStagedManifest({
   touchesIndex,
   stagedStamp,
   indexStamp,
+  movedBy = [],
 }: {
   touchesInputs: boolean;
   touchesIndex: boolean;
   stagedStamp: string;
   indexStamp: string | null;
+  movedBy?: readonly string[];
 }): { ok: boolean; reason: string } {
   if (!touchesInputs && !touchesIndex) return { ok: true, reason: 'no manifest inputs staged' };
   if (indexStamp && indexStamp === stagedStamp) {
     return { ok: true, reason: 'the search index this commit records matches the routes it records' };
   }
+  const shown = movedBy.slice(0, 4);
+  const more = movedBy.length - shown.length;
+  const moved = shown.length ? ` (staged inputs that move it: ${shown.join(', ')}${more > 0 ? ` and ${more} more` : ''})` : '';
   return {
     ok: false,
-    reason: 'the search index this commit records was not built from the routes it records; run npm run manifest:staged, which builds from what is staged and leaves other sessions\' unstaged pages out',
+    reason: `the search index this commit records was not built from the routes it records${moved}; run npm run manifest:staged, which builds from what is staged and leaves other sessions' unstaged pages out, then commit again`,
   };
+}
+
+/** A stamp from the sidecar's text, else from an older index that carried it inside. */
+export function recordedStamp(sidecarText: string | null | undefined, indexText: string | null | undefined): string | null {
+  if (sidecarText) {
+    try {
+      const parsed = JSON.parse(sidecarText) as { sourceStamp?: unknown };
+      if (typeof parsed.sourceStamp === 'string' && parsed.sourceStamp) return parsed.sourceStamp;
+    } catch {
+      // Unreadable sidecar: fall through to the index.
+    }
+  }
+  return sourceStampFromIndexText(indexText);
+}
+
+/** The stamp the git index records for the search index. */
+function stagedRecordedStamp(): string | null {
+  const sidecar = gitShow(`:${SEARCH_INDEX_STAMP_RELATIVE}`);
+  if (sidecar) return recordedStamp(sidecar.toString('utf8'), null);
+  const index = gitShow(`:${SEARCH_INDEX_RELATIVE}`);
+  return recordedStamp(null, index ? index.toString('utf8') : null);
 }
 
 /**
@@ -265,9 +369,8 @@ export function evaluateStagedManifest({
 export async function explainManifestDrift(): Promise<{ stagedConsistent: boolean; unstaged: string[] }> {
   const indexPaths = listIndexPaths();
   const tracked = new Set(indexPaths);
-  const stagedText = gitShow(`:${SEARCH_INDEX_RELATIVE}`);
-  const indexStamp = sourceStampFromIndexText(stagedText ? stagedText.toString('utf8') : '');
-  const stagedConsistent = Boolean(indexStamp) && indexStamp === computeStagedManifestSourceStamp();
+  const indexStamp = stagedRecordedStamp();
+  const stagedConsistent = Boolean(indexStamp) && indexStamp === computeStagedManifestSourceStamp(stagedInputs(indexPaths));
   const inputs = await listManifestStampInputs();
   const changed = spawnSync('git', ['diff', '--name-only', '-z', '--', ...inputs], { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
   const unstaged = new Set(changed.status === 0 ? changed.stdout.split('\0').filter(Boolean) : []);
@@ -320,12 +423,16 @@ export function sourceStampFromIndexText(text: string | null | undefined): strin
 }
 
 export async function readCommittedSourceStamp(): Promise<string | null> {
-  try {
-    return sourceStampFromIndexText(await fs.readFile(SEARCH_INDEX_PATH, 'utf8'));
-  } catch (error) {
-    if (isEnoent(error)) return null;
-    throw error;
-  }
+  const read = async (file: string): Promise<string | null> => {
+    try {
+      return await fs.readFile(file, 'utf8');
+    } catch (error) {
+      if (isEnoent(error)) return null;
+      throw error;
+    }
+  };
+  const sidecar = await read(SEARCH_INDEX_STAMP_PATH);
+  return recordedStamp(sidecar, sidecar ? null : await read(SEARCH_INDEX_PATH));
 }
 
 export async function readManifestCacheStamp(): Promise<{ sourceStamp: string | null; verifiedAt: string | null }> {
@@ -371,21 +478,34 @@ function stagedNames(): string[] {
   return result.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
 }
 
+/** Whether a staged path could be an input at all; most commits stage none and skip the walk. */
+function mayBeInput(relativePath: string): boolean {
+  return relativePath.endsWith('index.html')
+    || isPartialInput(relativePath)
+    || /\.(?:m?js|cjs)$/.test(relativePath);
+}
+
 export async function checkStagedManifestStamp(): Promise<{ ok: boolean; reason: string }> {
   const staged = new Set(stagedNames());
-  const indexPaths = listIndexPaths();
-  const inputs = listStagedManifestStampInputs(indexPaths);
-  const touchesInputs = inputs.some((relativePath) => staged.has(relativePath));
-  const touchesIndex = staged.has(SEARCH_INDEX_RELATIVE);
+  const touchesIndex = staged.has(SEARCH_INDEX_RELATIVE) || staged.has(SEARCH_INDEX_STAMP_RELATIVE);
+  let movedBy: string[] = [];
+  let inputs: string[] = [];
+  if (touchesIndex || [...staged].some(mayBeInput)) {
+    inputs = stagedInputs(listIndexPaths());
+    movedBy = inputs.filter((relativePath) => staged.has(relativePath));
+  }
+  const touchesInputs = movedBy.length > 0;
   let search: { ok: boolean; reason: string };
   if (!touchesInputs && !touchesIndex) {
     search = evaluateStagedManifest({ touchesInputs, touchesIndex, stagedStamp: '', indexStamp: null });
   } else {
-    const stagedText = gitShow(`:${SEARCH_INDEX_RELATIVE}`);
-    const stagedHead = stagedText ? stagedText.subarray(0, 512).toString('utf8') : '';
-    const stagedMatch = stagedHead.match(/"sourceStamp":"([a-f0-9]{64})"/);
-    const indexStamp = stagedMatch ? stagedMatch[1] : sourceStampFromIndexText(stagedText ? stagedText.toString('utf8') : '');
-    search = evaluateStagedManifest({ touchesInputs, touchesIndex, stagedStamp: computeStagedManifestSourceStamp(), indexStamp });
+    search = evaluateStagedManifest({
+      touchesInputs,
+      touchesIndex,
+      stagedStamp: computeStagedManifestSourceStamp(inputs),
+      indexStamp: stagedRecordedStamp(),
+      movedBy,
+    });
   }
   if (!search.ok) return search;
 

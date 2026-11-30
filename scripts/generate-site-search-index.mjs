@@ -13,13 +13,13 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-import { computeManifestSourceStamp, writeManifestCacheStamp } from './lib/manifest-stamp.mjs';
+import { SEARCH_INDEX_STAMP_PATH, computeManifestSourceStamp, writeManifestCacheStamp } from './lib/manifest-stamp.mjs';
 import { buildRouteRuntimeManifest } from './typed/site-contracts/index.mjs';
 import { COMPONENT_FIXTURES } from '../public/js/kernel/component-fixtures.js';
 import { REGION_ECOLOGY_FIXTURES } from '../public/js/kernel/region-ecology-fixtures.js';
-import { componentSearchEntries } from './lib/visual-capture-plan.mjs';
+import { componentSearchEntries } from './lib/component-search-entries.mjs';
 import { partialName, readLivingTerms } from './lib/living-terms.mjs';
-import { closeOfHost, copyUnitPlaces } from './lib/page-copy-audit.mjs';
+import { closeOfHost, copyUnitPlaces } from './lib/copy-unit-markup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -551,10 +551,11 @@ export async function generateSiteSearchIndex({ output = OUTPUT, stamp = output 
   const terms = buildTermEntries(readLivingTerms({ root: ROOT }), { knownRoutes: new Set(routeByPath.keys()) });
 
   const sourceStamp = await computeManifestSourceStamp();
-  // No clock in the committed file: the same routes give the same bytes, so
-  // sessions that regenerate from the same pages cannot disagree about it.
+  // No clock and no stamp in the committed index: the same routes give the
+  // same bytes, so sessions that regenerate from the same pages cannot
+  // disagree, and a change that moves only the stamp leaves this file alone.
+  // The stamp goes in its own small file beside it.
   const payload = {
-    sourceStamp,
     version: 2,
     routeCount: routes.length,
     componentCount: components.length,
@@ -575,8 +576,11 @@ export async function generateSiteSearchIndex({ output = OUTPUT, stamp = output 
 
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, `${JSON.stringify(payload)}\n`, 'utf8');
-  // A trial write elsewhere (--out) leaves the committed index's stamp alone.
-  if (stamp) await writeManifestCacheStamp(sourceStamp);
+  // A trial write elsewhere (--out) leaves the committed stamp and the cache alone.
+  if (stamp) {
+    await fs.writeFile(SEARCH_INDEX_STAMP_PATH, `${JSON.stringify({ sourceStamp })}\n`, 'utf8');
+    await writeManifestCacheStamp(sourceStamp);
+  }
   return payload;
 }
 

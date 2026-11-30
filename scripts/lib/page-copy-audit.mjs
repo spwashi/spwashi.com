@@ -28,6 +28,17 @@ import {
 } from './chrome-headless-harness.mjs';
 import { renderTemplate } from '../template.mjs';
 import { listSourceRouteFiles } from '../typed/sitemap/topology.mjs';
+import {
+  ATTR_RUN,
+  COPY_UNIT_START_RE,
+  closeOfHost,
+  copyUnitPlaces,
+  decodeSpwAttr,
+  readSpwAttr,
+} from './copy-unit-markup.mjs';
+
+// Pure copy-unit markup lives in its own module; this audit still offers it.
+export { closeOfHost, copyUnitPlaces, decodeSpwAttr, readSpwAttr };
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const PRETEXT_CDN = 'https://esm.sh/@chenglou/pretext?bundle';
@@ -49,8 +60,6 @@ const BLOCK_RE = /<(h1|h2|h3|h4|p|li|blockquote|figcaption|dt|dd)(?:\s[^>]*)?>([
 
 // Start-tag attribute run that steps over quoted values whole, so a Spw
 // capsule such as (route)<part> inside an attribute does not end the tag.
-const ATTR_RUN = String.raw`(?:[^>"']|"[^"]*"|'[^']*')*`;
-const COPY_UNIT_START_RE = new RegExp(String.raw`<([a-z][a-z0-9]*)\b(${ATTR_RUN}?data-spw-copy-unit\s*=\s*"[^"]+"${ATTR_RUN})>`, 'gi');
 const HOOK_LEDE_HOST_RE = new RegExp(String.raw`<([a-z][a-z0-9]*)\b(${ATTR_RUN}?\bclass\s*=\s*"[^"]*\bhook-lede\b[^"]*"${ATTR_RUN})>([\s\S]*?)<\/\1>`, 'gi');
 const EXPRESSION_HOST_RE = new RegExp(String.raw`<([a-z][a-z0-9]*)\b(${ATTR_RUN}?data-spw-semantic-expression\s*=\s*"[^"]+"${ATTR_RUN})>([\s\S]*?)<\/\1>`, 'gi');
 const MAIN_RE = new RegExp(String.raw`<main\b${ATTR_RUN}>([\s\S]*?)<\/main>`, 'i');
@@ -102,21 +111,7 @@ export function classifyExpressionShape(expression = '') {
   return 'other';
 }
 
-export function decodeSpwAttr(value = '') {
-  return String(value || '')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&amp;/gi, '&');
-}
 
-export function readSpwAttr(attrs = '', name) {
-  const key = String(name || '').replace(/^data-spw-/i, '');
-  if (!key) return '';
-  const match = new RegExp(`data-spw-${key}\\s*=\\s*"([^"]*)"`, 'i').exec(String(attrs));
-  return match ? decodeSpwAttr(match[1].trim()) : '';
-}
 
 export function readSemanticExpression(attrs = '') {
   return readSpwAttr(attrs, 'semantic-expression');
@@ -156,19 +151,6 @@ export function extractPageMeta(html = '') {
   };
 }
 
-// Index of the close tag that balances an open host, or -1. Counting depth
-// lets a unit hold other units (home.hook.lede around home.hook.lede.atlas)
-// and same-name children without ending at the first inner close.
-export function closeOfHost(html, tag, from) {
-  const tagRe = new RegExp(String.raw`<(/?)${tag}\b${ATTR_RUN}>`, 'gi');
-  tagRe.lastIndex = from;
-  let depth = 1;
-  for (let match = tagRe.exec(html); match; match = tagRe.exec(html)) {
-    depth += match[1] ? -1 : 1;
-    if (depth === 0) return match.index;
-  }
-  return -1;
-}
 
 // Copy-unit hosts in document order, each with the unit it nests inside.
 // A nested unit reads its parent's expression unless it carries its own.
@@ -203,20 +185,6 @@ function walkCopyUnitHosts(main) {
   return hosts;
 }
 
-/**
- * Copy units that are also places: a key on a host with an id, in document
- * order, with the offset of the host's start tag. Search reads these so a
- * typed key lands on its sentence.
- */
-export function copyUnitPlaces(html = '') {
-  return [...String(html).matchAll(COPY_UNIT_START_RE)]
-    .map((match) => ({
-      copyUnit: readSpwAttr(match[2], 'copy-unit'),
-      id: /\sid\s*=\s*"([^"]+)"/.exec(match[2])?.[1] || '',
-      at: match.index,
-    }))
-    .filter((unit) => unit.copyUnit && unit.id);
-}
 
 // A parent's own copy is what its nested units do not hold, so each string
 // is voiced once, by the innermost unit that carries it.

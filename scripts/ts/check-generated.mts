@@ -19,6 +19,7 @@ const GENERATED_TS_GROUPS: GeneratedGroup[] = [
     label: 'copy-manifests',
     paths: [
       'public/data/site-search-index.json',
+      'public/data/site-search-index.stamp.json',
       'public/js/generated/spw-expressions.js',
     ],
   },

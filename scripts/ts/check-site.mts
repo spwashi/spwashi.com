@@ -86,7 +86,7 @@ export async function main(): Promise<void> {
     if (drift.stagedConsistent && drift.unstaged.length) {
       console.log(`  manifest-stamp: the staged index matches the staged routes; unstaged edits move the stamp: ${drift.unstaged.slice(0, 6).join(', ')}${drift.unstaged.length > 6 ? ` (+${drift.unstaged.length - 6})` : ''} — whoever commits them runs npm run manifest:staged`);
     } else {
-      failures.push(`[manifest-stamp] search index is ${stamp.indexStatus}; run npm run manifest:staged (or npm run manifest when no other session has pages open) and commit public/data/site-search-index.json and public/js/generated/spw-expressions.js if they moved`);
+      failures.push(`[manifest-stamp] search index is ${stamp.indexStatus}; run npm run manifest:staged (or npm run manifest when no other session has pages open) and commit public/data/site-search-index.json, its stamp beside it and public/js/generated/spw-expressions.js if they moved`);
       console.log(`  manifest-stamp: committed=${stamp.committedStamp ? stamp.committedStamp.slice(0, 12) : 'none'} live=${stamp.liveStamp.slice(0, 12)}`);
     }
   }
