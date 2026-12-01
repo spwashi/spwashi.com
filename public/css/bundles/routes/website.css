@@ -2420,133 +2420,46 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 }
 
 /* ==========================================================================
-   Operators, geometry, optics, and pocket expressions on material
-   /design/materials/ bench (experimental, 2026-09-19; geometry/pocket 2026-12-01)
-   An operator is a force; the material owns its corner, edge, optics, and press
-   answer. Scoped to page_design_materials until approved in a browser.
+   Pocket-expression probe on /design/materials/ (2026-12-01)
+   Per-material corners, optics, and chip intents now live in effects/material.css.
+   This block keeps only the static bench's prose-overlap probe and pocket tokens.
    See .spw/conventions/material-physics.spw#geometry_and_pocket_expressions
    ========================================================================== */
 
-:where(body[data-spw-page-seed="page_design_materials"]) :where(.spw-panel[data-spw-metamaterial]) {
-  border-radius: var(--shape-surface, var(--component-radius));
-}
-
-/* paper absorbs: cut square, warm fiber edge, no blur, opaque cut index slip */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="paper"]) {
-  --shape-surface: 2px;
-  --component-radius: 2px;
-  --shape-control: 2px;
-  --spw-control-radius: 2px;
-  --spw-paper-corner: 2px;
-  --material-transmission: 0;
-  --material-specular: 0.04;
-  --material-blur: 0px;
-  --operator-chip-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 9%, var(--material-surface-matte, var(--surface-matte, #f7f4ee)));
-  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 12%, transparent);
-  --operator-chip-shadow-intent: inset 0 1px 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent);
-  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, var(--material-surface-matte, var(--surface-matte, #f7f4ee)));
   --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 96%, rgba(215, 193, 160, 0.16));
   --material-pocket-border: color-mix(in oklab, var(--material-line, rgba(14, 18, 20, 0.16)) 82%, rgba(120, 92, 64, 0.18));
   --material-pocket-shadow: 0 1px 2px color-mix(in oklab, var(--material-ink, #161c1d) 8%, transparent);
 }
 
-/* glass returns: softened pane, specular top rim, frosted opaque pocket core */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="glass"]) {
-  --shape-surface: 12px;
-  --component-radius: 12px;
-  --shape-control: 10px;
-  --spw-control-radius: 10px;
-  --spw-paper-corner: 10px;
-  --material-transmission: 0.18;
-  --material-specular: 0.42;
-  --material-blur: 10px;
-  --operator-chip-bg-intent: linear-gradient(180deg, color-mix(in srgb, #fff 46%, transparent), color-mix(in srgb, #fff 8%, transparent));
-  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 26%, #fff);
-  --operator-chip-shadow-intent: inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent), 0 1px 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent);
-  --operator-chip-hover-bg-intent: linear-gradient(180deg, color-mix(in srgb, #fff 60%, transparent), color-mix(in srgb, #fff 14%, transparent));
   --material-pocket-bg: linear-gradient(180deg, color-mix(in oklab, var(--material-surface-strong, #fff) 95%, transparent), color-mix(in oklab, var(--material-surface-matte, #f7f4ee) 93%, transparent));
   --material-pocket-border: color-mix(in oklab, var(--specular-soft, #fff) 55%, var(--material-line, rgba(14, 18, 20, 0.16)));
-  --material-pocket-shadow: inset 0 1px 0 color-mix(in srgb, #fff 76%, transparent), 0 4px 12px color-mix(in oklab, var(--material-ink, #161c1d) 10%, transparent);
+  --material-pocket-shadow: inset 0 1px 0 color-mix(in srgb, var(--specular, #fff) 76%, transparent), 0 4px 12px color-mix(in oklab, var(--material-ink, #161c1d) 10%, transparent);
 }
 
-/* matte holds: flat hairline, architectural corners, zero blur or specular */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="matte"]) {
-  --shape-surface: 5px;
-  --component-radius: 5px;
-  --shape-control: 4px;
-  --spw-control-radius: 4px;
-  --spw-paper-corner: 4px;
-  --material-transmission: 0;
-  --material-specular: 0;
-  --material-blur: 0px;
-  --operator-chip-bg-intent: transparent;
-  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 30%, var(--material-line, var(--line, rgba(14, 18, 20, 0.14))));
-  --operator-chip-shadow-intent: none;
-  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 6%, transparent);
   --material-pocket-bg: var(--material-surface-matte-strong, #fcf9f3);
   --material-pocket-border: color-mix(in oklab, var(--material-ink-matte, #161c1d) 24%, transparent);
   --material-pocket-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte, #161c1d) 10%, transparent);
 }
 
-/* field charges: staged ground, high capacitance, halo on active slot only */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="field"]) {
-  --shape-surface: 8px;
-  --component-radius: 8px;
-  --shape-control: 6px;
-  --spw-control-radius: 6px;
-  --spw-paper-corner: 6px;
-  --material-transmission: 0.06;
-  --material-specular: 0.16;
-  --material-blur: 0px;
-  --operator-chip-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 16%, transparent);
-  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 48%, transparent);
-  --operator-chip-shadow-intent: 0 0 0 3px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent), 0 0 12px color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
-  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 24%, transparent);
   --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 90%, var(--active-op-color, var(--teal)) 10%);
   --material-pocket-border: color-mix(in oklab, var(--active-op-color, var(--teal)) 44%, var(--material-line, rgba(14, 18, 20, 0.14)));
   --material-pocket-shadow: 0 0 0 1px color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, transparent), 0 4px 14px color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, transparent);
 }
 
-/* bioplastic transmits: molded round, pill controls, opaque veil + prime rim */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="bioplastic"]) {
-  --shape-surface: 16px;
-  --component-radius: 16px;
-  --shape-control: var(--radius-pill, 999px);
-  --spw-control-radius: var(--radius-pill, 999px);
-  --spw-paper-corner: var(--radius-pill, 999px);
-  --material-transmission: 0.12;
-  --material-specular: 0.24;
-  --material-blur: 4px;
-  --operator-chip-bg-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 14%, color-mix(in srgb, #fff 30%, transparent));
-  --operator-chip-border-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 28%, transparent);
-  --operator-chip-shadow-intent: inset 0 0 0 1px color-mix(in srgb, #fff 40%, transparent);
-  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 22%, color-mix(in srgb, #fff 30%, transparent));
   --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 90%, var(--material-prime-color, var(--teal)) 10%);
   --material-pocket-border: color-mix(in oklab, var(--material-prime-color, var(--teal)) 34%, transparent);
-  --material-pocket-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 48%, transparent), 0 2px 8px color-mix(in oklab, var(--material-prime-color, var(--teal)) 10%, transparent);
+  --material-pocket-shadow: inset 0 0 0 1px color-mix(in srgb, var(--specular, #fff) 48%, transparent), 0 2px 8px color-mix(in oklab, var(--material-prime-color, var(--teal)) 10%, transparent);
 }
 
-/* ledger rules: square record, no side walls on chips or pocket strip */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="ledger"]) {
-  --shape-surface: 0px;
-  --component-radius: 0px;
-  --shape-control: 0px;
-  --spw-control-radius: 0px;
-  --spw-paper-corner: 0px;
-  --material-transmission: 0;
-  --material-specular: 0.02;
-  --material-blur: 0px;
-  --operator-chip-bg-intent: linear-gradient(0deg, color-mix(in srgb, var(--active-op-color, var(--teal)) 55%, transparent) 0 2px, transparent 2px);
-  --operator-chip-border-intent: transparent;
-  --operator-chip-shadow-intent: none;
-  --operator-chip-hover-bg-intent: linear-gradient(0deg, color-mix(in srgb, var(--active-op-color, var(--teal)) 80%, transparent) 0 2px, color-mix(in srgb, var(--active-op-color, var(--teal)) 6%, transparent) 2px);
   --material-pocket-bg: var(--material-surface-matte, #f7f4ee);
   --material-pocket-border: color-mix(in oklab, var(--material-prime-color, var(--teal)) 36%, var(--material-line, rgba(14, 18, 20, 0.14)));
   --material-pocket-shadow: none;
-}
-
-:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="ledger"]) .spw-chip {
-  border-inline-width: 0;
 }
 
 /* Pocket expression over reading prose — static bench probe (2026-12-01) */

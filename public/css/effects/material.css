@@ -377,7 +377,37 @@
   }
 }
 
+/* Explicit metamaterial hosts own their surface corner, control corner, optics,
+   and operator-chip intents (promoted from /design/materials/ bench, 2026-12-01).
+   See .spw/conventions/material-physics.spw#geometry_and_pocket_expressions */
+:where(
+  .spw-frame,
+  .frame-card,
+  .media-card,
+  .operator-card,
+  :is(.spw-panel, .frame-panel),
+  .mode-panel,
+  .design-material-specimen
+):where(
+  [data-spw-metamaterial="matte"],
+  [data-spw-metamaterial="paper"],
+  [data-spw-metamaterial="bioplastic"],
+  [data-spw-metamaterial="ledger"],
+  [data-spw-metamaterial="field"],
+  [data-spw-metamaterial="glass"]
+) {
+  border-radius: var(--shape-surface, var(--component-radius));
+}
+
 :where([data-spw-metamaterial="matte"]) {
+  --shape-surface: 5px;
+  --component-radius: 5px;
+  --shape-control: 4px;
+  --spw-control-radius: 4px;
+  --spw-paper-corner: 4px;
+  --material-transmission: 0;
+  --material-specular: 0;
+  --material-blur: 0px;
   --material-local-background:
     linear-gradient(
       180deg,
@@ -386,6 +416,10 @@
     );
   --material-local-border-color: color-mix(in oklab, var(--material-line) 92%, var(--material-prime-color) 8%);
   --material-local-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 8%, transparent);
+  --operator-chip-bg-intent: transparent;
+  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 30%, var(--material-line, var(--line, rgba(14, 18, 20, 0.14))));
+  --operator-chip-shadow-intent: none;
+  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 6%, transparent);
   /* Matte as the clear contrast safeguard: use strong ink for primary text by default.
      This fulfills the surface_material_contract for dense reading, forms, inspection. */
   color: var(--material-ink-matte-strong, var(--ink-on-matte-strong, var(--material-ink-matte)));
@@ -414,16 +448,48 @@
 }
 
 :where([data-spw-metamaterial="paper"]) {
+  --shape-surface: 2px;
+  --component-radius: 2px;
+  --shape-control: 2px;
+  --spw-control-radius: 2px;
+  --spw-paper-corner: 2px;
+  --material-transmission: 0;
+  --material-specular: 0.04;
+  --material-blur: 0px;
   --material-local-background: color-mix(in oklab, var(--material-surface) 96%, rgba(215, 193, 160, 0.12));
   --material-local-border-color: color-mix(in oklab, var(--material-line) 82%, rgba(120, 92, 64, 0.08));
+  --operator-chip-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 9%, var(--material-surface-matte, var(--surface-matte, #f7f4ee)));
+  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 12%, transparent);
+  --operator-chip-shadow-intent: inset 0 1px 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent);
+  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, var(--material-surface-matte, var(--surface-matte, #f7f4ee)));
 }
 
 :where([data-spw-metamaterial="bioplastic"]) {
+  --shape-surface: 16px;
+  --component-radius: 16px;
+  --shape-control: var(--radius-pill, 999px);
+  --spw-control-radius: var(--radius-pill, 999px);
+  --spw-paper-corner: var(--radius-pill, 999px);
+  --material-transmission: 0.12;
+  --material-specular: 0.24;
+  --material-blur: 4px;
   --material-local-background: color-mix(in oklab, var(--material-surface) 94%, var(--material-prime-color) 6%);
   --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 22%, var(--material-line));
+  --operator-chip-bg-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 14%, color-mix(in srgb, var(--specular, #fff) 30%, transparent));
+  --operator-chip-border-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 28%, transparent);
+  --operator-chip-shadow-intent: inset 0 0 0 1px color-mix(in srgb, var(--specular, #fff) 40%, transparent);
+  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 22%, color-mix(in srgb, var(--specular, #fff) 30%, transparent));
 }
 
 :where([data-spw-metamaterial="ledger"]) {
+  --shape-surface: 0px;
+  --component-radius: 0px;
+  --shape-control: 0px;
+  --spw-control-radius: 0px;
+  --spw-paper-corner: 0px;
+  --material-transmission: 0;
+  --material-specular: 0.02;
+  --material-blur: 0px;
   --material-local-background:
     linear-gradient(
       180deg,
@@ -432,9 +498,25 @@
     ),
     var(--material-surface-matte);
   --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 22%, var(--material-line));
+  --operator-chip-bg-intent: linear-gradient(0deg, color-mix(in srgb, var(--active-op-color, var(--teal)) 55%, transparent) 0 2px, transparent 2px);
+  --operator-chip-border-intent: transparent;
+  --operator-chip-shadow-intent: none;
+  --operator-chip-hover-bg-intent: linear-gradient(0deg, color-mix(in srgb, var(--active-op-color, var(--teal)) 80%, transparent) 0 2px, color-mix(in srgb, var(--active-op-color, var(--teal)) 6%, transparent) 2px);
+}
+
+:where([data-spw-metamaterial="ledger"]) :where(.spw-chip) {
+  border-inline-width: 0;
 }
 
 :where([data-spw-metamaterial="field"]) {
+  --shape-surface: 8px;
+  --component-radius: 8px;
+  --shape-control: 6px;
+  --spw-control-radius: 6px;
+  --spw-paper-corner: 6px;
+  --material-transmission: 0.06;
+  --material-specular: 0.16;
+  --material-blur: 0px;
   --material-local-background:
     radial-gradient(
       circle at 14% 18%,
@@ -447,6 +529,10 @@
       var(--material-surface) 100%
     );
   --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 16%, var(--material-line));
+  --operator-chip-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 16%, transparent);
+  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 48%, transparent);
+  --operator-chip-shadow-intent: 0 0 0 3px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent), 0 0 12px color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
+  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 24%, transparent);
 }
 
 :where([data-spw-metamaterial="signal"]) {
@@ -455,6 +541,14 @@
 }
 
 :where([data-spw-metamaterial="glass"]) {
+  --shape-surface: 12px;
+  --component-radius: 12px;
+  --shape-control: 10px;
+  --spw-control-radius: 10px;
+  --spw-paper-corner: 10px;
+  --material-transmission: 0.18;
+  --material-specular: 0.42;
+  --material-blur: 10px;
   --material-local-background:
     linear-gradient(
       180deg,
@@ -465,6 +559,10 @@
   --material-local-shadow:
     var(--material-shadow-rest),
     var(--material-highlight-inset);
+  --operator-chip-bg-intent: linear-gradient(180deg, color-mix(in srgb, var(--specular, #fff) 46%, transparent), color-mix(in srgb, var(--specular, #fff) 8%, transparent));
+  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 26%, var(--specular-soft, #fff));
+  --operator-chip-shadow-intent: inset 0 1px 0 color-mix(in srgb, var(--specular, #fff) 70%, transparent), 0 1px 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent);
+  --operator-chip-hover-bg-intent: linear-gradient(180deg, color-mix(in srgb, var(--specular, #fff) 60%, transparent), color-mix(in srgb, var(--specular, #fff) 14%, transparent));
 }
 
 /* A traced card keeps the gesture sheen, and the material names the light. */
@@ -499,27 +597,102 @@
   }
 }
 
-/* Site utility and satchel (floating chrome) participate in material definition/tunability.
-   When they carry data-spw-metamaterial (synced from global base or local), their surfaces use the
-   current glass/matte/contrast treatment. This audits consistency: utilities/satchel now mind the
-   same material contract as frames, specimens, notices. Tap/hold/drag on them are attentional gestures
-   that should feel the material physics (e.g. no blur on matte, strong ink for legibility). */
-:where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel)[data-spw-metamaterial="matte"] {
-  background: var(--material-surface-matte);
+/* Floating chrome and pocket expressions participate in the metamaterial contract.
+   Reading comes first: every floating surface takes an opaque enough ground that
+   underlying prose cannot bleed through, while inheriting the active material's
+   corner, edge, and optics (explicit [data-spw-metamaterial] or html base).
+   See .spw/conventions/material-physics.spw#geometry_and_pocket_expressions */
+:where(
+  html[data-spw-base-metamaterial="matte"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="matte"]
+) {
+  background: var(--material-surface-matte-strong, var(--material-surface-matte));
+  border-color: color-mix(in oklab, var(--material-ink-matte) 22%, transparent);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 10%, transparent);
   color: var(--material-ink-matte-strong);
   backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
-:where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel)[data-spw-metamaterial="glass"] {
-  background: var(--material-surface);
-  color: var(--material-ink);
+
+:where(
+  html[data-spw-base-metamaterial="paper"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="paper"]
+) {
+  background: color-mix(in oklab, var(--material-surface-matte-strong, var(--material-surface)) 96%, rgba(215, 193, 160, 0.16));
+  border-color: color-mix(in oklab, var(--material-line) 82%, rgba(120, 92, 64, 0.18));
+  border-radius: 2px;
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--material-ink) 8%, transparent);
+  color: var(--material-ink-strong, var(--material-ink));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
+
+:where(
+  html[data-spw-base-metamaterial="field"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="field"]
+) {
+  background: color-mix(in oklab, var(--material-surface-matte-strong, var(--material-surface)) 92%, var(--material-prime-color) 8%);
+  border-color: color-mix(in oklab, var(--material-prime-color) 42%, var(--material-line));
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--material-prime-color) 14%, transparent), 0 4px 14px color-mix(in oklab, var(--material-prime-color) 14%, transparent);
+  color: var(--material-ink-strong, var(--material-ink));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:where(
+  html[data-spw-base-metamaterial="bioplastic"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="bioplastic"]
+) {
+  background: color-mix(in oklab, var(--material-surface-matte-strong, var(--material-surface)) 90%, var(--material-prime-color) 10%);
+  border-color: color-mix(in oklab, var(--material-prime-color) 34%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--specular, #fff) 48%, transparent), 0 2px 8px color-mix(in oklab, var(--material-prime-color) 10%, transparent);
+  color: var(--material-ink-strong, var(--material-ink));
+}
+
+:where(
+  html[data-spw-base-metamaterial="ledger"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="ledger"]
+) {
+  background: var(--material-surface-matte);
+  border-color: color-mix(in oklab, var(--material-prime-color) 36%, var(--material-line));
+  border-inline-width: 0;
+  border-radius: 0px;
+  box-shadow: none;
+  color: var(--material-ink-strong, var(--material-ink));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:where(
+  html[data-spw-base-metamaterial="glass"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="glass"]
+) {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--material-surface-strong) 95%, transparent),
+      color-mix(in oklab, var(--material-surface-matte) 93%, transparent)
+    );
+  border-color: color-mix(in oklab, var(--specular-soft, white) 52%, var(--material-line));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--specular, white) 72%, transparent),
+    var(--material-shadow-rest);
+  color: var(--material-ink-strong, var(--material-ink));
+}
+
 @supports (backdrop-filter: blur(1px)) {
   :where(html:not([data-spw-filters="off"])) :where(
+    html[data-spw-base-metamaterial="glass"] :where(.spw-shell-utility-row, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
     .spw-shell-utility-row[data-spw-metamaterial="glass"],
-    .spw-state-inspector__panel[data-spw-metamaterial="glass"]
+    .spw-state-inspector__panel[data-spw-metamaterial="glass"],
+    .spw-cauldron-chip[data-spw-metamaterial="glass"],
+    .spw-section-handle-shell[data-spw-metamaterial="glass"]
   ) {
-    backdrop-filter: blur(var(--material-blur-soft));
-    -webkit-backdrop-filter: blur(var(--material-blur-soft));
+    backdrop-filter: blur(var(--material-blur-soft)) saturate(1.06);
+    -webkit-backdrop-filter: blur(var(--material-blur-soft)) saturate(1.06);
   }
 }
 
