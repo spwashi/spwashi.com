@@ -1558,61 +1558,225 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 }
 
 /* ==========================================================================
-   Operators on material — /design/materials/ bench (experimental, 2026-09-19)
-   An operator is a force; the material is what the surface does with it.
-   The chip consumes --operator-chip-*-intent (handles/operators/
-   sigils-and-chips.css); each material sets them here, on this route only.
-   Promotion: once the six readings are approved in a browser, these blocks
-   move to effects/material.css beside each material's tokens.
-   See .spw/conventions/material-physics.spw#operators_on_material
+   Operators, geometry, optics, and pocket expressions on material
+   /design/materials/ bench (experimental, 2026-09-19; geometry/pocket 2026-12-01)
+   An operator is a force; the material owns its corner, edge, optics, and press
+   answer. Scoped to page_design_materials until approved in a browser.
+   See .spw/conventions/material-physics.spw#geometry_and_pocket_expressions
    ========================================================================== */
 
-/* paper absorbs: the press sinks into the fiber; soft ink fill, no return */
+:where(body[data-spw-page-seed="page_design_materials"]) :where(.spw-panel[data-spw-metamaterial]) {
+  border-radius: var(--shape-surface, var(--component-radius));
+}
+
+/* paper absorbs: cut square, warm fiber edge, no blur, opaque cut index slip */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="paper"]) {
+  --shape-surface: 2px;
+  --component-radius: 2px;
+  --shape-control: 2px;
+  --spw-control-radius: 2px;
+  --spw-paper-corner: 2px;
+  --material-transmission: 0;
+  --material-specular: 0.04;
+  --material-blur: 0px;
   --operator-chip-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 9%, var(--material-surface-matte, var(--surface-matte, #f7f4ee)));
   --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 12%, transparent);
   --operator-chip-shadow-intent: inset 0 1px 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent);
   --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, var(--material-surface-matte, var(--surface-matte, #f7f4ee)));
+  --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 96%, rgba(215, 193, 160, 0.16));
+  --material-pocket-border: color-mix(in oklab, var(--material-line, rgba(14, 18, 20, 0.16)) 82%, rgba(120, 92, 64, 0.18));
+  --material-pocket-shadow: 0 1px 2px color-mix(in oklab, var(--material-ink, #161c1d) 8%, transparent);
 }
 
-/* glass returns: a specular edge at the top; the force comes back as highlight */
+/* glass returns: softened pane, specular top rim, frosted opaque pocket core */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="glass"]) {
+  --shape-surface: 12px;
+  --component-radius: 12px;
+  --shape-control: 10px;
+  --spw-control-radius: 10px;
+  --spw-paper-corner: 10px;
+  --material-transmission: 0.18;
+  --material-specular: 0.42;
+  --material-blur: 10px;
   --operator-chip-bg-intent: linear-gradient(180deg, color-mix(in srgb, #fff 46%, transparent), color-mix(in srgb, #fff 8%, transparent));
   --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 26%, #fff);
   --operator-chip-shadow-intent: inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent), 0 1px 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent);
   --operator-chip-hover-bg-intent: linear-gradient(180deg, color-mix(in srgb, #fff 60%, transparent), color-mix(in srgb, #fff 14%, transparent));
+  --material-pocket-bg: linear-gradient(180deg, color-mix(in oklab, var(--material-surface-strong, #fff) 95%, transparent), color-mix(in oklab, var(--material-surface-matte, #f7f4ee) 93%, transparent));
+  --material-pocket-border: color-mix(in oklab, var(--specular-soft, #fff) 55%, var(--material-line, rgba(14, 18, 20, 0.16)));
+  --material-pocket-shadow: inset 0 1px 0 color-mix(in srgb, #fff 76%, transparent), 0 4px 12px color-mix(in oklab, var(--material-ink, #161c1d) 10%, transparent);
 }
 
-/* matte holds: flat; the chip reads as printed, nothing raised */
+/* matte holds: flat hairline, architectural corners, zero blur or specular */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="matte"]) {
+  --shape-surface: 5px;
+  --component-radius: 5px;
+  --shape-control: 4px;
+  --spw-control-radius: 4px;
+  --spw-paper-corner: 4px;
+  --material-transmission: 0;
+  --material-specular: 0;
+  --material-blur: 0px;
   --operator-chip-bg-intent: transparent;
   --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 30%, var(--material-line, var(--line, rgba(14, 18, 20, 0.14))));
   --operator-chip-shadow-intent: none;
   --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 6%, transparent);
+  --material-pocket-bg: var(--material-surface-matte-strong, #fcf9f3);
+  --material-pocket-border: color-mix(in oklab, var(--material-ink-matte, #161c1d) 24%, transparent);
+  --material-pocket-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte, #161c1d) 10%, transparent);
 }
 
-/* field charges: a halo gathers around the chip; the medium is already energetic */
+/* field charges: staged ground, high capacitance, halo on active slot only */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="field"]) {
+  --shape-surface: 8px;
+  --component-radius: 8px;
+  --shape-control: 6px;
+  --spw-control-radius: 6px;
+  --spw-paper-corner: 6px;
+  --material-transmission: 0.06;
+  --material-specular: 0.16;
+  --material-blur: 0px;
   --operator-chip-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 16%, transparent);
   --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 48%, transparent);
   --operator-chip-shadow-intent: 0 0 0 3px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent), 0 0 12px color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
   --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 24%, transparent);
+  --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 90%, var(--active-op-color, var(--teal)) 10%);
+  --material-pocket-border: color-mix(in oklab, var(--active-op-color, var(--teal)) 44%, var(--material-line, rgba(14, 18, 20, 0.14)));
+  --material-pocket-shadow: 0 0 0 1px color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, transparent), 0 4px 14px color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, transparent);
 }
 
-/* bioplastic transmits: the prime color shows through as a tint; the chip is a window */
+/* bioplastic transmits: molded round, pill controls, opaque veil + prime rim */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="bioplastic"]) {
+  --shape-surface: 16px;
+  --component-radius: 16px;
+  --shape-control: var(--radius-pill, 999px);
+  --spw-control-radius: var(--radius-pill, 999px);
+  --spw-paper-corner: var(--radius-pill, 999px);
+  --material-transmission: 0.12;
+  --material-specular: 0.24;
+  --material-blur: 4px;
   --operator-chip-bg-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 14%, color-mix(in srgb, #fff 30%, transparent));
   --operator-chip-border-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 28%, transparent);
   --operator-chip-shadow-intent: inset 0 0 0 1px color-mix(in srgb, #fff 40%, transparent);
   --operator-chip-hover-bg-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 22%, color-mix(in srgb, #fff 30%, transparent));
+  --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 90%, var(--material-prime-color, var(--teal)) 10%);
+  --material-pocket-border: color-mix(in oklab, var(--material-prime-color, var(--teal)) 34%, transparent);
+  --material-pocket-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 48%, transparent), 0 2px 8px color-mix(in oklab, var(--material-prime-color, var(--teal)) 10%, transparent);
 }
 
-/* ledger rules: a baseline under the chip and no frame; the force is recorded, not staged */
+/* ledger rules: square record, no side walls on chips or pocket strip */
 :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="ledger"]) {
+  --shape-surface: 0px;
+  --component-radius: 0px;
+  --shape-control: 0px;
+  --spw-control-radius: 0px;
+  --spw-paper-corner: 0px;
+  --material-transmission: 0;
+  --material-specular: 0.02;
+  --material-blur: 0px;
   --operator-chip-bg-intent: linear-gradient(0deg, color-mix(in srgb, var(--active-op-color, var(--teal)) 55%, transparent) 0 2px, transparent 2px);
   --operator-chip-border-intent: transparent;
   --operator-chip-shadow-intent: none;
   --operator-chip-hover-bg-intent: linear-gradient(0deg, color-mix(in srgb, var(--active-op-color, var(--teal)) 80%, transparent) 0 2px, color-mix(in srgb, var(--active-op-color, var(--teal)) 6%, transparent) 2px);
+  --material-pocket-bg: var(--material-surface-matte, #f7f4ee);
+  --material-pocket-border: color-mix(in oklab, var(--material-prime-color, var(--teal)) 36%, var(--material-line, rgba(14, 18, 20, 0.14)));
+  --material-pocket-shadow: none;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="ledger"]) .spw-chip {
+  border-inline-width: 0;
+}
+
+/* Pocket expression over reading prose — static bench probe (2026-12-01) */
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe {
+  display: grid;
+  grid-template-rows: auto auto;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px dashed color-mix(in oklab, var(--material-line, currentColor) 70%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__prose {
+  grid-area: 1 / 1 / 3 / 2;
+  margin: 0;
+  padding-block-end: 1.55rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--material-ink-soft, var(--ink-soft));
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__bar {
+  grid-area: 2 / 1 / 3 / 2;
+  align-self: end;
+  z-index: 1;
+  padding: 0.32rem 0.55rem;
+  border: 1px solid var(--material-pocket-border, var(--material-line));
+  border-radius: var(--shape-control, 6px);
+  background: var(--material-pocket-bg, var(--material-surface-matte-strong));
+  box-shadow: var(--material-pocket-shadow, none);
+  color: var(--material-ink-strong, var(--material-ink));
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="ledger"]) .material-pocket-probe__bar {
+  border-inline-width: 0;
+  padding-inline: 0.25rem;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  :where(html:not([data-spw-filters="off"])) :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="glass"]) .material-pocket-probe__bar {
+    backdrop-filter: blur(var(--material-blur, 10px)) saturate(1.06);
+    -webkit-backdrop-filter: blur(var(--material-blur, 10px)) saturate(1.06);
+  }
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__expr {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.04rem;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.78rem;
+  font-variant-ligatures: no-contextual;
+  font-variant-numeric: slashed-zero tabular-nums;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__op {
+  color: var(--op-value-color, var(--active-op-color, var(--teal)));
+  font-weight: 700;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__open {
+  color: var(--objective-brace-color, hsl(188 46% 31%));
+  font-weight: 600;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__close {
+  color: var(--subjective-brace-color, hsl(342 38% 35%));
+  font-weight: 600;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__proj {
+  color: var(--op-concept-color, var(--material-ink-soft));
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__slot {
+  display: inline-block;
+  padding: 0 0.24rem;
+  margin-inline: 0.08rem;
+  border: 1px solid var(--operator-chip-border-intent, transparent);
+  border-radius: var(--shape-control, 4px);
+  background: var(--operator-chip-bg-intent, transparent);
+  box-shadow: var(--operator-chip-shadow-intent, none);
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__slot:is(:hover, :focus-visible) {
+  background: var(--operator-chip-hover-bg-intent, var(--operator-chip-bg-intent));
+  outline: 2px solid color-mix(in oklab, var(--active-op-color, var(--teal)) 55%, transparent);
+  outline-offset: 1px;
 }
 
 /* ==========================================================================
