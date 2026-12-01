@@ -1188,6 +1188,21 @@ export const VIEWPORT_STILL_WANDERS = Object.freeze([
       'public/css/routes/surfaces/play.css',
     ]),
   }),
+  Object.freeze({
+    id: 'materials-opening',
+    fixtureId: 'materials-bench',
+    label: 'Metamaterials bench opening',
+    specimenRoute: '/design/materials/',
+    selector: '#metamaterial-attributes',
+    layoutScenarios: Object.freeze(['pocket', 'broadsheet']),
+    wonder: 'Six owned metamaterials should read apart by corner, edge, optics, and pocket-expression ground at both phone and desktop widths.',
+    captureValue: 'The /design/materials/ bench: six material panels with operator rows and pocket-expression prose probes.',
+    sourceFiles: Object.freeze([
+      'design/materials/index.html',
+      'public/css/effects/material.css',
+      'public/css/routes/surfaces/design.css',
+    ]),
+  }),
 ]);
 
 export function getViewportStillRecipe(id) {
