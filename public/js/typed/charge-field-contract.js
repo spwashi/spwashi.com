@@ -251,3 +251,38 @@ export function groundSalienceToken(rawStore = {}, token, now = Date.now(), poli
     delete store[String(token).trim()];
     return store;
 }
+/** Tally signed valence (+1 credits, -1 spends, 0 neutral) and discharge kinds across receipts. */
+export function summarizeValenceBalance(records = []) {
+    let credits = 0;
+    let spends = 0;
+    let neutral = 0;
+    const byKind = {
+        release: 0,
+        transfer: 0,
+        ground: 0,
+        project: 0,
+    };
+    for (const record of records || []) {
+        if (!record || typeof record !== 'object')
+            continue;
+        const sign = Number(record.valence ?? 0);
+        if (sign > 0)
+            credits += 1;
+        else if (sign < 0)
+            spends += 1;
+        else
+            neutral += 1;
+        const kind = record.dischargeKind || record.kind || '';
+        if (kind === 'release' || kind === 'transfer' || kind === 'ground' || kind === 'project') {
+            byKind[kind] += 1;
+        }
+    }
+    return Object.freeze({
+        credits,
+        spends,
+        neutral,
+        net: credits - spends,
+        total: credits + spends + neutral,
+        byKind: Object.freeze(byKind),
+    });
+}

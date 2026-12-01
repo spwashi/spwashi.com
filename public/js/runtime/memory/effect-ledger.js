@@ -15,6 +15,10 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
+import {
+  resolveOperatorValence,
+  summarizeValenceBalance,
+} from '/public/js/kernel/charge-field-contract.js';
 import { writeRuntimeDatasetValues } from '/public/js/kernel/dom-contracts.js';
 import { guardCall } from '/public/js/kernel/dom-render.js';
 import {
@@ -26,6 +30,7 @@ import {
 
 const LEDGER_KEY = STORAGE_KEYS.EFFECT_LEDGER;
 const MAX_EFFECTS = 60;
+const MAX_SESSION_DISCHARGES = 60;
 /** Fallback when --spw-effect-pulse-duration is unavailable (matches --duration-ceremonial). */
 const PULSE_MS_FALLBACK = 720;
 
@@ -39,6 +44,7 @@ export const EFFECT_LEDGER_CONTRACT = Object.freeze({
     reward: 'spw:discovery-reward',
     cast: 'spell:cast',
     decomposed: 'spell:decomposed',
+    discharged: 'charge:discharged',
     collection: 'spw:collection-achievement',
     rewardUi: 'spw:reward-unlocked',
   }),
@@ -175,6 +181,12 @@ function projectLedgerState(entries, options = {}) {
  * Mirror shape: SpwEffectEntry in types/spw.d.ts.
  */
 function record(kind, detail = {}) {
+  const carrier = String(detail.carrier || detail.operator || '').trim();
+  const valence = detail.valence === -1 || detail.valence === 0 || detail.valence === 1
+    ? detail.valence
+    : (carrier ? resolveOperatorValence(carrier) : 0);
+  const dischargeKind = detail.dischargeKind || '';
+  const snippet = detail.snippet ? String(detail.snippet) : '';
   const entry = {
     kind,
     label: detail.label || detail.title || kind,
@@ -182,6 +194,10 @@ function record(kind, detail = {}) {
     rewardKind: detail.rewardKind || '',
     path: window.location.pathname,
     at: Date.now(),
+    valence,
+    ...(dischargeKind ? { dischargeKind } : {}),
+    ...(carrier ? { carrier } : {}),
+    ...(snippet ? { snippet } : {}),
   };
   const entries = [entry, ...readLedger()];
   if (!writeLedger(entries)) return entry;
@@ -197,6 +213,7 @@ function normalizeKindFromDetail(fallback, detail = {}) {
 
 export function initEffectLedger() {
   const unsubs = [];
+  const sessionDischarges = [];
   // Resolve the authored duration once per mount. Reading computed style for
   // every recorded effect would force needless style resolution on the hot path.
   pulseDurationMs = readEffectPulseDurationMs();
@@ -213,12 +230,46 @@ export function initEffectLedger() {
   unsubs.push(() => document.removeEventListener('spw:discovery-reward', onReward));
 
   unsubs.push(bus.on('spell:cast', guardCall(
-    (event) => record('spell-cast', {
-      label: 'Spell cast',
-      summary: event?.detail?.snippet ? 'Composed state serialized as a replayable extension.' : '',
-      ...event?.detail,
-    }),
+    (event) => {
+      const detail = event?.detail || {};
+      const carrier = detail.operator || detail.carrier || 'integration';
+      const valence = detail.valence === -1 || detail.valence === 0 || detail.valence === 1
+        ? detail.valence
+        : resolveOperatorValence(carrier);
+      return record('spell-cast', {
+        label: 'Spell cast',
+        summary: detail.snippet ? 'Composed state serialized as a replayable extension.' : '',
+        dischargeKind: 'project',
+        carrier,
+        valence,
+        ...detail,
+      });
+    },
     'effect-ledger:cast',
+    { silent: true },
+  )));
+
+  unsubs.push(bus.on('charge:discharged', guardCall(
+    (event) => {
+      const detail = event?.detail || {};
+      const entry = {
+        kind: detail.kind || 'release',
+        dischargeKind: detail.kind || 'release',
+        valence: detail.valence === -1 || detail.valence === 0 || detail.valence === 1
+          ? detail.valence
+          : 0,
+        carrier: detail.carrier || null,
+        source: detail.source || 'charge',
+        capacitance: Number.isFinite(Number(detail.capacitance)) ? Number(detail.capacitance) : 1,
+        snippet: detail.snippet || null,
+        at: Date.now(),
+      };
+      sessionDischarges.unshift(entry);
+      if (sessionDischarges.length > MAX_SESSION_DISCHARGES) {
+        sessionDischarges.length = MAX_SESSION_DISCHARGES;
+      }
+    },
+    'effect-ledger:discharged',
     { silent: true },
   )));
 
@@ -259,8 +310,14 @@ export function initEffectLedger() {
 
   window.spwEffects = {
     list: () => readLedger(),
+    discharges: () => sessionDischarges.slice(),
+    balance: () => Object.freeze({
+      ledger: summarizeValenceBalance(readLedger()),
+      session: summarizeValenceBalance(sessionDischarges),
+    }),
     contract: () => EFFECT_LEDGER_CONTRACT,
     clear() {
+      sessionDischarges.length = 0;
       writeLedger([]);
       projectLedgerState([], { reason: 'ledger-clear' });
       bus.emit(EFFECT_LEDGER_CONTRACT.events.cleared, {});
@@ -268,6 +325,7 @@ export function initEffectLedger() {
   };
 
   return () => {
+    sessionDischarges.length = 0;
     if (pulseTimer) {
       window.clearTimeout(pulseTimer);
       pulseTimer = 0;

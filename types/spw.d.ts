@@ -302,6 +302,10 @@ export interface SpwEffectEntry {
   rewardKind: string;
   path: string;
   at: number;
+  valence?: -1 | 0 | 1;
+  dischargeKind?: 'release' | 'transfer' | 'ground' | 'project' | '';
+  carrier?: string;
+  snippet?: string;
 }
 
 /** The transdimensional chip payload: the invariant a chip carries across

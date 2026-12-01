@@ -5,6 +5,7 @@ import {
   unmountChargeField,
   describeChargeFieldState,
 } from '/public/js/runtime/physics/charge-field.js';
+import { initEffectLedger } from '/public/js/runtime/memory/effect-ledger.js';
 import {
   PHASE_INTENSITY,
   OPERATOR_DISCHARGE,
@@ -366,4 +367,67 @@ test('salience leaks by half-life, pins hold against leak, ground zeroes, and th
   bounded = depositSalienceToken(bounded, 'c', 2, t0 + 20, smallPolicy);
   bounded = depositSalienceToken(bounded, 'd', 9, t0 + 30, smallPolicy);
   assert.deepEqual(Object.keys(bounded).sort(), ['a', 'b', 'd'], 'evicts lowest unpinned token while keeping pinned');
+});
+
+test('effect ledger records cast receipts with signed valence and balances session discharges', () => {
+  const originalSet = window.setTimeout;
+  const originalClear = window.clearTimeout;
+  const originalStyle = document.documentElement.style;
+  const originalStorage = globalThis.localStorage;
+  const styles = new Map();
+  const mem = new Map();
+  window.setTimeout = () => 1;
+  window.clearTimeout = () => {};
+  document.documentElement.style = {
+    setProperty: (key, value) => styles.set(key, value),
+    getPropertyValue: (key) => styles.get(key) || '',
+    removeProperty: (key) => styles.delete(key),
+  };
+  globalThis.localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+  const actionEl = Object.assign(new HTMLElement(), { dataset: { spwOperator: 'action' }, closest: () => actionEl });
+  const wonderEl = Object.assign(new HTMLElement(), { dataset: { spwOperator: 'wonder' }, closest: () => wonderEl });
+  let teardownLedger = null;
+  try {
+    initChargeField();
+    teardownLedger = initEffectLedger();
+
+    document.dispatchEvent(new CustomEvent('spw:spell:cast', {
+      detail: { snippet: '*cauldron[study]{paper, glass}<quest>' },
+    }));
+    document.dispatchEvent(new CustomEvent('spw:brace:discharged', { detail: { element: actionEl } }));
+    document.dispatchEvent(new CustomEvent('spw:brace:discharged', { detail: { element: wonderEl } }));
+
+    const entries = window.spwEffects.list();
+    assert.equal(entries.length, 1, 'transient brace discharges do not flood the durable ledger');
+    assert.equal(entries[0].kind, 'spell-cast');
+    assert.equal(entries[0].dischargeKind, 'project');
+    assert.equal(entries[0].valence, 1);
+    assert.equal(entries[0].snippet, '*cauldron[study]{paper, glass}<quest>');
+
+    const balance = window.spwEffects.balance();
+    assert.equal(balance.ledger.credits, 1);
+    assert.equal(balance.ledger.net, 1);
+    assert.equal(balance.ledger.byKind.project, 1);
+    assert.equal(balance.session.credits, 2);
+    assert.equal(balance.session.spends, 1);
+    assert.equal(balance.session.net, 1);
+    assert.equal(balance.session.byKind.project, 1);
+    assert.equal(balance.session.byKind.release, 2);
+
+    window.spwEffects.clear();
+    assert.equal(window.spwEffects.list().length, 0);
+    assert.equal(window.spwEffects.discharges().length, 0);
+    assert.equal(window.spwEffects.balance().session.total, 0);
+  } finally {
+    teardownLedger?.();
+    unmountChargeField();
+    window.setTimeout = originalSet;
+    window.clearTimeout = originalClear;
+    document.documentElement.style = originalStyle;
+    globalThis.localStorage = originalStorage;
+  }
 });
