@@ -1,0 +1,252 @@
+# Metamaterials, charge-model progress, and germs review direction
+# (2026-12-01) — cache
+#
+# Seven commits moved metamaterials from paint-only tokens into geometry,
+# optics, and opaque pocket-chrome grounds, registered owned-material bench
+# fixtures for germs, and wired the first three charge-model upgrades:
+# spell:cast project discharge with signed valence and surface capacitance,
+# salience half-life with pin/ground ceilings, and effect-ledger valence
+# balance. A full pass over the 129-germ ledger, four 2026-11-29 pocket
+# stills, and a live 2026-12-01 /design/materials/ germs capture surfaces
+# both visual wins and capture/kin defects that set the next direction.
+
+#>metamaterials_charge_germs_2026_12
+#:cache #!metamaterials #!charge #!germs #!direction
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = ^direction[metamaterials, charge, germs]{geometry, discharge, salience, capture, kin}<next_slice>
+
+summary = #[
+  `Metamaterial geometry, optics, chip intents, and opaque-ground pocket
+    chrome now live in public/css/effects/material.css for all six materials
+    (matte, paper, bioplastic, ledger, field, glass), staged on
+    /design/materials/ and registered as owned-material fixtures for germs.`,
+  `The charge runtime now discharges on spell:cast (project discharge),
+    carries 1-to-1 signed operator valence, scales charge timing by region
+    and material surface capacitance, bridges brace phases without
+    downgrading active states, decays expression salience on a 13-day
+    half-life with pin/ground controls, and tracks signed valence balance in
+    effect-ledger.`,
+  `Live /design/materials/ stills prove 2 px paper, 12 px glass, 5 px matte,
+    and 0 px side-wall-free ledger geometry side by side, while catching a
+    faintly semi-transparent ledger pocket bar, a 16-nav vs 2-nav hash
+    grouping waste, and a 3x3 tiled compositor artifact on reused scrolled
+    page targets.`,
+  `Across the 129-germ ledger, 128 of 129 still lack an owned material,
+    raw operator aliases split kin graphs (probe/wonder, object/integration,
+    ref/potential, address/frame), 48 germs have zero kin, and 18-recipes-hook
+    captured blank white.`,
+][reg=set]
+
+contents = #[
+  ~"./metamaterials-charge-germs-2026-12.spw#landed",
+  ~"./metamaterials-charge-germs-2026-12.spw#germs_review",
+  ~"./metamaterials-charge-germs-2026-12.spw#direction",
+  ~"./metamaterials-charge-germs-2026-12.spw#checks",
+][reg=set]
+
+^"landed"{
+  ~#note: "Seven commits on main (2026-12-01); working tree clean before this cache."
+  l1 = .{
+    slice = `metamaterial geometry and pocket-expression prime`
+    owner = `@material_physics`
+    changed = `six material profiles (corners, borders, optics, chip intents), three CSS blockers, bench-to-shared promotion rules, and four harvestable wonders`
+  }[reg=facet]
+  l2 = .{
+    slice = `metamaterial bench and pocket-expression probes`
+    owner = `@materials_bench + @design_css`
+    changed = `six panel specimens on /design/materials/ with pocket-expression prose probes and semantic panel ids (#material-paper..#material-ledger)`
+  }[reg=facet]
+  l3 = .{
+    slice = `shared metamaterial geometry, optics, and floating chrome grounds`
+    owner = `@material_css`
+    changed = `re-bound --shape-surface, --component-radius, --shape-control, --spw-control-radius, --spw-paper-corner, optics, ledger side-wall-free chips, and opaque floating-chrome grounds for all six materials (explicit host and html base)`
+  }[reg=facet]
+  l4 = .{
+    slice = `owned metamaterial germs fixtures and opening still`
+    owner = `@region_fixtures + @recipes`
+    changed = `registered materials-bench hub, six owned-material panel cluster fixtures (cssOwner effects/material.css), and materials-opening wander still`
+  }[reg=facet]
+  l5 = .{
+    slice = `spell:cast discharge, signed valence, brace bridging, surface capacitance`
+    owner = `@charge_contract + @charge_field`
+    changed = `moved OPERATOR_DISCHARGE beside signed OPERATOR_VALENCE, wired spell:cast project discharge receipts, non-downgrading brace:armed/charged/sustained bridging, and region/material capacitance timing scale`
+  }[reg=facet]
+  l6 = .{
+    slice = `expression salience half-life, pin, ground, and store ceilings`
+    owner = `@charge_contract + @expression_resonance`
+    changed = `13-day half-life decay, ceiling 60, maxTokens 256, pruneFloor 0.25, registered spw-expression-salience key, and pinSalience / groundSalience helpers`
+  }[reg=facet]
+  l7 = .{
+    slice = `effect-ledger signed valence balance and cast receipts`
+    owner = `@charge_contract + @effect_ledger`
+    changed = `durable spell-cast entries now carry valence, dischargeKind, carrier, and snippet; bounded 60-entry charge:discharged session ring; window.spwEffects.discharges() and balance()`
+  }[reg=facet]
+}[reg=facet]
+
+^"germs_review"{
+  ~#note: "Readings from the 129-germ ledger (2026-11-29), four pocket stills, and a live 2026-12-01 /design/materials/ capture (15-51-17--44f8da)."
+  gr_001 = .{
+    kind = `visual_win`
+    seen = `01-page-design--materials.jpg (broadsheet) cleanly differentiates 2 px paper corners, 12 px rounded glass, and 5 px matte; 05-material-ledger.jpg (pocket) renders crisp square ledger geometry, top accent rule, side-wall-free ledger chips, and rounded bioplastic above ruled ledger`
+  }[reg=facet]
+  gr_002 = .{
+    kind = `visual_polish`
+    seen = `05-material-ledger.jpg shows --material-pocket-bg on the ledger pocket bar slightly semi-transparent (0.94 alpha matte) so prose ghosts faintly behind the top hairline, and the bar sits tight against the panel bottom; ACTIONS/SLOT anatomy labels from design.css also appear inside bench panels`
+  }[reg=facet]
+  gr_003 = .{
+    kind = `capture_defect`
+    seen = `02-material-bioplastic.jpg, 03-material-field.jpg, and 07-material-paper.jpg produced a 3x3 tiled compositor artifact and wrong-Y clip (~24 s each) when reusing an open page target across scrolled #material-* hashes; 05-material-ledger.jpg captured cleanly in 10 s right after target recycling`
+  }[reg=facet]
+  gr_004 = .{
+    kind = `capture_plan_defect`
+    seen = `giving each panel fixture a distinct hash in specimenRoute (/design/materials/#material-paper) forced 16 separate navigations instead of 2 per viewport, and #metamaterial-attributes (materials-bench) hit cdp-timeout at pocket`
+  }[reg=facet]
+  gr_005 = .{
+    kind = `kin_defect`
+    seen = `germs.json records raw data-spw-operator aliases (probe 6 vs wonder 1, object 2 vs integration 4, ref 1 vs potential 24, address 6 vs frame 16), splitting kin graphs across spellings of the same operator; 48 of 129 germs currently have zero kin`
+  }[reg=facet]
+  gr_006 = .{
+    kind = `corpus_baseline`
+    seen = `128 of 129 ledger germs still have ownMaterial: null; 129/129 have canopy: null; 120/129 have tempo: null; 98/129 lean on scripts; 70/129 carry contain: layout style; 71/129 claim both ::before and ::after; 72/129 carry no authored Spw line`
+  }[reg=facet]
+  gr_007 = .{
+    kind = `still_regressions`
+    seen = `2026-11-29 pocket stills: 18-recipes-hook.jpg is blank white; 07-about-opening.jpg shows dashed runtime-attribute hairlines (@constants dc_006), a tall 2x2 faint-dot lens switch, and an inline living-term box splitting the single word I onto line 1; 21-frame-card.jpg and 23-tuning-strip.jpg read cleanly`
+  }[reg=facet]
+}[reg=facet]
+
+^"direction"{
+  ~#note: "Ranked next slices. One operation per patch; verify before promoting."
+  d1 = .{
+    rank = `1`
+    slice = `collapse /design/materials/ fixture routes and fix scrolled target tiling`
+    owner = `@region_fixtures + @capture_plan + @snapshots`
+    move = `drop #material-* hashes from the six panel fixtures' specimenRoute (keep selector: '#material-*') so 16 navs collapse to 2; diagnose why reused scrolled page targets tile 3x3 and why 18-recipes-hook went blank`
+    check = `npm run visual:germs -- --ids=materials-bench,material-paper,material-glass,material-matte,material-field,material-bioplastic,material-ledger`
+  }[reg=facet]
+  d2 = .{
+    rank = `2`
+    slice = `canonicalize operator aliases in germ kin computation`
+    owner = `@germs_lib`
+    move = `normalize raw data-spw-operator values through canonical operator types (probe->wonder, object->integration, ref->potential, address->frame) before indexing germ kin`
+    check = `node --test scripts/tests/visual-capture-germs.test.mjs`
+  }[reg=facet]
+  d3 = .{
+    rank = `3`
+    slice = `seal ledger pocket-bar ground opacity and probe clearance`
+    owner = `@material_css + @design_css`
+    move = `raise floating/pocket ledger background to 100% opaque surface mix so underlying prose never ghosts behind the top rule, and give .material-pocket-probe bottom clearance`
+    check = `npm run build:css && npm run check:css`
+  }[reg=facet]
+  d4 = .{
+    rank = `4`
+    slice = `surface kept-charge and valence balance in the existing satchel/console`
+    owner = `@effect_ledger + @expression_resonance`
+    move = `render window.spwEffects.balance(), recent discharges(), and pinSalience/groundSalience controls inside existing cauldron/satchel chrome without adding a route or data-spw-* family (@charge_space a2_kept_charge_view)`
+    check = `npm run check:runtime`
+  }[reg=facet]
+  d5 = .{
+    rank = `5`
+    slice = `unify data-spw-charge vocabulary and relax whimsy hover paint on role-governed chips`
+    owner = `@charge_field + @whimsy_css`
+    move = `coordinate the four CSS data-spw-charge vocabularies into one phase contract (@charge_space p0_one_vocabulary) and stop ornament/whimsy.css hover border/bg overrides from masking role-governed chip intents`
+    check = `npm run check:local && npm run visual:checks`
+  }[reg=facet]
+  d6 = .{
+    rank = `6`
+    slice = `clean up opening-still typography and dashed runtime hairlines`
+    owner = `@constants + @germs_audit`
+    move = `prevent inline living-term boxes from stranding a single-letter pronoun on /about/, resolve dc_006 dashed runtime-attribute hairlines, and tighten the 2x2 lens-switch look`
+    check = `npm run visual:checks -- --ids=about-opening`
+  }[reg=facet]
+}[reg=facet]
+
+^"checks"{
+  c1 = `all seven /design/materials/ fixtures capture at pocket and broadsheet in one route navigation per viewport with zero 3x3 tiled clips`
+  c2 = `germs.json kin counts merge probe/wonder, object/integration, ref/potential, and address/frame under canonical operator types`
+  c3 = `05-material-ledger.jpg shows zero prose ghosting behind the ledger pocket bar`
+  c4 = `npm run check:local and node --test scripts/tests/charge-field.test.mjs stay green after each slice`
+}[reg=facet]
+
+#>wonder_capture_tile_compositor
+?["Why do reused scrolled page targets tile 3x3 while a freshly recycled target captures cleanly?"]{
+  #:depth #!tooling ~#lens(diagnostic)
+  ~#with: @snapshots @pipeline @region_fixtures
+  ~#hypothesis: "Hash-scrolling an existing page target leaves Chromium's captureBeyondViewport compositor surface misaligned with the clip origin, whereas a fresh target or scroll-without-hash aligns."
+  ~#tension: "Dropping hashes fixes the 16-nav waste, but scrolled clip alignment on long routes must stay honest even within a single navigation."
+  ~#expect: "After dropping #material-* hashes from specimenRoute, all six panel stills capture in one navigation with matching Y-origins and zero 3x3 tiling."
+  ~#probe(run)
+  !probe{ "Drop #material-* from region-ecology-fixtures.ts specimenRoute and re-run visual:germs on the materials bench." }
+  $%[capture.nav_count, capture.tile_artifacts, capture.clip_match]
+}
+
+#>wonder_germs_operator_alias_kin
+?["How many zero-kin germs reconnect once operator aliases canonicalize before kin matching?"]{
+  #:depth #!semantic ~#lens(measurement)
+  ~#with: @germs_lib @germs_audit
+  ~#hypothesis: "Canonicalizing probe/object/ref/address to wonder/integration/potential/frame heals cross-route operator kin without changing any HTML."
+  ~#tension: "Authored alias spellings are useful for audit:operator-controls, so the germ may want canonical operator for kin while noting raw spelling only on mismatch."
+  ~#expect: "Zero-kin count drops and probe/wonder, object/integration, ref/potential, address/frame stop appearing as separate kin buckets."
+  ~#probe(run)
+  !probe{ "Normalize operator types in visual-capture-germs.mjs and diff kin counts across germs.json." }
+  $%[germs.zero_kin, germs.alias_buckets, germs.cross_route_kin]
+}
+
+#>wonder_kept_charge_entry_surface
+?["Where should signed valence balance and salience pin/ground live so readers feel discharge without new chrome?"]{
+  #:depth #!interaction ~#lens(design)
+  ~#with: @charge_space @effect_ledger @expression_resonance
+  ~#hypothesis: "Inside the existing satchel/state inspector drawer as one compact balance line and per-token pin/ground affordance, with zero new floating chrome."
+  ~#tension: "Charge is ambient physics; too much numeric telemetry turns a tactile circuit into a dashboard."
+  ~#expect: "One compact signed balance summary (+charge / -discharge / net) plus pin/ground toggle satisfies a2_kept_charge_view without increasing floating chrome height."
+  ~#probe(inspect)
+  !probe{ "Inspect state-inspector and satchel slots while casting spells and reading window.spwEffects.balance()." }
+  $%[charge.balance_legibility, chrome.footprint, salience.control]
+}
+
+# About this file.
+operation = "cache"
+fixity = "experimental"
+source = `Session arc 2026-12-01 (0bca9209e..370b32d34), 129-germ ledger (2026-11-29), and live /design/materials/ germs run 2026-12-01 15-51-17--44f8da.`
+
+# Handles: conventions and sibling caches.
+@material_physics: ~"../conventions/material-physics.spw"
+@pipeline: ~"../conventions/component-capture-pipeline.spw"
+@charge_space: ~"./charge-across-semantic-space-2026-11.spw"
+@germs_audit: ~"./component-assumptions-and-germs-2026-11.spw"
+@constants: ~"./design-constants-and-realities-2026-11.spw"
+
+# Handles: materials and CSS.
+@materials_bench: ~"../../design/materials/index.html"
+@material_css: ~"../../public/css/effects/material.css"
+@design_css: ~"../../public/css/routes/surfaces/design.css"
+@whimsy_css: ~"../../public/css/ornament/whimsy.css"
+
+# Handles: charge runtime.
+@charge_contract: ~"../../public/ts/charge-field-contract.ts"
+@charge_field: ~"../../public/js/runtime/physics/charge-field.js"
+@expression_resonance: ~"../../public/js/runtime/expression/expression-resonance.js"
+@effect_ledger: ~"../../public/js/runtime/memory/effect-ledger.js"
+
+# Handles: capture and germs.
+@region_fixtures: ~"../../public/ts/region-ecology-fixtures.ts"
+@recipes: ~"../../scripts/lib/viewport-still-recipes.mjs"
+@capture_plan: ~"../../scripts/lib/visual-capture-plan.mjs"
+@snapshots: ~"../../scripts/component-snapshots.mjs"
+@germs_lib: ~"../../scripts/lib/visual-capture-germs.mjs"
+
+dispatch: .{
+  materials = @material_css
+  bench = @materials_bench
+  charge = @charge_field
+  salience = @expression_resonance
+  ledger = @effect_ledger
+  fixtures = @region_fixtures
+  germs = @germs_lib
+  snapshots = @snapshots
+}[reg=facet]
+
+>>[2026-12-01 16:02] cache — landed seven commits across metamaterial geometry/pocket-chrome, owned germs fixtures, spell:cast discharge/valence/capacitance, salience half-life/pin/ground, and effect-ledger valence balance; reviewed 129 ledger germs plus live /design/materials/ stills; cached six ranked next slices led by fixture route grouping, compositor tiling, operator alias kin normalization, and ledger pocket-bar opacity.

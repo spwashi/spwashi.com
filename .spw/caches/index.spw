@@ -183,6 +183,7 @@
 @design_constants_and_realities_2026_11: ~"./design-constants-and-realities-2026-11.spw"  # audit: which reality re-binds each design constant (material, light, body, room, motion, reading, role); materials bind paint only, geometry is literal scatter (80 control heights, 156 pill radii), optics follow the theme pack, and runtime-written description paints through four presence selectors, the role edge widest
 @arrival_and_volatility_2026_11: ~"./arrival-and-volatility-2026-11.spw"  # audit: what moves after first paint and who owns it (header grid, flourish pack pseudo-elements, region-state containment on inline links, descriptive writes); pocket header shift fixed; declared fixity-tier stable changes size more often than untiered; eleven undeclared writes the arrival sensor cannot see
 @component_assumptions_and_germs_2026_11: ~"./component-assumptions-and-germs-2026-11.spw"  # audit: component assumptions read through the germ beside each page, region and component still; subjects are mostly runtime description (median 158 written attributes), inherit glass from the root, and speak in the profiler's fallback voice; the capture's own assumptions failed in four places (handle clip dead since September, lazy frames sliding stills blank, a truncated JSON plan, a 40 px floor), three fixed
+@metamaterials_charge_germs_2026_12: ~"./metamaterials-charge-germs-2026-12.spw"  # cache: seven-commit arc across metamaterial geometry/optics/pocket-chrome, owned bench fixtures, spell:cast discharge/valence/capacitance, salience half-life/pin/ground, and effect-ledger valence balance; 129-germ ledger plus live /design/materials/ review; six ranked next slices led by capture tiling/nav grouping, operator alias kin canonicalization, and ledger pocket-bar opacity
 
 operation = "align"
 fixity = "tending"
@@ -306,6 +307,7 @@ fixity = "tending"
   design_constants_and_realities_2026_11 = @design_constants_and_realities_2026_11
   arrival_and_volatility_2026_11 = @arrival_and_volatility_2026_11
   component_assumptions_and_germs_2026_11 = @component_assumptions_and_germs_2026_11
+  metamaterials_charge_germs_2026_12 = @metamaterials_charge_germs_2026_12
 }[reg=facet]
 
 ^"cache_rules"{
