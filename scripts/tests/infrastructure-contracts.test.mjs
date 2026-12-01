@@ -67,6 +67,7 @@ import {
   describeCycleEdges,
   findChunkCycles,
   foldChunkCycles,
+  minifyPublicJsModuleSource,
   semanticPackIdForDefinition,
 } from '../typed/build/index.mjs';
 
@@ -95,8 +96,38 @@ test('design catalog line lookup indexes each source once without line drift', (
 test('design catalog scans authored CSS and ignores generated build copies', () => {
   assert.equal(shouldIgnoreRelativePath('dist-vite/assets/site.js'), true);
   assert.equal(shouldIgnoreRelativePath('public/css/bundles/core.css'), true);
+  assert.equal(shouldIgnoreRelativePath('public/js/generated/spw-expressions.js'), true);
+  assert.equal(shouldIgnoreRelativePath('public/js/typed/charge-field-contract.js'), true);
+  assert.equal(shouldIgnoreRelativePath('design/components/captures/runs/2026-11-29/germs.json'), true);
+  assert.equal(shouldIgnoreRelativePath('workers/factshift-center/assets/index.html'), true);
+  assert.equal(shouldIgnoreRelativePath('.spw/gen/session/corpus-memo/test.product.json'), true);
+  assert.equal(shouldIgnoreRelativePath('public/images/renders/_raw/raw.png'), true);
   assert.equal(shouldIgnoreRelativePath('design/catalog/catalog.css', 'dist/design/catalog'), true);
   assert.equal(shouldIgnoreRelativePath('public/css/components/cards.css'), false);
+  assert.equal(shouldIgnoreRelativePath('_partials/site-footer.html'), false);
+});
+
+test('per-file JS module minifier preserves relative and public import specifiers without a bundler', async () => {
+  const minified = minifyPublicJsModuleSource(
+    '/repo/dist/public/js/interface/example.js',
+    `
+      import { read } from '/public/js/kernel/shared.js';
+      import { helper } from './helper.js';
+      export async function mountExample(root) {
+        const lazy = await import('/public/js/runtime/lazy.js');
+        return [read(root), helper(), lazy];
+      }
+    `,
+  );
+  assert.match(minified, /\/public\/js\/kernel\/shared\.js/);
+  assert.match(minified, /\.\/helper\.js/);
+  assert.match(minified, /\/public\/js\/runtime\/lazy\.js/);
+  assert.match(minified, /mountExample/);
+
+  const viteConfig = await readFile(path.join(ROOT, 'vite.config.ts'), 'utf8');
+  assert.match(viteConfig, /'workers'/);
+  assert.match(viteConfig, /'design\/components\/captures'/);
+  assert.match(viteConfig, /'\.tmp'/);
 });
 
 test('design catalog image references retain route, alt text, and responsive sources', () => {

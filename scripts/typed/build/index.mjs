@@ -5,10 +5,12 @@ import { gzipSync } from 'node:zlib';
 import { promises as fs } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build as rolldownBuild } from 'rolldown';
+import { freeExternalMemory } from 'rolldown/experimental';
+import { minifySync } from 'rolldown/utils';
 import { resolvePublicSpecifier } from '../../lib/resolve-public-specifier.mjs';
 import { cssForDelivery } from '../css-delivery.mjs';
 import { assertPwaContract, collectOfflineDocumentDependencies, formatPwaContractSummary, injectBuildPrecacheAssets, } from '../pwa-contracts.mjs';
-import { assertSafeOutputDir, checkImageRedundancy, copyRepo, countFiles, createLogger, listFilesRecursive, listSourceRepoPaths, logDuplicateImages, parseArgs, printHelp, relRepo, rmrf, runNodeScript, writeNoJekyll, ROOT_DIR, } from './ops.mjs';
+import { assertSafeOutputDir, checkImageRedundancy, copyRepo, countFiles, createLogger, listFilesRecursive, listSourceRepoPaths, logDuplicateImages, parseArgs, parsePositiveInteger, printHelp, relRepo, rmrf, runNodeScript, writeNoJekyll, ROOT_DIR, } from './ops.mjs';
 import { isErrnoCode, toPosixPath } from '../shared/build-topology.mjs';
 /** Folding a cycle can close another; a few passes settle the graphs this site makes. */
 const MAX_FOLD_ROUNDS = 4;
@@ -292,6 +294,22 @@ async function loadCatalogDefinitionsForBuild() {
         throw error;
     }
 }
+async function runPool(items, limit, worker) {
+    if (!items.length)
+        return;
+    const concurrency = Math.max(1, Math.min(limit, items.length));
+    let cursor = 0;
+    async function runWorker() {
+        while (cursor < items.length) {
+            const index = cursor;
+            cursor += 1;
+            const item = items[index];
+            if (item !== undefined)
+                await worker(item, index);
+        }
+    }
+    await Promise.all(Array.from({ length: concurrency }, () => runWorker()));
+}
 export function collectStaticChunkClosure(chunks) {
     const chunksByFile = new Map(chunks.map((chunk) => [chunk.fileName, chunk]));
     const entry = chunks.find((chunk) => chunk.isEntry);
@@ -357,12 +375,31 @@ async function bundleSiteRuntimeGraph(outDir, logger) {
     // First discover the static closure without manual groups. A catalog target
     // that is already resident through a static import cannot truthfully be a
     // deferred pack; assigning it to one would pull that whole pack into boot.
-    const discovery = await rolldownBuild({
-        ...sharedOptions,
-        write: false,
-        output: sharedOutput,
-    });
-    const discoveryChunks = discovery.output.filter((output) => output.type === 'chunk');
+    // Copy plain JS metadata and immediately drop Rolldown's native Rust output.
+    let discoveryChunks = [];
+    {
+        const discovery = await rolldownBuild({
+            ...sharedOptions,
+            write: false,
+            output: {
+                ...sharedOutput,
+                minify: false,
+            },
+        });
+        try {
+            discoveryChunks = discovery.output
+                .filter((output) => output.type === 'chunk')
+                .map((chunk) => ({
+                fileName: chunk.fileName,
+                isEntry: chunk.isEntry,
+                imports: [...chunk.imports],
+                moduleIds: [...chunk.moduleIds],
+            }));
+        }
+        finally {
+            freeExternalMemory(discovery);
+        }
+    }
     const residentModuleIds = new Set(collectStaticChunkClosure(discoveryChunks)
         .flatMap((chunk) => chunk.moduleIds)
         .map(normalizeModuleId));
@@ -374,6 +411,7 @@ async function bundleSiteRuntimeGraph(outDir, logger) {
     });
     const semanticPlan = createSemanticModulePlan(deferredDefinitions, outDir);
     let packNameByModuleId = assignPackCompanions(semanticPlan.chunkNameByEntryPath, discoveryChunks);
+    discoveryChunks = [];
     const importsByModuleId = new Map();
     const bundleWithPacks = async (packNames) => {
         const result = await rolldownBuild({
@@ -401,7 +439,22 @@ async function bundleSiteRuntimeGraph(outDir, logger) {
                 },
             },
         });
-        return result.output.filter((output) => output.type === 'chunk');
+        try {
+            return result.output
+                .filter((output) => output.type === 'chunk')
+                .map((chunk) => ({
+                fileName: chunk.fileName,
+                name: chunk.name,
+                isEntry: chunk.isEntry,
+                imports: [...chunk.imports],
+                dynamicImports: [...chunk.dynamicImports],
+                moduleIds: [...chunk.moduleIds],
+                code: chunk.code,
+            }));
+        }
+        finally {
+            freeExternalMemory(result);
+        }
     };
     // The module graph has no cycles; a cut of it into packs can. Fold each
     // cycle into one pack and cut again, until the chunk graph is a DAG too.
@@ -495,7 +548,7 @@ async function injectBootModulePreloads(outDir, hrefs) {
         .join('\n');
     const files = (await listFilesRecursive(outDir)).filter((file) => file.endsWith('.html'));
     let changed = 0;
-    await Promise.all(files.map(async (file) => {
+    await runPool(files, 16, async (file) => {
         const source = await fs.readFile(file, 'utf8');
         if (!SITE_SCRIPT_RE.test(source) || source.includes('data-spw-boot-chunk="true"'))
             return;
@@ -504,7 +557,7 @@ async function injectBootModulePreloads(outDir, hrefs) {
             return;
         await fs.writeFile(file, output, 'utf8');
         changed += 1;
-    }));
+    });
     return changed;
 }
 /**
@@ -515,17 +568,33 @@ async function stripPublicCssComments(outDir, logger) {
     const cssFiles = (await listFilesRecursive(path.join(outDir, 'public/css'))).filter((file) => file.endsWith('.css'));
     let beforeBytes = 0;
     let afterBytes = 0;
-    await Promise.all(cssFiles.map(async (file) => {
+    await runPool(cssFiles, 16, async (file) => {
         const source = await fs.readFile(file, 'utf8');
         const output = cssForDelivery(source);
         beforeBytes += Buffer.byteLength(source, 'utf8');
         afterBytes += Buffer.byteLength(output, 'utf8');
         if (output !== source)
             await fs.writeFile(file, output, 'utf8');
-    }));
+    });
     logger.info(`[build] stripped comments from ${cssFiles.length} css files: ${beforeBytes} → ${afterBytes} bytes `
         + `(${beforeBytes ? ((afterBytes / beforeBytes) * 100).toFixed(1) : '0'}%)`);
     return { files: cssFiles.length, beforeBytes, afterBytes };
+}
+/**
+ * Minify one browser ES module in-memory via Oxc without instantiating a full
+ * Rolldown bundler, module graph, or native chunk handle per file. Relative
+ * and /public/ import specifiers pass through untouched.
+ */
+export function minifyPublicJsModuleSource(filePath, sourceText) {
+    const result = minifySync(filePath, sourceText, {
+        module: true,
+        sourcemap: false,
+    });
+    if (result.errors.length) {
+        const detail = result.errors.map((error) => error.message).join('; ');
+        throw new Error(`[build] failed to minify ${filePath}: ${detail}`);
+    }
+    return result.code;
 }
 /**
  * Per-file minify of leftover dist/public/js modules (catalog import()
@@ -540,43 +609,13 @@ async function minifyPublicJsModules(outDir, logger, skipFiles = []) {
     const startedAt = Date.now();
     let beforeBytes = 0;
     let afterBytes = 0;
-    const concurrency = 8;
-    let cursor = 0;
-    async function minifyOne(filePath) {
-        const source = await fs.readFile(filePath);
-        beforeBytes += source.length;
-        const bundle = await rolldownBuild({
-            input: filePath,
-            write: false,
-            output: {
-                format: 'es',
-                minify: true,
-                sourcemap: false,
-            },
-            // Externalize every non-entry import so relative and /public/ paths stay.
-            external: (id) => id !== filePath && !id.startsWith('\0'),
-        });
-        const chunk = bundle.output.find((out) => out.type === 'chunk');
-        if (chunk) {
-            const minified = Buffer.from(chunk.code, 'utf8');
-            afterBytes += minified.length;
-            await fs.writeFile(filePath, minified);
-        }
-        else {
-            afterBytes += source.length;
-        }
-    }
-    async function worker() {
-        while (cursor < jsFiles.length) {
-            const index = cursor;
-            cursor += 1;
-            const filePath = jsFiles[index];
-            if (!filePath)
-                return;
-            await minifyOne(filePath);
-        }
-    }
-    await Promise.all(Array.from({ length: Math.min(concurrency, jsFiles.length) }, () => worker()));
+    await runPool(jsFiles, 8, async (filePath) => {
+        const source = await fs.readFile(filePath, 'utf8');
+        beforeBytes += Buffer.byteLength(source, 'utf8');
+        const minified = Buffer.from(minifyPublicJsModuleSource(filePath, source), 'utf8');
+        afterBytes += minified.length;
+        await fs.writeFile(filePath, minified);
+    });
     const ms = Date.now() - startedAt;
     logger.info(`[build] minified ${jsFiles.length} leftover js modules: ${beforeBytes} → ${afterBytes} bytes `
         + `(${beforeBytes ? ((afterBytes / beforeBytes) * 100).toFixed(1) : '0'}%) in ${ms}ms`);
@@ -729,34 +768,44 @@ export async function main() {
     await writeNoJekyll(options.outDir);
     // The sitemap and the catalog write outputs nothing else in this build writes
     // (sitemap.xml, design/catalog/), and both read the repo, not the out dir, so
-    // they run beside the JS bundle and minify. They must land before the passes
-    // that rewrite every .html (boot preloads, asset fingerprints).
-    const generators = [];
-    const startGenerator = (label, script, args) => {
-        logger.info(`[build] ${label} (in parallel)`);
-        generators.push(runNodeScript(script, args).then((output) => {
-            if (output)
-                logger.info(output);
-        }));
+    // they run beside the JS bundle and minify. Cap concurrent child processes so
+    // sitemap, catalog, atlas, and portable-audit do not stack four Node/TS heaps
+    // on top of Rolldown at once. They must land before the passes that rewrite
+    // every .html (boot preloads, asset fingerprints).
+    const generatorTasks = [];
+    const queueGenerator = (label, script, args) => {
+        generatorTasks.push({ label, script, args });
     };
     if (options.sitemap) {
-        startGenerator('generating sitemap.xml', 'scripts/generate-sitemap.mjs', ['--out', path.join(options.outDir, 'sitemap.xml')]);
+        queueGenerator('generating sitemap.xml', 'scripts/generate-sitemap.mjs', ['--out', path.join(options.outDir, 'sitemap.xml')]);
     }
     else {
         logger.info('[build] skipping sitemap generation');
     }
     if (options.catalog) {
-        startGenerator('regenerating design catalog', 'scripts/generate-design-catalog.mjs', ['--out', path.join(options.outDir, 'design', 'catalog')]);
+        queueGenerator('regenerating design catalog', 'scripts/generate-design-catalog.mjs', ['--out', path.join(options.outDir, 'design', 'catalog')]);
         // The committed atlas is the version history; the deployed one is always current.
-        startGenerator('regenerating runtime atlas', 'scripts/generate-runtime-atlas.mjs', [`--out=${path.join(options.outDir, 'public', 'data', 'runtime-atlas.json')}`]);
+        queueGenerator('regenerating runtime atlas', 'scripts/generate-runtime-atlas.mjs', [`--out=${path.join(options.outDir, 'public', 'data', 'runtime-atlas.json')}`]);
         // What another origin may mount with runtime/orchestration/host.js, and which stylesheets travel with it.
-        startGenerator('writing portable module manifest', 'scripts/portable-audit.mjs', [`--out=${path.join(options.outDir, 'public', 'data', 'portable-modules.json')}`]);
+        queueGenerator('writing portable module manifest', 'scripts/portable-audit.mjs', [`--out=${path.join(options.outDir, 'public', 'data', 'portable-modules.json')}`]);
     }
     else {
         logger.info('[build] skipping design catalog generation');
     }
+    const generatorConcurrency = parsePositiveInteger(process.env.SPW_BUILD_GENERATOR_CONCURRENCY, 2);
+    const generatorErrors = [];
     // Reject together below, not as an unhandled rejection mid-bundle.
-    const generatorsSettled = Promise.allSettled(generators);
+    const generatorsSettled = runPool(generatorTasks, generatorConcurrency, async (task) => {
+        logger.info(`[build] ${task.label} (in parallel)`);
+        try {
+            const output = await runNodeScript(task.script, task.args);
+            if (output)
+                logger.info(output);
+        }
+        catch (error) {
+            generatorErrors.push(error);
+        }
+    });
     let runtimeBundle = {
         boot: {
             hrefs: ['/public/js/site.js'],
@@ -784,9 +833,9 @@ export async function main() {
     else {
         logger.info('[build] skipping public/css comment strip');
     }
-    const failedGenerator = (await generatorsSettled).find((result) => result.status === 'rejected');
-    if (failedGenerator)
-        throw failedGenerator.reason;
+    await generatorsSettled;
+    if (generatorErrors.length > 0)
+        throw generatorErrors[0];
     const injected = await injectBootModulePreloads(options.outDir, runtimeBundle.boot.hrefs);
     if (injected) {
         logger.info(`[build] injected boot modulepreload into ${injected} html file(s)`);

@@ -30,15 +30,35 @@ const DEFAULT_OUT_DIR = path.join(ROOT_DIR, 'design', 'catalog');
 
 const IGNORED_SEGMENTS = new Set([
   '.agents',
+  '.claude',
   '.git',
   '.github',
   '.idea',
   '.references',
+  '.tmp',
+  '.wrangler',
   '00.unsorted',
   'dist',
   'dist-vite',
   'node_modules',
+  'scripts',
+  'src',
+  'types',
+  'workers',
 ]);
+
+const IGNORED_PREFIXES = [
+  '.spw/_workbench',
+  '.spw/gen',
+  'design/catalog',
+  'design/components/captures',
+  'public/css/bundles',
+  'public/images/renders/_raw',
+  'public/images/renders/_raw-2x2',
+  'public/js/generated',
+  'public/js/typed',
+  'public/ts',
+];
 
 const CSS_SELECTOR_ATTR_RE = /\[data-spw-([a-z0-9-]+)(?:(~|\||\*|\^|\$)?=\s*("([^"]*)"|'([^']*)'|([^\]\s]+)))?\s*(?:i|s)?\s*\]/g;
 const CSS_VAR_DEF_RE = /^\s*(--[a-z0-9-]+)\s*:/gim;
@@ -346,9 +366,9 @@ export function shouldIgnoreRelativePath(relativePath, outputRelativePath = 'des
 
   const segments = normalizedPath.split('/');
   if (segments.some((segment) => IGNORED_SEGMENTS.has(segment))) return true;
-  if (normalizedPath === '.spw/_workbench' || normalizedPath.startsWith('.spw/_workbench/')) return true;
-  if (normalizedPath === 'public/css/bundles' || normalizedPath.startsWith('public/css/bundles/')) return true;
-  if (normalizedPath === 'design/catalog' || normalizedPath.startsWith('design/catalog/')) return true;
+  if (IGNORED_PREFIXES.some((prefix) => normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`))) {
+    return true;
+  }
 
   if (
     outputRelativePath
@@ -2891,14 +2911,15 @@ async function writeOrCheckFile(filePath, contents, options) {
   return existing !== contents;
 }
 
-async function writeOutputs(outputDir, outputs, options) {
+async function writeOutputs(outputDir, outputEntries, options) {
   await fs.mkdir(outputDir, {recursive: true});
 
   const changed = [];
 
-  for (const [filename, contents] of Object.entries(outputs)) {
+  for (const [filename, renderContents] of outputEntries) {
     const filePath = path.join(outputDir, filename);
     await fs.mkdir(path.dirname(filePath), {recursive: true});
+    const contents = typeof renderContents === 'function' ? renderContents() : renderContents;
     const differs = await writeOrCheckFile(filePath, contents, options);
 
     if (differs) {
@@ -2957,52 +2978,44 @@ async function main() {
     imageBuckets: new Set(imageAssets.map((asset) => asset.bucket)).size,
   };
 
-  const catalog = {
-    generatedAt: await generatedAtForRun(options),
-    counts,
-    attributes: attrs,
-    cssFiles: cssFileInfo,
-    tokens: tokensSerialized,
-    docs,
-    orphans,
-    imageAssets,
-  };
+  const generatedAt = await generatedAtForRun(options);
+  attributes.clear();
 
-  const outputs = {
-    'catalog.json': `${JSON.stringify(catalog, null, 2)}\n`,
-    'catalog.css': `${CATALOG_CSS.trim()}\n\n${CATALOG_FIELD_GUIDE_CSS.trim()}\n`,
-    'catalog.js': `${CATALOG_JS.trim()}\n`,
-    'index.html': renderCatalogOverview({
+  const outputEntries = [
+    ['catalog.json', () => `${JSON.stringify({ generatedAt, counts, attributes: attrs, cssFiles: cssFileInfo, tokens: tokensSerialized, docs, orphans, imageAssets }, null, 2)}\n`],
+    ['catalog.css', () => `${CATALOG_CSS.trim()}\n\n${CATALOG_FIELD_GUIDE_CSS.trim()}\n`],
+    ['catalog.js', () => `${CATALOG_JS.trim()}\n`],
+    ['index.html', () => renderCatalogOverview({
       attrs,
       cssFiles: cssFileInfo,
       tokens,
       docs,
       orphans,
       imageAssets,
-      generatedAt: catalog.generatedAt,
+      generatedAt,
       counts,
-    }),
-    'assets/index.html': renderAssetIndex({
+    })],
+    ['assets/index.html', () => renderAssetIndex({
       imageAssets,
-      generatedAt: catalog.generatedAt,
+      generatedAt,
       counts,
-    }),
-    'tokens/index.html': renderTokenIndex({
+    })],
+    ['tokens/index.html', () => renderTokenIndex({
       tokens,
-      generatedAt: catalog.generatedAt,
+      generatedAt,
       counts,
-    }),
-    'systems/index.html': renderSystemsIndex({
+    })],
+    ['systems/index.html', () => renderSystemsIndex({
       attrs,
       cssFiles: cssFileInfo,
       docs,
       orphans,
-      generatedAt: catalog.generatedAt,
+      generatedAt,
       counts,
-    }),
-  };
+    })],
+  ];
 
-  await writeOutputs(options.outDir, outputs, options);
+  await writeOutputs(options.outDir, outputEntries, options);
 
   if (!options.quiet) {
     console.log(`[catalog] ${options.check ? 'checked' : 'wrote'} ${relRepo(path.join(options.outDir, 'index.html'))}`);

@@ -9,20 +9,31 @@ import { renderTemplate as renderTemplateRuntime } from './scripts/template.mjs'
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const ignoredSegments = new Set([
   '.agents',
+  '.claude',
   '.git',
   '.github',
   '.idea',
   '.references',
+  '.spw',
+  '.tmp',
+  '.wrangler',
   '00.unsorted',
   '_partials',
   'dist',
   'dist-vite',
   'node_modules',
   'scripts',
+  'src',
+  'types',
+  'workers',
 ]);
 const ignoredPrefixes = [
   '.spw/_workbench',
   'design/catalog',
+  'design/components/captures',
+  'public/images/renders/_raw',
+  'public/images/renders/_raw-2x2',
+  'public/ts',
 ];
 const templateDependencyPrefixes = [
   '_partials',

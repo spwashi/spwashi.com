@@ -216,12 +216,22 @@ export function selectCompilePasses(only = null) {
   return PASSES.filter((pass) => names.has(pass.name));
 }
 
-export async function runCompile({ serial = false, withCss = false, force = false, only = null } = {}) {
+const DEFAULT_COMPILE_CONCURRENCY = 2;
+
+function resolveCompileConcurrency(serial, explicit) {
+  if (serial) return 1;
+  const parsed = Number.parseInt(String(explicit ?? process.env.SPW_COMPILE_CONCURRENCY ?? ''), 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_COMPILE_CONCURRENCY;
+}
+
+export async function runCompile({ serial = false, withCss = false, force = false, only = null, concurrency } = {}) {
   const options = { force };
   const passes = selectCompilePasses(only);
   if (withCss && !passes.some((pass) => pass.name === 'build:tools')) {
     throw new Error('[compile] --with-css needs build:tools in the selected passes');
   }
+
+  const limit = resolveCompileConcurrency(serial, concurrency);
 
   if (serial) {
     const compileResults = [];
@@ -231,36 +241,38 @@ export async function runCompile({ serial = false, withCss = false, force = fals
     return { compileResults, cssResult };
   }
 
-  if (!withCss) {
-    const compileResults = await Promise.all(passes.map((pass) => runPass(pass, options)));
-    return { compileResults, cssResult: null };
+  const byName = new Map();
+  const orderedPasses = withCss
+    ? [
+      passes.find((pass) => pass.name === 'build:tools'),
+      ...passes.filter((pass) => pass.name !== 'build:tools'),
+    ]
+    : passes;
+
+  let cssPromise = Promise.resolve(null);
+  let cursor = 0;
+  async function compileWorker() {
+    while (cursor < orderedPasses.length) {
+      const pass = orderedPasses[cursor];
+      cursor += 1;
+      const result = await runPass(pass, options);
+      byName.set(result.label, result);
+      if (withCss && pass.name === 'build:tools') {
+        cssPromise = result.status === 0
+          ? runCssBuild()
+          : Promise.resolve({
+            label: CSS_BUILD.name,
+            status: 1,
+            output: '[css-build] skipped because build:tools failed\n',
+            ms: 0,
+            cache: false,
+          });
+      }
+    }
   }
 
-  const toolsPass = passes.find((pass) => pass.name === 'build:tools');
-  const otherPasses = passes.filter((pass) => pass.name !== 'build:tools');
-  const byName = new Map();
-
-  const toolsPromise = runPass(toolsPass, options).then((result) => {
-    byName.set(result.label, result);
-    return result;
-  });
-  const othersPromise = Promise.all(otherPasses.map((pass) => runPass(pass, options).then((result) => {
-    byName.set(result.label, result);
-    return result;
-  })));
-
-  const toolsResult = await toolsPromise;
-  const cssPromise = toolsResult.status === 0
-    ? runCssBuild()
-    : Promise.resolve({
-      label: CSS_BUILD.name,
-      status: 1,
-      output: '[css-build] skipped because build:tools failed\n',
-      ms: 0,
-      cache: false,
-    });
-
-  const [cssResult] = await Promise.all([cssPromise, othersPromise]);
+  await Promise.all(Array.from({ length: Math.min(limit, orderedPasses.length) }, () => compileWorker()));
+  const cssResult = await cssPromise;
   return {
     compileResults: passes.map((pass) => byName.get(pass.name)),
     cssResult,

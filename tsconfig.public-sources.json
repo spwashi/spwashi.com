@@ -10,7 +10,9 @@
   "compilerOptions": {
     "allowJs": true,
     "checkJs": false,
+    "incremental": true,
     "noEmit": true,
+    "tsBuildInfoFile": ".tmp/tsc/public-sources.tsbuildinfo",
     "types": [],
     "paths": { "/public/js/*": ["./public/js/*"] }
   },
