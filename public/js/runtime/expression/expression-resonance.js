@@ -38,10 +38,18 @@
 
 import { FRAME_SELECTOR, NATIVE_CONTROL_SELECTOR } from '/public/js/kernel/dom-contracts.js';
 import { GESTURE_MEASURE } from '/public/js/kernel/gesture-measure.js';
-import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
+import { readJson, writeJson, STORAGE_KEYS } from '/public/js/kernel/storage-utils.js';
+import {
+  SALIENCE_POLICY,
+  readSalienceCount,
+  pruneSalienceStore,
+  depositSalienceToken,
+  pinSalienceToken,
+  groundSalienceToken,
+} from '/public/js/kernel/charge-field-contract.js';
 import { expressionLayers, GESTURE_CHARGE } from '/public/js/semantic/expression-query.js';
 
-const STORAGE_KEY = 'spw-expression-salience';
+const STORAGE_KEY = STORAGE_KEYS.EXPRESSION_SALIENCE;
 
 const ATTR = Object.freeze({
   expression: 'data-spw-semantic-expression',
@@ -132,16 +140,25 @@ function salienceTokens(shape) {
   ].filter(Boolean);
 }
 
-function readSalience() {
+function readSalience(now = Date.now()) {
   if (salience) return salience;
   const stored = readJson(STORAGE_KEY, null, { requireObject: true });
-  salience = stored && typeof stored === 'object' ? stored : {};
+  salience = pruneSalienceStore(stored && typeof stored === 'object' ? stored : {}, now);
   return salience;
 }
 
-/** Which band a token has reached. Discrete, so a hot token reads as hot. */
-function salienceBand(token) {
-  const count = readSalience()[token] || 0;
+function persistSalience(next) {
+  salience = next;
+  try {
+    writeJson(STORAGE_KEY, salience);
+  } catch {
+    // Storage is optional; losing it costs warmth, not correctness.
+  }
+}
+
+/** Which band a token has reached after half-life decay (pinned tokens hold). */
+function salienceBand(token, now = Date.now()) {
+  const count = readSalienceCount(readSalience(now)[token], now);
   let band = 0;
   for (let i = SALIENCE_BANDS.length - 1; i >= 0; i -= 1) {
     if (count >= SALIENCE_BANDS[i]) { band = i; break; }
@@ -431,19 +448,16 @@ function depositLayer(expression, layer, times = 1) {
   const shape = manifest?.[expression];
   if (!shape || !layer) return 0;
   const weight = (LAYER_WEIGHT[layer] || 1) * times;
-  const store = readSalience();
+  const now = Date.now();
+  let store = readSalience(now);
   let banked = 0;
   for (const entry of shapeTokens(shape)) {
     if (entry.relation !== layer || !entry.token) continue;
-    store[entry.token] = (store[entry.token] || 0) + weight;
+    store = depositSalienceToken(store, entry.token, weight, now);
     banked += 1;
   }
   if (!banked) return 0;
-  try {
-    writeJson(STORAGE_KEY, store);
-  } catch {
-    // Storage is optional; the lit layer still showed.
-  }
+  persistSalience(store);
   paintSalience(expression);
   return banked;
 }
@@ -471,28 +485,20 @@ function resonateConcept(concept, sourceNode) {
 function depositSalience(expression) {
   const shape = manifest?.[expression];
   if (!shape) return;
-  const store = readSalience();
+  const now = Date.now();
+  let store = readSalience(now);
   for (const token of salienceTokens(shape)) {
-    store[token] = (store[token] || 0) + 1;
+    store = depositSalienceToken(store, token, 1, now);
   }
-  try {
-    writeJson(STORAGE_KEY, store);
-  } catch {
-    // Storage is optional; losing it costs warmth, not correctness.
-  }
+  persistSalience(store);
   paintSalience(expression);
   paintLivingSalience();
 }
 
 function depositConcept(concept) {
   if (!concept) return;
-  const store = readSalience();
-  store[concept] = (store[concept] || 0) + 1;
-  try {
-    writeJson(STORAGE_KEY, store);
-  } catch {
-    // Storage is optional; losing it costs warmth, not correctness.
-  }
+  const now = Date.now();
+  persistSalience(depositSalienceToken(readSalience(now), concept, 1, now));
   paintLivingSalience();
   for (const expression of elementsByExpression?.keys() || []) paintSalience(expression);
 }
@@ -528,7 +534,8 @@ const COMPOST_WEIGHT = 1;
 
 export function depositGathered(items = [], weight = GATHER_WEIGHT) {
   if (!manifest || !Array.isArray(items) || !items.length) return 0;
-  const store = readSalience();
+  const now = Date.now();
+  let store = readSalience(now);
   let banked = 0;
 
   for (const item of items) {
@@ -537,7 +544,7 @@ export function depositGathered(items = [], weight = GATHER_WEIGHT) {
     if (!shape) continue;
 
     for (const token of salienceTokens(shape)) {
-      store[token] = (store[token] || 0) + weight;
+      store = depositSalienceToken(store, token, weight, now);
     }
     banked += 1;
 
@@ -549,20 +556,37 @@ export function depositGathered(items = [], weight = GATHER_WEIGHT) {
     // fragment that aged out earned no new recognition on its way out.
     if (weight >= GATHER_WEIGHT) {
       for (const { token } of kinOf(expression)) {
-        if (token) store[token] = (store[token] || 0) + KIN_SHARE;
+        if (token) store = depositSalienceToken(store, token, KIN_SHARE, now);
       }
     }
   }
 
   if (!banked) return 0;
-  try {
-    writeJson(STORAGE_KEY, store);
-  } catch {
-    // Storage optional; a lost deposit costs warmth, not correctness.
-  }
+  persistSalience(store);
   for (const expression of elementsByExpression?.keys() || []) paintSalience(expression);
   paintLivingSalience();
   return banked;
+}
+
+/** Pin (=) a salience token so it holds against half-life decay, or release it. */
+export function pinSalience(token, pinned = true) {
+  if (!token) return readSalience();
+  const now = Date.now();
+  const next = pinSalienceToken(readSalience(now), token, pinned, now);
+  persistSalience(next);
+  for (const expression of elementsByExpression?.keys() || []) paintSalience(expression);
+  paintLivingSalience();
+  return next;
+}
+
+/** Ground (.) one salience token or the whole store back to zero. */
+export function groundSalience(token = null) {
+  const now = Date.now();
+  const next = groundSalienceToken(readSalience(now), token, now);
+  persistSalience(next);
+  for (const expression of elementsByExpression?.keys() || []) paintSalience(expression);
+  paintLivingSalience();
+  return next;
 }
 
 /**
@@ -941,7 +965,8 @@ export const EXPRESSION_RESONANCE_CONTRACT = Object.freeze({
   storageKey: STORAGE_KEY,
   encounterMs: ENCOUNTER_MS,
   salienceBands: SALIENCE_BANDS,
-  rule: 'A fine pointer hover previews every kin layer and dwell banks the whole expression. A tap collects the active layer as preview. A hold sustains that layer at double weight. A finger tracing a card charges each expression it crosses: the first is the start anchor, the last is the end anchor, and the hosts between bank only their subject. While the pointer is down the host publishes tap:prime hold:inspect swipe:cycle, then releases it. Preview and arming stay off a wisdom deck, whose charge changes layout. A swipe that stays on one host still walks the layers. Touch does not dwell. The move listener exists only while the pointer is down.',
+  get saliencePolicy() { return SALIENCE_POLICY; },
+  rule: 'A fine pointer hover previews every kin layer and dwell banks the whole expression. A tap collects the active layer as preview. A hold sustains that layer at double weight. A finger tracing a card charges each expression it crosses: the first is the start anchor, the last is the end anchor, and the hosts between bank only their subject. While the pointer is down the host publishes tap:prime hold:inspect swipe:cycle, then releases it. Preview and arming stay off a wisdom deck, whose charge changes layout. A swipe that stays on one host still walks the layers. Touch does not dwell. The move listener exists only while the pointer is down. Salience decays by half-life unless pinned (=) and returns to zero on ground (.).',
 });
 
 export const SPW_MODULE_EXPORT = Object.freeze({

@@ -149,3 +149,162 @@ export function decayCharge(intensity: number): ChargeDecayState {
     ? { field: 'quiet', intensity: 0 }
     : { field: 'bleeding', intensity: next };
 }
+
+/**
+ * Residue-timescale salience policy (~ leaks, = pins, . grounds).
+ * Default half-life matches the 13-day production cycle (charge-across-semantic-space-2026-11.spw#a3).
+ */
+export const SALIENCE_POLICY = Object.freeze({
+  halfLifeMs: 13 * 24 * 60 * 60 * 1000,
+  ceiling: 60,
+  maxTokens: 256,
+  pruneFloor: 0.25,
+});
+
+export type SalienceEntry = Readonly<{
+  count: number;
+  at: number;
+  pinned?: boolean;
+}>;
+
+export type SalienceStore = Record<string, SalienceEntry>;
+export type SaliencePolicy = Readonly<{
+  halfLifeMs?: number;
+  ceiling?: number;
+  maxTokens?: number;
+  pruneFloor?: number;
+}>;
+
+/** Normalize a legacy numeric count or structured entry into { count, at, pinned? }. */
+export function normalizeSalienceEntry(raw: unknown, now = Date.now()): SalienceEntry | null {
+  const safeNow = Number.isFinite(now) ? now : Date.now();
+  if (typeof raw === 'number') {
+    if (!Number.isFinite(raw) || raw <= 0) return null;
+    return { count: raw, at: safeNow };
+  }
+  if (!raw || typeof raw !== 'object') return null;
+  const record = raw as { count?: unknown; at?: unknown; pinned?: unknown };
+  const count = Number(record.count);
+  const pinned = Boolean(record.pinned);
+  if (!Number.isFinite(count) || (count <= 0 && !pinned)) return null;
+  const at = Number.isFinite(Number(record.at)) ? Number(record.at) : safeNow;
+  return pinned
+    ? { count: Math.max(1, count), at, pinned: true }
+    : { count, at };
+}
+
+/** Read a token's current warmth at `now`; pinned tokens hold against the leak. */
+export function readSalienceCount(
+  raw: unknown,
+  now = Date.now(),
+  policy: SaliencePolicy = SALIENCE_POLICY,
+): number {
+  const entry = normalizeSalienceEntry(raw, now);
+  if (!entry) return 0;
+  const ceiling = policy.ceiling ?? SALIENCE_POLICY.ceiling;
+  if (entry.pinned) {
+    return Math.min(ceiling, Math.round(entry.count * 1000) / 1000);
+  }
+  const halfLifeMs = policy.halfLifeMs ?? SALIENCE_POLICY.halfLifeMs;
+  const pruneFloor = policy.pruneFloor ?? SALIENCE_POLICY.pruneFloor;
+  const elapsed = Math.max(0, (Number.isFinite(now) ? now : Date.now()) - entry.at);
+  const decayed = halfLifeMs > 0
+    ? entry.count * Math.pow(0.5, elapsed / halfLifeMs)
+    : 0;
+  const bounded = Math.min(ceiling, Math.round(decayed * 1000) / 1000);
+  return bounded < pruneFloor ? 0 : bounded;
+}
+
+/** Migrate, drop expired unpinned tokens, and enforce maxTokens (pinned entries survive eviction). */
+export function pruneSalienceStore(
+  rawStore: Record<string, unknown> = {},
+  now = Date.now(),
+  policy: SaliencePolicy = SALIENCE_POLICY,
+): SalienceStore {
+  const maxTokens = policy.maxTokens ?? SALIENCE_POLICY.maxTokens;
+  const entries: Array<[string, SalienceEntry, number]> = [];
+
+  for (const [token, raw] of Object.entries(rawStore || {})) {
+    if (!token) continue;
+    const entry = normalizeSalienceEntry(raw, now);
+    if (!entry) continue;
+    const live = readSalienceCount(entry, now, policy);
+    if (live <= 0 && !entry.pinned) continue;
+    entries.push([token, entry, live]);
+  }
+
+  if (entries.length > maxTokens) {
+    entries.sort((a, b) => {
+      const aPinned = a[1].pinned ? 1 : 0;
+      const bPinned = b[1].pinned ? 1 : 0;
+      if (aPinned !== bPinned) return bPinned - aPinned;
+      if (b[2] !== a[2]) return b[2] - a[2];
+      return b[1].at - a[1].at;
+    });
+    entries.length = maxTokens;
+  }
+
+  const next: SalienceStore = {};
+  for (const [token, entry] of entries) next[token] = entry;
+  return next;
+}
+
+/** Deposit warmth into one token after decaying prior warmth to `now`, clamped to ceiling and maxTokens. */
+export function depositSalienceToken(
+  rawStore: Record<string, unknown> = {},
+  token: string,
+  delta = 1,
+  now = Date.now(),
+  policy: SaliencePolicy = SALIENCE_POLICY,
+): SalienceStore {
+  const store = pruneSalienceStore(rawStore, now, policy);
+  const key = String(token || '').trim();
+  const amount = Number(delta);
+  if (!key || !Number.isFinite(amount) || amount <= 0) return store;
+
+  const ceiling = policy.ceiling ?? SALIENCE_POLICY.ceiling;
+  const prev = store[key];
+  const base = prev ? readSalienceCount(prev, now, policy) : 0;
+  const count = Math.min(ceiling, Math.round((base + amount) * 1000) / 1000);
+  store[key] = prev?.pinned
+    ? { count, at: now, pinned: true }
+    : { count, at: now };
+  return pruneSalienceStore(store, now, policy);
+}
+
+/** Pin (=) a token against decay, or release it so half-life decay resumes from `now`. */
+export function pinSalienceToken(
+  rawStore: Record<string, unknown> = {},
+  token: string,
+  pinned = true,
+  now = Date.now(),
+  policy: SaliencePolicy = SALIENCE_POLICY,
+): SalienceStore {
+  const store = pruneSalienceStore(rawStore, now, policy);
+  const key = String(token || '').trim();
+  if (!key) return store;
+
+  const prev = store[key];
+  const current = prev ? readSalienceCount(prev, now, policy) : 0;
+  if (pinned) {
+    store[key] = { count: Math.max(1, current), at: now, pinned: true };
+  } else if (current > 0) {
+    store[key] = { count: current, at: now };
+  } else {
+    delete store[key];
+  }
+  return pruneSalienceStore(store, now, policy);
+}
+
+/** Ground (.) one token or the whole salience store back to baseline. */
+export function groundSalienceToken(
+  rawStore: Record<string, unknown> = {},
+  token?: string | null,
+  now = Date.now(),
+  policy: SaliencePolicy = SALIENCE_POLICY,
+): SalienceStore {
+  if (!token) return {};
+  const store = pruneSalienceStore(rawStore, now, policy);
+  delete store[String(token).trim()];
+  return store;
+}

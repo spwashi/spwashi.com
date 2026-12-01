@@ -9,9 +9,15 @@ import {
   PHASE_INTENSITY,
   OPERATOR_DISCHARGE,
   OPERATOR_VALENCE,
+  SALIENCE_POLICY,
   computeSurfaceCapacitance,
   scaleChargeTiming,
   decayCharge,
+  readSalienceCount,
+  pruneSalienceStore,
+  depositSalienceToken,
+  pinSalienceToken,
+  groundSalienceToken,
 } from '/public/js/kernel/charge-field-contract.js';
 
 test('every charge phase reaches quiet in a bounded number of steps', () => {
@@ -318,4 +324,46 @@ test('surface capacitance makes hook+field linger longer than read+matte, and br
     window.clearTimeout = originalClear;
     document.documentElement.style = originalStyle;
   }
+});
+
+test('salience leaks by half-life, pins hold against leak, ground zeroes, and the store enforces ceilings', () => {
+  const halfLifeMs = SALIENCE_POLICY.halfLifeMs;
+  const t0 = 1_700_000_000_000;
+
+  // Legacy plain numeric counts migrate as count at read time.
+  let store = pruneSalienceStore({ paper: 8, stale: 0 }, t0);
+  assert.deepEqual(store.paper, { count: 8, at: t0 });
+  assert.equal(store.stale, undefined);
+
+  // Half-life decay: after one half-life, 8 -> 4; after many half-lives, prunes to 0.
+  assert.equal(readSalienceCount(store.paper, t0 + halfLifeMs), 4);
+  assert.equal(readSalienceCount(store.paper, t0 + halfLifeMs * 2), 2);
+  assert.equal(readSalienceCount(store.paper, t0 + halfLifeMs * 8), 0);
+
+  // Pin (=) holds against the leak; unpinning resumes half-life decay from that moment.
+  store = pinSalienceToken(store, 'paper', true, t0 + halfLifeMs);
+  assert.equal(store.paper.pinned, true);
+  assert.equal(store.paper.count, 4);
+  assert.equal(readSalienceCount(store.paper, t0 + halfLifeMs * 10), 4, 'pinned token holds indefinitely');
+
+  store = pinSalienceToken(store, 'paper', false, t0 + halfLifeMs * 10);
+  assert.equal(store.paper.pinned, undefined);
+  assert.equal(readSalienceCount(store.paper, t0 + halfLifeMs * 11), 2, 'unpinned token resumes decay');
+
+  // Deposits settle against the per-token ceiling, and ground (.) zeroes one token or all.
+  store = depositSalienceToken(store, 'glass', 100, t0);
+  assert.equal(readSalienceCount(store.glass, t0), SALIENCE_POLICY.ceiling);
+  store = groundSalienceToken(store, 'glass', t0);
+  assert.equal(store.glass, undefined);
+  assert.deepEqual(groundSalienceToken(store, null, t0), {});
+
+  // Store-wide maxTokens ceiling keeps pinned entries and warmest recent tokens.
+  let bounded = {};
+  const smallPolicy = { halfLifeMs, ceiling: 60, maxTokens: 3, pruneFloor: 0.25 };
+  bounded = depositSalienceToken(bounded, 'a', 1, t0, smallPolicy);
+  bounded = pinSalienceToken(bounded, 'a', true, t0, smallPolicy);
+  bounded = depositSalienceToken(bounded, 'b', 5, t0 + 10, smallPolicy);
+  bounded = depositSalienceToken(bounded, 'c', 2, t0 + 20, smallPolicy);
+  bounded = depositSalienceToken(bounded, 'd', 9, t0 + 30, smallPolicy);
+  assert.deepEqual(Object.keys(bounded).sort(), ['a', 'b', 'd'], 'evicts lowest unpinned token while keeping pinned');
 });
