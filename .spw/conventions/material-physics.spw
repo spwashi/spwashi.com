@@ -14,6 +14,12 @@
 @tokens: ~"../../public/css/tokens/core.css"
 @cards: ~"../../public/css/components/cards.css"
 @biome_css: ~"../../public/css/systems/component-biome.css"
+@constants: ~"../caches/design-constants-and-realities-2026-11.spw"
+@germs: ~"../caches/component-assumptions-and-germs-2026-11.spw"
+@charge_space: ~"../caches/charge-across-semantic-space-2026-11.spw"
+@cauldron_theory: ~"../caches/cauldron-design-theory-2026-11.spw"
+@floating_fix: ~"../../.agents/plans/floating-chrome-stack/FIX.md"
+@materials_bench: ~"../../design/materials/index.html"
 
 operation = "contract"
 fixity = "tending"
@@ -166,6 +172,30 @@ expression = material[optics]{transmission.specular.shadow}<surface>
   landed_2026_09_19: `bioplastic gained its frames.css half and ledger its material.css half — each was a material in one sheet and inert in the other; the bench hosts both so neither value is written and read by nothing`
 }
 
+^"geometry_and_pocket_expressions"{
+  operation = "prime"
+  fixity = "experimental"
+  ~#thesis: "Role names a corner's place (surface, control, floating); the metamaterial sets its corner, edge, optics, and charge capacitance. A pocket expression floating over prose obeys the same material law while clamping opacity so text never reads through."
+  ruling = `2026-11-28 (@constants#wonder_material_geometry p6, p4): materials own their corners and edges and derive paint from per-material optics; @germs ca_004 found 78 of 79 captured subjects still inherit glass from :root; @charge_space a5_material_capacitance pairs material response with region charge decay.`
+  profiles: .{
+    paper = `surface 2px, control 2px, 1px solid warm fiber edge, transmission 0 / specular 0.04 / blur 0px; warm inset ink soak, settles fast; pocket expression reads as a cut opaque index slip`
+    glass = `surface 12px, control 10px, 1px solid specular top rim + soft drop shadow, transmission 0.18 / specular 0.42 / blur 10px; top-edge trace sheen; pocket expression clamps ground opacity >= 0.90 with blur and top specular rim so prose never bleeds through`
+    matte = `surface 5px, control 4px, 1px solid flat hairline + 0 1px 0 foot, transmission 0 / specular 0 / blur 0px; quiet 1px ink outline, no lift; pocket expression is a flat printed bar with strongest ink contrast`
+    ledger = `surface 0px, control 0px, top accent rule + bottom baseline with border-inline 0 on chips, transmission 0 / specular 0.02 / blur 0px; hairline intensifies under active token; pocket expression docks as a ruled margin strip with no outer side walls`
+    bioplastic = `surface 16px, control var(--radius-pill), 1px solid prime-tinted rim + inset inner wall, transmission 0.12 / specular 0.24 / blur 4px; prime tint blooms through rim; pocket expression pairs an opaque inner veil with a tinted molded rim`
+    field = `surface 8px, control 6px, prime-biased border + ambient halo, transmission 0.06 / specular 0.16 / blur 0px; highest capacitance, halo expands on lean/hold; pocket expression sits on a deep high-contrast ground with only the active slot lit`
+  }[reg=facet]
+  blockers: .{
+    whimsy_corner = `public/css/ornament/whimsy.css:124-146 stamps --spw-paper-corner and a hover background onto every .spw-chip and button from the ornament layer, overriding material chip corners and hover intents`
+    root_alias_trap = `public/css/tokens/core.css:551 resolves --spw-control-radius: var(--shape-control) on :root, and frames.css:27 reads --component-radius; re-binding --shape-control on a material host does not reach consumers until materials re-bind the alias or consumers read --shape-* directly (@constants p6 precondition)`
+    floating_chrome_coverage = `public/css/effects/material.css:507-524 handles only matte and glass for .spw-shell-utility-row and .spw-state-inspector__*, omitting paper, ledger, bioplastic, field, .spw-cauldron-chip, and .spw-section-handle-shell`
+  }[reg=facet]
+  bench = `@materials_bench#metamaterial-attributes — add corner/edge/optics bindings and a static, scripts-off-safe pocket expression specimen (*cauldron[study]{paper, glass}<quest>, @cauldron_theory) over sample prose inside each of the six panels, scoped to page_design_materials in routes/surfaces/design.css; zero new data-spw-* families`
+  ~#rule(reading_comes_first): "Reading comes first (@materials_bench#material-earned; @floating_fix): anything that floats over a paragraph takes a ground the text cannot read through."
+  ~#rule(promotion): "Stage on the bench first, review live at 390px and 1280px, verify owned materials in germs (npm run visual:germs), then promote approved bindings into effects/material.css and relax whimsy.css:124 for role-governed chips."
+  probe: `rg -n 'border-radius|--spw-paper-corner|data-spw-metamaterial' public/css/effects/material.css public/css/ornament/whimsy.css public/css/routes/surfaces/design.css`
+}
+
 #>wonder_material_physics_1
 ?["Is specular a property of the material or of the light?"]{
   #:depth #!computational ~#lens(optics)
@@ -184,12 +214,63 @@ expression = material[optics]{transmission.specular.shadow}<surface>
   $%[surface.ground, page.role, region.purpose]
 }
 
+#>wonder_pocket_expression_material_contrast
+?["Should a pocket expression inherit the page's metamaterial, or deliberately contrast with it?"]{
+  #:depth #!experiential ~#lens(altitude)
+  ~#with: @germs @floating_fix @cauldron_theory
+  ~#hypothesis: "Inherit the page material's corner and edge grammar so the expression belongs to the same craft, while clamping ground opacity at floating altitude so prose never bleeds through."
+  ~#tension: "A paper bar on a paper page reads as a bookmark slip; shifting altitude to glass or matte makes floating depth legible by material rather than shadow alone."
+  ~#expect: "78 of 79 captured subjects inherit glass from html today, so resting surfaces and floating chrome share one material by default rather than by rule."
+  ~#probe(read)
+  !probe{ "stage one pocket expression over sample prose inside all six panels on /design/materials/ and compare same-material vs contrasting-material readings at 390px." }
+  $%[pocket.inherit_surface, pocket.contrast_altitude, pocket.inherit_geometry_clamp_ground]
+}
+
+#>wonder_glass_over_reading_text
+?["How does glass stay glass when floating over prose it must never let read through?"]{
+  #:depth #!stylistic ~#lens(optics)
+  ~#with: @materials_bench @floating_fix @constants
+  ~#hypothesis: "At floating altitude, glass drops transmission near zero (frosted opaque core >= 0.90) and carries its glass identity in its softened corner, top specular rim, and subtle backdrop edge."
+  ~#tension: "Glass wants transmission, while #material-earned vows that anything floating over a paragraph takes a ground the text cannot read through."
+  ~#expect: "effects/material.css:512-523 gives floating glass --material-surface (0.62 alpha) plus --material-blur-soft, which still lets bold headings ghost through at pocket width."
+  ~#probe(read)
+  !probe{ "place a glass pocket expression strip over a high-contrast paragraph on /design/materials/ at 390px and test opacity floors at 0.86, 0.92, and 0.96 with specular top rim." }
+  $%[glass.frosted_opaque_rim, glass.fallback_to_matte_over_text, glass.dock_outside_text]
+}
+
+#>wonder_ledger_pocket_dock
+?["Does a ledger pocket expression lose its outer box and become a ruled margin line?"]{
+  #:depth #!structural ~#lens(edge)
+  ~#with: @floating_fix @cauldron_theory
+  ~#hypothesis: "A ledger chip has no enclosing box—only a baseline; at 390px, a full-bleed ruled pocket strip with top/bottom hairlines saves horizontal inset and fits two more tokens before folding."
+  ~#tension: "Corner-sharing arithmetic in floating-chrome-stack assumes separate floating pills; a full-width ruled strip turns the corner into a single bottom shelf."
+  ~#expect: "cauldron.css and floating-chrome.css give every pocket utility an outer border and corner radius regardless of material."
+  ~#probe(read)
+  !probe{ "compare a boxed ledger pill against a border-inline: 0 ruled strip carrying *cauldron[study]{paper, glass}<quest> at 390px." }
+  $%[ledger.ruled_shelf, ledger.floating_card, ledger.per_material_dock]
+}
+
+#>wonder_expression_slots_as_material_probes
+?["Inside one pocket expression, should only the active slot take the material's press response while the braces stay quiet?"]{
+  #:depth #!semantic ~#lens(grammar)
+  ~#with: @cauldron_theory @charge_space @materials_bench
+  ~#hypothesis: "The host material governs the vessel's corner, ground, and edge, braces keep their objective/subjective color across every material, and only the focused or primed slot takes the material's press answer (paper absorb, glass return, field halo)."
+  ~#tension: "Making every slot a full chip teaches operability immediately, but four bordered pills inside one 390px line collide and hide the brace syntax."
+  ~#expect: "The live cauldron chip writes one flat expression string today while the nine action buttons live inside the dialog."
+  ~#probe(read)
+  !probe{ "compare a single-vessel expression (only active slot takes material press) against four full chips on /design/materials/ at 390px." }
+  $%[slot.vessel_plus_active_slot, slot.every_slot_is_a_chip, slot.braces_are_the_edge]
+}
+
 ^"validation"{
   probe: `npm run css:payload && grep -c -- "--material-" public/css/tokens/core.css`
   falsification: #[
     `a material token is defined and consumed nowhere`,
     `a third rest-state is added for one component`,
-    `a stacking value is authored as a literal beside the derived handle`
+    `a stacking value is authored as a literal beside the derived handle`,
+    `a floating pocket expression lets underlying prose read through its ground`
   ][reg=set]
-  next: ground[assignment]{surface.role} ^ transmission[pair]{material.canopy}
+  next: ground[assignment]{surface.role} ^ transmission[pair]{material.canopy} ^ geometry[pocket]{corner.edge.optics}
 }
+
+>>[2026-12-01 14:51] prime — added ^geometry_and_pocket_expressions (six-material corner, edge, optics, charge, and pocket-expression profiles; three verified CSS blockers on disk) and four pocket-expression wonders grounded in @constants p6/p4, @germs ca_004, @charge_space a5, @cauldron_theory, and @floating_fix.
