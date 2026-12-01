@@ -1,7 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { initChargeField, unmountChargeField } from '/public/js/runtime/physics/charge-field.js';
-import { PHASE_INTENSITY, decayCharge } from '/public/js/kernel/charge-field-contract.js';
+import {
+  initChargeField,
+  unmountChargeField,
+  describeChargeFieldState,
+} from '/public/js/runtime/physics/charge-field.js';
+import {
+  PHASE_INTENSITY,
+  OPERATOR_DISCHARGE,
+  OPERATOR_VALENCE,
+  computeSurfaceCapacitance,
+  scaleChargeTiming,
+  decayCharge,
+} from '/public/js/kernel/charge-field-contract.js';
 
 test('every charge phase reaches quiet in a bounded number of steps', () => {
   for (const initial of [...Object.values(PHASE_INTENSITY), NaN, Infinity, -1, 10]) {
@@ -160,6 +171,146 @@ test('an integrate alias paints, projects, and relates as integration', () => {
       'project',
       'integrate discharges as project, not release',
     );
+    unmountChargeField();
+  } finally {
+    unmountChargeField();
+    window.setTimeout = originalSet;
+    window.clearTimeout = originalClear;
+    document.documentElement.style = originalStyle;
+  }
+});
+
+test('every operator in OPERATOR_DISCHARGE has a signed valence and vice versa', () => {
+  const dischargeKeys = Object.keys(OPERATOR_DISCHARGE).sort();
+  const valenceKeys = Object.keys(OPERATOR_VALENCE).sort();
+  assert.deepEqual(valenceKeys, dischargeKeys, 'discharge and valence tables stay 1-to-1');
+  for (const key of valenceKeys) {
+    assert.ok(
+      OPERATOR_VALENCE[key] === -1 || OPERATOR_VALENCE[key] === 0 || OPERATOR_VALENCE[key] === 1,
+      `${key} valence must be -1, 0, or 1`,
+    );
+  }
+  assert.equal(OPERATOR_VALENCE.wonder, 1);
+  assert.equal(OPERATOR_VALENCE.action, -1);
+  assert.equal(OPERATOR_VALENCE.binding, -1);
+  assert.equal(OPERATOR_VALENCE.integration, 1);
+  assert.equal(OPERATOR_VALENCE.potential, 0);
+});
+
+test('spell:cast discharges as project with signed valence and decays to quiet', () => {
+  const originalSet = window.setTimeout;
+  const originalClear = window.clearTimeout;
+  const originalStyle = document.documentElement.style;
+  const timers = new Map();
+  const styles = new Map();
+  const receipts = [];
+  let nextId = 0;
+  let now = 0;
+  window.setTimeout = (fn, ms) => {
+    timers.set(++nextId, { fn, at: now + ms });
+    return nextId;
+  };
+  window.clearTimeout = (id) => timers.delete(id);
+  document.documentElement.style = {
+    setProperty: (key, value) => styles.set(key, value),
+    getPropertyValue: (key) => styles.get(key) || '',
+    removeProperty: (key) => styles.delete(key),
+  };
+  const onDischarged = (event) => receipts.push(event.detail);
+  document.addEventListener('spw:charge:discharged', onDischarged);
+  const frame = Object.assign(new HTMLElement(), {
+    dataset: { spwRegion: 'hook', spwMetamaterial: 'field' },
+    closest: () => frame,
+  });
+  const advance = (ms) => {
+    const end = now + ms;
+    while (true) {
+      const next = [...timers].sort((a, b) => a[1].at - b[1].at)[0];
+      if (!next || next[1].at > end) break;
+      now = next[1].at;
+      timers.delete(next[0]);
+      next[1].fn();
+    }
+    now = end;
+  };
+  try {
+    initChargeField();
+    document.dispatchEvent(new CustomEvent('spw:spell:cast', {
+      detail: { element: frame, snippet: '*cauldron[study]{paper, glass}<quest>' },
+    }));
+    const state = describeChargeFieldState();
+    assert.equal(state.field, 'discharging');
+    assert.equal(state.discharge, 'project');
+    assert.equal(state.carrier, 'integration');
+    assert.equal(state.intensity, PHASE_INTENSITY.casting);
+    assert.equal(state.valence, 1);
+    assert.equal(state.capacitance, computeSurfaceCapacitance({ region: 'hook', metamaterial: 'field' }));
+    assert.equal(frame.dataset.spwDischargeKind, 'project');
+    assert.equal(receipts.length, 1);
+    assert.equal(receipts[0].source, 'spell:cast');
+    assert.equal(receipts[0].kind, 'project');
+    assert.equal(receipts[0].valence, 1);
+    assert.equal(receipts[0].snippet, '*cauldron[study]{paper, glass}<quest>');
+
+    advance(25000);
+    assert.equal(describeChargeFieldState().field, 'quiet');
+    assert.equal(timers.size, 0);
+  } finally {
+    document.removeEventListener('spw:charge:discharged', onDischarged);
+    unmountChargeField();
+    window.setTimeout = originalSet;
+    window.clearTimeout = originalClear;
+    document.documentElement.style = originalStyle;
+  }
+});
+
+test('surface capacitance makes hook+field linger longer than read+matte, and brace:* bridges without downgrading', () => {
+  const originalSet = window.setTimeout;
+  const originalClear = window.clearTimeout;
+  const originalStyle = document.documentElement.style;
+  const scheduled = [];
+  const styles = new Map();
+  let nextId = 0;
+  window.setTimeout = (fn, ms) => {
+    scheduled.push(ms);
+    return ++nextId;
+  };
+  window.clearTimeout = () => {};
+  document.documentElement.style = {
+    setProperty: (key, value) => styles.set(key, value),
+    getPropertyValue: (key) => styles.get(key) || '',
+    removeProperty: (key) => styles.delete(key),
+  };
+  const hookField = Object.assign(new HTMLElement(), {
+    dataset: { spwOperator: 'wonder', spwRegion: 'hook', spwMetamaterial: 'field' },
+    closest: () => hookField,
+  });
+  const readMatte = Object.assign(new HTMLElement(), {
+    dataset: { spwOperator: 'action', spwRegion: 'read', spwMetamaterial: 'matte' },
+    closest: () => readMatte,
+  });
+  try {
+    assert.ok(
+      scaleChargeTiming(2800, computeSurfaceCapacitance({ region: 'hook', metamaterial: 'field' }))
+        > scaleChargeTiming(2800, computeSurfaceCapacitance({ region: 'read', metamaterial: 'matte' })),
+    );
+    initChargeField();
+
+    document.dispatchEvent(new CustomEvent('spw:brace:armed', { detail: { element: hookField } }));
+    assert.equal(describeChargeFieldState().field, 'arming');
+    assert.equal(describeChargeFieldState().valence, 1);
+    const hookDecay = scheduled.at(-1);
+
+    document.dispatchEvent(new CustomEvent('spw:charge:charged', { detail: { element: hookField } }));
+    assert.equal(describeChargeFieldState().field, 'charged');
+    document.dispatchEvent(new CustomEvent('spw:brace:charged', { detail: { element: hookField } }));
+    assert.equal(describeChargeFieldState().field, 'charged', 'lower-tier brace:charged echo must not downgrade charged');
+
+    document.dispatchEvent(new CustomEvent('spw:brace:discharged', { detail: { element: readMatte } }));
+    assert.equal(describeChargeFieldState().valence, -1);
+    const readDecay = scheduled.at(-1);
+    assert.ok(hookDecay > readDecay, `expected hook+field decay (${hookDecay}ms) > read+matte decay (${readDecay}ms)`);
+
     unmountChargeField();
   } finally {
     unmountChargeField();

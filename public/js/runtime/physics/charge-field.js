@@ -1,41 +1,19 @@
 import { bus } from '/public/js/kernel/bus.js';
 import { writeDatasetValues, writeStyleProperty } from '/public/js/kernel/dom-contracts.js';
 import { detectOperator, getOperatorDefinition } from '/public/js/kernel/shared.js';
-import { PHASE_INTENSITY, CHARGE_TIMING, decayCharge } from '/public/js/kernel/charge-field-contract.js';
-
-// Workbench relation: mutation, via the kernel. Keyed by its type names.
-const OPERATOR_DISCHARGE = Object.freeze({
-  wonder: 'release',
-  probe: 'release',
-  potential: 'transfer',
-  ref: 'transfer',
-  frame: 'ground',
-  vibration: 'ground',
-  address: 'ground',
-  ground: 'ground',
-  integration: 'project',
-  object: 'project',
-  action: 'release',
-  value: 'project',
-  substrate: 'transfer',
-  meta: 'transfer',
-  resource: 'transfer',
-  support: 'transfer',
-  binding: 'ground',
-  perspective: 'transfer',
-  subject: 'transfer',
-  confluence: 'transfer',
-  normalize: 'release',
-  measure: 'release',
-  // route/stream/surface: real operators (7/19/11 pages), classified under
-  // RELATIONSHIP_OPERATORS below but previously absent here, so any
-  // charge/discharge on them silently fell back to 'release'. electrostatic-
-  // affordances.css independently infers discharge from the operator too —
-  // matching its groups keeps the CSS-only and JS-driven paths honest.
-  route: 'transfer',
-  stream: 'transfer',
-  surface: 'transfer',
-});
+import {
+  PHASE_INTENSITY,
+  CHARGE_TIMING,
+  OPERATOR_DISCHARGE,
+  OPERATOR_VALENCE,
+  REGION_CAPACITANCE,
+  MATERIAL_CAPACITANCE,
+  resolveOperatorDischarge,
+  resolveOperatorValence,
+  computeSurfaceCapacitance,
+  scaleChargeTiming,
+  decayCharge,
+} from '/public/js/kernel/charge-field-contract.js';
 
 const CURIOSITY_OPERATORS = new Set([
   'wonder',
@@ -145,9 +123,25 @@ function resolveOperatorType(el, detail = {}) {
 function inferDischarge(operatorType, detail = {}) {
   if (detail.grounded) return 'ground';
   if (detail.collected || detail.primedBy) return 'transfer';
-  return OPERATOR_DISCHARGE[operatorType]
-    || OPERATOR_DISCHARGE[canonicalOperatorType(operatorType)]
-    || 'release';
+  return resolveOperatorDischarge(operatorType, canonicalOperatorType(operatorType));
+}
+
+function inferValence(operatorType = '', detail = {}) {
+  if (detail.valence === -1 || detail.valence === 0 || detail.valence === 1) {
+    return detail.valence;
+  }
+  return resolveOperatorValence(operatorType, canonicalOperatorType(operatorType));
+}
+
+function resolveSurfaceCapacitance(el, frame = null) {
+  const regionHost = el?.closest?.('[data-spw-region]') || frame || el;
+  const materialHost = el?.closest?.('[data-spw-metamaterial]') || frame || el;
+  const region = regionHost?.dataset?.spwRegion || frame?.dataset?.spwRegion || '';
+  const metamaterial = materialHost?.dataset?.spwMetamaterial
+    || frame?.dataset?.spwMetamaterial
+    || document.documentElement?.dataset?.spwBaseMetamaterial
+    || '';
+  return computeSurfaceCapacitance({ region, metamaterial });
 }
 
 function inferRelation(operatorType = '', discharge = '') {
@@ -204,6 +198,9 @@ function clearFrameLiveState(frame) {
 
 function createChargeFieldInstance(ctx = null) {
   let activeIntensity = 0;
+  let activeField = 'quiet';
+  let activeValence = 0;
+  let activeCapacitance = 1;
   let decayTimer = null;
   let disposed = false;
   const frameTimers = new Map();
@@ -217,6 +214,7 @@ function createChargeFieldInstance(ctx = null) {
   };
 
   const syncRoot = (state = {}) => {
+    activeField = state.field ?? 'quiet';
     const relation = state.relation
       || inferRelation(state.carrier || '', state.discharge || '');
     const entries = {
@@ -245,22 +243,27 @@ function createChargeFieldInstance(ctx = null) {
     syncReadouts();
   };
 
-  const scheduleDecay = () => {
+  const scheduleDecay = (capacitance = activeCapacitance) => {
     if (decayTimer !== null) window.clearTimeout(decayTimer);
     decayTimer = null;
     if (disposed || activeIntensity === 0) return;
+    const delayMs = scaleChargeTiming(CHARGE_TIMING.decayMs, capacitance);
     decayTimer = window.setTimeout(() => {
       decayTimer = null;
       if (disposed) return;
       const state = decayCharge(activeIntensity);
       activeIntensity = state.intensity;
+      if (activeIntensity === 0) {
+        activeValence = 0;
+        activeCapacitance = 1;
+      }
       syncRoot(state);
       if (activeIntensity === 0) activeFrames.forEach(clearFrame);
-      else scheduleDecay();
-    }, CHARGE_TIMING.decayMs);
+      else scheduleDecay(activeCapacitance);
+    }, delayMs);
   };
 
-  const applyFramePhase = (frame, phase, discharge = null) => {
+  const applyFramePhase = (frame, phase, discharge = null, capacitance = activeCapacitance) => {
     if (!(frame instanceof HTMLElement)) return;
     // A new gesture supersedes the previous discharge, even on the same frame.
     if (frameTimers.has(frame)) clearFrame(frame);
@@ -275,8 +278,27 @@ function createChargeFieldInstance(ctx = null) {
     if (discharge) {
       frame.dataset.spwDischargeKind = discharge;
       frame.dataset.spwConsequenceLive = discharge;
-      frameTimers.set(frame, window.setTimeout(() => clearFrame(frame), CHARGE_TIMING.dischargeMs));
+      const durationMs = scaleChargeTiming(CHARGE_TIMING.dischargeMs, capacitance);
+      frameTimers.set(frame, window.setTimeout(() => clearFrame(frame), durationMs));
     }
+  };
+
+  const emitDischargeReceipt = ({ kind, valence, carrier, source, capacitance, element = null, detail = {} }) => {
+    bus.emit(
+      'charge:discharged',
+      {
+        kind,
+        valence,
+        carrier: carrier || null,
+        source,
+        capacitance,
+        decayMs: scaleChargeTiming(CHARGE_TIMING.decayMs, capacitance),
+        dischargeMs: scaleChargeTiming(CHARGE_TIMING.dischargeMs, capacitance),
+        snippet: detail?.snippet || null,
+        element: element || null,
+      },
+      element ? { element } : {},
+    );
   };
 
   const onChargePhase = (phase, event) => {
@@ -285,10 +307,14 @@ function createChargeFieldInstance(ctx = null) {
 
     const detail = event?.detail || {};
     const operatorType = resolveOperatorType(el, detail);
+    const frame = nearestFrame(el);
     const intensity = PHASE_INTENSITY[phase] ?? activeIntensity;
-    activeIntensity = Math.max(activeIntensity, intensity);
+    const capacitance = resolveSurfaceCapacitance(el, frame);
+    activeCapacitance = capacitance;
 
-    const field = phase === 'charged'
+    // Never downgrade an active higher-intensity phase when a lower-tier echo
+    // (such as haptics echoing brace:charged after charge:charged) arrives.
+    const nextField = phase === 'charged'
       ? 'charged'
       : phase === 'preview'
         ? 'primed'
@@ -297,25 +323,38 @@ function createChargeFieldInstance(ctx = null) {
           : phase === 'settled'
             ? 'quiet'
             : 'primed';
+    const field = intensity < activeIntensity && activeField !== 'quiet'
+      ? activeField
+      : nextField;
+
+    activeIntensity = Math.max(activeIntensity, intensity);
+    activeValence = inferValence(operatorType, detail);
 
     syncRoot({
       field,
       intensity: activeIntensity,
-      carrier: operatorType || null,
+      carrier: operatorType || document.documentElement.dataset.spwChargeCarrier || null,
       discharge: null,
     });
 
-    applyFramePhase(nearestFrame(el), phase);
-    scheduleDecay();
+    applyFramePhase(frame, field === 'charged' ? 'charged' : phase, null, capacitance);
+    scheduleDecay(capacitance);
   };
 
-  const onDischarge = (event) => {
+  const onDischarge = (event, source = 'brace:discharged') => {
     const el = eventElement(event);
     const detail = event?.detail || {};
-    const operatorType = el ? resolveOperatorType(el, detail) : (document.documentElement.dataset.spwChargeCarrier || '');
+    const frame = el ? nearestFrame(el) : null;
+    const operatorType = el
+      ? resolveOperatorType(el, detail)
+      : (detail.operator || document.documentElement.dataset.spwChargeCarrier || '');
     const discharge = inferDischarge(operatorType, detail);
+    const valence = inferValence(operatorType, detail);
+    const capacitance = resolveSurfaceCapacitance(el, frame);
 
     activeIntensity = PHASE_INTENSITY.discharging;
+    activeValence = valence;
+    activeCapacitance = capacitance;
     syncRoot({
       field: 'discharging',
       intensity: activeIntensity,
@@ -323,44 +362,98 @@ function createChargeFieldInstance(ctx = null) {
       carrier: operatorType || null,
     });
 
-    if (el) applyFramePhase(nearestFrame(el), 'discharging', discharge);
-    scheduleDecay();
+    if (frame) applyFramePhase(frame, 'discharging', discharge, capacitance);
+    emitDischargeReceipt({ kind: discharge, valence, carrier: operatorType, source, capacitance, element: el, detail });
+    scheduleDecay(capacitance);
+  };
+
+  const onSpellCast = (event) => {
+    const el = eventElement(event)
+      || document.querySelector?.('[data-spw-section-state="active"]')
+      || null;
+    const detail = event?.detail || {};
+    const frame = el ? nearestFrame(el) : null;
+    const operatorType = detail.operator
+      || (el ? resolveOperatorType(el, detail) : '')
+      || 'integration';
+    const discharge = 'project';
+    const valence = inferValence(operatorType, detail);
+    const capacitance = resolveSurfaceCapacitance(el, frame);
+
+    activeIntensity = PHASE_INTENSITY.casting;
+    activeValence = valence;
+    activeCapacitance = capacitance;
+    syncRoot({
+      field: 'discharging',
+      intensity: activeIntensity,
+      discharge,
+      carrier: operatorType,
+    });
+
+    if (frame) applyFramePhase(frame, 'discharging', discharge, capacitance);
+    emitDischargeReceipt({ kind: discharge, valence, carrier: operatorType, source: 'spell:cast', capacitance, element: el, detail });
+    scheduleDecay(capacitance);
   };
 
   const unsubscribers = [
     bus.on('charge:armed', (event) => onChargePhase('armed', event)),
     bus.on('charge:preview', (event) => onChargePhase('preview', event)),
     bus.on('charge:charged', (event) => onChargePhase('charged', event)),
+    bus.on('brace:armed', (event) => onChargePhase('armed', event)),
+    bus.on('brace:charged', (event) => {
+      const hinted = event?.detail?.phase === 'charged' ? 'charged' : 'preview';
+      onChargePhase(hinted, event);
+    }),
+    bus.on('brace:sustained', (event) => onChargePhase('charged', event)),
     bus.on('charge:settled', (event) => {
       activeFrames.forEach(clearFrame);
       activeIntensity = 0;
+      activeValence = 0;
+      activeCapacitance = 1;
       scheduleDecay();
       syncRoot({ field: 'quiet', intensity: 0, carrier: null, discharge: null });
     }),
-    bus.on('brace:discharged', onDischarge),
+    bus.on('brace:discharged', (event) => onDischarge(event, 'brace:discharged')),
+    bus.on('spell:cast', onSpellCast),
     bus.on('spell:grounded', (event) => {
-      const operatorType = resolveOperatorType(eventElement(event), event?.detail || {});
+      const el = eventElement(event);
+      const detail = event?.detail || {};
+      const frame = nearestFrame(el);
+      const operatorType = resolveOperatorType(el, detail);
+      const valence = inferValence(operatorType, detail);
+      const capacitance = resolveSurfaceCapacitance(el, frame);
       activeIntensity = PHASE_INTENSITY.grounded;
+      activeValence = valence;
+      activeCapacitance = capacitance;
       syncRoot({
         field: 'grounded',
         intensity: activeIntensity,
         discharge: 'ground',
         carrier: operatorType || null,
       });
-      applyFramePhase(nearestFrame(eventElement(event)), 'charged', 'ground');
-      scheduleDecay();
+      applyFramePhase(frame, 'charged', 'ground', capacitance);
+      emitDischargeReceipt({ kind: 'ground', valence, carrier: operatorType, source: 'spell:grounded', capacitance, element: el, detail });
+      scheduleDecay(capacitance);
     }),
     bus.on('spell:capture', (event) => {
-      const operatorType = resolveOperatorType(eventElement(event), event?.detail || {});
+      const el = eventElement(event);
+      const detail = event?.detail || {};
+      const frame = nearestFrame(el);
+      const operatorType = resolveOperatorType(el, detail);
+      const valence = inferValence(operatorType, detail);
+      const capacitance = resolveSurfaceCapacitance(el, frame);
       activeIntensity = PHASE_INTENSITY.transferring;
+      activeValence = valence;
+      activeCapacitance = capacitance;
       syncRoot({
         field: 'transferring',
         intensity: activeIntensity,
         discharge: 'transfer',
         carrier: operatorType || null,
       });
-      applyFramePhase(nearestFrame(eventElement(event)), 'charged', 'transfer');
-      scheduleDecay();
+      applyFramePhase(frame, 'charged', 'transfer', capacitance);
+      emitDischargeReceipt({ kind: 'transfer', valence, carrier: operatorType, source: 'spell:capture', capacitance, element: el, detail });
+      scheduleDecay(capacitance);
     }),
   ];
 
@@ -402,6 +495,8 @@ function createChargeFieldInstance(ctx = null) {
     if (decayTimer !== null) window.clearTimeout(decayTimer);
     decayTimer = null;
     activeFrames.forEach(clearFrame);
+    activeValence = 0;
+    activeCapacitance = 1;
     syncRoot({});
     document.documentElement.style.removeProperty('--spw-charge-field');
     document.documentElement.style.removeProperty(CHARGE_FIELD_COLOR_PROPERTY);
@@ -409,7 +504,8 @@ function createChargeFieldInstance(ctx = null) {
       document.documentElement.style.removeProperty(property);
     });
   };
-  return { cleanup, syncRoot, syncReadouts };
+  const readSnapshot = () => ({ valence: activeValence, capacitance: activeCapacitance });
+  return { cleanup, syncRoot, syncReadouts, readSnapshot };
 }
 
 let lastChargeFieldInstance = null;
@@ -427,31 +523,36 @@ export function unmountChargeField() {
   }
 }
 
-// PHASE_INTENSITY is read through getters, not while this module loads. The
-// deploy build puts this file in a pack and its contract in the chunk that
-// imports the pack, so the two chunks import each other and this one runs
-// first. Reading the import at load time threw "Cannot access before
-// initialization", and the module never mounted in a built site.
+// PHASE_INTENSITY and contract tables are read through getters, not while this
+// module loads. The deploy build puts this file in a pack and its contract in
+// the chunk that imports the pack, so reading imports at load time would throw
+// "Cannot access before initialization".
 export const SPW_CHARGE_FIELD_CONTRACT = Object.freeze({
   get phases() { return Object.freeze(Object.keys(PHASE_INTENSITY)); },
   get phaseIntensity() { return PHASE_INTENSITY; },
-  operatorDischarge: OPERATOR_DISCHARGE,
+  get operatorDischarge() { return OPERATOR_DISCHARGE; },
+  get operatorValence() { return OPERATOR_VALENCE; },
+  get regionCapacitance() { return REGION_CAPACITANCE; },
+  get materialCapacitance() { return MATERIAL_CAPACITANCE; },
   readoutKeys: READOUT_KEYS,
   rewardProperties: RELATION_STYLE_PROPERTIES,
   fieldColorProperty: CHARGE_FIELD_COLOR_PROPERTY,
   portableUse:
-    'Electrostatic charge and discharge field model tracking operator carrier, phase intensity, and relation rewards.',
+    'Electrostatic charge and discharge field model tracking operator carrier, phase intensity, signed valence, surface capacitance, and relation rewards.',
 });
 
 export function describeChargeFieldState(root = document) {
   const html = root?.documentElement
     || (typeof document !== 'undefined' ? document.documentElement : null)
     || (root?.nodeType === 1 ? root : null);
+  const snapshot = lastChargeFieldInstance?.readSnapshot?.() || { valence: 0, capacitance: 1 };
   return {
     field: html?.dataset?.spwChargeField || 'quiet',
     intensity: Number.parseFloat(html?.dataset?.spwChargeIntensity || '0') || 0,
     carrier: html?.dataset?.spwChargeCarrier || null,
     discharge: html?.dataset?.spwLastDischarge || null,
+    valence: snapshot.valence,
+    capacitance: snapshot.capacitance,
   };
 }
 
