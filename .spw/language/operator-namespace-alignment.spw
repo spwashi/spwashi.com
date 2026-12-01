@@ -89,7 +89,7 @@ expression = sigil[canon]{alias.copy}<one_table>
     `public/js/interface/cauldron/live-expression.js · mutation`,
     `public/js/kernel/shared.js · extension, mutation`,
     `public/js/runtime/navigation/site-search.js · mutation`,
-    `public/js/runtime/physics/charge-field.js · mutation`,
+    `public/ts/charge-field-contract.ts · mutation`,
     `public/js/runtime/attention/resonance-probe.js · mutation`,
     `public/js/runtime/regions/region-kin.js · mutation`,
     `public/js/modules/services/offer-rhythm.js · mutation, harmony`,

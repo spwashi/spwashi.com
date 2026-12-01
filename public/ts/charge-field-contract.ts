@@ -24,6 +24,7 @@ export const CHARGE_TIMING = Object.freeze({ decayMs: 2800, dischargeMs: 1400 })
  * Operator → discharge kind (aligned with charge-cycle.spw and electrostatic-affordances.css).
  * Every key here has a matching signed entry in OPERATOR_VALENCE.
  */
+// Workbench relation: mutation, via the kernel. Operator types map to site discharge kinds and signed valence.
 export const OPERATOR_DISCHARGE: Readonly<Record<string, DischargeKind>> = Object.freeze({
   wonder: 'release',
   probe: 'release',
