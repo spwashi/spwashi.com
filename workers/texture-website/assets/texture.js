@@ -944,9 +944,56 @@ function sayArrival(vocab, url) {
   note.hidden = false;
 }
 
+function wireCatalog() {
+  let activeClass = "all";
+  const catalogSearch = document.querySelector("[data-catalog-search]");
+  const catalogCount = document.querySelector("[data-catalog-count]");
+  const applyCatalogFilter = () => {
+    const q = (catalogSearch?.value ?? "").trim().toLowerCase();
+    const parts = q ? q.split(/\s+/) : [];
+    let visible = 0;
+    const total = document.querySelectorAll(".catalog .swatch-item").length;
+    for (const article of document.querySelectorAll(".catalog .class[data-class]")) {
+      const cls = article.dataset.class || "";
+      const classOk = activeClass === "all" || cls === activeClass;
+      if (!classOk) {
+        article.hidden = true;
+        continue;
+      }
+      const classMeta = `${cls} ${article.dataset.qualities || ""} ${article.querySelector("p")?.textContent || ""}`.toLowerCase();
+      let anyInClass = false;
+      for (const item of article.querySelectorAll(".swatch-item")) {
+        const hay = `${item.dataset.word || item.textContent || ""} ${classMeta}`;
+        const ok = !parts.length || parts.every((p) => hay.includes(p));
+        item.hidden = !ok;
+        if (ok) { anyInClass = true; visible += 1; }
+      }
+      article.hidden = !anyInClass;
+    }
+    if (catalogCount) catalogCount.textContent = q || activeClass !== "all" ? `${visible} of ${total} materials` : `${total} materials`;
+  };
+  document.querySelector(".catalog-filters")?.addEventListener("click", (e) => {
+    const btn = e.target.closest?.("button[data-class]");
+    if (!btn) return;
+    activeClass = btn.dataset.class || "all";
+    for (const b of document.querySelectorAll(".catalog-filters button")) b.setAttribute("aria-pressed", String(b === btn));
+    applyCatalogFilter();
+  });
+  catalogSearch?.addEventListener("input", applyCatalogFilter);
+  catalogSearch?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && catalogSearch.value) {
+      event.preventDefault();
+      catalogSearch.value = "";
+      applyCatalogFilter();
+    }
+  });
+  return catalogSearch;
+}
+
 async function main() {
   const vocab = await (await fetch("/vocabulary.json")).json();
   document.body.classList.add("composed");
+  const catalogSearch = wireCatalog();
   const url = new URL(location.href);
   if (url.pathname === "/share") readShare(url);
   if (url.pathname === "/catalog" || url.pathname === "/catalog/") { $(".slide").hidden = true; $(".card").hidden = true; joinTheSet(null, url); keepOffline(); return; }
@@ -1073,13 +1120,20 @@ async function main() {
     tileToggle.setAttribute("aria-pressed", String(!next));
     render();
   });
-  document.querySelector(".catalog-filters")?.addEventListener("click", (e) => {
-    const btn = e.target.closest?.("button[data-class]");
-    if (!btn) return;
-    const chosen = btn.dataset.class;
-    for (const b of document.querySelectorAll(".catalog-filters button")) b.setAttribute("aria-pressed", String(b === btn));
-    for (const article of document.querySelectorAll(".catalog .class[data-class]")) {
-      article.hidden = chosen !== "all" && article.dataset.class !== chosen;
+  // Studio keyboard shortcuts: t = 2x2 tile, s = split compare, [ / ] = previous/next day, / = search catalog.
+  document.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (event.key === "t") { event.preventDefault(); tileToggle?.click(); }
+    else if (event.key === "s") { event.preventDefault(); splitToggle?.click(); }
+    else if (event.key === "/") {
+      if (catalogSearch && catalogSearch.offsetParent) {
+        event.preventDefault();
+        catalogSearch.focus();
+      }
+    } else if (event.key === "[" || event.key === "]") {
+      const stepBtn = document.querySelectorAll(".day-step")[event.key === "[" ? 0 : 1];
+      if (stepBtn) { event.preventDefault(); stepBtn.click(); }
     }
   });
   render();

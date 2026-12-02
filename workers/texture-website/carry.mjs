@@ -11,12 +11,13 @@ import { assertIconPng } from "../lib/png.js";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { securityHeaders, escapeHtml } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
-import { peerScriptPath } from "../lib/peer-kit.js";
+import { PEER_FONTS, peerFontFaces, peerFontPreloads, peerScriptPath } from "../lib/peer-kit.js";
 import { CLASSES, FORMATS, LADDERS, LIGHT_FROM, MATERIALS, NEAR, PALETTES, PHRASES, PIVOTS, RELATIONS, TECHNIQUES, VIEWS } from "./src/vocabulary.js";
 import { DEFAULTS } from "./assets/daily.js";
 import { TILE, materialPng } from "./src/raster.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "../..");
 const ASSETS = path.join(HERE, "assets");
 const ORIGIN = "https://texture.website";
 const NO = "--no text, letters, logo, watermark";
@@ -113,6 +114,8 @@ const PAGE = `<!doctype html>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-512.png">
   <link rel="manifest" href="/manifest.webmanifest">
+  ${peerFontPreloads("/fonts/")}
+  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/texture.css">
   <link rel="stylesheet" href="/set-ring.css">
   <link rel="stylesheet" href="/text-scale.css">
@@ -151,16 +154,21 @@ const PAGE = `<!doctype html>
     <section class="catalog" aria-labelledby="catalog-head">
       <h2 id="catalog-head">Materials by class</h2>
       <p class="catalog-kept" role="status" hidden></p>
+      <div class="catalog-search">
+        <label class="sr-only" for="catalog-filter">Search materials</label>
+        <input id="catalog-filter" type="search" placeholder="Search ${MATERIALS.length} materials by name, class, or quality…" autocomplete="off" spellcheck="false" data-catalog-search>
+        <span class="catalog-count" data-catalog-count aria-live="polite">${MATERIALS.length} materials</span>
+      </div>
       <nav class="catalog-filters" aria-label="Filter materials by class"><button type="button" data-class="all" aria-pressed="true">all (${MATERIALS.length})</button>${Object.entries(CLASSES).map(([cls, c]) => `<button type="button" data-class="${escapeHtml(cls)}" aria-pressed="false">${escapeHtml(cls)} (${c.materials.length})</button>`).join("")}</nav>
-${Object.entries(CLASSES).map(([cls, c]) => `      <article class="class" data-class="${escapeHtml(cls)}"><h3>${escapeHtml(cls)}</h3><p>${escapeHtml(c.science)}</p><div class="swatches">${c.materials.map((word) => { const m = MATERIALS.find((each) => each.word === word); return `<span class="swatch-item"><a class="swatch" href="/${m.slug}"><img src="/${m.slug}.png" alt="" width="36" height="36" loading="lazy"><span>${escapeHtml(word)}</span></a> <a class="png" href="/${m.slug}.png" title="the image of ${escapeHtml(word)}, for Midjourney">png</a></span>`; }).join("")}</div></article>`).join("\n")}
+${Object.entries(CLASSES).map(([cls, c]) => `      <article class="class" data-class="${escapeHtml(cls)}" data-qualities="${escapeHtml(c.qualities.join(" "))}"><h3>${escapeHtml(cls)}</h3><p>${escapeHtml(c.science)}</p><div class="swatches">${c.materials.map((word) => { const m = MATERIALS.find((each) => each.word === word); return `<span class="swatch-item" data-word="${escapeHtml(word.toLowerCase())}"><a class="swatch" href="/${m.slug}"><img src="/${m.slug}.png" alt="" width="36" height="36" loading="lazy"><span>${escapeHtml(word)}</span></a> <a class="png" href="/${m.slug}.png" title="the image of ${escapeHtml(word)}, for Midjourney">png</a></span>`; }).join("")}</div></article>`).join("\n")}
     </section>
   </main>
 </body>
 </html>
 `;
 
-// manifest-src and worker-src are named: with default-src 'none' a browser will not fetch the manifest, and the page never installs.
-const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests";
+// manifest-src, worker-src, and font-src are named: with default-src 'none' a browser will not fetch fonts or the manifest.
+const CSP = "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests";
 
 function headersFile() {
   const rules = [`# Written by workers/texture-website/carry.mjs.`, `/*`, ...Object.entries(securityHeaders({ csp: CSP })).map(([n, v]) => `  ${n}: ${v}`), ""];
@@ -171,6 +179,7 @@ function headersFile() {
   cache("/*.spw", "public, max-age=300", text);
   // Images other sites and image models fetch by address.
   cache("/*.png", "public, max-age=86400", ["  Cross-Origin-Resource-Policy: cross-origin", "  Access-Control-Allow-Origin: *"]);
+  cache("/fonts/*", "public, max-age=31536000, immutable", ["  Content-Type: font/woff2"]);
   cache("/vocabulary.json", "public, max-age=300", ["  Access-Control-Allow-Origin: *"]);
   cache("/sw.js", "no-cache");
   cache("/manifest.webmanifest", "public, max-age=300", ["  Content-Type: application/manifest+json; charset=UTF-8"]);
@@ -211,7 +220,7 @@ const MANIFEST = `${JSON.stringify({
  * cache named for their own hashes, so a deploy that leaves the images alone
  * leaves the kept copies alone; the page asks for all of them once it is idle.
  */
-const SHELL = ["/", "/texture.css", "/texture.js", "/daily.js", "/lib/near-word.js", ...SET_FILES.map((file) => `/${file}`), PINCH_TEXT, "/vocabulary.json", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
+const SHELL = ["/", "/fonts.css", ...PEER_FONTS.map((f) => `/fonts/${f.file}`), "/texture.css", "/texture.js", "/daily.js", "/lib/near-word.js", ...SET_FILES.map((file) => `/${file}`), PINCH_TEXT, "/vocabulary.json", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
 
 function serviceWorker(version, picturesVersion) {
   return `// Written by workers/texture-website/carry.mjs. The day's picture is chosen in the page, so this shell opens it with no network.
@@ -311,6 +320,7 @@ export async function carried() {
   return [
     ...MATERIALS.flatMap((m) => [[`${m.slug}.txt`, starter(m)], [`${m.slug}.spw`, line(m)]]),
     ...shared,
+    ["fonts.css", `${peerFontFaces("/fonts/")}\n`],
     ["vocabulary.json", `${JSON.stringify(vocabulary, null, 2)}\n`],
     ["index.html", PAGE],
     ["llms.txt", LLMS],
@@ -368,10 +378,27 @@ async function images(check) {
   return 0;
 }
 
+async function carriedFonts(check) {
+  let drift = 0;
+  for (const face of PEER_FONTS) {
+    const want = await readFile(path.join(ROOT, face.source));
+    const target = path.join(ASSETS, "fonts", face.file);
+    if (check) {
+      const have = await readFile(target).catch(() => null);
+      if (!have || sha(have) !== sha(want)) { drift += 1; console.error(`[texture-carry] assets/fonts/${face.file} differs from ${face.source}`); }
+      continue;
+    }
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, want);
+  }
+  return drift;
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const check = process.argv.includes("--check");
   // The images first: the service worker names its picture cache for images.json.
   let drift = await images(check);
+  drift += await carriedFonts(check);
   drift += await writeOrCheck(ASSETS, await carriedShell(), { check, label: "texture-carry", hint: "run node workers/texture-website/carry.mjs" });
   if (check && drift) process.exit(1);
   if (!check) console.log(`[texture-carry] wrote ${MATERIALS.length} materials in ${Object.keys(CLASSES).length} classes into workers/texture-website/assets`);

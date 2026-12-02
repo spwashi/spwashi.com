@@ -53,6 +53,9 @@ test('the page carries scripts-off pivot links, visual catalog swatches, layer c
   assert.ok(page.includes('class="panel-actions"'), 'copy and studio');
   assert.ok(page.includes('id="material-list"'), 'material datalist');
   assert.ok(page.includes('class="catalog-filters"'), 'class filter bar');
+  assert.ok(page.includes('data-catalog-search'), 'catalog instant search');
+  assert.ok(page.includes('href="/fonts.css"'), 'carried editorial and mono faces');
+  assert.ok(existsSync(path.join(assets, 'fonts.css')), 'fonts.css carried');
   assert.ok(page.includes('class="pivot-link"'), 'scripts-off pivot links');
   assert.ok(page.includes('loading="lazy"'), 'lazy swatch thumbnails');
   assert.doesNotMatch(page, /\sstyle=|<style|<script>|\son[a-z]+=/i, 'no inline style, script or handler');
