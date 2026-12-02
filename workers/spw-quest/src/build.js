@@ -8,7 +8,7 @@ import { parse } from "../../../public/js/semantic/spw-workbench-reader.js";
 const quietParse = (text) => parse(text, { eventPolicy: "none" });
 import { readContainers } from "../../../public/js/semantic/expression-query.js";
 import { escapeHtml } from "../../lib/shell.js";
-import { CONTAINERS, OPERATORS, PARTICLE_AIMS } from "./guide.js";
+import { CONTAINERS, OPERATORS, OPERATOR_BY_SIGIL, PARTICLE_AIMS } from "./guide.js";
 import { EXAMPLES } from "./examples.js";
 import { editorField, handBar, keepReadings, outlineFile, readFile } from "./file-reader.js";
 import { displayMenu } from "./display.js";
@@ -404,10 +404,16 @@ function pivots(slots, script, nth = 0) {
       const next = { ...slots, [slot]: value };
       const current = value === slots[slot] ? ' aria-current="true"' : "";
       const href = scriptAddress(withSlots(script, next, nth), `pivot-${slot}`, nth) || `/build?${query(next)}#pivot-${slot}`;
-      return `<a href="${escapeHtml(href)}"${current}>${altLabel(slot, value, slots)}</a>`;
+      const op = slot === "mark" && value ? OPERATOR_BY_SIGIL.get(value) : null;
+      const tip = op ? ` title="${escapeHtml(`${op.sigil} ${op.name}: ${op.cue}`)}"` : "";
+      return `<a href="${escapeHtml(href)}"${current}${tip}>${altLabel(slot, value, slots)}</a>`;
     }).join("");
     const own = slot === "mark"
-      ? `<label class="own" data-slot="mark"><span class="sr-only">mark</span><select name="mark">${["", ...MARKS].map((mark) => `<option value="${escapeHtml(mark)}"${mark === slots.mark ? " selected" : ""}>${mark ? escapeHtml(mark) : "—"}</option>`).join("")}</select></label>`
+      ? `<label class="own" data-slot="mark"><span class="sr-only">mark</span><select name="mark">${["", ...MARKS].map((mark) => {
+        const op = mark ? OPERATOR_BY_SIGIL.get(mark) : null;
+        const label = op ? `${op.sigil} ${op.name}` : "— none";
+        return `<option value="${escapeHtml(mark)}"${mark === slots.mark ? " selected" : ""}>${escapeHtml(label)}</option>`;
+      }).join("")}</select></label>`
       : `<label class="own" data-slot="${slot}"><span class="sr-only">${slot}</span><input name="${slot}" value="${escapeHtml(slots[slot])}" maxlength="${MAX}" spellcheck="false" autocomplete="off" autocapitalize="none"></label>`;
     return `<div class="pivot" id="pivot-${slot}" data-slot="${slot}"><div class="head"><span class="slot"><span class="role">${escapeHtml(slot === "mark" || slot === "word" ? slot : `${BRACES[slot].open} ${BRACES[slot].close} ${slot}`)}</span> ${escapeHtml(ROLE[slot])}</span>${own}</div><span class="alts">${links}</span></div>`;
   }).join("\n      ");

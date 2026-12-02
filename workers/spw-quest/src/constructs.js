@@ -10,7 +10,7 @@ import { COMPOUND_JOIN_OPERATORS, readBodyJoins } from "../../../public/js/seman
 import { escapeHtml, layout } from "../../lib/shell.js";
 import { CARD_CSS, cardFacts, cardLink, questCard } from "./cards.js";
 import { paintFile, readFile } from "./file-reader.js";
-import { CONTAINERS, OPERATORS } from "./guide.js";
+import { CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS } from "./guide.js";
 import { PAGE_CSS, QUEST_HEAD, masthead } from "./page.js";
 import { PAPER_CSS } from "./paper.js";
 import { physicsHref } from "./physics.js";
@@ -166,19 +166,37 @@ function markCard(operator) {
     ? where.map(([place, n]) => `${escapeHtml(place)} ${n}`).join("; ")
     : "No line on the shelf uses it yet.";
   const bond = COMPOUND_JOIN_OPERATORS[sigil];
+  const partner = OPERATOR_BY_NAME.get(operator.partner);
+  const axisHtml = partner
+    ? `${escapeHtml(operator.axis)} · <a href="#${cardId(partner.name)}">↔ ${escapeHtml(partner.sigil)} ${escapeHtml(partner.name)}</a>`
+    : escapeHtml(operator.axis || "");
+  const formsHtml = (operator.forms || []).map((f) => `<code>${escapeHtml(f.form)}</code> ${escapeHtml(f.role)}`).join('<span aria-hidden="true"> · </span>');
+  const pressedId = MARK_PRESSED[sigil];
+  const specimenHtml = pressedId ? pressedLine(pressedId) : (operator.line ? `<code>${paint(operator.line)}</code>` : "");
+  const links = pressedId
+    ? [pivotLink(pressedId), restLink(pressedId), canvasLink(pressedId)]
+    : (operator.line ? [
+      cardLink(`/pivot?line=${encodeURIComponent(operator.line)}`, "Pivot it"),
+      physicsHref(operator.line) ? cardLink(physicsHref(operator.line), "Feel it at rest") : "",
+      cardLink(`/canvas?line=${encodeURIComponent(operator.line)}`, "Open it on the canvas"),
+    ] : []);
   return questCard({
     id: cardId(name),
     glyph: paint(sigil),
     name,
-    badges: ["mark"],
+    badges: ["mark", operator.valence],
     body: cardFacts([
+      ["cue", escapeHtml(operator.cue)],
+      ["axis", axisHtml],
+      ["positions", formsHtml],
       ["reads", escapeHtml(operator.reads)],
+      ["runtime", escapeHtml(operator.does)],
       ["on the shelf", used],
       ["between lines", bond ? `the slot reader calls the bond <em>${escapeHtml(bond)}</em>` : ""],
-      ["pressed", pressedLine(MARK_PRESSED[sigil])],
+      [pressedId ? "pressed" : "specimen", specimenHtml],
       ...edgeFacts(name),
     ]),
-    links: [pivotLink(MARK_PRESSED[sigil]), restLink(MARK_PRESSED[sigil]), canvasLink(MARK_PRESSED[sigil])],
+    links,
   });
 }
 
@@ -189,8 +207,9 @@ function braceCard(brace) {
     id: cardId(brace.name),
     glyph: paint(`${brace.open} ${brace.close}`),
     name: brace.name,
-    badges: ["brace", `slot: ${slot}`],
+    badges: ["brace", `slot: ${slot}`, brace.axis],
     body: cardFacts([
+      ["asks", escapeHtml(brace.question || "")],
       ["reads", escapeHtml(brace.reads)],
       ["on the shelf", `${plural(n, "line")} of ${USAGE.lines}`],
       ["pressed", pressedLine(BRACE_PRESSED[brace.name])],
@@ -313,9 +332,11 @@ function anatomy() {
 </figure>`;
 }
 
+const symmetryKey = () => `<ul class="mark-pairs" aria-label="Six symmetry pairs">${SIGIL_PAIRS.map(([a, b]) => `<li><a href="#${cardId(a.name)}"><code>${paint(a.sigil)}</code> ${escapeHtml(a.name)}</a> <span aria-hidden="true">↔</span> <a href="#${cardId(b.name)}"><code>${paint(b.sigil)}</code> ${escapeHtml(b.name)}</a> <span class="axis">${escapeHtml(a.axis)}</span></li>`).join("")}</ul>`;
+
 const FAMILIES = Object.freeze([
-  { id: "braces", title: "Braces", says: "Four pairs. Each holds one slot of a line.", cards: () => CONTAINERS.map(braceCard) },
-  { id: "marks", title: "Marks", says: "Twelve single sigils, named as the workbench names them. A mark reads by where it sits.", cards: () => OPERATORS.map(markCard) },
+  { id: "braces", title: "Braces", says: "Four pairs. Each holds one slot of a line and answers one spatial question.", cards: () => CONTAINERS.map(braceCard) },
+  { id: "marks", title: "Marks", says: "Twelve single sigils in six dimensional symmetry pairs, named as the workbench names them. A mark reads by where it sits.", lead: symmetryKey, cards: () => OPERATORS.map(markCard) },
   { id: "line-forms", title: "Forms in a line", says: "What a line is built from, around its braces.", cards: () => LINE_FORMS.map(lineFormCard) },
   { id: "file-forms", title: "Forms in a file", says: "What a .spw file holds around its lines.", cards: () => FILE_FORMS.map(fileFormCard) },
   { id: "patterns", title: "Between lines", says: "What you can do with two lines, or with one and a change.", cards: () => PATTERNS.map(patternCard) },
@@ -324,7 +345,7 @@ const FAMILIES = Object.freeze([
 export function constructsBody() {
   const families = FAMILIES.map((family) => `<section id="${family.id}" class="band" aria-labelledby="${family.id}-title">
   <h2 id="${family.id}-title">${escapeHtml(family.title)}</h2>
-  <p>${escapeHtml(family.says)}</p>
+  <p>${escapeHtml(family.says)}</p>${family.lead ? `\n  ${family.lead()}` : ""}
   <div class="qc-grid">
     ${family.cards().join("\n    ")}
   </div>
@@ -358,6 +379,11 @@ export const CONSTRUCTS_CSS = `${CARD_CSS}
     ${ANATOMY.map(([, key]) => `.anatomy:has(.anatomy-keys a[href="#${cardId(key)}"]:is(:hover, :focus-visible)) .seg[href="#${cardId(key)}"]`).join(",\n    ")} { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
     .families ul { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
     .families a { display: inline-flex; align-items: center; min-height: 44px; }
+    .mark-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .35rem .6rem; margin: .8rem 0 .9rem; padding: 0; list-style: none; font-size: .86rem; }
+    .mark-pairs li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 65%, transparent); }
+    .mark-pairs a { display: inline-flex; align-items: center; gap: .25rem; min-height: 32px; text-decoration: none; font-family: var(--mono); }
+    .mark-pairs a:hover, .mark-pairs a:focus-visible { text-decoration: underline; }
+    .mark-pairs .axis { margin-left: auto; color: var(--muted); font: .72rem/1.2 var(--mono); }
     .table-scroll { max-width: 100%; overflow-x: auto; }
     .joins { width: 100%; max-width: 52rem; border-collapse: collapse; font-size: .9rem; }
     .joins th, .joins td { padding: .4rem .55rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }

@@ -14,18 +14,18 @@ Containers ([], {}, (), <>) are independent boundaries, not a fixed template. wo
 
 A mark goes right before a word, with no space after it:
 
-- ~ potential: Keep a path open without taking it.
-- ? wonder: Open a question you can close again.
-- ! action: Commit a move so its consequence can be seen.
-- * value: Mark what carries weight here.
-- . ground: Come back to the local default.
-- ^ ascension: Lift parts into one relation you can inspect.
-- # vibration: Name a structure so it can be found again.
-- @ perspective: Say who is looking, and from where.
-- & subject: Name what the relation is about.
-- = configuration: Keep this here, under this name.
-- % measure: Compare, weigh, or level the field.
-- $ substrate: Name what carries the charge: time, money, memory, attention.
+- ~ potential: Hold an open path without taking it yet.
+- ? wonder: Open a testable question or gate.
+- ! action: Commit a move so its consequence shows.
+- * value: Mark what carries concrete worth here.
+- . ground: Settle to the local baseline or path.
+- ^ ascension: Lift parts into one inspectable whole.
+- # vibration: Address or tag a structure across files.
+- @ perspective: Situate who is looking and from where.
+- & subject: Bind parallel streams onto one focus.
+- = configuration: Pin a named parameter or invariant.
+- % measure: Measure, weight, or compare across a scale.
+- $ substrate: Expose the medium: time, cost, memory, care.
 
 Quoted text takes double quotes. Four particles sit on the # plane and ~ aspect axis: #>name (deixis) points forward to a file or block, #:kind (case) classifies its layer or role, #!intent (mood) marks active intent or stance, and ~#aspect (aspect) marks deferred expectation or reading (~#expect: "...", ~#lens(comparison)).
 

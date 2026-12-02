@@ -1,4 +1,4 @@
-import { CONTAINERS, OPERATORS } from "./guide.js";
+import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS } from "./guide.js";
 import { startersSection } from "./starters.js";
 import { EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
@@ -49,12 +49,6 @@ const FEEDBACK_CONFIG = {
 };
 const SIGIL_TYPES = new Map(PEER_SIGILS.map(({ sigil, type }) => [sigil, type]));
 const BRACE_TYPES = new Map(PEER_BRACES.map(({ open, type }) => [open, type]));
-const OP_BY_NAME = new Map(OPERATORS.map((op) => [op.name, op]));
-/** The six symmetry pairs, each mark over its partner, in the order guide.js names them. */
-const SIGIL_PAIRS = ["~", "?", "#", "^", "*", "="].map((sigil) => {
-  const op = OPERATORS.find((each) => each.sigil === sigil);
-  return [op, OP_BY_NAME.get(op.partner)];
-});
 const PAINTED_CACHE = new Map();
 const paintOneLine = (line) => {
   // paintFile takes a reading ({ text, tokens }) since the syntax was unified (d060ab15); called with a bare line it painted nothing.
@@ -75,6 +69,13 @@ function interactiveInterpretations(catalog) {
   const dock = document.querySelector("[data-interpret-dock]");
   const exprs = [...document.querySelectorAll("[data-spw-expr]")];
   const cards = [...document.querySelectorAll("#operators li[id], #braces li[id]")];
+  for (const el of document.querySelectorAll("[data-spw-expr] [data-t]")) {
+    const item = byToken.get(el.dataset.t);
+    if (!item) continue;
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.title = `${item.sigil} ${item.name} — ${item.cue}`;
+  }
   let activeToken = "";
   let matches = [];
   let cursor = 0;
@@ -103,6 +104,11 @@ function interactiveInterpretations(catalog) {
     set("[data-dock-name]", item.name);
     set("[data-dock-meta]", item.meta);
     set("[data-dock-reads]", item.reads);
+    const formsNode = dock.querySelector("[data-dock-forms]");
+    if (formsNode) {
+      formsNode.textContent = item.forms || "";
+      formsNode.hidden = !item.forms;
+    }
     set("[data-dock-count]", matches.length ? `${cursor + 1} / ${matches.length} on page` : "0 matches");
     const defLink = dock.querySelector("[data-dock-def]");
     if (defLink) defLink.href = `#${item.id}`;
@@ -111,9 +117,11 @@ function interactiveInterpretations(catalog) {
       if (item.partnerId) {
         partnerLink.hidden = false;
         partnerLink.href = `#${item.partnerId}`;
+        partnerLink.dataset.partnerToken = item.partnerToken || "";
         partnerLink.textContent = `↔ ${item.partnerLabel}`;
       } else {
         partnerLink.hidden = true;
+        delete partnerLink.dataset.partnerToken;
       }
     }
     const copyBtn = dock.querySelector("[data-dock-copy]");
@@ -208,6 +216,12 @@ function interactiveInterpretations(catalog) {
     if (event.target.closest("[data-dock-close]")) { clear(); return; }
     if (event.target.closest("[data-dock-prev]")) { focusMatch(cursor - 1, true); return; }
     if (event.target.closest("[data-dock-next]")) { focusMatch(cursor + 1, true); return; }
+    const partnerEl = event.target.closest("[data-dock-partner]");
+    if (partnerEl && partnerEl.dataset.partnerToken && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+      event.preventDefault();
+      activate(partnerEl.dataset.partnerToken, { scroll: false });
+      return;
+    }
     const tokenEl = event.target.closest("[data-spw-expr] [data-t]");
     if (tokenEl && byToken.has(tokenEl.dataset.t)) {
       event.preventDefault();
@@ -234,7 +248,25 @@ function interactiveInterpretations(catalog) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && activeToken) clear();
+    const tokenFocus = event.target.closest?.("[data-spw-expr] [data-t]");
+    if (tokenFocus && (event.key === "Enter" || event.key === " ") && byToken.has(tokenFocus.dataset.t)) {
+      event.preventDefault();
+      activate(tokenFocus.dataset.t, { sourceExpr: tokenFocus.closest("[data-spw-expr]"), scroll: false });
+      return;
+    }
+    if (!activeToken) return;
+    if (event.key === "Escape") { clear(); return; }
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (event.key === "[") { event.preventDefault(); focusMatch(cursor - 1, true); }
+    else if (event.key === "]") { event.preventDefault(); focusMatch(cursor + 1, true); }
+    else if (event.key === "p") {
+      const currentItem = byToken.get(activeToken);
+      if (currentItem?.partnerToken) {
+        event.preventDefault();
+        activate(currentItem.partnerToken, { scroll: false });
+      }
+    }
   });
 }
 const QUEST = Object.freeze({
@@ -473,11 +505,15 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     .sigils .op-valence { padding: .08rem .38rem; border-radius: 3px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--fg); border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); }
     .sigils .op-partner { color: var(--accent); text-decoration: none; }
     .sigils .op-partner:hover, .sigils .op-partner:focus-visible { text-decoration: underline; }
-    .sigils .op-line { margin: .25rem 0 0; }
-    .sigils .op-line code { font-size: .82rem; overflow-wrap: anywhere; }
+    .sigils .op-forms { display: flex; flex-wrap: wrap; gap: .2rem .45rem; margin: .25rem 0 0; padding: 0; list-style: none; font-size: .75rem; line-height: 1.3; color: var(--muted); }
+    .sigils .op-forms li { display: inline-flex; align-items: baseline; gap: .22rem; margin: 0; padding: .08rem .35rem; border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--field) 65%, var(--surface)); }
+    .sigils .op-forms code { color: var(--fg); font: 600 .75rem/1.2 var(--mono); }
+    .sigils .op-line, .braces .op-line { margin: .25rem 0 0; }
+    .sigils .op-line code, .braces .op-line code { font-size: .82rem; overflow-wrap: anywhere; }
     .expr-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .4rem; }
     [data-spw-expr] [data-t] { cursor: pointer; border-radius: 2px; transition: background-color 120ms ease; }
-    [data-spw-expr] [data-t]:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
+    [data-spw-expr] [data-t]:hover, [data-spw-expr] [data-t]:focus-visible { background: color-mix(in srgb, currentColor 18%, transparent); }
+    [data-spw-expr] [data-t]:focus-visible { outline: 1.5px solid currentColor; outline-offset: 1px; }
     [data-spw-match="true"] { border-radius: 4px; background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
     [data-spw-current="true"] { background: color-mix(in srgb, var(--accent) 20%, transparent); box-shadow: 0 0 0 2px var(--accent); }
     .sigils li[data-spw-active="true"], .braces li[data-spw-active="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 8px 24px -4px color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -518,6 +554,9 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     .interpret-dock-sigil { display: inline-flex; align-items: center; justify-content: center; min-width: 1.85rem; padding: .15rem .45rem; border-radius: 4px; background: color-mix(in srgb, currentColor 12%, var(--surface)); border: 1px solid currentColor; font: 700 1rem/1.1 var(--mono); }
     .interpret-dock-meta { color: var(--muted); font: .78rem/1.2 var(--mono); }
     .interpret-dock-reads { margin: 0; font-size: .88rem; line-height: 1.42; color: var(--fg); }
+    .interpret-dock-forms { margin: 0; color: var(--muted); font: .76rem/1.35 var(--mono); }
+    .interpret-dock-keys { color: var(--muted); font: .74rem/1.2 var(--mono); }
+    @media (pointer: coarse) { .interpret-dock-keys { display: none; } }
     .interpret-dock-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; font-size: .82rem; }
     .interpret-dock-actions button { padding: .2rem .55rem; border: 1px solid var(--line); border-radius: var(--pill); background: var(--surface); color: var(--fg); font: 600 .78rem/1.2 var(--mono); cursor: pointer; }
     .interpret-dock-actions button:hover:not(:disabled), .interpret-dock-actions button:focus-visible:not(:disabled) { border-color: var(--accent); color: var(--accent); }
@@ -564,16 +603,25 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     .edges-in a { display: inline-flex; align-items: center; gap: .25rem; min-height: 32px; text-decoration: none; }
     .edges-in .n { color: var(--muted); font-variant-numeric: tabular-nums; }
     .braces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .65rem 1.4rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
-    .braces li { display: grid; grid-template-columns: 3.8rem minmax(0, 1fr); gap: .15rem .75rem; align-items: baseline; margin: 0; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .03); transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+    .braces li { display: grid; grid-template-columns: 3.8rem minmax(0, 1fr); gap: .18rem .75rem; align-content: start; margin: 0; padding: .75rem .9rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .03); transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+    .braces li > :not(.pair) { grid-column: 2; min-width: 0; }
+    .braces li p { margin: 0; }
     .braces li:hover, .braces li:focus-within { transform: translateY(-1.5px); border-color: var(--accent); box-shadow: 0 4px 14px -2px rgba(0, 0, 0, .05); }
     .braces li:active { transform: translateY(1px) scale(.995); box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
     .braces li:target { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); border-color: var(--accent); }
-    .braces .pair { display: inline-flex; justify-content: space-between; align-items: center; width: 3.4rem; padding: .2rem .5rem; border-radius: 4px; background: color-mix(in srgb, currentColor 8%, var(--surface)); border: 1px solid color-mix(in srgb, currentColor 22%, var(--line)); font: 700 1.15rem/1.2 var(--mono); font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; transition: transform .18s ease, border-color .18s ease; }
+    .braces .pair { grid-row: span 4; align-self: start; display: inline-flex; justify-content: space-between; align-items: center; width: 3.4rem; padding: .2rem .5rem; border-radius: 4px; background: color-mix(in srgb, currentColor 8%, var(--surface)); border: 1px solid color-mix(in srgb, currentColor 22%, var(--line)); font: 700 1.15rem/1.2 var(--mono); font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; transition: transform .18s ease, border-color .18s ease; }
     .braces li:hover .pair, .braces li:focus-within .pair, .braces li:target .pair { transform: scale(1.05); border-color: currentColor; background: color-mix(in srgb, currentColor 14%, var(--surface)); }
     .braces .pair span { text-align: center; }
+    .braces .brace-q { color: var(--muted); font: .76rem/1.3 var(--mono); }
     .braces .brace-reads { font-size: .9rem; line-height: 1.45; }
     .braces .brace-reads strong { font-weight: 700; color: var(--fg); margin-right: .3rem; }
     .braces .edges-in { grid-column: 2; padding-top: 0; }
+    .compositions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: .5rem .8rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .compositions li { display: grid; gap: .15rem; margin: 0; padding: .55rem .75rem; border: 1px dashed color-mix(in srgb, var(--line) 85%, transparent); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: .84rem; line-height: 1.4; }
+    .compositions .comp-head { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; }
+    .compositions code { font: 600 .86rem/1.3 var(--mono); font-variant-ligatures: none; }
+    .compositions .comp-kind { color: var(--muted); font: .72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+    .compositions .comp-says { color: var(--ink-soft); }
     .join-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .25rem 1.4rem; max-width: 48rem; margin: .9rem 0 1.1rem; padding: 0; list-style: none; }
     .join-list li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: .2rem .7rem; align-items: baseline; margin: 0; padding: .5rem 0; border-top: 1px solid var(--line); }
     .join-list code { font: 700 1.1rem/1.2 var(--mono); font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
@@ -608,15 +656,18 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
       <p class="in-file" data-in-file="${escapeHtml(name)}"${used.has(name) ? "" : " hidden"}><a href="#try">in <span data-in-file-name>${escapeHtml(example.file)}</span> <span class="count">×<span data-in-file-count>${used.get(name) || 0}</span></span></a></p>`;
   const sigils = OPERATORS.map((op) => {
     const tok = SIGIL_TYPES.get(op.sigil) || "";
-    const partnerOp = OP_BY_NAME.get(op.partner);
+    const partnerOp = OPERATOR_BY_NAME.get(op.partner);
     const partnerHtml = partnerOp
       ? `<a class="op-partner" href="#op-${escapeHtml(partnerOp.name)}" title="Jump to dimensional symmetry partner">↔ ${escapeHtml(partnerOp.sigil)} ${escapeHtml(partnerOp.name)}</a>`
+      : "";
+    const formsHtml = op.forms?.length
+      ? `\n      <ul class="op-forms" aria-label="Positions">${op.forms.map((f) => `<li><code>${escapeHtml(f.form)}</code> <span>${escapeHtml(f.role)}</span></li>`).join("")}</ul>`
       : "";
     return `<li id="op-${escapeHtml(op.name)}">
       <span class="sigil" data-t="${escapeHtml(tok)}" aria-hidden="true">${escapeHtml(op.sigil)}</span>
       <p class="name">${escapeHtml(op.name)} <code>${escapeHtml(op.sigil)}</code></p>
       <p class="op-meta"><span class="op-valence">${escapeHtml(op.valence)}</span><span>${escapeHtml(op.axis)}</span>${partnerHtml}</p>
-      <p class="reads">${escapeHtml(op.reads)}</p>
+      <p class="reads">${escapeHtml(op.reads)}</p>${formsHtml}
       <p class="op-line expr-row"><code class="spw-expr" data-spw-expr="${escapeHtml(op.line)}">${paintOneLine(op.line)}</code><button type="button" class="copy-expr" data-copy-line="${escapeHtml(op.line)}" aria-label="Copy ${escapeHtml(op.name)} example">Copy</button></p>
       <p class="op-actions"><button type="button" class="op-find" data-highlight-token="${escapeHtml(tok)}" aria-pressed="false">Find on page</button><a href="/build?script=${encodeURIComponent(op.line)}#build">Edit</a> · <a href="${escapeHtml(factshiftHref(op.line))}" target="_blank" rel="noopener">Canvas ↗</a></p>
       <p class="note">Runtime: ${escapeHtml(op.does)}</p>${EDGES_IN.ops.has(op.name) ? `
@@ -630,22 +681,32 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
     const btok = `b-${BRACE_TYPES.get(c.open) || ""}`;
     return `<li id="brace-${escapeHtml(c.name)}">
       <code class="pair" data-t="${escapeHtml(btok)}"><span>${escapeHtml(c.open)}</span><span>${escapeHtml(c.close)}</span></code>
-      <span class="brace-reads"><strong>${escapeHtml(c.name)}</strong> <em>(${escapeHtml(c.axis)})</em> ${escapeHtml(c.reads)} <button type="button" class="op-find" data-highlight-token="${escapeHtml(btok)}" aria-pressed="false">Find on page</button></span>${EDGES_IN.braces.has(c.name) ? `
+      <p class="brace-reads"><strong>${escapeHtml(c.name)}</strong> <em>(${escapeHtml(c.axis)})</em> — <span class="brace-q">${escapeHtml(c.question)}</span></p>
+      <p class="reads">${escapeHtml(c.reads)}</p>
+      <p class="op-line expr-row"><code class="spw-expr" data-spw-expr="${escapeHtml(c.line)}">${paintOneLine(c.line)}</code><button type="button" class="copy-expr" data-copy-line="${escapeHtml(c.line)}" aria-label="Copy ${escapeHtml(c.name)} example">Copy</button></p>
+      <p class="op-actions"><button type="button" class="op-find" data-highlight-token="${escapeHtml(btok)}" aria-pressed="false">Find on page</button><a href="/build?script=${encodeURIComponent(c.line)}#build">Edit</a> · <a href="${escapeHtml(factshiftHref(c.line))}" target="_blank" rel="noopener">Canvas ↗</a></p>${EDGES_IN.braces.has(c.name) ? `
       <span class="edges-in">${panelLinks(EDGES_IN.braces.get(c.name))}</span>` : ""}
     </li>`;
   }).join("\n    ");
+  const compositions = COMPOSITIONS.map((comp) => `<li>
+      <span class="comp-head"><code class="spw-expr" data-spw-expr="${escapeHtml(comp.glyph)}">${paintOneLine(comp.glyph)}</code><span class="comp-kind">${escapeHtml(comp.label)}</span></span>
+      <span class="comp-says">${escapeHtml(comp.says)}</span>
+    </li>`).join("\n    ");
   const interpretCatalog = [
     ...OPERATORS.map((op) => {
-      const partnerOp = OP_BY_NAME.get(op.partner);
+      const partnerOp = OPERATOR_BY_NAME.get(op.partner);
       return {
         token: SIGIL_TYPES.get(op.sigil) || "",
         id: `op-${op.name}`,
         sigil: op.sigil,
         name: op.name,
+        cue: op.cue,
         meta: `${op.valence} · ${op.axis}`,
+        forms: (op.forms || []).map((f) => `${f.form} (${f.role})`).join(" · "),
         reads: op.reads,
         line: op.line,
         partnerId: partnerOp ? `op-${partnerOp.name}` : "",
+        partnerToken: partnerOp ? (SIGIL_TYPES.get(partnerOp.sigil) || "") : "",
         partnerLabel: partnerOp ? `${partnerOp.sigil} ${partnerOp.name}` : "",
       };
     }),
@@ -654,10 +715,13 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
       id: `brace-${c.name}`,
       sigil: `${c.open}${c.close}`,
       name: c.name,
+      cue: c.cue,
       meta: `${c.axis} · objective open → subjective close`,
+      forms: c.question,
       reads: c.reads,
-      line: "",
+      line: c.line,
       partnerId: "",
+      partnerToken: "",
       partnerLabel: "",
     })),
   ];
@@ -727,7 +791,10 @@ ${fileWorkspace(example, at)}
   <ul class="braces" id="braces" aria-label="Brace pairs">
     ${braces}
   </ul>
-  <p class="note"><a href="/forms/">Forms, side by side</a>: each brace, join and mark against its neighbors. Marks and braces compose: <code><span data-t="vibration">#</span><span data-t="b-mode">[</span>…<span data-t="b-mode">]</span></code> is a set, <code><span data-t="ground">.</span><span data-t="b-direction">{</span>…<span data-t="b-direction">}</span></code> a property sheet.</p>
+  <ul class="compositions" aria-label="Mark and brace compositions">
+    ${compositions}
+  </ul>
+  <p class="note"><a href="/forms/">Forms, side by side</a>: compare every mark, brace, join, and composition against its neighbors.</p>
 </section>
 </div>
 <aside class="interpret-dock" data-interpret-dock role="region" aria-label="Selected Spw mark" hidden>
@@ -738,14 +805,16 @@ ${fileWorkspace(example, at)}
     <button type="button" class="copy-expr interpret-dock-close" data-dock-close aria-label="Clear highlight">×</button>
   </div>
   <p class="interpret-dock-reads" data-dock-reads></p>
+  <p class="interpret-dock-forms" data-dock-forms hidden></p>
   <div class="interpret-dock-actions">
-    <button type="button" data-dock-prev aria-label="Previous match">↑ Prev</button>
-    <button type="button" data-dock-next aria-label="Next match">↓ Next</button>
+    <button type="button" data-dock-prev aria-label="Previous match" title="Previous match ([)">↑ Prev</button>
+    <button type="button" data-dock-next aria-label="Next match" title="Next match (])">↓ Next</button>
     <span class="interpret-dock-count" data-dock-count></span>
     <button type="button" data-dock-copy>Copy line</button>
     <a data-dock-def href="#operators">Definition</a>
-    <a data-dock-partner href="#operators" hidden></a>
+    <a data-dock-partner href="#operators" title="Switch to symmetry partner (p)" hidden></a>
     <a data-dock-canvas href="https://factshift.center" target="_blank" rel="noopener" hidden>Canvas ↗</a>
+    <span class="interpret-dock-keys" aria-hidden="true">[ ] cycle · Esc</span>
   </div>
 </aside>
 
@@ -796,6 +865,12 @@ function fileWorkspace(example, at = "") {
   return `<section id="try" class="try" aria-labelledby="try-title">
   <h2 id="try-title" class="eyebrow">${EXAMPLES.length} files, written in Spw: a bench, a study, a board, a stage, a trial for the canvas, a team's files, field practice, and the holidays</h2>
   <p class="examples-lede">Each works as it stands and is yours to change: edit it here, keep it as your note, or download it. On the stage, a pattern that performs sets this field's theme. Where one file points to another, its reading opens that file at the line it names.</p>
+  <div class="examples-search" data-example-search>
+    <label class="sr-only" for="example-filter">Filter example files</label>
+    <input id="example-filter" type="search" placeholder="Filter ${EXAMPLES.length} files by name, topic, or sigil (e.g. ?, @, stokes, handoff)…" autocomplete="off" spellcheck="false" data-example-filter>
+    <button type="button" class="quiet-button" data-example-filter-clear hidden>Clear</button>
+    <span class="examples-count" data-example-count aria-live="polite">${EXAMPLES.length} files</span>
+  </div>
   <nav class="examples" aria-label="Files">
     ${tabs}
   </nav>
@@ -805,6 +880,7 @@ function fileWorkspace(example, at = "") {
         <p class="file-name"><code data-file-name>${escapeHtml(example.file)}</code></p>
         <div class="file-actions">
           ${display.toggle}
+          <button type="button" data-tool="reset" hidden>Reset</button>
           <button type="button" data-tool="copy">Copy</button>
           <button type="submit" name="tool" value="download" formaction="/script.spw" data-tool="download">Download</button>
           <a class="file-canvas" href="${escapeHtml(factshiftScriptHref(example.script))}" data-tool="factshift" title="Open this file on factshift.center's continuous 5-simplex canvas" target="_blank" rel="noopener">Canvas ↗</a>

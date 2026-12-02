@@ -14,6 +14,7 @@ import { socialImage } from "../../lib/http.js";
 import { escapeHtml, layout } from "../../lib/shell.js";
 import { CARD_CSS, cardLink, questCard } from "./cards.js";
 import { EXAMPLES } from "./examples.js";
+import { OPERATORS } from "./guide.js";
 import { PAGE_CSS, QUEST_HEAD, masthead } from "./page.js";
 import { PAPER_CSS } from "./paper.js";
 import { PIVOT_LIMIT } from "./pivot.js";
@@ -22,21 +23,10 @@ import { SPECIMENS, factshiftHref, whereOf } from "./specimens.js";
 
 const ORIGIN = "https://spw.quest";
 
-/** Each mark in the words the canvas and the Learn panels use for it (factshift's modes/spw/operators.ts). */
-export const MARK_SAYS = Object.freeze([
-  ["~", "potential", "Keep a path open without taking it."],
-  ["?", "wonder", "Open a question you can close again."],
-  ["!", "action", "Commit a move so its consequence can be seen."],
-  ["*", "value", "Mark what carries weight here."],
-  [".", "ground", "Come back to the local default."],
-  ["^", "ascension", "Lift parts into one relation you can inspect."],
-  ["#", "vibration", "Name a structure so it can be found again."],
-  ["@", "perspective", "Say who is looking, and from where."],
-  ["&", "subject", "Name what the relation is about."],
-  ["=", "configuration", "Keep this here, under this name."],
-  ["%", "measure", "Compare, weigh, or level the field."],
-  ["$", "substrate", "Name what carries the charge: time, money, memory, attention."],
-]);
+/** Each mark in one crisp clause, derived directly from guide.js OPERATORS so /llms.txt and the guide never drift. */
+export const MARK_SAYS = Object.freeze(
+  OPERATORS.map(({ sigil, name, cue }) => Object.freeze([sigil, name, cue])),
+);
 
 /** One worked answer of each kind. Written about a garden so a reader copies the form and not the facts. */
 export const ANSWER_EXAMPLES = Object.freeze({

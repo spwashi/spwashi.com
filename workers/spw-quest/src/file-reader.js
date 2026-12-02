@@ -22,6 +22,11 @@ export const FILE_DATA = Object.freeze({
   braces: Object.fromEntries(PEER_BRACES.map(({ open, type }) => [open, type])),
   // Each pair by the slot it names, for the hand: [ ] is the mode wherever it sits.
   pairs: Object.fromEntries(CONTAINERS.map(({ open, close, name }) => [open, { close, name }])),
+  // One-clause cues so holding a mark or brace in hand explains its role immediately.
+  cues: Object.fromEntries([
+    ...OPERATORS.map(({ name, cue }) => [name, cue]),
+    ...CONTAINERS.map(({ name, cue }) => [name, cue]),
+  ]),
 });
 
 /**
@@ -582,7 +587,8 @@ export function fileKit(data) {
     html.push(parts.length ? `<ul class="hand-parts" aria-label="Its parts">${out}${chips.join("")}</ul>` : `<p class="hand-parts says">${out ? `<button type="button" data-k="out" data-hand-out>← out</button> ` : ""}Nothing on this line yet.</p>`);
     if (heldPart) {
       const receipt = state.receipt ? `<span class="hand-receipt">${esc(walled(heldPart.key, state.receipt.was))} → ${esc(walled(heldPart.key, state.receipt.now))}. <button type="button" class="quiet-button" data-k="undo" data-hand-undo>Put it back</button></span>` : "";
-      html.push(`<p class="hand-held"><span class="says">${esc(heldPart.says)} in hand. Tap it again to type over it.</span>${opens(reading, n, heldPart) ? ` <button type="button" class="quiet-button" data-k="open" data-hand-open>Open it</button>` : ""}${receipt}</p>`);
+      const cue = data.cues && data.cues[heldPart.says] ? ` — ${esc(data.cues[heldPart.says])}` : ".";
+      html.push(`<p class="hand-held"><span class="says">${esc(heldPart.says)} in hand${cue} Tap it again to type over it.</span>${opens(reading, n, heldPart) ? ` <button type="button" class="quiet-button" data-k="open" data-hand-open>Open it</button>` : ""}${receipt}</p>`);
       if (choices.length) {
         html.push(`<p class="hand-turns"><span class="says">${heldPart.kind === "brace" ? "Other lines hold" : "Other lines lead with"}</span> ${choices.map((item, i) => `<button type="button" data-k="turn:${i}" data-hand-turn="${i}" aria-pressed="${item.value === state.primed}"><code${heldPart.t ? ` data-t="${esc(heldPart.t)}"` : ""}>${esc(short(walled(heldPart.key, item.value)))}</code></button>`).join(" ")}</p>`);
       }
@@ -915,8 +921,16 @@ function liveFile(kit, parseFile, examples, noteApi) {
   // A choice resolved, or boot painted the note: repaint, never write.
   form.addEventListener("spw:note-painted", () => requestAnimationFrame(() => { run(); carryDoors(); }));
 
-  const tabs = [...document.querySelectorAll("[data-example]")];
+  const tabs = [...document.querySelectorAll(".examples a[data-example]")];
   const byId = new Map(examples.map((example) => [example.id, example]));
+  const resetBtn = form.querySelector('[data-tool="reset"]');
+  const activeExample = () => byId.get(tabs.find((other) => other.getAttribute("aria-current"))?.dataset.example || "");
+  const syncReset = () => {
+    if (!resetBtn) return;
+    const current = activeExample();
+    resetBtn.hidden = !current || field.value === current.script;
+  };
+  field.addEventListener("input", syncReset);
   const apply = (example) => {
     field.value = example.script;
     for (const other of tabs) {
@@ -935,7 +949,59 @@ function liveFile(kit, parseFile, examples, noteApi) {
     Object.assign(hand, { line: -1, path: [], held: -1, primed: null, receipt: null });
     touched = false;
     run();
+    syncReset();
   };
+  resetBtn?.addEventListener("click", () => {
+    const current = activeExample();
+    if (!current) return;
+    apply(current);
+    if (note) {
+      note.write({ script: current.script, filename: current.file, from: current.id });
+      note.show("Restored template.");
+    }
+    remember();
+  });
+  // Instant client-side filter over the example shelf (name, group, summary, or sigils).
+  const filterInput = document.querySelector("[data-example-filter]");
+  const filterClear = document.querySelector("[data-example-filter-clear]");
+  const filterCount = document.querySelector("[data-example-count]");
+  if (filterInput && tabs.length) {
+    const rows = [...document.querySelectorAll(".examples-row")];
+    const indexByExample = new Map(examples.map((ex) => [
+      ex.id,
+      `${ex.tab || ""} ${ex.file || ""} ${ex.group || ""} ${ex.says || ""} ${ex.try || ""} ${ex.script || ""}`.toLowerCase(),
+    ]));
+    const applyFilter = () => {
+      const q = filterInput.value.trim().toLowerCase();
+      let shown = 0;
+      for (const tab of tabs) {
+        const hay = indexByExample.get(tab.dataset.example) || "";
+        const match = !q || q.split(/\s+/).every((part) => hay.includes(part));
+        tab.hidden = !match;
+        if (match) shown += 1;
+      }
+      for (const row of rows) {
+        row.hidden = Boolean(q) && ![...row.querySelectorAll("a[data-example]")].some((tab) => !tab.hidden);
+      }
+      if (filterClear) filterClear.hidden = !q;
+      if (filterCount) filterCount.textContent = q ? `${shown} of ${tabs.length} files` : `${tabs.length} files`;
+    };
+    filterInput.addEventListener("input", applyFilter);
+    filterInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && filterInput.value) {
+        event.preventDefault();
+        filterInput.value = "";
+        applyFilter();
+      }
+    });
+    filterClear?.addEventListener("click", () => {
+      filterInput.value = "";
+      applyFilter();
+      filterInput.focus();
+    });
+    applyFilter();
+  }
+  syncReset();
   /** Open a file in place, from its tab or from a reading's link to it; `at` names the line to land on. */
   const openExample = (id, event, at = "") => {
     const example = byId.get(id);
@@ -1014,7 +1080,7 @@ function liveFile(kit, parseFile, examples, noteApi) {
 /** The module script that starts liveFile with /parser.js (or a switched build). Each of `examples` carries its `links` (linksOf). */
 export function liveFileScript(examples = [], loader, { note = false, modulePath = "/parser.js" } = {}) {
   const data = JSON.stringify(FILE_DATA).replace(/</g, "\\u003c");
-  const shelf = JSON.stringify(examples.map(({ id, file, says, try: attempt, asks, script, links }) => ({ id, file, says, try: attempt, asks, script, links }))).replace(/</g, "\\u003c");
+  const shelf = JSON.stringify(examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links }) => ({ id, tab, group, file, says, try: attempt, asks, script, links }))).replace(/</g, "\\u003c");
   const noteApi = note ? `(${noteKit.toString()})()` : "null";
   const start = `(${liveFile.toString()})((${fileKit.toString()})(${data}), parse, ${shelf}, ${noteApi});`;
   if (!loader) return `<script type="module">
@@ -1035,6 +1101,12 @@ ${loader.after}
  * parser runs), so the field never changes height when it turns live.
  */
 export const FILE_CSS = `.try { margin: 0; }
+    .examples-search { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; margin: 0 0 .65rem; }
+    html:not(.js) .examples-search { display: none; }
+    .examples-search input { flex: 1 1 16rem; min-height: 38px; margin: 0; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: var(--pill); background: var(--field); color: var(--fg); font: .88rem/1.3 var(--font); }
+    .examples-search input:focus-visible { border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 28%, transparent); outline-offset: 1px; }
+    .examples-count { color: var(--muted); font: .76rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+    .examples a[hidden], .examples-row[hidden] { display: none; }
     .examples { display: grid; gap: .5rem; margin: 0 0 .8rem; }
     .examples-lede { margin: 0 0 .6rem; color: var(--muted); }
     .examples-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: start; gap: .35rem; }

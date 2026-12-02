@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import worker from '../src/index.js';
 import { STATIC_PATTERNS } from '../src/crawl.js';
 import { EXPECTED_FILES, GROW_CHECKS, INIT_PROMPT, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from '../src/quest.js';
-import { OPERATORS, CONTAINERS } from '../src/guide.js';
+import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS } from '../src/guide.js';
 import { CHECKS, STEPS, STORYBOARD } from '../src/steps.js';
 import { BALLOON_BY_OPERATOR, BALLOON_WORDS, LAYERS, LINE_LIMIT, panelBalloon } from '../src/reader.js';
 import { PARSER_JS } from '../src/parser-text.js';
@@ -544,4 +544,37 @@ test('a carried word stays through /read navigation and trailing slashes redirec
   const redir = await get('spw.quest', '/learn/?word=river');
   assert.equal(redir.status, 301);
   assert.equal(redir.headers.get('location'), 'https://spw.quest/learn?word=river');
+});
+
+test('sigil and container abstractions stay symmetric, positional, and self-teaching across rooms', async () => {
+  assert.equal(SIGIL_PAIRS.length, 6);
+  for (const op of OPERATORS) {
+    assert.ok(op.cue && op.strategy && op.reads && op.line && op.does, op.name);
+    assert.ok(Array.isArray(op.forms) && op.forms.length >= 2, `${op.name} positional forms`);
+    const partner = OPERATOR_BY_NAME.get(op.partner);
+    assert.ok(partner && partner.partner === op.name && partner.axis === op.axis, `${op.name} <-> ${op.partner}`);
+    assert.ok(readFile(op.line).ok, `${op.name} specimen parses`);
+  }
+  for (const c of CONTAINERS) {
+    assert.ok(c.question && c.cue && c.reads && c.line, c.name);
+    assert.ok(readFile(c.line).ok, `${c.name} container specimen parses`);
+  }
+  assert.ok(COMPOSITIONS.length >= 5);
+
+  const guide = await (await get('spw.quest', '/')).text();
+  assert.equal([...guide.matchAll(/<ul class="op-forms"/g)].length, OPERATORS.length);
+  for (const c of CONTAINERS) assert.ok(guide.includes(`data-spw-expr="${escapeHtml(c.line)}"`), `${c.name} specimen on /`);
+  assert.match(guide, /<ul class="compositions" aria-label="Mark and brace compositions">/);
+  assert.match(guide, /data-example-filter/);
+  assert.match(guide, /data-tool="reset" hidden/);
+
+  const constructs = await (await get('spw.quest', '/constructs')).text();
+  for (const op of OPERATORS) {
+    const card = constructs.slice(constructs.indexOf(`id="c-${op.name}"`), constructs.indexOf('</article>', constructs.indexOf(`id="c-${op.name}"`)));
+    assert.ok(card.includes(`href="#c-${op.partner}"`), `${op.name} card links partner`);
+    assert.ok(card.includes('>Pivot it</a>'), `${op.name} card pivots`);
+  }
+
+  const build = await (await get('spw.quest', '/build')).text();
+  for (const op of OPERATORS) assert.ok(build.includes(`>${escapeHtml(`${op.sigil} ${op.name}`)}</option>`), `${op.name} named in mark select`);
 });

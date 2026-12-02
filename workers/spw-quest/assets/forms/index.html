@@ -737,7 +737,7 @@
   <h1>Forms, side by side</h1>
   <p>Lines that differ in one thing, and what that thing does. Each opens in the editor or on the pivot.</p>
 </header>
-<p class="forms-index"><a href="#joins">how a body holds its parts</a><span aria-hidden="true"> · </span><a href="#walls">which wall a word sits in</a><span aria-hidden="true"> · </span><a href="#marks">a mark in front</a><span aria-hidden="true"> · </span><a href="#position">where a mark sits</a><span aria-hidden="true"> · </span><a href="#between">two lines joined</a><span aria-hidden="true"> · </span><a href="#file">a line or a file</a><span aria-hidden="true"> · </span><a href="#samples">samples</a></p>
+<p class="forms-index"><a href="#joins">how a body holds its parts</a><span aria-hidden="true"> · </span><a href="#walls">which wall a word sits in</a><span aria-hidden="true"> · </span><a href="#marks">a mark in front (six symmetry pairs)</a><span aria-hidden="true"> · </span><a href="#compositions">a mark composed with braces</a><span aria-hidden="true"> · </span><a href="#position">where a mark sits</a><span aria-hidden="true"> · </span><a href="#between">two lines joined</a><span aria-hidden="true"> · </span><a href="#file">a line or a file</a><span aria-hidden="true"> · </span><a href="#samples">samples</a></p>
 <section class="form-set" id="joins" aria-labelledby="joins-title">
   <h2 id="joins-title">How a body holds its parts</h2>
   <ol>
@@ -758,13 +758,27 @@
   </ol>
 </section>
 <section class="form-set" id="marks" aria-labelledby="marks-title">
-  <h2 id="marks-title">A mark in front</h2>
+  <h2 id="marks-title">A mark in front (six symmetry pairs)</h2>
   <ol>
-    <li><code class="form-line"><span data-t="wonder">?</span>garden</code><span class="form-says">A question about the garden, one you can close again.</span><span class="form-go"><a href="/build?script=%3Fgarden#reading">edit</a> <a href="/pivot?line=%3Fgarden">pivot</a></span></li>
-    <li><code class="form-line"><span data-t="action">!</span>garden</code><span class="form-says">A move made on the garden, so its consequence can be seen.</span><span class="form-go"><a href="/build?script=!garden#reading">edit</a> <a href="/pivot?line=!garden">pivot</a></span></li>
-    <li><code class="form-line"><span data-t="potential">~</span>garden</code><span class="form-says">A way toward the garden, kept open and not taken.</span><span class="form-go"><a href="/build?script=~garden#reading">edit</a> <a href="/pivot?line=~garden">pivot</a></span></li>
-    <li><code class="form-line"><span data-t="value">*</span>garden</code><span class="form-says">The garden as what carries weight here.</span><span class="form-go"><a href="/build?script=*garden#reading">edit</a> <a href="/pivot?line=*garden">pivot</a></span></li>
-    <li><code class="form-line"><span data-t="ground">.</span>garden</code><span class="form-says">The garden as it stands by default.</span><span class="form-go"><a href="/build?script=.garden#reading">edit</a> <a href="/pivot?line=.garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="potential">~</span>garden</code><span class="form-says">Potential (~): a path toward the garden, kept open and not taken yet.</span><span class="form-go"><a href="/build?script=~garden#reading">edit</a> <a href="/pivot?line=~garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="perspective">gardener</span><span data-t="perspective">@</span>garden</code><span class="form-says">Perspective (@): the garden as situated from the gardener's vantage.</span><span class="form-go"><a href="/build?script=gardener%40garden#reading">edit</a> <a href="/pivot?line=gardener%40garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="wonder">?</span>garden</code><span class="form-says">Wonder (?): an open inquiry about the garden you can test and close.</span><span class="form-go"><a href="/build?script=%3Fgarden#reading">edit</a> <a href="/pivot?line=%3Fgarden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="action">!</span>garden</code><span class="form-says">Action (!): a move committed on the garden so its consequence shows.</span><span class="form-go"><a href="/build?script=!garden#reading">edit</a> <a href="/pivot?line=!garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="vibration">#</span>garden</code><span class="form-says">Vibration (#): the garden struck as a named symbol other files can find.</span><span class="form-go"><a href="/build?script=%23garden#reading">edit</a> <a href="/pivot?line=%23garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="ground">.</span>garden</code><span class="form-says">Ground (.): the garden settled back to its local default.</span><span class="form-go"><a href="/build?script=.garden#reading">edit</a> <a href="/pivot?line=.garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="integration">^</span>garden</code><span class="form-says">Ascension (^): the garden lifted as one inspectable register.</span><span class="form-go"><a href="/build?script=%5Egarden#reading">edit</a> <a href="/pivot?line=%5Egarden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="subject">&amp;</span>garden</code><span class="form-says">Subject (&amp;): parallel concerns bound together onto the garden.</span><span class="form-go"><a href="/build?script=%26garden#reading">edit</a> <a href="/pivot?line=%26garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="value">*</span>garden</code><span class="form-says">Value (*): the garden marked as what carries concrete worth here.</span><span class="form-go"><a href="/build?script=*garden#reading">edit</a> <a href="/pivot?line=*garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="substrate">$</span>garden</code><span class="form-says">Substrate ($): the time, cost, or medium carrying the garden.</span><span class="form-go"><a href="/build?script=%24garden#reading">edit</a> <a href="/pivot?line=%24garden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="binding">=</span>garden</code><span class="form-says">Configuration (=): the garden pinned as a local invariant.</span><span class="form-go"><a href="/build?script=%3Dgarden#reading">edit</a> <a href="/pivot?line=%3Dgarden">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="normalize">%</span>garden</code><span class="form-says">Measure (%): the garden weighed or compared along a scale.</span><span class="form-go"><a href="/build?script=%25garden#reading">edit</a> <a href="/pivot?line=%25garden">pivot</a></span></li>
+  </ol>
+</section>
+<section class="form-set" id="compositions" aria-labelledby="compositions-title">
+  <h2 id="compositions-title">A mark composed with braces</h2>
+  <ol>
+    <li><code class="form-line"><span data-t="vibration">#</span><span data-t="b-mode">[</span>seed, water, sun<span data-t="b-mode">]<wbr></span></code><span class="form-says"># + [ ] enumerates an unordered set of members.</span><span class="form-go"><a href="/build?script=%23%5Bseed%2C%20water%2C%20sun%5D#reading">edit</a> <a href="/pivot?line=%23%5Bseed%2C%20water%2C%20sun%5D">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="ground">.</span><span data-t="b-direction">{</span>soil <span data-t="binding">=</span> loam<span data-t="b-direction">}<wbr></span></code><span class="form-says">. + { } groups named fields into one local property facet.</span><span class="form-go"><a href="/build?script=.%7Bsoil%20%3D%20loam%7D#reading">edit</a> <a href="/pivot?line=.%7Bsoil%20%3D%20loam%7D">pivot</a></span></li>
   </ol>
 </section>
 <section class="form-set" id="position" aria-labelledby="position-title">

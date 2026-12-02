@@ -354,11 +354,11 @@ function operatorBand(state, lens = null) {
   const ticks = field.map(({ operator }) => {
     const on = active?.operator.name === operator.name;
     const accented = lens?.lens?.ops?.includes(operator.sigil);
-    return `<li><a href="${escapeHtml(on ? selfHref(state) : selfHref(state, { op: operator.name }))}#operators"${on ? ' aria-current="true"' : ""} title="${escapeHtml(`${operator.name}: ${operator.reads}`)}"${accented ? ' data-lens-accent="true"' : ""}>${escapeHtml(operator.sigil)}</a></li>`;
+    return `<li><a href="${escapeHtml(on ? selfHref(state) : selfHref(state, { op: operator.name }))}#operators"${on ? ' aria-current="true"' : ""} title="${escapeHtml(`${operator.sigil} ${operator.name} (${operator.valence}): ${operator.cue}`)}"${accented ? ' data-lens-accent="true"' : ""}>${escapeHtml(operator.sigil)}</a></li>`;
   }).join("");
   const hidden = [["line", state.line], ["from", state.from], ...state.trail.map((step) => ["t", step])].filter(([, value]) => value)
     .map(([name, value]) => `<input type="hidden" name="${name}" value="${escapeHtml(value)}">`).join("");
-  const data = field.map(({ operator, index, next }) => ({ index, sigil: operator.sigil, name: operator.name, reads: operator.reads, paint: readSpecimen(next).paint, go: pivotHref(next, state.line, state.trail) }));
+  const data = field.map(({ operator, index, next }) => ({ index, sigil: operator.sigil, name: operator.name, axis: `${operator.valence} · ${operator.axis}`, reads: operator.reads, paint: readSpecimen(next).paint, go: pivotHref(next, state.line, state.trail) }));
   const shown = active ? data.find(({ index }) => index === active.index) : null;
   return `<section class="operators" id="operators" aria-labelledby="operators-title">
   <h3 id="operators-title">An operator in front</h3>
@@ -368,7 +368,7 @@ function operatorBand(state, lens = null) {
     <button type="submit" data-op-submit>Prime</button>
   </form>
   <div class="primed" role="status" data-op-primed${shown ? "" : " hidden"}>
-    <p class="primed-head"><span class="sigil" data-op-sigil>${escapeHtml(shown?.sigil || "")}</span> <span data-op-name>${escapeHtml(shown?.name || "")}</span>: <span data-op-reads>${escapeHtml(shown?.reads || "")}</span></p>
+    <p class="primed-head"><span class="sigil" data-op-sigil>${escapeHtml(shown?.sigil || "")}</span> <span data-op-name>${escapeHtml(shown?.name || "")}</span> <span class="says" data-op-axis>${escapeHtml(shown?.axis ? `(${shown.axis})` : "")}</span>: <span data-op-reads>${escapeHtml(shown?.reads || "")}</span></p>
     <p class="primed-line"><code data-op-line>${shown?.paint || ""}</code></p>
     <p class="primed-acts"><a class="actualize" data-op-go href="${escapeHtml(shown?.go || "#operators")}">Actualize: go to this line</a><span aria-hidden="true"> · </span><a href="${escapeHtml(selfHref(state))}#operators">Let it go</a></p>
   </div>
@@ -506,6 +506,8 @@ function instrument() {
       panel.hidden = false;
       panel.querySelector("[data-op-sigil]").textContent = at.sigil;
       panel.querySelector("[data-op-name]").textContent = at.name;
+      const axisEl = panel.querySelector("[data-op-axis]");
+      if (axisEl) axisEl.textContent = at.axis ? `(${at.axis})` : "";
       panel.querySelector("[data-op-reads]").textContent = at.reads;
       panel.querySelector("[data-op-line]").innerHTML = at.paint;
       panel.querySelector("[data-op-go]").setAttribute("href", at.go);
