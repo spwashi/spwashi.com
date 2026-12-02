@@ -186,6 +186,8 @@
 @component_assumptions_and_germs_2026_11: ~"./component-assumptions-and-germs-2026-11.spw"  # audit: component assumptions read through the germ beside each page, region and component still; subjects are mostly runtime description (median 158 written attributes), inherit glass from the root, and speak in the profiler's fallback voice; the capture's own assumptions failed in four places (handle clip dead since September, lazy frames sliding stills blank, a truncated JSON plan, a 40 px floor), three fixed
 @metamaterials_charge_germs_2026_12: ~"./metamaterials-charge-germs-2026-12.spw"  # cache: seven-commit arc across metamaterial geometry/optics/pocket-chrome, owned bench fixtures, spell:cast discharge/valence/capacitance, salience half-life/pin/ground, and effect-ledger valence balance; 129-germ ledger plus live /design/materials/ review; six ranked next slices led by capture tiling/nav grouping, operator alias kin canonicalization, and ledger pocket-bar opacity
 @particle_animism_dimensional_interface_2026_12: ~"./particle-animism-dimensional-interface-2026-12.spw"  # prime: intrinsic particle animism (open radicals, composable membranes, catalysts, +q/-q dipoles, phase regimes) freed from model-tier locks and flat word[mode]{body}(scene)<concept> monoculture; incremental dimensional construction via wordless, lens-led, operator-headed, perspectival, morphism (~>), and crawl ({a}.{b}) forms; five operational ceilings across line-forms.ts, line-anatomy.ts, line-joints.ts, and germs (#padi-001..#padi-005)
+@factshift_document_ia_2026_12: ~"./factshift-document-ia-2026-12.spw"  # cache+align: Factshift document IA, .spw tree boundary, containment-ordered navigation precedence, and consequence-driven flow-yield policy
+@superliminal_interactive_theory_2026_12: ~"./superliminal-interactive-theory-2026-12.spw"  # prime: Midjourney derivatives as Spw lexical anchors, optical/containment/rhythm mapping of operators/braces/delimiters for superliminal expression, and portable five-axiom unified interactive theory
 
 operation = "align"
 fixity = "tending"
@@ -312,6 +314,7 @@ fixity = "tending"
   metamaterials_charge_germs_2026_12 = @metamaterials_charge_germs_2026_12
   particle_animism_dimensional_interface_2026_12 = @particle_animism_dimensional_interface_2026_12
   factshift_document_ia_2026_12 = @factshift_document_ia_2026_12
+  superliminal_interactive_theory_2026_12 = @superliminal_interactive_theory_2026_12
 }[reg=facet]
 
 ^"cache_rules"{

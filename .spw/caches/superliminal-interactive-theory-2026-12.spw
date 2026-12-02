@@ -1,0 +1,94 @@
+# Superliminal Visual Anchors & Unified Interactive Theory — prime (2026-12-02)
+#
+# Operation: prime. Two linked syntheses:
+#   1. Midjourney derivatives as lexical anchors parallel to Spw words, and how
+#      operators, braces, and delimiters project into optical/spatial grammar
+#      for superliminal expression.
+#   2. A portable five-axiom interactive theory distilled from the whole
+#      spwashi.com ecosystem so it can grow organically in other contexts.
+
+#>superliminal_interactive_theory_2026_12
+#:cache #!prime #!superliminal #!visual_anchors #!interactive_theory #!ecosystem
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+@wonder_doctrine: ~"../philosophy/wonder-doctrine.spw"
+@wonder_architecture: ~"../conventions/wonder-architecture.spw"
+@attention_field: ~"../conventions/attention-field.spw"
+@product_lines: ~"../surfaces/product-lines.spw"
+@set_marks_brief: ~"./set-marks-render-brief-2026-11.spw"
+@particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
+@factshift_document_ia: ~"./factshift-document-ia-2026-12.spw"
+
+operation = "prime"
+fixity = "tending"
+expression = anchor[image.word]{operator.brace.delimiter}~>expression<superliminal>
+
+^"visual_anchors_as_spw_words"{
+  thesis = `A raw Midjourney PNG is volatile noise; a curated, named, size-tiered derivative bound to data-spw-image-key, palette tokens, and a semantic expression is a visual lexeme — an anchor that behaves like a word in Spw.`
+  distinction = `A word in Spw does not freeze meaning; it holds a stable referent while operators, braces, and delimiters bend its posture, containment, charge, and trajectory. A visual derivative does the same when it keeps one recognizable material subject while entering different syntactic roles across routes and hosts.`
+  syntactic_roles = .{
+    reference_tilde = `~ — style ref (--sref), omni ref (--oref), or mood seed held open without collapsing into final layout.`
+    frame_hash = `#> — hero or OG share card naming and bounding a room.`
+    value_star = `* — minted edition, PFP drop, proof card, or physical folio scan that survived curation.`
+    mode_bracket = `[] — side-by-side comparison specimen (2x2 tile, split compare on texture.website, palette swap).`
+    conduit_angle = `<> — portal card or backdrop carrying atmosphere from one host or live room into another.`
+  }[reg=facet]
+  boundary = `Never blur provenance: physical scanned folios (public/images/assets/folios/), curated generative anchors (public/images/renders/ or routes/), and live UI screenshots stay distinct species even when they share one Spw expression grammar.`
+}[reg=facet]
+
+^"metaphysical_linguistics_in_midjourney"{
+  thesis = `Midjourney can render the metaphysical linguistics of Spw not by printing fake sigils inside pictures, but by translating operators into optical/physical posture, braces into spatial containment, and delimiters into compositional rhythm.`
+  operators_as_optics = .{
+    frame_hash = `# — architectural edge, brass stud pinning vellum, clean silhouette establishing a named boundary.`
+    potential_tilde = `~ — translucent teal glass, mist, faint interior glow, refraction: holding possibility without collapsing it.`
+    wonder_question = `? — raking directional light, aperture, magnifying lens, slit illumination asking a spatial question.`
+    action_bang = `! — decisive contact, lit filament, threshold step, kinetic ripple with visible consequence.`
+    perspective_at = `@ — declared vantage (85mm macro vs tabletop eye-level vs orthographic schematic) situating the observer.`
+    integration_caret = `^ — laminated stack, folded papergami, layered canopy lifting parts into a legible whole.`
+    value_star = `* — dense material grain, gold ink, fired enamel, pressed wax: what survived selection.`
+    confluence_amp = `& — brocade against bakelite, woven overlap, moire interference where two worlds bind.`
+    measure_eq = `= — ruled grid, prime ticks, calibrated tile keeping proportion across scale.`
+    scale_pct = `% — nested zoom, macro fiber beside room horizon making ratio tangible.`
+    substrate_dollar = `$ — honest unbleached paper, dark bench, stone or linen ground carrying ink quietly.`
+    ground_dot = `. — uncluttered negative space, resting margin, breath.`
+  }[reg=facet]
+  braces_as_containment = .{
+    scene_paren = `( ) — subjective envelope: soft vignette, ambient light falloff, foreground-to-background depth staging mid-process.`
+    mode_bracket = `[ ] — objective aperture: crisp rectangular cards, diptychs, ruled swatches, discrete comparable slots.`
+    body_curly = `{ } — living vessel: chambers, seed pods splitting open, bowls, pie crusts holding internal parts in relation.`
+    channel_angle = `< > — directional vector: corridors, passed workshop lamps, bridges, diagonal beams projecting across rooms.`
+  }[reg=facet]
+  delimiters_as_rhythm = .{
+    tight_dot = `· — hairline seam, brass rivet, touching edge joining two elements into one compound.`
+    sibling_comma = `, — even shelf or grid spacing holding parallel specimens at equal weight.`
+    cadence_semi = `; — stepped sequence, storyboard frames, rhythmic stripes (tealstripesvibes.com).`
+    flow_arrow = `~> / -> — directional light gradient, liquid wave, or sightline leading attention from source to landing.`
+  }[reg=facet]
+  bidirectional_compiler = `Forward: a Spw line (~egg[teal]{gold_letters}<moss>) compiles into a deterministic Midjourney prompt packet (subject + operator optical posture + brace container + delimiter rhythm + substrate). Reverse: a kept derivative compiles back into a portable Spw handle (data-spw-image-key + semantic expression + palette tokens) usable across routes, PFP drops, event themes, and canvas tools.`
+}[reg=facet]
+
+^"superliminal_expression"{
+  definition = `Subliminal persuades below awareness (hidden mechanics, disqualified by wonder-doctrine.spw). Liminal stands at a threshold. Superliminal expression operates above awareness in plain sight: aesthetic atmosphere and explicit structural grammar are the exact same signal.`
+  mechanism = `A first-time visitor feels calm vellum, glowing teal glass, or a passed lamp intuitively; a returning visitor or Spw reader recognizes ~{glow}, #[vellum], and <lamp~>neighbor and derives why the whole ecosystem coheres. Structural revelation replaces spectacle.`
+  wonder_check = `If swapping the operator or brace in the Spw line would not change the image's optical posture or containment geometry, the image is decoration rather than a superliminal anchor.`
+}[reg=facet]
+
+^"unified_interactive_theory"{
+  goal = `Distill the spwashi.com constellation (spwashi.com, factshift.center, spw.quest, mutex.buzz, texture.website, tealstripesvibes.com, attention.productions, lore.land, autonomous.feedback) into five portable axioms that can evolve organically in other apps, physical kits, tabletops, print, live streams, and agent collaborations without requiring this repo's machinery.`
+  axioms = #[
+    `1. Lexical Anchors Across Media — Every durable unit (Spw word, curated visual derivative, physical folio, palette seed, prime beat) keeps a stable identity while operators, braces, and delimiters shift its syntactic role across contexts.`,
+    `2. Containment-Ordered Navigation Precedence — Gesture and focus precedence flows strictly from nearest active hold outward: overlay menu -> open tool -> stage selection -> held expression/layers -> temporal history -> opt-in archive. Background fixtures never hijack passive gestures.`,
+    `3. Consequence-Driven Flow Yield — Chrome exists to establish a consequence on the medium. Once a committed consequence is visible and self-sustaining (or the hand engages the medium directly), chrome yields immediately, leaves a terse handle receipt, remembers lastTool for one-tap recall, and respects explicit hold-open (Shift) for batch turns. Inspect never mutates; guarded clears state blast radius.`,
+    `4. Dual-Clock Temporal Ecology — Systems run on nested fast decay (attentional charge, handle receipts, 7s breath, 13m prime beat) and slow deliberate sediment (kept frames, laminated folio layers, 13th/26th closes, versioned releases). Memory grows by intentional return, not silent hoarding.`,
+    `5. Superliminal Wonder — Depth is earned through engagement (entry -> threshold -> deep; core structure first, flourish idle). Grammar stays inspectable in plain sight so anyone can derive why a surface works and carry the same grammar into a new context.`
+  ][reg=set]
+  organic_propagation = `Because these five axioms specify invariants of anchoring, containment, consequence, time, and legibility rather than one framework or stylesheet, any new medium (mobile game, tabletop session, livestream event kit, homeschool box, print zine, or standalone web tool) can instantiate them natively and exchange state through portable Spw expressions, URL seeds, and named visual anchors.`
+}[reg=facet]
+
+?["Which first pair of Midjourney derivatives from the December session best proves superliminal operator/brace contrast side by side on /tools/midjourney/ or /design/?"]{
+  ~#expect: "Pairing sealed teal glass egg (~{glow}) against brass-pinned vellum (#[vellum]) and the passed workshop lamp (<lamp~>neighbor) demonstrates potential, frame, and conduit in plain sight without drawing a single fake glyph inside the image."
+  !probe{ "Show three curated derivatives with their Spw expressions hidden first, ask a reader what posture each evokes (holding, bounding, passing), then reveal ~{}, #[], and <~>." }
+  $%[superliminal.derivation_accuracy, flow_yield.chrome_interruptions, anchors.cross_host_reuse]
+}
