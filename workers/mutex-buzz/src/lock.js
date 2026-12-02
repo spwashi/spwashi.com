@@ -250,3 +250,134 @@ export function sinceWords(seen, now) {
   if (turns <= 0) return `Same hour as your last look. ${next}`;
   return `Since your last look, ${ago}: ${turns} new ${turns === 1 ? "detail" : "details"} of ${holder.title}. ${next}`;
 }
+
+/* ---------- Multidimensional prime subdivisions & folio seeding ---------- */
+
+/**
+ * Coprime prime-cadence subdivisions anchored to the hold's UTC start.
+ * 13 minutes (780s) echoes the 13-day cycle at human-session scale while staying
+ * coprime to 24h (1440m), so beat phases walk across days without locking to clock hours.
+ */
+export const PRIME_SUBDIVISIONS = Object.freeze([
+  Object.freeze({ id: "hold", prime: 13, unit: "days", ms: 13 * DAY_MS, says: "one cycle A or B; C closes the month" }),
+  Object.freeze({ id: "watch", prime: 3, unit: "hours", ms: 3 * 3_600_000, says: "eight three-hour watches around the UTC day" }),
+  Object.freeze({ id: "turn", prime: 97, unit: "hours", ms: TURN_MS, says: "one hour per golden-angle detail (mod 97)" }),
+  Object.freeze({ id: "beat", prime: 13, unit: "minutes", ms: 13 * 60_000, says: "thirteen-minute prime beat, coprime to 24h" }),
+  Object.freeze({ id: "breath", prime: 7, unit: "seconds", ms: 7_000, says: "seven-second micro-pulse for live pacing" }),
+]);
+
+const WATCH_NAMES = Object.freeze(["deep", "before_dawn", "morning", "midday", "afternoon", "dusk", "evening", "late"]);
+const WATCH_LIGHTS = Object.freeze(["night", "dawn", "daylight", "noon", "sunlit", "dusk", "lamplight", "candlelight"]);
+
+/** Resting folio pairings across sibling hosts so each cycle seeds a coherent world. */
+export const FOLIO_SYNERGIES = Object.freeze({
+  A: Object.freeze({
+    cycle: "A",
+    folio: "Lined stage facade",
+    material: "ledger-paper",
+    companion: "vellum",
+    vibe: "ledger",
+    shot: "wide",
+    register: "ruled paper, pencil cards, faint violet wash",
+  }),
+  B: Object.freeze({
+    cycle: "B",
+    folio: "Teal Stripes Vibes wash",
+    material: "sea-glass",
+    companion: "mulberry-paper",
+    vibe: "harbor",
+    shot: "close-up",
+    register: "teal and violet wash over a small pink panel",
+  }),
+  C: Object.freeze({
+    cycle: "C",
+    folio: "factshift cabinet",
+    material: "card-stock",
+    companion: "verdigris-paint",
+    vibe: "lantern",
+    shot: "medium",
+    register: "sea-green cabinet, grid of keys, pink wash",
+  }),
+});
+
+const BEAT_MS = 13 * 60_000;
+const BREATH_MS = 7_000;
+const WATCH_MS = 3 * 3_600_000;
+
+/**
+ * Prime-harmonic coordinates for a moment inside its hold:
+ *   - watch (0..7, 3-hour UTC slice + lighting name)
+ *   - beat (13-minute prime quantum inside the hold + progress 0..1)
+ *   - breath (7-second micro-pulse inside the beat)
+ *   - chord: coprime residues over [3, 7, 13, 37, 97] (980,767 unique beats)
+ */
+export function primesOf(holder, now) {
+  const since = Date.parse(holder.since);
+  const until = Date.parse(holder.releasesAt);
+  const elapsed = Math.max(0, Math.min(until - since - 1, now.getTime() - since));
+  const beat = Math.floor(elapsed / BEAT_MS);
+  const beatOf = Math.max(1, Math.ceil((until - since) / BEAT_MS));
+  const beatProgress = (elapsed % BEAT_MS) / BEAT_MS;
+  const beatNextSec = Math.max(1, Math.ceil((BEAT_MS - (elapsed % BEAT_MS)) / 1000));
+  const breath = Math.floor((elapsed % BEAT_MS) / BREATH_MS);
+  const watchIndex = Math.floor((now.getUTCHours() * 3_600_000 + now.getUTCMinutes() * 60_000) / WATCH_MS) % 8;
+  const turn = turnOf(holder, now);
+  const epochBeat = Math.floor(now.getTime() / BEAT_MS);
+  const chord = {
+    p3: epochBeat % 3,
+    p7: epochBeat % 7,
+    p13: beat % 13,
+    p37: epochBeat % 37,
+    p97: turn.index % 97,
+  };
+  return {
+    watch: { index: watchIndex, name: WATCH_NAMES[watchIndex], light: WATCH_LIGHTS[watchIndex] },
+    beat: { index: beat, of: beatOf, progress: Math.round(beatProgress * 1000) / 1000, nextSec: beatNextSec },
+    breath,
+    turn: turn.index,
+    chord,
+    epochBeat,
+  };
+}
+
+/** Deterministic 32-bit FNV-1a integer + 8-hex seed derived from hold + 13-minute prime beat. */
+export function seedOf(holder, now) {
+  const p = primesOf(holder, now);
+  const key = `${holder.cycle}|${holder.since}|${p.beat.index}|${p.chord.p13}|${p.chord.p37}|${p.chord.p97}`;
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i += 1) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  const number = (h % 999_983) + 1; // prime modulus < 1e6, clean for --seed and ?seed=
+  const hex = h.toString(16).padStart(8, "0");
+  return { number, hex, key, ...p };
+}
+
+/** Parser-verified Spw line encoding the active cycle's prime beat, watch, and deterministic seed. */
+export function seedLine(holder, now) {
+  const s = seedOf(holder, now);
+  return `=seed[${holder.cycle}]{beat_${s.beat.index + 1}, ${s.watch.name}, p${s.chord.p13}_${s.chord.p37}_${s.chord.p97}}(s${s.number})<folio>`;
+}
+
+/** Cross-host links seeded by the active cycle's folio, watch light, and prime beat. */
+export function folioSynergyOf(holder, now) {
+  const base = FOLIO_SYNERGIES[holder.cycle] ?? FOLIO_SYNERGIES.A;
+  const seed = seedOf(holder, now);
+  const light = seed.watch.light;
+  const line = seedLine(holder, now);
+  return {
+    ...base,
+    light,
+    seed: seed.number,
+    hex: seed.hex,
+    line,
+    links: {
+      texture: `https://texture.website/${base.material}/~${base.companion}?light=${light}&seed=${seed.number}&format=tile`,
+      vibes: `https://tealstripesvibes.com/@lock`,
+      attention: `https://attention.productions/${base.vibe}?shot=${base.shot}&light=${light}`,
+      canvas: `https://factshift.center/?spw=${encodeURIComponent(line)}`,
+      quest: `https://spw.quest/build?script=${encodeURIComponent(line)}#build`,
+    },
+  };
+}

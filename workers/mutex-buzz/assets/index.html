@@ -62,6 +62,7 @@
           <clipPath id="cell-clip"><polygon points="300,115 460.2,207.5 460.2,392.5 300,485 139.8,392.5 139.8,207.5"/></clipPath>
         </defs>
         <circle class="comb" cx="300" cy="300" r="248"/>
+        <g class="prime-ticks" id="prime-ticks" aria-hidden="true"><line data-p13="0" x1="300.0" y1="62.0" x2="300.0" y2="54.0"/><line data-p13="1" x1="410.6" y1="89.3" x2="414.3" y2="82.2"/><line data-p13="2" x1="495.9" y1="164.8" x2="502.5" y2="160.3"/><line data-p13="3" x1="536.3" y1="271.3" x2="544.2" y2="270.3"/><line data-p13="4" x1="522.5" y1="384.4" x2="530.0" y2="387.2"/><line data-p13="5" x1="457.8" y1="478.1" x2="463.1" y2="484.1"/><line data-p13="6" x1="357.0" y1="531.1" x2="358.9" y2="538.9"/><line data-p13="7" x1="243.0" y1="531.1" x2="241.1" y2="538.9"/><line data-p13="8" x1="142.2" y1="478.1" x2="136.9" y2="484.1"/><line data-p13="9" x1="77.5" y1="384.4" x2="70.0" y2="387.2"/><line data-p13="10" x1="63.7" y1="271.3" x2="55.8" y2="270.3"/><line data-p13="11" x1="104.1" y1="164.8" x2="97.5" y2="160.3"/><line data-p13="12" x1="189.4" y1="89.3" x2="185.7" y2="82.2"/></g>
         <path class="shackle" id="shackle" d="M274 40V20a26 26 0 0 1 52 0V40"/>
         <circle class="track" cx="300" cy="300" r="262"/>
         <g class="arcs"><path class="hold" data-cycle="A" d="M307.3 38.1A262 262 0 0 1 413.2 536.3"/><path class="hold" data-cycle="B" d="M399.8 542.2A262 262 0 0 1 100.5 130.2"/><path class="hold" data-cycle="C" d="M110.3 119.3A262 262 0 0 1 292.7 38.1"/></g>
@@ -104,8 +105,30 @@
 <span class="line" data-part="now"><span class="b-body">}</span></span>
 <span class="line now-line" data-part="now" id="now-line" hidden></span>
 <span class="line" data-part="clock" id="clock-line" hidden></span>
-<span class="line" data-part="now" id="turn-line" hidden></span></pre>
+<span class="line" data-part="now" id="turn-line" hidden></span>
+<span class="line" data-part="clock" id="seed-line" hidden></span></pre>
       <p class="data"><a href="/lock.spw">lock.spw</a> · <a href="https://factshift.center/#spw64=Iz5tdXRleF9idXp6CiM6bG9jayAjIWF0dGVudGlvbgoKXmxvY2t7aG9sZCwgcmVzdCwgd2FpdH08YXR0ZW50aW9uPgo9aG9sZGVyc1tvbmVde2ZyYW1lfQokY2xvY2tbdXRjXXsxM3RoLCAyNnRoLCBsYXN0X2RheX0KIWhvbGR7Y2xvc2Ugfj4gY2xvc2V9Ci5yZXN0W2ZvbGlvXXtBLCBCLCBDfQp-d2FpdFtwdWJsaWNde3F1ZXVlfQolcmVsZWFzZXtub3cgfj4gY2xvc2V9PGRheXM-CkBhdHRlbnRpb24ucHJvZHVjdGlvbnN7ZnJhbWV9CiZmcmFtZXtob2xkZXIsIGNsb3NlLCBxdWV1ZX0KCj9bIldoYXQgaG9sZHMgdGhlIGZyYW1lIG5vdz8iXXsKICB-I2V4cGVjdDogYG9uZSBob2xkZXIsIHVudGlsIGl0cyBjbG9zZWAKICAhcHJvYmV7ICJmaW5kIHRoZSBob2xkIHdob3NlIHNpbmNlIGlzIGF0IG9yIGJlZm9yZSBub3ciIH0KfQo">read it on the canvas ↗</a> · <a href="https://spw.quest/build#spw64=Iz5tdXRleF9idXp6CiM6bG9jayAjIWF0dGVudGlvbgoKXmxvY2t7aG9sZCwgcmVzdCwgd2FpdH08YXR0ZW50aW9uPgo9aG9sZGVyc1tvbmVde2ZyYW1lfQokY2xvY2tbdXRjXXsxM3RoLCAyNnRoLCBsYXN0X2RheX0KIWhvbGR7Y2xvc2Ugfj4gY2xvc2V9Ci5yZXN0W2ZvbGlvXXtBLCBCLCBDfQp-d2FpdFtwdWJsaWNde3F1ZXVlfQolcmVsZWFzZXtub3cgfj4gY2xvc2V9PGRheXM-CkBhdHRlbnRpb24ucHJvZHVjdGlvbnN7ZnJhbWV9CiZmcmFtZXtob2xkZXIsIGNsb3NlLCBxdWV1ZX0KCj9bIldoYXQgaG9sZHMgdGhlIGZyYW1lIG5vdz8iXXsKICB-I2V4cGVjdDogYG9uZSBob2xkZXIsIHVudGlsIGl0cyBjbG9zZWAKICAhcHJvYmV7ICJmaW5kIHRoZSBob2xkIHdob3NlIHNpbmNlIGlzIGF0IG9yIGJlZm9yZSBub3ciIH0KfQo">take it apart on spw.quest ↗</a></p>
+    </section>
+    <section class="anchor" aria-labelledby="anchor-title">
+      <h2 class="kicker" id="anchor-title">Time anchor &amp; prime seed</h2>
+      <p class="anchor-lede">Nested prime intervals (13d · 3h · 97-step turn · 13m beat · 7s breath) stay coprime across the UTC day so every 13-minute beat yields a fresh deterministic seed for the resting folio.</p>
+      <ul class="grains" aria-label="Prime time subdivisions">
+        <li data-grain="hold"><b>13 days</b> <span class="grain-name">hold</span> <span class="grain-val" id="grain-hold">one cycle A or B; C closes the month</span></li>
+        <li data-grain="watch"><b>3 hours</b> <span class="grain-name">watch</span> <span class="grain-val" id="grain-watch">eight three-hour watches around the UTC day</span></li>
+        <li data-grain="turn"><b>97 hours</b> <span class="grain-name">turn</span> <span class="grain-val" id="grain-turn">one hour per golden-angle detail (mod 97)</span></li>
+        <li data-grain="beat"><b>13 minutes</b> <span class="grain-name">beat</span> <span class="grain-val" id="grain-beat">thirteen-minute prime beat, coprime to 24h</span></li>
+        <li data-grain="breath"><b>7 seconds</b> <span class="grain-name">breath</span> <span class="grain-val" id="grain-breath">seven-second micro-pulse for live pacing</span></li>
+      </ul>
+      <div class="seed-bar">
+        <p class="seed-read"><strong>Seed</strong> <code id="seed-value">—</code> <span id="seed-chord">p3 · p7 · p13 · p37 · p97</span></p>
+        <button type="button" id="copy-seed" hidden>Copy seed</button>
+      </div>
+      <p class="data" id="synergy-links"><a id="syn-texture" href="https://texture.website/">texture.website ↗</a> · <a id="syn-vibes" href="https://tealstripesvibes.com/@lock">tealstripesvibes.com ↗</a> · <a id="syn-attention" href="https://attention.productions/">attention.productions ↗</a> · <a id="syn-canvas" href="https://factshift.center/?spw=mutex.buzz">factshift.center ↗</a></p>
+      <ul class="folio-map" aria-label="Folio synergies by cycle">
+        <li data-cycle="A"><b>A</b> <span>Lined stage facade</span> <span class="syn-pair">ledger-paper / ledger</span></li>
+        <li data-cycle="B"><b>B</b> <span>Teal Stripes Vibes wash</span> <span class="syn-pair">sea-glass / harbor</span></li>
+        <li data-cycle="C"><b>C</b> <span>factshift cabinet</span> <span class="syn-pair">card-stock / lantern</span></li>
+      </ul>
     </section>
     <section class="uses" aria-labelledby="uses-title">
       <h2 class="kicker" id="uses-title">Use the lock</h2>
@@ -113,7 +136,7 @@
         <li><b>embed</b>What holds now, on your own page, keeping time there: <code id="embed-code">&lt;iframe src=&quot;https://mutex.buzz/now/&quot; title=&quot;What holds the lock on mutex.buzz&quot; width=&quot;480&quot; height=&quot;300&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code> <button type="button" id="copy-embed" hidden>Copy</button></li>
         <li><b>calendar</b>A day-long event wherever a hold begins, through 2027: <a href="webcal://mutex.buzz/closes.ics">subscribe</a> · <a href="/closes.ics">closes.ics</a></li>
         <li><b>schedule</b><a href="/now.json">/now.json</a>: every hold through 2027, with its holder and its times in UTC.</li>
-        <li><b>module</b>The clock this page keeps, for your own: <code>import { holderFor, sinceWords } from "https://mutex.buzz/lock.js"</code></li>
+        <li><b>module</b>The clock and prime seeder this page keeps, for your own: <code>import { holderFor, seedOf, folioSynergyOf, sinceWords } from "https://mutex.buzz/lock.js"</code></li>
       </ul>
     </section>
   </main>

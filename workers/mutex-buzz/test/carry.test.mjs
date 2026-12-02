@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { CSP_HOME, CSP_NOW, FOLIO_SOURCES, SCHEDULE, carried, carriedWithWorker, paintLock } from '../carry.mjs';
 import { ICONS } from '../src/icon.js';
 import { assertIconPng } from '../../lib/png.js';
-import { CYCLES, DIAL, FOLIOS, TURN_MS, clockLine, countdown, cycleFor, dayOf, dialOf, holderFor, isoWeek, nextTurnIn, nowLine, seenAt, sinceWords, turnLine, turnOf } from '../src/lock.js';
+import { CYCLES, DIAL, FOLIOS, FOLIO_SYNERGIES, PRIME_SUBDIVISIONS, TURN_MS, clockLine, countdown, cycleFor, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, nextTurnIn, nowLine, primesOf, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from '../src/lock.js';
 import * as served from '../../site-hub-next/src/mutex.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
 import { parse as parsePinned } from '../../spw-quest/assets/parser/2026.10.13/reader.min.js';
@@ -244,4 +244,30 @@ test('the lock is a tool: a calendar of its holds, an embed, a module, and a ret
   const visit = readFileSync(path.join(assets, 'visit-head.js'), 'utf8');
   assert.match(visit, /localStorage\.getItem\("mutex\.buzz:seen"\)/);
   assert.match(readFileSync(path.join(assets, 'mutex.js'), 'utf8'), /const SEEN_KEY = "mutex\.buzz:seen";/);
+});
+
+test('prime subdivisions and folio synergies yield deterministic Spw seeds across every cycle', () => {
+  assert.deepEqual(PRIME_SUBDIVISIONS.map((g) => g.prime), [13, 3, 97, 13, 7]);
+  assert.deepEqual(Object.keys(FOLIO_SYNERGIES), ['A', 'B', 'C']);
+  const moments = ['2026-12-02T14:00:00Z', '2026-12-16T08:13:00Z', '2026-12-29T21:45:00Z'];
+  for (const iso of moments) {
+    const now = new Date(iso);
+    const holder = holderFor(now);
+    const p = primesOf(holder, now);
+    assert.ok(p.chord.p3 >= 0 && p.chord.p3 < 3);
+    assert.ok(p.chord.p7 >= 0 && p.chord.p7 < 7);
+    assert.ok(p.chord.p13 >= 0 && p.chord.p13 < 13);
+    assert.ok(p.chord.p37 >= 0 && p.chord.p37 < 37);
+    assert.ok(p.chord.p97 >= 0 && p.chord.p97 < 97);
+    const s1 = seedOf(holder, now);
+    const s2 = seedOf(holder, new Date(now.getTime() + 13 * 60_000));
+    assert.notEqual(s1.number, s2.number, 'consecutive 13-minute beats advance the seed');
+    const line = seedLine(holder, now);
+    assert.ok(whole(line), `${line} reads whole on both parsers`);
+    const syn = folioSynergyOf(holder, now);
+    assert.ok(syn.links.texture.includes(`seed=${s1.number}`), 'texture synergy carries prime seed');
+    assert.ok(syn.links.canvas.includes('factshift.center/?spw='), 'canvas synergy carries Spw seed line');
+  }
+  const home = readFileSync(path.join(assets, 'index.html'), 'utf8');
+  assert.ok(home.includes('id="prime-ticks"') && home.includes('id="seed-line"') && home.includes('id="copy-seed"'));
 });

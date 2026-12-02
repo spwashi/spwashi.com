@@ -2,7 +2,7 @@
 // has left are worked out here, in the reader's browser, from the lock
 // (lock.js, carried from src/ by carry.mjs). Written by hand. With scripts off
 // the pages list the month's three holds and draw the mutex at rest.
-import { DIAL, clockLine, countdown, dayOf, dialOf, holderFor, isoWeek, lastDay, monthDay, nowLine, seenAt, sinceWords, turnLine, turnOf } from "/lock.js";
+import { DIAL, clockLine, countdown, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, lastDay, monthDay, nowLine, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from "/lock.js";
 import { hasSetRing, mountSetRing, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch } from "/pinch.js";
 import { mountTextScale } from "/text-scale.js";
@@ -147,13 +147,16 @@ if (dial) {
     explain.classList.add("read");
   });
   // The set's ring, on the lock's own page (never /now/, which other pages frame): where the lock goes from here.
-  mountSetRing("mutex.buzz", () => ({
-    "factshift.center": { href: "https://factshift.center/?spw=mutex.buzz", says: "the lock read on the canvas: what holds it, as a line you can hold" },
-    "tealstripesvibes.com": { href: "https://tealstripesvibes.com/@lock", says: "the stripes this hold fills in, an hour at a time" },
-    "attention.productions": { href: `https://attention.productions/${pathWord(holder.title)}?shot=close-up&light=lamplight&focus=center`, says: `${holder.title}, as a shot` },
-    "spw.quest": { href: `https://spw.quest/build#spw64=${spw64($("lock-spw")?.textContent ?? "")}`, says: "the rule, taken apart a slot at a time" },
-    "texture.website": { href: `https://texture.website/${pathWord(holder.title)}?scale=close&light=lamplight&wear=handled&format=sheet`, says: `${holder.title}, as a surface under the lamp` },
-  }));
+  mountSetRing("mutex.buzz", () => {
+    const syn = folioSynergyOf(holder, new Date());
+    return {
+      "factshift.center": { href: syn.links.canvas, says: `this beat's seed (${syn.seed}) on the canvas` },
+      "tealstripesvibes.com": { href: syn.links.vibes, says: "the stripes this hold fills in, an hour at a time" },
+      "attention.productions": { href: syn.links.attention, says: `${holder.title}, staged in ${syn.light} light` },
+      "spw.quest": { href: `https://spw.quest/build#spw64=${spw64($("lock-spw")?.textContent ?? "")}`, says: "the rule, taken apart a slot at a time" },
+      "texture.website": { href: syn.links.texture, says: `${syn.material} + ${syn.companion} seeded by beat ${syn.seed}` },
+    };
+  });
   // The set's pinch: in is the holder, filling the frame; out is the set.
   attachPinch(dial, {
     plane: "lock",
@@ -196,8 +199,40 @@ function showTurn(turn) {
   }
 }
 
-// The clock: the countdown each second, a new turn each hour, the next holder at the close.
+// The clock: the countdown each second, a new turn each hour, a prime beat every 13 minutes, the next holder at the close.
 let lastTurn = -1;
+let lastBeat = -1;
+let activeSeedText = "";
+
+function showPrimeAnchor(now) {
+  const s = seedOf(holder, now);
+  const syn = folioSynergyOf(holder, now);
+  const day = dayOf(holder, now);
+  const line = seedLine(holder, now);
+  activeSeedText = `${s.number} (${s.hex}) · ${line}`;
+  if ($("seed-line")) writeLine($("seed-line"), line);
+  if ($("seed-value")) $("seed-value").textContent = `${s.number} · 0x${s.hex}`;
+  if ($("seed-chord")) $("seed-chord").textContent = `p3=${s.chord.p3} · p7=${s.chord.p7} · p13=${s.chord.p13} · p37=${s.chord.p37} · p97=${s.chord.p97}`;
+  if ($("grain-hold")) $("grain-hold").textContent = `cycle ${holder.cycle}, day ${day.index}/${day.of}`;
+  if ($("grain-watch")) $("grain-watch").textContent = `${s.watch.name.replaceAll("_", " ")} (${s.watch.index + 1}/8 · ${s.watch.light})`;
+  if ($("grain-turn")) $("grain-turn").textContent = `turn ${s.turn + 1}/${turnOf(holder, now).of} (mod 97 = ${s.chord.p97})`;
+  const m = Math.floor(s.beat.nextSec / 60);
+  const sec = String(s.beat.nextSec % 60).padStart(2, "0");
+  if ($("grain-beat")) $("grain-beat").textContent = `beat ${s.beat.index + 1}/${s.beat.of} · next in ${m}m ${sec}s`;
+  if ($("grain-breath")) $("grain-breath").textContent = `pulse ${(s.breath % 7) + 1}/7`;
+  if ($("syn-texture")) $("syn-texture").setAttribute("href", syn.links.texture);
+  if ($("syn-vibes")) $("syn-vibes").setAttribute("href", syn.links.vibes);
+  if ($("syn-attention")) $("syn-attention").setAttribute("href", syn.links.attention);
+  if ($("syn-canvas")) $("syn-canvas").setAttribute("href", syn.links.canvas);
+  for (const li of document.querySelectorAll(".folio-map li")) {
+    if (li.dataset.cycle === holder.cycle) li.setAttribute("aria-current", "true");
+    else li.removeAttribute("aria-current");
+  }
+  for (const tick of document.querySelectorAll("#prime-ticks line")) {
+    tick.classList.toggle("lit", Number(tick.dataset.p13) === s.chord.p13);
+  }
+}
+
 function tick() {
   const now = new Date();
   if (now.getTime() >= until) return window.location.reload();
@@ -205,6 +240,16 @@ function tick() {
   if (turn.index !== lastTurn) {
     lastTurn = turn.index;
     showTurn(turn);
+  }
+  const s = seedOf(holder, now);
+  if (s.beat.index !== lastBeat) {
+    lastBeat = s.beat.index;
+    showPrimeAnchor(now);
+  } else {
+    const m = Math.floor(s.beat.nextSec / 60);
+    const sec = String(s.beat.nextSec % 60).padStart(2, "0");
+    if ($("grain-beat")) $("grain-beat").textContent = `beat ${s.beat.index + 1}/${s.beat.of} · next in ${m}m ${sec}s`;
+    if ($("grain-breath")) $("grain-breath").textContent = `pulse ${(s.breath % 7) + 1}/7`;
   }
   const share = (now.getTime() - since) / (until - since);
   const away = navigator.onLine === false ? " · offline, kept by this device" : "";
@@ -356,7 +401,7 @@ if (threads) {
   }
 }
 
-// Use the lock: the embed's code, copied whole.
+// Use the lock: the embed's code and active prime seed, copied whole.
 const copyEmbed = $("copy-embed");
 if (copyEmbed && navigator.clipboard) {
   copyEmbed.hidden = false;
@@ -368,6 +413,19 @@ if (copyEmbed && navigator.clipboard) {
       copyEmbed.textContent = "Select it above";
     }
     setTimeout(() => { copyEmbed.textContent = "Copy"; }, 1800);
+  });
+}
+const copySeed = $("copy-seed");
+if (copySeed && navigator.clipboard) {
+  copySeed.hidden = false;
+  copySeed.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(activeSeedText || $("seed-value")?.textContent || "");
+      copySeed.textContent = "Copied";
+    } catch {
+      copySeed.textContent = "Select seed";
+    }
+    setTimeout(() => { copySeed.textContent = "Copy seed"; }, 1800);
   });
 }
 

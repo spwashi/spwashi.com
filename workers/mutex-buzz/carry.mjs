@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { escapeHtml } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
 import { ecosystemJson } from "../site-hub-next/src/hosts/ecosystem.js";
-import { CYCLES, DIAL, FOLIOS, QUEUE, dialOf, scheduleBetween } from "./src/lock.js";
+import { CYCLES, DIAL, FOLIOS, FOLIO_SYNERGIES, PRIME_SUBDIVISIONS, QUEUE, dialOf, scheduleBetween } from "./src/lock.js";
 import { ICONS } from "./src/icon.js";
 import { assertIconPng } from "../lib/png.js";
 import { parse } from "../../public/js/semantic/spw-workbench-reader.js";
@@ -120,6 +120,13 @@ function dial() {
           <clipPath id="cell-clip"><polygon points="${hexagon(c, c, R)}"/></clipPath>
         </defs>
         <circle class="comb" cx="${c}" cy="${c}" r="${DIAL.r - 14}"/>
+        <g class="prime-ticks" id="prime-ticks" aria-hidden="true">${Array.from({ length: 13 }, (_, i) => {
+          const deg = (i * 360) / 13 - 90;
+          const a = (deg * Math.PI) / 180;
+          const r1 = DIAL.r - 24;
+          const r2 = DIAL.r - 16;
+          return `<line data-p13="${i}" x1="${(c + r1 * Math.cos(a)).toFixed(1)}" y1="${(c + r1 * Math.sin(a)).toFixed(1)}" x2="${(c + r2 * Math.cos(a)).toFixed(1)}" y2="${(c + r2 * Math.sin(a)).toFixed(1)}"/>`;
+        }).join("")}</g>
         <path class="shackle" id="shackle" d="M${c - 26} ${c - DIAL.r + 2}V${c - DIAL.r - 18}a26 26 0 0 1 52 0V${c - DIAL.r + 2}"/>
         <circle class="track" cx="${c}" cy="${c}" r="${DIAL.r}"/>
         <g class="arcs">${d.holds.map((h) => `<path class="hold" data-cycle="${h.cycle}" d="${h.path}"/>`).join("")}</g>
@@ -191,8 +198,30 @@ function sample(source) {
       <pre class="spw" id="lock-spw">${paintLock(source)}
 <span class="line now-line" data-part="now" id="now-line" hidden></span>
 <span class="line" data-part="clock" id="clock-line" hidden></span>
-<span class="line" data-part="now" id="turn-line" hidden></span></pre>
+<span class="line" data-part="now" id="turn-line" hidden></span>
+<span class="line" data-part="clock" id="seed-line" hidden></span></pre>
       <p class="data"><a href="/lock.spw">lock.spw</a> · <a href="https://factshift.center/#spw64=${b64}">read it on the canvas ↗</a> · <a href="https://spw.quest/build#spw64=${b64}">take it apart on spw.quest ↗</a></p>
+    </section>`;
+}
+
+/** Prime-cadence time subdivisions and folio synergies seeded by the active hold. */
+function anchorSection() {
+  const grains = PRIME_SUBDIVISIONS.map((g) => `<li data-grain="${g.id}"><b>${g.prime} ${g.unit}</b> <span class="grain-name">${g.id}</span> <span class="grain-val" id="grain-${g.id}">${escapeHtml(g.says)}</span></li>`).join("\n        ");
+  const folios = Object.values(FOLIO_SYNERGIES).map((f) => `<li data-cycle="${f.cycle}"><b>${f.cycle}</b> <span>${escapeHtml(f.folio)}</span> <span class="syn-pair">${escapeHtml(f.material)} / ${escapeHtml(f.vibe)}</span></li>`).join("\n        ");
+  return `<section class="anchor" aria-labelledby="anchor-title">
+      <h2 class="kicker" id="anchor-title">Time anchor &amp; prime seed</h2>
+      <p class="anchor-lede">Nested prime intervals (13d · 3h · 97-step turn · 13m beat · 7s breath) stay coprime across the UTC day so every 13-minute beat yields a fresh deterministic seed for the resting folio.</p>
+      <ul class="grains" aria-label="Prime time subdivisions">
+        ${grains}
+      </ul>
+      <div class="seed-bar">
+        <p class="seed-read"><strong>Seed</strong> <code id="seed-value">—</code> <span id="seed-chord">p3 · p7 · p13 · p37 · p97</span></p>
+        <button type="button" id="copy-seed" hidden>Copy seed</button>
+      </div>
+      <p class="data" id="synergy-links"><a id="syn-texture" href="https://texture.website/">texture.website ↗</a> · <a id="syn-vibes" href="https://tealstripesvibes.com/@lock">tealstripesvibes.com ↗</a> · <a id="syn-attention" href="https://attention.productions/">attention.productions ↗</a> · <a id="syn-canvas" href="https://factshift.center/?spw=mutex.buzz">factshift.center ↗</a></p>
+      <ul class="folio-map" aria-label="Folio synergies by cycle">
+        ${folios}
+      </ul>
     </section>`;
 }
 
@@ -278,6 +307,7 @@ function home(source) {
       </figcaption>
     </figure>
     ${sample(source)}
+    ${anchorSection()}
     ${uses()}
   </main>
 </body>
@@ -294,7 +324,7 @@ function uses() {
         <li><b>embed</b>What holds now, on your own page, keeping time there: <code id="embed-code">${escapeHtml(EMBED)}</code> <button type="button" id="copy-embed" hidden>Copy</button></li>
         <li><b>calendar</b>A day-long event wherever a hold begins, through 2027: <a href="webcal://mutex.buzz/closes.ics">subscribe</a> · <a href="/closes.ics">closes.ics</a></li>
         <li><b>schedule</b><a href="/now.json">/now.json</a>: every hold through 2027, with its holder and its times in UTC.</li>
-        <li><b>module</b>The clock this page keeps, for your own: <code>import { holderFor, sinceWords } from "${ORIGIN}/lock.js"</code></li>
+        <li><b>module</b>The clock and prime seeder this page keeps, for your own: <code>import { holderFor, seedOf, folioSynergyOf, sinceWords } from "${ORIGIN}/lock.js"</code></li>
       </ul>
     </section>`;
 }
@@ -394,7 +424,8 @@ A mutex (mutual exclusion) is a lock a program puts around something several thr
 - Each hold is cut into turns of an hour: each turn the cell shows a different detail of the holder, whole on the first and last turns. The page says which turn it is as Spw, %turn[62/312]{hour}, and counts down to the release by the second.
 - /now/: what holds the lock now. Any https page may frame it: <iframe src="https://mutex.buzz/now/" title="What holds the lock on mutex.buzz" width="480" height="300"></iframe>. attention.productions does.
 - /closes.ics: every hold as a day-long calendar event on the day it begins (subscribe at webcal://mutex.buzz/closes.ics).
-- /lock.js: the clock as an ES module (CORS open): holderFor(date), turnOf, dayOf, isoWeek, clockLine, and sinceWords(seen, now) for a page that remembers its reader's last look.
+- /lock.js: the clock as an ES module (CORS open): holderFor(date), turnOf, dayOf, isoWeek, clockLine, primesOf, seedOf, seedLine, folioSynergyOf, and sinceWords(seen, now) for a page that remembers its reader's last look.
+- Prime subdivisions: 13d hold, 3h watch, 1h golden-angle turn (mod 97), 13m prime beat (coprime to 24h), and 7s breath produce a deterministic seed (=seed[cycle]{beat_n, watch, p13_p37_p97}(sN)<folio>) and folio pairings across texture.website, tealstripesvibes.com, attention.productions, and factshift.center.
 - The page also says the moment's clock as Spw, beside the rule's own: $clock[utc]{w48, day 1/4}, the ISO week and the day of the hold (A and B run thirteen days, so the day is the month's day modulo 13).
 - /now.json: the schedule, schema mutex.schedule.v1: every hold from ${SCHEDULE.from} up to ${SCHEDULE.until}, each with its cycle, since, releasesAt and holder. What holds now is the hold whose since is at or before now and whose releasesAt is after it.
 `;
