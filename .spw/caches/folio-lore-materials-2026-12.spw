@@ -1,0 +1,17 @@
+#>folio_lore_materials_2026_12
+#:cache #!folios #!lore #!materials
+operation = "cache"
+fixity = "tending"
+
+@seed: ~"../../public/images/assets/folios/folio-character-seed-lore-land.spw"
+@arrows: ~"../../public/images/assets/folios/folio-boon-land-arrows-teal-stripes.spw"
+@mixer: ~"../../public/images/assets/folios/folio-honk-mixing-board.spw"
+
+^"reading"{
+  status = `Interpretation from the scans, not a claim of lore.land canon.`
+  seed = `Character seed and episode card feed a striped arrow toward lore.land. Consider an episode as an encounter that changes a seed, with an object or mark to carry onward.`
+  passage = `The in/to/from labels and coiled arrow offer three directions of relation to a place. A passage can remember its origin and destination; the unresolved direction in the folio remains a question.`
+  mixer = `Sigil sliders feed a drawn tower. Consider operators as adjustable influences on a scene: which voice rises, what stays in the background, and what a reader can return to.`
+  room = `lore.land already has windows, rooms, gatherings and passages. Try these as scene questions using existing room signatures before inventing a new canon category.`
+  probe = `Follow one character seed through a room, a shared object, and a passage; ask what changed and whether the next room can receive it without explanation.`
+}[reg=facet]

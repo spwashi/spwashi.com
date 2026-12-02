@@ -1,9 +1,10 @@
 // texture.website: a studio for building material prompts. The address is the
 import { mountCleanStill } from "/clean-still.js";
 import { bindSlotScrub } from "/slot-scrub.js";
-import { DAY_KEYS, MODE_KEYS, daily, dayNumber, isoOf, laddersFor, lineOf, mix, slug } from "/daily.js";
+import { DAY_KEYS, MODE_KEYS, daily, dayNumber, isoOf, laddersFor, lightFromVector, lineOf, mix, slug, stepScale } from "/daily.js";
 import { nearWord, readNote } from "/lib/near-word.js";
-import { mountSetRing, spw64 } from "/set-ring.js";
+import { attachPinch, wasPinch } from "/pinch.js";
+import { hasSetRing, mountSetRing, openSetRing, spw64 } from "/set-ring.js";
 import { mountTextScale } from "/text-scale.js";
 // prompt. Each word in the path is a material, bottom first; a mark before a word
 // is how it meets the one before (~ drifting through, * heavy with). Each ladder
@@ -161,20 +162,22 @@ function resolveSref(vocab, state) {
 }
 
 /** The parameters a prompt ends with: the format's, then each pivot that is set. */
-function parameters(vocab, state) {
+function parameters(vocab, state, styleImages = null) {
   const { chaos, weird, stylize, seed, raw, v82 } = state.params;
   const no = state.exclude ? `${NO}, ${state.exclude}` : NO;
-  const { url: srefUrl, sw } = resolveSref(vocab, state);
+  const selected = resolveSref(vocab, state);
+  const srefUrl = styleImages ? styleImages.join(" ") : selected.url;
+  const sw = state.params.sw ?? (styleImages ? 250 : selected.sw);
   return [vocab.formats[state.ladders.format].params, no,
     chaos ? `--chaos ${chaos}` : "", weird ? `--weird ${weird}` : "", stylize !== null && stylize !== 100 ? `--stylize ${stylize}` : "",
     raw ? "--raw" : "", srefUrl ? `--sref ${srefUrl} --sw ${sw}` : "", v82 ? "--v 8.2" : "", seed !== null ? `--seed ${seed}` : ""].filter(Boolean).join(" ");
 }
 
-function prompts(vocab, state) {
+function prompts(vocab, state, styleImages = null) {
   const parts = anatomy(vocab, state).map(([, text]) => text).filter(Boolean);
   const { url: srefUrl, sw } = resolveSref(vocab, state);
   return {
-    midjourney: `${parts.join(", ")} ${parameters(vocab, state)}`,
+    midjourney: `${parts.join(", ")} ${parameters(vocab, state, styleImages)}`,
     plain: `${parts.join(", ").replace(/::\d/g, "").replace(/[{}]/g, "")}.`,
     srefFlag: srefUrl ? `--sref ${srefUrl} --sw ${sw}` : "",
   };
@@ -215,6 +218,7 @@ function spwSlotButton(vocab, state, key, onStep) {
     "aria-valuemax": String(Math.max(0, words.length - 1)),
     "aria-valuenow": String(idx),
     "aria-valuetext": current,
+    "aria-describedby": "line-gesture-hint",
     title: `${key}: drag sideways, or click to step`,
   }, [slug(current)]);
   // Hold the width of the ladder's longest word, so scrubbing through words of different lengths never shifts the line.
@@ -558,7 +562,7 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam) {
   prompt.textContent = plain;
   if (lineHost && onStep) {
     lineHost.hidden = false;
-    lineHost.replaceChildren(spwLineNode(vocab, state, onStep, onCycleView));
+    lineHost.replaceChildren(spwLineNode(vocab, state, onStep, onCycleView), node("p", { id: "line-gesture-hint", class: "line-gesture-hint" }, ["Tap a word to step · drag sideways to scrub · use arrow keys"]));
   }
   if (dock && onParam && vocab.styleRefs && vocab.postures) {
     dock.hidden = false;
@@ -567,7 +571,7 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam) {
       ...Object.entries(vocab.styleRefs).map(([key, ref]) => node("button", {
         type: "button", class: "dock-chip", "aria-pressed": String(state.params.sref === key), title: ref.note,
         onclick: () => onParam({ sref: state.params.sref === key ? null : key }),
-      }, [`${ref.sigil} ${ref.label}`])),
+      }, [ref.preview ? node("img", { src: ref.preview, alt: "", width: 28, height: 28, loading: "lazy" }) : "", `${ref.sigil} ${ref.label}`])),
     ];
     const postureButtons = [
       node("button", { type: "button", class: "dock-chip", "aria-pressed": String(!state.posture), onclick: () => onParam({ posture: null }) }, ["plain"]),
@@ -585,11 +589,13 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam) {
       node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.v82), title: "Pin --v 8.2", onclick: () => onParam({ v: state.params.v82 ? null : "8.2" }) }, ["--v 8.2"]),
       node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.seed !== null), title: "Lock deterministic --seed from this material line", onclick: () => onParam({ seed: state.params.seed !== null ? null : String(detSeed) }) }, [state.params.seed !== null ? `--seed ${state.params.seed}` : "--seed"]),
     ];
-    dock.replaceChildren(
+    const references = node("div", { class: "dock-group" }, [
       node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["sref"]), ...srefButtons]),
-      node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["posture"]), ...postureButtons]),
-      node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["mj"]), ...flagButtons]),
-    );
+      ...(state.params.sref ? [node("p", { class: "dock-note" }, [vocab.styleRefs[state.params.sref].note])] : []),
+    ]);
+    const posture = node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["posture"]), ...postureButtons]);
+    const flags = node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["mj"]), ...flagButtons]);
+    dock.replaceChildren(...(state.view === "story-designer" ? [posture, references, flags] : [references, posture, flags]));
   }
   const studio = node("button", {
     type: "button",
@@ -920,7 +926,7 @@ function drawCard(vocab, state, address, onStep, onCycleView) {
     drawStyleCard(vocab, state),
     node("div", { class: "card-actions" }, [
       copyButton("midjourney", midjourney),
-      ...(images.length ? [copyButton("midjourney + images", `${midjourney} --sref ${images.join(" ")} --sw 250`)] : []),
+      ...(images.length ? [copyButton("midjourney + images", prompts(vocab, state, images).midjourney)] : []),
       copyButton("prompt", plain), copyButton("spw", line),
       ...(cssSnippet ? [copyButton("css", cssSnippet)] : []),
       copyButton("link", address),
@@ -1159,6 +1165,25 @@ async function main() {
   };
   // Split view: the drawn materials left of a line, the tuned picture right of it. Drag across the picture, or use the arrows on the line.
   const stageEl = $(".stage");
+  const stageHud = $(".stage-hud");
+  let stageHudTimer = 0;
+  const showStageHud = (text, sticky = false) => {
+    if (!stageHud) return;
+    stageHud.textContent = text;
+    stageHud.hidden = false;
+    clearTimeout(stageHudTimer);
+    if (!sticky) stageHudTimer = setTimeout(() => { stageHud.hidden = true; }, 1100);
+  };
+  const stepStageScale = (direction) => {
+    const live = stateOf(url, vocab);
+    const next = stepScale(live.ladders.scale, direction);
+    if (!next) return false;
+    url.searchParams.set("scale", slug(next));
+    history.replaceState(null, "", url);
+    render();
+    showStageHud(`@scale · ${next} (${PERIOD[next]}px)`);
+    return true;
+  };
   const splitToggle = $(".split-toggle");
   const splitHandle = $(".split-handle");
   const setSplit = (pct) => {
@@ -1173,15 +1198,81 @@ async function main() {
     render();
   });
   let splitting = null;
+  let relight = null;
+  const stageTouches = new Set();
   const splitTo = (event) => { const box = stageEl.getBoundingClientRect(); setSplit(((event.clientX - box.left) / box.width) * 100); };
+  const previewLamp = (event) => {
+    const box = stageEl.getBoundingClientRect();
+    if (!box.width || !box.height) return null;
+    const px = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+    const py = Math.max(0, Math.min(1, (event.clientY - box.top) / box.height));
+    const hit = lightFromVector((px - 0.5) * 2, (py - 0.5) * 2);
+    stageEl.style.setProperty("--lamp-x", `${(px * 100).toFixed(1)}%`);
+    stageEl.style.setProperty("--lamp-y", `${(py * 100).toFixed(1)}%`);
+    const lamp = $("#material feDistantLight");
+    if (lamp) {
+      lamp.setAttribute("azimuth", String(hit.az));
+      lamp.setAttribute("elevation", String(hit.el));
+    }
+    showStageHud(hit.from === "behind" ? "@light · behind · grazing" : `@light · ${hit.from} · ${hit.az}° · el ${hit.el}°`, true);
+    return hit;
+  };
   stageEl?.addEventListener("pointerdown", (event) => {
-    if (!stageEl.classList.contains("split") || (event.button && event.button !== 0)) return;
-    splitting = event.pointerId;
-    try { stageEl.setPointerCapture(event.pointerId); } catch { /* a pointer the stage cannot hold still moves the line once */ }
-    splitTo(event);
+    if (event.button && event.button !== 0) return;
+    if (event.pointerType === "touch") {
+      stageTouches.add(event.pointerId);
+      if (stageTouches.size > 1) {
+        relight = null;
+        delete stageEl.dataset.relighting;
+        return;
+      }
+    }
+    if (stageEl.classList.contains("split")) {
+      splitting = event.pointerId;
+      try { stageEl.setPointerCapture(event.pointerId); } catch { /* a pointer the stage cannot hold still moves the line once */ }
+      splitTo(event);
+      return;
+    }
+    if (event.target.closest?.(".split-handle")) return;
+    relight = { id: event.pointerId, x0: event.clientX, y0: event.clientY, engaged: false, hit: null };
   });
-  stageEl?.addEventListener("pointermove", (event) => { if (splitting === event.pointerId) splitTo(event); });
-  for (const type of ["pointerup", "pointercancel"]) stageEl?.addEventListener(type, () => { splitting = null; });
+  stageEl?.addEventListener("pointermove", (event) => {
+    if (splitting === event.pointerId) { splitTo(event); return; }
+    if (!relight || event.pointerId !== relight.id || stageTouches.size > 1 || wasPinch()) return;
+    if (!relight.engaged) {
+      if (Math.hypot(event.clientX - relight.x0, event.clientY - relight.y0) < 8) return;
+      relight.engaged = true;
+      stageEl.dataset.relighting = "1";
+      try { stageEl.setPointerCapture(event.pointerId); } catch { /* optional capture */ }
+    }
+    relight.hit = previewLamp(event);
+  });
+  for (const type of ["pointerup", "pointercancel"]) {
+    stageEl?.addEventListener(type, (event) => {
+      if (event.pointerType === "touch") stageTouches.delete(event.pointerId);
+      splitting = null;
+      if (!relight || event.pointerId !== relight.id) return;
+      const committed = relight.engaged ? relight.hit : null;
+      relight = null;
+      delete stageEl.dataset.relighting;
+      if (committed) {
+        url.searchParams.set("from", committed.from);
+        history.replaceState(null, "", url);
+        render();
+        showStageHud(`@light · ${vocab.lightFrom[committed.from]?.says ?? committed.from}`);
+      }
+    });
+  }
+  let scaleWheelAcc = 0;
+  stageEl?.addEventListener("wheel", (event) => {
+    if (!event.shiftKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    scaleWheelAcc += event.deltaY;
+    if (Math.abs(scaleWheelAcc) < 42) return;
+    const dir = scaleWheelAcc < 0 ? "in" : "out";
+    scaleWheelAcc = 0;
+    stepStageScale(dir);
+  }, { passive: false });
   splitHandle?.addEventListener("keydown", (event) => {
     const by = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, Home: -100, End: 100 }[event.key];
     if (!by) return;
@@ -1194,13 +1285,25 @@ async function main() {
     tileToggle.setAttribute("aria-pressed", String(!next));
     render();
   });
-  // Studio keyboard shortcuts: t = 2x2 tile, s = split compare, [ / ] = previous/next day, / = search catalog.
+  // Studio keyboard shortcuts: t = 2x2 tile, s = split compare, [ / ] = previous/next day, + / - = scale, l = light angle, / = search catalog.
+  const LIGHT_CYCLE = ["left", "above", "right", "below", "behind", ""];
   document.addEventListener("keydown", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
     if (event.key === "t") { event.preventDefault(); tileToggle?.click(); }
     else if (event.key === "s") { event.preventDefault(); splitToggle?.click(); }
-    else if (event.key === "/") {
+    else if (event.key === "+" || event.key === "=") { event.preventDefault(); stepStageScale("in"); }
+    else if (event.key === "-") { event.preventDefault(); stepStageScale("out"); }
+    else if (event.key === "l") {
+      event.preventDefault();
+      const live = stateOf(url, vocab);
+      const nextFrom = LIGHT_CYCLE[(LIGHT_CYCLE.indexOf(live.from) + 1) % LIGHT_CYCLE.length];
+      if (nextFrom) url.searchParams.set("from", nextFrom);
+      else url.searchParams.delete("from");
+      history.replaceState(null, "", url);
+      render();
+      showStageHud(nextFrom ? `@light · ${vocab.lightFrom[nextFrom]?.says ?? nextFrom}` : "@light · natural");
+    } else if (event.key === "/") {
       if (catalogSearch && catalogSearch.offsetParent) {
         event.preventDefault();
         catalogSearch.focus();
@@ -1211,6 +1314,18 @@ async function main() {
     }
   });
   render();
+  attachPinch([stageEl], {
+    plane: "stage",
+    toward: (direction) => {
+      if (stageEl.classList.contains("split")) return null;
+      const next = stepScale(stateOf(url, vocab).ladders.scale, direction);
+      return next ?? (direction === "out" && hasSetRing() ? "the set" : null);
+    },
+    go: (direction) => {
+      if (stepStageScale(direction)) return;
+      if (direction === "out") openSetRing();
+    },
+  });
   mountCleanStill({ key: "p", idleMs: 4500 });
   joinTheSet(vocab, url);
   keepOffline();

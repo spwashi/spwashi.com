@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { carriedShell } from '../carry.mjs';
 import { assertIconPng } from '../../lib/png.js';
 import { CLASSES, FORMATS, LADDERS, MATERIALS, PHRASES, PIVOTS, POSTURES, RELATIONS, STYLE_REFS, TECHNIQUES, VIEWS, slug } from '../src/vocabulary.js';
+import { lightFromVector, stepScale } from '../assets/daily.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
 
 const root = path.dirname(fileURLToPath(new URL('../wrangler.jsonc', import.meta.url)));
@@ -57,6 +58,17 @@ test('the page carries scripts-off pivot links, visual catalog swatches, layer c
   assert.ok(page.includes('href="/fonts.css"'), 'carried editorial and mono faces');
   assert.ok(existsSync(path.join(assets, 'fonts.css')), 'fonts.css carried');
   assert.ok(page.includes('class="prompt-dock"'), 'style ref and posture dock');
+  assert.ok(page.includes('class="stage-hud"') && page.includes('class="stage-light-ray"'), 'direct stage light-angle and scale HUD');
+  assert.ok(page.includes('href="/pinch.css"') && existsSync(path.join(assets, 'pinch.js')), 'ecosystem pinch carried for stage scale');
+  assert.equal(stepScale('close', 'in'), 'macro');
+  assert.equal(stepScale('macro', 'in'), null);
+  assert.equal(stepScale('close', 'out'), "arm's length");
+  assert.equal(stepScale('far', 'out'), null);
+  assert.equal(lightFromVector(0.8, 0).from, 'right');
+  assert.equal(lightFromVector(-0.8, 0).from, 'left');
+  assert.equal(lightFromVector(0, -0.8).from, 'above');
+  assert.equal(lightFromVector(0, 0.8).from, 'below');
+  assert.equal(lightFromVector(0.05, 0.05).from, 'behind');
   assert.ok(Object.keys(STYLE_REFS).includes('self') && Object.keys(POSTURES).includes('potential'), 'curated style refs and optical postures');
   assert.ok(page.includes('class="pivot-link"'), 'scripts-off pivot links');
   assert.ok(page.includes('loading="lazy"'), 'lazy swatch thumbnails');

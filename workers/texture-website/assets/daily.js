@@ -33,6 +33,30 @@ export const MODE_KEYS = ["scale", "light", "wear", "process"];
 export const DAY_MARKS = ["~", "*", "^", "@", "="];
 export const DEFAULTS = { scale: "close", light: "overcast", wear: "handled", process: "as found", palette: "as drawn", scene: "wall", format: "tile", lens: "none", beat: "none", trace: "none", face: "title", tone: "paper" };
 
+/** Physical distance rungs from farthest to closest (matches attention.productions' shot depth). */
+export const SCALE_ORDER = Object.freeze(["far", "room", "arm's length", "close", "macro"]);
+
+/** Step physical scale "in" (toward macro) or "out" (toward far); null past either end. */
+export function stepScale(scale, direction) {
+  const i = SCALE_ORDER.indexOf(scale);
+  if (i === -1) return null;
+  const next = i + (direction === "in" ? 1 : -1);
+  return SCALE_ORDER[next] ?? null;
+}
+
+/**
+ * Map a normalized stage point (nx, ny in -1..1 from center) to a live SVG
+ * feDistantLight azimuth/elevation and its canonical `from=` direction.
+ */
+export function lightFromVector(nx, ny) {
+  const dist = Math.hypot(nx, ny);
+  if (dist < 0.22) return { from: "behind", az: 270, el: 5 };
+  const az = Math.round((((Math.atan2(ny, nx) * 180) / Math.PI) + 360) % 360) % 360;
+  const el = Math.round(Math.max(10, Math.min(60, 56 - Math.min(1.2, dist) * 38)));
+  const from = (az < 45 || az >= 315) ? "right" : az < 135 ? "below" : az < 225 ? "left" : "above";
+  return { from, az, el };
+}
+
 export const slug = (word) => word.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const dayNumber = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86400000);
 export const isoOf = (n) => new Date(n * 86400000).toISOString().slice(0, 10);

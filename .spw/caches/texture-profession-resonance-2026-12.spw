@@ -1,0 +1,11 @@
+#>texture_profession_resonance_2026_12
+#:cache #!texture #!spw_quest #!practice
+operation = "align"
+fixity = "tending"
+
+^"invitation"{
+  intent = `Offer a few material pairings as starting points for distinct practices: a bookbinder, filmmaker, ceramicist, or illustrator can open a composition and change it.`
+  bridge = `Each example uses the same material order, relation, and ladder values to build a texture.website address and an expression for spw.quest. The reader can turn a slot in Quest and return to the material studio to explore another possibility.`
+  boundary = `A profession is a perspective, not a fixed assignment of materials. Complex spells and round-trip editing remain questions until their preservation across both tools can be demonstrated.`
+  probe = `Open each texture link and compare its line with the paired Quest link; change one slot and ask what difference it makes to the imagined material.`
+}[reg=facet]

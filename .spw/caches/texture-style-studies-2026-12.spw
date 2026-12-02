@@ -1,0 +1,10 @@
+#>texture_style_studies_2026_12
+#:cache #!texture #!style_reference #!provenance
+operation = "align"
+fixity = "tending"
+
+^"studies"{
+  refracted_glass = `Generated material study: teal layered glass, amber refraction and ripples; visual reference from midjourney_session.zip, metallic fluid wave 0e033a96-2eab-47cd-89db-0b01eafc67d5_1.png. Published candidate: workers/texture-website/assets/refracted-glass-style.jpg.`
+  brass_weave = `Generated material study: indigo and moss textile with brass filaments; visual reference from midjourney_session.zip, brocade and bakelite fac8deaa-c42c-4ecc-af80-ccb265a9e0f0_0.png. Published candidate: workers/texture-website/assets/brass-weave-style.jpg.`
+  use = `Both are style-reference images, not seamless tiles; the catalog shows each image and its description. Compare them against the procedural material tiles with the same prompt before drawing conclusions about their effect.`
+}[reg=facet]

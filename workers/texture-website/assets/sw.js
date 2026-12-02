@@ -1,8 +1,8 @@
 // Written by workers/texture-website/carry.mjs. The day's picture is chosen in the page, so this shell opens it with no network.
-const CACHE = "texture-fa2dd5b5b90b";
+const CACHE = "texture-2d6dc5c13b76";
 // The materials' pictures, named for their hashes (images.json): a deploy that leaves them alone keeps them.
 const PICTURES = "texture-pictures-97af3dfdc7c6";
-const SHELL = ["/","/fonts.css","/fonts/newsreader-latin.01817351be.woff2","/fonts/jetbrains-mono-latin.2c32b9b3ee.woff2","/texture.css","/texture.js","/daily.js","/lib/near-word.js","/set-ring.js","/set-ring.css","/text-scale.js","/text-scale.css","/text-scale-head.js","/clean-still.js","/clean-still.css","/slot-scrub.js","/slot-scrub.css","/peer/pinch-text-scale.1c2ad61442.js","/vocabulary.json","/favicon.svg","/manifest.webmanifest","/icon-192.png","/icon-512.png","/icon-maskable-512.png"];
+const SHELL = ["/","/fonts.css","/fonts/newsreader-latin.01817351be.woff2","/fonts/jetbrains-mono-latin.2c32b9b3ee.woff2","/texture.css","/texture.js","/daily.js","/lib/near-word.js","/set-ring.js","/set-ring.css","/pinch.js","/pinch.css","/text-scale.js","/text-scale.css","/text-scale-head.js","/clean-still.js","/clean-still.css","/slot-scrub.js","/slot-scrub.css","/peer/pinch-text-scale.1c2ad61442.js","/vocabulary.json","/favicon.svg","/manifest.webmanifest","/icon-192.png","/icon-512.png","/icon-maskable-512.png"];
 const CODE = /\.(?:js|css|json)$/;
 const PICTURE = /^\/[a-z0-9-]+\.png$/;
 

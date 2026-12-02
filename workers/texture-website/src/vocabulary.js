@@ -217,6 +217,8 @@ export const STYLE_REFS = Object.freeze({
   "risograph-ink": { label: "riso ink", sigil: "*", url: "https://texture.website/risograph-ink.png", sw: 280, note: "overprint ink grain" },
   brocade: { label: "brocade", sigil: "&", url: "https://texture.website/brocade.png", sw: 320, note: "woven sheen on dark ground" },
   kintsugi: { label: "kintsugi", sigil: "^", url: "https://texture.website/kintsugi.png", sw: 260, note: "gold-joined ceramic seams" },
+  "refracted-glass": { label: "refracted glass", sigil: "~", url: "https://texture.website/refracted-glass-style.jpg", preview: "/refracted-glass-style.jpg", sw: 250, note: "layered teal glass, amber refraction and fine ripples; generated from a metallic wave study" },
+  "brass-weave": { label: "brass weave", sigil: "&", url: "https://texture.website/brass-weave-style.jpg", preview: "/brass-weave-style.jpg", sw: 250, note: "indigo and moss textile threaded with aged brass; generated from a brocade study" },
   random: { label: "random", sigil: "?", url: "random", sw: 250, note: "draw a new Midjourney style code" },
 });
 

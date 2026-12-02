@@ -36,7 +36,15 @@ body.composed .ladders:not([hidden]) { display: grid; }
 .slide-head .fig { color: var(--accent); }
 .slide-head .when { color: var(--muted); }
 
-.stage { position: relative; aspect-ratio: 1 / 1; max-height: 70vh; margin: 0 auto; overflow: hidden; background: var(--faint); outline: 1px solid var(--rule); }
+.stage { position: relative; aspect-ratio: 1 / 1; max-height: 70vh; margin: 0 auto; overflow: hidden; background: var(--faint); outline: 1px solid var(--rule); cursor: grab; }
+.stage.split { cursor: ew-resize; }
+.stage[data-relighting] { cursor: grabbing; touch-action: none; }
+.stage-light-ray { position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 160ms ease; background: radial-gradient(circle 120px at var(--lamp-x, 50%) var(--lamp-y, 50%), rgba(255, 245, 220, 0.32), transparent 72%); }
+.stage-light-ray::after { content: ""; position: absolute; left: var(--lamp-x, 50%); top: var(--lamp-y, 50%); width: 16px; height: 16px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #fff8ea; background: rgba(200, 64, 42, 0.72); box-shadow: 0 0 0 4px rgba(29, 29, 27, 0.35), 0 0 18px rgba(255, 240, 200, 0.65); }
+.stage[data-relighting] .stage-light-ray { opacity: 1; }
+.stage-hud { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 5; pointer-events: none; padding: 0.32rem 0.68rem; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(20, 20, 18, 0.78); color: #f6f4ee; font: 600 0.72rem/1.1 var(--mono); letter-spacing: 0.04em; white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.stage-hud[hidden] { display: none; }
+:root[data-still] .stage-hud, :root[data-still] .stage-light-ray { display: none; }
 .layers, .layer { position: absolute; inset: 0; }
 .layer { background-repeat: repeat; transform-origin: center; }
 .layer.drift { animation: drift 48s linear infinite; }
@@ -112,6 +120,15 @@ body.composed .ladders:not([hidden]) { display: grid; }
 .bubble[data-shape="burst"] { border-radius: 0; border-width: 2.5px; font-weight: 700; transform: rotate(-1.5deg); }
 
 .catalog { margin-top: 2.4rem; }
+.practices { margin-top: 2.4rem; border-top: 2px solid var(--rule); }
+.practices h2 { font: 0.78rem var(--mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.practices > p { color: var(--muted); }
+.practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.practice { border-top: 1px solid var(--faint); padding-top: 0.65rem; min-width: 0; }
+.practice h3 { font: 500 1.2rem/1.2 var(--serif); margin: 0; }
+.practice p { margin: 0.4rem 0; }
+.practice code { display: block; color: var(--muted); }
+.practice nav { margin-top: 0.6rem; line-height: 1.7; }
 .catalog h2 { font: 0.78rem var(--mono); text-transform: uppercase; letter-spacing: 0.1em; border-top: 2px solid var(--rule); padding-top: 0.6rem; }
 
 /* The views: whose eyes the page is seen through. */
@@ -147,6 +164,7 @@ body.composed[data-view="story-designer"] .band-make .ladder:nth-child(3) { orde
 body.composed[data-view="minimalist"] .ladders,
 body.composed[data-view="minimalist"] .pivots,
 body.composed[data-view="minimalist"] .catalog,
+body.composed[data-view="minimalist"] .practices,
 body.composed[data-view="minimalist"] .card-facets,
 body.composed[data-view="minimalist"] .card-line,
 body.composed[data-view="minimalist"] .card-foot,
@@ -263,6 +281,8 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 .dock-chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 0.5rem; border: 1px solid var(--faint); background: var(--ground); color: var(--muted); font: 0.73rem/1 var(--mono); cursor: pointer; }
 .dock-chip:hover { color: var(--ink); border-color: var(--rule); }
 .dock-chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.dock-chip img { inline-size: 1.75rem; block-size: 1.75rem; object-fit: cover; margin-inline: -0.35rem 0.35rem; }
+.dock-note, .line-gesture-hint { margin: 0.3rem 0 0; color: var(--muted); font: 0.75rem/1.45 var(--mono); }
 .layer-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.45rem; border: 1px solid var(--rule); font-size: 0.86rem; }
 .rel-select { font: 0.76rem var(--mono); background: var(--ground); color: var(--ink); border: 1px solid var(--faint); padding: 0.2em 0.35em; min-height: 28px; }
 .layer-remove { border: 0; padding: 0 0.35em; min-height: 28px; color: var(--muted); }
@@ -364,9 +384,11 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
     flex: 1 1 0; min-height: 0; min-width: 0; max-height: none; width: 100%; aspect-ratio: auto; margin: 0;
   }
   body.composed:not(.studio-open) .caption,
+  body.composed:not(.studio-open) .prompt-dock,
   body.composed:not(.studio-open) .ladders,
   body.composed:not(.studio-open) .pivots,
   body.composed:not(.studio-open) .catalog,
+  body.composed:not(.studio-open) .practices,
   body.composed:not(.studio-open) .card { display: none; }
   /* The title already names the two materials. The relation lives in the sentence.
      Adding a layer is studio work, and the bar was a second row the phone could not hold. */

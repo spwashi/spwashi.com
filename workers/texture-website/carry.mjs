@@ -15,6 +15,7 @@ import { PEER_FONTS, peerFontFaces, peerFontPreloads, peerScriptPath } from "../
 import { CLASSES, FORMATS, LADDERS, LIGHT_FROM, MATERIALS, NEAR, PALETTES, PHRASES, PIVOTS, POSTURES, RELATIONS, STYLE_REFS, TECHNIQUES, VIEWS } from "./src/vocabulary.js";
 import { DEFAULTS } from "./assets/daily.js";
 import { TILE, materialPng } from "./src/raster.js";
+import { PRACTICES } from "./src/practices.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
@@ -103,8 +104,8 @@ const PIVOT_FALLBACK_HREF = {
 
 /** spwashi.com's pinch for text, carried by scripts/build-peer-kit.mjs (workers/lib/text-scale.js binds it). */
 const PINCH_TEXT = peerScriptPath("pinch-text-scale");
-/** The set's files texture.website carries from workers/lib: the ring, the still bar, the scrub, the text size. */
-const SET_FILES = ["set-ring.js", "set-ring.css", "text-scale.js", "text-scale.css", "text-scale-head.js", "clean-still.js", "clean-still.css", "slot-scrub.js", "slot-scrub.css"];
+/** The set's files texture.website carries from workers/lib: the ring, the pinch, the still bar, the scrub, the text size. */
+const SET_FILES = ["set-ring.js", "set-ring.css", "pinch.js", "pinch.css", "text-scale.js", "text-scale.css", "text-scale-head.js", "clean-still.js", "clean-still.css", "slot-scrub.js", "slot-scrub.css"];
 
 const PAGE = `<!doctype html>
 <html lang="en">
@@ -121,13 +122,14 @@ const PAGE = `<!doctype html>
   <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/texture.css">
   <link rel="stylesheet" href="/set-ring.css">
+  <link rel="stylesheet" href="/pinch.css">
   <link rel="stylesheet" href="/text-scale.css">
   <link rel="stylesheet" href="/clean-still.css">
   <link rel="stylesheet" href="/slot-scrub.css">
   <script src="/text-scale-head.js"></script>
   <link rel="modulepreload" id="text-pinch" href="${PINCH_TEXT}">
   <!-- The studio's module graph and its vocabulary, asked for with the page instead of one after another (the picture waits on both). -->
-  ${["/texture.js", "/daily.js", "/lib/near-word.js", "/clean-still.js", "/slot-scrub.js", "/set-ring.js", "/text-scale.js"].map((href) => `<link rel="modulepreload" href="${href}">`).join("\n  ")}
+  ${["/texture.js", "/daily.js", "/lib/near-word.js", "/pinch.js", "/clean-still.js", "/slot-scrub.js", "/set-ring.js", "/text-scale.js"].map((href) => `<link rel="modulepreload" href="${href}">`).join("\n  ")}
   <link rel="preload" href="/vocabulary.json" as="fetch" crossorigin>
   <script type="module" src="/texture.js"></script>
 </head>
@@ -137,7 +139,7 @@ const PAGE = `<!doctype html>
     <figure class="slide">
       <nav class="views" aria-label="Views"><a href="/">texture.website</a>${Object.entries(VIEWS).map(([key, v]) => `<a href="/${key}@/">${escapeHtml(v.name)}</a>`).join("")}</nav>
       <header class="slide-head"><span class="fig">Fig.</span> <span class="title">texture.website</span> <span class="when"></span> <span class="view-tools" role="group" aria-label="How the picture is shown"><button type="button" class="tile-toggle" aria-pressed="false" title="Inspect 2×2 tile repeat and seam lines">2×2 tile</button><button type="button" class="split-toggle" aria-pressed="false" title="Compare the drawn materials with the tuned picture; drag across the picture to move the line">split</button></span></header>
-      <div class="stage" aria-label="A sketch of the prompt"><div class="layers"></div><div class="layers-drawn" aria-hidden="true"></div><div class="seam-grid" aria-hidden="true"></div><button type="button" class="split-handle" role="slider" aria-label="Where the drawn materials meet the tuned picture" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50" hidden></button><p class="bubble" hidden></p></div>
+      <div class="stage" aria-label="A sketch of the prompt"><div class="layers"></div><div class="layers-drawn" aria-hidden="true"></div><div class="seam-grid" aria-hidden="true"></div><div class="stage-light-ray" aria-hidden="true"></div><div class="stage-hud" role="status" aria-live="polite" hidden></div><button type="button" class="split-handle" role="slider" aria-label="Where the drawn materials meet the tuned picture" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50" hidden></button><p class="bubble" hidden></p></div>
       <div class="still-context" aria-label="Active composition context"></div>
       <figcaption class="caption">A studio for building material prompts. Each word in the address is a material; each ladder is a word in the sentence.</figcaption>
       <p class="read-note" role="status" hidden></p>
@@ -155,6 +157,11 @@ const PAGE = `<!doctype html>
       <div class="pivot-row">${PIVOTS.map((p) => `<div class="pivot"><a class="pivot-link" href="${escapeHtml(PIVOT_FALLBACK_HREF[p.id] ?? "/")}">${escapeHtml(p.label)}</a><span class="says">${escapeHtml(p.says)}</span></div>`).join("")}</div>
     </section>
     <article class="card" aria-label="The composition, to share and take"></article>
+    <section class="practices" aria-labelledby="practices-head">
+      <h2 id="practices-head">A material in practice</h2>
+      <p>Choose a starting question, then change it.</p>
+      <div class="practice-grid">${PRACTICES.map((p) => `<article class="practice"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.question)}</p><code>${escapeHtml(p.line)}</code><nav aria-label="${escapeHtml(p.name)} example"><a href="${escapeHtml(p.texture)}">Explore texture</a> · <a href="${escapeHtml(p.quest)}">Pivot in spw.quest ↗</a></nav></article>`).join("")}</div>
+    </section>
     <section class="catalog" aria-labelledby="catalog-head">
       <h2 id="catalog-head">Materials by class</h2>
       <p class="catalog-kept" role="status" hidden></p>
@@ -183,6 +190,7 @@ function headersFile() {
   cache("/*.spw", "public, max-age=300", text);
   // Images other sites and image models fetch by address.
   cache("/*.png", "public, max-age=86400", ["  Cross-Origin-Resource-Policy: cross-origin", "  Access-Control-Allow-Origin: *"]);
+  cache("/*-style.jpg", "public, max-age=86400", ["  Cross-Origin-Resource-Policy: cross-origin", "  Access-Control-Allow-Origin: *"]);
   cache("/fonts/*", "public, max-age=31536000, immutable", ["  Content-Type: font/woff2"]);
   cache("/vocabulary.json", "public, max-age=300", ["  Access-Control-Allow-Origin: *"]);
   cache("/sw.js", "no-cache");
