@@ -12,8 +12,8 @@
     <meta itemprop="name" content="Factshift">
     <meta itemprop="description" content="Lay out an idea as nodes to move, link, and rewrite.">
     <link rel="manifest" href="/manifest.json">
-  <script type="module" crossorigin src="/assets/main-MwkQtiPm.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/index-EvLzeDfU.js">
+  <script type="module" crossorigin src="/assets/main-5HMaqrUx.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/index-6jjMPf6v.js">
   <link rel="stylesheet" crossorigin href="/assets/index-d71tdbMD.css">
   <link rel="stylesheet" crossorigin href="/assets/main-_qtzgt2L.css">
     <meta name="factshift-site-head" content="11" data-factshift-site-head>
@@ -334,11 +334,24 @@
                     </div>
                 </section>
                 <section class="card" data-group="data">
-                    <header class="card-header">keep <span class="node-panel-state" data-role="save-state"></span></header>
-                    <div class="card-body action-group" data-group="data-actions">
-                        <button class="save-nodes" data-action="save-nodes">save</button>
-                        <button class="read-nodes" data-action="read-nodes">load</button>
-                        <button class="clear-saved-nodes" data-action="clear-nodes">empty</button>
+                    <header class="card-header">Saved nodes <span class="node-panel-state" data-role="save-state"></span></header>
+                    <div class="card-body">
+                        <span>Save all canvas nodes in this browser. Load adds any missing nodes.</span>
+                        <div class="action-group" data-group="data-actions">
+                            <button class="save-nodes" data-action="save-nodes">Save nodes</button>
+                            <button class="read-nodes" data-action="read-nodes">Load missing</button>
+                            <button class="clear-saved-nodes" data-action="clear-nodes">Empty canvas &amp; saved nodes</button>
+                        </div>
+                        <details data-role="saved-frames">
+                            <summary>Frames for this page</summary>
+                            <p>Keep the nodes, ties and simulation settings together. Swipe down on the hash or tap Keep frame.</p>
+                            <label>Browse frames <input type="range" min="1" max="1" value="1" disabled data-role="frame-scrub"></label>
+                            <output data-role="frame-choice">No frames kept yet</output>
+                            <div class="action-group">
+                                <button type="button" data-action="keep-frame">Keep frame</button>
+                                <button type="button" data-action="restore-frame" disabled>Restore frame</button>
+                            </div>
+                        </details>
                     </div>
                 </section>
                 <section class="card" data-group="feel">

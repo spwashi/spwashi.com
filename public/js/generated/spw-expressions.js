@@ -10,7 +10,7 @@ export const SPW_EXPRESSION_MANIFEST = Object.freeze({"show[table]{seed.close}":
 
 export const SPW_EXPRESSION_MANIFEST_META = Object.freeze({
   expressions: 1037,
-  sourceStamp: '1de03f5d52ce1a7b0c30ed3138b22545f7cbc8bbb6fef01dcd85f245191ddbfb',
+  sourceStamp: '88a5abf73af0ef40663f36fa84838cba35dc7424b04f62145647fda42317bcfe',
   builtBy: 'scripts/build-expression-manifest.mjs',
   parser: 'spw-seed parse() — not parseExpression(), which truncates',
 });
