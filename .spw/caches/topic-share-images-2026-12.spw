@@ -1,0 +1,23 @@
+#>topic_share_images_2026_12
+#:cache #!images #!social_preview
+operation = "align"
+fixity = "tending"
+
+^"intent"{
+  reading = `Give related topics distinct share images that belong to their subjects, with color as a family resemblance rather than a fixed taxonomy.`
+  progression = `Software holds a dark teal field with amber nodes; site design opens into teal, coral and gold planes; craft turns toward warm vellum, brass and plum.`
+  boundary = `Keep the creator card as the default. A topic earns its own image when the subject and composition support one another.`
+  story = `A material holds a process; marks describe relations; a reader follows those relations into another context. Let vessels, openings, threads, joins and flows become handles for wondering across materials and linguistics, with each page choosing the mechanism its subject actually needs.`
+  page_slice = `Fermentation pairs a visible jar and rising bubbles with its existing convergence diagram: the photograph-like scene invites attention to a process; the SVG offers one way to reason about it.`
+}[reg=facet]
+
+^"sources"{
+  software = `midjourney_session.zip: digital_interface_layout_depicting_an_interactive_node_chart._3131fed9-7db1-443b-8911-dcdfddb963d6_3.png → software-node-field-og.jpg`
+  site_design = `midjourney_session.zip: abstract_digital_painting_composed_of_structured_geometric_re_1f066b69-de88-4c08-8e66-395ca12ac893_3.png → site-design-color-planes-og.jpg`
+  craft = `midjourney_session.zip: a_single_sheet_of_aged_vellum_pinned_with_a_brass_stud_betwee_54fc63a7-b9ec-4448-98c9-b1c2ee32fc17_0.png → craft-vellum-canopy-og.jpg`
+  fermentation = `Generated from a jar-and-bubbles brief with the vellum canopy as a visual reference → fermentation-living-jar-og.jpg; moss and ochre carry the family toward living materials.`
+  hypermedia = `Generated from a linked-paper brief with the node-chart study as a visual reference → hypermedia-paper-paths-og.jpg; teal and blue carry the family toward connected surfaces.`
+  film = `Generated from an optics-workbench brief with midjourney_session.zip's metallic fluid wave study 0e033a96-2eab-47cd-89db-0b01eafc67d5_1 as a reference → film-optics-workbench-og.jpg. Lenses, apertures and projections make framing tangible; the scene is imaginative, not an optical diagram.`
+  character = `Generated from a shared-workshop brief with midjourney_session.zip's handmade figure study 3d48707d-5810-4116-9630-a1d57675288b_0 as a reference → character-shared-workshop-og.jpg. Tools, shelter and a shared object suggest relationships without fixing a character canon.`
+  treatment = `Center crop to 1200 × 630; optimized JPEGs carry no source metadata.`
+}[reg=facet]
