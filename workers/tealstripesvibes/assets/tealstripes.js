@@ -3,7 +3,7 @@
 // shader and the keys are the ones the worker's page carried; tuning, the
 // fading card and the share image are this page's own. With scripts off the
 // shell shows the vibe it was written with.
-import { FACETS, LOCK, facetChips, SEEDS, SHADER, SLOTS, TUNING, angleFromDelta, holdAt, hourOf, lockVibe, canonicalPath, captionOf, choicesFor, expressionOf, maskLabel, moodOf, promptOf, readAddress, said, scaleRhythm, snapAngle, stampOf, stepAngleLandmark, tune, tuningFor, tuningQuery, valueOf, vibe, vibeCss } from "/vibe.js";
+import { FACETS, LOCK, facetChips, SEEDS, SHADER, SLOTS, TUNING, angleFromDelta, holdAt, hourOf, lockVibe, canonicalPath, captionOf, choicesFor, expressionOf, maskLabel, moodOf, promptOf, readAddress, readList, said, scaleRhythm, snapAngle, stampOf, stepAngleLandmark, tune, tuningFor, tuningQuery, valueOf, vibe, vibeCss } from "/vibe.js";
 
 import { hasSetRing, mountSetRing, nearestLight, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch, wasPinch } from "/pinch.js";
@@ -633,12 +633,30 @@ function showTuning(v) {
     if (out) out.textContent = key === "angle" ? `${now[key]}°` : String(now[key]);
   }
   $("angle-dial")?.style.setProperty("--dial-angle", `${v.angle}deg`);
+  if (document.activeElement !== $("t-palette")) $("t-palette").value = v.palette.map((color) => color.slice(1)).join("-");
+  if (document.activeElement !== $("t-rhythm")) $("t-rhythm").value = v.rhythm.join("-");
   for (const button of document.querySelectorAll("[data-filter]")) button.setAttribute("aria-pressed", String(place.filters.includes(button.dataset.filter)));
   if (document.activeElement !== $("t-say")) $("t-say").value = place.say;
 }
 
 function wireTuning() {
   $("tune").hidden = false;
+  for (const key of ["palette", "rhythm"]) {
+    $(`t-${key}-apply`).addEventListener("click", () => {
+      const input = $(`t-${key}`);
+      const value = readList(key, input.value.replace(/[#\s]/g, ""));
+      if (!value) {
+        input.setAttribute("aria-invalid", "true");
+        $("t-custom-status").textContent = key === "palette" ? "Use 2–4 six-digit hex colors, separated by hyphens or commas." : "Use 1–12 whole widths from 1 to 40, separated by hyphens or commas.";
+        input.focus();
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      place.tuning = { ...place.tuning, [key]: value, ...(key === "palette" ? { turn: 0 } : { beats: undefined, steps: undefined }) };
+      keep();
+      $("t-custom-status").textContent = `${key === "palette" ? "Palette" : "Rhythm"} applied and added to the link.`;
+    });
+  }
   for (const input of document.querySelectorAll("[data-tune]")) {
     input.addEventListener("input", () => {
       const key = input.dataset.tune;

@@ -112,6 +112,13 @@ function shell({ seed, mask, filters, title, mood, canonical, ground = false }) 
     <div class="tune-grid">
 ${["angle", "drift", "breath", "grain", "beats", "steps"].map((key) => `      <label><span>${key === "angle" ? `${key} <span class="angle-dial" id="angle-dial" aria-hidden="true"></span>` : key}</span><input type="range" id="t-${key}" data-tune="${key}" min="${TUNING[key].min}" max="${TUNING[key].max}" step="${TUNING[key].step}"><output id="o-${key}"></output></label>`).join("\n")}
     </div>
+    <div class="tune-custom" role="group" aria-label="Custom palette and rhythm">
+      <label for="t-palette">Palette <span>2–4 hex colors</span></label>
+      <div><input id="t-palette" type="text" spellcheck="false" autocomplete="off" placeholder="062a2b-0f766e-a7f3d0"><button type="button" id="t-palette-apply">Apply palette</button></div>
+      <label for="t-rhythm">Rhythm <span>1–12 widths, each 1–40</span></label>
+      <div><input id="t-rhythm" type="text" autocomplete="off" placeholder="14-3-8-3"><button type="button" id="t-rhythm-apply">Apply rhythm</button></div>
+      <p id="t-custom-status" role="status" aria-live="polite"></p>
+    </div>
     <p class="tune-ways"><button type="button" id="t-scale-down" title="Finer stripes (-)">scale −</button> <button type="button" id="t-scale-up" title="Wider stripes (+)">scale +</button> <button type="button" id="t-turn">turn the palette</button> <button type="button" data-filter="moire" aria-pressed="false">moiré</button> <button type="button" data-filter="golden" aria-pressed="false">golden</button> <button type="button" data-filter="euclid" aria-pressed="false">euclid</button> <button type="button" data-filter="prime" aria-pressed="false">prime</button> <button type="button" data-filter="cantor" aria-pressed="false">cantor</button> <button type="button" data-filter="interference" aria-pressed="false">beats</button> <button type="button" id="t-reset">as written</button></p>
     <label class="say"><span>say</span><input type="text" id="t-say" maxlength="60" placeholder="a caption, for the card and the share"></label>
   </details>

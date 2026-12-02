@@ -178,6 +178,11 @@ function render() {
   }
   const subjectInput = $("subject-input");
   if (subjectInput && document.activeElement !== subjectInput && subjectInput.value !== shot.subject) subjectInput.value = shot.subject;
+  document.querySelectorAll(".subject-choices a[data-subject]").forEach((link) => {
+    link.href = addressOf({ ...shot, subject: link.dataset.subject, layers: null });
+    if (link.dataset.subject === shot.subject) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
   const materialSelect = $("material-select");
   if (materialSelect) materialSelect.value = shot.material?.slug ?? "";
   paintTakes();
@@ -543,6 +548,12 @@ function wire() {
   });
   wireExpr();
   const subjectInput = $("subject-input");
+  document.querySelector(".subject-choices")?.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[data-subject]");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    commit({ subject: link.dataset.subject, layers: null });
+  });
   subjectInput?.addEventListener("input", () => {
     const clean = subjectInput.value.replace(/\s+/g, " ").trim().slice(0, 80);
     commit({ subject: clean || DEFAULT_SUBJECT }, { record: false, group: "subject" });

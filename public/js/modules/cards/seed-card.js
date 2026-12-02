@@ -72,7 +72,7 @@ export const SEED_TEMPLATES = {
     label: 'folio order',
     sigil: '^seed[Folio.Order ref:',
     fields: [
-      { key: 'piece',     op: '>', label: 'piece',     placeholder: 'which folio, tier, or motif', hint: 'A scan you saw, a Seed / Chapter / Landmark tier, or a motif you want painted.' },
+      { key: 'piece',     op: '>', label: 'piece',     placeholder: 'which folio, tier, or motif', hint: 'A scan you saw, a new / legacy / integrated starting point, or a motif you want painted.' },
       { key: 'form',      op: '^', label: 'form',      placeholder: 'original, print, collage, or custom', hint: 'The physical form you want. Prints and collages mint from the same scanned source.' },
       { key: 'story',     op: '~', label: 'story',     placeholder: 'a lore.land scene, or your own', hint: 'A chapter, character, or scene the piece should carry. Leave empty if the picture is enough.' },
       { key: 'range',     op: '@', label: 'range',     placeholder: 'what you can put toward it', hint: 'A number or a range. The planning bands sit above this card; commissions live on the services ladder.' },

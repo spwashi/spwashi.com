@@ -183,7 +183,7 @@ product_lines: .{
   ][reg=set]
   integration_contract = .{
    audience = `people who want a durable studio practice, bridging to collectors, homebrew players, and component designers.`
-   offer = `Look at the returning-stack practice and working original-price bands; order by card — fill it, then send a screenshot, the copied seed, or the downloaded .spw.txt — and get the piece and price in the reply.`
+   offer = `Explore new, legacy and integrated laminated folios with provisional guide prices of about $8, $11 and $14; ask by card and confirm the piece, availability, price and shipping in the reply. Series and custom work are scoped by conversation.`
    proof = `/design/folios/#studio-practice names collage, lamination, yearly paint, paint seasons, and stackable materials; #collect-a-folio keeps formats and planning ranges without checkout; #folio-request is a seed card (piece · form · story · range · relay) that copies as a Spw block.`
    resonance = `Authenticity is the return to the same surface. A paint season can connect several folios; the stack is also a source of pictures and posts.`
    extension = `studio stack → lore.land pantry → RPG Wednesday table → folio worktable.`
@@ -314,10 +314,10 @@ product_lines: .{
   ][reg=set]
   integration_contract = .{
    audience = `creators, streamers, indie devs, bot builders, and supporters in the orbit.`
-   offer = `Numbered cycle PFP drops and custom PFP + identity kits (avatar, banner, and matching palette seed) scoped as a single close.`
+   offer = `Numbered cycle PFP drops; custom profile pictures, banners and identity kits; and a visual reference session using material studies and prompts. An optional laminated folio can extend digital art. Scope, revisions, tool costs and price are agreed before work starts.`
    proof = `Curated edition renders (bot avatars, handmade desk figures, boonhonk characters) kept separate from scanned physical folios, paired with /services/creator/#pfp-drops.`
    resonance = `Gives a person, character, or agent a recognizable handle anchored in the same material and color grammar as the studio.`
-   extension = `PFP drop → tealstripesvibes.com palette URL → /tools/character-sheet/ profile → /cards/ proof card.`
+   extension = `PFP or banner → tealstripesvibes.com palette URL → /tools/character-sheet/ profile → optional folio; texture.website and attention.productions provide material and shot studies.`
    next_action = `/services/creator/#pfp-drops → /services/creator/#first-beat → /contact/?subject=pfp-drop.`
   }[reg=facet]
   current_state = .{

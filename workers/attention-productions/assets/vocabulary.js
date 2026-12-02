@@ -131,6 +131,15 @@ export const TEMPO = Object.freeze({ min: 0.5, max: 2, step: 0.1, rest: 1 });
 /** The subject when the address names none: what holds the frame when nothing else does. */
 export const DEFAULT_SUBJECT = "a laminated folio";
 
+/** Open prompts for framing an idea; the folio remains the resting subject. */
+export const SUBJECTS = Object.freeze([
+  { label: "a threshold", subject: "a threshold between two rooms" },
+  { label: "a trace", subject: "a trace left by a passing hand" },
+  { label: "a meeting", subject: "two materials meeting at a seam" },
+  { label: "a question", subject: "a question becoming a path" },
+  { label: "a ripple", subject: "a ripple crossing a quiet field" },
+]);
+
 /** A few of texture.website's materials to offer as the frame's surface; any of its listed words works by address. */
 export const MATERIAL_OFFER = Object.freeze(["vellum", "terrazzo", "brushed-steel", "rain-on-glass", "risograph-ink", "moss"]);
 
@@ -158,6 +167,8 @@ export const STYLE_REFS = Object.freeze({
   "riso-ink": { label: "riso ink", sigil: "*", url: "https://texture.website/risograph-ink.png", sw: 280, note: "print grain and registration" },
   brocade: { label: "brocade", sigil: "&", url: "https://texture.website/brocade.png", sw: 320, note: "woven sheen on dark ground" },
   kintsugi: { label: "kintsugi", sigil: "^", url: "https://texture.website/kintsugi.png", sw: 260, note: "gold-joined ceramic seams" },
+  "refracted-glass": { label: "refracted glass", sigil: "~", url: "https://texture.website/refracted-glass-style.jpg", sw: 250, note: "layered teal glass, amber refraction and fine ripples" },
+  "brass-weave": { label: "brass weave", sigil: "&", url: "https://texture.website/brass-weave-style.jpg", sw: 250, note: "indigo and moss textile threaded with aged brass" },
   random: { label: "random", sigil: "?", url: "random", sw: 250, note: "draw a new Midjourney style code" },
 });
 

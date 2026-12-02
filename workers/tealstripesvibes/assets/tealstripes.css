@@ -65,6 +65,15 @@ details p { margin: 6px 0 0; color: var(--muted); font: 11.5px/1.5 ui-monospace,
 .tune-grid label { display: grid; grid-template-columns: 3.4rem 1fr 2.6rem; align-items: center; gap: 8px; font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
 .tune-grid input[type="range"] { width: 100%; min-height: 28px; accent-color: #5eead4; }
 .tune-grid output { color: var(--ink); text-align: right; }
+.tune-custom { display: grid; gap: 0.35rem; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.tune-custom label { color: var(--ink); font-size: 0.8rem; }
+.tune-custom label span { color: var(--muted); font-weight: normal; }
+.tune-custom > div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tune-custom input { flex: 1 1 11rem; min-width: 0; min-height: 44px; padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: rgba(0, 0, 0, 0.25); color: var(--ink); font: 0.8rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+.tune-custom input[aria-invalid="true"] { border-color: #ffb4a2; }
+.tune-custom button { min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: rgba(255, 255, 255, 0.06); cursor: pointer; }
+.tune-custom button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tune-custom p { margin: 0; color: var(--muted); font-size: 0.8rem; }
 .tune-ways, .share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 13px; }
 .share > span { color: var(--muted); margin-right: 2px; }
 .tune-ways button, .share button { font: 600 12.5px/1 ui-sans-serif, system-ui, sans-serif; color: var(--ink); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; min-height: 36px; cursor: pointer; }

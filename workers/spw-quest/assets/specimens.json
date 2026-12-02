@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1138,
+  "count": 1140,
   "specimens": [
     {
       "id": "h-capsule",
@@ -3439,6 +3439,11 @@
       "line": "creator[offer]{author,illustrator,musician,actor,maker}(land)<season>"
     },
     {
+      "id": "r-7a494dd5",
+      "source": "routes",
+      "line": "creator[pfp]{drop.kit.palette}<edition>"
+    },
+    {
       "id": "r-f59dd83f",
       "source": "routes",
       "line": "creator[series]{public.chapters}"
@@ -3452,6 +3457,11 @@
       "id": "r-84ba592e",
       "source": "routes",
       "line": "ecosystem[orbit]{close,taste,seed,series,referral}(room)<hold>"
+    },
+    {
+      "id": "r-31bc8773",
+      "source": "routes",
+      "line": "ecosystem[theme]{backdrop,card,seed}(event)<season>"
     },
     {
       "id": "r-c2df1266",

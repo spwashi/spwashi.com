@@ -152,6 +152,93 @@
     }
   },
   "subject": "a laminated folio",
+  "subjects": [
+    {
+      "label": "a threshold",
+      "subject": "a threshold between two rooms"
+    },
+    {
+      "label": "a trace",
+      "subject": "a trace left by a passing hand"
+    },
+    {
+      "label": "a meeting",
+      "subject": "two materials meeting at a seam"
+    },
+    {
+      "label": "a question",
+      "subject": "a question becoming a path"
+    },
+    {
+      "label": "a ripple",
+      "subject": "a ripple crossing a quiet field"
+    }
+  ],
+  "styleRefs": {
+    "vellum": {
+      "label": "vellum",
+      "sigil": "#",
+      "url": "https://texture.website/vellum.png",
+      "sw": 250,
+      "note": "pinned studio paper"
+    },
+    "teal-glass": {
+      "label": "teal glass",
+      "sigil": "~",
+      "url": "https://texture.website/stained-glass.png",
+      "sw": 300,
+      "note": "refracted teal and amber"
+    },
+    "tide-sand": {
+      "label": "tide sand",
+      "sigil": "=",
+      "url": "https://texture.website/tide-ripples-in-sand.png",
+      "sw": 220,
+      "note": "rhythmic harbor lines"
+    },
+    "riso-ink": {
+      "label": "riso ink",
+      "sigil": "*",
+      "url": "https://texture.website/risograph-ink.png",
+      "sw": 280,
+      "note": "print grain and registration"
+    },
+    "brocade": {
+      "label": "brocade",
+      "sigil": "&",
+      "url": "https://texture.website/brocade.png",
+      "sw": 320,
+      "note": "woven sheen on dark ground"
+    },
+    "kintsugi": {
+      "label": "kintsugi",
+      "sigil": "^",
+      "url": "https://texture.website/kintsugi.png",
+      "sw": 260,
+      "note": "gold-joined ceramic seams"
+    },
+    "refracted-glass": {
+      "label": "refracted glass",
+      "sigil": "~",
+      "url": "https://texture.website/refracted-glass-style.jpg",
+      "sw": 250,
+      "note": "layered teal glass, amber refraction and fine ripples"
+    },
+    "brass-weave": {
+      "label": "brass weave",
+      "sigil": "&",
+      "url": "https://texture.website/brass-weave-style.jpg",
+      "sw": 250,
+      "note": "indigo and moss textile threaded with aged brass"
+    },
+    "random": {
+      "label": "random",
+      "sigil": "?",
+      "url": "random",
+      "sw": 250,
+      "note": "draw a new Midjourney style code"
+    }
+  },
   "materials": "https://texture.website/vocabulary.json",
   "sources": {
     "aspect": "https://docs.midjourney.com/aspect-ratios",

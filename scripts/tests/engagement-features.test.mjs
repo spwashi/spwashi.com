@@ -1019,21 +1019,21 @@ test('live promo feed can pick the folio stack on a known weekday', () => {
   assert.match(settingsDay.wonder.href, /\/settings\//);
 
   const daily = pickDaily(liveFeed, thursday);
-  assert.match(daily.promo.title, /September scans/i);
-  assert.equal(daily.promo.href, '/design/folios/#release-set');
+  assert.match(daily.promo.title, /laminated folio/i);
+  assert.equal(daily.promo.href, '/design/folios/#collect-a-folio');
+  assert.match(daily.promo.summary, /\$8–\$14/);
   assert.equal(daily.promo.promotion?.kind, 'release');
   assert.match(daily.wonder.href, /lore\.land/);
 
-  const weeklyFolio = liveFeed.weekly.find((entry) => /Thirty-one pieces/i.test(entry.promo.title));
-  assert.ok(weeklyFolio, 'weekly feed should keep the RPG Wednesday promo (October: draw along, no live invite)');
-  assert.equal(weeklyFolio.promo.href, '/play/rpg-wednesday/#inktober-31');
+  const weeklyFolio = liveFeed.weekly.find((entry) => /RPG Wednesday/i.test(entry.promo.title));
+  assert.ok(weeklyFolio, 'weekly feed should keep the recurring RPG Wednesday invitation');
+  assert.equal(weeklyFolio.promo.href, '/play/rpg-wednesday/');
   assert.equal(weeklyFolio.promo.promotion?.kind, 'event');
-  assert.equal(weeklyFolio.wonder.href, '/topics/mental-health/#streak-math');
+  assert.equal(weeklyFolio.wonder.href, '/design/folios/#studio-practice');
 
-  const streakDaily = liveFeed.daily.find((entry) => /streak pet has outfits/i.test(entry.promo.title));
-  assert.ok(streakDaily, 'daily feed should keep the 314-day streak pet pair');
-  assert.equal(streakDaily.promo.href, '/topics/mental-health/#streak-math');
-  assert.match(streakDaily.wonder.href, /\/recipes\//);
+  const studioDaily = pickDaily(liveFeed, new Date(2026, 8, 2, 12, 0, 0));
+  assert.equal(studioDaily.promo.href, '/services/creator/#pfp-drops');
+  assert.equal(studioDaily.wonder.href, '/tools/character-sheet/#character-style-blanks');
 
   const renderer = readFileSync(
     join(dirname(fileURLToPath(import.meta.url)), '../../public/js/typed/promo-wonder-cycle.js'),

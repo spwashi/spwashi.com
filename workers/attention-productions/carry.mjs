@@ -170,6 +170,10 @@ async function page(c, v) {
           <label class="subject-label" for="subject-input">Subject</label>
           <input id="subject-input" class="subject-input" type="text" maxlength="80" value="${escapeHtml(shot.subject)}" placeholder="Describe the subject" autocomplete="off">
         </div>
+        <nav class="subject-choices" aria-label="Subject starting points">
+          <span>Try a subject</span>
+          ${v.SUBJECTS.map(({ label, subject }) => `<a href="${escapeHtml(c.addressOf({ ...shot, subject, layers: null }))}" data-subject="${escapeHtml(subject)}">${escapeHtml(label)}</a>`).join("")}
+        </nav>
         <div class="slip">
           <p class="prompt"><code id="prompt">${escapeHtml(midjourney)}</code></p>
           <div class="expr" id="expr">${c.expressionHtml(shot)}</div>
@@ -272,7 +276,7 @@ export async function carried() {
   const bySlug = new Map(MATERIALS.map((m) => [m.slug, m]));
   for (const s of v.MATERIAL_OFFER) if (!bySlug.has(s)) throw new Error(`[attention-carry] ${s} is not a texture.website material`);
   const helpers = { ...c, MATERIAL_BY_SLUG_FOR_CARRY: (s) => bySlug.get(s) };
-  const vocabulary = { site: "attention.productions", note: "a draft vocabulary; Midjourney parameters change between versions, so each source says where to check", ladders: v.LADDERS, phrases: v.PHRASES, ratios: v.RATIOS, subject: v.DEFAULT_SUBJECT, materials: "https://texture.website/vocabulary.json", sources: v.SOURCES };
+  const vocabulary = { site: "attention.productions", note: "a draft vocabulary; Midjourney parameters change between versions, so each source says where to check", ladders: v.LADDERS, phrases: v.PHRASES, ratios: v.RATIOS, subject: v.DEFAULT_SUBJECT, subjects: v.SUBJECTS, styleRefs: v.STYLE_REFS, materials: "https://texture.website/vocabulary.json", sources: v.SOURCES };
   const shared = await Promise.all(SHARED.map(async (file) => [file, await readFile(path.join(HERE, "src", file), "utf8")]));
   // The set's ring, shared by the set's pages (workers/lib/set-ring.js).
   for (const file of ["set-ring.js", "set-ring.css", "pinch.js", "pinch.css", "text-scale.js", "text-scale.css", "text-scale-head.js", "clean-still.js", "clean-still.css", "slot-scrub.js", "slot-scrub.css"]) shared.push([file, await readFile(path.join(HERE, "../lib", file), "utf8")]);
