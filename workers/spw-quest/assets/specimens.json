@@ -369,9 +369,9 @@
       "line": "!shot[close-up]{laminated folio on workbench}(lamplight)<85mm>\n^frame{\n  =ratio[scope]\n  =focus[left_third]\n  =light_from[right]\n  ~move[still]\n  %tempo[1]\n}\n@material: ~\"texture.website/linen.spw\""
     },
     {
-      "id": "r-9930db65",
+      "id": "r-8b45621e",
       "source": "routes",
-      "line": "(production)season{ oct; nov; close }<now>"
+      "line": "(production)season{ oct; nov; dec_13 }<now>"
     },
     {
       "id": "r-3bd953e1",
@@ -2129,9 +2129,9 @@
       "line": "membership[return]{depth.loop.evidence}"
     },
     {
-      "id": "r-72ca08ed",
+      "id": "r-38e72d3d",
       "source": "routes",
-      "line": "!dispatch(nov_19){ arrival; lenses; parser }<now>"
+      "line": "!dispatch(dec_02){ materials; valence; coreference }<now>"
     },
     {
       "id": "r-d9a760e5",
@@ -2139,14 +2139,14 @@
       "line": "(live)stream[tiktok]{ fan, subscriber }<door>"
     },
     {
-      "id": "r-c5ab7a75",
+      "id": "r-15286e42",
       "source": "routes",
-      "line": "(production)season{ oct; nov; close }<tradition>"
+      "line": "(production)season{ oct; nov; dec_13 }<tradition>"
     },
     {
-      "id": "r-faacd542",
+      "id": "r-61305f92",
       "source": "routes",
-      "line": "^receipt(nov_27){ before ~> after }<live>"
+      "line": "^receipt(dec_02){ before ~> after }<live>"
     },
     {
       "id": "r-6403f1e4",

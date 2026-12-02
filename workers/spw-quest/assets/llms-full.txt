@@ -86,10 +86,10 @@ Every address below answers with a page that reads with no script, except Canvas
 
 - [Card](https://spw.quest/card.txt?line=rpgwednesday%3Ccard%3E): You hold a line and want what the site holds for its word before answering it, as text. line: one line, 200 characters. /card with the same line is a small page that unfurls as a link card, and spw.quest/ followed by the line itself answers the same. Example: line = rpgwednesday<card>.
 - [Pivot](https://spw.quest/pivot?line=home%5Bhook%5D%7Bsoftware.art%7D): You hold one line and want the lines one change away from it, grouped by the slot each turns. A turn that lands on a line a page already holds says which page, with a link to it. line: one line, 200 characters; past that it is cut and the page says so. In a browser, #turn-mode, #turn-body, #turn-subject, #turn-scope or #turn-projection scrolls to one slot; a fetch gets the whole page. Example: line = home[hook]{software.art}.
-- [Find](https://spw.quest/specimens?q=recipe%5B*%5D): You want every line on spwashi.com with some shape: the same word through other lenses, the same lens on other words. q: slots to match, with * for any value. The page is about 250 KB raw (~34 KB gzipped): each shelf drawer previews up to 24 exemplars and search reads every line. Example: q = recipe[*].
-- [Compare](https://spw.quest/specimens?a=h-capsule&b=h-induct_join): You hold two shelf lines and want the slots they share and the slot where they part. a, b: shelf ids, as Find prints them. The page is about 250 KB raw (~34 KB gzipped): each shelf drawer previews up to 24 exemplars and search reads every line. Example: a = h-capsule, b = h-induct_join.
+- [Find](https://spw.quest/specimens?q=recipe%5B*%5D): You want every line on spwashi.com with some shape: the same word through other lenses, the same lens on other words. q: slots to match, with * for any value. About 250 KB raw (~34 KB gzipped): drawers preview up to 24 exemplars and search reads every line. Example: q = recipe[*].
+- [Compare](https://spw.quest/specimens?a=h-capsule&b=h-induct_join): You hold two shelf lines and want the slots they share and the slot where they part. a, b: shelf ids, as Find prints them. About 250 KB raw (~34 KB gzipped): drawers preview up to 24 exemplars and search reads every line. Example: a = h-capsule, b = h-induct_join.
 - [Take apart](https://spw.quest/build?script=~door%5Bajar%5D%7Bhinge%7D): You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines. script: up to 1800 characters in an address. line: which of its lines to take apart, counted from 1. Example: script = ~door[ajar]{hinge}.
-- [Read a file](https://spw.quest/?example=record): You want a whole example of a kind of file (a log, a catalog record, a question with its probe) and what a tool reads from it. example: notebook, record, vocabulary, question, script, revision, persona, calibration, perspectives, loops, gradient, debate, syntax, headings, perform, numbers, outline, recurrence, laws, pantry, pipeline, review, records, surfaces, primitives, algorithms, role, levels, onboarding, cinema, checkin, decision, gathering, incident, critique, negotiation, charter, synthesis, table, lights, hearth or year. at: a name in the file, to land on its line. Example: example = record.
+- [Read a file](https://spw.quest/?example=record): You want a whole example of a kind of file (a log, a catalog record, a question with its probe) and what a tool reads from it. example: notebook, record, vocabulary, question, script, revision, persona, calibration, perspectives, theorem, aporia, fluency, loops, gradient, debate, handoff, syntax, headings, perform, numbers, concurrency, outline, recurrence, laws, pantry, pipeline, review, records, surfaces, primitives, algorithms, role, levels, onboarding, cinema, checkin, texting, decision, gathering, incident, critique, negotiation, charter, synthesis, table, lights, hearth or year. at: a name in the file, to land on its line. Example: example = record.
 - [Check a line](https://spw.quest/read?step=act&line=~door): You are learning one mark and want a single line checked against that panel's rule. step: write, act, hold, name, point, ask or grow. line: up to 400 characters. Example: step = act, line = ~door.
 - [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a line drawn as bodies at rest, with the laws that placed them. line: one line. Example: line = home[hook]{software.art}.
 - [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line laid out as a force-directed canvas on factshift.center. It draws with scripts, so a reader without them gets only its chrome: use Pivot to read the line. line: up to 400 characters, or s: a shelf id. Answers with a redirect to factshift.center. Example: line = home[hook]{software.art}.
@@ -227,6 +227,65 @@ perspectives.spw: Four viewpoints on the same material — self, peer, future se
 
     &ch2{recall, spacing, kept, gap}
 
+stokes.spw: Academic seminar notes pairing open container dualities with plain geometric intuition: exterior derivative on an interior balanced against the form on its boundary.
+
+    #>stokes_and_states
+    #:study #!mathematics #!physics
+    @numbers: ~"./numbers.spw"
+    @calibration: ~"./calibration.spw"
+
+    duality = {d_omega} ~ <boundary>{omega}
+    hilbert = <hilbert>(unitary){ [ket] ~> [bra] }
+    protocol = {prepare} ~> {evolve[t]} ~> {measure}
+    chart = (manifold)integral[smooth]{d_omega}<boundary>
+
+    ?["When does a volume integral reduce to its boundary alone?"]{
+      ~#expect: `when the integrand is an exact differential d_omega on an orientable manifold`
+      !probe{ "check Stokes on an upper hemisphere and compare against the equator circle" }
+      $%[reduces.to_boundary, boundary.empty, orientation.flips]
+    }
+
+theseus.spw: Philosophical inquiry into identity across replacement and non-commuting order: whether doubt before action lands in the same place as action before doubt.
+
+    #>ship_of_theseus
+    #:philosophy #!identity
+    @perspectives: ~"./perspectives.spw"
+    @rain: ~"./rain.spw"
+
+    criteria = {matter, form, history}
+    harbor = ship[rebuilt]{new_planks, old_blueprint}(harbor)<theseus>
+    warehouse = ship[stored]{old_planks, reassembled}(drydock)<theseus>
+    order_matters = ?[commute]{ doubt; act } ~ ?[commute]{ act; doubt }
+    witness = sailor@harbor{crew & wake}
+
+    ?["Which criterion breaks first when the old planks are reassembled beside the sailing ship?"]{
+      ~#expect: `material continuity parts ways with continuous crew practice`
+      !probe{ "ask which vessel owes the harbor slip fee and which belongs in the museum" }
+      $%[form.continuous, matter.reassembled, practice.decides]
+    }
+
+piano-arc.spw: Developmental progression across learning an instrument or craft: how attention moves from counting fingers to shaping voice and diagnosing tension.
+
+    #>deliberate_practice_arc
+    #:study #!development #!music
+    @calibration: ~"./calibration.spw"
+    @levels: ~"./levels.spw"
+
+    novice = .count(hands_apart)[54bpm]{fingering, downbeat}<notes>
+    apprentice = ~connect(pedal)[72bpm]{left_shell ~> right_melody}<phrase>
+    fluent = ^shape(rubato)[92bpm]{voicing, breath, release}<room>
+    teacher = @listen(student)[calm]{wrist_tension, inner_voice}<transfer>
+
+    ^"sessions"{
+      >>[2026-11-28 08:15] isolate — looped bars 9 to 12 left-hand shells until thumb stayed soft
+      >>[2026-12-01 08:20] join — sang the alto line aloud while playing only bass and soprano
+    }
+
+    ?["Does singing the inner voice remove the rush into bar 13?"]{
+      ~#expect: `breathing before the cadence steadies the left hand without a metronome`
+      !probe{ "record four bars cold tomorrow morning before warming up" }
+    }
+
 loops.spw: Parallel team tracks that meet at explicit handoffs: spot the single dependency blocking another collaborator before work stalls.
 
     #>persona_loops
@@ -298,6 +357,26 @@ debate.spw: Three collaborators heard one word — cut — and walked away with 
       !probe{ "trace Tuesday trim ~> Thursday mix ~> Friday wrap and ask each speaker which blocker remains" }
     }
 
+ward-handoff.spw: A structured SBAR night-to-day professional handoff: stable facts, open watchpoints, and an explicit escalation threshold so the incoming lead never guesses.
+
+    #>night_to_day_handoff
+    #:board #!clinical #!operations
+    @loops: ~"./loops.spw"
+    @incident: ~"./incident.spw"
+
+    situation = =room_412[post_op]{stable_airway, mild_fever}(06:45)<handoff>
+    vitals = %chart{ %temp[38.1C] %hr[88bpm] %spo2[97%] }
+    roles = {
+      outgoing@night[summary]{fluid_balance, culture_drawn}<charted>,
+      incoming@day[watch]{lab_recheck[09:00], ambulation}<rounds>,
+      attending@call[threshold]{temp_over_38_5C ~> page_immediately}<escalate>
+    }
+
+    ?["Which single result changes the morning plan before rounds?"]{
+      ~#expect: `the blood culture gram stain and 09:00 metabolic panel`
+      !probe{ "confirm lab callback number on the whiteboard before night nurse signs out" }
+    }
+
 syntax.spw: Joins in pairs worth comparing: company and order (no order, then an order), reach and chain (~> goes toward, -> chains into), regard and subject (@ from where, & about what); a nest; and one line beside itself with one slot turned.
 
     #>syntax_stage
@@ -363,6 +442,23 @@ numbers.spw: A number written whole inside a measure's brackets, the way the wor
     ?["Is checkout over its budget this week?"]{
       ~#expect: `not surely: 412(18)ms reaches down to 394ms, under 400ms`
       !probe{ "measure more requests until the uncertainty is under 12ms" }
+    }
+
+crdt-lease.spw: Computational state across replicas: contrasting commutative set merges (,) against ordered log replay (;), leased mutexes, and backpressure streams (~>).
+
+    #>distributed_replicas
+    #:showcase #!computing #!systems
+    @algorithms: ~"./algorithms.spw"
+    @adr: ~"./adr-014.spw"
+
+    crdt_set = =merge[commutative]{replica_a, replica_b}<converge>
+    wal_log = !append[ordered]{prepare; fsync; ack}<durable>
+    lease = #mutex[30s]{holder, fencing_token}(epoch)<exclusive>
+    stream = {ingest} ~> {batch[64]} ~> {compact}
+
+    ?["Why does a leased mutex still need a monotonic fencing token?"]{
+      ~#expect: `a paused holder waking after 30s must be rejected by storage on its stale token`
+      !probe{ "pause replica_a for 35s mid-write and verify storage rejects its lower epoch" }
     }
 
 outline.spw: A course four levels deep: terms hold units, units hold weeks, weeks hold what is read and done.
@@ -672,6 +768,20 @@ studio-sync.spw: Short (6 lines). A lightweight weekly household or shared-studi
     ?["Who can grab oat milk before Tuesday morning?"]{
       ~#expect: `whoever passes the corner market on Monday evening`
       !probe{ "reply in the kitchen chat with an emoji if picked up" }
+    }
+
+hard-text.spw: Short (9 lines). Modern conversational drafting when canceling late or repairing friction: separate the raw defensive draft from the clear, warm message you actually send.
+
+    #>repair_message
+    #:social #!conversation
+    @debate: ~"./debate.spw"
+    @valence: ~"./review.spw#valence"
+
+    impulse = bane draft[defensive]{long_excuse, traffic_story}(late)<guilt>
+    sent = boon !text[warm]{own_cancel; name_thursday_dinner; no_pressure}(tonight)<friend>
+    ?["Does the message make declining or rescheduling easy for them?"]{
+      ~#expect: `naming one concrete day with zero guilt leaves the door open`
+      !probe{ "read sent aloud once; cut any clause that asks them to comfort you" }
     }
 
 adr-014.spw: Short (9 lines). A scannable one-screen architecture decision record naming options weighed, chosen boundary, cost, and reversal condition.

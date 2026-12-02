@@ -80,6 +80,42 @@ export const STARTERS = Object.freeze([
     build: "A lightweight charter naming access promises, shared roles, and cleanup steps.",
     open: "gathering",
   }),
+  Object.freeze({
+    id: "conversation",
+    setting: "Hard text & repair",
+    line: "~reply(tonight)[warm]{own_it, next_day, no_excuse}<friend>",
+    ask: "Which clause is actually asking the other person to do emotional labor?",
+    talk: "Turn ~ to ! and warm to brief — keep the care while cutting the explanation.",
+    build: "Two lines side by side: the defensive draft you held back and the clear note you sent.",
+    open: "texting",
+  }),
+  Object.freeze({
+    id: "academic",
+    setting: "Seminar & proof",
+    line: "*theorem(manifold)[stokes]{interior ~> boundary}<duality>",
+    ask: "Which smoothness or orientation assumption is doing the quiet work?",
+    talk: "Change manifold to disk and test a concrete 1-form on the unit circle.",
+    build: "A seminar sheet pairing formal dualities with one counterexample where an assumption drops.",
+    open: "theorem",
+  }),
+  Object.freeze({
+    id: "philosophy",
+    setting: "Philosophical inquiry",
+    line: ".vessel(harbor)[theseus]{planks, form, crew}<identity>",
+    ask: "If every plank is replaced at sea, what still makes the ship the same?",
+    talk: "Swap harbor for drydock where the old planks are reassembled, and say which slot breaks.",
+    build: "An aporia note holding competing criteria in company before defending a thesis.",
+    open: "aporia",
+  }),
+  Object.freeze({
+    id: "developmental",
+    setting: "Learning a craft",
+    line: "^practice(piano)[slow]{left_hand ~> voicings ~> tempo}<fluency>",
+    ask: "What breaks first if you raise tempo before the left hand is automatic?",
+    talk: "Step slow to rubato and name the one cue your ear listens for instead of counting.",
+    build: "A four-rung skill arc tracking what attention lets go of as fluency grows.",
+    open: "fluency",
+  }),
 ]);
 
 /**

@@ -212,6 +212,80 @@ tutor = tutor@ch2[watch]{gap}<lesson>
 &ch2{recall, spacing, kept, gap}`,
   },
   {
+    id: "theorem",
+    group: "Study",
+    tab: "Math & duality",
+    file: "stokes.spw",
+    says: "Academic seminar notes pairing open container dualities with plain geometric intuition: exterior derivative on an interior balanced against the form on its boundary.",
+    try: "Change [ket] ~> [bra] to [state_0] ~> [state_1], or swap manifold for disk.",
+    script: `#>stokes_and_states
+#:study #!mathematics #!physics
+@numbers: ~"./numbers.spw"
+@calibration: ~"./calibration.spw"
+
+duality = {d_omega} ~ <boundary>{omega}
+hilbert = <hilbert>(unitary){ [ket] ~> [bra] }
+protocol = {prepare} ~> {evolve[t]} ~> {measure}
+chart = (manifold)integral[smooth]{d_omega}<boundary>
+
+?["When does a volume integral reduce to its boundary alone?"]{
+  ~#expect: \`when the integrand is an exact differential d_omega on an orientable manifold\`
+  !probe{ "check Stokes on an upper hemisphere and compare against the equator circle" }
+  $%[reduces.to_boundary, boundary.empty, orientation.flips]
+}`,
+  },
+  {
+    id: "aporia",
+    group: "Study",
+    tab: "Philosophical aporia",
+    file: "theseus.spw",
+    says: "Philosophical inquiry into identity across replacement and non-commuting order: whether doubt before action lands in the same place as action before doubt.",
+    try: "Add a fourth criterion inside criteria, or swap planks and crew.",
+    script: `#>ship_of_theseus
+#:philosophy #!identity
+@perspectives: ~"./perspectives.spw"
+@rain: ~"./rain.spw"
+
+criteria = {matter, form, history}
+harbor = ship[rebuilt]{new_planks, old_blueprint}(harbor)<theseus>
+warehouse = ship[stored]{old_planks, reassembled}(drydock)<theseus>
+order_matters = ?[commute]{ doubt; act } ~ ?[commute]{ act; doubt }
+witness = sailor@harbor{crew & wake}
+
+?["Which criterion breaks first when the old planks are reassembled beside the sailing ship?"]{
+  ~#expect: \`material continuity parts ways with continuous crew practice\`
+  !probe{ "ask which vessel owes the harbor slip fee and which belongs in the museum" }
+  $%[form.continuous, matter.reassembled, practice.decides]
+}`,
+  },
+  {
+    id: "fluency",
+    group: "Study",
+    tab: "Skill arc",
+    file: "piano-arc.spw",
+    says: "Developmental progression across learning an instrument or craft: how attention moves from counting fingers to shaping voice and diagnosing tension.",
+    try: "Change 72bpm to 96bpm, or add a mentor rung after fluent.",
+    script: `#>deliberate_practice_arc
+#:study #!development #!music
+@calibration: ~"./calibration.spw"
+@levels: ~"./levels.spw"
+
+novice = .count(hands_apart)[54bpm]{fingering, downbeat}<notes>
+apprentice = ~connect(pedal)[72bpm]{left_shell ~> right_melody}<phrase>
+fluent = ^shape(rubato)[92bpm]{voicing, breath, release}<room>
+teacher = @listen(student)[calm]{wrist_tension, inner_voice}<transfer>
+
+^"sessions"{
+  >>[2026-11-28 08:15] isolate — looped bars 9 to 12 left-hand shells until thumb stayed soft
+  >>[2026-12-01 08:20] join — sang the alto line aloud while playing only bass and soprano
+}
+
+?["Does singing the inner voice remove the rush into bar 13?"]{
+  ~#expect: \`breathing before the cadence steadies the left hand without a metronome\`
+  !probe{ "record four bars cold tomorrow morning before warming up" }
+}`,
+  },
+  {
     id: "loops",
     group: "Board",
     tab: "Persona loops",
@@ -299,6 +373,31 @@ priya@[story]{opening_scene, title_card}(tuesday)<cut>
 }`,
   },
   {
+    id: "handoff",
+    group: "Board",
+    tab: "Shift handoff",
+    file: "ward-handoff.spw",
+    says: "A structured SBAR night-to-day professional handoff: stable facts, open watchpoints, and an explicit escalation threshold so the incoming lead never guesses.",
+    try: "Tighten potassium recheck from 09:00 to 07:30, or add a pharmacy consult.",
+    script: `#>night_to_day_handoff
+#:board #!clinical #!operations
+@loops: ~"./loops.spw"
+@incident: ~"./incident.spw"
+
+situation = =room_412[post_op]{stable_airway, mild_fever}(06:45)<handoff>
+vitals = %chart{ %temp[38.1C] %hr[88bpm] %spo2[97%] }
+roles = {
+  outgoing@night[summary]{fluid_balance, culture_drawn}<charted>,
+  incoming@day[watch]{lab_recheck[09:00], ambulation}<rounds>,
+  attending@call[threshold]{temp_over_38_5C ~> page_immediately}<escalate>
+}
+
+?["Which single result changes the morning plan before rounds?"]{
+  ~#expect: \`the blood culture gram stain and 09:00 metabolic panel\`
+  !probe{ "confirm lab callback number on the whiteboard before night nurse signs out" }
+}`,
+  },
+  {
     id: "syntax",
     group: "Stage",
     tab: "Syntax",
@@ -383,6 +482,28 @@ growth = \`1 < log n < n < n log n < n^2 < 2^n\`
 ?["Is checkout over its budget this week?"]{
   ~#expect: \`not surely: 412(18)ms reaches down to 394ms, under 400ms\`
   !probe{ "measure more requests until the uncertainty is under 12ms" }
+}`,
+  },
+  {
+    id: "concurrency",
+    group: "Stage",
+    tab: "Distributed state",
+    file: "crdt-lease.spw",
+    says: "Computational state across replicas: contrasting commutative set merges (,) against ordered log replay (;), leased mutexes, and backpressure streams (~>).",
+    try: "Swap the comma in crdt_set for ; and compare what replica order now changes.",
+    script: `#>distributed_replicas
+#:showcase #!computing #!systems
+@algorithms: ~"./algorithms.spw"
+@adr: ~"./adr-014.spw"
+
+crdt_set = =merge[commutative]{replica_a, replica_b}<converge>
+wal_log = !append[ordered]{prepare; fsync; ack}<durable>
+lease = #mutex[30s]{holder, fencing_token}(epoch)<exclusive>
+stream = {ingest} ~> {batch[64]} ~> {compact}
+
+?["Why does a leased mutex still need a monotonic fencing token?"]{
+  ~#expect: \`a paused holder waking after 30s must be rejected by storage on its stale token\`
+  !probe{ "pause replica_a for 35s mid-write and verify storage rejects its lower epoch" }
 }`,
   },
   {
@@ -772,6 +893,25 @@ $pot[shared]{%balance[42usd]; need{filter, tape, soap}}
 ?["Who can grab oat milk before Tuesday morning?"]{
   ~#expect: \`whoever passes the corner market on Monday evening\`
   !probe{ "reply in the kitchen chat with an emoji if picked up" }
+}`,
+  },
+  {
+    id: "texting",
+    group: "Practice",
+    tab: "Hard text",
+    file: "hard-text.spw",
+    says: "Short (9 lines). Modern conversational drafting when canceling late or repairing friction: separate the raw defensive draft from the clear, warm message you actually send.",
+    try: "Change [warm] to [direct] or swap thursday_dinner for saturday_coffee.",
+    script: `#>repair_message
+#:social #!conversation
+@debate: ~"./debate.spw"
+@valence: ~"./review.spw#valence"
+
+impulse = bane draft[defensive]{long_excuse, traffic_story}(late)<guilt>
+sent = boon !text[warm]{own_cancel; name_thursday_dinner; no_pressure}(tonight)<friend>
+?["Does the message make declining or rescheduling easy for them?"]{
+  ~#expect: \`naming one concrete day with zero guilt leaves the door open\`
+  !probe{ "read sent aloud once; cut any clause that asks them to comfort you" }
 }`,
   },
   {

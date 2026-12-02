@@ -48,6 +48,8 @@ export const PHYSICS_LINES = Object.freeze([
   { line: "vat[brew]{wort: yeast, ~bubble{ester, aroma}, *lees{trub, barrel}}", says: "a fermentation vat: bubbling esters drifting while the heavy lees settle" },
   { line: "ink[recipe]{gall: vitriol, soot: gum, ~wash{flow, drying}, *strike{rag, plate}}", says: "an ink recipe: tannin and iron strike the paper plate" },
   { line: "folio[specimen]{stamp[mount]{value: 12, seal: dated}, glassine: pocket, *intaglio{burin, press}}", says: "a mounted stamp: perforated edge, intaglio line, archival mount" },
+  { line: "cell[cytosol]{glucose: kinase, ~pool{atp, adp}, *wall{lipid, pore}}", says: "a coupled pathway: loose carrier pool beside a firm membrane" },
+  { line: "seminar[proof]{lemma: boundary, ?open{conjecture, counterexample}, *qed{stokes}}", says: "a seminar board: settled theorem beside an open conjecture" },
 ]);
 
 // The eight lines never change, so each is read and painted once an isolate, the
