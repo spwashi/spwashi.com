@@ -37,6 +37,17 @@ function fbm(seed, base, octaves) {
   return (x, y) => { let sum = 0, amp = 0.5, norm = 0; for (const n of layers) { sum += amp * n(x, y); norm += amp; amp /= 2; } return sum / norm; };
 }
 
+/** Domain-warped periodic fBm: bends coordinates seamlessly on the torus for organic veins, blooms, and ripples. */
+function warpedFbm(seed, base, octaves, strength = 22) {
+  const wx = fbm(seed + 101, Math.max(2, Math.floor(base / 2)), 3);
+  const wy = fbm(seed + 211, Math.max(2, Math.floor(base / 2)), 3);
+  const field = fbm(seed, base, octaves);
+  return (x, y) => field(
+    (x + (wx(x, y) - 0.5) * strength + TILE) % TILE,
+    (y + (wy(x, y) - 0.5) * strength + TILE) % TILE,
+  );
+}
+
 /**
  * Nearest and second-nearest jittered points on a wrapping grid, for cells and
  * drops: one point a cell, computed once, the 3×3 around a pixel searched.
@@ -72,31 +83,40 @@ const PATTERNS = {
     return (x, y) => { const over = (Math.floor(x / w) + Math.floor(y / w)) % 2; const t = over ? Math.sin(Math.PI * (x % w) / w) : Math.sin(Math.PI * (y % w) / w); return 0.35 + 0.4 * t + 0.15 * (n(x, y) - 0.5); };
   },
   stone(seed) {
-    const n = fbm(seed, 4, 5), vein = fbm(seed + 9, 3, 4), grit = periodic(seed + 21, 96);
-    return (x, y) => { const v = Math.abs(vein(x, y) - 0.5) < 0.012 ? -0.3 : 0; return 0.62 + 0.3 * (n(x, y) - 0.5) + v + (grit(x, y) > 0.86 ? -0.25 : 0); };
+    const n = warpedFbm(seed, 4, 4, 24), vein = warpedFbm(seed + 9, 3, 4, 34), grit = periodic(seed + 21, 96);
+    return (x, y) => { const v = Math.abs(vein(x, y) - 0.5) < 0.014 ? -0.32 : 0; return 0.62 + 0.3 * (n(x, y) - 0.5) + v + (grit(x, y) > 0.86 ? -0.25 : 0); };
   },
-  wood(seed) { const n = fbm(seed, 3, 4), streak = periodic(seed + 3, 64); return (x, y) => 0.5 + 0.22 * Math.sin(2 * Math.PI * (y / 24 + 3 * n(x, y))) + 0.1 * (streak(x, y) - 0.5); },
-  metal(seed) { const brush = fbm(seed, 2, 3), fine = periodic(seed + 5, 192); return (x, y) => 0.66 + 0.16 * Math.cos(2 * Math.PI * x / TILE) + 0.12 * (brush(x * 0.25, y) - 0.5) + 0.12 * (fine(x * 0.05, y) - 0.5); },
+  wood(seed) {
+    const n = warpedFbm(seed, 3, 4, 18), streak = periodic(seed + 3, 64);
+    return (x, y) => 0.5 + 0.23 * Math.sin(2 * Math.PI * (y / 22 + 3.2 * n(x, y))) + 0.11 * (streak(x, y) - 0.5);
+  },
+  metal(seed) {
+    const brush = fbm(seed, 2, 3), fine = periodic(seed + 5, 192), ridge = periodic(seed + 19, 48);
+    return (x, y) => 0.64 + 0.15 * Math.cos(2 * Math.PI * x / TILE) + 0.12 * (brush(x * 0.25, y) - 0.5) + 0.12 * (fine(x * 0.05, y) - 0.5) + 0.06 * (1 - Math.abs(2 * ridge(x * 0.12, y) - 1));
+  },
   glass(seed) {
     const drops = cellsOf(seed, 8), n = fbm(seed, 4, 3);
     return (x, y) => { const d1 = drops(x, y); const base = 0.45 + 0.3 * ((x + y) / (2 * TILE)) + 0.1 * (n(x, y) - 0.5); if (d1 > 9) return base; return d1 < 3 ? 0.95 : 0.3; };
   },
   ceramic(seed) {
     const crack = cellsOf(seed, 6), n = fbm(seed, 4, 3), tile = 96;
-    return (x, y) => { if (x % tile < 3 || y % tile < 3) return 0.22; const d1 = crack(x, y), d2 = cellsOf.second; return 0.72 + 0.08 * (n(x, y) - 0.5) - (d2 - d1 < 1.6 ? 0.25 : 0); };
+    return (x, y) => { if (x % tile < 3 || y % tile < 3) return 0.22; const d1 = crack(x, y), d2 = cellsOf.second; return 0.72 + 0.08 * (n(x, y) - 0.5) - (d2 - d1 < 1.8 ? 0.28 : 0); };
   },
   pigment(seed) {
-    const blooms = cellsOf(seed, 3), n = fbm(seed, 6, 5), grain = periodic(seed + 7, 128);
-    return (x, y) => { const d1 = blooms(x, y); const bloom = Math.max(0, 1 - d1 / 70); return 0.9 - 0.45 * bloom * (0.7 + 0.6 * n(x, y)) - (grain(x, y) > 0.8 ? 0.06 : 0) - (Math.abs(d1 - 70) < 2 ? 0.12 : 0); };
+    const blooms = cellsOf(seed, 3), n = warpedFbm(seed, 6, 4, 28), grain = periodic(seed + 7, 128);
+    return (x, y) => { const d1 = blooms(x, y); const bloom = Math.max(0, 1 - d1 / 72); return 0.9 - 0.46 * bloom * (0.7 + 0.6 * n(x, y)) - (grain(x, y) > 0.8 ? 0.06 : 0) - (Math.abs(d1 - 72) < 2.2 ? 0.14 : 0); };
   },
   polymer(seed) {
     const n = fbm(seed, 8, 3), step = 48;
     return (x, y) => { const cx = (x % step) - step / 2, cy = (y % step) - step / 2, d = Math.hypot(cx, cy); if (d < 14) return 0.62 - 0.25 * (cy / 14); return d < 16 ? 0.18 : 0.3 + 0.05 * (n(x, y) - 0.5); };
   },
-  organic(seed) { const cells = cellsOf(seed, 10), n = fbm(seed, 6, 4); return (x, y) => { const d1 = cells(x, y), d2 = cellsOf.second; return 0.62 + 0.12 * (n(x, y) - 0.5) - (d2 - d1 < 2.5 ? 0.35 : 0) - 0.1 * Math.min(1, d1 / 20); }; },
+  organic(seed) {
+    const cells = cellsOf(seed, 10), n = warpedFbm(seed, 6, 4, 16);
+    return (x, y) => { const d1 = cells(x, y), d2 = cellsOf.second; const wall = d2 - d1 < 2.6 ? 0.36 : 0; return 0.62 + 0.14 * (n(x, y) - 0.5) - wall - 0.1 * Math.min(1, d1 / 20); };
+  },
   phenomenon(seed) {
-    const n = fbm(seed, 3, 4), cx = TILE * mix(seed), cy = TILE * mix(seed + 1);
-    return (x, y) => { let dx = Math.abs(x - cx), dy = Math.abs(y - cy); dx = Math.min(dx, TILE - dx); dy = Math.min(dy, TILE - dy); return 0.58 + 0.28 * Math.sin(Math.hypot(dx, dy) / 6 + 4 * n(x, y)); };
+    const n = warpedFbm(seed, 3, 4, 26), cx = TILE * mix(seed), cy = TILE * mix(seed + 1);
+    return (x, y) => { let dx = Math.abs(x - cx), dy = Math.abs(y - cy); dx = Math.min(dx, TILE - dx); dy = Math.min(dy, TILE - dy); return 0.58 + 0.28 * Math.sin(Math.hypot(dx, dy) / 6 + 4.2 * n(x, y)); };
   },
 };
 

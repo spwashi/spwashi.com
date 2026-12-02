@@ -203,8 +203,31 @@ export const TECHNIQUES = Object.freeze({
   weird: { name: "Weird", syntax: "--weird 0 to 3000", note: "Pushes toward the unusual; small values first.", source: `${DOCS}/32859204029709-Parameter-List` },
   stylize: { name: "Stylize", syntax: "--stylize 0 to 1000", note: "How strongly Midjourney's own taste is applied; 100 by default.", source: `${DOCS}/32859204029709-Parameter-List` },
   raw: { name: "Raw", syntax: "--raw (V8), --style raw (V7)", note: "Less default polish, closer to the words; the V8 flag is from a third-party guide.", source: "https://blakecrosley.com/guides/midjourney" },
-  sref: { name: "Style reference", syntax: "--sref URL or code, --sw 0 to 1000", note: "Borrows a look; --sref random draws a new code per image, worth keeping when it works.", source: `${DOCS}/32180011136653-Style-Reference` },
+  sref: { name: "Style reference", syntax: "--sref URL or code, --sw 0 to 1000", note: "Borrows a look from this tile, a studio anchor, or --sref random.", source: `${DOCS}/32180011136653-Style-Reference` },
+  sw: { name: "Style weight", syntax: "--sw 0 to 1000", note: "Sets how strongly --sref steers the material (100 subtle, 250 balanced, 500–750 dominant).", source: `${DOCS}/32180011136653-Style-Reference` },
+  version: { name: "Model version", syntax: "--v 8.2", note: "Pins the prompt to Midjourney V8.2 so style weight and raw flags stay predictable.", source: `${DOCS}/32859204029709-Parameter-List` },
   seed: { name: "Seed", syntax: "--seed n", note: "The same seed and prompt start from the same noise, so one change can be compared.", source: `${DOCS}/32859204029709-Parameter-List` },
+});
+
+/** Curated sibling style references (this tile, studio anchors, or random discovery). */
+export const STYLE_REFS = Object.freeze({
+  self: { label: "this tile", sigil: "@", url: "", sw: 250, note: "use this material's own seamless 384px tile as --sref" },
+  vellum: { label: "vellum", sigil: "#", url: "https://texture.website/vellum.png", sw: 250, note: "pinned studio paper" },
+  "stained-glass": { label: "teal glass", sigil: "~", url: "https://texture.website/stained-glass.png", sw: 300, note: "refracted teal and amber" },
+  "risograph-ink": { label: "riso ink", sigil: "*", url: "https://texture.website/risograph-ink.png", sw: 280, note: "overprint ink grain" },
+  brocade: { label: "brocade", sigil: "&", url: "https://texture.website/brocade.png", sw: 320, note: "woven sheen on dark ground" },
+  kintsugi: { label: "kintsugi", sigil: "^", url: "https://texture.website/kintsugi.png", sw: 260, note: "gold-joined ceramic seams" },
+  random: { label: "random", sigil: "?", url: "random", sw: 250, note: "draw a new Midjourney style code" },
+});
+
+/** Superliminal Spw optical postures for material surfaces (never printed glyphs). */
+export const POSTURES = Object.freeze({
+  frame: { sigil: "#", label: "frame", phrase: "pinned square edges, crisp architectural boundary" },
+  potential: { sigil: "~", label: "hold", phrase: "translucent surface glow, soft internal refraction" },
+  probe: { sigil: "?", label: "probe", phrase: "raking inspection light across micro-relief" },
+  integration: { sigil: "^", label: "stack", phrase: "laminated layered strata, folded surface depth" },
+  confluence: { sigil: "&", label: "bind", phrase: "interwoven dual-material boundary and seam" },
+  conduit: { sigil: "<>", label: "pass", phrase: "directional light gradient crossing the surface" },
 });
 
 /** Pivots: one move each that turns a prompt into a neighbouring one, and the technique it teaches. */
@@ -218,7 +241,10 @@ export const PIVOTS = Object.freeze([
   { id: "weird", label: "weird", technique: "weird", says: "results turn strange", steps: [0, 250, 1000] },
   { id: "stylize", label: "stylize", technique: "stylize", says: "Midjourney's own taste, more or less", steps: [100, 250, 750, 0] },
   { id: "raw", label: "raw", technique: "raw", says: "closer to the words" },
-  { id: "sref", label: "sref random", technique: "sref", says: "a new style code to keep" },
+  { id: "sref", label: "sref", technique: "sref", says: "attach this tile, a studio anchor, or random" },
+  { id: "sw", label: "sw", technique: "sw", says: "how strongly --sref steers the material", steps: [250, 500, 750, 100] },
+  { id: "v82", label: "v 8.2", technique: "version", says: "pin Midjourney V8.2 parameters" },
+  { id: "posture", label: "posture", technique: "describe", says: "Spw optical posture (frame, hold, probe, stack, bind)" },
   { id: "seed", label: "seed", technique: "seed", says: "a fixed start, to compare one change" },
   { id: "lens", label: "lens", technique: "describe", says: "a genre in the making" },
 ]);

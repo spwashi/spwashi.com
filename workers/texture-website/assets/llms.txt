@@ -19,7 +19,7 @@ With no material in the path, the day composes a pair and a look (scale, light, 
 
 Views: a first path word ending in @ is whose eyes the page is seen through: /minimalist@/ (Minimalist@, the stage and one short prompt); /prompt-engineer@/ (PromptEngineer@, every part of the prompt named, every pivot and technique); /story-designer@/ (StoryDesigner@, a scene with a moment and a trace).
 
-Pivots, as query keys, each teaching one of 11 documented techniques: tile (format=tile seamless repeat), exclude (drop one quality via --no at -0.5 weight), perm (a ladder written as a permutation), weigh (materials as weighted multi-prompts), chaos, weird, stylize (numbers), raw, sref (random), seed (a number), invert (reverse the layers by reversing the path), and lens (aesthetic genre). Techniques with their sources are in /vocabulary.json.
+Pivots, as query keys, each teaching one of 13 documented techniques: tile (format=tile seamless repeat), exclude (drop one quality via --no at -0.5 weight), perm (a ladder written as a permutation), weigh (materials as weighted multi-prompts), chaos, weird, stylize (numbers), raw, sref (random), seed (a number), invert (reverse the layers by reversing the path), and lens (aesthetic genre). Techniques with their sources are in /vocabulary.json.
 
 The page includes an inline material-layer composer, a 2×2 seamless tile preview, visual catalog swatches with class filters, steppers for the six look ladders (tap the word to step), and the line beside the picture. Scale, light, wear and process sit in the mode, so a sideways drag on a slot scrubs the look without leaving the line. Tap steps; the drag paints the picture while the finger is down:
   ~terrazzo[close, lamplight, worn, riso]{~sea-glass}(wall)<tile>

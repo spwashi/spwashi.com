@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { securityHeaders, escapeHtml } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
 import { PEER_FONTS, peerFontFaces, peerFontPreloads, peerScriptPath } from "../lib/peer-kit.js";
-import { CLASSES, FORMATS, LADDERS, LIGHT_FROM, MATERIALS, NEAR, PALETTES, PHRASES, PIVOTS, RELATIONS, TECHNIQUES, VIEWS } from "./src/vocabulary.js";
+import { CLASSES, FORMATS, LADDERS, LIGHT_FROM, MATERIALS, NEAR, PALETTES, PHRASES, PIVOTS, POSTURES, RELATIONS, STYLE_REFS, TECHNIQUES, VIEWS } from "./src/vocabulary.js";
 import { DEFAULTS } from "./assets/daily.js";
 import { TILE, materialPng } from "./src/raster.js";
 
@@ -93,7 +93,10 @@ const PIVOT_FALLBACK_HREF = {
   weird: "/?weird=250",
   stylize: "/?stylize=250",
   raw: "/?raw=1",
-  sref: "/?sref=random",
+  sref: "/?sref=self",
+  sw: "/?sref=self&sw=500",
+  v82: "/?v=8.2",
+  posture: "/?posture=potential",
   seed: "/?seed=42",
   lens: "/?lens=risograph-botanica",
 };
@@ -141,6 +144,7 @@ const PAGE = `<!doctype html>
       <div class="layer-bar" aria-label="Material layers" hidden></div>
       <p class="day-prompt" hidden></p>
       <div class="panel-line" aria-label="The line" hidden></div>
+      <div class="prompt-dock" aria-label="Style references and optical posture" hidden></div>
       <div class="tune" aria-label="Tune" hidden></div>
       <div class="panel-actions" hidden></div>
     </figure>
@@ -315,7 +319,7 @@ self.addEventListener("message", (event) => {
 }
 
 export async function carried() {
-  const vocabulary = { site: "texture.website", note: "the science notes are drafts; parameters change between Midjourney versions, so each technique says where to check", classes: CLASSES, materials: MATERIALS.map((m) => ({ ...m, image: `/${m.slug}.png` })), tile: TILE, ladders: LADDERS, near: NEAR, palettes: PALETTES, lightFrom: LIGHT_FROM, phrases: PHRASES, formats: FORMATS, relations: RELATIONS, techniques: TECHNIQUES, pivots: PIVOTS, views: VIEWS };
+  const vocabulary = { site: "texture.website", note: "the science notes are drafts; parameters change between Midjourney versions, so each technique says where to check", classes: CLASSES, materials: MATERIALS.map((m) => ({ ...m, image: `/${m.slug}.png` })), tile: TILE, ladders: LADDERS, near: NEAR, palettes: PALETTES, lightFrom: LIGHT_FROM, phrases: PHRASES, formats: FORMATS, relations: RELATIONS, techniques: TECHNIQUES, styleRefs: STYLE_REFS, postures: POSTURES, pivots: PIVOTS, views: VIEWS };
   const shared = await Promise.all([...SET_FILES, "near-word.js"].map(async (file) => [file === "near-word.js" ? `lib/${file}` : file, await readFile(path.join(HERE, "../lib", file), "utf8")]));
   return [
     ...MATERIALS.flatMap((m) => [[`${m.slug}.txt`, starter(m)], [`${m.slug}.spw`, line(m)]]),

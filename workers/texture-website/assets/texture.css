@@ -257,6 +257,12 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 }
 .tile-toggle[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
 .layer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 0.75rem; padding-top: 0.6rem; border-top: 1px solid var(--faint); }
+.prompt-dock { display: grid; gap: 0.35rem; margin-top: 0.65rem; padding: 0.55rem 0.7rem; border: 1px solid var(--faint); background: color-mix(in srgb, var(--ink) 2.5%, transparent); }
+.dock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.28rem; }
+.dock-label { flex: 0 0 3.7rem; font: 500 0.66rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.dock-chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 0.5rem; border: 1px solid var(--faint); background: var(--ground); color: var(--muted); font: 0.73rem/1 var(--mono); cursor: pointer; }
+.dock-chip:hover { color: var(--ink); border-color: var(--rule); }
+.dock-chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
 .layer-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.45rem; border: 1px solid var(--rule); font-size: 0.86rem; }
 .rel-select { font: 0.76rem var(--mono); background: var(--ground); color: var(--ink); border: 1px solid var(--faint); padding: 0.2em 0.35em; min-height: 28px; }
 .layer-remove { border: 0; padding: 0 0.35em; min-height: 28px; color: var(--muted); }
@@ -288,6 +294,7 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 :root[data-still] .caption,
 :root[data-still] .read-note,
 :root[data-still] .layer-bar,
+:root[data-still] .prompt-dock,
 :root[data-still] .ladders,
 :root[data-still] .pivots,
 :root[data-still] .card,

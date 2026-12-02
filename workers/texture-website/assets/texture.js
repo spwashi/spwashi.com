@@ -86,9 +86,13 @@ function stateOf(url, vocab) {
   const ladders = laddersFor(vocab, { day, roll, query: q, byDay, reads });
   if (view === "story-designer" && !q.get("format")) ladders.format = "plate";
   const num = (key, lo, hi) => { const n = Number.parseInt(q.get(key) ?? "", 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null; };
+  const rawSref = slug(q.get("sref") ?? "");
+  const sref = rawSref && vocab.styleRefs && rawSref in vocab.styleRefs ? rawSref : null;
+  const rawPosture = slug(q.get("posture") ?? "");
+  const posture = rawPosture && vocab.postures && rawPosture in vocab.postures ? rawPosture : null;
   return {
-    day, ladders, view,
-    params: { chaos: num("chaos", 0, 100), weird: num("weird", 0, 3000), stylize: num("stylize", 0, 1000), seed: num("seed", 0, 4294967295), raw: q.has("raw"), sref: q.get("sref") === "random" },
+    day, ladders, view, posture,
+    params: { chaos: num("chaos", 0, 100), weird: num("weird", 0, 3000), stylize: num("stylize", 0, 1000), seed: num("seed", 0, 4294967295), sw: num("sw", 0, 1000), raw: q.has("raw"), v82: q.get("v") === "8.2", sref },
     perm: q.get("perm") in vocab.ladders ? q.get("perm") : null,
     weigh: q.has("weigh"),
     exclude: (q.get("exclude") ?? "").replace(/[^a-z0-9 -]+/gi, "").trim().slice(0, 40),
@@ -131,31 +135,49 @@ function anatomy(vocab, state) {
   const subject = state.weigh && state.layers.length > 1
     ? state.layers.map(({ material }, i) => `${material.word}::${i ? 1 : 2}`).join(" ")
     : sentence(vocab, state.layers);
+  const posturePhrase = state.posture ? vocab.postures?.[state.posture]?.phrase ?? "" : "";
   // The palette is a look, so every view names it when it is set.
-  if (state.view === "minimalist") return [["subject", `${vocab.formats[format].lead} ${subject}`], ["light", lit(light)], ["palette", p.palette?.[palette] ?? ""]];
+  if (state.view === "minimalist") return [["subject", `${vocab.formats[format].lead} ${subject}`], ["light", lit(light)], ["posture", posturePhrase], ["palette", p.palette?.[palette] ?? ""]];
   if (state.view === "story-designer") {
     // A story opens on its setting, then what it is made of: "a floor of rain on glass heavy with moquette".
     const SETTING = { wall: "a wall", floor: "a floor", table: "a tabletop", costume: "a costume", sky: "a sky", page: "a page" };
-    return [["setting", `${SETTING[scene]} of ${subject}`], ["light", lit(light)],
+    return [["setting", `${SETTING[scene]} of ${subject}`], ["light", lit(light)], ["posture", posturePhrase],
       ["wear", p.wear[wear]], ["palette", p.palette?.[palette] ?? ""], ["trace", p.trace[trace]], ["moment", p.beat[beat]], ["lens", p.lens[lens]]];
   }
-  return [["subject", `${vocab.formats[format].lead} ${subject}`], ["scale", phrase("scale", scale)], ["light", lit(light)],
+  return [["subject", `${vocab.formats[format].lead} ${subject}`], ["scale", phrase("scale", scale)], ["light", lit(light)], ["posture", posturePhrase],
     ["wear", [p.wear[wear], ...qualities(vocab, state.layers)].join(", ")], ["process", phrase("process", process)], ["palette", phrase("palette", palette)],
     ["scene", phrase("scene", scene)], ["lens", phrase("lens", lens)]];
 }
 
+/** Resolve the active --sref URL and style weight (or empty when none selected). */
+function resolveSref(vocab, state) {
+  const key = state.params.sref;
+  if (!key || !vocab.styleRefs?.[key]) return { url: "", sw: 250 };
+  const ref = vocab.styleRefs[key];
+  const firstSlug = state.layers[0]?.material?.slug || "vellum";
+  const url = key === "self" ? `https://texture.website/${firstSlug}.png` : ref.url;
+  const sw = state.params.sw ?? ref.sw ?? 250;
+  return { url, sw };
+}
+
 /** The parameters a prompt ends with: the format's, then each pivot that is set. */
 function parameters(vocab, state) {
-  const { chaos, weird, stylize, seed, raw, sref } = state.params;
+  const { chaos, weird, stylize, seed, raw, v82 } = state.params;
   const no = state.exclude ? `${NO}, ${state.exclude}` : NO;
+  const { url: srefUrl, sw } = resolveSref(vocab, state);
   return [vocab.formats[state.ladders.format].params, no,
     chaos ? `--chaos ${chaos}` : "", weird ? `--weird ${weird}` : "", stylize !== null && stylize !== 100 ? `--stylize ${stylize}` : "",
-    raw ? "--raw" : "", sref ? "--sref random" : "", seed !== null ? `--seed ${seed}` : ""].filter(Boolean).join(" ");
+    raw ? "--raw" : "", srefUrl ? `--sref ${srefUrl} --sw ${sw}` : "", v82 ? "--v 8.2" : "", seed !== null ? `--seed ${seed}` : ""].filter(Boolean).join(" ");
 }
 
 function prompts(vocab, state) {
   const parts = anatomy(vocab, state).map(([, text]) => text).filter(Boolean);
-  return { midjourney: `${parts.join(", ")} ${parameters(vocab, state)}`, plain: `${parts.join(", ").replace(/::\d/g, "").replace(/[{}]/g, "")}.` };
+  const { url: srefUrl, sw } = resolveSref(vocab, state);
+  return {
+    midjourney: `${parts.join(", ")} ${parameters(vocab, state)}`,
+    plain: `${parts.join(", ").replace(/::\d/g, "").replace(/[{}]/g, "")}.`,
+    srefFlag: srefUrl ? `--sref ${srefUrl} --sw ${sw}` : "",
+  };
 }
 
 /** The line daily.js builds. Scale is in the mode, so the look survives the trip. */
@@ -524,18 +546,50 @@ function paintLive(vocab, state, slotKey) {
   drawStage(vocab, state);
 }
 
-/** The phone panel's sentence, its line, and its two actions. The studio holds the rest. */
-function drawPanel(vocab, state, onStep, onCycleView) {
+/** The phone panel's sentence, its line, style-ref/posture dock, and actions. The studio holds the rest. */
+function drawPanel(vocab, state, onStep, onCycleView, onParam) {
   const prompt = $(".day-prompt");
   const actions = $(".panel-actions");
   const lineHost = $(".panel-line");
+  const dock = $(".prompt-dock");
   if (!prompt || !actions) return;
-  const { midjourney, plain } = prompts(vocab, state);
+  const { midjourney, plain, srefFlag } = prompts(vocab, state);
   prompt.hidden = false;
   prompt.textContent = plain;
   if (lineHost && onStep) {
     lineHost.hidden = false;
     lineHost.replaceChildren(spwLineNode(vocab, state, onStep, onCycleView));
+  }
+  if (dock && onParam && vocab.styleRefs && vocab.postures) {
+    dock.hidden = false;
+    const srefButtons = [
+      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(!state.params.sref), onclick: () => onParam({ sref: null, sw: null }) }, ["off"]),
+      ...Object.entries(vocab.styleRefs).map(([key, ref]) => node("button", {
+        type: "button", class: "dock-chip", "aria-pressed": String(state.params.sref === key), title: ref.note,
+        onclick: () => onParam({ sref: state.params.sref === key ? null : key }),
+      }, [`${ref.sigil} ${ref.label}`])),
+    ];
+    const postureButtons = [
+      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(!state.posture), onclick: () => onParam({ posture: null }) }, ["plain"]),
+      ...Object.entries(vocab.postures).map(([key, p]) => node("button", {
+        type: "button", class: "dock-chip", "aria-pressed": String(state.posture === key), title: p.phrase,
+        onclick: () => onParam({ posture: state.posture === key ? null : key }),
+      }, [`${p.sigil} ${p.label}`])),
+    ];
+    const curSw = state.params.sw ?? (state.params.sref ? vocab.styleRefs[state.params.sref]?.sw : 250) ?? 250;
+    const swSteps = [100, 250, 500, 750];
+    const detSeed = (hash(`${spwLine(state)}|${state.posture ?? ""}|${state.params.sref ?? ""}`) % 4294967294) + 1;
+    const flagButtons = [
+      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.sw !== null), title: "Cycle --sw style weight", onclick: () => onParam({ sw: String(swSteps[(swSteps.indexOf(curSw) + 1) % swSteps.length]), ...(state.params.sref ? {} : { sref: "self" }) }) }, [`--sw ${curSw}`]),
+      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.raw), title: "Toggle --raw", onclick: () => onParam({ raw: state.params.raw ? null : "1" }) }, ["--raw"]),
+      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.v82), title: "Pin --v 8.2", onclick: () => onParam({ v: state.params.v82 ? null : "8.2" }) }, ["--v 8.2"]),
+      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.seed !== null), title: "Lock deterministic --seed from this material line", onclick: () => onParam({ seed: state.params.seed !== null ? null : String(detSeed) }) }, [state.params.seed !== null ? `--seed ${state.params.seed}` : "--seed"]),
+    ];
+    dock.replaceChildren(
+      node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["sref"]), ...srefButtons]),
+      node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["posture"]), ...postureButtons]),
+      node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["mj"]), ...flagButtons]),
+    );
   }
   const studio = node("button", {
     type: "button",
@@ -552,7 +606,11 @@ function drawPanel(vocab, state, onStep, onCycleView) {
     },
   }, [document.body.classList.contains("studio-open") ? "picture" : "studio"]);
   actions.hidden = false;
-  actions.replaceChildren(copyButton("copy prompt", midjourney), studio);
+  actions.replaceChildren(
+    copyButton("copy Midjourney", midjourney),
+    ...(srefFlag ? [copyButton("copy --sref", srefFlag)] : []),
+    studio,
+  );
 }
 
 /** What a ladder's current word adds to the sentence, said beside it. */
@@ -636,8 +694,9 @@ function learn(id) { try { const tried = learned(); tried.add(id); localStorage.
 function forget() { try { localStorage.removeItem(LEARNED); } catch { /* nothing kept */ } }
 
 function pivotValue(state, id) {
-  return { chaos: state.params.chaos, weird: state.params.weird, stylize: state.params.stylize, seed: state.params.seed,
-    raw: state.params.raw ? "on" : null, sref: state.params.sref ? "on" : null, permute: state.perm, weigh: state.weigh ? "on" : null,
+  return { chaos: state.params.chaos, weird: state.params.weird, stylize: state.params.stylize, seed: state.params.seed, sw: state.params.sw,
+    raw: state.params.raw ? "on" : null, v82: state.params.v82 ? "8.2" : null, sref: state.params.sref, posture: state.posture,
+    permute: state.perm, weigh: state.weigh ? "on" : null,
     tile: state.ladders.format === "tile" ? "on" : null, exclude: state.exclude || null,
     lens: state.ladders.lens !== "none" ? state.ladders.lens : null }[id] ?? null;
 }
@@ -691,8 +750,16 @@ function applyPivot(vocab, state, url, p) {
     if (next) q.set("perm", next); else q.delete("perm");
   } else if (p.id === "weigh" || p.id === "raw") {
     if (q.has(p.id)) q.delete(p.id); else q.set(p.id, "1");
+  } else if (p.id === "v82") {
+    if (q.get("v") === "8.2") q.delete("v"); else q.set("v", "8.2");
   } else if (p.id === "sref") {
-    if (q.has("sref")) q.delete("sref"); else q.set("sref", "random");
+    const keys = Object.keys(vocab.styleRefs ?? { self: 1, random: 1 });
+    const next = keys[keys.indexOf(state.params.sref) + 1];
+    if (next) q.set("sref", next); else q.delete("sref");
+  } else if (p.id === "posture") {
+    const keys = Object.keys(vocab.postures ?? {});
+    const next = keys[keys.indexOf(state.posture) + 1];
+    if (next) q.set("posture", next); else q.delete("posture");
   } else if (p.id === "seed") {
     q.set("seed", String(Math.floor(Math.random() * 4294967295)));
   } else if (p.id === "lens") {
@@ -1043,7 +1110,14 @@ async function main() {
       history.replaceState(null, "", url);
       render(key);
     });
-    drawPanel(vocab, state, onSlot, onCycleView);
+    drawPanel(vocab, state, onSlot, onCycleView, (changes) => {
+      for (const [k, value] of Object.entries(changes)) {
+        if (value == null) url.searchParams.delete(k);
+        else url.searchParams.set(k, value);
+      }
+      history.replaceState(null, "", url);
+      render();
+    });
     drawLayerBar(vocab, state, url, () => {
       history.replaceState(null, "", url);
       render();

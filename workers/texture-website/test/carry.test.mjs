@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { carriedShell } from '../carry.mjs';
 import { assertIconPng } from '../../lib/png.js';
-import { CLASSES, FORMATS, LADDERS, MATERIALS, PHRASES, PIVOTS, RELATIONS, TECHNIQUES, VIEWS, slug } from '../src/vocabulary.js';
+import { CLASSES, FORMATS, LADDERS, MATERIALS, PHRASES, PIVOTS, POSTURES, RELATIONS, STYLE_REFS, TECHNIQUES, VIEWS, slug } from '../src/vocabulary.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
 
 const root = path.dirname(fileURLToPath(new URL('../wrangler.jsonc', import.meta.url)));
@@ -56,6 +56,8 @@ test('the page carries scripts-off pivot links, visual catalog swatches, layer c
   assert.ok(page.includes('data-catalog-search'), 'catalog instant search');
   assert.ok(page.includes('href="/fonts.css"'), 'carried editorial and mono faces');
   assert.ok(existsSync(path.join(assets, 'fonts.css')), 'fonts.css carried');
+  assert.ok(page.includes('class="prompt-dock"'), 'style ref and posture dock');
+  assert.ok(Object.keys(STYLE_REFS).includes('self') && Object.keys(POSTURES).includes('potential'), 'curated style refs and optical postures');
   assert.ok(page.includes('class="pivot-link"'), 'scripts-off pivot links');
   assert.ok(page.includes('loading="lazy"'), 'lazy swatch thumbnails');
   assert.doesNotMatch(page, /\sstyle=|<style|<script>|\son[a-z]+=/i, 'no inline style, script or handler');
