@@ -1,26 +1,26 @@
 // Written by workers/factshift-center/carry-shell.mjs from assets/ and version.json; do not edit by hand.
 // check-workers runs it with --check, so a refreshed snapshot without a fresh carry fails.
-export const SNAPSHOT = Object.freeze({"revision":"72c9c76","snapshot":"2026-12-02"});
+export const SNAPSHOT = Object.freeze({"revision":"fff0858","snapshot":"2026-12-02"});
 
 export const SNAPSHOT_FILES = Object.freeze([
   "/",
   "/_spwashi@/",
-  "/assets/edges-xcEFYNWI.js",
-  "/assets/index-ad9Q0ILe.js",
+  "/assets/edges-dOEefMYj.js",
   "/assets/index-ckdzOb40.css",
-  "/assets/keystrokes-MuZ4Xf7c.js",
+  "/assets/index-gxzLdvgb.js",
+  "/assets/keystrokes-0QcEN5ai.js",
   "/assets/main-_qtzgt2L.css",
-  "/assets/main-goBSRKOh.js",
-  "/assets/mode-mapfilter-OUN3fpMv.js",
-  "/assets/mutex-feed-zJUvA4Rt.js",
-  "/assets/nodes-rHXpeH1p.js",
-  "/assets/pipeline-hFHCcY8o.js",
+  "/assets/main-K4rVJDyP.js",
+  "/assets/mode-mapfilter-pTe_mU6S.js",
+  "/assets/mutex-feed-gxP-zD9q.js",
+  "/assets/nodes-lrX8d1D5.js",
+  "/assets/pipeline-J7juutQH.js",
   "/assets/rects-jqUOT9M5.js",
-  "/assets/reinit-fY0IR5Yf.js",
+  "/assets/reinit-oVMx4umB.js",
   "/assets/sounds/bonk.mp3",
+  "/assets/spwashi@-fAc8UUW6.js",
   "/assets/spwashi@-g0YoMZaz.css",
-  "/assets/spwashi@-x7kREl7m.js",
-  "/assets/workbench-adapter-1U9W1uHF.js",
+  "/assets/workbench-adapter-NQVMIWgV.js",
   "/branding/icon-180.png",
   "/branding/icon-192.png",
   "/branding/icon-32.png",

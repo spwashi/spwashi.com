@@ -209,9 +209,10 @@ contents = #[
 ^"sliced_handoffs"{
   ~#note: "Bounded single-operation slices prepared by this prime. Execute one per patch."
   s1_expressive_forms_gate = .{
-    owner = `@line_forms + @line_slots`
-    move = `Relax the pre-brace guard on top-level ~> paths in line-forms.ts so splitTop(text, "~>") admits container morphisms ([ket] ~> [bra], {prepare} ~> {evolve[t]} ~> {measure}), add top-level container crawl splitting for {a}.{b}.{c}, and include '(' in isBlockForm() so nested scene-led expressions lay out as blocks.`
-    check = `workers/factshift-center/app/src/js/modes/spw/line-forms.test.ts`
+    status = `landed (app fff0858)`
+    owner = `@line_forms + @line_slots + @line_anatomy`
+    move = `Relax the pre-brace guard on top-level ~> paths in line-forms.ts so splitTop(text, "~>") admits container morphisms ([ket] ~> [bra], {prepare} ~> {evolve[t]} ~> {measure}) while keeping outer ~ compounds first, add tight top-level container crawl splitting for {a}.{b}.{c}, and include '(' in isBlockForm() so nested scene-led expressions lay out as blocks.`
+    check = `workers/factshift-center/app/test/line-forms.test.mjs`
   }[reg=facet]
   s2_coreference_and_spans = .{
     owner = `@line_anatomy + @identity_pins`
@@ -284,4 +285,5 @@ contents = #[
 
 ^"stream"{
   >>[2026-12-02 09:42] prime — reframed particle animism away from a four-model table toward intrinsic valences, composable membranes, catalysts, and phase regimes (#padi-001); staged non-monoculture mathematical and scientific forms across wordless, lens-led, operator-headed, perspectival, morphism, and crawl shapes (#padi-002, #padi-005); mapped five operational ceilings across line-forms.ts, line-anatomy.ts, line-joints.ts, and germs (#padi-003, #padi-004); defined four bounded slices and four harvestable wonders.
+  >>[2026-12-02 12:05] landed — s1_expressive_forms_gate (app fff0858): top-level container ~> paths, tight . container crawls linked by accesses, and nested '(' scene block detection live and carried into workers/factshift-center; s2_coreference_and_spans is next.
 }[reg=facet]
