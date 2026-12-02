@@ -73,6 +73,13 @@ test('the prompt is film language with Midjourney\'s parameters, and the plain p
   assert.equal(plain, 'close-up shot of a laminated folio, subject on the left third, 85mm lens, shallow depth of field, warm practical lamplight, key light from the left, vellum surfaces, cinematic film still');
   assert.equal(midjourney, `${plain} --ar 239:100 --sref https://texture.website/vellum.png --sw 250 --no text, letters, logo, watermark`);
   assert.doesNotMatch(plain, /--/);
+  // Superliminal posture, curated style reference, and Midjourney v8.2/raw/seed flags roundtrip through the address.
+  const styled = readShot('/a-sealed-teal-egg', '?shot=close-up&posture=potential&sref=teal-glass&sw=350&stylize=250&raw=1&v=8.2&seed=1', DAY);
+  const styledPrompt = promptOf(styled);
+  assert.match(styledPrompt.plain, /translucent refraction/);
+  assert.match(styledPrompt.midjourney, /--sref https:\/\/texture\.website\/stained-glass\.png --sw 350 --stylize 250 --raw --v 8\.2 --seed \d+/);
+  const styledAgain = readShot(...addressOf(styled).split('?').map((part, i) => (i ? `?${part}` : part)), DAY);
+  assert.deepEqual({ ...styledAgain, day: '' }, { ...styled, day: '' });
 });
 
 test('every word of every ladder writes Spw lines that read whole on both readers, with no // in them', () => {

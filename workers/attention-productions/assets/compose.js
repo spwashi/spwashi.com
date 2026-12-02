@@ -3,7 +3,7 @@
 // the viewfinder draws. Pure, with no DOM: the carry renders the page's first
 // frame with it, the page (assets/attention.js) redraws with it, and the tests
 // read it. Copied byte for byte into assets/ by carry.mjs.
-import { DEFAULT_SUBJECT, LADDERS, LIGHT_DIRECTIONS, MATERIAL_OFFER, NEAR, NO, PHRASES, RATIOS, SHAPES, STYLE_WEIGHT, TEMPO } from "./vocabulary.js";
+import { DEFAULT_SUBJECT, LADDERS, LIGHT_DIRECTIONS, MATERIAL_OFFER, MJ_STEPS, NEAR, NO, PHRASES, POSTURES, RATIOS, SHAPES, STYLE_REFS, STYLE_WEIGHT, TEMPO } from "./vocabulary.js";
 import { MATERIALS, PALETTES, RELATIONS, SURFACE, SURFACE_PHRASES } from "./materials.js";
 import { ABSENT, nearWord } from "../../lib/near-word.js";
 
@@ -125,6 +125,17 @@ export function readShot(pathname, search, today) {
     if (near && near.how !== "exact") shot.read.push({ key, ...near });
     shot[key] = near?.word ?? null;
   }
+  const postureKey = slug(params.get("posture"));
+  if (postureKey && Object.hasOwn(POSTURES, postureKey)) { shot.posture = postureKey; shot.named = true; }
+  const srefKey = slug(params.get("sref"));
+  if (srefKey && Object.hasOwn(STYLE_REFS, srefKey)) { shot.sref = srefKey; shot.named = true; }
+  const swNum = Number.parseInt(params.get("sw") ?? "", 10);
+  if (Number.isFinite(swNum)) { shot.sw = Math.min(1000, Math.max(0, swNum)); shot.named = true; }
+  const styNum = Number.parseInt(params.get("stylize") ?? "", 10);
+  if (Number.isFinite(styNum)) { shot.stylize = Math.min(1000, Math.max(0, styNum)); shot.named = true; }
+  if (params.has("raw")) { shot.raw = true; shot.named = true; }
+  if (params.get("v") === MJ_STEPS.version) { shot.v = MJ_STEPS.version; shot.named = true; }
+  if (params.has("seed")) { shot.lockSeed = true; shot.named = true; }
   return shot;
 }
 
@@ -134,12 +145,27 @@ export function addressOf(shot) {
   if (shot.material) query.push(`material=${shot.material.slug}`);
   for (const key of SURFACE_KEYS) if (shot[key]) query.push(`${key}=${slug(shot[key])}`);
   if (shot.tempo !== TEMPO.rest) query.push(`tempo=${shot.tempo}`);
+  if (shot.posture && Object.hasOwn(POSTURES, shot.posture)) query.push(`posture=${shot.posture}`);
+  if (shot.sref && Object.hasOwn(STYLE_REFS, shot.sref)) query.push(`sref=${shot.sref}`);
+  if (Number.isFinite(shot.sw)) query.push(`sw=${shot.sw}`);
+  if (Number.isFinite(shot.stylize) && shot.stylize !== 100) query.push(`stylize=${shot.stylize}`);
+  if (shot.raw) query.push("raw=1");
+  if (shot.v === MJ_STEPS.version) query.push(`v=${MJ_STEPS.version}`);
+  if (shot.lockSeed) query.push("seed=1");
   const layers = layersStanding(shot);
   if (layers) return `${layerPath(layers)}?${query.join("&")}`;
   const path = shot.subject === DEFAULT_SUBJECT ? "" : slug(shot.subject);
   // A subject the path cannot hold as written also travels as subject=, so a link keeps it exactly.
   if (path && path.replace(/-/g, " ") !== shot.subject) query.push(`subject=${encodeURIComponent(shot.subject)}`);
   return `/${path}?${query.join("&")}`;
+}
+
+/** Deterministic 32-bit FNV-1a Midjourney --seed derived from the shot's Spw structure. */
+export function shotSeedOf(shot) {
+  let h = 0x811c9dc5;
+  const text = `${shot.subject}|${shot.shot}|${shot.lens}|${shot.light}|${shot.from}|${shot.ratio}|${shot.material?.slug ?? ""}|${shot.posture ?? ""}|${shot.sref ?? ""}`;
+  for (const ch of text) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return (h % 4294967294) + 1;
 }
 
 /** The surfaces, in texture.website's words: "weathered vellum surfaces", or "worn surfaces" with no material named. */
@@ -151,6 +177,7 @@ function surfaceOf(shot) {
 
 /** The prompt as a sentence, for any model, and with Midjourney's parameters. */
 export function promptOf(shot) {
+  const posture = shot.posture ? POSTURES[shot.posture]?.phrase ?? "" : "";
   const sentence = [
     `${PHRASES.shot[shot.shot]} of ${shot.subject}`,
     PHRASES.focus[shot.focus],
@@ -158,13 +185,30 @@ export function promptOf(shot) {
     PHRASES.light[shot.light],
     PHRASES.from[shot.from],
     PHRASES.move[shot.move],
+    posture,
     surfaceOf(shot),
     shot.process ? SURFACE_PHRASES.process[shot.process] : "",
     shot.palette ? SURFACE_PHRASES.palette[shot.palette] : "",
     "cinematic film still",
   ].filter(Boolean).join(", ");
-  const sref = shot.material ? ` --sref https://texture.website/${shot.material.slug}.png ${STYLE_WEIGHT}` : "";
-  return { plain: sentence, midjourney: `${sentence} --ar ${RATIOS[shot.ratio].ar}${sref} ${NO}` };
+  const ref = shot.sref ? STYLE_REFS[shot.sref] : null;
+  const srefList = [];
+  if (shot.material) srefList.push(`https://texture.website/${shot.material.slug}.png`);
+  if (ref && !srefList.includes(ref.url)) srefList.push(ref.url);
+  const swValue = Number.isFinite(shot.sw) ? shot.sw : ref ? ref.sw : 250;
+  const swFlag = srefList.length ? (swValue === 250 && !Number.isFinite(shot.sw) && !ref ? STYLE_WEIGHT : `--sw ${swValue}`) : "";
+  const seed = shotSeedOf(shot);
+  const params = [
+    `--ar ${RATIOS[shot.ratio].ar}`,
+    srefList.length ? `--sref ${srefList.join(" ")}` : "",
+    swFlag,
+    Number.isFinite(shot.stylize) && shot.stylize !== 100 ? `--stylize ${shot.stylize}` : "",
+    shot.raw ? "--raw" : "",
+    shot.v === MJ_STEPS.version ? `--v ${MJ_STEPS.version}` : "",
+    shot.lockSeed ? `--seed ${seed}` : "",
+    NO,
+  ].filter(Boolean).join(" ");
+  return { plain: sentence, midjourney: `${sentence} ${params}`, sref: srefList.join(" "), seed };
 }
 
 const under = (word) => String(word).replace(/ /g, "_");
@@ -408,7 +452,10 @@ export function geometryOf(shot, focusDepth = SUBJECT_DEPTH, { at = null, lightA
     focus: { x: round(px), y: round(py), r: round(Math.max(26, unit * 0.32)) },
     sheets,
     points: POINTS.map(([u, v]) => ({ x: round(subject.x + subject.w * u), y: round(subject.y + subject.h * v), r: round(Math.max(3, unit * 0.035)) })),
-    bokeh: BOKEH.map(([u, v], i) => ({ x: round(fx + fw * u), y: round(fy + fh * v), rx: round(unit * (0.07 + (i % 3) * 0.025)), ry: round(unit * (0.07 + (i % 3) * 0.025) * (lens.flare ? 1.7 : 1)), on: lens.blur >= 1 })),
+    bokeh: BOKEH.map(([u, v], i) => {
+      const r = unit * (0.064 * 1.618 ** ((i % 3) * 0.45));
+      return { x: round(fx + fw * u), y: round(fy + fh * v), rx: round(r), ry: round(r * (lens.flare ? 1.7 : 1)), on: lens.blur >= 1 };
+    }),
     flare: { y: round(py), on: Boolean(lens.flare) },
     light: { cx: round(lx), cy: round(ly), r: round(Math.max(fw, fh) * (backlit ? 0.45 : 0.95)), key: light.key, fill: light.fill, second: light.second ?? light.key },
     // The lamp a hand can drag: where the light falls from, held just inside the frame; behind the subject, just above it.

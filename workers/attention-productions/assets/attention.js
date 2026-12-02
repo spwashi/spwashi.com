@@ -4,7 +4,7 @@
 // shot and its links still lead to each word's address.
 import { readNote } from "/lib/near-word.js";
 import { FIRST_SHOT, SUBJECT_DEPTH, addressOf, beatHrefOf, canvasHrefOf, dayShot, expressionHtml, stepKey, stepShot, cornersOf, geometryOf, nearestFocus, nearestFrom, nearestSheet, promptOf, readShot, slug, slotText, spwOf, tempoAt, tempoOf, textureHrefOf, textureReturnOf, paletteFilterOf, SURFACE_KEYS } from "/compose.js";
-import { DEFAULT_SUBJECT, LADDERS, SHAPES, TEMPO } from "/vocabulary.js";
+import { DEFAULT_SUBJECT, LADDERS, MJ_STEPS, SHAPES, STYLE_REFS, TEMPO } from "/vocabulary.js";
 import { hasSetRing, mountSetRing, nearestSeed, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch, wasPinch } from "/pinch.js";
 import { mountTextScale } from "/text-scale.js";
@@ -120,9 +120,31 @@ function rackFocus() {
 
 /** Write the shot everywhere it shows: the drawing, the prompt, the lines, the address, the words. */
 function render() {
-  const { midjourney, plain } = promptOf(shot);
+  const { midjourney, plain, sref, seed } = promptOf(shot);
   $("prompt").textContent = midjourney;
   $("plain").textContent = plain;
+  const dock = $("mj-dock");
+  if (dock) {
+    for (const btn of dock.querySelectorAll("button[data-sref]")) {
+      btn.setAttribute("aria-pressed", String((shot.sref ?? "") === btn.dataset.sref));
+    }
+    for (const btn of dock.querySelectorAll("button[data-posture]")) {
+      btn.setAttribute("aria-pressed", String((shot.posture ?? "") === btn.dataset.posture));
+    }
+    const refDef = shot.sref ? STYLE_REFS[shot.sref] : null;
+    const swVal = Number.isFinite(shot.sw) ? shot.sw : refDef ? refDef.sw : 250;
+    const swBtn = $("mj-sw");
+    if (swBtn) { swBtn.textContent = `--sw ${swVal}`; swBtn.setAttribute("aria-pressed", String(Number.isFinite(shot.sw))); }
+    const styVal = Number.isFinite(shot.stylize) ? shot.stylize : 100;
+    const styBtn = $("mj-stylize");
+    if (styBtn) { styBtn.textContent = `--s ${styVal}`; styBtn.setAttribute("aria-pressed", String(styVal !== 100)); }
+    $("mj-raw")?.setAttribute("aria-pressed", String(Boolean(shot.raw)));
+    $("mj-v82")?.setAttribute("aria-pressed", String(shot.v === MJ_STEPS.version));
+    const seedBtn = $("mj-seed");
+    if (seedBtn) { seedBtn.setAttribute("aria-pressed", String(Boolean(shot.lockSeed))); seedBtn.textContent = shot.lockSeed ? `--seed ${seed}` : "--seed"; }
+  }
+  const srefCopy = $("copy-sref");
+  if (srefCopy) srefCopy.disabled = !sref;
   paintExpr();
   $("vf-desc").textContent = plain;
   $("shot-label").textContent = shot.named ? "Your shot" : "Today's shot";
@@ -539,6 +561,40 @@ function wire() {
   $("copy-mj")?.addEventListener("click", (event) => copyWithReceipt(event.currentTarget, promptOf(shot).midjourney));
   $("copy-plain")?.addEventListener("click", (event) => copyWithReceipt(event.currentTarget, promptOf(shot).plain));
   $("copy-spw")?.addEventListener("click", (event) => copyWithReceipt(event.currentTarget, spwOf(shot)));
+  $("copy-sref")?.addEventListener("click", (event) => {
+    const { sref } = promptOf(shot);
+    if (!sref) return;
+    const refDef = shot.sref ? STYLE_REFS[shot.sref] : null;
+    const sw = Number.isFinite(shot.sw) ? shot.sw : refDef ? refDef.sw : 250;
+    copyWithReceipt(event.currentTarget, `--sref ${sref} --sw ${sw}`);
+  });
+  $("mj-dock")?.addEventListener("click", (event) => {
+    const srefBtn = event.target.closest?.("button[data-sref]");
+    if (srefBtn) {
+      const next = srefBtn.dataset.sref || undefined;
+      commit({ sref: next, ...(next ? {} : { sw: undefined }) });
+      return;
+    }
+    const posBtn = event.target.closest?.("button[data-posture]");
+    if (posBtn) {
+      commit({ posture: posBtn.dataset.posture || undefined });
+      return;
+    }
+  });
+  $("mj-sw")?.addEventListener("click", () => {
+    const cur = Number.isFinite(shot.sw) ? shot.sw : 250;
+    const idx = MJ_STEPS.sw.indexOf(cur);
+    commit({ sw: MJ_STEPS.sw[(idx + 1) % MJ_STEPS.sw.length] });
+  });
+  $("mj-stylize")?.addEventListener("click", () => {
+    const cur = Number.isFinite(shot.stylize) ? shot.stylize : 100;
+    const idx = MJ_STEPS.stylize.indexOf(cur);
+    const next = MJ_STEPS.stylize[(idx + 1) % MJ_STEPS.stylize.length];
+    commit({ stylize: next === 100 ? undefined : next });
+  });
+  $("mj-raw")?.addEventListener("click", () => commit({ raw: shot.raw ? undefined : true }));
+  $("mj-v82")?.addEventListener("click", () => commit({ v: shot.v === MJ_STEPS.version ? undefined : MJ_STEPS.version }));
+  $("mj-seed")?.addEventListener("click", () => commit({ lockSeed: shot.lockSeed ? undefined : true }));
   $("roll-shot")?.addEventListener("click", () => {
     const next = {};
     for (const [key, words] of Object.entries(LADDERS)) {

@@ -173,11 +173,32 @@ async function page(c, v) {
         <div class="slip">
           <p class="prompt"><code id="prompt">${escapeHtml(midjourney)}</code></p>
           <div class="expr" id="expr">${c.expressionHtml(shot)}</div>
+          <div class="mj-dock" id="mj-dock" aria-label="Style references, optical postures, and Midjourney flags">
+            <div class="mj-row" role="group" aria-label="Style references">
+              <span class="act-label">sref</span>
+              <button type="button" data-sref="" aria-pressed="true">auto</button>
+              ${Object.entries(v.STYLE_REFS).map(([key, ref]) => `<button type="button" data-sref="${escapeHtml(key)}" aria-pressed="false" title="${escapeHtml(ref.note)}">${escapeHtml(`${ref.sigil} ${ref.label}`)}</button>`).join("")}
+            </div>
+            <div class="mj-row" role="group" aria-label="Optical posture">
+              <span class="act-label">posture</span>
+              <button type="button" data-posture="" aria-pressed="true">plain</button>
+              ${Object.entries(v.POSTURES).map(([key, p]) => `<button type="button" data-posture="${escapeHtml(key)}" aria-pressed="false" title="${escapeHtml(p.phrase)}">${escapeHtml(`${p.sigil} ${p.label}`)}</button>`).join("")}
+            </div>
+            <div class="mj-row" role="group" aria-label="Midjourney flags">
+              <span class="act-label">mj</span>
+              <button type="button" id="mj-sw" title="Cycle --sw style weight">--sw 250</button>
+              <button type="button" id="mj-stylize" title="Cycle --stylize">--s 100</button>
+              <button type="button" id="mj-raw" aria-pressed="false" title="Toggle --raw for closer literal wording">--raw</button>
+              <button type="button" id="mj-v82" aria-pressed="false" title="Toggle --v 8.2">--v 8.2</button>
+              <button type="button" id="mj-seed" aria-pressed="false" title="Lock deterministic --seed from this shot">--seed</button>
+            </div>
+          </div>
           <div class="slip-actions">
             <div class="act-group" role="group" aria-labelledby="act-copy"><span class="act-label" id="act-copy">copy</span>
               <button type="button" id="copy-mj">Midjourney</button>
               <button type="button" id="copy-plain">Plain</button>
               <button type="button" id="copy-spw">Spw</button>
+              <button type="button" id="copy-sref" title="Copy --sref parameter">sref</button>
             </div>
             <div class="act-group" role="group" aria-labelledby="act-shot"><span class="act-label" id="act-shot">shot</span>
               <button type="button" id="undo-shot" aria-keyshortcuts="Meta+Z Control+Z" title="The shot before this one (⌘Z)" disabled>↶ undo</button>

@@ -140,6 +140,34 @@ export const NO = "--no text, letters, logo, watermark";
 /** How strongly a material's image steers the look, as texture.website's starters write it. */
 export const STYLE_WEIGHT = "--sw 250";
 
+/** Superliminal Spw optical postures: operators and braces translated into framing and light cues, never printed glyphs. */
+export const POSTURES = Object.freeze({
+  frame: { sigil: "#", label: "frame", phrase: "crisp architectural framing, pinned edges, composed boundary" },
+  potential: { sigil: "~", label: "hold", phrase: "translucent refraction, faint interior glow, held atmosphere" },
+  probe: { sigil: "?", label: "probe", phrase: "directional aperture light, subtle optical inspection" },
+  action: { sigil: "!", label: "strike", phrase: "decisive focal contact, crisp threshold step, kinetic clarity" },
+  integration: { sigil: "^", label: "stack", phrase: "layered laminated depth, folded structural canopy" },
+  conduit: { sigil: "<>", label: "pass", phrase: "directional doorway vector, warm light projecting across rooms" },
+});
+
+/** Curated sibling style references (fetchable texture.website tiles + random discovery) paired with Spw postures. */
+export const STYLE_REFS = Object.freeze({
+  vellum: { label: "vellum", sigil: "#", url: "https://texture.website/vellum.png", sw: 250, note: "pinned studio paper" },
+  "teal-glass": { label: "teal glass", sigil: "~", url: "https://texture.website/stained-glass.png", sw: 300, note: "refracted teal and amber" },
+  "tide-sand": { label: "tide sand", sigil: "=", url: "https://texture.website/tide-ripples-in-sand.png", sw: 220, note: "rhythmic harbor lines" },
+  "riso-ink": { label: "riso ink", sigil: "*", url: "https://texture.website/risograph-ink.png", sw: 280, note: "print grain and registration" },
+  brocade: { label: "brocade", sigil: "&", url: "https://texture.website/brocade.png", sw: 320, note: "woven sheen on dark ground" },
+  kintsugi: { label: "kintsugi", sigil: "^", url: "https://texture.website/kintsugi.png", sw: 260, note: "gold-joined ceramic seams" },
+  random: { label: "random", sigil: "?", url: "random", sw: 250, note: "draw a new Midjourney style code" },
+});
+
+/** Midjourney tuning steps exposed in the prompt bar. */
+export const MJ_STEPS = Object.freeze({
+  sw: [100, 250, 500, 750],
+  stylize: [50, 100, 250, 750],
+  version: "8.2",
+});
+
 /** Where each Midjourney parameter used here is documented. Parameters change between versions. */
 export const SOURCES = Object.freeze({
   aspect: "https://docs.midjourney.com/aspect-ratios",

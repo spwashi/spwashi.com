@@ -141,6 +141,11 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 .take-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 0.55rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 0.72rem/1 var(--mono); cursor: pointer; }
 .take-chip:hover { color: var(--ink); border-color: var(--ink); }
 .take-chip[aria-current="true"] { background: color-mix(in srgb, var(--lime) 18%, transparent); border-color: var(--lime); color: var(--ink); }
+.mj-dock { display: grid; gap: 0.35rem; margin: 0.55rem 0 0.65rem; padding: 0.55rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--well) 70%, transparent); }
+.mj-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.28rem; }
+.mj-row button { display: inline-flex; align-items: center; min-height: 26px; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 0.72rem/1 var(--mono); cursor: pointer; }
+.mj-row button:hover { color: var(--ink); border-color: var(--ink); }
+.mj-row button[aria-pressed="true"] { color: var(--ground); background: var(--lime); border-color: var(--lime); }
 .surface-select { min-height: 30px; max-width: 13rem; padding: 0 0.55rem; border: 1px solid var(--line); border-radius: 999px; background: var(--well); color: var(--ink); font: 0.78rem/1 inherit; cursor: pointer; }
 .surface-select:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .expr .line { display: block; }
@@ -213,6 +218,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 :root[data-still] .label,
 :root[data-still] .note,
 :root[data-still] .subject-bar,
+:root[data-still] .mj-dock,
 :root[data-still] .slip-actions,
 :root[data-still] .more,
 :root[data-still] .takes,
