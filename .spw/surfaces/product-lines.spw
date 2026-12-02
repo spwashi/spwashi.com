@@ -302,6 +302,60 @@ product_lines: .{
    next_step = `Expand collaborative case studies and upstream CLI tooling integration.`
   }[reg=facet]
  }[reg=facet]
+ pfp_drops = .{
+  pitch = `Small-batch avatar editions and commissioned profile kits — a visual handle for creators, streamers, bot builders, and tabletop players that carries one coherent studio world instead of stock icons.`
+  feature_shape = `Two shapes: numbered seasonal PFP drops aligned to the 13th/26th close, and custom PFP + identity kits (portrait/mark, stream or profile banner, matching tealstripesvibes.com palette seed, and optional /tools/character-sheet/ card).`
+  collectible_unit = `A numbered avatar edition, a custom profile kit, or a palette-paired character card.`
+  audience_primary = illustrator
+  audience_bridge = #[
+   `streamers and community members read it as a wearable studio mark`,
+   `bot and tool builders read it as an unmistakable agent or project face`,
+   `collectors read it as a small-batch edition alongside physical folios`
+  ][reg=set]
+  integration_contract = .{
+   audience = `creators, streamers, indie devs, bot builders, and supporters in the orbit.`
+   offer = `Numbered cycle PFP drops and custom PFP + identity kits (avatar, banner, and matching palette seed) scoped as a single close.`
+   proof = `Curated edition renders (bot avatars, handmade desk figures, boonhonk characters) kept separate from scanned physical folios, paired with /services/creator/#pfp-drops.`
+   resonance = `Gives a person, character, or agent a recognizable handle anchored in the same material and color grammar as the studio.`
+   extension = `PFP drop → tealstripesvibes.com palette URL → /tools/character-sheet/ profile → /cards/ proof card.`
+   next_action = `/services/creator/#pfp-drops → /services/creator/#first-beat → /contact/?subject=pfp-drop.`
+  }[reg=facet]
+  current_state = .{
+   summary = `Named and surfaced on /services/creator/#pfp-drops; edition imagery routes into dedicated renders/pfp-drops/ derivatives rather than physical folio scans.`
+   evidence = #[
+    `route copy at /services/creator/#pfp-drops`,
+    `first-beat unary scoping on /services/creator/#first-beat`
+   ][reg=set]
+   next_step = `Curate the first small-batch drop derivatives under public/images/renders/pfp-drops/ and pair each edition with a palette seed.`
+  }[reg=facet]
+ }[reg=facet]
+ ecosystem_event_themes = .{
+  pitch = `Coordinated seasonal and live-event branding across rooms — turning a launch, livestream, game night, or 13th/26th close into a shared atmospheric theme across backdrops, share cards, and companion web seeds.`
+  feature_shape = `Event Theme Kit: 9:16 mobile/stream backdrop, OG share card, badge/caption register, idle flourish-pack styling (never bloating core CSS), and coordinated sibling seeds (mutex.buzz hold cadence, tealstripesvibes.com stripe palette, texture.website material, attention.productions light mood).`
+  collectible_unit = `A seasonal theme pack, a live-room backdrop set, or a commemorative event share card.`
+  audience_primary = shared
+  audience_bridge = #[
+   `live hosts and streamers read it as a ready room skin (9:16 backdrop + share card + palette)`,
+   `ecosystem cohorts read it as a shared visual pulse on a 13th/26th close or holiday`,
+   `engineers read it as idle-loaded flourish-pack CSS plus deterministic worker seed URLs`
+  ][reg=set]
+  integration_contract = .{
+   audience = `live hosts, community cohorts, indie launches, RPG tables, and studio seasons.`
+   offer = `Turnkey stream/event theme kits and coordinated ecosystem skins timed to a close or occasion.`
+   proof = `Seasonal boonhonk and live-room backdrop studies, mutex.buzz folio-synergy holds, and wonder-architecture.spw idle flourish-pack discipline.`
+   resonance = `Makes a release, holiday, or live session feel like an authored atmospheric world while keeping core page weight light.`
+   extension = `Event theme → matching PFP drop → commemorative /cards/ proof card → archived season note.`
+   next_action = `/services/ecosystem/#event-themes → /services/ecosystem/#cadence → /contact/?subject=event-theme.`
+  }[reg=facet]
+  current_state = .{
+   summary = `Named and surfaced on /services/ecosystem/#event-themes; seasonal theme assets belong under renders/event-themes/ and idle flourish layers, never core CSS.`
+   evidence = #[
+    `route copy at /services/ecosystem/#event-themes`,
+    `idle flourish boundary in .spw/conventions/wonder-architecture.spw`
+   ][reg=set]
+   next_step = `Promote one live-room pack and one seasonal event kit under public/images/renders/event-themes/ as the first public proof specimens.`
+  }[reg=facet]
+ }[reg=facet]
 }[reg=facet]
 
 stub_strategy: .{
