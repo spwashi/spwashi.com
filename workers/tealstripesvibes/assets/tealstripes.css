@@ -7,8 +7,19 @@ body { background: #0b3b3a; color: var(--ink); font: 15px/1.45 ui-sans-serif, sy
 #gl { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
 :root[data-gl="on"] #gl { opacity: 1; }
 .card { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: min(22rem, calc(100vw - 32px)); padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .card h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.1; }
-.card .mood { margin: 2px 0 10px; color: var(--muted); }
+.palette-bar { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0, 0, 0, 0.25); cursor: pointer; min-height: 26px; align-items: center; }
+.palette-bar[hidden] { display: none; }
+.palette-bar span { display: block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); }
+.palette-bar:hover, .palette-bar:focus-visible { border-color: var(--ink); outline: none; }
+.palette-bar:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.card .mood { margin: 2px 0 8px; color: var(--muted); }
+.seed-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+.card .seed-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: var(--muted); font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-decoration: none; transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease; }
+.card .seed-pill:hover, .card .seed-pill:focus-visible { border-color: var(--ink); color: var(--ink); }
+.card .seed-pill.on { background: var(--ink); border-color: var(--ink); color: #062a2b; }
+@media (pointer: coarse) { .card .seed-pill { min-height: 40px; } }
 .card dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .card dt { color: var(--muted); }
 .card dd { margin: 0; overflow-wrap: anywhere; }
@@ -35,7 +46,11 @@ details p { margin: 6px 0 0; color: var(--muted); font: 11.5px/1.5 ui-monospace,
 /* The card fades when the hand is still, so the stripes can be taken alone; h holds it hidden. */
 .card { transition: opacity 0.7s ease, transform 0.7s ease; }
 :root[data-ui="asleep"] .card, :root[data-ui="held"] .card { opacity: 0; transform: translateY(10px); pointer-events: none; }
-:root[data-ui="asleep"] body, :root[data-ui="held"] body { cursor: none; }
+:root[data-ui="asleep"] body, :root[data-ui="held"] body { cursor: default; }
+.wake-pill { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 4; opacity: 0; pointer-events: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--ink); font: 600 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; transition: opacity 0.35s ease; }
+:root[data-ui="asleep"] .wake-pill, :root[data-ui="held"] .wake-pill { opacity: 0.78; pointer-events: auto; }
+.wake-pill:hover, .wake-pill:focus-visible { opacity: 1; border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 2px; }
+:root[data-still="pure"] .wake-pill, :root[data-still="plate"] .wake-pill { opacity: 0; pointer-events: none; }
 .caption { margin: 8px 0 0; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .tune { margin-top: 8px; }
 .tune-grid { display: grid; gap: 4px 10px; margin: 8px 0; }

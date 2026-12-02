@@ -48,6 +48,21 @@ function paint() {
   $("field").setAttribute("aria-label", `${SEEDS[seed].mood}: stripes of ${v.palette.join(", ")} at ${v.angle} degrees`);
   $("seed-name").textContent = seed;
   $("mood").textContent = SEEDS[seed].mood;
+  const bar = $("palette-bar");
+  if (bar) {
+    bar.hidden = false;
+    [...bar.children].forEach((dot, i) => { dot.style.background = v.palette[i] ?? v.palette[0]; });
+  }
+  const seedRow = $("seed-row");
+  if (seedRow) {
+    const isLock = shown().kind === "lock";
+    for (const a of seedRow.querySelectorAll("a.seed-pill")) {
+      const on = isLock ? a.dataset.seed === "@lock" : a.dataset.seed === seed;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+  }
   writeFacets(seed, mask, filters);
   const p = shown();
   $("hour").textContent = p.kind === "lock" ? `${hour}Z · turn ${p.turn} of ${p.of}` : `${hour}Z`;
@@ -151,6 +166,32 @@ if (place.kind === "unknown") {
   wireSlots();
   wireTuning();
   wireShare();
+  // Seed pills switch in place while preserving mask/filters; @lock follows mutex.buzz.
+  $("seed-row")?.addEventListener("click", (event) => {
+    const pill = event.target.closest?.("a.seed-pill");
+    if (!pill || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    const target = pill.dataset.seed;
+    trying = null;
+    held = null;
+    showHeld();
+    if (target === "@lock") {
+      place = { ...place, kind: "lock-pending" };
+      readLock();
+      return;
+    }
+    if (target && target in SEEDS) {
+      const mask = place.mask || ALL;
+      place = { ...place, kind: "vibe", seed: target, mask, href: `https://tealstripesvibes.com${canonicalPath({ ...place, seed: target, mask })}` };
+      keep();
+      say(`Switched to ${target}.`);
+    }
+  });
+  $("palette-bar")?.addEventListener("click", () => {
+    place.tuning = { ...place.tuning, turn: ((place.tuning.turn ?? 0) + 1) % 3 };
+    keep();
+    say("The palette turns.");
+  });
   // A chip switches its facet in place; a new tab or a page without the script follows its link.
   $("mask").addEventListener("click", (event) => {
     const chip = event.target.closest?.("a.facet");
@@ -446,9 +487,12 @@ function wireTuning() {
 
 /* ── the fading card ─────────────────────────────────────── */
 
-// The card fades when the hand is still, so the stripes can be taken alone. h holds it hidden; a tap, a key or Escape brings it back.
-const AWAKE_MS = 3500;
+// The card fades when the hand is still, so the stripes can be taken alone. h holds it hidden; a tap, a key, Escape, or the wake pill brings it back.
+const AWAKE_MS = 6500;
 let sleepTimer = 0;
+let cardHovered = false;
+card?.addEventListener("pointerenter", () => { cardHovered = true; wake(); });
+card?.addEventListener("pointerleave", () => { cardHovered = false; wake(); });
 const setUi = (state) => { root.dataset.ui = state; };
 function wake() {
   if (root.dataset.ui === "held") return;
@@ -456,8 +500,8 @@ function wake() {
   setUi("awake");
   clearTimeout(sleepTimer);
   sleepTimer = setTimeout(() => {
-    // Not while a hand is in the card: a slider being dragged, a caption being typed.
-    if (card.contains(document.activeElement) && document.activeElement !== document.body) return wake();
+    // Stay awake while hovering the card, holding a slot, or keeping Tune / Grammar open.
+    if (cardHovered || held || $("tune")?.open || $("grammar")?.open || (card.contains(document.activeElement) && document.activeElement !== document.body)) return wake();
     setUi("asleep");
   }, AWAKE_MS);
 }
@@ -468,6 +512,12 @@ function hold() {
 for (const type of ["pointermove", "pointerdown", "wheel", "touchstart", "focusin"]) addEventListener(type, wake, { passive: true });
 addEventListener("pointerdown", () => { if (root.dataset.ui === "held") hold(); });
 $("hide")?.addEventListener("click", (event) => { event.stopPropagation(); hold(); });
+$("wake-card")?.addEventListener("click", (event) => { event.stopPropagation(); setUi("awake"); wake(); say("The card is back."); });
+$("copy-link")?.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(card.dataset.href); say("Link copied."); }
+  catch { say("Copy failed. The link is in the card."); }
+});
+$("reroll-all")?.addEventListener("click", () => rerollAll());
 wake();
 
 addEventListener("keydown", async (e) => {

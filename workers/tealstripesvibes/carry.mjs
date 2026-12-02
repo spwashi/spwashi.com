@@ -45,6 +45,7 @@ function shell({ seed, mask, filters, title, mood, canonical, ground = false }) 
   const facets = FACETS.map((f) => `<li class="${mask.includes(f.letter) ? "on" : "off"}"><code>${escapeHtml(f.sigil)}</code><code>${f.letter}</code> ${f.name}</li>`).join("");
   // The mask, as six chips a hand can switch: each one is a link to the address with that facet switched.
   const chips = facetChips(seed, mask, filters).map((c) => `<a class="facet${c.on ? " on" : ""}" href="${escapeHtml(c.href)}" data-mask="${c.mask}" title="${escapeHtml(c.title)}"><span class="facet-letter">${c.letter}</span>${c.name}</a>`).join("");
+  const seedLinks = Object.keys(SEEDS).map((name) => `<a class="seed-pill${!ground && name === seed ? " on" : ""}" href="/${name}" data-seed="${name}"${!ground && name === seed ? ' aria-current="page"' : ""}>${name}</a>`).join("");
   const tuple = `/tuple?seed=${seed}&mask=${maskLabel(mask)}${filters.length ? `&filter=${filters.join(",")}` : ""}`;
   const og = `/og/${seed}/${maskLabel(mask)}.svg`;
   return `<!doctype html>
@@ -77,8 +78,12 @@ function shell({ seed, mask, filters, title, mood, canonical, ground = false }) 
 <div class="field" id="field" role="img" aria-label="${escapeHtml(`${mood}: stripes of ${v.palette.join(", ")} at ${v.angle} degrees`)}"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <main class="card" id="card" data-href="${escapeHtml(canonical)}" aria-label="Proof card">
-  <h1 id="seed-name">${escapeHtml(ground ? "teal stripes" : seed)}</h1>
+  <div class="card-top">
+    <h1 id="seed-name">${escapeHtml(ground ? "teal stripes" : seed)}</h1>
+    <button type="button" class="palette-bar" id="palette-bar" title="Turn the palette" aria-label="Turn the palette" hidden><span></span><span></span><span></span></button>
+  </div>
   <p class="mood" id="mood">${escapeHtml(mood)}</p>
+  <nav class="seed-row" id="seed-row" aria-label="Seeds">${seedLinks}<a class="seed-pill" href="/@lock" data-seed="@lock" title="Follow mutex.buzz's active hold">@lock</a></nav>
   <dl>
     <dt id="mask-from">from ${escapeHtml(seed)}</dt><dd class="facet-row" id="mask">${chips}</dd>
     <dt id="filters-name"${filters.length ? "" : " hidden"}>filters</dt><dd id="filters"${filters.length ? "" : " hidden"}>${escapeHtml(filters.join(", "))}</dd>
@@ -108,10 +113,11 @@ ${["angle", "drift", "breath", "grain", "beats", "steps"].map((key) => `      <l
     <p class="tune-ways"><button type="button" id="t-turn">turn the palette</button> <button type="button" data-filter="moire" aria-pressed="false">moiré</button> <button type="button" data-filter="golden" aria-pressed="false">golden</button> <button type="button" data-filter="euclid" aria-pressed="false">euclid</button> <button type="button" id="t-reset">as written</button></p>
     <label class="say"><span>say</span><input type="text" id="t-say" maxlength="60" placeholder="a caption, for the card and the share"></label>
   </details>
-  <p class="share" id="share" hidden><span>share as</span> <button type="button" data-share="post">post</button> <button type="button" data-share="story">story</button> <button type="button" data-share="card">card</button> <button type="button" id="hide">hide <kbd>h</kbd></button></p>
+  <p class="share" id="share" hidden><span>share</span> <button type="button" data-share="post">post</button> <button type="button" data-share="story">story</button> <button type="button" data-share="card">card</button> <button type="button" id="copy-link">copy link</button> <button type="button" id="reroll-all">reroll <kbd>R</kbd></button> <button type="button" id="hide">hide <kbd>h</kbd></button></p>
   <p class="status" id="status" role="status" aria-live="polite"></p>
   <p class="keep"><button type="button" id="keep-app" hidden>Keep it on this device</button></p>
 </main>
+<button type="button" class="wake-pill" id="wake-card" aria-label="Show proof card">card</button>
 </body>
 </html>
 `;

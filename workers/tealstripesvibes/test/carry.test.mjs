@@ -57,6 +57,8 @@ test('a seed written whole reads with scripts off: its stripes, its card and its
     assert.ok(page.includes(expressionOf(seed, ALL, [], v).replaceAll('<', '&lt;').replaceAll('>', '&gt;')), `${seed}: its expression`);
   }
   for (const page of ['index.html', 'harbor.html']) assert.doesNotMatch(readFileSync(path.join(assets, page), 'utf8'), /<script>|\son[a-z]+=/i, `${page}: no inline script or handler`);
+  const harbor = readFileSync(path.join(assets, 'harbor.html'), 'utf8');
+  assert.ok(harbor.includes('id="seed-row"') && harbor.includes('id="palette-bar"') && harbor.includes('id="wake-card"') && harbor.includes('id="copy-link"') && harbor.includes('id="reroll-all"'), 'seed pills, palette bar, wake pill, copy and reroll controls present');
   assert.match(CSP, /script-src 'self';/);
   assert.match(CSP, /frame-ancestors 'self' https:\/\/attention\.productions https:\/\/mutex\.buzz/);
 });
