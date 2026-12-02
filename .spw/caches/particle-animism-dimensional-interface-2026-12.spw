@@ -64,6 +64,7 @@ contents = #[
   ~"./particle-animism-dimensional-interface-2026-12.spw#coreferential_and_homotopic_maneuvering",
   ~"./particle-animism-dimensional-interface-2026-12.spw#scientific_and_creative_specimens",
   ~"./particle-animism-dimensional-interface-2026-12.spw#sliced_handoffs",
+  ~"./particle-animism-dimensional-interface-2026-12.spw#constellation_synergy",
   ~"./particle-animism-dimensional-interface-2026-12.spw#wonder_padi_valence_over_noise",
   ~"./particle-animism-dimensional-interface-2026-12.spw#stream",
 ][reg=set]
@@ -215,9 +216,10 @@ contents = #[
     check = `workers/factshift-center/app/test/line-forms.test.mjs`
   }[reg=facet]
   s2_coreference_and_spans = .{
-    owner = `@line_anatomy + @identity_pins`
-    move = `Normalize resonate() through identityOf() so marked/slotted co-references (~atp, [ket], <omega>, omega) echo across vessels, and match edited sibling parts by source span + edit offset carrying (x, y, vx, vy, fx, fy) so sibling insertions preserve twin-occurrence pins and unedited branches.`
-    check = `workers/factshift-center/app/src/js/modes/spw/identity-pins.test.ts`
+    status = `landed (app 03f6455)`
+    owner = `@line_anatomy + @identity_pins + @line_slots`
+    move = `Normalize resonate() through identityOf() so marked/slotted co-references (~atp, [ket], <omega>, omega) echo across vessels, and match edited sibling parts by source span + edit offset carrying (x, y, vx, vy, fx, fy) so sibling insertions preserve twin-occurrence pins, unedited branches, and cross-slot referent glides.`
+    check = `workers/factshift-center/app/test/identity-pins.test.mjs`
   }[reg=facet]
   s3_wordless_and_deep_joints = .{
     owner = `@line_joints + @map_braces`
@@ -230,6 +232,15 @@ contents = #[
     check = `node --test scripts/tests/visual-capture-germs.test.mjs`
   }[reg=facet]
 }
+
+^"constellation_synergy"{
+  ~#note: "Next cross-worker expansion queued alongside s3/s4 so open expression forms and multidimensional time/folio anchors travel across the cluster."
+  spw_quest = `Expand syntax examples and UX across conversational, academic, professional, philosophical, developmental, and computational contexts using non-monoculture forms (wordless dualities, operator-headed probes, chiral leads, morphisms, crawls), keeping carry-* artifacts synced.`
+  mutex_buzz = `Deepen mutex.buzz as a multidimensional time-and-folio anchor: prime-number time subdivisions alongside the 13-day hold (%turn[n/of]{hour} danced against prime moduli for deterministic seeding), tighter folio scan pairings, and live lock handoffs.`
+  autonomous_feedback = `Enhance Spw syntax utility and desk UX: export/copy submitted notes directly as Spw ?["…"]{ !probe } wonders or #[episode]{} blocks ready to paste into spw.quest/build or repo caches while preserving zero-storage privacy.`
+  texture_website = `Refine UX and font/typographic craft across /{material}.spw and persona views (Minimalist@, PromptEngineer@, StoryDesigner@) so specimen lettering and prompt ladders read as tactile print.`
+  tealstripesvibes = `Sharpen UX and live @lock / prime-cadence resonance with mutex.buzz and workers/lib/hold.js.`
+}[reg=facet]
 
 #>wonder_padi_valence_over_noise
 ?["When stochastic Math.random() impulses are absent and only radical berths, +q/-q container dipoles, and local operator laws run, can a reader predict before typing bar how foo;, foo,, and foo~ will each bind it?"]{
@@ -286,4 +297,5 @@ contents = #[
 ^"stream"{
   >>[2026-12-02 09:42] prime — reframed particle animism away from a four-model table toward intrinsic valences, composable membranes, catalysts, and phase regimes (#padi-001); staged non-monoculture mathematical and scientific forms across wordless, lens-led, operator-headed, perspectival, morphism, and crawl shapes (#padi-002, #padi-005); mapped five operational ceilings across line-forms.ts, line-anatomy.ts, line-joints.ts, and germs (#padi-003, #padi-004); defined four bounded slices and four harvestable wonders.
   >>[2026-12-02 12:05] landed — s1_expressive_forms_gate (app fff0858): top-level container ~> paths, tight . container crawls linked by accesses, and nested '(' scene block detection live and carried into workers/factshift-center; s2_coreference_and_spans is next.
+  >>[2026-12-02 12:18] landed — s2_coreference_and_spans: identityOf-normalized co-reference resonance across marks/walls, source-span + edit-offset + (vx, vy) continuity, occurrence-preserving twin pins, and cross-slot referent glide landed and carried; queued #constellation_synergy alongside s3/s4.
 }[reg=facet]
