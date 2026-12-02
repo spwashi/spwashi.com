@@ -305,6 +305,77 @@ export const TUNING = Object.freeze({
   steps: { min: 2, max: 16, step: 1 },
 });
 
+/** Canonical stripe angles (integers in 0..180 so stamps roundtrip losslessly). */
+export const ANGLE_LANDMARKS = Object.freeze([
+  { angle: 0, label: "horizontal" },
+  { angle: 30, label: "30°" },
+  { angle: 45, label: "diagonal" },
+  { angle: 60, label: "60°" },
+  { angle: 64, label: "lantern" },
+  { angle: 73, label: "prime" },
+  { angle: 90, label: "vertical" },
+  { angle: 112, label: "harbor" },
+  { angle: 120, label: "120°" },
+  { angle: 135, label: "diagonal" },
+  { angle: 138, label: "golden" },
+  { angle: 150, label: "150°" },
+]);
+
+/** Normalize any angle into [0, 180) and optionally snap magnetically to canonical landmarks. */
+export function snapAngle(deg, threshold = 4) {
+  const norm = ((Number(deg) % 180) + 180) % 180;
+  if (threshold > 0) {
+    let best = null;
+    let bestDist = Infinity;
+    for (const mark of ANGLE_LANDMARKS) {
+      const diff = Math.abs(norm - mark.angle);
+      const dist = Math.min(diff, 180 - diff);
+      if (dist <= threshold && dist < bestDist) {
+        best = mark;
+        bestDist = dist;
+      }
+    }
+    if (best) return { angle: best.angle, snapped: true, landmark: best.label };
+  }
+  const rounded = Math.round(norm) % 180;
+  const exact = ANGLE_LANDMARKS.find((m) => m.angle === rounded);
+  return { angle: rounded, snapped: Boolean(exact), landmark: exact?.label ?? "" };
+}
+
+/** Map a screen-space stroke (dx, dy) directly to the stripe orientation angle in [0, 180). */
+export function angleFromDelta(dx, dy) {
+  const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+  return ((deg % 180) + 180) % 180;
+}
+
+/** Step to the next or previous canonical angle landmark. */
+export function stepAngleLandmark(currentAngle, dir = 1) {
+  const norm = ((Number(currentAngle) % 180) + 180) % 180;
+  if (dir >= 0) {
+    const next = ANGLE_LANDMARKS.find((m) => m.angle > norm + 0.5);
+    return next ?? ANGLE_LANDMARKS[0];
+  }
+  const prev = [...ANGLE_LANDMARKS].reverse().find((m) => m.angle < norm - 0.5);
+  return prev ?? ANGLE_LANDMARKS[ANGLE_LANDMARKS.length - 1];
+}
+
+/**
+ * Scale stripe widths proportionally while preserving rhythm legibility within 1..40.
+ * When scaling up/down hits rounding inertia on small widths, nudges by ±1 so every gesture responds.
+ */
+export function scaleRhythm(rhythm, factor) {
+  const base = Array.isArray(rhythm) && rhythm.length ? rhythm : GROUND.rhythm;
+  const clampedFactor = Math.max(0.25, Math.min(4, Number(factor) || 1));
+  const scaled = base.map((w) => Math.max(1, Math.min(40, Math.round(w * clampedFactor))));
+  if (clampedFactor > 1.02 && scaled.every((w, i) => w === base[i])) {
+    return base.map((w) => Math.min(40, w + 1));
+  }
+  if (clampedFactor < 0.98 && scaled.every((w, i) => w === base[i])) {
+    return base.map((w) => Math.max(1, w - 1));
+  }
+  return scaled;
+}
+
 const held = (key, value) => {
   const { min, max, step } = TUNING[key];
   const n = Math.min(max, Math.max(min, Number(value)));

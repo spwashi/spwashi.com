@@ -77,6 +77,7 @@ function shell({ seed, mask, filters, title, mood, canonical, ground = false }) 
 <body>
 <div class="field" id="field" role="img" aria-label="${escapeHtml(`${mood}: stripes of ${v.palette.join(", ")} at ${v.angle} degrees`)}"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div class="gesture-hud" id="gesture-hud" role="status" aria-live="polite" hidden><span class="hud-dial" id="hud-dial" aria-hidden="true"></span><span class="hud-text" id="hud-text"></span></div>
 <main class="card" id="card" data-href="${escapeHtml(canonical)}" aria-label="Proof card">
   <div class="card-top">
     <h1 id="seed-name">${escapeHtml(ground ? "teal stripes" : seed)}</h1>
@@ -91,6 +92,7 @@ function shell({ seed, mask, filters, title, mood, canonical, ground = false }) 
     <dt>stamp</dt><dd id="stamp">unsigned</dd>
   </dl>
   <p class="expr" id="expr">${escapeHtml(expression || Object.keys(SEEDS).map((s) => `/${s}`).join(" · "))}</p>
+  <p class="gesture-hint" id="gesture-hint" hidden>Tap a word to hold · drag sideways to explore · Keep to save</p>
   <nav aria-label="This vibe">
     <a id="tuple-link" href="${escapeHtml(tuple)}">tuple</a>
     <a id="self-link" href="${escapeHtml(canonical)}">link</a>
@@ -101,16 +103,16 @@ function shell({ seed, mask, filters, title, mood, canonical, ground = false }) 
   <details id="grammar">
     <summary>Read the address <kbd>?</kbd></summary>
     <ul id="facets">${facets}</ul>
-    <p>/seed/mask/filters · mask letters or sigils · filters: ${Object.keys(FILTERS).join(", ")} · ?angle= drift= breath= grain= turn= beats= steps= say= · tap a part of the expression to hold it: <kbd>←</kbd><kbd>→</kbd> scan, <kbd>r</kbd> reroll, <kbd>Enter</kbd> keep, <kbd>Esc</kbd> let go; <kbd>R</kbd> rerolls them all · <kbd>t</kbd> tune · <kbd>h</kbd> hide · <kbd>s</kbd> stamp · <kbd>c</kbd> copy</p>
+    <p>/seed/mask/filters · mask letters or sigils · filters: ${Object.keys(FILTERS).join(", ")} · drag stripes to turn angle (<kbd>Shift</kbd> free, <kbd>[</kbd><kbd>]</kbd> landmarks), scroll or <kbd>+</kbd><kbd>-</kbd> to scale width, pinch for facets · tap a part of the expression to hold it: <kbd>←</kbd><kbd>→</kbd> scan, <kbd>r</kbd> reroll, <kbd>Enter</kbd> keep, <kbd>Esc</kbd> let go; <kbd>R</kbd> rerolls all · <kbd>t</kbd> tune · <kbd>m</kbd> prompt · <kbd>h</kbd> hide · <kbd>s</kbd> stamp · <kbd>c</kbd> copy</p>
   </details>
   <p class="held" id="held" hidden><span class="held-name" id="held-name"></span> <button type="button" id="held-prev" aria-label="The choice before">‹</button> <output id="held-value"></output> <button type="button" id="held-next" aria-label="The choice after">›</button> <span class="held-count" id="held-count"></span> <button type="button" id="held-reroll">reroll <kbd>r</kbd></button> <button type="button" id="held-keep">keep</button> <button type="button" id="held-go">let go</button></p>
   <p class="caption" id="caption" hidden></p>
   <details class="tune" id="tune" hidden>
     <summary>Tune it <kbd>t</kbd></summary>
     <div class="tune-grid">
-${["angle", "drift", "breath", "grain", "beats", "steps"].map((key) => `      <label><span>${key}</span><input type="range" id="t-${key}" data-tune="${key}" min="${TUNING[key].min}" max="${TUNING[key].max}" step="${TUNING[key].step}"><output id="o-${key}"></output></label>`).join("\n")}
+${["angle", "drift", "breath", "grain", "beats", "steps"].map((key) => `      <label><span>${key === "angle" ? `${key} <span class="angle-dial" id="angle-dial" aria-hidden="true"></span>` : key}</span><input type="range" id="t-${key}" data-tune="${key}" min="${TUNING[key].min}" max="${TUNING[key].max}" step="${TUNING[key].step}"><output id="o-${key}"></output></label>`).join("\n")}
     </div>
-    <p class="tune-ways"><button type="button" id="t-turn">turn the palette</button> <button type="button" data-filter="moire" aria-pressed="false">moiré</button> <button type="button" data-filter="golden" aria-pressed="false">golden</button> <button type="button" data-filter="euclid" aria-pressed="false">euclid</button> <button type="button" data-filter="prime" aria-pressed="false">prime</button> <button type="button" data-filter="cantor" aria-pressed="false">cantor</button> <button type="button" data-filter="interference" aria-pressed="false">beats</button> <button type="button" id="t-reset">as written</button></p>
+    <p class="tune-ways"><button type="button" id="t-scale-down" title="Finer stripes (-)">scale −</button> <button type="button" id="t-scale-up" title="Wider stripes (+)">scale +</button> <button type="button" id="t-turn">turn the palette</button> <button type="button" data-filter="moire" aria-pressed="false">moiré</button> <button type="button" data-filter="golden" aria-pressed="false">golden</button> <button type="button" data-filter="euclid" aria-pressed="false">euclid</button> <button type="button" data-filter="prime" aria-pressed="false">prime</button> <button type="button" data-filter="cantor" aria-pressed="false">cantor</button> <button type="button" data-filter="interference" aria-pressed="false">beats</button> <button type="button" id="t-reset">as written</button></p>
     <label class="say"><span>say</span><input type="text" id="t-say" maxlength="60" placeholder="a caption, for the card and the share"></label>
   </details>
   <details class="prompt-box" id="prompt-box">

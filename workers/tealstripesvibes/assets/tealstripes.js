@@ -3,7 +3,7 @@
 // shader and the keys are the ones the worker's page carried; tuning, the
 // fading card and the share image are this page's own. With scripts off the
 // shell shows the vibe it was written with.
-import { FACETS, LOCK, facetChips, SEEDS, SHADER, SLOTS, TUNING, holdAt, hourOf, lockVibe, canonicalPath, captionOf, choicesFor, expressionOf, maskLabel, moodOf, promptOf, readAddress, said, stampOf, tune, tuningFor, tuningQuery, valueOf, vibe, vibeCss } from "/vibe.js";
+import { FACETS, LOCK, facetChips, SEEDS, SHADER, SLOTS, TUNING, angleFromDelta, holdAt, hourOf, lockVibe, canonicalPath, captionOf, choicesFor, expressionOf, maskLabel, moodOf, promptOf, readAddress, said, scaleRhythm, snapAngle, stampOf, stepAngleLandmark, tune, tuningFor, tuningQuery, valueOf, vibe, vibeCss } from "/vibe.js";
 
 import { hasSetRing, mountSetRing, nearestLight, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch, wasPinch } from "/pinch.js";
@@ -185,6 +185,7 @@ if (place.kind === "unknown") {
 } else {
   paint();
   wireSlots();
+  wireCanvasGestures();
   wireTuning();
   wireShare();
   // Seed pills switch in place while preserving mask/filters; @lock follows mutex.buzz.
@@ -272,6 +273,7 @@ function maskStep(mask, direction) {
 function writeExpression(v) {
   const p = shown();
   const expr = $("expr");
+  $("gesture-hint").hidden = false;
   expr.replaceChildren();
   const text = (t) => expr.append(document.createTextNode(t));
   const tok = (cls, op, label) => {
@@ -290,6 +292,7 @@ function writeExpression(v) {
     button.dataset.slot = name;
     button.setAttribute("role", "slider");
     button.setAttribute("aria-label", name);
+    button.setAttribute("aria-describedby", "gesture-hint");
     button.setAttribute("aria-valuemin", "0");
     button.setAttribute("aria-valuemax", String(Math.max(0, list.length - 1)));
     button.setAttribute("aria-valuenow", String(idx));
@@ -446,13 +449,177 @@ function wireSlots() {
   $("held-go").addEventListener("click", letGo);
   // A swipe across the stripes scans the held slot, as a swipe steps lines on the canvas.
   let start = null;
-  $("field").addEventListener("pointerdown", (event) => { start = { x: event.clientX, y: event.clientY }; });
+  for (const el of [$("field"), $("gl")]) {
+    el?.addEventListener("pointerdown", (event) => {
+      if (!held) return;
+      start = { x: event.clientX, y: event.clientY };
+    });
+  }
   addEventListener("pointerup", (event) => {
     if (!start || !held || wasPinch()) { start = null; return; }
     const dx = event.clientX - start.x, dy = event.clientY - start.y;
     start = null;
     if (Math.abs(dx) > SCRUB_MEASURE.swipeMinPx && Math.abs(dx) > Math.abs(dy) * SCRUB_MEASURE.swipeDominance) scan(dx < 0 ? 1 : -1);
   });
+}
+
+/* ── direct canvas gestures (angle, scale, twist) ────────── */
+
+let hudTimer = 0;
+let gestureMoved = false;
+
+function showHud(text, angleDeg = current().angle, sticky = false) {
+  const hud = $("gesture-hud");
+  const hudText = $("hud-text");
+  const dial = $("hud-dial");
+  if (!hud || !hudText) return;
+  hudText.textContent = text;
+  if (dial) dial.style.setProperty("--dial-angle", `${angleDeg}deg`);
+  hud.hidden = false;
+  clearTimeout(hudTimer);
+  if (!sticky) hudTimer = setTimeout(() => { hud.hidden = true; }, 1100);
+}
+
+function scaleStripes(factor, commit = true) {
+  const nextRhythm = scaleRhythm(current().rhythm, factor);
+  place.tuning = { ...place.tuning, rhythm: nextRhythm, beats: undefined, steps: undefined };
+  if (commit) keep();
+  else paint();
+  const sum = nextRhythm.reduce((a, b) => a + b, 0);
+  showHud(`@scale · ${nextRhythm.join("-")} (${sum * 4}px)`, current().angle, !commit);
+}
+
+function wireCanvasGestures() {
+  const surfaces = [$("field"), $("gl")].filter(Boolean);
+  let drag = null;
+  let wheelAcc = 0;
+  let twist = null;
+  const activeTouches = new Map();
+
+  const onDown = (event) => {
+    if (held || event.button > 0 || card?.contains(event.target)) return;
+    if (event.pointerType === "touch") {
+      activeTouches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (activeTouches.size === 2) {
+        drag = null;
+        delete root.dataset.gesturing;
+        const pts = [...activeTouches.values()];
+        const baseRad = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+        twist = { baseRad, baseAngle: current().angle, engaged: false };
+        return;
+      }
+      if (activeTouches.size > 2) { twist = null; drag = null; return; }
+    }
+    drag = {
+      id: event.pointerId,
+      x0: event.clientX,
+      y0: event.clientY,
+      mode: event.altKey ? "scale" : "angle",
+      baseRhythm: [...current().rhythm],
+      engaged: false,
+    };
+  };
+
+  const onMove = (event) => {
+    if (event.pointerType === "touch" && activeTouches.has(event.pointerId)) {
+      activeTouches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (twist && activeTouches.size === 2) {
+        const pts = [...activeTouches.values()];
+        const rad = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+        let deltaDeg = ((rad - twist.baseRad) * 180) / Math.PI;
+        if (deltaDeg > 180) deltaDeg -= 360;
+        if (deltaDeg < -180) deltaDeg += 360;
+        if (!twist.engaged && Math.abs(deltaDeg) >= 6) {
+          twist.engaged = true;
+          gestureMoved = true;
+          root.dataset.gesturing = "angle";
+        }
+        if (twist.engaged) {
+          const snapped = snapAngle(twist.baseAngle + deltaDeg, 3);
+          place.tuning = { ...place.tuning, angle: snapped.angle };
+          paint();
+          showHud(`@angle · ${snapped.angle}°${snapped.landmark ? ` · ${snapped.landmark}` : ""}`, snapped.angle, true);
+        }
+        return;
+      }
+    }
+    if (!drag || event.pointerId !== drag.id || wasPinch()) return;
+    const dx = event.clientX - drag.x0;
+    const dy = event.clientY - drag.y0;
+    const dist = Math.hypot(dx, dy);
+    if (!drag.engaged) {
+      if (dist < 12) return;
+      drag.engaged = true;
+      gestureMoved = true;
+      root.dataset.gesturing = drag.mode;
+    }
+    if (drag.mode === "scale") {
+      const factor = Math.exp(-dy / 160);
+      const nextRhythm = scaleRhythm(drag.baseRhythm, factor);
+      place.tuning = { ...place.tuning, rhythm: nextRhythm, beats: undefined, steps: undefined };
+      paint();
+      showHud(`@scale · ×${factor.toFixed(2)} · ${nextRhythm.join("-")}`, current().angle, true);
+      return;
+    }
+    const rawDeg = angleFromDelta(dx, dy);
+    const snapped = snapAngle(rawDeg, event.shiftKey ? 0 : 4);
+    place.tuning = { ...place.tuning, angle: snapped.angle };
+    paint();
+    const note = event.shiftKey ? " · free" : snapped.landmark ? ` · ${snapped.landmark}` : "";
+    showHud(`@angle · ${snapped.angle}°${note}`, snapped.angle, true);
+  };
+
+  const onUp = (event) => {
+    if (event.pointerType === "touch") {
+      activeTouches.delete(event.pointerId);
+      if (twist && activeTouches.size < 2) {
+        const wasEngaged = twist.engaged;
+        twist = null;
+        delete root.dataset.gesturing;
+        if (wasEngaged) {
+          keep();
+          const a = current().angle;
+          const mark = snapAngle(a, 0).landmark;
+          showHud(`@angle · ${a}°${mark ? ` · ${mark}` : ""}`, a, false);
+        }
+      }
+    }
+    if (!drag || event.pointerId !== drag.id) return;
+    const wasEngaged = drag.engaged;
+    const mode = drag.mode;
+    drag = null;
+    delete root.dataset.gesturing;
+    if (wasEngaged) {
+      keep();
+      if (mode === "scale") {
+        const r = current().rhythm;
+        showHud(`@scale · ${r.join("-")} (${r.reduce((a, b) => a + b, 0) * 4}px)`, current().angle, false);
+      } else {
+        const a = current().angle;
+        const mark = snapAngle(a, 0).landmark;
+        showHud(`@angle · ${a}°${mark ? ` · ${mark}` : ""}`, a, false);
+      }
+      setTimeout(() => { gestureMoved = false; }, 60);
+    }
+  };
+
+  const onWheel = (event) => {
+    if (event.ctrlKey || event.metaKey || card?.contains(event.target)) return;
+    event.preventDefault();
+    wheelAcc += event.deltaY;
+    if (Math.abs(wheelAcc) < 42) return;
+    const factor = wheelAcc < 0 ? 1.18 : 0.85;
+    wheelAcc = 0;
+    scaleStripes(factor, true);
+  };
+
+  for (const el of surfaces) {
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("wheel", onWheel, { passive: false });
+  }
+  addEventListener("pointermove", onMove);
+  addEventListener("pointerup", onUp);
+  addEventListener("pointercancel", onUp);
 }
 
 /* ── tuning by hand ──────────────────────────────────────── */
@@ -463,8 +630,9 @@ function showTuning(v) {
     const input = $(`t-${key}`);
     if (input && document.activeElement !== input) input.value = String(now[key]);
     const out = $(`o-${key}`);
-    if (out) out.textContent = String(now[key]);
+    if (out) out.textContent = key === "angle" ? `${now[key]}°` : String(now[key]);
   }
+  $("angle-dial")?.style.setProperty("--dial-angle", `${v.angle}deg`);
   for (const button of document.querySelectorAll("[data-filter]")) button.setAttribute("aria-pressed", String(place.filters.includes(button.dataset.filter)));
   if (document.activeElement !== $("t-say")) $("t-say").value = place.say;
 }
@@ -482,6 +650,8 @@ function wireTuning() {
       keep();
     });
   }
+  $("t-scale-down")?.addEventListener("click", () => scaleStripes(0.8, true));
+  $("t-scale-up")?.addEventListener("click", () => scaleStripes(1.25, true));
   $("t-turn").addEventListener("click", () => {
     place.tuning = { ...place.tuning, turn: ((place.tuning.turn ?? 0) + 1) % 3 };
     keep();
@@ -531,7 +701,7 @@ function hold() {
   else { clearTimeout(sleepTimer); setUi("held"); }
 }
 for (const type of ["pointermove", "pointerdown", "wheel", "touchstart", "focusin"]) addEventListener(type, wake, { passive: true });
-addEventListener("pointerdown", () => { if (root.dataset.ui === "held") hold(); });
+addEventListener("click", (event) => { if (root.dataset.ui === "held" && !gestureMoved && !wasPinch() && !event.target.closest?.("#wake-card")) hold(); });
 $("hide")?.addEventListener("click", (event) => { event.stopPropagation(); hold(); });
 $("wake-card")?.addEventListener("click", (event) => { event.stopPropagation(); setUi("awake"); wake(); say("The card is back."); });
 $("copy-link")?.addEventListener("click", async () => {
@@ -573,6 +743,15 @@ addEventListener("keydown", async (e) => {
   if (e.key === "?") $("grammar").open = !$("grammar").open;
   if (e.key === "t" && !$("tune").hidden) $("tune").open = !$("tune").open;
   if (e.key === "m" && $("prompt-box")) $("prompt-box").open = !$("prompt-box").open;
+  if (!held && (e.key === "[" || e.key === "]")) {
+    e.preventDefault();
+    const mark = stepAngleLandmark(current().angle, e.key === "]" ? 1 : -1);
+    place.tuning = { ...place.tuning, angle: mark.angle };
+    keep();
+    showHud(`@angle · ${mark.angle}° · ${mark.label}`, mark.angle, false);
+  }
+  if (!held && (e.key === "+" || e.key === "=")) { e.preventDefault(); scaleStripes(1.25, true); }
+  if (!held && e.key === "-") { e.preventDefault(); scaleStripes(0.8, true); }
   if (e.key === "s") { card.toggleAttribute("data-stamp-large"); say(card.hasAttribute("data-stamp-large") ? "Stamp shown large." : "Stamp back in the card."); }
   if (e.key === "c") {
     try { await navigator.clipboard.writeText(card.dataset.href); say("Link copied."); }

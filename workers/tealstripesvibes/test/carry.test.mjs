@@ -58,7 +58,7 @@ test('a seed written whole reads with scripts off: its stripes, its card and its
   }
   for (const page of ['index.html', 'harbor.html']) assert.doesNotMatch(readFileSync(path.join(assets, page), 'utf8'), /<script>|\son[a-z]+=/i, `${page}: no inline script or handler`);
   const harbor = readFileSync(path.join(assets, 'harbor.html'), 'utf8');
-  assert.ok(harbor.includes('id="seed-row"') && harbor.includes('id="palette-bar"') && harbor.includes('id="wake-card"') && harbor.includes('id="copy-link"') && harbor.includes('id="reroll-all"'), 'seed pills, palette bar, wake pill, copy and reroll controls present');
+  assert.ok(harbor.includes('id="seed-row"') && harbor.includes('id="palette-bar"') && harbor.includes('id="wake-card"') && harbor.includes('id="copy-link"') && harbor.includes('id="reroll-all"') && harbor.includes('id="gesture-hud"') && harbor.includes('id="angle-dial"'), 'seed pills, palette bar, wake pill, copy, reroll, gesture HUD and angle dial present');
   assert.match(CSP, /script-src 'self';/);
   assert.match(CSP, /frame-ancestors 'self' https:\/\/attention\.productions https:\/\/mutex\.buzz/);
 });
@@ -111,13 +111,27 @@ test('the new stripes: a Euclidean rhythm by Bjorklund\'s algorithm, Fibonacci a
   assert.ok(vibeCss(vibe('lantern', ALL, ['moire'])).includes('.field::after'), 'the moiré is a second layer');
   assert.ok(!vibeCss(vibe('lantern', ALL, [])).includes('::after'));
   // Prime, Cantor fractal, and coprime wave-beat algorithms + Midjourney prompt/sref synthesis.
-  const { primeRhythm, cantorRhythm, beatRhythm, promptOf } = await import('../src/vibe.js');
+  const { primeRhythm, cantorRhythm, beatRhythm, promptOf, snapAngle, angleFromDelta, stepAngleLandmark, scaleRhythm, stampOf, readStamp } = await import('../src/vibe.js');
   assert.deepEqual(vibe('harbor', ALL, ['prime']).rhythm, primeRhythm());
   assert.equal(vibe('harbor', ALL, ['prime']).angle, 73);
   assert.deepEqual(vibe('ledger', ALL, ['cantor']).rhythm, cantorRhythm(3));
   const beatVibe = vibe('lantern', ALL, ['interference']);
   assert.deepEqual(beatVibe.rhythm, beatRhythm(5, 7));
   assert.ok(beatVibe.moire, 'interference carries subtle moiré wave coupling');
+  // Direct gesture angle & scale helpers roundtrip cleanly through stamps and rhythm bounds.
+  assert.equal(Math.round(angleFromDelta(100, 0)), 0);
+  assert.equal(Math.round(angleFromDelta(0, 100)), 90);
+  assert.equal(Math.round(angleFromDelta(100, 100)), 45);
+  assert.equal(Math.round(angleFromDelta(100, -100)), 135);
+  assert.deepEqual(snapAngle(71.5), { angle: 73, snapped: true, landmark: 'prime' });
+  assert.deepEqual(snapAngle(179), { angle: 0, snapped: true, landmark: 'horizontal' });
+  assert.equal(snapAngle(71.5, 0).angle, 72);
+  assert.equal(stepAngleLandmark(64, 1).angle, 73);
+  assert.equal(stepAngleLandmark(73, -1).angle, 64);
+  assert.equal(readStamp(stampOf({ angle: snapAngle(137.4).angle })).angle, 138);
+  assert.deepEqual(scaleRhythm([4, 8], 1.5), [6, 12]);
+  assert.deepEqual(scaleRhythm([1, 1], 1.05), [2, 2]);
+  assert.deepEqual(scaleRhythm([40, 40], 2), [40, 40]);
   const mj = promptOf('lantern', ALL, ['prime'], vibe('lantern', ALL, ['prime']), { ar: '9:16', tile: true, raw: true, lockSeed: true });
   assert.match(mj.plain, /prime-harmonic stripe intervals/);
   assert.match(mj.midjourney, /--tile --ar 9:16 --sref https:\/\/texture\.website\/stained-glass\.png --sw 250 --raw --v 8\.2 --seed \d+/);
