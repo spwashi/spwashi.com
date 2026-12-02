@@ -80,6 +80,9 @@ export const FILTERS = Object.freeze({
   mono: "keep one hue",
   euclid: "space the stripes as a Euclidean rhythm",
   golden: "Fibonacci widths at the golden angle",
+  prime: "prime-number harmonic widths at 73 degrees",
+  cantor: "middle-third Cantor fractal subdivision bands",
+  interference: "coprime 5:7 wave-beat envelope with subtle moiré",
   moire: "a second stripe a hair off the first, so they interfere",
 });
 
@@ -209,6 +212,15 @@ export function vibe(seedName, mask, filters) {
       out.rhythm = [1, 1, 2, 3, 5, 8, 13].map((w) => w * 2);
       out.angle = 137.5;
     }
+    if (f === "prime") {
+      out.rhythm = primeRhythm();
+      out.angle = 73;
+    }
+    if (f === "cantor") out.rhythm = cantorRhythm(3);
+    if (f === "interference") {
+      out.rhythm = beatRhythm(5, 7);
+      out.moire = { turn: 1.6, stretch: 1.07 };
+    }
     if (f === "moire") out.moire = { turn: 2.5, stretch: 1.04 };
   }
   return out;
@@ -218,6 +230,37 @@ export function vibe(seedName, mask, filters) {
 
 /** The Euclidean rhythm the euclid filter uses unless a hand tunes it: five beats in eight steps, the cinquillo. */
 export const EUCLID = Object.freeze({ k: 5, n: 8, step: 3 });
+
+/** Prime-number harmonic widths synced with mutex.buzz's prime cadence. */
+export function primeRhythm() {
+  return [2, 3, 5, 7, 11, 13];
+}
+
+/** Middle-third Cantor set subdivision expressed as alternating bar and gap stripe widths. */
+export function cantorRhythm(depth = 3) {
+  let segments = [1];
+  const d = Math.max(1, Math.min(4, Math.round(depth)));
+  for (let i = 0; i < d - 1; i += 1) {
+    const next = [];
+    for (let j = 0; j < segments.length; j += 1) {
+      if (j % 2 === 0) next.push(segments[j], segments[j], segments[j]);
+      else next.push(segments[j] * 3);
+    }
+    segments = next;
+  }
+  const max = Math.max(...segments);
+  const scale = max > 18 ? 18 / max : 2;
+  return segments.slice(0, 8).map((s) => Math.max(1, Math.round(s * scale)));
+}
+
+/** Coprime two-wave beat interference widths: p and q pulses beating across 8 bands. */
+export function beatRhythm(p = 5, q = 7, count = 8) {
+  return Array.from({ length: count }, (_, i) => {
+    const phase = (i / count) * Math.PI * 2;
+    const amp = 0.5 * (Math.cos(p * phase) + Math.cos(q * phase));
+    return Math.max(2, Math.round(7 + amp * 5));
+  });
+}
 
 /**
  * Bjorklund's algorithm: k onsets spread as evenly as they can go over n
@@ -390,7 +433,7 @@ export function choicesFor(slot, v) {
   if (slot === "rhythm") {
     const euclids = [];
     for (let n = 5; n <= 13; n += 1) for (let k = 2; k <= n - 2; k += 1) euclids.push(euclidRhythm(k, n));
-    return unique([v.rhythm, ...seeds.map((s) => s.rhythm), GROUND.rhythm, [2, 2, 4, 6, 10, 16, 26], ...euclids]);
+    return unique([v.rhythm, ...seeds.map((s) => s.rhythm), GROUND.rhythm, [2, 2, 4, 6, 10, 16, 26], primeRhythm(), cantorRhythm(3), beatRhythm(5, 7), ...euclids]);
   }
   const steps = { angle: [0, 15, 30, 45, 60, 64, 75, 90, 105, 112, 120, 135, 137.5, 150, 165], drift: [0, 0.2, 0.4, 0.6, 0.9, 1.2, 1.8, 2.4], breath: [0, 4, 8, 13, 21, 26, 34], grain: [0, 0.04, 0.06, 0.08, 0.12, 0.18, 0.25, 0.35] }[slot];
   const now = { angle: v.angle, drift: v.motion.drift, breath: v.motion.breath, grain: v.grain.amount }[slot];
@@ -453,6 +496,88 @@ function fnv(text) {
 export function seedForMoment(bucket) {
   const names = Object.keys(SEEDS);
   return names[fnv(bucket) % names.length];
+}
+
+/* ── Midjourney prompting & style references ─────────────── */
+
+/** Curated texture.website material tiles matched to Teal Stripes seeds and grains. */
+export const STYLE_REFS = Object.freeze({
+  auto: { label: "auto", sigil: "~", url: "", sw: 250, note: "matches active seed and grain" },
+  vellum: { label: "vellum", sigil: "#", url: "https://texture.website/vellum.png", sw: 250, note: "pinned studio paper" },
+  "stained-glass": { label: "glass", sigil: "~", url: "https://texture.website/stained-glass.png", sw: 300, note: "amber through teal glass" },
+  "risograph-ink": { label: "riso", sigil: "*", url: "https://texture.website/risograph-ink.png", sw: 280, note: "ink grain and overprint" },
+  brocade: { label: "brocade", sigil: "&", url: "https://texture.website/brocade.png", sw: 320, note: "woven sheen on dark ground" },
+  random: { label: "random", sigil: "?", url: "random", sw: 250, note: "draw a new Midjourney style code" },
+});
+
+const SEED_DEFAULT_MATERIAL = Object.freeze({
+  harbor: "tide-ripples-in-sand",
+  ledger: "ledger-paper",
+  lantern: "stained-glass",
+});
+
+const GRAIN_PHRASE = Object.freeze({
+  salt: "fine sea-salt speckle grain",
+  paper: "tactile rag paper tooth",
+  bloom: "soft halation ink bloom",
+});
+
+/** Deterministic 32-bit FNV-1a Midjourney --seed from the active stripe state. */
+export function vibeSeedHash(seed, mask, filters, v) {
+  const key = `${seed}|${mask}|${filters.join(",")}|${v.palette.join("-")}|${v.rhythm.join("-")}|${v.angle}`;
+  return (fnv(key) % 4294967294) + 1;
+}
+
+/**
+ * Compile the active stripe vibe into a Midjourney prompt, a plain prompt,
+ * a sibling --sref URL, a deterministic --seed, and an attention.productions link.
+ */
+export function promptOf(seed, mask, filters, v, opts = {}) {
+  const ar = ["1:1", "16:9", "9:16"].includes(opts.ar) ? opts.ar : "16:9";
+  const tile = Boolean(opts.tile);
+  const raw = Boolean(opts.raw);
+  const v82 = opts.v82 !== false;
+  const lockSeed = Boolean(opts.lockSeed);
+  const refKey = opts.sref && Object.hasOwn(STYLE_REFS, opts.sref) ? opts.sref : "auto";
+  const matSlug = SEED_DEFAULT_MATERIAL[seed] ?? "vellum";
+  const srefUrl = refKey === "auto" ? `https://texture.website/${matSlug}.png` : STYLE_REFS[refKey].url;
+  const sw = Number.isFinite(opts.sw) ? opts.sw : STYLE_REFS[refKey].sw;
+
+  const rhythmDesc = filters.includes("cantor") ? "middle-third Cantor fractal stripe bands"
+    : filters.includes("prime") ? "prime-harmonic stripe intervals (2:3:5:7:11:13)"
+      : filters.includes("interference") ? "coprime 5:7 wave-beat interference stripes"
+        : filters.includes("golden") ? "Fibonacci golden-angle stripe widths"
+          : filters.includes("euclid") ? "Euclidean rhythmic stripe cadence"
+            : `striped architectural surface (${v.rhythm.join(":")} cadence)`;
+
+  const plain = [
+    `${tile ? "seamless repeating " : ""}${rhythmDesc}`,
+    `${SEEDS[seed]?.mood ?? "teal stripes"} atmosphere`,
+    `angled at ${v.angle} degrees`,
+    `palette of ${v.palette.join(", ")}`,
+    GRAIN_PHRASE[v.grain?.kind] ?? "subtle tactile grain",
+    v.moire ? "subtle moiré optical interference layer" : "",
+    filters.includes("night") ? "deep nocturnal tonal shift" : "",
+    filters.includes("mono") ? "monochrome tonal register" : "",
+    "clean studio surface study",
+  ].filter(Boolean).join(", ");
+
+  const hash = vibeSeedHash(seed, mask, filters, v);
+  const params = [
+    tile ? "--tile" : "",
+    `--ar ${ar}`,
+    srefUrl ? `--sref ${srefUrl} --sw ${sw}` : "",
+    raw ? "--raw" : "",
+    v82 ? "--v 8.2" : "",
+    lockSeed ? `--seed ${hash}` : "",
+    "--no text, letters, logo, watermark",
+  ].filter(Boolean).join(" ");
+
+  const attPalette = seed === "lantern" ? "lantern" : "teal-stripes";
+  const attLight = filters.includes("night") ? "sodium-night" : seed === "lantern" ? "lamplight" : "raking-dawn";
+  const attentionHref = `https://attention.productions/${encodeURIComponent(SEEDS[seed]?.mood?.replace(/\s+/g, "-") || seed)}?shot=wide&light=${attLight}&material=${matSlug}&palette=${attPalette}&ratio=${ar === "9:16" ? "vertical" : ar === "1:1" ? "square" : "widescreen"}`;
+
+  return { plain, midjourney: `${plain} ${params}`, sref: srefUrl, sw, seed: hash, attentionHref };
 }
 
 

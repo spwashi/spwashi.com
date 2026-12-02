@@ -21,7 +21,7 @@ import { escapeHtml, socialImage } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
 import { assertIconPng } from "../lib/png.js";
 import { ecosystemJson } from "../site-hub-next/src/hosts/ecosystem.js";
-import { ALL, FACETS, FILTERS, GROUND, HOST, SEEDS, TUNING, canonicalPath, expressionOf, facetChips, maskLabel, moodOf, vibe, vibeCss } from "./src/vibe.js";
+import { ALL, FACETS, FILTERS, GROUND, HOST, SEEDS, STYLE_REFS, TUNING, canonicalPath, expressionOf, facetChips, maskLabel, moodOf, promptOf, vibe, vibeCss } from "./src/vibe.js";
 
 /** spwashi.com's pinch for text, carried by scripts/build-peer-kit.mjs (workers/lib/text-scale.js binds it). */
 const PINCH_TEXT = peerScriptPath("pinch-text-scale");
@@ -110,8 +110,31 @@ function shell({ seed, mask, filters, title, mood, canonical, ground = false }) 
     <div class="tune-grid">
 ${["angle", "drift", "breath", "grain", "beats", "steps"].map((key) => `      <label><span>${key}</span><input type="range" id="t-${key}" data-tune="${key}" min="${TUNING[key].min}" max="${TUNING[key].max}" step="${TUNING[key].step}"><output id="o-${key}"></output></label>`).join("\n")}
     </div>
-    <p class="tune-ways"><button type="button" id="t-turn">turn the palette</button> <button type="button" data-filter="moire" aria-pressed="false">moiré</button> <button type="button" data-filter="golden" aria-pressed="false">golden</button> <button type="button" data-filter="euclid" aria-pressed="false">euclid</button> <button type="button" id="t-reset">as written</button></p>
+    <p class="tune-ways"><button type="button" id="t-turn">turn the palette</button> <button type="button" data-filter="moire" aria-pressed="false">moiré</button> <button type="button" data-filter="golden" aria-pressed="false">golden</button> <button type="button" data-filter="euclid" aria-pressed="false">euclid</button> <button type="button" data-filter="prime" aria-pressed="false">prime</button> <button type="button" data-filter="cantor" aria-pressed="false">cantor</button> <button type="button" data-filter="interference" aria-pressed="false">beats</button> <button type="button" id="t-reset">as written</button></p>
     <label class="say"><span>say</span><input type="text" id="t-say" maxlength="60" placeholder="a caption, for the card and the share"></label>
+  </details>
+  <details class="prompt-box" id="prompt-box">
+    <summary>Prompt &amp; style ref <kbd>m</kbd></summary>
+    <p class="prompt-code"><code id="mj-prompt">${escapeHtml(promptOf(seed, mask, filters, v).midjourney)}</code></p>
+    <div class="prompt-row" role="group" aria-label="Style reference">
+      <span class="prompt-label">sref</span>
+      ${Object.entries(STYLE_REFS).map(([key, ref]) => `<button type="button" data-p-sref="${escapeHtml(key)}" aria-pressed="${key === "auto" ? "true" : "false"}" title="${escapeHtml(ref.note)}">${escapeHtml(`${ref.sigil} ${ref.label}`)}</button>`).join("")}
+    </div>
+    <div class="prompt-row" role="group" aria-label="Prompt options">
+      <span class="prompt-label">opts</span>
+      <button type="button" data-p-ar="1:1" aria-pressed="false">1:1</button>
+      <button type="button" data-p-ar="16:9" aria-pressed="true">16:9</button>
+      <button type="button" data-p-ar="9:16" aria-pressed="false">9:16</button>
+      <button type="button" id="p-tile" aria-pressed="false">--tile</button>
+      <button type="button" id="p-raw" aria-pressed="false">--raw</button>
+      <button type="button" id="p-seed" aria-pressed="false">--seed</button>
+    </div>
+    <p class="prompt-actions">
+      <button type="button" id="p-copy-mj">copy Midjourney</button>
+      <button type="button" id="p-copy-plain">plain</button>
+      <button type="button" id="p-copy-sref">sref</button>
+      <a id="p-attention" href="${escapeHtml(promptOf(seed, mask, filters, v).attentionHref)}">frame shot ↗</a>
+    </p>
   </details>
   <p class="share" id="share" hidden><span>share</span> <button type="button" data-share="post">post</button> <button type="button" data-share="story">story</button> <button type="button" data-share="card">card</button> <button type="button" id="copy-link">copy link</button> <button type="button" id="reroll-all">reroll <kbd>R</kbd></button> <button type="button" id="hide">hide <kbd>h</kbd></button></p>
   <p class="status" id="status" role="status" aria-live="polite"></p>

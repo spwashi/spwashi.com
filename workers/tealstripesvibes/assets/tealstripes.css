@@ -110,12 +110,28 @@ details p { margin: 6px 0 0; color: var(--muted); font: 11.5px/1.5 ui-monospace,
 :root[data-text-scale] { font-size: 100%; }
 .card { zoom: var(--text-scale, 1); max-width: calc((100vw - 32px) / var(--text-scale, 1)); }
 
+.prompt-box { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.prompt-box summary { cursor: pointer; font-size: 12.5px; color: var(--muted); list-style: none; }
+.prompt-box summary::-webkit-details-marker { display: none; }
+.prompt-box summary:hover { color: var(--ink); }
+.prompt-code { margin: 8px 0 6px; padding: 7px 9px; border-radius: 8px; background: rgba(0, 0, 0, 0.28); border: 1px solid var(--line); }
+.prompt-code code { font: 11.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 5px 0; }
+.prompt-label { font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); min-width: 34px; }
+.prompt-row button, .prompt-actions button, .prompt-actions a { display: inline-flex; align-items: center; min-height: 26px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: var(--muted); font: 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-decoration: none; cursor: pointer; }
+.prompt-row button:hover, .prompt-actions button:hover, .prompt-actions a:hover { color: var(--ink); border-color: var(--ink); }
+.prompt-row button[aria-pressed="true"] { background: var(--ink); color: #062a2b; border-color: var(--ink); }
+.prompt-actions { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 2px; }
+.prompt-actions #p-copy-mj { background: var(--ink); color: #062a2b; border-color: var(--ink); font-weight: 600; }
+@media (pointer: coarse) { .prompt-row button, .prompt-actions button, .prompt-actions a { min-height: 36px; } }
+
 /* Clean still capture (clean-still.js): in plate mode strip unselected facets, buttons, and menus so only the active vibe context sits over the stripes; in pure mode hide the card completely. */
 :root[data-still="plate"] .card dl,
 :root[data-still="plate"] .card nav,
 :root[data-still="plate"] .card #grammar,
 :root[data-still="plate"] .card #held,
 :root[data-still="plate"] .card #tune,
+:root[data-still="plate"] .card #prompt-box,
 :root[data-still="plate"] .card #share,
 :root[data-still="plate"] .card .status,
 :root[data-still="plate"] .card .keep { display: none; }

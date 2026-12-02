@@ -3,7 +3,7 @@
 // shader and the keys are the ones the worker's page carried; tuning, the
 // fading card and the share image are this page's own. With scripts off the
 // shell shows the vibe it was written with.
-import { FACETS, LOCK, facetChips, SEEDS, SHADER, SLOTS, TUNING, holdAt, hourOf, lockVibe, canonicalPath, captionOf, choicesFor, expressionOf, maskLabel, moodOf, readAddress, said, stampOf, tune, tuningFor, tuningQuery, valueOf, vibe, vibeCss } from "/vibe.js";
+import { FACETS, LOCK, facetChips, SEEDS, SHADER, SLOTS, TUNING, holdAt, hourOf, lockVibe, canonicalPath, captionOf, choicesFor, expressionOf, maskLabel, moodOf, promptOf, readAddress, said, stampOf, tune, tuningFor, tuningQuery, valueOf, vibe, vibeCss } from "/vibe.js";
 
 import { hasSetRing, mountSetRing, nearestLight, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch, wasPinch } from "/pinch.js";
@@ -39,6 +39,26 @@ const addressOf = () => {
 };
 
 let shader = null;
+const promptOpts = { ar: "16:9", tile: false, raw: false, sref: "auto", v82: true, lockSeed: false };
+
+function paintPrompt(seed, mask, filters, v) {
+  const out = promptOf(seed, mask, filters, v, promptOpts);
+  const code = $("mj-prompt");
+  if (code) code.textContent = out.midjourney;
+  $("p-attention")?.setAttribute("href", out.attentionHref);
+  const seedBtn = $("p-seed");
+  if (seedBtn) {
+    seedBtn.setAttribute("aria-pressed", String(promptOpts.lockSeed));
+    seedBtn.textContent = promptOpts.lockSeed ? `--seed ${out.seed}` : "--seed";
+  }
+  const box = $("prompt-box");
+  if (box) {
+    for (const btn of box.querySelectorAll("[data-p-sref]")) btn.setAttribute("aria-pressed", String(btn.dataset.pSref === promptOpts.sref));
+    for (const btn of box.querySelectorAll("[data-p-ar]")) btn.setAttribute("aria-pressed", String(btn.dataset.pAr === promptOpts.ar));
+    $("p-tile")?.setAttribute("aria-pressed", String(promptOpts.tile));
+    $("p-raw")?.setAttribute("aria-pressed", String(promptOpts.raw));
+  }
+}
 
 function paint() {
   const { seed, mask, filters, hour } = shown();
@@ -91,6 +111,7 @@ function paint() {
   if (shader) shader.set(v);
   else shader = shade(v);
   showTuning(v);
+  paintPrompt(seed, mask, filters, v);
 }
 
 /** The mask's chips: lit from the seed, dim where the teal ground stands in, each a link that switches its facet (keeping the tuning). */
@@ -500,8 +521,8 @@ function wake() {
   setUi("awake");
   clearTimeout(sleepTimer);
   sleepTimer = setTimeout(() => {
-    // Stay awake while hovering the card, holding a slot, or keeping Tune / Grammar open.
-    if (cardHovered || held || $("tune")?.open || $("grammar")?.open || (card.contains(document.activeElement) && document.activeElement !== document.body)) return wake();
+    // Stay awake while hovering the card, holding a slot, or keeping Tune / Prompt / Grammar open.
+    if (cardHovered || held || $("tune")?.open || $("prompt-box")?.open || $("grammar")?.open || (card.contains(document.activeElement) && document.activeElement !== document.body)) return wake();
     setUi("asleep");
   }, AWAKE_MS);
 }
@@ -518,6 +539,23 @@ $("copy-link")?.addEventListener("click", async () => {
   catch { say("Copy failed. The link is in the card."); }
 });
 $("reroll-all")?.addEventListener("click", () => rerollAll());
+$("prompt-box")?.addEventListener("click", async (event) => {
+  const srefBtn = event.target.closest?.("[data-p-sref]");
+  if (srefBtn) { promptOpts.sref = srefBtn.dataset.pSref; paint(); return; }
+  const arBtn = event.target.closest?.("[data-p-ar]");
+  if (arBtn) { promptOpts.ar = arBtn.dataset.pAr; paint(); return; }
+  if (event.target.closest?.("#p-tile")) { promptOpts.tile = !promptOpts.tile; paint(); return; }
+  if (event.target.closest?.("#p-raw")) { promptOpts.raw = !promptOpts.raw; paint(); return; }
+  if (event.target.closest?.("#p-seed")) { promptOpts.lockSeed = !promptOpts.lockSeed; paint(); return; }
+  const copyBtn = event.target.closest?.("#p-copy-mj, #p-copy-plain, #p-copy-sref");
+  if (copyBtn) {
+    const p = shown();
+    const out = promptOf(p.seed, p.mask, p.filters, current(), promptOpts);
+    const text = copyBtn.id === "p-copy-mj" ? out.midjourney : copyBtn.id === "p-copy-plain" ? out.plain : `--sref ${out.sref} --sw ${out.sw}`;
+    try { await navigator.clipboard.writeText(text); say(copyBtn.id === "p-copy-mj" ? "Midjourney prompt copied." : copyBtn.id === "p-copy-plain" ? "Plain prompt copied." : "Style ref copied."); }
+    catch { say("Copy failed. The prompt is in the card."); }
+  }
+});
 wake();
 
 addEventListener("keydown", async (e) => {
@@ -534,6 +572,7 @@ addEventListener("keydown", async (e) => {
   wake();
   if (e.key === "?") $("grammar").open = !$("grammar").open;
   if (e.key === "t" && !$("tune").hidden) $("tune").open = !$("tune").open;
+  if (e.key === "m" && $("prompt-box")) $("prompt-box").open = !$("prompt-box").open;
   if (e.key === "s") { card.toggleAttribute("data-stamp-large"); say(card.hasAttribute("data-stamp-large") ? "Stamp shown large." : "Stamp back in the card."); }
   if (e.key === "c") {
     try { await navigator.clipboard.writeText(card.dataset.href); say("Link copied."); }

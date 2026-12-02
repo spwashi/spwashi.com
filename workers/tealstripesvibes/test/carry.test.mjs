@@ -110,8 +110,23 @@ test('the new stripes: a Euclidean rhythm by Bjorklund\'s algorithm, Fibonacci a
   assert.deepEqual([golden.angle, golden.rhythm], [137.5, [2, 2, 4, 6, 10, 16, 26]]);
   assert.ok(vibeCss(vibe('lantern', ALL, ['moire'])).includes('.field::after'), 'the moiré is a second layer');
   assert.ok(!vibeCss(vibe('lantern', ALL, [])).includes('::after'));
+  // Prime, Cantor fractal, and coprime wave-beat algorithms + Midjourney prompt/sref synthesis.
+  const { primeRhythm, cantorRhythm, beatRhythm, promptOf } = await import('../src/vibe.js');
+  assert.deepEqual(vibe('harbor', ALL, ['prime']).rhythm, primeRhythm());
+  assert.equal(vibe('harbor', ALL, ['prime']).angle, 73);
+  assert.deepEqual(vibe('ledger', ALL, ['cantor']).rhythm, cantorRhythm(3));
+  const beatVibe = vibe('lantern', ALL, ['interference']);
+  assert.deepEqual(beatVibe.rhythm, beatRhythm(5, 7));
+  assert.ok(beatVibe.moire, 'interference carries subtle moiré wave coupling');
+  const mj = promptOf('lantern', ALL, ['prime'], vibe('lantern', ALL, ['prime']), { ar: '9:16', tile: true, raw: true, lockSeed: true });
+  assert.match(mj.plain, /prime-harmonic stripe intervals/);
+  assert.match(mj.midjourney, /--tile --ar 9:16 --sref https:\/\/texture\.website\/stained-glass\.png --sw 250 --raw --v 8\.2 --seed \d+/);
+  assert.match(mj.attentionHref, /^https:\/\/attention\.productions\//);
   // The worker reads the new filters too.
   assert.equal((await serve('/harbor/-/moire,euclid')).status, 200);
+  assert.equal((await serve('/harbor/all/prime')).status, 200);
+  assert.equal((await serve('/ledger/all/cantor')).status, 200);
+  assert.equal((await serve('/lantern/all/interference')).status, 200);
 });
 
 test('a hand\'s tuning is held to its ranges, carried in the address, and read back as the same picture', async () => {
