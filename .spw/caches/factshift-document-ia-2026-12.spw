@@ -109,3 +109,29 @@ expression = ?document[orientation]{identity.value.effect}<scrub>
   !probe{ "Open factshift.center cold, drag vertically along the 44px left edge, and confirm the stage stays on canvas/concept/layer controls without loading /.spw/index.spw." }
   $%[scrub.accidental_tree_entries, file_map.visible_frames, tree.seed_count]
 }
+
+#>factshift_flow_consequence_2026_12
+#:cache #!align #!interaction_theory #!precedence #!cognitive_affordance #!factshift
+^"navigation_precedence"{
+  ladder = #[
+    `1. overlay_menu — [...] hotkey families and @modes column while explicitly open`,
+    `2. open_tool — active instrument window and hand-in-card controls (@color, @map, @filter, @node, @spw)`,
+    `3. stage_selection — active canvas node selection (@sel[1], @sel[n]) outranks background document threads on both 4-way frame swipes and vertical edge scrubs`,
+    `4. held_expression — current line layers/bodies (left: where) and reading strata (right: how), or an explicitly loaded multi-line thread`,
+    `5. concept_history — temporal back/forward across visited concepts and stage camera scale`,
+    `6. opt_in_document_tree — zero-default local tree populated only by paste, drop, spw.quest/#spw64=, or an explicit Load sample action inside the drawer`
+  ][reg=set]
+  invariants = `Frame swipes (frame-context.ts) and vertical edge scrubs (edge-scrub.ts) share one containment-ordered precedence ladder so the hand never crosses contradictory spatial models. No passive gesture may enter the document tree or mutate runtime state.`
+}[reg=facet]
+
+^"consequence_flow_yield"{
+  claim = `A tool menu or window exists to establish a consequence on the canvas. The moment that consequence is visible and self-sustaining on stage, keeping the chrome up interrupts attentional flow instead of aiding it.`
+  classes = #[
+    `inspect — preview, hit count, layer/strata read, file-map read: zero runtime mutation, stays in current surface`,
+    `stage_handoff — committed stage transform (@map cast, @filter keep, @node add/replace/arrange, @color paint, @query apply, @spw run, @reflex choose): yields tool window and overlay menu immediately back to the canvas, leaves a terse handle receipt (sayNearHandle), and remembers lastTool for one-tap recall; holding Shift keeps the tool open for chained edits`,
+    `iterative_tweak — exploratory tool acts (@color select/solo): stay open on wide fine-pointer viewports where the stage remains visible, yield on coarse/occluding viewports`,
+    `stage_touch — direct pointer engagement on empty canvas background (or anywhere on canvas while an overlay menu is open): yields chrome immediately so canvas play never needs a separate dismiss tap first`,
+    `guarded_clear — scoped destructive clears (!clear, !clear-docs, clear saved nodes): confirm explicitly and stay open to report exact scope and what remained untouched`
+  ][reg=set]
+  affordances = `Handle receipt carries continuity across the yield; lastTool makes return one tap away; Shift-hold preserves batch rhythm; zero-default .spw tree keeps the corner plane bar honest to what the person actually holds.`
+}[reg=facet]
