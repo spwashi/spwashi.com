@@ -1,0 +1,287 @@
+# Particle Animism, Diverse Expression Forms, and Dimensional Maneuvering (2026-12-02) — prime
+#
+# Operation: prime
+# Prepares creative and operational expansion paths for factshift.center's
+# cognitive physics without overfitting to a 4-model elemental table or the
+# flat word[mode]{body}(scene)<concept> monoculture:
+# 1. Particle animism grounded in intrinsic syntactic valences, membranes,
+#    catalysts, dipoles, and phase regimes rather than Math.random() jitter.
+# 2. Creative expression forms — wordless containers, lens-led frames,
+#    operator-headed probes, persona perspectives, morphism chains, and brace
+#    crawls — staged as incremental dimensions (0D -> 1D -> nD -> quotient).
+# 3. Concrete operational considerations across line-forms.ts, line-slots.ts,
+#    line-anatomy.ts, line-joints.ts, identity-pins.ts, and germs capture.
+#
+# Boundary: opens no new Factshift mode, no new data-spw-* family, no new
+# wonder-type beyond the seven, no physics constant retuning, and no edit to
+# .spw/_workbench.
+
+#>particle_animism_dimensional_interface_2026_12
+#:cache #!prime #!factshift #!physics #!expressions #!mathematics #!science #!wonder
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@wonder_doctrine: ~"../philosophy/wonder-doctrine.spw"
+@material_refinement: ~"../conventions/model-guided-refinement.spw"
+@expression_variety: ~"./expression-stagnation-and-variety-2026-11.spw"
+@brace_law: ~"./brace-literal-local-law-2026-11.spw"
+@cognitive_informatics: ~"./cognitive-informatics-interaction-2026-11.spw"
+@germs_direction: ~"./metamaterials-charge-germs-2026-12.spw"
+@particles: ~"../../workers/factshift-center/app/src/ts/simulation/particles.ts"
+@local_forces: ~"../../workers/factshift-center/app/src/ts/simulation/local-forces.ts"
+@dimensional_forces: ~"../../workers/factshift-center/app/src/ts/simulation/dimensional-forces.ts"
+@line_forms: ~"../../workers/factshift-center/app/src/js/modes/spw/line-forms.ts"
+@line_anatomy: ~"../../workers/factshift-center/app/src/js/modes/spw/line-anatomy.ts"
+@line_slots: ~"../../workers/factshift-center/app/src/js/modes/spw/line-slots.ts"
+@line_joints: ~"../../workers/factshift-center/app/src/js/modes/spw/line-joints.ts"
+@identity_pins: ~"../../workers/factshift-center/app/src/js/modes/spw/identity-pins.ts"
+@ending_comparison: ~"../../workers/factshift-center/app/src/js/modes/spw/ending-comparison.ts"
+@workbench_steps: ~"../../workers/factshift-center/app/src/js/modes/spw/workbench-steps.ts"
+@map_braces: ~"../../workers/factshift-center/app/src/js/modes/mapfilter/map-braces.ts"
+@germs_lib: ~"../../scripts/lib/visual-capture-germs.mjs"
+
+operation = "prime"
+fixity = "experimental"
+source = "chat 2026-12-02: improving factshift.center cognitive physics on the creative plane; avoiding overfitting elemental metaphors to model tiers so particle animism unlocks diverse expression forms and concrete operational considerations for incremental dimension, co-reference, and construct maneuvering in mathematics and science"
+audience = "mathematicians, scientists, composers, artists, and toolmakers exploring multi-dimensional structure"
+element = "water (phase flow and homotopic container transport) bridged with metal (referential and valence invariants)"
+expression = <manifold>(catalyst){ [state_0] ~> [state_1] } ~ ?[commute]{ A; B }
+
+boundary = `Do not lock particle animism to a four-model release table or force expressions into flat word[mode]{body}(scene)<concept>. Do not add a Factshift mode, a data-spw-* family, a wonder-type beyond the seven, a wander axis in visual-capture-germs.mjs, or a .spw/_workbench edit. Do not retune LOOSE, KEEP, SETTLE, or LIFT constants from this prime.`
+
+summary = #[
+  `Pinning particle animism to four named model tiers overfits the physics and accidentally reinforces the 94% flat word[mode]{body}(scene)<concept> monoculture diagnosed in @expression_variety; animism belongs to the particles, membranes, seams, catalysts, and phase regimes themselves, in whatever shape a thought requires.`,
+  `Under @wonder_doctrine, a particle feels alive when its resting offset and response derive from unsatisfied or satisfied valence — open radical berths (foo;, foo,, foo~, persona@), +q/-q container dipoles, catalytic scopes, and phase laws — rather than unrepeatable Math.random() jitter.`,
+  `Creative mathematical and scientific exploration needs non-monoculture forms as first-class citizens: wordless dualities ({d_omega} ~ <boundary>{omega}), operator-headed probes (?[commute]{ A; B }), pure container morphisms (<hilbert>(unitary){ [ket] ~> [bra] }), observer frames (observer@frame{ position & momentum }), top-level morphism chains ([ket] ~> [bra]), and brace crawls ({prepare}.{evolve[t]}.{measure}).`,
+  `Four operational seams currently block those forms on factshift.center: pre-brace guards in line-forms.ts rejecting structured ~> paths and . crawls (plus missing '(' in isBlockForm), raw-string resonate() and Map-keyed placeOf() in line-anatomy.ts breaking co-reference and twin-sibling spans, noun-dependent root-only jointsOf() in line-joints.ts, and pixel-only settle receipts in visual-capture-germs.mjs.`,
+][reg=set]
+
+contents = #[
+  ~"./particle-animism-dimensional-interface-2026-12.spw#particle_animism_beyond_model_locks",
+  ~"./particle-animism-dimensional-interface-2026-12.spw#diverse_forms_and_incremental_dimension",
+  ~"./particle-animism-dimensional-interface-2026-12.spw#operational_considerations",
+  ~"./particle-animism-dimensional-interface-2026-12.spw#coreferential_and_homotopic_maneuvering",
+  ~"./particle-animism-dimensional-interface-2026-12.spw#scientific_and_creative_specimens",
+  ~"./particle-animism-dimensional-interface-2026-12.spw#sliced_handoffs",
+  ~"./particle-animism-dimensional-interface-2026-12.spw#wonder_padi_valence_over_noise",
+  ~"./particle-animism-dimensional-interface-2026-12.spw#stream",
+][reg=set]
+
+^"particle_animism_beyond_model_locks"{
+  insight #padi-001 {
+    title = `Intrinsic Particle Animism: Valences, Membranes, Catalysts, and Phases`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Particle animism is generative when every sigil, seam, and delimiter acts as a composable physical species with its own coordination rules, phase behavior, and membrane permeability (@material_refinement) — never restricted to a four-slot noun template or a four-tier model roster.`
+    evidence = #[
+      `particles.ts already gives { and } +q / -q dipole charges under 2D Gauss's law (1/d), screening closed interiors from external fields and noting that an unclosed opener is an ion owing its closer`,
+      `dimensional-forces.ts still injects Math.random() in entropyForce and forceForce and Date.now() in signalForce, creating non-repeatable motion that cannot be predicted before an edit or read off a paused still`,
+      `expression-stagnation-and-variety-2026-11.spw (@expression_variety #esv-001..#esv-005) proves that treating word[mode]{body}(scene)<concept> as the canonical molecule flattens 94% of expressions into passive filing labels`
+    ][reg=set]
+    animistic_species = .{
+      open_radicals = `Unsatisfied directional valences (foo;, foo,, foo~, observer@, unclosed openers): at rest, the written token keeps its seat while the trailing mark projects the exact berth where continuation will bind — an outgoing step stub (;), a baseline peer seat (,), an unstrung potential gap (~), or a viewpoint socket (@).`
+      composable_membranes = `Independent delimiter organelles that stand alone, nest, repeat, or reorder without needing a leading noun: [ ] as eigen-index or selective filter ([ket], [j]), { } as +q/-q reaction vessel or fiber ({d_omega}), ( ) as ambient field, chart, or unconsumed catalyst ((manifold), (enzyme)), and < > as leading lens (<boundary>{omega}) or enterable projection.`
+      phase_regimes = `Operator-governed states of matter (@local_forces, @brace_law): ~ vapor suspension (LOOSE=0.5, zero-cost counterfactual), ~> and ; directed laminar transport, # and % harmonic lattice and baseline alignment, = and * condensed/crystalline lock (KEEP=1, heavy mass, hysteresis crease), ? open-well inquiry (refusing fold until resolved), and ! impulsive discharge.`
+      entangled_echoes = `Co-referent symbols across separate vessels or compound sides (& cohesion, resonance ties) behaving as coupled oscillators: nudging or pinning one occurrence transmits across every site that names the same mathematical or narrative entity.`
+    }[reg=facet]
+    pattern_consideration = `Compare @particles (1/d dipole closure, derivable at rest) against @dimensional_forces (Math.random() jitter). Keep LOOSE, KEEP, SETTLE, and LIFT unchanged; let animism emerge from radical geometry, membrane composition, and repeatable perturbation traces.`
+    expansion_prime = `Treat standalone containers, operator-led probes, and multi-vessel crawls as native organisms on the canvas rather than degenerate cases of a noun-headed 4-tuple.`
+    validation = `rg -n "Math\\.random|WORDLESS_R|particle" workers/factshift-center/app/src/`
+  }
+}
+
+^"diverse_forms_and_incremental_dimension"{
+  insight #padi-002 {
+    title = `Creative Expression Forms as Incremental Dimensional Construction`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Explorers in mathematics, science, and art build dimension incrementally not by filling out a fixed four-column form, but by composing minimal containers, seams, charges, and perspectives only as each new degree of freedom is earned.`
+    evidence = #[
+      `spw-workbench-reader.js readLine() already parses wordless dualities ({d_omega} ~ <boundary>{omega}), operator-headed probes (?[commute]{ A; B }), observer compounds (observer@frame{ position & momentum }), charge-led bodies (boon.bone {flux, circulation}<conservation>), and pure container compositions (<hilbert>(unitary){ [ket] ~> [bra] }) with whole: true and rest: ""`,
+      `line-anatomy.ts already defines WORDLESS_R = 8 for wordless bodies and sentenceCaption() for marks-only operator heads (?, ~, #) titled by their [mode]`,
+      `brace-folds.ts collapses any non-? {body} to its literal bytes as a raised card, turning verified sub-structures into 0D coarse-grained capsules on demand`
+    ][reg=set]
+    dimensional_moves = .{
+      zero_noun_nucleation = `Start directly with the container that matches the mathematical object: {u, v} for a symmetric pair, [ket] for a state label, (manifold) for an ambient space, or ?[commute] for an open algebraic property — zero dummy head word required.`
+      seam_metric_selection = `Choose 1D topology through the body join (@line_slots): . tight product/qualification, , commutative peer fiber (ring), ; non-commutative order/filtration (row), ~> causal morphism/reaction step (rising path), & co-present entanglement.`
+      chiral_container_ordering = `Place framing containers before or after what they govern: <hilbert>(unitary){ [ket] ~> [bra] } sets ambient space and symmetry group ahead of the transition, while {flux, circulation}<conservation> projects a body forward into its conserved invariant.`
+      chained_crawls_and_streams = `Compose multi-stage pipelines without inventing wrapper nouns: [ket] ~> [bra] for state duals, {prepare} ~> {evolve[t]} ~> {measure} for experimental protocols, and {prepare}.{evolve[t]}.{measure} for tight operator composition / brace crawls.`
+      coarse_grained_quotients = `Fold settled interiors ({…}) or enter <concept> frames to step between micro-mechanism and macro-law without losing the conserved source line.`
+    }[reg=facet]
+    pattern_consideration = `Compare LaTeX (compact linear glyphs, high viscosity to re-index or curry) and untyped node-link canvases (spatial freedom, zero algebraic role) against composable Spw membranes.`
+    expansion_prime = `Ensure every form that parses whole in spw-workbench-reader.js (plus top-level structured ~> paths and . brace crawls) renders without unread rest boxes and exposes interactive joints.`
+    validation = `node -e 'import("./public/js/semantic/spw-workbench-reader.js").then(m => { for (const s of ["{d_omega} ~ <boundary>{omega}", "?[commute]{ A; B } ~ ?[commute]{ B; A }", "<hilbert>(unitary){ [ket] ~> [bra] }", "observer@frame{ position & momentum }", "boon.bone {flux, circulation}<conservation>"]) { if (!m.readLine(s).whole) throw new Error(s); } console.log("5 non-monoculture forms read whole"); })'`
+  }
+}
+
+^"operational_considerations"{
+  insight #padi-003 {
+    title = `Operational Ceilings Between Parser, Slot Reader, Layout, and Capture`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Supporting expressive forms and reliable cognitive physics requires resolving five concrete operational mismatches across Factshift's reader, layout, joint, and capture layers.`
+    evidence = #[
+      `line-forms.ts line 115 guards path detection with !/^[^{[(<]*[{[(<]/.test(text.split("~>")[0]), rejecting [ket] ~> [bra] and {prepare} ~> {evolve[t]} ~> {measure} even though splitTop(text, "~>") already splits strictly at brace depth 0`,
+      `line-forms.ts has no top-level container crawl form for {prepare}.{evolve[t]}.{measure} (leaving .{evolve[t]}.{measure} in slots.rest as unread), and isBlockForm() on line 131 tests /[[{<]/ without '(', flattening nested scene-led expressions like (chart)patch`,
+      `ending-comparison.ts computes ['', ';', ',', '~'] + tail against shipped parse(), while line-slots.ts uses readLine()/compoundOf(): on foo~bar, Line reads a ~ potential compound while Steps (@workbench_steps) reads Identifier foo + Operation ~bar, and #spw-endings cannot yet commit a chosen row into the held line`,
+      `line-anatomy.ts resonate() (lines 1190-1208) tests raw node.name against /^[\w-]+$/ instead of identityOf(), while projectLineAnatomy() (lines 1232-1252) keys previous nodes in a single Map by kind|name without source spans or (vx, vy)`,
+      `visual-capture-germs.mjs (@germs_lib, @germs_direction) records served authoredLine and pixel-only assumes.settle.moved, omitting which named child attached or displaced at rest`
+    ][reg=set]
+    operational_matrix = .{
+      o1_form_dispatch = `In line-forms.ts: let formOf() trust splitTop(text, "~>") (length > 1) for top-level morphism paths when no outer binding/set/entry matched, recognize top-level container crawls splitTop(text, ".") where segments carry delimiters, and widen isBlockForm() to /[[{(<]/.`
+      o2_dual_reader_honesty = `Keep Line (slot/compound reading) and Steps (AST event reading) distinct and switchable with written characters held in place; let #spw-endings show both readings on foo~bar and commit a chosen spelling into the held line.`
+      o3_span_and_velocity_carry = `In projectLineAnatomy(): match surviving parts within an edited parent by source span + edit byte offset before role/name fallback, carrying (x, y, vx, vy, fx, fy) so sibling insertions only part local neighbors and twin names never swap pins.`
+      o4_accessibility_and_motion = `Carry Perimeter vs Interior brace scope (@map_braces) by outline and position with camera still and color removed; pair local-law nudges with static sampled-position traces under prefers-reduced-motion.`
+      o5_germ_settle_delta = `In visual-capture-germs.mjs: keep zero new wander axes and leave spell execution on the live page, while enriching assumes.settle to name the child that moved or attached alongside the served expression.`
+    }[reg=facet]
+    pattern_consideration = `Compare @expression_variety#runtime_reader_limits (spwashi.com's expression-query.js gaps) with Factshift's line-forms.ts and line-anatomy.ts gaps: fixing Factshift's local guards requires zero upstream .spw/_workbench grammar changes.`
+    expansion_prime = `Fix operational guards locally in workers/factshift-center/app so every multi-container path, crawl, and scene-led sub-expression already valid in Spw lays out cleanly.`
+    validation = `rg -n "splitTop|isBlockForm|function resonate|placeOf" workers/factshift-center/app/src/js/modes/spw/`
+  }
+}
+
+^"coreferential_and_homotopic_maneuvering"{
+  insight #padi-004 {
+    title = `Co-Referential Conservation and Wordless / Deep Construct Maneuvering`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `A linguistic interface yields mathematical and scientific insight when shared symbols conserve their referential ties across marks and containers, and when construct maneuvers work on wordless, compound, and deeply nested expressions alike.`
+    evidence = #[
+      `identity-pins.ts exports identityOf() (stripping leading marks and single enclosing delimiters) but applyPins() calls nodes.find(), seating only the first matching node`,
+      `line-joints.ts jointsOf() returns early with [between] on any compound line (blocking joints on both sides of {d_omega} ~ <boundary>{omega}) and suppresses markJoint/wordJoint whenever bareWord(word) is empty (blocking operator turns on ?[commute]{ A; B } and container reorderings on <hilbert>(unitary){...})`,
+      `line-slots.ts editLine() already supports arbitrary segment paths (a, b, part<i>, item<i>) and slots.lead / slots.order preservation`
+    ][reg=facet]
+    maneuver_laws = .{
+      referent_equivalence = `Key resonance chords by identityOf(node.name) (requiring >= 1 lexical character so pure sigils and · do not self-link), linking omega, ~omega, [omega], (omega), and <omega> as one co-referential equivalence class.`
+      wordless_and_chiral_turns = `In line-joints.ts: allow marks-only heads (?[commute] <-> ![commute] <-> ~[commute]) to cycle their leading operator, and allow containers on wordless or chiral lines to toggle lead vs post position (<lens>{body} <-> {body}<lens>, (scene)word <-> word(scene)).`
+      segment_scoped_joints = `Accept segments: string[] = [] in jointsOf(line, segments) so focusing either side of a compound (a, b), a path/crawl step (item<i>), or a nested body part (part<i>) surfaces local wall, seam, and operator turns via editLine().`
+      homotopic_slot_glide = `When a turn moves a single referent between walls ((T)rate{k} -> rate[T]{k}), match the surviving referent across the slot change so its node glides from scene mat to mode collar instead of respawning.`
+    }[reg=facet]
+    pattern_consideration = `Compare Kirsh & Maglio's epistemic rearrangements (@cognitive_informatics#cii-002): turning (T) into [T] or swapping {A; B} to {B; A} lets a thinker test invariance visually before committing downstream derivations.`
+    expansion_prime = `Wire identityOf-based resonance and segment-scoped joints together so maneuvering a sub-expression preserves co-reference tethers in real time.`
+    validation = `rg -n "export function jointsOf|export function editLine|export const identityOf" workers/factshift-center/app/src/js/modes/spw/`
+  }
+}
+
+^"scientific_and_creative_specimens"{
+  insight #padi-005 {
+    title = `Six Non-Monoculture Specimens Across Mathematics, Science, and Studio Practice`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Diverse expression architectures communicate domain structure far more directly than padded noun[mode]{body}<concept> templates.`
+    specimens = .{
+      stokes_wordless_duality = .{
+        line = `{d_omega} ~ <boundary>{omega}`
+        form = `wordless body ~ lens-led body (whole: true today)`
+        reads = `Exterior derivative on the interior coupled by ~ to the form restricted to <boundary>; omega resonates across {d_omega}/omega without needing a redundant 'integral' noun wrapper.`
+      }[reg=facet]
+      noncommutative_probe = .{
+        line = `?[commute]{ A; B } ~ ?[commute]{ B; A }`
+        form = `marks-only operator head + ordinal ; body on both sides of ~ (whole: true today)`
+        reads = `Open ? bodies refuse folding; A and B co-resonate across swapped ordinal positions so non-commutativity ([A, B] != 0) reads directly from crossed resonance tethers at rest.`
+      }[reg=facet]
+      hilbert_bra_ket = .{
+        line = `<hilbert>(unitary){ [ket] ~> [bra] }`
+        form = `wordless chiral lead (<concept>(scene){body}) + inner mode morphism (whole: true today)`
+        reads = `Ambient <hilbert> space and (unitary) symmetry frame wrap a pure [ket] ~> [bra] projection with zero filler identifiers.`
+      }[reg=facet]
+      observer_conjugate_pair = .{
+        line = `observer@frame{ position & momentum }`
+        form = `infix @ persona-perspective + & entangled body (whole: true today)`
+        reads = `Situates frame under observer@ while & pulls conjugate observables toward their shared centroid.`
+      }[reg=facet]
+      protocol_morphism_and_crawl = .{
+        line = `{prepare} ~> {evolve[t]} ~> {measure}`
+        form = `top-level container morphism chain (blocked only by line-forms.ts line 115 regex; splitTop ready)`
+        reads = `Three wordless vessels linked as a rising ~> pipeline, with sibling tight crawl {prepare}.{evolve[t]}.{measure} representing direct operator composition.`
+      }[reg=facet]
+      coupled_metabolic_laws = .{
+        line = `=glycolysis[cytosol]{glucose; ~atp; pyruvate} ~ ~kinase(mg){atp ~> adp}`
+        form = `opposing local body laws (= vs ~) + catalytic (mg) scope + ~atp/atp co-reference (whole: true today)`
+        reads = `Ordered pathway held firm under = beside a loose catalytic step under ~ and (mg), coupled solely through the shared ATP carrier.`
+      }[reg=facet]
+    }[reg=facet]
+    validation = `node -e 'import("./public/js/semantic/spw-workbench-reader.js").then(m => { for (const s of ["{d_omega} ~ <boundary>{omega}", "?[commute]{ A; B } ~ ?[commute]{ B; A }", "<hilbert>(unitary){ [ket] ~> [bra] }", "observer@frame{ position & momentum }", "=glycolysis[cytosol]{glucose; ~atp; pyruvate} ~ ~kinase(mg){atp ~> adp}"]) { if (!m.readLine(s).whole) throw new Error(s); } console.log("verified"); })'`
+  }
+}
+
+^"sliced_handoffs"{
+  ~#note: "Bounded single-operation slices prepared by this prime. Execute one per patch."
+  s1_expressive_forms_gate = .{
+    owner = `@line_forms + @line_slots`
+    move = `Relax the pre-brace guard on top-level ~> paths in line-forms.ts so splitTop(text, "~>") admits container morphisms ([ket] ~> [bra], {prepare} ~> {evolve[t]} ~> {measure}), add top-level container crawl splitting for {a}.{b}.{c}, and include '(' in isBlockForm() so nested scene-led expressions lay out as blocks.`
+    check = `workers/factshift-center/app/src/js/modes/spw/line-forms.test.ts`
+  }[reg=facet]
+  s2_coreference_and_spans = .{
+    owner = `@line_anatomy + @identity_pins`
+    move = `Normalize resonate() through identityOf() so marked/slotted co-references (~atp, [ket], <omega>, omega) echo across vessels, and match edited sibling parts by source span + edit offset carrying (x, y, vx, vy, fx, fy) so sibling insertions preserve twin-occurrence pins and unedited branches.`
+    check = `workers/factshift-center/app/src/js/modes/spw/identity-pins.test.ts`
+  }[reg=facet]
+  s3_wordless_and_deep_joints = .{
+    owner = `@line_joints + @map_braces`
+    move = `Extend jointsOf(line, segments) to reach compound sides (a, b), nested part<i>/item<i> paths, marks-only operator heads (?[commute]), and lead/post container flips (<lens>{body} <-> {body}<lens>), paired with camera-still Perimeter vs Interior outline illumination.`
+    check = `workers/factshift-center/app/src/js/modes/spw/line-joints.test.ts`
+  }[reg=facet]
+  s4_radical_endings_and_germs = .{
+    owner = `@ending_comparison + @local_forces + @germs_lib`
+    move = `Pair parse() with readLine()/compoundOf() in #spw-endings across ['', ';', ',', '~'] + continuation so a chosen row enters the held line with foo's seat kept; add repeatable local-law nudge traces and named-child assumes.settle in visual-capture-germs.mjs without adding a wander axis.`
+    check = `node --test scripts/tests/visual-capture-germs.test.mjs`
+  }[reg=facet]
+}
+
+#>wonder_padi_valence_over_noise
+?["When stochastic Math.random() impulses are absent and only radical berths, +q/-q container dipoles, and local operator laws run, can a reader predict before typing bar how foo;, foo,, and foo~ will each bind it?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @ending_comparison @line_slots @particles @dimensional_forces
+  ~#hypothesis: "Resting radical geometry (; outgoing path stub, , baseline peer berth, ~ unstrung gap) makes continuation predictable at alpha = 0, whereas stochastic drift teaches readers to ignore spatial offsets."
+  ~#tension: "Ambient motion looks lively on arrival, yet non-deterministic offsets destroy falsifiable prediction."
+  ~#expect: "With motion paused, readers distinguish ordered path (;), peer admission (,), and Line's potential bond vs Steps's grouped operation (~) on foo~bar without animation."
+  ~#probe(read)
+  !probe{ "Compare ending-comparison.ts parse() output against line-slots.ts compoundOf() on foo;bar, foo,bar, and foo~bar, and inspect dimensional-forces.ts for non-deterministic Math.random calls." }
+  $%[predictable.at_rest, requires.motion, obscured.by_noise]
+  ~<"../../workers/factshift-center/app/src/js/modes/spw/ending-comparison.ts"> ~<"../../workers/factshift-center/app/src/ts/simulation/dimensional-forces.ts">
+}
+
+#>wonder_padi_structured_paths_and_crawls
+?["Does trusting splitTop() at brace depth 0 for top-level ~> paths and . container crawls unlock container morphisms ([ket] ~> [bra], {prepare}.{evolve[t]}.{measure}) without misclassifying tight dotted identifiers (a.b) or inner body paths?"]{
+  #:depth #!computational ~#lens(constraint)
+  ~#with: @line_forms @line_slots @expression_variety
+  ~#hypothesis: "Because splitTop() only splits at brace/quote depth 0, inner paths (catalyze{ a ~> b }) stay length 1, and requiring delimiter presence on '.' crawl segments keeps plain qualified names (boon.bone, a.b) untouched."
+  ~#tension: "A statement like (manifold){ ~chart_u }.<atlas> mixes lead slots with a trailing crawl dot; the rule must decide whether that is a two-stage crawl or a post-body slot."
+  ~#expect: "[ket] ~> [bra] and {prepare} ~> {evolve[t]} ~> {measure} classify as path forms, {prepare}.{evolve[t]}.{measure} classifies as a container crawl, and catalyze{ a ~> b } plus boon.bone stay line forms."
+  ~#probe(run)
+  !probe{ "rg -n 'splitTop|isBlockForm|includes\\(\"~>\"\\)' workers/factshift-center/app/src/js/modes/spw/line-forms.ts" }
+  $%[paths_and_crawls.clean, dotted_names.collided, lead_crawl.ambiguous]
+  ~<"../../workers/factshift-center/app/src/js/modes/spw/line-forms.ts">
+}
+
+#>wonder_padi_coreference_across_marks
+?["If resonate() normalizes tokens through identityOf() instead of raw /^[\w-]+$/, do co-references across diverse container forms ({d_omega} with <boundary>{omega}, ~atp with atp, [lambda] with lambda) connect without false-linking structural operators?"]{
+  #:depth #!computational ~#lens(resonance)
+  ~#with: @line_anatomy @identity_pins @cognitive_informatics
+  ~#hypothesis: "Stripping leading operator marks and enclosing delimiters via identityOf() while requiring at least one lexical character links shared mathematical symbols across marks and slots while ignoring bare operators (?, ~, ·)."
+  ~#tension: "In prose-heavy files, repeated common words inside captions could over-link unless resonance stays scoped to symbolic identifiers."
+  ~#expect: "Shared identifiers echo cleanly across marked and bracketed seats while marks-only heads (?[commute]) and brace particles stay unlinked."
+  ~#probe(run)
+  !probe{ "rg -n 'function resonate|identityOf' workers/factshift-center/app/src/js/modes/spw/line-anatomy.ts workers/factshift-center/app/src/js/modes/spw/identity-pins.ts" }
+  $%[coreference.clean, prose.overlinked, marks.leaked]
+  ~<"../../workers/factshift-center/app/src/js/modes/spw/line-anatomy.ts"> ~<"../../workers/factshift-center/app/src/js/modes/spw/identity-pins.ts">
+}
+
+#>wonder_padi_settled_child_germ
+?["What is the smallest settled fact a still germ needs beside its served expression so a later cast can replay a local-law comparison like ~soup{beans, salt} beside =soup{beans, salt}?"]{
+  #:depth #!computational ~#lens(memory)
+  ~#with: @germs_lib @local_forces @germs_direction
+  ~#hypothesis: "Recording the settled reading plus the named child that displaced or attached in assumes.settle captures the causal delta that a bare pixel distance (moved: N) loses, without adding a wander axis or moving the spell runtime off the page."
+  ~#tension: "A germ must stay a compact prompt seed, not a frame-by-frame physics recording."
+  ~#expect: "Pairing served authoredLine with a named-child settle record in assumes.settle states both what held its seat and which local law moved its member, leaving the open question in wonder."
+  ~#probe(read)
+  !probe{ "Read assumesOf and germPrompts in scripts/lib/visual-capture-germs.mjs alongside localForce in workers/factshift-center/app/src/ts/simulation/local-forces.ts and Perimeter/Interior in map-braces.ts and workbench-steps.ts." }
+  $%[settle.named_child, settle.pixel_only, settle.full_trace]
+  ~<"../../scripts/lib/visual-capture-germs.mjs"> ~<"../../workers/factshift-center/app/src/ts/simulation/local-forces.ts">
+}
+
+^"stream"{
+  >>[2026-12-02 09:42] prime — reframed particle animism away from a four-model table toward intrinsic valences, composable membranes, catalysts, and phase regimes (#padi-001); staged non-monoculture mathematical and scientific forms across wordless, lens-led, operator-headed, perspectival, morphism, and crawl shapes (#padi-002, #padi-005); mapped five operational ceilings across line-forms.ts, line-anatomy.ts, line-joints.ts, and germs (#padi-003, #padi-004); defined four bounded slices and four harvestable wonders.
+}[reg=facet]
