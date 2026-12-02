@@ -1,0 +1,111 @@
+# Documents as instruments, not a filename rail — cache (2026-12-02)
+#
+# Operation: cache. A reading of the current document scrub and the app's
+# seeded tree. It does not prescribe a new navigation contract yet.
+
+#>factshift_document_ia_2026_12
+#:cache #!factshift #!documents #!navigation #!configuration
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@tree_shape: ~"./spw-tree-shape-2026-11.spw"
+@paste_grounding: ~"./factshift-paste-grounding-2026-11.spw"
+@geometry: ~"./hypermedia-geometry-2026-09.spw"
+@tree: ~"../../workers/factshift-center/app/src/js/modes/spw/spw-tree.ts"
+@scrub: ~"../../workers/factshift-center/app/src/js/ui/edge-scrub.ts"
+@frame: ~"../../workers/factshift-center/app/src/js/ui/frame-refresh.ts"
+@reader: ~"../../workers/factshift-center/app/src/js/modes/spw/spw-talk.ts"
+@runner: ~"../../workers/factshift-center/app/src/js/modes/spw/process-spw-input.ts"
+@concept_history: ~"../../workers/factshift-center/app/src/js/ui/concept-history.ts"
+@document_place: ~"../../workers/factshift-center/app/src/js/ui/document-place.ts"
+@saved_frames: ~"../../workers/factshift-center/app/src/ts/stage/frame.ts"
+@quest_walk: ~"../../workers/spw-quest/src/walk.js"
+@quest_hand: ~"../../workers/spw-quest/src/file-reader.js"
+@line_forms: ~"../../workers/factshift-center/app/src/js/modes/spw/line-forms.ts"
+@line_anatomy: ~"../../workers/factshift-center/app/src/js/modes/spw/line-anatomy.ts"
+@line_paint: ~"../../workers/factshift-center/app/src/js/modes/spw/line-paint.ts"
+@title: ~"../../workers/factshift-center/app/src/js/ui/h1.ts"
+@file_map: ~"../../workers/factshift-center/app/src/js/modes/spw/file-map.ts"
+@held_expressions: ~"../../workers/factshift-center/app/src/js/ui/held-expressions.ts"
+
+operation = "cache"
+fixity = "tending"
+source = `The request to improve scrubbing the current .spw documents, with the correction that document value and configuration consequences matter; traced app tree, scrub, reader, and runner.`
+
+expression = ?document[orientation]{identity.value.effect}<scrub>
+  ~> scope[document]{read.follow.apply}<consequence>
+
+^"observed"{
+  tree = `The seed contains workspace, surface, domain, convention, cache, and substrate documents. Frames (#>) name a document's subject; bindings and ~ references express its contents and neighborhood. Before this slice, the scrub used filenames and paths, truncated to ten children, and gave the held thread/body rails priority over the document tree.`
+  read = `Opening a file crawls or reads its source, holds an arrival expression, and exposes its thread. This is an interpretive move; openSpwTreePath does not pass the whole file to processSpwInput.`
+  apply = `The prompt runner processes expressions into node selection, node changes, mode changes, and physics reinitialization. Reading an expression and running it are distinct acts with different consequences.`
+  value = `A document's usefulness is its subject, its relation to the current frame, and what a person can learn or change by following it. Filename proximity and link count are only supporting cues.`
+  memory = `Distinct stores already keep distinct times: factshift.talk holds 40 thread rows; factshift.lines holds 16 concepts; the .spw tree keeps up to 64 non-seed nodes; activation-trail is session-local; browser history holds concept back/forward; saved frames are scoped by page title. A single recent-items list would erase these differences.`
+  quest = `spw.quest keeps the walked line in a local hand, edits its held part in the source field, and carries the current file to factshift.center as #spw64. The fragment is a handoff snapshot, not cross-origin synchronization; authorship remains with the source file/person. A spell should be an editable, attributable concept with a visible consequence, not an output the tool claims as its own.`
+  reset = `Before this slice, !reset called localStorage.clear() and reloaded, erasing held concepts, document tree, saved frames, preferences, and other local memory. !clear targeted node cache separately but used a native confirm. The working patch makes reset narrow and immediate and adds a specifically guarded document-memory clear.`
+  summary = `Spw forms have authored order and nested structure; the canvas graph has spatial position, size, color and force-driven order. These are different evidence. Position may change as physics runs; authored order and AST shape remain the stable reading.`
+}[reg=facet]
+
+^"design_reading"{
+  claim = `A useful document stop previews identity and consequence: what this document is about, how it relates to the current expression, and whether following it reads or applies anything.`
+  cognition = `Let a person keep three handles in view: the held expression (local meaning), #> frame (document identity), and ~ reference (a path to another scope). Do not collapse these into a flat list of names.`
+  safety = `Browsing a document must not imply that its configuration has been applied. Any apply/run affordance should name the change class and preserve a recoverable before/after or undo path.`
+  scope = `The scrub is a nearby-path gesture, not the sole index. Keep whole-tree discovery and deep paths available through the tree drawer; use the scrub for a short, legible set of meaningful next moves.`
+  memory = `After a move, retain enough context to return: from which document/expression, into which frame, and whether the move only read or changed runtime state.`
+  ownership = `Let the person name, edit, carry, compare, and revisit their concept. A spell is theirs when its source remains inspectable and the canvas gives a consequence they can return to or change; a generated walk is a seed, not a claim of ownership.`
+  time = `Treat memory as both machine and organism: the machine gives each store an explicit owner, scope, and reset; the organism grows through encounters, edits, auditions, returns, and chosen keeps. Memory should mature by deliberate return, not by silently accumulating every gesture.`
+  familiar = `Keep a familiar frame as the return anchor while allowing perspective to move. The #> document, current expression, selected graph/node, and saved stage can each be the held focus; the interface may be bifocal, quadrifocal, or n-focal when each focus has a named relation and a way back.`
+  navigation = `Keep tree navigation (document/directory/reference), line navigation (expression/thread/parts), graph navigation (nodes/links/selection), and time navigation (concept history/kept frames) distinct. They can meet at the current frame, but their cursors and gestures should not be conflated.`
+  reset = `Make interface reset immediate and narrow: restore a familiar view without erasing owned concepts. Put node-cache and document-memory clearing on separate, specifically named, guarded actions that state what stays and what goes.`
+  title = `Treat the title as a living summary surface: let an expression take a horizontal or vertical flow when that helps recognition, while its #> frame and authored expression remain addressable.`
+  geometry = `Node position, size, and visible order can help infer salience or relation, but they are mutable physics and layout signals. They may tune a summary only as an explicitly secondary perspective; AST/form and authored order ground the claim.`
+}[reg=facet]
+
+^"pattern_consideration"{
+  siblings = `Compare the held-expression thread (ordered statements), the .spw tree (documents and directories), and the frame/body rails (scopes inside one expression). They are related but not interchangeable navigation scales.`
+  warning = `A semantic cue inferred from syntax is a preview, not a guarantee of runtime effect. Prefer cues backed by the parser/runner contract; mark uncertain effects as inspect or preview.`
+  memory_planes = `Compare factshift.talk, factshift.lines, factshift.kept, spw-tree, browser history, and title-scoped saved frames. Each has a different return promise, capacity, and clearing consequence.`
+  focus_planes = `Compare file-map (references between documents), the held thread (statements in one document), brace anatomy (parts of one expression), and the simulation graph (nodes and links). A shared focal vocabulary can orient them without flattening them into one tree.`
+  summary_signals = `Compare authored statement order, AST/form nesting, and rendered graph geometry before using any to tune a title. Ask whether horizontal/vertical flow is a change in composition, a reading order, or a claim about runtime state.`
+}[reg=facet]
+
+^"expansion_prime"{
+  next = `Keep the tree explicit in its drawer; if a deliberately opened multi-line file needs spatial form, extend file-map to show frames, sections, wonders and reference edges. Do not add a second file browser to the edge scrub.`
+  ownership = `Walk one person-owned spell from spw.quest: source file → part in hand → explicit edit → canvas audition → return to source or keep a frame. Preserve source, focus, and handoff boundary at each step.`
+  title = `Prototype title composition on the same expression in horizontal and vertical flow. Record whether a reader can recover the subject, operator, scope and authored order, then compare with the same expression's node positions/sizes after the physics settles.`
+  guards = `Separate fast view reset from guarded cache clearing. Name independent node and document stores; clearing one must not implicitly clear the other, saved frames, or concept thread.`
+  do_not = `Do not make every document a configuration; do not silently execute on scrub; do not replace expressive lines with prose summaries; do not flatten tree, line, graph, and time navigation; do not treat browser-local memory as cross-origin sync.`
+  validation = `Compare cues to openSpwTreePath and processSpwInput; trace all reset keys and verify view reset preserves concept/tree/frame stores; test each scoped clear's exact target; exercise focal changes and backward/forward returns on touch.`
+}[reg=facet]
+
+^"working_slice"{
+  navigation = `Correction after the trap audit: the first implementation made seeded tree items an accidental bare-canvas destination and then let spwDocumentActive keep the tree on the left rail. The corrective patch removes tree stops from edge-scrub; thread/layer/body retain line navigation, map/filter name graph nodes, and .spw browsing stays in the explicit drawer.`
+  memory = `!reset clears named interface preferences and URL modes but keeps concepts, tree, node cache, and saved frames. !clear-docs guards the thread, recent lines, kept expressions, and .spw tree; !clear remains the separately guarded node-cache action.`
+  value = `The shipped default tree still contains hardcoded repo stubs and a deliberately opened file still arrives as one line plus a text thread. Those are separate product questions; the edge trap is removed without expanding or maintaining the fixtures.`
+  check = `npm run typecheck, npm run build and git diff --check pass after the navigation correction; build retains its existing bundling warnings. The updated edge-scrub expectations were not run.`
+  next_question = `Should repo seed documents disappear from the explicit drawer, or should one meaningful sample remain behind a deliberate load action? Separately, what file-map projection makes a carried spell spatially useful without duplicating spw.quest's text workbench?`
+}[reg=facet]
+
+#>factshift_tree_boundary_2026_12
+#:cache #!correction #!boundary #!factshift #!spw_tree
+^"tree_boundary_reading"{
+  signal = `Creator feedback (2026-12-02): it is too easy to accidentally navigate into the .spw tree on factshift.center, the in-canvas file experience is not very informative, and maintaining or updating the seeded .spw tree carries low value.`
+  trap_1 = `Always-seeded fallback: @tree seeds 9 hardcoded November repo-plumbing stubs (SEED_DOCS: /.spw/index.spw, surfaces.spw, domains.spw, conventions/index.spw, caches/index.spw, etc.) at boot, so spwTreeItems.length is always > 0 even when no file was opened. On a bare canvas (thread.length === 0, bodies.length === 0), @scrub documentRail() falls straight through to treeRail(); a casual drag inside @frame SIDE_BAND (44px) calls openSpwTreePath() and replaces the stage with a 3-line stub.`
+  trap_2 = `Sticky lock-in: giving s.spwDocumentActive && tree.length > 0 first claim in @scrub documentRail() traps the left where-rail on .spw tree stops once any tree stub is opened, preempting threadRail (the file's own lines) and layerRail (the held line's nested bodies).`
+  low_value_seed = `SEED_DOCS mirrors repo-internal manifests rather than evocative spatial expressions; linked paths (e.g. ./css-instruction.spw) create empty origin:'linked' stubs unless crawled. Updating a hardcoded copy of spwashi.com/.spw inside factshift.center adds upkeep without improving canvas play.`
+  thin_file_view = `When openSpwTreePath() runs @reader loadSpwText(), the file is flattened to one arrival.line on the canvas plus a collapsed #spw-talk drawer list. Structural relations (#> frames, ^"sections", ?["…"] wonders, ~"…" references) vanish off-canvas — whereas spw.quest already owns text-level file reading, syntax checks, and line-in-hand editing.`
+  division_of_labor = `Keep spw.quest as the text/file workbench (reading, checks, editing, picking a line or script) and factshift.center as the spatial expression and relation canvas.`
+  moves = #[
+    `1. Remove .spw tree from passive left-edge scrubbing: never fall back to treeRail() on an empty canvas, and never let spwDocumentActive preempt layerRail, threadRail, selection, or concept history. Keep tree browsing opt-in inside @held_expressions drawer or explicit @spw / drop / paste / #spw64= entry.`,
+    `2. Empty the default seed (or replace repo-plumbing SEED_DOCS with zero-default user-owned documents): only populate tree memory from files the person actually pastes, drops, or carries from spw.quest/#spw64=, plus an optional explicit "Load sample" button in the drawer.`,
+    `3. If a multi-line .spw file is deliberately opened on factshift.center, project its file-level spatial topology on-canvas via @file_map (frames, sections, wonders, and ~ reference edges as interactive nodes/clusters; tap a frame to zoom into its line, or jump out to spw.quest to edit text) instead of flattening it into a single arrival line + drawer list.`
+  ][reg=set]
+  constraint = `Do not expand SEED_DOCS, do not make passive edge gestures open repo manifests, and do not build a second text file browser inside factshift.center.`
+}[reg=facet]
+
+?["Should factshift.center drop SEED_DOCS entirely or keep one explicit opt-in sample behind the drawer?"]{
+  ~#expect: "Empty tree by default eliminates accidental .spw navigation immediately; any sample file belongs behind an explicit drawer button or spw.quest handoff."
+  !probe{ "Open factshift.center cold, drag vertically along the 44px left edge, and confirm the stage stays on canvas/concept/layer controls without loading /.spw/index.spw." }
+  $%[scrub.accidental_tree_entries, file_map.visible_frames, tree.seed_count]
+}
