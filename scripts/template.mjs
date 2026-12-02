@@ -689,8 +689,8 @@ function renderSiteHead(vars) {
   const canonical = firstValue(vars.canonical, 'https://spwashi.com/');
   const ogTitle = firstValue(vars.og_title, title);
   const ogDescription = firstValue(vars.og_description, description);
-  const ogImage = firstValue(vars.og_image, 'https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg');
-  const ogImageAlt = firstValue(vars.og_image_alt, `${title} illustrated metadata card on Spwashi.`);
+  const ogImage = firstValue(vars.og_image, 'https://spwashi.com/public/images/routes/spwashi-creator-share-og.jpg');
+  const ogImageAlt = firstValue(vars.og_image_alt, 'Spwashi logo and spwashi.com: I build software and make art.');
   const keywords = firstValue(vars.keywords);
   const robots = firstValue(vars.robots);
   const locale = normalizeLocaleCode(firstValue(vars.locale, vars.lang, 'en'));

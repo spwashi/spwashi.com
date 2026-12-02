@@ -13,8 +13,8 @@ import {
 } from '/public/js/semantic/role-inference.js';
 
 const SITE_NAME = 'Spwashi';
-const DEFAULT_OG_IMAGE = 'https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg';
-const DEFAULT_OG_IMAGE_ALT = 'Illustrated Spwashi field card showing readable systems, structural surfaces, and playful semantic materials.';
+const DEFAULT_OG_IMAGE = 'https://spwashi.com/public/images/routes/spwashi-creator-share-og.jpg';
+const DEFAULT_OG_IMAGE_ALT = 'Spwashi logo and spwashi.com: I build software and make art.';
 const ASSET_PATH_RE = /\.(?:avif|css|gif|ico|jpe?g|js|json|mjs|cjs|map|pdf|png|svg|txt|webmanifest|webp|xml)$/i;
 const NOISY_HASHES = new Set(['#main-content', '#top']);
 const ROLE_CLUSTER_BY_ROLE = Object.freeze({
