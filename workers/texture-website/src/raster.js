@@ -4,13 +4,15 @@
 // page draws the same file, so the image a reader copies is the one they see.
 //
 // Each class has a pattern written as lightness over the tile; the word gives the
-// hue (the same hash the page uses). Noise is periodic over the tile, so tiles
+// hue (the same hash the page uses, with a few material-specific choices). Noise is periodic over the tile, so tiles
 // repeat without a seam. The PNG is indexed, sixteen tones of one hue at four bits
 // a pixel, which keeps a 384px tile to tens of kilobytes. Same word, same bytes.
 import { deflateSync } from "node:zlib";
 
 export const TILE = 384;
 const SAT = { paper: 22, textile: 48, stone: 10, wood: 42, metal: 6, glass: 30, ceramic: 52, pigment: 72, polymer: 18, organic: 46, phenomenon: 36 };
+const MATERIAL_HUES = { "ink-tide": 323, "caustic-ripples": 184 };
+const MATERIAL_SATURATION = { "ink-tide": 34 };
 
 export const hash = (text) => [...text].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
 const mix = (n) => { let x = Math.imul((n ^ (n >>> 16)) >>> 0, 0x45d9f3b); x = Math.imul((x ^ (x >>> 16)) >>> 0, 0x45d9f3b); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
@@ -62,18 +64,20 @@ function cellsOf(seed, count) {
   }
   return (x, y) => {
     const ci = Math.floor(x / step), cj = Math.floor(y / step);
-    let d1 = Infinity, d2 = Infinity;
+    let d1 = Infinity, d2 = Infinity, id = 0;
     for (let di = -1; di <= 1; di += 1) for (let dj = -1; dj <= 1; dj += 1) {
       const gi = ci + di, gj = cj + dj, wi = ((gi % count) + count) % count, wj = ((gj % count) + count) % count;
       const dx = x - (gi * step + px[wi * count + wj]), dy = y - (gj * step + py[wi * count + wj]);
       const d = Math.sqrt(dx * dx + dy * dy);
-      if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+      if (d < d1) { d2 = d1; d1 = d; id = wi * count + wj; } else if (d < d2) d2 = d;
     }
     cellsOf.second = d2;
+    cellsOf.id = id;
     return d1;
   };
 }
 cellsOf.second = 0;
+cellsOf.id = 0;
 
 /** Each class as lightness over the tile, 0 dark to 1 light. */
 const PATTERNS = {
@@ -115,8 +119,136 @@ const PATTERNS = {
     return (x, y) => { const d1 = cells(x, y), d2 = cellsOf.second; const wall = d2 - d1 < 2.6 ? 0.36 : 0; return 0.62 + 0.14 * (n(x, y) - 0.5) - wall - 0.1 * Math.min(1, d1 / 20); };
   },
   phenomenon(seed) {
-    const n = warpedFbm(seed, 3, 4, 26), cx = TILE * mix(seed), cy = TILE * mix(seed + 1);
-    return (x, y) => { let dx = Math.abs(x - cx), dy = Math.abs(y - cy); dx = Math.min(dx, TILE - dx); dy = Math.min(dy, TILE - dy); return 0.58 + 0.28 * Math.sin(Math.hypot(dx, dy) / 6 + 4.2 * n(x, y)); };
+    const base = warpedFbm(seed, 3, 4, 28), ridge = warpedFbm(seed + 17, 6, 4, 18), fine = periodic(seed + 41, 64);
+    return (x, y) => {
+      const b = base(x, y);
+      const r = 1 - Math.abs(2 * ridge(x, y) - 1);
+      const rim = Math.exp(-Math.pow((b - 0.56) / 0.11, 2));
+      return 0.34 + 0.34 * b + 0.22 * rim * r + 0.08 * (fine(x, y) - 0.5);
+    };
+  },
+};
+
+const hexRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+/**
+ * Curated 16-entry RGB palettes for multi-mineral or atmospherically nuanced materials.
+ * Indexed patterns return an integer palette index 0..15 directly; scalar patterns map 0..1 across the ramp.
+ */
+const SPECIAL_PALETTES = {
+  // Venetian terrazzo: warm honed travertine cement (0-3) + terracotta, ochre, charcoal basalt,
+  // verdigris serpentine, Carrara ivory, and dusty rose marble chips (4-15).
+  terrazzo: [
+    "#efeae0", "#e6dfd2", "#dcd4c4", "#cec4b2",
+    "#c26b4c", "#a35136", "#d4a65a", "#b6853c",
+    "#444b52", "#2f353b", "#648377", "#4a675c",
+    "#f8f5ee", "#ece6da", "#c7978b", "#a9776b",
+  ].map(hexRgb),
+  // Coastal salt bloom (efflorescence): quiet damp coastal slate (0-5) through misty pearl (6-10)
+  // into luminous chalky salt frost and crystalline rim highlights (11-15).
+  "salt-bloom": [
+    "#2f3c44", "#3b4a54", "#495a64", "#596c77",
+    "#6c7f8a", "#81939d", "#96a6af", "#aab7bf",
+    "#bcc7cd", "#cdd5da", "#dce2e5", "#e7ecee",
+    "#eff2f3", "#f4f6f6", "#f8f9f8", "#fcfdfc",
+  ].map(hexRgb),
+};
+
+// Toroidal sketches with material-specific geometry: Venetian terrazzo chips,
+// coastal crystalline salt efflorescence, ink contours, and crossed caustic ridges.
+const SPECIAL_PATTERNS = {
+  terrazzo: {
+    indexed: true,
+    build(seed) {
+      const large = cellsOf(seed + 11, 9);
+      const med = cellsOf(seed + 29, 16);
+      const fine = cellsOf(seed + 53, 30);
+      const warpX = fbm(seed + 71, 6, 3);
+      const warpY = fbm(seed + 89, 6, 3);
+      const grain = fbm(seed + 97, 16, 3);
+      const vein = fbm(seed + 113, 12, 3);
+      // 6 mineral chip families, each with [light, shaded] palette indices.
+      const CHIPS = [[4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 15]];
+      const chipColor = (cellId, salt, x, y) => {
+        const pair = CHIPS[Math.floor(mix(cellId * 131 + salt) * CHIPS.length)];
+        return vein(x, y) > 0.52 ? pair[0] : pair[1];
+      };
+      return (x, y) => {
+        // Gentle domain jitter gives Voronoi chips irregular fractured marble facets.
+        const jx = (x + (warpX(x, y) - 0.5) * 9 + TILE) % TILE;
+        const jy = (y + (warpY(x, y) - 0.5) * 9 + TILE) % TILE;
+
+        // Layer 1: primary Venetian marble shards — angular Voronoi polygons without circular clipping.
+        const d1L = large(jx, jy), d2L = cellsOf.second, idL = cellsOf.id;
+        if (mix(idL * 97 + 1) < 0.56) {
+          const inset = 6.8 + mix(idL * 59 + 3) * 7.5;
+          if (d2L - d1L > inset) return chipColor(idL, 17, x, y);
+        }
+
+        // Layer 2: medium companion fractured chips.
+        const d1M = med(jx, jy), d2M = cellsOf.second, idM = cellsOf.id;
+        if (mix(idM * 83 + 5) < 0.48) {
+          const inset = 4.6 + mix(idM * 37 + 9) * 4.8;
+          if (d2M - d1M > inset) return chipColor(idM, 41, x, y);
+        }
+
+        // Layer 3: fine mineral speckles.
+        const d1F = fine(x, y), d2F = cellsOf.second, idF = cellsOf.id;
+        if (mix(idF * 67 + 13) < 0.36 && d2F - d1F > 3.2) {
+          return chipColor(idF, 73, x, y);
+        }
+
+        // Cement matrix: warm honed limestone with delicate mineral tooth (indices 0..3).
+        const g = grain(x, y);
+        if (g < 0.24) return 3;
+        if (g < 0.54) return 2;
+        if (g < 0.82) return 1;
+        return 0;
+      };
+    },
+  },
+  "salt-bloom"(seed) {
+    // Coastal mineral efflorescence: lacy evaporative tide colonies, feathery
+    // frost tendrils, delicate crystalline ridges, and powdery mineral margins.
+    const colony = warpedFbm(seed + 7, 3, 5, 38);
+    const feathers = warpedFbm(seed + 23, 7, 4, 26);
+    const needles = warpedFbm(seed + 41, 14, 3, 14);
+    const powder = fbm(seed + 67, 24, 3);
+    return (x, y) => {
+      const c = colony(x, y);
+      const f = feathers(x, y);
+      const n = needles(x, y);
+      // Evaporative crust concentrates along organic lacy colony boundaries.
+      const margin = Math.exp(-Math.pow((c - 0.54) / 0.095, 2));
+      const interior = smooth(clamp((c - 0.50) / 0.34));
+      const lace = Math.pow(1 - Math.abs(2 * f - 1), 1.8);
+      const frost = Math.pow(1 - Math.abs(2 * n - 1), 2.4);
+      const fineDust = (powder(x, y) - 0.5) * 0.14;
+      return clamp(
+        0.16 + 0.16 * c
+        + 0.42 * interior * (0.62 + 0.38 * powder(x, y))
+        + 0.38 * margin * (0.45 + 0.55 * lace)
+        + 0.24 * frost * (0.25 + 0.75 * Math.max(interior, margin))
+        + fineDust,
+      );
+    };
+  },
+  "ink-tide"(seed) {
+    const field = warpedFbm(seed, 3, 5, 30);
+    return (x, y) => {
+      const value = field(x, y);
+      const contour = Math.sin(2 * Math.PI * value * 5);
+      return 0.68 + 0.24 * (value - 0.5) - 0.13 * contour;
+    };
+  },
+  "caustic-ripples"(seed) {
+    const field = warpedFbm(seed, 4, 4, 22);
+    return (x, y) => {
+      const bend = field(x, y) - 0.5;
+      const a = Math.cos(2 * Math.PI * (5 * x / TILE + 2 * y / TILE + bend));
+      const b = Math.cos(2 * Math.PI * (2 * x / TILE - 4 * y / TILE - bend));
+      return 0.43 + 0.15 * a + 0.15 * b + 0.3 * Math.pow(Math.max(0, a * b), 4);
+    };
   },
 };
 
@@ -137,22 +269,30 @@ function chunk(type, data) {
   return out;
 }
 
-/** A material as PNG bytes: sixteen tones of the word's hue, four bits a pixel. */
+/** A material as PNG bytes: sixteen tones (curated multi-mineral palette or word hue), four bits a pixel. */
 export function materialPng(material) {
-  const h = hash(material.slug) % 360, s = SAT[material.cls] ?? 30;
-  const light = (PATTERNS[material.cls] ?? PATTERNS.paper)(hash(material.slug) % 100000);
+  const h = MATERIAL_HUES[material.slug] ?? hash(material.slug) % 360;
+  const s = MATERIAL_SATURATION[material.slug] ?? SAT[material.cls] ?? 30;
+  const seed = hash(material.slug) % 100000;
+  const special = SPECIAL_PATTERNS[material.slug];
+  const indexed = Boolean(special && typeof special === "object" && special.indexed);
+  const sample = indexed ? special.build(seed) : (special ?? PATTERNS[material.cls] ?? PATTERNS.paper)(seed);
   const row = 1 + TILE / 2;
   const raw = Buffer.alloc(row * TILE);
   for (let y = 0; y < TILE; y += 1) {
     raw[y * row] = 0;
     for (let x = 0; x < TILE; x += 2) {
-      const a = Math.round(clamp(light(x, y)) * 15), b = Math.round(clamp(light(x + 1, y)) * 15);
+      const a = indexed ? (sample(x, y) & 15) : Math.round(clamp(sample(x, y)) * 15);
+      const b = indexed ? (sample(x + 1, y) & 15) : Math.round(clamp(sample(x + 1, y)) * 15);
       raw[y * row + 1 + x / 2] = (a << 4) | b;
     }
   }
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(TILE, 0); ihdr.writeUInt32BE(TILE, 4);
   ihdr[8] = 4; ihdr[9] = 3; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
-  const palette = Buffer.from(Array.from({ length: 16 }, (_, i) => hslToRgb(h, s, 16 + i * 5.2)).flat());
+  const paletteBytes = SPECIAL_PALETTES[material.slug]
+    ? SPECIAL_PALETTES[material.slug].flat()
+    : Array.from({ length: 16 }, (_, i) => hslToRgb(h, s, 16 + i * 5.2)).flat();
+  const palette = Buffer.from(paletteBytes);
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("PLTE", palette), chunk("IDAT", deflateSync(raw, { level: 9 })), chunk("IEND", Buffer.alloc(0))]);
 }

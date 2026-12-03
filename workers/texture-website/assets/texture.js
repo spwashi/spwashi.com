@@ -3,6 +3,7 @@ import { mountCleanStill } from "/clean-still.js";
 import { bindSlotScrub } from "/slot-scrub.js";
 import { DAY_KEYS, MODE_KEYS, daily, dayNumber, isoOf, laddersFor, lightFromVector, lineOf, mix, slug, stepScale } from "/daily.js";
 import { buildFilterMarkup } from "/filters.js";
+import { SHADER_DEFAULTS, STUDY_INGREDIENTS, createStageShader, gradientPhrases, readShaderGradients, studySrcFor } from "/shader.js";
 import { nearWord, readNote } from "/lib/near-word.js";
 import { attachPinch, wasPinch } from "/pinch.js";
 import { hasSetRing, mountSetRing, openSetRing, spw64 } from "/set-ring.js";
@@ -92,8 +93,9 @@ function stateOf(url, vocab) {
   const sref = rawSref && vocab.styleRefs && rawSref in vocab.styleRefs ? rawSref : null;
   const rawPosture = slug(q.get("posture") ?? "");
   const posture = rawPosture && vocab.postures && rawPosture in vocab.postures ? rawPosture : null;
+  const gradients = readShaderGradients(q, Boolean(sref));
   return {
-    day, ladders, view, posture,
+    day, ladders, view, posture, gradients,
     params: { chaos: num("chaos", 0, 100), weird: num("weird", 0, 3000), stylize: num("stylize", 0, 1000), seed: num("seed", 0, 4294967295), sw: num("sw", 0, 1000), raw: q.has("raw"), v82: q.get("v") === "8.2", sref },
     perm: q.get("perm") in vocab.ladders ? q.get("perm") : null,
     weigh: q.has("weigh"),
@@ -137,7 +139,7 @@ function anatomy(vocab, state) {
   const subject = state.weigh && state.layers.length > 1
     ? state.layers.map(({ material }, i) => `${material.word}::${i ? 1 : 2}`).join(" ")
     : sentence(vocab, state.layers);
-  const posturePhrase = state.posture ? vocab.postures?.[state.posture]?.phrase ?? "" : "";
+  const posturePhrase = [state.posture ? vocab.postures?.[state.posture]?.phrase ?? "" : "", ...gradientPhrases(state.gradients ?? SHADER_DEFAULTS)].filter(Boolean).join(", ");
   // The palette is a look, so every view names it when it is set.
   if (state.view === "minimalist") return [["subject", `${vocab.formats[format].lead} ${subject}`], ["light", lit(light)], ["posture", posturePhrase], ["palette", p.palette?.[palette] ?? ""]];
   if (state.view === "story-designer") {
@@ -308,7 +310,7 @@ function base(material, p) {
 /** The SVG filter for these ladders: wear, real material heightfield, dual-lobe lighting, process, and palette (assets/filters.js). */
 const filterMarkup = buildFilterMarkup;
 
-function drawStage(vocab, state) {
+function drawStage(vocab, state, stageGl = null) {
   const stage = $(".stage");
   const tiled = stage.classList.contains("tiled");
   const p = tiled ? Math.max(6, Math.round(PERIOD[state.ladders.scale] / 2)) : PERIOD[state.ladders.scale];
@@ -330,6 +332,8 @@ function drawStage(vocab, state) {
   }));
   $("#material").innerHTML = filterMarkup(state, vocab.palettes, vocab.lightFrom);
   $(".layers").style.filter = "url(#material)";
+  const glOk = Boolean(stageGl?.update(vocab, state, { tiled, gradients: state.gradients ?? SHADER_DEFAULTS }));
+  stage.dataset.gl = glOk ? "on" : "";
   // Split: the same layers with no filter, clipped to the left of the line, so the tuning reads as a before and after.
   const drawn = $(".layers-drawn");
   if (drawn) drawn.replaceChildren(...(stage.classList.contains("split") ? [...$(".layers").children].map((layer) => layer.cloneNode(true)) : []));
@@ -337,6 +341,86 @@ function drawStage(vocab, state) {
   bubble.hidden = !state.say;
   bubble.textContent = state.say;
   bubble.dataset.shape = { "~": "thought", "?": "question", "!": "burst" }[state.as] ?? "statement";
+}
+
+/** Tactile Midjourney study ingredients & 4 continuous optical gradient sliders (live at 60fps in WebGL). */
+function drawShaderConsole(vocab, state, url, stageGl, onCommit) {
+  const host = $(".shader-console");
+  if (!host) return;
+  host.hidden = false;
+  const g = state.gradients ?? SHADER_DEFAULTS;
+  const hasStudy = Boolean(studySrcFor(vocab, state));
+  const activeSref = state.params.sref ?? "";
+
+  const studyStrip = node("div", { class: "study-strip", role: "group", "aria-label": "Midjourney study ingredients" }, [
+    node("span", { class: "key" }, ["study"]),
+    ...STUDY_INGREDIENTS.map((study) => {
+      const pressed = activeSref === study.id;
+      const btn = node("button", { type: "button", class: "study-pill", "aria-pressed": String(pressed), title: `${study.note} (infuse into stage + --sref)` }, [
+        node("img", { src: study.preview, alt: "", width: 24, height: 24, loading: "lazy" }),
+        node("span", {}, [study.label]),
+      ]);
+      btn.addEventListener("click", () => {
+        if (pressed) {
+          url.searchParams.delete("sref");
+          url.searchParams.delete("infuse");
+        } else {
+          url.searchParams.set("sref", study.id);
+          if (!url.searchParams.has("infuse") || Number(url.searchParams.get("infuse")) <= 0) {
+            url.searchParams.set("infuse", "0.55");
+          }
+        }
+        onCommit();
+      });
+      return btn;
+    }),
+  ]);
+
+  const sliders = [
+    { key: "infuse", label: "infusion", value: hasStudy ? g.infuse : 0, dim: !hasStudy, title: "Blend Midjourney study optics into the material (syncs --sw)" },
+    { key: "relief", label: "relief", value: g.relief, dim: false, title: "Continuous normal-map depth from flat honed to deeply sculpted" },
+    { key: "luster", label: "luster", value: g.luster, dim: false, title: "Continuous sheen from dry chalk matte to iridescent glaze" },
+    { key: "drift", label: "drift", value: g.drift, dim: false, title: "Subtle living caustic shimmer and parallax breath" },
+  ];
+
+  const grid = node("div", { class: "gradient-grid" }, sliders.map((s) => {
+    const out = node("output", {}, [`${Math.round(s.value * 100)}%`]);
+    const input = node("input", {
+      type: "range",
+      min: "0",
+      max: "1",
+      step: "0.01",
+      value: String(s.value),
+      "aria-label": s.label,
+      title: s.title,
+    });
+    input.addEventListener("input", () => {
+      const v = Number(input.value);
+      out.textContent = `${Math.round(v * 100)}%`;
+      if (s.key === "infuse" && !hasStudy && v > 0.02) {
+        url.searchParams.set("sref", STUDY_INGREDIENTS[0].id);
+        url.searchParams.set("infuse", v.toFixed(2));
+        onCommit();
+        return;
+      }
+      stageGl?.setLiveGradients({ [s.key]: v });
+    });
+    input.addEventListener("change", () => {
+      const v = Number(input.value);
+      url.searchParams.set(s.key, v.toFixed(2));
+      if (s.key === "infuse" && hasStudy) {
+        url.searchParams.set("sw", String(Math.round(50 + v * 700)));
+      }
+      onCommit();
+    });
+    return node("label", { class: "gradient-field", "data-dim": String(s.dim) }, [
+      node("span", {}, [s.label]),
+      input,
+      out,
+    ]);
+  }));
+
+  host.replaceChildren(studyStrip, grid);
 }
 
 /* ── the slide, the ladders, the prompts ─────────────────────── */
@@ -1026,6 +1110,7 @@ async function main() {
   if (url.pathname === "/share") readShare(url);
   if (url.pathname === "/catalog" || url.pathname === "/catalog/") { $(".slide").hidden = true; $(".card").hidden = true; joinTheSet(null, url); keepOffline(); return; }
   sayArrival(vocab, url);
+  const stageGl = createStageShader($(".stage-gl"));
   const render = (focusKey) => {
     const state = stateOf(url, vocab);
     const locks = new Set((url.searchParams.get("lock") ?? "").split(",").filter((key) => key in vocab.ladders));
@@ -1064,7 +1149,11 @@ async function main() {
       history.replaceState(null, "", url);
       render("persona");
     };
-    drawStage(vocab, state);
+    drawStage(vocab, state, stageGl);
+    drawShaderConsole(vocab, state, url, stageGl, () => {
+      history.replaceState(null, "", url);
+      render();
+    });
     drawSlide(vocab, state, onDay);
     drawTune(vocab, state, (change, key) => {
       for (const [k, value] of Object.entries(change)) url.searchParams.set(k, value);
@@ -1168,6 +1257,7 @@ async function main() {
       lamp.setAttribute("azimuth", String(hit.az));
       lamp.setAttribute("elevation", String(hit.el));
     }
+    stageGl?.setLiveLamp(hit.az, hit.el);
     showStageHud(hit.from === "behind" ? "@light · behind · grazing" : `@light · ${hit.from} · ${hit.az}° · el ${hit.el}°`, true);
     return hit;
   };
@@ -1210,10 +1300,13 @@ async function main() {
       relight = null;
       delete stageEl.dataset.relighting;
       if (committed) {
+        stageGl?.setLiveLamp(null);
         url.searchParams.set("from", committed.from);
         history.replaceState(null, "", url);
         render();
         showStageHud(`@light · ${vocab.lightFrom[committed.from]?.says ?? committed.from}`);
+      } else {
+        stageGl?.setLiveLamp(null);
       }
     });
   }
