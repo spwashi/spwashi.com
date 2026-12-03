@@ -8,6 +8,7 @@ export const MODULE_TEST_IMPORTS = Object.freeze([
 ]);
 
 export const MODULE_TEST_FILES = Object.freeze([
+  'scripts/tests/character-start.test.mjs',
   'scripts/tests/field-composition.test.mjs',
   'scripts/tests/spw-summary.test.mjs',
   'scripts/tests/rail-crumb-travel.test.mjs',

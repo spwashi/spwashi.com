@@ -6,6 +6,7 @@ import {
   renderProfileCard,
 } from '/public/js/modules/profile/builder.js';
 import { escapeHtml } from '/public/js/kernel/dom-render.js';
+import { applyCharacterAnswers, characterSnackSeed } from '/public/js/modules/profile/character-start.js';
 
 const DEFAULT_STORAGE_PREFIX = 'spw-profile-tool';
 const ATTRIBUTE_RANDOM_VALUES = {
@@ -85,12 +86,12 @@ export function initSpwProfileTool(ctxOrOptions = {}, rootArg) {
   // The fields, preview, and import area sit in sibling sections, so a
   // section root widens to the page it belongs to.
   const given = rootArg instanceof Element ? rootArg : (options.root || document);
-  const root = given instanceof Element && !given.querySelector('#f-name, #json-import-area')
-    ? (given.closest('main') || document)
-    : given;
+  const root = given instanceof Element ? (given.closest('main') || given) : given;
   const storageKey = options.storageKey || `${DEFAULT_STORAGE_PREFIX}:${window.location.pathname}`;
-  const defaultProfile = resolveDefaultProfile(root, options);
-  let currentPresetScriptId = options.defaultProfileScriptId || '';
+  const defaultScriptId = options.defaultProfileScriptId
+    || (root.querySelector('#character-sheet-default') ? 'character-sheet-default' : '');
+  const defaultProfile = resolveDefaultProfile(root, { ...options, defaultProfileScriptId: defaultScriptId });
+  let currentPresetScriptId = defaultScriptId;
   let profile = hydrateProfile(defaultProfile, null);
   let saveTimer = null;
 
@@ -120,7 +121,7 @@ export function initSpwProfileTool(ctxOrOptions = {}, rootArg) {
   const exportButtons = [...root.querySelectorAll('[data-export]')];
   const presetButtons = [...root.querySelectorAll('[data-profile-preset-script]')];
   const builderPanels = [...root.querySelectorAll('.profile-builder-panel')];
-  const builderNavLinks = [...root.querySelectorAll('.profile-builder-nav a[href^="#"]')];
+  const builderNavLinks = [...root.querySelectorAll('.profile-builder-nav a[href^="#"], #character-sheet-frame a[href="#builder-panel-identity"], #character-start a[href^="#builder-"]')];
   const compactPanelQuery = window.matchMedia('(max-width: 820px)');
 
   function scheduleSave() {
@@ -143,6 +144,7 @@ export function initSpwProfileTool(ctxOrOptions = {}, rootArg) {
 
   function bindAttributeTools() {
     root.querySelectorAll('.profile-field').forEach((field) => {
+      if (field.closest('#character-start')) return;
       if (field.querySelector('.profile-attribute-tools')) return;
       const controls = [...field.querySelectorAll('input, textarea, select')]
         .filter((control) => !control.matches('#badge-cluster, #link-href'));
@@ -452,6 +454,51 @@ export function initSpwProfileTool(ctxOrOptions = {}, rootArg) {
     });
   }
 
+  function bindCharacterStart() {
+    const start = root.querySelector('#character-start');
+    if (!start) return;
+    const status = start.querySelector('[role="status"]');
+    const seed = start.querySelector('#character-start-seed');
+    const copy = start.querySelector('#character-start-copy');
+    const apply = start.querySelector('#character-start-apply');
+    const readSeed = () => characterSnackSeed(Object.fromEntries(
+      ['snack', 'sensation', 'place'].map((field) => [
+        field, start.querySelector(`#character-start-${field}`).value,
+      ])
+    ));
+    const syncSeed = () => {
+      seed.value = readSeed();
+      copy.disabled = !seed.value;
+      apply.disabled = !seed.value;
+      status.textContent = '';
+    };
+    start.addEventListener('input', syncSeed);
+    syncSeed();
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(seed.value);
+        status.textContent = 'Prompt copied. Paste it wherever you are making your character.';
+      } catch {
+        seed.focus();
+        seed.select();
+        status.textContent = 'Copy was unavailable. The prompt is selected so you can copy it.';
+      }
+    });
+    apply.addEventListener('click', () => {
+      const result = applyCharacterAnswers(profile, { tagline: seed.value });
+      if (!result.changed.length) {
+        status.textContent = 'Answer a question first, or edit the card directly below.';
+        return;
+      }
+      profile = result.profile;
+      currentPresetScriptId = '';
+      populateForm();
+      update();
+      status.textContent = 'Added the seed as your tagline. You can edit it below.';
+    });
+    start.hidden = false;
+  }
+
   function bindBuilderPanels() {
     if (!builderPanels.length) return;
 
@@ -516,6 +563,7 @@ export function initSpwProfileTool(ctxOrOptions = {}, rootArg) {
   bindExportButtons();
   bindImport();
   bindPresets();
+  bindCharacterStart();
   bindBuilderPanels();
   populateForm();
   renderBadgeStrip();

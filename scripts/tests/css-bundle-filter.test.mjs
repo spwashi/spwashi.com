@@ -207,6 +207,11 @@ describe('css-manifest incremental filters', () => {
         coreSourceHrefs: [],
       }).some((target) => target.kind === 'route' && target.scope === 'tools-profile'),
     );
+    assert.ok(
+      targetsForSourcePaths(['public/css/components/cards/profile-card.css'], {
+        coreSourceHrefs: [],
+      }).some((target) => target.kind === 'route' && target.scope === 'tools-character-sheet'),
+    );
   });
 
   it('style.css extras still need a scope so payload can attach them', async () => {

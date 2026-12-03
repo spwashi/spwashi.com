@@ -24,6 +24,7 @@ import {
   feedLocale,
   pickDaily,
   pickWeekly,
+  reconcilePromoGrid,
   releaseCycleForDate,
   upcomingReleaseForecasts,
 } from '../../public/js/typed/promo-wonder-cycle.js';
@@ -1002,6 +1003,52 @@ test('promo wonder forecast carries the next two closes across a month boundary'
     forecasts.map(({ date, cycle, daysAway }) => [date.getMonth(), date.getDate(), cycle, daysAway]),
     [[8, 26, 'B-cycle', 12], [9, 13, 'A-cycle', 29]],
   );
+});
+
+test('cycle cards keep the same content before and after the feed loads', () => {
+  const repo = join(dirname(fileURLToPath(import.meta.url)), '../..');
+  const feed = JSON.parse(readFileSync(join(repo, 'public/data/promo-wonder-cycle.json'), 'utf8'));
+  const html = readFileSync(join(repo, 'index.html'), 'utf8');
+  const fallback = readFileSync(join(repo, 'public/ts/promo-wonder-cycle.ts'), 'utf8');
+
+  for (const kind of ['promo', 'wonder']) {
+    const card = html.match(new RegExp(`<article id="home-promo-wonder-cycle-cycle-${kind}"[\\s\\S]*?</article>`))?.[0];
+    assert.ok(card, `static ${kind} card exists`);
+    for (const field of ['title', 'summary', 'href', 'cta', 'why']) {
+      assert.ok(card.includes(feed.cycle[kind][field]), `static ${kind} ${field} matches the feed`);
+      assert.ok(fallback.includes(feed.cycle[kind][field]), `fallback ${kind} ${field} matches the feed`);
+    }
+  }
+});
+
+test('promo hydration retains matching cards and replaces a changed destination', () => {
+  const makeCard = (href, id = '') => {
+    const attributes = new Map([['data-spw-locale', 'en']]);
+    const link = { firstChild: { textContent: 'Start a character ' }, getAttribute: () => href };
+    return {
+      id,
+      attributes: [...attributes].map(([name, value]) => ({ name, value })),
+      classList: { toggle() {}, contains: () => false },
+      querySelector: (selector) => selector === '.promo-wonder-cycle__cta'
+        ? link : { textContent: selector, getAttribute: () => null },
+      getAttribute: (name) => attributes.get(name) ?? null,
+      setAttribute: (name, value) => attributes.set(name, value),
+      hasAttribute: (name) => attributes.has(name),
+      removeAttribute: (name) => attributes.delete(name),
+      replaceWith(next) { this.replacement = next; },
+    };
+  };
+  const oldPromo = makeCard('/folios/', 'promo');
+  const oldWonder = makeCard('/character/', 'wonder');
+  const newPromo = makeCard('/folios/');
+  const newWonder = makeCard('/new-character/');
+  const grid = (promo, wonder) => ({ querySelector: (selector) =>
+    selector.endsWith('--promo') ? promo : wonder });
+
+  reconcilePromoGrid(grid(oldPromo, oldWonder), grid(newPromo, newWonder));
+  assert.equal(oldPromo.replacement, undefined, 'matching card stays in place');
+  assert.equal(oldWonder.replacement, newWonder, 'changed destination updates');
+  assert.equal(newWonder.id, 'wonder', 'the stable anchor survives replacement');
 });
 
 test('live promo feed can pick the folio stack on a known weekday', () => {

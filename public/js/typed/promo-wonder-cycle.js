@@ -66,7 +66,7 @@ const DEFAULT_FEED = Object.freeze({
             operator: '@',
             intents: ['~', '@'],
             title: 'Ask about a laminated folio',
-            summary: 'New, legacy, and integrated pieces begin with working guide prices around $8–$14. Choose a scan or bring a motif.',
+            summary: 'Choose a scan or bring a character, place, or motif. New, legacy, and integrated folios have guide prices around $8–$14.',
             href: '/design/folios/#collect-a-folio',
             cta: 'Explore the folios',
             why: 'I’ll confirm the piece, price, and shipping in my reply.',
@@ -90,11 +90,11 @@ const DEFAULT_FEED = Object.freeze({
             label: 'Cycle question',
             operator: '?',
             intents: ['?', '^'],
-            title: 'What can a mark become?',
-            summary: 'Carry an expression between a story, a spatial canvas, and a material study.',
-            href: 'https://spw.quest/',
-            cta: 'Explore an expression',
-            why: 'A question can begin on paper and take another shape in a tool.',
+            title: 'What kind of snack would your character be?',
+            summary: 'Start with a snack, a sensation, and a place. Gather your answers into a character and prompt.',
+            href: '/tools/character-sheet/#builder-form',
+            cta: 'Start a character',
+            why: 'A small seed can travel into a story, a session, or an image.',
             copyUnit: 'home.promoWonderCycle.cycle.wonder',
         },
     },
@@ -337,6 +337,54 @@ function resolveMount(host) {
     return host.querySelector('[data-spw-static-for="promo-wonder-cycle"], .promo-wonder-cycle__static-fallback')
         || host;
 }
+// Keep a card's focused link and stable copy-unit anchor when its visible
+// content already matches the feed. Only replace cards whose content changed.
+export function reconcilePromoGrid(current, next) {
+    for (const kind of ['promo', 'wonder']) {
+        const selector = `.promo-wonder-cycle__card--${kind}`;
+        const previous = current.querySelector(selector);
+        const incoming = next.querySelector(selector);
+        if (!previous) {
+            if (incoming)
+                current.append(incoming);
+            continue;
+        }
+        if (!incoming) {
+            previous.remove();
+            continue;
+        }
+        const parts = [
+            '.promo-wonder-cycle__label', '.promo-wonder-cycle__operator', 'h3',
+            '.promo-wonder-cycle__summary', '.promo-wonder-cycle__why', '.promo-wonder-cycle__cta-cue',
+        ];
+        const sameText = parts.every((part) => cleanText(previous.querySelector(part)?.textContent) === cleanText(incoming.querySelector(part)?.textContent));
+        const sameHref = previous.querySelector('.promo-wonder-cycle__cta')?.getAttribute('href')
+            === incoming.querySelector('.promo-wonder-cycle__cta')?.getAttribute('href');
+        const sameLinkText = cleanText(previous.querySelector('.promo-wonder-cycle__cta')?.firstChild?.textContent)
+            === cleanText(incoming.querySelector('.promo-wonder-cycle__cta')?.firstChild?.textContent);
+        if (!sameText || !sameHref || !sameLinkText) {
+            if (previous.id)
+                incoming.id = previous.id;
+            previous.replaceWith(incoming);
+            continue;
+        }
+        // Presentation and intent metadata may change even when the copy does not.
+        for (const name of ['aria-description', 'data-spw-promotion-kind', 'data-spw-promotion-theme', 'data-spw-promotion-cta-style', 'data-spw-promotion-handles']) {
+            if (!incoming.hasAttribute(name))
+                previous.removeAttribute(name);
+        }
+        for (const { name, value } of Array.from(incoming.attributes)) {
+            if (name !== 'class' && previous.getAttribute(name) !== value)
+                previous.setAttribute(name, value);
+        }
+        const previousSigil = previous.querySelector('.promo-wonder-cycle__operator');
+        const incomingOperator = incoming.querySelector('.promo-wonder-cycle__operator')?.getAttribute('data-spw-operator');
+        if (previousSigil && incomingOperator && previousSigil.getAttribute('data-spw-operator') !== incomingOperator) {
+            previousSigil.setAttribute('data-spw-operator', incomingOperator);
+        }
+        previous.classList.toggle('is-intent-match', incoming.classList.contains('is-intent-match'));
+    }
+}
 function forecastDateLabel(date, locale, compact = false) {
     return date.toLocaleDateString(locale, compact
         ? { month: 'short', day: 'numeric' }
@@ -456,8 +504,30 @@ export function renderFeed(host, feed, date = new Date()) {
     weeklyGrid.append(renderCard(weekly.promo, 'promo', 'weekly', locale, true), renderCard(weekly.wonder, 'wonder', 'weekly', locale, true));
     weeklyGroup.append(weeklyKicker, weeklyGrid);
     const mount = resolveMount(host);
+    const currentMeta = mount.querySelector(':scope > .promo-wonder-cycle__meta');
+    const currentGrid = mount.querySelector(':scope > .promo-wonder-cycle__grid');
+    const currentForecast = mount.querySelector(':scope > .promo-wonder-cycle__forecast');
+    const currentWeekly = mount.querySelector(':scope > .promo-wonder-cycle__weekly');
+    const forecast = renderForecast(date, locale);
     mount.classList.add('promo-wonder-cycle__live');
-    mount.replaceChildren(meta, grid, renderForecast(date, locale), weeklyGroup);
+    if (!currentMeta || !currentGrid || !currentForecast || !currentWeekly) {
+        mount.replaceChildren(meta, grid, forecast, weeklyGroup);
+        return;
+    }
+    currentMeta.replaceWith(meta);
+    reconcilePromoGrid(currentGrid, grid);
+    currentForecast.replaceWith(forecast);
+    const currentWeeklyGrid = currentWeekly.querySelector(':scope > .promo-wonder-cycle__grid');
+    if (currentWeeklyGrid) {
+        reconcilePromoGrid(currentWeeklyGrid, weeklyGrid);
+    }
+    else {
+        const placeholder = currentWeekly.querySelector(':scope > p');
+        if (placeholder)
+            placeholder.replaceWith(weeklyGrid);
+        else
+            currentWeekly.append(weeklyGrid);
+    }
 }
 export async function initPromoWonderCycle() {
     const hosts = Array.from(document.querySelectorAll('[data-promo-wonder-cycle]'));

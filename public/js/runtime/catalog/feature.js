@@ -288,7 +288,7 @@ export const FEATURE_DEFS = [
     id: 'profile-tool',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.VISIBLE,
-    route: 'tools-profile',
+    route: ['tools-profile', 'tools-character-sheet'],
     selector: '#builder-form',
     describes: 'profile[name|role|badges|preview] fill the fields and the card previews itself; presets load from the page',
     updates: ['structural:data-profile-state', 'structural:data-spw-badge'],

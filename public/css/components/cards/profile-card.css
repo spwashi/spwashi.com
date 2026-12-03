@@ -704,6 +704,27 @@
    10. Fields
    ========================================================================== */
 
+#character-start:not([hidden]) {
+  display: grid;
+  gap: 0.75rem;
+}
+
+#character-start .profile-field-label {
+  font-size: 0.9rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#character-start .profile-field :is(input, textarea) {
+  font-size: 1rem;
+}
+
+#character-start .profile-export-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .profile-field {
   display: flex;
   flex-direction: column;

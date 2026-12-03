@@ -67,10 +67,15 @@
                     </div>
                 </div>
                 <h1 id="character-sheet-title">Character Sheet Builder</h1>
-                <p data-spw-textual-role="lede">A living record of a person who may still be becoming themselves after the first session. Use it at the table, in depiction, and toward the 2027 movie: pressure, party role, shot language, and the next arc.</p>
-                <p>Begin with the life: tradition, role, tools, hungers, and the situations where this person does their clearest work. Carry that shape into language a table, an illustrator, or a later reader can actually use. Optional flows (random seeds, wonder-primed generation, lens cycling) invite depth; nothing is required.</p>
-                <p>The character gives the depth. The translation gives it reach. Prime a pressure or a bond into the cauldron and it becomes a traceable ingredient.</p>
-                <p data-spw-textual-role="note">The strongest version is a living site: character notes, worldbuilding, shot studies, and recurring updates that show rhythm over time. Pair this with <a href="/tools/budgeting/#year-mix">year mix</a> when you want to fund the arcs you discover here, then turn the results into a proof card, session note, or film fragment.</p>
+                <p data-spw-textual-role="lede">Meet a character through a few questions, then shape a card for play, writing, or art. Start anywhere; every answer can change.</p>
+                <p data-spw-textual-role="note">Your draft stays in this browser. Export JSON to carry it elsewhere.</p>
+                <nav class="frame-operators" aria-label="Start a character">
+                    <a class="spw-chip" data-spw-handle="true" href="#builder-form" data-spw-operator="action">!start[character]</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#builder-panel-identity" data-spw-operator="frame">#&gt;edit[card]</a>
+                </nav>
+                <details>
+                <summary>More ways to develop a character</summary>
+                <p>Follow a character into a session, a visual study, or a longer practice. Pair the work with <a href="/tools/budgeting/#year-mix">year mix</a> when you want to plan for an arc.</p>
                 <nav class="frame-operators" aria-label="Character sheet routes">
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/character/" data-spw-operator="potential" data-spw-action="explore">~character_development</a>
                     <a class="spw-chip" data-spw-handle="true" href="#translation-map" data-spw-operator="potential" data-spw-action="explore">~translation_map</a>
@@ -85,6 +90,7 @@
                     <a class="spw-chip" data-spw-handle="true" href="/about/#resume-practices" data-spw-operator="integration">^practices</a>
                     <a class="spw-chip" data-spw-handle="true" href="/tools/budgeting/#year-mix" data-spw-operator="potential">~year_mix</a>
                 </nav>
+                </details>
             </section>
 
             <section class="spw-frame" id="translation-map"
@@ -201,9 +207,34 @@
                     <a class="frame-sigil" href="#builder-form" data-spw-operator="integration">^"build"</a>
                     <h2>Build the Card</h2>
                 </header>
-                <p data-spw-textual-role="note">Switch lenses when you want to move from imaginative language toward something a table, an illustrator, or a production can act on.</p>
-                <p data-spw-textual-role="note">Begin with one panel, then open the preview. Copy JSON to resume a draft elsewhere, or copy a Spw seed to carry a smaller expression.</p>
-                <p data-spw-textual-role="note" data-spw-intent="daily-to-prompt">A strong character often begins with something ordinary: a line from a real journal, a small daily observation, the quality of light or tiredness on a particular Tuesday. Those fragments can be tended here into pressure, then carried as a prompt packet to the <a href="/tools/midjourney/">Midjourney bench</a>, where they grow into an image that can return to the Library or the character as a living visual artifact. The daily life stays legible; the metareality gains a new usable thing.</p>
+                <p data-spw-textual-role="note">Answer any question, or skip straight to the editable panels. The preview updates as you work.</p>
+                <section id="character-start" hidden aria-labelledby="character-start-title">
+                    <h3 id="character-start-title">Begin with a snack</h3>
+                    <p>Answer as yourself or as your character. Skip anything you don't know yet.</p>
+                    <div class="profile-field">
+                        <label class="profile-field-label" for="character-start-snack">What kind of snack would you be?</label>
+                        <input id="character-start-snack" type="text" autocomplete="off" placeholder="A moonlit dumpling, perhaps" />
+                    </div>
+                    <div class="profile-field">
+                        <label class="profile-field-label" for="character-start-sensation">What texture or flavor sets you apart?</label>
+                        <input id="character-start-sensation" type="text" placeholder="Crisp edges, a little warmth, a bright surprise" />
+                    </div>
+                    <div class="profile-field">
+                        <label class="profile-field-label" for="character-start-place">Where might someone find you?</label>
+                        <input id="character-start-place" type="text" placeholder="A night market, a mossy pocket, a starship kitchen" />
+                    </div>
+                    <div class="profile-field">
+                        <label class="profile-field-label" for="character-start-seed">Your prompt seed</label>
+                        <textarea id="character-start-seed" rows="3" readonly placeholder="Your answers will gather here."></textarea>
+                    </div>
+                    <p id="character-start-help">Copy the seed for a prompt, or use it as your card's editable tagline. Using it replaces your current tagline.</p>
+                    <div class="profile-export-actions" aria-describedby="character-start-help">
+                        <button class="profile-export-btn" id="character-start-copy" type="button" disabled>Copy prompt</button>
+                        <button class="profile-export-btn" id="character-start-apply" type="button" disabled>Use on card</button>
+                    </div>
+                    <p role="status" aria-live="polite"></p>
+                    <p><a href="#builder-preview">See the preview</a> · <a href="#builder-panel-identity">Edit the card</a></p>
+                </section>
                 <nav class="profile-builder-nav" aria-label="Character sheet builder sections">
                     <a class="spw-chip" data-spw-handle="true" href="#builder-preview" data-spw-operator="frame" data-spw-action="address">#&gt;preview</a>
                     <a class="spw-chip" data-spw-handle="true" href="#builder-panel-identity" data-spw-operator="frame" data-spw-action="address">#&gt;identity</a>
@@ -211,9 +242,9 @@
                     <a class="spw-chip" data-spw-handle="true" href="#builder-panel-sections" data-spw-operator="frame" data-spw-action="address">#&gt;beats</a>
                     <a class="spw-chip" data-spw-handle="true" href="#builder-panel-contact" data-spw-operator="frame" data-spw-action="address">#&gt;links</a>
                 </nav>
-                <p data-spw-textual-role="note" style="font-size:0.8em; margin-top:0.25rem;">
-                    The panels below are compositional slots. Each can be opened/closed independently. On narrow screens they stack cleanly; the preview is the composed result. Hierarchy is signaled by the taxonomy (primary pressure, secondary collaborator handle, tertiary share intent).
-                </p>
+                <details>
+                <summary>Explore lenses and character prompts</summary>
+                <p>Choosing a lens replaces the current card. Export JSON first if you want to keep a copy.</p>
                 <div class="profile-preset-bar" role="group" aria-label="Character sheet presets">
                     <button class="profile-export-btn" type="button" data-profile-preset-script="character-sheet-default" aria-pressed="false" data-spw-operator="perspective">@character[lens]</button>
                     <button class="profile-export-btn" type="button" data-profile-preset-script="character-sheet-translation" aria-pressed="false" data-spw-operator="potential">~translation[lens]</button>
@@ -239,6 +270,7 @@
                         <span>Clarify whether this is a private draft, session seed, screenshot, reference, or public card.</span>
                     </div>
                 </aside>
+                </details>
                 <div class="profile-wizard">
                     <div class="profile-wizard-form">
                         <details class="profile-builder-panel" id="builder-panel-identity" open>

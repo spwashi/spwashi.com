@@ -133,7 +133,7 @@ export const ROUTE_SCOPES = Object.freeze({
     town: [],
     tools: [],
     'tools-budgeting': ['/public/css/routes/surfaces/tools-budgeting-surface.css'],
-    'tools-character-sheet': [],
+    'tools-character-sheet': ['/public/css/components/cards/profile-card.css'],
     'tools-midjourney': [],
     'tools-profile': ['/public/css/components/cards/profile-card.css'],
     'tools-spw-parser': ['/public/css/routes/surfaces/tools-spw-parser.css'],
