@@ -14,6 +14,7 @@ import assert from 'node:assert/strict';
 import {
   annotateCompositionBox,
   annotateCompositionBoxes,
+  initSpwCompositionBoxModel,
   snapshotCompositionBox,
 } from '../../public/js/runtime/regions/composition-box-model.js';
 
@@ -198,4 +199,45 @@ test('annotateCompositionBox does not backfill layout-triggering attributes onto
     assert.equal(el.dataset.spwContentTone, undefined);
     assert.ok(el.dataset.spwBoxMeasure, 'non-layout inspect metrics still record');
   });
+});
+
+test('a snapshot reuses its content scan in the box story', () => {
+  withComputedStyle(() => {
+    const el = new FakeElement({ attrs: { 'data-spw-box-model': 'stage' }, childCount: 3 });
+    const scans = [];
+    el.querySelectorAll = (selector) => { scans.push(selector); return []; };
+    const snapshot = snapshotCompositionBox(el);
+    assert.equal(scans.filter((selector) => selector.includes('[data-spw-operator]')).length, 1);
+    assert.equal(scans.filter((selector) => selector.includes('img, picture')).length, 1);
+    assert.match(snapshot.story, new RegExp(snapshot.contentTone));
+  });
+});
+
+test('an explicit refresh and cleanup cancel queued composition work', () => {
+  const originalAdd = document.addEventListener;
+  const originalRemove = document.removeEventListener;
+  const originalSetTimeout = window.setTimeout;
+  const originalClearTimeout = window.clearTimeout;
+  const listeners = new Map();
+  let pending = null;
+  document.addEventListener = (type, listener) => listeners.set(type, listener);
+  document.removeEventListener = (type) => listeners.delete(type);
+  window.setTimeout = (callback) => { pending = callback; return 1; };
+  window.clearTimeout = (id) => { if (id === 1) pending = null; };
+  try {
+    const handle = initSpwCompositionBoxModel({ root: { querySelectorAll: () => [] } });
+    listeners.get('spw:variant-selected')();
+    assert.equal(typeof pending, 'function');
+    handle.refresh();
+    assert.equal(pending, null, 'an explicit refresh supersedes the queued pass');
+    listeners.get('spw:variant-selected')();
+    assert.equal(typeof pending, 'function');
+    handle.cleanup();
+    assert.equal(pending, null, 'cleanup leaves no refresh behind');
+  } finally {
+    document.addEventListener = originalAdd;
+    document.removeEventListener = originalRemove;
+    window.setTimeout = originalSetTimeout;
+    window.clearTimeout = originalClearTimeout;
+  }
 });

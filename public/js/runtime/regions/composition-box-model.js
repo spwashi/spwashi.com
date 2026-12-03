@@ -319,7 +319,7 @@ function resolveContentTone(el, box) {
   return CONTENT_TONES.BALANCED;
 }
 
-function describeBox(el, box, role, presence) {
+function describeBox(el, box, role, presence, sizeContext, contentTone) {
   const label = el.id || el.dataset.spwFeature || el.dataset.spwInspect || role;
   const action = presence === PRESENCE_STATES.OVERFULL
     ? 'needs containment before it can tell its story cleanly'
@@ -328,8 +328,8 @@ function describeBox(el, box, role, presence) {
       : 'is ready to support reading, tuning, or navigation';
 
   // Include new size/content context in the narrative when available (Phase 1)
-  const size = el.dataset.spwSizeContext || resolveSizeContext(el, box, role);
-  const tone = el.dataset.spwContentTone || resolveContentTone(el, box);
+  const size = el.dataset.spwSizeContext || sizeContext;
+  const tone = el.dataset.spwContentTone || contentTone;
   const contextNote = size || tone ? ` (${size || ''}${size && tone ? ' · ' : ''}${tone || ''})` : '';
 
   return `${label}: ${role} uses ${box.flow} flow at ${resolveMeasure(box)} measure${contextNote} and ${action}.`;
@@ -383,7 +383,7 @@ export function snapshotCompositionBox(target, options = {}) {
     packFill,
     packRegions,
     packRegionCount: packRegions.length,
-    story: describeBox(el, box, role, presence),
+    story: describeBox(el, box, role, presence, sizeContext, contentTone),
     semantics: {
       kind: el.dataset.spwKind || '',
       role: el.dataset.spwRole || '',
@@ -466,13 +466,18 @@ export function snapshotCompositionBoxes(root = document, options = {}) {
 
 const scheduleCompositionRefresh = (refresh, delay = 48) => {
   let timerId = 0;
-  return () => {
+  const schedule = () => {
     window.clearTimeout(timerId);
     timerId = window.setTimeout(() => {
       timerId = 0;
       refresh();
     }, delay);
   };
+  schedule.cancel = () => {
+    window.clearTimeout(timerId);
+    timerId = 0;
+  };
+  return schedule;
 };
 
 export function initSpwCompositionBoxModel(ctx = {}) {
@@ -480,7 +485,10 @@ export function initSpwCompositionBoxModel(ctx = {}) {
   const selector = ctx.selector || DEFAULT_SELECTOR;
   const snapshots = annotateCompositionBoxes(root, { selector });
 
-  const refresh = () => annotateCompositionBoxes(root, { selector });
+  const refresh = () => {
+    queueRefresh.cancel();
+    return annotateCompositionBoxes(root, { selector });
+  };
   const queueRefresh = scheduleCompositionRefresh(refresh, 48);
 
   const handleAttentionChange = () => queueRefresh();
@@ -510,6 +518,7 @@ export function initSpwCompositionBoxModel(ctx = {}) {
   }
 
   const cleanup = () => {
+    queueRefresh.cancel();
     offSettings?.();
     document.removeEventListener(PAGE_ATTENTION_EVENT, handleAttentionChange);
     document.removeEventListener(VARIANT_EVENT, handleVariantSelected);
