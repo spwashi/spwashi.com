@@ -129,7 +129,7 @@ const PAGE = `<!doctype html>
   <script src="/text-scale-head.js"></script>
   <link rel="modulepreload" id="text-pinch" href="${PINCH_TEXT}">
   <!-- The studio's module graph and its vocabulary, asked for with the page instead of one after another (the picture waits on both). -->
-  ${["/texture.js", "/daily.js", "/lib/near-word.js", "/pinch.js", "/clean-still.js", "/slot-scrub.js", "/set-ring.js", "/text-scale.js"].map((href) => `<link rel="modulepreload" href="${href}">`).join("\n  ")}
+  ${["/texture.js", "/daily.js", "/filters.js", "/lib/near-word.js", "/pinch.js", "/clean-still.js", "/slot-scrub.js", "/set-ring.js", "/text-scale.js"].map((href) => `<link rel="modulepreload" href="${href}">`).join("\n  ")}
   <link rel="preload" href="/vocabulary.json" as="fetch" crossorigin>
   <script type="module" src="/texture.js"></script>
 </head>
@@ -232,7 +232,7 @@ const MANIFEST = `${JSON.stringify({
  * cache named for their own hashes, so a deploy that leaves the images alone
  * leaves the kept copies alone; the page asks for all of them once it is idle.
  */
-const SHELL = ["/", "/fonts.css", ...PEER_FONTS.map((f) => `/fonts/${f.file}`), "/texture.css", "/texture.js", "/daily.js", "/lib/near-word.js", ...SET_FILES.map((file) => `/${file}`), PINCH_TEXT, "/vocabulary.json", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
+const SHELL = ["/", "/fonts.css", ...PEER_FONTS.map((f) => `/fonts/${f.file}`), "/texture.css", "/texture.js", "/daily.js", "/filters.js", "/lib/near-word.js", ...SET_FILES.map((file) => `/${file}`), PINCH_TEXT, "/vocabulary.json", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
 
 function serviceWorker(version, picturesVersion) {
   return `// Written by workers/texture-website/carry.mjs. The day's picture is chosen in the page, so this shell opens it with no network.

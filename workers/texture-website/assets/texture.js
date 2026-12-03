@@ -2,6 +2,7 @@
 import { mountCleanStill } from "/clean-still.js";
 import { bindSlotScrub } from "/slot-scrub.js";
 import { DAY_KEYS, MODE_KEYS, daily, dayNumber, isoOf, laddersFor, lightFromVector, lineOf, mix, slug, stepScale } from "/daily.js";
+import { buildFilterMarkup } from "/filters.js";
 import { nearWord, readNote } from "/lib/near-word.js";
 import { attachPinch, wasPinch } from "/pinch.js";
 import { hasSetRing, mountSetRing, openSetRing, spw64 } from "/set-ring.js";
@@ -304,57 +305,8 @@ function base(material, p) {
   return [[`conic-gradient(${c(86)} 25%, ${c(78)} 0 50%, ${c(86)} 0 75%, ${c(78)} 0)`, `${p}px ${p}px`]];
 }
 
-const LIGHT = {
-  "raking dawn": { az: 15, el: 9, color: "#ffd2a6" }, overcast: { az: 90, el: 70, color: "#eef1f3" },
-  noon: { az: 180, el: 88, color: "#ffffff" }, lamplight: { az: 230, el: 28, color: "#ffcb83" }, "sodium night": { az: 300, el: 16, color: "#ff9437" },
-};
-const WEAR = {
-  pristine: { freq: 0.9, warp: 0, relief: 0.6 }, handled: { freq: 0.55, warp: 3, relief: 1 }, worn: { freq: 0.3, warp: 9, relief: 1.6 },
-  weathered: { freq: 0.16, warp: 20, relief: 2.4 }, ruined: { freq: 0.07, warp: 42, relief: 3.4 },
-};
-/** Grey mapped from one ink (shadows) to paper (highlights). */
-const duotone = (dark, light, attrs = "") => {
-  const ch = (hex, i) => (parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3);
-  return `<feComponentTransfer ${attrs}>${["R", "G", "B"].map((c, i) => `<feFunc${c} type="table" tableValues="${ch(dark, i)} ${ch(light, i)}"/>`).join("")}</feComponentTransfer>`;
-};
-const GREY = `<feColorMatrix type="saturate" values="0"/>`;
-/** Grey stretched so shadows and highlights both reach the inks. */
-const STRETCH = `<feComponentTransfer>${["R", "G", "B"].map((c) => `<feFunc${c} type="linear" slope="2.2" intercept="-0.6"/>`).join("")}</feComponentTransfer>`;
-const STEPS = (values) => ["R", "G", "B"].map((c) => `<feFunc${c} type="discrete" tableValues="${values}"/>`).join("");
-const PROCESS = {
-  "as found": "",
-  // Two inks printed one after the other, the second a little out of register.
-  riso: `<feColorMatrix in="lit" type="saturate" values="0"/>${STRETCH.replace("<feComponentTransfer>", '<feComponentTransfer result="grey">')}${duotone("#ff48b0", "#f6f1e7", 'in="grey" result="pink"')}${duotone("#0078bf", "#f6f1e7", 'in="grey" result="blue"')}<feOffset in="blue" dx="3" dy="2" result="shifted"/><feBlend in="pink" in2="shifted" mode="multiply"/>`,
-  engraving: `${GREY}<feComponentTransfer>${STEPS("0.1 0.1 0.95 0.95")}</feComponentTransfer>`,
-  relief: `<feColorMatrix in="lit" type="luminanceToAlpha" result="height"/><feDiffuseLighting in="height" surfaceScale="5" lighting-color="#f4f1ea"><feDistantLight azimuth="135" elevation="35"/></feDiffuseLighting>`,
-  posterized: `<feComponentTransfer>${STEPS("0 0.33 0.66 1")}</feComponentTransfer>`,
-  cyanotype: `${GREY}${STRETCH}${duotone("#163a6b", "#eef3f7")}`,
-};
-
-/**
- * A palette as a gradient map: the picture to luminance, stretched so its
- * shadows and highlights reach the ends, then each channel read off the
- * palette's stops from dark to light. Applied last, the palette is the inks.
- */
-function paletteMarkup(stops) {
-  if (!stops?.length) return "";
-  const luma = "0.2126 0.7152 0.0722 0 0";
-  const channel = (i) => stops.map((hex) => (parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3)).join(" ");
-  return `<feColorMatrix type="matrix" values="${luma} ${luma} ${luma} 0 0 0 1 0"/>`
-    + `<feComponentTransfer>${["R", "G", "B"].map((c) => `<feFunc${c} type="linear" slope="1.45" intercept="-0.2"/>`).join("")}</feComponentTransfer>`
-    + `<feComponentTransfer>${["R", "G", "B"].map((c, i) => `<feFunc${c} type="table" tableValues="${channel(i)}"/>`).join("")}</feComponentTransfer>`;
-}
-
-/** The SVG filter for these ladders: wear warps and roughens, light rakes across, process prints, palette inks. */
-function filterMarkup(state, palettes = {}, lightFrom = {}) {
-  const lamp = lightFrom[state.from];
-  const L = { ...LIGHT[state.ladders.light], ...(lamp ? { az: lamp.az, ...(lamp.el ? { el: lamp.el } : {}) } : {}) }, W = WEAR[state.ladders.wear];
-  return `<feTurbulence type="fractalNoise" baseFrequency="${W.freq}" numOctaves="3" seed="${hash(state.layers.map((l) => l.material.slug).join()) % 97}" result="noise"/>
-<feDisplacementMap in="SourceGraphic" in2="noise" scale="${W.warp}" xChannelSelector="R" yChannelSelector="G" result="worn"/>
-<feDiffuseLighting in="noise" surfaceScale="${W.relief}" lighting-color="${L.color}" result="light"><feDistantLight azimuth="${L.az}" elevation="${L.el}"/></feDiffuseLighting>
-<feComposite in="worn" in2="light" operator="arithmetic" k1="0.6" k2="0.62" k3="0" k4="0" result="lit"/>
-${PROCESS[state.ladders.process]}${paletteMarkup(palettes[state.ladders.palette])}`;
-}
+/** The SVG filter for these ladders: wear, real material heightfield, dual-lobe lighting, process, and palette (assets/filters.js). */
+const filterMarkup = buildFilterMarkup;
 
 function drawStage(vocab, state) {
   const stage = $(".stage");
@@ -591,7 +543,10 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam) {
     ];
     const references = node("div", { class: "dock-group" }, [
       node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["sref"]), ...srefButtons]),
-      ...(state.params.sref ? [node("p", { class: "dock-note" }, [vocab.styleRefs[state.params.sref].note])] : []),
+      ...(state.params.sref ? [node("p", { class: "dock-note" }, [
+        vocab.styleRefs[state.params.sref].note,
+        ...(vocab.styleRefs[state.params.sref].preview ? [" · ", node("a", { href: vocab.styleRefs[state.params.sref].url, target: "_blank", rel: "noopener" }, ["view reference"])] : []),
+      ])] : []),
     ]);
     const posture = node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["posture"]), ...postureButtons]);
     const flags = node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["mj"]), ...flagButtons]);
@@ -1209,8 +1164,7 @@ async function main() {
     const hit = lightFromVector((px - 0.5) * 2, (py - 0.5) * 2);
     stageEl.style.setProperty("--lamp-x", `${(px * 100).toFixed(1)}%`);
     stageEl.style.setProperty("--lamp-y", `${(py * 100).toFixed(1)}%`);
-    const lamp = $("#material feDistantLight");
-    if (lamp) {
+    for (const lamp of document.querySelectorAll("#material feDistantLight")) {
       lamp.setAttribute("azimuth", String(hit.az));
       lamp.setAttribute("elevation", String(hit.el));
     }
