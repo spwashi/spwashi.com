@@ -190,6 +190,7 @@ test('the three-shot beat parses whole on both readers and the page carries inli
   }
   const page = readFileSync(path.join(assets, 'index.html'), 'utf8');
   assert.ok(page.includes('id="subject-input"'), 'inline subject input');
+  assert.ok(page.includes('id="vf-hud"'), 'viewfinder live gesture HUD');
   assert.ok(page.includes('id="material-select"'), 'all-materials picker');
   assert.ok(page.includes('id="beat-canvas"'), 'three-shot beat link');
   for (const m of MATERIALS) assert.ok(page.includes(`value="${m.slug}"`), `${m.slug} in picker`);

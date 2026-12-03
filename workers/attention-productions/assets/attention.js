@@ -428,6 +428,16 @@ function inView(event) {
   return { x: point.x, y: point.y };
 }
 
+let vfHudTimer = 0;
+function showVfHud(text, sticky = false) {
+  const hud = $("vf-hud");
+  if (!hud) return;
+  hud.textContent = text;
+  hud.hidden = false;
+  clearTimeout(vfHudTimer);
+  if (!sticky) vfHudTimer = setTimeout(() => { hud.hidden = true; }, 1100);
+}
+
 /**
  * The handles: the focus ring, the lamp and the end of the bar. While a hand
  * drags one, the drawing follows it at once; when it lets go, the shot takes
@@ -436,22 +446,29 @@ function inView(event) {
 function wireHandles() {
   const handles = { focus: $("ring"), light: $("lamp"), tempo: $("beat") };
   const live = (p) => {
-    if (dragging === "focus") apply(geometryOf(shot, SUBJECT_DEPTH, { at: [(p.x - drawn.frame.x) / drawn.frame.w, (p.y - drawn.frame.y) / drawn.frame.h].map((n) => Math.min(0.92, Math.max(0.08, n))) }));
-    if (dragging === "light") apply(geometryOf(shot, SUBJECT_DEPTH, { lightAt: [(p.x - drawn.frame.x) / drawn.frame.w, (p.y - drawn.frame.y) / drawn.frame.h].map((n) => Math.min(1.05, Math.max(-0.05, n))) }));
+    if (dragging === "focus") {
+      apply(geometryOf(shot, SUBJECT_DEPTH, { at: [(p.x - drawn.frame.x) / drawn.frame.w, (p.y - drawn.frame.y) / drawn.frame.h].map((n) => Math.min(0.92, Math.max(0.08, n))) }));
+      showVfHud(`@focus · ${nearestFocus(drawn, p.x, p.y)}`, true);
+    }
+    if (dragging === "light") {
+      apply(geometryOf(shot, SUBJECT_DEPTH, { lightAt: [(p.x - drawn.frame.x) / drawn.frame.w, (p.y - drawn.frame.y) / drawn.frame.h].map((n) => Math.min(1.05, Math.max(-0.05, n))) }));
+      showVfHud(`@light · from ${nearestFrom(drawn, p.x, p.y)}`, true);
+    }
     if (dragging === "tempo") {
       const tempo = tempoAt(drawn, p.x);
       svg.style.setProperty("--tempo", String(tempo));
       apply(geometryOf({ ...shot, tempo }));
+      showVfHud(`@tempo · ${tempo.toFixed(1)}×`, true);
     }
   };
   const letGo = (p) => {
     const kind = dragging;
     dragging = "";
     svg.classList.remove("dragging");
-    if (!p) return render();
-    if (kind === "focus") commit({ focus: nearestFocus(drawn, p.x, p.y) });
-    if (kind === "light") commit({ from: nearestFrom(drawn, p.x, p.y) });
-    if (kind === "tempo") commit({ tempo: tempoAt(drawn, p.x) });
+    if (!p) { showVfHud("", false); const hud = $("vf-hud"); if (hud) hud.hidden = true; return render(); }
+    if (kind === "focus") { const focus = nearestFocus(drawn, p.x, p.y); commit({ focus }); showVfHud(`@focus · ${focus}`); }
+    if (kind === "light") { const from = nearestFrom(drawn, p.x, p.y); commit({ from }); showVfHud(`@light · from ${from}`); }
+    if (kind === "tempo") { const tempo = tempoAt(drawn, p.x); commit({ tempo }); showVfHud(`@tempo · ${tempo.toFixed(1)}×`); }
   };
   for (const [kind, el] of Object.entries(handles)) {
     if (!el) continue;
@@ -620,13 +637,48 @@ function wire() {
   });
   $("undo-shot")?.addEventListener("click", undo);
   $("redo-shot")?.addEventListener("click", redo);
-  // ⌘Z / Ctrl+Z steps back, with Shift (or Ctrl+Y) forward; a text field keeps its own undo.
+  // ⌘Z / Ctrl+Z steps back, with Shift (or Ctrl+Y) forward; studio keys step shot/lens/light when no input is focused.
+  let shotWheelAcc = 0;
+  svg.addEventListener("wheel", (event) => {
+    if (!event.shiftKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    shotWheelAcc += event.deltaY;
+    if (Math.abs(shotWheelAcc) < 42) return;
+    const dir = shotWheelAcc < 0 ? "in" : "out";
+    shotWheelAcc = 0;
+    const next = stepShot(shot, dir);
+    if (next) { commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); }
+  }, { passive: false });
   document.addEventListener("keydown", (event) => {
-    if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
     if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
-    const key = event.key.toLowerCase();
-    if (key === "z") { event.preventDefault(); if (event.shiftKey) redo(); else undo(); }
-    else if (key === "y" && event.ctrlKey) { event.preventDefault(); redo(); }
+    if ((event.metaKey || event.ctrlKey) && !event.altKey) {
+      const key = event.key.toLowerCase();
+      if (key === "z") { event.preventDefault(); if (event.shiftKey) redo(); else undo(); }
+      else if (key === "y" && event.ctrlKey) { event.preventDefault(); redo(); }
+      return;
+    }
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "+" || event.key === "=") {
+      const next = stepShot(shot, "in");
+      if (next) { event.preventDefault(); commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); }
+    } else if (event.key === "-") {
+      const next = stepShot(shot, "out");
+      if (next) { event.preventDefault(); commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); }
+    } else if (event.key === "[" || event.key === "]") {
+      event.preventDefault();
+      const change = stepKey(shot, "lens", event.key === "]" ? 1 : -1);
+      commit(change);
+      showVfHud(`@lens · ${change.lens}`);
+    } else if (event.key === "l") {
+      event.preventDefault();
+      const change = stepKey(shot, "from", 1);
+      commit(change);
+      showVfHud(`@light · from ${change.from}`);
+    } else if (event.key === "r") {
+      event.preventDefault();
+      $("roll-shot")?.click();
+      showVfHud(`@shot · ${shot.shot} · ${shot.light}`);
+    }
   });
   const prompt = $("prompt");
   prompt?.closest(".prompt")?.addEventListener("click", async () => {
@@ -677,7 +729,11 @@ if (svg) {
   attachPinch(svg, {
     plane: "shot",
     toward: (direction) => stepShot(shot, direction) ?? (direction === "out" && hasSetRing() ? "the set" : null),
-    go: (direction) => { const next = stepShot(shot, direction); if (next) commit({ shot: next }); else openSetRing(); },
+    go: (direction) => {
+      const next = stepShot(shot, direction);
+      if (next) { commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); }
+      else openSetRing();
+    },
   });
 }
 

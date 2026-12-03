@@ -1263,6 +1263,18 @@ async function main() {
       }
     });
   }
+  stageEl?.addEventListener("dblclick", (event) => {
+    if (stageEl.classList.contains("split") || event.target.closest?.(".split-handle")) return;
+    if (url.searchParams.has("from")) {
+      url.searchParams.delete("from");
+      history.replaceState(null, "", url);
+      render();
+      showStageHud("@light · natural");
+      return;
+    }
+    tileToggle?.click();
+    showStageHud(stageEl.classList.contains("tiled") ? "@stage · 2×2 tile" : "@stage · single frame");
+  });
   let scaleWheelAcc = 0;
   stageEl?.addEventListener("wheel", (event) => {
     if (!event.shiftKey || event.ctrlKey || event.metaKey) return;

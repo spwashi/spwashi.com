@@ -381,7 +381,7 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
   body.composed:not(.studio-open) .still-bar { display: none; }
   body.composed:not(.studio-open) .day-step { min-width: 1.75rem; min-height: 1.75rem; padding: 0; }
   body.composed:not(.studio-open) .stage {
-    flex: 1 1 0; min-height: 0; min-width: 0; max-height: none; width: 100%; aspect-ratio: auto; margin: 0;
+    flex: 1 1 0; min-height: 0; min-width: 0; max-height: none; width: 100%; aspect-ratio: auto; margin: 0; touch-action: none;
   }
   body.composed:not(.studio-open) .caption,
   body.composed:not(.studio-open) .prompt-dock,

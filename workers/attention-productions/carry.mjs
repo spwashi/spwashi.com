@@ -161,7 +161,8 @@ async function page(c, v) {
       <h2 id="shot-title" class="label"><span id="shot-label">A shot</span> <span id="shot-day" class="day"></span></h2>
       <figure class="finder">
       ${viewfinder(c, shot)}
-        <figcaption class="note">Drag the focus ring, lamp, or tempo bar — or scrub any bracket horizontally.</figcaption>
+        <div class="vf-hud" id="vf-hud" role="status" aria-live="polite" hidden></div>
+        <figcaption class="note">Drag focus ring, lamp, or tempo bar · pinch or Shift+wheel (<kbd>+</kbd>/<kbd>-</kbd>) for shot, <kbd>[</kbd><kbd>]</kbd> lens, <kbd>l</kbd> light · scrub brackets sideways.</figcaption>
         <p class="note read-note" id="read-note" role="status" hidden></p>
         <p class="note return-note" id="return-note" hidden><a id="return-link" href="https://texture.website/">← texture.website</a></p>
       </figure>

@@ -33,7 +33,9 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
   .shot { grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.9fr); align-items: start; }
   .ladders { grid-column: 1 / -1; }
 }
-.finder { margin: 0; }
+.finder { position: relative; margin: 0; }
+.vf-hud { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 4; pointer-events: none; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 8, 15, 0.84); color: var(--ink); font: 600 0.74rem/1.1 var(--mono); letter-spacing: 0.03em; white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
+.vf-hud[hidden] { display: none; }
 .note { color: var(--muted); font: 0.75rem/1.4 var(--mono); letter-spacing: 0.02em; margin: 0.45rem 0 0; }
 .return-note a { color: var(--lime); text-decoration-color: color-mix(in srgb, var(--lime) 45%, transparent); text-underline-offset: 3px; }
 
@@ -221,6 +223,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 :root[data-still] .head,
 :root[data-still] .label,
 :root[data-still] .note,
+:root[data-still] .vf-hud,
 :root[data-still] .subject-bar,
 :root[data-still] .mj-dock,
 :root[data-still] .slip-actions,
