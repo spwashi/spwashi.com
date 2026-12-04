@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
 import {
+  ensureLedgerRepo,
   formatKeptBlock,
   formatLedgerSpw,
   mergeLedger,
@@ -90,7 +91,9 @@ test('the ledger is its own repository and never commits to an enclosing one', a
     const git = (cwd, args) => spawnSync('git', args, { cwd, encoding: 'utf8' });
     assert.equal(git(outer, ['init', '-q']).status, 0);
     const root = path.join(outer, 'captures');
-    await mkdir(root, { recursive: true });
+    await ensureLedgerRepo(root);
+    assert.equal(git(root, ['config', '--local', 'user.name', 'Germ Ledger Test']).status, 0);
+    assert.equal(git(root, ['config', '--local', 'user.email', 'germ-ledger-test@example.invalid']).status, 0);
     const germs = sampleGerms();
     const first = await recordGermLedger(root, { profile: 'germs', run: 'runs/1', germs, replace: true, stamp: 'abc1234' });
     assert.equal(first.committed, true);
