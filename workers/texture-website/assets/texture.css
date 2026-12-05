@@ -28,6 +28,12 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--serif); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body[data-theme] { --ground: #f5f2eb; --paper-lift: #faf8f3; --ink: #1a1917; --muted: #656058; --rule: #1a1917; --rule-soft: color-mix(in srgb, var(--ink) 22%, transparent); --faint: #dcd7cc; --accent: #b83a24; color-scheme: light; }
+body[data-theme="adaptive"] { --accent: var(--adaptive-accent, #8b3024); --ground: color-mix(in srgb, var(--accent) 4%, #f5f2eb); --paper-lift: color-mix(in srgb, var(--accent) 2%, #faf8f3); }
+body[data-theme="darkroom"] { --ground: #171818; --paper-lift: #242422; --ink: #f0ebe1; --muted: #bcb3a5; --rule: #f0ebe1; --faint: #40403b; --accent: #ff947d; color-scheme: dark; }
+body[data-theme="gallery"] { --ground: #f4f4f0; --paper-lift: #fff; --ink: #1f272b; --muted: #57656b; --rule: #1f272b; --faint: #d5dada; --accent: #365a6a; }
+body[data-theme="blueprint"] { --ground: #17384d; --paper-lift: #20475e; --ink: #f0f3ea; --muted: #c1d0d0; --rule: #eaf1ee; --faint: #42657a; --accent: #f2c477; color-scheme: dark; }
+body[data-theme="kiln"] { --ground: #f2e7d7; --paper-lift: #fff4e3; --ink: #30221c; --muted: #6c5140; --rule: #30221c; --faint: #d7c4ae; --accent: #8f431f; }
 main { max-width: 70rem; margin: 0 auto; padding: 28px 20px 5rem; }
 a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: var(--accent); }
@@ -164,6 +170,8 @@ body.composed .ladders:not([hidden]) { display: grid; }
 .views a { text-decoration: none; color: var(--muted); padding: 0.4rem 0; min-height: 32px; display: inline-flex; align-items: center; }
 .views a:hover { color: var(--ink); }
 .views a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; }
+.theme-control { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.25rem; color: var(--muted); }
+.theme-select { font: inherit; color: var(--ink); background: var(--paper-lift); border: 1px solid var(--rule-soft); padding: 0.35rem; min-height: 2rem; }
 
 /* Pivots: one move each, the technique it teaches beside it. */
 .pivots:not([hidden]) { display: grid; margin-top: 0.6rem; border-top: 1px solid var(--rule-soft); padding-top: 0.35rem; }
@@ -189,17 +197,33 @@ body.composed[data-view="prompt-engineer"] .technique,
 body.composed[data-view="prompt-engineer"] .anatomy { display: block; }
 body.composed[data-view="prompt-engineer"] .learned { display: flex; }
 body.composed[data-view="story-designer"] .band-story { display: block; }
-body.composed[data-view="story-designer"] .band-make .ladder:nth-child(3) { order: -1; }
-body.composed[data-view="minimalist"] .ladders,
-body.composed[data-view="minimalist"] .pivots,
-body.composed[data-view="minimalist"] .catalog,
-body.composed[data-view="minimalist"] .practices,
+body.composed[data-view="story-designer"] .band-story { order: -2; }
+body.composed[data-view="story-designer"] .band-use { order: -1; }
+body.composed[data-view="minimalist"]:not(.studio-open) .ladders,
+body.composed[data-view="minimalist"]:not(.studio-open) .pivots,
+body.composed[data-view="minimalist"]:not(.studio-open) .catalog,
+body.composed[data-view="minimalist"]:not(.studio-open) .practices,
 body.composed[data-view="minimalist"] .card-facets,
 body.composed[data-view="minimalist"] .card-line,
 body.composed[data-view="minimalist"] .card-foot,
 body.composed[data-view="minimalist"] .caption,
 body.composed[data-view="minimalist"] .thumb { display: none; }
 body.composed[data-view="minimalist"] .card-body { grid-template-columns: 1fr; }
+
+/* Perspectives change the reading order as well as the words on the page. */
+body.composed[data-view="minimalist"] main { max-width: 58rem; }
+body.composed[data-view="story-designer"] .slide-head .title { font-style: italic; }
+body.composed[data-view="story-designer"] .band-story { border-top-color: var(--accent); }
+body.composed[data-view="prompt-engineer"] .band-make { border-top-color: var(--accent); }
+@media (min-width: 55rem) {
+  body.composed[data-view="prompt-engineer"] main {
+    max-width: 90rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem); align-items: start;
+  }
+  body.composed[data-view="prompt-engineer"] .slide { grid-column: 1; grid-row: 1; min-width: 0; }
+  body.composed[data-view="prompt-engineer"] .ladders { grid-column: 2; grid-row: 1; min-width: 0; margin-top: 0; }
+  body.composed[data-view="prompt-engineer"] main > :is(.pivots, .card, .practices, .catalog) { grid-column: 1 / -1; }
+}
 
 /* The square style card: the sketch, the day marked in its corners, a band of words. */
 .style-card { position: relative; aspect-ratio: 1 / 1; width: min(100% - 1.8rem, 30rem); margin: 0 auto 0.9rem; overflow: hidden; outline: 1px solid var(--rule); background: var(--faint); }
@@ -312,6 +336,24 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 .dock-chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
 .dock-chip img { inline-size: 1.75rem; block-size: 1.75rem; object-fit: cover; margin-inline: -0.35rem 0.35rem; }
 .dock-note, .line-gesture-hint { margin: 0.3rem 0 0; color: var(--muted); font: 0.75rem/1.45 var(--mono); }
+.material-suggestion { text-align: left; text-transform: none; letter-spacing: 0; border-color: var(--accent); min-height: 44px; }
+.craft-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.65rem; padding: 0.25rem 0; }
+.craft-field { font: 0.78rem/1.3 var(--mono); white-space: nowrap; }
+.craft-label { color: var(--muted); }
+.reference-form { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.reference-input { flex: 1 1 15rem; min-width: 0; min-height: 44px; padding: 0.45rem; color: var(--ink); background: var(--ground); border: 1px solid var(--rule-soft); font: 0.8rem var(--sans); }
+.reference-form .dock-note { flex: 1 0 100%; }
+.palette-ribbon { display: inline-flex; width: 2.6rem; height: 0.75rem; margin-right: 0.4rem; overflow: hidden; border: 1px solid var(--rule-soft); }
+.palette-ribbon i { flex: 1; }
+.gradient-field input[type="range"] { min-height: 32px; }
+.local-studies, .study-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.local-studies .dock-note { flex-basis: 100%; }
+.study-add { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 0.7rem; border: 1px solid var(--rule-soft); font: 0.72rem var(--mono); cursor: pointer; }
+.study-add:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.study-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.local-study { display: inline-flex; }
+.local-study button, .study-modes button { min-height: 44px; }
+.local-study button[aria-pressed="true"], .study-modes button[aria-pressed="true"] { color: var(--ground); background: var(--ink); }
 .layer-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.45rem; border: 1px solid var(--rule); font-size: 0.86rem; }
 .rel-select { font: 0.76rem var(--mono); background: var(--ground); color: var(--ink); border: 1px solid var(--faint); padding: 0.2em 0.35em; min-height: 28px; }
 .layer-remove { border: 0; padding: 0 0.35em; min-height: 28px; color: var(--muted); }
@@ -358,6 +400,7 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 :root[data-still="pure"] .slide { border-top: 0; }
 @media (pointer: coarse) {
   .rungs button, .rungs a, .views a, .ext, .pivot button, .pivot-link, .tools button, .tools a, .spw-persona-btn, .spw-slot, .tile-toggle, .layer-input, .layer-add, .layer-reset, .rel-select, .catalog-filters button, .day-step, .stepper button, .studio-toggle, .panel-actions .action { min-height: 44px; }
+  .gradient-field input[type="range"] { min-height: 44px; }
 }
 
 /* The phone is one panel: the picture, the day's sentence, and six steppers.
@@ -366,7 +409,8 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 .stepper { display: grid; grid-template-columns: 4.6rem auto 1fr; gap: 0.2rem; align-items: center; }
 .stepper .key { padding: 0; }
 .stepper button { min-height: 44px; min-width: 44px; padding: 0.2rem 0.45rem; }
-.stepper .step-word { text-transform: none; letter-spacing: 0; font: 0.92rem var(--sans); text-align: left; }
+.stepper .step-word { text-transform: none; letter-spacing: 0; font: 0.92rem var(--sans); text-align: left; cursor: ew-resize; touch-action: pan-y; }
+.stepper .step-word:hover, .stepper .step-word.scrubbing { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--ground)); }
 .day-step { min-width: 44px; padding: 0; border-color: transparent; font-size: 1.1rem; }
 .day-prompt { margin: 0.35rem 0 0; font: 400 1rem/1.34 var(--serif); font-optical-sizing: auto; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; font: 0.82rem/1.35 var(--mono); overflow-wrap: anywhere; }
@@ -377,15 +421,15 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
 @media (max-width: 40rem) {
   /* The picture is the only thing that shrinks. The sentence, the six steppers
      and the two actions stay whole, inside the screen. */
-  body.composed:not(.studio-open) { height: 100dvh; overflow: hidden; }
+  body.composed:not(.studio-open) { min-height: 100dvh; overflow-y: auto; }
   body.composed:not(.studio-open) main {
-    height: 100%; max-width: none; margin: 0; min-width: 0;
+    min-height: 100dvh; max-width: none; margin: 0; min-width: 0;
     padding: 0.2rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; overflow: hidden;
+    display: flex; flex-direction: column;
   }
   body.composed:not(.studio-open) .slide {
     flex: 1 1 auto; min-height: 0; min-width: 0; width: 100%;
-    display: flex; flex-direction: column; margin: 0; border-top: 0; overflow: hidden;
+    display: flex; flex-direction: column; margin: 0; border-top: 0;
   }
   body.composed:not(.studio-open) .views,
   body.composed:not(.studio-open) .slide-head,
@@ -395,10 +439,10 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
   body.composed:not(.studio-open) .tune,
   body.composed:not(.studio-open) .panel-actions { flex: 0 0 auto; min-width: 0; max-width: 100%; }
   body.composed:not(.studio-open) .views {
-    flex-wrap: wrap; overflow: hidden; gap: 0 0.55rem; padding: 0;
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; gap: 0 0.8rem; padding: 0;
     font-size: 0.64rem; letter-spacing: 0.04em;
   }
-  body.composed:not(.studio-open) .views a { min-height: 1.55rem; padding: 0.1rem 0; }
+  body.composed:not(.studio-open) .views a { flex: 0 0 auto; min-height: 44px; padding: 0.1rem 0; }
   body.composed:not(.studio-open) .slide-head { gap: 0.35rem; padding: 0.05rem 0; }
   body.composed:not(.studio-open) .slide-head .fig { flex: 0 0 auto; white-space: nowrap; }
   body.composed:not(.studio-open) .slide-head .title {
@@ -410,15 +454,17 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
   body.composed:not(.studio-open) .still-bar { display: none; }
   body.composed:not(.studio-open) .day-step { min-width: 1.75rem; min-height: 1.75rem; padding: 0; }
   body.composed:not(.studio-open) .stage {
-    flex: 1 1 0; min-height: 0; min-width: 0; max-height: none; width: 100%; aspect-ratio: auto; margin: 0; touch-action: none;
+    flex: 1 1 0; min-height: 12rem; min-width: 0; max-height: none; width: 100%; aspect-ratio: auto; margin: 0; touch-action: none;
   }
   body.composed:not(.studio-open) .caption,
-  body.composed:not(.studio-open) .prompt-dock,
   body.composed:not(.studio-open) .ladders,
   body.composed:not(.studio-open) .pivots,
   body.composed:not(.studio-open) .catalog,
   body.composed:not(.studio-open) .practices,
   body.composed:not(.studio-open) .card { display: none; }
+  body.composed:not(.studio-open) .prompt-dock:not([hidden]) { display: grid; flex: 0 0 auto; padding: 0.3rem; margin-top: 0.2rem; }
+  body.composed:not(.studio-open) .prompt-dock > :not(.material-suggestion):not(.craft-bar) { display: none; }
+  body.composed:not(.studio-open) .theme-select { min-height: 44px; }
   /* The title already names the two materials. The relation lives in the sentence.
      Adding a layer is studio work, and the bar was a second row the phone could not hold. */
   body.composed:not(.studio-open) .layer-bar,
@@ -427,6 +473,8 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
     display: -webkit-box; -webkit-line-clamp: 2; margin: 0.2rem 0 0; font-size: 0.88rem; line-height: 1.25;
   }
   body.composed:not(.studio-open) .panel-line:not([hidden]) { margin: 0.15rem 0 0; font-size: 0.78rem; }
+  body.composed:not(.studio-open) .panel-line .spw-expr { display: block; overflow-x: auto; white-space: nowrap; overscroll-behavior-inline: contain; }
+  body.composed:not(.studio-open) .line-gesture-hint { margin: 0; font-size: 0.62rem; line-height: 1.3; }
   body.composed:not(.studio-open) .tune:not([hidden]) {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.1rem 0.35rem; margin-top: 0.2rem;
   }
@@ -437,7 +485,7 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
     grid-template-areas: "key key" "prev word";
     gap: 0 0.15rem; min-width: 0;
   }
-  /* Seven steppers in two columns: the last (the palette) takes the whole row. */
+  /* An unpaired control takes the whole row. */
   body.composed:not(.studio-open) .stepper:last-child:nth-child(odd) { grid-column: 1 / -1; }
   body.composed:not(.studio-open) .stepper .key {
     grid-area: key; align-self: end; font-size: 0.62rem; letter-spacing: 0.04em;
@@ -445,10 +493,10 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
   }
   body.composed:not(.studio-open) .stepper button { min-width: 0; padding: 0.1rem 0.35rem; }
   body.composed:not(.studio-open) .stepper button:not(.step-word) {
-    grid-area: prev; width: 2.1rem; min-height: 2.35rem; padding: 0;
+    grid-area: prev; width: 2.75rem; min-height: 2.75rem; padding: 0;
   }
   body.composed:not(.studio-open) .stepper .step-word {
-    grid-area: word; min-height: 2.35rem; overflow: hidden; text-overflow: ellipsis;
+    grid-area: word; min-height: 2.75rem; overflow: hidden; text-overflow: ellipsis;
     white-space: nowrap; font-size: 0.9rem; text-align: left;
   }
   body.composed:not(.studio-open) .panel-actions:not([hidden]) { display: flex; margin-top: 0.2rem; padding-left: calc(44px + 0.35rem); }
@@ -468,4 +516,11 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
     position: fixed; right: 0.6rem; bottom: calc(3.4rem + env(safe-area-inset-bottom));
     z-index: 41; background: var(--ink); color: var(--ground);
   }
+}
+@media (max-width: 40rem) and (max-height: 44rem) {
+  /* On short screens, keep the picture and controls reachable by scrolling. */
+  body.composed:not(.studio-open) { height: auto; min-height: 100dvh; overflow-y: auto; }
+  body.composed:not(.studio-open) main { height: auto; min-height: 100dvh; overflow: visible; }
+  body.composed:not(.studio-open) .slide { overflow: visible; }
+  body.composed:not(.studio-open) .stage { flex: none; min-height: 12rem; }
 }

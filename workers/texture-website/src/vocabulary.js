@@ -1,3 +1,4 @@
+import { STUDIES } from "./studies.js";
 // texture.website's vocabulary: material words in classes, and the ladders of
 // words that tune a prompt. Every word here is written into a prompt as it is,
 // so each is concrete, tactile and viable for an image model. The page sketches
@@ -44,7 +45,7 @@ export const CLASSES = Object.freeze({
   pigment: {
     science: "Coloured particles carried in a binder or water; how the particles settle as the carrier leaves makes washes, blooms and granulation.",
     qualities: ["granulation", "bloom edges", "misregistration", "flat ink", "brush drag"],
-    materials: ["watercolour wash", "gouache", "ink bloom", "risograph ink", "chalk pastel", "lacquer", "suminagashi marbling", "verdigris paint"],
+    materials: ["watercolour wash", "gouache", "ink bloom", "ink tide", "risograph ink", "chalk pastel", "lacquer", "suminagashi marbling", "verdigris paint"],
   },
   polymer: {
     science: "Long chain molecules, moulded or cast; the mould's surface is copied exactly, so studs, grain and gloss are all made on purpose.",
@@ -59,7 +60,7 @@ export const CLASSES = Object.freeze({
   phenomenon: {
     science: "Patterns no one made: water, salt, frost and oxidation arranging themselves as they move, dry or grow, each by a rule a student can name.",
     qualities: ["branching", "concentric rings", "iridescence", "crystalline edges", "ripple marks"],
-    materials: ["frost ferns", "salt bloom", "oil sheen on water", "rust bloom", "tide ripples in sand", "crazed mud", "soap film", "lichen map"],
+    materials: ["frost ferns", "salt bloom", "oil sheen on water", "rust bloom", "tide ripples in sand", "caustic ripples", "crazed mud", "soap film", "lichen map"],
   },
 });
 
@@ -80,7 +81,7 @@ export const LADDERS = Object.freeze({
   wear: ["pristine", "handled", "worn", "weathered", "ruined"],
   process: ["as found", "riso", "engraving", "relief", "posterized", "cyanotype"],
   // The inks the picture is printed in, dark to light; as drawn keeps each material's own colour.
-  palette: ["as drawn", "paper and ink", "lamplight", "sodium night", "teal stripes", "lantern", "verdigris"],
+  palette: ["as drawn", "paper and ink", "lamplight", "sodium night", "teal stripes", "lantern", "verdigris", "plum diffusion", "tidal enamel", "iridescent nacre", "celadon kiln", "obsidian and ember", "aizome indigo", "kintsugi gold", "fez zellige", "oxblood and gilt", "riso coral and teal"],
   scene: ["wall", "floor", "table", "costume", "sky", "page"],
   format: ["tile", "plate", "sheet"],
   // A lens is a genre in the making, said as an aesthetic; none leaves the sentence plain.
@@ -151,6 +152,16 @@ export const PALETTES = Object.freeze({
   "teal stripes": ["#0b3b3a", "#14b8a6", "#e6fffb"],
   lantern: ["#11302c", "#f5b041", "#5eead4"],
   verdigris: ["#14302b", "#3f7f70", "#e8f3ee"],
+  "plum diffusion": ["#292d30", "#806b75", "#c3919a", "#f5ccb0"],
+  "tidal enamel": ["#0a2932", "#24676a", "#a0804c", "#f1d7a7"],
+  "iridescent nacre": ["#29394b", "#719b9e", "#e5a49e", "#fae8cc"],
+  "celadon kiln": ["#202b24", "#60744c", "#b1a875", "#e8dfc5"],
+  "obsidian and ember": ["#311e23", "#a04f35", "#da9b5c", "#f6dfbd"],
+  "aizome indigo": ["#202a41", "#596987", "#aaa4ae", "#e6e1d8"],
+  "kintsugi gold": ["#211f1b", "#826429", "#d2a74a", "#f3e6c1"],
+  "fez zellige": ["#112838", "#236969", "#71a895", "#e8e4c8"],
+  "oxblood and gilt": ["#30191d", "#803b36", "#bd8b46", "#f3dfb5"],
+  "riso coral and teal": ["#1c3541", "#347a78", "#d47d76", "#f9dfc8"],
 });
 
 export const PHRASES = Object.freeze({
@@ -158,7 +169,7 @@ export const PHRASES = Object.freeze({
   light: { "raking dawn": "raking dawn light", overcast: "soft overcast light", noon: "flat noon light", lamplight: "warm lamplight", "sodium night": "sodium streetlight at night" },
   wear: { pristine: "pristine", handled: "lightly handled", worn: "worn", weathered: "weathered", ruined: "ruined and broken" },
   process: { "as found": "", riso: "printed as a two-colour risograph", engraving: "rendered as a fine line engraving", relief: "in low relief", posterized: "posterized into flat tones", cyanotype: "as a cyanotype print" },
-  palette: { "as drawn": "", "paper and ink": "in black ink on warm paper", lamplight: "in warm lamplit ambers", "sodium night": "in sodium orange on night black", "teal stripes": "in deep harbor teals up to sea foam", lantern: "in amber lamplight through teal glass", verdigris: "in verdigris copper greens" },
+  palette: { "as drawn": "", "paper and ink": "in black ink on warm paper", lamplight: "in warm lamplit ambers", "sodium night": "in sodium orange on night black", "teal stripes": "in deep harbor teals up to sea foam", lantern: "in amber lamplight through teal glass", verdigris: "in verdigris copper greens", "plum diffusion": "in plum and moss ink on warm peach paper", "tidal enamel": "in deep teal enamel with amber highlights", "iridescent nacre": "in opal blue, blush and dawn cream", "celadon kiln": "in celadon green and aged parchment", "obsidian and ember": "in oxblood, fired clay and amber", "aizome indigo": "in indigo, lavender grey and pale fibre", "kintsugi gold": "in charcoal and warm gold", "fez zellige": "in deep blue and glazed green", "oxblood and gilt": "in oxblood and aged gilt", "riso coral and teal": "in coral and teal over warm paper" },
   scene: { wall: "for a wall", floor: "underfoot, as a floor", table: "as a tabletop", costume: "as a costume fabric", sky: "as a sky backdrop", page: "as a printed page" },
   lens: Object.fromEntries(["none", "risograph botanica", "civic brutalism", "lunar laundromat", "folk-tech embroidery", "deep-sea archive", "tidepool baroque", "midnight municipal"].map((w) => [w, w === "none" ? "" : `${w} aesthetic`])),
   beat: { none: "", arrival: "the moment someone arrives", discovery: "just before something is found", waiting: "while someone waits", aftermath: "after everyone has left", return: "as someone returns" },
@@ -217,8 +228,7 @@ export const STYLE_REFS = Object.freeze({
   "risograph-ink": { label: "riso ink", sigil: "*", url: "https://texture.website/risograph-ink.png", sw: 280, note: "overprint ink grain" },
   brocade: { label: "brocade", sigil: "&", url: "https://texture.website/brocade.png", sw: 320, note: "woven sheen on dark ground" },
   kintsugi: { label: "kintsugi", sigil: "^", url: "https://texture.website/kintsugi.png", sw: 260, note: "gold-joined ceramic seams" },
-  "refracted-glass": { label: "refracted glass", sigil: "~", url: "https://texture.website/refracted-glass-style.jpg", preview: "/refracted-glass-style.jpg", sw: 250, note: "layered teal glass, amber refraction and fine ripples; generated from a metallic wave study" },
-  "brass-weave": { label: "brass weave", sigil: "&", url: "https://texture.website/brass-weave-style.jpg", preview: "/brass-weave-style.jpg", sw: 250, note: "indigo and moss textile threaded with aged brass; generated from a brocade study" },
+  ...Object.fromEntries(STUDIES.map(({ id, label, sigil, preview, note }) => [id, { label, sigil, preview, note, url: `https://texture.website/${id}-style.jpg`, sw: 250 }])),
   random: { label: "random", sigil: "?", url: "random", sw: 250, note: "draw a new Midjourney style code" },
 });
 

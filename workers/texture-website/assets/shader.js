@@ -9,14 +9,10 @@
 // Zero external dependencies; pure helpers stay testable in Node without a DOM.
 
 import { LIGHT_MODELS, MATERIAL_OPTICS, WEAR_MODELS } from "./filters.js";
+import { STUDY_INGREDIENTS } from "./studies.js";
+export { STUDY_INGREDIENTS } from "./studies.js";
 
 /** Featured Midjourney study ingredients served locally from assets/. */
-export const STUDY_INGREDIENTS = Object.freeze([
-  { id: "refracted-glass", label: "refracted glass", src: "/refracted-glass-style.jpg", preview: "/refracted-glass-style.jpg", note: "teal glass & amber caustics" },
-  { id: "brass-weave", label: "brass weave", src: "/brass-weave-style.jpg", preview: "/brass-weave-style.jpg", note: "indigo-moss weave & aged brass" },
-  { id: "plum-diffusion", label: "plum diffusion", src: "/plum-diffusion-style.jpg", preview: "/plum-diffusion-preview.webp", note: "plum & moss watercolor wash" },
-  { id: "tidal-enamel", label: "tidal enamel", src: "/tidal-enamel-style.jpg", preview: "/tidal-enamel-preview.webp", note: "layered teal glaze & amber rim" },
-]);
 
 export const SHADER_DEFAULTS = Object.freeze({
   infuse: 0,
@@ -43,6 +39,7 @@ export function readShaderGradients(params, hasStudy = false) {
 
 /** Resolve a same-origin image path for the active Midjourney study ingredient (or null). */
 export function studySrcFor(vocab, state) {
+  if (state.localStudySrc) return state.localStudySrc;
   const key = state.params?.sref;
   if (!key) return null;
   const hit = STUDY_INGREDIENTS.find((s) => s.id === key);
@@ -111,9 +108,12 @@ uniform float u_diffStrength;
 
 uniform float u_process;
 uniform float u_usePal;
+uniform float u_palMix;
+uniform float u_refMode;
 uniform vec3 u_pal0;
 uniform vec3 u_pal1;
 uniform vec3 u_pal2;
+uniform vec3 u_pal3;
 
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 
@@ -212,14 +212,16 @@ vec3 sampleComposite(vec2 uv, vec2 refUv, float wearAmt, float t, out float hOut
   if (u_hasRef > 0.5 && u_infuse > 0.001) {
     vec3 glazed = mix(2.0 * col * refCol, 1.0 - 2.0 * (1.0 - col) * (1.0 - refCol), step(0.5, col));
     vec3 chromaInfused = mix(col, glazed, smoothstep(0.0, 0.75, u_infuse));
-    col = mix(chromaInfused, mix(glazed, refCol, 0.78), smoothstep(0.28, 1.0, u_infuse));
+    if (u_refMode > 1.5) col = blendRel(col, refCol, u_relMode, u_infuse);
+    else if (u_refMode > 0.5) col = refCol;
+    else col = mix(chromaInfused, mix(glazed, refCol, 0.78), smoothstep(0.28, 1.0, u_infuse));
   }
 
   float pit = fbm(uv * 8.5 + 4.1);
   float baseH = luma(col);
   hOut = mix(baseH, pit, clamp(wearAmt * 0.42, 0.05, 0.45));
   if (u_hasRef > 0.5 && u_infuse > 0.001) {
-    hOut = mix(hOut, refL, u_infuse * 0.58);
+    hOut = mix(hOut, refL, u_refMode > 0.5 && u_refMode < 1.5 ? 1.0 : u_infuse * 0.58);
   }
   return col;
 }
@@ -306,7 +308,8 @@ void main() {
   // Optional studio palette gradient map.
   if (u_usePal > 0.5) {
     float g = clamp((luma(color) - 0.12) * 1.32, 0.0, 1.0);
-    color = g < 0.5 ? mix(u_pal0, u_pal1, g * 2.0) : mix(u_pal1, u_pal2, (g - 0.5) * 2.0);
+    vec3 mapped = g < 0.333333 ? mix(u_pal0, u_pal1, g * 3.0) : g < 0.666667 ? mix(u_pal1, u_pal2, (g - 0.333333) * 3.0) : mix(u_pal2, u_pal3, (g - 0.666667) * 3.0);
+    color = mix(color, mapped, u_palMix);
   }
 
   // Gentle editorial vignette for depth without darkening edges harshly.
@@ -351,7 +354,7 @@ export function createStageShader(canvas) {
     "u_tex0", "u_tex1", "u_ref", "u_has1", "u_hasRef", "u_relMode", "u_relOpacity",
     "u_scale", "u_tiled", "u_aspect", "u_time", "u_infuse", "u_relief", "u_luster",
     "u_drift", "u_wear", "u_matSpec", "u_lampDir", "u_lampColor", "u_ambient",
-    "u_diffStrength", "u_process", "u_usePal", "u_pal0", "u_pal1", "u_pal2",
+    "u_diffStrength", "u_process", "u_usePal", "u_palMix", "u_refMode", "u_pal0", "u_pal1", "u_pal2", "u_pal3",
   ].map((n) => [n, loc(n)]));
 
   const makeTex = (unit) => {
@@ -485,6 +488,7 @@ export function createStageShader(canvas) {
     gl.uniform1f(U.u_tiled, tiled ? 1 : 0);
 
     gl.uniform1f(U.u_infuse, hasRef ? gradients.infuse : 0);
+    gl.uniform1f(U.u_refMode, { infuse: 0, relight: 1, blend: 2 }[state.studyMode] ?? 0);
     gl.uniform1f(U.u_relief, gradients.relief);
     gl.uniform1f(U.u_luster, gradients.luster);
     gl.uniform1f(U.u_drift, reduceMotion ? 0 : gradients.drift);
@@ -499,14 +503,19 @@ export function createStageShader(canvas) {
     gl.uniform1f(U.u_process, PROCESS_INDEX[state.ladders.process] ?? 0);
 
     const pal = vocab.palettes?.[state.ladders.palette];
+    gl.uniform1f(U.u_palMix, state.paletteMix ?? 1);
     if (pal?.length >= 2) {
-      const p0 = hexToVec3(pal[0]);
-      const p1 = hexToVec3(pal[Math.floor((pal.length - 1) / 2)] ?? pal[0]);
-      const p2 = hexToVec3(pal[pal.length - 1]);
+      const at = (n) => {
+        const pos = (pal.length - 1) * n / 3;
+        const lo = Math.floor(pos), hi = Math.min(pal.length - 1, lo + 1), t = pos - lo;
+        return hexToVec3(pal[lo]).map((v, i) => v * (1 - t) + hexToVec3(pal[hi])[i] * t);
+      };
+      const [p0, p1, p2, p3] = [0, 1, 2, 3].map(at);
       gl.uniform1f(U.u_usePal, 1);
       gl.uniform3f(U.u_pal0, p0[0], p0[1], p0[2]);
       gl.uniform3f(U.u_pal1, p1[0], p1[1], p1[2]);
       gl.uniform3f(U.u_pal2, p2[0], p2[1], p2[2]);
+      gl.uniform3f(U.u_pal3, p3[0], p3[1], p3[2]);
     } else {
       gl.uniform1f(U.u_usePal, 0);
     }
@@ -534,6 +543,8 @@ export function createStageShader(canvas) {
     syncLoop();
   };
 
+  const setPaletteMix = (mix) => { gl.uniform1f(U.u_palMix, Math.max(0, Math.min(1, mix))); drawNow(); };
+
   window.addEventListener("resize", drawNow, { passive: true });
-  return { update, setLiveLamp, setLiveGradients, drawNow };
+  return { update, setLiveLamp, setLiveGradients, setPaletteMix, drawNow };
 }

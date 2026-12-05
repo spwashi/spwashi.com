@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-14T01:43:12.868Z",
+  "generatedAt": "2026-12-03T17:15:47.740Z",
   "sourceRoot": "/public/images/",
-  "count": 2560,
+  "count": 2588,
   "concepts": [
     "about",
     "algorithm",
@@ -48,7 +48,7 @@
       "path": "/public/images/apple-touch-icon.png",
       "directory": "public/images",
       "format": "png",
-      "bytes": 3969,
+      "bytes": 38257,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/apple-touch-icon.png when a thumbnail visual needs a stable tracked asset."
@@ -1027,7 +1027,7 @@
       "path": "/public/images/assets/folios/folio-boon-bane-honk-pink-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 29236,
+      "bytes": 27667,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-boon-bane-honk-pink-display.avif when a display visual needs a stable tracked asset."
@@ -1038,7 +1038,7 @@
       "path": "/public/images/assets/folios/folio-boon-bane-honk-pink-display.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 26596,
+      "bytes": 27014,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-boon-bane-honk-pink-display.webp when a display visual needs a stable tracked asset."
@@ -1049,7 +1049,7 @@
       "path": "/public/images/assets/folios/folio-boon-bane-honk-pink-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 112140,
+      "bytes": 111526,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-boon-bane-honk-pink-hero.avif when a hero visual needs a stable tracked asset."
@@ -1060,7 +1060,7 @@
       "path": "/public/images/assets/folios/folio-boon-bane-honk-pink-hero.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 97268,
+      "bytes": 96508,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-boon-bane-honk-pink-hero.webp when a hero visual needs a stable tracked asset."
@@ -1071,7 +1071,7 @@
       "path": "/public/images/assets/folios/folio-boon-bane-honk-pink-thumb.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 5221,
+      "bytes": 5546,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-boon-bane-honk-pink-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -1082,7 +1082,7 @@
       "path": "/public/images/assets/folios/folio-boon-bane-honk-pink-thumb.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 6324,
+      "bytes": 6392,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-boon-bane-honk-pink-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -1811,7 +1811,7 @@
       "path": "/public/images/assets/folios/folio-deliberate-poor-performance-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 31061,
+      "bytes": 26904,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-deliberate-poor-performance-display.avif when a display visual needs a stable tracked asset."
@@ -1822,7 +1822,7 @@
       "path": "/public/images/assets/folios/folio-deliberate-poor-performance-display.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 30784,
+      "bytes": 31978,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-deliberate-poor-performance-display.webp when a display visual needs a stable tracked asset."
@@ -1833,7 +1833,7 @@
       "path": "/public/images/assets/folios/folio-deliberate-poor-performance-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 110459,
+      "bytes": 103704,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-deliberate-poor-performance-hero.avif when a hero visual needs a stable tracked asset."
@@ -1844,7 +1844,7 @@
       "path": "/public/images/assets/folios/folio-deliberate-poor-performance-hero.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 121636,
+      "bytes": 120200,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-deliberate-poor-performance-hero.webp when a hero visual needs a stable tracked asset."
@@ -1855,7 +1855,7 @@
       "path": "/public/images/assets/folios/folio-deliberate-poor-performance-thumb.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 5438,
+      "bytes": 5169,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-deliberate-poor-performance-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -1866,7 +1866,7 @@
       "path": "/public/images/assets/folios/folio-deliberate-poor-performance-thumb.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 6948,
+      "bytes": 6494,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-deliberate-poor-performance-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -2087,7 +2087,7 @@
       "path": "/public/images/assets/folios/folio-factshift-cabinet-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 35429,
+      "bytes": 34625,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-cabinet-display.avif when a display visual needs a stable tracked asset."
@@ -2098,7 +2098,7 @@
       "path": "/public/images/assets/folios/folio-factshift-cabinet-display.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 33856,
+      "bytes": 35068,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-cabinet-display.webp when a display visual needs a stable tracked asset."
@@ -2109,7 +2109,7 @@
       "path": "/public/images/assets/folios/folio-factshift-cabinet-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 113654,
+      "bytes": 104896,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-cabinet-hero.avif when a hero visual needs a stable tracked asset."
@@ -2120,7 +2120,7 @@
       "path": "/public/images/assets/folios/folio-factshift-cabinet-hero.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 121216,
+      "bytes": 125532,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-cabinet-hero.webp when a hero visual needs a stable tracked asset."
@@ -2131,7 +2131,7 @@
       "path": "/public/images/assets/folios/folio-factshift-cabinet-thumb.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 6326,
+      "bytes": 5773,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-cabinet-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -2142,7 +2142,7 @@
       "path": "/public/images/assets/folios/folio-factshift-cabinet-thumb.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 7812,
+      "bytes": 7164,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-cabinet-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -2219,7 +2219,7 @@
       "path": "/public/images/assets/folios/folio-factshift-open-source-version-test-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 22252,
+      "bytes": 23244,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-open-source-version-test-display.avif when a display visual needs a stable tracked asset."
@@ -2230,7 +2230,7 @@
       "path": "/public/images/assets/folios/folio-factshift-open-source-version-test-display.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 19812,
+      "bytes": 19548,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-open-source-version-test-display.webp when a display visual needs a stable tracked asset."
@@ -2252,7 +2252,7 @@
       "path": "/public/images/assets/folios/folio-factshift-open-source-version-test-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 106113,
+      "bytes": 106565,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-open-source-version-test-hero.avif when a hero visual needs a stable tracked asset."
@@ -2263,7 +2263,7 @@
       "path": "/public/images/assets/folios/folio-factshift-open-source-version-test-hero.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 79592,
+      "bytes": 82180,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-open-source-version-test-hero.webp when a hero visual needs a stable tracked asset."
@@ -2274,7 +2274,7 @@
       "path": "/public/images/assets/folios/folio-factshift-open-source-version-test-thumb.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 3613,
+      "bytes": 4577,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-open-source-version-test-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -2285,7 +2285,7 @@
       "path": "/public/images/assets/folios/folio-factshift-open-source-version-test-thumb.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 4428,
+      "bytes": 4372,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-factshift-open-source-version-test-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -5903,7 +5903,7 @@
       "path": "/public/images/assets/folios/folio-teal-stripes-vibes-wash-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 27697,
+      "bytes": 25417,
       "role": "display",
       "concepts": [
         "style-reference",
@@ -5917,7 +5917,7 @@
       "path": "/public/images/assets/folios/folio-teal-stripes-vibes-wash-display.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 25776,
+      "bytes": 26632,
       "role": "display",
       "concepts": [
         "style-reference",
@@ -5931,7 +5931,7 @@
       "path": "/public/images/assets/folios/folio-teal-stripes-vibes-wash-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 121508,
+      "bytes": 108230,
       "role": "hero",
       "concepts": [
         "style-reference",
@@ -5945,7 +5945,7 @@
       "path": "/public/images/assets/folios/folio-teal-stripes-vibes-wash-hero.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 110908,
+      "bytes": 113806,
       "role": "hero",
       "concepts": [
         "style-reference",
@@ -5959,7 +5959,7 @@
       "path": "/public/images/assets/folios/folio-teal-stripes-vibes-wash-thumb.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 4711,
+      "bytes": 3871,
       "role": "thumbnail",
       "concepts": [
         "style-reference",
@@ -5973,7 +5973,7 @@
       "path": "/public/images/assets/folios/folio-teal-stripes-vibes-wash-thumb.webp",
       "directory": "public/images/assets/folios",
       "format": "webp",
-      "bytes": 5464,
+      "bytes": 5090,
       "role": "thumbnail",
       "concepts": [
         "style-reference",
@@ -7919,6 +7919,50 @@
         "worldbuilding"
       ],
       "swapHint": "Use /public/images/assets/illustrations/lore-seed-pod-nebula-thumb.webp when a library / worldbuilding visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-plum-diffusion-study",
+      "title": "Material Plum Diffusion Study",
+      "path": "/public/images/assets/illustrations/material-plum-diffusion-study-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 13002,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-plum-diffusion-study-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-plum-diffusion-study",
+      "title": "Material Plum Diffusion Study",
+      "path": "/public/images/assets/illustrations/material-plum-diffusion-study-thumb.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 3398,
+      "role": "thumbnail",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-plum-diffusion-study-thumb.webp when a thumbnail visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-tidal-enamel-study",
+      "title": "Material Tidal Enamel Study",
+      "path": "/public/images/assets/illustrations/material-tidal-enamel-study-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 13130,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-tidal-enamel-study-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-tidal-enamel-study",
+      "title": "Material Tidal Enamel Study",
+      "path": "/public/images/assets/illustrations/material-tidal-enamel-study-hero.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 53814,
+      "role": "hero",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-tidal-enamel-study-hero.webp when a hero visual needs a stable tracked asset."
     },
     {
       "id": "material-weathered-copper-moss-study",
@@ -19436,7 +19480,7 @@
       "path": "/public/images/icon-192.png",
       "directory": "public/images",
       "format": "png",
-      "bytes": 3947,
+      "bytes": 43124,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/icon-192.png when a thumbnail visual needs a stable tracked asset."
@@ -19447,7 +19491,7 @@
       "path": "/public/images/icon-512.png",
       "directory": "public/images",
       "format": "png",
-      "bytes": 13780,
+      "bytes": 344671,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/icon-512.png when a thumbnail visual needs a stable tracked asset."
@@ -19491,7 +19535,7 @@
       "path": "/public/images/icon-maskable-512.png",
       "directory": "public/images",
       "format": "png",
-      "bytes": 13780,
+      "bytes": 344671,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/icon-maskable-512.png when a thumbnail visual needs a stable tracked asset."
@@ -29332,6 +29376,39 @@
       "swapHint": "Use /public/images/routes/blog-thread-laboratory-square.webp when a blog visual needs a stable tracked asset."
     },
     {
+      "id": "character-clay-wire-blank",
+      "title": "Character Clay Wire Blank",
+      "path": "/public/images/routes/character-clay-wire-blank.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 43158,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/character-clay-wire-blank.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "character-linen-paper-blank",
+      "title": "Character Linen Paper Blank",
+      "path": "/public/images/routes/character-linen-paper-blank.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 55112,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/character-linen-paper-blank.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "character-shared-workshop",
+      "title": "Character Shared Workshop",
+      "path": "/public/images/routes/character-shared-workshop-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 211233,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/character-shared-workshop-og.jpg when a social-card visual needs a stable tracked asset."
+    },
+    {
       "id": "craft-fragment-studio",
       "title": "Craft Fragment Studio",
       "path": "/public/images/routes/craft-fragment-studio-hero.webp",
@@ -29369,6 +29446,32 @@
         "craft"
       ],
       "swapHint": "Use /public/images/routes/craft-fragment-studio-square.webp when a craft visual needs a stable tracked asset."
+    },
+    {
+      "id": "craft-threaded-page-study",
+      "title": "Craft Threaded Page Study",
+      "path": "/public/images/routes/craft-threaded-page-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 100766,
+      "role": "image",
+      "concepts": [
+        "craft"
+      ],
+      "swapHint": "Use /public/images/routes/craft-threaded-page-study.webp when a craft visual needs a stable tracked asset."
+    },
+    {
+      "id": "craft-vellum-canopy",
+      "title": "Craft Vellum Canopy",
+      "path": "/public/images/routes/craft-vellum-canopy-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 80468,
+      "role": "social-card",
+      "concepts": [
+        "craft"
+      ],
+      "swapHint": "Use /public/images/routes/craft-vellum-canopy-og.jpg when a craft visual needs a stable tracked asset."
     },
     {
       "id": "color-resonance-swirl-source",
@@ -29447,6 +29550,31 @@
         "design"
       ],
       "swapHint": "Use /public/images/routes/design/color-resonance-swirl-source-thumb.webp when a design visual needs a stable tracked asset."
+    },
+    {
+      "id": "fermentation-living-jar",
+      "title": "Fermentation Living Jar",
+      "path": "/public/images/routes/fermentation-living-jar-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 114165,
+      "role": "social-card",
+      "concepts": [
+        "food",
+        "material-practice"
+      ],
+      "swapHint": "Use /public/images/routes/fermentation-living-jar-og.jpg when a food / material-practice visual needs a stable tracked asset."
+    },
+    {
+      "id": "film-optics-workbench",
+      "title": "Film Optics Workbench",
+      "path": "/public/images/routes/film-optics-workbench-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 152105,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/film-optics-workbench-og.jpg when a social-card visual needs a stable tracked asset."
     },
     {
       "id": "home-workbench-atlas",
@@ -29844,6 +29972,17 @@
       "swapHint": "Use /public/images/routes/home/occasion-threshold-field-source-thumb.webp when a site-design / route-architecture / home visual needs a stable tracked asset."
     },
     {
+      "id": "hypermedia-paper-paths",
+      "title": "Hypermedia Paper Paths",
+      "path": "/public/images/routes/hypermedia-paper-paths-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 177873,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/hypermedia-paper-paths-og.jpg when a social-card visual needs a stable tracked asset."
+    },
+    {
       "id": "math-signal-field",
       "title": "Math Signal Field",
       "path": "/public/images/routes/math-signal-field-hero.webp",
@@ -29875,6 +30014,138 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/routes/math-signal-field-square.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-action-character-study",
+      "title": "Operator Action Character Study",
+      "path": "/public/images/routes/operator-action-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 39496,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-action-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-ascension-character-study",
+      "title": "Operator Ascension Character Study",
+      "path": "/public/images/routes/operator-ascension-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 30894,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-ascension-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-configuration-character-study",
+      "title": "Operator Configuration Character Study",
+      "path": "/public/images/routes/operator-configuration-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 33842,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-configuration-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-ground-character-study",
+      "title": "Operator Ground Character Study",
+      "path": "/public/images/routes/operator-ground-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 35644,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-ground-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-measure-character-study",
+      "title": "Operator Measure Character Study",
+      "path": "/public/images/routes/operator-measure-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 39698,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-measure-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-perspective-character-study",
+      "title": "Operator Perspective Character Study",
+      "path": "/public/images/routes/operator-perspective-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 32734,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-perspective-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-potential-character-study",
+      "title": "Operator Potential Character Study",
+      "path": "/public/images/routes/operator-potential-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 35618,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-potential-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-subject-character-study",
+      "title": "Operator Subject Character Study",
+      "path": "/public/images/routes/operator-subject-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 46224,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-subject-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-substrate-character-study",
+      "title": "Operator Substrate Character Study",
+      "path": "/public/images/routes/operator-substrate-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 39642,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-substrate-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-value-character-study",
+      "title": "Operator Value Character Study",
+      "path": "/public/images/routes/operator-value-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 40252,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-value-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-vibration-character-study",
+      "title": "Operator Vibration Character Study",
+      "path": "/public/images/routes/operator-vibration-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 40376,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-vibration-character-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operator-wonder-character-study",
+      "title": "Operator Wonder Character Study",
+      "path": "/public/images/routes/operator-wonder-character-study.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 39090,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/operator-wonder-character-study.webp when a image visual needs a stable tracked asset."
     },
     {
       "id": "boonhonk-machine-prop-source",
@@ -30021,6 +30292,35 @@
       "swapHint": "Use /public/images/routes/recipes/traveling-pantry-machine-source-thumb.webp when a thumbnail visual needs a stable tracked asset."
     },
     {
+      "id": "rpg-wednesday-shared-map",
+      "title": "Rpg Wednesday Shared Map",
+      "path": "/public/images/routes/rpg-wednesday-shared-map-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 179200,
+      "role": "social-card",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/routes/rpg-wednesday-shared-map-og.jpg when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "site-design-color-planes",
+      "title": "Site Design Color Planes",
+      "path": "/public/images/routes/site-design-color-planes-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 135877,
+      "role": "social-card",
+      "concepts": [
+        "design"
+      ],
+      "swapHint": "Use /public/images/routes/site-design-color-planes-og.jpg when a design visual needs a stable tracked asset."
+    },
+    {
       "id": "site-design-resonance",
       "title": "Site Design Resonance",
       "path": "/public/images/routes/site-design-resonance-hero.webp",
@@ -30060,6 +30360,19 @@
       "swapHint": "Use /public/images/routes/site-design-resonance-square.webp when a design visual needs a stable tracked asset."
     },
     {
+      "id": "software-node-field",
+      "title": "Software Node Field",
+      "path": "/public/images/routes/software-node-field-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 107599,
+      "role": "social-card",
+      "concepts": [
+        "software"
+      ],
+      "swapHint": "Use /public/images/routes/software-node-field-og.jpg when a software visual needs a stable tracked asset."
+    },
+    {
       "id": "software-parser-weather",
       "title": "Software Parser Weather",
       "path": "/public/images/routes/software-parser-weather-hero.webp",
@@ -30097,6 +30410,17 @@
         "software"
       ],
       "swapHint": "Use /public/images/routes/software-parser-weather-square.webp when a software visual needs a stable tracked asset."
+    },
+    {
+      "id": "spwashi-creator-share",
+      "title": "Creator Share",
+      "path": "/public/images/routes/spwashi-creator-share-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 101485,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/spwashi-creator-share-og.jpg when a social-card visual needs a stable tracked asset."
     },
     {
       "id": "topics-atlas-register",

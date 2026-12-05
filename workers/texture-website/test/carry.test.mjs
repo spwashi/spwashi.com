@@ -89,6 +89,17 @@ test('every material has an image Midjourney can fetch: a small PNG whose hash i
   assert.match(readFileSync(path.join(assets, '_headers'), 'utf8'), /^\/\*\.png\n  Cache-Control: public, max-age=86400\n  Cross-Origin-Resource-Policy: cross-origin$/m);
 });
 
+test('new style studies have local previews and externally fetchable reference addresses', () => {
+  for (const key of ['plum-diffusion', 'tidal-enamel']) {
+    const ref = STYLE_REFS[key];
+    assert.match(ref.url, /^https:\/\/texture\.website\/.+-style\.jpg$/);
+    assert.ok(existsSync(path.join(assets, ref.preview.slice(1))), `${key} preview exists`);
+    assert.ok(readFileSync(path.join(assets, ref.preview.slice(1))).length < 10 * 1024);
+    assert.ok(readFileSync(path.join(assets, new URL(ref.url).pathname.slice(1))).length < 200 * 1024);
+  }
+  assert.match(readFileSync(path.join(assets, '_headers'), 'utf8'), /\/\*-style\.jpg\n  Cache-Control: public, max-age=86400\n  Cross-Origin-Resource-Policy: cross-origin\n  Access-Control-Allow-Origin: \*/);
+});
+
 test('the page installs: a manifest, a home-screen mark, and a shell that keeps the vocabulary', () => {
   const manifest = JSON.parse(readFileSync(path.join(assets, 'manifest.webmanifest'), 'utf8'));
   assert.equal(manifest.display, 'standalone');

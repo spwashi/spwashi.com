@@ -1,0 +1,22 @@
+#>asset_metadata
+#:layer #!materials
+
+^"spirit"{
+  whimsy_name: "material-tidal-enamel-study"
+  description: "Overlapping teal enamel fields with fine crazing and warm amber highlights."
+  visual_qualities: "translucent teal, amber glints, fine glaze cracks, layered boundaries"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "responsive material specimen and style reference"
+  dimensions: { width: 1024, height: 576 }
+  formats_available: ["webp"]
+  alt_text: "Overlapping teal enamel fields with fine cracks and amber light at their edges."
+}
+
+^"provenance"{
+  maker: "OpenAI image generation"
+  reference: "Midjourney enamelware and pie crust study from midjourney_session.zip, 304527d0-e1dd-4c92-8f11-2391b4f6b040_2"
+  note: "A new interpretation, not a scan or a seamless tile."
+}

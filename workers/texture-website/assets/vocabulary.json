@@ -159,6 +159,7 @@
         "watercolour wash",
         "gouache",
         "ink bloom",
+        "ink tide",
         "risograph ink",
         "chalk pastel",
         "lacquer",
@@ -220,6 +221,7 @@
         "oil sheen on water",
         "rust bloom",
         "tide ripples in sand",
+        "caustic ripples",
         "crazed mud",
         "soap film",
         "lichen map"
@@ -606,6 +608,12 @@
       "image": "/ink-bloom.png"
     },
     {
+      "word": "ink tide",
+      "slug": "ink-tide",
+      "cls": "pigment",
+      "image": "/ink-tide.png"
+    },
+    {
       "word": "risograph ink",
       "slug": "risograph-ink",
       "cls": "pigment",
@@ -756,6 +764,12 @@
       "image": "/tide-ripples-in-sand.png"
     },
     {
+      "word": "caustic ripples",
+      "slug": "caustic-ripples",
+      "cls": "phenomenon",
+      "image": "/caustic-ripples.png"
+    },
+    {
       "word": "crazed mud",
       "slug": "crazed-mud",
       "cls": "phenomenon",
@@ -812,7 +826,17 @@
       "sodium night",
       "teal stripes",
       "lantern",
-      "verdigris"
+      "verdigris",
+      "plum diffusion",
+      "tidal enamel",
+      "iridescent nacre",
+      "celadon kiln",
+      "obsidian and ember",
+      "aizome indigo",
+      "kintsugi gold",
+      "fez zellige",
+      "oxblood and gilt",
+      "riso coral and teal"
     ],
     "scene": [
       "wall",
@@ -951,6 +975,66 @@
       "#14302b",
       "#3f7f70",
       "#e8f3ee"
+    ],
+    "plum diffusion": [
+      "#292d30",
+      "#806b75",
+      "#c3919a",
+      "#f5ccb0"
+    ],
+    "tidal enamel": [
+      "#0a2932",
+      "#24676a",
+      "#a0804c",
+      "#f1d7a7"
+    ],
+    "iridescent nacre": [
+      "#29394b",
+      "#719b9e",
+      "#e5a49e",
+      "#fae8cc"
+    ],
+    "celadon kiln": [
+      "#202b24",
+      "#60744c",
+      "#b1a875",
+      "#e8dfc5"
+    ],
+    "obsidian and ember": [
+      "#311e23",
+      "#a04f35",
+      "#da9b5c",
+      "#f6dfbd"
+    ],
+    "aizome indigo": [
+      "#202a41",
+      "#596987",
+      "#aaa4ae",
+      "#e6e1d8"
+    ],
+    "kintsugi gold": [
+      "#211f1b",
+      "#826429",
+      "#d2a74a",
+      "#f3e6c1"
+    ],
+    "fez zellige": [
+      "#112838",
+      "#236969",
+      "#71a895",
+      "#e8e4c8"
+    ],
+    "oxblood and gilt": [
+      "#30191d",
+      "#803b36",
+      "#bd8b46",
+      "#f3dfb5"
+    ],
+    "riso coral and teal": [
+      "#1c3541",
+      "#347a78",
+      "#d47d76",
+      "#f9dfc8"
     ]
   },
   "lightFrom": {
@@ -1013,7 +1097,17 @@
       "sodium night": "in sodium orange on night black",
       "teal stripes": "in deep harbor teals up to sea foam",
       "lantern": "in amber lamplight through teal glass",
-      "verdigris": "in verdigris copper greens"
+      "verdigris": "in verdigris copper greens",
+      "plum diffusion": "in plum and moss ink on warm peach paper",
+      "tidal enamel": "in deep teal enamel with amber highlights",
+      "iridescent nacre": "in opal blue, blush and dawn cream",
+      "celadon kiln": "in celadon green and aged parchment",
+      "obsidian and ember": "in oxblood, fired clay and amber",
+      "aizome indigo": "in indigo, lavender grey and pale fibre",
+      "kintsugi gold": "in charcoal and warm gold",
+      "fez zellige": "in deep blue and glazed green",
+      "oxblood and gilt": "in oxblood and aged gilt",
+      "riso coral and teal": "in coral and teal over warm paper"
     },
     "scene": {
       "wall": "for a wall",
@@ -1243,18 +1337,34 @@
     "refracted-glass": {
       "label": "refracted glass",
       "sigil": "~",
-      "url": "https://texture.website/refracted-glass-style.jpg",
       "preview": "/refracted-glass-style.jpg",
-      "sw": 250,
-      "note": "layered teal glass, amber refraction and fine ripples; generated from a metallic wave study"
+      "note": "layered teal glass, amber refraction and fine ripples; generated from a metallic wave study",
+      "url": "https://texture.website/refracted-glass-style.jpg",
+      "sw": 250
     },
     "brass-weave": {
       "label": "brass weave",
       "sigil": "&",
-      "url": "https://texture.website/brass-weave-style.jpg",
       "preview": "/brass-weave-style.jpg",
-      "sw": 250,
-      "note": "indigo and moss textile threaded with aged brass; generated from a brocade study"
+      "note": "indigo and moss textile threaded with aged brass; generated from a brocade study",
+      "url": "https://texture.website/brass-weave-style.jpg",
+      "sw": 250
+    },
+    "plum-diffusion": {
+      "label": "plum diffusion",
+      "sigil": "~",
+      "preview": "/plum-diffusion-preview.webp",
+      "note": "translucent plum and moss ink over peach paper; generated from an ink-bloom study",
+      "url": "https://texture.website/plum-diffusion-style.jpg",
+      "sw": 250
+    },
+    "tidal-enamel": {
+      "label": "tidal enamel",
+      "sigil": "@",
+      "preview": "/tidal-enamel-preview.webp",
+      "note": "layered teal glaze, fine crazing and amber highlights; generated from an enamelware study",
+      "url": "https://texture.website/tidal-enamel-style.jpg",
+      "sw": 250
     },
     "random": {
       "label": "random",

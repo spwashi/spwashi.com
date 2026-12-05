@@ -33,6 +33,62 @@ export const MODE_KEYS = ["scale", "light", "wear", "process"];
 export const DAY_MARKS = ["~", "*", "^", "@", "="];
 export const DEFAULTS = { scale: "close", light: "overcast", wear: "handled", process: "as found", palette: "as drawn", scene: "wall", format: "tile", lens: "none", beat: "none", trace: "none", face: "title", tone: "paper" };
 
+// Starting points, not automatic overrides: a material can invite a treatment
+// while the reader's current composition stays theirs until they choose it.
+const MATERIAL_TREATMENTS = {
+  paper: ["celadon kiln", "overcast", "engraving"], textile: ["aizome indigo", "raking dawn", "relief"],
+  stone: ["obsidian and ember", "raking dawn", "relief"], wood: ["celadon kiln", "lamplight", "as found"],
+  metal: ["verdigris", "raking dawn", "as found"], glass: ["iridescent nacre", "overcast", "as found"],
+  ceramic: ["tidal enamel", "raking dawn", "as found"], pigment: ["plum diffusion", "overcast", "riso"],
+  polymer: ["aizome indigo", "noon", "posterized"], organic: ["celadon kiln", "raking dawn", "as found"],
+  phenomenon: ["iridescent nacre", "overcast", "as found"],
+};
+const MATERIAL_EXCEPTIONS = {
+  "sea-glass": ["tidal enamel", "overcast", "as found"],
+  "stained-glass": ["lantern", "lamplight", "as found"],
+  "ink-tide": ["plum diffusion", "overcast", "as found"],
+  "terracotta": ["obsidian and ember", "raking dawn", "relief"],
+  "moth-wing-scales": ["aizome indigo", "raking dawn", "as found"],
+};
+export function materialTreatment(material) {
+  const treatment = MATERIAL_EXCEPTIONS[material?.slug] ?? MATERIAL_TREATMENTS[material?.cls];
+  if (!treatment) return null;
+  const [palette, light, process] = treatment;
+  return { palette, light, process };
+}
+
+/** A public image URL or style code is copied into the prompt, never fetched for the preview. */
+export function customStyleReference(value) {
+  const text = String(value ?? "").trim();
+  if (/^\d{1,20}$/.test(text)) return text;
+  if (!text || /\s/.test(text)) return null;
+  try {
+    const url = new URL(text);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+
+/** Read only supported flags; unrecognized prompt text is left untouched. */
+export function parseMidjourneyInput(value) {
+  const text = String(value ?? "").trim();
+  const direct = customStyleReference(text);
+  if (direct) return { "sref-url": direct, sref: null };
+  const changes = {};
+  const limits = { sw: 1000, stylize: 1000, weird: 3000, chaos: 100, seed: 4294967295 };
+  for (const match of text.matchAll(/(?:^|\s)--(sref|sw|stylize|weird|chaos|seed|v)\s+(\S+)/gi)) {
+    const key = match[1].toLowerCase(), token = match[2];
+    if (key === "sref") {
+      const ref = customStyleReference(token);
+      if (ref) { changes["sref-url"] = ref; changes.sref = null; }
+      else if (token === "random") { changes.sref = "random"; changes["sref-url"] = null; }
+    } else if (key === "v") {
+      if (token === "8.2") changes.v = token;
+    } else if (/^\d+$/.test(token) && Number(token) <= limits[key]) changes[key] = token;
+  }
+  if (/(?:^|\s)--raw(?:\s|$)/i.test(text)) changes.raw = "1";
+  return changes;
+}
+
 /** Physical distance rungs from farthest to closest (matches attention.productions' shot depth). */
 export const SCALE_ORDER = Object.freeze(["far", "room", "arm's length", "close", "macro"]);
 
@@ -102,10 +158,18 @@ export function daily(vocab, day) {
  */
 export function lineOf(state) {
   const [first, ...rest] = state.layers;
-  const inner = rest.reduceRight((acc, { material, mark }) => `${mark}${material.slug}${acc ? `{${acc}}` : ""}`, "");
-  const mode = MODE_KEYS.map((key) => slug(state.ladders[key])).join(", ");
+  const layers = rest.reduceRight((acc, { material, mark }) => `${mark}${material.slug}${acc ? `{${acc}}` : ""}`, "");
+  const traits = Object.entries(state.craft?.values ?? {}).map(([key, value]) => `${key}=${slug(value)}`);
+  const inner = [layers, ...traits].filter(Boolean).join(", ");
+  const extras = ["palette", "lens", "beat", "trace"]
+    .filter((key) => state.ladders[key] && state.ladders[key] !== DEFAULTS[key])
+    .map((key) => `${key}-${slug(state.ladders[key])}`);
+  if (state.params?.sref) extras.push(`study-${slug(state.params.sref)}`);
+  else if (state.params?.srefCustom) extras.push("study-custom");
+  else if (state.localStudySrc) extras.push("study-local");
+  const mode = [...MODE_KEYS.map((key) => slug(state.ladders[key])), ...extras].join(", ");
   const view = state.view && state.view !== "studio" ? `${state.view}@ ` : "";
-  return `${view}${first?.mark ?? ""}${first?.material?.slug ?? "texture"}[${mode}]${inner ? `{${inner}}` : ""}(${slug(state.ladders.scene)})<${slug(state.ladders.format)}>`;
+  return `${view}${first?.mark || state.craft?.profile?.sigil || ""}${first?.material?.slug ?? "texture"}[${mode}]${inner ? `{${inner}}` : ""}(${slug(state.ladders.scene)})<${slug(state.ladders.format)}>`;
 }
 
 /**

@@ -84,3 +84,16 @@ The studio teaches by changing one thing, so its curriculum is its pivots. Read 
   - **Harmonic & modular tile geometry:** Express SVG procedural grid/hatch/stripe/angle ratios (`d`, `s`, `a`, `g`, `w`) and aspect ratios (`16/9`, `3/2`, golden-angle offsets) as reduced integers/convergents alongside free scalars so visual grain parameters share the workbench's `readNumberForm` ratio vocabulary.
 
 Validation: `node --test workers/texture-website/test`, `npm run check:workers`, `npm run check:local`; a local preview of each slice before deploy, which is the creator's call.
+
+
+## Reference-to-material pass — 2026-12-03
+
+- Public goal: carry the reviewed ink-bloom and enamel references into selectable style references, palettes, and distinct seamless material sketches.
+- Scope: texture vocabulary and raster generator, generated worker assets, responsive material specimens on Home, the material guide, and the prompt bench, and focused validation.
+- Validation: worker carry check and tests; image paths and responsive dimensions; site local checks. Existing folio scans remain the default elsewhere.
+
+## Material craft and reference studio — 2026-12-03
+
+- Goal: give each material craft handles that affect its prompt, expression and optical approximation; keep room themes separate from palette grading.
+- Surface: texture craft, palette, local study library and shared attention palette carry. Local study files remain in the browser and are removable; public style URLs are explicit.
+- Validation: worker carry and tests, parser checks across the material catalog, local ZIP verification, browser design probe and local repository checks.

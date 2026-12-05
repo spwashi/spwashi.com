@@ -78,12 +78,14 @@ export function gradientMapMarkup(stops, attrs = "") {
  * A palette as a gradient map: perceptual Rec.709 luminance stretched to reach
  * both ink extremes, then mapped across the palette's stops.
  */
-export function paletteMarkup(stops) {
+export function paletteMarkup(stops, mix = 1) {
   if (!stops?.length) return "";
+  const amount = Math.max(0, Math.min(1, Number.isFinite(mix) ? mix : 1));
   const luma = "0.2126 0.7152 0.0722 0 0";
-  return `<feColorMatrix type="matrix" values="${luma} ${luma} ${luma} 0 0 0 1 0"/>`
+  return `<feGaussianBlur stdDeviation="0" result="paletteSource"/><feColorMatrix type="matrix" values="${luma} ${luma} ${luma} 0 0 0 1 0"/>`
     + `<feComponentTransfer>${["R", "G", "B"].map((c) => `<feFunc${c} type="linear" slope="1.38" intercept="-0.16"/>`).join("")}</feComponentTransfer>`
-    + gradientMapMarkup(stops);
+    + gradientMapMarkup(stops, 'result="paletteMapped"')
+    + `<feComposite in="paletteMapped" in2="paletteSource" operator="arithmetic" k1="0" k2="${amount}" k3="${1 - amount}" k4="0"/>`;
 }
 
 const linearStretch = (slope, intercept, attrs = "") =>
@@ -191,7 +193,7 @@ export function buildFilterMarkup(state, palettes = {}, lightFrom = {}) {
 
   // Stage 4 & 5: print/optical process + optional palette gradient map.
   const proc = processMarkup(state.ladders.process, L, seed);
-  const pal = paletteMarkup(palettes[state.ladders.palette]);
+  const pal = paletteMarkup(palettes[state.ladders.palette], state.paletteMix);
 
   return `${noiseNode}\n${wornNode}\n${heightNodes}\n${lightingNodes}${proc ? `\n${proc}` : ""}${pal ? `\n${pal}` : ""}`;
 }

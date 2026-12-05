@@ -16,6 +16,7 @@ import { CLASSES, FORMATS, LADDERS, LIGHT_FROM, MATERIALS, NEAR, PALETTES, PHRAS
 import { DEFAULTS } from "./assets/daily.js";
 import { TILE, materialPng } from "./src/raster.js";
 import { PRACTICES } from "./src/practices.js";
+import { STUDIES } from "./src/studies.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
@@ -129,7 +130,7 @@ const PAGE = `<!doctype html>
   <script src="/text-scale-head.js"></script>
   <link rel="modulepreload" id="text-pinch" href="${PINCH_TEXT}">
   <!-- The studio's module graph and its vocabulary, asked for with the page instead of one after another (the picture waits on both). -->
-  ${["/texture.js", "/daily.js", "/filters.js", "/shader.js", "/lib/near-word.js", "/pinch.js", "/clean-still.js", "/slot-scrub.js", "/set-ring.js", "/text-scale.js"].map((href) => `<link rel="modulepreload" href="${href}">`).join("\n  ")}
+  ${["/texture.js", "/daily.js", "/craft.js", "/study-library.js", "/studies.js", "/filters.js", "/shader.js", "/lib/near-word.js", "/pinch.js", "/clean-still.js", "/slot-scrub.js", "/set-ring.js", "/text-scale.js"].map((href) => `<link rel="modulepreload" href="${href}">`).join("\n  ")}
   <link rel="preload" href="/vocabulary.json" as="fetch" crossorigin>
   <script type="module" src="/texture.js"></script>
 </head>
@@ -233,7 +234,7 @@ const MANIFEST = `${JSON.stringify({
  * cache named for their own hashes, so a deploy that leaves the images alone
  * leaves the kept copies alone; the page asks for all of them once it is idle.
  */
-const SHELL = ["/", "/fonts.css", ...PEER_FONTS.map((f) => `/fonts/${f.file}`), "/texture.css", "/texture.js", "/daily.js", "/filters.js", "/shader.js", "/lib/near-word.js", ...SET_FILES.map((file) => `/${file}`), PINCH_TEXT, "/vocabulary.json", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
+const SHELL = ["/", "/fonts.css", ...PEER_FONTS.map((f) => `/fonts/${f.file}`), "/texture.css", "/texture.js", "/daily.js", "/craft.js", "/study-library.js", "/studies.js", "/filters.js", "/shader.js", "/lib/near-word.js", ...SET_FILES.map((file) => `/${file}`), PINCH_TEXT, "/vocabulary.json", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
 
 function serviceWorker(version, picturesVersion) {
   return `// Written by workers/texture-website/carry.mjs. The day's picture is chosen in the page, so this shell opens it with no network.
@@ -335,6 +336,7 @@ export async function carried() {
     ...shared,
     ["fonts.css", `${peerFontFaces("/fonts/")}\n`],
     ["vocabulary.json", `${JSON.stringify(vocabulary, null, 2)}\n`],
+    ["studies.js", `// Generated from src/studies.js.\nexport const STUDY_INGREDIENTS = ${JSON.stringify(STUDIES.map((item) => ({ ...item, src: `/${item.id}-style.jpg` })), null, 2)};\n`],
     ["index.html", PAGE],
     ["llms.txt", LLMS],
     ["robots.txt", "User-agent: *\nAllow: /\n"],
@@ -353,7 +355,7 @@ export async function carriedShell() {
   for (const [name, size] of [["icon-192.png", 192], ["icon-512.png", 512], ["icon-maskable-512.png", 512]]) {
     hash.update(assertIconPng(await readFile(path.join(ASSETS, name)), size, name));
   }
-  for (const name of ["texture.css", "texture.js", "daily.js"]) hash.update(await readFile(path.join(ASSETS, name)));
+  for (const name of ["texture.css", "texture.js", "daily.js", "craft.js", "study-library.js", "filters.js", "shader.js"]) hash.update(await readFile(path.join(ASSETS, name)));
   return [...files, ["sw.js", serviceWorker(hash.digest("hex").slice(0, 12), pictures)]];
 }
 

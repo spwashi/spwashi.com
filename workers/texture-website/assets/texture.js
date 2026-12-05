@@ -1,7 +1,9 @@
 // texture.website: a studio for building material prompts. The address is the
 import { mountCleanStill } from "/clean-still.js";
 import { bindSlotScrub } from "/slot-scrub.js";
-import { DAY_KEYS, MODE_KEYS, daily, dayNumber, isoOf, laddersFor, lightFromVector, lineOf, mix, slug, stepScale } from "/daily.js";
+import { DAY_KEYS, MODE_KEYS, daily, dayNumber, isoOf, laddersFor, lightFromVector, lineOf, materialTreatment, mix, parseMidjourneyInput, slug, stepScale } from "/daily.js";
+import { craftFor, craftGradients, craftValues } from "/craft.js";
+import { deleteStudy, exportStudy, listStudies, prepareStudy, saveStudy } from "/study-library.js";
 import { buildFilterMarkup } from "/filters.js";
 import { SHADER_DEFAULTS, STUDY_INGREDIENTS, createStageShader, gradientPhrases, readShaderGradients, studySrcFor } from "/shader.js";
 import { nearWord, readNote } from "/lib/near-word.js";
@@ -93,14 +95,20 @@ function stateOf(url, vocab) {
   const sref = rawSref && vocab.styleRefs && rawSref in vocab.styleRefs ? rawSref : null;
   const rawPosture = slug(q.get("posture") ?? "");
   const posture = rawPosture && vocab.postures && rawPosture in vocab.postures ? rawPosture : null;
-  const gradients = readShaderGradients(q, Boolean(sref));
+  const layers = read.length ? read : daily(vocab, dayNumber(day));
+  const profile = craftFor(layers[0]?.material);
+  const craft = profile ? { profile, values: craftValues(profile, q) } : null;
+  const baseGradients = readShaderGradients(q, Boolean(sref));
+  const gradients = craftGradients(profile, craft?.values, baseGradients);
+  const srefCustom = parseMidjourneyInput(q.get("sref-url"))["sref-url"] ?? null;
+  const mix = Number.parseFloat(q.get("palMix") ?? "1");
   return {
-    day, ladders, view, posture, gradients,
-    params: { chaos: num("chaos", 0, 100), weird: num("weird", 0, 3000), stylize: num("stylize", 0, 1000), seed: num("seed", 0, 4294967295), sw: num("sw", 0, 1000), raw: q.has("raw"), v82: q.get("v") === "8.2", sref },
+    day, ladders, view, posture, gradients, baseGradients, craft, paletteMix: Number.isFinite(mix) ? Math.max(0, Math.min(1, mix)) : 1,
+    params: { chaos: num("chaos", 0, 100), weird: num("weird", 0, 3000), stylize: num("stylize", 0, 1000), seed: num("seed", 0, 4294967295), sw: num("sw", 0, 1000), raw: q.has("raw"), v82: q.get("v") === "8.2", sref, srefCustom },
     perm: q.get("perm") in vocab.ladders ? q.get("perm") : null,
     weigh: q.has("weigh"),
     exclude: (q.get("exclude") ?? "").replace(/[^a-z0-9 -]+/gi, "").trim().slice(0, 40),
-    layers: read.length ? read : daily(vocab, dayNumber(day)),
+    layers,
     byDay, reads,
     say: (q.get("say") ?? "").slice(0, 140), as: q.get("as") ?? ".",
     // Where the light falls from, set with attention.productions' lamp; none keeps the light word's own direction.
@@ -136,9 +144,10 @@ function anatomy(vocab, state) {
     return `{${[0, 1, 2, 3].map((i) => p[key][words[(start + i) % words.length]]).join(", ")}}`;
   };
   const lit = (word) => [phrase("light", word), vocab.lightFrom?.[state.from]?.says].filter(Boolean).join(" ");
-  const subject = state.weigh && state.layers.length > 1
+  const materialSubject = state.weigh && state.layers.length > 1
     ? state.layers.map(({ material }, i) => `${material.word}::${i ? 1 : 2}`).join(" ")
     : sentence(vocab, state.layers);
+  const subject = [materialSubject, ...Object.entries(state.craft?.values ?? {}).map(([key, value]) => `${value} ${key}`)].join(", ");
   const posturePhrase = [state.posture ? vocab.postures?.[state.posture]?.phrase ?? "" : "", ...gradientPhrases(state.gradients ?? SHADER_DEFAULTS)].filter(Boolean).join(", ");
   // The palette is a look, so every view names it when it is set.
   if (state.view === "minimalist") return [["subject", `${vocab.formats[format].lead} ${subject}`], ["light", lit(light)], ["posture", posturePhrase], ["palette", p.palette?.[palette] ?? ""]];
@@ -155,6 +164,7 @@ function anatomy(vocab, state) {
 
 /** Resolve the active --sref URL and style weight (or empty when none selected). */
 function resolveSref(vocab, state) {
+  if (state.params.srefCustom) return { url: state.params.srefCustom, sw: state.params.sw ?? 250 };
   const key = state.params.sref;
   if (!key || !vocab.styleRefs?.[key]) return { url: "", sw: 250 };
   const ref = vocab.styleRefs[key];
@@ -208,8 +218,9 @@ function spwLayersNode(layers) {
 }
 
 function spwSlotButton(vocab, state, key, onStep) {
-  const words = vocab.ladders[key];
-  const current = state.ladders[key];
+  const craftKey = key.startsWith("craft-") ? key.slice(6) : null;
+  const words = craftKey ? state.craft.profile.dimensions.find((dim) => dim.key === craftKey).words : vocab.ladders[key];
+  const current = craftKey ? state.craft.values[craftKey] : state.ladders[key];
   const idx = Math.max(0, words.indexOf(current));
   const btn = node("button", {
     type: "button",
@@ -253,16 +264,19 @@ function spwLineNode(vocab, state, onStep, onCycleView) {
   personaBtn.addEventListener("click", () => onCycleView?.());
   parts.push(personaBtn, " ");
   parts.push(
-    node("span", { class: "spw-op", "data-op": OP_KIND[first.mark] || "potential" }, [first.mark]),
+    node("span", { class: "spw-op", "data-op": OP_KIND[first.mark || state.craft?.profile.sigil] || "potential" }, [first.mark || state.craft?.profile.sigil || ""]),
     node("span", { class: "spw-word" }, [first.material.slug]),
     node("span", { class: "spw-br", "data-op": "mode" }, ["["]),
     ...MODE_KEYS.flatMap((key, i) => [i ? node("span", { class: "spw-sep" }, [", "]) : "", spwSlotButton(vocab, state, key, onStep)]),
+    ...["palette", "lens", "beat", "trace"].filter((key) => state.ladders[key] && !["none", "as drawn"].includes(state.ladders[key])).flatMap((key) => [", ", `${key}-`, spwSlotButton(vocab, state, key, onStep)]),
+    ...(state.params.sref ? [`, study-${slug(state.params.sref)}`] : state.params.srefCustom ? [", study-custom"] : state.localStudySrc ? [", study-local"] : []),
     node("span", { class: "spw-br", "data-op": "mode" }, ["]"]),
   );
-  if (rest.length) {
+  if (rest.length || state.craft) {
     parts.push(
       node("span", { class: "spw-br", "data-op": "direction" }, ["{"]),
       ...spwLayersNode(rest),
+      ...Object.entries(state.craft?.values ?? {}).flatMap(([key], i) => [rest.length || i ? ", " : "", `${key}=`, spwSlotButton(vocab, state, `craft-${key}`, onStep)]),
       node("span", { class: "spw-br", "data-op": "direction" }, ["}"]),
     );
   }
@@ -344,28 +358,30 @@ function drawStage(vocab, state, stageGl = null) {
 }
 
 /** Tactile Midjourney study ingredients & 4 continuous optical gradient sliders (live at 60fps in WebGL). */
-function drawShaderConsole(vocab, state, url, stageGl, onCommit) {
+function drawShaderConsole(vocab, state, url, stageGl, onCommit, library) {
   const host = $(".shader-console");
   if (!host) return;
   host.hidden = false;
-  const g = state.gradients ?? SHADER_DEFAULTS;
+  const g = state.baseGradients ?? SHADER_DEFAULTS;
   const hasStudy = Boolean(studySrcFor(vocab, state));
   const activeSref = state.params.sref ?? "";
 
   const studyStrip = node("div", { class: "study-strip", role: "group", "aria-label": "Midjourney study ingredients" }, [
     node("span", { class: "key" }, ["study"]),
     ...STUDY_INGREDIENTS.map((study) => {
-      const pressed = activeSref === study.id;
+      const pressed = !library.active && activeSref === study.id;
       const btn = node("button", { type: "button", class: "study-pill", "aria-pressed": String(pressed), title: `${study.note} (infuse into stage + --sref)` }, [
         node("img", { src: study.preview, alt: "", width: 24, height: 24, loading: "lazy" }),
         node("span", {}, [study.label]),
       ]);
       btn.addEventListener("click", () => {
+        library.clear();
         if (pressed) {
           url.searchParams.delete("sref");
           url.searchParams.delete("infuse");
         } else {
           url.searchParams.set("sref", study.id);
+          url.searchParams.delete("sref-url");
           if (!url.searchParams.has("infuse") || Number(url.searchParams.get("infuse")) <= 0) {
             url.searchParams.set("infuse", "0.55");
           }
@@ -375,12 +391,31 @@ function drawShaderConsole(vocab, state, url, stageGl, onCommit) {
       return btn;
     }),
   ]);
+  const file = node("input", { type: "file", accept: "image/png,image/jpeg,image/webp", class: "study-file", "aria-label": "Add a local render" });
+  file.addEventListener("change", () => { if (file.files?.[0]) library.add(file.files[0]); });
+  const local = node("div", { class: "local-studies" }, [
+    node("label", { class: "study-add" }, ["+ add render", file]),
+    ...library.items.map((item) => node("span", { class: "local-study" }, [
+      node("button", { type: "button", "aria-pressed": String(item.id === library.active?.id), onclick: () => library.select(item.id) }, [item.name]),
+      node("button", { type: "button", "aria-label": `Remove ${item.name}`, onclick: () => library.remove(item.id) }, ["×"]),
+    ])),
+    node("p", { class: "dock-note", role: "status" }, [library.message || "Images stay in this browser. Drop or paste an image to add it; remove it here."]),
+    ...(library.active ? [node("button", { type: "button", onclick: () => library.usePalette() }, ["Use colors from render"]), node("button", { type: "button", onclick: () => library.export() }, ["Export study pack"]) ] : []),
+  ]);
+  const modes = node("div", { class: "study-modes", role: "group", "aria-label": "How the study meets the texture" }, [
+    ...["infuse", "relight", "blend"].map((mode) => node("button", { type: "button", "aria-pressed": String(state.studyMode === mode), onclick: () => { url.searchParams.set("study-mode", mode); onCommit(); } }, [mode])),
+  ]);
 
+  const labels = {
+    kintsugi: ["seam depth", "gold sheen", "glaze breath"],
+    "stained-glass": ["came relief", "glass luster", "caustic drift"],
+    "suminagashi-marbling": ["paper tooth", "wet sheen", "water drift"],
+  }[state.layers[0]?.material?.slug] ?? ["relief", "luster", "drift"];
   const sliders = [
     { key: "infuse", label: "infusion", value: hasStudy ? g.infuse : 0, dim: !hasStudy, title: "Blend Midjourney study optics into the material (syncs --sw)" },
-    { key: "relief", label: "relief", value: g.relief, dim: false, title: "Continuous normal-map depth from flat honed to deeply sculpted" },
-    { key: "luster", label: "luster", value: g.luster, dim: false, title: "Continuous sheen from dry chalk matte to iridescent glaze" },
-    { key: "drift", label: "drift", value: g.drift, dim: false, title: "Subtle living caustic shimmer and parallax breath" },
+    { key: "relief", label: labels[0], value: g.relief, dim: false, title: "Continuous normal-map depth from flat honed to deeply sculpted" },
+    { key: "luster", label: labels[1], value: g.luster, dim: false, title: "Continuous sheen from dry chalk matte to iridescent glaze" },
+    { key: "drift", label: labels[2], value: g.drift, dim: false, title: "Subtle living caustic shimmer and parallax breath" },
   ];
 
   const grid = node("div", { class: "gradient-grid" }, sliders.map((s) => {
@@ -403,7 +438,7 @@ function drawShaderConsole(vocab, state, url, stageGl, onCommit) {
         onCommit();
         return;
       }
-      stageGl?.setLiveGradients({ [s.key]: v });
+      stageGl?.setLiveGradients(craftGradients(state.craft?.profile, state.craft?.values, { ...g, [s.key]: v }));
     });
     input.addEventListener("change", () => {
       const v = Number(input.value);
@@ -420,7 +455,11 @@ function drawShaderConsole(vocab, state, url, stageGl, onCommit) {
     ]);
   }));
 
-  host.replaceChildren(studyStrip, grid);
+  const mixOut = node("output", {}, [`${Math.round(state.paletteMix * 100)}%`]);
+  const mixInput = node("input", { type: "range", min: "0", max: "1", step: "0.01", value: String(state.paletteMix), "aria-label": "Palette intensity" });
+  mixInput.addEventListener("input", () => { const value = Number(mixInput.value); mixOut.textContent = `${Math.round(value * 100)}%`; stageGl?.setPaletteMix(value); });
+  mixInput.addEventListener("change", () => { url.searchParams.set("palMix", Number(mixInput.value).toFixed(2)); onCommit(); });
+  host.replaceChildren(studyStrip, local, modes, grid, node("label", { class: "gradient-field palette-mix" }, [node("span", {}, ["palette mix"]), mixInput, mixOut]));
 }
 
 /* ── the slide, the ladders, the prompts ─────────────────────── */
@@ -539,25 +578,41 @@ function drawLayerBar(vocab, state, url, onUpdate) {
 
 const BANDS = [["look", ["scale", "light", "wear"]], ["make", ["process", "palette", "format", "lens"]], ["use", ["scene"]], ["story", ["beat", "trace"]], ["card", ["face", "tone"]]];
 
-/** The phone's steppers: the day's six looks and the palette. */
-const TUNE_KEYS = [...DAY_KEYS, "palette"];
+/** Each perspective brings its most useful controls to the picture. The studio keeps the complete set. */
+const TUNE_KEYS = {
+  minimalist: ["scale", "light", "palette"],
+  "prompt-engineer": ["scale", "light", "process", "palette", "format", "lens"],
+  "story-designer": ["scene", "beat", "trace", "light", "palette"],
+};
 
 /** One stepper per look. Tap the word to step forward, the mark beside it to step back. */
-function drawTune(vocab, state, set) {
+function drawTune(vocab, state, onStep) {
   const tune = $(".tune");
   if (!tune) return;
   tune.hidden = false;
   const stepper = (key) => {
     const words = vocab.ladders[key];
     const at = Math.max(0, words.indexOf(state.ladders[key]));
-    const go = (dir) => set({ [key]: slug(words[(at + dir + words.length) % words.length]) }, key);
+    const word = node("button", {
+      type: "button", class: "step-word", role: "slider", "data-key": key, "data-step-word": key,
+      "aria-label": key, "aria-valuemin": "0", "aria-valuemax": String(words.length - 1),
+      "aria-valuenow": String(at), "aria-valuetext": state.ladders[key],
+      "aria-describedby": "line-gesture-hint", title: "Drag sideways or tap to change",
+    }, [state.ladders[key]]);
+    bindSlotScrub(word, {
+      selector: ".step-word", commit: "live",
+      onStep: (k, dir) => onStep(k, dir, true, "tune"),
+      onRelease: (k) => onStep(k, 0, false, "tune"),
+      onTap: (k, e) => onStep(k, e.shiftKey ? -1 : 1, false, "tune"),
+      onKey: (k, dir) => onStep(k, dir, false, "tune"),
+    });
     return node("div", { class: "stepper" }, [
       node("span", { class: "key" }, [key]),
-      node("button", { type: "button", "aria-label": `previous ${key}`, onclick: () => go(-1) }, ["‹"]),
-      node("button", { type: "button", class: "step-word", "data-step-word": key, "aria-label": `${key}, ${state.ladders[key]}`, onclick: () => go(1) }, [state.ladders[key]]),
+      node("button", { type: "button", "aria-label": `previous ${key}`, onclick: () => onStep(key, -1, false, "tune") }, ["‹"]),
+      word,
     ]);
   };
-  tune.replaceChildren(...TUNE_KEYS.filter((key) => vocab.ladders[key]).map(stepper));
+  tune.replaceChildren(...(TUNE_KEYS[state.view] ?? [...DAY_KEYS, "palette"]).filter((key) => vocab.ladders[key]).map(stepper));
 }
 
 /**
@@ -565,9 +620,10 @@ function drawTune(vocab, state, set) {
  * without building the page again. Building it again would replace the slot the
  * finger is holding.
  */
-function paintLive(vocab, state, slotKey) {
-  const words = vocab.ladders[slotKey] || [];
-  const current = state.ladders[slotKey];
+function paintLive(vocab, state, slotKey, stageGl) {
+  const craftKey = slotKey.startsWith("craft-") ? slotKey.slice(6) : null;
+  const words = craftKey ? state.craft?.profile.dimensions.find((dim) => dim.key === craftKey)?.words ?? [] : vocab.ladders[slotKey] || [];
+  const current = craftKey ? state.craft?.values[craftKey] : state.ladders[slotKey];
   const idx = Math.max(0, words.indexOf(current));
   for (const btn of document.querySelectorAll(`.spw-slot[data-key="${slotKey}"]`)) {
     btn.textContent = slug(current);
@@ -577,17 +633,18 @@ function paintLive(vocab, state, slotKey) {
   }
   for (const word of document.querySelectorAll(`[data-step-word="${slotKey}"]`)) {
     word.textContent = current;
-    word.setAttribute("aria-label", `${slotKey}, ${current}`);
+    word.setAttribute("aria-valuenow", String(idx));
+    word.setAttribute("aria-valuetext", current);
   }
   const prompt = $(".day-prompt");
   if (prompt) prompt.textContent = prompts(vocab, state).plain;
   const still = $(".still-spw");
   if (still) still.textContent = spwLine(state);
-  drawStage(vocab, state);
+  drawStage(vocab, state, stageGl);
 }
 
 /** The phone panel's sentence, its line, style-ref/posture dock, and actions. The studio holds the rest. */
-function drawPanel(vocab, state, onStep, onCycleView, onParam) {
+function drawPanel(vocab, state, onStep, onCycleView, onParam, stageGl, onPair) {
   const prompt = $(".day-prompt");
   const actions = $(".panel-actions");
   const lineHost = $(".panel-line");
@@ -598,15 +655,15 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam) {
   prompt.textContent = plain;
   if (lineHost && onStep) {
     lineHost.hidden = false;
-    lineHost.replaceChildren(spwLineNode(vocab, state, onStep, onCycleView), node("p", { id: "line-gesture-hint", class: "line-gesture-hint" }, ["Tap a word to step · drag sideways to scrub · use arrow keys"]));
+    lineHost.replaceChildren(spwLineNode(vocab, state, onStep, onCycleView), node("p", { id: "line-gesture-hint", class: "line-gesture-hint" }, ["Drag ↔ to explore · tap for next · arrows to step"]));
   }
   if (dock && onParam && vocab.styleRefs && vocab.postures) {
     dock.hidden = false;
     const srefButtons = [
-      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(!state.params.sref), onclick: () => onParam({ sref: null, sw: null }) }, ["off"]),
+      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(!state.params.sref && !state.params.srefCustom), onclick: () => onParam({ sref: null, "sref-url": null, sw: null }) }, ["off"]),
       ...Object.entries(vocab.styleRefs).map(([key, ref]) => node("button", {
         type: "button", class: "dock-chip", "aria-pressed": String(state.params.sref === key), title: ref.note,
-        onclick: () => onParam({ sref: state.params.sref === key ? null : key }),
+        onclick: () => onParam({ sref: state.params.sref === key ? null : key, "sref-url": null }),
       }, [ref.preview ? node("img", { src: ref.preview, alt: "", width: 28, height: 28, loading: "lazy" }) : "", `${ref.sigil} ${ref.label}`])),
     ];
     const postureButtons = [
@@ -620,7 +677,7 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam) {
     const swSteps = [100, 250, 500, 750];
     const detSeed = (hash(`${spwLine(state)}|${state.posture ?? ""}|${state.params.sref ?? ""}`) % 4294967294) + 1;
     const flagButtons = [
-      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.sw !== null), title: "Cycle --sw style weight", onclick: () => onParam({ sw: String(swSteps[(swSteps.indexOf(curSw) + 1) % swSteps.length]), ...(state.params.sref ? {} : { sref: "self" }) }) }, [`--sw ${curSw}`]),
+      node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.sw !== null), title: "Cycle --sw style weight", onclick: () => onParam({ sw: String(swSteps[(swSteps.indexOf(curSw) + 1) % swSteps.length]), ...(state.params.sref || state.params.srefCustom ? {} : { sref: "self" }) }) }, [`--sw ${curSw}`]),
       node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.raw), title: "Toggle --raw", onclick: () => onParam({ raw: state.params.raw ? null : "1" }) }, ["--raw"]),
       node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.v82), title: "Pin --v 8.2", onclick: () => onParam({ v: state.params.v82 ? null : "8.2" }) }, ["--v 8.2"]),
       node("button", { type: "button", class: "dock-chip", "aria-pressed": String(state.params.seed !== null), title: "Lock deterministic --seed from this material line", onclick: () => onParam({ seed: state.params.seed !== null ? null : String(detSeed) }) }, [state.params.seed !== null ? `--seed ${state.params.seed}` : "--seed"]),
@@ -632,9 +689,31 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam) {
         ...(vocab.styleRefs[state.params.sref].preview ? [" · ", node("a", { href: vocab.styleRefs[state.params.sref].url, target: "_blank", rel: "noopener" }, ["view reference"])] : []),
       ])] : []),
     ]);
+    const material = state.layers[0]?.material;
+    const treatment = materialTreatment(material);
+    const suggestion = treatment ? node("button", {
+      type: "button", class: "material-suggestion", title: `Sets palette, light and process for ${material.word}`,
+      onclick: () => onParam(Object.fromEntries(Object.entries(treatment).map(([key, value]) => [key, slug(value)]))),
+    }, [`Try ${treatment.palette} · ${treatment.light} ↗`]) : "";
+    const craft = state.craft ? node("div", { class: "craft-bar", role: "group", "aria-label": `${material.word} craft` }, [
+      node("span", { class: "key" }, [`${material.word} craft`]),
+      ...state.craft.profile.dimensions.map(({ key }) => node("span", { class: "craft-field" }, [
+        node("span", { class: "craft-label" }, [`${key} `]), spwSlotButton(vocab, state, `craft-${key}`, onStep),
+      ])),
+      ...(state.craft.profile.pairing && !state.layers.some(({ material: item }) => item.slug === state.craft.profile.pairing) ? [node("button", { type: "button", class: "craft-pair", onclick: () => onPair(state.craft.profile.pairing) }, [`pair + ${state.craft.profile.pairing.replaceAll("-", " ")}`])] : []),
+    ]) : "";
+    const refInput = node("input", { type: "text", class: "reference-input", placeholder: "Paste a URL, style code or Midjourney prompt", value: state.params.srefCustom ?? "", "aria-label": "Public Midjourney image URL, style code or prompt" });
+    const refStatus = node("span", { class: "dock-note", role: "status" }, ["Use a public HTTPS image or a numeric style code. External references appear in the prompt, not the preview."]);
+    const refForm = node("form", { class: "reference-form" }, [refInput, node("button", { type: "submit" }, ["use reference"]), refStatus]);
+    refForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const changes = parseMidjourneyInput(refInput.value);
+      if (!Object.keys(changes).length) { refStatus.textContent = "Enter a public HTTPS image URL, numeric style code, or prompt with supported flags."; return; }
+      onParam(changes);
+    });
     const posture = node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["posture"]), ...postureButtons]);
     const flags = node("div", { class: "dock-row" }, [node("span", { class: "dock-label" }, ["mj"]), ...flagButtons]);
-    dock.replaceChildren(...(state.view === "story-designer" ? [posture, references, flags] : [references, posture, flags]));
+    dock.replaceChildren(suggestion, craft, ...(state.view === "story-designer" ? [posture, references, refForm, flags] : [references, refForm, posture, flags]));
   }
   const studio = node("button", {
     type: "button",
@@ -643,7 +722,7 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam) {
     onclick: () => {
       const open = document.body.classList.toggle("studio-open");
       if (!open) window.scrollTo(0, 0);
-      drawStage(vocab, state);
+      drawStage(vocab, state, stageGl);
       // The ladders were drawn while hidden, with no width to centre in; now they have one.
       if (open) centreRungs($(".ladders"));
       studio.setAttribute("aria-pressed", String(open));
@@ -688,7 +767,7 @@ function drawLadders(vocab, state, locks, set) {
     const rungs = words.map((word) => node("button", {
       type: "button", role: "radio", tabIndex: word === state.ladders[key] ? 0 : -1,
       "aria-checked": String(word === state.ladders[key]), onclick: () => set({ [key]: slug(word) }),
-    }, [word]));
+    }, [key === "palette" && vocab.palettes[word] ? node("span", { class: "palette-ribbon", "aria-hidden": "true" }, vocab.palettes[word].map((color) => { const stop = node("i"); stop.style.backgroundColor = color; return stop; })) : "", word]));
     const group = node("div", { class: "rungs", role: "radiogroup", "aria-label": key }, rungs);
     group.addEventListener("keydown", (event) => {
       const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
@@ -1111,14 +1190,89 @@ async function main() {
   if (url.pathname === "/catalog" || url.pathname === "/catalog/") { $(".slide").hidden = true; $(".card").hidden = true; joinTheSet(null, url); keepOffline(); return; }
   sayArrival(vocab, url);
   const stageGl = createStageShader($(".stage-gl"));
+  let studies = await listStudies().catch(() => []);
+  let activeStudy = null;
+  let activeStudyUrl = "";
+  let studyMessage = "";
+  const activateStudy = (id) => {
+    if (activeStudyUrl) URL.revokeObjectURL(activeStudyUrl);
+    activeStudy = studies.find((item) => item.id === id) ?? null;
+    activeStudyUrl = activeStudy ? URL.createObjectURL(activeStudy.blob) : "";
+    try { if (activeStudy) localStorage.setItem("texture.study", activeStudy.id); else localStorage.removeItem("texture.study"); } catch { /* session still works */ }
+  };
+  try { activateStudy(localStorage.getItem("texture.study")); } catch { /* session starts without a study */ }
+  const library = {
+    get items() { return studies; }, get active() { return activeStudy; }, get message() { return studyMessage; },
+    clear() { activateStudy(null); },
+    select(id) { activateStudy(id); url.searchParams.set("infuse", "0.55"); history.replaceState(null, "", url); render(); },
+    async add(file) {
+      try {
+        if (studies.length >= 12) throw new Error("Remove a study before adding another; the local library holds 12.");
+        const item = await prepareStudy(file);
+        await saveStudy(item);
+        studies = [...studies, item];
+        studyMessage = "Saved in this browser. Local images are not included in shared links.";
+        library.select(item.id);
+      } catch (error) { studyMessage = error.message || "Could not save the image in this browser."; render(); }
+    },
+    async remove(id) {
+      try {
+        await deleteStudy(id);
+        studies = studies.filter((item) => item.id !== id);
+        if (activeStudy?.id === id) activateStudy(null);
+        studyMessage = "Removed from this browser.";
+      } catch { studyMessage = "Could not remove the image from this browser."; }
+      render();
+    },
+    usePalette() { if (activeStudy?.palette?.length) { url.searchParams.set("palette", "from-render"); history.replaceState(null, "", url); render(); } },
+    async export() {
+      try {
+        const pack = await exportStudy(activeStudy);
+        const href = URL.createObjectURL(pack.blob), link = node("a", { href, download: pack.name });
+        link.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
+      } catch (error) { studyMessage = error.message || "Could not export this study."; render(); }
+    },
+  };
   const render = (focusKey) => {
+    if (activeStudy?.palette?.length) {
+      vocab.palettes["from render"] = activeStudy.palette;
+      vocab.phrases.palette["from render"] = "in colors sampled from the local render";
+      if (!vocab.ladders.palette.includes("from render")) vocab.ladders.palette.push("from render");
+    } else {
+      delete vocab.palettes["from render"];
+      delete vocab.phrases.palette["from render"];
+      vocab.ladders.palette = vocab.ladders.palette.filter((word) => word !== "from render");
+    }
     const state = stateOf(url, vocab);
+    state.localStudySrc = activeStudyUrl;
+    state.studyMode = ["infuse", "relight", "blend"].includes(url.searchParams.get("study-mode")) ? url.searchParams.get("study-mode") : "infuse";
     const locks = new Set((url.searchParams.get("lock") ?? "").split(",").filter((key) => key in vocab.ladders));
     document.body.dataset.view = state.view || "studio";
+    const themes = ["adaptive", "atelier", "darkroom", "gallery", "blueprint", "kiln"];
+    let remembered = "";
+    try { remembered = localStorage.getItem("texture.theme") ?? ""; } catch { /* storage may be disabled */ }
+    const theme = themes.includes(url.searchParams.get("theme")) ? url.searchParams.get("theme") : themes.includes(remembered) ? remembered : "adaptive";
+    document.body.dataset.theme = theme;
+    const tint = activeStudy?.palette?.[0] ?? vocab.palettes[materialTreatment(state.layers[0]?.material)?.palette]?.[0];
+    if (theme === "adaptive" && tint) document.body.style.setProperty("--adaptive-accent", `color-mix(in srgb, ${tint} 40%, #111)`);
+    else document.body.style.removeProperty("--adaptive-accent");
+    let themeSelect = $(".theme-select");
+    if (!themeSelect) {
+      themeSelect = node("select", { class: "theme-select", "aria-label": "Studio theme" }, themes.map((name) => node("option", { value: name }, [name])));
+      themeSelect.addEventListener("change", () => {
+        url.searchParams.set("theme", themeSelect.value);
+        try { localStorage.setItem("texture.theme", themeSelect.value); } catch { /* URL still carries the choice */ }
+        history.replaceState(null, "", url);
+        render();
+      });
+      $(".views").append(node("label", { class: "theme-control" }, [node("span", {}, ["room "]), themeSelect]));
+    }
+    themeSelect.value = theme;
     const words = state.byDay ? "" : state.layers.map(({ material, mark }) => `${mark === "?" ? "%3F" : mark}${material.slug}`).join("/");
     for (const link of document.querySelectorAll(".views a")) {
       const key = (link.getAttribute("href").match(/^\/([a-z-]+)@/) ?? [])[1] ?? "";
       link.href = `${key ? `/${key}@` : ""}/${words}${url.search}`;
+      link.title = vocab.views[key]?.says ?? "The full texture studio";
       if (key === state.view) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
     }
     const onDay = (delta) => {
@@ -1127,20 +1281,25 @@ async function main() {
       history.replaceState(null, "", url);
       render();
     };
-    const onSlot = (slotKey, delta, scrubbing) => {
+    const onSlot = (slotKey, delta, scrubbing, source = "slot") => {
       if (delta) {
         const live = stateOf(url, vocab);
-        const words = vocab.ladders[slotKey] || [];
-        const idx = Math.max(0, words.indexOf(live.ladders[slotKey]));
+        const craftKey = slotKey.startsWith("craft-") ? slotKey.slice(6) : null;
+        const words = craftKey ? live.craft?.profile.dimensions.find((dim) => dim.key === craftKey)?.words ?? [] : vocab.ladders[slotKey] || [];
+        const current = craftKey ? live.craft?.values[craftKey] : live.ladders[slotKey];
+        const idx = Math.max(0, words.indexOf(current));
         const next = words[(idx + delta + words.length) % words.length];
         if (next) url.searchParams.set(slotKey, slug(next));
         history.replaceState(null, "", url);
       }
       if (scrubbing && delta) {
-        paintLive(vocab, stateOf(url, vocab), slotKey);
+        const nextState = stateOf(url, vocab);
+        nextState.localStudySrc = activeStudyUrl;
+        nextState.studyMode = state.studyMode;
+        paintLive(vocab, nextState, slotKey, stageGl);
         return;
       }
-      render(`slot:${slotKey}`);
+      render(`${source}:${slotKey}`);
     };
     const onCycleView = () => {
       const viewKeys = ["", ...Object.keys(vocab.views)];
@@ -1153,18 +1312,21 @@ async function main() {
     drawShaderConsole(vocab, state, url, stageGl, () => {
       history.replaceState(null, "", url);
       render();
-    });
+    }, library);
     drawSlide(vocab, state, onDay);
-    drawTune(vocab, state, (change, key) => {
-      for (const [k, value] of Object.entries(change)) url.searchParams.set(k, value);
-      history.replaceState(null, "", url);
-      render(key);
-    });
+    drawTune(vocab, state, onSlot);
     drawPanel(vocab, state, onSlot, onCycleView, (changes) => {
+      if (changes.sref && activeStudy) library.clear();
       for (const [k, value] of Object.entries(changes)) {
         if (value == null) url.searchParams.delete(k);
         else url.searchParams.set(k, value);
       }
+      history.replaceState(null, "", url);
+      render();
+    }, stageGl, (pair) => {
+      const material = vocab.materials.find((item) => item.slug === pair);
+      if (!material) return;
+      writeLayersPath(url, state, [...state.layers, { material, mark: "~" }]);
       history.replaceState(null, "", url);
       render();
     });
@@ -1203,12 +1365,30 @@ async function main() {
       const key = focusKey.slice(5);
       const slots = [...document.querySelectorAll(`.spw-slot[data-key="${key}"]`)];
       (slots.find((el) => el.offsetParent) ?? slots[0])?.focus();
+    } else if (focusKey && focusKey.startsWith("tune:")) {
+      document.querySelector(`.step-word[data-step-word="${focusKey.slice(5)}"]`)?.focus();
     } else if (focusKey) {
       document.querySelector(`.rungs[aria-label="${focusKey}"] [aria-checked="true"]`)?.focus();
     }
   };
   // Split view: the drawn materials left of a line, the tuned picture right of it. Drag across the picture, or use the arrows on the line.
   const stageEl = $(".stage");
+  stageEl.addEventListener("dragover", (event) => { if ([...event.dataTransfer.types].includes("Files")) event.preventDefault(); });
+  stageEl.addEventListener("drop", (event) => { const file = [...event.dataTransfer.files].find((item) => item.type.startsWith("image/")); if (file) { event.preventDefault(); library.add(file); } });
+  document.addEventListener("paste", (event) => {
+    if (event.target.closest?.("input, textarea, [contenteditable=true]")) return;
+    const file = [...(event.clipboardData?.files ?? [])].find((item) => item.type.startsWith("image/"));
+    if (file) { event.preventDefault(); library.add(file); return; }
+    const text = event.clipboardData?.getData("text/plain") ?? "";
+    if (!/(?:^|\s)--(?:sref|sw|stylize|weird|chaos|seed|raw|v)(?:\s|$)/i.test(text)) return;
+    const changes = parseMidjourneyInput(text);
+    if (!Object.keys(changes).length) return;
+    event.preventDefault();
+    for (const [key, value] of Object.entries(changes)) { if (value == null) url.searchParams.delete(key); else url.searchParams.set(key, value); }
+    history.replaceState(null, "", url);
+    studyMessage = "Read the supported Midjourney flags into the studio.";
+    render();
+  });
   const stageHud = $(".stage-hud");
   let stageHudTimer = 0;
   const showStageHud = (text, sticky = false) => {

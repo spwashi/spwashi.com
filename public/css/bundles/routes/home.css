@@ -401,6 +401,39 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   }
 }
 
+/* Two opening studies: keep the folio whole and let the material fill its seat. */
+:where([data-spw-feature="home-kernel-entry"] .home-opening-studies) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  align-items: start;
+  max-inline-size: 32rem;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-opening-studies .home-folio-preview) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  margin: 0;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-opening-studies figure) {
+  max-inline-size: 11rem;
+  aspect-ratio: 4 / 3;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-opening-studies picture) {
+  block-size: 100%;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-opening-studies img) {
+  block-size: 100%;
+  object-fit: contain;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-opening-studies__material img) {
+  object-fit: cover;
+}
+
 /* Inherits the editorial serif from shell/layout.css's shared [data-spw-textual-role="lede"] —
    only the home-specific measure and optical sizing are set here. */
 :where([data-spw-feature="home-kernel-entry"] [data-spw-textual-role="lede"]) {
@@ -589,11 +622,18 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
 
 :where([data-spw-feature="home-kernel-entry"] .home-working-view__intro) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1 1 calc((var(--home-lens-stack) - 100%) * 999);
   align-content: center;
   max-inline-size: 18rem;
   gap: 0.2rem;
   min-width: 0;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-working-view__intro .spw-lens-filter-toggle) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
 
 :where([data-spw-feature="home-kernel-entry"] .home-working-view__intro strong) {
