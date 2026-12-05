@@ -621,6 +621,7 @@
     .floor .line ins, .hand-cards ins { text-decoration: none; background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
     .floor .line-state { margin: .1rem 0 .6rem; text-align: center; color: var(--muted); font: .82rem/1.4 var(--mono); }
     .floor .line-state[data-state="wrote"] { color: var(--fg); font-weight: 600; }
+    .floor .line-state[data-state="refused"] { color: var(--fg); }
     .scale { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem; margin: 0 0 .6rem; }
     .scale .label { flex-basis: 100%; text-align: center; color: var(--muted); font-size: .85rem; }
     .scale button { margin: 0; min-height: 44px; padding: .3rem .85rem; font: .85rem/1.2 var(--mono); }
@@ -725,7 +726,7 @@
     <caption>What can be checked, measured to a tenth of a pixel</caption>
     <tbody><tr data-m="off"><th scope="row">Farthest from rest</th><td>0.0 px: every part is home</td></tr><tr data-m="joint"><th scope="row"><code>seed: water</code></th><td>68.0 px apart, at rest 68.0 px</td></tr><tr data-m="sight"><th scope="row"><code>@rain</code></th><td>a sight line 94.1 px long; <code>rain</code> has moved 0.0 px</td></tr><tr data-m="warm"><th scope="row">Warm now</th><td>nothing: the floor is at rest</td></tr></tbody>
   </table>
-  <p class="axis without-js">With scripts off, this is the line at rest. The hand needs scripts.</p>
+  <p class="axis without-js">With scripts off, this is the line at rest, and a line in the address is not read. The hand needs scripts.</p>
 </section>
 <section class="hands needs-js" aria-labelledby="hands-title">
   <h2 id="hands-title">Three things a hand can do</h2>
@@ -856,10 +857,25 @@ import { parse } from "/parser.js";
   if (!stage) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const NS = "http://www.w3.org/2000/svg";
-  const brought = boot.line;
-  let reading = kit.read(parseLine, brought);
+  // The page is a file (carry-rooms.mjs), so the worker never sees the
+  // address: a line and a share in it are read here, as the worker would.
+  // A line the floor cannot read leaves the one drawn, and says why.
+  const arrived = location.search;
+  const query = new URLSearchParams(arrived);
+  const asked = String(query.get("line") || "").trim().slice(0, boot.limit);
+  const askedReading = asked && asked !== boot.line ? kit.read(parseLine, asked) : null;
+  const brought = askedReading?.ok ? asked : boot.line;
+  let reading = askedReading?.ok ? askedReading : kit.read(parseLine, brought);
   if (!reading.ok) return;
-  let share = boot.share;
+  const shareRadio = (name) => [...document.querySelectorAll('input[name="share"]')].find((radio) => radio.value === name);
+  let share = shareRadio(query.get("share")) ? query.get("share") : boot.share;
+  const checked = shareRadio(share);
+  if (checked) checked.checked = true;
+  if (askedReading?.ok) {
+    document.title = `spw.quest — at rest: ${brought.slice(0, 60)}`;
+    for (const field of document.querySelectorAll('input[name="line"]')) field.value = brought;
+  }
+  for (const field of document.querySelectorAll('form input[type="hidden"][name="share"]')) field.value = share;
   let lay = kit.arrange(reading.tree, { share });
   let sim = kit.world(lay);
   let standing = "0";
@@ -1220,6 +1236,12 @@ import { parse } from "/parser.js";
   redraw();
   lineState();
   controls();
+  if (askedReading && !askedReading.ok) {
+    $("line-state").textContent = `The address brought ${asked.length > 40 ? `${asked.slice(0, 39)}…` : asked}, and the floor cannot read it: ${askedReading.says} This is the opening line.`;
+    $("line-state").dataset.state = "refused";
+    // The address keeps what was brought until the hand changes something.
+    history.replaceState(null, "", `${location.pathname}${arrived}`);
+  }
 })((function fieldKit(data) {
   const W = data.stage.width;
   const CH = 7.25, PILL_H = 26, PILL_PAD = 9, GAP = 8, PAD = 10, TAB = 20, SLACK = 12, JOINT = 14, EDGE = 4, MARGIN = 2;
@@ -1661,7 +1683,7 @@ import { parse } from "/parser.js";
   const nearOf = (mark) => (LAWS.get(mark) || {}).near || "";
 
   return { read, arrange, world, keep, nearOf, paint, draw, measureRows, floorLine, visitorToken, framesOf, frameAt, bodyName, bytes, round, TAB, DT };
-})({"stage":{"width":340,"depth":3,"maxChars":16,"visitorChars":8},"feel":{"spring":90,"passes":4,"damping":0.7,"lean":1.5,"room":10,"reach":70,"shiver":70,"push":24},"laws":[{"sigil":".","does":"settles","says":"its parts rest low","dy":6,"near":"rest lower"},{"sigil":"^","does":"lifts","says":"its parts rest high","dy":-6,"near":"rest higher"},{"sigil":"*","does":"holds","says":"its parts give less to a push and come home fast","stiff":2.6},{"sigil":"~","does":"drifts","says":"its parts give more to a push and come home slowly","stiff":0.3},{"sigil":"@","does":"gathers","says":"its parts rest nearer the middle","gather":0.25,"near":"lean toward it"},{"sigil":"?","does":"opens","says":"its parts rest further apart","gather":-0.25,"near":"lean away from it"},{"sigil":"!","does":"makes room","says":"its parts keep more room around them","room":5}],"operators":[{"sigil":"~","name":"potential"},{"sigil":"?","name":"wonder"},{"sigil":"!","name":"action"},{"sigil":"*","name":"value"},{"sigil":".","name":"ground"},{"sigil":"^","name":"ascension"},{"sigil":"#","name":"vibration"},{"sigil":"@","name":"perspective"},{"sigil":"&","name":"subject"},{"sigil":"=","name":"configuration"},{"sigil":"%","name":"measure"},{"sigil":"$","name":"substrate"}],"types":{"#>":"frame","#:":"layer","#!":"action","#":"vibration",".":"ground","^":"integration","~":"potential","?":"wonder","@":"perspective","*":"value","&":"subject","=":"binding","$":"substrate","%":"normalize","!":"action",">":"concept-edge","\u003c":"concept","(":"scene","[":"mode","{":"direction"},"braces":{"\u003c":"concept","(":"scene","[":"mode","{":"direction"},"shares":{"alike":1,"softer":0.6,"faint":0.3}}), parse, {"line":"garden[care]{seed: water, ^sky{sun, rain}, .bed{soil, @rain}}","share":"softer","defaultShare":"softer","opening":"garden[care]{seed: water, ^sky{sun, rain}, .bed{soil, @rain}}","push":24});
+})({"stage":{"width":340,"depth":3,"maxChars":16,"visitorChars":8},"feel":{"spring":90,"passes":4,"damping":0.7,"lean":1.5,"room":10,"reach":70,"shiver":70,"push":24},"laws":[{"sigil":".","does":"settles","says":"its parts rest low","dy":6,"near":"rest lower"},{"sigil":"^","does":"lifts","says":"its parts rest high","dy":-6,"near":"rest higher"},{"sigil":"*","does":"holds","says":"its parts give less to a push and come home fast","stiff":2.6},{"sigil":"~","does":"drifts","says":"its parts give more to a push and come home slowly","stiff":0.3},{"sigil":"@","does":"gathers","says":"its parts rest nearer the middle","gather":0.25,"near":"lean toward it"},{"sigil":"?","does":"opens","says":"its parts rest further apart","gather":-0.25,"near":"lean away from it"},{"sigil":"!","does":"makes room","says":"its parts keep more room around them","room":5}],"operators":[{"sigil":"~","name":"potential"},{"sigil":"?","name":"wonder"},{"sigil":"!","name":"action"},{"sigil":"*","name":"value"},{"sigil":".","name":"ground"},{"sigil":"^","name":"ascension"},{"sigil":"#","name":"vibration"},{"sigil":"@","name":"perspective"},{"sigil":"&","name":"subject"},{"sigil":"=","name":"configuration"},{"sigil":"%","name":"measure"},{"sigil":"$","name":"substrate"}],"types":{"#>":"frame","#:":"layer","#!":"action","#":"vibration",".":"ground","^":"integration","~":"potential","?":"wonder","@":"perspective","*":"value","&":"subject","=":"binding","$":"substrate","%":"normalize","!":"action",">":"concept-edge","\u003c":"concept","(":"scene","[":"mode","{":"direction"},"braces":{"\u003c":"concept","(":"scene","[":"mode","{":"direction"},"shares":{"alike":1,"softer":0.6,"faint":0.3}}), parse, {"line":"garden[care]{seed: water, ^sky{sun, rain}, .bed{soil, @rain}}","share":"softer","defaultShare":"softer","opening":"garden[care]{seed: water, ^sky{sun, rain}, .bed{soil, @rain}}","push":24,"limit":200});
 </script>
   <script>(function registerShell() {
   if (!("serviceWorker" in navigator)) return;

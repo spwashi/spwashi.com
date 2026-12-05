@@ -539,10 +539,25 @@ function liveField(kit, parseLine, boot) {
   if (!stage) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const NS = "http://www.w3.org/2000/svg";
-  const brought = boot.line;
-  let reading = kit.read(parseLine, brought);
+  // The page is a file (carry-rooms.mjs), so the worker never sees the
+  // address: a line and a share in it are read here, as the worker would.
+  // A line the floor cannot read leaves the one drawn, and says why.
+  const arrived = location.search;
+  const query = new URLSearchParams(arrived);
+  const asked = String(query.get("line") || "").trim().slice(0, boot.limit);
+  const askedReading = asked && asked !== boot.line ? kit.read(parseLine, asked) : null;
+  const brought = askedReading?.ok ? asked : boot.line;
+  let reading = askedReading?.ok ? askedReading : kit.read(parseLine, brought);
   if (!reading.ok) return;
-  let share = boot.share;
+  const shareRadio = (name) => [...document.querySelectorAll('input[name="share"]')].find((radio) => radio.value === name);
+  let share = shareRadio(query.get("share")) ? query.get("share") : boot.share;
+  const checked = shareRadio(share);
+  if (checked) checked.checked = true;
+  if (askedReading?.ok) {
+    document.title = `spw.quest — at rest: ${brought.slice(0, 60)}`;
+    for (const field of document.querySelectorAll('input[name="line"]')) field.value = brought;
+  }
+  for (const field of document.querySelectorAll('form input[type="hidden"][name="share"]')) field.value = share;
   let lay = kit.arrange(reading.tree, { share });
   let sim = kit.world(lay);
   let standing = "0";
@@ -903,6 +918,12 @@ function liveField(kit, parseLine, boot) {
   redraw();
   lineState();
   controls();
+  if (askedReading && !askedReading.ok) {
+    $("line-state").textContent = `The address brought ${asked.length > 40 ? `${asked.slice(0, 39)}…` : asked}, and the floor cannot read it: ${askedReading.says} This is the opening line.`;
+    $("line-state").dataset.state = "refused";
+    // The address keeps what was brought until the hand changes something.
+    history.replaceState(null, "", `${location.pathname}${arrived}`);
+  }
 }
 
 const KIT = fieldKit(PHYSICS_DATA);
@@ -929,6 +950,7 @@ export const PHYSICS_CSS = `.physics-page > header, .physics-page > section > h2
     .floor .line ins, .hand-cards ins { text-decoration: none; background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
     .floor .line-state { margin: .1rem 0 .6rem; text-align: center; color: var(--muted); font: .82rem/1.4 var(--mono); }
     .floor .line-state[data-state="wrote"] { color: var(--fg); font-weight: 600; }
+    .floor .line-state[data-state="refused"] { color: var(--fg); }
     .scale { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem; margin: 0 0 .6rem; }
     .scale .label { flex-basis: 100%; text-align: center; color: var(--muted); font-size: .85rem; }
     .scale button { margin: 0; min-height: 44px; padding: .3rem .85rem; font: .85rem/1.2 var(--mono); }
@@ -1039,7 +1061,7 @@ function physicsBody(state) {
   <p class="line-state" id="line-state" data-state="held">as written · ${KIT.bytes(reading.line)} bytes</p>
   <nav class="scale needs-js" id="scale" aria-labelledby="scale-label"></nav>
   ${restingFloor(state)}
-  <p class="axis without-js">With scripts off, this is the line at rest. The hand needs scripts.</p>
+  <p class="axis without-js">With scripts off, this is the line at rest, and a line in the address is not read. The hand needs scripts.</p>
 </section>
 <section class="hands needs-js" aria-labelledby="hands-title">
   <h2 id="hands-title">Three things a hand can do</h2>
@@ -1131,7 +1153,7 @@ ${floor}
 /** The module script: the same kit, the page's parser, and the hand. */
 function physicsScript(state) {
   const data = JSON.stringify(PHYSICS_DATA).replace(/</g, "\\u003c");
-  const boot = JSON.stringify({ line: state.reading.line, share: state.share, defaultShare: SHARE_DEFAULT, opening: PHYSICS_DEFAULT, push: PHYSICS_DATA.feel.push }).replace(/</g, "\\u003c");
+  const boot = JSON.stringify({ line: state.reading.line, share: state.share, defaultShare: SHARE_DEFAULT, opening: PHYSICS_DEFAULT, push: PHYSICS_DATA.feel.push, limit: PHYSICS_LIMIT }).replace(/</g, "\\u003c");
   return `<script type="module">
 import { parse } from "/parser.js";
 (${liveField.toString()})((${fieldKit.toString()})(${data}), parse, ${boot});

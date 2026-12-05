@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import worker from '../src/index.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
-import { PHYSICS_DATA, PHYSICS_DEFAULT, PHYSICS_LINES, SHARES, fieldKit, physicsHref } from '../src/physics.js';
+import { PHYSICS_DATA, PHYSICS_DEFAULT, PHYSICS_LIMIT, PHYSICS_LINES, SHARES, fieldKit, physicsHref } from '../src/physics.js';
 
 const kit = fieldKit(PHYSICS_DATA);
 const get = (p) => worker.fetch(new Request(`https://spw.quest${p}`), {});
@@ -226,7 +226,7 @@ test('/physics draws the line at rest with scripts off, and the hand is offered 
   assert.match(html, /<tr data-m="joint"><th scope="row"><code>seed: water<\/code><\/th><td>68\.0 px apart, at rest 68\.0 px<\/td><\/tr>/);
   assert.match(html, /<tr data-m="sight"><th scope="row"><code>@rain<\/code><\/th><td>a sight line [\d.]+ px long; <code>rain<\/code> has moved 0\.0 px<\/td><\/tr>/);
   assert.match(html, /<section class="hands needs-js"/);
-  assert.match(html, /class="axis without-js">With scripts off, this is the line at rest\./);
+  assert.match(html, /class="axis without-js">With scripts off, this is the line at rest, and a line in the address is not read\./);
   assert.match(html, /import \{ parse \} from "\/parser\.js";/);
   // The line travels: out to Pivot, Build and the canvas, and in by the address.
   const line = encodeURIComponent(PHYSICS_DEFAULT);
@@ -253,6 +253,19 @@ test('/physics takes a line and a share from the address, and says so when the r
   const open = await (await get(`/physics?line=${encodeURIComponent('garden{seed, water')}`)).text();
   assert.match(open, /The reader did not read this line whole/);
   assert.ok(!open.includes('<svg id="stage"') && !open.includes('from "/parser.js"'), 'no floor and no hand for a line that was not read');
+});
+
+test('the carried /physics file reads a line and a share from the address in the page, since the worker never sees it', () => {
+  // /physics is a file (carry-rooms.mjs): a query on it opens the same bytes, so the hand reads the address itself.
+  const carried = readFileSync(new URL('../assets/physics', import.meta.url), 'utf8');
+  const script = carried.match(/<script type="module">[\s\S]*?<\/script>/)[0];
+  assert.match(script, /const arrived = location\.search;\s*const query = new URLSearchParams\(arrived\);/);
+  assert.match(script, /query\.get\("line"\)/);
+  assert.match(script, /query\.get\("share"\)/);
+  assert.ok(script.includes(`"limit":${PHYSICS_LIMIT}`), 'the limit the worker reads by travels to the page');
+  assert.match(script, /the floor cannot read it/, 'a line it cannot read is said, and the opening line stays');
+  assert.match(script, /history\.replaceState\(null, "", `\$\{location\.pathname\}\$\{arrived\}`\)/, 'and the address keeps what was brought');
+  assert.match(carried, /a line in the address is not read\. The hand needs scripts\./, 'scripts off says the address is not read');
 });
 
 test('a line is carried to the floor from Build, Pivot, Constructs and Forms, only where the floor can read it', async () => {
