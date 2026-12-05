@@ -12,9 +12,9 @@
     <meta itemprop="name" content="Factshift">
     <meta itemprop="description" content="Lay out an idea as nodes to move, link, and rewrite.">
     <link rel="manifest" href="/manifest.json">
-  <script type="module" crossorigin src="/assets/main-NJy0oNVp.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/index-3BaFo4eG.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-wVv-dJ1W.css">
+  <script type="module" crossorigin src="/assets/main-CMz_T6Jo.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/index-mACsKjba.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-WxmDxpOz.css">
   <link rel="stylesheet" crossorigin href="/assets/main-_qtzgt2L.css">
     <meta name="factshift-site-head" content="12" data-factshift-site-head>
     <meta name="theme-color" content="#4c1d1d">
@@ -242,26 +242,29 @@
     </section>
     <section id="filter-mode-container" data-mode-panel="filter">
         <form data-role="filter-query">
-            <output data-role="filter-count" aria-live="polite"></output>
+            <output id="filter-said" data-role="filter-count" aria-live="polite">keep the nodes whose lines match: type a word, or tap a piece below</output>
             <input id="node-filter-query"
                    data-role="filter-line"
                    type="text"
                    spellcheck="false"
                    autocomplete="off"
                    autocapitalize="off"
-                   placeholder="· &amp; &lt;&gt; | ~{}"
-                   aria-label="· &amp; &lt;&gt; | ~{}">
-            <div role="group" aria-label="algebra" data-role="algebra-chips">
-                <button type="button" data-insert="&amp;">&amp;</button>
-                <button type="button" data-insert="|">|</button>
-                <button type="button" data-insert="\">\</button>
-                <button type="button" data-insert="~">~</button>
-                <button type="button" data-insert="·">·</button>
-                <button type="button" data-insert="*">*</button>
-                <button type="button" data-slot="concept" data-insert="&lt;&gt;" data-caret="1">&lt;&gt;</button>
-                <button type="button" data-slot="scene" data-insert="()" data-caret="1">()</button>
-                <button type="button" data-slot="mode" data-insert="[]" data-caret="1">[]</button>
-                <button type="button" data-slot="body" data-insert="{}" data-caret="1">{}</button>
+                   placeholder="cut{rough} & ~·"
+                   aria-label="Filter: which nodes to keep"
+                   aria-describedby="filter-said">
+            <!-- Each piece by its word and its mark; the line above says the
+                 whole filter back in words (selection-words.ts). -->
+            <div role="group" aria-label="pieces of a filter" data-role="algebra-chips">
+                <button type="button" data-insert="·" title="the nodes selected now">selected <code>·</code></button>
+                <button type="button" data-insert="*" title="every node">all <code>*</code></button>
+                <button type="button" data-insert="&amp;" title="in both">and <code>&amp;</code></button>
+                <button type="button" data-insert="|" title="in either">or <code>|</code></button>
+                <button type="button" data-insert="\" title="in the first and not the second">without <code>\</code></button>
+                <button type="button" data-insert="~" title="everything else">not <code>~</code></button>
+                <button type="button" data-slot="concept" data-insert="&lt;&gt;" data-caret="1" title="lines with a concept; type inside to name it">concept <code>&lt;&gt;</code></button>
+                <button type="button" data-slot="scene" data-insert="()" data-caret="1" title="lines with a scene; type inside to name it">scene <code>()</code></button>
+                <button type="button" data-slot="mode" data-insert="[]" data-caret="1" title="lines with a mode; type inside to name it">mode <code>[]</code></button>
+                <button type="button" data-slot="body" data-insert="{}" data-caret="1" title="lines with a body; type inside to name what it holds">body <code>{}</code></button>
             </div>
             <button type="submit" id="submit-node-filter" data-action="submit-filter" data-submit>keep</button>
         </form>
@@ -272,13 +275,25 @@
         </details>
     </section>
     <section id="querymod-mode-container" data-mode-panel="query">
+        <!-- The canvas's address: what a link to this canvas carries, by name,
+             the feel in the feel card's words (mode-querystring.ts,
+             address-words.ts). Copy shares it; as text edits it. -->
         <div id="query-parameters" data-role="query-input">
-            <label>
-                <span>Query Parameters</span>
-                <textarea class="query-value"
-                          aria-label="Query parameters input"></textarea>
-            </label>
-            <button class="query-submit" data-action="submit-query" data-submit>go</button>
+            <p class="address-head">a link to this canvas carries</p>
+            <dl data-role="address-rows"></dl>
+            <div class="address-acts">
+                <button type="button" data-action="copy-address">copy link</button>
+                <output data-role="address-said" aria-live="polite"></output>
+            </div>
+            <details data-role="address-text">
+                <summary>as text</summary>
+                <label>
+                    <span>one key=value a line; shift+apply reloads with it</span>
+                    <textarea class="query-value"
+                              aria-label="The address as text, one key=value a line"></textarea>
+                </label>
+                <button class="query-submit" data-action="submit-query" data-submit>apply</button>
+            </details>
         </div>
     </section>
     <section id="node-mode-container" data-mode-panel="node">
@@ -291,9 +306,11 @@
             <div id="controls" data-role="simulation-controls">
                 <!-- By intent, top to bottom: make nodes, choose them, arrange
                      them, keep them, how the canvas feels, and its motion by
-                     the thumb. -->
-                <section class="card" data-group="make">
-                    <header class="card-header">make</header>
+                     the thumb. Each card folds to its title and its state;
+                     make, select and arrange start open, and this browser
+                     keeps what you open or fold (card-folds.ts). -->
+                <details class="card" data-group="make" open>
+                    <summary class="card-header">make</summary>
                     <div class="card-body" id="node-input-container" data-role="node-input">
                         <input id="nodes-input"
                                aria-label="Names for new nodes, or nodes as JSON"
@@ -305,11 +322,11 @@
                             <button class="generate-nodes" data-action="generate-nodes">more</button>
                         </div>
                     </div>
-                </section>
+                </details>
                 <!-- What is selected, in words, and ways to grow it: region
                      goes one region wider each press. -->
-                <section class="card" data-group="select">
-                    <header class="card-header">select <span class="node-panel-state" data-role="select-state"></span></header>
+                <details class="card" data-group="select" open>
+                    <summary class="card-header">select <span class="node-panel-state" data-role="select-state"></span></summary>
                     <div class="card-body">
                         <p class="node-selection" data-role="node-selection">none yet: tap a node, or all</p>
                         <div class="action-group" role="group" aria-label="select">
@@ -320,11 +337,11 @@
                             <button type="button" data-action="select-region" title="Add the region around the selection, one region wider each press">region</button>
                         </div>
                     </div>
-                </section>
+                </details>
                 <!-- On the selection, else every node: where they stand, then a
                      figure in the order the held line names them, pinned. -->
-                <section class="card" data-group="arrange">
-                    <header class="card-header">arrange <span class="node-panel-state" data-role="arrange-state"></span></header>
+                <details class="card" data-group="arrange" open>
+                    <summary class="card-header">arrange <span class="node-panel-state" data-role="arrange-state"></span></summary>
                     <div class="card-body">
                         <div class="action-group" role="group" aria-label="where they stand">
                             <button type="button" data-action="arrange-stay" title="Pin them where they stand">stay</button>
@@ -336,50 +353,58 @@
                             <button type="button" data-action="arrange-column" title="A column, in the order the line names them">column</button>
                             <button type="button" data-action="arrange-ring" title="A ring from the top, clockwise in the order the line names them">ring</button>
                         </div>
+                        <div class="action-group" role="group" aria-label="reflect their positions">
+                            <button type="button" data-action="arrange-flip-vertical" aria-label="Flip top to bottom" title="Reflect top and bottom around their middle; keep pins and the written line">↕ flip</button>
+                            <button type="button" data-action="arrange-flip-horizontal" aria-label="Flip left to right" title="Reflect left and right around their middle; keep pins and the written line">↔ flip</button>
+                        </div>
+                        <output class="node-panel-state" data-role="arrange-span" aria-live="off" title="Distance between the outermost node centers, in canvas units"></output>
                     </div>
-                </section>
-                <section class="card" data-group="data">
-                    <header class="card-header">Saved nodes <span class="node-panel-state" data-role="save-state"></span></header>
+                </details>
+                <!-- What this page keeps of the canvas, in this browser; the
+                     remember tool lists it with everything else kept. Empty
+                     asks on its second press (press-twice.ts). -->
+                <details class="card" data-group="data">
+                    <summary class="card-header">keep <span class="node-panel-state" data-role="save-state"></span></summary>
                     <div class="card-body">
-                        <span>Save all canvas nodes in this browser. Load adds any missing nodes.</span>
+                        <p class="node-card-line">this page's nodes, kept in this browser</p>
                         <div class="action-group" data-group="data-actions">
-                            <button class="save-nodes" data-action="save-nodes">Save nodes</button>
-                            <button class="read-nodes" data-action="read-nodes">Load missing</button>
-                            <button class="clear-saved-nodes" data-action="clear-nodes">Empty canvas &amp; saved nodes</button>
+                            <button class="save-nodes" data-action="save-nodes" title="Keep the canvas's nodes for this page">keep these</button>
+                            <button class="read-nodes" data-action="read-nodes" title="Add the kept nodes the canvas is missing">bring back</button>
+                            <button class="clear-saved-nodes" data-action="clear-nodes" title="Empty the canvas and forget its kept nodes; asks on the first press">empty</button>
                         </div>
                         <details data-role="saved-frames">
-                            <summary>Frames for this page</summary>
-                            <p>Keep the nodes, ties and simulation settings together. Swipe down on the hash or tap Keep frame.</p>
-                            <label>Browse frames <input type="range" min="1" max="1" value="1" disabled data-role="frame-scrub"></label>
+                            <summary>frames for this page</summary>
+                            <p>a frame keeps the nodes, ties and feel together: swipe down on the hash, or keep one here</p>
+                            <label>browse frames <input type="range" min="1" max="1" value="1" disabled data-role="frame-scrub"></label>
                             <output data-role="frame-choice">No frames kept yet</output>
                             <div class="action-group">
-                                <button type="button" data-action="keep-frame">Keep frame</button>
-                                <button type="button" data-action="restore-frame" disabled>Restore frame</button>
+                                <button type="button" data-action="keep-frame">keep frame</button>
+                                <button type="button" data-action="restore-frame" disabled>restore frame</button>
                             </div>
                         </details>
                     </div>
-                </section>
-                <section class="card" data-group="feel">
-                    <header class="card-header">feel <button type="button" class="node-feel-toggle" aria-pressed="false" title="Show each feel as the parameter it sets">parameters</button></header>
+                </details>
+                <details class="card" data-group="feel">
+                    <summary class="card-header">feel <span class="node-panel-state" data-role="feel-state"></span></summary>
                     <!-- Each row a choice of feels; the physics behind them is
                          in physics-params.ts. -->
                     <div class="card-body node-feels">
+                        <button type="button" class="node-feel-toggle" aria-pressed="false" title="Show each feel as the parameter it sets">as parameters</button>
                         <div class="node-feel" data-param="repel"><span>spacing</span><div class="action-group"></div></div>
                         <div class="node-feel" data-param="drag"><span>flow</span><div class="action-group"></div></div>
                         <div class="node-feel" data-param="centering"><span>gather</span><div class="action-group"></div></div>
                         <div class="node-feel" data-param="link-pull"><span>ties</span><div class="action-group"></div></div>
                         <div class="node-feel" data-param="scene"><span>scene</span><div class="action-group"></div></div>
                     </div>
-                </section>
-                <section class="card" data-group="simulation">
-                    <header class="card-header">move <span class="node-panel-state" data-role="motion-state"></span></header>
+                </details>
+                <details class="card" data-group="simulation">
+                    <summary class="card-header">move <span class="node-panel-state" data-role="motion-state"></span></summary>
                     <div class="card-body action-group" data-group="simulation-actions">
                         <button class="play" data-action="sim-play" aria-pressed="true">pause</button>
                         <button class="tick" data-action="sim-tick">step</button>
                         <button class="reinit" data-action="sim-reinit">restart</button>
-                        <button class="clear-fixed-positions" data-action="free-positions">loose</button>
                     </div>
-                </section>
+                </details>
             </div>
             <div class="node-foot">
                 <output data-role="node-said" aria-live="polite"></output>
@@ -408,13 +433,16 @@
         <div id="reflexes" role="group" aria-label="Reflex actions"></div>
     </section>
     <section id="debug-mode-container" data-mode-panel="debug">
-        <div id="debug-stages" data-role="debug-stages" role="group" aria-label="stages"></div>
-        <output data-role="debug-address" aria-live="polite"></output>
-        <button type="button" data-action="debug-again" data-submit disabled>again</button>
-        <details>
-            <summary>$</summary>
-            <output id="output" aria-label="Debug record"></output>
-        </details>
+        <!-- Behavior, and what it leaves: what happened (the last run in
+             full, then this visit's effects, newest first) and what is kept,
+             by reach, with forget on a second press (modes/debug/). -->
+        <div class="debug-faces" role="group" aria-label="What debug shows">
+            <button type="button" data-action="debug-face" data-face="happened" aria-pressed="true">happened</button>
+            <button type="button" data-action="debug-face" data-face="kept" aria-pressed="false">kept</button>
+        </div>
+        <div data-role="happened" aria-label="What happened"></div>
+        <div data-role="memory" aria-label="What this canvas keeps" hidden></div>
+        <output data-role="memory-said" aria-live="polite"></output>
     </section>
 </aside>
 
