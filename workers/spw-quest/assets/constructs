@@ -806,11 +806,11 @@
     </article>
     <article class="qc" id="c-list">
       <div class="qc-head"><code class="qc-glyph"><span data-t="b-direction">{</span>voice, scene, turn<span data-t="b-direction">}</span></code><h3 class="qc-name">a list</h3><ul class="qc-badges"><li>line</li></ul></div>
-      <dl class="qc-facts"><div><dt>reads</dt><dd>Parts side by side, with no order between them.</dd></div><div><dt>on the shelf</dt><dd>44 lines of 1125</dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-definition">{ } definition</a></span></dd></div></dl>
+      <dl class="qc-facts"><div><dt>reads</dt><dd>Parts side by side, with no order between them.</dd></div><div><dt>on the shelf</dt><dd>45 lines of 1125</dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-definition">{ } definition</a></span></dd></div></dl>
     </article>
     <article class="qc" id="c-project-join">
       <div class="qc-head"><code class="qc-glyph"><span data-t="b-direction">{</span>scrap ~&gt; mill<span data-t="b-direction">}</span></code><h3 class="qc-name">a movement</h3><ul class="qc-badges"><li>line</li></ul></div>
-      <dl class="qc-facts"><div><dt>reads</dt><dd>One part carried to the next: movement between distinct places, not a list.</dd></div><div><dt>on the shelf</dt><dd>10 lines of 1125</dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-definition">{ } definition</a></span></dd></div><div><dt>holds</dt><dd><span class="qc-chips"><a href="#c-potential">~ potential</a></span></dd></div></dl>
+      <dl class="qc-facts"><div><dt>reads</dt><dd>One part carried to the next: movement between distinct places, not a list.</dd></div><div><dt>on the shelf</dt><dd>9 lines of 1125</dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-definition">{ } definition</a></span></dd></div><div><dt>holds</dt><dd><span class="qc-chips"><a href="#c-potential">~ potential</a></span></dd></div></dl>
     </article>
     <article class="qc" id="c-nesting">
       <div class="qc-head"><code class="qc-glyph">outer<span data-t="b-mode">[</span>mode<span data-t="b-mode">]</span><span data-t="b-direction">{</span>inner<span data-t="b-mode">[</span>deep<span data-t="b-mode">]</span><span data-t="b-direction">{</span>leaf<span data-t="b-direction">}</span><span data-t="b-direction">}</span></code><h3 class="qc-name">a body inside a body</h3><ul class="qc-badges"><li>line</li></ul></div>
@@ -834,18 +834,18 @@
       <tr><td><code>a <span data-t="integration">^</span> b</code><span class="where">between two lines</span></td><td>project</td><td>ascension</td><td class="n">1</td></tr>
       <tr><td><code>a <span data-t="subject">&amp;</span> b</code><span class="where">between two lines</span></td><td>subject</td><td>subject</td><td class="n">1</td></tr>
       <tr><td><code>a <span data-t="perspective">@</span> b</code><span class="where">between two lines</span></td><td>perspective</td><td>perspective</td><td class="n">0</td></tr>
-      <tr><td><code><span data-t="b-direction">{</span>a ~&gt; b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>project</td><td>potential</td><td class="n">10</td></tr>
+      <tr><td><code><span data-t="b-direction">{</span>a ~&gt; b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>project</td><td>potential</td><td class="n">9</td></tr>
       <tr><td><code><span data-t="b-direction">{</span>a; b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>ordinal</td><td></td><td class="n">68</td></tr>
-      <tr><td><code><span data-t="b-direction">{</span>a, b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>common</td><td></td><td class="n">44</td></tr>
+      <tr><td><code><span data-t="b-direction">{</span>a, b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>common</td><td></td><td class="n">45</td></tr>
       <tr><td><code><span data-t="b-direction">{</span>a.b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>ident</td><td>ground</td><td class="n">687</td></tr>
     </tbody>
   </table></div>
   <h3 id="names">Where the names part</h3>
   <p>Each is open unless it says it is settled. Position may be the whole answer: a mark in front, between, and inside a body need not read alike.</p>
   <ol class="questions">
-    <li><em>project</em> names two forms: <code>a ^ b</code> between two lines (1 on the shelf) and <code>{a ~&gt; b}</code> inside a body (10). The mark <code>^</code> is called ascension, and <code>~</code> potential.</li>
+    <li><em>project</em> names two forms: <code>a ^ b</code> between two lines (1 on the shelf) and <code>{a ~&gt; b}</code> inside a body (9). The mark <code>^</code> is called ascension, and <code>~</code> potential.</li>
     <li><strong>Settled.</strong> <em>lens</em> used to name two things. <code>@</code> is an operation of perspective regarding its operand, so <code>viewer@subject</code> (9 on the shelf) reads the subject from the viewer's position, and the slot reader calls an <code>@</code> join perspective; the <code>[ ]</code> brace keeps the lens you are using (1065).</li>
-    <li><code>~</code> reads three ways by where it sits: potential in front of a word (9), induct between two lines (27), and the start of a movement inside a body (10).</li>
+    <li><code>~</code> reads three ways by where it sits: potential in front of a word (9), induct between two lines (27), and the start of a movement inside a body (9).</li>
     <li>The dot: to the parser <code>software.art.practice</code> is one word; the search reads three parts. 687 bodies on the shelf are written this way, and <code>.</code> on its own is called ground.</li>
     <li>A charge with nothing to ride: 17 lines open with a valence word and no other word, as <code>bane[bone]{limit}</code> does, so the reader takes the valence word as the charge and finds no word. The workbench reads the five as modifiers on a word.</li>
   </ol>

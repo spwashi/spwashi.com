@@ -369,14 +369,14 @@
       "line": "!shot[close-up]{laminated folio on workbench}(lamplight)<85mm>\n^frame{\n  =ratio[scope]\n  =focus[left_third]\n  =light_from[right]\n  ~move[still]\n  %tempo[1]\n}\n@material: ~\"texture.website/linen.spw\""
     },
     {
-      "id": "r-8b45621e",
-      "source": "routes",
-      "line": "(production)season{ oct; nov; dec_13 }<now>"
-    },
-    {
       "id": "r-3bd953e1",
       "source": "routes",
       "line": "(reading)craft{ notes, essays, kitchen }"
+    },
+    {
+      "id": "r-c02d51cc",
+      "source": "routes",
+      "line": "(studio)now{ canvas, folios, story }<practice>"
     },
     {
       "id": "r-6f521d93",
@@ -2144,9 +2144,9 @@
       "line": "(live)stream[tiktok]{ fan, subscriber }<door>"
     },
     {
-      "id": "r-61305f92",
+      "id": "r-d4d4dda6",
       "source": "routes",
-      "line": "^receipt(dec_02){ before ~> after }<live>"
+      "line": "^receipt(dec_05){ canvas; memory }<live>"
     },
     {
       "id": "r-6403f1e4",

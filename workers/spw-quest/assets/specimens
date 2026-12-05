@@ -1288,11 +1288,11 @@
       <dl class="slots"><div><dt>subject</dt><dd><code>!dispatch</code></dd></div><div><dt>body</dt><dd><code> materials; valence; coreference </code></dd></div><div><dt>projection</dt><dd><code>now</code></dd></div><div><dt>scope</dt><dd><code>dec_02</code></dd></div></dl>
       <p class="moves"><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a><span aria-hidden="true"> · </span><a href="/build?script=!dispatch(dec_02)%7B%20materials%3B%20valence%3B%20coreference%20%7D%3Cnow%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-38e72d3d">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-38e72d3d">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-38e72d3d#compare">Compare</a></p>
     </li>
-      <li class="specimen" id="s-r-61305f92">
+      <li class="specimen" id="s-r-d4d4dda6">
       <p class="name">/now/</p>
-      <p class="line"><code><span data-t="integration">^</span>receipt<span data-t="b-scene">(</span>dec_02<span data-t="b-scene">)</span><span data-t="b-direction">{</span> before ~&gt; after <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>live<span data-t="b-concept">&gt;</span></code></p>
-      <dl class="slots"><div><dt>subject</dt><dd><code>^receipt</code></dd></div><div><dt>body</dt><dd><code> before ~&gt; after </code></dd></div><div><dt>projection</dt><dd><code>live</code></dd></div><div><dt>scope</dt><dd><code>dec_02</code></dd></div></dl>
-      <p class="moves"><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a><span aria-hidden="true"> · </span><a href="/build?script=%5Ereceipt(dec_02)%7B%20before%20~%3E%20after%20%7D%3Clive%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-61305f92">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-61305f92">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-61305f92#compare">Compare</a></p>
+      <p class="line"><code><span data-t="integration">^</span>receipt<span data-t="b-scene">(</span>dec_05<span data-t="b-scene">)</span><span data-t="b-direction">{</span> canvas; memory <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>live<span data-t="b-concept">&gt;</span></code></p>
+      <dl class="slots"><div><dt>subject</dt><dd><code>^receipt</code></dd></div><div><dt>body</dt><dd><code> canvas; memory </code></dd></div><div><dt>projection</dt><dd><code>live</code></dd></div><div><dt>scope</dt><dd><code>dec_05</code></dd></div></dl>
+      <p class="moves"><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a><span aria-hidden="true"> · </span><a href="/build?script=%5Ereceipt(dec_05)%7B%20canvas%3B%20memory%20%7D%3Clive%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-d4d4dda6">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-d4d4dda6">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-d4d4dda6#compare">Compare</a></p>
     </li>
       <li class="specimen" id="s-r-6403f1e4">
       <p class="name">/now/</p>
@@ -1336,17 +1336,17 @@
   <details class="kind" id="pages-scened">
     <summary>Held in a scene <span class="count">74</span></summary>
     <ol class="shelf">
-      <li class="specimen" id="s-r-8b45621e">
-      <p class="name">/</p>
-      <p class="line"><code><span data-t="b-scene">(</span>production<span data-t="b-scene">)</span>season<span data-t="b-direction">{</span> oct; nov; dec_13 <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>now<span data-t="b-concept">&gt;</span></code></p>
-      <dl class="slots"><div><dt>subject</dt><dd><code>season</code></dd></div><div><dt>body</dt><dd><code> oct; nov; dec_13 </code></dd></div><div><dt>projection</dt><dd><code>now</code></dd></div><div><dt>scope</dt><dd><code>production</code></dd></div></dl>
-      <p class="moves"><a href="https://spwashi.com/#home-live-note">spwashi.com/#home-live-note</a><span aria-hidden="true"> · </span><a href="/build?script=(production)season%7B%20oct%3B%20nov%3B%20dec_13%20%7D%3Cnow%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-8b45621e">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-8b45621e">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-8b45621e#compare">Compare</a></p>
-    </li>
       <li class="specimen" id="s-r-3bd953e1">
       <p class="name">/</p>
       <p class="line"><code><span data-t="b-scene">(</span>reading<span data-t="b-scene">)</span>craft<span data-t="b-direction">{</span> notes, essays, kitchen <span data-t="b-direction">}</span></code></p>
       <dl class="slots"><div><dt>subject</dt><dd><code>craft</code></dd></div><div><dt>body</dt><dd><code> notes, essays, kitchen </code></dd></div><div><dt>scope</dt><dd><code>reading</code></dd></div></dl>
       <p class="moves"><a href="https://spwashi.com/#home-lens-reading">spwashi.com/#home-lens-reading</a><span aria-hidden="true"> · </span><a href="/build?script=(reading)craft%7B%20notes%2C%20essays%2C%20kitchen%20%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-3bd953e1">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-3bd953e1">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-3bd953e1#compare">Compare</a></p>
+    </li>
+      <li class="specimen" id="s-r-c02d51cc">
+      <p class="name">/</p>
+      <p class="line"><code><span data-t="b-scene">(</span>studio<span data-t="b-scene">)</span>now<span data-t="b-direction">{</span> canvas, folios, story <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>practice<span data-t="b-concept">&gt;</span></code></p>
+      <dl class="slots"><div><dt>subject</dt><dd><code>now</code></dd></div><div><dt>body</dt><dd><code> canvas, folios, story </code></dd></div><div><dt>projection</dt><dd><code>practice</code></dd></div><div><dt>scope</dt><dd><code>studio</code></dd></div></dl>
+      <p class="moves"><a href="https://spwashi.com/#home-live-note">spwashi.com/#home-live-note</a><span aria-hidden="true"> · </span><a href="/build?script=(studio)now%7B%20canvas%2C%20folios%2C%20story%20%7D%3Cpractice%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-c02d51cc">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-c02d51cc">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-c02d51cc#compare">Compare</a></p>
     </li>
       <li class="specimen" id="s-r-755c824b">
       <p class="name">/about/ <span class="also-on">and 4 more</span></p>

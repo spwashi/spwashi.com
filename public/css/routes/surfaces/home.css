@@ -1272,6 +1272,50 @@ html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="mat
   box-shadow: var(--home-shadow);
 }
 
+/* Three ways into the studio: each keeps its purpose and destinations together. */
+:where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: stretch;
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start:is(:hover, :focus-within)) {
+  box-shadow: none;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start > p) {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--home-accent-line);
+  border-radius: var(--home-radius-md);
+  background: color-mix(in srgb, var(--home-surface-bg-strong) 94%, var(--home-accent-primary) 6%);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start > p:focus-within) {
+  border-color: var(--home-accent-line-strong);
+  box-shadow: var(--home-shadow-quiet);
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-quick-start__links) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  margin-block-start: 0.2rem;
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
 :where([data-spw-feature="home-kernel-entry"] .home-quick-start__label) {
   flex: 0 0 100%;
   margin: 0 0 0.08rem;
