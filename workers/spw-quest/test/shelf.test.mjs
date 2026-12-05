@@ -12,6 +12,8 @@ import { FORMS } from '../src/forms.js';
 import { EXAMPLES } from '../src/examples.js';
 import { readSpecimen } from '../src/specimen-reading.js';
 import { factshiftScriptHref, spw64 } from '../src/build.js';
+import { snippetCanvasSource } from '../src/file-reader.js';
+import { quietParse } from '../src/workbench.js';
 
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 // The asset binding serves a directory's index.html at its pretty path, as Workers assets do.
@@ -110,4 +112,29 @@ test('a script travels to factshift.center in the fragment as base64url, from /b
   assert.match(build, /function readSpw64\(\)/, 'build reads #spw64= into the editor');
   const guide = await (await get('/')).text();
   assert.ok(guide.includes(`href="${factshiftScriptHref(EXAMPLES[0].script)}" data-tool="factshift"`), 'the guide links the open example');
+});
+
+test('Quest canvas snippets carry one formula and its question in the script fragment', async () => {
+  const examples = EXAMPLES.filter(item => item.group === 'Snippets');
+  assert.ok(examples.length > 0);
+  for (const example of examples) {
+    const html = await (await get(`/?example=${example.id}`)).text();
+    const href = /class="file-canvas" href="([^"]+)"/.exec(html)?.[1];
+    assert.ok(href, example.id);
+    const url = new URL(href);
+    assert.equal(url.origin, 'https://factshift.center');
+    assert.equal(url.search, '');
+    assert.match(url.hash, /^#spw64=[A-Za-z0-9_-]+$/);
+    const text = Buffer.from(url.hash.slice('#spw64='.length), 'base64url').toString('utf8');
+    const newline = text.indexOf('\n');
+    assert.match(text.slice(0, newline), /^\/\/ quest-snippet /);
+    const context = JSON.parse(text.slice('// quest-snippet '.length, newline));
+    assert.deepEqual(context, { id: example.id, exercise: example.asks });
+    const formula = text.slice(newline + 1);
+    assert.equal(formula, example.canvasSnippet);
+    assert.ok(formula.length < example.script.length && !formula.includes('\n'));
+    assert.deepEqual(quietParse(text).errors, [], example.id);
+    const draft = `${example.script}\n^draft{revision}`;
+    assert.equal(snippetCanvasSource(example, draft), draft);
+  }
 });

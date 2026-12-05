@@ -23,7 +23,7 @@
 // path into a way to that file, landing on that line, and the file it reaches
 // lists who points to it. Paths outside the guide's files stay as written.
 //
-// The trial row is written against the canvas (2026-11-10). Each file is one a
+// The snippet row is written against the canvas (2026-11-10). Each file is one a
 // person could keep, and each asks factshift.center something the other rows
 // do not: how far down a reader can walk, whether a word holds still while its
 // slot changes, whether neighbors under different laws can say why they differ,
@@ -45,7 +45,7 @@
 // eight nights of lights, a winter hearth, and the year turning. Each is short
 // enough to keep, and each asks one question a person can answer in the room.
 
-export const EXAMPLE_GROUPS = Object.freeze(["Bench","Study","Board","Stage","Trial","Team","Practice","Holiday"]);
+export const EXAMPLE_GROUPS = Object.freeze(["Bench","Study","Board","Stage","Snippets","Team","Practice","Holiday"]);
 
 export const EXAMPLES = Object.freeze([
   {
@@ -508,12 +508,13 @@ stream = {ingest} ~> {batch[64]} ~> {compact}
   },
   {
     id: "outline",
-    group: "Trial",
+    canvasSnippet: "term{unit{week{read{chapter, margin}}}}",
+    group: "Snippets",
     tab: "Outline",
     file: "outline.spw",
     says: "A course four levels deep: terms hold units, units hold weeks, weeks hold what is read and done.",
     try: "Add a part inside the deepest braces: margin, recall, retell",
-    asks: "On the canvas, walk down to one reading and back up without losing your place.",
+    asks: "Frame a body, walk down to read, then climb back up.",
     script: `#>course_outline
 #:outline #!curriculum
 @session: ~"./session.spw"
@@ -530,12 +531,13 @@ course = term{
   },
   {
     id: "recurrence",
-    group: "Trial",
+    canvasSnippet: "rain[light]{gutter, rain}(rain)<rain>",
+    group: "Snippets",
     tab: "Recurrence",
     file: "rain.spw",
     says: "One word in four slots: rain as the subject, a part, a scene, and where a line goes.",
     try: "Change the scene on song from rain to dusk, and the word appears once less.",
-    asks: "On the canvas, pin rain and step the lines. It should hold still while its slot changes.",
+    asks: "Select rain, then use Select repeated words to find it in other slots.",
     script: `#>rain_ledger
 #:study #!identity
 @headings: ~"./headings.spw"
@@ -547,12 +549,13 @@ barrel = !water{roof ~> barrel}<rain>`,
   },
   {
     id: "laws",
-    group: "Trial",
+    canvasSnippet: "kitchen{^bread{flour, water}, ~soup{beans, salt}, =spice{cumin, clove}, ?stock{bones, time}}",
+    group: "Snippets",
     tab: "Local laws",
     file: "kitchen.spw",
     says: "Four neighbors under four laws: what lifts, what drifts, what stays, and what will not close.",
     try: "Change ~soup to =soup, and on the canvas its parts stop drifting.",
-    asks: "On the canvas, frame each body and read why its parts move as they do. ?stock will not fold.",
+    asks: "Frame each body and compare how its parts move. Try folding ?stock.",
     script: `#>kitchen_laws
 #:showcase #!physics
 @perform: ~"./perform.spw"
@@ -566,12 +569,13 @@ kitchen = {
   },
   {
     id: "pantry",
-    group: "Trial",
+    canvasSnippet: "shelf{rice, oats, lentils, salt, yeast, honey, oil, cumin, bay, thyme, sage, dill}",
+    group: "Snippets",
     tab: "Wide body",
     file: "pantry.spw",
     says: "A census of one shelf: sixteen things in company, read as a list and as a set of places.",
     try: "Add a seventeenth part after dill.",
-    asks: "On a phone's canvas, can all sixteen be read, or does it have to fold?",
+    asks: "On a phone, frame the shelf and see how many parts you can read.",
     script: `#>pantry_census
 #:record #!inventory
 
@@ -581,6 +585,39 @@ pantry = shelf[full]{
   vinegar, oil, cumin, clove,
   bay, thyme, sage, dill
 }`,
+  },
+  {
+    id: "contours",
+    canvasSnippet: "^contour[summary]{~signal{rain}, @inference{rain}, ?reading{signal, inference}}<resonance>",
+    group: "Snippets",
+    tab: "Semantic contours",
+    file: "contours.spw",
+    says: "Operational particles (#>, #!, #:, ~#), partial-compile selectors (concept{, .}, .], .), .>), and cross-references for expansion and reduction.",
+    try: "Rename ~#claim to ~#settled or add @chip inside inference to extend its references.",
+    asks: "Fold signal, then expand it again. Use Select repeated words to find rain through inference.",
+    script: `#>contour_field
+#:lens #!focus
+@chip: ~"./chip.spw#record"
+
+^concept[summary]{
+  ~#claim: "one node unfolds into parts and folds back cleanly"
+  evidence: ~"#signals"
+  target: @inference
+}
+
+signals{
+  ~#weight: "direct"
+  drift: 0.2
+  echo: @concept
+}
+
+?inference[open]{
+  premise: ~"#concept"
+  cue: @signals
+  !check{ "compare expanded parts against the reduced summary hash" }
+}
+
+selectors = [ "concept", "concept{", "concept.}", "concept.]", "concept.)", "concept.>" ]`,
   },
   {
     id: "pipeline",

@@ -36,7 +36,11 @@ test('the limits are the receivers\' own, and the fragment encodes as spw.quest 
   }
   // With the canvas app checked out, its own line limit and tool names are checked too.
   const rootTs = new URL('workers/factshift-center/app/src/js/init/root.ts', root);
-  if (existsSync(rootTs)) assert.match(readFileSync(rootTs, 'utf8'), new RegExp(`SPW_LINE_LIMIT = ${CANVAS_LINE_MAX};`));
+  if (existsSync(rootTs)) {
+    assert.match(readFileSync(rootTs, 'utf8'), /import \{ SPW_LINE_LIMIT \} from "\.\.\/modes\/spw\/stage-address"/);
+    const stageAddress = new URL('../modes/spw/stage-address.ts', rootTs);
+    assert.match(readFileSync(stageAddress, 'utf8'), new RegExp(`SPW_LINE_LIMIT = ${CANVAS_LINE_MAX};`));
+  }
   const iface = new URL('workers/factshift-center/app/src/js/spwashi/interface.ts', root);
   if (existsSync(iface)) {
     const order = readFileSync(iface, 'utf8').match(/DEFAULT_MODE_ORDER[^=]*=\s*\[([^\]]+)\]/)?.[1] || '';

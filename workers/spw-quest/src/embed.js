@@ -15,7 +15,7 @@
 // on every resize, so a host may size its frame; a fixed height works too.
 import { escapeHtml, layout } from "../../lib/shell.js";
 import { securityHeaders } from "../../lib/http.js";
-import { spokenLine } from "../../../public/js/semantic/spw-workbench-reader.js";
+import { spokenLine } from "./workbench.js";
 import { FILE_DATA, fileKit, paintFile, readFile } from "./file-reader.js";
 import { PAPER_CSS, PAPER_HEAD } from "./paper.js";
 import { factshiftScriptHref } from "./build.js";

@@ -116,6 +116,15 @@ export const STARTERS = Object.freeze([
     build: "A four-rung skill arc tracking what attention lets go of as fluency grows.",
     open: "fluency",
   }),
+  Object.freeze({
+    id: "contours",
+    setting: "Reference & inference",
+    line: "^contour(canvas)[expand]{summary ~> parts ~> refs}<inference>",
+    ask: "Which parts should stay folded until a reference actually asks for them?",
+    talk: "Change expand to reduce and say which ~# stance note survives the summary.",
+    build: "A contour surface linking anchored concepts, stance glosses, and expandable parts.",
+    open: "contours",
+  }),
 ]);
 
 /**

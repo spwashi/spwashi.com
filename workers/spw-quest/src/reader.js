@@ -1,11 +1,7 @@
 // The reader: what Spw reads in one line, for one panel. The same kit runs in the
 // worker (scripts off, /read) and in the page (scripts on, as the reader types);
 // both pass it the parse function from the site's reader bundle.
-import { parse } from "../../../public/js/semantic/spw-workbench-reader.js";
-// The worker keeps no rule trace when it reads: nothing here reads one, and
-// building it was most of a cold parse (workbench bcf0da18). The page's own
-// parse, from /parser.js, keeps the bundle's default.
-const quietParse = (text) => parse(text, { eventPolicy: "none" });
+import { quietParse } from "./workbench.js";
 import { CONTAINERS, OPERATORS, PARTICLE_AIMS } from "./guide.js";
 import { STEPS } from "./steps.js";
 

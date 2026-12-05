@@ -23,11 +23,7 @@
 // the worker for the page at rest and in the page as the hand works. fieldKit
 // travels to the page by toString(), so nothing inside it may reach outside it.
 import { escapeHtml, layout } from "../../lib/shell.js";
-import { parse } from "../../../public/js/semantic/spw-workbench-reader.js";
-// The worker keeps no rule trace when it reads: nothing here reads one, and
-// building it was most of a cold parse (workbench bcf0da18). The page's own
-// parse, from /parser.js, keeps the bundle's default.
-const quietParse = (text) => parse(text, { eventPolicy: "none" });
+import { quietParse } from "./workbench.js";
 import { PEER_BRACES, PEER_SIGILS } from "../../lib/peer-kit.js";
 import { scriptAddress } from "./build.js";
 import { OPERATORS } from "./guide.js";

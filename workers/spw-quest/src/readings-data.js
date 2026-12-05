@@ -27,6 +27,7 @@ export const SHELF_LINKS = Object.freeze({
   "recurrence": [{"name":"headings","file":"headings.spw","at":""}],
   "laws": [{"name":"perform","file":"perform.spw","at":""}],
   "pantry": [],
+  "contours": [{"name":"chip","file":"chip.spw","at":"record"}],
   "pipeline": [{"name":"records","file":"records.spw","at":"schema"},{"name":"review","file":"review.spw","at":""}],
   "review": [{"name":"pipeline","file":"pipeline.spw","at":"steps"}],
   "records": [{"name":"pipeline","file":"pipeline.spw","at":""}],

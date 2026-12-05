@@ -3,10 +3,10 @@ import { startersSection } from "./starters.js";
 import { EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
 import { STEPS } from "./steps.js";
-import { spokenLine } from "../../../public/js/semantic/spw-workbench-reader.js";
+import { spokenLine } from "./workbench.js";
 import { embedResponse } from "./embed.js";
 import { LINE_LIMIT, liveScript } from "./reader.js";
-import { FILE_CSS, FILE_LIMIT, editorField, handBar, keepReadings, landingLine, liveFileScript, outlineFile, paintFile, readFile } from "./file-reader.js";
+import { FILE_CSS, FILE_LIMIT, editorField, handBar, keepReadings, landingLine, liveFileScript, outlineFile, paintFile, readFile, snippetCanvasSource } from "./file-reader.js";
 import { PANEL_EDGES, SHELF_LINKS } from "./readings-data.js";
 import { noteBootScript } from "./note.js";
 import { PANEL_CSS, QUEST_WORD, carriedWord, stepSurface, withWord } from "./panel.js";
@@ -859,12 +859,12 @@ function fileWorkspace(example, at = "") {
   const shelf = { self: example.file, docs: SHELF };
   const display = displayMenu();
   const link = (item) => `<a href="/?example=${escapeHtml(item.id)}#try" data-example="${escapeHtml(item.id)}"${item === example ? ' aria-current="page"' : ""}><span class="tab">${escapeHtml(item.tab)}</span><span class="file">${escapeHtml(item.file)}</span></a>`;
-  // One row a group: the bench, the study, the board, the stage, the trial, and the team.
+  // Each group of examples has its own row.
   const tabs = EXAMPLE_GROUPS.map((group) => `<div class="examples-row" role="group" aria-label="${escapeHtml(group)}"><span class="examples-group" aria-hidden="true">${escapeHtml(group)}</span><div class="examples-files">${EXAMPLES.filter((item) => item.group === group).map(link).join("")}</div></div>`).join("\n    ");
   const themeAttr = reading.theme ? ` data-theme="${escapeHtml(reading.theme)}"` : "";
   return `<section id="try" class="try" aria-labelledby="try-title">
-  <h2 id="try-title" class="eyebrow">${EXAMPLES.length} files, written in Spw: a bench, a study, a board, a stage, a trial for the canvas, a team's files, field practice, and the holidays</h2>
-  <p class="examples-lede">Each works as it stands and is yours to change: edit it here, keep it as your note, or download it. On the stage, a pattern that performs sets this field's theme. Where one file points to another, its reading opens that file at the line it names.</p>
+  <h2 id="try-title" class="eyebrow">${EXAMPLES.length} files, written in Spw: a bench, a study, a board, a stage, canvas snippets, a team's files, field practice, and the holidays</h2>
+  <p class="examples-lede">These files keep questions, observations, and ways to look again. Open a canvas snippet to see what its Spw formula does in Factshift, then change a mark or brace and compare. Edit a file here, keep it as a note, or download it. References between files open the line they name, and performing patterns can set the field's theme.</p>
   <div class="examples-search" data-example-search>
     <label class="sr-only" for="example-filter">Filter example files</label>
     <input id="example-filter" type="search" placeholder="Filter ${EXAMPLES.length} files by name, topic, or sigil (e.g. ?, @, stokes, handoff)…" autocomplete="off" spellcheck="false" data-example-filter>
@@ -883,7 +883,7 @@ function fileWorkspace(example, at = "") {
           <button type="button" data-tool="reset" hidden>Reset</button>
           <button type="button" data-tool="copy">Copy</button>
           <button type="submit" name="tool" value="download" formaction="/script.spw" data-tool="download">Download</button>
-          <a class="file-canvas" href="${escapeHtml(factshiftScriptHref(example.script))}" data-tool="factshift" title="Open this file on factshift.center's continuous 5-simplex canvas" target="_blank" rel="noopener">Canvas ↗</a>
+          <a class="file-canvas" href="${escapeHtml(factshiftScriptHref(snippetCanvasSource(example, example.script)))}" data-tool="factshift" title="Open on factshift.center" target="_blank" rel="noopener">${example.canvasSnippet ? "Canvas snippet ↗" : "Canvas ↗"}</a>
           <a class="file-site" href="https://spwashi.com/tools/spw-parser/?spw_source=${encodeURIComponent(example.script)}#literal-parser" data-tool="site" title="Read this file in spwashi.com's parser" target="_blank" rel="noopener">Parser ↗</a>
         </div>
       </div>

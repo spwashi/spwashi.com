@@ -38,4 +38,10 @@ lore.land `~/Development/active/lore.land/PLAN.A.spw`, aspiration: an engine ano
 
 Factshift is the physics examination of one held line. It projects the parse from `line-anatomy.ts` until a dated workbench reader can say the line back (`PLAN.md`, The difference). lore.land's cadence, stones on the 13th and 26th, is that book's promise, not this canvas's release clock.
 
+## Quest snippet handoff
+
+Operation `align`, fixity `tending`. Quest examples use short expressions for the canvas, with the example ID and an observation to try in a comment inside `#spw64`. Factshift projects each formula through its normal reading and physics and shows the observation and return link in the canvas trail. Drafts carry their edited text.
+
+Verify the generated Quest example link, the snippet import and draft fallback, and the return to the corresponding Quest example.
+
 Do not deploy from this note. Do not carry the snapshot from this note. Do not answer `wonder_factshift_gestures`, `wonder_factshift_spells`, `wonder_factshift_body_laws`, or `wonder_factshift_molecule`.

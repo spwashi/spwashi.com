@@ -4,11 +4,11 @@
   "script": "factshift-center",
   "host": "factshift.center",
   "snapshot": "2026-12-05",
-  "revision": "5cdef3d",
+  "revision": "93bbcb0",
   "checkout": "workers/factshift-center/app",
   "reader": {
-    "release": "2026.12.04-pre.1",
-    "workbench": "f5e27e17"
+    "release": "2026.12.05-pre.1",
+    "workbench": "f7d4b35b"
   },
   "query": [
     "alpha",

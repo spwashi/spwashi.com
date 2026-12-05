@@ -7,7 +7,7 @@
 // slot reader and the workbench name one thing two ways, the page says so and
 // leaves the call open.
 import { COMPOUND_JOIN_OPERATORS, readBodyJoins } from "../../../public/js/semantic/expression-query.js";
-import { glyphReadings } from "../../../public/js/semantic/spw-workbench-reader.js";
+import { glyphReadings } from "./workbench.js";
 import { escapeHtml, layout } from "../../lib/shell.js";
 import { CARD_CSS, cardFacts, cardLink, questCard } from "./cards.js";
 import { paintFile, readFile } from "./file-reader.js";

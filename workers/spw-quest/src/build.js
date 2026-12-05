@@ -1,11 +1,7 @@
 // The script tool: one expression you can mutate, and the .spw you copy, format,
 // or download. Slot links keep every other slot. The script field can hold any
 // text; format only tightens spacing when the parser accepts the whole script.
-import { parse } from "../../../public/js/semantic/spw-workbench-reader.js";
-// The worker keeps no rule trace when it reads: nothing here reads one, and
-// building it was most of a cold parse (workbench bcf0da18). The page's own
-// parse, from /parser.js, keeps the bundle's default.
-const quietParse = (text) => parse(text, { eventPolicy: "none" });
+import { quietParse } from "./workbench.js";
 import { readContainers } from "../../../public/js/semantic/expression-query.js";
 import { escapeHtml } from "../../lib/shell.js";
 import { CONTAINERS, OPERATORS, OPERATOR_BY_SIGIL, PARTICLE_AIMS } from "./guide.js";

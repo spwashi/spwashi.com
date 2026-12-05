@@ -2,11 +2,7 @@
 // runs in the worker, so the guide and /build read with scripts off, and in the
 // page, where it reads again as the file changes. Both hand it the parse
 // function from the site's parser bundle.
-import { parse } from "../../../public/js/semantic/spw-workbench-reader.js";
-// The worker keeps no rule trace when it reads: nothing here reads one, and
-// building it was most of a cold parse (workbench bcf0da18). The page's own
-// parse, from /parser.js, keeps the bundle's default.
-const quietParse = (text) => parse(text, { eventPolicy: "none" });
+import { quietParse } from "./workbench.js";
 import { PEER_BRACES, PEER_SIGILS } from "../../lib/peer-kit.js";
 import { escapeHtml } from "../../lib/shell.js";
 import { noteKit } from "./note.js";
@@ -698,11 +694,18 @@ export function editorField({ id, name = "script", value, label, limit = FILE_LI
       </div>`;
 }
 
+/** A published example sends its formula and a question. An edited file sends the draft. */
+export function snippetCanvasSource(example, text) {
+  if (!example?.canvasSnippet || text !== example.script) return text;
+  const context = { id: example.id, exercise: example.asks };
+  return `// quest-snippet ${JSON.stringify(context)}\n${example.canvasSnippet}`;
+}
+
 /**
  * Scripts on: read the file again as it changes, repaint it, and redraw its
  * reading. Example tabs swap the file in place and keep the address.
  */
-function liveFile(kit, parseFile, examples, noteApi) {
+function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
   const form = document.querySelector("form[data-file]");
   if (!form) return;
   const field = form.querySelector("textarea");
@@ -849,11 +852,16 @@ function liveFile(kit, parseFile, examples, noteApi) {
   // The ways out carry the file as it stands, so a door never opens the file this page started on.
   const canvasDoor = form.querySelector("a.file-canvas");
   const siteDoor = form.querySelector("a.file-site");
+  const tabs = [...document.querySelectorAll(".examples a[data-example]")];
+  const byId = new Map(examples.map((example) => [example.id, example]));
+  const activeExample = () => byId.get(tabs.find((other) => other.getAttribute("aria-current"))?.dataset.example || "");
   const carryDoors = () => {
     const text = field.value;
     if (canvasDoor) {
       let binary = "";
-      new TextEncoder().encode(text).forEach((byte) => { binary += String.fromCharCode(byte); });
+      const source = canvasSource(activeExample(), text);
+      canvasDoor.textContent = source === text ? "Canvas ↗" : "Canvas snippet ↗";
+      new TextEncoder().encode(source).forEach((byte) => { binary += String.fromCharCode(byte); });
       canvasDoor.href = `https://factshift.center/#spw64=${btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
     }
     if (siteDoor) {
@@ -940,10 +948,7 @@ function liveFile(kit, parseFile, examples, noteApi) {
   // A choice resolved, or boot painted the note: repaint, never write.
   form.addEventListener("spw:note-painted", () => requestAnimationFrame(() => { run(); carryDoors(); }));
 
-  const tabs = [...document.querySelectorAll(".examples a[data-example]")];
-  const byId = new Map(examples.map((example) => [example.id, example]));
   const resetBtn = form.querySelector('[data-tool="reset"]');
-  const activeExample = () => byId.get(tabs.find((other) => other.getAttribute("aria-current"))?.dataset.example || "");
   const syncReset = () => {
     if (!resetBtn) return;
     const current = activeExample();
@@ -1099,9 +1104,9 @@ function liveFile(kit, parseFile, examples, noteApi) {
 /** The module script that starts liveFile with /parser.js (or a switched build). Each of `examples` carries its `links` (linksOf). */
 export function liveFileScript(examples = [], loader, { note = false, modulePath = "/parser.js" } = {}) {
   const data = JSON.stringify(FILE_DATA).replace(/</g, "\\u003c");
-  const shelf = JSON.stringify(examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links }) => ({ id, tab, group, file, says, try: attempt, asks, script, links }))).replace(/</g, "\\u003c");
+  const shelf = JSON.stringify(examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }) => ({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }))).replace(/</g, "\\u003c");
   const noteApi = note ? `(${noteKit.toString()})()` : "null";
-  const start = `(${liveFile.toString()})((${fileKit.toString()})(${data}), parse, ${shelf}, ${noteApi});`;
+  const start = `(${liveFile.toString()})((${fileKit.toString()})(${data}), parse, ${shelf}, ${noteApi}, (${snippetCanvasSource.toString()}));`;
   if (!loader) return `<script type="module">
 import { parse } from ${JSON.stringify(modulePath)};
 ${start}
