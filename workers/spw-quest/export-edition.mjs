@@ -74,6 +74,25 @@ const withAdapter = (html) => {
   if (at < 0) throw new Error(`[${LABEL}] a page has no </body> for the adapter`);
   return `${html.slice(0, at)}${ADAPTER}\n${html.slice(at)}`;
 };
+// On a file host a room is a file, so fetching it early costs no compute: a link the
+// reader rests on or presses is prefetched (speculation rules, "moderate"), and the
+// room opens from that copy. Prefetch only, never prerender: a prerendered page would
+// run its scripts, and the walk would record a room the reader never opened.
+const SPECULATION = `<script type="speculationrules">${JSON.stringify({
+  prefetch: [{
+    where: { and: [
+      { href_matches: "/*" },
+      { not: { href_matches: ["/canvas", "/canvas?*", "/*.txt", "/*.json", "/*.js", "/*.md", "/init", "/manifest.webmanifest", "/parser/*/*"] } },
+      { not: { selector_matches: "[download], [target=_blank], [rel~=nofollow]" } },
+    ] },
+    eagerness: "moderate",
+  }],
+})}</script>`;
+const withSpeculation = (html) => {
+  const at = html.indexOf("</head>");
+  if (at < 0) throw new Error(`[${LABEL}] a page has no </head> for its speculation rules`);
+  return `${html.slice(0, at)}${SPECULATION}\n${html.slice(at)}`;
+};
 // ?example= picks a file before the note boots, as the worker's render would have.
 const EXAMPLE_SCRIPTS = `<script src="/static/examples.js"></script><script src="/static/example.js"></script>`;
 const withExamples = (html) => {
@@ -134,6 +153,8 @@ for (const [address, file, { adapter = false, examples = false, status } = {}] o
   let html = await rendered(address, { status });
   if (examples) html = withExamples(html);
   if (adapter) html = withAdapter(html);
+  // The framed card has no rooms to open.
+  if (address !== "/embed") html = withSpeculation(html);
   put(file, html);
 }
 

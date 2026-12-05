@@ -632,7 +632,7 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     .door:has(a:hover, a:focus-visible) { border-color: var(--accent); }
     .door h3 { margin: 0; font-size: 1.05rem; }
     .door h3 a { color: var(--fg); text-decoration: none; }
-    .door h3 a::after { content: " →"; color: var(--accent); display: inline-block; transition: transform .18s ease; }
+    .door h3 a::after { content: "→"; margin-inline-start: .28em; color: var(--accent); display: inline-block; transition: transform .18s ease; }
     .door:hover h3 a::after { transform: translateX(3px); }
     .door p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.48; }
     .door p:has(code) { margin-top: .2rem; padding-top: .45rem; border-top: 1px dashed color-mix(in srgb, var(--line) 75%, transparent); }
