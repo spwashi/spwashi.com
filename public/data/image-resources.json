@@ -48,7 +48,7 @@
       "path": "/public/images/apple-touch-icon.png",
       "directory": "public/images",
       "format": "png",
-      "bytes": 38257,
+      "bytes": 38687,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/apple-touch-icon.png when a thumbnail visual needs a stable tracked asset."
@@ -19535,7 +19535,7 @@
       "path": "/public/images/icon-192.png",
       "directory": "public/images",
       "format": "png",
-      "bytes": 43124,
+      "bytes": 43031,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/icon-192.png when a thumbnail visual needs a stable tracked asset."
@@ -19546,7 +19546,7 @@
       "path": "/public/images/icon-512.png",
       "directory": "public/images",
       "format": "png",
-      "bytes": 344671,
+      "bytes": 177914,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/icon-512.png when a thumbnail visual needs a stable tracked asset."
@@ -19590,7 +19590,7 @@
       "path": "/public/images/icon-maskable-512.png",
       "directory": "public/images",
       "format": "png",
-      "bytes": 344671,
+      "bytes": 145790,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/icon-maskable-512.png when a thumbnail visual needs a stable tracked asset."

@@ -23,7 +23,7 @@ evidence = `Texture's shotHrefOf carries layers, scale, light, wear, process and
 
 ^"pwa_studies"{
   source = `OpenAI-generated material interpretations, guided by the installed Spwashi icon, Late Night Scene Workshop and Autumn Lantern scans.`
-  studio = `/design/logos/#pwa-material-studies shows five studies at full and small sizes; existing install icons are unchanged.`
+  studio = `/design/logos/#pwa-material-studies shows the five installed marks at full and small sizes.`
   readings = `Spwashi: enamel and brass signature; Factshift: related nodes and a lit frame; Quest: open inquiry; Texture: ink strata; Attention: aperture and glass.`
   boundary = `These are exploratory images, not evidence of historical descent or established domain marks.`
 }

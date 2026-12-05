@@ -11,7 +11,7 @@ Keep each domain's own vocabulary and distinguish implemented handoffs from prop
 ## Surfaces
 - Home and Now: align expressions, chip names and accessible destination descriptions with their actual links.
 - Texture and Attention: explain what the existing handoff carries, retains and returns.
-- Logo Studio: cite the signature studies as a family and catalogue generated PWA material studies beside the current marks.
+- Logo Studio: cite the signature studies as a family, and use the five material studies as the installed marks.
 - `.spw/caches/domain-natural-history-2026-12.spw`: evidence and future questions, not a canonical taxonomy.
 
 ## Validate
