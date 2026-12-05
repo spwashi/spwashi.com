@@ -47,12 +47,12 @@
     }
   }
 
-  async function keptFile(request, path) {
+  async function keptFile(request, path, writes) {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(path);
     if (hit) return hit;
     const response = await fetch(request);
-    if (response.ok && response.body && !response.redirected) cache.put(path, response.clone()).catch(() => {});
+    if (response.ok && response.body && !response.redirected) writes.push(cache.put(path, response.clone()).catch(() => {}));
     return response;
   }
 
@@ -65,6 +65,11 @@
       event.respondWith(canvas(url));
       return;
     }
-    if (kept.has(url.pathname) && !url.search) event.respondWith(keptFile(request, url.pathname));
+    if (kept.has(url.pathname) && !url.search) {
+      const writes = [];
+      const answer = keptFile(request, url.pathname, writes);
+      event.respondWith(answer);
+      event.waitUntil(answer.then(() => Promise.all(writes)).catch(() => {}));
+    }
   });
-})({"version":"37851a0-2026-12-03-site11","files":["/","/_spwashi@/","/assets/edges-nVo6FK2Y.js","/assets/index-3BaFo4eG.js","/assets/index-wVv-dJ1W.css","/assets/keystrokes-snzovoen.js","/assets/main-_qtzgt2L.css","/assets/main-NJy0oNVp.js","/assets/mode-mapfilter-r2AENswR.js","/assets/mutex-feed-LhP9UFyq.js","/assets/nodes-NFIZ8J-h.js","/assets/pipeline-i8yeD4AO.js","/assets/rects-jqUOT9M5.js","/assets/reinit-4jt5NJgT.js","/assets/sounds/bonk.mp3","/assets/spwashi@-g0YoMZaz.css","/assets/spwashi@-xIcTAUoq.js","/assets/workbench-adapter-OahNbOAu.js","/branding/icon-180.png","/branding/icon-192.png","/branding/icon-32.png","/branding/icon-512.png","/branding/icon-96.png","/branding/maskable-512.png","/manifest.json","/v0.0.1/favicon/16.png","/v0.0.1/favicon/192.png","/v0.0.1/favicon/32.png","/v0.0.1/favicon/512.png","/v0.0.1/favicon/96.png","/v0.0.2-alpha/favicon/16.png","/v0.0.2-alpha/favicon/192.png","/v0.0.2-alpha/favicon/32.png","/v0.0.2-alpha/favicon/512.png","/v0.0.2-alpha/favicon/96.png"],"waitMs":3500});
+})({"version":"37851a0-2026-12-03-site12","files":["/","/_spwashi@/","/assets/edges-nVo6FK2Y.js","/assets/index-3BaFo4eG.js","/assets/index-wVv-dJ1W.css","/assets/keystrokes-snzovoen.js","/assets/main-_qtzgt2L.css","/assets/main-NJy0oNVp.js","/assets/mode-mapfilter-r2AENswR.js","/assets/mutex-feed-LhP9UFyq.js","/assets/nodes-NFIZ8J-h.js","/assets/pipeline-i8yeD4AO.js","/assets/rects-jqUOT9M5.js","/assets/reinit-4jt5NJgT.js","/assets/sounds/bonk.mp3","/assets/spwashi@-g0YoMZaz.css","/assets/spwashi@-xIcTAUoq.js","/assets/workbench-adapter-OahNbOAu.js","/branding/icon-180.png","/branding/icon-192.png","/branding/icon-32.png","/branding/icon-512.png","/branding/icon-96.png","/branding/maskable-512.png","/manifest.json","/v0.0.1/favicon/16.png","/v0.0.1/favicon/192.png","/v0.0.1/favicon/32.png","/v0.0.1/favicon/512.png","/v0.0.1/favicon/96.png","/v0.0.2-alpha/favicon/16.png","/v0.0.2-alpha/favicon/192.png","/v0.0.2-alpha/favicon/32.png","/v0.0.2-alpha/favicon/512.png","/v0.0.2-alpha/favicon/96.png"],"waitMs":3500});

@@ -151,6 +151,19 @@ test('offline, a navigation opens the kept canvas, with its line still in the ad
   }
 });
 
+test('a missing snapshot file is kept before the fetch event can finish', async () => {
+  const shell = loadShell(online);
+  await shell.install();
+  const cache = shell.stores.get('factshift-center-test');
+  const file = SNAPSHOT_FILES.find((name) => name.startsWith('/assets/') && name.endsWith('.js'));
+  cache.entries.delete(new URL(file, ORIGIN).href);
+  const event = shell.fetch(file);
+  assert.equal((await event.responded).status, 200);
+  assert.equal(event.waits.length, 1, 'the cache write extends the event lifetime');
+  await Promise.all(event.waits);
+  assert.ok(await cache.match(file));
+});
+
 test('a network that hangs gives way to the kept canvas; a fresh answer wins when it comes first', async () => {
   let network = online;
   const shell = loadShell((url) => network(url), 30);

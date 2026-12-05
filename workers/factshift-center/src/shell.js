@@ -70,12 +70,12 @@ export function factshiftShell({ version, files, waitMs }) {
     }
   }
 
-  async function keptFile(request, path) {
+  async function keptFile(request, path, writes) {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(path);
     if (hit) return hit;
     const response = await fetch(request);
-    if (response.ok && response.body && !response.redirected) cache.put(path, response.clone()).catch(() => {});
+    if (response.ok && response.body && !response.redirected) writes.push(cache.put(path, response.clone()).catch(() => {}));
     return response;
   }
 
@@ -88,7 +88,12 @@ export function factshiftShell({ version, files, waitMs }) {
       event.respondWith(canvas(url));
       return;
     }
-    if (kept.has(url.pathname) && !url.search) event.respondWith(keptFile(request, url.pathname));
+    if (kept.has(url.pathname) && !url.search) {
+      const writes = [];
+      const answer = keptFile(request, url.pathname, writes);
+      event.respondWith(answer);
+      event.waitUntil(answer.then(() => Promise.all(writes)).catch(() => {}));
+    }
   });
 }
 
@@ -106,7 +111,7 @@ export const NAVIGATION_WAIT_MS = 3500;
  * 6: a pasted tealstripes or texture address keeps a readable line, a mood colour,
  *    and the physics of the site the reader came from, 2026-11-24.
  */
-export const SITE_REVISION = 11;
+export const SITE_REVISION = 12;
 export const SHELL_VERSION = `${SNAPSHOT.revision}-${SNAPSHOT.snapshot}-site${SITE_REVISION}`;
 
 /** The script at /sw.js, for a snapshot and the files it keeps; carry-shell.mjs writes it into assets/. */
