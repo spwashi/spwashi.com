@@ -706,7 +706,7 @@
       <li><a href="/specimens?q=garden#found"><code>garden</code></a> garden, in any slot</li>
     </ul>
   </form>
-<nav class="on-shelf" aria-label="On this shelf"><a href="#pressed">27 pressed forms</a> · <a href="#pages">1039 lines the pages carry</a> · <a href="#gallery">21 files from the parser's gallery</a> · <a href="#plans">53 plans, each in one line</a></nav>
+<nav class="on-shelf" aria-label="On this shelf"><a href="#pressed">27 pressed forms</a> · <a href="#pages">1043 lines the pages carry</a> · <a href="#gallery">21 files from the parser's gallery</a> · <a href="#plans">53 plans, each in one line</a></nav>
 
 <section id="pressed" class="band" aria-labelledby="pressed-title">
   <h2 id="pressed-title">Pressed forms</h2>
@@ -944,7 +944,7 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">Lines the pages carry</h2>
-  <p>spwashi.com's pages carry 1039 of these, each on the section it names. Most are a word, a lens and what it holds. These are the rarer ones; the search above reads all 1039.</p>
+  <p>spwashi.com's pages carry 1043 of these, each on the section it names. Most are a word, a lens and what it holds. These are the rarer ones; the search above reads all 1043.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
@@ -1331,10 +1331,10 @@
       <p class="moves"><a href="https://spwashi.com/play/rpg-wednesday/#rpg-wednesday">spwashi.com/play/rpg-wednesday/#rpg-wednesday</a><span aria-hidden="true"> · </span><a href="/build?script=%3Forientation%7Bkin%7D%3Clearn%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-7e2e5e80">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-7e2e5e80">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-7e2e5e80#compare">Compare</a></p>
     </li>
     </ol>
-    <p class="kind-more">Showing 24 of 34 lines — use <a href="#q">Find above</a> to search all 1039 route expressions or fetch <a href="/specimens.json">specimens.json</a>.</p>
+    <p class="kind-more">Showing 24 of 34 lines — use <a href="#q">Find above</a> to search all 1043 route expressions or fetch <a href="/specimens.json">specimens.json</a>.</p>
   </details>
   <details class="kind" id="pages-scened">
-    <summary>Held in a scene <span class="count">75</span></summary>
+    <summary>Held in a scene <span class="count">74</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-8b45621e">
       <p class="name">/</p>
@@ -1481,7 +1481,7 @@
       <p class="moves"><a href="https://spwashi.com/design/folios/#folios-release-lede">spwashi.com/design/folios/#folios-release-lede</a><span aria-hidden="true"> · </span><a href="/build?script=folio%5Brelease%5D%7Bscan.open.ask%7D(stack)%3Ccard%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-8b174320">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-8b174320">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-8b174320#compare">Compare</a></p>
     </li>
     </ol>
-    <p class="kind-more">Showing 24 of 75 lines — use <a href="#q">Find above</a> to search all 1039 route expressions or fetch <a href="/specimens.json">specimens.json</a>.</p>
+    <p class="kind-more">Showing 24 of 74 lines — use <a href="#q">Find above</a> to search all 1043 route expressions or fetch <a href="/specimens.json">specimens.json</a>.</p>
   </details>
 </section>
 
