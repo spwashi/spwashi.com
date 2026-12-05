@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
-import { CONSTRUCT_KEYS, EDGES, USAGE, joinRows, namingQuestions } from '../src/constructs.js';
+import { CONSTRUCT_KEYS, EDGES, USAGE, joinRows, namingQuestions, positionalGlyphs } from '../src/constructs.js';
 import { OPERATORS, CONTAINERS } from '../src/guide.js';
 import { PIVOT_LIMIT, familiesOf, lineFrom, pivotState, pivotsOf, withBodyPart, withFrontMark } from '../src/pivot.js';
 import { SPECIMENS } from '../src/specimens.js';
@@ -53,6 +53,18 @@ test('the map runs both ways: what a card holds names it as held, and every edge
       assert.ok(EDGES.holds.get(holder).has(key), `${holder} holds ${key}`);
     }
   }
+});
+
+test('glyphs keep their act and join readings distinct by position', async () => {
+  for (const row of positionalGlyphs()) {
+    assert.equal(row.before?.class, 'act', row.glyph);
+    assert.equal(row.before?.position, 'before', row.glyph);
+    assert.equal(row.between?.class, 'join', row.glyph);
+    assert.equal(row.between?.position, 'between', row.glyph);
+  }
+  const page = await text('/constructs');
+  assert.match(page, /id="glyph-position"/);
+  assert.match(page, /<code>\.seed<\/code>.*<code>soil\.seed<\/code>/);
 });
 
 test('usage is the shelf\'s: joins and positions count the carried lines, and the open questions carry those counts', () => {

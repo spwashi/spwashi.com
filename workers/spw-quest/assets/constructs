@@ -840,6 +840,16 @@
       <tr><td><code><span data-t="b-direction">{</span>a.b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>ident</td><td>ground</td><td class="n">687</td></tr>
     </tbody>
   </table></div>
+  <h3 id="glyph-position">One mark, two positions</h3>
+  <p>In the workbench's experimental glyph table, a mark before a word can act; between parts it can join. For example, <code>.seed</code> and <code>soil.seed</code> put the same dot in different places.</p>
+  <div class="table-scroll"><table class="joins">
+    <thead><tr><th scope="col">mark</th><th scope="col">before · act</th><th scope="col">between · join</th></tr></thead>
+    <tbody><tr><td><code>.</code></td><td>ground</td><td>tight</td></tr>
+      <tr><td><code>~</code></td><td>potential</td><td>potential</td></tr>
+      <tr><td><code>^</code></td><td>ascension</td><td>ascension</td></tr>
+      <tr><td><code>&amp;</code></td><td>subject</td><td>subject</td></tr>
+      <tr><td><code>@</code></td><td>perspective</td><td>perspective</td></tr></tbody>
+  </table></div>
   <h3 id="names">Where the names part</h3>
   <p>Each is open unless it says it is settled. Position may be the whole answer: a mark in front, between, and inside a body need not read alike.</p>
   <ol class="questions">

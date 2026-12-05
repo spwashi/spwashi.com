@@ -12,13 +12,13 @@
       "id": "shell",
       "title": "Shell",
       "hint": "The same setup without a model.",
-      "body": "test -d .git || git init\ngit submodule add https://github.com/spwashi/spw-workbench .spw/_workbench\ngit -C .spw/_workbench checkout 39bea1bec51c8793b7c93be0e6b99a31ec5249a7\nnpm --prefix .spw/_workbench ci --ignore-scripts\nnpm --prefix .spw/_workbench run spw:init -- ../.. --preset quest\nnpm --prefix .spw/_workbench run spw:doctor -- ../..\ngit diff --check\n"
+      "body": "test -d .git || git init\ngit submodule add https://github.com/spwashi/spw-workbench .spw/_workbench\ngit -C .spw/_workbench checkout 0bfb99e5b4c42743dc00c34778281eb0343f8a2e\nnpm --prefix .spw/_workbench ci --ignore-scripts\nnpm --prefix .spw/_workbench run spw:init -- ../.. --preset quest\nnpm --prefix .spw/_workbench run spw:doctor -- ../..\ngit diff --check\n"
     },
     {
       "id": "git",
       "title": "Git, in this order",
       "hint": "What each git command is for.",
-      "body": "test -d .git || git init\ngit submodule add https://github.com/spwashi/spw-workbench .spw/_workbench\ngit -C .spw/_workbench checkout 39bea1bec51c8793b7c93be0e6b99a31ec5249a7\ngit submodule update --init -- .spw/_workbench\ngit diff --check\n"
+      "body": "test -d .git || git init\ngit submodule add https://github.com/spwashi/spw-workbench .spw/_workbench\ngit -C .spw/_workbench checkout 0bfb99e5b4c42743dc00c34778281eb0343f8a2e\ngit submodule update --init -- .spw/_workbench\ngit diff --check\n"
     },
     {
       "id": "first-patch",

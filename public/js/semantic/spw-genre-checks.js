@@ -98,6 +98,27 @@ export function readGenre(output, source = '') {
     }
   }
 
+  // On a recoverable lexer error the reader may keep a whole damaged body as
+  // prose instead of returning its Bullet nodes. Read only line-leading stream
+  // marks inside those recovered spans, so one missing date does not erase the
+  // rest of a notebook's checks. Literal strings remain literals, not prose.
+  if (output?.errors?.length) {
+    const seen = new Set(entries.map((entry) => entry.line));
+    for (const node of nodes.filter((item) => item.type === 'ProseChunk' && item.span?.start && item.span?.end)) {
+      const start = node.span.start.offset;
+      const fragment = spanText(text, node);
+      for (const found of fragment.matchAll(/(^|\n)[ \t]*>>(.*)/g)) {
+        const offset = start + found.index + found[1].length;
+        const line = text.slice(0, offset).split('\n').length;
+        if (seen.has(line)) continue;
+        const match = squash(found[2]).match(ENTRY);
+        entries.push({ whole: Boolean(match && match[1] && match[3]), line });
+        seen.add(line);
+      }
+    }
+    entries.sort((a, b) => a.line - b.line);
+  }
+
   const checks = [];
   if (entries.length) {
     const loose = entries.filter((entry) => !entry.whole);

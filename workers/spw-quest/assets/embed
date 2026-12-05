@@ -664,6 +664,7 @@ const kit = (function fileKit(data) {
       }
     });
 
+    const entryLines = new Set();
     for (const n of nodes) {
       if (n.type === "Particle" && n.name) {
         if (n.aim === ">") reading.names.push(n.name.value);
@@ -675,6 +676,7 @@ const kit = (function fileKit(data) {
         const line = squash(n.item.text || spanText(text, n.item));
         const m = line.match(ENTRY);
         reading.entries.push(m ? { date: m[1], time: m[2] || "", kind: (m[3] || "").toLowerCase(), text: m[4] } : { date: "", time: "", kind: "", text: line });
+        if (n.span?.start?.line) entryLines.add(n.span.start.line);
       } else if (n.type === "Annotation" && n.name) {
         reading.notes.push({ name: n.name.value, value: unquote(n.value && n.value.token ? n.value.token.value : spanText(text, n.value)) });
       }
@@ -699,6 +701,23 @@ const kit = (function fileKit(data) {
           // A frame that holds frames (#[episode]) lists them; its own text would repeat theirs.
           const holds = n.body && nodesIn(n.body).some((m) => m.type === "Operation" && m.frame);
           if (id && id.token) reading.frames.push({ sigil, word: id.token.value, text: n.body && !holds ? inner(spanText(text, n.body)) : "" });
+        }
+      }
+    }
+
+    // A recoverable error can leave a whole body as prose instead of Bullet
+    // nodes. Keep the stream entries inside that recovered span readable too.
+    if (result.errors?.length) {
+      for (const node of nodes.filter((item) => item.type === "ProseChunk" && item.span?.start && item.span?.end)) {
+        const fragment = spanText(text, node);
+        for (const found of fragment.matchAll(/(^|\n)[ \t]*>>(.*)/g)) {
+          const offset = node.span.start.offset + found.index + found[1].length;
+          const number = text.slice(0, offset).split("\n").length;
+          if (entryLines.has(number)) continue;
+          const line = squash(found[2]);
+          const m = line.match(ENTRY);
+          reading.entries.push(m ? { date: m[1], time: m[2] || "", kind: (m[3] || "").toLowerCase(), text: m[4] } : { date: "", time: "", kind: "", text: line });
+          entryLines.add(number);
         }
       }
     }

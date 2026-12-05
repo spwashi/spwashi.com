@@ -7,6 +7,7 @@
 // slot reader and the workbench name one thing two ways, the page says so and
 // leaves the call open.
 import { COMPOUND_JOIN_OPERATORS, readBodyJoins } from "../../../public/js/semantic/expression-query.js";
+import { glyphReadings } from "../../../public/js/semantic/spw-workbench-reader.js";
 import { escapeHtml, layout } from "../../lib/shell.js";
 import { CARD_CSS, cardFacts, cardLink, questCard } from "./cards.js";
 import { paintFile, readFile } from "./file-reader.js";
@@ -293,8 +294,21 @@ export function namingQuestions() {
   ];
 }
 
+/** A glyph can carry an act before a word and a different relation between words. */
+export function positionalGlyphs() {
+  return [".", "~", "^", "&", "@"].map((glyph) => {
+    const readings = glyphReadings(glyph);
+    return {
+      glyph,
+      before: readings.find((reading) => reading.class === "act" && reading.position === "before"),
+      between: readings.find((reading) => reading.class === "join" && reading.position === "between"),
+    };
+  });
+}
+
 function joinSection() {
   const rows = joinRows().map((row) => `<tr><td><code>${paint(row.form)}</code><span class="where">${escapeHtml(row.where)}</span></td><td>${escapeHtml(row.reader || "")}</td><td>${escapeHtml(row.mark || "")}</td><td class="n">${row.n}</td></tr>`).join("\n      ");
+  const positions = positionalGlyphs().map(({ glyph, before, between }) => `<tr><td><code>${escapeHtml(glyph)}</code></td><td>${escapeHtml(before?.name || "act")}</td><td>${escapeHtml(between?.name || "join")}</td></tr>`).join("\n      ");
   return `<section id="joins" class="band" aria-labelledby="joins-title">
   <h2 id="joins-title">How lines join</h2>
   <p>Every way the shelf joins two things, with the word spwashi.com's slot reader gives each and the name the workbench gives its mark.</p>
@@ -303,6 +317,12 @@ function joinSection() {
     <tbody>
       ${rows}
     </tbody>
+  </table></div>
+  <h3 id="glyph-position">One mark, two positions</h3>
+  <p>In the workbench's experimental glyph table, a mark before a word can act; between parts it can join. For example, <code>.seed</code> and <code>soil.seed</code> put the same dot in different places.</p>
+  <div class="table-scroll"><table class="joins">
+    <thead><tr><th scope="col">mark</th><th scope="col">before · act</th><th scope="col">between · join</th></tr></thead>
+    <tbody>${positions}</tbody>
   </table></div>
   <h3 id="names">Where the names part</h3>
   <p>Each is open unless it says it is settled. Position may be the whole answer: a mark in front, between, and inside a body need not read alike.</p>
