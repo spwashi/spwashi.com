@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T17:15:47.740Z",
+  "generatedAt": "2026-12-05T01:40:03.295Z",
   "sourceRoot": "/public/images/",
-  "count": 2588,
+  "count": 2593,
   "concepts": [
     "about",
     "algorithm",
@@ -7079,6 +7079,17 @@
       "swapHint": "Use /public/images/assets/illustrations/artifact-ovoid-monolith-study-thumb.webp when a thumbnail visual needs a stable tracked asset."
     },
     {
+      "id": "attention-aperture-glass-pwa-study",
+      "title": "Attention Aperture Glass Pwa Study",
+      "path": "/public/images/assets/illustrations/attention-aperture-glass-pwa-study.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 16006,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/attention-aperture-glass-pwa-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
       "id": "boon-crown-splash",
       "title": "Boon Crown Splash",
       "path": "/public/images/assets/illustrations/boon-crown-splash-display.avif",
@@ -7616,6 +7627,17 @@
         "design"
       ],
       "swapHint": "Use /public/images/assets/illustrations/design-papergami-layout-machine-thumb.webp when a style-reference / surface / design visual needs a stable tracked asset."
+    },
+    {
+      "id": "factshift-relation-lantern-pwa-study",
+      "title": "Factshift Relation Lantern Pwa Study",
+      "path": "/public/images/assets/illustrations/factshift-relation-lantern-pwa-study.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 7328,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/factshift-relation-lantern-pwa-study.webp when a image visual needs a stable tracked asset."
     },
     {
       "id": "garden-bed-atlas",
@@ -8708,6 +8730,39 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/assets/illustrations/semantic-phases.png when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "spw-quest-open-wonder-pwa-study",
+      "title": "Spw Quest Open Wonder Pwa Study",
+      "path": "/public/images/assets/illustrations/spw-quest-open-wonder-pwa-study.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 14662,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/spw-quest-open-wonder-pwa-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "spwashi-signature-enamel-pwa-study",
+      "title": "Signature Enamel Pwa Study",
+      "path": "/public/images/assets/illustrations/spwashi-signature-enamel-pwa-study.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 12726,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/spwashi-signature-enamel-pwa-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "texture-ink-strata-pwa-study",
+      "title": "Texture Ink Strata Pwa Study",
+      "path": "/public/images/assets/illustrations/texture-ink-strata-pwa-study.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 19598,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/texture-ink-strata-pwa-study.webp when a image visual needs a stable tracked asset."
     },
     {
       "id": "ornament-scaffold-bone",

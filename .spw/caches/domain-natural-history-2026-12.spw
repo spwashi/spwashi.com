@@ -1,0 +1,38 @@
+#>domain_natural_history_2026_12
+#:operation #!cache
+#:fixity #!tending
+
+operation = "cache"
+fixity = "tending"
+source = `Creator's Domain Natural History and Spwashi × Lore.Land studies, 2026-12-04.`
+claim = `The domains share a language without sharing a body; their distinct operations make translation useful.`
+evidence = `Texture's shotHrefOf carries layers, scale, light, wear, process and palette to Attention; Attention's textureReturnOf preserves the original path and untouched query. Lore.Land's worktable.json calls a hand-chosen folio relationship near, not depiction.`
+
+^"membrane"{
+  entry = `Texture makes a material; Attention frames a subject. Scale becomes shot distance, and supported material and light words cross.`
+  return = `The original texture address keeps its own settings; choices made in Attention update the corresponding return values.`
+  boundary = `A local dropped image and its extracted colors are not promised to travel as a portable file.`
+  next = `Make the existing handoff understandable at the point of departure, then test a round trip.`
+}
+
+^"signature_family"{
+  evidence = `Late Night Scene Workshop separates S, P and W; Unary Motions names swoop; Autumn Lantern places the mark as a flame. Logo Studio keeps the current signature as a formal reference.`
+  reading = `Treat the mark as a family of handwritten motions: curved and angular components stay recognizable in relation while closure, attachment, inclination, weight and material may vary.`
+  caution = `Motion, retention and structure are proposed readings; resemblance is not proof of descent. Cite an originating folio before claiming provenance.`
+}
+
+^"pwa_studies"{
+  source = `OpenAI-generated material interpretations, guided by the installed Spwashi icon, Late Night Scene Workshop and Autumn Lantern scans.`
+  studio = `/design/logos/#pwa-material-studies shows five studies at full and small sizes; existing install icons are unchanged.`
+  readings = `Spwashi: enamel and brass signature; Factshift: related nodes and a lit frame; Quest: open inquiry; Texture: ink strata; Attention: aperture and glass.`
+  boundary = `These are exploratory images, not evidence of historical descent or established domain marks.`
+}
+
+^"ecology_studies"{
+  proposals = `Domain metabolism, capability niches, lexical migration, selective membranes, pairings, glyph morphology, changing weather and succession.`
+  creatures = `Frame-Molt, Aperture Moth, Three-Hold Beetle, Cadence Weaver and Swoopling are conceptual studies, not established Lore.Land canon.`
+  folios = `Anatomy, physiology, linguistics, symbiosis, habitat and succession are possible Domain Natural History series; prioritize evidence and one useful affordance over a taxonomy.`
+  wonder = `What does a receiving domain translate, preserve or leave behind when an idea crosses?`
+}
+
+validation = `Read the texture and attention round-trip tests; compare the folio scans and Lore.Land worktable; keep proposed readings distinct from shipped behavior.`

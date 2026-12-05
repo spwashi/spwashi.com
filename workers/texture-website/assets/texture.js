@@ -1051,10 +1051,11 @@ function drawCard(vocab, state, address, onStep, onCycleView) {
     ]),
     node("div", { class: "card-doors" }, [
       node("span", { class: "key" }, ["open in"]),
-      node("a", { href: shotHref }, ["attention.productions (frame shot) ↗"]),
+      node("a", { href: shotHref, title: "Carry the material and supported light, wear, process and palette into a shot" }, ["attention.productions (frame shot) ↗"]),
       node("a", { href: canvasHref }, ["factshift.center (canvas) ↗"]),
       node("a", { href: questHref }, ["spw.quest (build) ↗"]),
     ]),
+    node("p", { class: "card-address" }, ["A shot carries the material and supported light, wear, process and palette. Your return link keeps the texture address; local images stay in this browser."]),
     images.length ? node("div", { class: "images" }, [node("span", { class: "key" }, ["images"]), ...state.layers.filter(({ material }) => material.cls).map(({ material }) =>
       node("span", { class: "image-link" }, [node("img", { src: `/${material.slug}.png`, alt: "", width: 40, height: 40 }), node("a", { href: `/${material.slug}.png` }, [material.word]), copyButton("copy image link", imageOf(material))]))]) : "",
     node("footer", { class: "card-foot" }, [
