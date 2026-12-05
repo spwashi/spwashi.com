@@ -16,6 +16,7 @@ import {
   CARRIED_TEXT_SCALE_HEAD,
 } from "../../lib/peer-carried.js";
 import { DEFAULT_SPW_PRESETS, evalSpwDynamics, highlightSpw, serializeSpwClient } from "./spw.js";
+import { renderStoryPaths, RETURN_PATH, storyPathsClient } from "./story-paths-view.js";
 
 const VERSION = "0.1.2";
 const PINCH_PATH = peerScriptPath("pinch-text-scale");
@@ -359,13 +360,14 @@ const MANIFEST = Object.freeze({
 });
 
 const STORY_SLUGS = STORIES.map((s) => `/${s.slug}/`);
-const SW_JS = `const CACHE = "smut-today-${VERSION}-bitmap-icons";
+const SW_JS = `const CACHE = "smut-today-${VERSION}-bitmap-icons-paths";
 const KEPT = ${JSON.stringify([
   "/",
   "/to-you/",
   "/pitches/",
   ...STORY_SLUGS,
   "/app.js",
+  "/story-paths.js",
   "/text-scale-head.js",
   "/text-scale.js",
   "/text-scale.css",
@@ -1301,6 +1303,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
   <meta property="og:url" content="${escapeHtml(canonical)}">
   <script src="/text-scale-head.js"></script>
   <script src="/app.js" defer></script>
+  <script src="/story-paths.js" defer></script>
   <style>
     :root {
       color-scheme: dark;
@@ -1659,6 +1662,14 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     @media (hover: hover) and (pointer: fine) {
       :root { --touch: 36px; }
     }
+    .story-paths { margin-block: 2rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
+    .story-paths[hidden] { display: none; }
+    .path-choices { display: grid; gap: .55rem; margin-block: 1rem; }
+    .path-choices details { border: 1px solid var(--line); border-radius: .35rem; padding: .75rem; }
+    .path-choices summary { cursor: pointer; font-weight: 650; }
+    .path-choices summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .path-memory { margin-block-start: 1rem; }
+    .path-memory label { display: flex; align-items: baseline; gap: .5rem; }
     @media print {
       body > header, body > footer, .before, .next, .cta-row, .room-dial, .corridor, .beat-note, .timed-bar, .shot-btn { display: none; }
       body { background: #fff; color: #000; }
@@ -1771,6 +1782,7 @@ function renderIndex(now, prefs, mood = "") {
   <nav class="room-dial" id="room-dial" aria-label="Room mood filter">${dialPills}</nav>
   <p class="note" id="dial-status" aria-live="polite">${activeMood ? `Tuned to ${escapeHtml(activeMood)} — ${escapeHtml(REGISTER[activeMood].audience)}.` : "Showing all four doors in the corridor."}</p>
 </section>
+${RETURN_PATH}
 <section aria-labelledby="today-title">
   <h2 id="today-title" class="kicker">${activeMood ? `${escapeHtml(activeMood)} lead` : `Today · ${escapeHtml(new Date(now).toISOString().slice(0, 10))}`}</h2>
   ${renderStoryCard(featured, { today: true, mood: activeMood })}
@@ -1908,6 +1920,7 @@ function renderStory(story, prefs, mood = "") {
   </div>
   <div class="prose" id="text">${renderParagraphs(story.body)}</div>
   <p class="end" aria-hidden="true">· · ·</p>
+  ${renderStoryPaths(story.slug, STORIES)}
   ${renderLinger(story)}
   ${renderKeeps(story)}
   ${renderEditorialShot(story)}
@@ -2075,6 +2088,12 @@ export default {
           "Content-Type": "text/javascript; charset=UTF-8",
           "Cache-Control": "public, max-age=3600",
         },
+      });
+    }
+
+    if (url.pathname === "/story-paths.js") {
+      return new Response(storyPathsClient(STORIES), {
+        headers: { ...BASE_SECURITY, "Content-Type": "text/javascript; charset=UTF-8", "Cache-Control": "public, max-age=3600" },
       });
     }
 
