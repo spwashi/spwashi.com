@@ -1282,11 +1282,11 @@
       <dl class="slots"><div><dt>subject</dt><dd><code>~studio</code></dd></div><div><dt>body</dt><dd><code> collage; laminate; paint </code></dd></div><div><dt>projection</dt><dd><code>stack</code></dd></div></dl>
       <p class="moves"><a href="https://spwashi.com/design/folios/#folios-hero">spwashi.com/design/folios/#folios-hero</a><span aria-hidden="true"> · </span><a href="/build?script=~studio%7B%20collage%3B%20laminate%3B%20paint%20%7D%3Cstack%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-edffc679">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-edffc679">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-edffc679#compare">Compare</a></p>
     </li>
-      <li class="specimen" id="s-r-38e72d3d">
+      <li class="specimen" id="s-r-7b0717e8">
       <p class="name">/now/</p>
-      <p class="line"><code><span data-t="action">!</span>dispatch<span data-t="b-scene">(</span>dec_02<span data-t="b-scene">)</span><span data-t="b-direction">{</span> materials; valence; coreference <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>now<span data-t="b-concept">&gt;</span></code></p>
-      <dl class="slots"><div><dt>subject</dt><dd><code>!dispatch</code></dd></div><div><dt>body</dt><dd><code> materials; valence; coreference </code></dd></div><div><dt>projection</dt><dd><code>now</code></dd></div><div><dt>scope</dt><dd><code>dec_02</code></dd></div></dl>
-      <p class="moves"><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a><span aria-hidden="true"> · </span><a href="/build?script=!dispatch(dec_02)%7B%20materials%3B%20valence%3B%20coreference%20%7D%3Cnow%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-38e72d3d">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-38e72d3d">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-38e72d3d#compare">Compare</a></p>
+      <p class="line"><code><span data-t="action">!</span>dispatch<span data-t="b-scene">(</span>dec_05<span data-t="b-scene">)</span><span data-t="b-direction">{</span> canvas; memory; settings; selectors <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>now<span data-t="b-concept">&gt;</span></code></p>
+      <dl class="slots"><div><dt>subject</dt><dd><code>!dispatch</code></dd></div><div><dt>body</dt><dd><code> canvas; memory; settings; selectors </code></dd></div><div><dt>projection</dt><dd><code>now</code></dd></div><div><dt>scope</dt><dd><code>dec_05</code></dd></div></dl>
+      <p class="moves"><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a><span aria-hidden="true"> · </span><a href="/build?script=!dispatch(dec_05)%7B%20canvas%3B%20memory%3B%20settings%3B%20selectors%20%7D%3Cnow%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/pivot?s=r-7b0717e8">Pivot</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-7b0717e8">Canvas</a><span aria-hidden="true"> · </span><a href="/specimens?a=r-7b0717e8#compare">Compare</a></p>
     </li>
       <li class="specimen" id="s-r-d4d4dda6">
       <p class="name">/now/</p>
