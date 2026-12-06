@@ -57,7 +57,7 @@ intent: .{
  ~#with: @scholarly_utilization
  arming_gate = ?(#approach) ~> !import(cluster) ~> ?(#engage) ~> !mount(weighted_offer)
  arrival_split = ^module[overloaded] ~> { #arrival_projection; #engagement_half }
- host_quiet_filter = %root_writes{ 0 } & %host_styled_writes{ 0 } ~> #first_cluster_candidate
+ host_quiet_filter = %root_writes{ 0 } & %host_styled_writes{ 0 } ~> #candidate[first]
  scroll_guard = touch_scroll@host ~> ~!(wake_cluster)
 }[reg=facet]
 
@@ -100,7 +100,7 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-engagement_clusters-001"
  layer = "pragmatic"
- expression = #reader[engage]{ host } ~> !mount(cluster) & ~!(mount_all_on_arrival)
+ expression = #reader[engage]{ host } ~> !mount(cluster) & ~!(mount[arrival, all])
  hypothesis = "Arming modules behind engagement and host-write censuses defers unused runtime cost without losing rest-state cues."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/kernel/engagement.js"
@@ -110,9 +110,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = #scroll_gesture@host ~> ~!(wake_module)
- i2 = #primed_behavior & ~#chosen ~> #cached_import & ~!(root_write)
- i3 = #salience_weight ~> #css_custom_property & ~!(new_data_spw_family)
+ scroll_quiet = #scroll_gesture@host ~> ~!(wake_module)
+ quiet_prime = #primed_behavior & ~#chosen ~> #cached_import & ~!(root_write)
+ no_new_family = #salience_weight ~> #css_prop[custom] & ~!(family[data_spw, new])
 }[reg=facet]
 
 ^"validation"{

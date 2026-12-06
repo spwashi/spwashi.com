@@ -103,7 +103,7 @@ dispatch: .{
 ^"ontology_algebra"{
  ~#with: @scholarly_utilization
  seral_succession = ~stub ~> #>named_line ~> ^edition ~> *collection ~> .archive
- habitat_operad = #>cluster[bundle]{ { hook; hub; cluster; path; read } & (cadence){ close_13th, close_26th } ~> @return_leg }
+ habitat_operad = #>cluster[bundle]{ { hook; hub; cluster; path; read } & (cadence){ close_13th, close_26th } ~> return_leg }
  diachronic_probe = { parser_v03 }.{ parser_v04 } ~> %measure{ construct_friction }
 }[reg=facet]
 
@@ -129,9 +129,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = page_cluster[owns]{ habitat, seat_sequence, seral_stage, copy_half_life, peer_return } & ~!(css_js_internals)
- i2 = page_specimen ~> spw_integrity[parse_clean]
- i3 = { parser_friction, plugin_ask } ~> @upstream_recommendations & ~!(local_grammar_fork)
+ habitat_scope = page_cluster[owns]{ habitat, seat_sequence, seral_stage, copy_half_life, peer_return } & ~!(css_js_internals)
+ parse_integrity = page_specimen ~> spw_integrity[parse_clean]
+ no_fork = { parser_friction, plugin_ask } ~> @upstream_recommendations & ~!(local_grammar_fork)
 }[reg=facet]
 
 # ── Wonders: Language Evolution, Workbench Tooling & Plugins ───────────

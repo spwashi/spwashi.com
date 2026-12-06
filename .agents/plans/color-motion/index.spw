@@ -35,7 +35,7 @@ intent: .{
   owner = #color_motion
   kind = #!plan
   bucket = #!canonical_tracks
-  artifacts = { @plan, @core, @material, @cards }
+  artifacts = { @plan }
   goal = { palette, operator_hue, timing_band, focus_ring } ~> coherent_feel<without_redesign>
 }[reg=facet]
 
@@ -55,10 +55,10 @@ intent: .{
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!restraint ~ "feel intent, not spectacle"
+  tone = #!restraint ~ intent[felt] & ~!spectacle
   accuracy = { @core[tokens], @wonder[memory] } ~ ?personality_audit
-  direction = operator_family[timing]{ end_to_end } ~> %measure{ legibility }
-  inspiration = "operators feel like instruments with temperament"
+  direction = operator_family[timing]{ unified } ~> %measure{ legibility }
+  inspiration = operators[instrument] ~ temperament
   alignment = { #relational_attention_media, #settings_theme_packs }
 }[reg=facet]
 
@@ -85,7 +85,7 @@ dispatch: .{
 ^"owner_claim"{
   claim_id = "plan-color_motion-001"
   layer = "pragmatic"
-  expression = { @core, @material, @cards } ~> focus_and_motion<one_system>
+  expression = { @core, @material, @cards } ~> { focus, motion }<one_system>
   hypothesis = "Tuning operator hues, single-owner card motion, and one focus outline in core tokens sharpens legibility without flattening character."
   spec_ref = ~"./PLAN.md"
   impl_ref = ~"../../../public/css/tokens/core.css"
@@ -97,8 +97,8 @@ dispatch: .{
 ^"color_motion_algebra"{
   ~#with: @scholarly_utilization
   operator_distinction = { sigil_hue, surface_warmth } & contrast_gate ~> legibility<one_key>
-  card_motion_owner = @material[timing] ~ @whimsy[paper_paint] ~> settled_card<no_split_transition>
-  focus_ring_unity = keyboard_focus@control[active_op_color] ~> single_outline<wcag_3_to_1>
+  card_motion = @material[timing] ~ @whimsy[paper_paint] ~> card[settled] & ~!(transition[split])
+  focus_unity = keyboard_focus@control[active_op] ~> outline[single]<wcag_3_1>
   tuning_loop = { @core; @material; @cards; @settings_route } ~> %measure{ contrast, timing_band }
 }[reg=facet]
 
@@ -124,9 +124,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = { @core; @material } ~> single_surface_timing_owner
-  i2 = keyboard_focus & forced_colors ~> single_outline_ring
-  i3 = operator_hue ~ surface_warmth ~> legible_at_pocket
+  timing_owner = { @core; @material } ~> owner[single]{ timing }
+  focus_unity = keyboard_focus & forced_colors ~> outline[single]
+  pocket_legibility = operator_hue ~ surface_warmth ~> legible@pocket
 }[reg=facet]
 
 ^"validation"{

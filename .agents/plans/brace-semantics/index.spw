@@ -92,9 +92,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = brace_pair[taught] ~> one_meaning & ~!(file_local_drift)
- i2 = { page, region, component } ~> one_entry & one_way_back
- i3 = serializer_output ~> @spw_workbench_parser & ~!(prose_fallback)
+ pair_monosemy = brace_pair[taught] ~> meaning[one] & ~!(local_drift)
+ roundtrip = { page, region, component } ~> entry[one] & return_path[one]
+ parser_parity = serializer_output ~> @spw_workbench_parser & ~!(prose_fallback)
 }[reg=facet]
 
 ^"validation"{

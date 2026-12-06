@@ -36,8 +36,8 @@ intent: .{
   owner = #midjourney_design_concepts
   kind = #!plan
   bucket = #!canonical_tracks
-  artifacts = { @plan, @image_provenance_js, @asset_management }
-  goal = { creator_scan, render_study } ~> sidecar & single_placement<belongs_to_page>
+  artifacts = { @plan }
+  goal = { creator_scan, render_study } ~> sidecar & single_placement<page_bound>
 }[reg=facet]
 
 ^"dimensions"{
@@ -49,17 +49,17 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
-  thesis = creator_hand[leads] ~ render_study[input] ~> promoted_asset<sidecar_and_placement>
+  thesis = creator_hand[leads] ~ render_study[input] ~> promoted_asset{ sidecar, placement }
   concepts = { concept_study, asset_promotion, animation_reference, unsorted_pipeline, design_experiments }
   surfaces = { @design_experiments, @public_images, @unsorted_curation, @raw_2x2 }
   fixity = #!tending
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!sketchbook ~ "studies stay studies until promoted"
+  tone = #!sketchbook ~ study[held] ~> promotion[gated]
   accuracy = { @image_provenance_js, @image_review } & ~?(unpromoted_studies)
-  direction = study_asset[image_naming_magic] ~> promoted_route_asset
-  inspiration = "visual curiosity feeds public routes, not only experiments"
+  direction = study_asset[image_naming_magic] ~> route_asset[promoted]
+  inspiration = curiosity[visual] ~> { @design_experiments, public_routes }
   alignment = { #style_image_cohesion, #unsorted_image_rollout, @plan_color_motion }
 }[reg=facet]
 
@@ -74,6 +74,8 @@ dispatch: .{
   illustrations = @illustrations
   motifs = @motifs
   home = @home
+  image_provenance_js = @image_provenance_js
+  asset_management = @asset_management
   scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
@@ -92,7 +94,7 @@ dispatch: .{
 ^"owner_claim"{
   claim_id = "plan-midjourney_design_concepts-001"
   layer = "pragmatic"
-  expression = { *original, ~generated } ~> sidecar & placement<belongs_to_page>
+  expression = { *original, ~generated } ~> sidecar & placement<page_bound>
   hypothesis = "Creator scans lead while promoted Midjourney studies enter only through a sidecar, provenance tag, and page-bound placement."
   spec_ref = ~"./PLAN.md"
   impl_ref = ~"../../../public/js/runtime/expression/image-provenance.js"
@@ -106,7 +108,7 @@ dispatch: .{
   provenance_split = *scan[original] ~ ~render[generated]
   promotion_gate = raw_study ~> { sidecar; registry_entry; route_placement } ~> public_asset
   reading_lineage = midjourney_reading ~ source_scan ~> traceable_origin
-  manifest_hygiene = image_manifest & ~!(gitignored_raw_paths)
+  manifest_hygiene = image_manifest & ~!(raw_paths[gitignored])
 }[reg=facet]
 
 ^"measurements"{
@@ -155,9 +157,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = creator_art[leads] & render_study[requires_page_reason]
-  i2 = public_asset ~> @image_provenance_js[verified]
-  i3 = @asset_management[staging] & ~!(tracked_raw_zips)
+  hand_priority = creator_art[leads] & render_study[page_reason]
+  provenance_gate = public_asset ~> @image_provenance_js[verified]
+  raw_staging = @asset_management[staging] & ~!(raw_zips[tracked])
 }[reg=facet]
 
 ^"validation"{

@@ -43,7 +43,7 @@ intent: .{
 
 ^"conceptual_model"{
  thesis = #crew_world & #eight_facets & #pinned_draw ~> #authored_scene<composite_only>
- concepts = { crew_world, eight_facets, daily_draw, reader_pins, composite_cast, consent_on_page }
+ concepts = { crew_world, eight_facets, daily_draw, reader_pins, composite_cast, page_consent }
  surfaces = { @worker_index, @plan_workers_wonder_kit, @plan_model_lore, @plan_topic_building_blocks }
  fixity = #!tending
 }[reg=facet]
@@ -52,8 +52,8 @@ intent: .{
  ~#with: @scholarly_utilization
  eight_facets = { identity, communication, desire, village, work, oscillation, tradition, scene }
  daily_draw = #reader_timezone & { #who; #where; #when; #pace; #facet } ~> #authored_scene
- pin_state = #settle_cookie & #url_pins ~> #zero_script_csp
- safety_boundary = #adults_only & #consent_on_page & #composite_cast & ~!(real_person_trace)
+ pin_state = #settle_cookie & #url_pins ~> #csp[zero_script]
+ safety_boundary = #adults_only & consent@page & #composite_cast & ~!(trace[real_person])
 }[reg=facet]
 
 ^"measurements"{
@@ -106,9 +106,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = #every_encounter ~> #adults_only & #consent_on_page & #composite_cast
- i2 = #worker_csp ~> #zero_script & #single_settle_cookie
- i3 = #actress_and_musician ~> #employ_and_protect & ~!(sexual_scene)
+ consent_boundary = #encounter ~> #adults_only & consent@page & #composite_cast
+ zero_script = #worker_csp ~> #zero_script & #settle_cookie[single]
+ crew_protection = { #actress, #musician } ~> (#employ & #protect) & ~!(sexual_scene)
 }[reg=facet]
 
 ^"validation"{

@@ -9,7 +9,7 @@
 #:fixity #!tending
 #:layer #!pragmatics
 
-expression = #>promo_wonder_cycle[prime]{closes.offers.paths}(now)<what_you_leave_with>
+expression = #>promo_wonder_cycle[prime]{closes.offers.paths}(now)<takeaway>
 
 operation = "prime"
 fixity = "tending"
@@ -39,7 +39,7 @@ intent: .{
  kind = #!plan
  bucket = #!active_backlog
  artifacts = { @plan, @wip }
- goal = #authored_html ~> { ?wonder_lane; @promo_lane } & #resting_seat_notice ~> #close_receipts
+ goal = #authored_html ~> { ?wonder_lane; #promo_lane } & #resting_seat[notice] ~> #close_receipts
 }[reg=facet]
 
 ^"dimensions"{
@@ -51,7 +51,7 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = #local_date ~> #deterministic_cycle & #resting_seat_notice ~> #layered_offer
+ thesis = #local_date ~> #deterministic_cycle & #resting_seat[notice] ~> #layered_offer
  concepts = { promo, wonder, cadence, close_receipt, resting_seat }
  surfaces = { @feed, @cycle, @notices, @services, @tiktok, @film, @now_route, @streaming_attention_rooms }
  fixity = #!tending
@@ -59,10 +59,10 @@ intent: .{
 
 ^"cadence_algebra"{
  ~#with: @scholarly_utilization
- deterministic_pick = #local_date ~> { #daily_weekday; #weekly_index } ~> #authored_fallback_first
- resting_seat = #footer_in_view & %post_scroll_1_4s & %dwell_12s & #surface_overlap ~> !toast_once
- pricing_layers = { #picturable_anchor; #exchange_medium; #conversation_scope } & ~!(enigma_as_anchor)
- close_ledger = { #day_13th; #day_26th } ~> { #receipts_filed; #no_receipts_filed }
+ deterministic_pick = #local_date ~> { #daily_weekday; #weekly_index } ~> #fallback[authored]
+ resting_seat = #footer[in_view] & %post_scroll & %dwell_12s & #surface_overlap ~> !toast_once
+ pricing_layers = { #picturable_anchor; #exchange_medium; #conversation_scope } & ~!(enigma[anchor])
+ close_ledger = { #day_13th; #day_26th } ~> { #receipts_filed; #receipts[none] }
 }[reg=facet]
 
 ^"measurements"{
@@ -115,7 +115,7 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-promo_wonder_cycle-001"
  layer = "pragmatic"
- expression = #local_date{ @cycle & @feed } ~> #authored_first & #resting_seat_notice
+ expression = #local_date{ @cycle & @feed } ~> #authored_first & #resting_seat[notice]
  hypothesis = "Serving deterministic daily/weekly entries from authored HTML first with optional JSON hydration keeps Home readable with scripts off and notices earned."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/typed/promo-wonder-cycle.js"
@@ -125,9 +125,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = #static_html ~> #complete_without_js & #optional_feed
- i2 = #notice_offer ~> #resting_seat & @wonder_architecture & ~!(modal_trap)
- i3 = #pricing_ladder ~> #layered_anchors & ~!(enigma_on_ladder)
+ authored_first = #static_html ~> (#complete & ~!(js_required)) & #optional_feed
+ earned_notice = #notice_offer ~> #resting_seat & @wonder_architecture & ~!(modal_trap)
+ tangible_ladder = #pricing_ladder ~> #layered_anchors & ~!(enigma@ladder)
 }[reg=facet]
 
 ^"validation"{

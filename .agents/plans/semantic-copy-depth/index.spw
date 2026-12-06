@@ -45,16 +45,16 @@ intent: .{
 
 ^"conceptual_model"{
   thesis = copy[register]{ entry, normal, dense, technical } & base_prose<one_page>
-  concepts = { copy_depth, register, entry_normal_dense, referentiality, reading_calm, thought_trace, display_case }
+  concepts = { copy_depth, register, register_triad, referentiality, reading_calm, thought_trace, display_case }
   surfaces = { @copy_ecology, @copy_accessor, @slop_feeling }
   fixity = #!stable
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!editorial ~ "respect reading calm on public routes"
-  accuracy = @copy_review_2026_11 & site_wide_register[uneven]
-  direction = { @slop_feeling, #pure_math_routes } & (turn){ shelf[case], dense } & ~!(new_attr_family)
-  inspiration = "readers feel led, not lectured"
+  tone = #!editorial ~ reading_calm@public_routes
+  accuracy = @copy_review_2026_11 & register@site[uneven]
+  direction = { @slop_feeling, #pure_math_routes } & (turn){ shelf[case], dense } & ~!(attr_family[new])
+  inspiration = readers[led] & ~!lectured
   alignment = { #vocabulary_metaphor_growth_synthesis, #component_region_personality, @ai_writing_smells }
 }[reg=facet]
 
@@ -94,8 +94,8 @@ dispatch: .{
 ^"copy_depth_algebra"{
   ~#with: @scholarly_utilization
   register_ladder = { entry; normal; dense } & @copy_accessor[handles] ~> tuned_depth
-  base_prose_invariant = html_route[scripts_off] ~> complete_reading<no_split_version>
-  trace_vs_shelf = paragraph[claim_first] ~ shelf[case] & ~!(@ai_writing_smells)
+  prose_invariant = html_route[scripts_off] ~> complete_reading & ~!split
+  trace_shelf = paragraph[claim_first] ~ shelf[case] & ~!(@ai_writing_smells)
 }[reg=facet]
 
 ^"measurements"{
@@ -120,9 +120,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = authored_base_prose ~> complete_and_crawlable<without_js>
-  i2 = @copy_accessor[three_families] & ~!(fourth_accessor_family)
-  i3 = link_dense_shelf ~> explicit_shelf_or_trace & ~!(disguised_claim)
+  base_prose = noscript ~> prose[authored]{ complete, crawlable }
+  accessor_cap = @copy_accessor[three_families] & ~!(accessor[fourth])
+  shelf_honesty = shelf[link_dense] ~> (shelf[explicit] ~ trace) & ~!(claim[disguised])
 }[reg=facet]
 
 ^"validation"{

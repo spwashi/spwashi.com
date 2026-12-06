@@ -94,8 +94,8 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = commit_body ~> exact_one_episode{ ~scene; !change; *verify }
- i2 = reflow_step ~> { html_backs_claim; check_local }
+ episode_close = commit_body ~> episode[one]{ ~scene; !change; *verify }
+ html_backing = reflow_step ~> { html_backs_claim; check_local }
 }[reg=facet]
 
 ^"validation"{

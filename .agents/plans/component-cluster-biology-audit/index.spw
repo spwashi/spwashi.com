@@ -34,7 +34,7 @@ intent: .{
 
 ^"conceptual_model"{
  thesis = components[guild]{ soil & canopy & decomposer } ~> %measure{ glyph_room, reader_health }
- concepts = { component_guild_biology, slot_anatomy, brace_aperture_materials, glyph_room_stability, decomposer_debt, fail_closed_readers }
+ concepts = { component_guild_biology, slot_anatomy, material[brace, aperture], glyph_room_stability, decomposer_debt, fail_closed_readers }
  surfaces = { @public_css, @public_js, @workers_lib, @component_biome, @collectible_typographic_ecology }
  fixity = #!experimental
 }[reg=facet]
@@ -118,8 +118,8 @@ dispatch: .{
  %soil_to_has_ratio {
   kind = "objective"
   source = ".spw/conventions/component-biome.spw#soil"
-  value = "33:1"
-  unit = "ratio (6430 downward declarations vs 197 :has selectors)"
+  value = 33
+  unit = "ratio (33:1; 6430 downward declarations vs 197 :has selectors)"
  }
  %unprojected_geometries {
   kind = "objective"
@@ -136,9 +136,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = component_biology[owns]{ slot_anatomy, soil, canopy, charge_metabolism, glyph_room, decomposer_debt } & ~!(route_ia)
- i2 = ~!(new_data_spw_family) & { reuse_attrs; retire_orphan_writers }
- i3 = { compiler_ask, plugin_ask } ~> @upstream_recommendations & ~!(local_grammar_fork)
+ biology_boundary = component_biology[owns]{ slot_anatomy, soil, canopy, charge_metabolism, glyph_room, decomposer_debt } & ~!(route_ia)
+ attribute_canon = ~!(family[data_spw, new]) & { reuse_attrs; retire_orphan_writers }
+ no_fork = { compiler_ask, plugin_ask } ~> @upstream_recommendations & ~!(local_grammar_fork)
 }[reg=facet]
 
 # ── Wonders: Language Evolution, Partial Compilation & Plugins ─────────

@@ -18,7 +18,7 @@ intent: .{
  owner = #literacy_precipitation_press
  kind = #!plan
  bucket = #!public_route_proof_genre
- artifacts = { @plan, #index }
+ artifacts = { @plan }
  goal = { named_effects; bulletin_board; print_sheet; edition; physical_press } ~> condensed_literacy
 }[reg=facet]
 
@@ -46,8 +46,8 @@ intent: .{
 
 ^"plan_refinement"{
  tone = publisher_patience ~> { rung_earns_next }
- accuracy = @effect_ledger[rung_1_live] & bulletin_to_print[unshipped]
- direction = { bulletin_to_route_proof } ~> metaphor_expansion
+ accuracy = @effect_ledger[rung_1_live] & (bulletin ~> print)[unshipped]
+ direction = { bulletin ~> route_proof } ~> metaphor_expansion
  inspiration = esoteric_effect ~> teachable_artifact
  alignment = { #spellcraft_authoring, #appendices_print_and_film }
 }[reg=facet]
@@ -87,9 +87,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = each_rung[n] ~> inherits[n_minus_1]
- i2 = artifact_projection & { print, screenshot, paper } ~> preserved_identity
- i3 = board_surface[curation] & ~!(chronological_feed)
+ rung_inheritance = each_rung[n] ~> inherits[prior_rung]
+ medium_invariance = artifact_projection & { print, screenshot, paper } ~> preserved_identity
+ curated_board = board_surface[curation] & ~!(chronological_feed)
 }[reg=facet]
 
 ^"validation"{

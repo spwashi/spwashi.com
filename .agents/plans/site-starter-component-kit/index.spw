@@ -64,14 +64,14 @@ dispatch: .{
  plan = @plan
  bundling_plan = @bundling_plan
  bundling_prime = @bundling_prime
- plan_site_source_layout = @plan_site_source_layout
- site_starter_component_kit = @site_starter_component_kit
- public_css_compose_css = @public_css_compose_css
- public_js_compose_js = @public_js_compose_js
+ source_layout = @plan_site_source_layout
+ starter_kit = @site_starter_component_kit
+ compose_css = @public_css_compose_css
+ compose_js = @public_js_compose_js
  catalog = @catalog
  starter_inventory = @starter_inventory
- public_css_readme_md = @public_css_readme_md
- public_js_readme_md = @public_js_readme_md
+ css_readme = @public_css_readme_md
+ js_readme = @public_js_readme_md
  style = @style
 }[reg=facet]
 
@@ -95,7 +95,7 @@ dispatch: .{
 
 ^"kit_algebra"{
  ~#with: @scholarly_utilization
- compose_door = { @public_css_compose_css, @public_js_compose_js } ~> host_mount<no_personal_shell>
+ compose_door = { @public_css_compose_css, @public_js_compose_js } ~> host_mount & ~!(personal_shell)
  pilot_options = { texture_slice; design_specimen; spw_instrument } ~> creator_gate<first_portable>
  layer_split = @public_css_compose_css[seven_layers] ~ @portable_css_cache[pc_006] ~ @peer_kit[tokens_only]
 }[reg=facet]
@@ -110,15 +110,15 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = portable_piece ~> { slots, states, styles, assets } & ~!(personal_shell)
- i2 = @starter_inventory & @portable_audit ~> boundary_verified
+ portable_boundary = portable_piece ~> { slots, states, styles, assets } & ~!(personal_shell)
+ inventory_parity = @starter_inventory & @portable_audit ~> boundary_verified
 }
 
 ^"validation"{
- v1 = !run{ "npm run starter:inventory -- --check" }
- v2 = !run{ "npm run audit:portable" }
- v3 = !run{ "node --check scripts/starter-inventory.mjs" }
- v4 = !run{ "npm run check:local" }
+ inventory = !run{ "npm run starter:inventory -- --check" }
+ portable = !run{ "npm run audit:portable" }
+ script_syntax = !run{ "node --check scripts/starter-inventory.mjs" }
+ local = !run{ "npm run check:local" }
 }
 
 #>wonder_site_starter_first_portable

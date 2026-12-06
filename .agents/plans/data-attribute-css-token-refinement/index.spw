@@ -27,7 +27,7 @@ intent: .{
   owner = #data_attribute_css_token_refinement
   kind = #!plan
   bucket = #!css_layout_interaction
-  artifacts = { @plan, #index }
+  artifacts = { @plan }
   goal = { @core_tokens; @dimensions_tokens; @flourish_tokens } ~> fallback_hygiene<one_definition>
 }[reg=facet]
 
@@ -48,7 +48,7 @@ intent: .{
 
 ^"token_algebra"{
   bedrock_precedence = { @core_tokens, @flourish_tokens } ~> { grammar, components, routes }
-  thermodynamic_bridge = { tangibility, viscosity, coherence, accent_strength }@data_spw ~> typed_attr<css_custom_property>
+  thermodynamic_bridge = data_spw{ tangibility, viscosity, coherence, accent_strength } ~> typed_attr<css_custom_property>
   write_governance = { author_owned; transient_state; inspection_hint } & dom_contracts<guarded_write>
   fallback_hygiene = var_ref@css & (defined@core_tokens & uniform_fallback) ~> ~!(silent_fork)
 }[reg=facet]
@@ -66,9 +66,9 @@ intent: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = shared_tokens ~> { @core_tokens, @flourish_tokens }<single_anchor>
-  i2 = @dimensions_tokens[supports_attr] ~> { spw_tangibility, spw_viscosity, spw_coherence, spw_accent_strength }
-  i3 = js_attribute_writes ~> dom_contracts[guarded] & ~!(silent_css_observed_mutation)
+  token_anchor = shared_tokens ~> { @core_tokens, @flourish_tokens }<single_anchor>
+  attr_bridge = @dimensions_tokens[supports_attr] ~> { spw_tangibility, spw_viscosity, spw_coherence, spw_accent_strength }
+  guarded_writes = js_attribute_writes ~> dom_contracts[guarded] & ~!(css_mutation[silent])
 }[reg=facet]
 
 ^"validation"{

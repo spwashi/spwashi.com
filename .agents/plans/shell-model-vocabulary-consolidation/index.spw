@@ -18,7 +18,7 @@ intent: .{
  owner = #shell_model_vocabulary_consolidation
  kind = #!plan
  bucket = #!css_layout_interaction
- artifacts = { @plan, @census, #index }
+ artifacts = { @plan }
  goal = { shell_strata, chrome_tiers, overlays, edges_rails } ~> one_glossary & ~!(rename_storm)
 }[reg=facet]
 
@@ -91,7 +91,7 @@ intent: .{
 
 ^"plan_refinement"{
  tone = lexicographer ~> { merge_synonyms; creator_gate }
- accuracy = @census[exists] & glossary[awaiting_authoritative_choice]
+ accuracy = @census[exists] & glossary[pending] ~> ?creator_choice
  direction = @census ~> decision_record ~> rename_attributes
  inspiration = shared_words ~ reduced_friction
  alignment = { #homonym_renaming, #language_reclustering, #page_component_census }
@@ -127,7 +127,7 @@ dispatch: .{
 ^"connection_points"{
  owner_rail = #css_architecture_readability
  related_plans = { @plan_floating_chrome_stack, @plan_navigation_header_disclosure, @compositional_css_electrostatics, @plan_symphonic_loading_layered_editions }
- handoff = @census ~> shell_disclosure_replacement & @compositional_css_electrostatics[evidence_only]
+ handoff = @census ~> shell_disclosure[replace] & @compositional_css_electrostatics[evidence_only]
 }[reg=facet]
 
 ^"owner_claim"{
@@ -143,9 +143,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = @census ~> glossary_decision ~> rename@css & rename@js
- i2 = word_scatter[after] ~< word_scatter[before]
- i3 = ~!(new_metaphor_before_strata_consolidation)
+ glossary_first = @census ~> glossary_decision ~> rename@css & rename@js
+ scatter_shrinks = word_scatter[after] ~< word_scatter[before]
+ strata_first = strata[consolidate] ~> ?new_metaphor
 }[reg=facet]
 
 ^"validation"{

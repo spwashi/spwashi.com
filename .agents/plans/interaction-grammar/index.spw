@@ -62,8 +62,8 @@ intent: .{
  ~#with: @scholarly_utilization
  phase_ladder = { #idle; #approach; #prime; #charge; #inspect; #discover; #settle }
  canonical_rungs = { #quiet; #lean; #hold; #commit }
- charge_unification = { @brace_gestures, @haptics, #brace_pivots } ~> #single_charge_writer ~> @charge_field
- notation_bridge = #objective_subjective_axis ~ #boon_bane_valence
+ charge_unification = { @brace_gestures, @haptics, #brace_pivots } ~> #charge_writer[single] ~> @charge_field
+ notation_bridge = #axis[objective, subjective] ~ #valence[boon, bane]
 }[reg=facet]
 
 ^"measurements"{
@@ -93,7 +93,7 @@ dispatch: .{
 ^"connection_points"{
  owner_rail = @model_guided_refinement
  related = { @compositional_css_electrostatics, @absorbed_loop, @absorbed_gesture_state, @absorbed_motion }
- handoff = @interaction_microstates ~> #cross_session_familiarity
+ handoff = @interaction_microstates ~> #familiarity[cross_session]
 }[reg=facet]
 
 ^"absorbs"{
@@ -104,7 +104,7 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-interaction_grammar-001"
  layer = "pragmatic"
- expression = #gesture_contract[phase_ladder] ~> #single_charge_writer ~> @charge_field
+ expression = #gesture_contract[phase_ladder] ~> #charge_writer[single] ~> @charge_field
  hypothesis = "Separating tap:prime from hold:prime and unifying gesture contracts through one charge writer makes interaction circuits learnable and consistent."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.agents/plans/interaction-grammar/interaction-grammar.spw"
@@ -114,14 +114,14 @@ dispatch: .{
 }[reg=facet]
 
 ^"scope"{
- in = { circuit_progression, brace_physics_bridge, familiarity_feedback, spatial_cognition, multi_language_framing }
- out = { gamification_points, proficiency_gating, replacing_spw_vocabulary, second_browser_parser }
+ in = { circuit_progression, bridge[brace_physics], familiarity_feedback, spatial_cognition, framing[multi_lang] }
+ out = { gamification_points, proficiency_gating, ~!replace[spw_canon], parser[second] }
 }[reg=facet]
 
 ^"invariants"{
- i1 = #entry_circuit ~> #accessible_first_visit & ~!(proficiency_gate)
- i2 = #boon_bane_valence ~> #bridge_only & @site_semantics
- i3 = #framed_notation ~> #self_legible & ~!(subordinate_to_spw)
+ first_visit = #entry_circuit ~> #first_visit[open] & ~!(proficiency_gate)
+ valence_bridge = #valence[boon, bane] ~> #bridge[only] & @site_semantics
+ notation_parity = #framed_notation ~> #self_legible & ~!(subordinate ~> spw)
 }[reg=facet]
 
 ^"validation"{

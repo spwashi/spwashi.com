@@ -31,7 +31,7 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = declared_writers & rests_change_only ~> audit[repeat_path]{ raw_write_rejected }
+ thesis = declared_writers & rests[change_only] ~> audit[repeat_path]{ ~!(raw_write) }
  concepts = { module_contract, writers, rests, change_only, wakes }
  surfaces = { @change_only_writes_test, @operator_detection, @module_catalog_d, @public_data_runtime_atlas_json }
  fixity = #!tending
@@ -56,14 +56,14 @@ intent: .{
 dispatch: .{
  plan = @plan
  wip = @wip
- change_only_writes_test = @change_only_writes_test
+ writes_test = @change_only_writes_test
  operator_detection = @operator_detection
- module_catalog_d = @module_catalog_d
- public_data_runtime_atlas_json = @public_data_runtime_atlas_json
+ catalog_types = @module_catalog_d
+ atlas_json = @public_data_runtime_atlas_json
  catalog = @catalog
  orchestration = @orchestration
  measured_frame = @measured_frame
- public_js_modules_design_runtime_atlas_js = @public_js_modules_design_runtime_atlas_js
+ atlas_module = @public_js_modules_design_runtime_atlas_js
 }[reg=facet]
 
 ^"connection_points"{
@@ -85,18 +85,18 @@ dispatch: .{
 ^"contract_algebra"{
  ~#with: @scholarly_utilization
  module_signature = @module_catalog_d[def]{ mounts, wakes, reads, writes, rests } ~> @public_data_runtime_atlas_json
- rest_guard = rests[change_only] ~> ~!(raw_dataset_write & unguarded_text_write)
- next_slice = { r1; r2; r3 } ~> third_change_only_def ~> render_if_changed_r4
+ rest_guard = rests[change_only] ~> ~!(dataset_write[raw] & text_write[unguarded])
+ next_slice = { r1; r2; r3 } ~> def[third_change] ~> r4 & guard[unchanged]
 }[reg=facet]
 
 ^"invariants"{
- i1 = settled_page ~> rests[change_only] & ~!(repeat_path_churn)
- i2 = module_writes ~> declared_in_catalog & checked_by_writer_audit
+ settled_rest = settled_page ~> rests[change_only] & ~!(churn[repeat_path])
+ writer_guard = module_writes ~> catalog[declared] & (writer_audit ~> check)
 }
 
 ^"validation"{
- v1 = !run{ "npm run audit:module-writers" }
- v2 = !run{ "npm run check:runtime" }
- v3 = !run{ "npm run test:modules:run" }
- v4 = !run{ "git diff --check" }
+ writers = !run{ "npm run audit:module-writers" }
+ runtime = !run{ "npm run check:runtime" }
+ modules = !run{ "npm run test:modules:run" }
+ diff = !run{ "git diff --check" }
 }

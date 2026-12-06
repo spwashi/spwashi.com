@@ -18,7 +18,7 @@ intent: .{
  owner = #site_source_layout
  kind = #!plan
  bucket = #!runtime_js_validation
- artifacts = { @plan, @wip, #index }
+ artifacts = { @plan, @wip }
  goal = { route_html, static_assets, partials } ~> site_source_root & dist_output & ~!(url_change)
 }[reg=facet]
 
@@ -105,9 +105,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = build_topology ~> one_ship_list<shared_by_vite_and_build>
- i2 = public_routes & root_relative_assets ~> unchanged_behavior
- i3 = non_site_dirs[agents, spw, scripts] & ~!(routed_in_dist)
+ ship_list = build_topology ~> one_ship_list{ vite_config, @build }
+ stable_urls = public_routes & root_relative_assets ~> unchanged_behavior
+ tool_isolation = non_site_dirs[agents, spw, scripts] & ~!(routed[dist])
 }[reg=facet]
 
 ^"validation"{

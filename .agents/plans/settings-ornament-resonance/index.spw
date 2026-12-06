@@ -19,7 +19,7 @@ intent: .{
  kind = #!plan
  bucket = #!active_backlog
  artifacts = { @plan, @wip }
- goal = shelf[settings]{ look, size, fix, kit, motion, view } ~> wearing_now_window<seen_change>
+ goal = shelf[settings]{ look, size, fix, kit, motion, view } ~> window[wearing_now]<seen_change>
 }[reg=facet]
 
 ^"dimensions"{
@@ -31,7 +31,7 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = settings_shelf & try_a_look ~> visible_pressed_state<wearing_now>
+ thesis = settings_shelf & preview[ephemeral] ~> pressed_state[visible]<wearing_now>
  concepts = { settings_shelf, look, patch_bay, satchel, deviation }
  surfaces = { @index, @settings_shelf, @packs, @site_settings_ui, @site_settings_engine }
  fixity = #!tending
@@ -58,8 +58,8 @@ dispatch: .{
  index = @index
  settings_shelf = @settings_shelf
  packs = @packs
- site_settings_ui = @site_settings_ui
- site_settings_engine = @site_settings_engine
+ settings_ui = @site_settings_ui
+ settings_engine = @site_settings_engine
  state_inspector = @state_inspector
  frame_navigator = @frame_navigator
 }[reg=facet]
@@ -82,20 +82,20 @@ dispatch: .{
 
 ^"shelf_algebra"{
  ~#with: @scholarly_utilization
- shelf_loop = !press(aisle_box) ~> @site_settings_engine[root_dataset] ~> wearing_now_window
- try_a_look_modes = { neighbour_path; pivot_from_wearing; expression_preview } ~> ~!(hover_reflow)
+ shelf_loop = !press(aisle_box) ~> @site_settings_engine[root_dataset] ~> window[wearing_now]
+ preview_modes = { neighbour_path; pivot[wearing]; expression_preview } ~> ~!(hover_reflow)
  satchel_partition = @state_inspector{ page_spw, patch_bay, receipt_seat }
 }[reg=facet]
 
 ^"invariants"{
- i1 = settings_write ~> @site_settings_engine & ~!(ad_hoc_local_storage)
- i2 = try_a_look_preview ~> ~!(shelf_reflow)
+ settings_writer = settings_write ~> @site_settings_engine & ~!(storage[ad_hoc])
+ shelf_calm = preview[ephemeral] ~> ~!(shelf_reflow)
 }
 
 ^"validation"{
- v1 = !run{ "npm run check:runtime" }
- v2 = !run{ "npm run check:local" }
- v3 = !run{ "npm run audit:operator-controls" }
+ runtime = !run{ "npm run check:runtime" }
+ local = !run{ "npm run check:local" }
+ operators = !run{ "npm run audit:operator-controls" }
 }
 
 #>wonder_settings_ornament_resonance_try_a_look

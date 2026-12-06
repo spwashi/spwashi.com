@@ -42,7 +42,7 @@ intent: .{
   owner = #agentic_dev_contracts
   kind = #!plan
   bucket = #!semantic_rails
-  artifacts = { @plan, @site_contracts, @generate_route_runtime_manifest, @check_site }
+  artifacts = { @plan }
   goal = { route_manifest, check_local, invalidation_stamp } ~> cheap_falsification<one_door>
 }[reg=facet]
 
@@ -62,10 +62,10 @@ intent: .{
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!checklist ~ "commands over opinions"
-  accuracy = { @generate_route_runtime_manifest, @check_site[stamp] } & ~!(plans_or_skills_index_cache)
+  tone = #!checklist ~ commands & ~!opinions
+  accuracy = { @generate_route_runtime_manifest, @check_site[stamp] } & ~!(cache[index]{ plans, skills })
   direction = check_local[one_door] & manifest_staged[moved_pages]
-  inspiration = "did I break it stays one command away"
+  inspiration = verification[local] ~> command[single]
   alignment = { @plan_agent_optimization, #runtime_bootstrap_performance }
 }[reg=facet]
 
@@ -113,7 +113,7 @@ dispatch: .{
 }[reg=facet]
 
 ^"measurements"{
-  %plan_validations_on_check_local {
+  %check_local_validations {
     kind = "objective"
     source = "wonder_plan_script_door (commit 04f58309)"
     value = 20
@@ -122,14 +122,14 @@ dispatch: .{
 }[reg=facet]
 
 ^"scope"{
-  in = { @generate_route_runtime_manifest, @site_contracts, @check_site, svg_spec_map, invalidatable_cache }
-  out = { cached_model_opinions, hidden_source_files, uninvalidated_receipts }
+  in = { @generate_route_runtime_manifest, @site_contracts, @check_site, spec_map[svg], invalidatable_cache }
+  out = { opinions[cached], sources[hidden], receipts[stale] }
 }[reg=facet]
 
 ^"invariants"{
-  i1 = generated_cache ~> { source_files; invalidation_basis }
-  i2 = check_local[offline] & ~!(network_registry_call)
-  i3 = @public_js_site_js & route_html ~> @generate_route_runtime_manifest[authoritative_read]
+  cache_invalidation = generated_cache ~> { source_files; invalidation_basis }
+  offline_gate = check_local[offline] & ~!(registry_call[network])
+  manifest_authority = @public_js_site_js & route_html ~> @generate_route_runtime_manifest[authoritative]
 }[reg=facet]
 
 ^"validation"{

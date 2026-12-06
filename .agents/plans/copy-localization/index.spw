@@ -57,8 +57,8 @@ intent: .{
 ^"localization_algebra"{
  ~#with: @scholarly_utilization
  hypermedia_key = #copy_unit & #host_id ~> #addressable_sentence
- term_projection = #spw_term[source_en]{ gloss, policy } ~> { preserve; pair_with_gloss; translate }
- build_emit = { #route_html; @template; @build_script } ~> #static_locale_tree<self_canonical>
+ term_projection = #spw_term[source_en]{ gloss, policy } ~> { preserve; gloss[paired]; translate }
+ build_emit = { #route_html; @template; @build_script } ~> #locale_tree[static]<self_canonical>
  honesty_guard = #published_alternate ~> #hreflang & ~!(synthetic_alternate)
 }[reg=facet]
 
@@ -93,14 +93,14 @@ dispatch: .{
 }[reg=facet]
 
 ^"scope"{
- in = { locale_route_strategy, source_locale_rules, copy_unit_keys, term_policy_glosses, static_build_emit, canonical_hreflang }
- out = { machine_translation, runtime_locale_switching, browser_redirect, cms_integration, whole_site_pass }
+ in = { locale_route, source_rules, copy_keys, term_glosses, static_emit, canonical_hreflang }
+ out = { machine_translation, locale_switch[runtime], browser_redirect, cms_integration, site_pass[whole] }
 }[reg=facet]
 
 ^"invariants"{
- i1 = #route_html & ~#authored ~> ~!(opaque_data_blob)
- i2 = #copy_unit_id & ~#semantic_role ~> ~!(english_string_derived)
- i3 = #locale_emit ~> #static_html & #real_alternates_only
+ authored_html = #route_html & ~#authored ~> ~!(blob[opaque])
+ key_boundary = #copy_unit & ~#semantic_role ~> ~!(derived[english])
+ honest_emit = #locale_emit ~> #static_html & #alternates[real]
 }[reg=facet]
 
 ^"validation"{

@@ -55,7 +55,7 @@ intent: .{
 ^"collaboration_algebra"{
  ~#with: @scholarly_utilization
  consent_gate = terms[cover]{ credit, consent, usage, release }<version> ~> !publish(plate)
- reading_order = { #who_cast; #where_world; #what_artifacts } ~> #cold_read_orientation
+ reading_order = { #who_cast; #where_world; #what_artifacts } ~> #orientation[cold_read]
  folio_triad = #seed_card & #capture_frame & #anchor ~> @folio_soil
 }[reg=facet]
 
@@ -87,7 +87,7 @@ dispatch: .{
 ^"connection_points"{
  owner_rail = @plan_folio_worktable
  related = { @plan_profile_cards }
- gate = #terms_card_before_plate
+ gate = #terms_card ~> #plate
 }[reg=facet]
 
 ^"owner_claim"{
@@ -103,9 +103,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = #plate_or_likeness ~> #versioned_terms_card
- i2 = #lore_surface ~> #cast_and_world & ~!(collaborator_biography)
- i3 = #terms_template ~> #pinned_host_only & @seed_card
+ terms_gate = { #plate, #likeness } ~> #terms_card[versioned]
+ lore_boundary = #lore_surface ~> (#cast & #world) & ~!(collaborator_biography)
+ pinned_terms = #terms_template ~> #host[pinned] & @seed_card
 }[reg=facet]
 
 ^"validation"{

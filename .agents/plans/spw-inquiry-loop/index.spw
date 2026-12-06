@@ -44,7 +44,7 @@ intent: .{
   owner = #spw_inquiry_loop
   kind = #!plan
   bucket = #!semantic_rails
-  artifacts = { @plan, @wonder_script, @capabilities, @roadmap, @expression_query }
+  artifacts = { @plan }
   goal = ?wonder ~> !probe ~> receipt ~> ~#answer<settled_question>
 }[reg=facet]
 
@@ -58,16 +58,16 @@ intent: .{
 
 ^"conceptual_model"{
   thesis = ?question ~> !probe ~> ~#answer & receipt & @capabilities<concept_visibility>
-  concepts = { inquiry_loop, probe_receipt, capability_contract, cross_plan_reference, operator_grammar }
+  concepts = { inquiry_loop, probe_receipt, capability_contract, cross_reference, operator_grammar }
   surfaces = { @wonder_script, @capabilities, @roadmap, @expression_query }
   fixity = #!stable
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!codex_evidence ~ "precise, dated, receipt first"
-  accuracy = @roadmap[history] & @wonder_script[read_only_probes]
-  direction = { settle_answered_wonders; prefix_sigils_in_query } ~ @upstream_recommendations[help_json]
-  inspiration = "language disputes resolve through codex, not ad hoc renames"
+  tone = #!codex_evidence ~ { precise, dated, receipt[first] }
+  accuracy = @roadmap[history] & @wonder_script[probes[read_only]]
+  direction = { settle[wonders]; prefix_sigils@expression_query } ~ @upstream_recommendations[help_json]
+  inspiration = disputes[language] ~> @v04[codex] & ~!(rename[ad_hoc])
   alignment = { #spw_metaphysical_language, #ecosystem_architecture, @plan_agent_optimization }
 }[reg=facet]
 
@@ -110,8 +110,8 @@ dispatch: .{
   ~#with: @scholarly_utilization
   inquiry_cycle = ?(wonder) ~> ~#expect ~> !probe ~> %receipt ~> reader@verdict{ ~#answer }
   capability_binding = site_feature ~> @capabilities[contract] & consumer & receipt
-  query_slice = prefix_sigils@expression_query ~> parsed_slot_match<seven_route_fixtures>
-  verdict_guard = !probe[proposes] & ~!(self_written_answer)
+  query_slice = prefix_sigils@expression_query ~> slot_match[parsed]<seven_fixtures>
+  verdict_guard = !probe[proposes] & ~!(answer[self_written])
 }[reg=facet]
 
 ^"measurements"{
@@ -121,7 +121,7 @@ dispatch: .{
     value = 5
     unit = "wonders answered by creator word"
   }
-  %prefix_led_route_fixtures {
+  %prefix_route_fixtures {
     kind = "objective"
     source = "wonder_spw_inquiry_loop_trailing_probe"
     value = 7
@@ -130,7 +130,7 @@ dispatch: .{
 }[reg=facet]
 
 ^"next_action"{
-  step = { ~#answer[cite_decision_or_commit]; @expression_query[prefix_sigils] }
+  step = { ~#answer[cited]{ decision ~ commit }; @expression_query[prefix_sigils] }
 }[reg=facet]
 
 ^"scope"{
@@ -138,9 +138,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = answered_wonder ~> { cited_run_or_reading; ~#answer }
-  i2 = site_spw_capability ~> @capabilities[contract] & receipt
-  i3 = @expression_query[prefix_sigils] & ~!(grammar_fork)
+  cited_answer = wonder[answered] ~> { (run ~ reading)[cited]; ~#answer }
+  capability_receipt = capability@site ~> @capabilities[contract] & receipt
+  no_fork = @expression_query[prefix_sigils] & ~!(grammar_fork)
 }[reg=facet]
 
 ^"validation"{

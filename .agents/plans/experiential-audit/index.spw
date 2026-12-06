@@ -20,7 +20,7 @@ intent: .{
  kind = #!plan
  bucket = #!active_backlog
  artifacts = { @plan, @wip }
- goal = { interaction_loops, gesture_contracts, sensory_parity, cross_host_trajectories } ~> operational_circuits<verified>
+ goal = { interaction_loops, gesture_contracts, sensory_parity, trajectories[cross_host] } ~> operational_circuits<verified>
 }[reg=facet]
 
 ^"dimensions"{
@@ -33,14 +33,14 @@ intent: .{
 
 ^"conceptual_model"{
  thesis = ?(cue) ~> ![gesture] ~> %measure{ shift, latency } ~> *(receipt) ~> .return
- concepts = { operational_circuit, five_cognitive_loops, gesture_parity, sensory_read_aloud, cross_host_handoff, reversible_return }
+ concepts = { operational_circuit, cognitive_loops, gesture_parity, read_aloud[sensory], handoff[cross_host], reversible_return }
  surfaces = { @charge_field, @brace_gestures, @effect_ledger, @gesture_measure, @operational_semantics }
  fixity = #!experimental
 }[reg=facet]
 
 ^"plan_refinement"{
  tone = somatic & empirical ~> verified_loop<closed>
- accuracy = #!planning & ~!(e1_1_gesture_audit)
+ accuracy = #!planning & ~!(e1_1[gesture_audit])
  direction = { e1_1; e1_2; e1_3 } ~> { e2_1; e2_2; e2_3 }
  inspiration = { cues, guards, %latency, receipts, .return } ~> unified_qa<readable>
  alignment = { @plan_germ_factory_development, @plan_page_cluster_ontology_audit, @plan_component_cluster_biology_audit, @plan_interaction_grammar, @operational_semantics }
@@ -81,8 +81,8 @@ dispatch: .{
  charge_cycle = @charge_cycle
  cognitive_toy = @cognitive_toy
  behavior_loops = @behavior_loops
- low_sight_wonder = @low_sight_wonder
- read_aloud_typography = @read_aloud_typography
+ low_sight = @low_sight_wonder
+ read_aloud = @read_aloud_typography
  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
@@ -112,7 +112,7 @@ dispatch: .{
  ~#with: @scholarly_utilization
  canonical_circuit = ?(cue) ~> ![gesture]{ contact } ~> %measure{ latency, shift } ~> ^precipitate{ charge, valence } ~> *(receipt) ~> .return
  five_loops = { spark; carry; ground; project; return }
- cross_host_morphism = spwashi_com@hub ~> spw_quest@pivot ~> factshift_center@canvas ~> spwashi_com@bundle
+ cross_host = spwashi_com@hub ~> spw_quest@pivot ~> factshift_center@canvas ~> spwashi_com@bundle
  sensory_parity = { touch_pocket, keyboard_focus, read_aloud, reduced_motion, scripts_off }
 }[reg=facet]
 
@@ -138,9 +138,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = ?(cue) ~> ![act] ~> %measure ~> ^precipitate ~> *(receipt) ~> .return
- i2 = ~!(points_xp) & ~!(loss_aversion_timers) & ~!(coercive_traps)
- i3 = { touch_pocket, keyboard_focus, low_sight, reduced_motion, scripts_off } ~> #!first_class
+ circuit_closure = ?(cue) ~> ![act] ~> %measure ~> ^precipitate ~> *(receipt) ~> .return
+ non_coercive = ~!(points_xp) & ~!(timers[loss_aversion]) & ~!(coercive_traps)
+ sensory_parity = { touch_pocket, keyboard_focus, low_sight, reduced_motion, scripts_off } ~> #!first_class
 }
 
 # ── Wonders: Comprehensive Operational Spw & Experiential Tooling ──────
@@ -182,7 +182,7 @@ dispatch: .{
 }
 
 ^"validation"{
- v1 = !run{ "npm run audit:plans -- --slug=experiential-audit --check" }
- v2 = !run{ "npm run spw:integrity" }
- v3 = !run{ "npm run wonder -- --surface experiential-audit" }
+ plans = !run{ "npm run audit:plans -- --slug=experiential-audit --check" }
+ integrity = !run{ "npm run spw:integrity" }
+ wonder = !run{ "npm run wonder -- --surface experiential-audit" }
 }

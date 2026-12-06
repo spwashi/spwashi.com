@@ -58,13 +58,13 @@ dispatch: .{
  plan = @plan
  wip = @wip
  minting = @minting
- engagement_features_test = @engagement_features_test
- folio_scans_2026_09_26 = @folio_scans_2026_09_26
+ engagement_test = @engagement_features_test
+ folio_scans = @folio_scans_2026_09_26
  folios = @folios
- release_2026_09_26 = @release_2026_09_26
- release_2026_09_28 = @release_2026_09_28
- promo_wonder_cycle = @promo_wonder_cycle
- copy_hypermedia_key_2026_09 = @copy_hypermedia_key_2026_09
+ release_sep26 = @release_2026_09_26
+ release_sep28 = @release_2026_09_28
+ promo_cycle = @promo_wonder_cycle
+ copy_key = @copy_hypermedia_key_2026_09
  seed_card = @seed_card
 }[reg=facet]
 
@@ -93,12 +93,12 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = @folio_scans_2026_09_26 & gitignored_source ~> @folios<published_only>
- i2 = creator_gate ~> { primes_demo, pricing_shipping, first_card_request }
+ scan_source = @folio_scans_2026_09_26 & gitignored_source ~> @folios<published_only>
+ release_gate = creator_gate ~> { primes_demo, pricing_shipping, card_request[first] }
 }
 
 ^"validation"{
- v1 = !run{ "npm run audit:folio-highres" }
- v2 = !run{ "npm run test:engagement" }
- v3 = !run{ "npm run check:local" }
+ highres = !run{ "npm run audit:folio-highres" }
+ engagement = !run{ "npm run test:engagement" }
+ local = !run{ "npm run check:local" }
 }

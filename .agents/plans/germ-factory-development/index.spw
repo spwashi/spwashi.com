@@ -21,7 +21,7 @@ intent: .{
  kind = #!plan
  bucket = #!active_backlog
  artifacts = { @plan, @wip }
- goal = { capture_fixes, scripts_off_diff, restage_recipes, peer_germs } ~> operational_germ_factory<connected_design>
+ goal = { capture_fixes, germ_diff[noscript], restage_recipes, peer_germs } ~> germ_factory[operational]<connected_design>
 }[reg=facet]
 
 ^"dimensions"{
@@ -34,16 +34,16 @@ intent: .{
 
 ^"conceptual_model"{
  thesis = fixture ~> !capture ~> %guard{ clip, ink } ~> canonical_kin ~> kept_shelf ~> !restage
- concepts = { germ_factory_pipeline, canonical_operator_kin, line_scale_capture, scripts_off_germ_diff, operational_restage_recipe, peer_host_germ_ledger }
+ concepts = { factory_pipeline, operator_kin[canon], capture[line_scale], germ_diff[noscript], recipe[restage], ledger[peer, germ] }
  surfaces = { @component_snapshots, @visual_capture_plan, @visual_capture_germs, @visual_capture_germ_keeping, @keep_germs, #germs_spw }
  fixity = #!experimental
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = factory_craft & evidence_first ~> { gr_003_gr_007; ca_007 }
- accuracy = #!planning & ledger_baseline_129_germs
- direction = { g1_1; g1_2; g1_3 } ~> g2_1_operator_alias_kin
- inspiration = kept_germ ~> { qa_receipt; route_kin_node; connected_design_prompt }
+ tone = factory_craft & evidence_first ~> { { gr_003, gr_007 }; ca_007 }
+ accuracy = #!planning & %ledger_germs
+ direction = { g1_1; g1_2; g1_3 } ~> g2_1[operator_kin]
+ inspiration = kept_germ ~> { qa_receipt; kin_node[route]; prompt[connected_design] }
  alignment = { @component_capture_pipeline, @metamaterials_charge_germs, @component_assumptions_germs, @plan_experiential_audit, @plan_component_cluster_biology_audit }
 }[reg=facet]
 
@@ -68,6 +68,7 @@ intent: .{
 @plugin_ecology: ~"../../../.spw/caches/plugin-ecology-improvements-2026-11.spw"
 @scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
+@operator_detection: ~"../../../public/js/kernel/operator-detection.js"
 
 dispatch: .{
  plan = @plan
@@ -110,7 +111,7 @@ dispatch: .{
  ~#with: @scholarly_utilization
  pipeline_morphism = ^fixture[flow, frame]{ selector, material } ~> !capture(viewport, scripts_mode) ~> %guard{ clip, ink, canopy } ~> ^germ{ within, holds, kin } ~> !keep(germs_shelf)
  kin_canonicalization = { probe, object, ref, address } ~> ^operator_detection{ wonder, integration, potential, frame }
- scripts_off_differential = scripts_on@fixture ~ scripts_off@fixture ~> %measure{ layout_delta, missing_organs }
+ noscript_diff = scripts_on@fixture ~ scripts_off@fixture ~> %measure{ layout_delta, missing_organs }
 }[reg=facet]
 
 ^"measurements"{
@@ -147,9 +148,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = specimens@routes & gitignored_pixels & ~!(storybook)
- i2 = germ_operator_kin ~> canonical_operator_detection
- i3 = kept_germ_records ~> !run{ "npm run spw:integrity" }
+ route_specimens = specimens@routes & gitignored_pixels & ~!(storybook)
+ operator_kin = kin[germ] ~> @operator_detection[canon]
+ citation_closure = germ[kept] ~> citation[resolved]
 }
 
 # ── Wonders: Operational Germ IR, Scripts-Off Diffs & Peer Germs ───────
@@ -191,8 +192,8 @@ dispatch: .{
 }
 
 ^"validation"{
- v1 = !run{ "npm run audit:plans -- --slug=germ-factory-development --check" }
- v2 = !run{ "npm run visual:plan -- --profile germs" }
- v3 = !run{ "npm run spw:integrity" }
- v4 = !run{ "npm run wonder -- --surface germ-factory-development" }
+ plans = !run{ "npm run audit:plans -- --slug=germ-factory-development --check" }
+ germs = !run{ "npm run visual:plan -- --profile germs" }
+ integrity = !run{ "npm run spw:integrity" }
+ wonder = !run{ "npm run wonder -- --surface germ-factory-development" }
 }

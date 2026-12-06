@@ -84,8 +84,8 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = cauldron[lens_owner] ~> lens_modes & ~!(second_store)
- i2 = ~!(new_data_spw_family) & dialog[native]
+ single_owner = cauldron[lens_owner] ~> lens_modes & ~!(second_store)
+ attribute_canon = ~!(family[data_spw, new]) & dialog[native]
 }[reg=facet]
 
 ^"validation"{

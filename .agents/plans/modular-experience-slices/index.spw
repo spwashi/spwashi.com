@@ -33,6 +33,8 @@ fixity = "stable"
 @plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
 @commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
 @spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+@agents_md: ~"../../../AGENTS.md"
+@css_instruction: ~"../../../.spw/conventions/css-instruction.spw"
 
 ^"progress_2026_09_20"{
   operation = #!align
@@ -46,7 +48,7 @@ intent: .{
   owner = #modular_experience_slices
   kind = #!plan
   bucket = #!semantic_rails
-  artifacts = { @plan, @math_slice, @tending_note }
+  artifacts = { @plan, @tending_note }
   goal = { html, css, js, .spw, practice_bed } ~> tendable_slice<seasonal_handoff>
 }[reg=facet]
 
@@ -66,10 +68,10 @@ intent: .{
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!earthy ~ "sedimentation is a feature, not neglect"
-  accuracy = @math_slice & ~?(remaining_slice_contracts)
-  direction = { #spellcraft, #attention_resonance_field } ~> full_slice_contract
-  inspiration = "long-lived participation rhythms, not one-shot refactors"
+  tone = #!earthy ~ sedimentation[tended] & ~!neglect
+  accuracy = @math_slice & ~?(slice_contracts[pending])
+  direction = { #spellcraft, #attention_resonance_field } ~> slice_contract[full]
+  inspiration = participation[long_lived] & ~!(refactor[one_shot])
   alignment = { #model_guided_refinement, @spw_architecture_ecology }
 }[reg=facet]
 
@@ -83,6 +85,7 @@ dispatch: .{
   topics_math_numerical_methods_index_html = @topics_math_numerical_methods_index_html
   attention_architecture = @attention_architecture
   wonder = @wonder
+  math_slice = @math_slice
   scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
@@ -110,19 +113,19 @@ dispatch: .{
 ^"slice_algebra"{
   ~#with: @scholarly_utilization
   slice_ownership = slice[contract]{ route_html & shared_css & progressive_js & .spw } ~> local_handoff
-  tending_rhythm = { tend; sediment; weather; @tending_note } ~> next_season_continuity
-  math_pilot_bridge = { @diagrams; @topics_math_vector_calculus_index_html; @topics_math_numerical_methods_index_html } & @scripts_off_note ~> honest_fallback
+  tending_rhythm = { tend; sediment; weather; @tending_note } ~> continuity[seasonal]
+  math_pilot = { @diagrams; @topics_math_vector_calculus_index_html; @topics_math_numerical_methods_index_html } & @scripts_off_note ~> honest_fallback
   upstream_boundary = experience_slice[repo_local] & ~!(workbench_fork)
 }[reg=facet]
 
 ^"measurements"{
-  %existing_experience_slices {
+  %existing_slices {
     kind = "objective"
     source = "plan_refinement"
     value = 2
     unit = "documented slice contracts"
   }
-  %math_lab_inert_controls_noscript {
+  %noscript_inert_controls {
     kind = "objective"
     source = "wonder_modular_experience_slices_math_pilot & scripts_off_figure"
     value = 7
@@ -131,14 +134,14 @@ dispatch: .{
 }[reg=facet]
 
 ^"scope"{
-  in = { @slices_dir, css_js_slice_symmetry, @tending_note, @math_slice }
-  out = { big_bang_migration, data_spw_contract_breakage, unplanned_npm_deps }
+  in = { @slices_dir, symmetry{ css, js }, @tending_note, @math_slice }
+  out = { migration[big_bang], breakage[data_spw], npm_deps[unplanned] }
 }[reg=facet]
 
 ^"invariants"{
-  i1 = cross_layer_slice ~> { @slices_dir; practice_bed; @tending_note }
-  i2 = scripts_off_markup ~> honest_caption_or_disabled_promise
-  i3 = experience_slice & css_layer_change ~> atomic_agents_and_convention_update
+  slice_contract = slice[cross_layer] ~> { @slices_dir; practice_bed; @tending_note }
+  noscript_honesty = noscript ~> (caption[honest] ~ control[disabled])
+  layer_sync = (experience_slice & css_layer[change]) ~> update[atomic]{ @agents_md, @css_instruction }
 }[reg=facet]
 
 ^"validation"{

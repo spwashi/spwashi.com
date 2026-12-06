@@ -19,7 +19,7 @@ intent: .{
  kind = #!plan
  bucket = #!active_backlog
  artifacts = { @plan, @wip, @lore_land_support, @lore_land_plans }
- goal = { s0_s3_s6_g; s4a_one_paint; s4c_gesture_measure } ~> cluster[peer_kit]{ spw_quest, factshift_center }<roundtrip>
+ goal = { { s0, s3, s6, g }; s4a[one_paint]; s4c[gesture_measure] } ~> cluster[peer_kit]{ spw_quest, factshift_center }<roundtrip>
 }[reg=facet]
 
 ^"dimensions"{
@@ -31,7 +31,7 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = cross_page_value & peer_kit ~> spw_quest[playground]{ construct, specimen }
+ thesis = value[cross_page] & peer_kit ~> spw_quest[playground]{ construct, specimen }
  concepts = { ranking, peer_kit, instrument, specimen_shelf, cascade }
  surfaces = { @css, @css_manifest, @js, @operator_detection }
  fixity = #!tending
@@ -124,17 +124,17 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = peer_kit ~> { @core, @fonts } & single_source_of_truth
- i2 = spw_quest ~ factshift_center ~> spwashi_com@shelf
- i3 = @lore_land_support ~> serve_plans & ~!(write_remote_repo)
+ kit_source = peer_kit ~> { @core, @fonts } & source[single]
+ archival_return = spw_quest ~ factshift_center ~> spwashi_com@shelf
+ peer_boundary = @lore_land_support ~> serve_plans & ~!(write[remote])
 }
 
 ^"validation"{
- v1 = !run{ "npm run check:local" }
- v2 = !run{ "npm run check:workers" }
- v3 = !run{ "npm run build:peer-kit -- --check" }
- v4 = !run{ "npm run audit:layer-flip" }
- v5 = !run{ "npm run css:payload" }
+ local = !run{ "npm run check:local" }
+ workers = !run{ "npm run check:workers" }
+ peer_kit = !run{ "npm run build:peer-kit -- --check" }
+ layer_flip = !run{ "npm run audit:layer-flip" }
+ css_payload = !run{ "npm run css:payload" }
 }
 
 

@@ -105,8 +105,8 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = state_block[projection] ~> canonical_owner & ~!(second_store)
- i2 = lens_seat_write ~> @lens_modes[requestLensMode] & ~!(direct_dataset_write)
+ owner_projection = state_block[projection] ~> canonical_owner & ~!(second_store)
+ single_writer = lens_seat_write ~> @lens_modes[requestLensMode] & ~!(direct_dataset_write)
 }[reg=facet]
 
 ^"validation"{

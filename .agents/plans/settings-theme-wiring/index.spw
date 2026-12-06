@@ -18,7 +18,7 @@ intent: .{
  owner = #settings_theme_wiring
  kind = #!fix
  bucket = #!fix_queue
- artifacts = { @fix, #index }
+ artifacts = { @fix }
  goal = { storage; apply_pipeline }@site ~> { css_readers; js_readers } & ~!(dead_controls)
 }[reg=facet]
 
@@ -38,7 +38,7 @@ intent: .{
 }[reg=facet]
 
 ^"wiring_algebra"{
- writer_to_reader = control@index ~> engine[dataset_write] ~> { css_rule, js_observer }<zero_orphans>
+ writer_reader = control@index ~> engine[dataset_write] ~> { css_rule, js_observer }<zero_orphans>
  dead_control_resolution = inert_flag ~> { wire_live_reader; retire_control }
  icon_pack_gate = spw_icon_pack@html & css_readers[zero] ~> creator_choice{ wire_glyphs, remove_radios }
 }[reg=facet]
@@ -86,9 +86,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = public_control ~> { live_css_reader, live_js_reader } & ~!(inert_control)
- i2 = settings_writes ~> site_settings_engine[canonical] & ~!(ad_hoc_local_storage)
- i3 = icon_pack_choice ~> creator_gate{ wire_or_remove }
+ no_dead_control = public_control ~> { live_css_reader, live_js_reader } & ~!(inert_control)
+ canonical_storage = settings_writes ~> site_settings_engine[canonical] & ~!(local_storage[ad_hoc])
+ icon_pack_gate = icon_pack_choice ~> creator_gate{ wire, remove }
 }[reg=facet]
 
 ^"validation"{

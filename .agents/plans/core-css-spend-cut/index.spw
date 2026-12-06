@@ -20,7 +20,7 @@ intent: .{
  owner = #core_css_spend_cut
  kind = #!plan
  bucket = #!css_layout_interaction
- artifacts = { @plan, #index }
+ artifacts = { @plan }
  goal = @style_core[first_paint]{ structure } & @flourish_pack[idle]{ atmosphere } ~> bundles{ preserved_layer_order & ~!(late_restyle_shift) }
 }[reg=facet]
 
@@ -33,8 +33,8 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = @layer{ cascade_geology } ~ delivery{ fetch_schedule } ~> first_paint[structure]{ @style_core }
- concepts = { cascade_vs_delivery, first_paint_structure, idle_flourish_envelope, late_restyle_ban, combinator_literature, soft_core_budget }
+ thesis = css_layer[geology] ~ delivery{ fetch_schedule } ~> first_paint[structure]{ @style_core }
+ concepts = { cascade_delivery, first_paint_structure, idle_flourish_envelope, late_restyle_ban, combinator_literature, soft_core_budget }
  surfaces = { @style_core, @flourish_defaults, @flourish_pack, @runtime_inspect, @deferred_styles, @css_contracts, @css_instruction, @stylesheet_ecology }
  fixity = #!tending
 }[reg=facet]
@@ -100,7 +100,7 @@ intent: .{
 ^"plan_refinement"{
  tone = mechanic ~> { payload_schedule; combinator_kinship } & ~!(showrunner)
  accuracy = core@1728_4_kib & post_paint@11_sheets & first_paint_pe[exempt]{ property_interp, groove_tokens, handle_focus, has_kinship }
- direction = { probe_one_sheet; keep_sync_grid_geometry; keep_page_anatomy_until_probe }
+ direction = { probe_one_sheet; sync_grid[keep]; page_anatomy[hold] ~> ?probe }
  inspiration = literate_selectors ~ quiet_first_paint & ~!(content_shove)
  alignment = { @css_architecture_readability, @css_instruction, @stylesheet_ecology, @public_entrance_runtime_payload, @semantic_classname_layers }
 }[reg=facet]
@@ -163,9 +163,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = @layer{ cascade_order } & ~!(reorder_for_spend)
- i2 = @flourish_pack & @deferred_styles ~> head_restate{ layers@style_core }
- i3 = late_atmosphere[paint_only] & ~!(hide, move, resize)
+ layer_order = css_layer{ cascade_order } & ~!(spend_reorder)
+ bundle_layers = @flourish_pack & @deferred_styles ~> head_restate{ layers@style_core }
+ no_late_shift = late_atmosphere[paint_only] & ~!(hide, move, resize)
 }[reg=facet]
 
 ^"validation"{

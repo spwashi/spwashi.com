@@ -34,7 +34,7 @@ intent: .{
   owner = #component_region_personality
   kind = #!plan
   bucket = #!semantic_rails
-  artifacts = { @plan, @component_region_personality }
+  artifacts = { @plan }
   goal = { creator_voice, region_role, shape_token } ~> inhabited_components<harmony>
 }[reg=facet]
 
@@ -54,10 +54,10 @@ intent: .{
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!creator_first ~ "Spwashi leads; the site is the surface"
+  tone = #!creator_first ~ (spwashi[creator] ~> site[surface])
   accuracy = @component_region_personality & route_pilots[local]
-  direction = referentiality_template[non_design_route] & #copy_depth_alignment
-  inspiration = "regions feel inhabited, not templated"
+  direction = referentiality_template[public_routes] & #copy_depth_alignment
+  inspiration = regions[inhabited] & ~!templated
   alignment = { #semantic_copy_depth, #vocabulary_metaphor_growth_synthesis }
 }[reg=facet]
 
@@ -86,7 +86,7 @@ dispatch: .{
 ^"owner_claim"{
   claim_id = "plan-component_region_personality-001"
   layer = "pragmatic"
-  expression = region[role]{ voice & corner & timing } ~> harmony<role_not_element>
+  expression = region[role]{ voice & corner & timing } ~> harmony<role_keyed>
   hypothesis = "Binding component shape, voice, and timing to semantic role classes rather than HTML tag names makes public regions legible and coherent."
   spec_ref = ~"./PLAN.md"
   impl_ref = ~"../../../.spw/conventions/component-region-personality.spw"
@@ -98,14 +98,14 @@ dispatch: .{
 ^"region_personality_algebra"{
   ~#with: @scholarly_utilization
   role_geometry = role_class[radius, shadow, timing] ~> component_harmony<tag_invariant>
-  creator_voice = spwashi[creator] ~> region_inhabited<no_meta_filler>
-  pocket_budget = hero_region[pocket] & dense_object_cap ~> legible_entry
+  creator_voice = spwashi[creator] ~> region_inhabited & ~!(meta_filler)
+  pocket_budget = hero_region[pocket] & object_cap[dense] ~> legible_entry
 }[reg=facet]
 
 ^"invariants"{
-  i1 = role_class ~> { one_radius; one_shadow } & ~!(element_tag_split)
-  i2 = creator_voice & region_role ~> precede_runtime_instrumentation
-  i3 = @whimsy & @component_region_personality ~> shared_component_harmony
+  role_geometry = role_class ~> { one_radius; one_shadow } & ~!(tag_split[element])
+  voice_first = { creator_voice; region_role; runtime_instrumentation }
+  shared_harmony = @whimsy & @component_region_personality ~> harmony[shared]{ components }
 }[reg=facet]
 
 ^"validation"{

@@ -20,7 +20,7 @@ intent: .{
  owner = #runtime_plane_consolidation
  kind = #!plan
  bucket = #!runtime_js_validation
- artifacts = { @plan, @wip, @modules, #index }
+ artifacts = { @plan, @wip }
  goal = { @dom_contracts; @dom_sync_hub; @expression_geometry; @module_loader } ~> default_path<one_lane>
 }[reg=facet]
 
@@ -34,7 +34,7 @@ intent: .{
 
 ^"conceptual_model"{
  thesis = adoption[canonical_contracts] ~> decomposition & ~!(bypassed_owners)
- concepts = { contract_adoption, route_scoped_scheduling, write_guard, observer_federation, single_reader, grounded_spatial_model, concern_per_module }
+ concepts = { contract_adoption, route_scoped_scheduling, write_guard, observer_federation, single_reader, grounded_spatial_model, single_concern }
  surfaces = { @dom_contracts, @module_loader, @region_profiler, @expression_geometry, @build }
  fixity = #!tending
 }[reg=facet]
@@ -43,7 +43,7 @@ intent: .{
  write_guard = dom_mutation ~> @dom_contracts{ writeDatasetValue, writeStyleValue } & ~!(raw_dataset_write)
  observer_federation = dom_mutations ~> @dom_sync_hub[one_observer] ~> subscribers
  single_reader = spw_expression ~> @expression_geometry[parse_once] ~> consumers
- adoption_order = { consolidate_call_sites; scope_by_route; decompose_overloaded } ~> %measure{ recalc_cost }
+ adoption_order = { consolidate_call_sites; route_scope; decompose_overloaded } ~> %measure{ recalc_cost }
 }[reg=facet]
 
 ^"measurements"{
@@ -87,9 +87,9 @@ intent: .{
 
 ^"plan_refinement"{
  tone = adoption_auditor ~> { count_backed_claim; probe_backed_count }
- accuracy = { phases_0_1_4_5[landed], phase_2[half_done], counts[probed_2026_11_06] }
+ accuracy = { { p0, p1, p4, p5 }[landed], phase_2[half_done], counts[probed] }
  direction = { phase_3[p1_measured_lane, p2_width, p3_guarded_writes]; phase_2[route_scope]; phase_6[catalog_split] }
- inspiration = existing_primitives[5_of_100] ~> default_path[100_of_100]
+ inspiration = existing_primitives[sparse] ~> default_path[canonical]
  alignment = { @plan_bootstrap_performance, @plan_module_export_uniformity, @plan_module_decomposition, @plan_css_sensitive_writes, @plan_navigation_geometry }
 }[reg=facet]
 
@@ -153,12 +153,12 @@ dispatch: .{
 
 ^"phase_ladder"{
  p0 = flight_landing[landed]
- p1 = payload_and_boilerplate[landed]
+ p1 = { payload, boilerplate }[landed]
  p2 = route_scoped_scheduling[half_done] ~> browser_demo
  p3 = { @dom_contracts; @dom_sync_hub }[next] ~> { trace_p1, browser_demo }
  p4 = @expression_geometry[landed] ~> browser_demo
  p5 = @spatial_gravity[landed] ~> browser_demo
- p6 = overloaded_module_extracts[partial]
+ p6 = overloaded_modules[extract, partial]
  p7 = css_core_decomposition[open] & @plan_css_architecture
 }[reg=facet]
 
@@ -175,9 +175,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = contract_adoption ~> file_decomposition
- i2 = every_count ~> date & probe
- i3 = pacing_change ~> browser_demo & sensor_gate
+ contract_first = contract_adoption ~> file_decomposition
+ dated_counts = every_count ~> date & probe
+ paced_receipts = pacing_change ~> browser_demo & sensor_gate
 }[reg=facet]
 
 ^"validation"{

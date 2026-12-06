@@ -18,7 +18,7 @@ intent: .{
  owner = #runtime_bootstrap_performance
  kind = #!plan
  bucket = #!runtime_js_validation
- artifacts = { @plan, #index }
+ artifacts = { @plan }
  goal = @site & @site_settings ~> staged_mount[parallel_immediate]{ ~!(serial_import_stall) }<quiet_frames>
 }[reg=facet]
 
@@ -130,9 +130,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = new_module[default] ~> { VISIBLE, IDLE } & ~!(unjustified_IMMEDIATE)
- i2 = scroll_writes ~> measured_lane & change_only
- i3 = boot_cuts ~> %measure{ cold_route, scroll_receipt }
+ lazy_default = new_module[default] ~> { VISIBLE, IDLE } & ~!(unjustified_IMMEDIATE)
+ scroll_lane = scroll_writes ~> measured_lane & change_only
+ boot_receipts = boot_cuts ~> %measure{ cold_route, scroll_receipt }
 }[reg=facet]
 
 ^"validation"{

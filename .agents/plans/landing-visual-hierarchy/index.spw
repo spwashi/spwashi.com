@@ -42,8 +42,8 @@ intent: .{
   owner = #landing_visual_hierarchy
   kind = #!plan
   bucket = #!css_layout_interaction
-  artifacts = { @plan, @audit, @cluster_map, @ownership, @nutrient, @models, @harmony, @grower, @session, #index }
-  goal = { identity; notice; action; proof }@landings & distinct_silhouette ~> one_next_move
+  artifacts = { @plan }
+  goal = landings{ identity; notice; action; proof } & distinct_silhouette ~> one_next_move
 }[reg=facet]
 
 ^"dimensions"{
@@ -64,7 +64,7 @@ intent: .{
 ^"hierarchy_algebra"{
   spine_sequence = { identity; notice; action; proof } ~> { orientation, depth }
   desk_habitat = cluster[team_desk] & seat[habitat] & component[guild]{ one_limiting_factor }
-  rail_vs_fingerprint = fold_action[one_rail] ~ route_silhouette[distinct_role]
+  rail_silhouette = fold_action[one_rail] ~ route_silhouette[distinct_role]
   folio_opening = primary_landing[visual] ~> creator_scan@image_resources
 }[reg=facet]
 
@@ -97,7 +97,7 @@ intent: .{
 
 ^"research_bridge"{
   local_research = { @route_census, @hierarchy_lens, @audit, @cluster_map }
-  rule = #repo_local_evidence & ~!(generic_landing_template)
+  rule = #repo_local_evidence & ~!(landing_template[generic])
 }[reg=facet]
 
 ^"connection_points"{
@@ -129,9 +129,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = landing_spine ~> { identity; notice; action; proof }
-  i2 = route_fingerprints & ~!(universal_hero_grid)
-  i3 = @harmony[gate] ~> new_climate_ontology
+  scan_spine = landing_spine ~> { identity; notice; action; proof }
+  route_silhouettes = route_fingerprints & ~!(universal_hero_grid)
+  climate_gate = @harmony[gate] ~> new_climate_ontology
 }[reg=facet]
 
 ^"validation"{

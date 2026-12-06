@@ -18,8 +18,8 @@ intent: .{
  owner = #chrome_navigation_wonder
  kind = #!plan
  bucket = #!css_layout_interaction
- artifacts = { @plan, @fix, #index }
- goal = { header, section_handle, breadcrumbs, footer } & #!mobile_first ~> ^attention_field{ operators_as_forces, lived_semantic_accent }<wonder>
+ artifacts = { @plan, @fix }
+ goal = { header, section_handle, breadcrumbs, footer } & #!mobile_first ~> ^attention_field{ operators[forces], semantic_accent[lived] }<wonder>
 }[reg=facet]
 
 ^"dimensions"{
@@ -40,7 +40,7 @@ intent: .{
 ^"chrome_algebra"{
  drawer_gate = css@navigation & js@section_handle ~> DRAWER_MENU_QUERY<shared_posture>
  edge_hops = { closed_header, collapsed_rail, landmark_rail } ~> !swipe{ cycle_rooms } ~ !open_drawer{ tap_only }
- force_vs_accent = operators[periodic_table]{ stable } & surfaces[semantic_accent]{ lived } ~> %measure{ wonder }
+ force_accent = operators[periodic_table]{ stable } & surfaces[semantic_accent]{ lived } ~> %measure{ wonder }
  crumb_carry = rail_crumb@page_turn ~> spw_rail_crumb<way_back>
 }[reg=facet]
 
@@ -109,9 +109,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = DRAWER_MENU_QUERY@navigation & DRAWER_MENU_QUERY@section_handle ~> one_pocket_threshold
- i2 = operators[periodic_table]{ hue_stable } & chrome[surface]{ semantic_accent }
- i3 = locomotion_handle[state]{ reach, return, invitation } & ~!(duplicate_root_attrs)
+ one_threshold = DRAWER_MENU_QUERY@navigation & DRAWER_MENU_QUERY@section_handle ~> pocket_threshold
+ operator_stability = operators[periodic_table]{ hue_stable } & chrome[surface]{ semantic_accent }
+ handle_focus = locomotion_handle[state]{ reach, return, invitation } & ~!(duplicate_root_attrs)
 }[reg=facet]
 
 ^"validation"{

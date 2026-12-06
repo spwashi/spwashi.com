@@ -18,7 +18,7 @@ intent: .{
  owner = #floating_chrome_stack
  kind = #!fix
  bucket = #!fix_queue
- artifacts = { @fix, #index }
+ artifacts = { @fix }
  goal = { ambient, docked, drawer, toast, modal }@floating_chrome ~> one_contract & ~!(manual_z_drift)
 }[reg=facet]
 
@@ -40,7 +40,7 @@ intent: .{
 ^"chrome_stack_algebra"{
  persistence_tiers = { ambient; docked[below_header]; drawer; toast; modal }
  piece_operators = { rail[#>] & satchel[$] & cauldron[.cauldron{}] & kin{~, &, #} }
- control_sizing = width[place] & pointer[size] ~> pocket_chrome[spw_floating_control_size]
+ control_sizing = width[place] & pointer[size] ~> pocket_chrome[control_size]
  corner_composition = { promo, satchel, cauldron } ~> one_ground & ~!(rail_lift)
 }[reg=facet]
 
@@ -69,9 +69,11 @@ intent: .{
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @fix: ~"./FIX.md"
+@floating_chrome: ~"../../../public/css/components/floating-chrome.css"
 
 dispatch: .{
  fix = @fix
+ floating_chrome = @floating_chrome
 }[reg=facet]
 
 ^"owner_claim"{
@@ -91,9 +93,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = floating_z ~> persistence_duration & ~!(page_local_z_index)
- i2 = pocket_chrome[size] ~> spw_floating_control_size & ~!(whimsy_44px_override)
- i3 = each_piece ~> one_spw_expression<teach_by_use>
+ z_tier_order = floating_z ~> persistence_duration & ~!(z_index[page_local])
+ pocket_size = pocket_chrome[size] ~> @floating_chrome[control_size] & ~!(whimsy_override[44px])
+ piece_expression = each_piece ~> one_spw_expression<lived_lesson>
 }[reg=facet]
 
 ^"validation"{

@@ -19,7 +19,7 @@ intent: .{
  kind = #!plan
  bucket = #!active_backlog
  artifacts = { @plan, @wip }
- goal = { boot_graph; address_catalogs; idle_packs } ~> timings<readable_esm_locality>
+ goal = { boot_graph; address_catalogs; idle_packs } ~> timings<readable_locality>
 }[reg=facet]
 
 ^"dimensions"{
@@ -31,7 +31,7 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = boot_graph & acyclic_cut ~> ordered_pack_pulls<fewer_bytes>
+ thesis = boot_graph & acyclic_cut ~> pack_pulls[ordered]<fewer_bytes>
  concepts = { boot_graph, chunk, idle_pack, leaf_import, expression_manifest }
  surfaces = { @spw_expressions, @spw_paste, @cognitive_core, @pulse_timing, @site }
  fixity = #!tending
@@ -87,7 +87,7 @@ dispatch: .{
 ^"boot_algebra"{
  ~#with: @scholarly_utilization
  acyclic_cut = @site & ~!(chunk_cycles) ~> %measure{ boot_bytes }
- early_pull_order = @spw_paste ~> @cognitive_core ~> engage_arming<parked_trail>
+ pull_order = @spw_paste ~> @cognitive_core ~> engage_arming<parked_trail>
  manifest_schedule = boot_graph ~> idle_pack{ @expression_resonance & @spw_expressions }
 }[reg=facet]
 
@@ -107,15 +107,15 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = boot_graph & ~!(chunk_cycles)
- i2 = @js ~> native_esm<readable_locality>
- i3 = idle_pack ~> deferred_load & engage_arming
+ acyclic_boot = boot_graph & ~!(chunk_cycles)
+ esm_locality = @js ~> native_esm<readable_locality>
+ defer_order = idle_pack ~> deferred_load & engage_arming
 }
 
 ^"validation"{
- v1 = !run{ "npm run check:runtime" }
- v2 = !run{ "npm run check:local" }
- v3 = !run{ "node --check public/js/generated/spw-expressions.js" }
+ runtime = !run{ "npm run check:runtime" }
+ local = !run{ "npm run check:local" }
+ manifest_syntax = !run{ "node --check public/js/generated/spw-expressions.js" }
 }
 
 #>wonder_deploy_module_graph_manifest_split

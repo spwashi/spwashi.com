@@ -28,13 +28,14 @@ fixity = "tending"
 @typography_packing: ~"../../../public/css/components/typography-packing.css"
 @model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
 @scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@integrated_design_tree: ~"../site-starter-component-kit/bundling.spw#integrated_design_tree"
 
 ^"progress_2026_09_20"{
  operation = #!align
  landed = { @pretext_measurement_bus, @typography_measurement_preview, @frame_metrics, @design_index_html }
- open = { #conversation_export_d3, #scripts_off_specimen_d2 }
- integration = ~"../site-starter-component-kit/bundling.spw#integrated_design_tree"
- next = #named_reviewer ~> #measured_specimen_handoff
+ open = { #export_d3[conversation], #specimen_d2[scripts_off] }
+ integration = @integrated_design_tree
+ next = #named_reviewer ~> #handoff[measured]
 }[reg=facet]
 
 intent: .{
@@ -62,9 +63,9 @@ intent: .{
 
 ^"canvas_algebra"{
  ~#with: @scholarly_utilization
- review_loop = ?(#specimen) ~> !touch(controls) ~> %measure{ pretext_bus, frame_metrics } ~> @reviewer[note]{ annotation }
+ review_loop = ?(#specimen) ~> !touch(controls) ~> %measure{ pretext_bus, frame_metrics } ~> reviewer@canvas[note]{ annotation }
  epistemic_split = %objective_telemetry ~ #subjective_note & ~!(conflated_fields)
- scripts_off_legibility = scripts_off@specimen ~> { environment; variant; behavior; posture }<plain_words>
+ legibility[scripts_off] = scripts_off@specimen ~> { environment; variant; behavior; posture }<plain_words>
  handoff_export = #specimen & #cited_tokens & %telemetry ~> #portable_bundle
 }[reg=facet]
 
@@ -97,14 +98,14 @@ dispatch: .{
 }[reg=facet]
 
 ^"scope"{
- in = { pretext_measurement_bus, typography_preview, conversation_canvas_frame, frame_metrics, designer_handoff_copy, conversation_primitives }
- out = { external_tool_import, collaborative_comment_backend, site_wide_pointer_physics, catalog_replacement }
+ in = { pretext_bus, typography_preview, frame[canvas], frame_metrics, handoff_copy, conversation_primitives }
+ out = { import[external], backend[comment], physics[pointer], catalog_replacement }
 }[reg=facet]
 
 ^"invariants"{
- i1 = %telemetry[objective] ~ #annotation[subjective] & ~!(merged_score)
- i2 = #specimen[scripts_off] ~> #readable_slot_choices
- i3 = #bundle_schema ~> ~!(premature_before_reviewer)
+ epistemic_split = %telemetry[objective] ~ #annotation[subjective] & ~!(merged_score)
+ scripts_off = #specimen[scripts_off] ~> #slot_choices[readable]
+ reviewer_first = #bundle_schema ~> ~!(build ~> reviewer[absent])
 }[reg=facet]
 
 ^"validation"{

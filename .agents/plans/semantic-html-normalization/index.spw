@@ -19,7 +19,7 @@ intent: .{
  kind = #!plan
  bucket = #!active_backlog
  artifacts = { @plan, @wip }
- goal = static_html{ landmarks, skip_link, section_labels } ~> runtime_inferred_meta<honest_page>
+ goal = static_html{ landmarks, skip_link, section_labels } ~> inferred[runtime]<honest_page>
 }[reg=facet]
 
 ^"dimensions"{
@@ -31,8 +31,8 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = scripts_off_skeleton{ landmarks, headings, links, names } ~> progressive_runtime_inference
- concepts = { landmark, skip_link, scripts_off, accessible_name, script_only_button }
+ thesis = skeleton[noscript]{ landmarks, headings, links, names } ~> inferred[runtime, progressive]
+ concepts = { landmark, skip_link, scripts_off, accessible_name, button[script_only] }
  surfaces = { @about_website_index_html, @settings_index_html, @topics_math_index_html, @topics_site_design_index_html, @page_structure }
  fixity = #!tending
 }[reg=facet]
@@ -50,15 +50,16 @@ intent: .{
 @topics_software_index_html: ~"../../../topics/software/index.html"
 @page_structure: ~"../../../scripts/audit-page-structure.mjs"
 @scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@review_record: ~"../archive/2026-07-12-review-execution.md"
 
 dispatch: .{
  plan = @plan
  wip = @wip
- about_website_index_html = @about_website_index_html
- settings_index_html = @settings_index_html
- topics_math_index_html = @topics_math_index_html
- topics_site_design_index_html = @topics_site_design_index_html
- topics_software_index_html = @topics_software_index_html
+ about_website = @about_website_index_html
+ settings_page = @settings_index_html
+ topics_math = @topics_math_index_html
+ topics_design = @topics_site_design_index_html
+ topics_software = @topics_software_index_html
 }[reg=facet]
 
 ^"connection_points"{
@@ -68,12 +69,12 @@ dispatch: .{
 ^"absorbs"{
  reviewed = "2026-07-12"
  plans = { #brace_literacy_guides }
- record = ~"../archive/2026-07-12-review-execution.md"
+ record = @review_record
 }[reg=facet]
 
 ^"scope"{
- in = { landmark_normalization, skip_targets, aria_region_labels, runtime_inferred_metadata }
- out = { route_copy_redesign, strip_data_spw, layout_overhaul }
+ in = { landmark_normalization, skip_targets, labels[aria, region], inferred[runtime] }
+ out = { copy_redesign[route], strip[data_spw], layout_overhaul }
 }[reg=facet]
 
 ^"owner_claim"{
@@ -91,8 +92,8 @@ dispatch: .{
 ^"skeleton_algebra"{
  ~#with: @scholarly_utilization
  honest_skeleton = { header; nav; main; footer } & skip_link ~> scripts_off<readable>
- scripts_off_diff = scripts_on@route ~ scripts_off@route ~> %measure{ structural_parity }
- script_only_triage = control[script_only] ~> { switched_off_note; stepped_back; native_fallback }
+ noscript_diff = scripts_on@route ~ scripts_off@route ~> %measure{ structural_parity }
+ script_triage = control[script_only] ~> { note[switched_off]; stepped_back; native_fallback }
 }[reg=facet]
 
 ^"measurements"{
@@ -111,13 +112,13 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = every_route ~> main & skip_link
- i2 = static_html & ~!(hand_authored_boilerplate_where_inferred)
+ route_landmarks = every_route ~> main & skip_link
+ inferred_meta = static_html & (inferred[runtime] ~> ~!(boilerplate[authored]))
 }
 
 ^"validation"{
- v1 = !run{ "npm run audit:page-structure -- --all" }
- v2 = !run{ "npm run check:local" }
+ page_structure = !run{ "npm run audit:page-structure -- --all" }
+ local = !run{ "npm run check:local" }
 }
 
 #>wonder_semantic_html_normalization_script_only_buttons

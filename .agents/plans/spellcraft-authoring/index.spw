@@ -18,8 +18,8 @@ fixity = "tending"
  operation = #!align
  fixity = #!tending
  focus = saved_trail[first_use_recovery]
- evidence = { empty_trail_early_return@spells, board_control_churn, legacy_operator_chip, bypass_reading_tokens }
- selection = { independent_saved_trails; restore_vs_reopen_clarity; retain_unchanged_controls; coalesce_refreshes }
+ evidence = { early_return[empty_trail]@spells, board_control_churn, legacy_operator_chip, bypass_reading_tokens }
+ selection = { saved_trails[independent]; clarity[restore, reopen]; unchanged_controls[retain]; coalesce_refreshes }
  falsification = "Saving, clearing, restoring, and reopening a trail drops button focus or overflows a pocket viewport."
  boundary = { existing_storage, canonical_operators, route_paths, cauldron_capture_events } & ~!(new_semantic_family)
 }[reg=facet]
@@ -28,7 +28,7 @@ intent: .{
  owner = #spellcraft_authoring
  kind = #!plan
  bucket = #!public_route_proof_genre
- artifacts = { @plan, #index }
+ artifacts = { @plan }
  goal = { select; hold; compose; cast; decompose } ~> @spells<operable_register>
 }[reg=facet]
 
@@ -73,7 +73,7 @@ intent: .{
  tone = workshop_delight ~> { legible_operators; camera_ready_demo }
  accuracy = { decompose, op_disposition, live_expression_chip }[landed] & { SPELL_CONTRACT, slot_operators }[open]
  direction = tighten_edit_loop ~> ~!(attribute_sprawl)
- inspiration = writable_page_programs ~ shared_with_friend
+ inspiration = writable_page_programs ~ shared@friend
  alignment = { @plan_literacy_precipitation_press, #modular_experience_slices }
 }[reg=facet]
 
@@ -131,9 +131,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = cauldron_moves ~> canonical_operators & ~!(cooking_or_garden_verbs)
- i2 = state_writes ~> @contract{ applyCauldronState } & css_readers[same_patch]
- i3 = scripts_off ~> readable_prose_traces & ~!(sole_source_overlay)
+ operator_moves = cauldron_moves ~> canonical_operators & ~!(verbs[cooking, garden])
+ contract_writes = state_writes ~> @contract{ applyCauldronState } & css_readers[same_patch]
+ noscript_fallback = scripts_off ~> readable_prose_traces & ~!(sole_source_overlay)
 }[reg=facet]
 
 ^"validation"{

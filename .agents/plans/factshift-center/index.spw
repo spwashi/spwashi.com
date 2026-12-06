@@ -43,7 +43,7 @@ intent: .{
  line_layout = held_line[spw]{ body_parts & (scene) & <concept> & join_pull }
  aperture_ladder = open ~ quiet ~ close & { L0_lean; L1_hold }
  carry_sync = app[own_repo] ~> @snapshot & @version & ~!(source_fork)
- distributed_core = { P0_gesture_arbitration; P1_per_frame_heat; slice_5_typed_reader }
+ distributed_core = { P0_arbitration[gesture]; P1_heat[frame]; slice_5 & reader[typed] }
 }[reg=facet]
 
 ^"measurements"{
@@ -139,8 +139,8 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = factshift_com[ground] ~> proportions_kept & behavior_extends
- i2 = app_repo[commit] ~> @snapshot[carry] & creator_deploy
+ prototype_ground = factshift_com[ground] ~> proportions_kept & behavior_extends
+ snapshot_carry = app_repo[commit] ~> @snapshot[carry] & creator_deploy
 }[reg=facet]
 
 ^"validation"{

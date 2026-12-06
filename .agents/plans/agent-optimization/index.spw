@@ -49,8 +49,8 @@ intent: .{
   owner = #agent_optimization
   kind = #!plan
   bucket = #!semantic_rails
-  artifacts = { @plan, @agents_md, @check_agents, @site }
-  goal = { @agents_md, @skills_dir, @site, @check_agents } ~> low_friction_environment<smaller_read>
+  artifacts = { @plan }
+  goal = { @agents_md, @skills_dir, @site, @check_agents } ~> environment[low_friction]<smaller_read>
 }[reg=facet]
 
 ^"dimensions"{
@@ -62,17 +62,17 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
-  thesis = @plan[gate] & ~!(diary_bloat) & archive_quota ~> inspectable_operating_layer<low_io>
-  concepts = { skill_discoverability, plan_maintenance, validation_posture, anti_induction, public_editor_seam, always_on_spend }
+  thesis = @plan[gate] & ~!(diary_bloat) & archive_quota ~> operating_layer[inspectable]<low_io>
+  concepts = { skill_discoverability, plan_maintenance, validation_posture, anti_induction, editor_seam[public], spend[always_on] }
   surfaces = { @skills_dir, @agents_md, @site, @check_agents }
   fixity = #!stable
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!honest_meta ~ "celebrate inspectability wins, name inflation costs"
+  tone = #!honest_meta ~ inspectability[celebrated] & inflation[named]
   accuracy = @commit_skill_induction_2026_07 & @markdown_spend ~> measured_census
-  direction = hot_wip[one_sibling, one_probe] & ~!(mass_index_expansion)
-  inspiration = "next agent session costs less discovery than the last"
+  direction = hot_wip[one_sibling, one_probe] & ~!(index_expansion[mass])
+  inspiration = session[next] ~> discovery_cost[lower]
   alignment = { @commit_skill_induction_2026_07, @plan_agentic_dev_contracts, #spw_plan_maintenance }
 }[reg=facet]
 
@@ -124,7 +124,7 @@ dispatch: .{
 ^"owner_claim"{
   claim_id = "plan-agent_optimization-001"
   layer = "pragmatic"
-  expression = { @agents_md, @skills_dir, @check_agents } ~> %measure{ always_on_spend, archive_ratio }
+  expression = { @agents_md, @skills_dir, @check_agents } ~> %measure{ context_spend, archive_ratio }
   hypothesis = "Enforcing word budgets, archive quotas, and inspectable .spw bridges cuts discovery I/O without adding a runtime framework."
   spec_ref = ~"./PLAN.md"
   impl_ref = ~"../../../scripts/check-agent-contracts.mjs"
@@ -135,10 +135,10 @@ dispatch: .{
 
 ^"agent_ecology_algebra"{
   ~#with: @scholarly_utilization
-  always_on_gate = @agents_md & @markdown_spend ~> %measure{ word_budget }
+  budget_gate = @agents_md & @markdown_spend ~> %measure{ word_budget }
   two_doors = @package_json[scripts] ~ @site[corpus] ~> cheap_falsification
-  archive_quota = live_plans ~> { shrink_census; cool_stale_wip; keep_proven_refs }
-  discovery_cost = agent@spwashi_com[read] ~> smaller_next_read<no_diary_bloat>
+  archive_quota = live_plans ~> { shrink_census; wip[cooled]; refs[proven] }
+  discovery_cost = agent@spwashi_com[read] ~> read[smaller] & ~!(diary_bloat)
 }[reg=facet]
 
 ^"measurements"{
@@ -169,9 +169,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = @agents_md & @plan ~> within_check_agents_word_budget
-  i2 = hot_wip ~> { named_sibling; falsifiable_probe }
-  i3 = agent_optimization & ~!(new_runtime_framework)
+  word_budget = @agents_md & @plan ~> (@check_agents ~> budget[word])
+  wip_signal = hot_wip ~> { named_sibling; falsifiable_probe }
+  no_framework = agent_optimization & ~!(runtime_framework[new])
 }[reg=facet]
 
 ^"validation"{

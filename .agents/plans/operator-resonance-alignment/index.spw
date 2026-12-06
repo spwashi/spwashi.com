@@ -40,7 +40,7 @@ intent: .{
 ^"operator_algebra"{
  ~#with: @operator_alignment @operators
  sigil_contract = chip[data_spw_operator] ~> one_table & ~!(accidental_synonym)
- family_trace = sigil_annotation ~> data_spw_resonance_family <wonder_css>
+ family_trace = sigil_annotation ~> family[resonance] <wonder_css>
  audit_gate = { @operators; @shared } ~> { audit_operator_controls; audit_operator_css }
 }[reg=facet]
 
@@ -61,13 +61,13 @@ intent: .{
 dispatch: .{
  plan = @plan
  operator_alignment = @operator_alignment
- spw_conventions_index_spw = @spw_conventions_index_spw
- spw_site_spw = @spw_site_spw
+ conventions_index = @spw_conventions_index_spw
+ site_spw = @spw_site_spw
  operators = @operators
  shared = @shared
- play_rpg_wednesday_index_html = @play_rpg_wednesday_index_html
+ rpg_wednesday = @play_rpg_wednesday_index_html
  component_semantics = @component_semantics
- public_js_site_js = @public_js_site_js
+ site_js = @public_js_site_js
 }[reg=facet]
 
 ^"connection_points"{
@@ -87,8 +87,8 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = sigil[public_chip] ~> one_table[@operator_alignment] & ~!(tilde_generic_link)
- i2 = family_attr[write] ~> live_css_reader & ~!(unread_bloat)
+ resonance_canon = sigil[public_chip] ~> one_table[@operator_alignment] & ~!(tilde_generic_link)
+ reader_contract = family_attr[write] ~> live_css_reader & ~!(unread_bloat)
 }[reg=facet]
 
 ^"validation"{

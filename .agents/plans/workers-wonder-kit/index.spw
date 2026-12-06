@@ -33,15 +33,15 @@ intent: .{
 
 ^"conceptual_model"{
  thesis = shared_fn[second_host] ~> workers_lib[carry] & host[voice_stays_home]
- concepts = { worker_kit, local_voice, set_ring, says_before_going, scale_vs_step_pinch, one_change_per_site, files_first }
+ concepts = { worker_kit, local_voice, set_ring, says ~> crossing, pinch[scale ~ step], site ~> change[one], files_first }
  surfaces = { @http, @shell, @set_ring, @pinch, @text_scale, @attention_js, @mutex_js, @tealstripes_js, @check_workers, @build_peer_kit }
- audience = { wap_mom[professionals_verticals], attention_productions[pictures_not_maker] }
+ audience = { wap_mom[professionals_verticals], attention_productions[pictures & ~!(maker)] }
  fixity = #!experimental
 }[reg=facet]
 
 ^"kit_algebra"{
  ~#with: @shell @set_ring @pinch @text_scale @hub
- carry_law = second_host_need ~> workers_lib[module] ~> byte_for_byte_copy & test_gate
+ carry_law = second_host_need ~> workers_lib[module] ~> copy[verbatim] & test_gate
  crossing = source_host@the_set[says_line] ~> target_host{ one_change } <own_medium>
  pinch_split = { words_pinch ~> @text_scale; picture_pinch ~> @pinch ~> @set_ring }
 }[reg=facet]
@@ -111,9 +111,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = carried_asset ~> byte_identical[@shell, @set_ring, @pinch, @text_scale]
- i2 = host_voice{ headers, masthead, copy, medium } ~> stays_home
- i3 = files_first & ~!(cross_origin_fetch_at_request)
+ verbatim_carry = carried_asset ~> byte_identical[@shell, @set_ring, @pinch, @text_scale]
+ host_voice = host[voice]{ headers, masthead, copy, medium } ~> stays_home
+ static_origin = files_first & (request ~> ~!fetch[cross_origin])
 }[reg=facet]
 
 ^"validation"{

@@ -79,7 +79,7 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-neuroplasticity_topic-001"
  layer = "semantic"
- expression = #claim[sourced]{ figure & interactive_limit } ~> #non_clinical_topic
+ expression = #claim[sourced]{ figure & interactive_limit } ~> #topic[non_clinical]
  hypothesis = "Pairing primary-source claims with explicit model limits teaches learning plasticity on factshift.center without clinical framing."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../factshift-center/PLAN.md"
@@ -89,9 +89,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = #public_copy ~> ~!(clinical_or_diagnostic_claim)
- i2 = #biological_claim ~> #primary_source & #open_dispute_tag
- i3 = #canvas_interactive ~> #scripts_off_figure & #explicit_model_limit
+ non_clinical = #public_copy ~> ~!(claim[clinical, diagnostic])
+ source_honesty = #biological_claim ~> #primary_source & #dispute_tag[open]
+ static_fallback = #canvas_interactive ~> #figure[scripts_off] & #model_limit[explicit]
 }[reg=facet]
 
 ^"validation"{

@@ -19,7 +19,7 @@ intent: .{
  owner = #topic_building_blocks
  kind = #!plan
  bucket = #!content_learning
- artifacts = { @plan, @wip, #index }
+ artifacts = { @plan, @wip }
  goal = topics_root[areas] ~> area_hub[ordered_path; figure_home; lab_link] ~> leaf[neighbor_bridge]
 }[reg=facet]
 
@@ -35,26 +35,26 @@ intent: .{
  thesis = hub[ordered_path, single_figure_home] & leaf[specific_claim, neighbor] ~> ~!(unwired_breadth)
  concepts = { ordered_building_blocks, working_practice, field_portals, outward_wonder_pedagogy, introspective_andragogy, stub_shape, root_areas_only, single_figure_home, shared_topics_tuner }
  surfaces = { @topic_wiring, @mental_health, @site_design, @fields_hub }
- refuse = { generated_filler, naming_private_people, new_data_spw_family, second_topics_hub, splitting_diagrams_js }
+ refuse = { generated_filler, naming_private_people, data_spw_family[new], second_topics_hub, splitting_diagrams_js }
  fixity = #!tending
 }[reg=facet]
 
 ^"curriculum_algebra"{
  depth_partition = topics_root ~> { area_hubs, external_rooms } & ~!(direct_leaf_link)
- ordered_path = area_hub[path]{ step_1; step_2; step_3 } ~> leaf_to_neighbor
+ ordered_path = area_hub[path]{ step_1; step_2; step_3 } ~> leaf ~> neighbor
  figure_conservation = image_asset ~> one_subject_home & other_pages[link_home]
  play_duality = pedagogy[outward_wonder] ~ andragogy[introspective_practice]
 }[reg=facet]
 
 ^"depth_rule"{
- root_may_link = { topic_area_hub, external_room }
- root_may_not_link = { topic_area_leaf }
+ root_allow = { topic_area_hub, external_room }
+ root_refuse = { topic_area_leaf }
  areas = { software, math, craft, film, fields, andragogy, pedagogy, biochemistry, knowledge_bases, hypermedia, architecture, site_design, materials, nutrition, mental_health, search, slop }
  test = @topic_wiring
 }[reg=facet]
 
 ^"figure_homes"{
- math_signal_field = topics_visual_card & ~!(leaf_axis_vector_claims)
+ math_signal_field = topics_visual_card & ~!(leaf_claims[axis, vector])
  papergami_kinetic = craft_svg & ~!(calculus_moving_diagram)
  golden_spiral_display = nutrition & ~!(symmetry_png_twin)
  scheduler_clockwork = software_schedulers
@@ -73,7 +73,7 @@ intent: .{
 
 ^"open"{
  pnsb = biochemistry_kb & gate[confirm_pnsb_expansion]
- portals = peer_and_mentor_fields ~> add_on_attribution
+ portals = { peer_fields, mentor_fields } ~> attribution[add_on]
 }[reg=facet]
 
 @plan: ~"./PLAN.md"
@@ -97,9 +97,9 @@ intent: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = topics_root ~> area_hubs & ~!(direct_leaf_links)
- i2 = each_figure ~> one_primary_home & non_home_pages[link_only]
- i3 = leaf_stub ~> { hero; sourced_essentials; neighbor_bridge } & ~!(generated_filler)
+ area_links_only = topics_root ~> area_hubs & ~!(direct_leaf_links)
+ single_figure_home = each_figure ~> one_primary_home & non_home_pages[link_only]
+ honest_leaf_stub = leaf_stub ~> { hero; sourced_essentials; neighbor_bridge } & ~!(generated_filler)
 }[reg=facet]
 
 ^"validation"{

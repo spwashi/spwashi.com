@@ -29,7 +29,7 @@ intent: .{
   owner = #homonym_renaming
   kind = #!plan
   bucket = #!semantic_rails
-  artifacts = { @plan, @language_census, @word_sets }
+  artifacts = { @plan }
   goal = { homonym_word, compatibility_alias } ~> one_geometry<clean_lexicon>
 }[reg=facet]
 
@@ -51,6 +51,7 @@ intent: .{
 dispatch: .{
   plan = @plan
   language_census = @language_census
+  word_sets = @word_sets
   scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
@@ -77,15 +78,15 @@ dispatch: .{
 
 ^"lexicon_algebra"{
   ~#with: @scholarly_utilization
-  one_shape_law = word@altitude{ page, region, component } ~> single_geometry<no_homonym>
+  shape_law = word@altitude{ page, region, component } ~> single_geometry<no_homonym>
   rename_arc = homonym ~> { @word_sets; alias_shim; ladder_sync } ~> clean_lexicon
   tempo_ladder = { @signals_css; @syntax_css; prepaint_rail } ~> synchronized_terms
 }[reg=facet]
 
 ^"invariants"{
-  i1 = ladder_neighbors & { @signals_css, @syntax_css, prepaint_rail } ~> move_in_same_patch
-  i2 = semantic_echo ~ homonym_collision ~> distinct_ledger_verdict
-  i3 = arbitrated_rename ~> compatibility_alias_window
+  patch_sync = ladder_neighbors & { @signals_css, @syntax_css, prepaint_rail } ~> patch[shared]
+  echo_ledger = semantic_echo ~ homonym_collision ~> verdict[ledger]
+  alias_window = rename[arbitrated] ~> alias[compat]{ window }
 }[reg=facet]
 
 ^"validation"{

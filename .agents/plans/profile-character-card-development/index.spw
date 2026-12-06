@@ -51,7 +51,7 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = #card_substrate & { #profile_lens; #character_lens; #translation_lens; #cast_lens } ~> #identity_under_lens
+ thesis = #card_substrate & { #profile_lens; #character_lens; #translation_lens; #cast_lens } ~> #identity[lens]
  concepts = { card_substrate, identity_lens, development_state, cast_promotion, editorial_brief }
  surfaces = { @public_js_modules_profile_builder_js, @tool, @profile_card_css, @profile_route, @character_sheet, @cast, @rpg_wednesday }
  fixity = #!tending
@@ -115,14 +115,14 @@ dispatch: .{
 }[reg=facet]
 
 ^"scope"{
- in = { card_substrate, lens_projection, development_state_semantics, editorial_briefing, session_note_promotion }
- out = { ui_redesign, immediate_renderer_break, cast_implementation_pass, authoring_database }
+ in = { card_substrate, lens_projection, state[dev], editorial_briefing, promotion[session_note] }
+ out = { ui_redesign, break[renderer, immediate], pass[cast], authoring_database }
 }[reg=facet]
 
 ^"invariants"{
- i1 = #card_family ~> @public_js_modules_profile_builder_js & ~!(forked_widget_renderer)
- i2 = #cast_card ~> #recurrence & ~!(weekly_player_roster)
- i3 = #development_state ~> #maturity_and_focus & ~!(gamified_completion)
+ single_renderer = #card_family ~> @public_js_modules_profile_builder_js & ~!(renderer[forked])
+ story_recurrence = #cast_card ~> #recurrence & ~!(roster[weekly])
+ state_posture = #state[dev] ~> (#maturity & #focus) & ~!(gamified_completion)
 }[reg=facet]
 
 ^"validation"{

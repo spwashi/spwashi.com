@@ -49,10 +49,10 @@ intent: .{
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!mentor_brief ~ "kind, bounded, falsifiable"
+  tone = #!mentor_brief ~ { kind, bounded, falsifiable }
   accuracy = @living_terms[brief_ready] & ~?(result_note)
-  direction = live_route_component ~> fresh_assignment<shipped_proof>
-  inspiration = "new contributors ship proof, not plans"
+  direction = route_component[live] ~> fresh_assignment<shipped_proof>
+  inspiration = contributor[new] ~> proof[shipped] & ~!plan_sprawl
   alignment = { #site_starter_component_kit, #css_architecture_readability }
 }[reg=facet]
 
@@ -102,9 +102,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = mentee_brief ~> { single_component; single_validation_path }
-  i2 = sensory_hook_or_ladder_rung ~> reversible_experiment
-  i3 = @plan[brief] ~> result_note<on_close>
+  brief_bounds = mentee_brief ~> { component[single]; validation[single] }
+  experiment_handle = (sensory_hook ~ ladder_rung) ~> experiment[reversible]
+  close_receipt = @plan[brief] ~> result_note<on_close>
 }[reg=facet]
 
 ^"validation"{

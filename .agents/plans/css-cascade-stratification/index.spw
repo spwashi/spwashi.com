@@ -18,7 +18,7 @@ intent: .{
  owner = #css_cascade_stratification
  kind = #!plan
  bucket = #!css_layout_interaction
- artifacts = { @plan, #index }
+ artifacts = { @plan }
  goal = @bundler{ declared_layer_order } ~> { phase_1[one_cascade]; phase_2[six_pours] }<reach_cure_hand>
 }[reg=facet]
 
@@ -122,9 +122,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = #css_cascade_stratification[sole_owner]{ layer_order }
- i2 = ~!(new_layer_name) ~ phase_1[browser_review]
- i3 = landed_pour ~> @css_instruction{ layer_promise }
+ strata_owner = #css_cascade_stratification[sole_owner]{ layer_order }
+ phase_one_gate = ~!(new_layer_name) ~ phase_1[browser_review]
+ pour_contract = landed_pour ~> @css_instruction{ layer_promise }
 }[reg=facet]
 
 ^"validation"{

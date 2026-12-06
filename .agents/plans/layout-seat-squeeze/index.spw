@@ -31,7 +31,7 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = named_seats & container_box ~> card_squeeze<no_guessed_breakpoint>
+ thesis = named_seats & container_box ~> card_squeeze<intrinsic>
  concepts = { seat, squeeze, frame_coverage, edge, inset }
  surfaces = { @region_component_ecology, @region_kin, @cards, @semantic_resonance }
  fixity = #!tending
@@ -56,13 +56,13 @@ intent: .{
 dispatch: .{
  plan = @plan
  wip = @wip
- region_component_ecology = @region_component_ecology
+ region_ecology = @region_component_ecology
  region_kin = @region_kin
  cards = @cards
  semantic_resonance = @semantic_resonance
  topics = @topics
  about = @about
- component_fit_lens_journey_2026_09 = @component_fit_lens_journey_2026_09
+ fit_journey = @component_fit_lens_journey_2026_09
  alignment_audit = @alignment_audit
 }[reg=facet]
 
@@ -87,7 +87,7 @@ dispatch: .{
  ~#with: @scholarly_utilization
  seat_grammar = { hook; hub; cluster; path; read; wide } ~> @region_component_ecology
  squeeze_law = container_box & leftover_room ~> @cards[inset]
- home_inset_probe = @alignment_audit ~> home_entry_panel ~> @alignment_audit
+ inset_probe = @alignment_audit ~> entry_panel@home ~> @alignment_audit
 }[reg=facet]
 
 ^"measurements"{
@@ -100,13 +100,13 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = flagship_routes & ~!(region_hero)
- i2 = card_squeeze ~> intrinsic_box & ~!(guessed_breakpoint)
+ seated_routes = flagship_routes & ~!(region_hero)
+ box_squeeze = card_squeeze ~> intrinsic_box & ~!(guessed_breakpoint)
 }
 
 ^"validation"{
- v1 = !run{ "npm run qa:alignment" }
- v2 = !run{ "npm run audit:region-seats" }
- v3 = !run{ "npm run check:css" }
- v4 = !run{ "git diff --check" }
+ alignment = !run{ "npm run qa:alignment" }
+ seats = !run{ "npm run audit:region-seats" }
+ css = !run{ "npm run check:css" }
+ diff = !run{ "git diff --check" }
 }

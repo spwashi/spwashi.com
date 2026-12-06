@@ -32,7 +32,7 @@ intent: .{
 
 ^"conceptual_model"{
  thesis = line[any_slot_order] ~> @pivot[one_change] ~> @build_src & ~!(slot_loss)
- concepts = { guide_and_note, specimen_shelf, construct_cards, single_slot_pivot, preserved_slot_order, dated_parser_release }
+ concepts = { guide & note, specimen_shelf, construct_cards, single_slot_pivot, preserved_slot_order, dated_parser_release }
  surfaces = { @worker, @pivot, @build_src, @specimens_src, @index, @chrome_headless_harness }
  fixity = #!tending
 }[reg=facet]
@@ -40,7 +40,7 @@ intent: .{
 ^"quest_algebra"{
  ~#with: @worker @pivot @compound
  slot_invariant = { <concept>, (scene), [mode], {definition} } ~> any_order & lossless_roundtrip
- pivot_step = line[N] ~> single_slot_edit ~> line[N_plus_1] <preview_before_jump>
+ pivot_step = line[N] ~> single_slot_edit ~> line[next] & (preview ~> jump)
  static_first = { @worker; @specimens_src } ~> scripts_off_reading & progressive_enhance
 }[reg=facet]
 
@@ -98,9 +98,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = all_rooms ~> scripts_off_reading & progressive_typing
- i2 = slot_carry ~> preserved_slots & author_order
- i3 = deploy_gate ~> creator_only & ~!(agent_deploy)
+ scripts_off = all_rooms ~> reading[scripts_off] & progressive_typing
+ slot_symmetry = slot_carry ~> preserved_slots & author_order
+ deploy_gate = deploy[worker] ~> creator_only & ~!(agent_deploy)
 }[reg=facet]
 
 ^"validation"{

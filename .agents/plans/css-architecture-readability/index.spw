@@ -33,12 +33,13 @@ fixity = "tending"
 @debug_entry: ~"../../../src/styles/entries/debug.css"
 @public_css: ~"../../../public/css/"
 @css_module_scopes_audit: ~"../../../.spw/audits/progressive-css-module-scopes-2026-07/"
+@agents_md: ~"../../../AGENTS.md"
 
 intent: .{
   owner = #css_architecture_readability
   kind = #!plan
   bucket = #!canonical_tracks
-  artifacts = { @plan, @style, @debug, @readme, @css_instruction }
+  artifacts = { @plan }
   goal = { ownership_boundary, debug_banners, compact_overlay } ~> literate_css<findable_dimension>
 }[reg=facet]
 
@@ -52,16 +53,16 @@ intent: .{
 
 ^"conceptual_model"{
   thesis = { @style[layer_priority], @stylesheet_ecology[delivery], combinator_kinship } ~> curriculum<not_archaeology>
-  concepts = { layer_order, debug_owner, literate_css, cascade_vs_delivery, combinator_kinship, ux_traceability }
+  concepts = { layer_order, debug_owner, literate_css, cascade ~ delivery, combinator_kinship, ux_traceability }
   surfaces = { @public_css, @css_instruction, @stylesheet_ecology, @readme }
   fixity = #!tending
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!whiteboard ~ "name why a rule lives where it does"
-  accuracy = { @style[layers], @stylesheet_ecology[idle_flourish] } & ~!(layer_as_load)
+  tone = #!whiteboard ~ rule[named_place]
+  accuracy = { @style[layers], @stylesheet_ecology[idle_flourish] } & ~!(layer[load])
   direction = { child_combinator, sibling_combinator } ~> readable_sentence & compact_overlay
-  inspiration = "future editors read CSS as curriculum, not archaeology"
+  inspiration = css[curriculum] & ~!archaeology
   alignment = { @core_css_spend_cut, @stylesheet_ecology, @css_instruction }
 }[reg=facet]
 
@@ -102,7 +103,7 @@ dispatch: .{
 ^"owner_claim"{
   claim_id = "plan-css_architecture_readability-001"
   layer = "pragmatic"
-  expression = { @style, @debug_entry, @css_instruction } ~> literate_ownership<no_selector_guesswork>
+  expression = { @style, @debug_entry, @css_instruction } ~> literate_ownership<explicit>
   hypothesis = "Clear layer boundaries, behavior-facing names, and a compact layer overlay cut CSS discovery cost without redesigning public routes."
   spec_ref = ~"./PLAN.md"
   impl_ref = ~"../../../public/css/style.css"
@@ -113,7 +114,7 @@ dispatch: .{
 
 ^"css_readability_algebra"{
   ~#with: @scholarly_utilization
-  cascade_vs_delivery = @style[cascade_priority] ~ @stylesheet_ecology[request_schedule]
+  cascade_delivery = @style[cascade_priority] ~ @stylesheet_ecology[request_schedule]
   literate_sheet = { scope_banner; owner_marker; combinator_sentence; token_budget } ~> inspectable_css
   debug_overlay = @debug_entry[compact_mode] ~> ownership_visible<pocket_safe>
   contract_pair = @css_instruction ~ @readme
@@ -135,9 +136,9 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
-  i1 = @style[layer_order] ~> immutable_unless_agents_and_convention_move_together
-  i2 = @debug_entry[overlay] & pocket_viewport ~> legible_without_covering_controls
-  i3 = { @css_instruction; @readme } ~> single_disagreement_resolution_rule
+  layer_order = layer_order[fixed] & (change ~> { @agents_md, @css_instruction }[sync])
+  overlay_legibility = @debug_entry[overlay] & pocket_viewport ~> debug_layer[legible] & ~!cover[controls]
+  disagreement_rule = { @css_instruction; @readme } ~> arbiter[single]{ priority }
 }[reg=facet]
 
 ^"validation"{

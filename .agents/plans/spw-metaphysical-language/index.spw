@@ -47,17 +47,17 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
-  thesis = { @sigil_physics_research, construct_codex, drift_ledger } ~> arbitrated_language<spw_as_itself>
+  thesis = { @sigil_physics_research, construct_codex, drift_ledger } ~> arbitrated_language<self_described>
   concepts = { construct_codex, drift_ledger, sigil_property, manufacturing_ladder, language_ecology }
   surfaces = { @spw_language_dir, @conventions, @plan }
   fixity = #!tending
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = #!philology_with_receipts ~ "every claim points to usage or falsification"
-  accuracy = codex_shell[tending] & ~?(industry_briefs_aspirational)
-  direction = resolved_commit_dispute ~> drift_ledger[entry]
-  inspiration = "language is a craft material, not a config file"
+  tone = #!philology & #!receipts ~ { usage, falsification }
+  accuracy = codex_shell[tending] & ~?(briefs[aspirational])
+  direction = dispute[resolved] ~> drift_ledger[entry]
+  inspiration = language[craft_material] & ~!config
   alignment = { @plan_spw_inquiry_loop, #computer_science_appendix, #manufacturing_history_appendix }
 }[reg=facet]
 
@@ -81,7 +81,7 @@ dispatch: .{
 ^"connection_points"{
   owner_rail = #self
   related_plans = { @compositional_css_electrostatics, #operator_semantics_refinement, #spw_operator_pages }
-  handoff = { #linear_polar_topology, #hybrid_opening, #terminal_period_discharge } ~> @compositional_css_electrostatics[experimental_until_arbitrated]
+  handoff = { #linear_polar_topology, #hybrid_opening, #terminal_period_discharge } ~> @compositional_css_electrostatics[experimental, unarbitrated]
 }[reg=facet]
 
 ^"owner_claim"{
@@ -98,7 +98,7 @@ dispatch: .{
 
 ^"metaphysical_algebra"{
   ~#with: @scholarly_utilization
-  four_passes = { pass_1_copy; pass_2_layout; pass_3_depth; pass_4_field } ~> legible_theory
+  four_passes = { p1[copy]; p2[layout]; p3[depth]; p4[field] } ~> legible_theory
   theory_triad = operator[prime] & brace[hold] & position[force]
   mutation_parity = hand_edit ~ tool_mutation ~> slot_operation{ swap, add, drop, mark, turn }
   product_ladder = webpage_notation ~> { codex_specimen; print_deck; studio_material }
@@ -111,7 +111,7 @@ dispatch: .{
     value = 4
     unit = "passes (copy, layout, depth, field)"
   }
-  %compound_expressions_tilde_only {
+  %tilde_compounds {
     kind = "objective"
     source = "wonder_spw_metaphysical_editing_mutation_composability (variety_roadmap_2026_11)"
     value = 20
@@ -127,13 +127,13 @@ dispatch: .{
 
 ^"scope"{
   in = { construct_codex, @sigil_physics_research, drift_ledger, production_ladder }
-  out = { wholesale_atlas_rewrite, runtime_widget_dev, print_vendor_fulfillment }
+  out = { atlas_rewrite[wholesale], widget_dev[runtime], fulfillment[print] }
 }[reg=facet]
 
 ^"invariants"{
-  i1 = codex_entry ~> cite_owner & ~!(restate_owner)
-  i2 = drift_ledger_row ~> { claim_id; evidence_refs; verdict_status }
-  i3 = experimental_css_syntax ~> arbitrated_here_before_promotion
+  cite_owner = codex_entry ~> cite_owner & ~!(restate_owner)
+  ledger_row = drift_row ~> { claim_id; evidence_refs; verdict_status }
+  local_arbitration = css_syntax[experimental] ~> (arbitration[local] ~> promotion)
 }[reg=facet]
 
 ^"validation"{

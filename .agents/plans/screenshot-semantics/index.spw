@@ -31,7 +31,7 @@ intent: .{
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = persistent_data_attrs & calm_css_markers ~> legible_capture<without_runtime>
+ thesis = data_attrs[persistent] & css_markers[calm] ~> legible_capture<no_runtime>
  concepts = { state, screenshot, journey, moment, legible }
  surfaces = { @screenshot_semantics, @capture_css }
  fixity = #!tending
@@ -58,8 +58,8 @@ dispatch: .{
 }[reg=facet]
 
 ^"scope"{
- in = { priming_without_hover, persistent_selection_state, journey_token, still_spw_line }
- out = { screenshot_automation, social_sharing_infra, ssr, persistent_screenshot_storage }
+ in = { priming & ~!(hover), state[persistent], journey_token, spw_line[still] }
+ out = { screenshot_automation, social_sharing, ssr, storage[screenshot, persistent] }
 }[reg=facet]
 
 ^"owner_claim"{
@@ -77,8 +77,8 @@ dispatch: .{
 ^"capture_algebra"{
  ~#with: @scholarly_utilization
  still_carrying = { address; liminality; operator_engaged } ~> @capture_css<legible_still>
- line_slot = { manifest_only; capture_mode_caption; satchel_copy } ~> spw_serializable_still
- beat_story = calm_default & ~!(reflow) ~ in_place_beat<scrubbable_residue>
+ line_slot = { manifest_only; caption[capture_mode]; satchel_copy } ~> still[serializable]
+ beat_story = calm_default & ~!(reflow) ~ beat[in_place]<scrubbable_residue>
 }[reg=facet]
 
 ^"measurements"{
@@ -109,14 +109,14 @@ dispatch: .{
 }[reg=facet]
 
 ^"invariants"{
- i1 = calm_default & ~!(new_runtime_family)
- i2 = priming_state ~> all_input_modes & ~!(hover_only)
+ calm_surface = calm_default & ~!(runtime_family[new])
+ input_parity = priming_state ~> input_modes[all] & ~!(hover_only)
 }
 
 ^"validation"{
- v1 = !run{ "npm run visual:plan" }
- v2 = !run{ "npm run visual:checks" }
- v3 = !run{ "npm run spw:integrity" }
+ plan = !run{ "npm run visual:plan" }
+ stills = !run{ "npm run visual:checks" }
+ integrity = !run{ "npm run spw:integrity" }
 }
 
 #>wonder_screenshot_semantics_journey
