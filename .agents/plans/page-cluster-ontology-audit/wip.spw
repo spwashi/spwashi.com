@@ -7,6 +7,7 @@
 
 @plan: ~"./PLAN.md"
 @index: ~"./index.spw"
+@component_audit: ~"../component-cluster-biology-audit/PLAN.md"
 @bundles: ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
 
 operation = "audit"

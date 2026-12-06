@@ -1,0 +1,176 @@
+# Review 2026-12-06 — keep owner; standalone component-cluster biology audit sequenced into ten atomic commits (C1.1 next).
+# Plan Index — Component Cluster Biology Audit
+#
+# Deeper audit of reusable UI components as biological clusters, anatomical
+# organs, and metabolic guilds expressed in evolving Spw notation, guiding
+# workbench compiler, LSP, and reader-health plugin refinements.
+
+#>plan_component_cluster_biology_audit_index
+#:index #!plan #!audit #!components #!biology #!typography #!plugins
+#:operation #!audit
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = #>component_cluster_biology_audit[audit]{slot.brace.type.metabolism}(components)<tooling>
+
+operation = "audit"
+fixity = "experimental"
+
+intent: .{
+ goal = `Audit spwashi.com and peer-kit components as biological clusters and anatomical organs in expressive Spw notation — measuring CSS soil, canopy shading, brace/chip charge metabolism, and decomposer debt to drive language evolution and workbench/editor plugin refinements.`
+ owner = `component-cluster-biology-audit`
+ kind = `plan`
+ bucket = `active_backlog`
+ artifact_shape = `PLAN.md | index.spw`
+}[reg=facet]
+
+^"dimensions"{
+ practice_depth = "observation | auditing | tending"
+ semantic_layer = "semantics | pragmatics"
+ collaboration_phase = "inquiry"
+ memory_tier = "warm"
+ bucket = "active_backlog"
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = `Components operate as biological guilds (soil, canopy, charge exchange, decomposers) governed by anatomical slots, orthogonal brace materials, and room-free typography; modeling them in Spw turns passive component docs into checkable contracts for reader-health and partial-compilation plugins.`
+ concepts = #[
+  `component-guild-biology`,
+  `slot-anatomy`,
+  `brace-aperture-materials`,
+  `glyph-room-stability`,
+  `decomposer-debt`,
+  `fail-closed-readers`,
+ ][reg=set]
+ surfaces = #[
+  `public/css/`,
+  `public/js/`,
+  `workers/lib/`,
+  `.spw/conventions/component-biome.spw`,
+  `.spw/caches/collectible-chip-typographic-ecology-2026-12.spw`,
+ ][reg=set]
+ fixity_tier = `experimental`
+}[reg=facet]
+
+^"plan_refinement"{
+ tone = `Anatomical and sensor-backed — every biological metaphor maps directly to a measurable DOM selector, CSS token, JS writer, or germ still.`
+ accuracy = `Planning phase only (2026-12-06); C1 guild census has not been precipitated yet.`
+ direction = `Run C1 across component selectors, writers, braces, and operator-CSS, then author C2 biological specimens.`
+ inspiration = `When a component's Spw declaration names its soil, canopy, charge loop, and readers, the workbench itself can verify that no organ starves or leaks.`
+ alignment = `page-cluster-ontology-audit (strictly separate seam), component-region-personality, site-starter-component-kit, component-biome, operator-typography`
+}[reg=facet]
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@plan_page_cluster_ontology_audit: ~"../page-cluster-ontology-audit/index.spw"
+@plan_component_region_personality: ~"../component-region-personality/index.spw"
+@plan_site_starter_component_kit: ~"../site-starter-component-kit/index.spw"
+@component_biome: ~"../../../.spw/conventions/component-biome.spw"
+@component_taxonomy: ~"../../../.spw/conventions/component-taxonomy.spw"
+@component_ecology_theory: ~"../../../.spw/caches/component-ecology-theory-2026-11.spw"
+@collectible_typographic_ecology: ~"../../../.spw/caches/collectible-chip-typographic-ecology-2026-12.spw"
+@operator_typography: ~"../../../.spw/language/operator-typography.spw"
+@typography_packing: ~"../../../.spw/conventions/typography-packing.spw"
+@semantic_braces: ~"../../../.spw/conventions/semantic-braces.spw"
+@plugin_ecology: ~"../../../.spw/caches/plugin-ecology-improvements-2026-11.spw"
+@upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
+
+dispatch: .{
+ plan = @plan
+ page_audit = @plan_page_cluster_ontology_audit
+ component_region_personality = @plan_component_region_personality
+ site_starter_kit = @plan_site_starter_component_kit
+ component_biome = @component_biome
+ component_taxonomy = @component_taxonomy
+ component_ecology_theory = @component_ecology_theory
+ typographic_ecology = @collectible_typographic_ecology
+ operator_typography = @operator_typography
+ typography_packing = @typography_packing
+ semantic_braces = @semantic_braces
+ plugin_ecology = @plugin_ecology
+}[reg=facet]
+
+^"research_bridge"{
+ local_research = #[
+  .{ label = `component_biome` ; path = `.spw/conventions/component-biome.spw` }[reg=facet],
+  .{ label = `component_ecology_theory` ; path = `.spw/caches/component-ecology-theory-2026-11.spw` }[reg=facet],
+  .{ label = `operator_typography` ; path = `.spw/language/operator-typography.spw` }[reg=facet],
+  .{ label = `plugin_ecology` ; path = `.spw/caches/plugin-ecology-improvements-2026-11.spw` }[reg=facet],
+ ][reg=set]
+ rule = `Ground every biological claim in measured CSS/JS/germ receipts — never metaphor without a probe.`
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = `component-region-personality`
+ related_plans = #[
+  @plan_page_cluster_ontology_audit,
+  @plan_component_region_personality,
+  @plan_site_starter_component_kit,
+ ][reg=set]
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-component_cluster_biology_audit-001"
+ layer = "pragmatic"
+ hypothesis = `Auditing component clusters through a biological Spw contract (soil, canopy, charge metabolism, decomposers, glyph-room) catches orphaned writers/tokens/selectors and defines exact requirements for workbench reader-health and partial-compilation plugins.`
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../.spw/conventions/component-biome.spw"
+ probe_ref = `npm run audit:plans -- --slug=component-cluster-biology-audit --check && npm run audit:module-selectors && npm run audit:operator-controls`
+ falsification = `Biological specimens cannot map back to concrete CSS selectors, JS writers, or germ receipts, or they overlap page-level route-habitat audits.`
+ status = "active"
+}[reg=facet]
+
+editor_prompts: #[
+ .{ ask = `How are component biological guilds separated from page ontologies?`, see = @plan }[reg=facet],
+ .{ ask = `Which typographic and brace laws constrain component clusters?`, see = @collectible_typographic_ecology }[reg=facet],
+ .{ ask = `How do component reader-health checks feed workbench plugins?`, see = @plugin_ecology }[reg=facet],
+][reg=set]
+
+invariants: #[
+ `Component biology owns slot anatomy, CSS soil, canopy shading, brace/chip charge metabolism, glyph-room stability, and decomposer debt — never route-level IA.`,
+ `No new data-spw-* family; reuse existing attributes and retire orphaned writers.`,
+ `Workbench compiler and plugin proposals stay in upstream-workbench-recommendations.spw, never forked into site scripts.`,
+][reg=set]
+
+# ── Wonders: Language Evolution, Partial Compilation & Plugins ─────────
+
+#>wonder_component_cluster_decomposer_plugin
+?["Can a workbench spw emit --check plugin act as an automated decomposer guild — failing closed whenever a component writes a data-spw-* attribute, CSS token, or DOM event with zero live readers?"]{
+  #:depth #!computational ~#lens(constraint)
+  ~#with: @component_biome @plugin_ecology
+  ~#taste: "A component biome without decomposers buries itself; reader-health checks turn decomposition into a build-time invariant."
+  ~#hypothesis: "Static CSS [data-spw-*] + JS dataset/event graph verification inside a workbench l0.measure plugin eliminates dead writes (like silent events or unread chrome slots) before they calcify into core CSS weight."
+  ~#tension: "Dynamic dataset writers (el.dataset.spwFoo) and newly primed experimental attributes need a time-bounded grace stage so fail-closed checks do not block exploratory prototypes."
+  !probe{ "npm run audit:module-writers && npm run audit:css-custom-properties && npm run audit:module-selectors" }
+  $%[decomposer.unreadAttrs, decomposer.orphanEvents, decomposer.orphanTokens]
+}
+
+#>wonder_component_cluster_partial_compilation
+?["As Spw evolves ranges-with-units and typed variants, which component-biology parameters (packing thresholds, brace aperture weights, operator-typography axes) should partially compile from Spw directly to CSS custom properties?"]{
+  #:depth #!computational ~#lens(projection)
+  ~#with: @operator_typography @typography_packing @upstream_recommendations
+  ~#taste: "Compile numeric and structural slots to CSS/uniforms; keep narrative words readable in source."
+  ~#hypothesis: "Compiling the six operator-typography families and three packing tiers from one canonical Spw specification eliminates drift between public/css/tokens/core.css, workers/lib/peer-kit.js, and editor theme plugins."
+  ~#tension: "Over-compiling turns hand-readable CSS into opaque build output; generated rules must stay literate and auditable by css-contracts."
+  !probe{ "rg -n 'partial compilation|operator_table' .spw/caches/ecosystem-productization-2026-11.spw .spw/reviews/upstream-workbench-recommendations.spw" }
+  $%[compile.singleSourceTokens, compile.peerDriftCount, compile.coreCssDeltaKib]
+}
+
+#>wonder_component_cluster_lsp_biology_lens
+?["What happens when an editor/LSP plugin surfaces live component biology (canopy state, glyph-room axis safety, charge writers, and germ still preview) on hover over a .spw-frame or CSS selector?"]{
+  #:depth #!experiential ~#lens(resonance)
+  ~#with: @plugin_ecology @collectible_typographic_ecology @semantic_braces
+  ~#taste: "Bring the biological feedback loop to the cursor where CSS and HTML are authored, backed by one sha256 FileFacts store."
+  ~#hypothesis: "Showing room-free axis guards (no tracking shift below balanced tier) and live writer counts directly in vscode-spw / neovim-spw / spw-lsp prevents layout-shift and multi-writer regressions at edit time."
+  ~#tension: "Requires cross-host injection across HTML, CSS, JS, and .spw plus fast incremental re-indexing in spw-lsp."
+  !probe{ "npm run audit:braces && npm run audit:operator-css && npm run check:observation" }
+  $%[lsp.cssSelectorDiagnostics, lsp.multiWriterAlerts, lsp.glyphRoomWarnings]
+}
+
+validation = #[
+ `npm run audit:plans -- --slug=component-cluster-biology-audit --check`,
+ `npm run spw:integrity`,
+ `npm run wonder -- --surface component-cluster-biology-audit`,
+][reg=set]

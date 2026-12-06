@@ -1,8 +1,8 @@
 # Plan: page-cluster-ontology-audit
 
-**Status 2026-12-06.** Opened as a standalone audit plan for page clusters across `spwashi.com` (~212 routes) and its 19 sibling worker hosts. Strictly separated from component-level CSS/JS/organ audits. Next: Commit `P1.1` (`?[pages] Measure route structure, seats, and link graph`).
+**Status 2026-12-06.** Opened as a standalone audit plan for page clusters across `spwashi.com` (~212 routes) and its 19 sibling worker hosts. Strictly separated from [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md), which audits reusable UI organs, CSS soil, and JS module guilds. Next: Commit `P1.1` (`?[pages] Measure route structure, seats, and link graph`).
 
-**Related:** [ecosystem-architecture](../ecosystem-architecture/PLAN.md) · [landing-visual-hierarchy](../landing-visual-hierarchy/PLAN.md) · [semantic-copy-depth](../semantic-copy-depth/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) · [ecosystem-marketing-bundles](../../../.spw/surfaces/ecosystem-marketing-bundles.spw) · [collectible-chip-typographic-ecology](../../../.spw/caches/collectible-chip-typographic-ecology-2026-12.spw)
+**Related:** [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) · [landing-visual-hierarchy](../landing-visual-hierarchy/PLAN.md) · [semantic-copy-depth](../semantic-copy-depth/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) · [ecosystem-marketing-bundles](../../../.spw/surfaces/ecosystem-marketing-bundles.spw) · [collectible-chip-typographic-ecology](../../../.spw/caches/collectible-chip-typographic-ecology-2026-12.spw)
 
 ## Public Goal
 
@@ -38,7 +38,7 @@ Each slice splits into atomic commits: **one Spw operation**, **one bounded seam
 
 ## Boundaries & Guards
 
-- **Does not own component internals:** Slot anatomy, CSS soil, `:has()` channels, `MODULE_DEFS`, and JS writer audits belong to a separate component-cluster audit plan.
+- **Does not own component internals:** Slot anatomy, CSS soil, `:has()` channels, `MODULE_DEFS`, and JS writer audits belong to [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md).
 - **No grammar fork:** Never edit `.spw/_workbench`; file parser/CLI/plugin asks upstream.
 - **No new `data-spw-*` family** and no new npm package without human review.
 

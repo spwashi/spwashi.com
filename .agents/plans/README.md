@@ -48,6 +48,7 @@ Every live folder, once, by area. Open a plan's `index.spw` for its disposition 
 - `homonym-renaming/` — the lexicon: true homonyms and the attribute and event clusters; holds `language-reclustering`.
 - `shell-model-vocabulary-consolidation/` — shell, chrome, edge and overlay words.
 - `component-region-personality/` — component real estate and region personality.
+- `component-cluster-biology-audit/` — deeper audit of reusable UI components as biological guilds (soil, canopy, brace/chip charge metabolism, glyph-room, decomposers) expressed in evolving Spw to guide workbench reader-health and partial-compilation plugins.
 
 **CSS, layout and tokens**
 

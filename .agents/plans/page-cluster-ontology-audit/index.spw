@@ -63,6 +63,7 @@ intent: .{
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
+@plan_component_cluster_biology_audit: ~"../component-cluster-biology-audit/index.spw"
 @plan_ecosystem_architecture: ~"../ecosystem-architecture/index.spw"
 @plan_spw_inquiry_loop: ~"../spw-inquiry-loop/index.spw"
 @ecosystem_marketing_bundles: ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
@@ -74,6 +75,7 @@ intent: .{
 
 dispatch: .{
  plan = @plan
+ component_audit = @plan_component_cluster_biology_audit
  ecosystem_architecture = @plan_ecosystem_architecture
  spw_inquiry_loop = @plan_spw_inquiry_loop
  bundles = @ecosystem_marketing_bundles
@@ -97,6 +99,7 @@ dispatch: .{
 ^"connection_points"{
  owner_rail = `ecosystem-architecture`
  related_plans = #[
+  @plan_component_cluster_biology_audit,
   @plan_ecosystem_architecture,
   @plan_spw_inquiry_loop,
  ][reg=set]
