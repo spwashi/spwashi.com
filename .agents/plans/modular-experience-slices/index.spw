@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep as the cross-layer ownership rail; the math pilot is sliced (marker, scripts-off reading, first tending note), and its two creator questions are wonders.
 # Plan Index — Modular Experience Slices & Earthy Rhythms of Participation
-#
-# Evolve the file tree and collaboration surfaces *of this repository* so that stable "experience slices" (operator grammar, attention/resonance field, cauldron/composition,…
 
 #>plan_modular_experience_slices_index
 #:index #!plan
 #:operation #!contract
+#:fixity #!stable
 #:layer #!pragmatics
 
 expression = #>modular_experience_slices[contract]{slices.labs.scripts_off}(math)<pilot>
@@ -13,58 +12,10 @@ expression = #>modular_experience_slices[contract]{slices.labs.scripts_off}(math
 operation = "contract"
 fixity = "stable"
 
-^"progress_2026_09_20"{
- operation = "align"
- evidence = "Initial math, page-region discovery, dimensional navigation, and production-rhythm slice definitions exist."
- open = "Pilot accessibility, authored fallback, and human handoff require review."
- integration = ~"../site-starter-component-kit/bundling.spw#integrated_design_tree"
- next = "Connect one authored specimen, measured design review, and independent capability reproduction through existing source owners."
-}
-
-intent: .{
- goal = `Evolve the file tree and collaboration surfaces *of this repository* so that stable "experience slices" (operator grammar, attention/resonance field, cauldron/composition, musical/rhythmic projection, wonder/ornament, brace physics, region harmony, creative play surfaces, math practice labs, etc.) can be owned and iteratively tended by human developer teams over years — like layers of an abstract painting or beds in a long-lived garden — while preserving core Spw contracts and inspectability. The planning target stays local to this repository; the slice model should help humans coordinate work here, not become an upstream workbench proposal. Support earthy, cyclical rhythms of participation and exchange: periods of focused tending on one or more slices, followed by natural sedimentation of contributions, weathering, and handoff artifacts that let other developers (or the same developers in a later season) continue the work without friction or erasure of prior layers. Scoping note (per current direction): This pattern is intentionally local/downstream to this repository for developer conversation and coordination. It is not being positioned for updates to the spw-workbench at this time.`
- owner = `modular-experience-slices`
- kind = `plan`
- bucket = `semantic_rails`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "tending"
- memory_tier = "warm"
- bucket = "semantic_rails"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Own cross-layer features as slices — HTML, CSS, JS, .spw, validation, practice bed — tended over seasons like garden beds.`
- concepts = #[
-  `experience-slice`,
-  `practice-bed`,
-  `handoff-artifact`,
-  `slice-contract`,
-  `volleyball-pilot`,
- ][reg=set]
- surfaces = #[
-  `.spw/slices/`,
-  `.spw/reviews/modular-experience-slices-volleyball.spw`,
-  `topics/math/ practice routes`,
- ][reg=set]
- fixity_tier = `stable`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Collaborative and earthy — sedimentation is a feature, not neglect.`
- accuracy = `Two slices exist; many slice-worthy plans lack contracts.`
- direction = `Promote spellcraft or attention-resonance-field as the next slice with full contract.`
- inspiration = `Long-lived participation rhythms, not one-shot refactors.`
- alignment = `model-guided-refinement, spw-architecture-ecology promotion protocol`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @modular_experience_slices_volleyball: ~"../../../.spw/reviews/modular-experience-slices-volleyball.spw"
 @workbench_alignment_audit: ~"../../../.spw/reviews/workbench-alignment-audit.spw"
@@ -77,76 +28,123 @@ intent: .{
 @math_slice: ~"../../../.spw/slices/math-practice-labs/index.spw"
 @scripts_off_note: ~"../../../_partials/scripts-off-tuning.html"
 @tending_note: ~"./templates/tending-note.spw"
+@slices_dir: ~"../../../.spw/slices/"
+@site_starter_bundling: ~"../site-starter-component-kit/bundling.spw#integrated_design_tree"
+@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
+@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+
+^"progress_2026_09_20"{
+  operation = #!align
+  evidence = { @math_slice, @modular_experience_slices_volleyball, @fundamentals_practice_rhythms }
+  open = { pilot_accessibility, authored_fallback, human_handoff }
+  integration = @site_starter_bundling
+  next = { authored_specimen, design_review, independent_reproduction } ~> source_owners
+}[reg=facet]
+
+intent: .{
+  owner = #modular_experience_slices
+  kind = #!plan
+  bucket = #!semantic_rails
+  artifacts = { @plan, @math_slice, @tending_note }
+  goal = { html, css, js, .spw, practice_bed } ~> tendable_slice<seasonal_handoff>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!warm
+  bucket = #!semantic_rails
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = slice[garden_bed]{ html & css & js & @math_slice & probe } ~> seasonal_handoff<local_repo>
+  concepts = { experience_slice, practice_bed, handoff_artifact, slice_contract, volleyball_pilot }
+  surfaces = { @slices_dir, @modular_experience_slices_volleyball, @topics_math_vector_calculus_index_html, @topics_math_numerical_methods_index_html }
+  fixity = #!stable
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!earthy ~ "sedimentation is a feature, not neglect"
+  accuracy = @math_slice & ~?(remaining_slice_contracts)
+  direction = { #spellcraft, #attention_resonance_field } ~> full_slice_contract
+  inspiration = "long-lived participation rhythms, not one-shot refactors"
+  alignment = { #model_guided_refinement, @spw_architecture_ecology }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- modular_experience_slices_volleyball = @modular_experience_slices_volleyball
- workbench_alignment_audit = @workbench_alignment_audit
- fundamentals_practice_rhythms = @fundamentals_practice_rhythms
- diagrams = @diagrams
- topics_math_vector_calculus_index_html = @topics_math_vector_calculus_index_html
- topics_math_numerical_methods_index_html = @topics_math_numerical_methods_index_html
- attention_architecture = @attention_architecture
- wonder = @wonder
+  plan = @plan
+  modular_experience_slices_volleyball = @modular_experience_slices_volleyball
+  workbench_alignment_audit = @workbench_alignment_audit
+  fundamentals_practice_rhythms = @fundamentals_practice_rhythms
+  diagrams = @diagrams
+  topics_math_vector_calculus_index_html = @topics_math_vector_calculus_index_html
+  topics_math_numerical_methods_index_html = @topics_math_numerical_methods_index_html
+  attention_architecture = @attention_architecture
+  wonder = @wonder
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `plan_ecology_semantics` ; path = `.spw/audits/plan-ecology-semantics-2026-07.spw` }[reg=facet],
-  .{ label = `commit_skill_induction` ; path = `.spw/audits/commit-skill-induction-2026-07/index.spw` }[reg=facet],
-  .{ label = `spw_architecture_ecology` ; path = `.spw/conventions/spw-architecture-ecology.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+  audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
+  conventions = { @spw_architecture_ecology }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `self`
+  owner_rail = #self
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-modular_experience_slices-001"
- layer = "pragmatic"
- hypothesis = `Evolve the file tree and collaboration surfaces *of this repository* so that stable "experience slices" (operator grammar, attention/resonance field, cauldron/composition, musical/rhythmic projection, wonder/ornament, brace physics, region harmony, creative play surfaces, math practice labs, etc.) can be owned and iteratively tended by human developer teams over years — like layers of an abstract painting or beds in a long-lived garden — while preserving core Spw contracts and inspectability. The planning target stays local to this repository; the slice model should help humans coordinate work here, not become an upstream workbench proposal. Support earthy, cyclical rhythms of participation and exchange: periods of focused tending on one or more slices, followed by natural sedimentation of contributions, weathering, and handoff artifacts that let other developers (or the same developers in a later season) continue the work without friction or erasure of prior layers. Scoping note (per current direction): This pattern is intentionally local/downstream to this repository for developer conversation and coordination. It is not being positioned for updates to the spw-workbench at this time.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../.spw/reviews/modular-experience-slices-volleyball.spw"
- probe_ref = `Strict respect for AGENTS.md (css-instruction.spw, surgical changes, no un-planned deps). If the CSS layer order itself changes, that patch must update AGENTS.md and the relevant .spw convention in the same reviewable unit.`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.spw/reviews/modular-experience-slices-volleyball.spw unchanged or untested.`
- status = "active"
+  claim_id = "plan-modular_experience_slices-001"
+  layer = "pragmatic"
+  expression = slice[garden_bed]{ html & css & js & .spw & probe } ~> handoff<scripts_off_honest>
+  hypothesis = "Owning cross-layer features as local experience slices with contracts, validation probes, and scripts-off fallbacks enables seasonal handoffs."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../.spw/reviews/modular-experience-slices-volleyball.spw"
+  probe_ref = `npm run audit:plans -- --slug=modular-experience-slices --check && npm run check:local`
+  falsification = "A slice spans HTML/CSS/JS without a .spw contract, breaks scripts-off reading, or proposes an upstream workbench fork."
+  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope (bolder but principled):`,
-  `Define and stabilize the major experience slices as first-class concepts (initially in .spw).`,
-  `Prototype bolder file tree structures (starting with CSS slices/ parallel or embedded, with possible JS symmetry).`,
-  `Develop and document earthy participation rhythms (per-slice .spw contracts, sedimentation notes, seasonal or cyclical review practices, and natural handoff surfaces), especially for the first concrete pilots that already have nearby review surfaces.`,
- ][reg=set]
- out = #[
-  `Full migration of every file in one go.`,
-  `Any change that breaks existing data-spw-* contracts or runtime module loading.`,
-  `New npm dependencies without accompanying plan + human review.`,
- ][reg=set]
+^"slice_algebra"{
+  ~#with: @scholarly_utilization
+  slice_ownership = slice[contract]{ route_html & shared_css & progressive_js & .spw } ~> local_handoff
+  tending_rhythm = { tend; sediment; weather; @tending_note } ~> next_season_continuity
+  math_pilot_bridge = { @diagrams; @topics_math_vector_calculus_index_html; @topics_math_numerical_methods_index_html } & @scripts_off_note ~> honest_fallback
+  upstream_boundary = experience_slice[repo_local] & ~!(workbench_fork)
 }[reg=facet]
 
-validation: #[
- `Strict respect for AGENTS.md (css-instruction.spw, surgical changes, no un-planned deps). If the CSS layer order itself changes, that patch must update AGENTS.md and the relevant .spw convention in the same reviewable unit.`,
- `git diff --check, npm run check:local (CSS and full subsets), manual review on key routes.`,
- `A new contributor (or returning one after months) should be able to make a coherent change to one slice by primarily working inside that slice's directories + its .spw contract.`,
- `Existing editor surfaces (design catalog, runtime timings, state inspector) continue to work and ideally become more useful because ownership is clearer.`,
-][reg=set]
+^"measurements"{
+  %existing_experience_slices {
+    kind = "objective"
+    source = "plan_refinement"
+    value = 2
+    unit = "documented slice contracts"
+  }
+  %math_lab_inert_controls_noscript {
+    kind = "objective"
+    source = "wonder_modular_experience_slices_math_pilot & scripts_off_figure"
+    value = 7
+    unit = "controls (5 field lab + 2 stepping lab) inert with scripts off"
+  }
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does modular-experience-slices own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of modular-experience-slices?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for modular-experience-slices?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether modular-experience-slices still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"scope"{
+  in = { @slices_dir, css_js_slice_symmetry, @tending_note, @math_slice }
+  out = { big_bang_migration, data_spw_contract_breakage, unplanned_npm_deps }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Evolve the file tree and collaboration surfaces *of this repository* so that stable "experience slices" (operator grammar,…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  i1 = cross_layer_slice ~> { @slices_dir; practice_bed; @tending_note }
+  i2 = scripts_off_markup ~> honest_caption_or_disabled_promise
+  i3 = experience_slice & css_layer_change ~> atomic_agents_and_convention_update
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run audit:plans -- --slug=modular-experience-slices --check" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_modular_experience_slices_math_pilot
 ?["Do the math labs port as they are, split, or get set aside, and what does the first tending note say they taught?"]{

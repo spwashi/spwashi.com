@@ -6,6 +6,7 @@
 #>plan_settings_ornament_resonance_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>settings_ornament_resonance[prime]{shelf.try_a_look}(settings)<seen_change>
@@ -14,37 +15,26 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Let a reader pick up a look, reading size, fix, kit, writing mode, motion level, view or instrument from the /settings/ shelf, see the change on the box and in the "wearing now" window before scrolling away, and find the box they are wearing pressed.`
- owner = `settings-ornament-resonance`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #<settings_ornament_resonance>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = shelf[settings]{ look, size, fix, kit, motion, view } ~> wearing_now_window<seen_change>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `The settings shelf: try a look and see what changed. Fifty-three boxes in eight aisles landed; next is a guided way to try a look (spw.quest's /pivot is the model), and the satchel as a patch bay, which may or may not also hold receipts.`
- concepts = #[
-  `settings shelf`,
-  `look`,
-  `patch bay`,
-  `satchel`,
-  `deviation`,
- ][reg=set]
- surfaces = #[
-  `settings/index.html`,
-  `css/routes/surfaces/settings-shelf.css`,
-  `css/themes/packs.css`,
-  `js/interface/site-settings-ui.js`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = settings_shelf & try_a_look ~> visible_pressed_state<wearing_now>
+ concepts = { settings_shelf, look, patch_bay, satchel, deviation }
+ surfaces = { @index, @settings_shelf, @packs, @site_settings_ui, @site_settings_engine }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -60,6 +50,7 @@ intent: .{
 @site_settings_engine: ~"../../../public/js/kernel/site-settings-engine.js"
 @state_inspector: ~"../../../public/js/interface/state-inspector.js"
 @frame_navigator: ~"../../../public/js/runtime/navigation/frame-navigator.js"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
@@ -74,30 +65,38 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-settings_ornament_resonance-001"
  layer = "pragmatic"
- hypothesis = `Let a reader pick up a look, reading size, fix, kit, writing mode, motion level, view or instrument from the /settings/ shelf, see the change on the box and in the "wearing now" window before scrolling away, and find the box they are wearing pressed.`
+ expression = @site_settings_ui & @site_settings_engine ~> @index[wearing_now]{ pressed_state }
+ hypothesis = "Picking a look or mode from /settings/ reflects immediately on the pressed box and wearing-now window via site-settings-engine."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../settings/index.html"
- probe_ref = `rg 'settings-ornament-resonance' .agents/plans/settings-ornament-resonance`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../settings/index.html unchanged or untested.`
+ probe_ref = `npm run check:runtime && rg -n 'settings-shelf__window-sigil|data-site-setting' settings/index.html public/js/interface/site-settings-ui.js`
+ falsification = "Settings shelf boxes fail to reflect active root state or settings writes bypass site-settings-engine."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does settings-ornament-resonance own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of settings-ornament-resonance?`, see = @index }[reg=facet],
-][reg=set]
+^"shelf_algebra"{
+ ~#with: @scholarly_utilization
+ shelf_loop = !press(aisle_box) ~> @site_settings_engine[root_dataset] ~> wearing_now_window
+ try_a_look_modes = { neighbour_path; pivot_from_wearing; expression_preview } ~> ~!(hover_reflow)
+ satchel_partition = @state_inspector{ page_spw, patch_bay, receipt_seat }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Let a reader pick up a look, reading size, fix, kit, writing mode, motion level, view or instrument from the /settings/ shelf, see the…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+ i1 = settings_write ~> @site_settings_engine & ~!(ad_hoc_local_storage)
+ i2 = try_a_look_preview ~> ~!(shelf_reflow)
+}
+
+^"validation"{
+ v1 = !run{ "npm run check:runtime" }
+ v2 = !run{ "npm run check:local" }
+ v3 = !run{ "npm run audit:operator-controls" }
+}
 
 #>wonder_settings_ornament_resonance_try_a_look
 ?["Which guided way to try a look does the shelf offer: a short path through neighbouring looks, a pivot from what you wear, or the window's Spw line previewing each press?"]{

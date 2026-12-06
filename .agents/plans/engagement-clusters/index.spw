@@ -6,47 +6,13 @@
 #>plan_engagement_clusters_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>engagement_clusters[prime]{wakes.arming.clusters}(runtime)<quiet_arrival>
 
 operation = "prime"
 fixity = "tending"
-
-intent: .{
- goal = `A page loads what its reader engages, not everything its grammar could support. Behaviors arrive as clusters a reader approaches and chooses among, the arrival is felt as a response rather than a wait, and the clusters are something Spw can say.`
- owner = `engagement-clusters`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `The @ wakes facet of the module contract: engages behind ?spw-arming=engage, the arrival census, and next a reading of what each quiet module writes to its own hosts.`
- concepts = #[
-  `engages`,
-  `wakes`,
-  `arrival writes`,
-  `quiet modules`,
-  `arming`,
- ][reg=set]
- surfaces = #[
-  `.spw/audits/runtime-recalc-cost-2026-09.spw`,
-  `.spw/language/lore-alignment.spw`,
-  `.spw/caches/spw-assembly-2026-09.spw`,
-  `.spw/audits/touch-gesture-contracts-2026-09.spw`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
@@ -61,6 +27,60 @@ intent: .{
 @policy: ~"../../../public/js/runtime/orchestration/policy.js"
 @root_census: ~"../../../scripts/root-write-census.mjs"
 @operator_detection: ~"../../../public/js/kernel/operator-detection.js"
+@model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+intent: .{
+ owner = #engagement_clusters
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = { #approach, #intent_cue } ~> #armed_cluster{ @engagement } ~> #felt_response
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = #engagement_arming & #quiet_arrival ~> #clustered_mount<by_weight>
+ concepts = { engages, wakes, arrival_writes, quiet_modules, arming }
+ surfaces = { @engagement, @policy, @root_census, @operator_detection, @runtime_recalc_cost_2026_09, @lore_alignment, @spw_assembly_2026_09, @touch_gesture_contracts_2026_09 }
+ fixity = #!tending
+}[reg=facet]
+
+^"engagement_algebra"{
+ ~#with: @scholarly_utilization
+ arming_gate = ?(#approach) ~> !import(cluster) ~> ?(#engage) ~> !mount(weighted_offer)
+ arrival_split = ^module[overloaded] ~> { #arrival_projection; #engagement_half }
+ host_quiet_filter = %root_writes{ 0 } & %host_styled_writes{ 0 } ~> #first_cluster_candidate
+ scroll_guard = touch_scroll@host ~> ~!(wake_cluster)
+}[reg=facet]
+
+^"measurements"{
+ %root_quiet_modules {
+  kind = "objective"
+  source = "wonder_engagement_clusters_first_cluster (6 census routes)"
+  value = 27
+  unit = "modules"
+ }
+ %pages_with_features_boilerplate {
+  kind = "objective"
+  source = "wonder_engagement_clusters_page_boilerplate"
+  value = 162
+  unit = "pages carrying operators navigator console"
+ }
+ %pages_declaring_features {
+  kind = "objective"
+  source = "wonder_engagement_clusters_page_boilerplate"
+  value = 210
+  unit = "pages declaring data-spw-features"
+ }
+}[reg=facet]
 
 dispatch: .{
  plan = @plan
@@ -74,30 +94,34 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = @model_guided_refinement
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-engagement_clusters-001"
  layer = "pragmatic"
- hypothesis = `A page loads what its reader engages, not everything its grammar could support. Behaviors arrive as clusters a reader approaches and chooses among, the arrival is felt as a response rather than a wait, and the clusters are something Spw can say.`
+ expression = #reader[engage]{ host } ~> !mount(cluster) & ~!(mount_all_on_arrival)
+ hypothesis = "Arming modules behind engagement and host-write censuses defers unused runtime cost without losing rest-state cues."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/kernel/engagement.js"
- probe_ref = `npm run audit:root-writes`
- falsification = `Under ?spw-arming=engage, a module with engages that mounts on a route where no reader touched its host falsifies the arming.`
+ probe_ref = `npm run audit:root-writes && npm run test:engagement`
+ falsification = "Under ?spw-arming=engage, a module declaring engages mounts before a reader touches its host."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does engagement-clusters own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of engagement-clusters?`, see = @index }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = #scroll_gesture@host ~> ~!(wake_module)
+ i2 = #primed_behavior & ~#chosen ~> #cached_import & ~!(root_write)
+ i3 = #salience_weight ~> #css_custom_property & ~!(new_data_spw_family)
+}[reg=facet]
 
-invariants: #[
- `Owner intent: A page loads what its reader engages, not everything its grammar could support. Behaviors arrive as clusters a reader approaches and…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=engagement-clusters --check" }
+ root_writes = !run{ "npm run audit:root-writes" }
+ engagement = !run{ "npm run test:engagement" }
+ modules = !run{ "npm run test:modules" }
+ typecheck = !run{ "npm run typecheck" }
+}[reg=facet]
 
 #>wonder_engagement_clusters_default_arming
 ?["Does engage become the default arming, and how long may a first engagement take before it reads as a wait?"]{

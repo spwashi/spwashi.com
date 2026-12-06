@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep as the owner rail; success is the shrinking census (52 live PLAN.md, 186 archived) and a cheaper always-on read, and the next cut is the creator's.
 # Plan Index — Agent Optimization for spwashi.com
-#
-# Make the full agent operating environment for this repository (.agents/, skills, planning ecology, .spw bridges, public editor surfaces, and validation contracts) itself a…
 
 #>plan_agent_optimization_index
 #:index #!plan
 #:operation #!contract
+#:fixity #!stable
 #:layer #!pragmatics
 
 expression = #>agent_optimization[contract]{census.budget.gate}(agents)<smaller_read>
@@ -13,53 +12,10 @@ expression = #>agent_optimization[contract]{census.budget.gate}(agents)<smaller_
 operation = "contract"
 fixity = "stable"
 
-intent: .{
- goal = `Make the full agent operating environment for this repository (.agents/, skills, planning ecology, .spw bridges, public editor surfaces, and validation contracts) itself a first-class, low-friction, inspectable surface. The outcome: AI agents, human editors, and future collaborators can answer "how do I work on this site effectively?" and "did my change preserve the intended contracts?" with minimal repeated discovery or tribal knowledge. Induction audit (2026-07): Nested Spw at .spw/audits/commit-skill-induction-2026-07/ analyzes commit history and skill phrasing for long-term pain (plan inflation, attribute sprawl, IMMEDIATE width, meta-track competition). Success includes stop-conditions and archive quotas, not only more inspectability. This work extends and matures the foundation laid by agentic-dev-contracts (route/runtime manifest + a unified check script) into the broader planning, skills, ontology, and documentation layers that agents actually use when operating on the site. The site should remain hand-authored and human-primary. Agent optimization is an editor/inspectability affordance, not a new runtime or build system.`
- owner = `agent-optimization`
- kind = `plan`
- bucket = `semantic_rails`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "tending"
- memory_tier = "warm"
- bucket = "semantic_rails"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `The agent operating layer itself must be low-friction and inspectable — with archive quotas, not only more .spw. PLAN.md is a gate, not a diary.`
- concepts = #[
-  `skill-discoverability`,
-  `plan-maintenance`,
-  `validation-posture`,
-  `anti-induction`,
-  `public-editor-seam`,
-  `always-on-spend`,
- ][reg=set]
- surfaces = #[
-  `.agents/skills/`,
-  `AGENTS.md`,
-  `.spw/site.spw`,
-  `/about/plans/`,
-  `scripts/check-agent-contracts.mjs`,
- ][reg=set]
- fixity_tier = `stable`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Honest meta-work — celebrate inspectability wins, name inflation costs.`
- accuracy = `The 2026-07-12 manual sweep reviewed all 279 plan .spw files and found widespread owner overlap, stale WIP state, and generated conceptual filler.`
- direction = `Cool stale wip by giving a hot file one sibling and one probe. wonder_plan_wip_hot asks whether that is enough. Another mass index expansion stays refused.`
- inspiration = `The next agent session should cost less discovery than the last.`
- alignment = `commit-skill-induction audit, agentic-dev-contracts, spw-plan-maintenance skill`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @plan_expressive_layout_tropes_fidget_manuscript: ~"../archive/expressive-layout-tropes-fidget-manuscript/index.spw"
 @plan_spw_surface_normalization: ~"../archive/spw-surface-normalization/index.spw"
@@ -68,6 +24,8 @@ intent: .{
 @plan_modular_experience_slices: ~"../modular-experience-slices/index.spw"
 @plan_state_satchel_card_gesture_fixes: ~"../archive/state-satchel-card-gesture-fixes/index.spw"
 @commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/"
+@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
 @site: ~"../../../.spw/site.spw"
 @operator_site_projection: ~"../../../.spw/conventions/operator-site-projection.spw"
 @operational_semantics: ~"../../../.spw/conventions/operational-semantics.spw"
@@ -79,94 +37,148 @@ intent: .{
 @markdown_spend: ~"../../../.spw/caches/agent-markdown-spend-2026-09.spw"
 @check_agents: ~"../../../scripts/check-agent-contracts.mjs"
 @package_json: ~"../../../package.json"
-@plan_spw_architecture_ecology: ~"../archive/spw-architecture-ecology/index.spw"
 @plan_spw_inquiry_loop: ~"../spw-inquiry-loop/index.spw"
+@plan_spw_architecture_ecology: ~"../archive/spw-architecture-ecology/index.spw"
 @plan_typescript_integration: ~"../archive/typescript-integration/wip.spw"
 @readable_by_tooling: ~"../../../.spw/caches/spw-readable-by-tooling-2026-09.spw"
 @workbench_report: ~"../../../.spw/workbench-report.spw"
+@skills_dir: ~"../../../.agents/skills/"
+@agents_md: ~"../../../AGENTS.md"
+
+intent: .{
+  owner = #agent_optimization
+  kind = #!plan
+  bucket = #!semantic_rails
+  artifacts = { @plan, @agents_md, @check_agents, @site }
+  goal = { @agents_md, @skills_dir, @site, @check_agents } ~> low_friction_environment<smaller_read>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!warm
+  bucket = #!semantic_rails
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = @plan[gate] & ~!(diary_bloat) & archive_quota ~> inspectable_operating_layer<low_io>
+  concepts = { skill_discoverability, plan_maintenance, validation_posture, anti_induction, public_editor_seam, always_on_spend }
+  surfaces = { @skills_dir, @agents_md, @site, @check_agents }
+  fixity = #!stable
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!honest_meta ~ "celebrate inspectability wins, name inflation costs"
+  accuracy = @commit_skill_induction_2026_07 & @markdown_spend ~> measured_census
+  direction = hot_wip[one_sibling, one_probe] & ~!(mass_index_expansion)
+  inspiration = "next agent session costs less discovery than the last"
+  alignment = { @commit_skill_induction_2026_07, @plan_agentic_dev_contracts, #spw_plan_maintenance }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- plan_expressive_layout_tropes_fidget_manuscript = @plan_expressive_layout_tropes_fidget_manuscript
- plan_spw_surface_normalization = @plan_spw_surface_normalization
- plan_agentic_dev_contracts = @plan_agentic_dev_contracts
- plan_runtime_bootstrap_performance = @plan_runtime_bootstrap_performance
- plan_modular_experience_slices = @plan_modular_experience_slices
- plan_state_satchel_card_gesture_fixes = @plan_state_satchel_card_gesture_fixes
- commit_skill_induction_2026_07 = @commit_skill_induction_2026_07
- site = @site
- operator_site_projection = @operator_site_projection
- operational_semantics = @operational_semantics
- measurement_contract = @measurement_contract
- experiential = @experiential
- shared = @shared
- site_semantics = @site_semantics
- copy_hypermedia_key = @copy_hypermedia_key
- markdown_spend = @markdown_spend
- check_agents = @check_agents
+  plan = @plan
+  plan_expressive_layout_tropes_fidget_manuscript = @plan_expressive_layout_tropes_fidget_manuscript
+  plan_spw_surface_normalization = @plan_spw_surface_normalization
+  plan_agentic_dev_contracts = @plan_agentic_dev_contracts
+  plan_runtime_bootstrap_performance = @plan_runtime_bootstrap_performance
+  plan_modular_experience_slices = @plan_modular_experience_slices
+  plan_state_satchel_card_gesture_fixes = @plan_state_satchel_card_gesture_fixes
+  commit_skill_induction_2026_07 = @commit_skill_induction_2026_07
+  site = @site
+  operator_site_projection = @operator_site_projection
+  operational_semantics = @operational_semantics
+  measurement_contract = @measurement_contract
+  experiential = @experiential
+  shared = @shared
+  site_semantics = @site_semantics
+  copy_hypermedia_key = @copy_hypermedia_key
+  markdown_spend = @markdown_spend
+  check_agents = @check_agents
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `commit_skill_induction` ; path = `.spw/audits/commit-skill-induction-2026-07/index.spw` }[reg=facet],
-  .{ label = `plan_ecology_semantics` ; path = `.spw/audits/plan-ecology-semantics-2026-07.spw` }[reg=facet],
-  .{ label = `spw_architecture_ecology` ; path = `.spw/conventions/spw-architecture-ecology.spw` }[reg=facet],
-  .{ label = `copy_hypermedia_key` ; path = `.spw/caches/copy-hypermedia-key-2026-09.spw` }[reg=facet],
-  .{ label = `agent_markdown_spend` ; path = `.spw/caches/agent-markdown-spend-2026-09.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+  audits = { @commit_skill_induction_2026_07, @plan_ecology_semantics }
+  conventions = { @spw_architecture_ecology }
+  caches = { @copy_hypermedia_key, @markdown_spend }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `self`
- related_plans = #[
-  `expressive-layout-tropes-fidget-manuscript`,
-  `spw-surface-normalization`,
-  `agentic-dev-contracts`,
-  `runtime-bootstrap-performance`,
-  `modular-experience-slices`,
-  `state-satchel-card-gesture-fixes`,
-  `typescript-integration`,
-  `site-source-layout`,
-  `spw-architecture-ecology`,
-  `spw-inquiry-loop`,
-  `language-ladder-runtime-instrumentation`,
- ][reg=set]
+  owner_rail = #self
+  related_plans = {
+    @plan_expressive_layout_tropes_fidget_manuscript,
+    @plan_spw_surface_normalization,
+    @plan_agentic_dev_contracts,
+    @plan_runtime_bootstrap_performance,
+    @plan_modular_experience_slices,
+    @plan_state_satchel_card_gesture_fixes,
+    @plan_typescript_integration,
+    @plan_spw_architecture_ecology,
+    @plan_spw_inquiry_loop,
+    #site_source_layout,
+    #language_ladder_runtime_instrumentation
+  }
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-agent_optimization-001"
- layer = "pragmatic"
- hypothesis = `Make the full agent operating environment for this repository (.agents/, skills, planning ecology, .spw bridges, public editor surfaces, and validation contracts) itself a first-class, low-friction, inspectable surface. The outcome: AI agents, human editors, and future collaborators can answer "how do I work on this site effectively?" and "did my change preserve the intended contracts?" with minimal repeated discovery or tribal knowledge. Induction audit (2026-07): Nested Spw at .spw/audits/commit-skill-induction-2026-07/ analyzes commit history and skill phrasing for long-term pain (plan inflation, attribute sprawl, IMMEDIATE width, meta-track competition). Success includes stop-conditions and archive quotas, not only more inspectability. This work extends and matures the foundation laid by agentic-dev-contracts (route/runtime manifest + a unified check script) into the broader planning, skills, ontology, and documentation layers that agents actually use when operating on the site. The site should remain hand-authored and human-primary. Agent optimization is an editor/inspectability affordance, not a new runtime or build system.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../scripts/check-agent-contracts.mjs"
- probe_ref = `npm run check:agents -- --spend`
- falsification = `AGENTS.md, MEMORY, or this PLAN.md exceeds the check:agents word budget, or the PLAN grows back into a contribution diary.`
- status = "active"
+  claim_id = "plan-agent_optimization-001"
+  layer = "pragmatic"
+  expression = { @agents_md, @skills_dir, @check_agents } ~> %measure{ always_on_spend, archive_ratio }
+  hypothesis = "Enforcing word budgets, archive quotas, and inspectable .spw bridges cuts discovery I/O without adding a runtime framework."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../scripts/check-agent-contracts.mjs"
+  probe_ref = `npm run check:agents -- --spend`
+  falsification = "AGENTS.md, MEMORY, or PLAN.md exceeds the check:agents word budget, or live plan count grows without archiving."
+  status = "active"
 }[reg=facet]
 
-validation: #[
- `git diff --check`,
- `npm run check:agents -- --spend`,
- `npm run check:local (or the narrower check:css / syntax subsets as appropriate)`,
- `Manual review of .spw dispatch and any new models for balance and thinness`,
- `Spot-check that /about/plans/ and key READMEs remain coherent (no broken conceptual links)`,
- `npm run catalog (to ensure no unintended design-catalog side effects)`,
- `Browser sanity on /about/plans/`,
-][reg=set]
+^"agent_ecology_algebra"{
+  ~#with: @scholarly_utilization
+  always_on_gate = @agents_md & @markdown_spend ~> %measure{ word_budget }
+  two_doors = @package_json[scripts] ~ @site[corpus] ~> cheap_falsification
+  archive_quota = live_plans ~> { shrink_census; cool_stale_wip; keep_proven_refs }
+  discovery_cost = agent@spwashi_com[read] ~> smaller_next_read<no_diary_bloat>
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does agent-optimization own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of agent-optimization?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for agent-optimization?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether agent-optimization still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"measurements"{
+  %live_plan_docs {
+    kind = "objective"
+    source = "Review 2026-11-06"
+    value = 52
+    unit = "live PLAN.md files"
+  }
+  %archived_plans {
+    kind = "objective"
+    source = "Review 2026-11-06"
+    value = 186
+    unit = "archived plans"
+  }
+  %reviewed_plan_spw_files {
+    kind = "objective"
+    source = "plan_refinement (2026-07-12 manual sweep)"
+    value = 279
+    unit = "plan .spw files reviewed"
+  }
+  %live_wip_files {
+    kind = "objective"
+    source = "2026-09-28 prime"
+    value = 41
+    unit = "live wip.spw files"
+  }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Make the full agent operating environment for this repository (.agents/, skills, planning ecology, .spw bridges, public editor surfaces,…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  i1 = @agents_md & @plan ~> within_check_agents_word_budget
+  i2 = hot_wip ~> { named_sibling; falsifiable_probe }
+  i3 = agent_optimization & ~!(new_runtime_framework)
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run check:agents -- --spend" }
+  !run{ "npm run check:local" }
+  !run{ "npm run catalog" }
+}[reg=facet]
 
 # Prime 2026-09-28. Of 183 commits since 2026-09-21, the plan markdown moved
 # and 41 live wip.spw files mostly did not. The two doors are package.json and the corpus.

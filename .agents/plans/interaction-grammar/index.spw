@@ -6,44 +6,13 @@
 #>plan_interaction_grammar_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>interaction_grammar[prime]{loop.hold.receipt}(gestures)<reward>
 
 operation = "prime"
 fixity = "tending"
-
-intent: .{
- goal = `The desired end state is a site interaction system that rewards familiarity: repeated use builds skill and fluency, interactions have a recognizable grammar, and the underlying physics metaphor is legible enough to discuss, teach, and play with. A secondary aim is to make Spw useful as a substrate for exercising cognition and spatial relationship — where the grammar can illuminate how other languages, notations, and structures work rather than replacing them. The immediate task is twofold: design a progression ladder for interactive circuits (how interactions become familiar, then fluent, then habitual); and rethink whether the boon/bane vocabulary that names brace physics is cognitively accessible or whether it needs a bridge, supplement, or replacement. The taste note is practiced grammar + honest physics: interactions should feel learnable the way a musical instrument is learnable — rewarding fluency without requiring it — and the physics should work at the level of ordinary physical intuition before it becomes Spw doctrine.`
- owner = `interaction-grammar`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | interaction-grammar.spw | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `The desired end state is a site interaction system that rewards familiarity: repeated use builds skill and fluency,…`
- concepts = #[
-  `physics`,
-  `interactions`,
-  `grammar`,
-  `fluency`,
-  `spw`,
- ][reg=set]
- surfaces = #[
-  `.agents/plans/interaction-grammar/interaction-grammar.spw`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
@@ -56,6 +25,61 @@ intent: .{
 @site_semantics: ~"../../../.spw/conventions/site-semantics.spw"
 @haptics: ~"../../../public/js/interface/haptics.js"
 @gesture_census: ~"../../../.spw/audits/touch-gesture-contracts-2026-09.spw"
+@gesture_measure: ~"../../../public/js/kernel/gesture-measure.js"
+@brace_gestures: ~"../../../public/js/runtime/interaction/brace-gestures.js"
+@charge_field: ~"../../../public/js/runtime/physics/charge-field.js"
+@model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@absorbed_loop: ~"../archive/interaction-loop-contract/index.spw"
+@absorbed_gesture_state: ~"../archive/gesture-state-refinement/index.spw"
+@absorbed_motion: ~"../archive/microinteraction-motion-lifecycle/index.spw"
+@absorbed_metaphysics: ~"../archive/gesture-inspectability-metaphysics/index.spw"
+
+intent: .{
+ owner = #interaction_grammar
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @interaction_grammar }
+ goal = { #gesture_contract, #phase_ladder, #brace_physics } ~> #fluent_circuit<accessible>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = #gesture_contract & #phase_ladder ~> #familiarity ~ #physical_intuition
+ concepts = { gesture_contract, phase_ladder, brace_physics, familiarity, spatial_cognition }
+ surfaces = { @interaction_grammar, @interaction_microstates, @site_semantics, @haptics, @gesture_measure, @brace_gestures, @charge_field }
+ fixity = #!tending
+}[reg=facet]
+
+^"grammar_algebra"{
+ ~#with: @scholarly_utilization
+ phase_ladder = { #idle; #approach; #prime; #charge; #inspect; #discover; #settle }
+ canonical_rungs = { #quiet; #lean; #hold; #commit }
+ charge_unification = { @brace_gestures, @haptics, #brace_pivots } ~> #single_charge_writer ~> @charge_field
+ notation_bridge = #objective_subjective_axis ~ #boon_bane_valence
+}[reg=facet]
+
+^"measurements"{
+ %tap_prime_hold_inspect_hosts {
+  kind = "objective"
+  source = "wonder_interaction_grammar_hold_on_hook (gesture census)"
+  value = 12
+  unit = "HTML elements"
+ }
+ %expressionless_hook_hosts {
+  kind = "objective"
+  source = "wonder_interaction_grammar_hold_on_hook"
+  value = 11
+  unit = "of 12 hosts lacking own expression"
+ }
+}[reg=facet]
 
 dispatch: .{
  plan = @plan
@@ -67,56 +91,46 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
- related_plans = #[`compositional-css-electrostatics`, `interaction-loop-contract`, `gesture-state-refinement`, `microinteraction-motion-lifecycle`][reg=set]
- handoff = `Tap/hold/swipe electrostatic payload experiments route here for semantic and accessibility review before runtime vocabulary changes. The per-interaction phase ladder itself now lives in interaction-microstates.spw (.spw/conventions/), which this plan cites but does not own — this plan owns cross-session familiarity, brace-physics vocabulary taste calls, and multi-language framing on top of it.`
+ owner_rail = @model_guided_refinement
+ related = { @compositional_css_electrostatics, @absorbed_loop, @absorbed_gesture_state, @absorbed_motion }
+ handoff = @interaction_microstates ~> #cross_session_familiarity
 }[reg=facet]
 
 ^"absorbs"{
- reviewed = `2026-07-12`
- plans = #[
-  `gesture-inspectability-metaphysics`,
- ][reg=set]
- rule = `Absorbed by 2026-07-12 review; see each source review_disposition and archive/2026-07-12-review-execution.md.`
+ reviewed = "2026-07-12"
+ plans = { @absorbed_metaphysics, @absorbed_loop, @absorbed_gesture_state, @absorbed_motion }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-interaction_grammar-001"
  layer = "pragmatic"
- hypothesis = `The desired end state is a site interaction system that rewards familiarity: repeated use builds skill and fluency, interactions have a recognizable grammar, and the underlying physics metaphor is legible enough to discuss, teach, and play with. A secondary aim is to make Spw useful as a substrate for exercising cognition and spatial relationship — where the grammar can illuminate how other languages, notations, and structures work rather than replacing them. The immediate task is twofold: design a progression ladder for interactive circuits (how interactions become familiar, then fluent, then habitual); and rethink whether the boon/bane vocabulary that names brace physics is cognitively accessible or whether it needs a bridge, supplement, or replacement. The taste note is practiced grammar + honest physics: interactions should feel learnable the way a musical instrument is learnable — rewarding fluency without requiring it — and the physics should work at the level of ordinary physical intuition before it becomes Spw doctrine.`
+ expression = #gesture_contract[phase_ladder] ~> #single_charge_writer ~> @charge_field
+ hypothesis = "Separating tap:prime from hold:prime and unifying gesture contracts through one charge writer makes interaction circuits learnable and consistent."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.agents/plans/interaction-grammar/interaction-grammar.spw"
- probe_ref = `Hypotheses: circuit progression will make the site feel deeper over time without requiring upfront investment; a more accessible brace physics vocabulary will improve legibility of the operator atlas and Pretext surfaces; Spw framing of other languages will make spatial relationships between notations more visible.`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.agents/plans/interaction-grammar/interaction-grammar.spw unchanged or untested.`
+ probe_ref = `npm run audit:plans -- --slug=interaction-grammar --check && npm run audit:operator-controls && npm run audit:braces`
+ falsification = "Authored gesture contracts fail to fire their declared verb, or three modules write data-spw-charge independently without reaching charge-field.js."
  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope: interactive circuit design (entry-level, practiced, fluent, habitual patterns); brace physics vocabulary audit (boon/bane legibility test, candidate alternatives, bridge terms, and the case for keeping them); progressive enhancement as a skill ladder; familiarity feedback design (repetition rewards, feedback quality, learning gradient); Spw as spatial cognitive exercise; multi-language surfaces where Spw frames other notations.`,
- ][reg=set]
- out = #[
-  `: gamification, points, badges, or explicit skill tracking; replacing the Spw vocabulary outright; making content or interactions gated by proficiency; implementing a browser-side Spw parser.`,
- ][reg=set]
+^"scope"{
+ in = { circuit_progression, brace_physics_bridge, familiarity_feedback, spatial_cognition, multi_language_framing }
+ out = { gamification_points, proficiency_gating, replacing_spw_vocabulary, second_browser_parser }
 }[reg=facet]
 
-validation: #[
- `Hypotheses: circuit progression will make the site feel deeper over time without requiring upfront investment; a more accessible brace physics vocabulary will improve legibility of the operator atlas and Pretext surfaces; Spw framing of other languages will make spatial relationships between notations more visible.`,
- `Negative controls: all content remains accessible to first-time visitors; operator atlas pages remain standalone-legible; the framed languages remain legible on their own terms.`,
- `Demo sequence: visit as a first-time user — identify the entry circuit; return after repeated use — identify what new recognition is available; test brace physics vocabulary with a user unfamiliar with Spw; view a multi-language surface and confirm the framed language teaches something about itself.`,
-][reg=set]
+^"invariants"{
+ i1 = #entry_circuit ~> #accessible_first_visit & ~!(proficiency_gate)
+ i2 = #boon_bane_valence ~> #bridge_only & @site_semantics
+ i3 = #framed_notation ~> #self_legible & ~!(subordinate_to_spw)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does interaction-grammar own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of interaction-grammar?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether interaction-grammar still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: The desired end state is a site interaction system that rewards familiarity: repeated use builds skill and fluency, interactions have a…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=interaction-grammar --check" }
+ controls = !run{ "npm run audit:operator-controls" }
+ braces = !run{ "npm run audit:braces" }
+ modules = !run{ "npm run test:modules" }
+ integrity = !run{ "npm run spw:integrity" }
+}[reg=facet]
 
 #>wonder_interaction_grammar_hold_on_hook
 ?["When a reader holds a hook whose contract says hold:inspect, should the hold inspect, gather, or both?"]{

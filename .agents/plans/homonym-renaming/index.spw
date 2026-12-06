@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep as a semantic gate: no rename landed; the tempo homonym is one ladder at three altitudes plus a URL word, and its word-set entry waits on nothing.
 # Plan Index — homonym-renaming
-#
-# Every load-bearing word means one shape. A reader who sees settle anywhere in the codebase can trust it means "approaching/at rest at the end of an arc" — at page, region, or…
 
 #>plan_homonym_renaming_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>homonym_renaming[prime]{settle.tempo.lexicon}(words)<one_meaning>
@@ -13,91 +12,87 @@ expression = #>homonym_renaming[prime]{settle.tempo.lexicon}(words)<one_meaning>
 operation = "prime"
 fixity = "tending"
 
-intent: .{
- goal = `Every load-bearing word means one shape. A reader who sees settle anywhere in the codebase can trust it means "approaching/at rest at the end of an arc" — at page, region, or component altitude — and never "a speed," "a plan operation," or an unrelated animation. Renames are few, arbitrated, and land with compatibility aliases; the metaphor families keep their expressive power because their geometry stays clean.`
- owner = `homonym-renaming`
- kind = `plan`
- bucket = `semantic_rails`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "semantic_rails"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Every load-bearing word means one shape. A reader who sees settle anywhere in the codebase can trust it means…`
- concepts = #[
-  `means`,
-  `their`,
-  `homonym-renaming`,
-  `every`,
-  `load-bearing`,
- ][reg=set]
- surfaces = #[
-  `scripts/language-census.mjs`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @language_census: ~"../../../scripts/language-census.mjs"
+@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
+@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+@signals_css: ~"../../../public/css/components/signals.css"
+@syntax_css: ~"../../../public/css/grammar/syntax.css"
+@word_sets: ~"../../../.spw/conventions/word-sets.spw"
+
+intent: .{
+  owner = #homonym_renaming
+  kind = #!plan
+  bucket = #!semantic_rails
+  artifacts = { @plan, @language_census, @word_sets }
+  goal = { homonym_word, compatibility_alias } ~> one_geometry<clean_lexicon>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = #!pragmatics
+  phase = #!tending
+  memory = #!hot
+  bucket = #!semantic_rails
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = word@altitude{ page, region, component } ~> one_shape<no_homonym>
+  concepts = { homonym_split, settle_semantics, tempo_ladder, compatibility_alias, lexicon_hygiene }
+  surfaces = { @language_census, @signals_css, @syntax_css, @word_sets }
+  fixity = #!tending
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- language_census = @language_census
+  plan = @plan
+  language_census = @language_census
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `plan_ecology_semantics` ; path = `.spw/audits/plan-ecology-semantics-2026-07.spw` }[reg=facet],
-  .{ label = `commit_skill_induction` ; path = `.spw/audits/commit-skill-induction-2026-07/index.spw` }[reg=facet],
-  .{ label = `spw_architecture_ecology` ; path = `.spw/conventions/spw-architecture-ecology.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+  audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
+  conventions = { @spw_architecture_ecology, @word_sets }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `self`
+  owner_rail = #self
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-homonym_renaming-001"
- layer = "pragmatic"
- hypothesis = `Every load-bearing word means one shape. A reader who sees settle anywhere in the codebase can trust it means "approaching/at rest at the end of an arc" — at page, region, or component altitude — and never "a speed," "a plan operation," or an unrelated animation. Renames are few, arbitrated, and land with compatibility aliases; the metaphor families keep their expressive power because their geometry stays clean.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../scripts/language-census.mjs"
- probe_ref = `grep -r 'tempo="settle"' returns only the alias shim during the compatibility window, then nothing.`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../scripts/language-census.mjs unchanged or untested.`
- status = "active"
+  claim_id = "plan-homonym_renaming-001"
+  layer = "pragmatic"
+  expression = word[one_shape]{ page, region, component } & ~!(homonym_collision)
+  hypothesis = "Each load-bearing word keeps one geometric meaning across page, region, and component ladders via arbitrated renames and alias shims."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../scripts/language-census.mjs"
+  probe_ref = `npm run census && rg -n 'tempo="settle"|tempo-field~="settle"|spwPageTempo' public settings --glob '!**/bundles/**'`
+  falsification = "A load-bearing word names unrelated speeds or operations across ladders without an arbitrated rename or compatibility alias."
+  status = "active"
 }[reg=facet]
 
-validation: #[
- `grep -r 'tempo="settle"' returns only the alias shim during the compatibility window, then nothing.`,
- `Census homonym_spread shows settle file-count stable or falling (echoes remain; the homonym is gone).`,
- `No rename orphans a ladder neighbor: settings surfaces, signals.css tempo blocks, and prepaint rail allowlist move in the same patch.`,
- `Drift ledger in spw-metaphysical-language carries a dated entry for every verdict above, including the keeps.`,
-][reg=set]
+^"lexicon_algebra"{
+  ~#with: @scholarly_utilization
+  one_shape_law = word@altitude{ page, region, component } ~> single_geometry<no_homonym>
+  rename_arc = homonym ~> { @word_sets; alias_shim; ladder_sync } ~> clean_lexicon
+  tempo_ladder = { @signals_css; @syntax_css; prepaint_rail } ~> synchronized_terms
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does homonym-renaming own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of homonym-renaming?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether homonym-renaming still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"invariants"{
+  i1 = ladder_neighbors & { @signals_css, @syntax_css, prepaint_rail } ~> move_in_same_patch
+  i2 = semantic_echo ~ homonym_collision ~> distinct_ledger_verdict
+  i3 = arbitrated_rename ~> compatibility_alias_window
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Every load-bearing word means one shape. A reader who sees settle anywhere in the codebase can trust it means "approaching/at rest at the…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+  !run{ "npm run census" }
+  !run{ "npm run audit:living-terms" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_homonym_renaming_unseen_word
 ?["Does renaming a word no reader sees, the tempo value settle, need a browser review, or can it land on a diff review?"]{

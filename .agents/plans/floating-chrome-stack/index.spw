@@ -6,6 +6,7 @@
 #>plan_floating_chrome_stack_index
 #:index #!plan
 #:operation #!audit
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>floating_chrome_stack[audit]{rail.satchel.cauldron}(pocket)<one_expression>
@@ -14,33 +15,55 @@ operation = "audit"
 fixity = "tending"
 
 intent: .{
- goal = `Add docked as the persistent-but-below-header tier.`
- owner = `floating-chrome-stack`
- kind = `fix`
- bucket = `fix_queue`
- artifact_shape = `FIX.md | index.spw`
+ owner = #floating_chrome_stack
+ kind = #!fix
+ bucket = #!fix_queue
+ artifacts = { @fix, #index }
+ goal = { ambient, docked, drawer, toast, modal }@floating_chrome ~> one_contract & ~!(manual_z_drift)
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "observation | gesture"
- semantic_layer = "pragmatics"
- collaboration_phase = "exchange"
- memory_tier = "hot"
- bucket = "fix_queue"
+ practice = { observation, gesture }
+ layer = #!pragmatics
+ phase = #!exchange
+ memory = #!hot
+ bucket = #!fix_queue
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Add docked as the persistent-but-below-header tier.`
- concepts = #[
-  `floating`,
-  `chrome`,
-  `stack`,
-  `add`,
-  `docked`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = floating_piece[spw_expr] & z_tier[persistence] ~> @fix<one_corner>
+ concepts = { floating_chrome, chrome_tier, docked_tier, pocket_corner, spw_native_chrome, compact_control_size }
+ surfaces = { @fix }
+ fixity = #!tending
 }[reg=facet]
 
+^"chrome_stack_algebra"{
+ persistence_tiers = { ambient; docked[below_header]; drawer; toast; modal }
+ piece_operators = { rail[#>] & satchel[$] & cauldron[.cauldron{}] & kin{~, &, #} }
+ control_sizing = width[place] & pointer[size] ~> pocket_chrome[spw_floating_control_size]
+ corner_composition = { promo, satchel, cauldron } ~> one_ground & ~!(rail_lift)
+}[reg=facet]
+
+^"measurements"{
+ %pocket_control_before_px {
+  kind = "objective"
+  source = "#wonder_floating_chrome_stack_console_size (~#answer 2026-11-28)"
+  value = 44
+  unit = "px at 390px coarse pointer before fix"
+ }
+ %pocket_control_after_px {
+  kind = "objective"
+  source = "#wonder_floating_chrome_stack_console_size (~#answer 2026-11-28)"
+  value = 34
+  unit = "px at 390px coarse pointer after fix"
+ }
+ %standalone_touch_target_px {
+  kind = "objective"
+  source = "#wonder_floating_chrome_stack_console_size (~#answer 2026-11-28)"
+  value = 44
+  unit = "px on standalone page buttons and chips"
+ }
+}[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
@@ -54,28 +77,30 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-floating_chrome_stack-001"
  layer = "pragmatic"
- hypothesis = `Add docked as the persistent-but-below-header tier.`
+ expression = floating_chrome[tiers]{ ambient; docked; drawer; toast; modal } ~> annotate_element<one_corner>
+ hypothesis = "Routing floating pieces through the shared docked tier and --spw-floating-control-size token prevents z-index collisions and oversized pocket controls."
  spec_ref = ~"./FIX.md"
  impl_ref = ~"./FIX.md"
- probe_ref = `rg 'floating-chrome-stack' .agents/plans/floating-chrome-stack`
- falsification = `The listed failure mode returns after the planned fix lands.`
+ probe_ref = `rg -n 'spw-floating-control-size|annotateFloatingChromeElement' public/css/components/floating-chrome.css public/js/`
+ falsification = "Persistent floating pieces fall back to manual z-index overrides, collide with the header or toasts, or lose compact sizing in pocket chrome."
  status = "active"
 }[reg=facet]
 
-next_action: .{
- step = `Add docked as the persistent-but-below-header tier.`
+^"next_action"{
+ step = step_2@pocket_corner ~> live_demo<pointer_keyed>
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does floating-chrome-stack own, and what should stay out of scope?`, see = @fix }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of floating-chrome-stack?`, see = @index }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = floating_z ~> persistence_duration & ~!(page_local_z_index)
+ i2 = pocket_chrome[size] ~> spw_floating_control_size & ~!(whimsy_44px_override)
+ i3 = each_piece ~> one_spw_expression<teach_by_use>
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Add docked as the persistent-but-below-header tier.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run check:css" }
+ !run{ "npm run check:runtime" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_floating_chrome_stack_console_size
 ?["Is CLAUDE.md's 'Pocket chrome keeps --touch-target-compact' the decision on console button size, or only an agent rule waiting for one?"]{
@@ -99,6 +124,7 @@ invariants: #[
   ~#hypothesis: "The rail traverses frames, so #>; the satchel is the substrate a page rests on, and its rail key is already $; the cauldron chip writes .cauldron{} like its dialog; the kin moves keep ~ similar, & contrast and # resonate."
   ~#tension: "A sigil on every piece can read as decoration if the piece does not do what the operator does; the operator table in public/js/kernel/operator-detection.js is the canon, and a site name is only an alias."
   ~#unblocks: "the rail's current cell as an expression, the satchel's first offer, the chip's label"
+  ~#probe(run)
   !probe{ "rg -n 'aria-hidden=\"true\">(rail|\$|#&gt;)<' public/js/runtime/attention/section-handle.js" }
   ~#answer(2026-11-05): "piece.rail, piece.satchel, piece.cauldron and piece.kin, all as drafted. The creator said proceed on the draft: $ for the satchel and .cauldron{} for the chip landed the same night; #> for the rail and ~ & # for the kin moves stand as they already were. On 2026-11-06 the chip moved to the live expression, its prefix the state (f0f19ef3); the moves on it are spellcraft-authoring's #>wonder_spellcraft_operator_moves."
   $%[piece.rail, piece.satchel, piece.cauldron, piece.kin]

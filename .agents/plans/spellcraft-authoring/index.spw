@@ -6,6 +6,7 @@
 #>plan_spellcraft_authoring_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>spellcraft_authoring[prime]{select.compose.cast}(cauldron)<operators>
@@ -14,54 +15,66 @@ operation = "prime"
 fixity = "tending"
 
 ^"return_loop_audit_2026_09_16"{
- operation = "audit"
- fixity = "tending"
- focus = `First-use interpretation and recovery of a saved navigation spell.`
- evidence = `spells.js returns before rendering saved bundles when the current trail is empty; every attention/transition/resize event replaces board controls; generated actions still use operator-chip; spell notes bypass shared reading tokens.`
- selection = `One align patch: keep saved trails independently reachable, explain restore versus cauldron reopening, retain unchanged controls, coalesce refreshes, and spend existing type tokens.`
- falsification = `Save, clear, restore, and reopen a trail; an unchanged refresh must retain the same focused button, and a long expression must fit a pocket viewport.`
- boundary = `Existing storage, operators, route paths, and cauldron capture events remain the owners. No new semantic families or language grammar.`
-}
+ operation = #!align
+ fixity = #!tending
+ focus = saved_trail[first_use_recovery]
+ evidence = { empty_trail_early_return@spells, board_control_churn, legacy_operator_chip, bypass_reading_tokens }
+ selection = { independent_saved_trails; restore_vs_reopen_clarity; retain_unchanged_controls; coalesce_refreshes }
+ falsification = "Saving, clearing, restoring, and reopening a trail drops button focus or overflows a pocket viewport."
+ boundary = { existing_storage, canonical_operators, route_paths, cauldron_capture_events } & ~!(new_semantic_family)
+}[reg=facet]
 
 intent: .{
- goal = `A visitor (or Spwashi on camera) can *write* a spell, not merely accumulate one: select things on the page, drop them in the cauldron, compose them into a named spell, cast it to see the page change, reopen it later to edit. Spells graduate from navigation traces to small legible programs whose two primary verb families are select (element, concept, artifact) and style (bias, swap, remember, screenshot). The taste note is workshop, not ledger: the cauldron is a bench where things are made and remade, and the spellbook is a shelf you take things down from.`
- owner = `spellcraft-authoring`
- kind = `plan`
- bucket = `public_route_proof_genre`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #spellcraft_authoring
+ kind = #!plan
+ bucket = #!public_route_proof_genre
+ artifacts = { @plan, #index }
+ goal = { select; hold; compose; cast; decompose } ~> @spells<operable_register>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "public_route_proof_genre"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!public_route_proof_genre
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Spells are writable programs — select, style, cast, decompose — workshop bench not ledger.`
- concepts = #[
-  `cauldron`,
-  `spellbook`,
-  `decompose`,
-  `op-disposition`,
-  `checkpoint`,
- ][reg=set]
- surfaces = #[
-  `public/js/interface/cauldron/`,
-  `public/js/runtime/memory/spells.js`,
-  `play/ spell routes`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = spell[select, style, cast, decompose] ~ workshop_bench & ~!(ledger)
+ concepts = { cauldron, spellbook, decompose, op_disposition, checkpoint }
+ surfaces = { @cauldron, @spells, @contract, @observation_beats, @sigil_anatomy }
+ fixity = #!tending
+}[reg=facet]
+
+^"spellcraft_algebra"{
+ register_anatomy = op_prefix[phase_cast] & cauldron[active_lens]{ term_1; term_2 ~> term_3 }<projection>
+ state_prefix = { .cauldron[empty]; ~cauldron[one]; *cauldron[ready]; ^cauldron[mixed] }
+ cauldron_loop = { select; hold; compose; cast; decompose } ~> saved_trail
+ resonance_fold = dominant_resonance ~> html[element_plane] & @contract{ applyCauldronState }
+}[reg=facet]
+
+^"measurements"{
+ %cauldron_attrs_target {
+  kind = "objective"
+  source = "owner_claim / validation (G1/G2 target from 26+9+4)"
+  value = 8
+  unit = "cauldron attributes"
+ }
+ %cauldron_action_buttons {
+  kind = "objective"
+  source = "#wonder_spellcraft_operator_moves (~#expect)"
+  value = 9
+  unit = "data-spw-cauldron-action buttons in _partials/site-footer.html"
+ }
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Workshop delight — legible verbs, camera-ready demos.`
- accuracy = `Decompose, disposition, and capture front door landed; literacy precipitation is sibling track.`
- direction = `Tighten spell edit loop UX before expanding attribute surface area.`
- inspiration = `Visitors write small page programs they can show a friend.`
- alignment = `literacy-precipitation-press, modular-experience-slices spellcraft slice`
+ tone = workshop_delight ~> { legible_operators; camera_ready_demo }
+ accuracy = { decompose, op_disposition, live_expression_chip }[landed] & { SPELL_CONTRACT, slot_operators }[open]
+ direction = tighten_edit_loop ~> ~!(attribute_sprawl)
+ inspiration = writable_page_programs ~ shared_with_friend
+ alignment = { @plan_literacy_precipitation_press, #modular_experience_slices }
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
@@ -88,62 +101,46 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `appendices_index` ; path = `.spw/audits/appendices/index.spw` }[reg=facet],
-  .{ label = `metaphor_primitive_research` ; path = `.spw/audits/metaphor-primitive-research-branching-2026-07.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+ local_research = { #appendices_index, #metaphor_primitive_research }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 ^"connection_points"{
- related_plans = #[
-  `literacy-precipitation-press`,
- ][reg=set]
+ related_plans = { @plan_literacy_precipitation_press }
 }[reg=facet]
 
 ^"absorbs"{
- reviewed = `2026-07-12`
- plans = #[
-  `spell-cauldron-microinteractions`,
-  `brace-cauldron-primed-collection`,
- ][reg=set]
- rule = `Absorbed by 2026-07-12 review; see each source review_disposition and archive/2026-07-12-review-execution.md.`
+ reviewed = "2026-07-12"
+ plans = { #spell_cauldron_microinteractions, #brace_cauldron_primed_collection }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-spellcraft_authoring-001"
  layer = "pragmatic"
- hypothesis = `A visitor (or Spwashi on camera) can *write* a spell, not merely accumulate one: select things on the page, drop them in the cauldron, compose them into a named spell, cast it to see the page change, reopen it later to edit. Spells graduate from navigation traces to small legible programs whose two primary verb families are select (element, concept, artifact) and style (bias, swap, remember, screenshot). The taste note is workshop, not ledger: the cauldron is a bench where things are made and remade, and the spellbook is a shelf you take things down from.`
+ expression = @cauldron[workshop]{ select; compose; cast; decompose } ~> @spells<saved_trail>
+ hypothesis = "Treating the cauldron as an operable Spw expression register lets visitors write, cast, save, and decompose page spells with zero cooking-verb clutter."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/runtime/memory/spells.js"
- probe_ref = `Attribute census before/after (26+9+4 -> ~8) with no orphaned CSS readers (rg per family).`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/js/runtime/memory/spells.js unchanged or untested.`
+ probe_ref = `rg -n 'applyCauldronState|data-spw-cauldron-' public/js _partials/site-footer.html`
+ falsification = "A saved spell fails to restore or decompose in the cauldron, or cauldron actions leak orphaned data-spw-cauldron-* attributes."
  status = "active"
 }[reg=facet]
 
-next_action: .{
- step = `Contract refit (agent-executable): SPELL_CONTRACT extracted alongside CAULDRON_CONTRACT; G1/G2 attribute migration through contract.js with CSS readers in the same patch; flattened-bundle equivalence + check:local. Sanctioned by the 2026-07-03 grammar direction.`
+^"next_action"{
+ step = { SPELL_CONTRACT; g1_g2_migration@contract } ~> check_local
 }[reg=facet]
 
-validation: #[
- `Attribute census before/after (26+9+4 -> ~8) with no orphaned CSS readers (rg per family).`,
- `A spell written, cast, edited, and re-cast in one take on a phone-width viewport (the TikTok test).`,
- `A screenshot of a serialized spell interpreted by Grok Imagine yields the spell's intent (the capture test).`,
- `No-JS: spell surfaces degrade to readable prose traces; nothing sole-source hides behind the overlay.`,
-][reg=set]
+^"invariants"{
+ i1 = cauldron_moves ~> canonical_operators & ~!(cooking_or_garden_verbs)
+ i2 = state_writes ~> @contract{ applyCauldronState } & css_readers[same_patch]
+ i3 = scripts_off ~> readable_prose_traces & ~!(sole_source_overlay)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does spellcraft-authoring own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of spellcraft-authoring?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for spellcraft-authoring?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether spellcraft-authoring still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: A visitor (or Spwashi on camera) can *write* a spell, not merely accumulate one: select things on the page, drop them in the cauldron,…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:operator-controls" }
+ !run{ "npm run check:runtime" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_spellcraft_operator_moves
 ?["Which operator performs which move on the cauldron's expression, now that verbs give way to operators?"]{

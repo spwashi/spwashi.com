@@ -6,6 +6,7 @@
 #>plan_literacy_precipitation_press_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>literacy_precipitation_press[prime]{bulletin.spell}(press)<publication>
@@ -14,44 +15,41 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `North-star lore and staged architecture for spwashi.com as a place where literacy precipitates into physical form: named abilities become tangible items, learning leaves printable residue on bulletin boards, the site becomes a publishing surface, and eventually - literally - a paper manufacturer for aesthetics tuned to learnability and genre preferences. (Spwashi direction, 2026-07-03.)`
- owner = `literacy-precipitation-press`
- kind = `plan`
- bucket = `public_route_proof_genre`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #literacy_precipitation_press
+ kind = #!plan
+ bucket = #!public_route_proof_genre
+ artifacts = { @plan, #index }
+ goal = { named_effects; bulletin_board; print_sheet; edition; physical_press } ~> condensed_literacy
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "public_route_proof_genre"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!public_route_proof_genre
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Lore ladder: named effects → bulletin → print precipitation → publishing — learnability over novelty.`
- concepts = #[
-  `precipitation`,
-  `bulletin-board`,
-  `print-surface`,
-  `lore-ladder`,
-  `editorial-rung`,
- ][reg=set]
- surfaces = #[
-  `topics/`,
-  `design/`,
-  `public routes with editorial frames`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = interaction ~> @effect_ledger ~> bulletin_board ~> print_precipitation ~> edition
+ concepts = { precipitation, bulletin_board, print_surface, lore_ladder, editorial_rung }
+ surfaces = { @math, @observation_beats, @effect_ledger, @folio_release_shelf, @table_shelf, @seed_card }
+ fixity = #!tending
+}[reg=facet]
+
+^"precipitation_algebra"{
+ five_rungs = { named_effects; bulletin_board; print_precipitation; publishing_surface; paper_press }
+ taped_spell_reversal = washi_paper[rung_5] ~> scan_sidecar ~> castable_effect[rung_1] ~> pinned_card[rung_2]
+ observation_precipitate = @observation_beats ~> completion_arc ~> @effect_ledger<tangible_trace>
+ medium_invariance = artifact & { print, screenshot, paper } ~> preserved_identity
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Publisher patience — each rung earns the next.`
- accuracy = `North-star documented; full print precipitation chain is not shipped.`
- direction = `Ship one bulletin-to-route handoff proof before manufacturing metaphor expansion.`
- inspiration = `Esoteric effects become teachable artifacts.`
- alignment = `spellcraft-authoring, appendices print + film history`
+ tone = publisher_patience ~> { rung_earns_next }
+ accuracy = @effect_ledger[rung_1_live] & bulletin_to_print[unshipped]
+ direction = { bulletin_to_route_proof } ~> metaphor_expansion
+ inspiration = esoteric_effect ~> teachable_artifact
+ alignment = { #spellcraft_authoring, #appendices_print_and_film }
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
@@ -72,35 +70,33 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `appendices_index` ; path = `.spw/audits/appendices/index.spw` }[reg=facet],
-  .{ label = `metaphor_primitive_research` ; path = `.spw/audits/metaphor-primitive-research-branching-2026-07.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+ local_research = { #appendices_index, #metaphor_primitive_research }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-literacy_precipitation_press-001"
  layer = "pragmatic"
- hypothesis = `North-star lore and staged architecture for spwashi.com as a place where literacy precipitates into physical form: named abilities become tangible items, learning leaves printable residue on bulletin boards, the site becomes a publishing surface, and eventually - literally - a paper manufacturer for aesthetics tuned to learnability and genre preferences. (Spwashi direction, 2026-07-03.)`
+ expression = interaction[learning] ~> @effect_ledger[rung_1] ~> bulletin[rung_2] ~> print[rung_3]
+ hypothesis = "Condensing learned interactions into @effect_ledger records, bulletin residue, and print-faithful projections preserves artifact identity across media."
  spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../topics/math/"
- probe_ref = `rg 'literacy-precipitation-press' .agents/plans/literacy-precipitation-press`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../topics/math/ unchanged or untested.`
+ impl_ref = ~"../../../public/js/runtime/memory/effect-ledger.js"
+ probe_ref = `rg -n 'effect-ledger' public/js/runtime/catalog/feature.js public/js/runtime/memory/effect-ledger.js`
+ falsification = "A precipitated artifact loses its named identity or legible trace when projected onto a bulletin board or print stylesheet."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does literacy-precipitation-press own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of literacy-precipitation-press?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for literacy-precipitation-press?`, see = @index#plan_refinement }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = each_rung[n] ~> inherits[n_minus_1]
+ i2 = artifact_projection & { print, screenshot, paper } ~> preserved_identity
+ i3 = board_surface[curation] & ~!(chronological_feed)
+}[reg=facet]
 
-invariants: #[
- `Owner intent: North-star lore and staged architecture for spwashi.com as a place where literacy precipitates into physical form: named abilities become…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run spw:integrity" }
+ !run{ "npm run check:runtime" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_literacy_precipitation_press_rung_two
 ?["Is the folio release shelf, or the RPG table shelf, already rung 2's bulletin board?"]{

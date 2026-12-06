@@ -6,6 +6,7 @@
 #>plan_module_contract_overhaul_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>module_contract_overhaul[prime]{mounts.reads.writes.rests}(runtime)<declared_rest>
@@ -14,37 +15,26 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `A settled page rests. Every module can say, in Spw, what it mounts on, what wakes it, what it reads, what it writes, and what it promises to leave unchanged. Those statements become checks and inspector queries instead of annotation that only reads well.`
- owner = `module-contract-overhaul`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #<module_contract_overhaul>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = module_def[contract]{ mounts, wakes, reads, writes, rests } ~> runtime_checks<declared_rest>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `What each module mounts, reads, writes and leaves: writers are declared and audited, and a module that declares rests: change-only fails the writer audit on a raw dataset or textContent write along a repeat path.`
- concepts = #[
-  `module contract`,
-  `writers`,
-  `rests`,
-  `change-only`,
-  `wakes`,
- ][reg=set]
- surfaces = #[
-  `scripts/tests/change-only-writes.test.mjs`,
-  `public/js/kernel/operator-detection.js`,
-  `types/module-catalog.d.ts`,
-  `public/data/runtime-atlas.json`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = declared_writers & rests_change_only ~> audit[repeat_path]{ raw_write_rejected }
+ concepts = { module_contract, writers, rests, change_only, wakes }
+ surfaces = { @change_only_writes_test, @operator_detection, @module_catalog_d, @public_data_runtime_atlas_json }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -61,6 +51,7 @@ intent: .{
 @orchestration: ~"../../../public/js/runtime/orchestration/"
 @measured_frame: ~"../../../public/js/kernel/measured-frame.js"
 @public_js_modules_design_runtime_atlas_js: ~"../../../public/js/modules/design/runtime-atlas.js"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
@@ -76,39 +67,36 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-module_contract_overhaul-001"
  layer = "pragmatic"
- hypothesis = `A settled page rests. Every module can say, in Spw, what it mounts on, what wakes it, what it reads, what it writes, and what it promises to leave unchanged. Those statements become checks and inspector queries instead of annotation that only reads well.`
+ expression = module_contract{ mounts, reads, writes, rests } ~> !run{ "npm run audit:module-writers" }
+ hypothesis = "Declaring mounts, reads, writes, and rests: change-only in module defs enables static writer audits to catch repeat-path DOM churn."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../scripts/tests/change-only-writes.test.mjs"
- probe_ref = `npm run audit:module-writers`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../scripts/tests/change-only-writes.test.mjs unchanged or untested.`
+ probe_ref = `npm run audit:module-writers && npm run check:runtime`
+ falsification = "A module declaring rests: change-only performs an unguarded dataset or textContent write on a repeat path and passes."
  status = "active"
 }[reg=facet]
 
-next_action: .{
- step = `Declare change-only on a third def and read what the audit finds (scripts/lib/change-only-paths.mjs); then R4, renderIfChanged. R1 to R3 landed 2026-11-12. The audit runs under npm run check:runtime and in no gate; whether check:local gains that stage is the creator's.`
+^"contract_algebra"{
+ ~#with: @scholarly_utilization
+ module_signature = @module_catalog_d[def]{ mounts, wakes, reads, writes, rests } ~> @public_data_runtime_atlas_json
+ rest_guard = rests[change_only] ~> ~!(raw_dataset_write & unguarded_text_write)
+ next_slice = { r1; r2; r3 } ~> third_change_only_def ~> render_if_changed_r4
 }[reg=facet]
 
-validation: #[
- `npm run audit:module-writers`,
- `npm run check:runtime`,
- `npm run test:modules:run`,
- `git diff --check`,
-][reg=set]
+^"invariants"{
+ i1 = settled_page ~> rests[change_only] & ~!(repeat_path_churn)
+ i2 = module_writes ~> declared_in_catalog & checked_by_writer_audit
+}
 
-editor_prompts: #[
- .{ ask = `What does module-contract-overhaul own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of module-contract-overhaul?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether module-contract-overhaul still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: A settled page rests. Every module can say, in Spw, what it mounts on, what wakes it, what it reads, what it writes, and what it promises…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ v1 = !run{ "npm run audit:module-writers" }
+ v2 = !run{ "npm run check:runtime" }
+ v3 = !run{ "npm run test:modules:run" }
+ v4 = !run{ "git diff --check" }
+}

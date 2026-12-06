@@ -24,19 +24,58 @@ date = "2026-08-22"
 @plans_root: ~"../../../.agents/plans/index.spw"
 
 intent: .{
-  goal = `Anchor unanchored CSS custom properties in the tokens layer, bridge authored thermodynamic and accent-strength data attributes into live CSS properties, and guarantee fallback hygiene across grammar and systems.`
-  owner = `data-attribute-css-token-refinement`
-  kind = `plan`
-  bucket = `css_layout_interaction`
-  artifact_shape = `PLAN.md | index.spw`
+  owner = #data_attribute_css_token_refinement
+  kind = #!plan
+  bucket = #!css_layout_interaction
+  artifacts = { @plan, #index }
+  goal = { @core_tokens; @dimensions_tokens; @flourish_tokens } ~> fallback_hygiene<one_definition>
 }[reg=facet]
 
 ^"dimensions"{
-  practice_depth = "observation | align | tending"
-  semantic_layer = "tokens"
-  collaboration_phase = "align | contract"
-  memory_tier = "hot"
-  bucket = "css_layout_interaction"
+  practice = { observation, align, tending }
+  layer = #!tokens
+  phase = { align, contract }
+  memory = #!hot
+  bucket = #!css_layout_interaction
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = phenomenon[one_name] & data_attr[typed_bridge] ~> tokens_bedrock
+  concepts = { token_bedrock, typed_attr_bridge, fallback_hygiene, semantic_writes, one_definition }
+  surfaces = { @core_tokens, @dimensions_tokens, @flourish_tokens, @attribute_governance, @dimension_vocabulary }
+  fixity = #!stable
+}[reg=facet]
+
+^"token_algebra"{
+  bedrock_precedence = { @core_tokens, @flourish_tokens } ~> { grammar, components, routes }
+  thermodynamic_bridge = { tangibility, viscosity, coherence, accent_strength }@data_spw ~> typed_attr<css_custom_property>
+  write_governance = { author_owned; transient_state; inspection_hint } & dom_contracts<guarded_write>
+  fallback_hygiene = var_ref@css & (defined@core_tokens & uniform_fallback) ~> ~!(silent_fork)
+}[reg=facet]
+
+^"owner_claim"{
+  claim_id = "plan-data_attribute_css_token_refinement-001"
+  layer = "pragmatic"
+  expression = tokens[bedrock]{ @core_tokens & @dimensions_tokens } ~> fallback_hygiene<one_definition>
+  hypothesis = "Anchoring shared tokens in tokens/ and bridging thermodynamic data attributes via typed attr() eliminates unanchored and conflicting fallbacks."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../public/css/tokens/core.css"
+  probe_ref = `npm run audit:css-custom-properties && npm run check:css`
+  falsification = "A shared custom property resolves differently across call sites, lacks a tokens/ anchor, or bypasses guarded runtime writes."
+  status = "active"
+}[reg=facet]
+
+^"invariants"{
+  i1 = shared_tokens ~> { @core_tokens, @flourish_tokens }<single_anchor>
+  i2 = @dimensions_tokens[supports_attr] ~> { spw_tangibility, spw_viscosity, spw_coherence, spw_accent_strength }
+  i3 = js_attribute_writes ~> dom_contracts[guarded] & ~!(silent_css_observed_mutation)
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run check:css" }
+  !run{ "npm run audit:css-custom-properties" }
+  !run{ "npm run catalog" }
+  !run{ "npm run check:local" }
 }[reg=facet]
 
 #>wonder_token_fallback_hygiene

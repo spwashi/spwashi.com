@@ -7,46 +7,13 @@
 #>plan_model_collaborator_lore_surfaces_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!experimental
 #:layer #!pragmatics
 
 expression = #>model_collaborator_lore_surfaces[prime]{terms.cast.lore}(collaboration)<consent_first>
 
 operation = "prime"
 fixity = "experimental"
-
-intent: .{
- goal = `Let a modeling collaborator find the lore, the frames, the prompts, and the terms without a walkthrough; the terms card gates the rest.`
- owner = `model-collaborator-lore-surfaces`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "priming"
- memory_tier = "warm"
- bucket = "active_backlog"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `A lore surface is an atlas plate with a reading order; a shot book is the capture frames listed; a terms card is a seed card authored first. No parallel gallery.`
- concepts = #[
-  `lore-reader`,
-  `shot-book`,
-  `terms-card`,
-  `working-folio`,
-  `capture-frame`,
- ][reg=set]
- surfaces = #[
-  `.agents/plans/archive/rpg-asset-capture-frames/PLAN.md`,
-  `.agents/plans/archive/town-atlas-story-kit/PLAN.md`,
-  `.agents/plans/archive/promptable-image-library-pass/PLAN.md`,
-  `design/folios/index.html`,
- ][reg=set]
- fixity_tier = `experimental`
-}[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
@@ -57,6 +24,55 @@ intent: .{
 @folio_soil: ~"../../../.spw/caches/folio-soil-ecosystem-2026-09.spw"
 @capture_ecology: ~"../../../.spw/conventions/capture-ecology.spw"
 @seed_card: ~"../../../public/js/modules/cards/seed-card.js"
+@asset_atlas: ~"../../../public/js/modules/rpg-wednesday/asset-atlas.js"
+@plan_folio_worktable: ~"../folio-worktable/index.spw"
+@plan_profile_cards: ~"../profile-character-card-development/index.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+intent: .{
+ owner = #model_collaborator_lore_surfaces
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan }
+ goal = #terms_card<versioned> ~> { #lore_reader; #shot_book; #working_folio }
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, tending }
+ layer = #!pragmatics
+ phase = #!priming
+ memory = #!warm
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = #terms_card[consent_first] ~> #lore_reader & #shot_book ~> #working_folio
+ concepts = { lore_reader, shot_book, terms_card, working_folio, capture_frame }
+ surfaces = { @capture_frames, @town_atlas, @image_library, @seed_card, @asset_atlas, @capture_ecology, @folio_soil }
+ fixity = #!experimental
+}[reg=facet]
+
+^"collaboration_algebra"{
+ ~#with: @scholarly_utilization
+ consent_gate = terms[cover]{ credit, consent, usage, release }<version> ~> !publish(plate)
+ reading_order = { #who_cast; #where_world; #what_artifacts } ~> #cold_read_orientation
+ folio_triad = #seed_card & #capture_frame & #anchor ~> @folio_soil
+}[reg=facet]
+
+^"measurements"{
+ %seed_card_templates {
+  kind = "objective"
+  source = "wonder_model_collaborator_lore_surfaces_terms_form (probed 2026-11-06)"
+  value = 7
+  unit = "templates in seed-card.js"
+ }
+ %terms_template_hits {
+  kind = "objective"
+  source = "wonder_model_collaborator_lore_surfaces_terms_form (probed 2026-11-06)"
+  value = 0
+  unit = "hits for terms template"
+ }
+}[reg=facet]
 
 dispatch: .{
  plan = @plan
@@ -65,11 +81,37 @@ dispatch: .{
  image_library = @image_library
  folio_soil = @folio_soil
  capture_ecology = @capture_ecology
+ seed_card = @seed_card
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `folio-worktable`
- gate = `the terms card is authored and exported before any plate`
+ owner_rail = @plan_folio_worktable
+ related = { @plan_profile_cards }
+ gate = #terms_card_before_plate
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-model_collaborator_lore_surfaces-001"
+ layer = "pragmatic"
+ expression = #terms_card[v1] ~> { #lore_reader, #shot_book } & ~!(personal_profile)
+ hypothesis = "Gating collaborator shoots behind a versioned seed-card terms stamp keeps cast/world lore usable without building a parallel gallery."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../public/js/modules/cards/seed-card.js"
+ probe_ref = `npm run audit:plans -- --slug=model-collaborator-lore-surfaces --check && rg -n 'SEED_TEMPLATES|costuming' public/js/modules/cards/seed-card.js`
+ falsification = "A collaborator plate ships without a versioned terms stamp, or lore surfaces store personal bio data about the model."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ i1 = #plate_or_likeness ~> #versioned_terms_card
+ i2 = #lore_surface ~> #cast_and_world & ~!(collaborator_biography)
+ i3 = #terms_template ~> #pinned_host_only & @seed_card
+}[reg=facet]
+
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=model-collaborator-lore-surfaces --check" }
+ local = !run{ "npm run check:local" }
+ integrity = !run{ "npm run spw:integrity" }
 }[reg=facet]
 
 #>wonder_model_collaborator_lore_surfaces_terms_form

@@ -39,85 +39,78 @@ date = "2026-08-21"
 @image_resources: ~"../../../public/data/image-resources.json"
 
 intent: .{
-  goal = `Make public landing entry spines read as identity, notice, action, and proof while preserving route-specific density and visual fingerprint.`
-  owner = `landing-visual-hierarchy`
-  kind = `plan`
-  bucket = `css_layout_interaction`
-  artifact_shape = `PLAN.md | index.spw | audit.spw | cluster-map.spw | region-ownership.spw | biome-nutrient.spw | climate-models.spw | ontology-harmony.spw | pnsb-grower.spw | session-2026-08-21.spw | measured companion`
+  owner = #landing_visual_hierarchy
+  kind = #!plan
+  bucket = #!css_layout_interaction
+  artifacts = { @plan, @audit, @cluster_map, @ownership, @nutrient, @models, @harmony, @grower, @session, #index }
+  goal = { identity; notice; action; proof }@landings & distinct_silhouette ~> one_next_move
 }[reg=facet]
 
 ^"dimensions"{
-  practice_depth = "reading | observation | tending"
-  semantic_layer = "pragmatics"
-  collaboration_phase = "audit | align | exchange"
-  memory_tier = "hot"
-  bucket = "css_layout_interaction"
+  practice = { reading, observation, tending }
+  layer = #!pragmatics
+  phase = { audit, align, exchange }
+  memory = #!hot
+  bucket = #!css_layout_interaction
 }[reg=facet]
 
 ^"conceptual_model"{
-  thesis = `A landing earns clarity when its identity has the strongest gravity, its first action has one rail, and its proof appears before orientation and depth compete for attention. Named clusters are team desks; seats are habitat; components sit by guild and one limiting factor.`
-  concepts = #[`identity gravity`, `notice`, `action rail`, `proof`, `route fingerprint`, `team desk`, `guild`, `limit`, `electrostatic material`][reg=set]
-  surfaces = #[`primary navigation landings`, `adjacent design and recipes exemplars`, `route-local CSS after HTML proof`][reg=set]
-  fixity_tier = `tending`
+  thesis = identity[gravity] ~> notice ~> action[one_rail] ~> proof & ~!(shared_silhouette)
+  concepts = { identity_gravity, notice, action_rail, proof, route_fingerprint, team_desk, guild, limiting_factor, electrostatic_material }
+  surfaces = { @services_html, @settings_html, @image_resources, @typography_packing, @daily_kernel }
+  fixity = #!tending
+}[reg=facet]
+
+^"hierarchy_algebra"{
+  spine_sequence = { identity; notice; action; proof } ~> { orientation, depth }
+  desk_habitat = cluster[team_desk] & seat[habitat] & component[guild]{ one_limiting_factor }
+  rail_vs_fingerprint = fold_action[one_rail] ~ route_silhouette[distinct_role]
+  folio_opening = primary_landing[visual] ~> creator_scan@image_resources
 }[reg=facet]
 
 ^"thesis"{
-  claim = `Public landings should cluster as identity, notice, action, proof. Extra rails, reason strips, and essays belong below that stack.`
-  risk = `Agents will restyle chips or cards without reducing competing clusters, so the first screen stays noisy.`
-  rule = `Name the cluster you are changing. Do not add a fifth action rail to solve four existing ones.`
-}
+  claim = { identity; notice; action; proof } ~> { extra_rails; reason_strips; essays }[below_fold]
+  rule = cluster[named_change] & ~!(fifth_action_rail)
+}[reg=facet]
 
 ^"landings"{
-  primary_navigation = #[`/`, `/about/`, `/topics/`, `/play/`, `/design/folios/`, `/services/`, `/now/`, `/settings/`][reg=set]
-  adjacent_exemplars = #[`/design/`, `/recipes/`][reg=set]
-  roles = `creator atlas | identity memo | topic atlas | play threshold | folio loop | service ladder | live bulletin | settings workbench`
-}
+  primary_navigation = { home, about, topics, play, design_folios, services, now, settings }
+  adjacent_exemplars = { design, recipes }
+  roles = { home[creator_atlas], about[identity_memo], topics[topic_atlas], play[play_threshold], design_folios[folio_loop], services[service_ladder], now[live_bulletin], settings[settings_workbench] }
+}[reg=facet]
 
 ^"read_order"{
-  path = #[
-    `PLAN.md`,
-    `audit.spw`,
-    `cluster-map.spw`,
-    `region-ownership.spw`,
-    `biome-nutrient.spw`,
-    `climate-models.spw`,
-    `ontology-harmony.spw`,
-    `measured companion census + hierarchy lens`,
-    `session-2026-08-21.spw`,
-    `one packet only`
-  ][reg=set]
-}
+  path = { @plan; @audit; @cluster_map; @ownership; @nutrient; @models; @harmony; @route_census; @hierarchy_lens; @session }
+}[reg=facet]
 
 ^"owner_claim"{
   claim_id = "plan-landing-visual-hierarchy-001"
   layer = "pragmatic"
-  hypothesis = `HTML cluster order and route-local hierarchy can make public landings easier to scan without making their silhouettes interchangeable.`
+  expression = landings[spine]{ identity; notice; action; proof } & ~!(universal_hero)
+  hypothesis = "Reordering HTML clusters and route-local hierarchy sharpens public landing scan order without collapsing distinct route silhouettes."
   spec_ref = @plan
   impl_ref = @session
-  probe_ref = `Use @route_census and @hierarchy_lens, then inspect the claimed route at phone and desktop widths.`
-  falsification = `Identity, next action, or proof remains ambiguous after the first two viewport heights, or the routes lose their distinct roles.`
+  probe_ref = `npm run audit:copy:align && npm run visual:checks -- --ids=services-opening`
+  falsification = "Identity, next action, or proof remains ambiguous in the first two viewports, or distinct landings share one generic hero silhouette."
   status = "active"
 }[reg=facet]
 
 ^"research_bridge"{
-  measured_primary_navigation = @route_census
-  dimension_lens = @hierarchy_lens
-  selector_audit = @audit
-  cluster_model = @cluster_map
-  rule = `Use local route evidence; do not import a generic landing-page template.`
+  local_research = { @route_census, @hierarchy_lens, @audit, @cluster_map }
+  rule = #repo_local_evidence & ~!(generic_landing_template)
 }[reg=facet]
 
 ^"connection_points"{
   measured_companion = @measured_companion
-  related_plans = #[`wrap-job-utility`, `card-grid-density-audit`, `page-region-discoverability`, `component-region-personality`, `model-guided-refinement`, `daily-kernel-development`][reg=set]
+  related_plans = { @wrap_jobs, @card_grid, #page_region_discoverability, #component_region_personality, #model_guided_refinement, #daily_kernel_development }
 }[reg=facet]
 
 ^"plan_refinement"{
-  tone = `Quiet, indexed, one seating voice. Experimental ontologies stay named and demoted, not loud.`
-  accuracy = `Hierarchy audit is measured. Desk map matches authored HTML. Wuxing diets are demoted. Grower identity is private.`
-  direction = `Claim packet L or M. Use ontology-harmony.spw before adding another climate file.`
-  inspiration = `Teams recognize a desk; models sit in chord instead of competing essays.`
-  alignment = `region-seats tropes, electrostatic-affordances, thermodynamic phase attrs, component-philosophy-harmony audit, copy-ecology soil harvest`
+  tone = { quiet, indexed, one_seating_voice } & experimental_ontologies[demoted]
+  accuracy = { @audit[measured], @ownership[html_matched], wuxing_diets[demoted], @grower[private] }
+  direction = claim_packet{ L, M } & @harmony ~> ~!(extra_climate_file)
+  inspiration = team_desk ~ chord_models & ~!(competing_essays)
+  alignment = { #region_seats_tropes, #electrostatic_affordances, #thermodynamic_phase_attrs, #component_philosophy_harmony, #copy_ecology_soil }
 }[reg=facet]
 
 dispatch: .{
@@ -135,24 +128,18 @@ dispatch: .{
   hierarchy_lens = @hierarchy_lens
 }[reg=facet]
 
-editor_prompts: #[
-  .{ ask = `Which selector-level clusters currently compete above the fold?` ; see = @audit }[reg=facet],
-  .{ ask = `Which primary route has the clearest measured hierarchy defect?` ; see = @route_census }[reg=facet],
-  .{ ask = `Which session packet can I claim without colliding with another route owner?` ; see = @session }[reg=facet],
-  .{ ask = `Which cluster is my team's desk, and which nicknames still fail to light a seat?` ; see = @ownership }[reg=facet],
-  .{ ask = `Which guild belongs on this seat, and what is limiting?` ; see = @nutrient }[reg=facet],
-  .{ ask = `Which climate model is seating, which is patch flavor, and which is the grower lab?` ; see = @models }[reg=facet],
-  .{ ask = `Which experimental voices are keep, demote, compare, or private?` ; see = @harmony }[reg=facet],
-  .{ ask = `What stays private about the grower relationship, and what PNSB facts are already public?` ; see = @grower }[reg=facet]
-][reg=set]
+^"invariants"{
+  i1 = landing_spine ~> { identity; notice; action; proof }
+  i2 = route_fingerprints & ~!(universal_hero_grid)
+  i3 = @harmony[gate] ~> new_climate_ontology
+}[reg=facet]
 
-validation: #[
-  `git diff --check`,
-  `node scripts/check-site.mjs`,
-  `node scripts/spw-anatomy-audit.mjs`,
-  `npm run audit:copy:align`,
-  `npm run check:local`
-][reg=set]
+^"validation"{
+  !run{ "node scripts/check-site.mjs" }
+  !run{ "node scripts/spw-anatomy-audit.mjs" }
+  !run{ "npm run audit:copy:align" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_landing_visual_hierarchy_projects_nav
 ?["Should Projects join the eight primary navigation items?"]{

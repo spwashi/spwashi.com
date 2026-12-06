@@ -16,47 +16,34 @@ operation = "audit"
 fixity = "experimental"
 
 intent: .{
- goal = `Audit spwashi.com route clusters and sibling host habitats as living ontologies and biologies in expressive Spw notation, tracking language evolution across workbench parser cuts and surfacing concrete CLI, LSP, and Vite plugin refinements.`
- owner = `page-cluster-ontology-audit`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #page_cluster_ontology_audit
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan }
+ goal = { @ecosystem_marketing_bundles, @page_model } ~> #>ontology_algebra & @upstream_recommendations
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "observation | auditing | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "inquiry"
- memory_tier = "warm"
- bucket = "active_backlog"
+ practice = { observation, auditing, tending }
+ layer = { semantics, pragmatics }
+ phase = #!inquiry
+ memory = #!warm
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Pages belong to ecological clusters (marketing bundles, region-seat sequences, seral stages, peer return graphs); writing those page ontologies in rich Spw reveals both site drift and where the Spw language and workbench plugins need to grow.`
- concepts = #[
-  `page-cluster-ontology`,
-  `seral-succession`,
-  `diachronic-grammar`,
-  `copy-half-life`,
-  `peer-return-graph`,
-  `surface-plugin-readers`,
- ][reg=set]
- surfaces = #[
-  `index.html`,
-  `services/index.html`,
-  `about/domains/index.html`,
-  `.spw/surfaces/ecosystem-marketing-bundles.spw`,
-  `.spw/reviews/upstream-workbench-recommendations.spw`,
- ][reg=set]
- fixity_tier = `experimental`
+ thesis = cluster[habitat]{ seral_succession & seat_sequence & peer_return } ~> { @expression_stagnation, @upstream_recommendations }
+ concepts = { page_cluster_ontology, seral_succession, diachronic_grammar, copy_half_life, peer_return_graph, surface_plugin_readers }
+ surfaces = { @home_route, @services_route, @domains_route, @ecosystem_marketing_bundles, @upstream_recommendations }
+ fixity = #!experimental
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Empirical field-naturalist audit — cite script receipts and live DOM/route facts before proposing structural change.`
- accuracy = `Planning phase only (2026-12-06); P1 multi-axis census has not been precipitated yet.`
- direction = `Run P1 across the five ecosystem bundles and author P2 non-monoculture Spw page-ontology specimens.`
- inspiration = `A site's route graph should double as a living herbarium that teaches the Spw language and its workbench tooling what real publishing demands.`
- alignment = `component-cluster-biology-audit (strictly separate seam), ecosystem-marketing-bundles, plugin-ecology-improvements-2026-11, upstream-workbench-recommendations`
+ tone = #!empirical & ~#probe
+ accuracy = #!planning_only & ~!(P1_precipitated)
+ direction = { P1; P2; P4 } ~> { @ecosystem_marketing_bundles, @upstream_recommendations }
+ inspiration = routes[herbarium] ~> { language_growth, @plugin_ecology }
+ alignment = { @plan_component_cluster_biology_audit, @ecosystem_marketing_bundles, @plugin_ecology, @upstream_recommendations }
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
@@ -73,6 +60,9 @@ intent: .{
 @upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
 @scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @expression_stagnation: ~"../../../.spw/caches/expression-stagnation-and-variety-2026-11.spw"
+@home_route: ~"../../../index.html"
+@services_route: ~"../../../services/index.html"
+@domains_route: ~"../../../about/domains/index.html"
 
 dispatch: .{
  plan = @plan
@@ -89,33 +79,24 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `ecosystem_marketing_bundles` ; path = `.spw/surfaces/ecosystem-marketing-bundles.spw` }[reg=facet],
-  .{ label = `expression_stagnation` ; path = `.spw/caches/expression-stagnation-and-variety-2026-11.spw` }[reg=facet],
-  .{ label = `plugin_ecology` ; path = `.spw/caches/plugin-ecology-improvements-2026-11.spw` }[reg=facet],
-  .{ label = `upstream_recommendations` ; path = `.spw/reviews/upstream-workbench-recommendations.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits, caches, and workbench asks — never fork workbench grammar here.`
+ local_research = { @ecosystem_marketing_bundles, @expression_stagnation, @plugin_ecology, @upstream_recommendations }
+ boundary = repo_local_only & ~!(workbench_grammar_fork)
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `ecosystem-architecture`
- related_plans = #[
-  @plan_component_cluster_biology_audit,
-  @plan_ecosystem_architecture,
-  @plan_spw_inquiry_loop,
- ][reg=set]
+ owner_rail = #ecosystem_architecture
+ related_plans = { @plan_component_cluster_biology_audit, @plan_ecosystem_architecture, @plan_spw_inquiry_loop }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-page_cluster_ontology_audit-001"
  layer = "pragmatic"
  expression = pages[ontology]{ habitat & seral_succession } ~> %measure{ drift, grammar_reach }
- hypothesis = `Describing route clusters as living Spw ontologies and biologies (structural seats, seral succession, copy half-life, peer return graphs) exposes route drift and generates falsifiable workbench parser and plugin asks without colliding with component-level audits.`
+ hypothesis = "Modeling route clusters as Spw habitats (seats, seral succession, return graphs) surfaces drift and workbench asks without colliding with component audits."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
- probe_ref = `npm run audit:plans -- --slug=page-cluster-ontology-audit --check && npm run spw:integrity`
- falsification = `Page specimens collapse back into flat word[mode]{body}<concept> labels, duplicate component-level CSS/JS audits, or fail to parse under spw:integrity.`
+ probe_ref = "npm run audit:plans -- --slug=page-cluster-ontology-audit --check && npm run spw:integrity"
+ falsification = "Page specimens collapse into flat W[W]{W}<W> labels, duplicate component CSS/JS audits, or fail spw:integrity."
  status = "active"
 }[reg=facet]
 
@@ -147,17 +128,11 @@ dispatch: .{
  }
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `How are page clusters partitioned from component clusters?`, see = @plan }[reg=facet],
- .{ ask = `Which marketing bundles and peer return legs anchor P1?`, see = @ecosystem_marketing_bundles }[reg=facet],
- .{ ask = `Which workbench plugin layers receive P4 findings?`, see = @plugin_ecology }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Page clusters own route habitats, seat sequences, seral lifecycle, copy half-life, and cross-host links — never CSS/JS component internals.`,
- `Every page-ontology specimen parses cleanly under the pinned workbench reader.`,
- `Parser and plugin friction flows to upstream-workbench-recommendations.spw, never into a site-local grammar fork.`,
-][reg=set]
+^"invariants"{
+ i1 = page_cluster[owns]{ habitat, seat_sequence, seral_stage, copy_half_life, peer_return } & ~!(css_js_internals)
+ i2 = page_specimen ~> spw_integrity[parse_clean]
+ i3 = { parser_friction, plugin_ask } ~> @upstream_recommendations & ~!(local_grammar_fork)
+}[reg=facet]
 
 # ── Wonders: Language Evolution, Workbench Tooling & Plugins ───────────
 
@@ -197,8 +172,8 @@ invariants: #[
   $%[lsp.htmlInjectionCount, lsp.walkIsolationMs, lsp.biologicalStageVisible]
 }
 
-validation = #[
- `npm run audit:plans -- --slug=page-cluster-ontology-audit --check`,
- `npm run spw:integrity`,
- `npm run wonder -- --surface page-cluster-ontology-audit`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=page-cluster-ontology-audit --check" }
+ !run{ "npm run spw:integrity" }
+ !run{ "npm run wonder -- --surface page-cluster-ontology-audit" }
+}[reg=facet]

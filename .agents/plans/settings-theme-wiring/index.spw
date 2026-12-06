@@ -6,6 +6,7 @@
 #>plan_settings_theme_wiring_index
 #:index #!plan
 #:operation #!audit
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>settings_theme_wiring[audit]{controls.readers}(settings)<no_dead_control>
@@ -14,38 +15,48 @@ operation = "audit"
 fixity = "tending"
 
 intent: .{
- goal = `The storage/apply pipeline is coherent, but many data-spw-* flags have no CSS or JS consumers.`
- owner = `settings-theme-wiring`
- kind = `fix`
- bucket = `fix_queue`
- artifact_shape = `FIX.md | index.spw`
+ owner = #settings_theme_wiring
+ kind = #!fix
+ bucket = #!fix_queue
+ artifacts = { @fix, #index }
+ goal = { storage; apply_pipeline }@site ~> { css_readers; js_readers } & ~!(dead_controls)
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "observation | gesture"
- semantic_layer = "pragmatics"
- collaboration_phase = "exchange"
- memory_tier = "hot"
- bucket = "fix_queue"
+ practice = { observation, gesture }
+ layer = #!pragmatics
+ phase = #!exchange
+ memory = #!hot
+ bucket = #!fix_queue
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `The storage/apply pipeline is coherent, but many data-spw-* flags have no CSS or JS consumers.`
- concepts = #[
-  `settings-theme-wiring`,
-  `storage`,
-  `apply`,
-  `pipeline`,
-  `coherent`,
- ][reg=set]
- surfaces = #[
-  `js/site.js`,
-  `settings/index.html`,
-  `.agents/plans/archive/spw-css-architecture/`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = setting_key[storage] ~> @site{ root_dataset } ~> reader[css, js] & ~!(inert_flag)
+ concepts = { settings_pipeline, dead_control_audit, root_dataset_writer, reader_parity, icon_pack_gate }
+ surfaces = { @site, @index, @spw_css_architecture }
+ fixity = #!tending
 }[reg=facet]
 
+^"wiring_algebra"{
+ writer_to_reader = control@index ~> engine[dataset_write] ~> { css_rule, js_observer }<zero_orphans>
+ dead_control_resolution = inert_flag ~> { wire_live_reader; retire_control }
+ icon_pack_gate = spw_icon_pack@html & css_readers[zero] ~> creator_choice{ wire_glyphs, remove_radios }
+}[reg=facet]
+
+^"measurements"{
+ %icon_pack_radios {
+  kind = "objective"
+  source = "#wonder_settings_theme_wiring_icon_packs (~#probed 2026-11-06)"
+  value = 3
+  unit = "radios in settings/index.html (1275-1283)"
+ }
+ %icon_pack_css_readers {
+  kind = "objective"
+  source = "#wonder_settings_theme_wiring_icon_packs (~#probed 2026-11-06)"
+  value = 0
+  unit = "CSS readers under public/css"
+ }
+}[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
@@ -65,24 +76,26 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-settings_theme_wiring-001"
  layer = "pragmatic"
- hypothesis = `The storage/apply pipeline is coherent, but many data-spw-* flags have no CSS or JS consumers.`
+ expression = settings[pipeline]{ storage & apply } ~> live_readers@css & live_readers@js
+ hypothesis = "Every public setting control on /settings/ and /services/ either drives a live CSS or JS reader or is retired cleanly without leaving inert UI."
  spec_ref = ~"./FIX.md"
  impl_ref = ~"../../../public/js/site.js"
- probe_ref = `rg 'settings-theme-wiring' .agents/plans/settings-theme-wiring`
- falsification = `The listed failure mode returns after the planned fix lands.`
+ probe_ref = `rg -n 'showSpecPills|icon-pack' public/css public/js settings/index.html services/index.html -g '!bundles/**'`
+ falsification = "A public settings control writes a root dataset attribute that has zero live CSS or JS consumers."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does settings-theme-wiring own, and what should stay out of scope?`, see = @fix }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of settings-theme-wiring?`, see = @index }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = public_control ~> { live_css_reader, live_js_reader } & ~!(inert_control)
+ i2 = settings_writes ~> site_settings_engine[canonical] & ~!(ad_hoc_local_storage)
+ i3 = icon_pack_choice ~> creator_gate{ wire_or_remove }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: The storage/apply pipeline is coherent, but many data-spw-* flags have no CSS or JS consumers.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:root-writes" }
+ !run{ "npm run check:runtime" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_settings_theme_wiring_icon_packs
 ?["Are icon packs a reader setting at all, or do the sigils stay one authored set?"]{

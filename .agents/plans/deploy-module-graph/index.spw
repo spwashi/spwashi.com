@@ -6,6 +6,7 @@
 #>plan_deploy_module_graph_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>deploy_module_graph[prime]{packs.pulls.schedule}(boot)<fewer_bytes>
@@ -14,38 +15,26 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `A first visit should feel like a local introduction: a small boot graph arrives first, richer catalogs introduce themselves by address, and timings() can name those dimensions. Authored public/js stays native ESM so the locality remains readable.`
- owner = `deploy-module-graph`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #<deploy_module_graph>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = { boot_graph; address_catalogs; idle_packs } ~> timings<readable_esm_locality>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `A small boot graph first, then catalogs by address: no chunk cycles since the acyclic cut, and each remaining static import that pulls a pack ahead of its schedule is one commit, ordered by what it saves.`
- concepts = #[
-  `boot graph`,
-  `chunk`,
-  `idle pack`,
-  `leaf import`,
-  `expression manifest`,
- ][reg=set]
- surfaces = #[
-  `public/js/generated/spw-expressions.js`,
-  `public/js/modules/tools/spw-paste.js`,
-  `public/js/runtime/memory/cognitive-core.js`,
-  `public/js/runtime/physics/pulse-timing.js`,
-  `dist/asset-manifest.json`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = boot_graph & acyclic_cut ~> ordered_pack_pulls<fewer_bytes>
+ concepts = { boot_graph, chunk, idle_pack, leaf_import, expression_manifest }
+ surfaces = { @spw_expressions, @spw_paste, @cognitive_core, @pulse_timing, @site }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -64,6 +53,7 @@ intent: .{
 @site: ~"../../../public/js/site.js"
 @spw_paste: ~"../../../public/js/modules/tools/spw-paste.js"
 @expression_resonance: ~"../../../public/js/runtime/expression/expression-resonance.js"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
@@ -79,30 +69,54 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-deploy_module_graph-001"
  layer = "pragmatic"
- hypothesis = `A first visit should feel like a local introduction: a small boot graph arrives first, richer catalogs introduce themselves by address, and timings() can name those dimensions. Authored public/js stays native ESM so the locality remains readable.`
+ expression = boot_graph ~> { @spw_paste; @cognitive_core; @expression_resonance } ~> %measure{ payload_bytes }
+ hypothesis = "Keeping the boot graph acyclic and deferring catalog and idle packs reduces initial bytes while preserving readable ESM locality."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/generated/spw-expressions.js"
- probe_ref = `rg 'deploy-module-graph' .agents/plans/deploy-module-graph`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/js/generated/spw-expressions.js unchanged or untested.`
+ probe_ref = `npm run check:runtime && node --check public/js/generated/spw-expressions.js`
+ falsification = "A static boot import pulls an idle pack eagerly or breaks module runtime contracts across public/js."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does deploy-module-graph own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of deploy-module-graph?`, see = @index }[reg=facet],
-][reg=set]
+^"boot_algebra"{
+ ~#with: @scholarly_utilization
+ acyclic_cut = @site & ~!(chunk_cycles) ~> %measure{ boot_bytes }
+ early_pull_order = @spw_paste ~> @cognitive_core ~> engage_arming<parked_trail>
+ manifest_schedule = boot_graph ~> idle_pack{ @expression_resonance & @spw_expressions }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: A first visit should feel like a local introduction: a small boot graph arrives first, richer catalogs introduce themselves by address, and…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"measurements"{
+ %expression_manifest_gzip_kb {
+  kind = "objective"
+  source = "wonder_deploy_module_graph_manifest_split (gzip -9)"
+  value = 31
+  unit = "KB"
+ }
+ %idle_lab_gzip_bytes {
+  kind = "objective"
+  source = "wonder_deploy_module_graph_manifest_split (idle-lab ceiling)"
+  value = 40287
+  unit = "bytes"
+ }
+}[reg=facet]
+
+^"invariants"{
+ i1 = boot_graph & ~!(chunk_cycles)
+ i2 = @js ~> native_esm<readable_locality>
+ i3 = idle_pack ~> deferred_load & engage_arming
+}
+
+^"validation"{
+ v1 = !run{ "npm run check:runtime" }
+ v2 = !run{ "npm run check:local" }
+ v3 = !run{ "node --check public/js/generated/spw-expressions.js" }
+}
 
 #>wonder_deploy_module_graph_manifest_split
 ?["Does the expression manifest still earn a per-route split, now that it is 31 KB at gzip and loads only at idle?"]{

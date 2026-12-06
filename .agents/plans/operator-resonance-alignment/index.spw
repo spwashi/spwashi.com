@@ -6,6 +6,7 @@
 #>plan_operator_resonance_alignment_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>operator_resonance_alignment[prime]{sigils.chips.capture}(routes)<one_table>
@@ -14,37 +15,33 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Make Spw sigils easier to read as semantic handles for transformations across routes, chips, cards, settings, prompt mining, and evidence capture. A sigil should tell the visitor what kind of operation a link, card, tool, or route performs. It should not be decoration, a generic destination marker, or an accidental synonym for another operator.`
- owner = `operator-resonance-alignment`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #operator_resonance_alignment
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan }
+ goal = { @operators, @component_semantics } ~> sigil_clarity & @operator_alignment
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Make Spw sigils easier to read as semantic handles for transformations across routes, chips, cards, settings, prompt…`
- concepts = #[
-  `operator`,
-  `resonance`,
-  `alignment`,
-  `spw`,
-  `sigils`,
- ][reg=set]
- surfaces = #[
-  `.spw/conventions/operator-alignment.spw`,
-  `.spw/conventions/index.spw`,
-  `.spw/site.spw`,
-  `js/semantic/operators.js`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = sigil[data_spw_operator] ~> distinct_operation & ~!(generic_decoration)
+ concepts = { operator_resonance, sigil_handle, transformation_clarity, evidence_capture }
+ surfaces = { @operator_alignment, @spw_conventions_index_spw, @spw_site_spw, @operators }
+ fixity = #!tending
+}[reg=facet]
+
+^"operator_algebra"{
+ ~#with: @operator_alignment @operators
+ sigil_contract = chip[data_spw_operator] ~> one_table & ~!(accidental_synonym)
+ family_trace = sigil_annotation ~> data_spw_resonance_family <wonder_css>
+ audit_gate = { @operators; @shared } ~> { audit_operator_controls; audit_operator_css }
 }[reg=facet]
 
 
@@ -74,39 +71,32 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-operator_resonance_alignment-001"
  layer = "pragmatic"
- hypothesis = `Make Spw sigils easier to read as semantic handles for transformations across routes, chips, cards, settings, prompt mining, and evidence capture. A sigil should tell the visitor what kind of operation a link, card, tool, or route performs. It should not be decoration, a generic destination marker, or an accidental synonym for another operator.`
+ expression = sigil[data_spw_operator] ~> @operator_alignment & ~!(generic_link)
+ hypothesis = "Aligning Spw sigils to one canonical table makes every chip, card, and route visibly declare its transformation without synonym drift."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/conventions/operator-alignment.spw"
- probe_ref = `git diff --check`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.spw/conventions/operator-alignment.spw unchanged or untested.`
+ probe_ref = "npm run audit:operator-controls && npm run audit:operator-css"
+ falsification = "Public chips use an unmapped data-spw-operator value, treat ~ as a generic link, or diverge from operator-alignment.spw."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `git diff --check`,
- `node --check public/js/kernel/shared.js`,
- `node --check public/js/semantic/operators.js`,
- `npm run check:local`,
- `Targeted rg checks for operator-alignment, data-spw-operator-resolved, and $ inspect current substrate.`,
-][reg=set]
+^"invariants"{
+ i1 = sigil[public_chip] ~> one_table[@operator_alignment] & ~!(tilde_generic_link)
+ i2 = family_attr[write] ~> live_css_reader & ~!(unread_bloat)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does operator-resonance-alignment own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of operator-resonance-alignment?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether operator-resonance-alignment still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: Make Spw sigils easier to read as semantic handles for transformations across routes, chips, cards, settings, prompt mining, and evidence…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=operator-resonance-alignment --check" }
+ !run{ "npm run audit:operator-controls" }
+ !run{ "npm run audit:operator-css" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_operator_resonance_family_attributes
 ?["Should data-spw-operator-family and data-spw-transformation be spent on per-family colour, or should sigil-annotation.js stop writing them?"]{

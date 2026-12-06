@@ -6,6 +6,7 @@
 #>plan_screenshot_semantics_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>screenshot_semantics[prime]{still.line.capture}(stills)<carried_intent>
@@ -14,34 +15,26 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `The desired end state is a site where a screenshot at any moment captures something worth keeping: current address, liminality phase, operator grammar engaged, and the journey fragment that led here. This requires selection and priming semantics that survive without runtime context — visual markers legible in a still image, not just in an interactive session. The artist use case drives this: someone who screenshots a good idea, marks a moment of developed thinking, or collects a token from an interesting journey through a cognitive surface. A well-primed screenshot should communicate what kind of surface this is, what is being examined, and how deeply the visit has gone. The taste note is legible capture + journey memory: every meaningful state should be screenshot-worthy, and the screenshot should be able to suggest how the state was reached.`
- owner = `screenshot-semantics`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | screenshot-semantics.spw | index.spw`
+ owner = #<screenshot_semantics>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @screenshot_semantics }
+ goal = { address, liminality, operator_grammar, journey_mark } ~> legible_still<carried_intent>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `The desired end state is a site where a screenshot at any moment captures something worth keeping: current address,…`
- concepts = #[
-  `state`,
-  `screenshot`,
-  `journey`,
-  `moment`,
-  `legible`,
- ][reg=set]
- surfaces = #[
-  `.agents/plans/screenshot-semantics/screenshot-semantics.spw`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = persistent_data_attrs & calm_css_markers ~> legible_capture<without_runtime>
+ concepts = { state, screenshot, journey, moment, legible }
+ surfaces = { @screenshot_semantics, @capture_css }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -51,6 +44,8 @@ intent: .{
 @plan: ~"./PLAN.md"
 @wip: ~"./wip.spw"
 @screenshot_semantics: ~"./screenshot-semantics.spw"
+@capture_css: ~"../../../public/css/modes/capture.css"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
@@ -59,46 +54,70 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
+}[reg=facet]
+
+^"scope"{
+ in = { priming_without_hover, persistent_selection_state, journey_token, still_spw_line }
+ out = { screenshot_automation, social_sharing_infra, ssr, persistent_screenshot_storage }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-screenshot_semantics-001"
  layer = "pragmatic"
- hypothesis = `The desired end state is a site where a screenshot at any moment captures something worth keeping: current address, liminality phase, operator grammar engaged, and the journey fragment that led here. This requires selection and priming semantics that survive without runtime context — visual markers legible in a still image, not just in an interactive session. The artist use case drives this: someone who screenshots a good idea, marks a moment of developed thinking, or collects a token from an interesting journey through a cognitive surface. A well-primed screenshot should communicate what kind of surface this is, what is being examined, and how deeply the visit has gone. The taste note is legible capture + journey memory: every meaningful state should be screenshot-worthy, and the screenshot should be able to suggest how the state was reached.`
+ expression = still[capture]{ address & liminality & spw_line } ~> legible_artifact<no_hover>
+ hypothesis = "Persistent data attributes and CSS selection markers keep captured stills legible with address, phase, and Spw line intact."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.agents/plans/screenshot-semantics/screenshot-semantics.spw"
- probe_ref = `Hypotheses: persistent data attributes and CSS-driven selection states will make screenshots legible without runtime context; priming states will be achievable through all input modes; journey tokens will feel like earned marks rather than tracking labels.`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.agents/plans/screenshot-semantics/screenshot-semantics.spw unchanged or untested.`
+ probe_ref = `npm run visual:plan && rg -n 'componentExpression|readPageLine' scripts/component-snapshots.mjs public/js/interface/state-inspector.js`
+ falsification = "Stills depend on transient hover state or omit their componentExpression and page line in capture artifacts."
  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope: priming semantics (how pre-selection attention is visualized without hover), selection state visual persistence (what carries meaning in a still image), journey token design (what a captured state communicates about its path), data attributes and CSS that carry state legibly without JavaScript, screenshottable state taxonomy, and visual markers for liminality, selection, and operator engagement.`,
- ][reg=set]
- out = #[
-  `: screenshot automation, social sharing infrastructure, server-side rendering, persistent screenshot storage, or URL-encoded state reconstruction beyond what simple hashes already support.`,
- ][reg=set]
+^"capture_algebra"{
+ ~#with: @scholarly_utilization
+ still_carrying = { address; liminality; operator_engaged } ~> @capture_css<legible_still>
+ line_slot = { manifest_only; capture_mode_caption; satchel_copy } ~> spw_serializable_still
+ beat_story = calm_default & ~!(reflow) ~ in_place_beat<scrubbable_residue>
 }[reg=facet]
 
-validation: #[
- `Hypotheses: persistent data attributes and CSS-driven selection states will make screenshots legible without runtime context; priming states will be achievable through all input modes; journey tokens will feel like earned marks rather than tracking labels.`,
- `Negative controls: calm default state remains undisturbed; no new JavaScript required for basic state legibility.`,
- `Demo sequence: navigate to a named frame via keyboard, screenshot; address an operator card via touch, screenshot; reach a nested liminality state on the software page, screenshot — compare all three for information density and legibility without explanatory text.`,
-][reg=set]
+^"measurements"{
+ %null_component_expressions {
+  kind = "objective"
+  source = "wonder_screenshot_semantics_still_line (2026-11-16 run)"
+  value = 527
+  unit = "entries with null componentExpression (of 1127)"
+ }
+ %captured_run_entries {
+  kind = "objective"
+  source = "wonder_screenshot_semantics_still_line (2026-11-16 run)"
+  value = 1127
+  unit = "local run entries"
+ }
+ %first_screen_sample_frames {
+  kind = "objective"
+  source = "wonder_screenshot_semantics_timing_game (100 ms / 6 s)"
+  value = 114
+  unit = "frames sampled (4 discrete jumps)"
+ }
+ %factshift_press_light_ms {
+  kind = "objective"
+  source = "wonder_screenshot_semantics_timing_game (2026-11-16)"
+  value = 700
+  unit = "ms"
+ }
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does screenshot-semantics own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of screenshot-semantics?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether screenshot-semantics still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = calm_default & ~!(new_runtime_family)
+ i2 = priming_state ~> all_input_modes & ~!(hover_only)
+}
 
-invariants: #[
- `Owner intent: The desired end state is a site where a screenshot at any moment captures something worth keeping: current address, liminality phase,…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ v1 = !run{ "npm run visual:plan" }
+ v2 = !run{ "npm run visual:checks" }
+ v3 = !run{ "npm run spw:integrity" }
+}
 
 #>wonder_screenshot_semantics_journey
 ?["Should a still show how the visit got here, and should that mark persist across sessions?"]{

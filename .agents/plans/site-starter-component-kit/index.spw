@@ -6,6 +6,7 @@
 #>plan_site_starter_component_kit_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>site_starter_component_kit[prime]{compose.inventory.peer}(kit)<second_site>
@@ -14,39 +15,26 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Make this repository useful as a source for new static sites and new component work without turning spwashi.com into a generic framework. A future builder should be able to answer three questions quickly: - Which files are portable starter-kit material? - Which public routes are component-design specimens? - Which parts are personal Spwashi site shell, copy, route identity, or runtime behavior that should stay behind? This is a codebase reuse and design-systems track. The first patch establishes the inventory and contract; later patches may add scaffold templates only after the portable boundary proves stable.`
- owner = `site-starter-component-kit`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #<site_starter_component_kit>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @bundling_plan, @bundling_prime }
+ goal = { portable_kit, specimen_routes } ~ personal_shell ~> second_site<compose_door>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `A piece travels only with its slots, states, styles and assets named, and the personal shell stays home; compose is the portable door, the peer kit is the road already in use, and a real second site decides what goes next.`
- concepts = #[
-  `portable-boundary`,
-  `compose-entrypoint`,
-  `component-promotion`,
-  `capability-bundle`,
-  `host-mount`,
-  `peer-kit`,
- ][reg=set]
- surfaces = #[
-  `.spw/conventions/site-starter-component-kit.spw`,
-  `public/css/compose.css`,
-  `public/js/compose.js`,
-  `scripts/starter-inventory.mjs`,
-  `scripts/build-peer-kit.mjs`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = { slots, states, styles, assets } & @public_css_compose_css ~> @peer_kit<second_site>
+ concepts = { portable_boundary, compose_entrypoint, component_promotion, capability_bundle, host_mount, peer_kit }
+ surfaces = { @site_starter_component_kit, @public_css_compose_css, @public_js_compose_js, @starter_inventory, @peer_kit }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -54,6 +42,7 @@ intent: .{
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
 @bundling_plan: ~"./BUNDLING.md"
 @bundling_prime: ~"./bundling.spw"
 @plan_site_source_layout: ~"../site-source-layout/index.spw"
@@ -69,6 +58,7 @@ intent: .{
 @peer_kit: ~"../../../scripts/build-peer-kit.mjs"
 @portable_css_cache: ~"../../../.spw/caches/portable-css-2026-09.spw"
 @plan_ecosystem_architecture: ~"../ecosystem-architecture/index.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
@@ -86,44 +76,50 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
- related_plans = #[
-  `site-source-layout`,
-  `ecosystem-architecture`,
-  `designer-conversation-canvas`,
-  `workers-wonder-kit`,
- ][reg=set]
+ owner_rail = #model_guided_refinement
+ related_plans = { @plan_site_source_layout, @plan_ecosystem_architecture, #designer_conversation_canvas, #workers_wonder_kit }
+ caches = { @portable_css_cache }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-site_starter_component_kit-001"
  layer = "pragmatic"
- hypothesis = `Make this repository useful as a source for new static sites and new component work without turning spwashi.com into a generic framework. A future builder should be able to answer three questions quickly: - Which files are portable starter-kit material? - Which public routes are component-design specimens? - Which parts are personal Spwashi site shell, copy, route identity, or runtime behavior that should stay behind? This is a codebase reuse and design-systems track. The first patch establishes the inventory and contract; later patches may add scaffold templates only after the portable boundary proves stable.`
+ expression = portable_kit{ @public_css_compose_css, @public_js_compose_js } ~ personal_shell ~> !run{ "npm run starter:inventory -- --check" }
+ hypothesis = "Declaring a strict portable boundary around compose entrypoints lets second sites adopt components without turning spwashi.com into a framework."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/conventions/site-starter-component-kit.spw"
- probe_ref = `npm run starter:inventory -- --check`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.spw/conventions/site-starter-component-kit.spw unchanged or untested.`
+ probe_ref = `npm run starter:inventory -- --check && npm run audit:portable`
+ falsification = "Starter inventory drifts from compose entrypoints or portable modules implicitly depend on personal site shell."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `npm run starter:inventory -- --check`,
- `node --check scripts/starter-inventory.mjs`,
- `git diff --check`,
- `npm run check:local when CSS, JS, route HTML, or build behavior changes`,
-][reg=set]
+^"kit_algebra"{
+ ~#with: @scholarly_utilization
+ compose_door = { @public_css_compose_css, @public_js_compose_js } ~> host_mount<no_personal_shell>
+ pilot_options = { texture_slice; design_specimen; spw_instrument } ~> creator_gate<first_portable>
+ layer_split = @public_css_compose_css[seven_layers] ~ @portable_css_cache[pc_006] ~ @peer_kit[tokens_only]
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does site-starter-component-kit own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of site-starter-component-kit?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether site-starter-component-kit still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"measurements"{
+ %compose_declared_layers {
+  kind = "objective"
+  source = "wonder_site_starter_layer_set (public/css/compose.css:11)"
+  value = 7
+  unit = "CSS layers (excluding reset)"
+ }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Make this repository useful as a source for new static sites and new component work without turning spwashi.com into a generic framework. A…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+ i1 = portable_piece ~> { slots, states, styles, assets } & ~!(personal_shell)
+ i2 = @starter_inventory & @portable_audit ~> boundary_verified
+}
+
+^"validation"{
+ v1 = !run{ "npm run starter:inventory -- --check" }
+ v2 = !run{ "npm run audit:portable" }
+ v3 = !run{ "node --check scripts/starter-inventory.mjs" }
+ v4 = !run{ "npm run check:local" }
+}
 
 #>wonder_site_starter_first_portable
 ?["Should the first piece this plan sends to another site be a capability (texture-slice), the design specimen design-hub left waiting, or the Spw instrument ecosystem-architecture proposes?"]{

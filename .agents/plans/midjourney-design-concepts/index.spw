@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep as the image owner. The creator's own art leads; a Midjourney render is an input placed only where it belongs to its page.
 # Plan Index — Midjourney-Inspired Focused Design Concepts Plan
-#
-# Use Midjourney as an inspiration and concept-sketching tool for focused UX directions, then translate the best ideas into repo-native CSS, HTML semantics, image treatments,…
 
 #>plan_midjourney_design_concepts_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>midjourney_design_concepts[prime]{own_art.renders.intake}(images)<belongs_to_page>
@@ -13,50 +12,10 @@ expression = #>midjourney_design_concepts[prime]{own_art.renders.intake}(images)
 operation = "prime"
 fixity = "tending"
 
-intent: .{
- goal = `Use Midjourney as an inspiration and concept-sketching tool for focused UX directions, then translate the best ideas into repo-native CSS, HTML semantics, image treatments, behavior notes, and .spw inspection notes. The output should be design direction and interaction personality, not unfiltered generated-image decoration. The site should keep feeling authored by Spwashi. Midjourney can help discover palettes, materials, spatial metaphors, behavior metaphors, and visual motifs, but implementation should remain deliberate, accessible, and maintainable.`
- owner = `midjourney-design-concepts`
- kind = `plan`
- bucket = `canonical_tracks`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "canonical_tracks"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `UX concept studies and asset promotion — inspiration workflow with explicit promotion rules.`
- concepts = #[
-  `concept-study`,
-  `asset-promotion`,
-  `animation-reference`,
-  `unsorted-pipeline`,
-  `design-experiments`,
- ][reg=set]
- surfaces = #[
-  `design/experiments/`,
-  `public/images/`,
-  `00.unsorted/`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Sketchbook energy — studies stay studies until promoted.`
- accuracy = `Workflow documented; not every study has a promotion path.`
- direction = `Promote one study asset with image-naming-magic conventions.`
- inspiration = `Visual curiosity feeds the public site, not just the experiments folder.`
- alignment = `style-image-cohesion, unsorted-image-rollout`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @plan_color_motion: ~"../color-motion/index.spw"
 @raw: `public/images/renders/_raw/ (gitignored: session zips unpack here locally, so no clean checkout has it)`
@@ -67,63 +26,144 @@ intent: .{
 @illustrations: ~"../../../public/images/assets/illustrations/"
 @motifs: ~"../../../public/images/assets/motifs/"
 @home: ~"../../../public/images/routes/home/"
+@design_experiments: ~"../../../design/experiments/index.html"
+@public_images: ~"../../../public/images/README.md"
+@image_provenance_js: ~"../../../public/js/runtime/expression/image-provenance.js"
+@image_review: ~"../../../.spw/caches/image-review-2026-09.spw"
+@asset_management: ~"../../../.spw/conventions/asset-management.spw"
+
+intent: .{
+  owner = #midjourney_design_concepts
+  kind = #!plan
+  bucket = #!canonical_tracks
+  artifacts = { @plan, @image_provenance_js, @asset_management }
+  goal = { creator_scan, render_study } ~> sidecar & single_placement<belongs_to_page>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = #!pragmatics
+  phase = #!tending
+  memory = #!hot
+  bucket = #!canonical_tracks
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = creator_hand[leads] ~ render_study[input] ~> promoted_asset<sidecar_and_placement>
+  concepts = { concept_study, asset_promotion, animation_reference, unsorted_pipeline, design_experiments }
+  surfaces = { @design_experiments, @public_images, @unsorted_curation, @raw_2x2 }
+  fixity = #!tending
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!sketchbook ~ "studies stay studies until promoted"
+  accuracy = { @image_provenance_js, @image_review } & ~?(unpromoted_studies)
+  direction = study_asset[image_naming_magic] ~> promoted_route_asset
+  inspiration = "visual curiosity feeds public routes, not only experiments"
+  alignment = { #style_image_cohesion, #unsorted_image_rollout, @plan_color_motion }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- plan_color_motion = @plan_color_motion
- raw = @raw
- raw_2x2 = @raw_2x2
- unsorted_curation = @unsorted_curation
- 2026_03_10_favicon_study = @2026_03_10_favicon_study
- papergami = @papergami
- illustrations = @illustrations
- motifs = @motifs
- home = @home
+  plan = @plan
+  plan_color_motion = @plan_color_motion
+  raw = @raw
+  raw_2x2 = @raw_2x2
+  unsorted_curation = @unsorted_curation
+  2026_03_10_favicon_study = @2026_03_10_favicon_study
+  papergami = @papergami
+  illustrations = @illustrations
+  motifs = @motifs
+  home = @home
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"connection_points"{
- related_plans = #[
-  `color-motion`,
- ][reg=set]
+  related_plans = { @plan_color_motion }
 }[reg=facet]
 
 ^"review_disposition"{
- reviewed = `2026-07-12`
- disposition = `rework`
- note = `rework as a reference-assignment workflow`
- rescope = `required`
- status = `active`
+  reviewed = "2026-07-12"
+  disposition = #!rework
+  note = #reference_assignment_workflow
+  rescope = #!required
+  status = #!active
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-midjourney_design_concepts-001"
- layer = "pragmatic"
- hypothesis = `Use Midjourney as an inspiration and concept-sketching tool for focused UX directions, then translate the best ideas into repo-native CSS, HTML semantics, image treatments, behavior notes, and .spw inspection notes. The output should be design direction and interaction personality, not unfiltered generated-image decoration. The site should keep feeling authored by Spwashi. Midjourney can help discover palettes, materials, spatial metaphors, behavior metaphors, and visual motifs, but implementation should remain deliberate, accessible, and maintainable.`
- spec_ref = ~"./PLAN.md"
- impl_ref = `public/images/renders/_raw/ (gitignored, local only)`
- probe_ref = `Target route at mobile and desktop widths.`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/images/renders/_raw/ unchanged or untested.`
- status = "active"
+  claim_id = "plan-midjourney_design_concepts-001"
+  layer = "pragmatic"
+  expression = { *original, ~generated } ~> sidecar & placement<belongs_to_page>
+  hypothesis = "Creator scans lead while promoted Midjourney studies enter only through a sidecar, provenance tag, and page-bound placement."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../public/js/runtime/expression/image-provenance.js"
+  probe_ref = `npm run images:provenance -- --check`
+  falsification = "Promoted assets lack provenance sidecars, manifests walk gitignored _raw directories, or unplaced renders decorate public routes."
+  status = "active"
 }[reg=facet]
 
-validation: #[
- `Target route at mobile and desktop widths.`,
- `/design/catalog/ for image references and sidecars.`,
- `Light, dark, and reduced-motion modes when the concept affects CSS.`,
-][reg=set]
+^"image_intake_algebra"{
+  ~#with: @scholarly_utilization
+  provenance_split = *scan[original] ~ ~render[generated]
+  promotion_gate = raw_study ~> { sidecar; registry_entry; route_placement } ~> public_asset
+  reading_lineage = midjourney_reading ~ source_scan ~> traceable_origin
+  manifest_hygiene = image_manifest & ~!(gitignored_raw_paths)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does midjourney-design-concepts own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of midjourney-design-concepts?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for midjourney-design-concepts?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether midjourney-design-concepts still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"measurements"{
+  %cauldron_html_hosts {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_cauldron (2026-11-06)"
+    value = 13
+    unit = "HTML files"
+  }
+  %session_7_renders {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_mark (2026-11-06)"
+    value = 4
+    unit = "PNGs in _raw/2026-09-28-session-7"
+  }
+  %primes_scanned_master {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-05)"
+    value = 67
+    unit = "of 67 primes sidecars recording scanned master"
+  }
+  %illustrations_renders {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-05)"
+    value = 19
+    unit = "of 19 illustrations sidecars recording renders"
+  }
+  %routes_sidecar_count {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-06)"
+    value = 0
+    unit = "sidecars across 72 routes/ files"
+  }
+  %home_sidecar_count {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-06)"
+    value = 0
+    unit = "sidecars across 38 home/ files"
+  }
+  %scan_sidecar_total {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-06)"
+    value = 238
+    unit = "sidecars carrying scan: (237 six-family scans + 1 collectible)"
+  }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Use Midjourney as an inspiration and concept-sketching tool for focused UX directions, then translate the best ideas into repo-native CSS,…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  i1 = creator_art[leads] & render_study[requires_page_reason]
+  i2 = public_asset ~> @image_provenance_js[verified]
+  i3 = @asset_management[staging] & ~!(tracked_raw_zips)
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run images:provenance" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_midjourney_design_concepts_cauldron
 ?["Two things are called a cauldron: the Media Cauldron on /play/ and the memory-garden cauldron in the footer. Should one be renamed?"]{

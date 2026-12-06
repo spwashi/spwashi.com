@@ -6,6 +6,7 @@
 #>plan_folio_worktable_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>folio_worktable[prime]{week.calendar.primes}(folios)<soil>
@@ -14,37 +15,26 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Status 2026-10-10. Landed: the release shelf (b9a81219), the request card at #folio-request, the primes demo (bd5d81e2) and the calendar demo (aada64e6). Next: the creator reviews /design/experiments/folios/calendar/ in a browser. It lays out October in scan order, so the review is worth most before the month ends. Still the creator's calls: the primes demo, prices and shipping, and the first card request. The weekly five runs through npm run folio:highres:rotate.`
- owner = `folio-worktable`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | minting.spw | index.spw`
+ owner = #<folio_worktable>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @minting }
+ goal = { release_shelf, request_card, primes_demo, calendar_demo } ~> weekly_five<folio_studies>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Folio studies and readings: the release shelf, the request card, the primes and calendar demos, and the weekly five; the creator's own art, which the image plan now wants on more pages.`
- concepts = #[
-  `folio`,
-  `scan`,
-  `release shelf`,
-  `request card`,
-  `weekly five`,
- ][reg=set]
- surfaces = #[
-  `scripts/tests/engagement-features.test.mjs`,
-  `images/renders/_raw/folio-scans-2026-09-26/`,
-  `images/assets/folios/`,
-  `.spw/surfaces/folio-archive/release-2026-09-26.spw`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = folio_scans & reading_demos ~> shelf[october]{ request_card, weekly_five }
+ concepts = { folio, scan, release_shelf, request_card, weekly_five }
+ surfaces = { @engagement_features_test, @folios, @release_2026_09_26, @release_2026_09_28, @seed_card }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -62,6 +52,7 @@ intent: .{
 @promo_wonder_cycle: ~"../../../public/data/promo-wonder-cycle.json"
 @copy_hypermedia_key_2026_09: ~"../../../.spw/caches/copy-hypermedia-key-2026-09.spw"
 @seed_card: ~"../../../public/js/modules/cards/seed-card.js"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
@@ -78,27 +69,36 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
+ caches = { @promo_wonder_cycle, @copy_hypermedia_key_2026_09 }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-folio_worktable-001"
  layer = "pragmatic"
- hypothesis = `Status 2026-10-10. Landed: the release shelf (b9a81219), the request card at #folio-request, the primes demo (bd5d81e2) and the calendar demo (aada64e6). Next: the creator reviews /design/experiments/folios/calendar/ in a browser. It lays out October in scan order, so the review is worth most before the month ends. Still the creator's calls: the primes demo, prices and shipping, and the first card request. The weekly five runs through npm run folio:highres:rotate.`
+ expression = { @release_2026_09_26, @release_2026_09_28 } ~> folio_shelf & @seed_card ~> request_card
+ hypothesis = "Folio release shelves, the request card, and the weekly five rotation stay grounded in verified scan manifests and engagement tests."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../scripts/tests/engagement-features.test.mjs"
- probe_ref = `rg 'folio-worktable' .agents/plans/folio-worktable`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../scripts/tests/engagement-features.test.mjs unchanged or untested.`
+ probe_ref = `npm run audit:folio-highres && npm run audit:plans -- --slug=folio-worktable --check`
+ falsification = "Folio release manifests drift from public/images/assets/folios/ or engagement-feature tests fail."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does folio-worktable own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of folio-worktable?`, see = @index }[reg=facet],
-][reg=set]
+^"folio_algebra"{
+ ~#with: @scholarly_utilization
+ scan_pipeline = @folio_scans_2026_09_26 ~> @folios ~> { @release_2026_09_26; @release_2026_09_28 }
+ study_routes = { oct_calendar; primes_walk } ~> @seed_card[folio_request]
+ weekly_rotation = @folios ~> !run{ "npm run folio:highres:rotate" } ~> weekly_five
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Status 2026-10-10. Landed: the release shelf (b9a81219), the request card at #folio-request, the primes demo (bd5d81e2) and the calendar…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+ i1 = @folio_scans_2026_09_26 & gitignored_source ~> @folios<published_only>
+ i2 = creator_gate ~> { primes_demo, pricing_shipping, first_card_request }
+}
+
+^"validation"{
+ v1 = !run{ "npm run audit:folio-highres" }
+ v2 = !run{ "npm run test:engagement" }
+ v3 = !run{ "npm run check:local" }
+}

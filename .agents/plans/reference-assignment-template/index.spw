@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep as the mentee owner; one brief is filled in (living-term-home) and waits for a mentee, and two calls are the creator's (word lists, ladder cascade).
 # Plan Index — Reference Assignment Template
-#
-# Turn site references into small UX improvements or reversible experiments.
 
 #>plan_reference_assignment_template_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>reference_assignment_template[prime]{brief.mentee}(practice)<first_brief>
@@ -13,83 +12,106 @@ expression = #>reference_assignment_template[prime]{brief.mentee}(practice)<firs
 operation = "prime"
 fixity = "tending"
 
-intent: .{
- goal = `Turn site references into small UX improvements or reversible experiments.`
- owner = `reference-assignment-template`
- kind = `plan`
- bucket = `canonical_tracks`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "canonical_tracks"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Intern-sized briefs — one UX question, one component, one validation path.`
- concepts = #[
-  `reference-brief`,
-  `component-specimen`,
-  `validation-path`,
-  `intern-scale`,
-  `design-catalog`,
- ][reg=set]
- surfaces = #[
-  `design/catalog/`,
-  `design/components/`,
-  `.agents/plans/reference-assignment-template/`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Mentor brief — kind, bounded, falsifiable.`
- accuracy = `Template and one filled brief (living-term-home) exist; no brief has a result note yet.`
- direction = `Publish one fresh assignment against a live route component.`
- inspiration = `New contributors ship proof, not plans.`
- alignment = `site-starter-component-kit, css-architecture-readability`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @wip: ~"./wip.spw"
 @living_terms: ~"../../../.spw/caches/living-terms-2026-09.spw"
 @module_registry_ts: ~"../../../public/ts/module-registry.ts"
 @site_settings: ~"../../../public/js/kernel/site-settings.js"
 @bundling_plan: ~"../site-starter-component-kit/BUNDLING.md"
+@design_catalog: ~"../../../design/catalog/"
+@design_components: ~"../../../design/components/"
+
+intent: .{
+  owner = #reference_assignment_template
+  kind = #!plan
+  bucket = #!canonical_tracks
+  artifacts = { @plan, @wip }
+  goal = { site_reference, mentee_brief } ~> reversible_experiment<validated_component>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, tending }
+  layer = #!pragmatics
+  phase = #!tending
+  memory = #!hot
+  bucket = #!canonical_tracks
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = { ux_question, one_component, one_validation } ~> mentee_brief<bounded>
+  concepts = { reference_brief, component_specimen, validation_path, intern_scale, design_catalog }
+  surfaces = { @design_catalog, @design_components, @plan }
+  fixity = #!tending
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!mentor_brief ~ "kind, bounded, falsifiable"
+  accuracy = @living_terms[brief_ready] & ~?(result_note)
+  direction = live_route_component ~> fresh_assignment<shipped_proof>
+  inspiration = "new contributors ship proof, not plans"
+  alignment = { #site_starter_component_kit, #css_architecture_readability }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
+  plan = @plan
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-reference_assignment_template-001"
- layer = "pragmatic"
- hypothesis = `Turn site references into small UX improvements or reversible experiments.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"./PLAN.md"
- probe_ref = `rg 'reference-assignment-template' .agents/plans/reference-assignment-template`
- falsification = `A patch cannot satisfy the public goal while leaving ./PLAN.md unchanged or untested.`
- status = "active"
+  claim_id = "plan-reference_assignment_template-001"
+  layer = "pragmatic"
+  expression = site_reference ~> bounded_brief{ question, specimen, probe } ~> proof
+  hypothesis = "Bounding mentee briefs to one UX question, one component specimen, and one falsifiable check ships reversible improvements without plan sprawl."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"./PLAN.md"
+  probe_ref = `npm run audit:plans -- --slug=reference-assignment-template --check && ls public/ts`
+  falsification = "A filled assignment brief lacks a concrete target surface, a sensory or typed ladder rung, or a runnable verification command."
+  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does reference-assignment-template own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of reference-assignment-template?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for reference-assignment-template?`, see = @index#plan_refinement }[reg=facet],
-][reg=set]
+^"assignment_algebra"{
+  ~#with: @scholarly_utilization
+  brief_envelope = { ux_question; component_specimen; validation_probe } ~> mentee_result
+  sensory_axes = { material, motion, light, math_handle } ~> brief_voice
+  ladder_climb = js_module ~> typed_contract<@module_registry_ts> ~> runtime_consumer
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Turn site references into small UX improvements or reversible experiments.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"measurements"{
+  %sensory_prompt_axes {
+    kind = "objective"
+    source = "wonder_reference_assignment_word_lists"
+    value = 4
+    unit = "axes (Material, Motion, Light, Math handle)"
+  }
+  %settings_js_files {
+    kind = "objective"
+    source = "wonder_reference_assignment_ladder_cascade"
+    value = 3
+    unit = "site-settings*.js files"
+  }
+  %settings_runtime_importers {
+    kind = "objective"
+    source = "wonder_reference_assignment_ladder_cascade"
+    value = 22
+    unit = "runtime files importing site-settings*.js"
+  }
+}[reg=facet]
+
+^"invariants"{
+  i1 = mentee_brief ~> { single_component; single_validation_path }
+  i2 = sensory_hook_or_ladder_rung ~> reversible_experiment
+  i3 = @plan[brief] ~> result_note<on_close>
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run audit:plans -- --slug=reference-assignment-template --check" }
+  !run{ "npm run typecheck" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_reference_assignment_word_lists
 ?["Should a mentee receive the sensory word lists and the math-to-recipe ladder as given, or derive their own set before the first brief?"]{

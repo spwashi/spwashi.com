@@ -17,47 +17,34 @@ operation = "audit"
 fixity = "experimental"
 
 intent: .{
- goal = `Audit spwashi.com and peer-kit components as biological clusters and anatomical organs in expressive Spw notation — measuring CSS soil, canopy shading, brace/chip charge metabolism, and decomposer debt to drive language evolution and workbench/editor plugin refinements.`
- owner = `component-cluster-biology-audit`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #component_cluster_biology_audit
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan }
+ goal = { @component_biome, @collectible_typographic_ecology } ~> #>biology_algebra & @plugin_ecology
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "observation | auditing | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "inquiry"
- memory_tier = "warm"
- bucket = "active_backlog"
+ practice = { observation, auditing, tending }
+ layer = { semantics, pragmatics }
+ phase = #!inquiry
+ memory = #!warm
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Components operate as biological guilds (soil, canopy, charge exchange, decomposers) governed by anatomical slots, orthogonal brace materials, and room-free typography; modeling them in Spw turns passive component docs into checkable contracts for reader-health and partial-compilation plugins.`
- concepts = #[
-  `component-guild-biology`,
-  `slot-anatomy`,
-  `brace-aperture-materials`,
-  `glyph-room-stability`,
-  `decomposer-debt`,
-  `fail-closed-readers`,
- ][reg=set]
- surfaces = #[
-  `public/css/`,
-  `public/js/`,
-  `workers/lib/`,
-  `.spw/conventions/component-biome.spw`,
-  `.spw/caches/collectible-chip-typographic-ecology-2026-12.spw`,
- ][reg=set]
- fixity_tier = `experimental`
+ thesis = components[guild]{ soil & canopy & decomposer } ~> %measure{ glyph_room, reader_health }
+ concepts = { component_guild_biology, slot_anatomy, brace_aperture_materials, glyph_room_stability, decomposer_debt, fail_closed_readers }
+ surfaces = { @public_css, @public_js, @workers_lib, @component_biome, @collectible_typographic_ecology }
+ fixity = #!experimental
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Anatomical and sensor-backed — every biological metaphor maps directly to a measurable DOM selector, CSS token, JS writer, or germ still.`
- accuracy = `Planning phase only (2026-12-06); C1 guild census has not been precipitated yet.`
- direction = `Run C1 across component selectors, writers, braces, and operator-CSS, then author C2 biological specimens.`
- inspiration = `When a component's Spw declaration names its soil, canopy, charge loop, and readers, the workbench itself can verify that no organ starves or leaks.`
- alignment = `page-cluster-ontology-audit (strictly separate seam), component-region-personality, site-starter-component-kit, component-biome, operator-typography`
+ tone = #!anatomical & ~#probe
+ accuracy = #!planning_only & ~!(C1_precipitated)
+ direction = { C1; C2; C4 } ~> { @component_biome, @upstream_recommendations }
+ inspiration = component[soil, canopy, charge, readers] ~> %verify{ no_starve, no_leak }
+ alignment = { @plan_page_cluster_ontology_audit, @plan_component_region_personality, @plan_site_starter_component_kit, @component_biome, @operator_typography }
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
@@ -77,6 +64,9 @@ intent: .{
 @plugin_ecology: ~"../../../.spw/caches/plugin-ecology-improvements-2026-11.spw"
 @scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
+@public_css: ~"../../../public/css"
+@public_js: ~"../../../public/js"
+@workers_lib: ~"../../../workers/lib"
 
 dispatch: .{
  plan = @plan
@@ -96,33 +86,24 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `component_biome` ; path = `.spw/conventions/component-biome.spw` }[reg=facet],
-  .{ label = `component_ecology_theory` ; path = `.spw/caches/component-ecology-theory-2026-11.spw` }[reg=facet],
-  .{ label = `operator_typography` ; path = `.spw/language/operator-typography.spw` }[reg=facet],
-  .{ label = `plugin_ecology` ; path = `.spw/caches/plugin-ecology-improvements-2026-11.spw` }[reg=facet],
- ][reg=set]
- rule = `Ground every biological claim in measured CSS/JS/germ receipts — never metaphor without a probe.`
+ local_research = { @component_biome, @component_ecology_theory, @operator_typography, @plugin_ecology }
+ boundary = sensor_backed_only & ~!(unprobed_metaphor)
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `component-region-personality`
- related_plans = #[
-  @plan_page_cluster_ontology_audit,
-  @plan_component_region_personality,
-  @plan_site_starter_component_kit,
- ][reg=set]
+ owner_rail = #component_region_personality
+ related_plans = { @plan_page_cluster_ontology_audit, @plan_component_region_personality, @plan_site_starter_component_kit }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-component_cluster_biology_audit-001"
  layer = "pragmatic"
  expression = components[biology]{ soil & canopy & decomposer } ~> %measure{ reader_health }
- hypothesis = `Auditing component clusters through a biological Spw contract (soil, canopy, charge metabolism, decomposers, glyph-room) catches orphaned writers/tokens/selectors and defines exact requirements for workbench reader-health and partial-compilation plugins.`
+ hypothesis = "Auditing components as biological guilds (soil, canopy, decomposers, glyph-room) catches orphan writers and defines workbench reader-health checks."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/conventions/component-biome.spw"
- probe_ref = `npm run audit:plans -- --slug=component-cluster-biology-audit --check && npm run audit:module-selectors && npm run audit:operator-controls`
- falsification = `Biological specimens cannot map back to concrete CSS selectors, JS writers, or germ receipts, or they overlap page-level route-habitat audits.`
+ probe_ref = "npm run audit:plans -- --slug=component-cluster-biology-audit --check && npm run audit:module-selectors && npm run audit:operator-controls"
+ falsification = "Biological specimens fail to map to concrete CSS selectors, JS writers, or germ receipts, or overlap route-level audits."
  status = "active"
 }[reg=facet]
 
@@ -154,17 +135,11 @@ dispatch: .{
  }
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `How are component biological guilds separated from page ontologies?`, see = @plan }[reg=facet],
- .{ ask = `Which typographic and brace laws constrain component clusters?`, see = @collectible_typographic_ecology }[reg=facet],
- .{ ask = `How do component reader-health checks feed workbench plugins?`, see = @plugin_ecology }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Component biology owns slot anatomy, CSS soil, canopy shading, brace/chip charge metabolism, glyph-room stability, and decomposer debt — never route-level IA.`,
- `No new data-spw-* family; reuse existing attributes and retire orphaned writers.`,
- `Workbench compiler and plugin proposals stay in upstream-workbench-recommendations.spw, never forked into site scripts.`,
-][reg=set]
+^"invariants"{
+ i1 = component_biology[owns]{ slot_anatomy, soil, canopy, charge_metabolism, glyph_room, decomposer_debt } & ~!(route_ia)
+ i2 = ~!(new_data_spw_family) & { reuse_attrs; retire_orphan_writers }
+ i3 = { compiler_ask, plugin_ask } ~> @upstream_recommendations & ~!(local_grammar_fork)
+}[reg=facet]
 
 # ── Wonders: Language Evolution, Partial Compilation & Plugins ─────────
 
@@ -204,8 +179,8 @@ invariants: #[
   $%[lsp.cssSelectorDiagnostics, lsp.multiWriterAlerts, lsp.glyphRoomWarnings]
 }
 
-validation = #[
- `npm run audit:plans -- --slug=component-cluster-biology-audit --check`,
- `npm run spw:integrity`,
- `npm run wonder -- --surface component-cluster-biology-audit`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=component-cluster-biology-audit --check" }
+ !run{ "npm run spw:integrity" }
+ !run{ "npm run wonder -- --surface component-cluster-biology-audit" }
+}[reg=facet]

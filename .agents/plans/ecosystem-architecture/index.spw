@@ -6,6 +6,7 @@
 #>plan_ecosystem_architecture_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>ecosystem_architecture[prime]{peer_kit.carries.releases}(cluster)<one_paint>
@@ -14,37 +15,26 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Status 2026-11-06. A ranked route through the CSS and runtime owner plans, chosen by what each move is worth beyond one page, then the phase that spends it: spw.quest as a playground for constructs and specimens (slices G–I in [spw-quest](../spw-quest/PLAN.md)). S0 to S3 and S6 landed on 2026-10-25 (Landed, below). G is live since the 2026-11-05 deploy (spw-quest Status). Since then the owned paths moved once: `expression-query.js` reads a brace pair as its slot in either order (5e3461bc, spw-quest L), which the instrument in What travels now carries. This plan owns the ranking, the list of what may travel, and S6. Next: S4a, one paint for the site and the quest, once the creator answers the first-portable wonder. S5 (the cascade) and the playground's look also wait on the creator.`
- owner = `ecosystem-architecture`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #<ecosystem_architecture>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @lore_land_support, @lore_land_plans }
+ goal = { s0_s3_s6_g; s4a_one_paint; s4c_gesture_measure } ~> cluster[peer_kit]{ spw_quest, factshift_center }<roundtrip>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Rank site work by what it is worth beyond one page (peers, adoption, the codebase as an asset, risk), then spend it on spw.quest as a playground where Spw's constructs are read, compared and watched changing.`
- concepts = #[
-  `ranking`,
-  `peer-kit`,
-  `instrument`,
-  `specimen-shelf`,
-  `cascade`,
- ][reg=set]
- surfaces = #[
-  `css/`,
-  `scripts/ts/css-manifest.mts`,
-  `js/`,
-  `js/kernel/operator-detection.js`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = cross_page_value & peer_kit ~> spw_quest[playground]{ construct, specimen }
+ concepts = { ranking, peer_kit, instrument, specimen_shelf, cascade }
+ surfaces = { @css, @css_manifest, @js, @operator_detection }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -52,6 +42,7 @@ intent: .{
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
 @css: ~"../../../public/css/"
 @css_manifest: ~"../../../scripts/ts/css-manifest.mts"
 @js: ~"../../../public/js/"
@@ -69,6 +60,7 @@ intent: .{
 @ecosystem_audit: ~"../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw"
 @roundtrip_cache: ~"../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw"
 @aperture_cache: ~"../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
@@ -86,38 +78,64 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
+ related_plans = { @planes_plan, #spw_quest }
+ caches = { @ecosystem_clusters, @cognition, @roundtrip_cache, @aperture_cache }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-ecosystem_architecture-001"
  layer = "pragmatic"
- hypothesis = `A move that a peer or spw.quest consumes is worth more than one that pays a single page, so the instrument that already has a consumer travels first.`
+ expression = peer_instrument ~> spw_quest & cluster_peers ~> %measure{ cross_site_adoption }
+ hypothesis = "Work consumed by a peer worker or spw.quest outranks single-page polish, so shared instruments travel through the peer kit first."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/css/"
- probe_ref = `npm run build:peer-kit -- --check`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/css/ unchanged or untested.`
+ probe_ref = `npm run build:peer-kit -- --check && npm run check:workers`
+ falsification = "Peer workers duplicate CSS/JS tables locally or peer-kit checks fail to match shared tokens and descriptors."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `npm run check:local for every slice.`,
- `npm run check:workers and npm run build:peer-kit -- --check for S4 and the quest.`,
- `npm run audit:layer-flip for S5.`,
- `npm run css:payload before and after any slice that moves CSS.`,
-][reg=set]
+^"ecosystem_algebra"{
+ ~#with: @scholarly_utilization
+ roundtrip_leg = spwashi_com@hub ~> spw_quest@pivot ~> factshift_center@canvas ~> spwashi_com@bundle
+ travel_priority = { @core, @fonts, @operator_detection } ~> peer_kit[manifest]{ spw_quest, lore_land }
+ archival_triad = factshift_center[seconds] ~ spwashi_com[shelf] ~ spw_quest[address]
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does ecosystem-architecture own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of ecosystem-architecture?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether ecosystem-architecture still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"measurements"{
+ %peer_kit_workers {
+  kind = "objective"
+  source = "wonder_ecosystem_lore_land_support (build:peer-kit)"
+  value = 6
+  unit = "workers"
+ }
+ %lore_land_operator_tables {
+  kind = "objective"
+  source = "wonder_ecosystem_lore_land_support (2026-11-08 probe)"
+  value = 4
+  unit = "duplicated operator tables"
+ }
+ %lore_land_line_readers {
+  kind = "objective"
+  source = "wonder_ecosystem_lore_land_support (2026-11-08 probe)"
+  value = 6
+  unit = "duplicated line readers"
+ }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: the ranking, the list of what may travel, and S6; every other slice names its owner plan.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+ i1 = peer_kit ~> { @core, @fonts } & single_source_of_truth
+ i2 = spw_quest ~ factshift_center ~> spwashi_com@shelf
+ i3 = @lore_land_support ~> serve_plans & ~!(write_remote_repo)
+}
+
+^"validation"{
+ v1 = !run{ "npm run check:local" }
+ v2 = !run{ "npm run check:workers" }
+ v3 = !run{ "npm run build:peer-kit -- --check" }
+ v4 = !run{ "npm run audit:layer-flip" }
+ v5 = !run{ "npm run css:payload" }
+}
 
 
 #>wonder_ecosystem_what_travels

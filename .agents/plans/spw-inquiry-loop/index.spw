@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep: the loop runs and has not run since 2026-10-27; next is answering what a decision or commit settled, then prefix sigils in the query reader.
 # Plan Index — spw-inquiry-loop
-#
-# A question carries a probe, the probe runs, and the answer lands beside its receipt; plans see when a concept they cite has moved.
 
 #>plan_spw_inquiry_loop_index
 #:index #!plan
 #:operation #!contract
+#:fixity #!stable
 #:layer #!pragmatics
 
 expression = #>spw_inquiry_loop[contract]{probe.answer.refactor}(wonders)<settled_question>
@@ -13,51 +12,10 @@ expression = #>spw_inquiry_loop[contract]{probe.answer.refactor}(wonders)<settle
 operation = "contract"
 fixity = "stable"
 
-intent: .{
- goal = `A question carries a probe, the probe runs, and the answer lands beside its receipt, so the site's questions and claims move on evidence and the plans that cite a concept see when it moves. Every Spw capability the site leans on has a contract name, a consumer here and a receipt (capabilities.spw). The parser's arrival in the site, Phase 4, stays here.`
- owner = `spw-inquiry-loop`
- kind = `plan`
- bucket = `semantic_rails`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "tending"
- memory_tier = "warm"
- bucket = "semantic_rails"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Close the loop from question to probe to answer to receipt, keep a ledger of the capabilities it runs on, and let a plan see when a concept it cites has moved.`
- concepts = #[
-  `inquiry-loop`,
-  `probe-receipt`,
-  `capability-contract`,
-  `cross-plan-reference`,
-  `operator-grammar`,
- ][reg=set]
- surfaces = #[
-  `scripts/wonder.mjs`,
-  `.spw/reviews/upstream-workbench-recommendations/capabilities.spw`,
-  `.spw/language/v04/roadmap.spw`,
-  `npm run wonder -- --contour`,
- ][reg=set]
- fixity_tier = `stable`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Grammar and evidence — precise, dated, receipt first.`
- accuracy = `The pillars are history (roadmap.spw, reevaluation_2026_10_27). The first inquiry.loop/1 slice runs read-only probes and keeps receipts; five wonders are answered, each by the creator's word (contour, 2026-11-06).`
- direction = `Answer what a run settles before adding marks; then let plans see when a concept they cite has moved. The CLI manual's machine form is help --json; wonder_plan_help_json keeps that upstream of this plan.`
- inspiration = `Language disputes resolve through codex, not ad hoc renames.`
- alignment = `spw-metaphysical-language, ecosystem-architecture, agent-optimization`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @v04: ~"../../../.spw/language/v04/"
 @topics_software_spw_index_html: ~"../../../topics/software/spw/index.html"
@@ -71,81 +29,126 @@ intent: .{
 @readable_by_tooling: ~"../../../.spw/caches/spw-readable-by-tooling-2026-09.spw"
 @workbench_report: ~"../../../.spw/workbench-report.spw"
 @plan_spw_architecture_ecology: ~"../archive/spw-architecture-ecology/index.spw"
+@plan_agent_optimization: ~"../agent-optimization/index.spw"
+@plan_agentic_dev_contracts: ~"../agentic-dev-contracts/index.spw"
 @upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
+@wonder_script: ~"../../../scripts/wonder.mjs"
+@capabilities: ~"../../../.spw/reviews/upstream-workbench-recommendations/capabilities.spw"
+@roadmap: ~"../../../.spw/language/v04/roadmap.spw"
+@expression_query: ~"../../../public/js/semantic/expression-query.js"
+@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
+@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+
+intent: .{
+  owner = #spw_inquiry_loop
+  kind = #!plan
+  bucket = #!semantic_rails
+  artifacts = { @plan, @wonder_script, @capabilities, @roadmap, @expression_query }
+  goal = ?wonder ~> !probe ~> receipt ~> ~#answer<settled_question>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!warm
+  bucket = #!semantic_rails
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = ?question ~> !probe ~> ~#answer & receipt & @capabilities<concept_visibility>
+  concepts = { inquiry_loop, probe_receipt, capability_contract, cross_plan_reference, operator_grammar }
+  surfaces = { @wonder_script, @capabilities, @roadmap, @expression_query }
+  fixity = #!stable
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!codex_evidence ~ "precise, dated, receipt first"
+  accuracy = @roadmap[history] & @wonder_script[read_only_probes]
+  direction = { settle_answered_wonders; prefix_sigils_in_query } ~ @upstream_recommendations[help_json]
+  inspiration = "language disputes resolve through codex, not ad hoc renames"
+  alignment = { #spw_metaphysical_language, #ecosystem_architecture, @plan_agent_optimization }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- v04 = @v04
- topics_software_spw_index_html = @topics_software_spw_index_html
- spw_index_spw = @spw_index_spw
- site = @site
- spw_conventions_index_spw = @spw_conventions_index_spw
- pillars = @pillars
- spw_language_v04_index_spw = @spw_language_v04_index_spw
- workbench = @workbench
+  plan = @plan
+  v04 = @v04
+  topics_software_spw_index_html = @topics_software_spw_index_html
+  spw_index_spw = @spw_index_spw
+  site = @site
+  spw_conventions_index_spw = @spw_conventions_index_spw
+  pillars = @pillars
+  spw_language_v04_index_spw = @spw_language_v04_index_spw
+  workbench = @workbench
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `plan_ecology_semantics` ; path = `.spw/audits/plan-ecology-semantics-2026-07.spw` }[reg=facet],
-  .{ label = `commit_skill_induction` ; path = `.spw/audits/commit-skill-induction-2026-07/index.spw` }[reg=facet],
-  .{ label = `spw_architecture_ecology` ; path = `.spw/conventions/spw-architecture-ecology.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+  audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
+  conventions = { @spw_architecture_ecology }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `self`
- related_plans = #[
-  `spw-architecture-ecology`,
-  `agent-optimization`,
-  `agentic-dev-contracts`,
-  `language-ladder-runtime-instrumentation`,
- ][reg=set]
+  owner_rail = #self
+  related_plans = { @plan_spw_architecture_ecology, @plan_agent_optimization, @plan_agentic_dev_contracts, #language_ladder_runtime_instrumentation }
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-spw_language_v04-001"
- layer = "pragmatic"
- hypothesis = `A question carries a probe, the probe runs, and the answer lands beside its receipt, so the site's questions and claims move on evidence and the plans that cite a concept see when it moves. Every Spw capability the site leans on has a contract name, a consumer here and a receipt (capabilities.spw). The parser's arrival in the site, Phase 4, stays here.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../scripts/wonder.mjs"
- probe_ref = `npm run -s wonder -- --contour | grep -E '^(lifecycle|marks)'`
- falsification = `The loop does not hold if a wonder reads as answered with no run or reading beside it, or if a run writes its own verdict.`
- status = "active"
+  claim_id = "plan-spw_language_v04-001"
+  layer = "pragmatic"
+  expression = wonder[?] ~> !probe ~> receipt ~> ~#answer<settled>
+  hypothesis = "Pairing every open wonder with a runnable probe and dated receipt keeps language claims falsifiable and exposes concept drift across plans."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../scripts/wonder.mjs"
+  probe_ref = `npm run -s wonder -- --contour && node --test scripts/tests/wonder-lifecycle.test.mjs`
+  falsification = "A wonder reads as answered with no run or reading beside it, or a probe script writes its own verdict."
+  status = "active"
 }[reg=facet]
 
-next_action: .{
- step = `Answer the wonders a decision or a commit settled, each ~#answer citing it; then prefix sigils in parseExpressionQuery, with the seven prefix-led route expressions as fixtures.`
+^"inquiry_algebra"{
+  ~#with: @scholarly_utilization
+  inquiry_cycle = ?(wonder) ~> ~#expect ~> !probe ~> %receipt ~> reader@verdict{ ~#answer }
+  capability_binding = site_feature ~> @capabilities[contract] & consumer & receipt
+  query_slice = prefix_sigils@expression_query ~> parsed_slot_match<seven_route_fixtures>
+  verdict_guard = !probe[proposes] & ~!(self_written_answer)
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope: .agents/plans/spw-inquiry-loop/, scripts/wonder.mjs, capabilities.spw, the roadmap and its reevaluation under .spw/language/v04/, the expression-query prefix slice, and the in-site parser (Phase 4).`,
-  `-`,
- ][reg=set]
+^"measurements"{
+  %answered_wonders_contour {
+    kind = "objective"
+    source = "plan_refinement (wonder --contour, 2026-11-06)"
+    value = 5
+    unit = "wonders answered by creator word"
+  }
+  %prefix_led_route_fixtures {
+    kind = "objective"
+    source = "wonder_spw_inquiry_loop_trailing_probe"
+    value = 7
+    unit = "prefix-led route expression fixtures"
+  }
 }[reg=facet]
 
-validation: #[
- `git diff --check`,
- `node --test scripts/tests/wonder-lifecycle.test.mjs`,
- `npm run wonder -- --contour`,
- `rg -n 'id="language-evolution-v04"' topics/software/spw/index.html`,
- `.spw/language/v04/index.spw dispatch resolves every pillar path`,
-][reg=set]
+^"next_action"{
+  step = { ~#answer[cite_decision_or_commit]; @expression_query[prefix_sigils] }
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does spw-inquiry-loop own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of spw-inquiry-loop?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for spw-inquiry-loop?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether spw-inquiry-loop still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"scope"{
+  in = { @plan, @wonder_script, @capabilities, @v04, @expression_query, parser_phase_4 }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: a question carries a probe, the probe runs, and the answer lands beside its receipt.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  i1 = answered_wonder ~> { cited_run_or_reading; ~#answer }
+  i2 = site_spw_capability ~> @capabilities[contract] & receipt
+  i3 = @expression_query[prefix_sigils] & ~!(grammar_fork)
+}[reg=facet]
+
+^"validation"{
+  !run{ "node --test scripts/tests/wonder-lifecycle.test.mjs" }
+  !run{ "node --test scripts/tests/expression-query.test.mjs" }
+  !run{ "npm run wonder -- --contour" }
+  !run{ "npm run spw:integrity" }
+}[reg=facet]
 
 #>wonder_plan_help_json
 ?["Which package.json command tells a reader the language, and which workbench command would let a tool read the CLI's own manual?"]{

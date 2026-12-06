@@ -17,49 +17,80 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Four decisions are re-implemented across the JS planes today — how to write a property, how to observe the DOM, how to parse a Spw expression, how to declare a mount. Each has a canonical implementation in the repo; each is bypassed by the majority of call sites. The cost surfaces as a 631 KB eager graph, forced style recalculation against a 1.5 MiB stylesheet, a spatial vocabulary that cannot report anything the author did not type, ~350 lines of catalog boilerplate, and two modules holding fifteen concerns between them. Make the contracts the default path without losing the staged lifecycle, the spw:* observability, or the runtime-as-instrument character.`
- owner = `runtime-plane-consolidation`
- kind = `plan`
- bucket = `runtime_js_validation`
- artifact_shape = `PLAN.md | index.spw | wip.spw | modules.spw`
+ owner = #runtime_plane_consolidation
+ kind = #!plan
+ bucket = #!runtime_js_validation
+ artifacts = { @plan, @wip, @modules, #index }
+ goal = { @dom_contracts; @dom_sync_hub; @expression_geometry; @module_loader } ~> default_path<one_lane>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | measurement | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "runtime_js_validation"
+ practice = { reading, measurement, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!runtime_js_validation
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Adoption before decomposition. Every primitive this plan needs already exists and works somewhere in the tree; nothing forced the call sites through it.`
- concepts = #[
-  `contract-adoption`,
-  `route-scoped-scheduling`,
-  `write-guard`,
-  `observer-federation`,
-  `single-reader`,
-  `grounded-spatial-model`,
-  `concern-per-module`,
- ][reg=set]
- surfaces = #[
-  `public/js/kernel/dom-contracts.js`,
-  `public/js/runtime/orchestration/loader.js`,
-  `public/js/runtime/regions/region-profiler.js`,
-  `public/js/semantic/spw-expression-geometry.js`,
-  `scripts/build.mjs`,
-  `npm run check:local`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = adoption[canonical_contracts] ~> decomposition & ~!(bypassed_owners)
+ concepts = { contract_adoption, route_scoped_scheduling, write_guard, observer_federation, single_reader, grounded_spatial_model, concern_per_module }
+ surfaces = { @dom_contracts, @module_loader, @region_profiler, @expression_geometry, @build }
+ fixity = #!tending
+}[reg=facet]
+
+^"consolidation_algebra"{
+ write_guard = dom_mutation ~> @dom_contracts{ writeDatasetValue, writeStyleValue } & ~!(raw_dataset_write)
+ observer_federation = dom_mutations ~> @dom_sync_hub[one_observer] ~> subscribers
+ single_reader = spw_expression ~> @expression_geometry[parse_once] ~> consumers
+ adoption_order = { consolidate_call_sites; scope_by_route; decompose_overloaded } ~> %measure{ recalc_cost }
+}[reg=facet]
+
+^"measurements"{
+ %eager_graph_kb {
+  kind = "objective"
+  source = "intent (2026-07-26 baseline)"
+  value = 631
+  unit = "KB eager module graph"
+ }
+ %boilerplate_lines {
+  kind = "objective"
+  source = "intent (2026-07-26 baseline)"
+  value = 350
+  unit = "lines of catalog boilerplate"
+ }
+ %mounted_modules_per_route {
+  kind = "objective"
+  source = "#wonder_runtime_plane_consolidation_arrival_lever"
+  value = 56
+  unit = "modules mounting on every route"
+ }
+ %unread_root_write_modules {
+  kind = "objective"
+  source = "#wonder_runtime_plane_consolidation_arrival_lever (~#expect)"
+  value = 27
+  unit = "modules mounting without root writes"
+ }
+ %haptics_lines {
+  kind = "objective"
+  source = "#wonder_runtime_plane_consolidation_file_ceiling"
+  value = 1452
+  unit = "lines in public/js/interface/haptics.js"
+ }
+ %shell_disclosure_lines {
+  kind = "objective"
+  source = "#wonder_runtime_plane_consolidation_file_ceiling"
+  value = 1249
+  unit = "lines in public/js/runtime/shell/shell-disclosure.js"
+ }
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Adoption auditor. Every claim carries a count; every count carries a probe.`
- accuracy = `Measured 2026-07-26; phases 0, 1 (2026-08-11), 4 and 5 (991f7247, 2026-08-15) landed; write, observer and listener counts re-probed 2026-11-06 in PLAN.md's Status.`
- direction = `Phase 3 slices P1 (positioning onto the measured lane, trace-gated), P2 (one width, ungated) and P3 (modules/ guarded writes, one family a commit). Phase 2 route scoping and Phase 6 catalog splits end at a browser demo.`
- inspiration = `The tree already knows how to do this correctly — it just does it in five places out of a hundred.`
- alignment = `runtime-bootstrap-performance, module-export-uniformity, runtime-module-decomposition, css-sensitive-attribute-writes, semantic-navigation-geometry`
+ tone = adoption_auditor ~> { count_backed_claim; probe_backed_count }
+ accuracy = { phases_0_1_4_5[landed], phase_2[half_done], counts[probed_2026_11_06] }
+ direction = { phase_3[p1_measured_lane, p2_width, p3_guarded_writes]; phase_2[route_scope]; phase_6[catalog_split] }
+ inspiration = existing_primitives[5_of_100] ~> default_path[100_of_100]
+ alignment = { @plan_bootstrap_performance, @plan_module_export_uniformity, @plan_module_decomposition, @plan_css_sensitive_writes, @plan_navigation_geometry }
 }[reg=facet]
 
 @plan: ~"./PLAN.md"
@@ -111,65 +142,50 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `javascript_module_census` ; path = `.spw/audits/javascript-module-census-2026-07.spw` }[reg=facet],
-  .{ label = `module_export_audit` ; path = `.spw/audits/module-export-standalone-2026-07.spw` }[reg=facet],
-  .{ label = `module_anatomy` ; path = `.agents/plans/runtime-plane-consolidation/modules.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits and this plan's own measurement pass — not external web.`
+ local_research = { #javascript_module_census, #module_export_standalone, @modules }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 ^"connection_points"{
- related_plans = #[
-  `runtime-bootstrap-performance`,
-  `module-export-uniformity`,
-  `runtime-module-decomposition`,
-  `css-sensitive-attribute-writes`,
-  `css-architecture-readability`,
-  `semantic-navigation-geometry`,
- ][reg=set]
- boundary = `This plan is the cross-plane adoption pass those owners each assumed would happen. It does not take their scope: bootstrap-performance keeps boot timing, module-decomposition keeps file splits, css-architecture-readability keeps literate CSS ownership.`
+ related_plans = { @plan_bootstrap_performance, @plan_module_export_uniformity, @plan_module_decomposition, @plan_css_sensitive_writes, @plan_css_architecture, @plan_navigation_geometry }
+ boundary = #cross_plane_adoption & ~!(scope_theft)
 }[reg=facet]
 
 ^"phase_ladder"{
- phases = #[
-  .{ n = 0 ; name = `land the in-flight work correctly` ; gate = `none` ; status = `landed` }[reg=facet],
-  .{ n = 1 ; name = `payload and boilerplate` ; gate = `none — no felt pacing change` ; status = `landed` }[reg=facet],
-  .{ n = 2 ; name = `route-scoped scheduling` ; gate = `browser demo` ; status = `half: selector asked last` }[reg=facet],
-  .{ n = 3 ; name = `write and observe consolidation` ; gate = `trace for P1; none for P2 and P3; demo for observers` ; status = `next` }[reg=facet],
-  .{ n = 4 ; name = `one expression reader` ; gate = `browser demo` ; status = `landed` }[reg=facet],
-  .{ n = 5 ; name = `ground the spatial model` ; gate = `proposal + browser demo` ; status = `landed` }[reg=facet],
-  .{ n = 6 ; name = `decompose the overloaded modules` ; gate = `browser demo before catalog timing changes` ; status = `partial` }[reg=facet],
-  .{ n = 7 ; name = `css core decomposition` ; gate = `coordinate with css-architecture-readability` ; status = `open` }[reg=facet],
- ][reg=set]
- rule = `Work that changes no felt pacing lands with a sensor; work that changes when chrome appears or how interaction settles ends at proposal plus browser demo. Phase 6 file extracts may land as checkpoints without gating changes.`
+ p0 = flight_landing[landed]
+ p1 = payload_and_boilerplate[landed]
+ p2 = route_scoped_scheduling[half_done] ~> browser_demo
+ p3 = { @dom_contracts; @dom_sync_hub }[next] ~> { trace_p1, browser_demo }
+ p4 = @expression_geometry[landed] ~> browser_demo
+ p5 = @spatial_gravity[landed] ~> browser_demo
+ p6 = overloaded_module_extracts[partial]
+ p7 = css_core_decomposition[open] & @plan_css_architecture
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-runtime_plane_consolidation-001"
  layer = "pragmatic"
- hypothesis = `The runtime's canonical contracts — writeDatasetValue, dom-render el(), dom-sync-hub, module-export-contract, spw-expression-geometry — are correct and validated but optional, and making them the default path removes more lines, payload, and recalc than any decomposition or rewrite would.`
+ expression = runtime[planes]{ @dom_contracts & @dom_sync_hub & @expression_geometry & @module_loader } ~> default_path
+ hypothesis = "Routing writes, DOM observation, expression parsing, and module mounting through canonical contracts eliminates bypass drift without losing observability."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/runtime/orchestration/loader.js"
- probe_ref = `rg -c 'writeDatasetValue' public/js && rg -cE '\.dataset\.[A-Za-z]+\s*=' public/js`
- falsification = `A patch cannot satisfy the public goal while leaving public/js/runtime/orchestration/loader.js and public/js/kernel/dom-contracts.js unchanged. If the canonical contracts remain optional after a phase lands, that phase did not do its job.`
+ probe_ref = `npm run audit:module-writers && npm run check:runtime`
+ falsification = "Canonical contracts remain bypassed by runtime call sites after a consolidation phase lands."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does runtime-plane-consolidation own, and what belongs to the other runtime plans?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first?`, see = @wip }[reg=facet],
- .{ ask = `What does this module actually hold, and where does its authority leak?`, see = @modules }[reg=facet],
- .{ ask = `Why are shell-disclosure and experiential unreasonable, and what is the split?`, see = @modules }[reg=facet],
- .{ ask = `What is measured versus assumed in this plan?`, see = @wip }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = contract_adoption ~> file_decomposition
+ i2 = every_count ~> date & probe
+ i3 = pacing_change ~> browser_demo & sensor_gate
+}[reg=facet]
 
-invariants: #[
- `Owner intent: make the canonical contracts the default path, not one option among several.`,
- `PLAN.md sequences work; index.spw routes inspection; wip.spw holds measurement; modules.spw holds anatomy.`,
- `Adoption before decomposition — splitting before consolidating moves complexity sideways.`,
- `Every count re-probes before it is trusted; each carries its date.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:root-writes" }
+ !run{ "npm run audit:module-writers" }
+ !run{ "npm run check:runtime" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_runtime_plane_consolidation_arrival_lever
 ?["When 56 modules mount on every route, which lever owns the fix: scoping by route family, or arming on a reader's engagement?"]{

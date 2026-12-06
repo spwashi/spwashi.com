@@ -6,6 +6,7 @@
 #>plan_runtime_bootstrap_performance_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>runtime_bootstrap_performance[prime]{boot.recalc.receipts}(runtime)<quiet_frames>
@@ -14,44 +15,56 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Reduce main-thread blocking time, serial dynamic import penalties, and observer/listener fragmentation in the shared JS runtime bootstrap (site.js + kernel/runtime modules) while preserving (and strengthening) the existing staged lifecycle model, policy-driven tuning surface, rich spw:* observability, and progressive-enhancement guarantees. The outcome: pages reach interactive and first meaningful paint faster on typical connections and devices, especially on content-rich routes, without regressing the semantic density, editor inspectability, or "runtime as instrument" character of the site. This work directly follows the 2026-04 script performance review and builds on the foundation laid by runtime-load-instrumentation, runtime-module-fluency, js-runtime-composability, and mobile-runtime-foundation.`
- owner = `runtime-bootstrap-performance`
- kind = `plan`
- bucket = `runtime_js_validation`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #runtime_bootstrap_performance
+ kind = #!plan
+ bucket = #!runtime_js_validation
+ artifacts = { @plan, #index }
+ goal = @site & @site_settings ~> staged_mount[parallel_immediate]{ ~!(serial_import_stall) }<quiet_frames>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "runtime_js_validation"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!runtime_js_validation
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Staged loading with observability — shrink serial work and IMMEDIATE width without losing inspectability.`
- concepts = #[
-  `MOUNT_WHEN`,
-  `cache-stratum`,
-  `bootstrap-budget`,
-  `module-catalog`,
-  `warm-return`,
- ][reg=set]
- surfaces = #[
-  `public/js/runtime/module-catalog.js`,
-  `public/js/kernel/`,
-  `npm run check:runtime`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = MOUNT_WHEN[VISIBLE, IDLE] ~> shrink_immediate & preserve{ spw_observability }
+ concepts = { mount_when, cache_stratum, bootstrap_budget, module_catalog, warm_return }
+ surfaces = { @site, @site_settings, @pulse_beat_tuner, @recalc_audit }
+ fixity = #!tending
+}[reg=facet]
+
+^"bootstrap_algebra"{
+ mount_ladder = { IMMEDIATE; VISIBLE; IDLE; ENGAGEMENT } ~> %measure{ boot_ms }
+ scroll_writer_guard = scroll_event ~> measured_lane & change_only_write ~> ~!(forced_recalc)
+ beat_scoping = @pulse_beat_tuner[narrow_consumers] ~> ~!(root_full_restyle)
+ warm_cache = cache_stratum[return_visit] ~> skip{ cold_download }
+}[reg=facet]
+
+^"measurements"{
+ %immediate_catalog_defs {
+  kind = "objective"
+  source = "plan_refinement (2026-11-06)"
+  value = 8
+  unit = "catalog defs declaring IMMEDIATE"
+ }
+ %beat_attribute_sheets {
+  kind = "objective"
+  source = "#wonder_runtime_bootstrap_performance_idle_pulse (~#expect)"
+  value = 4
+  unit = "source CSS sheets keying on beat/pulse attrs"
+ }
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Performance engineer who keeps the console — measure before claiming.`
- accuracy = `Parallel immediate mounts, the settings split, the measured lane and change-only scroll writers landed (receipts in each commit's *[verify] line). Eight catalog defs declare IMMEDIATE on 2026-11-06; the open cost is per-pass recalc on the scroll path, not boot width.`
- direction = `Default new modules VISIBLE/IDLE unless justified; profile one cold route.`
- inspiration = `Fast return visits should feel remembered, not re-downloaded.`
- alignment = `agentic-dev-contracts, javascript-module-census, commit-skill-induction`
+ tone = perf_engineer ~> { measure_first; keep_observability }
+ accuracy = { parallel_immediate, settings_split, measured_lane, change_only_scroll } & open_cost[scroll_recalc]
+ direction = new_modules[VISIBLE, IDLE] ~> profile_cold_route
+ inspiration = warm_return ~ remembered & ~!(redownloaded)
+ alignment = { #agentic_dev_contracts, #javascript_module_census, #commit_skill_induction }
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
@@ -91,52 +104,43 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `javascript_module_census` ; path = `.spw/audits/javascript-module-census-2026-07.spw` }[reg=facet],
-  .{ label = `module_export_audit` ; path = `.spw/audits/module-export-standalone-2026-07.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+ local_research = { #javascript_module_census, #module_export_standalone, @recalc_audit }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 ^"connection_points"{
- related_plans = #[
-  `agent-optimization`,
-  `runtime-load-instrumentation`,
-  `runtime-module-fluency`,
-  `js-runtime-composability`,
- ][reg=set]
+ related_plans = { @plan_agent_optimization, @plan_runtime_load_instrumentation, @plan_runtime_module_fluency, @plan_js_runtime_composability }
 }[reg=facet]
 
 ^"absorbs"{
- reviewed = `2026-07-12`
- plans = #[
-  `symphonic-loading-layered-editions`,
- ][reg=set]
- rule = `Absorbed by 2026-07-12 review; see each source review_disposition and archive/2026-07-12-review-execution.md.`
+ reviewed = "2026-07-12"
+ plans = { #symphonic_loading_layered_editions }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-runtime_bootstrap_performance-001"
  layer = "pragmatic"
- hypothesis = `Reduce main-thread blocking time, serial dynamic import penalties, and observer/listener fragmentation in the shared JS runtime bootstrap (site.js + kernel/runtime modules) while preserving (and strengthening) the existing staged lifecycle model, policy-driven tuning surface, rich spw:* observability, and progressive-enhancement guarantees. The outcome: pages reach interactive and first meaningful paint faster on typical connections and devices, especially on content-rich routes, without regressing the semantic density, editor inspectability, or "runtime as instrument" character of the site. This work directly follows the 2026-04 script performance review and builds on the foundation laid by runtime-load-instrumentation, runtime-module-fluency, js-runtime-composability, and mobile-runtime-foundation.`
+ expression = @site[staged_mount]{ IMMEDIATE & VISIBLE & IDLE } ~> %measure{ boot_ms, recalc_pass }
+ hypothesis = "Staged parallel mounting and change-only measured scroll writes reduce main-thread blocking and recalc passes while keeping spw:* observability intact."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/site.js"
- probe_ref = `rg 'runtime-bootstrap-performance' .agents/plans/runtime-bootstrap-performance`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/js/site.js unchanged or untested.`
+ probe_ref = `npm run check:runtime && npm run test:timing`
+ falsification = "Bootstrap regresses serial dynamic-import stalls, raises scroll recalc passes, or drops spw:* observability hooks."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does runtime-bootstrap-performance own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of runtime-bootstrap-performance?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for runtime-bootstrap-performance?`, see = @index#plan_refinement }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = new_module[default] ~> { VISIBLE, IDLE } & ~!(unjustified_IMMEDIATE)
+ i2 = scroll_writes ~> measured_lane & change_only
+ i3 = boot_cuts ~> %measure{ cold_route, scroll_receipt }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Reduce main-thread blocking time, serial dynamic import penalties, and observer/listener fragmentation in the shared JS runtime bootstrap…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run check:runtime" }
+ !run{ "npm run test:timing" }
+ !run{ "npm run audit:root-writes" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_runtime_bootstrap_performance_idle_pulse
 ?["At rest, should a prime beat keep costing two full style passes, or can the same beat be felt through fewer elements?"]{

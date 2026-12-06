@@ -7,6 +7,7 @@
 #>plan_topic_building_blocks_index
 #:index #!plan
 #:operation #!align
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>topic_building_blocks[align]{course.shelf.figures}(topics)<path>
@@ -15,63 +16,64 @@ operation = "align"
 fixity = "tending"
 
 intent: .{
- goal = `The topics root lists areas. Each area hub keeps an ordered path, a figure that is that subject, and a lab or a link to the lab. Every leaf stays reachable from its hub and points to a neighbor.`
- owner = `topic-building-blocks`
- kind = `plan`
- bucket = `content_learning`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #topic_building_blocks
+ kind = #!plan
+ bucket = #!content_learning
+ artifacts = { @plan, @wip, #index }
+ goal = topics_root[areas] ~> area_hub[ordered_path; figure_home; lab_link] ~> leaf[neighbor_bridge]
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!warm
+ bucket = #!content_learning
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `A stub earns its place by saying one specific thing and pointing to the next page; breadth without wiring is a shelf, wiring without breadth is a loop.`
- concepts = #[
-  `building-blocks-in-order`,
-  `working-practice`,
-  `field-portals`,
-  `two of the site's kinds of play: outward wonder (pedagogy), introspective practice (andragogy)`,
-  `stub-shape-hero-essentials-bridge`,
-  `topic-wiring-listed-and-neighbors`,
-  `root-lists-areas-only`,
-  `one-home-per-repeated-figure`,
-  `one-tuner-on-the-topics-root`
- ][reg=set]
- refuse = #[
-  `generated filler bodies`,
-  `naming private people`,
-  `new data-spw families or components for stubs`,
-  `a second topics hub under design/experiments/symphony`,
-  `splitting public/js/modules/math/diagrams.js into one file per lab`
- ][reg=set]
+ thesis = hub[ordered_path, single_figure_home] & leaf[specific_claim, neighbor] ~> ~!(unwired_breadth)
+ concepts = { ordered_building_blocks, working_practice, field_portals, outward_wonder_pedagogy, introspective_andragogy, stub_shape, root_areas_only, single_figure_home, shared_topics_tuner }
+ surfaces = { @topic_wiring, @mental_health, @site_design, @fields_hub }
+ refuse = { generated_filler, naming_private_people, new_data_spw_family, second_topics_hub, splitting_diagrams_js }
+ fixity = #!tending
+}[reg=facet]
+
+^"curriculum_algebra"{
+ depth_partition = topics_root ~> { area_hubs, external_rooms } & ~!(direct_leaf_link)
+ ordered_path = area_hub[path]{ step_1; step_2; step_3 } ~> leaf_to_neighbor
+ figure_conservation = image_asset ~> one_subject_home & other_pages[link_home]
+ play_duality = pedagogy[outward_wonder] ~ andragogy[introspective_practice]
 }[reg=facet]
 
 ^"depth_rule"{
- root_may_link = `/topics/<area>/ and rooms outside /topics/`
- root_may_not_link = `/topics/<area>/<leaf>/`
- areas = `software, math, craft, film, fields, andragogy, pedagogy, biochemistry, knowledge-bases, hypermedia, architecture, site-design, materials, nutrition, mental-health, search, slop`
- test = ~"../../../scripts/tests/topic-wiring.test.mjs"
+ root_may_link = { topic_area_hub, external_room }
+ root_may_not_link = { topic_area_leaf }
+ areas = { software, math, craft, film, fields, andragogy, pedagogy, biochemistry, knowledge_bases, hypermedia, architecture, site_design, materials, nutrition, mental_health, search, slop }
+ test = @topic_wiring
 }[reg=facet]
 
 ^"figure_homes"{
- math_field = `public/images/routes/math-signal-field-square.webp stays on the topics visual card. /topics/math/ opens on the creator's own scan since a4d43637 (2026-11-05). It is a wash of circles and paper, so leaf alts stop claiming axes, slopes, or vector flow.`
- paper_still = `public/images/renders/papergami/papergami-kinetic.webp stays on /topics/craft/svg/. Calculus keeps the diagram that moves.`
- sunflower = `public/images/renders/2026-05-B-rhythms/pollination-golden-spiral-display.webp stays on /topics/nutrition/. Symmetry drops the png twin.`
- clockwork = `public/images/assets/scheduler-clockwork.png stays on /topics/software/schedulers/. The drawing is labeled as a scheduler.`
- crystals = `public/images/assets/compression-crystals.png stays on /topics/software/compression/. The drawing is labeled as compression.`
- stage_facade = `The lined stage facade folio stays on /topics/film/. Site design links it when that page is open.`
- constellation = `public/images/home/constellation-studio-1600.webp stays a home image. Pedagogy dropped it in a4d43637; statistical analysis and the topics root still wear it, and link home when those pages are open.`
- ampersand_folio = `When the topics visual-studies row goes, /topics/math/ keeps the ampersand folio until a better owner is named. The alt stays the drawing.`
+ math_signal_field = topics_visual_card & ~!(leaf_axis_vector_claims)
+ papergami_kinetic = craft_svg & ~!(calculus_moving_diagram)
+ golden_spiral_display = nutrition & ~!(symmetry_png_twin)
+ scheduler_clockwork = software_schedulers
+ compression_crystals = software_compression
+ stage_facade_folio = film ~> link@site_design
+ constellation_studio = home ~> link@topics_root
+ ampersand_folio = math[temporary_home]
 }[reg=facet]
 
 ^"controls"{
- tuner = `/topics/#topics-tuning is the in-page tuner. Software and math link it. Settings stay available at /settings/#presets.`
- pedagogy_widgets = `The four vibe widgets on /topics/pedagogy/ are essays. They become principle cards.`
- diagrams = `Eight lab pages load public/js/modules/math/diagrams.js. They share one query string. A catalog mount on [data-math-visual] waits for runtime-plane-consolidation.`
- maps = `An SVG whose nodes repeat a route bridge and are not anchors goes when that hub is already open. A diagram inside data-math-visual stays.`
+ tuner = topics_tuning & linked_by{ software, math } ~ settings_presets
+ pedagogy_widgets = four_vibe_widgets ~> principle_cards
+ diagrams = math_diagrams_js[shared_query_string] & math_visual_mount[deferred]
+ maps = decorative_svg_repeat[remove] ~ data_math_visual[keep]
 }[reg=facet]
 
 ^"open"{
- pnsb = `A future knowledge base under /topics/biochemistry/. PNSB read as purple non-sulfur bacteria is unconfirmed; confirm before any public page names it.`
- portals = `Add portals as more peers and mentors name their fields.`
+ pnsb = biochemistry_kb & gate[confirm_pnsb_expansion]
+ portals = peer_and_mentor_fields ~> add_on_attribution
 }[reg=facet]
 
 @plan: ~"./PLAN.md"
@@ -82,14 +84,29 @@ intent: .{
 @regional_lenses: ~"../../../topics/fields/index.html#fields-regions-title"
 @topic_wiring: ~"../../../scripts/tests/topic-wiring.test.mjs"
 
+^"owner_claim"{
+ claim_id = "plan-topic_building_blocks-001"
+ layer = "pragmatic"
+ expression = topics_root[areas] ~> area_hub[ordered_path, figure_home] ~> leaf[neighbor_bridge]
+ hypothesis = "Enforcing area-only root links, ordered hub paths, single figure homes, and neighbor links turns /topics/ into a navigable course."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../scripts/tests/topic-wiring.test.mjs"
+ probe_ref = `node --test scripts/tests/topic-wiring.test.mjs`
+ falsification = "The topics root links directly to leaf pages, a leaf lacks a neighbor bridge, or a repeated subject figure drifts across multiple hubs."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ i1 = topics_root ~> area_hubs & ~!(direct_leaf_links)
+ i2 = each_figure ~> one_primary_home & non_home_pages[link_only]
+ i3 = leaf_stub ~> { hero; sourced_essentials; neighbor_bridge } & ~!(generated_filler)
+}[reg=facet]
+
 ^"validation"{
- commands = #[
-  `node --test scripts/tests/topic-wiring.test.mjs`,
-  `npm run manifest`,
-  `node --import ./scripts/lib/register-public-imports.mjs scripts/check-site.mjs`,
-  `npm run audit:copy:accessor`,
-  `git diff --check`
- ][reg=set]
+ !run{ "node --test scripts/tests/topic-wiring.test.mjs" }
+ !run{ "npm run manifest" }
+ !run{ "npm run audit:copy:accessor" }
+ !run{ "npm run check:local" }
 }[reg=facet]
 
 #>wonder_topic_building_blocks_glyph_folio

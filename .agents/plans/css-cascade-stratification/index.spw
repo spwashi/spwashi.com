@@ -15,47 +15,56 @@ operation = "prime"
 fixity = "experimental"
 
 intent: .{
- goal = `A rule's layer should tell a reader how far it reaches, how long it lives, and whose hand owns it, so the care spent on a change matches its effect radius. Phase 1 is one cascade (the bundle emits the order statement, browser-reviewed); Phase 2 stratifies eleven layers into six pours.`
- owner = `css-cascade-stratification`
- kind = `plan`
- bucket = `css_layout_interaction`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #css_cascade_stratification
+ kind = #!plan
+ bucket = #!css_layout_interaction
+ artifacts = { @plan, #index }
+ goal = @bundler{ declared_layer_order } ~> { phase_1[one_cascade]; phase_2[six_pours] }<reach_cure_hand>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation"
- semantic_layer = "pragmatics"
- collaboration_phase = "exchange"
- memory_tier = "hot"
- bucket = "css_layout_interaction"
+ practice = { reading, observation }
+ layer = #!pragmatics
+ phase = #!exchange
+ memory = #!hot
+ bucket = #!css_layout_interaction
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Cascade order can carry meaning without re-deriving composition: a layer name is a promise about reach, cure, and hand, rhyming with the shape / altitude / register triple every data-spw-* attribute declares.`
- concepts = #[
-  `care-signal`,
-  `two-cascades`,
-  `pours`,
-  `reach-cure-hand`,
-  `governors`,
-  `substrate`,
- ][reg=set]
- surfaces = #[
-  `.spw/caches/css-cascade-stratification-2026-09.spw`,
-  `public/css/style-core.css`,
-  `public/css/reset/base.css`,
-  `scripts/ts/css-bundle.mts`,
-  `scripts/ts/css-contracts.mts`,
- ][reg=set]
- fixity_tier = `experimental`
+ thesis = layer[reach, cure, hand] ~ attr_triple[shape, altitude, register] ~> one_cascade
+ concepts = { care_signal, two_cascades, pours, reach_cure_hand, governors, substrate }
+ surfaces = { @cache, @bundler, @contracts, @base }
+ fixity = #!experimental
+}[reg=facet]
+
+^"cascade_algebra"{
+ phase_sequence = { phase_0[rehome_base]; phase_1[emit_order_statement]; phase_2[six_pours] }
+ care_triple = layer[name]{ reach & cure & hand } ~> %measure{ recalc_cost }
+ route_safety = intents@routes & ~!(direct_handle_paint) ~> safe_layer_flip
+ bundler_truth = declared@style_core ~ shipped@bundles ~> one_order
+}[reg=facet]
+
+^"measurements"{
+ %deferred_sheets_affected {
+  kind = "objective"
+  source = "#wonder_css_cascade_stratification_layer_names"
+  value = 15
+  unit = "deferred sheets"
+ }
+ %home_yielding_rules {
+  kind = "objective"
+  source = "#wonder_css_cascade_stratification_layer_names (~#expect)"
+  value = 70
+  unit = "rules on home bundle"
+ }
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Resin painter: pour, let it set, pour again. Name what each layer lets through.`
- accuracy = `Primed 2026-09-25. Nothing in public/css has moved. The bundle still strips the order statement.`
- direction = `Phase 0 re-homes misfiled base.css rules inside existing layers; Phase 1 is the browser-reviewed order statement; Phase 2 lands one pour at a time, reader first.`
- inspiration = `A reader should feel the weight of a layer before reading the rule.`
- alignment = `css-architecture-readability rail; core-css-spend-cut owns delivery; css-state-legibility owns the intent contract that makes the flip safe.`
+ tone = resin_painter ~> { pour; cure; pour_again }
+ accuracy = primed@2026_09_25 & @bundler[strips_order_statement]
+ direction = { phase_0[rehome_base]; phase_1[browser_order]; phase_2[reader_first_pours] }
+ inspiration = layer_weight ~ rule_reach
+ alignment = { #css_architecture_readability, #core_css_spend_cut, #css_state_legibility }
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
@@ -86,64 +95,45 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `operator_controls` ; path = `.spw/audits/operator-controls-2026-09.spw#findings` }[reg=facet],
-  .{ label = `recalc_cost` ; path = `.spw/audits/runtime-recalc-cost-2026-09.spw#ablation` }[reg=facet],
-  .{ label = `alignment_review` ; path = `.spw/reviews/css-architecture-alignment.spw` }[reg=facet],
-  .{ label = `attribute_rhythm` ; path = `.spw/conventions/data-spw-attribute-governance.spw#rhythm` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits and conventions — not external web.`
+ local_research = { @operator_controls, @recalc_cost, @css_instruction, @stylesheet_ecology, @semantic_hierarchy }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `css-architecture-readability`
- related_plans = #[
-  `core-css-spend-cut`,
-  `css-state-legibility`,
-  `compositional-css-electrostatics`,
-  `runtime-bootstrap-performance`,
-  `data-attribute-css-token-refinement`,
-  `microinteraction-motion-lifecycle`,
-  `vertical-rhythm-container-audit`,
- ][reg=set]
+ owner_rail = #css_architecture_readability
+ related_plans = { #core_css_spend_cut, #css_state_legibility, #compositional_css_electrostatics, #runtime_bootstrap_performance, #data_attribute_css_token_refinement, #microinteraction_motion_lifecycle, #vertical_rhythm_container_audit }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-css_cascade_stratification-001"
  layer = "pragmatic"
- hypothesis = `When the bundle carries the declared order and each layer names its reach, cure, and hand, a reader can tell from the layer alone how much care a rule deserves, and route palettes still render because intents, not paint, are the route contract.`
+ expression = @bundler{ declared_order } & routes[intents]{ ~!(direct_paint) } ~> %measure{ recalc_pass }
+ hypothesis = "Emitting declared @layer order in bundles clarifies rule care while keeping route palettes via semantic intents rather than handle paint."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../scripts/ts/css-bundle.mts"
- probe_ref = `grep -c "^@layer [a-z, ]*;" public/css/bundles/core.css`
- falsification = `A route still needs to paint a handle directly after Phase 1, or a fresh-served layer ablation shows a pour raised the recalc pass on the page it left behind.`
+ probe_ref = `npm run audit:layer-flip -- --bundle=home --limit=20 && npm run check:css`
+ falsification = "Routes still require direct handle paint overrides after Phase 1, or a pour raises the fresh-served recalc pass cost."
  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `The @layer order statement in bundles; the layer list and its directories; the reset/base.css care ledger; the restating deferred sheets and prose that spell the order.`,
-  `Out: delivery schedule, public nouns, data-spw-* families, recalc-speed demotions.`,
- ][reg=set]
+^"scope"{
+ in = { order_statement@bundles, layer_directories, @base[care_ledger], deferred_restatements }
+ out = { delivery_schedule, public_nouns, data_spw_families, recalc_demotions }
 }[reg=facet]
 
-validation: #[
- `grep -c "^@layer [a-z, ]*;" public/css/bundles/core.css`,
- `npm run check:css && npm run build:css`,
- `npm run visual:checks -- --ids=<route stills>`,
- `npm run plans:index:check && npm run spw:integrity && git diff --check`,
-][reg=set]
+^"invariants"{
+ i1 = #css_cascade_stratification[sole_owner]{ layer_order }
+ i2 = ~!(new_layer_name) ~ phase_1[browser_review]
+ i3 = landed_pour ~> @css_instruction{ layer_promise }
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `Which decision gates every pour, and where is it recorded?`, see = @operator_controls }[reg=facet],
- .{ ask = `What may move today without touching the layer order?`, see = @plan }[reg=facet],
- .{ ask = `What does each proposed layer promise?`, see = @cache }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Only this plan changes the @layer order; sibling plans cite it rather than forbid it.`,
- `No new layer name before the Phase 1 browser review lands.`,
- `Promote durable layer promises to css-instruction.spw when a pour lands.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:layer-flip -- --bundle=home --limit=20" }
+ !run{ "npm run check:css" }
+ !run{ "npm run build:css" }
+ !run{ "npm run plans:index:check" }
+ !run{ "npm run spw:integrity" }
+}[reg=facet]
 
 #>wonder_css_cascade_stratification_layer_names
 ?["Should a layer's name promise how far a rule reaches, how long it lives and whose hand owns it, or is one honest order, the one the source declares and the bundle ships, enough?"]{

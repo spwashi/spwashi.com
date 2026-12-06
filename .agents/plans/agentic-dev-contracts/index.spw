@@ -1,11 +1,10 @@
 # Review 2026-11-06 — archive as landed; check:local is the door, every live plan names it, and both wonders are answered from the tree.
 # Plan Index — agentic-dev-contracts
-#
-# The desired end state is a repo where an agent can answer two basic questions cheaply: "what is this route?" and "did I break the site contract?" The first answer should come from…
 
 #>plan_agentic_dev_contracts_index
 #:index #!plan
 #:operation #!contract
+#:fixity #!stable
 #:layer #!pragmatics
 
 expression = #>agentic_dev_contracts[contract]{check_local.manifest}(scripts)<one_door>
@@ -13,55 +12,16 @@ expression = #>agentic_dev_contracts[contract]{check_local.manifest}(scripts)<on
 operation = "contract"
 fixity = "stable"
 
-intent: .{
- goal = `The desired end state is a repo where an agent can answer two basic questions cheaply: "what is this route?" and "did I break the site contract?" The first answer should come from a generated manifest instead of repeated ad hoc parsing. The second should come from a single check command instead of remembered shell rituals. This keeps the site hand-authored while making its structure more inspectable. The next optimization layer is agentic development caching: derived, invalidatable summaries that help an agent avoid re-reading the same broad surfaces every turn while still treating authored files as the source of truth.`
- owner = `agentic-dev-contracts`
- kind = `plan`
- bucket = `semantic_rails`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "tending"
- memory_tier = "warm"
- bucket = "semantic_rails"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Cheap falsification: route manifest, check posture, generated caches with explicit invalidation.`
- concepts = #[
-  `route-manifest`,
-  `check-local`,
-  `invalidation`,
-  `agentic-cache`,
-  `manifest-contract`,
- ][reg=set]
- surfaces = #[
-  `scripts/`,
-  `package.json check scripts`,
-  `.agents/state/`,
- ][reg=set]
- fixity_tier = `stable`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Engineering checklist — commands over opinions.`
- accuracy = `check:local, the route manifest and the staged stamp landed; the plans-index and skills-index caches were never built and are struck.`
- direction = `check:local is the door after the September stamps; manifest:staged names the pages that moved the index; wonder_plan_script_door is answered. The paste line is a crash token in tooling-output-2026-11, not a new slice here.`
- inspiration = `Did I break it? should be one command away.`
- alignment = `agent-optimization, runtime-bootstrap-performance`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @package_json: ~"../../../package.json"
 @plan_agent_optimization: ~"../agent-optimization/index.spw"
 @plan_typescript_integration: ~"../archive/typescript-integration/wip.spw"
 @plan_spw_architecture_ecology: ~"../archive/spw-architecture-ecology/index.spw"
+@plan_spw_inquiry_loop: ~"../spw-inquiry-loop/index.spw"
 @workbench_report: ~"../../../.spw/workbench-report.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @site_contracts: ~"../../../scripts/site-contracts.mjs"
 @generate_route_runtime_manifest: ~"../../../scripts/generate-route-runtime-manifest.mjs"
@@ -71,83 +31,111 @@ intent: .{
 @index: ~"../../../.spw/conventions/index.spw"
 @agentic_development_2026_07: ~"../../../.spw/audits/agentic-development-2026-07/"
 @ts: ~"../../../scripts/ts"
+@scripts_dir: ~"../../../scripts/"
+@agents_state_dir: ~"../../../.agents/state/"
+@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
+@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+@tooling_output_2026_11: ~"../../../.spw/caches/tooling-output-2026-11.spw"
+
+intent: .{
+  owner = #agentic_dev_contracts
+  kind = #!plan
+  bucket = #!semantic_rails
+  artifacts = { @plan, @site_contracts, @generate_route_runtime_manifest, @check_site }
+  goal = { route_manifest, check_local, invalidation_stamp } ~> cheap_falsification<one_door>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!warm
+  bucket = #!semantic_rails
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = { @generate_route_runtime_manifest, @site_contracts, invalidation_stamp } ~> check_local<one_door>
+  concepts = { route_manifest, check_local, invalidation, agentic_cache, manifest_contract }
+  surfaces = { @scripts_dir, @package_json, @agents_state_dir }
+  fixity = #!stable
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!checklist ~ "commands over opinions"
+  accuracy = { @generate_route_runtime_manifest, @check_site[stamp] } & ~!(plans_or_skills_index_cache)
+  direction = check_local[one_door] & manifest_staged[moved_pages]
+  inspiration = "did I break it stays one command away"
+  alignment = { @plan_agent_optimization, #runtime_bootstrap_performance }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- site_contracts = @site_contracts
- generate_route_runtime_manifest = @generate_route_runtime_manifest
- check_site = @check_site
- public_js_site_js = @public_js_site_js
- spw_site_spw = @spw_site_spw
- index = @index
- agentic_development_2026_07 = @agentic_development_2026_07
- ts = @ts
+  plan = @plan
+  site_contracts = @site_contracts
+  generate_route_runtime_manifest = @generate_route_runtime_manifest
+  check_site = @check_site
+  public_js_site_js = @public_js_site_js
+  spw_site_spw = @spw_site_spw
+  index = @index
+  agentic_development_2026_07 = @agentic_development_2026_07
+  ts = @ts
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `plan_ecology_semantics` ; path = `.spw/audits/plan-ecology-semantics-2026-07.spw` }[reg=facet],
-  .{ label = `commit_skill_induction` ; path = `.spw/audits/commit-skill-induction-2026-07/index.spw` }[reg=facet],
-  .{ label = `spw_architecture_ecology` ; path = `.spw/conventions/spw-architecture-ecology.spw` }[reg=facet],
-  .{ label = `tooling_output_2026_11` ; path = `.spw/caches/tooling-output-2026-11.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+  audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
+  conventions = { @spw_architecture_ecology }
+  caches = { @tooling_output_2026_11 }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `self`
- related_plans = #[
-  `agent-optimization`,
-  `typescript-integration`,
-  `spw-architecture-ecology`,
-  `spw-inquiry-loop`,
-  `site-source-layout`,
- ][reg=set]
+  owner_rail = #self
+  related_plans = { @plan_agent_optimization, @plan_typescript_integration, @plan_spw_architecture_ecology, @plan_spw_inquiry_loop, #site_source_layout }
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-agentic_dev_contracts-001"
- layer = "pragmatic"
- hypothesis = `The desired end state is a repo where an agent can answer two basic questions cheaply: "what is this route?" and "did I break the site contract?" The first answer should come from a generated manifest instead of repeated ad hoc parsing. The second should come from a single check command instead of remembered shell rituals. This keeps the site hand-authored while making its structure more inspectable. The next optimization layer is agentic development caching: derived, invalidatable summaries that help an agent avoid re-reading the same broad surfaces every turn while still treating authored files as the source of truth.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../scripts/site-contracts.mjs"
- probe_ref = `node scripts/generate-route-runtime-manifest.mjs`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../scripts/site-contracts.mjs unchanged or untested.`
- status = "active"
+  claim_id = "plan-agentic_dev_contracts-001"
+  layer = "pragmatic"
+  expression = { @generate_route_runtime_manifest, @site_contracts } ~> check_local<one_door>
+  hypothesis = "A generated route manifest with a stamped search index and check:local gate verifies site contracts without network calls."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../scripts/site-contracts.mjs"
+  probe_ref = `node scripts/generate-route-runtime-manifest.mjs && npm run check:local`
+  falsification = "Route metadata requires ad-hoc HTML scraping, check:local invokes network audit, or stale index stamps pass unnoticed."
+  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope: a generated route/runtime manifest, a unified check entrypoint, and validation for required route metadata plus shared entry assets.`,
-  `In scope: SVG/spec maps derived from route HTML and public SVG assets so agents can find structural diagram surfaces without grepping the repo.`,
-  `In scope: repo-local script helpers that read route HTML and the site.js staged runtime registry.`,
-  `In scope: future repo-local cache surfaces that summarize plan ownership, skill availability, validation posture, route metadata, and recent maintenance sweeps.`,
- ][reg=set]
- out = #[
-  `Out of scope: caching model opinions, hiding source files behind generated summaries, or treating a past validation result as current without a source-tree invalidation check.`,
- ][reg=set]
+^"contracts_algebra"{
+  ~#with: @scholarly_utilization
+  two_questions = { route_identity; contract_status } ~> { @generate_route_runtime_manifest, @check_site }
+  stamp_ring = manifest_staged[staged_routes] ~ check_site[disk_pages] ~ pre_commit[staged_only]
+  door_split = check_local[offline] & ~!(npm_audit) ~ check[dependency_gate]
 }[reg=facet]
 
-validation: #[
- `node scripts/generate-route-runtime-manifest.mjs`,
- `npm run check:local`,
- `git diff --check`,
- `node --check for new/edited script modules`,
- `For future generated agent caches: verify the artifact names its source files and invalidation basis, and keep generated outputs out of commits unless the repo already tracks that artifact class.`,
-][reg=set]
+^"measurements"{
+  %plan_validations_on_check_local {
+    kind = "objective"
+    source = "wonder_plan_script_door (commit 04f58309)"
+    value = 20
+    unit = "plan validations moved onto check:local"
+  }
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does agentic-dev-contracts own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of agentic-dev-contracts?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for agentic-dev-contracts?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether agentic-dev-contracts still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"scope"{
+  in = { @generate_route_runtime_manifest, @site_contracts, @check_site, svg_spec_map, invalidatable_cache }
+  out = { cached_model_opinions, hidden_source_files, uninvalidated_receipts }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: The desired end state is a repo where an agent can answer two basic questions cheaply: "what is this route?" and "did I break the site…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  i1 = generated_cache ~> { source_files; invalidation_basis }
+  i2 = check_local[offline] & ~!(network_registry_call)
+  i3 = @public_js_site_js & route_html ~> @generate_route_runtime_manifest[authoritative_read]
+}[reg=facet]
+
+^"validation"{
+  !run{ "node scripts/generate-route-runtime-manifest.mjs" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 # Prime 2026-09-28. Week of 183 commits: the local door, the staged stamp, and the atlas
 # landed in package.json. These questions keep that door list checkable.

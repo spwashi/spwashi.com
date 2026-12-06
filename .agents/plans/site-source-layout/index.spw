@@ -6,6 +6,7 @@
 #>plan_site_source_layout_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>site_source_layout[prime]{bins.ships}(repo)<one_list>
@@ -14,39 +15,33 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `The desired end state is a repo where: - the authored website lives under one obvious source root: site/ - generated deploy output continues to live in dist/ - build/dev/check scripts continue to work without changing public URLs - non-site concerns such as .agents/, .spw/, .github/, and tooling no longer visually compete with route folders at the repo root - templates and partials stay inside the site source tree as non-routable authoring surfaces This is a repository-clarity change, not a framework migration. The public site should still behave like a hand-authored static site with root-relative asset paths and directory routing.`
- owner = `site-source-layout`
- kind = `plan`
- bucket = `runtime_js_validation`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #site_source_layout
+ kind = #!plan
+ bucket = #!runtime_js_validation
+ artifacts = { @plan, @wip, #index }
+ goal = { route_html, static_assets, partials } ~> site_source_root & dist_output & ~!(url_change)
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "runtime_js_validation"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!runtime_js_validation
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `The desired end state is a repo where: - the authored website lives under one obvious source root: site/ - generated…`
- concepts = #[
-  `repo`,
-  `source`,
-  `root`,
-  `site-source-layout`,
-  `desired`,
- ][reg=set]
- surfaces = #[
-  `scripts/`,
-  `.spw/`,
-  `scripts/build.mjs`,
-  `scripts/dev-server.mjs`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = source[site_root] ~> @build ~> output[dist] & ~!(framework_migration)
+ concepts = { source_root, deploy_dist, topology_manifest, directory_routing, partial_containment }
+ surfaces = { @scripts, @spw, @build, @dev_server, @template }
+ fixity = #!tending
 }[reg=facet]
 
+^"topology_algebra"{
+ single_ship_list = build_topology[one_list] ~> { @build; @dev_server; vite_config; @site_contracts }
+ root_separation = { non_site: { agents, spw, github, @scripts }; site_src: { routes, public, partials } } ~> dist<unchanged_urls>
+ typecheck_contract = build_topology@mts & vite_config@ts ~> typecheck<zero_casts>
+}[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
@@ -84,67 +79,43 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `javascript_module_census` ; path = `.spw/audits/javascript-module-census-2026-07.spw` }[reg=facet],
-  .{ label = `module_export_audit` ; path = `.spw/audits/module-export-standalone-2026-07.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+ local_research = { #javascript_module_census, #module_export_standalone }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 ^"connection_points"{
- related_plans = #[
-  `semantic-html-normalization`,
-  `css-maintainability-refactor`,
-  `runtime-module-fluency`,
-  `spw-surface-normalization`,
- ][reg=set]
+ related_plans = { @plan_semantic_html_normalization, @plan_css_maintainability_refactor, @plan_runtime_module_fluency, @plan_spw_surface_normalization }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-site_source_layout-001"
  layer = "pragmatic"
- hypothesis = `The desired end state is a repo where: - the authored website lives under one obvious source root: site/ - generated deploy output continues to live in dist/ - build/dev/check scripts continue to work without changing public URLs - non-site concerns such as .agents/, .spw/, .github/, and tooling no longer visually compete with route folders at the repo root - templates and partials stay inside the site source tree as non-routable authoring surfaces This is a repository-clarity change, not a framework migration. The public site should still behave like a hand-authored static site with root-relative asset paths and directory routing.`
+ expression = @build & @template & @dev_server ~> one_ship_list<unchanged_urls>
+ hypothesis = "Consolidating authored site sources under site/ with one shared ship-list keeps public directory URLs intact while separating site routes from tooling."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../scripts/"
- probe_ref = `git diff --check`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../scripts/ unchanged or untested.`
+ probe_ref = `npm run typecheck && npm run build:site:run`
+ falsification = "Public URLs or root-relative asset links break after source reorganization, or Vite and build scripts drift onto separate ship lists."
  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope:`,
-  `repo structure around a new site/ source root`,
-  `moving route HTML, static assets, partials, service worker, and web manifest into site/`,
-  `updating build/dev/check/catalog/sitemap/template scripts to understand site/`,
- ][reg=set]
- out = #[
-  `framework adoption`,
-  `bundler adoption`,
-  `changing route URLs`,
- ][reg=set]
+^"scope"{
+ in = { site_source_root, { routes, static_assets, partials, service_worker, manifest }, { @build, @dev_server, @template, @generate_sitemap, @generate_design_catalog } }
+ out = { framework_adoption, bundler_migration, url_changes }
 }[reg=facet]
 
-validation: #[
- `git diff --check`,
- `node --check for each edited script module`,
- `npm run build`,
- `npm run check:local`,
- `targeted route checks in local dev on:`,
- `/`,
-][reg=set]
+^"invariants"{
+ i1 = build_topology ~> one_ship_list<shared_by_vite_and_build>
+ i2 = public_routes & root_relative_assets ~> unchanged_behavior
+ i3 = non_site_dirs[agents, spw, scripts] & ~!(routed_in_dist)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does site-source-layout own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of site-source-layout?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether site-source-layout still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: The desired end state is a repo where: - the authored website lives under one obvious source root: site/ - generated deploy output…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run typecheck" }
+ !run{ "npm run build" }
+ !run{ "npm run check:local" }
+ !run{ "git diff --check" }
+}[reg=facet]
 
 #>wonder_site_source_layout_vite_import
 ?["How should vite.config.ts import the one list of what ships: cast the compiled .mjs, import the .mts source, or read a sibling .d.mts?"]{

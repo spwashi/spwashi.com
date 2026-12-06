@@ -6,6 +6,7 @@
 #>plan_smut_today_crew_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>smut_today_crew[prime]{crew.draw.pins}(smut.today)<daily_world>
@@ -13,82 +14,109 @@ expression = #>smut_today_crew[prime]{crew.draw.pins}(smut.today)<daily_world>
 operation = "prime"
 fixity = "tending"
 
-intent: .{
- goal = `Status 2026-10-12. The creator set a new direction for smut.today: a crew world, its staff as the leads, a story you can put together, daily variance with pins, and no attachment to the current URLs. Nothing is built yet. The 2026-10-12 copy pass (b6d6a1df) is what ships at the October 13 close. Next slice: the village and the first arc, for the October 26 close. It is gated on the creator's answers to the open questions.`
- owner = `smut-today-crew`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Status 2026-10-12. The creator set a new direction for smut.today: a crew world, its staff as the leads, a story you…`
- concepts = #[
-  `creator`,
-  `october`,
-  `close`,
-  `smut-today-crew`,
-  `status`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
+@worker_index: ~"../../../workers/smut-today/src/index.js"
+@plan_workers_wonder_kit: ~"../workers-wonder-kit/index.spw"
+@plan_model_lore: ~"../model-collaborator-lore-surfaces/index.spw"
+@plan_topic_building_blocks: ~"../topic-building-blocks/index.spw"
+@model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+intent: .{
+ owner = #smut_today_crew
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan }
+ goal = { #crew_world, #eight_facets, #daily_draw } & #reader_pins ~> #assembled_scene<no_script>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = #crew_world & #eight_facets & #pinned_draw ~> #authored_scene<composite_only>
+ concepts = { crew_world, eight_facets, daily_draw, reader_pins, composite_cast, consent_on_page }
+ surfaces = { @worker_index, @plan_workers_wonder_kit, @plan_model_lore, @plan_topic_building_blocks }
+ fixity = #!tending
+}[reg=facet]
+
+^"crew_algebra"{
+ ~#with: @scholarly_utilization
+ eight_facets = { identity, communication, desire, village, work, oscillation, tradition, scene }
+ daily_draw = #reader_timezone & { #who; #where; #when; #pace; #facet } ~> #authored_scene
+ pin_state = #settle_cookie & #url_pins ~> #zero_script_csp
+ safety_boundary = #adults_only & #consent_on_page & #composite_cast & ~!(real_person_trace)
+}[reg=facet]
+
+^"measurements"{
+ %authored_bodies {
+  kind = "objective"
+  source = "wonder_smut_crew_prose (probed 2026-11-06)"
+  value = 3
+  unit = "bodies (meeting, train, letter)"
+ }
+ %settle_hits {
+  kind = "objective"
+  source = "wonder_smut_crew_assembly (probed 2026-11-06)"
+  value = 25
+  unit = "SETTLE hits in workers/smut-today/src/index.js"
+ }
+ %story_pairings {
+  kind = "objective"
+  source = "wonder_smut_crew_names (probed 2026-11-06)"
+  value = 2
+  unit = "pairings"
+ }
+ %existing_slugs {
+  kind = "objective"
+  source = "wonder_smut_crew_existing (probed 2026-11-06)"
+  value = 6
+  unit = "slugs (2 stories, 1 letter, 3 shelf pitches)"
+ }
+}[reg=facet]
 
 dispatch: .{
  plan = @plan
+ worker_index = @worker_index
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = @model_guided_refinement
+ related = { @plan_workers_wonder_kit, @plan_model_lore, @plan_topic_building_blocks }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-smut_today_crew-001"
  layer = "pragmatic"
- hypothesis = `Status 2026-10-12. The creator set a new direction for smut.today: a crew world, its staff as the leads, a story you can put together, daily variance with pins, and no attachment to the current URLs. Nothing is built yet. The 2026-10-12 copy pass (b6d6a1df) is what ships at the October 13 close. Next slice: the village and the first arc, for the October 26 close. It is gated on the creator's answers to the open questions.`
+ expression = #daily_draw[eight_facets]{ #reader_pins } ~> #authored_scene & ~!(client_script)
+ hypothesis = "A zero-script worker assembling authored crew scenes across eight facets and reader-held pins delivers daily variance without tracking or generated prose."
  spec_ref = ~"./PLAN.md"
- impl_ref = ~"./PLAN.md"
- probe_ref = `npm run check:workers; node --check; every route rendered through the fetch handler before and after.`
- falsification = `A patch cannot satisfy the public goal while leaving ./PLAN.md unchanged or untested.`
+ impl_ref = ~"../../../workers/smut-today/src/index.js"
+ probe_ref = `npm run audit:plans -- --slug=smut-today-crew --check && npm run check:workers && node --check workers/smut-today/src/index.js`
+ falsification = "Any route requires client JS, stores reader tracking beyond SETTLE pins, generates prose per visit, or traces to a real person."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `npm run check:workers; node --check; every route rendered through the fetch handler before and after.`,
- `Phone stills through the harness phone viewport.`,
- `The creator reads the first arc in a browser before it ships.`,
-][reg=set]
+^"invariants"{
+ i1 = #every_encounter ~> #adults_only & #consent_on_page & #composite_cast
+ i2 = #worker_csp ~> #zero_script & #single_settle_cookie
+ i3 = #actress_and_musician ~> #employ_and_protect & ~!(sexual_scene)
+}[reg=facet]
 
-open_questions: #[
- .{ ask = `Who writes the prose: the creator, a draft for the creator to edit, or text generated per visit? This plan assumes authored.` }[reg=facet],
- .{ ask = `Is putting a story together the reader's act, the creator's authoring tool, or both?` }[reg=facet],
- .{ ask = `Does the crew get names, or roles only?` }[reg=facet],
-][reg=set]
-
-editor_prompts: #[
- .{ ask = `What does smut-today-crew own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of smut-today-crew?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether smut-today-crew still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: Status 2026-10-12. The creator set a new direction for smut.today: a crew world, its staff as the leads, a story you can put together,…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=smut-today-crew --check" }
+ workers = !run{ "npm run check:workers" }
+ syntax = !run{ "node --check workers/smut-today/src/index.js" }
+ integrity = !run{ "npm run spw:integrity" }
+}[reg=facet]
 
 #>wonder_smut_crew_prose
 ?["Who writes the prose: the creator, a draft for the creator to edit, or text generated per visit?"]{

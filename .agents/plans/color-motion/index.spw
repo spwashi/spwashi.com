@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep as the shared color and motion owner; five slices named (badge band ungated; card motion, focus ring, role-not-element and operator pairs end at a browser demo); two creator questions added as wonders.
 # Plan Index — Color And Microinteraction Timing Improvement Plan
-#
-# Improve the site's color coherence, interaction feel, and recognizable behavior without flattening its character. The work should make the palette more intentional, make operator…
 
 #>plan_color_motion_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>color_motion[prime]{palette.timing.focus}(css)<one_key>
@@ -13,50 +12,10 @@ expression = #>color_motion[prime]{palette.timing.focus}(css)<one_key>
 operation = "prime"
 fixity = "tending"
 
-intent: .{
- goal = `Improve the site's color coherence, interaction feel, and recognizable behavior without flattening its character. The work should make the palette more intentional, make operator colors easier to distinguish, and make hover/focus/charge/reveal timing communicate behavior clearly instead of feeling randomly animated. This is not a redesign. The goal is to tune the existing Spw visual language through tokens, semantic aliases, targeted interaction contracts, and a personality audit of the site's most repeated behaviors.`
- owner = `color-motion`
- kind = `plan`
- bucket = `canonical_tracks`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "canonical_tracks"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Behavior and personality audit — palette, operator distinction, microinteraction timing as one system.`
- concepts = #[
-  `operator-saturation`,
-  `microinteraction`,
-  `palette-tuning`,
-  `motion-threshold`,
-  `personality-audit`,
- ][reg=set]
- surfaces = #[
-  `public/css/effects/`,
-  `public/css/tokens/core.css`,
-  `settings/`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Motion designer restraint — feel intent, not spectacle.`
- accuracy = `Tokens and wonder memory exist; full personality audit checklist is open.`
- direction = `Audit one operator family timing end-to-end before new animation surfaces.`
- inspiration = `Operators should feel like instruments with temperament.`
- alignment = `relational-attention-media, settings-theme-packs`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @core: ~"../../../public/css/tokens/core.css"
 @material: ~"../../../public/css/effects/material.css"
@@ -67,61 +26,114 @@ intent: .{
 @foundation: ~"../../../public/css/components/foundation.css"
 @home: ~"../../../public/css/routes/surfaces/home.css"
 @settings: ~"../../../public/css/routes/surfaces/settings.css"
+@effects_dir: ~"../../../public/css/effects/"
+@settings_route: ~"../../../settings/index.html"
+@cinematic_handles: ~"../archive/cinematic-handles/index.spw"
+@dark_contrast_pass: ~"../archive/dark-contrast-pass/index.spw"
+
+intent: .{
+  owner = #color_motion
+  kind = #!plan
+  bucket = #!canonical_tracks
+  artifacts = { @plan, @core, @material, @cards }
+  goal = { palette, operator_hue, timing_band, focus_ring } ~> coherent_feel<without_redesign>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = #!pragmatics
+  phase = #!tending
+  memory = #!hot
+  bucket = #!canonical_tracks
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = { palette, operator_distinction, microinteraction_timing } ~> one_system<instrument>
+  concepts = { operator_saturation, microinteraction, palette_tuning, motion_threshold, personality_audit }
+  surfaces = { @core, @effects_dir, @settings_route }
+  fixity = #!tending
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!restraint ~ "feel intent, not spectacle"
+  accuracy = { @core[tokens], @wonder[memory] } ~ ?personality_audit
+  direction = operator_family[timing]{ end_to_end } ~> %measure{ legibility }
+  inspiration = "operators feel like instruments with temperament"
+  alignment = { #relational_attention_media, #settings_theme_packs }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- core = @core
- material = @material
- wonder = @wonder
- ornament = @ornament
- whimsy = @whimsy
- cards = @cards
- foundation = @foundation
- home = @home
- settings = @settings
+  plan = @plan
+  core = @core
+  material = @material
+  wonder = @wonder
+  ornament = @ornament
+  whimsy = @whimsy
+  cards = @cards
+  foundation = @foundation
+  home = @home
+  settings = @settings
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"absorbs"{
- reviewed = `2026-07-12`
- plans = #[
-  `cinematic-handles`,
-  `dark-contrast-pass`,
- ][reg=set]
- rule = `Absorbed by 2026-07-12 review; see each source review_disposition and archive/2026-07-12-review-execution.md.`
+  reviewed = "2026-07-12"
+  plans = { @cinematic_handles, @dark_contrast_pass }
+  rule = #absorbed_by_2026_07_12_review
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-color_motion-001"
- layer = "pragmatic"
- hypothesis = `Improve the site's color coherence, interaction feel, and recognizable behavior without flattening its character. The work should make the palette more intentional, make operator colors easier to distinguish, and make hover/focus/charge/reveal timing communicate behavior clearly instead of feeling randomly animated. This is not a redesign. The goal is to tune the existing Spw visual language through tokens, semantic aliases, targeted interaction contracts, and a personality audit of the site's most repeated behaviors.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../public/css/tokens/core.css"
- probe_ref = `/`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/css/tokens/core.css unchanged or untested.`
- status = "active"
+  claim_id = "plan-color_motion-001"
+  layer = "pragmatic"
+  expression = { @core, @material, @cards } ~> focus_and_motion<one_system>
+  hypothesis = "Tuning operator hues, single-owner card motion, and one focus outline in core tokens sharpens legibility without flattening character."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../public/css/tokens/core.css"
+  probe_ref = `npm run check:css && npm run visual:checks -- --ids=home-hook`
+  falsification = "Operator chips blur at pocket width, card transitions split across CSS layers, or keyboard focus drops its accessible single ring."
+  status = "active"
 }[reg=facet]
 
-validation: #[
- `/`,
- `/settings/`,
- `/design/`,
- `/website/`,
- `one content-heavy route such as /blog/ or /recipes/`,
- `light mode`,
-][reg=set]
+^"color_motion_algebra"{
+  ~#with: @scholarly_utilization
+  operator_distinction = { sigil_hue, surface_warmth } & contrast_gate ~> legibility<one_key>
+  card_motion_owner = @material[timing] ~ @whimsy[paper_paint] ~> settled_card<no_split_transition>
+  focus_ring_unity = keyboard_focus@control[active_op_color] ~> single_outline<wcag_3_to_1>
+  tuning_loop = { @core; @material; @cards; @settings_route } ~> %measure{ contrast, timing_band }
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does color-motion own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of color-motion?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for color-motion?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether color-motion still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"measurements"{
+  %focus_visible_outline_drops {
+    kind = "objective"
+    source = "wonder_color_motion_focus_ring (public/css focus-visible scan)"
+    value = 71
+    unit = "rules dropping outline"
+  }
+  %focus_ring_files {
+    kind = "objective"
+    source = "wonder_color_motion_focus_ring (2026-11-06)"
+    value = 8
+    unit = "files outside bundles/"
+  }
+  %wcag_focus_contrast_floor {
+    kind = "objective"
+    source = "WCAG 1.4.11 via wonder_color_motion_focus_ring"
+    value = 3
+    unit = "contrast ratio (:1)"
+  }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Improve the site's color coherence, interaction feel, and recognizable behavior without flattening its character. The work should make the…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  i1 = { @core; @material } ~> single_surface_timing_owner
+  i2 = keyboard_focus & forced_colors ~> single_outline_ring
+  i3 = operator_hue ~ surface_warmth ~> legible_at_pocket
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run check:css" }
+  !run{ "npm run visual:checks" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_color_motion_first_color_change
 ?["When color work starts, should the first visible change make operator hues easier to tell apart, or warm the surfaces they sit on?"]{

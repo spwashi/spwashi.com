@@ -6,41 +6,13 @@
 #>plan_copy_localization_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>copy_localization[prime]{keys.terms.locale}(copy)<first_edition>
 
 operation = "prime"
 fixity = "tending"
-
-intent: .{
- goal = `The desired end state is a site that can publish multiple language variants without losing the authored quality of the current HTML routes or the inspectability of the site's semantic model. English remains the canonical editorial source for now, but the architecture should make room for other locale editions and for Spw to participate in translation as an authored projection layer: not only "string replacement," but deliberate restatement of tone, operator vocabulary, and conceptual framing. The taste note is authored source + inspectable projection: copy should stay readable in the route source, locale variants should be explicit and reviewable, and translation should be able to carry Spw-specific nuance rather than being trapped in a generic i18n substrate.`
- owner = `copy-localization`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `A locale edition is an authored projection of keyed copy units, with term policy and glosses kept in Spw beside it, never a string table that flattens the page.`
- concepts = #[
-  `copy-unit`,
-  `source-locale`,
-  `term-policy`,
-  `gloss`,
-  `locale-edition`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
@@ -50,66 +22,94 @@ intent: .{
 @copy_hypermedia_key: ~"../../../.spw/caches/copy-hypermedia-key-2026-09.spw"
 @copy_localization_convention: ~"../../../.spw/conventions/copy-localization.spw"
 @template: ~"../../../scripts/template.mjs"
+@build_script: ~"../../../scripts/build.mjs"
+@sitemap_script: ~"../../../scripts/generate-sitemap.mjs"
+@vocabulary_metaphor: ~"../../../.spw/audits/vocabulary-metaphor-growth-synthesis-2026-07.spw"
+@model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
+@plan_audience_onboarding_copy: ~"../archive/audience-onboarding-copy/index.spw"
+@plan_folio_worktable: ~"../folio-worktable/index.spw"
+@plan_semantic_copy_depth: ~"../semantic-copy-depth/index.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+intent: .{
+ owner = #copy_localization
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan }
+ goal = { #authored_html, #term_policy, @copy_accessor } ~> #locale_edition<static>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = #copy_unit & #term_policy ~> #authored_projection<locale_edition>
+ concepts = { copy_unit, source_locale, term_policy, gloss, locale_edition }
+ surfaces = { @template, @build_script, @sitemap_script, @copy_accessor, @copy_hypermedia_key, @copy_localization_convention }
+ fixity = #!tending
+}[reg=facet]
+
+^"localization_algebra"{
+ ~#with: @scholarly_utilization
+ hypermedia_key = #copy_unit & #host_id ~> #addressable_sentence
+ term_projection = #spw_term[source_en]{ gloss, policy } ~> { preserve; pair_with_gloss; translate }
+ build_emit = { #route_html; @template; @build_script } ~> #static_locale_tree<self_canonical>
+ honesty_guard = #published_alternate ~> #hreflang & ~!(synthetic_alternate)
+}[reg=facet]
 
 dispatch: .{
  plan = @plan
  copy_accessor = @copy_accessor
  copy_hypermedia_key = @copy_hypermedia_key
+ copy_localization_convention = @copy_localization_convention
+ template = @template
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `vocabulary_metaphor` ; path = `.spw/audits/vocabulary-metaphor-growth-synthesis-2026-07.spw` }[reg=facet],
-  .{ label = `copy_hypermedia_key` ; path = `.spw/caches/copy-hypermedia-key-2026-09.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+ local = { @vocabulary_metaphor, @copy_hypermedia_key, @copy_localization_convention }
+ boundary = .ground{ local_audits, conventions } ~> ~!(external_web)
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
- related_plans = #[`audience-onboarding-copy`, `folio-worktable`, `semantic-copy-depth`][reg=set]
+ owner_rail = @model_guided_refinement
+ related = { @plan_audience_onboarding_copy, @plan_folio_worktable, @plan_semantic_copy_depth }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-copy_localization-001"
  layer = "pragmatic"
- hypothesis = `The desired end state is a site that can publish multiple language variants without losing the authored quality of the current HTML routes or the inspectability of the site's semantic model. English remains the canonical editorial source for now, but the architecture should make room for other locale editions and for Spw to participate in translation as an authored projection layer: not only "string replacement," but deliberate restatement of tone, operator vocabulary, and conceptual framing. The taste note is authored source + inspectable projection: copy should stay readable in the route source, locale variants should be explicit and reviewable, and translation should be able to carry Spw-specific nuance rather than being trapped in a generic i18n substrate.`
+ expression = #copy_unit[keyed]{ route_html & term_policy } ~> #locale_edition<static>
+ hypothesis = "Keyed HTML copy units paired with Spw term policies enable build-time locale editions without flattening authored route prose."
  spec_ref = ~"./PLAN.md"
- impl_ref = ~"./PLAN.md"
- probe_ref = `git diff --check`
- falsification = `A patch cannot satisfy the public goal while leaving ./PLAN.md unchanged or untested.`
+ impl_ref = ~"../../../scripts/template.mjs"
+ probe_ref = `npm run audit:copy:accessor && rg -n 'alternate_locales|hreflang' scripts/template.mjs`
+ falsification = "Locale generation requires client-side string replacement or emits hreflang alternates for unpublished routes."
  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope: locale-aware route strategy; canonical source-locale rules; how copy units are identified; where translation payloads live; how the template/build/sitemap system should evolve; lang, hreflang, and canonical rules; how Spw-authored translation notes and copy variants should be modeled; rollout order for adding the first non-English locale.`,
- ][reg=set]
- out = #[
-  `: machine translation in production, runtime locale switching, browser-language negotiation redirects, CMS integration, user-contributed translations, or translating the entire site in one pass.`,
- ][reg=set]
+^"scope"{
+ in = { locale_route_strategy, source_locale_rules, copy_unit_keys, term_policy_glosses, static_build_emit, canonical_hreflang }
+ out = { machine_translation, runtime_locale_switching, browser_redirect, cms_integration, whole_site_pass }
 }[reg=facet]
 
-validation: #[
- `git diff --check`,
- `node --check scripts/template.mjs`,
- `node --check scripts/build.mjs`,
- `node --check scripts/generate-sitemap.mjs`,
- `targeted rg for lang=, canonical, and hreflang`,
- `build a one-route locale prototype and inspect generated output paths plus metadata`,
-][reg=set]
+^"invariants"{
+ i1 = #route_html & ~#authored ~> ~!(opaque_data_blob)
+ i2 = #copy_unit_id & ~#semantic_role ~> ~!(english_string_derived)
+ i3 = #locale_emit ~> #static_html & #real_alternates_only
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does copy-localization own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of copy-localization?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether copy-localization still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: The desired end state is a site that can publish multiple language variants without losing the authored quality of the current HTML routes…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=copy-localization --check" }
+ accessor = !run{ "npm run audit:copy:accessor" }
+ integrity = !run{ "npm run spw:integrity" }
+ manifest = !run{ "npm run manifest" }
+ syntax = !run{ "node --check scripts/template.mjs && node --check scripts/build.mjs && node --check scripts/generate-sitemap.mjs" }
+}[reg=facet]
 
 #>wonder_copy_localization_first_locale
 ?["Which locale is the first non-English edition, and on which route?"]{

@@ -6,6 +6,7 @@
 #>plan_layout_seat_squeeze_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>layout_seat_squeeze[prime]{seats.squeeze.edges}(layout)<one_edge>
@@ -14,37 +15,26 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Flagship pages sit in named seats (hook, hub, cluster, path, read, wide). Cards squeeze from their own box and leftover room, not from a guessed breakpoint.`
- owner = `layout-seat-squeeze`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #<layout_seat_squeeze>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = { hook, hub, cluster, path, read, wide } & intrinsic_squeeze ~> %measure{ qa_alignment }<one_edge>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Seats, squeeze, frame coverage and edges: flagship pages sit in named seats and cards squeeze from their own box; the next slice is one shared inset for Home's entry panels, between two qa:alignment readings.`
- concepts = #[
-  `seat`,
-  `squeeze`,
-  `frame coverage`,
-  `edge`,
-  `inset`,
- ][reg=set]
- surfaces = #[
-  `.spw/conventions/region-component-ecology.spw`,
-  `js/runtime/regions/region-kin.js`,
-  `css/components/cards.css`,
-  `css/components/semantic-resonance.css`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = named_seats & container_box ~> card_squeeze<no_guessed_breakpoint>
+ concepts = { seat, squeeze, frame_coverage, edge, inset }
+ surfaces = { @region_component_ecology, @region_kin, @cards, @semantic_resonance }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -61,6 +51,7 @@ intent: .{
 @about: ~"../../../public/css/routes/surfaces/about.css"
 @component_fit_lens_journey_2026_09: ~"../../../.spw/caches/component-fit-lens-journey-2026-09.spw"
 @alignment_audit: ~"../../../scripts/alignment-audit.mjs"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
@@ -76,35 +67,46 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
+ caches = { @component_fit_lens_journey_2026_09 }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-layout_seat_squeeze-001"
  layer = "pragmatic"
- hypothesis = `Flagship pages sit in named seats (hook, hub, cluster, path, read, wide). Cards squeeze from their own box and leftover room, not from a guessed breakpoint.`
+ expression = named_seat & container_query ~> intrinsic_squeeze ~> %measure{ unseated_coverage }
+ hypothesis = "Sizing flagship seats by named region role and container room eliminates breakpoint guesswork and keeps card edges aligned."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/conventions/region-component-ecology.spw"
- probe_ref = `git diff --check`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.spw/conventions/region-component-ecology.spw unchanged or untested.`
+ probe_ref = `npm run qa:alignment && npm run audit:region-seats`
+ falsification = "Flagship routes regress to unseated hero regions or cards overflow their container measure."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `git diff --check`,
- `node --check on any edited JS`,
- `rg 'data-spw-region="hero"' on touched flagship routes should be quiet`,
- `Compact/wide smoke on /, /topics/software/, /about/`,
-][reg=set]
+^"layout_algebra"{
+ ~#with: @scholarly_utilization
+ seat_grammar = { hook; hub; cluster; path; read; wide } ~> @region_component_ecology
+ squeeze_law = container_box & leftover_room ~> @cards[inset]
+ home_inset_probe = @alignment_audit ~> home_entry_panel ~> @alignment_audit
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does layout-seat-squeeze own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of layout-seat-squeeze?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether layout-seat-squeeze still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"measurements"{
+ %unseated_frame_coverage {
+  kind = "objective"
+  source = "Review 2026-11-06"
+  value = 60
+  unit = "percent unseated"
+ }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Flagship pages sit in named seats (hook, hub, cluster, path, read, wide). Cards squeeze from their own box and leftover room, not from a…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+ i1 = flagship_routes & ~!(region_hero)
+ i2 = card_squeeze ~> intrinsic_box & ~!(guessed_breakpoint)
+}
+
+^"validation"{
+ v1 = !run{ "npm run qa:alignment" }
+ v2 = !run{ "npm run audit:region-seats" }
+ v3 = !run{ "npm run check:css" }
+ v4 = !run{ "git diff --check" }
+}

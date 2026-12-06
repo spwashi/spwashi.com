@@ -6,41 +6,13 @@
 #>plan_promo_wonder_cycle_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>promo_wonder_cycle[prime]{closes.offers.paths}(now)<what_you_leave_with>
 
 operation = "prime"
 fixity = "tending"
-
-intent: .{
- goal = `Create site structures that can change by day and by week, with separate lanes for: - promo: conversion-facing highlights, CTA cards, services, work samples, and contact nudges - wonder: atmospheric, exploratory, lore-adjacent, or curiosity-building surfaces The site should be able to serve those structures from local HTML first, then optionally hydrate them from a JSON feed.`
- owner = `promo-wonder-cycle`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `A date picks the same promo and wonder every time, a close on the 13th or 26th leaves receipts, and a notice speaks once, from a resting seat, after the read.`
- concepts = #[
-  `promo`,
-  `wonder`,
-  `cadence`,
-  `close`,
-  `resting-seat`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
@@ -53,7 +25,72 @@ intent: .{
 @services: ~"../../../services/index.html"
 @tiktok: ~"../../../tiktok/index.html"
 @film: ~"../../../topics/film/index.html"
+@now_route: ~"../../../now/index.html"
 @streaming_attention_rooms: ~"../../../.spw/caches/streaming-attention-rooms-2026-11.spw"
+@model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
+@wonder_architecture: ~"../../../.spw/conventions/wonder-architecture.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@absorbed_notice_popups: ~"../archive/discovery-notice-popups/index.spw"
+@absorbed_offer: ~"../archive/ecosystem-offer-2026-10/index.spw"
+@absorbed_powerups: ~"../archive/discovery-powerups/index.spw"
+
+intent: .{
+ owner = #promo_wonder_cycle
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = #authored_html ~> { ?wonder_lane; @promo_lane } & #resting_seat_notice ~> #close_receipts
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = #local_date ~> #deterministic_cycle & #resting_seat_notice ~> #layered_offer
+ concepts = { promo, wonder, cadence, close_receipt, resting_seat }
+ surfaces = { @feed, @cycle, @notices, @services, @tiktok, @film, @now_route, @streaming_attention_rooms }
+ fixity = #!tending
+}[reg=facet]
+
+^"cadence_algebra"{
+ ~#with: @scholarly_utilization
+ deterministic_pick = #local_date ~> { #daily_weekday; #weekly_index } ~> #authored_fallback_first
+ resting_seat = #footer_in_view & %post_scroll_1_4s & %dwell_12s & #surface_overlap ~> !toast_once
+ pricing_layers = { #picturable_anchor; #exchange_medium; #conversation_scope } & ~!(enigma_as_anchor)
+ close_ledger = { #day_13th; #day_26th } ~> { #receipts_filed; #no_receipts_filed }
+}[reg=facet]
+
+^"measurements"{
+ %services_data_min_anchors {
+  kind = "objective"
+  source = "wonder_ecosystem_offer_prices (services/index.html)"
+  value = 28
+  unit = "data-min figures"
+ }
+ %resting_seat_post_scroll_s {
+  kind = "objective"
+  source = "wonder_promo_wonder_cycle_notice_demo (restingSeatDecision)"
+  value = 1.4
+  unit = "seconds after last scroll"
+ }
+ %resting_seat_min_dwell_s {
+  kind = "objective"
+  source = "wonder_promo_wonder_cycle_notice_demo (restingSeatDecision)"
+  value = 12
+  unit = "seconds into visit"
+ }
+ %live_stream_duration_h {
+  kind = "objective"
+  source = "wonder_promo_wonder_cycle_gifts_out (2026-11-12)"
+  value = 5
+  unit = "hours"
+ }
+}[reg=facet]
 
 dispatch: .{
  plan = @plan
@@ -66,47 +103,40 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = @model_guided_refinement
+ related = { @absorbed_offer, @absorbed_powerups }
 }[reg=facet]
 
 ^"absorbs"{
- reviewed = `2026-07-12`
- plans = #[
-  `discovery-notice-popups`,
- ][reg=set]
- rule = `Absorbed by 2026-07-12 review; see each source review_disposition and archive/2026-07-12-review-execution.md.`
+ reviewed = "2026-07-12"
+ plans = { @absorbed_notice_popups }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-promo_wonder_cycle-001"
  layer = "pragmatic"
- hypothesis = `Create site structures that can change by day and by week, with separate lanes for: - promo: conversion-facing highlights, CTA cards, services, work samples, and contact nudges - wonder: atmospheric, exploratory, lore-adjacent, or curiosity-building surfaces The site should be able to serve those structures from local HTML first, then optionally hydrate them from a JSON feed.`
+ expression = #local_date{ @cycle & @feed } ~> #authored_first & #resting_seat_notice
+ hypothesis = "Serving deterministic daily/weekly entries from authored HTML first with optional JSON hydration keeps Home readable with scripts off and notices earned."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/typed/promo-wonder-cycle.js"
- probe_ref = `Confirm day/week selection is deterministic for a given date.`
- falsification = `Two renders of Home for the same date that show different daily or weekly entries, or a Home that reads empty with scripts off, falsify the cycle.`
+ probe_ref = `npm run audit:plans -- --slug=promo-wonder-cycle --check && npm run test:modules && node --check public/js/interface/discovery-notices.js`
+ falsification = "Two renders of Home on the same local date disagree, Home reads empty with scripts off, or a notice interrupts before restingSeatDecision."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `Confirm day/week selection is deterministic for a given date.`,
- `Confirm static fallback renders without the feed.`,
- `Confirm route copy still reads cleanly for human visitors.`,
- `Run git diff --check after edits.`,
- `Run node --check for any edited JS modules.`,
-][reg=set]
+^"invariants"{
+ i1 = #static_html ~> #complete_without_js & #optional_feed
+ i2 = #notice_offer ~> #resting_seat & @wonder_architecture & ~!(modal_trap)
+ i3 = #pricing_ladder ~> #layered_anchors & ~!(enigma_on_ladder)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does promo-wonder-cycle own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of promo-wonder-cycle?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether promo-wonder-cycle still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: authored cadence and the offer; the feed stays secondary to hand-authored HTML.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=promo-wonder-cycle --check" }
+ modules = !run{ "npm run test:modules" }
+ syntax = !run{ "node --check public/js/interface/discovery-notices.js && node --check public/js/typed/promo-wonder-cycle.js" }
+ integrity = !run{ "npm run spw:integrity" }
+ local = !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_promo_wonder_cycle_notice_demo
 ?["Does the intent-picked toast from 9b149fec read well on a phone, spoken from a resting seat after the read?"]{
@@ -180,6 +210,7 @@ invariants: #[
   #:depth #!experiential ~#lens(comparison)
   ~#with: @plan @services
   ~#tension: "Easy may mean easy to give (a viewer's tap) or easy to ask (the creator naming a figure). The work that lands in lore.land during battles has no figure of its own beside a gift."
+  ~#expect: "No route prices live development work beside a battle gift; services/index.html anchors One fix at $75 while now/index.html keeps live gifts mapped to lore.land/pie/ with no live-development rung."
   ~#unblocks: "L7, a live-development rung, or a decision that the live work stays unpriced"
   ~#probe(read)
   !probe{ "Over the next three lives the creator notes gifts in, gifts sent on, and what landed in lore.land, then says which reading of easy they meant and whether the live work should be priceable." }

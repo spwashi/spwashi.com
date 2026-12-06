@@ -7,6 +7,7 @@
 #>plan_factshift_center_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>factshift_center[prime]{canvas.reader.tools}(app)<hyperindex>
@@ -15,40 +16,61 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Status 2026-11-06, unchanged since 2026-10-30. factshift.com is the prototype. factshift.center examines which concepts a particular set of physics can represent, in public at about/domains/factshift.center/. The creator understands hesitance to AI and, as an engineer, can't really mind it. Agentic development adds cohesion and performance. The snapshot is the app's 99c10e6 (its own repository), carried here in aece505a. Next canvas cut: carry the dated workbench build and draw its outline (slice 5); slices 1a and 2 need no gate. Deploy is the creator's.`
- owner = `factshift-center`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | HOSTS.md | wip.spw | index.spw`
+ owner = #factshift_center
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @hosts, @wip, @interaction, @tools }
+ goal = prototype[factshift_com] ~> examination[physics, cohesion] <@snapshot>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `factshift.com is the prototype. factshift.center examines which concepts a particular set of physics can represent. A line is the specimen: the body holds its parts, a ( ) applies to the word with its body (its part of speech open), a concept refers to the whole reading, and a join is the pull between two claims. Agentic development is how that examination gains cohesion and performance.`
- concepts = #[
-  `prototype`,
-  `examination`,
-  `held-line`,
-  `physics`,
-  `cohesion`,
-  `snapshot`,
- ][reg=set]
- surfaces = #[
-  `about/domains/factshift.center/index.html`,
-  `about/domains/factshift.com/index.html`,
-  `workers/factshift-center/version.json`,
-  `workers/factshift-center/assets/index.html`,
-  `workers/factshift-center/app/src/js/modes/spw/line-anatomy.ts`,
-  `workers/factshift-center/app/src/js/modes/spw/workbench-runtime.ts`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = line[held]{ body & (scene) & <concept> & join_pull } ~> physics_examination
+ concepts = { prototype, examination, held_line, physics, cohesion, snapshot }
+ surfaces = { @domain_center, @domain_prototype, @version, @snapshot, @ui_model }
+ fixity = #!tending
+}[reg=facet]
+
+^"factshift_algebra"{
+ ~#with: @ui_model @hub @aperture_cache
+ line_layout = held_line[spw]{ body_parts & (scene) & <concept> & join_pull }
+ aperture_ladder = open ~ quiet ~ close & { L0_lean; L1_hold }
+ carry_sync = app[own_repo] ~> @snapshot & @version & ~!(source_fork)
+ distributed_core = { P0_gesture_arbitration; P1_per_frame_heat; slice_5_typed_reader }
+}[reg=facet]
+
+^"measurements"{
+ %distributed_principles {
+  kind = "objective"
+  source = "Review 2026-11-26 (P0-P5)"
+  value = 6
+  unit = "principles"
+ }
+ %runtime_type_imports {
+  kind = "objective"
+  source = "wonder_factshift_rebundle (~#expect)"
+  value = 13
+  unit = "types from spw-workbench/runtime"
+ }
+ %edge_history_band {
+  kind = "objective"
+  source = "wonder_factshift_devices (~#known)"
+  value = 72
+  unit = "px"
+ }
+ %body_quick_ms {
+  kind = "objective"
+  source = "wonder_factshift_body_hand (~#expect, body-gestures.ts)"
+  value = 280
+  unit = "ms"
+ }
 }[reg=facet]
 
 
@@ -79,6 +101,8 @@ intent: .{
 @aperture_cache: ~"../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw"
 @roundtrip_cache: ~"../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw"
 @ecosystem_audit: ~"../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw"
+@domain_center: ~"../../../about/domains/factshift.center/index.html"
+@domain_prototype: ~"../../../about/domains/factshift.com/index.html"
 
 dispatch: .{
  plan = @plan
@@ -96,41 +120,34 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `spw-inquiry-loop`
- peers = `ecosystem-architecture names factshift-center among the six worker units`
- next_sitting = `TOOLS.md, Next sitting: line navigation clarity, document paste, font sizes, then frame and button tuning. E1 and G1 follow. Spw-native payload and expansion stay later.`
+ owner_rail = #spw_inquiry_loop
+ related_plans = { @brace_semantics, @inquiry_loop }
+ peers = #ecosystem_architecture
+ next_sitting = { @tools, @interaction }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-factshift_center-001"
  layer = "pragmatic"
- hypothesis = `factshift.com is the prototype and factshift.center is the examination of which concepts a particular set of physics can represent. A held line still lays out on the snapshot. Agentic development adds cohesion and performance. Hesitance to AI is understood and, for the engineer, not minded.`
+ expression = held_line[hook]{ parts } ~> @snapshot[scene, concept, definition]
+ hypothesis = "factshift.center extends the factshift.com physics prototype so any held Spw line renders distinct scene, concept, definition, and hook regions."
  spec_ref = ~"./PLAN.md"
  impl_ref = @snapshot
- probe_ref = `npm run check:workers, which runs workers/factshift-center/test/snapshot.test.mjs.`
- falsification = `Open the snapshot with ?spw=home[hook]{software.art.practice}(atlas)<person>: no scene, concept or definition region, or no [hook] frame, falsifies it.`
+ probe_ref = "npm run check:workers && test -f workers/factshift-center/test/snapshot.test.mjs"
+ falsification = "Opening the snapshot with ?spw=home[hook]{software.art.practice}(atlas)<person> drops the scene, concept, definition, or [hook] frame."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `In the app: npx tsc --noEmit, then npx vite build.`,
- `npm run check:workers after the snapshot is carried.`,
- `A held line in Chrome, with and without ?spw=.`,
-][reg=set]
+^"invariants"{
+ i1 = factshift_com[ground] ~> proportions_kept & behavior_extends
+ i2 = app_repo[commit] ~> @snapshot[carry] & creator_deploy
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does factshift-center own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of factshift-center?`, see = @wip }[reg=facet],
- .{ ask = `Where does the canvas decide where a slot of a line sits?`, see = @plan }[reg=facet],
- .{ ask = `Where do the workbench and lore.land sit relative to this canvas?`, see = @hosts }[reg=facet],
- .{ ask = `Where does a reader start, and which worker changes the expression next?`, see = @hub }[reg=facet],
-][reg=set]
-
-invariants: #[
- `factshift.com is the ground: the center keeps its proportions and layout at the start, and may differ in menus and behavior.`,
- `The app's commits land in its own repository first; the snapshot follows here; deploy is the creator's.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=factshift-center --check" }
+ !run{ "npm run check:workers" }
+ !run{ "npm run spw:integrity" }
+}[reg=facet]
 
 #>wonder_factshift_spaces
 ?["Can the canvas set conceptual space apart from performative or descriptive space, so a reader sees which part of a line names an idea and which part does or describes something?"]{

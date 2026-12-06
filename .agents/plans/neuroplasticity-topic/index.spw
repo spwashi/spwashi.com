@@ -7,6 +7,7 @@
 #>plan_neuroplasticity_topic_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!proposed
 #:layer #!semantics
 
 expression = #>neuroplasticity_topic[prime]{ideas.figures.sources}(topics)<learner>
@@ -14,36 +15,89 @@ expression = #>neuroplasticity_topic[prime]{ideas.figures.sources}(topics)<learn
 operation = "prime"
 fixity = "proposed"
 
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @plan: ~"./PLAN.md"
 @factshift_center: ~"../factshift-center/index.spw"
 @topic_building_blocks: ~"../topic-building-blocks/index.spw"
+@topic_wiring_test: ~"../../../scripts/tests/topic-wiring.test.mjs"
+@spw_goals: ~"../../../topics/software/spw/index.html"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 intent: .{
- goal = `Status 2026-11-06. Planned, nothing built. A topic on neuroplasticity tied to how Spw grew from factshift, with visuals and interactives on factshift.center's canvas. The page waits on where it lives; every claim waits on its source; no clinical or diagnostic framing goes public.`
- owner = `neuroplasticity-topic`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #neuroplasticity_topic
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan }
+ goal = { #sourced_claims, #static_figures, @factshift_center } ~> #learner_model<non_clinical>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation"
- semantic_layer = "semantics"
- collaboration_phase = "proposing"
- memory_tier = "warm"
- bucket = "active_backlog"
+ practice = { reading, observation }
+ layer = #!semantics
+ phase = #!proposing
+ memory = #!warm
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Understanding changes because connections change with use. A model a reader can push makes that felt, as long as it says where it stops being like a brain.`
- concepts = #[
-  `co-activation`,
-  `pruning`,
-  `warm-window`,
-  `reconsolidation`,
-  `perspective`,
-  `model-limit`,
- ][reg=set]
+ thesis = #co_activation & #pruning & #warm_window & #reconsolidation ~> #perspective ~ #model_limit
+ concepts = { co_activation, pruning, warm_window, reconsolidation, perspective, model_limit }
+ surfaces = { @factshift_center, @topic_building_blocks, @spw_goals }
+ fixity = #!proposed
+}[reg=facet]
+
+^"plasticity_algebra"{
+ ~#with: @scholarly_utilization
+ hebbian_chunk = { a, b } & !co_activate(a, b) ~> { a.b } ~ #model_limit
+ use_decay = #tie_unused ~> !weaken ~> #pruned_edge
+ temperature_regime = #warm_window[alpha] ~> #plastic_structure ~> #cool_settle
+ dual_perspective = studentA@ece_120 ~ tutor@ece_120 ~> #shared_words & ~!(shared_ground)
+}[reg=facet]
+
+^"measurements"{
+ %topic_shelf_areas {
+  kind = "objective"
+  source = "wonder_neuroplasticity_home (topics shelf)"
+  value = 17
+  unit = "areas"
+ }
+}[reg=facet]
+
+dispatch: .{
+ plan = @plan
+ factshift_center = @factshift_center
+ topic_building_blocks = @topic_building_blocks
+ topic_wiring_test = @topic_wiring_test
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = @topic_building_blocks
+ related = { @factshift_center, @topic_building_blocks }
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-neuroplasticity_topic-001"
+ layer = "semantic"
+ expression = #claim[sourced]{ figure & interactive_limit } ~> #non_clinical_topic
+ hypothesis = "Pairing primary-source claims with explicit model limits teaches learning plasticity on factshift.center without clinical framing."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../factshift-center/PLAN.md"
+ probe_ref = `npm run audit:plans -- --slug=neuroplasticity-topic --check && node --test scripts/tests/topic-wiring.test.mjs`
+ falsification = "A public draft makes clinical/diagnostic promises, cites an unverified claim as settled, or omits where the canvas model stops."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ i1 = #public_copy ~> ~!(clinical_or_diagnostic_claim)
+ i2 = #biological_claim ~> #primary_source & #open_dispute_tag
+ i3 = #canvas_interactive ~> #scripts_off_figure & #explicit_model_limit
+}[reg=facet]
+
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=neuroplasticity-topic --check" }
+ wiring = !run{ "node --test scripts/tests/topic-wiring.test.mjs" }
+ integrity = !run{ "npm run spw:integrity" }
 }[reg=facet]
 
 #>wonder_neuroplasticity_home

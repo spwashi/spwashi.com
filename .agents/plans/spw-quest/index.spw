@@ -6,6 +6,7 @@
 #>plan_spw_quest_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>spw_quest[prime]{guide.pivot.build}(worker)<clarity>
@@ -14,40 +15,42 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Status 2026-11-06. spw.quest is live from the creator's 2026-11-05 deploy: the guide and its note, /learn, /build, /specimens, /constructs and /pivot. L (either slot order) and M's body turns are on main and wait on the next deploy, the creator's call. Next: M2, a walk trail on /pivot, then N and O, each one session.`
- owner = `spw-quest`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw | wip.spw | note-shell-design.md | physics-floor.md`
+ owner = #spw_quest
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @expert_rooms, @note_shell_design, @physics_floor }
+ goal = line[authored] ~> { @worker, @pivot, @build_src, @specimens_src }[no_js_ok] <clarity>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `A line is easier to learn when you can change one slot and see where it lands before you go; spw.quest gives every room a line to change, read on the worker with scripts off.`
- concepts = #[
-  `guide-and-note`,
-  `specimen-shelf`,
-  `construct-cards`,
-  `pivot-one-change-away`,
-  `slot-order-kept`,
-  `dated-parser-release`,
- ][reg=set]
- surfaces = #[
-  `workers/spw-quest/src/index.js`,
-  `workers/spw-quest/src/pivot.js`,
-  `workers/spw-quest/src/build.js`,
-  `workers/spw-quest/src/specimens.js`,
-  `about/domains/spw.quest/index.html`,
-  `scripts/lib/chrome-headless-harness.mjs`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = line[any_slot_order] ~> @pivot[one_change] ~> @build_src & ~!(slot_loss)
+ concepts = { guide_and_note, specimen_shelf, construct_cards, single_slot_pivot, preserved_slot_order, dated_parser_release }
+ surfaces = { @worker, @pivot, @build_src, @specimens_src, @index, @chrome_headless_harness }
+ fixity = #!tending
+}[reg=facet]
+
+^"quest_algebra"{
+ ~#with: @worker @pivot @compound
+ slot_invariant = { <concept>, (scene), [mode], {definition} } ~> any_order & lossless_roundtrip
+ pivot_step = line[N] ~> single_slot_edit ~> line[N_plus_1] <preview_before_jump>
+ static_first = { @worker; @specimens_src } ~> scripts_off_reading & progressive_enhance
+}[reg=facet]
+
+^"measurements"{
+ %route_expressions {
+  kind = "objective"
+  source = "wonder_spw_quest_slot_order (~#hypothesis)"
+  value = 986
+  unit = "route expressions"
+ }
 }[reg=facet]
 
 
@@ -62,6 +65,10 @@ intent: .{
 @chrome_headless_harness: ~"../../../scripts/lib/chrome-headless-harness.mjs"
 @index: ~"../../../about/domains/spw.quest/index.html"
 @compound: ~"../../../.spw/conventions/compound-expressions.spw"
+@note_shell_design: ~"./note-shell-design.md"
+@physics_floor: ~"./physics-floor.md"
+@build_src: ~"../../../workers/spw-quest/src/build.js"
+@specimens_src: ~"../../../workers/spw-quest/src/specimens.js"
 
 dispatch: .{
  plan = @plan
@@ -73,39 +80,34 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `ecosystem-architecture`
- note = `spw-architecture-ecology, the rail named here until 2026-11-06, is archived; ecosystem-architecture sequences the worker's reader bundle (S3) and the query instrument (S4).`
+ owner_rail = #ecosystem_architecture
+ replaces = #spw_architecture_ecology
+ coordinates = { S3_reader_bundle, S4_query_instrument }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-spw_quest-001"
  layer = "pragmatic"
- hypothesis = `Every spw.quest room reads a line on the worker with scripts off, and a line carried between /specimens, /pivot and /build keeps every slot it holds, in its author's order.`
+ expression = { @specimens_src, @pivot, @build_src } ~> lossless_slots & scripts_off_reading
+ hypothesis = "Every spw.quest room renders a line server-side without scripts and carries lines across /specimens, /pivot, and /build preserving all slots and order."
  spec_ref = ~"./PLAN.md"
  impl_ref = @worker
- probe_ref = `npm run check:workers, which runs the six quest test files and carry-specimens.mjs --check.`
- falsification = `/pivot?line=beans<food>(kitchen)[mode]{stew} offers a pivot that drops the scene or the concept, or a room answers a line with no reading when scripts are off.`
+ probe_ref = "npm run check:workers && node --import ./scripts/tests/register-public-imports.mjs workers/spw-quest/carry-specimens.mjs --check"
+ falsification = "Pivoting ?line=beans<food>(kitchen)[mode]{stew} drops scene or concept, or a room returns no reading with scripts off."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `npm run check:workers, which runs the six quest test files and carry-specimens.mjs --check.`,
- `node --check on touched files.`,
- `Phone stills through the harness for any change a reader sees.`,
- `For slice C, a real install on a scratch repository through spw:doctor.`,
-][reg=set]
+^"invariants"{
+ i1 = all_rooms ~> scripts_off_reading & progressive_typing
+ i2 = slot_carry ~> preserved_slots & author_order
+ i3 = deploy_gate ~> creator_only & ~!(agent_deploy)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does spw-quest own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first for M2, the walk trail?`, see = @pivot }[reg=facet],
- .{ ask = `What command or check falsifies whether spw-quest still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Every room reads with scripts off; scripts only add reading as you type.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Deploy is the creator's; agents do not deploy.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=spw-quest --check" }
+ !run{ "npm run check:workers" }
+ !run{ "npm run spw:doctor" }
+}[reg=facet]
 
 #>wonder_spw_quest_published_cli
 ?["Should Spw be runnable without a git submodule, through a published CLI, or is the mounted workbench the point?"]{

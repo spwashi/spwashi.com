@@ -6,6 +6,7 @@
 #>plan_brace_semantics_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>brace_semantics[prime]{pairs.labels.serializer}(language)<one_reading>
@@ -14,37 +15,42 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `The braces mean different things in different files, the parser reads labels as words, and eleven serializers each invent a shape. This plan asks the creator five decisions (section A), then gives pages, regions and components one way into Spw and a way back, a < & > instrument as the first authored element, and a door from the home page into spw.quest.`
- owner = `brace-semantics`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #brace_semantics
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = { @operator_detection, @spw_workbench_parser } ~> one_brace_reading & { @build_expression_manifest, @build_peer_kit }
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `The braces mean different things in different files, the parser reads labels as words, and eleven serializers each invent a shape.`
- concepts = #[
-  `different`,
-  `spw`,
-  `brace-semantics`,
-  `status`,
-  `proposed`,
- ][reg=set]
- surfaces = #[
-  `.spw/_workbench`,
-  `js/kernel/operator-detection.js`,
-  `scripts/build-expression-manifest.mjs`,
-  `scripts/build-peer-kit.mjs`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = { page, region, component } ~> one_roundtrip[spw] <~ @spw_workbench_parser
+ concepts = { brace_pair_meaning, label_parsing, single_serializer, roundtrip_control }
+ surfaces = { @workbench, @operator_detection, @build_expression_manifest, @build_peer_kit, @spw_workbench_parser }
+ fixity = #!tending
+}[reg=facet]
+
+^"brace_algebra"{
+ ~#with: @operator_detection @spw_workbench_parser
+ one_reading = { [mode], {body}, (scene), <concept> } ~> @spw_workbench_parser
+ roundtrip = control[host] ~> write_expression ~> readExpressionSlots ~> control[host]
+ serializer_convergence = eleven_serializers ~> @build_expression_manifest & @build_peer_kit
+}[reg=facet]
+
+^"measurements"{
+ %semantic_expression_hosts {
+  kind = "objective"
+  source = "wonder_brace_semantics_highlighter_then_now (~#expect, 2026-10-13)"
+  value = 1075
+  unit = "hosts"
+ }
 }[reg=facet]
 
 
@@ -70,38 +76,35 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-brace_semantics-001"
  layer = "pragmatic"
- hypothesis = `The braces mean different things in different files, the parser reads labels as words, and eleven serializers each invent a shape. This plan asks the creator five decisions (section A), then gives pages, regions and components one way into Spw and a way back, a < & > instrument as the first authored element, and a door from the home page into spw.quest.`
+ expression = { @operator_detection, @build_expression_manifest } ~> roundtrip[brace_pair] <~ @spw_workbench_parser
+ hypothesis = "Standardizing one meaning per brace pair and one serializer lets pages, regions, and components round-trip through Spw without prose fallback."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/_workbench"
- probe_ref = `npm run audit:plans -- --slug=brace-semantics.`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.spw/_workbench unchanged or untested.`
+ probe_ref = "npm run audit:plans -- --slug=brace-semantics --check && npm run audit:braces"
+ falsification = "Serializer fixtures fail to round-trip through spw-workbench-reader.js with matched labels or rely on prose fallback."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `npm run audit:plans -- --slug=brace-semantics.`,
- `Serializer fixtures parse back through public/js/semantic/spw-workbench-reader.js with no prose fallback and matched labels.`,
- `npm run check:workers and npm run build:peer-kit -- --check for anything carried to spw.quest.`,
- `npm run audit:root-writes and phone stills for the instrument; npm run check:local.`,
-][reg=set]
+^"invariants"{
+ i1 = brace_pair[taught] ~> one_meaning & ~!(file_local_drift)
+ i2 = { page, region, component } ~> one_entry & one_way_back
+ i3 = serializer_output ~> @spw_workbench_parser & ~!(prose_fallback)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does brace-semantics own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of brace-semantics?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether brace-semantics still holds?`, see = @plan }[reg=facet],
-][reg=set]
-
-invariants: #[
- `Owner intent: one meaning per brace pair wherever it is taught, and one way into Spw and back for a page, a region and a component.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=brace-semantics --check" }
+ !run{ "npm run audit:braces" }
+ !run{ "npm run audit:root-writes" }
+ !run{ "npm run build:peer-kit -- --check" }
+ !run{ "npm run check:workers" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_brace_semantics_curly_name
 ?["Does { } name a definition, a direction or a behavior, read as one word everywhere it is taught?"]{

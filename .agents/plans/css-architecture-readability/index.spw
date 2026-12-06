@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep as the canonical CSS maintenance rail; PLAN.md cut from 807 to 400 lines (landed and handed-off patches collapsed, Patch 9 settled by 09713d0d); the debug sheet's section banners landed 2026-11-12 (slice 2, comments only); next is the compact overlay, and its two creator questions are wonders.
 # Plan Index — CSS Architecture Readability Series
-#
-# Make the site's CSS easier to read, inspect, and refactor while improving the developer experience of changing UX behavior. The next series should turn the first debug-label pass…
 
 #>plan_css_architecture_readability_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>css_architecture_readability[prime]{ownership.banners.overlay}(css)<findable_dimension>
@@ -13,69 +12,10 @@ expression = #>css_architecture_readability[prime]{ownership.banners.overlay}(cs
 operation = "prime"
 fixity = "tending"
 
-intent: .{
- goal = `Make the site's CSS easier to read, inspect, and refactor while improving the developer experience of changing UX behavior. The next series should turn the first debug-label pass into a literate maintainability program: clearer ownership boundaries, behavior-facing names, smaller files, stronger local tokens, less selector guesswork, and repeatable validation. This is a CSS architecture plan, not a redesign. The site should look materially the same unless a local cleanup reveals a small behavior bug or a confusing affordance that should be corrected in place.`
- owner = `css-architecture-readability`
- kind = `plan`
- bucket = `canonical_tracks`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "canonical_tracks"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `CSS files are instructional artifacts — scope, owner, debug hooks before rules. Cascade is priority; delivery is a request schedule; kinship is the combinators.`
- concepts = #[
-  `layer-order`,
-  `debug-owner`,
-  `literate-css`,
-  `cascade-vs-delivery`,
-  `combinator-kinship`,
-  `ux-traceability`,
- ][reg=set]
- surfaces = #[
-  `public/css/`,
-  `AGENTS.md CSS layer table`,
-  `.spw/conventions/css-instruction.spw`,
-  `.spw/conventions/stylesheet-ecology.spw`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Teacher at the whiteboard — name why a rule lives where it does.`
- accuracy = `Layered tree and scoped bundles landed. Flourish spend now idle-loads; @layer is named as cascade, not load.`
- direction = `When touching ornament or wonder, make child and sibling combinators the readable sentence. Evict metaphysical-paper only if first paint still holds.`
- inspiration = `Future editors read CSS as curriculum, not archaeology.`
- alignment = `canonical CSS rail — core-css-spend-cut, stylesheet-ecology, css-instruction`
-}[reg=facet]
-
-^"connection_points"{
- owner_rail = `css-architecture-readability`
- related_plans = #[
-  `core-css-spend-cut`,
-  `compositional-css-electrostatics`,
-  `public-entrance-runtime-payload`,
-  `semantic-classname-layers`,
- ][reg=set]
- public_surface = `/about/plans/`
-}[reg=facet]
-
-^"research_bridge"{
- convention = `.spw/conventions/css-instruction.spw#cascade_vs_delivery`
- ecology = `.spw/conventions/stylesheet-ecology.spw`
- audit = `.spw/audits/progressive-css-module-scopes-2026-07`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @style: ~"../../../public/css/style.css"
 @debug: ~"../../../public/css/effects/debug.css"
@@ -85,58 +25,126 @@ intent: .{
 @css_instruction: ~"../../../.spw/conventions/css-instruction.spw"
 @core_css_spend_cut: ~"../core-css-spend-cut/PLAN.md"
 @compositional_css_electrostatics: ~"../archive/compositional-css-electrostatics/index.spw"
+@css_maintainability_refactor: ~"../archive/css-maintainability-refactor/index.spw"
+@css_progressive_ornaments: ~"../archive/css-progressive-ornaments/index.spw"
 @home: ~"../../../public/css/routes/surfaces/home.css"
 @settings: ~"../../../public/css/routes/surfaces/settings.css"
 @settings_forms: ~"../../../public/css/routes/surfaces/settings-forms.css"
 @debug_entry: ~"../../../src/styles/entries/debug.css"
+@public_css: ~"../../../public/css/"
+@css_module_scopes_audit: ~"../../../.spw/audits/progressive-css-module-scopes-2026-07/"
+
+intent: .{
+  owner = #css_architecture_readability
+  kind = #!plan
+  bucket = #!canonical_tracks
+  artifacts = { @plan, @style, @debug, @readme, @css_instruction }
+  goal = { ownership_boundary, debug_banners, compact_overlay } ~> literate_css<findable_dimension>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = #!pragmatics
+  phase = #!tending
+  memory = #!hot
+  bucket = #!canonical_tracks
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = { @style[layer_priority], @stylesheet_ecology[delivery], combinator_kinship } ~> curriculum<not_archaeology>
+  concepts = { layer_order, debug_owner, literate_css, cascade_vs_delivery, combinator_kinship, ux_traceability }
+  surfaces = { @public_css, @css_instruction, @stylesheet_ecology, @readme }
+  fixity = #!tending
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!whiteboard ~ "name why a rule lives where it does"
+  accuracy = { @style[layers], @stylesheet_ecology[idle_flourish] } & ~!(layer_as_load)
+  direction = { child_combinator, sibling_combinator } ~> readable_sentence & compact_overlay
+  inspiration = "future editors read CSS as curriculum, not archaeology"
+  alignment = { @core_css_spend_cut, @stylesheet_ecology, @css_instruction }
+}[reg=facet]
+
+^"connection_points"{
+  owner_rail = #css_architecture_readability
+  related_plans = { #core_css_spend_cut, @compositional_css_electrostatics, #public_entrance_runtime_payload, #semantic_classname_layers }
+  public_surface = #about_plans
+}[reg=facet]
+
+^"research_bridge"{
+  conventions = { @css_instruction, @stylesheet_ecology }
+  audits = { @css_module_scopes_audit }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- style = @style
- debug = @debug
- operator_site_projection = @operator_site_projection
- readme = @readme
- stylesheet_ecology = @stylesheet_ecology
- css_instruction = @css_instruction
- core_css_spend_cut = @core_css_spend_cut
- compositional_css_electrostatics = @compositional_css_electrostatics
- home = @home
- settings = @settings
- settings_forms = @settings_forms
- debug_entry = @debug_entry
+  plan = @plan
+  style = @style
+  debug = @debug
+  operator_site_projection = @operator_site_projection
+  readme = @readme
+  stylesheet_ecology = @stylesheet_ecology
+  css_instruction = @css_instruction
+  core_css_spend_cut = @core_css_spend_cut
+  compositional_css_electrostatics = @compositional_css_electrostatics
+  home = @home
+  settings = @settings
+  settings_forms = @settings_forms
+  debug_entry = @debug_entry
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"absorbs"{
- reviewed = `2026-07-12`
- plans = #[
-  `css-maintainability-refactor`,
-  `css-progressive-ornaments`,
- ][reg=set]
- rule = `Absorbed by 2026-07-12 review; see each source review_disposition and archive/2026-07-12-review-execution.md.`
+  reviewed = "2026-07-12"
+  plans = { @css_maintainability_refactor, @css_progressive_ornaments }
+  rule = #absorbed_by_2026_07_12_review
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-css_architecture_readability-001"
- layer = "pragmatic"
- hypothesis = `Make the site's CSS easier to read, inspect, and refactor while improving the developer experience of changing UX behavior. The next series should turn the first debug-label pass into a literate maintainability program: clearer ownership boundaries, behavior-facing names, smaller files, stronger local tokens, less selector guesswork, and repeatable validation. This is a CSS architecture plan, not a redesign. The site should look materially the same unless a local cleanup reveals a small behavior bug or a confusing affordance that should be corrected in place.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../public/css/style.css"
- probe_ref = `rg 'css-architecture-readability' .agents/plans/css-architecture-readability`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/css/style.css unchanged or untested.`
- status = "active"
+  claim_id = "plan-css_architecture_readability-001"
+  layer = "pragmatic"
+  expression = { @style, @debug_entry, @css_instruction } ~> literate_ownership<no_selector_guesswork>
+  hypothesis = "Clear layer boundaries, behavior-facing names, and a compact layer overlay cut CSS discovery cost without redesigning public routes."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../public/css/style.css"
+  probe_ref = `npm run check:css && rg -n 'debug-layers=' src/styles/entries/debug.css`
+  falsification = "Layer order drifts from style.css, delivery bundles bypass stylesheet-ecology, or debug overlays obscure controls at pocket width."
+  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does css-architecture-readability own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of css-architecture-readability?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for css-architecture-readability?`, see = @index#plan_refinement }[reg=facet],
-][reg=set]
+^"css_readability_algebra"{
+  ~#with: @scholarly_utilization
+  cascade_vs_delivery = @style[cascade_priority] ~ @stylesheet_ecology[request_schedule]
+  literate_sheet = { scope_banner; owner_marker; combinator_sentence; token_budget } ~> inspectable_css
+  debug_overlay = @debug_entry[compact_mode] ~> ownership_visible<pocket_safe>
+  contract_pair = @css_instruction ~ @readme
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Make the site's CSS easier to read, inspect, and refactor while improving the developer experience of changing UX behavior. The next series…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"measurements"{
+  %plan_lines_before {
+    kind = "objective"
+    source = "Review 2026-11-06"
+    value = 807
+    unit = "lines"
+  }
+  %plan_lines_after {
+    kind = "objective"
+    source = "Review 2026-11-06"
+    value = 400
+    unit = "lines"
+  }
+}[reg=facet]
+
+^"invariants"{
+  i1 = @style[layer_order] ~> immutable_unless_agents_and_convention_move_together
+  i2 = @debug_entry[overlay] & pocket_viewport ~> legible_without_covering_controls
+  i3 = { @css_instruction; @readme } ~> single_disagreement_resolution_rule
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run check:css" }
+  !run{ "npm run audit:operator-css" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_css_architecture_readability_compact_default
 ?["On a small screen, should the layer overlay open compact (outlines, labels on hover and focus), and should a label speak Spw (#:routes) or plain words (layer: routes)?"]{

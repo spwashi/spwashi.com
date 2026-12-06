@@ -8,6 +8,7 @@
 #>plan_core_css_spend_cut_index
 #:index #!plan
 #:operation #!align
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>core_css_spend_cut[align]{first_paint.atmosphere}(core_css)<lighter_arrival>
@@ -16,69 +17,103 @@ operation = "align"
 fixity = "tending"
 
 intent: .{
- goal = `Keep bundles/core.css at first-paint structure only. Atmosphere — wonder, grain, cinematic, ornament, theme-resonance, inspect overlays — follows its runtime owner or the idle flourish envelope, in the same @layer it already occupied. A late restyle may add paint but may never hide, move, or resize content the visitor has already read. This is a delivery-schedule plan, not a redesign and not an @layer reorder.`
- owner = `core-css-spend-cut`
- kind = `plan`
- bucket = `css_layout_interaction`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #core_css_spend_cut
+ kind = #!plan
+ bucket = #!css_layout_interaction
+ artifacts = { @plan, #index }
+ goal = @style_core[first_paint]{ structure } & @flourish_pack[idle]{ atmosphere } ~> bundles{ preserved_layer_order & ~!(late_restyle_shift) }
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "observation | align | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "align | tending"
- memory_tier = "warm"
- bucket = "css_layout_interaction"
+ practice = { observation, align, tending }
+ layer = #!pragmatics
+ phase = { align, tending }
+ memory = #!warm
+ bucket = #!css_layout_interaction
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `@layer is cascade geology — which rule wins — not a load optimizer; delivery is which file is requested, when, and how it is cached, and core must carry only what first paint needs to render structure the reader can trust.`
- concepts = #[
-  `cascade-vs-delivery`,
-  `first-paint-structure`,
-  `idle-flourish-envelope`,
-  `late-restyle-ban`,
-  `combinator-literature`,
-  `soft-core-budget`,
- ][reg=set]
- surfaces = #[
-  `public/css/style-core.css`,
-  `public/css/tokens/flourish-defaults.css`,
-  `public/css/effects/flourish-pack.css`,
-  `public/css/components/runtime-inspect.css`,
-  `public/js/kernel/deferred-styles.js`,
-  `scripts/ts/css-contracts.mts`,
-  `.spw/conventions/css-instruction.spw`,
-  `.spw/conventions/stylesheet-ecology.spw`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = @layer{ cascade_geology } ~ delivery{ fetch_schedule } ~> first_paint[structure]{ @style_core }
+ concepts = { cascade_vs_delivery, first_paint_structure, idle_flourish_envelope, late_restyle_ban, combinator_literature, soft_core_budget }
+ surfaces = { @style_core, @flourish_defaults, @flourish_pack, @runtime_inspect, @deferred_styles, @css_contracts, @css_instruction, @stylesheet_ecology }
+ fixity = #!tending
+}[reg=facet]
+
+^"delivery_algebra"{
+ split_schedule = @style_core[first_paint]{ structure } ~> { @deferred_styles; @flourish_pack }[idle]{ atmosphere }
+ layer_conservation = layers@style_core & layers@flourish_pack ~> ~!(unlayered_override)
+ late_restyle_guard = late_sheet[atmosphere]{ paint } & ~!(hide, move, resize)
+ kinship_syntax = selector[literate]{ { child_direct; sibling_next; has_kin } } ~> %measure{ core_kib }
+}[reg=facet]
+
+^"measurements"{
+ %core_bundle_kib {
+  kind = "objective"
+  source = "Review 2026-11-12 (npm run css:payload)"
+  value = 1728.4
+  unit = "KiB (of 1740.8 KiB soft ceiling)"
+ }
+ %post_paint_sheets {
+  kind = "objective"
+  source = "Review 2026-11-12 (npm run css:payload)"
+  value = 11
+  unit = "sheets whose module mounts after first paint"
+ }
+ %core_measured_2026_09_07 {
+  kind = "objective"
+  source = "plan_refinement (2026-09-07)"
+  value = 1602.3
+  unit = "KiB (under 1638 KiB soft line)"
+ }
+ %route_website_kib {
+  kind = "objective"
+  source = "plan_refinement (2026-09-07)"
+  value = 129.3
+  unit = "KiB"
+ }
+ %website_bundle_bytes {
+  kind = "objective"
+  source = "#wonder_core_css_spend_cut_website_ceiling"
+  value = 143360
+  unit = "bytes (140 KiB soft budget across 38 pages)"
+ }
+ %design_css_kib {
+  kind = "objective"
+  source = "#wonder_core_css_spend_cut_website_ceiling"
+  value = 75.4
+  unit = "KiB"
+ }
+ %design_experiments_css_kib {
+  kind = "objective"
+  source = "#wonder_core_css_spend_cut_website_ceiling"
+  value = 25.0
+  unit = "KiB"
+ }
+ %website_css_kib {
+  kind = "objective"
+  source = "#wonder_core_css_spend_cut_website_ceiling"
+  value = 31.9
+  unit = "KiB"
+ }
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Mechanic, not showrunner — name what arrives, when, and which combinators the sheet is allowed to speak.`
- accuracy = `First cut landed 2026-08-18. The 2026-09-03 lifecycle pass took core 1702 -> ~1630 KiB (atmosphere to the idle envelope, route-only grids to route bundles, dormant swipe rules removed, runtime-owned effects load with their modules). Measured 2026-09-07: core 1602.3 KiB, under the 1638 KiB soft line; route:website 129.3 KiB is the one route bundle over its own soft budget. Named first-paint PE (@property interpolation, reading-groove tokens, no-JS section-handle focus, :has() kinship) may sit above the core line without failing — do not strip those names to go green.`
- direction = `Split route-local enhancement families further only if the website route budget needs a hard ceiling; keep their grid geometry synchronous. Page-anatomy stays in core until a first-paint probe calls it atmosphere. Combinator literature is practice when touching ornament or wonder, not a new plan.`
- inspiration = `An observant reader should hear kinship in the selectors (>, +, :has()); a visitor should never watch the page shove what they already read.`
- alignment = `Owner rail css-architecture-readability. Conventions css-instruction (cascade_vs_delivery, combinator_literature, late_restyle) and stylesheet-ecology. Sibling payload public-entrance-runtime-payload; noun grammar semantic-classname-layers.`
+ tone = mechanic ~> { payload_schedule; combinator_kinship } & ~!(showrunner)
+ accuracy = core@1728_4_kib & post_paint@11_sheets & first_paint_pe[exempt]{ property_interp, groove_tokens, handle_focus, has_kinship }
+ direction = { probe_one_sheet; keep_sync_grid_geometry; keep_page_anatomy_until_probe }
+ inspiration = literate_selectors ~ quiet_first_paint & ~!(content_shove)
+ alignment = { @css_architecture_readability, @css_instruction, @stylesheet_ecology, @public_entrance_runtime_payload, @semantic_classname_layers }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `css-architecture-readability`
- related_plans = #[
-  `css-architecture-readability`,
-  `public-entrance-runtime-payload`,
-  `semantic-classname-layers`,
-  `compositional-css-electrostatics`,
-  `data-attribute-css-token-refinement`,
- ][reg=set]
- public_surface = `/about/plans/`
+ owner_rail = @css_architecture_readability
+ related_plans = { @css_architecture_readability, @public_entrance_runtime_payload, @semantic_classname_layers, #compositional_css_electrostatics, #data_attribute_css_token_refinement }
+ public_surface = #about_plans
 }[reg=facet]
 
 ^"research_bridge"{
- convention = `.spw/conventions/css-instruction.spw#cascade_vs_delivery`
- ecology = `.spw/conventions/stylesheet-ecology.spw#progressive_enhancement`
- audit = `.spw/audits/progressive-css-module-scopes-2026-07`
- cache = `.spw/caches/arrival-perceptibility-2026-08.spw`
+ local_research = { @css_instruction, @stylesheet_ecology, @arrival_perceptibility, #progressive_css_module_scopes_2026_07 }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
@@ -118,33 +153,27 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-core_css_spend_cut-001"
  layer = "pragmatic"
- hypothesis = `Core CSS can carry first-paint structure alone while wonder, grain, cinematic, ornament, theme-resonance, and inspect overlays load with their runtime owner or the idle flourish envelope — each deferred sheet restating the canonical @layer order — without the visitor ever watching a late restyle hide, move, or resize what they already read.`
+ expression = @style_core[structure] & @flourish_pack[atmosphere] ~> bundles{ canonical_layers & ~!(layout_shift) }
+ hypothesis = "Deferring atmosphere sheets to runtime owners or idle flourish reduces core.css KiB while preserving canonical @layer order without late layout shifts."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/css/style-core.css"
- probe_ref = `npm run css:payload`
- falsification = `A patch claims a core-spend cut while bundles/core.css KiB is unchanged in npm run build:css; or a deferred sheet omits the canonical @layer list and dumps unlayered rules; or a late restyle hides, moves, or resizes first-paint content.`
+ probe_ref = `npm run css:payload && npm run check:css`
+ falsification = "A spend-cut patch leaves core.css KiB unchanged, drops the canonical @layer statement in deferred sheets, or shifts read content on late restyle."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does core-css-spend-cut own, and what is explicitly out of scope (no @layer reorder, no token/shell/frame/card moves)?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of core-css-spend-cut?`, see = @index }[reg=facet],
- .{ ask = `What is the current core KiB, the soft budget, and which bundle is over?`, see = @index#plan_refinement }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = @layer{ cascade_order } & ~!(reorder_for_spend)
+ i2 = @flourish_pack & @deferred_styles ~> head_restate{ layers@style_core }
+ i3 = late_atmosphere[paint_only] & ~!(hide, move, resize)
+}[reg=facet]
 
-validation: #[
- `npm run build:css`,
- `node --check on edited JS`,
- `npm run css:payload`,
- `flourish-pack.css begins with the same @layer list as style-core.css`,
-][reg=set]
-
-invariants: #[
- `Owner intent: keep bundles/core.css at first-paint structure; atmosphere follows its runtime owner or the idle flourish envelope in the same @layer.`,
- `PLAN.md sequences scope and validation order; index.spw routes inspection and selection.`,
- `@layer is cascade, not delivery — do not reorder layers to chase spend.`,
- `A soft core overage that is named first-paint PE substrate is not a blocker; a late restyle that shoves read content is.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run build:css" }
+ !run{ "npm run css:payload" }
+ !run{ "npm run check:css" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_core_css_spend_cut_website_ceiling
 ?["The website route bundle sits exactly at its 140 KiB soft budget: should it get a hard ceiling, stay soft, or should /design/ get a bundle of its own?"]{

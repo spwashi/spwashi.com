@@ -1,11 +1,10 @@
 # Review 2026-11-12 — keep as the copy-register owner: C1 (slop #feeling) waits on the creator; C2 landed, on Home's two flat ledes and fifteen design ledes, and one flat-only unit is left, the curriculum's; authored base prose stays complete.
 # Plan Index — Semantic Copy Depth
-#
-# Let readers tune how much copy is visible without splitting the site into separate versions. The base page should remain readable and crawlable; optional layers should reveal…
 
 #>plan_semantic_copy_depth_index
 #:index #!plan
 #:operation #!contract
+#:fixity #!stable
 #:layer #!pragmatics
 
 expression = #>semantic_copy_depth[contract]{depth.register.expressions}(copy)<readable_depth>
@@ -13,96 +12,124 @@ expression = #>semantic_copy_depth[contract]{depth.register.expressions}(copy)<r
 operation = "contract"
 fixity = "stable"
 
-intent: .{
- goal = `Let readers tune how much copy is visible without splitting the site into separate versions. The base page should remain readable and crawlable; optional layers should reveal theory, genre, culinary vocabulary, and route bridges when semantic density or runtime posture asks for more depth. This plan now also covers the entry/normal/dense distinction that route-register and inspect surfaces need to stay legible.`
- owner = `semantic-copy-depth`
- kind = `plan`
- bucket = `semantic_rails`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "tending"
- memory_tier = "warm"
- bucket = "semantic_rails"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Formalize entry/normal/dense/technical copy depth as a teachable register alongside semantic layers.`
- concepts = #[
-  `copy-depth`,
-  `register`,
-  `entry-normal-dense`,
-  `referentiality`,
-  `reading-calm`,
-  `thought-trace`,
-  `display-case`,
- ][reg=set]
- surfaces = #[
-  `.spw/conventions/copy-ecology.spw`,
-  `data-spw-copy-depth on routes`,
- ][reg=set]
- fixity_tier = `stable`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Editorial — respect reading calm on public routes.`
- accuracy = `copy-depth pilots on design/composition; site-wide register is uneven.`
- direction = `2026-09-28: a link-dense paragraph is a thought trace or a shelf. First slices are /topics/slop/#feeling and /topics/math/#pure-math-routes. Scene (turn), shelf mode [case], dense layer for the shelf. No new attribute family. Smell list: .spw/caches/ai-writing-smells-2026-09.spw.`
- inspiration = `Readers should feel led, not lectured.`
- alignment = `vocabulary-metaphor-growth-synthesis, component-region-personality`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
+@copy_ecology: ~"../../../.spw/conventions/copy-ecology.spw"
+@copy_accessor: ~"../../../.spw/conventions/copy-accessor.spw"
+@ai_writing_smells: ~"../../../.spw/caches/ai-writing-smells-2026-09.spw"
+@slop_feeling: ~"../../../topics/slop/index.html#feeling"
+@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
+@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+@copy_review_2026_11: ~"./copy-review-2026-11.spw"
+@update_clusters_2026_11: ~"./update-clusters-2026-11.spw"
+
+intent: .{
+  owner = #semantic_copy_depth
+  kind = #!plan
+  bucket = #!semantic_rails
+  artifacts = { @plan, @copy_review_2026_11, @update_clusters_2026_11 }
+  goal = base_prose[crawlable] ~> { entry; normal; dense }<readable_depth>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!warm
+  bucket = #!semantic_rails
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = copy[register]{ entry, normal, dense, technical } & base_prose<one_page>
+  concepts = { copy_depth, register, entry_normal_dense, referentiality, reading_calm, thought_trace, display_case }
+  surfaces = { @copy_ecology, @copy_accessor, @slop_feeling }
+  fixity = #!stable
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!editorial ~ "respect reading calm on public routes"
+  accuracy = @copy_review_2026_11 & site_wide_register[uneven]
+  direction = { @slop_feeling, #pure_math_routes } & (turn){ shelf[case], dense } & ~!(new_attr_family)
+  inspiration = "readers feel led, not lectured"
+  alignment = { #vocabulary_metaphor_growth_synthesis, #component_region_personality, @ai_writing_smells }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
+  plan = @plan
+  copy_ecology = @copy_ecology
+  copy_accessor = @copy_accessor
+  ai_writing_smells = @ai_writing_smells
+  copy_review_2026_11 = @copy_review_2026_11
+  update_clusters_2026_11 = @update_clusters_2026_11
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `plan_ecology_semantics` ; path = `.spw/audits/plan-ecology-semantics-2026-07.spw` }[reg=facet],
-  .{ label = `commit_skill_induction` ; path = `.spw/audits/commit-skill-induction-2026-07/index.spw` }[reg=facet],
-  .{ label = `spw_architecture_ecology` ; path = `.spw/conventions/spw-architecture-ecology.spw` }[reg=facet],
-  .{ label = `ai_writing_smells` ; path = `.spw/caches/ai-writing-smells-2026-09.spw` }[reg=facet],
-  .{ label = `copy_review_2026_11` ; path = `.agents/plans/semantic-copy-depth/copy-review-2026-11.spw` }[reg=facet],
-  .{ label = `update_clusters_2026_11` ; path = `.agents/plans/semantic-copy-depth/update-clusters-2026-11.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+  audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
+  conventions = { @spw_architecture_ecology, @copy_ecology, @copy_accessor }
+  caches = { @ai_writing_smells, @copy_review_2026_11, @update_clusters_2026_11 }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `self`
- related_plans = #[`audience-onboarding-copy`, `narration-markup-cold-reads`, `copy-localization`, `editorial-readability`][reg=set]
+  owner_rail = #self
+  related_plans = { #audience_onboarding_copy, #narration_markup_cold_reads, #copy_localization, #editorial_readability }
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-semantic_copy_depth-001"
- layer = "pragmatic"
- hypothesis = `Let readers tune how much copy is visible without splitting the site into separate versions. The base page should remain readable and crawlable; optional layers should reveal theory, genre, culinary vocabulary, and route bridges when semantic density or runtime posture asks for more depth. This plan now also covers the entry/normal/dense distinction that route-register and inspect surfaces need to stay legible.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"./PLAN.md"
- probe_ref = `rg 'semantic-copy-depth' .agents/plans/semantic-copy-depth`
- falsification = `A patch cannot satisfy the public goal while leaving ./PLAN.md unchanged or untested.`
- status = "active"
+  claim_id = "plan-semantic_copy_depth-001"
+  layer = "pragmatic"
+  expression = copy[register]{ entry, normal, dense } & base_prose<crawlable>
+  hypothesis = "Separating entry, normal, and dense copy registers via existing copy-accessor handles deepens inspection without breaking base HTML reading."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../.spw/conventions/copy-accessor.spw"
+  probe_ref = `npm run audit:copy:accessor && npm run audit:copy:variety`
+  falsification = "Base HTML loses complete reading calm, a fourth copy-accessor family appears, or link shelves masquerade as claims on primary folds."
+  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does semantic-copy-depth own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of semantic-copy-depth?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for semantic-copy-depth?`, see = @index#plan_refinement }[reg=facet],
-][reg=set]
+^"copy_depth_algebra"{
+  ~#with: @scholarly_utilization
+  register_ladder = { entry; normal; dense } & @copy_accessor[handles] ~> tuned_depth
+  base_prose_invariant = html_route[scripts_off] ~> complete_reading<no_split_version>
+  trace_vs_shelf = paragraph[claim_first] ~ shelf[case] & ~!(@ai_writing_smells)
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Let readers tune how much copy is visible without splitting the site into separate versions. The base page should remain readable and…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"measurements"{
+  %home_flat_ledes {
+    kind = "objective"
+    source = "Review 2026-11-12 (C2)"
+    value = 2
+    unit = "Home flat ledes landed"
+  }
+  %design_ledes_landed {
+    kind = "objective"
+    source = "Review 2026-11-12 (C2)"
+    value = 15
+    unit = "design ledes landed"
+  }
+  %remaining_flat_only_units {
+    kind = "objective"
+    source = "Review 2026-11-12"
+    value = 1
+    unit = "flat-only unit remaining (curriculum)"
+  }
+}[reg=facet]
+
+^"invariants"{
+  i1 = authored_base_prose ~> complete_and_crawlable<without_js>
+  i2 = @copy_accessor[three_families] & ~!(fourth_accessor_family)
+  i3 = link_dense_shelf ~> explicit_shelf_or_trace & ~!(disguised_claim)
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run audit:copy:accessor" }
+  !run{ "npm run audit:copy:variety" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_semantic_copy_depth_slop_feeling
 ?["Are the citation paragraphs on /topics/slop/#feeling a display case to rewrite as one claim that turns, or are sources standing as the sentences deliberate on a page about evidence?"]{

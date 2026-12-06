@@ -6,6 +6,7 @@
 #>plan_cauldron_lens_composition_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = #>cauldron_lens_composition[prime]{lens.mix.receipt}(cauldron)<mode_slot>
@@ -14,31 +15,42 @@ operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Status 2026-11-05. Landed: the lens-aware mix with pocket slots (9cb4bde2) and the native dialog (3755dd36). The pocket receipt for the home-cauldron-open still is taken (2026-11-05, after npm run sense -- doctor came back sound): the dialog opens above the dimmed page with its next step readable ("Press and hold a highlighted word to keep it here. 325 on this page can be held."), Close reachable at the top right, and the attention receipt ok with no failures. That still is the baseline spellcraft-authoring's phase-attribute fold moves next (the sitting's seams.cauldron). No slice is owed here now; the plan receives state-block-projections' second-use lens seat offer when that lands. Corner sharing moved to floating-chrome-stack.`
- owner = `cauldron-lens-composition`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #cauldron_lens_composition
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = cauldron[lens]{ @composition } ~> @live_expression[mode_slot] & pocket_receipt
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `What a lens does to a composition in the cauldron: the lens-aware mix with pocket slots and the native dialog landed; the 2026-11-05 pocket receipt is the before, and the after is owed now that the fold (59f7f08d) and the chip's live expression (f0f19ef3) have landed.`
- concepts = #[
-  `cauldron`,
-  `lens`,
-  `composition`,
-  `dialog`,
-  `receipt`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = lens[requestLensMode] ~> @composition[composeLensPrompt] ~> @live_expression
+ concepts = { cauldron, lens_mode, composition_mix, native_dialog, pocket_receipt }
+ surfaces = { @composition, @live_expression }
+ fixity = #!tending
+}[reg=facet]
+
+^"cauldron_algebra"{
+ ~#with: @composition @live_expression
+ lens_fold = dialog[lens_choice] ~> requestLensMode ~> composeLensPrompt
+ live_line = *cauldron[mode]{ held_parts } & ~!(second_store)
+ receipt_cycle = still_before ~> { fold, live_expression } ~> still_after
+}[reg=facet]
+
+^"measurements"{
+ %holdable_words_home {
+  kind = "objective"
+  source = "home-cauldron-open still receipt (2026-11-05)"
+  value = 325
+  unit = "words"
+ }
 }[reg=facet]
 
 
@@ -56,30 +68,31 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-cauldron_lens_composition-001"
  layer = "pragmatic"
- hypothesis = `A lens shapes the cauldron's mix: the dialog's lens choice asks lens-modes.js through requestLensMode, and composeLensPrompt folds the lens into the mix prompt, with no new storage and no new attribute family.`
+ expression = cauldron[lens]{ @composition } ~> requestLensMode & composeLensPrompt
+ hypothesis = "The cauldron lens choice routes through requestLensMode and folds into composeLensPrompt without a second store or attribute family."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/interface/composition.js"
- probe_ref = `rg -n 'composeLensPrompt\\(|requestLensMode\\(' public/js/interface/composition.js`
- falsification = `A mix that ignores the chosen lens, or a lens remembered anywhere but lens-modes.js and the address, fails this claim.`
+ probe_ref = "rg -n 'composeLensPrompt\\(|requestLensMode\\(' public/js/interface/composition.js"
+ falsification = "A mix ignores the chosen lens, or lens state is stored outside lens-modes.js and the URL."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does cauldron-lens-composition own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of cauldron-lens-composition?`, see = @index }[reg=facet],
-][reg=set]
+^"invariants"{
+ i1 = cauldron[lens_owner] ~> lens_modes & ~!(second_store)
+ i2 = ~!(new_data_spw_family) & dialog[native]
+}[reg=facet]
 
-invariants: #[
- `Owner intent: a page lens shapes what the cauldron mixes, through the lens owner, with no second store.`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=cauldron-lens-composition --check" }
+ !run{ "npm run check:runtime" }
+ !run{ "npm run visual:checks" }
+}[reg=facet]
 
 #>wonder_cauldron_lens_composition_lens_slot
 ?["Should the lens a reader picks in the cauldron show as the [mode] slot of its live expression?"]{

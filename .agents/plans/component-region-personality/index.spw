@@ -1,11 +1,10 @@
 # Review 2026-11-06 — keep as a copy/semantics rail and the owner of component harmony; creator voice and region role still precede runtime instrumentation, and the shape-token census is read.
 # Plan Index — Component Region Personality
-#
-# Develop meaningful component real estate and region personality across spwashi.com so public copy relates to a growing component ecology — not repeated meta-documentation.…
 
 #>plan_component_region_personality_index
 #:index #!plan
 #:operation #!contract
+#:fixity #!stable
 #:layer #!pragmatics
 
 expression = #>component_region_personality[contract]{role.region.shape}(components)<harmony>
@@ -13,49 +12,10 @@ expression = #>component_region_personality[contract]{role.region.shape}(compone
 operation = "contract"
 fixity = "stable"
 
-intent: .{
- goal = `Develop meaningful component real estate and region personality across spwashi.com so public copy relates to a growing component ecology — not repeated meta-documentation. Editing-team surfaces should stay inspiration-ready for a media launch; screenshots should remain interpretable by humans and models; copy should be named for later translation.`
- owner = `component-region-personality`
- kind = `plan`
- bucket = `semantic_rails`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "tending"
- memory_tier = "warm"
- bucket = "semantic_rails"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Public HTML copy and referentiality templates — how regions speak as persons, not anonymous containers.`
- concepts = #[
-  `referentiality`,
-  `region-personality`,
-  `copy-template`,
-  `express-register`,
-  `frame-grammar`,
- ][reg=set]
- surfaces = #[
-  `.spw/conventions/component-region-personality.spw`,
-  `route HTML frame clusters`,
- ][reg=set]
- fixity_tier = `stable`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Creator-first voice — Spwashi leads; the site is the surface.`
- accuracy = `Convention exists; referentiality pilots are route-local (e.g. design/composition).`
- direction = `Ship one referentiality template on a non-design route with copy-depth alignment.`
- inspiration = `Regions should feel inhabited, not templated.`
- alignment = `semantic-copy-depth, vocabulary-metaphor-growth-synthesis`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @component_region_personality: ~"../../../.spw/conventions/component-region-personality.spw"
 @site: ~"../../../.spw/site.spw"
@@ -65,54 +25,94 @@ intent: .{
 @design_index_html: ~"../../../design/index.html"
 @design_components_index_html: ~"../../../design/components/index.html"
 @website: ~"../../../about/website/"
+@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
+@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+@whimsy: ~"../../../public/css/ornament/whimsy.css"
+
+intent: .{
+  owner = #component_region_personality
+  kind = #!plan
+  bucket = #!semantic_rails
+  artifacts = { @plan, @component_region_personality }
+  goal = { creator_voice, region_role, shape_token } ~> inhabited_components<harmony>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!warm
+  bucket = #!semantic_rails
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = public_copy[creator_first] & region_role[corner, shadow, timing] ~> component_harmony<not_anonymous>
+  concepts = { referentiality, region_personality, copy_template, express_register, frame_grammar }
+  surfaces = { @component_region_personality, @topics_index_html, @design_components_index_html }
+  fixity = #!stable
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!creator_first ~ "Spwashi leads; the site is the surface"
+  accuracy = @component_region_personality & route_pilots[local]
+  direction = referentiality_template[non_design_route] & #copy_depth_alignment
+  inspiration = "regions feel inhabited, not templated"
+  alignment = { #semantic_copy_depth, #vocabulary_metaphor_growth_synthesis }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- component_region_personality = @component_region_personality
- site = @site
- spw_conventions_index_spw = @spw_conventions_index_spw
- topics_index_html = @topics_index_html
- about_index_html = @about_index_html
- design_index_html = @design_index_html
- design_components_index_html = @design_components_index_html
- website = @website
+  plan = @plan
+  component_region_personality = @component_region_personality
+  site = @site
+  spw_conventions_index_spw = @spw_conventions_index_spw
+  topics_index_html = @topics_index_html
+  about_index_html = @about_index_html
+  design_index_html = @design_index_html
+  design_components_index_html = @design_components_index_html
+  website = @website
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `plan_ecology_semantics` ; path = `.spw/audits/plan-ecology-semantics-2026-07.spw` }[reg=facet],
-  .{ label = `commit_skill_induction` ; path = `.spw/audits/commit-skill-induction-2026-07/index.spw` }[reg=facet],
-  .{ label = `spw_architecture_ecology` ; path = `.spw/conventions/spw-architecture-ecology.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+  audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
+  conventions = { @spw_architecture_ecology }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `self`
+  owner_rail = #self
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-component_region_personality-001"
- layer = "pragmatic"
- hypothesis = `Develop meaningful component real estate and region personality across spwashi.com so public copy relates to a growing component ecology — not repeated meta-documentation. Editing-team surfaces should stay inspiration-ready for a media launch; screenshots should remain interpretable by humans and models; copy should be named for later translation.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../.spw/conventions/component-region-personality.spw"
- probe_ref = `rg 'component-region-personality' .agents/plans/component-region-personality`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.spw/conventions/component-region-personality.spw unchanged or untested.`
- status = "active"
+  claim_id = "plan-component_region_personality-001"
+  layer = "pragmatic"
+  expression = region[role]{ voice & corner & timing } ~> harmony<role_not_element>
+  hypothesis = "Binding component shape, voice, and timing to semantic role classes rather than HTML tag names makes public regions legible and coherent."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../.spw/conventions/component-region-personality.spw"
+  probe_ref = `npm run audit:region-seats && rg -n ':where\(\.spw-chip, button' public/css/ornament/whimsy.css`
+  falsification = "A component's radius, shadow, or copy register varies by HTML tag rather than role class, or pocket heroes exceed dense-object caps."
+  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does component-region-personality own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of component-region-personality?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for component-region-personality?`, see = @index#plan_refinement }[reg=facet],
-][reg=set]
+^"region_personality_algebra"{
+  ~#with: @scholarly_utilization
+  role_geometry = role_class[radius, shadow, timing] ~> component_harmony<tag_invariant>
+  creator_voice = spwashi[creator] ~> region_inhabited<no_meta_filler>
+  pocket_budget = hero_region[pocket] & dense_object_cap ~> legible_entry
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Develop meaningful component real estate and region personality across spwashi.com so public copy relates to a growing component ecology —…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  i1 = role_class ~> { one_radius; one_shadow } & ~!(element_tag_split)
+  i2 = creator_voice & region_role ~> precede_runtime_instrumentation
+  i3 = @whimsy & @component_region_personality ~> shared_component_harmony
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run audit:region-seats" }
+  !run{ "npm run audit:module-selectors" }
+  !run{ "npm run check:local" }
+}[reg=facet]
 
 #>wonder_component_region_hero_children
 ?["Which two or three children earn a picture card on the services and recipes heroes, the way six open topics?"]{
