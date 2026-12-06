@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for slice 1 (a still carries its Spw line) while the journey question is open; the slices, guards and capture loop stay in PLAN.md.
+# Review 2026-12-06 — slice 1 landed (4de97e455, viewport-midpoint Spw-line fallback in scripts/lib/snapshots/measure.mjs); slice 2 waits on the journey question.
 # wip — screenshot-semantics
 #
 #>plan_screenshot_semantics_wip
@@ -92,6 +92,7 @@ fixity = "tending"
  >>[2026-11-06 12:55] probe — wonder_screenshot_semantics_journey: rg -i journey across the recipes and capture.css finds nothing, so no still names a path yet.
  >>[2026-11-10 11:14] note — lore-land-plans.spw#value: a still carries the page's own line, a face someone can share and still say. Beside lore.land's L11. Slice 1 stays next. The journey question stays gated.
  >>[2026-11-29 20:40] implement — Slice 1 as germs (named apart from the wander's random seed): every page, region and component still writes a germ (scripts/lib/visual-capture-germs.mjs) carrying the site's own line (the subject's data-spw-semantic-expression, else the region's around it, else the first inside; not the middle of the screen), a generated line ~subject[flow]{what it holds}<realities that may re-stage it>, what holds it and what it holds, kin by operator, seat and region voice, what it leans on, and restage, connect and vary prompts. npm run visual:germs; --rebuild-germs rebuilds a pack's germs without Chrome. Audit: .spw/caches/component-assumptions-and-germs-2026-11.spw.
+ >>[2026-12-06 17:12] implement — Landed slice 1 in 4de97e455 after splitting component-snapshots.mjs into scripts/lib/snapshots/ (02895aeb9): measureSelector() in scripts/lib/snapshots/measure.mjs mirrors state-inspector.js readPageLine() when the target has no data-spw-semantic-expression and writes componentExpressionSource ('target' | 'page-line' | null) into capture manifests. Verified by visual-capture-plan.test.mjs (71/71 pass).
 }
 
 ^["open"]{
@@ -112,11 +113,11 @@ fixity = "tending"
 }
 
 ^["cache"]{
- ~#status: "implementing"
+ ~#status: "waiting"
  ~#hygiene_split: "none"
- ~#files_hot: "scripts/component-snapshots.mjs, scripts/lib/viewport-still-recipes.mjs, public/js/interface/state-inspector.js, public/css/modes/capture.css"
- ~#next_commit: "+[capture] Let each still carry the page's Spw line, falling back to the expression nearest the middle of the screen (landing as germs, 2026-11-29; a selector-less page still has no line yet)"
- ~#gate: "nothing for slice 1; the frame still waits on the creator's answer to index.spw#wonder_screenshot_semantics_journey"
+ ~#files_hot: "scripts/lib/snapshots/measure.mjs, scripts/lib/viewport-still-recipes.mjs, public/js/interface/state-inspector.js, public/css/modes/capture.css"
+ ~#next_commit: "slice 2 — one frame still on /topics/software/ after wonder_screenshot_semantics_journey"
+ ~#gate: "slice 1 landed (4de97e455); slice 2 waits on the creator's answer to index.spw#wonder_screenshot_semantics_journey"
  ~#open_count: "10"
  ~#last_stream: "2026-12-06"
  ~#taste_debt: "Priming is the underrepresented axis — make it legible without making it loud. Journey tokens should feel earned and sparse, not tracked and comprehensive. Log the visual form decision as a taste choice at slice 3 (the old commit 2)."

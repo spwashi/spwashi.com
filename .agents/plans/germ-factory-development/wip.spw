@@ -1,4 +1,4 @@
-# Review 2026-12-06 — active wip notebook; ten atomic commits queued starting with G1.1.
+# Review 2026-12-06 — active wip notebook; G1.1 and G1.3 landed (4de97e455); G1.2 is next.
 # wip — germ-factory-development
 #>plan_germ_factory_development_wip
 #:operation #!prime
@@ -15,6 +15,7 @@ fixity = "experimental"
 
 ^"stream"{
   >>[2026-12-06 08:10] observe — Opened germ-factory-development as a standalone plan strictly separated from experiential-audit, page-cluster-ontology-audit, and component-cluster-biology-audit. Grounded in Dec 1 129-germ ledger defects (gr_003-gr_007, ca_007) and framed as a closed-loop operational Spw factory across ten atomic commits (G1.1-G4.2).
+  >>[2026-12-06 17:13] align — Split component-snapshots.mjs into scripts/lib/snapshots/{cli,measure,outputs,prepare}.mjs (02895aeb9) and landed G1.1 (gr_004, navigationRouteForJob drops visual:plan --profile germs from 136 to 116 navs) + G1.3 (ca_007, isLineScaleClip allows 36x16 compact/linguistics component clips) in 4de97e455. Verified 71/71 in visual-capture-plan + wander-batch tests.
 }
 
 ^"open"{
@@ -24,9 +25,9 @@ fixity = "experimental"
 }
 
 ^"cache"{
-  ~#status: "planned — 10 atomic commits queued (G1.1 next)"
-  ~#next_commit: "G1.1 — ![capture] Group same-route hash fixtures per navigation"
-  ~#files_hot: "scripts/lib/visual-capture-plan.mjs, scripts/component-snapshots.mjs, scripts/lib/visual-capture-germs.mjs"
-  ~#gate: "verify npm run visual:plan -- --profile germs navigation count drops before G1.2"
-  ~#last_stream: "2026-12-06 08:10"
+  ~#status: "implementing — G1.1 and G1.3 landed; G1.2 next"
+  ~#next_commit: "G1.2 — ![capture] Prevent tiled compositor artifacts on scrolled clips"
+  ~#files_hot: "scripts/lib/snapshots/prepare.mjs, scripts/lib/visual-capture-germs.mjs, scripts/lib/visual-capture-plan.mjs"
+  ~#gate: "verify clean /design/materials/ and recipes-hook clips on reused targets"
+  ~#last_stream: "2026-12-06 17:13"
 }

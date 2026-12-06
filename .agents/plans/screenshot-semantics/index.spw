@@ -1,4 +1,4 @@
-# Review 2026-12-06 — keep as a presentation criterion, not a new runtime family; still Spw line stays slice 1, and outbound OG preview studies sit unintegrated under public/images/renders/2026-12-06-og-preview-study/ pending wonder_screenshot_semantics_og_share_card.
+# Review 2026-12-06 — keep as a presentation criterion, not a new runtime family; slice 1 landed (4de97e455, viewport-midpoint page-line fallback in scripts/lib/snapshots/measure.mjs), slice 2 waits on wonder_screenshot_semantics_journey, and OG studies stay shelved at public/images/renders/2026-12-06-og-preview-study/.
 # Plan Index — screenshot-semantics
 #
 # The desired end state is a site where a screenshot at any moment captures something worth keeping: current address, liminality phase, operator grammar engaged, and the journey…
