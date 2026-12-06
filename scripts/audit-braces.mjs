@@ -46,11 +46,18 @@ function lineAt(html, index) {
   return html.slice(0, index).split('\n').length;
 }
 
+const TAG_ATTRS = '(?:[^>"\']|"[^"]*"|\'[^\']*\')*';
+const HOST_TAG_RE = new RegExp(`<(section|article|div|aside|figure|li)\\b${TAG_ATTRS}>`, 'g');
+const FRAME_SIGIL_RE = new RegExp(`<a\\b${TAG_ATTRS}class="[^"]*\\bframe-sigil\\b[^"]*"${TAG_ATTRS}>([^<]*)<\\/a>`, 'g');
+const HEADER_SIGIL_RE = new RegExp(`<a\\b${TAG_ATTRS}class="[^"]*\\bheader-sigil\\b[^"]*"${TAG_ATTRS}>`, 'g');
+
 function hostBefore(html, index) {
   const before = html.slice(0, index);
-  const re = /<(section|article|div|aside|figure|li)\b[^>]*\bdata-spw-kind="[^"]*"[^>]*>/g;
+  HOST_TAG_RE.lastIndex = 0;
   let host = null;
-  for (let match = re.exec(before); match; match = re.exec(before)) host = match[0];
+  for (let match = HOST_TAG_RE.exec(before); match; match = HOST_TAG_RE.exec(before)) {
+    if (/\bdata-spw-kind="[^"]*"/.test(match[0])) host = match[0];
+  }
   return host;
 }
 
@@ -63,7 +70,7 @@ function audit(file) {
   const findings = [];
   const add = (kind, index, note) => findings.push({ kind, file, line: lineAt(html, index), note });
 
-  for (const m of html.matchAll(/<a\b[^>]*class="[^"]*\bframe-sigil\b[^"]*"[^>]*>([^<]*)<\/a>/g)) {
+  for (const m of html.matchAll(FRAME_SIGIL_RE)) {
     if (m[1].trim().endsWith('{') && !isBraceHost(hostBefore(html, m.index))) add('open-sigil', m.index, m[1].trim());
   }
   for (const m of html.matchAll(/\bdata-spw-brace="([^"]*)"/g)) {
@@ -72,7 +79,7 @@ function audit(file) {
   for (const m of html.matchAll(/class="[^"]*\bspw-ornament-brace\b[^"]*"/g)) {
     if (!isBraceHost(hostBefore(html, m.index))) add('ornament-host', m.index, 'host lacks data-spw-form="brace"');
   }
-  for (const m of html.matchAll(/<a\b[^>]*class="[^"]*\bheader-sigil\b[^"]*"[^>]*>/g)) {
+  for (const m of html.matchAll(HEADER_SIGIL_RE)) {
     if (!/\bdata-spw-operator="/.test(m[0])) add('header-sigil', m.index, m[0].match(/href="([^"]*)"/)?.[1] || '');
   }
   const opens = [...html.matchAll(/class="[^"]*\bspw-delimiter\b[^"]*"[^>]*>\s*\{\s*</g)].length;
