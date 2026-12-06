@@ -30,6 +30,7 @@
 @literal_parser_bundle: ~"../../public/js/semantic/spw-workbench-reader.js"
 @runtime_parser: ~"../../public/js/semantic/spw-runtime-parser.js"
 @dot_join: ~"./dot-join.spw"
+@scholarly_utilization: ~"./scholarly-expression-utilization.spw"
 @cognitive_navigation: ~"../conventions/cognitive-navigation.spw"
 @semantic_navigation_plan: ~"../../.agents/plans/archive/semantic-navigation-geometry/PLAN.md"
 @site_feature_utilization: ~"../conventions/feature-utilization.spw"
@@ -284,6 +285,12 @@ fixity = "tending"
   claim_surface {
     *substance = `.spw artifacts with owner_claim + validation probes`
     expression = pack[claim]{owner.probe}<falsify>
+  }
+
+  scholarly_algebra {
+    ~source = @scholarly_utilization
+    *substance = `live parse-verified products {a, b}, sequences {a; b}, crawls {a}.{b}, morphisms a ~> b, couplings a & b, operads, observer@subject perspectives, and typed %measure blocks`
+    expression = .ground{ axioms, citations } ~> ^theory{ claims & %measures } <reproducible>
   }
 }[reg=facet]
 

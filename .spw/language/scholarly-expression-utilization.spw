@@ -1,0 +1,201 @@
+# Scholarly Spw Utilization: Academic Integrity & Mathematical Creativity
+#
+# Because this plan corpus and .spw tree serve as a primary living reference
+# for how Spw is actively utilized, authored surfaces should use live,
+# parse-verified Spw semantics — not backticked prose and flat tight-dot bags.
+#
+# Declared Spw operation: contract
+
+#>spw_scholarly_expression_utilization
+#:language #!academic #!mathematics #!science #!integrity #!creativity
+#:operation #!contract
+#:fixity #!stable
+#:layer #!semantics
+
+@feature_utilization: ~"./feature-utilization.spw"
+@recursive_improvement: ~"./recursive-improvement.spw"
+@dot_join: ~"./dot-join.spw"
+@operator_typography: ~"./operator-typography.spw"
+@expression_formations: ~"./expressions/index.spw"
+@claim_probe: ~"./v04/pillars/claim-probe-syntax.spw"
+@measurement_contract: ~"../conventions/measurement-contract.spw"
+@operational_semantics: ~"../conventions/operational-semantics.spw"
+@plan_index: ~"../conventions/plan-index.spw"
+@semantic_braces: ~"../conventions/semantic-braces.spw"
+@component_biome: ~"../conventions/component-biome.spw"
+@linguistic_affordances: ~"../caches/linguistic-affordances-2026-11.spw"
+@expression_stagnation: ~"../caches/expression-stagnation-and-variety-2026-11.spw"
+@theory_map: ~"../caches/theory-map-2026-10.spw"
+@upstream_recommendations: ~"../reviews/upstream-workbench-recommendations.spw"
+
+operation = "contract"
+fixity = "stable"
+
+expression = .ground{ axioms, citations } ~> ^theory{ claims & %measures } ~> ?inquiry(probe) <reproducible>
+
+^"thesis"{
+  claim #scholarly-spw-001 {
+    layer = "semantic"
+    hypothesis = `When plan indexes, caches, and convention surfaces author live parse-verified Spw relations (products, sequences, crawls, morphisms, nested operads, observer perspectives, typed %measures, and falsifiable claim blocks) instead of flat word[mode]{a.b.c}<tag> labels and backticked prose, the .spw tree gains academic organizational integrity and becomes a productive laboratory for scientific and mathematical creativity.`
+    expression = corpus[scholarly]{ {axioms, proofs} & (probe ~> %measure) }<integrity>
+    *evidence = `2026-11-19 stagnation census measured 93.3% flat monoculture across 1,030 site expressions while spw-seed 0.3.0 already parses 32/32 nested, morphism, crawl, coupling, and persona forms cleanly (@expression_stagnation).`
+    spec_ref = ~"./scholarly-expression-utilization.spw"
+    impl_ref = @feature_utilization
+    probe_ref = `npm run spw:integrity && npm run ecology:language && rg 'claim #scholarly-spw-' .spw/language`
+    falsification = `New reference plans or contracts trap parseable morphisms/relations inside backtick strings, omit %measure kind/source/unit, or collapse distinct algebraic joins into tight-dot identifiers.`
+    status = "active"
+  }
+}
+
+^"academic_organizational_integrity"{
+  ~#note: "Five epistemic strata that keep claims auditable, reproducible, and distinguishable from aspiration."
+
+  epistemic_strata = .{
+    ground_stratum = .ground{ definitions, axioms, citations }
+    measure_stratum = %measure[typed]{ objective, subjective, hybrid }
+    claim_stratum = ^claim{ hypothesis & falsification & probe_ref }
+    inquiry_stratum = ?inquiry{ expect; probe; observe }
+    residue_stratum = $residue{ dropped_slots; interpretant_readers }
+  }[reg=facet]
+
+  provenance_laws = #[
+    `Separate settled ground (.ground) from experimental hypothesis (~hypothesis / claim #id) and open inquiry (?["..."]).`,
+    `Every quantitative figure lives in a typed %measure block declaring kind (objective | subjective | hybrid), source, value, and unit (@measurement_contract) — never an unsourced number in prose.`,
+    `Pre-register predictions (~#expect) beside probes (!probe{}) before running a census or experiment so confirmation bias stays visible.`,
+    `Distinguish inquisitive answer partitions (mutually exclusive choices to collapse to ~#answer) from observable metric vectors ($%[m1, m2] backed by sensors) per @linguistic_affordances#m4_inquisitive_partitions_vs_metric_vectors.`,
+    `Honor Peircean interpretant binding: every emitted index, manifest, or projection names its source (Object), emitted artifact (Representamen), and live consumer/reader (Interpretant), failing closed when readers = 0.`,
+  ][reg=set]
+
+  head_line_vs_body = .{
+    plan_head = `Plan index.spw files preserve compact slot-queryable head lines (#>slug[op]{...}(scene)<proj>, <= 120 chars per @plan_index#head_line) so spw.quest and factshift.center harvest them cleanly.`
+    body_depth = `Inside the body of every plan index.spw, surface, and cache, express domain laws using rich live Spw blocks (^"axioms", ^"morphisms", ^"measurements", ^"circuits", claim #id) rather than repeating the flat head-line skeleton.`
+  }[reg=facet]
+}
+
+^"scientific_and_mathematical_algebra"{
+  ~#note: "Seven parse-verified Spw expression families already accepted by pinned spw-seed 0.3.0 (@expression_stagnation#workbench_parses_today). Use the exact algebraic form that matches the relation."
+
+  f1_set_product = .{
+    role = `Commutative co-presence / unordered ensemble (Cartesian or parallel factors)`
+    form = { soil, canopy, light, attention }
+    anti = `Do not flatten unordered factors into tight dots ({soil.canopy.light}), which parse as one qualified identifier (@dot_join).`
+  }[reg=facet]
+
+  f2_ordinal_monoid = .{
+    role = `Irreversible sequence / schedule / non-commutative composition`
+    form = { sense; hypothesize; probe; precipitate; verify }
+    use = `Protocols, build pipelines, release closes, and experimental steps where order changes outcome.`
+  }[reg=facet]
+
+  f3_brace_crawl = .{
+    role = `Composable functorial walk between complete, self-contained practices`
+    form = { mill }.{ laminate }.{ cure }
+    use = `Multi-stage transformations where each bracketed state is an inspectable world of its own.`
+  }[reg=facet]
+
+  f4_morphisms_and_lifts = .{
+    role = `Directed state transitions, seral succession, and categorical lifts`
+    form = ~stub ~> #>named_line ~> ^edition ~> *collection
+    operational = ?(cue) ~> ![act]{ contact } ~> ^precipitate{ receipt }
+  }[reg=facet]
+
+  f5_couplings_and_dualities = .{
+    role = `Co-bound invariants (&) and resonant dualities (~)`
+    binding = soil & canopy & decomposer
+    duality = objective ~ subjective
+    marketing = ?wonder ~ @promo
+  }[reg=facet]
+
+  f6_nested_operads = .{
+    role = `Hierarchical containment where an outer boundary governs internal dynamics`
+    form = ^organ[balanced]{ { header, body, actions } & (canopy){ clearing, dappled, closed } ~> %measure{ glyph_room } }
+    use = `Biological guilds, component anatomy, phase-space regimes, and recursive page habitats.`
+  }[reg=facet]
+
+  f7_enunciative_perspective = .{
+    role = `Separating the observer/agent (@) from the observed system and active posture ([mode])`
+    form = hub_agent@spwashi_com[align]{ bundle, lens }
+    use = `Multi-agent domain allocation, peer-host attribution, and Benveniste enunciation splits (@linguistic_affordances#s3_enunciative_slope_and_isotopic_decay).`
+  }[reg=facet]
+}
+
+^"baseline_2026_12_06"{
+  ~#note: "Measured via npm run ecology:language on 2026-12-06 before scholarly alignment."
+
+  %spw_files {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-06)"
+    value = 816
+    unit = "files"
+  }
+  %owner_claims {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-06)"
+    value = 194
+    unit = "claims"
+  }
+  %probe_to_hypothesis_ratio {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-06)"
+    value = 1.11
+    unit = "ratio (157 probe_ref / 142 hypothesis)"
+  }
+  %unknown_operator_state {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-06)"
+    value = 145
+    unit = "HTML hosts with unknown data-spw-operator=state"
+  }
+}
+
+^"authoring_rules"{
+  r1_no_trapped_expressions = `When a mathematical, biological, or operational relation parses cleanly under spw-seed 0.3.0, author it as a live Spw expression value (morphism = a ~> b), not trapped inside a backtick string.`
+  r2_quarantine_upstream_syntax = `Constructs not yet native in spw-seed 0.3.0 (coproduct |, bounded intervals a..b, parameter holes, -> keys) stay explicitly quoted inside upstream ask records (@upstream_recommendations) so spw:integrity stays at 0 errors.`
+  r3_typed_measurements = `Use %name { kind, source, value, unit } for baseline counts and subjective ratings alike (@measurement_contract).`
+  r4_falsifiable_claims = `Every new convention, surface contract, or plan index declares at least one claim #id with expression, hypothesis, probe_ref, and falsification.`
+  r5_honest_algebra = `Use {a, b} for co-presence, {a; b} for sequence, {a}.{b} for crawls, a & b for binding, a ~ b for resonance, and a ~> b for transition.`
+}
+
+# ── Wonders: Advancing Scientific & Mathematical Expressiveness ────────
+
+#>wonder_scholarly_spw_anti_unification
+?["Can the .spw corpus support formal anti-unification (least general generalization) across plan ontologies and component biologies to discover shared laws automatically?"]{
+  #:depth #!mathematical ~#lens(comparison)
+  ~#with: @linguistic_affordances @theory_map @upstream_recommendations
+  ~#taste: "Treat repeated patterns across 50+ plans as mathematical theorems waiting to be factored, not copy-pasted boilerplate."
+  ~#hypothesis: "Expressing plans with live operadic structures and typed morphisms lets a future workbench CLI command (spw lgg) factor shared invariants and emit explicit substitution bindings plus indexed residue."
+  ~#expect: "Currently 0 site files use parameterized shapes because spw expand only inlines literals without variable substitution (@linguistic_affordances#m1_anti_unification_and_parameterized_shapes)."
+  ~#tension: "Over-abstracting plans into generic templates hides domain-specific taste and local tension."
+  !probe{ "rg -n 'm1_anti_unification|spw expand' .spw/caches/linguistic-affordances-2026-11.spw" }
+  $%[corpus.sharedShapes, corpus.parameterizedTemplates, corpus.substitutionResidue]
+}
+
+#>wonder_scholarly_spw_preregistered_science
+?["Does requiring ~#expect (pre-registered prediction) alongside !probe{} and typed %measure blocks measurably reduce post-hoc narrative drift across audits?"]{
+  #:depth #!computational ~#lens(inquiry)
+  ~#with: @measurement_contract @claim_probe
+  ~#taste: "Good science records what it expected to find BEFORE running the instrument, then keeps the surprise intact."
+  ~#hypothesis: "Audits that separate ~#expect from objective %measure receipts surface unexpected regressions (like 145 unknown state operators or 0 return links on 5 peer hosts) instead of quietly normalizing them."
+  ~#expect: "140+ open wonders across the site still lack ~#expect baselines (plans/index.spw plan_pass_2026_11_06)."
+  ~#tension: "Requiring ~#expect on exploratory sketches can slow down early brainstorming if applied to raw cache operations."
+  !probe{ "rg -c '~#expect' .spw .agents/plans && rg -c '!probe\\{' .spw .agents/plans" }
+  $%[wonders.withExpect, wonders.withProbe, wonders.surpriseYield]
+}
+
+#>wonder_scholarly_spw_join_calculus
+?["When authors stop flattening sets, schedules, crawls, and morphisms into tight-dot bags, which algebraic operator (coproduct |, bounded interval .., or inverse ~<) proves most urgently needed in spw-workbench?"]{
+  #:depth #!mathematical ~#lens(constraint)
+  ~#with: @dot_join @expression_stagnation @linguistic_affordances
+  ~#taste: "Let real mathematical and scientific authoring across the corpus vote on the next workbench grammar primitive."
+  ~#hypothesis: "Coproduct (a | b) for mutually exclusive fallbacks/answer partitions and bounded intervals (a..b) for packing/charge/half-life regimes appear most frequently inside quoted workarounds."
+  ~#expect: "Both | and .. currently appear inside prose/backtick strings across caches and plans while ~>, &, ~, and {a}.{b} parse cleanly today."
+  ~#tension: "Adding syntax before usage proves its necessity bloats the parser; delaying too long forces authors back into prose strings."
+  !probe{ "npm run ecology:language && rg -n 'a\\.\\.b|coproduct|tight_dot' .spw/caches/linguistic-affordances-2026-11.spw .spw/caches/expression-stagnation-and-variety-2026-11.spw" }
+  $%[algebra.coproductWorkarounds, algebra.intervalWorkarounds, algebra.liveMorphismCount]
+}
+
+validation = #[
+  `npm run spw:integrity`,
+  `npm run ecology:language`,
+  `npm run wonder -- --surface scholarly-expression-utilization`,
+][reg=set]
