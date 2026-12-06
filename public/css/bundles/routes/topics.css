@@ -1613,6 +1613,41 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
     align-items: start;
   }
 }
+
+/* Learning-register curricula (/topics/fields/, /topics/andragogy/, /topics/pedagogy/,
+   /topics/andragogy/develop-your-sound/): balanced mobile, tablet 2-up, and desktop
+   packing without lonely 3+1 orphan rows. Uses canonical rem rungs (45rem, 61.25rem, 72rem). */
+@media (min-width: 45rem) {
+  :where(body[data-spw-page-role="learning-register"] .frame-grid):has(> :nth-child(4):last-child),
+  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links):has(> :nth-child(4):last-child),
+  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links):has(> :nth-child(8):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 61.25rem) {
+  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links):has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links):has(> :nth-child(7):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links):has(> :nth-child(7):last-child) > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 72rem) {
+  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links):has(> :nth-child(8):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links):has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 }
 
 /* /public/css/components/spw-cms.css */

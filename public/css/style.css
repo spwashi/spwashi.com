@@ -41,6 +41,7 @@
 @import url('/public/css/routes/surfaces/plans-relationships.css') layer(routes);
 @import url('/public/css/routes/surfaces/plans-responsive.css') layer(routes);
 @import url('/public/css/routes/surfaces/craft.css') layer(routes);
+@import url('/public/css/routes/surfaces/curriculum.css') layer(routes);
 @import url('/public/css/routes/surfaces/blog.css') layer(routes);
 @import url('/public/css/routes/surfaces/blog-frames.css') layer(routes);
 @import url('/public/css/routes/surfaces/blog-layouts.css') layer(routes);

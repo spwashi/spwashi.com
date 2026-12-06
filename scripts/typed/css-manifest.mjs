@@ -62,7 +62,7 @@ export const ROUTE_SCOPES = Object.freeze({
     contact: ['/public/css/routes/surfaces/contact.css'],
     coordination: [],
     craft: ['/public/css/routes/surfaces/craft.css'],
-    curriculum: [],
+    curriculum: ['/public/css/routes/surfaces/curriculum.css'],
     home: [
         '/public/css/routes/surfaces/home.css',
         '/public/css/routes/surfaces/home-panels.css',
