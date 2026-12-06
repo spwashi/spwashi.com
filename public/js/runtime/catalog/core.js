@@ -156,6 +156,7 @@ export const CORE_DEFS = [
     ],
     evaluates: [],
     timingArc: 'boot-medium',
+    rests: [REST_KIND.CHANGE_ONLY],
     effectScope: ['css-vars', 'root-state'],
     load: () => import('../shell/interactive-medium.js'),
   },
