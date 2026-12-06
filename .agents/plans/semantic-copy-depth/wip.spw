@@ -30,16 +30,18 @@ fixity = "tending"
  >>[2026-11-08 17:20] plan — each cluster now cites the pattern it spends (copy clock, GESTURE_CHARGE, readExpressionSlots, join laws, contour line) and a hybrid measure. Bends: wonder_update_clusters_clock_tense, wonder_update_clusters_gesture_cohesion, wonder_update_clusters_join_law, plus the two in the component cache.
  >>[2026-11-10 11:14] note — lore-land-plans.spw#value: variant zero is the citable sentence, and the market sentence is the one a reader can say back. Beside PLAN.E's canonical prose. R3 stays next.
  >>[2026-11-10 11:25] revise — The academic sentence is the competency: leave the weighted sentence in the HTML, where other readers can stand on it. Citation stays with library and information sciences. R3 stays next.
+ >>[2026-12-06 12:03] prime — added shareable og_description utterance + Spw Card premise-tightening (wonder_semantic_copy_depth_shareable_summary), paired with shelved OG studies at public/images/renders/2026-12-06-og-preview-study/.
 }
 
 ^"open"{
  slop_feeling = ~"./index.spw#wonder_semantic_copy_depth_slop_feeling"
+ shareable_summary = ~"./index.spw#wonder_semantic_copy_depth_shareable_summary"
 }
 
 ^"cache"{
  ~#status: "tending"
- ~#next_commit: "~[copy] R1 and R2 landed 2026-11-08. Next word pass is R3, the topics gesture, after one chip is watched. C2 stays available: expressions on Home's three flat-only units, and the words stay."
+ ~#next_commit: "~[copy] R1 and R2 landed 2026-11-08. Next word pass is R3, the topics gesture, after one chip is watched. C2 landed 2026-11-12; C4 (software.hook.lede) stays ungated."
  ~#files_hot: "topics/index.html, index.html, .agents/plans/semantic-copy-depth/copy-review-2026-11.spw"
- ~#gate: "R3 waits on a watched chip; C1 still waits on the creator's call on #feeling; C2 stays ungated"
- ~#last_stream: "2026-11-10"
+ ~#gate: "R3 waits on a watched chip; C1 still waits on the creator's call on #feeling; shareable OG rewrites wait on wonder_semantic_copy_depth_shareable_summary"
+ ~#last_stream: "2026-12-06"
 }

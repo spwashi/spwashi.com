@@ -1,4 +1,4 @@
-# Review 2026-11-12 — keep as the copy-register owner: C1 (slop #feeling) waits on the creator; C2 landed, on Home's two flat ledes and fifteen design ledes, and one flat-only unit is left, the curriculum's; authored base prose stays complete.
+# Review 2026-12-06 — keep as the copy-register and shareable-voice owner: C1 (slop #feeling) waits on the creator, C2 landed, and shareable og_description utterances + Spw Card premise tightening pair with screenshot-semantics before any OG study integrates.
 # Plan Index — Semantic Copy Depth
 
 #>plan_semantic_copy_depth_index
@@ -26,6 +26,8 @@ fixity = "stable"
 @spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
 @copy_review_2026_11: ~"./copy-review-2026-11.spw"
 @update_clusters_2026_11: ~"./update-clusters-2026-11.spw"
+@card_trajectory_fruit: ~"../../../.spw/caches/card-trajectory-fruit-2026-12.spw"
+@og_preview_study: ~"../../../public/images/renders/2026-12-06-og-preview-study/study.spw"
 
 intent: .{
   owner = #semantic_copy_depth
@@ -66,12 +68,13 @@ dispatch: .{
   copy_review_2026_11 = @copy_review_2026_11
   update_clusters_2026_11 = @update_clusters_2026_11
   scholarly_utilization = @scholarly_utilization
+  card_trajectory_fruit = @card_trajectory_fruit
 }[reg=facet]
 
 ^"research_bridge"{
   audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
   conventions = { @spw_architecture_ecology, @copy_ecology, @copy_accessor }
-  caches = { @ai_writing_smells, @copy_review_2026_11, @update_clusters_2026_11 }
+  caches = { @ai_writing_smells, @copy_review_2026_11, @update_clusters_2026_11, @card_trajectory_fruit }
 }[reg=facet]
 
 ^"connection_points"{
@@ -96,6 +99,7 @@ dispatch: .{
   register_ladder = { entry; normal; dense } & @copy_accessor[handles] ~> tuned_depth
   prose_invariant = html_route[scripts_off] ~> complete_reading & ~!split
   trace_shelf = paragraph[claim_first] ~ shelf[case] & ~!(@ai_writing_smells)
+  shareable_summary = card[entry]{ goal & limit } ~> og_summary[peer_utterance] & ~!(container_placard)
 }[reg=facet]
 
 ^"measurements"{
@@ -143,4 +147,16 @@ dispatch: .{
   !probe{ "Read /topics/slop/#feeling aloud, then restate its point without the links. If the point survives, it is a trace already; if nothing remains, it is a case." }
   $%[feeling.claim_with_evidence_kept, feeling.rewrite_as_turn, feeling.sources_to_a_list]
   ~<"./PLAN.md"> ~<"../../../topics/slop/index.html"> ~<"../../../.spw/caches/ai-writing-smells-2026-09.spw">
+}
+
+#>wonder_semantic_copy_depth_shareable_summary
+?["What sentence shape lets og_description and a route's opening Spw Card speak in one shareable peer-forward voice without collapsing editorial wonder into ad copy?"]{
+  #:depth #!stylistic ~#lens(projection)
+  ~#with: @plan @copy_accessor @card_trajectory_fruit @og_preview_study
+  ~#taste: "A summary worth pasting in chat sounds like one practitioner handing a live tool or studio note to another, never a receptionist describing a lobby."
+  ~#hypothesis: "Deriving og_description from the route's entry copy-unit and Spw Card slots (phenomenon or goal & limit, <= 24 words, spoken cleanly by say) eliminates container meta-copy across flagship landings."
+  ~#tension: "Cold social previews strip surrounding page context, so pure in-medias-res lines must still anchor who made the work and what opens on click."
+  ~#expect: "Flagship og_description strings on index.html, now/index.html, and design/folios/index.html currently mix creator-first openers with container-inventory phrasing."
+  !probe{ "rg -n 'og_description=' index.html now/index.html design/folios/index.html services/index.html && npm run audit:copy:accessor" }
+  $%[summary.phenomenon_lead, summary.goal_and_limit, summary.creator_plus_yield]
 }

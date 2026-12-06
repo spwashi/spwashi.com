@@ -1,4 +1,4 @@
-# Review 2026-11-06 — keep as a copy/semantics rail and the owner of component harmony; creator voice and region role still precede runtime instrumentation, and the shape-token census is read.
+# Review 2026-12-06 — keep as a copy/semantics rail and owner of component harmony + Spw Card altitude convergence (atom ~> line ~> card); creator voice and region role still precede runtime instrumentation.
 # Plan Index — Component Region Personality
 
 #>plan_component_region_personality_index
@@ -28,6 +28,8 @@ fixity = "stable"
 @plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
 @commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
 @spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+@expression_card: ~"../../../.spw/conventions/expression-card.spw"
+@card_trajectory_fruit: ~"../../../.spw/caches/card-trajectory-fruit-2026-12.spw"
 @whimsy: ~"../../../public/css/ornament/whimsy.css"
 
 intent: .{
@@ -72,11 +74,14 @@ dispatch: .{
   design_components_index_html = @design_components_index_html
   website = @website
   scholarly_utilization = @scholarly_utilization
+  expression_card = @expression_card
+  card_trajectory_fruit = @card_trajectory_fruit
 }[reg=facet]
 
 ^"research_bridge"{
   audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
-  conventions = { @spw_architecture_ecology }
+  conventions = { @spw_architecture_ecology, @expression_card }
+  caches = { @card_trajectory_fruit }
 }[reg=facet]
 
 ^"connection_points"{

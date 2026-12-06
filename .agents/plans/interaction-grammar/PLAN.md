@@ -41,6 +41,14 @@ From [ecosystem-planes-pivots-ontologies](../../../.spw/audits/ecosystem-planes-
 - **Canonical 4-rung interaction ladder aligned to effect grades (`L0`/`L1`/`L2`):** Adopt `quiet -> lean -> hold -> commit` (matching `.spw/conventions/word-sets.spw#interaction_ladder` and `factshift.center`'s `quiet -> lean -> hold -> saturate` aperture rungs) across scrubbers and holds so every host distinguishes reversible in-flight lean (`L0`), session hold (`L1`), and durable commit (`L2`).
 - **Shared gesture kernel across peers:** Keep `public/js/kernel/gesture-measure.js` (dead zone, lock threshold, `swallowsTap`, `claimedPointer` discipline) as the single timing/distance authority carried to workers via `build:peer-kit` S4c (`workers-wonder-kit` S8), closing Slice 4 ("One hold") across both `spwashi.com` and the sibling workers.
 
+## Subvocal trajectory & persistence regimes (2026-12-06)
+
+Primed in [card-trajectory-fruit-2026-12](../../../.spw/caches/card-trajectory-fruit-2026-12.spw) alongside `.spw/conventions/interaction-cache.spw` and `.spw/language/operator-typography.spw`:
+
+- **Three derived persistence regimes (zero new `data-spw-*` family):** Derive *supportive* (`fixity: stable|tending`, local seam, `planes` recession), *ephemeral* (`arming|preview|discharging`, local seam, `events` slant decaying to zero DOM/storage residue), and *transitionary* (`transferring` across card `}` → `.cauldron{}`, section hops, or peer `?spw=`/`#spw64=` seams, dissolving the bridge once settled) strictly from existing coordinates.
+- **Shared `PHASE_ARC` ephemeral lease:** Enforce `settle_min_ms` (`120ms`) and `charge_max_ms` (`2000ms`) in `public/js/runtime/interaction/hysteresis.js` and `public/js/runtime/interaction/phase-queue.js` (`Escape` clears immediately; `prefers-reduced-motion` and `data-spw-capture-mode` quantize cleanly), retiring ad-hoc `setTimeout` mount/remove loops in `public/js/interface/pronunciation.js` and `public/js/interface/discovery-notices.js`.
+- **Subvocal attentional trajectory (`index.spw#wonder_interaction_grammar_subvocal_trajectory`):** Unify isolated sigil glosses (`public/js/interface/pronunciation.js`), `<spw-expression>` hold-peek (`public/js/interface/spw-expression.js`), and `readInteractionStory` (`public/js/runtime/interaction/story.js`) into one trajectory phrase (`here ~> primed ~ consequence`) where prefix operators set stance, brace walls set inhale/exhale polarity, and joins (`, ; ~> ~ &`) set prosodic rhythm across room-free type, hold-peek, and `aria-label`/status.
+
 ## Settled, 2026-09-04
 
 - **Brace physics vocabulary, settled elsewhere.** The objective → subjective gradient is the primary naming, and boon/bane survives only as optional valence coloring (`.spw/conventions/site-semantics.spw#brace_perspective_axis`; the caution in `operator-semantics.spw`). A bridge, not a replacement.

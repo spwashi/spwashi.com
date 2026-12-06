@@ -1,4 +1,4 @@
-# Review 2026-11-06 — keep as the interaction semantics owner; the phase ladder and boon/bane bridge landed under interaction-microstates.spw and site-semantics.spw. Remaining scope: the gesture contracts as they run (hold on a hook), cross-session familiarity, vocabulary taste calls, and multi-language framing.
+# Review 2026-12-06 — keep as the interaction semantics owner; phase ladder, derived supportive/ephemeral/transitionary regimes, single-owner charge/ephemeral leases, and subvocal attentional trajectory sequence through PLAN.md and card-trajectory-fruit-2026-12.spw.
 # Plan Index — interaction-grammar
 #
 # The desired end state is a site interaction system that rewards familiarity: repeated use builds skill and fluency, interactions have a recognizable grammar, and the underlying…
@@ -30,6 +30,9 @@ fixity = "tending"
 @charge_field: ~"../../../public/js/runtime/physics/charge-field.js"
 @model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
 @scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@card_trajectory_fruit: ~"../../../.spw/caches/card-trajectory-fruit-2026-12.spw"
+@pronunciation: ~"../../../public/js/interface/pronunciation.js"
+@interaction_story: ~"../../../public/js/runtime/interaction/story.js"
 @absorbed_loop: ~"../archive/interaction-loop-contract/index.spw"
 @absorbed_gesture_state: ~"../archive/gesture-state-refinement/index.spw"
 @absorbed_motion: ~"../archive/microinteraction-motion-lifecycle/index.spw"
@@ -63,6 +66,8 @@ intent: .{
  phase_ladder = { #idle; #approach; #prime; #charge; #inspect; #discover; #settle }
  canonical_rungs = { #quiet; #lean; #hold; #commit }
  charge_unification = { @brace_gestures, @haptics, #brace_pivots } ~> #charge_writer[single] ~> @charge_field
+ persistence_regimes = (fixity & charge_phase & seam) ~> { .supportive[recede], ?ephemeral[zero_residue], ~transitionary[carry_dissolve] }
+ subvocal_trajectory = { @pronunciation, @interaction_story } ~> rehearsal[here ~> primed ~ consequence]
  notation_bridge = #axis[objective, subjective] ~ #valence[boon, bane]
 }[reg=facet]
 
@@ -88,6 +93,7 @@ dispatch: .{
  compositional_css_electrostatics = @compositional_css_electrostatics
  interaction_microstates = @interaction_microstates
  site_semantics = @site_semantics
+ card_trajectory_fruit = @card_trajectory_fruit
 }[reg=facet]
 
 ^"connection_points"{
@@ -144,4 +150,16 @@ dispatch: .{
   ~#probe(run)
   !probe{ "rg -n 'gesture-contract\\*=\"prime\"' public/js; rg -c 'tap:prime hold:inspect' --glob '*.html' ." }
   $%[hold.inspect, hold.gather, hold.both]
+}
+
+#>wonder_interaction_grammar_subvocal_trajectory
+?["How should hold-arming and slot-peek surface a single subvocal trajectory (here ~> primed ~ consequence) without turning ambient reading into tooltip chatter?"]{
+  #:depth #!experiential ~#lens(resonance)
+  ~#with: @plan @card_trajectory_fruit @pronunciation @interaction_story
+  ~#taste: "Rehearsal speaks only while a hand weighs a move; settled reading stays quiet."
+  ~#hypothesis: "Binding one trajectory reader to PHASE_ARC arming/preview with a 120ms settle floor and Escape collapse unifies pronunciation.js, spw-expression peek, and story.js with zero rest-state noise."
+  ~#tension: "Too brief a threshold flickers on casual pointer pass; too long hides anticipation on fast keyboard or coarse-touch scrubs."
+  ~#expect: "pronunciation.js currently mounts its own 200ms setTimeout popover on brace:charged while story.js has no UI consumer."
+  !probe{ "rg -n 'setTimeout|brace:charged' public/js/interface/pronunciation.js && rg -n 'readInteractionStory' public/js" }
+  $%[trajectory.holdOnly, trajectory.armingAndHold, trajectory.ariaAndVisualSlope]
 }

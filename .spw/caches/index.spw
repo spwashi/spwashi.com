@@ -190,6 +190,7 @@
 @factshift_document_ia_2026_12: ~"./factshift-document-ia-2026-12.spw"  # cache+align: Factshift document IA, .spw tree boundary, containment-ordered navigation precedence, and consequence-driven flow-yield policy
 @superliminal_interactive_theory_2026_12: ~"./superliminal-interactive-theory-2026-12.spw"  # prime: Midjourney derivatives as Spw lexical anchors, optical/containment/rhythm mapping of operators/braces/delimiters for superliminal expression, and portable five-axiom unified interactive theory
 @collectible_chip_typographic_ecology_2026_12: ~"./collectible-chip-typographic-ecology-2026-12.spw"  # prime: portable-parser Spw collectible/chip strategy (lenses, title/subtitle gradients, closing-brace collect apertures), regional typographical ecology uniting top-down component design with five marketing bundles, and eight allocated domain-agent wonders
+@card_trajectory_fruit_2026_12: ~"./card-trajectory-fruit-2026-12.spw"  # prime: unified Spw Card altitudes (atom ~> line ~> block), subvocal attentional trajectory prosody, derived supportive/ephemeral/transitionary regimes with single-owner leases, shareable OG/summary voice (with unintegrated 2026-12-06 study refs), and professional fruit across peer guilds
 
 operation = "align"
 fixity = "tending"
@@ -319,6 +320,7 @@ fixity = "tending"
   factshift_document_ia_2026_12 = @factshift_document_ia_2026_12
   superliminal_interactive_theory_2026_12 = @superliminal_interactive_theory_2026_12
   collectible_chip_typographic_ecology_2026_12 = @collectible_chip_typographic_ecology_2026_12
+  card_trajectory_fruit_2026_12 = @card_trajectory_fruit_2026_12
 }[reg=facet]
 
 ^"cache_rules"{

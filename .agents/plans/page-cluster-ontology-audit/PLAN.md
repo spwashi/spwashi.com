@@ -2,7 +2,7 @@
 
 **Status 2026-12-06.** Opened as a standalone audit plan for page clusters across `spwashi.com` (~212 routes) and its 19 sibling worker hosts. Strictly separated from [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md), which audits reusable UI organs, CSS soil, and JS module guilds. Next: Commit `P1.1` (`?[pages] Measure route structure, seats, and link graph`).
 
-**Related:** [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) · [landing-visual-hierarchy](../landing-visual-hierarchy/PLAN.md) · [semantic-copy-depth](../semantic-copy-depth/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) · [ecosystem-marketing-bundles](../../../.spw/surfaces/ecosystem-marketing-bundles.spw) · [collectible-chip-typographic-ecology](../../../.spw/caches/collectible-chip-typographic-ecology-2026-12.spw)
+**Related:** [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) · [landing-visual-hierarchy](../landing-visual-hierarchy/PLAN.md) · [semantic-copy-depth](../semantic-copy-depth/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) · [ecosystem-marketing-bundles](../../../.spw/surfaces/ecosystem-marketing-bundles.spw) · [collectible-chip-typographic-ecology](../../../.spw/caches/collectible-chip-typographic-ecology-2026-12.spw) · [card-trajectory-fruit](../../../.spw/caches/card-trajectory-fruit-2026-12.spw)
 
 ## Public Goal
 

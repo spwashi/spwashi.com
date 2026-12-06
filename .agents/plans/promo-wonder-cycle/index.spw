@@ -1,4 +1,4 @@
-# Review 2026-11-17 — keep as the authored cadence, layered pricing, and integrated wonder/promo offer owner: resting-seat + context-matched notices (60ec8391), /tiktok/ tiers (2695d825), closes on the 13th and 26th, and P1/L3/L6/L7/L8 sequenced in PLAN.md.
+# Review 2026-12-06 — keep as the authored cadence, layered pricing, and professional-fruit/peer-offer owner: resting-seat notices (60ec8391), /tiktok/ tiers (2695d825), 13th/26th orchard closes, five ecosystem bundles, and P1/L3/L6/L7/L8/L9 sequenced in PLAN.md.
 # Plan Index — Promo / Wonder Cycle Plan
 #
 # Promo and wonder lanes that change by day, week and close, served from authored HTML first and a JSON feed second.
@@ -30,6 +30,8 @@ fixity = "tending"
 @model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
 @wonder_architecture: ~"../../../.spw/conventions/wonder-architecture.spw"
 @scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@ecosystem_bundles: ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
+@card_trajectory_fruit: ~"../../../.spw/caches/card-trajectory-fruit-2026-12.spw"
 @absorbed_notice_popups: ~"../archive/discovery-notice-popups/index.spw"
 @absorbed_offer: ~"../archive/ecosystem-offer-2026-10/index.spw"
 @absorbed_powerups: ~"../archive/discovery-powerups/index.spw"
@@ -63,6 +65,7 @@ intent: .{
  resting_seat = #footer[in_view] & %post_scroll & %dwell_12s & #surface_overlap ~> !toast_once
  pricing_layers = { #picturable_anchor; #exchange_medium; #conversation_scope } & ~!(enigma[anchor])
  close_ledger = { #day_13th; #day_26th } ~> { #receipts_filed; #receipts[none] }
+ orchard_fruit = .soil[supportive] ~> ?blossom[free_10s] ~> *fruit[day_13th, day_26th]{ goal & limit & edition } ~> ~seed[peer_graft]
 }[reg=facet]
 
 ^"measurements"{
@@ -100,6 +103,8 @@ dispatch: .{
  notices = @notices
  tiktok = @tiktok
  streaming_attention_rooms = @streaming_attention_rooms
+ ecosystem_bundles = @ecosystem_bundles
+ card_trajectory_fruit = @card_trajectory_fruit
 }[reg=facet]
 
 ^"connection_points"{

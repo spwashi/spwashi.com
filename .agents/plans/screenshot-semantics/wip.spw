@@ -117,8 +117,8 @@ fixity = "tending"
  ~#files_hot: "scripts/component-snapshots.mjs, scripts/lib/viewport-still-recipes.mjs, public/js/interface/state-inspector.js, public/css/modes/capture.css"
  ~#next_commit: "+[capture] Let each still carry the page's Spw line, falling back to the expression nearest the middle of the screen (landing as germs, 2026-11-29; a selector-less page still has no line yet)"
  ~#gate: "nothing for slice 1; the frame still waits on the creator's answer to index.spw#wonder_screenshot_semantics_journey"
- ~#open_count: "9"
- ~#last_stream: "2026-11-29"
+ ~#open_count: "10"
+ ~#last_stream: "2026-12-06"
  ~#taste_debt: "Priming is the underrepresented axis — make it legible without making it loud. Journey tokens should feel earned and sparse, not tracked and comprehensive. Log the visual form decision as a taste choice at slice 3 (the old commit 2)."
 }
 

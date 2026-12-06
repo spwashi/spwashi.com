@@ -2,7 +2,7 @@
 
 **Status 2026-12-06.** Opened as a standalone audit plan for component clusters across `public/css/`, `public/js/`, `_partials/`, and `workers/lib/`. Strictly separated from [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md), which audits route habitats, bundle graphs, and page-level seral succession. Next: Commit `C1.1` (`?[components] Measure selector depth, writers, and locality`).
 
-**Related:** [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) · [component-region-personality](../component-region-personality/PLAN.md) · [site-starter-component-kit](../site-starter-component-kit/PLAN.md) · [css-architecture-readability](../css-architecture-readability/PLAN.md) · [module-contract-overhaul](../module-contract-overhaul/PLAN.md) · [component-biome](../../../.spw/conventions/component-biome.spw) · [collectible-chip-typographic-ecology](../../../.spw/caches/collectible-chip-typographic-ecology-2026-12.spw)
+**Related:** [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) · [component-region-personality](../component-region-personality/PLAN.md) · [site-starter-component-kit](../site-starter-component-kit/PLAN.md) · [css-architecture-readability](../css-architecture-readability/PLAN.md) · [module-contract-overhaul](../module-contract-overhaul/PLAN.md) · [component-biome](../../../.spw/conventions/component-biome.spw) · [collectible-chip-typographic-ecology](../../../.spw/caches/collectible-chip-typographic-ecology-2026-12.spw) · [card-trajectory-fruit](../../../.spw/caches/card-trajectory-fruit-2026-12.spw)
 
 ## Public Goal
 

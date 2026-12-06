@@ -111,6 +111,13 @@ Psychology and pricing stay one coherent contract across the three site loops (a
 - **Community:** *Wonder* keeps live battles (`lore.land/pie`), RPG Wednesday, and personal `brainstorm.monster` loops open-ended; *Promo* grounds trust in the 13th/26th aggregate close ledger on `/now/` (marking quiet closes `"no receipts filed"`) and explicit off-TikTok doors.
 - **Authoring gate:** Every new card must fill all six fields of `.spw/conventions/model-guided-refinement.spw#creative_marketing_engine` (`audience`, `offer`, `proof`, `resonance`, `extension`, `next_action`) and honor `data-spw-cta-shape` (`here|there|out`) plus the finite seven `data-spw-wonder` types in `wonder-architecture.spw`.
 
+## Productive theory of professional fruit & peers — 2026-12-06
+
+Primed in [card-trajectory-fruit-2026-12](../../../.spw/caches/card-trajectory-fruit-2026-12.spw) and `.spw/surfaces/ecosystem-marketing-bundles.spw`:
+
+- **Orchard cycle (`.soil ~> ?blossom ~> *fruit ~> ~seed`):** Supportive craft soil (`.`) and free `<10s` Wonder blossoms (`?` on `spwashi.com` and sibling hosts) ripen on the 13th and 26th into **professional fruit** (`*`/`^`) — scoped work that answers a real `goal & limit` *and* leaves an inspectable edition (Scope Card, laminated folio, `lore.land` Series Opening, runnable parser bench, `$500` Taste pass) rather than NDA exhaustion or credential theater. Every fruit carries a **transitionary seed** (`~` — Spw block, proof card, or peer-forward share door) that plants the next conversation when shared.
+- **L9 · Peer return legs & guild grafting:** Pair the five public marketing bundles in `.spw/surfaces/ecosystem-marketing-bundles.spw` with quiet, intent-matched craft return doors across the five currently unlinked active peer hosts (`texture.website`, `tealstripesvibes.com`, `attention.productions`, `mutex.buzz`, `wap.mom`, keeping `smut.today` strictly decoupled), and use Spw Cards (Scope, Taste, Profile/Character, Referral) as sovereign grafting joints across `engineer × illustrator × author` peer guilds. Gate: creator review per host voice; verify with `node scripts/check-workers.mjs` and `npm run test:modules`.
+
 ## Absorbed 2026-11-06 — ecosystem-offer-2026-10
 
 The season's offer copy landed 2026-09-28 (23acc4ae) across `/about/`, `/services/`, `/now/` and the topic shelves, with the granular prices in the `/services/` bundle composer (1b5fb817). October closed and the plan archived by its own rule. Its two open questions now live in this plan's `index.spw` under their old names:

@@ -2,7 +2,7 @@
 
 **Status 2026-12-06.** Opened as a standalone audit plan for lived interaction loops, visit trajectories, and cross-device sensory parity across `spwashi.com` and its 19 sibling worker hosts. Strictly separated from [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) (route habitats), [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) (CSS/JS organ guilds), and [germ-factory-development](../germ-factory-development/PLAN.md) (snapshot/germ synthesis). Next: Commit `E1.1` (`?[experience] Audit gesture contracts and silent controls`).
 
-**Related:** [germ-factory-development](../germ-factory-development/PLAN.md) · [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) · [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) · [interaction-grammar](../interaction-grammar/PLAN.md) · [operational-semantics](../../../.spw/conventions/operational-semantics.spw) · [cognitive-toy](../../../.spw/caches/cognitive-toy-2026-09.spw) · [behavior-loops](../../../.spw/caches/behavior-loops-2026-11.spw)
+**Related:** [germ-factory-development](../germ-factory-development/PLAN.md) · [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) · [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) · [interaction-grammar](../interaction-grammar/PLAN.md) · [operational-semantics](../../../.spw/conventions/operational-semantics.spw) · [cognitive-toy](../../../.spw/caches/cognitive-toy-2026-09.spw) · [behavior-loops](../../../.spw/caches/behavior-loops-2026-11.spw) · [card-trajectory-fruit](../../../.spw/caches/card-trajectory-fruit-2026-12.spw)
 
 ## Public Goal
 

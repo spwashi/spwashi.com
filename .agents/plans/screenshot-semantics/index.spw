@@ -1,4 +1,4 @@
-# Review 2026-11-06 — keep as a presentation criterion, not a new runtime family; next a still carries its Spw line, and the frame still waits on the journey answer.
+# Review 2026-12-06 — keep as a presentation criterion, not a new runtime family; still Spw line stays slice 1, and outbound OG preview studies sit unintegrated under public/images/renders/2026-12-06-og-preview-study/ pending wonder_screenshot_semantics_og_share_card.
 # Plan Index — screenshot-semantics
 #
 # The desired end state is a site where a screenshot at any moment captures something worth keeping: current address, liminality phase, operator grammar engaged, and the journey…
@@ -46,11 +46,15 @@ intent: .{
 @screenshot_semantics: ~"./screenshot-semantics.spw"
 @capture_css: ~"../../../public/css/modes/capture.css"
 @scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@card_trajectory_fruit: ~"../../../.spw/caches/card-trajectory-fruit-2026-12.spw"
+@og_preview_study: ~"../../../public/images/renders/2026-12-06-og-preview-study/study.spw"
 
 dispatch: .{
  plan = @plan
  wip = @wip
  screenshot_semantics = @screenshot_semantics
+ card_trajectory_fruit = @card_trajectory_fruit
+ og_preview_study = @og_preview_study
 }[reg=facet]
 
 ^"connection_points"{
@@ -78,6 +82,7 @@ dispatch: .{
  ~#with: @scholarly_utilization
  still_carrying = { address; liminality; operator_engaged } ~> @capture_css<legible_still>
  line_slot = { manifest_only; caption[capture_mode]; satchel_copy } ~> still[serializable]
+ outbound_og = card[entry]{ figure & premise } ~> ~share[1200x630, thumb_320px]<greyscale_durable>
  beat_story = calm_default & ~!(reflow) ~ beat[in_place]<scrubbable_residue>
 }[reg=facet]
 
@@ -162,4 +167,16 @@ dispatch: .{
   ~#probed(2026-11-16): "as expected; frames in design/components/captures/runs/2026-11-16/ (gitignored)."
   $%[calm_still, story_beat, scrubbable_residue]
   ~<"./PLAN.md"> ~<"../../../public/css/modes/capture.css">
+}
+
+#>wonder_screenshot_semantics_og_share_card
+?["Should outbound 1200x630 OG preview cards render unlettered material/folio silhouettes, composited folio-plus-premise plates, or direct capture-mode crops of a live Spw Card?"]{
+  #:depth #!stylistic ~#lens(capture)
+  ~#with: @plan @card_trajectory_fruit @og_preview_study @capture_css
+  ~#taste: "A share image should arrive in a peer's chat like a real studio piece on the table, not a banner ad or a shrunken webpage."
+  ~#hypothesis: "Comparing the three shelved 2026-12-06 folio-composited studies against zero-lettering material studies and live capture-mode Spw Card crops at 320px chat width will isolate one durable outbound grammar."
+  ~#tension: "Composited text plates risk drifting from live route copy and crowding small chat previews, while pure silhouettes rely entirely on og_description surviving the host platform."
+  ~#expect: "Three reference studies sit unintegrated in public/images/renders/2026-12-06-og-preview-study/ while index.html, now/index.html, and design/folios/index.html keep their prior og_image paths."
+  !probe{ "ls -la public/images/renders/2026-12-06-og-preview-study/ && rg -n 'og_image=' index.html now/index.html design/folios/index.html" }
+  $%[og.unlettered_material, og.folio_premise_plate, og.captured_spw_card]
 }
