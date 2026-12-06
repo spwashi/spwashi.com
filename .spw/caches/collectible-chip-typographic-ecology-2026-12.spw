@@ -1,0 +1,261 @@
+# Collectible Experience, Chip Strategy & Regional Typographical Ecology (2026-12) — prime
+#
+# Declared Spw operation: prime
+# Synthesizes a portable-parser Spw collectible experience and chip strategy
+# (lenses, title/subtitle gradients, braces), maps the regional typographical
+# ecology uniting top-down component design with bottom-up marketing bundles,
+# and allocates probeable wonders for a multi-agent team (one agent per domain).
+
+#>collectible_chip_typographic_ecology_2026_12
+#:cache #!prime #!collectibles #!chips #!typography #!braces #!agents #!bundles
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@ecosystem_marketing_bundles: ~"../surfaces/ecosystem-marketing-bundles.spw"
+@product_lines: ~"../surfaces/product-lines.spw"
+@approach_topography: ~"../surfaces/approach-topography.spw"
+@site_cluster: ~"../surfaces/site-cluster.spw"
+@operator_chip_grammar: ~"../conventions/operator-chip-grammar.spw"
+@semantic_braces: ~"../conventions/semantic-braces.spw"
+@typography_packing: ~"../conventions/typography-packing.spw"
+@region_component_ecology: ~"../conventions/region-component-ecology.spw"
+@component_region_personality: ~"../conventions/component-region-personality.spw"
+@wonder_architecture: ~"../conventions/wonder-architecture.spw"
+@operator_typography: ~"../language/operator-typography.spw"
+@collectible_expressions: ~"./collectible-expressions-2026-09.spw"
+@cognitive_toy: ~"./cognitive-toy-2026-09.spw"
+@cauldron_design_theory: ~"./cauldron-design-theory-2026-11.spw"
+@expression_stagnation: ~"./expression-stagnation-and-variety-2026-11.spw"
+@set_ring: ~"../../workers/lib/set-ring.js"
+@cluster_manifest: ~"../../workers/cluster.json"
+
+operation = "prime"
+fixity = "experimental"
+expression = ecology[typography]{chip.lens.gradient.brace}(bundles)<wonder>
+
+summary = #[
+  `A Spw collectible is a pocketable, executable linguistic atom (operator + noun + at most one bracket) that joins the cauldron's live line and travels across spwashi.com, spw.quest, factshift.center, and visual peers — never points, XP, or uniform pill walls.`,
+  `With a portable parser and slot query engine, a live parsed Spw expression replaces static four-seat lens tabs; opening braces orient objectively, closing braces collect subjectively, and title/subtitle gradients carry approach topography along room-free typographic axes.`,
+  `Top-down component design (6 region seats x 3 packing tiers x 6 operator-typography families x 7 finite wonder types) meets bottom-up marketing bundles (5 public clusters) as a derivable Regional Typographical Ecology.`,
+  `Eight allocated wonders partition ownership cleanly across a team with one agent per ecosystem domain plus a cross-domain typographic guard.`,
+][reg=set]
+
+^"collectible_and_chip_strategy"{
+  ~#note: "Replaces uniform ~91% chip-wall links (@component_region_personality#audit_evidence) and flat word[mode]{body}<concept> monoculture (@expression_stagnation) without adding a new data-spw-* family."
+
+  diagnosis = #[
+    `Chip inflation: uniform .spw-chip rows flatten operator semantics into generic pill navigation.`,
+    `Legacy lens chrome: static data-mode-group="home-lens" tabs predate portable parsing and compete with bundle doors.`,
+    `Open carry/return loops: @cognitive_toy#ct-002 measured that Spark and Ground close while Carry and Return remain mostly invisible.`,
+    `Untapped typographic register: @operator_typography measured 12 of 19 derived operator geometries unprojected and almost all current projection spent on colour rather than greyscale-durable type.`,
+  ][reg=set]
+
+  pocketable_atoms = .{
+    grammar = `operator + noun + at most one bracket form (@collectible_expressions): [mode] switches posture, <lens> shifts reading conduit, (scene) stages a close/session, {scope} opens/closes a boundary.`
+    chip_cap = `At most 6 .spw-chip controls above the fold per hero region (@component_region_personality#linking_contour); pair every chip strip with at least one non-chip silhouette (visual bundle card, live parsed expression, or prose link).`
+    grammar_gate = `Tight sigil binding (no space except ? and # inline payloads), action containers !verb[target], and markup data-spw-operator agreement (@operator_chip_grammar).`
+    cauldron_currency = `Tapping or holding a collectible chip appends its atom to the cauldron's live Spw line (@cauldron_design_theory), so a visitor leaves holding a reusable brief or spell (e.g. ^bundle[visual_world]{folio, palette}<season>) rather than an opaque score.`
+  }[reg=facet]
+
+  parser_driven_lenses = .{
+    shift = `Lenses move from hard-coded HTML tab panels into parsed slots ([mode], <lens>, {body}) evaluated by spw-workbench-reader.js and expression-query.js.`
+    behavior = `Editing or tapping a slot re-weights matching bundle cards and expression kin on spwashi.com, and carries the exact same line out to spw.quest/pivot and factshift.center/?spw=.`
+    degradation = `With scripts off, authored HTML bundle doors, heading order, and :target anchors remain complete; JS intensifies slot resonance rather than hiding content behind tabs.`
+  }[reg=facet]
+
+  title_subtitle_gradients = .{
+    principle = `Titles and subtitles act as a three-rung approach gradient (@approach_topography) using existing data-spw-textual-role (kicker -> h1/h2 -> subhead -> lede -> note) and room-free typographic axes (@typography_packing#glyph_room: weight, slant, contrast, optical colour — never tracking widening below balanced tier).`
+    rung_1_sigil = `Distant: tight-bound monospace sigil prefix encoding operator geometry family (points = weight, planes = recession, events = slant, quantities = tabular numerals).`
+    rung_2_title = `Approaching: plain creator-first display title with strong figure contrast; zero internal scaffold jargon.`
+    rung_3_subtitle_lede = `Arrival -> Return: stepped contrast decline from objective claim (what the room/bundle holds) into subjective first move (what the reader takes away). Quantizes cleanly under data-spw-capture-mode so screenshots stay readable without hover.`
+  }[reg=facet]
+
+  brace_collectible_apertures = .{
+    polarity = `Honor @semantic_braces#canonical_polarity_and_aperture: openers ({ [ ( <) lean objective (orient / inspect / density); closers (} ] ) >) lean subjective (settle / collect / take-home).`
+    collect_affordance = `Tapping or holding a frame's closing brace collects that frame's data-spw-semantic-expression (or bundle block) into the cauldron/clipboard and emits discharge:transfer, giving Carry and Return a consistent physical handle on every .spw-frame.`
+    slot_materials = `Keep orthogonal container silhouettes across spwashi.com and peers: [ ] mode collar, { } sunk well or raised literal card, ( ) scene sleeve, < > concept rim. Never alias boon/bane valence onto objective/subjective brace walls.`
+  }[reg=facet]
+}
+
+^"regional_typographical_ecology"{
+  ~#note: "Unites top-down component design (6 region seats, 3 packing tiers, 6 operator-typography families, 7 finite wonder types) with bottom-up marketing bundles (@ecosystem_marketing_bundles) so every studio region is derivably recognizable even in greyscale or pocket crop."
+
+  structural_wonder = .{
+    altitudes = `Uses existing @wonder_architecture types (orientation, comparison, resonance) — never an eighth wonder type, seventh region seat, or fourth copy accessor.`
+    test = `Pass @wonder_doctrine: a visitor moving from a Visual World card to a Readable Web bench or a Serial chapter can tell which marketing bundle they entered from measure, title/subtitle contrast slope, container brace silhouette, and numeral register alone.`
+    packing_invariant = `Below the balanced tier (compact), all operator/region typographic responses stay strictly on room-free axes (weight, slant, contrast, tabular-nums) so Pretext line counts never shift (@typography_packing#glyph_room).`
+  }[reg=facet]
+
+  bundle_ecologies = .{
+    visual_world_live_room = .{
+      region_seats = `cluster + wide`
+      packing_tier = `roomy`
+      container_lead = `<concept> rim + {scope} tactile figure card`
+      type_family = `planes (receding labels so scan/swatch holds figure) + edges (asymmetric borders)`
+      title_gradient = `low-ink kicker -> expressive display title -> quiet gallery caption`
+      chip_budget = `<= 4 chips per card; visual-link-card and swatch silhouette lead`
+      hosts = #[`spwashi.com/design/folios/`, `texture.website`, `tealstripesvibes.com`, `attention.productions`][reg=set]
+    }[reg=facet]
+
+    story_serial_home = .{
+      region_seats = `read + path`
+      packing_tier = `roomy`
+      container_lead = `(scene) sleeve + {scope} chapter fold`
+      type_family = `threads (gentle tracking on chapter/return links at roomy tier only) + events (italic/slant on active episode cues)`
+      title_gradient = `periodical folio masthead -> editorial chapter title -> warm italic epigraph/subtitle -> 60-68ch prose`
+      chip_budget = `prose links lead; chips reserved for chapter hops and closing-brace takeaways`
+      hosts = #[`spwashi.com/services/creator/`, `lore.land`, `wap.mom`, `spwashi.com/play/rpg-wednesday/`][reg=set]
+    }[reg=facet]
+
+    readable_web_codebase = .{
+      region_seats = `hub + cluster`
+      packing_tier = `balanced -> compact`
+      container_lead = `[mode] collar + {scope} contract/price block`
+      type_family = `quantities (strict tabular numerals for KiB, pricing, close dates — zero width shift) + points (weight-anchored headings)`
+      title_gradient = `tabular sigil + metric pill -> declarative title -> objective proof line -> priced anchor CTA`
+      chip_budget = `<= 6 chips; pair with pricing/metric grid and bundle-composer checkboxes`
+      hosts = #[`spwashi.com/services/`, `spwashi.com/services/systems/`, `spwashi.com/about/website/`, `autonomous.feedback`][reg=set]
+    }[reg=facet]
+
+    spatial_language_tools = .{
+      region_seats = `hook + wide`
+      packing_tier = `balanced`
+      container_lead = `all four orthogonal containers ([ ] { } ( ) < >) differentiated beside monospace AST/canvas geometry`
+      type_family = `edges (opener/closer asymmetry) + events (live pivot/commit slant)`
+      title_gradient = `compact operator sigil -> minimal title -> live editable Spw line AS subtitle and lens`
+      chip_budget = `slot-turn atoms only; no duplicate prose navigation rail beside the live expression`
+      hosts = #[`spwashi.com/tools/spw-parser/`, `spwashi.com/topics/software/spw/`, `spw.quest`, `factshift.center`][reg=set]
+    }[reg=facet]
+
+    cohort_taste_orbit = .{
+      region_seats = `path + cluster`
+      packing_tier = `balanced`
+      container_lead = `(scene) 13th/26th close marker + [mode] cohort posture`
+      type_family = `points (dated landmarks) + threads (warm bookmark links)`
+      title_gradient = `dated cycle stamp (13th / 26th) -> human invitation title -> concise orbit note -> single relay chip`
+      chip_budget = `<= 4 chips; bookmark cards and session receipts carry return continuity`
+      hosts = #[`spwashi.com/services/ecosystem/`, `spwashi.com/now/`, `spwashi.com/care/`, `mutex.buzz`][reg=set]
+    }[reg=facet]
+  }[reg=facet]
+}
+
+^"domain_agent_team_allocation"{
+  ~#note: "Partitioning rules so a team with one agent per ecosystem domain can probe and ship slices concurrently without colliding on shared CSS, kernel tables, or bundle semantics."
+
+  shared_invariants = #[
+    `Single operator table: public/js/kernel/operator-detection.js (never fork a 7th copy on a worker).`,
+    `Single gesture/pinch measure: workers/lib/peer-kit.js via scripts/build-peer-kit.mjs.`,
+    `Single marketing bundle vocabulary: @ecosystem_marketing_bundles (five public bundles + decoupled boundary).`,
+    `Strict serving-tier and non-attribution guard: @cluster_manifest (never print infrastructure ownership in public HTML).`,
+    `Core CSS budget guard on spwashi.com: keep delivered core <= 1360 KiB; put regional flourish in idle/route bundles.`,
+  ][reg=set]
+
+  seats = .{
+    hub_agent = `spwashi.com (index.html, services/, public/css/, public/js/runtime/memory/) -> owns parser-driven lens replacement, closing-brace collect handle, and 5-bundle typographic tokens`
+    quest_agent = `workers/spw-quest/ -> owns pocketable atom cards, pivot slot-collectibles, and spatial_language_tools return leg`
+    factshift_agent = `workers/factshift-center/ -> owns orthogonal [ ] { } ( ) < > canvas materials, bundle-aware frame typography, and /services/#pricing return leg`
+    visual_studio_agent = `workers/texture-website/ + workers/tealstripesvibes/ -> owns gallery-wall typographic ecology, swatch+palette Spw atom export, and visual_world_live_room return legs`
+    stage_cadence_agent = `workers/attention-productions/ + workers/mutex-buzz/ -> owns shot/light title gradients, 13th/26th hold landmarks, and film/cadence return legs`
+    serial_press_agent = `lore.land (own repo) + workers/wap-mom/ -> owns read-seat editorial typography and strict smut.today decoupled boundary`
+    feedback_relay_agent = `workers/autonomous-feedback/ -> owns zero-storage residue atoms (>host ^kind ~claim @limit) closing the Return loop`
+    typography_coordinator = `cross-host guard -> enforces glyph_room stability, greyscale crop contrast, and set-ring / colophon coherence`
+  }[reg=facet]
+}
+
+# ── Allocated Wonders (one per domain agent + cross-domain guard) ──────
+# Harvestable via `npm run wonder -- --surface collectible-chip-typographic-ecology-2026-12`.
+
+#>wonder_domain_agent_spwashi_hub
+?["Can spwashi.com replace Home's static four-seat #home-hook lens switcher with a live parsed Spw expression and closing-brace collect handle without pushing core CSS over its 1360 KiB budget?"]{
+  #:depth #!pragmatics ~#lens(constraint)
+  ~#with: @ecosystem_marketing_bundles @typography_packing @cauldron_design_theory
+  ~#taste: "hub_agent (spwashi.com) — creator-first voice with lower first-fold noise; the portable parser makes the expression itself the lens."
+  ~#hypothesis: "Retiring static multi-panel lens tabs frees enough markup and route CSS weight to fund closing-brace collect affordances and three-rung title/subtitle gradients strictly inside existing token layers."
+  ~#tension: "Retiring home-lens must preserve dependent selectors, copy-accessor units, and scripts-off readability."
+  !probe{ "npm run css:payload && rg -n 'home-lens|home-perspective-lens' index.html public/css public/js" }
+  $%[hub.coreCssKib, hub.firstFoldChipCount, hub.closingBraceCollects]
+}
+
+#>wonder_domain_agent_spw_quest
+?["If every spw.quest pivot and example card exports one pocketable Spw atom (operator + noun + one bracket), does a visitor carry it into spwashi.com/tools/spw-parser/ or /services/systems/#curricularize?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @collectible_expressions @site_cluster
+  ~#taste: "quest_agent (spw.quest) — language clarity first; keep files+mixed serving tier intact."
+  ~#hypothesis: "A single tap-to-pocket atom beside the existing Parser ↗ link teaches [mode]/<lens>/(scene)/{scope} distinctions faster than prose and gives teams a quiet path to codebase curricularization."
+  ~#tension: "Adding commercial links on an educational guide feels loud unless voiced strictly in craft/notation terms."
+  !probe{ "rg -n 'spwashi\\.com' workers/spw-quest/src/index.js workers/spw-quest/src/specimens.js workers/spw-quest/src/file-reader.js" }
+  $%[quest.atomFormats, quest.parserHandoff, quest.bundleReturnDoor]
+}
+
+#>wonder_domain_agent_factshift
+?["How should factshift.center express the four orthogonal container materials ([ ] { } ( ) < >) and a quiet /services/#pricing return door without reintroducing touch/scrub collisions?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @semantic_braces @site_cluster @ecosystem_marketing_bundles
+  ~#taste: "factshift_agent (factshift.center) — entering a surface immediately actualizes fluent action; return doors stay quiet in the corner or menu."
+  ~#hypothesis: "Differentiating container rim/collar/well/sleeve materials lets a pasted bundle expression read spatially on sight, while a single menu/colophon link closes the one-sided invitation already printed on spwashi.com/services/#pricing."
+  ~#tension: "Extra chrome on a mobile canvas steals room from node drags and pinch-zoom."
+  !probe{ "rg -n 'spwashi\\.com|SITE_PARSER' workers/factshift-center/app/src/js/modes/spw/" }
+  $%[factshift.slotMaterialsDistinct, factshift.zeroGestureCollision, factshift.pricingReturnLeg]
+}
+
+#>wonder_domain_agent_visual_studio
+?["Can texture.website and tealstripesvibes.com export one combined material+palette Spw atom that lands cleanly on spwashi.com/services/creator/#pfp-drops or /design/folios/#collect-a-folio?"]{
+  #:depth #!stylistic ~#lens(resonance)
+  ~#with: @ecosystem_marketing_bundles @product_lines
+  ~#taste: "visual_studio_agent (texture.website + tealstripesvibes.com) — gallery-wall roomy typography where the swatch and stripe hold figure and labels recede."
+  ~#hypothesis: "Carrying the active swatch/seed line in one quiet footer craft link turns free visual experiments directly into scoped PFP, folio, or live-room kit requests without tracking params."
+  ~#tension: "Both hosts are file-first/edge-fast and must stay zero-tracking with no corporate footer chrome."
+  !probe{ "rg -c 'spwashi\\.com' workers/texture-website/assets/index.html workers/tealstripesvibes/assets/index.html" }
+  $%[visual.atomExport, visual.recedingLabels, visual.zeroTrackingReturn]
+}
+
+#>wonder_domain_agent_stage_cadence
+?["Can attention.productions' shot/light title gradient and mutex.buzz's 13th/26th folio hold share one seasonal event-theme Spw line that routes quietly to /cards/#back-the-film and /services/ecosystem/#cadence?"]{
+  #:depth #!pragmatics ~#lens(orientation)
+  ~#with: @ecosystem_marketing_bundles @set_ring
+  ~#taste: "stage_cadence_agent (attention.productions + mutex.buzz) — calm theatrical framing and scarce 13th/26th landmarks."
+  ~#hypothesis: "Binding the active mutex cycle folio to attention.productions' viewfinder mood creates a live seasonal proof specimen for Event Themes & Live Skins while preserving both hosts' independent voices."
+  ~#tension: "Cross-host seasonal wiring must stay file-driven (mutex /now.json) so neither host depends on runtime cross-origin fetches."
+  !probe{ "rg -n 'folioSynergyOf|back-the-film|spwashi\\.com' workers/mutex-buzz/src/lock.js workers/attention-productions/assets/index.html" }
+  $%[stage.cycleFolioSync, stage.filmBackingDoor, stage.zeroOriginFetch]
+}
+
+#>wonder_domain_agent_serial_press
+?["How do lore.land and wap.mom share a read-seat editorial typographical ecology and Series Home return path while keeping smut.today strictly decoupled across the π corridor?"]{
+  #:depth #!stylistic ~#lens(memory)
+  ~#with: @ecosystem_marketing_bundles @approach_topography
+  ~#taste: "serial_press_agent (lore.land + wap.mom) — print-set periodical and living serial pacing; intimate adult work stays cleanly separated."
+  ~#hypothesis: "Anchoring lore.land and wap.mom on roomy 60-68ch measure, epigraph title/subtitle gradients, and prose-first links makes Series Home ($4k/$12k) self-evident while keeping wap.mom's π corridor to smut.today untouched by commercial bundles."
+  ~#tension: "lore.land lives in its own repository, so shared typographic conventions must travel as readable specs and pins rather than copied workers/lib scripts."
+  !probe{ "rg -n 'smut\\.today|spwashi\\.com' workers/wap-mom/src/ workers/smut-today/src/" }
+  $%[serial.readSeatMeasure, serial.seriesHomeProof, serial.smutDecoupled]
+}
+
+#>wonder_domain_agent_feedback_relay
+?["Should autonomous.feedback format its zero-storage reader card as a pocketable Spw residue atom (>host ^kind ~claim @limit) that users can paste into /services/#compose-a-bundle or the cauldron?"]{
+  #:depth #!computational ~#lens(inquiry)
+  ~#with: @collectible_expressions @ecosystem_marketing_bundles
+  ~#taste: "feedback_relay_agent (autonomous.feedback) — zero storage, zero PII, immediate tangible card in the reader's hand."
+  ~#hypothesis: "Emitting a four-slot Spw atom beside the human-readable card turns every bug note, taste note, or micro-request into a valid input for spwashi.com's bundle composer and cauldron without adding any database."
+  ~#tension: "Non-technical visitors must never have to read Spw syntax to leave a plain note; the Spw block stays a secondary copyable artifact."
+  !probe{ "rg -n 'spwashi\\.com|contact' workers/autonomous-feedback/src/model.js workers/autonomous-feedback/src/pages.js" }
+  $%[relay.zeroStoragePreserved, relay.spwAtomCopyable, relay.plainProseFirst]
+}
+
+#>wonder_domain_agent_typographic_contract
+?["When seven domain agents tune their own regional typographical ecologies concurrently, what minimal sensor prevents chip-style sprawl and compact-tier layout shift across the whole cluster?"]{
+  #:depth #!computational ~#lens(constraint)
+  ~#with: @typography_packing @operator_typography @operator_chip_grammar
+  ~#taste: "typography_coordinator (cross-domain guard) — shared laws travel by check, not by prose reminders."
+  ~#hypothesis: "Three automated checks — operator-controls agreement on chips, room-free axis verification below balanced tier (zero line-count shift), and greyscale/pocket still diffs — let each domain diverge expressively in voice while obeying one typographic physics."
+  ~#tension: "Over-constraining worker hosts collapses regional personality into one template; under-constraining breaks recognizable Spw craft across the ring."
+  !probe{ "npm run audit:operator-controls && rg -n 'glyph_room|stable_axes' .spw/conventions/typography-packing.spw" }
+  $%[guard.chipAgreement, guard.zeroCompactReflow, guard.greyscaleDistinguishable]
+}
+
+validation = #[
+  `npm run spw:integrity`,
+  `npm run wonder -- --surface collectible-chip-typographic-ecology-2026-12`,
+  `npm run check:agents`,
+][reg=set]
