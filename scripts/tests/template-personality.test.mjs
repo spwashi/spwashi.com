@@ -178,6 +178,32 @@ describe('renderTemplate body personality', () => {
       /class="spw-header-actions"[^>]*>[\s\S]*data-spw-site-search-open/,
     );
   });
+
+  it('deduplicates BreadcrumbList JSON-LD on Home and emits mobile-web-app-capable', async () => {
+    const homeSource = `<spw-page title="Spwashi" description="Home" canonical="https://spwashi.com/"></spw-page>
+<!doctype html>
+<html lang="en">
+<head><spw-site-head></spw-site-head></head>
+<body><main></main></body>
+</html>`;
+    const { output: homeOut } = await renderTemplate(homeSource, { sourceLabel: 'test-home-breadcrumbs' });
+    assert.match(homeOut, /<meta content="yes" name="mobile-web-app-capable" \/>/);
+    const homeBreadcrumbs = JSON.parse(homeOut.match(/<script data-spw-generated="breadcrumbs"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    assert.equal(homeBreadcrumbs.itemListElement.length, 1);
+    assert.equal(homeBreadcrumbs.itemListElement[0].name, 'Home');
+
+    const subSource = `<spw-page title="Spwashi • Play" description="Play" canonical="https://spwashi.com/play/"></spw-page>
+<!doctype html>
+<html lang="en">
+<head><spw-site-head></spw-site-head></head>
+<body><spw-site-header current="Play"></spw-site-header><main></main></body>
+</html>`;
+    const { output: subOut } = await renderTemplate(subSource, { sourceLabel: 'test-play-header' });
+    const subBreadcrumbs = JSON.parse(subOut.match(/<script data-spw-generated="breadcrumbs"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    assert.equal(subBreadcrumbs.itemListElement.length, 2);
+    assert.equal(subBreadcrumbs.itemListElement[1].name, 'Play');
+    assert.match(subOut, /class="spw-header-action spw-header-action--cauldron" href="#media-cauldron" aria-current="location"/);
+  });
 });
 
 describe('site footer', () => {

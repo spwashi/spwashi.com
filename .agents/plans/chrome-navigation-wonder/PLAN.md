@@ -20,7 +20,7 @@
 
 1. **The `&` layer names the component (landed 2026-12-06, `74523d85f`).** `expressionComponentName()` in `public/js/runtime/attention/section-handle.js` reads the host's nearest `data-spw-semantic-expression` (`subject[mode]`, e.g. `home[reading]`, `home[systems]`, `home[play]`, `home[studio]`) after explicit headings and before `data-spw-kind`, preserving `[mode]` on the `&` layer; `rail-crumb.js` `mountCrumbExpression()` also forwards slot turns onto `spw:chrome-interaction`. Visual pocket review stays open under `index.spw#wonder_chrome_navigation_wonder_component_name`.
 2. **Recheck the menu toggle.** Row 2 from [state-block-projections](../state-block-projections/PLAN.md#absorbed-2026-10-10--attention-shell-contrast): the toggle read as ambient chrome before it became a glyph. Ungated sensor: `npm run visual:checks -- --ids=home-nav-open` (`scripts/lib/viewport-still-recipes.mjs:84`); fix only if the still still says so.
-3. **The header Cauldron action on `/play/`.** It links to `/play/#media-cauldron` from `/play/` itself (`scripts/lib/template/shell.mjs`). A page-aware de-emphasis, so the action reads as here rather than a trip, is still owed from navigation-header-disclosure. Gate: the creator's look at the header.
+3. **The header Cauldron action on `/play/` (landed 2026-12-06).** `renderSiteHeader()` in `scripts/lib/template/shell.mjs` now renders `href="#media-cauldron" aria-current="location"` on `/play/` instead of cross-page `/play/#media-cauldron`, verified in `scripts/tests/template-personality.test.mjs`.
 
 ## Landed
 

@@ -284,23 +284,28 @@ function renderBreadcrumbJsonLd(vars) {
   const canonical = firstValue(vars.canonical);
   if (!label || !canonical) return '';
 
+  const items = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://spwashi.com/',
+    },
+  ];
+
+  if (normalizeUrlPath(canonical) !== '/') {
+    items.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: label.replace(/^Spwashi\s*[•-]\s*/i, ''),
+      item: canonical,
+    });
+  }
+
   const payload = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://spwashi.com/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: label.replace(/^Spwashi\s*[•-]\s*/i, ''),
-        item: canonical,
-      },
-    ],
+    itemListElement: items,
   };
 
   return `    <script data-spw-generated="breadcrumbs" type="application/ld+json">\n${escapeJsonForScript(payload).split('\n').map((line) => `        ${line}`).join('\n')}\n    </script>`;
@@ -351,6 +356,7 @@ export function renderSiteHead(vars) {
     '    <meta charset="utf-8" />',
     '    <meta content="width=device-width, initial-scale=1" name="viewport" />',
     '    <meta content="#1a9999" name="theme-color" />',
+    '    <meta content="yes" name="mobile-web-app-capable" />',
     '    <meta content="yes" name="apple-mobile-web-app-capable" />',
     '    <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style" />',
     '    <meta content="Spwashi" name="apple-mobile-web-app-title" />',
@@ -451,6 +457,13 @@ export function renderSiteHeader(vars) {
     return `            <li><a${aria}${noteAttrs}${spwAttrs} href="${attrEscape(item.href)}">${htmlEscape(item.label)}</a></li>`;
   }).join('\n');
 
+  const onPlayRoute = normalizeUrlPath(vars.canonical) === '/play/';
+  const cauldronHref = onPlayRoute ? '#media-cauldron' : '/play/#media-cauldron';
+  const cauldronCurrent = onPlayRoute ? ' aria-current="location"' : '';
+  const cauldronLabel = onPlayRoute
+    ? 'Jump to saved fragments in the Media Cauldron on this page'
+    : 'Open saved fragments in the Media Cauldron';
+
   return `<header ${attrs}>\n`
     + '    <div class="header-surface" aria-hidden="true" data-spw-layout-owner="header-surface"></div>\n'
     + '    <div class="header-brand">\n'
@@ -466,7 +479,7 @@ export function renderSiteHeader(vars) {
     + '        </ul>\n'
     + '    </nav>\n\n'
     + '    <div class="spw-header-actions" data-spw-feature="shell-primary-actions" data-spw-semantic-expression="shell[actions]{attention.cauldron.tune.search}">\n'
-    + '        <a class="spw-header-action spw-header-action--cauldron" href="/play/#media-cauldron" data-spw-operator="action" data-spw-shell-action="open-media-cauldron" aria-label="Open saved fragments in the Media Cauldron">Cauldron</a>\n'
+    + `        <a class="spw-header-action spw-header-action--cauldron" href="${cauldronHref}"${cauldronCurrent} data-spw-operator="action" data-spw-shell-action="open-media-cauldron" aria-label="${cauldronLabel}">Cauldron</a>\n`
     + '        <button type="button" class="spw-attention-posture-pill" data-spw-shell-action="preview-attention-posture" data-spw-attention-posture="self-local-global" aria-label="Preview attention scope">\n'
     + '            <span class="spw-attention-posture-pill__kicker">Attention</span>\n'
     + '            <span class="spw-attention-posture-pill__value" data-spw-attention-posture-label>self / local / global</span>\n'
