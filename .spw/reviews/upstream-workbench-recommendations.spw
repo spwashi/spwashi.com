@@ -44,6 +44,11 @@
 @aperture_cache: ~"../caches/factshift-aperture-rederivation-2026-11.spw"
 @roundtrip_cache: ~"../caches/ecosystem-roundtrip-architecture-2026-11.spw"
 @ecosystem_audit: ~"../audits/ecosystem-planes-pivots-ontologies-2026-11.spw"
+@scholarly_utilization: ~"../language/scholarly-expression-utilization.spw"
+@card_trajectory_fruit: ~"../caches/card-trajectory-fruit-2026-12.spw"
+@particle_animism: ~"../caches/particle-animism-dimensional-interface-2026-12.spw"
+@factshift_doc_ia: ~"../caches/factshift-document-ia-2026-12.spw"
+@plugin_ecology: ~"../caches/plugin-ecology-improvements-2026-11.spw"
 @workbench_page: ~"../../projects/spw-workbench/index.html"
 @asks_context: ~"./upstream-workbench-recommendations/context.spw"
 @asks_corpus: ~"./upstream-workbench-recommendations/corpus-and-cli.spw"
@@ -492,6 +497,37 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
   ][reg=set]
   ~#taste: "A reader that loses one line should keep the file: the check that names the missing date is the lesson."
   consume = `Rebuild the bundle (npm run build:spw-parser, then carry-parser and carry-answers) once an undated entry no longer takes the file with it, or once the genre checks learn the new rule; factshift.center's vendored reader takes the ~> fix with its next bundle:parser.`
+}[reg=facet]
+
+^"week_2026_12_06"{
+  standing = `Measured at submodule pin 0bfb99e5 after rebuilding the shared reader across spwashi.com and spw.quest (ffffe4857, 8df456cf0), shipping guided Quest<->Factshift formulas (c28a0321c) and factshift snapshot 028681f (d1aaa54cf), sweeping 57 live plan indexes to @scholarly_utilization r1-r7 (f859fe25e), priming @card_trajectory_fruit, and inspecting six live VS Code screenshots of vscode-spw + spw-lsp. Detailed asks filed in @asks_editor#vscode_2026_12_06 (ranks 1-8), @asks_stage (ranks 9-11), and @plugin_ecology (#pei-008..#pei-010).`
+  proposals = #[
+    `![vscode] Subscribe AnnotationIndex to spw/indexReady, FileSystemWatcher (**/*.spw), and onDidOpenTextDocument so Concepts and Spirit update on agent disk writes without manual saves :: editor[index]{watcher.ready.open}<reactive>`,
+    `=[lsp] Exclude ~#key: directives from #tag counts, bind CodeLenses to runnable commands, and surface ◇ claim #id · ▶ run probe, ◇ N %measures, and ◇ K morphisms (~>) on scholarly frames :: lsp[codelens]{claim.measure.morphism}<actionable>`,
+    `=[vscode] Show root #> surface + expression at Ln 1, deduplicate Frame/Entered echo, pair #:lens #!intent braids (operation: prime), add Cited By Plans under You Are Here, and compact redundant/self path inlays :: editor[context]{surface.braids.plans}<compact>`,
+    `+[lint] Ship spw lint --scholarly + opt-in LSP diagnostics for r1-r7 (4+-word preposition-glued tokens, undeclared @refs vs role@host, %measure / claim completeness, backtick-trapped ~> morphisms) :: lint[scholarly]{atomic.measure.claim}<diagnostics>`,
+    `+[factshift] Ship .d.ts typed_variants with dated reader bundles, fix bracket-nested ~> in lite/scan.ts, and export AST-span-keyed non-monoculture anatomy/joint walkers (@particle_animism) plus extractFileTopology(ast) for spatial .spw maps (@factshift_doc_ia) :: canvas[topology]{spans.forms.file_map}<spatial>`,
+    `+[quest] Export a zero-DOM browser-portable pivotLine + querySpecimens slice for static spw.quest (/pivot, /specimens), recover undated >> stream entries line-locally, and emit compact slot-indexed shelves via spw emit with #>[residue]{} :: quest[static]{pivot.specimens.shelf}<portable>`,
+    `+[reader] Standardize encodeHandoff / decodeHandoff ({ spw, question, focusSpan, returnHref }) for #spw64= / ?spw= transitions and extend spokenLine + PAIR_SOUND with <concept> timbre and join prosody (, ; ~> ~ &) :: reader[handoff]{envelope.prosody.timbre}<tri_host>`,
+    `=[highlight] Fold surface-decorations.ts 120ms regex timer into AST semanticTokens: keep ~> and ~!(...) whole, distinguish prefix-act vs infix-join on . ~ ^ & @ (0bfb99e5), and include < > in open/close brace polarity :: highlight[tokens]{digraph.position.polarity}<ast>`,
+    `+[refactor] Drop !from.endsWith('.spw') on renamed targets in rename-files.ts so moving .js/.css/.html/.md/asset files updates .spw citations, rewrite PLAN.md links on .spw moves, and extend F2 to @alias, ^"section" (+ #fragments), claim #id, and r7 snake_case decomposition :: refactor[polyglot]{paths.handles.sections}<safe>`,
+    `![nav] Link bare code-position @alias tokens (fixing unquoted r6_prose_restraint refs skipped by STRING|PHRASE-only prose-handles.ts), land HTML #id and Markdown #heading fragments on their exact line, and add Plans/Claims/Wonders to Spw: Navigate :: nav[handles]{code.fragments.quickpick}<two_hop>`,
+    `^[topography] Fix _archive/ vs archive/ in reference-graph.ts:88 and project four topographic layers across vscode-spw Atlas and factshift.center: Fixity Elevation (stable->experimental inversion alerts), Bundle Watersheds, HTML/CSS/JS Grounding Bridges, and Twinkle Contours :: topography[layers]{elevation.watershed.grounding.twinkle}<atlas>`,
+  ][reg=set]
+  measured = .{
+    pin = `0bfb99e5 (glued arrows, hyphenated booleans, PartTable.hashOf, positional glyph classes, part-lens register memory)`
+    vscode_screenshots = `Concepts: 0 matches & Spirit: No annotations indexed yet on unsaved agent-written cache; ^"thesis" & ^"law_1" lensed as ◇ 1 #tag; 0 lenses on 5 %measures; triple Frame/Entered echo; 12 unpaired Ambient Braids rows; self-pointing => .spw/... inlay; code-position @expression_query & @expression_card unlinked while backtick (@expression_card) links`
+    highlighting_and_graph_bugs = `3 overlapping highlighters; ~!(...) painted as orange ! action; rename-files.ts:54 ignores non-.spw target moves; reference-graph.ts:88 checks '_archive/' instead of 'archive/' and skips all .agents/ plans`
+    scholarly_corpus = `57/57 live plan indexes aligned to r6_prose_restraint + r7_atomic_tokens (8368/8368 citations resolve, 1043 HTML expressions parsed)`
+    quest_and_factshift = `workers/spw-quest/assets/shelf within 360 chars of 275,000-char cap on (scene) additions; /pivot and /specimens static query gap open beside client-side /physics?line=; 2 consumer regex fallbacks for undated >> entries`
+  }[reg=facet]
+  probes = #[
+    `rg -n "rebuild\\(|onDidSaveTextDocument" .spw/_workbench/extensions/vscode-spw/src/annotation-index.ts`,
+    `rg -n "KIND_NOUNS|ANNOTATION_RE|cleanResolved" .spw/_workbench/packages/spw-lsp/src/handlers/display.ts`,
+    `node scripts/check-workers.mjs && npm run wonder -- --surface card-trajectory-fruit-2026-12`,
+  ][reg=set]
+  ~#taste: "When humans and agents co-author live Spw across editor, guide, and canvas, the index must wake on disk writes, lenses must read claims and measures rather than tags, and one portable reader must carry lines, prosody, and topology across all three rooms."
+  consume = `Keep consumer regex recovery in spw-genre-checks.js and workers/spw-quest/src/file-reader.js until line-local >> recovery lands; prototype browser-readable .spw middleware and Spw Card / subvocal trajectory readers locally first, then delete local shims on the next reader cut.`
 }[reg=facet]
 
 ^"validation"{

@@ -17,6 +17,8 @@
 #:layer #!pragmatics
 
 @hub: ~"../upstream-workbench-recommendations.spw"
+@scholarly_utilization: ~"../../language/scholarly-expression-utilization.spw"
+@card_trajectory_fruit: ~"../../caches/card-trajectory-fruit-2026-12.spw"
 
 operation = "audit"
 fixity = "tending"
@@ -348,6 +350,171 @@ expression = asks[editor]{hover.references.views.time.tending.triggers}<upstream
     question: "Should a projection name its generator command, so the stale diagnostic can offer to run it?"
   }[reg=facet]
 }
+
+# ==============================================================================
+# 1b4. VS CODE & LSP, 2026-12-06 — live agent writes, scholarly lenses, inlays
+# ==============================================================================
+# Measured on six live VS Code screenshots of card-trajectory-fruit-2026-12.spw
+# at submodule pin 0bfb99e5 alongside scholarly-expression-utilization.spw.
+
+^"vscode_2026_12_06"{
+
+  agent_write_annotation_reactivity: .{
+    rank = 1
+    claim: "Concepts and Spirit stay empty when an agent writes or updates .spw files on disk or when the server finishes warming after extension activation."
+    exists: "AnnotationIndex in vscode-spw/src/annotation-index.ts:43-55 and workspace-tree.ts:624-628."
+    gap: "activate() calls rebuild() once before spw-lsp finishes indexing (swallowing errors in catch {} at :100) and only re-runs on vscode.workspace.onDidSaveTextDocument."
+    measured: .{
+      concepts_view = "Grouping: Concept · 0 matches while card-trajectory-fruit-2026-12.spw is open with 9 header braids, 1 claim, 5 %measures, and 3 wonders"
+      spirit_view = "No annotations indexed yet across 24 active working-tree changes"
+      trigger_gap = "zero FileSystemWatcher, onDidOpenTextDocument, or spw/indexReady subscriptions in annotation-index.ts"
+    }[reg=facet]
+    recommendation = #[
+      `subscribe AnnotationIndex to spw/indexReady, FileSystemWatcher (**/*.spw create/change/delete), and onDidOpenTextDocument`,
+      `show Indexing… until the server reports ready rather than 0 matches / No annotations indexed yet`,
+    ][reg=set]
+    replaces: "saving a .spw file by hand just to wake Concepts and Spirit after an agent turn"
+    probe: `rg -n "rebuild\\(|onDidSaveTextDocument" .spw/_workbench/extensions/vscode-spw/src/annotation-index.ts`
+    question: "Should spw-lsp push incremental annotation deltas per file, or keep full-table rebuilds debounced at 150ms?"
+  }[reg=facet]
+
+  scholarly_codelens_and_directives: .{
+    rank = 2
+    claim: "Frame CodeLenses miscount ~#with: directives and claim #ids as generic #tags, ignore %measure blocks, and carry empty click commands."
+    exists: "display.ts:52-66 KIND_NOUNS + ANNOTATION_RE and display.ts:1021-1035 frame summary lens."
+    gap: "~#with: (without parens) falls through to topic (#tag), claim #id counts as #tag, %measure facets get no lens at all, and command.command is ''."
+    measured: .{
+      thesis_frame = "◇ 1 #tag above ^\"thesis\" (counting claim #card-trajectory-fruit-001)"
+      algebra_frame = "◇ 1 #tag above ^\"law_1_spw_card_altitudes\" (counting ~#with:) and ◇ 2 #tags above ^\"law_2...\" (~#with: + #readSubvocalTrajectory)"
+      measure_frame = "0 lenses above ^\"measurements_2026_12_06\" despite 5 typed %measure blocks"
+    }[reg=facet]
+    recommendation = #[
+      `classify ~#key: directives (~#with, ~#taste, ~#hypothesis, ~#expect, ~#tension) as readings/directives, never #tag`,
+      `render actionable scholarly lenses: ◇ claim #id · status · ▶ run probe, ◇ N %measures, and ◇ K morphisms (~>)`,
+      `bind each lens to a real peek or probe-runner command instead of command: ''`,
+    ][reg=set]
+    replaces: "misleading #tag counts on scholarly Spw frames"
+    probe: `rg -n "KIND_NOUNS|ANNOTATION_RE|command: ''" .spw/_workbench/packages/spw-lsp/src/handlers/display.ts`
+    question: "Should clicking a claim lens peek its impl_ref/spec_ref or run its probe_ref task?"
+  }[reg=facet]
+
+  cursor_context_and_paired_braids: .{
+    rank = 3
+    claim: "You Are Here shows a dead zone at top-of-file, echoes the entered frame name three times, splits #:facet #!value pairs across rows, and truncates Memory."
+    exists: "workspace-tree.ts:517-608 getCursorNodes() and display.ts:196 splitFacetAtoms()."
+    gap: "Lines above the first #> frame return No context at cursor position; single-depth ^\"frame\" repeats in Frame, its child, and Entered; whitespace splitting unpairs #:operation #!prime; Memory lacks reverse plan links."
+    measured: .{
+      line_1 = "No context at cursor position at Ln 1, Col 1 of card-trajectory-fruit-2026-12.spw"
+      triple_echo = "Frame law_1_spw_card_altitudes -> law_1_spw_card_altitudes -> Entered law_1_spw_card_altitudes"
+      unpaired_braids = "12 flat rows in Ambient Braids with #!prime listed twice and detached from #:operation"
+      memory_label = "hot · se... truncated with 0 reverse links to the 9 citing plans"
+    }[reg=facet]
+    recommendation = #[
+      `at top-of-file, show the surface's root #> frame, operation/fixity/layer coordinates, and expression = line`,
+      `suppress Entered when enteredFrame === framePath.at(-1) and omit single-child echo under Frame`,
+      `pair adjacent #:lens #!intent tokens on the same line into operation: prime, fixity: experimental, layer: pragmatics`,
+      `add a Cited By Plans node under You Are Here and put untruncated Memory details in tooltip`,
+    ][reg=set]
+    replaces: "12 rows of split sigils and hunting manually for which plans cite the open cache"
+    probe: `rg -n "No context at cursor position|Entered|splitFacetAtoms" .spw/_workbench/extensions/vscode-spw/src/views/workspace-tree.ts .spw/_workbench/packages/spw-lsp/src/handlers/display.ts`
+    question: "Should Cited By Plans include archived plans dimmed, or live .agents/plans/*/index.spw only?"
+  }[reg=facet]
+
+  compact_path_inlays_and_scholarly_lint: .{
+    rank = 4
+    claim: "Full-path inlay hints duplicate filenames already visible in tilde-quoted path strings (including self-references), while scholarly Spw rules (r1-r7) have no live diagnostics."
+    exists: "display.ts:1128-1154 path inlays; scholarly contract in @scholarly_utilization and @card_trajectory_fruit."
+    gap: "Appending => .spw/dir/file.spw after tilde-quoted ../dir/file.spw clips lines past column 120, cleanResolved === docPath still prints the full relative path, and r1-r7 are checked only by post-hoc scripts."
+    measured: .{
+      self_inlay = "spec_ref = tilde-quoted ./card-trajectory-fruit-2026-12.spw renders => .spw/caches/card-trajectory-fruit-2026-12.spw"
+      corpus_sweep = "57 live plan indexes swept on 2026-12-06 for r6_prose_restraint and r7_atomic_tokens"
+    }[reg=facet]
+    recommendation = #[
+      `collapse cleanResolved === docPath to => self (or suppress) and shorten matching-basename inlays to ✓ @root/dir`,
+      `add spw lint --scholarly + opt-in LSP diagnostics for 4+-word preposition-glued identifiers, undeclared @refs vs role@host, incomplete %measure / claim blocks, and ~> morphisms trapped in backticks`,
+      `offer Spw: Preview Card & Subvocal Trajectory hover/webview reading stance + breath + juncture and 1200x630 / greyscale card crops`,
+    ][reg=set]
+    replaces: "right-edge horizontal clipping and post-hoc regex sweeps across plan indexes"
+    probe: `rg -n "cleanResolved" .spw/_workbench/packages/spw-lsp/src/handlers/display.ts`
+    question: "Should scholarly lint rules run at hint/info severity in cache files and warning/error in contract and plan-index files?"
+  }[reg=facet]
+
+  highlighting_digraphs_and_positional_glyphs: .{
+    rank = 5
+    claim: "Three overlapping highlighters split ~> and ~!(...) digraphs, leave leading .ground and {a}.{b} crawls undecorated, and omit < > from open/close polarity."
+    exists: "spw.tmLanguage.json, semantic-tokens.ts:90-97, and surface-decorations.ts:14-27,124-130."
+    gap: "surface-decorations.ts runs a 120ms client regex timer beside LSP semanticTokens; ~ skips only ~#word:? so a ~> b splits ~ from >, ~!(...) paints ! as orange fire/inject instead of negation, . is skipped as structural punctuation (hiding 0bfb99e5 positional act vs join), and bracketModifiers omits < and >."
+    measured: .{
+      highlight_layers = "3 independent scanners (TextMate, LSP semanticTokens, 120ms surface-decorations timer)"
+      positional_glyphs = "5 dual-position marks (. ~ ^ & @ in 0bfb99e5) painted identically in prefix-act and infix-join positions"
+    }[reg=facet]
+    recommendation = #[
+      `retire duplicate regex passes in surface-decorations.ts in favor of AST/lexer semanticTokens modifiers`,
+      `paint ~>, ~!(...), and {a}.{b} as unified compound/negation/crawl tokens rather than splitting ~ and !`,
+      `add a positional semantic-token modifier (prefix act vs infix join) for . ~ ^ & @ and extend open/close polarity to < >`,
+    ][reg=set]
+    replaces: "negations glowing like impulsive actions and invisible .ground acts"
+    probe: `rg -n "structural punctuation|bracketModifiers" .spw/_workbench/extensions/vscode-spw/src/surface-decorations.ts .spw/_workbench/packages/spw-lsp/src/handlers/semantic-tokens.ts`
+    question: "Should objective-open vs subjective-close brace colors ship as semantic token modifiers or editor decoration borders?"
+  }[reg=facet]
+
+  polyglot_refactoring_and_handle_rename: .{
+    rank = 6
+    claim: "Renaming non-.spw targets breaks .spw citations, moving .spw files leaves Markdown links stale, and F2 ignores @alias handles, ^\"sections\", and claim #ids."
+    exists: "rename-files.ts:47-58 (willRenameFiles) and mark-rename.ts:28-38 (F2 on #, #>, #:, #!, ~#)."
+    gap: "movesFromRenames skips every file where !from.endsWith('.spw'), so moving a cited .js/.css/.html/.jpg file silently breaks @alias citations; willRenameFiles skips PLAN.md / HTML links when a .spw file moves; F2 does nothing on @alias, ^\"section\" (+ #fragment citations), or claim #id."
+    measured: .{
+      polyglot_citations = "hundreds of .js, .css, .html, .md, and image paths cited across .spw and .agents/plans/*/index.spw"
+      unrenamable_symbols = "3 scholarly symbol classes (@alias, ^\"section\", claim #id) ignored by mark-rename.ts"
+    }[reg=facet]
+    recommendation = #[
+      `drop the !from.endsWith('.spw') filter on rename targets in rename-files.ts so moving any cited .js/.css/.html/.md/asset file re-aims .spw pathRefs`,
+      `extend willRenameFiles to rewrite relative markdown links in .agents/plans/**/*.md when a .spw or plan file moves`,
+      `extend F2 rename to @alias (file-local code + prose uses), ^"section" (plus inbound #section fragments), claim #id, and an r7 Quick Fix decomposing 4+-word snake_case tokens into operators`,
+    ][reg=set]
+    replaces: "manual rg sweeps after moving a JS module, image asset, or plan file"
+    probe: `rg -n "endsWith\\('\\.spw'\\)|MarkKind" .spw/_workbench/packages/spw-lsp/src/handlers/rename-files.ts .spw/_workbench/packages/spw-lsp/src/handlers/mark-rename.ts`
+    question: "Should cross-language Markdown link updates apply automatically in willRenameFiles or prompt via refactor preview?"
+  }[reg=facet]
+
+  code_position_handle_and_cross_host_navigation: .{
+    rank = 7
+    claim: "Moving @alias references out of quoted strings into live scholarly Spw broke Ctrl+Click and Go-to-Definition on bare @handles, and HTML/MD #fragments land at line 0."
+    exists: "navigation.ts:131-142,146-180 and prose-handles.ts:9-15,46 (PROSE_TOKENS = STRING | PHRASE)."
+    gap: "proseHandleAt only resolves @name inside STRING and PHRASE tokens, while findPathRefAtPosition only matches ~\"...\" or @root/path with a slash — so bare @expression_query in impl_ref = @expression_query or ~#with: @expression_card gets neither a documentLink underline nor Go-to-Definition (visible in Screenshots 2 & 3). Separately, anchorLineReader ignores HTML id=\"...\" and Markdown ## headings, and spw.navigate QuickPick omits plans, claims, and wonders."
+    measured: .{
+      unlinked_in_screenshots = "impl_ref = @expression_query (Screenshot 2) and ~#with: @expression_card @nav_ergonomics (Screenshot 3) lack underlines while (@expression_card) inside backticks links"
+      affected_corpus = "all 57 plan indexes after r6_prose_restraint unquoted @refs into live sets and morphisms"
+    }[reg=facet]
+    recommendation = #[
+      `resolve declared bare @alias tokens in code position (IDENTIFIER / REFERENCE tokens) through the same HandleDeclaration table as proseHandles, supporting two-hop Go-to-Target and Peek Declaration`,
+      `teach anchorLineReader to resolve HTML id=\"fragment\" and Markdown heading slugs so ~\".../index.html#feeling\" and ~\"./PLAN.md#section\" land on the exact line`,
+      `add Plans, Claims (claim #id), Wonders (#>wonder_*), and Expressions to Spw: Navigate QuickPick`,
+    ][reg=set]
+    replaces: "scrolling to the top of the file to read @alias: ~\"...\" declarations by eye"
+    probe: `rg -n "PROSE_TOKENS|proseHandleAt" .spw/_workbench/packages/spw-lsp/src/handlers/prose-handles.ts .spw/_workbench/packages/spw-lsp/src/handlers/navigation.ts`
+    question: "Should Ctrl+Click on a code-position @alias jump straight to the target file (with Peek Declaration for line 17), or stop at the @alias header first?"
+  }[reg=facet]
+
+  stratigraphic_and_watershed_topography: .{
+    rank = 8
+    claim: "reference-graph.ts checks _archive/ instead of archive/, excludes all .agents/ plans from reachability, and flattens corpus topography to raw hub/orphan degree counts."
+    exists: "reference-graph.ts:39-55,87-89 (expectsReferrers) and spw-cli/src/atlas.ts."
+    gap: "expectsReferrers checks !relativePath.includes('_archive/') (missing .agents/plans/archive/) and skips all .agents/ paths; ReferenceGraphReport has no notion of fixity elevation, bundle watersheds, implementation grounding, or citation staleness."
+    measured: .{
+      archive_mismatch = "repo uses .agents/plans/archive/ (187+ archived plans), while reference-graph.ts:88 checks '_archive/'"
+      hidden_plans = "57 live .agents/plans/*/index.spw surfaces excluded by startsWith('.agents/')"
+    }[reg=facet]
+    recommendation = #[
+      `align expectsReferrers and inbound citation tiers with workspace.spw roots and archive paths (/archive/ and _archive/), separating live authored citations from archived and generated ones`,
+      `project four topographic layers shared by vscode-spw Atlas and factshift.center extractFileTopology: (1) Fixity Elevation (flagging inversions where stable contracts depend on experimental caches), (2) Bundle/Ecology Watersheds (5 marketing bundles + 6 ecology coordinators), (3) Grounding Bridges (.spw <-> HTML/CSS/JS/worker impl_ref & reader edges), and (4) Twinkle Drift Contours (commits elapsed since citing surface last updated)`,
+    ][reg=set]
+    replaces: "flat hub/orphan lists that mix archived citations with live contracts and hide ungrounded specs"
+    probe: `rg -n "expectsReferrers|_archive" .spw/_workbench/packages/spw-lsp/src/handlers/reference-graph.ts`
+    question: "Should a stable contract citing an experimental cache emit a topographic-inversion warning in spw doctor?"
+  }[reg=facet]
+}
+
 #>wonder_editor_tending_or_memory
 ?["Should the sidebar show what the server read recently, what the work says is due, or both?"]{
   #:depth #!pragmatics ~#lens(comparison)

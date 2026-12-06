@@ -23,6 +23,12 @@
 @asks_gestures: ~"../reviews/upstream-workbench-recommendations/gestures.spw"
 @asks_motions: ~"../reviews/upstream-workbench-recommendations/motions.spw"
 @asks_language: ~"../reviews/upstream-workbench-recommendations/language-support.spw"
+@asks_stage: ~"../reviews/upstream-workbench-recommendations/stage-and-physics.spw"
+@scholarly_utilization: ~"../language/scholarly-expression-utilization.spw"
+@card_trajectory_fruit: ~"./card-trajectory-fruit-2026-12.spw"
+@particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
+@factshift_doc_ia: ~"./factshift-document-ia-2026-12.spw"
+@quest_static_plan: ~"../../.agents/plans/spw-quest-static/PLAN.md"
 @tree_dx: ~"../reviews/spw-tree-dx-2026-10.spw"
 @lsp_lenses: ~"../language/v04/pillars/lsp-editor-lenses.spw"
 @workbench_protocol: ~"../_workbench/.spw/surfaces/plugin-protocol.spw"
@@ -60,6 +66,9 @@ contents = #[
   ~"./plugin-ecology-improvements-2026-11.spw#unified_fact_store_and_character_table",
   ~"./plugin-ecology-improvements-2026-11.spw#operator_gestures_and_plan_lenses",
   ~"./plugin-ecology-improvements-2026-11.spw#vite_and_consumer_plugins",
+  ~"./plugin-ecology-improvements-2026-11.spw#live_editor_reactivity_and_scholarly_lenses",
+  ~"./plugin-ecology-improvements-2026-11.spw#peer_canvas_and_quest_portable_plugins",
+  ~"./plugin-ecology-improvements-2026-11.spw#highlighting_refactoring_navigation_topography",
   ~"./plugin-ecology-improvements-2026-11.spw#relay",
   ~"./plugin-ecology-improvements-2026-11.spw#stream",
 ][reg=set]
@@ -247,6 +256,74 @@ contents = #[
   }
 }
 
+^"live_editor_reactivity_and_scholarly_lenses"{
+  insight #pei-008 {
+    title = `Agent-Write Index Reactivity, Scholarly CodeLenses, Paired Braids, and Spw Card Preview in vscode-spw & spw-lsp`
+    status = `active`
+    rung = `probe`
+    claim = `Live editor inspection of scholarly Spw caches (@card_trajectory_fruit, @scholarly_utilization) breaks when AnnotationIndex ignores disk writes from concurrent agents, CodeLens collapses ~#with: and claim #ids into #tags, You Are Here unpairs #:lens #!intent braids, and full-path inlays clip lines past column 120.`
+    measured_defects = .{
+      dead_concepts_and_spirit = `annotation-index.ts:43-55 runs rebuild() once at startup (before spw-lsp warms) and only on onDidSaveTextDocument, leaving Concepts at 0 matches and Spirit at No annotations indexed yet across agent-written .spw files.`
+      miscounted_frame_lenses = `display.ts:52-66 & :1021-1035 render ◇ 1 #tag for claim #id and ~#with: directives, 0 lenses for %measure blocks, and command: '' on every lens.`
+      cursor_context_noise = `workspace-tree.ts:525-607 shows No context at cursor position at Ln 1, repeats Frame / child / Entered three times on single-depth ^"..." frames, splits #:operation #!prime across rows, and truncates Memory without Cited By Plans links.`
+      redundant_path_inlays = `display.ts:1128-1154 echoes full relative paths already present in tilde-quoted ../dir/file.spw literals and emits self-pointing inlays when cleanResolved === docPath.`
+    }[reg=facet]
+    proposed_upgrades = .{
+      reactive_index = `Subscribe AnnotationIndex to spw/indexReady, FileSystemWatcher (**/*.spw), and onDidOpenTextDocument (@asks_editor#vscode_2026_12_06).`
+      scholarly_lenses_and_lint = `Replace generic #tag counts with ◇ claim #id · ▶ run probe, ◇ N %measures, and ◇ K morphisms (~>), paired with spw lint --scholarly (r1-r7 atomic tokens, %measure schema, @ref vs role@host).`
+      card_and_subvocal_preview = `Mount the portable Spw Card primitive + readSubvocalTrajectory inside vscode-spw hover/webview so authors can turn [mode]/<projection> slots and preview 1200x630 / greyscale crops inline.`
+    }[reg=facet]
+    roots = .{
+      editor_asks_2026_12 = `filed in @asks_editor#vscode_2026_12_06 from 6 live VS Code screenshots on 2026-12-06.`
+      scholarly_contract = `landed across 57 plan indexes via @scholarly_utilization (f859fe25e).`
+    }[reg=facet]
+    branches = .{
+      severity_by_fixity = `axis: lint strictness. Keep r1-r7 as hint/info in experimental caches and promote to warning/error in stable contracts and plan index.spw files.`
+    }[reg=facet]
+  }
+}
+
+^"peer_canvas_and_quest_portable_plugins"{
+  insight #pei-009 {
+    title = `Portable Reader, Static-Edition Query Slice, File-Topology Map, and Handoff Envelope Across spw.quest & factshift.center`
+    status = `active`
+    rung = `sketch`
+    claim = `spwashi.com, spw.quest, and factshift.center share one pinned workbench reader (0bfb99e5), but still maintain separate workarounds for non-monoculture forms, multi-statement file maps, static ?line= query rooms, 275k shelf budgets, and #spw64= / ?spw= handoffs.`
+    consumer_needs = .{
+      factshift_canvas = `Export .d.ts typed_variants alongside dated reader releases, fix bracket-nested ~> in lite/scan.ts, ship AST-span-keyed non-monoculture anatomy/joint walkers (@particle_animism), and export extractFileTopology(ast) for spatial .spw document maps (@factshift_doc_ia, @asks_stage#non_monoculture_anatomy_and_file_topology).`
+      spw_quest_static_and_shelf = `Export a zero-DOM pivotLine + querySpecimens browser slice for standalone static rooms (/pivot, /specimens in @quest_static_plan), recover undated >> stream entries line-locally in stream-entry.ts, and emit compact paged/slot-indexed shelves via spw emit with #>[residue]{} so (scene) slots never trip the 275k shelf cap (@asks_stage#quest_static_portable_kernel_and_handoff).`
+      tri_host_handoff_and_prosody = `Standardize encodeHandoff / decodeHandoff ({ spw, question, focusSpan, returnHref }) and extend spokenLine + PAIR_SOUND with <concept> timbre and join prosody (, ; ~> ~ &) across all three hosts (@asks_stage#shared_subvocal_prosody_and_timbre).`
+    }[reg=facet]
+    roots = .{
+      december_5_6_carries = `live in 0bfb99e5 reader bump (ffffe4857, 8df456cf0), guided Quest<->Factshift formulas (c28a0321c), client-side /physics?line= (76003f325), and factshift snapshot 028681f (d1aaa54cf).`
+    }[reg=facet]
+    branches = .{
+      single_reader_vs_modular_slices = `axis: bundle budget. Ship extractFileTopology + pivotLine + handoff codec inside reader.min.js vs. tree-shakeable ESM entrypoints (@spwashi/spw-seed/reader, /topology, /handoff).`
+    }[reg=facet]
+  }
+}
+
+^"highlighting_refactoring_navigation_topography"{
+  insight #pei-010 {
+    title = `Positional Highlighting, Polyglot Refactoring, Code-Position @alias Navigation, and Stratigraphic Topography`
+    status = `active`
+    rung = `probe`
+    claim = `Unquoting scholarly Spw across 57 plan indexes exposed four structural blind spots in vscode-spw and spw-lsp: digraph/positional highlighting drift, .spw-only file-rename guards, string-only @handle link resolution, and flat _archive/-hardcoded reference graphs.`
+    four_axes = .{
+      highlighting = `Consolidate surface-decorations.ts (120ms regex timer) into AST semanticTokens: keep ~> and ~!(...) whole (so negations stop painting as orange ! actions), add a prefix-act vs infix-join modifier for . ~ ^ & @ (0bfb99e5), and include < > in objective-open / subjective-close brace polarity (@asks_editor#highlighting_digraphs_and_positional_glyphs).`
+      refactoring = `Drop !from.endsWith('.spw') in rename-files.ts:54 so moving cited .js/.css/.html/.md/image files updates .spw citations; update relative PLAN.md links on .spw moves; extend F2 in mark-rename.ts to @alias, ^"section" (+ #fragment callers), claim #id, and r7 snake_case-to-operator Quick Fixes (@asks_editor#polyglot_refactoring_and_handle_rename).`
+      navigation = `Extend prose-handles.ts:46 beyond STRING|PHRASE to bare code-position @alias tokens (fixing unlinked impl_ref = @expression_query and ~#with: @expression_card seen in Screenshots 2-3), resolve HTML #id and Markdown #heading fragments in anchorLineReader, and add Plans/Claims/Wonders to Spw: Navigate (@asks_editor#code_position_handle_and_cross_host_navigation).`
+      topography = `Fix reference-graph.ts:88 ('_archive/' -> archive/ + workspace.spw tiers) and project 4 topographic layers shared with factshift.center: Fixity Elevation (flagging stable -> experimental inversions), Bundle/Ecology Watersheds, .spw <-> HTML/CSS/JS Grounding Bridges, and Twinkle Drift Contours (@asks_editor#stratigraphic_and_watershed_topography).`
+    }[reg=facet]
+    roots = .{
+      screenshot_2_and_3_proof = `verified 2026-12-06: (@expression_card) inside backticks underlined via proseHandles while impl_ref = @expression_query and ~#with: @expression_card in code position had no link or definition.`
+    }[reg=facet]
+    branches = .{
+      one_hop_vs_two_hop_alias_jump = `axis: Ctrl+Click behavior on code-position @alias. Jump directly to the resolved target file/anchor (with Peek Declaration for the @alias header) vs. land on the header declaration first.`
+    }[reg=facet]
+  }
+}
+
 ^"relay"{
   ~#note: "How the next session grows this cache. Workbench changes belong in upstream PRs/commits; consumer Vite plugins and .spw/surfaces/plugins/*.spw specs can land directly in this repo."
   rungs = #[
@@ -265,6 +342,8 @@ contents = #[
 
 ^"stream"{
  >>[2026-11-07 18:11] sketch — a Gemini session: synthesized plugin improvements across the surface/CLI protocol (#pei-001..#pei-003), editor/LSP plugins (#pei-004..#pei-006), and consumer Vite/build plugins (#pei-007), with roots, branch axes, and three executable wonders.
+ >>[2026-12-06 12:12] probe — added #pei-008 (screenshot-verified vscode-spw / spw-lsp agent-write reactivity, scholarly CodeLenses, paired braids, compact inlays, and Spw Card/subvocal preview) and #pei-009 (factshift.center span-keyed non-monoculture anatomy + file-topology map and spw.quest static-portable pivot/specimen kernel + #spw64 handoff envelope).
+ >>[2026-12-06 12:19] probe — added #pei-010 covering positional/digraph highlighting, polyglot willRenameFiles + F2 @alias/^section/claim rename, bare code-position @alias navigation + HTML/MD #fragment landing, and four-layer stratigraphic/watershed topography.
 }
 
 #>wonder_plugin_reader_health_gate

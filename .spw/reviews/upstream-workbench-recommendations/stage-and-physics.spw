@@ -29,6 +29,10 @@
 @distance: ~"../../_workbench/docs/theory/spw/threshold-distance.spw"
 @charge_bridge: ~"../../_workbench/docs/theory/spw/charge-valence-brace-bridge.spw"
 @quest_physics: ~"../../../workers/spw-quest/src/physics.js"
+@particle_animism: ~"../../caches/particle-animism-dimensional-interface-2026-12.spw"
+@factshift_doc_ia: ~"../../caches/factshift-document-ia-2026-12.spw"
+@card_trajectory_fruit: ~"../../caches/card-trajectory-fruit-2026-12.spw"
+@quest_static_plan: ~"../../../.agents/plans/spw-quest-static/PLAN.md"
 
 operation = "audit"
 fixity = "tending"
@@ -187,6 +191,61 @@ expression = stage[physics]{centre.rest.wave.kept.labels.line.rooms}<canvas>
     replaces: "three workbench revisions and two hand-written slot readers inside one app"
     probe: `ls workers/spw-quest/assets/parser/2026.11.13`
     question: "Will the next dated parser release include .d.ts beside workbench.min.js and reader.min.js?"
+  }[reg=facet]
+
+  non_monoculture_anatomy_and_file_topology: .{
+    rank = 9
+    claim: "factshift.center needs span-keyed anatomy for wordless, crawl, probe, and morphism forms plus a multi-statement file-topology extractor so spatial canvas play stops flattening non-noun expressions and whole .spw documents."
+    exists: "factshift snapshot 028681f (tight { } enclosures and 3-column whole-file render); @particle_animism (#padi-001..#padi-005) and @factshift_doc_ia."
+    gap: "Upstream readLine/anatomy helpers still favor noun-headed word[mode]{body}(scene)<concept>, forcing local workarounds in line-forms.ts, raw-string resonate() / Map-keyed placeOf() in line-anatomy.ts (collapsing twin sibling spans), noun-dependent line-joints.ts, ~> splitting inside brackets in lite/scan.ts, and flattened arrival lines on opened .spw files."
+    measured: .{
+      monoculture_baseline = "93.3% flat noun[mode]{body}<tag> in site expressions vs 32/32 non-monoculture forms already parsed by spw-seed"
+      canvas_seams = "4 local Factshift overrides (line-forms.ts, line-anatomy.ts, line-joints.ts, file-map.ts) + Math.random() jitter in dimensional-forces.ts"
+    }[reg=facet]
+    recommendation = #[
+      `export AST-span-keyed anatomy and joint walkers covering wordless dualities ({d_omega} ~ <boundary>{omega}), operator-headed probes (?[commute]{ A; B }), brace crawls ({a}.{b}.{c}), persona frames (observer@frame{...}), and bracket-nested ~> ranges`,
+      `export extractFileTopology(ast) returning #>frames, ^sections, ?wonders, claim #ids, %measures, and ~/@ citation edges so factshift.center renders spatial document maps while spw.quest owns text-level editing`,
+    ][reg=set]
+    replaces: "local regex/Map workarounds in factshift line-forms.ts, line-anatomy.ts, and openSpwTreePath"
+    probe: `rg -n "isBlockForm|placeOf|jointsOf" .spw/caches/particle-animism-dimensional-interface-2026-12.spw`
+    question: "Should extractFileTopology ship inside reader.min.js so browser canvases need no second bundle?"
+  }[reg=facet]
+
+  quest_static_portable_kernel_and_handoff: .{
+    rank = 10
+    claim: "spw.quest's standalone static edition and guided Quest <-> Factshift <-> spwashi.com handoffs need a zero-server pivot/specimen query slice, line-local >> recovery, and one typed handoff envelope."
+    exists: "spw.quest /physics?line= client-side reader (76003f325), 5 guided Quest->Factshift formulas (c28a0321c), recovered stream-entry scanners (ffffe4857), and @quest_static_plan."
+    gap: "/pivot and /specimens with queries still depend on worker-only state; undated >> lines still degrade enclosing bodies to Prose (requiring duplicate regex recovery in spw-genre-checks.js and workers/spw-quest/src/file-reader.js); spw.quest's static shelf sits ~360 chars below its 275,000-char test cap when route expressions add (scene) slots."
+    measured: .{
+      static_gap = "3 query routes (/pivot, /specimens, /build) awaiting browser-portable state + adapter in @quest_static_plan"
+      shelf_headroom = "360 chars remaining under 275,000-char test cap on workers/spw-quest/assets/shelf/"
+      duplicate_recovery = "2 consumer regex fallbacks for undated >> entries inside prose-degraded spans"
+    }[reg=facet]
+    recommendation = #[
+      `export a zero-DOM browser-portable pivotLine + querySpecimens slice and compact slot-table serializer so static spw.quest answers ?line= queries offline and lifts the 275k shelf ceiling`,
+      `recover undated >> stream entries line-locally in spw-seed stream-entry.ts without degrading sibling Bullet nodes to Prose`,
+      `standardize encodeHandoff / decodeHandoff ({ spw, question, focusSpan, returnHref }) for #spw64= and ?spw= transitions across spwashi.com Spw Cards, spw.quest, and factshift.center`,
+    ][reg=set]
+    replaces: "duplicate consumer recovery scanners, worker-only /pivot queries, and ad-hoc URL fragment parsing"
+    probe: `node scripts/check-workers.mjs`
+    question: "Should the compact specimen table also be the first spw emit shelf plugin with an explicit #>[residue]{} receipt?"
+  }[reg=facet]
+
+  shared_subvocal_prosody_and_timbre: .{
+    rank = 11
+    claim: "spwashi.com, spw.quest, and factshift.center each surface spoken or sonic cues for Spw lines, but lack one shared subvocal trajectory reader across operators, braces, and joins."
+    exists: "spokenLine and PAIR_SOUND in the reader bundle; pronunciation.js and story.js on spwashi.com; @card_trajectory_fruit."
+    gap: "<concept> lacks timbre in PAIR_SOUND/TEXTURES, joins (, ; ~> ~ &) lack canonical prosodic juncture words, and each host formats hold-peek / spoken status separately."
+    measured: .{
+      host_readers = "3 separate phrasing paths (spwashi.com pronunciation/story/spw-expression, spw.quest spoken twins, factshift canvas cues)"
+    }[reg=facet]
+    recommendation = #[
+      `extend spokenLine + PAIR_SOUND with <concept> timbre, asymmetric open/close brace breath cues, and canonical join prosody (, parallel, ; ordinal, ~> anticipatory, ~ echo, & coupled)`,
+      `export readSubvocalTrajectory(line, focusSlot) returning terse inner-speech and aria-status strings shared by all three hosts`,
+    ][reg=set]
+    replaces: "isolated single-sigil pronunciation tooltips and diverging spoken-twin formatters"
+    probe: `rg -n "spokenLine|pairSound|PAIR_SOUND" public/js workers/spw-quest`
+    question: "Should readSubvocalTrajectory keep zero-connective slot mode (for screen-reader R1) alongside prosodic trajectory mode (for hold-peek)?"
   }[reg=facet]
 }
 
