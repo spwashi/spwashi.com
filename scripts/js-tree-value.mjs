@@ -54,7 +54,10 @@ const ROOT_ENTRYPOINTS = new Set([
   'public/js/runtime/orchestration/host.js',
 ]);
 // Sources a build script inlines or imports; the page never names them.
-const TEMPLATE_FILE = 'scripts/template.mjs';
+const TEMPLATE_FILES = [
+  'scripts/template.mjs',
+  'scripts/lib/template/shell.mjs',
+];
 const SCRIPTS_ROOT = path.join(ROOT, 'scripts');
 const LAYER_RANK = { kernel: 0, semantic: 1, runtime: 2, media: 2, interface: 3, modules: 4 };
 const IMPORT_RE = /(import\s*(?:[^'"`]*?from\s*)?|import\()\s*['"`]([^'"`]+)['"`]/g;
@@ -87,8 +90,10 @@ function layerOf(file) {
 
 function templateReferences() {
   const refs = new Set();
-  const source = fs.readFileSync(path.join(ROOT, TEMPLATE_FILE), 'utf8');
-  for (const match of source.matchAll(/public\/js\/[^"'\s)]+\.js/g)) refs.add(match[0]);
+  for (const file of TEMPLATE_FILES) {
+    const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    for (const match of source.matchAll(/public\/js\/[^"'\s)]+\.js/g)) refs.add(match[0]);
+  }
   return refs;
 }
 
