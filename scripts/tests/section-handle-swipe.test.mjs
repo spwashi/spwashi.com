@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   describeSectionHandleSwipe,
+  expressionComponentName,
   resolveSectionHandleSwipe,
   resolveSectionHandleSwipeContract,
   SECTION_HANDLE_CONTRACTS,
@@ -72,4 +73,13 @@ test('expanded swipe still cycles kin relations', () => {
     }),
     { mode: 'kin', relation: 'resonate' },
   );
+});
+
+test('expressionComponentName extracts subject[mode] for the & rail layer', () => {
+  assert.equal(expressionComponentName('home[reading]{craft}<entry>'), 'home[reading]');
+  assert.equal(expressionComponentName('home[systems]{parser}<inspect>'), 'home[systems]');
+  assert.equal(expressionComponentName('#>software[field]{orient}<register>'), 'software[field]');
+  assert.equal(expressionComponentName('~/topics/software-design[craft]{bench}'), 'software_design[craft]');
+  assert.equal(expressionComponentName('plain-panel{body}'), 'plain_panel');
+  assert.equal(expressionComponentName(''), '');
 });

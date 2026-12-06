@@ -290,7 +290,7 @@ export function readLensChoices(doc = document) {
  * turn follows its link; a lens turn presses that lens's own button; a section
  * turn travels the rail. The rail keeps it in step through syncCrumbExpression.
  */
-export function mountCrumbExpression(shell, { route, routes = [], lenses = [], sections = [], current = 0, onTravel } = {}) {
+export function mountCrumbExpression(shell, { route, routes = [], lenses = [], sections = [], current = 0, onTravel, onTurn } = {}) {
   if (!isRailCrumb(shell) || shell.querySelector(':scope > spw-expression')) return null;
   const doc = shell.ownerDocument || document;
   const element = doc.createElement('spw-expression');
@@ -308,6 +308,7 @@ export function mountCrumbExpression(shell, { route, routes = [], lenses = [], s
   element.model = { operator: '#>', slots };
   element.addEventListener(EXPRESSION_CHANGE_EVENT, (event) => {
     const { slot, value } = event.detail || {};
+    if (slot) onTurn?.({ slot, value });
     if (slot === 'body') {
       event.preventDefault();
       const index = sections.findIndex((section) => section.value === value);

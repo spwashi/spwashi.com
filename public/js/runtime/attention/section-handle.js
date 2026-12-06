@@ -892,14 +892,40 @@ function readingLead() {
   return document.querySelector(`[${READING_BEAT_CURRENT_ATTR}="true"]`);
 }
 
+const EXPRESSION_COMPONENT_RE = /^(?:[#.^~?@*&=$%!:<>]{1,2})?(?:[a-z0-9/_-]*\/)?([a-z0-9_-]+(?:\[[a-z0-9_-]+\])?)/i;
+
+/**
+ * Extract a concise Spw component handle (`subject[mode]` or `subject`) from an
+ * authored `data-spw-semantic-expression` so the `&` rail layer teaches the
+ * expression the page already carries instead of falling back to generic `lens`.
+ */
+export function expressionComponentName(expression = '') {
+  const raw = String(expression || '').trim();
+  if (!raw) return '';
+  const match = raw.match(EXPRESSION_COMPONENT_RE);
+  if (!match) return '';
+  return match[1].replace(/-/g, '_');
+}
+
+function nearestSemanticExpression(root) {
+  if (!(root instanceof HTMLElement)) return '';
+  return root.getAttribute('data-spw-semantic-expression')
+    || root.querySelector('[data-spw-semantic-expression]')?.getAttribute('data-spw-semantic-expression')
+    || '';
+}
+
 function componentOf(section) {
   if (!(section instanceof HTMLElement)) return '';
   const lead = readingLead();
   const host = (lead && section.contains(lead) ? lead.closest(COMPONENT_SELECTOR) : null)
     || section.querySelector(COMPONENT_SELECTOR);
-  if (!(host instanceof HTMLElement)) return section.dataset.spwKind || '';
+  if (!(host instanceof HTMLElement)) {
+    return expressionComponentName(nearestSemanticExpression(section)) || section.dataset.spwKind || '';
+  }
   const title = host.querySelector('h2, h3, h4, figcaption, .frame-card-title')?.textContent || '';
-  return title.trim().split(/\s+/).slice(0, 4).join(' ') || host.dataset.spwKind || '';
+  const heading = title.trim().split(/\s+/).slice(0, 4).join(' ');
+  if (heading) return heading;
+  return expressionComponentName(nearestSemanticExpression(host)) || host.dataset.spwKind || '';
 }
 
 function summarizePosition(info) {
@@ -909,7 +935,9 @@ function summarizePosition(info) {
       return { token: '.', label: `${routeHandle()}.${region}` };
     case 'component': {
       const section = info?.id ? document.getElementById(info.id) : null;
-      return { token: '&', label: railHandle(componentOf(section)) || 'frame' };
+      const name = componentOf(section);
+      const label = /^[a-z0-9_]+\[[a-z0-9_]+\]$/i.test(name) ? name : (railHandle(name) || 'frame');
+      return { token: '&', label };
     }
     case 'activation':
       return lastActivation ? { token: '!', label: lastActivation } : { token: '#>', label: region };
@@ -1399,6 +1427,12 @@ function createSectionHandleController({
         })),
         current: state.activeIndex,
         onTravel: (nextIndex) => travelSectionHandleToIndex({ sections, state, shell, handle, updateActiveState, nextIndex, source: 'expression' }),
+        onTurn: ({ slot, value }) => {
+          try {
+            const bus = window.__SPW_SITE__?.bus || window.bus;
+            bus?.emit?.('spw:chrome-interaction', { type: 'crumb-expression-turn', slot, value, source: 'user' });
+          } catch (_) {}
+        },
       });
       syncCrumbExpression(shell, { section: railHandle(ensureSectionId(sections[state.activeIndex], state.activeIndex)) });
     }).catch(() => {});
