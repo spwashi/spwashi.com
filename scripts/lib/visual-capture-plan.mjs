@@ -1407,15 +1407,27 @@ export function assessViewportSubject(job = {}, snapshot = {}, viewport = null) 
   return { fit: 'in-frame', viewportsTall, hint: null };
 }
 
+/** Compact/line-scale component specimens (chips, seat lines) legitimately sit under 40px tall. */
+export function isLineScaleClip(job = {}, box = null) {
+  if (job?.flow !== 'component') return false;
+  if (job?.sizeToken === 'measure-compact' || job?.chapter === 'linguistics') return true;
+  if (box?.semantics?.kind === 'chip') return true;
+  return false;
+}
+
 /** A clip too thin or vacant to be a specimen. Page stills stay device frames. */
 export function isStarvedClip(job = {}, box = null, occupancy = null) {
   if (job?.flow === 'page' || job?.still || job?.canvas === 'card') return false;
   const width = Number(box?.width || 0);
   const height = Number(box?.height || 0);
-  if (width < 96 || height < 40) return true;
+  const lineScale = isLineScaleClip(job, box);
+  const minWidth = lineScale ? 36 : 96;
+  const minHeight = lineScale ? 16 : 40;
+  if (width < minWidth || height < minHeight) return true;
   if (occupancy?.occupancy === 'empty') return true;
   const textLength = Number(box?.textLength || 0);
-  if (occupancy?.occupancy === 'light' && !(occupancy.mediaCount > 0) && textLength < 24) return true;
+  const minText = lineScale ? 2 : 24;
+  if (occupancy?.occupancy === 'light' && !(occupancy.mediaCount > 0) && textLength < minText) return true;
   return false;
 }
 
@@ -1805,11 +1817,17 @@ export function captureSearchNeedsAttention(search = '', attention = {}) {
   return false;
 }
 
+function navigationRouteForJob(job) {
+  const route = job?.specimenRoute || '/';
+  // Stills and section pins rely on #hash for scroll/target state; region and component clips select by DOM selector.
+  return (job?.still || job?.attention?.section) ? route : routePath(route);
+}
+
 export function specimenNavigationKey(job) {
   const lens = job?.lens ? `${job.lens.id}:${job.lens.value}` : 'plain';
   const env = conditionClusterKey(job?.conditions, job?.attention);
   const pin = job?.attention?.section || job?.attention?.probe || '';
-  return `${job?.specimenRoute || '/'}|${job?.viewportId || ''}|${env}|${pin}|${lens}`;
+  return `${navigationRouteForJob(job)}|${job?.viewportId || ''}|${env}|${pin}|${lens}`;
 }
 
 /** Folder a person arrows through in the file tree. JSON and errors stay out. */
@@ -1947,7 +1965,7 @@ export function groupJobsByNavigation(jobs) {
     }
     const key = specimenNavigationKey(job);
     if (!index.has(key)) {
-      const group = { key, route: job.specimenRoute, viewportId: job.viewportId, canvas: 'specimen', jobs: [] };
+      const group = { key, route: navigationRouteForJob(job), viewportId: job.viewportId, canvas: 'specimen', jobs: [] };
       index.set(key, group);
       groups.push(group);
     }

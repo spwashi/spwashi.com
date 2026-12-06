@@ -562,6 +562,7 @@ export async function captureJob(session, job, {
     ratioLabel: clip?.ratioLabel || (box ? `${Math.round((box.width / box.height) * 100) / 100}` : null),
     semantics: box?.semantics || null,
     componentExpression: box?.componentExpression || null,
+    componentExpressionSource: box?.componentExpressionSource || null,
     germContext: germContext ? { ...germContext, boxSettle: box?.boxSettle || null } : null,
     composition: box?.composition || null,
     pretext: box?.pretext || null,

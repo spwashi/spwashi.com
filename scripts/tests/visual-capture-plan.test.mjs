@@ -51,6 +51,7 @@ import {
   STILL_ATTENTION_READ_EXPRESSION,
   assessViewportSubject,
   isBlankStill,
+  isLineScaleClip,
   isStarvedClip,
   formatCaptureExpression,
   buildViewportStillJobs,
@@ -1593,10 +1594,44 @@ test('a night names the room and state, and smoke adds one route', () => {
   }
 });
 
-test('starved clips are misses, and recapture ids skip generic page blanks', () => {
+test('starved clips are misses, line-scale component fixtures pass, and recapture ids skip generic page blanks', () => {
   assert.equal(isStarvedClip({ flow: 'region' }, { width: 18, height: 800 }), true);
   assert.equal(isStarvedClip({ flow: 'page', still: true }, { width: 18, height: 800 }), false);
   assert.equal(isStarvedClip({ flow: 'component' }, { width: 320, height: 180 }, { occupancy: 'balanced' }), false);
+  // G1.3: pocketable chips (27px) and seat lines (22px) stay valid below the 40px block floor.
+  assert.equal(isLineScaleClip({ flow: 'component', sizeToken: 'measure-compact', chapter: 'linguistics' }), true);
+  assert.equal(
+    isStarvedClip(
+      { flow: 'component', sizeToken: 'measure-compact', chapter: 'linguistics' },
+      { width: 84, height: 27, textLength: 7 },
+      { occupancy: 'light', mediaCount: 0 },
+    ),
+    false,
+  );
+  assert.equal(
+    isStarvedClip(
+      { flow: 'component', sizeToken: 'measure-compact', chapter: 'linguistics' },
+      { width: 280, height: 22, textLength: 38 },
+      { occupancy: 'light', mediaCount: 0 },
+    ),
+    false,
+  );
+  assert.equal(
+    isStarvedClip(
+      { flow: 'component', sizeToken: 'measure-compact' },
+      { width: 18, height: 12, textLength: 0 },
+      { occupancy: 'empty', mediaCount: 0 },
+    ),
+    true,
+  );
+  assert.equal(
+    isStarvedClip(
+      { flow: 'region', sizeToken: 'measure-compact' },
+      { width: 84, height: 27, textLength: 7 },
+      { occupancy: 'light', mediaCount: 0 },
+    ),
+    true,
+  );
   const index = buildCaptureIndex({
     captures: [],
     errorArtifacts: [
@@ -1605,6 +1640,24 @@ test('starved clips are misses, and recapture ids skip generic page blanks', () 
     ],
   });
   assert.deepEqual(index.next.ids, ['operator-chip']);
+});
+
+test('same-route hash region/component clips share one navigation per viewport (G1.1)', () => {
+  const matA = { flow: 'region', viewportId: 'pocket', specimenRoute: '/design/materials/#material-paper', id: 'materials-paper' };
+  const matB = { flow: 'region', viewportId: 'pocket', specimenRoute: '/design/materials/#material-glass', id: 'materials-glass' };
+  const matC = { flow: 'region', viewportId: 'pocket', specimenRoute: '/design/materials/', id: 'materials-bench' };
+  const groups = groupJobsByNavigation([matA, matB, matC]);
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].route, '/design/materials/');
+  assert.equal(groups[0].jobs.length, 3);
+});
+
+test('live capture measure falls back to the viewport-midpoint page Spw line (screenshot-semantics slice 1)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const measureSource = await readFile(new URL('../lib/snapshots/measure.mjs', import.meta.url), 'utf8');
+  assert.match(measureSource, /componentExpressionSource/);
+  assert.match(measureSource, /elementFromPoint\?\.\(window\.innerWidth \/ 2, window\.innerHeight \/ 2\)/);
+  assert.match(measureSource, /page-line/);
 });
 
 test('page stills get their own nav and a longer evaluate budget', () => {

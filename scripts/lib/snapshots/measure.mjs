@@ -387,6 +387,15 @@ export async function measureSelector(session, selector, timeoutMs = CAPTURE_MEA
         measurementError = String(error?.message || error || 'measurement module unavailable');
       }
 
+      const ownExpression = String(ds.spwSemanticExpression || el.getAttribute('data-spw-semantic-expression') || '').trim();
+      const pageLineHost = ownExpression ? null : (() => {
+        const main = document.querySelector('main') || document.body;
+        const probe = document.elementFromPoint?.(window.innerWidth / 2, window.innerHeight / 2);
+        const near = probe instanceof Element ? probe.closest('[data-spw-semantic-expression]') : null;
+        return (near && main?.contains(near)) ? near : (main?.querySelector('[data-spw-semantic-expression]') || null);
+      })();
+      const pageExpression = String(pageLineHost?.getAttribute('data-spw-semantic-expression') || '').trim();
+
       const res = {
         found: true,
         boxSettle,
@@ -407,7 +416,8 @@ export async function measureSelector(session, selector, timeoutMs = CAPTURE_MEA
           feature: ds.spwFeature || el.getAttribute('data-spw-feature') || null,
           operator: ds.spwOperator || el.getAttribute('data-spw-operator') || null,
         },
-        componentExpression: ds.spwSemanticExpression || el.getAttribute('data-spw-semantic-expression') || null,
+        componentExpression: ownExpression || pageExpression || null,
+        componentExpressionSource: ownExpression ? 'target' : (pageExpression ? 'page-line' : null),
         attention: readStillAttention(el),
         composition,
         pretext,
