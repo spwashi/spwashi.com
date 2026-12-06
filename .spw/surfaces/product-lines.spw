@@ -20,6 +20,7 @@
 @site_semantics: ~"../conventions/site-semantics.spw"
 @model_guided_refinement: ~"../conventions/model-guided-refinement.spw"
 @semantic_capacity: ~"../conventions/semantic-capacity.spw"
+@ecosystem_marketing_bundles: ~"./ecosystem-marketing-bundles.spw"
 @promo_feed: ~"../../public/data/promo-wonder-cycle.json"
 
 thesis: .{
@@ -415,6 +416,7 @@ narrativization: .{
 creative_marketing_engine: .{
  note = `The product-line layer is the narrative source for a coherent creative marketing engine. It should make musicians, visual artists, writers, engineers, and patrons feel that the site is not only promoting work, but offering a system they can explore, remix, commission, cite, or extend.`
  contract = @model_guided_refinement
+ bundles = @ecosystem_marketing_bundles
  feed = @promo_feed
  card_shape = .{
   audience = `Who is this for right now?`

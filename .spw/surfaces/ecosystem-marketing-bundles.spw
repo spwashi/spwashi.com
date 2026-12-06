@@ -1,0 +1,344 @@
+# Ecosystem Marketing Bundles
+#
+# Top-down design goals for spwashi.com read through marketing bundles
+# across the ecosystem: five public bundles, one explicit decoupled
+# boundary, and a grounded audit + contract for peer-host return legs.
+#
+# Declared Spw operation: contract
+
+#>ecosystem_marketing_bundles
+#:surface #!marketing #!bundles #!ecosystem #!return_legs
+#:operation #!contract
+#:fixity #!stable
+#:layer #!pragmatics
+
+@product_lines: ~"./product-lines.spw"
+@site_cluster: ~"./site-cluster.spw"
+@approach_topography: ~"./approach-topography.spw"
+@page_model: ~"./page-model.spw"
+@domains: ~"../domains.spw"
+@model_guided_refinement: ~"../conventions/model-guided-refinement.spw"
+@semantic_capacity: ~"../conventions/semantic-capacity.spw"
+@ecosystem_clusters: ~"../caches/ecosystem-clusters-2026-10.spw"
+@ecosystem_productization: ~"../caches/ecosystem-productization-2026-11.spw"
+@streaming_attention_rooms: ~"../caches/streaming-attention-rooms-2026-11.spw"
+@cluster_manifest: ~"../../workers/cluster.json"
+@set_ring: ~"../../workers/lib/set-ring.js"
+@home_route: ~"../../index.html"
+@services_route: ~"../../services/index.html"
+@services_creator_route: ~"../../services/creator/index.html"
+@services_systems_route: ~"../../services/systems/index.html"
+@services_ecosystem_route: ~"../../services/ecosystem/index.html"
+@domains_route: ~"../../about/domains/index.html"
+@folios_route: ~"../../design/folios/index.html"
+@promo_feed: ~"../../public/data/promo-wonder-cycle.json"
+
+operation = "contract"
+fixity = "stable"
+expression = ecosystem[bundles]{visual.story.web.language.orbit}(approach)<return>
+
+summary = #[
+  `spwashi.com stays creator-first ("I'm Spwashi. I build software and make art.") while organizing public entry around five cross-ecosystem marketing bundles and one explicit decoupled boundary.`,
+  `Each bundle pairs free <10-second Wonder proofs on sibling hosts (?/~) with a tangible anchor ($8-$750), a scoped 13th/26th close bundle (@/!), and a returnable residue (Spw seed, proof card, folio, or receipt).`,
+  `Peer-host audit (2026-12-06): five active visual/periodical hosts (texture.website, attention.productions, mutex.buzz, tealstripesvibes.com, wap.mom) currently render zero return links to spwashi.com, and spw.quest / factshift.center link only to parser/topic anchors with no bundle path.`,
+  `Return legs travel as quiet, intent-matched craft doors — never ad banners, tracking parameters, or infrastructure-ownership notices.`,
+][reg=set]
+
+^"top_down_design_goals"{
+  voice_invariant = `Creator-first editorial voice ("I'm Spwashi. I build software and make art.") leads every primary door. Commercial clarity arrives by naming real proof, scope, and anchors — never corporate funnel copy or guilt pricing.`
+  first_fold_discipline = `Lower first-fold noise on spwashi.com: one creator masthead, clear bundle doors, and one immediate playable proof. Do not stack five parallel navigation taxonomies above the fold.`
+  lens_evolution = .{
+    historical_reason = `The static four-seat home-lens switcher (.reading, ^systems, ~play, @studio in #home-hook) was authored when the Spw workbench was less portable and the lexer/parser could not project, slot-query, and travel across peers at runtime.`
+    current_capability = `With a portable reader (spw-workbench-reader.js), slot queries (expression-query.js), live pivots (spw.quest), and spatial frames (factshift.center), a parsed Spw expression IS the lens — its operator, [mode], {body}, (scene), and <projection> carry perspective without hard-coded tab chrome.`
+    design_consequence = `Retire or demote static multi-panel lens tabs in favor of clean ecosystem bundle doors plus one live parsed Spw expression that projects across rooms and peer hosts. Do not invent new static lens taxonomies alongside the five bundles.`
+  }[reg=facet]
+  taxonomy_convergence = `Five canonical public bundles bridge Home doors (@home_route), /services/#compose-a-bundle presets (@services_route), /about/domains/ groupings (@domains_route), @product_lines, and @ecosystem_clusters without requiring visitors to translate between internal vocabularies.`
+  approach_to_bundle_arc = .{
+    source = @approach_topography
+    distant = `First fold sets creator identity and unmistakable bundle doors with low commitment.`
+    approaching = `Free <10-second Wonder proof (?/~) on-page or on the paired sibling host demonstrates the craft before asking for money or a form.`
+    arrival = `Concrete anchor ($8-$750) or composable bundle preset (@/!) on /services/#compose-a-bundle names deliverable, close landmark (13th/26th), and range.`
+    return = `Visitor leaves holding a residue — copied Spw block, proof card, laminated folio, or autonomous.feedback card — that stays legible on return.`
+  }[reg=facet]
+  non_goals = #[
+    `No new data-spw-* attribute family or fourth copy-accessor.`,
+    `No corporate banner chrome, modal traps, or tracking pixels on peer hosts.`,
+    `No infrastructure-ownership wording in public HTML (@cluster_manifest).`,
+    `No merging decoupled adult or held-door registers into spwashi.com B2B/creator bundles.`,
+  ][reg=set]
+}
+
+^"bundles"{
+  ~#note: "Five public marketing bundles + one explicit decoupled boundary. Every public bundle answers all six creative_marketing_engine fields (@model_guided_refinement#creative_marketing_engine)."
+
+  visual_world_live_room = .{
+    expression = bundle[visual_world]{texture.palette.light.folio}(live_room)<kit>
+    label = `Visual World & Live-Room`
+    audience = `artists, illustrators, streamers, live hosts, musicians, and indie creators who want one tactile visual world across rooms`
+    offer = `Turn material, light, palette, and studio scans into a coherent identity kit: PFP drop or custom avatar/banner, live-room 9:16 backdrop + OG share card + seasonal theme skin, and optional laminated physical folios.`
+    proof = `Free live tools on texture.website (material tiles + prompts), tealstripesvibes.com (deterministic palette/rhythm seeds), attention.productions (shot/light viewfinder), mutex.buzz (folio holds), and scanned originals on /design/folios/.`
+    resonance = `Replaces stock overlays and one-off prompts with a material grammar that holds across stream, web, and laminated print while keeping core page weight light.`
+    extension = `Material study -> tealstripesvibes.com seed -> PFP drop or Event Theme Kit -> laminated folio or commemorative /cards/ proof card -> seasonal mutex.buzz hold.`
+    next_action = `/design/folios/#collect-a-folio | /services/creator/#pfp-drops | /services/ecosystem/#event-themes | /contact/?subject=event-theme`
+    peer_hosts = #[`texture.website`, `tealstripesvibes.com`, `attention.productions`, `mutex.buzz`][reg=set]
+    anchors = #[`Laminated folio (~$8-$14 guide)`, `Single plate ($250)`, `Share image set ($300)`, `PFP drop / reference session (scoped)`][reg=set]
+    close_bundles = #[`PFP + identity kit`, `Live-Room & Event Theme Kit`, `Illustrated cover ($1,200)`, `Seasonal ecosystem skin + mutex hold`][reg=set]
+    product_lines = #[`folio_editions`, `pfp_drops`, `ecosystem_event_themes`, `seed_cards`][reg=set]
+    composer_preset_target = `~visual_world_kit`
+  }[reg=facet]
+
+  story_serial_home = .{
+    expression = bundle[story_home]{chapters.cover.taste.table}(season)<serial>
+    label = `Story & Serial Home`
+    audience = `authors, worldbuilders, filmmakers, narrative designers, and independent presses building a world people return to`
+    offer = `Give a serial, book, or film season a public reading home and launch surface: cover art, clean EPUB formatting, interactive cover page, Series Opening (home + 3 chapters + share image), or full 13-chapter Series Home.`
+    proof = `lore.land (Book One + Book Two living serial + /pie/), wap.mom (print-set periodical of record), /play/rpg-wednesday/ (tabletop canon & cast sheets), and /cards/#back-the-film.`
+    resonance = `The author keeps the world; a story gets a durable room people can open and share on the 13th and 26th rather than disappearing into a store file or algorithm feed.`
+    extension = `Manuscript or notes -> interactive cover or Series Opening -> optional $500 Taste pass before a close -> further chapters ($600-$800), physical folios, or film season backing.`
+    next_action = `/services/creator/#series-home | /services/creator/#cover | /cards/#back-the-film | /contact/?subject=series-home`
+    peer_hosts = #[`lore.land`, `wap.mom`, `attention.productions`][reg=set]
+    anchors = #[`Plate ($250)`, `Taste pass ($500)`, `Ebook formatting / extra chapter ($600)`, `Back-the-film proof card`][reg=set]
+    close_bundles = #[`Illustrated cover ($1,200)`, `Interactive cover page ($1,500)`, `Starter author site ($2,500)`, `Series opening ($4,000)`, `Series home ($12,000 / season)`][reg=set]
+    product_lines = #[`series_home`, `play_sessions`, `folio_editions`][reg=set]
+    composer_preset_target = `~story_serial_launch`
+  }[reg=facet]
+
+  readable_web_codebase = .{
+    expression = bundle[web_systems]{pacing.contracts.qa.advisory}(close)<durable>
+    label = `Readable Web & Codebase Systems`
+    audience = `founders, small teams, operators, and engineering leads who need fast, framework-free or maintainable web systems that survive handoff`
+    offer = `Paced web development, protocol/integration pipelines (SOAP/REST), device QA harnesses, codebase curricularization, and staff-level advisory — starting from a low-risk fix, page check, or 30-day credited Scope Card.`
+    proof = `spwashi.com itself (/about/website/#engineering-register: 320 -> 191 KiB gzip core CSS, reproducible via npm run css:payload), /curriculum/, and live zero-storage autonomous.feedback.`
+    resonance = `Delivers speed visitors feel and codebases the next hire (including junior engineers) can actually read and verify under AI velocity.`
+    extension = `Page check or Scope Card ($250-$750, 100% credited in 30 days) -> One-Close Micro-Sprint ($1,000-$2,400) -> Durable business site ($8,000+) or Curricularization -> Keep-alive/Tending or Advisory retainer.`
+    next_action = `/services/#compose-a-bundle | /services/systems/#web | /services/systems/#curricularize | /contact/?subject=scope-card`
+    peer_hosts = #[`spwashi.com`, `autonomous.feedback`][reg=set]
+    anchors = #[`Signal boost ($25)`, `One fix ($75)`, `Half hour ($120)`, `Page check ($150)`, `Scope Card & Teardown ($250 Indie / $500 Studio / $750 Org)`][reg=set]
+    close_bundles = #[`One-Close Micro-Sprint ($1,000-$2,400)`, `QA & Harness pass ($2,500-$6,000)`, `Launch / repair pass ($5,000+)`, `Durable business site ($8,000+)`, `Application sprint ($12,000+)`, `Advisory retainer ($1,200-$8,000/mo)`][reg=set]
+    product_lines = #[`development_services`, `systems_kits`][reg=set]
+    composer_preset_target = `~readable_web_sprint`
+  }[reg=facet]
+
+  spatial_language_tools = .{
+    expression = bundle[language_tools]{grammar.canvas.parser.profile}(bench)<clarity>
+    label = `Spatial Thinking & Language Tools`
+    audience = `toolmakers, educators, researchers, knowledge-base builders, and agentic teams designing structured notation, interactive canvases, or teaching surfaces`
+    offer = `Custom interactive Spw benches, notation/DSL sprints, lite interpreter profiles, semantic knowledge-graph audits, and living-curriculum labs built on plain-text grammar.`
+    proof = `spw.quest (interactive sigil guide, 42+ runnable examples, slot pivots), factshift.center (force-directed spatial canvas + live ^canvas{} settings), /tools/spw-parser/, and /topics/software/spw/.`
+    resonance = `Turns opaque notes, prompts, and conceptual graphs into inspectable plain-text structures that both humans and agents can read, pivot, and verify.`
+    extension = `Try a line on spw.quest or factshift.center -> inspect AST in /tools/spw-parser/ -> Diagnostic + memo ($750) -> One-Close Micro-Sprint ($1,000-$2,400) or custom bench/profile sprint.`
+    next_action = `/topics/software/spw/#spw-living-medium | /tools/spw-parser/ | /services/#pricing | /contact/?subject=spw-tools`
+    peer_hosts = #[`spw.quest`, `factshift.center`, `spwashi.com`][reg=set]
+    anchors = #[`Live line pivot (free)`, `Diagnostic session + memo ($750)`, `Hour block ($1,000)`][reg=set]
+    close_bundles = #[`One-Close Micro-Sprint ($1,000-$2,400)`, `Custom interactive bench / DSL sprint`, `Living curriculum / lite interpreter profile (quoted)`][reg=set]
+    product_lines = #[`spw_language_medium`, `operator_atlas`, `rpg_character_sheet`][reg=set]
+    composer_preset_target = `~language_bench_sprint`
+  }[reg=facet]
+
+  cohort_taste_orbit = .{
+    expression = bundle[cohort_orbit]{cadence.taste.referral.table}(13th_26th)<practice>
+    label = `Cohort, Apprenticeship & Taste Orbit`
+    audience = `independent makers, career-changers, early-career engineers, studios, and collaborator groups seeking shared release rhythm, honest taste review, or trusted routing`
+    offer = `Cohort-shaped development and brokerage without agency lock-in: free simple referrals, Curated intro cards ($100-$250), Project routing ($500), network Taste pass ($500), and Cohort bundles pairing 13th/26th cadence with Skill OS practice.`
+    proof = `mutex.buzz (shared 13th/26th cadence holds), /services/ecosystem/#taste, /play/rpg-wednesday/ + Town Library (over a year of live sessions and evidence cards), /curriculum/, and /care/.`
+    resonance = `Lowers isolation and coordination drag: people ship twice a month in parallel, get one sharp taste note before launch, and keep referrals warm as bookmarks rather than dead handoffs.`
+    extension = `Adopt 13th/26th cadence or attend RPG Wednesday -> leave a card via autonomous.feedback -> book a $500 Taste pass or $100-$500 routing -> form a Cohort bundle or join an agentic pool.`
+    next_action = `/services/ecosystem/#taste | /services/ecosystem/#join | /services/#cohort-bundle | /contact/?subject=taste-pass`
+    peer_hosts = #[`mutex.buzz`, `autonomous.feedback`, `spwashi.com`][reg=set]
+    anchors = #[`Simple referral (free)`, `Curated intro card ($100-$250)`, `Taste pass ($500)`, `Project routing ($500)`][reg=set]
+    close_bundles = #[`Cohort bundle (cadence + routing + Scope Card or Taste pass, scoped by group)`, `Apprenticeship / codebase cohort track`, `RPG Wednesday / Skill OS proof-card season`][reg=set]
+    product_lines = #[`skill_os`, `play_sessions`, `domain_cards`, `recipes`][reg=set]
+    composer_preset_target = `~cohort_taste_close`
+  }[reg=facet]
+
+  decoupled_boundary = .{
+    expression = boundary[decoupled]{smut_today.held_doors.excluded}(separate)<clarity>
+    rule = `Explicitly excluded from spwashi.com public marketing bundles and /services/#compose-a-bundle.`
+    smut_today = `Adult daily erotic zine (smut.today). Pairs only across the corridor with wap.mom (the π door and leave veil). Keeping it decoupled protects both intimate adult pacing and spwashi.com creator/B2B legibility.`
+    sensitive_excluded = `Per @domains#sensitive_excluded (sexymath4adults.com, clit.video): never linked from public spwashi.com bundles.`
+    held_doors = `Ten file-only door units in @cluster_manifest (boon.land, bane.land, bone.land, rpgwednesday.shop, trope.wiki, newyear.life, brainstorm.monster, spw.rest, spwashi.biz, spwashi.click): remain single-purpose entry doors without infrastructure attribution.`
+  }[reg=facet]
+}
+
+^"peer_return_legs"{
+  ~#note: "Empirical audit (2026-12-06) of outbound links from workers/ back to spwashi.com, paired with the return-leg contract for follow-up worker patches."
+
+  audit_2026_12_06 = .{
+    set_ring_gap = `@set_ring lists seven peers (attention.productions, mutex.buzz, tealstripesvibes.com, factshift.center, spw.quest, wap.mom, texture.website). spwashi.com is absent from SET, so peer-to-peer circulation never offers a path back to a hub bundle.`
+    zero_return_hosts = #[
+      `texture.website (workers/texture-website/assets/index.html: 0 links to spwashi.com)`,
+      `attention.productions (workers/attention-productions/assets/index.html: 0 links to spwashi.com; footer links Texture, Factshift, lore.land, autonomous.feedback)`,
+      `mutex.buzz (workers/mutex-buzz/assets/index.html: 0 links to spwashi.com)`,
+      `tealstripesvibes.com (workers/tealstripesvibes/assets/index.html: 0 links to spwashi.com)`,
+      `wap.mom (workers/wap-mom/assets/index.html: 0 links to spwashi.com; links only smut.today corridor)`,
+    ][reg=set]
+    partial_return_hosts = #[
+      `spw.quest: links to spwashi.com/tools/spw-parser/, /topics/software/spw/#expressiveness-goals, and specimen route anchors — 0 links to /services/ or bundle doors`,
+      `factshift.center: links to spwashi.com/tools/spw-parser/ (spw-talk.ts) and relative paths (spw-tree.ts) — 0 links to /services/#pricing despite /services/#pricing explicitly addressing factshift.center arrivals`,
+      `autonomous.feedback: uses spwashi.com in LISTED and /contact/ example — no bundle/proof-card door link`,
+    ][reg=set]
+    working_doors = `Held doors (spwashi.biz -> /services/, boon/bane/bone.land -> /about/domains/*, rpgwednesday.shop -> /play/rpg-wednesday/, newyear.life -> /newyear/) already route cleanly without leaking infrastructure.`
+  }[reg=facet]
+
+  return_leg_contract = .{
+    principle = `Every active public peer host (outside decoupled_boundary) carries one quiet, intent-matched craft return door to its paired spwashi.com bundle — never an ad banner, popup, tracking query, or corporate footer.`
+    voice_rule = `The return link speaks in the host's own verb (commission a grain, collect a folio, scope a bench, back the film, join a close) and lands on an exact spwashi.com fragment that completes the thought.`
+    ownership_guard = `Honor @cluster_manifest: never print hosting/infrastructure ownership text on any worker. Attribution stays creator/craft-level only.`
+    ring_option = `Either add a quiet hub spoke ("Spwashi · studio") in each host's own colophon/footer or include an optional hub anchor in @set_ring — decide per host so set-ring.test.mjs stays explicit.`
+  }[reg=facet]
+
+  host_bundle_map = .{
+    `texture.website` = .{
+      bundle = `visual_world_live_room`
+      target = `https://spwashi.com/services/creator/#pfp-drops`
+      secondary = `https://spwashi.com/design/folios/#collect-a-folio`
+      voice = `Commission a visual direction or browse the laminated folios`
+    }[reg=facet]
+    `tealstripesvibes.com` = .{
+      bundle = `visual_world_live_room`
+      target = `https://spwashi.com/services/ecosystem/#event-themes`
+      secondary = `https://spwashi.com/services/creator/#pfp-drops`
+      voice = `Carry this palette into a live-room kit or profile identity`
+    }[reg=facet]
+    `attention.productions` = .{
+      bundle = `visual_world_live_room`
+      secondary_bundle = `story_serial_home`
+      target = `https://spwashi.com/cards/#back-the-film`
+      secondary = `https://spwashi.com/services/ecosystem/#event-themes`
+      voice = `Back the 2027 film season or scope a live-room theme`
+    }[reg=facet]
+    `mutex.buzz` = .{
+      bundle = `cohort_taste_orbit`
+      secondary_bundle = `visual_world_live_room`
+      target = `https://spwashi.com/services/ecosystem/#cadence`
+      secondary = `https://spwashi.com/design/folios/#collect-a-folio`
+      voice = `Share the 13th/26th cadence or request a cycle folio`
+    }[reg=facet]
+    `spw.quest` = .{
+      bundle = `spatial_language_tools`
+      target = `https://spwashi.com/services/systems/#curricularize`
+      secondary = `https://spwashi.com/services/#compose-a-bundle`
+      voice = `Bring Spw notation or codebase curricularization to a team`
+    }[reg=facet]
+    `factshift.center` = .{
+      bundle = `spatial_language_tools`
+      secondary_bundle = `readable_web_codebase`
+      target = `https://spwashi.com/services/#pricing`
+      secondary = `https://spwashi.com/services/#compose-a-bundle`
+      voice = `Turn a thought in progress into a scoped close or custom bench`
+    }[reg=facet]
+    `lore.land` = .{
+      bundle = `story_serial_home`
+      target = `https://spwashi.com/services/creator/#series-home`
+      secondary = `https://spwashi.com/design/folios/#collect-a-folio`
+      voice = `Commission a Series Home shaped like this (own repo)`
+    }[reg=facet]
+    `autonomous.feedback` = .{
+      bundle = `readable_web_codebase`
+      secondary_bundle = `cohort_taste_orbit`
+      target = `https://spwashi.com/services/#service-proof`
+      voice = `Ask for a small zero-storage tool shaped like this`
+    }[reg=facet]
+    `wap.mom` = .{
+      bundle = `story_serial_home`
+      target = `https://spwashi.com/about/domains/wap.mom/`
+      voice = `Optional editorial colophon only; keep the π corridor to smut.today decoupled from spwashi.com bundles`
+    }[reg=facet]
+    `smut.today` = .{
+      bundle = `decoupled_boundary`
+      target = `none (links only to wap.mom)`
+      voice = `Do not link to spwashi.com commercial bundles`
+    }[reg=facet]
+  }[reg=facet]
+}
+
+^"surface_alignment_sequence"{
+  ~#note: "Follow-up atomic commits after this contract settles: one Spw operation, one bounded seam, one sensor gate, one #[episode]{} per commit."
+  commit_1a_services_composer = .{
+    operation = `align`
+    subject = `~[services] Add five ecosystem bundle presets to composer`
+    targets = #[@services_route][reg=set]
+    change = `Add ~visual_world_kit, ~story_serial_launch, ~readable_web_sprint, ~language_bench_sprint, and ~cohort_taste_close to /services/#compose-a-bundle.`
+  }[reg=facet]
+  commit_1b_services_lane_proofs = .{
+    operation = `align`
+    subject = `~[services] Pair sub-route lanes with live peer Wonder proofs`
+    targets = #[@services_creator_route, @services_systems_route, @services_ecosystem_route][reg=set]
+    change = `Link each lane to its paired live peer host proof without adding chrome or changing prices.`
+  }[reg=facet]
+  commit_2a_home_lens_trim = .{
+    operation = `align`
+    subject = `~[home] Replace static lens tabs with parsed Spw seed and bundle doors`
+    targets = #[@home_route][reg=set]
+    change = `Lower first-fold noise on index.html by retiring or collapsing legacy #home-hook four-seat tabs while preserving creator-first voice and copy-accessor units.`
+  }[reg=facet]
+  commit_2b_domains_bundle_map = .{
+    operation = `align`
+    subject = `~[domains] Group /about/domains/ around the five public bundles`
+    targets = #[@domains_route][reg=set]
+    change = `Align /about/domains/ groupings and return explanations with the five public bundles and explicit decoupled boundary.`
+  }[reg=facet]
+  commit_3a_visual_stage_returns = .{
+    operation = `align`
+    subject = `~[workers] Add craft return doors on visual and cadence peers`
+    targets = #[`workers/texture-website/`, `workers/tealstripesvibes/`, `workers/attention-productions/`, `workers/mutex-buzz/`][reg=set]
+    change = `Add one quiet, craft-voiced return link per host using host_bundle_map; zero tracking, zero infrastructure attribution.`
+  }[reg=facet]
+  commit_3b_language_relay_returns = .{
+    operation = `align`
+    subject = `~[workers] Close bundle return legs on spw.quest, factshift, feedback`
+    targets = #[`workers/spw-quest/`, `workers/factshift-center/`, `workers/autonomous-feedback/`][reg=set]
+    change = `Close the one-sided /services/#pricing and /services/systems/#curricularize return legs alongside existing parser links.`
+  }[reg=facet]
+}
+
+^"owner_claim"{
+  claim #ecosystem-marketing-bundles-001 {
+    layer = "semantic"
+    hypothesis = `Naming five canonical ecosystem bundles plus one explicit decoupled boundary aligns Home doors, Services bundle presets, and peer-host return legs under the creative_marketing_engine six-field contract without diluting creator-first voice.`
+    expression = bundles[ecosystem]{five_public.one_decoupled}<aligned>
+    *evidence = `five bundles in ^bundles each declare audience, offer, proof, resonance, extension, next_action, peer_hosts, anchors, and close_bundles; decoupled_boundary isolates smut.today and held doors`
+    probe_ref = `rg 'composer_preset_target|decoupled_boundary|return_leg_contract' .spw/surfaces/ecosystem-marketing-bundles.spw && npm run spw:integrity`
+    falsification = `A public bundle omits one of the six creative_marketing_engine fields, routes smut.today into spwashi.com commercial bundles, or adds a new data-spw-* family.`
+    status = "active"
+  }
+  claim #ecosystem-peer-return-legs-001 {
+    layer = "pragmatic"
+    hypothesis = `Active peer hosts convert free Wonder proofs into spwashi.com bundle inquiries only when each host carries a quiet, craft-voiced return link to its matching fragment rather than zero hub links or generic homepage footers.`
+    expression = peers[return]{craft_door.fragment}<bundle>
+    *evidence = `2026-12-06 audit: 0 spwashi.com links in rendered assets/index.html across texture.website, attention.productions, mutex.buzz, tealstripesvibes.com, and wap.mom; 0 bundle links on spw.quest and factshift.center`
+    probe_ref = `rg -c 'spwashi\\.com' workers/texture-website/assets/index.html workers/attention-productions/assets/index.html workers/mutex-buzz/assets/index.html workers/tealstripesvibes/assets/index.html workers/wap-mom/assets/index.html`
+    falsification = `Return links appear as ad chrome, add tracking query parameters, or print infrastructure ownership in violation of workers/cluster.json.`
+    status = "active"
+  }
+}
+
+#>wonder_ecosystem_bundles_lens_retirement
+?["Now that the portable parser makes a parsed Spw line the lens, should Home retire the static four-seat #home-hook switcher outright or collapse it into one live expression/slot filter over the five bundle doors?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @home_route @approach_topography @site_cluster
+  ~#taste: "Creator-first voice with lower first-fold noise: static lens tabs solved an older limitation before the workbench traveled and parsed live slots."
+  ~#hypothesis: "Retiring the static four-panel #home-hook switcher lets Home lead cleanly with creator identity, ecosystem bundle doors, and one live editable Spw seed that actually parses and travels to spw.quest and factshift.center."
+  ~#tension: "Some existing routes and home card filters still key on data-mode-group='home-lens' and home.perspective.* copy units, so retiring it needs an audit of dependent selectors and copy-accessor keys."
+  ~#probe(read)
+  !probe{ "rg -n 'home-lens|home\\.perspective\\.|home-perspective-lens' index.html public/js public/css" }
+  $%[lens.retire_for_parsed_seed, lens.slot_query_over_bundles, lens.move_to_settings]
+}
+
+#>wonder_ecosystem_return_leg_seat
+?["Where should the quiet spwashi.com return leg sit on the seven set-ring peer hosts — inside each host's footer colophon, or as a hub dot in set-ring.js?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @set_ring @site_cluster
+  ~#taste: "Each host keeps its own voice; a footer colophon reads with scripts off, whereas set-ring.js travels everywhere in one edit."
+  ~#hypothesis: "Static footer colophon owns the craft-voiced bundle link (works with JS off and stays crawlable); set-ring.js stays peer-to-peer or adds only a single studio return anchor."
+  ~#tension: "Updating five carry scripts costs more work than one set-ring.js edit, but a generic ring label loses per-host intent."
+  ~#probe(read)
+  !probe{ "rg -n 'export const SET' workers/lib/set-ring.js && rg -l '<footer>' workers/*/assets/index.html" }
+  $%[return.host_colophon, return.set_ring_hub, return.both]
+}
+
+validation = #[
+  `npm run spw:integrity`,
+  `npm run wonder`,
+  `npm run check:agents`,
+][reg=set]

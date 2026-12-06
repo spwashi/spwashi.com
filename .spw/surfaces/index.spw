@@ -18,6 +18,7 @@
 @folio_archive: ~"./folio-archive.spw"  # the laminated folio archive as a walkable record: release sets, scans and sidecars
 @factshift_center: ~"./factshift-center.spw"  # the factshift.center canvas: ground, tool levels, primed and actualized acts, the line's layout and ties, decisions apart from readings
 @site_cluster: ~"./site-cluster.spw"  # the site cluster: what spwashi.com, spw.quest and factshift.center are for, what travels between them, how each ships, and what each teaches the others
+@ecosystem_marketing_bundles: ~"./ecosystem-marketing-bundles.spw"  # top-down design goals read through five ecosystem marketing bundles, one decoupled boundary, lens evolution, and peer-host return legs
 
 dispatch: .{
  registry = @registry
@@ -28,6 +29,8 @@ dispatch: .{
  runtime_module_medium = @runtime_module_medium
  component_inventory = @component_inventory
  factshift_center = @factshift_center
+ site_cluster = @site_cluster
+ ecosystem_marketing_bundles = @ecosystem_marketing_bundles
 }[reg=facet]
 
 invariants: #[

@@ -41,6 +41,7 @@
 @page_model: ~"./surfaces/page-model.spw"
 @approach_topography: ~"./surfaces/approach-topography.spw"
 @product_lines: ~"./surfaces/product-lines.spw"
+@ecosystem_marketing_bundles: ~"./surfaces/ecosystem-marketing-bundles.spw"
 @attention_field: ~"./conventions/attention-field.spw"
 @microinteraction_expressions: ~"./conventions/microinteraction-expressions.spw"
 @cognitive_navigation: ~"./conventions/cognitive-navigation.spw"
@@ -253,7 +254,7 @@ translations: .{
  production_season_rhythm = #[@production_season_rhythm, @timing_data_localization, @attention_field, @ornament_contract][reg=set]
  professional_skill_worldbuilding = #[@professional_skill_worldbuilding, @professional_skill_worldbuilding_cache, @product_lines][reg=set]
  relational_attention_media = #[@relational_attention_media, @relational_attention_media_plan, @relational_attention_media_cache, @attention_field, @product_lines][reg=set]
- approach_and_narrative = #[@approach_topography, @product_lines, @wonder_vocabulary, @wonder_architecture, @wonder_doctrine][reg=set]
+ approach_and_narrative = #[@approach_topography, @product_lines, @ecosystem_marketing_bundles, @wonder_vocabulary, @wonder_architecture, @wonder_doctrine][reg=set]
  page_anatomy_vocabulary = #[@page_anatomy_vocabulary, @page_model, @composition_box_model][reg=set]
  page_template_authoring = #[@page_template_authoring, @template_renderer, @route_template_migrate, @page_model, @component_region_personality][reg=set]
  site_starter_component_kit = #[@site_starter_component_kit, @composition_box_model, @component_taxonomy, @modular_experience_slices][reg=set]
@@ -331,6 +332,7 @@ dispatch: .{
  page_model = @page_model
  approach_topography = @approach_topography
  product_lines = @product_lines
+ ecosystem_marketing_bundles = @ecosystem_marketing_bundles
  attention_field = @attention_field
  cognitive_navigation = @cognitive_navigation
  semantic_navigation_plan = @semantic_navigation_plan
