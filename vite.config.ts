@@ -13,6 +13,7 @@ import {
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const templateDependencyPrefixes = [
   '_partials',
+  'scripts/lib/template',
 ];
 const templateDependencyFiles = new Set([
   'scripts/template.mjs',
