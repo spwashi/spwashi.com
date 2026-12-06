@@ -1,0 +1,32 @@
+# Review 2026-12-06 — active wip notebook; ten atomic commits queued starting with P1.1.
+# wip — page-cluster-ontology-audit
+#>plan_page_cluster_ontology_audit_wip
+#:operation #!audit
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@bundles: ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
+
+operation = "audit"
+fixity = "experimental"
+
+^"stream"{
+  >>[2026-12-06 07:55] observe — Opened page-cluster-ontology-audit as a standalone audit plan strictly separated from component-cluster-biology-audit. Anchored on the five public ecosystem bundles, seral page biology, diachronic Spw grammar evolution, and three workbench/LSP/Vite plugin wonders.
+  >>[2026-12-06 07:57] revise — Split P1-P4 into 10 atomic planned commits (P1.1-P1.3, P2.1-P2.3, P3.1-P3.2, P4.1-P4.2), enforcing one Spw operation, one seam, and one sensor gate per commit.
+}
+
+^"open"{
+  diachronic_grammar = ~"./index.spw#wonder_page_cluster_diachronic_grammar"
+  workbench_plugin = ~"./index.spw#wonder_page_cluster_workbench_plugin"
+  lsp_temporal_lens = ~"./index.spw#wonder_page_cluster_lsp_temporal_lens"
+}
+
+^"cache"{
+  ~#status: "planned — 10 atomic commits queued (P1.1 next)"
+  ~#next_commit: "P1.1 — ?[pages] Measure route structure, seats, and link graph"
+  ~#files_hot: ".agents/plans/page-cluster-ontology-audit/PLAN.md, .spw/surfaces/ecosystem-marketing-bundles.spw"
+  ~#gate: "run P1.1 sensors (page-structure, region-seats, route-links, spw:routes) before P1.2"
+  ~#last_stream: "2026-12-06 07:57"
+}

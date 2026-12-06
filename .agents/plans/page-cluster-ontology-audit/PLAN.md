@@ -1,0 +1,55 @@
+# Plan: page-cluster-ontology-audit
+
+**Status 2026-12-06.** Opened as a standalone audit plan for page clusters across `spwashi.com` (~212 routes) and its 19 sibling worker hosts. Strictly separated from component-level CSS/JS/organ audits. Next: Commit `P1.1` (`?[pages] Measure route structure, seats, and link graph`).
+
+**Related:** [ecosystem-architecture](../ecosystem-architecture/PLAN.md) · [landing-visual-hierarchy](../landing-visual-hierarchy/PLAN.md) · [semantic-copy-depth](../semantic-copy-depth/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) · [ecosystem-marketing-bundles](../../../.spw/surfaces/ecosystem-marketing-bundles.spw) · [collectible-chip-typographic-ecology](../../../.spw/caches/collectible-chip-typographic-ecology-2026-12.spw)
+
+## Public Goal
+
+Audit pages as **clusters, habitats, and living ontologies** rather than isolated HTML files — expressing each page cluster in evolving Spw notation so the audit simultaneously measures route health, traces how Spw grammar grows over time under real publishing pressure, and surfaces concrete workbench tooling and plugin refinements.
+
+## Ontology & Biology Model (in Spw)
+
+Break out of flat `word[mode]{body}<concept>` monoculture (94% of current expressions in [expression-stagnation-and-variety](../../../.spw/caches/expression-stagnation-and-variety-2026-11.spw)) by expressing every page cluster along three complementary Spw axes:
+
+1. **Structural Ontology (what the cluster is and routes):**
+   - `#>cluster[bundle]{seat_a}.{seat_b}(cadence)<return>` — captures marketing bundle membership (`visual_world_live_room`, `story_serial_home`, `readable_web_codebase`, `spatial_language_tools`, `cohort_taste_orbit`, or `decoupled_boundary`), region seat sequence (`hook | hub | cluster | path | read | wide`), and outbound/return links across `workers/cluster.json`.
+2. **Page Biology & Seral Succession (how the cluster lives, ages, and returns nutrients):**
+   - `~stub ~> #>named_line ~> ^edition ~> *collection ~ .archive` — tracks developmental stage (`product-lines.spw`), copy half-life and dated receipts (`audit:copy:clock`), attention supply vs. demand (`component-biome.spw`), and whether retired routes or pruned threads return nutrients instead of leaving dead anchors.
+3. **Diachronic Language Evolution (how Spw itself stretches across parser cuts):**
+   - Records every semantic relation a page cluster reaches for — morphisms (`~>`), crawls (`{a}.{b}`), holes, ranges-with-units, coproduct seams (`|`), cross-host `@host#fragment` citations — and tests the same page-ontology corpus across dated `spw-workbench` parser releases without forking grammar here.
+
+## Planned Commit Granularity
+
+Each slice splits into atomic commits: **one Spw operation**, **one bounded seam**, **one `symbol[scope]` subject (≤72 chars)**, and **one `#[episode]{}`** per [history-reflow](../history-reflow/PLAN.md). Never combine `audit` receipts, `prime` specimens, and upstream `align` asks in one commit.
+
+| Commit | Subject shape | Op | Scope & Sensor Gate |
+|---|---|---|---|
+| **P1.1** | `?[pages] Measure route structure, seats, and link graph` | `audit` | Run `audit:page-structure`, `audit:region-seats`, `audit:route-links`, `spw:routes`; record structural baseline in proposed `.spw/audits/` precipitate. |
+| **P1.2** | `?[pages] Measure copy accessors, variety, and isotope clock` | `audit` | Run `audit:copy:accessor`, `audit:copy:variety`, `audit:copy:clock`, `ecology:language`; record monoculture & half-life baseline. |
+| **P1.3** | `?[pages] Map routes and peer return legs onto five bundles` | `audit` | Group ~212 routes + 19 worker hosts into the 5 public bundles + decoupled boundary; log first-fold chip density and missing return legs. |
+| **P2.1** | `~[pages] Author Spw ontologies for hub and commerce clusters` | `prime` | Write non-monoculture Spw ontology+biology specimens for Home, Services, About/Domains (`readable_web_codebase`, `cohort_taste_orbit`); gate: `spw:integrity`. |
+| **P2.2** | `~[pages] Author Spw ontologies for visual and serial clusters` | `prime` | Write specimens for Design/Folios, Play/RPG Wednesday, Topics/Curriculum, Blog/Now (`visual_world_live_room`, `story_serial_home`); gate: `spw:integrity`. |
+| **P2.3** | `~[pages] Author Spw ontologies for peer worker habitats` | `prime` | Write habitat specimens for active peer hosts + `decoupled_boundary` guard (`smut.today` ↔ `wap.mom`); gate: `spw:integrity` + `check:workers`. |
+| **P3.1** | `%[pages] Diff page-ontology corpus across dated parser cuts` | `audit` | Parse P2 corpus against `workers/spw-quest/assets/parser/index.json` + pinned `.spw/_workbench`; record construct friction without modifying grammar. |
+| **P3.2** | `^[workbench] File diachronic page-grammar asks upstream` | `align` | Distill P3.1 friction (`~>`, `{a}.{b}`, temporal intervals, `@host#fragment`, `|`) into [upstream-workbench-recommendations](../../../.spw/reviews/upstream-workbench-recommendations.spw). |
+| **P4.1** | `~[plugins] Specify spw emit page-cluster reader-health spec` | `prime` | Define CLI/surface plugin registration (`readers`, `effect.l0.measure`, `#>[residue]{}`) per [plugin-ecology-improvements](../../../.spw/caches/plugin-ecology-improvements-2026-11.spw). |
+| **P4.2** | `~[plugins] Specify LSP HTML-injection and Vite route lenses` | `prime` | Define cross-host HTML `data-spw-semantic-expression` LSP lens and `vite.config.ts` dev diagnostics (`Accept: text/html` `.spw` browsing). |
+
+## Boundaries & Guards
+
+- **Does not own component internals:** Slot anatomy, CSS soil, `:has()` channels, `MODULE_DEFS`, and JS writer audits belong to a separate component-cluster audit plan.
+- **No grammar fork:** Never edit `.spw/_workbench`; file parser/CLI/plugin asks upstream.
+- **No new `data-spw-*` family** and no new npm package without human review.
+
+## Validation
+
+- `npm run audit:plans -- --slug=page-cluster-ontology-audit --check`
+- `npm run spw:integrity`
+- `npm run wonder -- --surface page-cluster-ontology-audit`
+- `npm run audit:page-structure`
+- `npm run audit:region-seats`
+- `npm run audit:route-links`
+- `npm run audit:copy:variety`
+- `npm run ecology:language`
+- `npm run check:local`

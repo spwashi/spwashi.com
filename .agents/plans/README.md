@@ -96,6 +96,7 @@ Every live folder, once, by area. Open a plan's `index.spw` for its disposition 
 
 - `designer-conversation-canvas/` — measurement and interpretation for the specimen; holds the success test from `design-hub`.
 - `landing-visual-hierarchy/` — the single landing owner; holds `landing-page-hierarchy-2026-08-21` and the Projects nav question.
+- `page-cluster-ontology-audit/` — deeper audit of route clusters and sibling host habitats as living Spw ontologies and seral biologies across the five ecosystem marketing bundles, feeding diachronic language evolution and workbench/Vite/LSP plugin asks.
 - `profile-character-card-development/` — profile and character sheet as one model; owns the RPG Wednesday route after `rpg-portal-fantasy`.
 - `literacy-precipitation-press/` — the north-star lore ladder.
 - `folio-worktable/` — folio studies and readings.
