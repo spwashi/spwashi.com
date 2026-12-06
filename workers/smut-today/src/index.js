@@ -2,9 +2,9 @@
  * smut.today — a small daily erotic zine, four rooms down one corridor,
  * a letter to the person in the room, and a shelf of book pitches.
  *
- * The reader is an adult who reads porn on purpose. Every piece names its
- * mood, its audience, its pairing, and its length before the door shuts,
- * and then gets out of the way. Scripts optional, zero tracking, zero ads.
+ * The reader is an adult who reads porn on purpose. The door names who is
+ * there and what is inside, then gets out of the way. The workshop waits
+ * until after the scene. Scripts optional, zero tracking, zero ads.
  */
 
 import { escapeHtml, securityHeaders } from "../../lib/http.js";
@@ -365,7 +365,7 @@ const APP_JS = `(() => {
       });
       if (dialStatus) {
         dialStatus.textContent = next === "all"
-          ? "Showing all four doors in the corridor."
+          ? "All four doors are open."
           : "Tuned to " + next + " — " + visible + (visible === 1 ? " scene open below." : " scenes open below.");
       }
       if (push && "replaceState" in history) {
@@ -679,7 +679,7 @@ const APP_JS = `(() => {
       if (!dial) return;
       slotsAligned = !slotsAligned;
       roomAlignBtn.setAttribute("aria-pressed", String(slotsAligned));
-      roomAlignBtn.textContent = slotsAligned ? "Restore today's words" : "Align sensory words to my dial";
+      roomAlignBtn.textContent = slotsAligned ? "Restore today's words" : "Use my words";
       document.querySelectorAll(".word-slot[data-slot]").forEach((btn) => {
         const key = (btn.dataset.slot || "").toLowerCase();
         if (key === "honorific") return;
@@ -1037,7 +1037,7 @@ const REGISTER = Object.freeze({
     name: "slow",
     promise: "make me wait",
     audience: "Sensory & unhurried",
-    pick: "Takes its time. Sensory craft, quiet tension, and patience held past the last possible second.",
+    pick: "Hands stay where they are until you ask. The waiting is the touch.",
     handoff: "Want the pace turned up or warmer? Try another door."
   },
   dirty: {
@@ -1051,14 +1051,14 @@ const REGISTER = Object.freeze({
     name: "warm",
     promise: "stay inside",
     audience: "Affectionate & playful",
-    pick: "Domestic closeness, unforced humor, shared breath, and chemistry between people who know each other.",
+    pick: "Someone who already knows your mouth. Dinner can wait on the counter.",
     handoff: "Want sharper edges or quiet restraint next? Try another door."
   },
   sharp: {
     name: "sharp",
     promise: "keep score",
     audience: "Protocol & exchange",
-    pick: "Consented authority, explicit rules spoken up front, praise, and deliberate edge control.",
+    pick: "Say the rules out loud before anyone is touched. Then keep them.",
     handoff: "Want to loosen the collar? Try another door."
   },
 });
@@ -1067,24 +1067,24 @@ function registerOf(story) {
   return REGISTER[story.register] || REGISTER.slow;
 }
 
-/* brief: the page head already said register and length; only say who, who it fits, and what. */
-function renderMeta(story, { brief = false, where = false } = {}) {
+/* brief: the page head already said register and length.
+   people: who, and what happens to a body. room: the audience sentence, after. */
+function renderMeta(story, { brief = false, where = false, people = true, room = true } = {}) {
   const reg = registerOf(story);
   const place = where && ROOM_WORLD[story.slug]?.where;
   const head = brief
     ? ""
     : `<dt>Pace</dt><dd><span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> · ${escapeHtml(reg.promise)}</dd>
     <dt>Takes</dt><dd data-words="${wordCount(story)}">${escapeHtml(readLength(story))}</dd>`;
-  const tags = story.tags?.length
+  const tags = people && story.tags?.length
     ? `<dt>Inside</dt><dd class="tags-line">${story.tags.map((t) => escapeHtml(t)).join(" · ")}</dd>`
     : "";
-  return `<dl class="meta">
-    ${head}
-    ${place ? `<dt>Where</dt><dd>${escapeHtml(place)}</dd>` : ""}
-    ${story.audience ? `<dt>Room</dt><dd>${escapeHtml(story.audience)}</dd>` : ""}
-    ${story.pairing ? `<dt>With</dt><dd>${escapeHtml(story.pairing)}</dd>` : ""}
-    ${tags}
-  </dl>`;
+  const withLine = people && story.pairing ? `<dt>With</dt><dd>${escapeHtml(story.pairing)}</dd>` : "";
+  const roomLine = room && story.audience ? `<dt>Room</dt><dd>${escapeHtml(story.audience)}</dd>` : "";
+  const whereLine = place ? `<dt>Where</dt><dd>${escapeHtml(place)}</dd>` : "";
+  const body = `${head}${whereLine}${withLine}${tags}${roomLine}`;
+  if (!body.trim()) return "";
+  return `<dl class="meta">${body}</dl>`;
 }
 
 /* Stay a minute: a few questions the reader can open after the text, answered
@@ -1180,11 +1180,10 @@ function renderGradientBars(gradient = DEFAULT_GRADIENT) {
   return `<ul class="gradient-bars" aria-label="Preference gradient profile">${rows}</ul>`;
 }
 
-function renderGradientSignature(gradient = DEFAULT_GRADIENT) {
-  const picks = ["tempo", "pressure", "voice", "edge"]
-    .map((key) => `${stationWord(key, gradient?.[key] ?? 50)}`)
-    .join(" · ");
-  return `<p class="gradient-sig">${escapeHtml(picks)}</p>`;
+function renderHeatLine(story) {
+  const tease = story.edition?.tease;
+  if (!tease) return "";
+  return `<blockquote class="heat-line">${renderInlineSlots(tease)}</blockquote>`;
 }
 
 function renderGradientTuner() {
@@ -1205,8 +1204,8 @@ function renderGradientTuner() {
     </div>`
   ).join("");
   return `<details class="tune-drawer" id="tune-drawer">
-    <summary>Tune by gradient <span class="tune-summary-state" id="tune-summary-state">neutral</span></summary>
-    <p class="note">Six continuums instead of binary tags. Dial where you want the room to sit—kept only on this device, cleared in one tap, never sent anywhere.</p>
+    <summary>How you like it <span class="tune-summary-state" id="tune-summary-state">neutral</span></summary>
+    <p class="note">Move a line if the room should sit closer to your body. Kept on this device, cleared in one tap, never sent anywhere.</p>
     <div class="tune-presets">
       ${presets}
       <button type="button" class="focus-toggle" id="gradient-clear">Clear tuning</button>
@@ -1289,11 +1288,11 @@ function renderStoryCard(story, { today = false, mood = "" } = {}) {
   return `<article class="card card-${escapeHtml(reg.name)}${today ? " card-today" : " card-row"}" data-register="${escapeHtml(reg.name)}"${gradAttr}>
   <p class="kicker"><span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> · ${escapeHtml(reg.promise)} · <span data-words="${wordCount(story)}">${escapeHtml(readLength(story))}</span></p>
   <h3 class="card-title"><a href="${href}">${escapeHtml(story.title)}</a></h3>
+  ${today ? renderHeatLine(story) : ""}
   <p class="card-kicker">${escapeHtml(story.kicker)}</p>
   <p class="card-summary">${escapeHtml(story.summary)}</p>
-  ${story.gradient ? renderGradientSignature(story.gradient) : ""}
   <p class="fit-note" data-fit-for="${escapeHtml(story.slug)}" hidden></p>
-  ${renderMeta(story, { brief: !today })}
+  ${renderMeta(story, { brief: true, room: false })}
   <p class="cta-row">${today
     ? `<a class="cta" href="${href}">Enter the room <span aria-hidden="true">→</span></a>`
     : `<a class="read-link" href="${href}">Open ${escapeHtml(story.title)} <span aria-hidden="true">→</span></a>`}</p>
@@ -1360,8 +1359,8 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
       margin: 0;
       font: 1.08rem/1.72 "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, Georgia, serif;
       background:
-        radial-gradient(ellipse 68% 36% at 80% -6%, color-mix(in oklab, var(--room-accent) 11%, transparent), transparent 64%),
-        radial-gradient(ellipse 55% 40% at 15% 18%, color-mix(in oklab, var(--warm) 5%, transparent), transparent 70%),
+        radial-gradient(ellipse 80% 42% at 70% -8%, color-mix(in oklab, var(--room-accent) 20%, transparent), transparent 62%),
+        radial-gradient(ellipse 50% 36% at 8% 12%, color-mix(in oklab, var(--warm) 10%, transparent), transparent 68%),
         var(--bg);
       color: var(--fg);
       font-kerning: normal;
@@ -1395,6 +1394,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .kicker, .note, .meta, body > footer { color: var(--muted); }
     .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; margin: 0 0 .65rem; font-weight: 500; }
     .lede { font-size: 1.18rem; line-height: 1.58; max-width: 42ch; color: color-mix(in oklab, var(--fg) 90%, var(--muted)); }
+    .lede-heat { font-style: italic; font-size: 1.32rem; line-height: 1.42; max-width: 24ch; color: color-mix(in oklab, var(--fg) 86%, var(--room-accent)); }
     .skip { position: absolute; left: -9999px; top: 0; padding: .6rem .9rem; background: var(--room-accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
     .skip:focus { left: 1rem; top: 1rem; z-index: 2; }
 
@@ -1451,6 +1451,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .card-title a { color: var(--fg); text-decoration: none; }
     .card-title a:hover, .card-title a:focus-visible { color: var(--room-accent); }
     .card-kicker { color: var(--muted); font-style: italic; font-size: 1.02rem; margin-bottom: .65rem; }
+    .heat-line { margin: .2rem 0 1rem; padding: 0; border: 0; font-size: clamp(1.45rem, 3.8vw, 1.95rem); font-style: italic; font-weight: 400; line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; color: color-mix(in oklab, var(--fg) 70%, var(--room-accent)); }
     .card-summary { font-size: 1.06rem; line-height: 1.62; color: color-mix(in oklab, var(--fg) 92%, var(--muted)); }
     .cta-row { margin: 1rem 0 0; }
     .cta {
@@ -1488,7 +1489,8 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     /* Story opening & reading chamber */
     .piece-head { margin-bottom: 1.5rem; }
     .piece-head .card-kicker { font-size: 1.06rem; }
-    .before { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.05rem 0 .9rem; margin: 0 0 2rem; }
+    .before { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .85rem 0 .7rem; margin: 0 0 1.6rem; }
+    .room-notes { margin-top: 2.2rem; }
     .before .kicker { margin-bottom: .45rem; }
     .before .note { margin: .65rem 0 0; font-size: .84rem; }
     .scene-stage { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin-top: .85rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
@@ -1946,15 +1948,14 @@ function renderIndex(clock, prefs, mood = "") {
     clock,
     crumb: "home",
     title: "smut.today — four rooms down one corridor",
-    description: "Short, explicit fiction for adults across four distinct moods: slow, dirty, warm, and sharp. Transparent tags, timed beat pacing, and discussable teases.",
+    description: "Explicit fiction for adults who shut the door on purpose. Four rooms: slow, dirty, warm, and sharp.",
     canonical: "https://smut.today/",
     body: `<section aria-labelledby="site-title">
   <h1 id="site-title">Something to read with the door shut.</h1>
-  <p class="lede">Four rooms down one corridor, built to study how desire actually moves—for authors shaping a scene, readers critiquing the craft, and anyone tuning a page until it fits their own body.</p>
+  <p class="lede lede-heat">One of these rooms is already the way you like to be touched. The other three can wait in the hall.</p>
   <p class="age">18+. If that isn’t you, or this isn’t the night for it, <a href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">leave</a>. Nothing here follows you out.</p>
   <nav class="room-dial" id="room-dial" aria-label="Room mood filter">${dialPills}</nav>
-  <p class="note" id="dial-status" aria-live="polite">${activeMood ? `Tuned to ${escapeHtml(activeMood)} — ${escapeHtml(REGISTER[activeMood].audience)}.` : "Showing all four doors in the corridor."}</p>
-  ${renderGradientTuner()}
+  <p class="note" id="dial-status" aria-live="polite">${activeMood ? `Tuned to ${escapeHtml(activeMood)} — ${escapeHtml(REGISTER[activeMood].audience)}.` : "All four doors are open."}</p>
 </section>
 ${RETURN_PATH}
 <section aria-labelledby="today-title">
@@ -1973,16 +1974,17 @@ ${renderHour(clock, activeMood)}
   <ul class="pieces">${list}</ul>
 </section>
 <section aria-labelledby="teases-title">
-  <h2 id="teases-title" class="kicker">For two in bed · or the workshop table</h2>
-  <p class="note">Tap underlined phrases to adjust phrasing, or tap Frame card for a clean screenshot to pass across a pillow or writing circle.</p>
+  <h2 id="teases-title" class="kicker">Across the pillow</h2>
+  <p class="note">A line to read to someone in the bed. Tap a dotted word to turn it. Frame card if you want to pass the picture.</p>
   <div class="tease-grid">${editorialTeases}</div>
 </section>
+${renderGradientTuner()}
 <section aria-labelledby="also-title">
   <h2 id="also-title" class="kicker">Down the hall</h2>
   <div class="also">
     <article class="card">
       <h3><a href="/lexicon/">A lexicon for fantasy</a></h3>
-      <p class="note">Six preference gradients, seven somatic phases, and the phrases these rooms keep—for authors, critics, and anyone naming what they want.</p>
+      <p class="note">The words these rooms keep, for when you want to name what just happened.</p>
     </article>
     <article class="card">
       <h3><a href="/to-you/">${escapeHtml(LETTER.title)}</a></h3>
@@ -2159,16 +2161,14 @@ function renderStory(story, prefs, mood = "", clock) {
     <h1>${escapeHtml(story.title)}</h1>
     ${renderShift(story)}
   </header>
-  <aside class="before" aria-labelledby="before-title">
-    <h2 id="before-title" class="kicker">Before the door shuts</h2>
-    ${renderMeta(story, { brief: true, where: true })}
+  <aside class="before" aria-label="Who is here, before the scene">
+    ${renderMeta(story, { brief: true, people: true, room: false })}
     ${renderThrough(story, clock)}
     <div class="room-fit-bar">
       <p class="fit-note room-fit" id="room-fit" hidden></p>
-      <button type="button" class="focus-toggle" id="align-slots-btn" aria-pressed="false" hidden>Align sensory words to my dial</button>
+      <button type="button" class="focus-toggle" id="align-slots-btn" aria-pressed="false" hidden>Use my words</button>
     </div>
-    <p class="note">Door ${place} of ${STORIES.length}${other ? `. Next door: <a href="${storyHref(other.slug, asked)}">${escapeHtml(other.title)}</a>, ${escapeHtml(registerOf(other).name)}.` : ""}</p>
-    <p class="note">Told to you, in second person. Everyone here is grown and says yes. Dotted phrases swap on tap.</p>
+    <p class="note">Everyone here is grown and says yes. Dotted words turn if you tap them.</p>
     <div class="scene-stage" role="group" aria-label="Reading controls">
       <a class="stage-link" href="#text">Go straight in</a>
       <button type="button" class="focus-toggle" id="focus-toggle" aria-pressed="false" hidden>One breath</button>
@@ -2190,6 +2190,11 @@ function renderStory(story, prefs, mood = "", clock) {
   <div class="prose" id="text">${renderParagraphs(story.body, todaysWords(story, clock.date))}</div>
   <p class="end" aria-hidden="true">· · ·</p>
   ${renderAfter(story, clock, asked)}
+  <aside class="before room-notes" aria-labelledby="room-notes-title">
+    <h2 id="room-notes-title" class="kicker">The room around it</h2>
+    ${renderMeta(story, { brief: true, where: true, people: false, room: true })}
+    <p class="note">Door ${place} of ${STORIES.length}${other ? `. Next door: <a href="${storyHref(other.slug, asked)}">${escapeHtml(other.title)}</a>, ${escapeHtml(registerOf(other).name)}.` : ""}</p>
+  </aside>
   ${renderCraftDrawer(story, asked)}
   ${renderStoryPaths(story.slug, STORIES)}
   ${renderLinger(story)}
@@ -2208,7 +2213,7 @@ const SETTLE_ASK = Object.freeze({
 const SETTLE_HINT = Object.freeze({
   pace: {
     day: "let today's calendar pick; all four are one tap away",
-    slow: "make me wait — sensory craft and withheld touch first",
+    slow: "make me wait — hands stay still until you ask",
     dirty: "now — direct dialogue and heat first",
     warm: "stay inside — laughter and domestic closeness first",
     sharp: "keep score — negotiated authority and precision first",
