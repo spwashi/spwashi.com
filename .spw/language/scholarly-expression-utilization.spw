@@ -67,8 +67,8 @@ expression = .ground{ axioms, citations } ~> ^theory{ claims & %measures } ~> ?i
   ][reg=set]
 
   head_line_vs_body = .{
-    plan_head = `Plan index.spw files preserve compact slot-queryable head lines (#>slug[op]{...}(scene)<proj>, <= 120 chars per @plan_index#head_line) so spw.quest and factshift.center harvest them cleanly.`
-    body_depth = `Inside the body of every plan index.spw, surface, and cache, express domain laws using rich live Spw blocks (^"axioms", ^"morphisms", ^"measurements", ^"circuits", claim #id) rather than repeating the flat head-line skeleton.`
+    plan_head = `Plan index.spw opens #>slug[op]{...}(scene)<proj> (<=120 chars, @plan_index#head_line) for spw.quest and factshift.center.`
+    body_depth = `Plan bodies, surfaces, and caches replace flat skeletons and prose bags with live ^"algebra", %measure, and claim #id blocks.`
   }[reg=facet]
 }
 
@@ -146,14 +146,27 @@ expression = .ground{ axioms, citations } ~> ^theory{ claims & %measures } ~> ?i
     value = 145
     unit = "HTML hosts with unknown data-spw-operator=state"
   }
+  %older_plans_string_ratio {
+    kind = "objective"
+    source = "plan index string-literal census (2026-12-06)"
+    value = 68.8
+    unit = "percent string-literal characters across 53 older plan index.spw files"
+  }
+  %older_plans_boilerplate_prompts {
+    kind = "objective"
+    source = "plan index boilerplate census (2026-12-06)"
+    value = 44
+    unit = "plan indexes with boilerplate editor_prompts"
+  }
 }
 
 ^"authoring_rules"{
-  r1_no_trapped_expressions = `When a mathematical, biological, or operational relation parses cleanly under spw-seed 0.3.0, author it as a live Spw expression value (morphism = a ~> b), not trapped inside a backtick string.`
-  r2_quarantine_upstream_syntax = `Constructs not yet native in spw-seed 0.3.0 (coproduct |, bounded intervals a..b, parameter holes, -> keys) stay explicitly quoted inside upstream ask records (@upstream_recommendations) so spw:integrity stays at 0 errors.`
-  r3_typed_measurements = `Use %name { kind, source, value, unit } for baseline counts and subjective ratings alike (@measurement_contract).`
-  r4_falsifiable_claims = `Every new convention, surface contract, or plan index declares at least one claim #id with expression, hypothesis, probe_ref, and falsification.`
-  r5_honest_algebra = `Use {a, b} for co-presence, {a; b} for sequence, {a}.{b} for crawls, a & b for binding, a ~ b for resonance, and a ~> b for transition.`
+  r1_no_trapped_expressions = `Parseable relations belong in live Spw expressions (a ~> b), never trapped inside backtick strings.`
+  r2_quarantine_upstream_syntax = `Unimplemented syntax (coproduct |, intervals a..b, -> keys) stays quoted in @upstream_recommendations so spw:integrity stays 0-error.`
+  r3_typed_measurements = `Every quantitative figure uses %name { kind, source, value, unit } (@measurement_contract).`
+  r4_falsifiable_claims = `Every contract or plan index declares claim #id with expression, hypothesis, probe_ref, and falsification.`
+  r5_honest_algebra = `Use {a, b} for co-presence, {a; b} for sequence, {a}.{b} for crawls, a & b for binding, a ~ b for resonance, a ~> b for transition.`
+  r6_prose_restraint = `Structural slots (intent, dimensions, conceptual_model, research_bridge, validation, invariants) use live sets, #!tags, @refs, and ~> morphisms. Reserve quoted strings for human voice (~#taste, ~#tension), concise falsifiable hypotheses/falsifications (<=160 chars), and !probe{}/!run{} commands — never duplicated goal essays, pipe-delimited enum strings, or boilerplate editor_prompts/invariants.`
 }
 
 # ── Wonders: Advancing Scientific & Mathematical Expressiveness ────────
