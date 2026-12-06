@@ -75,6 +75,7 @@ Every live folder, once, by area. Open a plan's `index.spw` for its disposition 
 - `settings-theme-wiring/` (FIX) — every setting changes something visible, or it goes.
 - `midjourney-design-concepts/` — canonical; concept studies, asset promotion and the image rule; holds what `style-image-cohesion` and `design-studio` left open.
 - `screenshot-semantics/` — selection and priming for screenshots.
+- `germ-factory-development/` — closed-loop Germ Factory evolving component snapshots, canonical operator kin, scripts-off diffs, and `design/components/germs.spw` as an operational Spw connected-design system.
 
 **Runtime and JS**
 

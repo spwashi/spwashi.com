@@ -7,6 +7,7 @@
 
 @plan: ~"./PLAN.md"
 @index: ~"./index.spw"
+@germ_factory: ~"../germ-factory-development/PLAN.md"
 @operational_semantics: ~"../../../.spw/conventions/operational-semantics.spw"
 
 operation = "audit"

@@ -63,6 +63,7 @@ intent: .{
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
+@plan_germ_factory_development: ~"../germ-factory-development/index.spw"
 @plan_page_cluster_ontology_audit: ~"../page-cluster-ontology-audit/index.spw"
 @plan_component_cluster_biology_audit: ~"../component-cluster-biology-audit/index.spw"
 @plan_interaction_grammar: ~"../interaction-grammar/index.spw"
@@ -78,6 +79,7 @@ intent: .{
 
 dispatch: .{
  plan = @plan
+ germ_factory = @plan_germ_factory_development
  page_audit = @plan_page_cluster_ontology_audit
  component_audit = @plan_component_cluster_biology_audit
  interaction_grammar = @plan_interaction_grammar
@@ -104,6 +106,7 @@ dispatch: .{
 ^"connection_points"{
  owner_rail = `interaction-grammar`
  related_plans = #[
+  @plan_germ_factory_development,
   @plan_page_cluster_ontology_audit,
   @plan_component_cluster_biology_audit,
   @plan_interaction_grammar,
@@ -124,7 +127,7 @@ dispatch: .{
 editor_prompts: #[
  .{ ask = `How does experiential-audit model a comprehensive operational system in Spw?`, see = @plan }[reg=facet],
  .{ ask = `Which five cognitive loops are audited in E1.2?`, see = @cognitive_toy }[reg=facet],
- .{ ask = `Which runtime modules own charge and receipts?`, see = @operational_semantics }[reg=facet],
+ .{ ask = `Where does experiential-audit end and germ-factory-development begin?`, see = @plan_germ_factory_development }[reg=facet],
 ][reg=set]
 
 invariants: #[
@@ -149,7 +152,7 @@ invariants: #[
 #>wonder_experiential_loop_closure_sensor
 ?["Can headless behavioral probes execute directly from operational Spw circuits to verify whether Spark, Carry, Ground, Project, and Return close on pocket and desktop without brittle test scripts?"]{
   #:depth #!experiential ~#lens(constraint)
-  ~#with: @cognitive_toy @charge_cycle
+  ~#with: @cognitive_toy @charge_cycle @plan_germ_factory_development
   ~#taste: "A circuit that says what a hand should feel should be testable by the same harness that shoots visual:checks."
   ~#hypothesis: "Binding circuit cues and assertions to existing data-spw-gesture-contract, html[data-spw-last-discharge], and window.spwEffects.discharges() catches silent controls and broken Carry/Return loops automatically."
   ~#tension: "Headless Chrome runs verify DOM/CSS/event mechanics, not subjective delight — human sensation review must remain an explicit gate."

@@ -662,6 +662,7 @@ reading_order: .{
   `page-cluster-ontology-audit`,
   `component-cluster-biology-audit`,
   `experiential-audit`,
+  `germ-factory-development`,
   `settings-ornament-resonance`,
   `smut-today-crew`,
   `spw-quest`,
@@ -683,6 +684,7 @@ reading_order: .{
 @plan_page_cluster_ontology_audit: ~"./page-cluster-ontology-audit/index.spw"
 @plan_component_cluster_biology_audit: ~"./component-cluster-biology-audit/index.spw"
 @plan_experiential_audit: ~"./experiential-audit/index.spw"
+@plan_germ_factory_development: ~"./germ-factory-development/index.spw"
 @plan_topic_building_blocks: ~"./topic-building-blocks/index.spw"
 @plan_landing_page_hierarchy_2026_08_21: ~"./archive/landing-page-hierarchy-2026-08-21/index.spw"
 @plan_microinteraction_motion_lifecycle: ~"./archive/microinteraction-motion-lifecycle/index.spw"
@@ -901,6 +903,7 @@ dispatch: .{
  plan_page_cluster_ontology_audit = @plan_page_cluster_ontology_audit
  plan_component_cluster_biology_audit = @plan_component_cluster_biology_audit
  plan_experiential_audit = @plan_experiential_audit
+ plan_germ_factory_development = @plan_germ_factory_development
 }[reg=facet]
 
 editor_prompts: #[

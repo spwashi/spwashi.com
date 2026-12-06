@@ -1,8 +1,8 @@
 # Plan: experiential-audit
 
-**Status 2026-12-06.** Opened as a standalone audit plan for lived interaction loops, visit trajectories, and cross-device sensory parity across `spwashi.com` and its 19 sibling worker hosts. Strictly separated from [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) (route habitats), [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) (CSS/JS organ guilds), and snapshot/germ synthesis infrastructure. Next: Commit `E1.1` (`?[experience] Audit gesture contracts and silent controls`).
+**Status 2026-12-06.** Opened as a standalone audit plan for lived interaction loops, visit trajectories, and cross-device sensory parity across `spwashi.com` and its 19 sibling worker hosts. Strictly separated from [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) (route habitats), [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) (CSS/JS organ guilds), and [germ-factory-development](../germ-factory-development/PLAN.md) (snapshot/germ synthesis). Next: Commit `E1.1` (`?[experience] Audit gesture contracts and silent controls`).
 
-**Related:** [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) · [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) · [interaction-grammar](../interaction-grammar/PLAN.md) · [operational-semantics](../../../.spw/conventions/operational-semantics.spw) · [cognitive-toy](../../../.spw/caches/cognitive-toy-2026-09.spw) · [behavior-loops](../../../.spw/caches/behavior-loops-2026-11.spw)
+**Related:** [germ-factory-development](../germ-factory-development/PLAN.md) · [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md) · [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md) · [interaction-grammar](../interaction-grammar/PLAN.md) · [operational-semantics](../../../.spw/conventions/operational-semantics.spw) · [cognitive-toy](../../../.spw/caches/cognitive-toy-2026-09.spw) · [behavior-loops](../../../.spw/caches/behavior-loops-2026-11.spw)
 
 ## Public Goal
 
@@ -39,7 +39,7 @@ Each slice splits into atomic commits: **one Spw operation**, **one bounded seam
 
 ## Boundaries & Guards
 
-- **Does not own static route IA, CSS/JS organ internals, or capture infrastructure:** Those belong respectively to [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md), [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md), and the capture/germ factory plan.
+- **Does not own static route IA, CSS/JS organ internals, or capture infrastructure:** Those belong respectively to [page-cluster-ontology-audit](../page-cluster-ontology-audit/PLAN.md), [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md), and [germ-factory-development](../germ-factory-development/PLAN.md).
 - **No points, XP, or coercive funnels:** Honor [cognitive-toy](../../../.spw/caches/cognitive-toy-2026-09.spw) and resting-seat attention gates.
 - **No new `data-spw-*` family** and no workbench grammar fork.
 

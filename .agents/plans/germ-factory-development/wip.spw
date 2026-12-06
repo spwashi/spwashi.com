@@ -1,0 +1,32 @@
+# Review 2026-12-06 — active wip notebook; ten atomic commits queued starting with G1.1.
+# wip — germ-factory-development
+#>plan_germ_factory_development_wip
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@experiential_audit: ~"../experiential-audit/PLAN.md"
+@metamaterials_germs: ~"../../../.spw/caches/metamaterials-charge-germs-2026-12.spw"
+
+operation = "prime"
+fixity = "experimental"
+
+^"stream"{
+  >>[2026-12-06 08:10] observe — Opened germ-factory-development as a standalone plan strictly separated from experiential-audit, page-cluster-ontology-audit, and component-cluster-biology-audit. Grounded in Dec 1 129-germ ledger defects (gr_003-gr_007, ca_007) and framed as a closed-loop operational Spw factory across ten atomic commits (G1.1-G4.2).
+}
+
+^"open"{
+  operational_ir = ~"./index.spw#wonder_germ_factory_operational_ir"
+  scripts_off_diff = ~"./index.spw#wonder_germ_factory_scripts_off_diff"
+  peer_germs = ~"./index.spw#wonder_germ_factory_peer_germs"
+}
+
+^"cache"{
+  ~#status: "planned — 10 atomic commits queued (G1.1 next)"
+  ~#next_commit: "G1.1 — ![capture] Group same-route hash fixtures per navigation"
+  ~#files_hot: "scripts/lib/visual-capture-plan.mjs, scripts/component-snapshots.mjs, scripts/lib/visual-capture-germs.mjs"
+  ~#gate: "verify npm run visual:plan -- --profile germs navigation count drops before G1.2"
+  ~#last_stream: "2026-12-06 08:10"
+}
