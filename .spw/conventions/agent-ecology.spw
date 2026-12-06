@@ -27,6 +27,8 @@
 @skill_invocation: ~"./skill-invocation.spw"
 @write_gate: ~"../../scripts/harness-write-gate.mjs"
 @claude_settings: ~"../../.claude/settings.json"
+@scholarly_utilization: ~"../language/scholarly-expression-utilization.spw"
+@workbench_reader: ~"../../public/js/semantic/spw-workbench-reader.js"
 
 operation = "contract"
 fixity = "tending"
@@ -37,7 +39,7 @@ fixity = "tending"
  conventions: #[`planning-ecology`, `plan-index`, `wip-notebook`, `codebase-perusal`, `skill-invocation`, `harness`][reg=set]
  precipitates: #[`.agents/state/plans-index.json`, `.agents/state/skills-index.json`, `.agents/state/agent-preference.spw`, `.spw/caches/history-conflict-strands-2026-09.spw`, `.spw/caches/agent-markdown-spend-2026-09.spw`][reg=set]
  invalidation_rule: "Regenerate precipitates when plan index, SKILL.md, or owner-registry changes. Preference ledger is hand-appended, not generated."
- first_read: "planning-ecology.spw for buckets; skill-invocation.spw#focuses, #introspection, #roles, and #shunt; this file #harness for write-deny; wonder-architecture.spw for Astra (prime, not a fifth adapter); history-conflict-strands-2026-09.spw for recurring bonds; agent-markdown-spend-2026-09.spw for always-on I/O."
+ first_read: "planning-ecology.spw for buckets; skill-invocation.spw#focuses, #introspection, #roles, and #shunt; this file #harness for write-deny; scholarly-expression-utilization.spw for .spw authoring (r1-r7); wonder-architecture.spw for Astra (prime, not a fifth adapter); history-conflict-strands-2026-09.spw for recurring bonds; agent-markdown-spend-2026-09.spw for always-on I/O."
  plan_ecology_pass: @plan_ecology_semantics
 }
 
@@ -58,7 +60,8 @@ fixity = "tending"
   patch = `Write one named slice after Sense first.`
   review = `Sensors after the patch. Cheap visual uses --ids. Do not write.`
   write_deny = `Explore/plan do not write.`
-  always_on_sense = #[`npm run audit:copy:accessor`, `npm run audit:module-selectors`, `npm run sense -- ink <still-id>`][reg=set]
+  always_on_sense = #[`npm run audit:copy:accessor`, `npm run audit:module-selectors`, `npm run sense -- ink <still-id>`, `npm run check:agents`][reg=set]
+  spw_authoring = `Follow @scholarly_utilization (r1-r7: live algebra, atomic tokens, typed %measures, falsifiable claims) and parse touched .spw files with @workbench_reader.`
   cheap_visual = `npm run sense -- ink <still-id> — recipe id (home-opening), not fixture family (home-hook). Same instrument as visual:checks -- --ids=. One pocket still, not the pack.`
   dx = `npm run harness. npm run sense -- copy|nouns|ink. Ink without an id lists fixtures instead of starting the full pack.`
   sleep = `npm run sense -- sleep re-runs the read-only probes, compares with last night, and writes one note under .spw/gen. npm run sense -- wake prints it, and nothing runs. It settles and forgets; it never asks, and a verdict stays a reader's. Measured by answered rising or open falling.`
@@ -81,4 +84,5 @@ dispatch: .{
  wip = @wip_notebook
  plans_root = @plans_root
  harness = @write_gate
+ scholarly = @scholarly_utilization
 }[reg=facet]

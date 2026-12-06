@@ -45,7 +45,6 @@
 @attention_field: ~"./conventions/attention-field.spw"
 @microinteraction_expressions: ~"./conventions/microinteraction-expressions.spw"
 @cognitive_navigation: ~"./conventions/cognitive-navigation.spw"
-@semantic_navigation_plan: ~"../.agents/plans/archive/semantic-navigation-geometry/PLAN.md"
 @expression_geometry_runtime: ~"../public/js/semantic/spw-expression-geometry.js"
 @literal_parser_tool: ~"../tools/spw-parser/index.html"
 @literal_parser_runtime: ~"../public/js/modules/tools/spw-literal-parser.js"
@@ -104,28 +103,18 @@
 @daily_kernel: ~"./conventions/daily-kernel.spw"
 @data_spw_attribute_governance: ~"./conventions/data-spw-attribute-governance.spw"
 @naming_structured_values: ~"./conventions/naming-and-structured-values.spw"
-@pretext_whimsy_plan: ~"../.agents/plans/archive/pretext-whimsy-lab/PLAN.md"
-@pretext_whimsy_model: ~"../.agents/plans/archive/pretext-whimsy-lab/pretext-whimsy-lab.spw"
 @designer_conversation_plan: ~"../.agents/plans/designer-conversation-canvas/PLAN.md"
 @designer_conversation_model: ~"./conventions/designer-conversation-canvas.spw"
 @typography_packing: ~"./conventions/typography-packing.spw"
 @dimension_vocabulary: ~"./conventions/dimension-vocabulary.spw"
 @relational_attention_media: ~"./conventions/relational-attention-media.spw"
-@relational_attention_media_plan: ~"../.agents/plans/archive/relational-attention-media/PLAN.md"
-@relational_attention_media_cache: ~"../.agents/plans/archive/relational-attention-media/wip.spw"
-@professional_skill_worldbuilding: ~"../.agents/plans/archive/professional-skill-development-worldbuilding/PLAN.md"
-@professional_skill_worldbuilding_cache: ~"../.agents/plans/archive/professional-skill-development-worldbuilding/wip.spw"
-@interaction_loop_contract: ~"../.agents/plans/archive/interaction-loop-contract/PLAN.md"
 @interaction_microstates: ~"./conventions/interaction-microstates.spw"
 @coloring_depth: ~"./conventions/coloring-depth.spw"
-@gesture_state_refinement: ~"../.agents/plans/archive/gesture-state-refinement/PLAN.md"
-@navigation_header_disclosure: ~"../.agents/plans/archive/navigation-header-disclosure/PLAN.md"
 @floating_chrome_stack: ~"../.agents/plans/floating-chrome-stack/FIX.md"
 @semantic_copy_depth: ~"../.agents/plans/semantic-copy-depth/PLAN.md"
 @component_region_personality: ~"./conventions/component-region-personality.spw"
 @component_region_personality_plan: ~"../.agents/plans/component-region-personality/PLAN.md"
 @spw_architecture_ecology: ~"./conventions/spw-architecture-ecology.spw"
-@spw_architecture_ecology_plan: ~"../.agents/plans/archive/spw-architecture-ecology/PLAN.md"
 @modular_experience_slices: ~"../.agents/plans/modular-experience-slices/PLAN.md"
 @slices: ~"./slices/index.spw"
 @production_season_rhythm: ~"./slices/production-season-rhythm/index.spw"
@@ -155,7 +144,6 @@
 @language_v04: ~"./language/v04/index.spw"
 @spw_inquiry_loop_plan: ~"../.agents/plans/spw-inquiry-loop/PLAN.md"
 @spw_inquiry_loop_plan_index: ~"../.agents/plans/spw-inquiry-loop/index.spw"
-@module_export_uniformity: ~"../.agents/plans/archive/module-export-uniformity/PLAN.md"
 @module_export_audit: ~"./audits/module-export-standalone-2026-07.spw"
 @runtime_medium_ecology: ~"./conventions/runtime-medium-ecology.spw"
 @js_architecture_cognition: ~"./conventions/js-architecture-cognition.spw"
@@ -230,7 +218,7 @@ frame_patterns: #[
 translations: .{
  ecologies = #[@copy_ecology, @region_component_ecology, @language_ecology, @interaction_ecology, @capture_ecology, @agent_ecology, @planning_ecology][reg=set]  # coordinator hub first; leaf resolution goes conventions/index.spw → coordinator → owner plan
  software_surface = #[@literate_ui, @symmetry_ui, @ocean_ux][reg=set]
- pretext_surface = #[@surface_registry, @selection, @pretext_whimsy_plan, @pretext_whimsy_model][reg=set]
+ pretext_surface = #[@surface_registry, @selection][reg=set]
  labels_and_tokens = #[@naming, @selection][reg=set]
  installation = #[@submodule, @local_mount, @workbench_mount, @mounted_docs][reg=set]
  site_semantics = #[@conventions, @site_semantics][reg=set]
@@ -240,9 +228,9 @@ translations: .{
  philosophy = #[@philosophy][reg=set]
  relational_design = #[@spw_architecture_ecology, @owner_registry, @graph, @semantic_capacity][reg=set]
  reviews = #[@reviews, @site_semantics][reg=set]
- planning_tracks = #[@interaction_loop_contract, @gesture_state_refinement, @navigation_header_disclosure, @floating_chrome_stack, @semantic_copy_depth, @component_region_personality_plan, @spw_architecture_ecology_plan, @modular_experience_slices][reg=set]
+ planning_tracks = #[@floating_chrome_stack, @semantic_copy_depth, @component_region_personality_plan, @modular_experience_slices][reg=set]
  interaction_model = #[@page_model, @attention_field, @ornament_contract, @wonder_architecture, @cognitive_toy, @site_semantics][reg=set]
- semantic_navigation_geometry = #[@cognitive_navigation, @semantic_navigation_plan, @expression_geometry_runtime, @attention_field, @semantic_braces][reg=set]
+ semantic_navigation_geometry = #[@cognitive_navigation, @expression_geometry_runtime, @attention_field, @semantic_braces][reg=set]
  literal_parser_proof = #[@literal_parser_tool, @literal_parser_runtime, @literal_parser_bundle, @literal_parser_build, @cognitive_navigation, @language_utilization][reg=set]
  annotation_layer = #[@annotation_layer, @attention_field, @site_semantics][reg=set]
  narrative_instrumentation = #[@narrative_instrumentation, @annotation_layer, @attention_field, @site_semantics][reg=set]
@@ -253,8 +241,7 @@ translations: .{
  discovery_powerups = #[@discovery_powerups, @semantic_capacity, @query_disposition][reg=set]
  daily_kernel = #[@daily_kernel, @semantic_capacity, @attention_field, @product_lines][reg=set]
  production_season_rhythm = #[@production_season_rhythm, @timing_data_localization, @attention_field, @ornament_contract][reg=set]
- professional_skill_worldbuilding = #[@professional_skill_worldbuilding, @professional_skill_worldbuilding_cache, @product_lines][reg=set]
- relational_attention_media = #[@relational_attention_media, @relational_attention_media_plan, @relational_attention_media_cache, @attention_field, @product_lines][reg=set]
+ relational_attention_media = #[@relational_attention_media, @attention_field, @product_lines][reg=set]
  approach_and_narrative = #[@approach_topography, @product_lines, @ecosystem_marketing_bundles, @wonder_vocabulary, @wonder_architecture, @wonder_doctrine][reg=set]
  page_anatomy_vocabulary = #[@page_anatomy_vocabulary, @page_model, @composition_box_model][reg=set]
  page_template_authoring = #[@page_template_authoring, @template_renderer, @route_template_migrate, @page_model, @component_region_personality][reg=set]
@@ -265,7 +252,7 @@ translations: .{
  spw_maintenance = #[@spw_maintenance_2026_06, @semantic_capacity, @planning_ecology][reg=set]
  public_routes = #[@surfaces, @surface_registry][reg=set]
  language_evolution = #[@language, @scholarly_utilization, @language_v04, @spw_inquiry_loop_plan, @spw_inquiry_loop_plan_index][reg=set]
- runtime_medium = #[@runtime_medium_ecology, @js_architecture_cognition, @module_export_contract, @module_export_audit, @runtime_module_medium, @module_export_uniformity][reg=set]
+ runtime_medium = #[@runtime_medium_ecology, @js_architecture_cognition, @module_export_contract, @module_export_audit, @runtime_module_medium][reg=set]
  js_architecture = #[@js_architecture_cognition, @runtime_medium_ecology, @metaphor_dimensional_lexicon, @kernel_rhizosphere, @runtime_kernel_consolidation_audit, @runtime_module_medium, @module_granularity_lifecycle_audit, @permaculture_data_model][reg=set]
  metaphor_and_performance = #[@metaphor_dimensional_lexicon, @js_architecture_cognition, @component_philosophy_harmony_audit, @build_runtime_performance_audit, @module_granularity_lifecycle_audit, @dimension_vocabulary, @expressive_registers, @alignment_shell_lifecycle_sensitivity_audit, @component_anatomy_device_packing_audit, @css_module_attribute_impact_audit, @page_region_hydration_memory_audit][reg=set]
  naming_grammar_js_types = #[@naming_grammar_js_types_audit, @naming_structured_values, @module_export_contract, @module_export_audit, @language_v04, @js_architecture_cognition, @build_runtime_performance_audit][reg=set]
@@ -336,7 +323,6 @@ dispatch: .{
  ecosystem_marketing_bundles = @ecosystem_marketing_bundles
  attention_field = @attention_field
  cognitive_navigation = @cognitive_navigation
- semantic_navigation_plan = @semantic_navigation_plan
  expression_geometry_runtime = @expression_geometry_runtime
  literal_parser_tool = @literal_parser_tool
  literal_parser_runtime = @literal_parser_runtime
@@ -363,9 +349,6 @@ dispatch: .{
  graph = @graph
  public_surfaces = @surfaces
  spw_maintenance_2026_06 = @spw_maintenance_2026_06
- interaction_loop_contract = @interaction_loop_contract
- gesture_state_refinement = @gesture_state_refinement
- navigation_header_disclosure = @navigation_header_disclosure
  floating_chrome_stack = @floating_chrome_stack
  semantic_copy_depth = @semantic_copy_depth
  intergenerational_literacy = @intergenerational_literacy
@@ -406,11 +389,8 @@ dispatch: .{
  discovery_powerups = @discovery_powerups
  daily_kernel = @daily_kernel
  production_season_rhythm = @production_season_rhythm
- pretext_whimsy = @pretext_whimsy_model
  naming_structured_values = @naming_structured_values
  relational_attention_media = @relational_attention_media
- professional_skill_worldbuilding = @professional_skill_worldbuilding
- professional_skill_worldbuilding_cache = @professional_skill_worldbuilding_cache
  selection = @selection
  naming = @naming
  submodule = @submodule

@@ -20,7 +20,7 @@
   - progressive-enhancement JS only when HTML/CSS cannot carry the behavior
   - `.spw` files when the concept or contract matters beyond one patch
 - Prefer minimal, surgical edits that preserve the existing hand-written HTML structure.
-- Keep pages framework-free unless explicitly requested; do not introduce runtime frameworks or client-side dependencies. A local-only build pipeline (`scripts/build.mjs`) and zero-dep introspection scripts are permitted — see the **Build pipeline** section below.
+- Keep pages framework-free unless explicitly requested; do not introduce runtime frameworks or client-side dependencies. A local-only build pipeline (`scripts/build.mjs`) and zero-dep introspection scripts are permitted — see `.agents/README.md#build-pipeline`.
 - Preserve existing copy, links, analytics snippets, and metadata unless the task requires changing them.
 - Computer-use / Codex sessions: Sense first, one named patch, stop. Do not “implement from plans.” Written rules are suggestions; `check:agents` word budgets are the block. Do not Read a PLAN.md over ~200 lines unless Open first named that file.
 - Concurrent sessions share this tree. Never `git stash`. Check `git status` / `git log` before assuming a regression is yours.
@@ -53,6 +53,7 @@ Explore/plan do not write. Patch is the only write role. `npm run harness` · `n
 | copy-unit / voice tone / clustered copy update | `.spw/conventions/copy-accessor.spw` plus `npm run audit:copy:accessor` |
 | copy-unit as place / first-fold copy / 140-route verification | `.spw/caches/copy-hypermedia-key-2026-09.spw` plus `copy-accessor.spw` — do not twin routes with `.spw/<route>/index.spw` |
 | Spw language (operators, braces, v04) vs runtime packs | `.spw/language/feature-utilization.spw` plus `npm run ecology:language` — do not conflate with `body[data-spw-features]` |
+| scholarly `.spw` authoring (algebra, atomic tokens, claims) | `.spw/language/scholarly-expression-utilization.spw` plus `npm run spw:integrity` — parse touched Spw files with `public/js/semantic/spw-workbench-reader.js` |
 | creative capacity / dual-path language / agent preference | `.spw/caches/creative-capacity-2026-09.spw` plus `skill-invocation.spw#introspection` |
 
 **CSS, attention, chrome**
@@ -162,33 +163,7 @@ Shared sentence in every adapter: *This adapter emphasizes one focus. AGENTS.md 
 
 ## Build pipeline
 
-As of 2026-04, the site publishes through a local build step rather than serving the repo directly. This is a deliberate deviation from the earlier "no build tooling" rule, driven by the need for traceability (design catalog), HTML composition, and a proper dev/publish separation.
-
-| Command | What it does |
-|---------|--------------|
-| `npm run dev` | Vite dev server with Spw HTML templates (`vite.config.ts`). |
-| `npm run dev:legacy` | Zero-dep local dev server for fallback/template debugging. |
-| `npm run build` | Typecheck, CSS bundles, then static deploy build into `dist/`. |
-| `npm run build:tools` | Compile `scripts/ts/` into `scripts/typed/` for Node scripts. |
-| `npm run build:runtime` | Compile `public/ts/` into browser-ready `public/js/typed/`. |
-| `npm run build:vite` | Vite smoke build into `dist-vite/` (not the deploy artifact). |
-| `npm run catalog` | Regenerate `design/catalog/` (gitignored). |
-| `npm run manifest` | Regenerate route runtime manifest. |
-| `npm run sitemap` | Generate `dist/sitemap.xml` from tracked canonicals. |
-| `npm run check:local` | Offline validation: compile, CSS, runtime/site contracts, generated checks, `check:agents`, module tests. Does not copy `dist/` or check commit grammar. |
-| `npm run check:agents` | Tracked adapters + always-on word budgets (`AGENTS.md`, MEMORY, track PLAN.md). |
-| `npm run audit:copy:accessor` | Census of `data-spw-copy-unit` vs Spw handles, clusters, voice seams. |
-| `npm run audit:module-selectors` | `MODULE_DEFS.selector` vs public HTML hosts. |
-| `npm run visual:checks` | Pocket stills; fail when ink/light ignore attention. |
-| `npm run ecology` / `ecology:language` | Runtime feature packs vs Spw language (keep inventories separate). |
-| `npm run build:site:run` | Static deploy builder into `dist/` (registers `/public/js` specifiers). |
-| `npm run check:pwa` | Service-worker, manifest, offline, and PWA runtime contracts. |
-| `npm run check:runtime` | Validate JS runtime contracts: module shapes, import ownership, typed outputs, root boundaries. |
-| `npm run check` | Full validation including `npm run audit --audit-level=moderate` (network). |
-
-**Deploy:** `.github/workflows/deploy.yml` runs `check:local`, then `build:site:run`, then publishes `dist/` to GitHub Pages (`check:local` alone does not build `dist/`). `.github/workflows/nightly.yml` writes `notice.json` after deploy and each morning (smoke reasons, plan index, citation verdicts, advisories, day's subjects, and `about-opening` attention receipt; days 7/14/21/28 keep weekly climate stills; red notices do not block Pages).
-
-**Design catalog:** `design/catalog/index.html` is a generated cross-reference of every site-facing `data-spw-*` attribute, custom-property token, CSS file, and `.spw` philosophy doc, with orphan detection. It excludes the installed workbench/tooling subtrees. See `scripts/generate-design-catalog.mjs`.
+Local build (`scripts/build.mjs` → `dist/`), deploy (`.github/workflows/deploy.yml`, `nightly.yml`), design catalog (`scripts/generate-design-catalog.mjs`), and full npm script table live in `.agents/README.md#build-pipeline`.
 
 ---
 

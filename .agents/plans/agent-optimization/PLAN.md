@@ -1,6 +1,6 @@
 # Agent Optimization for spwashi.com
 
-**Status 2026-11-06.** The gate holds and the census shrank. `AGENTS.md` is 3179 words against the 3200 in `ALWAYS_ON_SPECS` (`scripts/check-agent-contracts.mjs`), unchanged since 2d9925d2 removed the archived-plan lines. Live plans fell from 154 `PLAN.md` (2026-09-20) to 52 on this date, with 186 archived. On 2026-11-17 the count is 55 live `PLAN.md` and 187 archived; agentic-dev-contracts can follow. Next: A2 can land today; A1 waits only on the creator's review.
+**Status 2026-12-06.** The gate holds and A1–A3 landed. `AGENTS.md` dropped from 3072w (96%) to 2708/3200w (84.6%, 214L) after moving `## Build pipeline` to `.agents/README.md` (603w, 79/200L) and adding scholarly `.spw` authoring routing; `.agents/skills/_shared/site-workflow.md` shrank from 838w/95L to 267w/23L by citing `.spw/` contracts; `.agents/MEMORY.md` pruned its stale `2026-09-07` next-session line (863w → 821/1200w). `.spw/site.spw` dropped all 12 `@` refs into `.agents/plans/archive/` (434L → 414L, `0` archive refs), and `nearBudget()` in `scripts/check-agent-contracts.mjs` now names the heaviest `##` section for near-budget `.md` files. Next: A4 waits on a browser look at one promptable route.
 
 **Related:** [history-reflow](../history-reflow/PLAN.md) · [agentic-dev-contracts](../agentic-dev-contracts/PLAN.md) (archive candidate) · [spw-architecture-ecology](../archive/spw-architecture-ecology/PLAN.md) (wave H absorbed 2026-10-10).
 
@@ -40,9 +40,9 @@ Do not apply AI onto a 12k PLAN as if that were the process.
 
 ## Next slices
 
-- **A1. Take the Build pipeline table out of `AGENTS.md`.** 540 words, the heaviest section, read every session. One pointer line stays; Working Guidelines' "see the **Build pipeline** section" follows it. The creator names the home (`.agents/README.md` has room); no required phrase lives there. Gate: the creator's review. Verify: `npm run check:agents` shows `AGENTS.md` near 2640/3200w.
-- **A2. Thin the plan refs in `.spw/site.spw` (wave H).** 2026-11-06: 430 lines, 23 `@` refs into `.agents/plans/`, 12 into `archive/`. Each archive ref feeds one or two facets, so a ref and its uses leave together where the coordinators or `owner-registry.spw` already route. Ungated. Verify: `rg -c 'agents/plans/archive' .spw/site.spw` reaches 0; `npm run spw:integrity`.
-- **A3 (proposal). Let the gate say where to cut.** `nearBudget()` in `scripts/check-agent-contracts.mjs` could name a near-budget file's heaviest `##` section (`heaviest: Build pipeline 540w`), so the instrument answers before anyone opens the file. Ungated. Verify: a case in `scripts/tests/check-output.test.mjs`.
+- **A1 (landed 2026-12-06).** Moved the Build pipeline table out of `AGENTS.md` into `.agents/README.md#build-pipeline` alongside `.spw` architecture/tooling pointers, and slimmed `.agents/skills/_shared/site-workflow.md` (838w → 267w) to cite `.spw/` contracts. Verified: `AGENTS.md` 2708/3200w (clear of near-budget).
+- **A2 (landed 2026-12-06).** Thinned all 12 archived plan `@` refs and their facet uses out of `.spw/site.spw` (434L → 414L) and wired `@scholarly_utilization` + `@workbench_reader` into `.spw/conventions/agent-ecology.spw`. Verified: `rg -c 'agents/plans/archive' .spw/site.spw` is `0`.
+- **A3 (landed 2026-12-06).** `nearBudget()` in `scripts/check-agent-contracts.mjs` now appends `(heaviest: <Heading> <N>w)` for near-budget `.md` files via `heaviestMarkdownSection()`. Verified: `node --test scripts/tests/check-output.test.mjs` (4/4 pass).
 - **A4. The last retired noun.** `public/js/interface/prompt-utils.js` alone still queries `.site-frame` (five lookups). No tracked page carries that class, so they match nothing on the 147 pages that mount it. `.spw-frame` wakes prompt behaviour that has never run; deleting them keeps today's page. Gate: a browser look at one promptable route. Verify: `rg -c site-frame public/js` reaches 0.
 
 ## Failure ledger (do not relearn)
@@ -75,4 +75,4 @@ Do not apply AI onto a 12k PLAN as if that were the process.
 
 ## Absorbed 2026-10-10 — spw-architecture-ecology wave H
 
-`.spw/site.spw` slimness lives here: every agent that opens the dispatch hub pays for it. Landed: `translations.ecologies` routes through the coordinator conventions. Owed: A2, which keeps the `operational_layer`, `surfaces` and `integration_contract` facets and `translations.planning_tracks`, moving only their archived members. Rule kept: no new per-plan `@` ref in `site.spw` without an owner-registry entry.
+`.spw/site.spw` slimness lives here: every agent that opens the dispatch hub pays for it. Landed: `translations.ecologies` routes through the coordinator conventions; A2 (2026-12-06) removed the remaining 12 archived plan `@` refs while keeping `operational_layer`, `surfaces`, `integration_contract`, and live `translations.planning_tracks`. Rule kept: no new per-plan `@` ref in `site.spw` without an owner-registry entry.

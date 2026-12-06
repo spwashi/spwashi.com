@@ -1,4 +1,4 @@
-# Review 2026-11-06 — keep as the owner rail; success is the shrinking census (52 live PLAN.md, 186 archived) and a cheaper always-on read, and the next cut is the creator's.
+# Review 2026-12-06 — keep as the owner rail; A1–A3 landed (AGENTS.md 2708/3200w, site-workflow.md 267w, site.spw 0 archive refs, nearBudget names heaviest ## section); A4 awaits a browser look.
 # Plan Index — Agent Optimization for spwashi.com
 
 #>plan_agent_optimization_index
@@ -165,6 +165,18 @@ dispatch: .{
     source = "2026-09-28 prime"
     value = 41
     unit = "live wip.spw files"
+  }
+  %agents_md_words {
+    kind = "objective"
+    source = "check:agents (2026-12-06, post-A1)"
+    value = 2708
+    unit = "words (cap 3200)"
+  }
+  %site_spw_archive_refs {
+    kind = "objective"
+    source = "rg -c 'agents/plans/archive' .spw/site.spw (2026-12-06, post-A2)"
+    value = 0
+    unit = "archived plan refs in .spw/site.spw"
   }
 }[reg=facet]
 

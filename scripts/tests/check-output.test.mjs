@@ -57,11 +57,18 @@ test('verbose comes from the flag, the env switch, or CI', () => {
 });
 
 test('near budget names files within 5% of a cap, by the cap they approach', () => {
-  const report = (file, words, lines, maxWords, maxLines, ok = true) => ({ ok, words, lines, spec: { file, maxWords, maxLines } });
+  const report = (file, words, lines, maxWords, maxLines, ok = true, content = '') => ({
+    ok, words, lines, content, spec: { file, maxWords, maxLines },
+  });
   assert.deepEqual(nearBudget([
     report('AGENTS.md', 3181, 238, 3200, null),
     report('css-instruction.spw', 2389, 200, null, 200),
     report('roomy.spw', 900, 120, null, 200),
     report('over.md', 4000, 10, 3200, null, false),
   ]), ['AGENTS.md 3181/3200w', 'css-instruction.spw 200/200L']);
+
+  const md = '# Gate\n\n## Small\njust three words\n\n## Build pipeline\none two three four five six\n';
+  assert.deepEqual(nearBudget([
+    report('AGENTS.md', 3100, 200, 3200, null, true, md),
+  ]), ['AGENTS.md 3100/3200w (heaviest: Build pipeline 9w)']);
 });

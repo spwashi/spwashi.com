@@ -383,6 +383,32 @@ function formatSpendLine(reports) {
     .join(' ');
 }
 
+/** Find the heaviest `##` Markdown section in `content`, or null if none. */
+export function heaviestMarkdownSection(content) {
+  if (!content) return null;
+  const lines = String(content).split('\n');
+  let current = null;
+  let heaviest = null;
+  const flush = () => {
+    if (!current) return;
+    const words = countWords(current.lines.join('\n'));
+    if (!heaviest || words > heaviest.words) {
+      heaviest = { heading: current.heading, words };
+    }
+  };
+  for (const line of lines) {
+    const match = line.match(/^##\s+(.+?)\s*$/);
+    if (match) {
+      flush();
+      current = { heading: match[1], lines: [line] };
+    } else if (current) {
+      current.lines.push(line);
+    }
+  }
+  flush();
+  return heaviest;
+}
+
 /** Files within 5% of a word or line cap: the next edit there is the one that fails. */
 export function nearBudget(reports, share = 0.95) {
   const near = [];
@@ -392,7 +418,14 @@ export function nearBudget(reports, share = 0.95) {
     const parts = [];
     if (maxWords && report.words >= maxWords * share) parts.push(`${report.words}/${maxWords}w`);
     if (maxLines && report.lines >= maxLines * share) parts.push(`${report.lines}/${maxLines}L`);
-    if (parts.length) near.push(`${report.spec.file} ${parts.join(' ')}`);
+    if (parts.length) {
+      let label = `${report.spec.file} ${parts.join(' ')}`;
+      if (String(report.spec.file).endsWith('.md') && report.content) {
+        const heaviest = heaviestMarkdownSection(report.content);
+        if (heaviest) label += ` (heaviest: ${heaviest.heading} ${heaviest.words}w)`;
+      }
+      near.push(label);
+    }
   }
   return [...new Set(near)];
 }
