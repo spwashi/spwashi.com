@@ -40,6 +40,17 @@ export const DEFAULT_SPW_PRESETS = Object.freeze({
   checkWord: "green"
 }
 >focus{ "breath" }`,
+  craft: `@mood{ slow }
+^tune{
+  tempo: "unhurried",
+  pressure: "firm",
+  voice: "spare",
+  structure: "attentive",
+  warmth: "taut",
+  edge: "held"
+}
+~pause{ 2600ms }
+>focus{ "craft" }`,
 });
 
 export function escHtml(str) {
@@ -278,6 +289,26 @@ function parseDurationMs(raw) {
   return Math.max(300, Math.min(12000, Math.round(ms)));
 }
 
+const GRADIENT_STATION_VALUES = Object.freeze({
+  tempo: { still: 10, unhurried: 28, measured: 50, urgent: 74, immediate: 92 },
+  pressure: { hovering: 10, light: 28, steady: 50, firm: 74, pinned: 92 },
+  voice: { quiet: 10, spare: 28, candid: 50, blunt: 74, unedited: 92 },
+  structure: { loose: 10, unguarded: 28, attentive: 50, directed: 74, scored: 92 },
+  warmth: { cool: 10, taut: 28, open: 50, warm: 74, nested: 92 },
+  edge: { direct: 10, rolling: 28, drawn: 50, edged: 74, held: 92 },
+});
+
+function parseGradientProp(axis, raw) {
+  const clean = String(raw || "").trim().toLowerCase();
+  if (!clean) return null;
+  const words = GRADIENT_STATION_VALUES[axis];
+  if (words && Object.hasOwn(words, clean)) return words[clean];
+  const m = clean.match(/^(\d+(?:\.\d+)?)\s*%?$/);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : null;
+}
+
 export function evalSpwDynamics(source = "") {
   const ast = parseSpw(source);
   const config = {
@@ -286,15 +317,26 @@ export function evalSpwDynamics(source = "") {
     focus: null,
     scale: null,
     words: {},
+    gradient: {},
     notes: [],
   };
 
   const VALID_MOODS = new Set(["slow", "dirty", "warm", "sharp", "all"]);
-  const VALID_FOCUS = new Set(["breath", "voices", "full"]);
+  const VALID_FOCUS = new Set(["breath", "voices", "craft", "full"]);
 
   for (const frame of ast.frames) {
     const key = String(frame.head || "").toLowerCase();
     const qual = String(frame.qualifier || "").toLowerCase();
+
+    if (key === "tune" || key === "gradient" || key === "gradients" || key === "body") {
+      for (const [k, v] of Object.entries(frame.props)) {
+        const axis = k.toLowerCase();
+        if (!Object.hasOwn(GRADIENT_STATION_VALUES, axis)) continue;
+        const parsed = parseGradientProp(axis, v);
+        if (parsed !== null) config.gradient[axis] = parsed;
+      }
+      continue;
+    }
 
     if (key === "mood" || key === "room" || frame.op === "@") {
       const candidate = String(frame.items[0] || frame.props.mood || qual || (key !== "mood" && key !== "room" ? key : "")).toLowerCase();
@@ -373,6 +415,8 @@ export function serializeSpwClient() {
     fn(unquote),
     fn(parseSpw),
     fn(parseDurationMs),
+    `const GRADIENT_STATION_VALUES = ${JSON.stringify(GRADIENT_STATION_VALUES)};`,
+    fn(parseGradientProp),
     fn(evalSpwDynamics),
     fn(highlightSpw),
   ].join("\n  ");

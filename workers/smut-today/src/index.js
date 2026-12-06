@@ -17,270 +17,25 @@ import {
 } from "../../lib/peer-carried.js";
 import { DEFAULT_SPW_PRESETS, evalSpwDynamics, highlightSpw, serializeSpwClient } from "./spw.js";
 import { renderStoryPaths, RETURN_PATH, storyPathsClient } from "./story-paths-view.js";
+import { STORIES } from "./rooms.js";
+import { BAND_LINES, BAND_WHEN, MURMURS, ROOM_WORLD } from "./building.js";
+import { bandOf, BANDS, isLit, pickOf, readerClock, todaysWords } from "./flux.js";
+import {
+  CRITIQUE_QUESTIONS,
+  DEFAULT_GRADIENT,
+  GRADIENT_PRESETS,
+  GRADIENTS,
+  LEXICON_FAMILIES,
+  PHASES,
+  serializeSomaticClient,
+  stationWord,
+} from "./somatic.js";
 
-const VERSION = "0.1.2";
+const VERSION = "0.3.0";
 const PINCH_PATH = peerScriptPath("pinch-text-scale");
 
 const WORDS_PER_MINUTE = 220;
 
-const STORIES = [
-  {
-    slug: "after-hours",
-    title: "Closing the press",
-    register: "slow",
-    audience: "For unhurried readers who want sensory craft, withheld touch, and tension held past the last second.",
-    since: "2026-11-17",
-    cadence: { baseMs: 2800, jitterMs: 900 },
-    kicker: "turpentine, rag paper, the last bus already gone",
-    summary: "The drying racks are full and your shift ended forty minutes ago. Nadia still has two plates left to wipe.",
-    pairing: "Nadia (she/her), master printer · you, the apprentice who stayed",
-    tags: ["print studio", "ink on wrists", "held still", "tongue", "slow buildup", "consent asked twice"],
-    body: [
-      "The Vandercook press clicks as it cools, iron ticking back toward room temperature. Outside, the avenue drains from wet headlights to sodium amber. Nadia wipes black oil ink from a copperplate with the heel of her rag, forearms corded, sleeves rolled above the elbow where a smudge of Prussian blue sits like a thumbprint nobody washed away.",
-      {
-        text: "You stayed to stack the rag paper because she asked if you wanted a ride home, and neither of you mentioned the rain stopped twenty minutes ago. When she rinses her hands at the deep porcelain sink, she does not reach for a towel. She walks behind your stool instead and sets both cool, damp {slot:touch|palms|knuckles|fingers|mouth} over your collarbones, waiting there until your breathing shifts under them.",
-        beat: {
-          kind: "linger",
-          label: "Hold this moment",
-          alt: "Her thumb finds the hollow at the base of your throat and rests on the pulse there—not pressing, only measuring how long it takes you to tilt your head back into her ribs.",
-        },
-      },
-      "“You’re allowed to walk out,” she says near your temple, voice dry as cotton rag. You turn in your stool until your knees bracket hers and pull her apron ties loose with two fingers. The heavy canvas drops around her ankles. Underneath she wears an unbuttoned work shirt and nothing that pretends she isn’t warm.",
-      "She keeps your wrists pinned loosely to the edge of the proofing table—not hard, only enough to establish who gets to set the pace. Her mouth starts at the pulse below your jaw and takes an unholy amount of time crossing your sternum. When she slides your trousers down to mid-thigh and parts you with her thumbs, she stops completely just to watch your stomach tighten in the cold studio air.",
-      {
-        text: "“Ask me properly,” she says, breath brushing the inside of your thigh. When you say {slot:honorific|please|ma’am|don’t stop|right there}, she answers with the flat of her tongue, broad and deliberate, circling until the rag paper rustles behind your elbows. She works two fingers inside you slowly enough that you count every ridge, curling upward against the place that makes your ankles lock around her shoulders while she keeps her eyes open on your face.",
-        beat: {
-          kind: "sharpen",
-          label: "Cut closer",
-          alt: "“Don’t look away,” she mutters against your skin, mouth slick, dragging one crooked knuckle deep while her other hand flattens over your hip to keep you from escaping the table.",
-        },
-      },
-      "You come quietly into the crook of your own forearm, hips lifting off the oak while she stays right where she is, humming against you until the aftershocks thin out to shivers. She stands only when your legs go slack, climbs onto the low bench beside you, and pulls you down across her lap with your chest flush to hers so she can grind lazily against your thigh until she breaks too—a sharp, bitten-off curse straight into your collar.",
-      "Afterward she hands you a clean shop rag and a paper cup of lukewarm {slot:aftertaste|chamomile|peppermint|tap water|ginger tea} from the kettle by the paper cutter. Her knuckles are red from turpentine and warm water. When she finally unlocks the steel alley door, the street is clean and silver, and she walks you to your bike without letting go of your coat sleeve once.",
-    ],
-    keeps: [
-      "ticking back toward room temperature",
-      "nobody washed away",
-      "flat of her tongue",
-      "without letting go",
-    ],
-    edition: {
-      tease: "Cool, damp {slot:touch|palms} on dry collarbones—waiting there without reaching for a towel until your {slot:honorific|please} changes the speed limit of the room.",
-      couplePrompt: "Tonight: agree that the slower person keeps both hands still for sixty seconds before naming what they want.",
-      circleNote: "Craft lens: physical labor (ink, rag paper, cooling iron) doubles as pacing clock—try writing an encounter timed to an object cooling down.",
-    },
-    linger: [
-      {
-        ask: "Where did the balance tip?",
-        say: "At the sink, when she skipped the towel. Cool wet hands on dry skin say more than a speech ever does.",
-        shift: "cool hands, dry collarbones, no towel reached for",
-      },
-      {
-        ask: "Why keep your eyes open?",
-        say: "Because slow is only slow when both people have to witness the speed limit. Hiding makes it quick.",
-        shift: "both people watching the speed limit hold",
-      },
-      {
-        ask: "Go back through at half speed.",
-        say: "Start right after the apron drops. Stay at the proofing table until you hear the paper rustle twice.",
-        shift: "start where the apron drops. let the paper rustle twice",
-        again: true,
-      },
-    ],
-  },
-  {
-    slug: "dispatch",
-    title: "Mile marker 47",
-    register: "dirty",
-    audience: "For readers who want blunt spoken heat, zero preamble, and kinetic rhythm.",
-    since: "2026-11-17",
-    cadence: { baseMs: 1100, jitterMs: 450 },
-    kicker: "ice machine humming, neon bleeding under the door",
-    summary: "You split the same storm corridor in two cars and took adjacent rooms. Nobody made it past the coat rack.",
-    pairing: "Mateo (he/him), courier running the same route · you",
-    tags: ["motel stop", "spoken filth", "against the wall", "fast", "hands and mouth", "no preamble"],
-    body: [
-      "Room 11 smells like cedar air freshener and wet wool. You barely have the deadbolt thrown before Mateo’s boots hit the linoleum and his hands catch the waistband of your jeans—not asking about the pass, not shaking off his jacket, just hauling you backward until the light switch clicks off behind your shoulder blades.",
-      {
-        text: "“I stared at your tail-lights for ninety miles,” he says against your mouth, {slot:touch|teeth|tongue|thumb|knuckles} catching your lower lip until you groan into him. His palm slides straight down the front of your shirt, rough-knuckled and hot from the truck heater. “Tell me you weren’t driving with one hand between your legs around Baker’s Ridge.”",
-        beat: {
-          kind: "sharpen",
-          label: "Say what he asked",
-          alt: "“Only past the tunnel,” you admit, grabbing the hair at his nape to pull his mouth back onto yours. He laughs low in his throat and shoves your jeans down around your calves in one impatient yank.",
-        },
-      },
-      "“You’re soaked,” he rasps, thumb parting you through cotton already ruined. No ceremony, no soft lighting—just the green vacancy sign cutting stripes across his collarbone while he drops to his knees on the thin carpet and hooks one of your thighs over his shoulder. His stubble scrapes the inside of your leg and his tongue goes straight to work, hungry and noisy, sucking your clit between his lips while two thick fingers slam home.",
-      "You brace one palm flat against the painted cinderblock to stay upright while he fucks you with his hand, wrist turning in crisp, filthy strokes that splash loud against your skin. “Keep talking,” you pant, fingers digging into his shoulder through damp denim, and he looks up from between your legs with spit shining on his chin. “{slot:honorific|Baby|Good girl|Good boy|Look at yourself},” he says, voice wrecked. “Taking my whole hand in a thirty-dollar room.”",
-      {
-        text: "You break hard enough to slap the drywall, thighs clamping his ears while he rides it out with short, ruthless flicks of his tongue. Before your breath comes back, he is up, kicking off his soaked jeans, rolling a foil wrapper open with his teeth, and pressing you face-first into the stiff motel spread with one hand flat between your shoulder blades.",
-        beat: {
-          kind: "linger",
-          label: "Catch one breath",
-          alt: "For two heartbeats he pauses flush over your back, sweating into your neck, giving you time to widen your stance and reach back to guide him home yourself.",
-        },
-      },
-      "He pushes in {slot:paceWord|hard|deep|fast|steady} on the first thrust—heavy, hot, zero hesitation—and sets a brutal, knocking rhythm that makes the headboard thud once before you wedge a pillow behind it with your fist. His grip bruises slightly on your hipbone; yours twists in the coarse sheet until he spills against your back with a ragged {slot:sound|curse|groan|whisper|laugh} and drops his forehead straight between your shoulders.",
-      "Ten minutes later the highway wind rattles the windowpane and he is pulling fresh coffee out of a battered thermos on the nightstand. He hands you the lid cup without a word, kisses the sweaty hairline behind your ear, and checks the radar while your knees are still shaking.",
-    ],
-    keeps: [
-      "deadbolt thrown",
-      "rough-knuckled and hot",
-      "green vacancy sign",
-      "without a word",
-    ],
-    edition: {
-      tease: "“I stared at your tail-lights for ninety miles,” he says, {slot:touch|teeth} at your lower lip—not even taking off the wet jacket before the deadbolt throws.",
-      couplePrompt: "Tonight: skip the warm-up talk; describe the first thirty seconds when one of you walks through the door.",
-      circleNote: "Craft lens: ambient budget motel cues (thermos, ice machine, drywall) make fast heat credible—where does speed feel earned rather than rushed?",
-    },
-    linger: [
-      {
-        ask: "Why didn’t either of you unpack?",
-        say: "Because the whole point of mile marker 47 is not pretending you are staying for breakfast.",
-        shift: "nobody unpacked; nobody lied about staying till morning",
-      },
-      {
-        ask: "What ruined you faster—the mouth or the talking?",
-        say: "The talking. Cold motel glass and a voice that does not edit itself once the lock catches.",
-        shift: "the voice that stopped editing the second the lock caught",
-      },
-      {
-        ask: "Hit it from the deadbolt again.",
-        say: "Skip the first line. Go straight to the light switch clicking off behind your shoulder blades.",
-        shift: "straight to the light switch clicking behind your shoulders",
-        again: true,
-      },
-    ],
-  },
-  {
-    slug: "threshold",
-    title: "Salt on the counter",
-    register: "warm",
-    audience: "For readers who want domestic affection, unforced humor, shared breath, and greedy closeness.",
-    since: "2026-11-17",
-    cadence: { baseMs: 1900, jitterMs: 650 },
-    kicker: "rain on the skylight, wooden spoon, nobody dressed for company",
-    summary: "You both meant to cook dinner properly. Instead, Eli steals an olive off your thumb and forgets the burner is off.",
-    pairing: "Eli (they/them), years in and still greedy · you",
-    tags: ["domestic warmth", "teasing", "laughter mid-kiss", "mouths and hands", "familiar touch", "aftercare baked in"],
-    body: [
-      "The garlic is already minced and the pot isn’t even warm yet when Eli crowds you back against the butcher block, hips settling between yours with the shameless ease of someone who knows where all the drawers stick. They smell like cedar soap, rosemary, and the wool sweater they stole from your closet three winters ago.",
-      {
-        text: "“Taste,” they say, holding a brined olive between two fingers right at your {slot:touch|mouth|lips|chin|throat}, except when you part for it they nudge it against your bottom lip slowly and kiss the salt right off instead. You laugh against them, hands slipping up under the hem of their oversized sweater where the skin over their ribs is always {slot:temperature|three degrees warmer|fever-warm|flush with heat|soft under wool} than yours.",
-        beat: {
-          kind: "linger",
-          label: "Stay in the laugh",
-          alt: "Eli grins into your cheek, nose cold from stepping onto the porch for herbs, and murmurs, “Dinner was a polite fiction twenty minutes ago,” before lifting you onto the counter next to the cutting board.",
-        },
-      },
-      "You kick a flour canister sideways with your heel as they step right up into the V of your knees. Nothing about this is rehearsed or stern—Eli’s thumbs hook your pajama waist down with an affectionate tug, kissing the crease of your hipbone like they’re greeting an old friend they missed all Tuesday.",
-      "When their mouth meets you, it isn’t hurried theater; it is an absurdly specific education in everything you like. Two slow passes flat and warm, a soft hum right over your clit that makes your heels dig into their lower back, and then one finger gliding easily inside because you’ve been winding each other up since noon.",
-      {
-        text: "“Wait—look at me,” you gasp, grabbing the front of their sweater because you want to see their eyelashes flutter when you arch. Eli looks up immediately, mouth shining, smiling crookedly around the edge of the syllable as they slide a second finger beside the first and press their palm down gently against your lower belly so the angle catches everything.",
-        beat: {
-          kind: "sharpen",
-          label: "Turn the heat up",
-          alt: "“You’re getting prettier every time you talk back, {slot:honorific|sweetheart|trouble|gorgeous|love},” Eli mutters, rolling their wrist sharper until your knees tremble against their ears and laughter turns straight into a sharp whine.",
-        },
-      },
-      "You come clinging to their shoulders with your forehead pressed to their temple, half-crying with relief while they keep whispering nonsense praise into your hair. Before you catch your breath, you drag them up beside you on the wide lip of the sink, tugging their sweats down until you can wrap your slick hand around them—thumbing the wet tip while you kiss them slow and messy, sharing the taste of you until Eli bucks into your fist with a shaky {slot:sound|laugh|sigh|groan|cry} that turns into a long, shuddering groan against your neck.",
-      "Eli fetches two damp washcloths from the utility drawer, wipes your thighs clean with absurd tenderness, and drops their forehead against your collarbone while the rain beats silver across the skylight. Five minutes later you turn the stove back on in nothing but two unmatched socks and the same borrowed sweater.",
-    ],
-    keeps: [
-      "where all the drawers stick",
-      "polite fiction",
-      "specific education",
-      "unmatched socks",
-    ],
-    edition: {
-      tease: "“Taste,” Eli says with an olive at your {slot:touch|mouth}, grinning against your skin: dinner was a polite fiction twenty minutes ago.",
-      couplePrompt: "Tonight: pause halfway through a mundane chore and refuse to explain why you’re grinning until the other person guesses.",
-      circleNote: "Craft lens: laughter mid-climax dissolves stiffness fast—notice how humor raises stakes by making both characters dangerously unguarded.",
-    },
-    linger: [
-      {
-        ask: "Why does laughter make it hotter?",
-        say: "Because nobody is performing invulnerability. If you can grin mid-sentence and still fall apart thirty seconds later, the room is actually safe.",
-        shift: "no performance; just safe enough to laugh and fall apart",
-      },
-      {
-        ask: "Who turns the burner back on?",
-        say: "Whichever one remembers first—and even then, dinner is going to be twenty minutes late and nobody cares.",
-        shift: "the garlic is still on the board; dinner can wait",
-      },
-      {
-        ask: "Take the kitchen counter again.",
-        say: "Go back to the olive at your bottom lip. Don’t rush past the part where they smile against your mouth.",
-        shift: "back to the olive. stay inside the grin",
-        again: true,
-      },
-    ],
-  },
-  {
-    slug: "dossier",
-    title: "Clause four",
-    register: "sharp",
-    audience: "For readers who want negotiated authority, crisp protocol, and precise psychological edge.",
-    since: "2026-11-17",
-    cadence: { baseMs: 3200, jitterMs: 850 },
-    kicker: "brass desk lamp, fountain pen, three rules spoken before touching",
-    summary: "Every Tuesday she drafts the terms on heavy cream cardstock. Tonight you asked her to underline clause four twice.",
-    pairing: "Dr. Vale (she/her) · you, who signed the margin",
-    tags: ["structured protocol", "praise and edge", "kneeling", "spoken terms", "controlled pace", "clear safeword"],
-    body: [
-      "The study holds one warm cone of light from the green glass banker’s lamp; everything outside it is bookshelves and quiet street noise three floors down. Dr. Vale sits in the leather wingback with a fountain pen capped beside a single index card. You kneel on the folded wool rug to the left of her knee, posture {slot:stance|straight|still|open|composed}, hands open palms-up on your thighs because that was clause one.",
-      {
-        text: "“Color check first,” she says, voice calm and exact. “{slot:checkWord|Green|Steady|Clear|Ready},” you answer without shifting. She sets a brass kitchen timer face-down on the desk blotter so only she sees the dial, then reaches down to tilt your chin up with two dry knuckles. “Clause four,” she reads smoothly. “You do not touch yourself, and you do not come without naming the exact sensation that would push you over.”",
-        beat: {
-          kind: "sharpen",
-          label: "Read the fine print",
-          alt: "“If you lose words,” she adds, {slot:touch|thumb|knuckle|fingertip|pen} stroking once across your lower lip, “we drop back down to stillness for sixty seconds and start over. Clear?”",
-        },
-      },
-      "“Yes, {slot:honorific|ma’am|doctor|sir|mistress}.” Your pulse kicks clean into your throat. She leans forward and unbuttons your collar one notch at a time, taking infuriating care not to brush your collarbone until the shirt hangs open. Then her bare hand slides down your ribcage—firm, cool, unhurried—stopping flush over your navel until your stomach flattens under the pressure.",
-      "She stands, guides you cleanly onto the low ottoman with your thighs parted over the leather edge, and kneels in front of you in tailored slacks without once breaking composure. Her first touch between your legs is dry fingertips framing you cleanly, testing how wet you already are before she lets out a quiet, approving breath. “Good. You kept your head all week.”",
-      {
-        text: "When she puts her mouth on you, the control is terrifyingly precise: flat broad strokes until your hips lift off the leather, then an immediate pause—just her warm breath hovering an inch away while her fingers press into your inner thighs to hold you still. “Name it,” she orders softly. “Your tongue at the top edge,” you manage, voice thin. She rewards the precision immediately: two thick, steady passes right there until your knees shake, followed by two fingers sinking deep and stroking smoothly against the front wall.",
-        beat: {
-          kind: "linger",
-          label: "Hold the edge",
-          alt: "Twice more she brings you right up to the shelf—letting heat flood behind your eyelids—and stops dead the instant your heels dig into the rug, making you articulate every millimeter before she resumes.",
-        },
-      },
-      "On the fourth climb you barely hold syntax together: “Your thumb circling while your fingers stay still—please, {slot:honorific|ma’am|doctor|sir|mistress}, that’s it.” She doesn’t hesitate. She holds the exact rhythm she promised, speaking steady low praise against your hipbone until you break violently, arching off the ottoman with both hands white-knuckled on its sides while she anchors you cleanly through the crest.",
-      "When the timer rings softly from the blotter three minutes later, you are wrapped in her cashmere cardigan on the rug, sipping cold mineral water from a heavy tumbler while she initials the index card in wet black ink and drops it into the cedar box between you.",
-    ],
-    keeps: [
-      "hands open palms-up",
-      "timer face-down",
-      "kept your head all week",
-      "initialed in wet black ink",
-    ],
-    edition: {
-      tease: "“You do not come,” she reads from clause four, “without naming the exact sensation that pushes you over.” Answer cleanly—{slot:honorific|ma’am} is listening.",
-      couplePrompt: "Tonight: write three short rules on a scrap of paper before undressing, and require plain spoken syntax right at the brink.",
-      circleNote: "Craft lens: forcing articulate speech inside peak arousal creates instant dramatic friction—test what happens when consent rules double as dirty talk.",
-    },
-    linger: [
-      {
-        ask: "Why write three lines down beforehand?",
-        say: "Because ambiguity is sloppy. When the boundary is inked in daylight, nobody has to guess how far the floor can drop.",
-        shift: "ambiguity is sloppy; ink in daylight sets the floor free",
-      },
-      {
-        ask: "Was stopping hardest, or naming it?",
-        say: "Naming it. Having to use clean English right when your body wants only vowels.",
-        shift: "clean English required at the exact moment you only want vowels",
-      },
-      {
-        ask: "Go back to clause one.",
-        say: "Sit straight on the wool rug. Wait for the fountain pen cap to click before moving a finger.",
-        shift: "back on the rug. wait for the fountain pen cap to click",
-        again: true,
-      },
-    ],
-  },
-];
 
 const LETTER = {
   slug: "to-you",
@@ -317,19 +72,9 @@ const PITCHES = [
 /* Where the leave link goes. Somewhere boring, loads fast, explains nothing. */
 const LEAVE_URL = "https://en.wikipedia.org/wiki/Main_Page";
 
-/* The site talking to itself, one line a day, under the door. */
-const MURMURS = [
-  "Turpentine, neon, kitchen salt, brass ink. Four doors down the same corridor.",
-  "You came here for a scene. Stay for the sentence you did not expect to keep.",
-  "Slow, dirty, warm, sharp: every reader deserves a door built for how they actually want it.",
-  "Nobody on this page is in a rush. Even the fast door waits for your signal first.",
-  "Read it once for the heat. Open a margin beat for the edge you almost missed.",
-  "The press, the deadbolt, the olive, the timer. Small things carry the weight here.",
-  "You do not owe anyone an explanation for the tab you have open.",
-];
 
-function murmur(now) {
-  return MURMURS[dayIndex(now) % MURMURS.length];
+function murmur(clock) {
+  return MURMURS[clock.day % MURMURS.length];
 }
 
 const BASE_SECURITY = securityHeaders({
@@ -354,6 +99,7 @@ const MANIFEST = Object.freeze({
   ],
   shortcuts: [
     { name: "Today", url: "/", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+    { name: "Lexicon", url: "/lexicon/", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
     { name: "The letter", url: "/to-you/", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
     { name: "Settle in", url: "/settle/", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
   ],
@@ -363,6 +109,7 @@ const STORY_SLUGS = STORIES.map((s) => `/${s.slug}/`);
 const SW_JS = `const CACHE = "smut-today-${VERSION}-bitmap-icons-paths";
 const KEPT = ${JSON.stringify([
   "/",
+  "/lexicon/",
   "/to-you/",
   "/pitches/",
   ...STORY_SLUGS,
@@ -436,7 +183,7 @@ const APP_JS = `(() => {
   const main = document.querySelector("main");
   import("/text-scale.js").then(({ mountTextScale, setTextScale }) => {
     kitSet = setTextScale;
-    if (main) mountTextScale(main, { ignore: ".spw-editor, .word-slot, .room-dial, .corridor" });
+    if (main) mountTextScale(main, { ignore: ".spw-editor, .word-slot, .room-dial, .corridor, .tune-drawer" });
   }).catch(() => {});
 
   /* 2. PWA controls & privacy sweep on Forget me. */
@@ -497,8 +244,8 @@ const APP_JS = `(() => {
     syncThread();
   }
 
-  /* 4. Scene chamber: "One breath at a time", "Voices only", keyboard stepping, and scale step. */
-  const paras = prose ? [...prose.querySelectorAll(":scope > p, .beat-wrap > p")] : [];
+  /* 4. Scene chamber: "One breath at a time", "Voices only", "Craft lens", keyboard stepping, and scale step. */
+  const paras = prose ? [...prose.querySelectorAll(":scope > p, .beat-wrap > p:first-of-type")] : [];
   const focusBtn = document.getElementById("focus-toggle");
   const breathCount = document.getElementById("breath-count");
   let focusedIdx = -1;
@@ -510,7 +257,8 @@ const APP_JS = `(() => {
     focusBtn.textContent = on ? "Open full page" : "One breath";
     paras.forEach((p, idx) => p.classList.toggle("is-lit", !on || idx === focusedIdx));
     if (breathCount) {
-      breathCount.textContent = on ? (focusedIdx + 1) + " / " + paras.length : "";
+      const phase = on && paras[focusedIdx]?.dataset.phase ? paras[focusedIdx].dataset.phase + " · " : "";
+      breathCount.textContent = on ? phase + (focusedIdx + 1) + " / " + paras.length : "";
       breathCount.hidden = !on;
     }
     if (on && paras[focusedIdx]) paras[focusedIdx].scrollIntoView({ behavior: document.documentElement.dataset.move === "still" ? "auto" : "smooth", block: "center" });
@@ -518,12 +266,13 @@ const APP_JS = `(() => {
   if (prose && focusBtn && paras.length) {
     focusBtn.hidden = false;
     focusBtn.addEventListener("click", () => {
+      if (timedIdx >= 0) stopTimed();
       focusedIdx = focusedIdx >= 0 ? -1 : 0;
       paintFocus();
     });
     paras.forEach((p, idx) => {
       p.addEventListener("click", (e) => {
-        if (focusedIdx < 0 || e.target.closest(".beat-note")) return;
+        if (focusedIdx < 0 || e.target.closest(".beat-note, .word-slot, .craft-gloss, a")) return;
         if (idx === focusedIdx) {
           focusedIdx = idx + 1 < paras.length ? idx + 1 : -1;
         } else {
@@ -558,6 +307,16 @@ const APP_JS = `(() => {
         prose.classList.toggle("is-voices", next);
       });
     }
+  }
+
+  const craftBtn = document.getElementById("craft-toggle");
+  if (prose && craftBtn && prose.querySelector(".craft-gloss")) {
+    craftBtn.hidden = false;
+    craftBtn.addEventListener("click", () => {
+      const next = craftBtn.getAttribute("aria-pressed") !== "true";
+      craftBtn.setAttribute("aria-pressed", String(next));
+      prose.classList.toggle("is-craft", next);
+    });
   }
 
   const scaleBtn = document.getElementById("scale-step");
@@ -681,34 +440,44 @@ const APP_JS = `(() => {
     }
   });
 
-  /* 4d. Short & variable timeouts ("Timed unfold") calibrated to mood, syntax, and Spw pause. */
+  /* 4d. Somatic variable-timeout reveal ("Timed unfold"): breathes with phase, syntax, Spw pause, and dialed gradients. */
+` + "  " + serializeSomaticClient() + `
   const timedBtn = document.getElementById("timed-toggle");
   const timedBar = document.getElementById("timed-bar");
   const timedFill = document.getElementById("timed-fill");
   const timedLabel = document.getElementById("timed-label");
+  const timedHold = document.getElementById("timed-hold");
   const timedSkip = document.getElementById("timed-skip");
   let timedBaseOverride = null;
   let timedHandle = 0;
   let timedIdx = -1;
+  let timedHeld = false;
   const beatNodes = prose ? [...prose.querySelectorAll(":scope > p, .beat-wrap")] : [];
+  const phaseOfNode = (node) => node?.dataset?.phase || node?.querySelector("p[data-phase]")?.dataset?.phase || "build";
   const nextTimedDelay = (node, idx) => {
     const still = document.documentElement.dataset.move === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) return 150;
     const base = timedBaseOverride || Number(timedBtn?.dataset.baseMs) || 2000;
     const jitter = Number(timedBtn?.dataset.jitterMs) || 600;
-    const txt = node.textContent || "";
-    const words = txt.split(/\s+/).length;
-    const weight = Math.min(1.45, Math.max(0.65, words / 42));
-    const wave = ((idx * 37) % 100) / 100 - 0.5;
-    return Math.max(550, Math.round(base * weight + wave * jitter));
+    const textEl = node.matches("p") ? node : node.querySelector("p:first-of-type") || node;
+    const words = (textEl.textContent || "").trim().split(/\\s+/).filter(Boolean).length;
+    return phaseDelayMs({ baseMs: base, jitterMs: jitter, phase: phaseOfNode(node), words, idx, dial: slotState.gradient || null });
   };
   const stopTimed = () => {
     clearTimeout(timedHandle);
     timedHandle = 0;
     timedIdx = -1;
+    timedHeld = false;
     prose?.classList.remove("is-timed");
     beatNodes.forEach((n) => n.classList.remove("is-veiled", "is-current-beat"));
-    if (timedBar) timedBar.hidden = true;
+    if (timedBar) {
+      timedBar.hidden = true;
+      delete timedBar.dataset.held;
+    }
+    if (timedHold) {
+      timedHold.setAttribute("aria-pressed", "false");
+      timedHold.textContent = "Hold here";
+    }
     if (timedBtn) {
       timedBtn.setAttribute("aria-pressed", "false");
       timedBtn.textContent = "Timed unfold";
@@ -722,18 +491,30 @@ const APP_JS = `(() => {
     }
     clearTimeout(timedHandle);
     const node = beatNodes[timedIdx];
+    const phase = phaseOfNode(node);
     beatNodes.forEach((n, i) => {
       n.classList.toggle("is-veiled", i > timedIdx);
       n.classList.toggle("is-current-beat", i === timedIdx);
     });
     node.scrollIntoView({ behavior: document.documentElement.dataset.move === "still" ? "auto" : "smooth", block: "center" });
     if (timedIdx + 1 >= beatNodes.length) {
-      if (timedLabel) timedLabel.textContent = "Final beat reached.";
+      if (timedLabel) timedLabel.textContent = phase + " · final beat reached.";
       if (timedFill) timedFill.style.transform = "scaleX(1)";
       return;
     }
+    if (timedHeld) {
+      if (timedBar) timedBar.dataset.held = "true";
+      if (timedLabel) timedLabel.textContent = phase + " · held here";
+      if (timedFill) {
+        const cur = getComputedStyle(timedFill).transform;
+        timedFill.style.transition = "none";
+        if (cur && cur !== "none") timedFill.style.transform = cur;
+      }
+      return;
+    }
+    if (timedBar) delete timedBar.dataset.held;
     const ms = nextTimedDelay(node, timedIdx);
-    if (timedLabel) timedLabel.textContent = "Next beat in " + (ms / 1000).toFixed(1) + "s";
+    if (timedLabel) timedLabel.textContent = phase + " · next beat in " + (ms / 1000).toFixed(1) + "s";
     if (timedFill) {
       timedFill.style.transition = "none";
       timedFill.style.transform = "scaleX(0)";
@@ -752,7 +533,9 @@ const APP_JS = `(() => {
       if (timedIdx >= 0) {
         stopTimed();
       } else {
+        if (focusedIdx >= 0) { focusedIdx = -1; paintFocus(); }
         timedIdx = 0;
+        timedHeld = false;
         prose.classList.add("is-timed");
         timedBtn.setAttribute("aria-pressed", "true");
         timedBtn.textContent = "Show whole page";
@@ -760,12 +543,158 @@ const APP_JS = `(() => {
         stepTimed();
       }
     });
+    timedHold?.addEventListener("click", () => {
+      if (timedIdx < 0) return;
+      timedHeld = !timedHeld;
+      timedHold.setAttribute("aria-pressed", String(timedHeld));
+      timedHold.textContent = timedHeld ? "Continue" : "Hold here";
+      stepTimed();
+    });
     timedSkip?.addEventListener("click", () => {
       if (timedIdx < 0) return;
+      timedHeld = false;
+      if (timedHold) {
+        timedHold.setAttribute("aria-pressed", "false");
+        timedHold.textContent = "Hold here";
+      }
       timedIdx += 1;
       stepTimed();
     });
   }
+
+  /* 4e. Preference gradients: local-only somatic dial on "/" and quiet reflection inside rooms. */
+  const tuneDrawer = document.getElementById("tune-drawer");
+  const tuneSummaryState = document.getElementById("tune-summary-state");
+  const roomArticle = document.querySelector("article[data-story-slug][data-gradient]");
+  const roomFitEl = document.getElementById("room-fit");
+  const roomAlignBtn = document.getElementById("align-slots-btn");
+  const defaultSlotWords = new WeakMap();
+  document.querySelectorAll(".word-slot[data-slot]").forEach((btn) => defaultSlotWords.set(btn, btn.textContent.trim()));
+  let slotsAligned = false;
+
+  const paintAmbientGradient = (dial) => {
+    const root = document.documentElement;
+    if (!dial) {
+      root.style.removeProperty("--dial-warmth");
+      root.style.removeProperty("--dial-pressure");
+      delete root.dataset.gradientTuned;
+      return;
+    }
+    root.dataset.gradientTuned = "true";
+    root.style.setProperty("--dial-warmth", ((dial.warmth - 50) / 50).toFixed(2));
+    root.style.setProperty("--dial-pressure", ((dial.pressure - 50) / 50).toFixed(2));
+  };
+
+  const paintGradientReflections = (dial) => {
+    paintAmbientGradient(dial);
+    const active = Boolean(dial);
+    if (tuneSummaryState) {
+      tuneSummaryState.textContent = active
+        ? stationWord("tempo", dial.tempo) + " · " + stationWord("warmth", dial.warmth) + " · " + stationWord("edge", dial.edge)
+        : "neutral";
+    }
+    if (tuneDrawer) {
+      const vals = dial ? normalizeGradient(dial) : DEFAULT_GRADIENT;
+      tuneDrawer.querySelectorAll("input[data-gradient-axis]").forEach((input) => {
+        const axis = input.dataset.gradientAxis;
+        input.value = String(vals[axis]);
+        const out = tuneDrawer.querySelector('output[data-gradient-out="' + axis + '"]');
+        if (out) out.textContent = stationWord(axis, vals[axis]);
+      });
+    }
+    const cards = [...document.querySelectorAll("article.card[data-gradient]")];
+    if (cards.length) {
+      let bestScore = -1;
+      const scored = cards.map((card) => {
+        let profile = DEFAULT_GRADIENT;
+        try { profile = JSON.parse(card.dataset.gradient || "{}"); } catch {}
+        const fit = active ? gradientFit(dial, profile) : null;
+        if (fit && fit.score > bestScore) bestScore = fit.score;
+        return { card, fit };
+      });
+      scored.forEach(({ card, fit }) => {
+        const note = card.querySelector(".fit-note");
+        if (!active || !fit) {
+          delete card.dataset.fitBest;
+          if (note) { note.hidden = true; note.textContent = ""; }
+          return;
+        }
+        if (fit.score === bestScore) card.dataset.fitBest = "true";
+        else delete card.dataset.fitBest;
+        if (note) {
+          note.textContent = fit.summary;
+          note.hidden = false;
+        }
+      });
+    }
+    if (roomArticle && roomFitEl) {
+      if (!active) {
+        roomFitEl.hidden = true;
+        if (roomAlignBtn) roomAlignBtn.hidden = true;
+      } else {
+        let profile = DEFAULT_GRADIENT;
+        try { profile = JSON.parse(roomArticle.dataset.gradient || "{}"); } catch {}
+        const fit = gradientFit(dial, profile);
+        roomFitEl.textContent = "Against your dial: " + fit.summary;
+        roomFitEl.hidden = false;
+        if (roomAlignBtn) roomAlignBtn.hidden = false;
+      }
+    }
+  };
+
+  if (tuneDrawer) {
+    const readDialFromInputs = () => {
+      const next = {};
+      tuneDrawer.querySelectorAll("input[data-gradient-axis]").forEach((input) => {
+        next[input.dataset.gradientAxis] = clampGradientValue(input.value);
+      });
+      return normalizeGradient(next);
+    };
+    tuneDrawer.querySelectorAll("input[data-gradient-axis]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const dial = readDialFromInputs();
+        saveRoomState({ gradient: dial });
+        paintGradientReflections(dial);
+      });
+    });
+    tuneDrawer.querySelectorAll("[data-gradient-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = GRADIENT_PRESETS[btn.dataset.gradientPreset];
+        if (!preset) return;
+        const dial = normalizeGradient(preset.values);
+        saveRoomState({ gradient: dial });
+        paintGradientReflections(dial);
+      });
+    });
+    document.getElementById("gradient-clear")?.addEventListener("click", () => {
+      delete slotState.gradient;
+      try { localStorage.setItem(ROOM_KEY, JSON.stringify(slotState)); } catch {}
+      paintGradientReflections(null);
+    });
+  }
+
+  if (roomAlignBtn) {
+    roomAlignBtn.addEventListener("click", () => {
+      const dial = slotState.gradient;
+      if (!dial) return;
+      slotsAligned = !slotsAligned;
+      roomAlignBtn.setAttribute("aria-pressed", String(slotsAligned));
+      roomAlignBtn.textContent = slotsAligned ? "Restore today's words" : "Align sensory words to my dial";
+      document.querySelectorAll(".word-slot[data-slot]").forEach((btn) => {
+        const key = (btn.dataset.slot || "").toLowerCase();
+        if (key === "honorific") return;
+        if (!slotsAligned) {
+          const orig = defaultSlotWords.get(btn);
+          if (orig) btn.textContent = orig;
+          return;
+        }
+        const choices = (btn.dataset.choices || "").split("|").filter(Boolean);
+        const picked = pickSlotForGradient(btn.dataset.slot, choices, dial);
+        if (picked) btn.textContent = picked;
+      });
+    });
+  }
+  paintGradientReflections(slotState.gradient || null);
 
   /* 5. Interactive "Words this piece keeps" -> locate and pulse phrase right in the prose without breaking .word-slot buttons. */
   const escapeRe = (s) => s.replace(/[.*+?^$\{\}()|[\\]\\\\]/g, "\\\\$&");
@@ -781,7 +710,8 @@ const APP_JS = `(() => {
     btn.addEventListener("click", () => {
       prose.querySelectorAll("mark.prose-echo").forEach((m) => m.replaceWith(document.createTextNode(m.textContent)));
       const re = new RegExp(escapeRe(phrase), "i");
-      for (const p of paras) {
+      const targets = [...paras, ...prose.querySelectorAll(".beat-note p")];
+      for (const p of targets) {
         const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
         let node;
         let matched = false;
@@ -799,6 +729,8 @@ const APP_JS = `(() => {
           break;
         }
         if (matched) {
+          const note = p.closest("details.beat-note");
+          if (note) note.open = true;
           p.scrollIntoView({ behavior: document.documentElement.dataset.move === "still" ? "auto" : "smooth", block: "center" });
           break;
         }
@@ -873,7 +805,13 @@ const APP_JS = `(() => {
     if (config.pauseMs) timedBaseOverride = config.pauseMs;
     if (config.scale) setScale(config.scale);
     if (Object.keys(config.words).length) paintSlots(config.words);
+    if (config.gradient && Object.keys(config.gradient).length) {
+      const merged = normalizeGradient({ ...(slotState.gradient || DEFAULT_GRADIENT), ...config.gradient });
+      paintGradientReflections(merged);
+      if (persist) saveRoomState({ gradient: merged });
+    }
     if (config.focus === "voices" && voicesBtn && prose && !prose.classList.contains("is-voices")) voicesBtn.click();
+    if (config.focus === "craft" && craftBtn && prose && !prose.classList.contains("is-craft")) craftBtn.click();
     if (config.focus === "breath" && focusBtn && paras.length && focusedIdx < 0) { focusedIdx = 0; paintFocus(); }
     if (config.focus === "full" && focusBtn && focusedIdx >= 0) { focusedIdx = -1; paintFocus(); }
     if (persist) saveRoomState({ spw: src, words: { ...(slotState.words || {}), ...config.words } });
@@ -985,12 +923,9 @@ const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <circle cx="16" cy="16" r="2" fill="#d85a73"/>
 </svg>`;
 
-function dayIndex(now = Date.now()) {
-  return Math.floor(now / 86400000);
-}
-
-function featuredStory(now) {
-  return STORIES[dayIndex(now) % STORIES.length];
+/* The reader's day leads: it turns at their own midnight (flux.js). */
+function featuredStory(clock) {
+  return STORIES[clock.day % STORIES.length];
 }
 
 function storyBySlug(slug) {
@@ -1058,13 +993,13 @@ function settleLine(prefs) {
   return parts.join(", ");
 }
 
-function leadStory(now, prefs, mood = "") {
+function leadStory(clock, prefs, mood = "") {
   const target = mood && Object.hasOwn(REGISTER, mood) ? mood : prefs.pace;
   if (Object.hasOwn(REGISTER, target)) {
     const own = STORIES.filter((s) => s.register === target);
-    if (own.length) return own[dayIndex(now) % own.length];
+    if (own.length) return own[clock.day % own.length];
   }
-  return featuredStory(now);
+  return featuredStory(clock);
 }
 
 function plainSlotText(str) {
@@ -1133,8 +1068,9 @@ function registerOf(story) {
 }
 
 /* brief: the page head already said register and length; only say who, who it fits, and what. */
-function renderMeta(story, { brief = false } = {}) {
+function renderMeta(story, { brief = false, where = false } = {}) {
   const reg = registerOf(story);
+  const place = where && ROOM_WORLD[story.slug]?.where;
   const head = brief
     ? ""
     : `<dt>Pace</dt><dd><span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> · ${escapeHtml(reg.promise)}</dd>
@@ -1144,6 +1080,7 @@ function renderMeta(story, { brief = false } = {}) {
     : "";
   return `<dl class="meta">
     ${head}
+    ${place ? `<dt>Where</dt><dd>${escapeHtml(place)}</dd>` : ""}
     ${story.audience ? `<dt>Room</dt><dd>${escapeHtml(story.audience)}</dd>` : ""}
     ${story.pairing ? `<dt>With</dt><dd>${escapeHtml(story.pairing)}</dd>` : ""}
     ${tags}
@@ -1189,7 +1126,9 @@ function renderKeeps(story) {
   </section>`;
 }
 
-function renderInlineSlots(raw) {
+/* A dotted phrase starts on today's word (flux.js todaysWords) when it is one
+   of its choices, else on the first; a tap still turns it. */
+function renderInlineSlots(raw, words = {}) {
   const src = String(raw);
   const re = /\{slot:([a-zA-Z0-9_-]+)\|([^}]+)\}/g;
   let out = "";
@@ -1199,7 +1138,7 @@ function renderInlineSlots(raw) {
     out += escapeHtml(src.slice(last, m.index));
     const slotName = m[1];
     const choices = m[2].split("|").filter(Boolean);
-    const first = choices[0] || "";
+    const first = choices.includes(words[slotName]) ? words[slotName] : choices[0] || "";
     out += `<button type="button" class="word-slot" data-slot="${escapeHtml(slotName)}" data-choices="${escapeHtml(choices.join("|"))}" title="Tap to change wording">${escapeHtml(first)}</button>`;
     last = re.lastIndex;
   }
@@ -1207,20 +1146,101 @@ function renderInlineSlots(raw) {
   return out;
 }
 
-function renderParagraphs(lines) {
+function renderParagraphs(lines, words = {}) {
   return lines
-    .map((item) => {
-      if (typeof item === "string") return `<p>${renderInlineSlots(item)}</p>`;
-      const text = `<p>${renderInlineSlots(item.text)}</p>`;
-      if (!item.beat) return text;
-      const kind = item.beat.kind === "sharpen" ? "sharpen" : "linger";
-      const glyph = kind === "sharpen" ? "!" : "~";
-      return `<div class="beat-wrap">${text}<details class="beat-note beat-${kind}" data-beat-kind="${kind}">
+    .map((item, idx) => {
+      const num = idx + 1;
+      if (typeof item === "string") return `<p id="beat-${num}">${renderInlineSlots(item, words)}</p>`;
+      const phase = item.phase || "";
+      const phaseAttr = phase ? ` data-phase="${escapeHtml(phase)}"` : "";
+      const text = `<p id="beat-${num}"${phaseAttr}>${renderInlineSlots(item.text, words)}</p>`;
+      const craft = item.craft
+        ? `<aside class="craft-gloss" aria-label="Craft note for beat ${num}"><span class="craft-phase">${escapeHtml(phase || `beat ${num}`)}</span>${item.sense ? ` <span class="craft-sense">${escapeHtml(item.sense)}</span>` : ""}<span class="craft-line">${escapeHtml(item.craft)}</span></aside>`
+        : "";
+      let note = "";
+      if (item.beat) {
+        const kind = item.beat.kind === "sharpen" ? "sharpen" : "linger";
+        const glyph = kind === "sharpen" ? "!" : "~";
+        note = `<details class="beat-note beat-${kind}" data-beat-kind="${kind}">
         <summary><span class="beat-glyph" aria-hidden="true">${glyph}</span> <span class="beat-label">${escapeHtml(item.beat.label)}</span></summary>
-        <p>${renderInlineSlots(item.beat.alt)}</p>
-      </details></div>`;
+        <p>${renderInlineSlots(item.beat.alt, words)}</p>
+      </details>`;
+      }
+      if (!note && !craft) return text;
+      return `<div class="beat-wrap"${phaseAttr}>${text}${craft}${note}</div>`;
     })
     .join("");
+}
+
+function renderGradientBars(gradient = DEFAULT_GRADIENT) {
+  const rows = GRADIENTS.map((g) => {
+    const val = gradient?.[g.key] ?? DEFAULT_GRADIENT[g.key];
+    return `<li><span class="gbar-label">${escapeHtml(g.name)}</span><span class="gbar-track" aria-hidden="true"><span class="gbar-fill" style="width:${val}%"></span></span><span class="gbar-word">${escapeHtml(stationWord(g.key, val))}</span></li>`;
+  }).join("");
+  return `<ul class="gradient-bars" aria-label="Preference gradient profile">${rows}</ul>`;
+}
+
+function renderGradientSignature(gradient = DEFAULT_GRADIENT) {
+  const picks = ["tempo", "pressure", "voice", "edge"]
+    .map((key) => `${stationWord(key, gradient?.[key] ?? 50)}`)
+    .join(" · ");
+  return `<p class="gradient-sig">${escapeHtml(picks)}</p>`;
+}
+
+function renderGradientTuner() {
+  const presets = Object.entries(GRADIENT_PRESETS)
+    .map(
+      ([key, preset]) =>
+        `<button type="button" class="focus-toggle" data-gradient-preset="${escapeHtml(key)}" title="${escapeHtml(preset.note)}">${escapeHtml(preset.label)}</button>`
+    )
+    .join("");
+  const sliders = GRADIENTS.map(
+    (g) => `<div class="tune-axis">
+      <div class="tune-head">
+        <label for="tune-${escapeHtml(g.key)}">${escapeHtml(g.name)}</label>
+        <output for="tune-${escapeHtml(g.key)}" data-gradient-out="${escapeHtml(g.key)}">${escapeHtml(stationWord(g.key, DEFAULT_GRADIENT[g.key]))}</output>
+      </div>
+      <input type="range" id="tune-${escapeHtml(g.key)}" min="0" max="100" step="2" value="${DEFAULT_GRADIENT[g.key]}" data-gradient-axis="${escapeHtml(g.key)}" aria-label="${escapeHtml(g.name)} gradient from ${escapeHtml(g.low)} to ${escapeHtml(g.high)}">
+      <div class="tune-poles"><span>${escapeHtml(g.low)}</span><span>${escapeHtml(g.high)}</span></div>
+    </div>`
+  ).join("");
+  return `<details class="tune-drawer" id="tune-drawer">
+    <summary>Tune by gradient <span class="tune-summary-state" id="tune-summary-state">neutral</span></summary>
+    <p class="note">Six continuums instead of binary tags. Dial where you want the room to sit—kept only on this device, cleared in one tap, never sent anywhere.</p>
+    <div class="tune-presets">
+      ${presets}
+      <button type="button" class="focus-toggle" id="gradient-clear">Clear tuning</button>
+    </div>
+    <div class="tune-grid">${sliders}</div>
+  </details>`;
+}
+
+function renderCraftDrawer(story, mood = "") {
+  const critique = story.critique;
+  const contrast = critique?.contrast ? storyBySlug(critique.contrast.slug) : null;
+  const arcRows = (story.body || [])
+    .map((item, idx) => {
+      if (typeof item === "string" || !item.phase) return "";
+      return `<li><a class="arc-link" href="#beat-${idx + 1}"><span class="craft-phase">${escapeHtml(item.phase)}</span></a>${item.sense ? ` <span class="craft-sense">${escapeHtml(item.sense)}</span>` : ""}${item.craft ? ` — ${escapeHtml(item.craft)}` : ""}</li>`;
+    })
+    .filter(Boolean)
+    .join("");
+  return `<details class="craft-drawer" id="craft-drawer">
+    <summary>Craft &amp; critique lens <span class="note">· for authors &amp; close readers</span></summary>
+    <div class="craft-body">
+      <h3 class="kicker">Gradient signature</h3>
+      ${renderGradientBars(story.gradient)}
+      ${critique ? `<h3 class="kicker">Critical read</h3>
+      <dl class="shot-notes">
+        <dt>Engine</dt><dd>${escapeHtml(critique.engine)}</dd>
+        <dt>Risk</dt><dd>${escapeHtml(critique.risk)}</dd>
+        <dt>Test</dt><dd>${escapeHtml(critique.test)}</dd>
+        ${contrast ? `<dt>Contrast</dt><dd>${escapeHtml(critique.contrast.note)} <a class="read-link" href="${storyHref(contrast.slug, mood)}">${escapeHtml(contrast.title)} →</a></dd>` : ""}
+      </dl>` : ""}
+      ${arcRows ? `<h3 class="kicker">Somatic arc</h3><ol class="arc-list">${arcRows}</ol>` : ""}
+      <p class="note"><a class="read-link" href="/lexicon/">Open the fantasy lexicon &amp; workshop questions →</a></p>
+    </div>
+  </details>`;
 }
 
 function moodSuffix(mood) {
@@ -1231,11 +1251,14 @@ function storyHref(slug, mood) {
   return `/${slug}/${moodSuffix(mood)}`;
 }
 
-function corridorNav(currentSlug, mood) {
+/* A door is lit in the parts of the day it belongs to (building.js), by the
+   reader's own hour; the dot says so to the eye and the words to a reader. */
+function corridorNav(currentSlug, mood, clock = null) {
   const doors = STORIES.map((story, index) => {
     const reg = registerOf(story);
     const here = story.slug === currentSlug;
-    return `<a class="corridor-door" href="${storyHref(story.slug, mood)}" data-register="${escapeHtml(reg.name)}"${here ? ' aria-current="page"' : ""}><span class="corridor-index">${index + 1}</span> <span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> <span class="corridor-title">${escapeHtml(story.title)}</span></a>`;
+    const lit = clock && isLit(ROOM_WORLD[story.slug], clock.band);
+    return `<a class="corridor-door" href="${storyHref(story.slug, mood)}" data-register="${escapeHtml(reg.name)}"${lit ? ' data-lit="true"' : ""}${here ? ' aria-current="page"' : ""}><span class="corridor-index">${index + 1}</span> <span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> <span class="corridor-title">${escapeHtml(story.title)}</span>${lit ? '<span class="corridor-lit"><span class="hidden-words">, lit now</span></span>' : ""}</a>`;
   }).join("");
   return `<nav class="corridor" aria-label="The four rooms">${doors}</nav>`;
 }
@@ -1262,11 +1285,14 @@ function renderEditorialShot(story, { showLink = false, mood = "" } = {}) {
 function renderStoryCard(story, { today = false, mood = "" } = {}) {
   const reg = registerOf(story);
   const href = storyHref(story.slug, mood);
-  return `<article class="card card-${escapeHtml(reg.name)}${today ? " card-today" : " card-row"}" data-register="${escapeHtml(reg.name)}">
+  const gradAttr = story.gradient ? ` data-gradient="${escapeHtml(JSON.stringify(story.gradient))}"` : "";
+  return `<article class="card card-${escapeHtml(reg.name)}${today ? " card-today" : " card-row"}" data-register="${escapeHtml(reg.name)}"${gradAttr}>
   <p class="kicker"><span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> · ${escapeHtml(reg.promise)} · <span data-words="${wordCount(story)}">${escapeHtml(readLength(story))}</span></p>
   <h3 class="card-title"><a href="${href}">${escapeHtml(story.title)}</a></h3>
   <p class="card-kicker">${escapeHtml(story.kicker)}</p>
   <p class="card-summary">${escapeHtml(story.summary)}</p>
+  ${story.gradient ? renderGradientSignature(story.gradient) : ""}
+  <p class="fit-note" data-fit-for="${escapeHtml(story.slug)}" hidden></p>
   ${renderMeta(story, { brief: !today })}
   <p class="cta-row">${today
     ? `<a class="cta" href="${href}">Enter the room <span aria-hidden="true">→</span></a>`
@@ -1274,7 +1300,7 @@ function renderStoryCard(story, { today = false, mood = "" } = {}) {
 </article>`;
 }
 
-function layout({ title, description, canonical, body, crumb = "", prefs = SETTLE_DEFAULT, mood = "", carry, slug = "" }) {
+function layout({ title, description, canonical, body, crumb = "", prefs = SETTLE_DEFAULT, mood = "", carry, slug = "", clock = null }) {
   const current = (name) => (crumb === name ? ' aria-current="page"' : "");
   const carried = carry === undefined ? mood : carry;
   const moodAttr = mood && Object.hasOwn(REGISTER, mood) ? ` data-mood-tint="${escapeHtml(mood)}"` : "";
@@ -1388,6 +1414,13 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .corridor { display: flex; gap: .35rem; overflow-x: auto; margin: 0; padding: .35rem 0 .55rem; border-bottom: 1px solid var(--line); }
     .corridor-door { display: inline-flex; align-items: center; gap: .35rem; min-height: var(--touch); padding: 0 .55rem; flex: 0 0 auto; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
     .corridor-door[aria-current="page"] { color: var(--fg); border-bottom-color: var(--room-accent); }
+    /* relative: the hidden words inside stay in the scroller, not past the page's edge. */
+    .corridor-lit { position: relative; width: .4rem; height: .4rem; border-radius: 50%; flex: none; background: currentColor; box-shadow: 0 0 .45rem currentColor; }
+    .corridor-door[data-register="slow"] .corridor-lit { color: var(--slow); }
+    .corridor-door[data-register="dirty"] .corridor-lit { color: var(--dirty); }
+    .corridor-door[data-register="warm"] .corridor-lit { color: var(--warm); }
+    .corridor-door[data-register="sharp"] .corridor-lit { color: var(--sharp); }
+    .hidden-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .corridor-index { font-size: .75rem; font-variant-numeric: tabular-nums; }
     .corridor-title { font-size: .92rem; }
     .room-dial { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem; margin: 1.1rem 0 .4rem; border-bottom: 1px solid var(--line); }
@@ -1462,13 +1495,24 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .scene-stage .stage-link { display: inline-flex; align-items: center; min-height: var(--touch); padding-right: .35rem; font-weight: 600; font-size: .84rem; text-decoration: none; color: var(--fg); }
     .scene-stage .stage-link:hover { color: var(--room-accent); text-decoration: underline; text-underline-offset: .25em; }
     .breath-count { font: 600 .78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--room-accent); }
-    .prose { font-size: 1.14rem; line-height: 1.78; max-width: 35rem; }
-    .prose > p, .beat-wrap > p { margin: 0 0 1.35rem; }
-    .prose > p:first-of-type::first-letter { font-size: 3.05em; line-height: .82; float: left; padding: .08em .18em 0 0; color: var(--room-accent); font-style: normal; }
-    .prose.is-focused > p, .prose.is-focused .beat-wrap > p { opacity: .22; cursor: pointer; transition: opacity .25s ease; }
+    .prose { font-size: 1.14rem; line-height: 1.8; max-width: 35rem; }
+    .prose > p, .beat-wrap > p { margin: 0 0 1.4rem; }
+    .prose > p:first-of-type::first-letter,
+    .prose > .beat-wrap:first-child > p:first-of-type::first-letter { font-size: 3.05em; line-height: .82; float: left; padding: .08em .18em 0 0; color: var(--room-accent); font-style: normal; }
+    .prose.is-focused > p, .prose.is-focused .beat-wrap > p:first-of-type { opacity: .22; cursor: pointer; transition: opacity .25s ease; }
     .prose.is-focused > p.is-lit, .prose.is-focused .beat-wrap > p.is-lit { opacity: 1; }
+    .prose.is-focused .beat-wrap:not(:has(> p.is-lit)) .beat-note,
+    .prose.is-focused .beat-wrap:not(:has(> p.is-lit)) .craft-gloss { opacity: .22; transition: opacity .25s ease; }
     .prose.is-voices > p:not(.has-voice), .prose.is-voices .beat-wrap > p:not(.has-voice) { opacity: .34; transition: opacity .25s ease; }
+    .prose.is-voices .beat-wrap:not(:has(> p.has-voice)) .beat-note { opacity: .34; transition: opacity .25s ease; }
     .prose.is-voices > p.has-voice, .prose.is-voices .beat-wrap > p.has-voice { opacity: 1; border-left: 1.5px solid color-mix(in oklab, var(--room-accent) 55%, transparent); padding-left: .95rem; }
+    .timed-bar[data-held="true"] { border-color: var(--room-accent); }
+    .timed-bar[data-held="true"] .timed-fill { opacity: .55; }
+    .craft-gloss { display: none; margin: -.55rem 0 .85rem; padding: .45rem .8rem; border-left: 1.5px solid color-mix(in oklab, var(--room-accent) 42%, transparent); font: .84rem/1.55 ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
+    .prose.is-craft .craft-gloss { display: block; }
+    .craft-phase { display: inline-block; text-transform: uppercase; letter-spacing: .1em; font: 600 .68rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--room-accent); margin-right: .45rem; }
+    .craft-sense { font-style: italic; color: color-mix(in oklab, var(--fg) 72%, var(--muted)); margin-right: .45rem; }
+    .craft-line { display: block; margin-top: .2rem; color: color-mix(in oklab, var(--fg) 84%, var(--muted)); }
 
     /* Inline margin beats (~ linger / ! sharpen) */
     .beat-wrap { margin: 0 0 1.35rem; }
@@ -1512,7 +1556,8 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     @media (prefers-reduced-motion: reduce) { .shift > span { transition: none; } }
     html[data-type="larger"] { font-size: 118%; }
     html[data-type="larger"] body { line-height: 1.72; }
-    html[data-move="still"] .prose > p:first-of-type::first-letter { font-size: inherit; float: none; padding: 0; color: inherit; line-height: inherit; }
+    html[data-move="still"] .prose > p:first-of-type::first-letter,
+    html[data-move="still"] .prose > .beat-wrap:first-child > p:first-of-type::first-letter { font-size: inherit; float: none; padding: 0; color: inherit; line-height: inherit; }
     html[data-move="still"] .shift > span { transition: none; }
     html[data-move="still"] body { background: var(--bg); }
     .settle fieldset { border: 1px solid var(--line); border-radius: .55rem; padding: .8rem 1.05rem .55rem; margin: 0 0 1.1rem; background: var(--panel); }
@@ -1527,6 +1572,26 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .keeps { margin: 2rem 0 0; border-top: 1px dashed var(--line); padding-top: 1.1rem; }
     .keeps ul { margin: 0; padding-left: 1.1rem; columns: 2 12rem; column-gap: 1.75rem; }
     .keeps li { margin: .2rem 0; break-inside: avoid; }
+    /* The building: the hour through each door, and what came after. */
+    .band-line { font-style: italic; margin: .35rem 0 .7rem; color: color-mix(in oklab, var(--fg) 88%, var(--muted)); }
+    .doors-now { list-style: none; margin: 0; padding: 0; }
+    .doors-now li { border-top: 1px solid var(--line); padding: .65rem 0 .4rem; }
+    .doors-now p { margin: 0; }
+    .door-where, .through-band, .crossing-head { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .68rem; }
+    .doors-now li[data-register="slow"] .door-lit { color: var(--slow); }
+    .doors-now li[data-register="dirty"] .door-lit { color: var(--dirty); }
+    .doors-now li[data-register="warm"] .door-lit { color: var(--warm); }
+    .doors-now li[data-register="sharp"] .door-lit { color: var(--sharp); }
+    .door-line { margin-top: .2rem; line-height: 1.6; }
+    .door-line .read-link { white-space: nowrap; }
+    .through { margin: .85rem 0 0; line-height: 1.6; font-size: .92rem; }
+    .through-band { margin-right: .35rem; }
+    .through-when { color: var(--muted); }
+    .afterward { margin: 2rem 0 0; border-top: 1px solid var(--line); padding-top: 1.15rem; }
+    .afterward-text { margin: .45rem 0 0; line-height: 1.72; font-size: 1.04rem; }
+    .crossing { margin: 1.1rem 0 0; padding-left: .8rem; border-left: 2px solid var(--line); line-height: 1.6; }
+    .crossing-head { display: block; margin-bottom: .15rem; }
+    .afterward .note { margin-top: .9rem; font-size: .84rem; }
     /* Tactile transitions */
     .card-today, .registers li, .linger-item summary, .keeps li, .beat-note {
       transition: transform 140ms ease, border-color 200ms ease, background-color 200ms ease;
@@ -1635,7 +1700,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .spw-status[data-valid="false"] { color: var(--dirty); }
 
     .pwa-note { margin: .5rem 0 0; }
-    @media (pointer: coarse) { .focus-toggle, .keep-jump, .end-btn, .beat-note summary, .spw-door, .dial-pill, .corridor-door { min-height: 44px; } }
+    @media (pointer: coarse) { .focus-toggle, .keep-jump, .end-btn, .beat-note summary, .tune-drawer summary, .craft-drawer summary, .spw-door, .dial-pill, .corridor-door { min-height: 44px; } }
     html[data-move="still"] *, html[data-move="still"] *::before, html[data-move="still"] *::after { transition: none !important; transform: none !important; animation: none !important; }
     @media (prefers-reduced-motion: reduce) {
       .card-today, .registers li, .linger-item summary, .keeps li, .text-scale-badge, .prose > p, .beat-wrap > p, .dial-pill, .tease-shot, .word-slot, body { transition: none; transform: none !important; animation: none !important; }
@@ -1670,8 +1735,66 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .path-choices summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .path-memory { margin-block-start: 1rem; }
     .path-memory label { display: flex; align-items: baseline; gap: .5rem; }
+
+    /* Preference gradient tuner, somatic craft drawer, and fantasy lexicon */
+    html[data-gradient-tuned="true"] body {
+      background:
+        radial-gradient(ellipse 68% 36% at 80% -6%, color-mix(in oklab, var(--room-accent) calc(12% + var(--dial-pressure, 0) * 5%), transparent), transparent 64%),
+        radial-gradient(ellipse 58% 42% at 15% 18%, color-mix(in oklab, var(--warm) calc(7% + var(--dial-warmth, 0) * 6%), transparent), transparent 70%),
+        var(--bg);
+    }
+    .tune-drawer, .craft-drawer {
+      margin: 1rem 0 0; border: 1px solid var(--line); border-radius: .5rem; padding: .65rem .95rem;
+      background: color-mix(in oklab, var(--panel) 88%, var(--bg));
+    }
+    .craft-drawer { margin-top: 2rem; }
+    .tune-drawer summary, .craft-drawer summary {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; min-height: var(--touch);
+      cursor: pointer; font: 500 .84rem/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--fg); list-style: none;
+    }
+    .tune-drawer summary::-webkit-details-marker, .craft-drawer summary::-webkit-details-marker { display: none; }
+    .tune-drawer summary::before, .craft-drawer summary::before { content: "◦"; color: var(--room-accent); font-size: .95em; }
+    .tune-drawer[open] summary::before, .craft-drawer[open] summary::before { content: "●"; }
+    .tune-summary-state { margin-left: auto; font: 500 .74rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--room-accent); }
+    .tune-presets { display: flex; flex-wrap: wrap; gap: .35rem; margin: .55rem 0 .85rem; }
+    .tune-grid { display: grid; gap: .8rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); padding-bottom: .35rem; }
+    .tune-axis { display: grid; gap: .18rem; }
+    .tune-head { display: flex; justify-content: space-between; align-items: baseline; font: .82rem/1.3 ui-sans-serif, system-ui, sans-serif; }
+    .tune-head label { color: var(--fg); font-weight: 500; }
+    .tune-head output { font: 600 .74rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--room-accent); }
+    .tune-axis input[type="range"] { width: 100%; min-height: 36px; accent-color: var(--room-accent); cursor: pointer; }
+    .tune-poles { display: flex; justify-content: space-between; font: .72rem/1.2 ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
+    .gradient-sig { margin: .35rem 0 .45rem; font: .74rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; color: var(--muted); }
+    .fit-note { margin: .45rem 0 .55rem; padding: .35rem .7rem; border-left: 2px solid var(--room-accent); font: .84rem/1.5 ui-sans-serif, system-ui, sans-serif; color: color-mix(in oklab, var(--fg) 90%, var(--room-accent)); }
+    .fit-note[hidden] { display: none; }
+    .card[data-fit-best="true"] { border-color: color-mix(in oklab, var(--room-accent) 55%, transparent); }
+    .card-row[data-fit-best="true"] { border-top-color: var(--room-accent); }
+    .room-fit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; margin-top: .55rem; }
+    .room-fit-bar .fit-note { margin: 0; flex: 1 1 16rem; }
+    .timed-actions { display: flex; flex-wrap: wrap; gap: .4rem; justify-self: end; }
+    .gradient-bars { list-style: none; margin: .4rem 0 1.1rem; padding: 0; display: grid; gap: .42rem; }
+    .gradient-bars li { display: grid; grid-template-columns: 4.8rem 1fr 5.5rem; align-items: center; gap: .65rem; font: .8rem/1.3 ui-sans-serif, system-ui, sans-serif; }
+    .gbar-label { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .68rem; }
+    .gbar-track { height: 3px; border-radius: 999px; background: color-mix(in oklab, var(--line) 80%, transparent); overflow: hidden; }
+    .gbar-fill { display: block; height: 100%; background: var(--room-accent); border-radius: 999px; }
+    .gbar-word { font: 500 .74rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg); text-align: right; }
+    .craft-body { padding-top: .55rem; }
+    .craft-body .kicker { margin-top: 1.05rem; }
+    .craft-body .kicker:first-child { margin-top: .25rem; }
+    .arc-list { margin: .4rem 0 1rem; padding-left: 1.25rem; font: .88rem/1.6 ui-sans-serif, system-ui, sans-serif; color: color-mix(in oklab, var(--fg) 88%, var(--muted)); }
+    .arc-list li { margin: .45rem 0; }
+    .arc-link { text-decoration: none; }
+    .arc-link:hover .craft-phase { text-decoration: underline; }
+    .lexicon-grid { display: grid; gap: 1rem; margin: .5rem 0 0; }
+    .lexicon-card { border-top: 1px solid var(--line); padding: .9rem 0 .25rem; }
+    .lexicon-card h3 { font-size: 1.22rem; margin-bottom: .3rem; }
+    .station-row { display: flex; flex-wrap: wrap; gap: .35rem .55rem; margin: .45rem 0 .65rem; padding: 0; list-style: none; font: .78rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .station-row li { padding: .22rem .5rem; border: 1px solid var(--line); border-radius: .3rem; color: var(--fg); background: var(--panel); }
+    .lexicon-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .65rem; }
+    .lexicon-list li { padding-left: .8rem; border-left: 1.5px solid var(--line); }
+    .lexicon-phrase { font-style: italic; color: var(--fg); }
     @media print {
-      body > header, body > footer, .before, .next, .cta-row, .room-dial, .corridor, .beat-note, .timed-bar, .shot-btn { display: none; }
+      body > header, body > footer, .before, .next, .cta-row, .room-dial, .corridor, .beat-note, .timed-bar, .shot-btn, .tune-drawer { display: none; }
       body { background: #fff; color: #000; }
       h1, h2, h3, a { color: #000; }
     }
@@ -1685,13 +1808,14 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
       <a class="wordmark" href="/" aria-label="smut.today home"><b>smut</b>.today</a>
       <nav aria-label="Site">
         <a href="/"${current("home")}>Today</a>
+        <a href="/lexicon/"${current("lexicon")}>Lexicon</a>
         <a href="/to-you/"${current("letter")}>The letter</a>
         <a href="/pitches/"${current("pitches")}>The shelf</a>
         <a href="/settle/"${current("settle")}>Settle in</a>
         <a class="leave" href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">Leave</a>
       </nav>
     </div>
-    ${corridorNav(slug, carried)}
+    ${corridorNav(slug, carried, clock)}
   </header>
   <main id="main">
     ${body}
@@ -1700,6 +1824,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     <p>For adults. Everyone in these pieces is grown and says yes. No ads, no accounts, nothing watching you read. <a href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">Leave</a> whenever you like; the door does not lock behind you.</p>
     <nav aria-label="Footer">
       <a href="/">Today</a>
+      <a href="/lexicon/">Lexicon</a>
       <a href="/to-you/">The letter</a>
       <a href="/pitches/">The shelf</a>
       <a href="/settle/">Settle in</a>
@@ -1721,6 +1846,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
         <button type="button" class="focus-toggle" data-spw-preset="circle">Writing circle</button>
         <button type="button" class="focus-toggle" data-spw-preset="urgent">Urgent cadence</button>
         <button type="button" class="focus-toggle" data-spw-preset="protocol">Strict protocol</button>
+        <button type="button" class="focus-toggle" data-spw-preset="craft">Craft &amp; tune</button>
       </div>
       <div class="spw-editor">
         <pre class="spw-hl" id="spw-hl" aria-hidden="true">${highlightSpw(DEFAULT_SPW_PRESETS.couple)}</pre>
@@ -1737,9 +1863,55 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
 </html>`;
 }
 
-function renderIndex(now, prefs, mood = "") {
+/* The building at the reader's hour: the corridor's line for this part of the
+   day, then what shows through each door, lit or not. Front page. */
+function renderHour(clock, mood = "") {
+  const doors = STORIES.map((story) => {
+    const world = ROOM_WORLD[story.slug];
+    if (!world) return "";
+    const reg = registerOf(story);
+    const lit = isLit(world, clock.band);
+    return `<li data-register="${escapeHtml(reg.name)}"${lit ? ' data-lit="true"' : ""}>
+      <p class="door-where">${escapeHtml(world.where)}${lit ? ' · <span class="door-lit">lit now</span>' : ""}</p>
+      <p class="door-line">${escapeHtml(world.atHour[clock.band])} <a class="read-link" href="${storyHref(story.slug, mood)}">${escapeHtml(story.title)} <span aria-hidden="true">→</span></a></p>
+    </li>`;
+  }).join("");
+  return `<section aria-labelledby="hour-title">
+  <h2 id="hour-title" class="kicker">Through the doors · ${escapeHtml(clock.band)}</h2>
+  <p class="band-line">${escapeHtml(BAND_LINES[clock.band])}</p>
+  <ul class="doors-now">${doors}</ul>
+  <p class="note">The doors follow your hour and the afterwards your day. The hour is read from roughly where you are, each visit, and kept nowhere.</p>
+</section>`;
+}
+
+/* Through this room's door at the reader's hour, and when it is lit. */
+function renderThrough(story, clock) {
+  const world = ROOM_WORLD[story.slug];
+  if (!world) return "";
+  const when = isLit(world, clock.band) ? "Its door is lit now." : `Its door is lit ${world.lit.map((band) => BAND_WHEN[band]).join(" and ")}.`;
+  return `<p class="through"><span class="through-band">${escapeHtml(clock.band)}</span> ${escapeHtml(world.atHour[clock.band])} <span class="through-when">${escapeHtml(when)}</span></p>`;
+}
+
+/* After the scene: what happened once it was over (one of three, by the
+   reader's day), and a neighbor glimpsed from this room, with the way to
+   their door. The scene itself never changes. */
+function renderAfter(story, clock, mood = "") {
+  const world = ROOM_WORLD[story.slug];
+  if (!world) return "";
+  const after = pickOf(world.afterward, clock.date, `${story.slug}:afterward`);
+  const crossing = pickOf(world.crossings, clock.date, `${story.slug}:crossing`);
+  const neighbor = crossing && storyBySlug(crossing.to);
+  return `<section class="afterward" aria-labelledby="afterward-title">
+    <h2 id="afterward-title" class="kicker">Afterward</h2>
+    <p class="afterward-text">${escapeHtml(after)}</p>
+    ${neighbor ? `<p class="crossing"><span class="crossing-head">In passing</span> ${escapeHtml(crossing.line)} <a class="read-link" href="${storyHref(neighbor.slug, mood)}">${escapeHtml(neighbor.title)} <span aria-hidden="true">→</span></a></p>` : ""}
+    <p class="note">Tomorrow, another afterward and someone else in passing. The scene stays as it is.</p>
+  </section>`;
+}
+
+function renderIndex(clock, prefs, mood = "") {
   const activeMood = mood && Object.hasOwn(REGISTER, mood) ? mood : "";
-  const featured = leadStory(now, prefs, activeMood);
+  const featured = leadStory(clock, prefs, activeMood);
   const others = STORIES.filter((s) => s.slug !== featured.slug);
   const settled = isSettled(prefs)
     ? `<p class="settled note">The room remembers: ${escapeHtml(settleLine(prefs))}. <a href="/settle/">Change it</a>, or forget it there.</p>`
@@ -1771,24 +1943,27 @@ function renderIndex(now, prefs, mood = "") {
   return layout({
     prefs,
     mood: activeMood,
+    clock,
     crumb: "home",
     title: "smut.today — four rooms down one corridor",
     description: "Short, explicit fiction for adults across four distinct moods: slow, dirty, warm, and sharp. Transparent tags, timed beat pacing, and discussable teases.",
     canonical: "https://smut.today/",
     body: `<section aria-labelledby="site-title">
   <h1 id="site-title">Something to read with the door shut.</h1>
-  <p class="lede">Four rooms down one corridor: slow restraint, urgent dispatch, domestic warmth, or strict protocol. You know what’s inside before the first line—read solo, share in bed, or dissect the craft.</p>
+  <p class="lede">Four rooms down one corridor, built to study how desire actually moves—for authors shaping a scene, readers critiquing the craft, and anyone tuning a page until it fits their own body.</p>
   <p class="age">18+. If that isn’t you, or this isn’t the night for it, <a href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">leave</a>. Nothing here follows you out.</p>
   <nav class="room-dial" id="room-dial" aria-label="Room mood filter">${dialPills}</nav>
   <p class="note" id="dial-status" aria-live="polite">${activeMood ? `Tuned to ${escapeHtml(activeMood)} — ${escapeHtml(REGISTER[activeMood].audience)}.` : "Showing all four doors in the corridor."}</p>
+  ${renderGradientTuner()}
 </section>
 ${RETURN_PATH}
 <section aria-labelledby="today-title">
-  <h2 id="today-title" class="kicker">${activeMood ? `${escapeHtml(activeMood)} lead` : `Today · ${escapeHtml(new Date(now).toISOString().slice(0, 10))}`}</h2>
+  <h2 id="today-title" class="kicker">${activeMood ? `${escapeHtml(activeMood)} lead` : `Today · ${escapeHtml(clock.date)}`}</h2>
   ${renderStoryCard(featured, { today: true, mood: activeMood })}
-  <p class="murmur">${escapeHtml(murmur(now))}</p>
+  <p class="murmur">${escapeHtml(murmur(clock))}</p>
   ${settled}
 </section>
+${renderHour(clock, activeMood)}
 <section aria-labelledby="registers-title">
   <h2 id="registers-title" class="kicker">Four ways in</h2>
   <ul class="registers">${registers}</ul>
@@ -1806,6 +1981,10 @@ ${RETURN_PATH}
   <h2 id="also-title" class="kicker">Down the hall</h2>
   <div class="also">
     <article class="card">
+      <h3><a href="/lexicon/">A lexicon for fantasy</a></h3>
+      <p class="note">Six preference gradients, seven somatic phases, and the phrases these rooms keep—for authors, critics, and anyone naming what they want.</p>
+    </article>
+    <article class="card">
       <h3><a href="/to-you/">${escapeHtml(LETTER.title)}</a></h3>
       <p class="note">A letter to the person who sits for the drawings. Not smut. Not not.</p>
     </article>
@@ -1818,9 +1997,10 @@ ${RETURN_PATH}
   });
 }
 
-function renderLetter(prefs) {
+function renderLetter(prefs, clock = null) {
   return layout({
     prefs,
+    clock,
     crumb: "letter",
     mood: Object.hasOwn(REGISTER, prefs.pace) ? prefs.pace : "",
     title: `${LETTER.title} — smut.today`,
@@ -1845,7 +2025,7 @@ function renderLetter(prefs) {
   });
 }
 
-function renderPitches(prefs) {
+function renderPitches(prefs, clock = null) {
   const cards = PITCHES.map(
     (p) => `<article class="card">
   <h2>${escapeHtml(p.title)}</h2>
@@ -1855,6 +2035,7 @@ function renderPitches(prefs) {
   ).join("");
   return layout({
     prefs,
+    clock,
     crumb: "pitches",
     mood: Object.hasOwn(REGISTER, prefs.pace) ? prefs.pace : "",
     title: "The shelf — smut.today",
@@ -1872,7 +2053,85 @@ ${cards}
   });
 }
 
-function renderStory(story, prefs, mood = "") {
+function renderLexicon(prefs, clock = null) {
+  const gradientCards = GRADIENTS.map((g) => {
+    const stations = g.stations.map((word) => `<li>${escapeHtml(word)}</li>`).join("");
+    const rooms = [...STORIES]
+      .sort((a, b) => (a.gradient?.[g.key] ?? 50) - (b.gradient?.[g.key] ?? 50))
+      .map((s) => `<a href="/${escapeHtml(s.slug)}/">${escapeHtml(s.title)}</a> <span class="note">(${escapeHtml(stationWord(g.key, s.gradient?.[g.key] ?? 50))})</span>`)
+      .join(" · ");
+    return `<article class="lexicon-card">
+      <p class="kicker">${escapeHtml(g.low)} ↔ ${escapeHtml(g.high)}</p>
+      <h3>${escapeHtml(g.name)}</h3>
+      <ul class="station-row" aria-label="${escapeHtml(g.name)} stations">${stations}</ul>
+      <p>${escapeHtml(g.authorNote)}</p>
+      <p class="note"><strong>Critique test:</strong> ${escapeHtml(g.criticAsk)}</p>
+      <p class="note">Across the corridor: ${rooms}</p>
+    </article>`;
+  }).join("");
+
+  const phaseRows = PHASES.map(
+    (p, idx) => `<li><span class="craft-phase">${idx + 1}. ${escapeHtml(p.label)}</span> ${escapeHtml(p.role)}</li>`
+  ).join("");
+
+  const familyCards = LEXICON_FAMILIES.map((fam) => {
+    const items = fam.entries
+      .map((entry) => {
+        const story = storyBySlug(entry.room);
+        return `<li><span class="lexicon-phrase">“${escapeHtml(entry.phrase)}”</span> — ${escapeHtml(entry.note)}${story ? ` <a class="read-link" href="/${escapeHtml(story.slug)}/">${escapeHtml(story.title)} →</a>` : ""}</li>`;
+      })
+      .join("");
+    return `<article class="lexicon-card">
+      <h3>${escapeHtml(fam.title)}</h3>
+      <p class="note">${escapeHtml(fam.gloss)}</p>
+      <ul class="lexicon-list">${items}</ul>
+    </article>`;
+  }).join("");
+
+  const critiqueRows = CRITIQUE_QUESTIONS.map(
+    (q) => `<article class="lexicon-card">
+      <h3>${escapeHtml(q.title)}</h3>
+      <p>${escapeHtml(q.ask)}</p>
+    </article>`
+  ).join("");
+
+  return layout({
+    prefs,
+    clock,
+    crumb: "lexicon",
+    mood: Object.hasOwn(REGISTER, prefs.pace) ? prefs.pace : "",
+    title: "Lexicon — smut.today",
+    description: "A working vocabulary for adult fantasy: six preference gradients, seven somatic phases, kept phrases, and workshop critique questions.",
+    canonical: "https://smut.today/lexicon/",
+    body: `<header class="piece-head">
+  <p class="kicker">Language for fantasy</p>
+  <h1>Words for what actually happens in the room.</h1>
+  <p class="lede">Most adult writing gets trapped between clinical nouns and flattened tags. This is a working vocabulary—six continuums, seven somatic phases, and the phrases four rooms earned—for authors drafting heat, readers critiquing craft, and anyone learning to name what their own body answers to.</p>
+</header>
+<section aria-labelledby="lex-gradients">
+  <h2 id="lex-gradients" class="kicker">Six preference gradients · thirty stations</h2>
+  <div class="lexicon-grid">${gradientCards}</div>
+</section>
+<section aria-labelledby="lex-phases">
+  <h2 id="lex-phases" class="kicker">Seven phases of a somatic arc</h2>
+  <p class="note">Every scene on smut.today moves through these seven beats. Turn on Craft inside any room to read the mechanics in the margin, or turn on Timed unfold to feel how the page slows at the hinge and holds at the brink.</p>
+  <ol class="arc-list">${phaseRows}</ol>
+</section>
+<section aria-labelledby="lex-keeps">
+  <h2 id="lex-keeps" class="kicker">Phrases the rooms keep</h2>
+  <div class="lexicon-grid">${familyCards}</div>
+</section>
+<section aria-labelledby="lex-critique">
+  <h2 id="lex-critique" class="kicker">Five questions for the workshop table</h2>
+  <div class="lexicon-grid">${critiqueRows}</div>
+</section>
+<nav class="next" aria-label="Where next">
+  <p class="cta-row"><a class="cta cta-quiet" href="/">Back to today’s piece</a></p>
+</nav>`,
+  });
+}
+
+function renderStory(story, prefs, mood = "", clock) {
   const other = otherStory(story);
   const reg = registerOf(story);
   const asked = mood && Object.hasOwn(REGISTER, mood) ? mood : "";
@@ -1889,11 +2148,12 @@ function renderStory(story, prefs, mood = "") {
     prefs,
     mood: tint,
     carry: asked,
+    clock,
     slug: story.slug,
     title: `${story.title} — smut.today`,
     description: `${story.summary} ${reg.name[0].toUpperCase()}${reg.name.slice(1)}, ${readLength(story)}.`,
     canonical: `https://smut.today/${story.slug}/`,
-    body: `<article>
+    body: `<article data-story-slug="${escapeHtml(story.slug)}"${story.gradient ? ` data-gradient="${escapeHtml(JSON.stringify(story.gradient))}"` : ""}>
   <header class="piece-head">
     <p class="kicker"><span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> ${escapeHtml(reg.promise)} · <span data-words="${wordCount(story)}">${escapeHtml(readLength(story))}</span></p>
     <h1>${escapeHtml(story.title)}</h1>
@@ -1901,7 +2161,12 @@ function renderStory(story, prefs, mood = "") {
   </header>
   <aside class="before" aria-labelledby="before-title">
     <h2 id="before-title" class="kicker">Before the door shuts</h2>
-    ${renderMeta(story, { brief: true })}
+    ${renderMeta(story, { brief: true, where: true })}
+    ${renderThrough(story, clock)}
+    <div class="room-fit-bar">
+      <p class="fit-note room-fit" id="room-fit" hidden></p>
+      <button type="button" class="focus-toggle" id="align-slots-btn" aria-pressed="false" hidden>Align sensory words to my dial</button>
+    </div>
     <p class="note">Door ${place} of ${STORIES.length}${other ? `. Next door: <a href="${storyHref(other.slug, asked)}">${escapeHtml(other.title)}</a>, ${escapeHtml(registerOf(other).name)}.` : ""}</p>
     <p class="note">Told to you, in second person. Everyone here is grown and says yes. Dotted phrases swap on tap.</p>
     <div class="scene-stage" role="group" aria-label="Reading controls">
@@ -1910,16 +2175,22 @@ function renderStory(story, prefs, mood = "") {
       <span class="breath-count" id="breath-count" hidden></span>
       <button type="button" class="focus-toggle" id="voices-toggle" aria-pressed="false" hidden>Voices</button>
       <button type="button" class="focus-toggle" id="timed-toggle" aria-pressed="false" data-base-ms="${escapeHtml(cadence.baseMs)}" data-jitter-ms="${escapeHtml(cadence.jitterMs)}" hidden>Timed unfold</button>
+      <button type="button" class="focus-toggle" id="craft-toggle" aria-pressed="false" hidden>Craft</button>
       <button type="button" class="focus-toggle" id="scale-step" hidden>Text 100%</button>
     </div>
   </aside>
   <div class="timed-bar" id="timed-bar" hidden>
     <span id="timed-label">Pacing...</span>
-    <button type="button" class="focus-toggle" id="timed-skip">Take it now</button>
+    <div class="timed-actions">
+      <button type="button" class="focus-toggle" id="timed-hold" aria-pressed="false">Hold here</button>
+      <button type="button" class="focus-toggle" id="timed-skip">Take it now</button>
+    </div>
     <div class="timed-track"><div class="timed-fill" id="timed-fill"></div></div>
   </div>
-  <div class="prose" id="text">${renderParagraphs(story.body)}</div>
+  <div class="prose" id="text">${renderParagraphs(story.body, todaysWords(story, clock.date))}</div>
   <p class="end" aria-hidden="true">· · ·</p>
+  ${renderAfter(story, clock, asked)}
+  ${renderCraftDrawer(story, asked)}
   ${renderStoryPaths(story.slug, STORIES)}
   ${renderLinger(story)}
   ${renderKeeps(story)}
@@ -1946,7 +2217,7 @@ const SETTLE_HINT = Object.freeze({
   move: { breathe: "the drop cap, the line that turns, the timed pulse", still: "no fades, no waits, just the static page" },
 });
 
-function renderSettle(prefs) {
+function renderSettle(prefs, clock = null) {
   const groups = Object.keys(SETTLE)
     .map((key) => {
       const options = Object.entries(SETTLE[key])
@@ -1963,6 +2234,7 @@ function renderSettle(prefs) {
     : "";
   return layout({
     prefs,
+    clock,
     crumb: "settle",
     mood: Object.hasOwn(REGISTER, prefs.pace) ? prefs.pace : "",
     title: "Settle in — smut.today",
@@ -1971,7 +2243,7 @@ function renderSettle(prefs) {
     body: `<header class="piece-head">
   <p class="kicker">Settle in</p>
   <h1>Tell the room how you like it.</h1>
-  <p class="lede">It remembers on this device only, in one small cookie, and only because you asked. Come back and the room is already the way you left it. Say forget and it is gone.</p>
+  <p class="lede">It remembers on this device only, in one small cookie, and only because you asked. Come back and the room is already the way you left it. Say forget and the cookie, gradient dial, weekly paths, and offline copies are all gone.</p>
   ${remembered}
 </header>
 <form class="settle" method="post" action="/settle/">
@@ -1995,14 +2267,18 @@ function settleFromForm(form) {
   return prefs;
 }
 
-function jsonToday(now) {
-  const featured = featuredStory(now);
+function jsonToday(clock) {
+  const featured = featuredStory(clock);
   return {
     site: "smut.today",
-    date: new Date(now).toISOString().slice(0, 10),
+    date: clock.date,
+    band: clock.band,
+    bands: BANDS.map((band) => band.name),
     featured: featured.slug,
+    lit: STORIES.filter((s) => isLit(ROOM_WORLD[s.slug], clock.band)).map((s) => s.slug),
     registers: Object.keys(REGISTER),
-    murmur: murmur(now),
+    murmur: murmur(clock),
+    corridor: BAND_LINES[clock.band],
     stories: STORIES.map((s) => ({
       slug: s.slug,
       title: s.title,
@@ -2014,9 +2290,20 @@ function jsonToday(now) {
       pairing: s.pairing,
       tags: s.tags,
       cadence: s.cadence,
+      gradient: s.gradient,
+      critique: s.critique,
+      arc: (s.body || []).map((item, idx) =>
+        typeof item === "string" ? { beat: idx + 1 } : { beat: idx + 1, phase: item.phase, sense: item.sense }
+      ),
       linger: (s.linger || []).map((l) => l.ask),
       edition: s.edition,
+      where: ROOM_WORLD[s.slug]?.where,
+      throughTheDoor: ROOM_WORLD[s.slug]?.atHour[clock.band],
+      afterward: pickOf(ROOM_WORLD[s.slug]?.afterward, clock.date, `${s.slug}:afterward`),
+      words: todaysWords(s, clock.date),
     })),
+    gradients: GRADIENTS.map(({ key, name, low, high, stations }) => ({ key, name, low, high, stations })),
+    phases: PHASES.map(({ key, label, paceFactor }) => ({ key, label, paceFactor })),
     language: LEXICON,
   };
 }
@@ -2024,8 +2311,12 @@ function jsonToday(now) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const now = Date.now();
-    const cache = "public, max-age=300";
+    /* The reader's own day and hour, from the time zone the request comes
+       from; read for this response and kept nowhere. */
+    const clock = readerClock(Date.now(), request.cf?.timezone);
+    /* Pages and today.json follow the reader's hour, so only their own
+       browser keeps a copy, and not past five minutes. */
+    const cache = "private, max-age=300";
 
     if (url.hostname.startsWith("www.")) {
       return Response.redirect(`https://smut.today${url.pathname}${url.search}`, 302);
@@ -2128,7 +2419,7 @@ export default {
     }
 
     if (url.pathname === "/today.json") {
-      return new Response(JSON.stringify({ version: VERSION, ...jsonToday(now) }, null, 2), {
+      return new Response(JSON.stringify({ version: VERSION, ...jsonToday(clock) }, null, 2), {
         headers: {
           ...BASE_SECURITY,
           "Content-Type": "application/json; charset=UTF-8",
@@ -2142,7 +2433,7 @@ export default {
     const htmlHeaders = {
       ...BASE_SECURITY,
       "Content-Type": "text/html; charset=UTF-8",
-      "Cache-Control": prefs.kept ? "private, max-age=300" : cache,
+      "Cache-Control": cache,
       Vary: "Cookie",
       "X-Robots-Tag": "noindex, nofollow",
     };
@@ -2161,26 +2452,30 @@ export default {
           },
         });
       }
-      return new Response(renderSettle(prefs), { headers: { ...htmlHeaders, "Cache-Control": "no-store" } });
+      return new Response(renderSettle(prefs, clock), { headers: { ...htmlHeaders, "Cache-Control": "no-store" } });
     }
 
     if (url.pathname === "/" || url.pathname === "") {
       const mood = url.searchParams.get("mood") || "";
-      return new Response(renderIndex(now, prefs, mood), { headers: htmlHeaders });
+      return new Response(renderIndex(clock, prefs, mood), { headers: htmlHeaders });
+    }
+
+    if (url.pathname === "/lexicon" || url.pathname === "/lexicon/") {
+      return new Response(renderLexicon(prefs, clock), { headers: htmlHeaders });
     }
 
     if (url.pathname === "/to-you" || url.pathname === "/to-you/") {
-      return new Response(renderLetter(prefs), { headers: htmlHeaders });
+      return new Response(renderLetter(prefs, clock), { headers: htmlHeaders });
     }
 
     if (url.pathname === "/pitches" || url.pathname === "/pitches/") {
-      return new Response(renderPitches(prefs), { headers: htmlHeaders });
+      return new Response(renderPitches(prefs, clock), { headers: htmlHeaders });
     }
 
     const slug = url.pathname.replace(/^\/+|\/+$/g, "");
     const story = storyBySlug(slug);
     if (story) {
-      return new Response(renderStory(story, prefs, url.searchParams.get("mood") || ""), { headers: htmlHeaders });
+      return new Response(renderStory(story, prefs, url.searchParams.get("mood") || "", clock), { headers: htmlHeaders });
     }
 
     return new Response("No door here. The way in is https://smut.today/\n", {
