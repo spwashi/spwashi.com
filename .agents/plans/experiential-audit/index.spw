@@ -75,6 +75,7 @@ intent: .{
 @low_sight_wonder: ~"../../../.spw/caches/low-sight-wonder-2026-11.spw"
 @read_aloud_typography: ~"../../../.spw/caches/read-aloud-typography-2026-11.spw"
 @ecosystem_marketing_bundles: ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
 
 dispatch: .{
@@ -90,6 +91,7 @@ dispatch: .{
  behavior_loops = @behavior_loops
  low_sight_wonder = @low_sight_wonder
  read_aloud_typography = @read_aloud_typography
+ scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
@@ -116,12 +118,42 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-experiential_audit-001"
  layer = "pragmatic"
+ expression = experience[circuit]{ cue ~> act ~> %measure ~> receipt ~> .return }
  hypothesis = `Modeling lived interaction loops, sensory parity, and cross-host journeys as comprehensive operational Spw circuits catches silent controls, unclosed Carry/Return loops, and device/accessibility gaps that static HTML/CSS audits miss.`
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/conventions/operational-semantics.spw"
  probe_ref = `npm run audit:plans -- --slug=experiential-audit --check && npm run audit:arrival-geometry && npm run audit:operator-controls`
  falsification = `Experiential Spw specs remain passive labels with no cue, act, measure, receipt, or fallback path, or duplicate static page/component audits.`
  status = "active"
+}[reg=facet]
+
+^"operational_circuits"{
+ ~#with: @scholarly_utilization
+ canonical_circuit = ?(cue) ~> ![gesture]{ contact } ~> %measure{ latency, shift } ~> ^precipitate{ charge, valence } ~> *(receipt) ~> .return
+ five_loops = { spark; carry; ground; project; return }
+ cross_host_morphism = spwashi_com@hub ~> spw_quest@pivot ~> factshift_center@canvas ~> spwashi_com@bundle
+ sensory_parity = { touch_pocket, keyboard_focus, read_aloud, reduced_motion, scripts_off }
+}[reg=facet]
+
+^"measurements"{
+ %touch_target_floor_px {
+  kind = "objective"
+  source = "AGENTS.md / touch-control-class (--touch-target-min)"
+  value = 44
+  unit = "px"
+ }
+ %slot_scrub_step_px {
+  kind = "objective"
+  source = "public/js/kernel/gesture-measure.js (ecosystem roundtrip S4c)"
+  value = 28
+  unit = "px (6 px deadZone)"
+ }
+ %salience_half_life_days {
+  kind = "objective"
+  source = ".spw/caches/metamaterials-charge-germs-2026-12.spw (l6)"
+  value = 13
+  unit = "days"
+ }
 }[reg=facet]
 
 editor_prompts: #[
@@ -145,6 +177,7 @@ invariants: #[
   ~#taste: "Spw should model a real operational system without turning into verbose YAML or inventing a second programming language."
   ~#hypothesis: "Five operational primitives — cue (?), guarded act (!), bounded measure (% with units), precipitate/receipt (^ and *), and inverse/fallback (| and .) — cover 95% of interaction circuits cleanly."
   ~#tension: "Adding execution semantics too aggressively risks coupling Spw notation to browser DOM internals instead of keeping it portable across hosts and agents."
+  ~#expect: "syntax-runtime-theory-enhancements and ecosystem-productization already log inverse, coproduct, and range-unit asks while ~>, ?, !, %, ^, *, and . parse cleanly today."
   !probe{ "rg -n 'inverse|coproduct|ranges with units' .spw/caches/syntax-runtime-theory-enhancements-2026-11.spw .spw/caches/ecosystem-productization-2026-11.spw" }
   $%[ops.circuitPrimitives, ops.parseableToday, ops.upstreamAsks]
 }
@@ -156,6 +189,7 @@ invariants: #[
   ~#taste: "A circuit that says what a hand should feel should be testable by the same harness that shoots visual:checks."
   ~#hypothesis: "Binding circuit cues and assertions to existing data-spw-gesture-contract, html[data-spw-last-discharge], and window.spwEffects.discharges() catches silent controls and broken Carry/Return loops automatically."
   ~#tension: "Headless Chrome runs verify DOM/CSS/event mechanics, not subjective delight — human sensation review must remain an explicit gate."
+  ~#expect: "charge-field.js emits html[data-spw-last-discharge] and effect-ledger.js exposes window.spwEffects.discharges(), while 24 gesture-contract verbs still need element-by-element browser verification."
   !probe{ "rg -n 'data-spw-gesture-contract|spwEffects|discharge' public/js/runtime/physics/charge-field.js public/js/runtime/memory/effect-ledger.js" }
   $%[loops.closedCount, loops.silentControls, loops.pocketPassRate]
 }
@@ -167,6 +201,7 @@ invariants: #[
   ~#taste: "State travels in the explicit URL/Spw expression (#spw64=, ?spw=, path words), never in hidden analytics or cross-origin cookies."
   ~#hypothesis: "Representing handoffs as pure URL-carried Spw morphisms (@origin ~> @dest{line}) lets both browser tests and static checks prove continuity, zero PII, and boundary isolation."
   ~#tension: "File-only worker hosts strip or ignore some query strings unless carried via path or fragment (#spw64=), so the circuit must distinguish path, query, and fragment seats."
+  ~#expect: "set-ring.js carries #spw64= hashes cleanly across peers and spw.quest reads ?from=, while 5 visual/periodical peers lack return morphisms back to spwashi.com bundles."
   !probe{ "rg -n 'spw64|from=' workers/lib/set-ring.js workers/spw-quest/src/lens.js" }
   $%[handoff.roundtripIntact, handoff.zeroTracking, handoff.decoupledPreserved]
 }

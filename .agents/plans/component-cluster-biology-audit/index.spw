@@ -75,6 +75,7 @@ intent: .{
 @typography_packing: ~"../../../.spw/conventions/typography-packing.spw"
 @semantic_braces: ~"../../../.spw/conventions/semantic-braces.spw"
 @plugin_ecology: ~"../../../.spw/caches/plugin-ecology-improvements-2026-11.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
 
 dispatch: .{
@@ -90,6 +91,8 @@ dispatch: .{
  typography_packing = @typography_packing
  semantic_braces = @semantic_braces
  plugin_ecology = @plugin_ecology
+ scholarly_utilization = @scholarly_utilization
+ upstream_recommendations = @upstream_recommendations
 }[reg=facet]
 
 ^"research_bridge"{
@@ -114,12 +117,41 @@ dispatch: .{
 ^"owner_claim"{
  claim_id = "plan-component_cluster_biology_audit-001"
  layer = "pragmatic"
+ expression = components[biology]{ soil & canopy & decomposer } ~> %measure{ reader_health }
  hypothesis = `Auditing component clusters through a biological Spw contract (soil, canopy, charge metabolism, decomposers, glyph-room) catches orphaned writers/tokens/selectors and defines exact requirements for workbench reader-health and partial-compilation plugins.`
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/conventions/component-biome.spw"
  probe_ref = `npm run audit:plans -- --slug=component-cluster-biology-audit --check && npm run audit:module-selectors && npm run audit:operator-controls`
  falsification = `Biological specimens cannot map back to concrete CSS selectors, JS writers, or germ receipts, or they overlap page-level route-habitat audits.`
  status = "active"
+}[reg=facet]
+
+^"biology_algebra"{
+ ~#with: @scholarly_utilization
+ organ_operad = ^organ[packing]{ { header, body, meta, actions } & (canopy){ clearing, dappled, closed } ~> %measure{ glyph_room } }
+ metabolic_loop = soil & canopy ~> exchange{ light, attention } ~> decomposer{ orphan_attrs; silent_events } ~> .ground
+ compilation_lift = ^spec[spw]{ tokens, weights } ~> %compile{ css_custom_properties, peer_kit }
+}[reg=facet]
+
+^"measurements"{
+ %soil_to_has_ratio {
+  kind = "objective"
+  source = ".spw/conventions/component-biome.spw#soil"
+  value = "33:1"
+  unit = "ratio (6430 downward declarations vs 197 :has selectors)"
+ }
+ %unprojected_geometries {
+  kind = "objective"
+  source = ".spw/language/operator-typography.spw#wiring_boundary"
+  value = 12
+  unit = "geometries (of 19 derived in operator-detection.js)"
+ }
+ %unknown_state_operators {
+  kind = "objective"
+  source = "npm run ecology:language (2026-12-06)"
+  value = 145
+  unit = "HTML hosts with data-spw-operator=state"
+ }
 }[reg=facet]
 
 editor_prompts: #[
@@ -143,6 +175,7 @@ invariants: #[
   ~#taste: "A component biome without decomposers buries itself; reader-health checks turn decomposition into a build-time invariant."
   ~#hypothesis: "Static CSS [data-spw-*] + JS dataset/event graph verification inside a workbench l0.measure plugin eliminates dead writes (like silent events or unread chrome slots) before they calcify into core CSS weight."
   ~#tension: "Dynamic dataset writers (el.dataset.spwFoo) and newly primed experimental attributes need a time-bounded grace stage so fail-closed checks do not block exploratory prototypes."
+  ~#expect: "Module writers and custom-property audits currently expose unread runtime writes (such as 158 unstyled attributes on captured subjects) that a decomposer gate would flag."
   !probe{ "npm run audit:module-writers && npm run audit:css-custom-properties && npm run audit:module-selectors" }
   $%[decomposer.unreadAttrs, decomposer.orphanEvents, decomposer.orphanTokens]
 }
@@ -154,6 +187,7 @@ invariants: #[
   ~#taste: "Compile numeric and structural slots to CSS/uniforms; keep narrative words readable in source."
   ~#hypothesis: "Compiling the six operator-typography families and three packing tiers from one canonical Spw specification eliminates drift between public/css/tokens/core.css, workers/lib/peer-kit.js, and editor theme plugins."
   ~#tension: "Over-compiling turns hand-readable CSS into opaque build output; generated rules must stay literate and auditable by css-contracts."
+  ~#expect: "Multiple peer operator tables exist across workers today, and upstream asks explicitly request a canonical single-source operator_table and partial compilation."
   !probe{ "rg -n 'partial compilation|operator_table' .spw/caches/ecosystem-productization-2026-11.spw .spw/reviews/upstream-workbench-recommendations.spw" }
   $%[compile.singleSourceTokens, compile.peerDriftCount, compile.coreCssDeltaKib]
 }
@@ -165,6 +199,7 @@ invariants: #[
   ~#taste: "Bring the biological feedback loop to the cursor where CSS and HTML are authored, backed by one sha256 FileFacts store."
   ~#hypothesis: "Showing room-free axis guards (no tracking shift below balanced tier) and live writer counts directly in vscode-spw / neovim-spw / spw-lsp prevents layout-shift and multi-writer regressions at edit time."
   ~#tension: "Requires cross-host injection across HTML, CSS, JS, and .spw plus fast incremental re-indexing in spw-lsp."
+  ~#expect: "audit:braces, audit:operator-css, and check:observation pass cleanly as standalone CLI checks but are not yet surfaced inline at the editor cursor."
   !probe{ "npm run audit:braces && npm run audit:operator-css && npm run check:observation" }
   $%[lsp.cssSelectorDiagnostics, lsp.multiWriterAlerts, lsp.glyphRoomWarnings]
 }

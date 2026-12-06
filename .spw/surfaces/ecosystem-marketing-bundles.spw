@@ -15,6 +15,7 @@
 @product_lines: ~"./product-lines.spw"
 @site_cluster: ~"./site-cluster.spw"
 @approach_topography: ~"./approach-topography.spw"
+@scholarly_utilization: ~"../language/scholarly-expression-utilization.spw"
 @page_model: ~"./page-model.spw"
 @domains: ~"../domains.spw"
 @model_guided_refinement: ~"../conventions/model-guided-refinement.spw"
@@ -180,6 +181,25 @@ summary = #[
     working_doors = `Held doors (spwashi.biz -> /services/, boon/bane/bone.land -> /about/domains/*, rpgwednesday.shop -> /play/rpg-wednesday/, newyear.life -> /newyear/) already route cleanly without leaking infrastructure.`
   }[reg=facet]
 
+  %zero_return_peers {
+    kind = "objective"
+    source = "2026-12-06 workers/ assets/index.html audit"
+    value = 5
+    unit = "hosts (texture.website, attention.productions, mutex.buzz, tealstripesvibes.com, wap.mom)"
+  }
+  %partial_return_peers {
+    kind = "objective"
+    source = "2026-12-06 workers/ src audit"
+    value = 3
+    unit = "hosts (spw.quest, factshift.center, autonomous.feedback)"
+  }
+  %set_ring_peers {
+    kind = "objective"
+    source = "workers/lib/set-ring.js SET array"
+    value = 7
+    unit = "hosts (0 hub return anchors)"
+  }
+
   return_leg_contract = .{
     principle = `Every active public peer host (outside decoupled_boundary) carries one quiet, intent-matched craft return door to its paired spwashi.com bundle — never an ad banner, popup, tracking query, or corporate footer.`
     voice_rule = `The return link speaks in the host's own verb (commission a grain, collect a folio, scope a bench, back the film, join a close) and lands on an exact spwashi.com fragment that completes the thought.`
@@ -252,6 +272,15 @@ summary = #[
   }[reg=facet]
 }
 
+^"bundle_algebra"{
+  ~#with: @scholarly_utilization
+  approach_morphism = .distant{ identity, doors } ~> ?approaching(peer_proof) ~> !arrival{ anchor, bundle } ~> *return{ seed, receipt }
+  wonder_promo_duality = ?wonder{ tool_proof, material } ~ @promo{ scope, close_13th_26th }
+  bundle_ensemble = { visual_world_live_room, story_serial_home, readable_web_codebase, spatial_language_tools, cohort_taste_orbit }
+  boundary_separation = { spwashi_com, active_peers } & (decoupled){ smut_today ~ wap_mom }
+  return_crawl = { peer_tool }.{ craft_door }.{ bundle_fragment }
+}[reg=facet]
+
 ^"surface_alignment_sequence"{
   ~#note: "Follow-up atomic commits after this contract settles: one Spw operation, one bounded seam, one sensor gate, one #[episode]{} per commit."
   commit_1a_services_composer = .{
@@ -320,6 +349,7 @@ summary = #[
   ~#taste: "Creator-first voice with lower first-fold noise: static lens tabs solved an older limitation before the workbench traveled and parsed live slots."
   ~#hypothesis: "Retiring the static four-panel #home-hook switcher lets Home lead cleanly with creator identity, ecosystem bundle doors, and one live editable Spw seed that actually parses and travels to spw.quest and factshift.center."
   ~#tension: "Some existing routes and home card filters still key on data-mode-group='home-lens' and home.perspective.* copy units, so retiring it needs an audit of dependent selectors and copy-accessor keys."
+  ~#expect: "index.html currently renders static four-panel #home-hook tabs beside .home-quick-start trios and #home-paste; retiring the tabs leaves at most 6 hero chips and preserves all copy-unit ids."
   ~#probe(read)
   !probe{ "rg -n 'home-lens|home\\.perspective\\.|home-perspective-lens' index.html public/js public/css" }
   $%[lens.retire_for_parsed_seed, lens.slot_query_over_bundles, lens.move_to_settings]
@@ -332,6 +362,7 @@ summary = #[
   ~#taste: "Each host keeps its own voice; a footer colophon reads with scripts off, whereas set-ring.js travels everywhere in one edit."
   ~#hypothesis: "Static footer colophon owns the craft-voiced bundle link (works with JS off and stays crawlable); set-ring.js stays peer-to-peer or adds only a single studio return anchor."
   ~#tension: "Updating five carry scripts costs more work than one set-ring.js edit, but a generic ring label loses per-host intent."
+  ~#expect: "SET in workers/lib/set-ring.js currently lists 7 peers and excludes spwashi.com, while all 7 peers carry a static footer or shell chrome capable of holding a craft link with JS off."
   ~#probe(read)
   !probe{ "rg -n 'export const SET' workers/lib/set-ring.js && rg -l '<footer>' workers/*/assets/index.html" }
   $%[return.host_colophon, return.set_ring_hub, return.both]
