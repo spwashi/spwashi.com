@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for what the rail's & layer calls a component; the slices, landed lines and absorbed rules stay in PLAN.md.
+# Review 2026-12-06 — slice 1 (& layer expression naming) and crumb bus turns landed (74523d85f); pocket visual review, menu-toggle check, and /play/ Cauldron header de-emphasis remain open.
 # wip — chrome-navigation-wonder
 #
 #>plan_chrome_navigation_wonder_wip
@@ -26,6 +26,7 @@ fixity = "tending"
  >>[2026-11-06 12:33] probe — wonder_chrome_navigation_wonder_component_name: componentOf (section-handle.js) reads h2, h3, h4, figcaption, .frame-card-title, then data-spw-kind; home's four lens panels hold no heading and their ledes carry home[reading]{craft}<entry>, home[systems]{parser}<inspect>, home[play]{table}<session>, home[studio]{commission}<offer>. An expression-slot name needs no new copy.
  >>[2026-11-06 12:35] probe — wonder_chrome_navigation_wonder_breadcrumbs: breadcrumb appears 18 times in experiential/breadcrumb-spell.js (loaded by experiential.js), once in a section-handle.js comment, and not at all in memory/spells.js. The trail and the place still share no module; the owner call stays the creator's.
  >>[2026-11-06 12:36] probe — wonder_chrome_navigation_wonder_drawer_swipe: grep -c swipe on runtime/shell/shell-disclosure.js prints 0, as expected; the phone half of the probe, scrolling the open list sideways on /about/, is still the creator's.
+ >>[2026-12-06 17:19] implement — Landed slice 1 expressionComponentName() in public/js/runtime/attention/section-handle.js (& layer reads nearest data-spw-semantic-expression subject[mode] before falling back to data-spw-kind) and crumb onTurn -> spw:chrome-interaction in rail-crumb.js (74523d85f). Verified: section-handle-swipe + rail-crumb-travel 6/6 pass, check:bindings ok, check:runtime passed.
 }
 
 ^"open"{
@@ -36,9 +37,9 @@ fixity = "tending"
 }
 
 ^"cache"{
- ~#status: "waiting"
- ~#next_commit: "~[rail] Let the & layer name a component by its heading or its expression, so it says which card the reader is on"
- ~#files_hot: "index.html, public/js/runtime/attention/section-handle.js"
- ~#gate: "a pocket demo of the rail's & label for the creator's look (#>wonder_chrome_navigation_wonder_component_name); the menu-toggle still is ungated"
- ~#last_stream: "2026-11-06"
+ ~#status: "tending"
+ ~#next_commit: "Recheck home-nav-open menu toggle (visual:checks) or de-emphasize header Cauldron action on /play/ (scripts/lib/template/shell.mjs)"
+ ~#files_hot: "public/js/runtime/attention/section-handle.js, public/js/runtime/attention/rail-crumb.js, scripts/lib/template/shell.mjs"
+ ~#gate: "pocket visual check of & layer expression label and /play/ Cauldron header action"
+ ~#last_stream: "2026-12-06"
 }

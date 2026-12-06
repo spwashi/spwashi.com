@@ -249,7 +249,7 @@
   directory = `design/components/captures/`
   files = #[`manifest.json`, `pipeline.json`, `precipitate.json`, `review.json`, `germs.json`, `germs.spw`, `index.html`, `captures/*`][reg=set]
   gitignore = `design/components/captures/ — packs are local/CI artifacts by default`
-  value_fields = #[`track`, `flow`, `viewport`, `aspect`, `sizeReason`, `sizeToken`, `expression`, `componentExpression`, `composition`, `pretext`, `occupancy`, `prompt`, `hint`, `sha256`, `publish[]`][reg=set]
+  value_fields = #[`track`, `flow`, `viewport`, `aspect`, `sizeReason`, `sizeToken`, `expression`, `componentExpression`, `componentExpressionSource`, `composition`, `pretext`, `occupancy`, `prompt`, `hint`, `sha256`, `publish[]`][reg=set]
 }[reg=facet]
 
 ^"fixture_contract"{
@@ -290,6 +290,15 @@
   }
 }[reg=set]
 
+^"ontology_refinements_2026_12"{
+  ~#note: "Prime refinements aligning capture, germ kin, and navigation onto one authored Spw expression ontology without adding a data-spw-* family."
+  modular_internals = `scripts/lib/snapshots/{cli,measure,outputs,prepare,geometry,nightly}.mjs`
+  canonical_kin = `operator[alias] ~> operator[canonical] via public/js/kernel/operator-detection.js (probe->wonder, object->integration, ref->potential, address->frame, surface|route->concept-edge, topic->concept)`
+  scale_floors = `block[96x40] | line_scale[36x16]{measure_compact, linguistics, chip}`
+  shared_expression_line = `data-spw-semantic-expression ~> { capture[target | page-line]; rail[& -> subject[mode]]; crumb[spw:chrome-interaction] }`
+  compositor_settle = `captureBeyondViewport ~> scroll_reset(0, 0) & raf[2]`
+}[reg=facet]
+
 ^"validation"{
   commands = #[
     `npm run component:check`,
@@ -301,3 +310,4 @@
 }[reg=facet]
 
 >>[2026-11-29 21:20] align — germs: each page, region and component still writes where it sits, what it leans on and what may re-stage it (^germs); the pack root keeps a local git ledger of them and the site keeps a shelf of chosen ones (^germ_keeping); ^navigate routes a new model by question. Plan: @screenshot_semantics.
+>>[2026-12-06 17:24] prime — consolidated snapshot/capture internals under scripts/lib/snapshots/{cli,measure,outputs,prepare,geometry,nightly}.mjs (02895aeb9, b6090868a), landed hash-clip grouping G1.1, compositor settle G1.2, line-scale floor G1.3, canonical operator-alias kin G2.1, and viewport-midpoint Spw-line fallback (4de97e455, 24ef995a9), aligned with section-handle & layer expressionComponentName() (74523d85f).

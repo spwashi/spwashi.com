@@ -1,4 +1,4 @@
-# Review 2026-12-06 — active wip notebook; G1.1 and G1.3 landed (4de97e455); G1.2 is next.
+# Review 2026-12-06 — active wip notebook; G1.1, G1.2, G1.3, and G2.1 landed (4de97e455, 24ef995a9); G2.2 is next.
 # wip — germ-factory-development
 #>plan_germ_factory_development_wip
 #:operation #!prime
@@ -16,6 +16,7 @@ fixity = "experimental"
 ^"stream"{
   >>[2026-12-06 08:10] observe — Opened germ-factory-development as a standalone plan strictly separated from experiential-audit, page-cluster-ontology-audit, and component-cluster-biology-audit. Grounded in Dec 1 129-germ ledger defects (gr_003-gr_007, ca_007) and framed as a closed-loop operational Spw factory across ten atomic commits (G1.1-G4.2).
   >>[2026-12-06 17:13] align — Split component-snapshots.mjs into scripts/lib/snapshots/{cli,measure,outputs,prepare}.mjs (02895aeb9) and landed G1.1 (gr_004, navigationRouteForJob drops visual:plan --profile germs from 136 to 116 navs) + G1.3 (ca_007, isLineScaleClip allows 36x16 compact/linguistics component clips) in 4de97e455. Verified 71/71 in visual-capture-plan + wander-batch tests.
+  >>[2026-12-06 17:22] align — Landed G1.2 (settleBeyondViewportCompositor in scripts/lib/snapshots/prepare.mjs) and G2.1 (canonicalOperatorType backed by operator-detection.js in visual-capture-germs.mjs, all 39 aliases tested) in 24ef995a9, and extracted scripts/lib/snapshots/{geometry,nightly}.mjs in b6090868a (95/95 tests pass).
 }
 
 ^"open"{
@@ -25,9 +26,9 @@ fixity = "experimental"
 }
 
 ^"cache"{
-  ~#status: "implementing — G1.1 and G1.3 landed; G1.2 next"
-  ~#next_commit: "G1.2 — ![capture] Prevent tiled compositor artifacts on scrolled clips"
-  ~#files_hot: "scripts/lib/snapshots/prepare.mjs, scripts/lib/visual-capture-germs.mjs, scripts/lib/visual-capture-plan.mjs"
-  ~#gate: "verify clean /design/materials/ and recipes-hook clips on reused targets"
-  ~#last_stream: "2026-12-06 17:13"
+  ~#status: "implementing — G1.1, G1.2, G1.3, and G2.1 landed; G2.2 next"
+  ~#next_commit: "G2.2 — ^[germs] Record scripts-off, material, and bundle germ fields"
+  ~#files_hot: "scripts/lib/visual-capture-germs.mjs, scripts/lib/visual-capture-germ-keeping.mjs"
+  ~#gate: "verify scripts-off parity delta and owned-material fields in visual-capture-germs.test.mjs"
+  ~#last_stream: "2026-12-06 17:22"
 }

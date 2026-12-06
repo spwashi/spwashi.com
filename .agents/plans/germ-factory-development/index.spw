@@ -1,4 +1,4 @@
-# Review 2026-12-06 — keep owner; G1.1 (136 -> 116 navs) and G1.3 (isLineScaleClip) landed in 4de97e455 after component-snapshots split (02895aeb9); G1.2 is next.
+# Review 2026-12-06 — keep owner; G1.1–G1.3 and G2.1 landed (4de97e455, 24ef995a9) alongside scripts/lib/snapshots/ modularization (02895aeb9, b6090868a); G2.2 is next.
 # Plan Index — Germ Factory Development
 #
 # Evolve component/region snapshots, germ readings, and germs.spw into a
