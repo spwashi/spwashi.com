@@ -1,0 +1,31 @@
+# Review 2026-12-06 — active wip notebook; ten atomic commits queued starting with E1.1.
+# wip — experiential-audit
+#>plan_experiential_audit_wip
+#:operation #!audit
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@operational_semantics: ~"../../../.spw/conventions/operational-semantics.spw"
+
+operation = "audit"
+fixity = "experimental"
+
+^"stream"{
+  >>[2026-12-06 08:10] observe — Opened experiential-audit as a standalone plan strictly separated from page-cluster-ontology-audit, component-cluster-biology-audit, and germ-factory-development. Framed Spw circuits as a comprehensive operational system (cue, gesture, measure, precipitate, receipt, fallback, return) across ten atomic commits (E1.1-E4.2).
+}
+
+^"open"{
+  operational_spw = ~"./index.spw#wonder_experiential_operational_spw"
+  loop_closure_sensor = ~"./index.spw#wonder_experiential_loop_closure_sensor"
+  cross_host_handoff = ~"./index.spw#wonder_experiential_cross_host_handoff"
+}
+
+^"cache"{
+  ~#status: "planned — 10 atomic commits queued (E1.1 next)"
+  ~#next_commit: "E1.1 — ?[experience] Audit gesture contracts and silent controls"
+  ~#files_hot: ".agents/plans/experiential-audit/PLAN.md, public/js/runtime/physics/charge-field.js, public/js/runtime/memory/effect-ledger.js"
+  ~#gate: "run E1.1 gesture-contract census before E1.2 cognitive-loop audit"
+  ~#last_stream: "2026-12-06 08:10"
+}

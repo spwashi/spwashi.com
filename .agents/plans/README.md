@@ -64,6 +64,7 @@ Every live folder, once, by area. Open a plan's `index.spw` for its disposition 
 - `chrome-navigation-wonder/` — the shared shell, menus, rails and regions; holds `navigation-header-disclosure` and `page-region-discoverability`.
 - `floating-chrome-stack/` (FIX) — floating chrome roles, tiers and clearance.
 - `interaction-grammar/` — interactive circuits and calm gestures; holds the loop contract and `gesture-state-refinement`.
+- `experiential-audit/` — deeper audit of lived interaction loops, gesture contracts, sensory/device parity, and cross-host trajectories modeled as a comprehensive operational system in Spw.
 - `spellcraft-authoring/` — spells and the cauldron.
 - `cauldron-lens-composition/` — what a lens does to a composition.
 - `state-block-projections/` — state blocks and the lens seat; holds `attention-shell-contrast` and `mindful-collection-controls`.

@@ -1,0 +1,175 @@
+# Review 2026-12-06 — keep owner; standalone experiential audit modeling lived loops, sensory parity, and cross-host trajectories as a comprehensive operational system in Spw (ten atomic commits, E1.1 next).
+# Plan Index — Experiential Audit
+#
+# Deeper audit of lived visitor experience, felt cognitive loops, sensory parity,
+# and cross-host journeys expressed as comprehensive operational Spw circuits.
+
+#>plan_experiential_audit_index
+#:index #!plan #!audit #!experience #!operational #!loops #!sensory
+#:operation #!audit
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = #>experiential_audit[audit]{loop.gesture.sensory.return}(experience)<system>
+
+operation = "audit"
+fixity = "experimental"
+
+intent: .{
+ goal = `Audit lived interaction loops, gesture contracts, sensory/device parity, and cross-host visit trajectories across spwashi.com and its 19 worker hosts, expressing every behavioral circuit as a comprehensive operational Spw system.`
+ owner = `experiential-audit`
+ kind = `plan`
+ bucket = `active_backlog`
+ artifact_shape = `PLAN.md | index.spw | wip.spw`
+}[reg=facet]
+
+^"dimensions"{
+ practice_depth = "observation | auditing | rehearsal"
+ semantic_layer = "pragmatics | operational"
+ collaboration_phase = "inquiry"
+ memory_tier = "warm"
+ bucket = "active_backlog"
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = `Experience is a closed operational system — cue, gesture, latency/shift measure, precipitate, receipt, fallback, and reversible return — and modeling it directly in Spw turns subjective feel into falsifiable behavioral circuits across devices and peer hosts.`
+ concepts = #[
+  `operational-circuit`,
+  `five-cognitive-loops`,
+  `gesture-parity`,
+  `sensory-and-read-aloud`,
+  `cross-host-handoff`,
+  `reversible-return`,
+ ][reg=set]
+ surfaces = #[
+  `public/js/runtime/physics/charge-field.js`,
+  `public/js/runtime/interaction/brace-gestures.js`,
+  `public/js/runtime/memory/effect-ledger.js`,
+  `public/js/kernel/gesture-measure.js`,
+  `.spw/conventions/operational-semantics.spw`,
+ ][reg=set]
+ fixity_tier = `experimental`
+}[reg=facet]
+
+^"plan_refinement"{
+ tone = `Empirical and somatic — verify what a hand, eye, keyboard, and screen reader actually encounter before claiming a loop closes.`
+ accuracy = `Planning phase only (2026-12-06); E1.1 gesture-contract audit has not been run yet.`
+ direction = `Run E1.1-E1.3 behavioral baselines, then author E2.1-E2.3 operational Spw circuits.`
+ inspiration = `When Spw can state cues, guards, latency bounds, receipts, and undo paths in one readable grammar, experiential QA stops living in ad-hoc checklists.`
+ alignment = `germ-factory-development, page-cluster-ontology-audit, component-cluster-biology-audit, interaction-grammar, operational-semantics`
+}[reg=facet]
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@plan_page_cluster_ontology_audit: ~"../page-cluster-ontology-audit/index.spw"
+@plan_component_cluster_biology_audit: ~"../component-cluster-biology-audit/index.spw"
+@plan_interaction_grammar: ~"../interaction-grammar/index.spw"
+@operational_semantics: ~"../../../.spw/conventions/operational-semantics.spw"
+@attention_field: ~"../../../.spw/conventions/attention-field.spw"
+@charge_cycle: ~"../../../.spw/conventions/charge-cycle.spw"
+@cognitive_toy: ~"../../../.spw/caches/cognitive-toy-2026-09.spw"
+@behavior_loops: ~"../../../.spw/caches/behavior-loops-2026-11.spw"
+@low_sight_wonder: ~"../../../.spw/caches/low-sight-wonder-2026-11.spw"
+@read_aloud_typography: ~"../../../.spw/caches/read-aloud-typography-2026-11.spw"
+@ecosystem_marketing_bundles: ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
+@upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
+
+dispatch: .{
+ plan = @plan
+ page_audit = @plan_page_cluster_ontology_audit
+ component_audit = @plan_component_cluster_biology_audit
+ interaction_grammar = @plan_interaction_grammar
+ operational_semantics = @operational_semantics
+ attention_field = @attention_field
+ charge_cycle = @charge_cycle
+ cognitive_toy = @cognitive_toy
+ behavior_loops = @behavior_loops
+ low_sight_wonder = @low_sight_wonder
+ read_aloud_typography = @read_aloud_typography
+}[reg=facet]
+
+^"research_bridge"{
+ local_research = #[
+  .{ label = `operational_semantics` ; path = `.spw/conventions/operational-semantics.spw` }[reg=facet],
+  .{ label = `cognitive_toy` ; path = `.spw/caches/cognitive-toy-2026-09.spw` }[reg=facet],
+  .{ label = `behavior_loops` ; path = `.spw/caches/behavior-loops-2026-11.spw` }[reg=facet],
+  .{ label = `low_sight_wonder` ; path = `.spw/caches/low-sight-wonder-2026-11.spw` }[reg=facet],
+  .{ label = `read_aloud_typography` ; path = `.spw/caches/read-aloud-typography-2026-11.spw` }[reg=facet],
+ ][reg=set]
+ rule = `Ground every experiential circuit in measured browser/runtime behavior and existing local caches.`
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = `interaction-grammar`
+ related_plans = #[
+  @plan_page_cluster_ontology_audit,
+  @plan_component_cluster_biology_audit,
+  @plan_interaction_grammar,
+ ][reg=set]
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-experiential_audit-001"
+ layer = "pragmatic"
+ hypothesis = `Modeling lived interaction loops, sensory parity, and cross-host journeys as comprehensive operational Spw circuits catches silent controls, unclosed Carry/Return loops, and device/accessibility gaps that static HTML/CSS audits miss.`
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../.spw/conventions/operational-semantics.spw"
+ probe_ref = `npm run audit:plans -- --slug=experiential-audit --check && npm run audit:arrival-geometry && npm run audit:operator-controls`
+ falsification = `Experiential Spw specs remain passive labels with no cue, act, measure, receipt, or fallback path, or duplicate static page/component audits.`
+ status = "active"
+}[reg=facet]
+
+editor_prompts: #[
+ .{ ask = `How does experiential-audit model a comprehensive operational system in Spw?`, see = @plan }[reg=facet],
+ .{ ask = `Which five cognitive loops are audited in E1.2?`, see = @cognitive_toy }[reg=facet],
+ .{ ask = `Which runtime modules own charge and receipts?`, see = @operational_semantics }[reg=facet],
+][reg=set]
+
+invariants: #[
+ `Every experiential circuit declares cue, act, objective/subjective measure, precipitate, receipt, fallback, and reversible return.`,
+ `No points, XP, loss-aversion timers, or coercive modal traps.`,
+ `Coarse-pointer touch, keyboard, low-sight, reduced-motion, and scripts-off are first-class circuits, never afterthoughts.`,
+][reg=set]
+
+# ── Wonders: Comprehensive Operational Spw & Experiential Tooling ──────
+
+#>wonder_experiential_operational_spw
+?["What minimal Spw operational vocabulary (guards, latency bounds, error/fallback branches, undo/inverse laws) turns an experiential circuit expression from a sketch into a runnable behavioral spec?"]{
+  #:depth #!computational ~#lens(inquiry)
+  ~#with: @operational_semantics @behavior_loops @upstream_recommendations
+  ~#taste: "Spw should model a real operational system without turning into verbose YAML or inventing a second programming language."
+  ~#hypothesis: "Five operational primitives — cue (?), guarded act (!), bounded measure (% with units), precipitate/receipt (^ and *), and inverse/fallback (| and .) — cover 95% of interaction circuits cleanly."
+  ~#tension: "Adding execution semantics too aggressively risks coupling Spw notation to browser DOM internals instead of keeping it portable across hosts and agents."
+  !probe{ "rg -n 'inverse|coproduct|ranges with units' .spw/caches/syntax-runtime-theory-enhancements-2026-11.spw .spw/caches/ecosystem-productization-2026-11.spw" }
+  $%[ops.circuitPrimitives, ops.parseableToday, ops.upstreamAsks]
+}
+
+#>wonder_experiential_loop_closure_sensor
+?["Can headless behavioral probes execute directly from operational Spw circuits to verify whether Spark, Carry, Ground, Project, and Return close on pocket and desktop without brittle test scripts?"]{
+  #:depth #!experiential ~#lens(constraint)
+  ~#with: @cognitive_toy @charge_cycle
+  ~#taste: "A circuit that says what a hand should feel should be testable by the same harness that shoots visual:checks."
+  ~#hypothesis: "Binding circuit cues and assertions to existing data-spw-gesture-contract, html[data-spw-last-discharge], and window.spwEffects.discharges() catches silent controls and broken Carry/Return loops automatically."
+  ~#tension: "Headless Chrome runs verify DOM/CSS/event mechanics, not subjective delight — human sensation review must remain an explicit gate."
+  !probe{ "rg -n 'data-spw-gesture-contract|spwEffects|discharge' public/js/runtime/physics/charge-field.js public/js/runtime/memory/effect-ledger.js" }
+  $%[loops.closedCount, loops.silentControls, loops.pocketPassRate]
+}
+
+#>wonder_experiential_cross_host_handoff
+?["How should an operational Spw circuit model cross-host state continuity (spwashi.com <-> spw.quest <-> factshift.center <-> visual peers) while proving zero tracking and strict smut.today decoupling?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @ecosystem_marketing_bundles @low_sight_wonder @read_aloud_typography
+  ~#taste: "State travels in the explicit URL/Spw expression (#spw64=, ?spw=, path words), never in hidden analytics or cross-origin cookies."
+  ~#hypothesis: "Representing handoffs as pure URL-carried Spw morphisms (@origin ~> @dest{line}) lets both browser tests and static checks prove continuity, zero PII, and boundary isolation."
+  ~#tension: "File-only worker hosts strip or ignore some query strings unless carried via path or fragment (#spw64=), so the circuit must distinguish path, query, and fragment seats."
+  !probe{ "rg -n 'spw64|from=' workers/lib/set-ring.js workers/spw-quest/src/lens.js" }
+  $%[handoff.roundtripIntact, handoff.zeroTracking, handoff.decoupledPreserved]
+}
+
+validation = #[
+ `npm run audit:plans -- --slug=experiential-audit --check`,
+ `npm run spw:integrity`,
+ `npm run wonder -- --surface experiential-audit`,
+][reg=set]
