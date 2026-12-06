@@ -1144,7 +1144,12 @@ test('readPinnedProbe reads probe from the live search string', async () => {
 
 test('live capture measure evaluate is bounded and races font wait', async () => {
   const { readFile } = await import('node:fs/promises');
-  const source = await readFile(new URL('../component-snapshots.mjs', import.meta.url), 'utf8');
+  const source = (await Promise.all([
+    readFile(new URL('../component-snapshots.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../lib/snapshots/measure.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../lib/snapshots/outputs.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../lib/snapshots/prepare.mjs', import.meta.url), 'utf8'),
+  ])).join('\n');
   assert.ok(CAPTURE_MEASURE.evaluateTimeoutMs < 60000);
   assert.match(source, /CAPTURE_MEASURE\.evaluateTimeoutMs/);
   assert.match(source, /evaluateTimeoutMsFor/);
