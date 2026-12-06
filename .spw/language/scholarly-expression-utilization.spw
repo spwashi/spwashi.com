@@ -167,6 +167,7 @@ expression = .ground{ axioms, citations } ~> ^theory{ claims & %measures } ~> ?i
   r4_falsifiable_claims = `Every contract or plan index declares claim #id with expression, hypothesis, probe_ref, and falsification.`
   r5_honest_algebra = `Use {a, b} for co-presence, {a; b} for sequence, {a}.{b} for crawls, a & b for binding, a ~ b for resonance, a ~> b for transition.`
   r6_prose_restraint = `Structural slots (intent, dimensions, conceptual_model, research_bridge, validation, invariants) use live sets, #!tags, @refs, and ~> morphisms. Reserve quoted strings for human voice (~#taste, ~#tension), concise falsifiable hypotheses/falsifications (<=160 chars), and !probe{}/!run{} commands — never duplicated goal essays, pipe-delimited enum strings, or boilerplate editor_prompts/invariants.`
+  r7_atomic_tokens = `Keep bare Spw identifiers atomic (1-2 words, max 3 for established domain compounds). Never glue English clauses with prepositions or conjunctions (_or_, _without_, _unless_, _before_, _until_, _where_, _per_, _vs_) into snake_case sausages — decompose them into [mode], {a, b}, a ~> b, a & b, a ~ b, and ~!(...). Name invariant and validation slots semantically instead of i1/i2 or v1/v2, and resolve every standalone @ref to a declared @alias: ~"..." (use role@host or #role for perspectives).`
 }
 
 # ── Wonders: Advancing Scientific & Mathematical Expressiveness ────────
