@@ -1658,6 +1658,9 @@ test('live capture measure falls back to the viewport-midpoint page Spw line (sc
   assert.match(measureSource, /componentExpressionSource/);
   assert.match(measureSource, /elementFromPoint\?\.\(window\.innerWidth \/ 2, window\.innerHeight \/ 2\)/);
   assert.match(measureSource, /page-line/);
+  const prepareSource = await readFile(new URL('../lib/snapshots/prepare.mjs', import.meta.url), 'utf8');
+  assert.match(prepareSource, /settleBeyondViewportCompositor/);
+  assert.match(prepareSource, /clip\?\.captureBeyondViewport/);
 });
 
 test('page stills get their own nav and a longer evaluate budget', () => {

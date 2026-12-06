@@ -468,6 +468,21 @@ export function isTargetGoneError(error) {
   return /navigated or closed|session closed|websocket|timeout: Runtime\.evaluate/i.test(message);
 }
 
+/**
+ * Reset scroll to top and wait two paint frames before a document-space
+ * captureBeyondViewport clip on a reused scrolled target (gr_003 / gr_007).
+ * Document-space clip coordinates remain valid regardless of scrollY.
+ */
+async function settleBeyondViewportCompositor(session, job) {
+  await evaluateProbe(session, `(async () => {
+    if (window.scrollX !== 0 || window.scrollY !== 0) {
+      window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+    }
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return { x: window.scrollX, y: window.scrollY };
+  })()`, evaluateTimeoutMsFor(job)).catch(() => {});
+}
+
 export async function captureJob(session, job, {
   base,
   viewport,
@@ -519,6 +534,9 @@ export async function captureJob(session, job, {
   } else {
     const space = clipSpaceForJob(job) || 'document';
     clip = clipForBox(box, viewport, padding, job.aspect || 'fit', { space });
+    if (clip?.captureBeyondViewport && job.canvas !== 'card') {
+      await settleBeyondViewportCompositor(session, job);
+    }
     buffer = await screenshotBuffer(session, { format, quality, clip, timeoutMs: shotTimeoutMs });
   }
   const sha256 = createHash('sha256').update(buffer).digest('hex');

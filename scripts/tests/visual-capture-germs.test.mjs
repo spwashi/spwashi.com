@@ -5,7 +5,9 @@ import { WANDER_AXES, WANDER_SCRIPT_FREE_AXES } from '../lib/visual-capture-plan
 import { CAPTURE_PROFILES } from '../lib/capture-profiles.mjs';
 import {
   GERM_AXIS_REALITY,
+  GERM_OPERATOR_ALIASES,
   buildGerms,
+  canonicalOperatorType,
   formatGermsSpw,
   freeAxesFor,
   germIdFor,
@@ -14,6 +16,7 @@ import {
   routeSubjectSelectors,
   summarizeGerms,
 } from '../lib/visual-capture-germs.mjs';
+import { OPERATOR_TYPE_ALIASES } from '../../public/js/kernel/operator-detection.js';
 import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 
 /** The reader's own verdict: the whole text read as Spw, nothing left to prose, no warnings. */
@@ -252,4 +255,58 @@ test('the restage prompt carries the region voice and its own line, and vary nam
   assert.equal(germ.subject.authoredLine.from, 'ancestor');
   assert.match(germ.prompts.vary, /it slid 2400px before it settled/);
   assert.match(germ.line, /\{frame, hook, wonder, editorial, dappled, paper\}/);
+});
+
+test('canonical operator aliases match operator-detection.js and heal split kin graphs (G2.1)', () => {
+  for (const [alias, canonical] of Object.entries(OPERATOR_TYPE_ALIASES)) {
+    assert.equal(GERM_OPERATOR_ALIASES[alias], canonical, `alias ${alias} matches operator-detection.js`);
+    assert.equal(canonicalOperatorType(alias), canonical);
+  }
+  const probeStill = still({
+    id: 'a-probe',
+    fixtureId: 'a-probe',
+    label: 'A probe',
+    selector: '#a',
+    seat: null,
+    semantics: { kind: 'frame', operator: 'probe' },
+    germContext: {
+      within: [], holds: [],
+      operators: [{ op: 'probe', n: 2 }, { op: 'wonder', n: 1 }, { op: 'ref', n: 1 }],
+      assumes: { written: [], pseudo: [] },
+    },
+  });
+  const wonderStill = still({
+    id: 'b-wonder',
+    fixtureId: 'b-wonder',
+    label: 'B wonder',
+    selector: '#b',
+    seat: null,
+    semantics: { kind: 'panel', operator: 'wonder' },
+  });
+  const objectStill = still({
+    id: 'c-object',
+    fixtureId: 'c-object',
+    label: 'C object',
+    selector: '#c',
+    seat: null,
+    semantics: { kind: 'frame', operator: 'object' },
+  });
+  const integrationStill = still({
+    id: 'd-integration',
+    fixtureId: 'd-integration',
+    label: 'D integration',
+    selector: '#d',
+    seat: null,
+    semantics: { kind: 'panel', operator: 'integration' },
+  });
+  const germs = buildGerms([probeStill, wonderStill, objectStill, integrationStill]);
+  const gProbe = germs.find((g) => g.subjectId === 'a-probe');
+  const gObject = germs.find((g) => g.subjectId === 'c-object');
+  assert.equal(gProbe.subject.operator, 'wonder');
+  assert.deepEqual(gProbe.subject.operators, [{ op: 'wonder', n: 3 }, { op: 'potential', n: 1 }]);
+  assert.deepEqual(gProbe.kin.map((k) => k.germId), ['region/b-wonder@pocket']);
+  assert.ok(gProbe.kin[0].shared.includes('operator:wonder'));
+  assert.equal(gObject.subject.operator, 'integration');
+  assert.deepEqual(gObject.kin.map((k) => k.germId), ['region/d-integration@pocket']);
+  assert.ok(gObject.kin[0].shared.includes('operator:integration'));
 });

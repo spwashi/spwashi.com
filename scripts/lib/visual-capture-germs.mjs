@@ -18,7 +18,48 @@
  * capture script evaluates after the shutter.
  */
 
+import { readFileSync } from 'node:fs';
+
 import { WANDER_AXES, WANDER_SCRIPT_FREE_AXES, routePath, sha8 } from './visual-capture-plan.mjs';
+
+const OPERATOR_DETECTION_URL = new URL('../../public/js/kernel/operator-detection.js', import.meta.url);
+
+function loadOperatorAliases() {
+  const source = readFileSync(OPERATOR_DETECTION_URL, 'utf8');
+  const match = source.match(/const OPERATOR_TYPE_ALIASES = Object\.freeze\(\{([\s\S]*?)\}\);/);
+  if (!match) return Object.freeze({});
+  const body = match[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  const map = {};
+  for (const entry of body.matchAll(/(?:['"]([^'"]+)['"]|([a-zA-Z0-9_-]+))\s*:\s*['"]([^'"]+)['"]/g)) {
+    const key = (entry[1] || entry[2] || '').trim().toLowerCase();
+    const val = (entry[3] || '').trim().toLowerCase();
+    if (key && val) map[key] = val;
+  }
+  return Object.freeze(map);
+}
+
+export const GERM_OPERATOR_ALIASES = loadOperatorAliases();
+
+/** Canonicalize raw data-spw-operator aliases (probe -> wonder, object -> integration, ref -> potential, address -> frame). */
+export function canonicalOperatorType(raw) {
+  if (!raw) return null;
+  const normalized = String(raw).trim().toLowerCase();
+  if (!normalized) return null;
+  return GERM_OPERATOR_ALIASES[normalized] || normalized;
+}
+
+function canonicalizeOperatorCounts(operators = []) {
+  const counts = new Map();
+  for (const entry of operators || []) {
+    const op = canonicalOperatorType(entry?.op);
+    if (!op) continue;
+    counts.set(op, (counts.get(op) || 0) + Number(entry?.n || 0));
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 3)
+    .map(([op, n]) => ({ op, n }));
+}
 
 export const GERM_SCHEMA = 'still-germ.v0';
 
@@ -223,14 +264,14 @@ function subjectOf(capture = {}) {
   const sem = capture.semantics || {};
   const context = capture.germContext || {};
   const voice = context.voice || {};
-  const operators = context.operators || [];
+  const operators = canonicalizeOperatorCounts(context.operators || []);
   const material = context.material || null;
   return {
     label: capture.label || capture.id || null,
     kind: sem.kind || capture.composition?.semantics?.kind || null,
     role: sem.role || voice.role || null,
-    // Its own operator, else the one its chips and sigils speak most.
-    operator: sem.operator || operators[0]?.op || null,
+    // Its own operator (canonicalized), else the one its chips and sigils speak most.
+    operator: canonicalOperatorType(sem.operator) || operators[0]?.op || null,
     operators,
     feature: sem.feature || null,
     seat: capture.seat || null,
