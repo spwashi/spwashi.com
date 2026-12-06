@@ -9,6 +9,7 @@ import { OPERATORS, CONTAINERS } from '../src/guide.js';
 import { PIVOT_LIMIT, familiesOf, lineFrom, pivotState, pivotsOf, withBodyPart, withFrontMark } from '../src/pivot.js';
 import { SPECIMENS } from '../src/specimens.js';
 import { BASE_SECURITY } from '../../lib/shell.js';
+import { SPW_PARSER_BUILD, parse, parseExpression, partTable } from '../src/workbench.js';
 
 const get = (path, options) => worker.fetch(new Request(`https://spw.quest${path}`, options));
 const text = async (path) => (await get(path)).text();
@@ -212,4 +213,34 @@ test('into a line and between lines: its parts as handles, the operators primed 
   assert.match(page, /<li class="sep" aria-hidden="true"><code>~&gt;<\/code><\/li><li aria-current="step">/);
   assert.match(page, /<form class="add-part" method="get" action="\/pivot">/);
   assert.match(page, /<input type="radio" name="join" value="ordinal" checked>/, 'the body\'s own link is the one offered first');
+});
+
+test('workbench 5eb26150 reader keeps glued arrows, hyphenated boolean names, EOF strings, bare ~#, and zero-parse hashOf', () => {
+  assert.equal(SPW_PARSER_BUILD.commit, '5eb261507448');
+
+  const glued = parse('#>entry->page', { eventPolicy: 'none' });
+  assert.equal(glued.success, true);
+  assert.deepEqual(
+    glued.tokens.filter((t) => t.type !== 'WHITESPACE' && t.type !== 'EOF').map((t) => [t.type, t.value]),
+    [['PARTICLE', '#>entry'], ['CONNECTOR', '->'], ['IDENTIFIER', 'page']],
+  );
+
+  for (const word of ['true-story', 'false-positive']) {
+    const res = parse(`${word}[draft]{note}`, { eventPolicy: 'none' });
+    assert.equal(res.success, true, word);
+    assert.equal(res.tokens[0].type, 'IDENTIFIER', word);
+    assert.equal(res.tokens[0].value, word);
+  }
+
+  const bareAnnot = parse('~#', { eventPolicy: 'none' });
+  assert.equal(bareAnnot.tokens[0].type, 'ANNOTATION');
+
+  const eofStr = parseExpression('note = "unterminated');
+  assert.ok(eofStr.errors.length > 0, 'parseExpression forwards unterminated EOF string diagnostic');
+
+  const table = partTable('a{ x = 1 }\nb{ y = 2 }\n');
+  const hashA = table.hashOf('a');
+  assert.equal(typeof hashA, 'string');
+  assert.equal(table.parses, 0, 'PartTable.hashOf requires zero parses');
+  assert.equal(table.hashOf('missing'), null);
 });

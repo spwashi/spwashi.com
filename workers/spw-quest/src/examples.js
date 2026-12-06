@@ -402,8 +402,8 @@ roles = {
     group: "Stage",
     tab: "Syntax",
     file: "syntax.spw",
-    says: "Joins in pairs worth comparing: company and order (no order, then an order), reach and chain (~> goes toward, -> chains into), regard and subject (@ from where, & about what); a nest; and one line beside itself with one slot turned.",
-    try: "Change regard to tutor@indexing. The field beside it names tutor.",
+    says: "Joins in pairs worth comparing: company and order (no order, then an order), reach and chain (~> goes toward, -> chains into), regard and subject (@ from where, & about what); a nest; and one line beside itself with one slot turned. In the current reader, glued arrows (draft->page, #>entry->page) keep particle, arrow, and target distinct.",
+    try: "Change regard to tutor@indexing, or remove the spaces around -> in chain.",
     script: `#>syntax_stage
 #:showcase #!syntax
 @company: ~"./headings.spw#headings"
@@ -618,6 +618,38 @@ signals{
 }
 
 selectors = [ "concept", "concept{", "concept.}", "concept.]", "concept.)", "concept.>" ]`,
+  },
+  {
+    id: "memory",
+    canvasSnippet: "^memory[part]{lex ~> parse ~> semantic ~> pragmatic}<bank>",
+    group: "Snippets",
+    tab: "Part memory",
+    file: "part-memory.spw",
+    says: "Monotonic phase memory for partially compiled parts: deeper reads add evictable facets, local refs couple cells, and zero-parse hashOf flags stale parts.",
+    try: "Change ~#status from false-positive to stale, or add a local @envelope link inside policy.",
+    asks: "Follow the phase path from lex to pragmatic, then inspect kept registers and parts in Debug.",
+    script: `#>part_memory
+#:architecture #!memory
+@contours: ~"./contours.spw#contour_field"
+
+^envelope[monotonic]{
+  ~#status: "false-positive"
+  phases = path{lex ~> parse ~> semantic ~> pragmatic}
+  evictable = true
+  lens = "part"
+}
+
+^policy[budget]{
+  keep = #[focus, default, history, marks][reg=set]
+  strip_first = envelope[lex, parse]
+  link = @envelope
+}
+
+^check[staleness]{
+  route = #>part_memory -> policy
+  selectors = [ "envelope{", "envelope.}", "envelope.]", "envelope.>" ]
+  !probe{ "compare remembered part hashes with PartTable.hashOf before re-parsing" }
+}`,
   },
   {
     id: "pipeline",

@@ -20,6 +20,7 @@ export const FORMS = Object.freeze([
       ["garden{seed, water}", "Held together. Both are there at once, and their order says nothing."],
       ["garden{seed; water}", "In order. Seed comes first, and the order is part of what it says."],
       ["garden{seed ~> water}", "A path. Seed is carried on to water, and the two stay two."],
+      ["garden{seed->water}", "Glued arrow. A name stops where -> starts, so seed, ->, and water stay separate tokens."],
     ],
   },
   {
@@ -57,6 +58,9 @@ export const FORMS = Object.freeze([
     rows: [
       ["#[seed, water, sun]", "# + [ ] enumerates an unordered set of members."],
       [".{soil = loam}", ". + { } groups named fields into one local property facet."],
+      ["#>entry->next", "A frame address stops before a glued arrow (->), keeping particle and target distinct."],
+      ["true-story[draft]{note}", "Hyphenated boolean lead: true-story stays one identifier, not a boolean plus a tail."],
+      ["false-positive[check]{metric}", "Same rule for false-: hyphenated claims read whole as names."],
     ],
   },
   {

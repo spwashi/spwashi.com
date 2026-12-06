@@ -95,6 +95,7 @@ const FILE_FORMS = Object.freeze([
   { key: "stream", name: "a stream entry", shape: ">>[2026-10-27 13:32] probe — what the run showed.", reads: "A dated line saying what happened: observed, decided, probed.", holds: [], heldBy: [], test: />>\[/ },
   { key: "reading", name: "a reading beside", shape: "~#lens(comparison)", reads: "A reading set beside its subject, by name, so tools can count it.", holds: ["potential", "vibration"], heldBy: ["wonder-block"], test: /~#\w+\(/ },
   { key: "measure-list", name: "a measure list", shape: "$%[part.name, part.body]", reads: "What a question would measure, or the answers it chooses among. The form does not say which.", holds: ["substrate", "measure"], heldBy: ["wonder-block"], test: /\$%\[/ },
+  { key: "part-selector", name: "a part selector", shape: "concept.}  concept.]  concept.)  concept.>", reads: "Ground plus a closing brace addresses one slot of a part without parsing the rest of the file: body (.}), mode (.]), scene (.)), or resolved concept refs (.>). PartTable.hashOf checks body changes with zero parses.", holds: ["ground"], heldBy: [], test: /[A-Za-z_]\.[}\])>]/ },
 ]);
 
 /** Moving between lines: what the shelf and the pivot page do with two lines, or one. */

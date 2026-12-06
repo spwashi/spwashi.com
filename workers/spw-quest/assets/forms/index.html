@@ -745,6 +745,7 @@
     <li><code class="form-line">garden<span data-t="b-direction">{</span>seed, water<span data-t="b-direction">}<wbr></span></code><span class="form-says">Held together. Both are there at once, and their order says nothing.</span><span class="form-go"><a href="/build?script=garden%7Bseed%2C%20water%7D#reading">edit</a> <a href="/pivot?line=garden%7Bseed%2C%20water%7D">pivot</a> <a href="/physics?line=garden%7Bseed%2C%20water%7D">rest</a></span></li>
     <li><code class="form-line">garden<span data-t="b-direction">{</span>seed; water<span data-t="b-direction">}<wbr></span></code><span class="form-says">In order. Seed comes first, and the order is part of what it says.</span><span class="form-go"><a href="/build?script=garden%7Bseed%3B%20water%7D#reading">edit</a> <a href="/pivot?line=garden%7Bseed%3B%20water%7D">pivot</a> <a href="/physics?line=garden%7Bseed%3B%20water%7D">rest</a></span></li>
     <li><code class="form-line">garden<span data-t="b-direction">{</span>seed ~&gt; water<span data-t="b-direction">}<wbr></span></code><span class="form-says">A path. Seed is carried on to water, and the two stay two.</span><span class="form-go"><a href="/build?script=garden%7Bseed%20~%3E%20water%7D#reading">edit</a> <a href="/pivot?line=garden%7Bseed%20~%3E%20water%7D">pivot</a> <a href="/physics?line=garden%7Bseed%20~%3E%20water%7D">rest</a></span></li>
+    <li><code class="form-line">garden<span data-t="b-direction">{</span>seed-&gt;water<span data-t="b-direction">}<wbr></span></code><span class="form-says">Glued arrow. A name stops where -&gt; starts, so seed, -&gt;, and water stay separate tokens.</span><span class="form-go"><a href="/build?script=garden%7Bseed-%3Ewater%7D#reading">edit</a> <a href="/pivot?line=garden%7Bseed-%3Ewater%7D">pivot</a> <a href="/physics?line=garden%7Bseed-%3Ewater%7D">rest</a></span></li>
   </ol>
 </section>
 <section class="form-set" id="walls" aria-labelledby="walls-title">
@@ -779,6 +780,9 @@
   <ol>
     <li><code class="form-line"><span data-t="vibration">#</span><span data-t="b-mode">[</span>seed, water, sun<span data-t="b-mode">]<wbr></span></code><span class="form-says"># + [ ] enumerates an unordered set of members.</span><span class="form-go"><a href="/build?script=%23%5Bseed%2C%20water%2C%20sun%5D#reading">edit</a> <a href="/pivot?line=%23%5Bseed%2C%20water%2C%20sun%5D">pivot</a></span></li>
     <li><code class="form-line"><span data-t="ground">.</span><span data-t="b-direction">{</span>soil <span data-t="binding">=</span> loam<span data-t="b-direction">}<wbr></span></code><span class="form-says">. + { } groups named fields into one local property facet.</span><span class="form-go"><a href="/build?script=.%7Bsoil%20%3D%20loam%7D#reading">edit</a> <a href="/pivot?line=.%7Bsoil%20%3D%20loam%7D">pivot</a></span></li>
+    <li><code class="form-line"><span data-t="frame">#&gt;entry</span>-&gt;next</code><span class="form-says">A frame address stops before a glued arrow (-&gt;), keeping particle and target distinct.</span><span class="form-go"><a href="/build?script=%23%3Eentry-%3Enext#reading">edit</a> <a href="/pivot?line=%23%3Eentry-%3Enext">pivot</a></span></li>
+    <li><code class="form-line">true-story<span data-t="b-mode">[</span>draft<span data-t="b-mode">]<wbr></span><span data-t="b-direction">{</span>note<span data-t="b-direction">}<wbr></span></code><span class="form-says">Hyphenated boolean lead: true-story stays one identifier, not a boolean plus a tail.</span><span class="form-go"><a href="/build?script=true-story%5Bdraft%5D%7Bnote%7D#reading">edit</a> <a href="/pivot?line=true-story%5Bdraft%5D%7Bnote%7D">pivot</a> <a href="/physics?line=true-story%5Bdraft%5D%7Bnote%7D">rest</a></span></li>
+    <li><code class="form-line">false-positive<span data-t="b-mode">[</span>check<span data-t="b-mode">]<wbr></span><span data-t="b-direction">{</span>metric<span data-t="b-direction">}<wbr></span></code><span class="form-says">Same rule for false-: hyphenated claims read whole as names.</span><span class="form-go"><a href="/build?script=false-positive%5Bcheck%5D%7Bmetric%7D#reading">edit</a> <a href="/pivot?line=false-positive%5Bcheck%5D%7Bmetric%7D">pivot</a> <a href="/physics?line=false-positive%5Bcheck%5D%7Bmetric%7D">rest</a></span></li>
   </ol>
 </section>
 <section class="form-set" id="position" aria-labelledby="position-title">
@@ -838,6 +842,7 @@
     <li><a href="/?example=laws#try">kitchen.spw</a> <span class="tab">Local laws</span></li>
     <li><a href="/?example=pantry#try">pantry.spw</a> <span class="tab">Wide body</span></li>
     <li><a href="/?example=contours#try">contours.spw</a> <span class="tab">Semantic contours</span></li>
+    <li><a href="/?example=memory#try">part-memory.spw</a> <span class="tab">Part memory</span></li>
     <li><a href="/?example=pipeline#try">pipeline.spw</a> <span class="tab">Data pipeline</span></li>
     <li><a href="/?example=review#try">review.spw</a> <span class="tab">Review voice</span></li>
     <li><a href="/?example=records#try">records.spw</a> <span class="tab">Engineering records</span></li>

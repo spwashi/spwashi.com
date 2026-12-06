@@ -125,6 +125,15 @@ export const STARTERS = Object.freeze([
     build: "A contour surface linking anchored concepts, stance glosses, and expandable parts.",
     open: "contours",
   }),
+  Object.freeze({
+    id: "memory",
+    setting: "Part memory",
+    line: "^memory(visit)[part]{lex ~> parse ~> semantic ~> pragmatic}<bank>",
+    ask: "Which early phase facets can drop under budget without losing the semantic hash?",
+    talk: "Change visit to snapshot and name which cells stay protected when a bank trims.",
+    build: "A surface tracking disclosed part slots, monotonic phases, and zero-parse staleness.",
+    open: "memory",
+  }),
 ]);
 
 /**

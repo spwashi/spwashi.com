@@ -17,7 +17,7 @@ import { PIVOT_LIMIT } from "./pivot.js";
 import { LINE_LIMIT } from "./reader.js";
 import { FACTSHIFT_LIMIT } from "./specimens.js";
 
-const SHELF_WEIGHT = "About 250 KB raw (~34 KB gzipped): drawers preview up to 24 exemplars and search reads every line.";
+const SHELF_WEIGHT = "~250 KB raw (~34 KB gzip): drawers preview 24 exemplars; search reads every line.";
 const EXAMPLE_IDS = (() => {
   const ids = EXAMPLES.map(({ id }) => id);
   return ids.length > 1 ? `${ids.slice(0, -1).join(", ")} or ${ids.at(-1)}` : ids[0] ?? "";

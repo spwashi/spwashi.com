@@ -57,7 +57,7 @@ export const OPERATORS = Object.freeze([
   Object.freeze({
     sigil: ".", name: "ground", axis: "Resonance ↔ Ground", partner: "vibration", valence: "noble baseline", strategy: "structural",
     cue: "Settle to the local baseline or path.",
-    forms: freezeForms([[".word", "local default"], ["a.b.c", "tight single name"], [".{ k = v }", "property facet"]]),
+    forms: freezeForms([[".word", "local default"], ["a.b.c", "tight single name"], [".{ k = v }", "property facet"], ["part.}", "slot selector"]]),
     reads: "Returns attention to the quiet local baseline, structural facet, or qualified dot-path; anchors # vibration, which projects a resonant name outward.",
     line: ".palette(neutral_paper)[daylight]{ink, ground, edge}<surface>",
     does: "Traverses a framed property path or dereferences the base value from the local register.",
@@ -176,4 +176,5 @@ export const COMPOSITIONS = Object.freeze([
   Object.freeze({ id: "wonder", glyph: "?[\"why?\"]{ !probe{…} }", label: "wonder", says: "? wonder + !probe pairs an open question with the check that settles it." }),
   Object.freeze({ id: "particles", glyph: "#>name #:layer #!aim ~#expect", label: "particles", says: "Two-char sigil compounds point (#>), classify (#:), aim (#!), or hold expectation (~#)." }),
   Object.freeze({ id: "relay", glyph: "{a ~> b}", label: "relay", says: "~> inside or between forms carries state from one stage to the next without fusing them." }),
+  Object.freeze({ id: "selectors", glyph: "part{ .} .] .) .>", label: "selectors", says: "Ground plus a close reads one slot: body (.}), mode (.]), scene (.)), or refs (.>)." }),
 ]);

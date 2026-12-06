@@ -4,7 +4,7 @@
 // show, and opens there by its line (?spw=).
 //
 // `expect` is what the canvas's reader (the workbench's slot reader the app
-// vendors, release 2026.11.07-pre.1) makes of the line:
+// vendors, release 2026.12.05-pre.1 @ 5eb26150) makes of the line:
 //   slots   the rooms read, in the order written (subject, mode, body, scope, projection)
 //   parts   how many parts the body holds
 //   whole   false when the reader leaves a tail unread
@@ -95,6 +95,8 @@ export const BENCH = Object.freeze([
     say: "Lines a hand writes half-way, or in its own alphabet. The canvas should keep what it read and show what it did not.",
     cases: [
       { line: "garden{seed, water", presses: "a brace left open", look: "the word, with the open body shown as not read", expect: { whole: false } },
+      { line: "garden<harvest", presses: "a concept bound left open, < >", look: "the word, with the unclosed concept shown as not read", expect: { slots: rooms("subject"), whole: false } },
+      { line: "true-story[draft]{note}", presses: "hyphenated boolean word", look: "true-story stays one identifier, not a boolean plus tail", expect: { slots: rooms("subject", "mode", "body"), parts: 1, whole: true } },
       { line: "garden}seed", presses: "a stray closer", look: "both readers take the closer into the word; a reader could refuse it", expect: { slots: rooms("subject"), whole: true } },
       { line: "garden{seed]", presses: "pairs that do not match", look: "the word, the rest shown as not read", expect: { slots: rooms("subject"), whole: false } },
       { line: "garden[care][rest]{seed}", presses: "a room written twice", look: "the first lens kept, the rest shown as not read", expect: { slots: rooms("subject", "mode"), whole: false } },
