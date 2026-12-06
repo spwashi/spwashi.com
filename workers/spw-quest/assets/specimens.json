@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1144,
+  "count": 1148,
   "specimens": [
     {
       "id": "h-capsule",
@@ -5633,6 +5633,13 @@
       "line": "#>color_motion[prime]{palette.timing.focus}(css)<one_key>"
     },
     {
+      "id": "p-component-cluster-biology-audit",
+      "source": "plans",
+      "name": "component-cluster-biology-audit",
+      "file": ".agents/plans/component-cluster-biology-audit/index.spw",
+      "line": "#>component_cluster_biology_audit[audit]{slot.brace.type.metabolism}(components)<tooling>"
+    },
+    {
       "id": "p-component-region-personality",
       "source": "plans",
       "name": "component-region-personality",
@@ -5703,6 +5710,13 @@
       "line": "#>engagement_clusters[prime]{wakes.arming.clusters}(runtime)<quiet_arrival>"
     },
     {
+      "id": "p-experiential-audit",
+      "source": "plans",
+      "name": "experiential-audit",
+      "file": ".agents/plans/experiential-audit/index.spw",
+      "line": "#>experiential_audit[audit]{loop.gesture.sensory.return}(experience)<system>"
+    },
+    {
       "id": "p-factshift-center",
       "source": "plans",
       "name": "factshift-center",
@@ -5722,6 +5736,13 @@
       "name": "folio-worktable",
       "file": ".agents/plans/folio-worktable/index.spw",
       "line": "#>folio_worktable[prime]{week.calendar.primes}(folios)<soil>"
+    },
+    {
+      "id": "p-germ-factory-development",
+      "source": "plans",
+      "name": "germ-factory-development",
+      "file": ".agents/plans/germ-factory-development/index.spw",
+      "line": "#>germ_factory_development[prime]{still.germ.kin.seed.restage}(factory)<connected_design>"
     },
     {
       "id": "p-history-reflow",
@@ -5808,6 +5829,13 @@
       "line": "#>operator_resonance_alignment[prime]{sigils.chips.capture}(routes)<one_table>"
     },
     {
+      "id": "p-page-cluster-ontology-audit",
+      "source": "plans",
+      "name": "page-cluster-ontology-audit",
+      "file": ".agents/plans/page-cluster-ontology-audit/index.spw",
+      "line": "#>page_cluster_ontology_audit[audit]{route.ontology.biology.bundle}(pages)<evolution>"
+    },
+    {
       "id": "p-profile-character-card-development",
       "source": "plans",
       "name": "profile-character-card-development",
@@ -5819,7 +5847,7 @@
       "source": "plans",
       "name": "promo-wonder-cycle",
       "file": ".agents/plans/promo-wonder-cycle/index.spw",
-      "line": "#>promo_wonder_cycle[prime]{closes.offers.paths}(now)<what_you_leave_with>"
+      "line": "#>promo_wonder_cycle[prime]{closes.offers.paths}(now)<takeaway>"
     },
     {
       "id": "p-reference-assignment-template",
