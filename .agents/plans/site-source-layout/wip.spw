@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for M0 and the vite import question; the four bins, slices and decision rule stay in PLAN.md. No file moves are active.
+# Review 2026-12-06 — M0 landed (positive SITE_ENTRIES in build-topology.mts, sibling build-topology.d.mts, vite.config.ts wired, split-css.js removed, 12 leaked repo files stopped from shipping to dist/); M2 is next.
 # wip — site-source-layout
 #
 # Hot planning memory. The April stream is preserved at the bottom as history;
@@ -205,12 +205,13 @@ status = "ready_for_M0 once the creator decides the vite import method"
  >>[2026-10-12 10:59] verify — nothing has moved, as the Status line says. scripts/ts/shared/build-topology.mts has no SITE_ENTRIES, vite.config.ts:10 still keeps its own ignoredSegments, and public/ts is in place; the only commit since to touch these paths (9bb8c2e2) edited copy in public/ts/promo-wonder-cycle.ts. M0 waits on the creator choosing how vite.config.ts imports the list, then M2 lands as one commit.
  >>[2026-11-06 12:55] verify — still nothing has moved: git log since 2026-10-10 finds no commit on scripts/ts/shared/build-topology.mts or vite.config.ts; public/ts saw one copy edit (d423d57f) and sw.js one folio-week bump (28fa11c5). REQUIRED_PRECACHE_URLS now opens at sw.js:93, so PLAN.md names it rather than a line. .idea/ is untracked, so M1 is a local editor setting: dist, dist-vite and .tmp are excluded already, 00.unsorted and design/components/captures are not.
  >>[2026-11-06 12:57] probe — wonder_plan_blast_radius: the package.json probe exits 0; 184 scripts sit behind that one file.
+ >>[2026-12-06 16:52] contract — Landed M0 via the sibling .d.mts pattern (scripts/typed/shared/build-topology.d.mts). Replaced BUILD_EXCLUDED_TOP_LEVEL deny-list with positive SITE_ENTRIES + isServedPath + shouldIgnoreViteEntry in scripts/ts/shared/build-topology.mts, wired vite.config.ts to import it, removed obsolete root split-css.js and its site-contracts guard, added .junie/ to .gitignore. Stopped 12 leaked repo-control entries (CLAUDE/GEMINI/GPT/GROK/README.md, docs/, postcss.config.mjs, tsconfig.public*.json, .cursorrules, .gitattributes, .vscode/) from shipping into dist/.
 }
 
 ^"cache"{
- ~#status: "waiting"
- ~#next_commit: "~[build] Name what ships in one list in build-topology, and let vite.config.ts read that list"
- ~#files_hot: "scripts/ts/shared/build-topology.mts, vite.config.ts, tsconfig.json, scripts/template.d.mts"
- ~#gate: "the creator's pick of how vite.config.ts imports the list: cast the compiled .mjs, import the .mts source, or add a sibling .d.mts"
- ~#last_stream: "2026-11-06"
+ ~#status: "tending"
+ ~#next_commit: "~[build] Move public/ts -> src/ts (M2)"
+ ~#files_hot: "tsconfig.runtime.json, tsconfig.public-sources.json, tsconfig.public.json, scripts/build-compile.mjs"
+ ~#gate: "M2 awaits a single clean commit across tsconfigs, scripts, and .spw tilde paths"
+ ~#last_stream: "2026-12-06"
 }

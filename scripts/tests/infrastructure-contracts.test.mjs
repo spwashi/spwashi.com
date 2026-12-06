@@ -33,8 +33,10 @@ import {
 
 import {
   isErrnoCode,
+  isServedPath,
   shouldExcludeBuildPath,
   shouldIgnoreValidationPath,
+  shouldIgnoreViteEntry,
 } from '../typed/shared/build-topology.mjs';
 import {
   isPublicSpecifier,
@@ -84,6 +86,51 @@ test('claude worktrees stay outside public build and validation walks', () => {
   assert.equal(shouldIgnoreValidationPath(isolated), true);
 });
 
+test('positive SITE_ENTRIES allow-list ships site files and excludes repo control files', () => {
+  for (const served of [
+    'index.html',
+    'about/index.html',
+    'public/css/style.css',
+    'sw.js',
+    'robots.txt',
+    'llms.txt',
+    '.spw/site.spw',
+    '.well-known/security.txt',
+  ]) {
+    assert.equal(isServedPath(served), true, `expected served: ${served}`);
+    assert.equal(shouldExcludeBuildPath(served), false, `expected included: ${served}`);
+  }
+
+  for (const excluded of [
+    'AGENTS.md',
+    'CLAUDE.md',
+    'GEMINI.md',
+    'GPT.md',
+    'GROK.md',
+    'README.md',
+    'docs/developer-topography.md',
+    'postcss.config.mjs',
+    'tsconfig.public.json',
+    'tsconfig.public-sources.json',
+    '.cursorrules',
+    '.gitattributes',
+    '.vscode/settings.json',
+    'split-css.js',
+    '.spw/_workbench/README.md',
+    '.spw/gen/memo.json',
+    'public/ts/example.ts',
+    'workers/spw-quest/src/index.ts',
+  ]) {
+    assert.equal(isServedPath(excluded), false, `expected excluded: ${excluded}`);
+    assert.equal(shouldExcludeBuildPath(excluded), true, `expected excluded: ${excluded}`);
+  }
+
+  assert.equal(shouldIgnoreViteEntry('about/index.html'), false);
+  assert.equal(shouldIgnoreViteEntry('.spw/site.spw'), true);
+  assert.equal(shouldIgnoreViteEntry('design/catalog/index.html'), true);
+  assert.equal(shouldIgnoreViteEntry('CLAUDE.md'), true);
+});
+
 test('design catalog line lookup indexes each source once without line drift', () => {
   const lineAt = createLineLocator('alpha\nbeta\n\ngamma');
 
@@ -125,9 +172,11 @@ test('per-file JS module minifier preserves relative and public import specifier
   assert.match(minified, /mountExample/);
 
   const viteConfig = await readFile(path.join(ROOT, 'vite.config.ts'), 'utf8');
-  assert.match(viteConfig, /'workers'/);
-  assert.match(viteConfig, /'design\/components\/captures'/);
-  assert.match(viteConfig, /'\.tmp'/);
+  assert.match(viteConfig, /shouldIgnoreViteEntry/);
+  assert.match(viteConfig, /build-topology\.mjs/);
+  assert.equal(shouldIgnoreViteEntry('workers/spw-quest/index.html'), true);
+  assert.equal(shouldIgnoreViteEntry('design/components/captures/index.html'), true);
+  assert.equal(shouldIgnoreViteEntry('.tmp/index.html'), true);
 });
 
 test('design catalog image references retain route, alt text, and responsive sources', () => {

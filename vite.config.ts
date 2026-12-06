@@ -5,36 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 
 import { renderTemplate as renderTemplateRuntime } from './scripts/template.mjs';
+import {
+  shouldIgnoreViteEntry,
+  toPosixPath,
+} from './scripts/typed/shared/build-topology.mjs';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
-const ignoredSegments = new Set([
-  '.agents',
-  '.claude',
-  '.git',
-  '.github',
-  '.idea',
-  '.references',
-  '.spw',
-  '.tmp',
-  '.wrangler',
-  '00.unsorted',
-  '_partials',
-  'dist',
-  'dist-vite',
-  'node_modules',
-  'scripts',
-  'src',
-  'types',
-  'workers',
-]);
-const ignoredPrefixes = [
-  '.spw/_workbench',
-  'design/catalog',
-  'design/components/captures',
-  'public/images/renders/_raw',
-  'public/images/renders/_raw-2x2',
-  'public/ts',
-];
 const templateDependencyPrefixes = [
   '_partials',
 ];
@@ -45,10 +21,6 @@ const renderTemplate = renderTemplateRuntime as (
   source: string,
   options?: { sourceLabel?: string },
 ) => Promise<{ output: string; warnings: string[] }>;
-
-function toPosixPath(value: string): string {
-  return value.split(path.sep).join('/');
-}
 
 function resolveManualChunk(id: string): string | undefined {
   const normalized = toPosixPath(id);
@@ -64,18 +36,9 @@ function resolveManualChunk(id: string): string | undefined {
   return undefined;
 }
 
-function shouldIgnoreEntry(relativePath: string): boolean {
-  const normalizedPath = toPosixPath(relativePath).replace(/^\/+/, '');
-  if (!normalizedPath) return true;
-
-  const segments = normalizedPath.split('/');
-  if (segments.some((segment) => ignoredSegments.has(segment))) return true;
-  return ignoredPrefixes.some((prefix) => normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`));
-}
-
 function isRouteHtmlFile(relativePath: string): boolean {
   const normalizedPath = toPosixPath(relativePath).replace(/^\/+/, '');
-  return normalizedPath.endsWith('.html') && !shouldIgnoreEntry(normalizedPath);
+  return normalizedPath.endsWith('.html') && !shouldIgnoreViteEntry(normalizedPath);
 }
 
 function isTemplateDependency(relativePath: string): boolean {
@@ -118,7 +81,7 @@ function collectHtmlInputs(directoryPath: string, inputs: Record<string, string>
   for (const entry of entries) {
     const entryPath = path.join(directoryPath, entry.name);
     const relativePath = path.relative(rootDir, entryPath);
-    if (shouldIgnoreEntry(relativePath)) continue;
+    if (shouldIgnoreViteEntry(relativePath)) continue;
 
     if (entry.isDirectory()) {
       collectHtmlInputs(entryPath, inputs);

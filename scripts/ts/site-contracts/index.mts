@@ -477,14 +477,6 @@ async function collectSyntaxCheckTargets(): Promise<string[]> {
   await walk(path.join(ROOT_DIR, 'public/js'));
   await walk(path.join(ROOT_DIR, 'scripts'));
 
-  const splitCssPath = path.join(ROOT_DIR, 'split-css.js');
-  try {
-    await fs.access(splitCssPath);
-    targets.push(splitCssPath);
-  } catch {
-    // Optional helper script; ignore if absent.
-  }
-
   for (const workerPath of [path.join(ROOT_DIR, 'sw.js'), path.join(ROOT_DIR, 'public/sw.js')]) {
     try {
       await fs.access(workerPath);
