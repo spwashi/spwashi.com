@@ -174,3 +174,49 @@ test('the corridor stays on every page, a mood travels into a room, and the peer
   assert.equal(pinch.status, 200);
   assert.match(pinch.headers.get('content-type'), /javascript/);
 });
+
+test('every leave is a plain link to wap.mom with no referrer, and the dock keeps one in reach', async () => {
+  for (const path of ['/', '/to-you/', '/settle/', '/after-hours/', '/dossier/']) {
+    const res = await get(path);
+    assert.equal(res.headers.get('referrer-policy'), 'no-referrer', path);
+    const html = await res.text();
+    const exits = [...html.matchAll(/<a\b[^>]*\bdata-exit\b[^>]*>/g)].map((m) => m[0]);
+    assert.ok(exits.length >= 3, `${path}: topbar, footer and dock each leave`);
+    for (const tag of exits) {
+      assert.match(tag, /href="https:\/\/wap\.mom\/"/, tag);
+      assert.match(tag, /rel="noreferrer"/, tag);
+    }
+    assert.match(html, /<div class="dock">[\s\S]*class="dock-exit" data-exit/, `${path}: dock exit`);
+    assert.doesNotMatch(html, /wikipedia/i, path);
+  }
+  const code = await (await get('/app.js')).text();
+  assert.match(code, /dataset\.veil = "1"/, 'the page blanks before it leaves');
+  assert.match(code, /location\.replace\(href\)/);
+  assert.doesNotMatch(code, /location\.replace\(leaveLink\)/, 'every shortcut goes through the blanking leave');
+});
+
+test('a room steers from the dock, one ending owns where next, and the rest sits behind the scene', async () => {
+  for (const slug of ['after-hours', 'dispatch', 'threshold', 'dossier']) {
+    const html = await (await get(`/${slug}/`)).text();
+    assert.match(html, /id="steer-toggle"[^>]*aria-controls="tune-drawer"[^>]*hidden/, `${slug}: steer starts hidden until script`);
+    assert.match(html, /<section class="steer" id="tune-drawer"[^>]*hidden>/, `${slug}: sheet starts closed`);
+    assert.equal((html.match(/data-gradient-axis="/g) || []).length, 6, `${slug}: one line per axis`);
+    assert.equal((html.match(/id="tune-drawer"/g) || []).length, 1, `${slug}: one tuner`);
+    assert.doesNotMatch(html, /<nav class="next"/, `${slug}: the paths own where next`);
+    assert.equal((html.match(/data-path-choice="[a-z]+" data-gradient=/g) || []).length, 3, `${slug}: each thread knows its room's profile`);
+    const behind = html.match(/<details class="behind" id="behind">([\s\S]*?)<\/details>\s*<section class="tease-shot/);
+    assert.ok(behind, `${slug}: behind-the-scene folds the notes`);
+    assert.match(behind[1], /Door \d of 4/);
+    assert.match(behind[1], /id="craft-drawer"/);
+    assert.match(behind[1], /class="keeps"/);
+    assert.match(html, /<section class="linger"/, `${slug}: linger stays in view`);
+    assert.ok(html.indexOf('class="story-paths"') < html.indexOf('class="linger"'), `${slug}: threads come before lingering`);
+  }
+  const home = await (await get('/')).text();
+  assert.doesNotMatch(home, /id="steer-toggle"/, 'the home page keeps its own drawer');
+  assert.equal((home.match(/id="tune-drawer"/g) || []).length, 1);
+  const code = await (await get('/app.js')).text();
+  assert.doesNotThrow(() => new vm.Script(code));
+  assert.match(code, /slotsAligned = true;/, 'steering inside a room turns the words');
+  assert.match(code, /your pace: /, 'the timed bar says whose pace it keeps');
+});

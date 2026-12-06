@@ -7,10 +7,12 @@ export function renderStoryPaths(slug, stories) {
   const options = PATHS[slug];
   if (!options) return '';
   const titles = Object.fromEntries(stories.map(({ slug: key, title }) => [key, title]));
+  const profiles = Object.fromEntries(stories.filter((story) => story.gradient).map(({ slug: key, gradient }) => [key, gradient]));
+  const gradientOf = (room) => (profiles[room] ? ` data-gradient="${escape(JSON.stringify(profiles[room]))}"` : '');
   return `<section class="story-paths" aria-labelledby="story-paths-title" data-path-room="${escape(slug)}">
     <h2 id="story-paths-title" class="kicker">Where does this moment go?</h2>
     <p class="note">Choose a thread to read what follows. Every door stays open.</p>
-    <div class="path-choices">${options.map((choice) => `<details data-path-choice="${escape(choice.key)}"><summary>${escape(choice.label)}</summary><p>${escape(choice.beat)}</p><p><a class="read-link" href="/${escape(choice.to)}/">Continue to ${escape(titles[choice.to] || choice.to)} →</a></p></details>`).join('')}</div>
+    <div class="path-choices">${options.map((choice) => `<details data-path-choice="${escape(choice.key)}"${gradientOf(choice.to)}><summary>${escape(choice.label)}</summary><p>${escape(choice.beat)}</p><p><a class="read-link" href="/${escape(choice.to)}/">Continue to ${escape(titles[choice.to] || choice.to)} →</a></p></details>`).join('')}</div>
     <div class="path-memory" hidden>
       <label><input type="checkbox" data-path-keep> Remember my choices for seven days on this device</label>
       <p class="note" data-path-status aria-live="polite">Nothing is remembered unless you choose it.</p>

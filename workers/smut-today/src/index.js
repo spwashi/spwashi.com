@@ -27,11 +27,12 @@ import {
   GRADIENTS,
   LEXICON_FAMILIES,
   PHASES,
+  SLOT_AXIS,
   serializeSomaticClient,
   stationWord,
 } from "./somatic.js";
 
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 const PINCH_PATH = peerScriptPath("pinch-text-scale");
 
 const WORDS_PER_MINUTE = 220;
@@ -69,8 +70,9 @@ const PITCHES = [
   },
 ];
 
-/* Where the leave link goes. Somewhere boring, loads fast, explains nothing. */
-const LEAVE_URL = "https://en.wikipedia.org/wiki/Main_Page";
+/* Where every leave goes: the periodical next door. A quiet page that loads fast and
+   explains nothing. Each leave is a plain link first; the page only blanks itself on the way out. */
+const LEAVE_URL = "https://wap.mom/";
 
 
 function murmur(clock) {
@@ -90,8 +92,8 @@ const MANIFEST = Object.freeze({
   start_url: "/",
   scope: "/",
   display: "standalone",
-  background_color: "#11090c",
-  theme_color: "#11090c",
+  background_color: "#090306",
+  theme_color: "#090306",
   icons: [
     { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
     { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
@@ -183,7 +185,7 @@ const APP_JS = `(() => {
   const main = document.querySelector("main");
   import("/text-scale.js").then(({ mountTextScale, setTextScale }) => {
     kitSet = setTextScale;
-    if (main) mountTextScale(main, { ignore: ".spw-editor, .word-slot, .room-dial, .corridor, .tune-drawer" });
+    if (main) mountTextScale(main, { ignore: ".spw-editor, .word-slot, .slot-popover, .beat-cue, .room-dial, .corridor, .tune-drawer, .dock" });
   }).catch(() => {});
 
   /* 2. PWA controls & privacy sweep on Forget me. */
@@ -389,7 +391,7 @@ const APP_JS = `(() => {
     });
   }
 
-  /* 4c. Configurable steamy word slots & editorial screenshot framing. */
+  /* 4c. Configurable gradient-backed word slots, inline tuner popover & editorial screenshot framing. */
   const slotState = (() => {
     try { return JSON.parse(localStorage.getItem(ROOM_KEY) || "{}") || {}; } catch { return {}; }
   })();
@@ -397,28 +399,175 @@ const APP_JS = `(() => {
     Object.assign(slotState, patch);
     try { localStorage.setItem(ROOM_KEY, JSON.stringify(slotState)); } catch {}
   };
+  const syncSlotVisual = (btn) => {
+    const choices = (btn.dataset.choices || "").split("|").filter(Boolean);
+    if (!choices.length) return;
+    const idx = Math.max(0, choices.indexOf(btn.textContent.trim()));
+    const pct = choices.length > 1 ? Math.round((idx / (choices.length - 1)) * 100) : 50;
+    btn.dataset.step = (idx + 1) + "/" + choices.length;
+    btn.style.setProperty("--slot-level", pct + "%");
+  };
   const paintSlots = (overrides = {}) => {
     document.querySelectorAll(".word-slot[data-slot]").forEach((btn) => {
       const key = (btn.dataset.slot || "").toLowerCase();
       const val = overrides[key] || (slotState.words && slotState.words[key]);
       if (val) btn.textContent = val;
+      syncSlotVisual(btn);
     });
+  };
+
+  /* 4d. Somatic variable-timeout reveal ("Pace this scene"): bedside dock controls, inline beat cue, and live gradient pacing. */
+` + "  " + serializeSomaticClient() + `
+  const AXIS_META = Object.fromEntries(GRADIENTS.map((g) => [g.key, g]));
+  let slotPop = null;
+  let activeSlotBtn = null;
+  const closeSlotPop = () => {
+    if (slotPop) slotPop.hidden = true;
+    if (activeSlotBtn) {
+      activeSlotBtn.removeAttribute("data-pop-open");
+      activeSlotBtn = null;
+    }
+  };
+  const ensureSlotPop = () => {
+    if (slotPop) return slotPop;
+    slotPop = document.createElement("div");
+    slotPop.className = "slot-popover";
+    slotPop.setAttribute("role", "dialog");
+    slotPop.setAttribute("aria-label", "Tune sentence gradient");
+    slotPop.hidden = true;
+    document.body.appendChild(slotPop);
+    return slotPop;
+  };
+  const positionSlotPop = (btn) => {
+    if (!slotPop || slotPop.hidden) return;
+    const r = btn.getBoundingClientRect();
+    const popW = Math.min(320, window.innerWidth - 24);
+    slotPop.style.width = popW + "px";
+    const left = Math.max(12, Math.min(window.innerWidth - popW - 12, r.left + r.width / 2 - popW / 2));
+    const popH = slotPop.offsetHeight || 110;
+    const below = r.bottom + 10 + popH < window.innerHeight - 68;
+    const top = below ? r.bottom + 10 : Math.max(12, r.top - popH - 10);
+    slotPop.style.left = Math.round(left) + "px";
+    slotPop.style.top = Math.round(top) + "px";
+  };
+  const applyAxisDial = (axisKey, val, alignAll = true) => {
+    const base = slotState.gradient ? normalizeGradient(slotState.gradient) : { ...DEFAULT_GRADIENT };
+    base[axisKey] = clampGradientValue(val);
+    saveRoomState({ gradient: base });
+    if (alignAll && roomAlignBtn) slotsAligned = true;
+    paintGradientReflections(base);
+    if (timedIdx >= 0 && !timedHeld && (axisKey === "tempo" || axisKey === "edge")) stepTimed(true);
+  };
+  const openSlotPop = (btn) => {
+    const pop = ensureSlotPop();
+    if (activeSlotBtn && activeSlotBtn !== btn) activeSlotBtn.removeAttribute("data-pop-open");
+    activeSlotBtn = btn;
+    btn.dataset.popOpen = "true";
+    const key = (btn.dataset.slot || "").toLowerCase();
+    const axisKey = btn.dataset.axis || SLOT_AXIS[btn.dataset.slot] || "";
+    const meta = AXIS_META[axisKey] || null;
+    const choices = (btn.dataset.choices || "").split("|").filter(Boolean);
+    const cur = btn.textContent.trim();
+    const curIdx = Math.max(0, choices.indexOf(cur));
+    const dialVal = meta ? (slotState.gradient ? clampGradientValue(slotState.gradient[axisKey]) : slotDialValue(curIdx, choices.length)) : 50;
+
+    pop.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "slot-pop-head";
+    const title = document.createElement("span");
+    title.className = "slot-pop-axis";
+    title.textContent = meta ? meta.name + " · " + stationWord(axisKey, dialVal) : "Your word · manual";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "slot-pop-close";
+    close.setAttribute("aria-label", "Close");
+    close.textContent = "×";
+    close.addEventListener("click", closeSlotPop);
+    head.append(title, close);
+    pop.appendChild(head);
+
+    const pills = document.createElement("div");
+    pills.className = "slot-pop-pills";
+    choices.forEach((choice, i) => {
+      const p = document.createElement("button");
+      p.type = "button";
+      p.className = "slot-pop-pill";
+      p.textContent = choice;
+      p.setAttribute("aria-pressed", String(choice === cur));
+      p.addEventListener("click", () => {
+        const words = { ...(slotState.words || {}), [key]: choice };
+        saveRoomState({ words });
+        paintSlots(words);
+        btn.dataset.turn = "true";
+        setTimeout(() => { delete btn.dataset.turn; }, 240);
+        if (meta) {
+          const v = slotDialValue(i, choices.length);
+          applyAxisDial(axisKey, v, false);
+          title.textContent = meta.name + " · " + stationWord(axisKey, v);
+          const range = pop.querySelector("input[type='range']");
+          if (range) range.value = String(v);
+        }
+        pills.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === choice)));
+      });
+      pills.appendChild(p);
+    });
+    pop.appendChild(pills);
+
+    if (meta) {
+      const scaleWrap = document.createElement("div");
+      scaleWrap.className = "slot-pop-scale";
+      const poles = document.createElement("div");
+      poles.className = "slot-pop-poles";
+      const low = document.createElement("span");
+      low.textContent = meta.low;
+      const high = document.createElement("span");
+      high.textContent = meta.high;
+      poles.append(low, high);
+      const range = document.createElement("input");
+      range.type = "range";
+      range.min = "0";
+      range.max = "100";
+      range.step = "2";
+      range.value = String(dialVal);
+      range.setAttribute("aria-label", "Scale " + meta.name + " across the story");
+      range.addEventListener("input", () => {
+        const v = clampGradientValue(range.value);
+        applyAxisDial(axisKey, v, true);
+        title.textContent = meta.name + " · " + stationWord(axisKey, v);
+        const nowWord = btn.textContent.trim();
+        pills.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === nowWord)));
+      });
+      scaleWrap.append(range, poles);
+      pop.appendChild(scaleWrap);
+    }
+
+    pop.hidden = false;
+    positionSlotPop(btn);
   };
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".word-slot[data-slot]");
-    if (!btn) return;
-    const key = (btn.dataset.slot || "").toLowerCase();
-    const choices = (btn.dataset.choices || "").split("|").filter(Boolean);
-    if (!choices.length) return;
-    const cur = btn.textContent.trim();
-    const idx = choices.indexOf(cur);
-    const next = choices[(idx + 1) % choices.length];
-    const words = { ...(slotState.words || {}), [key]: next };
-    saveRoomState({ words });
-    paintSlots(words);
-    btn.dataset.turn = "true";
-    setTimeout(() => { delete btn.dataset.turn; }, 240);
+    if (btn) {
+      const key = (btn.dataset.slot || "").toLowerCase();
+      const choices = (btn.dataset.choices || "").split("|").filter(Boolean);
+      if (!choices.length) return;
+      const cur = btn.textContent.trim();
+      const idx = choices.indexOf(cur);
+      const nextIdx = (idx + 1) % choices.length;
+      const next = choices[nextIdx];
+      const words = { ...(slotState.words || {}), [key]: next };
+      saveRoomState({ words });
+      paintSlots(words);
+      btn.dataset.turn = "true";
+      setTimeout(() => { delete btn.dataset.turn; }, 240);
+      openSlotPop(btn);
+      return;
+    }
+    if (slotPop && !slotPop.hidden && !e.target.closest(".slot-popover")) {
+      closeSlotPop();
+    }
   });
+  addEventListener("scroll", () => { if (activeSlotBtn && slotPop && !slotPop.hidden) positionSlotPop(activeSlotBtn); }, { passive: true });
+  addEventListener("resize", () => { if (activeSlotBtn && slotPop && !slotPop.hidden) positionSlotPop(activeSlotBtn); }, { passive: true });
 
   document.addEventListener("click", (e) => {
     const shotBtn = e.target.closest("[data-shot-btn]");
@@ -440,20 +589,89 @@ const APP_JS = `(() => {
     }
   });
 
-  /* 4d. Somatic variable-timeout reveal ("Timed unfold"): breathes with phase, syntax, Spw pause, and dialed gradients. */
-` + "  " + serializeSomaticClient() + `
   const timedBtn = document.getElementById("timed-toggle");
   const timedBar = document.getElementById("timed-bar");
   const timedFill = document.getElementById("timed-fill");
   const timedLabel = document.getElementById("timed-label");
   const timedHold = document.getElementById("timed-hold");
   const timedSkip = document.getElementById("timed-skip");
+  const dockPaceGroup = document.getElementById("dock-pace-group");
+  const dockPaceBtn = document.getElementById("dock-pace-toggle");
+  const dockSlower = document.getElementById("dock-slower");
+  const dockHold = document.getElementById("dock-hold");
+  const dockFaster = document.getElementById("dock-faster");
+  const dockNext = document.getElementById("dock-next");
+  const dockReadout = document.getElementById("dock-pace-readout");
+  const dockBreathFill = document.getElementById("dock-breath-fill");
+  const dockBarEl = document.querySelector(".dock-bar");
+  let beatCue = null;
   let timedBaseOverride = null;
   let timedHandle = 0;
   let timedIdx = -1;
   let timedHeld = false;
   const beatNodes = prose ? [...prose.querySelectorAll(":scope > p, .beat-wrap")] : [];
   const phaseOfNode = (node) => node?.dataset?.phase || node?.querySelector("p[data-phase]")?.dataset?.phase || "build";
+  const currentTempoVal = () => {
+    if (slotState.gradient && typeof slotState.gradient.tempo === "number") return clampGradientValue(slotState.gradient.tempo);
+    const profile = roomArticle ? (() => { try { return JSON.parse(roomArticle.dataset.gradient || "{}"); } catch { return {}; } })() : {};
+    return clampGradientValue(profile.tempo ?? 50);
+  };
+  const nudgeTempo = (delta) => {
+    const base = slotState.gradient ? normalizeGradient(slotState.gradient) : (() => {
+      try { return normalizeGradient(JSON.parse(roomArticle?.dataset.gradient || "{}")); } catch { return { ...DEFAULT_GRADIENT }; }
+    })();
+    base.tempo = clampGradientValue(base.tempo + delta);
+    base.edge = clampGradientValue(base.edge - Math.round(delta * 0.35));
+    saveRoomState({ gradient: base });
+    if (roomAlignBtn) slotsAligned = true;
+    paintGradientReflections(base);
+    if (timedIdx >= 0 && !timedHeld) stepTimed(true);
+  };
+  const ensureBeatCue = () => {
+    if (beatCue) return beatCue;
+    beatCue = document.createElement("div");
+    beatCue.className = "beat-cue";
+    beatCue.setAttribute("role", "group");
+    beatCue.setAttribute("aria-label", "Direct the pacing");
+    const status = document.createElement("span");
+    status.className = "beat-cue-status";
+    const slowB = document.createElement("button");
+    slowB.type = "button";
+    slowB.className = "cue-btn";
+    slowB.textContent = "Slower";
+    slowB.addEventListener("click", () => nudgeTempo(-18));
+    const holdB = document.createElement("button");
+    holdB.type = "button";
+    holdB.className = "cue-btn cue-hold";
+    holdB.textContent = "Hold";
+    holdB.addEventListener("click", () => toggleHold());
+    const fastB = document.createElement("button");
+    fastB.type = "button";
+    fastB.className = "cue-btn";
+    fastB.textContent = "Faster";
+    fastB.addEventListener("click", () => nudgeTempo(18));
+    const nextB = document.createElement("button");
+    nextB.type = "button";
+    nextB.className = "cue-btn cue-next";
+    nextB.textContent = "Next →";
+    nextB.addEventListener("click", () => takeNextBeat());
+    beatCue.append(status, slowB, holdB, fastB, nextB);
+    return beatCue;
+  };
+  const paintFillBar = (el, ms, freeze) => {
+    if (!el) return;
+    if (freeze) {
+      const cur = getComputedStyle(el).transform;
+      el.style.transition = "none";
+      if (cur && cur !== "none") el.style.transform = cur;
+      return;
+    }
+    el.style.transition = "none";
+    el.style.transform = "scaleX(0)";
+    void el.offsetWidth;
+    el.style.transition = "transform " + ms + "ms linear";
+    el.style.transform = "scaleX(1)";
+  };
   const nextTimedDelay = (node, idx) => {
     const still = document.documentElement.dataset.move === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) return 150;
@@ -463,6 +681,27 @@ const APP_JS = `(() => {
     const words = (textEl.textContent || "").trim().split(/\\s+/).filter(Boolean).length;
     return phaseDelayMs({ baseMs: base, jitterMs: jitter, phase: phaseOfNode(node), words, idx, dial: slotState.gradient || null });
   };
+  const syncDockPaceUI = (active) => {
+    if (dockPaceBtn) {
+      dockPaceBtn.setAttribute("aria-pressed", String(active));
+      dockPaceBtn.textContent = active ? "All" : "Pace";
+    }
+    [dockSlower, dockHold, dockFaster, dockNext, dockReadout].forEach((el) => {
+      if (el) el.hidden = !active;
+    });
+    if (dockBarEl) {
+      dockBarEl.classList.toggle("is-pacing", active);
+      dockBarEl.classList.toggle("is-held", active && timedHeld);
+    }
+    if (dockHold) {
+      dockHold.setAttribute("aria-pressed", String(timedHeld));
+      dockHold.textContent = timedHeld ? "Flow" : "Hold";
+    }
+    if (!active && dockBreathFill) {
+      dockBreathFill.style.transition = "none";
+      dockBreathFill.style.transform = "scaleX(0)";
+    }
+  };
   const stopTimed = () => {
     clearTimeout(timedHandle);
     timedHandle = 0;
@@ -470,6 +709,7 @@ const APP_JS = `(() => {
     timedHeld = false;
     prose?.classList.remove("is-timed");
     beatNodes.forEach((n) => n.classList.remove("is-veiled", "is-current-beat"));
+    beatCue?.remove();
     if (timedBar) {
       timedBar.hidden = true;
       delete timedBar.dataset.held;
@@ -480,10 +720,44 @@ const APP_JS = `(() => {
     }
     if (timedBtn) {
       timedBtn.setAttribute("aria-pressed", "false");
-      timedBtn.textContent = "Timed unfold";
+      timedBtn.textContent = "Pace this scene";
     }
+    syncDockPaceUI(false);
   };
-  const stepTimed = () => {
+  const toggleHold = () => {
+    if (timedIdx < 0) return;
+    timedHeld = !timedHeld;
+    if (timedHold) {
+      timedHold.setAttribute("aria-pressed", String(timedHeld));
+      timedHold.textContent = timedHeld ? "Continue" : "Hold here";
+    }
+    stepTimed(true);
+  };
+  const takeNextBeat = () => {
+    if (timedIdx < 0) return;
+    timedHeld = false;
+    if (timedHold) {
+      timedHold.setAttribute("aria-pressed", "false");
+      timedHold.textContent = "Hold here";
+    }
+    timedIdx += 1;
+    stepTimed(false);
+  };
+  const startTimed = () => {
+    if (!prose || beatNodes.length <= 1) return;
+    if (focusedIdx >= 0) { focusedIdx = -1; paintFocus(); }
+    timedIdx = 0;
+    timedHeld = false;
+    prose.classList.add("is-timed");
+    if (timedBtn) {
+      timedBtn.setAttribute("aria-pressed", "true");
+      timedBtn.textContent = "Show whole page";
+    }
+    if (timedBar) timedBar.hidden = false;
+    syncDockPaceUI(true);
+    stepTimed(false);
+  };
+  const stepTimed = (noScroll = false) => {
     if (timedIdx < 0) return;
     if (timedIdx >= beatNodes.length) {
       stopTimed();
@@ -492,73 +766,79 @@ const APP_JS = `(() => {
     clearTimeout(timedHandle);
     const node = beatNodes[timedIdx];
     const phase = phaseOfNode(node);
+    const tempoWord = stationWord("tempo", currentTempoVal());
     beatNodes.forEach((n, i) => {
       n.classList.toggle("is-veiled", i > timedIdx);
       n.classList.toggle("is-current-beat", i === timedIdx);
     });
-    node.scrollIntoView({ behavior: document.documentElement.dataset.move === "still" ? "auto" : "smooth", block: "center" });
+    if (!noScroll) {
+      node.scrollIntoView({ behavior: document.documentElement.dataset.move === "still" ? "auto" : "smooth", block: "center" });
+    }
+    syncDockPaceUI(true);
+    const cue = ensureBeatCue();
+    const cueStatus = cue.querySelector(".beat-cue-status");
+    const cueHold = cue.querySelector(".cue-hold");
+    const cueNext = cue.querySelector(".cue-next");
     if (timedIdx + 1 >= beatNodes.length) {
       if (timedLabel) timedLabel.textContent = phase + " · final beat reached.";
+      if (dockReadout) dockReadout.textContent = phase + " · end";
       if (timedFill) timedFill.style.transform = "scaleX(1)";
+      if (dockBreathFill) dockBreathFill.style.transform = "scaleX(1)";
+      cue.remove();
       return;
     }
+    node.after(cue);
+    if (cueHold) cueHold.textContent = timedHeld ? "Flow" : "Hold";
+    if (cueNext) cueNext.textContent = "Next (" + (timedIdx + 2) + "/" + beatNodes.length + ") →";
     if (timedHeld) {
       if (timedBar) timedBar.dataset.held = "true";
-      if (timedLabel) timedLabel.textContent = phase + " · held here";
-      if (timedFill) {
-        const cur = getComputedStyle(timedFill).transform;
-        timedFill.style.transition = "none";
-        if (cur && cur !== "none") timedFill.style.transform = cur;
-      }
+      if (timedLabel) timedLabel.textContent = phase + " · held here" + (slotState.gradient ? " · your pace: " + tempoWord : "");
+      if (dockReadout) dockReadout.textContent = phase + " · held";
+      if (cueStatus) cueStatus.textContent = phase + " · held · " + tempoWord;
+      paintFillBar(timedFill, 0, true);
+      paintFillBar(dockBreathFill, 0, true);
       return;
     }
     if (timedBar) delete timedBar.dataset.held;
     const ms = nextTimedDelay(node, timedIdx);
-    if (timedLabel) timedLabel.textContent = phase + " · next beat in " + (ms / 1000).toFixed(1) + "s";
-    if (timedFill) {
-      timedFill.style.transition = "none";
-      timedFill.style.transform = "scaleX(0)";
-      void timedFill.offsetWidth;
-      timedFill.style.transition = "transform " + ms + "ms linear";
-      timedFill.style.transform = "scaleX(1)";
-    }
+    const secs = (ms / 1000).toFixed(1) + "s";
+    if (timedLabel) timedLabel.textContent = phase + " · next beat in " + secs + (slotState.gradient ? " · your pace: " + stationWord("tempo", slotState.gradient.tempo) : "");
+    if (dockReadout) dockReadout.textContent = tempoWord + " · " + secs;
+    if (cueStatus) cueStatus.textContent = phase + " · " + tempoWord + " · " + secs;
+    paintFillBar(timedFill, ms, false);
+    paintFillBar(dockBreathFill, ms, false);
     timedHandle = setTimeout(() => {
       timedIdx += 1;
-      stepTimed();
+      stepTimed(false);
     }, ms);
   };
   if (prose && timedBtn && beatNodes.length > 1) {
     timedBtn.hidden = false;
-    timedBtn.addEventListener("click", () => {
-      if (timedIdx >= 0) {
-        stopTimed();
-      } else {
-        if (focusedIdx >= 0) { focusedIdx = -1; paintFocus(); }
-        timedIdx = 0;
-        timedHeld = false;
-        prose.classList.add("is-timed");
-        timedBtn.setAttribute("aria-pressed", "true");
-        timedBtn.textContent = "Show whole page";
-        if (timedBar) timedBar.hidden = false;
-        stepTimed();
+    if (dockPaceGroup) dockPaceGroup.hidden = false;
+    const toggleTimed = () => { if (timedIdx >= 0) stopTimed(); else startTimed(); };
+    timedBtn.addEventListener("click", toggleTimed);
+    dockPaceBtn?.addEventListener("click", toggleTimed);
+    timedHold?.addEventListener("click", toggleHold);
+    dockHold?.addEventListener("click", toggleHold);
+    timedSkip?.addEventListener("click", takeNextBeat);
+    dockNext?.addEventListener("click", takeNextBeat);
+    dockSlower?.addEventListener("click", () => nudgeTempo(-18));
+    dockFaster?.addEventListener("click", () => nudgeTempo(18));
+    addEventListener("keydown", (e) => {
+      if (timedIdx < 0 || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === " ") {
+        e.preventDefault();
+        toggleHold();
+      } else if (e.key === "ArrowLeft" || e.key === "[") {
+        e.preventDefault();
+        nudgeTempo(-18);
+      } else if (e.key === "ArrowRight" || e.key === "]") {
+        e.preventDefault();
+        nudgeTempo(18);
+      } else if (e.key === "ArrowDown" || e.key === "Enter") {
+        e.preventDefault();
+        takeNextBeat();
       }
-    });
-    timedHold?.addEventListener("click", () => {
-      if (timedIdx < 0) return;
-      timedHeld = !timedHeld;
-      timedHold.setAttribute("aria-pressed", String(timedHeld));
-      timedHold.textContent = timedHeld ? "Continue" : "Hold here";
-      stepTimed();
-    });
-    timedSkip?.addEventListener("click", () => {
-      if (timedIdx < 0) return;
-      timedHeld = false;
-      if (timedHold) {
-        timedHold.setAttribute("aria-pressed", "false");
-        timedHold.textContent = "Hold here";
-      }
-      timedIdx += 1;
-      stepTimed();
     });
   }
 
@@ -571,18 +851,68 @@ const APP_JS = `(() => {
   const defaultSlotWords = new WeakMap();
   document.querySelectorAll(".word-slot[data-slot]").forEach((btn) => defaultSlotWords.set(btn, btn.textContent.trim()));
   let slotsAligned = false;
+  let slotsWereAligned = false;
+  const steerSheet = document.getElementById("tune-drawer")?.classList.contains("steer") ? document.getElementById("tune-drawer") : null;
+  const steerBtn = document.getElementById("steer-toggle");
+
+  /* Words follow the dial while it is held on: moving a line turns the dotted words, clearing it puts today's back. */
+  const applySlots = () => {
+    if (!roomAlignBtn || (!slotsAligned && !slotsWereAligned)) return;
+    slotsWereAligned = slotsAligned;
+    const dial = slotState.gradient;
+    roomAlignBtn.setAttribute("aria-pressed", String(slotsAligned));
+    roomAlignBtn.textContent = slotsAligned ? "Restore today's words" : "Use my words";
+    document.querySelectorAll(".word-slot[data-slot]").forEach((btn) => {
+      const key = (btn.dataset.slot || "").toLowerCase();
+      if (key === "honorific") return;
+      const before = btn.textContent;
+      if (!slotsAligned || !dial) {
+        const orig = defaultSlotWords.get(btn);
+        if (orig) btn.textContent = orig;
+      } else {
+        const choices = (btn.dataset.choices || "").split("|").filter(Boolean);
+        const picked = pickSlotForGradient(btn.dataset.slot, choices, dial);
+        if (picked) btn.textContent = picked;
+      }
+      syncSlotVisual(btn);
+      if (btn.textContent !== before) {
+        btn.dataset.turn = "true";
+        setTimeout(() => { delete btn.dataset.turn; }, 240);
+      }
+    });
+  };
+  const closeSteer = () => {
+    if (!steerSheet || !steerBtn) return;
+    steerSheet.hidden = true;
+    steerBtn.setAttribute("aria-expanded", "false");
+    steerBtn.focus();
+  };
+  if (steerSheet && steerBtn) {
+    steerBtn.hidden = false;
+    steerBtn.addEventListener("click", () => {
+      const open = steerSheet.hidden;
+      steerSheet.hidden = !open;
+      steerBtn.setAttribute("aria-expanded", String(open));
+      if (open) steerSheet.querySelector("input")?.focus();
+    });
+    document.getElementById("steer-close")?.addEventListener("click", closeSteer);
+  }
 
   const paintAmbientGradient = (dial) => {
     const root = document.documentElement;
     if (!dial) {
       root.style.removeProperty("--dial-warmth");
       root.style.removeProperty("--dial-pressure");
+      root.style.removeProperty("--dial-tempo");
+      root.style.removeProperty("--dial-edge");
       delete root.dataset.gradientTuned;
       return;
     }
     root.dataset.gradientTuned = "true";
     root.style.setProperty("--dial-warmth", ((dial.warmth - 50) / 50).toFixed(2));
     root.style.setProperty("--dial-pressure", ((dial.pressure - 50) / 50).toFixed(2));
+    root.style.setProperty("--dial-tempo", ((dial.tempo - 50) / 50).toFixed(2));
+    root.style.setProperty("--dial-edge", ((dial.edge - 50) / 50).toFixed(2));
   };
 
   const paintGradientReflections = (dial) => {
@@ -627,6 +957,22 @@ const APP_JS = `(() => {
         }
       });
     }
+    const lean = [...document.querySelectorAll(".story-paths details[data-gradient]")];
+    if (lean.length) {
+      let top = -1;
+      const marks = lean.map((el) => {
+        let profile = DEFAULT_GRADIENT;
+        try { profile = JSON.parse(el.dataset.gradient || "{}"); } catch {}
+        const score = active ? gradientFit(dial, profile).score : -1;
+        if (score > top) top = score;
+        return { el, score };
+      });
+      marks.forEach(({ el, score }) => {
+        if (active && score === top) el.dataset.fitBest = "true";
+        else delete el.dataset.fitBest;
+      });
+    }
+    applySlots();
     if (roomArticle && roomFitEl) {
       if (!active) {
         roomFitEl.hidden = true;
@@ -654,7 +1000,9 @@ const APP_JS = `(() => {
       input.addEventListener("input", () => {
         const dial = readDialFromInputs();
         saveRoomState({ gradient: dial });
+        if (roomAlignBtn) slotsAligned = true;
         paintGradientReflections(dial);
+        if (timedIdx >= 0 && !timedHeld) stepTimed(true);
       });
     });
     tuneDrawer.querySelectorAll("[data-gradient-preset]").forEach((btn) => {
@@ -663,35 +1011,24 @@ const APP_JS = `(() => {
         if (!preset) return;
         const dial = normalizeGradient(preset.values);
         saveRoomState({ gradient: dial });
+        if (roomAlignBtn) slotsAligned = true;
         paintGradientReflections(dial);
+        if (timedIdx >= 0 && !timedHeld) stepTimed(true);
       });
     });
     document.getElementById("gradient-clear")?.addEventListener("click", () => {
       delete slotState.gradient;
       try { localStorage.setItem(ROOM_KEY, JSON.stringify(slotState)); } catch {}
+      slotsAligned = false;
       paintGradientReflections(null);
     });
   }
 
   if (roomAlignBtn) {
     roomAlignBtn.addEventListener("click", () => {
-      const dial = slotState.gradient;
-      if (!dial) return;
+      if (!slotState.gradient) return;
       slotsAligned = !slotsAligned;
-      roomAlignBtn.setAttribute("aria-pressed", String(slotsAligned));
-      roomAlignBtn.textContent = slotsAligned ? "Restore today's words" : "Use my words";
-      document.querySelectorAll(".word-slot[data-slot]").forEach((btn) => {
-        const key = (btn.dataset.slot || "").toLowerCase();
-        if (key === "honorific") return;
-        if (!slotsAligned) {
-          const orig = defaultSlotWords.get(btn);
-          if (orig) btn.textContent = orig;
-          return;
-        }
-        const choices = (btn.dataset.choices || "").split("|").filter(Boolean);
-        const picked = pickSlotForGradient(btn.dataset.slot, choices, dial);
-        if (picked) btn.textContent = picked;
-      });
+      applySlots();
     });
   }
   paintGradientReflections(slotState.gradient || null);
@@ -894,11 +1231,31 @@ const APP_JS = `(() => {
     }
   }
 
+  /* Leaving blanks the page and the tab title first, then replaces this entry so Back does not return. */
+  const leaveLink = document.querySelector("a[data-exit]")?.getAttribute("href");
+  const leaveTo = (href) => {
+    document.documentElement.dataset.veil = "1";
+    document.title = "wap.mom";
+    location.replace(href);
+  };
+  document.addEventListener("click", (e) => {
+    const out = e.target.closest("a[data-exit]");
+    if (!out || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    leaveTo(out.href);
+  });
   let lastEsc = 0;
-  const leaveLink = document.querySelector("a.leave")?.getAttribute("href");
   addEventListener("keydown", (e) => {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "Escape") {
+      if (slotPop && !slotPop.hidden) {
+        closeSlotPop();
+        return;
+      }
+      if (steerSheet && !steerSheet.hidden) {
+        closeSteer();
+        return;
+      }
       if (document.documentElement.dataset.shot === "clean") {
         delete document.documentElement.dataset.shot;
         document.querySelectorAll("[data-shot-focus]").forEach((el) => el.removeAttribute("data-shot-focus"));
@@ -906,10 +1263,10 @@ const APP_JS = `(() => {
         return;
       }
       const now = Date.now();
-      if (now - lastEsc < 500 && leaveLink) location.replace(leaveLink);
+      if (now - lastEsc < 500 && leaveLink) leaveTo(leaveLink);
       lastEsc = now;
     } else if (e.key === "l" && leaveLink) {
-      location.replace(leaveLink);
+      leaveTo(leaveLink);
     } else if (e.key === "\\\\" && spwDoor) {
       spwDoor.click();
     }
@@ -1127,7 +1484,7 @@ function renderKeeps(story) {
 }
 
 /* A dotted phrase starts on today's word (flux.js todaysWords) when it is one
-   of its choices, else on the first; a tap still turns it. */
+   of its choices, else on the first; a tap still turns it and opens its gradient scale. */
 function renderInlineSlots(raw, words = {}) {
   const src = String(raw);
   const re = /\{slot:([a-zA-Z0-9_-]+)\|([^}]+)\}/g;
@@ -1139,7 +1496,10 @@ function renderInlineSlots(raw, words = {}) {
     const slotName = m[1];
     const choices = m[2].split("|").filter(Boolean);
     const first = choices.includes(words[slotName]) ? words[slotName] : choices[0] || "";
-    out += `<button type="button" class="word-slot" data-slot="${escapeHtml(slotName)}" data-choices="${escapeHtml(choices.join("|"))}" title="Tap to change wording">${escapeHtml(first)}</button>`;
+    const axis = SLOT_AXIS[slotName] || "";
+    const idx = Math.max(0, choices.indexOf(first));
+    const pct = choices.length > 1 ? Math.round((idx / (choices.length - 1)) * 100) : 50;
+    out += `<button type="button" class="word-slot"${axis ? ` data-axis="${escapeHtml(axis)}"` : ""} data-step="${idx + 1}/${choices.length}" style="--slot-level:${pct}%" data-slot="${escapeHtml(slotName)}" data-choices="${escapeHtml(choices.join("|"))}" title="Tap to change wording">${escapeHtml(first)}</button>`;
     last = re.lastIndex;
   }
   out += escapeHtml(src.slice(last));
@@ -1186,7 +1546,7 @@ function renderHeatLine(story) {
   return `<blockquote class="heat-line">${renderInlineSlots(tease)}</blockquote>`;
 }
 
-function renderGradientTuner() {
+function renderTunerControls() {
   const presets = Object.entries(GRADIENT_PRESETS)
     .map(
       ([key, preset]) =>
@@ -1203,15 +1563,51 @@ function renderGradientTuner() {
       <div class="tune-poles"><span>${escapeHtml(g.low)}</span><span>${escapeHtml(g.high)}</span></div>
     </div>`
   ).join("");
-  return `<details class="tune-drawer" id="tune-drawer">
-    <summary>How you like it <span class="tune-summary-state" id="tune-summary-state">neutral</span></summary>
-    <p class="note">Move a line if the room should sit closer to your body. Kept on this device, cleared in one tap, never sent anywhere.</p>
-    <div class="tune-presets">
+  return `<div class="tune-presets">
       ${presets}
       <button type="button" class="focus-toggle" id="gradient-clear">Clear tuning</button>
     </div>
-    <div class="tune-grid">${sliders}</div>
+    <div class="tune-grid">${sliders}</div>`;
+}
+
+function renderGradientTuner() {
+  return `<details class="tune-drawer" id="tune-drawer">
+    <summary>How you like it <span class="tune-summary-state" id="tune-summary-state">neutral</span></summary>
+    <p class="note">Move a line if the room should sit closer to your body. Kept on this device, cleared in one tap, never sent anywhere.</p>
+    ${renderTunerControls()}
   </details>`;
+}
+
+/* Inside a room the same lines live in a sheet over the dock: the words, the pace and the
+   door that leans your way all follow while you read. Empty without script, so a room
+   still reads whole. */
+function renderSteerSheet() {
+  return `<section class="steer" id="tune-drawer" aria-label="Steer the room" hidden>
+    <p class="note">Slide toward how you want it. The words turn, the pace follows, and the door that leans your way is marked. Kept on this device.</p>
+    ${renderTunerControls()}
+    <p class="steer-foot"><button type="button" class="focus-toggle" id="steer-close">Back to the page</button></p>
+  </section>`;
+}
+
+/* One dock at the foot of every page: the way out, always in reach, and inside a room the
+   way to direct pacing and steer gradients right under your thumb. */
+function renderDock(slug) {
+  return `<div class="dock">
+    ${slug ? renderSteerSheet() : ""}
+    <div class="dock-bar" role="group" aria-label="Quick controls">
+      ${slug ? `<div class="dock-breath" aria-hidden="true"><div class="dock-breath-fill" id="dock-breath-fill"></div></div>
+      <div class="dock-pace-group" id="dock-pace-group" hidden>
+        <button type="button" class="dock-btn dock-pace-play" id="dock-pace-toggle" aria-pressed="false" title="Pace this scene beat by beat">Pace</button>
+        <button type="button" class="dock-btn dock-step" id="dock-slower" hidden aria-label="Slower pace" title="Slower">−</button>
+        <button type="button" class="dock-btn dock-hold" id="dock-hold" hidden aria-pressed="false">Hold</button>
+        <button type="button" class="dock-btn dock-step" id="dock-faster" hidden aria-label="Faster pace" title="Faster">+</button>
+        <button type="button" class="dock-btn dock-next" id="dock-next" hidden aria-label="Next beat" title="Next beat">→</button>
+        <span class="dock-pace-readout" id="dock-pace-readout" hidden></span>
+      </div>
+      <button type="button" class="dock-steer" id="steer-toggle" aria-expanded="false" aria-controls="tune-drawer" hidden>Steer <span class="tune-summary-state" id="tune-summary-state">neutral</span></button>` : ""}
+      <a class="dock-exit" data-exit href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">Leave</a>
+    </div>
+  </div>`;
 }
 
 function renderCraftDrawer(story, mood = "") {
@@ -1292,10 +1688,10 @@ function renderStoryCard(story, { today = false, mood = "" } = {}) {
   <p class="card-kicker">${escapeHtml(story.kicker)}</p>
   <p class="card-summary">${escapeHtml(story.summary)}</p>
   <p class="fit-note" data-fit-for="${escapeHtml(story.slug)}" hidden></p>
-  ${renderMeta(story, { brief: true, room: false })}
+  ${today ? `<p class="card-pairing">${escapeHtml(story.pairing)}</p>` : ""}
   <p class="cta-row">${today
     ? `<a class="cta" href="${href}">Enter the room <span aria-hidden="true">→</span></a>`
-    : `<a class="read-link" href="${href}">Open ${escapeHtml(story.title)} <span aria-hidden="true">→</span></a>`}</p>
+    : `<a class="read-link" href="${href}">Enter ${escapeHtml(story.title)} <span aria-hidden="true">→</span></a>`}</p>
 </article>`;
 }
 
@@ -1313,7 +1709,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="noindex, nofollow">
   <meta name="rating" content="adult">
-  <meta name="theme-color" content="#11090c">
+  <meta name="theme-color" content="#090306">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="smut.today">
@@ -1332,175 +1728,248 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
   <style>
     :root {
       color-scheme: dark;
-      --bg: #11090c;
-      --panel: #170d11;
-      --panel-2: #1f1217;
-      --fg: #eee1db;
-      --muted: #ae959c;
-      --accent: #d85a73;
-      --accent-ink: #11090c;
-      --slow: #dfaab6;
-      --dirty: #e46b7d;
-      --warm: #dfb18c;
-      --sharp: #c3a3d4;
+      --bg: #090306;
+      --panel: #13080d;
+      --panel-2: #1c0c14;
+      --fg: #f6ece7;
+      --muted: #b8949f;
+      --accent: #e56380;
+      --accent-ink: #0e0408;
+      --slow: #f0b4c2;
+      --dirty: #f26b82;
+      --warm: #f0bc92;
+      --sharp: #cfaee6;
       --room-accent: var(--accent);
-      --line: color-mix(in oklab, var(--room-accent) 20%, rgba(238, 225, 219, .1));
+      --line: color-mix(in oklab, var(--room-accent) 22%, rgba(255, 234, 228, .09));
+      --line-strong: color-mix(in oklab, var(--room-accent) 44%, rgba(255, 234, 228, .14));
       --touch: 44px;
-      --measure: 37rem;
+      --measure: 38.5rem;
     }
+    body[data-page="home"] { --measure: 47rem; }
     html[data-mood-tint="slow"] { --room-accent: var(--slow); }
     html[data-mood-tint="dirty"] { --room-accent: var(--dirty); }
     html[data-mood-tint="warm"] { --room-accent: var(--warm); }
     html[data-mood-tint="sharp"] { --room-accent: var(--sharp); }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    ::selection { background: color-mix(in oklab, var(--room-accent) 30%, transparent); color: var(--fg); }
+    html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+    ::selection { background: color-mix(in oklab, var(--room-accent) 34%, transparent); color: var(--fg); }
     body {
       margin: 0;
-      font: 1.08rem/1.72 "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, Georgia, serif;
+      min-height: 100dvh;
+      font: 1.08rem/1.74 "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, Georgia, serif;
       background:
-        radial-gradient(ellipse 80% 42% at 70% -8%, color-mix(in oklab, var(--room-accent) 20%, transparent), transparent 62%),
-        radial-gradient(ellipse 50% 36% at 8% 12%, color-mix(in oklab, var(--warm) 10%, transparent), transparent 68%),
+        radial-gradient(ellipse 88% 46% at 72% -10%, color-mix(in oklab, var(--room-accent) 24%, transparent), transparent 62%),
+        radial-gradient(ellipse 56% 40% at 10% 18%, color-mix(in oklab, var(--warm) 13%, transparent), transparent 68%),
+        radial-gradient(ellipse 64% 38% at 50% 100%, color-mix(in oklab, var(--room-accent) 9%, transparent), transparent 72%),
         var(--bg);
       color: var(--fg);
       font-kerning: normal;
-      transition: background 280ms ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background 320ms ease;
     }
-    body > header, main, body > footer { width: min(var(--measure), 100% - 2.25rem); margin-inline: auto; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
-    body > header { padding-top: max(1.15rem, env(safe-area-inset-top)); padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
-    main { padding: 1.65rem 0 3.5rem; }
+    body > header { width: min(47rem, 100% - 2rem); margin-inline: auto; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); padding-top: max(.5rem, env(safe-area-inset-top)); padding-bottom: 0; border-bottom: 1px solid var(--line); }
+    main, body > footer { width: min(var(--measure), 100% - 2rem); margin-inline: auto; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+    main { padding: 1rem 0 4.25rem; }
     /* Cluster-shared pinch-to-scale steps & transient badge. */
     html[data-text-scale="70"] { font-size: 70%; }
     html[data-text-scale="80"] { font-size: 80%; }
     html[data-text-scale="90"] { font-size: 90%; }
     html[data-text-scale="110"] { font-size: 110%; }
     html[data-text-scale="120"] { font-size: 120%; }
-    .text-scale-badge { position: fixed; left: 50%; top: max(14px, env(safe-area-inset-top)); z-index: 60; margin: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 92%, black); color: var(--fg); font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+    .text-scale-badge { position: fixed; left: 50%; top: max(14px, env(safe-area-inset-top)); z-index: 60; margin: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: color-mix(in oklab, var(--panel) 94%, black); color: var(--fg); font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
     .text-scale-badge.on { opacity: 1; }
-    .reading-thread { position: fixed; inset: 0 0 auto; height: 1.5px; z-index: 50; background: var(--room-accent); transform-origin: left center; transform: scaleX(var(--read-progress, 0)); opacity: .7; pointer-events: none; }
+    .reading-thread { position: fixed; inset: 0 0 auto; height: 2px; z-index: 50; background: linear-gradient(90deg, color-mix(in oklab, var(--room-accent) 65%, var(--warm)), var(--room-accent)); transform-origin: left center; transform: scaleX(var(--read-progress, 0)); opacity: .82; pointer-events: none; box-shadow: 0 0 10px color-mix(in oklab, var(--room-accent) 50%, transparent); }
     html[data-move="still"] .reading-thread { display: none; }
-    main > section + section { margin-top: 2.35rem; }
-    h1, h2, h3 { font-weight: 400; line-height: 1.14; letter-spacing: -.022em; margin: 0 0 .55rem; text-wrap: balance; color: var(--fg); }
-    h1 { font-size: clamp(2rem, 5.5vw, 2.7rem); }
+    main > section + section { margin-top: 1.85rem; }
+    h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -.024em; margin: 0 0 .45rem; text-wrap: balance; color: var(--fg); }
+    h1 { font-size: clamp(2.05rem, 6vw, 3rem); }
     h2 { font-size: 1.45rem; }
-    h3 { font-size: 1.38rem; }
-    p { margin: 0 0 1.05rem; text-wrap: pretty; }
-    a { color: color-mix(in oklab, var(--fg) 35%, var(--room-accent)); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    h3 { font-size: 1.32rem; }
+    p { margin: 0 0 1rem; text-wrap: pretty; }
+    a { color: color-mix(in oklab, var(--fg) 38%, var(--room-accent)); text-underline-offset: .24em; text-decoration-thickness: 1px; }
     a:hover { color: var(--fg); }
-    :focus-visible { outline: 1.5px solid var(--room-accent); outline-offset: 3px; border-radius: .15rem; }
-    .kicker, .note, .meta, .badge, .topbar, body > footer, .cta, .room-dial, .scene-stage, .beat-note summary, .read-link {
-      font: .88rem/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    :focus-visible { outline: 1.5px solid var(--room-accent); outline-offset: 3px; border-radius: .2rem; }
+    .kicker, .note, .meta, .badge, .topbar, body > footer, .cta, .room-dial, .scene-stage, .beat-note summary, .read-link, .stage-pill, .story-pairing, .fold-kicker, .fold-preview, .stage-veil summary, .slot-popover, .beat-cue {
+      font: .86rem/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     .kicker, .note, .meta, body > footer { color: var(--muted); }
-    .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; margin: 0 0 .65rem; font-weight: 500; }
-    .lede { font-size: 1.18rem; line-height: 1.58; max-width: 42ch; color: color-mix(in oklab, var(--fg) 90%, var(--muted)); }
-    .lede-heat { font-style: italic; font-size: 1.32rem; line-height: 1.42; max-width: 24ch; color: color-mix(in oklab, var(--fg) 86%, var(--room-accent)); }
+    .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .69rem; margin: 0 0 .55rem; font-weight: 600; }
+    .lede { font-size: 1.14rem; line-height: 1.5; max-width: 44ch; color: color-mix(in oklab, var(--fg) 88%, var(--muted)); }
+    .lede-heat { font-style: italic; font-size: clamp(1.16rem, 3.2vw, 1.38rem); line-height: 1.38; max-width: 34ch; margin: 0 0 .55rem; color: color-mix(in oklab, var(--fg) 80%, var(--room-accent)); }
     .skip { position: absolute; left: -9999px; top: 0; padding: .6rem .9rem; background: var(--room-accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
     .skip:focus { left: 1rem; top: 1rem; z-index: 2; }
 
-    /* Chrome: restrained serif/sans editorial wordmark + minimal topbar */
-    .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .85rem; }
-    .wordmark { font: 500 1.08rem/1 "Iowan Old Style", Georgia, serif; letter-spacing: -.01em; color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--touch); }
-    .wordmark b { color: var(--room-accent); font-weight: 600; font-style: italic; padding-right: .04em; }
-    .topbar nav { display: flex; flex-wrap: wrap; gap: .15rem .35rem; margin-left: auto; }
-    .topbar nav a, .leave { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 .55rem; color: var(--muted); text-decoration: none; font-size: .84rem; letter-spacing: .02em; }
-    .topbar nav a[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--room-accent); text-underline-offset: .38em; }
+    /* Chrome: single-row intimate editorial header + scrollbar-free corridor ribbon */
+    .topbar { display: flex; flex-wrap: nowrap; align-items: center; gap: .6rem; padding-bottom: .35rem; }
+    .wordmark { flex: none; font: 500 1.12rem/1 "Iowan Old Style", Georgia, serif; letter-spacing: -.015em; color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+    .wordmark b { color: var(--room-accent); font-weight: 600; font-style: italic; padding-right: .04em; text-shadow: 0 0 18px color-mix(in oklab, var(--room-accent) 45%, transparent); }
+    .topbar nav { display: flex; flex-wrap: nowrap; align-items: center; gap: .15rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%); padding-right: .5rem; }
+    .topbar nav::-webkit-scrollbar { display: none; }
+    .topbar nav a, .leave { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 .5rem; color: var(--muted); text-decoration: none; font-size: .8rem; letter-spacing: .02em; white-space: nowrap; border-radius: 999px; transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+    .topbar nav a[aria-current="page"] { color: var(--fg); background: color-mix(in oklab, var(--room-accent) 14%, transparent); }
     .topbar nav a:hover, .leave:hover { color: var(--fg); }
-    .leave { color: var(--muted); border: 1px solid var(--line); border-radius: .35rem; padding: 0 .7rem; margin-left: .2rem; }
-    .leave:hover { border-color: var(--room-accent); }
-    .age { font-size: .84rem; margin: .35rem 0 0; color: var(--muted); }
+    .leave { color: color-mix(in oklab, var(--fg) 76%, var(--muted)); border: 1px solid var(--line); padding: 0 .7rem; margin-left: .2rem; }
+    .leave:hover { border-color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 14%, transparent); }
 
-    /* Room dial: understated underlined tab rail rather than button pills */
-    .corridor { display: flex; gap: .35rem; overflow-x: auto; margin: 0; padding: .35rem 0 .55rem; border-bottom: 1px solid var(--line); }
-    .corridor-door { display: inline-flex; align-items: center; gap: .35rem; min-height: var(--touch); padding: 0 .55rem; flex: 0 0 auto; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
-    .corridor-door[aria-current="page"] { color: var(--fg); border-bottom-color: var(--room-accent); }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .2rem; }
+    .hero-top h1 { margin: 0; }
+    .age { font-size: .78rem; margin: 0; color: var(--muted); letter-spacing: .02em; }
+    .dial-whisper { font-size: .78rem; margin: .35rem 0 0; opacity: .82; }
+
+    /* Corridor ribbon: sleek glowing room doors with hidden scrollbar */
+    .corridor { display: flex; flex-wrap: nowrap; gap: .2rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0; padding: .2rem 0 .4rem; border-top: 1px solid color-mix(in oklab, var(--line) 55%, transparent); mask-image: linear-gradient(90deg, #000 0, #000 94%, transparent 100%); }
+    .corridor::-webkit-scrollbar { display: none; }
+    .corridor-door { display: inline-flex; align-items: center; gap: .32rem; min-height: 34px; padding: 0 .54rem; flex: 0 0 auto; border-radius: 999px; border: 1px solid transparent; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+    @media (min-width: 44rem) {
+      .topbar nav, .corridor { mask-image: none; padding-right: 0; }
+    }
+    .corridor-door:hover { color: var(--fg); background: color-mix(in oklab, var(--panel-2) 70%, transparent); }
+    .corridor-door[aria-current="page"] { color: var(--fg); border-color: color-mix(in oklab, var(--room-accent) 45%, transparent); background: color-mix(in oklab, var(--room-accent) 14%, var(--panel)); }
     /* relative: the hidden words inside stay in the scroller, not past the page's edge. */
-    .corridor-lit { position: relative; width: .4rem; height: .4rem; border-radius: 50%; flex: none; background: currentColor; box-shadow: 0 0 .45rem currentColor; }
+    .corridor-lit { position: relative; width: .42rem; height: .42rem; border-radius: 50%; flex: none; background: currentColor; box-shadow: 0 0 .55rem currentColor; }
     .corridor-door[data-register="slow"] .corridor-lit { color: var(--slow); }
     .corridor-door[data-register="dirty"] .corridor-lit { color: var(--dirty); }
     .corridor-door[data-register="warm"] .corridor-lit { color: var(--warm); }
     .corridor-door[data-register="sharp"] .corridor-lit { color: var(--sharp); }
     .hidden-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .corridor-index { font-size: .75rem; font-variant-numeric: tabular-nums; }
-    .corridor-title { font-size: .92rem; }
-    .room-dial { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem; margin: 1.1rem 0 .4rem; border-bottom: 1px solid var(--line); }
-    .dial-pill {
-      display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 .1rem;
-      color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: .1em; font-size: .74rem; font-weight: 500;
-      border-bottom: 2px solid transparent; margin-bottom: -1px;
-      transition: color 180ms ease, border-color 180ms ease;
-    }
-    .dial-pill:hover { color: var(--fg); }
-    .dial-pill[aria-current="true"] { color: var(--fg); border-bottom-color: var(--room-accent); font-weight: 600; }
-    .dial-pill[data-mood="slow"][aria-current="true"] { border-bottom-color: var(--slow); color: var(--slow); }
-    .dial-pill[data-mood="dirty"][aria-current="true"] { border-bottom-color: var(--dirty); color: var(--dirty); }
-    .dial-pill[data-mood="warm"][aria-current="true"] { border-bottom-color: var(--warm); color: var(--warm); }
-    .dial-pill[data-mood="sharp"][aria-current="true"] { border-bottom-color: var(--sharp); color: var(--sharp); }
+    .corridor-index { font-size: .7rem; font-variant-numeric: tabular-nums; opacity: .65; }
+    .corridor-title { font-size: .84rem; font-family: "Iowan Old Style", Georgia, serif; }
 
-    /* Cards & hairline editorial index rows */
-    .card { margin: 1rem 0; }
-    .card-today {
-      border: 1px solid color-mix(in oklab, var(--room-accent) 34%, transparent);
-      border-radius: .65rem; padding: 1.4rem 1.35rem 1.25rem;
-      background: linear-gradient(165deg, color-mix(in oklab, var(--panel-2) 88%, var(--room-accent)), var(--panel));
-      box-shadow: 0 12px 32px color-mix(in oklab, black 38%, transparent);
+    /* Mood dial: tactile satin pills */
+    .room-dial { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; gap: .38rem; margin: .55rem 0 0; padding: .15rem 0; }
+    .room-dial::-webkit-scrollbar { display: none; }
+    .dial-pill {
+      flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 .88rem;
+      color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: .11em; font-size: .7rem; font-weight: 600;
+      border-radius: 999px; border: 1px solid var(--line); background: color-mix(in oklab, var(--panel) 80%, transparent);
+      transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
     }
-    .card-row { padding: 1.05rem 0 1.15rem; border-top: 1px solid var(--line); margin: 0; }
-    .card-title { font-size: 1.55rem; margin-bottom: .2rem; }
-    .card-today .card-title { font-size: 1.85rem; }
+    .dial-pill:hover { color: var(--fg); border-color: var(--line-strong); }
+    .dial-pill[aria-current="true"] { color: var(--fg); border-color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 20%, var(--panel)); box-shadow: 0 0 18px color-mix(in oklab, var(--room-accent) 24%, transparent); }
+    .dial-pill[data-mood="slow"][aria-current="true"] { border-color: var(--slow); color: var(--slow); }
+    .dial-pill[data-mood="dirty"][aria-current="true"] { border-color: var(--dirty); color: var(--dirty); }
+    .dial-pill[data-mood="warm"][aria-current="true"] { border-color: var(--warm); color: var(--warm); }
+    .dial-pill[data-mood="sharp"][aria-current="true"] { border-color: var(--sharp); color: var(--sharp); }
+
+    /* Velvet cards & home shelf grid */
+    .home-lead { margin-top: .75rem; }
+    .card { margin: .45rem 0; }
+    .card-today {
+      position: relative;
+      border: 1px solid color-mix(in oklab, var(--room-accent) 38%, rgba(255, 234, 228, .09));
+      border-radius: 1.05rem;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      background:
+        radial-gradient(ellipse 72% 62% at 92% 4%, color-mix(in oklab, var(--room-accent) 24%, transparent), transparent 64%),
+        radial-gradient(ellipse 46% 52% at 6% 96%, color-mix(in oklab, var(--warm) 10%, transparent), transparent 68%),
+        linear-gradient(168deg, color-mix(in oklab, var(--panel-2) 92%, var(--room-accent)), var(--panel));
+      box-shadow: 0 22px 54px color-mix(in oklab, black 55%, transparent), inset 0 1px 0 color-mix(in oklab, var(--fg) 10%, transparent);
+    }
+    .card-row {
+      display: flex; flex-direction: column; height: 100%;
+      padding: 1.05rem 1.1rem 1rem; margin: 0;
+      border: 1px solid var(--line); border-radius: .85rem;
+      background: linear-gradient(165deg, color-mix(in oklab, var(--panel-2) 64%, var(--panel)), var(--panel));
+      transition: border-color 200ms ease, transform 180ms ease, box-shadow 200ms ease;
+    }
+    .card-row:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: 0 14px 32px color-mix(in oklab, black 44%, transparent); }
+    .card-title { font-size: 1.45rem; margin-bottom: .25rem; }
+    .card-today .card-title { font-size: clamp(1.85rem, 5vw, 2.45rem); margin-bottom: .35rem; }
     .card-title a { color: var(--fg); text-decoration: none; }
     .card-title a:hover, .card-title a:focus-visible { color: var(--room-accent); }
-    .card-kicker { color: var(--muted); font-style: italic; font-size: 1.02rem; margin-bottom: .65rem; }
-    .heat-line { margin: .2rem 0 1rem; padding: 0; border: 0; font-size: clamp(1.45rem, 3.8vw, 1.95rem); font-style: italic; font-weight: 400; line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; color: color-mix(in oklab, var(--fg) 70%, var(--room-accent)); }
-    .card-summary { font-size: 1.06rem; line-height: 1.62; color: color-mix(in oklab, var(--fg) 92%, var(--muted)); }
-    .cta-row { margin: 1rem 0 0; }
+    .card-kicker { color: var(--muted); font-style: italic; font-size: .98rem; margin-bottom: .45rem; }
+    .heat-line {
+      margin: .35rem 0 .85rem; padding: .15rem 0 .15rem 1rem;
+      border: 0; border-left: 2px solid color-mix(in oklab, var(--room-accent) 68%, transparent);
+      font-size: clamp(1.26rem, 3.6vw, 1.65rem); font-style: italic; font-weight: 400; line-height: 1.38; letter-spacing: -.016em; text-wrap: pretty;
+      color: color-mix(in oklab, var(--fg) 84%, var(--room-accent));
+    }
+    .card-summary { font-size: 1rem; line-height: 1.56; color: color-mix(in oklab, var(--fg) 88%, var(--muted)); margin-bottom: .5rem; }
+    .card-pairing { font-size: .84rem; color: var(--muted); margin: 0 0 .75rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+    .cta-row { margin: .8rem 0 0; }
+    .card-row .cta-row { margin-top: auto; padding-top: .5rem; }
     .cta {
-      display: inline-flex; align-items: center; gap: .45rem; min-height: var(--touch); padding: 0 1.15rem;
-      border-radius: .4rem; background: color-mix(in oklab, var(--room-accent) 88%, #1a0a0f); color: var(--accent-ink); font-weight: 600; font-size: .84rem; letter-spacing: .03em; text-decoration: none;
+      display: inline-flex; align-items: center; gap: .5rem; min-height: var(--touch); padding: 0 1.4rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, color-mix(in oklab, var(--room-accent) 95%, #fff 8%), color-mix(in oklab, var(--room-accent) 82%, #240712));
+      color: var(--accent-ink); font-weight: 700; font-size: .84rem; letter-spacing: .04em; text-decoration: none;
+      box-shadow: 0 10px 26px color-mix(in oklab, var(--room-accent) 34%, transparent);
+      transition: transform 150ms ease, box-shadow 180ms ease, filter 180ms ease;
     }
-    .cta:hover { background: var(--room-accent); color: var(--accent-ink); }
-    .cta-quiet { background: transparent; color: var(--fg); border: 1px solid var(--line); }
-    .cta-quiet:hover { background: color-mix(in oklab, var(--room-accent) 12%, transparent); border-color: var(--room-accent); color: var(--fg); }
+    .cta:hover { filter: brightness(1.06); transform: translateY(-1px); color: var(--accent-ink); box-shadow: 0 14px 32px color-mix(in oklab, var(--room-accent) 44%, transparent); }
+    .cta-quiet { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); box-shadow: none; font-weight: 600; }
+    .cta-quiet:hover { background: color-mix(in oklab, var(--room-accent) 14%, transparent); border-color: var(--room-accent); color: var(--fg); box-shadow: none; }
     .read-link {
-      display: inline-flex; align-items: center; gap: .35rem; min-height: var(--touch);
-      color: color-mix(in oklab, var(--fg) 75%, var(--room-accent)); font-weight: 500; font-size: .86rem; letter-spacing: .02em; text-decoration: underline; text-underline-offset: .25em;
+      display: inline-flex; align-items: center; gap: .35rem; min-height: 36px;
+      color: color-mix(in oklab, var(--fg) 68%, var(--room-accent)); font-weight: 600; font-size: .84rem; letter-spacing: .02em; text-decoration: none;
     }
-    .read-link:hover { color: var(--fg); }
+    .read-link:hover { color: var(--fg); text-decoration: underline; text-underline-offset: .25em; }
 
-    /* Meta: crisp typographic colophon instead of noisy bubble tags */
-    .meta { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; margin: .6rem 0 0; font-size: .84rem; }
-    .meta dt { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .68rem; padding-top: .22rem; }
+    /* Meta: crisp typographic colophon */
+    .meta { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; margin: .5rem 0 0; font-size: .82rem; }
+    .meta dt { color: var(--muted); text-transform: uppercase; letter-spacing: .09em; font-size: .66rem; padding-top: .22rem; }
     .meta dd { margin: 0; color: color-mix(in oklab, var(--fg) 88%, var(--muted)); }
     .tags-line { color: var(--muted); }
-    .badge { display: inline-block; font-weight: 600; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+    .badge { display: inline-block; font-weight: 700; font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; }
     .badge-slow { color: var(--slow); }
     .badge-dirty { color: var(--dirty); }
     .badge-warm { color: var(--warm); }
     .badge-sharp { color: var(--sharp); }
 
+    /* Collapsible velvet fold sections on home */
+    .fold-section { border: 1px solid var(--line); border-radius: .85rem; background: color-mix(in oklab, var(--panel) 84%, transparent); overflow: hidden; }
+    .fold-section > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .85rem; padding: .8rem 1.05rem; min-height: var(--touch); cursor: pointer; list-style: none; }
+    .fold-section > summary::-webkit-details-marker { display: none; }
+    .fold-section > summary::before { content: "◦"; color: var(--room-accent); font-size: 1rem; margin-right: -.25rem; }
+    .fold-section[open] > summary::before { content: "●"; }
+    .fold-kicker { text-transform: uppercase; letter-spacing: .13em; font-size: .7rem; font-weight: 700; color: var(--fg); }
+    .fold-preview { color: var(--muted); font-size: .82rem; font-style: italic; font-family: "Iowan Old Style", Georgia, serif; }
+    .fold-body { padding: 0 1.05rem 1rem; border-top: 1px solid color-mix(in oklab, var(--line) 65%, transparent); }
+
     /* Register guide on the index */
-    .registers { display: grid; gap: .85rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: .5rem 0 1.25rem; padding: 0; list-style: none; }
-    .registers li { border-top: 1px solid var(--line); padding: .85rem 0 .25rem; display: grid; gap: .28rem; align-content: start; }
+    .registers { display: grid; gap: .75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); margin: .45rem 0 1rem; padding: 0; list-style: none; }
+    .registers li { border: 1px solid var(--line); border-radius: .75rem; padding: .8rem .9rem .65rem; background: color-mix(in oklab, var(--panel) 78%, transparent); display: grid; gap: .22rem; align-content: start; }
     .registers .badge { justify-self: start; }
-    .registers p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.52; }
-    .register-link { display: inline-flex; align-items: center; min-height: var(--touch); font: 500 .8rem/1 ui-sans-serif, system-ui, sans-serif; text-decoration: none; color: color-mix(in oklab, var(--fg) 78%, var(--room-accent)); }
+    .registers p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.48; }
+    .register-link { display: inline-flex; align-items: center; min-height: 34px; font: 600 .78rem/1 ui-sans-serif, system-ui, sans-serif; text-decoration: none; color: color-mix(in oklab, var(--fg) 70%, var(--room-accent)); }
     .register-link:hover { color: var(--fg); text-decoration: underline; text-underline-offset: .25em; }
 
-    /* Story opening & reading chamber */
-    .piece-head { margin-bottom: 1.5rem; }
-    .piece-head .card-kicker { font-size: 1.06rem; }
-    .before { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .85rem 0 .7rem; margin: 0 0 1.6rem; }
-    .room-notes { margin-top: 2.2rem; }
+    /* Story opening & intimate reading chamber */
+    .piece-head { margin-bottom: 1.15rem; }
+    .story-head { margin-bottom: .75rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
+    .story-head h1 { margin-bottom: .2rem; }
+    .story-head .card-kicker { font-size: 1.04rem; margin-bottom: .55rem; color: color-mix(in oklab, var(--fg) 76%, var(--room-accent)); }
+    .story-whisper-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .85rem; }
+    .story-pairing { margin: 0; font-size: .82rem; color: var(--muted); }
+    .story-quick-actions { display: flex; align-items: center; gap: .4rem; }
+    .stage-pill {
+      display: inline-flex; align-items: center; gap: .4rem; min-height: 34px; padding: 0 .95rem;
+      border-radius: 999px; border: 1px solid color-mix(in oklab, var(--room-accent) 52%, transparent);
+      background: color-mix(in oklab, var(--room-accent) 16%, var(--panel));
+      color: var(--fg); font-size: .78rem; font-weight: 600; letter-spacing: .03em; cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .stage-pill:hover, .stage-pill[aria-pressed="true"] { background: color-mix(in oklab, var(--room-accent) 28%, var(--panel)); border-color: var(--room-accent); box-shadow: 0 0 18px color-mix(in oklab, var(--room-accent) 28%, transparent); }
+    .stage-pill[hidden] { display: none; }
+    .stage-veil { margin-top: .45rem; }
+    .stage-veil > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 32px; color: var(--muted); font-size: .78rem; letter-spacing: .02em; cursor: pointer; list-style: none; }
+    .stage-veil > summary::-webkit-details-marker { display: none; }
+    .stage-veil > summary::before { content: "◦"; color: var(--room-accent); }
+    .stage-veil[open] > summary::before { content: "●"; }
+    .stage-veil > summary:hover, .stage-veil[open] > summary { color: var(--fg); }
+    .slot-hint { font-size: .76rem; margin: 0 0 .95rem; color: color-mix(in oklab, var(--muted) 86%, var(--room-accent)); font-style: italic; font-family: "Iowan Old Style", Georgia, serif; letter-spacing: .01em; }
+    .before { border-top: 1px solid var(--line); padding: .75rem 0 .25rem; margin: .4rem 0 0; }
+    .room-notes { margin-top: 1.5rem; }
     .before .kicker { margin-bottom: .45rem; }
-    .before .note { margin: .65rem 0 0; font-size: .84rem; }
-    .scene-stage { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin-top: .85rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
-    .scene-stage .stage-link { display: inline-flex; align-items: center; min-height: var(--touch); padding-right: .35rem; font-weight: 600; font-size: .84rem; text-decoration: none; color: var(--fg); }
+    .before .note { margin: .55rem 0 0; font-size: .82rem; }
+    .scene-stage { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem .55rem; margin-top: .7rem; padding-top: .65rem; border-top: 1px dashed var(--line); }
+    .scene-stage .stage-link { display: inline-flex; align-items: center; min-height: 36px; padding-right: .35rem; font-weight: 600; font-size: .8rem; text-decoration: none; color: var(--fg); }
     .scene-stage .stage-link:hover { color: var(--room-accent); text-decoration: underline; text-underline-offset: .25em; }
-    .breath-count { font: 600 .78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--room-accent); }
-    .prose { font-size: 1.14rem; line-height: 1.8; max-width: 35rem; }
-    .prose > p, .beat-wrap > p { margin: 0 0 1.4rem; }
+    .breath-count { font: 600 .76rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--room-accent); }
+    .prose { font-size: 1.18rem; line-height: 1.84; max-width: 36.5rem; }
+    .prose > p, .beat-wrap > p { margin: 0 0 1.45rem; }
     .prose > p:first-of-type::first-letter,
-    .prose > .beat-wrap:first-child > p:first-of-type::first-letter { font-size: 3.05em; line-height: .82; float: left; padding: .08em .18em 0 0; color: var(--room-accent); font-style: normal; }
+    .prose > .beat-wrap:first-child > p:first-of-type::first-letter { font-size: 3.25em; line-height: .8; float: left; padding: .08em .18em 0 0; color: var(--room-accent); font-style: normal; text-shadow: 0 0 24px color-mix(in oklab, var(--room-accent) 42%, transparent); }
     .prose.is-focused > p, .prose.is-focused .beat-wrap > p:first-of-type { opacity: .22; cursor: pointer; transition: opacity .25s ease; }
     .prose.is-focused > p.is-lit, .prose.is-focused .beat-wrap > p.is-lit { opacity: 1; }
     .prose.is-focused .beat-wrap:not(:has(> p.is-lit)) .beat-note,
@@ -1601,37 +2070,94 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     }
     .card-today:active { transform: scale(.996); border-color: var(--room-accent); }
     .focus-toggle, .keep-jump, .end-btn {
-      font: inherit; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: .35rem;
-      padding: .15rem .7rem; min-height: var(--touch); cursor: pointer; font-size: .8rem; letter-spacing: .02em;
+      font: inherit; color: var(--muted); background: color-mix(in oklab, var(--panel) 65%, transparent); border: 1px solid var(--line); border-radius: 999px;
+      padding: .15rem .82rem; min-height: 36px; cursor: pointer; font-size: .78rem; letter-spacing: .02em;
+      transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
     }
-    .focus-toggle:hover, .keep-jump:hover, .end-btn:hover { color: var(--fg); border-color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 10%, transparent); }
-    .focus-toggle[aria-pressed="true"] { background: color-mix(in oklab, var(--room-accent) 22%, var(--panel)); color: var(--fg); border-color: var(--room-accent); font-weight: 600; }
-    .keep-jump { color: color-mix(in oklab, var(--fg) 88%, var(--muted)); border: 0; border-bottom: 1px dotted var(--line); border-radius: 0; padding: .15rem .15rem; text-align: left; font-size: .98rem; font-family: inherit; min-height: 36px; }
+    .focus-toggle:hover, .keep-jump:hover, .end-btn:hover { color: var(--fg); border-color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 14%, transparent); }
+    .focus-toggle[aria-pressed="true"] { background: color-mix(in oklab, var(--room-accent) 26%, var(--panel)); color: var(--fg); border-color: var(--room-accent); font-weight: 600; }
+    .keep-jump { color: color-mix(in oklab, var(--fg) 88%, var(--muted)); border: 0; border-bottom: 1px dotted var(--line); border-radius: 0; background: transparent; padding: .15rem .15rem; text-align: left; font-size: .98rem; font-family: inherit; min-height: 36px; }
     .keep-jump:hover { border-bottom-color: var(--room-accent); color: var(--fg); background: transparent; }
-    mark.prose-echo { background: color-mix(in oklab, var(--room-accent) 24%, transparent); color: var(--fg); padding: .04em .18em; border-radius: .15rem; border-bottom: 1px solid var(--room-accent); }
+    mark.prose-echo { background: color-mix(in oklab, var(--room-accent) 26%, transparent); color: var(--fg); padding: .04em .2em; border-radius: .2rem; border-bottom: 1px solid var(--room-accent); }
 
-    /* Configurable steamy word slots inside prose and tease cards */
+    /* Discoverable, scalable gradient word slots inside prose and tease cards */
     .word-slot {
-      font: inherit; color: color-mix(in oklab, var(--fg) 82%, var(--room-accent)); background: transparent;
-      border: 0; border-bottom: 1px dotted color-mix(in oklab, var(--room-accent) 44%, transparent);
-      border-radius: .12rem; padding: 0 .08em; margin: 0 -.04em; cursor: pointer; line-height: inherit;
-      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+      font: inherit;
+      color: color-mix(in oklab, var(--fg) calc(74% - var(--slot-level, 50%) * 0.28), var(--room-accent));
+      background: linear-gradient(180deg, transparent 62%, color-mix(in oklab, var(--room-accent) calc(8% + var(--slot-level, 50%) * 0.14), transparent) 100%);
+      border: 0;
+      border-bottom: 1.5px dotted color-mix(in oklab, var(--room-accent) calc(46% + var(--slot-level, 50%) * 0.44), transparent);
+      border-radius: .16rem; padding: 0 .1em; margin: 0 -.03em; cursor: pointer; line-height: inherit;
+      transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     }
-    .word-slot:hover, .word-slot:focus-visible { color: var(--fg); background: color-mix(in oklab, var(--room-accent) 12%, transparent); border-bottom-color: var(--room-accent); border-bottom-style: solid; }
-    .word-slot[data-turn="true"] { color: var(--room-accent); }
+    .word-slot:hover, .word-slot:focus-visible, .word-slot[data-pop-open="true"] {
+      color: var(--fg);
+      background: color-mix(in oklab, var(--room-accent) 20%, transparent);
+      border-bottom-color: var(--room-accent); border-bottom-style: solid;
+      box-shadow: 0 0 16px color-mix(in oklab, var(--room-accent) 26%, transparent);
+    }
+    .word-slot[data-turn="true"] { color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 26%, transparent); }
 
-    /* Variable-timeout prose reveal */
+    /* Floating inline gradient tuner capsule for tapped sentence words */
+    .slot-popover {
+      position: fixed; z-index: 55;
+      padding: .75rem .85rem .7rem;
+      border-radius: .95rem;
+      border: 1px solid var(--line-strong);
+      background: color-mix(in oklab, var(--panel-2) 94%, var(--bg));
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      box-shadow: 0 18px 46px color-mix(in oklab, black 68%, transparent), 0 0 24px color-mix(in oklab, var(--room-accent) 18%, transparent);
+    }
+    .slot-popover[hidden] { display: none; }
+    .slot-pop-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+    .slot-pop-axis { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .11em; color: var(--room-accent); }
+    .slot-pop-close { border: 0; background: transparent; color: var(--muted); font-size: 1.05rem; line-height: 1; padding: .15rem .35rem; cursor: pointer; border-radius: 999px; }
+    .slot-pop-close:hover { color: var(--fg); background: color-mix(in oklab, var(--room-accent) 18%, transparent); }
+    .slot-pop-pills { display: flex; flex-wrap: wrap; gap: .32rem; }
+    .slot-pop-pill {
+      font: .8rem/1.2 "Iowan Old Style", Georgia, serif;
+      color: color-mix(in oklab, var(--fg) 84%, var(--muted));
+      background: color-mix(in oklab, var(--bg) 62%, transparent);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: .3rem .65rem; cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .slot-pop-pill:hover { border-color: var(--room-accent); color: var(--fg); }
+    .slot-pop-pill[aria-pressed="true"] {
+      background: color-mix(in oklab, var(--room-accent) 28%, var(--panel));
+      border-color: var(--room-accent); color: var(--fg); font-style: italic;
+    }
+    .slot-pop-scale { margin-top: .58rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+    .slot-pop-scale input[type="range"] { width: 100%; margin: 0; accent-color: var(--room-accent); cursor: pointer; min-height: 28px; }
+    .slot-pop-poles { display: flex; justify-content: space-between; font-size: .68rem; color: var(--muted); letter-spacing: .03em; margin-top: .1rem; }
+
+    /* Variable-timeout prose reveal & inline trailing beat cue */
     .timed-bar {
       display: grid; grid-template-columns: 1fr auto; gap: .35rem .75rem; align-items: center;
-      margin: 0 0 1.4rem; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel);
-      font: .82rem/1.3 ui-sans-serif, system-ui, sans-serif; color: var(--muted);
+      margin: 0 0 1.1rem; padding: .55rem .85rem; border: 1px solid var(--line); border-radius: .8rem; background: color-mix(in oklab, var(--panel) 88%, transparent);
+      font: .8rem/1.3 ui-sans-serif, system-ui, sans-serif; color: var(--muted);
     }
     .timed-bar[hidden] { display: none; }
-    .timed-track { grid-column: 1 / -1; height: 1.5px; background: color-mix(in oklab, var(--line) 45%, transparent); overflow: hidden; }
-    .timed-fill { height: 100%; background: var(--room-accent); transform-origin: left center; transform: scaleX(0); }
+    .timed-track { grid-column: 1 / -1; height: 2px; background: color-mix(in oklab, var(--line) 45%, transparent); overflow: hidden; border-radius: 999px; }
+    .timed-fill { height: 100%; background: linear-gradient(90deg, color-mix(in oklab, var(--room-accent) 60%, var(--warm)), var(--room-accent)); transform-origin: left center; transform: scaleX(0); }
     .prose.is-timed .is-veiled { display: none; }
-    .prose.is-timed .is-current-beat { animation: beatIn .35s ease; }
-    @keyframes beatIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .prose.is-timed .is-current-beat { animation: beatIn .42s ease; }
+    @keyframes beatIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .beat-cue {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .38rem .42rem;
+      margin: -.35rem 0 1.4rem; padding: .55rem .8rem;
+      border-radius: 1rem; border: 1px solid color-mix(in oklab, var(--room-accent) 34%, transparent);
+      background: color-mix(in oklab, var(--panel-2) 82%, transparent);
+      color: var(--muted); font-size: .76rem;
+    }
+    .beat-cue-status { margin-right: auto; font-style: italic; font-family: "Iowan Old Style", Georgia, serif; font-size: .88rem; color: color-mix(in oklab, var(--fg) 76%, var(--room-accent)); padding-left: .2rem; }
+    .cue-btn {
+      font: 600 .74rem/1 ui-sans-serif, system-ui, sans-serif;
+      color: var(--fg); background: color-mix(in oklab, var(--bg) 60%, transparent);
+      border: 1px solid var(--line); border-radius: 999px; padding: .35rem .68rem; min-height: 30px; cursor: pointer;
+    }
+    .cue-btn:hover { border-color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 18%, transparent); }
+    .cue-next { background: color-mix(in oklab, var(--room-accent) 22%, var(--panel)); border-color: color-mix(in oklab, var(--room-accent) 55%, transparent); }
 
     /* Chapbook-framed editorial & screenshotable prompt plates */
     .tease-grid { display: grid; gap: 1.05rem; margin: .75rem 0 0; }
@@ -1652,7 +2178,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     html[data-shot="clean"] body > header,
     html[data-shot="clean"] body > footer,
     html[data-shot="clean"] main > :not([data-shot-focus]):not(:has([data-shot-focus])),
-    html[data-shot="clean"] article > :not([data-shot-focus]),
+    html[data-shot="clean"] article > :not([data-shot-focus]):not(:has([data-shot-focus])),
     html[data-shot="clean"] .tease-grid > :not([data-shot-focus]) { opacity: .04; }
     html[data-shot="clean"] [data-shot-focus="true"] { position: relative; z-index: 30; border-color: color-mix(in oklab, var(--room-accent) 45%, transparent); box-shadow: 0 24px 64px color-mix(in oklab, black 78%, transparent); }
 
@@ -1702,7 +2228,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .spw-status[data-valid="false"] { color: var(--dirty); }
 
     .pwa-note { margin: .5rem 0 0; }
-    @media (pointer: coarse) { .focus-toggle, .keep-jump, .end-btn, .beat-note summary, .tune-drawer summary, .craft-drawer summary, .spw-door, .dial-pill, .corridor-door { min-height: 44px; } }
+    @media (pointer: coarse) { .focus-toggle, .keep-jump, .end-btn, .beat-note summary, .tune-drawer summary, .craft-drawer summary, .behind > summary, .dock-steer, .dock-exit, .spw-door, .dial-pill, .corridor-door { min-height: 44px; } }
     html[data-move="still"] *, html[data-move="still"] *::before, html[data-move="still"] *::after { transition: none !important; transform: none !important; animation: none !important; }
     @media (prefers-reduced-motion: reduce) {
       .card-today, .registers li, .linger-item summary, .keeps li, .text-scale-badge, .prose > p, .beat-wrap > p, .dial-pill, .tease-shot, .word-slot, body { transition: none; transform: none !important; animation: none !important; }
@@ -1710,33 +2236,81 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .next { margin: 2.25rem 0 0; }
     .next .card { margin-top: .5rem; }
 
-    ul.pieces { list-style: none; padding: 0; margin: 0; }
-    ul.pieces > li:last-child .card-row { border-bottom: 1px solid var(--line); }
+    ul.pieces { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    ul.pieces > li[hidden] { display: none; }
 
-    .also { display: grid; gap: .85rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: .5rem 0 0; }
-    .also .card { margin: 0; border-top: 1px solid var(--line); padding: .85rem 0 0; }
-    .also h3 { font-size: 1.22rem; }
-    .also a { display: inline-flex; align-items: center; min-height: var(--touch); }
+    .also { display: grid; gap: .85rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); margin: .5rem 0 0; }
+    .also .card { margin: 0; border-top: 1px solid var(--line); padding: .75rem 0 0; }
+    .also h3 { font-size: 1.18rem; }
+    .also a { display: inline-flex; align-items: center; min-height: 36px; }
 
-    body > footer { padding: 1.25rem 0 2.75rem; border-top: 1px solid var(--line); font-size: .84rem; }
+    body > footer { padding: 1.25rem 0 calc(var(--touch) + 3.4rem); border-top: 1px solid var(--line); font-size: .82rem; }
     body > footer nav { display: flex; flex-wrap: wrap; gap: .1rem .35rem; margin: 0 -.5rem; }
-    body > footer nav a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 .5rem; }
+    body > footer nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 .5rem; }
 
     @media (max-width: 30rem) {
       .meta, .shot-notes { grid-template-columns: 1fr; gap: .05rem; }
       .meta dt, .shot-notes dt { margin-top: .45rem; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
     }
     @media (hover: hover) and (pointer: fine) {
-      :root { --touch: 36px; }
+      :root { --touch: 38px; }
     }
-    .story-paths { margin-block: 2rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
+    .story-paths { margin-block: 1.85rem; padding: 1.15rem 1.2rem; border: 1px solid var(--line); border-radius: .95rem; background: color-mix(in oklab, var(--panel) 88%, transparent); }
     .story-paths[hidden] { display: none; }
-    .path-choices { display: grid; gap: .55rem; margin-block: 1rem; }
-    .path-choices details { border: 1px solid var(--line); border-radius: .35rem; padding: .75rem; }
-    .path-choices summary { cursor: pointer; font-weight: 650; }
+    .path-choices { display: grid; gap: .55rem; margin-block: .9rem; }
+    .path-choices details { border: 1px solid var(--line); border-radius: .65rem; padding: .7rem .85rem; background: color-mix(in oklab, var(--bg) 52%, transparent); }
+    .path-choices summary { cursor: pointer; font-weight: 600; }
     .path-choices summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .path-memory { margin-block-start: 1rem; }
+    .path-memory { margin-block-start: .9rem; }
     .path-memory label { display: flex; align-items: baseline; gap: .5rem; }
+
+    /* The bedside dock: pace, steer, and leave always within thumb reach */
+    html { scroll-padding-bottom: calc(var(--touch) + 2rem); }
+    .dock { position: fixed; inset: auto 0 0; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: .45rem; padding: 0 .6rem max(.6rem, env(safe-area-inset-bottom)); pointer-events: none; }
+    body:not([data-page="story"]) .dock { align-items: flex-end; padding-inline: max(.85rem, calc((100% - var(--measure)) / 2)); }
+    body:not([data-page="story"]) .dock-bar { width: auto; }
+    .dock-bar, .steer { pointer-events: auto; width: min(var(--measure), 100%); border: 1px solid var(--line-strong); background: color-mix(in oklab, var(--panel) 88%, var(--bg)); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 14px 36px color-mix(in oklab, black 62%, transparent); }
+    .dock-bar { position: relative; overflow: hidden; border-radius: 999px; display: flex; align-items: center; gap: .2rem; padding: .22rem .35rem; font: .8rem/1.3 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .dock-bar.is-held { border-color: var(--room-accent); box-shadow: 0 12px 32px color-mix(in oklab, black 62%, transparent), 0 0 22px color-mix(in oklab, var(--room-accent) 30%, transparent); }
+    .dock-breath { position: absolute; inset: 0 0 auto; height: 2px; background: color-mix(in oklab, var(--line) 35%, transparent); pointer-events: none; }
+    .dock-breath-fill { height: 100%; background: linear-gradient(90deg, color-mix(in oklab, var(--room-accent) 65%, var(--warm)), var(--room-accent)); transform-origin: left center; transform: scaleX(0); }
+    .dock-pace-group { display: inline-flex; align-items: center; gap: .18rem; min-width: 0; }
+    .dock-pace-group[hidden] { display: none; }
+    .dock-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 .68rem; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--fg); font: 600 .78rem/1 ui-sans-serif, system-ui, sans-serif; cursor: pointer; white-space: nowrap; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+    .dock-btn[hidden] { display: none; }
+    .dock-pace-play { background: color-mix(in oklab, var(--room-accent) 22%, var(--panel-2)); border-color: color-mix(in oklab, var(--room-accent) 46%, transparent); color: var(--fg); }
+    .dock-pace-play:hover, .dock-pace-play[aria-pressed="true"] { background: color-mix(in oklab, var(--room-accent) 32%, var(--panel-2)); border-color: var(--room-accent); }
+    .dock-step { min-width: 32px; padding: 0 .45rem; border-color: var(--line); color: var(--fg); font-size: .92rem; }
+    .dock-hold, .dock-next { border-color: var(--line); color: var(--fg); padding: 0 .6rem; }
+    .dock-hold[aria-pressed="true"] { border-color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 24%, transparent); }
+    .dock-btn:hover { border-color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 16%, transparent); }
+    .dock-pace-readout { font: 500 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--room-accent); padding: 0 .3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dock-pace-readout[hidden] { display: none; }
+    .dock-steer, .dock-exit { display: inline-flex; align-items: center; gap: .4rem; min-height: 34px; padding: 0 .7rem; color: var(--muted); text-decoration: none; background: none; border: 0; font: inherit; letter-spacing: .02em; cursor: pointer; border-radius: 999px; white-space: nowrap; }
+    .dock-steer[hidden] { display: none; }
+    .dock-steer:hover, .dock-exit:hover, .dock-steer[aria-expanded="true"] { color: var(--fg); background: color-mix(in oklab, var(--room-accent) 14%, transparent); }
+    .dock-exit { margin-left: auto; color: color-mix(in oklab, var(--fg) 78%, var(--muted)); }
+    .steer { border-radius: 1.05rem; max-height: min(60vh, 28rem); overflow: auto; padding: .95rem 1.05rem .7rem; background: color-mix(in oklab, var(--panel-2) 95%, var(--bg)); }
+    .steer[hidden] { display: none; }
+    .steer .note { margin: 0 0 .5rem; font-size: .82rem; }
+    .steer .tune-presets { margin: .35rem 0 .7rem; }
+    .steer-foot { margin: .6rem 0 0; }
+    @media (max-width: 30rem) {
+      .dock-bar.is-pacing .dock-steer .tune-summary-state,
+      .dock-bar.is-pacing .dock-pace-readout { display: none; }
+    }
+    html[data-veil] body { display: none; }
+    html[data-veil] { background: #fff; }
+    html[data-shot="clean"] .dock { display: none; }
+    .story-paths details[data-fit-best="true"] { border-color: color-mix(in oklab, var(--room-accent) 60%, transparent); }
+    .story-paths details[data-fit-best="true"] summary::after { content: " · leans your way"; font-weight: 400; font-size: .84em; color: var(--room-accent); }
+    .behind { margin: 2rem 0 0; border-top: 1px solid var(--line); }
+    .behind > summary { display: flex; align-items: center; gap: .6rem; min-height: var(--touch); cursor: pointer; list-style: none; font: 500 .84rem/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--muted); letter-spacing: .02em; }
+    .behind > summary::-webkit-details-marker { display: none; }
+    .behind > summary::before { content: "◦"; color: var(--room-accent); }
+    .behind[open] > summary::before { content: "●"; }
+    .behind > summary:hover, .behind[open] > summary { color: var(--fg); }
+    .behind > .room-notes { margin-top: .6rem; }
 
     /* Preference gradient tuner, somatic craft drawer, and fantasy lexicon */
     html[data-gradient-tuned="true"] body {
@@ -1796,13 +2370,13 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .lexicon-list li { padding-left: .8rem; border-left: 1.5px solid var(--line); }
     .lexicon-phrase { font-style: italic; color: var(--fg); }
     @media print {
-      body > header, body > footer, .before, .next, .cta-row, .room-dial, .corridor, .beat-note, .timed-bar, .shot-btn, .tune-drawer { display: none; }
+      body > header, body > footer, .before, .next, .cta-row, .room-dial, .corridor, .beat-note, .timed-bar, .shot-btn, .tune-drawer, .dock { display: none; }
       body { background: #fff; color: #000; }
       h1, h2, h3, a { color: #000; }
     }
   </style>
 </head>
-<body>
+<body data-page="${escapeHtml(crumb || (slug ? "story" : ""))}">
   <div class="reading-thread" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header>
@@ -1814,7 +2388,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
         <a href="/to-you/"${current("letter")}>The letter</a>
         <a href="/pitches/"${current("pitches")}>The shelf</a>
         <a href="/settle/"${current("settle")}>Settle in</a>
-        <a class="leave" href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">Leave</a>
+        <a class="leave" data-exit href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">Leave</a>
       </nav>
     </div>
     ${corridorNav(slug, carried, clock)}
@@ -1823,7 +2397,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     ${body}
   </main>
   <footer>
-    <p>For adults. Everyone in these pieces is grown and says yes. No ads, no accounts, nothing watching you read. <a href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">Leave</a> whenever you like; the door does not lock behind you.</p>
+    <p>For adults. Everyone in these pieces is grown and says yes. No ads, no accounts, nothing watching you read. <a data-exit href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">Leave</a> whenever you like; the door does not lock behind you.</p>
     <nav aria-label="Footer">
       <a href="/">Today</a>
       <a href="/lexicon/">Lexicon</a>
@@ -1861,12 +2435,13 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
       </div>
     </section>
   </footer>
+  ${renderDock(slug)}
 </body>
 </html>`;
 }
 
-/* The building at the reader's hour: the corridor's line for this part of the
-   day, then what shows through each door, lit or not. Front page. */
+/* The building at the reader's hour: folded into a velvet drawer on the front
+   page so the four rooms lead without repeating themselves five times. */
 function renderHour(clock, mood = "") {
   const doors = STORIES.map((story) => {
     const world = ROOM_WORLD[story.slug];
@@ -1879,10 +2454,13 @@ function renderHour(clock, mood = "") {
     </li>`;
   }).join("");
   return `<section aria-labelledby="hour-title">
-  <h2 id="hour-title" class="kicker">Through the doors · ${escapeHtml(clock.band)}</h2>
-  <p class="band-line">${escapeHtml(BAND_LINES[clock.band])}</p>
-  <ul class="doors-now">${doors}</ul>
-  <p class="note">The doors follow your hour and the afterwards your day. The hour is read from roughly where you are, each visit, and kept nowhere.</p>
+  <details class="fold-section">
+    <summary><span id="hour-title" class="fold-kicker">Through the doors · ${escapeHtml(clock.band)}</span> <span class="fold-preview">${escapeHtml(BAND_LINES[clock.band])}</span></summary>
+    <div class="fold-body">
+      <ul class="doors-now">${doors}</ul>
+      <p class="note">The doors follow your hour and the afterwards your day. Read once, kept nowhere.</p>
+    </div>
+  </details>
 </section>`;
 }
 
@@ -1950,41 +2528,46 @@ function renderIndex(clock, prefs, mood = "") {
     title: "smut.today — four rooms down one corridor",
     description: "Explicit fiction for adults who shut the door on purpose. Four rooms: slow, dirty, warm, and sharp.",
     canonical: "https://smut.today/",
-    body: `<section aria-labelledby="site-title">
-  <h1 id="site-title">Something to read with the door shut.</h1>
-  <p class="lede lede-heat">One of these rooms is already the way you like to be touched. The other three can wait in the hall.</p>
-  <p class="age">18+. If that isn’t you, or this isn’t the night for it, <a href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">leave</a>. Nothing here follows you out.</p>
+    body: `<section class="home-hero" aria-labelledby="site-title">
+  <div class="hero-top">
+    <h1 id="site-title">Read with the door shut.</h1>
+    <p class="age">18+ · private · <a data-exit href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">leave anytime</a></p>
+  </div>
+  <p class="lede lede-heat">One of these rooms is already the way you like to be touched.</p>
   <nav class="room-dial" id="room-dial" aria-label="Room mood filter">${dialPills}</nav>
-  <p class="note" id="dial-status" aria-live="polite">${activeMood ? `Tuned to ${escapeHtml(activeMood)} — ${escapeHtml(REGISTER[activeMood].audience)}.` : "All four doors are open."}</p>
+  <p class="note dial-whisper" id="dial-status" aria-live="polite">${activeMood ? `Tuned to ${escapeHtml(activeMood)} — ${escapeHtml(REGISTER[activeMood].audience)}.` : "All four doors are open."}</p>
 </section>
 ${RETURN_PATH}
-<section aria-labelledby="today-title">
+<section class="home-lead" aria-labelledby="today-title">
   <h2 id="today-title" class="kicker">${activeMood ? `${escapeHtml(activeMood)} lead` : `Today · ${escapeHtml(clock.date)}`}</h2>
   ${renderStoryCard(featured, { today: true, mood: activeMood })}
   <p class="murmur">${escapeHtml(murmur(clock))}</p>
-  ${settled}
 </section>
-${renderHour(clock, activeMood)}
-<section aria-labelledby="registers-title">
-  <h2 id="registers-title" class="kicker">Four ways in</h2>
-  <ul class="registers">${registers}</ul>
-</section>
-<section aria-labelledby="pieces-title">
+<section class="home-shelf" aria-labelledby="pieces-title">
   <h2 id="pieces-title" class="kicker">Still warm</h2>
   <ul class="pieces">${list}</ul>
 </section>
-<section aria-labelledby="teases-title">
-  <h2 id="teases-title" class="kicker">Across the pillow</h2>
-  <p class="note">A line to read to someone in the bed. Tap a dotted word to turn it. Frame card if you want to pass the picture.</p>
-  <div class="tease-grid">${editorialTeases}</div>
-</section>
 ${renderGradientTuner()}
+${renderHour(clock, activeMood)}
+<section aria-labelledby="teases-title">
+  <details class="fold-section">
+    <summary><span id="teases-title" class="fold-kicker">Across the pillow</span> <span class="fold-preview">Four lines to read aloud — tap glowing phrases to turn them</span></summary>
+    <div class="fold-body">
+      <div class="tease-grid">${editorialTeases}</div>
+    </div>
+  </details>
+</section>
+<section aria-labelledby="registers-title">
+  <h2 id="registers-title" class="kicker">Four ways in</h2>
+  <ul class="registers">${registers}</ul>
+  ${settled}
+</section>
 <section aria-labelledby="also-title">
   <h2 id="also-title" class="kicker">Down the hall</h2>
   <div class="also">
     <article class="card">
       <h3><a href="/lexicon/">A lexicon for fantasy</a></h3>
-      <p class="note">The words these rooms keep, for when you want to name what just happened.</p>
+      <p class="note">Six gradients, thirty stations, and the phrases these rooms keep.</p>
     </article>
     <article class="card">
       <h3><a href="/to-you/">${escapeHtml(LETTER.title)}</a></h3>
@@ -1992,7 +2575,7 @@ ${renderGradientTuner()}
     </article>
     <article class="card">
       <h3><a href="/pitches/">Three book pitches</a></h3>
-      <p class="note">Premises a hand can hold up to a camera. They belong to the periodical next door, <a href="https://wap.mom/">Wondering About Pi</a>.</p>
+      <p class="note">Premises for the periodical next door, <a href="https://wap.mom/">Wondering About Pi</a>.</p>
     </article>
   </div>
 </section>`,
@@ -2140,12 +2723,6 @@ function renderStory(story, prefs, mood = "", clock) {
   const tint = asked || reg.name;
   const place = STORIES.findIndex((item) => item.slug === story.slug) + 1;
   const cadence = story.cadence || { baseMs: 2200, jitterMs: 650 };
-  const next = other
-    ? `<nav class="next" aria-labelledby="next-title">
-  <h2 id="next-title" class="kicker">${escapeHtml(reg.handoff)}</h2>
-  ${renderStoryCard(other, { mood: asked })}
-</nav>`
-    : "";
   return layout({
     prefs,
     mood: tint,
@@ -2156,29 +2733,37 @@ function renderStory(story, prefs, mood = "", clock) {
     description: `${story.summary} ${reg.name[0].toUpperCase()}${reg.name.slice(1)}, ${readLength(story)}.`,
     canonical: `https://smut.today/${story.slug}/`,
     body: `<article data-story-slug="${escapeHtml(story.slug)}"${story.gradient ? ` data-gradient="${escapeHtml(JSON.stringify(story.gradient))}"` : ""}>
-  <header class="piece-head">
-    <p class="kicker"><span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> ${escapeHtml(reg.promise)} · <span data-words="${wordCount(story)}">${escapeHtml(readLength(story))}</span></p>
+  <header class="piece-head story-head">
+    <p class="kicker"><span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> · ${escapeHtml(reg.promise)} · <span data-words="${wordCount(story)}">${escapeHtml(readLength(story))}</span></p>
     <h1>${escapeHtml(story.title)}</h1>
     ${renderShift(story)}
-  </header>
-  <aside class="before" aria-label="Who is here, before the scene">
-    ${renderMeta(story, { brief: true, people: true, room: false })}
-    ${renderThrough(story, clock)}
+    <div class="story-whisper-bar">
+      <p class="story-pairing">${escapeHtml(story.pairing)}</p>
+      <div class="story-quick-actions">
+        <button type="button" class="stage-pill" id="timed-toggle" aria-pressed="false" data-base-ms="${escapeHtml(cadence.baseMs)}" data-jitter-ms="${escapeHtml(cadence.jitterMs)}" hidden>Pace this scene</button>
+      </div>
+    </div>
     <div class="room-fit-bar">
       <p class="fit-note room-fit" id="room-fit" hidden></p>
       <button type="button" class="focus-toggle" id="align-slots-btn" aria-pressed="false" hidden>Use my words</button>
     </div>
-    <p class="note">Everyone here is grown and says yes. Dotted words turn if you tap them.</p>
-    <div class="scene-stage" role="group" aria-label="Reading controls">
-      <a class="stage-link" href="#text">Go straight in</a>
-      <button type="button" class="focus-toggle" id="focus-toggle" aria-pressed="false" hidden>One breath</button>
-      <span class="breath-count" id="breath-count" hidden></span>
-      <button type="button" class="focus-toggle" id="voices-toggle" aria-pressed="false" hidden>Voices</button>
-      <button type="button" class="focus-toggle" id="timed-toggle" aria-pressed="false" data-base-ms="${escapeHtml(cadence.baseMs)}" data-jitter-ms="${escapeHtml(cadence.jitterMs)}" hidden>Timed unfold</button>
-      <button type="button" class="focus-toggle" id="craft-toggle" aria-pressed="false" hidden>Craft</button>
-      <button type="button" class="focus-toggle" id="scale-step" hidden>Text 100%</button>
-    </div>
-  </aside>
+    <details class="stage-veil">
+      <summary>Room note &amp; reading modes</summary>
+      <aside class="before" aria-label="Who is here, before the scene">
+        ${renderMeta(story, { brief: true, people: true, room: false })}
+        ${renderThrough(story, clock)}
+        <p class="note">Everyone here is grown and says yes. Tap any glowing phrase in a sentence to scale its gradient and steer the pace.</p>
+        <div class="scene-stage" role="group" aria-label="Reading controls">
+          <a class="stage-link" href="#text">Go straight in</a>
+          <button type="button" class="focus-toggle" id="focus-toggle" aria-pressed="false" hidden>One breath</button>
+          <span class="breath-count" id="breath-count" hidden></span>
+          <button type="button" class="focus-toggle" id="voices-toggle" aria-pressed="false" hidden>Voices</button>
+          <button type="button" class="focus-toggle" id="craft-toggle" aria-pressed="false" hidden>Craft</button>
+          <button type="button" class="focus-toggle" id="scale-step" hidden>Text 100%</button>
+        </div>
+      </aside>
+    </details>
+  </header>
   <div class="timed-bar" id="timed-bar" hidden>
     <span id="timed-label">Pacing...</span>
     <div class="timed-actions">
@@ -2187,21 +2772,24 @@ function renderStory(story, prefs, mood = "", clock) {
     </div>
     <div class="timed-track"><div class="timed-fill" id="timed-fill"></div></div>
   </div>
+  <p class="slot-hint note">Tap any glowing phrase to tune its intensity &amp; pace.</p>
   <div class="prose" id="text">${renderParagraphs(story.body, todaysWords(story, clock.date))}</div>
   <p class="end" aria-hidden="true">· · ·</p>
   ${renderAfter(story, clock, asked)}
-  <aside class="before room-notes" aria-labelledby="room-notes-title">
-    <h2 id="room-notes-title" class="kicker">The room around it</h2>
-    ${renderMeta(story, { brief: true, where: true, people: false, room: true })}
-    <p class="note">Door ${place} of ${STORIES.length}${other ? `. Next door: <a href="${storyHref(other.slug, asked)}">${escapeHtml(other.title)}</a>, ${escapeHtml(registerOf(other).name)}.` : ""}</p>
-  </aside>
-  ${renderCraftDrawer(story, asked)}
   ${renderStoryPaths(story.slug, STORIES)}
   ${renderLinger(story)}
-  ${renderKeeps(story)}
+  <details class="behind" id="behind">
+    <summary>Behind the scene</summary>
+    <aside class="before room-notes" aria-labelledby="room-notes-title">
+      <h2 id="room-notes-title" class="kicker">The room around it</h2>
+      ${renderMeta(story, { brief: true, where: true, people: false, room: true })}
+      <p class="note">Door ${place} of ${STORIES.length}${other ? `. Next door: <a href="${storyHref(other.slug, asked)}">${escapeHtml(other.title)}</a>, ${escapeHtml(registerOf(other).name)}.` : ""}</p>
+    </aside>
+    ${renderCraftDrawer(story, asked)}
+    ${renderKeeps(story)}
+  </details>
   ${renderEditorialShot(story)}
-</article>
-${next}`,
+</article>`,
   });
 }
 

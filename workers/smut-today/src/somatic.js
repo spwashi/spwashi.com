@@ -158,12 +158,27 @@ export const PHASE_MAP = Object.freeze(Object.fromEntries(PHASES.map((p) => [p.k
  */
 export const SLOT_AXIS = Object.freeze({
   touch: "pressure",
+  grip: "pressure",
+  hold: "pressure",
+  weight: "pressure",
   paceWord: "tempo",
+  speed: "tempo",
+  rhythm: "tempo",
+  cadence: "tempo",
   temperature: "warmth",
+  aftertaste: "warmth",
+  gaze: "warmth",
+  closeness: "warmth",
   sound: "voice",
+  speech: "voice",
+  praise: "voice",
   stance: "structure",
   checkWord: "structure",
-  aftertaste: "warmth",
+  order: "structure",
+  rule: "structure",
+  pause: "edge",
+  tease: "edge",
+  climb: "edge",
 });
 
 export function clampGradientValue(raw) {
@@ -238,6 +253,16 @@ export function pickSlotForGradient(slotName, choices = [], dial = null) {
   const v = clampGradientValue(dial[axis]);
   const idx = Math.min(choices.length - 1, Math.floor((v / 100) * choices.length));
   return choices[idx] || choices[0] || "";
+}
+
+/**
+ * Convert a chosen station index inside a gradient-ordered word slot back into
+ * a 0..100 axis value so tuning a sentence smoothly steers room pacing.
+ */
+export function slotDialValue(idx, count) {
+  if (!Number.isFinite(idx) || !Number.isFinite(count) || count <= 1) return 50;
+  const clamped = Math.max(0, Math.min(count - 1, idx));
+  return Math.round((clamped / (count - 1)) * 100);
 }
 
 /**
@@ -353,6 +378,7 @@ export function serializeSomaticClient() {
     fn(stationWord),
     fn(gradientFit),
     fn(pickSlotForGradient),
+    fn(slotDialValue),
     fn(phaseDelayMs),
   ].join("\n  ");
 }

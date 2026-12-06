@@ -11,9 +11,11 @@ import {
   LEXICON_FAMILIES,
   PHASE_MAP,
   PHASES,
+  SLOT_AXIS,
   gradientFit,
   phaseDelayMs,
   pickSlotForGradient,
+  slotDialValue,
   stationWord,
 } from '../src/somatic.js';
 import { DEFAULT_SPW_PRESETS, evalSpwDynamics, parseSpw } from '../src/spw.js';
@@ -139,4 +141,26 @@ test('/lexicon/, gradient tuner on /, craft lenses on rooms, SW cache, and today
   for (const s of today.stories) {
     assert.ok(s.gradient && s.critique && Array.isArray(s.arc) && s.arc.length === 7, s.slug);
   }
+});
+
+test('sentences carry rich discoverable gradient slots and bedside dock pacing controls', async () => {
+  assert.equal(slotDialValue(0, 4), 0);
+  assert.equal(slotDialValue(3, 4), 100);
+  assert.equal(slotDialValue(1, 3), 50);
+
+  for (const story of STORIES) {
+    const html = await (await get(`/${story.slug}/`)).text();
+    const axisSlots = [...html.matchAll(/class="word-slot" data-axis="([a-z]+)"/g)].map((m) => m[1]);
+    assert.ok(axisSlots.length >= 10, `${story.slug} exposes >=10 gradient-linked sentence slots (found ${axisSlots.length})`);
+    for (const axis of axisSlots) {
+      assert.ok(GRADIENT_KEYS.includes(axis), `${story.slug} valid slot axis ${axis}`);
+    }
+    assert.match(html, /id="dock-pace-toggle"/, story.slug);
+    assert.match(html, /id="dock-slower"/, story.slug);
+    assert.match(html, /id="dock-hold"/, story.slug);
+    assert.match(html, /id="dock-faster"/, story.slug);
+    assert.match(html, /id="dock-next"/, story.slug);
+    assert.match(html, /id="dock-breath-fill"/, story.slug);
+  }
+  assert.equal(SLOT_AXIS.honorific, undefined, 'honorific remains excluded from automatic gradient scaling');
 });
