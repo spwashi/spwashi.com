@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { writeStyleProperty } from '/public/js/kernel/dom-contracts.js';
+import { writeStyleProperty, renderIfChanged, resetRenderSignature } from '/public/js/kernel/dom-contracts.js';
 import { BASELINE_BIRTH, diffAgainstBaseline, formatReceipt, locateRootWrite, scanRootWrites } from '../module-writer-audit.mjs';
 import { scanChangeOnlyPaths } from '../lib/change-only-paths.mjs';
 
@@ -143,4 +143,35 @@ test('sync tasks and observers are repeat paths too, by callback or by name', ()
   `]]);
   const findings = scanChangeOnlyPaths(sources);
   assert.deepEqual(findings.map((finding) => finding.root).sort(), ['observer', 'sync task']);
+});
+
+test('renderIfChanged skips unchanged signatures, supports slots, and resets cleanly', () => {
+  const host = { html: '' };
+  let runs = 0;
+  assert.equal(renderIfChanged(host, 'sig-1', (el) => { runs += 1; el.html = 'a'; }), true);
+  assert.equal(renderIfChanged(host, 'sig-1', (el) => { runs += 1; el.html = 'b'; }), false);
+  assert.equal(runs, 1);
+  assert.equal(host.html, 'a');
+
+  assert.equal(renderIfChanged(host, 'sig-2', (el) => { runs += 1; el.html = 'c'; }), true);
+  assert.equal(runs, 2);
+  assert.equal(renderIfChanged(host, 'sig-1', () => { runs += 1; }, { slot: 'aside' }), true);
+  assert.equal(renderIfChanged(host, 'sig-1', () => { runs += 1; }, { slot: 'aside' }), false);
+  assert.equal(runs, 3);
+
+  resetRenderSignature(host, 'default');
+  assert.equal(renderIfChanged(host, 'sig-2', () => { runs += 1; }), true);
+  assert.equal(runs, 4);
+});
+
+test('change-only path scan flags raw innerHTML resets on repeat paths unless wrapped in renderIfChanged', () => {
+  const rawFindings = scanChangeOnlyPaths(lane("disclosure.innerHTML = '';"), { resolve: resolveFixture });
+  assert.equal(rawFindings.length, 1);
+  assert.equal(rawFindings[0].kind, 'innerHTML');
+
+  const guardedFindings = scanChangeOnlyPaths(
+    lane("renderIfChanged(disclosure, 'sig', (el) => { el.innerHTML = ''; });"),
+    { resolve: resolveFixture },
+  );
+  assert.deepEqual(guardedFindings, []);
 });

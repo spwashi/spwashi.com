@@ -27,17 +27,67 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set([
   'node_modules', '.git', '.spw', 'coverage', 'dist', 'dist-vite',
-  'build', '.vite', 'design', 'public', 'scripts', '.agents',
+  'build', '.vite', 'public', 'scripts', '.agents', '_partials',
 ]);
+const GENERATED_PREFIXES = ['design/catalog/', 'design/components/captures/'];
+const PARTIAL_FOOTER_RE = /<spw-site-footer\b[^>]*>(?:\s*<\/spw-site-footer>)?/gi;
+const PARTIAL_INCLUDE_RE = /<spw-include\b[^>]*\bsrc="([^"]+)"[^>]*>(?:\s*<\/spw-include>)?/gi;
 
-async function walkIndexHtml(dir, out = []) {
+function isGeneratedRoute(file, root = ROOT) {
+  const rel = path.relative(root, file).replace(/\\/g, '/');
+  return GENERATED_PREFIXES.some((prefix) => rel.startsWith(prefix));
+}
+
+async function walkIndexHtml(dir, out = [], root = dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (SKIP_DIRS.has(entry.name) || entry.name.startsWith('.')) continue;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) await walkIndexHtml(full, out);
-    else if (entry.name === 'index.html') out.push(full);
+    if (entry.isDirectory()) await walkIndexHtml(full, out, root);
+    else if (entry.name === 'index.html' && !isGeneratedRoute(full, root)) out.push(full);
   }
   return out;
+}
+
+async function readPartial(name, root, cache) {
+  const normalized = name.endsWith('.html') ? name : `${name}.html`;
+  const key = `${root}:${normalized}`;
+  if (cache.has(key)) return cache.get(key);
+  const partialsDir = path.resolve(root, '_partials');
+  const full = path.resolve(partialsDir, normalized);
+  if (!full.startsWith(partialsDir + path.sep)) {
+    cache.set(key, '');
+    return '';
+  }
+  try {
+    const content = await readFile(full, 'utf8');
+    cache.set(key, content);
+    return content;
+  } catch {
+    cache.set(key, '');
+    return '';
+  }
+}
+
+export async function expandAuthoredPartials(html, root = ROOT, cache = new Map(), depth = 0) {
+  if (depth >= 4 || (!html.includes('<spw-include') && !html.includes('<spw-site-footer'))) {
+    return html;
+  }
+  let expanded = html;
+  if (expanded.includes('<spw-site-footer')) {
+    const footer = await readPartial('site-footer', root, cache);
+    if (footer) expanded = expanded.replace(PARTIAL_FOOTER_RE, footer);
+  }
+  if (expanded.includes('<spw-include')) {
+    const matches = [...expanded.matchAll(PARTIAL_INCLUDE_RE)];
+    for (const match of matches) {
+      const partial = await readPartial(match[1], root, cache);
+      if (partial) expanded = expanded.replace(match[0], partial);
+    }
+  }
+  if (expanded !== html) {
+    return expandAuthoredPartials(expanded, root, cache, depth + 1);
+  }
+  return expanded;
 }
 
 function routeFromFile(file) {
@@ -51,10 +101,12 @@ function formatSpec(spec) {
 }
 
 export async function auditModuleSelectors({ root = ROOT, defs = MODULE_DEFS } = {}) {
-  const files = await walkIndexHtml(root);
+  const files = await walkIndexHtml(root, [], root);
+  const partialCache = new Map();
   const routes = [];
   for (const file of files) {
-    const html = await readFile(file, 'utf8');
+    const rawHtml = await readFile(file, 'utf8');
+    const html = await expandAuthoredPartials(rawHtml, root, partialCache);
     const elements = indexHtmlElements(html);
     const maxDepth = elements.reduce((max, el) => Math.max(max, el.depth), 0);
     routes.push({

@@ -8,6 +8,7 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
+import { renderIfChanged } from '/public/js/kernel/dom-render.js';
 import { getGroundedRegistry } from '/public/js/kernel/grounded-registry.js';
 import { LATTICE } from '/public/js/semantic/lattice.js';
 import { getSiteSettings } from '/public/js/kernel/site-settings.js';
@@ -162,8 +163,10 @@ function escapeHtml(str) {
 
 function renderCognitiveSurface(mount) {
     if (getSiteSettings().cognitiveHandles === 'off') {
-        mount.innerHTML = '';
-        mount.setAttribute('hidden', '');
+        renderIfChanged(mount, 'off', (host) => {
+            host.innerHTML = '';
+            host.setAttribute('hidden', '');
+        });
         return;
     }
 
@@ -174,8 +177,10 @@ function renderCognitiveSurface(mount) {
     );
 
     if (!Object.keys(active).length) {
-        mount.innerHTML = '';
-        mount.setAttribute('hidden', '');
+        renderIfChanged(mount, 'empty', (host) => {
+            host.innerHTML = '';
+            host.setAttribute('hidden', '');
+        });
         return;
     }
 
@@ -185,9 +190,11 @@ function renderCognitiveSurface(mount) {
     const next = inferNextEncounters(activeKeys);
     const grouped = groupActiveCouplings(active);
     const spwBlock = serializeCognitiveWeb(active);
+    const signature = JSON.stringify([pageMeta.path, pageMeta.title, pageMeta.description, phase, spwBlock]);
 
-    mount.removeAttribute('hidden');
-    mount.innerHTML = `
+    renderIfChanged(mount, signature, (host) => {
+        host.removeAttribute('hidden');
+        host.innerHTML = `
         <div class="cognitive-surface-frame" data-spw-operator="frame" data-spw-form="brace">
             <header class="cognitive-surface-header">
                 <span class="frame-sigil" data-spw-operator="frame">#&gt;cognitive_web</span>
@@ -264,8 +271,9 @@ function renderCognitiveSurface(mount) {
         </div>
     `;
 
-    mount.querySelector('.cognitive-surface-close')?.addEventListener('click', () => {
-        mount.setAttribute('hidden', '');
+        host.querySelector('.cognitive-surface-close')?.addEventListener('click', () => {
+            host.setAttribute('hidden', '');
+        });
     });
 }
 

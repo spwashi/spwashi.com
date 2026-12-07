@@ -1587,6 +1587,50 @@ export function writeDatasetValues(el, entries = {}, options = {}) {
   return changed;
 }
 
+const RENDER_SIGNATURES = new WeakMap();
+
+/**
+ * Key DOM subtree renders by a comparable signature so repeat sync or observer
+ * passes leave an unchanged host untouched instead of tearing down innerHTML.
+ *
+ * @param {object | null | undefined} host
+ * @param {unknown} signature
+ * @param {(host: any) => void} render
+ * @param {{ slot?: string, force?: boolean }} [options]
+ * @returns {boolean} true when render ran, false when signature matched
+ */
+export function renderIfChanged(host, signature, render, options = {}) {
+  if (!host || typeof render !== 'function') return false;
+  const slot = String(options.slot || 'default');
+  const next = signature == null ? '' : String(signature);
+  let slots = RENDER_SIGNATURES.get(host);
+  if (!slots) {
+    slots = new Map();
+    RENDER_SIGNATURES.set(host, slots);
+  }
+  if (!options.force && slots.has(slot) && slots.get(slot) === next) {
+    return false;
+  }
+  render(host);
+  slots.set(slot, next);
+  return true;
+}
+
+/**
+ * Clear a host's remembered render signature(s) so the next renderIfChanged runs.
+ *
+ * @param {object | null | undefined} host
+ * @param {string} [slot]
+ */
+export function resetRenderSignature(host, slot) {
+  if (!host) return;
+  if (slot == null) {
+    RENDER_SIGNATURES.delete(host);
+    return;
+  }
+  RENDER_SIGNATURES.get(host)?.delete(String(slot));
+}
+
 export const PROJECTION_TIERS = Object.freeze({
   AUTHOR_OWNED: 'author-owned',
   TRANSIENT: 'transient',

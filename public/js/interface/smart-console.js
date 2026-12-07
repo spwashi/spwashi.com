@@ -16,7 +16,7 @@
  * the reader's switch; off leaves the host empty and hidden.
  */
 
-import { escapeHtml } from '/public/js/kernel/dom-render.js';
+import { escapeHtml, renderIfChanged } from '/public/js/kernel/dom-render.js';
 import { getKnowledgeMap } from '/public/js/runtime/memory/cognitive-core.js';
 import { getGroundedRegistry } from '/public/js/kernel/grounded-registry.js';
 import { LATTICE } from '/public/js/semantic/lattice.js';
@@ -206,21 +206,28 @@ function createResonanceCard(card) {
 function renderSmartConsole() {
     const container = getSmartHost();
     if (getSiteSettings().cognitiveHandles === 'off') {
-        container.innerHTML = '';
-        container.hidden = true;
+        renderIfChanged(container, 'off', (host) => {
+            host.innerHTML = '';
+            host.hidden = true;
+        });
         return;
     }
 
     const cards = [...buildTraceCards(), ...buildClusterCards()].slice(0, 3);
     if (!cards.length) {
-        container.innerHTML = '';
-        container.hidden = true;
+        renderIfChanged(container, 'empty', (host) => {
+            host.innerHTML = '';
+            host.hidden = true;
+        });
         return;
     }
 
-    container.hidden = false;
-    container.innerHTML = '';
-    cards.forEach((card) => container.appendChild(createResonanceCard(card)));
+    const signature = JSON.stringify(cards);
+    renderIfChanged(container, signature, (host) => {
+        host.hidden = false;
+        host.innerHTML = '';
+        cards.forEach((card) => host.appendChild(createResonanceCard(card)));
+    });
 }
 
 function updateSmartSpwBlock() {

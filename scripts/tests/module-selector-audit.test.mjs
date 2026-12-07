@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+
 import {
   combinatorDepth,
   indexHtmlElements,
@@ -9,6 +13,7 @@ import {
   summarizeHostDepths,
   usesLegacySiteFrame,
 } from '../lib/module-selector-audit.mjs';
+import { auditModuleSelectors, expandAuthoredPartials } from '../module-selector-depth-audit.mjs';
 
 test('module selector specificity treats :where as zero and :is as its strongest arg', () => {
   assert.deepEqual(selectorSpecificity('html').triple, [0, 0, 1]);
@@ -51,4 +56,35 @@ test('legacy site-frame detector does not fire on spw-frame', () => {
   assert.equal(usesLegacySiteFrame('.site-frame, .frame-card'), true);
   assert.equal(usesLegacySiteFrame('.spw-frame, [data-spw-kind="frame"]'), false);
   assert.equal(usesLegacySiteFrame('main .site-frame ~ .site-frame'), true);
+});
+
+test('module selector audit expands authored partials and scans authored design routes while skipping generated outputs', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'spw-mod-sel-'));
+  try {
+    await mkdir(path.join(dir, '_partials'), { recursive: true });
+    await mkdir(path.join(dir, 'design/folios'), { recursive: true });
+    await mkdir(path.join(dir, 'design/catalog'), { recursive: true });
+    await writeFile(path.join(dir, '_partials/site-footer.html'), '<footer><button data-spw-memory-action="clear"></button></footer>');
+    await writeFile(path.join(dir, '_partials/media-cauldron.html'), '<section data-media-cauldron></section>');
+    await writeFile(path.join(dir, 'index.html'), '<html><body><spw-include src="media-cauldron"></spw-include><spw-site-footer></spw-site-footer></body></html>');
+    await writeFile(path.join(dir, 'design/folios/index.html'), '<html><body><ol class="folio-shelf"></ol></body></html>');
+    await writeFile(path.join(dir, 'design/catalog/index.html'), '<html><body><div data-generated-only></div></body></html>');
+
+    const expanded = await expandAuthoredPartials('<spw-include src="media-cauldron"></spw-include>', dir);
+    assert.match(expanded, /data-media-cauldron/);
+
+    const report = await auditModuleSelectors({
+      root: dir,
+      defs: [
+        { id: 'folio-shelf', layer: 'feature', when: 'visible', selector: '.folio-shelf' },
+        { id: 'media-cauldron', layer: 'feature', when: 'visible', selector: '[data-media-cauldron]' },
+        { id: 'local-memory-controls', layer: 'enhancement', when: 'idle', selector: '[data-spw-memory-action]' },
+        { id: 'generated-only', layer: 'feature', when: 'visible', selector: '[data-generated-only]' },
+      ],
+    });
+    assert.equal(report.routes, 2);
+    assert.deepEqual(report.orphans, ['generated-only']);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

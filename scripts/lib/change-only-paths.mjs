@@ -65,18 +65,33 @@ function readFile(file, text) {
   return { file, text, tree, functions, imports };
 }
 
-/** `x.dataset.y`, `x.dataset[y]` or `x.textContent` on the left of a plain `=`. */
+/** `x.dataset.y`, `x.dataset[y]`, `x.textContent`, or `x.innerHTML` on the left of a plain `=`. */
 function rawWriteTarget(node) {
   if (!ts.isBinaryExpression(node) || node.operatorToken.kind !== ts.SyntaxKind.EqualsToken) return '';
   const left = node.left;
   if (ts.isPropertyAccessExpression(left)) {
     if (left.name.text === 'textContent') return 'textContent';
+    if (left.name.text === 'innerHTML') return 'innerHTML';
     if (ts.isPropertyAccessExpression(left.expression) && left.expression.name.text === 'dataset') return 'dataset';
   }
   if (ts.isElementAccessExpression(left) && ts.isPropertyAccessExpression(left.expression) && left.expression.name.text === 'dataset') {
     return 'dataset';
   }
   return '';
+}
+
+/** True when a write sits inside a `renderIfChanged(...)` callback. */
+function isInsideRenderIfChanged(node) {
+  for (let parent = node.parent; parent; parent = parent.parent) {
+    if (
+      ts.isCallExpression(parent)
+      && ts.isIdentifier(parent.expression)
+      && parent.expression.text === 'renderIfChanged'
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** True when the write sits under `if (<same target> !== …)`: it already writes only on change. */
@@ -129,7 +144,7 @@ export function scanChangeOnlyPaths(sources, { resolve = () => null } = {}) {
 
   function walk(node, info, root, trail) {
     const kind = rawWriteTarget(node);
-    if (kind && !isGuarded(node, info.tree)) {
+    if (kind && !isGuarded(node, info.tree) && !(kind === 'innerHTML' && isInsideRenderIfChanged(node))) {
       const { line } = info.tree.getLineAndCharacterOfPosition(node.getStart(info.tree));
       const key = `${info.file}:${line}`;
       if (!findings.has(key)) {

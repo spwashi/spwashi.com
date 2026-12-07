@@ -715,6 +715,7 @@ export const ENHANCEMENT_DEFS = [
       'measure:--spw-magnet-pull',
     ],
     evaluates: [],
+    rests: [REST_KIND.CHANGE_ONLY],
     timingArc: 'visible-geometry',
     effectScope: ['local-dom', 'element-state', 'css-vars', 'listeners', 'observers'],
     load: () => import('../physics/spatial-gravity.js'),
@@ -1241,6 +1242,7 @@ export const ENHANCEMENT_DEFS = [
     timingChunk: 'idle-residue',
     effectScope: ['root-state'],
     evaluates: ['semantic-density', 'visual', 'visual-model'],
+    rests: [REST_KIND.CHANGE_ONLY],
     load: () => import('../attention/scroll-cadence.js'),
   },
   {

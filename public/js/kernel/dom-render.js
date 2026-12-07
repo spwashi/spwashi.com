@@ -421,9 +421,11 @@ export function createJsonFeedLoader(url, fallbackValue, options = {}) {
   return loader;
 }
 
+export { renderIfChanged, resetRenderSignature } from '/public/js/kernel/dom-contracts.js';
+
 export const SPW_DOM_RENDER_CONTRACT = Object.freeze({
   hydrationStates: HYDRATION_STATES,
   skeletonRoles: SKELETON_ROLES,
   portableUse:
-    'Use el(), interpolateTemplate(), and hydrateHost() when a module needs safe rendering, async projection, or visible loading/error states.',
+    'Use el(), interpolateTemplate(), renderIfChanged(), and hydrateHost() when a module needs safe rendering, change-only projection, or visible loading/error states.',
 });

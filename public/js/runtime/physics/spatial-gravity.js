@@ -39,7 +39,7 @@
  * funnels through the same rAF measure pass.
  */
 
-import { writeDatasetValues, removeDatasetValues, writeStyleValue } from '../../kernel/dom-contracts.js';
+import { writeDatasetValue, writeDatasetValues, removeDatasetValues, writeStyleValue, renderIfChanged, resetRenderSignature } from '../../kernel/dom-contracts.js';
 import {
   MEASURE_BANDS,
   VERTICAL_DEADZONE,
@@ -331,12 +331,15 @@ const measureElement = (el, rect = readElement(el)?.rect, viewport = readViewpor
   const readout = el.querySelector?.('[data-spw-gravity-readout]');
   if (readout) {
     if (!readoutSnapshots.has(readout)) readoutSnapshots.set(readout, readout.innerHTML);
-    readout.innerHTML =
-      `<span>edge <b>${s.edge}</b></span>`
-      + `<span>vertical <b>${s.vertical.gravity}</b></span>`
-      + `<span>horizontal <b>${s.horizontal.gravity}</b></span>`
-      + `<span>extent <b>${extent}</b></span>`
-      + `<span>measure <b>${measureBand}</b></span>`;
+    const sig = `${s.edge}|${s.vertical.gravity}|${s.horizontal.gravity}|${extent}|${measureBand}`;
+    renderIfChanged(readout, sig, (host) => {
+      host.innerHTML =
+        `<span>edge <b>${s.edge}</b></span>`
+        + `<span>vertical <b>${s.vertical.gravity}</b></span>`
+        + `<span>horizontal <b>${s.horizontal.gravity}</b></span>`
+        + `<span>extent <b>${extent}</b></span>`
+        + `<span>measure <b>${measureBand}</b></span>`;
+    });
   }
 };
 
@@ -567,21 +570,25 @@ function restoreElement(el) {
   const snapshot = elementSnapshots.get(el);
   if (snapshot) {
     Object.entries(snapshot.datasets).forEach(([key, value]) => {
-      if (value != null) el.dataset[key] = value;
+      if (value != null) writeDatasetValue(el, key, value);
     });
     Object.entries(snapshot.styles).forEach(([property, value]) => {
       if (value) writeGeneratedStyle(el, property, value);
     });
     if (snapshot.instrumentation == null) delete el.dataset.spwInstrumentation;
-    else el.dataset.spwInstrumentation = snapshot.instrumentation;
+    else writeDatasetValue(el, 'spwInstrumentation', snapshot.instrumentation);
     if (snapshot.debugSource == null) delete el.dataset.spwDebugSource;
-    else el.dataset.spwDebugSource = snapshot.debugSource;
+    else writeDatasetValue(el, 'spwDebugSource', snapshot.debugSource);
   }
   elementSnapshots.delete(el);
 
   el.querySelectorAll?.('[data-spw-gravity-readout]').forEach((readout) => {
     if (!readoutSnapshots.has(readout)) return;
-    readout.innerHTML = readoutSnapshots.get(readout);
+    const original = readoutSnapshots.get(readout);
+    renderIfChanged(readout, `restore:${original}`, (host) => {
+      host.innerHTML = original;
+    });
+    resetRenderSignature(readout);
     readoutSnapshots.delete(readout);
   });
 }
