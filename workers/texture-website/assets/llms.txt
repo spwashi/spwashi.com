@@ -23,6 +23,7 @@ Pivots, as query keys, each teaching one of 13 documented techniques: tile (form
 
 The page includes an inline material-layer composer, a 2×2 seamless tile preview, visual catalog swatches with class filters, steppers for the six look ladders (tap the word to step), and the line beside the picture. Scale, light, wear and process sit in the mode, so a sideways drag on a slot scrubs the look without leaving the line. Tap steps; the drag paints the picture while the finger is down:
   ~terrazzo[close, lamplight, worn, riso]{~sea-glass}(wall)<tile>
+A plate or sheet is shown in its scene (a wall, a floor running to the horizon, a tabletop, hanging cloth, a sky, a printed page), seen from where the scale stands and standing in the page's room; a tile stays the flat repeat. On a wide screen the picture stays beside the ladders, and pointing at a word shows it there before the click. On a phone or tablet, tilt moves the lamp; pressing it again keeps the light.
 
 It writes a Midjourney prompt (with --tile or an aspect ratio by format), the same prompt with its materials' images in front (--sref), a plain prompt for any model, a CSS background snippet, a Spw line, and direct links to frame the surface on attention.productions (the material and the light), arrange that same line on factshift.center (?spw=), or open it on spw.quest (/build?script=, which still reads the query). Its card takes the composition as .txt, .spw, .json, .md, or a square .svg that marks the day.
 

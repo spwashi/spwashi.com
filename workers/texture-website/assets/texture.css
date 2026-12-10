@@ -225,6 +225,22 @@ body.composed[data-view="prompt-engineer"] .band-make { border-top-color: var(--
   body.composed[data-view="prompt-engineer"] main > :is(.pivots, .card, .practices, .catalog) { grid-column: 1 / -1; }
 }
 
+/* A wide screen with a mouse keeps the picture beside its controls: the picture
+   holds still while the ladders scroll past it, so each change is seen as it is
+   made, and pointing at a word shows it there before the click. */
+@media (min-width: 90rem) and (hover: hover) and (pointer: fine) {
+  body.composed:not([data-view="minimalist"]):not([data-view="prompt-engineer"]) main {
+    max-width: 118rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(28rem, 1fr);
+    column-gap: clamp(2rem, 3vw, 3.5rem); align-items: start;
+  }
+  body.composed:not([data-view="minimalist"]):not([data-view="prompt-engineer"]) .slide { grid-column: 1; grid-row: 1 / span 6; }
+  body.composed:not([data-view="minimalist"]):not([data-view="prompt-engineer"]) main > :not(.slide) { grid-column: 2; min-width: 0; }
+  body.composed:not([data-view="minimalist"]) .slide {
+    position: sticky; top: 0; max-height: 100vh; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; min-width: 0; padding-bottom: 1.5rem;
+  }
+}
+
 /* The square style card: the sketch, the day marked in its corners, a band of words. */
 .style-card { position: relative; aspect-ratio: 1 / 1; width: min(100% - 1.8rem, 30rem); margin: 0 auto 0.9rem; overflow: hidden; outline: 1px solid var(--rule); background: var(--faint); }
 .style-card .layers { position: absolute; inset: 0; }
@@ -309,6 +325,15 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 .layers-drawn { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
 .layers-drawn:empty { display: none; }
 .stage.split { cursor: ew-resize; touch-action: pan-y; }
+/* Tilt: on a held device the lamp follows how it is tipped. Shown only where
+   there is a sensor and a finger, as a press target on the picture's corner. */
+.tilt-toggle {
+  position: absolute; right: 0.6rem; bottom: 0.6rem; z-index: 6; min-width: 44px; min-height: 44px; padding: 0 0.85rem;
+  background: rgba(20, 20, 18, 0.72); color: #f6f4ee; border-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.tilt-toggle[hidden] { display: none; }
+.tilt-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .split-handle {
   position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 2px; min-height: 0; margin-left: -1px; padding: 0; z-index: 3;
   border: 0; background: var(--ground); box-shadow: 0 0 0 1px var(--ink); cursor: ew-resize;

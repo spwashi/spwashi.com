@@ -64,6 +64,35 @@ export function gradientPhrases(g) {
 
 const RELATION_INDEX = { "": 0, ".": 1, "^": 2, "*": 1, "~": 3, "=": 0, "@": 4, "?": 5, "!": 6, "%": 3 };
 const PROCESS_INDEX = { "as found": 0, riso: 1, engraving: 2, relief: 3, posterized: 4, cyanotype: 5 };
+/** Where a plate or sheet is staged; a tile, and the 2×2 seam check, stay flat (0). */
+const SCENE_INDEX = { wall: 1, floor: 2, table: 3, costume: 4, sky: 5, page: 6 };
+export const stagedScene = (state, tiled = false) =>
+  tiled || state.ladders.format === "tile" ? 0 : SCENE_INDEX[state.ladders.scene] ?? 0;
+
+/**
+ * A resolved CSS color as 0–1 channels: rgb()/rgba() as getComputedStyle gives
+ * most colors, or color(srgb …) as Chrome gives a color-mix() ground. Anything
+ * else reads as the studio's paper.
+ */
+export function cssRgb(text, fallback = [0.96, 0.95, 0.92]) {
+  const value = String(text ?? "").trim();
+  const srgb = value.match(/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
+  if (srgb) return srgb.slice(1, 4).map(Number);
+  const rgb = value.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+  if (rgb) return rgb.slice(1, 4).map((n) => Number(n) / 255);
+  return fallback;
+}
+
+/**
+ * Where a held device points the lamp, as the stage's drag would: tipping it
+ * left or right swings the light across (gamma), tipping it toward or away
+ * from the reader moves it up and down (beta), around a comfortable reading
+ * tilt of 45°. Both come back in -1..1.
+ */
+export function tiltVector(beta, gamma, rest = 45) {
+  const clamp = (n) => Math.max(-1, Math.min(1, n));
+  return { x: clamp((Number(gamma) || 0) / 40), y: clamp(((Number(beta) || rest) - rest) / 35) };
+}
 const SCALE_TILES = { macro: 0.72, close: 1.25, "arm's length": 2.05, room: 3.3, far: 5.2 };
 
 const hexToVec3 = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -107,6 +136,8 @@ uniform float u_ambient;
 uniform float u_diffStrength;
 
 uniform float u_process;
+uniform float u_scene;
+uniform vec3 u_ground;
 uniform float u_usePal;
 uniform float u_palMix;
 uniform float u_refMode;
@@ -226,11 +257,133 @@ vec3 sampleComposite(vec2 uv, vec2 refUv, float wearAmt, float t, out float hOut
   return col;
 }
 
+// The room around a staged material is the page's own room (its ground),
+// shadowed away from the lamp and lit, in the lamp's color, toward it and
+// toward the horizon: a darkroom stages in the dark, a gallery in daylight.
+vec3 roomAt(vec2 q, float horizon) {
+  float bright = luma(u_ground);
+  vec3 dark = u_ground * mix(0.5, 0.8, bright);
+  vec3 lit = clamp(u_ground * (0.88 + 0.22 * u_lampColor) + u_lampColor * mix(0.3, 0.05, bright), 0.0, 1.0);
+  float glow = exp(-pow(q.x - u_lampDir.x * 0.55, 2.0) * 1.6) * 0.55 + 0.45;
+  float nearHorizon = exp(-abs(q.y - horizon) * 5.0);
+  return mix(dark, lit, clamp(glow * (0.35 + 0.65 * nearHorizon), 0.0, 1.0));
+}
+
+// Puts the material where the scene ladder says it is used (plate and sheet;
+// a tile stays the flat repeat it is), seen from where the scale ladder stands
+// (s: 0 at macro, 1 at far). Returns the material's coordinates, already at
+// their density, and says how much of the pixel is material (cover), how the
+// setting lights it (shade), how far it has faded into the room (fog), and how
+// much relief and shine survive the setting.
+vec2 stageUv(vec2 p, float repeatScale, out float cover, out float shade, out float fog, out float reliefK, out float specK, out vec3 around) {
+  cover = 1.0; shade = 1.0; fog = 0.0; reliefK = 1.0; specK = 1.0;
+  float ax = (p.x - 0.5) * u_aspect;
+  vec2 q = vec2(ax, p.y);
+  float s = clamp((u_scale - 0.72) / 4.48, 0.0, 1.0);
+  around = roomAt(q, 0.5);
+  if (u_scene < 0.5) return p;
+
+  if (u_scene < 1.5) {
+    // Wall: head-on in a pool of lamplight. Up close the wall is all there is;
+    // standing back, the floor comes into the frame.
+    float floorAt = mix(0.985, 0.8, s);
+    vec2 pool = vec2(u_lampDir.x * 0.45, 0.32 - u_lampDir.y * 0.18);
+    shade = 0.58 + 0.6 * exp(-dot(q - pool, q - pool) * mix(1.2, 3.6, s));
+    shade *= 1.0 - 0.28 * smoothstep(floorAt - 0.18, floorAt, p.y);
+    cover = 1.0 - smoothstep(floorAt, floorAt + 0.003, p.y);
+    around = roomAt(q, floorAt) * 0.7;
+    return vec2(ax, p.y) * repeatScale;
+  }
+
+  if (u_scene < 3.5) {
+    // Floor (to the horizon) or tabletop (to its far edge, the room beyond),
+    // seen from a camera that rises with the scale: grazing at macro, looking
+    // down from far. Lit in a pool and lost in haze with distance.
+    bool table = u_scene > 2.5;
+    float horizon = table ? mix(0.2, 0.02, s) : mix(0.34, 0.08, s);
+    float lift = table ? mix(0.12, 0.45, s) : mix(0.16, 0.9, s);
+    around = roomAt(q, horizon + (table ? 0.14 : 0.0));
+    float d = p.y - horizon;
+    if (d <= 0.001) { cover = 0.0; return p; }
+    float z = lift / d;
+    float near = lift / (1.0 - horizon);
+    vec2 w = vec2(ax * z, z);
+    vec2 pool = vec2(u_lampDir.x * 0.5 * near * 3.0, near * (table ? 1.7 : 3.0));
+    fog = smoothstep(near * 3.5, near * 10.0, z);
+    if (table) {
+      // A tabletop, as a product is shot on one: a tight pool of lamplight, its
+      // far edge near enough that the dim room shows behind, and its own front
+      // edge, lit along the lip, across the bottom of the frame.
+      shade = 0.4 + 0.85 * exp(-dot(w - pool, w - pool) / (near * near * 1.6));
+      float edge = near * mix(2.6, 4.0, s);
+      float front = mix(0.9, 0.95, s);
+      cover = (1.0 - smoothstep(edge * 0.97, edge, z)) * (1.0 - smoothstep(front, front + 0.003, p.y));
+      shade += 0.22 * smoothstep(edge * 0.9, edge * 0.97, z);
+      shade += 0.3 * smoothstep(front - 0.014, front - 0.002, p.y);
+      fog = smoothstep(edge * 0.6, edge * 1.1, z) * 0.35;
+      if (p.y > front) around *= 0.45;
+    } else {
+      shade = 0.55 + 0.6 * exp(-dot(w - pool, w - pool) / (near * near * 6.0));
+    }
+    // The nearest row shows from most of a tile (macro) to three (far): nearer
+    // than that a 384px tile magnifies into blocks, farther it shimmers.
+    float across = mix(0.9, 3.0, s);
+    return w * (across / (u_aspect * near)) + vec2(0.5, 0.0);
+  }
+
+  if (u_scene < 4.5) {
+    // Costume: hanging cloth, a few deep folds up close and many fine ones
+    // from afar, ending in a hem.
+    float phase = ax * mix(5.0, 15.0, s) + 1.8 * sin(p.y * 2.2 + ax * 2.5);
+    float fold = sin(phase);
+    float facing = 0.5 + 0.5 * cos(phase + 0.9 - u_lampDir.x * 1.2);
+    shade = 0.42 + 0.72 * facing + 0.18 * pow(facing, 12.0);
+    float hem = mix(0.97, 0.86, s);
+    cover = 1.0 - smoothstep(hem, hem + 0.004, p.y + fold * 0.022);
+    around = roomAt(q, hem + 0.05) * 0.6;
+    specK = 0.7;
+    return vec2(ax + fold * mix(0.07, 0.03, s), p.y) * repeatScale;
+  }
+
+  if (u_scene < 5.5) {
+    // Sky: forms at their largest and softest, brighter toward a low sun, over
+    // a ridge of land that sinks as the view widens.
+    vec2 sun = vec2(u_lampDir.x * 0.6, 0.78);
+    shade = 0.82 + 0.3 * p.y + 0.35 * exp(-dot(q - sun, q - sun) * 7.0);
+    float base = mix(0.8, 0.9, s);
+    float ridge = base + 0.04 * vnoise(vec2(ax * 4.0, 1.7)) + 0.012 * vnoise(vec2(ax * 13.0, 3.1));
+    cover = 1.0 - smoothstep(ridge, ridge + 0.004, p.y);
+    around = roomAt(q, ridge) * 0.35;
+    reliefK = 0.25;
+    specK = 0.3;
+    return vec2(ax, p.y) * repeatScale * 0.8;
+  }
+
+  // Page: printed matte inside a paper margin, the gutter shading one side.
+  // Up close the sheet fills the frame; from afar it lies in the room.
+  float room = mix(0.0, 0.1, s);
+  float m = room + mix(0.04, 0.09, s);
+  vec2 roomX = vec2(room / max(u_aspect, 0.001), room);
+  vec2 printX = vec2(m / max(u_aspect, 0.001), m);
+  vec2 sheet = smoothstep(roomX, roomX + 0.002, p) * (1.0 - smoothstep(1.0 - roomX - 0.002, 1.0 - roomX, p));
+  vec2 inner = smoothstep(printX, printX + 0.002, p) * (1.0 - smoothstep(1.0 - printX - 0.002, 1.0 - printX, p));
+  cover = inner.x * inner.y;
+  shade = 0.8 + 0.2 * smoothstep(roomX.x, roomX.x + 0.2, p.x);
+  vec3 paper = vec3(0.95, 0.935, 0.9) * (0.94 + 0.06 * vnoise(p * 240.0)) * shade;
+  around = mix(roomAt(q, 0.5) * 0.85, paper, sheet.x * sheet.y);
+  reliefK = 0.35;
+  specK = 0.15;
+  return vec2(ax, p.y) * repeatScale;
+}
+
 void main() {
   vec2 centered = v_uv - 0.5;
   vec2 aspectUv = vec2(centered.x * max(1.0, u_aspect), centered.y / min(1.0, u_aspect)) + 0.5;
   float repeatScale = u_scale * (u_tiled > 0.5 ? 2.0 : 1.0);
-  vec2 uv = aspectUv * repeatScale;
+  float cover, shade, fog, reliefK, specK;
+  vec3 around;
+  vec2 staged = stageUv(v_uv, repeatScale, cover, shade, fog, reliefK, specK, around);
+  vec2 uv = u_scene > 0.5 ? staged : aspectUv * repeatScale;
   vec2 refUv = aspectUv * mix(1.0, 1.45, clamp((u_scale - 0.7) / 4.5, 0.0, 1.0)) * (u_tiled > 0.5 ? 2.0 : 1.0);
 
   float hC = 0.0, hR = 0.0, hL = 0.0, hU = 0.0, hD = 0.0;
@@ -244,7 +397,7 @@ void main() {
   sampleComposite(uv - vec2(0.0, eps), refUv - vec2(0.0, refEps), u_wear, u_time, hD);
 
   // Tangent-space normal from combined material + study heightfield.
-  float bumpStrength = mix(0.6, 7.5, u_relief) * (0.75 + u_wear * 0.65);
+  float bumpStrength = mix(0.6, 7.5, u_relief) * (0.75 + u_wear * 0.65) * reliefK;
   vec3 N = normalize(vec3((hL - hR) * bumpStrength, (hD - hU) * bumpStrength, 1.0));
   vec3 V = normalize(vec3((0.5 - v_uv.x) * 0.35, (v_uv.y - 0.5) * 0.35, 1.0));
   vec3 L = normalize(u_lampDir + vec3(sin(u_time * 0.45) * 0.08 * u_drift, cos(u_time * 0.38) * 0.08 * u_drift, 0.0));
@@ -269,7 +422,7 @@ void main() {
 
   vec3 irid = thinFilm(NdotV, hC * 0.55 + u_time * 0.05 * u_drift);
   vec3 specTint = mix(u_lampColor, mix(u_lampColor, irid, 0.55), smoothstep(0.45, 1.0, u_luster));
-  vec3 color = diffuse + specTint * (specPeak * (0.35 + 0.65 * NdotL) + fresnel * 0.32);
+  vec3 color = diffuse + specTint * (specPeak * (0.35 + 0.65 * NdotL) + fresnel * 0.32) * specK;
 
   // Optical & print processes.
   if (u_process > 0.5 && u_process < 1.5) {
@@ -310,6 +463,13 @@ void main() {
     float g = clamp((luma(color) - 0.12) * 1.32, 0.0, 1.0);
     vec3 mapped = g < 0.333333 ? mix(u_pal0, u_pal1, g * 3.0) : g < 0.666667 ? mix(u_pal1, u_pal2, (g - 0.333333) * 3.0) : mix(u_pal2, u_pal3, (g - 0.666667) * 3.0);
     color = mix(color, mapped, u_palMix);
+  }
+
+  // The setting: its light on the material, the haze it recedes into, and the
+  // room (or paper) where the material is not.
+  if (u_scene > 0.5) {
+    color = mix(color * shade, around, fog);
+    color = mix(around, color, cover);
   }
 
   // Gentle editorial vignette for depth without darkening edges harshly.
@@ -354,7 +514,7 @@ export function createStageShader(canvas) {
     "u_tex0", "u_tex1", "u_ref", "u_has1", "u_hasRef", "u_relMode", "u_relOpacity",
     "u_scale", "u_tiled", "u_aspect", "u_time", "u_infuse", "u_relief", "u_luster",
     "u_drift", "u_wear", "u_matSpec", "u_lampDir", "u_lampColor", "u_ambient",
-    "u_diffStrength", "u_process", "u_usePal", "u_palMix", "u_refMode", "u_pal0", "u_pal1", "u_pal2", "u_pal3",
+    "u_diffStrength", "u_process", "u_scene", "u_ground", "u_usePal", "u_palMix", "u_refMode", "u_pal0", "u_pal1", "u_pal2", "u_pal3",
   ].map((n) => [n, loc(n)]));
 
   const makeTex = (unit) => {
@@ -486,6 +646,10 @@ export function createStageShader(canvas) {
     gl.uniform1f(U.u_relOpacity, rel.opacity ?? 0.55);
     gl.uniform1f(U.u_scale, SCALE_TILES[state.ladders.scale] ?? 1.25);
     gl.uniform1f(U.u_tiled, tiled ? 1 : 0);
+    gl.uniform1f(U.u_scene, stagedScene(state, tiled));
+    // A staged material stands in the page's room (the room menu's ground).
+    const ground = cssRgb(typeof document === "undefined" ? "" : getComputedStyle(document.body).backgroundColor);
+    gl.uniform3f(U.u_ground, ground[0], ground[1], ground[2]);
 
     gl.uniform1f(U.u_infuse, hasRef ? gradients.infuse : 0);
     gl.uniform1f(U.u_refMode, { infuse: 0, relight: 1, blend: 2 }[state.studyMode] ?? 0);

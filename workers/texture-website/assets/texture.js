@@ -5,7 +5,7 @@ import { DAY_KEYS, MODE_KEYS, daily, dayNumber, isoOf, laddersFor, lightFromVect
 import { craftFor, craftGradients, craftValues } from "/craft.js";
 import { deleteStudy, exportStudy, listStudies, prepareStudy, saveStudy } from "/study-library.js";
 import { buildFilterMarkup } from "/filters.js";
-import { SHADER_DEFAULTS, STUDY_INGREDIENTS, createStageShader, gradientPhrases, readShaderGradients, studySrcFor } from "/shader.js";
+import { SHADER_DEFAULTS, STUDY_INGREDIENTS, createStageShader, gradientPhrases, readShaderGradients, stagedScene, studySrcFor, tiltVector } from "/shader.js";
 import { nearWord, readNote } from "/lib/near-word.js";
 import { attachPinch, wasPinch } from "/pinch.js";
 import { hasSetRing, mountSetRing, openSetRing, spw64 } from "/set-ring.js";
@@ -759,7 +759,10 @@ function centreRungs(section) {
   }
 }
 
-function drawLadders(vocab, state, locks, set) {
+/** Ladders the picture draws, so pointing at one of their words can show it before the click. */
+const STAGE_KEYS = new Set(["scale", "light", "wear", "process", "palette", "format", "scene"]);
+
+function drawLadders(vocab, state, locks, set, preview = null) {
   const section = $(".ladders");
   section.hidden = false;
   const ladder = (key) => {
@@ -767,6 +770,8 @@ function drawLadders(vocab, state, locks, set) {
     const rungs = words.map((word) => node("button", {
       type: "button", role: "radio", tabIndex: word === state.ladders[key] ? 0 : -1,
       "aria-checked": String(word === state.ladders[key]), onclick: () => set({ [key]: slug(word) }),
+      onpointerenter: (event) => { if (event.pointerType === "mouse") preview?.(key, word); },
+      onpointerleave: (event) => { if (event.pointerType === "mouse") preview?.(key, null); },
     }, [key === "palette" && vocab.palettes[word] ? node("span", { class: "palette-ribbon", "aria-hidden": "true" }, vocab.palettes[word].map((color) => { const stop = node("i"); stop.style.backgroundColor = color; return stop; })) : "", word]));
     const group = node("div", { class: "rungs", role: "radiogroup", "aria-label": key }, rungs);
     group.addEventListener("keydown", (event) => {
@@ -791,7 +796,7 @@ function drawLadders(vocab, state, locks, set) {
           ] : []),
         ]),
       ]),
-      node("div", { class: "rung-column" }, [group, node("span", { class: "phrase" }, [`→ ${phraseOf(vocab, key, state.ladders[key])}${key === "light" && state.from ? ` ${vocab.lightFrom[state.from].says}` : ""}`])]),
+      node("div", { class: "rung-column" }, [group, node("span", { class: "phrase" }, [`→ ${phraseOf(vocab, key, state.ladders[key])}${key === "light" && state.from ? ` ${vocab.lightFrom[state.from].says}` : ""}${key === "scene" && state.ladders.format === "tile" ? " · seen in place on a plate or sheet" : ""}`])]),
     ]);
   };
   section.replaceChildren(
@@ -1340,6 +1345,7 @@ async function main() {
       history.replaceState(null, "", url);
       render();
     });
+    let previewing = false;
     drawLadders(vocab, state, locks, (change, key) => {
       if (change === null) {
         // Roll every unlocked ladder; a locked one keeps its word in the address.
@@ -1357,6 +1363,18 @@ async function main() {
       }
       history.replaceState(null, "", url);
       render(key);
+    }, (key, word) => {
+      // Pointing at a word paints it on the picture; leaving puts the kept look back.
+      // Only where the click would change the picture: a scene on a tile would not.
+      if (word == null) {
+        if (previewing) { previewing = false; drawStage(vocab, state, stageGl); }
+        return;
+      }
+      const shown = { ...state, ladders: { ...state.ladders, [key]: word } };
+      if (!STAGE_KEYS.has(key) || word === state.ladders[key] || (key === "scene" && !stagedScene(shown))) return;
+      previewing = true;
+      drawStage(vocab, shown, stageGl);
+      showStageHud(`@${key} · ${word} · click to keep`);
     });
     drawCard(vocab, state, url.href, onSlot, onCycleView);
     if (focusKey === "persona") {
@@ -1431,6 +1449,10 @@ async function main() {
     if (!box.width || !box.height) return null;
     const px = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
     const py = Math.max(0, Math.min(1, (event.clientY - box.top) / box.height));
+    return aimLamp(px, py);
+  };
+  /** Points the lamp at a place on the picture (0–1 across and down), live; the address keeps it only when committed. */
+  const aimLamp = (px, py) => {
     const hit = lightFromVector((px - 0.5) * 2, (py - 0.5) * 2);
     stageEl.style.setProperty("--lamp-x", `${(px * 100).toFixed(1)}%`);
     stageEl.style.setProperty("--lamp-y", `${(py * 100).toFixed(1)}%`);
@@ -1452,6 +1474,8 @@ async function main() {
         return;
       }
     }
+    // The tilt button is pressed, not dragged: neither the split line nor the lamp moves.
+    if (event.target.closest?.(".tilt-toggle")) return;
     if (stageEl.classList.contains("split")) {
       splitting = event.pointerId;
       try { stageEl.setPointerCapture(event.pointerId); } catch { /* a pointer the stage cannot hold still moves the line once */ }
@@ -1491,8 +1515,53 @@ async function main() {
       }
     });
   }
+  // On a device that knows how it is held, tilting it moves the lamp the way a
+  // drag across the picture does; pressing tilt again keeps the light there.
+  const tiltToggle = $(".tilt-toggle");
+  if (tiltToggle && "DeviceOrientationEvent" in window && window.matchMedia("(pointer: coarse)").matches) tiltToggle.hidden = false;
+  let tilting = null;
+  const onTilt = (event) => {
+    if (!tilting || (event.beta == null && event.gamma == null)) return;
+    tilting.at = tiltVector(event.beta, event.gamma);
+    if (tilting.frame) return;
+    tilting.frame = requestAnimationFrame(() => {
+      if (!tilting) return;
+      tilting.frame = 0;
+      tilting.hit = aimLamp((tilting.at.x + 1) / 2, (tilting.at.y + 1) / 2);
+    });
+  };
+  const stopTilt = (keep) => {
+    if (!tilting) return;
+    window.removeEventListener("deviceorientation", onTilt);
+    cancelAnimationFrame(tilting.frame);
+    const { hit } = tilting;
+    tilting = null;
+    tiltToggle?.setAttribute("aria-pressed", "false");
+    stageGl?.setLiveLamp(null);
+    if (stageHud) stageHud.hidden = true;
+    if (!keep || !hit) return;
+    url.searchParams.set("from", hit.from);
+    history.replaceState(null, "", url);
+    render();
+    showStageHud(`@light · ${vocab.lightFrom[hit.from]?.says ?? hit.from}`);
+  };
+  tiltToggle?.addEventListener("click", async () => {
+    if (tilting) { stopTilt(true); return; }
+    // Some browsers ask the reader first, and only from a press like this one.
+    const ask = window.DeviceOrientationEvent?.requestPermission;
+    if (typeof ask === "function") {
+      let answer = "denied";
+      try { answer = await ask.call(window.DeviceOrientationEvent); } catch { /* treated as a no */ }
+      if (answer !== "granted") { showStageHud("@light · tilt was not allowed; drag the picture instead"); return; }
+    }
+    tilting = { frame: 0, hit: null, at: null };
+    tiltToggle.setAttribute("aria-pressed", "true");
+    showStageHud("@light · tilt to move the lamp · press tilt to keep it", true);
+    window.addEventListener("deviceorientation", onTilt);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopTilt(false); });
   stageEl?.addEventListener("dblclick", (event) => {
-    if (stageEl.classList.contains("split") || event.target.closest?.(".split-handle")) return;
+    if (stageEl.classList.contains("split") || event.target.closest?.(".split-handle, .tilt-toggle")) return;
     if (url.searchParams.has("from")) {
       url.searchParams.delete("from");
       history.replaceState(null, "", url);
