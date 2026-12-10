@@ -137,6 +137,12 @@ The brace matrix and the expression-tuned forces stay inside factshift, on the p
 - **Language Arts, semantic CSS outline & machine empathy:** Treat HTML, CSS, and JS as Language Arts surfaces whose outline (`npm run css:tree`) reflects real domain/module boundaries, whose modules distribute cleanly across the combinatorics of interaction (`spw-config-expression.js` `@stance(process)[theme.color]{author+climate|layout.density}<wonder.resonance>`), and whose ornaments (`public/css/ornament/ornament.css`) act as communicative, layered handles into site wonder rather than untethered decoration.
 - **Web standards anchor:** neutral `color-mix(in oklab, ...)` over `in oklch` (avoiding Chromium powerless-hue pink drift), `:focus-visible` `>= 3:1` outlines, strictly below-the-fold `content-visibility: auto` + `contain-intrinsic-size`, and batched read/write lanes (`createMeasuredLane`, `readViewportInlineSize`).
 
+### Garden canvas specimen (2026-12-10)
+
+The [Factshift domain page](../../../about/domains/factshift.center/index.html#garden-canvas) uses the garden to explore movement and settling. The [Spw topic page](../../../topics/software/spw/index.html#garden-canvas) uses the same line to trace written parts into space. Both show `garden[care]{seed, water}` before the link and give readers one task on arrival.
+
+The source and link match the Factshift manifest shortcut and `canvasHref` in `public/js/kernel/ecosystem-links.js`. Keep the URL usable with scripts off. Verify that the visible text, decoded payload and installed shortcut agree before promoting the specimen in the Spatial Thinking & Language Tools bundle.
+
 ## Four-leg round-trip sequence (2026-11-26)
 
 Full architecture: [ecosystem-roundtrip-architecture](../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw) and [ecosystem-planes-pivots-ontologies](../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw). Improvements now sequence explicitly around all four legs so no host invents a fifth copy of a shared law:
