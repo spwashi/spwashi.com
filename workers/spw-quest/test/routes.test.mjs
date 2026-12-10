@@ -122,7 +122,7 @@ test('the guide opens with a file people keep, read by the worker with scripts o
   assert.ok(page.includes('<a href="/specimens">Shelf</a>'), 'the masthead names the shelf');
   assert.ok(!page.includes('class="shelf-rooms"'), 'the shelf row shows only on the shelf');
   // One tab per file; the first is open, and each opens by its own address.
-  const tabs = [...page.matchAll(/<a href="\/\?example=([a-z]+)#try" data-example="\1"( aria-current="page")?>/g)];
+  const tabs = [...page.matchAll(/<a href="\/\?example=([a-z-]+)#try" data-example="\1"( aria-current="page")?>/g)];
   assert.deepEqual(tabs.map((m) => m[1]), EXAMPLES.map((example) => example.id));
   assert.deepEqual(tabs.map((m) => Boolean(m[2])), EXAMPLES.map((_, index) => index === 0));
   // The file is a field in a form that works with scripts off, with the same file painted behind it.

@@ -143,6 +143,10 @@ The [Factshift domain page](../../../about/domains/factshift.center/index.html#g
 
 The source and link match the Factshift manifest shortcut and `canvasHref` in `public/js/kernel/ecosystem-links.js`. Keep the URL usable with scripts off. Verify that the visible text, decoded payload and installed shortcut agree before promoting the specimen in the Spatial Thinking & Language Tools bundle.
 
+Quest adds [Garden line](https://spw.quest/?example=garden-line#try) and [Garden walk](https://spw.quest/?example=garden-walk#try). The first sends the single line with its drag prompt. The second sends the whole document and asks the reader to move from the map to a line. Both use the existing Factshift handoff.
+
+The Factshift app source adds an opt-in right-edge scrub for Axis inertia in Feel. It previews four settings for held lines and applies the selected value on release through the matching button. The checked-in worker snapshot has its own release pin.
+
 ## Four-leg round-trip sequence (2026-11-26)
 
 Full architecture: [ecosystem-roundtrip-architecture](../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw) and [ecosystem-planes-pivots-ontologies](../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw). Improvements now sequence explicitly around all four legs so no host invents a fifth copy of a shared law:

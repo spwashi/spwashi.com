@@ -507,6 +507,19 @@ stream = {ingest} ~> {batch[64]} ~> {compact}
 }`,
   },
   {
+    id: "garden-walk",
+    group: "Stage",
+    tab: "Garden walk",
+    file: "garden-walk.spw",
+    says: "The garden line in a two-line document. The orchard adds a body inside a body.",
+    try: "Compare garden and orchard in the document map, then open orchard and frame the canopy.",
+    asks: "Start on the whole canvas. Find the two lines, then open one to see its parts in detail.",
+    script: `#>garden_walk
+#:study #!navigation
+garden[care]{seed, water}
+orchard[care]{soil, canopy{shade, rain}}`,
+  },
+  {
     id: "outline",
     canvasSnippet: "term{unit{week{read{chapter, margin}}}}",
     group: "Snippets",
@@ -585,6 +598,19 @@ pantry = shelf[full]{
   vinegar, oil, cumin, clove,
   bay, thyme, sage, dill
 }`,
+  },
+  {
+    id: "garden-line",
+    canvasSnippet: "garden[care]{seed, water}",
+    group: "Snippets",
+    tab: "Garden line",
+    file: "garden.spw",
+    says: "One line for tracing the subject, the [care] mode, and the two parts inside its braces.",
+    try: "Add mulch after water, then open the edited file on the canvas and find the new part.",
+    asks: "On the canvas, drag seed away from water. Watch what moves and where it settles.",
+    script: `#>garden_line
+#:study #!physics
+garden[care]{seed, water}`,
   },
   {
     id: "contours",

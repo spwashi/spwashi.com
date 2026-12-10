@@ -41,6 +41,25 @@ const decodeSpw64 = (href) => {
   return Buffer.from(hash, 'base64url').toString('utf8');
 };
 
+test('the garden examples carry one shared line at two canvas scales', async () => {
+  const canvasPayload = async (id) => {
+    const page = await text(`/?example=${id}`);
+    const href = page.match(/<a class="file-canvas" href="([^"]+)"/)?.[1];
+    assert.ok(href, `${id} renders a canvas link`);
+    assert.equal(new URL(href).origin, 'https://factshift.center');
+    return decodeSpw64(href);
+  };
+  const snippet = exampleById('garden-line');
+  const [header, ...lines] = (await canvasPayload(snippet.id)).split('\n');
+  assert.deepEqual(JSON.parse(header.replace(/^\/\/ quest-snippet /, '')), { id: snippet.id, exercise: snippet.asks });
+  assert.deepEqual(lines, ['garden[care]{seed, water}']);
+
+  const walk = exampleById('garden-walk');
+  const document = await canvasPayload(walk.id);
+  assert.equal(document, walk.script);
+  assert.deepEqual(document.split('\n').filter(line => !line.startsWith('#')), [lines[0], 'orchard[care]{soil, canopy{shade, rain}}']);
+});
+
 test('every spw.quest starter elaborates on /pivot and /physics, opens its example, and bridges to spwashi.com and factshift.center', async () => {
   for (const starter of STARTERS) {
     const parsed = quietParse(starter.line);
