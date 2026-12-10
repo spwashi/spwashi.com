@@ -574,6 +574,9 @@
     .masthead .top a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: var(--muted); font-size: .95rem; text-decoration: none; }
     .masthead a:hover, .masthead a:focus-visible, .masthead a[aria-current="page"] { color: var(--accent); }
     .masthead .top a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+    .masthead .shelf-rooms .workshop { display: contents; }
+    .masthead .shelf-rooms .workshop a:first-child { margin-left: .8rem; border-left: 1px solid var(--line); }
+    .masthead .shelf-rooms .workshop a { opacity: .75; }
     .masthead .shelf-rooms { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: .1rem; margin: 0 0 0 -.6rem; }
     .masthead .shelf-rooms a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: var(--muted); font-size: .88rem; text-decoration: none; }
     .masthead .shelf-rooms a[aria-current="page"] { color: var(--fg); font-weight: 600; }
@@ -660,6 +663,10 @@
     .moves { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .2rem; font-size: .86rem; }
     .moves a { display: inline-flex; align-items: center; min-height: 32px; }
     .moves .held { color: var(--accent); font-weight: 600; }
+    .moves .main { padding: 0 .7rem; border: 1px solid var(--edge); border-radius: var(--pill); color: var(--accent); font-weight: 600; text-decoration: none; }
+    .moves .main:hover, .moves .main:focus-visible { background: var(--accent-soft); }
+    .moves .more { color: var(--muted); font-size: .82rem; }
+    .moves .more a { color: var(--muted); }
     @media (pointer: coarse) { .moves a, .examples a { min-height: 44px; } }
     .group { margin: 1.4rem 0 0; }
     .group h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
@@ -730,7 +737,7 @@
   <main id="main" tabindex="-1"><header class="masthead">
   <a class="brand" href="/">spw.quest</a>
   <nav class="top" aria-label="spw.quest"><a href="/learn">Learn</a><a href="/build">Build</a><a href="/specimens" aria-current="page">Shelf</a><a href="/parser/">Parser</a><a href="/install">Install</a></nav>
-  <nav class="shelf-rooms" aria-label="The shelf"><a href="/specimens">Specimens</a><a href="/constructs">Constructs</a><a href="/pivot">Pivot</a><a href="/physics">Physics</a><a href="/forms/" aria-current="page">Forms</a><a href="/arcs/">Arcs</a><a href="/bench/">Bench</a></nav>
+  <nav class="shelf-rooms" aria-label="The shelf"><a href="/specimens">Specimens</a><a href="/pivot">Pivot</a><a href="/forms/" aria-current="page">Forms</a><a href="/physics">Physics</a><a href="/constructs">Constructs</a><span class="workshop"><a href="/arcs/">Arcs</a><a href="/bench/">Bench</a></span></nav>
 </header>
 <main class="forms-page">
 <header>

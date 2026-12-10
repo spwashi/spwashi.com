@@ -48,7 +48,7 @@ test('the shelf reads with scripts off: pressed forms, the pages\' rarer lines, 
     assert.ok(page.includes(`id="s-${specimen.id}"`), specimen.id);
   }
   // A herbarium form that departs from another offers the comparison with it.
-  assert.match(page, /href="\/specimens\?a=h-prefixed_compound&amp;b=h-induct_join#compare">Against induct_join, where it departs from<\/a>/);
+  assert.match(page, /href="\/specimens\?a=h-prefixed_compound&amp;b=h-induct_join#compare">Against induct_join<\/a>/);
   // Each kind of rarer line says how many it holds; the first is open.
   const kinds = [...page.matchAll(/<details class="kind" id="pages-([a-z]+)"( open)?>\s*<summary>[^<]+<span class="count">(\d+)<\/span>/g)];
   assert.deepEqual(kinds.map((m) => m[1]), ['charged', 'joined', 'marked', 'scened']);
@@ -78,7 +78,7 @@ test('every expression the routes carry is on the shelf\'s search, at the sectio
   // The herbarium and the gallery open in spwashi.com's parser.
   const shelf = await text('/specimens');
   assert.match(shelf, /href="https:\/\/spwashi\.com\/tools\/spw-parser\/\?spw_source=[^"]+&amp;spw_source_name=container-formations\.spw%23induct_join#literal-parser"/);
-  assert.match(shelf, /href="https:\/\/spwashi\.com\/tools\/spw-parser\/\?spw_sample=contract#literal-parser">Open in spwashi\.com's parser<\/a>/);
+  assert.match(shelf, /href="https:\/\/spwashi\.com\/tools\/spw-parser\/\?spw_sample=contract#literal-parser">Parser<\/a>/);
 });
 
 test('a search names the slots it knows; every slot it names must hold', async () => {
@@ -98,7 +98,7 @@ test('a search names the slots it knows; every slot it names must hold', async (
   assert.match(page, /<input id="q" name="q" type="search" value="medium\[\*\]"/);
   // Every example the form offers finds something.
   const examples = [...(await text('/specimens')).matchAll(/<li><a href="\/specimens\?q=([^"#]+)#found"><code>/g)];
-  assert.equal(examples.length, 5);
+  assert.equal(examples.length, 4, 'a word first, then one example per bracket');
   for (const [, q] of examples) assert.ok(findSpecimens(readQuery(decodeURIComponent(q.replace(/\+/g, ' ')))).length, q);
   const none = await text('/specimens?q=zzzz%5Bqqq%5D');
   assert.match(none, /No line here holds <code>zzzz\[qqq\]<\/code>/);

@@ -1,82 +1,49 @@
 // Written by workers/spw-quest/carry-arcs.mjs from the site's history; do not edit by hand.
 // Refresh it by running the carry; the page in assets/arcs/ is rendered from it (src/arcs.js).
 export const ARCS = Object.freeze({
-  "asOf": "2026-11-28",
+  "asOf": "2026-12-10",
   "windows": [
     7,
     30,
     90
   ],
   "total": [
-    16,
-    128,
-    670
+    9,
+    125,
+    552
   ],
   "lenses": [
     {
-      "key": "october",
-      "counts": [
-        0,
-        5,
-        7
-      ],
-      "example": "panel[october]{face.stack}<shelf>",
-      "route": "/design/folios/october-2026/",
-      "rising": false
-    },
-    {
-      "key": "reading",
-      "counts": [
-        3,
-        4,
-        9
-      ],
-      "example": "kitchen[reading]{reduction.ratio}<recipes>",
-      "route": "/_partials/cms/home-issue.html",
-      "rising": true
-    },
-    {
       "key": "cook",
       "counts": [
-        4,
+        0,
         4,
         4
       ],
       "example": "ferment[cook]{salinity.succession}<jar>",
       "route": "/_partials/cms/recipes-ledger.html",
-      "rising": true
+      "rising": false
     },
     {
       "key": "syntax",
       "counts": [
-        4,
+        0,
         4,
         4
       ],
       "example": "shot[syntax]{camera.light.lens}<attention>",
       "route": "/_partials/cms/spw-experiments.html",
-      "rising": true
-    },
-    {
-      "key": "play",
-      "counts": [
-        1,
-        2,
-        4
-      ],
-      "example": "aperture[play]{open.quiet.close}<spw>",
-      "route": "/_partials/cms/home-issue.html",
       "rising": false
     },
     {
-      "key": "record",
+      "key": "reading",
       "counts": [
         0,
-        2,
-        4
+        3,
+        8
       ],
-      "example": "screenshot[record]{ask.offer.agreement.reference}",
-      "route": "/",
+      "example": "kitchen[reading]{reduction.ratio}<recipes>",
+      "route": "/_partials/cms/home-issue.html",
       "rising": false
     },
     {
@@ -91,6 +58,28 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "record",
+      "counts": [
+        0,
+        2,
+        3
+      ],
+      "example": "screenshot[record]{ask.offer.agreement.reference}",
+      "route": "/",
+      "rising": false
+    },
+    {
+      "key": "entry",
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "example": "studio[entry]{visual, story, web, language, practice}<explore>",
+      "route": "/",
+      "rising": true
+    },
+    {
       "key": "instrument",
       "counts": [
         0,
@@ -99,6 +88,28 @@ export const ARCS = Object.freeze({
       ],
       "example": "room[instrument]{question;answer;screenshot}",
       "route": "/design/experiments/",
+      "rising": false
+    },
+    {
+      "key": "material",
+      "counts": [
+        1,
+        2,
+        2
+      ],
+      "example": "studio[material]{texture, light}<explore>",
+      "route": "/now/",
+      "rising": false
+    },
+    {
+      "key": "pfp",
+      "counts": [
+        0,
+        2,
+        2
+      ],
+      "example": "creator[pfp]{drop.kit.palette}<edition>",
+      "route": "/services/creator/",
       "rising": false
     },
     {
@@ -111,36 +122,58 @@ export const ARCS = Object.freeze({
       "example": "library[playable]{role.artifact.evidence}",
       "route": "/",
       "rising": false
-    },
-    {
-      "key": "preview",
-      "counts": [
-        0,
-        2,
-        2
-      ],
-      "example": "specimen[preview]{source,crop,caption,frame}",
-      "route": "/design/cards/render/",
-      "rising": false
     }
   ],
   "projections": [
     {
-      "key": "shelf",
+      "key": "explore",
+      "counts": [
+        6,
+        6,
+        6
+      ],
+      "example": "studio[entry]{visual, story, web, language, practice}<explore>",
+      "route": "/",
+      "rising": true
+    },
+    {
+      "key": "now",
+      "counts": [
+        1,
+        5,
+        10
+      ],
+      "example": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>",
+      "route": "/now/",
+      "rising": false
+    },
+    {
+      "key": "live",
+      "counts": [
+        1,
+        4,
+        6
+      ],
+      "example": "^receipt(dec_05){ canvas; memory }<live>",
+      "route": "/now/",
+      "rising": false
+    },
+    {
+      "key": "tradition",
       "counts": [
         0,
-        6,
-        7
+        3,
+        4
       ],
-      "example": "reader@topics{ question ~> neighbor }<shelf>",
-      "route": "/topics/",
+      "example": "(production)season{ oct; nov; dec_13 }<tradition>",
+      "route": "/now/",
       "rising": false
     },
     {
       "key": "workbench",
       "counts": [
         0,
-        4,
+        3,
         4
       ],
       "example": "~prompt{ inspect; prime; rehearse }<workbench>",
@@ -161,7 +194,7 @@ export const ARCS = Object.freeze({
     {
       "key": "atlas",
       "counts": [
-        1,
+        0,
         3,
         3
       ],
@@ -170,69 +203,36 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "now",
-      "counts": [
-        0,
-        2,
-        7
-      ],
-      "example": "!dispatch(nov_19){ arrival; lenses; parser }<now>",
-      "route": "/now/",
-      "rising": false
-    },
-    {
       "key": "attention",
       "counts": [
-        2,
+        0,
         2,
         4
       ],
       "example": "shot[syntax]{camera.light.lens}<attention>",
       "route": "/_partials/cms/spw-experiments.html",
-      "rising": true
+      "rising": false
     },
     {
       "key": "handoff",
       "counts": [
         0,
         2,
-        4
+        3
       ],
       "example": "workbench[backlog]{seed.cli.lsp.contracts}<handoff>",
       "route": "/projects/spw-workbench/",
       "rising": false
     },
     {
-      "key": "live",
-      "counts": [
-        1,
-        2,
-        4
-      ],
-      "example": "^receipt(nov_27){ before ~> after }<live>",
-      "route": "/now/",
-      "rising": false
-    },
-    {
-      "key": "studio",
+      "key": "season",
       "counts": [
         0,
         2,
         3
       ],
-      "example": "^making(table){ sheets, cards, prompts }<studio>",
-      "route": "/play/",
-      "rising": false
-    },
-    {
-      "key": "tradition",
-      "counts": [
-        0,
-        2,
-        3
-      ],
-      "example": "(production)season{ oct; nov; close }<tradition>",
-      "route": "/now/",
+      "example": "ecosystem[theme]{backdrop,card,seed}(event)<season>",
+      "route": "/services/ecosystem/",
       "rising": false
     }
   ],
@@ -241,10 +241,10 @@ export const ARCS = Object.freeze({
       "key": "^",
       "counts": [
         1,
-        8,
-        8
+        10,
+        10
       ],
-      "example": "^receipt(nov_27){ before ~> after }<live>",
+      "example": "^receipt(dec_05){ canvas; memory }<live>",
       "route": "/now/",
       "rising": false
     },
@@ -260,6 +260,17 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "!",
+      "counts": [
+        1,
+        5,
+        5
+      ],
+      "example": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>",
+      "route": "/now/",
+      "rising": false
+    },
+    {
       "key": "@",
       "counts": [
         0,
@@ -271,22 +282,11 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "!",
-      "counts": [
-        0,
-        3,
-        3
-      ],
-      "example": "!parse{ source; tokens; ast; reconstruction }",
-      "route": "/tools/spw-parser/",
-      "rising": false
-    },
-    {
       "key": "?",
       "counts": [
         0,
         2,
-        6
+        3
       ],
       "example": "?topics{ film, software, craft, math }<atlas>",
       "route": "/topics/",
@@ -321,32 +321,54 @@ export const ARCS = Object.freeze({
       "counts": [
         0,
         10,
-        24
+        20
       ],
       "example": "workbench[backlog]{seed.cli.lsp.contracts}<handoff>",
       "route": "/projects/spw-workbench/",
       "rising": false
     },
     {
-      "key": "folio",
+      "key": "studio",
       "counts": [
-        0,
-        7,
-        33
+        6,
+        9,
+        9
       ],
-      "example": "folio[ask]{card.reply}<studio>",
-      "route": "/design/folios/october-2026/",
-      "rising": false
+      "example": "studio[entry]{visual, story, web, language, practice}<explore>",
+      "route": "/",
+      "rising": true
     },
     {
-      "key": "arrive",
+      "key": "season",
       "counts": [
         0,
         4,
+        7
+      ],
+      "example": "(production)season{ oct; nov; dec_13 }<tradition>",
+      "route": "/now/",
+      "rising": false
+    },
+    {
+      "key": "dispatch",
+      "counts": [
+        1,
+        4,
         4
       ],
-      "example": "arrive[wednesday]{table.wonder}<pantry>",
-      "route": "/town/",
+      "example": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>",
+      "route": "/now/",
+      "rising": false
+    },
+    {
+      "key": "receipt",
+      "counts": [
+        1,
+        4,
+        4
+      ],
+      "example": "^receipt(dec_05){ canvas; memory }<live>",
+      "route": "/now/",
       "rising": false
     },
     {
@@ -365,7 +387,7 @@ export const ARCS = Object.freeze({
       "counts": [
         0,
         3,
-        11
+        4
       ],
       "example": "card{ claim; state; evidence } ~> <next>",
       "route": "/cards/",
@@ -375,7 +397,7 @@ export const ARCS = Object.freeze({
       "key": "practice",
       "counts": [
         0,
-        3,
+        2,
         11
       ],
       "example": "practice{ math, art, language } ~> <trace>",
@@ -383,47 +405,25 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "prompt",
-      "counts": [
-        0,
-        3,
-        3
-      ],
-      "example": "~prompt{ inspect; prime; rehearse }<workbench>",
-      "route": "/",
-      "rising": false
-    },
-    {
-      "key": "studio",
-      "counts": [
-        0,
-        3,
-        3
-      ],
-      "example": "@studio{ briefs, prints, editions }",
-      "route": "/",
-      "rising": false
-    },
-    {
-      "key": "cauldron",
-      "counts": [
-        1,
-        2,
-        14
-      ],
-      "example": "cauldron[lens]{terms}<projection>",
-      "route": "/topics/software/spw/",
-      "rising": false
-    },
-    {
       "key": "play",
       "counts": [
         0,
         2,
-        7
+        6
       ],
       "example": "~play(wednesday){ table; canon }<stage>",
       "route": "/play/",
+      "rising": false
+    },
+    {
+      "key": "creator",
+      "counts": [
+        0,
+        2,
+        5
+      ],
+      "example": "creator[pfp]{drop.kit.palette}<edition>",
+      "route": "/services/creator/",
       "rising": false
     }
   ],
@@ -431,20 +431,20 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        14,
-        40,
-        267
+        6,
+        37,
+        223
       ],
-      "example": "shot[syntax]{camera.light.lens}<attention>",
-      "route": "/_partials/cms/spw-experiments.html",
+      "example": "studio[entry]{visual, story, web, language, practice}<explore>",
+      "route": "/",
       "rising": true
     },
     {
       "key": "word[lens]{body}",
       "counts": [
-        1,
-        23,
-        234
+        0,
+        21,
+        171
       ],
       "example": "spw[reading]{open.sit}",
       "route": "/topics/software/spw/",
@@ -454,11 +454,11 @@ export const ARCS = Object.freeze({
       "key": "word[lens]{body}<point>(scene)",
       "counts": [
         0,
-        13,
-        82
+        8,
+        84
       ],
-      "example": "(live)stream[tiktok]{ fan, subscriber }<door>",
-      "route": "/now/",
+      "example": "ecosystem[theme]{backdrop,card,seed}(event)<season>",
+      "route": "/services/ecosystem/",
       "rising": false
     },
     {
@@ -473,6 +473,28 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "word{body}<point>(scene)",
+      "counts": [
+        1,
+        8,
+        8
+      ],
+      "example": "(studio)now{ canvas, folios, story }<practice>",
+      "route": "/",
+      "rising": false
+    },
+    {
+      "key": "^word{body}<point>(scene)",
+      "counts": [
+        1,
+        7,
+        7
+      ],
+      "example": "^receipt(dec_05){ canvas; memory }<live>",
+      "route": "/now/",
+      "rising": false
+    },
+    {
       "key": "word{body}",
       "counts": [
         0,
@@ -484,25 +506,14 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "^word{body}<point>(scene)",
+      "key": "!word{body}<point>(scene)",
       "counts": [
         1,
-        5,
-        5
+        3,
+        3
       ],
-      "example": "^receipt(nov_27){ before ~> after }<live>",
+      "example": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>",
       "route": "/now/",
-      "rising": false
-    },
-    {
-      "key": "word{body}<point>(scene)",
-      "counts": [
-        0,
-        5,
-        5
-      ],
-      "example": "(table)session{ joke ~> evidence }<canon>",
-      "route": "/play/",
       "rising": false
     },
     {
@@ -521,21 +532,10 @@ export const ARCS = Object.freeze({
       "counts": [
         0,
         2,
-        5
+        2
       ],
       "example": "?topics{ film, software, craft, math }<atlas>",
       "route": "/topics/",
-      "rising": false
-    },
-    {
-      "key": "@word{body}",
-      "counts": [
-        0,
-        2,
-        2
-      ],
-      "example": "@studio{ briefs, prints, editions }",
-      "route": "/",
       "rising": false
     }
   ]

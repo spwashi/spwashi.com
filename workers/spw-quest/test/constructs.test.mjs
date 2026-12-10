@@ -156,7 +156,7 @@ test('the new pages are reached from learn, build and the shelf, and the guide i
     assert.match(page, /<a href="\/constructs">Constructs<\/a>/, path);
     assert.match(page, /<a href="\/pivot">Pivot a line<\/a>/, path);
   }
-  assert.match(await text('/specimens'), /<a href="\/pivot\?s=h-capsule">Pivot<\/a>/);
+  assert.match(await text('/specimens'), /<a class="main" href="\/pivot\?s=h-capsule">Change a slot<\/a>/, "a card's one main action is to change a slot");
 });
 
 test('into a line and between lines: its parts as handles, the operators primed then actualized, a part added by the link chosen, and the trail kept', async () => {

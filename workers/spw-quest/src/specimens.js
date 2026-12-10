@@ -93,7 +93,7 @@ export function whereOf(specimen) {
     url.searchParams.set("spw_source_name", `${specimen.file.split("/").pop()}#${specimen.name}`);
   }
   url.hash = "literal-parser";
-  return { href: url.href, label: specimen.source === "gallery" ? "Open in spwashi.com's parser" : "Read in spwashi.com's parser" };
+  return { href: url.href, label: "Parser" };
 }
 
 /* ---------- Finding by slot ---------- */
@@ -162,7 +162,7 @@ function slotList(slots, keys = SLOT_ORDER) {
 
 const FACES = new Map();
 
-/** What a card always shows: its name, its line in paint, its slots and its note. Built once per specimen. */
+/** What a card always shows: its name, its line in paint and its note. Slots are listed where two lines are compared. Built once per specimen. */
 function face(specimen) {
   if (FACES.has(specimen.id)) return FACES.get(specimen.id);
   const reading = readingOf(specimen);
@@ -171,9 +171,8 @@ function face(specimen) {
     : `<p class="name">${escapeHtml(specimen.name)}</p>`;
   const line = reading.file ? `<pre class="line"><code>${reading.paint}</code></pre>` : `<p class="line"><code>${reading.paint}</code></p>`;
   // An empty interpolation on its own indented line is trailing whitespace, which the carried file cannot keep.
+  // What the slot reader leaves out of a line matters only when two are compared, so the pair says it, not the card.
   const below = [
-    reading.file ? "" : slotList(reading.slots),
-    reading.part ? `<p class="part">The slot reader takes part of this line; what it leaves out is not compared.</p>` : "",
     specimen.note ? `<p class="note">${escapeHtml(specimen.note)}</p>` : "",
   ].filter(Boolean);
   const html = `
@@ -193,20 +192,23 @@ function moves(specimen, state) {
     : state.a === specimen.id ? `<span class="held">Held to compare</span>`
       : `<a href="${escapeHtml(address({ q: state.q, a: state.a, b: specimen.id }, "compare"))}">Compare with this</a>`;
   const origin = specimen.from && specimenById(specimen.from);
+  // One thing to do first: change a slot (or, for a file, open it); the rest follow quietly.
+  const main = reading.file
+    ? (edit ? `<a class="main" href="${escapeHtml(edit)}">Open</a>` : "")
+    : `<a class="main" href="/pivot?s=${escapeHtml(specimen.id)}">Change a slot</a>`;
   const links = [
-    `<a href="${escapeHtml(where.href)}">${escapeHtml(where.label)}</a>`,
-    edit ? `<a href="${escapeHtml(edit)}">Edit</a>` : "",
-    reading.file ? "" : `<a href="/pivot?s=${escapeHtml(specimen.id)}">Pivot</a>`,
+    compare,
+    reading.file ? "" : (edit ? `<a href="${escapeHtml(edit)}">Edit</a>` : ""),
     // /canvas?s=<id> redirects to factshift.center without repeating the line text in HTML,
     // so every specimen that fits the canvas limit opens on factshift.center for ~36 bytes.
     reading.file || String(specimen.line || "").length > FACTSHIFT_LIMIT
       ? ""
-      : `<a href="/canvas?s=${escapeHtml(specimen.id)}">${specimen.source === "plans" ? "Open on factshift.center" : "Canvas"}</a>`,
-    compare,
-    origin ? `<a href="${escapeHtml(address({ q: state.q, a: specimen.id, b: origin.id }, "compare"))}">Against ${escapeHtml(origin.name)}, where it departs from</a>` : "",
+      : `<a href="/canvas?s=${escapeHtml(specimen.id)}">Canvas</a>`,
+    `<a href="${escapeHtml(where.href)}">${escapeHtml(where.label)}</a>`,
+    origin ? `<a href="${escapeHtml(address({ q: state.q, a: specimen.id, b: origin.id }, "compare"))}">Against ${escapeHtml(origin.name)}</a>` : "",
   ].filter(Boolean).join('<span aria-hidden="true"> · </span>');
   return `
-      <p class="moves">${links}</p>`;
+      <p class="moves">${main}${main && links ? " " : ""}${links ? `<span class="more">${links}</span>` : ""}</p>`;
 }
 
 /** One card on the shelf, in the results, or in the pair. */
@@ -257,11 +259,10 @@ function compareSection(state) {
 
 /** Searches the corpus holds, each with what it asks; only the ones that find something are offered. */
 const QUERY_EXAMPLES = Object.freeze([
-  ["medium[*]", "medium, through any lens"],
-  ["[pi]", "a lens that starts with pi"],
-  ["{seed}", "something that holds seed"],
-  ["<receipt>", "lines that go to a receipt"],
-  ["garden", "garden, in any slot"],
+  ["garden", "anywhere"],
+  ["{seed}", "inside braces"],
+  ["<receipt>", "where it goes"],
+  ["medium[*]", "medium, any lens"],
 ]);
 
 let offered = null;
@@ -275,9 +276,9 @@ function findSection(state, query) {
     state.b ? `<input type="hidden" name="b" value="${escapeHtml(state.b)}">` : "",
   ].filter(Boolean).join("");
   const form = `<form class="find" method="get" action="/specimens#found" role="search">
-    <label for="q">Find a line by its slots</label>
-    <div class="find-row"><input id="q" name="q" type="search" value="${escapeHtml(state.q)}" maxlength="120" autocomplete="off" spellcheck="false" placeholder="medium[*]" aria-describedby="find-says"><button type="submit">Find</button></div>${hidden ? `\n    ${hidden}` : ""}
-    <p id="find-says" class="note">Write the slots you know and leave the rest out. <code>*</code> asks only that a slot be there; a word with no braces may sit in any slot.</p>
+    <label for="q">Find a line</label>
+    <div class="find-row"><input id="q" name="q" type="search" value="${escapeHtml(state.q)}" maxlength="120" autocomplete="off" spellcheck="false" placeholder="a word" aria-describedby="find-says"><button type="submit">Find</button></div>${hidden ? `\n    ${hidden}` : ""}
+    <p id="find-says" class="note">A word finds it in any slot; brackets ask for one.</p>
     <ul class="examples">
       ${examples}
     </ul>
@@ -328,7 +329,7 @@ function shelf(state) {
   const { groups, pages, kinds: sorted, files, plans } = SHELF;
   const pressed = groups.map(({ group, members }) => {
     return `<section class="group" aria-labelledby="group-${escapeHtml(group)}">
-    <h3 id="group-${escapeHtml(group)}">${escapeHtml(group)} <span class="from-file">${escapeHtml(members[0].file.split("/").pop())}</span></h3>
+    <h3 id="group-${escapeHtml(group)}">${escapeHtml(group)}</h3>
     <ol class="shelf">
       ${members.map((specimen) => card(specimen, state)).join("\n      ")}
     </ol>
@@ -336,7 +337,7 @@ function shelf(state) {
   }).join("\n  ");
   const kinds = sorted.map(({ members, shown, ...kind }, index) => {
     const overflow = members.length > shown.length
-      ? `\n    <p class="kind-more">Showing ${shown.length} of ${members.length} lines — use <a href="#q">Find above</a> to search all ${pages} route expressions or fetch <a href="/specimens.json">specimens.json</a>.</p>`
+      ? `\n    <p class="kind-more">${shown.length} of ${members.length}. <a href="#q">Find</a> reads the rest.</p>`
       : "";
     return `<details class="kind" id="pages-${kind.id}"${index === 0 ? " open" : ""}>
     <summary>${escapeHtml(kind.title)} <span class="count">${members.length}</span></summary>
@@ -346,31 +347,31 @@ function shelf(state) {
   </details>`;
   }).join("\n  ");
   const herbarium = groups.reduce((sum, { members }) => sum + members.length, 0);
-  return `<nav class="on-shelf" aria-label="On this shelf"><a href="#pressed">${herbarium} pressed forms</a> · <a href="#pages">${pages} lines the pages carry</a> · <a href="#gallery">${files.length} files from the parser's gallery</a> · <a href="#plans">${plans.length} plans, each in one line</a></nav>
+  return `<nav class="on-shelf" aria-label="On this shelf"><a href="#pressed">Forms</a> · <a href="#pages">From the pages</a> · <a href="#gallery">Files</a> · <a href="#plans">Plans</a></nav>
 
 <section id="pressed" class="band" aria-labelledby="pressed-title">
-  <h2 id="pressed-title">Pressed forms</h2>
-  <p>From the herbarium in spwashi.com's language notes, <code>.spw/language/expressions/</code>. The notes are the herbarium's own. A form that departs from another links to it.</p>
+  <h2 id="pressed-title">Forms</h2>
+  <p>One shape each.</p>
   ${pressed}
 </section>
 
 <section id="pages" class="band" aria-labelledby="pages-title">
-  <h2 id="pages-title">Lines the pages carry</h2>
-  <p>spwashi.com's pages carry ${pages} of these, each on the section it names. Most are a word, a lens and what it holds. These are the rarer ones; the search above reads all ${pages}.</p>
+  <h2 id="pages-title">From the pages</h2>
+  <p>The rarer lines on spwashi.com's pages. Find reads all ${pages}.</p>
   ${kinds}
 </section>
 
 <section id="gallery" class="band" aria-labelledby="gallery-title">
-  <h2 id="gallery-title">Files from the parser's gallery</h2>
-  <p>The samples spwashi.com's parser opens with. Each is a small file: open it here in the editor, or in the parser where it came from.</p>
+  <h2 id="gallery-title">Files</h2>
+  <p>Small files the parser opens with.</p>
   <ol class="shelf files">
     ${files.map((specimen) => card(specimen, state)).join("\n    ")}
   </ol>
 </section>
 
 <section id="plans" class="band" aria-labelledby="plans-title">
-  <h2 id="plans-title">Plans, each in one line</h2>
-  <p>spwashi.com's plans each state themselves in one line: the plan as a frame, its operation as the mode, what it holds, where it acts, and what it lands as. A line opens on the pivot, one change away; a canvas opens it on factshift.center. The search above reads them with the rest.</p>
+  <h2 id="plans-title">Plans</h2>
+  <p>Each plan in one line. Tap one to change a slot.</p>
   <p class="plan-index">By operation: ${planIndex(plans)}</p>
   <ol class="plan-lines">
     ${plans.map((specimen) => `<li id="s-${escapeHtml(specimen.id)}"><a href="/pivot?s=${escapeHtml(specimen.id)}"><code>${breakable(readingOf(specimen).paint)}</code></a> <a class="canvas" href="/canvas?s=${escapeHtml(specimen.id)}">canvas</a></li>`).join("\n    ")}
@@ -389,7 +390,7 @@ export function specimensBody(state) {
   const query = readQuery(state.q);
   return `<section class="opening" aria-labelledby="specimens-title">
   <h1 id="specimens-title">Specimens</h1>
-  <p class="lede">Lines of Spw, kept where they were found: forms pressed in a herbarium, lines spwashi.com's pages carry, and files from the parser's gallery. Each is read here with scripts off. Hold two side by side to see the slots they share and the slot where they part.</p>
+  <p class="lede">Real lines of Spw. Change a slot in one, or hold two to see where they part.</p>
 </section>
 ${compareSection(state)}
 ${findSection(state, query)}
@@ -443,6 +444,10 @@ export const SPECIMENS_CSS = `.opening { margin: 0 0 1.2rem; }
     .moves { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .2rem; font-size: .86rem; }
     .moves a { display: inline-flex; align-items: center; min-height: 32px; }
     .moves .held { color: var(--accent); font-weight: 600; }
+    .moves .main { padding: 0 .7rem; border: 1px solid var(--edge); border-radius: var(--pill); color: var(--accent); font-weight: 600; text-decoration: none; }
+    .moves .main:hover, .moves .main:focus-visible { background: var(--accent-soft); }
+    .moves .more { color: var(--muted); font-size: .82rem; }
+    .moves .more a { color: var(--muted); }
     @media (pointer: coarse) { .moves a, .examples a { min-height: 44px; } }
     .group { margin: 1.4rem 0 0; }
     .group h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }

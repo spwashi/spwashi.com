@@ -103,18 +103,24 @@ export function page(html, extra = {}, csp = PAGE_CSP) {
 }
 
 /** The top of every page: the name, and the four places to go. */
-/** The shelf's rooms: the lines kept, the shapes they take, a line turned one slot at a time, and a line at rest under the hand. */
-const SHELF_ROOMS = Object.freeze([["/specimens", "Specimens"], ["/constructs", "Constructs"], ["/pivot", "Pivot"], ["/physics", "Physics"], ["/forms/", "Forms"], ["/arcs/", "Arcs"], ["/bench/", "Bench"]]);
+/**
+ * The shelf's rooms, in the order a visitor wants them: lines to change, then what
+ * each shape does, then a line under the hand; the workshop's instruments (what the
+ * site has been writing, and the canvas's test lines) come after a quiet break.
+ */
+const SHELF_ROOMS = Object.freeze([["/specimens", "Specimens"], ["/pivot", "Pivot"], ["/forms/", "Forms"], ["/physics", "Physics"], ["/constructs", "Constructs"]]);
+const WORKSHOP_ROOMS = Object.freeze([["/arcs/", "Arcs"], ["/bench/", "Bench"]]);
 
 export function masthead(current = "") {
-  const onShelf = SHELF_ROOMS.some(([href]) => href === current);
+  const room = ([href, label]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${label}</a>`;
+  const onShelf = [...SHELF_ROOMS, ...WORKSHOP_ROOMS].some(([href]) => href === current);
   const links = [["/learn", "Learn"], ["/build", "Build"], ["/specimens", "Shelf"], ["/parser/", "Parser"], ["/install", "Install"]]
     .map(([href, label]) => {
       const here = href === current || (label === "Shelf" && onShelf);
       return `<a href="${href}"${here ? ' aria-current="page"' : ""}>${label}</a>`;
     }).join("");
   const shelf = onShelf
-    ? `\n  <nav class="shelf-rooms" aria-label="The shelf">${SHELF_ROOMS.map(([href, label]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>`
+    ? `\n  <nav class="shelf-rooms" aria-label="The shelf">${SHELF_ROOMS.map(room).join("")}<span class="workshop">${WORKSHOP_ROOMS.map(room).join("")}</span></nav>`
     : "";
   return `<header class="masthead">
   <a class="brand" href="/"${current === "/" ? ' aria-current="page"' : ""}>spw.quest</a>
@@ -147,6 +153,9 @@ export const PAGE_CSS = `main { width: min(72rem, calc(100% - 2rem)); padding-to
     .masthead .top a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: var(--muted); font-size: .95rem; text-decoration: none; }
     .masthead a:hover, .masthead a:focus-visible, .masthead a[aria-current="page"] { color: var(--accent); }
     .masthead .top a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+    .masthead .shelf-rooms .workshop { display: contents; }
+    .masthead .shelf-rooms .workshop a:first-child { margin-left: .8rem; border-left: 1px solid var(--line); }
+    .masthead .shelf-rooms .workshop a { opacity: .75; }
     .masthead .shelf-rooms { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: .1rem; margin: 0 0 0 -.6rem; }
     .masthead .shelf-rooms a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: var(--muted); font-size: .88rem; text-decoration: none; }
     .masthead .shelf-rooms a[aria-current="page"] { color: var(--fg); font-weight: 600; }
