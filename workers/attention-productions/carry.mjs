@@ -162,6 +162,7 @@ async function page(c, v) {
       <figure class="finder">
       ${viewfinder(c, shot)}
         <div class="vf-hud" id="vf-hud" role="status" aria-live="polite" hidden></div>
+        <button class="tilt-toggle" id="tilt" type="button" aria-pressed="false" hidden>tilt</button>
         <figcaption class="note">Drag focus ring, lamp, or tempo bar · pinch or Shift+wheel (<kbd>+</kbd>/<kbd>-</kbd>) for shot, <kbd>[</kbd><kbd>]</kbd> lens, <kbd>l</kbd> light · scrub brackets sideways.</figcaption>
         <p class="note read-note" id="read-note" role="status" hidden></p>
         <p class="note return-note" id="return-note" hidden><a id="return-link" href="https://texture.website/">← texture.website</a> · Your light and shot return with you; the texture address keeps the rest.</p>
@@ -280,7 +281,7 @@ export async function carried() {
   const vocabulary = { site: "attention.productions", note: "a draft vocabulary; Midjourney parameters change between versions, so each source says where to check", ladders: v.LADDERS, phrases: v.PHRASES, ratios: v.RATIOS, subject: v.DEFAULT_SUBJECT, subjects: v.SUBJECTS, styleRefs: v.STYLE_REFS, materials: "https://texture.website/vocabulary.json", sources: v.SOURCES };
   const shared = await Promise.all(SHARED.map(async (file) => [file, await readFile(path.join(HERE, "src", file), "utf8")]));
   // The set's ring, shared by the set's pages (workers/lib/set-ring.js).
-  for (const file of ["set-ring.js", "set-ring.css", "pinch.js", "pinch.css", "text-scale.js", "text-scale.css", "text-scale-head.js", "clean-still.js", "clean-still.css", "slot-scrub.js", "slot-scrub.css"]) shared.push([file, await readFile(path.join(HERE, "../lib", file), "utf8")]);
+  for (const file of ["set-ring.js", "set-ring.css", "pinch.js", "pinch.css", "text-scale.js", "text-scale.css", "text-scale-head.js", "clean-still.js", "clean-still.css", "slot-scrub.js", "slot-scrub.css", "tilt.js"]) shared.push([file, await readFile(path.join(HERE, "../lib", file), "utf8")]);
   // The composer reads a neighbour's words through ../../lib/near-word.js, which the browser asks for at /lib/near-word.js.
   shared.push(["lib/near-word.js", await readFile(path.join(HERE, "../lib/near-word.js"), "utf8")]);
   const files = [

@@ -107,7 +107,7 @@ const PIVOT_FALLBACK_HREF = {
 /** spwashi.com's pinch for text, carried by scripts/build-peer-kit.mjs (workers/lib/text-scale.js binds it). */
 const PINCH_TEXT = peerScriptPath("pinch-text-scale");
 /** The set's files texture.website carries from workers/lib: the ring, the pinch, the still bar, the scrub, the text size. */
-const SET_FILES = ["set-ring.js", "set-ring.css", "pinch.js", "pinch.css", "text-scale.js", "text-scale.css", "text-scale-head.js", "clean-still.js", "clean-still.css", "slot-scrub.js", "slot-scrub.css"];
+const SET_FILES = ["set-ring.js", "set-ring.css", "pinch.js", "pinch.css", "text-scale.js", "text-scale.css", "text-scale-head.js", "clean-still.js", "clean-still.css", "slot-scrub.js", "slot-scrub.css", "tilt.js"];
 
 const PAGE = `<!doctype html>
 <html lang="en">

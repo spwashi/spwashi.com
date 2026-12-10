@@ -11,6 +11,7 @@ import { mountTextScale } from "/text-scale.js";
 import { mountCleanStill } from "/clean-still.js";
 import { bindSlotScrub } from "/slot-scrub.js";
 import { MATERIALS } from "/materials.js";
+import { mountTilt } from "/tilt.js";
 
 const svg = document.getElementById("viewfinder");
 const $ = (id) => document.getElementById(id);
@@ -149,22 +150,9 @@ function render() {
   $("vf-desc").textContent = plain;
   $("shot-label").textContent = shot.named ? "Your shot" : "Today's shot";
   $("shot-day").textContent = shot.named ? "" : shot.day;
-  svg.dataset.light = slug(shot.light);
-  svg.dataset.move = slug(shot.move);
-  svg.toggleAttribute("data-surface", Boolean(shot.material));
-  // A palette prints the whole frame in its inks, as texture.website prints its stage.
-  const palette = $("palette"), scene = $("gate-scene");
-  const inks = paletteFilterOf(shot.palette);
-  if (palette && palette.dataset.word !== (shot.palette ?? "")) { palette.innerHTML = inks; palette.dataset.word = shot.palette ?? ""; }
-  if (scene) { if (inks) scene.setAttribute("filter", "url(#palette)"); else scene.removeAttribute("filter"); }
-  const image = $("surface-image");
-  if (shot.material) image.setAttribute("href", `https://texture.website/${shot.material.slug}.png`);
-  else image.removeAttribute("href");
-  const target = geometryOf(shot);
-  // What a lens adds or takes away is shown or hidden, not tweened: the flare and the bokeh.
-  $("flare").classList.toggle("off", !target.flare.on);
-  svg.querySelectorAll("#bokeh ellipse").forEach((e, i) => e.classList.toggle("off", !target.bokeh[i].on));
-  svg.style.setProperty("--tempo", String(shot.tempo));
+  // A scrub steps through words; the frame follows at once, as a handle does, and eases only when the hand lets go.
+  drawShot(shot, Boolean(scrub));
+  rackFocus();
   // Every way to factshift.center opens the canvas on this shot: its Spw and the prompt it makes.
   for (const link of document.querySelectorAll('a[href^="https://factshift.center/"]:not(#beat-canvas)')) link.setAttribute("href", canvasHrefOf(shot));
   $("beat-canvas")?.setAttribute("href", beatHrefOf(shot));
@@ -188,13 +176,6 @@ function render() {
   paintTakes();
   set($("beat"), { "aria-valuenow": shot.tempo, "aria-valuetext": `tempo ×${shot.tempo.toFixed(1)}` });
   set($("lamp"), { "aria-valuetext": `light from ${shot.from}` });
-  svg.style.setProperty("--fx", `${target.focus.x}px`);
-  svg.style.setProperty("--fy", `${target.focus.y}px`);
-  sharpen(target);
-  // A scrub steps through words; the frame follows at once, as a handle does, and eases only when the hand lets go.
-  if (scrub) { cancelAnimationFrame(tweenFrame); drawn = target; apply(target); }
-  else moveTo(target);
-  rackFocus();
   const undoButton = $("undo-shot"), redoButton = $("redo-shot");
   if (undoButton) undoButton.disabled = !past.length;
   if (redoButton) redoButton.disabled = !future.length;
@@ -202,16 +183,49 @@ function render() {
     const key = row.dataset.key;
     for (const link of row.querySelectorAll("a[data-word]")) {
       const word = link.dataset.word;
-      const material = key === "material" ? MATERIALS.find((m) => m.slug === word) ?? null : shot.material;
-      // A surface row's "none" is no word: the prompt says nothing of wear or process.
-      const next = key === "material" ? { ...shot, material } : { ...shot, [key]: SURFACE_KEYS.includes(key) ? word || null : word };
-      link.setAttribute("href", addressOf(next));
+      link.setAttribute("href", addressOf(withWord(key, word)));
       const current = key === "material" ? (shot.material?.slug ?? "") === word : (shot[key] ?? "") === word;
       if (current) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
   }
   centreLadders();
+}
+
+/**
+ * Draw a shot in the frame alone: its light, its move, its inks, its surface
+ * and its geometry. The prompt, the words and the address are render()'s, so a
+ * word shown before it is kept changes only the picture.
+ */
+function drawShot(s, atOnce = false) {
+  svg.dataset.light = slug(s.light);
+  svg.dataset.move = slug(s.move);
+  svg.toggleAttribute("data-surface", Boolean(s.material));
+  // A palette prints the whole frame in its inks, as texture.website prints its stage.
+  const palette = $("palette"), scene = $("gate-scene");
+  const inks = paletteFilterOf(s.palette);
+  if (palette && palette.dataset.word !== (s.palette ?? "")) { palette.innerHTML = inks; palette.dataset.word = s.palette ?? ""; }
+  if (scene) { if (inks) scene.setAttribute("filter", "url(#palette)"); else scene.removeAttribute("filter"); }
+  const image = $("surface-image");
+  if (s.material) image.setAttribute("href", `https://texture.website/${s.material.slug}.png`);
+  else image.removeAttribute("href");
+  const target = geometryOf(s);
+  // What a lens adds or takes away is shown or hidden, not tweened: the flare and the bokeh.
+  $("flare").classList.toggle("off", !target.flare.on);
+  svg.querySelectorAll("#bokeh ellipse").forEach((e, i) => e.classList.toggle("off", !target.bokeh[i].on));
+  svg.style.setProperty("--tempo", String(s.tempo));
+  svg.style.setProperty("--fx", `${target.focus.x}px`);
+  svg.style.setProperty("--fy", `${target.focus.y}px`);
+  sharpen(target);
+  if (atOnce) { cancelAnimationFrame(tweenFrame); drawn = target; apply(target); }
+  else moveTo(target);
+}
+
+/** The shot a ladder's word makes of this one. */
+function withWord(key, word) {
+  if (key === "material") return { ...shot, material: MATERIALS.find((m) => m.slug === word) ?? null };
+  // A surface row's "none" is no word: the prompt says nothing of wear or process.
+  return { ...shot, [key]: SURFACE_KEYS.includes(key) ? word || null : word };
 }
 
 /** On a phone a ladder is one row that scrolls sideways: bring each row's word to the middle, past its pinned name. */
@@ -559,11 +573,56 @@ function wire() {
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
     const key = link.closest(".ladder").dataset.key;
-    if (key === "material") commit({ material: MATERIALS.find((m) => m.slug === link.dataset.word) ?? null });
-    else if (SURFACE_KEYS.includes(key)) commit({ [key]: link.dataset.word || null });
-    else commit({ [key]: link.dataset.word });
+    commit(withWord(key, link.dataset.word));
+    if (previewing) showVfHud(`@${key} · ${link.textContent.trim()} · kept`);
+  });
+  // With a mouse, resting on a word shows it in the frame before it is kept; leaving the words puts the kept shot back.
+  let previewing = "";
+  const ladders = document.querySelector(".ladders");
+  ladders?.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse" || dragging) return;
+    const link = event.target.closest?.("a[data-word]");
+    if (!link) return;
+    const key = link.closest(".ladder").dataset.key;
+    const id = `${key}:${link.dataset.word}`;
+    if (id === previewing) return;
+    previewing = id;
+    if (link.hasAttribute("aria-current")) { drawShot(shot); showVfHud(`@${key} · ${link.textContent.trim()}`, true); return; }
+    drawShot(withWord(key, link.dataset.word));
+    showVfHud(`@${key} · ${link.textContent.trim()} · click to keep`, true);
+  });
+  ladders?.addEventListener("pointerleave", () => {
+    if (!previewing) return;
+    previewing = "";
+    drawShot(shot);
+    const hud = $("vf-hud");
+    if (hud) hud.hidden = true;
   });
   wireExpr();
+  // On a held device, tipping it swings the lamp as a drag would; pressing tilt again keeps the light there.
+  let tiltFrom = "";
+  mountTilt($("tilt"), {
+    aim: (x, y) => {
+      const lightAt = [(x + 1) / 2, (y + 1) / 2].map((n) => Math.min(1.05, Math.max(-0.05, n)));
+      cancelAnimationFrame(tweenFrame);
+      drawn = geometryOf(shot, SUBJECT_DEPTH, { lightAt });
+      apply(drawn);
+      const { frame } = drawn;
+      tiltFrom = nearestFrom(drawn, frame.x + frame.w * lightAt[0], frame.y + frame.h * lightAt[1]);
+      showVfHud(`@light · from ${tiltFrom}`, true);
+    },
+    keep: () => {
+      if (tiltFrom) { commit({ from: tiltFrom }); showVfHud(`@light · from ${tiltFrom}`); }
+      tiltFrom = "";
+    },
+    stop: () => {
+      tiltFrom = "";
+      const hud = $("vf-hud");
+      if (hud) hud.hidden = true;
+      moveTo(geometryOf(shot));
+    },
+    say: (text, sticky) => showVfHud(`@light · ${text}`, sticky),
+  });
   const subjectInput = $("subject-input");
   document.querySelector(".subject-choices")?.addEventListener("click", (event) => {
     const link = event.target.closest?.("a[data-subject]");

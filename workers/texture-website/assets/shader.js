@@ -82,17 +82,6 @@ export function cssRgb(text, fallback = [0.96, 0.95, 0.92]) {
   if (rgb) return rgb.slice(1, 4).map((n) => Number(n) / 255);
   return fallback;
 }
-
-/**
- * Where a held device points the lamp, as the stage's drag would: tipping it
- * left or right swings the light across (gamma), tipping it toward or away
- * from the reader moves it up and down (beta), around a comfortable reading
- * tilt of 45°. Both come back in -1..1.
- */
-export function tiltVector(beta, gamma, rest = 45) {
-  const clamp = (n) => Math.max(-1, Math.min(1, n));
-  return { x: clamp((Number(gamma) || 0) / 40), y: clamp(((Number(beta) || rest) - rest) / 35) };
-}
 const SCALE_TILES = { macro: 0.72, close: 1.25, "arm's length": 2.05, room: 3.3, far: 5.2 };
 
 const hexToVec3 = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);

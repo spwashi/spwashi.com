@@ -27,15 +27,27 @@ h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 .label .day { color: var(--lime); margin-left: 0.4em; }
 h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing: -0.03em; font-weight: 620; margin: 0; }
 
-/* The shot: the frame first; on a wide screen the prompt and the words beside it. */
+/* The shot: the frame first. On a wider screen its words sit under it, where a hand tunes what it sees,
+   and the take (subject, prompt, copy) stands beside them both, so neither column runs out first. */
 .shot { display: grid; gap: 0.85rem 1.4rem; margin-bottom: 1.75rem; }
 @media (min-width: 62rem) {
   .shot { grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.9fr); align-items: start; }
-  .ladders { grid-column: 1 / -1; }
+  .finder { grid-column: 1; grid-row: 2; }
+  .take { grid-column: 2; grid-row: 2 / span 2; }
+  .ladders { grid-column: 1; grid-row: 3; }
+}
+/* A wide screen with a mouse: the page takes the width it is given, so the frame grows and most ladders are one line. */
+@media (min-width: 90rem) and (hover: hover) and (pointer: fine) {
+  main { max-width: 112rem; padding-inline: 2rem; }
+  .shot { grid-template-columns: minmax(0, 1.65fr) minmax(24rem, 1fr); column-gap: 2rem; }
 }
 .finder { position: relative; margin: 0; }
 .vf-hud { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 4; pointer-events: none; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 8, 15, 0.84); color: var(--ink); font: 600 0.74rem/1.1 var(--mono); letter-spacing: 0.03em; white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
 .vf-hud[hidden] { display: none; }
+/* Tilt: on a held device the lamp follows how it is tipped (workers/lib/tilt.js); shown only where that can work. */
+.tilt-toggle { position: absolute; right: 8px; top: 8px; z-index: 4; min-width: 44px; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 8, 15, 0.78); color: var(--ink); font: 600 0.72rem/1 var(--mono); letter-spacing: 0.06em; }
+.tilt-toggle[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ground); }
+.tilt-toggle[hidden] { display: none; }
 .note { color: var(--muted); font: 0.75rem/1.4 var(--mono); letter-spacing: 0.02em; margin: 0.45rem 0 0; }
 .return-note a { color: var(--lime); text-decoration-color: color-mix(in srgb, var(--lime) 45%, transparent); text-underline-offset: 3px; }
 
@@ -224,6 +236,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 :root[data-still] .label,
 :root[data-still] .note,
 :root[data-still] .vf-hud,
+:root[data-still] .tilt-toggle,
 :root[data-still] .subject-bar,
 :root[data-still] .mj-dock,
 :root[data-still] .slip-actions,
@@ -239,4 +252,5 @@ footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 :root[data-still] .viewfinder .hand { display: none; }
 :root[data-still] main { max-width: 56rem; padding-top: 1.25rem; }
 :root[data-still] .shot { grid-template-columns: 1fr; margin-bottom: 0; }
+:root[data-still] .shot > * { grid-column: 1; grid-row: auto; }
 :root[data-still="pure"] .take { display: none; }

@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LADDERS, STYLE_REFS } from "../src/vocabulary.js";
-import { FRAG_SRC, SHADER_DEFAULTS, STUDY_INGREDIENTS, gradientPhrases, readShaderGradients, stagedScene, studySrcFor, cssRgb, tiltVector } from "../assets/shader.js";
+import { FRAG_SRC, SHADER_DEFAULTS, STUDY_INGREDIENTS, gradientPhrases, readShaderGradients, stagedScene, studySrcFor, cssRgb } from "../assets/shader.js";
 
 const ASSETS = path.dirname(fileURLToPath(new URL("../assets/index.html", import.meta.url)));
 
@@ -61,12 +61,4 @@ test("the stage reads the page's room as the browser resolves it", () => {
   assert.deepEqual(cssRgb("color(srgb 0.96 0.95 0.92)"), [0.96, 0.95, 0.92], "a color-mix() ground, as Chrome gives it");
   assert.deepEqual(cssRgb("transparent"), [0.96, 0.95, 0.92], "anything else reads as the studio's paper");
   assert.match(FRAG_SRC, /uniform vec3 u_ground;/);
-});
-
-test("tilting a held device points the lamp as a drag across the picture would", () => {
-  assert.deepEqual(tiltVector(45, 0), { x: 0, y: 0 }, "held at a reading tilt, the lamp is overhead");
-  assert.equal(tiltVector(45, -40).x, -1, "tipped left, the light comes from the left");
-  assert.equal(tiltVector(45, 90).x, 1, "past the stop it stays at the edge");
-  assert.ok(tiltVector(80, 0).y > 0 && tiltVector(10, 0).y < 0, "tipped toward and away, it moves down and up");
-  assert.deepEqual(tiltVector(null, null), { x: 0, y: 0 }, "a sensor with no reading leaves the lamp where it is");
 });

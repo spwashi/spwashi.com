@@ -31,6 +31,7 @@ const SHARED_ASSET_FILES = [
   ['clean-still.css', 'clean-still.css'],
   ['slot-scrub.js', 'slot-scrub.js'],
   ['slot-scrub.css', 'slot-scrub.css'],
+  ['tilt.js', 'tilt.js'],
   ['hold.js', 'lib/hold.js'],
   ['near-word.js', 'lib/near-word.js'],
 ];

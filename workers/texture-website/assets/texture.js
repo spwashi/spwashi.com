@@ -5,7 +5,8 @@ import { DAY_KEYS, MODE_KEYS, daily, dayNumber, isoOf, laddersFor, lightFromVect
 import { craftFor, craftGradients, craftValues } from "/craft.js";
 import { deleteStudy, exportStudy, listStudies, prepareStudy, saveStudy } from "/study-library.js";
 import { buildFilterMarkup } from "/filters.js";
-import { SHADER_DEFAULTS, STUDY_INGREDIENTS, createStageShader, gradientPhrases, readShaderGradients, stagedScene, studySrcFor, tiltVector } from "/shader.js";
+import { SHADER_DEFAULTS, STUDY_INGREDIENTS, createStageShader, gradientPhrases, readShaderGradients, stagedScene, studySrcFor } from "/shader.js";
+import { mountTilt } from "/tilt.js";
 import { nearWord, readNote } from "/lib/near-word.js";
 import { attachPinch, wasPinch } from "/pinch.js";
 import { hasSetRing, mountSetRing, openSetRing, spw64 } from "/set-ring.js";
@@ -1517,49 +1518,22 @@ async function main() {
   }
   // On a device that knows how it is held, tilting it moves the lamp the way a
   // drag across the picture does; pressing tilt again keeps the light there.
-  const tiltToggle = $(".tilt-toggle");
-  if (tiltToggle && "DeviceOrientationEvent" in window && window.matchMedia("(pointer: coarse)").matches) tiltToggle.hidden = false;
-  let tilting = null;
-  const onTilt = (event) => {
-    if (!tilting || (event.beta == null && event.gamma == null)) return;
-    tilting.at = tiltVector(event.beta, event.gamma);
-    if (tilting.frame) return;
-    tilting.frame = requestAnimationFrame(() => {
-      if (!tilting) return;
-      tilting.frame = 0;
-      tilting.hit = aimLamp((tilting.at.x + 1) / 2, (tilting.at.y + 1) / 2);
-    });
-  };
-  const stopTilt = (keep) => {
-    if (!tilting) return;
-    window.removeEventListener("deviceorientation", onTilt);
-    cancelAnimationFrame(tilting.frame);
-    const { hit } = tilting;
-    tilting = null;
-    tiltToggle?.setAttribute("aria-pressed", "false");
-    stageGl?.setLiveLamp(null);
-    if (stageHud) stageHud.hidden = true;
-    if (!keep || !hit) return;
-    url.searchParams.set("from", hit.from);
-    history.replaceState(null, "", url);
-    render();
-    showStageHud(`@light · ${vocab.lightFrom[hit.from]?.says ?? hit.from}`);
-  };
-  tiltToggle?.addEventListener("click", async () => {
-    if (tilting) { stopTilt(true); return; }
-    // Some browsers ask the reader first, and only from a press like this one.
-    const ask = window.DeviceOrientationEvent?.requestPermission;
-    if (typeof ask === "function") {
-      let answer = "denied";
-      try { answer = await ask.call(window.DeviceOrientationEvent); } catch { /* treated as a no */ }
-      if (answer !== "granted") { showStageHud("@light · tilt was not allowed; drag the picture instead"); return; }
-    }
-    tilting = { frame: 0, hit: null, at: null };
-    tiltToggle.setAttribute("aria-pressed", "true");
-    showStageHud("@light · tilt to move the lamp · press tilt to keep it", true);
-    window.addEventListener("deviceorientation", onTilt);
+  let tiltHit = null;
+  mountTilt($(".tilt-toggle"), {
+    aim: (x, y) => { tiltHit = aimLamp((x + 1) / 2, (y + 1) / 2); },
+    keep: () => {
+      stageGl?.setLiveLamp(null);
+      if (stageHud) stageHud.hidden = true;
+      if (!tiltHit) return;
+      url.searchParams.set("from", tiltHit.from);
+      history.replaceState(null, "", url);
+      render();
+      showStageHud(`@light · ${vocab.lightFrom[tiltHit.from]?.says ?? tiltHit.from}`);
+      tiltHit = null;
+    },
+    stop: () => { tiltHit = null; stageGl?.setLiveLamp(null); if (stageHud) stageHud.hidden = true; },
+    say: (text, sticky) => showStageHud(`@light · ${text}`, sticky),
   });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stopTilt(false); });
   stageEl?.addEventListener("dblclick", (event) => {
     if (stageEl.classList.contains("split") || event.target.closest?.(".split-handle, .tilt-toggle")) return;
     if (url.searchParams.has("from")) {
