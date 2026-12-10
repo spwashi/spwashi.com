@@ -38,7 +38,8 @@ export function heldWordsFor(ingredients, operatorType, { limit = HELD_LIMIT, al
   if (!operatorType) return [];
   const seen = new Set(already.map((word) => String(word).trim()).filter(Boolean));
   return [...(ingredients || [])]
-    .filter((item) => item && typeOf(item.operator) === operatorType)
+    // A private ingredient (a kept care handle) stays out of Home's lines.
+    .filter((item) => item && !item.private && typeOf(item.operator) === operatorType)
     .sort((a, b) => (b.capturedAt || 0) - (a.capturedAt || 0))
     .map((item) => {
       const word = String(item.operand || item.label || item.expression || '').trim();

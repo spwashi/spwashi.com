@@ -85,7 +85,9 @@ export function composeCareHandle(choice = {}) {
   return { prefix: practice.prefix, operator: practice.operator, practice: practiceId, witness: witnessId, expression, sentence, name };
 }
 
-export const CARE_ORIGIN = 'care-handle';
+import { CARE_ORIGIN, createCareArc } from './care-arc.js';
+
+export { CARE_ORIGIN };
 const DECK_SIZE = 9;
 
 /**
@@ -99,15 +101,21 @@ export function readCareDeck(search = '') {
 }
 
 /**
- * The handles a person kept here, oldest first: the arc so far.
- * @param {Array<{ expression?: string, origin?: string, capturedAt?: number }>} ingredients
+ * The arc as it reads: kept steps from the durable record, oldest first,
+ * then any this browser would not save, marked as held for this visit.
  */
-export function careArc(ingredients = []) {
-  return ingredients
-    .filter((item) => item?.origin === CARE_ORIGIN && item.expression)
-    .sort((a, b) => (a.capturedAt || 0) - (b.capturedAt || 0))
-    .map((item) => item.expression);
+export function arcSteps(records = [], unsaved = []) {
+  return [
+    ...[...records].sort((a, b) => a.keptAt - b.keptAt).map((r) => ({ ...r, saved: true })),
+    ...unsaved.map((r) => ({ ...r, saved: false })),
+  ];
 }
+
+const ARC_NOTES = Object.freeze({
+  unavailable: 'This browser is not saving, so these stay only until you leave the page.',
+  unwritable: 'This browser would not save that one, so it stays only until you leave the page.',
+  unreadable: 'Kept handles here could not be read, so nothing was changed. .let go clears them.',
+});
 
 function fillChoices(fieldset, name, words, { keepEmpty = false } = {}) {
   const box = fieldset?.querySelector('.care-handle__choices');
@@ -165,6 +173,7 @@ export function initCareHandle(ctx = {}) {
   const arc = {
     box: host.querySelector('[data-care-handle-arc]'),
     steps: host.querySelector('[data-care-handle-steps]'),
+    note: host.querySelector('[data-care-handle-arc-note]'),
   };
   const deck = readCareDeck(globalThis.location?.search || '');
   const fieldsets = form.querySelectorAll('fieldset');
@@ -173,53 +182,126 @@ export function initCareHandle(ctx = {}) {
   const deckNote = host.parentElement?.querySelector('[data-care-handle-deck]');
   if (brought && deckNote) deckNote.hidden = false;
 
-  let current = composeCareHandle(readChoice(form));
-  let store = null;
+  let choice = readChoice(form);
+  let current = composeCareHandle(choice);
+  let cauldronModule = null;
   let keptTimer = 0;
-  const cauldron = async () => (store ||= await import('/public/js/interface/composition.js'));
+  const unsaved = [];
+  const ledger = createCareArc();
+  const cauldron = async () => (cauldronModule ||= await import('/public/js/interface/composition.js'));
 
-  const showArc = async () => {
+  const chip = (text, label, data) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'spw-chip';
+    button.textContent = text;
+    button.setAttribute('aria-label', label);
+    Object.assign(button.dataset, data);
+    return button;
+  };
+
+  const showArc = (reason = '') => {
     if (!arc.box || !arc.steps) return;
-    const steps = careArc((await cauldron()).getIngredients());
-    arc.steps.replaceChildren(...steps.map((expression) => {
+    const read = ledger.read();
+    const steps = arcSteps(read.records, unsaved);
+    arc.steps.replaceChildren(...steps.map((step, index) => {
       const li = document.createElement('li');
       const code = document.createElement('code');
-      code.textContent = expression;
+      code.textContent = step.source;
       li.append(code);
+      if (step.saved) {
+        li.append(' ',
+          chip('=correct', `Change step ${index + 1} to the handle above`, { careArcCorrect: step.id }),
+          ' ',
+          chip('.forget', `Forget step ${index + 1}`, { careArcForget: step.id }));
+      }
       return li;
     }));
-    arc.box.hidden = steps.length === 0;
+    const why = reason || (!read.ok ? read.reason : '') || (unsaved.length ? 'unwritable' : '');
+    if (arc.note) {
+      arc.note.textContent = ARC_NOTES[why] || '';
+      arc.note.hidden = !ARC_NOTES[why];
+    }
+    arc.box.hidden = steps.length === 0 && !ARC_NOTES[why];
+  };
+
+  /* The cauldron is the working set: a kept handle joins it too, marked
+     private so pages that print cauldron words (Home's seat lines) leave it
+     out. Trimming there never touches the arc. */
+  const holdInCauldron = async () => {
+    try {
+      const { addIngredient } = await cauldron();
+      addIngredient({
+        expression: current.expression,
+        label: current.sentence,
+        operator: current.operator,
+        origin: CARE_ORIGIN,
+        originLabel: 'care',
+        private: true,
+        capturedAt: Date.now(),
+      });
+    } catch { /* the arc already holds it */ }
+  };
+
+  const releaseFromCauldron = async (sources) => {
+    try {
+      const { getIngredients, removeIngredient } = await cauldron();
+      const stillKept = new Set(ledger.read().records.map((r) => r.source));
+      const items = getIngredients();
+      for (let i = items.length - 1; i >= 0; i -= 1) {
+        const item = items[i];
+        if (item?.origin === CARE_ORIGIN && sources.has(item.expression) && !stillKept.has(item.expression)) removeIngredient(i);
+      }
+    } catch { /* nothing to release */ }
   };
 
   const keep = async (button) => {
-    const { addIngredient } = await cauldron();
-    addIngredient({
-      expression: current.expression,
-      label: current.sentence,
-      operator: current.operator,
-      origin: CARE_ORIGIN,
-      originLabel: 'care',
-      capturedAt: Date.now(),
-    });
-    await showArc();
+    const result = ledger.keep({ source: current.expression, line: current.sentence, choice, from: { deck: Boolean(brought) } });
+    if (!result.ok && result.reason !== 'empty' && result.reason !== 'unreadable') unsaved.push({ ...result.record, id: `unsaved-${unsaved.length}` });
+    showArc(result.ok ? '' : result.reason);
+    if (result.ok || result.reason !== 'unreadable') await holdInCauldron();
     const label = button.dataset.label || button.textContent;
     button.dataset.label = label;
-    button.textContent = 'kept';
+    button.textContent = result.ok ? 'kept' : 'not saved';
     globalThis.clearTimeout(keptTimer);
     keptTimer = globalThis.setTimeout(() => { button.textContent = label; }, 1600);
   };
 
-  const letGo = async () => {
-    const { getIngredients, removeIngredient } = await cauldron();
-    const items = getIngredients();
-    for (let i = items.length - 1; i >= 0; i -= 1) {
-      if (items[i]?.origin === CARE_ORIGIN) removeIngredient(i);
+  const forget = async (id) => {
+    const before = ledger.read().records.find((r) => r.id === id);
+    const result = ledger.forget(id);
+    showArc(result.ok ? '' : result.reason);
+    if (result.ok && before) await releaseFromCauldron(new Set([before.source]));
+  };
+
+  const correct = async (id) => {
+    const before = ledger.read().records.find((r) => r.id === id);
+    const result = ledger.correct(id, { source: current.expression, line: current.sentence, choice });
+    showArc(result.ok ? '' : result.reason);
+    if (result.ok && before && before.source !== current.expression) {
+      await releaseFromCauldron(new Set([before.source]));
+      await holdInCauldron();
     }
-    await showArc();
+  };
+
+  const letGo = async () => {
+    unsaved.length = 0;
+    const result = ledger.clear();
+    showArc(result.ok ? '' : result.reason);
+    if (result.ok) {
+      try {
+        const { getIngredients, removeIngredient } = await cauldron();
+        const items = getIngredients();
+        for (let i = items.length - 1; i >= 0; i -= 1) {
+          if (items[i]?.origin === CARE_ORIGIN) removeIngredient(i);
+        }
+      } catch { /* nothing to release */ }
+    }
   };
 
   const render = () => {
-    current = composeCareHandle(readChoice(form));
+    choice = readChoice(form);
+    current = composeCareHandle(choice);
     if (out.prefix) {
       out.prefix.textContent = current.prefix;
       out.prefix.dataset.spwOperator = current.operator;
@@ -240,6 +322,10 @@ export function initCareHandle(ctx = {}) {
   host.addEventListener('click', (event) => {
     if (event.target.closest?.('[data-care-handle-keep]')) { keep(event.target.closest('[data-care-handle-keep]')); return; }
     if (event.target.closest?.('[data-care-handle-letgo]')) { letGo(); return; }
+    const forgetting = event.target.closest?.('[data-care-arc-forget]');
+    if (forgetting) { forget(forgetting.dataset.careArcForget); return; }
+    const correcting = event.target.closest?.('[data-care-arc-correct]');
+    if (correcting) { correct(correcting.dataset.careArcCorrect); return; }
     const button = event.target.closest?.('[data-care-handle-copy]');
     if (!button) return;
     const which = button.dataset.careHandleCopy;
@@ -250,7 +336,10 @@ export function initCareHandle(ctx = {}) {
   }, { signal });
 
   render();
-  if (arc.box && (globalThis.localStorage?.getItem('spw-cauldron') || '').includes(CARE_ORIGIN)) showArc();
+  if (arc.box) {
+    ledger.migrate();
+    showArc();
+  }
   return () => abort.abort();
 }
 

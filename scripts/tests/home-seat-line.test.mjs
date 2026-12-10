@@ -20,6 +20,14 @@ describe('home seat line', () => {
     assert.equal(words[0].route, '/play/rpg-wednesday/');
   });
 
+  it('leaves a private ingredient (a kept care handle) off Home', () => {
+    const words = heldWordsFor([
+      held('~', 'wonder', 1, '/topics/#field'),
+      { ...held('~', 'tired', 2, '/care/#name-it'), private: true },
+    ], 'potential');
+    assert.deepEqual(words.map((w) => `${w.sigil}${w.word}`), ['~wonder']);
+  });
+
   it('holds a word once, caps the container, and leaves an unknown origin unlinked', () => {
     const words = heldWordsFor([
       held('.', 'craft', 5), held('.', 'craft', 4), held('.', 'ground', 3), held('.', 'recipe', 2), held('.', 'soil', 1),

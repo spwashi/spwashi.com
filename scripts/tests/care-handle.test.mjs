@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { CARE_ORIGIN, CARE_PRACTICES, careArc, composeCareHandle, handlePart, namePart, readCareDeck } from '../../public/js/modules/services/care-handle.js';
+import { CARE_PRACTICES, arcSteps, composeCareHandle, handlePart, namePart, readCareDeck } from '../../public/js/modules/services/care-handle.js';
 
 describe('care handle', () => {
   it('rests on unsure, noticed, for myself', () => {
@@ -46,13 +46,16 @@ describe('care handle', () => {
     assert.equal(composeCareHandle({ state: 'The Star', toward: 'rest' }).expression, '?the_star[notice]{rest}<myself>');
   });
 
-  it('reads kept handles as an arc, oldest first, and ignores other ingredients', () => {
-    const arc = careArc([
-      { expression: '.rested[rest]<myself>', origin: CARE_ORIGIN, capturedAt: 3 },
-      { expression: '#>garden', origin: 'brace', capturedAt: 2 },
-      { expression: '?unsure[notice]<myself>', origin: CARE_ORIGIN, capturedAt: 1 },
+  it('reads the arc from kept records, oldest first, then the unsaved ones', () => {
+    const steps = arcSteps([
+      { id: 'b', source: '.rested[rest]<myself>', keptAt: 3 },
+      { id: 'a', source: '?unsure[notice]<myself>', keptAt: 1 },
+    ], [{ id: 'unsaved-0', source: '!tired[practice]<myself>', keptAt: 9 }]);
+    assert.deepEqual(steps.map((s) => [s.source, s.saved]), [
+      ['?unsure[notice]<myself>', true],
+      ['.rested[rest]<myself>', true],
+      ['!tired[practice]<myself>', false],
     ]);
-    assert.deepEqual(arc, ['?unsure[notice]<myself>', '.rested[rest]<myself>']);
-    assert.deepEqual(careArc(), []);
+    assert.deepEqual(arcSteps(), []);
   });
 });
