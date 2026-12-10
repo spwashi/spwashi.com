@@ -1,23 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Render with rsvg-convert at 32, 96, 180, 192 and 512.
-       The same full-bleed composition serves the 512px maskable icon. -->
+  <!-- Threshold: a recessed face and wheat reticle. The frame and reticle
+       fit the maskable safe circle. Render at 32, 96, 180, 192 and 512. -->
   <defs>
-    <radialGradient id="ground" cx="24%" cy="15%" r="90%">
-      <stop stop-color="#7d3b33"/>
-      <stop offset="1" stop-color="#331013"/>
-    </radialGradient>
-    <linearGradient id="tile" x2=".5" y2="1">
-      <stop stop-color="#a69a8d"/>
-      <stop offset="1" stop-color="#645953"/>
+    <linearGradient id="housing" x2=".85" y2="1">
+      <stop stop-color="#562221"/>
+      <stop offset="1" stop-color="#411717"/>
     </linearGradient>
-    <linearGradient id="ink" x2=".4" y2="1">
-      <stop stop-color="#fff3d4"/>
-      <stop offset="1" stop-color="#edc588"/>
+    <linearGradient id="face" x2=".6" y2="1">
+      <stop stop-color="#777775"/>
+      <stop offset="1" stop-color="#626361"/>
     </linearGradient>
+    <linearGradient id="seam" x2=".75" y2="1">
+      <stop stop-color="#8a8985"/>
+      <stop offset="1" stop-color="#484644"/>
+    </linearGradient>
+    <linearGradient id="wheat" x2=".7" y2="1">
+      <stop stop-color="#ffeac2"/>
+      <stop offset="1" stop-color="#eed0a0"/>
+    </linearGradient>
+    <g id="reticle" fill="none" stroke-width="24" stroke-linecap="round">
+      <rect x="147" y="147" width="218" height="218" rx="34"/>
+      <path d="M220 256h72m-36-36v72"/>
+    </g>
   </defs>
-  <rect width="512" height="512" fill="url(#ground)"/>
-  <rect x="114" y="124" width="284" height="284" rx="54" fill="#39181a"/>
-  <rect x="114" y="114" width="284" height="284" rx="54" fill="url(#tile)" stroke="#d9bc9c" stroke-width="6"/>
-  <rect x="152" y="152" width="208" height="208" rx="36" fill="#5a4239" stroke="url(#ink)" stroke-width="24"/>
-  <path d="M213 256h86m-43-43v86" fill="none" stroke="url(#ink)" stroke-width="24" stroke-linecap="round"/>
+  <rect width="512" height="512" fill="url(#housing)"/>
+  <rect x="61" y="64" width="390" height="390" rx="50" fill="#311415"/>
+  <rect x="63" y="63" width="386" height="386" rx="48" fill="url(#face)" stroke="url(#seam)" stroke-width="2"/>
+  <use href="#reticle" transform="translate(0 3)" stroke="#211815" opacity=".25"/>
+  <use href="#reticle" stroke="url(#wheat)"/>
 </svg>

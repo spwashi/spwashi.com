@@ -147,6 +147,10 @@ Quest adds [Garden line](https://spw.quest/?example=garden-line#try) and [Garden
 
 The Factshift app source adds an opt-in right-edge scrub for Axis inertia in Feel. It previews four settings for held lines and applies the selected value on release through the matching button. The checked-in worker snapshot has its own release pin.
 
+### Factshift launcher geometry (2026-12-10)
+
+Threshold restores the archived square frame and the centered wheat reticle. The ImageGen study informed the recessed gray face and shallow relief. The launcher and favicon come from the same deterministic SVG. The node-and-link study remains in Logo Studio as an illustration of the canvas.
+
 ## Four-leg round-trip sequence (2026-11-26)
 
 Full architecture: [ecosystem-roundtrip-architecture](../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw) and [ecosystem-planes-pivots-ontologies](../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw). Improvements now sequence explicitly around all four legs so no host invents a fifth copy of a shared law:
