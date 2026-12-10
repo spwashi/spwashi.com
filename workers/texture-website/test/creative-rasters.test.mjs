@@ -1,26 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { inflateSync } from "node:zlib";
 import { MATERIALS } from "../src/vocabulary.js";
 import { materialPng, TILE } from "../src/raster.js";
-
-function indexes(png) {
-  const idat = [];
-  for (let offset = 8; offset < png.length;) {
-    const length = png.readUInt32BE(offset);
-    if (png.toString("ascii", offset + 4, offset + 8) === "IDAT") {
-      idat.push(png.subarray(offset + 8, offset + 8 + length));
-    }
-    offset += length + 12;
-  }
-  const rows = inflateSync(Buffer.concat(idat));
-  const stride = 1 + TILE / 2;
-  return (x, y) => {
-    const byte = rows[y * stride + 1 + Math.floor(x / 2)];
-    return x % 2 ? byte & 15 : byte >> 4;
-  };
-}
+import { indexes, sameImage } from "./png.mjs";
 
 const CREATIVE_SLUGS = [
   "kintsugi",
@@ -48,9 +31,9 @@ for (const slug of CREATIVE_SLUGS) {
     assert.ok(material, `material ${slug} exists in vocabulary`);
     const output = materialPng(material);
     assert.ok(output.length < 40 * 1024, `${slug}.png is ${output.length} bytes (< 40 KiB)`);
-    assert.deepEqual(output, readFileSync(new URL(`../assets/${slug}.png`, import.meta.url)));
+    assert.ok(sameImage(output, readFileSync(new URL(`../assets/${slug}.png`, import.meta.url))), `${slug}.png holds the image raster.js draws`);
 
-    const pixel = indexes(output);
+    const pixel = indexes(output, TILE);
     let seam = 0;
     let interior = 0;
     for (let i = 0; i < TILE; i += 1) {

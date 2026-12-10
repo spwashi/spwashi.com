@@ -275,8 +275,14 @@ async function main() {
     kinshipRows.push(`  ${`doors (${doorCount})`.padEnd(22)} carried by site-hub-next/carry-doors.mjs (http, carry)`);
   }
 
-  for (const dir of ['workers/autonomous-feedback/test', 'workers/spw-quest/test', 'workers/site-hub-next/test', 'workers/factshift-center/test', 'workers/smut-today/test', 'workers/wap-mom/test', 'workers/texture-website/test', 'workers/attention-productions/test', 'workers/mutex-buzz/test', 'workers/tealstripesvibes/test']) {
-    run(['--test', ...testFiles(dir)]);
+  // Every worker with a test folder, so a new one is not left out; a test that
+  // hangs fails at the timeout instead of stalling the gate.
+  const testDirs = readdirSync(path.join(ROOT, 'workers'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(path.join(ROOT, 'workers', entry.name, 'test')))
+    .map((entry) => `workers/${entry.name}/test`)
+    .sort();
+  for (const dir of testDirs) {
+    run(['--test', '--test-timeout=60000', ...testFiles(dir)]);
   }
   const serving = ['files', 'mixed', 'script'].map((tier) => `${servingCount[tier] ?? 0} ${tier}`).join(', ');
   console.log(`[check:workers] kinship:\n${kinshipRows.join('\n')}`);

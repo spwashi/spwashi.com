@@ -1,34 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { inflateSync } from 'node:zlib';
 import { MATERIALS } from '../src/vocabulary.js';
 import { materialPng, TILE } from '../src/raster.js';
-
-function indexes(png) {
-  const idat = [];
-  for (let offset = 8; offset < png.length;) {
-    const length = png.readUInt32BE(offset);
-    if (png.toString('ascii', offset + 4, offset + 8) === 'IDAT') {
-      idat.push(png.subarray(offset + 8, offset + 8 + length));
-    }
-    offset += length + 12;
-  }
-  const rows = inflateSync(Buffer.concat(idat));
-  const stride = 1 + TILE / 2;
-  return (x, y) => {
-    const byte = rows[y * stride + 1 + Math.floor(x / 2)];
-    return x % 2 ? byte & 15 : byte >> 4;
-  };
-}
+import { indexes, sameImage } from './png.mjs';
 
 for (const slug of ['terrazzo', 'salt-bloom', 'ink-tide', 'caustic-ripples']) {
   test(`${slug} is deterministic and its wrapped edges stay continuous`, () => {
     const material = MATERIALS.find((item) => item.slug === slug);
     assert.ok(material);
     const output = materialPng(material);
-    assert.deepEqual(output, readFileSync(new URL(`../assets/${slug}.png`, import.meta.url)));
-    const pixel = indexes(output);
+    assert.ok(sameImage(output, readFileSync(new URL(`../assets/${slug}.png`, import.meta.url))), `${slug}.png holds the image raster.js draws`);
+    const pixel = indexes(output, TILE);
     let seam = 0;
     let interior = 0;
     for (let i = 0; i < TILE; i += 1) {
