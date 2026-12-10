@@ -689,9 +689,9 @@
       "line": "sticker[motif]{theme.pressure}"
     },
     {
-      "id": "r-627e3746",
+      "id": "r-ebd04770",
       "source": "routes",
-      "line": "studio[entry]{language, material, story}<explore>"
+      "line": "studio[entry]{visual, story, web, language, practice}<explore>"
     },
     {
       "id": "r-92e7eea0",

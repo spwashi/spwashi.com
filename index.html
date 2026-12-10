@@ -129,6 +129,12 @@
                     </p>
                 </hgroup>
 
+                <nav class="frame-operators" aria-label="Studio paths">
+                    <a class="spw-chip" href="#home-folios" data-spw-operator="value">Explore the work</a>
+                    <a class="spw-chip" href="/services/#compose-a-bundle" data-spw-operator="action">Make something</a>
+                    <a class="spw-chip" href="/now/" data-spw-operator="perspective">Current issue</a>
+                </nav>
+
                 <div class="home-opening-studies" role="group" aria-label="A folio and a material study">
                 <a class="home-folio-preview" href="/design/folios/october-2026/#folio-1020-12">
                     <figure>
@@ -155,19 +161,40 @@
                 </a>
                 </div>
 
+                <h2 id="home-compositions-title">Studio compositions</h2>
+                <nav class="home-quick-start" aria-labelledby="home-compositions-title" data-spw-semantic-expression="studio[entry]{visual, story, web, language, practice}&lt;explore&gt;">
+                    <p>
+                        <strong>Give a world its look</strong>
+                        <span>Build an identity from texture, light, and color for print, profiles, or a live room.</span>
+                        <span class="home-quick-start__links"><a href="https://texture.website/">Texture ↗</a><a href="https://attention.productions/">Light ↗</a><a href="https://tealstripesvibes.com/">Color ↗</a><a href="/services/ecosystem/#event-themes">Explore theme kits</a></span>
+                    </p>
+                    <p>
+                        <strong>Give a story its home</strong>
+                        <span>Give a serial a cover, chapter pages, and a place readers can return to.</span>
+                        <span class="home-quick-start__links"><a href="https://lore.land/">Read Lore Land ↗</a><a href="/services/creator/#series-home">Plan a series home</a></span>
+                    </p>
+                    <p>
+                        <strong>Make a system readable</strong>
+                        <span>Build a site or improve a codebase so the next person can inspect, use, and maintain it.</span>
+                        <span class="home-quick-start__links"><a href="/about/website/#engineering-register">See how this site works</a><a href="/services/systems/#web">Explore web services</a></span>
+                    </p>
+                    <p>
+                        <strong>Give a thought its shape</strong>
+                        <span>Use notation and a spatial canvas to frame a question and explore its parts.</span>
+                        <span class="home-quick-start__links"><a href="https://spw.quest/">Try Spw ↗</a><a href="https://factshift.center/">Open the canvas ↗</a><a href="/contact/?subject=spw-tools">Discuss a language tool</a></span>
+                    </p>
+                    <p>
+                        <strong>Develop a shared practice</strong>
+                        <span>Work toward the 13th and 26th closes with a cohort, or get a focused review before release.</span>
+                        <span class="home-quick-start__links"><a href="/curriculum/">Browse the curriculum</a><a href="/services/#cohort-bundle">Explore cohort work</a></span>
+                    </p>
+                </nav>
                 <p id="home-frame-note" data-spw-textual-role="lede" data-spw-copy-unit="home.hook.lede" data-spw-semantic-expression="spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;">
                     <span id="home-lede-atlas" data-spw-copy-unit="home.hook.lede.atlas">I make tools, images, and laminated folios that give ideas room to grow.</span>
-                    <span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="home-seed-expression" title="Click to inspect or edit">spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;</span>
                     <span id="home-lede-traditions" data-spw-copy-unit="home.hook.lede.traditions">Spw is a language for holding a thought in a form you can explore, change, and carry.</span>
                     <span id="home-lede-rooms" data-spw-copy-unit="home.hook.lede.rooms">Start with a thought, a material, or a character; follow it into another form.</span>
                 </p>
-                <nav class="home-quick-start" aria-label="Explore the studio" data-spw-semantic-expression="studio[entry]{language, material, story}&lt;explore&gt;">
-                    <p><strong>Give a thought a shape</strong><span>Write a Spw expression, then move its pieces in space.</span><span class="home-quick-start__links"><a href="https://spw.quest/">Explore Spw ↗</a><a href="https://factshift.center/">Open the canvas ↗</a></span></p>
-                    <p><strong>Find a material mood</strong><span>Bring texture, light, and color into an image.</span><span class="home-quick-start__links"><a href="https://texture.website/">Texture ↗</a><a href="https://attention.productions/">Composition ↗</a><a href="https://tealstripesvibes.com/">Color ↗</a></span></p>
-                    <p><strong>Make a world to keep</strong><span>Meet a story, or browse the folios that grow alongside it.</span><span class="home-quick-start__links"><a href="https://lore.land/">Lore.Land ↗</a><a href="/design/folios/">Folio shelf →</a></span></p>
-                </nav>
-                <p class="hook-invitation">What kind of snack would you be? <a href="/tools/character-sheet/#builder-form">Turn a few answers into a character and prompt &rarr;</a></p>
-                <p class="hook-invitation">Find a piece on the <a href="/design/folios/#collect-a-folio">folio worktable</a> · ask about a laminated folio, with guide prices around $8–$14. Or start a <a href="/services/creator/#pfp-drops">profile picture, banner, or visual direction</a>.</p>
+                <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="home-seed-expression" title="Click to inspect or edit">spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;</span></p>
                 <form class="spw-paste" id="home-paste" action="/tools/spw-parser/" method="get" data-paste-open="page" aria-labelledby="home-paste-label" data-spw-bare-spw="enhance">
                     <label class="spw-paste__title" id="home-paste-label" for="home-paste-source"><strong>Live seed · edit any line:</strong> This page, written in Spw. Tweak a line, inspect it in the split-pane parser, or open it as a visual canvas.</label>
                     <textarea class="spw-paste__field" id="home-paste-source" name="spw_source" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off">#&gt;home_frame
@@ -186,6 +213,8 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                     <div class="spw-paste__out" data-paste-out aria-live="polite"></div>
                 </form>
+                <p class="hook-invitation">What kind of snack would you be? <a href="/tools/character-sheet/#builder-form">Turn a few answers into a character and prompt &rarr;</a></p>
+                <p class="hook-invitation">Find a piece on the <a href="/design/folios/#collect-a-folio">folio worktable</a> · ask about a laminated folio, with guide prices around $8–$14. Or start a <a href="/services/creator/#pfp-drops">profile picture, banner, or visual direction</a>.</p>
                 <p class="home-hero-note" id="home-note" data-spw-textual-role="note" data-spw-copy-unit="home.hook.note" data-spw-semantic-expression="~prompt{ inspect; prime; rehearse }&lt;workbench&gt;">
                     <span id="home-note-terms" data-spw-copy-unit="home.hook.note.terms">Underlined terms are <a href="#living-concepts" class="spw-living-term" data-spw-living-term data-spw-concept="living-concepts" data-spw-cauldron-candidate="true">living concepts</a> — tap to inspect, press-and-hold to carry between rooms.</span>
                     <span id="home-note-atlas" data-spw-copy-unit="home.hook.note.atlas"><a href="#living-concepts">Jump to the atlas</a>.</span>
@@ -222,8 +251,8 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <div class="home-hook-pack" data-spw-pack-regions>
                     <div class="home-working-view" data-spw-feature="home-perspective-lens" data-spw-pack-region="context">
                         <div class="home-working-view__intro">
-                            <strong>Pick a working lens</strong>
-                            <span>Each seat leans the page a different way. Cards stay unless you hide the others.</span>
+                            <strong>Read through a working lens</strong>
+                            <span>Give parts of the atlas more emphasis. Other cards stay visible unless you hide them.</span>
                             <button class="spw-chip spw-lens-filter-toggle" type="button" hidden data-spw-lens-filter-toggle data-spw-operator="probe" aria-pressed="false" title="Hide other cards that do not match this lens. The choice stays with you.">Hide other cards</button>
                         </div>
                         <div class="mode-switch" role="group" aria-label="Choose a working view" data-spw-operator="mode" data-spw-kind="lens" data-spw-lens-track="grid" data-spw-lens-chrome="silent operator" data-spw-semantic-expression="home[reading]{open.sit}">
