@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { editDistance, measureOf, nearWord, readNote } from "../../lib/near-word.js";
 import { LADDERS, NEAR } from "../src/vocabulary.js";
-import { SURFACE, promptOf, readShot, spwOf, textureHrefOf, textureReturnOf } from "../src/compose.js";
+import { SURFACE, promptOf, readShot, restingSubject, spwOf, textureHrefOf, textureReturnOf } from "../src/compose.js";
 import { LADDERS as TEXTURE_LADDERS, NEAR as TEXTURE_NEAR } from "../../texture-website/src/vocabulary.js";
 import { laddersFor } from "../../texture-website/assets/daily.js";
 
@@ -145,7 +145,7 @@ test("a sender's missing value is no word: undefined, null and NaN read as absen
   const shot = readShot("/undefined", "?shot=undefined&light=null&lens=NaN&wear=undefined&palette=null", "2026-11-27");
   assert.equal(shot.read.length, 0, "nothing to say about a missing value");
   assert.equal(shot.named, false, "the day's shot, as if nothing were asked");
-  assert.equal(shot.subject, "a laminated folio");
+  assert.equal(shot.subject, restingSubject("2026-11-27"), "no subject: the day's open one");
   assert.equal(shot.wear, null);
   assert.equal(shot.palette, null);
   assert.equal(nearWord("undefined", ["undefined"]), null);

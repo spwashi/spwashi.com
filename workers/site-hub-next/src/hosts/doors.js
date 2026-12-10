@@ -114,6 +114,6 @@ export function renderDoor(host) {
     <h1>${escapeHtml(door.title)}</h1>
     <p class="lede">${escapeHtml(door.job)}</p>
     <p class="actions"><a class="primary" href="${escapeHtml(door.href)}">${escapeHtml(door.cta)}</a></p>
-    <footer><p>Nearby: ${neighborLine(door.neighbors)}</p></footer>`,
+    <footer><p>Nearby: ${neighborLine(door.neighbors, host)}</p></footer>`,
   });
 }

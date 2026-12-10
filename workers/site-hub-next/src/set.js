@@ -95,11 +95,16 @@ const PAGE_STYLE = `
   footer { margin-top: 2rem; color: var(--muted); font-size: .92rem; }
 `;
 
-export function neighborLine(ids) {
+/** The hosts that read ?via= (where a visitor came from) and frame the visit by it. */
+const READS_VIA = new Set(["attention.productions"]);
+
+/** The nearby line: each neighbour linked; a host that reads ?via= is told which page the link was on. */
+export function neighborLine(ids, via = "") {
   return ids
     .map((id) => {
       const product = productById(id);
-      return `<a href="${escapeHtml(product.href)}">${escapeHtml(product.title)}</a>`;
+      const href = via && READS_VIA.has(product.host) ? `${product.href}?via=${encodeURIComponent(via)}` : product.href;
+      return `<a href="${escapeHtml(href)}">${escapeHtml(product.title)}</a>`;
     })
     .join(" · ");
 }

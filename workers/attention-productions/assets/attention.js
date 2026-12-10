@@ -3,8 +3,8 @@
 // carried from src/ by carry.mjs. With scripts off the page shows its first
 // shot and its links still lead to each word's address.
 import { readNote } from "/lib/near-word.js";
-import { FIRST_SHOT, SUBJECT_DEPTH, addressOf, beatHrefOf, canvasHrefOf, dayShot, expressionHtml, stepKey, stepShot, cornersOf, geometryOf, nearestFocus, nearestFrom, nearestSheet, promptOf, readShot, slug, slotText, spwOf, tempoAt, tempoOf, textureHrefOf, textureReturnOf, paletteFilterOf, SURFACE_KEYS } from "/compose.js";
-import { DEFAULT_SUBJECT, LADDERS, MJ_STEPS, SHAPES, STYLE_REFS, TEMPO } from "/vocabulary.js";
+import { FIRST_SHOT, SUBJECT_DEPTH, addressOf, beatHrefOf, canvasHrefOf, dayShot, expressionHtml, stepKey, stepShot, cornersOf, geometryOf, nearestFocus, nearestFrom, nearestSheet, promptOf, readShot, restingSubject, cropOf, slug, slotText, spwOf, tempoAt, tempoOf, textureHrefOf, textureReturnOf, paletteFilterOf, SURFACE_KEYS } from "/compose.js";
+import { LADDERS, MJ_STEPS, POSTURES, SHAPES, STYLE_REFS, TEMPO } from "/vocabulary.js";
 import { hasSetRing, mountSetRing, nearestSeed, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch, wasPinch } from "/pinch.js";
 import { mountTextScale } from "/text-scale.js";
@@ -53,6 +53,8 @@ const set = (el, attrs) => { if (el) for (const [k, v] of Object.entries(attrs))
 
 /** Draw a geometry's numbers onto the viewfinder's elements. */
 function apply(g) {
+  // The drawing shows its frame and the handles' room, so every ratio fills the same box.
+  svg.setAttribute("viewBox", cropOf(g.frame));
   const box = { x: g.frame.x, y: g.frame.y, width: g.frame.w, height: g.frame.h };
   for (const el of [$("gate-rect"), $("wash"), $("frame"), svg.querySelector(".grain")]) set(el, box);
   set($("corners"), { d: cornersOf(g.frame) });
@@ -122,6 +124,10 @@ function rackFocus() {
 /** Write the shot everywhere it shows: the drawing, the prompt, the lines, the address, the words. */
 function render() {
   const { midjourney, plain, sref, seed } = promptOf(shot);
+  // While a bracket is scrubbed the prompt above it keeps its height, so the bracket stays under the hand; it settles on lift.
+  const slip = $("prompt").closest(".slip");
+  if (slip && scrub && !slip.hasAttribute("data-holding")) { slip.style.setProperty("--held", `${$("prompt").closest(".prompt").offsetHeight}px`); slip.setAttribute("data-holding", ""); }
+  else if (slip && !scrub) slip.removeAttribute("data-holding");
   $("prompt").textContent = midjourney;
   $("plain").textContent = plain;
   const dock = $("mj-dock");
@@ -140,6 +146,9 @@ function render() {
     const styBtn = $("mj-stylize");
     if (styBtn) { styBtn.textContent = `--s ${styVal}`; styBtn.setAttribute("aria-pressed", String(styVal !== 100)); }
     $("mj-raw")?.setAttribute("aria-pressed", String(Boolean(shot.raw)));
+    // Folded on a phone, the dock's button says what it holds that is not its default.
+    const now = $("dock-now");
+    if (now) now.textContent = [shot.sref ? STYLE_REFS[shot.sref]?.label ?? shot.sref : "auto", shot.posture ? POSTURES[shot.posture]?.label ?? shot.posture : "plain", Number.isFinite(shot.sw) ? `--sw ${shot.sw}` : "", shot.raw ? "--raw" : ""].filter(Boolean).join(" · ");
     $("mj-v82")?.setAttribute("aria-pressed", String(shot.v === MJ_STEPS.version));
     const seedBtn = $("mj-seed");
     if (seedBtn) { seedBtn.setAttribute("aria-pressed", String(Boolean(shot.lockSeed))); seedBtn.textContent = shot.lockSeed ? `--seed ${seed}` : "--seed"; }
@@ -632,7 +641,7 @@ function wire() {
   });
   subjectInput?.addEventListener("input", () => {
     const clean = subjectInput.value.replace(/\s+/g, " ").trim().slice(0, 80);
-    commit({ subject: clean || DEFAULT_SUBJECT }, { record: false, group: "subject" });
+    commit({ subject: clean || restingSubject(shot.day) }, { record: false, group: "subject" });
   });
   subjectInput?.addEventListener("change", () => rememberTake(shot));
   $("expr")?.addEventListener("click", (event) => {
@@ -654,6 +663,11 @@ function wire() {
     const refDef = shot.sref ? STYLE_REFS[shot.sref] : null;
     const sw = Number.isFinite(shot.sw) ? shot.sw : refDef ? refDef.sw : 250;
     copyWithReceipt(event.currentTarget, `--sref ${sref} --sw ${sw}`);
+  });
+  $("dock-toggle")?.addEventListener("click", (event) => {
+    const open = event.currentTarget.getAttribute("aria-expanded") !== "true";
+    event.currentTarget.setAttribute("aria-expanded", String(open));
+    $("mj-dock")?.toggleAttribute("data-open", open);
   });
   $("mj-dock")?.addEventListener("click", (event) => {
     const srefBtn = event.target.closest?.("button[data-sref]");
@@ -692,7 +706,7 @@ function wire() {
   });
   $("today-shot")?.addEventListener("click", () => {
     const d = today();
-    setShot({ ...shot, ...dayShot(d), day: d, named: shot.subject !== DEFAULT_SUBJECT });
+    setShot({ ...shot, ...dayShot(d), day: d, named: shot.subject !== restingSubject(d) });
   });
   $("undo-shot")?.addEventListener("click", undo);
   $("redo-shot")?.addEventListener("click", redo);
@@ -764,7 +778,9 @@ if (svg) {
   if (cameVia === "texture.website" && $("return-note")) $("return-note").hidden = false;
   shot = committed = readShot(window.location.pathname, window.location.search, today());
   // A link from a neighbour may speak its own words: say once how they were read.
-  const readLine = readNote(shot.read);
+  // A place the link came from is named, once; the frame and the words show what it gave.
+  const fromLine = shot.source ? `From ${shot.source.via}.` : "";
+  const readLine = [fromLine, readNote(shot.read)].filter(Boolean).join(" ");
   const readEl = $("read-note");
   if (readEl && readLine) { readEl.textContent = readLine; readEl.hidden = false; }
   rememberTake(shot);

@@ -67,7 +67,7 @@ function viewfinder(c, shot) {
   const g = c.geometryOf(shot);
   const { frame, focus, light } = g;
   const sheet = (s) => `<g class="sheet b${s.blur}${s.depth === c.SUBJECT_DEPTH ? " subject" : ""}" data-depth="${s.depth}" transform="rotate(${s.rot} ${attr(s.x + s.w / 2)} ${attr(s.y + s.h / 2)})"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="6"/>${s.depth === c.SUBJECT_DEPTH ? `<rect class="surface" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="6"/>${g.points.map((p) => `<circle class="point" cx="${p.x}" cy="${p.y}" r="${p.r}"/>`).join("")}` : ""}</g>`;
-  return `<svg class="viewfinder" id="viewfinder" viewBox="0 0 ${c.VIEW.w} ${c.VIEW.h}" role="img" aria-labelledby="vf-title vf-desc" data-move="${g.move}" data-light="${c.slug(shot.light)}">
+  return `<svg class="viewfinder" id="viewfinder" viewBox="${c.cropOf(frame)}" role="img" aria-labelledby="vf-title vf-desc" data-move="${g.move}" data-light="${c.slug(shot.light)}">
         <title id="vf-title">The shot, drawn</title>
         <desc id="vf-desc">${escapeHtml(c.promptOf(shot).plain)}</desc>
         <defs>
@@ -163,7 +163,7 @@ async function page(c, v) {
       ${viewfinder(c, shot)}
         <div class="vf-hud" id="vf-hud" role="status" aria-live="polite" hidden></div>
         <button class="tilt-toggle" id="tilt" type="button" aria-pressed="false" hidden>tilt</button>
-        <figcaption class="note">Drag focus ring, lamp, or tempo bar · pinch or Shift+wheel (<kbd>+</kbd>/<kbd>-</kbd>) for shot, <kbd>[</kbd><kbd>]</kbd> lens, <kbd>l</kbd> light · scrub brackets sideways.</figcaption>
+        <figcaption class="note">Drag the focus ring, lamp, or tempo bar · pinch for the shot<span class="keys"> (or Shift+wheel, <kbd>+</kbd>/<kbd>-</kbd>), <kbd>[</kbd><kbd>]</kbd> lens, <kbd>l</kbd> light</span> · scrub a bracket sideways.</figcaption>
         <p class="note read-note" id="read-note" role="status" hidden></p>
         <p class="note return-note" id="return-note" hidden><a id="return-link" href="https://texture.website/">← texture.website</a> · Your light and shot return with you; the texture address keeps the rest.</p>
       </figure>
@@ -179,6 +179,7 @@ async function page(c, v) {
         <div class="slip">
           <p class="prompt"><code id="prompt">${escapeHtml(midjourney)}</code></p>
           <div class="expr" id="expr">${c.expressionHtml(shot)}</div>
+          <button type="button" class="dock-toggle" id="dock-toggle" aria-expanded="false" aria-controls="mj-dock">style, posture, flags <span class="dock-now" id="dock-now">auto · plain</span></button>
           <div class="mj-dock" id="mj-dock" aria-label="Style references, optical postures, and Midjourney flags">
             <div class="mj-row" role="group" aria-label="Style references">
               <span class="act-label">sref</span>
@@ -250,7 +251,7 @@ function llms(v, c) {
 
 ${BLURB}
 
-The path is the subject, a hyphen is a space, and each ladder is a query key whose value is one of its words (hyphens for spaces). What the address leaves out, the date picks; day=2026-12-01 fixes a date; tempo=0.5..2 scales motion speed (rest 1).
+The path is the subject, a hyphen is a space, and each ladder is a query key whose value is one of its words (hyphens for spaces). What the address leaves out, the date picks, the subject included (one of the open subjects); day=2026-12-01 fixes a date; tempo=0.5..2 scales motion speed (rest 1). via= says where a link was followed from, and a known place suggests a subject and framing the address's own words still override: ${Object.keys(v.PLACES).join(", ")}.
 
 ${Object.entries(v.LADDERS).map(([key, words]) => `- ${key}: ${words.join(", ")}`).join("\n")}
 - tempo: ${v.TEMPO.min} to ${v.TEMPO.max} in steps of ${v.TEMPO.step} (default ${v.TEMPO.rest}; drawn on the viewfinder bar and written as %tempo[n] in Spw)
@@ -284,6 +285,8 @@ export async function carried() {
   for (const file of ["set-ring.js", "set-ring.css", "pinch.js", "pinch.css", "text-scale.js", "text-scale.css", "text-scale-head.js", "clean-still.js", "clean-still.css", "slot-scrub.js", "slot-scrub.css", "tilt.js"]) shared.push([file, await readFile(path.join(HERE, "../lib", file), "utf8")]);
   // The composer reads a neighbour's words through ../../lib/near-word.js, which the browser asks for at /lib/near-word.js.
   shared.push(["lib/near-word.js", await readFile(path.join(HERE, "../lib/near-word.js"), "utf8")]);
+  // The vocabulary phrases the set's postures through ../../lib/postures.js, which the browser asks for at /lib/postures.js.
+  shared.push(["lib/postures.js", await readFile(path.join(HERE, "../lib/postures.js"), "utf8")]);
   const files = [
     ...shared,
     ["index.html", await page(helpers, v)],

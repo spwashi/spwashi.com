@@ -3,7 +3,7 @@
 // the viewfinder draws. Pure, with no DOM: the carry renders the page's first
 // frame with it, the page (assets/attention.js) redraws with it, and the tests
 // read it. Copied byte for byte into assets/ by carry.mjs.
-import { DEFAULT_SUBJECT, LADDERS, LIGHT_DIRECTIONS, MATERIAL_OFFER, MJ_STEPS, NEAR, NO, PHRASES, POSTURES, RATIOS, SHAPES, STYLE_REFS, STYLE_WEIGHT, TEMPO } from "./vocabulary.js";
+import { DEFAULT_SUBJECT, PLACES, SUBJECTS, LADDERS, LIGHT_DIRECTIONS, MATERIAL_OFFER, MJ_STEPS, NEAR, NO, PHRASES, POSTURES, RATIOS, SHAPES, STYLE_REFS, STYLE_WEIGHT, TEMPO } from "./vocabulary.js";
 import { MATERIALS, PALETTES, RELATIONS, SURFACE, SURFACE_PHRASES } from "./materials.js";
 import { ABSENT, nearWord } from "../../lib/near-word.js";
 
@@ -71,6 +71,13 @@ export function dayShot(day) {
   return pick;
 }
 
+/** The day's open subject, for a link that names no subject and no place: one of SUBJECTS, by the day. */
+export function restingSubject(day) {
+  let h = 2166136261;
+  for (const c of `subject ${day}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return SUBJECTS[h % SUBJECTS.length].subject;
+}
+
 const decode = (part) => { try { return decodeURIComponent(part); } catch { return ""; } };
 
 /** A tempo from an address or a hand: a number held to its range, to one decimal; anything else is the rest. */
@@ -100,13 +107,21 @@ export function readShot(pathname, search, today) {
   const told = said && !ABSENT.has(slug(said)) ? said : "";
   const subject = told || (composite ? sentenceOf(layers) : layers.map(({ word }) => word).join(" ")).slice(0, composite ? 140 : 80).trim();
   const picked = dayShot(day);
-  const shot = { subject: subject || DEFAULT_SUBJECT, layers: composite ? layers : null, material: MATERIAL_BY_SLUG.get(slug(params.get("material"))) ?? null, tempo: tempoOf(params.get("tempo")), named: Boolean(subject), day, read: [] };
+  // A place the link says it came from suggests a subject and some framing; the link's own words still win.
+  const via = String(params.get("via") ?? "").trim().toLowerCase();
+  const place = Object.hasOwn(PLACES, via) ? PLACES[via] : null;
+  const shot = { subject: subject || place?.subject || restingSubject(day), layers: composite ? layers : null, material: MATERIAL_BY_SLUG.get(slug(params.get("material"))) ?? null, tempo: tempoOf(params.get("tempo")), named: Boolean(subject), day, read: [] };
   if (params.has("tempo")) shot.named = true;
   for (const key of Object.keys(LADDERS)) {
     const near = nearWord(params.get(key), LADDERS[key], NEAR[key]);
     if (near?.word) shot.named = true;
-    if (near && near.how !== "exact") shot.read.push({ key, ...near, word: near.word ?? picked[key] });
-    shot[key] = near?.word ?? picked[key];
+    if (near && near.how !== "exact") shot.read.push({ key, ...near, word: near.word ?? place?.[key] ?? picked[key] });
+    shot[key] = near?.word ?? place?.[key] ?? picked[key];
+  }
+  if (place) {
+    // What the place gave, so the page can say so: its subject when the link named none, and each word the link left to it.
+    const gave = Object.keys(LADDERS).filter((key) => place[key] && shot[key] === place[key] && !params.get(key)).map((key) => place[key]);
+    shot.source = { via, subject: subject ? "" : place.subject ?? "", words: gave };
   }
   // A light named by its direction is where the light falls from; the address's own from= wins, and agreeing with it is read too.
   const way = LIGHT_DIRECTIONS[slug(params.get("light"))];
@@ -154,7 +169,8 @@ export function addressOf(shot) {
   if (shot.lockSeed) query.push("seed=1");
   const layers = layersStanding(shot);
   if (layers) return `${layerPath(layers)}?${query.join("&")}`;
-  const path = shot.subject === DEFAULT_SUBJECT ? "" : slug(shot.subject);
+  // The subject always travels: with nothing in the path the day would choose it, and a shared link must not change.
+  const path = slug(shot.subject);
   // A subject the path cannot hold as written also travels as subject=, so a link keeps it exactly.
   if (path && path.replace(/-/g, " ") !== shot.subject) query.push(`subject=${encodeURIComponent(shot.subject)}`);
   return `/${path}?${query.join("&")}`;
@@ -470,6 +486,16 @@ export function geometryOf(shot, focusDepth = SUBJECT_DEPTH, { at = null, lightA
     streaks: [0.22, 0.38, 0.55, 0.7, 0.84].map((v, i) => ({ x1: round(fx - fw * 0.1), x2: round(fx + fw * (0.28 + (i % 2) * 0.12)), y: round(fy + fh * v) })),
     move: slug(shot.move),
   };
+}
+
+/**
+ * The part of the canvas the viewfinder shows: the frame, a little room at its
+ * sides and top for the handles, and room beneath for the tempo bar. The box the
+ * page gives the drawing never changes size, so a new ratio fills it, never moves the page.
+ */
+export function cropOf(frame) {
+  const r = (n) => Math.round(n * 10) / 10;
+  return `${r(frame.x - 28)} ${r(frame.y - 28)} ${r(frame.w + 56)} ${r(frame.h + 84)}`;
 }
 
 /** The four corner brackets of a frame, as a path. */

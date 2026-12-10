@@ -34,6 +34,7 @@ const SHARED_ASSET_FILES = [
   ['tilt.js', 'tilt.js'],
   ['hold.js', 'lib/hold.js'],
   ['near-word.js', 'lib/near-word.js'],
+  ['postures.js', 'lib/postures.js'],
 ];
 
 /** Shared exports in workers/lib/ that no worker unit may duplicate locally. */

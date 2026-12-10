@@ -179,7 +179,7 @@ function renderHome(holder) {
     </ul>
     <h2 class="kicker">Waiting</h2>
     ${queue}
-    <p class="data"><a href="/now/">/now/</a> · <a href="/now.json">/now.json</a> · framed on <a href="https://attention.productions/">attention.productions</a></p>
+    <p class="data"><a href="/now/">/now/</a> · <a href="/now.json">/now.json</a> · framed on <a href="https://attention.productions/?via=mutex.buzz">attention.productions</a></p>
   </section>
   <figure class="held">
     <iframe src="/now/" title="${escapeHtml(`What holds the lock now: ${holder.title}`)}" loading="lazy"></iframe>

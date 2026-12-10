@@ -5,6 +5,8 @@
 // SHAPES. This file is copied byte for byte into assets/ (carry.mjs), so the page
 // and the tests read the same words. A draft for the creator to tune.
 
+import { posturesOf } from "../../lib/postures.js";
+
 /** The ladders, in the order the page shows them. */
 export const LADDERS = Object.freeze({
   shot: ["extreme close-up", "close-up", "medium", "wide", "establishing", "overhead", "low angle"],
@@ -128,7 +130,12 @@ export const SHAPES = Object.freeze({
 /** The move's tempo, a multiplier of its speed: drawn by the bar under the frame, written as %tempo[n] in Spw, and kept out of the prompt. */
 export const TEMPO = Object.freeze({ min: 0.5, max: 2, step: 0.1, rest: 1 });
 
-/** The subject when the address names none: what holds the frame when nothing else does. */
+/**
+ * The laminated folio: the subject the page is built with (its first paint, with
+ * scripts off) and the one mutex.buzz sends, since a folio rests in the frame
+ * there. A visit whose link names no subject and no place takes the day's open
+ * subject instead (restingSubject in compose.js), so the folio comes where it means something.
+ */
 export const DEFAULT_SUBJECT = "a laminated folio";
 
 /** Open prompts for framing an idea; the folio remains the resting subject. */
@@ -140,6 +147,25 @@ export const SUBJECTS = Object.freeze([
   { label: "a ripple", subject: "a ripple crossing a quiet field" },
 ]);
 
+/**
+ * Where a visitor came from, as the link says it (?via=), and the shot that place
+ * suggests: a subject and a few framing words, each a word on its ladder. The
+ * link's own words win and the day picks the rest; a place with no subject here
+ * leaves the subject to the day. texture.website's via is its own (a way back),
+ * and its links carry their words. A draft for the creator to tune.
+ */
+export const PLACES = Object.freeze({
+  "boon.land": { subject: "a frame pulled toward arrival", shot: "wide", move: "dolly-in", light: "raking dawn" },
+  "bone.land": { subject: "the same frame, held still", shot: "medium", move: "still", light: "noon", ratio: "square" },
+  "bane.land": { subject: "a frame pulled toward departure", shot: "wide", move: "long exposure", light: "sodium night" },
+  "newyear.life": { subject: "a threshold you can write on", shot: "establishing", light: "candlelight", from: "behind", move: "still" },
+  "spwashi.biz": { subject: "a services ladder on a studio wall", shot: "medium", light: "window light", ratio: "photo" },
+  "mutex.buzz": { subject: DEFAULT_SUBJECT, light: "lamplight", move: "still" },
+  "spwashi.com/topics/film": { subject: "a projector beam crossing a dark room", shot: "wide", lens: "anamorphic", ratio: "scope" },
+  "spwashi.com/topics/software/spw": { subject: "a brace lattice under raking light", lens: "macro", light: "raking dawn", focus: "right third" },
+  tiktok: { ratio: "vertical", move: "handheld" },
+});
+
 /** A few of texture.website's materials to offer as the frame's surface; any of its listed words works by address. */
 export const MATERIAL_OFFER = Object.freeze(["vellum", "terrazzo", "brushed-steel", "rain-on-glass", "risograph-ink", "moss"]);
 
@@ -149,14 +175,15 @@ export const NO = "--no text, letters, logo, watermark";
 /** How strongly a material's image steers the look, as texture.website's starters write it. */
 export const STYLE_WEIGHT = "--sw 250";
 
-/** Superliminal Spw optical postures: operators and braces translated into framing and light cues, never printed glyphs. */
-export const POSTURES = Object.freeze({
-  frame: { sigil: "#", label: "frame", phrase: "crisp architectural framing, pinned edges, composed boundary" },
-  potential: { sigil: "~", label: "hold", phrase: "translucent refraction, faint interior glow, held atmosphere" },
-  probe: { sigil: "?", label: "probe", phrase: "directional aperture light, subtle optical inspection" },
-  action: { sigil: "!", label: "strike", phrase: "decisive focal contact, crisp threshold step, kinetic clarity" },
-  integration: { sigil: "^", label: "stack", phrase: "layered laminated depth, folded structural canopy" },
-  conduit: { sigil: "<>", label: "pass", phrase: "directional doorway vector, warm light projecting across rooms" },
+/** Superliminal Spw optical postures: the set's seven marks (workers/lib/postures.js), each phrased as framing and light, never printed glyphs. */
+export const POSTURES = posturesOf({
+  frame: "crisp architectural framing, pinned edges, composed boundary",
+  potential: "translucent refraction, faint interior glow, held atmosphere",
+  probe: "directional aperture light, subtle optical inspection",
+  action: "decisive focal contact, crisp threshold step, kinetic clarity",
+  integration: "layered laminated depth, folded structural canopy",
+  confluence: "two subjects bound in one frame, interlaced edges, one shared light",
+  conduit: "directional doorway vector, warm light projecting across rooms",
 });
 
 /** Curated sibling style references (fetchable texture.website tiles + random discovery) paired with Spw postures. */

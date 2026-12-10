@@ -5,9 +5,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CSP, MATERIALS_MODULE, carried } from '../carry.mjs';
-import { DEFAULT_SUBJECT, LADDERS, MATERIAL_OFFER, PHRASES, RATIOS, SHAPES, TEMPO } from '../src/vocabulary.js';
+import { DEFAULT_SUBJECT, LADDERS, MATERIAL_OFFER, PHRASES, PLACES, RATIOS, SHAPES, SUBJECTS, TEMPO } from '../src/vocabulary.js';
 import { MATERIALS, SURFACE } from '../src/materials.js';
-import { FIRST_SHOT, addressOf, beatHrefOf, beatScriptOf, canvasHrefOf, canvasTextOf, dayShot, expressionHtml, geometryOf, nearestFocus, nearestFrom, promptOf, readShot, slug, spwOf, stepKey, tempoAt } from '../src/compose.js';
+import { FIRST_SHOT, restingSubject, addressOf, beatHrefOf, beatScriptOf, canvasHrefOf, canvasTextOf, dayShot, expressionHtml, geometryOf, nearestFocus, nearestFrom, promptOf, readShot, slug, spwOf, stepKey, tempoAt } from '../src/compose.js';
 import { MATERIALS as TEXTURE_MATERIALS } from '../../texture-website/src/vocabulary.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
 import { parse as parsePinned } from '../../spw-quest/assets/parser/2026.10.13/reader.min.js';
@@ -47,9 +47,10 @@ test('an address reads as a shot and writes back as the same address', () => {
   assert.deepEqual([readShot('/', '?tempo=9', DAY).tempo, readShot('/', '?tempo=x', DAY).tempo, readShot('/', '', DAY).tempo], [2, 1, 1], 'a tempo is held to its range');
   const again = readShot(...addressOf(shot).split('?').map((part, i) => (i ? `?${part}` : part)), DAY);
   assert.deepEqual({ ...again, day: '' }, { ...shot, day: '' });
-  // What the address leaves out, the date picks, and a date can be fixed.
+  // What the address leaves out, the date picks, and a date can be fixed; with no subject and no place, the subject is the day's open one.
   const day = readShot('/', '', DAY);
-  assert.equal(day.subject, DEFAULT_SUBJECT);
+  assert.equal(day.subject, restingSubject(DAY));
+  assert.ok(SUBJECTS.some((s) => s.subject === day.subject) && day.subject !== DEFAULT_SUBJECT, 'the folio comes where it means something');
   assert.equal(day.named, false);
   for (const key of Object.keys(LADDERS)) assert.equal(day[key], dayShot(DAY)[key]);
   assert.deepEqual(readShot('/', '?day=2026-12-25', DAY).day, '2026-12-25');
@@ -63,7 +64,7 @@ test('a hostile path is words, an unknown word is the day\'s, and an unlisted ma
   assert.equal(hostile.shot, dayShot(DAY).shot);
   assert.equal(hostile.material, null);
   assert.doesNotMatch(promptOf(hostile).midjourney, /--sref|</);
-  assert.equal(readShot('/%E0%A4%A', '', DAY).subject, DEFAULT_SUBJECT, 'a malformed escape is no subject');
+  assert.equal(readShot('/%E0%A4%A', '', DAY).subject, restingSubject(DAY), 'a malformed escape is no subject');
   assert.ok(readShot(`/${'a'.repeat(200)}`, '', DAY).subject.length <= 80);
 });
 
@@ -194,4 +195,28 @@ test('the three-shot beat parses whole on both readers and the page carries inli
   assert.ok(page.includes('id="material-select"'), 'all-materials picker');
   assert.ok(page.includes('id="beat-canvas"'), 'three-shot beat link');
   for (const m of MATERIALS) assert.ok(page.includes(`value="${m.slug}"`), `${m.slug} in picker`);
+});
+
+test('a link that says where it came from frames the visit by that place, and its own words still win', () => {
+  for (const [via, place] of Object.entries(PLACES)) {
+    for (const [key, word] of Object.entries(place)) {
+      if (key === 'subject') continue;
+      assert.ok(LADDERS[key]?.includes(word), `${via}: ${key} ${word} is a word on its ladder`);
+    }
+  }
+  const held = readShot('/', '?via=bone.land', DAY);
+  assert.equal(held.subject, 'the same frame, held still');
+  assert.deepEqual([held.shot, held.move, held.light, held.ratio], ['medium', 'still', 'noon', 'square']);
+  assert.equal(held.lens, dayShot(DAY).lens, 'what the place leaves, the day picks');
+  assert.deepEqual(held.source, { via: 'bone.land', subject: 'the same frame, held still', words: ['medium', 'noon', 'still', 'square'] }, 'the page can say what the place gave, in ladder order');
+  const told = readShot('/a-ripple', '?via=bone.land&light=neon', DAY);
+  assert.deepEqual([told.subject, told.light, told.ratio], ['a ripple', 'neon', 'square'], "the link's own subject and words win over the place's");
+  assert.equal(told.source.subject, '', 'a subject the link named is not the place\'s to say');
+  assert.equal(readShot('/', '?via=mutex.buzz', DAY).subject, DEFAULT_SUBJECT, 'the folio comes from mutex.buzz, where a folio rests in the frame');
+  assert.equal(readShot('/', '?via=tiktok', DAY).ratio, 'vertical', 'a place may frame without a subject');
+  assert.equal(readShot('/', '?via=tiktok', DAY).subject, restingSubject(DAY));
+  assert.equal(readShot('/', '?via=elsewhere.example', DAY).source, undefined, 'an unknown place frames nothing');
+  // Once a place has framed it, the shot's own address carries every word, so a shared link does not change.
+  const again = readShot(...addressOf(held).split('?').map((part, i) => (i ? `?${part}` : part)), '2027-01-02');
+  assert.deepEqual([again.subject, again.shot, again.lens, again.ratio], [held.subject, held.shot, held.lens, held.ratio]);
 });

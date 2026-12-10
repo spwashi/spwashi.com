@@ -1,3 +1,4 @@
+import { posturesOf } from "../../lib/postures.js";
 import { STUDIES } from "./studies.js";
 // texture.website's vocabulary: material words in classes, and the ladders of
 // words that tune a prompt. Every word here is written into a prompt as it is,
@@ -232,14 +233,15 @@ export const STYLE_REFS = Object.freeze({
   random: { label: "random", sigil: "?", url: "random", sw: 250, note: "draw a new Midjourney style code" },
 });
 
-/** Superliminal Spw optical postures for material surfaces (never printed glyphs). */
-export const POSTURES = Object.freeze({
-  frame: { sigil: "#", label: "frame", phrase: "pinned square edges, crisp architectural boundary" },
-  potential: { sigil: "~", label: "hold", phrase: "translucent surface glow, soft internal refraction" },
-  probe: { sigil: "?", label: "probe", phrase: "raking inspection light across micro-relief" },
-  integration: { sigil: "^", label: "stack", phrase: "laminated layered strata, folded surface depth" },
-  confluence: { sigil: "&", label: "bind", phrase: "interwoven dual-material boundary and seam" },
-  conduit: { sigil: "<>", label: "pass", phrase: "directional light gradient crossing the surface" },
+/** Superliminal Spw optical postures for material surfaces: the set's seven marks (workers/lib/postures.js), never printed glyphs. */
+export const POSTURES = posturesOf({
+  frame: "pinned square edges, crisp architectural boundary",
+  potential: "translucent surface glow, soft internal refraction",
+  probe: "raking inspection light across micro-relief",
+  action: "a single struck mark, crisp impact relief catching the light",
+  integration: "laminated layered strata, folded surface depth",
+  confluence: "interwoven dual-material boundary and seam",
+  conduit: "directional light gradient crossing the surface",
 });
 
 /** Pivots: one move each that turns a prompt into a neighbouring one, and the technique it teaches. */
@@ -256,7 +258,7 @@ export const PIVOTS = Object.freeze([
   { id: "sref", label: "sref", technique: "sref", says: "attach this tile, a studio anchor, or random" },
   { id: "sw", label: "sw", technique: "sw", says: "how strongly --sref steers the material", steps: [250, 500, 750, 100] },
   { id: "v82", label: "v 8.2", technique: "version", says: "pin Midjourney V8.2 parameters" },
-  { id: "posture", label: "posture", technique: "describe", says: "Spw optical posture (frame, hold, probe, stack, bind)" },
+  { id: "posture", label: "posture", technique: "describe", says: "Spw optical posture (frame, hold, probe, strike, stack, bind, pass)" },
   { id: "seed", label: "seed", technique: "seed", says: "a fixed start, to compare one change" },
   { id: "lens", label: "lens", technique: "describe", says: "a genre in the making" },
 ]);

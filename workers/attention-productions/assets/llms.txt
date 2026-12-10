@@ -2,7 +2,7 @@
 
 Each address is a shot, written as an image prompt.
 
-The path is the subject, a hyphen is a space, and each ladder is a query key whose value is one of its words (hyphens for spaces). What the address leaves out, the date picks; day=2026-12-01 fixes a date; tempo=0.5..2 scales motion speed (rest 1).
+The path is the subject, a hyphen is a space, and each ladder is a query key whose value is one of its words (hyphens for spaces). What the address leaves out, the date picks, the subject included (one of the open subjects); day=2026-12-01 fixes a date; tempo=0.5..2 scales motion speed (rest 1). via= says where a link was followed from, and a known place suggests a subject and framing the address's own words still override: boon.land, bone.land, bane.land, newyear.life, spwashi.biz, mutex.buzz, spwashi.com/topics/film, spwashi.com/topics/software/spw, tiktok.
 
 - shot: extreme close-up, close-up, medium, wide, establishing, overhead, low angle
 - lens: 24mm, 35mm, 50mm, 85mm, macro, anamorphic

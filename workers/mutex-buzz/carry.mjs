@@ -294,7 +294,7 @@ function home(source) {
       </ul>
       <h2 class="kicker">Waiting</h2>
       ${queue}
-      <p class="data"><a href="/now/">/now/</a> · <a href="/now.json">/now.json</a> · framed on <a href="https://attention.productions/">attention.productions</a></p>
+      <p class="data"><a href="/now/">/now/</a> · <a href="/now.json">/now.json</a> · framed on <a href="https://attention.productions/?via=mutex.buzz">attention.productions</a></p>
       <p class="data"><button type="button" id="keep-app" hidden>Keep it on this device</button></p>
     </section>
     <figure class="lock">

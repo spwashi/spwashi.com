@@ -1376,33 +1376,45 @@
   },
   "postures": {
     "frame": {
-      "sigil": "#",
+      "sigil": "#>",
       "label": "frame",
+      "reads": "frame address",
       "phrase": "pinned square edges, crisp architectural boundary"
     },
     "potential": {
       "sigil": "~",
       "label": "hold",
+      "reads": "potential",
       "phrase": "translucent surface glow, soft internal refraction"
     },
     "probe": {
       "sigil": "?",
       "label": "probe",
+      "reads": "probe",
       "phrase": "raking inspection light across micro-relief"
+    },
+    "action": {
+      "sigil": "!",
+      "label": "strike",
+      "reads": "action",
+      "phrase": "a single struck mark, crisp impact relief catching the light"
     },
     "integration": {
       "sigil": "^",
       "label": "stack",
+      "reads": "integration",
       "phrase": "laminated layered strata, folded surface depth"
     },
     "confluence": {
       "sigil": "&",
       "label": "bind",
+      "reads": "subject",
       "phrase": "interwoven dual-material boundary and seam"
     },
     "conduit": {
       "sigil": "<>",
       "label": "pass",
+      "reads": "concept walls, open",
       "phrase": "directional light gradient crossing the surface"
     }
   },
@@ -1506,7 +1518,7 @@
       "id": "posture",
       "label": "posture",
       "technique": "describe",
-      "says": "Spw optical posture (frame, hold, probe, stack, bind)"
+      "says": "Spw optical posture (frame, hold, probe, strike, stack, bind, pass)"
     },
     {
       "id": "seed",
