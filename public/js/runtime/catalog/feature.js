@@ -319,11 +319,11 @@ export const FEATURE_DEFS = [
     when: MOUNT_WHEN.VISIBLE,
     route: 'care',
     selector: '[data-care-handle]',
-    describes: 'care[handle]{state.practice.toward.witness}<form> four choices fill one Spw expression and precipitate a line to say and a name to type; nothing is stored',
+    describes: 'care[handle]{state.practice.toward.witness}<form> four choices fill one Spw expression and precipitate a line to say and a name to type; a link can bring its own words; kept handles join the cauldron as an arc',
     updates: ['structural:data-care-handle-state', 'structural:data-spw-semantic-expression'],
     evaluates: [],
     timingArc: 'visible-feature',
-    effectScope: ['local-dom', 'element-state', 'listeners'],
+    effectScope: ['local-dom', 'element-state', 'listeners', 'storage', 'clipboard'],
     load: () => import('../../modules/services/care-handle.js'),
   },
   {

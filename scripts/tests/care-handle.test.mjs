@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { CARE_PRACTICES, composeCareHandle, handlePart, namePart } from '../../public/js/modules/services/care-handle.js';
+import { CARE_ORIGIN, CARE_PRACTICES, careArc, composeCareHandle, handlePart, namePart, readCareDeck } from '../../public/js/modules/services/care-handle.js';
 
 describe('care handle', () => {
   it('rests on unsure, noticed, for myself', () => {
@@ -34,5 +34,25 @@ describe('care handle', () => {
     assert.equal(composeCareHandle({}).expression, '?not_sure_yet[notice]<myself>');
     assert.equal(handlePart('  Worn—out! '), 'worn_out');
     assert.equal(namePart('Steady Hands'), 'steady-hands');
+  });
+
+  it('reads a practitioner\'s own words from the link, cleaned and capped', () => {
+    const deck = readCareDeck('?states=The Star, the tower,,The Star&toward=rest');
+    assert.deepEqual(deck.states, ['The Star', 'the tower']);
+    assert.deepEqual(deck.toward, ['rest']);
+    assert.deepEqual(readCareDeck(''), { states: [], toward: [] });
+    const many = readCareDeck('?states=' + Array.from({ length: 20 }, (_, i) => 'w' + i).join(','));
+    assert.equal(many.states.length, 9);
+    assert.equal(composeCareHandle({ state: 'The Star', toward: 'rest' }).expression, '?the_star[notice]{rest}<myself>');
+  });
+
+  it('reads kept handles as an arc, oldest first, and ignores other ingredients', () => {
+    const arc = careArc([
+      { expression: '.rested[rest]<myself>', origin: CARE_ORIGIN, capturedAt: 3 },
+      { expression: '#>garden', origin: 'brace', capturedAt: 2 },
+      { expression: '?unsure[notice]<myself>', origin: CARE_ORIGIN, capturedAt: 1 },
+    ]);
+    assert.deepEqual(arc, ['?unsure[notice]<myself>', '.rested[rest]<myself>']);
+    assert.deepEqual(careArc(), []);
   });
 });

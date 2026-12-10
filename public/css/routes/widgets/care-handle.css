@@ -180,6 +180,20 @@
   gap: 0.4rem;
 }
 
+/* Kept handles, oldest first: the arc so far. Each step reads as one line. */
+.care-handle__arc {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+
+.care-handle__steps {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding-inline-start: 1.4rem;
+}
+
 /* The handle bench and any frame that holds a wide diagram take the whole
    row: the bench needs two columns, and a diagram drawn 960 wide needs room
    for its labels to be read. The frames sit in a wrapping flex row. */

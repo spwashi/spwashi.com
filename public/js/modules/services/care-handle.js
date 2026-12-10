@@ -20,8 +20,14 @@
  * The name is the third form because a person types the names they choose
  * for years: a branch, a folder, a package. A name can be an affirmation.
  *
- * Nothing is stored and nothing leaves the page. The form is readable with
- * scripts off; this module only keeps the three outputs in step with it.
+ * A practitioner can hand someone their own words in the address:
+ * /care/?states=the star,the tower&toward=rest replaces the first and third
+ * rows, so a tarot reader's cards or a coach's terms fill the same slots.
+ *
+ * Nothing leaves the page. A handle is stored only when the person keeps it,
+ * and then in this browser's cauldron, where kept handles read as an arc.
+ * The form is readable with scripts off; this module keeps the outputs in
+ * step with it.
  */
 
 // Workbench relation: mutation, via the kernel. Each practice keys a kernel type to the sentence it says.
@@ -79,6 +85,47 @@ export function composeCareHandle(choice = {}) {
   return { prefix: practice.prefix, operator: practice.operator, practice: practiceId, witness: witnessId, expression, sentence, name };
 }
 
+export const CARE_ORIGIN = 'care-handle';
+const DECK_SIZE = 9;
+
+/**
+ * Words a link brings: ?states=a,b&toward=c. Cleaned, de-duplicated, capped.
+ * @param {string} search
+ */
+export function readCareDeck(search = '') {
+  const params = new URLSearchParams(search);
+  const list = (key) => [...new Set(String(params.get(key) || '').split(',').map((w) => clean(w)).filter(Boolean))].slice(0, DECK_SIZE);
+  return { states: list('states'), toward: list('toward') };
+}
+
+/**
+ * The handles a person kept here, oldest first: the arc so far.
+ * @param {Array<{ expression?: string, origin?: string, capturedAt?: number }>} ingredients
+ */
+export function careArc(ingredients = []) {
+  return ingredients
+    .filter((item) => item?.origin === CARE_ORIGIN && item.expression)
+    .sort((a, b) => (a.capturedAt || 0) - (b.capturedAt || 0))
+    .map((item) => item.expression);
+}
+
+function fillChoices(fieldset, name, words, { keepEmpty = false } = {}) {
+  const box = fieldset?.querySelector('.care-handle__choices');
+  const sample = box?.querySelector('.care-handle__choice');
+  if (!box || !sample || !words.length) return false;
+  const empty = keepEmpty ? box.querySelector('input[value=""]')?.closest('.care-handle__choice') : null;
+  box.replaceChildren(...(empty ? [empty] : []), ...words.map((word, i) => {
+    const label = sample.cloneNode(true);
+    const input = label.querySelector('input');
+    input.name = name;
+    input.value = word;
+    input.checked = !empty && i === 0;
+    label.querySelector('span').textContent = word;
+    return label;
+  }));
+  return true;
+}
+
 function readChoice(form) {
   const data = new FormData(form);
   const pick = (group) => clean(data.get(`${group}-own`)) || clean(data.get(group));
@@ -115,7 +162,61 @@ export function initCareHandle(ctx = {}) {
     sentence: host.querySelector('[data-care-handle-sentence]'),
     name: host.querySelector('[data-care-handle-name]'),
   };
+  const arc = {
+    box: host.querySelector('[data-care-handle-arc]'),
+    steps: host.querySelector('[data-care-handle-steps]'),
+  };
+  const deck = readCareDeck(globalThis.location?.search || '');
+  const fieldsets = form.querySelectorAll('fieldset');
+  const brought = fillChoices(fieldsets[0], 'care-state', deck.states)
+    + fillChoices(fieldsets[2], 'care-toward', deck.toward, { keepEmpty: true });
+  const deckNote = host.parentElement?.querySelector('[data-care-handle-deck]');
+  if (brought && deckNote) deckNote.hidden = false;
+
   let current = composeCareHandle(readChoice(form));
+  let store = null;
+  let keptTimer = 0;
+  const cauldron = async () => (store ||= await import('/public/js/interface/composition.js'));
+
+  const showArc = async () => {
+    if (!arc.box || !arc.steps) return;
+    const steps = careArc((await cauldron()).getIngredients());
+    arc.steps.replaceChildren(...steps.map((expression) => {
+      const li = document.createElement('li');
+      const code = document.createElement('code');
+      code.textContent = expression;
+      li.append(code);
+      return li;
+    }));
+    arc.box.hidden = steps.length === 0;
+  };
+
+  const keep = async (button) => {
+    const { addIngredient } = await cauldron();
+    addIngredient({
+      expression: current.expression,
+      label: current.sentence,
+      operator: current.operator,
+      origin: CARE_ORIGIN,
+      originLabel: 'care',
+      capturedAt: Date.now(),
+    });
+    await showArc();
+    const label = button.dataset.label || button.textContent;
+    button.dataset.label = label;
+    button.textContent = 'kept';
+    globalThis.clearTimeout(keptTimer);
+    keptTimer = globalThis.setTimeout(() => { button.textContent = label; }, 1600);
+  };
+
+  const letGo = async () => {
+    const { getIngredients, removeIngredient } = await cauldron();
+    const items = getIngredients();
+    for (let i = items.length - 1; i >= 0; i -= 1) {
+      if (items[i]?.origin === CARE_ORIGIN) removeIngredient(i);
+    }
+    await showArc();
+  };
 
   const render = () => {
     current = composeCareHandle(readChoice(form));
@@ -137,6 +238,8 @@ export function initCareHandle(ctx = {}) {
   form.addEventListener('submit', (event) => event.preventDefault(), { signal });
   form.addEventListener('reset', () => globalThis.setTimeout(render, 0), { signal });
   host.addEventListener('click', (event) => {
+    if (event.target.closest?.('[data-care-handle-keep]')) { keep(event.target.closest('[data-care-handle-keep]')); return; }
+    if (event.target.closest?.('[data-care-handle-letgo]')) { letGo(); return; }
     const button = event.target.closest?.('[data-care-handle-copy]');
     if (!button) return;
     const which = button.dataset.careHandleCopy;
@@ -147,19 +250,20 @@ export function initCareHandle(ctx = {}) {
   }, { signal });
 
   render();
+  if (arc.box && (globalThis.localStorage?.getItem('spw-cauldron') || '').includes(CARE_ORIGIN)) showArc();
   return () => abort.abort();
 }
 
 export const SPW_MODULE_EXPORT = Object.freeze({
   id: 'care-handle',
   mount: (ctx, root) => initCareHandle({ root: root instanceof Element ? root : ctx?.root }),
-  describes: 'care[handle]{state.practice.toward.witness}<form> four choices fill one Spw expression and precipitate a line to say and a name to type; nothing is stored',
+  describes: 'care[handle]{state.practice.toward.witness}<form> four choices fill one Spw expression and precipitate a line to say and a name to type; a link can bring its own words; kept handles join the cauldron as an arc',
   updates: ['structural:data-care-handle-state', 'structural:data-spw-semantic-expression'],
   evaluates: [],
   timingArc: 'visible-feature',
-  effectScope: ['local-dom', 'element-state', 'listeners'],
+  effectScope: ['local-dom', 'element-state', 'listeners', 'storage', 'clipboard'],
   contract: Object.freeze({
-    story: 'Four gentle choices synthesize a crisp Spw handle, plain sentence, and filename so someone can name what they need without storing any personal data.',
+    story: 'Four gentle choices synthesize a crisp Spw handle, plain sentence, and filename; a practitioner link can bring its own words, and a kept handle adds a step to an arc in this browser only.',
     wonder: ['orientation', 'projection'],
     host: '[data-care-handle]',
     value: 'Models privacy-first interactive synthesis: forms precipitate portable handles and human words with zero persistence.',
