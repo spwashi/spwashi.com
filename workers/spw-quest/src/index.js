@@ -24,10 +24,11 @@ import { pivotState, renderPivot } from "./pivot.js";
 import { physicsState, renderPhysics } from "./physics.js";
 import { WALK_CSS, walkSection } from "./walk.js";
 import { ADDRESS_INDEX, FULL_INDEX, canvasRefusal, notFoundText } from "./addresses.js";
-import { cardReading, cardText, lineFromPath, renderCard } from "./answer.js";
+import { ANSWER_BRIEF_CSS, ANSWER_GIST, answerBrief, cardReading, cardText, lineFromPath, renderCard } from "./answer.js";
 import { PINNED_READER, PINNED_RELEASE, SHELL_VERSION, newestPublished, releaseNotice } from "./shell-pin.js";
 import { ROBOTS, sitemap, wantsText, withRobots } from "./crawl.js";
 import { APP_INSTALL_CSS, MANIFEST_PATH, appInstallSection, isAppIconPath, questAppInstall, serveAppIcon, serveManifest } from "./quest-manifest.js";
+import { socialImage } from "../../lib/http.js";
 import { BASE_SECURITY, escapeHtml, jsonResponse, layout, wantsJson } from "../../lib/shell.js";
 import { PEER_BRACES, PEER_SIGILS } from "../../lib/peer-kit.js";
 import { isPeerAssetPath, servePeerAsset } from "../../lib/peer-assets.js";
@@ -730,15 +731,24 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
   const scopeAttr = lens ? ` data-server-lens="true" ${lensHtmlAttrs(lens)}` : "";
   return layout({
     title: "spw.quest — a guide to the Spw language",
-    description: "Spw is a notation for a reading you can check. A mark names a role, a brace names a slot, and a tool reads the line back. How to answer in Spw: spw.quest/llms.txt",
+    description: ANSWER_GIST,
     canonical: "https://spw.quest/",
-    head: `${QUEST_HEAD}\n  <link rel="alternate" type="text/plain" href="/llms.txt" title="What can be done here by address, and how to answer in Spw">`,
+    head: `${QUEST_HEAD}\n  <link rel="alternate" type="text/plain" href="/llms.txt" title="What can be done here by address, and how to answer in Spw">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="spw.quest">
+  <meta property="og:title" content="spw.quest — readings you can compare">
+  <meta property="og:description" content="${escapeHtml(ANSWER_GIST)}">
+  <meta property="og:url" content="https://spw.quest/">
+  <meta property="og:image" content="${socialImage("https://spw.quest/icons/quest-512.png")}">
+  <meta property="og:image:alt" content="The spw.quest mark">`,
     script: `document.documentElement.dataset.setupSets = ${JSON.stringify(setIds)};\ndocument.documentElement.dataset.panels = ${JSON.stringify(STEPS.map((step) => step.id).join(" "))};\n(${forwardOldHash.toString()})();\n(${toolActions.toString()})();\n(${interactiveInterpretations.toString()})(${JSON.stringify(interpretCatalog).replace(/</g, "\\u003c")});\n(${releaseNotice.toString()})(${JSON.stringify(PINNED_RELEASE)}, ${newestPublished.toString()});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
     themeCss: `${PAPER_CSS}
     ${PAGE_CSS}
     ${FILE_CSS}
     ${GUIDE_CSS}
     ${WALK_CSS}
+    ${ANSWER_BRIEF_CSS}
     ${lensCss()}${parser ? `\n    ${SWITCH_CSS}` : ""}`,
     body: `${masthead("/")}
 <div class="lens-scope"${scopeAttr}>
@@ -756,6 +766,7 @@ ${parser ? `${switchBanner(parser.value, parser.from)}\n` : ""}<section class="o
     <article class="door"><h3><a href="/build">Engineer or editor</a></h3><p>Take a line apart, compare <a href="/forms/">forms side by side</a>, or mount <a href="/install#repository">.spw/_workbench</a>.</p></article>
     <article class="door"><h3><a href="/llms.txt">How to answer in Spw</a></h3><p>For language models and agents: the plain-text grammar, worked answers, <a href="/llms-full.txt">full corpus</a>, and <a href="/init">repo setup</a>.</p></article>
   </div>
+  ${answerBrief({ open: false })}
   <nav class="quest-path" aria-label="On this page">
     <ol>
       <li><a href="#start"><span class="step">1</span> Start from a line</a></li>

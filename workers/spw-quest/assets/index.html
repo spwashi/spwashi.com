@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>spw.quest — a guide to the Spw language</title>
-  <meta name="description" content="Spw is a notation for a reading you can check. A mark names a role, a brace names a slot, and a tool reads the line back. How to answer in Spw: spw.quest/llms.txt">
+  <meta name="description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. Readings of one thing fill the same slots, so the slot that differs names the difference, and a speaker's reading puts @ after the name. The whole form: spw.quest/llms.txt">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://spw.quest/">
   <link rel="preload" href="/fonts/newsreader-latin.01817351be.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,6 +90,14 @@
   else delete document.documentElement.dataset.flags;
 })("spw.quest.flags/1", ["hear"], true);</script>
   <link rel="alternate" type="text/plain" href="/llms.txt" title="What can be done here by address, and how to answer in Spw">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="spw.quest">
+  <meta property="og:title" content="spw.quest — readings you can compare">
+  <meta property="og:description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. Readings of one thing fill the same slots, so the slot that differs names the difference, and a speaker's reading puts @ after the name. The whole form: spw.quest/llms.txt">
+  <meta property="og:url" content="https://spw.quest/">
+  <meta property="og:image" content="https://spw.quest/icons/quest-512.png?v=2026-11-28">
+  <meta property="og:image:alt" content="The spw.quest mark">
   <script>
     // esbuild names serialized functions with __name; define it before any inline script in the body runs.
     var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
@@ -969,6 +977,8 @@
     .walk-actions a.walk-primary { border: 1px solid var(--accent); font-weight: 600; }
     .walk-actions :is(a, button):hover, .walk-actions :is(a, button):focus-visible { background: var(--accent-soft); }
     html:not(.js) .walk-actions button { display: none; }
+    .answer-brief pre { margin: .5rem 0; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: .86rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .answer-brief summary { cursor: pointer; font-weight: 600; }
     .lens-bar { display: grid; gap: .45rem; margin: 1.15rem 0 .35rem; padding: .65rem .85rem; border: 1px solid color-mix(in oklab, var(--accent) 24%, var(--line)); border-radius: var(--radius); background: color-mix(in oklab, var(--accent) 5%, var(--surface)); }
     :is(html[data-domain-lens], .lens-scope[data-domain-lens]) .lens-bar { border-color: color-mix(in oklab, var(--accent) 48%, var(--line)); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
     .lens-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; }
@@ -1137,6 +1147,19 @@
     <article class="door"><h3><a href="/build">Engineer or editor</a></h3><p>Take a line apart, compare <a href="/forms/">forms side by side</a>, or mount <a href="/install#repository">.spw/_workbench</a>.</p></article>
     <article class="door"><h3><a href="/llms.txt">How to answer in Spw</a></h3><p>For language models and agents: the plain-text grammar, worked answers, <a href="/llms-full.txt">full corpus</a>, and <a href="/init">repo setup</a>.</p></article>
   </div>
+  <details class="answer-brief">
+  <summary>How an answer in Spw is written</summary>
+  <p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. Two readings of one thing fill the same slots, so the slot that differs names the difference:</p>
+  <pre>garden[weekly]{beds, compost}(saturday)&lt;plot&gt;
+garden[weekly]{beds, seedlings}(saturday)&lt;plot&gt;</pre>
+  <p>A conversation is readings side by side. Each speaker's reading puts @ after the name, so the crux is the slot where they part, and a question carries the probe that would settle it:</p>
+  <pre>ana@[productive]{focus, quiet}(home)&lt;remote_work&gt;
+ben@[isolating]{focus, quiet}(home)&lt;remote_work&gt;
+?[&quot;is the quiet chosen or imposed?&quot;]{
+  !probe{ &quot;ask each which week they would repeat&quot; }
+}</pre>
+  <p>On X a reply fits 280 characters, and an @ after a name notifies no one. <a href="/llms.txt">The whole form</a> has every mark and the card templates.</p>
+</details>
   <nav class="quest-path" aria-label="On this page">
     <ol>
       <li><a href="#start"><span class="step">1</span> Start from a line</a></li>

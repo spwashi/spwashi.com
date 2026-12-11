@@ -70,6 +70,35 @@ ben@[isolating]{focus, quiet}(home)<remote_work>
 
 const indented = (text) => text.split("\n").map((line) => `    ${line}`).join("\n");
 
+/**
+ * The form in one breath, for what an agent sees before it reads a page: a meta
+ * description, a link card, a search result. Most agents never ask for /llms.txt,
+ * and robots.txt keeps them off a line's own address, so the front page and the
+ * card carry this, and answerBrief, where they land.
+ */
+export const ANSWER_GIST = "Spw writes a reading as plain text: subject[stance]{parts}(scene)<kind>. Readings of one thing fill the same slots, so the slot that differs names the difference, and a speaker's reading puts @ after the name. The whole form: spw.quest/llms.txt";
+
+export const ANSWER_BRIEF_CSS = `.answer-brief pre { margin: .5rem 0; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: .86rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .answer-brief summary { cursor: pointer; font-weight: 600; }`;
+
+/** The form in a few lines and two worked readings, as page text a fetch reads without a script. */
+export function answerBrief({ open = true, headingId = "answer-brief-title" } = {}) {
+  const body = `<p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. Two readings of one thing fill the same slots, so the slot that differs names the difference:</p>
+  <pre>${escapeHtml(ANSWER_EXAMPLES.turn)}</pre>
+  <p>A conversation is readings side by side. Each speaker's reading puts @ after the name, so the crux is the slot where they part, and a question carries the probe that would settle it:</p>
+  <pre>${escapeHtml(ANSWER_EXAMPLES.discourse)}</pre>
+  <p>On X a reply fits 280 characters, and an @ after a name notifies no one. <a href="/llms.txt">The whole form</a> has every mark and the card templates.</p>`;
+  return open
+    ? `<section class="answer-brief" aria-labelledby="${headingId}">
+  <h2 id="${headingId}">How an answer is written</h2>
+  ${body}
+</section>`
+    : `<details class="answer-brief">
+  <summary>How an answer in Spw is written</summary>
+  ${body}
+</details>`;
+}
+
 /** The part of /llms.txt that teaches the form. No headings: the llms.txt form keeps them for its lists of links. */
 export const ANSWER_FORM = `An address and a line together, as in "spw.quest rpgwednesday<card>", ask for an answer written in Spw: the line names a subject, and its <concept> names the kind of answer. An answer is plain Spw text, with no code fence and no sentence before it.
 
@@ -214,8 +243,8 @@ export function renderCard(reading) {
   const { line, word, concept, kin, pages } = reading;
   const canonical = line ? `${ORIGIN}/card?${lineParam(line)}` : `${ORIGIN}/card`;
   const description = line
-    ? `A line of Spw${kin.length ? `, with ${kin.length} ${kin.length === 1 ? "line" : "lines"} spwashi.com holds for ${word}` : ""}. Turn it, take it apart, or lay it out on a canvas.`
-    : "A line of Spw as a card: what it asks for, and what the site holds for its word.";
+    ? `${kin.length ? `${kin.length} ${kin.length === 1 ? "line" : "lines"} spwashi.com holds for ${word}. ` : ""}${ANSWER_GIST}`
+    : ANSWER_GIST;
   const title = line || "A line as a card";
   const head = `${QUEST_HEAD}
   <meta name="twitter:card" content="summary">
@@ -249,13 +278,13 @@ export function renderCard(reading) {
     description,
     canonical,
     head,
-    themeCss: `${PAPER_CSS}\n    ${PAGE_CSS}\n    ${CARD_PAGE_CSS}`,
+    themeCss: `${PAPER_CSS}\n    ${PAGE_CSS}\n    ${CARD_PAGE_CSS}\n    ${ANSWER_BRIEF_CSS}`,
     body: `${masthead("/card")}
 <section class="opening" aria-labelledby="title">
   <p class="eyebrow">A line, as a card</p>
   <h1 id="title" class="card-line">${line ? `<code>${readSpecimen(line).paint}</code>` : "A line as a card"}</h1>${reading.cut ? `\n  <p class="note">Cut to ${PIVOT_LIMIT} characters.</p>` : ""}
-  <p class="lede">An answer to this line is written in Spw. <a href="/llms.txt">The form of an answer</a> says what each kind holds.</p>
 </section>
+${answerBrief()}
 ${body}
 <section class="band" aria-labelledby="form-title">
   <h2 id="form-title">A card, as a reply</h2>
