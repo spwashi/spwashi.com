@@ -22,13 +22,12 @@
 // The line is read by the site's reader (the same parse the guide uses), in
 // the worker for the page at rest and in the page as the hand works. fieldKit
 // travels to the page by toString(), so nothing inside it may reach outside it.
-import { escapeHtml, layout } from "../../lib/shell.js";
+import { escapeHtml } from "../../lib/shell.js";
 import { quietParse } from "./workbench.js";
 import { PEER_BRACES, PEER_SIGILS } from "../../lib/peer-kit.js";
 import { scriptAddress } from "./build.js";
 import { OPERATORS } from "./guide.js";
-import { PAGE_CSS, QUEST_HEAD, masthead } from "./page.js";
-import { PAPER_CSS } from "./paper.js";
+import { masthead, QUEST_HEAD, questLayout } from "./page.js";
 
 /** The line the page opens with: a joint, a lifted body, a settled body, and a sight line across the two. */
 export const PHYSICS_DEFAULT = "garden[care]{seed: water, ^sky{sun, rain}, .bed{soil, @rain}}";
@@ -1157,14 +1156,12 @@ import { parse } from "/parser.js";
 }
 
 export function renderPhysics(state) {
-  const page = layout({
+  const page = questLayout({
     title: state.asked ? `spw.quest — at rest: ${state.reading.line.slice(0, 60)}` : "spw.quest — a line at rest",
     description: "One line of Spw drawn as bodies inside bodies. Push a part and it comes home; let a visitor in and the line stays as written; keep the visitor and the line says so.",
     canonical: "https://spw.quest/physics",
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${PHYSICS_CSS}`,
+    themeCss: `${PHYSICS_CSS}`,
     body: `${masthead("/physics")}
 ${physicsBody(state)}
 <p class="also"><a href="/pivot">Pivot a line</a> · <a href="/constructs">Constructs</a> · <a href="/bench/">The bench</a> · <a href="/build">Take one line apart</a> · <a href="/learn">Learn it a mark at a time</a></p>`,

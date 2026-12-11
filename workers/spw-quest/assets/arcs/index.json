@@ -1,15 +1,15 @@
 {
   "about": "https://spw.quest/arcs/",
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "windows": [
     7,
     30,
     90
   ],
   "total": [
-    9,
+    4,
     125,
-    552
+    528
   ],
   "lenses": [
     {
@@ -70,13 +70,13 @@
     {
       "key": "entry",
       "counts": [
-        2,
+        1,
         2,
         2
       ],
       "example": "studio[entry]{visual, story, web, language, practice}<explore>",
       "route": "/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "instrument",
@@ -92,7 +92,7 @@
     {
       "key": "material",
       "counts": [
-        1,
+        0,
         2,
         2
       ],
@@ -127,13 +127,13 @@
     {
       "key": "explore",
       "counts": [
-        6,
+        1,
         6,
         6
       ],
       "example": "studio[entry]{visual, story, web, language, practice}<explore>",
       "route": "/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "now",
@@ -329,13 +329,13 @@
     {
       "key": "studio",
       "counts": [
-        6,
+        1,
         9,
         9
       ],
       "example": "studio[entry]{visual, story, web, language, practice}<explore>",
       "route": "/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "season",
@@ -397,7 +397,7 @@
       "counts": [
         0,
         2,
-        11
+        7
       ],
       "example": "practice{ math, art, language } ~> <trace>",
       "route": "/now/",
@@ -415,14 +415,14 @@
       "rising": false
     },
     {
-      "key": "creator",
+      "key": "cauldron",
       "counts": [
         0,
         2,
-        5
+        3
       ],
-      "example": "creator[pfp]{drop.kit.palette}<edition>",
-      "route": "/services/creator/",
+      "example": "cauldron[lens]{terms}<projection>",
+      "route": "/topics/software/spw/",
       "rising": false
     }
   ],
@@ -430,20 +430,20 @@
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        6,
+        1,
         37,
         223
       ],
       "example": "studio[entry]{visual, story, web, language, practice}<explore>",
       "route": "/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "word[lens]{body}",
       "counts": [
         0,
         21,
-        171
+        147
       ],
       "example": "spw[reading]{open.sit}",
       "route": "/topics/software/spw/",

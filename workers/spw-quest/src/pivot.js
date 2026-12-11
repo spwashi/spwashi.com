@@ -3,14 +3,14 @@
 // that line is already on the shelf, and keeps the way back. /build pivots the
 // line it assembles; this pivots any line, and draws its alternatives from the
 // shelf, so a turn tends to land somewhere a page already stands.
-import { escapeHtml, layout } from "../../lib/shell.js";
+import { escapeHtml } from "../../lib/shell.js";
 import { scriptAddress } from "./build.js";
 import { CARD_CSS, cardFacts, cardLink, questCard } from "./cards.js";
 import { clientLensInit, clientLensPayload, lensBarHtml, lensCss, lensHtmlAttrs } from "./lens.js";
 import { COMPOUND_JOIN_OPERATORS, readBodyJoins, readSlotOrder } from "../../../public/js/semantic/expression-query.js";
 import { OPERATORS } from "./guide.js";
-import { PAGE_CSS, QUEST_HEAD, masthead } from "./page.js";
-import { PAPER_CSS } from "./paper.js";
+import { masthead, QUEST_HEAD, questLayout } from "./page.js";
+
 import { readSpecimen } from "./specimen-reading.js";
 import { SPECIMENS, findSpecimens, nameOf, readQuery, specimenById, whereOf } from "./specimens.js";
 
@@ -693,14 +693,12 @@ export const PIVOT_CSS = `${CARD_CSS}
 export function renderPivot(state, lens = null) {
   const scopeAttr = lens ? ` data-server-lens="true" ${lensHtmlAttrs(lens)}` : "";
   const lensScript = `(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`;
-  return layout({
+  return questLayout({
     title: state.line ? `spw.quest — pivot ${state.line.slice(0, 60)}` : "spw.quest — pivot a line",
     description: "One line of Spw and the lines one change away from it, each shown before you go, with the way back kept.",
     canonical: "https://spw.quest/pivot",
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${PIVOT_CSS}
+    themeCss: `${PIVOT_CSS}
     ${lensCss()}`,
     script: [state.line ? `(${instrument.toString()})();` : "", lensScript].filter(Boolean).join("\n"),
     body: `${masthead("/pivot")}

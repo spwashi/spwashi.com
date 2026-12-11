@@ -5,12 +5,14 @@
 // assets/_headers restates its headers, and test/static.test.mjs holds both.
 // --check fails when a file on disk differs from what the worker would send.
 // It also copies the site bundle to assets/parser.js, byte for byte: the browser's
-// /parser.js, which the worker no longer holds.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+// /parser.js, which the worker no longer holds; and writes the rooms' shared
+// stylesheet (src/page.js QUEST_SHEET) into assets/styles/, removing any older one.
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import worker from "./src/index.js";
 import { CONSTANT_ANSWERS } from "./src/crawl.js";
+import { QUEST_SHEET, QUEST_SHEET_CSS } from "./src/page.js";
 
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), "assets");
 const NO_ASSETS = { fetch: async () => new Response("Not found", { status: 404 }) };
@@ -46,5 +48,20 @@ if (check) {
 } else {
   await writeFile(parserTarget, bundle);
   console.log(`[carry-answers] wrote assets/parser.js (${(bundle.length / 1024).toFixed(1)} KiB), the site bundle byte for byte`);
+}
+// The rooms' stylesheet: one file, named by its bytes.
+const STYLES = path.join(ASSETS, "styles");
+const sheetTarget = path.join(ASSETS, QUEST_SHEET);
+const strays = (await readdir(STYLES).catch(() => [])).filter((name) => `/styles/${name}` !== QUEST_SHEET);
+if (check) {
+  if ((await readFile(sheetTarget, "utf8").catch(() => "")) !== QUEST_SHEET_CSS || strays.length) {
+    drift += 1;
+    console.error(`[carry-answers] assets/styles/ does not hold exactly ${QUEST_SHEET}; run this without --check`);
+  }
+} else {
+  await mkdir(STYLES, { recursive: true });
+  for (const name of strays) await rm(path.join(STYLES, name));
+  await writeFile(sheetTarget, QUEST_SHEET_CSS);
+  console.log(`[carry-answers] wrote assets${QUEST_SHEET} (${(QUEST_SHEET_CSS.length / 1024).toFixed(1)} KiB)${strays.length ? `, removed ${strays.join(", ")}` : ""}`);
 }
 if (check && drift) process.exit(1);

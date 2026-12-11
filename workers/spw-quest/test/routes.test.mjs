@@ -14,6 +14,7 @@ import { FILE_DATA, fileKit, outlineFile, paintFile, readFile } from '../src/fil
 import { parse as parsePinned } from '../assets/parser/2026.10.13/reader.min.js';
 import { PEER_FONTS, PEER_SCRIPTS } from '../../lib/peer-kit.js';
 import { BASE_SECURITY, escapeHtml } from '../../lib/shell.js';
+import { QUEST_SHEET, QUEST_SHEET_CSS } from '../src/page.js';
 import { readConfig } from '../../autonomous-feedback/src/config.js';
 
 const get = (host, path, options) => worker.fetch(new Request(`https://${host}${path}`, options));
@@ -104,7 +105,7 @@ const ORIGIN = [
 ];
 const SITE_BUNDLE = new URL('../../../public/js/semantic/spw-workbench-reader.js', import.meta.url);
 const SHELL_CSP = BASE_SECURITY['Content-Security-Policy'];
-const PAGE_CSP = SHELL_CSP.replace("style-src 'unsafe-inline';", "style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self';");
+const PAGE_CSP = SHELL_CSP.replace("style-src 'unsafe-inline';", "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self';");
 const LIVE_CSP = `${PAGE_CSP.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")}; connect-src 'self'`;
 
 test('the guide opens with a file people keep, read by the worker with scripts off', async () => {
@@ -157,8 +158,11 @@ test('the guide opens with a file people keep, read by the worker with scripts o
   assert.doesNotMatch(page, /src="https?:|url\("https?:/);
   for (const face of PEER_FONTS) {
     assert.ok(page.includes(`<link rel="preload" href="/fonts/${face.file}" as="font" type="font/woff2" crossorigin>`), face.file);
-    assert.ok(page.includes(`src: url("/fonts/${face.file}") format("woff2")`), face.file);
+    assert.ok(QUEST_SHEET_CSS.includes(`src: url("/fonts/${face.file}") format("woff2")`), face.file);
   }
+  // What every room shares is one stylesheet, linked; the guide keeps only its own rules inline.
+  assert.ok(page.includes(`<link rel="stylesheet" href="${QUEST_SHEET}">`));
+  assert.ok(!page.includes(QUEST_SHEET_CSS.slice(0, 200)));
   // Old #claude links forward to the install page, and old #act links to /learn.
   assert.match(page, /dataset\.setupSets = "shell claude codex grok paste"/);
   assert.match(page, /dataset\.panels = "write act hold name point ask grow"/);

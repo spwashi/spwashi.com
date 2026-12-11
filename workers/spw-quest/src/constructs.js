@@ -8,12 +8,12 @@
 // leaves the call open.
 import { COMPOUND_JOIN_OPERATORS, readBodyJoins } from "../../../public/js/semantic/expression-query.js";
 import { glyphReadings } from "./workbench.js";
-import { escapeHtml, layout } from "../../lib/shell.js";
+import { escapeHtml } from "../../lib/shell.js";
 import { CARD_CSS, cardFacts, cardLink, questCard } from "./cards.js";
 import { paintFile, readFile } from "./file-reader.js";
 import { CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS } from "./guide.js";
-import { PAGE_CSS, QUEST_HEAD, masthead } from "./page.js";
-import { PAPER_CSS } from "./paper.js";
+import { masthead, QUEST_HEAD, questLayout } from "./page.js";
+
 import { physicsHref } from "./physics.js";
 import { SPECIMENS, findSpecimens, readQuery, specimenById } from "./specimens.js";
 
@@ -417,14 +417,12 @@ export const CONSTRUCTS_CSS = `${CARD_CSS}
 
 /** The whole page, under the shared head, masthead and paper. */
 export function renderConstructs() {
-  return layout({
+  return questLayout({
     title: "spw.quest — constructs",
     description: "The shapes a line of Spw takes, one card each, with what holds it, what it holds, and how the shelf uses it.",
     canonical: "https://spw.quest/constructs",
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${CONSTRUCTS_CSS}`,
+    themeCss: `${CONSTRUCTS_CSS}`,
     body: `${masthead("/constructs")}
 ${constructsBody()}
 <p class="also"><a href="/specimens">Specimens</a> · <a href="/pivot">Pivot a line</a> · <a href="/build">Take one line apart</a> · <a href="/learn">Learn it a mark at a time</a></p>`,

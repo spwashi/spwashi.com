@@ -11,8 +11,8 @@ import { PANEL_EDGES, SHELF_LINKS } from "./readings-data.js";
 import { noteBootScript } from "./note.js";
 import { PANEL_CSS, QUEST_WORD, carriedWord, stepSurface, withWord } from "./panel.js";
 import { BUILD_CSS, BUILD_DEFAULTS, MAX_SCRIPT, assemble, buildFrom, buildSurface, factshiftScriptHref, focusLines, focusSlots, formatScript, readSpw64, safeName, toolActions } from "./build.js";
-import { PAPER_CSS, PAPER_THEME } from "./paper.js";
-import { LIVE_CSP, PAGE_CSS, QUEST_HEAD, masthead, page, pickRow } from "./page.js";
+import { PAPER_THEME } from "./paper.js";
+import { LIVE_CSP, masthead, page, pickRow, QUEST_HEAD, QUEST_SHEET, QUEST_SHEET_CSS, QUEST_SHEET_PATH, questLayout } from "./page.js";
 import { displayMenu, displayScript } from "./display.js";
 import { handleParser, isParserPath } from "./parser-releases.js";
 import { SWITCH_CSS, parserSwitch, switchBanner, switchLoader, switchModulePath } from "./parser-switch.js";
@@ -29,7 +29,7 @@ import { PINNED_READER, PINNED_RELEASE, SHELL_VERSION, newestPublished, releaseN
 import { ROBOTS, sitemap, wantsText, withRobots } from "./crawl.js";
 import { APP_INSTALL_CSS, MANIFEST_PATH, appInstallSection, isAppIconPath, questAppInstall, serveAppIcon, serveManifest } from "./quest-manifest.js";
 import { socialImage } from "../../lib/http.js";
-import { BASE_SECURITY, escapeHtml, jsonResponse, layout, wantsJson } from "../../lib/shell.js";
+import { BASE_SECURITY, escapeHtml, jsonResponse, wantsJson } from "../../lib/shell.js";
 import { PEER_BRACES, PEER_SIGILS } from "../../lib/peer-kit.js";
 import { isPeerAssetPath, servePeerAsset } from "../../lib/peer-assets.js";
 
@@ -351,15 +351,13 @@ function renderInstall() {
     </figure>
   </section>`).join("\n  ");
   const firstPatch = QUEST_PROMPTS.find((prompt) => prompt.id === "first-patch");
-  return layout({
+  return questLayout({
     title: "spw.quest — on your phone, or in a repository",
     description: "Add spw.quest to your home screen, or initialize Spw Workbench in a repository: copy one block and run it from the root. It stops before any commit.",
     canonical: "https://spw.quest/install",
     head: QUEST_HEAD,
     script: `(${questTabs.toString()})();\n(${questAppInstall.toString()})();`,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${APP_INSTALL_CSS}
+    themeCss: `${APP_INSTALL_CSS}
     main > :not(.masthead) { max-width: 46rem; }
     html:not(.js) label.check, html:not(.js) .git-added { display: none; }
     html.js .tabpanel .git-added { display: none; margin: .2rem 0 .7rem; }
@@ -730,7 +728,7 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
   const heroExpr = `editor@cut{rough ~> fine ~> locked}(deadline)<reel>\n?["what broke the pacing?"]{ !probe{ "watch scene 3 muted" } }`;
   const setIds = INSTRUCTION_SETS.map((set) => set.id).join(" ");
   const scopeAttr = lens ? ` data-server-lens="true" ${lensHtmlAttrs(lens)}` : "";
-  return layout({
+  return questLayout({
     title: "spw.quest — a guide to the Spw language",
     description: ANSWER_GIST,
     canonical: "https://spw.quest/",
@@ -744,9 +742,7 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
   <meta property="og:image" content="${socialImage("https://spw.quest/icons/quest-512.png")}">
   <meta property="og:image:alt" content="The spw.quest mark">`,
     script: `document.documentElement.dataset.setupSets = ${JSON.stringify(setIds)};\ndocument.documentElement.dataset.panels = ${JSON.stringify(STEPS.map((step) => step.id).join(" "))};\n(${forwardOldHash.toString()})();\n(${toolActions.toString()})();\n(${interactiveInterpretations.toString()})(${JSON.stringify(interpretCatalog).replace(/</g, "\\u003c")});\n(${releaseNotice.toString()})(${JSON.stringify(PINNED_RELEASE)}, ${newestPublished.toString()});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${FILE_CSS}
+    themeCss: `${FILE_CSS}
     ${GUIDE_CSS}
     ${WALK_CSS}
     ${ANSWER_BRIEF_CSS}
@@ -947,14 +943,12 @@ function offerHeldWord(carried) {
 /** The seven panels from the workbench's quest, walked as a path; each line is read as it changes. `word` is a word of the reader's, carried through the panels where the quest says door. */
 function renderLearn(word = "") {
   const steps = STEPS.map((step, index) => `<li>${stepSurface(withWord(step, word), { index, word })}</li>`).join("\n  ");
-  return layout({
+  return questLayout({
     title: "spw.quest — learn Spw a mark at a time",
     description: "Seven panels, one line each, from plain words to a question that carries its own probe.",
     canonical: "https://spw.quest/learn",
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${PANEL_CSS}
+    themeCss: `${PANEL_CSS}
     ${PATH_CSS}
     .opening { margin: 0 0 1.2rem; }
     .opening h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 5vw, 2.4rem); }
@@ -987,15 +981,13 @@ ${displayScript()}`,
 
 function renderBuild(slots, script = assemble(slots), filename = `${slots.word || "line"}.spw`, focus = {}, lens = null) {
   const scopeAttr = lens ? ` data-server-lens="true" ${lensHtmlAttrs(lens)}` : "";
-  return layout({
+  return questLayout({
     title: "spw.quest — take one line apart",
     description: "Start from a song, a picture brief or a scene: edit the file, see what a tool reads from it, and take any line apart, each slot offering the words the rest of the file already uses.",
     canonical: "https://spw.quest/build",
     head: QUEST_HEAD,
     script: `(${readSpw64.toString()})();\n(${toolActions.toString()})();\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${FILE_CSS}
+    themeCss: `${FILE_CSS}
     ${BUILD_CSS}
     ${lensCss()}
     .opening { margin: 0 0 1.2rem; }
@@ -1020,14 +1012,12 @@ ${displayScript()}`,
 
 /** The shelf of specimens, a search by slot, and two lines side by side; all of it in the address, all of it with scripts off. */
 function renderSpecimens(state) {
-  return layout({
+  return questLayout({
     title: "spw.quest — specimens",
     description: "Lines of Spw from spwashi.com, read with scripts off: find them by slot, and hold two side by side.",
     canonical: "https://spw.quest/specimens",
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${SPECIMENS_CSS}`,
+    themeCss: `${SPECIMENS_CSS}`,
     body: `${masthead("/specimens")}
 ${specimensBody(state)}
 <p class="also"><a href="/">Back to the guide</a> · <a href="/constructs">Constructs</a> · <a href="/pivot">Pivot a line</a> · <a href="/build">Take one line apart</a> · <a href="/learn">Learn it a mark at a time</a></p>`,
@@ -1042,14 +1032,12 @@ function renderRead(step, line, { cut = false, word = "" } = {}) {
   const onward = next
     ? `<a class="chip" href="/read?step=${escapeHtml(next.id)}${wordQuery}">Next: ${escapeHtml(next.id)}</a>`
     : `<a class="chip" href="/install">Install the workbench</a>`;
-  return layout({
+  return questLayout({
     title: `spw.quest — ${step.id}, panel ${index + 1} of ${STEPS.length}`,
     description: step.reads,
     canonical: `https://spw.quest/learn#${step.id}`,
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${PANEL_CSS}
+    themeCss: `${PANEL_CSS}
     ${PATH_CSS}
     main > :not(.masthead) { max-width: 46rem; }
     .path { margin: .4rem 0 1.1rem; }
@@ -1069,13 +1057,12 @@ ${cut ? `<p class="note">Only the first ${LINE_LIMIT} characters were read.</p>`
 
 function renderNoStep(asked) {
   const list = STEPS.map((step, index) => `<li><a href="/read?step=${escapeHtml(step.id)}">${index + 1}. ${escapeHtml(step.id)}</a></li>`).join("\n  ");
-  return layout({
+  return questLayout({
     title: "spw.quest — no such panel",
     description: "The panels spw.quest can read a line for.",
     canonical: "https://spw.quest/",
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}`,
+    themeCss: "",
     body: `${masthead("/learn")}
 <h1>No panel named ${asked ? `“${escapeHtml(asked)}”` : "in this link"}.</h1>
 <p>These are the panels:</p>
@@ -1229,14 +1216,12 @@ async function handleQuest(request, url) {
 
 /** What the shell shows when a page was not saved and the network is gone. It does not register the shell itself. */
 function renderOffline() {
-  return layout({
+  return questLayout({
     title: "spw.quest — offline",
     description: "This page was not saved for reading without a connection.",
     canonical: "https://spw.quest/",
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    main > :not(.masthead) { max-width: 40rem; }
+    themeCss: `main > :not(.masthead) { max-width: 40rem; }
     .offline-card { margin: 1.5rem 0 1.8rem; padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
     .offline-card h2 { font-size: 1.15rem; margin-bottom: .4rem; }
     .offline-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; }
@@ -1256,6 +1241,16 @@ function renderOffline() {
   </div>
   <p class="offline-retry"><button type="button" class="quiet-button" onclick="location.reload()">Check connection again</button></p>
 </section>`,
+  });
+}
+
+/** The rooms' shared stylesheet (page.js QUEST_SHEET), with the headers assets/_headers gives the file. */
+function serveQuestSheet(request, url) {
+  const headers = { "X-Content-Type-Options": "nosniff", "Cross-Origin-Resource-Policy": "same-origin", "Content-Type": "text/css; charset=UTF-8" };
+  if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", { status: 405, headers: { ...headers, Allow: "GET, HEAD" } });
+  const current = url.pathname === QUEST_SHEET;
+  return new Response(request.method === "HEAD" ? null : QUEST_SHEET_CSS, {
+    headers: { ...headers, "Cache-Control": current ? "public, max-age=31536000, immutable" : "public, max-age=300" },
   });
 }
 
@@ -1304,6 +1299,9 @@ async function route(request, env) {
   if (isAppIconPath(url.pathname)) return serveAppIcon(request, url, env);
   // The shell (assets/sw.js), which keeps the guide for reading offline.
   if (url.pathname === "/sw.js") return serveShellScript(request, url, env);
+  // The rooms' shared stylesheet. The assets layer answers it first; this answers when the file is
+  // missing, and answers an earlier deploy's name with today's rules for a few minutes, not a year.
+  if (QUEST_SHEET_PATH.test(url.pathname)) return serveQuestSheet(request, url);
   // The shelf's landing and indexes are static pages, written by carry-shelf.mjs into assets/shelf/.
   // So are /bench/ (src/bench.js) and /arcs/, written by carry-arcs.mjs from the site's history.
   if (["/shelf", "/shelf/plans", "/forms", "/arcs", "/bench"].includes(url.pathname)) return Response.redirect(`${url.origin}${url.pathname}/`, 301);

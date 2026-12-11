@@ -7,6 +7,11 @@
 // - The shell, at install: /offline, the two faces, the manifest and its
 //   icons, and the reader the guide pins, stored only after its SHA-256
 //   matches the pin.
+// - The rooms' stylesheet, named by its bytes (/styles/quest.<hash>.css): the
+//   one /offline links is kept at install, and a newer one replaces it the
+//   first time a page asks for it. Offline, a page saved under an earlier
+//   deploy names an older sheet and gets the one kept, as the worker answers
+//   an old name with today's rules. A new sheet needs no new SHELL_VERSION.
 // - The guide, network first: a navigation to /, /?note or exactly one
 //   ?example= is stored under its own key after a good response, and served
 //   from there only when the network fails.
@@ -38,6 +43,7 @@ const SHELL_FILES = [
   "/icons/quest-mask-512.png",
 ];
 const SHELL_PATHS = new Set([OFFLINE, ...SHELL_FILES]);
+const SHEET = /^\/styles\/quest\.[0-9a-f]{8}\.css$/;
 const PAGE_PATHS = new Set(["/learn", "/build", "/install", "/parser/"]);
 const HTML = { Accept: "text/html" };
 
@@ -56,8 +62,15 @@ self.addEventListener("install", (event) => {
       throw new Error("spw.quest shell: the file at the pinned address does not match the pin");
     }
     await shell.put(PINNED_READER, reader);
-    await shell.put(new Request(OFFLINE, { headers: HTML }), await fetch(new Request(OFFLINE, { headers: HTML })));
+    const offline = await fetch(new Request(OFFLINE, { headers: HTML }));
+    const named = /href="(\/styles\/quest\.[0-9a-f]{8}\.css)"/.exec(await offline.clone().text());
+    await shell.put(new Request(OFFLINE, { headers: HTML }), offline);
     await shell.addAll(SHELL_FILES);
+    if (named) {
+      const sheet = await fetch(named[1]);
+      if (!storable(sheet)) throw new Error("spw.quest shell: the stylesheet /offline names did not load");
+      await keepSheet(shell, named[1], sheet);
+    }
   })());
 });
 
@@ -127,6 +140,34 @@ async function shellFile(request, path) {
   return response;
 }
 
+/** The one stylesheet kept: any other is dropped first. */
+async function keepSheet(shell, path, response) {
+  for (const key of await shell.keys()) if (SHEET.test(new URL(key.url).pathname)) await shell.delete(key);
+  await shell.put(path, response);
+}
+
+/**
+ * A stylesheet: kept bytes first, since a name never changes its bytes. A sheet
+ * served as immutable is the current one, and replaces the one kept; an older
+ * name the worker answers with today's rules is passed through, not kept.
+ */
+async function sheetFile(request, path) {
+  const shell = await caches.open(SHELL_CACHE);
+  const hit = await shell.match(path);
+  if (hit) return hit;
+  let response;
+  try {
+    response = await fetch(request);
+  } catch {
+    for (const key of await shell.keys()) if (SHEET.test(new URL(key.url).pathname)) return shell.match(key);
+    return new Response("", { status: 503, headers: { "Content-Type": "text/css; charset=UTF-8" } });
+  }
+  if (storable(response) && /immutable/.test(response.headers.get("cache-control") || "")) {
+    keepSheet(shell, path, response.clone()).catch(() => {});
+  }
+  return response;
+}
+
 async function pinnedReader() {
   const shell = await caches.open(SHELL_CACHE);
   const hit = await shell.match(PINNED_READER);
@@ -157,6 +198,10 @@ self.addEventListener("fetch", (event) => {
   }
   if (SHELL_PATHS.has(url.pathname) && !url.search) {
     event.respondWith(shellFile(request, url.pathname));
+    return;
+  }
+  if (SHEET.test(url.pathname) && !url.search) {
+    event.respondWith(sheetFile(request, url.pathname));
     return;
   }
   if (request.mode !== "navigate") return;

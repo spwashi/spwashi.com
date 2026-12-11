@@ -6,13 +6,13 @@
 // cards and lines are the same ones /specimens draws, so the static pages and
 // the live search cannot drift.
 import { OPERATORS } from "./guide.js";
-import { PAPER_CSS } from "./paper.js";
-import { PAGE_CSS, QUEST_HEAD, masthead } from "./page.js";
+
+import { masthead, QUEST_HEAD, questLayout } from "./page.js";
 import { SPECIMENS, SPECIMENS_CSS, breakable, planGroups } from "./specimens.js";
 import { FORMS_CSS, formsBody } from "./forms.js";
 import { ORIGIN, asServed } from "./crawl.js";
 import { BENCH_CSS, benchBody } from "./bench.js";
-import { escapeHtml, layout } from "../../lib/shell.js";
+import { escapeHtml } from "../../lib/shell.js";
 
 const count = (source) => SPECIMENS.filter((specimen) => specimen.source === source).length;
 
@@ -42,14 +42,12 @@ export const SHELF_CSS = `.shelf-page { display: grid; gap: 1.8rem; }
     .op-group > h2 .count { color: var(--muted); font-weight: 500; }`;
 
 export function shelfPage({ title, description, canonical, body, here = "/shelf/", main = "shelf-page", css = "" }) {
-  return layout({
+  return questLayout({
     title,
     description,
     canonical,
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}
-    ${PAGE_CSS}
-    ${SPECIMENS_CSS}
+    themeCss: `${SPECIMENS_CSS}
     ${SHELF_CSS}${css ? `
     ${css}` : ""}`,
     body: `${masthead(here)}

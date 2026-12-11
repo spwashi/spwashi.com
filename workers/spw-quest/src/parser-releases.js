@@ -14,9 +14,9 @@
 // newest release or patch and never to a prerelease; /parser/next.js moves to the newest
 // prerelease. Pages, manifests and indexes keep a short cache.
 import { WORKBENCH } from "./quest.js";
-import { PAPER_CSS } from "./paper.js";
-import { PAGE_CSS, QUEST_HEAD, masthead, page } from "./page.js";
-import { BASE_SECURITY, escapeHtml, layout, wantsJson } from "../../lib/shell.js";
+
+import { masthead, page, QUEST_HEAD, questLayout } from "./page.js";
+import { BASE_SECURITY, escapeHtml, wantsJson } from "../../lib/shell.js";
 
 export const RELEASE_SCHEMA = "spw.parser-release/2";
 export const INDEX_SCHEMA = "spw.parser-index/2";
@@ -182,12 +182,12 @@ function renderIndex({ releases, prereleases }) {
     ${prereleases.map(prereleaseItem).join("\n    ")}
   </ul>
 <p><a href="${PRE_INDEX_PATH}"><code>prereleases.json</code></a> lists them for a program. <a href="${NEXT_PATH}"><code>next.js</code></a> redirects to the newest prerelease, a minute at a time.</p>` : "";
-  return layout({
+  return questLayout({
     title: "spw.quest — parser releases",
     description: "Dated builds of the Spw parser, newest first. A dated path never changes.",
     canonical: "https://spw.quest/parser/",
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}\n    ${PAGE_CSS}\n    main > :not(.masthead) { max-width: 52rem; }\n    ${RELEASE_CSS}`,
+    themeCss: `main > :not(.masthead) { max-width: 52rem; }\n    ${RELEASE_CSS}`,
     body: `${masthead("/parser/")}
 <h1>Parser releases</h1>
 <p class="lede">Dated builds of the Spw parser, newest first. A file under a dated path never changes, so another page can import it by its full address. A published day is never cut again; a fix to it is a patch, <code>-patch.1</code> and on, listed above its day.</p>
@@ -264,12 +264,12 @@ function renderRelease(manifest, origin) {
   const revision = String(workbench.revision || "");
   const def = manifest.default || {};
   const target = manifest.files.find((file) => file.path === def.path)?.alias;
-  return layout({
+  return questLayout({
     title: `spw.quest — parser ${words.label}${name}`,
     description: `Spw parser ${kind} ${name}: every file with its size, hash and integrity, cut from one workbench revision.`,
     canonical: `https://spw.quest/parser/${name}/`,
     head: QUEST_HEAD,
-    themeCss: `${PAPER_CSS}\n    ${PAGE_CSS}\n    main > :not(.masthead) { max-width: 52rem; }\n    ${RELEASE_CSS}`,
+    themeCss: `main > :not(.masthead) { max-width: 52rem; }\n    ${RELEASE_CSS}`,
     body: `${masthead("/parser/")}
 <p class="kicker"><a href="/parser/">parser</a> · ${pre ? `<a href="/parser/#prereleases">prereleases</a> · ` : ""}${escapeHtml(name)}</p>
 <h1>Parser ${words.label}${escapeHtml(name)}</h1>

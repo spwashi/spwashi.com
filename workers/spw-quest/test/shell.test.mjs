@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import worker from '../src/index.js';
-import { PAGE_CSP } from '../src/page.js';
+import { PAGE_CSP, QUEST_SHEET } from '../src/page.js';
 import { APP_ICONS } from '../src/quest-manifest.js';
 import { PINNED_READER, PINNED_READER_SHA256, PINNED_RELEASE, SHELL_VERSION } from '../src/shell-pin.js';
 import { PEER_FONTS } from '../../lib/peer-kit.js';
@@ -49,6 +49,15 @@ class FakeCache {
     const key = this.key(request);
     const hit = this.entries.find((entry) => entry.url === key.url && (!entry.vary.includes('accept') || entry.accept === key.accept));
     return hit ? hit.response.clone() : undefined;
+  }
+  async keys() {
+    return this.entries.map((entry) => new SwRequest(entry.url));
+  }
+  async delete(request) {
+    const key = this.key(request);
+    const before = this.entries.length;
+    this.entries = this.entries.filter((entry) => entry.url !== key.url);
+    return this.entries.length < before;
   }
   async addAll(urls) {
     for (const url of urls) {
@@ -168,7 +177,7 @@ test('install keeps the shell, and only a reader that matches the pin', async ()
   await shell.install();
   const kept = shell.stores.get(`spw-quest-shell-v${SHELL_VERSION}`);
   const urls = kept.entries.map((entry) => new URL(entry.url).pathname).sort();
-  assert.deepEqual(urls, ['/fonts/jetbrains-mono-latin.2c32b9b3ee.woff2', '/fonts/newsreader-latin.01817351be.woff2', '/icons/quest-180.png', '/icons/quest-192.png', '/icons/quest-512.png', '/icons/quest-mask-512.png', '/manifest.webmanifest', '/offline', PINNED_READER].sort());
+  assert.deepEqual(urls, ['/fonts/jetbrains-mono-latin.2c32b9b3ee.woff2', '/fonts/newsreader-latin.01817351be.woff2', '/icons/quest-180.png', '/icons/quest-192.png', '/icons/quest-512.png', '/icons/quest-mask-512.png', '/manifest.webmanifest', '/offline', PINNED_READER, QUEST_SHEET].sort());
   assert.ok(!urls.includes('/'), 'the guide is not precached');
   // A recut file at the pinned address fails the install, so the previous shell keeps control.
   const recut = loadShell(async (url, init) => (url.pathname === PINNED_READER ? new Response('export const parse = () => ({});') : online(url, init)));
@@ -238,4 +247,32 @@ test('the pinned reader and the shell files come from the shell, offline too', a
   for (const path of ['/manifest.webmanifest', '/icons/quest-192.png', `/fonts/${PEER_FONTS[0].file}`]) {
     assert.equal((await shell.fetch(path, { mode: 'cors' }).responded).status, 200, path);
   }
+});
+
+test('the rooms\' stylesheet is kept once: a newer one replaces it, and offline an older name gets the one kept', async () => {
+  let network = online;
+  const shell = loadShell((url, init) => network(url, init));
+  await shell.install();
+  const kept = shell.stores.get(`spw-quest-shell-v${SHELL_VERSION}`);
+  const sheets = () => kept.entries.map((entry) => new URL(entry.url).pathname).filter((path) => path.startsWith('/styles/'));
+  assert.deepEqual(sheets(), [QUEST_SHEET], 'install keeps the sheet /offline links');
+  const css = (await (await get(QUEST_SHEET)).text());
+
+  // A later deploy's sheet, served immutable, replaces the one kept.
+  const next = '/styles/quest.0000beef.css';
+  network = async (url, init) => (url.pathname === next ? new Response('main{}', { headers: { 'Content-Type': 'text/css', 'Cache-Control': 'public, max-age=31536000, immutable' } }) : online(url, init));
+  assert.equal(await (await shell.fetch(next, { mode: 'no-cors' }).responded).text(), 'main{}');
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.deepEqual(sheets(), [next]);
+
+  // An older name the worker answers with today's rules (not immutable) is passed through, not kept.
+  network = online;
+  assert.equal(await (await shell.fetch(QUEST_SHEET.replace(/[0-9a-f]{8}/, '00000000'), { mode: 'no-cors' }).responded).text(), css);
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.deepEqual(sheets(), [next]);
+
+  // Offline, a page saved under an earlier deploy names an older sheet and gets the one kept.
+  network = offline;
+  assert.equal(await (await shell.fetch(QUEST_SHEET, { mode: 'no-cors' }).responded).text(), 'main{}');
+  assert.equal(shell.fetch(`${QUEST_SHEET}?v=1`).responded, null, 'a query is not the sheet');
 });

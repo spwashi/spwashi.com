@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import worker from '../src/index.js';
 import { CONSTANT_ANSWERS, ROBOTS, STABLE_ROOMS, STATIC_PATTERNS, robotsFor, sitemap } from '../src/crawl.js';
 import { SHELL_VERSION } from '../src/shell-pin.js';
+import { QUEST_SHEET } from '../src/page.js';
 import { PEER_FONTS, PEER_SCRIPTS } from '../../lib/peer-kit.js';
 
 const root = path.dirname(fileURLToPath(new URL('../wrangler.jsonc', import.meta.url)));
@@ -63,6 +64,7 @@ test('assets/_headers restates what the worker sends for each static file', asyn
     `/fonts/${PEER_FONTS[0].file}`,
     `/peer/${PEER_SCRIPTS[0].file}`,
     '/icons/quest-192.png',
+    QUEST_SHEET,
     '/sw.js',
     '/parser/index.json',
     '/parser/2026.10.13/reader.min.js',

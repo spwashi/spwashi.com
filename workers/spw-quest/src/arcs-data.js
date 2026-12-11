@@ -1,16 +1,16 @@
 // Written by workers/spw-quest/carry-arcs.mjs from the site's history; do not edit by hand.
 // Refresh it by running the carry; the page in assets/arcs/ is rendered from it (src/arcs.js).
 export const ARCS = Object.freeze({
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "windows": [
     7,
     30,
     90
   ],
   "total": [
-    9,
+    4,
     125,
-    552
+    528
   ],
   "lenses": [
     {
@@ -71,13 +71,13 @@ export const ARCS = Object.freeze({
     {
       "key": "entry",
       "counts": [
-        2,
+        1,
         2,
         2
       ],
       "example": "studio[entry]{visual, story, web, language, practice}<explore>",
       "route": "/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "instrument",
@@ -93,7 +93,7 @@ export const ARCS = Object.freeze({
     {
       "key": "material",
       "counts": [
-        1,
+        0,
         2,
         2
       ],
@@ -128,13 +128,13 @@ export const ARCS = Object.freeze({
     {
       "key": "explore",
       "counts": [
-        6,
+        1,
         6,
         6
       ],
       "example": "studio[entry]{visual, story, web, language, practice}<explore>",
       "route": "/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "now",
@@ -330,13 +330,13 @@ export const ARCS = Object.freeze({
     {
       "key": "studio",
       "counts": [
-        6,
+        1,
         9,
         9
       ],
       "example": "studio[entry]{visual, story, web, language, practice}<explore>",
       "route": "/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "season",
@@ -398,7 +398,7 @@ export const ARCS = Object.freeze({
       "counts": [
         0,
         2,
-        11
+        7
       ],
       "example": "practice{ math, art, language } ~> <trace>",
       "route": "/now/",
@@ -416,14 +416,14 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "creator",
+      "key": "cauldron",
       "counts": [
         0,
         2,
-        5
+        3
       ],
-      "example": "creator[pfp]{drop.kit.palette}<edition>",
-      "route": "/services/creator/",
+      "example": "cauldron[lens]{terms}<projection>",
+      "route": "/topics/software/spw/",
       "rising": false
     }
   ],
@@ -431,20 +431,20 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        6,
+        1,
         37,
         223
       ],
       "example": "studio[entry]{visual, story, web, language, practice}<explore>",
       "route": "/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "word[lens]{body}",
       "counts": [
         0,
         21,
-        171
+        147
       ],
       "example": "spw[reading]{open.sit}",
       "route": "/topics/software/spw/",

@@ -1,9 +1,9 @@
 // What every spw.quest HTML page shares: the masthead, the measure and the
 // quiet buttons, and the policy that lets a page set the site's faces from
 // this origin (workers/lib/peer-assets.js serves them under /fonts/).
-import { BASE_SECURITY, htmlResponse } from "../../lib/shell.js";
+import { BASE_SECURITY, SHELL_CSS, htmlResponse, layout } from "../../lib/shell.js";
 import { DISPLAY_CSS, DISPLAY_HEAD } from "./display.js";
-import { PAPER_HEAD } from "./paper.js";
+import { PAPER_CSS, PAPER_HEAD } from "./paper.js";
 import { APP_HEAD } from "./quest-manifest.js";
 import { WALK_HEAD } from "./walk.js";
 import { FLAG_CSS, FLAG_HEAD } from "./flags.js";
@@ -18,7 +18,7 @@ export const QUEST_HEAD = `${PAPER_HEAD}\n  ${APP_HEAD}\n  ${DISPLAY_HEAD}\n  ${
  * fetches manifest icons under the page's policy: without it, a headless check on
  * 2026-11-08 reported no-acceptable-icon and the app was not installable.
  */
-export const PAGE_CSP = BASE_SECURITY["Content-Security-Policy"].replace("style-src 'unsafe-inline';", "style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self';");
+export const PAGE_CSP = BASE_SECURITY["Content-Security-Policy"].replace("style-src 'unsafe-inline';", "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self';");
 /** Pages that read as you type load the parser by URL (/parser.js, or the guide's pinned reader, same origin), and the guide asks /parser/index.json whether a newer release is out. */
 export const LIVE_CSP = `${PAGE_CSP.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")}; connect-src 'self'`;
 
@@ -171,3 +171,30 @@ export const PAGE_CSS = `main { width: min(72rem, calc(100% - 2rem)); padding-to
     ${FLAG_CSS}
     footer { margin-top: 2rem; }
     ${DISPLAY_CSS}`;
+
+/**
+ * What every room's style shares (the shell's rules, the paper and the page),
+ * as one file cached for a year under a name its bytes choose. Each room used
+ * to repeat these 39 KB inline before its first word; now a room's own rules
+ * stay inline and the rest is fetched once. carry-answers.mjs writes the file
+ * into assets/styles/, the worker answers the same address if the file is
+ * missing, and the shell (assets/sw.js) keeps it for reading offline.
+ */
+export const QUEST_SHEET_CSS = `${SHELL_CSS}
+    ${PAPER_CSS}
+    ${PAGE_CSS}
+`;
+const fnv1a = (text) => {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+};
+export const QUEST_SHEET = `/styles/quest.${fnv1a(QUEST_SHEET_CSS)}.css`;
+/** A quest stylesheet's address, current or from an earlier deploy. */
+export const QUEST_SHEET_PATH = /^\/styles\/quest\.[0-9a-f]{8}\.css$/;
+
+/** layout() with the shared sheet linked: a room passes only its own rules as themeCss. */
+export const questLayout = (options) => layout({ ...options, sheet: QUEST_SHEET });

@@ -11,12 +11,12 @@
 // is a template literal, and an answer may land where backticks mean code.
 // test/answer.test.mjs reads every example with the parser.
 import { socialImage } from "../../lib/http.js";
-import { escapeHtml, layout } from "../../lib/shell.js";
+import { escapeHtml } from "../../lib/shell.js";
 import { CARD_CSS, cardLink, questCard } from "./cards.js";
 import { EXAMPLES } from "./examples.js";
 import { CONTAINERS, OPERATORS, SIGIL_PAIRS, pairAsks } from "./guide.js";
-import { PAGE_CSS, QUEST_HEAD, masthead } from "./page.js";
-import { PAPER_CSS } from "./paper.js";
+import { masthead, QUEST_HEAD, questLayout } from "./page.js";
+
 import { PIVOT_LIMIT } from "./pivot.js";
 import { readSpecimen } from "./specimen-reading.js";
 import { SPECIMENS, factshiftHref, whereOf } from "./specimens.js";
@@ -298,12 +298,12 @@ export function renderCard(reading) {
     body: `${held}${pages.length ? `<p>${pages.map((page) => `<a href="${escapeHtml(page)}">${escapeHtml(page.replace("https://", ""))}</a>`).join(" · ")}</p>` : ""}`,
     links: doors,
   }) : `<p>Ask with one line: <a href="/card?${lineParam("rpgwednesday<card>")}">rpgwednesday&lt;card&gt;</a>.</p>`;
-  return layout({
+  return questLayout({
     title: line ? `${line} — spw.quest` : "spw.quest — a line as a card",
     description,
     canonical,
     head,
-    themeCss: `${PAPER_CSS}\n    ${PAGE_CSS}\n    ${CARD_PAGE_CSS}\n    ${ANSWER_BRIEF_CSS}`,
+    themeCss: `${CARD_PAGE_CSS}\n    ${ANSWER_BRIEF_CSS}`,
     body: `${masthead("/card")}
 <section class="opening" aria-labelledby="title">
   <p class="eyebrow">A line, as a card</p>

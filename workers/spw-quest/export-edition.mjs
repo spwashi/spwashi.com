@@ -166,6 +166,7 @@ for (const address of CONSTANT_ANSWERS) {
 for (const file of ["parser.js", "robots.txt", "sitemap.xml", "arcs/index.json", "parser/index.json"]) await copy(file);
 put("manifest.webmanifest", await rendered("/manifest.webmanifest"));
 await copyDir("fonts");
+await copyDir("styles");
 await copyDir("peer");
 await copyDir("icons");
 for (const name of releases) await copyDir(`parser/${name}`, (entry) => entry !== "index.html");
@@ -216,7 +217,7 @@ put("static/examples.js", `${BANNER}\nwindow.questExamples=${JSON.stringify(EXAM
 // icon, manifest or offline page reaches an installed app through a new shell.
 const SHELL_FILES = [
   "offline.html",
-  ...[...files.keys()].filter((file) => file.startsWith("fonts/") || /^icons\/.*\.png$/.test(file)).sort(),
+  ...[...files.keys()].filter((file) => file.startsWith("fonts/") || file.startsWith("styles/") || /^icons\/.*\.png$/.test(file)).sort(),
   "manifest.webmanifest",
 ];
 const shellVersion = sha256(Buffer.concat([...SHELL_FILES, PINNED_READER.slice(1)].map((file) => files.get(file)))).slice(0, 12);
@@ -226,7 +227,7 @@ const shell = {
   files: SHELL_FILES.filter((file) => file !== "offline.html").map((file) => `/${file}`),
   pinned: { release: PINNED_RELEASE, path: PINNED_READER, sha256: PINNED_READER_SHA256, bytes: PINNED_READER_BYTES },
   // Files whose bytes never change at their address: served from the cache once kept.
-  immutable: ["/fonts/", "/peer/", ...releases.map((name) => `/parser/${name}/`)],
+  immutable: ["/fonts/", "/styles/", "/peer/", ...releases.map((name) => `/parser/${name}/`)],
 };
 put("static/shell.js", `${BANNER}\nself.SHELL = ${JSON.stringify(shell, null, 2)};\n`);
 

@@ -384,8 +384,10 @@ const SHELL = `
       main { padding-top: 2.4rem; }
     }
 `;
+/** The shell's own rules, for a worker that serves them as one cached stylesheet (layout's sheet). */
+export const SHELL_CSS = SHELL;
 
-export function layout({ title, description, canonical, climate, body, quiet = false, embed = false, script = "", themeCss = "", head = "" }) {
+export function layout({ title, description, canonical, climate, body, quiet = false, embed = false, script = "", themeCss = "", head = "", sheet = "" }) {
   const weather = climate?.weather || "clear";
   const spwClimate = climate?.atmosphere?.climate || "garden";
   return `<!DOCTYPE html>
@@ -402,7 +404,7 @@ export function layout({ title, description, canonical, climate, body, quiet = f
     var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
     var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
   </script>
-  <style>${SHELL}</style>${themeCss ? `\n  <style>${themeCss}</style>` : ""}
+  ${sheet ? `<link rel="stylesheet" href="${escapeHtml(sheet)}">` : `<style>${SHELL}</style>`}${themeCss ? `\n  <style>${themeCss}</style>` : ""}
 </head>
 <body class="${[embed ? "embed" : "", quiet ? "quiet" : ""].filter(Boolean).join(" ")}" data-spw-climate="${escapeHtml(spwClimate)}" data-weather="${escapeHtml(weather)}">${embed ? "" : `
   <a class="skip" href="#main">Skip to content</a>`}

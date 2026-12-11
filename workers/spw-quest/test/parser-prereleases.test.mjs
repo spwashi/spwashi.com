@@ -256,7 +256,7 @@ test('unknown prerelease paths 404 with what exists; short forms redirect; HEAD 
 });
 
 const GUIDE_CSP = BASE_SECURITY['Content-Security-Policy']
-  .replace("style-src 'unsafe-inline';", "style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self';")
+  .replace("style-src 'unsafe-inline';", "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self';")
   .replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'") + "; connect-src 'self'";
 // Two jobs, two strings: a ?parser= page must never statically import /parser.js,
 // and the plain guide statically imports the reader it pins (shell-pin.js).
