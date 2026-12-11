@@ -164,10 +164,16 @@ test('spw.quest starters, /llms.txt answers, build kits, and texture.website she
   assert.equal(wonderReading.kind, 'seed');
   assert.equal(wonderReading.seed.templateKey, 'wonder');
 
-  const titledReading = readPaste(ANSWER_EXAMPLES.titled, parse);
+  // A quoted heading over the four particles. /llms.txt no longer shows one whole, so the sample lives here.
+  const titled = `^seed["porch notes"]{
+  #>opening
+  #:notes #!draft
+  ~#expect: "keep what changes when one slot turns"
+}`;
+  const titledReading = readPaste(titled, parse);
   assert.equal(titledReading.kind, 'document');
   assert.equal(titledReading.seed, null, 'quoted ^seed["porch notes"] does not hijack a card template');
-  const titledHtml = highlightSpw(ANSWER_EXAMPLES.titled, parse(ANSWER_EXAMPLES.titled, { eventPolicy: 'none' }).tokens);
+  const titledHtml = highlightSpw(titled, parse(titled, { eventPolicy: 'none' }).tokens);
   assert.match(titledHtml, /data-op="frame">#&gt;opening<\/span>/);
   assert.match(titledHtml, /data-op="layer">#:notes<\/span>/);
   assert.match(titledHtml, /data-op="action">#!draft<\/span>/);
