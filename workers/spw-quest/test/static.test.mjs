@@ -112,9 +112,17 @@ test('robots keeps crawlers to the rooms and names the sitemap; the sitemap name
   assert.equal(readFileSync(path.join(assetsDir, 'robots.txt'), 'utf8'), ROBOTS);
   assert.equal(readFileSync(path.join(assetsDir, 'sitemap.xml'), 'utf8'), sitemap());
   assert.equal(await (await get('/robots.txt')).text(), ROBOTS);
-  assert.match(ROBOTS, /^Allow: \/$/m);
-  assert.deepEqual(ROBOTS.match(/^Disallow: .+$/gm), ['Disallow: /*?', 'Disallow: /script.spw', 'Disallow: /canvas', 'Disallow: /read', 'Disallow: /card', 'Disallow: /*%3C', 'Disallow: /*%5B', 'Disallow: /*%7B', 'Disallow: /*(']);
-  assert.match(ROBOTS, /^Crawl-delay: \d+$/m);
+  const groups = ROBOTS.split(/\n\n+/).filter((group) => /^User-agent:/m.test(group));
+  const crawlers = groups.find((group) => /^User-agent: \*$/m.test(group));
+  assert.match(crawlers, /^Allow: \/$/m);
+  assert.deepEqual(crawlers.match(/^Disallow: .+$/gm), ['Disallow: /*?', 'Disallow: /script.spw', 'Disallow: /canvas', 'Disallow: /read', 'Disallow: /card', 'Disallow: /*%3C', 'Disallow: /*%5B', 'Disallow: /*%7B', 'Disallow: /*(']);
+  assert.match(crawlers, /^Crawl-delay: \d+$/m);
+  // An assistant fetching for one person's question may open a line, its card and its pivot.
+  const asked = groups.find((group) => /^User-agent: Claude-User$/m.test(group));
+  assert.ok(asked && /^User-agent: ChatGPT-User$/m.test(asked), 'the user-initiated fetchers share one group');
+  assert.match(asked, /^Allow: \/$/m);
+  assert.deepEqual(asked.match(/^Disallow: .+$/gm), ['Disallow: /canvas', 'Disallow: /script.spw']);
+  assert.match(ROBOTS, /^Sitemap: https:\/\/spw\.quest\/sitemap\.xml$/m);
   // No room is disallowed: a room's address has no query and no brace.
   for (const room of STABLE_ROOMS) assert.ok(!/[?<[{(]/.test(room), room);
   for (const room of STABLE_ROOMS) assert.equal((await get(room)).status, 200, room);

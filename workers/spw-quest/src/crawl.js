@@ -19,7 +19,14 @@
 //   says "noindex, nofollow". A crawler that keeps robots.txt never fetches
 //   a derived view, which is stronger than rel="nofollow" on each link, and
 //   one that ignores it ignores both; the account's WAF rule stays the
-//   backstop. Since 2026-11-23 the bare rooms /pivot, /specimens, /physics
+//   backstop. A fetch an assistant makes for one person's question is not a
+//   crawl: it opens one line and stops. So the agents that publish a name for
+//   that fetch (Claude-User, which keeps robots.txt; ChatGPT-User, which says
+//   it may not) get a group of their own that opens lines, cards and pivots
+//   and keeps only the canvas redirect and /script.spw closed (2026-12-11).
+//   Grok's fetcher publishes no name, so what it reads is the page: the meta
+//   description and the brief carry the form (answer.js ANSWER_GIST).
+//   Since 2026-11-23 the bare rooms /pivot, /specimens, /physics
 //   and /constructs are files (carry-rooms.mjs). A negative pattern matches
 //   the path, so a query on those rooms opens the same file. /build stays
 //   on the worker: Read and Format post to it, and the assets layer answers
@@ -53,6 +60,14 @@ Disallow: /*%5B
 Disallow: /*%7B
 Disallow: /*(
 Crawl-delay: 5
+
+# A person's question, fetched once by the assistant they asked: a line, its card and its pivot are what the question is about.
+User-agent: Claude-User
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /canvas
+Disallow: /script.spw
+
 Sitemap: ${ORIGIN}/sitemap.xml
 `;
 
