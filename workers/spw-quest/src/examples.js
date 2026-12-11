@@ -527,7 +527,7 @@ orchard[care]{soil, canopy{shade, rain}}`,
     file: "outline.spw",
     says: "A course four levels deep: terms hold units, units hold weeks, weeks hold what is read and done.",
     try: "Add a part inside the deepest braces: margin, recall, retell",
-    asks: "Frame a body, walk down to read, then climb back up.",
+    asks: "Frame the chapter, then step out to the week without zooming. Which parts and actions become available at each depth?",
     script: `#>course_outline
 #:outline #!curriculum
 @session: ~"./session.spw"
@@ -550,7 +550,7 @@ course = term{
     file: "rain.spw",
     says: "One word in four slots: rain as the subject, a part, a scene, and where a line goes.",
     try: "Change the scene on song from rain to dusk, and the word appears once less.",
-    asks: "Select rain, then use Select repeated words to find it in other slots.",
+    asks: "Use Select repeated words on rain. Which copies share a spelling, and which still have different jobs?",
     script: `#>rain_ledger
 #:study #!identity
 @headings: ~"./headings.spw"
@@ -567,8 +567,8 @@ barrel = !water{roof ~> barrel}<rain>`,
     tab: "Local laws",
     file: "kitchen.spw",
     says: "Four neighbors under four laws: what lifts, what drifts, what stays, and what will not close.",
-    try: "Change ~soup to =soup, and on the canvas its parts stop drifting.",
-    asks: "Frame each body and compare how its parts move. Try folding ?stock.",
+    try: "Change only ~soup to =soup. Compare the two readings with the same camera and size.",
+    asks: "Change only the soup mark. Compare its color, its place, and how fast a nearby part moves after the same drag.",
     script: `#>kitchen_laws
 #:showcase #!physics
 @perform: ~"./perform.spw"
@@ -605,9 +605,9 @@ pantry = shelf[full]{
     group: "Snippets",
     tab: "Garden line",
     file: "garden.spw",
-    says: "One line for tracing the subject, the [care] mode, and the two parts inside its braces.",
-    try: "Add mulch after water, then open the edited file on the canvas and find the new part.",
-    asks: "On the canvas, drag seed away from water. Watch what moves and where it settles.",
+    says: "Keep a reference, then change one part and compare it with the original.",
+    try: "Add mulch after water. Open that draft on the canvas and compare it with the original line in the thread.",
+    asks: "In the thread, compare this line with the draft that adds mulch. Stop comparing, reload, and see which line was kept.",
     script: `#>garden_line
 #:study #!physics
 garden[care]{seed, water}`,
@@ -651,9 +651,9 @@ selectors = [ "concept", "concept{", "concept.}", "concept.]", "concept.)", "con
     group: "Snippets",
     tab: "Part memory",
     file: "part-memory.spw",
-    says: "Monotonic phase memory for partially compiled parts: deeper reads add evictable facets, local refs couple cells, and zero-parse hashOf flags stale parts.",
-    try: "Change ~#status from false-positive to stale, or add a local @envelope link inside policy.",
-    asks: "Follow the phase path from lex to pragmatic, then inspect kept registers and parts in Debug.",
+    says: "A reader can reuse work from an earlier phase. The exact source stays available when a derived reading needs to be rebuilt.",
+    try: "Change the phase order in the short line, then compare the two readings without changing the source note below.",
+    asks: "Follow the phase path, then fold its body. Which parts are hidden by the view, and which are still present in the held line?",
     script: `#>part_memory
 #:architecture #!memory
 @contours: ~"./contours.spw#contour_field"
@@ -675,6 +675,37 @@ selectors = [ "concept", "concept{", "concept.}", "concept.]", "concept.)", "con
   route = #>part_memory -> policy
   selectors = [ "envelope{", "envelope.}", "envelope.]", "envelope.>" ]
   !probe{ "compare remembered part hashes with PartTable.hashOf before re-parsing" }
+}`,
+  },
+  {
+    id: "kept-encounters",
+    canvasSnippet: "garden[care]{seed, water}(after_rain)<review>",
+    group: "Snippets",
+    tab: "Two encounters",
+    file: "kept-encounters.spw",
+    says: "Two encounters can carry identical words. This example gives each one an address, so correcting the second leaves the first intact.",
+    try: "Change the source in the second encounter. Keep both encounter names and check which line the correction points to.",
+    asks: "Compare this with Garden line. The words recur, but the after_rain scene changes what you know about where they came from.",
+    script: `#>two_encounters
+#:study #!memory
+@garden: ~"./garden.spw#garden_line"
+@reading: ~"./part-memory.spw#part_memory"
+
+garden[care]{seed, water}(after_rain)<review>
+
+^encounter_one[kept]{
+  source = \`garden[care]{seed, water}\`
+  from = morning_walk
+}
+
+^encounter_two[kept]{
+  source = \`garden[care]{seed, water}\`
+  from = after_rain
+}
+
+^correction[example]{
+  target = @encounter_two
+  source = \`garden[care]{seed, rain}\`
 }`,
   },
   {

@@ -31,6 +31,7 @@ export const SHELF_LINKS = Object.freeze({
   "garden-line": [],
   "contours": [{"name":"chip","file":"chip.spw","at":"record"}],
   "memory": [{"name":"contours","file":"contours.spw","at":"contour_field"}],
+  "kept-encounters": [{"name":"garden","file":"garden.spw","at":"garden_line"},{"name":"reading","file":"part-memory.spw","at":"part_memory"}],
   "pipeline": [{"name":"records","file":"records.spw","at":"schema"},{"name":"review","file":"review.spw","at":""}],
   "review": [{"name":"pipeline","file":"pipeline.spw","at":"steps"}],
   "records": [{"name":"pipeline","file":"pipeline.spw","at":""}],
