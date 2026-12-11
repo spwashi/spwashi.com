@@ -1,0 +1,22 @@
+#>autumn_potluck
+#:social #!event
+@debate: ~"./debate.spw"
+
+cap = %guests[24]{main_room}
+access = =venue{step_free, quiet_alcove, unscented_soap}
+hosts = {
+  nina@[welcome]{badges, pronoun_pins, coat_rack}(door)<greeting>,
+  omar@[table]{ingredient_cards, vegan_tray, nut_free_zone}(kitchen)<safety>,
+  lin@[cleanup]{compost_bins, leftovers_jars, dish_wash}(sink)<reset>
+}
+flow = path{~arrive[18:00]; *eat[18:45]; ^skill_share[19:45]; !pack[21:15]}
+
+^"notes"{
+  >>[2026-11-15 12:00] check — radiator bleed finished; side window latches cleanly
+  >>[2026-11-16 09:30] restock — added compostable containers for unclaimed leftovers
+}
+
+?["Can every guest eat two mains safely without cross-contact?"]{
+  ~#expect: `two labeled nut-free vegan trays sit on a separate counter`
+  !probe{ "walk the serving table with Omar at 18:15 and verify spoon tags" }
+}

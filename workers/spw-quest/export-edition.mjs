@@ -167,6 +167,7 @@ for (const file of ["parser.js", "robots.txt", "sitemap.xml", "arcs/index.json",
 put("manifest.webmanifest", await rendered("/manifest.webmanifest"));
 await copyDir("fonts");
 await copyDir("styles");
+await copyDir("files");
 await copyDir("peer");
 await copyDir("icons");
 for (const name of releases) await copyDir(`parser/${name}`, (entry) => entry !== "index.html");

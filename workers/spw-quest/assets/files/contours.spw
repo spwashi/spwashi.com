@@ -1,0 +1,23 @@
+#>contour_field
+#:lens #!focus
+@chip: ~"./chip.spw#record"
+
+^concept[summary]{
+  ~#claim: "one node unfolds into parts and folds back cleanly"
+  evidence: ~"#signals"
+  target: @inference
+}
+
+signals{
+  ~#weight: "direct"
+  drift: 0.2
+  echo: @concept
+}
+
+?inference[open]{
+  premise: ~"#concept"
+  cue: @signals
+  !check{ "compare expanded parts against the reduced summary hash" }
+}
+
+selectors = [ "concept", "concept{", "concept.}", "concept.]", "concept.)", "concept.>" ]

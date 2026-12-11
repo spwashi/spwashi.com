@@ -1,0 +1,13 @@
+#>course_outline
+#:outline #!curriculum
+@session: ~"./session.spw"
+
+course = term{
+  unit{
+    week{read{chapter, margin}, do{drill, recall}},
+    week{read{essay}, do{studio}}
+  },
+  unit{
+    week{read{review}, do{retry}}
+  }
+}

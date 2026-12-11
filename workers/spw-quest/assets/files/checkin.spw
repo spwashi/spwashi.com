@@ -1,0 +1,10 @@
+#>studio_weekly_sync
+#:social #!routine
+
+@alex[kitchen]{dishes, counters}(sunday)<clear>
+@sam[floor]{trash, recycling}(sunday)<curb>
+$pot[shared]{%balance[42usd]; need{filter, tape, soap}}
+?["Who can grab oat milk before Tuesday morning?"]{
+  ~#expect: `whoever passes the corner market on Monday evening`
+  !probe{ "reply in the kitchen chat with an emoji if picked up" }
+}

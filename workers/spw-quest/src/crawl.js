@@ -92,7 +92,7 @@ export const CONSTANT_ANSWERS = Object.freeze([
 
 /** The paths wrangler.jsonc sends to the assets layer instead of the worker. */
 export const STATIC_PATTERNS = Object.freeze([
-  "/fonts/*", "/peer/*", "/icons/*", "/styles/*", "/sw.js", "/robots.txt", "/sitemap.xml",
+  "/fonts/*", "/peer/*", "/icons/*", "/styles/*", "/files/*", "/sw.js", "/robots.txt", "/sitemap.xml",
   "/parser/index.json", "/parser/*/*.js", "/parser/*/*.map", "/parser/*/manifest.json", "/arcs/index.json",
   ...CONSTANT_ANSWERS,
   // The browser's parser: the site bundle, copied byte for byte by carry-answers.mjs. The worker

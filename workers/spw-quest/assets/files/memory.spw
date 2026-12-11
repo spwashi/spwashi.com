@@ -1,0 +1,22 @@
+#>part_memory
+#:architecture #!memory
+@contours: ~"./contours.spw#contour_field"
+
+^envelope[monotonic]{
+  ~#status: "false-positive"
+  phases = path{lex ~> parse ~> semantic ~> pragmatic}
+  evictable = true
+  lens = "part"
+}
+
+^policy[budget]{
+  keep = #[focus, default, history, marks][reg=set]
+  strip_first = envelope[lex, parse]
+  link = @envelope
+}
+
+^check[staleness]{
+  route = #>part_memory -> policy
+  selectors = [ "envelope{", "envelope.}", "envelope.]", "envelope.>" ]
+  !probe{ "compare remembered part hashes with PartTable.hashOf before re-parsing" }
+}

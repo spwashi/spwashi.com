@@ -1,0 +1,11 @@
+#>adr_014_live_updates
+#:decision #!architecture
+@records: ~"./records.spw"
+
+=revisit[90d]{metrics}
+considered = #[polling, sse, websocket][reg=set]
+!choose[sse]{one_way, standard_http}(browser)<stream>
+?["When does two-way editing force a move to websockets?"]{
+  ~#expect: `when presence cursors exceed 15fps per room`
+  !probe{ "measure outbound frames per minute once collaborative cursors ship" }
+}

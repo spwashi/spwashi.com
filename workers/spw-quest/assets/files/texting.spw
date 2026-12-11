@@ -1,0 +1,11 @@
+#>repair_message
+#:social #!conversation
+@debate: ~"./debate.spw"
+@valence: ~"./review.spw#valence"
+
+impulse = bane draft[defensive]{long_excuse, traffic_story}(late)<guilt>
+sent = boon !text[warm]{own_cancel; name_thursday_dinner; no_pressure}(tonight)<friend>
+?["Does the message make declining or rescheduling easy for them?"]{
+  ~#expect: `naming one concrete day with zero guilt leaves the door open`
+  !probe{ "read sent aloud once; cut any clause that asks them to comfort you" }
+}

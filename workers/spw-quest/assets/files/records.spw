@@ -1,0 +1,19 @@
+#>engineering_records
+#:record #!engineering
+@pipeline: ~"./pipeline.spw"
+
+schema = order{id, customer, qty, price}
+config = checkout[prod]{timeout, retries}
+contract = post[orders]{order ~> receipt}<api>
+deps = service{web ~> api, api ~> db}
+tests = suite[checkout]{pass, fail, skip}
+metric = latency[p95]{checkout}<week>
+diff = change[timeout]{ten ~> thirty}
+ticket = bug[open]{checkout, timeout}<t812>
+trace = request{web ~> api ~> db}<span>
+
+^"log"{
+ >>[2026-11-14 09:12] error — checkout timed out at 10s
+ >>[2026-11-14 09:40] change — timeout raised to 30s
+ >>[2026-11-14 10:05] measure — p95 back under 400ms
+}

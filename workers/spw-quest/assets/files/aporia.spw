@@ -1,0 +1,16 @@
+#>ship_of_theseus
+#:philosophy #!identity
+@perspectives: ~"./perspectives.spw"
+@rain: ~"./rain.spw"
+
+criteria = {matter, form, history}
+harbor = ship[rebuilt]{new_planks, old_blueprint}(harbor)<theseus>
+warehouse = ship[stored]{old_planks, reassembled}(drydock)<theseus>
+order_matters = ?[commute]{ doubt; act } ~ ?[commute]{ act; doubt }
+witness = sailor@harbor{crew & wake}
+
+?["Which criterion breaks first when the old planks are reassembled beside the sailing ship?"]{
+  ~#expect: `material continuity parts ways with continuous crew practice`
+  !probe{ "ask which vessel owes the harbor slip fee and which belongs in the museum" }
+  $%[form.continuous, matter.reassembled, practice.decides]
+}

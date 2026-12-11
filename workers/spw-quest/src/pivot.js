@@ -12,7 +12,7 @@ import { OPERATORS } from "./guide.js";
 import { masthead, QUEST_HEAD, questLayout } from "./page.js";
 
 import { readSpecimen } from "./specimen-reading.js";
-import { SPECIMENS, findSpecimens, nameOf, readQuery, specimenById, whereOf } from "./specimens.js";
+import { SPECIMENS, findSpecimens, nameOf, readQuery, specimenById, standsText, whereOf } from "./specimens.js";
 
 /** The longest line the page takes; a pivot is one line, not a file. */
 export const PIVOT_LIMIT = 200;
@@ -689,6 +689,41 @@ export const PIVOT_CSS = `${CARD_CSS}
     .join-choice { display: flex; align-items: center; gap: .55rem; min-height: 44px; }
     .join-choice code { min-width: 2.5ch; font: 700 1rem/1 var(--mono); font-variant-ligatures: none; color: var(--accent); }
     @media (pointer: coarse) { .starts a, .families-list a { min-height: 44px; } }`;
+
+/* ---------- As text, for an assistant fetching for one person's question ---------- */
+
+/** /pivot.txt: the line, its slots, every line one change away grouped by the slot it turns, and the families it belongs to. */
+export function pivotText(state) {
+  const origin = "https://spw.quest";
+  const ask = `${origin}/pivot.txt?line=home%5Bhook%5D%7Bsoftware.art%7D, or s= and a shelf id as Find prints them.`;
+  if (state.refused) return `Not read: ${state.refused}.\nAsk with one line: ${ask}\n`;
+  if (!state.line) return `No line to pivot. Ask with one line: ${ask}\nHow a line is written: ${origin}/llms.txt\n`;
+  const reading = readSpecimen(state.line);
+  const here = state.id ? specimenById(state.id) : null;
+  const pivots = pivotsOf(state.line);
+  const slots = Object.entries(reading.slots || {}).filter(([, value]) => value).map(([slot, value]) => `${slot} ${value}`).join("; ");
+  const groups = GROUP_ORDER.filter((slot) => pivots.some((pivot) => pivot.slot === slot)).map((slot) => `${slot}, ${SLOT_SAYS[slot]}:
+${pivots.filter((pivot) => pivot.slot === slot).map((pivot) => {
+    const there = BY_LINE.get(flat(pivot.line));
+    return `- ${pivot.line}  ${pivot.label}${pivot.why ? `: ${pivot.why}` : ""}${there ? ` (on the shelf: ${standsText(there)})` : ""}`;
+  }).join("\n")}`);
+  const families = familiesOf(state.line).map(({ slot, query, n }) => `- ${query}  ${n} lines, with ${SLOT_SAYS[slot]} open: ${origin}/specimens.txt?q=${encodeURIComponent(query)}`);
+  return `${state.line}${state.cut ? `\n(Only the first ${PIVOT_LIMIT} characters are read.)` : ""}
+${here ? `On the shelf: ${standsText(here)}` : "Not on the shelf yet."}
+Slots: ${slots || "none the reader can name"}.${reading.part ? "\nThe slot reader takes part of this line; the rest is not turned." : ""}
+
+${groups.length ? `One change away, by the slot each turns:
+
+${groups.join("\n\n")}` : "Nothing turns: the reader finds no slot to change."}${families.length ? `
+
+Families it belongs to, each a Find:
+${families.join("\n")}` : ""}
+
+Pivot any line above: ${origin}/pivot.txt?line= and the line.
+As a page: ${origin}/pivot?line=${encodeURIComponent(state.line)}
+How to answer in Spw: ${origin}/llms.txt
+`;
+}
 
 export function renderPivot(state, lens = null) {
   const scopeAttr = lens ? ` data-server-lens="true" ${lensHtmlAttrs(lens)}` : "";

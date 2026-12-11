@@ -1,0 +1,18 @@
+#>numbers
+#:showcase #!notation
+@metric: ~"./records.spw#metric"
+@cost: ~"./algorithms.spw#merge_sort"
+
+budget = ^checkout{ %p95[400ms] %errors[0.1%] =retries[3] }
+latency = %p95[412(18)ms]{checkout}(week)
+change = %p95{612ms ~> 412ms}(checkout)
+conversion = %rate[3.8..4.6%]{signup}(week)
+scale = %step[4/3]{type}
+rows = %count[1e6]{orders}
+cost = sort[merge]{runs}<O(n log n)>
+growth = `1 < log n < n < n log n < n^2 < 2^n`
+
+?["Is checkout over its budget this week?"]{
+  ~#expect: `not surely: 412(18)ms reaches down to 394ms, under 400ms`
+  !probe{ "measure more requests until the uncertainty is under 12ms" }
+}

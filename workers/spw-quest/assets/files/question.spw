@@ -1,0 +1,9 @@
+#>wonder_ring_on_glass
+@chip: ~"./chip.spw"
+@glass: ~"./themes.spw#glass"
+?["Does the ring chip read on the glass theme at a phone's width?"]{
+  ~#hypothesis: `a ring keeps its edge where a pill's fill washes out`
+  ~#expect: `the ring holds 3:1 against the busiest panel; the pill does not`
+  !probe{ "screenshot the chip row on glass at 390px and measure each edge's contrast" }
+  $%[ring.reads, pill.reads, neither]
+}

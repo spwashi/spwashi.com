@@ -1,0 +1,17 @@
+#>night_to_day_handoff
+#:board #!clinical #!operations
+@loops: ~"./loops.spw"
+@incident: ~"./incident.spw"
+
+situation = =room_412[post_op]{stable_airway, mild_fever}(06:45)<handoff>
+vitals = %chart{ %temp[38.1C] %hr[88bpm] %spo2[97%] }
+roles = {
+  outgoing@night[summary]{fluid_balance, culture_drawn}<charted>,
+  incoming@day[watch]{lab_recheck[09:00], ambulation}<rounds>,
+  attending@call[threshold]{temp_over_38_5C ~> page_immediately}<escalate>
+}
+
+?["Which single result changes the morning plan before rounds?"]{
+  ~#expect: `the blood culture gram stain and 09:00 metabolic panel`
+  !probe{ "confirm lab callback number on the whiteboard before night nurse signs out" }
+}

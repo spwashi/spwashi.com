@@ -1,0 +1,11 @@
+#>subject_headings
+#:showcase #!indexing #!library
+
+speaker = I
+wondered = indexing
+headings = {student, classmate, later}@indexing
+
+?["Which heading would a catalog keep, and which stay in company?"]{
+  ~#expect: `the three stay; the catalog's one term is a later choice`
+  !probe{ "read the three names in the brace and say which one a shelf would authorize" }
+}

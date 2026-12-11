@@ -1,0 +1,15 @@
+#>levels
+#:compare #!engineering
+@ticket: ~"./records.spw#ticket"
+@onboarding: ~"./onboarding.spw"
+
+task = bug[open]{checkout, timeout}<t812>
+junior = !fix[timeout]{checkout}(function)<day>
+mid = !fix[timeout]{checkout, retries}(service)<week>
+senior = !fix[timeout]{retries, alert, budget}(system)<quarter>
+staff = !fix[timeout]{budget, owner, policy}(teams)<year>
+
+?["What moves from one level to the next, and what stays?"]{
+  ~#expect: `the act and the problem stay; the parts, the place and the horizon move`
+  !probe{ "hold junior on the canvas, compare it with staff, and name each slot that moved" }
+}

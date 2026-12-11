@@ -1,6 +1,6 @@
 import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS, pairAsks } from "./guide.js";
 import { startersSection } from "./starters.js";
-import { EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
+import { EXAMPLE_FILE, EXAMPLE_FILE_HEADERS, EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
 import { STEPS } from "./steps.js";
 import { spokenLine } from "./workbench.js";
@@ -16,11 +16,11 @@ import { LIVE_CSP, masthead, page, pickRow, QUEST_HEAD, QUEST_SHEET, QUEST_SHEET
 import { displayMenu, displayScript } from "./display.js";
 import { handleParser, isParserPath } from "./parser-releases.js";
 import { SWITCH_CSS, parserSwitch, switchBanner, switchLoader, switchModulePath } from "./parser-switch.js";
-import { FACTSHIFT_LIMIT, SPECIMENS_CSS, factshiftHref, specimenById, specimenState, specimensBody } from "./specimens.js";
+import { FACTSHIFT_LIMIT, SPECIMENS_CSS, factshiftHref, specimenById, specimenState, specimensBody, specimensText } from "./specimens.js";
 import { SPECIMENS } from "./specimens-data.js";
 import { renderConstructs } from "./constructs.js";
 import { clientLensInit, clientLensPayload, lensBarHtml, lensCss, lensHtmlAttrs, resolveLens } from "./lens.js";
-import { pivotState, renderPivot } from "./pivot.js";
+import { pivotState, pivotText, renderPivot } from "./pivot.js";
 import { physicsState, renderPhysics } from "./physics.js";
 import { WALK_CSS, walkSection } from "./walk.js";
 import { ADDRESS_INDEX, FULL_INDEX, canvasRefusal, notFoundText } from "./addresses.js";
@@ -1178,6 +1178,17 @@ async function handleQuest(request, url) {
     response = page(renderConstructs(), { cache: "public, max-age=300" });
   } else if (url.pathname === "/pivot") {
     response = page(renderPivot(pivotState(url.searchParams), lens), { cache: "public, max-age=300" });
+  } else if (url.pathname === "/pivot.txt" || url.pathname === "/specimens.txt") {
+    // The two rooms that compute from the shelf, as text for an assistant fetching for someone. The rooms
+    // themselves are files that open the same page for every query; these addresses read theirs.
+    const text = url.pathname === "/pivot.txt" ? pivotText(pivotState(url.searchParams)) : specimensText(specimenState(url.searchParams));
+    response = new Response(text, { headers: { ...BASE_SECURITY, "Content-Type": "text/plain; charset=UTF-8", "Cache-Control": "public, max-age=300, s-maxage=3600" } });
+  } else if (EXAMPLE_FILE.test(url.pathname)) {
+    // An example file whole, as carry-answers writes it into assets/files/; this answers when that file is missing.
+    const example = exampleById(EXAMPLE_FILE.exec(url.pathname)[1]);
+    response = example
+      ? new Response(example.script, { headers: { ...BASE_SECURITY, ...EXAMPLE_FILE_HEADERS } })
+      : new Response(notFoundText(url.pathname), { status: 404, headers: { ...BASE_SECURITY, "Content-Type": "text/plain; charset=UTF-8" } });
   } else if (url.pathname === "/physics") {
     // A line at rest: the worker reads it and draws it still; the page's hand reads with /parser.js.
     response = page(renderPhysics(physicsState(url.searchParams)), { cache: "public, max-age=300" }, LIVE_CSP);

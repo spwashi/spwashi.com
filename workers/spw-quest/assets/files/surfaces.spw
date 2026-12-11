@@ -1,0 +1,27 @@
+#>publishing_surfaces
+#:census #!publishing
+@records: ~"./records.spw"
+
+print = book{
+  cover, spine, endpaper, contents,
+  spread, margin, footnote, caption,
+  pull_quote, index, fold_out, insert
+}
+screen = page{
+  link, button, menu, search,
+  form, field, dialog, tab,
+  scroll, carousel, comment, share,
+  player, map, toast, tooltip
+}
+hands = {
+  turn{spread, fold_out, insert},
+  scan{contents, index, caption},
+  tap{link, button, tab, share},
+  type{search, field, comment},
+  drag{scroll, carousel, map}
+}
+lineage = {
+  contents ~> menu, index ~> search,
+  footnote ~> tooltip, spread ~> scroll,
+  margin ~> comment, insert ~> dialog
+}

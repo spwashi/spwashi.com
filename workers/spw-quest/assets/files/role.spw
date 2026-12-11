@@ -1,0 +1,20 @@
+#>role_card
+#:role #!team
+@pipeline: ~"./pipeline.spw"
+@records: ~"./records.spw"
+@surfaces: ~"./surfaces.spw"
+
+role = frontend[mid]{pages, forms, speed}<team>
+brings = skill{a11y, testing, design_handoff}
+kept = #[
+  ~"./surfaces.spw#lineage",
+  ~"./records.spw#metric",
+  ~"./pipeline.spw#steps"
+][reg=set]
+first = !build[form]{checkout ~> receipt}
+measure = %latency[p95]{before ~> after}
+
+?["Which kept snippet does the first build lean on?"]{
+  ~#expect: `the lineage, since a form grew from a printed one`
+  !probe{ "build the form, then say which snippet you reread twice" }
+}

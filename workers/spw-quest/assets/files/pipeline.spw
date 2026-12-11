@@ -1,0 +1,25 @@
+#>order_pipeline
+#:pipeline #!data
+@records: ~"./records.spw#schema"
+@review: ~"./review.spw"
+
+source = $orders[csv]{id, customer, qty, price}
+steps = path{
+  .ground{utc, usd};
+  =schema{qty, price};
+  ?keep[valid]{qty, price};
+  !map{total};
+  &join{customers};
+  ^group[by]{customer};
+  %sum{total};
+  *rank[desc]{total};
+  #index{customer};
+  @show[top]{ten};
+  ~next{page}
+}
+run = {source ~> steps ~> report}
+
+?["Which step must run before the sum?"]{
+  ~#expect: `the keep, so a bad row never reaches %sum`
+  !probe{ "move ?keep below %sum and read what the total now counts" }
+}

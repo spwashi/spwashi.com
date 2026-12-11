@@ -1,0 +1,15 @@
+#>calibration
+#:study #!metacognition
+
+^"before"{
+  predict = `I can say why recalling beats rereading`
+  confidence = 0.7
+}[reg=facet]
+
+^"after"{
+  recalled = `two of the three reasons`
+  confidence = 0.5
+  next = `reread chapter 2 with a question written first`
+}[reg=facet]
+
+%confidence{before ~> after}

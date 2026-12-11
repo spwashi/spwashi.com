@@ -65,6 +65,7 @@ test('assets/_headers restates what the worker sends for each static file', asyn
     `/peer/${PEER_SCRIPTS[0].file}`,
     '/icons/quest-192.png',
     QUEST_SHEET,
+    '/files/record.spw',
     '/sw.js',
     '/parser/index.json',
     '/parser/2026.10.13/reader.min.js',

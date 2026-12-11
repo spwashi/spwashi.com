@@ -397,6 +397,55 @@ ${findSection(state, query)}
 ${shelf(state)}`;
 }
 
+/* ---------- As text, for an assistant fetching for one person's question ---------- */
+
+/** Where a shelf line stands, for a reader with no page: the page and section, the parser's gallery sample, or the source file and name. */
+export function standsText(specimen) {
+  if (specimen.source === "routes" || specimen.source === "gallery") return whereOf(specimen).href;
+  return specimen.file ? `${specimen.file}#${specimen.name}` : nameOf(specimen);
+}
+
+/** /specimens.txt: a Find (q), a Compare (a and b), or both, as text; with neither, how to ask. */
+export function specimensText(state) {
+  const origin = "https://spw.quest";
+  const ask = `Find: ${origin}/specimens.txt?q=recipe%5B*%5D names slots to match, * for any value; a bare word matches any slot.
+Compare: ${origin}/specimens.txt?a=h-capsule&b=h-induct_join takes two ids, as Find prints them.
+Every line at once: ${origin}/specimens.json
+`;
+  const parts = [];
+  const a = specimenById(state.a);
+  const b = specimenById(state.b);
+  if (a && b && a !== b) {
+    const { ground, moved, first, same } = compareSpecimens(a, b);
+    const sa = readingOf(a).slots;
+    const sb = readingOf(b).slots;
+    parts.push(`a: ${a.line}  (${a.id}, ${standsText(a)})
+b: ${b.line}  (${b.id}, ${standsText(b)})
+${same ? "The same line, in two places." : `They part first at ${first}, ${SLOT_WORDS[first]}.
+Shared: ${ground.length ? ground.map((key) => `${key} ${sa[key]}`).join("; ") : "no slot holds the same thing in both"}.
+Moved, a then b:
+${moved.map((key) => `- ${key}: ${sa[key] || "none"} | ${sb[key] || "none"}`).join("\n")}`}`);
+  } else if (a) {
+    parts.push(`a: ${a.line}  (${a.id}, ${standsText(a)})\nName a second id as b to compare.`);
+  }
+  const query = readQuery(state.q);
+  if (query) {
+    const found = findSpecimens(query);
+    const shown = found.slice(0, FOUND_LIMIT);
+    parts.push(found.length
+      ? `${found.length} ${found.length === 1 ? "line holds" : "lines hold"} ${query.raw}${found.length > shown.length ? `; the first ${shown.length}, in shelf order. Name another slot to narrow it` : ""}:
+${shown.map((specimen) => `- ${specimen.line}  (${specimen.id}, ${standsText(specimen)})`).join("\n")}`
+      : `No line here holds ${query.raw}. Leave a slot out, or ask for a bare word.`);
+  }
+  if (!parts.length) return ask;
+  return `${parts.join("\n\n")}
+
+Pivot any line: ${origin}/pivot.txt?s= and its id.
+As a page: ${origin}${address(state)}
+How to answer in Spw: ${origin}/llms.txt
+`;
+}
+
 export const SPECIMENS_CSS = `.opening { margin: 0 0 1.2rem; }
     .on-shelf { margin: 1.6rem 0 0; color: var(--muted); font-size: .92rem; }
     .on-shelf a { display: inline-flex; align-items: center; min-height: 44px; }

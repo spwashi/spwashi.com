@@ -1,0 +1,6 @@
+#>catalog_session
+#:script #!session
+@record: ~"./chip.spw#record"
+
+steps = path{~gather; *describe; ^classify; !shelve}
+gather = shelf[ui]{chip.card}<record>

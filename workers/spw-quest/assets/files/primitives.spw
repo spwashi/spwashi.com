@@ -1,0 +1,18 @@
+#>primitives
+#:census #!computing
+@algorithms: ~"./algorithms.spw#dedupe"
+
+scalars = {number, text, flag, none, time}
+array = list[indexed]{read, append}<O(1)>
+map = table[hashed]{put, get, has}<O(1)>
+set = table[unique]{add, has}<O(1)>
+stack = list[last_in]{push, pop}<O(1)>
+queue = list[first_in]{enqueue, dequeue}<O(1)>
+heap = tree[ordered]{push, pop_min}<O(log n)>
+tree = node[balanced]{value, children}<O(log n)>
+graph = node{value, edges}<O(V + E)>
+
+?["Which structure would you reach for to dedupe a stream?"]{
+  ~#expect: `a set, since has is O(1) where a list's is O(n)`
+  !probe{ "count lookups per row with a list, then with a set" }
+}

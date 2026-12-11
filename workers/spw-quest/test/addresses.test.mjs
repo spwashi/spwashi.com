@@ -4,7 +4,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { gzipSync } from 'node:zlib';
 import worker from '../src/index.js';
 import { ADDRESSES, ADDRESS_INDEX, NAMED_EXAMPLES, addressHref } from '../src/addresses.js';
 import { SHARE_MAX } from '../src/build.js';
@@ -54,12 +53,35 @@ test('the index names what the worker actually takes', () => {
   says('Canvas', FACTSHIFT_LIMIT);
 });
 
-test('what the index says about Find is what Find does: the answer first, the shelf after it', async () => {
-  const page = await (await get('/specimens?q=recipe%5B*%5D')).text();
-  const gzipped = gzipSync(page, { level: 9 }).length;
-  assert.ok(gzipped < 52_000, `Find stays under 52 KB gzipped (${gzipped} B gzip / ${page.length} B raw)`);
-  assert.ok(page.length > 180_000 && page.length < 310_000, `about 250 KB raw (${page.length})`);
-  assert.ok(page.indexOf('id="found"') > 0 && page.indexOf('id="found"') < page.indexOf('id="pressed"'), 'the matches come before the shelf');
+test('the rooms that compute from the shelf answer a fetch as text, a few KB where the page is a hundred or more', async () => {
+  const text = async (path) => {
+    const response = await get(path);
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get('content-type'), /^text\/plain/, path);
+    return response.text();
+  };
+  // Pivot: the line, then every line one change away under the slot it turns, each one pivotable again.
+  const pivot = await text('/pivot.txt?line=home%5Bhook%5D%7Bsoftware.art%7D');
+  assert.match(pivot, /^home\[hook\]\{software\.art\}\n/);
+  assert.match(pivot, /\nmode, the lens:\n- home\[[^\]]+\]\{software\.art\}  swap to /);
+  assert.match(pivot, /\n- home\[hook\]\{software ~> art\}  make the parts a path/);
+  assert.match(pivot, /Families it belongs to, each a Find:\n- home\[\*\]  \d+ lines/);
+  assert.ok(pivot.length < 6000, `pivot.txt stays small (${pivot.length})`);
+  assert.match(await text('/pivot.txt?s=h-capsule'), /^host\[mode\]\{one\.two\.three\}\nOn the shelf: \.spw\//);
+  assert.match(await text('/pivot.txt'), /^No line to pivot\. Ask with one line: https:\/\/spw\.quest\/pivot\.txt\?line=/);
+  // Find and Compare: the lines first, each with its id and where it stands; then how to go on.
+  const found = await text('/specimens.txt?q=recipe%5B*%5D');
+  const count = Number(/^(\d+) lines hold recipe\[\*\]:/.exec(found)?.[1]);
+  assert.ok(count > 1 && found.split('\n').filter((line) => line.startsWith('- recipe')).length === Math.min(count, 60), found.slice(0, 200));
+  assert.match(found, /\(r-[0-9a-f]+, https:\/\/spwashi\.com\//);
+  const pair = await text('/specimens.txt?a=h-capsule&b=h-induct_join');
+  assert.match(pair, /^a: host\[mode\]\{one\.two\.three\}  \(h-capsule, /);
+  assert.match(pair, /They part first at subject, the word\.\n/);
+  assert.match(pair, /\n- join: none \| ~ induct\n/);
+  assert.match(await text('/specimens.txt'), /^Find: https:\/\/spw\.quest\/specimens\.txt\?q=/);
+  // Read a file: each example whole, as plain text, at its own address.
+  for (const example of EXAMPLES) assert.equal(await text(`/files/${example.id}.spw`), example.script, example.id);
+  assert.equal((await get('/files/nope.spw')).status, 404);
 });
 
 test('a refusal says how to ask again', async () => {

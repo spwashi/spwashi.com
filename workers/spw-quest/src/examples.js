@@ -1377,3 +1377,18 @@ next = ~open[january]{rest, one_make, one_visit}<year>
 ]);
 
 export const exampleById = (id) => EXAMPLES.find((example) => example.id === id) || null;
+
+/**
+ * Each example as a file of its own at /files/<id>.spw: what an assistant
+ * fetches to read one whole, and what the guide fetches when a reader opens
+ * one. carry-answers.mjs writes them into assets/files/; the worker answers the
+ * same address when a file is missing.
+ */
+export const EXAMPLE_FILE = /^\/files\/([a-z0-9_-]{1,40})\.spw$/;
+export const exampleFilePath = (example) => `/files/${example.id}.spw`;
+export const EXAMPLE_FILE_HEADERS = Object.freeze({
+  "Content-Type": "text/plain; charset=UTF-8",
+  "Cache-Control": "public, max-age=300",
+  "Access-Control-Allow-Origin": "*",
+  "Cross-Origin-Resource-Policy": "cross-origin",
+});

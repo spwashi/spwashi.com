@@ -16,28 +16,27 @@ import { PIVOT_LIMIT } from "./pivot.js";
 import { LINE_LIMIT } from "./reader.js";
 import { FACTSHIFT_LIMIT } from "./specimens.js";
 
-const SHELF_WEIGHT = "~250 KB (~34 KB gzipped).";
 /** The example files the index names; /forms/ lists every one, so the index spends its bytes on the form. */
 export const NAMED_EXAMPLES = Object.freeze(["debate", "perspectives", "question", "record", "kept-encounters"]);
-const EXAMPLE_IDS = `a file's id, as https://spw.quest/forms/ lists them (${NAMED_EXAMPLES.slice(0, -1).join(", ")} or ${NAMED_EXAMPLES.at(-1)})`;
+const EXAMPLE_IDS = `a file's id, as https://spw.quest/forms/ lists them: ${NAMED_EXAMPLES.slice(0, -1).join(", ")} or ${NAMED_EXAMPLES.at(-1)}`;
 
 export const ADDRESSES = Object.freeze([
-  { name: "Card", path: "/card.txt", params: [["line", "rpgwednesday<card>"]], when: "You hold a line and want what the site holds for its word before answering it, as text.", takes: `line: one line, ${PIVOT_LIMIT} characters. /card with the same line unfurls as a link card, and spw.quest/ followed by the line answers the same.` },
-  { name: "Pivot", path: "/pivot", params: [["line", "home[hook]{software.art}"]], when: "You hold one line and want the lines one change away from it, grouped by the slot each turns.", takes: `line: one line, ${PIVOT_LIMIT} characters; past that it is cut and the page says so.` },
-  { name: "Find", path: "/specimens", params: [["q", "recipe[*]"]], when: "You want every line on spwashi.com with some shape: the same word through other lenses, the same lens on other words.", takes: `q: slots to match, with * for any value. ${SHELF_WEIGHT}` },
-  { name: "Compare", path: "/specimens", params: [["a", "h-capsule"], ["b", "h-induct_join"]], when: "You hold two shelf lines and want the slots they share and the slot where they part.", takes: "a, b: shelf ids, as Find prints them." },
+  { name: "Card", path: "/card.txt", params: [["line", "rpgwednesday<card>"]], when: "You hold a line and want what the site holds for its word before answering it.", takes: `line: one line, ${PIVOT_LIMIT} characters. /card unfurls the same as a link card, and so does spw.quest/ followed by the line.` },
+  { name: "Pivot", path: "/pivot.txt", params: [["line", "home[hook]{software.art}"]], when: "You hold one line and want the lines one change away from it, grouped by the slot each turns.", takes: `line: one line, ${PIVOT_LIMIT} characters, or s: a shelf id. /pivot is the page.` },
+  { name: "Find", path: "/specimens.txt", params: [["q", "recipe[*]"]], when: "You want the lines on spwashi.com with some shape: one word through other lenses, one lens on other words.", takes: "q: slots to match, with * for any value. /specimens is the page." },
+  { name: "Compare", path: "/specimens.txt", params: [["a", "h-capsule"], ["b", "h-induct_join"]], when: "You hold two shelf lines and want the slots they share and the slot where they part.", takes: "a, b: shelf ids, as Find prints them." },
   { name: "Take apart", path: "/build", params: [["script", "~door[ajar]{hinge}"]], when: "You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines.", takes: `script: up to ${SHARE_MAX} characters in an address. line: which of its lines to take apart, counted from 1.` },
-  { name: "Read a file", path: "/", params: [["example", "record"]], when: "You want a whole example file and its reading: a log, a record, or a question with a probe.", takes: `example: ${EXAMPLE_IDS}. at: a name in the file, to land on its line.` },
+  { name: "Read a file", path: "/files/record.spw", params: [], when: "You want a whole example file: a log, a record, or a question with a probe.", takes: `In place of record, ${EXAMPLE_IDS}. /?example=record reads it as a page.` },
   { name: "Check a line", path: "/read", params: [["step", "act"], ["line", "~door"]], when: "You are learning one mark and want a line checked against its panel's rule.", takes: `step: write, act, hold, name, point, ask or grow. line: up to ${LINE_LIMIT} characters.` },
-  { name: "At rest", path: "/physics", params: [["line", "home[hook]{software.art}"]], when: "You want a line drawn as bodies at rest, with the laws that placed them.", takes: "line: one line." },
-  { name: "Canvas", path: "/canvas", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line laid out as a force-directed canvas on factshift.center. It draws with scripts; Pivot reads the same line without them.", takes: `line: up to ${FACTSHIFT_LIMIT} characters, or s: a shelf id. Answers with a redirect to factshift.center.` },
+  { name: "At rest", path: "/physics", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line drawn as bodies at rest, with the laws that placed them.", takes: "line: one line." },
+  { name: "Canvas", path: "/canvas", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line laid out as a force-directed canvas on factshift.center.", takes: `line: up to ${FACTSHIFT_LIMIT} characters, or s: a shelf id. Answers with a redirect.` },
 ]);
 
 const ORIGIN = "https://spw.quest";
 const encoded = (params) => params.map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join("&");
 
 /** An address's example as a link any client can follow. */
-export const addressHref = ({ path, params }) => `${path}?${encoded(params)}`;
+export const addressHref = ({ path, params }) => (params.length ? `${path}?${encoded(params)}` : path);
 
 /** /llms.txt: what can be done here by address, then where the rest is. */
 export const ADDRESS_INDEX = `# spw.quest
@@ -48,15 +47,15 @@ ${ANSWER_FORM}
 
 ## Addresses
 
-Every address below answers with a page that reads with no script, except Canvas.
+Each address answers a fetch with text, or a page that reads with no script; At rest and Canvas draw for a person.
 
-${ADDRESSES.map((address) => `- [${address.name}](${ORIGIN}${addressHref(address)}): ${address.when} ${address.takes} Example: ${address.params.map(([key, value]) => `${key} = ${value}`).join(", ")}.`).join("\n")}
+${ADDRESSES.map((address) => `- [${address.name}](${ORIGIN}${addressHref(address)}): ${address.when} ${address.takes} ${address.params.length ? `Example: ${address.params.map(([key, value]) => `${key} = ${value}`).join(", ")}.` : ""}`.trimEnd()).join("\n")}
 
 ## Reference
 
 - [Marks and braces](${ORIGIN}/#operators): each mark and brace pair, what it reads as, and what the runtime does with it.
 - [Constructs](${ORIGIN}/constructs): the shapes a line takes, each with a pressed example.
-- [specimens.json](${ORIGIN}/specimens.json): every specimen on the shelf, its line, where it comes from and its note, in one file.
+- [specimens.json](${ORIGIN}/specimens.json): every line on the shelf, where it comes from and its note, in one file.
 - [Dated parser builds](${ORIGIN}/parser/): the parser as a file to load on your own page.
 
 ## Optional

@@ -88,23 +88,23 @@ Facts about a word come from the Card address below. A revision edits inside a s
 
 ## Addresses
 
-Every address below answers with a page that reads with no script, except Canvas.
+Each address answers a fetch with text, or a page that reads with no script; At rest and Canvas draw for a person.
 
-- [Card](https://spw.quest/card.txt?line=rpgwednesday%3Ccard%3E): You hold a line and want what the site holds for its word before answering it, as text. line: one line, 200 characters. /card with the same line unfurls as a link card, and spw.quest/ followed by the line answers the same. Example: line = rpgwednesday<card>.
-- [Pivot](https://spw.quest/pivot?line=home%5Bhook%5D%7Bsoftware.art%7D): You hold one line and want the lines one change away from it, grouped by the slot each turns. line: one line, 200 characters; past that it is cut and the page says so. Example: line = home[hook]{software.art}.
-- [Find](https://spw.quest/specimens?q=recipe%5B*%5D): You want every line on spwashi.com with some shape: the same word through other lenses, the same lens on other words. q: slots to match, with * for any value. ~250 KB (~34 KB gzipped). Example: q = recipe[*].
-- [Compare](https://spw.quest/specimens?a=h-capsule&b=h-induct_join): You hold two shelf lines and want the slots they share and the slot where they part. a, b: shelf ids, as Find prints them. Example: a = h-capsule, b = h-induct_join.
+- [Card](https://spw.quest/card.txt?line=rpgwednesday%3Ccard%3E): You hold a line and want what the site holds for its word before answering it. line: one line, 200 characters. /card unfurls the same as a link card, and so does spw.quest/ followed by the line. Example: line = rpgwednesday<card>.
+- [Pivot](https://spw.quest/pivot.txt?line=home%5Bhook%5D%7Bsoftware.art%7D): You hold one line and want the lines one change away from it, grouped by the slot each turns. line: one line, 200 characters, or s: a shelf id. /pivot is the page. Example: line = home[hook]{software.art}.
+- [Find](https://spw.quest/specimens.txt?q=recipe%5B*%5D): You want the lines on spwashi.com with some shape: one word through other lenses, one lens on other words. q: slots to match, with * for any value. /specimens is the page. Example: q = recipe[*].
+- [Compare](https://spw.quest/specimens.txt?a=h-capsule&b=h-induct_join): You hold two shelf lines and want the slots they share and the slot where they part. a, b: shelf ids, as Find prints them. Example: a = h-capsule, b = h-induct_join.
 - [Take apart](https://spw.quest/build?script=~door%5Bajar%5D%7Bhinge%7D): You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines. script: up to 1800 characters in an address. line: which of its lines to take apart, counted from 1. Example: script = ~door[ajar]{hinge}.
-- [Read a file](https://spw.quest/?example=record): You want a whole example file and its reading: a log, a record, or a question with a probe. example: a file's id, as https://spw.quest/forms/ lists them (debate, perspectives, question, record or kept-encounters). at: a name in the file, to land on its line. Example: example = record.
+- [Read a file](https://spw.quest/files/record.spw): You want a whole example file: a log, a record, or a question with a probe. In place of record, a file's id, as https://spw.quest/forms/ lists them: debate, perspectives, question, record or kept-encounters. /?example=record reads it as a page.
 - [Check a line](https://spw.quest/read?step=act&line=~door): You are learning one mark and want a line checked against its panel's rule. step: write, act, hold, name, point, ask or grow. line: up to 400 characters. Example: step = act, line = ~door.
-- [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a line drawn as bodies at rest, with the laws that placed them. line: one line. Example: line = home[hook]{software.art}.
-- [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line laid out as a force-directed canvas on factshift.center. It draws with scripts; Pivot reads the same line without them. line: up to 400 characters, or s: a shelf id. Answers with a redirect to factshift.center. Example: line = home[hook]{software.art}.
+- [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line drawn as bodies at rest, with the laws that placed them. line: one line. Example: line = home[hook]{software.art}.
+- [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line laid out as a force-directed canvas on factshift.center. line: up to 400 characters, or s: a shelf id. Answers with a redirect. Example: line = home[hook]{software.art}.
 
 ## Reference
 
 - [Marks and braces](https://spw.quest/#operators): each mark and brace pair, what it reads as, and what the runtime does with it.
 - [Constructs](https://spw.quest/constructs): the shapes a line takes, each with a pressed example.
-- [specimens.json](https://spw.quest/specimens.json): every specimen on the shelf, its line, where it comes from and its note, in one file.
+- [specimens.json](https://spw.quest/specimens.json): every line on the shelf, where it comes from and its note, in one file.
 - [Dated parser builds](https://spw.quest/parser/): the parser as a file to load on your own page.
 
 ## Optional

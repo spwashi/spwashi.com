@@ -1,0 +1,19 @@
+#>film_career
+#:curriculum #!film
+@notes: ~"./notebook.spw"
+@feedback: ~"./review.spw#valence"
+
+year_1 = !shoot[coverage]{framing, eyeline, room_tone}(hallway)<assembly>
+junior = !cut[rough_cut]{rhythm, dialogue, temp_mix}(edit_bay)<screening>
+senior = !lock[cut_two]{color, foley, title_cards}(thesis_suite)<master>
+fest = !ship[premiere]{dcp_check, press_kit, q_and_a}(festival)<release>
+
+^"dailies"{
+  >>[2026-11-10 18:40] take_04 — corridor walk holds focus past the doorway turn
+  >>[2026-11-11 09:15] mix — drop temp score under the kitchen line so the mug lands
+}
+
+?["Does the corridor cut carry the beat without the temp score?"]{
+  ~#expect: `the eyeline turn holds attention when the music drops out`
+  !probe{ "mute the score track from slate 04 to the doorway cut and screen with cold ears" }
+}

@@ -1,0 +1,13 @@
+#>pattern_performance
+#:showcase #!pattern #!theme
+@line: ~"./syntax.spw#line"
+
+pattern = pivot
+performs = one.slot
+theme = glass
+line = home[hook]{software.art}<atlas>
+
+?["When the pivot performs, which theme should the page take?"]{
+  ~#expect: `glass, while one slot moves and the rest stays`
+  !probe{ "change theme to matte and watch the field lose its shadow" }
+}
