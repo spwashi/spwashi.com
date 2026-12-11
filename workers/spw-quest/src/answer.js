@@ -14,7 +14,7 @@ import { socialImage } from "../../lib/http.js";
 import { escapeHtml } from "../../lib/shell.js";
 import { CARD_CSS, cardLink, questCard } from "./cards.js";
 import { EXAMPLES } from "./examples.js";
-import { CONTAINERS, OPERATORS, SIGIL_PAIRS, pairAsks } from "./guide.js";
+import { COMPOSITIONS, CONTAINERS, OPERATORS } from "./guide.js";
 import { masthead, QUEST_HEAD, questLayout } from "./page.js";
 
 import { PIVOT_LIMIT } from "./pivot.js";
@@ -29,28 +29,33 @@ export const MARK_SAYS = Object.freeze(
 );
 
 /**
- * What a tool does with one half of each pair, keyed by the pair's first mark
- * (guide.js SIGIL_PAIRS). Only what is built: the wonder check holds a question
- * to its probe, the episode check looks for [verify], a #>name is what a
- * citation reaches, a known ^seed template opens as a card, a binding is read
- * downstream, and ~> and name@ are read as a path and a credited reading.
+ * What a tool does with a mark on its own, where /llms.txt says it nowhere else:
+ * a binding is read downstream. ~> (the body's path), #>name (the particles),
+ * name@ (a conversation) and ^seed (a card) each have their own place in the
+ * index; what marks do together is in SYNERGY_LINES.
  */
-export const PAIR_DOES = Object.freeze({
-  "~": "~> makes parts a path; name@ credits a reading to that name.",
-  "?": "A ? reads as open until a !probe says what would answer it.",
-  "#": "#>name gives a line an address that ~\"./file.spw#name\" cites.",
-  "^": "^seed[Template]{...} lifts its fields into a card.",
-  "*": "*[verify] is where a change record shows its check.",
+export const MARK_DOES = Object.freeze({
   "=": "name = \"value\" binds a name other lines read.",
 });
 
 /**
- * The six pairs as /llms.txt lists them: each mark with its picture (its valence:
- * open aperture, kinetic impulse), the pair's either-or, both clauses, and what a
- * tool does. The pictures are anchors for a line asked for as an image or a scene.
+ * The twelve marks as /llms.txt lists them, each on its own: its plain word, its
+ * picture (its valence: open aperture, kinetic impulse), its cue, and what a tool
+ * does with it. The pictures are anchors for a line asked for as an image or a scene.
  */
-export const PAIR_LINES = Object.freeze(SIGIL_PAIRS.map(([op, partner]) =>
-  `- ${op.sigil} ${op.name} (${op.valence}), ${partner.sigil} ${partner.name} (${partner.valence}): ${pairAsks(op, partner)} ${op.cue} ${partner.cue} ${PAIR_DOES[op.sigil]}`));
+export const MARK_LINES = Object.freeze(OPERATORS.map((op) =>
+  `- ${op.sigil} ${op.name}, ${op.plain} (${op.valence}): ${op.cue}${MARK_DOES[op.sigil] ? ` ${MARK_DOES[op.sigil]}` : ""}`));
+
+/**
+ * What marks say together, as /llms.txt lists them: guide.js COMPOSITIONS, so the
+ * guide and the index never drift. A question held to its probe is left out
+ * here only because three of the index's worked readings show it.
+ */
+export const SYNERGY_IDS = Object.freeze(["address", "worth", "tuning", "loop"]);
+export const SYNERGY_LINES = Object.freeze(SYNERGY_IDS.map((id) => {
+  const composition = COMPOSITIONS.find((comp) => comp.id === id);
+  return `- ${composition.glyph}: ${composition.says}`;
+}));
 
 const SLOT_OF = Object.fromEntries(CONTAINERS.map((brace) => [brace.name, brace.question.charAt(0).toLowerCase() + brace.question.slice(1)]));
 
@@ -101,18 +106,18 @@ const indented = (text) => text.split("\n").map((line) => `    ${line}`).join("\
  * and robots.txt keeps them off a line's own address, so the front page and the
  * card carry this, and answerBrief, where they land.
  */
-export const ANSWER_GIST = `Spw writes a reading as plain text: subject[stance]{parts}(scene)<kind>. A mark gives a word its force, in six pairs: ${SIGIL_PAIRS.map(([op, partner]) => `${op.sigil} ${op.plain} / ${partner.sigil} ${partner.plain}`).join(", ")}. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt`;
+export const ANSWER_GIST = `Spw writes a reading as plain text: subject[stance]{parts}(scene)<kind>. A mark before a word gives it force: ${OPERATORS.map((op) => `${op.sigil} ${op.plain}`).join(", ")}. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt`;
 
 export const ANSWER_BRIEF_CSS = `.answer-brief pre { margin: .5rem 0; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: .86rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
     .answer-brief summary { cursor: pointer; font-weight: 600; }
-    .answer-brief .brief-pairs { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: .4rem 0 .6rem; padding: 0; list-style: none; font-size: .9rem; }
-    .answer-brief .brief-pairs code { font: 700 1.1rem/1 var(--mono); }`;
+    .answer-brief .brief-marks { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: .4rem 0 .6rem; padding: 0; list-style: none; font-size: .9rem; }
+    .answer-brief .brief-marks code { font: 700 1.1rem/1 var(--mono); }`;
 
 /** The form in a few lines and two worked readings, as page text a fetch reads without a script. */
 export function answerBrief({ open = true, headingId = "answer-brief-title" } = {}) {
-  const pairs = SIGIL_PAIRS.map(([op, partner]) => `<li><code>${escapeHtml(op.sigil)}</code> ${escapeHtml(op.plain)}, or <code>${escapeHtml(partner.sigil)}</code> ${escapeHtml(partner.plain)}</li>`).join("");
-  const body = `<p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. A mark gives a word its force, and each pair of marks is one either-or:</p>
-  <ul class="brief-pairs">${pairs}</ul>
+  const marks = OPERATORS.map((op) => `<li><code>${escapeHtml(op.sigil)}</code> ${escapeHtml(op.plain)}</li>`).join("");
+  const body = `<p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. A mark right before a word gives it force:</p>
+  <ul class="brief-marks">${marks}</ul>
   <p>Readings of one thing fill the same slots, so the slot that differs is the crux. In a conversation each speaker's reading puts @ after the name, and a question carries the probe that would settle it:</p>
   <pre>${escapeHtml(ANSWER_EXAMPLES.discourse)}</pre>
   <p>On X a reply fits 280 characters, and an @ after a name notifies no one. <a href="/llms.txt">The whole form</a> has what each mark does and the card templates.</p>`;
@@ -142,9 +147,13 @@ Slots stand alone ((rehearsal), {a, b}), reorder ((live)stream{a, b}), and nest 
 
 ${indented(ANSWER_EXAMPLES.turn)}
 
-A mark goes right before a word, with no space, and gives the word its force. The twelve come in six pairs, so a mark answers an either-or, and a line that uses one half of a pair leaves the other open. Each mark's picture, in parentheses, anchors a line asked for as an image or a scene:
+A mark goes right before a word, with no space, and gives the word its force. Each has a plain word, and a picture in parentheses that anchors a line asked for as an image or a scene:
 
-${PAIR_LINES.join("\n")}
+${MARK_LINES.join("\n")}
+
+Some marks read well together:
+
+${SYNERGY_LINES.join("\n")}
 
 Four particles mark a line's place: #>name (deixis) points to a file or block, #:kind (case) classes its layer, #!intent (mood) marks its stance, and ~#aspect (aspect) holds an expectation (~#expect: "..."). Unquoted words in brackets key a schema frame with field: "value" slots (^seed[Session], #[episode]); quoted text holds a free title (^seed["porch notes"], ?["a question?"]). A join between two lines takes spaces (a ~ b), and >>[date] kind — note opens a stream entry.
 
@@ -156,7 +165,7 @@ An argument is a path, so a reply can question one link of it and leave the rest
 
 ${indented(ANSWER_EXAMPLES.link)}
 
-The open partner is often the reply: a * worth with no $ cost, a ? with no !probe, a = setting with nothing % measured against it. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (${ORIGIN}/files/debate.spw repairs one). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
+A reply often supplies what a line leaves out: a cost beside a worth, a probe under a question, a measure against a setting. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (${ORIGIN}/files/debate.spw repairs one). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
 
 ${indented(ANSWER_EXAMPLES.other)}
 

@@ -36,7 +36,7 @@ export const FORMS = Object.freeze([
   },
   {
     id: "marks",
-    title: "A mark in front (six symmetry pairs)",
+    title: "A mark in front",
     rows: [
       ["~garden", "Potential (~): a path toward the garden, kept open and not taken yet."],
       ["gardener@garden", "Perspective (@): the garden as situated from the gardener's vantage."],

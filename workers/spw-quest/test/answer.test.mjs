@@ -7,9 +7,10 @@ import worker from '../src/index.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
 import { readGenre } from '../../../public/js/semantic/spw-genre-checks.js';
 import { ADDRESS_INDEX, FULL_INDEX } from '../src/addresses.js';
-import { ANSWER_EXAMPLES, ANSWER_GIST, MARK_SAYS, PAIR_DOES, PAIR_LINES, answerBrief, cardReading, kinOf, lineFromPath } from '../src/answer.js';
+import { ANSWER_EXAMPLES, ANSWER_GIST, MARK_DOES, MARK_LINES, MARK_SAYS, SYNERGY_IDS, answerBrief, cardReading, kinOf, lineFromPath } from '../src/answer.js';
 import { EXAMPLES } from '../src/examples.js';
-import { OPERATORS, SIGIL_PAIRS } from '../src/guide.js';
+import { COMPOSITIONS, OPERATORS } from '../src/guide.js';
+import { readFile } from '../src/file-reader.js';
 
 const get = (path, headers = {}) => worker.fetch(new Request(`https://spw.quest${path}`, { headers }), {});
 
@@ -20,18 +21,24 @@ const seedOf = (text, sigil) => {
   return Object.fromEntries([...text.slice(text.indexOf('{', at)).matchAll(/([A-Za-z_][\w-]*)\s*:\s*"([^"]*)"/g)].map(([, key, value]) => [key, value]));
 };
 
-test('every mark is taught in its pair, under the name the guide gives it, with what a tool does', () => {
+test('every mark is taught on its own, under the name the guide gives it, and marks together come from the guide\'s compositions', () => {
   assert.deepEqual(MARK_SAYS.map(([sigil, name]) => [sigil, name]), OPERATORS.map(({ sigil, name }) => [sigil, name]));
-  assert.equal(PAIR_LINES.length, 6);
-  for (const line of PAIR_LINES) assert.ok(ADDRESS_INDEX.includes(line), line);
-  for (const [sigil, name, says] of MARK_SAYS) assert.ok(PAIR_LINES.some((line) => line.includes(`${sigil} ${name}`) && line.includes(says)), name);
-  for (const [op, partner] of SIGIL_PAIRS) {
-    assert.ok(op.plain && partner.plain, `${op.name} and ${partner.name} have plain words`);
-    assert.ok(ANSWER_GIST.includes(`${op.sigil} ${op.plain} / ${partner.sigil} ${partner.plain}`), op.name);
-    assert.ok(PAIR_DOES[op.sigil], `${op.name}: what a tool does`);
-    // Each mark's valence is its picture: an anchor for a line asked for as an image or a scene.
-    for (const mark of [op, partner]) assert.ok(PAIR_LINES.some((line) => line.includes(`${mark.sigil} ${mark.name} (${mark.valence})`)), `${mark.name}: its picture`);
+  assert.equal(MARK_LINES.length, OPERATORS.length);
+  for (const line of MARK_LINES) assert.ok(ADDRESS_INDEX.includes(line), line);
+  for (const op of OPERATORS) {
+    // Its plain word and its picture (its valence: an anchor for a line asked for as an image or a scene), then its cue.
+    assert.ok(MARK_LINES.includes(`- ${op.sigil} ${op.name}, ${op.plain} (${op.valence}): ${op.cue}${MARK_DOES[op.sigil] ? ` ${MARK_DOES[op.sigil]}` : ''}`), op.name);
+    assert.ok(ANSWER_GIST.includes(`${op.sigil} ${op.plain}`), `${op.name} in the gist`);
   }
+  for (const id of SYNERGY_IDS) {
+    const composition = COMPOSITIONS.find((comp) => comp.id === id);
+    assert.ok(composition && ADDRESS_INDEX.includes(`- ${composition.glyph}: ${composition.says}`), id);
+    assert.ok(readFile(composition.glyph).ok, `${id} parses`);
+  }
+  // The marks are not taught as pairs: a partner is a card's reading, not a rule of the language.
+  assert.doesNotMatch(ADDRESS_INDEX, /six pairs|either-or|open partner/);
+  assert.doesNotMatch(ANSWER_GIST, /pairs/);
+  assert.doesNotMatch(answerBrief(), /either-or|pair/);
 });
 
 test('each worked answer parses, passes its genre, and appears in the index', () => {

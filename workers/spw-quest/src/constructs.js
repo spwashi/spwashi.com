@@ -11,7 +11,7 @@ import { glyphReadings } from "./workbench.js";
 import { escapeHtml } from "../../lib/shell.js";
 import { CARD_CSS, cardFacts, cardLink, questCard } from "./cards.js";
 import { paintFile, readFile } from "./file-reader.js";
-import { CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS } from "./guide.js";
+import { CONTAINERS, OPERATORS, OPERATOR_BY_NAME } from "./guide.js";
 import { masthead, QUEST_HEAD, questLayout } from "./page.js";
 
 import { physicsHref } from "./physics.js";
@@ -353,11 +353,12 @@ function anatomy() {
 </figure>`;
 }
 
-const symmetryKey = () => `<ul class="mark-pairs" aria-label="Six symmetry pairs">${SIGIL_PAIRS.map(([a, b]) => `<li><a href="#${cardId(a.name)}"><code>${paint(a.sigil)}</code> ${escapeHtml(a.name)}</a> <span aria-hidden="true">↔</span> <a href="#${cardId(b.name)}"><code>${paint(b.sigil)}</code> ${escapeHtml(b.name)}</a> <span class="axis">${escapeHtml(a.axis)}</span></li>`).join("")}</ul>`;
+/** The twelve marks on their own, each its glyph, name and plain word, and a way to its card. */
+const markKey = () => `<ul class="mark-key" aria-label="The twelve marks">${OPERATORS.map((op) => `<li><a href="#${cardId(op.name)}"><code>${paint(op.sigil)}</code> ${escapeHtml(op.name)}</a> <span class="plain">${escapeHtml(op.plain)}</span></li>`).join("")}</ul>`;
 
 const FAMILIES = Object.freeze([
   { id: "braces", title: "Braces", says: "Four pairs. Each holds one slot of a line and answers one spatial question.", cards: () => CONTAINERS.map(braceCard) },
-  { id: "marks", title: "Marks", says: "Twelve single sigils in six dimensional symmetry pairs, named as the workbench names them. A mark reads by where it sits.", lead: symmetryKey, cards: () => OPERATORS.map(markCard) },
+  { id: "marks", title: "Marks", says: "Twelve single sigils, named as the workbench names them. A mark reads by where it sits.", lead: markKey, cards: () => OPERATORS.map(markCard) },
   { id: "line-forms", title: "Forms in a line", says: "What a line is built from, around its braces.", cards: () => LINE_FORMS.map(lineFormCard) },
   { id: "file-forms", title: "Forms in a file", says: "What a .spw file holds around its lines.", cards: () => FILE_FORMS.map(fileFormCard) },
   { id: "patterns", title: "Between lines", says: "What you can do with two lines, or with one and a change.", cards: () => PATTERNS.map(patternCard) },
@@ -400,11 +401,11 @@ export const CONSTRUCTS_CSS = `${CARD_CSS}
     ${ANATOMY.map(([, key]) => `.anatomy:has(.anatomy-keys a[href="#${cardId(key)}"]:is(:hover, :focus-visible)) .seg[href="#${cardId(key)}"]`).join(",\n    ")} { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
     .families ul { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
     .families a { display: inline-flex; align-items: center; min-height: 44px; }
-    .mark-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .35rem .6rem; margin: .8rem 0 .9rem; padding: 0; list-style: none; font-size: .86rem; }
-    .mark-pairs li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 65%, transparent); }
-    .mark-pairs a { display: inline-flex; align-items: center; gap: .25rem; min-height: 32px; text-decoration: none; font-family: var(--mono); }
-    .mark-pairs a:hover, .mark-pairs a:focus-visible { text-decoration: underline; }
-    .mark-pairs .axis { margin-left: auto; color: var(--muted); font: .72rem/1.2 var(--mono); }
+    .mark-key { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: .35rem .6rem; margin: .8rem 0 .9rem; padding: 0; list-style: none; font-size: .86rem; }
+    .mark-key li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 65%, transparent); }
+    .mark-key a { display: inline-flex; align-items: center; gap: .25rem; min-height: 32px; text-decoration: none; font-family: var(--mono); }
+    .mark-key a:hover, .mark-key a:focus-visible { text-decoration: underline; }
+    .mark-key .plain { margin-left: auto; color: var(--muted); font-size: .8rem; }
     .table-scroll { max-width: 100%; overflow-x: auto; }
     .joins { width: 100%; max-width: 52rem; border-collapse: collapse; font-size: .9rem; }
     .joins th, .joins td { padding: .4rem .55rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }

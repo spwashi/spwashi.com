@@ -17,14 +17,27 @@ Slots stand alone ((rehearsal), {a, b}), reorder ((live)stream{a, b}), and nest 
     garden[weekly]{beds, compost}(saturday)<plot>
     garden[weekly]{beds, seedlings}(saturday)<plot>
 
-A mark goes right before a word, with no space, and gives the word its force. The twelve come in six pairs, so a mark answers an either-or, and a line that uses one half of a pair leaves the other open. Each mark's picture, in parentheses, anchors a line asked for as an image or a scene:
+A mark goes right before a word, with no space, and gives the word its force. Each has a plain word, and a picture in parentheses that anchors a line asked for as an image or a scene:
 
-- ~ potential (latent wave), @ perspective (observer origin): held open, or seen by someone? Hold an open path without taking it yet. Situate who is looking and from where. ~> makes parts a path; name@ credits a reading to that name.
-- ? wonder (open aperture), ! action (kinetic impulse): asked, or done? Open a testable question or gate. Commit a move so its consequence shows. A ? reads as open until a !probe says what would answer it.
-- # vibration (harmonic address), . ground (noble baseline): named, or grounded? Address or tag a structure across files. Settle to the local baseline or path. #>name gives a line an address that ~"./file.spw#name" cites.
-- ^ ascension (vertical synthesis), & subject (covalent bond): lifted whole, or bound together? Lift parts into one inspectable whole. Bind parallel streams onto one focus. ^seed[Template]{...} lifts its fields into a card.
-- * value (precipitated mass), $ substrate (carrier medium): worth, or cost? Mark what carries concrete worth here. Expose the medium: time, cost, memory, care. *[verify] is where a change record shows its check.
-- = configuration (fixed coordinate), % measure (scalar gradient): set, or measured? Pin a named parameter or invariant. Measure, weight, or compare across a scale. name = "value" binds a name other lines read.
+- ~ potential, held open (latent wave): Hold an open path without taking it yet.
+- ? wonder, asked (open aperture): Open a testable question or gate.
+- ! action, done (kinetic impulse): Commit a move so its consequence shows.
+- * value, worth (precipitated mass): Mark what carries concrete worth here.
+- . ground, grounded (noble baseline): Settle to the local baseline or path.
+- ^ ascension, lifted whole (vertical synthesis): Lift parts into one inspectable whole.
+- # vibration, named (harmonic address): Address or tag a structure across files.
+- @ perspective, seen by someone (observer origin): Situate who is looking and from where.
+- & subject, bound together (covalent bond): Bind parallel streams onto one focus.
+- = configuration, set (fixed coordinate): Pin a named parameter or invariant. name = "value" binds a name other lines read.
+- % measure, measured (scalar gradient): Measure, weight, or compare across a scale.
+- $ substrate, cost (carrier medium): Expose the medium: time, cost, memory, care.
+
+Some marks read well together:
+
+- #>porch ~"./notes.spw#porch": #> gives a line an address, and ~ before a quoted path cites it from another file.
+- oak{ *shade, $water }: * and $ in one body: what a part is worth, and what it costs.
+- groove{ =tempo, %swing }: = pins what is set, and % what is measured against it.
+- ?(cue) ~> ![act] ~> %measure ~> *(receipt) ~> .return: An inquiry as stations: asked, done, measured, kept, grounded.
 
 Four particles mark a line's place: #>name (deixis) points to a file or block, #:kind (case) classes its layer, #!intent (mood) marks its stance, and ~#aspect (aspect) holds an expectation (~#expect: "..."). Unquoted words in brackets key a schema frame with field: "value" slots (^seed[Session], #[episode]); quoted text holds a free title (^seed["porch notes"], ?["a question?"]). A join between two lines takes spaces (a ~ b), and >>[date] kind — note opens a stream entry.
 
@@ -43,7 +56,7 @@ An argument is a path, so a reply can question one link of it and leave the rest
       !probe{ "compare how fast remote and office juniors are promoted" }
     }
 
-The open partner is often the reply: a * worth with no $ cost, a ? with no !probe, a = setting with nothing % measured against it. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (https://spw.quest/files/debate.spw repairs one). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
+A reply often supplies what a line leaves out: a cost beside a worth, a probe under a question, a measure against a setting. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (https://spw.quest/files/debate.spw repairs one). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
 
     tomatoes[planted]{seedlings, frost}(tonight)<post>
     *says = "planted today, and a frost is due"
@@ -97,7 +110,7 @@ Each address answers a fetch with text, or a page that reads with no script; At 
 - [Take apart](https://spw.quest/build?script=~door%5Bajar%5D%7Bhinge%7D): You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines. script: up to 1800 characters. line: which of its lines to take apart, counted from 1. Example: script = ~door[ajar]{hinge}.
 - [Read a file](https://spw.quest/files/record.spw): You want a whole example file: a log, a record, or a question with a probe. In place of record, a file's id, as https://spw.quest/forms/ lists them: debate, perspectives, question, record or kept-encounters. /?example=record reads it as a page.
 - [Check a line](https://spw.quest/read?step=act&line=~door): You are learning one mark and want a line checked against its panel's rule. step: write, act, hold, name, point, ask or grow. line: up to 400 characters. Example: step = act, line = ~door.
-- [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line drawn as bodies at rest, with the laws that placed them. line: one line. Example: line = home[hook]{software.art}.
+- [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line drawn as bodies at rest. line: one line. Example: line = home[hook]{software.art}.
 - [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line as a force-directed canvas. line: up to 400 characters, or s: a shelf id. Answers with a redirect. Example: line = home[hook]{software.art}.
 
 ## Reference

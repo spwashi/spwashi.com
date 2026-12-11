@@ -28,7 +28,7 @@ export const ADDRESSES = Object.freeze([
   { name: "Take apart", path: "/build", params: [["script", "~door[ajar]{hinge}"]], when: "You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines.", takes: `script: up to ${SHARE_MAX} characters. line: which of its lines to take apart, counted from 1.` },
   { name: "Read a file", path: "/files/record.spw", params: [], when: "You want a whole example file: a log, a record, or a question with a probe.", takes: `In place of record, ${EXAMPLE_IDS}. /?example=record reads it as a page.` },
   { name: "Check a line", path: "/read", params: [["step", "act"], ["line", "~door"]], when: "You are learning one mark and want a line checked against its panel's rule.", takes: `step: write, act, hold, name, point, ask or grow. line: up to ${LINE_LIMIT} characters.` },
-  { name: "At rest", path: "/physics", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line drawn as bodies at rest, with the laws that placed them.", takes: "line: one line." },
+  { name: "At rest", path: "/physics", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line drawn as bodies at rest.", takes: "line: one line." },
   { name: "Canvas", path: "/canvas", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line as a force-directed canvas.", takes: `line: up to ${FACTSHIFT_LIMIT} characters, or s: a shelf id. Answers with a redirect.` },
 ]);
 

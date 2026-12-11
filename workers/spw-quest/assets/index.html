@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>spw.quest — a guide to the Spw language</title>
-  <meta name="description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. A mark gives a word its force, in six pairs: ~ held open / @ seen by someone, ? asked / ! done, # named / . grounded, ^ lifted whole / &amp; bound together, * worth / $ cost, = set / % measured. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt">
+  <meta name="description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. A mark before a word gives it force: ~ held open, ? asked, ! done, * worth, . grounded, ^ lifted whole, # named, @ seen by someone, &amp; bound together, = set, % measured, $ cost. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://spw.quest/">
   <link rel="preload" href="/fonts/newsreader-latin.01817351be.woff2" as="font" type="font/woff2" crossorigin>
@@ -94,7 +94,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="spw.quest">
   <meta property="og:title" content="spw.quest — readings you can compare">
-  <meta property="og:description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. A mark gives a word its force, in six pairs: ~ held open / @ seen by someone, ? asked / ! done, # named / . grounded, ^ lifted whole / &amp; bound together, * worth / $ cost, = set / % measured. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt">
+  <meta property="og:description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. A mark before a word gives it force: ~ held open, ? asked, ! done, * worth, . grounded, ^ lifted whole, # named, @ seen by someone, &amp; bound together, = set, % measured, $ cost. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt">
   <meta property="og:url" content="https://spw.quest/">
   <meta property="og:image" content="https://spw.quest/icons/quest-512.png?v=2026-11-28">
   <meta property="og:image:alt" content="The spw.quest mark">
@@ -353,33 +353,29 @@
     #reading .pairs li, #reading .frames li, #reading .entries li, #reading .facts .q { cursor: pointer; border-radius: 3px; }
     #reading .pairs li:hover, #reading .frames li:hover, #reading .entries li:hover, #reading .facts .q:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
     .sigils .note { margin-top: .35rem; padding-top: .35rem; border-top: 1px dashed color-mix(in srgb, var(--line) 75%, transparent); font-size: .8rem; line-height: 1.42; color: var(--ink-soft); }
-    /* The pair map: six columns on a wide screen, three on a phone; each mark over its partner, the axis they share under them. */
-    .sigil-pairs { margin: 1.3rem 0 0; }
-    .sigil-pairs ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
-    .sigil-pairs li { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 2px; margin: 0; padding: .3rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 70%, transparent); }
-    .sigil-pairs a { display: flex; align-items: center; gap: .45rem; min-height: 36px; padding: .15rem .4rem; border-radius: calc(var(--radius) - 3px); color: var(--fg); text-decoration: none; }
-    .sigil-pairs a + a { border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); border-radius: 0 0 calc(var(--radius) - 3px) calc(var(--radius) - 3px); }
-    .sigil-pairs a:hover, .sigil-pairs a:focus-visible { background: var(--accent-soft); }
-    .sigil-pairs .glyph { width: 1.2em; font: 700 1.3rem/1 var(--mono); text-align: center; }
-    .sigil-pairs .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: .76rem/1.2 var(--mono); color: var(--ink-soft); }
-    .sigil-pairs .asks { padding: .2rem .4rem 0; color: var(--fg); font-size: .8rem; line-height: 1.3; }
-    .sigil-pairs .axis { padding: 0 .4rem; color: var(--muted); font: .68rem/1.25 var(--mono); }
-    body:has(#op-potential:target) .sigil-pairs a[href="#op-potential"],
-    body:has(#op-wonder:target) .sigil-pairs a[href="#op-wonder"],
-    body:has(#op-action:target) .sigil-pairs a[href="#op-action"],
-    body:has(#op-value:target) .sigil-pairs a[href="#op-value"],
-    body:has(#op-ground:target) .sigil-pairs a[href="#op-ground"],
-    body:has(#op-ascension:target) .sigil-pairs a[href="#op-ascension"],
-    body:has(#op-vibration:target) .sigil-pairs a[href="#op-vibration"],
-    body:has(#op-perspective:target) .sigil-pairs a[href="#op-perspective"],
-    body:has(#op-subject:target) .sigil-pairs a[href="#op-subject"],
-    body:has(#op-configuration:target) .sigil-pairs a[href="#op-configuration"],
-    body:has(#op-measure:target) .sigil-pairs a[href="#op-measure"],
-    body:has(#op-substrate:target) .sigil-pairs a[href="#op-substrate"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
-    @media (pointer: coarse) { .sigil-pairs a { min-height: 44px; } }
-    @media (max-width: 52rem) { .sigil-pairs ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 30rem) { .sigil-pairs ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    /* On a phone the twelve cards are one row that snaps a card at a time (as the starters do); the pair map above is the way to any one of them. */
+    /* The key: the twelve marks on their own, two rows of six on a wide screen; each its glyph, its name and its plain word, and a way to its card. */
+    .sigil-key { margin: 1.3rem 0 0; }
+    .sigil-key ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .sigil-key a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .45rem; min-height: 44px; padding: .3rem .45rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--fg); text-decoration: none; }
+    .sigil-key a:hover, .sigil-key a:focus-visible { background: var(--accent-soft); }
+    .sigil-key .glyph { grid-row: span 2; width: 1.2em; font: 700 1.3rem/1 var(--mono); text-align: center; }
+    .sigil-key .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: .76rem/1.2 var(--mono); color: var(--ink-soft); }
+    .sigil-key .plain { min-width: 0; font-size: .8rem; line-height: 1.25; }
+    body:has(#op-potential:target) .sigil-key a[href="#op-potential"],
+    body:has(#op-wonder:target) .sigil-key a[href="#op-wonder"],
+    body:has(#op-action:target) .sigil-key a[href="#op-action"],
+    body:has(#op-value:target) .sigil-key a[href="#op-value"],
+    body:has(#op-ground:target) .sigil-key a[href="#op-ground"],
+    body:has(#op-ascension:target) .sigil-key a[href="#op-ascension"],
+    body:has(#op-vibration:target) .sigil-key a[href="#op-vibration"],
+    body:has(#op-perspective:target) .sigil-key a[href="#op-perspective"],
+    body:has(#op-subject:target) .sigil-key a[href="#op-subject"],
+    body:has(#op-configuration:target) .sigil-key a[href="#op-configuration"],
+    body:has(#op-measure:target) .sigil-key a[href="#op-measure"],
+    body:has(#op-substrate:target) .sigil-key a[href="#op-substrate"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    @media (max-width: 52rem) { .sigil-key ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 30rem) { .sigil-key ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* On a phone the twelve cards are one row that snaps a card at a time (as the starters do); the key above is the way to any one of them. */
     @media (max-width: 40rem) {
       .sigils { display: flex; gap: .7rem; margin-right: -1rem; padding: 4px 1.2rem .5rem 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .sigils::-webkit-scrollbar { display: none; }
@@ -459,8 +455,8 @@
     html:not(.js) .walk-actions button { display: none; }
     .answer-brief pre { margin: .5rem 0; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: .86rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
     .answer-brief summary { cursor: pointer; font-weight: 600; }
-    .answer-brief .brief-pairs { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: .4rem 0 .6rem; padding: 0; list-style: none; font-size: .9rem; }
-    .answer-brief .brief-pairs code { font: 700 1.1rem/1 var(--mono); }
+    .answer-brief .brief-marks { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: .4rem 0 .6rem; padding: 0; list-style: none; font-size: .9rem; }
+    .answer-brief .brief-marks code { font: 700 1.1rem/1 var(--mono); }
     .lens-bar { display: grid; gap: .45rem; margin: 1.15rem 0 .35rem; padding: .65rem .85rem; border: 1px solid color-mix(in oklab, var(--accent) 24%, var(--line)); border-radius: var(--radius); background: color-mix(in oklab, var(--accent) 5%, var(--surface)); }
     :is(html[data-domain-lens], .lens-scope[data-domain-lens]) .lens-bar { border-color: color-mix(in oklab, var(--accent) 48%, var(--line)); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
     .lens-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; }
@@ -631,8 +627,8 @@
   </div>
   <details class="answer-brief">
   <summary>How an answer in Spw is written</summary>
-  <p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. A mark gives a word its force, and each pair of marks is one either-or:</p>
-  <ul class="brief-pairs"><li><code>~</code> held open, or <code>@</code> seen by someone</li><li><code>?</code> asked, or <code>!</code> done</li><li><code>#</code> named, or <code>.</code> grounded</li><li><code>^</code> lifted whole, or <code>&amp;</code> bound together</li><li><code>*</code> worth, or <code>$</code> cost</li><li><code>=</code> set, or <code>%</code> measured</li></ul>
+  <p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. A mark right before a word gives it force:</p>
+  <ul class="brief-marks"><li><code>~</code> held open</li><li><code>?</code> asked</li><li><code>!</code> done</li><li><code>*</code> worth</li><li><code>.</code> grounded</li><li><code>^</code> lifted whole</li><li><code>#</code> named</li><li><code>@</code> seen by someone</li><li><code>&amp;</code> bound together</li><li><code>=</code> set</li><li><code>%</code> measured</li><li><code>$</code> cost</li></ul>
   <p>Readings of one thing fill the same slots, so the slot that differs is the crux. In a conversation each speaker's reading puts @ after the name, and a question carries the probe that would settle it:</p>
   <pre>ana@[productive]{focus, quiet}(home)&lt;remote_work&gt;
 ben@[isolating]{focus, quiet}(home)&lt;remote_work&gt;
@@ -1215,15 +1211,21 @@ you<span data-t="perspective">@</span>guide
 
 <section id="operators" class="band" aria-labelledby="operators-title">
   <h2 id="operators-title">Marks and braces<a class="self" href="#operators" aria-labelledby="operators-title">#</a></h2>
-  <p>Twelve marks organized as six dimensional symmetry pairs — each with its spatial axis, elemental valence, partner, and a live specimen line you can copy, edit, or open on <code>factshift.center</code>. Click <strong>Find on page</strong> on any card (or click any colored mark inside an expression) to trace where it appears.</p>
-  <nav class="sigil-pairs" aria-label="The twelve marks, as six pairs">
+  <p>Twelve marks, each on its own card with its spatial axis, elemental valence, partner, and a live specimen line you can copy, edit, or open on <code>factshift.center</code>. Click <strong>Find on page</strong> on any card (or click any colored mark inside an expression) to trace where it appears.</p>
+  <nav class="sigil-key" aria-label="The twelve marks">
     <ol>
-      <li><a href="#op-potential"><span class="glyph" data-t="potential" aria-hidden="true">~</span><span class="nm">potential</span></a><a href="#op-perspective"><span class="glyph" data-t="perspective" aria-hidden="true">@</span><span class="nm">perspective</span></a><span class="asks">held open, or seen by someone?</span><span class="axis">Field ↔ Vantage</span></li>
-      <li><a href="#op-wonder"><span class="glyph" data-t="wonder" aria-hidden="true">?</span><span class="nm">wonder</span></a><a href="#op-action"><span class="glyph" data-t="action" aria-hidden="true">!</span><span class="nm">action</span></a><span class="asks">asked, or done?</span><span class="axis">Aperture ↔ Impulse</span></li>
-      <li><a href="#op-vibration"><span class="glyph" data-t="vibration" aria-hidden="true">#</span><span class="nm">vibration</span></a><a href="#op-ground"><span class="glyph" data-t="ground" aria-hidden="true">.</span><span class="nm">ground</span></a><span class="asks">named, or grounded?</span><span class="axis">Resonance ↔ Ground</span></li>
-      <li><a href="#op-ascension"><span class="glyph" data-t="integration" aria-hidden="true">^</span><span class="nm">ascension</span></a><a href="#op-subject"><span class="glyph" data-t="subject" aria-hidden="true">&amp;</span><span class="nm">subject</span></a><span class="asks">lifted whole, or bound together?</span><span class="axis">Lift ↔ Confluence</span></li>
-      <li><a href="#op-value"><span class="glyph" data-t="value" aria-hidden="true">*</span><span class="nm">value</span></a><a href="#op-substrate"><span class="glyph" data-t="substrate" aria-hidden="true">$</span><span class="nm">substrate</span></a><span class="asks">worth, or cost?</span><span class="axis">Worth ↔ Carrier</span></li>
-      <li><a href="#op-configuration"><span class="glyph" data-t="binding" aria-hidden="true">=</span><span class="nm">configuration</span></a><a href="#op-measure"><span class="glyph" data-t="normalize" aria-hidden="true">%</span><span class="nm">measure</span></a><span class="asks">set, or measured?</span><span class="axis">Pin ↔ Scale</span></li>
+      <li><a href="#op-potential"><span class="glyph" data-t="potential" aria-hidden="true">~</span><span class="nm">potential</span><span class="plain">held open</span></a></li>
+      <li><a href="#op-wonder"><span class="glyph" data-t="wonder" aria-hidden="true">?</span><span class="nm">wonder</span><span class="plain">asked</span></a></li>
+      <li><a href="#op-action"><span class="glyph" data-t="action" aria-hidden="true">!</span><span class="nm">action</span><span class="plain">done</span></a></li>
+      <li><a href="#op-value"><span class="glyph" data-t="value" aria-hidden="true">*</span><span class="nm">value</span><span class="plain">worth</span></a></li>
+      <li><a href="#op-ground"><span class="glyph" data-t="ground" aria-hidden="true">.</span><span class="nm">ground</span><span class="plain">grounded</span></a></li>
+      <li><a href="#op-ascension"><span class="glyph" data-t="integration" aria-hidden="true">^</span><span class="nm">ascension</span><span class="plain">lifted whole</span></a></li>
+      <li><a href="#op-vibration"><span class="glyph" data-t="vibration" aria-hidden="true">#</span><span class="nm">vibration</span><span class="plain">named</span></a></li>
+      <li><a href="#op-perspective"><span class="glyph" data-t="perspective" aria-hidden="true">@</span><span class="nm">perspective</span><span class="plain">seen by someone</span></a></li>
+      <li><a href="#op-subject"><span class="glyph" data-t="subject" aria-hidden="true">&amp;</span><span class="nm">subject</span><span class="plain">bound together</span></a></li>
+      <li><a href="#op-configuration"><span class="glyph" data-t="binding" aria-hidden="true">=</span><span class="nm">configuration</span><span class="plain">set</span></a></li>
+      <li><a href="#op-measure"><span class="glyph" data-t="normalize" aria-hidden="true">%</span><span class="nm">measure</span><span class="plain">measured</span></a></li>
+      <li><a href="#op-substrate"><span class="glyph" data-t="substrate" aria-hidden="true">$</span><span class="nm">substrate</span><span class="plain">cost</span></a></li>
     </ol>
   </nav>
   <ul class="sigils">
@@ -1398,7 +1400,8 @@ you<span data-t="perspective">@</span>guide
       <span class="edges-in"><a href="/learn#hold"><span class="n">3</span> hold</a> <a href="/learn#ask"><span class="n">6</span> ask</a></span>
     </li>
   </ul>
-  <ul class="compositions" aria-label="Mark and brace compositions">
+  <h3 id="together-title">Marks together</h3>
+  <ul class="compositions" aria-labelledby="together-title">
     <li>
       <span class="comp-head"><code class="spw-expr" data-spw-expr="#[a, b]"><span data-t="vibration">#</span><span data-t="b-mode">[</span>a, b<span data-t="b-mode">]</span></code><span class="comp-kind">set</span></span>
       <span class="comp-says"># vibration + [ ] mode enumerates an unordered category or member set.</span>
@@ -1426,6 +1429,26 @@ you<span data-t="perspective">@</span>guide
     <li>
       <span class="comp-head"><code class="spw-expr" data-spw-expr="part{ .} .] .) .&gt;">part<span data-t="b-direction">{</span> <span data-t="ground">.</span><span data-t="b-direction">}</span> <span data-t="ground">.</span><span data-t="b-mode">]</span> <span data-t="ground">.</span><span data-t="b-scene">)</span> <span data-t="ground">.</span><span data-t="b-concept">&gt;</span></code><span class="comp-kind">selectors</span></span>
       <span class="comp-says">Ground plus a close reads one slot: body (.}), mode (.]), scene (.)), or refs (.&gt;).</span>
+    </li>
+    <li>
+      <span class="comp-head"><code class="spw-expr" data-spw-expr="#&gt;porch ~&quot;./notes.spw#porch&quot;"><span data-t="frame">#&gt;porch</span> <span data-t="potential">~</span><span data-t="s">&quot;./notes.spw#porch&quot;</span></code><span class="comp-kind">address</span></span>
+      <span class="comp-says">#&gt; gives a line an address, and ~ before a quoted path cites it from another file.</span>
+    </li>
+    <li>
+      <span class="comp-head"><code class="spw-expr" data-spw-expr="#[episode]{ ~[scene] ![change] *[verify] }"><span data-t="vibration">#</span><span data-t="b-mode">[</span>episode<span data-t="b-mode">]</span><span data-t="b-direction">{</span> <span data-t="potential">~</span><span data-t="b-mode">[</span>scene<span data-t="b-mode">]</span> <span data-t="action">!</span><span data-t="b-mode">[</span>change<span data-t="b-mode">]</span> <span data-t="value">*</span><span data-t="b-mode">[</span>verify<span data-t="b-mode">]</span> <span data-t="b-direction">}</span></code><span class="comp-kind">episode</span></span>
+      <span class="comp-says">A change record: the scene it held, the change made, and *[verify], where it shows its check.</span>
+    </li>
+    <li>
+      <span class="comp-head"><code class="spw-expr" data-spw-expr="oak{ *shade, $water }">oak<span data-t="b-direction">{</span> <span data-t="value">*</span>shade, <span data-t="substrate">$</span>water <span data-t="b-direction">}</span></code><span class="comp-kind">worth and cost</span></span>
+      <span class="comp-says">* and $ in one body: what a part is worth, and what it costs.</span>
+    </li>
+    <li>
+      <span class="comp-head"><code class="spw-expr" data-spw-expr="groove{ =tempo, %swing }">groove<span data-t="b-direction">{</span> <span data-t="binding">=</span>tempo, <span data-t="normalize">%</span>swing <span data-t="b-direction">}</span></code><span class="comp-kind">set and measured</span></span>
+      <span class="comp-says">= pins what is set, and % what is measured against it.</span>
+    </li>
+    <li>
+      <span class="comp-head"><code class="spw-expr" data-spw-expr="?(cue) ~&gt; ![act] ~&gt; %measure ~&gt; *(receipt) ~&gt; .return"><span data-t="wonder">?</span><span data-t="b-scene">(</span>cue<span data-t="b-scene">)</span> ~&gt; <span data-t="action">!</span><span data-t="b-mode">[</span>act<span data-t="b-mode">]</span> ~&gt; <span data-t="normalize">%</span>measure ~&gt; <span data-t="value">*</span><span data-t="b-scene">(</span>receipt<span data-t="b-scene">)</span> ~&gt; <span data-t="ground">.</span>return</code><span class="comp-kind">loop</span></span>
+      <span class="comp-says">An inquiry as stations: asked, done, measured, kept, grounded.</span>
     </li>
   </ul>
   <p class="note"><a href="/forms/">Forms, side by side</a>: compare every mark, brace, join, and composition against its neighbors.</p>

@@ -1,4 +1,4 @@
-import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS, pairAsks } from "./guide.js";
+import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME } from "./guide.js";
 import { startersSection } from "./starters.js";
 import { EXAMPLE_FILE, EXAMPLE_FILE_HEADERS, EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
@@ -573,22 +573,18 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     #reading .pairs li, #reading .frames li, #reading .entries li, #reading .facts .q { cursor: pointer; border-radius: 3px; }
     #reading .pairs li:hover, #reading .frames li:hover, #reading .entries li:hover, #reading .facts .q:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
     .sigils .note { margin-top: .35rem; padding-top: .35rem; border-top: 1px dashed color-mix(in srgb, var(--line) 75%, transparent); font-size: .8rem; line-height: 1.42; color: var(--ink-soft); }
-    /* The pair map: six columns on a wide screen, three on a phone; each mark over its partner, the axis they share under them. */
-    .sigil-pairs { margin: 1.3rem 0 0; }
-    .sigil-pairs ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
-    .sigil-pairs li { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 2px; margin: 0; padding: .3rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 70%, transparent); }
-    .sigil-pairs a { display: flex; align-items: center; gap: .45rem; min-height: 36px; padding: .15rem .4rem; border-radius: calc(var(--radius) - 3px); color: var(--fg); text-decoration: none; }
-    .sigil-pairs a + a { border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); border-radius: 0 0 calc(var(--radius) - 3px) calc(var(--radius) - 3px); }
-    .sigil-pairs a:hover, .sigil-pairs a:focus-visible { background: var(--accent-soft); }
-    .sigil-pairs .glyph { width: 1.2em; font: 700 1.3rem/1 var(--mono); text-align: center; }
-    .sigil-pairs .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: .76rem/1.2 var(--mono); color: var(--ink-soft); }
-    .sigil-pairs .asks { padding: .2rem .4rem 0; color: var(--fg); font-size: .8rem; line-height: 1.3; }
-    .sigil-pairs .axis { padding: 0 .4rem; color: var(--muted); font: .68rem/1.25 var(--mono); }
-    ${OPERATORS.map((op) => `body:has(#op-${op.name}:target) .sigil-pairs a[href="#op-${op.name}"]`).join(",\n    ")} { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
-    @media (pointer: coarse) { .sigil-pairs a { min-height: 44px; } }
-    @media (max-width: 52rem) { .sigil-pairs ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 30rem) { .sigil-pairs ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    /* On a phone the twelve cards are one row that snaps a card at a time (as the starters do); the pair map above is the way to any one of them. */
+    /* The key: the twelve marks on their own, two rows of six on a wide screen; each its glyph, its name and its plain word, and a way to its card. */
+    .sigil-key { margin: 1.3rem 0 0; }
+    .sigil-key ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .sigil-key a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .45rem; min-height: 44px; padding: .3rem .45rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--fg); text-decoration: none; }
+    .sigil-key a:hover, .sigil-key a:focus-visible { background: var(--accent-soft); }
+    .sigil-key .glyph { grid-row: span 2; width: 1.2em; font: 700 1.3rem/1 var(--mono); text-align: center; }
+    .sigil-key .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: .76rem/1.2 var(--mono); color: var(--ink-soft); }
+    .sigil-key .plain { min-width: 0; font-size: .8rem; line-height: 1.25; }
+    ${OPERATORS.map((op) => `body:has(#op-${op.name}:target) .sigil-key a[href="#op-${op.name}"]`).join(",\n    ")} { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    @media (max-width: 52rem) { .sigil-key ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 30rem) { .sigil-key ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* On a phone the twelve cards are one row that snaps a card at a time (as the starters do); the key above is the way to any one of them. */
     @media (max-width: 40rem) {
       .sigils { display: flex; gap: .7rem; margin-right: -1rem; padding: 4px 1.2rem .5rem 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .sigils::-webkit-scrollbar { display: none; }
@@ -674,9 +670,8 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
       <p class="edges-in">${panelLinks(EDGES_IN.ops.get(op.name))}</p>` : ""}${inFile(op.name)}
     </li>`;
   }).join("\n    ");
-  // The overview of the twelve: each pair a column, the mark over its partner, each a way to its card.
-  const pairMark = (op) => `<a href="#op-${escapeHtml(op.name)}"><span class="glyph" data-t="${escapeHtml(SIGIL_TYPES.get(op.sigil) || "")}" aria-hidden="true">${escapeHtml(op.sigil)}</span><span class="nm">${escapeHtml(op.name)}</span></a>`;
-  const pairs = SIGIL_PAIRS.map(([op, partner]) => `<li>${pairMark(op)}${pairMark(partner)}<span class="asks">${escapeHtml(pairAsks(op, partner))}</span><span class="axis">${escapeHtml(op.axis)}</span></li>`).join("\n      ");
+  // The key: the twelve on their own, each its glyph, name and plain word, and a way to its card.
+  const keyMarks = OPERATORS.map((op) => `<li><a href="#op-${escapeHtml(op.name)}"><span class="glyph" data-t="${escapeHtml(SIGIL_TYPES.get(op.sigil) || "")}" aria-hidden="true">${escapeHtml(op.sigil)}</span><span class="nm">${escapeHtml(op.name)}</span><span class="plain">${escapeHtml(op.plain)}</span></a></li>`).join("\n      ");
   const braces = CONTAINERS.map((c) => {
     const btok = `b-${BRACE_TYPES.get(c.open) || ""}`;
     return `<li id="brace-${escapeHtml(c.name)}">
@@ -787,10 +782,10 @@ ${fileWorkspace(example, at)}
 
 <section id="operators" class="band" aria-labelledby="operators-title">
   <h2 id="operators-title">Marks and braces${selfLink("operators", "operators-title")}</h2>
-  <p>Twelve marks organized as six dimensional symmetry pairs — each with its spatial axis, elemental valence, partner, and a live specimen line you can copy, edit, or open on <code>factshift.center</code>. Click <strong>Find on page</strong> on any card (or click any colored mark inside an expression) to trace where it appears.</p>
-  <nav class="sigil-pairs" aria-label="The twelve marks, as six pairs">
+  <p>Twelve marks, each on its own card with its spatial axis, elemental valence, partner, and a live specimen line you can copy, edit, or open on <code>factshift.center</code>. Click <strong>Find on page</strong> on any card (or click any colored mark inside an expression) to trace where it appears.</p>
+  <nav class="sigil-key" aria-label="The twelve marks">
     <ol>
-      ${pairs}
+      ${keyMarks}
     </ol>
   </nav>
   <ul class="sigils">
@@ -799,7 +794,8 @@ ${fileWorkspace(example, at)}
   <ul class="braces" id="braces" aria-label="Brace pairs">
     ${braces}
   </ul>
-  <ul class="compositions" aria-label="Mark and brace compositions">
+  <h3 id="together-title">Marks together</h3>
+  <ul class="compositions" aria-labelledby="together-title">
     ${compositions}
   </ul>
   <p class="note"><a href="/forms/">Forms, side by side</a>: compare every mark, brace, join, and composition against its neighbors.</p>

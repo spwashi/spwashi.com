@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import worker from '../src/index.js';
 import { STATIC_PATTERNS } from '../src/crawl.js';
 import { EXPECTED_FILES, GROW_CHECKS, INIT_PROMPT, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from '../src/quest.js';
-import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS } from '../src/guide.js';
+import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME } from '../src/guide.js';
 import { CHECKS, STEPS, STORYBOARD } from '../src/steps.js';
 import { BALLOON_BY_OPERATOR, BALLOON_WORDS, LAYERS, LINE_LIMIT, panelBalloon } from '../src/reader.js';
 import { PARSER_JS } from '../src/parser-text.js';
@@ -553,7 +553,6 @@ test('a carried word stays through /read navigation and trailing slashes redirec
 });
 
 test('sigil and container abstractions stay symmetric, positional, and self-teaching across rooms', async () => {
-  assert.equal(SIGIL_PAIRS.length, 6);
   for (const op of OPERATORS) {
     assert.ok(op.cue && op.strategy && op.reads && op.line && op.does, op.name);
     assert.ok(Array.isArray(op.forms) && op.forms.length >= 2, `${op.name} positional forms`);
@@ -566,11 +565,15 @@ test('sigil and container abstractions stay symmetric, positional, and self-teac
     assert.ok(readFile(c.line).ok, `${c.name} container specimen parses`);
   }
   assert.ok(COMPOSITIONS.length >= 5);
+  for (const comp of COMPOSITIONS) assert.ok(readFile(comp.glyph).ok, `${comp.id} composition parses`);
 
   const guide = await (await get('spw.quest', '/')).text();
   assert.equal([...guide.matchAll(/<ul class="op-forms"/g)].length, OPERATORS.length);
   for (const c of CONTAINERS) assert.ok(guide.includes(`data-spw-expr="${escapeHtml(c.line)}"`), `${c.name} specimen on /`);
-  assert.match(guide, /<ul class="compositions" aria-label="Mark and brace compositions">/);
+  assert.match(guide, /<h3 id="together-title">Marks together<\/h3>\n  <ul class="compositions" aria-labelledby="together-title">/);
+  // The key lists the twelve on their own, each with its plain word; a card still names its partner.
+  for (const op of OPERATORS) assert.ok(guide.includes(`<span class="nm">${op.name}</span><span class="plain">${escapeHtml(op.plain)}</span>`), `${op.name} in the key`);
+  assert.doesNotMatch(guide, /six (dimensional symmetry )?pairs|sigil-pairs/);
   assert.match(guide, /data-example-filter/);
   assert.match(guide, /data-tool="reset" hidden/);
 

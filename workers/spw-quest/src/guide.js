@@ -5,18 +5,20 @@
 const freezeForms = (entries) => Object.freeze(entries.map(([form, role]) => Object.freeze({ form, role })));
 
 /**
- * The twelve single sigils, organized as six dimensional symmetry pairs:
- *   Field ↔ Vantage (~ ↔ @), Aperture ↔ Impulse (? ↔ !), Resonance ↔ Ground (# ↔ .),
- *   Lift ↔ Confluence (^ ↔ &), Worth ↔ Carrier (* ↔ $), Pin ↔ Scale (= ↔ %).
+ * The twelve single sigils, each taught on its own. A mark's `partner` and
+ * `axis` are spw.quest's own reading (2026-11-19), not the workbench's: its card
+ * shows them, and nothing else teaches the marks as pairs. What marks do
+ * together is COMPOSITIONS, below.
  *
  * Multi-altitude abstraction per sigil:
  *   - `name`     canonical workbench reader vocabulary (operators.spw#operators)
  *   - `cue`      one-clause human gist shared by /llms.txt, tooltips, and the hand
- *   - `plain`    one or two everyday words; a pair's two make the either-or a mark
- *                answers ("asked, or done?"), shared by /llms.txt, the meta
- *                description and the guide's pair key
- *   - `axis`     dimensional symmetry axis shared with `partner`
- *   - `valence`  cognitive / spatial feel of the mark
+ *   - `plain`    one or two everyday words for what the mark does to a word
+ *                ("asked", "done"), shared by /llms.txt, the meta description,
+ *                the answer brief and the guide's key
+ *   - `axis`     the axis the card names, shared with `partner`
+ *   - `valence`  the mark's picture (open aperture, kinetic impulse): an anchor
+ *                for a line asked for as an image or a scene
  *   - `strategy` evaluation posture (operators.spw#strategies)
  *   - `forms`    how the mark reads by placement (prefix, join, particle, or frame)
  *   - `reads`    full reader-facing explanation across human and technical contexts
@@ -138,14 +140,6 @@ export const OPERATORS = Object.freeze([
 export const OPERATOR_BY_SIGIL = new Map(OPERATORS.map((op) => [op.sigil, op]));
 export const OPERATOR_BY_NAME = new Map(OPERATORS.map((op) => [op.name, op]));
 
-/** The either-or a pair answers, in plain words: "asked, or done?" */
-export const pairAsks = (op, partner) => `${op.plain}, or ${partner.plain}?`;
-/** The six dimensional symmetry pairs, each mark over its partner. */
-export const SIGIL_PAIRS = Object.freeze(["~", "?", "#", "^", "*", "="].map((sigil) => {
-  const op = OPERATOR_BY_SIGIL.get(sigil);
-  return Object.freeze([op, OPERATOR_BY_NAME.get(op.partner)]);
-}));
-
 /** The four interpretive brace profiles — independent spatial boundaries that can stand alone, nest, reorder, or repeat. Opening edges lean objective; closing edges lean subjective. */
 export const CONTAINERS = Object.freeze([
   Object.freeze({
@@ -194,4 +188,11 @@ export const COMPOSITIONS = Object.freeze([
   Object.freeze({ id: "particles", glyph: "#>name #:layer #!aim ~#expect", label: "particles", says: "Two-char sigil compounds point (#>), classify (#:), aim (#!), or hold expectation (~#)." }),
   Object.freeze({ id: "relay", glyph: "{a ~> b}", label: "relay", says: "~> inside or between forms carries state from one stage to the next without fusing them." }),
   Object.freeze({ id: "selectors", glyph: "part{ .} .] .) .>", label: "selectors", says: "Ground plus a close reads one slot: body (.}), mode (.]), scene (.)), or refs (.>)." }),
+  // What marks say together. The address, the episode and the loop are how spwashi.com's own files write;
+  // worth and cost, and set and measured, are proposed: lines that read well, not rules a tool checks.
+  Object.freeze({ id: "address", glyph: "#>porch ~\"./notes.spw#porch\"", label: "address", says: "#> gives a line an address, and ~ before a quoted path cites it from another file." }),
+  Object.freeze({ id: "episode", glyph: "#[episode]{ ~[scene] ![change] *[verify] }", label: "episode", says: "A change record: the scene it held, the change made, and *[verify], where it shows its check." }),
+  Object.freeze({ id: "worth", glyph: "oak{ *shade, $water }", label: "worth and cost", says: "* and $ in one body: what a part is worth, and what it costs." }),
+  Object.freeze({ id: "tuning", glyph: "groove{ =tempo, %swing }", label: "set and measured", says: "= pins what is set, and % what is measured against it." }),
+  Object.freeze({ id: "loop", glyph: "?(cue) ~> ![act] ~> %measure ~> *(receipt) ~> .return", label: "loop", says: "An inquiry as stations: asked, done, measured, kept, grounded." }),
 ]);
