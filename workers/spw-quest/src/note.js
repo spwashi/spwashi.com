@@ -219,6 +219,13 @@ export function noteBoot(kit, shelf, limit) {
     field.focus();
   });
 
+  // The guide is one file for every query, painted with the first file on the shelf. The file ?example= asks
+  // for takes its place here, before the browser paints, as the worker's own render paints it; a field the
+  // browser restored with other text is left alone.
+  const asked = byId.get(new URLSearchParams(location.search).get("example") || "");
+  const painted = byId.get(tabs.find((tab) => tab.getAttribute("aria-current"))?.dataset.example || "");
+  if (asked && painted && asked !== painted && field.value === painted.script) setField(asked.script, asked.file, asked.id);
+
   const served = tabs.find((tab) => tab.getAttribute("aria-current"))?.dataset.example || "";
   form.dataset.noteServed = served;
   form.spwNote = { openChoice, closeChoice, read, write, chrome, show };
@@ -235,6 +242,7 @@ export function noteBoot(kit, shelf, limit) {
 
 /** The classic script the guide places right after its file form. */
 export function noteBootScript(shelf, limit) {
-  const data = JSON.stringify(shelf.map(({ id, file, says, try: attempt, script }) => ({ id, file, says, try: attempt, script }))).replace(/</g, "\\u003c");
+  // A string is an expression that reads the files from the page (file-reader.js SHELF_FROM_PAGE), so they are sent once.
+  const data = typeof shelf === "string" ? shelf : JSON.stringify(shelf.map(({ id, file, says, try: attempt, script }) => ({ id, file, says, try: attempt, script }))).replace(/</g, "\\u003c");
   return `<script>(${noteBoot.toString()})((${noteKit.toString()})(), ${data}, ${Number(limit)});</script>`;
 }

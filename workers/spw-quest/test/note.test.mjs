@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NOTE_KEY, noteBootScript, noteKit } from '../src/note.js';
-import { EXAMPLES } from '../src/examples.js';
-import { FILE_LIMIT } from '../src/file-reader.js';
+import { EXAMPLES, exampleById } from '../src/examples.js';
+import { FILE_LIMIT, SHELF_FROM_PAGE } from '../src/file-reader.js';
 import worker from '../src/index.js';
 
 const kit = noteKit();
@@ -99,4 +99,17 @@ test('the guide boots the note right after its form, before Copy and Download bi
   assert.ok(page.includes('#&gt;lab_notebook'));
   assert.match(page, /<noscript><p class="note-state">Scripts are off, so this field is a template\./);
   assert.match(page, /<p class="note-choice" data-note-choice-line hidden>/);
+});
+
+test('the guide sends its files once, in a block the note and the file area both read, and the note opens the file ?example= asks for', async () => {
+  const page = await (await worker.fetch(new Request('https://spw.quest/'))).text();
+  assert.equal(page.split('id="quest-shelf"').length - 1, 1);
+  const block = page.indexOf('<script type="application/json" id="quest-shelf">');
+  assert.ok(block > 0 && block < page.indexOf('<script>(function noteBoot'), 'the block comes before the note boots');
+  const persona = JSON.stringify(exampleById('persona').script).slice(1, 60);
+  assert.equal(page.split(persona).length - 1, 1, 'a file not painted is in the page once');
+  const boot = page.slice(page.indexOf('<script>(function noteBoot'));
+  assert.ok(boot.startsWith(noteBootScript(SHELF_FROM_PAGE, limit).slice(0, 60)));
+  // A file host answers every ?example= with this one page, so the note puts the asked file in the field before paint.
+  assert.match(boot.slice(0, boot.indexOf('</script>')), /get\("example"\)/);
 });

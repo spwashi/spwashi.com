@@ -1102,9 +1102,22 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
 }
 
 /** The module script that starts liveFile with /parser.js (or a switched build). Each of `examples` carries its `links` (linksOf). */
-export function liveFileScript(examples = [], loader, { note = false, modulePath = "/parser.js" } = {}) {
+/**
+ * The guide's files, sent once: a JSON block placed before the note boots, which
+ * both the note and the file area read, instead of each script carrying its own
+ * copy of every file.
+ */
+export const SHELF_BLOCK_ID = "quest-shelf";
+export const SHELF_FROM_PAGE = `JSON.parse(document.getElementById(${JSON.stringify(SHELF_BLOCK_ID)}).textContent)`;
+export function shelfBlock(examples) {
+  const shelf = examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }) => ({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }));
+  return `<script type="application/json" id="${SHELF_BLOCK_ID}">${JSON.stringify(shelf).replace(/</g, "\\u003c")}</script>`;
+}
+
+/** The file area's script. With { shelfInPage }, the files come from shelfBlock's block, which must come first in the page. */
+export function liveFileScript(examples = [], loader, { note = false, modulePath = "/parser.js", shelfInPage = false } = {}) {
   const data = JSON.stringify(FILE_DATA).replace(/</g, "\\u003c");
-  const shelf = JSON.stringify(examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }) => ({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }))).replace(/</g, "\\u003c");
+  const shelf = shelfInPage ? SHELF_FROM_PAGE : JSON.stringify(examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }) => ({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }))).replace(/</g, "\\u003c");
   const noteApi = note ? `(${noteKit.toString()})()` : "null";
   const start = `(${liveFile.toString()})((${fileKit.toString()})(${data}), parse, ${shelf}, ${noteApi}, (${snippetCanvasSource.toString()}));`;
   if (!loader) return `<script type="module">

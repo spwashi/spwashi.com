@@ -6,7 +6,7 @@ import { STEPS } from "./steps.js";
 import { spokenLine } from "./workbench.js";
 import { embedResponse } from "./embed.js";
 import { LINE_LIMIT, liveScript } from "./reader.js";
-import { FILE_CSS, FILE_LIMIT, editorField, handBar, keepReadings, landingLine, liveFileScript, outlineFile, paintFile, readFile, snippetCanvasSource } from "./file-reader.js";
+import { FILE_CSS, FILE_LIMIT, SHELF_FROM_PAGE, editorField, handBar, keepReadings, landingLine, liveFileScript, outlineFile, paintFile, readFile, shelfBlock, snippetCanvasSource } from "./file-reader.js";
 import { PANEL_EDGES, SHELF_LINKS } from "./readings-data.js";
 import { noteBootScript } from "./note.js";
 import { PANEL_CSS, QUEST_WORD, carriedWord, stepSurface, withWord } from "./panel.js";
@@ -855,7 +855,7 @@ ${fileWorkspace(example, at)}
 </details>
 <p class="note" data-release-notice hidden>Release <code data-release-name></code> is published. This page keeps <code>reader.min.js</code> of ${PINNED_RELEASE}. <a href="/">Read the guide with the published release</a>; that loads the release's full build and does not change what this page keeps.</p>
 <p class="also"><a href="/init">Recipe for agents</a> · <a href="/quest.json">quest.json</a> · <a href="${QUEST.repository}">Source</a> · <a href="https://autonomous.feedback/spw.quest?at=/">What was hard to follow</a></p>
-${liveFileScript(SHELF, parser ? switchLoader(parser.from) : undefined, { note: true, modulePath: PINNED_READER })}
+${liveFileScript(SHELF, parser ? switchLoader(parser.from) : undefined, { note: true, modulePath: PINNED_READER, shelfInPage: true })}
 ${displayScript()}`,
   });
 }
@@ -883,6 +883,7 @@ function fileWorkspace(example, at = "") {
     ${tabs}
   </nav>
   <div class="workspace">
+    ${shelfBlock(SHELF)}
     <form class="file" data-file${themeAttr} method="post" action="/build#build">
       <div class="file-head">
         <p class="file-name"><code data-file-name>${escapeHtml(example.file)}</code></p>
@@ -909,7 +910,7 @@ function fileWorkspace(example, at = "") {
         <button type="submit" name="tool" value="read" data-tool="read" class="quiet-button">Open in the editor →</button>
       </div>
     </form>
-    ${noteBootScript(EXAMPLES, FILE_LIMIT)}
+    ${noteBootScript(SHELF_FROM_PAGE, FILE_LIMIT)}
     <aside class="reading-card" aria-labelledby="reading-title">
       <h2 id="reading-title">What a tool reads</h2>
       <div id="reading">${outlineFile(reading, shelf)}</div>
