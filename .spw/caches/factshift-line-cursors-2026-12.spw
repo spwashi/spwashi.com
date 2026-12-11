@@ -1,0 +1,44 @@
+# Factshift line cursors, node order, title and hash — 2026-12-11
+
+#>factshift_line_cursors_2026_12
+#:cache #!factshift #!navigation #!identity #!title
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+^"evidence"{
+  source = "Creator request for a design audit of line ranges, cycling through lines or nodes, and the title and hash. Source review of the Factshift app after 45e001a, checked in local Chrome."
+  lists = #[
+    `thread (factshift.talk, 40 rows): lines run or loaded, newest first, a file in its own order; an edit inside a concept rewrites its row; walked by ↑ ↓, PageUp/PageDown, Home/End, the ↑ n of N ↓ stepper, the prompt's ↑ ↓, and the corner box's swipe while the held line is in it.`,
+    `hash list (factshift.lines, 16): every line this browser held, most recent last; walked by the hash's ← → swipes, the frame menu's history steps, and the corner box's swipe when the held line is not in the thread.`,
+    `concept history (the browser's own): a new entry when the head word changes, the same entry for an edit; walked by ← →, edge swipes, the frame's ‹ › and the browser's back and forward.`,
+    `kept frames: keyed by the md5 of the title's whole text; cycled by the frame menu (wrapping); kept by ↓ on the hash or the node panel's snapshot.`,
+    `kept shelf (factshift.kept, 8): comparison references by exact text.`,
+  ][reg=set]
+  verified = #[
+    `The tab title was the whole held line (unbounded) while the heading showed its summary.`,
+    `Each in-concept edit added a new entry to the hash list, so its 16 places filled with drafts of one line.`,
+    `A frame kept under a8a67518 was gone from the snapshots drawer after one + edit changed the hash to dcfdcc51.`,
+    `Opening any file's map sets the title to "Document map", so every file's map shares one hash and one frame key.`,
+    `A 45-statement file kept statements 1 to 40 in the thread, said "lines · 40 · full", and evicted every earlier row; ↓ ends at statement 40 and calls it the last line of the file.`,
+    `Tab visits 23 stops on pantry{rice, oats, ~jar{salt, honey}, *tin{tea}, shelf{flour, sugar, yeast}, seed}: 8 braces and 2 operator marks among them, in creation order, so seed comes fourth.`,
+    `With a node focused, arrows nudge it; a plain arrow on a node told to stay released its pin.`,
+  ][reg=set]
+  fixed_uncommitted = "The tab title follows the heading's summary (the title command still takes the whole payload); an edit takes its line's place in the hash list; a plain arrow on a pinned node moves the pin. Tests 157, typecheck and build pass."
+}
+
+^"findings"{
+  identity = "'The same line' has two meanings: concept (history, thread, and now the hash list) and exact text (frames, kept shelf, the visible hash). The hash works as a fingerprint for a screenshot; keying frames by it makes every edit orphan them. A fingerprint is form evidence, not identity (kept-record-evidence-2026-12.spw)."
+  gestures = "← → step concept history on keys and edges but the hash list on the hash, and the corner box's horizontal swipe steps the thread or the hash list depending on whether the held line is in the thread. The label changes; the list underneath changes silently."
+  ranges = "The thread's limit clips a long file from its end and evicts other files, while the map shows the whole file. The stepper's edge message then names a false last line."
+  nodes = "There is no way to cycle nodes in written order. Tab follows creation order and stops on every mark; arrows on a focused node move it rather than moving focus."
+  title_hash = "The heading's tap opens its editor; a title that is not Spw leaves the canvas for /identity/{md5}. The hash is a link with five acts but is aria-hidden and unfocusable; its steps and keep have equivalents in the frame menu and node panel."
+}
+
+^"directions"{
+  one_list_per_axis = "↑ ↓ walk the file in hand; ← → walk where this visit has been. Give the hash list one stable surface and name, and stop the corner box switching lists."
+  frame_key = "Key frames by something that survives an edit (the thread row's file and concept), keep the md5 as the visible fingerprint, and give the map a per-file title."
+  file_range = "Let a file's lines stand apart from the thread's limit, or say the range held ('lines 1–40 of 45') and name the true edge."
+  node_order = "Offer a written-order walk of parts (marks skipped, or one stop per brace pair) beside Tab, without taking the arrow nudge away."
+  status = "Directions, not decisions: each needs the creator's call and a browser probe at phone width."
+}

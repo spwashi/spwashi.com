@@ -1,0 +1,69 @@
+# Factshift edge scrubs and the kinds of tuning — 2026-12-11
+
+#>factshift_scrub_tuning_2026_12
+#:cache #!factshift #!navigation #!tuning #!dialects #!pocket
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+^"evidence"{
+  source = "The creator's principle: a verb on the canvas (selecting nodes, activating a frame, applying a tool) leaves the objective scrub as it is while the tool menus change their submenus, and the subjective scrub works inside the tool on ordinal or cardinal breadths of projection. Their doubt that the scrubs were thought through for the kinds of tuning a person wants, the three ways a scene is made, and their note that this space is one reason the Spw dialects exist. Read against edge-scrub.ts after 45e001a."
+  left_rail_today = #[
+    `[…] open: the menu's families.`,
+    `@modes open: the tools.`,
+    `a tool with cards: its cards. @map and @filter: the lines they would reach. Any other one-card tool except Spw: the tools.`,
+    `two or more selected: the selection's labels.`,
+    `otherwise the document (map cells, layers, a file's lines), then concept history, then refresh.`,
+  ][reg=set]
+  right_rail_today = #[
+    `[…] open: the open family's verbs. Node tool: inertia modes. Color: swatches. Any tool: the controls of the hand's card, each a press.`,
+    `nothing open: the held line's parts (a file), its strata (one line), the last swatch or family, then recent activations, then the tools.`,
+  ][reg=set]
+  direction = "scrubIndexForDelta: finger down moves to later stops. The layer rail runs stage, then bodies outside-in; strata run as written, by parts, as particles. So down is deeper and finer on every rail, as the ↓ key goes in, while a swipe on the frame goes in upward (content follows the finger)."
+}
+
+^"findings"{
+  objective_moves = "Six verbs swap the left rail for another kind of thing: opening […], opening @modes, opening a tool with cards, opening @map or @filter, opening a one-card tool, and selecting two or more nodes. Under the principle only the anchor moves; the kind stays."
+  subjective_mixes = "The right rail falls through ten cases. Two of them, recent activations and the tool list, are navigation, not tuning. A control stop presses its control, so a control that holds an amount cannot be tuned from the rail."
+  cardinal_missing = "Inertia modes are the only rail stops that set anything persistent. The amounts a person tunes (radius, charge, link pull, spacing, how many neighbours, the aperture rungs) live on pinch, Shift+wheel, panel rows and the proposed aperture, never on a scrub."
+  direction_conflict = "A cardinal rail meets the sign question: sliders put more upward, these rails put further downward."
+  pocket = "Not yet checked on the phone: the left rail under a right thumb, and both rails' lower stops beside the corner chrome ([...] at bottom left, the corner box at bottom right)."
+}
+
+^"model"{
+  three_coordinates = "INTERACTION.md already separates scope, resolution and camera. Scope is the objective scrub. Resolution and every other reading are the subjective scrub. The camera belongs to neither: pinch and pan."
+  left = "Objective: an address in the structure in hand (Spw.q, the address dialect): stage, file, line, body, part. The selection is an anchor on it, @sel, not a rail of its own. Time (history, the hash's lines, kept frames) runs across, not down."
+  right = "Subjective: the place in hand times the active tool, holding one declared grain. Ordinal: named alternatives with definite targets (a reading, a layout, a slot, a swatch, a verb, the scope to apply to). Cardinal: an amount showing current, proposed, bounds, units and detents (default, the written value, the saved value), leaning live while held."
+  grain_change = "Going from 'which' to 'how much' is a level step, as the tool's nub steps menu, card, control: a stop that names an amount opens that amount, and backing out returns to the stop it came from."
+  lift = "Each stop says what lift does: a lean (L0, gone), a hold (L1, this visit) or a keep (L2, writes the line or the address)."
+  menus = "[…] and @modes are tools. Their rows are their own (taps and steps); the right rail walks the open row's verbs; the left rail stays the place."
+}
+
+^"making"{
+  paste_document = "Spw.b (block, two dimensions, authoring and reading). Mostly objective tuning: which line, which body, which part, map or line, which reading. The left rail carries it."
+  title_snippet = "Spw.l (linear, one dimension, storage, transmission, hashing). The hash is the linear form's fingerprint, and its ← → are the linear line's past. Mostly ordinal subjective tuning: which slot, which candidate, which kept line to compare with."
+  node_by_node = "Canvas-native, nearest Spw.t (slots to bind: the ring's dropped brace adds a slot with · to name) and Spw.f (flow and mutation). Mostly cardinal subjective tuning: distance, pull, radius, count. This is where cardinal rails earn their place."
+  so = "The dialect of what is in hand could set the right rail's first grain; the tool narrows it; the hand changes grain by a level step."
+}
+
+^"decisions"{
+  source = "The creator's calls on the model, 2026-12-11."
+  sign = "Down means more on an amount scrub. It starts at the current value; down increases it, up decreases it, the same way as advancing through named stops. While the thumb is down it shows the proposed value, units and bounds. A conventional slider in a panel keeps its own convention."
+  selection = "Selection changes what the adjustment applies to, not the adjustment. The current tool, choice or amount stays when the selection changes; when the new selection cannot take it, the control says so where it is. The left rail is as stable: the selection marks an address on it while the rail keeps showing the structure."
+  dialect = "The declared dialect decides when there is one. Without one, how the scene arrived suggests the first control: a document foregrounds place, a title snippet choices, a scene assembled on the canvas amounts. Once the reader chooses a control, the choice survives a selection change and a different way of opening the same line."
+  before_edge_scrub = #[
+    `On the phone: a visit to a file line absent from the hash's list leaves the hash's cursor on its last held line; show that anchor so earlier has a visible start.`,
+    `On the phone: the bottom corners' targets, beside both rails' lower stops.`,
+    `On the phone: one complete choice, amount, back gesture, as the app has it now.`,
+  ][reg=set]
+  status = "Decided; edge-scrub.ts unchanged until the phone checks."
+}
+
+^"phone_check"{
+  source = "Headless Chrome at 390x844 with touch, after 9a134db."
+  anchor = "After a step down the sample file held a line the hash's list does not keep, the hash read at garden[season]{…} · 3 of 3 under its digest; ← on the hash held pantry, 2 of 3, and the anchor cleared. Uncommitted in the app."
+  corners = "Both rails draw their card at the finger. In the lower third the left card covered the lens, the handle and the corner box's top, and the right card sat on the box's top edge. Each card's labels run along the edge the thumb is scrubbing. With the left card showing three thread lines, the corner box read – of 2 for the same held line."
+  rails_in_a_tool = "With the node tool open, a press on either edge closed it before the scrub began (flow-yield.ts initStageTouchYield spares only the armed inertia scrub). The left rail then showed the thread's lines; the right showed the tool list, and letting go on @map opened map. No choice, amount or back happens inside the tool from the rails."
+  lens = "The lens path completes. Swipes down stepped arrange, store, feel; → entered feel at its .spw field (45 of 49), eleven rows below spacing; → crawled along a row; a tap on the lens pressed the stepped control (move read paused); ← ← ← returned to the move card, the tool list at @node, then out. A 70px flick stepped two cards."
+  next = "The edge press has to keep the open tool, as the armed inertia scrub does, in the same change as the rails; alone it would turn the left rail into the tool's cards."
+}

@@ -1,0 +1,33 @@
+# Factshift controls: clarity, invitation, and artistic agency — 2026-12-10
+
+#>factshift_controls_creative_agency_2026_12
+#:cache #!factshift #!controls #!creative_agency #!attention
+#:layer #!pragmatics
+#:operation #!cache
+#:fixity #!experimental
+
+^"evidence"{
+  source = "Creator's four screenshots and request: held-line and action-menu clarity, Reflex as a useful prompt, Color's expectations and artistic value. Read against the current app source at 10b3725."
+  held_line = "The strip truncates the expression and shows an unexplained dash in '– of 3'. held-expressions.ts says the dash means the held line is not in the thread; it is not a missing numeric position. The title exposes that explanation, but the visible strip does not."
+  actions = "The menu names scopes such as line[shelf], nodes[13], and forces[6], but aligns current values, action buttons, submenu counts, and keyboard shortcuts in a similar visual register. The › count opens alternatives; the principal row itself acts."
+  reflex = "Reflex groups lore, motion, size, and charge. The current charge is shown and arithmetic buttons already preview their results. Set and nudge share a grid, although sign reversal and multiplication are operations rather than equal numeric steps. The screenshot's top '!reflex @field' is very dark on its dark background."
+  color = "mode-dataindex.ts chooses the layer for new nodes, counts nodes per color, and distinguishes selection, addition, solo, and paint. Solo dims other layers; paint assigns the layer to selected nodes and reinitializes. The source describes same-color attraction and different-color repulsion. Swatch height encodes count, capped at six increments, while the numeral shows the count; the chosen swatch has an inset ring."
+  limits = "Screenshots and source establish appearance and intended behavior, not that a new visitor understands them. The color force claim needs a controlled motion probe."
+}
+
+^"direction"{
+  principle = "Give every instrument a readable object, present state, and next consequence, then let its distinctive material make the consequence worth exploring."
+  held_line = "Keep the expression as the main reading and give an out-of-thread line a short visible status such as 'outside thread · 3 saved' beside separately named previous and next controls. Confirm which collection 'of 3' counts before choosing final copy; preserve full text access and compact touch targets."
+  action_menu = "Give scope labels a quiet left rail, current action and its state the main column, the disclosure a clearly separate target, and shortcuts a subordinate edge. The same word should not have to signal both current state and the effect of pressing it. Test with the existing rows and names before regrouping or renaming them."
+  reflex = "Treat the panel as a playable question: what is in hand, what will this change, and what will result? Retain exact arithmetic for expertise; pair the current value with the already-computed outcome and a plain force meaning, and keep an immediately reachable restore or undo where the underlying action supports it. Preview must not run a reflex. Check the header ink before adding explanation."
+  color = "Let color be both a compositional material and a relationship layer. Show which color is chosen, how many nodes carry it, and what the next action does; keep solo's temporary view visibly distinct from paint's assignment. Avoid implying a new node was recolored when a swatch merely changes the layer for future nodes. A stable swatch footprint with a separate count indicator is an alternative to compare, not a required replacement for the current population-height metaphor."
+  expression = "A creative instrument should offer a small reversible invitation at the point of use, not require the visitor to learn all of its control vocabulary before making a mark. Preserve the playful lore and the exact values; make the effect discoverable in context."
+}
+
+^"probe"{
+  compare = "With the same held line, compare the existing panels with one mocked color-panel alternative: equal-size swatches, a separate population indicator, and labels for choose, solo, and paint. Use zero and nonzero selections and both an empty and populated color."
+  questions = "Without explaining the interface, ask what tapping a swatch does now and to the next node, what solo changes, what paint changes, and how to return. On Reflex, ask the current charge and the result of -10 versus *-1. On the action menu, ask which target opens alternatives and which performs an action."
+  measures = "Count correct predictions, unwanted writes, time to find the return, and whether the palette remains pleasurable and legible. Test at 390px and desktop, with keyboard and reduced motion. A canvas with controlled positions must be used separately to check force behavior."
+  falsification = "Reject an alternative if it adds a misleading claim, hides the exact state, makes the chosen color depend on hue alone, worsens selection or keyboard access, or makes the palette less inviting without improving prediction."
+  first_patch = "After a rendered comparison, choose one panel. A small Color candidate is to clarify the chosen layer and the scope of solo versus paint using existing output and controls; leave simulation laws and palette geometry unchanged for that patch."
+}

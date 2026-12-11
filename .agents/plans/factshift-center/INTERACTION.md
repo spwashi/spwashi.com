@@ -91,6 +91,36 @@ A submenu level, a primed act, and an actualized act each need that one sentence
 
 The leans, the scrub, the joint preview, and the theme that expires are [hub.spw](./hub.spw) `^"ephemeral"`. `/{path}` is the title by default (`^"path"`): a file answers first, `/demo` and `/help` stay, and any other miss is that title. A domain is not its own route.
 
+## One selection, three readings
+
+Proposed next experiment. The first menu row names the thing under examination and one move it can take. Its submenu shows the effects available **at that scope**. Stepping onto a row previews the move. Pressing it commits the named effect. Leaving a submenu returns to the same object and row. A hidden, unavailable, or unlabeled move fails the probe.
+
+| In hand | First move to try | What to disclose beside it |
+| --- | --- | --- |
+| File or thread | Compare with a line from another file | Both file and line addresses, which side is the reference, and the first changed slot |
+| Enclosing region | Step into the next body or out to its parent | The containing path and the return point |
+| Node or join | Inspect the node's home or the join's relation | Placement, the rule that updates it, and whether the tie pulls or only shows a relation |
+
+Keep three coordinates separate. **Scope** says which file, line, region, or node the person is examining. **Resolution** says whether they see a file map, a region and its immediate parts, or an individual node and ties. **Camera** says where and how large that reading appears. Zooming alone should leave the scope, available verbs, and held expression intact. At each resolution preserve a recognizable anchor and the count or boundary of what the view has condensed. Leave node role, reference perspective, and selection distinguishable without relying on color alone.
+
+### Comparison and memory
+
+The thread gives a route back to what was held and coalesces equal source text. The kept shelf provides comparison references and uses the same text key. The current comparison is a relationship between a held line and one kept reference. Ending that relationship leaves the kept reference available. A durable encounter needs a separate address and provenance even when its source text matches another encounter. The site's [care record](../../../public/js/modules/services/care-arc.js) is one provisional example.
+
+Use Quest's **Garden line** and **Two encounters** for the first cross-file comparison. The row should say which file each reading came from before showing the changed scene and projection. **Swap** should reverse reference and canvas while preserving both source addresses. **Stop comparing** should leave the held line's current place and keep the reference available. The current shelf keeps text and color, so source addresses on a comparison need to come from the chosen thread rows or a later record contract.
+
+### Operational physics probe
+
+Use Quest's **Local laws** and change only `~soup` to `=soup`. Start at the same scale, layout, and initial positions. Record the authored mark and the resulting role, home anchor, color, and relation before applying a repeatable displacement to one part. Then sample the part and its moving home on the same simulation ticks. Compare relative velocity `v_node − v_home` and its change per tick. A change in coloring, placement, or relation alone is evidence about expression or layout. A repeatable difference in the relative motion is evidence about the operational rule. A settled sibling region that moves exposes a coupling to investigate before tuning the force.
+
+For **Outline**, step file → line → region → part and back at held camera settings. The probe passes when the person can name the enclosing place and available action at each step, then return to the same selected part.
+
+### Local canvas observations
+
+In snapshot `10b3725`, six Quest snippets opened as their intended held lines in Chrome. **Outline** drew six nodes. **Recurrence** drew distinct subject, part, scene, and concept roles for rain, with recurrence marked on those nodes. **Local laws** drew 17 nodes. **Part memory** drew five nodes and one unread label, so its phase path is a useful projection test before it serves as a diagram of the cache. **Garden line** drew three nodes. **Two encounters** drew five with the added scene and projection.
+
+Opening the snippets left the kept shelf empty. Choosing ⇆ for **Garden line** while **Two encounters** was held kept Garden as the active reference. Stopping that comparison cleared the reference, and reloading preserved the kept Garden line. The next menu experiment should expose that difference at the moment ⇆ is offered. These initial draws and memory checks leave the relative-motion and resolution probes open.
+
 ## Grain aperture & effect-grade contract (2026-11-26, proposed)
 
 Derived in [factshift-aperture-rederivation](../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw) and gated on `#>wonder_factshift_grain_aperture` (`index.spw`). Every gesture on the canvas declares its effect grade so the hand always knows whether a motion is reversible on lift, reversible in the session, or mutating the line:
