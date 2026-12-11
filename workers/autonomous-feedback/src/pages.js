@@ -1,5 +1,6 @@
-import { escapeHtml, layout } from "../../lib/shell.js";
+import { escapeHtml, layout as shellLayout } from "../../lib/shell.js";
 import { LISTED, NOTE, cleanPath, contextBySlug } from "./model.js";
+import { FAVICON_PATH } from "./icon.js";
 import { CLIENT_SCRIPT } from "./client.js";
 import { defaultConfig, siteKinds, subjectFor, themeCss } from "./config.js";
 
@@ -11,6 +12,10 @@ import { defaultConfig, siteKinds, subjectFor, themeCss } from "./config.js";
  */
 
 const ORIGIN = "https://autonomous.feedback";
+
+function layout(options) {
+  return shellLayout({ ...options, head: `<link rel="icon" type="image/svg+xml" href="${FAVICON_PATH}">` });
+}
 
 /**
  * autonomous.feedback's own finish, laid over the shared shell

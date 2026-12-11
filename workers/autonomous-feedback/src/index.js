@@ -1,5 +1,6 @@
 import { BASE_SECURITY, htmlResponse, jsonResponse } from "../../lib/shell.js";
 import { CONTEXTS, LEGACY_SLUGS, NOTE, VERSION, cleanPath, contextBySlug, isOwnSite, normalizeHost, refererPath, validSubject } from "./model.js";
+import { FAVICON, FAVICON_PATH } from "./icon.js";
 import { loadConfig, siteKinds, subjectFor } from "./config.js";
 import { aboutAddress, renderCard, renderElsewhere, renderHome, renderNotFound, renderPrivacy, renderWrite } from "./pages.js";
 
@@ -180,7 +181,13 @@ export default {
       return headOr(request, htmlResponse(renderPrivacy(), { cache: "public, max-age=300" }));
     }
 
-    if (url.pathname === "/favicon.ico") return new Response(null, { status: 404, headers: TEXT_HEADERS });
+    if (url.pathname === FAVICON_PATH || url.pathname === "/favicon.ico") {
+      if (!readable(request)) return methodNotAllowed("GET, HEAD");
+      if (url.pathname === "/favicon.ico") return Response.redirect(new URL(FAVICON_PATH, url), 308);
+      return new Response(request.method === "HEAD" ? null : FAVICON, {
+        headers: { ...BASE_SECURITY, "Content-Type": "image/svg+xml; charset=UTF-8", "Cache-Control": "public, max-age=86400" },
+      });
+    }
 
     if (url.pathname === "/robots.txt") {
       return new Response("User-agent: *\nDisallow: /\n", { headers: { ...BASE_SECURITY, "Content-Type": "text/plain; charset=UTF-8" } });

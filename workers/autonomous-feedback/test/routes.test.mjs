@@ -535,3 +535,16 @@ test('the home page shows a finished card before asking which site', async () =>
     restore();
   }
 });
+
+test('the folded-note mark answers at /favicon.svg, /favicon.ico points there, and every page links it', async () => {
+  const icon = await get('autonomous.feedback', '/favicon.svg');
+  assert.equal(icon.status, 200);
+  assert.match(icon.headers.get('content-type'), /^image\/svg\+xml/);
+  assert.match(await icon.text(), /^<svg [^>]*viewBox="0 0 64 64"/);
+  assert.equal((await get('autonomous.feedback', '/favicon.svg', { method: 'HEAD' })).status, 200);
+  assert.equal((await get('autonomous.feedback', '/favicon.svg', { method: 'POST' })).status, 405);
+  const old = await get('autonomous.feedback', '/favicon.ico');
+  assert.equal(old.status, 308);
+  assert.equal(old.headers.get('location'), 'https://autonomous.feedback/favicon.svg');
+  for (const path of ['/', '/privacy']) assert.match(await page(path), /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, path);
+});
