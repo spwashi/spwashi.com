@@ -11,7 +11,7 @@ Run only the command that matches the folder you have. The last command only loo
 ```bash
 test -d .git || git init
 git submodule add https://github.com/spwashi/spw-workbench .spw/_workbench
-git -C .spw/_workbench checkout 5eb2615074486c088772d558a6b04f53a9456db7
+git -C .spw/_workbench checkout 320515e052fc192de199bf52e36b6445270470ed
 git submodule update --init -- .spw/_workbench
 git diff --check
 ```

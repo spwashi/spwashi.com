@@ -4,7 +4,7 @@
 // show, and opens there by its line (?spw=).
 //
 // `expect` is what the canvas's reader (the workbench's slot reader the app
-// vendors, release 2026.12.05-pre.1 @ 5eb26150) makes of the line:
+// vendors, release 2026.12.11-pre.1 @ 320515e0) makes of the line:
 //   slots   the rooms read, in the order written (subject, mode, body, scope, projection)
 //   parts   how many parts the body holds
 //   whole   false when the reader leaves a tail unread

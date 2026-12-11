@@ -7,8 +7,8 @@
   "revision": "9c45f9e",
   "checkout": "workers/factshift-center/app",
   "reader": {
-    "release": "2026.12.05-pre.1",
-    "workbench": "5eb26150"
+    "release": "2026.12.11-pre.1",
+    "workbench": "320515e0"
   },
   "query": [
     "alpha",
