@@ -57,40 +57,59 @@ export const ANSWER_EXAMPLES = Object.freeze({
   #:notes #!draft
   ~#expect: "keep what changes when one slot turns"
 }`,
-  other: `garden[weekly]{beds, compost}(saturday)<plot>
-*says = "a shared plot, tended on Saturdays"`,
+  other: `tomatoes[planted]{seedlings, frost}(tonight)<post>
+*says = "planted today, and a frost is due"`,
+  turn: `garden[weekly]{beds, compost}(saturday)<plot>
+garden[weekly]{beds, seedlings}(saturday)<plot>`,
+  discourse: `ana@[productive]{focus, quiet}(home)<remote_work>
+ben@[isolating]{focus, quiet}(home)<remote_work>
+?["is the quiet chosen or imposed?"]{
+  !probe{ "ask each which week they would repeat" }
+}`,
 });
 
 const indented = (text) => text.split("\n").map((line) => `    ${line}`).join("\n");
 
 /** The part of /llms.txt that teaches the form. No headings: the llms.txt form keeps them for its lists of links. */
-export const ANSWER_FORM = `An address and a line together, as in "spw.quest rpgwednesday<card>", ask for an answer written in Spw. The line names the subject and its <concept> names the kind of answer. An answer is plain Spw text, with no code fence and no sentence before it. A person setting up a repository wants [the recipe](${ORIGIN}/init) instead.
+export const ANSWER_FORM = `An address and a line together, as in "spw.quest rpgwednesday<card>", ask for an answer written in Spw: the line names a subject, and its <concept> names the kind of answer. An answer is plain Spw text, with no code fence and no sentence before it.
 
-Containers ([], {}, (), <>) are independent boundaries, not a fixed template. word[mode]{body}(scene)<concept> is one shorthand; containers may stand alone (?["question"], (rehearsal), {a, b}), reorder ((live)stream{a, b}), nest (cut{[rough] ~> [locked]}), or lead with a mark (!ship{page}). Include only meaningful containers.
+A line is a word and the slots around it. Each brace pair is its own slot:
 
-- word: optional subject (or Persona@subject).
-- [mode]: stance, lens, or schema key.
-- {body}: parts inside (dot = one name, comma = company, semicolon = order, ~> = path).
+- word: the subject.
+- [mode]: the stance, lens, or schema key.
+- {body}: the parts (comma = company, semicolon = order, dot = one name, ~> = a path).
 - (scene): where or when it stands.
-- <concept>: kind or outward channel.
+- <concept>: what kind of thing it is, or where it goes.
+
+Slots stand alone ((rehearsal), {a, b}), reorder ((live)stream{a, b}), and nest (cut{[rough] ~> [locked]}), and a line holds only the slots that mean something. Because every reading fills the same slots, two readings of one thing lie side by side, and the slot that differs names the difference. Here one part turned and nothing else moved:
+
+${indented(ANSWER_EXAMPLES.turn)}
 
 A mark goes right before a word, with no space after it:
 
 ${MARK_SAYS.map(([sigil, name, says]) => `- ${sigil} ${name}: ${says}`).join("\n")}
 
-Quoted text takes double quotes. Four particles sit on the # plane and ~ aspect axis: #>name (deixis) points forward to a file or block, #:kind (case) classifies its layer or role, #!intent (mood) marks active intent or stance, and ~#aspect (aspect) marks deferred expectation or reading (~#expect: "...", ~#lens(comparison)).
+Four particles mark a line's place: #>name (deixis) points to a file or block, #:kind (case) classes its layer, #!intent (mood) marks its stance, and ~#aspect (aspect) holds an expectation (~#expect: "..."). Unquoted words in brackets key a schema frame with field: "value" slots (^seed[Session], #[episode]); quoted text in brackets holds a free title (^seed["porch notes"], ?["a question?"]). Bindings read name = "value", a join between two lines takes spaces (a ~ b), >>[date] kind — note opens a stream entry, and ~"./file.spw#name" cites another file.
 
-Unquoted words in brackets (^seed[Session], #[episode], ~[scene]) key structured schema frames with no spaces and field: "value" slots. Quoted text in brackets (^seed["porch notes"]) or scopes (^"section", ?["question?"]) holds free titles or prose without claiming a fixed template key. Perspective holders put @ after the name so the contents of that perspective follow (Persona@[mode]{...}, viewer@subject), while file-handle aliases declare @alias: ~"./file.spw#name". Top-level bindings use name = "value"; leading marks hug their word, joins between two lines (a ~ b, a ^ b, a @ b) take spaces, >>[date] tag — note opens a stream entry, and ~"./file.spw#name" cites another surface.
+A conversation is readings side by side. Perspective puts @ after the speaker (Persona@[mode]{...}), so every speaker fills the same slots and the crux is the slot where they part. Here the parts and the scene agree, so the disagreement is the stance, and the question says what would settle it:
 
-A word<card> is the line with its [mode], {body} and (scene) filled in from what is known, then a seed card, and a seed card always names its schema template. Known templates on spwashi.com (Session, Wonder.Prompt, NewYear.Joy, Services.Offer, Folio.Order, Ask.Card, Costuming.Way) open directly into cards when pasted. ^seed[Session] has fields date, scene, turn, carry and revisit (unknown fields omitted). Asked garden<card>, this is an answer:
+${indented(ANSWER_EXAMPLES.discourse)}
+
+A thread read this way keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new. Its rounds go in a stream (>>[date] crux — ...); the debate file (${ORIGIN}/?example=debate) carries one from misunderstanding to repair. A post, like any <concept> without a form of its own, is the line with its slots filled from the post's own words, and one plain sentence:
+
+${indented(ANSWER_EXAMPLES.other)}
+
+On X a reply fits 280 characters. An @ after a name notifies no one, an @ before one notifies that account, and a # before a letter shows as a tag. A link to ${ORIGIN}/card?line= with the line percent-encoded counts as 23 characters and unfurls as a card.
+
+A word<card> is the line with its slots filled from what is known, then a seed card that names its template. Templates spwashi.com opens as cards: Session, Wonder.Prompt, NewYear.Joy, Services.Offer, Folio.Order, Ask.Card, Costuming.Way. ^seed[Session] takes date, scene, turn, carry and revisit, and a field with nothing known is left out:
 
 ${indented(ANSWER_EXAMPLES.card)}
 
-For a word you know nothing about, not knowing is the card. ^seed[Wonder.Prompt] has the fields question, tension, material, relay and revisit, and each says what would have to be found out:
+For a word with nothing known, not knowing is the card. ^seed[Wonder.Prompt] takes question, tension, material, relay and revisit, each saying what is still to find out:
 
 ${indented(ANSWER_EXAMPLES.unknown)}
 
-For a free-form heading instead of a template card, quote the title in brackets:
+A free heading quotes its title:
 
 ${indented(ANSWER_EXAMPLES.titled)}
 
@@ -102,11 +121,7 @@ A word<change> says what happened, what changed, and how it was checked:
 
 ${indented(ANSWER_EXAMPLES.change)}
 
-Any other <concept> is the line with its slots filled and one plain sentence:
-
-${indented(ANSWER_EXAMPLES.other)}
-
-Facts about a word come from the Card address below, which lists what the site holds for it. When revising a line for meaning or logic, edit inside its word, [mode], {body}, or (scene) while keeping its marks and braces intact so the parse tree holds. Lines travel across peer surfaces: paste on spwashi.com (opens known seeds as cards or inspects AST at /tools/spw-parser/), lay out spatially on factshift.center (?spw= line, #spw64= script), or compose material specs on texture.website (/{material}.spw). On X an answer fits 280 characters and has no @ directly before a name, since that notifies the account; a # before a letter shows as a tag. A link to ${ORIGIN}/card?line= with the line percent-encoded unfurls as a link card.`;
+Facts about a word come from the Card address below. A revision edits inside a slot and keeps the marks and braces, so the parse holds. Lines travel: pasted on spwashi.com they open as cards (or as a tree at /tools/spw-parser/), on factshift.center they lay out as a canvas (?spw= line, #spw64= script), and on texture.website they compose materials (/{material}.spw).`;
 
 const compact = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
