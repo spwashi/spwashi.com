@@ -195,4 +195,6 @@ export const COMPOSITIONS = Object.freeze([
   Object.freeze({ id: "worth", glyph: "oak{ *shade, $water }", label: "worth and cost", says: "* and $ in one body: what a part is worth, and what it costs." }),
   Object.freeze({ id: "tuning", glyph: "groove{ =tempo, %swing }", label: "set and measured", says: "= pins what is set, and % what is measured against it." }),
   Object.freeze({ id: "loop", glyph: "?(cue) ~> ![act] ~> %measure ~> *(receipt) ~> .return", label: "loop", says: "An inquiry as stations: asked, done, measured, kept, grounded." }),
+  // Settled and open is proposed as well: the line several readings agree on, naming the part still in question.
+  Object.freeze({ id: "settled", glyph: "attention{selection, ?location}", label: "settled and open", says: "? before one part keeps it open while the parts beside it stand agreed." }),
 ]);

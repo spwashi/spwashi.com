@@ -11,6 +11,7 @@ export const SHELF_LINKS = Object.freeze({
   "persona": [],
   "calibration": [],
   "perspectives": [{"name":"measured","file":"calibration.spw","at":""}],
+  "definition": [{"name":"crux","file":"debate.spw","at":""}],
   "theorem": [{"name":"numbers","file":"numbers.spw","at":""},{"name":"calibration","file":"calibration.spw","at":""}],
   "aporia": [{"name":"perspectives","file":"perspectives.spw","at":""},{"name":"rain","file":"rain.spw","at":""}],
   "fluency": [{"name":"calibration","file":"calibration.spw","at":""},{"name":"levels","file":"levels.spw","at":""}],

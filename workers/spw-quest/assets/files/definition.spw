@@ -1,0 +1,15 @@
+#>attention_readings
+#:literature #!definition
+@crux: ~"./debate.spw"
+
+james@[clarity]{selection, focus}(1890)<attention>
+posner@[orienting]{selection, location}(1980)<attention>
+treisman@[binding]{selection, location}(1980)<attention>
+duncan@[objects]{selection, objects}(1984)<attention>
+
+settled = attention{selection, ?location}
+
+?["Does attention select a place, or a thing?"]{
+  ~#expect: "a cue speeds the far end of its own bar"
+  !probe{ "cue one end of a bar; time its far end against another bar" }
+}

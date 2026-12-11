@@ -212,6 +212,29 @@ tutor = tutor@ch2[watch]{gap}<lesson>
 &ch2{recall, spacing, kept, gap}`,
   },
   {
+    id: "definition",
+    group: "Study",
+    tab: "Definition across papers",
+    file: "attention.spw",
+    says: "Four papers define one word in the same slots, the year in each scene. Selection holds in all four; where they part becomes the question.",
+    try: "Add egly@[objects]{selection, objects}(1994)<attention> and see which part still parts them.",
+    script: `#>attention_readings
+#:literature #!definition
+@crux: ~"./debate.spw"
+
+james@[clarity]{selection, focus}(1890)<attention>
+posner@[orienting]{selection, location}(1980)<attention>
+treisman@[binding]{selection, location}(1980)<attention>
+duncan@[objects]{selection, objects}(1984)<attention>
+
+settled = attention{selection, ?location}
+
+?["Does attention select a place, or a thing?"]{
+  ~#expect: "a cue speeds the far end of its own bar"
+  !probe{ "cue one end of a bar; time its far end against another bar" }
+}`,
+  },
+  {
     id: "theorem",
     group: "Study",
     tab: "Math & duality",

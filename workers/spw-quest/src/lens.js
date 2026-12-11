@@ -125,7 +125,7 @@ export const DOMAIN_LENSES = Object.freeze([
     short: "Academic",
     domains: [],
     says: "Highlights hypothesis testing (?), citation trails (~), multiple perspectives (@), and definitions.",
-    examples: ["theorem", "aporia", "fluency", "calibration", "perspectives", "question", "headings", "syntax", "synthesis"],
+    examples: ["theorem", "aporia", "fluency", "calibration", "perspectives", "definition", "question", "headings", "syntax", "synthesis"],
     starters: ["academic", "philosophy", "developmental", "growth"],
     ops: ["?", "@", ".", "^"],
     braces: ["<", "("],
