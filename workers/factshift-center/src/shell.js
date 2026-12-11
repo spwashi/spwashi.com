@@ -111,8 +111,10 @@ export const NAVIGATION_WAIT_MS = 3500;
  * 6: a pasted tealstripes or texture address keeps a readable line, a mood colour,
  *    and the physics of the site the reader came from, 2026-11-24.
  * 13: Threshold artwork for the launcher and favicon.
+ * 14: the Threshold reticle on a raised tile, full bleed, for the launcher,
+ *    the maskable icon and the favicon.
  */
-export const SITE_REVISION = 13;
+export const SITE_REVISION = 14;
 export const SHELL_VERSION = `${SNAPSHOT.revision}-${SNAPSHOT.snapshot}-site${SITE_REVISION}`;
 
 /** The script at /sw.js, for a snapshot and the files it keeps; carry-shell.mjs writes it into assets/. */
