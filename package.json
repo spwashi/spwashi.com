@@ -126,6 +126,7 @@
     "spw:plan:check": "npm --prefix .spw/_workbench run spw:plan:check --",
     "spw:plan:status": "npm --prefix .spw/_workbench run spw:plan:status --",
     "dev": "npm run build:tools && npm run build:runtime && (node scripts/css-build.mjs --check || node scripts/css-build.mjs) && node scripts/dev-orchestrator.mjs",
+    "dev:attribute-cloud": "vite --config scripts/attribute-cloud/vite.config.mjs",
     "dev:host": "npm run build:tools && npm run build:runtime && (node scripts/css-build.mjs --check || node scripts/css-build.mjs) && node scripts/dev-orchestrator.mjs --host 0.0.0.0",
     "dev:legacy": "node scripts/dev-server.mjs",
     "dev:legacy:host": "node scripts/dev-server.mjs --host 0.0.0.0",

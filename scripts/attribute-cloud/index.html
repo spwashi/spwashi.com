@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attribute Cloud</title>
+  <link rel="stylesheet" href="./cloud.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./">Attribute Cloud</a>
+    <nav aria-label="Location"><button id="arc-back" hidden>← Back</button><span id="view-location"></span></nav>
+  </header>
+  <main>
+    <section id="start">
+      <div class="intro">
+        <h1>What are you trying to find out?</h1>
+        <p>Start with a visitor’s question, then follow it into the commits, plans, and source.</p>
+      </div>
+      <details id="quest-occurrence">
+        <summary>Follow a changed peer through spw.quest and Factshift</summary>
+        <div class="quest-reading" aria-live="polite"></div>
+      </details>
+      <div id="questions" class="questions"></div>
+      <section class="start-paths" aria-label="Start from evidence">
+        <button id="workbench-tab">Read a Spw source</button>
+        <button id="carry-open">Trace the Factshift carry</button>
+        <button id="changes-tab">Follow a Git change</button>
+        <button id="compare-tab">Compare two Spw sources</button>
+        <button id="wonder-tab">Find a Wonder or probe</button>
+        <button id="catalog-tab">Trace an attribute</button>
+      </section>
+    </section>
+    <section id="investigation" class="reading" hidden></section>
+    <section id="workbench" hidden>
+      <div class="intro">
+        <h1>Spw Workbench &amp; Factshift</h1>
+        <p>Read a real workspace excerpt, then see what Factshift makes of it.</p>
+        <details><summary>Reader and canvas versions</summary><small id="workbench-build"></small></details>
+      </div>
+      <div class="filters">
+        <label>Start with an excerpt <select id="workbench-sample"><option value="">Choose an excerpt</option></select></label>
+        <details class="workbench-files"><summary>Open another source</summary>
+          <div class="filters">
+            <label>Workspace file <input id="workbench-path" list="workbench-paths" placeholder=".spw/…"><datalist id="workbench-paths"></datalist></label>
+            <button id="workbench-open">Open file</button>
+            <label>Import .spw <input id="workbench-import" type="file" accept=".spw"></label>
+          </div>
+        </details>
+      </div>
+      <p id="workbench-status" role="status"></p>
+      <div class="workbench-layout">
+        <section class="workbench-editor">
+          <h2 id="workbench-title">Source</h2>
+          <p id="workbench-reason"></p>
+          <p id="workbench-location"></p>
+          <button id="workbench-wonder" hidden>Follow the Wonder</button>
+          <details id="workbench-edit">
+            <summary>Edit source</summary>
+            <label for="workbench-text">Spw draft</label>
+            <textarea id="workbench-text" rows="8" spellcheck="false"></textarea>
+            <div class="workbench-actions"><button id="workbench-read">Read draft</button></div>
+          </details>
+          <button id="workbench-reload-file" title="Replace the current draft with the file on disk" disabled>Reload source file</button>
+          <p id="workbench-reading" role="status"></p>
+          <div class="workbench-actions" aria-label="Token navigation">
+            <button id="workbench-prev" disabled>← Previous token</button>
+            <button id="workbench-next" disabled>Next token →</button>
+          </div>
+          <p id="workbench-token" role="status"></p>
+          <pre id="workbench-highlight" aria-label="Highlighted Spw source"></pre>
+          <details id="workbench-diagnostics" hidden>
+            <summary>Reader diagnostics</summary>
+            <ul id="workbench-diagnostic-list"></ul>
+          </details>
+        </section>
+        <section class="workbench-canvas">
+          <h2>Factshift canvas</h2>
+          <p id="canvas-status" role="status">Load the excerpt or a token’s line to start.</p>
+          <div class="workbench-actions">
+            <button id="canvas-load" class="primary" disabled>Load excerpt</button>
+            <button id="canvas-line" disabled>Load token’s line</button>
+            <details class="canvas-maintenance"><summary>Canvas options</summary>
+              <div class="workbench-actions">
+                <button id="canvas-reload" disabled>Reload canvas</button>
+                <button id="canvas-reset" disabled>Reset canvas view</button>
+              </div>
+              <small>Reload repeats the last load. Reset also clears view preferences.</small>
+            </details>
+          </div>
+          <details id="canvas-experiment" hidden>
+            <summary>Try a projection experiment</summary>
+            <p>Does the canvas leave less unread when it gets one line instead of the whole plan block?</p>
+            <div class="workbench-actions">
+              <button id="experiment-block">Load plan block</button>
+              <button id="experiment-line">Load layout line</button>
+              <button id="experiment-observe" disabled>Record what’s drawn</button>
+            </div>
+            <p id="experiment-status" role="status"></p>
+            <table id="experiment-results" hidden>
+              <thead><tr><th scope="col">Input</th><th scope="col">Workbench</th><th scope="col">Nodes drawn</th><th scope="col">Unread labels</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p id="experiment-reading" hidden></p>
+            <button id="experiment-wonder" hidden>Follow the projection Wonder →</button>
+          </details>
+          <div id="canvas-stage"><p>The local Factshift canvas opens here.</p></div>
+        </section>
+      </div>
+    </section>
+    <section id="compare" hidden>
+      <div class="intro">
+        <h1>Compare Spw</h1>
+        <p>Two sources side by side, as whole files, blocks, lines or expressions.</p>
+      </div>
+      <datalist id="compare-paths"></datalist>
+      <div class="compare-scale" role="group" aria-label="Scale">
+        <button id="scale-pair" type="button" aria-pressed="true">Two sources</button>
+        <button id="scale-many" type="button" aria-pressed="false">Many readings</button>
+      </div>
+      <div id="compare-pair-ui">
+      <div class="compare-sources">
+        <fieldset class="compare-side">
+          <legend>First</legend>
+          <div class="filters">
+            <label>Workspace file <input id="compare-path-0" list="compare-paths" placeholder=".spw/…" autocomplete="off"></label>
+            <label>At revision <input id="compare-rev-0" placeholder="working tree" size="12" autocomplete="off"></label>
+            <button id="compare-load-0" type="button">Load</button>
+          </div>
+          <label for="compare-text-0">Spw <small id="compare-origin-0"></small></label>
+          <textarea id="compare-text-0" rows="6" spellcheck="false" placeholder="Load a file, or paste a line, a block or a whole file"></textarea>
+        </fieldset>
+        <fieldset class="compare-side">
+          <legend>Second</legend>
+          <div class="filters">
+            <label>Workspace file <input id="compare-path-1" list="compare-paths" placeholder=".spw/…" autocomplete="off"></label>
+            <label>At revision <input id="compare-rev-1" placeholder="working tree" size="12" autocomplete="off"></label>
+            <button id="compare-load-1" type="button">Load</button>
+          </div>
+          <label for="compare-text-1">Spw <small id="compare-origin-1"></small></label>
+          <textarea id="compare-text-1" rows="6" spellcheck="false" placeholder="Load a file, or paste a line, a block or a whole file"></textarea>
+        </fieldset>
+      </div>
+      <div class="filters compare-controls">
+        <label>Compare by <select id="compare-unit">
+          <option value="files">files</option><option value="blocks">blocks</option>
+          <option value="lines" selected>lines</option><option value="expressions">expressions</option>
+        </select></label>
+        <button id="compare-run" type="button" class="primary">Compare</button>
+        <label class="compare-toggle"><input id="compare-same" type="checkbox"> Show the matching ones</label>
+      </div>
+      <p id="compare-status" role="status"></p>
+      <div class="compare-layout">
+        <nav id="compare-pairs" aria-label="Pairs"></nav>
+        <div id="compare-reading" aria-live="polite"></div>
+      </div>
+      </div>
+      <div id="compare-many-ui" hidden>
+        <p>Readings of one thing fill the same slots: where they agree is ground, where they part is the crux. Gather a thread, definitions from papers, a folder, or a file through its history.</p>
+        <datalist id="gather-folders"></datalist>
+        <div class="filters compare-controls">
+          <label>Gather from <select id="gather-from">
+            <option value="paste">pasted readings</option><option value="folder">a workspace folder</option><option value="history">one file’s history</option>
+          </select></label>
+          <label id="gather-folder-label" hidden>Folder <input id="gather-folder" list="gather-folders" placeholder=".agents/plans/" autocomplete="off"></label>
+          <label id="gather-file-label" hidden>File <input id="gather-file" list="compare-paths" placeholder=".spw/…" autocomplete="off"></label>
+          <label id="gather-limit-label" hidden>Versions <input id="gather-limit" type="number" min="2" max="60" value="20"></label>
+          <button id="gather-run" type="button" class="primary">Gather</button>
+        </div>
+        <label id="gather-text-label" for="gather-text">One reading per line</label>
+        <textarea id="gather-text" rows="6" spellcheck="false" placeholder="ana@[productive]{focus, quiet}(home)<remote_work>&#10;ben@[isolating]{focus, quiet}(home)<remote_work>&#10;james1890@[taking_possession]{selection}(mind)<attention>"></textarea>
+        <p id="gather-status" role="status"></p>
+        <div class="compare-layout">
+          <nav id="gather-things" aria-label="Things read"></nav>
+          <div id="gather-reading" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <section id="wonders" hidden>
+      <div class="intro">
+        <h1>Wonders &amp; probes</h1>
+        <p>Find a question in the workspace and see what its plan says would settle it.</p>
+      </div>
+      <div class="filters">
+        <label>Find a Wonder <input id="wonder-search" type="search" placeholder="e.g. cauldron or gesture"></label>
+        <label>Stage <select id="wonder-stage">
+          <option value="">All stages</option><option>open</option><option>probed</option><option>answered</option><option>retired</option>
+        </select></label>
+        <label>Probe <select id="probe-filter">
+          <option value="">Any probe</option><option value="run">Runnable</option><option value="read">Reading</option><option value="missing">Missing</option>
+        </select></label>
+      </div>
+      <p id="wonder-status" role="status"></p>
+      <div class="wonder-layout">
+        <div id="wonder-list" aria-label="Matching Wonders"></div>
+        <div id="wonder-reading" aria-label="Selected Wonder"></div>
+      </div>
+    </section>
+    <section id="changes" hidden>
+      <div class="intro"><h1>Git changes</h1><p id="git-branch"></p></div>
+      <div class="filters">
+        <label>Compare <select id="git-revision"><option value="">Working tree</option></select></label>
+        <button id="git-refresh">Refresh Git</button>
+      </div>
+      <details id="carry-report" class="imports">
+        <summary>Factshift carry bf377b269 · reader and reproduction</summary>
+        <div id="carry-content" aria-live="polite"></div>
+      </details>
+      <p id="git-status" role="status"></p>
+      <div class="git-layout">
+        <nav id="git-files" aria-label="Changed files"></nav>
+        <section id="git-review" aria-label="Selected change"></section>
+      </div>
+    </section>
+    <section id="catalog" hidden>
+      <div class="intro">
+        <h1 id="focus-title">Attribute index</h1>
+        <p id="scope-description"></p>
+      </div>
+      <div class="filters">
+        <label>Find an attribute <input id="search" type="search" placeholder="e.g. care-handle"></label>
+        <label>Scope <select id="focus"></select></label>
+        <label>Show <select id="limit"><option>60</option><option>150</option><option>300</option></select></label>
+      </div>
+      <div id="worker-controls" hidden>
+        <label>Worker unit <select id="unit"><option value="">All units and shared kit</option></select></label>
+        <p id="worker-summary"></p>
+        <details>
+          <summary>Serving notes and local check</summary>
+          <p id="worker-next"></p><code>npm run check:workers</code>
+        </details>
+      </div>
+      <p id="status" role="status">Loading workspace sources…</p>
+      <div class="index-layout">
+        <section id="cloud" aria-label="Attribute families"></section>
+        <section id="details" aria-label="Selected attribute">Choose an attribute to inspect.</section>
+      </div>
+      <details class="imports">
+        <summary>Import additional sources</summary>
+        <label>Folder <input id="folder" type="file" webkitdirectory multiple></label>
+        <label>Files <input id="extra" type="file" multiple accept=".spw,.html,.css,.js,.ts,.mjs"></label>
+        <p>Workspace files use syntax evidence. Manual imports and parser fallbacks use text matching.</p>
+      </details>
+    </section>
+  </main>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <header>
+      <h2 id="source-title"></h2>
+      <form method="dialog"><button>Close</button></form>
+    </header>
+    <pre id="source-lines" tabindex="0"></pre>
+  </dialog>
+  <script type="module" src="./cloud.js"></script>
+</body>
+</html>

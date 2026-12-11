@@ -1,0 +1,719 @@
+import { focuses, scopeEvidence } from './focus.js';
+import { investigations } from './investigations.js';
+import { openWorkbench } from './workbench.js';
+import { openGitView } from './git-view.js';
+(() => {
+  const $ = id => document.getElementById(id);
+  const labels = {js:'JS / TS', html:'HTML', css:'CSS', spw:'.spw'};
+  let files = new Map(), workspaceFiles = new Map(), index = new Map(), selected = '', sourceFilter = 'all';
+  let focus = 'all', units = [], preferredUnit = '';
+  let currentView = 'start', activeQuestion = '', investigationNotes = {};
+  let workspaceStatus = 'Loading workspace sources…';
+  let scopedIndex = new Map();
+  let evidenceLimit = 24;
+  let wonders = [], wonderStatus = 'Loading Wonders…', activeWonder = null, wonderLimit = 24;
+  let wonderRevision = 0, wondersDirty = true, workspaceDirty = true;
+  let workspaceRevision = 0, workspacePending;
+  const kind = path => /\.html$/i.test(path) ? 'html' : /\.css$/i.test(path) ? 'css' : /\.spw$/i.test(path) ? 'spw' : /\.(?:js|mjs|ts)$/i.test(path) ? 'js' : '';
+  function names(line) {
+    const found = new Set(line.match(/(?:data|aria)-[a-z0-9]+(?:-[a-z0-9]+)*/gi) || []);
+    for (const match of line.matchAll(/\bdataset\s*(?:\?\.|\.)\s*([a-z][A-Za-z0-9]*)/g)) found.add('data-' + match[1].replace(/[A-Z]/g, c => '-' + c.toLowerCase()));
+    return found;
+  }
+  async function load(list, replace) {
+    if (replace) files = new Map();
+    for (const file of list) {
+      const path = file.webkitRelativePath || file.name;
+      if (!kind(path) || /(?:^|\/)(?:node_modules|dist|\.git|_workbench|bundles)\//.test(path) || file.size > 2000000) continue;
+      files.set(path, await file.text());
+    }
+    rebuild();
+  }
+  function rebuild() {
+    index = new Map();
+    const sources = new Map([...workspaceFiles, ...files]);
+    for (const [path, source] of sources) {
+      if (Array.isArray(source)) {
+        for (const item of source) {
+          if (!index.has(item.name)) index.set(item.name, []);
+          index.get(item.name).push(item);
+        }
+        continue;
+      }
+      source.split(/\r?\n/).forEach((line, i) => {
+        for (const name of names(line)) {
+          const key = name.toLowerCase();
+          if (!index.has(key)) index.set(key, []);
+          const type = kind(path);
+          index.get(key).push({
+            path, line: i + 1, text: line.trim(), kind: type,
+            syntax: 'text match', ...evidence(key, line, type),
+          });
+        }
+      });
+    }
+    workspaceStatus = '';
+    render();
+  }
+  async function refreshWorkspace() {
+    if (workspacePending) return workspacePending;
+    workspaceDirty = false;
+    const revision = ++workspaceRevision;
+    workspaceStatus = 'Reading workspace sources…';
+    render();
+    workspacePending = (async () => {
+      try {
+        const response = await fetch('/workspace.json');
+        if (!response.ok) throw new Error('Workspace unavailable.');
+        const sources = await response.json();
+        if (revision !== workspaceRevision) return;
+        workspaceFiles = new Map(sources.files);
+        units = sources.units;
+        updateWorkerOptions();
+        rebuild();
+      } catch {
+        workspaceStatus = 'Workspace load failed. Reopen this view to retry or import files below.';
+        workspaceDirty = true;
+        render();
+      } finally {
+        workspacePending = undefined;
+      }
+    })();
+    return workspacePending;
+  }
+
+  if (import.meta.hot) {
+    let workspaceTimer, wonderTimer;
+    import.meta.hot.on('cloud:workspace-change', () => {
+      workspaceDirty = true;
+      if (currentView !== 'catalog') return;
+      clearTimeout(workspaceTimer);
+      workspaceTimer = setTimeout(async () => {
+        if (workspacePending) await workspacePending;
+        if (workspaceDirty && currentView === 'catalog') await refreshWorkspace();
+      }, 150);
+    });
+    import.meta.hot.on('cloud:review-change', () => {
+      if (currentView === 'investigation') refreshInvestigations();
+    });
+    import.meta.hot.on('cloud:wonders-change', () => {
+      wondersDirty = true;
+      if (!['investigation', 'wonders'].includes(currentView)) return;
+      clearTimeout(wonderTimer);
+      wonderTimer = setTimeout(refreshWonders, 150);
+    });
+  }
+  function evidence(name, line, type) {
+    const property = name.startsWith('data-') ? name.slice(5).replace(/-([a-z])/g, (_, char) => char.toUpperCase()) : '__no_dataset__';
+    const token = type === 'js' ? `(?:${name}|${property})` : name;
+    const assignment = new RegExp(`\\b${token}\\b\\s*(?:[~|^$*]?=\\s*(?!=|>)|["']\\s*,\\s*)\\s*(["'\x60])([^"'\x60]*)\\1`);
+    const value = type === 'spw' ? undefined : line.match(assignment)?.[2];
+    const write = type === 'js' && new RegExp(
+      `\\bdataset\\s*\\.\\s*${property}\\b\\s*(?:\\?\\?=|\\|\\|=|&&=|=(?!=|>))|\\bdelete\\s+[^;]*\\bdataset\\.${property}\\b|\\b(?:setAttribute|toggleAttribute|removeAttribute)\\s*\\(\\s*["']${name}["']`
+    ).test(line);
+    return { value, write };
+  }
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  function updateWorkerOptions() {
+    const select = $('unit');
+    const previous = preferredUnit || select.value;
+    preferredUnit = '';
+    select.replaceChildren(new Option('All units and shared kit', ''), ...units.map(unit =>
+      new Option(unit.hosts.join(', ') || unit.id, unit.id)));
+    if (units.some(unit => unit.id === previous)) select.value = previous;
+  }
+
+  const focusSelect = $('focus');
+  for (const [id, item] of Object.entries(focuses)) {
+    focusSelect.add(new Option(item.label, id));
+  }
+  focusSelect.addEventListener('change', () => {
+    focus = focusSelect.value;
+    selected = '';
+    sourceFilter = 'all';
+    render();
+  });
+
+  history.replaceState({ view: 'start' }, '');
+  $('arc-back').addEventListener('click', () => history.back());
+  window.addEventListener('popstate', event => {
+    const view = event.state?.view || 'start';
+    if (view === 'investigation' && event.state?.question) {
+      activeQuestion = event.state.question;
+      renderInvestigation(activeQuestion);
+    }
+    showView(view, false);
+  });
+
+  function showView(view, record = true) {
+    if (record && view !== currentView) history.pushState({ view, question: activeQuestion }, '');
+    currentView = view;
+    $('arc-back').hidden = view === 'start';
+    for (const id of ['start', 'investigation', 'workbench', 'wonders', 'changes', 'catalog', 'compare']) $(id).hidden = id !== view;
+    $('view-location').textContent = {
+      start: '', investigation: 'Investigation', workbench: 'Spw reader → Factshift',
+      wonders: 'Wonder → probe', changes: 'Git → changed files', catalog: 'Attribute → source evidence',
+      compare: 'Spw → side by side',
+    }[view];
+    if (view === 'catalog' && workspaceDirty) void refreshWorkspace();
+    if (['investigation', 'wonders'].includes(view) && wondersDirty) void refreshWonders();
+    const heading = $(view).querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  async function refreshInvestigations() {
+    try {
+      const response = await fetch('/investigations.json');
+      if (!response.ok) throw new Error('Investigation references unavailable.');
+      investigationNotes = await response.json();
+      if (currentView === 'investigation') renderInvestigation(activeQuestion);
+    } catch {
+      // The curated questions, probes, and file references still work.
+    }
+  }
+
+  function action(label, run, className) {
+    const button = element('button', label, className);
+    button.type = 'button';
+    button.addEventListener('click', run);
+    return button;
+  }
+
+  let sourceRequest = 0;
+  async function readSource(path, line) {
+    const request = ++sourceRequest;
+    const dialog = $('source-dialog');
+    const lines = $('source-lines');
+    $('source-title').textContent = line ? `${path}:${line}` : path;
+    lines.textContent = 'Loading source…';
+    if (!dialog.open) dialog.showModal();
+    try {
+      const response = await fetch('/review-source?' + new URLSearchParams({ path }));
+      if (!response.ok) throw new Error('Could not open this source.');
+      const source = await response.text();
+      if (request !== sourceRequest) return;
+      if (!line) {
+        lines.textContent = source;
+      } else {
+        const rows = source.split(/\r?\n/);
+        const start = Math.max(0, line - 9);
+        lines.textContent = rows.slice(start, line + 8)
+          .map((row, offset) => `${start + offset + 1 === line ? '›' : ' '} ${start + offset + 1}  ${row}`).join('\n');
+      }
+      lines.scrollTop = 0;
+    } catch {
+      if (request === sourceRequest) lines.textContent = 'Source unavailable in this checkout.';
+    }
+  }
+
+  async function refreshWonders() {
+    wondersDirty = false;
+    const revision = ++wonderRevision;
+    try {
+      const response = await fetch('/wonders.json');
+      if (!response.ok) throw new Error('Wonder harvest unavailable.');
+      const rows = await response.json();
+      if (revision !== wonderRevision) return;
+      activeWonder = activeWonder && rows.find(row => row.id === activeWonder.id && row.file === activeWonder.file);
+      wonders = rows;
+      wonderStatus = '';
+    } catch {
+      if (revision !== wonderRevision) return;
+      wonderStatus = 'Could not load the Wonder harvest.';
+      wondersDirty = true;
+    }
+    if (currentView === 'wonders') renderWonders();
+    if (currentView === 'investigation') renderRelatedWonders(activeQuestion);
+  }
+
+  function wonderButton(wonder, onSelect) {
+    const button = action(undefined, onSelect, 'wonder-choice');
+    button.append(element('strong', wonder.question));
+    const probes = wonder.probes.length;
+    button.append(element('small', `${wonder.lifecycle} · ${probes ? probes + (probes === 1 ? ' probe' : ' probes') : 'no probe'}`));
+    return button;
+  }
+
+  function renderRelatedWonders(id) {
+    const host = $('related-wonders');
+    const item = investigations[id];
+    const related = wonders.filter(wonder => focuses[id].paths.test(wonder.file) || wonder.file === item.plan)
+      .sort((a, b) => Number(b.file === item.plan) - Number(a.file === item.plan));
+    host.replaceChildren();
+    host.hidden = related.length === 0;
+    if (!related.length) return;
+    host.append(element('h2', 'Related Wonders'));
+    const list = element('div', undefined, 'related-wonders');
+    for (const wonder of related.filter(row => ['open', 'probed'].includes(row.lifecycle)).slice(0, 3)) {
+      list.append(wonderButton(wonder, () => {
+        $('wonder-search').value = wonder.id;
+        $('wonder-stage').value = '';
+        $('probe-filter').value = '';
+        activeWonder = wonder;
+        showView('wonders');
+        renderWonders();
+        $('wonder-reading').querySelector('h2')?.focus();
+      }));
+    }
+    if (!list.childElementCount) {
+      host.hidden = true;
+      return;
+    }
+    host.append(list);
+  }
+
+  function renderWonderReading() {
+    const panel = $('wonder-reading');
+    panel.replaceChildren();
+    if (!activeWonder) {
+      panel.append(element('p', 'Choose a Wonder to read its probes.'));
+      return;
+    }
+    const wonder = activeWonder;
+    const heading = element('h2', wonder.question);
+    heading.tabIndex = -1;
+    panel.append(heading, element('p', wonder.probed ? `${wonder.lifecycle} · last recorded probe ${wonder.probed}` : wonder.lifecycle));
+    for (const [label, value] of [
+      ['Tension', wonder.tension], ['Hypothesis', wonder.hypothesis], ['Expected result', wonder.expect],
+    ]) {
+      if (value) panel.append(element('h3', label), element('p', value));
+    }
+    panel.append(element('h3', wonder.probes.length === 1 ? 'Probe' : 'Probes'));
+    if (!wonder.probes.length) panel.append(element('p', 'No probe recorded.'));
+    for (const { kind, safe, probe, held } of wonder.probes) {
+      const block = element('article', undefined, 'probe');
+      block.append(element('small', kind === 'read' ? 'Reading' : safe ? 'Runnable in the Wonder CLI' : `Command held by the Wonder CLI · ${held}`));
+      block.append(element(kind === 'read' ? 'p' : 'code', probe));
+      panel.append(block);
+    }
+    const outcome = wonder.retired || wonder.answer;
+    if (outcome) panel.append(element('h3', wonder.retired ? 'Retired because' : 'Recorded answer'), element('p', outcome));
+    panel.append(action('Read Wonder in Workbench', () => showWorkbench({
+      label: wonder.question, path: wonder.file, line: wonder.line, loadPath: true,
+    })));
+    panel.append(action(`Read source · ${wonder.file}:${wonder.line}`, () => readSource(wonder.file, wonder.line), 'file-link'));
+  }
+
+  function renderWonders() {
+    const query = $('wonder-search').value.trim().toLowerCase();
+    const stage = $('wonder-stage').value;
+    const probeFilter = $('probe-filter').value;
+    const results = wonders.filter(wonder =>
+      (!stage || wonder.lifecycle === stage)
+      && (!query || [wonder.question, wonder.id, wonder.file].some(text => text.toLowerCase().includes(query)))
+      && (!probeFilter || (probeFilter === 'missing' ? !wonder.probes.length :
+        wonder.probes.some(probe => probeFilter === 'read' ? probe.kind === 'read' : probe.safe))));
+    $('wonder-status').textContent = wonderStatus || `${results.length} of ${wonders.length} Wonders`;
+    if (activeWonder && !results.includes(activeWonder)) activeWonder = null;
+    if (!activeWonder && query) activeWonder = results.find(wonder => wonder.id.toLowerCase() === query);
+    const list = $('wonder-list');
+    list.replaceChildren();
+    for (const wonder of results.slice(0, wonderLimit)) {
+      const button = wonderButton(wonder, () => {
+        activeWonder = wonder;
+        list.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', 'true');
+        renderWonderReading();
+        if (matchMedia('(max-width: 750px)').matches) $('wonder-reading').querySelector('h2')?.focus();
+      });
+      button.setAttribute('aria-pressed', String(wonder === activeWonder));
+      list.append(button);
+    }
+    if (results.length > wonderLimit) list.append(action('Show more', () => {
+      const firstNew = wonderLimit;
+      wonderLimit += 24;
+      renderWonders();
+      list.children[firstNew]?.focus();
+    }));
+    if (!results.length && !wonderStatus) list.append(element('p', 'No Wonders match these filters.'));
+    renderWonderReading();
+  }
+
+  function searchWonders(query) {
+    $('wonder-search').value = query;
+    $('wonder-stage').value = '';
+    $('probe-filter').value = '';
+    activeWonder = wonders.find(wonder => wonder.id === query);
+    wonderLimit = 24;
+    showView('wonders');
+    renderWonders();
+  }
+
+  function showWorkbench(next) {
+    showView('workbench');
+    void openWorkbench(next, searchWonders);
+  }
+
+  function showChanges(commit) {
+    showView('changes');
+    void openGitView(commit, next => showWorkbench(next));
+  }
+
+  function inspectQuestion(id, item) {
+    focus = id;
+    focusSelect.value = id;
+    $('search').value = '';
+    selected = item.attribute || '';
+    sourceFilter = item.attribute ? 'write' : 'all';
+    if (item.unit) {
+      preferredUnit = item.unit;
+      if (units.some(unit => unit.id === item.unit)) $('unit').value = item.unit;
+    }
+    showView('catalog');
+    render();
+  }
+
+  function renderInvestigation(id) {
+    const item = investigations[id];
+    const notes = investigationNotes[id] || {};
+    const view = $('investigation');
+    const intro = element('header', undefined, 'intro');
+    intro.append(element('p', item.perspective, 'perspective'), element('h1', item.question), element('p', item.intent));
+    const review = element('section', undefined, 'review-grid');
+    const history = element('div');
+    history.append(element('h2', 'What changed'), element('p', notes.commit || 'Historical reference'),
+      action(`Review commit ${item.change} →`, () => showChanges(item.change)));
+    const probe = element('div');
+    probe.append(element('h2', 'What to check'), element('p', item.probe));
+    review.append(history, probe);
+
+    const sources = element('section');
+    sources.append(element('h2', 'Follow the evidence'));
+    const list = element('ul', undefined, 'source-list');
+    for (const [label, path] of item.sources) {
+      const row = element('li');
+      row.append(action(label, () => readSource(path)), element('small', path));
+      list.append(row);
+    }
+    sources.append(list, action('Inspect attribute evidence', () => inspectQuestion(id, item), 'primary'));
+
+    const comparison = element('section');
+    comparison.id = 'structure-comparison';
+    comparison.append(element('h2', 'Compare structures'), element('p', item.difference));
+    const pair = element('div', undefined, 'comparison');
+    for (const [title, expression, href] of [
+      [notes.planExpression ? 'Plan expression' : 'Plan reading', notes.planned || item.planned, notes.plannedHref],
+      ['Implementation reading', item.observed, notes.observedHref],
+    ]) {
+      const card = element('article');
+      card.append(element('h3', title), element('code', expression));
+      card.append(action('Read in Workbench', () => showWorkbench({
+        label: `${focuses[id].label} · ${title.toLowerCase()}`, text: expression,
+        reason: item.difference, wonder: id === 'workers' ? 'wonder_factshift_frames_channels' : id,
+      })));
+      if (href) {
+        const link = element('a', 'Open in Factshift ↗');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', `Open ${title.toLowerCase()} in Factshift in a new tab`);
+        card.append(' ', link);
+      }
+      pair.append(card);
+    }
+    comparison.append(pair);
+    if (notes.slots?.some(slots => Object.keys(slots).length)) {
+      const [plannedSlots, implementedSlots] = notes.slots;
+      const disclosure = element('details');
+      disclosure.append(element('summary', 'Compare parsed slots'));
+      const table = element('table');
+      const header = table.createTHead().insertRow();
+      for (const title of ['Slot', 'Plan', 'Implementation']) {
+        const cell = element('th', title);
+        cell.scope = 'col';
+        header.append(cell);
+      }
+      const body = table.createTBody();
+      for (const name of new Set([...Object.keys(plannedSlots), ...Object.keys(implementedSlots)])) {
+        const row = body.insertRow();
+        const cell = element('th', name);
+        cell.scope = 'row';
+        row.append(cell);
+        for (const slots of notes.slots) row.insertCell().append(element('code', slots[name] || '—'));
+      }
+      disclosure.append(table);
+      comparison.append(disclosure);
+    }
+    const plan = element('details');
+    plan.append(element('summary', 'Read the plan reference'));
+    if (notes.review) plan.append(element('p', notes.review));
+    if (notes.field) plan.append(element('p', `${notes.field.name} = ${notes.field.raw}`, 'plan-field'));
+    plan.append(action(item.plan, () => readSource(item.plan, notes.field?.line), 'file-link'));
+    comparison.append(plan);
+    const related = element('section');
+    related.id = 'related-wonders';
+    const sections = id === 'workers' ? [comparison, related, sources] : [sources, related, comparison];
+    view.replaceChildren(action('← All questions', () => showView('start')), intro, review, ...sections);
+    renderRelatedWonders(id);
+  }
+
+  for (const [id, item] of Object.entries(investigations)) {
+    const button = action(undefined, () => {
+      activeQuestion = id;
+      renderInvestigation(id);
+      showView('investigation');
+      void refreshInvestigations();
+    }, 'question');
+    button.append(element('small', focuses[id].label, 'perspective'),
+      element('strong', item.question), element('span', item.perspective, 'question-audience'),
+      element('span', 'Investigate →', 'question-action'));
+    $('questions').append(button);
+  }
+
+  const carry = $('carry-report');
+  $('carry-open').addEventListener('click', () => {
+    showChanges('bf377b269');
+    carry.open = true;
+    carry.querySelector('summary').focus();
+  });
+  carry.addEventListener('toggle', async () => {
+    if (!carry.open || carry.dataset.loaded) return;
+    carry.dataset.loaded = 'pending';
+    const body = $('carry-content');
+    body.textContent = 'Reading the carry and app commits…';
+    try {
+      const response = await fetch('/factshift-carry.json');
+      if (!response.ok) throw new Error();
+      const report = await response.json();
+      body.replaceChildren(
+        element('h3', 'Reader used by app ' + report.app),
+        element('p', report.reader + ' · Workbench ' + report.workbench.slice(0, 12)),
+        element('small', report.releasePath + ' at ' + report.app),
+        element('p', 'Runtime pin ' + report.runtime.slice(0, 12) + ' · reader checksum ' + (report.digestMatches ? 'verified' : 'differs from release')),
+        element('p', 'Carry manifest ' + (report.manifestMatches ? 'agrees' : 'differs') + ' · ' + report.declared.release + ' at ' + report.declared.workbench),
+        element('small', report.manifestPath + ' at ' + report.commit.slice(0, 9)),
+        element('h3', 'Replay the carried canvas'),
+        element('p', 'From the site repository, serve the assets recorded in the carry commit.'),
+        element('pre', report.reproduce),
+      );
+      const replay = element('a', 'Open the repeated-rice example');
+      replay.href = 'http://127.0.0.1:4181/?spw=' + encodeURIComponent('pantry{rice, oats, rice, *seed}');
+      body.append(replay, element('p', 'Select each rice node and open Source trace. The first should show args[1].args[0] and the second args[1].args[2].'));
+      carry.dataset.loaded = 'yes';
+    } catch {
+      delete carry.dataset.loaded;
+      body.textContent = 'Could not read the carry or its app checkout. Reopen this report to retry.';
+    }
+  });
+  $('changes-tab').addEventListener('click', () => showChanges());
+  $('compare-tab').addEventListener('click', async () => {
+    showView('compare');
+    await (await import('./compare.js')).openCompare();
+  });
+  $('workbench-tab').addEventListener('click', () => showWorkbench());
+  $('wonder-tab').addEventListener('click', () => {
+    showView('wonders');
+    renderWonders();
+  });
+  for (const [id, event] of [['wonder-search', 'input'], ['wonder-stage', 'change'], ['probe-filter', 'change']]) {
+    $(id).addEventListener(event, () => {
+      wonderLimit = 24;
+      renderWonders();
+    });
+  }
+  $('catalog-tab').addEventListener('click', () => showView('catalog'));
+
+  function render() {
+    const query = $('search').value.trim().toLowerCase();
+    const view = focuses[focus];
+    const unit = focus === 'workers' ? units.find(item => item.id === $('unit').value) : undefined;
+    $('focus-title').textContent = view.label;
+    $('scope-description').textContent = view.description;
+    $('worker-controls').hidden = focus !== 'workers';
+    $('worker-summary').textContent = unit
+      ? [unit.dir, unit.tier && `Serving tier: ${unit.tier}`, unit.script?.length && `Script exceptions: ${unit.script.join(', ')}`].filter(Boolean).join(' · ')
+      : `${units.length} units in the local cluster inventory`;
+    $('worker-next').textContent = unit?.next || 'The local check reads worker configs, carries, and tests.';
+    scopedIndex = new Map([...index].map(([name, refs]) => [name, scopeEvidence(refs, focus, unit)]).filter(([, refs]) => refs.length));
+    const matches = [...scopedIndex].filter(([name]) => name.includes(query))
+      .sort((a, b) => b[1].length - a[1].length);
+    const max = Number($('limit').value);
+    const entries = matches.slice(0, max);
+    if (selected && !entries.some(([name]) => name === selected)) {
+      const current = matches.find(([name]) => name === selected);
+      if (current) entries.splice(max - 1, 1, current);
+      else if (!workspaceStatus) selected = '';
+    }
+    $('status').textContent = workspaceStatus || `${entries.length} shown · ${scopedIndex.size} attributes in this focus · ${index.size} workspace total`;
+    const families = new Map();
+    for (const entry of entries) {
+      const name = entry[0].replace(/^data-spw-/, '');
+      const family = name.replace(/^data-/, '').split('-')[0];
+      if (!families.has(family)) families.set(family, []);
+      families.get(family).push(entry);
+    }
+    const cloud = $('cloud');
+    cloud.replaceChildren();
+    if (!selected && entries.length) {
+      selected = entries[0][0];
+      sourceFilter = entries[0][1].some(ref => ref.write) ? 'write' : 'all';
+      evidenceLimit = 24;
+    }
+    if (!entries.length) cloud.append(element('p', workspaceStatus || 'No matching attribute evidence in this scope.'));
+    // Keep single attributes in the grid. A family heading earns its row when
+    // at least two visible attributes actually belong to it.
+    for (const [family, group] of families) {
+      let parent = cloud;
+      if (group.length > 1) {
+        const section = element('section', undefined, 'family');
+        parent = element('div', undefined, 'members');
+        section.append(element('h3', family), parent);
+        cloud.append(section);
+      }
+      for (const [name, refs] of group) {
+        const button = action(undefined, () => {
+          cloud.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+          button.setAttribute('aria-pressed', 'true');
+          selected = name;
+          evidenceLimit = 24;
+          sourceFilter = refs.some(ref => ref.write) ? 'write' : 'all';
+          details();
+          if (matchMedia('(max-width: 750px)').matches) {
+            $('details').scrollIntoView({ block: 'start' });
+            $('details').querySelector('h2')?.focus({ preventScroll: true });
+          }
+        }, 'member');
+        button.setAttribute('aria-pressed', String(name === selected));
+        button.append(element('strong', name.replace(/^data-spw-/, '')));
+        const composition = element('span', undefined, 'composition');
+        composition.setAttribute('aria-hidden', 'true');
+        const marks = element('span', undefined, 'marks');
+        for (const [type, label] of Object.entries(labels)) {
+          const count = refs.filter(ref => ref.kind === type).length;
+          if (!count) continue;
+          const segment = element('span', undefined, type);
+          segment.style.flexGrow = count;
+          composition.append(segment);
+          marks.append(element('span', `${label} ${count.toLocaleString()}`, type));
+        }
+        button.append(composition, marks);
+        parent.append(button);
+      }
+    }
+    details();
+  }
+  function details() {
+    const box = $('details');
+    box.replaceChildren();
+    box.scrollTop = 0;
+    const refs = scopedIndex.get(selected);
+    if (!refs) {
+      box.textContent = 'Choose an attribute to see where it appears and what writes it.';
+      return;
+    }
+    const writes = refs.filter(ref => ref.write);
+    const header = element('header');
+    const title = element('h2', selected);
+    title.tabIndex = -1;
+    header.append(action('↑ Back to attributes', () => {
+      $('cloud').querySelector('[aria-pressed="true"]')?.focus();
+    }, 'back-to-attributes'), title);
+    header.append(element('p', `${refs.length.toLocaleString()} references across ${new Set(refs.map(ref => ref.path)).size} files · ${writes.length} likely write sites`));
+    const values = new Map();
+    for (const { value } of refs) {
+      if (value !== undefined && value.length <= 80) values.set(value, (values.get(value) || 0) + 1);
+    }
+    if (values.size) {
+      const top = [...values].sort((a, b) => b[1] - a[1]).slice(0, 6);
+      header.append(element('p', 'Frequent literals · ' + top.map(([value, count]) => `${JSON.stringify(value)} ×${count}`).join(' · ')));
+    }
+    const filters = element('div', undefined, 'evidence-filters');
+    filters.setAttribute('role', 'group');
+    filters.setAttribute('aria-label', 'Source evidence');
+    const options = [['write', 'Writes', writes.length], ['all', 'All', refs.length]];
+    for (const [type, label] of Object.entries(labels)) options.push([type, label, refs.filter(ref => ref.kind === type).length]);
+    if (!options.some(([type, , count]) => type === sourceFilter && count)) sourceFilter = 'all';
+    for (const [type, label, count] of options) {
+      if (!count) continue;
+      const button = action(`${label} ${count.toLocaleString()}`, () => {
+        sourceFilter = type;
+        evidenceLimit = 24;
+        details();
+        box.querySelector('[aria-pressed="true"]')?.focus();
+      });
+      button.setAttribute('aria-pressed', String(type === sourceFilter));
+      filters.append(button);
+    }
+    header.append(filters);
+    box.append(header);
+    const visible = refs.filter(ref => sourceFilter === 'all' || (sourceFilter === 'write' ? ref.write : ref.kind === sourceFilter));
+    const priority = ref => ref.write ? -1 : Object.keys(labels).indexOf(ref.kind);
+    visible.sort((a, b) => priority(a) - priority(b));
+    const groups = new Map();
+    for (const item of visible.slice(0, evidenceLimit)) {
+      if (!groups.has(item.path)) {
+        const group = element('section', undefined, 'evidence-file');
+        group.append(element('h3', item.path, item.kind));
+        groups.set(item.path, group);
+        box.append(group);
+      }
+      const row = element('article');
+      const label = `Line ${item.line}`;
+      const location = workspaceFiles.has(item.path) && !files.has(item.path)
+        ? action(label, () => readSource(item.path, item.line), 'source-jump')
+        : element('small', label);
+      row.append(location, element('small', ` ${item.syntax}${item.write ? ' · likely write' : ''}`));
+      const code = element('code');
+      const datasetKey = selected.startsWith('data-') ? selected.slice(5).replace(/-([a-z])/g, (_, char) => char.toUpperCase()) : null;
+      const spellings = [selected, datasetKey].filter(Boolean);
+      const matcher = new RegExp(`(?<![\\w-])(?:${spellings.join('|')})(?![\\w-])`, 'g');
+      let end = 0;
+      for (const match of item.text.matchAll(matcher)) {
+        code.append(item.text.slice(end, match.index), element('mark', match[0]));
+        end = match.index + match[0].length;
+      }
+      code.append(item.text.slice(end));
+      row.append(code);
+      groups.get(item.path).append(row);
+    }
+    if (visible.length > evidenceLimit) {
+      const next = action(`Show more · ${evidenceLimit} of ${visible.length.toLocaleString()}`, () => {
+        const top = box.scrollTop;
+        evidenceLimit += 24;
+        details();
+        box.scrollTop = top;
+        box.querySelector('.evidence-more')?.focus({ preventScroll: true });
+      }, 'evidence-more');
+      box.append(next);
+    }
+  }
+  $('folder').addEventListener('change', event => load(event.target.files, true));
+  $('extra').addEventListener('change', event => load(event.target.files, false));
+  $('search').addEventListener('input', render);
+  $('unit').addEventListener('change', () => {
+    preferredUnit = '';
+    render();
+  });
+  $('limit').addEventListener('change', render);
+})();
+
+const questExample = document.querySelector('#quest-occurrence');
+questExample.addEventListener('toggle', async () => {
+  const reading = questExample.querySelector('.quest-reading');
+  if (!questExample.open || reading.dataset.loaded) return;
+  reading.dataset.loaded = 'pending';
+  reading.textContent = 'Reading the Quest commit…';
+  try {
+    const [response, { occurrenceTrace }] = await Promise.all([
+      fetch('/quest-occurrence.json'), import('./occurrence-trace.js'),
+    ]);
+    if (!response.ok) throw Error();
+    const example = await response.json();
+    const citation = document.createElement('p');
+    citation.textContent = example.commit.slice(0, 9) + ' · ' + example.path +
+      ' · parent line ' + example.lines[0] + ' → commit line ' + example.lines[1];
+    reading.replaceChildren(citation, occurrenceTrace(example.sides, { indices: example.indices }));
+    reading.dataset.loaded = 'ready';
+  } catch {
+    delete reading.dataset.loaded;
+    reading.textContent = 'Could not read the Quest example. Close and reopen to retry.';
+  }
+});
+if (location.hash === '#quest-occurrence') questExample.open = true;

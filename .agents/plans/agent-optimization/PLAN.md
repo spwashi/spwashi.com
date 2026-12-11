@@ -25,6 +25,7 @@ diaries here.
 - Pre-2026-09-06 contributions: `.agents/plans/archive/2026-09-06-agent-optimization-diary.md`
 - Verified misses: `.agents/MEMORY.md`
 - The block: `npm run check:agents` (tracked adapters + always-on word budgets)
+- Local attribute review: `npm run dev:attribute-cloud` follows investigations into Git patches, authored link trails, harvested Wonders, and the Spw reader. The local Factshift projection experiment compares reader completion with unread regions actually drawn. The full attribute index is fetched on demand and reads worker serving metadata from `workers/cluster.json`.
 
 Written rules are suggestions. A failing `check:agents` is not.
 Do not apply AI onto a 12k PLAN as if that were the process.

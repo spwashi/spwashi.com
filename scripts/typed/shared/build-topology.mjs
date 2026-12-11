@@ -77,6 +77,8 @@ export const VALIDATION_IGNORED_PREFIXES = [
     'design/experiments/symphony/',
     // Worker assets and local app checkouts are validated by check:workers, not as site routes.
     'workers/',
+    // Local instruments (npm run dev:attribute-cloud) are pages for the workspace, never site routes.
+    'scripts/attribute-cloud/',
 ];
 export const IMAGE_EXTENSIONS = [
     '.avif',
