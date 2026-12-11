@@ -17,14 +17,14 @@ Slots stand alone ((rehearsal), {a, b}), reorder ((live)stream{a, b}), and nest 
     garden[weekly]{beds, compost}(saturday)<plot>
     garden[weekly]{beds, seedlings}(saturday)<plot>
 
-A mark goes right before a word, with no space after it, and gives the word its force. The twelve come in six pairs, so a mark answers an either-or, and a line that uses one half of a pair leaves the other open:
+A mark goes right before a word, with no space, and gives the word its force. The twelve come in six pairs, so a mark answers an either-or, and a line that uses one half of a pair leaves the other open. Each mark's picture, in parentheses, anchors a line asked for as an image or a scene:
 
-- ~ potential, @ perspective: held open, or seen by someone? Hold an open path without taking it yet. Situate who is looking and from where. ~> makes parts a path; name@ credits a reading to that name.
-- ? wonder, ! action: asked, or done? Open a testable question or gate. Commit a move so its consequence shows. A ? reads as open until a !probe says what would answer it.
-- # vibration, . ground: named, or grounded? Address or tag a structure across files. Settle to the local baseline or path. #>name gives a line an address that ~"./file.spw#name" cites.
-- ^ ascension, & subject: lifted whole, or bound together? Lift parts into one inspectable whole. Bind parallel streams onto one focus. ^seed[Template]{...} lifts its fields into a card.
-- * value, $ substrate: worth, or cost? Mark what carries concrete worth here. Expose the medium: time, cost, memory, care. *[verify] is where a change record shows its check.
-- = configuration, % measure: set, or measured? Pin a named parameter or invariant. Measure, weight, or compare across a scale. name = "value" binds a name other lines read.
+- ~ potential (latent wave), @ perspective (observer origin): held open, or seen by someone? Hold an open path without taking it yet. Situate who is looking and from where. ~> makes parts a path; name@ credits a reading to that name.
+- ? wonder (open aperture), ! action (kinetic impulse): asked, or done? Open a testable question or gate. Commit a move so its consequence shows. A ? reads as open until a !probe says what would answer it.
+- # vibration (harmonic address), . ground (noble baseline): named, or grounded? Address or tag a structure across files. Settle to the local baseline or path. #>name gives a line an address that ~"./file.spw#name" cites.
+- ^ ascension (vertical synthesis), & subject (covalent bond): lifted whole, or bound together? Lift parts into one inspectable whole. Bind parallel streams onto one focus. ^seed[Template]{...} lifts its fields into a card.
+- * value (precipitated mass), $ substrate (carrier medium): worth, or cost? Mark what carries concrete worth here. Expose the medium: time, cost, memory, care. *[verify] is where a change record shows its check.
+- = configuration (fixed coordinate), % measure (scalar gradient): set, or measured? Pin a named parameter or invariant. Measure, weight, or compare across a scale. name = "value" binds a name other lines read.
 
 Four particles mark a line's place: #>name (deixis) points to a file or block, #:kind (case) classes its layer, #!intent (mood) marks its stance, and ~#aspect (aspect) holds an expectation (~#expect: "..."). Unquoted words in brackets key a schema frame with field: "value" slots (^seed[Session], #[episode]); quoted text holds a free title (^seed["porch notes"], ?["a question?"]). A join between two lines takes spaces (a ~ b), and >>[date] kind — note opens a stream entry.
 
@@ -43,7 +43,7 @@ An argument is a path, so a reply can question one link of it and leave the rest
       !probe{ "compare how fast remote and office juniors are promoted" }
     }
 
-The open partner is often the reply: a * worth with no $ cost, a ? with no !probe, a = setting with nothing % measured against it. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (https://spw.quest/?example=debate runs one to repair). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
+The open partner is often the reply: a * worth with no $ cost, a ? with no !probe, a = setting with nothing % measured against it. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (https://spw.quest/files/debate.spw repairs one). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
 
     tomatoes[planted]{seedlings, frost}(tonight)<post>
     *says = "planted today, and a frost is due"
@@ -84,27 +84,27 @@ A word<change> says what happened, what changed, and how it was checked:
       *[verify]{ all four beds came through the next frost }
     }
 
-Facts about a word come from the Card address below. A revision edits inside a slot and keeps the marks and braces, so the parse holds. Lines travel: pasted on spwashi.com they open as cards (or as a tree at /tools/spw-parser/), on factshift.center they lay out as a canvas (?spw= line, #spw64= script), and on texture.website they compose materials (/{material}.spw).
+Facts about a word come from the Card address below. A revision edits inside a slot and keeps the marks and braces, so the parse holds. Lines travel: pasted on spwashi.com they open as cards, on factshift.center they lay out as a canvas (?spw= line, #spw64= script), and on texture.website they compose materials (/{material}.spw).
 
 ## Addresses
 
 Each address answers a fetch with text, or a page that reads with no script; At rest and Canvas draw for a person.
 
-- [Card](https://spw.quest/card.txt?line=rpgwednesday%3Ccard%3E): You hold a line and want what the site holds for its word before answering it. line: one line, 200 characters. /card unfurls the same as a link card, and so does spw.quest/ followed by the line. Example: line = rpgwednesday<card>.
+- [Card](https://spw.quest/card.txt?line=rpgwednesday%3Ccard%3E): You hold a line and want what the site holds for its word before answering it. line: one line, 200 characters. /card unfurls it as a link card. Example: line = rpgwednesday<card>.
 - [Pivot](https://spw.quest/pivot.txt?line=home%5Bhook%5D%7Bsoftware.art%7D): You hold one line and want the lines one change away from it, grouped by the slot each turns. line: one line, 200 characters, or s: a shelf id. /pivot is the page. Example: line = home[hook]{software.art}.
 - [Find](https://spw.quest/specimens.txt?q=recipe%5B*%5D): You want the lines on spwashi.com with some shape: one word through other lenses, one lens on other words. q: slots to match, with * for any value. /specimens is the page. Example: q = recipe[*].
 - [Compare](https://spw.quest/specimens.txt?a=h-capsule&b=h-induct_join): You hold two shelf lines and want the slots they share and the slot where they part. a, b: shelf ids, as Find prints them. Example: a = h-capsule, b = h-induct_join.
-- [Take apart](https://spw.quest/build?script=~door%5Bajar%5D%7Bhinge%7D): You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines. script: up to 1800 characters in an address. line: which of its lines to take apart, counted from 1. Example: script = ~door[ajar]{hinge}.
+- [Take apart](https://spw.quest/build?script=~door%5Bajar%5D%7Bhinge%7D): You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines. script: up to 1800 characters. line: which of its lines to take apart, counted from 1. Example: script = ~door[ajar]{hinge}.
 - [Read a file](https://spw.quest/files/record.spw): You want a whole example file: a log, a record, or a question with a probe. In place of record, a file's id, as https://spw.quest/forms/ lists them: debate, perspectives, question, record or kept-encounters. /?example=record reads it as a page.
 - [Check a line](https://spw.quest/read?step=act&line=~door): You are learning one mark and want a line checked against its panel's rule. step: write, act, hold, name, point, ask or grow. line: up to 400 characters. Example: step = act, line = ~door.
 - [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line drawn as bodies at rest, with the laws that placed them. line: one line. Example: line = home[hook]{software.art}.
-- [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line laid out as a force-directed canvas on factshift.center. line: up to 400 characters, or s: a shelf id. Answers with a redirect. Example: line = home[hook]{software.art}.
+- [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line as a force-directed canvas. line: up to 400 characters, or s: a shelf id. Answers with a redirect. Example: line = home[hook]{software.art}.
 
 ## Reference
 
-- [Marks and braces](https://spw.quest/#operators): each mark and brace pair, what it reads as, and what the runtime does with it.
+- [Marks and braces](https://spw.quest/#operators): each mark and brace, what it reads as, and what the runtime does with it.
 - [Constructs](https://spw.quest/constructs): the shapes a line takes, each with a pressed example.
-- [specimens.json](https://spw.quest/specimens.json): every line on the shelf, where it comes from and its note, in one file.
+- [specimens.json](https://spw.quest/specimens.json): every line on the shelf, where it comes from and its note.
 - [Dated parser builds](https://spw.quest/parser/): the parser as a file to load on your own page.
 
 ## Optional

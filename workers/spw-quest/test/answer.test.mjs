@@ -29,6 +29,8 @@ test('every mark is taught in its pair, under the name the guide gives it, with 
     assert.ok(op.plain && partner.plain, `${op.name} and ${partner.name} have plain words`);
     assert.ok(ANSWER_GIST.includes(`${op.sigil} ${op.plain} / ${partner.sigil} ${partner.plain}`), op.name);
     assert.ok(PAIR_DOES[op.sigil], `${op.name}: what a tool does`);
+    // Each mark's valence is its picture: an anchor for a line asked for as an image or a scene.
+    for (const mark of [op, partner]) assert.ok(PAIR_LINES.some((line) => line.includes(`${mark.sigil} ${mark.name} (${mark.valence})`)), `${mark.name}: its picture`);
   }
 });
 

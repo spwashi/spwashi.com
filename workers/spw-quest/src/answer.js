@@ -44,9 +44,13 @@ export const PAIR_DOES = Object.freeze({
   "=": "name = \"value\" binds a name other lines read.",
 });
 
-/** The six pairs as /llms.txt lists them: each pair's either-or, both clauses, and what a tool does. */
+/**
+ * The six pairs as /llms.txt lists them: each mark with its picture (its valence:
+ * open aperture, kinetic impulse), the pair's either-or, both clauses, and what a
+ * tool does. The pictures are anchors for a line asked for as an image or a scene.
+ */
 export const PAIR_LINES = Object.freeze(SIGIL_PAIRS.map(([op, partner]) =>
-  `- ${op.sigil} ${op.name}, ${partner.sigil} ${partner.name}: ${pairAsks(op, partner)} ${op.cue} ${partner.cue} ${PAIR_DOES[op.sigil]}`));
+  `- ${op.sigil} ${op.name} (${op.valence}), ${partner.sigil} ${partner.name} (${partner.valence}): ${pairAsks(op, partner)} ${op.cue} ${partner.cue} ${PAIR_DOES[op.sigil]}`));
 
 const SLOT_OF = Object.fromEntries(CONTAINERS.map((brace) => [brace.name, brace.question.charAt(0).toLowerCase() + brace.question.slice(1)]));
 
@@ -138,7 +142,7 @@ Slots stand alone ((rehearsal), {a, b}), reorder ((live)stream{a, b}), and nest 
 
 ${indented(ANSWER_EXAMPLES.turn)}
 
-A mark goes right before a word, with no space after it, and gives the word its force. The twelve come in six pairs, so a mark answers an either-or, and a line that uses one half of a pair leaves the other open:
+A mark goes right before a word, with no space, and gives the word its force. The twelve come in six pairs, so a mark answers an either-or, and a line that uses one half of a pair leaves the other open. Each mark's picture, in parentheses, anchors a line asked for as an image or a scene:
 
 ${PAIR_LINES.join("\n")}
 
@@ -152,7 +156,7 @@ An argument is a path, so a reply can question one link of it and leave the rest
 
 ${indented(ANSWER_EXAMPLES.link)}
 
-The open partner is often the reply: a * worth with no $ cost, a ? with no !probe, a = setting with nothing % measured against it. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (${ORIGIN}/?example=debate runs one to repair). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
+The open partner is often the reply: a * worth with no $ cost, a ? with no !probe, a = setting with nothing % measured against it. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (${ORIGIN}/files/debate.spw repairs one). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
 
 ${indented(ANSWER_EXAMPLES.other)}
 
@@ -174,7 +178,7 @@ A word<change> says what happened, what changed, and how it was checked:
 
 ${indented(ANSWER_EXAMPLES.change)}
 
-Facts about a word come from the Card address below. A revision edits inside a slot and keeps the marks and braces, so the parse holds. Lines travel: pasted on spwashi.com they open as cards (or as a tree at /tools/spw-parser/), on factshift.center they lay out as a canvas (?spw= line, #spw64= script), and on texture.website they compose materials (/{material}.spw).`;
+Facts about a word come from the Card address below. A revision edits inside a slot and keeps the marks and braces, so the parse holds. Lines travel: pasted on spwashi.com they open as cards, on factshift.center they lay out as a canvas (?spw= line, #spw64= script), and on texture.website they compose materials (/{material}.spw).`;
 
 const compact = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
