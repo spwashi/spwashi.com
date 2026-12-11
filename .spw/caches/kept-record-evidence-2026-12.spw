@@ -1,0 +1,47 @@
+# Kept-record evidence — what the provisional care arc taught, for the workbench's kept-record contract
+
+#>kept_record_evidence
+#:operation #!audit
+#:fixity #!tending
+#:layer #!pragmatics
+claim = `Keeping is not holding: a working set that trims cannot be where deliberately kept material lives.`
+evidence = `public/js/modules/services/care-arc.js; public/js/modules/services/care-handle.js; scripts/tests/care-arc.test.mjs; dc10d86bd`
+status = `evidence, not doctrine: spwashi.care-arc/0 is provisional and is not the kept-record schema`
+owner = `spw-workbench owns the record vocabulary and its .spw serialization; each host owns the visitor's retained state`
+next = `contract the kept record in the workbench; the site consumes a pinned release and retires spwashi.care-arc/0`
+
+^"observed"{
+  trim = `the cauldron keeps the last six; seven unrelated gatherings erased a care handle kept only there`
+  mirror_replay = `a kept handle mirrored into the cauldron was read back as a second record on every load until migration ran only while no record existed; a forgotten or corrected step could return the same way`
+  leak = `Home's seat lines print cauldron words on the homepage; a kept care handle would have appeared there unasked`
+  disclosure = `the field-composition dialog listed every ingredient; opening it to compose is not asking to show private material, least of all on a stream`
+  tabs = `every change re-reads storage before writing, so an older tab adds without restoring what a newer tab forgot; a storage event refreshes the shown list`
+  unreadable = `a record that cannot be parsed is never overwritten; clearing on purpose is the one write allowed`
+  same_text = `the same handle kept twice is two encounters; text equality says nothing about encounter identity`
+}
+
+^"decisions"{
+  encounter_id = `opaque, minted by the originating host, stable; the schema states validity and stability, not how it is made`
+  source = `exact text, kept whether or not a reader understands it`
+  reading = `optional and versioned: language release, dialect, reading contract`
+  fingerprint = `optional, versioned evidence of form with coverage or completeness; never encounter identity`
+  equivalence = `deferred; textual, lexical, structural and semantic equivalence stay distinct questions`
+  provenance = `a small standard core (site, route, slot, acquisition) with host extensions`
+  sharing = `in the record, conservative by default; exporters honor it`
+  correction = `keeps encounter identity; previous private text need not survive`
+  serialization = `lossless .spw, invoked on purpose, with explicit import and export`
+}
+
+^"retention_by_kind"{
+  care_reflection = `revisable; previous private text need not survive`
+  quest_walk = `accumulative, with deliberate removal`
+  authored_notebook = `revisable, history optional`
+  publication_edition = `versioned`
+  engineering_receipt = `historical and auditable`
+  working_ingredient = `replaceable`
+}
+
+^"consequences"{
+  separate = `retain, reveal, insert, export, submit and publish are separate consequences; permission for one is not permission for the next`
+  operations = `meet, hold, gather, keep, correct, carry, let go: candidate operations for instruments, not new Spw operators or storage APIs`
+}

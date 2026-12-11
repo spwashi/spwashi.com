@@ -18,6 +18,18 @@ export function planInsertion(value, text, start, end, mode, maxLength = -1) {
   return { next, from, to, inserted, caret: from + inserted.length, fits: maxLength < 0 || next.length <= maxLength };
 }
 
+/**
+ * What the dialog offers. Private ingredients (a kept care handle) stay out
+ * unless the person asks to see them in this dialog; opening it to compose is
+ * not asking to expose them, least of all on a stream. Showing is not
+ * inserting, and neither is sending or saving.
+ */
+export function pickableIngredients(all = [], { reveal = false } = {}) {
+  const usable = all.filter((item) => item && ingredientText(item));
+  const hidden = usable.filter((item) => item.private).length;
+  return { shown: reveal ? usable : usable.filter((item) => !item.private), hidden };
+}
+
 export function ingredientText(ingredient, format = 'words') {
   const candidates = format === 'expression'
     ? [ingredient.expression, ingredient.label, ingredient.text]
@@ -46,12 +58,16 @@ export function mount(ctxOrRoot, rootArg) {
     <p class="spw-field-destination"></p>
     <p>Choose a gathered fragment and review it here. This does not add your writing to the cauldron. Your form keeps its usual save behavior.</p>
     <label>Gathered fragment <select class="spw-field-source"></select></label>
+    <label class="spw-field-private" hidden><input type="checkbox"> Show private material here (<span></span>). Showing does not insert, send, or save it.</label>
     <label>Use as <select class="spw-field-format"><option value="words">Words</option><option value="expression">Spw expression</option></select></label>
     <label>Preview <textarea class="spw-field-preview" rows="5" readonly></textarea></label>
     <p class="spw-field-message" role="status"></p>
     <div class="spw-field-actions"><button type="button" class="spw-chip">Insert at cursor</button><button type="button" class="spw-chip">Append</button><button type="button" class="spw-chip">Cancel</button></div>`;
   document.body.append(dialog);
   const source = dialog.querySelector('.spw-field-source');
+  const privateToggle = dialog.querySelector('.spw-field-private');
+  const revealBox = privateToggle.querySelector('input');
+  let gathered = [];
   const format = dialog.querySelector('.spw-field-format');
   const preview = dialog.querySelector('.spw-field-preview');
   const message = dialog.querySelector('.spw-field-message');
@@ -81,12 +97,24 @@ export function mount(ctxOrRoot, rootArg) {
     rememberSelection();
     syncTools();
   };
+  function fillSource() {
+    const { shown, hidden } = pickableIngredients(gathered, { reveal: revealBox.checked });
+    ingredients = shown;
+    source.replaceChildren();
+    ingredients.forEach((item, index) => source.add(new Option(`${item.private ? 'private · ' : ''}${ingredientText(item).slice(0, 100)}`, String(index))));
+    source.disabled = !ingredients.length;
+    privateToggle.hidden = hidden === 0;
+    privateToggle.querySelector('span').textContent = `${hidden}`;
+  }
   const updatePreview = () => {
     preview.value = ingredientText(ingredients[Number(source.value)] || {}, format.value);
     const empty = !preview.value;
     insertButton.disabled = empty;
     appendButton.disabled = empty;
-    message.textContent = empty ? 'Your cauldron has no usable fragments yet. Gather a page fragment with the cauldron, then return to this field.' : '';
+    const onlyPrivate = empty && !privateToggle.hidden && !revealBox.checked;
+    message.textContent = !empty ? '' : onlyPrivate
+      ? 'Only private material is in your cauldron. Show it above if you mean to use it.'
+      : 'Your cauldron has no usable fragments yet. Gather a page fragment with the cauldron, then return to this field.';
   };
   // Listen on document rather than only the module root: visible modules are
   // mounted after the field may already hold focus, and form builders can move
@@ -116,10 +144,9 @@ export function mount(ctxOrRoot, rootArg) {
     try {
       const { getCauldron } = await import('/public/js/semantic/cauldron/storage.js');
       if (abort.signal.aborted || target !== field || !field.isConnected || !canCompose(field)) return;
-      ingredients = getCauldron().filter(item => ingredientText(item));
-      source.replaceChildren();
-      ingredients.forEach((item, index) => source.add(new Option(ingredientText(item).slice(0, 100), String(index))));
-      source.disabled = !ingredients.length;
+      gathered = getCauldron();
+      revealBox.checked = false;
+      fillSource();
       format.value = 'words';
       dialog.querySelector('.spw-field-destination').textContent = `For: ${field.labels?.[0]?.textContent.trim() || field.getAttribute('aria-label') || field.placeholder || 'this field'}`;
       insertButton.textContent = selection.start !== selection.end ? 'Replace selected text' : 'Insert at cursor';
@@ -133,6 +160,7 @@ export function mount(ctxOrRoot, rootArg) {
     }
   });
   on(source, 'change', updatePreview);
+  on(revealBox, 'change', () => { fillSource(); updatePreview(); });
   on(format, 'change', updatePreview);
   const close = () => { dialog.close(); if (target?.isConnected) target.focus({ preventScroll: true }); };
   on(cancelButton, 'click', close);

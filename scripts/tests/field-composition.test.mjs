@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planInsertion, ingredientText, canCompose } from '../../public/js/interface/field-composition.js';
+import { planInsertion, ingredientText, canCompose, pickableIngredients } from '../../public/js/interface/field-composition.js';
 
 test('cauldron insertion preserves text outside the chosen range', () => {
   assert.equal(planInsertion('one two three', 'garden', 4, 7, 'insert').next, 'one garden three');
@@ -27,4 +27,17 @@ test('credential, readonly, disabled and private overlay fields are excluded', (
   assert.equal(canCompose(field({ readOnly: true })), false);
   assert.equal(canCompose(field({ matches: () => true })), false);
   assert.equal(canCompose(field({ closest: () => ({}) })), false);
+});
+
+test('private ingredients stay out of the field dialog until the person shows them', () => {
+  const all = [
+    { expression: '#>garden', label: 'garden' },
+    { expression: '?tired[notice]<myself>', label: 'Note to self: I feel tired.', private: true },
+  ];
+  const hidden = pickableIngredients(all);
+  assert.deepEqual(hidden.shown.map((i) => i.expression), ['#>garden']);
+  assert.equal(hidden.hidden, 1);
+  const shown = pickableIngredients(all, { reveal: true });
+  assert.deepEqual(shown.shown.map((i) => i.expression), ['#>garden', '?tired[notice]<myself>']);
+  assert.deepEqual(pickableIngredients([]), { shown: [], hidden: 0 });
 });

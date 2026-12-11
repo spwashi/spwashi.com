@@ -115,21 +115,31 @@ export function createCareArc({ storage, now = () => Date.now() } = {}) {
       : r)));
   }
 
-  /** Forget every step. Allowed even when the record cannot be read. */
+  /**
+   * Forget every step. Allowed even when the record cannot be read. An empty
+   * record stays behind, so a later load does not carry old handles back in.
+   */
   function clear() {
     const s = store();
     if (!s) return { ok: false, reason: 'unavailable', records: [] };
+    const empty = write([]);
+    if (empty.ok) return { ok: true, records: [] };
     try { s.removeItem(CARE_ARC_KEY); return { ok: true, records: [] }; } catch { return { ok: false, reason: 'unwritable', records: read().records }; }
   }
 
   /**
-   * Bring care handles that were kept into the cauldron (before this record
-   * existed) into the arc. Idempotent: an entry already carried over is
-   * recognised by its id, which is derived from its source and time.
+   * Bring care handles that were kept into the cauldron before this record
+   * existed into the arc, once. Once the record exists, a care entry in the
+   * cauldron is only a working copy of a kept step, so it is never read back:
+   * a forgotten or corrected step cannot return from there. Within one run,
+   * ids made from source and time keep a retried migration from doubling.
    */
   function migrate() {
     const s = store();
     if (!s) return { ok: false, added: 0, reason: 'unavailable' };
+    try {
+      if (s.getItem(CARE_ARC_KEY) !== null) return { ok: true, added: 0 };
+    } catch { return { ok: false, added: 0, reason: 'unavailable' }; }
     let ingredients = [];
     try { ingredients = JSON.parse(s.getItem(CAULDRON_KEY) || '[]'); } catch { return { ok: true, added: 0 }; }
     if (!Array.isArray(ingredients)) return { ok: true, added: 0 };

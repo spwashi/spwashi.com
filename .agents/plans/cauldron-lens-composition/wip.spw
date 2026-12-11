@@ -12,6 +12,7 @@
 @still_recipes: ~"../../../scripts/lib/viewport-still-recipes.mjs"
 @cauldron_chrome: ~"../../../public/js/interface/cauldron/chrome.js"
 @live_expression: ~"../../../public/js/interface/cauldron/live-expression.js"
+@kept_record_evidence: ~"../../../.spw/caches/kept-record-evidence-2026-12.spw"
 
 operation = "cache"
 fixity = "tending"
@@ -23,6 +24,7 @@ fixity = "tending"
  >>[2026-11-06 12:50] plan — PLAN.md's 2026-09 and 2026-10 narratives collapsed into two Landed lines with their rules kept; the "sigils with readable verbs" rule is marked superseded by spellcraft-authoring's operators-not-verbs section; the owner claim now names composition.js and a real falsification. Next: the after receipt (ungated), then the lens-slot proposal (a look).
  >>[2026-11-06 12:52] probe — wonder_cauldron_lens_composition_lens_slot: live-expression.js names no lens or mode; composition.js reads #cauldron-page-lens (:726), html's spwActiveLensMode (:1501) and calls requestLensMode with source 'cauldron' (:755). The lens shapes the mix but has no token in the line the reader watches.
  >>[2026-11-27 07:25] align — anchored the ground-up Spw-native cauldron register (op cauldron[lens]{parts}<projection>, spw-cms-mirrors-cauldron-2026-11.spw#cauldron_ground_up_redesign) to follow immediately after the active multi-lens CMS/copy refactor pass across Home, Recipes, and Spw routes.
+ >>[2026-12-10 18:00] audit — keeping is not holding: a kept care handle now lives in its own provisional record (care-arc.js, spwashi.care-arc/0, dc10d86bd) and the cauldron stays a working set of six. Private ingredients stay off Home's seat lines and out of the field dialog until shown. What it taught, and the creator's decisions for the workbench's kept record, are in .spw/caches/kept-record-evidence-2026-12.spw; the contract belongs to the workbench, not this plan.
 }
 
 ^"open"{

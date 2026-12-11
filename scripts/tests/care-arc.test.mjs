@@ -64,9 +64,9 @@ describe('care arc', () => {
       ]),
     });
     const arc = createCareArc({ storage, now: clock(100) });
-    arc.keep({ source: '~held[hold]<myself>' });
     assert.equal(arc.migrate().added, 2);
     assert.equal(arc.migrate().added, 0);
+    arc.keep({ source: '~held[hold]<myself>' });
     assert.equal(createCareArc({ storage }).migrate().added, 0);
     const { records } = arc.read();
     assert.deepEqual(records.map((r) => r.source), ['?unsure[notice]<myself>', '.rested[rest]<myself>', '~held[hold]<myself>']);
@@ -92,7 +92,7 @@ describe('care arc', () => {
     assert.equal(arc.keep({ source: '?unsure[notice]<myself>' }).ok, false);
     assert.equal(storage.getItem(CARE_ARC_KEY), '{not json');
     assert.equal(arc.clear().ok, true);
-    assert.equal(storage.getItem(CARE_ARC_KEY), null);
+    assert.deepEqual(arc.read(), { ok: true, records: [] });
   });
 
   it('says when storage is unavailable', () => {
@@ -123,5 +123,62 @@ describe('care arc', () => {
     for (const word of ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'postMessage', 'BroadcastChannel', 'WebSocket']) {
       assert.equal(source.includes(word), false, word);
     }
+  });
+
+  describe('replay and other tabs', () => {
+    const legacy = () => memoryStorage({
+      'spw-cauldron': JSON.stringify([{ expression: '?unsure[notice]<myself>', origin: CARE_ORIGIN, capturedAt: 50 }]),
+    });
+
+    it('does not read a kept handle back from its cauldron copy after a reload', () => {
+      const storage = memoryStorage();
+      createCareArc({ storage, now: clock() }).keep({ source: '?unsure[notice]<myself>' });
+      // The page also puts a working copy in the cauldron.
+      storage.setItem('spw-cauldron', JSON.stringify([{ expression: '?unsure[notice]<myself>', origin: CARE_ORIGIN, capturedAt: 9999 }]));
+      const reloaded = createCareArc({ storage });
+      assert.equal(reloaded.migrate().added, 0);
+      assert.equal(reloaded.read().records.length, 1);
+    });
+
+    it('does not bring back a forgotten migrated step while its old cauldron entry remains', () => {
+      const storage = legacy();
+      const arc = createCareArc({ storage, now: clock(100) });
+      arc.migrate();
+      arc.forget(arc.read().records[0].id);
+      assert.equal(createCareArc({ storage }).migrate().added, 0);
+      assert.deepEqual(createCareArc({ storage }).read().records, []);
+    });
+
+    it('does not bring back the old form of a corrected migrated step', () => {
+      const storage = legacy();
+      const arc = createCareArc({ storage, now: clock(100) });
+      arc.migrate();
+      arc.correct(arc.read().records[0].id, { source: '?unsure[notice]{steady}<myself>' });
+      assert.equal(createCareArc({ storage }).migrate().added, 0);
+      assert.deepEqual(createCareArc({ storage }).read().records.map((r) => r.source), ['?unsure[notice]{steady}<myself>']);
+    });
+
+    it('does not bring anything back after .let go', () => {
+      const storage = legacy();
+      const arc = createCareArc({ storage, now: clock(100) });
+      arc.migrate();
+      arc.clear();
+      assert.equal(createCareArc({ storage }).migrate().added, 0);
+      assert.deepEqual(createCareArc({ storage }).read().records, []);
+    });
+
+    it('lets an older tab add without restoring what a newer tab forgot', () => {
+      const storage = memoryStorage();
+      const older = createCareArc({ storage, now: clock(100) });
+      const newer = createCareArc({ storage, now: clock(200) });
+      const x = older.keep({ source: '?x[notice]<myself>' }).record;
+      newer.keep({ source: '?y[notice]<myself>' });
+      newer.forget(x.id);
+      older.keep({ source: '?z[notice]<myself>' });
+      assert.deepEqual(newer.read().records.map((r) => r.source), ['?y[notice]<myself>', '?z[notice]<myself>']);
+      // Forgetting something another tab already forgot changes nothing else.
+      assert.equal(older.forget(x.id).ok, true);
+      assert.equal(newer.read().records.length, 2);
+    });
   });
 });

@@ -85,7 +85,7 @@ export function composeCareHandle(choice = {}) {
   return { prefix: practice.prefix, operator: practice.operator, practice: practiceId, witness: witnessId, expression, sentence, name };
 }
 
-import { CARE_ORIGIN, createCareArc } from './care-arc.js';
+import { CARE_ARC_KEY, CARE_ORIGIN, createCareArc } from './care-arc.js';
 
 export { CARE_ORIGIN };
 const DECK_SIZE = 9;
@@ -339,6 +339,12 @@ export function initCareHandle(ctx = {}) {
   if (arc.box) {
     ledger.migrate();
     showArc();
+    // Another tab kept, corrected or let go: show what is stored now. Every
+    // change re-reads storage before writing, so a stale tab never writes
+    // back an older list.
+    globalThis.addEventListener?.('storage', (event) => {
+      if (event.key === null || event.key === CARE_ARC_KEY) showArc();
+    }, { signal });
   }
   return () => abort.abort();
 }
