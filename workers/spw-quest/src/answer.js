@@ -14,7 +14,7 @@ import { socialImage } from "../../lib/http.js";
 import { escapeHtml, layout } from "../../lib/shell.js";
 import { CARD_CSS, cardLink, questCard } from "./cards.js";
 import { EXAMPLES } from "./examples.js";
-import { OPERATORS } from "./guide.js";
+import { CONTAINERS, OPERATORS, SIGIL_PAIRS, pairAsks } from "./guide.js";
 import { PAGE_CSS, QUEST_HEAD, masthead } from "./page.js";
 import { PAPER_CSS } from "./paper.js";
 import { PIVOT_LIMIT } from "./pivot.js";
@@ -27,6 +27,28 @@ const ORIGIN = "https://spw.quest";
 export const MARK_SAYS = Object.freeze(
   OPERATORS.map(({ sigil, name, cue }) => Object.freeze([sigil, name, cue])),
 );
+
+/**
+ * What a tool does with one half of each pair, keyed by the pair's first mark
+ * (guide.js SIGIL_PAIRS). Only what is built: the wonder check holds a question
+ * to its probe, the episode check looks for [verify], a #>name is what a
+ * citation reaches, a known ^seed template opens as a card, a binding is read
+ * downstream, and ~> and name@ are read as a path and a credited reading.
+ */
+export const PAIR_DOES = Object.freeze({
+  "~": "~> makes parts a path; name@ credits a reading to that name.",
+  "?": "A ? reads as open until a !probe says what would answer it.",
+  "#": "#>name gives a line an address that ~\"./file.spw#name\" cites.",
+  "^": "^seed[Template]{...} lifts its fields into a card.",
+  "*": "*[verify] is where a change record shows its check.",
+  "=": "name = \"value\" binds a name other lines read.",
+});
+
+/** The six pairs as /llms.txt lists them: each pair's either-or, both clauses, and what a tool does. */
+export const PAIR_LINES = Object.freeze(SIGIL_PAIRS.map(([op, partner]) =>
+  `- ${op.sigil} ${op.name}, ${partner.sigil} ${partner.name}: ${pairAsks(op, partner)} ${op.cue} ${partner.cue} ${PAIR_DOES[op.sigil]}`));
+
+const SLOT_OF = Object.fromEntries(CONTAINERS.map((brace) => [brace.name, brace.question.charAt(0).toLowerCase() + brace.question.slice(1)]));
 
 /** One worked answer of each kind. Written about a garden so a reader copies the form and not the facts. */
 export const ANSWER_EXAMPLES = Object.freeze({
@@ -52,11 +74,6 @@ export const ANSWER_EXAMPLES = Object.freeze({
   ![change]{ every bed is covered before dusk in November }
   *[verify]{ all four beds came through the next frost }
 }`,
-  titled: `^seed["porch notes"]{
-  #>opening
-  #:notes #!draft
-  ~#expect: "keep what changes when one slot turns"
-}`,
   other: `tomatoes[planted]{seedlings, frost}(tonight)<post>
 *says = "planted today, and a frost is due"`,
   turn: `garden[weekly]{beds, compost}(saturday)<plot>
@@ -65,6 +82,10 @@ garden[weekly]{beds, seedlings}(saturday)<plot>`,
 ben@[isolating]{focus, quiet}(home)<remote_work>
 ?["is the quiet chosen or imposed?"]{
   !probe{ "ask each which week they would repeat" }
+}`,
+  link: `remote_work{hallway_talk ~> mentoring ~> growth}<claim>
+?["does less mentoring slow growth?"]{
+  !probe{ "compare how fast remote and office juniors are promoted" }
 }`,
 });
 
@@ -76,20 +97,23 @@ const indented = (text) => text.split("\n").map((line) => `    ${line}`).join("\
  * and robots.txt keeps them off a line's own address, so the front page and the
  * card carry this, and answerBrief, where they land.
  */
-export const ANSWER_GIST = "Spw writes a reading as plain text: subject[stance]{parts}(scene)<kind>. Readings of one thing fill the same slots, so the slot that differs names the difference, and a speaker's reading puts @ after the name. The whole form: spw.quest/llms.txt";
+export const ANSWER_GIST = `Spw writes a reading as plain text: subject[stance]{parts}(scene)<kind>. A mark gives a word its force, in six pairs: ${SIGIL_PAIRS.map(([op, partner]) => `${op.sigil} ${op.plain} / ${partner.sigil} ${partner.plain}`).join(", ")}. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt`;
 
 export const ANSWER_BRIEF_CSS = `.answer-brief pre { margin: .5rem 0; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: .86rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-    .answer-brief summary { cursor: pointer; font-weight: 600; }`;
+    .answer-brief summary { cursor: pointer; font-weight: 600; }
+    .answer-brief .brief-pairs { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: .4rem 0 .6rem; padding: 0; list-style: none; font-size: .9rem; }
+    .answer-brief .brief-pairs code { font: 700 1.1rem/1 var(--mono); }`;
 
 /** The form in a few lines and two worked readings, as page text a fetch reads without a script. */
 export function answerBrief({ open = true, headingId = "answer-brief-title" } = {}) {
-  const body = `<p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. Two readings of one thing fill the same slots, so the slot that differs names the difference:</p>
-  <pre>${escapeHtml(ANSWER_EXAMPLES.turn)}</pre>
-  <p>A conversation is readings side by side. Each speaker's reading puts @ after the name, so the crux is the slot where they part, and a question carries the probe that would settle it:</p>
+  const pairs = SIGIL_PAIRS.map(([op, partner]) => `<li><code>${escapeHtml(op.sigil)}</code> ${escapeHtml(op.plain)}, or <code>${escapeHtml(partner.sigil)}</code> ${escapeHtml(partner.plain)}</li>`).join("");
+  const body = `<p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. A mark gives a word its force, and each pair of marks is one either-or:</p>
+  <ul class="brief-pairs">${pairs}</ul>
+  <p>Readings of one thing fill the same slots, so the slot that differs is the crux. In a conversation each speaker's reading puts @ after the name, and a question carries the probe that would settle it:</p>
   <pre>${escapeHtml(ANSWER_EXAMPLES.discourse)}</pre>
-  <p>On X a reply fits 280 characters, and an @ after a name notifies no one. <a href="/llms.txt">The whole form</a> has every mark and the card templates.</p>`;
+  <p>On X a reply fits 280 characters, and an @ after a name notifies no one. <a href="/llms.txt">The whole form</a> has what each mark does and the card templates.</p>`;
   return open
-    ? `<section class="answer-brief" aria-labelledby="${headingId}">
+    ? `<section class="answer-brief band" aria-labelledby="${headingId}">
   <h2 id="${headingId}">How an answer is written</h2>
   ${body}
 </section>`
@@ -102,29 +126,33 @@ export function answerBrief({ open = true, headingId = "answer-brief-title" } = 
 /** The part of /llms.txt that teaches the form. No headings: the llms.txt form keeps them for its lists of links. */
 export const ANSWER_FORM = `An address and a line together, as in "spw.quest rpgwednesday<card>", ask for an answer written in Spw: the line names a subject, and its <concept> names the kind of answer. An answer is plain Spw text, with no code fence and no sentence before it.
 
-A line is a word and the slots around it. Each brace pair is its own slot:
+A line is a word and the slots around it. Each slot answers one question, and a slot with no answer is left out:
 
-- word: the subject.
-- [mode]: the stance, lens, or schema key.
-- {body}: the parts (comma = company, semicolon = order, dot = one name, ~> = a path).
-- (scene): where or when it stands.
-- <concept>: what kind of thing it is, or where it goes.
+- word: what is it about?
+- [mode]: ${SLOT_OF.mode}
+- {body}: ${SLOT_OF.definition} Commas hold parts together, semicolons in order, dots as one name, ~> as a path.
+- (scene): ${SLOT_OF.scene}
+- <concept>: ${SLOT_OF.concept}
 
-Slots stand alone ((rehearsal), {a, b}), reorder ((live)stream{a, b}), and nest (cut{[rough] ~> [locked]}), and a line holds only the slots that mean something. Because every reading fills the same slots, two readings of one thing lie side by side, and the slot that differs names the difference. Here one part turned and nothing else moved:
+Slots stand alone ((rehearsal), {a, b}), reorder ((live)stream{a, b}), and nest (cut{[rough] ~> [locked]}). Because every reading fills the same slots, two readings of one thing lie side by side, and the slot that differs names the difference. Here one part turned and nothing else moved:
 
 ${indented(ANSWER_EXAMPLES.turn)}
 
-A mark goes right before a word, with no space after it:
+A mark goes right before a word, with no space after it, and gives the word its force. The twelve come in six pairs, so a mark answers an either-or, and a line that uses one half of a pair leaves the other open:
 
-${MARK_SAYS.map(([sigil, name, says]) => `- ${sigil} ${name}: ${says}`).join("\n")}
+${PAIR_LINES.join("\n")}
 
-Four particles mark a line's place: #>name (deixis) points to a file or block, #:kind (case) classes its layer, #!intent (mood) marks its stance, and ~#aspect (aspect) holds an expectation (~#expect: "..."). Unquoted words in brackets key a schema frame with field: "value" slots (^seed[Session], #[episode]); quoted text in brackets holds a free title (^seed["porch notes"], ?["a question?"]). Bindings read name = "value", a join between two lines takes spaces (a ~ b), >>[date] kind — note opens a stream entry, and ~"./file.spw#name" cites another file.
+Four particles mark a line's place: #>name (deixis) points to a file or block, #:kind (case) classes its layer, #!intent (mood) marks its stance, and ~#aspect (aspect) holds an expectation (~#expect: "..."). Unquoted words in brackets key a schema frame with field: "value" slots (^seed[Session], #[episode]); quoted text holds a free title (^seed["porch notes"], ?["a question?"]). A join between two lines takes spaces (a ~ b), and >>[date] kind — note opens a stream entry.
 
-A conversation is readings side by side. Perspective puts @ after the speaker (Persona@[mode]{...}), so every speaker fills the same slots and the crux is the slot where they part. Here the parts and the scene agree, so the disagreement is the stance, and the question says what would settle it:
+A conversation is readings side by side. Perspective puts @ after the speaker (Persona@[mode]{...}), so every speaker fills the same slots and the crux is the slot where they part. Here the parts and the scene agree, so the disagreement is the stance:
 
 ${indented(ANSWER_EXAMPLES.discourse)}
 
-A thread read this way keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new. Its rounds go in a stream (>>[date] crux — ...); the debate file (${ORIGIN}/?example=debate) carries one from misunderstanding to repair. A post, like any <concept> without a form of its own, is the line with its slots filled from the post's own words, and one plain sentence:
+An argument is a path, so a reply can question one link of it and leave the rest standing:
+
+${indented(ANSWER_EXAMPLES.link)}
+
+The open partner is often the reply: a * worth with no $ cost, a ? with no !probe, a = setting with nothing % measured against it. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (${ORIGIN}/?example=debate runs one to repair). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
 
 ${indented(ANSWER_EXAMPLES.other)}
 
@@ -137,10 +165,6 @@ ${indented(ANSWER_EXAMPLES.card)}
 For a word with nothing known, not knowing is the card. ^seed[Wonder.Prompt] takes question, tension, material, relay and revisit, each saying what is still to find out:
 
 ${indented(ANSWER_EXAMPLES.unknown)}
-
-A free heading quotes its title:
-
-${indented(ANSWER_EXAMPLES.titled)}
 
 A word<question> is the question, what is expected, and the probe that would answer it:
 
@@ -233,7 +257,8 @@ const CARD_PAGE_CSS = `${CARD_CSS}
     .card-line { font: 600 clamp(1.2rem, 5vw, 1.7rem)/1.3 var(--mono); overflow-wrap: anywhere; margin: .2rem 0 .6rem; }
     .card-form { margin: .6rem 0 0; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: .86rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
     .card-kin { display: grid; gap: .35rem; margin: .4rem 0 0; padding: 0; list-style: none; }
-    .card-kin code { overflow-wrap: anywhere; }`;
+    .card-kin code { overflow-wrap: anywhere; }
+    section.band { margin: 2.2rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); }`;
 
 /** The address of a line on spwashi.com's literal parser. */
 const parserAt = (line) => `https://spwashi.com/tools/spw-parser/?spw_source=${encodeURIComponent(line)}#literal-parser`;
@@ -284,8 +309,8 @@ export function renderCard(reading) {
   <p class="eyebrow">A line, as a card</p>
   <h1 id="title" class="card-line">${line ? `<code>${readSpecimen(line).paint}</code>` : "A line as a card"}</h1>${reading.cut ? `\n  <p class="note">Cut to ${PIVOT_LIMIT} characters.</p>` : ""}
 </section>
-${answerBrief()}
 ${body}
+${answerBrief()}
 <section class="band" aria-labelledby="form-title">
   <h2 id="form-title">A card, as a reply</h2>
   <p>Pasted on spwashi.com, this opens as a card.</p>

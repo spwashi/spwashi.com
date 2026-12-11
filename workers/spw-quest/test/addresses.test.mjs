@@ -3,9 +3,10 @@
 // for, so each example is called, with no script, the way a fetch would.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import worker from '../src/index.js';
-import { ADDRESSES, ADDRESS_INDEX, addressHref } from '../src/addresses.js';
+import { ADDRESSES, ADDRESS_INDEX, NAMED_EXAMPLES, addressHref } from '../src/addresses.js';
 import { SHARE_MAX } from '../src/build.js';
 import { PIVOT_LIMIT } from '../src/pivot.js';
 import { LINE_LIMIT } from '../src/reader.js';
@@ -37,7 +38,13 @@ test('every address the index names answers, and the index is the llms.txt form'
 
 test('the index names what the worker actually takes', () => {
   const read = ADDRESSES.find(({ name }) => name === 'Read a file').takes;
-  for (const { id } of EXAMPLES) assert.ok(read.includes(id), `example ${id}`);
+  const ids = new Set(EXAMPLES.map(({ id }) => id));
+  for (const id of NAMED_EXAMPLES) assert.ok(ids.has(id) && read.includes(id), `example ${id}`);
+  // The index names a few; the page it points to lists every file the worker takes.
+  assert.ok(read.includes('https://spw.quest/forms/'));
+  // /forms/ is a carried file the assets layer serves, so the test reads it where the edge does.
+  const forms = readFileSync(new URL('../assets/forms/index.html', import.meta.url), 'utf8');
+  for (const id of ids) assert.ok(forms.includes(`?example=${id}`), `/forms/ lists ${id}`);
   const check = ADDRESSES.find(({ name }) => name === 'Check a line').takes;
   for (const { id } of STEPS) assert.ok(check.includes(id), `panel ${id}`);
   const says = (name, limit) => assert.ok(ADDRESSES.find((address) => address.name === name).takes.includes(String(limit)), `${name}: ${limit}`);

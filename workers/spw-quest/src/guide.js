@@ -12,6 +12,9 @@ const freezeForms = (entries) => Object.freeze(entries.map(([form, role]) => Obj
  * Multi-altitude abstraction per sigil:
  *   - `name`     canonical workbench reader vocabulary (operators.spw#operators)
  *   - `cue`      one-clause human gist shared by /llms.txt, tooltips, and the hand
+ *   - `plain`    one or two everyday words; a pair's two make the either-or a mark
+ *                answers ("asked, or done?"), shared by /llms.txt, the meta
+ *                description and the guide's pair key
  *   - `axis`     dimensional symmetry axis shared with `partner`
  *   - `valence`  cognitive / spatial feel of the mark
  *   - `strategy` evaluation posture (operators.spw#strategies)
@@ -24,6 +27,7 @@ const freezeForms = (entries) => Object.freeze(entries.map(([form, role]) => Obj
 export const OPERATORS = Object.freeze([
   Object.freeze({
     sigil: "~", name: "potential", axis: "Field ↔ Vantage", partner: "perspective", valence: "latent wave", strategy: "lazy",
+    plain: "held open",
     cue: "Hold an open path without taking it yet.",
     forms: freezeForms([["~word", "deferred stance"], ["a ~ b", "induct join"], ["a ~> b", "relay path"], ["~\"./f.spw\"", "citation"], ["~#expect", "aspect"]]),
     reads: "Keeps a possibility, draft, or distant file within reach without collapsing it into action; pairs with @ perspective, which names who is looking down that thread.",
@@ -32,6 +36,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "?", name: "wonder", axis: "Aperture ↔ Impulse", partner: "action", valence: "open aperture", strategy: "interactive",
+    plain: "asked",
     cue: "Open a testable question or gate.",
     forms: freezeForms([["?word", "open inquiry"], ["?[\"…\"]{ !probe{…} }", "wonder + probe"], ["?[mode]{…}", "questioned frame"]]),
     reads: "Opens an explicit unknown, hypothesis, or conditional gate you can return to and test; balances ! action, which crosses from inquiry into an observable move.",
@@ -40,6 +45,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "!", name: "action", axis: "Aperture ↔ Impulse", partner: "wonder", valence: "kinetic impulse", strategy: "eager",
+    plain: "done",
     cue: "Commit a move so its consequence shows.",
     forms: freezeForms([["!word", "committed move"], ["!probe{…}", "falsifiable check"], ["![change]{…}", "episode turn"], ["#!intent", "active mood"]]),
     reads: "Commits a concrete turn, dispatch, or probe so its consequence becomes checkable; completes ? wonder by turning open tension into evidence.",
@@ -48,6 +54,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "*", name: "value", axis: "Worth ↔ Carrier", partner: "substrate", valence: "precipitated mass", strategy: "resolving",
+    plain: "worth",
     cue: "Mark what carries concrete worth here.",
     forms: freezeForms([["*word", "salient invariant"], ["*[verify]{…}", "episode proof"], ["*key = \"…\"", "distilled claim"]]),
     reads: "Highlights the settled outcome, proof, or non-negotiable invariant carrying weight in a line; pairs with $ substrate, which names the cost or medium underneath.",
@@ -56,6 +63,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: ".", name: "ground", axis: "Resonance ↔ Ground", partner: "vibration", valence: "noble baseline", strategy: "structural",
+    plain: "grounded",
     cue: "Settle to the local baseline or path.",
     forms: freezeForms([[".word", "local default"], ["a.b.c", "tight single name"], [".{ k = v }", "property facet"], ["part.}", "slot selector"]]),
     reads: "Returns attention to the quiet local baseline, structural facet, or qualified dot-path; anchors # vibration, which projects a resonant name outward.",
@@ -64,6 +72,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "^", name: "ascension", axis: "Lift ↔ Confluence", partner: "subject", valence: "vertical synthesis", strategy: "integrative",
+    plain: "lifted whole",
     cue: "Lift parts into one inspectable whole.",
     forms: freezeForms([["^word", "lifted register"], ["a ^ b", "project join"], ["^\"title\"{…}", "named section"], ["^seed[Schema]{…}", "portable card"]]),
     reads: "Elevates separate elements onto a higher structural register so the whole arc can be inspected at once; complements & subject's lateral confluence.",
@@ -72,6 +81,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "#", name: "vibration", axis: "Resonance ↔ Ground", partner: "ground", valence: "harmonic address", strategy: "categorical",
+    plain: "named",
     cue: "Address or tag a structure across files.",
     forms: freezeForms([["#>name", "frame address"], ["#:layer", "role / case"], ["#!intent", "active stance"], ["#[a, b]", "unordered set"]]),
     reads: "Strikes a stable symbol (#>, #:, #!, #[…]) that editors, outlines, and cross-file links can locate by name; balances . ground's unnamed local floor.",
@@ -80,6 +90,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "@", name: "perspective", axis: "Field ↔ Vantage", partner: "potential", valence: "observer origin", strategy: "perspectival",
+    plain: "seen by someone",
     cue: "Situate who is looking and from where.",
     forms: freezeForms([["viewer@subject", "situated reading"], ["@word", "vantage lead"], ["@(scope)", "observer frame"], ["@alias: ~\"…\"", "file handle"]]),
     reads: "Names the observer, role, or coordinate origin reading the subject — making viewpoint explicit instead of pretending a note has a view from nowhere.",
@@ -88,6 +99,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "&", name: "subject", axis: "Lift ↔ Confluence", partner: "ascension", valence: "covalent bond", strategy: "confluent",
+    plain: "bound together",
     cue: "Bind parallel streams onto one focus.",
     forms: freezeForms([["&word", "shared focus"], ["a & b", "subject join"], ["<&>", "base subject cell"]]),
     reads: "Holds concurrent concerns, participants, or constraints together on a single shared subject without flattening their differences; pairs laterally with ^ ascension.",
@@ -96,6 +108,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "=", name: "configuration", axis: "Pin ↔ Scale", partner: "measure", valence: "fixed coordinate", strategy: "binding",
+    plain: "set",
     cue: "Pin a named parameter or invariant.",
     forms: freezeForms([["key = value", "field binding"], ["=word[mode]{…}", "pinned spec"], ["[reg=facet]", "mode attribute"]]),
     reads: "Binds a constant, clock, or local rule under an explicit name so downstream lines share one fixed coordinate; sets the reference that % measure compares against.",
@@ -104,6 +117,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "%", name: "measure", axis: "Pin ↔ Scale", partner: "configuration", valence: "scalar gradient", strategy: "measuring",
+    plain: "measured",
     cue: "Measure, weight, or compare across a scale.",
     forms: freezeForms([["%word", "metric read"], ["$%[a, b]", "measure list"], ["%word{before ~> after}", "delta check"]]),
     reads: "Reads proportion, cadence, latency, or before-and-after shift along a shared scale; turns = configuration's fixed pin into a comparable gradient.",
@@ -112,6 +126,7 @@ export const OPERATORS = Object.freeze([
   }),
   Object.freeze({
     sigil: "$", name: "substrate", axis: "Worth ↔ Carrier", partner: "value", valence: "carrier medium", strategy: "substrate",
+    plain: "cost",
     cue: "Expose the medium: time, cost, memory, care.",
     forms: freezeForms([["$word", "resource carrier"], ["$%[a, b]", "substrate metrics"]]),
     reads: "Surfaces the real-world or computational medium paying for the line — hours, budget, memory, attention, or hardware; grounds * value in what carries it.",
@@ -123,6 +138,8 @@ export const OPERATORS = Object.freeze([
 export const OPERATOR_BY_SIGIL = new Map(OPERATORS.map((op) => [op.sigil, op]));
 export const OPERATOR_BY_NAME = new Map(OPERATORS.map((op) => [op.name, op]));
 
+/** The either-or a pair answers, in plain words: "asked, or done?" */
+export const pairAsks = (op, partner) => `${op.plain}, or ${partner.plain}?`;
 /** The six dimensional symmetry pairs, each mark over its partner. */
 export const SIGIL_PAIRS = Object.freeze(["~", "?", "#", "^", "*", "="].map((sigil) => {
   const op = OPERATOR_BY_SIGIL.get(sigil);

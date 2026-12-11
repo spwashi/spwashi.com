@@ -1,4 +1,4 @@
-import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS } from "./guide.js";
+import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME, SIGIL_PAIRS, pairAsks } from "./guide.js";
 import { startersSection } from "./starters.js";
 import { EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
@@ -584,7 +584,8 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     .sigil-pairs a:hover, .sigil-pairs a:focus-visible { background: var(--accent-soft); }
     .sigil-pairs .glyph { width: 1.2em; font: 700 1.3rem/1 var(--mono); text-align: center; }
     .sigil-pairs .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: .76rem/1.2 var(--mono); color: var(--ink-soft); }
-    .sigil-pairs .axis { padding: .15rem .4rem 0; color: var(--muted); font: .68rem/1.25 var(--mono); }
+    .sigil-pairs .asks { padding: .2rem .4rem 0; color: var(--fg); font-size: .8rem; line-height: 1.3; }
+    .sigil-pairs .axis { padding: 0 .4rem; color: var(--muted); font: .68rem/1.25 var(--mono); }
     ${OPERATORS.map((op) => `body:has(#op-${op.name}:target) .sigil-pairs a[href="#op-${op.name}"]`).join(",\n    ")} { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
     @media (pointer: coarse) { .sigil-pairs a { min-height: 44px; } }
     @media (max-width: 52rem) { .sigil-pairs ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -677,7 +678,7 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
   }).join("\n    ");
   // The overview of the twelve: each pair a column, the mark over its partner, each a way to its card.
   const pairMark = (op) => `<a href="#op-${escapeHtml(op.name)}"><span class="glyph" data-t="${escapeHtml(SIGIL_TYPES.get(op.sigil) || "")}" aria-hidden="true">${escapeHtml(op.sigil)}</span><span class="nm">${escapeHtml(op.name)}</span></a>`;
-  const pairs = SIGIL_PAIRS.map(([op, partner]) => `<li>${pairMark(op)}${pairMark(partner)}<span class="axis">${escapeHtml(op.axis)}</span></li>`).join("\n      ");
+  const pairs = SIGIL_PAIRS.map(([op, partner]) => `<li>${pairMark(op)}${pairMark(partner)}<span class="asks">${escapeHtml(pairAsks(op, partner))}</span><span class="axis">${escapeHtml(op.axis)}</span></li>`).join("\n      ");
   const braces = CONTAINERS.map((c) => {
     const btok = `b-${BRACE_TYPES.get(c.open) || ""}`;
     return `<li id="brace-${escapeHtml(c.name)}">

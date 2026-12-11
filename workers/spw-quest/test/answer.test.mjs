@@ -7,9 +7,9 @@ import worker from '../src/index.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
 import { readGenre } from '../../../public/js/semantic/spw-genre-checks.js';
 import { ADDRESS_INDEX, FULL_INDEX } from '../src/addresses.js';
-import { ANSWER_EXAMPLES, MARK_SAYS, cardReading, kinOf, lineFromPath } from '../src/answer.js';
+import { ANSWER_EXAMPLES, ANSWER_GIST, MARK_SAYS, PAIR_DOES, PAIR_LINES, answerBrief, cardReading, kinOf, lineFromPath } from '../src/answer.js';
 import { EXAMPLES } from '../src/examples.js';
-import { OPERATORS } from '../src/guide.js';
+import { OPERATORS, SIGIL_PAIRS } from '../src/guide.js';
 
 const get = (path, headers = {}) => worker.fetch(new Request(`https://spw.quest${path}`, { headers }), {});
 
@@ -20,9 +20,16 @@ const seedOf = (text, sigil) => {
   return Object.fromEntries([...text.slice(text.indexOf('{', at)).matchAll(/([A-Za-z_][\w-]*)\s*:\s*"([^"]*)"/g)].map(([, key, value]) => [key, value]));
 };
 
-test('every mark is taught, under the name the guide gives it', () => {
+test('every mark is taught in its pair, under the name the guide gives it, with what a tool does', () => {
   assert.deepEqual(MARK_SAYS.map(([sigil, name]) => [sigil, name]), OPERATORS.map(({ sigil, name }) => [sigil, name]));
-  for (const [sigil, name, says] of MARK_SAYS) assert.ok(ADDRESS_INDEX.includes(`- ${sigil} ${name}: ${says}`), name);
+  assert.equal(PAIR_LINES.length, 6);
+  for (const line of PAIR_LINES) assert.ok(ADDRESS_INDEX.includes(line), line);
+  for (const [sigil, name, says] of MARK_SAYS) assert.ok(PAIR_LINES.some((line) => line.includes(`${sigil} ${name}`) && line.includes(says)), name);
+  for (const [op, partner] of SIGIL_PAIRS) {
+    assert.ok(op.plain && partner.plain, `${op.name} and ${partner.name} have plain words`);
+    assert.ok(ANSWER_GIST.includes(`${op.sigil} ${op.plain} / ${partner.sigil} ${partner.plain}`), op.name);
+    assert.ok(PAIR_DOES[op.sigil], `${op.name}: what a tool does`);
+  }
 });
 
 test('each worked answer parses, passes its genre, and appears in the index', () => {
@@ -36,7 +43,7 @@ test('each worked answer parses, passes its genre, and appears in the index', ()
   assert.equal(readGenre(parse(ANSWER_EXAMPLES.question), ANSWER_EXAMPLES.question).checks[0].genre, 'wonder');
   assert.equal(readGenre(parse(ANSWER_EXAMPLES.change), ANSWER_EXAMPLES.change).checks[0].genre, 'episode');
   assert.deepEqual(Object.keys(seedOf(ANSWER_EXAMPLES.card, '^seed[Session]')), ['scene', 'carry', 'revisit']);
-  assert.match(ANSWER_EXAMPLES.titled, /\^seed\["porch notes"\]/);
+  assert.match(ADDRESS_INDEX, /\^seed\["porch notes"\]/, 'a free title is still taught');
   assert.match(ADDRESS_INDEX, /#>name \(deixis\).*#:kind \(case\).*#!intent \(mood\).*~#aspect \(aspect\)/);
   assert.match(ADDRESS_INDEX, /spwashi\.com.*factshift\.center.*texture\.website/);
 });

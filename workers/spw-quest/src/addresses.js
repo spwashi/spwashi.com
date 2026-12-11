@@ -12,25 +12,23 @@
 // example is called in test/addresses.test.mjs.
 import { ANSWER_FORM, fullIndex } from "./answer.js";
 import { SHARE_MAX } from "./build.js";
-import { EXAMPLES } from "./examples.js";
 import { PIVOT_LIMIT } from "./pivot.js";
 import { LINE_LIMIT } from "./reader.js";
 import { FACTSHIFT_LIMIT } from "./specimens.js";
 
-const SHELF_WEIGHT = "~250 KB raw (~34 KB gzip); search reads every line.";
-const EXAMPLE_IDS = (() => {
-  const ids = EXAMPLES.map(({ id }) => id);
-  return ids.length > 1 ? `${ids.slice(0, -1).join(", ")} or ${ids.at(-1)}` : ids[0] ?? "";
-})();
+const SHELF_WEIGHT = "~250 KB (~34 KB gzipped).";
+/** The example files the index names; /forms/ lists every one, so the index spends its bytes on the form. */
+export const NAMED_EXAMPLES = Object.freeze(["debate", "perspectives", "question", "record", "kept-encounters"]);
+const EXAMPLE_IDS = `a file's id, as https://spw.quest/forms/ lists them (${NAMED_EXAMPLES.slice(0, -1).join(", ")} or ${NAMED_EXAMPLES.at(-1)})`;
 
 export const ADDRESSES = Object.freeze([
   { name: "Card", path: "/card.txt", params: [["line", "rpgwednesday<card>"]], when: "You hold a line and want what the site holds for its word before answering it, as text.", takes: `line: one line, ${PIVOT_LIMIT} characters. /card with the same line unfurls as a link card, and spw.quest/ followed by the line answers the same.` },
-  { name: "Pivot", path: "/pivot", params: [["line", "home[hook]{software.art}"]], when: "You hold one line and want the lines one change away from it, grouped by the slot each turns. A turn that lands on a line a page already holds says which page, with a link to it.", takes: `line: one line, ${PIVOT_LIMIT} characters; past that it is cut and the page says so.` },
+  { name: "Pivot", path: "/pivot", params: [["line", "home[hook]{software.art}"]], when: "You hold one line and want the lines one change away from it, grouped by the slot each turns.", takes: `line: one line, ${PIVOT_LIMIT} characters; past that it is cut and the page says so.` },
   { name: "Find", path: "/specimens", params: [["q", "recipe[*]"]], when: "You want every line on spwashi.com with some shape: the same word through other lenses, the same lens on other words.", takes: `q: slots to match, with * for any value. ${SHELF_WEIGHT}` },
   { name: "Compare", path: "/specimens", params: [["a", "h-capsule"], ["b", "h-induct_join"]], when: "You hold two shelf lines and want the slots they share and the slot where they part.", takes: "a, b: shelf ids, as Find prints them." },
   { name: "Take apart", path: "/build", params: [["script", "~door[ajar]{hinge}"]], when: "You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines.", takes: `script: up to ${SHARE_MAX} characters in an address. line: which of its lines to take apart, counted from 1.` },
   { name: "Read a file", path: "/", params: [["example", "record"]], when: "You want a whole example file and its reading: a log, a record, or a question with a probe.", takes: `example: ${EXAMPLE_IDS}. at: a name in the file, to land on its line.` },
-  { name: "Check a line", path: "/read", params: [["step", "act"], ["line", "~door"]], when: "You are learning one mark and want a single line checked against that panel's rule.", takes: `step: write, act, hold, name, point, ask or grow. line: up to ${LINE_LIMIT} characters.` },
+  { name: "Check a line", path: "/read", params: [["step", "act"], ["line", "~door"]], when: "You are learning one mark and want a line checked against its panel's rule.", takes: `step: write, act, hold, name, point, ask or grow. line: up to ${LINE_LIMIT} characters.` },
   { name: "At rest", path: "/physics", params: [["line", "home[hook]{software.art}"]], when: "You want a line drawn as bodies at rest, with the laws that placed them.", takes: "line: one line." },
   { name: "Canvas", path: "/canvas", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line laid out as a force-directed canvas on factshift.center. It draws with scripts; Pivot reads the same line without them.", takes: `line: up to ${FACTSHIFT_LIMIT} characters, or s: a shelf id. Answers with a redirect to factshift.center.` },
 ]);
@@ -44,7 +42,7 @@ export const addressHref = ({ path, params }) => `${path}?${encoded(params)}`;
 /** /llms.txt: what can be done here by address, then where the rest is. */
 export const ADDRESS_INDEX = `# spw.quest
 
-> Spw is a notation for readings you can compare. A mark says what a word is doing, a brace says which slot it fills, and two readings of one thing differ in the slot that names the difference. A line can be parsed, turned one slot at a time, and opened as a card or a canvas.
+> Spw is a notation for readings you can compare: a brace says which slot a word fills, and a mark the force it carries. A line can be parsed, turned one slot at a time, and opened as a card or a canvas.
 
 ${ANSWER_FORM}
 

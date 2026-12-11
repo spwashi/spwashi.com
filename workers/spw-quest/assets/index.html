@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>spw.quest — a guide to the Spw language</title>
-  <meta name="description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. Readings of one thing fill the same slots, so the slot that differs names the difference, and a speaker's reading puts @ after the name. The whole form: spw.quest/llms.txt">
+  <meta name="description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. A mark gives a word its force, in six pairs: ~ held open / @ seen by someone, ? asked / ! done, # named / . grounded, ^ lifted whole / &amp; bound together, * worth / $ cost, = set / % measured. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://spw.quest/">
   <link rel="preload" href="/fonts/newsreader-latin.01817351be.woff2" as="font" type="font/woff2" crossorigin>
@@ -94,7 +94,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="spw.quest">
   <meta property="og:title" content="spw.quest — readings you can compare">
-  <meta property="og:description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. Readings of one thing fill the same slots, so the slot that differs names the difference, and a speaker's reading puts @ after the name. The whole form: spw.quest/llms.txt">
+  <meta property="og:description" content="Spw writes a reading as plain text: subject[stance]{parts}(scene)&lt;kind&gt;. A mark gives a word its force, in six pairs: ~ held open / @ seen by someone, ? asked / ! done, # named / . grounded, ^ lifted whole / &amp; bound together, * worth / $ cost, = set / % measured. Readings of one thing fill the same slots, so the slot that differs is the crux. The whole form: spw.quest/llms.txt">
   <meta property="og:url" content="https://spw.quest/">
   <meta property="og:image" content="https://spw.quest/icons/quest-512.png?v=2026-11-28">
   <meta property="og:image:alt" content="The spw.quest mark">
@@ -883,7 +883,8 @@
     .sigil-pairs a:hover, .sigil-pairs a:focus-visible { background: var(--accent-soft); }
     .sigil-pairs .glyph { width: 1.2em; font: 700 1.3rem/1 var(--mono); text-align: center; }
     .sigil-pairs .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: .76rem/1.2 var(--mono); color: var(--ink-soft); }
-    .sigil-pairs .axis { padding: .15rem .4rem 0; color: var(--muted); font: .68rem/1.25 var(--mono); }
+    .sigil-pairs .asks { padding: .2rem .4rem 0; color: var(--fg); font-size: .8rem; line-height: 1.3; }
+    .sigil-pairs .axis { padding: 0 .4rem; color: var(--muted); font: .68rem/1.25 var(--mono); }
     body:has(#op-potential:target) .sigil-pairs a[href="#op-potential"],
     body:has(#op-wonder:target) .sigil-pairs a[href="#op-wonder"],
     body:has(#op-action:target) .sigil-pairs a[href="#op-action"],
@@ -979,6 +980,8 @@
     html:not(.js) .walk-actions button { display: none; }
     .answer-brief pre { margin: .5rem 0; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: .86rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
     .answer-brief summary { cursor: pointer; font-weight: 600; }
+    .answer-brief .brief-pairs { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: .4rem 0 .6rem; padding: 0; list-style: none; font-size: .9rem; }
+    .answer-brief .brief-pairs code { font: 700 1.1rem/1 var(--mono); }
     .lens-bar { display: grid; gap: .45rem; margin: 1.15rem 0 .35rem; padding: .65rem .85rem; border: 1px solid color-mix(in oklab, var(--accent) 24%, var(--line)); border-radius: var(--radius); background: color-mix(in oklab, var(--accent) 5%, var(--surface)); }
     :is(html[data-domain-lens], .lens-scope[data-domain-lens]) .lens-bar { border-color: color-mix(in oklab, var(--accent) 48%, var(--line)); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
     .lens-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; }
@@ -1149,16 +1152,15 @@
   </div>
   <details class="answer-brief">
   <summary>How an answer in Spw is written</summary>
-  <p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. Two readings of one thing fill the same slots, so the slot that differs names the difference:</p>
-  <pre>garden[weekly]{beds, compost}(saturday)&lt;plot&gt;
-garden[weekly]{beds, seedlings}(saturday)&lt;plot&gt;</pre>
-  <p>A conversation is readings side by side. Each speaker's reading puts @ after the name, so the crux is the slot where they part, and a question carries the probe that would settle it:</p>
+  <p>An answer is plain Spw, with no code fence: <code>subject[stance]{parts}(scene)&lt;kind&gt;</code>, holding only the slots that mean something. A mark gives a word its force, and each pair of marks is one either-or:</p>
+  <ul class="brief-pairs"><li><code>~</code> held open, or <code>@</code> seen by someone</li><li><code>?</code> asked, or <code>!</code> done</li><li><code>#</code> named, or <code>.</code> grounded</li><li><code>^</code> lifted whole, or <code>&amp;</code> bound together</li><li><code>*</code> worth, or <code>$</code> cost</li><li><code>=</code> set, or <code>%</code> measured</li></ul>
+  <p>Readings of one thing fill the same slots, so the slot that differs is the crux. In a conversation each speaker's reading puts @ after the name, and a question carries the probe that would settle it:</p>
   <pre>ana@[productive]{focus, quiet}(home)&lt;remote_work&gt;
 ben@[isolating]{focus, quiet}(home)&lt;remote_work&gt;
 ?[&quot;is the quiet chosen or imposed?&quot;]{
   !probe{ &quot;ask each which week they would repeat&quot; }
 }</pre>
-  <p>On X a reply fits 280 characters, and an @ after a name notifies no one. <a href="/llms.txt">The whole form</a> has every mark and the card templates.</p>
+  <p>On X a reply fits 280 characters, and an @ after a name notifies no one. <a href="/llms.txt">The whole form</a> has what each mark does and the card templates.</p>
 </details>
   <nav class="quest-path" aria-label="On this page">
     <ol>
@@ -1729,12 +1731,12 @@ you<span data-t="perspective">@</span>guide
   <p>Twelve marks organized as six dimensional symmetry pairs — each with its spatial axis, elemental valence, partner, and a live specimen line you can copy, edit, or open on <code>factshift.center</code>. Click <strong>Find on page</strong> on any card (or click any colored mark inside an expression) to trace where it appears.</p>
   <nav class="sigil-pairs" aria-label="The twelve marks, as six pairs">
     <ol>
-      <li><a href="#op-potential"><span class="glyph" data-t="potential" aria-hidden="true">~</span><span class="nm">potential</span></a><a href="#op-perspective"><span class="glyph" data-t="perspective" aria-hidden="true">@</span><span class="nm">perspective</span></a><span class="axis">Field ↔ Vantage</span></li>
-      <li><a href="#op-wonder"><span class="glyph" data-t="wonder" aria-hidden="true">?</span><span class="nm">wonder</span></a><a href="#op-action"><span class="glyph" data-t="action" aria-hidden="true">!</span><span class="nm">action</span></a><span class="axis">Aperture ↔ Impulse</span></li>
-      <li><a href="#op-vibration"><span class="glyph" data-t="vibration" aria-hidden="true">#</span><span class="nm">vibration</span></a><a href="#op-ground"><span class="glyph" data-t="ground" aria-hidden="true">.</span><span class="nm">ground</span></a><span class="axis">Resonance ↔ Ground</span></li>
-      <li><a href="#op-ascension"><span class="glyph" data-t="integration" aria-hidden="true">^</span><span class="nm">ascension</span></a><a href="#op-subject"><span class="glyph" data-t="subject" aria-hidden="true">&amp;</span><span class="nm">subject</span></a><span class="axis">Lift ↔ Confluence</span></li>
-      <li><a href="#op-value"><span class="glyph" data-t="value" aria-hidden="true">*</span><span class="nm">value</span></a><a href="#op-substrate"><span class="glyph" data-t="substrate" aria-hidden="true">$</span><span class="nm">substrate</span></a><span class="axis">Worth ↔ Carrier</span></li>
-      <li><a href="#op-configuration"><span class="glyph" data-t="binding" aria-hidden="true">=</span><span class="nm">configuration</span></a><a href="#op-measure"><span class="glyph" data-t="normalize" aria-hidden="true">%</span><span class="nm">measure</span></a><span class="axis">Pin ↔ Scale</span></li>
+      <li><a href="#op-potential"><span class="glyph" data-t="potential" aria-hidden="true">~</span><span class="nm">potential</span></a><a href="#op-perspective"><span class="glyph" data-t="perspective" aria-hidden="true">@</span><span class="nm">perspective</span></a><span class="asks">held open, or seen by someone?</span><span class="axis">Field ↔ Vantage</span></li>
+      <li><a href="#op-wonder"><span class="glyph" data-t="wonder" aria-hidden="true">?</span><span class="nm">wonder</span></a><a href="#op-action"><span class="glyph" data-t="action" aria-hidden="true">!</span><span class="nm">action</span></a><span class="asks">asked, or done?</span><span class="axis">Aperture ↔ Impulse</span></li>
+      <li><a href="#op-vibration"><span class="glyph" data-t="vibration" aria-hidden="true">#</span><span class="nm">vibration</span></a><a href="#op-ground"><span class="glyph" data-t="ground" aria-hidden="true">.</span><span class="nm">ground</span></a><span class="asks">named, or grounded?</span><span class="axis">Resonance ↔ Ground</span></li>
+      <li><a href="#op-ascension"><span class="glyph" data-t="integration" aria-hidden="true">^</span><span class="nm">ascension</span></a><a href="#op-subject"><span class="glyph" data-t="subject" aria-hidden="true">&amp;</span><span class="nm">subject</span></a><span class="asks">lifted whole, or bound together?</span><span class="axis">Lift ↔ Confluence</span></li>
+      <li><a href="#op-value"><span class="glyph" data-t="value" aria-hidden="true">*</span><span class="nm">value</span></a><a href="#op-substrate"><span class="glyph" data-t="substrate" aria-hidden="true">$</span><span class="nm">substrate</span></a><span class="asks">worth, or cost?</span><span class="axis">Worth ↔ Carrier</span></li>
+      <li><a href="#op-configuration"><span class="glyph" data-t="binding" aria-hidden="true">=</span><span class="nm">configuration</span></a><a href="#op-measure"><span class="glyph" data-t="normalize" aria-hidden="true">%</span><span class="nm">measure</span></a><span class="asks">set, or measured?</span><span class="axis">Pin ↔ Scale</span></li>
     </ol>
   </nav>
   <ul class="sigils">
