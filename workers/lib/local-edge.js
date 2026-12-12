@@ -76,6 +76,11 @@ export async function localEdge(unitDir, { host, env = {} } = {}) {
     return { by: "edge", response: notFound(at) };
   }
 
+  /** What the worker alone says at address, as if no file stood in front of it; null when the unit has no worker. */
+  async function askWorker(address, init) {
+    return worker ? worker.fetch(new Request(new URL(address, origin), init), bindings) : null;
+  }
+
   /** The addresses a sitemap names on this host. */
   async function sitemapAddresses(address = "/sitemap.xml") {
     const { response } = await ask(address);
@@ -98,5 +103,5 @@ export async function localEdge(unitDir, { host, env = {} } = {}) {
     return [...new Set(["/", ...carried, ...(await sitemapAddresses())])].sort();
   }
 
-  return { origin, host, config, files, worker: Boolean(worker), ask, answer: async (address, init) => (await ask(address, init)).response, pages, sitemapAddresses };
+  return { origin, host, config, files, worker: Boolean(worker), ask, askWorker, answer: async (address, init) => (await ask(address, init)).response, pages, sitemapAddresses };
 }

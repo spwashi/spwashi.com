@@ -1,9 +1,8 @@
-// The set's pinch (workers/lib/pinch.js): factshift.center's thresholds and words, on every page that carries it.
+// The set's pinch (workers/lib/pinch.js): factshift.center's thresholds and words. Where it is carried is carried.test.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { PINCH, cueOf, thresholdOf } from '../../lib/pinch.js';
-import { SHOT_DEPTH, stepShot } from '../src/compose.js';
 
 const factshift = (file) => new URL(`../../factshift-center/app/src/js/${file}`, import.meta.url);
 const app = existsSync(factshift('simulation/pinch.ts'));
@@ -30,21 +29,4 @@ test('a pinch says before it goes, and goes only past the step', () => {
   assert.equal(thresholdOf(2, null, 'wide').armed, false, 'no step in, no step');
   assert.equal(cueOf('shot', 1.2, '#>keep · close-up'), '@shot · ×1.20 → #>keep · close-up');
   assert.equal(cueOf('vibe', 0.9, ''), '@vibe · ×0.90');
-});
-
-test('on attention.productions, in is a tighter shot and out a wider one', () => {
-  const at = (shot) => ({ shot });
-  assert.equal(stepShot(at('wide'), 'in'), 'medium');
-  assert.equal(stepShot(at('wide'), 'out'), 'establishing');
-  assert.equal(stepShot(at('establishing'), 'out'), null, 'out past establishing is the set');
-  assert.equal(stepShot(at('extreme close-up'), 'in'), null);
-  assert.equal(stepShot(at('overhead'), 'in'), 'close-up', 'an angle stands at a medium\'s depth');
-  for (const shot of SHOT_DEPTH) assert.ok(SHOT_DEPTH.includes(shot));
-});
-
-test('each page in the set carries the same pinch', () => {
-  const lib = (file) => readFileSync(new URL(`../../lib/${file}`, import.meta.url), 'utf8');
-  for (const unit of ['attention-productions', 'mutex-buzz', 'tealstripesvibes', 'texture-website']) {
-    for (const file of ['pinch.js', 'pinch.css']) assert.equal(readFileSync(new URL(`../../${unit}/assets/${file}`, import.meta.url), 'utf8'), lib(file), `${unit}/assets/${file}`);
-  }
 });

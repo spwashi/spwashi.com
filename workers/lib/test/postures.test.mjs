@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { POSTURE_MARKS, posturesOf } from "../../lib/postures.js";
-import { POSTURES as ATTENTION } from "../src/vocabulary.js";
+import { POSTURES as ATTENTION } from "../../attention-productions/src/vocabulary.js";
 import { POSTURES as TEXTURE } from "../../texture-website/src/vocabulary.js";
 
 test("attention.productions and texture.website offer the same seven postures, each phrased for its medium", () => {

@@ -1,9 +1,6 @@
-// Shared horizontal slot-scrub runtime across attention.productions, texture.website, and tealstripesvibes.com.
+// workers/lib/slot-scrub.js: the horizontal scrub, measured as the site's kernel measures it, wherever a unit carries it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import {
   SCRUB_MEASURE,
   SLOT_SCRUB_COMMIT_MODES,
@@ -23,13 +20,7 @@ import {
   stepLadderIndex as kernelStepLadder,
 } from '../../../public/js/kernel/gesture-measure.js';
 import { PINCH, cueOf, thresholdOf } from '../../lib/pinch.js';
-
-const workers = path.dirname(path.dirname(fileURLToPath(new URL('../wrangler.jsonc', import.meta.url))));
-const HOSTS = [
-  { dir: 'attention-productions', script: 'attention.js', commit: 'on-lift' },
-  { dir: 'texture-website', script: 'texture.js', commit: 'live' },
-  { dir: 'tealstripesvibes', script: 'tealstripes.js', commit: 'prime-then-keep' },
-];
+import { carriers, othersOf } from './carriers.mjs';
 
 test('worker slot-scrub and pinch measures match the site kernel and peer-kit exports', () => {
   assert.deepEqual(PEER_GESTURES, GESTURE_MEASURE);
@@ -54,18 +45,15 @@ test('worker slot-scrub and pinch measures match the site kernel and peer-kit ex
   assert.equal(cueOf('shot', 1.22, '#>keep · close-up'), pinchCueOf('shot', 1.22, '#>keep · close-up'));
 });
 
-test('each visual host carries byte-identical slot-scrub files, links /slot-scrub.css, and declares its commit mode', () => {
-  const libJs = readFileSync(path.join(workers, 'lib', 'slot-scrub.js'), 'utf8');
-  const libCss = readFileSync(path.join(workers, 'lib', 'slot-scrub.css'), 'utf8');
-  for (const host of HOSTS) {
-    const assets = path.join(workers, host.dir, 'assets');
-    assert.equal(readFileSync(path.join(assets, 'slot-scrub.js'), 'utf8'), libJs, `${host.dir}/assets/slot-scrub.js`);
-    assert.equal(readFileSync(path.join(assets, 'slot-scrub.css'), 'utf8'), libCss, `${host.dir}/assets/slot-scrub.css`);
-    const html = readFileSync(path.join(assets, 'index.html'), 'utf8');
-    assert.ok(html.includes('href="/slot-scrub.css"'), `${host.dir} links /slot-scrub.css`);
-    const js = readFileSync(path.join(assets, host.script), 'utf8');
-    assert.match(js, /bindSlotScrub\(/, `${host.dir} binds bindSlotScrub`);
-    assert.ok(js.includes(`commit: "${host.commit}"`), `${host.dir} declares commit: "${host.commit}"`);
+test('each unit that carries the scrub binds it, and says when a scrub commits in a mode the kit knows', () => {
+  const units = carriers('slot-scrub.js');
+  assert.ok(units.length > 0, 'some unit carries the scrub');
+  for (const { unit, rel } of units) {
+    const binding = othersOf(unit, '.js', rel).filter((file) => /bindSlotScrub\(/.test(file.text));
+    assert.ok(binding.length, `${unit.id} binds the scrub`);
+    const modes = binding.flatMap((file) => [...file.text.matchAll(/commit: "([a-z-]+)"/g)].map((match) => match[1]));
+    assert.ok(modes.length, `${unit.id} says when a scrub commits`);
+    for (const mode of modes) assert.ok(SLOT_SCRUB_COMMIT_MODES.includes(mode), `${unit.id}: ${mode} is a commit mode the kit knows`);
   }
 });
 
