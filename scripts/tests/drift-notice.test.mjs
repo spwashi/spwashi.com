@@ -208,6 +208,8 @@ test('a variant still is carried, and asked for again, as the still that was ask
   const page = noticeSummary({ sha: 'abc' }, folded);
   assert.match(page, /--ids about-opening --out/);
   assert.doesNotMatch(page, /--ids about-opening-keys/);
+  const passed = updateLedger(folded.ledger, { attention: { ok: true, failures: [] }, month: { ids: ['about-opening'] } }, { date: '2026-10-29' });
+  assert.deepEqual([passed.open.length, passed.cleared[0]?.where], [0, 'about-opening-keys'], 'it clears when the still it was carried as runs clean');
 });
 
 test('advisories and pending deploys are decisions: listed, marked new, and never fail the notice', () => {
@@ -282,8 +284,8 @@ test('worker drift: which changes a fetch can show, and at what address', () => 
   assert.deepEqual([...plan.code].sort(), ['workers/lib/http.js', 'workers/u/src/a.js', 'workers/u/src/index.js', 'workers/u/src/later.js']);
   assert.deepEqual([
     'workers/u/assets/index.html', 'workers/u/assets/m/x.html', 'workers/u/assets/app.js.map', 'workers/u/assets/_headers',
-    'workers/u/wrangler.jsonc', 'workers/lib/http.js', 'workers/u/test/a.test.mjs',
-  ].map((file) => kindOf(plan, file)), ['file', 'routed', 'skip', 'headers', 'config', 'code', 'skip']);
+    'workers/u/assets/_redirects', 'workers/u/assets/.assetsignore', 'workers/u/wrangler.jsonc', 'workers/lib/http.js', 'workers/u/test/a.test.mjs',
+  ].map((file) => kindOf(plan, file)), ['file', 'routed', 'skip', 'headers', 'config', 'config', 'config', 'code', 'skip']);
 
   // _headers: a rule is read from the live answer's headers.
   const before = headersAt(headerRules('/*\n  X-Frame-Options: DENY\n'), '/');

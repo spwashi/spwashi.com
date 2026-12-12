@@ -130,4 +130,5 @@ test('the preview image is an SVG of the same stripes', async () => {
   assert.equal(og.status, 200);
   assert.match(og.headers.get('content-type'), /image\/svg\+xml/);
   assert.match(await og.text(), /<pattern id="s"/);
+  for (const at of ['/og/nowhere/pr.svg', '/og/lantern/zz.svg']) assert.equal((await get(at)).status, 404, `${at}: an unknown seed or mask draws nothing`);
 });

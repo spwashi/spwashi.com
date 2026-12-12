@@ -21,6 +21,7 @@ import {
 
 import {
   describeRegionKin,
+  kinIds,
   SPW_REGION_KIN_CONTRACT,
   nextKinRelation,
   pickKinLabel,
@@ -249,11 +250,14 @@ test("the region profiler ladders a region from what it holds, and its space fro
 });
 
 test("region kin picks a neighbour, and each kin move wears its operator's sigil and reads whole at every width", () => {
-  const a = { id: "a", seat: "hook", operator: "frame", wonder: "" };
+  // The same seat is similar; a complementary seat and operator contrast; a shared wonder resonates.
+  const a = { id: "a", seat: "hook", operator: "frame", wonder: "tide" };
   const b = { id: "b", seat: "hook", operator: "probe", wonder: "" };
-  const desc = describeRegionKin(pickRegionKin(a, [a, b]));
-  assert.equal(desc.similarId, "b");
-  assert.equal(desc.hasKin, true);
+  const c = { id: "c", seat: "read", operator: "state", wonder: "tide moon" };
+  assert.deepEqual(kinIds(pickRegionKin(a, [a, b, c])), { similar: "b", contrast: "c", resonate: "c" });
+  assert.deepEqual(kinIds(pickRegionKin(c, [a, b, c])), { similar: "", contrast: "a", resonate: "a" }, "the last region's kin wraps to the first");
+  assert.equal(describeRegionKin(pickRegionKin(a, [a, b])).hasKin, true);
+  assert.deepEqual(describeRegionKin(pickRegionKin(a, [a])), { similarId: null, contrastId: null, resonateId: null, hasKin: false }, "a region alone has no kin, not even itself");
   assert.deepEqual(describeRegionKin(pickRegionKin(a, [])), { similarId: null, contrastId: null, resonateId: null, hasKin: false });
 
   assert.deepEqual(SPW_REGION_KIN_CONTRACT.cycle.map(nextKinRelation), ["contrast", "resonate", "similar"]);
