@@ -119,8 +119,7 @@
    links are there to read, not tucked behind a toggle that needs the module.
    The vessel switch stays folded away: its buttons only answer once the module
    runs. Both rules key off data-spw-cauldron-held, which composition.js writes
-   on every render, so a mounted page reached by #memory-garden-cauldron keeps
-   its compact vessel compact. */
+   on every render. On mount a targeted panel stays open. */
 .site-footer__cauldron[data-spw-cauldron-panel="compact"]:not([data-spw-cauldron-held]):target .site-footer__cauldron-body {
   display: block;
 }
@@ -1334,4 +1333,94 @@ html:has(.spw-cauldron-dialog[open]) {
 @media (max-width: 40rem) {
   .site-footer__cauldron .cauldron-ingredient-tape { grid-area: 2 / 2; justify-self: start; }
   .site-footer__cauldron .cauldron-ingredient-meta-group { grid-area: 3 / 2 / auto / -1; }
+}
+
+/* A daily scene shares its command and its result with the touch controls. */
+.cauldron-scene:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+  color: var(--material-ink-matte-strong, var(--ink));
+  font: 1rem/1.45 var(--site-sans-font, sans-serif);
+}
+
+.spw-cauldron-dialog .cauldron-scene > * {
+  min-inline-size: 0;
+}
+
+.cauldron-scene > div:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cauldron-scene :is(button, input, textarea, select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--touch-target-min, 2.75rem);
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--footer-panel-line);
+  border-radius: var(--shape-control, 0.5rem);
+  background: var(--footer-panel-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.cauldron-scene button {
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.cauldron-scene :is(input, textarea, select) {
+  flex: 4 1 9rem;
+  inline-size: 100%;
+  font: inherit;
+  opacity: 1;
+}
+
+.cauldron-scene button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface-strong);
+  font-weight: 700;
+}
+
+.cauldron-scene button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.cauldron-scene output {
+  padding: 0.75rem;
+  border-inline-start: 3px solid var(--grammar-objective-brace-color, var(--teal));
+  background: var(--spw-cauldron-well, var(--footer-panel-bg-soft));
+  font: inherit;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.cauldron-scene [role="status"]:empty {
+  display: none;
+}
+
+.cauldron-scene :is(label, a, [role="status"]),
+.cauldron-collection > summary,
+.spw-cauldron-dialog__header :is(p, button) {
+  font: 1rem/1.45 var(--site-sans-font, sans-serif);
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.cauldron-scene textarea {
+  resize: vertical;
+}
+
+.cauldron-scene button[name="keep"] {
+  background: var(--ink);
+  color: var(--surface-strong);
+}
+
+.cauldron-collection > summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--footer-panel-line);
 }

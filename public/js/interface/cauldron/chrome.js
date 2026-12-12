@@ -25,7 +25,7 @@ function ensureCauldronDialog() {
   dialog.innerHTML = `
     <header class="spw-cauldron-dialog__header">
       <div><h2 id="spw-cauldron-title" tabindex="-1" autofocus>Cauldron</h2>
-      <p id="spw-cauldron-purpose">Gather fragments. Find a connection. Keep what works.</p></div>
+      <p id="spw-cauldron-purpose">Save in this browser</p></div>
       <button type="button" class="spw-cauldron-dialog__close" aria-label="Close cauldron">Close <span aria-hidden="true">×</span></button>
     </header>`;
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
@@ -243,7 +243,9 @@ export function syncCauldronPanelCollapse(count) {
   document.querySelectorAll(PANEL_QUERY).forEach((host) => {
     if (!(host instanceof HTMLElement)) return;
     if (host.closest('dialog[open]')) return;
-    if (count > 0) {
+    // A tap before the idle mount already opened the native footer anchor.
+    // Keep it open as the interactive controls replace the first question.
+    if (count > 0 || host.matches(':target')) {
       host.dataset.spwCauldronPanel = 'open';
     } else if (host.dataset.spwCauldronPanelUser !== 'open') {
       host.dataset.spwCauldronPanel = 'compact';

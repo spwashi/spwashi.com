@@ -51,6 +51,7 @@ import {
   getCauldronVesselSpec,
   normalizeCauldronVessel,
 } from '/public/js/semantic/cauldron/contract.js';
+import { bindSceneForm } from './cauldron/scene.js';
 import { renderLiveExpression } from '/public/js/interface/cauldron/live-expression.js';
 import { appendixIndex, readTape } from '/public/js/interface/cauldron/tape.js';
 import { readEncounter } from '/public/js/semantic/cauldron/rehearsal.js';
@@ -85,6 +86,7 @@ import { canUndo, clearUndoStack, popUndoSnapshot, pushUndoSnapshot } from './ca
 let initialized = false;
 let cleanupHandle = null;
 let spellPreviewWasReady = false;
+let sceneForm;
 
 /**
  * Initialize the cauldron system.
@@ -102,6 +104,7 @@ export function initCauldron() {
   document.body.addEventListener('click', handleIngredientInspect, true);
 
   setupCauldronChrome();
+  sceneForm = bindSceneForm({ read: getCauldron, keep: addIngredient, capacity: cauldronCapacity });
   const cleanupLens = setupCompositionLens();
   bindCauldronPanelToggle();
   document.addEventListener('spw:settings:changed', syncCauldronState, { passive: true });
@@ -114,6 +117,8 @@ export function initCauldron() {
     unsubCapture();
     unwatchVariants();
     cleanupLens();
+    sceneForm?.destroy();
+    sceneForm = null;
     document.body.removeEventListener('click', handleCauldronUIActions, true);
     document.body.removeEventListener('click', handleIngredientRemoval, true);
     document.body.removeEventListener('click', handleIngredientInspect, true);
@@ -719,7 +724,7 @@ function syncIngredientAvailability() {
   document.documentElement.dataset.spwIngredientAvailability = count > 0 ? 'available' : 'scarce';
   document.documentElement.dataset.spwIngredientSourceCount = String(count);
   document.querySelectorAll('[data-cauldron-availability]').forEach((node) => {
-    node.textContent = count > 0 ? ` ${count} on this page can be held.` : ' Scroll to a highlighted word.';
+    node.textContent = count > 0 ? '' : ' Try the daily detail above.';
   });
 }
 
@@ -1008,6 +1013,7 @@ function syncCauldronState() {
     button.disabled = !canUndo();
   });
 
+  sceneForm?.refresh(ingredients);
   renderIngredientsList(ingredients);
   renderCauldronMirrors(ingredients, phase);
   syncSpellPreview(ingredients, phase);

@@ -344,7 +344,8 @@
 .header-sigil {
   display: inline-flex;
   align-items: center;
-  min-width: 11ch;
+  flex: none;
+  white-space: nowrap;
   overflow: visible;
   gap: 0.5rem;
   color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 74%, var(--active-op-color, var(--teal, #008080)) 26%);
@@ -371,10 +372,9 @@
   content: "";
   flex: 0 0 auto;
   display: inline-block;
-  width: 0.95rem;
+  width: clamp(1.85rem, 1.6rem + 1vw, 2.25rem);
   aspect-ratio: 48 / 52;
-  background: currentColor;
-  opacity: 0.88;
+  background: color-mix(in srgb, var(--teal, #008080) 72%, currentColor);
   mask: url('/public/images/logo/spw-mark-mask.svg') center / contain no-repeat;
   -webkit-mask: url('/public/images/logo/spw-mark-mask.svg') center / contain no-repeat;
 }

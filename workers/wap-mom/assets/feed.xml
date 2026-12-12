@@ -12,8 +12,8 @@
     <link href="https://wap.mom/patience/"/>
     <id>https://wap.mom/patience/</id>
     <updated>2026-09-24T00:00:00Z</updated>
-    <summary>One, minus a third, plus a fifth, and so on.</summary>
-    <content type="html">&lt;p&gt;Start with one. Take away a third. Add a fifth. Take away a seventh. Keep going forever, multiply what you have by four, and you have π exactly.&lt;/p&gt;&lt;p&gt;Madhava found this in fourteenth-century India; Leibniz found it again in 1674. It is exact, and it is slow. A thousand steps in, you are still off by about a thousandth.&lt;/p&gt;&lt;p&gt;Exact is not the same as quick.&lt;/p&gt;</content>
+    <summary>A little closer each time. Always from the other side.</summary>
+    <content type="html">&lt;p&gt;Start with one. Take away a third. Add a fifth. Take away a seventh. Keep going forever, multiply what you have by four, and you have π exactly.&lt;/p&gt;&lt;p&gt;Madhava found this in fourteenth-century India; Leibniz found it again in 1674. It is exact, and it is slow. A thousand steps in, you are still off by about a thousandth.&lt;/p&gt;&lt;p&gt;After each term, make a copy of the running sum and multiply the copy by four. The odd turns put you above π, the even turns below. Write each answer on a slip of paper and turn it over for the next one.&lt;/p&gt;&lt;p&gt;The exact answer is always between the last two you wrote.&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>No. 3.14159265 — The Square</title>
@@ -76,8 +76,8 @@
     <link href="https://wap.mom/rise/"/>
     <id>https://wap.mom/rise/</id>
     <updated>2026-09-24T00:00:00Z</updated>
-    <summary>Half full, one doubling before the top.</summary>
-    <content type="html">&lt;p&gt;A starter that doubles every four hours grows by the same small fraction every minute of those four hours. Growth that feeds on itself is written with e.&lt;/p&gt;&lt;p&gt;Left a day, it would double six times and be sixty-four times its size, if the jar allowed.&lt;/p&gt;&lt;p&gt;The jar is half full one doubling before it overflows. Most of the rising happens at the end.&lt;/p&gt;</content>
+    <summary>Leave room at the top. It’s the last half that takes you by surprise.</summary>
+    <content type="html">&lt;p&gt;She drew a line on the jar at eight. At noon she drew another, twice as high. “Plenty of room,” I said. She slipped a plate underneath.&lt;/p&gt;&lt;p&gt;Suppose the jar has straight sides and the starter keeps doubling every four hours. A quarter full at eight means half full at noon and full at four. The last half of the jar fills in the time it took to fill the second quarter.&lt;/p&gt;&lt;p&gt;For a smooth rise at that rate, multiply the starting volume by e raised to the power t × ln(2) / 4, with t in hours. A starter keeps its own hours. That is what the plate is for.&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>No. 3.1 — π</title>

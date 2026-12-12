@@ -62,7 +62,7 @@ const buildRpgModeDescriptor = () => {
         return {
             pill: 'cast memory',
             title: 'RPG Mode',
-            note: 'Cast is the collective register. Use the separate character-development page for one-person iteration, then move stable versions here once the canon is ready to keep.'
+            note: 'Try a voice in character development. If someone at the table asks to hear it again, give the speaker a place in the cast.'
         };
     }
 
@@ -78,7 +78,7 @@ const buildRpgModeDescriptor = () => {
         return {
             pill: 'world register',
             title: 'RPG Mode',
-            note: 'Keep setting notes downstream of play. Log the event, update the character card if it changed, then let lore settle into the world register.'
+            note: 'Write down what happened. If it changes what the next visitor can do, keep the rule here.'
         };
     }
 
@@ -111,7 +111,8 @@ const ensureRpgModeWidget = () => {
     const article = document.querySelector('main article');
     if (!article) return;
 
-    const hero = article.querySelector('.site-hero');
+    // Keep the authored opening above the two tools, including on register pages.
+    const hero = article.querySelector(':scope > .site-hero, :scope > [data-spw-region-role="entry-spine"]');
     const descriptor = buildRpgModeDescriptor();
     const hasLocalKit = Boolean(document.querySelector('[data-rpg-gameplay-kit], #local-gameplay-kit'));
     const actions = createElement('div', {
@@ -172,7 +173,7 @@ const ensureRpgModeWidget = () => {
                 createElement('p', { text: descriptor.note }),
                 createElement('p', {
                     className: 'frame-note',
-                    text: 'Use the builder when a sheet changes. Use sessions for dated truth. Use cast once a character has enough recurrence to deserve memory.'
+                    text: 'Update a sheet in the builder. Link each change to the session where it happened.'
                 })
             ]),
             actions
