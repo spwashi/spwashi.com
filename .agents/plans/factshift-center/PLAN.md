@@ -210,11 +210,13 @@ Built in the app (`workers/factshift-center/app/src/js/ui/gestures.ts`) and comm
 
 ## Refreshing the snapshot
 
+`node workers/factshift-center/carry-snapshot.mjs [<revision>]` runs steps 1 to 5 on the app as committed at a revision (its HEAD when none is named), in a scratch copy so the app's uncommitted edits stay out, and stops before the commit. `--stage` stages the snapshot and runs `npm run manifest:staged`. It will not carry over uncommitted edits in `assets/`, `artwork/`, `src/` or `version.json` unless passed `--allow-dirty`.
+
 1. In the app, run `npx tsc --noEmit`, then `npx vite build`.
 2. `rsync -a --delete --exclude='*.map' --exclude='.assetsignore' workers/factshift-center/app/dist/ workers/factshift-center/assets/`
 3. In `workers/factshift-center/version.json`, update `revision` and `snapshot`, and add any new query key.
 4. `node workers/factshift-center/carry-shell.mjs` carries the site's layer onto the snapshot. It writes the shell's kept list (`src/snapshot-files.js`); the head lines and the shell's registration in both `index.html` files; the merged `manifest.json`; `sw.js`; and `_headers`. Since 2026-11-08 the canvas is static, and since 2026-11-11 a file answers `/` too (its one-minute cache is a `_headers` rule), so every address is a file served at the edge; the worker runs only when no file answers, and www for `/` needs a Cloudflare Redirect Rule. So a snapshot carried without this step has no shell and no installed face. `check:workers` runs it with `--check`.
-5. `npm run check:workers`, then commit in this repository when the creator asks.
+5. `npm run check:workers`. Stage the snapshot and run `npm run manifest:staged`, since its pages stamp the expression manifest; then commit in this repository when the creator asks.
 
 **The shell (2026-11-08).** The canvas opens offline. The snapshot's own service worker registers at `/v0.0.2-alpha/` with no scope, so it never controlled `/`. The site's worker now serves `/sw.js` (`src/shell.js`) and adds one registration line to the canvas's HTML as it serves it. The app repository is untouched.
 - **Install** keeps every file the snapshot ships.
@@ -223,8 +225,6 @@ Built in the app (`workers/factshift-center/app/src/js/ui/gestures.ts`) and comm
 - **PWA architecture (2026-11-10 to 2026-11-11):** file handlers register `.spw` and `.txt` via the PWA File Handling API, routing through `window.launchQueue` into the canvas drop handler; `display_override` supports `window-controls-overlay` and `standalone`; iOS and mobile standalone capability and translucent status bar tags are carried in head; visibility change checks for background updates; share target routes shared text to `?spw=`.
 
 Headless, with the server shut down: Chrome reported no installability errors, and `/?spw=garden[care]{seed, water}` opened with three nodes. Tests are in `test/shell.test.mjs`.
-
-Nothing scripts these steps yet. A carry script like spw.quest's is a candidate once the steps run a third time.
 
 ## The difference (2026-10-30)
 
