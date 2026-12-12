@@ -101,3 +101,5 @@ npm run check:workers
 ```
 
 That check is part of `npm run check:local`.
+
+`npm run workers:drift` asks each host which of its unit's commits it serves: newest first, it fetches the files a commit changed and reads them as that commit's side or the side before, so a host that is behind is named with the commits a deploy would ship. Commits that change only worker code a fetch cannot show are named as such, uncommitted edits a deploy from this tree would carry are named apart, and spw.quest, wap.mom and autonomous.feedback also compare a page their worker renders. A deploy waiting is a decision for the creator, never a failure. The nightly Drift notice asks the same.

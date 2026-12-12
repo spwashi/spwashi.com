@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 
 import {
@@ -172,7 +176,7 @@ test('the summary says what is open, new or standing, how to see it again, and w
   }, { date: '2026-10-28' });
   const page = noticeSummary({ sha: '67318849abc' }, night1, {
     month: { day: 28, ids: ['curriculum-hero-focus'], carried: [] },
-    workers: { unprobed: ['wap-mom'] },
+    workers: { unprobed: ['wap-mom'], unseen: [{ where: 'smut.today', detail: '6 commits after d5e076c77' }] },
   });
   assert.match(page, /^## Drift notice 67318849/);
   assert.match(page, /\*\*1 open\*\* \(1 new, 0 standing\)/);
@@ -180,17 +184,126 @@ test('the summary says what is open, new or standing, how to see it again, and w
   assert.match(page, /--ids curriculum-hero-focus/);
   assert.match(page, /\*\*new\*\* Worker deploys: spw\.quest \(deploy-pending\)/);
   assert.match(page, /Not fingerprinted yet: wap-mom\./);
+  assert.match(page, /Commits a fetch cannot see, which may be live: smut\.today \(6 commits after d5e076c77\)\./);
   assert.match(noticeSummary({ sha: 'x' }, updateLedger(null, {}, { date: '2026-10-28' })), /\*\*Nothing open\.\*\*/);
   assert.equal(reproduceCommand('smoke', '/about/'), 'npm run smoke:nav:ci -- --routes "/about/"');
 });
 
-test('worker fingerprints: the module script by its hashed name, and a pending deploy as a decision', async () => {
-  const { scriptFingerprint, compareProbe, unprobedWorkers } = await import('../worker-drift.mjs');
-  assert.equal(scriptFingerprint('<script type="module" crossorigin src="/assets/main-zHteQgVP.js"></script>'), 'main-zHteQgVP.js');
-  assert.equal(scriptFingerprint('<p>no script</p>'), '');
-  const probe = { host: 'factshift.center' };
-  assert.equal(compareProbe(probe, 'main-a.js', 'main-a.js'), null);
-  assert.deepEqual(compareProbe(probe, 'main-a.js', 'main-b.js'), { where: 'factshift.center', reason: 'deploy-pending', detail: 'live main-a.js · repository main-b.js' });
-  assert.equal(compareProbe(probe, '', 'main-b.js').reason, 'unreadable');
-  assert.deepEqual(unprobedWorkers(['wap-mom', 'spw-quest', 'smut-today'], [{ worker: 'spw-quest' }]), ['smut-today', 'wap-mom']);
+test('worker drift: a live file reads as one side of a commit\'s change, hashed as git hashes it', async () => {
+  const { gitBlobId, sideOf, verdictOf } = await import('../worker-drift.mjs');
+  assert.equal(gitBlobId('hello\n'), 'ce013625030ba8dba906f756967f9e9ca394464a');
+  const edit = { status: 'M', old: 'a', new: 'b' };
+  assert.equal(sideOf(edit, { status: 200, blob: 'b' }), 'live');
+  assert.equal(sideOf(edit, { status: 200, blob: 'a' }), 'pending');
+  assert.equal(sideOf(edit, { status: 200, blob: 'c' }), 'other');
+  assert.equal(sideOf(edit, { error: 'timeout' }), 'unread');
+  assert.equal(sideOf({ status: 'A', old: '0', new: 'b' }, { status: 404, blob: 'b' }), 'pending', 'a 404 body is never the file');
+  assert.equal(sideOf({ status: 'D', old: 'a', new: '0' }, { status: 200, blob: 'page' }), 'live', 'a fallback page answers a deleted file');
+  assert.equal(sideOf({ status: 'D', old: 'a', new: '0' }, { status: 200, blob: 'a' }), 'pending');
+  assert.equal(verdictOf(['live', 'live']), 'live');
+  assert.equal(verdictOf(['live', 'pending']), 'partly');
+  assert.equal(verdictOf(['pending', 'unread']), 'pending');
+  assert.equal(verdictOf(['other']), 'other');
+  assert.equal(verdictOf(['unread']), 'unread');
+});
+
+test('worker drift: which changes a fetch can show, and at what address', async () => {
+  const { headerRules, headerSide, headersAt, ignoreTest, kindOf, urlFor, workerFirstTest } = await import('../worker-drift.mjs');
+  assert.deepEqual(['index.html', 'shelf/index.html', 'about.html', 'constructs'].map(urlFor), ['/', '/shelf/', '/about', '/constructs']);
+  const maps = ignoreTest(['# built', '**/*.map']);
+  assert.ok(maps('app.js.map') && maps('assets/app.js.map') && !maps('app.js'));
+  const first = workerFirstTest(['/*', '!/', '!/fonts/*']);
+  assert.ok(first('/learn') && !first('/') && !first('/fonts/a.woff2'));
+  assert.ok(!workerFirstTest(undefined)('/x') && workerFirstTest(true)('/x'));
+  const plan = {
+    config: 'workers/u/wrangler.jsonc', assets: 'workers/u/assets', ignored: maps,
+    workerFirst: workerFirstTest(['/m/*']), code: new Set(['workers/u/src/index.js', 'workers/lib/http.js']),
+  };
+  assert.deepEqual([
+    'workers/u/assets/index.html', 'workers/u/assets/m/x.html', 'workers/u/assets/app.js.map', 'workers/u/assets/_headers',
+    'workers/u/wrangler.jsonc', 'workers/lib/http.js', 'workers/u/test/a.test.mjs',
+  ].map((file) => kindOf(plan, file)), ['file', 'routed', 'skip', 'headers', 'config', 'code', 'skip']);
+
+  // _headers: a comment changes nothing served; a rule is read from the live answer's headers.
+  assert.deepEqual(headerRules('# Written by a.\n/*\n  A: 1\n'), headerRules('# Written by b.\n/*\n  A: 1\n'));
+  const before = headersAt(headerRules('/*\n  X-Frame-Options: DENY\n'), '/');
+  const after = headersAt(headerRules('/*\n  X-Frame-Options: DENY\n  X-Drift: 1\n/icons/*\n  Cache-Control: max-age=60\n'), '/');
+  assert.deepEqual(after, { 'x-frame-options': 'DENY', 'x-drift': '1' });
+  assert.equal(headerSide(before, after, { 'x-frame-options': 'DENY' }), 'pending');
+  assert.equal(headerSide(before, after, { 'x-frame-options': 'DENY', 'x-drift': '1' }), 'live');
+  assert.equal(headerSide(before, before, {}), 'none');
+});
+
+test('worker drift: newest commit first until one is live; newer ones ship or stay unseen', async () => {
+  const { closingLine, lineOf, noticeRows, statusOf, walkCommits } = await import('../worker-drift.mjs');
+  const commit = (sha, subject, verdict) => ({ sha: sha.padEnd(40, '0'), date: `2026-12-1${sha[0]}T09:00:00+00:00`, subject, changes: [], verdict });
+  const walk = await walkCommits([
+    commit('5e', 'code only', 'unseen'), commit('4d', 'a page', 'pending'), commit('3c', 'a comment in _headers', 'none'),
+    commit('2b', 'the page before', 'live'), commit('1a', 'older', 'live'),
+  ], async (one) => one.verdict);
+  assert.equal(walk.serves.subject, 'the page before');
+  assert.ok(!('changes' in walk.serves));
+  assert.deepEqual([walk.toShip.map((one) => one.subject), walk.unseen.map((one) => one.subject)], [['a page'], ['code only']]);
+  assert.equal((await walkCommits([commit('4d', 'a page', 'unread')], async (one) => one.verdict)).unread, true);
+
+  const result = { worker: 'door', host: 'door.example', walked: 5, ...walk, asTree: null, render: [], tree: { served: [], carried: ['src/index.js'] } };
+  assert.equal(statusOf(result), 'behind');
+  assert.equal(lineOf(result), 'door.example: 1 to ship after 2b0000000 (2026-12-12): 4d0000000 a page; 1 commit since a fetch cannot see: 5e0000000 code only; a deploy from this tree would also carry src/index.js');
+  assert.deepEqual(noticeRows([result]), {
+    pending: [{ where: 'door.example', reason: 'deploy-pending', detail: '1 to ship after 2b0000000 (2026-12-12): 4d0000000 a page' }],
+    unseen: [{ where: 'door.example', detail: '1 commit after 2b0000000' }],
+  });
+  const current = { ...result, toShip: [], unseen: [], tree: { served: [], carried: [] } };
+  assert.equal(lineOf(current), 'door.example: current at 2b0000000 (2026-12-12)');
+  const rendered = { ...current, host: 'quest.example', walked: 0, serves: null, render: [{ path: '/learn', same: false }, { path: '/build', same: true }] };
+  assert.equal(lineOf(rendered), 'quest.example: /learn renders differently live');
+  assert.equal(closingLine([result, current, rendered]), '1 of 3 hosts current; to ship: door.example (1), quest.example (/learn)');
+});
+
+test('worker drift: a unit\'s history against what its host answers, in a scratch repository', async () => {
+  const { checkUnit, checkWorkers, gitBlobId, lineOf } = await import('../worker-drift.mjs');
+  const root = mkdtempSync(path.join(tmpdir(), 'worker-drift-'));
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=drift', '-c', 'user.email=drift@example.test', '-c', 'commit.gpgsign=false', ...args], { cwd: root, stdio: 'pipe' });
+  const put = (file, text) => {
+    mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    writeFileSync(path.join(root, file), text);
+  };
+  const host = (files) => async (_, at) => (files[at]
+    ? { status: 200, blob: gitBlobId(files[at]), bytes: Buffer.from(files[at]), headers: { 'x-frame-options': 'DENY' } }
+    : { status: 404, blob: gitBlobId('Not found'), bytes: Buffer.from('Not found'), headers: {} });
+  const unit = { id: 'door', dir: 'workers/door', hosts: ['door.example'] };
+  try {
+    git('init', '-q', '-b', 'main');
+    put('workers/door/wrangler.jsonc', '{\n  // a door\n  "name": "door",\n  "assets": { "directory": "./assets" },\n}\n');
+    put('workers/door/assets/index.html', '<p>one</p>\n');
+    put('workers/door/assets/_headers', '# Written by a.\n/*\n  X-Frame-Options: DENY\n');
+    git('add', '.');
+    git('commit', '-qm', 'first door');
+    put('workers/door/assets/index.html', '<p>two</p>\n');
+    put('workers/door/assets/app.js', 'console.log(2);\n');
+    git('add', '.');
+    git('commit', '-qm', 'second door');
+    put('workers/door/assets/_headers', '# Written by b.\n/*\n  X-Frame-Options: DENY\n');
+    git('commit', '-qam', 'a comment in the headers');
+
+    const behind = await checkUnit(unit, { root, ask: host({ '/': '<p>one</p>\n' }) });
+    assert.equal(behind.serves.subject, 'first door');
+    assert.deepEqual(behind.toShip.map((one) => one.subject), ['second door']);
+    assert.match(lineOf(behind), /^door\.example: 1 to ship after [0-9a-f]{9} \(\d{4}-\d\d-\d\d\): [0-9a-f]{9} second door$/);
+    const receipt = await checkWorkers({ root, cluster: { units: [unit] }, ask: host({ '/': '<p>one</p>\n' }) });
+    assert.equal(receipt.schema, 'workers-receipt.v1');
+    assert.deepEqual(receipt.pending.map((row) => [row.where, row.reason]), [['door.example', 'deploy-pending']]);
+
+    const live = { '/': '<p>two</p>\n', '/app.js': 'console.log(2);\n' };
+    const current = await checkUnit(unit, { root, ask: host(live) });
+    assert.deepEqual([current.serves.subject, current.toShip.length], ['second door', 0]);
+
+    put('workers/door/assets/index.html', '<p>three</p>\n');
+    assert.deepEqual((await checkUnit(unit, { root, ask: host(live) })).tree, { served: [], carried: ['assets/index.html'] });
+    const served = await checkUnit(unit, { root, ask: host({ ...live, '/': '<p>three</p>\n' }) });
+    assert.deepEqual(served.tree, { served: ['assets/index.html'], carried: [] });
+    assert.equal(served.serves.subject, 'second door', 'served from this tree, which holds the second door');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

@@ -318,6 +318,7 @@ export function noticeSummary(notice, folded, { month = null, subjects = null, w
     lines.push('- Nothing.');
   }
   if (workers?.unprobed?.length) lines.push(`- Not fingerprinted yet: ${workers.unprobed.join(', ')}.`);
+  if (workers?.unseen?.length) lines.push(`- Commits a fetch cannot see, which may be live: ${workers.unseen.map((row) => `${cell(row.where)} (${cell(row.detail)})`).join(', ')}.`);
   lines.push('');
   if (cleared.length) {
     lines.push('### Cleared this run');
