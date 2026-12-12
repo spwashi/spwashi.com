@@ -18,7 +18,7 @@ export const STORIES = [
     cadence: { baseMs: 2800, jitterMs: 900 },
     gradient: { tempo: 20, pressure: 58, voice: 32, structure: 55, warmth: 35, edge: 78 },
     kicker: "turpentine, rag paper, the last bus already gone",
-    summary: "The drying racks are full and your shift ended forty minutes ago. Nadia still has two plates left to wipe.",
+    summary: "Nadia says she needs a second pair of eyes on the last proof. There’s a question in the margin, in pencil.",
     pairing: "Nadia (she/her), master printer · you, the apprentice who stayed",
     tags: ["print studio", "ink on wrists", "held still", "tongue", "slow buildup", "consent asked twice"],
     critique: {
@@ -35,13 +35,13 @@ export const STORIES = [
         phase: "arrive",
         sense: "iron, oil ink, cooling air",
         craft: "The cooling press sets an audible clock so the prose never has to declare that the scene is slow.",
-        text: "The Vandercook press clicks as it cools, iron ticking back toward room temperature. Outside, the avenue drains from wet headlights to sodium amber. Nadia wipes black oil ink from a copperplate with the heel of her rag, {slot:speed|unhurried|measured|sure|restless}, forearms corded, sleeves rolled above the elbow where a smudge of Prussian blue sits like a thumbprint nobody washed away.",
+        text: "Nadia has drawn a little box in the margin of the last proof. Beside it, in the pencil she uses for corrections, she’s written Dinner? You look up. She’s wiping the second plate, {slot:speed|unhurried|measured|sure|restless}, a smear of Prussian blue on her elbow that nobody washed away. The only sound in the shop is the Vandercook ticking back toward room temperature.",
       },
       {
         phase: "notice",
         sense: "cool water on dry collarbones",
-        craft: "Skipping the towel breaches ordinary distance through temperature before a single line of dialogue lands.",
-        text: "You stayed to stack the rag paper because she asked if you wanted a ride home, and neither of you mentioned the rain stopped twenty minutes ago. When she rinses her hands at the deep porcelain sink, she does not reach for a towel. She walks behind your stool instead and sets both cool, damp {slot:touch|fingers|palms|knuckles|mouth} over your collarbones, {slot:pause|pausing a breath|lingering there|waiting there|holding you there} until your breathing shifts under them.",
+        craft: "A penciled question gets a spoken answer. Skipping the towel lets you feel how quickly she crossed the room.",
+        text: "You take the pencil and check the box. Below it you write, Can I kiss you first? At the deep porcelain sink Nadia reads the proof twice. “Yes,” she says. “Can I put my hands here?” You nod. She skips the towel. From behind your stool she rests her cool, damp {slot:touch|fingers|palms|knuckles|fingertips} on your collarbones, {slot:pause|pausing a breath|lingering there|waiting there|holding you there} until you tilt your head back for the kiss.",
         beat: {
           kind: "linger",
           label: "Hold this moment",
@@ -58,7 +58,7 @@ export const STORIES = [
         phase: "build",
         sense: "oak edge, cold air, held pause",
         craft: "Stopping completely after parting clothes lets anticipation do heavier work than motion alone.",
-        text: "She keeps your wrists pinned {slot:grip|lightly|loosely|firmly|hard} to the edge of the proofing table—not hard, only enough to establish who gets to set the pace. Her mouth starts at the pulse below your jaw and takes {slot:rhythm|an unholy amount of time|a slow, deliberate minute|steady, hungry breaths|barely ten seconds} crossing your sternum. When she slides your trousers down to mid-thigh and parts you with her thumbs, she {slot:tease|barely pauses|hesitates|stops completely|holds dead still} just to watch your stomach tighten in the cold studio air.",
+        text: "She keeps your wrists pinned {slot:grip|lightly|loosely|firmly|hard} to the edge of the proofing table, just as you asked. Her mouth starts at the pulse below your jaw and takes {slot:rhythm|an unholy amount of time|a slow, deliberate minute|steady, hungry breaths|barely ten seconds} crossing your sternum. When she slides your trousers down to mid-thigh and parts you with her thumbs, she {slot:tease|barely pauses|hesitates|stops completely|holds dead still} just to watch your stomach tighten in the cold studio air.",
       },
       {
         phase: "brink",
@@ -79,9 +79,9 @@ export const STORIES = [
       },
       {
         phase: "land",
-        sense: "shop rag, lukewarm tea, coat sleeve",
+        sense: "cooling press, paper cup, coat sleeve",
         craft: "Holding the coat sleeve outside carries the scene's restraint past the alley door without sentimentality.",
-        text: "Afterward she hands you a clean shop rag and a paper cup of lukewarm {slot:aftertaste|tap water|chamomile|peppermint|ginger tea} from the kettle by the paper cutter. Her knuckles are red from turpentine and warm water. When she finally unlocks the steel alley door, the street is clean and silver, and she walks you to your bike without letting go of your coat sleeve once.",
+        text: "Afterward, over a paper cup of {slot:aftertaste|tap water|chamomile|peppermint|ginger tea}, you hear the last click of the press. Outside, Nadia catches your coat sleeve. “I know a place that does breakfast all night.” She reaches for her pocket without letting go and takes out the folded proof. Under your question she’s drawn a second box. The check goes clean through the paper.",
       },
     ],
     keeps: [
@@ -91,7 +91,7 @@ export const STORIES = [
       "without letting go",
     ],
     edition: {
-      tease: "Cool, damp {slot:touch|palms} on dry collarbones—waiting there without reaching for a towel until your {slot:honorific|please} changes the speed limit of the room.",
+      tease: "She reads your answer twice. Her {slot:touch|palms|fingers|knuckles|fingertips} are still wet when she asks, “Here?”",
       couplePrompt: "Tonight: agree that the slower person keeps both hands still for sixty seconds before naming what they want.",
       circleNote: "Craft lens: physical labor (ink, rag paper, cooling iron) doubles as pacing clock—try writing an encounter timed to an object cooling down.",
     },
@@ -123,7 +123,7 @@ export const STORIES = [
     cadence: { baseMs: 1100, jitterMs: 450 },
     gradient: { tempo: 88, pressure: 86, voice: 90, structure: 18, warmth: 42, edge: 22 },
     kicker: "ice machine humming, neon bleeding under the door",
-    summary: "You split the same storm corridor in two cars and took adjacent rooms. Nobody made it past the coat rack.",
+    summary: "At mile marker 47 the pass closes. Mateo, who has spent ninety miles on your bumper, finally gets to ask what the two flashes meant.",
     pairing: "Mateo (he/him), courier running the same route · you",
     tags: ["motel stop", "spoken filth", "against the wall", "fast", "hands and mouth", "no preamble"],
     critique: {
@@ -140,7 +140,7 @@ export const STORIES = [
         phase: "arrive",
         sense: "cedar spray, wet wool, linoleum",
         craft: "Opening with the deadbolt and light switch turns ninety miles of off-page tension into immediate kinetic weight.",
-        text: "Room 11 smells like cedar air freshener and wet wool. You barely have the deadbolt thrown before Mateo’s boots hit the linoleum and his hands {slot:grip|catch|wrap|clamp|dig into} the waistband of your jeans—not asking about the pass, not shaking off his jacket, just {slot:speed|pulling|backing|hauling|shoving} you backward until the light switch clicks off behind your shoulder blades.",
+        text: "Two taps on the door of Room 11. “Same as your brake lights,” Mateo says. Rain runs off his nose onto the linoleum. “Was that a signal?” “First one was a deer. Second one was for you. Get in here.” Wet wool, cheap cedar spray, the deadbolt thrown. You take his hands and put them where you want them. They {slot:grip|catch|wrap|clamp|dig into} the waistband of your jeans. He’s already {slot:speed|pulling|backing|hauling|shoving} you back until the light switch clicks off behind your shoulder blades.",
       },
       {
         phase: "notice",
@@ -186,7 +186,7 @@ export const STORIES = [
         phase: "land",
         sense: "highway wind, thermos coffee, radar glow",
         craft: "Silent practical care (coffee, radar, hairline kiss) balances a scene that spent all its speech during the heat.",
-        text: "Ten minutes later the highway wind rattles the windowpane and he is pulling fresh coffee out of a battered thermos on the nightstand. He hands you the lid cup without a word, kisses the sweaty hairline behind your ear {slot:closeness|briefly|quietly|softly|tenderly}, and checks the radar while your knees are still shaking.",
+        text: "Ten minutes later the window rattles. Mateo checks the radar and pours thermos coffee into the lid. He hands it over without a word, kisses your hairline {slot:closeness|briefly|quietly|softly|tenderly}. On his phone the pass goes green. He turns the screen facedown. Against the back of his hand you tap twice.",
       },
     ],
     keeps: [
@@ -196,7 +196,7 @@ export const STORIES = [
       "without a word",
     ],
     edition: {
-      tease: "“I stared at your tail-lights for ninety miles,” he says, {slot:touch|teeth} at your lower lip—not even taking off the wet jacket before the deadbolt throws.",
+      tease: "“I stared at your tail-lights for ninety miles,” he {slot:speech|murmurs|says|rasps|growls}. His jacket is still dripping.",
       couplePrompt: "Tonight: skip the warm-up talk; describe the first thirty seconds when one of you walks through the door.",
       circleNote: "Craft lens: ambient budget motel cues (thermos, ice machine, drywall) make fast heat credible—where does speed feel earned rather than rushed?",
     },
@@ -228,7 +228,7 @@ export const STORIES = [
     cadence: { baseMs: 1900, jitterMs: 650 },
     gradient: { tempo: 52, pressure: 46, voice: 66, structure: 20, warmth: 92, edge: 48 },
     kicker: "rain on the skylight, wooden spoon, nobody dressed for company",
-    summary: "You both meant to cook dinner properly. Instead, Eli steals an olive off your thumb and forgets the burner is off.",
+    summary: "For three winters Eli has claimed your sweater shrank in the wash. Tonight you’re determined to get it back.",
     pairing: "Eli (they/them), years in and still greedy · you",
     tags: ["domestic warmth", "teasing", "laughter mid-kiss", "mouths and hands", "familiar touch", "aftercare baked in"],
     critique: {
@@ -245,13 +245,13 @@ export const STORIES = [
         phase: "arrive",
         sense: "garlic, cedar soap, borrowed wool",
         craft: "One domestic detail ('where all the drawers stick') establishes years of shared life without a line of backstory.",
-        text: "The garlic is already minced and the pot isn’t even warm yet when Eli {slot:grip|leans|crowds|presses|pins} you back against the butcher block, hips settling between yours with the shameless ease of someone who knows where all the drawers stick. They smell like cedar soap, rosemary, and the wool sweater they stole from your closet three winters ago.",
+        text: "“That’s my sweater.” “It shrank,” Eli says. You’ve heard this for three winters. You put down the garlic knife and take hold of a sleeve. There are six good inches of wool past the end of their hand. “Tragic,” you say. Eli {slot:grip|leans|crowds in|presses close|moves in} for a kiss, steering you back against the butcher block with the ease of someone who knows where all the drawers stick. The wool smells of cedar soap and garlic.",
       },
       {
         phase: "notice",
         sense: "brined salt, warm ribs under wool",
         craft: "A playful bait-and-switch with salt turns an everyday gesture into physical laughter and skin-temperature awareness.",
-        text: "“Taste,” they say, holding a brined olive between two fingers right at your {slot:touch|chin|throat|lips|mouth}, except when you part for it they nudge it against your bottom lip {slot:speed|slowly|lazily|eagerly|impatiently} and kiss the salt right off instead. You laugh against them, hands slipping up under the hem of their oversized sweater where the skin over their ribs is always {slot:temperature|soft under wool|three degrees warmer|flush with heat|fever-warm} than yours.",
+        text: "“Taste,” they say, holding a brined olive between two fingers right at your {slot:touch|chin|throat|lips|mouth}, except when you part for it they nudge it against your bottom lip {slot:speed|slowly|lazily|eagerly|impatiently} and kiss the salt right off instead. You laugh against them, hands slipping up under the hem of their oversized sweater where the skin over their ribs is {slot:temperature|soft under wool|three degrees warmer than yours|flush with heat|fever-warm}.",
         beat: {
           kind: "linger",
           label: "Stay in the laugh",
@@ -289,9 +289,9 @@ export const STORIES = [
       },
       {
         phase: "land",
-        sense: "damp washcloths, skylight rain, unmatched socks",
+        sense: "warm washcloths, skylight rain, unmatched socks",
         craft: "Returning to the stove in unmatched socks closes the domestic circle without flattening the afterglow.",
-        text: "Eli fetches two damp washcloths from the utility drawer, wipes your thighs clean with {slot:closeness|quiet care|easy grace|absurd tenderness|shameless devotion}, and drops their forehead against your collarbone while the rain beats silver across the skylight. Five minutes later you turn the stove back on in nothing but two unmatched socks and the same borrowed sweater.",
+        text: "Rain drums on the skylight. Eli brings two warm washcloths and cleans the salt from your fingers with {slot:closeness|quiet care|easy grace|absurd tenderness|shameless devotion}. Five minutes later you’re at the stove in unmatched socks and your own sweater. “Well?” Eli asks. You have to roll the sleeves up twice to stir the pot. “Terrible,” you say. “You’ll have to keep it.”",
       },
     ],
     keeps: [
@@ -332,9 +332,9 @@ export const STORIES = [
     since: "2026-11-17",
     cadence: { baseMs: 3200, jitterMs: 850 },
     gradient: { tempo: 26, pressure: 70, voice: 74, structure: 94, warmth: 24, edge: 92 },
-    kicker: "brass desk lamp, fountain pen, three rules spoken before touching",
-    summary: "Every Tuesday she drafts the terms on heavy cream cardstock. Tonight you asked her to underline clause four twice.",
-    pairing: "Dr. Vale (she/her) · you, who signed the margin",
+    kicker: "brass desk lamp, fountain pen, one new rule in borrowed handwriting",
+    summary: "Every Tuesday Dr. Vale brings a card with three rules. Tonight you bring a fourth, written in your best imitation of her hand.",
+    pairing: "Dr. Vale (she/her) · you, who wrote the fourth rule",
     tags: ["structured protocol", "praise and edge", "kneeling", "spoken terms", "controlled pace", "clear safeword"],
     critique: {
       engine: "Articulate syntax forced inside peak arousal: every consent rule and edge pause doubles as psychological charge.",
@@ -350,7 +350,7 @@ export const STORIES = [
         phase: "arrive",
         sense: "green banker's lamp, wool rug, cream card",
         craft: "Posture ('hands open palms-up') puts the negotiated frame into the reader's body before a single line is spoken.",
-        text: "The study holds one warm cone of light from the green glass banker’s lamp; everything outside it is bookshelves and quiet street noise three floors down. Dr. Vale sits in the leather wingback with a fountain pen capped beside a single index card. You kneel on the folded wool rug to the left of her knee, posture {slot:stance|open|still|composed|straight}, hands open palms-up on your thighs because that was clause one.",
+        text: "“My fours are open at the top.” That’s all Dr. Vale has to say about the line you’ve added to her card. Under the green glass of the banker’s lamp, she uncaps her fountain pen. For a moment you think she’ll strike it out. She underlines it twice. You kneel on the folded wool rug by her chair, posture {slot:stance|open|still|composed|straight}, hands open palms-up on your thighs. Clause one.",
       },
       {
         phase: "hinge",
@@ -396,7 +396,7 @@ export const STORIES = [
         phase: "land",
         sense: "soft timer ring, cashmere, mineral water, wet ink",
         craft: "Initialing the index card closes the ritual in the exact material grammar that opened it.",
-        text: "When the timer rings softly from the blotter three minutes later, you are wrapped in her cashmere cardigan on the rug, sipping {slot:aftertaste|cold mineral water|warm tea|spiced cider|honeyed chamomile} from a heavy tumbler while she initials the index card in wet black ink and drops it into the cedar box between you.",
+        text: "The timer rings. You’re on the rug in her cashmere cardigan, drinking {slot:aftertaste|cold mineral water|warm tea|spiced cider|honeyed chamomile}. Dr. Vale initials the card in wet black ink. Instead of filing it in the cedar box, she turns it over and draws an open four. “Like this.” She passes you the pen. “You’ll be writing next week’s.”",
       },
     ],
     keeps: [
@@ -406,7 +406,7 @@ export const STORIES = [
       "in wet black ink",
     ],
     edition: {
-      tease: "“You do not come,” she reads from clause four, “without naming the exact sensation that pushes you over.” Answer cleanly—{slot:honorific|ma’am} is listening.",
+      tease: "She reads your rule {slot:rule|quietly|smoothly|coolly|precisely}. It sounds different in her voice.",
       couplePrompt: "Tonight: write three short rules on a scrap of paper before undressing, and require plain spoken syntax right at the brink.",
       circleNote: "Craft lens: forcing articulate speech inside peak arousal creates instant dramatic friction—test what happens when consent rules double as dirty talk.",
     },

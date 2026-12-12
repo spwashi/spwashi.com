@@ -344,53 +344,6 @@ const APP_JS = `(() => {
     });
   });
 
-  /* 4b. Room dial on "/" — instant oklab temperature + shelf filter with ?mood= URL parity. */
-  const dial = document.getElementById("room-dial");
-  const shelf = document.querySelector("ul.pieces");
-  const dialStatus = document.getElementById("dial-status");
-  if (dial && shelf) {
-    const pills = [...dial.querySelectorAll("a[data-mood]")];
-    const applyMood = (mood, push = true) => {
-      const next = mood || "all";
-      if (next === "all") delete document.documentElement.dataset.moodTint;
-      else document.documentElement.dataset.moodTint = next;
-      pills.forEach((a) => {
-        if (a.dataset.mood === next) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      });
-      let visible = 0;
-      shelf.querySelectorAll(":scope > li").forEach((li) => {
-        const card = li.querySelector("[data-register]");
-        const show = next === "all" || (card && card.dataset.register === next);
-        li.hidden = !show;
-        if (show) visible += 1;
-      });
-      if (dialStatus) {
-        dialStatus.textContent = next === "all"
-          ? "All four doors are open."
-          : "Tuned to " + next + " — " + visible + (visible === 1 ? " scene open below." : " scenes open below.");
-      }
-      if (push && "replaceState" in history) {
-        const target = next === "all" ? "/" : "/?mood=" + encodeURIComponent(next);
-        history.replaceState(null, "", target);
-      }
-    };
-    dial.addEventListener("click", (e) => {
-      const a = e.target.closest("a[data-mood]");
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      applyMood(a.dataset.mood, true);
-    });
-    document.querySelectorAll(".registers a[data-mood]").forEach((a) => {
-      a.addEventListener("click", (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        applyMood(a.dataset.mood, true);
-        shelf.scrollIntoView({ behavior: document.documentElement.dataset.move === "still" ? "auto" : "smooth", block: "nearest" });
-      });
-    });
-  }
-
   /* 4c. Configurable gradient-backed word slots, inline tuner popover & editorial screenshot framing. */
   const slotState = (() => {
     try { return JSON.parse(localStorage.getItem(ROOM_KEY) || "{}") || {}; } catch { return {}; }
@@ -1677,16 +1630,55 @@ function renderEditorialShot(story, { showLink = false, mood = "" } = {}) {
 </section>`;
 }
 
+// A small two-ink frontispiece for the daily cover.
+const COVER_ART = {
+  "after-hours": `<g transform="rotate(-12 90 115)">
+    <path fill="var(--panel)" d="M41 54h102v130H41z M34 47h102v130H34z"/>
+    <path d="M49 65h56M49 72h70M49 79h50M49 86h65M49 93h41M50 113h15v15H50zM53 119l5 5 16-20"/>
+    <path stroke-width="3" d="M128 92l-34 62-9 7 2-11 34-62zM87 150l7 4M118 94l7 4"/>
+  </g>`,
+  dispatch: `<path fill="var(--panel)" d="M10 122l30-22 23 13 54-41 53 46v77H10z"/>
+    <path d="M10 142h160M32 195l52-53M137 195l-44-53M87 149v5m0 7v11m0 9v14M133 128v37"/>
+    <rect x="114" y="90" width="38" height="42" rx="4" fill="var(--panel)"/>
+    <path stroke-width="3" d="M128 99l-8 16h13m-5-8v16m8-24h10l-8 24"/>
+    <path d="M30 62l-5 10M46 68l-7 14M111 39l-6 12M135 57l-4 9"/> `,
+  threshold: `<path fill="var(--panel)" d="M20 137q70-21 140 0-8 50-70 50t-70-50Z"/>
+    <path d="M20 137q70 22 140 0M40 149q14 21 33 24"/>
+    <g transform="rotate(24 100 99)" fill="var(--panel)">
+      <path d="M96 149V93C69 85 82 35 100 35s31 50 4 58v55z"/>
+      <path d="M95 47q-17 28 0 36"/>
+    </g>
+    <path d="M87 133Q71 91 31 85q6 23 37 25M60 99Q32 101 33 120q24 3 27-21Z"/>
+    <ellipse cx="82" cy="130" rx="18" ry="12" transform="rotate(-34 82 130)" fill="var(--panel)"/>`,
+  dossier: `<path d="M94 88v88m7-88v88M130 86v45m-2 0h4v7h-4z"/>
+    <path fill="var(--panel)" d="M40 84q0-35 23-35h63q22 0 22 35v7H40zM72 176h50l12 9H60z"/>
+    <path d="M48 82q0-24 16-24h52M40 84h108"/>
+    <g transform="rotate(-11 61 148)">
+      <path fill="var(--panel)" d="M24 122h71v50H24z"/>
+      <path stroke-width="2.5" d="M58 131l-10 17h20m-6-12v22M44 162h28m-28 4h28"/>
+    </g>`,
+};
+
+function renderCover(story) {
+  return `<svg class="cover" aria-hidden="true" viewBox="0 0 180 210" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 195V89a80 80 0 0 1 160 0v106Z" stroke-opacity=".65"/>
+    <circle cx="90" cy="92" r="62" fill="currentColor" fill-opacity=".12" stroke="none"/>
+    ${COVER_ART[story.slug] || ""}
+    <path d="M10 202h160M4 195h172"/>
+  </svg>`;
+}
+
 function renderStoryCard(story, { today = false, mood = "" } = {}) {
   const reg = registerOf(story);
   const href = storyHref(story.slug, mood);
   const gradAttr = story.gradient ? ` data-gradient="${escapeHtml(JSON.stringify(story.gradient))}"` : "";
   return `<article class="card card-${escapeHtml(reg.name)}${today ? " card-today" : " card-row"}" data-register="${escapeHtml(reg.name)}"${gradAttr}>
+  ${today ? renderCover(story) : ""}
   <p class="kicker"><span class="badge badge-${escapeHtml(reg.name)}">${escapeHtml(reg.name)}</span> · ${escapeHtml(reg.promise)} · <span data-words="${wordCount(story)}">${escapeHtml(readLength(story))}</span></p>
   <h3 class="card-title"><a href="${href}">${escapeHtml(story.title)}</a></h3>
-  ${today ? renderHeatLine(story) : ""}
-  <p class="card-kicker">${escapeHtml(story.kicker)}</p>
+  ${today ? "" : `<p class="card-kicker">${escapeHtml(story.kicker)}</p>`}
   <p class="card-summary">${escapeHtml(story.summary)}</p>
+  ${today ? renderHeatLine(story) : ""}
   <p class="fit-note" data-fit-for="${escapeHtml(story.slug)}" hidden></p>
   ${today ? `<p class="card-pairing">${escapeHtml(story.pairing)}</p>` : ""}
   <p class="cta-row">${today
@@ -1814,7 +1806,6 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .2rem; }
     .hero-top h1 { margin: 0; }
     .age { font-size: .78rem; margin: 0; color: var(--muted); letter-spacing: .02em; }
-    .dial-whisper { font-size: .78rem; margin: .35rem 0 0; opacity: .82; }
 
     /* Corridor ribbon: sleek glowing room doors with hidden scrollbar */
     .corridor { display: flex; flex-wrap: nowrap; gap: .2rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0; padding: .2rem 0 .4rem; border-top: 1px solid color-mix(in oklab, var(--line) 55%, transparent); mask-image: linear-gradient(90deg, #000 0, #000 94%, transparent 100%); }
@@ -1836,14 +1827,16 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .corridor-title { font-size: .84rem; font-family: "Iowan Old Style", Georgia, serif; }
 
     /* Mood dial: tactile satin pills */
-    .room-dial { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; gap: .38rem; margin: .55rem 0 0; padding: .15rem 0; }
-    .room-dial::-webkit-scrollbar { display: none; }
+    .room-dial { display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 0; }
     .dial-pill {
-      flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 .88rem;
-      color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: .11em; font-size: .7rem; font-weight: 600;
-      border-radius: 999px; border: 1px solid var(--line); background: color-mix(in oklab, var(--panel) 80%, transparent);
-      transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+      display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); padding: 0 .85rem;
+      color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: .09em; font-size: .72rem; font-weight: 600;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
     }
+    @media (max-width: 32rem) {
+      .dial-pill { flex: 1 1 auto; padding-inline: .35rem; letter-spacing: .04em; }
+    }
+    .dial-pill, .card-today .cta { min-height: 44px; }
     .dial-pill:hover { color: var(--fg); border-color: var(--line-strong); }
     .dial-pill[aria-current="true"] { color: var(--fg); border-color: var(--room-accent); background: color-mix(in oklab, var(--room-accent) 20%, var(--panel)); box-shadow: 0 0 18px color-mix(in oklab, var(--room-accent) 24%, transparent); }
     .dial-pill[data-mood="slow"][aria-current="true"] { border-color: var(--slow); color: var(--slow); }
@@ -1854,6 +1847,16 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     /* Velvet cards & home shelf grid */
     .home-lead { margin-top: .75rem; }
     .card { margin: .45rem 0; }
+    .card-slow { --room-accent: var(--slow); }
+    .card-dirty { --room-accent: var(--dirty); }
+    .card-warm { --room-accent: var(--warm); }
+    .card-sharp { --room-accent: var(--sharp); }
+    .cover { float: right; width: 22%; margin: 0 0 .6rem 1rem; color: var(--room-accent); }
+    @media (min-width: 42rem) {
+      .card-today { display: grid; grid-template-columns: minmax(0, 1fr) 29%; column-gap: 1.5rem; }
+      .card-today > :not(.cover) { grid-column: 1; }
+      .cover { grid-column: 2; grid-row: 1 / span 7; width: 100%; align-self: center; margin: 0; }
+    }
     .card-today {
       position: relative;
       border: 1px solid color-mix(in oklab, var(--room-accent) 38%, rgba(255, 234, 228, .09));
@@ -2236,8 +2239,7 @@ function layout({ title, description, canonical, body, crumb = "", prefs = SETTL
     .next { margin: 2.25rem 0 0; }
     .next .card { margin-top: .5rem; }
 
-    ul.pieces { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-    ul.pieces > li[hidden] { display: none; }
+    ul.pieces { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 
     .also { display: grid; gap: .85rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); margin: .5rem 0 0; }
     .also .card { margin: 0; border-top: 1px solid var(--line); padding: .75rem 0 0; }
@@ -2498,7 +2500,7 @@ function renderIndex(clock, prefs, mood = "") {
     : `<p class="note">Want a different default room or larger words? <a href="/settle/">Settle in</a> and this device remembers.</p>`;
 
   const dialPills = [
-    `<a class="dial-pill" data-mood="all" href="/"${!activeMood ? ' aria-current="true"' : ""}>Everything</a>`,
+    `<a class="dial-pill" data-mood="all" href="/"${!activeMood ? ' aria-current="true"' : ""}>All</a>`,
     ...Object.values(REGISTER).map(
       (reg) => `<a class="dial-pill" data-mood="${escapeHtml(reg.name)}" href="/?mood=${escapeHtml(reg.name)}"${activeMood === reg.name ? ' aria-current="true"' : ""}>${escapeHtml(reg.name)}</a>`
     ),
@@ -2515,7 +2517,7 @@ function renderIndex(clock, prefs, mood = "") {
     .join("");
 
   const list = others
-    .map((s) => `<li${activeMood && s.register !== activeMood ? " hidden" : ""}>${renderStoryCard(s, { mood: activeMood })}</li>`)
+    .map((s) => `<li>${renderStoryCard(s, { mood: activeMood })}</li>`)
     .join("");
 
   const editorialTeases = STORIES.map((s) => renderEditorialShot(s, { showLink: true, mood: activeMood })).join("");
@@ -2531,20 +2533,19 @@ function renderIndex(clock, prefs, mood = "") {
     body: `<section class="home-hero" aria-labelledby="site-title">
   <div class="hero-top">
     <h1 id="site-title">Read with the door shut.</h1>
-    <p class="age">18+ · private · <a data-exit href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">leave anytime</a></p>
+    <p class="age">18+ · explicit fiction · <a data-exit href="${escapeHtml(LEAVE_URL)}" rel="noreferrer">leave anytime</a></p>
   </div>
-  <p class="lede lede-heat">One of these rooms is already the way you like to be touched.</p>
-  <nav class="room-dial" id="room-dial" aria-label="Room mood filter">${dialPills}</nav>
-  <p class="note dial-whisper" id="dial-status" aria-live="polite">${activeMood ? `Tuned to ${escapeHtml(activeMood)} — ${escapeHtml(REGISTER[activeMood].audience)}.` : "All four doors are open."}</p>
+  <p class="lede lede-heat">Four stories. Pick a mood.</p>
+  <nav class="room-dial" id="room-dial" aria-label="Choose the featured story by mood">${dialPills}</nav>
 </section>
 ${RETURN_PATH}
 <section class="home-lead" aria-labelledby="today-title">
-  <h2 id="today-title" class="kicker">${activeMood ? `${escapeHtml(activeMood)} lead` : `Today · ${escapeHtml(clock.date)}`}</h2>
+  <h2 id="today-title" class="kicker">${activeMood ? `${escapeHtml(activeMood)} · ${escapeHtml(REGISTER[activeMood].audience)}` : `Today · ${escapeHtml(clock.date)}`}</h2>
   ${renderStoryCard(featured, { today: true, mood: activeMood })}
   <p class="murmur">${escapeHtml(murmur(clock))}</p>
 </section>
 <section class="home-shelf" aria-labelledby="pieces-title">
-  <h2 id="pieces-title" class="kicker">Still warm</h2>
+  <h2 id="pieces-title" class="kicker">The other three rooms</h2>
   <ul class="pieces">${list}</ul>
 </section>
 ${renderGradientTuner()}

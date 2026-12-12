@@ -50,16 +50,20 @@ test('story pages provide reading controls, inline margin beats, word slots, and
   }
 });
 
-test('room mood dial filters index routes on GET ?mood= and /today.json exposes full catalog', async () => {
-  const warmHtml = await (await get('/?mood=warm')).text();
-  assert.match(warmHtml, /<html lang="en" data-mood-tint="warm">/);
-  assert.match(warmHtml, /<a class="dial-pill" data-mood="warm" href="\/\?mood=warm" aria-current="true">warm<\/a>/);
-  assert.match(warmHtml, /Salt on the counter/);
+test('each mood features its own room and leaves three other doors open', async () => {
+  for (const [mood, slug] of Object.entries({ slow: 'after-hours', dirty: 'dispatch', warm: 'threshold', sharp: 'dossier' })) {
+    const html = await (await get('/?mood=' + mood)).text();
+    assert.ok(html.includes(`<html lang="en" data-mood-tint="${mood}">`));
+    assert.ok(html.includes(`data-mood="${mood}" href="/?mood=${mood}" aria-current="true"`));
+    const lead = html.match(/<section class="home-lead"[\s\S]*?<\/section>/)[0];
+    assert.ok(lead.includes(`<a class="cta" href="/${slug}/?mood=${mood}">`));
+    const shelf = html.match(/<ul class="pieces">[\s\S]*?<\/ul>/)[0];
+    assert.equal(shelf.match(/<li>/g)?.length, 3);
+    assert.ok(!shelf.includes(`data-register="${mood}"`));
+  }
+});
 
-  const sharpHtml = await (await get('/?mood=sharp')).text();
-  assert.match(sharpHtml, /<html lang="en" data-mood-tint="sharp">/);
-  assert.match(sharpHtml, /Clause four/);
-
+test('/today.json exposes the full catalog', async () => {
   const jsonRes = await get('/today.json');
   assert.equal(jsonRes.status, 200);
   const data = await jsonRes.json();
