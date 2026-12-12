@@ -131,7 +131,7 @@ const DEFAULT_FEED = Object.freeze({
       promo: {
         label: 'Release record',
         operator: '@',
-        title: 'Revisit the November 13 record',
+        title: 'Revisit the December 13 record',
         summary: 'The A-cycle close and its receipts stay on Now while the next cycle builds on them.',
         href: '/now/#release-receipts',
         cta: 'Open the receipts',
