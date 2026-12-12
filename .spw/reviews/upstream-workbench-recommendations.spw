@@ -1,10 +1,11 @@
 # Upstream Spw-Workbench Recommendations
 #
 # Synthesized findings, benchmarks, intermediate forms, and cultural practices
-# from spwashi.com (279 surfaces, 3,688 citations, 460+ expressions) addressed to
+# from spwashi.com (original sample of 279 surfaces, 3,688 citations, 460+ expressions) addressed to
 # language models and engineers working on the spw-workbench compiler and CLI.
 #
-# This document organizes recommendations across four primary axes:
+# Start with factshift_design and current_priorities for factshift.center. The broader review follows
+# across four axes:
 # 1. Performance & Traversal Hygiene (walk costs, content-addressed caching, telemetry)
 # 2. CLI Shape & Unix Composability (dual-read piping, resolver, linter, onboarding-arc)
 # 3. Intermediate Forms (fingerprints, resolved citations, expression geometry, precipitates)
@@ -70,6 +71,100 @@ fixity = "tending"
 
 expression = consumer[recommendations]{performance.cli.intermediate.culture}<upstream>
 
+^"factshift_design"{
+  direction = "Let a maker play with how an idea moves, then deliberately change what it says. Before letting go, they should be able to predict the words that will change. Afterwards they should be able to point to those words and find their way back."
+  evidence = `Source review and local function probes at app e7592dd. The pain points below are design hypotheses. Test them with makers before treating them as observed behaviour.`
+
+  release = .{
+    question = "If I let go here, will I move the drawing or rewrite the line?"
+    risk = `In src/js/simulation/nodes/anatomy-drop.ts, leanSeat requires readsWhole but dropIntoLine can attempt the same reorder without it. In handling/circle.ts a throw skips free-node insertion while a held part can still reach dropIntoLine. Speed and a quiet preview are unreliable ways to predict a write.`
+    trial = `In links mode take oats to the last seat in pantry{rice.oats.flour}. Before release, show pantry{rice.flour.oats} in the held line with the changed stretch marked. Drag back out to cancel. Repeat with pantry{rice,oats,flour}, where the same gesture cannot reorder a list by seat.`
+    decision = "Use one proposed edit for preview and release. If the source has changed or the destination cannot be located, let the drawing settle and keep the words. Preserve free movement on an unfinished line. Allow a local edit when its exact extent is known."
+    feedback = "Keep the destination visible beyond the fingertip. On release, show the changed words and offer to reverse that edit. A reversal restores the original spacing and selection. It need not replay the simulation."
+  }[reg=facet]
+
+  connection = .{
+    question = "Did I write this connection, did the map infer it, or did these two things just drift together?"
+    risk = `file-map.ts links bare names to the first matching head and also draws written references. Hidden suppresses written ties while implicit naming links can remain. Near can move a held line while map cells stay fixed. Distance alone cannot explain a relationship.`
+    probe = `In src/ts/simulation/references.ts, linkNodeReferences with two word nodes A and B named signals and one part C named @signals chose A. Reversing A and B chose B. Supplying an existing A to C edge in the original order produced no additional reference link. This checks link generation only.`
+    decision = "On selection, show the written token and its destination together. Say when a match comes only from a shared name. If scope cannot distinguish two candidates, let the maker inspect both before a pull or jump. Keep one visible tie when several reasons connect the same pair, with each reason available on inspection."
+    check = "Hide written ties, then ask why a remaining tie exists. Swap two same-named statements. A change of drawing order alone must never silently redirect a resolved reference."
+  }[reg=facet]
+
+  return = .{
+    question = "Where did the flour go when I folded the pantry?"
+    risk = `brace-folds.ts remembers a manual opening by path and word. Two jars can trade contents while both keys stay the same. A fold preference at a place and the selected piece of writing can then disagree.`
+    decision = "While the flour is hidden, mark its nearest visible enclosing jar. On the map, mark the containing statement. Return to the precise part on reopening without forcing other folds open. If an edit removed the part, stop at the surviving parent and say what disappeared."
+    check = "Compare folding, entering and editing. Folding changes detail, entering changes the local root, and editing changes the source. Ask the maker to recover the flour after each without resetting the view. Repeat with two identical jars to catch false certainty."
+  }[reg=facet]
+
+  first_trial = `Start with release. Compare today's seat highlight with the proposed line preview on the same ordered, comma-separated and partially read inputs. Before release ask what will be written. After release ask the maker to restore the line. Record wrong predictions, unintended writes and successful returns separately. Any unannounced rewrite blocks expanding the gesture to more forms.`
+  access = "Repeat on a phone and with keyboard alone. Use the existing held line and landmark for the proposed order, an explicit apply action and a way to cancel. With motion off, the destination and changed words must still be evident. Keep the resting canvas clear."
+}[reg=facet]
+
+^"current_priorities"{
+  goal = "Give Factshift enough evidence to preview a safe edit, explain a tie and recover a selection. Test the browser reader against the local reader on one gesture first."
+  baseline = `workers/factshift-center/version.json records app e7592dd and reader 2026.12.11-pre.1 from Workbench 320515e0. App paths below start at workers/factshift-center/app. CLI observations are local. Canvas checks are proposed trials.`
+  handoff = `.spw/_workbench/.spw/caches/journal/2026-12-11-factshift-instrumentation.spw, shared_input and lane_reading. The pin already supports --through normalize. Start with the existing part table and inspection products before extending the browser reader.`
+  boundary = "Workbench identifies written occurrences, their source ranges and the limits of each reading. Factshift decides what folds, where a selection returns and how strongly a link pulls."
+
+  edit_preview = .{
+    goal = "Know which part of a partly read line can be edited safely."
+    ask = "Check whether existing reader products can identify the original parent, ordered children, separators and consumed range for a proposed move. Report any overlap with recovered or unmapped text. Keep the gesture and rewrite policy in Factshift."
+    trial = `Compare the proposed source from line-slots.ts editLine with the reader's ranges for the pantry reorder. Include a binding prefix, irregular spaces and an unfinished sibling. Re-read the result. Check child order, unchanged bytes outside the edit and exact restoration on cancel or reversal.`
+    stop = "If the existing products suffice, fix preview and release together in Factshift. Request an upstream field only with a failing example showing the missing information."
+  }[reg=facet]
+
+  selection = .{
+    goal = "Return to the right jar after folding a nested body."
+    evidence = `src/js/modes/spw/line-anatomy.ts attaches spans to drawn nodes. For pantry{water, bowl{}} the pinned CLI reports coordinateSpace prepared and spanMapping unmapped. A prepared offset could select the wrong text in the original line.`
+    probe = `cd .spw/_workbench && printf '%s' 'pantry{water, bowl{}}' | npm run --silent spw -- inspect source --stdin --through normalize --events none --json`
+    ask = "Carry the original UTF-16 range and source revision through normalization wherever the correspondence is known. Mark generated or unmapped ranges explicitly. Expose the same distinction to the browser."
+    trial = `Select the second ~jar in pantry{~jar{rice}, ~jar{flour}}. Switch depth from all to one, enter the folded body and return via the map. The original range must still pick the jar containing flour. After reordering, resolve against the new revision or report ambiguity. Never reuse the old offset blindly.`
+  }[reg=facet]
+
+  references = .{
+    goal = "Let a maker follow either written reference even when both point to one target."
+    evidence = `src/ts/simulation/references.ts deduplicates by kind, lowercased target and slot. ExtractedReference has no source range. src/js/modes/spw/file-map.ts keeps map cells fixed even in near mode.`
+    limit = `The structure probe completes for proof{ @signals, @signals }. Adding signals.> as a third item triggers prose fallback at this pin. Test selector handling separately before replacing the local extractor.`
+    ask = "Expose one record per written reference before grouping links. Include raw spelling, authored range, selector slot when present and the basis for resolution. Distinguish a unique target from multiple candidates or a missing target. Compare the reader output with the local extractor before retiring any fallback."
+    trial = `With signals defined, read proof{ @signals, @signals }. Check two distinct @signals ranges. Toggle drawn, near, hidden and drawn again. Selection should survive hiding the ties. Only the held line should pull in near mode. The map should keep its layout.`
+  }[reg=facet]
+
+  recovery = .{
+    goal = "Explain why an unfinished body has no parts to open."
+    probe = `cd .spw/_workbench && printf '%s' 'outer{open' | npm run --silent spw -- inspect source --stdin --through structure --events none --json`
+    evidence = `The CLI returns ok true while the consumption receipt says complete false and proseFallback true. A successful command alone cannot tell the canvas whether to offer expansion.`
+    ask = "Make the consumption result directly available beside the browser reading for a held line and for each statement in a file."
+    trial = `Read outer{open beside a complete statement. Keep the unfinished source visible and its neighbour navigable. Close the brace and check that outer{open} can be entered without moving the neighbour's selection.`
+  }[reg=facet]
+}[reg=facet]
+
+^"editor_follow_up"{
+  scope = `2026-12-12 at 320515e0. Paths below start in .spw/_workbench. These are source checks and proposed acceptance tests. The weekly entries preserve observations at earlier pins.`
+
+  first = .{
+    goal = "Keep Concepts and Spirit current when a collaborator writes a file outside VS Code."
+    evidence = `extensions/vscode-spw/src/annotation-index.ts rebuilds on activation and 100 ms after an editor save. A timer cannot confirm that the server has indexed the write.`
+    change = "Refresh after the server publishes an updated index. Coalesce bursts and discard replies older than the latest completed refresh."
+    test = "With the editor open, create a closed .spw file on disk with one named annotation. Rename the annotation twice, then delete the file. After each index update both views should match a fresh rebuild without a manual save. Delay the first reply until after the second to check ordering."
+  }[reg=facet]
+
+  second = .{
+    goal = "Keep citations intact when a referenced asset moves."
+    evidence = `packages/spw-lsp/src/handlers/rename-files.ts skips individual non-.spw files before checking incoming links.`
+    change = "Select edits by resolved target and limit replacements to the path span of each authored citation."
+    test = "Move a cited HTML file with a fragment in its citation. Preview one edit per matching citation, preserve the fragment, and leave prose and a same-named file in another directory untouched. Apply the inverse move and compare the original text byte for byte."
+  }[reg=facet]
+
+  third = .{
+    goal = "Show which active plans cite a surface without inflating the count with archived plans."
+    evidence = `packages/spw-lsp/src/handlers/reference-graph.ts uses expectsReferrers only to filter orphan reports. Its .agents/ exclusion says nothing about incoming links.`
+    change = "Check incoming links first. Filter the active plan view by directory segment and leave orphan reporting independent."
+    test = "Point three index.spw files at one surface under .agents/plans/live/, .agents/plans/archive/old/ and .agents/plans/archive-tools/. The active incoming list should contain live and archive-tools exactly once each."
+  }[reg=facet]
+}[reg=facet]
+
 # ==============================================================================
 # 1. PERFORMANCE & TRAVERSAL HYGIENE
 # ==============================================================================
@@ -78,8 +173,7 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
   ~#context: "Measured against a 279-surface corpus in an active monorepo environment with submodules and dependencies."
 
   walk_isolation: .{
-    ~#severity: "dominates all CLI latency"
-    claim: "`--from .spw` must prune infrastructure directories (.git, node_modules, _workbench, dist, build) by default."
+    status = `Shipped for query. packages/spw-cli/src/fs-walk.test.ts covers mounted files, authored plans and .git. The figures below predate pruning.`
     measured: .{
       pruned_consumer_walk_ms = 11
       unpruned_spw_root_ms = ">120000 (timed out)"
@@ -87,20 +181,19 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
       files_traversed_pruned = 279
       speedup_factor = ">10000x"
     }[reg=facet]
-    recommendation: "Default file discovery must ignore `.git`, `node_modules`, `_workbench`, `dist`, and `build`. Provide `--include-infrastructure` (or `--all`) to opt into full tree traversal. Respect an optional `.spwignore` file at repo root."
-    probe: `spw query --from .spw/conventions,.spw/language --selector pathRefs --count` vs `spw query --from .spw --selector pathRefs --count`
+    probe: `spw query --from .spw --selector pathRefs --count --stats`
+    regression = "Use a small fixture with one authored citation and one under _workbench. Expect one by default and two with --include-infrastructure. Keep .git excluded in both runs."
   }[reg=facet]
 
   content_addressed_memoization: .{
     claim: "Repeated AST parsing across agentic tool loops creates unnecessary CPU churn."
-    recommendation: "Implement an optional content-addressed cache (`.spw-cache` or in-memory LRU) keyed by `sha256(fileContent)`. When unchanged, restore AST/precipitates directly from cache."
-    benefit: "Reduces whole-corpus linting and query passes from ~2500ms to <150ms in continuous pair-programming sessions."
+    recommendation: "Implement an optional content-addressed cache (`.spw-cache` or in-memory LRU) keyed by content digest, parser version and dialect options. Resolve relative links against each source path after reuse."
+    test: "Compare cold, warm and one-file-changed runs on identical inputs. Require identical results to an uncached run, including relative links in byte-identical files in different directories. Report median time and actual hits."
   }[reg=facet]
 
   execution_telemetry: .{
-    claim: "Without explicit telemetry, latency regressions and traverse leaks are invisible until hard timeouts occur."
-    recommendation: "Standardize `--stats` flag across all CLI subcommands reporting structured metrics:"
-    schema: `.{ files_walked = 279, files_parsed = 279, bytes_read = 482100, cache_hits = 0, parse_ms = 82, total_ms = 114 }[reg=facet]`
+    status = `packages/spw-cli/src/query.ts already reports --stats on stderr. packages/spw-cli/src/walk-stats.ts sets cache_hits to a constant zero.`
+    recommendation: "Count actual reuse when caching lands. Keep stdout byte-identical with and without --stats and verify a warm hit followed by a miss after editing the source."
   }[reg=facet]
 }
 
@@ -512,12 +605,12 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
     `=[highlight] Fold surface-decorations.ts 120ms regex timer into AST semanticTokens: keep ~> and ~!(...) whole, distinguish prefix-act vs infix-join on . ~ ^ & @ (0bfb99e5), and include < > in open/close brace polarity :: highlight[tokens]{digraph.position.polarity}<ast>`,
     `+[refactor] Drop !from.endsWith('.spw') on renamed targets in rename-files.ts so moving .js/.css/.html/.md/asset files updates .spw citations, rewrite PLAN.md links on .spw moves, and extend F2 to @alias, ^"section" (+ #fragments), claim #id, and r7 snake_case decomposition :: refactor[polyglot]{paths.handles.sections}<safe>`,
     `![nav] Link bare code-position @alias tokens (fixing unquoted r6_prose_restraint refs skipped by STRING|PHRASE-only prose-handles.ts), land HTML #id and Markdown #heading fragments on their exact line, and add Plans/Claims/Wonders to Spw: Navigate :: nav[handles]{code.fragments.quickpick}<two_hop>`,
-    `^[topography] Fix _archive/ vs archive/ in reference-graph.ts:88 and project four topographic layers across vscode-spw Atlas and factshift.center: Fixity Elevation (stable->experimental inversion alerts), Bundle Watersheds, HTML/CSS/JS Grounding Bridges, and Twinkle Contours :: topography[layers]{elevation.watershed.grounding.twinkle}<atlas>`,
+    `^[topography] Check archive scope separately from orphan filtering in reference-graph.ts and project four topographic layers across vscode-spw Atlas and factshift.center: Fixity Elevation (stable->experimental inversion alerts), Bundle Watersheds, HTML/CSS/JS Grounding Bridges, and Twinkle Contours :: topography[layers]{elevation.watershed.grounding.twinkle}<atlas>`,
   ][reg=set]
   measured = .{
     pin = `0bfb99e5 (glued arrows, hyphenated booleans, PartTable.hashOf, positional glyph classes, part-lens register memory)`
     vscode_screenshots = `Concepts: 0 matches & Spirit: No annotations indexed yet on unsaved agent-written cache; ^"thesis" & ^"law_1" lensed as ◇ 1 #tag; 0 lenses on 5 %measures; triple Frame/Entered echo; 12 unpaired Ambient Braids rows; self-pointing => .spw/... inlay; code-position @expression_query & @expression_card unlinked while backtick (@expression_card) links`
-    highlighting_and_graph_bugs = `3 overlapping highlighters; ~!(...) painted as orange ! action; rename-files.ts:54 ignores non-.spw target moves; reference-graph.ts:88 checks '_archive/' instead of 'archive/' and skips all .agents/ plans`
+    highlighting_and_graph_bugs = `3 overlapping highlighters; ~!(...) painted as orange ! action; rename-files.ts:54 ignores non-.spw target moves; reference-graph.ts:88 checks '_archive/' instead of 'archive/' and exempts .agents/ plans from orphan reports`
     scholarly_corpus = `57/57 live plan indexes aligned to r6_prose_restraint + r7_atomic_tokens (8368/8368 citations resolve, 1043 HTML expressions parsed)`
     quest_and_factshift = `workers/spw-quest/assets/shelf within 360 chars of 275,000-char cap on (scene) additions; /pivot and /specimens static query gap open beside client-side /physics?line=; 2 consumer regex fallbacks for undated >> entries`
   }[reg=facet]
