@@ -11,6 +11,30 @@ import { MODULE_DEFS } from '../../public/js/runtime/catalog/index.js';
 import { analyzePortableModules, extractModuleExportContract } from '../lib/portable-audit.mjs';
 
 const ROOT = process.cwd();
+// One reading of every module's import closure, shared by the tests below.
+let fullReport = null;
+const portableReport = () => (fullReport ??= analyzePortableModules({ root: ROOT, defs: MODULE_DEFS }));
+
+// Declared mountable on another site, but held here by their own code: what
+// holds each, by kind. A module that comes free leaves this list; one that
+// gets caught, or caught by more, is named until its entry or its code says so.
+const OWED_PORTABILITY = {
+  guide: 'host-policy: grounded memory, interface layer, settings profile',
+  haptics: 'host-policy: grounded memory, interface layer',
+  'module-effects': 'host-policy: ctx.registry',
+  'prompt-utils': 'host-policy: grounded memory, interface layer, location.origin, settings profile',
+  'query-link-composer': 'host-policy: settings profile',
+  'settings-page': 'host-policy: interface layer, location.origin, settings profile',
+  'smart-console': 'portable: grounded memory, interface layer, settings profile',
+  spells: 'host-policy: grounded memory, settings profile',
+  'spw-cms-surface': 'portable: a root-relative asset path',
+  'spw-document-room': 'portable: chrome',
+  'spw-literal-parser': 'portable: a root-relative asset path',
+  'spw-paste': 'host-policy: chrome',
+  'tuning-discovery': 'host-policy: chrome, settings profile',
+};
+const blockerKind = (blocker) => blocker.match(/\(this site's ([^)]+)\)/)?.[1]
+  || blocker.replace(/ at .*$/, '').replace(/^reads (\S+),.*$/, '$1');
 
 const UPGRADED_MODULES = [
   ['spw-code', 'public/js/modules/tools/spw-code.js'],
@@ -98,12 +122,17 @@ test('standalone inoculant modules remain free of site-only portability blockers
     'image-utilization',
     'pretext-physics',
   ]);
-  const report = await analyzePortableModules({
-    root: ROOT,
-    defs: MODULE_DEFS.filter((def) => inoculants.has(def.id)),
-  });
+  const report = (await portableReport()).filter((row) => inoculants.has(row.id));
+  assert.equal(report.length, inoculants.size);
   for (const item of report) {
     assert.deepEqual(item.blockers, [], `${item.id}: unexpected portability blockers`);
     assert.ok(item.contract?.story, `${item.id}: missing story in portable report`);
   }
+});
+
+test('every module mounts where its catalog entry says it can, or owes what holds it to this site', async () => {
+  const held = Object.fromEntries((await portableReport())
+    .filter((row) => row.verdict !== row.declared)
+    .map((row) => [row.id, `${row.declared}: ${[...new Set(row.blockers.map(blockerKind))].sort().join(', ')}`]));
+  assert.deepEqual(held, OWED_PORTABILITY);
 });
