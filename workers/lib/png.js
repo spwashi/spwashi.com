@@ -1,3 +1,10 @@
+/** A PNG's width and height from its header, or null when the bytes are not a PNG. */
+export function pngSize(bytes) {
+  const view = bytes ? Buffer.from(bytes) : null;
+  if (!view || view.length < 24 || view.toString("hex", 0, 8) !== "89504e470d0a1a0a" || view.toString("ascii", 12, 16) !== "IHDR") return null;
+  return { width: view.readUInt32BE(16), height: view.readUInt32BE(20) };
+}
+
 /** Check the format of a full-bleed app icon exported as opaque RGB PNG. */
 export function assertIconPng(bytes, size, name) {
   if (bytes.length < 33 ||

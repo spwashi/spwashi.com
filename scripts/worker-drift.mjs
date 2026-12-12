@@ -31,6 +31,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { headerRules, headersAt, ignoreTest, parseJsonc, urlFor, workerFirstTest } from '../workers/lib/edge.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FETCH_TIMEOUT_MS = 15000;
@@ -55,57 +56,6 @@ export function gitBlobId(bytes) {
   return createHash('sha1').update(`blob ${body.length}\0`).update(body).digest('hex');
 }
 
-const escapeRe = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-/** An address pattern, where "*" spans folders, as a test of an address. */
-function addressTest(pattern) {
-  const re = new RegExp(`^${pattern.split('*').map(escapeRe).join('.*')}$`);
-  return (at) => re.test(at);
-}
-
-/** run_worker_first as a test of an address: true for every address, or patterns where "!" excludes. */
-export function workerFirstTest(setting) {
-  if (setting === true) return () => true;
-  if (!Array.isArray(setting)) return () => false;
-  const rules = setting.map((pattern) => ({ not: pattern.startsWith('!'), test: addressTest(pattern.replace(/^!/, '')) }));
-  return (at) => rules.some((rule) => !rule.not && rule.test(at)) && !rules.some((rule) => rule.not && rule.test(at));
-}
-
-/** A glob's regular expression source: "**\/" any folders, "*" within one. */
-function globSource(glob) {
-  let out = '';
-  for (let at = 0; at < glob.length; at += 1) {
-    if (glob.startsWith('**/', at)) {
-      out += '(?:.*/)?';
-      at += 2;
-    } else if (glob.startsWith('**', at)) {
-      out += '.*';
-      at += 1;
-    } else if (glob[at] === '*') out += '[^/]*';
-    else if (glob[at] === '?') out += '[^/]';
-    else out += escapeRe(glob[at]);
-  }
-  return out;
-}
-
-/** .assetsignore lines as a test of a path inside the assets folder. */
-export function ignoreTest(lines = []) {
-  const rules = lines.map((line) => line.trim()).filter((line) => line && !line.startsWith('#')).map((line) => {
-    const glob = line.replace(/^\//, '').replace(/\/$/, '');
-    const anchored = line.startsWith('/') || glob.includes('/');
-    return new RegExp(`${anchored ? '^' : '(?:^|/)'}${globSource(glob)}(?:$|/)`);
-  });
-  return (rel) => rules.some((rule) => rule.test(rel));
-}
-
-/** The address a file in a unit's assets answers at, by html_handling's default. */
-export function urlFor(rel) {
-  if (rel === 'index.html') return '/';
-  if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`;
-  if (rel.endsWith('.html')) return `/${rel.slice(0, -'.html'.length)}`;
-  return `/${rel}`;
-}
-
 const IMPORT = /(?:^|[\s;}])(?:import|export)\s[^;]*?\sfrom\s*["'](\.{1,2}\/[^"']+)["']|(?:^|[\s;])import\s*["'](\.{1,2}\/[^"']+)["']|\bimport\(\s*["'](\.{1,2}\/[^"']+)["']\s*\)/g;
 
 /** The files a worker's main module imports by relative path, itself included. */
@@ -122,10 +72,6 @@ export function codeFiles(main, read) {
     }
   }
   return seen;
-}
-
-function parseJsonc(text) {
-  return JSON.parse(text.replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 }
 
 /** What a unit serves and from where, read from its config. */
@@ -211,37 +157,6 @@ export function verdictOf(sides) {
   if (live && pending) return 'partly';
   if (live) return 'live';
   return pending ? 'pending' : 'other';
-}
-
-/** _headers as rules: an address pattern and the lines under it, comments dropped. */
-export function headerRules(text = '') {
-  const rules = [];
-  for (const line of String(text).split('\n')) {
-    if (!line.trim() || line.trim().startsWith('#')) continue;
-    if (!/^\s/.test(line)) rules.push({ pattern: line.trim(), lines: [] });
-    else rules.at(-1)?.lines.push(line.trim());
-  }
-  return rules;
-}
-
-/** The headers rules set at one address, by lowercase name. */
-export function headersAt(rules, at) {
-  const set = {};
-  for (const rule of rules) {
-    if (!addressTest(rule.pattern)(at)) continue;
-    for (const line of rule.lines) {
-      if (line.startsWith('!')) {
-        delete set[line.slice(1).trim().toLowerCase()];
-        continue;
-      }
-      const colon = line.indexOf(':');
-      if (colon < 1) continue;
-      const name = line.slice(0, colon).trim().toLowerCase();
-      const value = line.slice(colon + 1).trim();
-      set[name] = set[name] ? `${set[name]}, ${value}` : value;
-    }
-  }
-  return set;
 }
 
 /** Which side of a _headers change the host's answer shows; none when nothing at that address changed. */

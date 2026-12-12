@@ -208,15 +208,11 @@ test('worker drift: a live file reads as one side of a commit\'s change, hashed 
 });
 
 test('worker drift: which changes a fetch can show, and at what address', async () => {
-  const { headerRules, headerSide, headersAt, ignoreTest, kindOf, urlFor, workerFirstTest } = await import('../worker-drift.mjs');
-  assert.deepEqual(['index.html', 'shelf/index.html', 'about.html', 'constructs'].map(urlFor), ['/', '/shelf/', '/about', '/constructs']);
-  const maps = ignoreTest(['# built', '**/*.map']);
-  assert.ok(maps('app.js.map') && maps('assets/app.js.map') && !maps('app.js'));
-  const first = workerFirstTest(['/*', '!/', '!/fonts/*']);
-  assert.ok(first('/learn') && !first('/') && !first('/fonts/a.woff2'));
-  assert.ok(!workerFirstTest(undefined)('/x') && workerFirstTest(true)('/x'));
+  // The edge model itself is held in workers/lib/test/edge.test.mjs; here, what the probe makes of it.
+  const { headerSide, kindOf } = await import('../worker-drift.mjs');
+  const { headerRules, headersAt, ignoreTest, workerFirstTest } = await import('../../workers/lib/edge.js');
   const plan = {
-    config: 'workers/u/wrangler.jsonc', assets: 'workers/u/assets', ignored: maps,
+    config: 'workers/u/wrangler.jsonc', assets: 'workers/u/assets', ignored: ignoreTest(['**/*.map']),
     workerFirst: workerFirstTest(['/m/*']), code: new Set(['workers/u/src/index.js', 'workers/lib/http.js']),
   };
   assert.deepEqual([
@@ -224,11 +220,9 @@ test('worker drift: which changes a fetch can show, and at what address', async 
     'workers/u/wrangler.jsonc', 'workers/lib/http.js', 'workers/u/test/a.test.mjs',
   ].map((file) => kindOf(plan, file)), ['file', 'routed', 'skip', 'headers', 'config', 'code', 'skip']);
 
-  // _headers: a comment changes nothing served; a rule is read from the live answer's headers.
-  assert.deepEqual(headerRules('# Written by a.\n/*\n  A: 1\n'), headerRules('# Written by b.\n/*\n  A: 1\n'));
+  // _headers: a rule is read from the live answer's headers.
   const before = headersAt(headerRules('/*\n  X-Frame-Options: DENY\n'), '/');
   const after = headersAt(headerRules('/*\n  X-Frame-Options: DENY\n  X-Drift: 1\n/icons/*\n  Cache-Control: max-age=60\n'), '/');
-  assert.deepEqual(after, { 'x-frame-options': 'DENY', 'x-drift': '1' });
   assert.equal(headerSide(before, after, { 'x-frame-options': 'DENY' }), 'pending');
   assert.equal(headerSide(before, after, { 'x-frame-options': 'DENY', 'x-drift': '1' }), 'live');
   assert.equal(headerSide(before, before, {}), 'none');

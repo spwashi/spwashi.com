@@ -1,0 +1,60 @@
+# Unit Stances
+#
+# The principles a worker unit holds are checks in workers/lib/conformance.js,
+# run over every unit in workers/cluster.json by
+# workers/lib/test/conformance.test.mjs, against what each host would answer
+# from its own folder (workers/lib/local-edge.js). A unit that departs from a
+# principle on purpose says why on an @ line; a gap a unit owes says on a ?
+# line what closing it takes. A ( ) after the reason holds the line to the
+# addresses it names. The suite fails on a departure no line names, and on a
+# line that no longer departs, so this file stays the truth. A unit added to
+# cluster.json is held to every principle from its first run, and a product
+# spawned from the kit brings stances of its own.
+
+#>unit_stances
+#:convention #!workers #!conformance #!spawn
+#:operation #!contract
+#:fixity #!tending
+
+@principles: ~"../../workers/lib/conformance.js"
+@suite: ~"../../workers/lib/test/conformance.test.mjs"
+@edge: ~"../../workers/lib/local-edge.js"
+@cluster: ~"../../workers/cluster.json"
+
+@spw_quest[scripts_in_files]{"each room's script is the worker's own function written into the page, so it runs before the page's controls bind, with no import, and is the code the tests run"}
+@autonomous_feedback[scripts_in_files]{"no assets folder: the worker is the whole product, and its one client script rides in the page it serves"}
+@factshift_center[scripts_in_files]{"the shell registration is the worker's own function written into the canvas head, so the code that registers is the code the tests run"}
+@factshift_center[reads_whole]{"a canvas: a line is read by drawing it, and drawing takes a script"}
+@mutex_buzz[reads_whole]{"/now/ is the lock's embed, framed inside other pages; the page that frames it holds the reading"}("/now/")
+@wap_mom[reads_whole]{"a clipping is one passage cut out with its source, sized to survive a screenshot; its heading is the issue's"}("/*/clip/")
+
+?factshift_center[policy]{"carry-shell.mjs writes no security set: a content security policy and a framing rule for the canvas, once its shell registration moves to a file or takes a hash"}
+?texture_website[reads_whole]{"the page has no top heading: the day's look, named in an h1"}
+?mutex_buzz[policy]{"an unknown address answers the not-found page under the /* rule alone, which sets no policy or framing rule; one set there must leave /now/ framable"}("/404")
+?mutex_buzz[marked]{"the not-found page names the lock's icon, as the other pages do"}("/404")
+?wap_mom[reads_whole]{"the not-found page is the worker's bare Not found: a page in an issue's dress, with a heading and a way home"}("/404")
+?wap_mom[marked]{"the not-found page names the icon the issues carry"}("/404")
+
+#>wonder_scripts_in_files
+?["Should scripts arriving as files stay the default, when three units write their worker's own functions into the page on purpose?"]{
+  ~#expect: "Keep it as the default: a file is cached, hashed and allowed by name, and a departure costs a reason here, so a fourth unit has to say why."
+  ~#probe(run)
+  !probe{ "node --test workers/lib/test/conformance.test.mjs" }
+  $%[scripts.files_by_default, scripts.tested_functions, scripts.per_unit]
+}
+
+#>wonder_canvas_policy
+?["What does factshift.center's canvas need before it can take a content security policy?"]{
+  ~#expect: "Only its shell registration: the canvas's modules already arrive as files, so script-src 'self' holds once the registration is a file too."
+  ~#probe(run)
+  !probe{ "node --test workers/lib/test/conformance.test.mjs" }
+  $%[canvas.registration_file, canvas.registration_hash, canvas.no_policy]
+}
+
+#>wonder_canvas_scripts_off
+?["Should the canvas say, with scripts off, what it is and where a line reads without one?"]{
+  ~#expect: "Yes, in a sentence: spw.quest's pivot reads any line with scripts off, so the canvas can point there."
+  ~#probe(run)
+  !probe{ "node --test workers/lib/test/conformance.test.mjs" }
+  $%[canvas.says_itself, canvas.stays_an_app]
+}
