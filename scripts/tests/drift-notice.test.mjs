@@ -320,10 +320,11 @@ test('the notice CLI flags new failures, ages standing ones, and carries them th
   assert.deepEqual(afterDeploy.notice.open.map((row) => row.where), ['about-opening']);
 });
 
-test('the public reader uses the Notice check run URL and leads with its headline', async () => {
+test('the public reader uses the Notice check run URL, leads with its headline, and lists the rest by weight', async () => {
   const base = '/repos/owner/site';
   const run = { id: 42, head_sha: 'abcdefghxyz', conclusion: 'failure', event: 'schedule', created_at: '2026-12-12T09:17:00Z' };
   const annotations = [
+    { title: 'Waiting on a decision', annotation_level: 'notice', message: 'Worker deploys: a host (deploy-pending)' },
     { title: 'New failure', annotation_level: 'failure', message: 'About clipped' },
     { title: 'Drift notice abcdefgh', annotation_level: 'failure', message: 'Red: 1 new failure' },
     { title: 'Runner startup', annotation_level: 'warning', message: 'Runner log' },
@@ -341,6 +342,7 @@ test('the public reader uses the Notice check run URL and leads with its headlin
     '[drift:last] Drift notice abcdefgh · scheduled · red · 2026-12-12 09:17 UTC',
     '  ✖ Drift notice abcdefgh: Red: 1 new failure',
     '  ✖ New failure: About clipped',
+    '  · Waiting on a decision: Worker deploys: a host (deploy-pending)',
   ]);
   const oldRun = lastNoticeLines({ run, jobs: [{ name: 'Pocket attention', conclusion: 'failure' }] });
   assert.match(oldRun.join('\n'), /✖ Pocket attention\n.*wrote no notice lines/);

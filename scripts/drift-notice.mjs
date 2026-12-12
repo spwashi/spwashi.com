@@ -547,8 +547,10 @@ export async function lastNotice(repo, fetchJson) {
 }
 
 const MARKS = { failure: '✖', warning: '⚠', notice: '·' };
+// The API keeps its own order; the reader puts what made the run red first.
+const WEIGHT = { failure: 0, warning: 1, notice: 2 };
 
-/** A notice read from the API as a few lines: its headline and lines, or the failed jobs of a run that wrote none. */
+/** A notice read from the API as a few lines: its headline, then its lines by weight, or the failed jobs of a run that wrote none. */
 export function lastNoticeLines(read) {
   if (!read) return ['[drift:last] no finished Drift notice yet'];
   const { run, jobs = [], annotations = [] } = read;
@@ -559,7 +561,9 @@ export function lastNoticeLines(read) {
   const ours = annotations.filter((row) => NOTICE_TITLES.test(row.title || ''));
   if (ours.length) {
     const headline = ours.filter((row) => row.title.startsWith('Drift notice'));
-    for (const row of [...headline, ...ours.filter((item) => !headline.includes(item))]) {
+    const rest = ours.filter((item) => !headline.includes(item))
+      .sort((a, b) => (WEIGHT[a.annotation_level] ?? 3) - (WEIGHT[b.annotation_level] ?? 3));
+    for (const row of [...headline, ...rest]) {
       lines.push(`  ${MARKS[row.annotation_level] || '·'} ${row.title}: ${row.message}`);
     }
   } else {
