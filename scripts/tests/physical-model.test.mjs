@@ -1,5 +1,10 @@
+// The page's physics, read and never written: what a snapshot says of the page
+// it is given, what a page that says nothing reads as, and how the region
+// profiler ladders a region from what it holds.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { invalidateViewportBox } from "../../public/js/kernel/viewport.js";
 
 import {
   snapshotPhysicalModel,
@@ -10,14 +15,20 @@ import {
 import {
   buildRegionProfile,
   describeRegionProfile,
+  inferSpaceMotion,
   SPW_REGION_PROFILER_CONTRACT,
 } from "../../public/js/runtime/regions/region-profiler.js";
 
 import {
   describeRegionKin,
   SPW_REGION_KIN_CONTRACT,
+  nextKinRelation,
+  pickKinLabel,
   pickRegionKin,
+  prevKinRelation,
 } from "../../public/js/runtime/regions/region-kin.js";
+import { getOperatorDefinition } from "../../public/js/kernel/operator-detection.js";
+import { parse } from "../../public/js/semantic/spw-workbench-reader.js";
 
 import {
   describeChargeFieldState,
@@ -51,42 +62,91 @@ import {
 
 import {
   ATTENTION_ARCHITECTURE_CONTRACT,
+  SPW_ATTENTION_ARCHITECTURE_CONTRACT,
   describeAttentionArchitecture,
 } from "../../public/js/runtime/attention/attention-architecture.js";
 
-test("physical model snapshot returns cohesive physics slices", () => {
-  const snapshot = snapshotPhysicalModel(document);
-  assert.ok(snapshot.spatial);
-  assert.ok(snapshot.charge);
-  assert.ok(snapshot.rhythm);
-  assert.ok(snapshot.wonder);
-  assert.ok(snapshot.climate);
-  assert.ok(snapshot.attention);
-
-  assert.equal(typeof snapshot.spatial.verticalGravity, "string");
-  assert.equal(typeof snapshot.charge.intensity, "number");
-  assert.equal(typeof snapshot.rhythm.currentBeat, "number");
-  assert.equal(typeof snapshot.wonder.state, "string");
-  assert.equal(typeof snapshot.climate.id, "string");
+const pageOf = (html = {}, body = {}) => ({
+  nodeType: 9,
+  documentElement: { dataset: html },
+  body: { dataset: body },
+  querySelector: () => null,
+  querySelectorAll: () => [],
 });
 
-test("physical model summary formats readable physics overview", () => {
-  const summary = describePhysicalModelSummary();
-  assert.ok(summary.startsWith("Physics ["));
-  assert.ok(summary.includes("spatial:"));
-  assert.ok(summary.includes("charge:"));
-  assert.ok(summary.includes("rhythm:"));
-  assert.ok(summary.includes("wonder:"));
-  assert.ok(summary.includes("climate:"));
+// A page whose every dataset and style refuses a write.
+const untouchable = () => {
+  const refuse = (what) => () => { throw new Error(`wrote ${what}`); };
+  const dataset = () => new Proxy({}, { set: refuse("a data attribute"), deleteProperty: refuse("a data attribute") });
+  const style = { setProperty: refuse("a style"), removeProperty: refuse("a style"), getPropertyValue: () => "" };
+  return {
+    nodeType: 9,
+    documentElement: { dataset: dataset(), style, setAttribute: refuse("an attribute"), removeAttribute: refuse("an attribute") },
+    body: { dataset: dataset(), style },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  };
+};
+
+test("a snapshot reads the page it is given, through any element in it, and a page that says nothing reads as at rest", (t) => {
+  const hadStyle = "getComputedStyle" in globalThis;
+  const keptStyle = globalThis.getComputedStyle;
+  globalThis.getComputedStyle = () => ({ getPropertyValue: (name) => ({ "--spw-room-above": " 24px", "--spw-room-below": "auto" })[name] ?? "" });
+  t.after(() => (hadStyle ? (globalThis.getComputedStyle = keptStyle) : delete globalThis.getComputedStyle));
+
+  const page = pageOf(
+    { spwEdgeGravity: "top", spwVerticalGravity: "rising", spwExtent: "overtall", spwMeasureBand: "wide", spwSpaceVariant: "wide-overtall-rising", spwPageArrival: "arriving", spwPagePresence: "away", spwPageAttention: "focused" },
+    { spwLiminality: "threshold" },
+  );
+  const snapshot = snapshotPhysicalModel(page);
+  assert.deepEqual(
+    [snapshot.spatial.edgeGravity, snapshot.spatial.verticalGravity, snapshot.spatial.extent, snapshot.spatial.measureBand, snapshot.spatial.spaceVariant],
+    ["top", "rising", "overtall", "wide", "wide-overtall-rising"],
+  );
+  assert.deepEqual([snapshot.spatial.roomAbove, snapshot.spatial.roomBelow], [24, 0], "a length reads as its number, and a word as nothing");
+  assert.deepEqual(snapshot.attention, { arrival: "arriving", presence: "away", attention: "focused", liminality: "threshold", climateId: "orient" });
+  assert.deepEqual(snapshotPhysicalModel({ ownerDocument: page }).spatial, snapshot.spatial, "an element reads as its page");
+
+  const bare = snapshotPhysicalModel(pageOf());
+  assert.deepEqual(
+    [bare.spatial.edgeGravity, bare.spatial.verticalGravity, bare.spatial.horizontalGravity, bare.spatial.extent, bare.spatial.measureBand, bare.spatial.spaceVariant, bare.spatial.salienceRank],
+    ["none", "balanced", "balanced", "contained", "balanced", "balanced-contained-balanced", "ambient"],
+  );
+  assert.deepEqual(bare.attention, { arrival: "settled", presence: "present", attention: "ambient", liminality: "settled", climateId: "orient" });
+  assert.deepEqual([bare.charge.field, bare.charge.intensity, bare.rhythm.currentBeat, bare.wonder.state, bare.wonder.familiarity], ["quiet", 0, 0, "dormant", "fresh"]);
 });
 
-test("physical model contract holds layer references and contracts", () => {
+test("the physical model and the attention architecture describe a page without writing to it", () => {
+  assert.doesNotThrow(() => snapshotPhysicalModel(untouchable()));
+  assert.equal(describeAttentionArchitecture(untouchable()).ready, true);
   assert.equal(SPW_PHYSICAL_MODEL_CONTRACT.writable, false);
-  assert.equal(SPW_PHYSICAL_MODEL_CONTRACT.layers.spatial, "spatial-gravity");
-  assert.equal(SPW_PHYSICAL_MODEL_CONTRACT.layers.charge, "charge-field");
-  assert.equal(SPW_PHYSICAL_MODEL_CONTRACT.layers.rhythm, "pulse-beat-tuner");
-  assert.equal(SPW_PHYSICAL_MODEL_CONTRACT.layers.wonder, "wonder-memory");
-  assert.equal(SPW_PHYSICAL_MODEL_CONTRACT.layers.climate, "developmental-climate");
+  assert.equal(ATTENTION_ARCHITECTURE_CONTRACT.writable, false);
+});
+
+test("the summary says the snapshot it is given, in one line", () => {
+  const snapshot = {
+    spatial: { measureBand: "wide", extent: "overtall", verticalGravity: "rising" },
+    charge: { field: "charged", intensity: 0.456, carrier: "probe" },
+    rhythm: { currentBeat: 5, isPrime: true },
+    wonder: { wonder: "curiosity", familiarity: "familiar", liminality: "threshold" },
+    climate: { id: "orient", authorLabel: "find the page" },
+  };
+  assert.equal(
+    describePhysicalModelSummary(snapshot),
+    "Physics [spatial: wide-overtall-rising | charge: charged (0.46) via probe | rhythm: beat 5 (prime) | wonder: curiosity [familiar/threshold] | climate: orient (find the page)]",
+  );
+  assert.equal(
+    describePhysicalModelSummary(snapshotPhysicalModel(pageOf())),
+    "Physics [spatial: balanced-contained-balanced | charge: quiet (0.00) | rhythm: beat 0 | wonder: latent [fresh/settled] | climate: orient (find the page)]",
+  );
+});
+
+test("each layer the physical model names is a module it reads, with its contract", () => {
+  const source = readFileSync(new URL("../../public/js/runtime/physics/physical-model.js", import.meta.url), "utf8");
+  for (const [key, layer] of Object.entries(SPW_PHYSICAL_MODEL_CONTRACT.layers)) {
+    assert.match(source, new RegExp(`from ["'][^"']*\\b${layer}\\.js["']`), `${layer} is imported`);
+    assert.ok(SPW_PHYSICAL_MODEL_CONTRACT.contracts[key], `${key} carries its contract`);
+  }
 });
 
 function fakeRegionEl(overrides = {}) {
@@ -145,44 +205,77 @@ test("region profiler writes packing density and occupancy ladders", () => {
   assert.notEqual(card.packOccupancy, "compact");
 });
 
-test("region kin describes kin relations and exports contract", () => {
+test("the region profiler ladders a region from what it holds, and its space from the viewport", (t) => {
+  const region = (dataset = {}, { id = "", slots = [], occupants = 0 } = {}) => ({
+    id,
+    dataset,
+    classList: { contains: () => false },
+    getAttribute: (name) => dataset[name] ?? null,
+    querySelector: () => null,
+    querySelectorAll: (selector) => (selector.includes("data-spw-slot") ? slots : Array.from({ length: occupants }, () => ({}))),
+    matches: (selector) => selector === "section",
+    closest: () => null,
+  });
+  const profile = (...args) => buildRegionProfile(region(...args), 0);
+  const anchored = { spwKind: "card", spwRole: "reference", spwContext: "learning", spwSurface: "topic" };
+
+  // Named from above, then held from below, then linked onward; a hook stays volatile.
+  assert.deepEqual(
+    [profile(anchored), profile({ ...anchored, spwFeature: "x" }), profile({ ...anchored, spwFeature: "x" }, { id: "here" }), profile({ ...anchored, spwKind: "hook", spwFeature: "x" }, { id: "here" })].map((p) => p.compositionStability),
+    ["implicit", "stable", "anchored", "volatile"],
+  );
+  // Occupancy is the share of declared slots that hold something.
+  const slots = (filled) => ["a", "b", "c"].map((name, at) => ({ dataset: { spwSlot: name }, textContent: at < filled ? "words" : " " }));
+  assert.deepEqual([0, 1, 2, 3].map((filled) => profile({ spwKind: "section" }, { slots: slots(filled) }).packOccupancy), ["sparse", "sparse", "balanced", "full"]);
+  // The canopy closes as cards gather, at the stylesheet's six and ten.
+  assert.deepEqual([5, 6, 10].map((occupants) => profile({}, { occupants }).canopy), ["clearing", "dappled", "closed"]);
+  // A rail held to an edge answers the edge before its role.
+  assert.equal(profile({ spwKind: "rail", spwRole: "routing", spwEdgeGravity: "top" }).harmony, "responsive");
+  assert.equal(profile({ spwKind: "rail", spwRole: "routing" }).harmony, "indexed");
+  assert.equal(profile({ spwRole: "orientation" }).attentionalWeight, "1.1");
+  assert.deepEqual(describeRegionProfile(null), { ready: false });
+
+  const width = globalThis.innerWidth;
+  t.after(() => {
+    globalThis.innerWidth = width;
+    invalidateViewportBox();
+  });
+  const motionAt = (inline) => {
+    globalThis.innerWidth = inline;
+    invalidateViewportBox();
+    return inferSpaceMotion();
+  };
+  assert.deepEqual([400, 700, 1000, 1400].map(motionAt), ["fold", "condense", "balance", "expand"]);
+});
+
+test("region kin picks a neighbour, and each kin move wears its operator's sigil and reads whole at every width", () => {
   const a = { id: "a", seat: "hook", operator: "frame", wonder: "" };
   const b = { id: "b", seat: "hook", operator: "probe", wonder: "" };
-  const kin = pickRegionKin(a, [a, b]);
-  const desc = describeRegionKin(kin);
+  const desc = describeRegionKin(pickRegionKin(a, [a, b]));
   assert.equal(desc.similarId, "b");
   assert.equal(desc.hasKin, true);
-  assert.ok(SPW_REGION_KIN_CONTRACT.moves.similar);
-  assert.ok(SPW_REGION_KIN_CONTRACT.moves.contrast);
-  assert.ok(SPW_REGION_KIN_CONTRACT.moves.resonate);
+  assert.deepEqual(describeRegionKin(pickRegionKin(a, [])), { similarId: null, contrastId: null, resonateId: null, hasKin: false });
+
+  assert.deepEqual(SPW_REGION_KIN_CONTRACT.cycle.map(nextKinRelation), ["contrast", "resonate", "similar"]);
+  for (const [relation, move] of Object.entries(SPW_REGION_KIN_CONTRACT.moves)) {
+    assert.equal(getOperatorDefinition(move.operator).prefix, move.sigil, `${relation} wears the ${move.operator} sigil, as the operator table gives it`);
+    assert.equal(nextKinRelation(prevKinRelation(relation)), relation);
+    move.ladder.forEach((rung, at) => {
+      assert.equal(pickKinLabel(relation, rung.min), rung.expression);
+      if (at) assert.equal(pickKinLabel(relation, rung.min - 1), move.ladder[at - 1].expression, "one short of a rung is the rung below");
+      const read = parse(rung.expression, { eventPolicy: "none" });
+      assert.ok(read.success && !read.completeness?.proseFallback && read.errors.length === 0, `${rung.expression} reads whole`);
+    });
+  }
 });
 
-test("charge field state and contract are well-formed", () => {
-  const state = describeChargeFieldState(document);
-  assert.equal(typeof state.field, "string");
-  assert.equal(typeof state.intensity, "number");
-  assert.ok(SPW_CHARGE_FIELD_CONTRACT.phases.length > 0);
-});
-
-test("pulse beat tuner state and contract are well-formed", () => {
-  const state = describePulseBeatTunerState(document);
-  assert.equal(typeof state.currentBeat, "number");
-  assert.equal(typeof state.isPrime, "boolean");
-  assert.equal(SPW_PULSE_BEAT_TUNER_CONTRACT.cadence, 13);
-});
-
-test("developmental climate descriptor and contract are well-formed", () => {
-  const climate = describeDevelopmentalClimate("orient");
-  assert.equal(climate.id, "orient");
-  assert.equal(climate.label, "kindle");
-  assert.equal(climate.learningMode, "entry");
-  assert.ok(SPW_DEVELOPMENTAL_CLIMATE_CONTRACT.climates.length >= 5);
-});
-
-test("wonder memory snapshot and contract are well-formed", () => {
-  const snapshot = describeWonderMemorySnapshot(document);
-  assert.ok(snapshot.state);
-  assert.ok(SPW_WONDER_MEMORY_CONTRACT.attributes.state);
+test("every climate describes as itself, and one it does not know as the default", () => {
+  for (const { id, label } of SPW_DEVELOPMENTAL_CLIMATE_CONTRACT.climates) {
+    assert.deepEqual([describeDevelopmentalClimate(id).id, describeDevelopmentalClimate(id).label], [id, label]);
+  }
+  assert.equal(describeDevelopmentalClimate("nowhere").id, SPW_DEVELOPMENTAL_CLIMATE_CONTRACT.defaultClimate);
+  assert.equal(describeDevelopmentalClimate().id, SPW_DEVELOPMENTAL_CLIMATE_CONTRACT.defaultClimate);
+  assert.deepEqual([describeDevelopmentalClimate("orient").label, describeDevelopmentalClimate("orient").learningMode], ["kindle", "entry"]);
 });
 
 test("canvas accents instance descriptor and contract are well-formed", () => {
@@ -202,13 +295,9 @@ test("canvas accents instance descriptor and contract are well-formed", () => {
   assert.ok(SPW_CANVAS_ACCENTS_CONTRACT.archetypes.includes("lattice"));
 });
 
-test("attention architecture describes without writing and names child schedules", () => {
-  const snapshot = describeAttentionArchitecture(document);
-  assert.equal(snapshot.ready, true);
-  assert.equal(snapshot.flourish, "pending");
-  assert.equal(ATTENTION_ARCHITECTURE_CONTRACT.writable, false);
-  assert.equal(ATTENTION_ARCHITECTURE_CONTRACT.children["section-handle"], "idle");
-  assert.equal(ATTENTION_ARCHITECTURE_CONTRACT.children["pinch-scale"], "interaction");
+test("the attention architecture schedules each of its organs, and nothing else", () => {
+  assert.deepEqual(Object.keys(ATTENTION_ARCHITECTURE_CONTRACT.children).sort(), [...SPW_ATTENTION_ARCHITECTURE_CONTRACT.organs].sort());
+  assert.equal(describeAttentionArchitecture(pageOf()).flourish, "pending", "a page at rest has not flourished");
 });
 
 test("hero kinetic stage supports teardown", () => {

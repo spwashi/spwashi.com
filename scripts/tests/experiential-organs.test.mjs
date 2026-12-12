@@ -1,222 +1,214 @@
+// The experiential organs, held to what they do through their public APIs, and
+// the contracts they publish held to that. An organ mounts in a page; here a
+// hand-made header and dock stand in, and events arrive in the order a
+// browser sends them.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import {
-  SPW_SAMPLE_DOCK_CONTRACT,
-  SPW_MODULE_EXPORT as SAMPLE_DOCK_EXPORT,
-  initSampleDock,
-  renderSampleDock,
-  selectSampleIndex,
-  pinSampleIndex,
-  clearSamplePin,
-  cycleSampleIndex,
-} from '../../public/js/runtime/experiential/sample-dock.js';
+import * as sampleDock from '../../public/js/runtime/experiential/sample-dock.js';
+import * as breadcrumbSpell from '../../public/js/runtime/experiential/breadcrumb-spell.js';
+import * as experiential from '../../public/js/runtime/experiential/experiential.js';
+import * as regionMenu from '../../public/js/runtime/regions/region-menu.js';
+import * as sceneInteraction from '../../public/js/runtime/interaction/scene-interaction.js';
+import * as contextualUi from '../../public/js/interface/contextual-ui.js';
+import * as resonanceProbe from '../../public/js/runtime/attention/resonance-probe.js';
+import * as attentionArchitecture from '../../public/js/runtime/attention/attention-architecture.js';
+import { parseRouteList } from '../../public/js/kernel/route-utils.js';
 
-import {
-  SPW_BREADCRUMB_SPELL_CONTRACT,
-  SPW_MODULE_EXPORT as BREADCRUMB_SPELL_EXPORT,
-  BREADCRUMB_ROUTE_REGISTRY,
-  initSpellBreadcrumbs,
-  renderBreadcrumbSpell,
-  navigateSpellPathTarget,
-  syncSpellPathHash,
-  slugify,
-  humanizePathPart,
-  titleFromPath,
-  describeBreadcrumbRoute,
-  describeBreadcrumbSummary,
-  collectRelatedBreadcrumbRoutes,
-} from '../../public/js/runtime/experiential/breadcrumb-spell.js';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ORGANS = { sampleDock, breadcrumbSpell, experiential, regionMenu, sceneInteraction, contextualUi, resonanceProbe, attentionArchitecture };
+const {
+  BREADCRUMB_ROUTE_REGISTRY, describeBreadcrumbRoute, describeBreadcrumbSummary, humanizePathPart, slugify, titleFromPath,
+} = breadcrumbSpell;
 
-import {
-  SPW_EXPERIENTIAL_CONTRACT,
-  SPW_MODULE_EXPORT,
-  initSpwExperiential,
-  syncExperientialSurface,
-} from '../../public/js/runtime/experiential/experiential.js';
-
-import {
-  SPW_REGION_MENU_CONTRACT,
-  SPW_MODULE_EXPORT as REGION_MENU_EXPORT,
-} from '../../public/js/runtime/regions/region-menu.js';
-
-import {
-  SPW_SCENE_INTERACTION_CONTRACT,
-  SPW_MODULE_EXPORT as SCENE_INTERACTION_EXPORT,
-} from '../../public/js/runtime/interaction/scene-interaction.js';
-
-import {
-  SPW_CONTEXTUAL_UI_CONTRACT,
-  SPW_MODULE_EXPORT as CONTEXTUAL_UI_EXPORT,
-} from '../../public/js/interface/contextual-ui.js';
-
-import {
-  SPW_MODULE_EXPORT as RESONANCE_PROBE_EXPORT,
-  initResonanceProbe,
-} from '../../public/js/runtime/attention/resonance-probe.js';
-
-import {
-  ATTENTION_ARCHITECTURE_CONTRACT,
-  SPW_ATTENTION_ARCHITECTURE_CONTRACT,
-  SPW_MODULE_EXPORT as ATTENTION_ARCHITECTURE_EXPORT,
-  describeAttentionArchitecture,
-  initSpwAttentionArchitecture,
-} from '../../public/js/runtime/attention/attention-architecture.js';
-
-test('sample dock organ contract exposes frozen definition and public API', () => {
-  assert.equal(SPW_SAMPLE_DOCK_CONTRACT.id, 'sample-dock');
-  assert.equal(SPW_SAMPLE_DOCK_CONTRACT.mount, 'initSampleDock');
-  assert.ok(Array.isArray(SPW_SAMPLE_DOCK_CONTRACT.dataset));
-  assert.ok(SPW_SAMPLE_DOCK_CONTRACT.dataset.includes('spwSampleState'));
-  assert.ok(SPW_SAMPLE_DOCK_CONTRACT.dataset.includes('spwSampleCount'));
-  assert.ok(SPW_SAMPLE_DOCK_CONTRACT.dataset.includes('spwLearnerConfidence'));
-
-  assert.equal(typeof initSampleDock, 'function');
-  assert.equal(typeof renderSampleDock, 'function');
-  assert.equal(typeof selectSampleIndex, 'function');
-  assert.equal(typeof pinSampleIndex, 'function');
-  assert.equal(typeof clearSamplePin, 'function');
-  assert.equal(typeof cycleSampleIndex, 'function');
+test('each organ mounts, and a contract it publishes is its own and names a mount it exports', () => {
+  for (const [name, organ] of Object.entries(ORGANS)) {
+    const exported = organ.SPW_MODULE_EXPORT;
+    assert.equal(typeof exported.mount, 'function', `${name} mounts`);
+    if (!exported.contract) continue;
+    assert.equal(exported.contract.id, exported.id, `${name}'s contract is its own`);
+    assert.equal(typeof organ[exported.contract.mount], 'function', `${name}'s contract mounts with ${exported.contract.mount}, which it exports`);
+  }
 });
 
-test('breadcrumb spell organ contract exposes frozen definition and public API', () => {
-  assert.equal(SPW_BREADCRUMB_SPELL_CONTRACT.id, 'breadcrumb-spell');
-  assert.equal(SPW_BREADCRUMB_SPELL_CONTRACT.mount, 'initSpellBreadcrumbs');
-  assert.ok(Array.isArray(SPW_BREADCRUMB_SPELL_CONTRACT.dataset));
-  assert.ok(SPW_BREADCRUMB_SPELL_CONTRACT.dataset.includes('spwSpellPathState'));
-  assert.ok(SPW_BREADCRUMB_SPELL_CONTRACT.dataset.includes('spwBreadcrumbSurface'));
-  assert.ok(SPW_BREADCRUMB_SPELL_CONTRACT.dataset.includes('spwDeepLink'));
-
-  assert.equal(typeof initSpellBreadcrumbs, 'function');
-  assert.equal(typeof renderBreadcrumbSpell, 'function');
-  assert.equal(typeof navigateSpellPathTarget, 'function');
-  assert.equal(typeof syncSpellPathHash, 'function');
+test('every organ the experiential orchestrator names is a module beside it, and it imports each', () => {
+  const dir = path.join(ROOT, 'public/js/runtime/experiential');
+  const source = readFileSync(path.join(dir, 'experiential.js'), 'utf8');
+  for (const organ of experiential.SPW_EXPERIENTIAL_CONTRACT.organs) {
+    assert.ok(existsSync(path.join(dir, `${organ}.js`)), `${organ}.js sits beside the orchestrator`);
+    assert.match(source, new RegExp(`from ['"]\\./${organ}\\.js['"]`), `experiential.js imports ${organ}`);
+  }
 });
 
-test('experiential orchestrator contract names decomposed organs and exports mount handle', () => {
-  assert.equal(SPW_EXPERIENTIAL_CONTRACT.id, 'experiential');
-  assert.equal(SPW_EXPERIENTIAL_CONTRACT.mount, 'initSpwExperiential');
-  assert.deepEqual(SPW_EXPERIENTIAL_CONTRACT.organs, [
-    'sample-dock',
-    'breadcrumb-spell',
-    'contextual-memos',
-    'operator-learning',
-    'bookmark-registry',
-    'qa-beat-gestures',
-  ]);
+test('the sample dock does what its lead says: hover previews, holding grounds, arrows and swipes cycle, Escape lets go', async (t) => {
+  const saved = { querySelector: document.querySelector, querySelectorAll: document.querySelectorAll, createElement: document.createElement, addEventListener: window.addEventListener, assign: window.location.assign };
+  t.after(() => {
+    Object.assign(document, { querySelector: saved.querySelector, querySelectorAll: saved.querySelectorAll, createElement: saved.createElement });
+    window.addEventListener = saved.addEventListener;
+    window.location.assign = saved.assign;
+  });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
 
-  assert.equal(SPW_MODULE_EXPORT.id, 'experiential');
-  assert.equal(typeof SPW_MODULE_EXPORT.mount, 'function');
-  assert.equal(typeof SPW_MODULE_EXPORT.refresh, 'function');
-  assert.equal(typeof initSpwExperiential, 'function');
-  assert.equal(typeof syncExperientialSurface, 'function');
+  let renders = 0;
+  const on = {};
+  const after = {};
+  const went = [];
+  const dock = {
+    dataset: {}, hidden: false, html: '',
+    setAttribute() {}, querySelector: () => null,
+    addEventListener(type, fn) { on[type] = fn; },
+    set innerHTML(html) { renders += 1; this.html = html; },
+    get innerHTML() { return this.html; },
+  };
+  document.querySelector = (selector) => (selector === 'header' ? {} : null);
+  document.querySelectorAll = () => [];
+  document.createElement = () => dock;
+  window.addEventListener = (type, fn) => { after[type] = fn; };
+  window.location.assign = (href) => went.push(href);
+  let routes = [{ href: '/about/', label: 'About' }, { href: '/design/', label: 'Design' }, { label: 'Somewhere' }];
+  sampleDock.initSampleDock({ ensureHeaderTraceHost: () => ({ querySelector: () => null, appendChild() {} }), collectRelatedBreadcrumbRoutes: () => routes, titleFromPath: (at) => at });
+
+  // A chip as the dock drew it: its index, its kind, and where a route opens.
+  class Chip extends HTMLElement {
+    constructor(dataset) {
+      super();
+      this.dataset = dataset;
+    }
+    closest() { return this; }
+  }
+  const chip = (index) => {
+    const tag = dock.html.match(new RegExp(`<button[^>]*data-spw-sample-index="${index}"[^>]*>`))[0];
+    const read = (name) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
+    const dataset = { spwSampleIndex: String(index), spwSampleKind: read('data-spw-sample-kind') };
+    if (read('data-spw-sample-href')) dataset.spwSampleHref = read('data-spw-sample-href');
+    return { target: new Chip(dataset), preventDefault() {}, stopPropagation() {} };
+  };
+  const pressed = () => Number(dock.html.match(/data-spw-sample-index="(\d+)"[^>]*aria-pressed="true"/)[1]);
+  const held = () => dock.dataset.spwSampleState;
+
+  // The page, then its related routes; a route that names no address opens home.
+  assert.equal(dock.dataset.spwSampleCount, '4');
+  for (const key of sampleDock.SPW_SAMPLE_DOCK_CONTRACT.dataset) assert.ok(key in dock.dataset, `the dock writes ${key}, as its contract says`);
+  assert.deepEqual([pressed(), held(), dock.dataset.spwSampleKind], [0, 'preview', 'page']);
+  assert.match(dock.html, /Current page context\./, "a page that names no action says it is the page's context");
+  assert.match(dock.html, /data-spw-sample-index="3"[^>]*data-spw-sample-href="\/"/);
+
+  // Hover previews without grounding, and choosing what is chosen draws nothing new.
+  on.pointerover(chip(2));
+  assert.deepEqual([pressed(), held()], [2, 'preview']);
+  const drawn = renders;
+  on.pointerover(chip(2));
+  assert.equal(renders, drawn, 'the same preview twice is one draw');
+
+  // Arrows cycle and wrap.
+  on.keydown({ key: 'ArrowRight', preventDefault() {} });
+  assert.equal(pressed(), 3);
+  on.keydown({ key: 'ArrowRight', preventDefault() {} });
+  assert.equal(pressed(), 0);
+  on.keydown({ key: 'ArrowLeft', preventDefault() {} });
+  assert.equal(pressed(), 3);
+
+  // Holding a route grounds it, and the click the hold ends in opens nothing.
+  on.pointerdown({ ...chip(1), clientX: 100, clientY: 10, pointerId: 1 });
+  t.mock.timers.tick(220);
+  assert.deepEqual([pressed(), held(), dock.dataset.spwSamplePinned], [1, 'pinned', 'true']);
+  after.pointerup({ clientX: 100, clientY: 10, pointerId: 1 });
+  on.click(chip(1));
+  assert.deepEqual(went, [], 'a hold is not a tap');
+  assert.equal(held(), 'pinned');
+
+  // While something is grounded, hover leaves it; Escape lets it go.
+  on.pointerover(chip(3));
+  assert.equal(pressed(), 1);
+  on.keydown({ key: 'Escape' });
+  assert.deepEqual([held(), dock.dataset.spwSamplePinned], ['preview', 'false']);
+
+  // A swipe left moves on, and a swipe right moves back.
+  on.pointerdown({ ...chip(1), clientX: 200, clientY: 10, pointerId: 2 });
+  after.pointerup({ clientX: 120, clientY: 14, pointerId: 2 });
+  assert.equal(pressed(), 2);
+  on.pointerdown({ ...chip(2), clientX: 100, clientY: 10, pointerId: 3 });
+  after.pointerup({ clientX: 180, clientY: 12, pointerId: 3 });
+  assert.equal(pressed(), 1);
+
+  // A tap on a route opens it.
+  on.pointerdown({ ...chip(2), clientX: 50, clientY: 10, pointerId: 4 });
+  after.pointerup({ clientX: 51, clientY: 10, pointerId: 4 });
+  on.click(chip(2));
+  assert.deepEqual(went, ['/design/']);
+
+  // Ground the last route, then let the page lose it: the pin goes with it.
+  sampleDock.pinSampleIndex(3);
+  assert.equal(held(), 'pinned');
+  routes = routes.slice(0, 1);
+  sampleDock.renderSampleDock();
+  assert.deepEqual([dock.dataset.spwSampleCount, held(), pressed()], ['2', 'preview', 0]);
 });
 
-test('breadcrumb route registry contains canonical public routes', () => {
-  assert.ok(BREADCRUMB_ROUTE_REGISTRY['/']);
-  assert.equal(BREADCRUMB_ROUTE_REGISTRY['/'].label, 'Home');
-
-  assert.ok(BREADCRUMB_ROUTE_REGISTRY['/about/']);
-  assert.equal(BREADCRUMB_ROUTE_REGISTRY['/about/'].label, 'About');
-
-  assert.ok(BREADCRUMB_ROUTE_REGISTRY['/design/']);
-  assert.equal(BREADCRUMB_ROUTE_REGISTRY['/design/'].label, 'Design');
-
-  assert.ok(BREADCRUMB_ROUTE_REGISTRY['/curriculum/']);
-  assert.equal(BREADCRUMB_ROUTE_REGISTRY['/curriculum/'].label, 'Curriculum');
-});
-
-test('breadcrumb string and path utilities normalize predictably', () => {
+test('breadcrumb strings and paths normalize predictably, and every route the registry knows is described as it says', () => {
   assert.equal(slugify('Route Sorter Anchor!'), 'route-sorter-anchor');
   assert.equal(slugify(''), '');
-
+  for (const text of ['Route Sorter Anchor!', '  two  spaces ', 'Ünïcode & more', 'already-a-slug']) assert.equal(slugify(slugify(text)), slugify(text), `a slug of "${text}" is its own slug`);
   assert.equal(humanizePathPart('route_sorter'), 'route sorter');
   assert.equal(humanizePathPart('!special_topic'), 'special topic');
-
   assert.equal(titleFromPath('/design/folios/'), 'Folios');
   assert.equal(titleFromPath('/curriculum/'), 'Curriculum');
   assert.equal(titleFromPath('/'), 'Home');
+  for (const [route, { label }] of Object.entries(BREADCRUMB_ROUTE_REGISTRY)) {
+    assert.deepEqual([describeBreadcrumbRoute(route).href, describeBreadcrumbRoute(route).label], [route, label]);
+  }
 
-  const routeDesc = describeBreadcrumbRoute('/about/');
-  assert.equal(routeDesc.href, '/about/');
-  assert.equal(routeDesc.label, 'About');
-
-  const summary = describeBreadcrumbSummary({
-    surface: 'design',
-    routeParts: ['design', 'folios'],
-    pageResponsibility: 'visual study',
-    pagePrimaryAction: 'explore folios',
-    activeFrameSigil: '#>folio-hero',
-    activeMode: null,
-  });
-  assert.equal(summary, 'folios · visual study · #>folio-hero');
+  const summary = (more) => describeBreadcrumbSummary({ surface: 'design', routeParts: ['design', 'folios'], pageResponsibility: 'visual study', pagePrimaryAction: 'explore folios', activeFrameSigil: null, activeMode: null, ...more });
+  assert.equal(summary({ activeFrameSigil: '#>folio-hero' }), 'folios · visual study · #>folio-hero');
+  assert.equal(summary({}), 'folios · visual study');
+  assert.equal(summary({ pageResponsibility: '' }), 'folios · explore folios', 'with no responsibility, the page says its action');
+  assert.equal(summary({ pageResponsibility: '', pagePrimaryAction: '' }), 'folios');
+  assert.equal(summary({ routeParts: [], surface: '' }), 'home · visual study');
 });
 
-test('attention resonance probe exposes relation and block-echo capabilities', () => {
-  assert.equal(RESONANCE_PROBE_EXPORT.id, 'attention-resonance-probe');
-  assert.match(RESONANCE_PROBE_EXPORT.describes, /relation/);
-  // The block echo lands on element state; effectScope is a closed token list.
-  assert.ok(RESONANCE_PROBE_EXPORT.effectScope.includes('element-state'));
-  assert.equal(typeof initResonanceProbe, 'function');
+// A related route is offered to a reader in the sample dock, so it must be a
+// page this site serves. Each owed one says why; the suite fails on a dead
+// route not named here, and on one named here that has been fixed.
+const OWED_ROUTES = new Map([
+  ['/topics/software/memory/', 'the curriculum names a topic page not written yet'],
+  ['https://spw.quest', 'a related route is a path on this site: an address on another site reads as Home'],
+  ['https://texture.website', 'a related route is a path on this site: an address on another site reads as Home'],
+  ['https://wap.mom', 'a related route is a path on this site: an address on another site reads as Home'],
+  ['https://trope.wiki', 'a related route is a path on this site: an address on another site reads as Home'],
+  ['https://factshift.center', 'a related route is a path on this site: an address on another site reads as Home'],
+  ['https://github.com/spwashi/spw-workbench', 'a related route is a path on this site: an address on another site reads as Home'],
+]);
+
+test('every route a page offers as related is a page this site serves, or an owed one says why not', () => {
+  const pages = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter((file) => !/^(?:workers|node_modules|\.)/.test(file));
+  const serves = (route) => (route.endsWith('/') ? existsSync(path.join(ROOT, route, 'index.html')) : ['', '.html', '/index.html'].some((tail) => existsSync(path.join(ROOT, `${route}${tail}`))));
+  const dead = new Map();
+  let named = 0;
+  for (const page of pages) {
+    for (const [, list] of readFileSync(path.join(ROOT, page), 'utf8').matchAll(/data-spw-related-routes="([^"]*)"/g)) {
+      for (const route of list.split('|').map((one) => one.trim().replace(/[?#].*/, '')).filter(Boolean)) {
+        named += 1;
+        if (route.startsWith('/') && serves(route)) continue;
+        dead.set(route, [...(dead.get(route) ?? []), page]);
+      }
+    }
+  }
+  assert.ok(named > 1000, `${named} related routes read`);
+  const unnamed = [...dead].filter(([route]) => !OWED_ROUTES.has(route)).map(([route, from]) => `${route} (named by ${from.slice(0, 3).join(', ')})`);
+  assert.deepEqual(unnamed, [], 'routes a reader could be offered that open nothing here');
+  assert.deepEqual([...OWED_ROUTES.keys()].filter((route) => !dead.has(route)), [], 'owed routes that are fixed: remove them from OWED_ROUTES');
+  assert.equal(parseRouteList('https://spw.quest')[0], '/', 'the reason the owed addresses give');
 });
 
-test('attention architecture exposes frozen contract, module export, and relation triad attributes', () => {
-  assert.equal(SPW_ATTENTION_ARCHITECTURE_CONTRACT.id, 'attention-architecture');
-  assert.equal(SPW_ATTENTION_ARCHITECTURE_CONTRACT.mount, 'initSpwAttentionArchitecture');
-  assert.deepEqual(SPW_ATTENTION_ARCHITECTURE_CONTRACT.organs, [
-    'scroll-cadence',
-    'section-handle',
-    'resonance-probe',
-    'reading-groove',
-    'pinch-scale',
-  ]);
-
-  assert.equal(ATTENTION_ARCHITECTURE_EXPORT.id, 'attention-architecture');
-  assert.equal(typeof ATTENTION_ARCHITECTURE_EXPORT.mount, 'function');
-  assert.equal(typeof ATTENTION_ARCHITECTURE_EXPORT.describe, 'function');
-  assert.equal(typeof initSpwAttentionArchitecture, 'function');
-
-  assert.equal(ATTENTION_ARCHITECTURE_CONTRACT.attributes.probeRelation, 'data-spw-probe-relation');
-  assert.equal(ATTENTION_ARCHITECTURE_CONTRACT.attributes.blockResonance, 'data-spw-block-resonance');
-  assert.equal(ATTENTION_ARCHITECTURE_CONTRACT.attributes.probeFamily, 'data-spw-resonance-family');
-  assert.equal(ATTENTION_ARCHITECTURE_CONTRACT.attributes.targetKin, 'data-spw-target-kin');
-
-  const snapshot = describeAttentionArchitecture(document);
-  assert.ok(snapshot.ready);
-  assert.ok('probeRelation' in snapshot);
-  assert.ok('blockResonanceCount' in snapshot);
-  assert.ok('probeFamily' in snapshot);
-});
-
-test('runtime organs expose canonical contracts and module exports', () => {
-  assert.equal(BREADCRUMB_SPELL_EXPORT.id, 'breadcrumb-spell');
-  assert.equal(BREADCRUMB_SPELL_EXPORT.contract, SPW_BREADCRUMB_SPELL_CONTRACT);
-  assert.equal(typeof BREADCRUMB_SPELL_EXPORT.mount, 'function');
-  assert.equal(typeof BREADCRUMB_SPELL_EXPORT.refresh, 'function');
-
-  assert.equal(SAMPLE_DOCK_EXPORT.id, 'sample-dock');
-  assert.equal(SAMPLE_DOCK_EXPORT.contract, SPW_SAMPLE_DOCK_CONTRACT);
-  assert.equal(typeof SAMPLE_DOCK_EXPORT.mount, 'function');
-  assert.equal(typeof SAMPLE_DOCK_EXPORT.refresh, 'function');
-
-  assert.equal(REGION_MENU_EXPORT.id, 'region-menu');
-  assert.equal(REGION_MENU_EXPORT.contract, SPW_REGION_MENU_CONTRACT);
-  assert.equal(typeof REGION_MENU_EXPORT.mount, 'function');
-  assert.match(REGION_MENU_EXPORT.describes, /region-menu/);
-
-  assert.equal(SCENE_INTERACTION_EXPORT.id, 'scene-interaction');
-  assert.equal(SCENE_INTERACTION_EXPORT.contract, SPW_SCENE_INTERACTION_CONTRACT);
-  assert.equal(typeof SCENE_INTERACTION_EXPORT.mount, 'function');
-  assert.match(SCENE_INTERACTION_EXPORT.describes, /scene\[bed\]/);
-
-  assert.equal(CONTEXTUAL_UI_EXPORT.id, 'contextual-ui');
-  assert.equal(CONTEXTUAL_UI_EXPORT.contract, SPW_CONTEXTUAL_UI_CONTRACT);
-  assert.equal(typeof CONTEXTUAL_UI_EXPORT.mount, 'function');
-  assert.match(CONTEXTUAL_UI_EXPORT.describes, /header\[nav-fit/);
-
-  assert.equal(SPW_MODULE_EXPORT.id, 'experiential');
-  assert.equal(SPW_MODULE_EXPORT.contract, SPW_EXPERIENTIAL_CONTRACT);
-  assert.equal(typeof SPW_MODULE_EXPORT.mount, 'function');
-  assert.equal(typeof SPW_MODULE_EXPORT.refresh, 'function');
-  assert.match(SPW_MODULE_EXPORT.describes, /gesture\[tap/);
+test('every attribute the attention architecture names is styled, or read by a script besides its own', () => {
+  const read = (pattern) => execFileSync('git', ['ls-files', pattern], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
+  const css = read('public/css/**').filter((file) => file.endsWith('.css')).map((file) => readFileSync(path.join(ROOT, file), 'utf8')).join('\n');
+  const scripts = read('public/js/**').filter((file) => file.endsWith('.js') && !file.endsWith('/attention-architecture.js')).map((file) => readFileSync(path.join(ROOT, file), 'utf8')).join('\n');
+  const names = Object.values(attentionArchitecture.ATTENTION_ARCHITECTURE_CONTRACT.attributes);
+  assert.ok(names.length > 20, `${names.length} attributes named`);
+  for (const name of names) assert.ok(css.includes(`[${name}`) || scripts.includes(name), `${name} is named, and nothing styles or reads it`);
 });
