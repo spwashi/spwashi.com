@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { escapeHtml, socialImage } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
 import { assertIconPng } from "../lib/png.js";
-import { ecosystemJson } from "../site-hub-next/src/hosts/ecosystem.js";
+import { ecosystemJson } from "../doors/ecosystem.js";
 import { ALL, FACETS, FILTERS, GROUND, HOST, SEEDS, STYLE_REFS, TUNING, canonicalPath, expressionOf, facetChips, maskLabel, moodOf, promptOf, vibe, vibeCss } from "./src/vibe.js";
 
 /** spwashi.com's pinch for text, carried by scripts/build-peer-kit.mjs (workers/lib/text-scale.js binds it). */

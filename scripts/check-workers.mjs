@@ -3,6 +3,9 @@
  * Drift in a carried page fails before any suite. Every *.test.mjs under a
  * worker's test/ is run, so a new file is in the gate without being listed.
  *
+ * A unit kept in its own repository and ignored here (site-hub-next) is not in
+ * the inventory; its tests still run when its checkout is beside the others.
+ *
  * The syntax checks and carried copies run at once, then every worker's tests
  * in one runner. A passing step prints the lines it tags with its own name, and
  * the suite its tally; a failing one prints what it said (for the suite, its
@@ -104,9 +107,10 @@ function parseJsonc(text) {
   return JSON.parse(text.replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 }
 
-function isIgnored(rel) {
+/** Whether git ignores rel; with patterns, by .gitignore alone, tracked or not. */
+function isIgnored(rel, { patterns = false } = {}) {
   try {
-    execFileSync('git', ['check-ignore', '-q', rel], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync('git', ['check-ignore', '-q', ...(patterns ? ['--no-index'] : []), rel], { cwd: ROOT, stdio: 'pipe' });
     return true;
   } catch (error) {
     if (error.status === 1) return false;
@@ -215,7 +219,7 @@ async function main() {
     } catch {
       continue;
     }
-    if (!listed.has(dir)) fail(`${dir} has wrangler.jsonc but is missing from cluster.json`);
+    if (!listed.has(dir) && !isIgnored(`workers/${dir}/`, { patterns: true })) fail(`${dir} has wrangler.jsonc but is missing from cluster.json`);
   }
 
   const seenHosts = new Set();
@@ -293,7 +297,7 @@ async function main() {
     // tealstripesvibes.com's shell, seeds, app files and icons, against src/vibe.js.
     ['workers/tealstripesvibes/carry.mjs', '--check'],
     // Each held name's door, as the file worker that answers its apex.
-    ['workers/site-hub-next/carry-doors.mjs', '--check'],
+    ['workers/doors/carry.mjs', '--check'],
   ];
   report(await runAll([...syntax, ...carried.map((args) => ({ label: args.at(-2), args }))]));
 
@@ -317,7 +321,7 @@ async function main() {
     kinshipRows.push(`  ${kinship.id.padEnd(22)} ${parts.join(' · ')}`);
   }
   if (doorCount > 0) {
-    kinshipRows.push(`  ${`doors (${doorCount})`.padEnd(22)} carried by site-hub-next/carry-doors.mjs (http, carry)`);
+    kinshipRows.push(`  ${`doors (${doorCount})`.padEnd(22)} carried by doors/carry.mjs (http, carry)`);
   }
 
   // Every worker with a test folder, so a new one is not left out; a test that

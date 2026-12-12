@@ -8,7 +8,6 @@ import { CSP_HOME, CSP_NOW, FOLIO_SOURCES, SCHEDULE, carried, carriedWithWorker,
 import { ICONS } from '../src/icon.js';
 import { assertIconPng } from '../../lib/png.js';
 import { CYCLES, DIAL, FOLIOS, FOLIO_SYNERGIES, PRIME_SUBDIVISIONS, TURN_MS, clockLine, countdown, cycleFor, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, nextTurnIn, nowLine, primesOf, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from '../src/lock.js';
-import * as served from '../../site-hub-next/src/mutex.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
 import { parse as parsePinned } from '../../spw-quest/assets/parser/2026.10.13/reader.min.js';
 
@@ -30,12 +29,8 @@ test('each carried file is what carry.mjs writes, and the folios are the site\'s
   for (const folio of Object.values(FOLIOS)) assert.ok(Object.keys(FOLIO_SOURCES).includes(folio.image.replace('/folios/', '')), folio.title);
 });
 
-test('the lock keeps the rule site-hub-next served, every day through 2027', () => {
-  for (const day of days('2026-10-01', '2028-01-01')) {
-    const a = holderFor(day);
-    const b = served.holderFor(day);
-    assert.deepEqual([a.cycle, a.since, a.releasesAt, a.title, a.alt], [b.cycle, b.since, b.releasesAt, b.title, b.alt], day.toISOString());
-  }
+// site-hub-next, kept in its own repository, tests that it answers this same rule.
+test('the lock closes on the last day of a short month', () => {
   assert.equal(cycleFor(new Date('2027-02-28T00:00:00Z')).releasesAt.toISOString(), '2027-03-01T00:00:00.000Z');
 });
 

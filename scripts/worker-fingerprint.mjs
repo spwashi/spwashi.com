@@ -17,7 +17,6 @@ import path from "node:path";
 const ROOT = process.cwd();
 const ROUTES = {
   "smut-today": ["/", "/to-you", "/pitches", "/meeting", "/train", "/today.json", "/robots.txt", "/favicon.svg", "/nope"],
-  "site-hub-next": ["/", "/robots.txt", "/favicon.svg", "/now/", "/now.json", "/nope"],
   "wap-mom": ["/", "/room", "/contents/", "/pi/", "/pi/offprint/", "/pi/draw", "/feed.xml", "/now.json", "/nope"],
   "spw-quest": ["/", "/learn", "/build", "/pivot", "/physics", "/llms.txt", "/quest.json", "/card?line=a%7Bb%7D", "/nope"],
   "factshift-center": ["/", "/?spw=garden%5Bcare%5D%7Bseed%7D"],

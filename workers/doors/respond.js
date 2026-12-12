@@ -1,7 +1,7 @@
-// How this script answers. Every host it serves shares one security stance, and
-// an answer takes one of a few shapes; a host module says what to answer, and
-// these say how, so a host that leaves takes only its words with it.
-import { securityHeaders } from "../../lib/http.js";
+// How a door and the set answer. Every host shares one security stance, and an
+// answer takes one of a few shapes; a host module says what to answer, and these
+// say how, so a host that leaves takes only its words with it.
+import { securityHeaders } from "../lib/http.js";
 
 const BASE_SECURITY = securityHeaders({ referrer: "strict-origin-when-cross-origin", corp: "same-origin" });
 

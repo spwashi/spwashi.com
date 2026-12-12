@@ -21,7 +21,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { escapeHtml } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
-import { ecosystemJson } from "../site-hub-next/src/hosts/ecosystem.js";
+import { ecosystemJson } from "../doors/ecosystem.js";
 import { CYCLES, DIAL, FOLIOS, FOLIO_SYNERGIES, PRIME_SUBDIVISIONS, QUEUE, dialOf, scheduleBetween } from "./src/lock.js";
 import { ICONS } from "./src/icon.js";
 import { assertIconPng } from "../lib/png.js";

@@ -1,7 +1,7 @@
-// The names in the set, and the plain page every host here but texture.website is
-// drawn on. A door, attention.productions and the set page all name their
-// neighbors from PRODUCTS, so this module imports none of theirs.
-import { escapeHtml } from "../../lib/http.js";
+// The names in the set, and the plain page a door and the set page are drawn on.
+// A door, attention.productions and the set page all name their neighbors from
+// PRODUCTS, so this module imports none of theirs.
+import { escapeHtml } from "../lib/http.js";
 
 export const PRODUCTS = [
   {

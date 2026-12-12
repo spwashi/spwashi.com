@@ -18,10 +18,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { escapeHtml, securityHeaders } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
 import { LADDERS as TEXTURE_LADDERS, MATERIALS as TEXTURE_MATERIALS, PALETTES as TEXTURE_PALETTES, PHRASES as TEXTURE_PHRASES, RELATIONS as TEXTURE_RELATIONS } from "../texture-website/src/vocabulary.js";
-import { ATTENTION_FAVICON } from "../site-hub-next/src/hosts/attention.js";
-import { ecosystemJson } from "../site-hub-next/src/hosts/ecosystem.js";
-import { neighborLine } from "../site-hub-next/src/set.js";
+import { ecosystemJson } from "../doors/ecosystem.js";
+import { neighborLine } from "../doors/set.js";
 
+import { FAVICON } from "./src/favicon.js";
 import { APPLE_ICON, THEME, appManifest, serviceWorker } from "./src/pwa.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -290,7 +290,7 @@ export async function carried() {
   const files = [
     ...shared,
     ["index.html", await page(helpers, v)],
-    ["favicon.svg", ATTENTION_FAVICON],
+    ["favicon.svg", FAVICON],
     ["manifest.webmanifest", appManifest(BLURB)],
     ["robots.txt", "User-agent: *\nAllow: /\n"],
     ["ecosystem.json", JSON.stringify(ecosystemJson, null, 2)],

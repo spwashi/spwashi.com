@@ -1,15 +1,15 @@
-// Each held name's door, written out of this script into a files-only worker.
+// Each held name's door, written out of door.js into a files-only worker.
 // A file cannot see the host, so each origin is its own unit
 // (workers/<host-with-hyphens>/). The account's daily Worker requests are
 // shared (Cloudflare error 1027, HTTP 429 once they are spent). A file is
 // answered at the edge and does not count; this script does. Apex routes for
 // the zoned doors point at these units since 2026-11-24. www.* stays on
-// site-hub-next and still redirects to the apex.
+// site-hub-next (its own repository, not on GitHub) and still redirects to the apex.
 // --check fails when a carried file differs from what this script answers.
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import worker from "./src/index.js";
-import { DOOR_HOSTS } from "./src/hosts/doors.js";
+import worker from "./door.js";
+import { DOOR_HOSTS } from "./doors.js";
 import { headersFile, render, writeOrCheck } from "../lib/carry.js";
 import { securityHeaders } from "../lib/http.js";
 
@@ -51,12 +51,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const files = [
       ["wrangler.jsonc", wranglerFor(id)],
       ...rendered.map(({ file, body }) => [`assets/${file}`, body]),
-      ["assets/_headers", headersFile(SECURITY, rendered, { note: "workers/site-hub-next/carry-doors.mjs" })],
+      ["assets/_headers", headersFile(SECURITY, rendered, { note: "workers/doors/carry.mjs" })],
     ];
     drift += await writeOrCheck(path.join(WORKERS, id), files, {
       check,
       label: "door-carry",
-      hint: "run node workers/site-hub-next/carry-doors.mjs",
+      hint: "run node workers/doors/carry.mjs",
     });
   }
   if (check && drift) process.exit(1);

@@ -41,6 +41,11 @@ design/components/captures/
 # and is not fast-forwarded by refs:sync.
 workers/factshift-center/app/
 
+# site-hub-next, the script that sends www to each apex: its own repository,
+# kept off GitHub, checked out here so its imports of workers/lib, workers/doors
+# and the units it reads resolve.
+workers/site-hub-next/
+
 # spw.quest parser prereleases (YYYY.MM.DD-pre.N/ and prereleases.json), carried by
 # workers/spw-quest/carry-parser-release.mjs and deployed from the working tree
 # with Wrangler. Releases and patches beside them stay tracked.

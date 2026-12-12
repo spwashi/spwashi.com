@@ -2,12 +2,10 @@
 // work already lives, and two neighbors. A door reads nothing from the request
 // but its host, so renderDoor(host) is the page a carry script writes as that
 // host's file once it is served without a script.
-import { escapeHtml } from "../../../lib/http.js";
-import { HOST as MUTEX_HOST } from "../mutex.js";
-import { HOST as TEALSTRIPES_HOST } from "../tealstripes.js";
-import { neighborLine, renderPage } from "../set.js";
+import { escapeHtml } from "../lib/http.js";
+import { neighborLine, renderPage } from "./set.js";
 
-/** Hosts this script serves that are not yet their own product. */
+/** The held names, and two hosts the set still lists as doors though each answers on its own. */
 export const DOORS = {
   "boon.land": {
     title: "boon.land",
@@ -99,9 +97,8 @@ export const DOORS = {
  * The hosts whose answer is their door. mutex.buzz and tealstripesvibes.com stay
  * in DOORS so the set lists them, but each answers with a script of its own.
  */
-export const DOOR_HOSTS = Object.freeze(
-  Object.keys(DOORS).filter((host) => host !== MUTEX_HOST && host !== TEALSTRIPES_HOST)
-);
+const OWN_ANSWER = new Set(["mutex.buzz", "tealstripesvibes.com"]);
+export const DOOR_HOSTS = Object.freeze(Object.keys(DOORS).filter((host) => !OWN_ANSWER.has(host)));
 
 export function renderDoor(host) {
   const door = DOORS[host];

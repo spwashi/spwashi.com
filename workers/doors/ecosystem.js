@@ -1,8 +1,8 @@
 // What a host with nothing of its own answers, and the set as data, which every
 // host answers: ecosystem.json, the hub's favicon, a robots.txt that keeps held
-// names out of search, and the set page for any host this script does not name.
-import { escapeHtml } from "../../../lib/http.js";
-import { PRODUCTS, renderPage } from "../set.js";
+// names out of search, and the set page for a host nothing else names.
+import { escapeHtml } from "../lib/http.js";
+import { PRODUCTS, renderPage } from "./set.js";
 import { DOORS } from "./doors.js";
 
 export const ecosystemJson = {
