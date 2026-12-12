@@ -3,8 +3,8 @@
   "version": "0.0.2-alpha",
   "script": "factshift-center",
   "host": "factshift.center",
-  "snapshot": "2026-12-11",
-  "revision": "e7592dd",
+  "snapshot": "2026-12-12",
+  "revision": "de1ed25",
   "checkout": "workers/factshift-center/app",
   "reader": {
     "release": "2026.12.11-pre.1",
