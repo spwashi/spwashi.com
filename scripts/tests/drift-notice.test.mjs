@@ -16,6 +16,48 @@ import {
   subjectsReceipt,
   updateLedger,
 } from '../drift-notice.mjs';
+import {
+  checkUnit,
+  checkWorkers,
+  closingLine,
+  gitBlobId,
+  headerSide,
+  kindOf,
+  lineOf,
+  noticeRows,
+  sideOf,
+  statusOf,
+  unitPlan,
+  verdictOf,
+  walkCommits,
+} from '../worker-drift.mjs';
+import { headerRules, headersAt } from '../../workers/lib/edge.js';
+
+// A scratch repository to commit a unit's history into, and to clone as a shallow checkout would.
+function scratchRepo(t) {
+  const base = mkdtempSync(path.join(tmpdir(), 'worker-drift-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const root = path.join(base, 'repo');
+  mkdirSync(root);
+  const gitAt = (cwd) => (...args) => execFileSync('git', ['-c', 'user.name=drift', '-c', 'user.email=drift@example.test', '-c', 'commit.gpgsign=false', ...args], { cwd, stdio: 'pipe' });
+  const git = gitAt(root);
+  git('init', '-q', '-b', 'main');
+  const put = (file, text) => {
+    mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    writeFileSync(path.join(root, file), text);
+  };
+  const shallow = () => {
+    gitAt(base)('clone', '-q', '--depth', '1', `file://${root}`, 'shallow');
+    return path.join(base, 'shallow');
+  };
+  return { root, git, put, shallow };
+}
+
+// A host that answers the addresses it holds, and 404 elsewhere.
+const answering = (files, headers = { 'x-frame-options': 'DENY' }) => async (_, at) => (files[at]
+  ? { status: 200, blob: gitBlobId(files[at]), bytes: Buffer.from(files[at]), headers }
+  : { status: 404, blob: gitBlobId('Not found'), bytes: Buffer.from('Not found'), headers: {} });
+const silent = async () => ({ error: 'timed out' });
 
 test('smoke receipt keeps the reason and drops the probe', () => {
   const receipt = smokeReceipt({
@@ -142,12 +184,30 @@ test('the ledger keeps a failure open until its check runs clean, and carries it
   assert.equal(passed.ledger.cleared[0].firstSeen, '2026-10-14');
 });
 
-test('a variant still is carried as the still that was asked for', () => {
+test('a check that runs whole clears what it no longer lists; a rotating one clears only what it ran', () => {
+  const night1 = updateLedger(null, {
+    plans: { ok: false, failures: [{ where: '.agents/plans/door/PLAN.md', reason: 'index-stale' }] },
+    smoke: { ok: false, failures: [{ where: '/about/', reason: 'nav-missing' }, { where: '/topics/', reason: 'nav-missing' }], routes: [{ route: '/about/' }, { route: '/topics/' }] },
+  }, { date: '2026-10-14' });
+  assert.equal(night1.open.length, 3);
+  assert.deepEqual(carryList(night1.ledger, 'smoke', ['/']), ['/', '/about/', '/topics/']);
+  const night2 = updateLedger(night1.ledger, {
+    plans: { ok: true, failures: [] },
+    smoke: { ok: true, failures: [], routes: [{ route: '/' }, { route: '/about/' }] },
+  }, { date: '2026-10-15' });
+  assert.deepEqual(night2.open.map((item) => item.where), ['/topics/'], 'a route that did not run stays open');
+  assert.deepEqual(night2.cleared.map((item) => `${item.job} ${item.where}`).sort(), ['plans .agents/plans/door/PLAN.md', 'smoke /about/']);
+});
+
+test('a variant still is carried, and asked for again, as the still that was asked for', () => {
   const folded = updateLedger(null, {
     attention: { ok: false, failures: [{ where: 'about-opening-keys', reason: 'step-not-landed' }] },
     month: { ids: ['about-opening', 'about-opening-dark'] },
   }, { date: '2026-10-28' });
   assert.equal(folded.open[0].carry, 'about-opening');
+  const page = noticeSummary({ sha: 'abc' }, folded);
+  assert.match(page, /--ids about-opening --out/);
+  assert.doesNotMatch(page, /--ids about-opening-keys/);
 });
 
 test('advisories and pending deploys are decisions: listed, marked new, and never fail the notice', () => {
@@ -189,14 +249,14 @@ test('the summary says what is open, new or standing, how to see it again, and w
   assert.equal(reproduceCommand('smoke', '/about/'), 'npm run smoke:nav:ci -- --routes "/about/"');
 });
 
-test('worker drift: a live file reads as one side of a commit\'s change, hashed as git hashes it', async () => {
-  const { gitBlobId, sideOf, verdictOf } = await import('../worker-drift.mjs');
+test('worker drift: a live file reads as one side of a commit\'s change, hashed as git hashes it', () => {
   assert.equal(gitBlobId('hello\n'), 'ce013625030ba8dba906f756967f9e9ca394464a');
   const edit = { status: 'M', old: 'a', new: 'b' };
   assert.equal(sideOf(edit, { status: 200, blob: 'b' }), 'live');
   assert.equal(sideOf(edit, { status: 200, blob: 'a' }), 'pending');
   assert.equal(sideOf(edit, { status: 200, blob: 'c' }), 'other');
   assert.equal(sideOf(edit, { error: 'timeout' }), 'unread');
+  assert.equal(sideOf(edit, { status: 400, blob: 'b' }), 'other', 'an error answer is never the file');
   assert.equal(sideOf({ status: 'A', old: '0', new: 'b' }, { status: 404, blob: 'b' }), 'pending', 'a 404 body is never the file');
   assert.equal(sideOf({ status: 'D', old: 'a', new: '0' }, { status: 200, blob: 'page' }), 'live', 'a fallback page answers a deleted file');
   assert.equal(sideOf({ status: 'D', old: 'a', new: '0' }, { status: 200, blob: 'a' }), 'pending');
@@ -207,14 +267,19 @@ test('worker drift: a live file reads as one side of a commit\'s change, hashed 
   assert.equal(verdictOf(['unread']), 'unread');
 });
 
-test('worker drift: which changes a fetch can show, and at what address', async () => {
+test('worker drift: which changes a fetch can show, and at what address', () => {
   // The edge model itself is held in workers/lib/test/edge.test.mjs; here, what the probe makes of it.
-  const { headerSide, kindOf } = await import('../worker-drift.mjs');
-  const { headerRules, headersAt, ignoreTest, workerFirstTest } = await import('../../workers/lib/edge.js');
-  const plan = {
-    config: 'workers/u/wrangler.jsonc', assets: 'workers/u/assets', ignored: ignoreTest(['**/*.map']),
-    workerFirst: workerFirstTest(['/m/*']), code: new Set(['workers/u/src/index.js', 'workers/lib/http.js']),
+  // A worker's code is what its main module imports, followed through: a missing import is no file, and a cycle ends.
+  const files = {
+    'workers/u/wrangler.jsonc': '{ "main": "src/index.js", "assets": { "directory": "./assets", "run_worker_first": ["/m/*"] } }',
+    'workers/u/assets/.assetsignore': '**/*.map\n',
+    'workers/u/src/index.js': "import { a } from './a.js';\nimport '../../lib/http.js';\nexport { b } from './gone.js';\nconst later = () => import('./later.js');\n",
+    'workers/u/src/a.js': "import main from './index.js';\n",
+    'workers/u/src/later.js': '',
+    'workers/lib/http.js': '',
   };
+  const plan = unitPlan({ id: 'u', dir: 'workers/u', hosts: ['u.example'] }, (file) => files[file] ?? null);
+  assert.deepEqual([...plan.code].sort(), ['workers/lib/http.js', 'workers/u/src/a.js', 'workers/u/src/index.js', 'workers/u/src/later.js']);
   assert.deepEqual([
     'workers/u/assets/index.html', 'workers/u/assets/m/x.html', 'workers/u/assets/app.js.map', 'workers/u/assets/_headers',
     'workers/u/wrangler.jsonc', 'workers/lib/http.js', 'workers/u/test/a.test.mjs',
@@ -229,7 +294,6 @@ test('worker drift: which changes a fetch can show, and at what address', async 
 });
 
 test('worker drift: newest commit first until one is live; newer ones ship or stay unseen', async () => {
-  const { closingLine, lineOf, noticeRows, statusOf, walkCommits } = await import('../worker-drift.mjs');
   const commit = (sha, subject, verdict) => ({ sha: sha.padEnd(40, '0'), date: `2026-12-1${sha[0]}T09:00:00+00:00`, subject, changes: [], verdict });
   const walk = await walkCommits([
     commit('5e', 'code only', 'unseen'), commit('4d', 'a page', 'pending'), commit('3c', 'a comment in _headers', 'none'),
@@ -252,52 +316,128 @@ test('worker drift: newest commit first until one is live; newer ones ship or st
   const rendered = { ...current, host: 'quest.example', walked: 0, serves: null, render: [{ path: '/learn', same: false }, { path: '/build', same: true }] };
   assert.equal(lineOf(rendered), 'quest.example: /learn renders differently live');
   assert.equal(closingLine([result, current, rendered]), '1 of 3 hosts current; to ship: door.example (1), quest.example (/learn)');
+
+  const failed = { ...current, error: 'not a git repository' };
+  assert.deepEqual([statusOf(failed), lineOf(failed)], ['unread', 'door.example: could not be read (not a git repository)']);
+  assert.deepEqual(noticeRows([failed]).pending, [{ where: 'door.example', reason: 'unreadable', detail: 'repository: not a git repository' }]);
+  const neither = { ...current, unmatched: [walk.toShip[0]] };
+  assert.equal(statusOf(neither), 'behind');
+  assert.deepEqual(noticeRows([neither]).pending, [{ where: 'door.example', reason: 'unmatched', detail: 'live matches neither side of 4d0000000 a page' }]);
 });
 
-test('worker drift: a unit\'s history against what its host answers, in a scratch repository', async () => {
-  const { checkUnit, checkWorkers, gitBlobId, lineOf } = await import('../worker-drift.mjs');
-  const root = mkdtempSync(path.join(tmpdir(), 'worker-drift-'));
-  const git = (...args) => execFileSync('git', ['-c', 'user.name=drift', '-c', 'user.email=drift@example.test', '-c', 'commit.gpgsign=false', ...args], { cwd: root, stdio: 'pipe' });
-  const put = (file, text) => {
-    mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
-    writeFileSync(path.join(root, file), text);
-  };
-  const host = (files) => async (_, at) => (files[at]
-    ? { status: 200, blob: gitBlobId(files[at]), bytes: Buffer.from(files[at]), headers: { 'x-frame-options': 'DENY' } }
-    : { status: 404, blob: gitBlobId('Not found'), bytes: Buffer.from('Not found'), headers: {} });
+test('worker drift: a unit\'s history against what its host answers, in a scratch repository', async (t) => {
+  const { root, git, put } = scratchRepo(t);
   const unit = { id: 'door', dir: 'workers/door', hosts: ['door.example'] };
-  try {
-    git('init', '-q', '-b', 'main');
-    put('workers/door/wrangler.jsonc', '{\n  // a door\n  "name": "door",\n  "assets": { "directory": "./assets" },\n}\n');
-    put('workers/door/assets/index.html', '<p>one</p>\n');
-    put('workers/door/assets/_headers', '# Written by a.\n/*\n  X-Frame-Options: DENY\n');
-    git('add', '.');
-    git('commit', '-qm', 'first door');
-    put('workers/door/assets/index.html', '<p>two</p>\n');
-    put('workers/door/assets/app.js', 'console.log(2);\n');
-    git('add', '.');
-    git('commit', '-qm', 'second door');
-    put('workers/door/assets/_headers', '# Written by b.\n/*\n  X-Frame-Options: DENY\n');
-    git('commit', '-qam', 'a comment in the headers');
+  put('workers/door/wrangler.jsonc', '{\n  // a door\n  "name": "door",\n  "assets": { "directory": "./assets" },\n}\n');
+  put('workers/door/assets/index.html', '<p>one</p>\n');
+  put('workers/door/assets/_headers', '# Written by a.\n/*\n  X-Frame-Options: DENY\n');
+  git('add', '.');
+  git('commit', '-qm', 'first door');
+  put('workers/door/assets/index.html', '<p>two</p>\n');
+  put('workers/door/assets/app.js', 'console.log(2);\n');
+  git('add', '.');
+  git('commit', '-qm', 'second door');
+  put('workers/door/assets/_headers', '# Written by b.\n/*\n  X-Frame-Options: DENY\n');
+  git('commit', '-qam', 'a comment in the headers');
 
-    const behind = await checkUnit(unit, { root, ask: host({ '/': '<p>one</p>\n' }) });
-    assert.equal(behind.serves.subject, 'first door');
-    assert.deepEqual(behind.toShip.map((one) => one.subject), ['second door']);
-    assert.match(lineOf(behind), /^door\.example: 1 to ship after [0-9a-f]{9} \(\d{4}-\d\d-\d\d\): [0-9a-f]{9} second door$/);
-    const receipt = await checkWorkers({ root, cluster: { units: [unit] }, ask: host({ '/': '<p>one</p>\n' }) });
-    assert.equal(receipt.schema, 'workers-receipt.v1');
-    assert.deepEqual(receipt.pending.map((row) => [row.where, row.reason]), [['door.example', 'deploy-pending']]);
+  const behind = await checkUnit(unit, { root, ask: answering({ '/': '<p>one</p>\n' }) });
+  assert.equal(behind.serves.subject, 'first door');
+  assert.deepEqual(behind.toShip.map((one) => one.subject), ['second door']);
+  assert.match(lineOf(behind), /^door\.example: 1 to ship after [0-9a-f]{9} \(\d{4}-\d\d-\d\d\): [0-9a-f]{9} second door$/);
+  const receipt = await checkWorkers({ root, cluster: { units: [unit] }, ask: answering({ '/': '<p>one</p>\n' }) });
+  assert.equal(receipt.schema, 'workers-receipt.v1');
+  assert.deepEqual(receipt.pending.map((row) => [row.where, row.reason]), [['door.example', 'deploy-pending']]);
 
-    const live = { '/': '<p>two</p>\n', '/app.js': 'console.log(2);\n' };
-    const current = await checkUnit(unit, { root, ask: host(live) });
-    assert.deepEqual([current.serves.subject, current.toShip.length], ['second door', 0]);
+  const live = { '/': '<p>two</p>\n', '/app.js': 'console.log(2);\n' };
+  const current = await checkUnit(unit, { root, ask: answering(live) });
+  assert.deepEqual([current.serves.subject, current.toShip.length, current.asTree], ['second door', 0, null], 'a live commit ends the walk before any sample of the tree');
 
-    put('workers/door/assets/index.html', '<p>three</p>\n');
-    assert.deepEqual((await checkUnit(unit, { root, ask: host(live) })).tree, { served: [], carried: ['assets/index.html'] });
-    const served = await checkUnit(unit, { root, ask: host({ ...live, '/': '<p>three</p>\n' }) });
-    assert.deepEqual(served.tree, { served: ['assets/index.html'], carried: [] });
-    assert.equal(served.serves.subject, 'second door', 'served from this tree, which holds the second door');
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
+  put('workers/door/assets/index.html', '<p>three</p>\n');
+  assert.deepEqual((await checkUnit(unit, { root, ask: answering(live) })).tree, { served: [], carried: ['assets/index.html'] });
+  const served = await checkUnit(unit, { root, ask: answering({ ...live, '/': '<p>three</p>\n' }) });
+  assert.deepEqual(served.tree, { served: ['assets/index.html'], carried: [] });
+  assert.equal(served.serves.subject, 'second door', 'served from this tree, which holds the second door');
+});
+
+test('worker drift: what a fetch cannot see stays unseen, the tree\'s header edits count when a rule changes, and a shallow history is read by its files', async (t) => {
+  const { root, git, put, shallow } = scratchRepo(t);
+  const unit = { id: 'gate', dir: 'workers/gate', hosts: ['gate.example'] };
+  const rules = (...more) => ['/*', '  X-Frame-Options: DENY', ...more, ''].join('\n');
+  put('workers/gate/wrangler.jsonc', '{ "name": "gate", "main": "src/index.js", "assets": { "directory": "./assets" } }\n');
+  put('workers/gate/src/index.js', "import { answer } from '../../lib/answer.js';\nexport default { fetch: answer };\n");
+  put('workers/lib/answer.js', "export const answer = () => new Response('ok');\n");
+  put('workers/gate/assets/index.html', '<p>gate</p>\n');
+  put('workers/gate/assets/_headers', rules());
+  git('add', '.');
+  git('commit', '-qm', 'first gate');
+  put('workers/gate/assets/_headers', rules('  X-Drift: 1'));
+  git('commit', '-qam', 'drift header');
+  put('workers/gate/assets/_headers', rules('  X-Drift: 1', '/icons/*', '  Cache-Control: max-age=60'));
+  git('commit', '-qam', 'icons cache');
+  put('workers/lib/answer.js', "export const answer = () => new Response('kind');\n");
+  git('commit', '-qam', 'answer kindly');
+
+  const page = { '/': '<p>gate</p>\n' };
+  const drifted = answering(page, { 'x-frame-options': 'DENY', 'x-drift': '1' });
+  const live = await checkUnit(unit, { root, ask: drifted });
+  assert.equal(live.serves.subject, 'drift header', 'a rule at / is read from the answer\'s headers');
+  assert.deepEqual(live.unseen.map((one) => one.subject), ['answer kindly', 'icons cache'], 'code the worker imports, and a rule / does not answer with');
+  assert.equal(statusOf(live), 'unseen');
+  assert.match(lineOf(live), /^gate\.example: live at [0-9a-f]{9} \(\d{4}-\d\d-\d\d\); 2 commits since a fetch cannot see: [0-9a-f]{9} answer kindly; [0-9a-f]{9} icons cache$/);
+  const before = await checkUnit(unit, { root, ask: answering(page) });
+  assert.deepEqual([before.serves.subject, before.toShip.map((one) => one.subject), statusOf(before)], ['first gate', ['drift header'], 'behind']);
+
+  // This tree's own edits to _headers: a comment changes nothing a deploy would carry; a rule does.
+  put('workers/gate/assets/_headers', `# Kept by hand.\n${rules('  X-Drift: 1', '/icons/*', '  Cache-Control: max-age=60')}`);
+  assert.deepEqual((await checkUnit(unit, { root, ask: drifted })).tree, { served: [], carried: [] });
+  put('workers/gate/assets/_headers', rules('  X-Drift: 2', '/icons/*', '  Cache-Control: max-age=60'));
+  assert.deepEqual((await checkUnit(unit, { root, ask: drifted })).tree, { served: [], carried: ['assets/_headers'] });
+  git('checkout', '-q', '--', '.');
+
+  // A shallow checkout's one commit is where its history ends: the host is read by a few of its files.
+  const edge = shallow();
+  const same = await checkUnit(unit, { root: edge, ask: drifted });
+  assert.deepEqual([same.walked, same.serves, same.asTree, statusOf(same)], [0, null, true, 'current']);
+  assert.equal(lineOf(same), "gate.example: its files are as this tree's");
+  const older = await checkUnit(unit, { root: edge, ask: answering({ '/': '<p>an older gate</p>\n' }) });
+  assert.equal(statusOf(older), 'behind');
+  assert.deepEqual(noticeRows([older]).pending, [{ where: 'gate.example', reason: 'deploy-pending', detail: 'its files differ from this tree' }]);
+  assert.equal(closingLine([same, older]), '1 of 2 hosts current; to ship: gate.example (files)');
+  const unanswered = await checkUnit(unit, { root: edge, ask: silent });
+  assert.deepEqual([statusOf(unanswered), lineOf(unanswered)], ['unread', 'gate.example: did not answer'], 'asked and not answered is not nothing to fetch');
+});
+
+test('worker drift: a file the host puts its own lines before still reads as the unit\'s, but never from an error answer', async (t) => {
+  const { root, git, put } = scratchRepo(t);
+  const unit = { id: 'robots', dir: 'workers/robots', hosts: ['robots.example'] };
+  const robots = 'User-agent: *\nAllow: /\n';
+  put('workers/robots/wrangler.jsonc', '{ "name": "robots", "assets": { "directory": "./assets" } }\n');
+  put('workers/robots/assets/robots.txt', 'User-agent: *\nDisallow: /\n');
+  git('add', '.');
+  git('commit', '-qm', 'closed');
+  put('workers/robots/assets/robots.txt', robots);
+  git('commit', '-qam', 'open');
+  const prefixed = `# Lines the host adds.\nUser-agent: Example\nDisallow: /\n\n${robots}`;
+  const host = (status) => async () => ({ status, blob: gitBlobId(prefixed), bytes: Buffer.from(prefixed), headers: {} });
+  assert.equal((await checkUnit(unit, { root, ask: host(200) })).serves?.subject, 'open');
+  const refused = await checkUnit(unit, { root, ask: host(400) });
+  assert.deepEqual([refused.serves, statusOf(refused)], [null, 'behind'], 'an error answer is never the file, whatever it ends with');
+});
+
+test('worker drift: a host with no files of its own is read by its worker\'s render, scripts aside', async (t) => {
+  const { root, git, put } = scratchRepo(t);
+  const unit = { id: 'echo', dir: 'workers/echo', hosts: ['echo.example'] };
+  put('workers/echo/wrangler.jsonc', '{ "name": "echo", "main": "src/index.mjs" }\n');
+  put('workers/echo/src/index.mjs', "export default { fetch: (request) => new Response(`<p>${new URL(request.url).pathname}</p><script>${Math.random()}</script>`) };\n");
+  git('add', '.');
+  git('commit', '-qm', 'echo');
+  const probe = { module: 'workers/echo/src/index.mjs', paths: ['/a', '/b'] };
+  const host = answering({ '/a': '<p>/a</p><script>0.5</script>', '/b': '<p>an older b</p>' });
+  const result = await checkUnit(unit, { root, ask: host, probe });
+  assert.deepEqual(result.render, [{ path: '/a', same: true }, { path: '/b', same: false }]);
+  assert.deepEqual([statusOf(result), lineOf(result)], ['behind', 'echo.example: /b renders differently live']);
+  const unanswered = await checkUnit(unit, { root, ask: silent, probe });
+  assert.deepEqual([statusOf(unanswered), lineOf(unanswered)], ['unread', 'echo.example: did not answer']);
+  const unprobed = await checkUnit(unit, { root, ask: host, probe: null });
+  assert.deepEqual([statusOf(unprobed), lineOf(unprobed)], ['unprobed', 'echo.example: nothing to fetch and no render to compare']);
 });

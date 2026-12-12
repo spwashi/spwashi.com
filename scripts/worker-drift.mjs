@@ -289,7 +289,7 @@ function treeEdits(git, paths) {
     .map((line) => ({ status: line.slice(0, 2), path: line.slice(3).split(' -> ').pop() }));
 }
 
-/** The host's files as this tree holds them, a few: whether it serves them byte for byte. */
+/** The host's files as this tree holds them, a few: whether it serves them byte for byte; null with none to ask, unread when none answered. */
 async function asTree(plan, { ask, git }) {
   const files = git(['ls-tree', '-r', '-l', 'HEAD', '--', plan.assets]).split('\n').filter(Boolean).map((line) => {
     const [meta, file] = line.split('\t');
@@ -301,7 +301,7 @@ async function asTree(plan, { ask, git }) {
   const sample = [...page, ...rest].slice(0, FILES_PER_COMMIT);
   if (!sample.length) return null;
   const answers = await Promise.all(sample.map((file) => ask(plan.host, urlFor(file.path.slice(plan.assets.length + 1)))));
-  if (answers.every((live) => live.error)) return null;
+  if (answers.every((live) => live.error)) return 'unread';
   return sample.every((file, at) => (answers[at].status < 400 && answers[at].blob === file.blob) || endsWithBlob(git, answers[at], file.blob));
 }
 
@@ -377,6 +377,7 @@ export async function checkUnit(unit, { root = ROOT, ask = asker(), probe = REND
       .filter((commit) => !edge.has(commit.sha));
     Object.assign(result, { walked: commits.length }, await walkCommits(commits, lookAt(plan, { ask, git, size: sizeIn(root), treeBlobs })));
     if (!result.serves && !result.toShip.length && !result.unread) result.asTree = await asTree(plan, { ask, git });
+    if (result.asTree === 'unread') Object.assign(result, { asTree: null, unread: true });
   }
   if (probe) result.render = await renders(probe, plan.host, { ask, root });
   if (!plan.assets && result.render.length && result.render.every((page) => page.same === null)) result.unread = true;
