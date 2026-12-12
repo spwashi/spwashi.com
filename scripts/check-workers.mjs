@@ -2,12 +2,21 @@
  * Cluster gate for workers/: inventory, syntax, gitignore, no secrets in source.
  * Drift in a carried page fails before any suite. Every *.test.mjs under a
  * worker's test/ is run, so a new file is in the gate without being listed.
+ *
+ * The syntax checks and carried copies run at once, then every worker's tests
+ * in one runner. A passing step prints the lines it tags with its own name, and
+ * the suite its tally; a failing one prints what it said (for the suite, its
+ * failing tests) and how to rerun it alone. --verbose, SPW_CHECK_VERBOSE=1 or
+ * CI prints everything.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isVerboseRun, runCommand } from './build-compile.mjs';
+import { TAGGED, failingTestFiles, rerunCommand, testFailureExcerpt } from './lib/check-signals.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WORKERS = path.join(ROOT, 'workers');
@@ -48,8 +57,39 @@ function fail(message) {
   process.exit(1);
 }
 
-function run(args) {
-  execFileSync(process.execPath, args, { cwd: ROOT, stdio: 'inherit' });
+/** Independent node processes, as many at once as the machine has cores; results in the order given. */
+async function runAll(steps) {
+  const results = [];
+  let next = 0;
+  const lane = async () => {
+    while (next < steps.length) {
+      const at = next;
+      next += 1;
+      results[at] = await runCommand(process.execPath, steps[at].args, steps[at].label);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(availableParallelism(), steps.length) }, lane));
+  return results;
+}
+
+// node's closing tally; skipped, todo and cancelled only when there were some.
+const TALLY = /^ℹ (?:(?:tests|pass|fail|duration_ms) |(?:skipped|todo|cancelled) [1-9])/;
+
+/** Print what a wave said, in the order it was given; a failure ends the gate after the report. */
+function report(results, { tests = false } = {}) {
+  const verbose = isVerboseRun();
+  const kept = tests ? (line) => TALLY.test(line) : (line) => TAGGED.test(line);
+  for (const result of results) {
+    if (verbose) process.stdout.write(result.output);
+    else if (result.status === 0) for (const line of result.output.split('\n')) if (kept(line)) console.log(line);
+  }
+  const failed = results.filter((result) => result.status !== 0);
+  for (const result of failed) {
+    if (!verbose) console.log((tests ? testFailureExcerpt(result.output) : result.output.trimEnd().split('\n')).join('\n'));
+    const files = tests ? failingTestFiles(result.output) : [];
+    console.error(`[check:workers] ${result.label} failed; rerun alone: ${files.length ? `node --test ${files.join(' ')}` : rerunCommand(result)}`);
+  }
+  if (failed.length) process.exit(1);
 }
 
 /** Test files relative to the repo, sorted, so the gate's command is stable. */
@@ -149,6 +189,8 @@ async function auditUnitKinship(unit, libBytes) {
 }
 
 async function main() {
+  // Every step's paths, the loader's included, are the repository's.
+  process.chdir(ROOT);
   const inventory = JSON.parse(await readFile(INVENTORY, 'utf8'));
   if (!Array.isArray(inventory.units) || inventory.units.length === 0) {
     fail('cluster.json needs units');
@@ -178,6 +220,7 @@ async function main() {
 
   const seenHosts = new Set();
   const servingCount = {};
+  const syntax = [];
   for (const unit of inventory.units) {
     const dir = path.join(ROOT, unit.dir);
     const wranglerPath = path.join(dir, 'wrangler.jsonc');
@@ -193,7 +236,7 @@ async function main() {
     }
     // A unit may be files only (no main): a held name carried into its own assets, never running a script.
     const source = wrangler.main ? await readFile(srcPath, 'utf8') : '';
-    if (wrangler.main) execFileSync(process.execPath, ['--check', srcPath], { stdio: 'pipe' });
+    if (wrangler.main) syntax.push({ label: `${unit.id} syntax`, args: ['--check', path.relative(ROOT, srcPath)] });
     else if (!wrangler.assets?.directory) fail(`${unit.id}: no main and no assets directory`);
     // Its serving tier (cluster.json serving), held to its wrangler config.
     const tier = inventory.serving?.tiers?.[unit.id];
@@ -223,9 +266,9 @@ async function main() {
   }
 
   // Carried pages and the peer kit are copies. They fail in a second, before a suite.
-  run(['scripts/build-peer-kit.mjs', '--check']);
   // Specimens are carried from site modules that import by root path, so the check uses the repo's loader.
   const carried = [
+    ['scripts/build-peer-kit.mjs', '--check'],
     ['--import', './scripts/tests/register-public-imports.mjs', 'workers/spw-quest/carry-specimens.mjs', '--check'],
     ['--import', './scripts/tests/register-public-imports.mjs', 'workers/spw-quest/carry-shelf.mjs', '--check'],
     // The guide's examples' paths and the panels' edges, against a fresh reading of examples.js and steps.js.
@@ -252,7 +295,7 @@ async function main() {
     // Each held name's door, as the file worker that answers its apex.
     ['workers/site-hub-next/carry-doors.mjs', '--check'],
   ];
-  for (const args of carried) run(args);
+  report(await runAll([...syntax, ...carried.map((args) => ({ label: args.at(-2), args }))]));
 
   // Verify shared workers/lib/ kinship and byte-for-byte asset copies across all units.
   const libBytes = new Map();
@@ -278,14 +321,14 @@ async function main() {
   }
 
   // Every worker with a test folder, so a new one is not left out; a test that
-  // hangs fails at the timeout instead of stalling the gate.
+  // hangs fails at the timeout instead of stalling the gate. One runner takes
+  // every file, each in its own process, as many at once as there are cores.
   const testDirs = readdirSync(path.join(ROOT, 'workers'), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && existsSync(path.join(ROOT, 'workers', entry.name, 'test')))
     .map((entry) => `workers/${entry.name}/test`)
     .sort();
-  for (const dir of testDirs) {
-    run(['--test', '--test-timeout=60000', ...testFiles(dir)]);
-  }
+  const suite = ['--test', '--test-timeout=60000', '--test-reporter=spec', ...testDirs.flatMap((dir) => testFiles(dir))];
+  report([await runCommand(process.execPath, suite, `the tests of ${testDirs.length} workers`)], { tests: true });
   const serving = ['files', 'mixed', 'script'].map((tier) => `${servingCount[tier] ?? 0} ${tier}`).join(', ');
   console.log(`[check:workers] kinship:\n${kinshipRows.join('\n')}`);
   console.log(`[check:workers] ${inventory.units.length} units, ${seenHosts.size} hosts (${serving}); quest and feedback routing verified`);
