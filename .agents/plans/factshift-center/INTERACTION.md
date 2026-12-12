@@ -4,6 +4,12 @@ Companion to [PLAN.md](./PLAN.md); the whole canvas model is [.spw/surfaces/fact
 
 A behavior either primes a concept or actualizes it. In the tools, the primed act is `primedAction` and actualizing it is `performPrimed` (`workers/factshift-center/app/src/js/ui/tool-primed.ts`). Actualizing writes the line, or changes the simulation in a way the line or the address can say back. A behavior that cannot say what it did is outside the examination.
 
+## Exploring a document
+
+The outline follows the full map in source order. Search matches frame names and expression text. A result frames one occurrence, including when the same expression appears twice. Read enters that expression and Map returns to its cell. Fit restores the overview. The recent thread still keeps 40 distinct lines.
+
+Check a file with more than 40 expressions on a phone and desktop. Search for the final expression, step across a frame boundary, read a nested expression, return and fit. Each row should clear its tallest diagram. On maps with more than four expressions, the default reading keeps nodes in their planned positions. Choosing near allows reference forces to move them.
+
 ## Four constants
 
 A surface chooses its own acts. Four things stay the same from one surface to the next, and each has one owner in the app. A new gesture names all four before it lands.

@@ -26,6 +26,7 @@ import {
 } from '../visual-capture-germs.mjs';
 import { recordGermLedger, siteStamp } from '../visual-capture-germ-keeping.mjs';
 import { ROOT } from '../chrome-headless-harness.mjs';
+import { DEFAULT_PACK_ROOT } from './cli.mjs';
 
 function escapeGalleryText(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -299,22 +300,25 @@ export async function writeGermOutputs(outDir, manifest) {
  * Commit a pack's stable germs to the capture root's own local repository.
  * Any pack under the default capture root is recorded (a run, or a rebuild of
  * one); a pack written elsewhere (--out to a scratch folder) is not. A
- * failure is reported and never fails the run.
+ * failure is reported and never fails the run, so the whole body sits inside
+ * the try (a name a module split left behind once crashed every nightly
+ * still here). `root` is the capture root; a test passes its own.
  */
-export async function recordLedger(options, packDir, manifest, germs, { replace }) {
-  const inside = path.resolve(packDir) === DEFAULT_PACK_ROOT
-    || path.resolve(packDir).startsWith(`${DEFAULT_PACK_ROOT}${path.sep}`);
-  if (!inside || options.noLedger || !germs.length) return;
+export async function recordLedger(options, packDir, manifest, germs, { replace, root: given } = {}) {
   try {
-    const result = await recordGermLedger(DEFAULT_PACK_ROOT, {
+    const root = given || DEFAULT_PACK_ROOT;
+    const at = path.resolve(packDir);
+    const inside = at === root || at.startsWith(`${root}${path.sep}`);
+    if (!inside || options.noLedger || !germs.length) return;
+    const result = await recordGermLedger(root, {
       profile: manifest.profile || manifest.run?.profile || 'capture',
-      run: manifest.run?.rel || path.relative(DEFAULT_PACK_ROOT, packDir) || null,
+      run: manifest.run?.rel || path.relative(root, packDir) || null,
       germs,
       replace,
       stamp: siteStamp(ROOT),
     });
     process.stdout.write(result.committed
-      ? `[visual:germs] ledger ${result.sha} · ${result.entries.length} germs · git -C ${path.relative(ROOT, DEFAULT_PACK_ROOT)} log -p germs/\n`
+      ? `[visual:germs] ledger ${result.sha} · ${result.entries.length} germs · git -C ${path.relative(ROOT, root)} log -p germs/\n`
       : '[visual:germs] ledger unchanged\n');
   } catch (error) {
     process.stderr.write(`[visual:germs] ledger skipped: ${error.message}\n`);

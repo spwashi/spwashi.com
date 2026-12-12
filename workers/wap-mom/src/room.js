@@ -45,6 +45,24 @@ export const USES = [
   ["mind", "In the mind"],
 ];
 
+// A question shared by two issues. The answer sits under the fold.
+export const PAIRINGS = [
+  {
+    issues: ["patience", "rise"],
+    title: "How long can we go on like this?",
+    question: "At noon the starter is halfway up a straight-sided jar. It doubles every four hours. When will it be three-quarters of the way up?",
+    reveal: "Lift the cloth",
+    answer: "A little after 2:20, if the rise is exponential. From half to three-quarters takes a factor of 1½. That takes 4 × ln(1½) / ln(2) hours, about 2 hours and 20 minutes. The last quarter takes just under 1 hour and 40 minutes. Stay close.",
+  },
+  {
+    issues: ["pie", "crust"],
+    title: "A matter of depth",
+    question: "“The same amount of filling,” she said, sliding over a smaller tin. “I’d like it a little deeper.” How much deeper does a ten-inch pie get in an eight-inch tin?",
+    reveal: "Take the measure",
+    answer: "In straight-sided tins, just over half as deep again, if it fits. The base has 64 hundredths of the area, so the depth must be multiplied by 100/64. The extra 56¼ percent has to go somewhere.",
+  },
+];
+
 // The two series. Each is numbered by its constant and printed in its own ink.
 export const SERIES = {
   pi: {
@@ -266,13 +284,14 @@ export const ISSUES = [
     status: "draft",
     date: "2026-09-24",
     title: "Patience",
-    dek: "One, minus a third, plus a fifth, and so on.",
+    dek: "A little closer each time. Always from the other side.",
     body: [
       "Start with one. Take away a third. Add a fifth. Take away a seventh. Keep going forever, multiply what you have by four, and you have π exactly.",
       "Madhava found this in fourteenth-century India; Leibniz found it again in 1674. It is exact, and it is slow. A thousand steps in, you are still off by about a thousandth.",
-      "Exact is not the same as quick.",
+      "After each term, make a copy of the running sum and multiply the copy by four. The odd turns put you above π, the even turns below. Write each answer on a slip of paper and turn it over for the next one.",
+      "The exact answer is always between the last two you wrote.",
     ],
-    clip: "Exact is not the same as quick.",
+    clip: "The exact answer is always between the last two you wrote.",
     figure: { kind: "leibniz", caption: "Each step overshoots, then undershoots, by a little less each time. The line is π." },
     uses: {
       hand: "Count along if you like. Ten steps leaves you off by about a tenth; a hundred, by about a hundredth.",
@@ -324,13 +343,13 @@ export const ISSUES = [
     status: "draft",
     date: "2026-09-24",
     title: "Rise",
-    dek: "Half full, one doubling before the top.",
+    dek: "Leave room at the top. It’s the last half that takes you by surprise.",
     body: [
-      "A starter that doubles every four hours grows by the same small fraction every minute of those four hours. Growth that feeds on itself is written with e.",
-      "Left a day, it would double six times and be sixty-four times its size, if the jar allowed.",
-      "The jar is half full one doubling before it overflows. Most of the rising happens at the end.",
+      "She drew a line on the jar at eight. At noon she drew another, twice as high. “Plenty of room,” I said. She slipped a plate underneath.",
+      "Suppose the jar has straight sides and the starter keeps doubling every four hours. A quarter full at eight means half full at noon and full at four. The last half of the jar fills in the time it took to fill the second quarter.",
+      "For a smooth rise at that rate, multiply the starting volume by e raised to the power t × ln(2) / 4, with t in hours. A starter keeps its own hours. That is what the plate is for.",
     ],
-    clip: "The jar is half full one doubling before it overflows.",
+    clip: "Half full is one doubling from the rim.",
     figure: { kind: "rise", caption: "Each gridline is one more doubling. On this scale, steady doubling is a straight line." },
     uses: {
       hand: "Put a rubber band around the jar at the level of a freshly fed starter. The band shows when it has doubled.",

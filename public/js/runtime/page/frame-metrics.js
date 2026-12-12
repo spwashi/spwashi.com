@@ -121,13 +121,15 @@ const updateAll = async (tracked, handleCache, lastPublished, publish) => {
         });
         if (items.textContent !== summary) items.textContent = summary;
 
+        // Only the readout wears the compact measure typography. Applying it
+        // to the frame resizes the text we just measured, then the box model
+        // clears the marker on resize and starts the cycle again.
+        writeDatasetValues(bar, { spwMeasureSource: metrics.source || 'frame-metrics' });
         writeDatasetValues(frame, {
             spwFrameLineCount: String(metrics.lineCount),
             spwFrameTextHeight: String(Math.round(metrics.height || 0)),
             spwFrameMeasureWidth: String(Math.round(metrics.width || 0)),
             spwFrameWrap: metrics.wrap || '',
-            spwMeasureKind: 'objective',
-            spwMeasureSource: metrics.source || 'frame-metrics',
         }, { allowEmpty: true });
 
         // A frame is published when its measurement moves, not on every pass.

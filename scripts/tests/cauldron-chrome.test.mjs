@@ -37,6 +37,7 @@ class PaletteNode extends HTMLElement {
     node.parent = this.parent;
   }
   querySelector(selector) { return selector === 'button' ? this.closeButton : null; }
+  matches(selector) { return selector === ':target' && this.targeted; }
   closest(selector) { return selector === 'dialog[open]' && this.parent?.open ? this.parent : null; }
   getBoundingClientRect() { return { top: 1000, bottom: 1100, left: 10, right: 400 }; }
   focus() { document.activeElement = this; }
@@ -81,6 +82,12 @@ test('modal preserves the live vessel, holds open through updates, and restores 
     assert.equal(liveInput.value, 'compare');
     assert.equal(host.dataset.spwCauldronPanel, 'compact');
     assert.equal(document.activeElement, trigger);
+    host.targeted = true;
+    syncCauldronPanelCollapse(0);
+    assert.equal(host.dataset.spwCauldronPanel, 'open', 'a tap before mount keeps the native target open');
+    host.targeted = false;
+    syncCauldronPanelCollapse(0);
+    assert.equal(host.dataset.spwCauldronPanel, 'compact');
     openCauldronDialog(chip);
     chip.hidden = true;
     closeCauldronDialog();

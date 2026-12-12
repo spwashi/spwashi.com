@@ -835,15 +835,19 @@ async function main() {
     console.error('[visual:capture] fatal', error);
     try {
       await mkdir(options.out, { recursive: true });
+      // crashed: the checker broke, which the Drift notice keeps apart from a still that missed.
       await writeFile(
         path.join(options.out, 'attention-receipt.json'),
-        `${JSON.stringify(attentionReceipt({
-          errorArtifacts: [{
-            id: 'capture',
-            kind: classifyCaptureFailure(error),
-            message: error?.message || String(error),
-          }],
-        }), null, 2)}\n`,
+        `${JSON.stringify({
+          ...attentionReceipt({
+            errorArtifacts: [{
+              id: 'capture',
+              kind: classifyCaptureFailure(error),
+              message: error?.message || String(error),
+            }],
+          }),
+          crashed: true,
+        }, null, 2)}\n`,
       );
     } catch { /* the log line above is the remaining record */ }
     return 1;

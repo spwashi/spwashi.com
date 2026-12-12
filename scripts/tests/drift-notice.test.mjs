@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 import {
   assembleNotice,
   auditReceipt,
   carryList,
   citationReceipt,
+  deployReceipt,
+  lastNotice,
+  lastNoticeLines,
   noticeSummary,
   reproduceCommand,
   smokeReceipt,
@@ -249,6 +253,99 @@ test('the summary says what is open, new or standing, how to see it again, and w
   assert.match(page, /Commits a fetch cannot see, which may be live: smut\.today \(6 commits after d5e076c77\)\./);
   assert.match(noticeSummary({ sha: 'x' }, updateLedger(null, {}, { date: '2026-10-28' })), /\*\*Nothing open\.\*\*/);
   assert.equal(reproduceCommand('smoke', '/about/'), 'npm run smoke:nav:ci -- --routes "/about/"');
+});
+
+test('the notice CLI flags new failures, ages standing ones, and carries them through a checker crash', (t) => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'drift-notice-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const script = fileURLToPath(new URL('../drift-notice.mjs', import.meta.url));
+  const put = (name, data) => writeFileSync(path.join(dir, name), JSON.stringify(data));
+  const run = (date, checks, status) => {
+    const result = spawnSync(process.execPath, [
+      script, 'assemble', '--date', date, '--checks', checks, '--judge', '--annotate',
+      '--attention', 'attention.json', '--month', 'month.json',
+      '--deploy', 'deploy.json', '--ledger', 'ledger.json', '--ledger-out', 'ledger.json',
+      '--out', 'notice.json', '--summary', 'notice.md',
+    ], { cwd: dir, encoding: 'utf8' });
+    assert.equal(result.status, status, result.stderr || result.stdout);
+    return {
+      stdout: result.stdout,
+      notice: JSON.parse(readFileSync(path.join(dir, 'notice.json'), 'utf8')),
+      summary: readFileSync(path.join(dir, 'notice.md'), 'utf8'),
+    };
+  };
+
+  const failure = { where: 'about-opening', reason: 'attention-miss', reading: 'Clipped 6%\nAt rest' };
+  put('attention.json', { ok: false, failures: [failure] });
+  put('month.json', { ids: ['about-opening'], whole: false });
+  const first = run('2026-12-12', 'attention=success/1,built=skipped/', 1);
+  assert.match(first.stdout, /::error title=New failure::.*Clipped 6%25%0AAt rest/);
+  assert.deepEqual(first.notice.broke, []);
+
+  const daily = run('2026-12-13', 'attention=success/1', 0);
+  assert.match(daily.stdout, /::warning title=Standing 1 day::/);
+  assert.match(daily.summary, /\| standing 1 day \| Pocket attention/);
+
+  put('month.json', { ids: ['about-opening'], whole: true });
+  const weekly = run('2026-12-14', 'attention=success/1', 1);
+  assert.match(weekly.stdout, /1 standing failure on the weekly run, open since 2026-12-12/);
+
+  put('month.json', { ids: ['about-opening'], whole: false });
+  put('attention.json', { ok: false, crashed: true, failures: [{ where: 'capture', detail: 'cannot write out' }] });
+  const crash = run('2026-12-15', 'attention=success/1,plans=success/0,citations=success/', 1);
+  assert.deepEqual(crash.notice.open.map((row) => row.where), ['about-opening']);
+  assert.equal(crash.notice.open[0].lastSeen, '2026-12-14');
+  assert.deepEqual(crash.notice.broke, [
+    { job: 'attention', detail: 'cannot write out' },
+    { job: 'plans', detail: 'exit 0 without a receipt' },
+    { job: 'citations', detail: 'the check did not report an exit code' },
+  ]);
+
+  const deploy = deployReceipt({
+    conclusion: 'failure',
+    sha: 'aaaaaaaa',
+    jobs: { jobs: [
+      { name: 'Other job', conclusion: 'cancelled' },
+      { name: 'Build', conclusion: 'failure', steps: [
+        { name: 'Checkout', conclusion: 'success' },
+        { name: 'Validate source', conclusion: 'failure' },
+      ] },
+    ] },
+    served: { workflow_runs: [{ conclusion: 'success', head_sha: 'bbbbbbbbbbbb' }] },
+  });
+  put('deploy.json', deploy);
+  rmSync(path.join(dir, 'attention.json'));
+  const afterDeploy = run('2026-12-16', 'attention=skipped/,built=skipped/', 1);
+  assert.match(afterDeploy.summary, /^## Drift notice[^\n]*\n\n\*\*Red:\*\* Deploy failed at Validate source; last successful Pages deploy bbbbbbbb/);
+  assert.deepEqual(afterDeploy.notice.open.map((row) => row.where), ['about-opening']);
+});
+
+test('the public reader uses the Notice check run URL, leads with its headline, and lists the rest by weight', async () => {
+  const base = '/repos/owner/site';
+  const run = { id: 42, head_sha: 'abcdefghxyz', conclusion: 'failure', event: 'schedule', created_at: '2026-12-12T09:17:00Z' };
+  const annotations = [
+    { title: 'Waiting on a decision', annotation_level: 'notice', message: 'Worker deploys: a host (deploy-pending)' },
+    { title: 'New failure', annotation_level: 'failure', message: 'About clipped' },
+    { title: 'Drift notice abcdefgh', annotation_level: 'failure', message: 'Red: 1 new failure' },
+    { title: 'Runner startup', annotation_level: 'warning', message: 'Runner log' },
+  ];
+  const responses = new Map([
+    [`${base}/actions/workflows/nightly.yml/runs?status=completed&per_page=1`, { workflow_runs: [run] }],
+    [`${base}/actions/runs/42/jobs?per_page=30`, { jobs: [{ name: 'Notice', id: 53, check_run_url: `https://api.github.com${base}/check-runs/64` }] }],
+    [`${base}/check-runs/64/annotations?per_page=50`, annotations],
+  ]);
+  const read = await lastNotice('owner/site', async (route) => {
+    assert.ok(responses.has(route), route);
+    return responses.get(route);
+  });
+  assert.deepEqual(lastNoticeLines(read), [
+    '[drift:last] Drift notice abcdefgh · scheduled · red · 2026-12-12 09:17 UTC',
+    '  ✖ Drift notice abcdefgh: Red: 1 new failure',
+    '  ✖ New failure: About clipped',
+    '  · Waiting on a decision: Worker deploys: a host (deploy-pending)',
+  ]);
+  const oldRun = lastNoticeLines({ run, jobs: [{ name: 'Pocket attention', conclusion: 'failure' }] });
+  assert.match(oldRun.join('\n'), /✖ Pocket attention\n.*wrote no notice lines/);
 });
 
 test('worker drift: a live file reads as one side of a commit\'s change, hashed as git hashes it', () => {

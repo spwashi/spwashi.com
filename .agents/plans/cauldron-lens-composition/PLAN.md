@@ -1,5 +1,9 @@
 # Cauldron lens composition
 
+**Finish a scene · 2026-12-12** — align, tending. A detail, a question and the reader’s answer travel together in an existing cauldron item. Reopen it on Cast after saving on Home. Check plain text, optional commands, narrow screens and existing fragments.
+
+**Gift or find · 2026-12-12** — `align` · `tending`. [One detail changes what a player can do](../../../.spw/caches/gift-or-find-2026-12.spw). Writing and interaction design meet in the opening and cauldron. Keep movement low at the masthead. Follow the last slice from Town to World and Cast, try a question with touch or a command, then reuse a held fragment. The same editorial exercise pairs Patience with Rise at wap.mom. Check the pocket layout, motion during load, keyboard use, saved fragments and printed pages. Leave canon, storage and deployment alone.
+
 **Status 2026-11-06.** Landed: the lens-aware mix with pocket slots (`9cb4bde2`) and the native dialog (`3755dd36`). The pocket receipt for the `home-cauldron-open` still was taken on 2026-11-05 as the before: the dialog opens above the dimmed page with its next step readable, Close reachable at the top right, and the attention receipt ok. Since then the cauldron's resonance moved into its state bundle (`59f7f08d`) and the floating chip writes the live expression (`f0f19ef3`), so the after receipt is owed (slice 1). The plan still receives state-block-projections' second-use lens seat offer when that lands. Corner sharing moved to floating-chrome-stack.
 
 **Review sitting:** [ui-review-sitting-2026-10](../../../.spw/caches/ui-review-sitting-2026-10.spw) — ungated.cauldron_receipt, seams.cauldron, seams.lens.

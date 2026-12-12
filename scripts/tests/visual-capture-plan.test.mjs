@@ -1740,3 +1740,30 @@ test('visitor overlay modules have a still, and recipe seats resolve', () => {
   assert.ok(getRegionEcologyFixture('curriculum-hook'));
   assert.ok(getRegionEcologyFixture('rpg-boonhonk'));
 });
+
+test('a pack outside the capture root keeps no ledger, and a ledger that cannot be kept never fails the run', async () => {
+  const { recordLedger } = await import('../lib/snapshots/outputs.mjs');
+  const { mkdtempSync, rmSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const base = mkdtempSync(join(tmpdir(), 'capture-root-'));
+  const germs = [{ id: 'about-opening' }];
+  const said = [];
+  const write = process.stderr.write;
+  let scratch = '';
+  try {
+    process.stderr.write = (chunk) => { said.push(String(chunk)); return true; };
+    // As the nightly run calls it, with a scratch --out: nothing recorded, nothing said, nothing thrown.
+    assert.equal(await recordLedger({}, join(base, 'drift-attention'), {}, germs, { replace: false }), undefined);
+    scratch = said.join('');
+    // Inside a root where no ledger can be kept (it is a file): reported, never thrown.
+    const blocked = join(base, 'blocked');
+    writeFileSync(blocked, 'not a folder');
+    await recordLedger({}, join(blocked, 'run'), { profile: 'capture' }, germs, { replace: false, root: blocked });
+  } finally {
+    process.stderr.write = write;
+    rmSync(base, { recursive: true, force: true });
+  }
+  assert.equal(scratch, '', 'a scratch pack is left alone without a word');
+  assert.match(said.join(''), /\[visual:germs\] ledger skipped/);
+});

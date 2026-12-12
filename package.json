@@ -34,6 +34,7 @@
     "check:workers": "node scripts/check-workers.mjs",
     "workers:fingerprint": "node --import ./scripts/tests/register-public-imports.mjs scripts/worker-fingerprint.mjs",
     "workers:drift": "node scripts/worker-drift.mjs --summary",
+    "drift:last": "node scripts/drift-notice.mjs last",
     "build:peer-kit": "node scripts/build-peer-kit.mjs",
     "check:built": "node scripts/check-built-modules.mjs",
     "check:signals": "node scripts/check-signals.mjs",

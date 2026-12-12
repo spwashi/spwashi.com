@@ -1,7 +1,7 @@
 /**
  * Pages. Each takes the room's words and sets them.
  */
-import { CORRECTIONS, DEPARTMENTS, HOUSE_STYLE, OPEN_QUESTIONS, ROOM, SERIES, USES } from "./room.js";
+import { CORRECTIONS, DEPARTMENTS, HOUSE_STYLE, OPEN_QUESTIONS, PAIRINGS, ROOM, SERIES, USES } from "./room.js";
 import { bySlug, dateline, forthcomingIn, numbered, printed, printedIn } from "./catalog.js";
 import { figureHtml, hasFigure } from "./figures.js";
 import { NAME, ORIGIN, escapeHtml, expansion, fleuron, framed, masthead, page } from "./layout.js";
@@ -54,6 +54,23 @@ function usesPanel(issue) {
 </aside>`;
 }
 
+function pairing(issue) {
+  const pair = PAIRINGS.find(item => item.issues.includes(issue.slug));
+  if (!pair) return "";
+  const partner = bySlug(pair.issues.find(slug => slug !== issue.slug));
+  if (!partner) return "";
+  return `<aside class="uses" aria-labelledby="pair-title">
+  <p class="caps head">For two at the table</p>
+  <h2 id="pair-title">${escapeHtml(pair.title)}</h2>
+  <p>${escapeHtml(pair.question)}</p>
+  <details>
+    <summary class="dek">${escapeHtml(pair.reveal)}</summary>
+    <p>${escapeHtml(pair.answer)}</p>
+  </details>
+  <ul class="links"><li><a href="/${escapeHtml(partner.slug)}/">Read with ${escapeHtml(partner.title)} →</a></li></ul>
+</aside>`;
+}
+
 function corrections(issue) {
   return CORRECTIONS.filter((c) => c.issue === issue.slug)
     .map((c) => `<p class="correction"><span class="caps">Correction, ${escapeHtml(dateline(c.date))}</span> ${escapeHtml(c.text)}</p>`)
@@ -91,6 +108,7 @@ export function renderFront() {
   <div class="body"><p>${escapeHtml(lead.body[0])}</p></div>
   <ul class="links"><li><a href="/${escapeHtml(lead.slug)}/">Read ${escapeHtml(label(lead))}</a></li></ul>
 </article>
+${pairing(lead)}
 ${e.length ? `<aside class="supplement" aria-labelledby="supp-head">
   <p class="caps head" id="supp-head">Bound in · ${escapeHtml(SERIES.e.name)}</p>
   ${expansion("e")}
@@ -138,7 +156,7 @@ export function renderIssue(issue, searchParams) {
   </div>
   ${figureHtml(issue, searchParams)}
   ${fleuron(issue.series)}
-  ${usesPanel(issue)}
+  ${usesPanel(issue)}${pairing(issue)}
   ${corrections(issue)}
   <p class="cite"><span class="caps">Cite</span> ${citation(issue)}</p>
   <ul class="links" aria-label="Pass it on">

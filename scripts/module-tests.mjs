@@ -110,6 +110,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/check-pushed.test.mjs',
   'scripts/tests/check-commit-structure.test.mjs',
   'scripts/tests/drift-notice.test.mjs',
+  'scripts/tests/script-names.test.mjs',
   'scripts/tests/check-built-modules.test.mjs',
   'scripts/tests/root-write-census.test.mjs',
   'scripts/tests/root-state-ablation.test.mjs',

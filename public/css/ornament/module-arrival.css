@@ -1,8 +1,8 @@
 /* ==========================================================================
    ornament/module-arrival.css
    --------------------------------------------------------------------------
-   The shell mark as a spool. For every module that wakes after idle,
-   module-effects.js turns the #>spwashi mark a notch and pays out one stitch
+   The shell mark stays upright on arrival. In module visuals mode it also
+   turns as module-effects.js pays out one stitch
    beneath it. When mounts go quiet the stitch line runs out to the mark's
    full width, holds a beat and fades, and the mark finishes its turn upright.
 
@@ -35,8 +35,8 @@
   position: relative;
 }
 
-/* The mark (header.css draws it) turns a notch per woken module. */
-.header-sigil::before {
+/* Keep the logo still during ordinary reading, including deferred mounts. */
+:where(html[data-spw-module-visuals="on"]) .header-sigil::before {
   transform: rotate(var(--spw-module-effect-turn, 0deg));
   transition: transform 460ms var(--ease-spring, ease);
 }

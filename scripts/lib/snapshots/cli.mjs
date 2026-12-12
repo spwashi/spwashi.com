@@ -21,7 +21,7 @@ import {
   resolveCaptureProfile,
 } from '../capture-profiles.mjs';
 
-const DEFAULT_PACK_ROOT = path.join(ROOT, 'design/components/captures');
+export const DEFAULT_PACK_ROOT = path.join(ROOT, 'design/components/captures');
 
 export function parseArgs(argv) {
   const options = {

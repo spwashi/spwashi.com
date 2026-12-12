@@ -18,11 +18,21 @@ name: Drift notice
 #
 # Between runs a ledger (drift-notice.mjs, kept in the Actions cache) holds
 # what is open. A still or a route that failed is carried into the next runs
-# until it passes, so the rotation cannot turn it green. Each open failure is
+# until it passes. Each open failure is
 # new or standing. Advisories and pending worker deploys (worker-drift.mjs)
 # are decisions: listed apart, never red. Sunday's run takes every still of
 # the month, so a broken check shows within a week, not on its one day. The
-# notice is also written to the run's summary, which reads without a login.
+# notice is also written to the run's summary.
+#
+# The notice sets the run's color. A check job passes on its check's exit and
+# hands it to the notice, so a check job goes red only when it could not run
+# its check. Red asks for a look today: a deploy that did not succeed (the
+# notice opens with the step it stopped at and the last successful Pages
+# deploy), a check that did not finish, or a failure first seen this run. A
+# standing failure is listed with its age and reddens only Sunday's run, so
+# it neither reddens every run nor fades. The notice's lines are annotations
+# on the Notice job, which the public API serves without a login:
+# npm run drift:last prints the newest.
 on:
   schedule:
     - cron: '17 9 * * *'
@@ -46,6 +56,8 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      exit: ${{ steps.check.outputs.exit }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,6 +76,7 @@ jobs:
           key: drift-ledger-${{ github.run_id }}
           restore-keys: drift-ledger-
       - name: Require settled browser smoke with clean console and layout
+        id: check
         run: |
           set -o pipefail
           base=$(node --input-type=module -e "
@@ -74,7 +87,9 @@ jobs:
           # A route that failed stays in until it passes.
           routes=$(node scripts/drift-notice.mjs carry --ledger drift-ledger.json --job smoke --base "${base}")
           echo "routes=${routes}"
-          npm run smoke:nav:ci -- --routes "${routes}" --receipt smoke-receipt.json | tee smoke.txt
+          # The notice judges the exit; the step passes either way.
+          npm run smoke:nav:ci -- --routes "${routes}" --receipt smoke-receipt.json | tee smoke.txt && status=0 || status=$?
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -90,6 +105,8 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event.schedule == '47 9 * * 0' && 45 || 12 }}
+    outputs:
+      exit: ${{ steps.check.outputs.exit }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -132,10 +149,12 @@ jobs:
             process.stdout.write('day=' + receipt.day + ' week=' + receipt.week + ' state=' + receipt.state + ' route=' + receipt.route + (whole ? ' whole-month' : '') + ' ids=' + ids.join(',') + (carried.length ? ' carried=' + carried.join(',') : '') + '\n' + receipt.reading + '\n');
           "
       - name: About opening plus the day's month still
+        id: check
         run: |
           ids=$(cat drift-attention/ids.txt)
           echo "ids=${ids}"
-          node scripts/component-snapshots.mjs --stills --checks --viewports pocket --ids "${ids}" --out drift-attention
+          node scripts/component-snapshots.mjs --stills --checks --viewports pocket --ids "${ids}" --out drift-attention && status=0 || status=$?
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -151,6 +170,9 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      plans_exit: ${{ steps.plans.outputs.exit }}
+      citations_exit: ${{ steps.citations.outputs.exit }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -168,7 +190,10 @@ jobs:
       - name: Commit under test
         run: git rev-parse HEAD && git log -1 --oneline
       - name: Plan directory indexes
-        run: npm run plans:index:check -- --receipt plan-receipt.json
+        id: plans
+        run: |
+          npm run plans:index:check -- --receipt plan-receipt.json && status=0 || status=$?
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -177,13 +202,14 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Every .spw citation resolves
+        id: citations
         if: always()
         run: |
           set +e
-          npm run spw:integrity -- --json > citations.json
+          npm run --silent spw:integrity -- --json > citations.json
           status=$?
           node scripts/drift-notice.mjs citations < citations.json > citations-receipt.json || true
-          exit $status
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -229,6 +255,8 @@ jobs:
     if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      exit: ${{ steps.check.outputs.exit }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -241,7 +269,10 @@ jobs:
       - name: Build the deploy artifact
         run: npm run build
       - name: Every catalog module loads from dist
-        run: npm run check:built -- --receipt built-receipt.json
+        id: check
+        run: |
+          npm run check:built -- --receipt built-receipt.json && status=0 || status=$?
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -256,6 +287,10 @@ jobs:
     if: always() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # actions: read, to read the deploy this run follows.
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -280,8 +315,30 @@ jobs:
         run: git log --since='24 hours ago' --format='%h %s' > subjects.txt
       - name: Worker deploys
         run: node scripts/worker-drift.mjs --receipt workers-receipt.json || true
-      - name: Assemble notice.json
+      - name: The deploy this run follows
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
+          if [[ "${DEPLOY_CONCLUSION}" != success ]]; then
+            gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${DEPLOY_RUN}/jobs?filter=latest" > deploy-jobs.json || echo '{}' > deploy-jobs.json
+            gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?status=success&per_page=1" > deploy-served.json || echo '{}' > deploy-served.json
+          fi
+          node scripts/drift-notice.mjs deploy --conclusion "${DEPLOY_CONCLUSION}" --sha "${DEPLOY_SHA}" \
+            --jobs deploy-jobs.json --served deploy-served.json > deploy-receipt.json
+      - name: Assemble the notice, which sets the run's color
+        env:
+          # Each check job's result and its check's exit.
+          SMOKE: ${{ needs.browser-smoke.result }}/${{ needs.browser-smoke.outputs.exit }}
+          ATTENTION: ${{ needs.attention.result }}/${{ needs.attention.outputs.exit }}
+          PLANS: ${{ needs.citations.result }}/${{ needs.citations.outputs.plans_exit }}
+          CITATIONS: ${{ needs.citations.result }}/${{ needs.citations.outputs.citations_exit }}
+          BUILT: ${{ needs.built-modules.result }}/${{ needs.built-modules.outputs.exit }}
+        run: |
+          set +e
           node scripts/drift-notice.mjs assemble \
             --sha "${{ github.event.workflow_run.head_sha || github.sha }}" \
             --out notice.json \
@@ -296,8 +353,13 @@ jobs:
             --attention receipts/drift-attention/attention-receipt.json \
             --month receipts/drift-attention/month-receipt.json \
             --built receipts/drift-built/built-receipt.json \
-            --subjects subjects.txt
-          cat notice.md >> "$GITHUB_STEP_SUMMARY"
+            --subjects subjects.txt \
+            --deploy deploy-receipt.json \
+            --checks "smoke=${SMOKE},attention=${ATTENTION},plans=${PLANS},citations=${CITATIONS},built=${BUILT}" \
+            --annotate --judge
+          code=$?
+          cat notice.md >> "$GITHUB_STEP_SUMMARY" || exit 1
+          exit $code
       - name: Keep the open failures for the next run
         if: always()
         uses: actions/cache/save@v4
