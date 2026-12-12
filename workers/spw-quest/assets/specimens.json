@@ -2134,9 +2134,9 @@
       "line": "membership[return]{depth.loop.evidence}"
     },
     {
-      "id": "r-7b0717e8",
+      "id": "r-66f3a470",
       "source": "routes",
-      "line": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>"
+      "line": "!dispatch(dec_12){ physics; light; depth; marks }<now>"
     },
     {
       "id": "r-d9a760e5",
@@ -2144,9 +2144,9 @@
       "line": "(live)stream[tiktok]{ fan, subscriber }<door>"
     },
     {
-      "id": "r-d4d4dda6",
+      "id": "r-a2a40462",
       "source": "routes",
-      "line": "^receipt(dec_05){ canvas; memory }<live>"
+      "line": "^receipt(dec_12){ physics; marks }<live>"
     },
     {
       "id": "r-6403f1e4",
