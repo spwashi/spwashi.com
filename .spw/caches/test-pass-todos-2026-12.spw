@@ -1,0 +1,118 @@
+# Test-pass todos — 2026-12-12
+# What the December test pass found and left open. Each item says where a
+# test holds it and its smallest next patch. Decisions that wait on the
+# creator are wonders, so npm run wonder lists them.
+
+#>test_pass_todos_2026_12
+#:cache #!tests #!workers #!portability
+#:layer #!pragmatics
+#:operation #!cache
+#:fixity #!tending
+
+^"premise"{
+  claim = `An open item a test names stays in view: it fails by name when it is fixed and when it grows. An item no test holds yet says so.`
+  evidence = `660bff596, d5d2a7f91, 9556ea309, 7cacf5fc5, fb9f810b3, 5aec50826, 29ac2e9a4`
+  status = `open on 2026-12-12; none started`
+}
+
+insight #tp-001 {
+  status = "open"
+  claim = `factshift.center answers with no content security policy and no framing rule.`
+  held = `.spw/conventions/unit-stances.spw ?factshift_center[policy]; workers/lib/test/conformance.test.mjs`
+  next = `once the canvas shell's registration is a file or carries a hash, write the policy and framing rule into its carry; the stance then fails as stale and leaves`
+}
+
+insight #tp-002 {
+  status = "open"
+  claim = `texture.website's page has no top heading.`
+  held = `.spw/conventions/unit-stances.spw ?texture_website[reads_whole]`
+  next = `name the day's look in an h1`
+}
+
+insight #tp-003 {
+  status = "open"
+  claim = `mutex.buzz's not-found page carries no policy, framing rule or icon.`
+  held = `.spw/conventions/unit-stances.spw ?mutex_buzz[policy] and ?mutex_buzz[marked], on /404`
+  next = `give the not-found page a policy that leaves /now/ framable, and the lock's icon`
+}
+
+insight #tp-004 {
+  status = "open"
+  claim = `wap.mom's not-found page is the worker's bare Not found, with no heading or icon.`
+  held = `.spw/conventions/unit-stances.spw ?wap_mom[reads_whole] and ?wap_mom[marked], on /404`
+  next = `a not-found page in an issue's dress: a heading, a way home, the issues' icon`
+}
+
+insight #tp-005 {
+  status = "open"
+  claim = `The curriculum offers /topics/software/memory/ as a related route, and no page answers there.`
+  held = `scripts/tests/experiential-organs.test.mjs OWED_ROUTES`
+  next = `write the memory topic, or take the route out of the curriculum's list`
+}
+
+insight #tp-006 {
+  status = "waits on @wonder_related_elsewhere"
+  claim = `Six related routes on five pages name other sites: spw.quest, texture.website, wap.mom, trope.wiki, factshift.center and the workbench repository. The route reader resolves each to /, so each is offered as Home.`
+  held = `scripts/tests/experiential-organs.test.mjs OWED_ROUTES; parseRouteList in public/js/kernel/route-utils.js`
+  next = `follow the wonder's answer: move the six into the pages' own links, or teach the reader to keep another origin`
+}
+
+insight #tp-007 {
+  status = "waits on @wonder_grounded_tap"
+  claim = `In the sample dock, a pointer tap on the grounded chip previews and grounds it again instead of letting it go; Enter on the same chip lets go.`
+  held = `no test yet; the dock test in scripts/tests/experiential-organs.test.mjs drives the same handlers and can hold the answer`
+  next = `make the tap let go, and add it to the dock test`
+}
+
+insight #tp-008 {
+  status = "open; six are one patch each"
+  claim = `Thirteen modules are declared usable on other sites but held here by their own code, two more than the plan counted. Six are held by one thing each: spw-cms-surface and spw-literal-parser by a root-relative asset path; spw-document-room and spw-paste by the share launcher in this site's chrome; query-link-composer by one settings-profile import; module-effects by reading ctx.registry.`
+  held = `scripts/tests/module-export-contract.test.mjs OWED_PORTABILITY`
+  next = `free the six, one commit each; the other seven lean on this site's settings, interface layer or grounded memory and wait on @wonder_host_seams`
+}
+
+insight #tp-009 {
+  status = "waits on @wonder_dom_tests"
+  claim = `breadcrumb-spell and pulse-beat-tuner catch 1 and 2 of 10 planted bugs: their untested paths write into a DOM or run on timers, and the test DOM is a stub.`
+  held = `no test; the mutation sample of 2026-12-12`
+  next = `lift the decisions those paths make into functions the stub DOM can call`
+}
+
+insight #tp-010 {
+  status = "open; rides the next deploy of four units"
+  claim = `set-ring.js and pinch.js name test files that moved to workers/lib/test, in workers/lib and in the copies texture.website, tealstripesvibes.com, mutex.buzz and attention.productions serve.`
+  held = `no test; the kinship check keeps the copies byte-equal, so all ten files change together`
+  next = `fix the comments in the same commit as a deploy of those units: the edit changes the files they serve and their cache names`
+}
+
+#>wonder_related_elsewhere
+?["Should a related route name another site, or stay a path on this one?"]{
+  ~#expect: "A path on this one: the route reader resolves every related route against this origin, and a link to another site reads better in the page's own words."
+  ~#probe(read)
+  !probe{ "read the five pages' related routes beside the links each page already gives" }
+  $%[related.this_site, related.any_origin]
+}
+
+#>wonder_grounded_tap
+?["Should a tap on the grounded chip let it go, as Enter does?"]{
+  ~#expect: "Yes: a key and a pointer should end in the same place, and Enter already lets go."
+  ~#probe(read)
+  !probe{ "ground a chip with a hold, tap it, then compare Enter on the same chip" }
+  $%[tap.lets_go, tap.grounds_again]
+}
+
+#>wonder_dom_tests
+?["How should paths that write into a DOM or run on timers be tested without a DOM package?"]{
+  ~#expect: "Through their decisions: lift what each path decides into a function the stub DOM can call and keep the writes thin; review a DOM package only if too much stays untested."
+  ~#probe(read)
+  !probe{ "rerun the mutation sample on breadcrumb-spell and pulse-beat-tuner after one lift" }
+  $%[dom.lift_decisions, dom.review_package]
+}
+
+#>wonder_host_seams
+?["What should a host page provide so modules that lean on this site's settings can mount on another site?"]{
+  ~#expect: "One settings seam the host fills: the seven read settings, interface and memory through it, and this site fills it with its own profile."
+  ~#probe(read)
+  !probe{ "list what the seven read from the settings profile, interface layer and grounded memory" }
+  $%[host.settings_seam, host.stay_here]
+}

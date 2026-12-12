@@ -199,6 +199,7 @@
 @factshift_selection_surface_force_2026_12: ~"./factshift-selection-surface-force-2026-12.spw"  # cache: selection, surfaces, edges and forces as the code draws them; not yet a claim about what a reader perceives
 @factshift_line_cursors_2026_12: ~"./factshift-line-cursors-2026-12.spw"  # cache: line ranges, cycling through lines or nodes, and the title and hash, after 45e001a
 @factshift_scrub_tuning_2026_12: ~"./factshift-scrub-tuning-2026-12.spw"  # cache: edge scrubs and the kinds of tuning; each stop says whether lift leans, holds for the visit, or keeps
+@test_pass_todos_2026_12: ~"./test-pass-todos-2026-12.spw"  # cache: what the December test pass left open, each with where a test holds it and its next patch: owed stances, owed routes, thirteen held modules, a dock tap, DOM-bound tests, stale kit comments; four decisions as wonders
 
 operation = "align"
 fixity = "tending"
