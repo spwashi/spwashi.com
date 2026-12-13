@@ -205,8 +205,8 @@ expression = asks[language]{tokens.symbols.highlighting.navigation}<upstream>
   prepositional_wonder: .{
     rank = 7
     claim = "A small movement can change what a question is about. Let the reader follow the relation while the words stay still."
-    exists = "pivotsOf offers a side change. parse locates operations. normalizeToONF distinguishes a label from an argument. See @positions for the rain specimens."
-    gap = "Moving the mark past a word and moving it past the completed body are different edits. Both can look like moving it to the right."
+    exists = "At site 9de77c795, spw.quest pivotsOf moves ? between the two edges of remember{rain}. Swapping the body preserves the trailing mark. The workbench parse locates operations and normalizeToONF distinguishes a label from an argument. See @positions."
+    gap = "The two-way pivot skips the middle stop. Can the reader explain why moving ? past just the word splits the line, while moving it past the brace gathers the word and body together?"
     measured: .{
       before = `?remember{rain} — remember labels the probe. Do you remember rain?`
       between = `remember?{rain} — an identifier followed by a probe of the body. I remember something. Rain?`
@@ -251,13 +251,16 @@ expression = asks[language]{tokens.symbols.highlighting.navigation}<upstream>
     exists = "Construction metadata preserves authored attachment order. The projection receipt names an argument path in the original normalized tree and the source span of each omitted attachment."
     gap = "A path through a value cannot recover the omitted question. A repeated word alone cannot identify which occurrence the writer meant."
     measured: .{
+      site = `At site 9de77c795, questionForm in public/js/runtime/regions/region-menu.js wrapped all 1,112 indexed expressions. Each candidate parsed without errors or warnings in the bundled reader. Copy and parser follow the preview. Unfold restores the authored line. This tests whole lines only.`
+      scope = `The spw.quest shelf reads kitchen{bread{flour, water}, soup{stock}} as two dishes. The first comma belongs to the bread. Likewise the inner question in ?{?remember{rain}} stays inside the outer body.`
       fold = `?{remember{rain}} retains {rain} in the form. Value projection omits it at construction path [0,0].`
       deeper = `?{remember{remember{rain}}} omits the whole outer attachment {remember{rain}} at that same path. Inspect the original form to reach the second remember.`
       access = `remember.rain stays a qualified identifier. .[path: descriptor.accessMode]{$} explicitly walks a runtime value. Keep the distinction in @joins when addressing form data.`
     }[reg=facet]
     recommendation = #[
       `Select the inner remember by its authored range. Ask about its enclosing operation, then ask what would disappear on the way to a value. Each answer should point back to its source and the previous selection.`,
-      `Let a transformation consume the selected form as data. Preview wrapping only the inner occurrence in a probe, reparse the complete candidate and show changes in binding and omissions. Require unchanged source outside the selection and exact undo. Decline a stale selection.`,
+      `In ?{remember{remember{rain}}} select the inner construction remember{rain} at authored UTF-16 range [11,25). Preview ?{remember{?{remember{rain}}}}. Reparse the whole candidate and show which question now governs the inner memory. Compare projection omissions separately.`,
+      `Keep the source revision and both selections. The inner construction shifts to [13,27). Undo must recover [11,25) and the original bytes. Repeat after inserting an emoji on a preceding line. Reject the old offsets and refuse an ambiguous match.`,
       `Try this with the existing reader first. Ask for new language syntax only if the writer cannot express the next selection or recover the original. Keep qualified names stable regardless of which registers happen to exist.`
     ][reg=set]
     replaces = "Editing by name, guessing a property path from punctuation, or rebuilding a form from its evaluated value."

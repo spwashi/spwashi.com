@@ -76,7 +76,9 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
   direction = "Let a writer point to a question, move the question mark, and ask what they are questioning now. Let the next operator take that very act of questioning as its subject."
   example = ?{remember{rain}}
   turn = "Do I remember the rain, or do I remember asking whether it rained? Keep the original question within reach as the writer folds it into the next one."
-  first_trial = "Move ? across remember{rain}. Show what the mark takes with it at each stop. Then compare a question about remembering with a question about that question."
+  demonstrated = "spw.quest moves ? from before remember to after the body and back. The site folds the whole line into a question and restores the original."
+  first_trial = "In a question about remembering a memory, select the second remember. Can I ask about that act alone, then return to the same word in the same line?"
+  pass = "Show the binding before and after the edit. Preserve the surrounding source and restore the exact selection on undo. If two occurrences fit, ask which one."
   upstream = "Start with the parsed form and its source. Show what value projection would leave behind. Offer a previous value, trace or context only when there is evidence for that reading."
   detail = ~"./upstream-workbench-recommendations/language-support.spw#operator_driven_reflection"
 }[reg=facet]
@@ -88,8 +90,8 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
 
   w1_readonly_reflection = .{
     target = `packages/spw-runtime/src/interpreter/interpreter.ts`
-    wish = `Keep $[form]{...} and ?{...} inspection free of register writes or side effects while exposing form, value, trace, and context when evidence exists.`
-    check = `Inspecting a line that writes to a register leaves the register state byte-identical.`
+    wish = `Offer a read-only form view before evaluation. Trial $[form]{...} only in an opt-in inspection profile. Preserve ordinary $ and ? evaluation. Show value, trace and context only from an explicitly chosen run.`
+    check = `Inspect $[form]{=rain{1}} and ?{=rain{1}} without dispatch. Registers stay byte-identical and an absent trace stays unavailable. Ordinary evaluation at 320515e0 writes once in each case.`
   }[reg=facet]
 
   w2_dot_property_access = .{
@@ -125,7 +127,7 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
 
 ^"factshift_design"{
   direction = "Let a maker play with how an idea moves, then deliberately change what it says. Before letting go, they should be able to predict the words that will change. Afterwards they should be able to point to those words and find their way back."
-  evidence = `Source review and local function probes at app e7592dd. The pain points below are design hypotheses. Test them with makers before treating them as observed behaviour.`
+  evidence = `Initial function probes used app e7592dd. The return trial incorporates the document outline and map at de1ed25. Test these design hypotheses with makers.`
 
   release = .{
     question = "If I let go here, will I move the drawing or rewrite the line?"
@@ -145,6 +147,7 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
 
   return = .{
     question = "Where did the flour go when I folded the pantry?"
+    exists = `At de1ed25, document-outline.ts searches and steps through expressions. file-map.ts keeps identical lines as separate indexed cells in source order. Closing the map restores the previously held line by text.`
     risk = `brace-folds.ts remembers a manual opening by path and word. Two jars can trade contents while both keys stay the same. A fold preference at a place and the selected piece of writing can then disagree.`
     decision = "While the flour is hidden, mark its nearest visible enclosing jar. On the map, mark the containing statement. Return to the precise part on reopening without forcing other folds open. If an edit removed the part, stop at the surviving parent and say what disappeared."
     check = "Compare folding, entering and editing. Folding changes detail, entering changes the local root, and editing changes the source. Ask the maker to recover the flour after each without resetting the view. Repeat with two identical jars to catch false certainty."
@@ -156,7 +159,7 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
 
 ^"current_priorities"{
   goal = "Give Factshift enough evidence to preview a safe edit, explain a tie and recover a selection. Test the browser reader against the local reader on one gesture first."
-  baseline = `workers/factshift-center/version.json records app e7592dd and reader 2026.12.11-pre.1 from Workbench 320515e0. App paths below start at workers/factshift-center/app. CLI observations are local. Canvas checks are proposed trials.`
+  baseline = `workers/factshift-center/version.json records app de1ed25 and reader 2026.12.11-pre.1 from Workbench 320515e0. App paths below start at workers/factshift-center/app. CLI observations are local. Canvas checks are proposed trials.`
   handoff = `.spw/_workbench/.spw/caches/journal/2026-12-11-factshift-instrumentation.spw, shared_input and lane_reading. The pin already supports --through normalize. Start with the existing part table and inspection products before extending the browser reader.`
   boundary = "Workbench identifies written occurrences, their source ranges and the limits of each reading. Factshift decides what folds, where a selection returns and how strongly a link pulls."
 
@@ -168,7 +171,8 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
   }[reg=facet]
 
   selection = .{
-    goal = "Return to the right jar after folding a nested body."
+    goal = "Return to the right jar inside the right occurrence of a repeated line."
+    control = "Put the same pantry line in the file twice. Use the outline to reach the second copy. Record the document revision, statement range and selected jar range in authored UTF-16 offsets before folding."
     evidence = `src/js/modes/spw/line-anatomy.ts attaches spans to drawn nodes. For pantry{water, bowl{}} the pinned CLI reports coordinateSpace prepared and spanMapping unmapped. A prepared offset could select the wrong text in the original line.`
     probe = `cd .spw/_workbench && printf '%s' 'pantry{water, bowl{}}' | npm run --silent spw -- inspect source --stdin --through normalize --events none --json`
     ask = "Carry the original UTF-16 range and source revision through normalization wherever the correspondence is known. Mark generated or unmapped ranges explicitly. Expose the same distinction to the browser."
