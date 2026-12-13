@@ -720,6 +720,7 @@ export const FEATURE_DEFS = [
       'structural:data-spw-region-menu-target',
       'inspect:data-spw-inspect-semantic-focus-root',
       'flourish:data-spw-region-mark',
+      'flourish:data-spw-region-preview',
       'html:inspect:data-spw-inspect-semantic-focus-count',
       'html:structural:data-spw-region-menu-init',
       'html:flourish:data-spw-region-previewing',
