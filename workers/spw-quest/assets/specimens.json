@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1148,
+  "count": 1152,
   "specimens": [
     {
       "id": "h-capsule",
@@ -4139,6 +4139,11 @@
       "line": "craft[files]{ritual}"
     },
     {
+      "id": "r-b8f0ece3",
+      "source": "routes",
+      "line": "fragment[surface]{mark.threshold.card}<story>"
+    },
+    {
       "id": "r-57572bbc",
       "source": "routes",
       "line": "learning[depth]{transfer} ~ service[ritual]{repair.timing}"
@@ -4819,6 +4824,11 @@
       "line": "complexity[time]{open.sit}"
     },
     {
+      "id": "r-3624e4e0",
+      "source": "routes",
+      "line": "field[habitat]{inverse.prime.extension}<arithmetic>"
+    },
+    {
       "id": "r-7fefcb40",
       "source": "routes",
       "line": "learning[depth]{transfer} ~ succotash[late_summer]{corn}"
@@ -4837,6 +4847,11 @@
       "id": "r-33e722f6",
       "source": "routes",
       "line": "theory[nyaya]{pramana.inference.example}<india>"
+    },
+    {
+      "id": "r-889aa87e",
+      "source": "routes",
+      "line": "topology[invariance]{connectedness.boundary.hole}<deformation>"
     },
     {
       "id": "r-fe92e1fa",
@@ -5317,6 +5332,11 @@
       "id": "r-c000f860",
       "source": "routes",
       "line": "tooling[authorship]{continuity}"
+    },
+    {
+      "id": "r-56a167d4",
+      "source": "routes",
+      "line": "algorithm[procedure]{input.invariant.budget}<scale>"
     },
     {
       "id": "r-1145a96d",
