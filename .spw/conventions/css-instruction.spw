@@ -43,6 +43,13 @@
   contract: ~"./attention-field.spw"
 }
 
+^"color_owner"{
+  claim: "Colors come from shared tokens, and one place decides light or dark."
+  found: "2026-12-13: color-scheme has three writers. tokens/core.css sets it by color mode; runtime/arrival/prepaint-state.js and kernel/site-settings-engine.js each write it inline on html for banked-ember."
+  successor: "Key the banked-ember branch in tokens/core.css on html[data-spw-theme-pack], which the preflight already writes, and drop the two inline writes. That moves first paint, so check it in a browser with the pack switched."
+  receipt: "The capture checks do not measure contrast yet, so a dark still can pass with unreadable text."
+}
+
 ^"semantic_normalization"{
   page_truth: "body[data-spw-surface], data-spw-page-family, and related page metadata define route identity."
   cluster_truth: "data-spw-feature names coherent route clusters; it should not be added to empty wrappers."
@@ -58,6 +65,13 @@
   aria_speech: "aria-current, aria-pressed, aria-expanded, aria-busy, aria-live speak the same state to people. Do not invent a class for a state ARIA already names."
   load_story: "html[data-spw-hydration] is authored presence. html[data-spw-page-state] is the visit. html[data-spw-runtime-stage] is the instrument. CSS should spend --spw-lifecycle-presence across those three, not a fourth class."
   do_not: "Do not keep site-frame, site-hero, or page-lede as required selectors once the attribute is authored."
+}
+
+^"identity_and_state"{
+  claim: "Identity is authored; state is written at runtime. CSS lays out on identity. Runtime state may repaint, but it must not move what the visitor already read."
+  found: "2026-12-13: component-semantics fills features, role, stance and text-variant where they are missing, after first paint, and CSS lays out on all four (16 couplings over 119 rules). It already stopped filling kind, form and density for the same reason."
+  declare: "A module names every attribute it writes in its catalog updates. A write left off that list is invisible to the runtime atlas and to the arrival gate."
+  executable_contract: "audit:arrival-geometry holds declared passive writes against layout rules. audit:undeclared-writes reads the newest germs run for what the runtime wrote that no module declares, and which of those reach layout rules."
 }
 
 ^"debug_contract"{
@@ -80,6 +94,19 @@
   failure_mode: "A generic > * selector assigns position or min-width to a fixed affordance, then debugging starts by guessing which broad rule stole layout ownership."
   containing_block: "Do not put contain:layout, contain:inline-size, or position:relative on html, body, or [data-spw-floating-chrome]. Reset contain on article/aside must skip floating roots so the satchel keeps its launcher width. 95a2bf2f: html[data-spw-region-state] contain:layout plus ornament position:relative parked the pocket travel rail thousands of pixels off-screen while AT still announced it."
   hidden_display: "Do not wrap [hidden] in :where() when a later :where() display:flex/grid would paint the node. Author `.mode-panel[hidden], [data-mode-panel][hidden] { display: none }` without :where()."
+}
+
+^"fit_or_escape"{
+  claim: "A decoration fits its host or escapes it. It never hangs over an edge the host clips."
+  diagnosis: "runtime/diagnostics/fit-report.js reads two directions. Bottom-up: content exceeds its own box, so scrollWidth beats clientWidth. Top-down: the container refuses the room its content needs. Name the direction before choosing a fix."
+  host_says: "A host that clips its own label says so where it clips. .mode-switch .frame-sigil sets --spw-corner-badge-inset beside overflow:hidden, and the region-preview badge in grammar/syntax.css reads it. The badge keeps one owner, and the host keeps the fact about itself."
+  give_way: "Content of unknown length declares how it gives way: it wraps, scrolls in a lane, or truncates with the full text still reachable."
+  track_minimum: "An auto-fit grid of authored labels takes its track minimum from its widest label. 2026-12-13: the footer's 8rem columns formed under \"factshift.center\", which needs 10rem."
+  receipt: "A visual:checks handle-clipped receipt names where the node sits, its first words, and what crosses the edge: a child, a run of text, or a pseudo-element."
+}
+
+^"spread_columns"{
+  claim: "In a spread, columns are opt-in. A region spans the full measure until it asks for a column, so a new region never lands in a column its copy was not written for."
 }
 
 ^"spacing_contract"{
@@ -155,6 +182,13 @@
   successor: "25 root-subject declarations still read the property they set, in sigils-and-chips, electrostatic-affordances, arrival-electrostatics, learnability-ledger, enrichment, texture-slice, grain-texture, packs and core. They are live selectors holding dead arithmetic. Each needs its own compose split and paired receipt; do not fold them into one sweep."
 }
 
+^"pseudo_element_placement"{
+  claim: "A pseudo-element goes after the parenthesis: write :where(.a)::before, not :where(.a::before)."
+  mechanism: ":is() and :where() take forgiving lists, so a pseudo-element argument is dropped without a word and that branch styles nothing. :not() and :has() are unforgiving, so the same slip throws away the whole rule."
+  found: "2026-12-13: 97 rules in 32 files, including ornament/whimsy.css's content:none for every frame sigil and grammar/syntax.css's brace glyph. Neither has ever applied."
+  executable_contract: "scripts/ts/css-contracts.mts holds the count per file in scripts/css-pseudo-in-logical-baseline.json. A file may only lose sites, and a :not()/:has() site fails outright. Deleting a held rule changes nothing on screen; making one live is a visual change to check in a browser."
+}
+
 ^"late_restyle"{
   claim: "A late stylesheet may only add atmosphere to a surface that already held."
   hook: "First paint must already be worth staying for: a named person, a next action, readable structure, fast enough to trust."
@@ -184,6 +218,7 @@
   debug_as_product: "Debug overlays become the only way to understand what the page is doing."
   duplicate_semantics: "A new data-spw-* name repeats an existing surface, feature, slot, module, role, or state concept."
   fundraising_theater: "A feature looks impressive in one screenshot but has weak focus states, cramped spacing, or broken mobile/fixed chrome behavior on adjacent accessible pages."
+  stranded_mechanism: "A fix comment names a mechanism, such as a clip, a cycle or a dead branch, and stays a comment. Promote it to a block here and, where it can be counted, to a check."
 }
 
 ^"dispatch"{
