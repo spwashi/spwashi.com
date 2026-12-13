@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1152,
+  "count": 1156,
   "specimens": [
     {
       "id": "h-capsule",
@@ -4849,6 +4849,16 @@
       "line": "theory[nyaya]{pramana.inference.example}<india>"
     },
     {
+      "id": "r-aed6f2d3",
+      "source": "routes",
+      "line": "scale[layer]{person.team.institution}<horizon>"
+    },
+    {
+      "id": "r-cfd22901",
+      "source": "routes",
+      "line": "evidence[sample]{baseline.variance.intervention}<confidence>"
+    },
+    {
       "id": "r-889aa87e",
       "source": "routes",
       "line": "topology[invariance]{connectedness.boundary.hole}<deformation>"
@@ -5337,6 +5347,16 @@
       "id": "r-56a167d4",
       "source": "routes",
       "line": "algorithm[procedure]{input.invariant.budget}<scale>"
+    },
+    {
+      "id": "r-0a1e1c24",
+      "source": "routes",
+      "line": "compiler[pipeline]{parse.lower.emit}<target>"
+    },
+    {
+      "id": "r-c7ddc3ff",
+      "source": "routes",
+      "line": "reduction[boundary]{handoff.residue.resource}<rewrite>"
     },
     {
       "id": "r-1145a96d",

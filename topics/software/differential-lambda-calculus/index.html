@@ -20,6 +20,8 @@
     context="analysis"
     features="operators navigator console"
     related_routes="/topics/software/|/topics/software/spw/|/topics/software/algorithms/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/category-theory/|/play/rpg-wednesday/arcs/"
+    next_href="/topics/math/calculus/#integration-structural-reading"
+    next_label="Pivot to calculus structural reading"
     stylesheet_mode="scoped"
 ></spw-page>
 <!DOCTYPE html>
@@ -43,17 +45,16 @@
     </a>
 
     <spw-site-header
-        current="Differential Lambda Calculus"
-        current_href="/topics/software/differential-lambda-calculus/"
+        current="Topics"
+        current_href="/topics/"
         indicator="reduction"
         seed="page_topics_topics_software_differential_lambda_calculus__site_header"
         related_routes="/topics/software/|/topics/software/spw/|/topics/software/algorithms/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/category-theory/|/play/rpg-wednesday/arcs/"
         context_relevance="differential lambda calculus cut elimination integration by parts structural reduction"
-        nav_items="Home:/|Topics:/topics/|Software:/topics/software/|Math:/topics/math/|Differential Lambda Calculus:/topics/software/differential-lambda-calculus/"
     ></spw-site-header>
     <main id="main-content" tabindex="-1" aria-labelledby="dlc-title">
         <article>
-            <section class="spw-frame" data-spw-anatomy="hero-split" id="dlc-hero" data-spw-image-hero="true" data-spw-kind="frame" data-spw-role="orientation" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+            <section class="spw-frame" data-spw-anatomy="hero-split" id="dlc-hero" data-spw-image-hero="true" data-spw-kind="frame" data-spw-role="orientation" data-spw-liminality="entry" data-spw-semantic-expression="reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
                 <div class="frame-topline" data-spw-slot="header">
                     <a class="frame-sigil" href="#dlc-hero" data-spw-operator="frame">#&gt;resource_sensitive_change</a>
                     <div class="spec-strip">
@@ -65,7 +66,8 @@
                 <div class="topic-hero-copy">
                     <p class="spec-kicker">Software / Structural Bridge</p>
                     <h1 id="dlc-title">Differential lambda calculus gives a structural language for how change moves through a boundary.</h1>
-                    <p>This route is not trying to be a full formal-systems course. It is here because one public calculus trick, <a href="/topics/math/calculus/#integration-by-parts-lab">integration by parts</a>, becomes more memorable once you can read it as a structural rewrite: a product-shaped handoff is exposed, the boundary residue stays visible, and the remaining derivative burden moves to the other side. That is the kind of move people mean when they talk about cut elimination in a differential-lambda-calculus neighborhood.</p>
+                    <p data-spw-copy-unit="software.differential_lambda_calculus.lede" data-spw-textual-role="lede" data-spw-semantic-expression="reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;">This route is here because one public calculus move, <a href="/topics/math/calculus/#integration-by-parts-lab">integration by parts</a>, becomes memorable once read as a structural rewrite: an intermediate handoff is exposed via <span class="spw-living-term" data-spw-living-term data-spw-concept="cut-elimination" title="Removing an intermediate handoff in a proof or program while keeping every edge condition explicit.">cut elimination</span>, the <span class="spw-living-term" data-spw-living-term data-spw-concept="boundary-term" title="The surviving residue at an interface after work is shifted across a rewrite.">boundary term</span> stays visible, and <span class="spw-living-term" data-spw-living-term data-spw-concept="resource-sensitivity" title="Tracking how often a value or dependency is copied, spent, or moved rather than treating duplication as free.">resource sensitivity</span> tracks where the remaining burden moves.</p>
+                    <p data-spw-textual-role="note">Topic seed: <code data-spw-cauldron-candidate="true" data-spw-semantic-expression="reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;">reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;</code> · <a href="https://spw.quest/pivot?line=reduction%5Bboundary%5D%7Bhandoff.residue.resource%7D%3Crewrite%3E">Pivot on spw.quest ↗</a> · <a href="https://factshift.center/?spw=reduction%5Bboundary%5D%7Bhandoff.residue.resource%7D%3Crewrite%3E">Map on factshift.center ↗</a> · <a href="/tools/spw-parser/?spw_source=reduction%5Bboundary%5D%7Bhandoff.residue.resource%7D%3Crewrite%3E&amp;spw_source_name=differential-lambda-calculus.spw#literal-parser">Inspect in parser</a></p>
                     <p>The point is practical. Teams often need language for moving work across an interface, making an intermediate handoff explicit, or reducing duplication without pretending a boundary disappeared. This route keeps those readings close enough to compare.</p>
                     <nav class="frame-operators" aria-label="Differential lambda calculus sections">
                         <a class="spw-chip" data-spw-handle="true" href="#structural-bridge" data-spw-operator="frame" data-spw-action="address">#&gt;structural_bridge</a>
@@ -95,7 +97,7 @@
                 </ul>
             </nav>
 
-            <section class="spw-frame" id="structural-bridge" data-spw-kind="frame" data-spw-role="reference">
+            <section class="spw-frame" id="structural-bridge" data-spw-kind="frame" data-spw-role="reference" data-spw-liminality="threshold">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#structural-bridge" data-spw-operator="integration">^"structural_bridge"{</a>
                     <h2>Integration By Parts As A Human-Scale Structural Rewrite</h2>
@@ -125,7 +127,7 @@
                 </div>
             </section>
 
-            <section class="spw-frame" id="aligned-readings" data-spw-kind="frame" data-spw-role="reference">
+            <section class="spw-frame" id="aligned-readings" data-spw-kind="frame" data-spw-role="reference" data-spw-liminality="deep">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#aligned-readings" data-spw-operator="potential">~"aligned_readings"</a>
                     <h2>Three Readings Of The Same Move</h2>
@@ -164,7 +166,7 @@
                 </div>
             </section>
 
-            <section class="spw-frame" id="team-language" data-spw-kind="frame" data-spw-role="reference">
+            <section class="spw-frame" id="team-language" data-spw-kind="frame" data-spw-role="reference" data-spw-liminality="projected">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#team-language" data-spw-operator="subject">&amp;["team_language"]</a>
                     <h2>Grounding Language For Teams</h2>
@@ -191,39 +193,40 @@
                 </div>
             </section>
 
-            <section class="spw-frame" id="dlc-neighbors" data-spw-kind="frame" data-spw-role="routing">
+            <section class="spw-frame" id="dlc-neighbors" data-spw-kind="frame" data-spw-role="routing" data-spw-liminality="settled">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#dlc-neighbors" data-spw-operator="vibration">#["neighbor_routes"]</a>
-                    <h2>Neighbor Routes</h2>
+                    <h2>Connections &amp; Slot Pivots</h2>
                 </header>
+                <p data-spw-textual-role="note">Hold the reduction seed into the Spw register to pair it with calculus or compiler passes, or pivot one slot of <code>reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;</code> below.</p>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
-                        <h3>Calculus</h3>
+                        <h3>Calculus · pivot <code>&lt;rewrite&gt;</code> → <code>&lt;integral&gt;</code></h3>
                         <p>The integration-by-parts lab is the public picture that keeps this whole route grounded.</p>
                         <a href="/topics/math/calculus/#integration-structural-reading">route: calculus bridge</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Spw operator atlas</h3>
+                        <h3>Spw operator atlas · pivot <code>[boundary]</code> → <code>[operator]</code></h3>
                         <p>Projection, scope, and explicit boundaries matter more once structural rewrites stop feeling ornamental.</p>
                         <a href="/topics/software/spw/#structural-reduction-bridge">route: Spw bridge</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Algorithm visualization</h3>
+                        <h3>Algorithms · pivot <code>{resource}</code> → <code>{budget.invariant}</code></h3>
                         <p>Optimization and repeated structure are easier to discuss when work movement and residue are explicit.</p>
                         <a href="/topics/software/algorithms/">route: algorithms</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Differential equations</h3>
+                        <h3>Differential equations · pivot <code>{handoff}</code> → <code>{rate.state}</code></h3>
                         <p>Once derivatives become the thing being solved for, structural rewrites become part of the equation-solving toolkit.</p>
                         <a href="/topics/math/differential-equations/#equation-family">route: differential equations</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Category theory</h3>
+                        <h3>Category theory · pivot <code>[boundary]</code> → <code>[morphism]</code></h3>
                         <p>Composition and commuting structure are nearby literacies when you want the broader algebraic neighborhood.</p>
                         <a href="/topics/math/category-theory/#category-insight">route: category theory</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>RPG Wednesday arcs</h3>
+                        <h3>RPG Wednesday arcs · pivot <code>{residue}</code> → <code>{recap.question}</code></h3>
                         <p>Compression, recap, and playable residue are narrative cousins of keeping the boundary term while simplifying the path.</p>
                         <a href="/play/rpg-wednesday/arcs/">route: RPG arcs</a>
                     </article>

@@ -19,6 +19,8 @@
     route_family="editorial math field-guide"
     features="operators navigator console"
     related_routes="/topics/math/|/topics/math/scale-intuition/|/topics/software/algorithms/|/topics/mental-health/|/topics/nutrition/|/play/rpg-wednesday/"
+    next_href="/topics/math/scale-intuition/"
+    next_label="Pivot to scale intuition"
     stylesheet_mode="scoped"
 ></spw-page>
 <!DOCTYPE html>
@@ -42,17 +44,16 @@
     </a>
 
     <spw-site-header
-        current="Statistical Analysis"
-        current_href="/topics/math/statistical-analysis/"
+        current="Topics"
+        current_href="/topics/"
         indicator="evidence"
         seed="page_topics_topics_math_statistical_analysis__site_header"
         related_routes="/topics/math/|/topics/math/scale-intuition/|/topics/software/algorithms/|/topics/mental-health/|/topics/nutrition/|/play/rpg-wednesday/"
         context_relevance="statistical analysis variance baseline intervention sampling uncertainty"
-        nav_items="Home:/|About:/about|Topics:/topics/|Math:/topics/math/|Software:/topics/software/|Play:/play/|Statistical Analysis:/topics/math/statistical-analysis/"
     ></spw-site-header>
     <main data-spw-kind="surface" data-spw-role="reference" data-spw-context="analysis" data-spw-seed="page_topics_topics_math_statistical_analysis__main_surface" data-spw-wonder="evidence variance interpretation" id="main-content" tabindex="-1" aria-labelledby="statistics-title">
         <article>
-            <section class="spw-frame" data-spw-anatomy="hero-split" id="statistics-hero" data-spw-image-hero="true" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="evidence variance interpretation" data-spw-affordance="orient" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+            <section class="spw-frame" data-spw-anatomy="hero-split" id="statistics-hero" data-spw-image-hero="true" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="evidence variance interpretation" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-semantic-expression="evidence[sample]{baseline.variance.intervention}&lt;confidence&gt;" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
                 <div class="frame-topline" data-spw-slot="header">
                     <a class="frame-sigil" href="#statistics-hero" data-spw-operator="frame">#&gt;statistical_analysis</a>
                     <div class="spec-strip">
@@ -64,7 +65,8 @@
                 <div class="topic-hero-copy" data-spw-slot="body">
                     <p class="spec-kicker">Math / Evidence Practice</p>
                     <h1 id="statistics-title">Statistical analysis is how pattern talk grows up into evidence talk.</h1>
-                    <p>Statistics becomes approachable once it stops pretending to be a pile of detached formulas. The practical questions are usually simpler: what is the baseline, how much variation is normal, how noisy is this sample, what changed after the intervention, and how much confidence should we actually claim? Those questions matter in product work, nutrition, care, moderation, education, and public reasoning.</p>
+                    <p data-spw-copy-unit="math.statistical_analysis.lede" data-spw-textual-role="lede" data-spw-semantic-expression="evidence[sample]{baseline.variance.intervention}&lt;confidence&gt;">Statistics becomes approachable once it stops pretending to be a pile of detached formulas. The practical questions are simpler: what is the <span class="spw-living-term" data-spw-living-term data-spw-concept="baseline" title="The reference state of a system before an intervention, needed so change has something honest to compare against.">baseline</span>, how much <span class="spw-living-term" data-spw-living-term data-spw-concept="variance" title="The natural range of fluctuation a system shows even when nothing has meaningfully changed.">variance</span> is normal, what <span class="spw-living-term" data-spw-living-term data-spw-concept="confounder" title="An untracked factor that moves alongside an intervention and can masquerade as its cause.">confounder</span> could explain the shift, and how much confidence should we actually claim?</p>
+                    <p data-spw-textual-role="note">Topic seed: <code data-spw-cauldron-candidate="true" data-spw-semantic-expression="evidence[sample]{baseline.variance.intervention}&lt;confidence&gt;">evidence[sample]{baseline.variance.intervention}&lt;confidence&gt;</code> · <a href="https://spw.quest/pivot?line=evidence%5Bsample%5D%7Bbaseline.variance.intervention%7D%3Cconfidence%3E">Pivot on spw.quest ↗</a> · <a href="https://factshift.center/?spw=evidence%5Bsample%5D%7Bbaseline.variance.intervention%7D%3Cconfidence%3E">Map on factshift.center ↗</a> · <a href="/tools/spw-parser/?spw_source=evidence%5Bsample%5D%7Bbaseline.variance.intervention%7D%3Cconfidence%3E&amp;spw_source_name=statistical-analysis.spw#literal-parser">Inspect in parser</a></p>
                     <p>A good statistical habit does not make someone passive. It makes them harder to fool with dramatic anecdotes, prettier charts, and wishful certainty. It also makes teams better at describing uncertainty without collapsing into vagueness.</p>
                     <nav class="frame-operators" aria-label="Statistical analysis sections">
                         <a class="spw-chip" data-spw-handle="true" href="#baseline-variance" data-spw-operator="frame" data-spw-action="address">#&gt;baseline_and_variance</a>
@@ -94,7 +96,7 @@
                 </ul>
             </nav>
 
-            <section class="spw-frame" id="baseline-variance" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="evidence variance interpretation" data-spw-affordance="read">
+            <section class="spw-frame" id="baseline-variance" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="evidence variance interpretation" data-spw-affordance="read" data-spw-liminality="threshold">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#baseline-variance" data-spw-operator="integration">^"baseline_variance"{</a>
                     <h2>Baseline, Variance, Intervention</h2>
@@ -129,7 +131,7 @@
                 </div>
             </section>
 
-            <section class="spw-frame" id="analysis-language" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="evidence variance interpretation" data-spw-affordance="read">
+            <section class="spw-frame" id="analysis-language" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="evidence variance interpretation" data-spw-affordance="read" data-spw-liminality="deep">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#analysis-language" data-spw-operator="potential">~"analysis_language"</a>
                     <h2>Grounding Language For Teams</h2>
@@ -162,7 +164,7 @@
                 </div>
             </section>
 
-            <section class="spw-frame" id="analysis-rpg-hooks" data-spw-role="reference" data-spw-kind="frame" data-spw-context="play" data-spw-wonder="evidence variance interpretation" data-spw-affordance="read">
+            <section class="spw-frame" id="analysis-rpg-hooks" data-spw-role="reference" data-spw-kind="frame" data-spw-context="play" data-spw-wonder="evidence variance interpretation" data-spw-affordance="read" data-spw-liminality="projected">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#analysis-rpg-hooks" data-spw-operator="perspective">@small_n_play</a>
                     <h2>RPG Wednesday Hooks</h2>
@@ -187,25 +189,26 @@
                 </div>
             </section>
 
-            <section class="spw-frame" id="analysis-neighbors" data-spw-role="routing" data-spw-kind="frame" data-spw-context="routing" data-spw-wonder="evidence variance interpretation" data-spw-affordance="navigate">
+            <section class="spw-frame" id="analysis-neighbors" data-spw-role="routing" data-spw-kind="frame" data-spw-context="routing" data-spw-wonder="evidence variance interpretation" data-spw-affordance="navigate" data-spw-liminality="settled">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#analysis-neighbors" data-spw-operator="subject">&amp;["neighbor_routes"]</a>
-                    <h2>Neighbor Routes</h2>
+                    <h2>Connections &amp; Slot Pivots</h2>
                 </header>
+                <p data-spw-textual-role="note">Hold the evidence seed into the Spw register to pair it with scale or algorithm routes, or pivot one slot of <code>evidence[sample]{baseline.variance.intervention}&lt;confidence&gt;</code> below.</p>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
-                        <h3>Scale intuition</h3>
-                        <p>Use scale intuition when the question is about which layer a statistic is actually describing.</p>
+                        <h3>Scale intuition · pivot <code>[sample]</code> → <code>[layer]</code></h3>
+                        <p>Use scale intuition when the question is about which organizational or social layer a statistic actually describes.</p>
                         <a href="/topics/math/scale-intuition/">route: scale intuition</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Algorithms</h3>
+                        <h3>Algorithms · pivot <code>{intervention}</code> → <code>{procedure.budget}</code></h3>
                         <p>Use algorithms when the question becomes procedural: ranking, routing, thresholds, monitoring, or retrieval.</p>
                         <a href="/topics/software/algorithms/">route: algorithm visualization</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Mental health and nutrition</h3>
-                        <p>Use the care-adjacent routes when evidence language needs to stay connected to lived practice rather than abstraction.</p>
+                        <h3>Mental health &amp; nutrition · pivot <code>&lt;confidence&gt;</code> → <code>&lt;practice&gt;</code></h3>
+                        <p>Use the care-adjacent routes when evidence language needs to stay grounded in lived practice rather than abstraction.</p>
                         <a href="/topics/mental-health/">route: mental health</a>
                     </article>
                 </div>
