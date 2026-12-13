@@ -498,7 +498,10 @@
   content: "?";
   position: absolute;
   z-index: var(--z-overlay, 2);
-  inset: -0.46rem -0.42rem auto auto;
+  /* Hangs off the corner of an open host. A host that clips its own label
+     sets --spw-corner-badge-inset so the badge sits inside the corner rather
+     than over the cut edge. */
+  inset: var(--spw-corner-badge-inset, -0.46rem -0.42rem auto auto);
   display: inline-grid;
   place-items: center;
   inline-size: 1rem;

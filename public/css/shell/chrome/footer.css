@@ -536,14 +536,18 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
 }
 
 @media (min-width: 48rem) {
+  /* The widest label, "factshift.center", needs about 10rem at footer type,
+     so no column is narrower than that. A longer label wraps inside its
+     link instead of running into the next column. */
   .site-footer__nav-links {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: 0.28rem 0.42rem;
   }
 
   .site-footer__nav a {
     justify-content: flex-start;
+    overflow-wrap: anywhere;
   }
 }
 

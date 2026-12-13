@@ -753,6 +753,8 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   word-break: keep-all;
   overflow: hidden;
   text-overflow: ellipsis;
+  /* The clip above would cut a corner badge, so badges sit inside the corner. */
+  --spw-corner-badge-inset: 0.12rem 0.12rem auto auto;
   color: var(--mode-switch-idle-ink);
   font-weight: var(--mode-switch-idle-weight);
   font-size: var(--text-size-chip, 0.84rem);
