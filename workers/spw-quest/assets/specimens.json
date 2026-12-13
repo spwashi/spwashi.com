@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1219,
+  "count": 1224,
   "specimens": [
     {
       "id": "h-capsule",
@@ -1264,6 +1264,21 @@
       "id": "r-f091bcc7",
       "source": "routes",
       "line": "show[table]{seed.close}"
+    },
+    {
+      "id": "r-207cee09",
+      "source": "routes",
+      "line": "?directions(agent){ extension, reflection, register }<quest>"
+    },
+    {
+      "id": "r-a38ed483",
+      "source": "routes",
+      "line": "~companion(browser){ highlight; fold; pivot }<quest>"
+    },
+    {
+      "id": "r-fd7d2482",
+      "source": "routes",
+      "line": "$cauldron{ hold; relate; carry } ~ ?{remember{rain}}"
     },
     {
       "id": "r-a74fa036",
@@ -2899,6 +2914,16 @@
       "id": "r-153f2645",
       "source": "routes",
       "line": "!queue(spw_workbench)[prioritized]{repro; fix; verify}<handoff>"
+    },
+    {
+      "id": "r-acd91068",
+      "source": "routes",
+      "line": "?dot_access[position]{ segment ~> property }<kernel>"
+    },
+    {
+      "id": "r-04eb1c07",
+      "source": "routes",
+      "line": "~extension(side_panel){ capture; fold; carry }<browser>"
     },
     {
       "id": "r-0b7902b0",
