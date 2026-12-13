@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1156,
+  "count": 1164,
   "specimens": [
     {
       "id": "h-capsule",
@@ -4139,9 +4139,14 @@
       "line": "craft[files]{ritual}"
     },
     {
-      "id": "r-b8f0ece3",
+      "id": "r-dfa1ca17",
       "source": "routes",
-      "line": "fragment[surface]{mark.threshold.card}<story>"
+      "line": "#>html_css_fragments{ copy; edit; show }"
+    },
+    {
+      "id": "r-6b6ffb93",
+      "source": "routes",
+      "line": "author@fragment{ mark, threshold, card }<story>"
     },
     {
       "id": "r-57572bbc",
@@ -4824,9 +4829,14 @@
       "line": "complexity[time]{open.sit}"
     },
     {
-      "id": "r-3624e4e0",
+      "id": "r-5a570a8d",
       "source": "routes",
-      "line": "field[habitat]{inverse.prime.extension}<arithmetic>"
+      "line": "?field[prime]{ nonzero <> inverse }<extension>"
+    },
+    {
+      "id": "r-ec65aba6",
+      "source": "routes",
+      "line": "#>arithmetic_habitats{ prime, rational }<field>"
     },
     {
       "id": "r-7fefcb40",
@@ -4849,19 +4859,34 @@
       "line": "theory[nyaya]{pramana.inference.example}<india>"
     },
     {
-      "id": "r-aed6f2d3",
+      "id": "r-492bbbe9",
       "source": "routes",
-      "line": "scale[layer]{person.team.institution}<horizon>"
+      "line": ".claim[layer]{ person; team; institution }(threshold)<horizon>"
     },
     {
-      "id": "r-cfd22901",
+      "id": "r-b77cfeb8",
       "source": "routes",
-      "line": "evidence[sample]{baseline.variance.intervention}<confidence>"
+      "line": "#>scale_intuition{ person; team; room; institution }"
     },
     {
-      "id": "r-889aa87e",
+      "id": "r-91448640",
       "source": "routes",
-      "line": "topology[invariance]{connectedness.boundary.hole}<deformation>"
+      "line": "#>statistical_analysis{ baseline, variance, sample }"
+    },
+    {
+      "id": "r-50ab4810",
+      "source": "routes",
+      "line": "%baseline(sample){ spread, confounder } & ?intervention{ shift }<confidence>"
+    },
+    {
+      "id": "r-cd77d05f",
+      "source": "routes",
+      "line": "(continuous)shape{ stretch, bend } ~ invariant{ connected, boundary, hole }"
+    },
+    {
+      "id": "r-2b9cb8b1",
+      "source": "routes",
+      "line": "#>shape_through_deformation{ continuous, invariant }"
     },
     {
       "id": "r-fe92e1fa",
@@ -5344,19 +5369,34 @@
       "line": "tooling[authorship]{continuity}"
     },
     {
-      "id": "r-56a167d4",
+      "id": "r-c3cbc84c",
       "source": "routes",
-      "line": "algorithm[procedure]{input.invariant.budget}<scale>"
+      "line": "*procedure(invariant)[budget]{ input ~> frontier ~> output }"
     },
     {
-      "id": "r-0a1e1c24",
+      "id": "r-7932862e",
       "source": "routes",
-      "line": "compiler[pipeline]{parse.lower.emit}<target>"
+      "line": "#>algorithm_visualization{ search, rank, graph, compress }"
     },
     {
-      "id": "r-c7ddc3ff",
+      "id": "r-3d063ba5",
       "source": "routes",
-      "line": "reduction[boundary]{handoff.residue.resource}<rewrite>"
+      "line": "!compile[ast](ir){ parse ~> lower ~> emit }<target>"
+    },
+    {
+      "id": "r-bb802b9d",
+      "source": "routes",
+      "line": "#>compiler_pipelines{ ast; ir; codegen }"
+    },
+    {
+      "id": "r-9b8eafaf",
+      "source": "routes",
+      "line": "!cut{ handoff ~> burden } ^ *boundary[term]{ residue, resource }"
+    },
+    {
+      "id": "r-e9a87768",
+      "source": "routes",
+      "line": "#>resource_sensitive_change{ cut; boundary; burden }"
     },
     {
       "id": "r-1145a96d",

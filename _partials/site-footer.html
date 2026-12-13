@@ -27,7 +27,7 @@
                 data-spw-feature="cauldron"
                 data-spw-cauldron
                 data-spw-cauldron-vessel="register"
-                data-spw-semantic-expression="cauldron[register]{hold.relate.project}"
+                data-spw-semantic-expression="$cauldron{ hold; relate; carry }"
                 data-spw-cauldron-panel="compact"
                 data-spw-hypermedia-extension="state output resume"
                 data-spw-interaction-contract="tap inspect hold prime double-tap stash drag project double-click inspect-prime keyboard commit"
@@ -68,10 +68,10 @@
                     <fieldset id="cauldron-composition-controls" class="site-footer__composition-controls" hidden>
                         <legend>Relation &amp; lens</legend>
                         <p><label>Form <select id="cauldron-compose-intent">
-                            <option value="connect">Connect (,)</option>
-                            <option value="compare">Compare (&lt;&gt;)</option>
-                            <option value="sequence">Sequence (;)</option>
-                            <option value="apply">Apply (~&gt;)</option>
+                            <option value="connect">Connect {a, b}</option>
+                            <option value="compare">Compare (a &lt;&gt; b)</option>
+                            <option value="sequence">Sequence {a; b}</option>
+                            <option value="apply">Apply {a ~&gt; b}</option>
                         </select></label></p>
                         <p><label>Page lens <select id="cauldron-page-lens"></select></label></p>
                         <p id="cauldron-lens-impact" class="site-footer__composition-impact" role="status"></p>

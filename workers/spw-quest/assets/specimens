@@ -393,7 +393,7 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1051.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1059.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
@@ -485,7 +485,7 @@
     </ol>
   </details>
   <details class="kind" id="pages-joined">
-    <summary>Joined to another line <span class="count">21</span></summary>
+    <summary>Joined to another line <span class="count">24</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-d16c5cc9">
       <p class="name">/</p>
@@ -572,6 +572,16 @@
       <p class="line"><code>learning<span data-t="b-mode">[</span>depth<span data-t="b-mode">]</span><span data-t="b-direction">{</span>transfer<span data-t="b-direction">}</span> <span data-t="potential">~</span> succotash<span data-t="b-mode">[</span>late_summer<span data-t="b-mode">]</span><span data-t="b-direction">{</span>corn<span data-t="b-direction">}</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-7fefcb40">Change a slot</a> <span class="more"><a href="/specimens?a=r-7fefcb40#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=learning%5Bdepth%5D%7Btransfer%7D%20~%20succotash%5Blate_summer%5D%7Bcorn%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-7fefcb40">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/topics/math/linear-algebra/#at-the-table">spwashi.com/topics/math/linear-algebra/#at-the-table</a></span></p>
     </li>
+      <li class="specimen" id="s-r-50ab4810">
+      <p class="name">/topics/math/statistical-analysis/ <span class="also-on">and 1 more</span></p>
+      <p class="line"><code><span data-t="normalize">%</span>baseline<span data-t="b-scene">(</span>sample<span data-t="b-scene">)</span><span data-t="b-direction">{</span> spread, confounder <span data-t="b-direction">}</span> <span data-t="subject">&amp;</span> <span data-t="wonder">?</span>intervention<span data-t="b-direction">{</span> shift <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>confidence<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-50ab4810">Change a slot</a> <span class="more"><a href="/specimens?a=r-50ab4810#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%25baseline(sample)%7B%20spread%2C%20confounder%20%7D%20%26%20%3Fintervention%7B%20shift%20%7D%3Cconfidence%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-50ab4810">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/topics/math/statistical-analysis/#statistics-hero">spwashi.com/topics/math/statistical-analysis/#statistics-hero</a></span></p>
+    </li>
+      <li class="specimen" id="s-r-cd77d05f">
+      <p class="name">/topics/math/topology/ <span class="also-on">and 1 more</span></p>
+      <p class="line"><code><span data-t="b-scene">(</span>continuous<span data-t="b-scene">)</span>shape<span data-t="b-direction">{</span> stretch, bend <span data-t="b-direction">}</span> <span data-t="potential">~</span> invariant<span data-t="b-direction">{</span> connected, boundary, hole <span data-t="b-direction">}</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-cd77d05f">Change a slot</a> <span class="more"><a href="/specimens?a=r-cd77d05f#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=(continuous)shape%7B%20stretch%2C%20bend%20%7D%20~%20invariant%7B%20connected%2C%20boundary%2C%20hole%20%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-cd77d05f">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/topics/math/topology/#topology-hero">spwashi.com/topics/math/topology/#topology-hero</a></span></p>
+    </li>
       <li class="specimen" id="s-r-d378285d">
       <p class="name">/topics/pedagogy/</p>
       <p class="line"><code>learning<span data-t="b-mode">[</span>retrieval_cue<span data-t="b-mode">]</span><span data-t="b-direction">{</span>remember.by.handle<span data-t="b-direction">}</span> <span data-t="potential">~</span> term<span data-t="b-mode">[</span>retrieval_cue<span data-t="b-mode">]</span><span data-t="b-direction">{</span>remember.by.handle<span data-t="b-direction">}</span></code></p>
@@ -592,10 +602,15 @@
       <p class="line"><code>probe<span data-t="b-mode">[</span>fit<span data-t="b-mode">]</span><span data-t="b-direction">{</span>rationale<span data-t="b-direction">}</span> <span data-t="potential">~</span> copy<span data-t="b-mode">[</span>hook<span data-t="b-mode">]</span><span data-t="b-direction">{</span>wrap.align<span data-t="b-direction">}</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-33c33248">Change a slot</a> <span class="more"><a href="/specimens?a=r-33c33248#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=probe%5Bfit%5D%7Brationale%7D%20~%20copy%5Bhook%5D%7Bwrap.align%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-33c33248">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/topics/software/#pretext-probe-frame">spwashi.com/topics/software/#pretext-probe-frame</a></span></p>
     </li>
+      <li class="specimen" id="s-r-9b8eafaf">
+      <p class="name">/topics/software/differential-lambda-calculus/ <span class="also-on">and 1 more</span></p>
+      <p class="line"><code><span data-t="action">!</span>cut<span data-t="b-direction">{</span> handoff ~&gt; burden <span data-t="b-direction">}</span> <span data-t="integration">^</span> <span data-t="value">*</span>boundary<span data-t="b-mode">[</span>term<span data-t="b-mode">]</span><span data-t="b-direction">{</span> residue, resource <span data-t="b-direction">}</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-9b8eafaf">Change a slot</a> <span class="more"><a href="/specimens?a=r-9b8eafaf#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=!cut%7B%20handoff%20~%3E%20burden%20%7D%20%5E%20*boundary%5Bterm%5D%7B%20residue%2C%20resource%20%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-9b8eafaf">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/topics/software/differential-lambda-calculus/#dlc-hero">spwashi.com/topics/software/differential-lambda-calculus/#dlc-hero</a></span></p>
+    </li>
     </ol>
   </details>
   <details class="kind" id="pages-marked">
-    <summary>With a mark in front <span class="count">34</span></summary>
+    <summary>With a mark in front <span class="count">47</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-6f521d93">
       <p class="name">/</p>
@@ -718,10 +733,10 @@
       <p class="moves"><a class="main" href="/pivot?s=r-7e2e5e80">Change a slot</a> <span class="more"><a href="/specimens?a=r-7e2e5e80#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%3Forientation%7Bkin%7D%3Clearn%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-7e2e5e80">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/play/rpg-wednesday/#rpg-wednesday">spwashi.com/play/rpg-wednesday/#rpg-wednesday</a></span></p>
     </li>
     </ol>
-    <p class="kind-more">24 of 34. <a href="#q">Find</a> reads the rest.</p>
+    <p class="kind-more">24 of 47. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-scened">
-    <summary>Held in a scene <span class="count">74</span></summary>
+    <summary>Held in a scene <span class="count">79</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-3bd953e1">
       <p class="name">/</p>
@@ -844,7 +859,7 @@
       <p class="moves"><a class="main" href="/pivot?s=r-8b174320">Change a slot</a> <span class="more"><a href="/specimens?a=r-8b174320#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=folio%5Brelease%5D%7Bscan.open.ask%7D(stack)%3Ccard%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-8b174320">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/design/folios/#folios-release-lede">spwashi.com/design/folios/#folios-release-lede</a></span></p>
     </li>
     </ol>
-    <p class="kind-more">24 of 74. <a href="#q">Find</a> reads the rest.</p>
+    <p class="kind-more">24 of 79. <a href="#q">Find</a> reads the rest.</p>
   </details>
 </section>
 

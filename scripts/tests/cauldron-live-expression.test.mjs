@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { EXPRESSION_FORMS, composeLiveExpression, expressionPart, heldPart } from '../../public/js/interface/cauldron/live-expression.js';
+import { scanSpwExpression } from '../../public/js/semantic/spw-expression-geometry.js';
 import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 
 const held = (...labels) => labels.map((label) => ({ label }));
@@ -45,9 +46,10 @@ describe('cauldron live expression', () => {
     assert.deepEqual(e.parts, ['#>home_frame{ software, art, spw }<atlas>', 'kernel[entry]{orient}']);
   });
 
-  it('writes a phrase, an unbalanced or an overlong expression as one name', () => {
+  it('writes a phrase, an unbalanced (including unclosed <capsule) or an overlong expression as one name', () => {
     assert.equal(heldPart({ expression: 'Roll for initiative', label: 'Roll for initiative' }), 'roll_for_initiative');
     assert.equal(heldPart({ expression: 'scene{open', label: 'Open scene' }), 'open_scene');
+    assert.equal(heldPart({ expression: 'scene<open', label: 'Open capsule' }), 'open_capsule');
     assert.equal(heldPart({ expression: `x{${'a, '.repeat(40)}b}`, label: 'Long list' }), 'long_list');
     assert.equal(heldPart({ expression: '~boonhonk' }), '~boonhonk');
   });
@@ -57,37 +59,43 @@ describe('cauldron live expression', () => {
     assert.equal(expressionPart('^seed'), 'seed');
   });
 
-  it('expresses diverse semantic relations (connect, compare, sequence, apply) and [lens] mode slots', () => {
+  it('uses honest container delimiters ({} body vs () scope) and avoids tight-dot mode padding across diverse expressions', () => {
     const pair = [
-      { expression: 'topology[invariance]{connectedness.boundary.hole}<deformation>', label: 'Topology' },
-      { expression: 'algorithm[cost]{state.invariant.step}<bound>', label: 'Algorithms' },
+      { expression: '(continuous)shape{ stretch, bend } ~ invariant{ connected, boundary, hole }', label: 'Topology' },
+      { expression: '!compile[ast](ir){ parse ~> lower ~> emit }<target>', label: 'Compilers' },
     ];
 
     const singleWithLens = composeLiveExpression([pair[0]], { lens: 'reading' });
-    assert.equal(singleWithLens.text, '~cauldron[reading]{topology[invariance]{connectedness.boundary.hole}<deformation>}');
+    assert.equal(singleWithLens.text, '~cauldron[reading]{(continuous)shape{ stretch, bend } ~ invariant{ connected, boundary, hole }}');
     assert.equal(singleWithLens.mode, 'reading');
 
     const compare = composeLiveExpression(pair, { intent: 'compare' });
     assert.equal(compare.prefix, '?');
     assert.equal(compare.operator, 'wonder');
-    assert.equal(compare.mode, 'compare');
-    assert.equal(compare.line, '?cauldron[compare]{topology[invariance]{connectedness.boundary.hole}<deformation> <> algorithm[cost]{state.invariant.step}<bound>}');
+    assert.equal(compare.open, '(');
+    assert.equal(compare.close, ')');
+    assert.equal(compare.mode, '');
+    // Leading `(` inside `(` is padded so it never merges into `((` NRange.
+    assert.equal(compare.line, '?cauldron( (continuous)shape{ stretch, bend } ~ invariant{ connected, boundary, hole } <> !compile[ast](ir){ parse ~> lower ~> emit }<target> )');
 
     const sequence = composeLiveExpression(pair, { intent: 'sequence', lens: 'systems' });
     assert.equal(sequence.prefix, '~');
-    assert.equal(sequence.mode, 'systems.sequence');
-    assert.equal(sequence.line, '~cauldron[systems.sequence]{topology[invariance]{connectedness.boundary.hole}<deformation>; algorithm[cost]{state.invariant.step}<bound>}');
+    assert.equal(sequence.open, '{');
+    assert.equal(sequence.mode, 'systems');
+    assert.equal(sequence.line, '~cauldron[systems]{(continuous)shape{ stretch, bend } ~ invariant{ connected, boundary, hole }; !compile[ast](ir){ parse ~> lower ~> emit }<target>}');
 
-    const apply = composeLiveExpression(pair, { intent: 'apply', mixed: true });
+    const apply = composeLiveExpression(pair, { intent: 'apply', mixed: true, lens: 'reading' });
     assert.equal(apply.prefix, '^');
     assert.equal(apply.operator, 'integration');
-    assert.equal(apply.line, '^cauldron[apply]{topology[invariance]{connectedness.boundary.hole}<deformation> ~> algorithm[cost]{state.invariant.step}<bound>}');
+    assert.equal(apply.mode, 'reading');
+    assert.equal(apply.line, '^cauldron[reading]{(continuous)shape{ stretch, bend } ~ invariant{ connected, boundary, hole } ~> !compile[ast](ir){ parse ~> lower ~> emit }<target>}');
 
-    // Every semantic form must parse cleanly in the pinned Spw workbench parser.
+    // Every semantic form must balance and parse cleanly in the pinned Spw workbench parser.
     for (const intent of Object.keys(EXPRESSION_FORMS)) {
       for (const lens of ['', 'reading']) {
         for (const mixed of [false, true]) {
           const composed = composeLiveExpression(pair, { intent, lens, mixed });
+          assert.equal(scanSpwExpression(composed.line).balanced, true, `unbalanced ${composed.line}`);
           const parsed = parse(composed.line);
           assert.equal(parsed.errors?.length || 0, 0, `parse failed for ${composed.line}`);
         }

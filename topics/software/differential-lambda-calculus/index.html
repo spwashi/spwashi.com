@@ -54,7 +54,7 @@
     ></spw-site-header>
     <main id="main-content" tabindex="-1" aria-labelledby="dlc-title">
         <article>
-            <section class="spw-frame" data-spw-anatomy="hero-split" id="dlc-hero" data-spw-image-hero="true" data-spw-kind="frame" data-spw-role="orientation" data-spw-liminality="entry" data-spw-semantic-expression="reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+            <section class="spw-frame" data-spw-anatomy="hero-split" id="dlc-hero" data-spw-image-hero="true" data-spw-kind="frame" data-spw-role="orientation" data-spw-liminality="entry" data-spw-semantic-expression="#&gt;resource_sensitive_change{ cut; boundary; burden }" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
                 <div class="frame-topline" data-spw-slot="header">
                     <a class="frame-sigil" href="#dlc-hero" data-spw-operator="frame">#&gt;resource_sensitive_change</a>
                     <div class="spec-strip">
@@ -66,8 +66,8 @@
                 <div class="topic-hero-copy">
                     <p class="spec-kicker">Software / Structural Bridge</p>
                     <h1 id="dlc-title">Differential lambda calculus gives a structural language for how change moves through a boundary.</h1>
-                    <p data-spw-copy-unit="software.differential_lambda_calculus.lede" data-spw-textual-role="lede" data-spw-semantic-expression="reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;">This route is here because one public calculus move, <a href="/topics/math/calculus/#integration-by-parts-lab">integration by parts</a>, becomes memorable once read as a structural rewrite: an intermediate handoff is exposed via <span class="spw-living-term" data-spw-living-term data-spw-concept="cut-elimination" title="Removing an intermediate handoff in a proof or program while keeping every edge condition explicit.">cut elimination</span>, the <span class="spw-living-term" data-spw-living-term data-spw-concept="boundary-term" title="The surviving residue at an interface after work is shifted across a rewrite.">boundary term</span> stays visible, and <span class="spw-living-term" data-spw-living-term data-spw-concept="resource-sensitivity" title="Tracking how often a value or dependency is copied, spent, or moved rather than treating duplication as free.">resource sensitivity</span> tracks where the remaining burden moves.</p>
-                    <p data-spw-textual-role="note">Topic seed: <code data-spw-cauldron-candidate="true" data-spw-semantic-expression="reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;">reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;</code> · <a href="https://spw.quest/pivot?line=reduction%5Bboundary%5D%7Bhandoff.residue.resource%7D%3Crewrite%3E">Pivot on spw.quest ↗</a> · <a href="https://factshift.center/?spw=reduction%5Bboundary%5D%7Bhandoff.residue.resource%7D%3Crewrite%3E">Map on factshift.center ↗</a> · <a href="/tools/spw-parser/?spw_source=reduction%5Bboundary%5D%7Bhandoff.residue.resource%7D%3Crewrite%3E&amp;spw_source_name=differential-lambda-calculus.spw#literal-parser">Inspect in parser</a></p>
+                    <p data-spw-copy-unit="software.differential_lambda_calculus.lede" data-spw-textual-role="lede" data-spw-semantic-expression="!cut{ handoff ~&gt; burden } ^ *boundary[term]{ residue, resource }">This route is here because one public calculus move, <a href="/topics/math/calculus/#integration-by-parts-lab">integration by parts</a>, becomes memorable once read as a structural rewrite: an intermediate handoff is exposed via <span class="spw-living-term" data-spw-living-term data-spw-concept="cut-elimination" title="Removing an intermediate handoff in a proof or program while keeping every edge condition explicit.">cut elimination</span>, the <span class="spw-living-term" data-spw-living-term data-spw-concept="boundary-term" title="The surviving residue at an interface after work is shifted across a rewrite.">boundary term</span> stays visible, and <span class="spw-living-term" data-spw-living-term data-spw-concept="resource-sensitivity" title="Tracking how often a value or dependency is copied, spent, or moved rather than treating duplication as free.">resource sensitivity</span> tracks where the remaining burden moves.</p>
+                    <p data-spw-textual-role="note">Topic seed: <code data-spw-cauldron-candidate="true" data-spw-semantic-expression="!cut{ handoff ~&gt; burden } ^ *boundary[term]{ residue, resource }">!cut{ handoff ~&gt; burden } ^ *boundary[term]{ residue, resource }</code> · <a href="https://spw.quest/pivot?line=!cut%7B%20handoff%20~%3E%20burden%20%7D%20%5E%20*boundary%5Bterm%5D%7B%20residue%2C%20resource%20%7D">Pivot on spw.quest ↗</a> · <a href="https://factshift.center/?spw=!cut%7B%20handoff%20~%3E%20burden%20%7D%20%5E%20*boundary%5Bterm%5D%7B%20residue%2C%20resource%20%7D">Map on factshift.center ↗</a> · <a href="/tools/spw-parser/?spw_source=%21cut%7B+handoff+%7E%3E+burden+%7D+%5E+*boundary%5Bterm%5D%7B+residue%2C+resource+%7D&amp;spw_source_name=differential-lambda-calculus.spw#literal-parser">Inspect in parser</a></p>
                     <p>The point is practical. Teams often need language for moving work across an interface, making an intermediate handoff explicit, or reducing duplication without pretending a boundary disappeared. This route keeps those readings close enough to compare.</p>
                     <nav class="frame-operators" aria-label="Differential lambda calculus sections">
                         <a class="spw-chip" data-spw-handle="true" href="#structural-bridge" data-spw-operator="frame" data-spw-action="address">#&gt;structural_bridge</a>
@@ -198,35 +198,35 @@
                     <a class="frame-sigil" href="#dlc-neighbors" data-spw-operator="vibration">#["neighbor_routes"]</a>
                     <h2>Connections &amp; Slot Pivots</h2>
                 </header>
-                <p data-spw-textual-role="note">Hold the reduction seed into the Spw register to pair it with calculus or compiler passes, or pivot one slot of <code>reduction[boundary]{handoff.residue.resource}&lt;rewrite&gt;</code> below.</p>
+                <p data-spw-textual-role="note">Hold the reduction seed into the Spw register to pair it with calculus or compiler passes, or pivot one slot of <code>!cut{ handoff ~&gt; burden } ^ *boundary[term]{ residue, resource }</code> below.</p>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
-                        <h3>Calculus · pivot <code>&lt;rewrite&gt;</code> → <code>&lt;integral&gt;</code></h3>
-                        <p>The integration-by-parts lab is the public picture that keeps this whole route grounded.</p>
+                        <h3>Calculus · pivot <code>[term]</code> → <code>[integral]</code></h3>
+                        <p>The integration-by-parts lab is the public picture that keeps this lifted boundary term grounded.</p>
                         <a href="/topics/math/calculus/#integration-structural-reading">route: calculus bridge</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Spw operator atlas · pivot <code>[boundary]</code> → <code>[operator]</code></h3>
-                        <p>Projection, scope, and explicit boundaries matter more once structural rewrites stop feeling ornamental.</p>
+                        <h3>Spw operator atlas · pivot <code>^</code> → <code>~</code></h3>
+                        <p>Compare lifting a boundary contract (<code>^</code>) against resonant coupling (<code>~</code>) across scope and projection boundaries.</p>
                         <a href="/topics/software/spw/#structural-reduction-bridge">route: Spw bridge</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Algorithms · pivot <code>{resource}</code> → <code>{budget.invariant}</code></h3>
+                        <h3>Algorithms · pivot <code>{ residue, resource }</code> → <code>(invariant)[budget]</code></h3>
                         <p>Optimization and repeated structure are easier to discuss when work movement and residue are explicit.</p>
                         <a href="/topics/software/algorithms/">route: algorithms</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Differential equations · pivot <code>{handoff}</code> → <code>{rate.state}</code></h3>
+                        <h3>Differential equations · pivot <code>{ handoff ~&gt; burden }</code> → <code>{ rate ~&gt; state }</code></h3>
                         <p>Once derivatives become the thing being solved for, structural rewrites become part of the equation-solving toolkit.</p>
                         <a href="/topics/math/differential-equations/#equation-family">route: differential equations</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Category theory · pivot <code>[boundary]</code> → <code>[morphism]</code></h3>
+                        <h3>Category theory · pivot <code>!cut</code> → <code>~morphism</code></h3>
                         <p>Composition and commuting structure are nearby literacies when you want the broader algebraic neighborhood.</p>
                         <a href="/topics/math/category-theory/#category-insight">route: category theory</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>RPG Wednesday arcs · pivot <code>{residue}</code> → <code>{recap.question}</code></h3>
+                        <h3>RPG Wednesday arcs · pivot <code>{ residue, resource }</code> → <code>{ recap; question }</code></h3>
                         <p>Compression, recap, and playable residue are narrative cousins of keeping the boundary term while simplifying the path.</p>
                         <a href="/play/rpg-wednesday/arcs/">route: RPG arcs</a>
                     </article>

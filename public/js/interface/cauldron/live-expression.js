@@ -2,59 +2,58 @@
  * The cauldron's state, written as one Spw expression that changes in place.
  *
  * The register expresses both what is held and the semantic relation between
- * held parts, using workbench-parseable Spw syntax:
+ * held parts, honoring workbench delimiter physics (`{}` body vs `()` scope
+ * vs `[]` lens frame) and join operators (`,`, `<>`, `;`, `~>`):
  *
- *   .cauldron{}                                          resting: nothing held
- *   ~cauldron{topology}                                  held: one part
- *   ~cauldron[reading]{topology}                         held under a page lens
- *   *cauldron{topology, algorithm}                       connect: parallel set
- *   ?cauldron[compare]{topology <> algorithm}            compare: dialectical couple
- *   ~cauldron[sequence]{topology; algorithm}             sequence: ordered trail
- *   !cauldron[apply]{topology ~> algorithm}              apply: directed projection
- *   ^cauldron[reading.compare]{topology <> algorithm}    composed: output showing
+ *   .cauldron{}                                       resting: nothing held
+ *   ~cauldron{topology}                               held: one part
+ *   ~cauldron[reading]{topology}                      held under a page lens
+ *   *cauldron{topology, algorithm}                    connect: co-present set in {}
+ *   ?cauldron(topology <> algorithm)                  compare: coupled in () scope
+ *   ~cauldron{topology; algorithm}                    sequence: ordered schedule in {}
+ *   !cauldron{topology ~> algorithm}                  apply: directed path in {}
+ *   ^cauldron[reading](topology <> algorithm)         composed: lifted under lens
  *
- * Each held expression sits in the braces whole so its own commas stay inside
- * its braces. A held phrase with no Spw shape is written as one identifier.
+ * Each held expression sits in the container whole so its own delimiters stay
+ * intact. A held phrase with no balanced Spw shape is written as one identifier.
  *
  * composeLiveExpression is pure; renderLiveExpression writes it into any
  * [data-cauldron-live-expression] host, which the footer authors with a static
  * resting form so the line reads with scripts off.
  */
 
-// Workbench relation: mutation, via the kernel. Keyed by its type names.
+// Workbench relation: mutation, via the kernel and surface geometry scanner.
 import { canvasHref, questPivotHref } from '/public/js/kernel/ecosystem-links.js';
 import { parserHref } from '/public/js/kernel/parser-link.js';
+import { scanSpwExpression } from '/public/js/semantic/spw-expression-geometry.js';
 
 const STATES = Object.freeze({
   '.': { operator: 'ground', word: 'resting', hint: 'nothing held' },
   '~': { operator: 'potential', word: 'held', hint: 'add another to relate, or carry as-is' },
-  '*': { operator: 'value', word: 'ready', hint: 'parallel set' },
-  '?': { operator: 'wonder', word: 'comparing', hint: 'couple and contrast' },
-  '!': { operator: 'action', word: 'applying', hint: 'directed hinge' },
+  '*': { operator: 'value', word: 'ready', hint: 'co-present set' },
+  '?': { operator: 'wonder', word: 'comparing', hint: 'coupled in scope' },
+  '!': { operator: 'action', word: 'applying', hint: 'directed path' },
   '^': { operator: 'integration', word: 'composed', hint: 'result shown below' },
 });
 
 /** Semantic relation forms for two or more held parts. */
 export const EXPRESSION_FORMS = Object.freeze({
-  connect: Object.freeze({ prefix: '*', operator: 'value', joiner: ', ', word: 'ready', hint: 'parallel set' }),
-  compare: Object.freeze({ prefix: '?', operator: 'wonder', joiner: ' <> ', word: 'comparing', hint: 'couple and contrast' }),
-  sequence: Object.freeze({ prefix: '~', operator: 'potential', joiner: '; ', word: 'sequencing', hint: 'ordered trail' }),
-  apply: Object.freeze({ prefix: '!', operator: 'action', joiner: ' ~> ', word: 'applying', hint: 'directed hinge' }),
+  connect: Object.freeze({ prefix: '*', operator: 'value', open: '{', close: '}', joiner: ', ', word: 'ready', hint: 'co-present set' }),
+  compare: Object.freeze({ prefix: '?', operator: 'wonder', open: '(', close: ')', joiner: ' <> ', word: 'comparing', hint: 'coupled in scope' }),
+  sequence: Object.freeze({ prefix: '~', operator: 'potential', open: '{', close: '}', joiner: '; ', word: 'sequencing', hint: 'ordered schedule' }),
+  apply: Object.freeze({ prefix: '!', operator: 'action', open: '{', close: '}', joiner: ' ~> ', word: 'applying', hint: 'directed path' }),
 });
 
 const MAX_PARTS = 6;
 const MAX_WHOLE = 96;
 const SPW_SHAPE = /[{}[\]<>()]/;
 const ONE_NAME = /^[~#>!^?@*&=$%.]*[\w-]+$/;
-const PAIRS = { '}': '{', ']': '[', ')': '(' };
 
-function balanced(text) {
-  const stack = [];
-  for (const ch of text) {
-    if (ch === '{' || ch === '[' || ch === '(') stack.push(ch);
-    else if (PAIRS[ch] && stack.pop() !== PAIRS[ch]) return false;
-  }
-  return stack.length === 0;
+function wrapContainer(open, inner, close) {
+  if (!inner) return `${open}${close}`;
+  // Prevent `(` + `(scene)...` or `...(scene)` + `)` from merging into `((` / `))` NRange tokens.
+  const pad = open === '(' && (inner.startsWith('(') || inner.endsWith(')')) ? ' ' : '';
+  return `${open}${pad}${inner}${pad}${close}`;
 }
 
 /** A held label as an expression part: lower case, words joined by underscores. */
@@ -68,25 +67,15 @@ export function expressionPart(label = '') {
 }
 
 /**
- * A held item as it sits in the braces: its expression whole when it has a
- * Spw shape (or is one word) and fits, otherwise its label as one name.
+ * A held item as it sits in the container: its expression whole when it has a
+ * balanced Spw shape (or is one word) and fits, otherwise its label as one name.
  */
 export function heldPart(item = {}) {
   const expression = String(item?.expression || '').replace(/\s+/g, ' ').trim();
   const whole = expression
     && expression.length <= MAX_WHOLE
-    && (SPW_SHAPE.test(expression) ? balanced(expression) : ONE_NAME.test(expression));
+    && (SPW_SHAPE.test(expression) ? scanSpwExpression(expression).balanced : ONE_NAME.test(expression));
   return whole ? expression : expressionPart(item?.label || expression);
-}
-
-function resolveModeSlot(lens = '', intent = 'connect', count = 0) {
-  const cleanLens = expressionPart(lens);
-  const cleanIntent = EXPRESSION_FORMS[intent] ? intent : 'connect';
-  const showIntent = count >= 2 && cleanIntent !== 'connect';
-  if (cleanLens && showIntent && cleanLens !== cleanIntent) return `${cleanLens}.${cleanIntent}`;
-  if (cleanLens) return cleanLens;
-  if (showIntent) return cleanIntent;
-  return '';
 }
 
 /**
@@ -104,6 +93,8 @@ export function composeLiveExpression(ingredients = [], { mixed = false, intent 
   }
   const count = Array.isArray(ingredients) ? ingredients.length : 0;
   const form = EXPRESSION_FORMS[intent] || EXPRESSION_FORMS.connect;
+  const open = count >= 2 ? form.open : '{';
+  const close = count >= 2 ? form.close : '}';
   const joiner = count >= 2 ? form.joiner : ', ';
 
   let prefix = '.';
@@ -121,22 +112,28 @@ export function composeLiveExpression(ingredients = [], { mixed = false, intent 
     }
   }
 
-  const mode = resolveModeSlot(lens, intent, count);
+  const mode = expressionPart(lens);
   const modeSlot = mode ? `[${mode}]` : '';
   const shown = parts.slice(0, MAX_PARTS);
   const more = parts.length - shown.length;
-  const inner = shown.join(joiner) + (more > 0 ? `${joiner}+${more}` : '');
+  const innerShown = shown.join(joiner) + (more > 0 ? `${joiner}+${more}` : '');
+  const innerLine = parts.join(joiner);
+  const wrappedShown = wrapContainer(open, innerShown, close);
+  const wrappedLine = wrapContainer(open, innerLine, close);
 
   return {
     prefix,
     operator: state.operator,
     mode,
+    open,
+    close,
     joiner,
+    inner: wrappedShown.slice(open.length, wrappedShown.length - close.length),
     parts: shown,
     more,
-    text: `${prefix}cauldron${modeSlot}{${inner}}`,
+    text: `${prefix}cauldron${modeSlot}${wrappedShown}`,
     // The carried line holds every part, so canvas / quest / parser get all of them.
-    line: `${prefix}cauldron${modeSlot}{${parts.join(joiner)}}`,
+    line: `${prefix}cauldron${modeSlot}${wrappedLine}`,
     label: `${count} held, ${state.word}: ${state.hint}`,
   };
 }
@@ -146,6 +143,8 @@ export function renderLiveExpression(ingredients = [], options = {}, doc = docum
   doc.querySelectorAll('[data-cauldron-live-expression]').forEach((host) => {
     const op = host.querySelector('[data-cauldron-live-op]');
     const modeNode = host.querySelector('[data-cauldron-live-mode]');
+    const openNode = host.querySelector('[data-half="open"]');
+    const closeNode = host.querySelector('[data-half="close"]');
     const parts = host.querySelector('[data-cauldron-live-parts]');
     if (!op || !parts) return;
     if (op.textContent !== expression.prefix) op.textContent = expression.prefix;
@@ -155,8 +154,9 @@ export function renderLiveExpression(ingredients = [], options = {}, doc = docum
       if (modeNode.textContent !== modeText) modeNode.textContent = modeText;
       modeNode.hidden = !modeText;
     }
-    const inner = expression.text.slice(expression.text.indexOf('{') + 1, -1);
-    if (parts.textContent !== inner) parts.textContent = inner;
+    if (openNode && openNode.textContent !== expression.open) openNode.textContent = expression.open;
+    if (closeNode && closeNode.textContent !== expression.close) closeNode.textContent = expression.close;
+    if (parts.textContent !== expression.inner) parts.textContent = expression.inner;
     host.title = expression.label;
   });
   // The line travels: to factshift.center's canvas, spw.quest's pivot,

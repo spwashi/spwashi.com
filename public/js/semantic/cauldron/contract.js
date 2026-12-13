@@ -154,37 +154,37 @@ export const CAULDRON_VESSEL_KEY = 'spw:cauldron-vessel';
 export const CAULDRON_VESSELS = Object.freeze({
   register: {
     kicker: 'Spw register · held across pages',
-    expression: 'cauldron[register]{hold.relate.project}',
+    expression: '$cauldron{ hold; relate; carry }',
     mix: '!compose',
     plant: '^save',
   },
   garden: {
     kicker: 'garden bed · what you hold here',
-    expression: 'cauldron[garden]{sow.tend.harvest}',
+    expression: 'cauldron[garden]{sow;tend;harvest}',
     mix: '!mix[harvest]',
     plant: '^plant',
   },
   soup: {
     kicker: 'stock pot',
-    expression: 'cauldron[soup]{stock.simmer.serve}',
+    expression: 'cauldron[soup]{stock;simmer;serve}',
     mix: '!mix[serve]',
     plant: '^ladle',
   },
   salad: {
     kicker: 'toss bowl',
-    expression: 'cauldron[salad]{wash.toss.plate}',
+    expression: 'cauldron[salad]{wash;toss;plate}',
     mix: '!toss',
     plant: '^plate',
   },
   toolbox: {
     kicker: 'toolbox',
-    expression: 'cauldron[toolbox]{pick.fit.return}',
+    expression: 'cauldron[toolbox]{pick;fit;return}',
     mix: '!fit',
     plant: '^return',
   },
   workbench: {
     kicker: 'workbench',
-    expression: 'cauldron[workbench]{clamp.cut.assemble}',
+    expression: 'cauldron[workbench]{clamp;cut;assemble}',
     mix: '!join',
     plant: '^assemble',
   },
@@ -200,7 +200,7 @@ export function getCauldronVesselSpec(name) {
   const id = normalizeCauldronVessel(name);
   return CAULDRON_VESSELS[id] || {
     kicker: id,
-    expression: `cauldron[${id}]{gather.mix.cast}`,
+    expression: `cauldron[${id}]{gather;mix;cast}`,
     mix: '!mix',
     plant: '^plant',
   };
