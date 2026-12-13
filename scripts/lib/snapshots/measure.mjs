@@ -430,6 +430,71 @@ export async function measureSelector(session, selector, timeoutMs = CAPTURE_MEA
         text: text.slice(0, 240),
         clipOverflow: false,
         clipCulprit: (() => {
+          // A miss names what crosses the edge, not only that something does:
+          // where the node sits, its words, and the child, text run, or
+          // pseudo-element past its padding box. Pseudo-elements are weighed by
+          // switching their content off through an adopted sheet, so the DOM
+          // and its observers never see the probe.
+          const nameOf = (n) => {
+            if (!n || !n.tagName) return '';
+            const tag = n.tagName.toLowerCase();
+            if (n.id) return tag + '#' + n.id;
+            const cls = String(typeof n.className === 'string' ? n.className : '').trim().split(/\\s+/).filter(Boolean)[0];
+            return tag + (cls ? '.' + cls : '');
+          };
+          const placeOf = (n) => {
+            const parts = [];
+            for (let p = n; p && p.tagName && parts.length < 4; p = p.parentElement) {
+              parts.unshift(nameOf(p));
+              if (p.id) break;
+            }
+            return parts.join(' > ');
+          };
+          const pathTo = (n) => {
+            const parts = [];
+            for (let p = n; p && p.parentElement; p = p.parentElement) {
+              parts.unshift(p.tagName.toLowerCase() + ':nth-child(' + (Array.prototype.indexOf.call(p.parentElement.children, p) + 1) + ')');
+            }
+            return ':root > ' + parts.join(' > ');
+          };
+          const crossingOf = (n) => {
+            const nr = n.getBoundingClientRect();
+            const left = nr.left + n.clientLeft;
+            const right = left + n.clientWidth;
+            const past = (box) => Math.round(Math.max(box.right - right, left - box.left));
+            const found = [];
+            for (const d of n.querySelectorAll('*')) {
+              const dr = d.getBoundingClientRect();
+              if (dr.width < 1 || dr.height < 1) continue;
+              const by = past(dr);
+              if (by >= 2) found.push({ what: nameOf(d), by });
+            }
+            const walker = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+            for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+              const words = t.textContent.trim();
+              if (!words) continue;
+              const range = document.createRange();
+              range.selectNodeContents(t);
+              const by = past(range.getBoundingClientRect());
+              if (by >= 2) found.push({ what: 'text "' + words.slice(0, 24) + '"', by });
+            }
+            if (typeof CSSStyleSheet === 'function' && 'adoptedStyleSheets' in document) {
+              const asked = n.scrollWidth;
+              for (const pseudo of ['::before', '::after']) {
+                const content = getComputedStyle(n, pseudo).content;
+                if (!content || content === 'none' || content === 'normal') continue;
+                const sheet = new CSSStyleSheet();
+                sheet.replaceSync(pathTo(n) + pseudo + '{content:none !important}');
+                const prior = Array.from(document.adoptedStyleSheets);
+                document.adoptedStyleSheets = prior.concat([sheet]);
+                const without = n.scrollWidth;
+                document.adoptedStyleSheets = prior;
+                if (asked - without >= 2) found.push({ what: pseudo + ' (' + getComputedStyle(n, pseudo).position + ')', by: asked - without });
+              }
+            }
+            found.sort((a, b) => b.by - a.by);
+            return found.slice(0, 3).map((f) => f.what + ' +' + f.by + 'px').join(', ') || 'nothing measurable (a transform or subpixel sum)';
+          };
           const handles = el.querySelectorAll(':scope > .frame-topline > .frame-sigil, :scope > .frame-heading > .frame-sigil');
           for (const node of handles) {
             const hr = node.getBoundingClientRect();
@@ -454,7 +519,11 @@ export async function measureSelector(session, selector, timeoutMs = CAPTURE_MEA
                 if (ps.overflowX === 'clip' || ps.overflowX === 'hidden') {
                   const nodeName = node.tagName.toLowerCase() + (node.className ? '.' + String(node.className).trim().replace(/\\s+/g, '.') : '');
                   const pName = p.tagName.toLowerCase() + (p.className ? '.' + String(p.className).trim().replace(/\\s+/g, '.') : '');
-                  return nodeName + '[sw=' + node.scrollWidth + ',cw=' + node.clientWidth + ']_in_' + pName;
+                  const words = (node.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 32);
+                  return nodeName + '[sw=' + node.scrollWidth + ',cw=' + node.clientWidth + ']_in_' + pName
+                    + ' · at ' + placeOf(node)
+                    + (words ? ' · "' + words + '"' : '')
+                    + ' · crossing ' + crossingOf(node);
                 }
                 if (p === el) break;
                 p = p.parentElement;
