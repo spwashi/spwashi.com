@@ -841,7 +841,7 @@ html[data-spw-cauldron-resonance-operators] .site-footer__cauldron[data-spw-caul
   align-items: center;
   justify-content: space-between;
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.68rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -861,7 +861,7 @@ html[data-spw-cauldron-resonance-operators] .site-footer__cauldron[data-spw-caul
   flex-wrap: wrap;
   gap: 0.6rem;
   font-family: var(--site-mono-font, monospace);
-  font-size: 0.64rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   color: color-mix(in srgb, var(--ink, #161c1d) 65%, var(--active-op-color, #008080));
 }
 
@@ -870,7 +870,7 @@ html[data-spw-cauldron-resonance-operators] .site-footer__cauldron[data-spw-caul
   inset-inline-end: 0.75rem;
   inset-block-end: 0.4rem;
   font-family: var(--site-mono-font, monospace);
-  font-size: 0.55rem;
+  font-size: 0.68rem;
   font-weight: 800;
   opacity: 0.35;
   letter-spacing: 0.12em;

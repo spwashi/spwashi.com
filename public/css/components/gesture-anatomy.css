@@ -277,7 +277,7 @@ html[data-spw-anatomy-theme-link*="semantics"] {
   html[data-spw-capture-mode="study"],
   html[data-spw-tuning-discoverability="ambient"],
   html[data-spw-tuning-discoverability="revealed"]
-) :where([data-spw-gesture-hint]:is(:hover, :focus-visible, [data-spw-gesture="charging"], [data-spw-gesture="armed"], [data-spw-gesture="sustained"]))::after {
+) :where([data-spw-gesture-hint]:not(.frame-sigil):is(:hover, :focus-visible, [data-spw-gesture="charging"], [data-spw-gesture="armed"], [data-spw-gesture="sustained"]))::after {
   content: attr(data-spw-gesture-hint);
   position: absolute;
   z-index: 4;

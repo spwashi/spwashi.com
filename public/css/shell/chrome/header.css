@@ -544,7 +544,7 @@
 
 .spw-attention-posture-pill__kicker {
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.68)) 88%, transparent);
-  font-size: 0.56rem;
+  font-size: 0.66rem;
   font-weight: 760;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -552,7 +552,7 @@
 
 .spw-attention-posture-pill__value {
   color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 82%, var(--spw-shell-chrome-accent-local) 18%);
-  font-size: 0.66rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   font-weight: 640;
   letter-spacing: 0;
 }

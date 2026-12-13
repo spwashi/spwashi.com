@@ -438,7 +438,7 @@
     transform var(--grammar-duration-fast) var(--grammar-ease-settle);
 }
 
-:where(.frame-heading > .frame-sigil[data-spw-operator], .frame-topline > .frame-sigil[data-spw-operator])::after {
+:where(.frame-heading > .frame-sigil[data-spw-operator], .frame-topline > .frame-sigil[data-spw-operator]):is(:hover, :focus-visible)::after {
   content: attr(data-spw-operator);
   position: absolute;
   z-index: var(--z-content, 1);
@@ -451,28 +451,20 @@
   box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--shadow-color, #111) 10%, transparent);
   color: color-mix(in srgb, var(--ink, #111) 78%, var(--spw-sigil-accent) 22%);
   font-family: var(--grammar-mono-font);
-  font-size: 0.62rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.15;
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
   text-transform: uppercase;
-  transform: translateY(-0.18rem);
-  transition:
-    opacity var(--grammar-duration-fast) var(--grammar-ease-mechanical),
-    transform var(--grammar-duration-fast) var(--grammar-ease-settle);
+  transform: translateY(0);
 }
 
 :where(.frame-heading > .frame-sigil[data-spw-operator], .frame-topline > .frame-sigil[data-spw-operator]):is(:hover, :focus-visible) {
   opacity: 1;
   text-shadow: 0 0 0.72rem color-mix(in srgb, var(--spw-sigil-accent) 34%, transparent);
   transform: translateY(-0.04rem);
-}
-
-:where(.frame-heading > .frame-sigil[data-spw-operator], .frame-topline > .frame-sigil[data-spw-operator]):is(:hover, :focus-visible)::after {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 :where(.frame-heading:has(> .frame-sigil:is(:hover, :focus-visible)),
@@ -650,7 +642,7 @@
   margin: 0;
   color: color-mix(in srgb, var(--ink-muted, #66706b) 82%, var(--active-op-color, var(--teal, #008080)) 18%);
   font-family: var(--grammar-mono-font);
-  font-size: 0.62rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.25;
@@ -942,7 +934,7 @@
   border-radius: var(--radius-pill, 999px) !important;
   background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent) !important;
   color: color-mix(in srgb, var(--ink) 82%, var(--active-op-color, var(--teal, #008080)) 18%) !important;
-  font-size: 0.65rem !important;
+  font-size: var(--text-size-2xs, 0.72rem) !important;
   font-weight: 600 !important;
   cursor: copy !important;
 }
@@ -2304,7 +2296,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 }
 
 :where(.is-badge-active) {
-  background: color-mix(in srgb, var(--teal, #008080) 16%, rgba(255, 255, 255, 0.5));
+  background: color-mix(in srgb, var(--teal, #008080) 16%, var(--surface-soft, rgba(255, 255, 255, 0.5)));
   border-color: var(--teal, #008080);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal, #008080) 14%, transparent);
 }
@@ -2438,7 +2430,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 
 :where([data-spw-persona="scribe"] .spw-delimiter--angle:hover::after) {
   content: " [projection]";
-  font-size: 0.5rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   vertical-align: super;
   opacity: 0.7;
 }

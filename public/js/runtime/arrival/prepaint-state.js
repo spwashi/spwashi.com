@@ -209,7 +209,9 @@
     /* rails are guidance, never load-bearing */
   }
 
-  html.style.colorScheme = colorMode === 'auto' ? 'light dark' : colorMode;
+  html.style.colorScheme = (themePack === 'banked-ember' && colorMode !== 'light')
+    ? 'dark'
+    : (colorMode === 'auto' ? 'light dark' : colorMode);
   html.style.setProperty('--spw-spacing-scale', SPACING_TUNER_SCALE[spacingTuner] || SPACING_TUNER_SCALE.balanced);
   html.style.setProperty('--font-size-scale', `${fontSizeScale}%`);
   html.style.setProperty('--site-root-font-size', `${Math.round(fontSizeScale * fontScale)}%`);

@@ -726,18 +726,18 @@
   --font-family-display: Inter, "Segoe UI", system-ui, sans-serif;
   --font-family-manuscript: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
-  --text-size-2xs: clamp(0.66rem, 0.64rem + 0.06vw, 0.72rem);
-  --text-size-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.82rem);
-  --text-size-sm: clamp(0.84rem, 0.8rem + 0.14vw, 0.94rem);
+  --text-size-2xs: clamp(0.72rem, 0.7rem + 0.06vw, 0.76rem);
+  --text-size-xs: clamp(0.76rem, 0.74rem + 0.1vw, 0.84rem);
+  --text-size-sm: clamp(0.86rem, 0.82rem + 0.14vw, 0.96rem);
   --text-size-base: clamp(0.96rem, 0.92rem + 0.2vw, 1.08rem);
   --text-size-lg: clamp(1.08rem, 1.02rem + 0.3vw, 1.25rem);
   --text-size-xl: clamp(1.22rem, 1.14rem + 0.45vw, 1.48rem);
   --text-size-2xl: clamp(1.42rem, 1.3rem + 0.8vw, 1.92rem);
   --text-size-3xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
 
-  --text-size-chip: clamp(0.75rem, 0.72rem + 0.1vw, 0.85rem);
+  --text-size-chip: clamp(0.76rem, 0.74rem + 0.1vw, 0.85rem);
   --text-size-nav: clamp(0.8rem, 0.76rem + 0.14vw, 0.92rem);
-  --text-size-label: clamp(0.7rem, 0.68rem + 0.08vw, 0.78rem);
+  --text-size-label: clamp(0.74rem, 0.72rem + 0.08vw, 0.8rem);
 
   --site-root-font-size: 100%;
   --site-line-height: 1.64;
@@ -2046,7 +2046,8 @@ html {
 html[data-spw-color-mode="light"] {
   color-scheme: light;
 }
-html[data-spw-color-mode="dark"] {
+html[data-spw-color-mode="dark"],
+html[data-spw-theme-pack="banked-ember"]:not([data-spw-color-mode="light"]) {
   color-scheme: dark;
 }
 html[data-spw-color-mode="auto"] {

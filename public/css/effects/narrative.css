@@ -391,7 +391,7 @@ html[data-spw-narrative-mode="on"] :where([data-spw-narrative-copy])::selection 
 }
 
 /* Mobile adjustments */
-@media (max-width: 600px) {
+@media (max-width: 37.5rem) {
   .spw-narrative-drawer {
     inset-block-end: 0;
     inset-inline: 0;

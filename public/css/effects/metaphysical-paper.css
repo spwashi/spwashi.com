@@ -522,7 +522,7 @@ html[data-spw-pointer-mode="coarse"] .spw-metaphysics-host .spw-image-hint {
   .spw-image-helper[data-spw-effect="watercolor"] [data-spw-effect-stop="watercolor"],
   .spw-image-helper[data-spw-effect="clarify"] [data-spw-effect-stop="clarify"]
 ) {
-  background: color-mix(in srgb, var(--spw-image-accent) 44%, rgba(255, 255, 255, 0.92));
+  background: color-mix(in srgb, var(--spw-image-accent) 44%, var(--surface-strong, rgba(255, 255, 255, 0.92)));
   opacity: 1;
   transform: scaleY(1.08);
 }

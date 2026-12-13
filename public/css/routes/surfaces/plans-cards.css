@@ -173,10 +173,10 @@
 [data-spw-surface="plans"] .plan-verb-strip .spec-pill {
   border-radius: var(--radius-pill, 999px);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.66rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   letter-spacing: 0.04em;
   text-transform: lowercase;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--surface-soft, rgba(255, 255, 255, 0.6));
   border: 1px solid color-mix(in srgb, var(--plans-line) 92%, transparent);
   color: var(--plans-ink-soft);
 }

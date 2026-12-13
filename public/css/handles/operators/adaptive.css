@@ -34,7 +34,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5rem) {
   .spw-chip {
     min-height: var(--spw-control-min-height, 2.02rem);
     padding: var(--spw-control-padding-block, 0.2rem) var(--spw-control-padding-inline, 0.6rem);

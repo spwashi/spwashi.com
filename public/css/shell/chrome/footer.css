@@ -538,7 +538,7 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
 @media (min-width: 48rem) {
   .site-footer__nav-links {
     display: grid;
-    grid-template-columns: repeat(2, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     gap: 0.28rem 0.42rem;
   }
 

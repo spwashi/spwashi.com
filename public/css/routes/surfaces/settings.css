@@ -39,7 +39,7 @@
   --settings-muted: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 78%, transparent);
 
   /* Force the background to slightly distinguish from standard reading routes */
-  background: color-mix(in srgb, var(--bg, #f4e2b5) 85%, #fff 15%);
+  background: color-mix(in srgb, var(--bg, #f4e2b5) 85%, var(--surface-strong, #fff) 15%);
 }
 
 /* Dark theme specific background tint */

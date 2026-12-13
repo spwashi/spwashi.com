@@ -112,6 +112,6 @@
         .topic-index .name { font-size: 0.82rem; font-weight: 600; }
         .topic-index .hint { font-size: 0.7rem; color: var(--ink-soft); }
 
-        @media (max-width: 600px) {
+        @media (max-width: 37.5rem) {
             .ref-grid, .topic-index { grid-template-columns: 1fr; }
         }

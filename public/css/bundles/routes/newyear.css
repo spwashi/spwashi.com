@@ -656,7 +656,7 @@
 
 .seed-card--screenshot .seed-card-state-chip,
 .seed-card--screenshot .seed-card-depth-chip {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--surface-soft, rgba(255, 255, 255, 0.72));
 }
 
 /* ==========================================================================

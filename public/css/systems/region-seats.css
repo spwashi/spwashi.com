@@ -438,7 +438,7 @@ body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surfa
   }
 }
 
-@media (min-width: 36rem) {
+@media (min-width: 35rem) {
   body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article),
   body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article),
   body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article),

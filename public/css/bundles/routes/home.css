@@ -1522,7 +1522,7 @@ html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="mat
 
 /* The four loops carry scans of different shapes. On a wide page each scan
    sits on the same mat, so the titles start on one line. */
-@media (min-width: 42rem) {
+@media (min-width: 40rem) {
   :where(#entry-loops .frame-grid--dense) {
     align-items: stretch;
   }

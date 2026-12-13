@@ -186,7 +186,7 @@ html[data-spw-theme-biome="glasshouse"] {
   margin: 0;
   color: var(--ink-soft, rgba(14, 18, 20, 0.62));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.62rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

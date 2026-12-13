@@ -390,12 +390,12 @@
   padding: 0.18rem 0.5rem;
   border: 1px solid var(--svc-line);
   border-radius: 0.35rem;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--surface-soft, rgba(255, 255, 255, 0.5));
   color: var(--svc-text-soft);
   white-space: nowrap;
   text-decoration: none;
   font-family: var(--site-mono-font, var(--font-mono, monospace));
-  font-size: 0.7rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   transition:
     background var(--svc-duration-fast) var(--svc-ease),
     border-color var(--svc-duration-fast) var(--svc-ease),

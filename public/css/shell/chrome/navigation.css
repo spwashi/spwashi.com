@@ -238,7 +238,7 @@
 :where(.site-header[data-spw-menu-mode="toggle"] nav, body > header[data-spw-menu-mode="toggle"] nav)::before {
   content: "";
   position: absolute;
-  inset: -18% -10% auto;
+  inset: -18% 0 auto;
   block-size: 56%;
   border-radius: var(--radius-pill, 999px);
   pointer-events: none;
@@ -779,12 +779,12 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   }
 
   .spw-header-actions {
-    max-inline-size: min(36vw, 19rem);
+    max-inline-size: min(44vw, 28rem);
   }
 
   .spw-attention-posture-pill {
-    inline-size: 12.4rem;
-    max-inline-size: 12.4rem;
+    inline-size: auto;
+    max-inline-size: 22rem;
   }
 
   .header-op-indicator {

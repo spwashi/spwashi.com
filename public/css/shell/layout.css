@@ -1149,7 +1149,7 @@ figure.generic-figure,
 }
 
 /* Fold / square / tablet spread. 3:4–4:3 covers iPad and 1:1 folds. */
-@media (min-width: 45rem) and (max-width: 61.24rem) and (min-aspect-ratio: 3/4) and (max-aspect-ratio: 4/3) {
+@media (min-width: 45rem) and (max-width: 61.25rem) and (min-aspect-ratio: 3/4) and (max-aspect-ratio: 4/3) {
   :root {
     --spw-region-aspect-bias: 1.05;
   }

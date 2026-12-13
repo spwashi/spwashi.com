@@ -46,7 +46,7 @@
   }
 
   .spw-discovery-notice__label {
-    font-size: 0.62rem;
+    font-size: var(--text-size-2xs, 0.72rem);
     letter-spacing: 0.04em;
   }
 
@@ -1070,7 +1070,7 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
   margin: 0 0.2rem;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5rem) {
   :where(.site-header, body > header) {
     /* The page shell already owns safe-area insets. Keep the navbar flush to
        that shell edge instead of reserving a second strip above its controls. */
@@ -1105,7 +1105,7 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
     min-inline-size: 1.72rem;
     min-height: 1.58rem;
     padding: 0.12rem 0.32rem;
-    font-size: 0.62rem;
+    font-size: var(--text-size-2xs, 0.72rem);
     letter-spacing: 0.02em;
   }
 }
@@ -1154,7 +1154,7 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
     min-inline-size: var(--touch-target-min);
     min-height: var(--touch-target-min);
     padding: 0.12rem 0.32rem;
-    font-size: 0.62rem;
+    font-size: var(--text-size-2xs, 0.72rem);
     letter-spacing: 0.02em;
   }
 
@@ -1221,12 +1221,6 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
   .spw-spell-dock[data-spw-viewport="compact"] .spell-note--compact {
     font-size: var(--text-size-xs, 0.8rem);
     line-height: 1.4;
-  }
-}
-
-@media (max-width: 340px) {
-  :where(.site-header ul, body > header ul) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
