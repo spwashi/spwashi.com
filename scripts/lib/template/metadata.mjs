@@ -32,9 +32,11 @@ import {
   normalizePageFamily,
   normalizeRelatedRoutes,
   normalizeTokenList,
+  normalizeUrlPath,
   renderSiteHead,
   renderSiteHeader,
 } from './shell.mjs';
+import { resolvePageNextExit } from '../../../public/js/kernel/route-flow.js';
 
 export function bodyScopeVarsFromDocument(text) {
   const bodyMatch = text.match(/<body\b([^>]*)>/i);
@@ -79,13 +81,28 @@ export async function expandSiteDirectives(text, scopeVars, warnings) {
   });
 
   if (/<spw-site-footer\b/i.test(output)) {
+    const bodyMatch = output.match(/<body\b([^>]*)>/i);
+    const bodyRelatedRoutes = bodyMatch?.[1]
+      ? normalizeContent(parseAttrs(bodyMatch[1])['data-spw-related-routes'])
+      : '';
     // The footer is a partial like any other, so its own <spw-include>s expand.
     const footerTemplate = await expandIncludes(
       await loadSiteFooterTemplate(), scopeVars, 1, new Set([resolvePartialPath('site-footer')]), warnings,
     );
     output = output.replace(cloneRegex(SPW_SITE_FOOTER_RE), (_match, attrString) => {
       const vars = mergeScopeVars(scopeVars, parseAttrs(attrString), warnings);
-      return substituteVars(footerTemplate, vars, warnings);
+      const nextExit = resolvePageNextExit({
+        pathname: normalizeUrlPath(firstValue(vars.canonical, vars.current_href, vars.header_current_href, '/')),
+        authoredHref: firstValue(vars.next_href, vars.page_primary_href),
+        authoredLabel: firstValue(vars.next_label, vars.page_primary_action),
+        relatedRoutes: firstValue(vars.related_routes, vars.spw_related_routes, bodyRelatedRoutes),
+      });
+      const footerVars = {
+        ...vars,
+        next_href: nextExit.href,
+        next_label: nextExit.label,
+      };
+      return substituteVars(footerTemplate, footerVars, warnings);
     });
   }
 

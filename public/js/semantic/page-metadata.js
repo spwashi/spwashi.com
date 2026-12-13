@@ -11,6 +11,11 @@ import {
   inferRegionKind,
   inferRegionRole,
 } from '/public/js/semantic/role-inference.js';
+import {
+  isDistinctDestination,
+  normalizeRouteHref,
+  resolvePageNextExit,
+} from '/public/js/kernel/route-flow.js';
 
 const SITE_NAME = 'Spwashi';
 const DEFAULT_OG_IMAGE = 'https://spwashi.com/public/images/routes/spwashi-creator-share-og.jpg';
@@ -60,99 +65,6 @@ const PAGE_ZONE_BY_PATH = Object.freeze([
   },
 ]);
 
-const PAGE_RESPONSIBILITY_BY_PATH = Object.freeze([
-  {
-    test: (pathname) => pathname === '/',
-    meta: {
-      pageResponsibility: 'route sorter',
-      pagePrimaryAction: 'Pick a route',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/now'),
-    meta: {
-      pageResponsibility: 'status board',
-      pagePrimaryAction: 'Support the sprint',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/cards'),
-    meta: {
-      pageResponsibility: 'product surface',
-      pagePrimaryAction: 'Create or share a card',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/services'),
-    meta: {
-      pageResponsibility: 'commercial router',
-      pagePrimaryAction: 'Compare an offer',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/membership'),
-    meta: {
-      pageResponsibility: 'role model',
-      pagePrimaryAction: 'Choose a role',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/about'),
-    meta: {
-      pageResponsibility: 'kernel explanation',
-      pagePrimaryAction: 'Understand the system',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/town'),
-    meta: {
-      pageResponsibility: 'town atlas',
-      pagePrimaryAction: 'Choose a district',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/topics'),
-    meta: {
-      pageResponsibility: 'atlas',
-      pagePrimaryAction: 'Choose a domain',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/research'),
-    meta: {
-      pageResponsibility: 'evidence shelf',
-      pagePrimaryAction: 'Browse references',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/contact'),
-    meta: {
-      pageResponsibility: 'intake fallback',
-      pagePrimaryAction: 'Send a structured inquiry',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/settings'),
-    meta: {
-      pageResponsibility: 'performance console',
-      pagePrimaryAction: 'Tune the surface',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/blog'),
-    meta: {
-      pageResponsibility: 'field notes',
-      pagePrimaryAction: 'Read the current thread',
-    },
-  },
-  {
-    test: (pathname) => pathMatchesPrefix(pathname, '/play'),
-    meta: {
-      pageResponsibility: 'experiment stage',
-      pagePrimaryAction: 'Inspect the experiment',
-    },
-  },
-]);
 const CONTEXT_STOP_WORDS = new Set([
   'a',
   'all',
@@ -810,42 +722,25 @@ function inferPageStatus(pathname, surface) {
 }
 
 function inferPageResponsibility(pathname, surface) {
-  const matched = PAGE_RESPONSIBILITY_BY_PATH.find((rule) => rule.test(pathname, surface))?.meta || {};
-  if (matched.pageResponsibility) return matched.pageResponsibility;
+  const resolved = resolvePageNextExit({ pathname });
+  if (resolved.source.startsWith('rule:')) return resolved.responsibility;
   if (surface === 'about' || surface === 'settings') return 'kernel explanation';
   if (surface === 'town' || surface === 'topics' || surface === 'research' || surface === 'blog' || surface === 'play') return 'atlas';
   return 'route sorter';
 }
 
-function inferPagePrimaryAction(pathname, surface) {
-  const matched = PAGE_RESPONSIBILITY_BY_PATH.find((rule) => rule.test(pathname, surface))?.meta || {};
-  if (matched.pagePrimaryAction) return matched.pagePrimaryAction;
-  if (surface === 'about') return 'Understand the system';
-  if (surface === 'town') return 'Explore the atlas';
-  if (surface === 'settings') return 'Tune the surface';
-  if (surface === 'topics') return 'Choose a domain';
-  return 'Pick a route';
-}
-
-function differentRoute(href, pathname) {
-  const path = String(href || '').split('#')[0] || '/';
-  const norm = path.endsWith('/') ? path : `${path}/`;
-  const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  return norm !== current;
-}
-
-/** Where "Next" goes. A same-page action uses the first route the page itself offers. */
-function inferPagePrimaryHref(pathname, relatedRoutes = []) {
-  const mapped = [
-    [(value) => value === '/', '/topics/'],
-    [(value) => value.startsWith('/now'), '/services/#support'],
-    [(value) => value.startsWith('/services'), '/services/#pricing'],
-    [(value) => value.startsWith('/contact'), '/services/'],
-    [(value) => value.startsWith('/settings'), '/settings/#stored-data'],
-    [(value) => value.startsWith('/about'), '/about/website/'],
-  ].find(([test]) => test(pathname))?.[1] || '';
-  if (mapped && differentRoute(mapped, pathname)) return mapped;
-  return (relatedRoutes || []).find((href) => differentRoute(href, pathname)) || mapped || '/topics/';
+function readAuthoredFooterExit(body, pathname) {
+  const next = body?.querySelector?.('[data-spw-page-primary-action]');
+  if (!next) return null;
+  const rawHref = next.getAttribute('href') || '';
+  const href = normalizeRouteHref(rawHref);
+  const label = (next.textContent || '').replace(/\s+/g, ' ').trim();
+  if (!href || !label) return null;
+  if (!isDistinctDestination(href, pathname)) return null;
+  // Treat the historical static partial default as non-authored so legacy raw
+  // footers can still upgrade to a route-appropriate exit.
+  if (href === '/topics/' && (label === 'Browse topics' || label === 'Pick a route')) return null;
+  return { href, label };
 }
 
 function isLikelyAssetPath(pathname = '') {
@@ -952,6 +847,13 @@ function resolvePageMetadata({ body = document.body, main = document.querySelect
   const surface = body?.dataset?.spwSurface || deriveSurfaceFromPath(pathname);
   const context = inferContextFromSurface(surface, pathname);
   const relatedRoutes = collectInternalRoutes(main || body || document.body, 8);
+  const authoredExit = readAuthoredFooterExit(body, pathname);
+  const nextExit = resolvePageNextExit({
+    pathname,
+    authoredHref: authoredExit?.href || '',
+    authoredLabel: authoredExit?.label || '',
+    relatedRoutes: body?.dataset?.spwRelatedRoutes || relatedRoutes,
+  });
   const fallback = {
     routeFamily: splitTokenList(`editorial ${surface || 'site'} surface`),
     context,
@@ -967,8 +869,8 @@ function resolvePageMetadata({ body = document.body, main = document.querySelect
     pageZone: inferPageZone(pathname, surface),
     pageStatus: inferPageStatus(pathname, surface),
     pageResponsibility: inferPageResponsibility(pathname, surface),
-    pagePrimaryAction: inferPagePrimaryAction(pathname, surface),
-    pagePrimaryHref: inferPagePrimaryHref(pathname, relatedRoutes),
+    pagePrimaryAction: nextExit.label,
+    pagePrimaryHref: nextExit.href,
   };
 
   const matched = PAGE_METADATA_RULES.find((rule) => rule.test(pathname, surface, segments))?.meta || {};
@@ -1364,8 +1266,12 @@ function syncPageArchitectureFooter(pageMeta, body = document.body) {
 
   const next = body.querySelector('[data-spw-page-primary-action]');
   if (next) {
-    if (pageMeta.pagePrimaryAction) next.textContent = pageMeta.pagePrimaryAction;
-    if (pageMeta.pagePrimaryHref) next.setAttribute('href', pageMeta.pagePrimaryHref);
+    if (pageMeta.pagePrimaryAction && next.textContent !== pageMeta.pagePrimaryAction) {
+      next.textContent = pageMeta.pagePrimaryAction;
+    }
+    if (pageMeta.pagePrimaryHref && next.getAttribute('href') !== pageMeta.pagePrimaryHref) {
+      next.setAttribute('href', pageMeta.pagePrimaryHref);
+    }
   }
 
   const path = window.location.pathname || '/';

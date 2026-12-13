@@ -30,7 +30,10 @@ const SPELL_SOURCES = Object.freeze({
   steady: '#>section.current',
 });
 
+const HOVER_PRIME_DWELL_MS = 85;
 let locomotionTimer = 0;
+let hoverPrimeTimer = 0;
+let hoverPrimeAnchor = null;
 
 function resolveSpellToken(detail = {}) {
   const { direction, source } = detail;
@@ -114,28 +117,84 @@ export const SPW_NAVIGATION_LOCOMOTION_CONTRACT = Object.freeze({
   }),
 });
 
-function onInternalLinkIntent(event) {
-  const anchor = event.target?.closest?.('a[href]');
-  if (!anchor) return;
+function resolveInternalAnchorHref(target) {
+  const anchor = target?.closest?.('a[href]');
+  if (!anchor) return '';
+  const rawHref = anchor.getAttribute('href') || '';
+  if (!rawHref || rawHref.startsWith('#')) return '';
 
   try {
     const url = new URL(anchor.href, window.location.href);
-    if (url.origin !== window.location.origin) return;
-    if (url.pathname === window.location.pathname) return;
+    if (url.origin !== window.location.origin) return '';
+    if (url.pathname === window.location.pathname) return '';
+    if (url.pathname.startsWith('/public/')) return '';
+    return rawHref;
   } catch {
-    return;
+    return '';
   }
+}
 
-  primeRouteTransition(anchor.getAttribute('href'), {
+function clearHoverPrime() {
+  if (hoverPrimeTimer) {
+    window.clearTimeout(hoverPrimeTimer);
+    hoverPrimeTimer = 0;
+  }
+  hoverPrimeAnchor = null;
+}
+
+function onInternalLinkFocus(event) {
+  const href = resolveInternalAnchorHref(event.target);
+  if (!href) return;
+
+  primeRouteTransition(href, {
     mode: 'locomotion-intent',
     reason: 'nav-link-intent',
   });
 }
 
+function onInternalLinkPointerDown(event) {
+  if (event.button && event.button !== 0) return;
+  const href = resolveInternalAnchorHref(event.target);
+  if (!href) return;
+
+  clearHoverPrime();
+  primeRouteTransition(href, {
+    mode: 'locomotion-intent',
+    reason: 'nav-pointer-intent',
+  });
+}
+
+function onInternalLinkPointerOver(event) {
+  if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+  const anchor = event.target?.closest?.('a[href]');
+  if (!anchor || anchor === hoverPrimeAnchor) return;
+  const href = resolveInternalAnchorHref(anchor);
+  if (!href) return;
+
+  clearHoverPrime();
+  hoverPrimeAnchor = anchor;
+  hoverPrimeTimer = window.setTimeout(() => {
+    hoverPrimeTimer = 0;
+    primeRouteTransition(href, {
+      mode: 'locomotion-intent',
+      reason: 'nav-hover-intent',
+    });
+  }, HOVER_PRIME_DWELL_MS);
+}
+
+function onInternalLinkPointerOut(event) {
+  if (!hoverPrimeAnchor) return;
+  if (event.relatedTarget && hoverPrimeAnchor.contains(event.relatedTarget)) return;
+  clearHoverPrime();
+}
+
 export function initNavigationLocomotion(ctx) {
   document.addEventListener(PAGE_SECTION_EVENT, onSectionLocomotion);
   document.addEventListener('spw:page-transition-state', onPageTransition);
-  document.addEventListener('focusin', onInternalLinkIntent);
+  document.addEventListener('focusin', onInternalLinkFocus);
+  document.addEventListener('pointerdown', onInternalLinkPointerDown, { passive: true });
+  document.addEventListener('pointerover', onInternalLinkPointerOver, { passive: true });
+  document.addEventListener('pointerout', onInternalLinkPointerOut, { passive: true });
 
   const unsubNav = ctx?.bus?.on?.('spw:layout-assumptions-updated', () => {
     requestFloatingChromeSync({
@@ -147,10 +206,14 @@ export function initNavigationLocomotion(ctx) {
   return () => {
     document.removeEventListener(PAGE_SECTION_EVENT, onSectionLocomotion);
     document.removeEventListener('spw:page-transition-state', onPageTransition);
-    document.removeEventListener('focusin', onInternalLinkIntent);
+    document.removeEventListener('focusin', onInternalLinkFocus);
+    document.removeEventListener('pointerdown', onInternalLinkPointerDown);
+    document.removeEventListener('pointerover', onInternalLinkPointerOver);
+    document.removeEventListener('pointerout', onInternalLinkPointerOut);
     unsubNav?.();
     window.clearTimeout(locomotionTimer);
     locomotionTimer = 0;
+    clearHoverPrime();
     const html = document.documentElement;
     delete html.dataset.spwNavigationLocomotion;
     delete html.dataset.spwNavigationTransition;

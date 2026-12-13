@@ -14,6 +14,7 @@ import {
   PUBLIC_NAV_ITEMS,
   REPO_ROOT,
 } from './constants.mjs';
+import { normalizeRouteHref } from '../../../public/js/kernel/route-flow.js';
 import {
   attrEscape,
   htmlEscape,
@@ -437,7 +438,8 @@ export function renderSiteHeader(vars) {
     annotation ? `data-spw-header-annotation="${attrEscape(annotation)}"` : '',
   ].filter(Boolean).join(' ');
   const navItems = navSource.map((item) => {
-    const hrefPath = normalizeUrlPath(item.href);
+    const canonicalHref = normalizeRouteHref(item.href);
+    const hrefPath = normalizeUrlPath(canonicalHref);
     const routeInfo = PRIMARY_NAV_ITEMS.find((route) => (
       normalizeUrlPath(route.href) === hrefPath
       || route.label.toLowerCase() === String(item.label || '').toLowerCase()
@@ -454,7 +456,7 @@ export function renderSiteHeader(vars) {
       op ? ` data-spw-operator="${attrEscape(op)}"` : '',
       token ? ` data-spw-nav-token="${attrEscape(token)}"` : '',
     ].join('');
-    return `            <li><a${aria}${noteAttrs}${spwAttrs} href="${attrEscape(item.href)}">${htmlEscape(item.label)}</a></li>`;
+    return `            <li><a${aria}${noteAttrs}${spwAttrs} href="${attrEscape(canonicalHref)}">${htmlEscape(item.label)}</a></li>`;
   }).join('\n');
 
   const onPlayRoute = normalizeUrlPath(vars.canonical) === '/play/';
