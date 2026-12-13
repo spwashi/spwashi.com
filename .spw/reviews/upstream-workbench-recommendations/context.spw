@@ -45,6 +45,7 @@ expression = asks[context]{sessions.instruments.calls.landed}<upstream>
     `2026-10-12 — timestamps grounded in one parseable format, to sync developmental velocity with humans; the zone configurable in the workspace; no offset on each entry`,
     `2026-10-12 — think through the VS Code plugin: the semantics of its interactions and triggers, and a leaf.spw to see what a construct or query would do at a tree's root`,
     `2026-10-12 — the comprehensive asks are preferred in the codebase; file length matters little; break them into a readable tree`,
+    `2026-12-13 — operator-driven reflection is the shape of linguistic wonder and introspection the creator wants to pursue. Move a mark, change a relation, then ask about the act of asking. See operator_driven_reflection in language-support.spw.`,
   ][reg=set]
   standing_rules = #[
     `never write to .spw/_workbench from this repo; record findings here and in the review file`,

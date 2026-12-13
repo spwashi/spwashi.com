@@ -1,11 +1,11 @@
-# Language support — tokens, symbols, highlighting, navigation
+# Language support — tokens, symbols, navigation and operator-driven reflection
 #
 # What the lexer already knows that the editor does not use.
 #
 # Detail for the review hub beside this folder
 # (upstream-workbench-recommendations.spw). Every ask keeps the same slots in
 # the same order: rank, claim, exists, gap, measured, recommendation, replaces,
-# probe, question. Workbench code is cited at the pin (229aedcf); nothing here
+# probe, question. The original asks cite 229aedcf. Later trials name their pin. Nothing here
 # writes to .spw/_workbench.
 
 #>workbench_asks_language_support
@@ -15,6 +15,8 @@
 #:layer #!pragmatics
 
 @hub: ~"../upstream-workbench-recommendations.spw"
+@positions: ~"../../language/expressions/positional-sets.spw"
+@joins: ~"../../language/dot-join.spw"
 
 operation = "audit"
 fixity = "tending"
@@ -191,4 +193,106 @@ expression = asks[language]{tokens.symbols.highlighting.navigation}<upstream>
     serves = "a mark says what a word is doing"
     keeps = "the chain stays ordered; the glued name stays a name; brace physics stays objective to subjective"
   }[reg=facet]
+}
+
+#>operator_driven_reflection
+^"operator_driven_reflection"{
+  pin = "320515e0"
+  date = "2026-12-13"
+  method = "Read each specimen as a whole line on its own. Even an assignment wrapper changes the tree. The questions below are possible readings a writer can take or leave."
+  expression = ?{?remember{rain}}
+
+  prepositional_wonder: .{
+    rank = 7
+    claim = "A small movement can change what a question is about. Let the reader follow the relation while the words stay still."
+    exists = "pivotsOf offers a side change. parse locates operations. normalizeToONF distinguishes a label from an argument. See @positions for the rain specimens."
+    gap = "Moving the mark past a word and moving it past the completed body are different edits. Both can look like moving it to the right."
+    measured: .{
+      before = `?remember{rain} — remember labels the probe. Do you remember rain?`
+      between = `remember?{rain} — an identifier followed by a probe of the body. I remember something. Rain?`
+      after = `remember{rain}? — the postfix probe takes the identifier and body as arguments. Was that a memory?`
+      around = `?{remember{rain}} — the body contains a construction. What counts as remembering rain?`
+      nested = `?{?remember{rain}} — the body contains another probe. Why did I ask you that?`
+    }[reg=facet]
+    recommendation = #[
+      `Select the mark and underline the source it governs. Let a writer step across the name, the closing brace, then out around the whole expression. Keep the previous line beside the candidate.`,
+      `Try the same movement without a sigil. In (rain)hear, what else is audible in the rain? In hear(rain), what comes through it? In hear[rain], what could pass for rain? Let a reader supply a different preposition.`,
+      `Keep a proposed reading attached to the selected occurrence. A suggestion from pivotsOf still needs a full parse. Show a split, a reference or a comment wherever that is what the parser found.`
+    ][reg=set]
+    replaces = "Inferring what a mark governs from its nearest word or assigning each delimiter a fixed English preposition."
+    probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs scripts/spw-prepositions.mjs remember rain`
+    question = "If I put the question mark outside the memory, does it reach the weather, the remembering, or the person asking?"
+  }[reg=facet]
+
+  reflection: .{
+    rank = 8
+    claim = "An operator should be able to inspect another operation without performing it. Preserve the difference between the written form and what a run returned."
+    exists = "The parser binds tight $ to an operation. The CLI can stop at normalize. projectONFForValue records omitted attachments. The interpreter evaluates arguments before dispatching the outer operator."
+    gap = "Tight binding alone provides no quotation guarantee. Evaluating a question to populate a hover can change the very context under inspection."
+    measured: .{
+      adjacency = `$?remember{rain} nests a probe under substrate. $ ?remember{rain} is a sequence. Neither observation establishes a request for a trace.`
+      order = `~{!decide} and !{~decide} normalize with opposite outer operators. Both return {"deferred":null} in a fresh interpreter. Can I reopen an action? Can I choose to wait?`
+      effects = `?{=rain{1}} returns true and writes once to the focus register. ?{hear{=rain{1}}} also returns true, with no write because value projection omits the attached body.`
+    }[reg=facet]
+    recommendation = #[
+      `First expose a read-only selection through existing inspection products. Start at form. Require a separate choice to evaluate. Preserve existing $ register behavior, ? conditionals and ordinary source evaluation.`,
+      `Form asks what was written. Show the selected occurrence, operator side, label, ordered arguments, attachment spans and any projection omissions. Keep source revision and coordinate space. Flag unmapped text.`,
+      `Value asks what came back. Trace asks how it came back. Context asks which observer, bindings and settings were in scope. Read only what the selected run recorded and permits sharing. Distinguish unavailable evidence from a recorded null. Never substitute the current environment.`,
+      `Try @ around a question to ask who is asking, % to ask what was measured, and ? again to question the premise. Offer these readings as prompts. A measure needs a named quantity before it can give a number.`
+    ][reg=set]
+    replaces = "Recovering intent from a result, or rerunning an expression to explain it."
+    probe: `cd .spw/_workbench && node --import tsx --input-type=module -e 'import {parse} from "@spwashi/spw-seed"; import {interpretSeed} from "./packages/spw-runtime/src/interpreter/interpreter.ts"; for(const s of ["~{!decide}","!{~decide}","?{=rain{1}}","?{hear{=rain{1}}}"]){const r=interpretSeed(parse(s).ast); console.log(s,r.onf.frames.reg,r.value,r.registers.entries[r.registers.focusKey].meta.writes)}'`
+    question = "Could a writer ask what made a decision possible even when they have declined to run it?"
+  }[reg=facet]
+
+  metaprogramming: .{
+    rank = 9
+    claim = "Let the result of inspecting a form become the subject of another question. A writer should be able to walk back out of each fold."
+    exists = "Construction metadata preserves authored attachment order. The projection receipt names an argument path in the original normalized tree and the source span of each omitted attachment."
+    gap = "A path through a value cannot recover the omitted question. A repeated word alone cannot identify which occurrence the writer meant."
+    measured: .{
+      fold = `?{remember{rain}} retains {rain} in the form. Value projection omits it at construction path [0,0].`
+      deeper = `?{remember{remember{rain}}} omits the whole outer attachment {remember{rain}} at that same path. Inspect the original form to reach the second remember.`
+      access = `remember.rain stays a qualified identifier. .[path: descriptor.accessMode]{$} explicitly walks a runtime value. Keep the distinction in @joins when addressing form data.`
+    }[reg=facet]
+    recommendation = #[
+      `Select the inner remember by its authored range. Ask about its enclosing operation, then ask what would disappear on the way to a value. Each answer should point back to its source and the previous selection.`,
+      `Let a transformation consume the selected form as data. Preview wrapping only the inner occurrence in a probe, reparse the complete candidate and show changes in binding and omissions. Require unchanged source outside the selection and exact undo. Decline a stale selection.`,
+      `Try this with the existing reader first. Ask for new language syntax only if the writer cannot express the next selection or recover the original. Keep qualified names stable regardless of which registers happen to exist.`
+    ][reg=set]
+    replaces = "Editing by name, guessing a property path from punctuation, or rebuilding a form from its evaluated value."
+    probe: `cd .spw/_workbench && node --import tsx --input-type=module -e 'import {parse,normalizeToONF,projectONFForValue} from "@spwashi/spw-seed"; for(const s of ["?{remember{rain}}","?{remember{remember{rain}}}","?{remember{?{remember{rain}}}}"]){const n=normalizeToONF(parse(s).ast); console.log(s,JSON.stringify(n),projectONFForValue(n).receipt.omissions.map(o=>[o.path,o.attachments.map(a=>s.slice(a.source.start.offset,a.source.end.offset))]))}'`
+    question = "When I remember remembering rain, which memory did I just change?"
+  }[reg=facet]
+
+  # A design trial in a separate inspection profile. No new meaning in ordinary evaluation.
+  form_trial: .{
+    rank = 10
+    claim = "Try asking a question to name its own verb. Let Spw carry the answer into a second operation."
+    exists = "The parser accepts both lines below. In the normalized question the label is remember. The dot operator already accepts a named path."
+    gap = "The current substrate operator evaluates its argument. Writing form in a frame does not quote the body."
+    measured: .{
+      select = `$[form]{?remember{rain}} — returns null in a fresh interpreter.`
+      follow = `.[path: frames.label]{$[form]{?remember{rain}}} — returns undefined.`
+      counterexample = `$[form]{=rain{1}} — writes once. Never use this spelling as a guard against evaluation.`
+    }[reg=facet]
+    recommendation = #[
+      `Prototype only in an opt-in inspection profile. Intercept the selection before value projection and argument evaluation. Return the single enclosed normalized operation as data, with its source mapping alongside. Report an ambiguous selection for multiple roots.`,
+      `In that trial, following frames.label should return remember with a link to the word. Move ? to the end of remember{rain}? and ask again. The name is now an argument. Show the missing label and the argument that took its place.`,
+      `Try @{?remember{rain}} and ?{@{remember{rain}}}. Whose question is it? Is that really their perspective? Show which operation encloses which, leaving the speaker free to answer.`,
+      `Reject the trial if inspection invokes the inner assignment, if a previous value is mistaken for a form, or if default $ behavior changes. Test whether a reader can follow the word without learning internal field names before stabilizing a public path.`
+    ][reg=set]
+    replaces = "A host-only explanation of a binding the writer cannot ask about in Spw."
+    probe: `cd .spw/_workbench && node --import tsx --input-type=module -e 'import {parse} from "@spwashi/spw-seed"; import {interpretSeed} from "./packages/spw-runtime/src/interpreter/interpreter.ts"; for(const s of ["$[form]{?remember{rain}}",".[path: frames.label]{$[form]{?remember{rain}}}","$[form]{=rain{1}}"]){const r=interpretSeed(parse(s).ast); console.log(s,r.value,r.registers.entries[r.registers.focusKey].meta.writes)}'`
+    question = "When the word stays put and its role changes, should my next question follow the word or follow the role?"
+  }[reg=facet]
+}
+
+#>wonder_operator_driven_reflection
+?["Can I ask a question about my question and still find the first one?"]{
+  ~#with: @positions @joins
+  ~#hypothesis: "A reader can move from the outer question to the exact inner occurrence through form alone, even when two readings yield the same value."
+  ~#expect: "Moving back restores the same source range. Inspection produces no writes. If no run exists, the trace stays unavailable."
+  !probe{ "Select the inner remember in ?{remember{remember{rain}}}. Preview a probe around it. Return to the original. Repeat with an assignment in the body and check the register snapshot before and after inspection." }
+  $%[selection.restored, source.unchanged, register.writes]
 }

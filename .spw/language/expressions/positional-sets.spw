@@ -9,6 +9,7 @@
 #:fixity #!experimental
 #:layer #!semantics
 
+@instrument: ~"../../../scripts/spw-prepositions.mjs"
 @formations: ~"./index.spw"
 @containers: ~"./container-formations.spw"
 @operator_spaces: ~"../../../public/js/semantic/operator-spaces.js"
@@ -17,7 +18,8 @@
 operation = "prime"
 fixity = "experimental"
 
-expression = position[set]{prefix.infix.postfix}<claim>
+# Counts in the first three sections include the assignment operator.
+expression = position[set]{prefix, medial, postfix}<claim>
 
 ^"prefix"{
   ~#note: "Operator leads. The operand takes the right role; the left role is never stated, and that unstated role is the niche."
@@ -36,29 +38,49 @@ expression = position[set]{prefix.infix.postfix}<claim>
 }
 
 ^"postfix"{
-  ~#note: "Operator trails. Structurally a MODIFIER, not an operation — this is the surprise."
-  settle: .{ form = `orientation.`, parse = `Op:1 Fr:0 Bd:0 Md:1`, opens = `local-baseline`,
-    note = `A trailing . produces a ModifierChain and no Frame or Body at all. Postfix modifies rather than operates, which is why it can attach to a bare identifier and a prefix cannot.` }[reg=facet]
+  settle: .{ form = `orientation.`, parse = `Op:2 Fr:0 Bd:0 Md:1`, opens = `local-baseline`,
+    note = `Alone the dot is a postfix Operation on orientation. Wrapped, it reaches back across the configuration. The ModifierChain belongs to the configuration.` }[reg=facet]
 }
 
 ^"infix"{
-  ~#note: "Operator between two operands. Also resolves as a modifier, and claims BOTH roles — an infix expression opens no niche."
-  lens_bare: .{ form = `viewer@subject`, parse = `Op:1 Fr:0 Bd:0 Md:1`, opens = `(none)`,
-    note = `Both sides claimed, so nothing is left open. The most complete and least extensible position.` }[reg=facet]
+  lens_bare: .{ form = `viewer@subject`, parse = `Op:1 Fr:0 Bd:0 Md:1`,
+    note = `Alone this is an identifier followed by a Reference. The viewer looking at a subject is a possible reading.` }[reg=facet]
   lens_framed: .{ form = `reader@atlas[route]{path}`, parse = `Op:1 Fr:1 Bd:1 Md:1`,
-    note = `Infix survives containers. The lens sits outside the frame and reads the whole capsule through a viewpoint.` }[reg=facet]
-  ~#reading(exotic): "reader@atlas[route]{path} departs from the stable atlas[route]{path} by naming who is reading. The origin is the plain capsule; the departure is the viewer."
+    note = `Which of the two names would you expect the frame to travel with?` }[reg=facet]
+}
+
+^"prepositional_wonder"{
+  ~#note: "Hold two words still. Move the relation. Read each form alone. The questions are invitations, the structures come from normalization."
+  rain_before: .{ form = `?hear{rain}`, structure = `probe(around)`,
+    note = `Can you hear the rain?` }[reg=facet]
+  rain_seam: .{ form = `hear?{rain}`, structure = `sequence(id, probe)`,
+    note = `I hear something. Rain?` }[reg=facet]
+  rain_after: .{ form = `hear{rain}?`, structure = `probe(id, around)`,
+    note = `Was that hearing, or did you know it was raining from the smell?` }[reg=facet]
+  rain_fold: .{ form = `?{hear{rain}}`, structure = `probe(around)`,
+    note = `What would count as hearing rain? The inner construction loses its body during value projection.` }[reg=facet]
+
+  rain_in: .{ form = `(rain)hear`, structure = `sequence(scope, id)`,
+    note = `In the rain, what else can you hear?` }[reg=facet]
+  rain_through: .{ form = `hear(rain)`, structure = `construction(id, scope)`,
+    note = `Through the rain, can you still hear the train?` }[reg=facet]
+  rain_as: .{ form = `hear[rain]`, structure = `construction(id, inner)`,
+    note = `What else could you hear as rain?` }[reg=facet]
+  rain_toward: .{ form = `hear<rain>`, structure = `composite(id)`,
+    note = `Before the first drop, which sound turns you toward rain?` }[reg=facet]
+
+  expression = ?{hear{rain}}
+  ~#exercise: "Try remember with tide. Then switch the words. What does the tide remember about you?"
 }
 
 ^"structural_findings"{
-  ~#note: "Read off the parse counts rather than the spec."
-  f1: "Prefix operators produce Op:2 — the operator and the capsule are separate operations. #> is the exception at Op:1."
-  f2: "Postfix and infix produce Md:1 and Op:1. They are modifier-shaped; prefix is operation-shaped."
-  f3: "Capsule appears only when a <modifier> is present. Frame and Body do not create one."
-  f4: "Infix claims both roles, so per @operator_spaces it opens no niche and cannot be extended without rewriting."
+  pivot = "pivotsOf moves ? across hear to the seam. To question the completed hearing, move past the closing brace too. Reparse every candidate."
+  reflection = "A shared outer shape can hide an inner fold. Compare before with fold and inspect omissions before substituting one for the other."
+  punctuation = "hear.rain is one name. hear. is postfix. A spaced dot starts another operation. A trailing hash can become commentary when a newline follows."
+  couple = "A trailing <> opens a separate couple. Position on the page alone cannot establish postfix binding."
 }
 
 ^"validation"{
-  probe: `npm run spw:integrity`
-  falsification: "A form here reports different node counts than recorded, meaning the grammar moved and this surface did not."
+  probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs scripts/spw-prepositions.mjs hear rain`
+  falsification: "Check operation direction, normalized arguments and value omissions separately. No expression needs to run to inspect its shape."
 }

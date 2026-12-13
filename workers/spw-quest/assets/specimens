@@ -367,7 +367,7 @@
       <li class="specimen" id="s-h-settle">
       <p class="name">settle</p>
       <p class="line"><code>orientation<span data-t="ground">.</span></code></p>
-      <p class="note">A trailing . produces a ModifierChain and no Frame or Body at all. Postfix modifies rather than operates, which is why it can attach to a bare identifier and a prefix cannot.</p>
+      <p class="note">Alone the dot is a postfix Operation on orientation. Wrapped, it reaches back across the configuration. The ModifierChain belongs to the configuration.</p>
       <p class="moves"><a class="main" href="/pivot?s=h-settle">Change a slot</a> <span class="more"><a href="/specimens?a=h-settle#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=orientation.#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-settle">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=orientation.&amp;spw_source_name=positional-sets.spw%23settle#literal-parser">Parser</a></span></p>
     </li>
     </ol>
@@ -378,14 +378,67 @@
       <li class="specimen" id="s-h-lens_bare">
       <p class="name">lens_bare</p>
       <p class="line"><code><span data-t="perspective">viewer</span><span data-t="perspective">@</span>subject</code></p>
-      <p class="note">Both sides claimed, so nothing is left open. The most complete and least extensible position.</p>
+      <p class="note">Alone this is an identifier followed by a Reference. The viewer looking at a subject is a possible reading.</p>
       <p class="moves"><a class="main" href="/pivot?s=h-lens_bare">Change a slot</a> <span class="more"><a href="/specimens?a=h-lens_bare#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=viewer%40subject#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-lens_bare">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=viewer%40subject&amp;spw_source_name=positional-sets.spw%23lens_bare#literal-parser">Parser</a></span></p>
     </li>
       <li class="specimen" id="s-h-lens_framed">
       <p class="name">lens_framed</p>
       <p class="line"><code><span data-t="perspective">reader</span><span data-t="perspective">@</span>atlas<span data-t="b-mode">[</span>route<span data-t="b-mode">]</span><span data-t="b-direction">{</span>path<span data-t="b-direction">}</span></code></p>
-      <p class="note">Infix survives containers. The lens sits outside the frame and reads the whole capsule through a viewpoint.</p>
+      <p class="note">Which of the two names would you expect the frame to travel with?</p>
       <p class="moves"><a class="main" href="/pivot?s=h-lens_framed">Change a slot</a> <span class="more"><a href="/specimens?a=h-lens_framed#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=reader%40atlas%5Broute%5D%7Bpath%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-lens_framed">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=reader%40atlas%5Broute%5D%7Bpath%7D&amp;spw_source_name=positional-sets.spw%23lens_framed#literal-parser">Parser</a></span></p>
+    </li>
+    </ol>
+  </section>
+  <section class="group" aria-labelledby="group-prepositional_wonder">
+    <h3 id="group-prepositional_wonder">prepositional_wonder</h3>
+    <ol class="shelf">
+      <li class="specimen" id="s-h-rain_before">
+      <p class="name">rain_before</p>
+      <p class="line"><code><span data-t="wonder">?</span>hear<span data-t="b-direction">{</span>rain<span data-t="b-direction">}</span></code></p>
+      <p class="note">Can you hear the rain?</p>
+      <p class="moves"><a class="main" href="/pivot?s=h-rain_before">Change a slot</a> <span class="more"><a href="/specimens?a=h-rain_before#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%3Fhear%7Brain%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-rain_before">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=%3Fhear%7Brain%7D&amp;spw_source_name=positional-sets.spw%23rain_before#literal-parser">Parser</a></span></p>
+    </li>
+      <li class="specimen" id="s-h-rain_seam">
+      <p class="name">rain_seam</p>
+      <p class="line"><code>hear<span data-t="wonder">?</span><span data-t="b-direction">{</span>rain<span data-t="b-direction">}</span></code></p>
+      <p class="note">I hear something. Rain?</p>
+      <p class="moves"><a class="main" href="/pivot?s=h-rain_seam">Change a slot</a> <span class="more"><a href="/specimens?a=h-rain_seam#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=hear%3F%7Brain%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-rain_seam">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=hear%3F%7Brain%7D&amp;spw_source_name=positional-sets.spw%23rain_seam#literal-parser">Parser</a></span></p>
+    </li>
+      <li class="specimen" id="s-h-rain_after">
+      <p class="name">rain_after</p>
+      <p class="line"><code>hear<span data-t="b-direction">{</span>rain<span data-t="b-direction">}</span><span data-t="wonder">?</span></code></p>
+      <p class="note">Was that hearing, or did you know it was raining from the smell?</p>
+      <p class="moves"><a class="main" href="/pivot?s=h-rain_after">Change a slot</a> <span class="more"><a href="/specimens?a=h-rain_after#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=hear%7Brain%7D%3F#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-rain_after">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=hear%7Brain%7D%3F&amp;spw_source_name=positional-sets.spw%23rain_after#literal-parser">Parser</a></span></p>
+    </li>
+      <li class="specimen" id="s-h-rain_fold">
+      <p class="name">rain_fold</p>
+      <p class="line"><code><span data-t="wonder">?</span><span data-t="b-direction">{</span>hear<span data-t="b-direction">{</span>rain<span data-t="b-direction">}</span><span data-t="b-direction">}</span></code></p>
+      <p class="note">What would count as hearing rain? The inner construction loses its body during value projection.</p>
+      <p class="moves"><a class="main" href="/pivot?s=h-rain_fold">Change a slot</a> <span class="more"><a href="/specimens?a=h-rain_fold#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%3F%7Bhear%7Brain%7D%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-rain_fold">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=%3F%7Bhear%7Brain%7D%7D&amp;spw_source_name=positional-sets.spw%23rain_fold#literal-parser">Parser</a></span></p>
+    </li>
+      <li class="specimen" id="s-h-rain_in">
+      <p class="name">rain_in</p>
+      <p class="line"><code><span data-t="b-scene">(</span>rain<span data-t="b-scene">)</span>hear</code></p>
+      <p class="note">In the rain, what else can you hear?</p>
+      <p class="moves"><a class="main" href="/pivot?s=h-rain_in">Change a slot</a> <span class="more"><a href="/specimens?a=h-rain_in#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=(rain)hear#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-rain_in">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=%28rain%29hear&amp;spw_source_name=positional-sets.spw%23rain_in#literal-parser">Parser</a></span></p>
+    </li>
+      <li class="specimen" id="s-h-rain_through">
+      <p class="name">rain_through</p>
+      <p class="line"><code>hear<span data-t="b-scene">(</span>rain<span data-t="b-scene">)</span></code></p>
+      <p class="note">Through the rain, can you still hear the train?</p>
+      <p class="moves"><a class="main" href="/pivot?s=h-rain_through">Change a slot</a> <span class="more"><a href="/specimens?a=h-rain_through#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=hear(rain)#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-rain_through">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=hear%28rain%29&amp;spw_source_name=positional-sets.spw%23rain_through#literal-parser">Parser</a></span></p>
+    </li>
+      <li class="specimen" id="s-h-rain_as">
+      <p class="name">rain_as</p>
+      <p class="line"><code>hear<span data-t="b-mode">[</span>rain<span data-t="b-mode">]</span></code></p>
+      <p class="note">What else could you hear as rain?</p>
+      <p class="moves"><a class="main" href="/pivot?s=h-rain_as">Change a slot</a> <span class="more"><a href="/specimens?a=h-rain_as#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=hear%5Brain%5D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-rain_as">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=hear%5Brain%5D&amp;spw_source_name=positional-sets.spw%23rain_as#literal-parser">Parser</a></span></p>
+    </li>
+      <li class="specimen" id="s-h-rain_toward">
+      <p class="name">rain_toward</p>
+      <p class="line"><code>hear<span data-t="b-concept">&lt;</span>rain<span data-t="b-concept">&gt;</span></code></p>
+      <p class="note">Before the first drop, which sound turns you toward rain?</p>
+      <p class="moves"><a class="main" href="/pivot?s=h-rain_toward">Change a slot</a> <span class="more"><a href="/specimens?a=h-rain_toward#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=hear%3Crain%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-rain_toward">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/tools/spw-parser/?spw_source=hear%3Crain%3E&amp;spw_source_name=positional-sets.spw%23rain_toward#literal-parser">Parser</a></span></p>
     </li>
     </ol>
   </section>

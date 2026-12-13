@@ -4,11 +4,8 @@
 # pressed and labelled, with the stable formations kept beside the exotic ones
 # so growth has something to grow from.
 #
-# Every form here was run through spw-seed `parse()` and its node counts
-# recorded before it was written down. Nothing is aspirational syntax. Where a
-# form does something structurally surprising — `#>` taking no frame, `.` and
-# `@` resolving as modifiers rather than operations — that surprise is the
-# entry, not a footnote to it.
+# Counts belong to their source context. See @positional for the difference
+# between reading a line alone and wrapping it in an assignment.
 #
 # The corpus does not use most of this. 440 of 441 authored expressions are a
 # plain `subject[mode]{parts}`; none is compound, none carries a projection.
@@ -40,7 +37,7 @@ expression = formations[herbarium]{stable.exotic.compound}<grow>
 
 ^"method"{
   ~#note: "How an entry earns its place."
-  verified: "Run through parse() in file context, never parseExpression() — the two disagree and the standalone one truncates at the leading identifier."
+  verified: "Run parse() on the authored line and again inside the example below. Record which context produced each count."
   recorded: "Node counts kept with the form: Operation, Frame, Body, ModifierChain, Capsule, Sequence. Those counts are the fingerprint; a form that parses but structures nothing is not a formation."
   refuse: "Do not write a form here that has not been parsed. An unverified example in a grammar surface is worse than no example, because it will be copied."
   probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs -e "import('./.spw/_workbench/packages/spw-seed/src/index.ts').then(m=>{const r=m.parse('expression = <FORM>\n');const c={};m.walkAST(r.ast,n=>c[n.type]=(c[n.type]||0)+1);console.log(r.success,c)})"`
