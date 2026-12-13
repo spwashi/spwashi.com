@@ -569,6 +569,7 @@
   position: fixed;
   z-index: var(--z-popover, 50);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.42rem;
   inline-size: min(19rem, calc(100vw - 1.5rem));
   max-block-size: min(26rem, calc(100vh - 1.5rem));
@@ -683,6 +684,34 @@
   overflow-wrap: anywhere;
 }
 
+/* A reading is local to the open menu. Keep the question, exact source and
+   its actions together at pocket width, even when the expression is long. */
+.spw-region-menu__reading {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.4rem;
+  min-inline-size: 0;
+  padding: 0.6rem;
+  border-inline-start: 3px solid var(--spw-region-menu-accent);
+  border-radius: var(--shape-small, 0.55rem);
+  background: color-mix(in srgb, var(--spw-region-menu-accent) 7%, transparent);
+}
+
+.spw-region-menu__reading > :is(p, code, .spw-region-menu__fold) {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.spw-region-menu__reading > code {
+  white-space: pre-wrap;
+  font-family: var(--grammar-mono-font);
+  max-block-size: 7em;
+  overflow: auto;
+}
+
 /* handle-row, subtitle, suggestions, and the range thumb are declared once,
    below, beside the surface they sit on. They used to be stated here as well
    and again there: two grid-template-columns for the same row, two accent
@@ -758,6 +787,11 @@
   transform: translateY(0);
 }
 
+.spw-region-menu :is(button, a[role="menuitem"]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
 .spw-region-menu .spw-region-menu__dismiss {
   justify-content: center;
   min-block-size: 1.85rem;
@@ -777,7 +811,7 @@
 
 .spw-region-menu__handle-row {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
   font: 700 0.68rem/1.2 var(--grammar-mono-font);
@@ -795,6 +829,7 @@
 
 .spw-region-menu__handle-row input[type="range"] {
   inline-size: 100%;
+  min-inline-size: 0;
   cursor: ew-resize;
   accent-color: var(--active-op-color, var(--teal, #008080));
 }
@@ -817,6 +852,11 @@
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-bottom: 0.45rem;
+}
+
+.spw-region-menu__suggestions > button {
+  max-inline-size: 100%;
+  white-space: normal;
 }
 
 .spw-region-menu__action-group {

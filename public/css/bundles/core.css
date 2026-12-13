@@ -14064,6 +14064,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   position: fixed;
   z-index: var(--z-popover, 50);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.42rem;
   inline-size: min(19rem, calc(100vw - 1.5rem));
   max-block-size: min(26rem, calc(100vh - 1.5rem));
@@ -14178,6 +14179,34 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   overflow-wrap: anywhere;
 }
 
+/* A reading is local to the open menu. Keep the question, exact source and
+   its actions together at pocket width, even when the expression is long. */
+.spw-region-menu__reading {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.4rem;
+  min-inline-size: 0;
+  padding: 0.6rem;
+  border-inline-start: 3px solid var(--spw-region-menu-accent);
+  border-radius: var(--shape-small, 0.55rem);
+  background: color-mix(in srgb, var(--spw-region-menu-accent) 7%, transparent);
+}
+
+.spw-region-menu__reading > :is(p, code, .spw-region-menu__fold) {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.spw-region-menu__reading > code {
+  white-space: pre-wrap;
+  font-family: var(--grammar-mono-font);
+  max-block-size: 7em;
+  overflow: auto;
+}
+
 /* handle-row, subtitle, suggestions, and the range thumb are declared once,
    below, beside the surface they sit on. They used to be stated here as well
    and again there: two grid-template-columns for the same row, two accent
@@ -14253,6 +14282,11 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   transform: translateY(0);
 }
 
+.spw-region-menu :is(button, a[role="menuitem"]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
 .spw-region-menu .spw-region-menu__dismiss {
   justify-content: center;
   min-block-size: 1.85rem;
@@ -14272,7 +14306,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 
 .spw-region-menu__handle-row {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
   font: 700 0.68rem/1.2 var(--grammar-mono-font);
@@ -14290,6 +14324,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 
 .spw-region-menu__handle-row input[type="range"] {
   inline-size: 100%;
+  min-inline-size: 0;
   cursor: ew-resize;
   accent-color: var(--active-op-color, var(--teal, #008080));
 }
@@ -14312,6 +14347,11 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-bottom: 0.45rem;
+}
+
+.spw-region-menu__suggestions > button {
+  max-inline-size: 100%;
+  white-space: normal;
 }
 
 .spw-region-menu__action-group {
@@ -26085,7 +26125,7 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
   max-inline-size: 100%;
 }
 
-:where([data-spw-floating-chrome="true"]) :where(button, a, [role="button"], label, summary) {
+:where([data-spw-floating-chrome="true"]:not(.spw-region-menu)) :where(button, a, [role="button"], label, summary) {
   min-inline-size: max-content;
   overflow-wrap: normal;
   text-wrap: nowrap;
@@ -26362,10 +26402,24 @@ html[data-spw-satchel-summon="rail"] :where([data-spw-floating-chrome="true"][da
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"]) {
   position: fixed;
-  inset: auto;
   margin: 0;
   pointer-events: none;
   visibility: hidden;
+}
+
+:where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"]:not([data-spw-popup-placement="sheet"])) {
+  inset: auto;
+}
+
+/* A sheet already has viewport insets. Keep long readings above the dock
+   and keep the text underneath from showing through the source. */
+.spw-region-menu {
+  background-color: var(--paper, #f5efe4);
+}
+
+.spw-region-menu[data-spw-popup-placement="sheet"] {
+  max-inline-size: min(26rem, calc(100vw - 1.5rem));
+  margin-inline: auto;
 }
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"].is-visible) {
@@ -40846,11 +40900,56 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
    bundle carries position for atoms, data-spw-sigil-position for sigils. */
 :where([data-spw-sigil-position="prefix"], [data-spw-op~="position:prefix"]) {
   border-inline-start-width: 2px;
+  --sigil-flow: to right;
+}
+
+:where([data-spw-sigil-position="postfix"], [data-spw-op~="position:postfix"]) {
+  border-inline-end-width: 2px;
+  --sigil-flow: to left;
+}
+
+:where([data-spw-sigil-position="prefix"], [data-spw-sigil-position="postfix"],
+       [data-spw-op~="position:prefix"], [data-spw-op~="position:postfix"]) {
   background-image: linear-gradient(
-    to right,
+    var(--sigil-flow),
     color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent),
     transparent 38%
   );
+}
+
+/* In a fused chip the mark is the particle. Attention reaches the operand
+   along the baseline, without moving the text or depending on color. */
+:where(.spw-chip:is(:hover, :focus-visible, [data-spw-region-menu-target])) > .spw-operand {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--active-op-color, currentColor);
+}
+
+:where(.frame-sigil[data-spw-reading-cue][aria-keyshortcuts]) {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.24em;
+}
+
+.spw-region-question {
+  flex: none;
+  justify-self: start;
+  min-block-size: var(--touch-target-compact, 2.15rem);
+  padding-inline: 0.6rem;
+  border: 1px dotted currentColor;
+  border-radius: var(--shape-control, 0.5rem);
+  color: var(--op-probe-color, var(--ink));
+  background: var(--paper);
+  font: 700 0.88rem var(--grammar-mono-font);
+  cursor: pointer;
+}
+
+.spw-region-question:is(:hover, :focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.site-footer__brand + .spw-region-question {
+  justify-self: center;
 }
 
 /* Infix restyles a border the host already draws; it never draws one.
@@ -40861,15 +40960,6 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
 :where([data-spw-sigil-position="infix"]) {
   border-style: dashed;
   border-color: color-mix(in srgb, currentColor 22%, transparent);
-}
-
-:where([data-spw-sigil-position="postfix"], [data-spw-op~="position:postfix"]) {
-  border-inline-end-width: 2px;
-  background-image: linear-gradient(
-    to left,
-    color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent),
-    transparent 38%
-  );
 }
 
 /* ── Operational disposition physics ──────────────────────────────────────

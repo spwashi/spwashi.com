@@ -7,7 +7,7 @@ import { escapeHtml } from "../../lib/shell.js";
 import { scriptAddress } from "./build.js";
 import { CARD_CSS, cardFacts, cardLink, questCard } from "./cards.js";
 import { clientLensInit, clientLensPayload, lensBarHtml, lensCss, lensHtmlAttrs } from "./lens.js";
-import { COMPOUND_JOIN_OPERATORS, readBodyJoins, readSlotOrder } from "../../../public/js/semantic/expression-query.js";
+import { COMPOUND_JOIN_OPERATORS, readBodyJoins, readCompoundJoin, readSlotOrder } from "../../../public/js/semantic/expression-query.js";
 import { OPERATORS } from "./guide.js";
 import { masthead, QUEST_HEAD, questLayout } from "./page.js";
 
@@ -28,7 +28,7 @@ const BODY_TURNS = Object.freeze([
   ["ordinal", ";", "hold the parts in order", "semicolons put the parts in a sequence"],
   ["project", " ~> ", "make the parts a path", "~> carries each part on to the next without collapsing them"],
 ]);
-const SLOT_SAYS = Object.freeze({ subject: "the word", mode: "the lens", body: "what it holds", projection: "where it goes", scope: "the scene", charge: "the charge in front", join: "the join" });
+const SLOT_SAYS = Object.freeze({ subject: "the word", mode: "the lens", body: "what it holds", projection: "where it goes", scope: "the scene", charge: "the charge in front", postfix: "the mark after the body", join: "the join" });
 
 const flat = (value) => String(value || "").replace(/\s+/g, "");
 const LINES = SPECIMENS.filter((specimen) => !specimen.reading.file);
@@ -78,8 +78,7 @@ function kinValues(slot, own, anchors) {
 
 /** Where a line keeps its slots: its scene before the word or among the braces, and the braces in the order its author wrote. */
 function layoutOf(line) {
-  const left = String(line).split(/\s+[~&^@]\s+/)[0];
-  return readSlotOrder(left);
+  return readSlotOrder(readCompoundJoin(line)?.left || line);
 }
 
 /* Each brace pair names its slot wherever it sits (the creator, 2026-11-05). A
@@ -94,11 +93,13 @@ const isSubsequence = (part, whole) => { let at = 0; for (const item of whole) i
 const orderFor = (written = []) => (isSubsequence(written, ATLAS) ? ATLAS : isSubsequence(written, GUIDE) ? GUIDE : [...written, ...ATLAS.filter((slot) => !written.includes(slot))]);
 
 /** A line written back from its slots, keeping where its scene sat. */
-export function lineFrom(slots, { sceneFirst = false, order = [] } = {}) {
+export function lineFrom(slots, { sceneFirst = false, subjectLast = false, order = [] } = {}) {
   const containers = orderFor(order)
     .filter((slot) => slots[slot] && !(slot === "scope" && sceneFirst))
     .map((slot) => `${WRAP[slot][0]}${slots[slot]}${WRAP[slot][1]}`).join("");
-  const left = `${slots.charge ? `${slots.charge}${slots.subject ? " " : ""}` : ""}${sceneFirst && slots.scope ? `(${slots.scope})` : ""}${slots.subject || ""}${containers}`;
+  const word = slots.subject || "";
+  const left = `${slots.charge ? `${slots.charge}${slots.subject ? " " : ""}` : ""}${sceneFirst && slots.scope ? `(${slots.scope})` : ""}`
+    + (subjectLast ? containers + word : word + containers) + (slots.postfix || "");
   return slots.join && slots.with ? `${left} ${slots.join.split(" ")[0]} ${slots.with}` : left;
 }
 
@@ -154,6 +155,14 @@ export function pivotsOf(line) {
   }
   if (slots.subject && !/^[~?!*^#@&=%$]/.test(slots.subject)) {
     for (const mark of FRONT_MARKS) add("subject", "mark", `${mark} ${MARK_NAME.get(mark)} in front`, { subject: `${mark}${slots.subject}` });
+  }
+  if (slots.postfix) add("postfix", "drop", "lift the last mark", { postfix: "" });
+  if (!reading.part && slots.body && !shape.subjectLast && !shape.sceneFirst) {
+    if (slots.postfix === "?" && /^[\w.-]+$/.test(slots.subject || "")) {
+      add("postfix", "turn", "ask before the word", { subject: `?${slots.subject}`, postfix: "" });
+    } else if (!slots.postfix && /^\?[\w.-]+$/.test(slots.subject || "")) {
+      add("subject", "turn", "ask after the body", { subject: slots.subject.slice(1), postfix: "?" });
+    }
   }
   if (slots.join) {
     const [operator] = slots.join.split(" ");
@@ -304,7 +313,7 @@ function trailNav(state) {
   return `<nav class="trail" aria-label="The way here"><ol>${steps.join(join)}${join}<li aria-current="step"><code>${readSpecimen(state.line).paint}</code></li></ol></nav>`;
 }
 
-const DELIMITED = Object.freeze({ charge: (v) => v, subject: (v) => v, mode: (v) => `[${v}]`, body: (v) => `{${v}}`, scope: (v) => `(${v})`, projection: (v) => `<${v}>`, join: (v) => v });
+const DELIMITED = Object.freeze({ charge: (v) => v, subject: (v) => v, mode: (v) => `[${v}]`, body: (v) => `{${v}}`, scope: (v) => `(${v})`, projection: (v) => `<${v}>`, postfix: (v) => v, join: (v) => v });
 
 /**
  * Into the line: each of its parts as a handle. With scripts off a handle is a
@@ -394,7 +403,7 @@ function addForm(state, reading) {
 }
 
 /** Pivot groups in the order a line is read: the charge, the word, the lens, what it holds, the scene, where it goes, the join. */
-const GROUP_ORDER = Object.freeze(["charge", "subject", "mode", "body", "scope", "projection", "join"]);
+const GROUP_ORDER = Object.freeze(["charge", "subject", "mode", "body", "scope", "projection", "postfix", "join"]);
 
 /** One pair of walls around the subject operator: every part of a line is this form with something inside. */
 const BASE_FORM = "<&>";

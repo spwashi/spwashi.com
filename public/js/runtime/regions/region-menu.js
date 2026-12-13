@@ -21,7 +21,9 @@ import {
   parseSemanticBraceExpression,
 } from '/public/js/semantic/semantic-braces.js';
 import { normalizeText, normalizeToken } from '/public/js/semantic/semantic-utils.js';
-import { detectOperatorFromElement, getOperatorGeometry } from '/public/js/kernel/operator-detection.js';
+import { detectOperatorFromElement, extractOperatorPrefix, getOperatorGeometry } from '/public/js/kernel/operator-detection.js';
+import { OPERATOR_INFO } from '../experiential/operator-info.js';
+import { scanSpwExpression } from '/public/js/semantic/spw-expression-geometry.js';
 import { readElementTone } from '/public/js/semantic/expression-tone.js';
 
 const TARGET_SELECTOR = [
@@ -63,6 +65,7 @@ const DOUBLE_TAP_OPEN_MS = Object.freeze({
 });
 
 let activeTarget = null;
+let returnFocus = null;
 let activeMatches = [];
 let activeIndex = 0;
 let previewTimer = null;
@@ -103,6 +106,23 @@ export function toggleRegionMenuForElement(element) {
   return openRegionMenuForElement(element);
 }
 
+// Keep the link's native navigation and existing hold gestures. Give the
+// question its own tap target only once the menu is listening.
+function addReadingButtons(root) {
+  const handles = root.querySelectorAll('a[aria-keyshortcuts="Alt+Enter"][data-spw-reading-cue][data-spw-semantic-expression]');
+  for (const handle of handles) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'spw-region-question';
+    button.textContent = '?{…}';
+    button.title = handle.dataset.spwReadingCue;
+    button.setAttribute('aria-label', `?{…} Question ${handle.textContent.trim()}`);
+    button.setAttribute('aria-haspopup', 'menu');
+    button.addEventListener('click', () => openMenu(handle, button));
+    handle.after(button);
+  }
+}
+
 export function initSpwRegionMenu(ctx, root) {
   if (!(root instanceof Node)) {
     root = document;
@@ -112,7 +132,7 @@ export function initSpwRegionMenu(ctx, root) {
   if (!body) return () => {};
   if (body.dataset.spwRegionMenuInit === '1') return unmountSpwRegionMenu;
 
-  writeProjectionTier(body, PROJECTION_TIERS.INSPECTION, { spwRegionMenuInit: '1' });
+  writeProjectionTier(body, PROJECTION_TIERS.INSPECTION, { spwRegionMenuInit: '1' }, { missingOnly: false });
   finishWakingEngagement(ctx);
   // click, contextmenu, and keydown call preventDefault (alt-click and
   // long-press open the menu, arrows move focus inside it), so they stay
@@ -130,6 +150,7 @@ export function initSpwRegionMenu(ctx, root) {
   body.addEventListener('pointerup', onPointerUp, CAPTURE_PASSIVE);
   body.addEventListener('pointercancel', onPointerCancel, CAPTURE_PASSIVE);
   body.addEventListener('keydown', onKeyDown, true);
+  addReadingButtons(body);
   window.addEventListener('scroll', onViewportChange, { passive: true });
   window.addEventListener('resize', onViewportChange);
   window.visualViewport?.addEventListener?.('resize', onViewportChange);
@@ -140,7 +161,7 @@ export function initSpwRegionMenu(ctx, root) {
 export function unmountSpwRegionMenu() {
   const body = document.body;
   if (!body || body.dataset.spwRegionMenuInit !== '1') return;
-  writeProjectionTier(body, PROJECTION_TIERS.INSPECTION, { spwRegionMenuInit: '0' });
+  writeProjectionTier(body, PROJECTION_TIERS.INSPECTION, { spwRegionMenuInit: '0' }, { missingOnly: false });
 
   body.removeEventListener('click', onClick, true);
   body.removeEventListener('contextmenu', onContextMenu, true);
@@ -151,6 +172,7 @@ export function unmountSpwRegionMenu() {
   body.removeEventListener('pointerup', onPointerUp, true);
   body.removeEventListener('pointercancel', onPointerCancel, true);
   body.removeEventListener('keydown', onKeyDown, true);
+  body.querySelectorAll('.spw-region-question').forEach((button) => button.remove());
   window.removeEventListener('scroll', onViewportChange);
   window.removeEventListener('resize', onViewportChange);
   window.visualViewport?.removeEventListener?.('resize', onViewportChange);
@@ -441,8 +463,9 @@ function clearCoarseTapState() {
   coarseTapState = null;
 }
 
-function openMenu(target) {
+function openMenu(target, trigger = target) {
   activeTarget = target;
+  returnFocus = trigger;
   previewTarget = target;
   writeDatasetValue(target, 'spwRegionPreview', 'true');
   writeDatasetValue(document.documentElement, 'spwRegionPreviewing', 'true');
@@ -460,7 +483,9 @@ function openMenu(target) {
 
   const menu = ensureMenu();
   writeProjectionTier(menu, PROJECTION_TIERS.TRANSIENT, { spwPopupPosture: readPopupPosture() });
-  menu.replaceChildren(buildMenuContent(target, semantic, frame));
+  const contract = buildContract(target, semantic, frame);
+  menu.replaceChildren(buildMenuContent(target, semantic, frame, contract));
+  menu.scrollTop = 0;
   positionMenu(menu, target);
   writeDatasetValue(menu, 'spwState', 'open');
   // Popover-tier floating chrome stays hidden until .is-visible (floating-chrome.css);
@@ -477,7 +502,7 @@ function openMenu(target) {
     target,
     semantic,
     matchCount: activeMatches.length,
-    contract: Object.fromEntries(buildContract(target, semantic, frame)),
+    contract: Object.fromEntries(contract),
   });
 
   const firstButton = menu.querySelector('button');
@@ -497,10 +522,11 @@ function ensureMenu() {
     spwMetamaterial: 'shell',
     spwDismissible: 'true',
     spwPopupPosture: readPopupPosture(),
-    spwGravity: 'open',
+    // Placement already follows the available space. Keep keyboard and visual order together.
+    spwGravity: '',
     spwSalience: 'focal',
     spwSeating: 'flush-host',
-  });
+  }, { allowEmpty: true });
 
   annotateFloatingChromeElement(menu, {
     role: 'region-menu-popover',
@@ -514,7 +540,70 @@ function ensureMenu() {
   return menu;
 }
 
-function buildMenuContent(target, semantic, frame) {
+// The underlying expression never changes. A fold is a proposed reading, kept
+// only while this menu is open. Never feed a generated region seed into it.
+export function questionForm(source) {
+  if (!source?.trim() || /[\r\n]|\/\/|#(?:\s|$)/.test(source)) return null;
+  const folded = `?{${source}}`;
+  if (!parserHref(folded) || !scanSpwExpression(source).balanced) return null;
+  return folded;
+}
+
+function sourceLinks(source, name) {
+  const file = `${normalizeToken(location.pathname || 'site') || 'site'}.spw`;
+  const doors = ecosystemLinks(source, { name }).map(({ job, href }) => [job, href]);
+  return new Map([['parse', parserHref(source, file)], ...doors]);
+}
+
+function buildReading(target, semantic, frame, contract) {
+  const authored = target.dataset.spwSemanticExpression;
+  const original = authored || buildSeed(target, semantic, frame);
+  const folded = questionForm(authored);
+  const name = target.id || frame?.id || '';
+  let source = original;
+  const links = sourceLinks(original, name);
+  const addresses = new Map();
+  const cue = contract.find(([label]) => label === 'Cue')?.[1];
+  const operator = detectOperatorFromElement(target);
+  const question = target.dataset.spwReadingCue || cue || OPERATOR_INFO[operator?.prefix]?.question;
+  let panel;
+  if (authored) {
+    panel = document.createElement('div');
+    panel.className = 'spw-region-menu__reading';
+    const prompt = document.createElement('p');
+    prompt.textContent = question || 'What changes when you put this inside a question?';
+    const line = document.createElement('code');
+    line.setAttribute('aria-live', 'polite');
+    line.textContent = original;
+    panel.append(prompt, line);
+    if (folded) {
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'spw-region-menu__fold';
+      toggle.setAttribute('role', 'menuitem');
+      toggle.textContent = 'Fold into ?{…}';
+      toggle.addEventListener('click', () => {
+        const opening = source === original;
+        source = opening ? folded : original;
+        line.textContent = source;
+        toggle.textContent = opening ? 'Unfold to original' : 'Fold into ?{…}';
+        const next = sourceLinks(source, name);
+        for (const [action, link] of addresses) {
+          const href = next.get(action);
+          link.hidden = !href;
+          if (href) link.href = href;
+          else link.removeAttribute('href');
+        }
+        scheduleReposition();
+      });
+      panel.appendChild(toggle);
+    }
+  }
+
+  return { panel, addresses, links, get source() { return source; } };
+}
+
+function buildMenuContent(target, semantic, frame, contract) {
   const fragment = document.createDocumentFragment();
   const header = document.createElement('header');
   const dismiss = document.createElement('button');
@@ -524,17 +613,22 @@ function buildMenuContent(target, semantic, frame) {
   header.className = 'spw-region-menu__header';
   titleGroup.className = 'spw-region-menu__title-group';
   title.className = 'spw-region-menu__title';
-  title.textContent = semantic.key || semantic.expression || readableTarget(target);
+  title.textContent = target.dataset.spwSemanticExpression
+    ? target.dataset.spwSigil || target.getAttribute('aria-label') || 'Read this expression'
+    : semantic.key || semantic.expression || readableTarget(target);
   chromeMeta.className = 'spw-region-menu__chrome-meta';
   chromeMeta.textContent = buildChromeMeta(target);
   dismiss.type = 'button';
   dismiss.className = 'spw-region-menu__dismiss';
   dismiss.dataset.spwRegionAction = 'dismiss';
   dismiss.textContent = 'close';
-  dismiss.addEventListener('click', () => closeMenu({ restoreFocus: false }));
+  dismiss.addEventListener('click', () => closeMenu());
   titleGroup.append(title, chromeMeta);
   header.append(titleGroup, dismiss);
   fragment.appendChild(header);
+
+  const reading = buildReading(target, semantic, frame, contract);
+  if (reading.panel) fragment.appendChild(reading.panel);
 
   const summary = document.createElement('p');
   summary.className = 'spw-region-menu__summary';
@@ -542,11 +636,11 @@ function buildMenuContent(target, semantic, frame) {
   summary.textContent = buildSummary(semantic, target, frame);
   fragment.appendChild(summary);
 
-  const contract = buildContract(target, semantic, frame);
-  if (contract.length) {
+  const rows = reading.panel ? contract.filter(([label]) => label !== 'Cue') : contract;
+  if (rows.length) {
     const list = document.createElement('dl');
     list.className = 'spw-region-menu__contract';
-    contract.forEach(([label, value]) => {
+    rows.forEach(([label, value]) => {
       const term = document.createElement('dt');
       term.textContent = label;
       const desc = document.createElement('dd');
@@ -613,10 +707,6 @@ function buildMenuContent(target, semantic, frame) {
     fragment.appendChild(list);
   }
 
-  const source = target.dataset.spwSemanticExpression || buildSeed(target, semantic, frame);
-  const parseHref = parserHref(source, `${normalizeToken(location.pathname || 'site') || 'site'}.spw`);
-  // The same source, carried to the peers; the region's id names it where a door has room.
-  const doors = new Map(ecosystemLinks(source, { name: target.id || frame?.id || '' }).map((door) => [door.job, door.href]));
   const doorLabel = (job) => ECOSYSTEM_JOBS[job].label;
   const actionGroups = [
     [
@@ -633,11 +723,11 @@ function buildMenuContent(target, semantic, frame) {
       'Carry',
       [
         ['capture', 'Save move', () => captureSpell(target, semantic)],
-        ['copy', 'Copy source', () => copySeed(target, semantic, frame)],
+        ['copy', 'Copy source', () => copySeed(target, reading.source)],
         // A link, not a handler: it opens the parser with this region's Spw, and can be copied or opened elsewhere.
-        ['parse', 'Read in the parser', parseHref],
-        ['canvas', doorLabel('canvas'), doors.get('canvas')],
-        ['build', doorLabel('build'), doors.get('build')],
+        ['parse', 'Read in the parser', reading.links.get('parse')],
+        ['canvas', doorLabel('canvas'), reading.links.get('canvas')],
+        ['build', doorLabel('build'), reading.links.get('build')],
       ],
     ],
     [
@@ -670,6 +760,7 @@ function buildMenuContent(target, semantic, frame) {
       // A string is an address: the item is a link a reader can also open elsewhere.
       const item = document.createElement(typeof handler === 'string' ? 'a' : 'button');
       if (typeof handler === 'string') {
+        reading.addresses.set(action, item);
         item.href = handler;
         // A peer (factshift.center, spw.quest) opens beside the page, as it does from the satchel.
         if (/^https:\/\//.test(handler)) {
@@ -684,7 +775,11 @@ function buildMenuContent(target, semantic, frame) {
       item.dataset.spwRegionAction = action;
       item.dataset.spwInteractionLane = lane;
       item.textContent = label;
-      group.appendChild(item);
+      if (reading.panel && (action === 'parse' || action === 'copy')) {
+        reading.panel.appendChild(item);
+      } else {
+        group.appendChild(item);
+      }
     });
 
     fragment.appendChild(group);
@@ -764,7 +859,8 @@ function resolveSemantic(target) {
 }
 
 function inferExpressionFromText(text) {
-  const cleaned = normalizeText(text).replace(/^(#>:|#:|#>|#|\^|~|\?|@|\*|>|<|\$|%|\.|!|&|=|\[|\{|\()/, '');
+  const value = normalizeText(text);
+  const cleaned = value.slice(extractOperatorPrefix(value).length);
   if (!cleaned) return '';
   if (/[\[{<]/.test(cleaned)) return cleaned;
   return cleaned.replace(/^"+|"+$/g, '');
@@ -946,15 +1042,14 @@ function toggleRegionMark(target) {
   });
 }
 
-async function copySeed(target, semantic, frame) {
-  const seed = buildSeed(target, semantic, frame);
-
+async function copySeed(target, seed) {
   try {
-    await navigator.clipboard?.writeText(seed);
+    if (!navigator.clipboard?.writeText) return window.prompt('Copy source', seed);
+    await navigator.clipboard.writeText(seed);
     writeDatasetValue(target, 'spwCopied', 'true');
     setTimeout(() => writeDatasetValue(target, 'spwCopied', null), 900);
   } catch {
-    window.prompt?.('Copy seed', seed);
+    window.prompt?.('Copy source', seed);
   }
 }
 
@@ -1098,8 +1193,9 @@ function closeMenu(options = {}) {
   writeDatasetValue(document.documentElement, 'spwRegionPreviewing', null);
   writeProjectionTier(document.documentElement, PROJECTION_TIERS.TRANSIENT, { spwRegionMenu: null });
   if (restoreFocus) {
-    activeTarget?.focus?.({ preventScroll: true });
+    returnFocus?.focus?.({ preventScroll: true });
   }
+  returnFocus = null;
   activeTarget = null;
 
   if (wasOpen) {
@@ -1115,7 +1211,7 @@ function closeMenu(options = {}) {
 
 function moveMenuFocus(menu, direction) {
   // Links are menu items too (Read in the parser), so arrows reach them.
-  const items = [...menu.querySelectorAll('button, a[role="menuitem"]')];
+  const items = [...menu.querySelectorAll('button, a[role="menuitem"][href]')];
   if (!items.length) return;
   const index = Math.max(0, items.indexOf(document.activeElement));
   const next = (index + direction + items.length) % items.length;

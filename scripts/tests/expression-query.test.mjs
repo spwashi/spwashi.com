@@ -85,6 +85,24 @@ test('a line keeps the order its author wrote its slots in', () => {
   assert.deepEqual(readSlotOrder('(look){stage}<learn>'), { sceneFirst: true, order: ['body', 'projection'] });
 });
 
+test('folded bodies, leading containers and terminal marks survive search', () => {
+  assert.equal(readExpressionSlots('?{?remember{rain}}').body, '?remember{rain}');
+  assert.equal(readExpressionSlots('[rain]hear').subject, 'hear');
+  assert.equal(readSlotOrder('<rain>listen').subjectLast, true);
+  assert.equal(readSlotOrder('listen<rain>').subjectLast, undefined);
+  const after = parseExpressionQuery('remember{rain}?');
+  assert.equal(after.postfix, '?');
+  assert.ok(scoreExpressionShape(shapeFromExpression('remember{rain}?'), after) > 0);
+  assert.equal(scoreExpressionShape(shapeFromExpression('?remember{rain}'), after), 0);
+});
+
+test('only separators outside a fold split its parts', () => {
+  const inner = 'rain{roof, leaves} ~ remember{"night, day"}';
+  assert.deepEqual(shapeFromExpression(`?{${inner}}`).parts, [inner]);
+  assert.deepEqual(shapeFromExpression('hear{rain{roof ~> leaves}, "night, day"}').parts,
+    ['rain{roof ~> leaves}', '"night, day"']);
+});
+
 test('tap, hold, and swipe name existing charge states', () => {
   assert.equal(GESTURE_CHARGE.tap, 'preview');
   assert.equal(GESTURE_CHARGE.hold, 'sustained');

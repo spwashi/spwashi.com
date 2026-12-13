@@ -56,10 +56,10 @@ export const BENCH = Object.freeze([
     title: "Inside inside",
     say: "A part can be a line of its own. The canvas nests its regions inside the part, in the part's place.",
     cases: [
-      { line: "kitchen{bread{flour, water}, soup{stock}}", presses: "two nested bodies side by side", look: "two regions inside the body, bread before soup", expect: { slots: rooms("subject", "body"), parts: 2 }, gap: "spw.quest stops at the nested brace and reads no body" },
-      { line: "house{kitchen{shelf{jar{salt}}}}", presses: "four deep", look: "regions within regions, each inside its part", expect: { slots: rooms("subject", "body"), parts: 1 }, gap: "spw.quest stops at the nested brace and reads no body" },
-      { line: "garden[care]{seed[slow]{root}<shoot>, water}", presses: "a part with rooms of its own", look: "the seed's lens, body and concept drawn inside the garden's body", expect: { slots: rooms("subject", "mode", "body"), parts: 2 }, gap: "spw.quest stops at the nested brace and reads no body" },
-      { line: "garden{seed, water.{deep}}", presses: "a nested body after a plain part", look: "seed first, then water with its body", expect: { slots: rooms("subject", "body"), parts: 2 }, gap: "spw.quest stops at the nested brace and reads no body" },
+      { line: "kitchen{bread{flour, water}, soup{stock}}", presses: "two nested bodies side by side", look: "two regions inside the body, bread before soup", expect: { slots: rooms("subject", "body"), parts: 2 } },
+      { line: "house{kitchen{shelf{jar{salt}}}}", presses: "four deep", look: "regions within regions, each inside its part", expect: { slots: rooms("subject", "body"), parts: 1 } },
+      { line: "garden[care]{seed[slow]{root}<shoot>, water}", presses: "a part with rooms of its own", look: "the seed's lens, body and concept drawn inside the garden's body", expect: { slots: rooms("subject", "mode", "body"), parts: 2 } },
+      { line: "garden{seed, water.{deep}}", presses: "a nested body after a plain part", look: "seed first, then water with its body", expect: { slots: rooms("subject", "body"), parts: 2 } },
     ],
   },
   {

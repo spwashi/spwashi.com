@@ -150,10 +150,18 @@ workbench_relation = "extension: positional grammar, voices and the original-set
       role: "residue"
       definition: "Operator after the named unit. Marks what the structure leaves behind after contact — commitment spent, lift completed, ground recovered."
       timing: "after exit — acted-through, settled, projected, or closed"
-      examples: #[`commit!`, `token^`, `frame.`, `scene_close)`, `behavior}`][reg=set]
+      examples: #[`commit!`, `token^`, `frame.`, `scene_close)`, `behavior}`, `remember{rain}?`][reg=set]
       runtime_attrs: #[`data-spw-sigil-position="postfix"`, `data-spw-operator-right-role`, `data-spw-phase-postfix`][reg=set]
       fixity: "tending"
     }[reg=facet]
+  }
+
+  reflection: {
+    fixity: "tending"
+    particle: "Move the mark. Compare ?remember{rain}, remember?{rain} and remember{rain}? by ear. Only the last puts the question after the whole body."
+    field: "The visible handle names its operator. Its data-spw-reading-cue invites a reading of the separate data-spw-semantic-expression."
+    crease: "Fold the exact source inside ?{…} for one menu visit. Copy and parser follow the preview. Unfold restores the source. The handle stays put."
+    boundary: "This is a site reading. The workbench owns the parse."
   }
 
   brace_coupling: {

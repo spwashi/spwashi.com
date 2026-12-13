@@ -155,6 +155,7 @@ function readShape(expression, tokens) {
     join: join.kind === 'none' ? body.kind : join.kind,
   };
   if (slots.scope) shape.scope = slots.scope;
+  if (slots.postfix) shape.postfix = slots.postfix;
   if (slots.charge.length) shape.charge = slots.charge;
   return shape;
 }

@@ -50,12 +50,16 @@ const parseSigilParts = (element, op) => {
   const sigil = readSigilText(element);
   if (!sigil || !op) return null;
 
-  const prefix = op.prefix || extractOperatorPrefix(sigil);
-  const rawName = prefix ? sigil.slice(prefix.length) : sigil;
+  const position = parseSigilPosition(sigil);
+  const prefix = extractOperatorPrefix(sigil) || position.operator?.prefix || '';
+  const rawName = position.position === 'postfix' && prefix
+    ? sigil.slice(0, -prefix.length)
+    : sigil.slice(prefix.length);
   const name = normalizeToken(stripSigilWrapper(rawName));
 
   return {
     sigil,
+    position,
     prefix,
     name,
     label: name ? `${op.label}: ${name.replace(/_/g, ' ')}` : op.label,
@@ -106,7 +110,7 @@ const applySigilParts = (element, op) => {
   writeIfChanged(element, 'spwSigilLabel', element.dataset.spwSigilLabel || parts.label);
   writeIfChanged(element, 'spwSigilRole', element.dataset.spwSigilRole || 'grammar');
 
-  const position = parseSigilPosition(parts.sigil);
+  const { position } = parts;
   if (position.position !== 'unknown') {
     writeIfChanged(element, 'spwSigilPosition', element.dataset.spwSigilPosition || position.position);
     writeIfChanged(element, 'spwFixityTier', element.dataset.spwFixityTier || position.fixity);
@@ -121,7 +125,7 @@ const applySigilParts = (element, op) => {
     writeIfChanged(element, 'spwAddressRole', element.dataset.spwAddressRole || 'identifier');
   }
 
-  if (!element.getAttribute('aria-label')) {
+  if (parts.prefix && !element.getAttribute('aria-label') && !element.getAttribute('aria-labelledby')) {
     element.setAttribute('aria-label', parts.label);
   }
 };
@@ -149,6 +153,10 @@ export function applyOperatorMetadata(element, op) {
   applySigilParts(element, op);
   applyOperatorGeometry(element, op);
 
+  if (!element.title && element.dataset.spwReadingCue) {
+    const shortcut = element.getAttribute('aria-keyshortcuts');
+    element.title = [element.dataset.spwReadingCue, shortcut].filter(Boolean).join(' · ');
+  }
   if (!element.title) {
     element.title = element.dataset.spwSigilLabel
       ? `${element.dataset.spwSigilLabel} — ${op.interaction}`

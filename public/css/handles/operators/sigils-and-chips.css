@@ -108,11 +108,56 @@
    bundle carries position for atoms, data-spw-sigil-position for sigils. */
 :where([data-spw-sigil-position="prefix"], [data-spw-op~="position:prefix"]) {
   border-inline-start-width: 2px;
+  --sigil-flow: to right;
+}
+
+:where([data-spw-sigil-position="postfix"], [data-spw-op~="position:postfix"]) {
+  border-inline-end-width: 2px;
+  --sigil-flow: to left;
+}
+
+:where([data-spw-sigil-position="prefix"], [data-spw-sigil-position="postfix"],
+       [data-spw-op~="position:prefix"], [data-spw-op~="position:postfix"]) {
   background-image: linear-gradient(
-    to right,
+    var(--sigil-flow),
     color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent),
     transparent 38%
   );
+}
+
+/* In a fused chip the mark is the particle. Attention reaches the operand
+   along the baseline, without moving the text or depending on color. */
+:where(.spw-chip:is(:hover, :focus-visible, [data-spw-region-menu-target])) > .spw-operand {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--active-op-color, currentColor);
+}
+
+:where(.frame-sigil[data-spw-reading-cue][aria-keyshortcuts]) {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.24em;
+}
+
+.spw-region-question {
+  flex: none;
+  justify-self: start;
+  min-block-size: var(--touch-target-compact, 2.15rem);
+  padding-inline: 0.6rem;
+  border: 1px dotted currentColor;
+  border-radius: var(--shape-control, 0.5rem);
+  color: var(--op-probe-color, var(--ink));
+  background: var(--paper);
+  font: 700 0.88rem var(--grammar-mono-font);
+  cursor: pointer;
+}
+
+.spw-region-question:is(:hover, :focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.site-footer__brand + .spw-region-question {
+  justify-self: center;
 }
 
 /* Infix restyles a border the host already draws; it never draws one.
@@ -123,15 +168,6 @@
 :where([data-spw-sigil-position="infix"]) {
   border-style: dashed;
   border-color: color-mix(in srgb, currentColor 22%, transparent);
-}
-
-:where([data-spw-sigil-position="postfix"], [data-spw-op~="position:postfix"]) {
-  border-inline-end-width: 2px;
-  background-image: linear-gradient(
-    to left,
-    color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent),
-    transparent 38%
-  );
 }
 
 /* ── Operational disposition physics ──────────────────────────────────────

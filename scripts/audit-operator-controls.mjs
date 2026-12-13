@@ -130,8 +130,9 @@ function readRoute(file) {
     /* A composite control keeps its sigil in a child element and follows it
        with prose (a tab, a card link). The chip grammar is not asked of it;
        the host still carries the operator its sigil names. */
-    const sigilChild = /^\s*<(span|strong|b|i|code)\b[^>]*>\s*(#>|#|\.|\^|~|\?|@|\*|&|=|\$|%|!|>|<|&gt;|&lt;)+\s*<\/\1>/.test(inner);
-    const composite = sigilChild && /<\/(span|strong|b|i|code)>\s*\S/.test(inner);
+    const child = inner.match(/^\s*<(span|strong|b|i|code)\b[^>]*>([^<]*)<\/\1>\s*\S/);
+    const glyph = child && decodeEntities(child[2]).trim();
+    const composite = glyph && glyph.match(OPERATOR_PREFIX_RE)?.[0] === glyph;
     const isControl = control && (CONTROL_CLASS_RE.test(attribute(attrs, 'class') || '') || authored !== null);
     if (!isControl && authored === null) return;
 

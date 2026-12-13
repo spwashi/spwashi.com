@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import worker from '../src/index.js';
+import { pivotsOf } from '../src/pivot.js';
 import { ROUTE_KIND_LIMIT, SPECIMENS, compareSpecimens, findSpecimens, readQuery, specimenById } from '../src/specimens.js';
 import { SPW_EXPRESSION_MANIFEST } from '../../../public/js/generated/spw-expressions.js';
 import { BASE_SECURITY } from '../../lib/shell.js';
@@ -81,6 +82,19 @@ test('every expression the routes carry is on the shelf\'s search, at the sectio
   assert.match(shelf, /href="https:\/\/spwashi\.com\/tools\/spw-parser\/\?spw_sample=contract#literal-parser">Parser<\/a>/);
 });
 
+test('the question moves between edges, and a pivot of the body leaves it in place', () => {
+  const before = '?remember{rain}';
+  const after = 'remember{rain}?';
+  assert.ok(pivotsOf(before).some(({ line }) => line === after));
+  assert.ok(pivotsOf(after).some(({ line }) => line === before));
+  const swaps = pivotsOf(after).filter(({ slot, kind }) => slot === 'body' && kind === 'swap');
+  assert.ok(swaps.length && swaps.every(({ line }) => line.endsWith('}?')));
+  const found = findSpecimens(readQuery(after)).map(({ line }) => line);
+  assert.ok(found.includes(after) && !found.includes(before));
+  assert.equal(specimenById('h-three_deep').reading.slots.body, 'c[d]{e[f]{g}}');
+  assert.equal(specimenById('h-one_deep').reading.part, undefined);
+});
+
 test('a search names the slots it knows; every slot it names must hold', async () => {
   const lines = (q) => findSpecimens(readQuery(q)).map(({ line }) => line);
   assert.ok(lines('medium[*]').every((line) => /^medium\[[^\]]+\]/.test(line)));
@@ -122,8 +136,8 @@ test('two lines read side by side: the ground they share, then the slot where th
   // The rest of the shelf now offers itself as b.
   assert.match(page, /href="\/specimens\?a=h-prefixed_compound&amp;b=h-triple#compare">Compare with this<\/a>/);
   // A line the slot reader takes in part says so, and so does the comparison.
-  const partial = await text('/specimens?a=h-three_deep&b=h-one_deep');
-  assert.match(partial, /The slot reader takes part of <code>three_deep<\/code> and <code>one_deep<\/code>/);
+  const partial = await text('/specimens?a=h-triple&b=h-mixed');
+  assert.match(partial, /The slot reader takes part of <code>triple<\/code> and <code>mixed<\/code>/);
   // Holding one line asks for a second; unknown lines and files are not held.
   assert.match(await text('/specimens?a=h-capsule'), /Held: <code>capsule<\/code>\. Choose a second line below/);
   for (const path of ['/specimens?a=nope&b=h-capsule', '/specimens?a=g-contract', '/specimens?b=h-capsule']) {

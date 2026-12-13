@@ -36,14 +36,17 @@ function hydrateHost(host) {
   const operand = document.createElement('span');
   operand.className = 'spw-operand';
 
+  // Preserve indentation outside the painted mark, even on multiline chips.
+  const start = split.position === 'postfix'
+    ? raw.trimEnd().length - split.prefix.length
+    : raw.length - raw.trimStart().length;
+  sigil.textContent = raw.slice(start, start + split.prefix.length);
   if (split.position === 'postfix') {
-    operand.textContent = raw.slice(0, raw.length - split.prefix.length);
-    sigil.textContent = raw.slice(raw.length - split.prefix.length);
-    host.replaceChildren(operand, sigil);
+    operand.textContent = raw.slice(0, start);
+    host.replaceChildren(operand, sigil, raw.slice(start + split.prefix.length));
   } else {
-    sigil.textContent = raw.slice(0, split.prefix.length);
-    operand.textContent = raw.slice(split.prefix.length);
-    host.replaceChildren(sigil, operand);
+    operand.textContent = raw.slice(start + split.prefix.length);
+    host.replaceChildren(raw.slice(0, start), sigil, operand);
   }
 
   /* Merge bundles: authored axes (e.g. flavor:stream) win; hydration adds

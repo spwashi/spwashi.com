@@ -78,6 +78,21 @@ test('annotation preserves authored values and empty fallback semantics, then st
   assert.equal(delimiter.writes, 0);
 }));
 
+test('a literal label keeps its first letter and a trailing mark keeps its position', () => environment(() => {
+  const label = new Element();
+  label.textContent = 'Listen';
+  applyOperatorMetadata(label, detectOperator('!'));
+  assert.equal(label.dataset.spwSigilName, 'listen');
+  assert.equal(label.getAttribute('aria-label'), null);
+  const question = new Element();
+  question.textContent = 'remember{rain}?';
+  question.setAttribute('aria-labelledby', 'question');
+  applyOperatorMetadata(question, detectOperator('?'));
+  assert.equal(question.dataset.spwSigilPosition, 'postfix');
+  assert.equal(question.dataset.spwSigilPrefix, '?');
+  assert.equal(question.getAttribute('aria-label'), null);
+}));
+
 test('default added-match observers retain one argument-free callback per frame', () => environment(({ deliver, flush }) => {
   const root = new Element(null, false), node = new Element(root);
   const calls = [];

@@ -13,7 +13,7 @@ export { SPECIMENS };
 export const readingOfSpecimen = (specimen) => specimen.reading;
 
 /** The slots in the order a line is read, as spw:routes --diff names them; a joined line adds how and to what. */
-export const SLOT_ORDER = Object.freeze(["subject", "mode", "body", "projection", "scope", "charge", "join", "with"]);
+export const SLOT_ORDER = Object.freeze(["subject", "mode", "body", "projection", "scope", "charge", "postfix", "join", "with"]);
 const SLOT_WORDS = Object.freeze({
   subject: "the word",
   mode: "[the lens]",
@@ -21,6 +21,7 @@ const SLOT_WORDS = Object.freeze({
   projection: "<where it goes>",
   scope: "(the scene)",
   charge: "the charge in front",
+  postfix: "the mark after the body",
   join: "how it joins",
   with: "what it joins",
 });
@@ -111,6 +112,7 @@ export function readQuery(raw) {
 function sideMatches(shape, query) {
   const slot = (value, wanted) => (wanted && wanted !== "*" ? startsWith(value, wanted) || startsWith(bare(value), wanted) : Boolean(value));
   if (query.charge.length && !query.charge.every((charge) => (shape.charge || []).includes(charge))) return false;
+  if (query.postfix && shape.postfix !== query.postfix) return false;
   if (!query.wrapped) return query.freeTokens.every((token) => wordsOf(shape).some((word) => startsWith(word, token)));
   if (query.subject && !slot(shape.subject, query.subject)) return false;
   if (query.hasModeSlot && !slot(shape.mode, query.mode)) return false;

@@ -13,7 +13,13 @@ import {
 } from '../../public/js/kernel/operator-detection.js';
 import { OPERATOR_INFO } from '../../public/js/runtime/experiential/operator-info.js';
 import { OPERATOR_OPTIONS } from '../../public/js/modules/profile/builder.js';
-import { COMPOSITE_OPERATOR_PREFIXES, SPW_OPERATOR_THRESHOLD_SEQUENCE } from '../../public/js/kernel/shared.js';
+import {
+  COMPOSITE_OPERATOR_PREFIXES,
+  SPW_OPERATOR_THRESHOLD_SEQUENCE,
+  splitOperatorExpression,
+} from '../../public/js/kernel/shared.js';
+import { questionForm } from '../../public/js/runtime/regions/region-menu.js';
+import { PARSER_LINK_MAX_SOURCE } from '../../public/js/kernel/parser-link.js';
 import { scanSpwExpression } from '../../public/js/semantic/spw-expression-geometry.js';
 
 test('experiential operator info names every key the way the canon does', () => {
@@ -28,8 +34,30 @@ test('experiential operator info names every key the way the canon does', () => 
     assert.equal(info.type, canon.type, key);
     assert.equal(info.label, canon.label, key);
     assert.ok(info.intent && info.wonder, key);
+    assert.match(info.question, /\?$/, key);
   }
   assert.equal(OPERATOR_INFO.$.type, 'substrate');
+});
+
+test('a question can lead a word or follow a whole body', () => {
+  assert.equal(splitOperatorExpression('?remember{rain}').position, 'prefix');
+  assert.equal(splitOperatorExpression('remember?{rain}').position, 'infix');
+  assert.deepEqual(splitOperatorExpression(' remember{rain}? '), {
+    operator: 'wonder', prefix: '?', position: 'postfix', operand: 'remember{rain}',
+  });
+  assert.equal(splitOperatorExpression('story.rain!').operand, 'story.rain');
+  for (const text of ['story.rain', 'Do you remember?', 'wait...', 'rain#']) {
+    assert.equal(splitOperatorExpression(text).prefix, '', text);
+  }
+});
+
+test('a fold keeps the literal source inside one balanced, shareable question', () => {
+  for (const source of ['?remember{rain}', 'remember{rain}?', '?{?remember{rain}}', '#>name{ a,  b }']) {
+    assert.equal(questionForm(source), `?{${source}}`);
+  }
+  for (const source of [undefined, '', 'listen{', 'listen}', 'rain # comment', 'a\nb', 'a'.repeat(PARSER_LINK_MAX_SOURCE)]) {
+    assert.equal(questionForm(source), null);
+  }
 });
 
 test('profile operator options take each sigil name from the canon', () => {

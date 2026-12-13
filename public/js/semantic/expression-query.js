@@ -139,36 +139,41 @@ export function expressionLayers(shape = {}) {
  * charge is a leading valence chain. scope is a scene, before the subject or after the body.
  * A capsule after the scene stays the projection.
  */
-export function readExpressionSlots(expression = '') {
+function readSlotLayout(expression) {
   const raw = trim(expression);
-  const match = raw.match(EXPRESSION_LEAD);
-  if (!match) {
-    return { charge: [], scope: '', subject: raw, mode: '', body: '', projection: '' };
-  }
-  const charge = match[1] ? match[1].split('.').filter(Boolean) : [];
-  const leadingScope = trim(match[2]);
-  const { found } = readContainers(raw.slice(match[0].length));
+  const [lead, charge, scene, word] = raw.match(EXPRESSION_LEAD);
+  const rest = raw.slice(lead.length);
+  const { found, order, end } = readContainers(rest, { balanced: true });
+  // Read the outer wall once. Keep a nested expression inside its body and
+  // distinguish [rain]hear from hear[rain], and hear{rain}? from hear?{rain}.
+  const tail = trim(rest.slice(end));
+  const subjectLast = !trim(word) && order.length > 0 && /^[A-Za-z_][\w.-]*$/.test(tail);
+  const postfix = order.length && tail.length === 1 && tail !== '#' && LEADING_PARTICLE_RE.test(tail);
   return {
-    charge,
-    scope: trim(found.scope) || leadingScope,
-    subject: trim(match[3]),
-    mode: trim(found.mode),
-    body: found.body || '',
-    projection: trim(found.projection),
+    slots: {
+      charge: charge ? charge.split('.') : [],
+      scope: trim(found.scope) || trim(scene),
+      subject: subjectLast ? tail : trim(word),
+      mode: trim(found.mode),
+      body: found.body || '',
+      projection: trim(found.projection),
+      ...(postfix ? { postfix: tail } : {}),
+    },
+    layout: {
+      sceneFirst: Boolean(trim(scene)) && !order.includes('scope'),
+      order,
+      ...(subjectLast ? { subjectLast: true } : {}),
+    },
   };
 }
 
-/**
- * Where a line keeps its slots: whether its scene leads the word, and the brace
- * pairs after the word in the order written. A line written back in this order
- * reads as its author wrote it.
- */
+export function readExpressionSlots(expression = '') {
+  return readSlotLayout(expression).slots;
+}
+
+/** Keep the word and the containers in their authored order on a round trip. */
 export function readSlotOrder(expression = '') {
-  const raw = trim(expression);
-  const match = raw.match(EXPRESSION_LEAD);
-  if (!match) return { sceneFirst: false, order: [] };
-  const { order } = readContainers(raw.slice(match[0].length));
-  return { sceneFirst: Boolean(trim(match[2])) && !order.includes('scope'), order };
+  return readSlotLayout(expression).layout;
 }
 
 const BRACED_CRAWL = /^(?:\{[^{}]+\}\s*\.\s*)+\{[^{}]+\}$/;
@@ -239,6 +244,7 @@ export function parseExpressionQuery(query = '') {
   const join = body.value ? readBodyJoins(body.value) : { kind: JOIN_KINDS.none, parts: [] };
   const parts = join.parts;
   const wrapped = mode.present || body.present || projection.present;
+  const postfix = wrapped ? readExpressionSlots(raw).postfix : '';
   const freeTokens = wrapped
     ? []
     : raw
@@ -254,6 +260,7 @@ export function parseExpressionQuery(query = '') {
     personaTarget,
     perspective: perspective || Boolean(particleMatch?.[1]?.includes('@')),
     operator: particleMatch?.[1] || (perspective ? '@' : ''),
+    ...(postfix ? { postfix } : {}),
     charge,
     mode: mode.value,
     hasModeSlot: mode.present,
@@ -271,7 +278,8 @@ export function parseExpressionQuery(query = '') {
 
 export function scoreExpressionShape(shape = {}, queryShape = {}) {
   if (!shape || !queryShape) return 0;
-  let hits = 0;
+  if (queryShape.postfix && shape.postfix !== queryShape.postfix) return 0;
+  let hits = queryShape.postfix ? 1 : 0;
 
   const parsedSubject = parseSubjectPersona(shape.subject || '');
   if (queryShape.subject && prefixOrEqual(shape.subject, queryShape.subject)) hits += 4;
@@ -314,17 +322,43 @@ export function scoreExpressionShape(shape = {}, queryShape = {}) {
   return hits;
 }
 
+// Preserve offsets while hiding separators inside a nested line or quotation.
+// The slices below always come from the source, including its inner punctuation.
+function outerJoins(raw) {
+  if (!/[{[(<"'\x60]/.test(raw)) return raw;
+  const visible = raw.split('');
+  const stack = [];
+  let quote = '';
+  for (let i = 0; i < raw.length; i += 1) {
+    const ch = raw[i];
+    if (quote) {
+      visible[i] = '_';
+      if (ch === '\\' && i + 1 < raw.length) visible[++i] = '_';
+      else if (ch === quote) quote = '';
+      continue;
+    }
+    if (QUOTES.has(ch)) quote = ch;
+    else if (CONTAINER_CLOSE[ch]) stack.push(CONTAINER_CLOSE[ch]);
+    else if (ch === stack.at(-1) && !(ch === '>' && raw[i - 1] === '~')) stack.pop();
+    if (stack.length) visible[i] = '_';
+  }
+  return visible.join('');
+}
+
 export function readBodyJoins(body = '') {
   const raw = trim(body);
   if (!raw) return { kind: JOIN_KINDS.none, parts: [] };
-  if (raw.includes('~>')) {
-    return { kind: JOIN_KINDS.project, parts: raw.split(/\s*~>\s*/).map(trim).filter(Boolean) };
-  }
-  if (raw.includes(';')) {
-    return { kind: JOIN_KINDS.ordinal, parts: raw.split(';').map(trim).filter(Boolean) };
-  }
-  if (raw.includes(',')) {
-    return { kind: JOIN_KINDS.common, parts: raw.split(',').map(trim).filter(Boolean) };
+  const visible = outerJoins(raw);
+  for (const [mark, kind] of [['~>', JOIN_KINDS.project], [';', JOIN_KINDS.ordinal], [',', JOIN_KINDS.common]]) {
+    if (!visible.includes(mark)) continue;
+    let start = 0;
+    const parts = [];
+    for (let at = visible.indexOf(mark); at >= 0; at = visible.indexOf(mark, start)) {
+      parts.push(trim(raw.slice(start, at)));
+      start = at + mark.length;
+    }
+    parts.push(trim(raw.slice(start)));
+    return { kind, parts: parts.filter(Boolean) };
   }
   if (TIGHT_IDENT.test(raw)) {
     return { kind: JOIN_KINDS.ident, parts: raw.split('.').map(trim).filter(Boolean) };
@@ -396,7 +430,7 @@ export function readJoinChain(source = '') {
   if (raw.includes('~>') && !raw.includes('{')) {
     return { kind: JOIN_KINDS.project, parts: raw.split(/\s*~>\s*/).map(trim).filter(Boolean), raw };
   }
-  const body = captureGroup(raw, '{', '}');
+  const body = captureGroup(raw, '{', '}', { balanced: true });
   if (body.present) {
     const inner = readBodyJoins(body.value);
     return { ...inner, raw };
@@ -416,9 +450,11 @@ export function readJoinChain(source = '') {
  */
 export function readCompoundJoin(expression = '') {
   const raw = trim(expression);
-  const match = raw.match(COMPOUND_JOIN);
+  const match = outerJoins(raw).match(COMPOUND_JOIN);
   if (!match) return null;
-  const [, left, operator, right] = match;
+  const left = raw.slice(0, match[1].length);
+  const operator = match[2];
+  const right = raw.slice(-match[3].length);
   if (!trim(left) || !trim(right)) return null;
   return {
     operator,
@@ -450,6 +486,7 @@ export function shapeFromExpression(expression = '') {
     : body.parts;
   return {
     subject: slots.subject,
+    ...(slots.postfix ? { postfix: slots.postfix } : {}),
     mode: slots.mode,
     parts,
     projection: slots.projection,

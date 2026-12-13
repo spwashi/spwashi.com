@@ -70,7 +70,7 @@
   max-inline-size: 100%;
 }
 
-:where([data-spw-floating-chrome="true"]) :where(button, a, [role="button"], label, summary) {
+:where([data-spw-floating-chrome="true"]:not(.spw-region-menu)) :where(button, a, [role="button"], label, summary) {
   min-inline-size: max-content;
   overflow-wrap: normal;
   text-wrap: nowrap;
@@ -347,10 +347,24 @@ html[data-spw-satchel-summon="rail"] :where([data-spw-floating-chrome="true"][da
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"]) {
   position: fixed;
-  inset: auto;
   margin: 0;
   pointer-events: none;
   visibility: hidden;
+}
+
+:where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"]:not([data-spw-popup-placement="sheet"])) {
+  inset: auto;
+}
+
+/* A sheet already has viewport insets. Keep long readings above the dock
+   and keep the text underneath from showing through the source. */
+.spw-region-menu {
+  background-color: var(--paper, #f5efe4);
+}
+
+.spw-region-menu[data-spw-popup-placement="sheet"] {
+  max-inline-size: min(26rem, calc(100vw - 1.5rem));
+  margin-inline: auto;
 }
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"].is-visible) {

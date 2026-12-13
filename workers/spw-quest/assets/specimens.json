@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1172,
+  "count": 1219,
   "specimens": [
     {
       "id": "h-capsule",
@@ -461,6 +461,11 @@
       "line": "#>home_frame{ software, art, spw }<atlas>"
     },
     {
+      "id": "r-a0914a41",
+      "source": "routes",
+      "line": "#>spwashi{software, art}"
+    },
+    {
       "id": "r-031797c0",
       "source": "routes",
       "line": "^systems{ grammar, parsers, components }<inspect>"
@@ -804,6 +809,11 @@
       "id": "r-747f736d",
       "source": "routes",
       "line": "@hospitality(table){ recipe; venue; learning }"
+    },
+    {
+      "id": "r-f9fd4f1b",
+      "source": "routes",
+      "line": "@maker{software, art}"
     },
     {
       "id": "r-2ae9fb32",
@@ -1346,6 +1356,16 @@
       "line": "blog[hook]{kernel.fragments}<editorial>"
     },
     {
+      "id": "r-edd0b962",
+      "source": "routes",
+      "line": "read(entry)<reply>"
+    },
+    {
+      "id": "r-8dd595db",
+      "source": "routes",
+      "line": "^evidence{claim, trace}"
+    },
+    {
       "id": "r-41a9d21f",
       "source": "routes",
       "line": "card[ask]{need,deadline,budget}"
@@ -1386,6 +1406,11 @@
       "line": "?unsure[notice]<myself>"
     },
     {
+      "id": "r-8e66e93e",
+      "source": "routes",
+      "line": "care(listening){ask ~> wait}"
+    },
+    {
       "id": "r-548ebdf5",
       "source": "routes",
       "line": "care[handle]{choose.fill.say.type}<form>"
@@ -1411,6 +1436,16 @@
       "line": "contact[inquiry]{name.context.need.constraint}"
     },
     {
+      "id": "r-214a4f00",
+      "source": "routes",
+      "line": "message(draft)<reply>"
+    },
+    {
+      "id": "r-e3618b77",
+      "source": "routes",
+      "line": "&handoff{offer, need}"
+    },
+    {
       "id": "r-7a382488",
       "source": "routes",
       "line": "coordination[hook]{roles}<loop>"
@@ -1434,6 +1469,11 @@
       "id": "r-c25ceab8",
       "source": "routes",
       "line": "curriculum[overnight]{expect.check}(question)<note>"
+    },
+    {
+      "id": "r-0f110972",
+      "source": "routes",
+      "line": "learn[practice]{try ~> explain}"
     },
     {
       "id": "r-8ec099cb",
@@ -1529,6 +1569,11 @@
       "id": "r-5c1b3747",
       "source": "routes",
       "line": "service[component]{test.in.company}"
+    },
+    {
+      "id": "r-b4478ee6",
+      "source": "routes",
+      "line": "shape[contrast]{ink, space}"
     },
     {
       "id": "r-b21c735e",
@@ -2111,6 +2156,11 @@
       "line": "website[instrument]{thresholds,structure,navigation,interaction}"
     },
     {
+      "id": "r-fd43cd61",
+      "source": "routes",
+      "line": "(gathering)remember{ritual}"
+    },
+    {
       "id": "r-fc9e0e93",
       "source": "routes",
       "line": "holiday[threshold]{table;toast;name}<meaning>"
@@ -2149,6 +2199,11 @@
       "id": "r-68adcb5a",
       "source": "routes",
       "line": "way[regard]{appear.affirm.stay.learn}(costuming)<perspective>"
+    },
+    {
+      "id": "r-696096ae",
+      "source": "routes",
+      "line": "belong{give, receive}"
     },
     {
       "id": "r-53959e13",
@@ -2206,6 +2261,11 @@
       "line": "membership[return]{depth.loop.evidence}"
     },
     {
+      "id": "r-73989fe6",
+      "source": "routes",
+      "line": "year(threshold){keep, release}"
+    },
+    {
       "id": "r-66f3a470",
       "source": "routes",
       "line": "!dispatch(dec_12){ physics; light; depth; marks }<now>"
@@ -2241,6 +2301,11 @@
       "line": "home{ hook; doors } ~ now{ receipt; close }"
     },
     {
+      "id": "r-1f9639d7",
+      "source": "routes",
+      "line": "now{making, waiting}"
+    },
+    {
       "id": "r-a6a3e75c",
       "source": "routes",
       "line": "practice{ math, art ~> language }<trace>"
@@ -2269,6 +2334,11 @@
       "id": "r-f932fdbb",
       "source": "routes",
       "line": "document[spw]{parse.room.export}<local>"
+    },
+    {
+      "id": "r-9fd566c4",
+      "source": "routes",
+      "line": "read[source]{mark, context}"
     },
     {
       "id": "r-2c934199",
@@ -2314,6 +2384,11 @@
       "id": "r-c3cc5fe6",
       "source": "routes",
       "line": "pantry[scene]{resource.choice}"
+    },
+    {
+      "id": "r-a6921f50",
+      "source": "routes",
+      "line": "play[again]{rule ~> surprise}"
     },
     {
       "id": "r-2786244b",
@@ -2756,6 +2831,16 @@
       "line": "world[late_summer]{season}"
     },
     {
+      "id": "r-4fa3e9a1",
+      "source": "routes",
+      "line": "trace[local]{keep, forget}"
+    },
+    {
+      "id": "r-62c7fdae",
+      "source": "routes",
+      "line": "^project{question, prototype}"
+    },
+    {
       "id": "r-db8311f9",
       "source": "routes",
       "line": "projects[lineage]{tag.fit.learner}<record>"
@@ -2829,6 +2914,11 @@
       "id": "r-986baaa7",
       "source": "routes",
       "line": "quest[invitation]{mark.braces}<door>"
+    },
+    {
+      "id": "r-4328f671",
+      "source": "routes",
+      "line": "remember{rain}?"
     },
     {
       "id": "r-92d446aa",
@@ -3386,6 +3476,11 @@
       "line": "succotash[late_summer]{corn}"
     },
     {
+      "id": "r-6c2ec38f",
+      "source": "routes",
+      "line": "taste{before ~> after}"
+    },
+    {
       "id": "r-95aebefc",
       "source": "routes",
       "line": "technique[action]{transform.threshold}"
@@ -3441,6 +3536,11 @@
       "line": "reduction[essence]{expertise.domain}"
     },
     {
+      "id": "r-c37052e7",
+      "source": "routes",
+      "line": "?claim{evidence, doubt}"
+    },
+    {
       "id": "r-8fc773f4",
       "source": "routes",
       "line": "research[claim]{relation;condition;consequence}<receipt>"
@@ -3449,6 +3549,11 @@
       "id": "r-fc3e39bb",
       "source": "routes",
       "line": "research[decide]{ladder.signal.record}"
+    },
+    {
+      "id": "r-b530bd29",
+      "source": "routes",
+      "line": "(table)story{choice ~> consequence}"
     },
     {
       "id": "r-173f1b36",
@@ -3484,6 +3589,11 @@
       "id": "r-b6df38c2",
       "source": "routes",
       "line": "services[bundle]{record.since}"
+    },
+    {
+      "id": "r-212e475a",
+      "source": "routes",
+      "line": "work[scope]{need ~> proof}"
     },
     {
       "id": "r-acc885de",
@@ -3686,6 +3796,16 @@
       "line": "variant[ref]{companion.actions}"
     },
     {
+      "id": "r-275311f4",
+      "source": "routes",
+      "line": "view[reading]{type, motion}"
+    },
+    {
+      "id": "r-616759f0",
+      "source": "routes",
+      "line": "(live)share{gesture, reply}"
+    },
+    {
       "id": "r-e1a9fb1e",
       "source": "routes",
       "line": "tiktok[fan]{heart_me.remember}(live)<team>"
@@ -3714,6 +3834,11 @@
       "id": "r-adb6a336",
       "source": "routes",
       "line": "^software(learning){ parser, tokens, ast }"
+    },
+    {
+      "id": "r-006ee8ec",
+      "source": "routes",
+      "line": "^tool{input ~> result}"
     },
     {
       "id": "r-8b4ad0ae",
@@ -4019,6 +4144,11 @@
       "id": "r-b8a589d2",
       "source": "routes",
       "line": "time[schedulers]{multitasking.queues.eventloop}"
+    },
+    {
+      "id": "r-f106aff4",
+      "source": "routes",
+      "line": "topic{question ~> connection}"
     },
     {
       "id": "r-ac1dffee",
@@ -5506,6 +5636,11 @@
       "line": "pretext[orientation]{open.sit}"
     },
     {
+      "id": "r-261fd8c8",
+      "source": "routes",
+      "line": "?{?remember{rain}}"
+    },
+    {
       "id": "r-ddbfe0a1",
       "source": "routes",
       "line": "beans[form]{wrap.edge}"
@@ -5704,6 +5839,106 @@
       "id": "r-7dd34ba1",
       "source": "routes",
       "line": "workshop[practice]{mill}"
+    },
+    {
+      "id": "r-509a0120",
+      "source": "routes",
+      "line": "!{~decide}"
+    },
+    {
+      "id": "r-d23de411",
+      "source": "routes",
+      "line": ".roof{rain}"
+    },
+    {
+      "id": "r-30668f72",
+      "source": "routes",
+      "line": "=weather{rain}"
+    },
+    {
+      "id": "r-672d351e",
+      "source": "routes",
+      "line": "<rain>listen"
+    },
+    {
+      "id": "r-711b94bd",
+      "source": "routes",
+      "line": "{listen ~> remember}"
+    },
+    {
+      "id": "r-6e51f3bc",
+      "source": "routes",
+      "line": "#>roof{rain}"
+    },
+    {
+      "id": "r-b46c9414",
+      "source": "routes",
+      "line": "#:weather"
+    },
+    {
+      "id": "r-318e40a3",
+      "source": "routes",
+      "line": "&sound{rain, applause}"
+    },
+    {
+      "id": "r-12917911",
+      "source": "routes",
+      "line": "$?remember{rain}"
+    },
+    {
+      "id": "r-fe683773",
+      "source": "routes",
+      "line": "[rain]hear"
+    },
+    {
+      "id": "r-151cd560",
+      "source": "routes",
+      "line": "%rain[hour]{drops}"
+    },
+    {
+      "id": "r-bdffeb4b",
+      "source": "routes",
+      "line": "^{@{?remember{rain}}}"
+    },
+    {
+      "id": "r-0f387a3a",
+      "source": "routes",
+      "line": "!listen(roof)"
+    },
+    {
+      "id": "r-c969f7ab",
+      "source": "routes",
+      "line": "?remember{rain}"
+    },
+    {
+      "id": "r-e370709c",
+      "source": "routes",
+      "line": "~{!decide}"
+    },
+    {
+      "id": "r-9dc2496c",
+      "source": "routes",
+      "line": "(rain)hear"
+    },
+    {
+      "id": "r-4d93d376",
+      "source": "routes",
+      "line": "*sound{rain, train}"
+    },
+    {
+      "id": "r-746e74ad",
+      "source": "routes",
+      "line": "hear<rain>"
+    },
+    {
+      "id": "r-582e71f1",
+      "source": "routes",
+      "line": "#echo{rain}"
+    },
+    {
+      "id": "r-d522c231",
+      "source": "routes",
+      "line": "(town)walk{corner ~> meeting}"
     },
     {
       "id": "r-40539866",

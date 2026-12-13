@@ -4,28 +4,9 @@
  */
 
 import { isNavigationChrome } from '/public/js/kernel/navigation-chrome.js';
+import { detectOperatorFromElement } from '/public/js/kernel/operator-detection.js';
 import { OPERATOR_INFO } from './operator-info.js';
 import { FRAME_SELECTOR } from '/public/js/kernel/dom-contracts.js';
-
-function extractSigil(target) {
-  const text =
-    target.dataset.spwSigil
-    || target.textContent
-    || '';
-
-  const match = text.trim().match(/^(#>|#:|\.|\^|~|\?|@|\*|&|=|\$|%|!|>)/);
-  return match?.[0] || '';
-}
-
-function inferOperatorInfoFromText(target) {
-  const explicit = target.dataset.spwOperator || target.closest('[data-spw-operator]')?.dataset.spwOperator || '';
-  if (explicit && OPERATOR_INFO[explicit]) {
-    return OPERATOR_INFO[explicit];
-  }
-
-  const sigil = extractSigil(target);
-  return OPERATOR_INFO[sigil] || null;
-}
 
 function inferTargetKind(target) {
   if (target.matches('.frame-sigil')) return 'frame-sigil';
@@ -38,8 +19,6 @@ function inferTargetKind(target) {
 }
 
 function inferWonder(target) {
-  const opInfo = inferOperatorInfoFromText(target);
-  if (opInfo?.wonder) return opInfo.wonder;
   if (target.matches('.spw-delimiter')) return 'orientation';
   if (target.matches('.spw-chip')) return 'inquiry';
   if (target.matches('.frame-sigil, .frame-card-sigil')) return 'memory';
@@ -56,7 +35,7 @@ function inferContext(target) {
   );
 }
 
-function normalizeAffordances(detailAffordances, target) {
+function normalizeAffordances(detailAffordances, target, opInfo) {
   if (Array.isArray(detailAffordances) && detailAffordances.length) {
     return detailAffordances;
   }
@@ -65,10 +44,9 @@ function normalizeAffordances(detailAffordances, target) {
   if (attrs) return attrs.split(/\s+/).filter(Boolean);
 
   const out = [];
-  const opInfo = inferOperatorInfoFromText(target);
   if (target.matches('a[href], .spw-chip[href], .frame-sigil[href]')) out.push('navigate');
-  if (opInfo?.type === 'probe') out.push('explore');
-  if (opInfo?.type === 'pragma' || opInfo?.type === 'action') out.push('commit');
+  if (opInfo?.type === 'wonder') out.push('explore');
+  if (opInfo?.type === 'action') out.push('commit');
   if (target.closest('[data-spw-swappable]') || target.hasAttribute('data-spw-swappable')) out.push('swap');
   if (target.matches('.spw-frame, .frame-card, .spw-panel, .frame-panel, .frame-sigil, .frame-card-sigil')) out.push('pin');
   if (!out.length) out.push('hint');
@@ -76,14 +54,11 @@ function normalizeAffordances(detailAffordances, target) {
 }
 
 export function resolveSemanticMeta(target, detail = {}) {
-  const sigil = extractSigil(target);
-  const opInfo =
-    OPERATOR_INFO[detail.operator]
-    || OPERATOR_INFO[sigil]
-    || OPERATOR_INFO[target.dataset.spwOperator]
-    || inferOperatorInfoFromText(target);
-
-  const affordances = normalizeAffordances(detail.affordances, target);
+  const detected = detectOperatorFromElement(target);
+  const opInfo = OPERATOR_INFO[detail.operator]
+    || OPERATOR_INFO[detected?.prefix]
+    || OPERATOR_INFO[target.dataset.spwOperator];
+  const affordances = normalizeAffordances(detail.affordances, target, opInfo);
   const label =
     target.querySelector?.('.frame-sigil, .frame-card-sigil')?.textContent?.trim()
     || target.textContent?.trim()
@@ -95,6 +70,7 @@ export function resolveSemanticMeta(target, detail = {}) {
     targetKind: detail.targetKind || inferTargetKind(target),
     operator: opInfo?.type || detail.operator || target.dataset.spwOperator || '',
     operatorLabel: opInfo?.label || detail.operator || target.dataset.spwOperator || 'operator',
+    question: target.dataset.spwReadingCue || opInfo?.question || '',
     intent: opInfo?.intent || 'make structure inspectable',
     wonder: detail.wonder || opInfo?.wonder || inferWonder(target),
     affordances,

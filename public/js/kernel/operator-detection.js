@@ -602,6 +602,18 @@ export function getOperatorDefinition(type = '') {
   );
 }
 
+// Site handles only. A terminal mark can follow a word or a closed body.
+// Leave joins, punctuation in prose, and the newline-sensitive hash to the parser.
+export function trailingOperator(text = '') {
+  const value = text.trim();
+  const mark = value.at(-1);
+  if (!mark || '#<>()[]{}'.includes(mark)) return null;
+  const operator = OPERATOR_BY_PREFIX[mark];
+  if (!operator) return null;
+  const stem = value.slice(0, -1);
+  return /^[A-Za-z_][\w-]*(?:\.[\w-]+)*(?:[({[<].*[)}\]>])?$/.test(stem) ? operator : null;
+}
+
 export function detectOperatorFromElement(element) {
   if (!isElement(element)) return null;
 
@@ -613,15 +625,14 @@ export function detectOperatorFromElement(element) {
   );
   const fromText = detectOperator(text);
   if (fromText) return fromText;
+  const authored = getOperatorDefinition(element.dataset.spwOperator);
+  if (authored) return authored;
+  if (element.dataset.spwSigil || element.matches?.('.frame-sigil, .frame-card-sigil, .spw-chip, .syntax-token')) {
+    const trailing = trailingOperator(text);
+    if (trailing) return trailing;
+  }
 
-  const explicitType = normalizeToken(
-    element.dataset.spwOperator
-    || element.closest?.('[data-spw-operator]')?.dataset?.spwOperator
-    || ''
-  );
-
-  if (explicitType) return getOperatorDefinition(explicitType);
-  return null;
+  return getOperatorDefinition(element.closest?.('[data-spw-operator]')?.dataset?.spwOperator);
 }
 
 export function describeOperator(value = '') {

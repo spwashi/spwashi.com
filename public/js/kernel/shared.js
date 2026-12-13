@@ -38,6 +38,7 @@ import {
   describeOperator,
   detectOperator,
   detectOperatorFromElement,
+  trailingOperator,
   extractOperatorPrefix,
   getOperatorDefinition,
   getOperatorGeometry,
@@ -978,7 +979,7 @@ const composeOpBundle = (expression = '') => {
   return tokens.join(' ');
 };
 
-const SIGIL_POSTFIX_OPERATOR_RE = /(!|\^|\.|>|\)|\]|\})$/;
+const SIGIL_CLOSER_RE = /(>|\)|\]|\})$/;
 const SIGIL_INFIX_EXPRESSION_RE = /^[^\[{(<]+[\[{<(]/;
 
 const FIXITY_BY_SIGIL_POSITION = Object.freeze({
@@ -1010,6 +1011,16 @@ const parseSigilPosition = (sigil = '') => {
     };
   }
 
+  const trailing = trailingOperator(text);
+  if (trailing) {
+    return {
+      position: 'postfix',
+      operator: trailing,
+      delimiter: trailing.prefix,
+      fixity: FIXITY_BY_SIGIL_POSITION.postfix,
+    };
+  }
+
   if (SIGIL_INFIX_EXPRESSION_RE.test(text)) {
     const delimiter = text.match(/[\[{<(]/)?.[0] || null;
     return {
@@ -1022,7 +1033,7 @@ const parseSigilPosition = (sigil = '') => {
     };
   }
 
-  const postfixMatch = text.match(SIGIL_POSTFIX_OPERATOR_RE);
+  const postfixMatch = text.match(SIGIL_CLOSER_RE);
   if (postfixMatch) {
     const delimiter = postfixMatch[1];
     const isClosingBrace = delimiter === '}' || delimiter === ')' || delimiter === ']';
