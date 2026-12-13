@@ -81,6 +81,48 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
   detail = ~"./upstream-workbench-recommendations/language-support.spw#operator_driven_reflection"
 }[reg=facet]
 
+#>dec_13_wishes
+^"dec_13_wishes"{
+  ~#note: "Six concise goals prepared for the December 13, 2026 release and same-day spw-workbench update. Public mirror: projects/spw-workbench/index.html#dec-13-wishes."
+  expression = ?wishes(dec_13){ reflection; dot_access; ast; spans }<workbench>
+
+  w1_readonly_reflection = .{
+    target = `packages/spw-runtime/src/interpreter/interpreter.ts`
+    wish = `Keep $[form]{...} and ?{...} inspection free of register writes or side effects while exposing form, value, trace, and context when evidence exists.`
+    check = `Inspecting a line that writes to a register leaves the register state byte-identical.`
+  }[reg=facet]
+
+  w2_dot_property_access = .{
+    target = `packages/spw-seed/src/normalize.ts, packages/spw-runtime/src/interpreter/interpreter.ts, register-bank.ts`
+    wish = `Let positional .[descriptor.accessMode]{$} match .[path: descriptor.accessMode]{$}, strip quotation marks from .[path: "descriptor.accessMode"]{$} lookup keys, and specify contextual a.b.c traversal vs symbolic qualified identifiers.`
+    check = `All three forms resolve "context" on a register holding descriptor.accessMode while tight a.b.c keeps preserved segments.`
+  }[reg=facet]
+
+  w3_uniform_container_and_persona_ast = .{
+    target = `packages/spw-seed/src/grammar/`
+    wish = `Parse reordered containers (word<concept>(scene)[mode]{body}), prefix-operated bodies (~launch[soft]{...}<audience>, ?page(phone)[slow]{...}<audit>), and Persona@ forms (editor@cut[rough]{...}, maya@[picture]{...}) as single structured expressions with exposed bodies.`
+    check = `All four repros from projects/spw-workbench/index.html#workbench-backlog produce 1 top-level expression with an accessible body.`
+  }[reg=facet]
+
+  w4_stack_aware_digraphs_and_semicolon = .{
+    target = `packages/spw-seed/src/lexer/`
+    wish = `Extend the )) bracket-stack guard to >>, <<, ((, <=, >=, =>, and // URLs; preserve signed numbers (-5) and numeric units (0.1%); emit ; as a sequence token in the default lexer.`
+    check = `list<Module<T>>, O((V + E) log V), ?keep{qty > 0}, link = https://spw.quest, x = -5, %errors[0.1%], and {a; b; c} lex and parse without prose fallback.`
+  }[reg=facet]
+
+  w5_browser_source_spans_and_consumption = .{
+    target = `packages/spw-seed/src/normalize.ts, spw-workbench-reader.js`
+    wish = `Carry original UTF-16 source spans through normalization (marking unmapped ranges explicitly), return per-occurrence written references, and expose complete/proseFallback consumption receipts in the browser bundle.`
+    check = `pantry{~jar{rice}, ~jar{flour}}, proof{ @signals, @signals }, and outer{open surface exact ranges and consumption status to Factshift and a future browser companion.`
+  }[reg=facet]
+
+  w6_warm_lsp_and_shared_cli_memo = .{
+    target = `packages/spw-lsp/, packages/spw-cli/`
+    wish = `Reuse the warm parse in outlineFromSource (eliminating 267-510 ms documentSymbol reparses), bind file-scoped @alias and @handle#fragment, and key CLI corpus memos on (roots, sha256, dialect) rather than hubTop.`
+    check = `spw census followed by spw graph reuses one parse memo; lsp-probe definition resolves @alias declarations.`
+  }[reg=facet]
+}[reg=facet]
+
 ^"factshift_design"{
   direction = "Let a maker play with how an idea moves, then deliberately change what it says. Before letting go, they should be able to predict the words that will change. Afterwards they should be able to point to those words and find their way back."
   evidence = `Source review and local function probes at app e7592dd. The pain points below are design hypotheses. Test them with makers before treating them as observed behaviour.`

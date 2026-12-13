@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1224,
+  "count": 1225,
   "specimens": [
     {
       "id": "h-capsule",
@@ -2281,9 +2281,9 @@
       "line": "year(threshold){keep, release}"
     },
     {
-      "id": "r-66f3a470",
+      "id": "r-f0600fd7",
       "source": "routes",
-      "line": "!dispatch(dec_12){ physics; light; depth; marks }<now>"
+      "line": "!dispatch(dec_13){ flow; register; reflection; seeds }<now>"
     },
     {
       "id": "r-d9a760e5",
@@ -2291,9 +2291,9 @@
       "line": "(live)stream[tiktok]{ fan, subscriber }<door>"
     },
     {
-      "id": "r-a2a40462",
+      "id": "r-d417b0e1",
       "source": "routes",
-      "line": "^receipt(dec_12){ physics; marks }<live>"
+      "line": "^receipt(dec_13){ reflection; register; seeds }<close>"
     },
     {
       "id": "r-6403f1e4",
@@ -2919,6 +2919,11 @@
       "id": "r-acd91068",
       "source": "routes",
       "line": "?dot_access[position]{ segment ~> property }<kernel>"
+    },
+    {
+      "id": "r-751cf447",
+      "source": "routes",
+      "line": "?wishes(dec_13){ reflection; dot_access; ast; spans }<workbench>"
     },
     {
       "id": "r-04eb1c07",

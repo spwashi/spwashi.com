@@ -177,7 +177,19 @@
             </div>
         </header>
         <h2 id="workbench-backlog-title">What to develop next (agent queue)</h2>
-        <p id="projects-workbench-backlog" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.backlog" data-spw-semantic-expression="workbench[backlog]{seed.cli.lsp.contracts}&lt;handoff&gt;">If you are an agent or engineer working on <code>spw-workbench</code>, this queue turns live evidence from <code>spwashi.com</code> (1,322 <code>.spw</code> files, 1,106 HTML expressions), <code>spw.quest</code> (433 worker tests), and <code>factshift.center</code> into ranked work packages and open directions with minimal repros and acceptance checks.</p>
+        <p id="projects-workbench-backlog" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.backlog" data-spw-semantic-expression="workbench[backlog]{seed.cli.lsp.contracts}&lt;handoff&gt;">If you are an agent or engineer working on <code>spw-workbench</code>, this queue turns live evidence from <code>spwashi.com</code> (1,322 <code>.spw</code> files, 1,112 HTML expressions), <code>spw.quest</code> (433 worker tests), and <code>factshift.center</code> into ranked work packages and open directions with minimal repros and acceptance checks.</p>
+        <article class="spw-panel" id="dec-13-wishes" data-spw-semantic-expression="?wishes(dec_13){ reflection; dot_access; ast; spans }&lt;workbench&gt;">
+            <h3>December 13 release wishes (for today’s <code>spw-workbench</code> update)</h3>
+            <p>Six focused goals that directly unblock <code>spwashi.com</code>, <code>spw.quest</code>, and <code>factshift.center</code> on the next pin bump — also recorded in <code>.spw/reviews/upstream-workbench-recommendations.spw#dec_13_wishes</code>:</p>
+            <ol>
+                <li><strong>Read-only reflection (<code>$[form]{…}</code>, <code>?{…}</code>):</strong> Inspect form, value, trace, and context without executing side effects or mutating registers.</li>
+                <li><strong>Positional &amp; quoted dot access:</strong> Resolve <code>.[descriptor.accessMode]{$}</code> and <code>.[path: "descriptor.accessMode"]{$}</code> cleanly in <code>normalize.ts</code> / <code>interpreter.ts</code>, and specify contextual <code>a.b.c</code> traversal versus symbolic names.</li>
+                <li><strong>Uniform container order, prefix bodies, and <code>Persona@</code>:</strong> Parse <code>word&lt;concept&gt;(scene)[mode]{body}</code>, <code>~launch[soft]{…}&lt;audience&gt;</code>, and <code>editor@cut[rough]{…}</code> as single structured expressions instead of splitting or hiding bodies.</li>
+                <li><strong>Stack-aware digraphs &amp; first-class <code>;</code>:</strong> Extend the <code>))</code> guard to <code>&gt;&gt;</code>, <code>&lt;&lt;</code>, <code>((</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>=&gt;</code>, <code>//</code> URLs, signed numbers (<code>-5</code>), and numeric units (<code>0.1%</code>), and emit <code>;</code> as a sequence token in the default lexer.</li>
+                <li><strong>Original UTF-16 source spans &amp; consumption receipts:</strong> Carry original ranges through normalization and expose <code>complete</code> / <code>proseFallback</code> beside browser parses for Factshift and a future browser companion.</li>
+                <li><strong>Warm LSP outlines &amp; content-addressed CLI scans:</strong> Reuse the server’s held parse in <code>outlineFromSource</code>, bind file-scoped <code>@alias</code> / <code>@handle#fragment</code>, and key CLI memos on <code>(roots, sha256, dialect)</code> instead of <code>hubTop</code>.</li>
+            </ol>
+        </article>
         <div class="frame-grid frame-grid--dense">
             <article class="spw-panel">
                 <h3>P0 · <code>spw-seed</code> Parser &amp; AST Uniformity</h3>
@@ -224,7 +236,7 @@
   measured_on = "2026-12-13"
   corpus_spw_files = 1322
   corpus_clean_files = 1311
-  html_expressions = 1106
+  html_expressions = 1112
   spw_quest_tests = 433
 }
 

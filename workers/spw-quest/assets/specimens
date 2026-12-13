@@ -446,7 +446,7 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1111.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1112.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
@@ -664,7 +664,7 @@
     <p class="kind-more">24 of 25. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-marked">
-    <summary>With a mark in front <span class="count">73</span></summary>
+    <summary>With a mark in front <span class="count">74</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-6f521d93">
       <p class="name">/</p>
@@ -776,21 +776,21 @@
       <p class="line"><code><span data-t="potential">~</span>studio<span data-t="b-direction">{</span> collage; laminate; paint <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>stack<span data-t="b-concept">&gt;</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-edffc679">Change a slot</a> <span class="more"><a href="/specimens?a=r-edffc679#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=~studio%7B%20collage%3B%20laminate%3B%20paint%20%7D%3Cstack%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-edffc679">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/design/folios/#folios-hero">spwashi.com/design/folios/#folios-hero</a></span></p>
     </li>
-      <li class="specimen" id="s-r-66f3a470">
+      <li class="specimen" id="s-r-f0600fd7">
       <p class="name">/now/</p>
-      <p class="line"><code><span data-t="action">!</span>dispatch<span data-t="b-scene">(</span>dec_12<span data-t="b-scene">)</span><span data-t="b-direction">{</span> physics; light; depth; marks <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>now<span data-t="b-concept">&gt;</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-66f3a470">Change a slot</a> <span class="more"><a href="/specimens?a=r-66f3a470#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=!dispatch(dec_12)%7B%20physics%3B%20light%3B%20depth%3B%20marks%20%7D%3Cnow%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-66f3a470">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a></span></p>
+      <p class="line"><code><span data-t="action">!</span>dispatch<span data-t="b-scene">(</span>dec_13<span data-t="b-scene">)</span><span data-t="b-direction">{</span> flow; register; reflection; seeds <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>now<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-f0600fd7">Change a slot</a> <span class="more"><a href="/specimens?a=r-f0600fd7#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=!dispatch(dec_13)%7B%20flow%3B%20register%3B%20reflection%3B%20seeds%20%7D%3Cnow%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-f0600fd7">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a></span></p>
     </li>
-      <li class="specimen" id="s-r-a2a40462">
+      <li class="specimen" id="s-r-d417b0e1">
       <p class="name">/now/</p>
-      <p class="line"><code><span data-t="integration">^</span>receipt<span data-t="b-scene">(</span>dec_12<span data-t="b-scene">)</span><span data-t="b-direction">{</span> physics; marks <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>live<span data-t="b-concept">&gt;</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-a2a40462">Change a slot</a> <span class="more"><a href="/specimens?a=r-a2a40462#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%5Ereceipt(dec_12)%7B%20physics%3B%20marks%20%7D%3Clive%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-a2a40462">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a></span></p>
+      <p class="line"><code><span data-t="integration">^</span>receipt<span data-t="b-scene">(</span>dec_13<span data-t="b-scene">)</span><span data-t="b-direction">{</span> reflection; register; seeds <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>close<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-d417b0e1">Change a slot</a> <span class="more"><a href="/specimens?a=r-d417b0e1#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%5Ereceipt(dec_13)%7B%20reflection%3B%20register%3B%20seeds%20%7D%3Cclose%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-d417b0e1">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/now/#current-sprint">spwashi.com/now/#current-sprint</a></span></p>
     </li>
     </ol>
-    <p class="kind-more">24 of 73. <a href="#q">Find</a> reads the rest.</p>
+    <p class="kind-more">24 of 74. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-scened">
-    <summary>Held in a scene <span class="count">92</span></summary>
+    <summary>Held in a scene <span class="count">93</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-3bd953e1">
       <p class="name">/</p>
@@ -913,7 +913,7 @@
       <p class="moves"><a class="main" href="/pivot?s=r-bb1ed61e">Change a slot</a> <span class="more"><a href="/specimens?a=r-bb1ed61e#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=spell%5Bwander%5D%7Bwalk.hold.cast.notice%7D(seed)%3Cwalk%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-bb1ed61e">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/design/experiments/spellcraft/#wander-spells-lede">spwashi.com/design/experiments/spellcraft/#wander-spells-lede</a></span></p>
     </li>
     </ol>
-    <p class="kind-more">24 of 92. <a href="#q">Find</a> reads the rest.</p>
+    <p class="kind-more">24 of 93. <a href="#q">Find</a> reads the rest.</p>
   </details>
 </section>
 
