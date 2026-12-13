@@ -16,6 +16,7 @@ const STYLE_SOURCE_DIR = path.join(ROOT_DIR, 'src/styles');
 const STYLE_MANIFEST = path.join(CSS_DIR, 'style.css');
 const STYLE_CORE_MANIFEST = path.join(CSS_DIR, 'style-core.css');
 const DEFERRED_STYLES_MODULE = path.join(ROOT_DIR, 'public/js/kernel/deferred-styles.js');
+const PSEUDO_IN_LOGICAL_BASELINE = path.join(ROOT_DIR, 'scripts/css-pseudo-in-logical-baseline.json');
 const EXPECTED_LAYER_ORDER = 'reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament';
 const ALLOWED_ROOT_CSS_FILES = new Set([
     'compose.css',
@@ -358,9 +359,70 @@ function findDeadRootStateRules(source) {
     }
     return dead;
 }
+/* A pseudo-element cannot be an argument of a logical pseudo-class.
+   :is() and :where() take forgiving lists, so `:where(.a::before)` quietly
+   drops that argument and styles nothing, while `:where(.a)::before` works.
+   :not() and :has() are unforgiving, so there the whole rule is thrown away,
+   including its live branches. */
+const LOGICAL_PSEUDO_CLASS = /:(where|is|not|has|matches|-webkit-any)\(/g;
+const PSEUDO_ELEMENT = /::[a-z-]+|:(?:before|after|first-line|first-letter)(?![\w-])/;
+function closingParen(text, open) {
+    let depth = 0;
+    for (let index = open; index < text.length; index += 1) {
+        if (text[index] === '(')
+            depth += 1;
+        else if (text[index] === ')') {
+            depth -= 1;
+            if (depth === 0)
+                return index;
+        }
+    }
+    return text.length;
+}
+export function findPseudoElementsInLogicalPseudo(source) {
+    const masked = source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
+    const found = [];
+    const rulePattern = /([^{}@;][^{}@;]*)\{/g;
+    let match;
+    while ((match = rulePattern.exec(masked)) !== null) {
+        const selector = match[1].trim();
+        if (!selector.includes(':'))
+            continue;
+        let hit = false;
+        let voidsRule = false;
+        for (const logical of selector.matchAll(LOGICAL_PSEUDO_CLASS)) {
+            const open = (logical.index ?? 0) + logical[0].length - 1;
+            const argument = selector.slice(open + 1, closingParen(selector, open)).replace(/\[[^\]]*\]/g, '');
+            if (!PSEUDO_ELEMENT.test(argument))
+                continue;
+            hit = true;
+            if (logical[1] === 'not' || logical[1] === 'has')
+                voidsRule = true;
+        }
+        if (!hit)
+            continue;
+        const leading = match[1].length - match[1].trimStart().length;
+        found.push({
+            line: masked.slice(0, match.index + leading).split('\n').length,
+            selector: selector.replace(/\s+/g, ' ').slice(0, 72),
+            voidsRule,
+        });
+    }
+    return found;
+}
+async function readPseudoInLogicalBaseline() {
+    try {
+        const parsed = JSON.parse(await fs.readFile(PSEUDO_IN_LOGICAL_BASELINE, 'utf8'));
+        return parsed?.files ?? {};
+    }
+    catch {
+        return {};
+    }
+}
 export async function collectCssContractReport() {
     const errors = [];
     const warnings = [];
+    const pseudoInLogicalByFile = new Map();
     const cssFiles = await collectCssFiles();
     const cssCustomProperties = await collectCssCustomProperties();
     const sourceFiles = await collectStyleSourceFiles();
@@ -499,12 +561,42 @@ export async function collectCssContractReport() {
                     + `\`${dead.selector}\`, which the same file's :root base always wins; drop the :where() wrapper on the root branch.`);
             }
         }
+        if (!compatibilityWrapper && !isGeneratedBundlePath(rootPath)) {
+            const sites = findPseudoElementsInLogicalPseudo(source);
+            for (const site of sites.filter((entry) => entry.voidsRule)) {
+                errors.push(`${relativePath}:${site.line} puts a pseudo-element inside :not()/:has() in \`${site.selector}\`, `
+                    + 'which throws the whole rule away; move the pseudo-element after the parenthesis.');
+            }
+            if (sites.length)
+                pseudoInLogicalByFile.set(relativePath, sites);
+        }
         if (!compatibilityWrapper
             && !isGeneratedBundlePath(rootPath)
             && !knownReferences.has(rootPath)
             && !INTENTIONAL_STANDALONE_CSS.has(rootPath)) {
             warnings.push(`${relativePath} is not imported by the style manifest, a scope bundle, or a rendered route.`);
         }
+    }
+    /* Held per file: each held site is a decoration that never shipped or a
+       reset that never ran, and making one live is a change to look at in a
+       browser. A file may only lose sites. */
+    const pseudoInLogicalHeld = await readPseudoInLogicalBaseline();
+    let pseudoInLogicalTotal = 0;
+    for (const [file, sites] of pseudoInLogicalByFile) {
+        pseudoInLogicalTotal += sites.length;
+        const held = pseudoInLogicalHeld[file] ?? 0;
+        if (sites.length <= held)
+            continue;
+        errors.push(`${file} has ${sites.length} selector${sites.length === 1 ? '' : 's'} with a pseudo-element inside :where()/:is() (${held} held); `
+            + `such a branch never matches, so write :where(.a)::before rather than :where(.a::before). Sites: `
+            + sites.map((site) => `${site.line} \`${site.selector}\``).join('; '));
+    }
+    const pseudoInLogicalShrunk = Object.entries(pseudoInLogicalHeld)
+        .filter(([file, held]) => (pseudoInLogicalByFile.get(file)?.length ?? 0) < held)
+        .map(([file]) => file);
+    if (pseudoInLogicalShrunk.length) {
+        warnings.push(`${pseudoInLogicalShrunk.join(', ')} held fewer pseudo-elements inside :where()/:is() than `
+            + 'scripts/css-pseudo-in-logical-baseline.json records; lower those counts.');
     }
     for (const absolutePath of sourceFiles) {
         const relativePath = relativeRepoPath(absolutePath);
@@ -516,6 +608,7 @@ export async function collectCssContractReport() {
     return {
         cssCustomProperties,
         cssFiles: cssFiles.map(relativeRepoPath),
+        pseudoInLogicalTotal,
         errors,
         imports,
         linkedStylesheets,
@@ -525,7 +618,7 @@ export async function collectCssContractReport() {
 }
 export async function main() {
     const report = await collectCssContractReport();
-    console.log(`[css] files=${report.cssFiles.length} imports=${report.imports.length} routeStylesheets=${report.linkedStylesheets.length} customProperties=${report.cssCustomProperties.length} sources=${report.sourceFiles.length}`);
+    console.log(`[css] files=${report.cssFiles.length} imports=${report.imports.length} routeStylesheets=${report.linkedStylesheets.length} customProperties=${report.cssCustomProperties.length} sources=${report.sourceFiles.length} pseudoInLogicalHeld=${report.pseudoInLogicalTotal}`);
     if (report.warnings.length) {
         console.log(`[css] warnings=${report.warnings.length}`);
         for (const warning of report.warnings.slice(0, 12)) {
