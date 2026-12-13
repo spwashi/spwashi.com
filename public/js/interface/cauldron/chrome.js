@@ -25,7 +25,7 @@ function ensureCauldronDialog() {
   dialog.innerHTML = `
     <header class="spw-cauldron-dialog__header">
       <div><h2 id="spw-cauldron-title" tabindex="-1" autofocus>Cauldron</h2>
-      <p id="spw-cauldron-purpose">Save in this browser</p></div>
+      <p id="spw-cauldron-purpose">Spw register · held in this browser</p></div>
       <button type="button" class="spw-cauldron-dialog__close" aria-label="Close cauldron">Close <span aria-hidden="true">×</span></button>
     </header>`;
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
@@ -117,7 +117,7 @@ function createFloatingChip() {
   // (. ~ * ^), the braces hold what is held. No verb rides beside it; the
   // operator is the move (.spw/conventions/word-sets.spw#cauldron_progress).
   chip.innerHTML = `
-    <span class="spw-cauldron-chip__expression" aria-hidden="true"><span class="spw-cauldron-chip__sigil" data-spw-cauldron-chip-op data-spw-operator="ground">.</span><span class="spw-cauldron-chip__word">cauldron{</span><span class="spw-cauldron-chip__parts" data-spw-cauldron-chip-parts></span><span class="spw-cauldron-chip__word">}</span></span>
+    <span class="spw-cauldron-chip__expression" aria-hidden="true"><span class="spw-cauldron-chip__sigil" data-spw-cauldron-chip-op data-spw-operator="ground">.</span><span class="spw-cauldron-chip__word">cauldron</span><span class="spw-cauldron-chip__mode" data-spw-cauldron-chip-mode hidden></span><span class="spw-cauldron-chip__word">{</span><span class="spw-cauldron-chip__parts" data-spw-cauldron-chip-parts></span><span class="spw-cauldron-chip__word">}</span></span>
   `;
   annotateFloatingChromeElement(chip, {
     role: 'cauldron-chip',
@@ -155,11 +155,19 @@ function syncFloatingChip() {
   const ingredients = getCauldron();
   const count = ingredients.length;
   const phase = computeCauldronPhase(ingredients);
-  const expression = composeLiveExpression(ingredients);
+  const intent = document.getElementById?.('cauldron-compose-intent')?.value || 'connect';
+  const lens = document.documentElement?.dataset?.spwActiveLensMode || '';
+  const expression = composeLiveExpression(ingredients, { intent, lens });
   const opNode = chip.querySelector('[data-spw-cauldron-chip-op]');
+  const modeNode = chip.querySelector('[data-spw-cauldron-chip-mode]');
   const partsNode = chip.querySelector('[data-spw-cauldron-chip-parts]');
   if (opNode && opNode.textContent !== expression.prefix) opNode.textContent = expression.prefix;
   if (opNode) opNode.dataset.spwOperator = expression.operator;
+  if (modeNode) {
+    const modeText = expression.mode ? `[${expression.mode}]` : '';
+    if (modeNode.textContent !== modeText) modeNode.textContent = modeText;
+    modeNode.hidden = !modeText;
+  }
   const inner = expression.text.slice(expression.text.indexOf('{') + 1, -1);
   if (partsNode && partsNode.textContent !== inner) partsNode.textContent = inner;
   const name = `Open the cauldron: ${expression.label}`;

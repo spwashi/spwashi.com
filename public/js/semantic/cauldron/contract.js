@@ -150,8 +150,14 @@ export const CAULDRON_CONTRACT = Object.freeze({
    data-spw-cauldron-state="phase:mixing count:4 garden:tending biome:prairie". */
 export const CAULDRON_VESSEL_KEY = 'spw:cauldron-vessel';
 
-/** Open set. Named demos first; any other id still writes cauldron[id]{gather.mix.cast}. */
+/** Open set. Spw register is default; named demos remain supported for stored preferences. */
 export const CAULDRON_VESSELS = Object.freeze({
+  register: {
+    kicker: 'Spw register · held across pages',
+    expression: 'cauldron[register]{hold.relate.project}',
+    mix: '!compose',
+    plant: '^save',
+  },
   garden: {
     kicker: 'garden bed · what you hold here',
     expression: 'cauldron[garden]{sow.tend.harvest}',
@@ -185,9 +191,9 @@ export const CAULDRON_VESSELS = Object.freeze({
 });
 
 export function normalizeCauldronVessel(name) {
-  const id = String(name || 'garden').trim().toLowerCase();
+  const id = String(name || 'register').trim().toLowerCase();
   if (CAULDRON_VESSELS[id]) return id;
-  return id.replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'garden';
+  return id.replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'register';
 }
 
 export function getCauldronVesselSpec(name) {
@@ -308,13 +314,12 @@ export function computeCauldronPhase(ingredients = []) {
 }
 
 export function getCauldronStatusCopy(count, phase) {
-  // One next move per state. The count and the held words are the live
-  // expression above this line (interface/cauldron/live-expression.js), and
-  // what can be held on this page is the availability note beside it.
-  if (phase === 'empty') return 'Press and hold a highlighted word to keep it here.';
-  if (phase === 'primed') return 'Hold one more to make a mix.';
-  if (phase === 'mixing') return 'Mix them to see what they make.';
-  return `Mix these ${count}, then copy or keep what they make.`;
+  // One next move per state. The count and held expressions live in the Spw
+  // register line above (interface/cauldron/live-expression.js).
+  if (phase === 'empty') return 'Hold a highlighted term or expression on any page to collect it here.';
+  if (phase === 'primed') return 'One held. Add a second to compare, sequence, or compose — or carry this line directly.';
+  if (phase === 'mixing') return 'Choose a relation form or compose these two, then carry to canvas, quest, or parser.';
+  return `${count} held. Switch relation form, compose, or carry the line directly.`;
 }
 
 export function countPrimeableSources() {

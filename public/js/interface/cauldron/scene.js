@@ -104,11 +104,13 @@ export function bindSceneForm({ read, keep, capacity }) {
     next.textContent = route.link;
   }
   let seed = dailyScene(page);
-  let mode = seed.mode;
+  // Start in neutral note mode with no pre-filled fiction prompt; fiction prompts
+  // remain available when the reader explicitly chooses "Write fiction".
+  let mode = 'note';
   let scene;
   let held = [];
   let saved;
-  field.value = seed.detail;
+  field.value = '';
 
   function preview() {
     scene = draftScene(field.value, mode, seed, saved);
@@ -129,8 +131,8 @@ export function bindSceneForm({ read, keep, capacity }) {
       const label = note ? kind + ' · ' + note.detail + ' · ' + note.answer.slice(0, 40) : 'Story from detail · ' + item.label;
       return new Option(label, item.expression);
     });
-    source.replaceChildren(new Option('Write fiction', ''), new Option('Take notes', 'note'), ...options);
-    if (selected === 'note' || items.some(item => item.expression === selected)) source.value = selected;
+    source.replaceChildren(new Option('Take notes', 'note'), new Option('Write fiction', 'fiction'), ...options);
+    if (selected === 'fiction' || selected === 'note' || items.some(item => item.expression === selected)) source.value = selected;
   }
 
   function showTask() {
@@ -148,7 +150,7 @@ export function bindSceneForm({ read, keep, capacity }) {
 
   // Keep unfinished writing in memory when browsing the collection.
   const drafts = new Map();
-  let current = '';
+  let current = 'note';
   listen(source, 'change', () => {
     drafts.set(current, { value: field.value, answer: answer.value, mode, seed, saved });
     current = source.value;
@@ -214,8 +216,6 @@ export function bindSceneForm({ read, keep, capacity }) {
     }
   });
   showTask();
-  const collection = form.parentElement.querySelector('.cauldron-collection');
-  collection.open = false;
   form.hidden = false;
-  return { refresh, destroy() { controller.abort(); form.hidden = true; collection.open = true; } };
+  return { refresh, destroy() { controller.abort(); form.hidden = true; } };
 }

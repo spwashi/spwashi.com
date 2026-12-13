@@ -692,6 +692,14 @@ function rewardSpellCauldronAction(actionType, extra = {}) {
    Output Display
    ========================================================================== */
 
+function readLiveExpressionOptions(mixed = false) {
+  return {
+    mixed,
+    intent: document.getElementById('cauldron-compose-intent')?.value || 'connect',
+    lens: document.documentElement?.dataset?.spwActiveLensMode || '',
+  };
+}
+
 function showOutput(htmlContent, signature = '') {
   const output = document.querySelector('[data-cauldron-output]');
   const textBox = document.querySelector('[data-cauldron-text]');
@@ -699,7 +707,7 @@ function showOutput(htmlContent, signature = '') {
     textBox.innerHTML = htmlContent;
     output.hidden = false;
     output.dataset.spwCauldronOutputState = 'fresh';
-    renderLiveExpression(getCauldron(), { mixed: true });
+    renderLiveExpression(getCauldron(), readLiveExpressionOptions(true));
     setLastMixSignature(signature);
     pulseCauldronFeedback('mix');
   }
@@ -710,7 +718,7 @@ function hideOutput() {
   if (output) {
     output.hidden = true;
     delete output.dataset.spwCauldronOutputState;
-    renderLiveExpression(getCauldron(), { mixed: false });
+    renderLiveExpression(getCauldron(), readLiveExpressionOptions(false));
   }
   clearMixOutputState();
 }
@@ -724,7 +732,7 @@ function syncIngredientAvailability() {
   document.documentElement.dataset.spwIngredientAvailability = count > 0 ? 'available' : 'scarce';
   document.documentElement.dataset.spwIngredientSourceCount = String(count);
   document.querySelectorAll('[data-cauldron-availability]').forEach((node) => {
-    node.textContent = count > 0 ? '' : ' Try the daily detail above.';
+    node.textContent = count > 0 ? '' : ' Switch to another topic or page to collect terms.';
   });
 }
 
@@ -751,10 +759,18 @@ function setupCompositionLens() {
     const root = document.documentElement.dataset;
     const value = JSON.stringify([root.spwActiveLensGroup, root.spwActiveLensMode]);
     select.value = seen.has(value) ? value : '';
-    const purpose = { connect: 'Find a relationship', compare: 'Find a meaningful difference', apply: 'Make a concrete next step' }[intent.value];
+    const purpose = {
+      connect: 'Parallel set (,)',
+      compare: 'Couple & contrast (<>)',
+      sequence: 'Ordered trail (;)',
+      apply: 'Directed hinge (~>)',
+    }[intent.value] || 'Parallel set (,)';
     feedback.textContent = root.spwActiveLensMode
-      ? `${purpose} through ${root.spwActiveLensMode}: ${(root.spwActiveLensImpact || '').replace(/[-_]+/g, ' ')}. All ingredients stay included.`
-      : `${purpose} using all gathered ingredients. This page has no active lens.`;
+      ? `${purpose} under [${root.spwActiveLensMode}]: ${(root.spwActiveLensImpact || '').replace(/[-_]+/g, ' ')}.`
+      : `${purpose} across all held expressions.`;
+    const mixOutput = document.querySelector('[data-cauldron-output]');
+    renderLiveExpression(getCauldron(), readLiveExpressionOptions(Boolean(mixOutput && !mixOutput.hidden)));
+    syncFloatingChip();
   };
   const change = () => {
     if (select.value) {
@@ -766,17 +782,16 @@ function setupCompositionLens() {
   };
   const unsubscribe = bus.on('frame:mode', () => { hideOutput(); sync(); });
   controls.addEventListener('change', change);
-  // A lens and an intent shape a mix, so they wait until there is one to shape.
-  controls.hidden = getCauldron().length < 2;
+  controls.hidden = getCauldron().length < 1;
   sync();
   return () => { unsubscribe(); controls.removeEventListener('change', change); };
 }
 
 function readStoredCauldronVessel() {
   try {
-    return normalizeCauldronVessel(localStorage.getItem(CAULDRON_VESSEL_KEY) || 'garden');
+    return normalizeCauldronVessel(localStorage.getItem(CAULDRON_VESSEL_KEY) || 'register');
   } catch {
-    return 'garden';
+    return 'register';
   }
 }
 
@@ -799,13 +814,13 @@ function sitCauldronVessel(name, { persist = true } = {}) {
     }
     const mix = host.querySelector('[data-spw-cauldron-action="mix"]');
     if (mix) {
-      mix.textContent = '! Mix fragments';
-      mix.title = `${spec.mix} — combine the held fragments using your chosen intent`;
+      mix.textContent = '! Compose';
+      mix.title = `${spec.mix} — compose held expressions using your chosen relation form`;
     }
     const plant = host.querySelector('[data-spw-cauldron-action="plant"]');
     if (plant) {
-      plant.textContent = '^ Save trail';
-      plant.title = `${spec.plant} — keep this gathering as a trail in this browser`;
+      plant.textContent = '^ Save';
+      plant.title = `${spec.plant} — save this Spw register line in this browser`;
     }
   });
   document.querySelectorAll('[data-set-cauldron-vessel]').forEach((btn) => {
@@ -974,9 +989,9 @@ function syncCauldronState() {
     node.textContent = getCauldronStatusCopy(count, phase);
   });
   const mixOutput = document.querySelector('[data-cauldron-output]');
-  renderLiveExpression(ingredients, { mixed: Boolean(mixOutput && !mixOutput.hidden) });
+  renderLiveExpression(ingredients, readLiveExpressionOptions(Boolean(mixOutput && !mixOutput.hidden)));
   const lensControls = document.getElementById('cauldron-composition-controls');
-  if (lensControls) lensControls.hidden = count < 2;
+  if (lensControls) lensControls.hidden = count < 1;
   document.querySelectorAll('[data-cauldron-count]').forEach((node) => {
     node.textContent = String(count);
   });
