@@ -101,8 +101,8 @@ export const CAPTURE_PROFILES = Object.freeze({
     stills: true,
     checks: false,
     walk: false,
-    viewports: Object.freeze(['pocket', 'broadsheet']),
-    description: 'Page, region and component stills at pocket and broadsheet, each read for what holds it, what it holds and what it leans on: germs.json and germs.spw to prompt from.',
+    viewports: Object.freeze(['pocket', 'fold', 'broadsheet']),
+    description: 'Page, region and component stills at pocket, fold and broadsheet, each read for what holds it, what it holds and what it leans on: germs.json and germs.spw to prompt from.',
   }),
 });
 

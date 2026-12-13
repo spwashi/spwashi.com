@@ -55,8 +55,8 @@ test('every wander axis names the reality that re-binds it', () => {
   }
 });
 
-test('the germs profile captures all three scales at pocket and broadsheet', () => {
-  assert.deepEqual([...CAPTURE_PROFILES.germs.viewports], ['pocket', 'broadsheet']);
+test('the germs profile captures all three scales at pocket, fold, and broadsheet', () => {
+  assert.deepEqual([...CAPTURE_PROFILES.germs.viewports], ['pocket', 'fold', 'broadsheet']);
   assert.equal(CAPTURE_PROFILES.germs.stills, true);
 });
 

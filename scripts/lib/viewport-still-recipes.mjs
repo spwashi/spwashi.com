@@ -126,7 +126,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     prepare: Object.freeze({
       click: Object.freeze(['[data-spw-site-search-open]']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Search must occupy the fold as a dialog. If the still is the opening lede, the trigger never opened it.',
     captureValue: 'Site-search dialog from the header Search control.',
     sourceFiles: Object.freeze([
@@ -141,7 +141,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     label: 'Home entry loops',
     specimenRoute: '/#entry-loops',
     selector: '#entry-loops',
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Four .spw-card tiles must pack as a grid. If the still is one lonely card, the public noun never sat.',
     captureValue: 'Card primitive in the home loops: illustrated tiles, sigils, and bodies.',
     sourceFiles: Object.freeze([
@@ -155,7 +155,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     label: 'Home entry panels',
     specimenRoute: '/#home-entry-panels',
     selector: '#home-entry-panels',
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Panels stay matte callouts with chips inside. If they read as a second card grid, the kind drifted.',
     captureValue: 'Panel primitive: request tiles and operator chips on the home frame.',
     sourceFiles: Object.freeze([
@@ -174,7 +174,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     prepare: Object.freeze({
       close: Object.freeze(['.home-field-notes', '.home-depth-disclosure']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'The lede is manuscript prose. If the crop is the working view, the textual role never sat.',
     captureValue: 'Prose primitive: home.hook.lede naming the rooms.',
     sourceFiles: Object.freeze([
@@ -191,7 +191,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     prepare: Object.freeze({
       close: Object.freeze(['.home-field-notes', '.home-depth-disclosure']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Operator chips in the open working view must stay 44px and wrap. If the still is only the lens row, the chip never sat.',
     captureValue: 'Chip primitive: Study panel with .spw-chip handles.',
     sourceFiles: Object.freeze([
@@ -228,7 +228,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
       close: Object.freeze(['.home-field-notes', '.home-depth-disclosure']),
       contextmenu: Object.freeze(['#home-frame .frame-sigil[data-spw-operator="frame"]']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Inspect on the frame sigil must open the region menu. If the still is the opening lede, the menu never sat.',
     captureValue: 'Region-menu popover from the home frame handle.',
     sourceFiles: Object.freeze([
@@ -245,7 +245,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     prepare: Object.freeze({
       hold: Object.freeze(['#reading-layers .spw-topic[data-spw-topic="topic"]']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'A long-press on a topic handle must leave a context note. If the still is only the layers essay, the popover never opened.',
     captureValue: 'Topic-discovery note over the reading-layers topic handle.',
     sourceFiles: Object.freeze([
@@ -430,7 +430,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     prepare: Object.freeze({
       check: Object.freeze(['#folio-fold-probe input[value="rest"]']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'At rest the fold is only an edge. The radio row must remain a 44px instrument.',
     captureValue: 'Kinetic study component probe, rest state, JavaScript off.',
     sourceFiles: Object.freeze([
@@ -447,7 +447,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     prepare: Object.freeze({
       check: Object.freeze(['#folio-fold-probe input[value="open"]']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Checking Open must change the still. If rest and open match, the probe is decoration.',
     captureValue: 'Kinetic study component probe after the open radio is checked.',
     sourceFiles: Object.freeze([
@@ -464,7 +464,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     prepare: Object.freeze({
       check: Object.freeze(['#folio-growth-probe input[value="rest"]']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'A repeated unit, still. Outer rings should recede until Branch is chosen.',
     captureValue: 'Botanical metabiology probe, rest state.',
     sourceFiles: Object.freeze([
@@ -481,7 +481,7 @@ export const VIEWPORT_STILL_RECIPES = Object.freeze([
     prepare: Object.freeze({
       check: Object.freeze(['#folio-growth-probe input[value="branch"]']),
     }),
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Branching should occupy room. If the organism looks unchanged, the growth rule is not visible.',
     captureValue: 'Botanical metabiology probe after Branch is checked.',
     sourceFiles: Object.freeze([
@@ -1166,7 +1166,7 @@ export const VIEWPORT_STILL_WANDERS = Object.freeze([
     label: 'Settings presets',
     specimenRoute: '/settings/#presets',
     selector: '#presets',
-    layoutScenarios: Object.freeze(['pocket', 'fold']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Trying a look should read as a guided choice that says what it changes, never a random pick.',
     captureValue: 'The settings shelf at #presets: its aisles and first looks. Capture hides the state inspector and section handle, so timing is judged live.',
     sourceFiles: Object.freeze([
@@ -1180,7 +1180,7 @@ export const VIEWPORT_STILL_WANDERS = Object.freeze([
     label: 'Play opening',
     specimenRoute: '/play/',
     selector: '#play-surface',
-    layoutScenarios: Object.freeze(['pocket']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'The table opening holds its look under the bundle layer order; a rule that flips under ?spw-layer-order=declared shows here first.',
     captureValue: 'The /play/ cascade rows at pocket: the hero and hook as the routes layer paints them today.',
     sourceFiles: Object.freeze([
@@ -1194,13 +1194,58 @@ export const VIEWPORT_STILL_WANDERS = Object.freeze([
     label: 'Metamaterials bench opening',
     specimenRoute: '/design/materials/',
     selector: '#metamaterial-attributes',
-    layoutScenarios: Object.freeze(['pocket', 'broadsheet']),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
     wonder: 'Six owned metamaterials should read apart by corner, edge, optics, and pocket-expression ground at both phone and desktop widths.',
     captureValue: 'The /design/materials/ bench: six material panels with operator rows and pocket-expression prose probes.',
     sourceFiles: Object.freeze([
       'design/materials/index.html',
       'public/css/effects/material.css',
       'public/css/routes/surfaces/design.css',
+    ]),
+  }),
+  Object.freeze({
+    id: 'workbench-opening',
+    fixtureId: 'workbench-hook',
+    label: 'Workbench opening',
+    specimenRoute: '/projects/spw-workbench/',
+    selector: '#workbench-project',
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
+    wonder: 'Workbench syntax, SVG diagram, and doors should stay unclipped across pocket, fold, and broadsheet.',
+    captureValue: 'Spw Workbench hook: kernel isolation, syntax-to-runtime SVG, and canvas/pivot doors.',
+    sourceFiles: Object.freeze([
+      'projects/spw-workbench/index.html',
+      'public/css/systems/svg-surfaces.css',
+      'public/css/components/frames.css',
+    ]),
+  }),
+  Object.freeze({
+    id: 'services-opening-dark',
+    fixtureId: 'services-hook',
+    label: 'Services opening dark',
+    specimenRoute: '/services/',
+    selector: '#services-frame',
+    conditions: Object.freeze({ colorMode: 'dark' }),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
+    wonder: 'Hero scrim, spec pills, and panel surfaces must invert cleanly in dark mode without white-on-white washout.',
+    captureValue: 'Theming check: data-spw-color-mode=dark on the services surface.',
+    sourceFiles: Object.freeze([
+      'services/index.html',
+      'public/css/routes/surfaces/services.css',
+    ]),
+  }),
+  Object.freeze({
+    id: 'workbench-opening-dark',
+    fixtureId: 'workbench-hook',
+    label: 'Workbench opening dark',
+    specimenRoute: '/projects/spw-workbench/',
+    selector: '#workbench-project',
+    conditions: Object.freeze({ colorMode: 'dark' }),
+    layoutScenarios: Object.freeze(['pocket', 'fold', 'broadsheet']),
+    wonder: 'Workbench SVG strokes, labels, and cards should remain legible in explicit dark mode.',
+    captureValue: 'Theming check: data-spw-color-mode=dark on the Spw Workbench project page.',
+    sourceFiles: Object.freeze([
+      'projects/spw-workbench/index.html',
+      'public/css/systems/svg-surfaces.css',
     ]),
   }),
 ]);
