@@ -1,7 +1,7 @@
 // The browser and agent surfaces share one source-backed initialization recipe.
 export const WORKBENCH = Object.freeze({
   repository: "https://github.com/spwashi/spw-workbench",
-  revision: "320515e052fc192de199bf52e36b6445270470ed",
+  revision: "0ecd2af8d2188c09b888ac169e1ac32672657518",
   mount: ".spw/_workbench",
   node: "^20.19.0 || >=22.12.0",
 });

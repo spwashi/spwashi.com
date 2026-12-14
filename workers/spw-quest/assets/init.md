@@ -16,7 +16,7 @@ Read https://spw.quest/init and initialize .spw/_workbench in this repository. V
 
 test -d .git || git init
 git submodule add https://github.com/spwashi/spw-workbench .spw/_workbench
-git -C .spw/_workbench checkout 320515e052fc192de199bf52e36b6445270470ed
+git -C .spw/_workbench checkout 0ecd2af8d2188c09b888ac169e1ac32672657518
 npm --prefix .spw/_workbench ci --ignore-scripts
 npm --prefix .spw/_workbench run spw:init -- ../.. --preset quest
 npm --prefix .spw/_workbench run spw:doctor -- ../..
@@ -30,7 +30,7 @@ https://spw.quest/git.md
 
 test -d .git || git init
 git submodule add https://github.com/spwashi/spw-workbench .spw/_workbench
-git -C .spw/_workbench checkout 320515e052fc192de199bf52e36b6445270470ed
+git -C .spw/_workbench checkout 0ecd2af8d2188c09b888ac169e1ac32672657518
 git submodule update --init -- .spw/_workbench
 git diff --check
 
@@ -82,5 +82,5 @@ may seed additional authored surfaces; inspect its output and report those names
    Report the file you added or changed and what both commands said.
    Stop before any commit, push, or deploy.
 
-Source: https://github.com/spwashi/spw-workbench/blob/320515e052fc192de199bf52e36b6445270470ed/docs/runtime/md/quick-start.md
-Ownership: https://github.com/spwashi/spw-workbench/blob/320515e052fc192de199bf52e36b6445270470ed/docs/runtime/md/mounted-workbench.md
+Source: https://github.com/spwashi/spw-workbench/blob/0ecd2af8d2188c09b888ac169e1ac32672657518/docs/runtime/md/quick-start.md
+Ownership: https://github.com/spwashi/spw-workbench/blob/0ecd2af8d2188c09b888ac169e1ac32672657518/docs/runtime/md/mounted-workbench.md

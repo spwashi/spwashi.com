@@ -9,7 +9,7 @@ import { OPERATORS, CONTAINERS } from '../src/guide.js';
 import { PIVOT_LIMIT, familiesOf, lineFrom, pivotState, pivotsOf, withBodyPart, withFrontMark } from '../src/pivot.js';
 import { SPECIMENS } from '../src/specimens.js';
 import { BASE_SECURITY } from '../../lib/shell.js';
-import { SPW_PARSER_BUILD, parse, parseExpression, partTable } from '../src/workbench.js';
+import { SPW_PARSER_BUILD, formatSpw, parse, parseExpression, partTable } from '../src/workbench.js';
 
 const get = (path, options) => worker.fetch(new Request(`https://spw.quest${path}`, options));
 const text = async (path) => (await get(path)).text();
@@ -215,8 +215,8 @@ test('into a line and between lines: its parts as handles, the operators primed 
   assert.match(page, /<input type="radio" name="join" value="ordinal" checked>/, 'the body\'s own link is the one offered first');
 });
 
-test('workbench 320515e0 reader keeps glued arrows, hyphenated boolean names, EOF strings, bare ~#, and zero-parse hashOf', () => {
-  assert.equal(SPW_PARSER_BUILD.commit, '320515e052fc');
+test('workbench 0ecd2af8 reader keeps glued arrows, hyphenated boolean names, EOF strings, bare ~#, zero-parse hashOf, and attached act chains', () => {
+  assert.equal(SPW_PARSER_BUILD.commit, '0ecd2af8d218');
 
   const glued = parse('#>entry->page', { eventPolicy: 'none' });
   assert.equal(glued.success, true);
@@ -243,4 +243,10 @@ test('workbench 320515e0 reader keeps glued arrows, hyphenated boolean names, EO
   assert.equal(typeof hashA, 'string');
   assert.equal(table.parses, 0, 'PartTable.hashOf requires zero parses');
   assert.equal(table.hashOf('missing'), null);
+
+  for (const chain of ['?~remember{rain}', 'remember{rain}~?', '.[body]{$[form]{maya@cut[rough]{?remember{rain}}}}']) {
+    const res = parse(chain, { eventPolicy: 'none' });
+    assert.equal(res.success, true, chain);
+  }
+  assert.equal(formatSpw('remember{rain}?', 'remember{rain} ?'), 'remember{rain}?');
 });
