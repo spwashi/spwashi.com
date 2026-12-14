@@ -11,7 +11,7 @@ import { BALLOON_BY_OPERATOR, BALLOON_WORDS, LAYERS, LINE_LIMIT, panelBalloon } 
 import { PARSER_JS } from '../src/parser-text.js';
 import { EXAMPLES, exampleById } from '../src/examples.js';
 import { FILE_DATA, fileKit, outlineFile, paintFile, readFile } from '../src/file-reader.js';
-import { parse as parsePinned } from '../assets/parser/2026.10.13/reader.min.js';
+import { parse as parsePinned } from '../assets/parser/2026.12.13/reader.min.js';
 import { PEER_FONTS, PEER_SCRIPTS } from '../../lib/peer-kit.js';
 import { BASE_SECURITY, escapeHtml } from '../../lib/shell.js';
 import { QUEST_SHEET, QUEST_SHEET_CSS } from '../src/page.js';
@@ -154,7 +154,7 @@ test('the guide opens with a file people keep, read by the worker with scripts o
   const text = page.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
   assert.doesNotMatch(text, /\bGod\b|\bOCD\b|\bADHD\b|\bautis(m|tic)\b|\bbipolar\b|\bdiagnos/i);
   // Scripts on, the guide reads with the reader it pins (shell-pin.js), from this origin, and the site's faces come from this origin too.
-  assert.match(page, /<script type="module">\nimport \{ parse \} from "\/parser\/2026\.10\.13\/reader\.min\.js";/);
+  assert.match(page, /<script type="module">\nimport \{ parse \} from "\/parser\/2026\.12\.13\/reader\.min\.js";/);
   assert.doesNotMatch(page, /src="https?:|url\("https?:/);
   for (const face of PEER_FONTS) {
     assert.ok(page.includes(`<link rel="preload" href="/fonts/${face.file}" as="font" type="font/woff2" crossorigin>`), face.file);

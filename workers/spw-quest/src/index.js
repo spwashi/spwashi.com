@@ -1246,7 +1246,7 @@ function renderOffline() {
   <p>The service worker keeps your guide and your walk ready for instant pocket access even without a signal.</p>
   <div class="offline-links">
     <a href="/#walk">Your Walk</a>
-    <a href="/parser/2026.10.13/">Pinned Parser</a>
+    <a href="/parser/${PINNED_RELEASE}/">Pinned Parser</a>
   </div>
   <p class="offline-retry"><button type="button" class="quiet-button" onclick="location.reload()">Check connection again</button></p>
 </section>`,

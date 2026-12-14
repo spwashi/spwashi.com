@@ -1,7 +1,7 @@
 // The reader the guide imports, pinned to one dated release, so the shell
 // (assets/sw.js) can keep it and check it (PR 2 of
 // .agents/plans/spw-quest/note-shell-design.md). The values are copied from
-// assets/parser/2026.10.13/manifest.json (path reader.min.js); a test fails if
+// assets/parser/2026.12.13/manifest.json (path reader.min.js); a test fails if
 // they drift. assets/sw.js repeats them as literals, with SHELL_VERSION, and a
 // test fails if the served script does not. Changing the pin is a deliberate
 // edit of both files that also increments SHELL_VERSION in both.
@@ -9,11 +9,11 @@
 // On 2026-11-08 the pinned reader and the site's /parser.js gave the same
 // token streams for all fourteen guide files and the walk.
 
-export const SHELL_VERSION = "4";
-export const PINNED_RELEASE = "2026.10.13";
-export const PINNED_READER = "/parser/2026.10.13/reader.min.js";
-export const PINNED_READER_SHA256 = "9928ec7f51a0416ee39857dc3a3b236d071051f484e4da5a3460a8f62c5d4de7";
-export const PINNED_READER_BYTES = 87605;
+export const SHELL_VERSION = "5";
+export const PINNED_RELEASE = "2026.12.13";
+export const PINNED_READER = "/parser/2026.12.13/reader.min.js";
+export const PINNED_READER_SHA256 = "7cba0c3d1e66de898fd9799d387b3a4f8a1569882b8fc745dcf1e3fe3252ca73";
+export const PINNED_READER_BYTES = 203892;
 
 /**
  * Published release names, newest first: the later day, then a patch over its

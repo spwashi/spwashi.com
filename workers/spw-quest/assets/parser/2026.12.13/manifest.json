@@ -1,0 +1,126 @@
+{
+  "schema": "spw.parser-release/2",
+  "name": "2026.12.13",
+  "kind": "release",
+  "day": "2026.12.13",
+  "workbench": {
+    "package": "spw-workbench",
+    "version": "0.3.0",
+    "revision": "0ecd2af8d2188c09b888ac169e1ac32672657518"
+  },
+  "grammar": "0.3.0",
+  "default": {
+    "variant": "full",
+    "form": "min",
+    "path": "parser.js"
+  },
+  "files": [
+    {
+      "path": "full.min.js",
+      "variant": "full",
+      "form": "min",
+      "bytes": 86584,
+      "sha256": "1cb33fc7116b657ad2a3c70120d1d3ba8c2018f2bd0ae7e69b0ec52650cc4db7",
+      "integrity": "sha384-Q54WecByuMAakSwPhy1XaxFKeTXpbUDHcz3p4dntrHxZu5RWKoe1XxEYwMnyvPNk"
+    },
+    {
+      "path": "full.debug.js",
+      "variant": "full",
+      "form": "debug",
+      "bytes": 183796,
+      "sha256": "dd3b8b3e9d6f54ddd9cb62013339bcb6d1695ec1e7831faf5b452339ae7fdaa6",
+      "integrity": "sha384-yRg1fCGjilW7j1uRchCYC+P6sBObw5YJmfEZzTN9KUB+BuvOy4yoAHD0Lz3fQhl3"
+    },
+    {
+      "path": "full.debug.js.map",
+      "variant": "full",
+      "form": "debug",
+      "kind": "map",
+      "bytes": 419596,
+      "sha256": "a6bc9abad48b9f50cd5a7c0e42495b0f0b11692eaa2b88aadca946621bdb0600",
+      "integrity": "sha384-ompBmL/YZebugGcwQnRUgknAzkvG4Fm2V1QF8qasiDtWgXwA33Q6WHWrIX2MREC7"
+    },
+    {
+      "path": "lite.min.js",
+      "variant": "lite",
+      "form": "min",
+      "bytes": 3940,
+      "sha256": "6ee84095fae2c8f30064a64eb1e863728f569963257d9019dd37bcf99173abe2",
+      "integrity": "sha384-yXaGr6SMW68lgm2EwONZ+pIZe64O59YK8YJWg97HsYRBb6bY1+eSa7E+TbiHNrBq"
+    },
+    {
+      "path": "lite.debug.js",
+      "variant": "lite",
+      "form": "debug",
+      "bytes": 7763,
+      "sha256": "7669fe8403033bdacacc9d7eb2c5ae21b677acb1245d89e7d170e118398404f2",
+      "integrity": "sha384-LyU2gerINbbYblBGtYYQQk1kMjPgFy9qD1wdLmB6SUoh23TgCCsT8Qw8sMuoBYb2"
+    },
+    {
+      "path": "lite.debug.js.map",
+      "variant": "lite",
+      "form": "debug",
+      "kind": "map",
+      "bytes": 18621,
+      "sha256": "53b15394f61fee95f5f423f7dbb1d917dcbf9411c48cc94b6e70c59a797ab768",
+      "integrity": "sha384-B9Caiz4rhJdS8FDIKId+IOFDbL+F3XF/3qAw+ARurRKo+tSfn90lpcNzbiDJ0kv+"
+    },
+    {
+      "path": "reader.min.js",
+      "variant": "reader",
+      "form": "min",
+      "bytes": 203892,
+      "sha256": "7cba0c3d1e66de898fd9799d387b3a4f8a1569882b8fc745dcf1e3fe3252ca73",
+      "integrity": "sha384-oTE3D9nqjmQ+u75EPY7x2oA5NxQgN7qXy8L4Elb/xXp218rCAcsRFq1CDfiZvyXa"
+    },
+    {
+      "path": "reader.debug.js",
+      "variant": "reader",
+      "form": "debug",
+      "bytes": 403820,
+      "sha256": "67c13283e35e3780c54b92158e179d239aa5ab17f3967ff3b7d2a5e063997fef",
+      "integrity": "sha384-lAyAIzuJchBAMFa2/jc1fEQhWCsa4b+cBOmyZ2b3dZDT23tMbXw8FuhrUHTtOcat"
+    },
+    {
+      "path": "reader.debug.js.map",
+      "variant": "reader",
+      "form": "debug",
+      "kind": "map",
+      "bytes": 1040960,
+      "sha256": "d2f75a71ea5b5f089337927d19d7a23df3c287f24bb576bd5100d6aa7f55a17d",
+      "integrity": "sha384-ISuNpG3koeC6TuvOd47Hft8LBY9C7QFBYZa2eHE2eBnUBUHlJKeyYhRolL5CsGMt"
+    },
+    {
+      "path": "workbench.min.js",
+      "variant": "workbench",
+      "form": "min",
+      "bytes": 608458,
+      "sha256": "03963d01fca57a799e77614767d45a7475f3e16b51f8034e71cee3f46854e153",
+      "integrity": "sha384-4dXFOnlNrHyMomjAM92I1gl9aYu7zGOUUXt1DPn9TjGNk5++OXiw9UGN9t4/5L50"
+    },
+    {
+      "path": "workbench.debug.js",
+      "variant": "workbench",
+      "form": "debug",
+      "bytes": 1118947,
+      "sha256": "1707433f220a0c5e06fe24ec2ea1c00182d0af84c4df1dc6804e69c4351ddeb3",
+      "integrity": "sha384-o91b3xu5jcsfXJ8vON0aODQNBh65g6jcB+L4TD4vWjMUkPQi62hCFAtuptXkkmFb"
+    },
+    {
+      "path": "workbench.debug.js.map",
+      "variant": "workbench",
+      "form": "debug",
+      "kind": "map",
+      "bytes": 2696387,
+      "sha256": "bc890514f7d7b81b274e3c780b9a0934ff31602bbd18b306a33c1dd210b8d105",
+      "integrity": "sha384-hRNmXfer1yM5JinnmUBlT6P4DA9t29eG3qOzm+a2A/eBFWOIAyz96JLdl6ayaBIh"
+    },
+    {
+      "path": "parser.js",
+      "alias": "full.min.js",
+      "bytes": 86584,
+      "sha256": "1cb33fc7116b657ad2a3c70120d1d3ba8c2018f2bd0ae7e69b0ec52650cc4db7",
+      "integrity": "sha384-Q54WecByuMAakSwPhy1XaxFKeTXpbUDHcz3p4dntrHxZu5RWKoe1XxEYwMnyvPNk"
+    }
+  ]
+}

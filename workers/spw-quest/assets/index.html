@@ -1506,10 +1506,10 @@ you<span data-t="perspective">@</span>guide
   </ul>
   <p>The fuller statement is <a href="https://spwashi.com/topics/software/spw/#expressiveness-goals">what Spw should let you say</a>.</p>
 </details>
-<p class="note" data-release-notice hidden>Release <code data-release-name></code> is published. This page keeps <code>reader.min.js</code> of 2026.10.13. <a href="/">Read the guide with the published release</a>; that loads the release's full build and does not change what this page keeps.</p>
+<p class="note" data-release-notice hidden>Release <code data-release-name></code> is published. This page keeps <code>reader.min.js</code> of 2026.12.13. <a href="/">Read the guide with the published release</a>; that loads the release's full build and does not change what this page keeps.</p>
 <p class="also"><a href="/init">Recipe for agents</a> · <a href="/quest.json">quest.json</a> · <a href="https://github.com/spwashi/spw-workbench">Source</a> · <a href="https://autonomous.feedback/spw.quest?at=/">What was hard to follow</a></p>
 <script type="module">
-import { parse } from "/parser/2026.10.13/reader.min.js";
+import { parse } from "/parser/2026.12.13/reader.min.js";
 (function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
   const form = document.querySelector("form[data-file]");
   if (!form) return;
@@ -2859,7 +2859,7 @@ document.documentElement.dataset.panels = "write act hold name point ask grow";
     return { start: +m[1], end: +m[2], direction: m[3] === "b" ? "backward" : "forward", role: m[5], reader: m[6] };
   }
   return { encode, decode };
-})(), "2026.10.13");
+})(), "2026.12.13");
 (function interactiveInterpretations(catalog) {
   const byToken = new Map(catalog.map((item) => [item.token, item]));
   const dock = document.querySelector("[data-interpret-dock]");
@@ -3080,7 +3080,7 @@ document.documentElement.dataset.panels = "write act hold name point ask grow";
       line.hidden = false;
     })
     .catch(() => {});
-})("2026.10.13", function newestPublished(entries) {
+})("2026.12.13", function newestPublished(entries) {
   const pattern = /^(\d{4}\.\d{2}\.\d{2})(?:-(pre|patch)\.([1-9]\d*))?$/;
   const tiers = { prerelease: 0, release: 1, patch: 2 };
   const read = [];

@@ -2,6 +2,12 @@
   "schema": "spw.parser-index/2",
   "releases": [
     {
+      "name": "2026.12.13",
+      "kind": "release",
+      "day": "2026.12.13",
+      "revision": "0ecd2af8d2188c09b888ac169e1ac32672657518"
+    },
+    {
       "name": "2026.11.13",
       "kind": "release",
       "day": "2026.11.13",

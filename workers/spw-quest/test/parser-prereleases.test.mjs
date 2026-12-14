@@ -5,6 +5,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BASE_SECURITY } from '../../lib/shell.js';
 import { CarryError, carryRelease, checkAssets, prunePrereleases } from '../carry-parser-release.mjs';
+import { PINNED_READER } from '../src/shell-pin.js';
 import { switchLoader } from '../src/parser-switch.js';
 import { FILES, IMMUTABLE, MINUTE, REV_A, REV_B, REV_C, SHORT, assetsFrom, editManifest, get, rewriteListed, run, scratch, writeRelease } from './parser-fixtures.mjs';
 
@@ -261,7 +262,7 @@ const GUIDE_CSP = BASE_SECURITY['Content-Security-Policy']
 // Two jobs, two strings: a ?parser= page must never statically import /parser.js,
 // and the plain guide statically imports the reader it pins (shell-pin.js).
 const STATIC_IMPORT = '<script type="module">\nimport { parse } from "/parser.js";';
-const PINNED_IMPORT = '<script type="module">\nimport { parse } from "/parser/2026.10.13/reader.min.js";';
+const PINNED_IMPORT = `<script type="module">\nimport { parse } from "${PINNED_READER}";`;
 
 test('?parser= switches the guide to a /parser/ build, with a banner that says so', async () => {
   const cases = [
