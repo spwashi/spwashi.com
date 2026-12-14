@@ -3,7 +3,8 @@ import { startersSection } from "./starters.js";
 import { EXAMPLE_FILE, EXAMPLE_FILE_HEADERS, EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
 import { STEPS } from "./steps.js";
-import { spokenLine } from "./workbench.js";
+import { spokenLine, SPW_PARSER_BUILD } from "./workbench.js";
+import { selectionKit } from "./selection.js";
 import { embedResponse } from "./embed.js";
 import { LINE_LIMIT, liveScript } from "./reader.js";
 import { FILE_CSS, FILE_LIMIT, SHELF_FROM_PAGE, editorField, handBar, keepReadings, landingLine, liveFileScript, outlineFile, paintFile, readFile, shelfBlock, snippetCanvasSource } from "./file-reader.js";
@@ -736,7 +737,7 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
   <meta property="og:url" content="https://spw.quest/">
   <meta property="og:image" content="${socialImage("https://spw.quest/icons/quest-512.png")}">
   <meta property="og:image:alt" content="The spw.quest mark">`,
-    script: `document.documentElement.dataset.setupSets = ${JSON.stringify(setIds)};\ndocument.documentElement.dataset.panels = ${JSON.stringify(STEPS.map((step) => step.id).join(" "))};\n(${forwardOldHash.toString()})();\n(${toolActions.toString()})();\n(${interactiveInterpretations.toString()})(${JSON.stringify(interpretCatalog).replace(/</g, "\\u003c")});\n(${releaseNotice.toString()})(${JSON.stringify(PINNED_RELEASE)}, ${newestPublished.toString()});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
+    script: `document.documentElement.dataset.setupSets = ${JSON.stringify(setIds)};\ndocument.documentElement.dataset.panels = ${JSON.stringify(STEPS.map((step) => step.id).join(" "))};\n(${forwardOldHash.toString()})();\n(${toolActions.toString()})((${selectionKit.toString()})(), ${JSON.stringify(PINNED_RELEASE)});\n(${interactiveInterpretations.toString()})(${JSON.stringify(interpretCatalog).replace(/</g, "\\u003c")});\n(${releaseNotice.toString()})(${JSON.stringify(PINNED_RELEASE)}, ${newestPublished.toString()});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
     themeCss: `${FILE_CSS}
     ${GUIDE_CSS}
     ${WALK_CSS}
@@ -983,7 +984,7 @@ function renderBuild(slots, script = assemble(slots), filename = `${slots.word |
     description: "Start from a song, a picture brief or a scene: edit the file, see what a tool reads from it, and take any line apart, each slot offering the words the rest of the file already uses.",
     canonical: "https://spw.quest/build",
     head: QUEST_HEAD,
-    script: `(${readSpw64.toString()})();\n(${toolActions.toString()})();\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
+    script: `const selection = (${selectionKit.toString()})();\n(${readSpw64.toString()})(selection);\n(${toolActions.toString()})(selection, ${JSON.stringify(SPW_PARSER_BUILD.release || SPW_PARSER_BUILD.commit)});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
     themeCss: `${FILE_CSS}
     ${BUILD_CSS}
     ${lensCss()}

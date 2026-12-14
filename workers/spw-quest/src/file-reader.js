@@ -855,6 +855,10 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
   const tabs = [...document.querySelectorAll(".examples a[data-example]")];
   const byId = new Map(examples.map((example) => [example.id, example]));
   const activeExample = () => byId.get(tabs.find((other) => other.getAttribute("aria-current"))?.dataset.example || "");
+  field.spwSelectionRole = () => {
+    const part = view?.parts.find(p => p.a === field.selectionStart && p.b === field.selectionEnd);
+    return part?.kind === "brace" ? ({ "brace:[": "mode", "brace:{": "body", "brace:(": "scene", "brace:<": "concept" })[part.key] : part?.kind;
+  };
   const carryDoors = () => {
     const text = field.value;
     if (canvasDoor) {
@@ -869,6 +873,7 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
       if (!siteDoor.hidden) siteDoor.href = `https://spwashi.com/tools/spw-parser/?spw_source=${encodeURIComponent(text)}#literal-parser`;
     }
   };
+  field.refreshCanvas = carryDoors;
   field.addEventListener("input", carryDoors);
   carryDoors();
   // Typing an opening brace over a selection wraps it in the pair, and keeps it selected.

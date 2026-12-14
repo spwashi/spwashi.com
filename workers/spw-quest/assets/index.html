@@ -1660,6 +1660,10 @@ import { parse } from "/parser/2026.10.13/reader.min.js";
   const tabs = [...document.querySelectorAll(".examples a[data-example]")];
   const byId = new Map(examples.map((example) => [example.id, example]));
   const activeExample = () => byId.get(tabs.find((other) => other.getAttribute("aria-current"))?.dataset.example || "");
+  field.spwSelectionRole = () => {
+    const part = view?.parts.find(p => p.a === field.selectionStart && p.b === field.selectionEnd);
+    return part?.kind === "brace" ? ({ "brace:[": "mode", "brace:{": "body", "brace:(": "scene", "brace:<": "concept" })[part.key] : part?.kind;
+  };
   const carryDoors = () => {
     const text = field.value;
     if (canvasDoor) {
@@ -1674,6 +1678,7 @@ import { parse } from "/parser/2026.10.13/reader.min.js";
       if (!siteDoor.hidden) siteDoor.href = `https://spwashi.com/tools/spw-parser/?spw_source=${encodeURIComponent(text)}#literal-parser`;
     }
   };
+  field.refreshCanvas = carryDoors;
   field.addEventListener("input", carryDoors);
   carryDoors();
   // Typing an opening brace over a selection wraps it in the pair, and keeps it selected.
@@ -2758,7 +2763,7 @@ document.documentElement.dataset.panels = "write act hold name point ask grow";
   if (sets.includes(id)) location.replace(`/install#${id}`);
   else if (panels.includes(id)) location.replace(`/learn#${id}`);
 })();
-(function toolActions() {
+(function toolActions(selection, reader) {
   const box = document.querySelector("form[data-file]");
   if (!box) return;
   const field = box.elements.script;
@@ -2775,15 +2780,22 @@ document.documentElement.dataset.panels = "write act hold name point ask grow";
     box.requestSubmit(box.querySelector("[data-tool='read']"));
   });
   // factshift.center opens what the editor holds now, carried in the fragment.
-  const factshift = box.querySelector("[data-tool='factshift']");
-  factshift?.addEventListener("click", () => {
-    const field = box.querySelector("textarea[name='script']");
-    if (!field) return;
-    const bytes = new TextEncoder().encode(field.value);
-    let binary = "";
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    factshift.setAttribute("href", `https://factshift.center/#spw64=${btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`);
-  });
+  for (const factshift of box.querySelectorAll("[data-tool='factshift'], a.file-canvas")) {
+    factshift.addEventListener("click", () => {
+      const field = box.querySelector("textarea[name='script']");
+      if (!field) return;
+      if (factshift.matches("a.file-canvas")) {
+        field.refreshCanvas?.();
+        if (field.selectionStart === field.selectionEnd) return;
+      }
+      const bytes = new TextEncoder().encode(field.value);
+      let binary = "";
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      const focus = selection?.encode(field.value, field.selectionStart, field.selectionEnd,
+        field.selectionDirection, field.spwSelectionRole?.(), reader);
+      factshift.setAttribute("href", `https://factshift.center/#spw64=${btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}${focus ? "&focus=" + focus : ""}`);
+    });
+  }
   const share = box.querySelector("[data-tool='share']");
   share?.addEventListener("click", async (event) => {
     if (!navigator.clipboard) return;
@@ -2825,7 +2837,29 @@ document.documentElement.dataset.panels = "write act hold name point ask grow";
     URL.revokeObjectURL(url);
     say(`Downloaded ${downloadName}.`);
   });
-})();
+})((function selectionKit() {
+  function digest(source) {
+    let h = 2166136261;
+    for (let i = 0; i < source.length; i++) h = Math.imul(h ^ source.charCodeAt(i), 16777619);
+    return (h >>> 0).toString(16);
+  }
+  function valid(source, a, b) {
+    const split = (i) => /[\uD800-\uDBFF]/.test(source[i - 1]) && /[\uDC00-\uDFFF]/.test(source[i]);
+    return Number.isInteger(a) && Number.isInteger(b) && a >= 0 && a < b && b <= source.length && !split(a) && !split(b);
+  }
+  function encode(source, start, end, direction, role, reader) {
+    if (!valid(source, start, end)) return "";
+    const name = /^[a-z][a-z0-9.-]{0,39}$/.test(role || "") ? role : "selection";
+    const revision = /^[a-zA-Z0-9.-]{1,64}$/.test(reader || "") ? reader : "local";
+    return ["v1", start, end, direction === "backward" ? "b" : "f", digest(source), name, revision].join(":");
+  }
+  function decode(source, token) {
+    const m = /^v1:(\d{1,9}):(\d{1,9}):([bf]):([0-9a-f]{1,8}):([a-z][a-z0-9.-]{0,39}):([a-zA-Z0-9.-]{1,64})$/.exec(token || "");
+    if (!m || !valid(source, +m[1], +m[2]) || digest(source) !== m[4]) return null;
+    return { start: +m[1], end: +m[2], direction: m[3] === "b" ? "backward" : "forward", role: m[5], reader: m[6] };
+  }
+  return { encode, decode };
+})(), "2026.10.13");
 (function interactiveInterpretations(catalog) {
   const byToken = new Map(catalog.map((item) => [item.token, item]));
   const dock = document.querySelector("[data-interpret-dock]");

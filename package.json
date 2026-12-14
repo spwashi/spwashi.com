@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "check:spw-reader-candidate": "node workers/spw-quest/check-reader-candidate.mjs",
     "build": "node scripts/build-compile.mjs --with-css && node --import ./scripts/lib/register-public-imports.mjs scripts/build.mjs",
     "build:local": "npm run build -- --local",
     "build:compile": "node scripts/build-compile.mjs",

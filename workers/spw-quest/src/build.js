@@ -1,7 +1,7 @@
 // The script tool: one expression you can mutate, and the .spw you copy, format,
 // or download. Slot links keep every other slot. The script field can hold any
 // text; format only tightens spacing when the parser accepts the whole script.
-import { quietParse } from "./workbench.js";
+import { quietParse, formatSpw } from "./workbench.js";
 import { readContainers } from "../../../public/js/semantic/expression-query.js";
 import { escapeHtml } from "../../lib/shell.js";
 import { CONTAINERS, OPERATORS, OPERATOR_BY_SIGIL, PARTICLE_AIMS } from "./guide.js";
@@ -173,8 +173,8 @@ export const factshiftScriptHref = (text) => `https://factshift.center/#spw64=${
  * the editor in place, with no reload, so it stays in this browser; the
  * reading follows as for an edit, and Read takes its first line apart.
  */
-export function readSpw64() {
-  const match = /^#spw64=([A-Za-z0-9_-]+)$/.exec(location.hash);
+export function readSpw64(selection) {
+  const match = /^#spw64=([A-Za-z0-9_-]+)(?:&focus=([^&]*))?$/.exec(location.hash);
   const field = document.querySelector("form[data-file] textarea");
   if (!match || !field) return;
   try {
@@ -183,6 +183,17 @@ export function readSpw64() {
     field.value = new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
     history.replaceState(history.state, "", location.pathname + location.search);
     field.dispatchEvent(new Event("input", { bubbles: true }));
+    const focus = selection?.decode(field.value, match[2]);
+    if (focus) {
+      field.focus();
+      field.setSelectionRange(focus.start, focus.end, focus.direction);
+      field.dataset.selectionRole = focus.role;
+      field.dataset.selectionReader = focus.reader;
+      field.addEventListener("input", () => {
+        delete field.dataset.selectionRole;
+        delete field.dataset.selectionReader;
+      }, { once: true });
+    }
   } catch {
     // An unreadable script leaves the page as it is.
   }
@@ -239,73 +250,36 @@ export function definitionFact(value) {
   return "1 part";
 }
 
-const glue = (prev, token) => {
-  if (!prev) return "";
-  if (token.type === "COMMENT" || prev.type === "COMMENT") return " ";
-  if (token.type === "COMMA") return "";
-  if (prev.type === "COMMA") return " ";
-  if (token.type === "CONTAINER_CLOSE" || token.type === "CAPSULE_CLOSE") return "";
-  if (prev.type === "CONTAINER_OPEN" || prev.type === "CAPSULE_OPEN") return "";
-  if ((prev.type === "CONTAINER_CLOSE" || prev.type === "CAPSULE_CLOSE")
-    && (token.type === "CONTAINER_OPEN" || token.type === "CAPSULE_OPEN")) return "";
-  if ((prev.type === "IDENTIFIER" || prev.type === "STRING" || prev.type === "PHRASE")
-    && (token.type === "CONTAINER_OPEN" || token.type === "CAPSULE_OPEN")) return "";
-  if (prev.type === "PARTICLE") return " ";
-  if (prev.type === "OPERATOR" && prev.value !== "=") return "";
-  if (token.type === "COLON") return "";
-  if (prev.type === "COLON" || token.value === "=" || prev.value === "=") return " ";
-  return " ";
-};
-
-const joinTokens = (tokens) => tokens.map((token, index) => glue(tokens[index - 1], token) + token.value).join("");
-
-const tidy = (source) => {
-  const lines = String(source).replace(/\r\n/g, "\n").split("\n").map((line) => line.replace(/[ \t]+$/g, ""));
-  const collapsed = [];
-  for (const line of lines) {
-    if (!line.trim() && !collapsed.at(-1)?.trim()) continue;
-    collapsed.push(line);
-  }
-  while (collapsed[0] === "") collapsed.shift();
-  while (collapsed.at(-1) === "") collapsed.pop();
-  return collapsed.length ? `${collapsed.join("\n")}\n` : "";
-};
-
-/**
- * Tighten a script the parser accepts: the mark sits on the word, braces sit
- * on the word, a comma keeps one space, and indentation and blank lines stay.
- * A script the parser rejects is only tidied, never rewritten.
- */
+// The older site reader has no formatter. Retain all existing operator
+// boundaries and verify the entire candidate before accepting a whitespace edit.
 export function formatScript(source) {
   const text = String(source ?? "").slice(0, MAX_SCRIPT);
   if (!text.trim()) return "";
-  let result;
-  try {
-    result = quietParse(text);
-  } catch {
-    return tidy(text);
+  if (formatSpw) return formatSpw(text);
+  const signature = (result) => {
+    if (!result.success || !result.ast || !result.completeness?.complete || result.dialectPreprocessed || result.errors.length) return null;
+    const tokens = result.tokens.filter(t => t.type !== "WHITESPACE").map(t => [t.type, t.value]);
+    return JSON.stringify([tokens, result.ast], (key, value) => ["span", "leftGap", "rightGap"].includes(key) ? undefined : value);
+  };
+  const parsed = quietParse(text);
+  const before = signature(parsed);
+  if (!before) return text;
+  let out = "", cursor = 0, previous;
+  for (const token of parsed.tokens) {
+    if (token.type === "WHITESPACE" || token.type === "EOF") continue;
+    const start = token.span.start.offset;
+    let gap = text.slice(cursor, start);
+    if (previous && /^[ \t]*$/.test(gap) && previous !== "COMMENT" && token.type !== "COMMENT") {
+      if (previous === "CONTAINER_OPEN" || previous === "CAPSULE_OPEN" ||
+          ["CONTAINER_CLOSE", "CAPSULE_CLOSE", "COMMA"].includes(token.type)) gap = "";
+      else if (previous === "COMMA" || gap) gap = " ";
+    }
+    cursor = token.span.end.offset;
+    out += gap + text.slice(start, cursor);
+    previous = token.type;
   }
-  if (!result?.success || result.completeness?.proseFallback || !result.tokens?.length) return tidy(text);
-  const tokens = result.tokens.filter((token) => token.type !== "WHITESPACE" && token.type !== "EOF");
-  if (!tokens.length) return tidy(text);
-  const groups = [];
-  for (const token of tokens) {
-    const line = token.span?.start?.line || 1;
-    const current = groups.at(-1);
-    if (!current || current.line !== line) groups.push({ line, tokens: [token] });
-    else current.tokens.push(token);
-  }
-  let out = "";
-  let lastLine = null;
-  for (const group of groups) {
-    if (lastLine != null) out += group.line - lastLine > 1 ? "\n\n" : "\n";
-    lastLine = group.line;
-    const offset = group.tokens[0].span?.start?.offset ?? 0;
-    const lineStart = text.lastIndexOf("\n", offset - 1) + 1;
-    const indent = (text.slice(lineStart, offset).match(/^[ \t]*/) || [""])[0];
-    out += indent + joinTokens(group.tokens);
-  }
-  return out.endsWith("\n") ? out : `${out}\n`;
+  out += text.slice(cursor);
+  return out !== text && signature(quietParse(out)) === before ? out : text;
 }
 
 /** Distinct marks and braces in a script, in the order the parser met them. */
@@ -429,7 +403,7 @@ function ledger(source, slots, base = BUILD_DEFAULTS) {
 }
 
 /** Copy, format, and download read the script field. Slot changes are links, so they work with scripts off. */
-export function toolActions() {
+export function toolActions(selection, reader) {
   const box = document.querySelector("form[data-file]");
   if (!box) return;
   const field = box.elements.script;
@@ -446,15 +420,22 @@ export function toolActions() {
     box.requestSubmit(box.querySelector("[data-tool='read']"));
   });
   // factshift.center opens what the editor holds now, carried in the fragment.
-  const factshift = box.querySelector("[data-tool='factshift']");
-  factshift?.addEventListener("click", () => {
-    const field = box.querySelector("textarea[name='script']");
-    if (!field) return;
-    const bytes = new TextEncoder().encode(field.value);
-    let binary = "";
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    factshift.setAttribute("href", `https://factshift.center/#spw64=${btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`);
-  });
+  for (const factshift of box.querySelectorAll("[data-tool='factshift'], a.file-canvas")) {
+    factshift.addEventListener("click", () => {
+      const field = box.querySelector("textarea[name='script']");
+      if (!field) return;
+      if (factshift.matches("a.file-canvas")) {
+        field.refreshCanvas?.();
+        if (field.selectionStart === field.selectionEnd) return;
+      }
+      const bytes = new TextEncoder().encode(field.value);
+      let binary = "";
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      const focus = selection?.encode(field.value, field.selectionStart, field.selectionEnd,
+        field.selectionDirection, field.spwSelectionRole?.(), reader);
+      factshift.setAttribute("href", `https://factshift.center/#spw64=${btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}${focus ? "&focus=" + focus : ""}`);
+    });
+  }
   const share = box.querySelector("[data-tool='share']");
   share?.addEventListener("click", async (event) => {
     if (!navigator.clipboard) return;

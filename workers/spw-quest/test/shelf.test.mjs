@@ -109,7 +109,7 @@ test('a script travels to factshift.center in the fragment as base64url, from /b
   const script = 'garden[care]{seed; water}';
   const build = await (await get(`/build?script=${encodeURIComponent(script)}`)).text();
   assert.ok(build.includes(`href="${factshiftScriptHref(script)}" data-tool="factshift">Open on factshift.center</a>`), 'build links its file');
-  assert.match(build, /function readSpw64\(\)/, 'build reads #spw64= into the editor');
+  assert.match(build, /function readSpw64\(selection\)/, 'build reads #spw64= into the editor');
   const guide = await (await get('/')).text();
   assert.ok(guide.includes(`href="${factshiftScriptHref(EXAMPLES[0].script)}" data-tool="factshift"`), 'the guide links the open example');
 });

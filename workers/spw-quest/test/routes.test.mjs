@@ -503,7 +503,7 @@ test('a script can be formatted and downloaded', async () => {
   });
   assert.equal(formatted.status, 200);
   const page = await formatted.text();
-  assert.match(page, />~door\(morning\)\[closed\]\{hinge, frame, key\}\n?<\/textarea>/);
+  assert.match(page, />~ door \(morning\) \[closed\] \{hinge, frame, key\}\n?<\/textarea>/);
   const download = await get('spw.quest', '/script.spw?mark=~&word=door&concept=&scene=morning&mode=closed&definition=hinge%2C%20frame%2C%20key');
   assert.equal(download.status, 200);
   assert.equal(download.headers.get('content-type'), 'text/plain; charset=UTF-8');

@@ -204,3 +204,7 @@ Copy one into an agent. Each prompt is read-only unless it says otherwise, and n
 - `node --check` on touched files.
 - Phone stills through the harness for any change a reader sees.
 - For C, a real install on a scratch repository through `spw:doctor`.
+
+## Align · selected Spw across readers
+
+Keep both pins. Check formatting against the reader, preserving operator adjacency and refusing structural changes. Carry a validated UTF-16 selection in the existing fragment to the canvas and back to /build. Discard stale focus independently of the script. Compare the candidate with the pinned reader and the local canvas tests in memory.
