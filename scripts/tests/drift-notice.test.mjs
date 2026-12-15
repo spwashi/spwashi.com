@@ -14,6 +14,7 @@ import {
   deployReceipt,
   lastNotice,
   lastNoticeLines,
+  ledgerSlot,
   noticeSummary,
   reproduceCommand,
   smokeReceipt,
@@ -186,6 +187,54 @@ test('the ledger keeps a failure open until its check runs clean, and carries it
   assert.equal(passed.open.length, 0);
   assert.equal(passed.cleared[0].where, 'curriculum-hero-focus');
   assert.equal(passed.ledger.cleared[0].firstSeen, '2026-10-14');
+});
+
+test('the roster is a queue: a late or skipped scheduled run takes the next slot and loses no room', () => {
+  // No place kept yet: the UTC day starts the roster.
+  assert.equal(ledgerSlot(null, 9), 9);
+
+  // A scheduled run that finished slot 8 keeps it; the next run takes 9,
+  // whatever day GitHub starts it on.
+  const night8 = updateLedger(null, {
+    attention: { ok: true, failures: [] },
+    month: { day: 8, ids: ['about-opening', 'now-opening'] },
+  }, { date: '2026-12-08', sha: 'a', advance: true });
+  assert.deepEqual(night8.ledger.rotation, { day: 8, date: '2026-12-08', sha: 'a' });
+  assert.equal(ledgerSlot(night8.ledger, 10), 9);
+
+  // A run after a deploy takes the same slot and leaves the place where it was.
+  const afterDeploy = updateLedger(night8.ledger, {
+    attention: { ok: true, failures: [] },
+    month: { day: 9, ids: ['about-opening', 'membership-opening'] },
+  }, { date: '2026-12-10' });
+  assert.equal(afterDeploy.ledger.rotation.day, 8);
+
+  // A check that did not finish, or did not run, leaves the place too, so its slot comes again.
+  const broke = updateLedger(night8.ledger, {
+    attention: { ok: true, failures: [], broke: true },
+    month: { day: 9, ids: ['about-opening', 'membership-opening'] },
+  }, { date: '2026-12-10', advance: true });
+  assert.equal(broke.ledger.rotation.day, 8);
+  const skipped = updateLedger(night8.ledger, { month: { day: 9 } }, { date: '2026-12-10', advance: true });
+  assert.equal(skipped.ledger.rotation.day, 8);
+
+  // The last slot wraps to the first.
+  const last = updateLedger(null, { attention: { ok: true, failures: [] }, month: { day: 31 } }, { date: '2026-12-31', advance: true });
+  assert.equal(ledgerSlot(last.ledger, 1), 1);
+});
+
+test('the slot command reads the ledger and falls back to the given day', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'drift-slot-'));
+  try {
+    const script = fileURLToPath(new URL('../drift-notice.mjs', import.meta.url));
+    const ledgerFile = path.join(dir, 'drift-ledger.json');
+    const slot = (args) => execFileSync(process.execPath, [script, 'slot', '--ledger', ledgerFile, ...args], { encoding: 'utf8' });
+    assert.equal(slot(['--fallback', '14']), '14');
+    writeFileSync(ledgerFile, JSON.stringify({ schema: 'drift-ledger.v0', open: {}, rotation: { day: 12 } }));
+    assert.equal(slot(['--fallback', '14']), '13');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('a check that runs whole clears what it no longer lists; a rotating one clears only what it ran', () => {

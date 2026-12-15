@@ -5,9 +5,12 @@ name: Drift notice
 # stop Pages. Each job writes a short receipt. The last job assembles
 # notice.json: smoke reasons, the plan index, citation verdicts, high
 # advisories, the day's subjects, and the pocket attention receipt.
-# The receipt is about-opening plus the UTC day's still and state. The roster
-# starts on the 1st and walks one non-home still a day. Days 7, 14, 21, and 28
-# also keep that week's climate still. Home stays out.
+# The receipt is about-opening plus the roster slot's still and state. The
+# roster walks one non-home still a slot, and slots 7, 14, 21, and 28 also keep
+# that week's climate still. Home stays out. The ledger keeps the last slot a
+# scheduled run finished and every run takes the slot after it, so a run that
+# GitHub starts late, or a day it skips, moves on one slot and loses no room.
+# Runs after a deploy take the same slot and leave the place where it was.
 # Smoke keeps five core routes and adds that day's route. Dark and
 # high-contrast add a query. Other states stay on the still.
 # Readings use a closed vocabulary. A missed prepare is step-not-landed.
@@ -79,9 +82,12 @@ jobs:
         id: check
         run: |
           set -o pipefail
-          base=$(node --input-type=module -e "
+          # The roster slot due, from the ledger; the UTC day only starts it.
+          slot=$(node scripts/drift-notice.mjs slot --ledger drift-ledger.json --fallback "$(date -u +%-d)")
+          echo "slot=${slot}"
+          base=$(SLOT="${slot}" node --input-type=module -e "
             import { nightlyMonthReceipt } from './scripts/lib/visual-capture-plan.mjs';
-            const receipt = nightlyMonthReceipt(new Date().getUTCDate());
+            const receipt = nightlyMonthReceipt(Number(process.env.SLOT));
             process.stdout.write(receipt.smoke.routes.join(','));
           ")
           # A route that failed stays in until it passes.
@@ -124,22 +130,23 @@ jobs:
           path: drift-ledger.json
           key: drift-ledger-${{ github.run_id }}
           restore-keys: drift-ledger-
-      - name: Record the month day
+      - name: Record the roster slot
         env:
           WHOLE_MONTH: ${{ github.event.schedule == '47 9 * * 0' && '1' || '' }}
         run: |
           node --input-type=module -e "
             import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
             import { nightlyMonthReceipt } from './scripts/lib/visual-capture-plan.mjs';
-            import { carryList } from './scripts/drift-notice.mjs';
-            const receipt = nightlyMonthReceipt(new Date().getUTCDate());
+            import { carryList, ledgerSlot } from './scripts/drift-notice.mjs';
+            const ledger = existsSync('drift-ledger.json') ? JSON.parse(readFileSync('drift-ledger.json', 'utf8')) : null;
+            // The roster slot due, from the ledger; the UTC day only starts it.
+            const receipt = nightlyMonthReceipt(ledgerSlot(ledger, new Date().getUTCDate()));
             // Sunday takes every still of the month; other days take the day's,
             // plus any still that failed and has not passed since.
             const whole = process.env.WHOLE_MONTH === '1';
             const base = whole
               ? [...new Set(Array.from({ length: 31 }, (_, i) => nightlyMonthReceipt(i + 1).ids).flat())]
               : receipt.ids;
-            const ledger = existsSync('drift-ledger.json') ? JSON.parse(readFileSync('drift-ledger.json', 'utf8')) : null;
             const ids = carryList(ledger, 'attention', base);
             const carried = ids.filter((id) => !base.includes(id));
             const ran = { ...receipt, ids, carried, whole };
@@ -356,7 +363,7 @@ jobs:
             --subjects subjects.txt \
             --deploy deploy-receipt.json \
             --checks "smoke=${SMOKE},attention=${ATTENTION},plans=${PLANS},citations=${CITATIONS},built=${BUILT}" \
-            --annotate --judge
+            --annotate --judge ${{ github.event_name == 'schedule' && '--advance' || '' }}
           code=$?
           cat notice.md >> "$GITHUB_STEP_SUMMARY" || exit 1
           exit $code

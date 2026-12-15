@@ -71,6 +71,20 @@ export function nightlyMonthId(dayOfMonth) {
 }
 
 /**
+ * The roster slot a run takes. The queue keeps the last slot a scheduled run
+ * finished (the ledger's rotation.day) and takes the one after it, so a run
+ * GitHub starts late, or a day it skips, moves the roster on by one instead
+ * of losing a room. With no slot kept yet, the UTC day of the month starts it.
+ */
+export function nightlyDueSlot(rotation, fallbackDay = 1) {
+  const last = Number(rotation?.day);
+  if (Number.isInteger(last) && last >= 1 && last <= NIGHTLY_MONTH_IDS.length) {
+    return (last % NIGHTLY_MONTH_IDS.length) + 1;
+  }
+  return nightlyMonthDay(fallbackDay);
+}
+
+/**
  * about-opening every night, plus that day's still.
  * Days 7, 14, 21, and 28 also keep that week's climate still.
  */
