@@ -79,6 +79,7 @@ import {
   nightlyClimateId,
   NIGHTLY_CLIMATE_IDS,
   nightlyMonthId,
+  nightlyDueSlot,
   nightlyAttentionIds,
   nightlyMonthReceipt,
   NIGHTLY_MONTH_IDS,
@@ -1397,6 +1398,13 @@ test('a month of nights starts on the 1st and keeps one climate still at each we
   assert.equal(nightlyMonthId(Number.NaN), 'about-opening-dark');
   assert.equal(nightlyMonthId('nope'), 'about-opening-dark');
   assert.equal(new Set(Array.from({ length: 26 }, (_, index) => nightlyMonthId(index + 1))).size, 26);
+
+  assert.equal(nightlyDueSlot(null, 9), 9);
+  assert.equal(nightlyDueSlot({ day: 8 }, 15), 9);
+  assert.equal(nightlyDueSlot({ day: NIGHTLY_MONTH_IDS.length }, 15), 1);
+  assert.equal(nightlyDueSlot({ day: 0 }, 15), 15);
+  assert.equal(nightlyDueSlot({ day: 'nope' }, 15), 15);
+  assert.equal(nightlyDueSlot({ day: 99 }, 15), 15);
 
   assert.deepEqual(nightlyAttentionIds(1), ['about-opening', 'about-opening-dark']);
   assert.deepEqual(nightlyAttentionIds(6), ['about-opening', 'town-opening']);

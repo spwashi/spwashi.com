@@ -16,6 +16,7 @@
  *     [--checks smoke=success/0,attention=success/1] [--deploy deploy-receipt.json] \
  *     [--annotate] [--judge]
  *   node scripts/drift-notice.mjs carry --ledger ledger.json --job attention --base a,b
+ *   node scripts/drift-notice.mjs slot --ledger ledger.json --fallback <UTC day>
  *   node scripts/drift-notice.mjs deploy --conclusion failure --sha <sha> \
  *     --jobs deploy-jobs.json --served deploy-served.json
  *   node scripts/drift-notice.mjs last      (npm run drift:last: the newest notice, no login)
@@ -27,6 +28,10 @@
  * (first seen this run) or standing (seen before). Advisories and pending
  * worker deploys are decisions, not drift: they are listed apart and never
  * fail the run.
+ *
+ * The ledger also keeps the roster's place (rotation.day). Each scheduled run
+ * (assemble --advance) records the slot it finished, and the next run takes
+ * the slot after it (slot), so a late or skipped run cannot lose a room.
  *
  * The notice sets the run's color (--judge). Red asks for a look today: a
  * deploy that did not succeed, a check that did not finish, or a failure
@@ -42,6 +47,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { nightlyDueSlot } from './lib/snapshots/nightly.mjs';
 
 const CAP = { citations: 20, audit: 15, subjects: 30, plans: 20, attention: 8 };
 
@@ -173,7 +179,7 @@ export function reproduceCommand(job, where = '') {
 }
 
 function emptyLedger() {
-  return { schema: 'drift-ledger.v0', updated: '', sha: '', open: {}, decide: {}, cleared: [] };
+  return { schema: 'drift-ledger.v0', updated: '', sha: '', open: {}, decide: {}, cleared: [], rotation: null };
 }
 
 export function readLedger(value) {
@@ -184,7 +190,13 @@ export function readLedger(value) {
     open: { ...(value.open || {}) },
     decide: { ...(value.decide || {}) },
     cleared: Array.isArray(value.cleared) ? value.cleared : [],
+    rotation: value.rotation && typeof value.rotation === 'object' ? { ...value.rotation } : null,
   };
+}
+
+/** The roster slot this run takes: the one after the last slot a scheduled run finished. */
+export function ledgerSlot(ledger, fallbackDay) {
+  return nightlyDueSlot(readLedger(ledger).rotation, fallbackDay);
 }
 
 /** A still's failures may name a variant (about-opening-keys); carry the still asked for. */
@@ -214,10 +226,17 @@ function failureKey(job, row) {
  * Fold one run's receipts into the ledger. A job that did not run, or did not
  * finish, leaves its open failures alone. A rotating job (smoke, attention)
  * clears only what it ran; the others clear whatever they no longer list.
+ * With advance (a scheduled run), a pocket attention check that finished
+ * records its roster slot, so the next run takes the slot after it. A check
+ * that did not finish leaves the place where it was, and its slot comes again.
  */
-export function updateLedger(previous, jobs = {}, { date = '', sha = '' } = {}) {
+export function updateLedger(previous, jobs = {}, { date = '', sha = '', advance = false } = {}) {
   const before = readLedger(previous);
-  const ledger = { ...emptyLedger(), updated: date, sha, open: {}, decide: {}, cleared: [...before.cleared] };
+  const ledger = { ...emptyLedger(), updated: date, sha, open: {}, decide: {}, cleared: [...before.cleared], rotation: before.rotation };
+  const slot = Number(jobs.month?.day);
+  if (advance && jobs.attention && !jobs.attention.skipped && !jobs.attention.broke && Number.isInteger(slot) && slot >= 1) {
+    ledger.rotation = { day: slot, date, sha };
+  }
   const cleared = [];
 
   for (const job of DRIFT_JOBS) {
@@ -632,6 +651,11 @@ function main() {
     process.stdout.write(list.join(','));
     return;
   }
+  else if (command === 'slot') {
+    const fallback = Number(flag(args, '--fallback')) || new Date().getUTCDate();
+    process.stdout.write(String(ledgerSlot(readJsonFile(flag(args, '--ledger')), fallback)));
+    return;
+  }
   else if (command === 'deploy') {
     receipt = deployReceipt({
       conclusion: flag(args, '--conclusion') || '',
@@ -685,7 +709,7 @@ function main() {
     // A check that did not finish keeps its open failures as they were.
     const broke = brokenChecks(receipt.jobs, parseChecks(flag(args, '--checks') || ''));
     for (const { job } of broke) receipt.jobs[job] = { ...receipt.jobs[job], broke: true };
-    const folded = updateLedger(readJsonFile(flag(args, '--ledger')), receipt.jobs, { date, sha: receipt.sha });
+    const folded = updateLedger(readJsonFile(flag(args, '--ledger')), receipt.jobs, { date, sha: receipt.sha, advance: args.includes('--advance') });
     receipt.open = folded.open;
     receipt.decide = folded.decide;
     receipt.cleared = folded.cleared;
@@ -720,7 +744,7 @@ function main() {
     if (args.includes('--judge') && receipt.verdict.red) process.exitCode = 1;
     return;
   } else {
-    process.stderr.write('usage: drift-notice.mjs smoke|citations|audit|subjects|carry|deploy|last|assemble\n');
+    process.stderr.write('usage: drift-notice.mjs smoke|citations|audit|subjects|carry|slot|deploy|last|assemble\n');
     process.exitCode = 2;
     return;
   }
