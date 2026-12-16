@@ -150,7 +150,7 @@ import { readCatalogState, stepIndex, writeCatalogState } from './catalog-url.js
   }
   function applyCatalogState(state) {
     $('search').value = state.query;
-    focus = focuses[state.focus] ? state.focus : 'all';
+    focus = Object.hasOwn(focuses, state.focus) ? state.focus : 'all';
     focusSelect.value = focus;
     $('usage').value = [...$('usage').options].some(option => option.value === state.usage) ? state.usage : '';
     $('limit').value = [...$('limit').options].some(option => option.value === state.limit) ? state.limit : '60';
