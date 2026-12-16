@@ -8,17 +8,17 @@ export const ARCS = Object.freeze({
     90
   ],
   "total": [
-    1893,
-    1893,
-    1893
+    2022,
+    2022,
+    2022
   ],
   "lenses": [
     {
       "key": "hook",
       "counts": [
-        35,
-        35,
-        35
+        49,
+        49,
+        49
       ],
       "example": "materials[hook]{paper; laminate; tempera; varnish}(year)<folio>",
       "route": "/topics/materials/",
@@ -27,9 +27,9 @@ export const ARCS = Object.freeze({
     {
       "key": "component",
       "counts": [
-        34,
-        34,
-        34
+        38,
+        38,
+        38
       ],
       "example": "spell[component]{slot, kind, behavior}",
       "route": "/topics/search/",
@@ -60,12 +60,23 @@ export const ARCS = Object.freeze({
     {
       "key": "practice",
       "counts": [
+        17,
+        17,
+        17
+      ],
+      "example": "site[practice]{write; measure; claim}<record>",
+      "route": "/projects/spwashi-com/",
+      "rising": false
+    },
+    {
+      "key": "table",
+      "counts": [
         16,
         16,
         16
       ],
-      "example": "site[practice]{write; measure; claim}<record>",
-      "route": "/projects/spwashi-com/",
+      "example": "show[table]{seed; close}",
+      "route": "/play/rpg-wednesday/",
       "rising": false
     },
     {
@@ -91,36 +102,25 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "table",
+      "key": "release",
       "counts": [
         15,
         15,
         15
-      ],
-      "example": "show[table]{seed; close}",
-      "route": "/play/rpg-wednesday/",
-      "rising": false
-    },
-    {
-      "key": "release",
-      "counts": [
-        14,
-        14,
-        14
       ],
       "example": "folio[release]{scan; record}",
       "route": "/projects/folios/",
       "rising": false
     },
     {
-      "key": "technique",
+      "key": "late_summer",
       "counts": [
         14,
         14,
         14
       ],
-      "example": "component[technique]{list, character, scene}",
-      "route": "/design/",
+      "example": "#>chicagoland[late_summer]{corn}<kitchen>",
+      "route": "/recipes/",
       "rising": false
     }
   ],
@@ -134,6 +134,17 @@ export const ARCS = Object.freeze({
       ],
       "example": "theory[mohist_logic]{names, distinctions, analogy}<china>",
       "route": "/topics/math/logic/",
+      "rising": false
+    },
+    {
+      "key": "receipt",
+      "counts": [
+        15,
+        15,
+        15
+      ],
+      "example": "spell[wander]{seed; route; hold; cast; notice; upkeep}(bench)<receipt>",
+      "route": "/design/experiments/spellcraft/",
       "rising": false
     },
     {
@@ -170,17 +181,6 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "receipt",
-      "counts": [
-        11,
-        11,
-        11
-      ],
-      "example": "spell[wander]{seed; route; hold; cast; notice; upkeep}(bench)<receipt>",
-      "route": "/design/experiments/spellcraft/",
-      "rising": false
-    },
-    {
       "key": "record",
       "counts": [
         11,
@@ -203,6 +203,28 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "host",
+      "counts": [
+        9,
+        9,
+        9
+      ],
+      "example": "medium[open]{surface, capability, receipt}<host>",
+      "route": "/topics/knowledge-bases/",
+      "rising": false
+    },
+    {
+      "key": "paragraph",
+      "counts": [
+        9,
+        9,
+        9
+      ],
+      "example": "tell[balance]{hedge, nostance}<paragraph>",
+      "route": "/topics/slop/",
+      "rising": false
+    },
+    {
       "key": "shelf",
       "counts": [
         9,
@@ -212,31 +234,20 @@ export const ARCS = Object.freeze({
       "example": "folio[october]{scan; open; ask}(five_days)<shelf>",
       "route": "/design/folios/october-2026/",
       "rising": false
-    },
-    {
-      "key": "host",
-      "counts": [
-        8,
-        8,
-        8
-      ],
-      "example": "medium[open]{surface, capability, receipt}<host>",
-      "route": "/topics/knowledge-bases/",
-      "rising": false
-    },
-    {
-      "key": "notice",
-      "counts": [
-        8,
-        8,
-        8
-      ],
-      "example": "spell[wander]{route; term; home}(anchor)<notice>",
-      "route": "/design/experiments/spellcraft/",
-      "rising": false
     }
   ],
   "marks": [
+    {
+      "key": "#>",
+      "counts": [
+        113,
+        113,
+        113
+      ],
+      "example": "#>hierarchy[composition]{ownership}",
+      "route": "/topics/software/spw/",
+      "rising": false
+    },
     {
       "key": "?",
       "counts": [
@@ -246,17 +257,6 @@ export const ARCS = Object.freeze({
       ],
       "example": "?copy[fit]{select{brace}}",
       "route": "/topics/software/pretext/",
-      "rising": false
-    },
-    {
-      "key": "#>",
-      "counts": [
-        12,
-        12,
-        12
-      ],
-      "example": "#>roof{rain}",
-      "route": "/topics/software/spw/operators/frame/",
       "rising": false
     },
     {
@@ -295,23 +295,23 @@ export const ARCS = Object.freeze({
     {
       "key": "@",
       "counts": [
-        6,
-        6,
-        6
+        7,
+        7,
+        7
       ],
-      "example": "@services{ scope, creator, systems, ecosystem }<lane>",
-      "route": "/services/",
+      "example": "@collaboration[component]{name{surface}}",
+      "route": "/design/components/",
       "rising": false
     },
     {
       "key": "*",
       "counts": [
-        5,
-        5,
-        5
+        6,
+        6,
+        6
       ],
-      "example": "*sound{rain, train}",
-      "route": "/topics/software/spw/operators/stream/",
+      "example": "*playtest[component]{stress{readability}}",
+      "route": "/design/components/",
       "rising": false
     },
     {
@@ -337,18 +337,40 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "&",
+      "key": "$",
       "counts": [
-        2,
-        2,
-        2
+        3,
+        3,
+        3
       ],
-      "example": "&sound{rain, applause}",
-      "route": "/topics/software/spw/operators/merge/",
+      "example": "$support[component]{sustain{practice}}",
+      "route": "/design/components/",
       "rising": false
     }
   ],
   "subjects": [
+    {
+      "key": "workbench",
+      "counts": [
+        56,
+        56,
+        56
+      ],
+      "example": "workbench[target]{path, force, wonder}",
+      "route": "/topics/software/spw/",
+      "rising": false
+    },
+    {
+      "key": "folio",
+      "counts": [
+        54,
+        54,
+        54
+      ],
+      "example": "folio[release]{scan; record}",
+      "route": "/projects/folios/",
+      "rising": false
+    },
     {
       "key": "theory",
       "counts": [
@@ -372,33 +394,11 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "folio",
-      "counts": [
-        49,
-        49,
-        49
-      ],
-      "example": "folio[release]{scan; record}",
-      "route": "/projects/folios/",
-      "rising": false
-    },
-    {
-      "key": "workbench",
-      "counts": [
-        48,
-        48,
-        48
-      ],
-      "example": "workbench[target]{path, force, wonder}",
-      "route": "/topics/software/spw/",
-      "rising": false
-    },
-    {
       "key": "learning",
       "counts": [
-        39,
-        39,
-        39
+        40,
+        40,
+        40
       ],
       "example": "learning[search]{retrieve; reformulate; interleave; publish}",
       "route": "/topics/pedagogy/",
@@ -416,6 +416,17 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "cauldron",
+      "counts": [
+        27,
+        27,
+        27
+      ],
+      "example": "cauldron[recipe]{collect; return; cast}",
+      "route": "/recipes/",
+      "rising": false
+    },
+    {
       "key": "practice",
       "counts": [
         27,
@@ -424,17 +435,6 @@ export const ARCS = Object.freeze({
       ],
       "example": "practice[illustration]{folios}",
       "route": "/tools/midjourney/",
-      "rising": false
-    },
-    {
-      "key": "cauldron",
-      "counts": [
-        26,
-        26,
-        26
-      ],
-      "example": "cauldron[recipe]{collect; return; cast}",
-      "route": "/recipes/",
       "rising": false
     },
     {
@@ -451,9 +451,9 @@ export const ARCS = Object.freeze({
     {
       "key": "film",
       "counts": [
-        22,
-        22,
-        22
+        23,
+        23,
+        23
       ],
       "example": "film[voice]{wonder, rehearsal}",
       "route": "/topics/film/voice/",
@@ -464,9 +464,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}",
       "counts": [
-        1083,
-        1083,
-        1083
+        1107,
+        1107,
+        1107
       ],
       "example": "town[world]{districts, factions, sessions}",
       "route": "/town/",
@@ -495,6 +495,28 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "#>word[lens]{body}",
+      "counts": [
+        50,
+        50,
+        50
+      ],
+      "example": "#>hierarchy[composition]{ownership}",
+      "route": "/topics/software/spw/",
+      "rising": false
+    },
+    {
+      "key": "#>word[lens]{body}<point>",
+      "counts": [
+        49,
+        49,
+        49
+      ],
+      "example": "#>expression[dimension]{handle, vector, form, field, path}<channel>",
+      "route": "/topics/software/",
+      "rising": false
+    },
+    {
       "key": "word[lens]{body} ~ word…",
       "counts": [
         39,
@@ -517,6 +539,17 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "word{body}",
+      "counts": [
+        17,
+        17,
+        17
+      ],
+      "example": "cauldron{path[merchant]}",
+      "route": "/topics/software/spw/",
+      "rising": false
+    },
+    {
       "key": "word[lens]{body}(scene)",
       "counts": [
         16,
@@ -528,17 +561,6 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "word{body}",
-      "counts": [
-        16,
-        16,
-        16
-      ],
-      "example": "cauldron{path[merchant]}",
-      "route": "/topics/software/spw/",
-      "rising": false
-    },
-    {
       "key": "word{body}<point>",
       "counts": [
         15,
@@ -546,28 +568,6 @@ export const ARCS = Object.freeze({
         15
       ],
       "example": "rooms{travel}<navigate>",
-      "route": "/topics/",
-      "rising": false
-    },
-    {
-      "key": "#>word{body}",
-      "counts": [
-        10,
-        10,
-        10
-      ],
-      "example": "#>roof{rain}",
-      "route": "/topics/software/spw/operators/frame/",
-      "rising": false
-    },
-    {
-      "key": "?word{body}<point>",
-      "counts": [
-        7,
-        7,
-        7
-      ],
-      "example": "?about{kin}<learn>",
       "route": "/topics/",
       "rising": false
     }

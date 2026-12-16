@@ -826,9 +826,9 @@
       "line": "#>index[navigational]{question; route}<register>"
     },
     {
-      "id": "r-6c7ead8b",
+      "id": "r-f33010aa",
       "source": "routes",
-      "line": "#>kernel[threshold]{re_enter{context}}<revisit>"
+      "line": "#>kernel[threshold]{reenter{context}}<revisit>"
     },
     {
       "id": "r-57d82440",
@@ -1961,9 +1961,9 @@
       "line": "folio[october]{drop}"
     },
     {
-      "id": "r-84d94cc0",
+      "id": "r-d9c96a71",
       "source": "routes",
-      "line": "folio[release]{question; orient; note}(day_after)<browser>"
+      "line": "folio[release]{question; orient; note}(day[after])<browser>"
     },
     {
       "id": "r-1e9cb032",
@@ -2001,9 +2001,9 @@
       "line": "maker@folio{ scan, caption, sheet }<october>"
     },
     {
-      "id": "r-c48a52d4",
+      "id": "r-045bc293",
       "source": "routes",
-      "line": "panel[faces]{front, back}(two_passes)<pairing>"
+      "line": "panel[faces]{front, back}(passes[2])<pairing>"
     },
     {
       "id": "r-5fff0cd6",
@@ -2016,9 +2016,9 @@
       "line": "folio[ask]{card ~> reply}<studio>"
     },
     {
-      "id": "r-376d83b9",
+      "id": "r-3bf56c15",
       "source": "routes",
-      "line": "folio[october]{scan; open; ask}(five_days)<shelf>"
+      "line": "folio[october]{scan; open; ask}(days[5])<shelf>"
     },
     {
       "id": "r-88c09c2a",
@@ -2301,9 +2301,9 @@
       "line": "~archive(sept_oct){ css; shelf }<record>"
     },
     {
-      "id": "r-10c701e4",
+      "id": "r-ead1a2b5",
       "source": "routes",
-      "line": "book(november){ chapters ~> 50000_moments }<lore>"
+      "line": "book(november){ chapters ~> moments[50000] }<lore>"
     },
     {
       "id": "r-f3434f7d",
@@ -3841,9 +3841,9 @@
       "line": "#>tiktok[hook]{fan, subscriber}(live)<team>"
     },
     {
-      "id": "r-52cbfcf5",
+      "id": "r-ba4ecaf4",
       "source": "routes",
-      "line": "tiktok[fan]{heart_me; remember}(live)<team>"
+      "line": "tiktok[fan]{heart{me}; remember}(live)<team>"
     },
     {
       "id": "r-ae3a1804",
@@ -4046,9 +4046,9 @@
       "line": "#>literal_parser[source]{tokens, ast, diagnostics, reconstruction}"
     },
     {
-      "id": "r-229b054a",
+      "id": "r-3e35f7da",
       "source": "routes",
-      "line": "#>proof[boundary]{works, claims, not_claimed}"
+      "line": "#>proof[boundary]{works, claims, ~!(claimed)}"
     },
     {
       "id": "r-d5241e93",
@@ -4191,14 +4191,14 @@
       "line": "topics[wrap]{rail}"
     },
     {
-      "id": "r-499650b2",
+      "id": "r-e7149e38",
       "source": "routes",
-      "line": "theory[critical_pedagogy]{reading_the_word, reading_the_world, dialogue}<brazil>"
+      "line": "theory[critical_pedagogy]{read{word}, read{world}, dialogue}<brazil>"
     },
     {
-      "id": "r-e30167c5",
+      "id": "r-d30bede9",
       "source": "routes",
-      "line": "theory[folk_high_school]{conversation, no_exams, enlightenment}<denmark>"
+      "line": "theory[folk_high_school]{conversation, ~!(exams), enlightenment}<denmark>"
     },
     {
       "id": "r-756ebaf9",
@@ -4411,6 +4411,11 @@
       "line": "theory[vipassana]{observe; sensation; equanimity}<india>"
     },
     {
+      "id": "r-bfdf5efa",
+      "source": "routes",
+      "line": "model[`theatre of the oppressed`]{spect_actor; rehearsal; change}<brazil>"
+    },
+    {
       "id": "r-2fd6e3b4",
       "source": "routes",
       "line": "model[el_sistema]{ensemble, youth, social}<venezuela>"
@@ -4419,11 +4424,6 @@
       "id": "r-9e33ea7b",
       "source": "routes",
       "line": "model[muralism]{public_wall, history, civic}<mexico>"
-    },
-    {
-      "id": "r-05e21fdd",
-      "source": "routes",
-      "line": "model[theatre_of_the_oppressed]{spect_actor; rehearsal; change}<brazil>"
     },
     {
       "id": "r-8c90625e",
@@ -4441,9 +4441,9 @@
       "line": "culture[tradition]{met; taught; stayed}<source>"
     },
     {
-      "id": "r-efb6c1a4",
+      "id": "r-e15282b6",
       "source": "routes",
-      "line": "reflection[card]{met; taught; not_mine; stayed}<source>"
+      "line": "reflection[card]{met; taught; ~!(mine); stayed}<source>"
     },
     {
       "id": "r-0a42de1d",
@@ -4461,11 +4461,6 @@
       "line": "way[give]{gift, recipe, offering}<reader>"
     },
     {
-      "id": "r-1d985fb2",
-      "source": "routes",
-      "line": "way[keep_time]{week; market; close}<register>"
-    },
-    {
       "id": "r-b8baeb78",
       "source": "routes",
       "line": "way[regard]{costume, name, light}<perspective>"
@@ -4476,9 +4471,14 @@
       "line": "way[remember]{name, anniversary, dish}<anchor>"
     },
     {
-      "id": "r-5f4ea923",
+      "id": "r-da9ef7e5",
       "source": "routes",
-      "line": "way[tradition]{regard; gather; give; cross; keep_time; remember}<practice>"
+      "line": "way[timekeeping]{week; market; close}<register>"
+    },
+    {
+      "id": "r-e4ce5fba",
+      "source": "routes",
+      "line": "way[tradition]{regard; gather; give; cross; timekeeping; remember}<practice>"
     },
     {
       "id": "r-5f16d1c8",
@@ -4516,9 +4516,9 @@
       "line": "learning[depth]{retrieve} ~ rpg[table]{stage}"
     },
     {
-      "id": "r-7c5797fe",
+      "id": "r-73299c62",
       "source": "routes",
-      "line": "place[adult_learning_lab]{assessment, aging, reading}<illinois>"
+      "line": "place[lab](adult_learning){assessment, aging, reading}<illinois>"
     },
     {
       "id": "r-0bc95072",
@@ -4586,14 +4586,14 @@
       "line": "principle[nyquist_rate]{sample_rate, bandwidth, aliasing}<signal>"
     },
     {
-      "id": "r-89c97f2c",
+      "id": "r-3f64e6d6",
       "source": "routes",
-      "line": "theory[bose_millimeter_waves]{waveguide, detector, microwave}<india>"
+      "line": "theory[compass](shen_kuo){magnetic_needle; declination; navigation}<china>"
     },
     {
-      "id": "r-ddc9107e",
+      "id": "r-919dba50",
       "source": "routes",
-      "line": "theory[shen_kuo_compass]{magnetic_needle; declination; navigation}<china>"
+      "line": "theory[millimeter_waves](bose){waveguide, detector, microwave}<india>"
     },
     {
       "id": "r-4b9a4cc8",
@@ -4611,29 +4611,29 @@
       "line": "principle[superposition]{layer, depth, age}<time>"
     },
     {
+      "id": "r-50104a64",
+      "source": "routes",
+      "line": "theory[landforms](shen_kuo){fossils; sediment; uplift}<china>"
+    },
+    {
       "id": "r-1b509765",
       "source": "routes",
       "line": "theory[seismoscope]{vessel, direction, earthquake}<china>"
     },
     {
-      "id": "r-7cc4dc64",
+      "id": "r-def81d12",
       "source": "routes",
-      "line": "theory[shen_kuo_landforms]{fossils; sediment; uplift}<china>"
+      "line": "channel[kanpur_programme]{consortium, laboratories, curriculum}<india & us>"
     },
     {
-      "id": "r-4d640b27",
+      "id": "r-853fc8cb",
       "source": "routes",
-      "line": "channel[kanpur_programme]{consortium, laboratories, curriculum}<india_us>"
+      "line": "channel[student_flows]{enrollment; graduate; stem}<india & china & us>"
     },
     {
-      "id": "r-06782607",
+      "id": "r-e8277ce3",
       "source": "routes",
-      "line": "channel[student_flows]{enrollment; graduate; stem}<india_china_us>"
-    },
-    {
-      "id": "r-027b5e1a",
-      "source": "routes",
-      "line": "channel[tsinghua_indemnity]{preparatory_school, scholarship, exchange}<china_us>"
+      "line": "channel[tsinghua_indemnity]{preparatory_school, scholarship, exchange}<china & us>"
     },
     {
       "id": "r-5cdcd01d",
@@ -4656,9 +4656,9 @@
       "line": "principle[scaffold]{support; fade; independence}<growth>"
     },
     {
-      "id": "r-19064198",
+      "id": "r-959b931f",
       "source": "routes",
-      "line": "principle[serve_and_return]{reach, response, architecture}<childhood>"
+      "line": "principle[serve & return]{reach, response, architecture}<childhood>"
     },
     {
       "id": "r-ecc7435c",
@@ -4681,9 +4681,9 @@
       "line": "principle[linear_program]{objective, constraints, decisions}<choice>"
     },
     {
-      "id": "r-d3000289",
+      "id": "r-cf633ba1",
       "source": "routes",
-      "line": "principle[littles_law]{work_in_progress, arrival_rate, time_in_system}<flow>"
+      "line": "principle[littles_law]{work(progress), arrival_rate, time(system)}<flow>"
     },
     {
       "id": "r-04e5253a",
@@ -4701,9 +4701,9 @@
       "line": "model[australian_commons]{medicare, compulsory_voting, turnout}<australia>"
     },
     {
-      "id": "r-ea22bc4c",
+      "id": "r-e3725a8c",
       "source": "routes",
-      "line": "model[folk_high_school]{conversation, no_exams, adults}<denmark>"
+      "line": "model[folk_high_school]{conversation, ~!(exams), adults}<denmark>"
     },
     {
       "id": "r-31d29354",
@@ -4711,9 +4711,9 @@
       "line": "model[social_insurance]{sickness, accident, old_age}<germany>"
     },
     {
-      "id": "r-fcf42ac3",
+      "id": "r-d83f23b6",
       "source": "routes",
-      "line": "model[truth_reconciliation]{testimony; amnesty; repair}<south_africa>"
+      "line": "model[truth & reconciliation]{testimony; amnesty; repair}<south_africa>"
     },
     {
       "id": "r-4f7fe03a",
@@ -4736,6 +4736,11 @@
       "line": "principle[formative_evidence]{check; feedback; adjust}<classroom>"
     },
     {
+      "id": "r-ca816ff5",
+      "source": "routes",
+      "line": "theory[`school of the air`]{distance, radio, public}<australia>"
+    },
+    {
       "id": "r-f50a25c1",
       "source": "routes",
       "line": "theory[critical_pedagogy]{dialogue; problem_posing; literacy}<brazil>"
@@ -4744,11 +4749,6 @@
       "id": "r-4b8e0d0e",
       "source": "routes",
       "line": "theory[santiniketan]{open_air, art, freedom}<india>"
-    },
-    {
-      "id": "r-4c341066",
-      "source": "routes",
-      "line": "theory[school_of_the_air]{distance, radio, public}<australia>"
     },
     {
       "id": "r-0744a4d3",

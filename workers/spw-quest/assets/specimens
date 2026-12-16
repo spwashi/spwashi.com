@@ -731,10 +731,10 @@
       <p class="line"><code><span data-t="frame">#&gt;index</span><span data-t="b-mode">[</span>navigational<span data-t="b-mode">]</span><span data-t="b-direction">{</span>question; route<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>register<span data-t="b-concept">&gt;</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-db248100">Change a slot</a> <span class="more"><a href="/specimens?a=r-db248100#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Eindex%5Bnavigational%5D%7Bquestion%3B%20route%7D%3Cregister%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-db248100">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#about-index">spwashi.com/about/#about-index</a></span></p>
     </li>
-      <li class="specimen" id="s-r-6c7ead8b">
+      <li class="specimen" id="s-r-f33010aa">
       <p class="name">/about/</p>
-      <p class="line"><code><span data-t="frame">#&gt;kernel</span><span data-t="b-mode">[</span>threshold<span data-t="b-mode">]</span><span data-t="b-direction">{</span>re_enter<span data-t="b-direction">{</span>context<span data-t="b-direction">}</span><span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>revisit<span data-t="b-concept">&gt;</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-6c7ead8b">Change a slot</a> <span class="more"><a href="/specimens?a=r-6c7ead8b#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Ekernel%5Bthreshold%5D%7Bre_enter%7Bcontext%7D%7D%3Crevisit%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-6c7ead8b">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#about-reentry">spwashi.com/about/#about-reentry</a></span></p>
+      <p class="line"><code><span data-t="frame">#&gt;kernel</span><span data-t="b-mode">[</span>threshold<span data-t="b-mode">]</span><span data-t="b-direction">{</span>reenter<span data-t="b-direction">{</span>context<span data-t="b-direction">}</span><span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>revisit<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-f33010aa">Change a slot</a> <span class="more"><a href="/specimens?a=r-f33010aa#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Ekernel%5Bthreshold%5D%7Breenter%7Bcontext%7D%7D%3Crevisit%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-f33010aa">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#about-reentry">spwashi.com/about/#about-reentry</a></span></p>
     </li>
       <li class="specimen" id="s-r-57d82440">
       <p class="name">/about/</p>
@@ -790,7 +790,7 @@
     <p class="kind-more">24 of 175. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-scened">
-    <summary>Held in a scene <span class="count">102</span></summary>
+    <summary>Held in a scene <span class="count">106</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-3bd953e1">
       <p class="name">/</p>
@@ -913,7 +913,7 @@
       <p class="moves"><a class="main" href="/pivot?s=r-c2087ff3">Change a slot</a> <span class="more"><a href="/specimens?a=r-c2087ff3#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=spell%5Bwander%5D%7Bwalk%3B%20hold%3B%20cast%3B%20notice%7D(seed)%3Cwalk%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-c2087ff3">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/design/experiments/spellcraft/#wander-spells-lede">spwashi.com/design/experiments/spellcraft/#wander-spells-lede</a></span></p>
     </li>
     </ol>
-    <p class="kind-more">24 of 102. <a href="#q">Find</a> reads the rest.</p>
+    <p class="kind-more">24 of 106. <a href="#q">Find</a> reads the rest.</p>
   </details>
 </section>
 

@@ -23,7 +23,7 @@ describe('expression tone', () => {
 
   it('falls back to the authored context of a host with no expression', () => {
     assert.equal(readElementTone({ dataset: { spwContext: 'analysis' } }), 'analysis');
-    assert.equal(readElementTone({ dataset: { spwSemanticExpression: '#>kernel[threshold]{re_enter{context}}<revisit>', spwContext: 'reading' } }), 'threshold');
+    assert.equal(readElementTone({ dataset: { spwSemanticExpression: '#>kernel[threshold]{reenter{context}}<revisit>', spwContext: 'reading' } }), 'threshold');
     assert.equal(readElementTone(null), '');
   });
 });
