@@ -1,7 +1,7 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { API } from 'typescript/unstable/sync';
+import { withProject } from '../../lib/ts-project.mjs';
 /** Binding failures are actionable independently of the legacy JS inference debt. */
 const BINDING_CODES = new Set([
     1192, // no default export
@@ -49,9 +49,9 @@ function messageOf(item, depth = 0) {
 /**
  * Configuration and syntax must succeed before semantic filtering is meaningful.
  *
- * TypeScript 7 checks through its native compiler: the unstable API opens the
- * project and hands back structured diagnostics, so this reads codes and
- * positions rather than the compiler's printed text. The project is opened
+ * TypeScript 7 checks through its native compiler: scripts/lib/ts-project.mjs
+ * opens the project and hands back structured diagnostics, so this reads codes
+ * and positions rather than the compiler's printed text. The project is opened
  * through a throwaway config that extends it, which adds the two options the
  * gate needs without touching the project file.
  */
@@ -70,23 +70,18 @@ export function collectRuntimeBindingFindings(project) {
         extends: configPath,
         compilerOptions: { noEmit: true, noUncheckedSideEffectImports: true },
     }));
-    const api = new API({ cwd: root });
     let diagnostics;
     try {
-        const program = api.updateSnapshot({ openProjects: [gateConfig] }).getProject(gateConfig)?.program;
-        if (!program)
-            throw new Error(`TypeScript could not open ${configPath}`);
-        diagnostics = [...program.getConfigFileParsingDiagnostics(), ...program.getProgramDiagnostics()];
-        if (!diagnostics.length) {
-            diagnostics = [
-                ...program.getGlobalDiagnostics(),
-                ...program.getSyntacticDiagnostics(),
-                ...program.getSemanticDiagnostics().filter(isGatedDiagnostic),
+        diagnostics = withProject(gateConfig, { cwd: root }, (program) => {
+            const setup = program.setup();
+            return setup.length ? setup : [
+                ...program.global(),
+                ...program.syntactic(),
+                ...program.semantic().filter(isGatedDiagnostic),
             ];
-        }
+        });
     }
     finally {
-        api.close();
         rmSync(scratch, { recursive: true, force: true });
     }
     const texts = new Map();

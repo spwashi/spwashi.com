@@ -86,7 +86,7 @@ try {
     release: manifest.name, workbench_revision: manifest.workbench.revision, bytes: bytes.length, sha256: digest(bytes),
   }));
   const cases = ["identity-pins", "operator-mark", "spw-comments", "interaction-tree", "contour-and-particles", "tooling-alignment", "quest-focus"];
-  suite("factshift", temp, ["--experimental-strip-types", "--test", ...cases.map(name => "test/" + name + ".test.mjs")]);
+  suite("factshift", temp, ["--test", ...cases.map(name => "test/" + name + ".test.mjs")]);
   const loader = `export async function resolve(spec, ctx, next) {
     if (spec.endsWith("/semantic/spw-workbench-reader.js")) return { shortCircuit: true, url: ${JSON.stringify(pathToFileURL(join(dir, "reader.min.js")).href)} };
     return next(spec, ctx);
