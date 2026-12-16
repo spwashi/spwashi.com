@@ -1,9 +1,9 @@
 <spw-page
     title="Spwashi • TikTok Live"
-    description="I'm Spwashi. I build software and make art — live on TikTok. Join via Fan (Heart Me) or Subscriber, or follow straight into the projects, folios, and support doors without TikTok."
+    description="I'm Spwashi. If you're in the TikTok live, the chat is the conversation. Say hi, ask what I'm making, or open this page later for the same work."
     canonical="https://spwashi.com/tiktok/"
     og_title="Spwashi • TikTok Live"
-    og_description="Arriving from TikTok Live: two simple team lanes (Fan via Heart Me, or Subscriber) plus direct doors to projects, art, lore.land, and services."
+    og_description="Arriving from TikTok Live: say hi in chat, ask one question, or open the same work here when you leave the stream."
     og_image="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"
     og_image_alt="Spwashi TikTok Live team tiers and ecosystem doors."
     keywords="spwashi tiktok, tiktok live membership, heart me fan tier, subscriber tier, lore.land, live coding, laminated folios"
@@ -54,9 +54,9 @@
             </header>
 
             <div class="frame-body" data-spw-slot="body">
-                <p data-spw-textual-role="kicker">Live stream arrival</p>
-                <h1 id="tiktok-title">I'm Spwashi. I build software and make art — live on TikTok.</h1>
-                <p id="tiktok-description" data-spw-textual-role="lede" data-spw-copy-unit="tiktok.hook.lede" data-spw-semantic-expression="tiktok[live]{heart.subscribe}(team)&lt;entry&gt;">If you came from a live stream, battle, or bio link, TikTok makes team participation easy to keep track of in two tiers — no separate login needed.</p>
+                <p data-spw-textual-role="kicker">If you're in the live</p>
+                <h1 id="tiktok-title">Talk to me. The chat is the conversation.</h1>
+                <p id="tiktok-description" data-spw-textual-role="lede" data-spw-copy-unit="tiktok.hook.lede" data-spw-semantic-expression="tiktok[live]{hello.question}(chat)&lt;person&gt;">I'm Spwashi. I build software and make art, and I'm on TikTok while I do it. Say hi, ask what I'm making, or tell me what you want to see. One sentence is enough. This page stays here after the stream ends.</p>
             </div>
 
             <footer class="frame-actions" data-spw-slot="actions">
@@ -70,10 +70,31 @@
             </footer>
         </section>
 
+        <section class="spw-frame" id="in-the-chat" aria-labelledby="in-the-chat-title" data-spw-kind="frame" data-spw-role="participation" data-spw-form="brace" data-spw-liminality="threshold" data-spw-region="conversation">
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#in-the-chat" data-spw-operator="action">!in_the_chat</a>
+                <h2 id="in-the-chat-title">Say it in the chat</h2>
+            </header>
+            <div class="frame-grid frame-grid--dense">
+                <article class="spw-panel" data-spw-metamaterial="glass">
+                    <h3>Hello</h3>
+                    <p>Your name, and what made you tap in. I read the chat while I work.</p>
+                </article>
+                <article class="spw-panel" data-spw-metamaterial="glass">
+                    <h3>One question</h3>
+                    <p>Ask what is on screen, or what you want next. I'll answer out loud.</p>
+                </article>
+                <article class="spw-panel" data-spw-metamaterial="matte">
+                    <h3>A second is enough</h3>
+                    <p>A like counts during a co-host battle. Stay, or leave. The conversation does not require a gift.</p>
+                </article>
+            </div>
+        </section>
+
         <section class="spw-frame" id="tiktok-tiers" aria-labelledby="tiktok-tiers-title" data-spw-kind="frame" data-spw-role="register" data-spw-form="square" data-spw-liminality="threshold" data-spw-region="levels">
             <header class="frame-heading" data-spw-slot="header">
                 <a class="frame-sigil" href="#tiktok-tiers" data-spw-operator="integration">^tiktok_tiers</a>
-                <h2 id="tiktok-tiers-title">Two TikTok Participation Tiers</h2>
+                <h2 id="tiktok-tiers-title">If you want to stay on the team</h2>
             </header>
             <p data-spw-textual-role="note">Free: during a co-hosting battle, a like on the live counts for 3 points, even if you only stay a moment.</p>
             <div class="frame-grid frame-grid--dense">
@@ -95,13 +116,13 @@
         <section class="spw-frame" id="tiktok-doors" aria-labelledby="tiktok-doors-title" data-spw-kind="frame" data-spw-role="routing" data-spw-form="angle" data-spw-liminality="settled" data-spw-region="path">
             <header class="frame-heading" data-spw-slot="header">
                 <a class="frame-sigil" href="#tiktok-doors" data-spw-operator="perspective">@live_doors</a>
-                <h2 id="tiktok-doors-title">Where To Go Next From Stream</h2>
+                <h2 id="tiktok-doors-title">The same work, after you leave the app</h2>
             </header>
             <div class="frame-grid frame-grid--dense">
-                <article class="spw-panel"><h3>Engineers met on Live</h3><p>Check open <a href="/projects/">portable web modules</a> (45 portable / 71 host-policy), run <code>npm run audit:portable</code> &amp; <code>check:local</code>, and pick up one cleanly scoped UI primitive.</p></article>
-                <article class="spw-panel"><h3>Folios, stickers &amp; art</h3><p>Browse scanned <a href="/design/folios/">laminated folios</a> or ask about sticker drops and commissions directly on <a href="/services/">Services</a> or <a href="/contact/">Contact</a>.</p></article>
-                <article class="spw-panel"><h3>Lore &amp; battle games</h3><p>See how chat triggers obstacles and power-ups during broadcasts on <a href="/about/domains/lore.land/">lore.land</a>, or join <a href="/play/rpg-wednesday/">RPG Wednesday</a>.</p></article>
-                <article class="spw-panel"><h3>Current cycle &amp; budgets</h3><p>Follow the active November sprint and 13th/26th release schedule on <a href="/now/">Now</a>.</p></article>
+                <article class="spw-panel"><h3>The code</h3><p>The things on screen live in <a href="/projects/">the projects</a>. Ask in chat if you want to build one with me.</p></article>
+                <article class="spw-panel"><h3>The art</h3><p>Scanned pages are in the <a href="/design/folios/">folios</a>. Sticker drops and commissions go through <a href="/contact/">contact</a>.</p></article>
+                <article class="spw-panel"><h3>The game in the chat</h3><p>Comments can move the game on <a href="/about/domains/lore.land/">lore.land</a>. Wednesday play is <a href="/play/rpg-wednesday/">RPG Wednesday</a>.</p></article>
+                <article class="spw-panel"><h3>What I'm in the middle of</h3><p>The current stretch of work is on <a href="/now/">Now</a>.</p></article>
             </div>
         </section>
     </article>
