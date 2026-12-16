@@ -3846,9 +3846,9 @@
       "line": "tiktok[hook]{fan.subscriber}(live)<team>"
     },
     {
-      "id": "r-80e616fb",
+      "id": "r-6e4148b7",
       "source": "routes",
-      "line": "tiktok[live]{heart.subscribe}(team)<entry>"
+      "line": "tiktok[live]{hello.question}(chat)<person>"
     },
     {
       "id": "r-f2503258",
