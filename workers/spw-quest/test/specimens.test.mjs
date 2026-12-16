@@ -97,7 +97,7 @@ test('the question moves between edges, and a pivot of the body leaves it in pla
 
 test('a search names the slots it knows; every slot it names must hold', async () => {
   const lines = (q) => findSpecimens(readQuery(q)).map(({ line }) => line);
-  assert.ok(lines('medium[*]').every((line) => /^medium\[[^\]]+\]/.test(line)));
+  assert.ok(lines('medium[*]').every((line) => /^[^\w\s]*medium\[[^\]]+\]/.test(line)), 'a line may open with its operator');
   assert.ok(lines('[pi]').every((line) => /\[pi/.test(line)), 'a lens is read by its start');
   assert.ok(lines('{seed}').every((line) => /\{[^}]*seed/.test(line)));
   assert.ok(lines('<receipt>').every((line) => /<receipt>/.test(line)));

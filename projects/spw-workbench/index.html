@@ -31,7 +31,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <spw-site-header current="Spw Workbench" current_href="/projects/spw-workbench/" indicator="projects" nav_items="Home:/|Projects:/projects/|Spw Workbench:/projects/spw-workbench/"></spw-site-header>
 <main id="main-content" tabindex="-1" aria-labelledby="workbench-title">
-    <section class="spw-frame" id="workbench-project" data-spw-kind="frame" data-spw-role="orientation" data-spw-region="path" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-semantic-expression="workbench[tool]{parse; report}">
+    <section class="spw-frame" id="workbench-project" data-spw-kind="frame" data-spw-role="orientation" data-spw-region="path" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-semantic-expression="#&gt;workbench[tool]{parse; report}" data-spw-operator="frame">
         <div class="frame-topline" data-spw-slot="header">
             <a class="frame-sigil" aria-keyshortcuts="Alt+Enter" data-spw-reading-cue="When the mark moves, does your attention follow the word or its role?" data-spw-semantic-expression="remember{rain}?" href="/projects/" data-spw-operator="object">^spw_workbench</a>
             <span class="spec-pill">MIT · v0.3.0</span>
@@ -82,12 +82,12 @@
             <figcaption>Syntax is the line. Runtime is the four packages that read it. The ink and the brace color follow the settings on this site.</figcaption>
         </figure>
         <nav class="spw-card-doors" aria-label="factshift.center and spw.quest">
-            <a class="spw-card-door-canvas" href="https://factshift.center/?spw=workbench%5Btool%5D%7Bparse%3B%20report%7D" title="Opens factshift.center with this Spw laid out as a canvas">lay out on the canvas</a>
-            <a class="spw-card-door-pivot" href="https://spw.quest/pivot?line=workbench%5Btool%5D%7Bparse%3B%20report%7D" title="Opens spw.quest one change away from this line">pivot on spw.quest</a>
+            <a class="spw-card-door-canvas" href="https://factshift.center/?spw=%23%3Eworkbench%5Btool%5D%7Bparse%3B%20report%7D" title="Opens factshift.center with this Spw laid out as a canvas">lay out on the canvas</a>
+            <a class="spw-card-door-pivot" href="https://spw.quest/pivot?line=%23%3Eworkbench%5Btool%5D%7Bparse%3B%20report%7D" title="Opens spw.quest one change away from this line">pivot on spw.quest</a>
         </nav>
     </section>
 
-    <section class="spw-frame" id="workbench-direction" aria-labelledby="workbench-direction-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[direction]{kernel, policy, slots}&lt;align&gt;">
+    <section class="spw-frame" id="workbench-direction" aria-labelledby="workbench-direction-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="#&gt;workbench[direction]{kernel, policy, slots}&lt;align&gt;" data-spw-operator="frame">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-direction" data-spw-operator="concept-edge">&gt;direction</a>
             <h2 id="workbench-direction-title">Project direction</h2>
@@ -136,7 +136,7 @@
         </div>
     </section>
 
-    <section class="spw-frame" id="parsing-issues" aria-labelledby="parsing-issues-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[issues]{digraph, escape, slot}&lt;audit&gt;">
+    <section class="spw-frame" id="parsing-issues" aria-labelledby="parsing-issues-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="#&gt;workbench[issues]{digraph, escape, slot}&lt;audit&gt;" data-spw-operator="frame">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#parsing-issues" data-spw-operator="probe">?parsing_issues</a>
             <h2 id="parsing-issues-title">Open parsing issues</h2>
@@ -320,7 +320,7 @@
         </nav>
     </section>
 
-    <section class="spw-frame" id="workbench-time" aria-labelledby="workbench-time-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[time]{commit[day]}">
+    <section class="spw-frame" id="workbench-time" aria-labelledby="workbench-time-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="#&gt;workbench[time]{commit[day]}" data-spw-operator="frame">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-time" data-spw-operator="stream">*time_spent</a>
             <h2 id="workbench-time-title">Time spent</h2>
@@ -336,7 +336,7 @@
         <p data-spw-textual-role="note">Read off the submodule's git history at pinned commit <code>bcf0da18</code> on <time datetime="2026-11-17">2026-11-17</time>. An active day is a date with at least one commit. The mount has since moved to <code>0ecd2af8</code>; this chart was not recounted.</p>
     </section>
 
-    <section class="spw-frame" id="workbench-lineage" aria-labelledby="workbench-lineage-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[lineage]{parser ~> return}">
+    <section class="spw-frame" id="workbench-lineage" aria-labelledby="workbench-lineage-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="#&gt;workbench[lineage]{parser ~&gt; return}" data-spw-operator="frame">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-lineage" data-spw-operator="ref">~lineage</a>
             <h2 id="workbench-lineage-title">What came before</h2>
@@ -344,7 +344,7 @@
         <p>This is not the first Spw parser. <code>spw-client</code> (2020) was an interface for an early Spw; <code>ts-language</code> built grammars; <code>spw-editor</code> was a text editor for the language; <code>spw-js</code> (2021–2024) held the grammar, parser and runtime; <code>spw-parser</code> (2022–2025) rewrote part of it from scratch; <code>parser</code> (2023–2024) put one in the browser. The workbench gathers what those tried into one mountable piece. The longer story is on the <a href="/about/website/#spw-arc">website field guide</a>, and every repository is on the <a href="/projects/#lineage">projects hub</a>.</p>
     </section>
 
-    <section class="spw-frame" id="workbench-taught" aria-labelledby="workbench-taught-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[report]{measure; repair}">
+    <section class="spw-frame" id="workbench-taught" aria-labelledby="workbench-taught-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="#&gt;workbench[report]{measure; repair}" data-spw-operator="frame">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-taught" data-spw-operator="probe">?taught</a>
             <h2 id="workbench-taught-title">What using it taught</h2>

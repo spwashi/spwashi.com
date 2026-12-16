@@ -87,7 +87,7 @@ test('the bare address reaches the form however it is asked for', async () => {
 
 test('a joined word finds what the site holds under its split forms', () => {
   const lines = kinOf('rpgwednesday').map(({ line }) => line);
-  assert.equal(lines[0], 'rpg[wednesday]{sessions, cast, world}');
+  assert.equal(lines[0], '>rpg[wednesday]{sessions, cast, world}');
   const reading = cardReading('rpgwednesday<card>');
   assert.deepEqual([reading.word, reading.concept], ['rpgwednesday', 'card']);
   assert.ok(reading.pages.includes('https://spwashi.com/play/rpg-wednesday/'));

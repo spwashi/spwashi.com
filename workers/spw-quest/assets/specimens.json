@@ -456,6 +456,16 @@
       "line": "@studio{ briefs, prints, editions }"
     },
     {
+      "id": "r-872ff387",
+      "source": "routes",
+      "line": "#>atlas[integration]{loop, category, behavior, tool}"
+    },
+    {
+      "id": "r-afdcc892",
+      "source": "routes",
+      "line": "#>concepts[atlas]{discover; use; extend}"
+    },
+    {
       "id": "r-9b1d027e",
       "source": "routes",
       "line": "#>home_frame{ software, art, spw }<atlas>"
@@ -484,11 +494,6 @@
       "id": "r-f1dfe4e7",
       "source": "routes",
       "line": "adult[study]{practice}"
-    },
-    {
-      "id": "r-8307f9a2",
-      "source": "routes",
-      "line": "atlas[integration]{loop, category, behavior, tool}"
     },
     {
       "id": "r-ae35e69f",
@@ -539,11 +544,6 @@
       "id": "r-866add7a",
       "source": "routes",
       "line": "components[discover]{image, route, region}"
-    },
-    {
-      "id": "r-b8a50bd7",
-      "source": "routes",
-      "line": "concepts[atlas]{discover; use; extend}"
     },
     {
       "id": "r-7ff30a1b",
@@ -816,6 +816,26 @@
       "line": "@maker{software, art}"
     },
     {
+      "id": "r-2fcaed54",
+      "source": "routes",
+      "line": "#>attention[analytical]{convert; name; decide}<asset>"
+    },
+    {
+      "id": "r-db248100",
+      "source": "routes",
+      "line": "#>index[navigational]{question; route}<register>"
+    },
+    {
+      "id": "r-6c7ead8b",
+      "source": "routes",
+      "line": "#>kernel[threshold]{re_enter{context}}<revisit>"
+    },
+    {
+      "id": "r-57d82440",
+      "source": "routes",
+      "line": "#>reader@about{ kernel; lattice }<hospitality>"
+    },
+    {
       "id": "r-2ae9fb32",
       "source": "routes",
       "line": "^kernel(person){ software, art }<compass>"
@@ -874,11 +894,6 @@
       "id": "r-af2937aa",
       "source": "routes",
       "line": "attention[aerodynamics]{communication}"
-    },
-    {
-      "id": "r-c785b387",
-      "source": "routes",
-      "line": "attention[analytical]{convert; name; decide}<asset>"
     },
     {
       "id": "r-a58078d1",
@@ -1006,19 +1021,9 @@
       "line": "hospitality[system]{readable}"
     },
     {
-      "id": "r-7d568cc1",
-      "source": "routes",
-      "line": "index[navigational]{question; route}<register>"
-    },
-    {
       "id": "r-05e3d466",
       "source": "routes",
       "line": "kernel[about]{orient}"
-    },
-    {
-      "id": "r-a561d244",
-      "source": "routes",
-      "line": "kernel[threshold]{re_enter{context}}<revisit>"
     },
     {
       "id": "r-1e0463fc",
@@ -1119,11 +1124,6 @@
       "id": "r-ca22f527",
       "source": "routes",
       "line": "practice[software]{meditation}"
-    },
-    {
-      "id": "r-c5947025",
-      "source": "routes",
-      "line": "reader@about{ kernel; lattice }<hospitality>"
     },
     {
       "id": "r-b480ea98",
@@ -1271,6 +1271,21 @@
       "line": "?directions(agent){ extension, reflection, register }<quest>"
     },
     {
+      "id": "r-2a89f9e2",
+      "source": "routes",
+      "line": "#>quest[agent]{construct, tool}"
+    },
+    {
+      "id": "r-efaa3132",
+      "source": "routes",
+      "line": "#>quest[spw]{mount; doctor; guide}"
+    },
+    {
+      "id": "r-a6d5ead6",
+      "source": "routes",
+      "line": "#>quest[start]{shell, claude, codex}<mount>"
+    },
+    {
       "id": "r-a38ed483",
       "source": "routes",
       "line": "~companion(browser){ highlight; fold; pivot }<quest>"
@@ -1291,11 +1306,6 @@
       "line": "board[workshop]{mill.laminate.cure}"
     },
     {
-      "id": "r-233f1d19",
-      "source": "routes",
-      "line": "quest[agent]{construct, tool}"
-    },
-    {
       "id": "r-9e7dee10",
       "source": "routes",
       "line": "quest[agent]{try; check; refuse}(sensor)<map>"
@@ -1311,11 +1321,6 @@
       "line": "quest[neighbor]{path.grain}<texture>"
     },
     {
-      "id": "r-812201c7",
-      "source": "routes",
-      "line": "quest[spw]{mount; doctor; guide}"
-    },
-    {
       "id": "r-56c2c603",
       "source": "routes",
       "line": "quest[spw]{mount; doctor; stop}<guide>"
@@ -1326,9 +1331,9 @@
       "line": "quest[start]{choose; copy; run}(root)<doctor>"
     },
     {
-      "id": "r-a8bd6e79",
+      "id": "r-deef64bd",
       "source": "routes",
-      "line": "quest[start]{shell, claude, codex}<mount>"
+      "line": "#>studio[material]{address, ladder, pivot}"
     },
     {
       "id": "r-156863d4",
@@ -1336,19 +1341,19 @@
       "line": "~prompt[address]{material, relation, ladder}<midjourney>"
     },
     {
-      "id": "r-9ee4f3ac",
+      "id": "r-d3a7e4b4",
       "source": "routes",
-      "line": "studio[material]{address, ladder, pivot}"
-    },
-    {
-      "id": "r-a48a7e57",
-      "source": "routes",
-      "line": "periodical[pi]{issue, figure, uses}"
+      "line": "#>periodical[pi]{issue, figure, uses}"
     },
     {
       "id": "r-d4946e7c",
       "source": "routes",
       "line": "wap[periodical]{pi, pie, e}(issue)<record>"
+    },
+    {
+      "id": "r-0f0b7b4e",
+      "source": "routes",
+      "line": "#>plans[production]{seed; frame; anchor}<strategic>"
     },
     {
       "id": "r-fb3e17a9",
@@ -1361,14 +1366,9 @@
       "line": "plans[hook]{horizons, verbs}<strategic>"
     },
     {
-      "id": "r-75019729",
+      "id": "r-ea95db84",
       "source": "routes",
-      "line": "plans[production]{seed; frame; anchor}<strategic>"
-    },
-    {
-      "id": "r-e8123605",
-      "source": "routes",
-      "line": "blog[hook]{kernel, fragments}<editorial>"
+      "line": "#>blog[hook]{kernel, fragments}<editorial>"
     },
     {
       "id": "r-edd0b962",
@@ -1421,6 +1421,16 @@
       "line": "?unsure[notice]<myself>"
     },
     {
+      "id": "r-be616be1",
+      "source": "routes",
+      "line": "#>care[handle]{state, practice, toward, witness}<form>"
+    },
+    {
+      "id": "r-2b37f053",
+      "source": "routes",
+      "line": "#>care[hook]{stabilize}<protocol>"
+    },
+    {
       "id": "r-8e66e93e",
       "source": "routes",
       "line": "care(listening){ask ~> wait}"
@@ -1431,24 +1441,14 @@
       "line": "care[handle]{choose; fill; say; type}<form>"
     },
     {
-      "id": "r-8e6ed948",
-      "source": "routes",
-      "line": "care[handle]{state, practice, toward, witness}<form>"
-    },
-    {
-      "id": "r-b57ee488",
-      "source": "routes",
-      "line": "care[hook]{stabilize}<protocol>"
-    },
-    {
       "id": "r-8fd0f14c",
       "source": "routes",
       "line": "@contact{ context; need; decision }"
     },
     {
-      "id": "r-509de1a5",
+      "id": "r-732e2fb6",
       "source": "routes",
-      "line": "contact[inquiry]{name, context, need, constraint}"
+      "line": "#>contact[inquiry]{name, context, need, constraint}"
     },
     {
       "id": "r-214a4f00",
@@ -1461,19 +1461,19 @@
       "line": "&handoff{offer, need}"
     },
     {
-      "id": "r-7a382488",
+      "id": "r-a871d85f",
       "source": "routes",
-      "line": "coordination[hook]{roles}<loop>"
+      "line": "#>coordination[hook]{roles}<loop>"
     },
     {
-      "id": "r-342b0689",
+      "id": "r-ba9792fe",
       "source": "routes",
-      "line": "learning[now]{together}"
+      "line": "#>learning[now]{together}"
     },
     {
-      "id": "r-32c198dc",
+      "id": "r-d647e4f1",
       "source": "routes",
-      "line": "curriculum[hook]{learn}<surface>"
+      "line": "#>curriculum[hook]{learn}<surface>"
     },
     {
       "id": "r-17c76574",
@@ -1491,6 +1491,26 @@
       "line": "learn[practice]{try ~> explain}"
     },
     {
+      "id": "r-c4c0b9dc",
+      "source": "routes",
+      "line": "#>bench[live]{runtime.root.combinations}<readout>"
+    },
+    {
+      "id": "r-ac89e371",
+      "source": "routes",
+      "line": "#>component-specimen[message-surface]{build; tune; serialize}"
+    },
+    {
+      "id": "r-56374966",
+      "source": "routes",
+      "line": "#>component[resonance]{practice & models}"
+    },
+    {
+      "id": "r-c8f3a6d0",
+      "source": "routes",
+      "line": "#>render[ladder]{root; frame; component; token}<probe>"
+    },
+    {
       "id": "r-8ec099cb",
       "source": "routes",
       "line": "^worktable[design]{ slots, palettes, rules }<route>"
@@ -1499,11 +1519,6 @@
       "id": "r-2651be99",
       "source": "routes",
       "line": "bench[live]{mounted, changing, combining}<reader>"
-    },
-    {
-      "id": "r-ee349d47",
-      "source": "routes",
-      "line": "bench[live]{runtime.root.combinations}<readout>"
     },
     {
       "id": "r-6e8b13b1",
@@ -1516,19 +1531,9 @@
       "line": "color[resonance]{contrast, flavor, state}"
     },
     {
-      "id": "r-61ba51ba",
-      "source": "routes",
-      "line": "component-specimen[message-surface]{build; tune; serialize}"
-    },
-    {
       "id": "r-352deef4",
       "source": "routes",
       "line": "component-specimen[message-surface]{environment, variant, behavior, posture}"
-    },
-    {
-      "id": "r-56626865",
-      "source": "routes",
-      "line": "component[resonance]{practice & models}"
     },
     {
       "id": "r-85242b47",
@@ -1571,11 +1576,6 @@
       "line": "reduction[copy]{compress{signal}}"
     },
     {
-      "id": "r-f4fc9ea9",
-      "source": "routes",
-      "line": "render[ladder]{root; frame; component; token}<probe>"
-    },
-    {
       "id": "r-c0308c7e",
       "source": "routes",
       "line": "runtime[design]{mounted}<page>"
@@ -1606,14 +1606,14 @@
       "line": "accessibility[discipline]{meaning,operability}"
     },
     {
+      "id": "r-33622678",
+      "source": "routes",
+      "line": "#>affordance[spec]{orient; read; tune; act}<field>"
+    },
+    {
       "id": "r-5c363398",
       "source": "routes",
       "line": "affordance[attribute]{invites;commit}"
-    },
-    {
-      "id": "r-0bb3406d",
-      "source": "routes",
-      "line": "affordance[spec]{orient; read; tune; act}<field>"
     },
     {
       "id": "r-3d1109c2",
@@ -1624,6 +1624,36 @@
       "id": "r-6989d0b5",
       "source": "routes",
       "line": "specimen[preview]{source,crop,caption,frame}"
+    },
+    {
+      "id": "r-ed254b3d",
+      "source": "routes",
+      "line": "@collaboration[component]{name{surface}}"
+    },
+    {
+      "id": "r-b63522a8",
+      "source": "routes",
+      "line": "*playtest[component]{stress{readability}}"
+    },
+    {
+      "id": "r-4994127c",
+      "source": "routes",
+      "line": "#>components[hook]{anatomy}<kit>"
+    },
+    {
+      "id": "r-880f0213",
+      "source": "routes",
+      "line": "#>lens[seat]{chassis, row, silent}<compare>"
+    },
+    {
+      "id": "r-604ded79",
+      "source": "routes",
+      "line": ">glossary[component]{return{hub}}"
+    },
+    {
+      "id": "r-63599963",
+      "source": "routes",
+      "line": "$support[component]{sustain{practice}}"
     },
     {
       "id": "r-52f61765",
@@ -1681,19 +1711,9 @@
       "line": "card[reason]{produce{artifact}}"
     },
     {
-      "id": "r-0717526f",
-      "source": "routes",
-      "line": "collaboration[component]{name{surface}}"
-    },
-    {
       "id": "r-6ba237ab",
       "source": "routes",
       "line": "component[spw-serialization]{expand(context)}"
-    },
-    {
-      "id": "r-c005a45d",
-      "source": "routes",
-      "line": "components[hook]{anatomy}<kit>"
     },
     {
       "id": "r-70e4fd83",
@@ -1726,16 +1746,6 @@
       "line": "frame[landing]{orient; next}"
     },
     {
-      "id": "r-f618c9bd",
-      "source": "routes",
-      "line": "glossary[component]{return{hub}}"
-    },
-    {
-      "id": "r-2a35b164",
-      "source": "routes",
-      "line": "lens[seat]{chassis, row, silent}<compare>"
-    },
-    {
       "id": "r-8018aeff",
       "source": "routes",
       "line": "lens[seat]{choose}<display>"
@@ -1744,11 +1754,6 @@
       "id": "r-41022df3",
       "source": "routes",
       "line": "mise[component]{declare{slots}}"
-    },
-    {
-      "id": "r-f2f15620",
-      "source": "routes",
-      "line": "playtest[component]{stress{readability}}"
     },
     {
       "id": "r-d1066ce1",
@@ -1764,11 +1769,6 @@
       "id": "r-1ca20f5e",
       "source": "routes",
       "line": "specimen-builder[component]{choose; create; carry}"
-    },
-    {
-      "id": "r-23ea8265",
-      "source": "routes",
-      "line": "support[component]{sustain{practice}}"
     },
     {
       "id": "r-e8c5c5a6",
@@ -1796,9 +1796,9 @@
       "line": "composition[read]{sit[open]}"
     },
     {
-      "id": "r-932d4862",
+      "id": "r-2c11a8b5",
       "source": "routes",
-      "line": "density[spec]{balance ~ measure}<lattice>"
+      "line": "#>density[spec]{balance ~ measure}<lattice>"
     },
     {
       "id": "r-cfd5e320",
@@ -2061,6 +2061,11 @@
       "line": "directions[compare]{option,suggests,recognize}"
     },
     {
+      "id": "r-9846a621",
+      "source": "routes",
+      "line": "#>materials[spec]{paper,glass,matte,field,bioplastic,ledger}<metamaterial>"
+    },
+    {
       "id": "r-32e59388",
       "source": "routes",
       "line": "material[surface]{press ~> answer}"
@@ -2071,24 +2076,24 @@
       "line": "materials[earned]{folio, press, ground}<work>"
     },
     {
-      "id": "r-c2ef42b0",
-      "source": "routes",
-      "line": "materials[spec]{paper,glass,matte,field,bioplastic,ledger}<metamaterial>"
-    },
-    {
       "id": "r-6f442c3d",
       "source": "routes",
       "line": "operator[force]{press, lens, thread, lift}<material>"
     },
     {
-      "id": "r-6bd01e67",
+      "id": "r-31347bda",
       "source": "routes",
-      "line": "ornament[map]{author; paint; gate}"
+      "line": "#>ornament[map]{author; paint; gate}"
     },
     {
       "id": "r-d36f7357",
       "source": "routes",
       "line": "ornament[map]{operator;warmth;collection;drift}(field)<rule>"
+    },
+    {
+      "id": "r-41787d58",
+      "source": "routes",
+      "line": "#>workshop[palette]{resonance ~ play}"
     },
     {
       "id": "r-2ec6cd61",
@@ -2121,11 +2126,6 @@
       "line": "spell[behavior]{repeat{move}}"
     },
     {
-      "id": "r-67e0f533",
-      "source": "routes",
-      "line": "workshop[palette]{resonance ~ play}"
-    },
-    {
       "id": "r-aff0131a",
       "source": "routes",
       "line": "behavior[tuned]{declare;inspect;explain}"
@@ -2146,14 +2146,14 @@
       "line": "runtime[inoculant]{portable;reversible;transparent}"
     },
     {
+      "id": "r-9429b6ab",
+      "source": "routes",
+      "line": "#>slots[spec]{header, meta, body, figure, actions, footer}<anatomy>"
+    },
+    {
       "id": "r-6a4143b0",
       "source": "routes",
       "line": "slots[predictable]{frame-card,spw-panel}"
-    },
-    {
-      "id": "r-a57954d0",
-      "source": "routes",
-      "line": "slots[spec]{header, meta, body, figure, actions, footer}<anatomy>"
     },
     {
       "id": "r-83c6c85d",
@@ -2216,6 +2216,16 @@
       "line": "way[regard]{appear; affirm; stay; learn}(costuming)<perspective>"
     },
     {
+      "id": "r-2a39aa2d",
+      "source": "routes",
+      "line": "#>membership[hook]{belong}<register>"
+    },
+    {
+      "id": "r-2b2412f6",
+      "source": "routes",
+      "line": "#>membership[return]{depth, loop, evidence}"
+    },
+    {
       "id": "r-696096ae",
       "source": "routes",
       "line": "belong{give, receive}"
@@ -2256,11 +2266,6 @@
       "line": "member@issue{ observe, cite, build, sponsor }<return>"
     },
     {
-      "id": "r-5fccbb3c",
-      "source": "routes",
-      "line": "membership[hook]{belong}<register>"
-    },
-    {
       "id": "r-072c170e",
       "source": "routes",
       "line": "membership[join]{role, offer}(card)<cycle>"
@@ -2269,11 +2274,6 @@
       "id": "r-64f7a492",
       "source": "routes",
       "line": "membership[read]{issue}(near)<shape>"
-    },
-    {
-      "id": "r-76c91d5d",
-      "source": "routes",
-      "line": "membership[return]{depth, loop, evidence}"
     },
     {
       "id": "r-73989fe6",
@@ -2346,9 +2346,9 @@
       "line": "studio[story]{character, folio}<explore>"
     },
     {
-      "id": "r-ac1d3309",
+      "id": "r-7fa2aeb2",
       "source": "routes",
-      "line": "document[spw]{parse; room; export}<local>"
+      "line": "#>document[spw]{parse; room; export}<local>"
     },
     {
       "id": "r-9fd566c4",
@@ -2369,6 +2369,11 @@
       "id": "r-9bc8ad13",
       "source": "routes",
       "line": "*memory(campaign){ logs; pressure; canon }<recap>"
+    },
+    {
+      "id": "r-3612ae1d",
+      "source": "routes",
+      "line": "#>play[integration]{recipe, svg, tool, character}"
     },
     {
       "id": "r-72448981",
@@ -2421,11 +2426,6 @@
       "line": "play[css]{charge, state, cauldron}"
     },
     {
-      "id": "r-846d45da",
-      "source": "routes",
-      "line": "play[integration]{recipe, svg, tool, character}"
-    },
-    {
       "id": "r-d3ba8f2d",
       "source": "routes",
       "line": "play[play]{sit[open]}"
@@ -2466,6 +2466,41 @@
       "line": "?orientation{kin}<learn>"
     },
     {
+      "id": "r-23127eb0",
+      "source": "routes",
+      "line": "#>boonhonk[genre]{harlequin}<mix>"
+    },
+    {
+      "id": "r-a381f9a9",
+      "source": "routes",
+      "line": "#>concept_cluster[story]{name;gather;cast;test;render}"
+    },
+    {
+      "id": "r-3ce257a9",
+      "source": "routes",
+      "line": "#>investor[proof]{audience, offer, evidence}"
+    },
+    {
+      "id": "r-d97ead66",
+      "source": "routes",
+      "line": "#>language_evolution[posture]{linguistics, storytelling, communication}"
+    },
+    {
+      "id": "r-ae5b15dc",
+      "source": "routes",
+      "line": "#>promotion[ladder]{scratch;resonance;grammar;canon;publish}"
+    },
+    {
+      "id": "r-1cf21711",
+      "source": "routes",
+      "line": "#>rpg[table]{stage}"
+    },
+    {
+      "id": "r-68dd44bb",
+      "source": "routes",
+      "line": ">rail[dimension]{select{posture}}"
+    },
+    {
       "id": "r-ad0f6692",
       "source": "routes",
       "line": "analog[worldbuilding]{study; play; return}"
@@ -2484,11 +2519,6 @@
       "id": "r-33f8dba7",
       "source": "routes",
       "line": "boonhonk[genre]{count}"
-    },
-    {
-      "id": "r-489efa7b",
-      "source": "routes",
-      "line": "boonhonk[genre]{harlequin}<mix>"
     },
     {
       "id": "r-5d6ed9b4",
@@ -2519,11 +2549,6 @@
       "id": "r-b4ed41ba",
       "source": "routes",
       "line": "cauldron[cluster]{gather{adjacent}}"
-    },
-    {
-      "id": "r-905fcc48",
-      "source": "routes",
-      "line": "concept_cluster[story]{name;gather;cast;test;render}"
     },
     {
       "id": "r-896c5ce2",
@@ -2621,19 +2646,9 @@
       "line": "ink[shelf]{scan; caption}"
     },
     {
-      "id": "r-10b81370",
-      "source": "routes",
-      "line": "investor[proof]{audience, offer, evidence}"
-    },
-    {
       "id": "r-bbc06fbe",
       "source": "routes",
       "line": "joke[prep]{hide; reveal; reuse}"
-    },
-    {
-      "id": "r-c07797b1",
-      "source": "routes",
-      "line": "language_evolution[posture]{linguistics, storytelling, communication}"
     },
     {
       "id": "r-a1da1caa",
@@ -2661,16 +2676,6 @@
       "line": "pie[attention]{background, motion, service}"
     },
     {
-      "id": "r-870f0a99",
-      "source": "routes",
-      "line": "promotion[ladder]{scratch;resonance;grammar;canon;publish}"
-    },
-    {
-      "id": "r-9635baef",
-      "source": "routes",
-      "line": "rail[dimension]{select{posture}}"
-    },
-    {
       "id": "r-d4d160bb",
       "source": "routes",
       "line": "render[packet]{light, palette, material}"
@@ -2684,11 +2689,6 @@
       "id": "r-12cf60ae",
       "source": "routes",
       "line": "rpg[orientation]{sit[open]}<display>"
-    },
-    {
-      "id": "r-790369c6",
-      "source": "routes",
-      "line": "rpg[table]{stage}"
     },
     {
       "id": "r-c63347b4",
@@ -2761,6 +2761,11 @@
       "line": "trope[ingredient]{dose, timing, service}"
     },
     {
+      "id": "r-da0587b3",
+      "source": "routes",
+      "line": "#>character[boonhonk]{mix{relationship}}"
+    },
+    {
       "id": "r-3f09457b",
       "source": "routes",
       "line": "bane[profile]{fail, constrain}"
@@ -2779,11 +2784,6 @@
       "id": "r-9929d6a4",
       "source": "routes",
       "line": "boon[profile]{support, reveal}"
-    },
-    {
-      "id": "r-70229686",
-      "source": "routes",
-      "line": "character[boonhonk]{mix{relationship}}"
     },
     {
       "id": "r-6fa1e149",
@@ -2826,6 +2826,11 @@
       "line": "trail[attention]{follow; replay; share}"
     },
     {
+      "id": "r-9f11ca11",
+      "source": "routes",
+      "line": "#>world[late_summer]{season}"
+    },
+    {
       "id": "r-6692fcf0",
       "source": "routes",
       "line": "hymenoptera[late_summer]{keep}"
@@ -2841,14 +2846,24 @@
       "line": "world[analog]{promote; test; play}"
     },
     {
-      "id": "r-fa7a4d5c",
-      "source": "routes",
-      "line": "world[late_summer]{season}"
-    },
-    {
       "id": "r-4fa3e9a1",
       "source": "routes",
       "line": "trace[local]{keep, forget}"
+    },
+    {
+      "id": "r-e769ddea",
+      "source": "routes",
+      "line": "#>projects[lineage]{year ~> return}"
+    },
+    {
+      "id": "r-fe266457",
+      "source": "routes",
+      "line": "#>site[publish]{check{page}}"
+    },
+    {
+      "id": "r-92d77899",
+      "source": "routes",
+      "line": "#>workbench[tool]{parse; report}"
     },
     {
       "id": "r-62c7fdae",
@@ -2861,24 +2876,29 @@
       "line": "projects[lineage]{tag, fit, learner}<record>"
     },
     {
-      "id": "r-53a7a7a1",
-      "source": "routes",
-      "line": "projects[lineage]{year ~> return}"
-    },
-    {
       "id": "r-4dcc312d",
       "source": "routes",
       "line": "projects[memory]{open ~ measure}<person>"
     },
     {
-      "id": "r-5891a962",
+      "id": "r-8dabeb4b",
       "source": "routes",
-      "line": "site[publish]{check{page}}"
+      "line": "#>folio[record]{piece[face]}"
     },
     {
-      "id": "r-8faf2f14",
+      "id": "r-996977f3",
       "source": "routes",
-      "line": "workbench[tool]{parse; report}"
+      "line": "#>folio[release]{scan; record}"
+    },
+    {
+      "id": "r-6a43ed34",
+      "source": "routes",
+      "line": "#>folio[scan]{hold{season}}"
+    },
+    {
+      "id": "r-798c4160",
+      "source": "routes",
+      "line": "#>folio[time]{commit[season]}"
     },
     {
       "id": "r-931e9ae5",
@@ -2886,29 +2906,9 @@
       "line": "folio[practice]{paint; seal; repaint}<artifact>"
     },
     {
-      "id": "r-8f557d92",
-      "source": "routes",
-      "line": "folio[record]{piece[face]}"
-    },
-    {
-      "id": "r-151332ea",
-      "source": "routes",
-      "line": "folio[release]{scan; record}"
-    },
-    {
-      "id": "r-77d4af0f",
-      "source": "routes",
-      "line": "folio[scan]{hold{season}}"
-    },
-    {
       "id": "r-c3ba934b",
       "source": "routes",
       "line": "folio[scan]{name; hold}<record>"
-    },
-    {
-      "id": "r-50fa255b",
-      "source": "routes",
-      "line": "folio[time]{commit[season]}"
     },
     {
       "id": "r-153f2645",
@@ -2924,6 +2924,31 @@
       "id": "r-751cf447",
       "source": "routes",
       "line": "?wishes(dec_13){ reflection; dot_access; ast; spans }<workbench>"
+    },
+    {
+      "id": "r-ccb8cc1d",
+      "source": "routes",
+      "line": "#>workbench[direction]{kernel, policy, slots}<align>"
+    },
+    {
+      "id": "r-62180f32",
+      "source": "routes",
+      "line": "#>workbench[issues]{digraph, escape, slot}<audit>"
+    },
+    {
+      "id": "r-a6e123e9",
+      "source": "routes",
+      "line": "#>workbench[lineage]{parser ~> return}"
+    },
+    {
+      "id": "r-390a4999",
+      "source": "routes",
+      "line": "#>workbench[report]{measure; repair}"
+    },
+    {
+      "id": "r-1771f361",
+      "source": "routes",
+      "line": "#>workbench[time]{commit[day]}"
     },
     {
       "id": "r-04eb1c07",
@@ -2976,24 +3001,9 @@
       "line": "workbench[craft](studio){persona, scene}<prose>"
     },
     {
-      "id": "r-60739bd8",
-      "source": "routes",
-      "line": "workbench[direction]{kernel, policy, slots}<align>"
-    },
-    {
       "id": "r-531f8686",
       "source": "routes",
       "line": "workbench[direction]{seed{kernel}}<align>"
-    },
-    {
-      "id": "r-4ad5c851",
-      "source": "routes",
-      "line": "workbench[issues]{digraph, escape, slot}<audit>"
-    },
-    {
-      "id": "r-4ade5848",
-      "source": "routes",
-      "line": "workbench[lineage]{parser ~> return}"
     },
     {
       "id": "r-ea467acf",
@@ -3011,29 +3021,24 @@
       "line": "workbench[policy]{eventPolicy.seed}<systems>"
     },
     {
-      "id": "r-0a90a77c",
-      "source": "routes",
-      "line": "workbench[report]{measure; repair}"
-    },
-    {
-      "id": "r-8e7d8f40",
-      "source": "routes",
-      "line": "workbench[time]{commit[day]}"
-    },
-    {
       "id": "r-19d33a53",
       "source": "routes",
       "line": "workbench[tokens]{tokenSpans.persona}<syntax>"
     },
     {
-      "id": "r-bb77367e",
+      "id": "r-10c101bf",
       "source": "routes",
-      "line": "site[lineage]{framework ~> page}"
+      "line": "#>site[lineage]{framework ~> page}"
     },
     {
-      "id": "r-30ac8723",
+      "id": "r-e0f4b6aa",
       "source": "routes",
-      "line": "site[practice]{hold{sentence}}"
+      "line": "#>site[practice]{hold{sentence}}"
+    },
+    {
+      "id": "r-8dc4091b",
+      "source": "routes",
+      "line": "#>site[time]{commit[day]}"
     },
     {
       "id": "r-bda92aa7",
@@ -3046,14 +3051,34 @@
       "line": "site[surface]{write; publish; check}<person>"
     },
     {
-      "id": "r-4ec2cc90",
-      "source": "routes",
-      "line": "site[time]{commit[day]}"
-    },
-    {
       "id": "r-70854302",
       "source": "routes",
       "line": "?cook{kin}<learn>"
+    },
+    {
+      "id": "r-5b9f1d0f",
+      "source": "routes",
+      "line": "#>chicagoland[late_summer]{corn}<kitchen>"
+    },
+    {
+      "id": "r-a6f4b238",
+      "source": "routes",
+      "line": "#>culture[publisher]{generous, precise, gather}<scene>"
+    },
+    {
+      "id": "r-184263e9",
+      "source": "routes",
+      "line": "#>grower[start]{source, exchange, horizon}"
+    },
+    {
+      "id": "r-8503f828",
+      "source": "routes",
+      "line": "#>recipes[hook]{mise.timing}<cook>"
+    },
+    {
+      "id": "r-e95b0550",
+      "source": "routes",
+      "line": "#>season[production]{ink; write; release; coda}<tradition>"
     },
     {
       "id": "r-c0014b44",
@@ -3156,11 +3181,6 @@
       "line": "chicagoland[late_summer]{corn}"
     },
     {
-      "id": "r-525b7fe8",
-      "source": "routes",
-      "line": "chicagoland[late_summer]{corn}<kitchen>"
-    },
-    {
       "id": "r-6f893790",
       "source": "routes",
       "line": "classic[pivot]{amount, story, screenshot}"
@@ -3216,11 +3236,6 @@
       "line": "culture[neighbors]{hold; inspect}"
     },
     {
-      "id": "r-504697bd",
-      "source": "routes",
-      "line": "culture[publisher]{generous, precise, gather}<scene>"
-    },
-    {
       "id": "r-12242f5e",
       "source": "routes",
       "line": "december[holiday]{close; host; return}"
@@ -3259,11 +3274,6 @@
       "id": "r-03c1b7be",
       "source": "routes",
       "line": "garden[system]{season ~> return}"
-    },
-    {
-      "id": "r-80e2380c",
-      "source": "routes",
-      "line": "grower[start]{source, exchange, horizon}"
     },
     {
       "id": "r-de776d3e",
@@ -3396,11 +3406,6 @@
       "line": "recipe[wrap]{rail}"
     },
     {
-      "id": "r-5ace8ac5",
-      "source": "routes",
-      "line": "recipes[hook]{mise.timing}<cook>"
-    },
-    {
       "id": "r-82f4b0d4",
       "source": "routes",
       "line": "reduction[technique]{concentrate{signal}}"
@@ -3429,11 +3434,6 @@
       "id": "r-4470d503",
       "source": "routes",
       "line": "sauce[mediator]{bind; recover}"
-    },
-    {
-      "id": "r-b49f9439",
-      "source": "routes",
-      "line": "season[production]{ink; write; release; coda}<tradition>"
     },
     {
       "id": "r-18415db5",
@@ -3836,14 +3836,14 @@
       "line": "(live)share{gesture, reply}"
     },
     {
+      "id": "r-2056bb5a",
+      "source": "routes",
+      "line": "#>tiktok[hook]{fan, subscriber}(live)<team>"
+    },
+    {
       "id": "r-52cbfcf5",
       "source": "routes",
       "line": "tiktok[fan]{heart_me; remember}(live)<team>"
-    },
-    {
-      "id": "r-8073b985",
-      "source": "routes",
-      "line": "tiktok[hook]{fan, subscriber}(live)<team>"
     },
     {
       "id": "r-ae3a1804",
@@ -3871,6 +3871,11 @@
       "line": "^tool{input ~> result}"
     },
     {
+      "id": "r-55d3f15d",
+      "source": "routes",
+      "line": ">proof[parser]{source ~> tokens ~> ast}"
+    },
+    {
       "id": "r-632432da",
       "source": "routes",
       "line": "loop[character](profile){identity, play, proof}"
@@ -3896,11 +3901,6 @@
       "line": "loop[prompt](image){svg, midjourney, scene}"
     },
     {
-      "id": "r-d27c5d21",
-      "source": "routes",
-      "line": "proof[parser]{source ~> tokens ~> ast}"
-    },
-    {
       "id": "r-f5d9b1c0",
       "source": "routes",
       "line": "career[year]{heard{unknown}}"
@@ -3919,6 +3919,11 @@
       "id": "r-eba551e5",
       "source": "routes",
       "line": "character[taxonomy]{navigate{tropes}}"
+    },
+    {
+      "id": "r-cac84883",
+      "source": "routes",
+      "line": "#>share[screenshot]{imagine}<orbit>"
     },
     {
       "id": "r-745630ff",
@@ -4016,11 +4021,6 @@
       "line": "prompt-axis[substrate]{receive; sustain; mutate}"
     },
     {
-      "id": "r-5c70d654",
-      "source": "routes",
-      "line": "share[screenshot]{imagine}<orbit>"
-    },
-    {
       "id": "r-baa47723",
       "source": "routes",
       "line": "shotboard[scene]{sequence, camera, caption}"
@@ -4041,24 +4041,24 @@
       "line": "!parse{ source; tokens; ast; reconstruction }"
     },
     {
+      "id": "r-4e8a53f6",
+      "source": "routes",
+      "line": "#>literal_parser[source]{tokens, ast, diagnostics, reconstruction}"
+    },
+    {
+      "id": "r-229b054a",
+      "source": "routes",
+      "line": "#>proof[boundary]{works, claims, not_claimed}"
+    },
+    {
+      "id": "r-d5241e93",
+      "source": "routes",
+      "line": "#>workbench[v04]{claims, profiles, crawl, stems}"
+    },
+    {
       "id": "r-218ac153",
       "source": "routes",
       "line": "^parser(browser){ source ~> tokens ~> ast }<exact>"
-    },
-    {
-      "id": "r-221658af",
-      "source": "routes",
-      "line": "literal_parser[source]{tokens, ast, diagnostics, reconstruction}"
-    },
-    {
-      "id": "r-b87179d9",
-      "source": "routes",
-      "line": "proof[boundary]{works, claims, not_claimed}"
-    },
-    {
-      "id": "r-6880763e",
-      "source": "routes",
-      "line": "workbench[v04]{claims, profiles, crawl, stems}"
     },
     {
       "id": "r-c76c2bf7",
@@ -4071,109 +4071,109 @@
       "line": "?topics{ film, software, craft, math }<atlas>"
     },
     {
-      "id": "r-d7a60467",
+      "id": "r-4e31563b",
       "source": "routes",
-      "line": "andragogy[topics]{portal}"
+      "line": ">andragogy[topics]{portal}"
     },
     {
-      "id": "r-1478e6ab",
+      "id": "r-1e5bb06f",
       "source": "routes",
-      "line": "biochemistry[topics]{portal}"
+      "line": ">biochemistry[topics]{portal}"
     },
     {
-      "id": "r-0ef5f7ae",
+      "id": "r-a8a24c3a",
       "source": "routes",
-      "line": "blog[interpret]{fragments, wonder, essays}"
+      "line": ">blog[interpret]{fragments, wonder, essays}"
     },
     {
-      "id": "r-7e989511",
+      "id": "r-5a52dec5",
       "source": "routes",
-      "line": "care[mentalhealth]{support, continuity, practice}"
+      "line": ">care[mentalhealth]{support, continuity, practice}"
     },
     {
-      "id": "r-fbfdb53d",
+      "id": "r-05567619",
       "source": "routes",
-      "line": "cinema[film]{shotlanguage, editing, storyboard}"
+      "line": ">cinema[film]{shotlanguage, editing, storyboard}"
     },
     {
-      "id": "r-f05e6890",
+      "id": "r-288f206c",
       "source": "routes",
-      "line": "craft[author]{files, fragments, svg}"
+      "line": ">craft[author]{files, fragments, svg}"
     },
     {
-      "id": "r-d380d4e8",
+      "id": "r-a34d63b4",
       "source": "routes",
-      "line": "design[topography]{layout, palettes, components}"
+      "line": ">design[topography]{layout, palettes, components}"
     },
     {
-      "id": "r-ff87330e",
+      "id": "r-c1ace702",
       "source": "routes",
-      "line": "fields[topics]{portal}"
+      "line": ">fields[topics]{portal}"
     },
     {
-      "id": "r-977dd171",
+      "id": "r-ca51e34d",
       "source": "routes",
-      "line": "graphics[renderers]{transforms, shaping, gpu}"
+      "line": ">graphics[renderers]{transforms, shaping, gpu}"
     },
     {
-      "id": "r-f978c83e",
+      "id": "r-d8214a0a",
       "source": "routes",
-      "line": "knowledge[bases]{markdown, notes, curriculum}"
+      "line": ">knowledge[bases]{markdown, notes, curriculum}"
     },
     {
-      "id": "r-7daf80e6",
+      "id": "r-97a6d39a",
       "source": "routes",
-      "line": "learning[pedagogy]{science, play, depth}"
+      "line": ">learning[pedagogy]{science, play, depth}"
     },
     {
-      "id": "r-61281c02",
+      "id": "r-c7ab7fce",
       "source": "routes",
-      "line": "materials[hook]{becoming}"
+      "line": ">materials[hook]{becoming}"
     },
     {
-      "id": "r-6c1c9624",
+      "id": "r-f4d524b0",
       "source": "routes",
-      "line": "math[signals]{topology, calculus, fields}"
+      "line": ">math[signals]{topology, calculus, fields}"
+    },
+    {
+      "id": "r-fc9fa6a2",
+      "source": "routes",
+      "line": ">rpg[wednesday]{sessions, cast, world}"
+    },
+    {
+      "id": "r-1c437059",
+      "source": "routes",
+      "line": ">site[guide]{pwa, frames, exploration}"
+    },
+    {
+      "id": "r-d38ff747",
+      "source": "routes",
+      "line": ">software[runtime]{parsers, algorithms, lattices}"
+    },
+    {
+      "id": "r-3b3e1f13",
+      "source": "routes",
+      "line": ">space[hyperbolic]{manifolds, poincare, projection}"
+    },
+    {
+      "id": "r-2ef9f6ff",
+      "source": "routes",
+      "line": ">spw[atlas]{sigils, braces, projections}"
+    },
+    {
+      "id": "r-cc399821",
+      "source": "routes",
+      "line": ">systems[architecture]{protocols, localfirst, observability}"
+    },
+    {
+      "id": "r-a33e7f16",
+      "source": "routes",
+      "line": ">time[schedulers]{multitasking, queues, eventloop}"
     },
     {
       "id": "r-53e22742",
       "source": "routes",
       "line": "reader@topics{ question ~> neighbor }<shelf>"
-    },
-    {
-      "id": "r-76d0a066",
-      "source": "routes",
-      "line": "rpg[wednesday]{sessions, cast, world}"
-    },
-    {
-      "id": "r-75576ea5",
-      "source": "routes",
-      "line": "site[guide]{pwa, frames, exploration}"
-    },
-    {
-      "id": "r-7deae00b",
-      "source": "routes",
-      "line": "software[runtime]{parsers, algorithms, lattices}"
-    },
-    {
-      "id": "r-8b3be437",
-      "source": "routes",
-      "line": "space[hyperbolic]{manifolds, poincare, projection}"
-    },
-    {
-      "id": "r-e94ccee3",
-      "source": "routes",
-      "line": "spw[atlas]{sigils, braces, projections}"
-    },
-    {
-      "id": "r-41c7d2d5",
-      "source": "routes",
-      "line": "systems[architecture]{protocols, localfirst, observability}"
-    },
-    {
-      "id": "r-f978a02a",
-      "source": "routes",
-      "line": "time[schedulers]{multitasking, queues, eventloop}"
     },
     {
       "id": "r-f106aff4",
@@ -4201,9 +4201,9 @@
       "line": "theory[folk_high_school]{conversation, no_exams, enlightenment}<denmark>"
     },
     {
-      "id": "r-9a704ee6",
+      "id": "r-756ebaf9",
       "source": "routes",
-      "line": "architecture[hook]{durability}<systems>"
+      "line": "#>architecture[hook]{durability}<systems>"
     },
     {
       "id": "r-808519e8",
@@ -4219,6 +4219,11 @@
       "id": "r-38aa68e5",
       "source": "routes",
       "line": "architecture[surface]{readable}"
+    },
+    {
+      "id": "r-bc6ba086",
+      "source": "routes",
+      "line": "#>pattern[transfer]{state;constraint;response}<receipt>"
     },
     {
       "id": "r-c90c2f31",
@@ -4249,11 +4254,6 @@
       "id": "r-372dbced",
       "source": "routes",
       "line": "pattern[redox_flow]{donor, acceptor, gradient}<cell>"
-    },
-    {
-      "id": "r-3bf50e41",
-      "source": "routes",
-      "line": "pattern[transfer]{state;constraint;response}<receipt>"
     },
     {
       "id": "r-081ea818",
@@ -4291,6 +4291,11 @@
       "line": "transfer[network]{nodes;edges;direction}<graph>"
     },
     {
+      "id": "r-543646ff",
+      "source": "routes",
+      "line": "#>craft[hook]{touch{material}}<tactile>"
+    },
+    {
       "id": "r-6ae59f8e",
       "source": "routes",
       "line": "collaboration[craft]{factoid, material, process}"
@@ -4319,11 +4324,6 @@
       "id": "r-e4225fdb",
       "source": "routes",
       "line": "craft[fragments]{html, css, specimens}"
-    },
-    {
-      "id": "r-f2dd5964",
-      "source": "routes",
-      "line": "craft[hook]{touch{material}}<tactile>"
     },
     {
       "id": "r-c4d88f76",
@@ -4751,14 +4751,14 @@
       "line": "theory[school_of_the_air]{distance, radio, public}<australia>"
     },
     {
+      "id": "r-0744a4d3",
+      "source": "routes",
+      "line": ">film[scene]{staging(kitchen)}"
+    },
+    {
       "id": "r-7d4970f8",
       "source": "routes",
       "line": "film[release]{bind{circulation}}"
-    },
-    {
-      "id": "r-4627e217",
-      "source": "routes",
-      "line": "film[scene]{staging(kitchen)}"
     },
     {
       "id": "r-2b431c3e",
@@ -4781,9 +4781,14 @@
       "line": "film[edit]{flow.cadence}"
     },
     {
-      "id": "r-8df46361",
+      "id": "r-5b44c9fa",
       "source": "routes",
-      "line": "film[kitchen]{scene ~ metaphor}"
+      "line": "#>film[kitchen]{scene ~ metaphor}"
+    },
+    {
+      "id": "r-95ee0c80",
+      "source": "routes",
+      "line": "#>scene[ferment]{hold; release}"
     },
     {
       "id": "r-6c3e5ed1",
@@ -4791,9 +4796,9 @@
       "line": "fermentation[bubble]{sit[open]}"
     },
     {
-      "id": "r-e0cc4513",
+      "id": "r-8515b586",
       "source": "routes",
-      "line": "scene[ferment]{hold; release}"
+      "line": "#>scene[mise]{prep; fire}"
     },
     {
       "id": "r-829a386c",
@@ -4801,9 +4806,9 @@
       "line": "mise[prep]{sit[open]}"
     },
     {
-      "id": "r-b18f8129",
+      "id": "r-1b50ccfd",
       "source": "routes",
-      "line": "scene[mise]{prep; fire}"
+      "line": "#>scene[reduction]{concentrate{beat}}"
     },
     {
       "id": "r-5e760d03",
@@ -4811,34 +4816,29 @@
       "line": "reduction[wide]{sit[open]}"
     },
     {
-      "id": "r-47dc9ffe",
+      "id": "r-6267e1a4",
       "source": "routes",
-      "line": "scene[reduction]{concentrate{beat}}"
+      "line": "#>grammar[spw]{sigil, handle, expression}<move>"
     },
     {
-      "id": "r-b61c269f",
+      "id": "r-7728e253",
       "source": "routes",
-      "line": "grammar[spw]{sigil, handle, expression}<move>"
+      "line": "#>medium[capability]{offer{boundary}}<link>"
     },
     {
-      "id": "r-88ad51b0",
+      "id": "r-97b32a94",
       "source": "routes",
-      "line": "medium[capability]{offer{boundary}}<link>"
+      "line": "#>medium[receipt]{rerun ~> witness}<stranger>"
+    },
+    {
+      "id": "r-8aad20f4",
+      "source": "routes",
+      "line": "#>medium[surface]{reread{document}}<host>"
     },
     {
       "id": "r-1572377f",
       "source": "routes",
       "line": "medium[open]{surface, capability, receipt}<host>"
-    },
-    {
-      "id": "r-d8a4f863",
-      "source": "routes",
-      "line": "medium[receipt]{rerun ~> witness}<stranger>"
-    },
-    {
-      "id": "r-37d97b83",
-      "source": "routes",
-      "line": "medium[surface]{reread{document}}<host>"
     },
     {
       "id": "r-420df3e7",
@@ -4871,24 +4871,29 @@
       "line": "move[wonder]{probe}<question>"
     },
     {
+      "id": "r-0748e416",
+      "source": "routes",
+      "line": "#>hold[seed, season, table]{identity, boundary, ledger}<policy>"
+    },
+    {
+      "id": "r-6f3c20b3",
+      "source": "routes",
+      "line": "#>scene[condition]{effect;exit}<receipt>"
+    },
+    {
+      "id": "r-9f8ccb10",
+      "source": "routes",
+      "line": "#>track[authorable]{shape;rule;witness}<receipt>"
+    },
+    {
       "id": "r-4302ce84",
       "source": "routes",
       "line": "claim[relation]{source;state;witness}<receipt>"
     },
     {
-      "id": "r-19288b01",
+      "id": "r-7e1ef2af",
       "source": "routes",
-      "line": "hold[seed, season, table]{identity, boundary, ledger}<policy>"
-    },
-    {
-      "id": "r-682f411e",
-      "source": "routes",
-      "line": "scene[condition]{effect;exit}<receipt>"
-    },
-    {
-      "id": "r-c3f90a45",
-      "source": "routes",
-      "line": "track[authorable]{shape;rule;witness}<receipt>"
+      "line": "#>materials[hook]{becoming}<bench>"
     },
     {
       "id": "r-44ad2272",
@@ -4914,11 +4919,6 @@
       "id": "r-8bc73899",
       "source": "routes",
       "line": "materials[healing]{polymer}"
-    },
-    {
-      "id": "r-f39cb3da",
-      "source": "routes",
-      "line": "materials[hook]{becoming}<bench>"
     },
     {
       "id": "r-70f14d24",
@@ -4981,9 +4981,14 @@
       "line": "process[subtractive]{robot}"
     },
     {
-      "id": "r-d2ffc9cb",
+      "id": "r-eceda9d4",
       "source": "routes",
-      "line": "arc[relation]{input;constraint;response}<receipt>"
+      "line": "#>arc[relation]{input;constraint;response}<receipt>"
+    },
+    {
+      "id": "r-3ab8870b",
+      "source": "routes",
+      "line": "#>math[hook]{topology, symmetry}<structure>"
     },
     {
       "id": "r-046acded",
@@ -4994,11 +4999,6 @@
       "id": "r-66804108",
       "source": "routes",
       "line": "math[atlas]{count; rate; invariant; receipt}"
-    },
-    {
-      "id": "r-13190d24",
-      "source": "routes",
-      "line": "math[hook]{topology, symmetry}<structure>"
     },
     {
       "id": "r-6410d7e6",
@@ -5031,14 +5031,19 @@
       "line": "category[bridges]{sit[open]}"
     },
     {
+      "id": "r-1299a792",
+      "source": "routes",
+      "line": "#>count[dummy]{mix{paths}}<next>"
+    },
+    {
+      "id": "r-dc0264bb",
+      "source": "routes",
+      "line": "#>count[structure]{paths, partitions, graphs}<lab>"
+    },
+    {
       "id": "r-d31a6863",
       "source": "routes",
       "line": "beat[pair]{pieces}<channel>"
-    },
-    {
-      "id": "r-46a85b8b",
-      "source": "routes",
-      "line": "count[dummy]{mix{paths}}<next>"
     },
     {
       "id": "r-dfdd9b76",
@@ -5049,11 +5054,6 @@
       "id": "r-940d0af9",
       "source": "routes",
       "line": "count[state]{next}<channel>"
-    },
-    {
-      "id": "r-59a648c2",
-      "source": "routes",
-      "line": "count[structure]{paths, partitions, graphs}<lab>"
     },
     {
       "id": "r-e005abac",
@@ -5171,9 +5171,9 @@
       "line": "learning[search]{retrieve; reformulate; interleave; publish}"
     },
     {
-      "id": "r-65824d91",
+      "id": "r-87dc9aac",
       "source": "routes",
-      "line": "search[hook]{sigils, wraps}<rediscovery>"
+      "line": "#>search[hook]{sigils, wraps}<rediscovery>"
     },
     {
       "id": "r-a8a9fb31",
@@ -5246,6 +5246,11 @@
       "line": "term[substrate]{receive; sustain; mutate}"
     },
     {
+      "id": "r-dd8e2973",
+      "source": "routes",
+      "line": "#>design[integration]{svg, css, recipe, play, tool}"
+    },
+    {
       "id": "r-1776bc43",
       "source": "routes",
       "line": "behavior[css]{charge, gesture, cauldron}"
@@ -5271,9 +5276,24 @@
       "line": "component[payload]{input;relation;consequence}<receipt>"
     },
     {
-      "id": "r-1076dae0",
+      "id": "r-49a71156",
       "source": "routes",
-      "line": "design[integration]{svg, css, recipe, play, tool}"
+      "line": "#>measure[borrow]{journey, ratchet, ritual}<project>"
+    },
+    {
+      "id": "r-77678ecf",
+      "source": "routes",
+      "line": "#>slop[climate]{platform, fatigue, accusation}<feed>"
+    },
+    {
+      "id": "r-30766175",
+      "source": "routes",
+      "line": "#>slop[feeling]{cheap, cheerful, interchangeable}<feed>"
+    },
+    {
+      "id": "r-6d0f0f8f",
+      "source": "routes",
+      "line": "#>slop[tell]{emptiness, glue, shape}<paragraph>"
     },
     {
       "id": "r-c333a97c",
@@ -5284,11 +5304,6 @@
       "id": "r-dcdf0d4c",
       "source": "routes",
       "line": "instruction[stale]{scaffold[ritual]}<cost>"
-    },
-    {
-      "id": "r-c9964f93",
-      "source": "routes",
-      "line": "measure[borrow]{journey, ratchet, ritual}<project>"
     },
     {
       "id": "r-81679380",
@@ -5326,24 +5341,9 @@
       "line": "slop[cheer]{tone[positive]}<web>"
     },
     {
-      "id": "r-c11aa0d6",
-      "source": "routes",
-      "line": "slop[climate]{platform, fatigue, accusation}<feed>"
-    },
-    {
-      "id": "r-ccd8c0da",
-      "source": "routes",
-      "line": "slop[feeling]{cheap, cheerful, interchangeable}<feed>"
-    },
-    {
       "id": "r-4562d8ed",
       "source": "routes",
       "line": "slop[field]{feeling, tell, measure}<reader>"
-    },
-    {
-      "id": "r-1c796094",
-      "source": "routes",
-      "line": "slop[tell]{emptiness, glue, shape}<paragraph>"
     },
     {
       "id": "r-300b31b0",
@@ -5379,6 +5379,11 @@
       "id": "r-047419cf",
       "source": "routes",
       "line": "tell[shape]{triad, echo}<page>"
+    },
+    {
+      "id": "r-abb9bf87",
+      "source": "routes",
+      "line": "#>expression[dimension]{handle, vector, form, field, path}<channel>"
     },
     {
       "id": "r-20423916",
@@ -5494,11 +5499,6 @@
       "id": "r-540c7b0f",
       "source": "routes",
       "line": "editing[semantics]{lsp}"
-    },
-    {
-      "id": "r-39ca7eb4",
-      "source": "routes",
-      "line": "expression[dimension]{handle, vector, form, field, path}<channel>"
     },
     {
       "id": "r-aae7ac93",
@@ -5671,9 +5671,29 @@
       "line": "?{?remember{rain}}"
     },
     {
-      "id": "r-6a2198d3",
+      "id": "r-6f8670d8",
       "source": "routes",
-      "line": "beans[form]{wrap{edge}}"
+      "line": "#>beans[form]{wrap{edge}}"
+    },
+    {
+      "id": "r-54196821",
+      "source": "routes",
+      "line": "#>cauldron[mounted]{experiment; elaborate}"
+    },
+    {
+      "id": "r-5544562a",
+      "source": "routes",
+      "line": "#>hierarchy[composition]{ownership}"
+    },
+    {
+      "id": "r-34ef6153",
+      "source": "routes",
+      "line": "#>operators[square]{rotate; reflect; compare}"
+    },
+    {
+      "id": "r-b93fdbc6",
+      "source": "routes",
+      "line": ">cauldron{path[merchant]}"
     },
     {
       "id": "r-4a51f434",
@@ -5706,11 +5726,6 @@
       "line": "cauldron[lens]{terms}<projection>"
     },
     {
-      "id": "r-bc37389c",
-      "source": "routes",
-      "line": "cauldron[mounted]{experiment; elaborate}"
-    },
-    {
       "id": "r-65826d8c",
       "source": "routes",
       "line": "cauldron{elaborate}"
@@ -5724,11 +5739,6 @@
       "id": "r-57fe8d1c",
       "source": "routes",
       "line": "cauldron{invite}"
-    },
-    {
-      "id": "r-dad6603a",
-      "source": "routes",
-      "line": "cauldron{path[merchant]}"
     },
     {
       "id": "r-19f4f871",
@@ -5761,11 +5771,6 @@
       "line": "css[cascade]{projection}"
     },
     {
-      "id": "r-ce1e0d55",
-      "source": "routes",
-      "line": "hierarchy[composition]{ownership}"
-    },
-    {
       "id": "r-655f5a28",
       "source": "routes",
       "line": "medium[living]{page, parser, sidecar}"
@@ -5779,11 +5784,6 @@
       "id": "r-4ebfba02",
       "source": "routes",
       "line": "operator[prefix]{postfix}"
-    },
-    {
-      "id": "r-69f25294",
-      "source": "routes",
-      "line": "operators[square]{rotate; reflect; compare}"
     },
     {
       "id": "r-e64664f5",
