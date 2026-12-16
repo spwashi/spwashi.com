@@ -31,8 +31,7 @@ export default defineConfig({
   root,
   publicDir: false,
   server: { host: '127.0.0.1', port: 4180, cors: false, fs: { allow: [
-    root, join(workspace, '.spw/_workbench/packages/spw-seed/src'),
-    join(workspace, 'public/js/semantic/spw-workbench-reader.js'),
+    root, join(workspace, 'public/js/semantic/spw-workbench-reader.js'),
     join(workspace, 'public/js/semantic/expression-query.js'),
     join(workspace, 'public/js/kernel/ecosystem-links.js'),
   ] } },
