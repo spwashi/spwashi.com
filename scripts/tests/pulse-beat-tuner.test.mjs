@@ -68,3 +68,49 @@ test('beat cycle keeps its phase through settings gestures and rests while hidde
     delete html.dataset.spwReduceMotion;
   }
 });
+
+test('beat rests while a reader scrolls or touches and resumes once they are still', async () => {
+  const html = globalThis.document.documentElement;
+  const intervals = new Map();
+  let nextId = 0;
+  let now = 10_000;
+  const originalSetInterval = globalThis.window.setInterval;
+  const originalClearInterval = globalThis.window.clearInterval;
+  const originalNow = globalThis.performance.now;
+  globalThis.window.setInterval = (fn, ms) => {
+    nextId += 1;
+    intervals.set(nextId, { fn, ms });
+    return nextId;
+  };
+  globalThis.window.clearInterval = (id) => { intervals.delete(id); };
+  globalThis.performance.now = () => now;
+  Object.defineProperty(globalThis.document, 'hidden', { value: false, writable: true, configurable: true });
+
+  const dispose = initPulseBeatTuner(globalThis.document);
+  try {
+    await flushMicrotasks();
+    const tick = () => [...intervals.values()][0].fn();
+    assert.equal(html.dataset.spwBeat, '1');
+
+    globalThis.document.dispatchEvent(new Event('scroll'));
+    tick();
+    assert.equal(html.dataset.spwBeat, '1', 'a scrolling reader holds the beat');
+
+    now += 600;
+    globalThis.document.dispatchEvent(new Event('touchstart'));
+    now += 1000;
+    tick();
+    assert.equal(html.dataset.spwBeat, '1', 'each new input extends the rest');
+
+    now += 300;
+    tick();
+    assert.equal(html.dataset.spwBeat, '2', 'a still reader hears the beat again');
+    assert.equal(intervals.size, 1, 'resting never restarts the cycle');
+  } finally {
+    dispose();
+    globalThis.window.setInterval = originalSetInterval;
+    globalThis.window.clearInterval = originalClearInterval;
+    globalThis.performance.now = originalNow;
+    delete globalThis.document.hidden;
+  }
+});
