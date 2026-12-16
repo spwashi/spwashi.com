@@ -6,6 +6,7 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
 import { operatorLens, operatorTypes } from './operator-lens.js';
 // The site's own operator colors: chips inside a .spw-source wear them through data-op.
 import '../../public/css/components/spw-source.css';
+import { readCatalogState, stepIndex, writeCatalogState } from './catalog-url.js';
 (() => {
   const $ = id => document.getElementById(id);
   const labels = {js:'JS / TS', html:'HTML', css:'CSS', spw:'.spw'};
@@ -165,10 +166,41 @@ import '../../public/css/components/spw-source.css';
     focus = focusSelect.value;
     selected = '';
     sourceFilter = 'all';
+    recordCatalog(true);
     render();
   });
 
-  history.replaceState({ view: 'start' }, '');
+  function catalogState() {
+    return {
+      query: $('search').value.trim(), focus, usage: $('usage').value, limit: $('limit').value,
+      unit: preferredUnit || $('unit').value, selected,
+    };
+  }
+  function applyCatalogState(state) {
+    $('search').value = state.query;
+    focus = Object.hasOwn(focuses, state.focus) ? state.focus : 'all';
+    focusSelect.value = focus;
+    $('usage').value = [...$('usage').options].some(option => option.value === state.usage) ? state.usage : '';
+    $('limit').value = [...$('limit').options].some(option => option.value === state.limit) ? state.limit : '60';
+    // Units arrive with the workspace, so the wanted unit waits in preferredUnit until then.
+    preferredUnit = state.unit;
+    if ([...$('unit').options].some(option => option.value === state.unit)) $('unit').value = state.unit;
+    selected = state.selected;
+    // As a click would: writes first where there are any; details() falls back to all.
+    sourceFilter = state.selected ? 'write' : 'all';
+    evidenceLimit = 24;
+  }
+  // Choosing an attribute or a scope is a step Back returns to; typing and filters only revise the current step.
+  function recordCatalog(push = false) {
+    if (currentView !== 'catalog') return;
+    const state = catalogState();
+    const url = writeCatalogState(state) + location.hash;
+    if (!push && url === location.search + location.hash) return;
+    history[push ? 'pushState' : 'replaceState']({ view: 'catalog', catalog: state }, '', url);
+  }
+
+  const startingCatalog = readCatalogState(location.search);
+  history.replaceState(startingCatalog ? { view: 'catalog', catalog: startingCatalog } : { view: 'start' }, '');
   $('arc-back').addEventListener('click', () => history.back());
   window.addEventListener('popstate', event => {
     const view = event.state?.view || 'start';
@@ -176,11 +208,21 @@ import '../../public/css/components/spw-source.css';
       activeQuestion = event.state.question;
       renderInvestigation(activeQuestion);
     }
-    showView(view, false);
+    const returning = view === 'catalog' && currentView === 'catalog';
+    if (view === 'catalog' && event.state?.catalog) applyCatalogState(event.state.catalog);
+    if (returning) {
+      render();
+      $('cloud').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    } else showView(view, false);
   });
 
   function showView(view, record = true) {
-    if (record && view !== currentView) history.pushState({ view, question: activeQuestion }, '');
+    if (record && view !== currentView) {
+      if (view === 'catalog') {
+        const state = catalogState();
+        history.pushState({ view, catalog: state }, '', writeCatalogState(state));
+      } else history.pushState({ view, question: activeQuestion }, '', location.pathname);
+    }
     currentView = view;
     $('arc-back').hidden = view === 'start';
     for (const id of ['start', 'investigation', 'workbench', 'wonders', 'changes', 'catalog', 'compare']) $(id).hidden = id !== view;
@@ -189,7 +231,10 @@ import '../../public/css/components/spw-source.css';
       wonders: 'Wonder → probe', changes: 'Git → changed files', catalog: 'Attribute → source evidence',
       compare: 'Spw → side by side',
     }[view];
-    if (view === 'catalog' && workspaceDirty) void refreshWorkspace();
+    if (view === 'catalog') {
+      if (workspaceDirty) void refreshWorkspace();
+      else render();
+    }
     if (['investigation', 'wonders'].includes(view) && wondersDirty) void refreshWonders();
     const heading = $(view).querySelector('h1');
     heading.tabIndex = -1;
@@ -616,6 +661,7 @@ import '../../public/css/components/spw-source.css';
           selected = name;
           evidenceLimit = 24;
           sourceFilter = refs.some(ref => ref.write) ? 'write' : 'all';
+          recordCatalog(true);
           details();
           if (matchMedia('(max-width: 750px)').matches) {
             $('details').scrollIntoView({ block: 'start' });
@@ -657,6 +703,7 @@ import '../../public/css/components/spw-source.css';
       }
     }
     details();
+    recordCatalog();
   }
   function details() {
     const box = $('details');
@@ -716,11 +763,21 @@ import '../../public/css/components/spw-source.css';
     const visible = refs.filter(ref => sourceFilter === 'all' || (sourceFilter === 'write' ? ref.write : ref.kind === sourceFilter));
     const priority = ref => ref.write ? -1 : Object.keys(labels).indexOf(ref.kind);
     visible.sort((a, b) => priority(a) - priority(b));
+    const perFile = new Map();
+    for (const { path, write } of visible) {
+      const count = perFile.get(path) || { lines: 0, writes: 0 };
+      count.lines += 1;
+      count.writes += write ? 1 : 0;
+      perFile.set(path, count);
+    }
     const groups = new Map();
     for (const item of visible.slice(0, evidenceLimit)) {
       if (!groups.has(item.path)) {
         const group = element('section', undefined, 'evidence-file');
-        group.append(element('h3', item.path, item.kind));
+        const heading = element('h3', item.path, item.kind);
+        const { lines, writes } = perFile.get(item.path);
+        heading.append(element('small', ` · ${lines} ${lines === 1 ? 'line' : 'lines'}${writes ? ` · ${writes} likely ${writes === 1 ? 'write' : 'writes'}` : ''}`));
+        group.append(heading);
         groups.set(item.path, group);
         box.append(group);
       }
@@ -761,9 +818,29 @@ import '../../public/css/components/spw-source.css';
     preferredUnit = '';
     render();
   });
+  $('cloud').addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || !event.target.matches('.member')) return;
+    const members = [...$('cloud').querySelectorAll('.member')];
+    const next = stepIndex(event.key, members.indexOf(event.target), members.length);
+    if (next < 0) return;
+    event.preventDefault();
+    members[next].focus();
+    members[next].scrollIntoView({ block: 'nearest' });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || currentView !== 'catalog' || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest('input, textarea, select, [contenteditable]') || $('source-dialog').open) return;
+    event.preventDefault();
+    $('search').focus();
+    $('search').select();
+  });
   $('limit').addEventListener('change', render);
   $('usage').addEventListener('change', render);
   $('operator').addEventListener('change', render);
+  if (startingCatalog) {
+    applyCatalogState(startingCatalog);
+    showView('catalog', false);
+  }
 })();
 
 const questExample = document.querySelector('#quest-occurrence');
