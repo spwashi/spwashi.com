@@ -13,6 +13,7 @@ export const RPG_CURATOR_ROUTES = {
     curator: '/play/rpg-wednesday/#rpgw-state-curator',
     ladder: '/play/rpg-wednesday/#rpgw-promotion-ladder',
     character: '/play/rpg-wednesday/character/#character-development',
+    tropes: '/play/rpg-wednesday/tropes/',
     world: '/play/rpg-wednesday/world/#world-slots',
     sessions: '/play/rpg-wednesday/sessions/',
     cast: '/play/rpg-wednesday/cast/',
