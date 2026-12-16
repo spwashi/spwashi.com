@@ -72,6 +72,23 @@ function pulseFreshness(html, source = 'interaction', detail = {}) {
    on each one stalled the beat for as long as the gesture lasted. */
 let scheduledInterval = 0;
 
+/* The beat also rests while a reader scrolls, touches, or types. A prime beat
+   restyles every chip, operator, and module it names, which measured 100–500 ms
+   against core.css on a desktop CPU and runs several times longer on a phone; a
+   scroll frame or tap that lands behind it waits for all of it. Skipped ticks
+   resume from the resting beat once the reader has been still for a moment. */
+const READER_REST_MS = 1200;
+const READER_INPUT_EVENTS = Object.freeze(['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown']);
+let lastReaderInputAt = Number.NEGATIVE_INFINITY;
+
+function markReaderInput() {
+  lastReaderInputAt = performance.now();
+}
+
+function isReaderMoving() {
+  return performance.now() - lastReaderInputAt < READER_REST_MS;
+}
+
 function clearFreshnessPulse(html) {
   if (freshnessTimer !== null) window.clearTimeout(freshnessTimer);
   freshnessTimer = null;
@@ -109,7 +126,7 @@ function scheduleBeatCycle(html) {
   beatTimer = window.setInterval(() => {
     // The beat rests while a reader chooses a route: each tick is a root write
     // the tap on that route would otherwise wait behind.
-    if (isRouteMenuOpen()) return;
+    if (isRouteMenuOpen() || isReaderMoving()) return;
     writeBeat(html, currentBeat >= BEAT_CADENCE ? 1 : currentBeat + 1);
   }, interval);
 
@@ -174,6 +191,10 @@ export function initPulseBeatTuner(root = document) {
   document.addEventListener('spw:settings:changed', refreshRhythm, { signal });
   document.addEventListener('spw:runtime-tokens-updated', onRuntimeTokens, { signal });
   document.addEventListener('visibilitychange', () => scheduleBeatCycle(html), { signal });
+  // Capture so scrolls inside nested scrollers, which do not bubble, count too.
+  READER_INPUT_EVENTS.forEach((type) => {
+    document.addEventListener(type, markReaderInput, { signal, passive: true, capture: true });
+  });
 
   if (typeof MutationObserver === 'function' && html && html.nodeType === 1) {
     const observer = new MutationObserver((records) => {
@@ -196,6 +217,7 @@ export function initPulseBeatTuner(root = document) {
     stopBeatTimer();
     clearFreshnessPulse(html);
     currentBeat = 0;
+    lastReaderInputAt = Number.NEGATIVE_INFINITY;
     delete html.dataset.spwBeat;
     delete html.dataset.spwBeatPrime;
     delete html.dataset.spwPlaying;
