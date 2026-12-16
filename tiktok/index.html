@@ -1,9 +1,9 @@
 <spw-page
     title="Spwashi • TikTok Live"
-    description="I'm Spwashi. If you're in the TikTok live, the chat is the conversation. Say hi, ask what I'm making, or open this page later for the same work."
+    description="If you're in the TikTok live, type hi, what's on screen, or make this. I answer out loud."
     canonical="https://spwashi.com/tiktok/"
     og_title="Spwashi • TikTok Live"
-    og_description="Arriving from TikTok Live: say hi in chat, ask one question, or open the same work here when you leave the stream."
+    og_description="Arriving from TikTok Live: type hi, what's on screen, or make this. I answer out loud."
     og_image="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"
     og_image_alt="Spwashi TikTok Live team tiers and ecosystem doors."
     keywords="spwashi tiktok, tiktok live membership, heart me fan tier, subscriber tier, lore.land, live coding, laminated folios"
@@ -55,40 +55,33 @@
 
             <div class="frame-body" data-spw-slot="body">
                 <p data-spw-textual-role="kicker">If you're in the live</p>
-                <h1 id="tiktok-title">Talk to me. The chat is the conversation.</h1>
-                <p id="tiktok-description" data-spw-textual-role="lede" data-spw-copy-unit="tiktok.hook.lede" data-spw-semantic-expression="tiktok[live]{hello.question}(chat)&lt;person&gt;">I'm Spwashi. I build software and make art, and I'm on TikTok while I do it. Say hi, ask what I'm making, or tell me what you want to see. One sentence is enough. This page stays here after the stream ends.</p>
+                <h1 id="tiktok-title">Say one of these. I'll answer out loud.</h1>
+                <p id="tiktok-description" data-spw-textual-role="lede" data-spw-copy-unit="tiktok.hook.lede" data-spw-semantic-expression="tiktok[live]{hello.question}(chat)&lt;person&gt;">The TikTok chat is the room. Type a line. I read it while I work.</p>
+                <div class="frame-grid frame-grid--dense" id="in-the-chat">
+                    <article class="spw-panel" data-spw-metamaterial="glass">
+                        <h2>hi</h2>
+                        <p>I'm here. A name is welcome. A name is optional.</p>
+                    </article>
+                    <article class="spw-panel" data-spw-metamaterial="glass">
+                        <h2>what's on screen?</h2>
+                        <p>Point at it. I'll explain it in the stream.</p>
+                    </article>
+                    <article class="spw-panel" data-spw-metamaterial="matte">
+                        <h2>make this</h2>
+                        <p>Tell me the next thing. Code, a picture, or the game.</p>
+                    </article>
+                </div>
             </div>
 
             <footer class="frame-actions" data-spw-slot="actions">
                 <nav class="frame-operators" aria-label="TikTok entry doors">
-                    <a class="spw-chip" data-spw-handle="true" href="#tiktok-tiers" data-spw-operator="integration">^two_tiers</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/membership/" data-spw-operator="perspective">@membership</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/now/" data-spw-operator="substrate">$current_sprint</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/design/folios/" data-spw-operator="value">*art_and_folios</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/projects/" data-spw-operator="action">!code_with_me</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#tiktok-tiers" data-spw-operator="integration">Stay on the team</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/membership/" data-spw-operator="perspective">Membership</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/now/" data-spw-operator="substrate">What I'm making</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/folios/" data-spw-operator="value">The art</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/projects/" data-spw-operator="action">The code</a>
                 </nav>
             </footer>
-        </section>
-
-        <section class="spw-frame" id="in-the-chat" aria-labelledby="in-the-chat-title" data-spw-kind="frame" data-spw-role="participation" data-spw-form="brace" data-spw-liminality="threshold" data-spw-region="conversation">
-            <header class="frame-heading" data-spw-slot="header">
-                <a class="frame-sigil" href="#in-the-chat" data-spw-operator="action">!in_the_chat</a>
-                <h2 id="in-the-chat-title">Say it in the chat</h2>
-            </header>
-            <div class="frame-grid frame-grid--dense">
-                <article class="spw-panel" data-spw-metamaterial="glass">
-                    <h3>Hello</h3>
-                    <p>Your name, and what made you tap in. I read the chat while I work.</p>
-                </article>
-                <article class="spw-panel" data-spw-metamaterial="glass">
-                    <h3>One question</h3>
-                    <p>Ask what is on screen, or what you want next. I'll answer out loud.</p>
-                </article>
-                <article class="spw-panel" data-spw-metamaterial="matte">
-                    <h3>A second is enough</h3>
-                    <p>A like counts during a co-host battle. Stay, or leave. The conversation does not require a gift.</p>
-                </article>
-            </div>
         </section>
 
         <section class="spw-frame" id="tiktok-tiers" aria-labelledby="tiktok-tiers-title" data-spw-kind="frame" data-spw-role="register" data-spw-form="square" data-spw-liminality="threshold" data-spw-region="levels">
