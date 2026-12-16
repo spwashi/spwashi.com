@@ -37,6 +37,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/audit-page-structure.test.mjs',
   'scripts/tests/expression-tone.test.mjs',
   'scripts/tests/attribute-families.test.mjs',
+  'scripts/tests/attribute-catalog-url.test.mjs',
   'scripts/tests/rename-residue.test.mjs',
   'scripts/tests/topic-wiring.test.mjs',
   'scripts/tests/infrastructure-contracts.test.mjs',
