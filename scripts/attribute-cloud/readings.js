@@ -20,7 +20,8 @@ export function readingOf(text) {
   let line = said(text);
   // Particles, comments and citations place a file; they are not readings of anything.
   // A line that opens on a closing bracket ends a block someone else began.
-  if (!line || /^(?:#[>:!]|\/\/|#\s|@[\w.-]+\s*:\s*~|[}\])>])/.test(line)) return null;
+  // A frame mark alone (`#>notes`) places a file too; `#>card{…}` with slots is a reading of card.
+  if (!line || /^(?:#[:!]|\/\/|#\s|@[\w.-]+\s*:\s*~|[}\])>])/.test(line)) return null;
   let term = '';
   // A definition: `term = reading` or `term: reading`. The term is the thing read.
   const bound = line.match(/^([^\s=:{[(<]+)\s*(?:=|:)\s+(.+)$/);
@@ -33,6 +34,9 @@ export function readingOf(text) {
   // A subject of marks alone, like the `.` of `.{…}`, charges what follows; it names nothing.
   const charge = [...(slots.charge || [])];
   if (subject && !/[\p{L}\p{N}"`]/u.test(subject)) { charge.push(subject); subject = ''; }
+  // An operator that opens the subject charges it: `?topics` and `#>card` read topics and card.
+  const opening = subject.match(/^(#>|~#|[~?!*^@&=%$>]+)(?=[\p{L}\p{N}_"`])/u);
+  if (opening) { charge.push(opening[1]); subject = subject.slice(opening[1].length); }
   const seen = subject.match(/^([^\s@]+)@(.*)$/);
   if (seen) [, speaker, subject] = seen;
   const projection = said(slots.projection || '');
@@ -63,7 +67,7 @@ export function readingsIn(source, origin = {}) {
   return found;
 }
 
-/** A body's parts: its top-level comma-separated items, so `{a, b}` and `{b, a}` hold the same parts. */
+/** A body's parts: its top-level items between `,` or `;`, so `{a, b}` and `{b, a}` hold the same parts. */
 export function partsOf(body) {
   const parts = [];
   let depth = 0, quote = '', from = 0;
@@ -73,7 +77,7 @@ export function partsOf(body) {
     if (c === '"' || c === '`') quote = c;
     else if ('{[(<'.includes(c)) depth++;
     else if ('}])>'.includes(c) && body[i - 1] !== '~') depth = Math.max(0, depth - 1);
-    else if (c === ',' && !depth) { parts.push(body.slice(from, i)); from = i + 1; }
+    else if ((c === ',' || c === ';') && !depth) { parts.push(body.slice(from, i)); from = i + 1; }
   }
   parts.push(body.slice(from));
   return [...new Set(parts.map(said).filter(Boolean))];
