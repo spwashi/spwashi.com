@@ -107,11 +107,11 @@
             <p><a href="/topics/software/spw/operators/probe/#move-the-question">Move the question mark</a> or <a href="/topics/software/spw/operators/meta/#unfold-the-question">trace two different questions to the same answer</a>.</p>
         </article>
         <div class="frame-grid frame-grid--dense">
-            <article class="spw-panel" id="dot-access-direction" data-spw-semantic-expression="?dot_access[position]{ segment ~&gt; property }&lt;kernel&gt;">
+            <article class="spw-panel" id="dot-access-direction" data-spw-semantic-expression="?dot_access[position]{ segment ~&gt; property }&lt;kernel&gt;" data-spw-operator="wonder">
                 <h3>Dot access &amp; intrinsic paths</h3>
                 <p>Tight dotted names (<code>compiler.ast.root</code>, <code>field.element.inverse</code>) already preserve segments on <code>IDENTIFIER</code> tokens for intrinsic structure — distinct from sibling lists (<code>{a, b}</code>), schedules (<code>{a; b}</code>), and paths (<code>{a ~&gt; b}</code>). Next runtime trials: let positional <code>.[descriptor.accessMode]{$}</code> match explicit <code>.[path: descriptor.accessMode]{$}</code>, strip quotes on <code>.[path: "descriptor.accessMode"]{$}</code> in <code>normalize.ts</code>, and decide when bare <code>a.b.c</code> traverses an object versus stays symbolic.</p>
             </article>
-            <article class="spw-panel" id="browser-companion" data-spw-semantic-expression="~extension(side_panel){ capture; fold; carry }&lt;browser&gt;">
+            <article class="spw-panel" id="browser-companion" data-spw-semantic-expression="~extension(side_panel){ capture; fold; carry }&lt;browser&gt;" data-spw-operator="potential">
                 <h3>Browser companion (Manifest V3 direction)</h3>
                 <p>Beside VS Code, IntelliJ, and Neovim plugins, the bundled browser modules (<code>spw-workbench-reader.js</code>, <code>expression-query.js</code>, <code>spw-expression-geometry.js</code>, and the live Spw register) already run framework-free. Future agents can evaluate a local-first Chrome Manifest V3 side panel + context menu that captures highlighted text or Spw lines from any tab, holds them in a local register (<code>{a, b}</code>, <code>(a &lt;&gt; b)</code>, <code>{a; b}</code>, <code>{a ~&gt; b}</code>), folds them into <code>?{…}</code> without touching the page, and carries them to <a href="https://spw.quest/pivot">spw.quest/pivot</a>, <a href="https://factshift.center/">factshift.center</a>, or <a href="/tools/spw-parser/">the literal parser</a> — with no <code>eval()</code>, no cloud backend, and explicit narrow host permissions.</p>
             </article>
@@ -167,7 +167,7 @@
         </nav>
     </section>
 
-    <section class="spw-frame" id="workbench-backlog" aria-labelledby="workbench-backlog-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="!queue(spw_workbench)[prioritized]{repro; fix; verify}&lt;handoff&gt;">
+    <section class="spw-frame" id="workbench-backlog" aria-labelledby="workbench-backlog-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="!queue(spw_workbench)[prioritized]{repro; fix; verify}&lt;handoff&gt;" data-spw-operator="action">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-backlog" data-spw-operator="integration">^workbench_backlog</a>
             <div class="spec-strip">
@@ -178,7 +178,7 @@
         </header>
         <h2 id="workbench-backlog-title">What to develop next (agent queue)</h2>
         <p id="projects-workbench-backlog" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.backlog" data-spw-semantic-expression="workbench[backlog]{seed.cli.lsp.contracts}&lt;handoff&gt;">If you are an agent or engineer working on <code>spw-workbench</code>, this queue turns live evidence from <code>spwashi.com</code> (1,322 <code>.spw</code> files, 1,112 HTML expressions), <code>spw.quest</code> (433 worker tests), and <code>factshift.center</code> into ranked work packages and open directions with minimal repros and acceptance checks.</p>
-        <article class="spw-panel" id="dec-13-wishes" data-spw-semantic-expression="?wishes(dec_13){ reflection; dot_access; ast; spans }&lt;workbench&gt;">
+        <article class="spw-panel" id="dec-13-wishes" data-spw-semantic-expression="?wishes(dec_13){ reflection; dot_access; ast; spans }&lt;workbench&gt;" data-spw-operator="wonder">
             <h3>December 13 release wishes (for today’s <code>spw-workbench</code> update)</h3>
             <p>Six focused goals that directly unblock <code>spwashi.com</code>, <code>spw.quest</code>, and <code>factshift.center</code> on the next pin bump — also recorded in <code>.spw/reviews/upstream-workbench-recommendations.spw#dec_13_wishes</code>:</p>
             <ol>
