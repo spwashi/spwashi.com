@@ -7,7 +7,7 @@
 
 import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 
 import { buildCssReaderIndex } from './css-readers.mjs';
 import { parseBrowserModuleImports } from '../typed/runtime-contracts/imports.mjs';

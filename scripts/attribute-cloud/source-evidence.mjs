@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 import { parseTagAttributes } from '../typed/sitemap/helpers.mjs';
 

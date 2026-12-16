@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 import { collectRuntimeBindingFindings } from '../typed/runtime-contracts/bindings.mjs';
 
 const reuse = {};

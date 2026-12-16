@@ -6,7 +6,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ts = createRequire(import.meta.url)('typescript');
+const ts = createRequire(import.meta.url)('@typescript/typescript6');
 
 // Node's globals that the browser library does not declare.
 const NODE_GLOBALS = new Set([

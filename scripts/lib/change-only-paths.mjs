@@ -19,7 +19,7 @@
  * can therefore miss a write behind a method; it does not invent one.
  */
 
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 
 /** Functions that take a callback the page will run again without a reader. */
 export const REPEAT_ROOT_CALLS = Object.freeze({

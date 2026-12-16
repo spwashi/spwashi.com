@@ -3,7 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 
 import { createModuleExport } from '../../public/js/runtime/catalog/export-contract.js';
 import { createModuleLoader } from '../../public/js/runtime/orchestration/loader.js';
