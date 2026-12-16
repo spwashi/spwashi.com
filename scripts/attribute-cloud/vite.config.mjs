@@ -34,7 +34,12 @@ export default defineConfig({
     root, join(workspace, 'public/js/semantic/spw-workbench-reader.js'),
     join(workspace, 'public/js/semantic/expression-query.js'),
     join(workspace, 'public/js/kernel/ecosystem-links.js'),
+    join(workspace, 'public/js/kernel/operator-detection.js'),
+    join(workspace, 'public/js/kernel/text-normalization.js'),
+    join(workspace, 'public/css/components/spw-source.css'),
   ] } },
+  // Site modules import each other from the site root (`/public/js/kernel/…`); the cloud's root is its own folder.
+  resolve: { alias: [{ find: /^\/public\//, replacement: join(workspace, 'public') + '/' }] },
   plugins: [{
     name: 'attribute-cloud-workspace',
     configureServer(server) {

@@ -371,3 +371,10 @@ mark { background: #52614b; color: #fff; border-radius: .12rem }
 .gather-table td[data-shade="5"] { background: rgb(146 228 200 / .16) }
 .gather-pick { padding: .05rem .4rem; font: .8rem var(--mono); border-radius: .3rem; margin: .1rem 0 }
 .gather-pick[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--text) }
+
+/* Operator lens: colors come from the site's components/spw-source.css through data-op. */
+.op-sigils { display: inline-flex; gap: .3rem; margin-inline-start: .4rem; font: 700 .8rem/1 var(--mono) }
+.op-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem }
+.op-chips-label { font-size: .85rem }
+.op-chip { display: inline-flex; align-items: baseline; gap: .1rem; padding: .15rem .45rem; border: 1px solid currentColor; border-radius: 999px; font: .78rem/1.3 var(--mono) }
+.op-chip small { color: var(--muted) }
