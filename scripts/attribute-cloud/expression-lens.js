@@ -78,9 +78,9 @@ const JOIN_LABELS = Object.freeze({
 });
 export const joinLabel = join => JOIN_LABELS[join] || join || 'one part';
 
-/** One expression read into its slots, its opening operator and its checks. */
+/** One expression, already decoded as the browser reads it, read into its slots, opening operator and checks. */
 export function readExpression(expression = '', options = {}) {
-  const line = decodeEntities(expression).trim();
+  const line = String(expression).trim();
   const operator = openingOperator(line);
   const shape = shapeFromExpression(line);
   const subject = operator && shape.subject?.startsWith(operator.prefix)

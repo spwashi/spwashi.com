@@ -67,7 +67,10 @@ export function readingsIn(source, origin = {}) {
   return found;
 }
 
-/** A body's parts: its top-level items between `,` or `;`, so `{a, b}` and `{b, a}` hold the same parts. */
+/**
+ * A body's parts: its top-level comma-separated items, so `{a, b}` and `{b, a}` hold the same parts.
+ * A `;` sequence stays one part, because its order is part of what it says.
+ */
 export function partsOf(body) {
   const parts = [];
   let depth = 0, quote = '', from = 0;
@@ -77,7 +80,7 @@ export function partsOf(body) {
     if (c === '"' || c === '`') quote = c;
     else if ('{[(<'.includes(c)) depth++;
     else if ('}])>'.includes(c) && body[i - 1] !== '~') depth = Math.max(0, depth - 1);
-    else if ((c === ',' || c === ';') && !depth) { parts.push(body.slice(from, i)); from = i + 1; }
+    else if (c === ',' && !depth) { parts.push(body.slice(from, i)); from = i + 1; }
   }
   parts.push(body.slice(from));
   return [...new Set(parts.map(said).filter(Boolean))];
