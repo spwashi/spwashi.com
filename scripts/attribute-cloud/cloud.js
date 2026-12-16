@@ -7,6 +7,7 @@ import { operatorLens, operatorTypes } from './operator-lens.js';
 // The site's own operator colors: chips inside a .spw-source wear them through data-op.
 import '../../public/css/components/spw-source.css';
 import { readCatalogState, stepIndex, writeCatalogState } from './catalog-url.js';
+import { EXPRESSION_ATTRIBUTES, decodeEntities, expressionDigest, joinLabel, readExpression, slotLine } from './expression-lens.js';
 (() => {
   const $ = id => document.getElementById(id);
   const labels = {js:'JS / TS', html:'HTML', css:'CSS', spw:'.spw'};
@@ -136,8 +137,14 @@ import { readCatalogState, stepIndex, writeCatalogState } from './catalog-url.js
   function evidence(name, line, type) {
     const property = name.startsWith('data-') ? name.slice(5).replace(/-([a-z])/g, (_, char) => char.toUpperCase()) : '__no_dataset__';
     const token = type === 'js' ? `(?:${name}|${property})` : name;
-    const assignment = new RegExp(`\\b${token}\\b\\s*(?:[~|^$*]?=\\s*(?!=|>)|["']\\s*,\\s*)\\s*(["'\x60])([^"'\x60]*)\\1`);
-    const value = type === 'spw' ? undefined : line.match(assignment)?.[2];
+    // A value runs to its own closing quote, so `model[\x60a b\x60]` inside "…" stays whole.
+    const assignment = new RegExp(`\\b${token}\\b\\s*(?:[~|^$*]?=\\s*(?!=|>)|["']\\s*,\\s*)\\s*(["'\x60])((?:(?!\\1).)*)\\1`);
+    const raw = type === 'spw' ? undefined : line.match(assignment)?.[2];
+    const value = type === 'html' && raw !== undefined ? decodeEntities(raw) : raw;
+    if (type === 'html' && name === 'data-spw-semantic-expression') {
+      const operator = line.match(/\bdata-spw-operator\s*=\s*(["'])((?:(?!\1).)*)\1/)?.[2];
+      if (operator) return { value, write: false, operator: decodeEntities(operator) };
+    }
     const write = type === 'js' && new RegExp(
       `\\bdataset\\s*\\.\\s*${property}\\b\\s*(?:\\?\\?=|\\|\\|=|&&=|=(?!=|>))|\\bdelete\\s+[^;]*\\bdataset\\.${property}\\b|\\b(?:setAttribute|toggleAttribute|removeAttribute)\\s*\\(\\s*["']${name}["']`
     ).test(line);
@@ -733,18 +740,39 @@ import { readCatalogState, stepIndex, writeCatalogState } from './catalog-url.js
       for (const { operator, count } of lens) chips.append(operatorChip(operator, count));
       header.append(chips);
     }
-    const values = new Map();
-    for (const { value } of refs) {
-      if (value !== undefined && value.length <= 80) values.set(value, (values.get(value) || 0) + 1);
-    }
-    if (values.size) {
-      const top = [...values].sort((a, b) => b[1] - a[1]).slice(0, 6);
-      header.append(element('p', 'Frequent literals · ' + top.map(([value, count]) => `${JSON.stringify(value)} ×${count}`).join(' · ')));
+    // Expressions are read as Spw, slot by slot; any other value is counted as it is written.
+    const expressive = EXPRESSION_ATTRIBUTES.includes(selected);
+    const digest = expressive ? expressionDigest(refs) : null;
+    const flagged = new Set(digest ? digest.flagged.map(({ ref }) => ref) : []);
+    if (digest?.count) {
+      const summary = element('div', undefined, 'expression-digest spw-source');
+      summary.append(element('p', `${digest.count.toLocaleString()} expressions · ${digest.opened.toLocaleString()} open with an operator · `
+        + digest.joins.map(([join, count]) => `${count.toLocaleString()} ${joinLabel(join)}`).join(' · ')));
+      if (digest.operators.length) {
+        const chips = element('p', undefined, 'op-chips');
+        chips.append(element('span', 'Opening operators · ', 'op-chips-label'));
+        for (const { operator, count } of digest.operators) chips.append(operatorChip(operator, count));
+        summary.append(chips);
+      }
+      summary.append(element('p', digest.flagged.length
+        ? `${digest.flagged.length.toLocaleString()} to check against the authoring rules: dots that may not be field access, names that glue a clause, or an opening sigil that differs from the element's operator. Choose "To check" to see them.`
+        : 'Every expression keeps to the authoring rules this view knows: dots for field access, short names, and an opening sigil that matches the element.', 'usage-note'));
+      header.append(summary);
+    } else {
+      const values = new Map();
+      for (const { value } of refs) {
+        if (value !== undefined && value.length <= 80) values.set(value, (values.get(value) || 0) + 1);
+      }
+      if (values.size) {
+        const top = [...values].sort((a, b) => b[1] - a[1]).slice(0, 6);
+        header.append(element('p', 'Most common values · ' + top.map(([value, count]) => `${JSON.stringify(value)} ×${count}`).join(' · ')));
+      }
     }
     const filters = element('div', undefined, 'evidence-filters');
     filters.setAttribute('role', 'group');
     filters.setAttribute('aria-label', 'Source evidence');
     const options = [['write', 'Writes', writes.length], ['all', 'All', refs.length]];
+    if (flagged.size) options.push(['check', 'To check', flagged.size]);
     for (const [type, label] of Object.entries(labels)) options.push([type, label, refs.filter(ref => ref.kind === type).length]);
     if (!options.some(([type, , count]) => type === sourceFilter && count)) sourceFilter = 'all';
     for (const [type, label, count] of options) {
@@ -760,7 +788,8 @@ import { readCatalogState, stepIndex, writeCatalogState } from './catalog-url.js
     }
     header.append(filters);
     box.append(header);
-    const visible = refs.filter(ref => sourceFilter === 'all' || (sourceFilter === 'write' ? ref.write : ref.kind === sourceFilter));
+    const visible = refs.filter(ref => sourceFilter === 'all' || (sourceFilter === 'write' ? ref.write
+      : sourceFilter === 'check' ? flagged.has(ref) : ref.kind === sourceFilter));
     const priority = ref => ref.write ? -1 : Object.keys(labels).indexOf(ref.kind);
     visible.sort((a, b) => priority(a) - priority(b));
     const perFile = new Map();
@@ -798,6 +827,13 @@ import { readCatalogState, stepIndex, writeCatalogState } from './catalog-url.js
       }
       code.append(item.text.slice(end));
       row.append(code);
+      if (expressive && typeof item.value === 'string' && item.value.trim()) {
+        const reading = readExpression(item.value, { authored: item.operator || '' });
+        const read = element('p', undefined, 'expression-reading');
+        read.append(element('code', reading.line), element('small', ' ' + slotLine(reading)));
+        for (const check of reading.checks) read.append(element('span', check.text, 'expression-check'));
+        row.append(read);
+      }
       groups.get(item.path).append(row);
     }
     if (visible.length > evidenceLimit) {

@@ -63,14 +63,15 @@ function selectors(source, add) {
   }
 }
 
+
 export function sourceEvidence(path, source) {
   if (!/(?:data|aria)-|\bdataset\b/i.test(source) && !/\bspw[A-Z]/.test(source)) return [];
   const lines = source.split(/\r?\n/);
   const results = new Map();
-  const add = (name, line, kind, syntax, value, write = false) => {
+  const add = (name, line, kind, syntax, value, write = false, extra = {}) => {
     if (!attribute.test(name)) return;
     results.set(JSON.stringify([name, line, syntax, value]), {
-      name, path, line, kind, syntax, value, write, text: lines[line - 1]?.trim() || '',
+      name, path, line, kind, syntax, value, write, text: lines[line - 1]?.trim() || '', ...extra,
     });
   };
 
@@ -92,8 +93,13 @@ export function sourceEvidence(path, source) {
       line += source.slice(end, match.index).split('\n').length - 1;
       end = match.index;
       if (!match[1]) continue;
-      for (const [name, value] of parseTagAttributes(match[0])) {
-        add(name, line, 'html', '<' + match[1].toLowerCase() + '>', value);
+      const attributes = parseTagAttributes(match[0]);
+      // parseTagAttributes already decodes entities, so values pass through as the browser reads them.
+      // An expression is read beside the operator its element names, so the two can be compared.
+      const operator = attributes.get('data-spw-operator');
+      for (const [name, value] of attributes) {
+        add(name, line, 'html', '<' + match[1].toLowerCase() + '>', value, false,
+          operator && name === 'data-spw-semantic-expression' ? { operator } : {});
       }
       if (/^(script|style|textarea|title)$/i.test(match[1])) {
         const close = new RegExp('</' + match[1] + '\\s*>', 'ig');

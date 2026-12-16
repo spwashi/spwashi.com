@@ -21,3 +21,9 @@ test('each operator type appears once', () => {
   assert.equal(new Set(types).size, types.length);
   assert.ok(types.includes('wonder') && types.includes('action'));
 });
+
+test('a value that opens with a sigil names the operator its sigil binds', () => {
+  const lens = operatorLens(refs(['?topics{a}', '#>card{b}', '?route', 'wonder']));
+  assert.deepEqual(lens.map(({ operator, count }) => [operator.type, count]), [['wonder', 3], ['frame', 1]]);
+  assert.equal(operatorLens(refs(['{"a": 1}', '{"b": 2}', '[1, 2]'])), null, 'JSON opens no operator');
+});

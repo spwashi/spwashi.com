@@ -378,3 +378,9 @@ mark { background: #52614b; color: #fff; border-radius: .12rem }
 .op-chips-label { font-size: .85rem }
 .op-chip { display: inline-flex; align-items: baseline; gap: .1rem; padding: .15rem .45rem; border: 1px solid currentColor; border-radius: 999px; font: .78rem/1.3 var(--mono) }
 .op-chip small { color: var(--muted) }
+/* Expressions read as Spw: a digest in the header, and each line's slots under its source. */
+.expression-digest p { margin: .3rem 0 }
+.expression-reading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; margin: .25rem 0 0 }
+.expression-reading > code { font: .8rem/1.4 var(--mono); color: var(--accent) }
+.expression-reading small { color: var(--muted) }
+.expression-check { flex-basis: 100%; color: #f2c879; font-size: .8rem }
