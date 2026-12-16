@@ -32571,10 +32571,16 @@ html[data-spw-loading-ecology-phase="settled"] {
     column-gap: clamp(0.9rem, 1.8cqi, 1.5rem);
   }
 
+  /* Copy beside a figure sibling, with no :has() above it. A :has() on an
+     ancestor followed by a selector with no class, id, tag or attribute
+     (here :not(...)) makes Chrome restyle the whole page each time any node
+     is added anywhere. The children only move when the grid above applies. */
   :where(
-    .spw-frame[data-spw-anatomy="hero-split"]:not(:has(> :is(figure, [data-spw-slot="figure"])))
-    > [data-spw-slot="body"]:has(> :is(figure, [data-spw-slot="figure"]))
-    > :not(:is(figure, [data-spw-slot="figure"]))
+    .spw-frame[data-spw-anatomy="hero-split"] > [data-spw-slot="body"]
+    > :not(:is(figure, [data-spw-slot="figure"])):is(
+      :has(~ :is(figure, [data-spw-slot="figure"])),
+      :is(figure, [data-spw-slot="figure"]) ~ *
+    )
   ) {
     grid-column: 1;
   }
