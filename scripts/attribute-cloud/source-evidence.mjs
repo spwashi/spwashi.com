@@ -64,7 +64,7 @@ function selectors(source, add) {
 }
 
 export function sourceEvidence(path, source) {
-  if (!/(?:data|aria)-|\bdataset\b/i.test(source)) return [];
+  if (!/(?:data|aria)-|\bdataset\b/i.test(source) && !/\bspw[A-Z]/.test(source)) return [];
   const lines = source.split(/\r?\n/);
   const results = new Map();
   const add = (name, line, kind, syntax, value, write = false) => {
