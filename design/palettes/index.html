@@ -445,7 +445,7 @@
                     data-spw-interaction-hold="prime local value"
                     data-spw-interaction-drag="project charge"
                     data-spw-interaction-double-click="inspect and prime">
-                    Use these as prompt handles for students of Spw semantics. A <strong data-spw-semantic-expression="spell[behavior]{repeat.move}">spell</strong> names a replayable, inspectable move. A <strong data-spw-semantic-expression="cauldron[mix]{gather;mix;cast}">cauldron</strong> is the holding space for ingredients before the move solidifies. The gesture copy should be plain: tap inspects, hold primes, drag projects, double-click inspects and primes, and keyboard commit follows the same primed path.
+                    Use these as prompt handles for students of Spw semantics. A <strong data-spw-semantic-expression="spell[behavior]{repeat{move}}">spell</strong> names a replayable, inspectable move. A <strong data-spw-semantic-expression="cauldron[mix]{gather;mix;cast}">cauldron</strong> is the holding space for ingredients before the move solidifies. The gesture copy should be plain: tap inspects, hold primes, drag projects, double-click inspects and primes, and keyboard commit follows the same primed path.
                     These hooks make abstract operators concrete and discoverable: curious visitors get immediate reasons to engage; active learners see the progression from gathering (cauldron) to casting (spell).
                     Each hook should still point to a route, component, state, or HTML owner so the learning transfers back into the surface. A concept-cluster frame from an older interface, a generated image, or a small data hash can enter here as ingredients: lighting, palette, material, sensory cue, culinary verb, research domain, dream posture, and the consequence the story or interface should communicate.
                 </p>
@@ -457,7 +457,7 @@
                             A small action with memory: ground a route, restore a working set, reveal a card, compare
                             two surfaces, or cast a saved prompt back into the page.
                         </p>
-                        <p data-spw-textual-role="note"><code data-spw-assignment="spell-chip-learnability">spell[behavior]{repeat.move}</code> · learnability · return</p>
+                        <p data-spw-textual-role="note"><code data-spw-assignment="spell-chip-learnability">spell[behavior]{repeat{move}}</code> · learnability · return</p>
                     </article>
                     <article class="spw-panel" id="prompt-cauldron" data-spw-context="craft" data-spw-attention="try" data-spw-behavior="collect" data-spw-assignment="prompt-cauldron-ingredients" data-spw-concept="cauldron" data-spw-grounding="prompt-ingredients">
                         <h3><a href="#prompt-cauldron">Prompt Cauldron</a></h3>
@@ -468,23 +468,23 @@
                         </p>
                         <p data-spw-textual-role="note"><code data-spw-assignment="prompt-cauldron-ingredients">cauldron[prompt]{mix.ingredients}</code> · promptability · collect</p>
                     </article>
-                    <article class="spw-panel" id="concept-cluster-feedback" data-spw-context="imagination" data-spw-attention="try" data-spw-behavior="translate" data-spw-assignment="prompt-cauldron-ingredients" data-spw-concept="concept-cluster" data-spw-grounding="dimensional-imagination" data-spw-semantic-expression="concept_cluster[render]{light.color.semantic}">
+                    <article class="spw-panel" id="concept-cluster-feedback" data-spw-context="imagination" data-spw-attention="try" data-spw-behavior="translate" data-spw-assignment="prompt-cauldron-ingredients" data-spw-concept="concept-cluster" data-spw-grounding="dimensional-imagination" data-spw-semantic-expression="concept_cluster[render]{light, color, semantic}">
                         <h3><a href="#concept-cluster-feedback">Concept Cluster Feedback</a></h3>
                         <p>
                             Use this when an abstract interface sketch or generated image has enough data to deserve
                             continuation. Preserve the label, hash, visual relation, color pressure, sensory words,
                             and research neighbors, then link it to a playable trope or prompt packet.
                         </p>
-                        <p data-spw-textual-role="note"><code data-spw-assignment="prompt-cauldron-ingredients">concept_cluster[render]{light.color.semantic}</code> · <a href="/play/rpg-wednesday/#story-trope-forge">story forge</a> · dimensional imagination</p>
+                        <p data-spw-textual-role="note"><code data-spw-assignment="prompt-cauldron-ingredients">concept_cluster[render]{light, color, semantic}</code> · <a href="/play/rpg-wednesday/#story-trope-forge">story forge</a> · dimensional imagination</p>
                     </article>
-                    <article class="spw-panel" id="dimension-rail-feedback" data-spw-context="interface" data-spw-attention="scan" data-spw-behavior="filter" data-spw-assignment="prompt-cauldron-ingredients" data-spw-concept="dimension-rail" data-spw-grounding="selected-perspective" data-spw-semantic-expression="rail[dimension]{select.read.shift} ~ dimension_rail[concept]{select.read.shift}">
+                    <article class="spw-panel" id="dimension-rail-feedback" data-spw-context="interface" data-spw-attention="scan" data-spw-behavior="filter" data-spw-assignment="prompt-cauldron-ingredients" data-spw-concept="dimension-rail" data-spw-grounding="selected-perspective" data-spw-semantic-expression="rail[dimension]{select; read; shift} ~ dimension_rail[concept]{select; read; shift}">
                         <h3><a href="#dimension-rail-feedback">Dimension Rail Feedback</a></h3>
                         <p>
                             A vertical rail of modes can turn one concept through several readable passes: spw,
                             story, debug, query, node, filter, map, color, and reflex. The selected rail item changes
                             which evidence matters while the concept remains stable.
                         </p>
-                        <p data-spw-textual-role="note"><code data-spw-assignment="prompt-cauldron-ingredients">rail[dimension]{select.read.shift}</code> · posture · salience · interface literacy</p>
+                        <p data-spw-textual-role="note"><code data-spw-assignment="prompt-cauldron-ingredients">rail[dimension]{select; read; shift}</code> · posture · salience · interface literacy</p>
                     </article>
                     <article class="spw-panel" id="sigil-with-plain-text" data-spw-context="learning" data-spw-attention="read" data-spw-behavior="inspect" data-spw-assignment="spell-chip-learnability" data-spw-concept="sigil-label" data-spw-grounding="operator-learnability">
                         <h3><a href="#sigil-with-plain-text">Sigil With Plain Text</a></h3>
@@ -591,7 +591,7 @@
                 </div>
             </section>
 
-            <section class="spw-frame" id="spectral-workshop" aria-labelledby="spectral-workshop-title" data-spw-role="workshop" data-spw-kind="frame" data-spw-context="play" data-spw-feature="spectral-workshop" data-spw-concept="palette-play resonance-probe seed-composition" data-spw-interaction-contract="tap toggle hold prime" data-spw-semantic-expression="workshop[palette]{resonance.play}">
+            <section class="spw-frame" id="spectral-workshop" aria-labelledby="spectral-workshop-title" data-spw-role="workshop" data-spw-kind="frame" data-spw-context="play" data-spw-feature="spectral-workshop" data-spw-concept="palette-play resonance-probe seed-composition" data-spw-interaction-contract="tap toggle hold prime" data-spw-semantic-expression="#&gt;workshop[palette]{resonance ~ play}" data-spw-operator="frame">
                 <i class="spw-ornament-corner" aria-hidden="true"></i>
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#spectral-workshop" data-spw-operator="integration">^"spectral_workshop"</a>

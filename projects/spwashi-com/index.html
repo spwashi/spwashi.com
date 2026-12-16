@@ -31,14 +31,14 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <spw-site-header current="spwashi.com" current_href="/projects/spwashi-com/" indicator="projects" nav_items="Home:/|Projects:/projects/|spwashi.com:/projects/spwashi-com/"></spw-site-header>
 <main id="main-content" tabindex="-1" aria-labelledby="site-title">
-    <section class="spw-frame" id="site-project" data-spw-kind="frame" data-spw-role="orientation" data-spw-region="path" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-semantic-expression="site[publish]{page.check}">
+    <section class="spw-frame" id="site-project" data-spw-kind="frame" data-spw-role="orientation" data-spw-region="path" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-semantic-expression="#&gt;site[publish]{check{page}}" data-spw-operator="frame">
         <div class="frame-topline" data-spw-slot="header">
             <a class="frame-sigil" href="/projects/" data-spw-operator="frame">#&gt;spwashi_com</a>
             <span class="spec-pill">you are here</span>
         </div>
         <p class="spec-kicker">Projects / spwashi.com</p>
         <h1 id="site-title">spwashi.com</h1>
-        <p id="projects-site-lede" data-spw-textual-role="lede" data-spw-copy-unit="projects.site.lede" data-spw-copy-depth="entry" data-spw-semantic-expression="site[surface]{write.publish.check}&lt;person&gt;">I'm Spwashi. This site is where I publish: more than two hundred routes written by hand in HTML and CSS, readable before any script runs. It is where I publish, and the pages are the work.</p>
+        <p id="projects-site-lede" data-spw-textual-role="lede" data-spw-copy-unit="projects.site.lede" data-spw-copy-depth="entry" data-spw-semantic-expression="site[surface]{write; publish; check}&lt;person&gt;">I'm Spwashi. This site is where I publish: more than two hundred routes written by hand in HTML and CSS, readable before any script runs. It is where I publish, and the pages are the work.</p>
         <div class="spw-reason-strip" aria-label="How the site works and where to touch it">
             <div data-spw-emphasis="primary">
                 <strong>How it works</strong>
@@ -52,7 +52,7 @@
         <p data-spw-textual-role="note">The working rule the repository gives agent sessions editing it: "Sense first, one named patch, stop."</p>
     </section>
 
-    <section class="spw-frame" id="site-time" aria-labelledby="site-time-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="site[time]{commit.day}">
+    <section class="spw-frame" id="site-time" aria-labelledby="site-time-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="#&gt;site[time]{commit[day]}" data-spw-operator="frame">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#site-time" data-spw-operator="stream">*time_spent</a>
             <h2 id="site-time-title">Time spent</h2>
@@ -67,7 +67,7 @@
         <p data-spw-textual-role="note">Read off the repository's history on 2026-09-29.</p>
     </section>
 
-    <section class="spw-frame" id="site-lineage" aria-labelledby="site-lineage-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="site[lineage]{framework.page}">
+    <section class="spw-frame" id="site-lineage" aria-labelledby="site-lineage-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="#&gt;site[lineage]{framework ~&gt; page}" data-spw-operator="frame">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#site-lineage" data-spw-operator="ref">~lineage</a>
             <h2 id="site-lineage-title">What came before</h2>
@@ -75,12 +75,12 @@
         <p>Before this site came frameworks: PHP and JavaScript ones written from scratch in 2017–2019, then a React codebase that ran from 2021 to 2023. This site keeps none of them. Its nearest kin are small static sites: <code>tealstripesvibes.com</code> in early 2024, then <code>spwashi.click</code>, built with plain modules and cascade layers, and <code>spwashi.work</code>, both from one weekend in 2026. The whole line is on the <a href="/projects/#lineage">projects hub</a>.</p>
     </section>
 
-    <section class="spw-frame" id="site-taught" aria-labelledby="site-taught-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="site[practice]{sentence.hold}">
+    <section class="spw-frame" id="site-taught" aria-labelledby="site-taught-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="#&gt;site[practice]{hold{sentence}}" data-spw-operator="frame">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#site-taught" data-spw-operator="probe">?taught</a>
             <h2 id="site-taught-title">What it keeps teaching</h2>
         </header>
-        <p id="projects-site-taught" data-spw-textual-role="lede" data-spw-copy-unit="projects.site.taught" data-spw-semantic-expression="site[practice]{write.measure.claim}&lt;record&gt;">Three lines from the field guide, each one learned by keeping this site running.</p>
+        <p id="projects-site-taught" data-spw-textual-role="lede" data-spw-copy-unit="projects.site.taught" data-spw-semantic-expression="site[practice]{write; measure; claim}&lt;record&gt;">Three lines from the field guide, each one learned by keeping this site running.</p>
         <ul class="frame-list">
             <li><strong>“The sentence should already hold.”</strong> A page reads before any chip, lens, or script adds to it.</li>
             <li><strong>“Make a page. It does not need to begin as a studio.”</strong> The field guide's advice to anyone starting a site of their own.</li>

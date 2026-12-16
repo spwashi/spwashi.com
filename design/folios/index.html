@@ -59,7 +59,7 @@
                 </div>
                 <p class="spec-kicker">Design / Folio Archive</p>
                 <h1 id="folios-title">Small worlds, held in a folio.</h1>
-                <p id="folios-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.hook.lede" data-spw-semantic-expression="*folios{ collage; laminate; paint }&lt;scan&gt;">
+                <p id="folios-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.hook.lede" data-spw-semantic-expression="*folios{ collage; laminate; paint }&lt;scan&gt;" data-spw-operator="value">
                     <span id="folios-lede-practice" data-spw-copy-unit="folios.hook.lede.practice">I make laminated folios as a meditative practice.</span>
                     <span id="folios-lede-season" data-spw-copy-unit="folios.hook.lede.season">Collage and laminate what is current; paint a season across the stack; then paint those same surfaces again the next year.</span>
                     <span id="folios-lede-scanned" data-spw-copy-unit="folios.hook.lede.scanned">Fifty-eight scans are on this page. Later paint on the laminated sheets stays in the studio.</span>
@@ -69,9 +69,9 @@
                 </p>
                 <p id="folios-october-door" data-spw-textual-role="note" data-spw-copy-unit="folios.hook.october" data-spw-semantic-expression="maker@folio{ scan, caption, sheet }&lt;october&gt;">October's scans hang on a page of their own: <a href="/design/folios/october-2026/">the October drop</a>, with folios, panels, cutouts, and scratchpad pages.</p>
 
-                <p id="folios-doodler-note" data-spw-textual-role="note" data-spw-copy-unit="folios.doodler.note" data-spw-copy-depth="entry" data-spw-semantic-expression="folio[table]{seed.custom}(scene)<order>">A doodle from RPG Wednesday can become a table object or a story-led piece. Name the scene on the order card. A Seed is a small issue; a custom is quoted. Your mark is not automatically my inventory.</p>
+                <p id="folios-doodler-note" data-spw-textual-role="note" data-spw-copy-unit="folios.doodler.note" data-spw-copy-depth="entry" data-spw-semantic-expression="folio[table]{seed[custom]}(scene)<order>">A doodle from RPG Wednesday can become a table object or a story-led piece. Name the scene on the order card. A Seed is a small issue; a custom is quoted. Your mark is not automatically my inventory.</p>
                 <nav class="frame-operators" aria-label="On this page">
-                    <a class="spw-chip" data-spw-handle="true" href="#release-set" data-spw-operator="value" data-spw-action="materialize" data-spw-semantic-expression="folio[release]{scan.ask}">*release_set</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#release-set" data-spw-operator="value" data-spw-action="materialize" data-spw-semantic-expression="folio[release]{scan; ask}">*release_set</a>
                     <a class="spw-chip" data-spw-handle="true" href="/design/folios/october-2026/" data-spw-operator="value" data-spw-action="materialize" data-spw-semantic-expression="folio[october]{drop}">*october_drop</a>
                     <a class="spw-chip" data-spw-handle="true" href="#studio-practice" data-spw-operator="direction" data-spw-action="explore" data-spw-semantic-expression="~studio{ collage; laminate; paint }&lt;stack&gt;">{studio_practice}</a>
                     <a class="spw-chip" data-spw-handle="true" href="#how-to-read" data-spw-operator="integration" data-spw-action="publish">^how_to_read</a>
@@ -87,7 +87,7 @@
                     <a class="frame-sigil" href="#release-set" data-spw-operator="value">*release_set</a>
                     <h2 id="release-set-title">Thirty-one folios, scanned for September 26</h2>
                 </header>
-                <p id="folios-release-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.release.lede" data-spw-semantic-expression="folio[release]{scan.open.ask}(stack)<card>">
+                <p id="folios-release-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.release.lede" data-spw-semantic-expression="folio[release]{scan; open; ask}(stack)<card>">
                     The first scans, in the order they came off the scanner. Open one, then ask for the sheet by card. Later paint is still in the studio.
                 </p>
                 <div class="folio-probe folio-threads" role="group" aria-label="Follow a thread through the release set">
@@ -1035,7 +1035,7 @@
                     <a class="frame-sigil" href="#release-set-0927" data-spw-operator="value">*second_set</a>
                     <h2 id="release-set-0927-title">Twenty-seven more, scanned September 27</h2>
                 </header>
-                <p id="folios-release-0927-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.release.second.lede" data-spw-semantic-expression="folio[release]{question.orient.note}(day_after)<browser>">
+                <p id="folios-release-0927-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.release.second.lede" data-spw-semantic-expression="folio[release]{question; orient; note}(day[after])&lt;browser&gt;">
                     Twenty-seven more, scanned the next day. Each opens with a question it seemed to ask. A note you leave stays in this browser.
                 </p>
                 <div class="folio-probe folio-threads" role="group" aria-label="Follow a thread through the September 27 set">
@@ -2059,7 +2059,7 @@
                     <a class="frame-sigil" href="#panel-faces" data-spw-operator="potential">~panel_faces</a>
                     <h2 id="panel-faces-title">Twenty-five faces of panel canvases</h2>
                 </header>
-                <p id="panel-faces-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.panels.lede" data-spw-semantic-expression="panel[faces]{front.back}(two_passes)<pairing>">
+                <p id="panel-faces-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.panels.lede" data-spw-semantic-expression="panel[faces]{front, back}(passes[2])&lt;pairing&gt;">
                     The panels are painted on both sides and laminated like the folios. Fronts and backs were scanned in two passes, not in pairs, so which front meets which back is still held open.
                 </p>
                 <figure class="panel-faces__demo">
@@ -2323,7 +2323,7 @@
                     <a class="frame-sigil" href="#studio-practice" data-spw-operator="direction">{studio_practice}</a>
                     <h2 id="studio-practice-title">A stack I return to</h2>
                 </header>
-                <p id="folios-practice-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.practice.lede" data-spw-semantic-expression="folio[studio]{collage.laminate.paint}(year)<stack>">
+                <p id="folios-practice-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.practice.lede" data-spw-semantic-expression="folio[studio]{collage; laminate; paint}(year)<stack>">
                     A folio is not a one-sitting picture. It is a surface I can restack, so the same object can carry this year’s collage, this year’s laminate, and next year’s paint.
                 </p>
                 <div class="frame-grid">
@@ -2381,7 +2381,7 @@
                             </figcaption>
                         </figure>
 
-                        <div class="mode-switch folio-lens-switcher" data-spw-kind="lens" data-spw-lens-chrome="silent quiet" role="group" aria-label="Folio reading lens" data-spw-operator="mode" data-spw-semantic-expression="folio[art]{crease.open}">
+                        <div class="mode-switch folio-lens-switcher" data-spw-kind="lens" data-spw-lens-chrome="silent quiet" role="group" aria-label="Folio reading lens" data-spw-operator="mode" data-spw-semantic-expression="folio[art]{open{crease}}">
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-01" data-set-mode="art" aria-pressed="true" data-spw-operator="ground">.art</button>
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-01" data-set-mode="design" aria-pressed="false" data-spw-operator="integration">^design</button>
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-01" data-set-mode="skill" aria-pressed="false" data-spw-operator="vibration">#skill</button>
@@ -2440,7 +2440,7 @@
                             </figcaption>
                         </figure>
 
-                        <div class="mode-switch folio-lens-switcher" data-spw-kind="lens" data-spw-lens-chrome="silent quiet" role="group" aria-label="Folio reading lens" data-spw-operator="mode" data-spw-semantic-expression="folio[art]{branch.open}">
+                        <div class="mode-switch folio-lens-switcher" data-spw-kind="lens" data-spw-lens-chrome="silent quiet" role="group" aria-label="Folio reading lens" data-spw-operator="mode" data-spw-semantic-expression="folio[art]{open{branch}}">
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-02" data-set-mode="art" aria-pressed="true" data-spw-operator="ground">.art</button>
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-02" data-set-mode="design" aria-pressed="false" data-spw-operator="integration">^design</button>
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-02" data-set-mode="skill" aria-pressed="false" data-spw-operator="vibration">#skill</button>
@@ -2514,7 +2514,7 @@
                             </figcaption>
                         </figure>
 
-                        <div class="mode-switch folio-lens-switcher" data-spw-kind="lens" data-spw-lens-chrome="silent quiet" role="group" aria-label="Folio reading lens" data-spw-operator="mode" data-spw-semantic-expression="folio[art]{stack.open}">
+                        <div class="mode-switch folio-lens-switcher" data-spw-kind="lens" data-spw-lens-chrome="silent quiet" role="group" aria-label="Folio reading lens" data-spw-operator="mode" data-spw-semantic-expression="folio[art]{open{stack}}">
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-03" data-set-mode="art" aria-pressed="true" data-spw-operator="ground">.art</button>
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-03" data-set-mode="design" aria-pressed="false" data-spw-operator="integration">^design</button>
                             <button type="button" class="frame-sigil" data-mode-group="folio-study-03" data-set-mode="skill" aria-pressed="false" data-spw-operator="vibration">#skill</button>
@@ -2673,7 +2673,7 @@
                     <a class="frame-sigil" href="#where-scans-live" data-spw-operator="ground">.where_scans_live</a>
                     <h2 id="where-scans-live-title">Where the scans live</h2>
                 </header>
-                <p id="folios-ground-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.ground.lede" data-spw-semantic-expression="folio[ground]{paper.master.tier}(archive)<scan>">
+                <p id="folios-ground-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.ground.lede" data-spw-semantic-expression="folio[ground]{tier[master](paper)}(archive)<scan>">
                     Every picture on this shelf stands on something you could hold. Follow any one of them down and it comes to rest in three places.
                 </p>
                 <div class="frame-grid">
@@ -2690,7 +2690,7 @@
                         <p>The thumb, display, and hero images on <a href="#release-set">this shelf</a>, plus the week's five opened at full size. Where the page draws its marks, these take the <strong>*</strong> mark: scanned, not generated.</p>
                     </div>
                 </div>
-                <p id="folios-ground-season" data-spw-textual-role="note" data-spw-copy-unit="folios.ground.season" data-spw-semantic-expression="folio[season]{scan.imagine.lineage}(sidecar)<derivative>">
+                <p id="folios-ground-season" data-spw-textual-role="note" data-spw-copy-unit="folios.ground.season" data-spw-semantic-expression="folio[season]{scan; imagine; lineage}(sidecar)<derivative>">
                     <strong>Season derivatives.</strong> Midjourney and Grok Imagine pieces grown from a scan live under <code>/public/images/renders/</code> and take the <strong>~</strong> mark where marks are drawn. The line back to the scan rides in the source's sidecar, under <code>^"imagine"</code>. The scan stays the reading layer.
                 </p>
             </section>

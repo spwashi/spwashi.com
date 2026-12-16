@@ -1,317 +1,350 @@
 // Written by workers/spw-quest/carry-arcs.mjs from the site's history; do not edit by hand.
 // Refresh it by running the carry; the page in assets/arcs/ is rendered from it (src/arcs.js).
 export const ARCS = Object.freeze({
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-16",
   "windows": [
     7,
     30,
     90
   ],
   "total": [
-    4,
-    125,
-    528
+    2022,
+    2022,
+    2022
   ],
   "lenses": [
     {
-      "key": "cook",
+      "key": "hook",
       "counts": [
-        0,
-        4,
-        4
+        49,
+        49,
+        49
       ],
-      "example": "ferment[cook]{salinity.succession}<jar>",
-      "route": "/_partials/cms/recipes-ledger.html",
+      "example": "materials[hook]{paper; laminate; tempera; varnish}(year)<folio>",
+      "route": "/topics/materials/",
       "rising": false
     },
     {
-      "key": "syntax",
+      "key": "component",
       "counts": [
-        0,
-        4,
-        4
+        38,
+        38,
+        38
       ],
-      "example": "shot[syntax]{camera.light.lens}<attention>",
-      "route": "/_partials/cms/spw-experiments.html",
+      "example": "spell[component]{slot, kind, behavior}",
+      "route": "/topics/search/",
+      "rising": false
+    },
+    {
+      "key": "depth",
+      "counts": [
+        28,
+        28,
+        28
+      ],
+      "example": "learning[depth]{scaffold; retrieve; transfer}",
+      "route": "/topics/pedagogy/",
       "rising": false
     },
     {
       "key": "reading",
       "counts": [
-        0,
-        3,
-        8
+        24,
+        24,
+        24
       ],
-      "example": "kitchen[reading]{reduction.ratio}<recipes>",
-      "route": "/_partials/cms/home-issue.html",
-      "rising": false
-    },
-    {
-      "key": "direction",
-      "counts": [
-        0,
-        2,
-        3
-      ],
-      "example": "workbench[direction]{kernel.policy.slots}<align>",
-      "route": "/projects/spw-workbench/",
-      "rising": false
-    },
-    {
-      "key": "record",
-      "counts": [
-        0,
-        2,
-        3
-      ],
-      "example": "screenshot[record]{ask.offer.agreement.reference}",
+      "example": "climate[reading]{orient; anchor; offer}",
       "route": "/",
       "rising": false
     },
     {
-      "key": "entry",
+      "key": "practice",
       "counts": [
-        1,
-        2,
-        2
+        17,
+        17,
+        17
       ],
-      "example": "studio[entry]{visual, story, web, language, practice}<explore>",
-      "route": "/",
+      "example": "site[practice]{write; measure; claim}<record>",
+      "route": "/projects/spwashi-com/",
       "rising": false
     },
     {
-      "key": "instrument",
+      "key": "table",
       "counts": [
-        0,
-        2,
-        2
+        16,
+        16,
+        16
       ],
-      "example": "room[instrument]{question;answer;screenshot}",
-      "route": "/design/experiments/",
+      "example": "show[table]{seed; close}",
+      "route": "/play/rpg-wednesday/",
       "rising": false
     },
     {
-      "key": "material",
+      "key": "wander",
       "counts": [
-        0,
-        2,
-        2
+        16,
+        16,
+        16
       ],
-      "example": "studio[material]{texture, light}<explore>",
-      "route": "/now/",
+      "example": "spell[wander]{route; term; home}(anchor)<notice>",
+      "route": "/design/experiments/spellcraft/",
       "rising": false
     },
     {
-      "key": "pfp",
+      "key": "play",
       "counts": [
-        0,
-        2,
-        2
+        15,
+        15,
+        15
       ],
-      "example": "creator[pfp]{drop.kit.palette}<edition>",
-      "route": "/services/creator/",
+      "example": "behavior[play]{consequence, memory, tool}",
+      "route": "/topics/site-design/",
       "rising": false
     },
     {
-      "key": "playable",
+      "key": "release",
       "counts": [
-        0,
-        2,
-        2
+        15,
+        15,
+        15
       ],
-      "example": "library[playable]{role.artifact.evidence}",
-      "route": "/",
+      "example": "folio[release]{scan; record}",
+      "route": "/projects/folios/",
+      "rising": false
+    },
+    {
+      "key": "late_summer",
+      "counts": [
+        14,
+        14,
+        14
+      ],
+      "example": "#>chicagoland[late_summer]{corn}<kitchen>",
+      "route": "/recipes/",
       "rising": false
     }
   ],
   "projections": [
     {
-      "key": "explore",
+      "key": "china",
       "counts": [
-        1,
-        6,
-        6
+        22,
+        22,
+        22
       ],
-      "example": "studio[entry]{visual, story, web, language, practice}<explore>",
-      "route": "/",
+      "example": "theory[mohist_logic]{names, distinctions, analogy}<china>",
+      "route": "/topics/math/logic/",
       "rising": false
     },
     {
-      "key": "now",
+      "key": "receipt",
       "counts": [
-        1,
-        5,
+        15,
+        15,
+        15
+      ],
+      "example": "spell[wander]{seed; route; hold; cast; notice; upkeep}(bench)<receipt>",
+      "route": "/design/experiments/spellcraft/",
+      "rising": false
+    },
+    {
+      "key": "india",
+      "counts": [
+        14,
+        14,
+        14
+      ],
+      "example": "theory[santiniketan]{open_air, art, freedom}<india>",
+      "route": "/topics/fields/teaching/",
+      "rising": false
+    },
+    {
+      "key": "learn",
+      "counts": [
+        12,
+        12,
+        12
+      ],
+      "example": "count[lab]{paths ~ beats}<learn>",
+      "route": "/topics/math/combinatorics/",
+      "rising": false
+    },
+    {
+      "key": "display",
+      "counts": [
+        11,
+        11,
+        11
+      ],
+      "example": "topics[mode]{sit[open]}<display>",
+      "route": "/topics/",
+      "rising": false
+    },
+    {
+      "key": "record",
+      "counts": [
+        11,
+        11,
+        11
+      ],
+      "example": "site[practice]{write; measure; claim}<record>",
+      "route": "/projects/spwashi-com/",
+      "rising": false
+    },
+    {
+      "key": "cell",
+      "counts": [
+        10,
+        10,
         10
       ],
-      "example": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>",
-      "route": "/now/",
+      "example": "pattern[metabolic_network]{nodes, reactions, routing}<cell>",
+      "route": "/topics/biochemistry/",
       "rising": false
     },
     {
-      "key": "live",
+      "key": "host",
       "counts": [
-        1,
-        4,
-        6
+        9,
+        9,
+        9
       ],
-      "example": "^receipt(dec_05){ canvas; memory }<live>",
-      "route": "/now/",
+      "example": "medium[open]{surface, capability, receipt}<host>",
+      "route": "/topics/knowledge-bases/",
       "rising": false
     },
     {
-      "key": "tradition",
+      "key": "paragraph",
       "counts": [
-        0,
-        3,
-        4
+        9,
+        9,
+        9
       ],
-      "example": "(production)season{ oct; nov; dec_13 }<tradition>",
-      "route": "/now/",
+      "example": "tell[balance]{hedge, nostance}<paragraph>",
+      "route": "/topics/slop/",
       "rising": false
     },
     {
-      "key": "workbench",
+      "key": "shelf",
       "counts": [
-        0,
-        3,
-        4
+        9,
+        9,
+        9
       ],
-      "example": "~prompt{ inspect; prime; rehearse }<workbench>",
-      "route": "/",
-      "rising": false
-    },
-    {
-      "key": "align",
-      "counts": [
-        0,
-        3,
-        3
-      ],
-      "example": "kernel[separation]{seed.policy.tokens}<align>",
-      "route": "/projects/spw-workbench/",
-      "rising": false
-    },
-    {
-      "key": "atlas",
-      "counts": [
-        0,
-        3,
-        3
-      ],
-      "example": "spw[syntax]{curiosity.cms.theater}<atlas>",
-      "route": "/_partials/cms/spw-experiments.html",
-      "rising": false
-    },
-    {
-      "key": "attention",
-      "counts": [
-        0,
-        2,
-        4
-      ],
-      "example": "shot[syntax]{camera.light.lens}<attention>",
-      "route": "/_partials/cms/spw-experiments.html",
-      "rising": false
-    },
-    {
-      "key": "handoff",
-      "counts": [
-        0,
-        2,
-        3
-      ],
-      "example": "workbench[backlog]{seed.cli.lsp.contracts}<handoff>",
-      "route": "/projects/spw-workbench/",
-      "rising": false
-    },
-    {
-      "key": "season",
-      "counts": [
-        0,
-        2,
-        3
-      ],
-      "example": "ecosystem[theme]{backdrop,card,seed}(event)<season>",
-      "route": "/services/ecosystem/",
+      "example": "folio[october]{scan; open; ask}(five_days)<shelf>",
+      "route": "/design/folios/october-2026/",
       "rising": false
     }
   ],
   "marks": [
     {
-      "key": "^",
+      "key": "#>",
       "counts": [
-        1,
-        10,
-        10
+        113,
+        113,
+        113
       ],
-      "example": "^receipt(dec_05){ canvas; memory }<live>",
-      "route": "/now/",
-      "rising": false
-    },
-    {
-      "key": "~",
-      "counts": [
-        0,
-        7,
-        8
-      ],
-      "example": "~play(wednesday){ table; canon }<stage>",
-      "route": "/play/",
-      "rising": false
-    },
-    {
-      "key": "!",
-      "counts": [
-        1,
-        5,
-        5
-      ],
-      "example": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>",
-      "route": "/now/",
-      "rising": false
-    },
-    {
-      "key": "@",
-      "counts": [
-        0,
-        5,
-        5
-      ],
-      "example": "@services{ scope, creator, systems, ecosystem }<lane>",
-      "route": "/services/",
+      "example": "#>hierarchy[composition]{ownership}",
+      "route": "/topics/software/spw/",
       "rising": false
     },
     {
       "key": "?",
       "counts": [
-        0,
-        2,
-        3
+        18,
+        18,
+        18
       ],
-      "example": "?topics{ film, software, craft, math }<atlas>",
-      "route": "/topics/",
+      "example": "?copy[fit]{select{brace}}",
+      "route": "/topics/software/pretext/",
+      "rising": false
+    },
+    {
+      "key": "~",
+      "counts": [
+        12,
+        12,
+        12
+      ],
+      "example": "~prompt[address]{material, relation, ladder}<midjourney>",
+      "route": "/about/domains/texture.website/",
+      "rising": false
+    },
+    {
+      "key": "^",
+      "counts": [
+        11,
+        11,
+        11
+      ],
+      "example": "^{@{?remember{rain}}}",
+      "route": "/topics/software/spw/operators/object/",
+      "rising": false
+    },
+    {
+      "key": "!",
+      "counts": [
+        9,
+        9,
+        9
+      ],
+      "example": "!listen(roof)",
+      "route": "/topics/software/spw/operators/pragma/",
+      "rising": false
+    },
+    {
+      "key": "@",
+      "counts": [
+        7,
+        7,
+        7
+      ],
+      "example": "@collaboration[component]{name{surface}}",
+      "route": "/design/components/",
       "rising": false
     },
     {
       "key": "*",
       "counts": [
-        0,
-        2,
-        2
+        6,
+        6,
+        6
       ],
-      "example": "*memory(campaign){ logs; pressure; canon }<recap>",
-      "route": "/play/",
+      "example": "*playtest[component]{stress{readability}}",
+      "route": "/design/components/",
       "rising": false
     },
     {
-      "key": "#>",
+      "key": ".",
       "counts": [
-        0,
-        2,
-        2
+        3,
+        3,
+        3
       ],
-      "example": "#>home_frame{ software, art, spw }<atlas>",
-      "route": "/",
+      "example": ".roof{rain}",
+      "route": "/topics/software/spw/operators/baseline/",
+      "rising": false
+    },
+    {
+      "key": "%",
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "example": "%rain[hour]{drops}",
+      "route": "/topics/software/spw/operators/normalize/",
+      "rising": false
+    },
+    {
+      "key": "$",
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "example": "$support[component]{sustain{practice}}",
+      "route": "/design/components/",
       "rising": false
     }
   ],
@@ -319,222 +352,222 @@ export const ARCS = Object.freeze({
     {
       "key": "workbench",
       "counts": [
-        0,
-        10,
-        20
+        56,
+        56,
+        56
       ],
-      "example": "workbench[backlog]{seed.cli.lsp.contracts}<handoff>",
-      "route": "/projects/spw-workbench/",
+      "example": "workbench[target]{path, force, wonder}",
+      "route": "/topics/software/spw/",
       "rising": false
     },
     {
-      "key": "studio",
+      "key": "folio",
       "counts": [
-        1,
-        9,
-        9
+        54,
+        54,
+        54
       ],
-      "example": "studio[entry]{visual, story, web, language, practice}<explore>",
-      "route": "/",
+      "example": "folio[release]{scan; record}",
+      "route": "/projects/folios/",
       "rising": false
     },
     {
-      "key": "season",
+      "key": "theory",
       "counts": [
-        0,
-        4,
-        7
+        54,
+        54,
+        54
       ],
-      "example": "(production)season{ oct; nov; dec_13 }<tradition>",
-      "route": "/now/",
+      "example": "theory[mohist_logic]{names, distinctions, analogy}<china>",
+      "route": "/topics/math/logic/",
       "rising": false
     },
     {
-      "key": "dispatch",
+      "key": "principle",
       "counts": [
-        1,
-        4,
-        4
+        50,
+        50,
+        50
       ],
-      "example": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>",
-      "route": "/now/",
+      "example": "principle[district_access]{budget, calendar, staff}<district>",
+      "route": "/topics/fields/teaching/",
       "rising": false
     },
     {
-      "key": "receipt",
+      "key": "learning",
       "counts": [
-        1,
-        4,
-        4
+        40,
+        40,
+        40
       ],
-      "example": "^receipt(dec_05){ canvas; memory }<live>",
-      "route": "/now/",
+      "example": "learning[search]{retrieve; reformulate; interleave; publish}",
+      "route": "/topics/pedagogy/",
       "rising": false
     },
     {
-      "key": "tiktok",
+      "key": "spell",
       "counts": [
-        0,
-        4,
-        4
+        32,
+        32,
+        32
       ],
-      "example": "tiktok[subscriber]{recurring.back}(studio)<cycle>",
-      "route": "/tiktok/",
-      "rising": false
-    },
-    {
-      "key": "card",
-      "counts": [
-        0,
-        3,
-        4
-      ],
-      "example": "card{ claim; state; evidence } ~> <next>",
-      "route": "/cards/",
-      "rising": false
-    },
-    {
-      "key": "practice",
-      "counts": [
-        0,
-        2,
-        7
-      ],
-      "example": "practice{ math, art, language } ~> <trace>",
-      "route": "/now/",
-      "rising": false
-    },
-    {
-      "key": "play",
-      "counts": [
-        0,
-        2,
-        6
-      ],
-      "example": "~play(wednesday){ table; canon }<stage>",
-      "route": "/play/",
+      "example": "spell[event]{curiosity; output; return}",
+      "route": "/topics/search/",
       "rising": false
     },
     {
       "key": "cauldron",
       "counts": [
-        0,
-        2,
-        3
+        27,
+        27,
+        27
       ],
-      "example": "cauldron[lens]{terms}<projection>",
-      "route": "/topics/software/spw/",
+      "example": "cauldron[recipe]{collect; return; cast}",
+      "route": "/recipes/",
+      "rising": false
+    },
+    {
+      "key": "practice",
+      "counts": [
+        27,
+        27,
+        27
+      ],
+      "example": "practice[illustration]{folios}",
+      "route": "/tools/midjourney/",
+      "rising": false
+    },
+    {
+      "key": "loop",
+      "counts": [
+        26,
+        26,
+        26
+      ],
+      "example": "loop[source.parser]{tokens ~> ast ~> app}",
+      "route": "/tools/",
+      "rising": false
+    },
+    {
+      "key": "film",
+      "counts": [
+        23,
+        23,
+        23
+      ],
+      "example": "film[voice]{wonder, rehearsal}",
+      "route": "/topics/film/voice/",
       "rising": false
     }
   ],
   "shapes": [
     {
-      "key": "word[lens]{body}<point>",
+      "key": "word[lens]{body}",
       "counts": [
-        1,
-        37,
-        223
+        1107,
+        1107,
+        1107
       ],
-      "example": "studio[entry]{visual, story, web, language, practice}<explore>",
-      "route": "/",
+      "example": "town[world]{districts, factions, sessions}",
+      "route": "/town/",
       "rising": false
     },
     {
-      "key": "word[lens]{body}",
+      "key": "word[lens]{body}<point>",
       "counts": [
-        0,
-        21,
-        147
+        485,
+        485,
+        485
       ],
-      "example": "spw[reading]{open.sit}",
-      "route": "/topics/software/spw/",
+      "example": "expression[dimension]{handle, vector, form, field, path}<channel>",
+      "route": "/topics/software/",
       "rising": false
     },
     {
       "key": "word[lens]{body}<point>(scene)",
       "counts": [
-        0,
-        8,
-        84
+        93,
+        93,
+        93
       ],
-      "example": "ecosystem[theme]{backdrop,card,seed}(event)<season>",
-      "route": "/services/ecosystem/",
+      "example": "materials[hook]{paper; laminate; tempera; varnish}(year)<folio>",
+      "route": "/topics/materials/",
       "rising": false
     },
     {
-      "key": "word{body}<point>",
+      "key": "#>word[lens]{body}",
       "counts": [
-        0,
-        8,
-        8
+        50,
+        50,
+        50
       ],
-      "example": "reader@topics{ question ~> neighbor }<shelf>",
-      "route": "/topics/",
+      "example": "#>hierarchy[composition]{ownership}",
+      "route": "/topics/software/spw/",
       "rising": false
     },
     {
-      "key": "word{body}<point>(scene)",
+      "key": "#>word[lens]{body}<point>",
       "counts": [
-        1,
-        8,
-        8
+        49,
+        49,
+        49
       ],
-      "example": "(studio)now{ canvas, folios, story }<practice>",
-      "route": "/",
+      "example": "#>expression[dimension]{handle, vector, form, field, path}<channel>",
+      "route": "/topics/software/",
       "rising": false
     },
     {
-      "key": "^word{body}<point>(scene)",
+      "key": "word[lens]{body} ~ word…",
       "counts": [
-        1,
-        7,
-        7
+        39,
+        39,
+        39
       ],
-      "example": "^receipt(dec_05){ canvas; memory }<live>",
-      "route": "/now/",
+      "example": "play[character]{hook; sheet; cast} ~ loop[character]{hook; sheet; cast}",
+      "route": "/play/",
+      "rising": false
+    },
+    {
+      "key": "[lens]{body}",
+      "counts": [
+        20,
+        20,
+        20
+      ],
+      "example": "bonk[profile]{experiment, collide}",
+      "route": "/play/rpg-wednesday/character/",
       "rising": false
     },
     {
       "key": "word{body}",
       "counts": [
-        0,
-        6,
-        6
+        17,
+        17,
+        17
       ],
-      "example": "bundle{ art, web, software } ~> <deliverable>",
-      "route": "/services/",
+      "example": "cauldron{path[merchant]}",
+      "route": "/topics/software/spw/",
       "rising": false
     },
     {
-      "key": "!word{body}<point>(scene)",
+      "key": "word[lens]{body}(scene)",
       "counts": [
-        1,
-        3,
-        3
+        16,
+        16,
+        16
       ],
-      "example": "!dispatch(dec_05){ canvas; memory; settings; selectors }<now>",
-      "route": "/now/",
+      "example": "batch[base]{portion; share; freeze}(family-table)",
+      "route": "/recipes/",
       "rising": false
     },
     {
-      "key": "~word{body}<point>",
+      "key": "word{body}<point>",
       "counts": [
-        0,
-        3,
-        3
+        15,
+        15,
+        15
       ],
-      "example": "~prompt{ inspect; prime; rehearse }<workbench>",
-      "route": "/",
-      "rising": false
-    },
-    {
-      "key": "?word{body}<point>",
-      "counts": [
-        0,
-        2,
-        2
-      ],
-      "example": "?topics{ film, software, craft, math }<atlas>",
+      "example": "rooms{travel}<navigate>",
       "route": "/topics/",
       "rising": false
     }

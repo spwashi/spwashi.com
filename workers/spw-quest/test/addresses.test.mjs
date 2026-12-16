@@ -72,7 +72,7 @@ test('the rooms that compute from the shelf answer a fetch as text, a few KB whe
   // Find and Compare: the lines first, each with its id and where it stands; then how to go on.
   const found = await text('/specimens.txt?q=recipe%5B*%5D');
   const count = Number(/^(\d+) lines hold recipe\[\*\]:/.exec(found)?.[1]);
-  assert.ok(count > 1 && found.split('\n').filter((line) => line.startsWith('- recipe')).length === Math.min(count, 60), found.slice(0, 200));
+  assert.ok(count > 1 && found.split('\n').filter((line) => /^- [^\w\s]*recipe/.test(line)).length === Math.min(count, 60), found.slice(0, 200));
   assert.match(found, /\(r-[0-9a-f]+, https:\/\/spwashi\.com\//);
   const pair = await text('/specimens.txt?a=h-capsule&b=h-induct_join');
   assert.match(pair, /^a: host\[mode\]\{one\.two\.three\}  \(h-capsule, /);

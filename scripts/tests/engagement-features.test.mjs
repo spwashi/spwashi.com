@@ -1477,7 +1477,7 @@ test('mountVisibleFeatures deduplicates visible single-root definitions across m
 test('selectProfileBiasedVariant picks matching panel for active theme and lens profile', () => {
   const candidates = [
     { variant: 'reading', expression: 'about[reading]{prose}<craft>', lensPass: 'reading' },
-    { variant: 'systems', expression: 'workbench[systems.console]{seed.tokenSpans}<workbench>', lensPass: 'systems workbench' },
+    { variant: 'systems', expression: 'workbench[console](systems){seed.tokenSpans}<workbench>', lensPass: 'systems workbench' },
     { variant: 'studio', expression: 'studio[art.craft]{canvas}<loom>', lensPass: 'studio' },
   ];
 

@@ -150,11 +150,11 @@ test('slot scores prefer subject and mode over a free token', () => {
 
 test('best match returns the strongest authored expression', () => {
   const expressions = [
-    'home[reading]{open.sit}<display>',
+    'home[reading]{sit[open]}<display>',
     'rooms{travel}<navigate>',
     'about[reading]{person.narrative.return}',
   ];
-  assert.equal(bestExpressionMatch(expressions, '[reading]').expression, 'home[reading]{open.sit}<display>');
+  assert.equal(bestExpressionMatch(expressions, '[reading]').expression, 'home[reading]{sit[open]}<display>');
   assert.equal(bestExpressionMatch(expressions, '{travel}').expression, 'rooms{travel}<navigate>');
   assert.equal(bestExpressionMatch(expressions, 'zzz'), null);
 });
@@ -240,7 +240,7 @@ test('wrap-job copy variants stay exclusive by depth', () => {
   const variants = formatWrapJobVariants({ wrap: 'mode', subject: 'home', seat: 'systems' });
   assert.equal(variants.entry, 'change view');
   assert.equal(variants.normal, '[systems] sit lens');
-  assert.equal(variants.technical, 'home[systems]{open.sit}<display>');
+  assert.equal(variants.technical, 'home[systems]{sit[open]}<display>');
 });
 
 test('Persona@ postfix perspectives, leading particles, and opt-in balanced containers parse cleanly', () => {
@@ -277,7 +277,7 @@ test('matchesActiveProfile scores lens, themePack, colorMode, and expression ali
     posture: 'workshop',
   };
   const directMatch = matchesActiveProfile({
-    expression: 'workbench[systems.console]{seed.tokenSpans}<workbench>',
+    expression: 'workbench[console](systems){seed.tokenSpans}<workbench>',
     copyLens: 'glass-console workbench systems',
   }, glassProfile);
   assert.equal(directMatch.matched, true);

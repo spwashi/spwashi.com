@@ -310,6 +310,7 @@ export function initCareHandle(ctx = {}) {
     if (out.sentence) out.sentence.textContent = current.sentence;
     if (out.name) out.name.textContent = current.name;
     host.dataset.spwSemanticExpression = current.expression;
+    host.dataset.spwOperator = current.operator;
     host.dataset.careHandleState = 'live';
   };
 
@@ -352,8 +353,8 @@ export function initCareHandle(ctx = {}) {
 export const SPW_MODULE_EXPORT = Object.freeze({
   id: 'care-handle',
   mount: (ctx, root) => initCareHandle({ root: root instanceof Element ? root : ctx?.root }),
-  describes: 'care[handle]{state.practice.toward.witness}<form> four choices fill one Spw expression and precipitate a line to say and a name to type; a link can bring its own words; kept handles join the cauldron as an arc',
-  updates: ['structural:data-care-handle-state', 'structural:data-spw-semantic-expression'],
+  describes: 'care[handle]{state, practice, toward, witness}<form> four choices fill one Spw expression and precipitate a line to say and a name to type; a link can bring its own words; kept handles join the cauldron as an arc',
+  updates: ['structural:data-care-handle-state', 'structural:data-spw-semantic-expression', 'structural:data-spw-operator'],
   evaluates: [],
   timingArc: 'visible-feature',
   effectScope: ['local-dom', 'element-state', 'listeners', 'storage', 'clipboard'],

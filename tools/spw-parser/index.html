@@ -72,7 +72,7 @@
                 data-spw-promptability="visible"
                 data-spw-collectability="high"
                 data-spw-seed="page_tools_spw_parser__hero"
-                data-spw-semantic-expression="^parser(browser){ source ~&gt; tokens ~&gt; ast }&lt;exact&gt;"
+                data-spw-semantic-expression="^parser(browser){ source ~&gt; tokens ~&gt; ast }&lt;exact&gt;" data-spw-operator="integration"
                 data-spw-region-purpose="public-spine"
                 data-spw-region-role="entry-spine">
                 <div class="frame-topline" data-spw-slot="header">
@@ -84,7 +84,7 @@
                     </div>
                 </div>
                 <h1 id="parser-title">Literal Spw Parser</h1>
-                <p id="parser-lede" data-spw-textual-role="lede" data-spw-copy-unit="parser.hook.lede" data-spw-semantic-expression="!parse{ source; tokens; ast; reconstruction }">This is the parser, running in your browser. Edit Spw on the left and inspect its live outline, tokens, AST, diagnostics, and exact reconstruction right beside it.</p>
+                <p id="parser-lede" data-spw-textual-role="lede" data-spw-copy-unit="parser.hook.lede" data-spw-semantic-expression="!parse{ source; tokens; ast; reconstruction }" data-spw-operator="action">This is the parser, running in your browser. Edit Spw on the left and inspect its live outline, tokens, AST, diagnostics, and exact reconstruction right beside it.</p>
                 <p class="literal-parser-intro-note">Runs the pinned <a href="https://github.com/spwashi/spw-workbench">spw-workbench</a> reader shared with <a href="https://spw.quest/parser/">spw.quest</a>. Pick a starter scene, click a specimen from across the site, or open any local <code>.spw</code> file.</p>
                 <nav class="frame-operators" aria-label="Parser proof routes">
                     <a class="spw-chip" data-spw-handle="true" href="#literal-parser" data-spw-operator="perspective" data-spw-action="enter">@parse_source</a>
@@ -114,7 +114,7 @@
                 data-spw-promptability="visible"
                 data-spw-collectability="high"
                 data-spw-seed="page_tools_spw_parser__tool"
-                data-spw-semantic-expression="literal_parser[source]{tokens.ast.diagnostics.reconstruction}">
+                data-spw-semantic-expression="#&gt;literal_parser[source]{tokens, ast, diagnostics, reconstruction}" data-spw-operator="frame">
                 <header class="frame-heading literal-parser-topline" data-spw-slot="header">
                     <div class="literal-parser-heading-main">
                         <a class="frame-sigil" href="#literal-parser" data-spw-operator="perspective">@parse</a>
@@ -292,7 +292,7 @@
                 data-spw-promptability="visible"
                 data-spw-collectability="high"
                 data-spw-seed="page_tools_spw_parser__v04_specimens"
-                data-spw-semantic-expression="workbench[v04]{claims.profiles.crawl.stems}">
+                data-spw-semantic-expression="#&gt;workbench[v04]{claims, profiles, crawl, stems}" data-spw-operator="frame">
                 <i class="spw-ornament-brace" aria-hidden="true"></i>
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#v04-specimen-suite" data-spw-operator="frame">#&gt;v04_designer_specimens</a>
@@ -361,7 +361,7 @@
                 data-spw-promptability="ambient"
                 data-spw-collectability="medium"
                 data-spw-seed="page_tools_spw_parser__claims"
-                data-spw-semantic-expression="proof[boundary]{works.claims.not_claimed}">
+                data-spw-semantic-expression="#&gt;proof[boundary]{works, claims, ~!(claimed)}" data-spw-operator="frame">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#what-this-proves" data-spw-operator="integration">^proof_boundary</a>
                     <h2>What this proves</h2>

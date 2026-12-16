@@ -17,7 +17,7 @@ test('wonder overlap counts shared tokens', () => {
 });
 
 test('expression subject is the 0D handle', () => {
-  assert.equal(expressionSubject('software[hook]{plain_text.grammar}<surface>'), 'software');
+  assert.equal(expressionSubject('software[hook]{grammar(text)}<surface>'), 'software');
   assert.equal(expressionSubject('#>software_surface'), '');
 });
 

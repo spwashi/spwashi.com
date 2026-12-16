@@ -37,7 +37,7 @@ test('direction and scene wraps stay distinct from mode', () => {
 });
 
 test('mode-seat expressions name the seat, not a sibling list', () => {
-  assert.equal(composeModeSeatExpression({ subject: 'home', seat: 'reading' }), 'home[reading]{open.sit}');
+  assert.equal(composeModeSeatExpression({ subject: 'home', seat: 'reading' }), 'home[reading]{sit[open]}');
   assert.doesNotMatch(
     composeModeSeatExpression({ subject: 'home', seat: 'reading' }),
     /reading\.systems/,
@@ -57,7 +57,7 @@ test('wrap keys write interaction context from the focused host', () => {
 test('wrap jobs name sit, travel, and learn without dotted sibling lists', () => {
   assert.equal(
     composeWrapJobExpression({ wrap: 'mode', subject: 'home', seat: 'reading', job: 'display' }),
-    'home[reading]{open.sit}<display>',
+    'home[reading]{sit[open]}<display>',
   );
   assert.equal(
     composeWrapJobExpression({ wrap: 'direction', subject: 'rooms', job: 'navigate' }),

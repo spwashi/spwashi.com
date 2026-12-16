@@ -66,11 +66,11 @@ test('roving tabindex wraps within the group and jumps to the edges', () => {
 });
 
 test('the live seat expression keeps the authored subject and falls back to the frame', () => {
-  assert.equal(resolveLensSeatSubject('about[reading]{open.sit}', 'about-frame'), 'about');
-  assert.equal(resolveLensSeatSubject('  home[systems]{open.sit}<display>', 'x'), 'home');
+  assert.equal(resolveLensSeatSubject('about[reading]{sit[open]}', 'about-frame'), 'about');
+  assert.equal(resolveLensSeatSubject('  home[systems]{sit[open]}<display>', 'x'), 'home');
   assert.equal(resolveLensSeatSubject('', 'about-frame'), 'about-frame');
   assert.equal(resolveLensSeatSubject('', ''), 'lens');
-  assert.equal(resolveLensSeatSubject('[mode]{open.sit}', 'frame-id'), 'frame-id');
+  assert.equal(resolveLensSeatSubject('[mode]{sit[open]}', 'frame-id'), 'frame-id');
 });
 
 test('a lens request is one bus emit with the group, mode, and source', () => {

@@ -88,7 +88,7 @@
         data-spw-region="hook"
         data-spw-region-purpose="public-spine"
         data-spw-region-role="entry-spine"
-        data-spw-semantic-expression="reader@about{ kernel; lattice }&lt;hospitality&gt;"
+        data-spw-semantic-expression="#&gt;reader@about{ kernel; lattice }&lt;hospitality&gt;" data-spw-operator="frame"
         data-spw-form="brace"
         data-spw-climate="studio"
         data-spw-phase="ground"
@@ -112,7 +112,7 @@
             <p id="about-orientation-note" data-spw-textual-role="lede">
                 This page is the map around that sentence. What I build, what keeps returning, and how the work survives handoff to other people, tools, and years.
             </p>
-            <div class="mode-switch" role="group" aria-label="About perspective lens" data-spw-feature="about-perspective-lens" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="about[reading]{open.sit}">
+            <div class="mode-switch" role="group" aria-label="About perspective lens" data-spw-feature="about-perspective-lens" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="about[reading]{sit[open]}">
                 <button class="frame-sigil" type="button" data-mode-group="about-lens" data-set-mode="reading" aria-pressed="true" data-spw-operator="ground">.reading</button>
                 <button class="frame-sigil" type="button" data-mode-group="about-lens" data-set-mode="kernel" aria-pressed="false" data-spw-operator="integration">^kernel</button>
                 <button class="frame-sigil" type="button" data-mode-group="about-lens" data-set-mode="lattice" aria-pressed="false" data-spw-operator="potential">~lattice</button>
@@ -134,7 +134,7 @@
             >
                 <div class="mode-panels" data-spw-feature="about-perspective-panels">
                     <section class="mode-panel" data-mode-group="about-lens" data-mode-panel="reading" data-spw-role="orientation" data-spw-kind="lens">
-                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-semantic-expression="about[reading]{software.art}(person)<lattice>" data-spw-copy-unit="about.hook.lede">
+                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-semantic-expression="about[reading]{software, art}(person)<lattice>" data-spw-copy-unit="about.hook.lede">
                             The kernel is small and stable: <span class="spw-living-term" data-spw-living-term data-spw-concept="creator-identity">I build software and make art</span>. The <span class="spw-living-term" data-spw-living-term data-spw-concept="lattice">lattice</span> is everything I keep learning to carry around that sentence — a magazine of practice, not a one-sitting bio.
                         </p>
                         <p class="hook-sub">
@@ -143,7 +143,7 @@
                         </p>
                     </section>
                     <section class="mode-panel" data-mode-group="about-lens" data-mode-panel="kernel" data-spw-role="schema" data-spw-kind="lens" hidden>
-                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="about.perspective.kernel" data-spw-semantic-expression="^kernel(person){ software, art }&lt;compass&gt;">
+                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="about.perspective.kernel" data-spw-semantic-expression="^kernel(person){ software, art }&lt;compass&gt;" data-spw-operator="integration">
                             <span class="spw-living-term" data-spw-living-term data-spw-concept="kernel">^kernel</span>: The unchanging identity and metacognitive compass holding all practice together.
                         </p>
                         <p class="hook-sub">
@@ -152,7 +152,7 @@
                         </p>
                     </section>
                     <section class="mode-panel" data-mode-group="about-lens" data-mode-panel="lattice" data-spw-role="projection" data-spw-kind="lens" hidden>
-                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="about.perspective.lattice" data-spw-semantic-expression="~lattice{ code, print, lore, folio }&lt;crossing&gt;">
+                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="about.perspective.lattice" data-spw-semantic-expression="~lattice{ code, print, lore, folio }&lt;crossing&gt;" data-spw-operator="potential">
                             <span class="spw-living-term" data-spw-living-term data-spw-concept="lattice">~lattice</span>: Medium crossings that turn one concept into code, print, lore, and physical artifacts.
                         </p>
                         <p class="hook-sub">
@@ -161,7 +161,7 @@
                         </p>
                     </section>
                     <section class="mode-panel" data-mode-group="about-lens" data-mode-panel="hospitality" data-spw-role="scenario" data-spw-kind="lens" hidden>
-                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="about.perspective.hospitality" data-spw-semantic-expression="@hospitality(table){ recipe; venue; learning }">
+                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="about.perspective.hospitality" data-spw-semantic-expression="@hospitality(table){ recipe; venue; learning }" data-spw-operator="perspective">
                             <span class="spw-living-term" data-spw-living-term data-spw-concept="hospitality">@hospitality</span>: A physical horizon where delicious recipes, venue service, and learning meet.
                         </p>
                         <p class="hook-sub">
@@ -171,7 +171,7 @@
                     </section>
                 </div>
                 <nav class="hook-invitation wrap-jobs" aria-label="Spw wrap jobs" data-spw-feature="wrap-jobs" data-spw-semantic-expression="about[wrap]{rail}">
-                    <a class="spw-chip" data-spw-handle="true" href="#about-frame" data-spw-operator="mode" data-spw-action="sit" data-spw-semantic-expression="about[reading]{open.sit}<display>" aria-label="Sit a lens to change what this room shows"><span data-spw-copy-depth="entry">change view</span><span data-spw-copy-depth="normal">[reading] sit lens</span><span data-spw-copy-depth="technical">about[reading]{open.sit}&lt;display&gt;</span></a>
+                    <a class="spw-chip" data-spw-handle="true" href="#about-frame" data-spw-operator="mode" data-spw-action="sit" data-spw-semantic-expression="about[reading]{sit[open]}<display>" aria-label="Sit a lens to change what this room shows"><span data-spw-copy-depth="entry">change view</span><span data-spw-copy-depth="normal">[reading] sit lens</span><span data-spw-copy-depth="technical">about[reading]{sit[open]}&lt;display&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="#about-index" data-spw-operator="direction" data-spw-action="travel" data-spw-semantic-expression="rooms{travel}<navigate>" aria-label="Move to the next frame on this page"><span data-spw-copy-depth="entry">next room</span><span data-spw-copy-depth="normal">{rooms} next frame</span><span data-spw-copy-depth="technical">rooms{travel}&lt;navigate&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="#about-orientation-note" data-spw-operator="scene" data-spw-action="enter" data-spw-semantic-expression="(look){stage}<learn>" aria-label="Look closer at this room"><span data-spw-copy-depth="entry">look closer</span><span data-spw-copy-depth="normal">(look) learn more</span><span data-spw-copy-depth="technical">(look){stage}&lt;learn&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="wonder" data-spw-action="inspect" data-spw-semantic-expression="?topics{kin}<learn>" aria-label="Open Topics, the same atlas as the header">Topics atlas</a>
@@ -523,7 +523,7 @@
          data-spw-input="reader question"
          data-spw-operation="route"
          data-spw-return="next register"
-         data-spw-semantic-expression="index[navigational]{question.route}&lt;register&gt;"
+         data-spw-semantic-expression="#&gt;index[navigational]{question; route}&lt;register&gt;" data-spw-operator="frame"
          data-spw-context-relevance="readable practical attention structure local hospitality horizon things"
          data-spw-related-routes="/|/about/plans/|/topics/craft/|/topics/software/|/play/|/play/rpg-wednesday/library/|/curriculum/|/blog/|/services/|/settings/">
         <header class="frame-topline" data-spw-slot="header">
@@ -1611,7 +1611,7 @@
                 software. Some days it is a meal, a tiny diagram, a clownishly serious prop, a card somebody can actually use.
             </p>
 
-            <p data-spw-semantic-expression="factoid[discovery]{material.process.screenshot}">
+            <p data-spw-semantic-expression="factoid[discovery]{material, process, screenshot}">
                 I want more of the site to expose small factual handles. Wool felts when heat, moisture, and agitation lock fibers together. Clay shrinks as water leaves. Wood moves across the grain. Copper changes color in public. Bread records proofing in crumb and crust. These are not trivia decorations. They are handholds. A screenshot should be able to carry one of them without needing a lecture taped to its shoe.
             </p>
 
@@ -1673,7 +1673,7 @@
         data-spw-input="attention"
         data-spw-operation="convert"
         data-spw-return="assets, names, defaults, and decisions"
-        data-spw-semantic-expression="attention[analytical]{convert.name.decide}&lt;asset&gt;"
+        data-spw-semantic-expression="#&gt;attention[analytical]{convert; name; decide}&lt;asset&gt;" data-spw-operator="frame"
         data-spw-context-relevance="readable practical attention structure local hospitality horizon things"
         data-spw-related-routes="/|/about/plans/|/topics/craft/|/topics/software/|/play/|/play/rpg-wednesday/library/|/curriculum/|/blog/|/services/|/settings/">
         <header class="frame-heading" data-spw-slot="header">
@@ -1990,7 +1990,7 @@
         data-spw-input="changed context"
         data-spw-operation="re-enter"
         data-spw-return="a reason to revisit the kernel"
-        data-spw-semantic-expression="kernel[threshold]{context.re_enter}&lt;revisit&gt;"
+        data-spw-semantic-expression="#&gt;kernel[threshold]{reenter{context}}&lt;revisit&gt;" data-spw-operator="frame"
     >
         <header class="frame-heading" data-spw-slot="header">
             <span class="spw-delimiter spw-delimiter--brace" aria-hidden="true">{</span>
