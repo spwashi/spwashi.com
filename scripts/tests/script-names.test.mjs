@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { API } from 'typescript/unstable/sync';
+import { withProject } from '../lib/ts-project.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -44,22 +44,17 @@ test('every name a script module uses is declared, imported, or a global, so a s
     },
     files: files.map((file) => path.join(ROOT, file)),
   }));
-  const undeclared = [];
-  const api = new API({ cwd: ROOT });
+  let undeclared;
   try {
-    const program = api.updateSnapshot({ openProjects: [config] }).getProject(config).program;
-    for (const file of files) {
+    undeclared = withProject(config, { cwd: ROOT }, (program) => files.flatMap((file) => {
       const text = readFileSync(path.join(ROOT, file), 'utf8');
-      for (const diagnostic of program.getSemanticDiagnostics(path.join(ROOT, file))) {
-        if (!UNDECLARED.has(diagnostic.code)) continue;
-        const name = text.slice(diagnostic.pos, diagnostic.end);
-        if (NODE_GLOBALS.has(name)) continue;
-        const line = text.slice(0, diagnostic.pos).split('\n').length;
-        undeclared.push(`${file}:${line} ${name}`);
-      }
-    }
+      return program.semantic(path.join(ROOT, file))
+        .filter((diagnostic) => UNDECLARED.has(diagnostic.code))
+        .map((diagnostic) => [text.slice(diagnostic.pos, diagnostic.end), text.slice(0, diagnostic.pos).split('\n').length])
+        .filter(([name]) => !NODE_GLOBALS.has(name))
+        .map(([name, line]) => `${file}:${line} ${name}`);
+    }));
   } finally {
-    api.close();
     rmSync(scratch, { recursive: true, force: true });
   }
   assert.deepEqual(undeclared, [], 'names nothing declares or imports: import them where they are defined');

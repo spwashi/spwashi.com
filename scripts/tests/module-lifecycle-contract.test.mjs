@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { API } from 'typescript/unstable/sync';
+import { withProject } from '../lib/ts-project.mjs';
 
 import { createModuleExport } from '../../public/js/runtime/catalog/export-contract.js';
 import { createModuleLoader } from '../../public/js/runtime/orchestration/loader.js';
@@ -73,19 +73,15 @@ test('TypeScript validates portable mount arity and asynchronous cleanup handles
     },
     files: [fixturePath],
   }));
-  const api = new API({ cwd: scratch });
   let diagnostics;
   try {
-    const program = api.updateSnapshot({ openProjects: [config] }).getProject(config).program;
-    diagnostics = [
-      ...program.getConfigFileParsingDiagnostics(),
-      ...program.getProgramDiagnostics(),
-      ...program.getGlobalDiagnostics(),
-      ...program.getSyntacticDiagnostics(),
-      ...program.getSemanticDiagnostics(),
-    ];
+    diagnostics = withProject(config, { cwd: scratch }, (program) => [
+      ...program.setup(),
+      ...program.global(),
+      ...program.syntactic(),
+      ...program.semantic(),
+    ]);
   } finally {
-    api.close();
     rmSync(scratch, { recursive: true, force: true });
   }
   assert.equal(diagnostics.length, 0, diagnostics
