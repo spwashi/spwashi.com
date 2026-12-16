@@ -1,4 +1,4 @@
-import { produceNormalizedSourceProducts } from '../../.spw/_workbench/packages/spw-seed/src/source-normalization.ts';
+import { produceNormalizedSourceProducts } from '../../public/js/semantic/spw-workbench-reader.js';
 import { nodeSteps } from './spw-units.js';
 
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? '' });

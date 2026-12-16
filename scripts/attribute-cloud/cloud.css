@@ -92,6 +92,11 @@ main { width: min(100% - 2rem, 82rem); margin: 0 auto 3rem }
 .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: .35rem }
 .member { display: grid; align-content: start; min-width: 0; gap: .25rem; text-align: left; overflow-wrap: anywhere }
 .member strong { font: 650 .87rem/1.35 var(--mono) }
+.stem { color: var(--muted); font-weight: 400 }
+.family h3 { color: var(--text); font: 600 .85rem/1.3 var(--mono) }
+.family h3 small { font: 400 .78rem system-ui, sans-serif }
+.usage-flag, .usage-note { color: #f2c879; font-size: .74rem }
+.usage-note { font-size: .9rem }
 .marks { display: flex; flex-wrap: wrap; gap: .25rem .5rem; font-size: .74rem }
 .html { color: #f8bc79 }
 .css { color: #8adbbc }

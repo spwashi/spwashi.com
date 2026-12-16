@@ -2,6 +2,7 @@ import { focuses, scopeEvidence } from './focus.js';
 import { investigations } from './investigations.js';
 import { openWorkbench } from './workbench.js';
 import { openGitView } from './git-view.js';
+import { arrange, familySizes, stemOf, usageOf } from './families.js';
 (() => {
   const $ = id => document.getElementById(id);
   const labels = {js:'JS / TS', html:'HTML', css:'CSS', spw:'.spw'};
@@ -532,8 +533,10 @@ import { openGitView } from './git-view.js';
       : `${units.length} units in the local cluster inventory`;
     $('worker-next').textContent = unit?.next || 'The local check reads worker configs, carries, and tests.';
     scopedIndex = new Map([...index].map(([name, refs]) => [name, scopeEvidence(refs, focus, unit)]).filter(([, refs]) => refs.length));
-    const matches = [...scopedIndex].filter(([name]) => name.includes(query))
-      .sort((a, b) => b[1].length - a[1].length);
+    const usageFilter = $('usage').value;
+    // Usage counts the whole workspace: a focus can leave out the file that sets what it reads.
+    const matches = [...scopedIndex].filter(([name]) => name.includes(query) && (!usageFilter || usageOf(index.get(name)) === usageFilter))
+      .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
     const max = Number($('limit').value);
     const entries = matches.slice(0, max);
     if (selected && !entries.some(([name]) => name === selected)) {
@@ -541,14 +544,10 @@ import { openGitView } from './git-view.js';
       if (current) entries.splice(max - 1, 1, current);
       else if (!workspaceStatus) selected = '';
     }
-    $('status').textContent = workspaceStatus || `${entries.length} shown · ${scopedIndex.size} attributes in this focus · ${index.size} workspace total`;
-    const families = new Map();
-    for (const entry of entries) {
-      const name = entry[0].replace(/^data-spw-/, '');
-      const family = name.replace(/^data-/, '').split('-')[0];
-      if (!families.has(family)) families.set(family, []);
-      families.get(family).push(entry);
-    }
+    const usageNote = { unset: ' with no setter found', unread: ' with no reader found' }[usageFilter] || '';
+    $('status').textContent = workspaceStatus || `${entries.length} shown · ${matches.length}${usageNote} of ${scopedIndex.size} attributes in this focus · ${index.size} workspace total`;
+    const sizes = familySizes(scopedIndex.keys());
+    const heaviest = Math.max(1, ...entries.map(([, refs]) => refs.length));
     const cloud = $('cloud');
     cloud.replaceChildren();
     if (!selected && entries.length) {
@@ -556,15 +555,21 @@ import { openGitView } from './git-view.js';
       sourceFilter = entries[0][1].some(ref => ref.write) ? 'write' : 'all';
       evidenceLimit = 24;
     }
-    if (!entries.length) cloud.append(element('p', workspaceStatus || 'No matching attribute evidence in this scope.'));
-    // Keep single attributes in the grid. A family heading earns its row when
-    // at least two visible attributes actually belong to it.
-    for (const [family, group] of families) {
+    if (!entries.length) cloud.append(element('p', workspaceStatus || (usageFilter
+      ? 'No attribute in this scope matches that usage.' : 'No matching attribute evidence in this scope.')));
+    // A family heading belongs to the scope, not to the screen: an attribute keeps its family
+    // whatever the search or Show limit leaves visible.
+    for (const [family, group] of arrange(entries, sizes)) {
       let parent = cloud;
-      if (group.length > 1) {
+      if (family) {
         const section = element('section', undefined, 'family');
         parent = element('div', undefined, 'members');
-        section.append(element('h3', family), parent);
+        const heading = element('h3');
+        const word = family.slice(stemOf(family).length);
+        heading.append(element('span', stemOf(family), 'stem'), word ? word + '-' : '');
+        const total = sizes.get(family);
+        if (group.length < total) heading.append(element('small', ` ${group.length} of ${total} shown`));
+        section.append(heading, parent);
         cloud.append(section);
       }
       for (const [name, refs] of group) {
@@ -581,9 +586,13 @@ import { openGitView } from './git-view.js';
           }
         }, 'member');
         button.setAttribute('aria-pressed', String(name === selected));
-        button.append(element('strong', name.replace(/^data-spw-/, '')));
+        const label = element('strong');
+        label.append(element('span', stemOf(name), 'stem'), name.slice(stemOf(name).length));
+        button.append(label);
         const composition = element('span', undefined, 'composition');
         composition.setAttribute('aria-hidden', 'true');
+        // Bar length is use on a log scale against the busiest visible attribute; colours are file kinds.
+        composition.style.inlineSize = `${Math.max(8, 100 * Math.log1p(refs.length) / Math.log1p(heaviest))}%`;
         const marks = element('span', undefined, 'marks');
         for (const [type, label] of Object.entries(labels)) {
           const count = refs.filter(ref => ref.kind === type).length;
@@ -594,6 +603,8 @@ import { openGitView } from './git-view.js';
           marks.append(element('span', `${label} ${count.toLocaleString()}`, type));
         }
         button.append(composition, marks);
+        const usage = usageOf(index.get(name));
+        if (usage) button.append(element('span', usage === 'unset' ? 'no setter found' : 'no reader found', 'usage-flag'));
         parent.append(button);
       }
     }
@@ -616,6 +627,10 @@ import { openGitView } from './git-view.js';
       $('cloud').querySelector('[aria-pressed="true"]')?.focus();
     }, 'back-to-attributes'), title);
     header.append(element('p', `${refs.length.toLocaleString()} references across ${new Set(refs.map(ref => ref.path)).size} files · ${writes.length} likely write sites`));
+    const usage = usageOf(index.get(selected) || refs);
+    if (usage) header.append(element('p', usage === 'unset'
+      ? 'No setter found: CSS or scripts read it, but no markup carries it and no script sets it by name. A name built at run time would not show here.'
+      : 'No reader found: markup or scripts set it, but no CSS selector or script looks for it by name. A name built at run time would not show here.', 'usage-note'));
     const values = new Map();
     for (const { value } of refs) {
       if (value !== undefined && value.length <= 80) values.set(value, (values.get(value) || 0) + 1);
@@ -692,6 +707,7 @@ import { openGitView } from './git-view.js';
     render();
   });
   $('limit').addEventListener('change', render);
+  $('usage').addEventListener('change', render);
 })();
 
 const questExample = document.querySelector('#quest-occurrence');
