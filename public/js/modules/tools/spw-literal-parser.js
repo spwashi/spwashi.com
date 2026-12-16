@@ -51,7 +51,7 @@ practice[organization]{sprint}`,
 ~<shot>
 ~<voice>`,
   year: `budget[year]{income.skill.expectation}
-career[year]{heard.unknown}`,
+career[year]{heard{unknown}}`,
   /** v0.4 Language evolution: claim and probe blocks with falsification contracts. */
   v04_claims: `^"claim_probe_synthesis"{
   hypothesis = "Every claim declares its falsification criteria."
@@ -78,7 +78,7 @@ harvest[crop].store[silo].mill[flour]`,
   inspect = ~"#>hero_inspection"
 }`,
   /** v0.4 Combinatoric genre: boonhonk pantry and transformational expressions. */
-  boonhonk: `boonhonk[genre]{combine.discover.reward}
+  boonhonk: `boonhonk[genre]{combine; discover; reward}
 boon[honk]{invite}
 bane[bone]{limit}
 bone[bonk]{hit}
@@ -92,7 +92,7 @@ count[paths]{binomial}`,
 slice[x]{hold.y}
 slice[y]{hold.x}`,
   /** Seed, season, table — holdings, not a single ticker. */
-  holdings: `hold[seed.season.table]{identity.boundary.ledger}<policy>
+  holdings: `hold[seed, season, table]{identity, boundary, ledger}<policy>
 seed[identity]{render.twice}
 season[boundary]{no.silent.mint}`,
   beat: `beat[unary]{close}<offer>
@@ -109,7 +109,7 @@ reduction[kitchen]{volume_loss} ~> bundle[css]{unused_rules}
   /** Build-time Spw CMS seed frame projecting lenses, studio scan, and AST carry links. */
   cms_seed: `^"cms_single_seed_specimen"{
   kind = "dispatch"
-  expression = "cms[syntax]{seed.compile.project}<spw>"
+  expression = "cms[syntax]{seed; compile; project}<spw>"
   lens_reading = "One .spw block holds prose, lens variants, scan, and carry links."
   lens_systems = "Compiled at build time via spw-workbench-reader.js into static HTML."
   hinge_label = "~>about_domains"

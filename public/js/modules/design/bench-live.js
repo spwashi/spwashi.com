@@ -11,7 +11,7 @@
  * Both readings are expressions that change in place:
  *
  *   runtime[design]{mounted.41}<page>
- *   specimen[calm]{soft.rest.split}
+ *   specimen[calm]{soft, rest, split}
  *
  * The module writes only inside its own host. It reads the specimen's
  * controls and presses them for a shuffle; it never writes to the root.

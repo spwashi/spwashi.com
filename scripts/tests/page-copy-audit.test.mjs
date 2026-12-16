@@ -169,19 +169,19 @@ test('classifyExpressionShape names unused richer forms', () => {
   assert.equal(classifyExpressionShape('copy[hook]{wrap}'), 'plain');
   assert.equal(classifyExpressionShape('copy[hook]{wrap}<align>'), 'projection');
   assert.equal(classifyExpressionShape('component[machine]{attention} ~ copy[hook]{wrap}'), 'compound');
-  assert.equal(classifyExpressionShape('?copy[fit]{brace.select}<measure>'), 'operator-led');
+  assert.equal(classifyExpressionShape('?copy[fit]{select{brace}}<measure>'), 'operator-led');
 });
 
 test('extractExpressionHosts keys wrap by authored Spw expression', () => {
   const html = `
     <main>
-      <p data-spw-semantic-expression="copy[hook]{wrap.align}">A component is a small machine for arranging attention.</p>
+      <p data-spw-semantic-expression="copy[hook]{wrap, align}">A component is a small machine for arranging attention.</p>
       <p>Plain prose without an expression is ignored.</p>
     </main>
   `;
   const hosts = extractExpressionHosts(html);
   assert.equal(hosts.length, 1);
-  assert.equal(hosts[0].expression, 'copy[hook]{wrap.align}');
+  assert.equal(hosts[0].expression, 'copy[hook]{wrap, align}');
   assert.equal(readSemanticExpression(' data-spw-semantic-expression="home[reading]{author.craft.return}" '), 'home[reading]{author.craft.return}');
 });
 

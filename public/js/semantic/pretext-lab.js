@@ -1,8 +1,8 @@
 const BRACE_EXPRESSION_LADDER = Object.freeze([
     { id: 'tight', expression: 'copy[hook]{wrap}' },
     { id: 'fit', expression: 'copy[hook]{wrap}<align>' },
-    { id: 'pack', expression: 'copy[hook]{wrap.align}<pack>' },
-    { id: 'full', expression: '?copy[fit]{brace.select}<measure>' },
+    { id: 'pack', expression: 'copy[hook]{wrap, align}<pack>' },
+    { id: 'full', expression: '?copy[fit]{select{brace}}<measure>' },
 ]);
 
 const SAMPLE_TEXTS = {

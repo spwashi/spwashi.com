@@ -49,7 +49,7 @@
                 </div>
             </div>
             <h1 id="projects-title">Projects and their history</h1>
-            <p id="projects-hub-lede" data-spw-textual-role="lede" data-spw-copy-unit="projects.hub.lede" data-spw-copy-depth="entry" data-spw-semantic-expression="projects[memory]{open.measure}&lt;person&gt;">I'm Spwashi. I build software and make art. The project timelines show when I worked on each one.</p>
+            <p id="projects-hub-lede" data-spw-textual-role="lede" data-spw-copy-unit="projects.hub.lede" data-spw-copy-depth="entry" data-spw-semantic-expression="projects[memory]{open ~ measure}&lt;person&gt;">I'm Spwashi. I build software and make art. The project timelines show when I worked on each one.</p>
             <p data-spw-textual-role="note">Commit counts mark saves. An active day has at least one commit.</p>
             <nav class="frame-operators" aria-label="Projects">
                 <a class="spw-chip" data-spw-handle="true" href="#workbench-project" data-spw-operator="frame" data-spw-token="#&gt;workbench_project">Spw Workbench</a>
@@ -59,7 +59,7 @@
             </nav>
         </section>
 
-        <section class="spw-frame" id="workbench-project" aria-labelledby="workbench-project-title" data-spw-kind="frame" data-spw-role="routing" data-spw-semantic-expression="workbench[tool]{parse.report}">
+        <section class="spw-frame" id="workbench-project" aria-labelledby="workbench-project-title" data-spw-kind="frame" data-spw-role="routing" data-spw-semantic-expression="workbench[tool]{parse; report}">
             <header class="frame-heading" data-spw-slot="header">
                 <a class="frame-sigil" href="#workbench-project" data-spw-operator="frame" aria-label="Link to the Spw Workbench summary">#&gt;workbench</a>
                 <h2 id="workbench-project-title"><a href="/projects/spw-workbench/">Spw Workbench</a></h2>
@@ -76,12 +76,12 @@
                 <a class="spw-chip" data-spw-handle="true" href="/projects/spw-workbench/#parsing-issues">Parsing issues &amp; direction</a>
                 <a class="spw-chip" data-spw-handle="true" href="/tools/spw-parser/#literal-parser">Parse something in the browser</a>
                 <a class="spw-chip" data-spw-handle="true" href="https://spw.quest/">spw.quest</a>
-                <a class="spw-chip" data-spw-handle="true" href="https://factshift.center/?spw=workbench%5Btool%5D%7Bparse.report%7D">Lay the line on the canvas</a>
+                <a class="spw-chip" data-spw-handle="true" href="https://factshift.center/?spw=workbench%5Btool%5D%7Bparse%3B%20report%7D">Lay the line on the canvas</a>
                 <a class="spw-chip" data-spw-handle="true" href="https://github.com/spwashi/spw-workbench">Source on GitHub</a>
             </nav>
         </section>
 
-        <section class="spw-frame" id="site-project" aria-labelledby="site-project-title" data-spw-kind="frame" data-spw-role="routing" data-spw-semantic-expression="site[publish]{page.check}">
+        <section class="spw-frame" id="site-project" aria-labelledby="site-project-title" data-spw-kind="frame" data-spw-role="routing" data-spw-semantic-expression="site[publish]{check{page}}">
             <header class="frame-heading" data-spw-slot="header">
                 <a class="frame-sigil" href="#site-project" data-spw-operator="frame" aria-label="Link to the spwashi.com summary">#&gt;spwashi_com</a>
                 <h2 id="site-project-title"><a href="/projects/spwashi-com/">spwashi.com</a></h2>
@@ -99,7 +99,7 @@
             </nav>
         </section>
 
-        <section class="spw-frame" id="folios-project" aria-labelledby="folios-project-title" data-spw-kind="frame" data-spw-role="routing" data-spw-semantic-expression="folio[scan]{hold.season}">
+        <section class="spw-frame" id="folios-project" aria-labelledby="folios-project-title" data-spw-kind="frame" data-spw-role="routing" data-spw-semantic-expression="folio[scan]{hold{season}}">
             <header class="frame-heading" data-spw-slot="header">
                 <a class="frame-sigil" href="#folios-project" data-spw-operator="frame" aria-label="Link to the laminated folios summary">#&gt;folios</a>
                 <h2 id="folios-project-title"><a href="/projects/folios/">Laminated folios</a></h2>
@@ -117,12 +117,12 @@
             </nav>
         </section>
 
-        <section class="spw-frame" id="lineage" aria-labelledby="lineage-title" data-spw-kind="frame" data-spw-role="reference" data-spw-context="reading" data-spw-semantic-expression="projects[lineage]{year.return}">
+        <section class="spw-frame" id="lineage" aria-labelledby="lineage-title" data-spw-kind="frame" data-spw-role="reference" data-spw-context="reading" data-spw-semantic-expression="projects[lineage]{year ~> return}">
             <header class="frame-heading" data-spw-slot="header">
                 <a class="frame-sigil" href="#lineage" data-spw-operator="ref">~lineage</a>
                 <h2 id="lineage-title">Project history since 2016</h2>
             </header>
-            <p id="projects-lineage-lede" data-spw-textual-role="lede" data-spw-copy-unit="projects.lineage.lede" data-spw-semantic-expression="projects[lineage]{tag.fit.learner}&lt;record&gt;"><code>factshift</code> began with a question that keeps returning in my work: how can content fit the learner?</p>
+            <p id="projects-lineage-lede" data-spw-textual-role="lede" data-spw-copy-unit="projects.lineage.lede" data-spw-semantic-expression="projects[lineage]{tag, fit, learner}&lt;record&gt;"><code>factshift</code> began with a question that keeps returning in my work: how can content fit the learner?</p>
             <ol class="frame-list">
                 <li><strong>2016–2017</strong> — <code>factshift</code>, a learning tool that broke concepts into linked pages and sections so content could be tailored to a learner's needs. 60 commits.</li>
                 <li><strong>2017–2019</strong> — frameworks written to learn frameworks. <code>SmJS</code> defined entities and exported them as JSON; <code>SmPHP</code> read that JSON to configure its data layer; <code>smphp-mysql</code> wrote the queries; <code>wanghorn</code> was the practice app that ran on both. 722 commits between them; <code>wanghorn</code> alone made 86 in April 2018.</li>
@@ -145,7 +145,7 @@
                     <li><a href="/topics/software/spw/"><strong>Spw operators</strong><span>The notation the workbench parses, one operator at a time.</span></a></li>
                     <li><a href="/tools/spw-parser/"><strong>Literal Spw parser</strong><span>Source in, tokens and structure out, in the browser.</span></a></li>
                     <li><a href="https://spw.quest/"><strong>spw.quest</strong><span>The notation as a guide, and one change away from a line.</span></a></li>
-                    <li><a href="https://factshift.center/?spw=workbench%5Btool%5D%7Bparse.report%7D"><strong>factshift.center</strong><span>The workbench line, laid out as a canvas.</span></a></li>
+                    <li><a href="https://factshift.center/?spw=workbench%5Btool%5D%7Bparse%3B%20report%7D"><strong>factshift.center</strong><span>The workbench line, laid out as a canvas.</span></a></li>
                     <li><a href="/design/runtime/"><strong>Runtime</strong><span>What a page loads, and when.</span></a></li>
                     <li><a href="/design/folios/"><strong>Folio shelf</strong><span>Every scanned folio, with the way to ask for one.</span></a></li>
                     <li><a href="/about/"><strong>About</strong><span>Who is making all of this.</span></a></li>

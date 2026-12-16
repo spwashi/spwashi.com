@@ -256,7 +256,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                             <span>Give parts of the atlas more emphasis. Other cards stay visible unless you hide them.</span>
                             <button class="spw-chip spw-lens-filter-toggle" type="button" hidden data-spw-lens-filter-toggle data-spw-operator="probe" aria-pressed="false" title="Hide other cards that do not match this lens. The choice stays with you.">Hide other cards</button>
                         </div>
-                        <div class="mode-switch" role="group" aria-label="Choose a working view" data-spw-operator="mode" data-spw-kind="lens" data-spw-lens-track="grid" data-spw-lens-chrome="silent operator" data-spw-semantic-expression="home[reading]{open.sit}">
+                        <div class="mode-switch" role="group" aria-label="Choose a working view" data-spw-operator="mode" data-spw-kind="lens" data-spw-lens-track="grid" data-spw-lens-chrome="silent operator" data-spw-semantic-expression="home[reading]{sit[open]}">
                             <button class="frame-sigil" type="button" data-mode-group="home-lens" data-set-mode="reading" data-spw-accent-anchor="craft" aria-controls="home-lens-reading" aria-pressed="true" data-spw-operator="ground"><span>Study</span><span class="home-working-view__token">.reading</span></button>
                             <button class="frame-sigil" type="button" data-mode-group="home-lens" data-set-mode="systems" data-spw-accent-anchor="software" aria-controls="home-lens-systems" aria-pressed="false" data-spw-operator="integration"><span>Build</span><span class="home-working-view__token">^systems</span></button>
                             <button class="frame-sigil" type="button" data-mode-group="home-lens" data-set-mode="play" data-spw-accent-anchor="rpg-wednesday" aria-controls="home-lens-play" aria-pressed="false" data-spw-operator="potential"><span>Play</span><span class="home-working-view__token">~play</span></button>
@@ -446,7 +446,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             <figure class="image-study topic-photo-card" data-spw-slot="figure" data-spw-image-prominence="supporting"
                     data-spw-image-shape="landscape" data-spw-accent="resonance" data-spw-accent-palette="warm"
                     data-spw-accent-anchor="occasion threshold celebration route" data-spw-accent-operator="surface"
-                    data-spw-semantic-expression="occasion[threshold]{celebrate.return}">
+                    data-spw-semantic-expression="occasion[threshold]{celebrate{return}}">
                 <picture>
                     <source
                         srcset="/public/images/assets/folios/folio-octvember-novel-under-test-thumb.avif 256w,
@@ -618,13 +618,13 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
         <aside class="home-microcosm-strip" aria-label="Image studies for home page microcosms"
                data-spw-feature="home-image-ux" data-spw-hydration="ready"
                data-spw-box-model="image-study-grid" data-spw-composition-flow="grid"
-               data-spw-semantic-expression="image[field]{microcosm.hydrate}">
+               data-spw-semantic-expression="image[field]{hydrate{microcosm}}">
             <figure class="image-study home-microcosm-figure"
                     data-spw-image-prominence="supporting"
                     data-spw-image-shape="square"
                     data-spw-accent="resonance"
                     data-spw-accent-palette="warm"
-                    data-spw-semantic-expression="component[hydration]{canopy.local-system}">
+                    data-spw-semantic-expression="component[hydration]{canopy ~ system[local]}">
                 <picture>
                     <source
                         srcset="/public/images/assets/folios/folio-components-domains-landing-features-thumb.avif 201w,
@@ -653,7 +653,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     data-spw-image-shape="square"
                     data-spw-accent="resonance"
                     data-spw-accent-palette="cool"
-                    data-spw-semantic-expression="navigation[resonance]{parallel.paths}">
+                    data-spw-semantic-expression="navigation[resonance]{paths[parallel]}">
                 <picture>
                     <source
                         srcset="/public/images/assets/folios/folio-header-rod-menu-frame-thumb.avif 202w,
@@ -2201,7 +2201,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                 <article class="gratitude-card gratitude-card--reward" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace">
                     <p class="gratitude-kicker" data-spw-slot="meta">Rewards</p>
                     <div class="gratitude-list" aria-label="Wonder rewards" data-spw-slot="body">
-                        <div class="gratitude-item" data-spw-semantic-expression="reward[next.step]{action}">
+                        <div class="gratitude-item" data-spw-semantic-expression="reward[next]{action}">
                             <strong>A smaller next step</strong>
                             <p>A route, card, or tool that makes the work feel startable.</p>
                         </div>

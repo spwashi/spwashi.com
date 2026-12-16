@@ -89,7 +89,7 @@
 
         <section class="spw-panel" id="runtime-atlas" aria-labelledby="runtime-atlas-title" data-spw-kind="panel" data-spw-role="register" data-spw-wonder="structure change relationship">
             <h2 id="runtime-atlas-title">Runtime atlas</h2>
-            <p id="design-runtime-atlas-lede" data-spw-textual-role="lede" data-spw-copy-unit="design.runtime.atlas.lede" data-spw-semantic-expression="runtime[atlas]{family.contract.writes}(stylesheet)<sentence>">
+            <p id="design-runtime-atlas-lede" data-spw-textual-role="lede" data-spw-copy-unit="design.runtime.atlas.lede" data-spw-semantic-expression="runtime[atlas]{family, contract, writes}(stylesheet)<sentence>">
                 The runtime as its families, its module contracts, and the names each module writes, with every stylesheet that reads them. Open a module to read its contract as one Spw sentence, follow a stylesheet back to the modules that feed it, replay how the tree moved, or walk the handles the folio sidecars share.
             </p>
             <div class="runtime-atlas" data-runtime-atlas data-runtime-atlas-src="/public/data/runtime-atlas.json">
@@ -281,10 +281,10 @@ console.table(SPW_SVG_PALETTES);</code></pre>
                 aria-label="Brace interaction demo: tap to inspect, hold or double-click to prime cauldron"
                 data-spw-form="brace"
                 data-spw-brace="objective"
-                data-spw-semantic-expression="interaction[brace]{prime.local_value}"
+                data-spw-semantic-expression="interaction[brace]{prime{value[local]}}"
                 data-spw-interaction-contract="tap inspect hold prime drag project double-click inspect-prime keyboard commit">
                 <span class="spw-delimiter" aria-hidden="true">{</span>
-                <span class="spw-interaction-demo__copy">interaction[brace]{prime.local_value}</span>
+                <span class="spw-interaction-demo__copy">interaction[brace]{prime{value[local]}}</span>
                 <span class="spw-interaction-demo__hint">tap inspect · hold prime · drag project · double-click fast prime</span>
                 <span class="spw-delimiter" aria-hidden="true">}</span>
             </div>

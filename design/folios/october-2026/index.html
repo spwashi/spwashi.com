@@ -65,7 +65,7 @@
                 <p id="october-order" data-spw-copy-unit="folios.october.hook.order" data-spw-semantic-expression="folio[order]{scan; open; note}&lt;browser&gt;">
                     They hang here in scan order, as September's do on the folio shelf. Open one to see it whole and read the question it asks. A note you leave stays in this browser.
                 </p>
-                <p id="october-returns" data-spw-textual-role="note" data-spw-copy-unit="folios.october.hook.returns" data-spw-semantic-expression="folio[return]{rescan.card}(october_04)<shelf>">
+                <p id="october-returns" data-spw-textual-role="note" data-spw-copy-unit="folios.october.hook.returns" data-spw-semantic-expression="folio[return]{rescan{card}}(october_04)<shelf>">
                     Some September pieces went back through the scanner and keep their place on <a href="/design/folios/">the folio shelf</a>. <a href="#folio-1018-00">Movies are emotions</a> came back with a card taped on, dated October 04, so it hangs here as well.
                 </p>
                 <nav class="frame-operators" aria-label="On this page">
@@ -83,7 +83,7 @@
                     <a class="frame-sigil" href="#october-folios" data-spw-operator="value">*october_folios</a>
                     <h2 id="october-folios-title">Thirty-six folios</h2>
                 </header>
-                <p id="october-folios-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.october.folios.lede" data-spw-semantic-expression="folio[october]{wash.letter.show_through}<shelf>">
+                <p id="october-folios-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.october.folios.lede" data-spw-semantic-expression="folio[october]{wash, letter, show_through}<shelf>">
                     Laminated sheets, painted and collaged. On several the wash has nearly closed over the lettering; look for what shows through.
                 </p>
                 <div class="folio-probe folio-threads" role="group" aria-label="Follow a thread through the October folios">
@@ -1455,7 +1455,7 @@
                     <a class="frame-sigil" href="#october-panels" data-spw-operator="potential">~october_panels</a>
                     <h2 id="october-panels-title">Five panels</h2>
                 </header>
-                <p id="october-panels-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.october.panels.lede" data-spw-semantic-expression="panel[october]{face.stack}<shelf>">
+                <p id="october-panels-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.october.panels.lede" data-spw-semantic-expression="panel[october]{stack[face]}<shelf>">
                     Painted faces of panel canvases, and a framed board. One scan lays two September panels over each other.
                 </p>
                 <ol class="folio-shelf" aria-label="October panels">
@@ -4403,7 +4403,7 @@
                     <a class="frame-sigil" href="#october-ask" data-spw-operator="value">*ask</a>
                     <h2 id="october-ask-title">Ask for a piece</h2>
                 </header>
-                <p id="october-ask-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.october.ask.lede" data-spw-semantic-expression="folio[ask]{card.reply}<studio>">
+                <p id="october-ask-lede" data-spw-textual-role="lede" data-spw-copy-unit="folios.october.ask.lede" data-spw-semantic-expression="folio[ask]{card ~> reply}<studio>">
                     Every piece here is a scan of something still on the table. Ask for one with the order card on the folio archive; form, price, and availability are settled in the reply.
                 </p>
                 <nav class="frame-operators" aria-label="From here">

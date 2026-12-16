@@ -91,7 +91,7 @@
         <div class="frame-topline" data-spw-slot="header">
             <span class="spw-delimiter spw-delimiter--brace" aria-hidden="true">{</span>
             <a class="frame-sigil" aria-keyshortcuts="Alt+Enter" data-spw-reading-cue="At what point could you taste the difference?" data-spw-semantic-expression="taste{before ~&gt; after}" href="#recipe-field" data-spw-operator="value">*"recipe_field"</a>
-            <div class="mode-switch" role="group" aria-label="Recipe perspective lens" data-spw-feature="recipe-perspective-lens" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="recipe[cook]{open.sit}">
+            <div class="mode-switch" role="group" aria-label="Recipe perspective lens" data-spw-feature="recipe-perspective-lens" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="recipe[cook]{sit[open]}">
                 <button type="button" class="frame-sigil" data-mode-group="recipe-lens" data-set-mode="cook" aria-pressed="true" data-spw-operator="ground">.cook</button>
                 <button type="button" class="frame-sigil" data-mode-group="recipe-lens" data-set-mode="theory" aria-pressed="false" data-spw-operator="integration">^theory</button>
                 <button type="button" class="frame-sigil" data-mode-group="recipe-lens" data-set-mode="garden" aria-pressed="false" data-spw-operator="potential">~garden</button>
@@ -130,8 +130,8 @@
                         </p>
                     </section>
                     <section class="mode-panel" data-mode-group="recipe-lens" data-mode-panel="theory" data-spw-role="schema" data-spw-kind="lens" hidden>
-                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="recipes.perspective.theory" data-spw-semantic-expression="recipe[theory]{flavor.chemistry.grammar}">
-                            <span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="recipe-theory-expression" title="Click to edit or open Geometry HUD">recipe[theory]{flavor.chemistry.grammar}</span>
+                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="recipes.perspective.theory" data-spw-semantic-expression="recipe[theory]{flavor, chemistry, grammar}">
+                            <span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="recipe-theory-expression" title="Click to edit or open Geometry HUD">recipe[theory]{flavor, chemistry, grammar}</span>
                             <span class="spw-living-term" data-spw-living-term data-spw-concept="flavor-grammar">^theory</span>: Emulsions, salt curves, and Maillard thresholds turn invisible chemistry into something you hear in the pan before you taste it.
                         </p>
                         <p class="hook-sub">
@@ -139,8 +139,8 @@
                         </p>
                     </section>
                     <section class="mode-panel" data-mode-group="recipe-lens" data-mode-panel="garden" data-spw-role="projection" data-spw-kind="lens" hidden>
-                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="recipes.perspective.garden" data-spw-semantic-expression="recipe[garden]{soil.companion.season}">
-                            <span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="recipe-garden-expression" title="Click to edit or open Geometry HUD">recipe[garden]{soil.companion.season}</span>
+                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="recipes.perspective.garden" data-spw-semantic-expression="recipe[garden]{soil, companion, season}">
+                            <span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="recipe-garden-expression" title="Click to edit or open Geometry HUD">recipe[garden]{soil, companion, season}</span>
                             <span class="spw-living-term" data-spw-living-term data-spw-concept="garden-soil">~garden</span>: Outer cabbage leaves carry their own wild lactic bloom from the bed; trim and bones return to the stockpot.
                         </p>
                         <p class="hook-sub">
@@ -157,7 +157,7 @@
                     </section>
                 </div>
                 <nav class="hook-invitation wrap-jobs" aria-label="Spw wrap jobs" data-spw-feature="wrap-jobs" data-spw-semantic-expression="recipe[wrap]{rail}">
-                    <a class="spw-chip" data-spw-handle="true" href="#recipe-field" data-spw-operator="mode" data-spw-action="sit" data-spw-semantic-expression="recipe[cook]{open.sit}<display>" aria-label="Sit a lens to change what this room shows"><span data-spw-copy-depth="entry">change view</span><span data-spw-copy-depth="normal">[cook] sit lens</span><span data-spw-copy-depth="technical">recipe[cook]{open.sit}&lt;display&gt;</span></a>
+                    <a class="spw-chip" data-spw-handle="true" href="#recipe-field" data-spw-operator="mode" data-spw-action="sit" data-spw-semantic-expression="recipe[cook]{sit[open]}<display>" aria-label="Sit a lens to change what this room shows"><span data-spw-copy-depth="entry">change view</span><span data-spw-copy-depth="normal">[cook] sit lens</span><span data-spw-copy-depth="technical">recipe[cook]{sit[open]}&lt;display&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="#cms-recipes-ledger" data-spw-operator="direction" data-spw-action="travel" data-spw-semantic-expression="rooms{travel}<navigate>" aria-label="Move to the bench ledger cards"><span data-spw-copy-depth="entry">bench cards</span><span data-spw-copy-depth="normal">{ledger} bench cards</span><span data-spw-copy-depth="technical">rooms{travel}&lt;navigate&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="#recipes-index" data-spw-operator="scene" data-spw-action="enter" data-spw-semantic-expression="(look){stage}<learn>" aria-label="Jump to the recipe index"><span data-spw-copy-depth="entry">recipe index</span><span data-spw-copy-depth="normal">(index) dishes</span><span data-spw-copy-depth="technical">(look){stage}&lt;learn&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/search/?q=%5Bcook%5D" data-spw-operator="wonder" data-spw-action="inspect" data-spw-semantic-expression="?cook{kin}<learn>" aria-label="Search expressions that sit in [cook]"><span data-spw-copy-depth="entry">find related</span><span data-spw-copy-depth="normal">?[cook]</span><span data-spw-copy-depth="technical">?cook{kin}&lt;learn&gt;</span></a>
@@ -172,7 +172,7 @@
             </ul>
 
             <p id="recipe-field-note" data-spw-textual-role="note" data-spw-narrative-copy="on" data-spw-copy-depth="normal" data-spw-copy-label="Recipe field note">
-                Notes from practicing <span data-spw-vocab="culinary">cooking as a developable craft</span> for the <strong data-spw-semantic-expression="social[kitchen]{hosting.grammar}">social kitchen</strong>: showing up prepped, seasoning for final volume, and keeping the grower, the pot, and the table in one frame. Switch any lens above and the stained 4×6 bench cards right below re-angle with you.
+                Notes from practicing <span data-spw-vocab="culinary">cooking as a developable craft</span> for the <strong data-spw-semantic-expression="social[kitchen]{grammar[hosting]}">social kitchen</strong>: showing up prepped, seasoning for final volume, and keeping the grower, the pot, and the table in one frame. Switch any lens above and the stained 4×6 bench cards right below re-angle with you.
             </p>
             <p data-spw-textual-role="note" data-spw-liminality="threshold" data-spw-material="hospitality">One horizon for these surfaces is an entertainment venue with restaurant: compelling recipes and fantastic service as recurring physical practice. Arrival, seating, service, departure, flavor, timing, table layout, and repair all become composition problems you can feel. Restaurant ownership is a maintenance philosophy before it is a brand: every service has setup, pressure, recovery, and closing notes. Sourcing — who grew it, which season, how far — is the practice that comes before a sign. See the <a href="/about/">Restaurant horizon</a> and <a href="#grower-start">grower start</a>.</p>
             <p data-spw-textual-role="note" data-spw-liminality="threshold" data-spw-material="hospitality">Recipes and RPG Wednesday prepare character design and worldbuilding in the same motion. A restaurant scene can carry speech-bubble orders, shared stories, service pressure, and a promptable image model without making dinner feel like documentation.</p>
@@ -262,14 +262,14 @@
                 tomatoes feel less like obligation and more like a rotating study in length, heft, moisture, color,
                 and crunch with dips, pickles, spreads, roasted edges, and crunchy resets.
             </p>
-            <p data-spw-textual-role="note" data-spw-semantic-expression="etiquette[preference]{behavior.repair}(shared-table)">
+            <p data-spw-textual-role="note" data-spw-semantic-expression="etiquette[preference]{repair{behavior}}(shared-table)">
                 Etiquette is easiest to teach as preference plus behavior. Who wants heat on the side, who needs a
                 quiet snack before conversation, who prefers broth before a heavy plate, who takes the last piece, and
                 who notices an empty glass all become playable signals. Good service does not force sameness; it makes
                 preference legible enough that people can adjust, refuse, share, and repair without turning every meal
                 into a negotiation.
             </p>
-            <p data-spw-textual-role="note" data-spw-semantic-expression="family[nutrition]{plan.preference.recover}">
+            <p data-spw-textual-role="note" data-spw-semantic-expression="family[nutrition]{plan; preference; recover}">
                 Family nutrition belongs here as planning, not performance. A useful list might include a protein base,
                 a fiber base, a bright vegetable, a comfort starch, a sauce, a crunchy reset, and one low-effort backup.
                 That structure respects preference while keeping the week from becoming a blank page every evening.
@@ -280,32 +280,32 @@
                 cooked once, shared among family or friends, then stored in the pantry, fridge, or freezer as provisions
                 for future scenes.
             </p>
-            <p data-spw-textual-role="note" data-spw-semantic-expression="byproduct[magic]{recover.realm.character}" data-spw-narrative-copy="on" data-spw-copy-depth="genre" data-spw-copy-label="Byproduct magic" data-spw-concept="byproduct-magic" data-spw-domain="culinary" data-spw-grounding="stock-brine-fond" data-spw-attention="return" data-spw-behavior="recover">
+            <p data-spw-textual-role="note" data-spw-semantic-expression="byproduct[magic]{recover, realm, character}" data-spw-narrative-copy="on" data-spw-copy-depth="genre" data-spw-copy-label="Byproduct magic" data-spw-concept="byproduct-magic" data-spw-domain="culinary" data-spw-grounding="stock-brine-fond" data-spw-attention="return" data-spw-behavior="recover">
                 Food byproducts deserve a little magic because they are evidence that the system still has gifts inside
                 it. Bones become stock, whey becomes tang, herb stems become oil, pickle brine becomes marinade, stale
                 bread becomes crumbs or pudding, pot liquor becomes memory, and fond becomes sauce. In RPG terms, each
                 recovered byproduct can found a tiny realm: the Stock Cellar, the Brine Road, the Whey Orchard, the
                 Crumb Court, the Fond Guild.
             </p>
-            <p data-spw-textual-role="note" data-spw-semantic-expression="meal.cluster[planning]{list, character, route}">
+            <p data-spw-textual-role="note" data-spw-semantic-expression="cluster(meal)[planning]{list, character, route}">
                 A meal-prep cluster can be a shopping list and a character prompt at the same time: one base, one sauce,
                 one fresh contrast, one preserved accent, and one person who knows the trick. That gives someone
                 moseying through the site a reason to plan dinner, invent a keeper of the pantry, and imagine what
                 handle would let the list become a route, card, or scene.
             </p>
-            <p data-spw-textual-role="note" data-spw-semantic-expression="romance[fantasy]{freshen.attention.service}">
+            <p data-spw-textual-role="note" data-spw-semantic-expression="romance[fantasy]{freshen, attention, service}">
                 Romance can stay fresh through fantasy when the fantasy gives care a new scene: a midnight soup, a
                 market errand with a secret ingredient, a cheese board for a treaty, a wing sauce contest, or a quiet
                 bread-and-butter plate after a hard day. The point is not extravagance; it is renewed attention.
             </p>
-            <p data-spw-textual-role="note" data-spw-semantic-expression="soup[technique]{worthwhile.sequence}(studio-table)" data-spw-narrative-copy="on" data-spw-copy-depth="genre" data-spw-copy-label="Soup sequence" data-spw-concept="soup-sequence" data-spw-domain="culinary" data-spw-grounding="layered-technique" data-spw-attention="read" data-spw-behavior="sequence">
+            <p data-spw-textual-role="note" data-spw-semantic-expression="soup[technique]{sequence[worthwhile]}(studio-table)" data-spw-narrative-copy="on" data-spw-copy-depth="genre" data-spw-copy-label="Soup sequence" data-spw-concept="soup-sequence" data-spw-domain="culinary" data-spw-grounding="layered-technique" data-spw-attention="read" data-spw-behavior="sequence">
                 Soups make technique worthwhile because the steps stay audible in the final bowl: sweat aromatics,
                 bloom spices, deglaze fond, build stock, simmer until textures agree, brighten with acid, finish with
                 herb oil, cream, crunch, or heat. That sequence is also painting vocabulary. Underpainting, glazing,
                 scumbling, edge control, value contrast, saturation, and final highlights all describe how a surface
                 gains depth without losing the first gesture.
             </p>
-            <p data-spw-textual-role="note" data-spw-semantic-expression="cheese.bread[occasion]{texture, preference, service}" data-spw-narrative-copy="on" data-spw-copy-depth="normal" data-spw-copy-label="Cheese and bread">
+            <p data-spw-textual-role="note" data-spw-semantic-expression="bread(cheese)[occasion]{texture, preference, service}" data-spw-narrative-copy="on" data-spw-copy-depth="normal" data-spw-copy-label="Cheese and bread">
                 Cheese and bread are useful occasion grammar. Fresh cheese with herbs can make a light welcome, sharp
                 cheddar can make a practical snack, blue cheese can mark funk and courage, feta can brighten a salad,
                 and soft-rind cheese can slow the room down. Flatbread, cornbread, sourdough, bannock, rolls, crackers,
@@ -318,7 +318,7 @@
                 pickles, skewers, toast, savory pastries, and small soups are not only starters. They are hospitality
                 diagnostics with tiny hats, if you squint.
             </p>
-            <p data-spw-textual-role="note" data-spw-semantic-expression="bread.pastry[culture]{proof.layer.remember}" data-spw-narrative-copy="on" data-spw-copy-depth="genre" data-spw-copy-label="Bread and pastry media">
+            <p data-spw-textual-role="note" data-spw-semantic-expression="bread & pastry[culture]{proof; layer; remember}" data-spw-narrative-copy="on" data-spw-copy-depth="genre" data-spw-copy-label="Bread and pastry media">
                 Breads and pastries last as cultural media because technique leaves an archive in the object. A loaf
                 records flour, water, salt, heat, handling, weather, and patience. A pastry records fat, fold, rest,
                 edge, steam, sweetness, and occasion. Flatbreads, biscuits, pies, dumplings, buns, crackers, laminated
@@ -433,7 +433,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr data-spw-semantic-expression="sauce[classic]{consistency.pivot.rehearse}">
+                    <tr data-spw-semantic-expression="sauce[classic]{consistency; pivot; rehearse}">
                         <th scope="row">Cream sauce</th>
                         <td data-spw-label="Creative pivot">garlic bloom, hard-cheese finish, controlled thickening</td>
                         <td data-spw-label="Amount intuition">Handful + splash + dusting</td>
@@ -454,7 +454,7 @@
                         <td data-spw-label="Provision list">carrots, cucumbers, peppers, celery, yogurt, herbs, vinegar</td>
                         <td data-spw-label="Mini-session title">The Crunch Fair at Brine Road</td>
                     </tr>
-                    <tr data-spw-semantic-expression="bread.cheese[occasion]{share; texture; pause}">
+                    <tr data-spw-semantic-expression="bread & cheese[occasion]{share; texture; pause}">
                         <th scope="row">Bread and cheese</th>
                         <td data-spw-label="Creative pivot">occasion board, one sharp note, a treaty texture</td>
                         <td data-spw-label="Amount intuition">Board + spread + one sharp note</td>
@@ -482,17 +482,17 @@
                     deserves to return.
                 </p>
                 <div class="frame-grid" data-spw-density="dense">
-                    <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="stock[mentor]{base.memory}">
+                    <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="stock[mentor]{base ~ memory}">
                         <strong>Stock mentor</strong>
                         <p>A patient base character holds context for everyone else. They make later flavor possible without needing to dominate.</p>
                         <code>base -> memory</code>
                     </article>
-                    <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="pickle[trickster]{acid.reset}">
+                    <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="pickle[trickster]{reset[acid]}">
                         <strong>Pickle trickster</strong>
                         <p>A bright interruption cuts richness and resets the room. Useful after heavy lore, too much agreement, or a scene that needs snap.</p>
                         <code>acid -> reset</code>
                     </article>
-                    <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="bread[companion]{carry.share}">
+                    <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="bread[companion]{carry; share}">
                         <strong>Bread companion</strong>
                         <p>A steady carrier turns sauce, cheese, soup, or story into something shareable. They make generosity easier to stage.</p>
                         <code>carrier -> share</code>
@@ -502,7 +502,7 @@
                         <p>Soft, sharp, aged, fresh, crumbly, or melted can name how a character enters: comfort, argument, ceremony, richness, or surprise.</p>
                         <code>texture -> entrance</code>
                     </article>
-                    <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="sauce[mediator]{bind.recover}">
+                    <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="sauce[mediator]{bind; recover}">
                         <strong>Sauce mediator</strong>
                         <p>A binder can turn awkward residue into plan, apology, gravy, glaze, or useful spell. Recovery is a character function.</p>
                         <code>bind -> recover</code>
@@ -514,7 +514,7 @@
                     </article>
                 </div>
                 <div class="spw-character-card-grid" aria-label="Screenshot-ready character and dialogue cards">
-                    <article class="spw-character-prompt-card" data-spw-card-state="blank" data-spw-semantic-expression="character[art]{context.hydrate.scene}">
+                    <article class="spw-character-prompt-card" data-spw-card-state="blank" data-spw-semantic-expression="character[art]{context; hydrate; scene}">
                         <div class="spw-character-art-slot" aria-label="Character art placeholder">
                             <span>art slot</span>
                         </div>
@@ -524,7 +524,7 @@
                             <p data-spw-textual-role="note">Question: what is your character doing in this context?</p>
                         </div>
                     </article>
-                    <article class="spw-character-prompt-card" data-spw-card-state="blank" data-spw-semantic-expression="dialogue[bubble]{intent.timing.repair}">
+                    <article class="spw-character-prompt-card" data-spw-card-state="blank" data-spw-semantic-expression="dialogue[bubble]{intent, timing, repair}">
                         <div class="spw-character-art-slot" aria-label="Speech bubble placeholder">
                             <span>bubble slot</span>
                         </div>
@@ -537,23 +537,23 @@
                 </div>
             </section>
             <div class="spw-wisdom-deck" aria-label="Culinary and gardening wisdom cards — core expertise practices" data-spw-box-model="wisdom-deck" data-spw-composition-flow="grid">
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary learning" data-spw-semantic-expression="mise[practice]{lower.search.cost}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary learning" data-spw-semantic-expression="mise[practice]{lower{cost[search]}}">
                     <strong data-spw-semantic-expression="mise[presence]">Mise en place</strong>
                     <p>Prepare the field before performance. In software, cooking, and RPG prep, fewer missing objects means more attention for the live moment. <span data-spw-semantic-expression="expertise[domain]{prep}">Foundational skill for presence in the social kitchen.</span></p>
                     <code>prepare -> notice</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary genre" data-spw-semantic-expression="reduction[technique]{concentrate.signal}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary genre" data-spw-semantic-expression="reduction[technique]{concentrate{signal}}">
                     <strong>Reduction</strong>
                     <p>Remove water, preserve signal. A sauce, paragraph, spell, or scene often improves when excess volume becomes stronger flavor.</p>
                     <code>less -> more legible</code>
-                    <p class="spw-card-doors"><a class="spw-card-door-pivot" href="https://spw.quest/pivot?line=reduction%5Btechnique%5D%7Bconcentrate.signal%7D#turn-body" title="Opens spw.quest one change away from this line">concentrate, or compress? one slot apart ↗</a></p>
+                    <p class="spw-card-doors"><a class="spw-card-door-pivot" href="https://spw.quest/pivot?line=reduction%5Btechnique%5D%7Bconcentrate%7Bsignal%7D%7D#turn-body" title="Opens spw.quest one change away from this line">concentrate, or compress? one slot apart ↗</a></p>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="garden learning" data-spw-semantic-expression="garden[system]{season.return}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="garden learning" data-spw-semantic-expression="garden[system]{season ~> return}">
                     <strong>Succession planting</strong>
                     <p>Do not demand one heroic harvest. Plant for return: staggered effort, recurring attention, and small yields that teach across weeks.</p>
                     <code>return -> rhythm</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="ferment[world-rule]{conditions.transform}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play" data-spw-semantic-expression="ferment[world-rule]{conditions ~> transform}">
                     <strong>Fermentation</strong>
                     <p>Some transformations need culture, salt, time, and restraint. That makes fermentation a recipe technique and a useful model for worldbuilding.</p>
                     <code>conditions -> culture</code>
@@ -568,7 +568,7 @@
                     <p>Cook one durable base for several futures: <span class="spw-topic" data-spw-topic="beans">beans</span> for bowls, stock for soup, roasted vegetables for lunches, sauce for pasta, dough for bread, or rice for fried rice. <span data-spw-semantic-expression="expertise[domain]{batch}">Core practice for repeatable generosity and hosting.</span> In the bed, the same plant is a soil helper—see <a href="#soil-companions">beans, companions, and light-fed cultures</a>.</p>
                     <code>base -> provisions</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play genre" data-spw-semantic-expression="byproduct[realm]{recover.magic}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary play genre" data-spw-semantic-expression="byproduct[realm]{recover{magic}}">
                     <strong>Byproduct realm</strong>
                     <p>Let leftovers become geography. A stockpot can imply a cellar kingdom; pickle brine can imply a road; stale bread can imply a court where nothing useful is thrown away.</p>
                     <code>residue -> realm</code>
@@ -580,35 +580,35 @@
                     <p>Use these as crawler-readable prompts, screenshot labels, or shared-company vocabulary for developing expertise in the social kitchen and generating recipes and culinary imagination.</p>
                 </header>
                 <dl data-spw-list-behavior="charged-taxonomy" data-spw-box-model="definition-field" data-spw-composition-flow="grid">
-                    <div data-spw-semantic-expression="ingredient[ground]{source.season}">
+                    <div data-spw-semantic-expression="ingredient[ground]{source[season]}">
                         <dt>Ingredient ground</dt>
                         <dd>What is fresh, preserved, substituted, foraged, grown, or pantry-stable?</dd>
                     </div>
-                    <div data-spw-semantic-expression="technique[action]{transform.threshold}">
+                    <div data-spw-semantic-expression="technique[action]{transform ~> threshold}">
                         <dt>Technique verb</dt>
                         <dd>What does heat, salt, acid, pressure, rest, fold, bloom, char, steep, or ferment change?</dd>
                     </div>
-                    <div data-spw-semantic-expression="texture[variant]{contrast.memory}">
+                    <div data-spw-semantic-expression="texture[variant]{contrast ~ memory}">
                         <dt>Texture memory</dt>
                         <dd>Where should crisp, tender, chewy, silky, brittle, creamy, juicy, or aerated texture lead?</dd>
                     </div>
-                    <div data-spw-semantic-expression="service[scene]{company.rhythm}">
+                    <div data-spw-semantic-expression="service[scene]{rhythm[company]}">
                         <dt>Service scene</dt>
                         <dd>Who is eating, when do they arrive, what is passed, and what should the room notice together? <span data-spw-semantic-expression="service[repair]">Core expertise in reading and repairing the shared table.</span></dd>
                     </div>
-                    <div data-spw-semantic-expression="trade[ingredient]{route.character}">
+                    <div data-spw-semantic-expression="trade[ingredient]{route, character}">
                         <dt>Trade route</dt>
                         <dd>Which ingredient is too inconvenient to make locally, who carries it, and what story enters with it?</dd>
                     </div>
-                    <div data-spw-semantic-expression="substitute[magic]{modern.fantasy}">
+                    <div data-spw-semantic-expression="substitute[magic]{fantasy[modern]}">
                         <dt>Substitution plane</dt>
                         <dd>When a contemporary ingredient appears beside a magical one, what flavor, cost, or social cue changes?</dd>
                     </div>
-                    <div data-spw-semantic-expression="cluster[ingredient]{name.recipe}">
+                    <div data-spw-semantic-expression="cluster[ingredient]{name{recipe}}">
                         <dt>Ingredient cluster</dt>
                         <dd>Root + acid + herb, grain + fat + char, bean + smoke + allium, fruit + spice + vinegar.</dd>
                     </div>
-                    <div data-spw-semantic-expression="name[recipe]{promise.scene}">
+                    <div data-spw-semantic-expression="name[recipe]{promise{scene}}">
                         <dt>Recipe name</dt>
                         <dd>Name the promise: lantern broth, orchard skillet, road-salt pickles, library tea cake, market-day stew.</dd>
                     </div>
@@ -616,7 +616,7 @@
                         <dt>Mediterranean cluster</dt>
                         <dd>Olive oil + lemon + garlic + chickpea + herb; yogurt + cucumber + mint; tomato + eggplant + oregano.</dd>
                     </div>
-                    <div data-spw-semantic-expression="snack[vegetable]{weekly.rotation}">
+                    <div data-spw-semantic-expression="snack[vegetable]{rotation[weekly]}">
                         <dt>American vegetable snack</dt>
                         <dd>Carrot + ranch herb dip, celery + peanut butter, cucumber + vinegar, sweet corn + chili lime, potato + yogurt sauce.</dd>
                     </div>
@@ -628,15 +628,15 @@
                         <dt>Chicagoland late summer</dt>
                         <dd>Sweet corn, tomatoes, peppers, zucchini, cucumber, green beans, basil, peaches. Cook the sale pile: succotash, batch sauce, quick pickle, herb-forward skillet. See <a href="#chicagoland-season">this week’s bed</a>.</dd>
                     </div>
-                    <div data-spw-semantic-expression="dish[topic]{make.concrete}">
+                    <div data-spw-semantic-expression="dish[topic]{make{concrete}}">
                         <dt>Dish as topic handle</dt>
                         <dd>Use a dish to teach a concept: barbecue for slow systems, gumbo for integration, succotash for companion planting, hotdish for assembly.</dd>
                     </div>
-                    <div data-spw-semantic-expression="wings[sauce]{technique.contrast}">
+                    <div data-spw-semantic-expression="wings[sauce]{technique ~ contrast}">
                         <dt>Wing and sauce cluster</dt>
                         <dd>Fried or baked wing + hot sauce + butter + blue cheese + celery; dry rub + smoke; honey garlic glaze; pepper vinegar.</dd>
                     </div>
-                    <div data-spw-semantic-expression="sauce[byproduct]{recover.value} ~ byproduct[component]{recover.value}">
+                    <div data-spw-semantic-expression="sauce[byproduct]{recover{value}} ~ byproduct[component]{recover{value}}">
                         <dt>Byproduct sauce</dt>
                         <dd>Stock from bones, gravy from drippings, pan sauce from fond, marinade from brine, herb oil from stems, broth from trim. <span data-spw-semantic-expression="byproduct[alchemy]">Direct practice of recovery and byproduct alchemy.</span></dd>
                     </div>
@@ -648,11 +648,11 @@
                         <dt>Batch base</dt>
                         <dd>Which prepared base can be portioned, shared, frozen, reheated, or remixed without losing dignity?</dd>
                     </div>
-                    <div data-spw-semantic-expression="byproduct[realm]{recover.story}">
+                    <div data-spw-semantic-expression="byproduct[realm]{recover{story}}">
                         <dt>Byproduct realm</dt>
                         <dd>Which residue still has value, and what tiny place, guild, character, or spell might protect it?</dd>
                     </div>
-                    <div data-spw-semantic-expression="shopping[list]{plan.character}">
+                    <div data-spw-semantic-expression="shopping[list]{plan{character}}">
                         <dt>Shopping-list handle</dt>
                         <dd>Which ingredients should become checkable provisions, and which character would teach the list by memory?</dd>
                     </div>
@@ -689,7 +689,7 @@
                     <h3>Prepare vocabulary before the next occasion</h3>
                     <p>Concepts become easier to celebrate when a few words, techniques, and hypotheses are ready before people gather.</p>
                 </header>
-                <p data-spw-textual-role="note" data-spw-semantic-expression="component[occasion]{update.rhythm.return}">
+                <p data-spw-textual-role="note" data-spw-semantic-expression="component[occasion]{update; rhythm; return}">
                     Component updates should have a reason a reader can feel: a list opens because a cluster is becoming
                     useful, a route bridge brightens because a next page is nearby, and a spell register changes because
                     familiarity is accumulating. Over time, those small rhythms can make taste, timing, and technique
@@ -723,7 +723,7 @@
         <div class="recipe-hero-figure-rail" data-spw-slot="figure">
             <figure class="image-study recipe-hero-study" data-spw-image-surface data-spw-image-key="texture-cream-ochre-wash" data-spw-image-prominence="hero"
                     data-spw-texture-slice="wash"
-                    data-spw-semantic-expression="weather[wash]{cream.ochre}<mise>"
+                    data-spw-semantic-expression="weather[wash]{cream, ochre}<mise>"
                     data-spw-image-shape="landscape" data-spw-accent="resonance" data-spw-accent-palette="warm"
                     data-spw-accent-resonance="image anchor recent manual"
 
@@ -1206,7 +1206,7 @@
         <p data-spw-textual-role="note" data-spw-semantic-expression="culture[neighbors]{hold; inspect}">A jar culture and a bed culture are neighbors on this page. Hold either count into the <a href="#memory-garden-cauldron" class="spw-living-term" data-spw-living-term data-spw-concept="cauldron">cauldron</a>, <a href="#memory-garden-cauldron">the bed at the foot of this page</a> where held words land, if you want the number to stay inspectable.</p>
         <p data-spw-textual-role="note">
             Beans, two jobs:
-            <span class="spw-compare" data-spw-compare="benefit" data-spw-compare-kind="hybrid" data-spw-semantic-expression="compare[benefit]{protein.nitrogen}">
+            <span class="spw-compare" data-spw-compare="benefit" data-spw-compare-kind="hybrid" data-spw-semantic-expression="compare[benefit]{protein, nitrogen}">
                 <span class="spw-compare__axis">benefit</span>
                 <span class="spw-compare__rail" aria-hidden="true">
                     <i class="spw-compare__tick" data-spw-place="low"></i>
@@ -1219,7 +1219,7 @@
         </p>
         <p data-spw-textual-role="note">
             Culture, two jobs:
-            <span class="spw-compare" data-spw-compare="light" data-spw-compare-kind="objective" data-spw-semantic-expression="compare[light]{jar.pond}">
+            <span class="spw-compare" data-spw-compare="light" data-spw-compare-kind="objective" data-spw-semantic-expression="compare[light]{jar, pond}">
                 <span class="spw-compare__axis">light</span>
                 <span class="spw-compare__rail" aria-hidden="true">
                     <i class="spw-compare__tick" data-spw-place="low"></i>
@@ -1590,7 +1590,7 @@ https://spwashi.com/curriculum/ and https://spwashi.com/about/</code></pre>
              data-spw-locality="high" data-spw-consequence="tradition" data-spw-promptability="visible"
              data-spw-collectability="high" data-spw-feature="production-season-rhythm"
              data-spw-cadence="cycle" data-spw-cadence-motion="ink.write.release.coda"
-             data-spw-semantic-expression="season[production]{ink.write.release.coda}&lt;tradition&gt;"
+             data-spw-semantic-expression="season[production]{ink; write; release; coda}&lt;tradition&gt;"
              data-spw-seed="page_recipes_recipes__production_season"
              data-spw-context-relevance="production season October Inktober Halloween November novel writing December holiday January coda recipe tradition"
              data-spw-related-routes="/play/rpg-wednesday/|/blog/|/now/|/topics/craft/|/recipes/mise-en-place/">
@@ -1608,7 +1608,7 @@ https://spwashi.com/curriculum/ and https://spwashi.com/about/</code></pre>
 
         <div class="production-season-grid" data-spw-composition-flow="grid" data-spw-pack="fill" data-spw-box-model="entry-card-grid">
             <article class="spw-panel production-season-card" data-spw-cadence="daily" data-spw-cadence-motion="ink.gather"
-                     data-spw-semantic-expression="october[ink]{mark.gather.halloween}">
+                     data-spw-semantic-expression="october[ink]{mark; gather; halloween}">
                 <p class="spec-kicker">31 / 96 days · daily 1 / 31</p>
                 <h3>October — Inktober resonance</h3>
                 <p>Make one mark each day. A mark may be ink, vector, interface annotation, still, character silhouette, or recipe diagram. Gather weekly; let Halloween become the month’s public hook.</p>
@@ -1851,7 +1851,7 @@ https://spwashi.com/curriculum/ and https://spwashi.com/about/</code></pre>
              data-spw-promptability="ambient" data-spw-collectability="medium"
              data-spw-audience="authors cooks hosts collaborators"
              data-spw-disclosure="public"
-             data-spw-semantic-expression="culture[publisher]{generous.precise.gather}&lt;scene&gt;"
+             data-spw-semantic-expression="culture[publisher]{generous, precise, gather}&lt;scene&gt;"
              data-spw-seed="page_recipes_recipes__culture_register">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#culture-register" data-spw-operator="value">*"culture_register"</a>

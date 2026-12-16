@@ -31,7 +31,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <spw-site-header current="Folios" current_href="/projects/folios/" indicator="projects" nav_items="Home:/|Projects:/projects/|Folios:/projects/folios/"></spw-site-header>
 <main id="main-content" tabindex="-1" aria-labelledby="folios-title">
-    <section class="spw-frame" id="folios-project" data-spw-kind="frame" data-spw-role="orientation" data-spw-region="path" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-semantic-expression="folio[scan]{hold.season}">
+    <section class="spw-frame" id="folios-project" data-spw-kind="frame" data-spw-role="orientation" data-spw-region="path" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-semantic-expression="folio[scan]{hold{season}}">
         <div class="frame-topline" data-spw-slot="header">
             <a class="frame-sigil" href="/projects/" data-spw-operator="ground">.folios</a>
             <span class="spec-pill">94 scanned</span>
@@ -68,7 +68,7 @@
         </ol>
     </section>
 
-    <section class="spw-frame" id="folios-time" aria-labelledby="folios-time-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="folio[time]{commit.season}">
+    <section class="spw-frame" id="folios-time" aria-labelledby="folios-time-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="folio[time]{commit[season]}">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#folios-time" data-spw-operator="ref">~time_spent</a>
             <h2 id="folios-time-title">Time spent</h2>
@@ -82,12 +82,12 @@
         <p data-spw-textual-role="note">Git measures only the shelf, the scans, and their records. The stack itself is older than the repository; the shelf calls it "a few years of wonder kept on laminated sheets," and paint time leaves no commits.</p>
     </section>
 
-    <section class="spw-frame" id="folios-taught" aria-labelledby="folios-taught-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="folio[record]{face.piece}">
+    <section class="spw-frame" id="folios-taught" aria-labelledby="folios-taught-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="folio[record]{piece[face]}">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#folios-taught" data-spw-operator="probe">?taught</a>
             <h2 id="folios-taught-title">What scanning taught</h2>
         </header>
-        <p id="projects-folios-taught" data-spw-textual-role="lede" data-spw-copy-unit="projects.folios.taught" data-spw-semantic-expression="folio[scan]{name.hold}&lt;record&gt;">Putting a held thing online meant deciding what one scan is.</p>
+        <p id="projects-folios-taught" data-spw-textual-role="lede" data-spw-copy-unit="projects.folios.taught" data-spw-semantic-expression="folio[scan]{name; hold}&lt;record&gt;">Putting a held thing online meant deciding what one scan is.</p>
         <ul class="frame-list">
             <li><strong>A face is not a piece.</strong> The record says it plainly: "A panel id names one scanned face, not a panel." Which front belongs to which back is not yet written down.</li>
             <li><strong>Every picture stands on something you could hold.</strong> The piece, its master scan, and the public sizes are three resting places, and the shelf marks its scans "scanned, not generated."</li>

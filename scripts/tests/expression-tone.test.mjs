@@ -8,8 +8,8 @@ import { expressionTone, readElementTone } from '../../public/js/semantic/expres
 
 describe('expression tone', () => {
   it('reads the mode slot as the posture', () => {
-    assert.equal(expressionTone('index[navigational]{question.route}<register>'), 'navigational');
-    assert.equal(expressionTone('voice[field_guide]{habitat.notice}'), 'field guide');
+    assert.equal(expressionTone('index[navigational]{question; route}<register>'), 'navigational');
+    assert.equal(expressionTone('voice[field_guide]{notice{habitat}}'), 'field guide');
   });
 
   it('leads with a boonhonk charge when one is written', () => {
@@ -23,7 +23,7 @@ describe('expression tone', () => {
 
   it('falls back to the authored context of a host with no expression', () => {
     assert.equal(readElementTone({ dataset: { spwContext: 'analysis' } }), 'analysis');
-    assert.equal(readElementTone({ dataset: { spwSemanticExpression: 'kernel[threshold]{context.re_enter}<revisit>', spwContext: 'reading' } }), 'threshold');
+    assert.equal(readElementTone({ dataset: { spwSemanticExpression: 'kernel[threshold]{re_enter{context}}<revisit>', spwContext: 'reading' } }), 'threshold');
     assert.equal(readElementTone(null), '');
   });
 });

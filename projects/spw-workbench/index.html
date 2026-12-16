@@ -31,7 +31,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <spw-site-header current="Spw Workbench" current_href="/projects/spw-workbench/" indicator="projects" nav_items="Home:/|Projects:/projects/|Spw Workbench:/projects/spw-workbench/"></spw-site-header>
 <main id="main-content" tabindex="-1" aria-labelledby="workbench-title">
-    <section class="spw-frame" id="workbench-project" data-spw-kind="frame" data-spw-role="orientation" data-spw-region="path" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-semantic-expression="workbench[tool]{parse.report}">
+    <section class="spw-frame" id="workbench-project" data-spw-kind="frame" data-spw-role="orientation" data-spw-region="path" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-semantic-expression="workbench[tool]{parse; report}">
         <div class="frame-topline" data-spw-slot="header">
             <a class="frame-sigil" aria-keyshortcuts="Alt+Enter" data-spw-reading-cue="When the mark moves, does your attention follow the word or its role?" data-spw-semantic-expression="remember{rain}?" href="/projects/" data-spw-operator="object">^spw_workbench</a>
             <span class="spec-pill">MIT · v0.3.0</span>
@@ -42,7 +42,7 @@
         <div class="spw-reason-strip" aria-label="How the workbench works and where to touch it">
             <div id="workbench-quest" data-spw-emphasis="primary">
                 <strong>Start across spw.quest</strong>
-                <p id="projects-workbench-quest" data-spw-copy-unit="projects.workbench.quest" data-spw-semantic-expression="quest[invitation]{mark.braces}&lt;door&gt;"><a href="https://spw.quest/">spw.quest</a> teaches the twelve marks, four brace containers, four <code>#</code>/<code>~</code> particles (<code>#&gt;</code>, <code>#:</code>, <code>#!</code>, <code>~#</code>), <code>Persona@</code> perspective holders, and the <code>/llms.txt</code> format across worked scenes that travel directly to <code>factshift.center</code> and this site.</p>
+                <p id="projects-workbench-quest" data-spw-copy-unit="projects.workbench.quest" data-spw-semantic-expression="quest[invitation]{mark{braces}}&lt;door&gt;"><a href="https://spw.quest/">spw.quest</a> teaches the twelve marks, four brace containers, four <code>#</code>/<code>~</code> particles (<code>#&gt;</code>, <code>#:</code>, <code>#!</code>, <code>~#</code>), <code>Persona@</code> perspective holders, and the <code>/llms.txt</code> format across worked scenes that travel directly to <code>factshift.center</code> and this site.</p>
             </div>
             <div data-spw-emphasis="primary">
                 <strong>One kernel, isolated physics</strong>
@@ -57,9 +57,9 @@
         <figure class="spw-svg-figure">
             <svg class="spw-svg-surface workbench-dimensions" viewBox="0 0 360 248" role="img" aria-labelledby="workbench-dimensions-title workbench-dimensions-desc">
                 <title id="workbench-dimensions-title">Syntax and runtime of one line</title>
-                <desc id="workbench-dimensions-desc">The line workbench[tool]{parse.report} as syntax, then the four packages that run a line: seed, runtime, language server, and command line.</desc>
+                <desc id="workbench-dimensions-desc">The line workbench[tool]{parse; report} as syntax, then the four packages that run a line: seed, runtime, language server, and command line.</desc>
                 <text x="8" y="22" font-size="12">syntax</text>
-                <text x="8" y="52" font-size="13">workbench<tspan class="dim-open">[</tspan>tool<tspan class="dim-close">]</tspan><tspan class="dim-open">{</tspan>parse.report<tspan class="dim-close">}</tspan></text>
+                <text x="8" y="52" font-size="13">workbench<tspan class="dim-open">[</tspan>tool<tspan class="dim-close">]</tspan><tspan class="dim-open">{</tspan>parse; report<tspan class="dim-close">}</tspan></text>
                 <text x="8" y="78" font-size="11">what is written</text>
                 <text x="8" y="112" font-size="12">runtime</text>
                 <g>
@@ -82,8 +82,8 @@
             <figcaption>Syntax is the line. Runtime is the four packages that read it. The ink and the brace color follow the settings on this site.</figcaption>
         </figure>
         <nav class="spw-card-doors" aria-label="factshift.center and spw.quest">
-            <a class="spw-card-door-canvas" href="https://factshift.center/?spw=workbench%5Btool%5D%7Bparse.report%7D" title="Opens factshift.center with this Spw laid out as a canvas">lay out on the canvas</a>
-            <a class="spw-card-door-pivot" href="https://spw.quest/pivot?line=workbench%5Btool%5D%7Bparse.report%7D" title="Opens spw.quest one change away from this line">pivot on spw.quest</a>
+            <a class="spw-card-door-canvas" href="https://factshift.center/?spw=workbench%5Btool%5D%7Bparse%3B%20report%7D" title="Opens factshift.center with this Spw laid out as a canvas">lay out on the canvas</a>
+            <a class="spw-card-door-pivot" href="https://spw.quest/pivot?line=workbench%5Btool%5D%7Bparse%3B%20report%7D" title="Opens spw.quest one change away from this line">pivot on spw.quest</a>
         </nav>
     </section>
 
@@ -95,9 +95,9 @@
         <p id="projects-workbench-direction" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.direction" data-spw-semantic-expression="kernel[separation]{seed, policy, tokens}&lt;align&gt;">As of <time datetime="2026-11-19">November 19, 2026</time>, workbench work unifies parsing, container-order reading, highlighting, and editor tooling behind one parameterized kernel—see the <a href="#workbench-backlog">agent queue</a> below.</p>
         <div class="spw-theme-bench" data-spw-theme-expression><code class="language-spw">theme@[neutral-paper]{auto}(reading)&lt;systems&gt;</code></div>
         <div class="spw-copy-variants" aria-live="polite">
-            <p data-spw-copy-lens="default" data-spw-copy-label="overview" data-spw-semantic-expression="workbench[direction]{seed.kernel}&lt;align&gt;">Consumers across <code>spwashi.com</code>, <code>spw.quest</code>, and <code>factshift.center</code> share this kernel contract while keeping domain-specific readings local.</p>
-            <p data-spw-copy-lens="glass-console workbench systems" data-spw-copy-label="workbench profile" data-spw-semantic-expression="workbench[systems.console]{eventPolicy.tokenSpans}&lt;seed&gt;">For systems and Glass Console profiles: <code>eventPolicy: 'diagnostics'</code> skips trace generator allocations while <code>tokenSpans()</code> drives every browser highlighter from kernel tokens.</p>
-            <p data-spw-copy-lens="electric-studio studio craft" data-spw-copy-label="studio profile" data-spw-semantic-expression="workbench[studio.craft]{persona.scene}&lt;prose&gt;">For Studio and editorial readers: <code>Persona@</code> perspectives, <code>&lt;prose&gt;</code> beats, and inline scene notation parse into inspectable structure shared across creative tools.</p>
+            <p data-spw-copy-lens="default" data-spw-copy-label="overview" data-spw-semantic-expression="workbench[direction]{seed{kernel}}&lt;align&gt;">Consumers across <code>spwashi.com</code>, <code>spw.quest</code>, and <code>factshift.center</code> share this kernel contract while keeping domain-specific readings local.</p>
+            <p data-spw-copy-lens="glass-console workbench systems" data-spw-copy-label="workbench profile" data-spw-semantic-expression="workbench[console](systems){eventPolicy.tokenSpans}&lt;seed&gt;">For systems and Glass Console profiles: <code>eventPolicy: 'diagnostics'</code> skips trace generator allocations while <code>tokenSpans()</code> drives every browser highlighter from kernel tokens.</p>
+            <p data-spw-copy-lens="electric-studio studio craft" data-spw-copy-label="studio profile" data-spw-semantic-expression="workbench[craft](studio){persona, scene}&lt;prose&gt;">For Studio and editorial readers: <code>Persona@</code> perspectives, <code>&lt;prose&gt;</code> beats, and inline scene notation parse into inspectable structure shared across creative tools.</p>
         </div>
         <article class="spw-panel" id="operator-reflection">
             <h3>Can a question inspect itself?</h3>
@@ -125,11 +125,11 @@
                 <h3>Kernel tokens for every highlighter</h3>
                 <p>Browser syntax highlighting in <code>spw-code.js</code> and the literal parser now paints directly from kernel tokens via <code>tokenSpans()</code>, retiring duplicate regex scanners that drifted on <code>#!</code> intent tags, compound prefixes (<code>~^light</code>), quoted headings (<code>^seed["Title"]</code>), and postfix <code>Persona@</code> perspectives.</p>
             </article>
-            <article class="spw-panel" data-spw-semantic-expression="workbench[physics]{seed.host}&lt;runtime&gt;">
+            <article class="spw-panel" data-spw-semantic-expression="workbench[physics]{seed{host}}&lt;runtime&gt;">
                 <h3>Seed purity vs. host physics</h3>
                 <p>Structural coupling (token spans, brace pairs, container depth) stays immutable inside <code>Seed</code> records, while charges, resonance, lens focus, and spoken/earcon renderers stay in external host profiles across <code>spwashi.com</code>, <code>spw.quest</code>, and <code>factshift.center</code>.</p>
             </article>
-            <article class="spw-panel" data-spw-semantic-expression="workbench[context]{digraph.combinator}&lt;workbench&gt;">
+            <article class="spw-panel" data-spw-semantic-expression="workbench[context]{combinator[digraph]}&lt;workbench&gt;">
                 <h3>Scoped contexts &amp; uniform braces</h3>
                 <p>Next architectural targets replace file-wide rewinds and per-sigil special cases with container-scoped parsing contexts, stack-aware digraph handling (extending <code>))</code> to <code>&gt;&gt;</code>, <code>&lt;&lt;</code>, <code>((</code>, and comparisons), and one prefix/postfix combinator algebra.</p>
             </article>
@@ -320,7 +320,7 @@
         </nav>
     </section>
 
-    <section class="spw-frame" id="workbench-time" aria-labelledby="workbench-time-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[time]{commit.day}">
+    <section class="spw-frame" id="workbench-time" aria-labelledby="workbench-time-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[time]{commit[day]}">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-time" data-spw-operator="stream">*time_spent</a>
             <h2 id="workbench-time-title">Time spent</h2>
@@ -336,7 +336,7 @@
         <p data-spw-textual-role="note">Read off the submodule's git history at pinned commit <code>bcf0da18</code> on <time datetime="2026-11-17">2026-11-17</time>. An active day is a date with at least one commit. The mount has since moved to <code>0ecd2af8</code>; this chart was not recounted.</p>
     </section>
 
-    <section class="spw-frame" id="workbench-lineage" aria-labelledby="workbench-lineage-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[lineage]{parser.return}">
+    <section class="spw-frame" id="workbench-lineage" aria-labelledby="workbench-lineage-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[lineage]{parser ~> return}">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-lineage" data-spw-operator="ref">~lineage</a>
             <h2 id="workbench-lineage-title">What came before</h2>
