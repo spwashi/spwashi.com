@@ -1,42 +1,33 @@
 import postcss from 'postcss';
-import ts from '@typescript/typescript6';
 import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 import { parseTagAttributes } from '../typed/sitemap/helpers.mjs';
+import { memberName, parseScript, stringValue, walk } from '../lib/js-syntax.mjs';
 
 const attribute = /^(?:data|aria)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const attributeText = /(?:data|aria)-[a-z0-9]+(?:-[a-z0-9]+)*/g;
 
 function datasetName(node) {
-  if (!ts.isPropertyAccessExpression(node) && !ts.isElementAccessExpression(node)) return;
-  const { expression } = node;
-  if (!ts.isPropertyAccessExpression(expression) || expression.name.text !== 'dataset') return;
-  const key = ts.isPropertyAccessExpression(node) ? node.name.text : literal(node.argumentExpression);
+  if (node.type !== 'MemberExpression' || memberName(node.object) !== 'dataset') return;
+  const key = node.computed ? stringValue(node.property) : node.property.name;
   if (key && /^[a-z][a-zA-Z0-9]*$/.test(key)) return 'data-' + key.replace(/[A-Z]/g, char => '-' + char.toLowerCase());
 }
 
-function literal(node) {
-  return node && ts.isStringLiteralLike(node) ? node.text : undefined;
-}
-
 function scriptEvidence(path, source, add) {
-  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
-  function visit(node) {
-    const line = () => tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1;
+  const { program, lineAt } = parseScript(path, source);
+  walk(program, (node, parent) => {
+    const line = () => lineAt(node.start);
     const name = datasetName(node);
     if (name) {
-      const parent = node.parent;
-      const assignment = ts.isBinaryExpression(parent) && parent.left === node
-        && parent.operatorToken.kind >= ts.SyntaxKind.FirstAssignment
-        && parent.operatorToken.kind <= ts.SyntaxKind.LastAssignment;
-      const write = assignment || ts.isDeleteExpression(parent);
-      add(name, line(), 'js', write ? 'dataset write' : 'dataset read', assignment ? literal(parent.right) : undefined, write);
+      const assignment = parent?.type === 'AssignmentExpression' && parent.left === node;
+      const write = assignment || (parent?.type === 'UnaryExpression' && parent.operator === 'delete');
+      add(name, line(), 'js', write ? 'dataset write' : 'dataset read', assignment ? stringValue(parent.right) : undefined, write);
     }
-    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
-      const method = node.expression.name.text;
-      const argument = literal(node.arguments[0]);
+    const method = node.type === 'CallExpression' ? memberName(node.callee) : undefined;
+    if (method) {
+      const argument = stringValue(node.arguments[0]);
       if (argument !== undefined) {
         if (['setAttribute', 'removeAttribute', 'toggleAttribute', 'getAttribute', 'hasAttribute'].includes(method)) {
-          add(argument, line(), 'js', method, method === 'setAttribute' ? literal(node.arguments[1]) : undefined,
+          add(argument, line(), 'js', method, method === 'setAttribute' ? stringValue(node.arguments[1]) : undefined,
             ['setAttribute', 'removeAttribute', 'toggleAttribute'].includes(method));
         }
         if (['matches', 'closest', 'querySelector', 'querySelectorAll'].includes(method)) {
@@ -44,9 +35,7 @@ function scriptEvidence(path, source, add) {
         }
       }
     }
-    ts.forEachChild(node, visit);
-  }
-  visit(tree);
+  });
 }
 
 function selectors(source, add) {

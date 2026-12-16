@@ -1,6 +1,6 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import ts from '@typescript/typescript6';
+import { parseSync } from 'rolldown/utils';
 
 import { isErrnoCode } from '../shared/build-topology.mjs';
 
@@ -39,27 +39,60 @@ export type BrowserModuleImport = {
   line: number;
 };
 
+type SyntaxNode = { type: string; start: number; end: number; [key: string]: unknown };
+
+const isNode = (value: unknown): value is SyntaxNode => typeof (value as SyntaxNode | null)?.type === 'string';
+
+function eachNode(node: SyntaxNode, visit: (node: SyntaxNode) => void): void {
+  visit(node);
+  for (const [key, value] of Object.entries(node)) {
+    if (key === 'parent') continue;
+    if (Array.isArray(value)) value.filter(isNode).forEach((child) => eachNode(child, visit));
+    else if (isNode(value)) eachNode(value, visit);
+  }
+}
+
+/** A string literal, or a template with no substitutions: the text it spells. */
+function literalText(node: SyntaxNode): string | null {
+  if (node.type === 'Literal' && typeof node.value === 'string') return node.value;
+  if (node.type === 'TemplateLiteral' && (node.expressions as unknown[]).length === 0) {
+    const [quasi] = node.quasis as { value: { cooked: string | null } }[];
+    return quasi?.value.cooked ?? null;
+  }
+  return null;
+}
+
+/**
+ * Every module specifier a browser file names, with its line. Rolldown's
+ * parser (oxc) reads the file; TypeScript 7 no longer parses one in-process.
+ */
 export function parseBrowserModuleImports(source: string, filename = 'module.js'): BrowserModuleImport[] {
-  const syntax = ts.createSourceFile(filename, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
-  const imports: BrowserModuleImport[] = [];
-  const record = (expression: ts.Expression, kind: BrowserModuleImport['kind']) => {
+  const { program } = parseSync(filename, source, { lang: 'js', sourceType: 'module' });
+  const lineStarts = [0];
+  for (let i = source.indexOf('\n'); i !== -1; i = source.indexOf('\n', i + 1)) lineStarts.push(i + 1);
+  const lineOf = (offset: number): number => {
+    let line = 0;
+    while (line + 1 < lineStarts.length && lineStarts[line + 1] <= offset) line += 1;
+    return line + 1;
+  };
+  const imports: (BrowserModuleImport & { start: number })[] = [];
+  const record = (expression: SyntaxNode, kind: BrowserModuleImport['kind']) => {
     imports.push({
       kind,
-      specifier: ts.isStringLiteralLike(expression) ? expression.text : null,
-      expression: expression.getText(syntax),
-      line: syntax.getLineAndCharacterOfPosition(expression.getStart(syntax)).line + 1,
+      specifier: literalText(expression),
+      expression: source.slice(expression.start, expression.end),
+      line: lineOf(expression.start),
+      start: expression.start,
     });
   };
-  const visit = (node: ts.Node): void => {
-    if (ts.isImportDeclaration(node)) record(node.moduleSpecifier, 'import');
-    if (ts.isExportDeclaration(node) && node.moduleSpecifier) record(node.moduleSpecifier, 'export');
-    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments[0]) {
-      record(node.arguments[0], 'dynamic');
+  eachNode(program as unknown as SyntaxNode, (node) => {
+    if (node.type === 'ImportDeclaration') record(node.source as SyntaxNode, 'import');
+    if ((node.type === 'ExportNamedDeclaration' || node.type === 'ExportAllDeclaration') && isNode(node.source)) {
+      record(node.source, 'export');
     }
-    ts.forEachChild(node, visit);
-  };
-  visit(syntax);
-  return imports;
+    if (node.type === 'ImportExpression') record(node.source as SyntaxNode, 'dynamic');
+  });
+  return imports.sort((a, b) => a.start - b.start).map(({ start: _start, ...entry }) => entry);
 }
 
 async function filesUnder(directory: string, extension: string, prefix = ''): Promise<string[]> {

@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import ts from '@typescript/typescript6';
 import { collectRuntimeBindingFindings } from '../typed/runtime-contracts/bindings.mjs';
 
-const reuse = {};
+const TSC = new URL('../../node_modules/typescript/bin/tsc', import.meta.url).pathname;
 
 async function fixture(t, files, options = {}) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'spw-bindings-'));
@@ -34,7 +35,7 @@ test('binding gate checks suggestions, unexported names, and every literal impor
       console.log(gretingName, greetng, hidden, greting, greeting);
       import('./absent-lazy.js');`,
   });
-  const findings = collectRuntimeBindingFindings(project, reuse);
+  const findings = collectRuntimeBindingFindings(project);
   assert.ok(findings.some((item) => item.code === 2459));
   assert.ok(findings.some((item) => item.code === 2724));
   assert.ok(findings.some((item) => item.code === 2304));
@@ -46,19 +47,19 @@ test('binding gate checks suggestions, unexported names, and every literal impor
 
 test('binding gate fails malformed source and configuration', async (t) => {
   const project = await fixture(t, { 'source.js': 'export const = ;' });
-  assert.ok(collectRuntimeBindingFindings(project, reuse).some((item) => item.code < 2000));
+  assert.ok(collectRuntimeBindingFindings(project).some((item) => item.code < 2000));
   await writeFile(project, '{ "compilerOptions": { "module": "not-a-module-kind" } }');
-  assert.ok(collectRuntimeBindingFindings(project, reuse).some((item) => item.code === 6046));
+  assert.ok(collectRuntimeBindingFindings(project).some((item) => item.code === 6046));
   await writeFile(project, '{');
-  assert.ok(collectRuntimeBindingFindings(project, reuse).length > 0);
-  assert.ok(collectRuntimeBindingFindings(`${project}.missing`, reuse).length > 0);
+  assert.ok(collectRuntimeBindingFindings(project).length > 0);
+  assert.ok(collectRuntimeBindingFindings(`${project}.missing`).length > 0);
 });
 
 test('binding gate leaves ordinary JS inference errors to the type audit', async (t) => {
   const project = await fixture(t, {
     'source.js': '/** @param {string} value */ export function length(value) { return value.length; } length(123);',
   });
-  assert.deepEqual(collectRuntimeBindingFindings(project, reuse), []);
+  assert.deepEqual(collectRuntimeBindingFindings(project), []);
 });
 
 test('inherited compile policy preserves generated output when a source has type errors', async (t) => {
@@ -70,12 +71,9 @@ test('inherited compile policy preserves generated output when a source has type
     compilerOptions: { noEmit: false, outDir: './output', types: [], skipLibCheck: true },
     include: ['source.ts'],
   }));
-  const config = ts.readConfigFile(project, ts.sys.readFile);
-  const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, root);
-  const program = ts.createProgram(parsed.fileNames, parsed.options);
-  const writes = [];
-  const result = program.emit(undefined, (file) => writes.push(file));
-  assert.equal(result.emitSkipped, true);
-  assert.ok(result.diagnostics.some((item) => item.code === 2322));
-  assert.deepEqual(writes, []);
+  // The build compiles with the tsc binary, so the policy is checked there.
+  const run = spawnSync(process.execPath, [TSC, '-p', project, '--pretty', 'false'], { encoding: 'utf8' });
+  assert.notEqual(run.status, 0);
+  assert.match(run.stdout, /error TS2322:/);
+  assert.equal(existsSync(path.join(root, 'output')), false);
 });

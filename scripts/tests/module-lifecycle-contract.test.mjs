@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import ts from '@typescript/typescript6';
+import { API } from 'typescript/unstable/sync';
 
 import { createModuleExport } from '../../public/js/runtime/catalog/export-contract.js';
 import { createModuleLoader } from '../../public/js/runtime/orchestration/loader.js';
@@ -11,10 +13,10 @@ import { createRegistry } from '../../public/js/kernel/module-registry.js';
 import { readRuntimePolicy } from '../../public/js/runtime/orchestration/policy.js';
 
 test('TypeScript validates portable mount arity and asynchronous cleanup handles', () => {
-  const fixturePath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'module-lifecycle-types.fixture.ts');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const source = `
-    import type { SpwModuleDef, SpwModuleExport, SpwModuleMountResult } from '../../types/module-catalog';
-    import { createRegistry } from '../../public/ts/module-registry.js';
+    import type { SpwModuleDef, SpwModuleExport, SpwModuleMountResult } from '${path.join(root, 'types/module-catalog')}';
+    import { createRegistry } from '${path.join(root, 'public/ts/module-registry.js')}';
 
     const registry = createRegistry<{ id: string; count: number }>();
     registry.set('one', { id: 'one', count: 1 });
@@ -54,27 +56,41 @@ test('TypeScript validates portable mount arity and asynchronous cleanup handles
     const invalidVisual: SpwModuleDef['visual'] = 'ornamental';
     void [portable, cleanup, catalog, invalid, invalidHandle];
   `;
-  const options = {
-    strict: true,
-    noEmit: true,
-    skipLibCheck: false,
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler,
-    types: [],
-  };
-  const host = ts.createCompilerHost(options);
-  const getSourceFile = host.getSourceFile.bind(host);
-  host.getSourceFile = (filename, languageVersion, ...rest) => filename === fixturePath
-    ? ts.createSourceFile(filename, source, languageVersion, true)
-    : getSourceFile(filename, languageVersion, ...rest);
-  const program = ts.createProgram([fixturePath], options, host);
-  const diagnostics = ts.getPreEmitDiagnostics(program);
-  assert.equal(diagnostics.length, 0, ts.formatDiagnosticsWithColorAndContext(diagnostics, {
-    getCanonicalFileName: (filename) => filename,
-    getCurrentDirectory: () => process.cwd(),
-    getNewLine: () => '\n',
+  // TypeScript 7 reads files from disk, so the fixture is written to a scratch project.
+  const scratch = mkdtempSync(path.join(os.tmpdir(), 'spw-lifecycle-'));
+  const fixturePath = path.join(scratch, 'module-lifecycle-types.fixture.ts');
+  const config = path.join(scratch, 'tsconfig.json');
+  writeFileSync(fixturePath, source);
+  writeFileSync(config, JSON.stringify({
+    compilerOptions: {
+      strict: true,
+      noEmit: true,
+      skipLibCheck: false,
+      target: 'ES2022',
+      module: 'ESNext',
+      moduleResolution: 'Bundler',
+      types: [],
+    },
+    files: [fixturePath],
   }));
+  const api = new API({ cwd: scratch });
+  let diagnostics;
+  try {
+    const program = api.updateSnapshot({ openProjects: [config] }).getProject(config).program;
+    diagnostics = [
+      ...program.getConfigFileParsingDiagnostics(),
+      ...program.getProgramDiagnostics(),
+      ...program.getGlobalDiagnostics(),
+      ...program.getSyntacticDiagnostics(),
+      ...program.getSemanticDiagnostics(),
+    ];
+  } finally {
+    api.close();
+    rmSync(scratch, { recursive: true, force: true });
+  }
+  assert.equal(diagnostics.length, 0, diagnostics
+    .map((item) => `${item.fileName ? path.basename(item.fileName) : 'config'}@${item.pos} TS${item.code} ${item.text}`)
+    .join('\n'));
 });
 
 function createHarness(definition, roots = []) {

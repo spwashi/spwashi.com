@@ -4,7 +4,7 @@
  * the gate too; diagnostic text and the compiler process exit are not a schema.
  *
  * Unchanged public JS is skipped by the same input stamp used for compile.
- * tsconfig.public.json is incremental; the collector writes that buildinfo.
+ * TypeScript 7's API keeps no buildinfo, so the stamp is the only cache.
  */
 import { promises as fs } from 'node:fs';
 import path from 'node:path';

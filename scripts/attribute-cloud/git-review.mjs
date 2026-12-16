@@ -4,7 +4,7 @@ import { lstat, readFile, realpath } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { promisify } from 'node:util';
 import { findStartTags, parseTagAttributes } from '../typed/sitemap/helpers.mjs';
-import ts from '@typescript/typescript6';
+import { moduleReferences } from '../lib/js-syntax.mjs';
 import { isServedPath } from '../typed/shared/build-topology.mjs';
 
 const run = promisify(execFile);
@@ -100,7 +100,7 @@ function declaredReferences(text, path) {
     for (const match of text.matchAll(/^\s*@[\w.-]+\s*:\s*~["`]([^"`]+)["`]/gm)) references.add(match[1]);
   }
   if (/\.(?:js|mjs|ts)$/.test(path)) {
-    for (const item of ts.preProcessFile(text, true, true).importedFiles) references.add(item.fileName);
+    for (const specifier of moduleReferences(path, text)) references.add(specifier);
   }
   return [...references].map(target => ({ target }));
 }

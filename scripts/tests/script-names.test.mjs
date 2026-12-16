@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { API } from 'typescript/unstable/sync';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ts = createRequire(import.meta.url)('@typescript/typescript6');
 
 // Node's globals that the browser library does not declare.
 const NODE_GLOBALS = new Set([
@@ -27,27 +28,39 @@ test('every name a script module uses is declared, imported, or a global, so a s
     .split('\n')
     .filter((file) => file && !/^scripts\/(?:typed|tests)\//.test(file));
   assert.ok(files.length > 100, `expected the script modules, found ${files.length}`);
-  const program = ts.createProgram(files.map((file) => path.join(ROOT, file)), {
-    allowJs: true,
-    checkJs: true,
-    noEmit: true,
-    noResolve: true,
-    skipLibCheck: true,
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.ESNext,
-    lib: ['lib.es2022.d.ts', 'lib.dom.d.ts'],
-    types: [],
-  });
+  const scratch = mkdtempSync(path.join(os.tmpdir(), 'spw-script-names-'));
+  const config = path.join(scratch, 'tsconfig.json');
+  writeFileSync(config, JSON.stringify({
+    compilerOptions: {
+      allowJs: true,
+      checkJs: true,
+      noEmit: true,
+      noResolve: true,
+      skipLibCheck: true,
+      target: 'ES2022',
+      module: 'ESNext',
+      lib: ['ES2022', 'DOM'],
+      types: [],
+    },
+    files: files.map((file) => path.join(ROOT, file)),
+  }));
   const undeclared = [];
-  for (const file of files) {
-    const source = program.getSourceFile(path.join(ROOT, file));
-    for (const diagnostic of program.getSemanticDiagnostics(source)) {
-      if (!UNDECLARED.has(diagnostic.code)) continue;
-      const name = source.text.slice(diagnostic.start, diagnostic.start + diagnostic.length);
-      if (NODE_GLOBALS.has(name)) continue;
-      const { line } = source.getLineAndCharacterOfPosition(diagnostic.start);
-      undeclared.push(`${file}:${line + 1} ${name}`);
+  const api = new API({ cwd: ROOT });
+  try {
+    const program = api.updateSnapshot({ openProjects: [config] }).getProject(config).program;
+    for (const file of files) {
+      const text = readFileSync(path.join(ROOT, file), 'utf8');
+      for (const diagnostic of program.getSemanticDiagnostics(path.join(ROOT, file))) {
+        if (!UNDECLARED.has(diagnostic.code)) continue;
+        const name = text.slice(diagnostic.pos, diagnostic.end);
+        if (NODE_GLOBALS.has(name)) continue;
+        const line = text.slice(0, diagnostic.pos).split('\n').length;
+        undeclared.push(`${file}:${line} ${name}`);
+      }
     }
+  } finally {
+    api.close();
+    rmSync(scratch, { recursive: true, force: true });
   }
   assert.deepEqual(undeclared, [], 'names nothing declares or imports: import them where they are defined');
 });
