@@ -3,6 +3,9 @@ import { investigations } from './investigations.js';
 import { openWorkbench } from './workbench.js';
 import { openGitView } from './git-view.js';
 import { arrange, familySizes, stemOf, usageOf } from './families.js';
+import { operatorLens, operatorTypes } from './operator-lens.js';
+// The site's own operator colors: chips inside a .spw-source wear them through data-op.
+import '../../public/css/components/spw-source.css';
 (() => {
   const $ = id => document.getElementById(id);
   const labels = {js:'JS / TS', html:'HTML', css:'CSS', spw:'.spw'};
@@ -30,8 +33,32 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
     }
     rebuild();
   }
+  const lenses = new Map();
+  const lensOf = name => {
+    if (!lenses.has(name)) lenses.set(name, operatorLens(index.get(name)));
+    return lenses.get(name);
+  };
+  function operatorChip(operator, count) {
+    const chip = element('span', undefined, 'op-chip spw-role-operator');
+    chip.dataset.op = operator.type;
+    chip.title = `${operator.label}: ${operator.interaction}`;
+    chip.append(element('b', operator.prefix), ` ${operator.label}`);
+    if (count !== undefined) chip.append(element('small', ` ×${count.toLocaleString()}`));
+    return chip;
+  }
+  function updateOperatorOptions() {
+    const select = $('operator');
+    const previous = select.value;
+    const present = new Set();
+    for (const name of index.keys()) for (const { operator } of lensOf(name) || []) present.add(operator.type);
+    select.replaceChildren(new Option('Any values', ''), new Option('Values name an operator', '*'),
+      ...operatorTypes.filter(operator => present.has(operator.type))
+        .map(operator => new Option(`${operator.prefix} ${operator.label}`, operator.type)));
+    if ([...select.options].some(option => option.value === previous)) select.value = previous;
+  }
   function rebuild() {
     index = new Map();
+    lenses.clear();
     const sources = new Map([...workspaceFiles, ...files]);
     for (const [path, source] of sources) {
       if (Array.isArray(source)) {
@@ -54,6 +81,7 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
       });
     }
     workspaceStatus = '';
+    updateOperatorOptions();
     render();
   }
   async function refreshWorkspace() {
@@ -534,8 +562,14 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
     $('worker-next').textContent = unit?.next || 'The local check reads worker configs, carries, and tests.';
     scopedIndex = new Map([...index].map(([name, refs]) => [name, scopeEvidence(refs, focus, unit)]).filter(([, refs]) => refs.length));
     const usageFilter = $('usage').value;
+    const operatorFilter = $('operator').value;
+    const carries = name => {
+      if (!operatorFilter) return true;
+      const lens = lensOf(name);
+      return Boolean(lens) && (operatorFilter === '*' || lens.some(({ operator }) => operator.type === operatorFilter));
+    };
     // Usage counts the whole workspace: a focus can leave out the file that sets what it reads.
-    const matches = [...scopedIndex].filter(([name]) => name.includes(query) && (!usageFilter || usageOf(index.get(name)) === usageFilter))
+    const matches = [...scopedIndex].filter(([name]) => name.includes(query) && (!usageFilter || usageOf(index.get(name)) === usageFilter) && carries(name))
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
     const max = Number($('limit').value);
     const entries = matches.slice(0, max);
@@ -544,7 +578,10 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
       if (current) entries.splice(max - 1, 1, current);
       else if (!workspaceStatus) selected = '';
     }
-    const usageNote = { unset: ' with no setter found', unread: ' with no reader found' }[usageFilter] || '';
+    const operatorLabel = operatorTypes.find(operator => operator.type === operatorFilter)?.label;
+    const operatorNote = operatorFilter === '*' ? ' whose values name an operator'
+      : operatorLabel ? ` whose values name the ${operatorLabel} operator` : '';
+    const usageNote = ({ unset: ' with no setter found', unread: ' with no reader found' }[usageFilter] || '') + operatorNote;
     $('status').textContent = workspaceStatus || `${entries.length} shown · ${matches.length}${usageNote} of ${scopedIndex.size} attributes in this focus · ${index.size} workspace total`;
     const sizes = familySizes(scopedIndex.keys());
     const heaviest = Math.max(1, ...entries.map(([, refs]) => refs.length));
@@ -555,8 +592,8 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
       sourceFilter = entries[0][1].some(ref => ref.write) ? 'write' : 'all';
       evidenceLimit = 24;
     }
-    if (!entries.length) cloud.append(element('p', workspaceStatus || (usageFilter
-      ? 'No attribute in this scope matches that usage.' : 'No matching attribute evidence in this scope.')));
+    if (!entries.length) cloud.append(element('p', workspaceStatus || (usageFilter || operatorFilter
+      ? 'No attribute in this scope matches those filters.' : 'No matching attribute evidence in this scope.')));
     // A family heading belongs to the scope, not to the screen: an attribute keeps its family
     // whatever the search or Show limit leaves visible.
     for (const [family, group] of arrange(entries, sizes)) {
@@ -603,6 +640,17 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
           marks.append(element('span', `${label} ${count.toLocaleString()}`, type));
         }
         button.append(composition, marks);
+        const lens = lensOf(name);
+        if (lens) {
+          const sigils = element('span', undefined, 'op-sigils spw-source');
+          sigils.setAttribute('aria-label', 'Values name ' + lens.map(({ operator }) => operator.label).join(', '));
+          for (const { operator } of lens.slice(0, 6)) {
+            const sigil = element('span', operator.prefix, 'spw-role-operator');
+            sigil.dataset.op = operator.type;
+            sigils.append(sigil);
+          }
+          button.append(sigils);
+        }
         const usage = usageOf(index.get(name));
         if (usage) button.append(element('span', usage === 'unset' ? 'no setter found' : 'no reader found', 'usage-flag'));
         parent.append(button);
@@ -631,6 +679,13 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
     if (usage) header.append(element('p', usage === 'unset'
       ? 'No setter found: CSS or scripts read it, but no markup carries it and no script sets it by name. A name built at run time would not show here.'
       : 'No reader found: markup or scripts set it, but no CSS selector or script looks for it by name. A name built at run time would not show here.', 'usage-note'));
+    const lens = lensOf(selected);
+    if (lens) {
+      const chips = element('p', undefined, 'op-chips spw-source');
+      chips.append(element('span', 'Values name these operators · ', 'op-chips-label'));
+      for (const { operator, count } of lens) chips.append(operatorChip(operator, count));
+      header.append(chips);
+    }
     const values = new Map();
     for (const { value } of refs) {
       if (value !== undefined && value.length <= 80) values.set(value, (values.get(value) || 0) + 1);
@@ -708,6 +763,7 @@ import { arrange, familySizes, stemOf, usageOf } from './families.js';
   });
   $('limit').addEventListener('change', render);
   $('usage').addEventListener('change', render);
+  $('operator').addEventListener('change', render);
 })();
 
 const questExample = document.querySelector('#quest-occurrence');
