@@ -116,7 +116,7 @@ export function resolveLensRovingIndex(count, currentIndex, key) {
 }
 
 /* The seat expression keeps the authored subject (`about` in
-   `about[reading]{open.sit}`) and swaps the seat; a switch with no authored
+   `about[reading]{sit[open]}`) and swaps the seat; a switch with no authored
    expression takes its frame's id. */
 export function resolveLensSeatSubject(expression = '', fallback = 'lens') {
   return String(expression || '').trim().match(/^([A-Za-z_][\w-]*)/)?.[1] || fallback || 'lens';

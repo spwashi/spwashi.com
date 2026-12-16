@@ -96,7 +96,7 @@
         aria-labelledby="home-title"
         aria-describedby="home-frame-note"
         data-spw-region="hook"
-        data-spw-semantic-expression="#&gt;home_frame{ software, art, spw }&lt;atlas&gt;"
+        data-spw-semantic-expression="#&gt;home_frame{ software, art, spw }&lt;atlas&gt;" data-spw-operator="frame"
         data-spw-region-purpose="public-spine"
         data-spw-region-role="entry-spine"
         data-spw-form="brace"
@@ -216,11 +216,11 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                 </form>
                 <p class="hook-invitation">What kind of snack would you be? <a href="/tools/character-sheet/#builder-form">Turn a few answers into a character and prompt &rarr;</a></p>
                 <p class="hook-invitation">Find a piece on the <a href="/design/folios/#collect-a-folio">folio worktable</a> · ask about a laminated folio, with guide prices around $8–$14. Or start a <a href="/services/creator/#pfp-drops">profile picture, banner, or visual direction</a>.</p>
-                <p class="home-hero-note" id="home-note" data-spw-textual-role="note" data-spw-copy-unit="home.hook.note" data-spw-semantic-expression="~prompt{ inspect; prime; rehearse }&lt;workbench&gt;">
+                <p class="home-hero-note" id="home-note" data-spw-textual-role="note" data-spw-copy-unit="home.hook.note" data-spw-semantic-expression="~prompt{ inspect; prime; rehearse }&lt;workbench&gt;" data-spw-operator="potential">
                     <span id="home-note-terms" data-spw-copy-unit="home.hook.note.terms">Underlined terms are <a href="#living-concepts" class="spw-living-term" data-spw-living-term data-spw-concept="living-concepts" data-spw-cauldron-candidate="true">living concepts</a> — tap to inspect, press-and-hold to carry between rooms.</span>
                     <span id="home-note-atlas" data-spw-copy-unit="home.hook.note.atlas"><a href="#living-concepts">Jump to the atlas</a>.</span>
                 </p>
-                <p class="home-live-note home-production-note" id="home-live-note" data-spw-textual-role="note" data-spw-copy-unit="home.hook.live" data-spw-semantic-expression="(studio)now{ canvas, folios, story }&lt;practice&gt;">
+                <p class="home-live-note home-production-note" id="home-live-note" data-spw-textual-role="note" data-spw-copy-unit="home.hook.live" data-spw-semantic-expression="(studio)now{ canvas, folios, story }&lt;practice&gt;" data-spw-operator="scene">
                     <span id="home-live-season" data-spw-copy-unit="home.hook.live.season">In the studio · <time datetime="2026-12-13">December 13</time> close:</span>
                     <span id="home-live-close" data-spw-copy-unit="home.hook.live.close">Forty-eight entry handles now fold into <code>?{…}</code> reflection previews, the footer opens directly on the live Spw register, eight topics gained fresh Spw seeds and slot pivots, and <a href="https://factshift.center/">factshift.center</a> turns lines under selectable physics.</span>
                     <span id="home-live-now" data-spw-copy-unit="home.hook.live.now"><a href="/now/#since-the-close">Read the December 13 close →</a></span>
@@ -256,7 +256,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                             <span>Give parts of the atlas more emphasis. Other cards stay visible unless you hide them.</span>
                             <button class="spw-chip spw-lens-filter-toggle" type="button" hidden data-spw-lens-filter-toggle data-spw-operator="probe" aria-pressed="false" title="Hide other cards that do not match this lens. The choice stays with you.">Hide other cards</button>
                         </div>
-                        <div class="mode-switch" role="group" aria-label="Choose a working view" data-spw-operator="mode" data-spw-kind="lens" data-spw-lens-track="grid" data-spw-lens-chrome="silent operator" data-spw-semantic-expression="home[reading]{open.sit}">
+                        <div class="mode-switch" role="group" aria-label="Choose a working view" data-spw-operator="mode" data-spw-kind="lens" data-spw-lens-track="grid" data-spw-lens-chrome="silent operator" data-spw-semantic-expression="home[reading]{sit[open]}">
                             <button class="frame-sigil" type="button" data-mode-group="home-lens" data-set-mode="reading" data-spw-accent-anchor="craft" aria-controls="home-lens-reading" aria-pressed="true" data-spw-operator="ground"><span>Study</span><span class="home-working-view__token">.reading</span></button>
                             <button class="frame-sigil" type="button" data-mode-group="home-lens" data-set-mode="systems" data-spw-accent-anchor="software" aria-controls="home-lens-systems" aria-pressed="false" data-spw-operator="integration"><span>Build</span><span class="home-working-view__token">^systems</span></button>
                             <button class="frame-sigil" type="button" data-mode-group="home-lens" data-set-mode="play" data-spw-accent-anchor="rpg-wednesday" aria-controls="home-lens-play" aria-pressed="false" data-spw-operator="potential"><span>Play</span><span class="home-working-view__token">~play</span></button>
@@ -265,7 +265,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                     <div class="mode-panels" data-spw-feature="home-perspective-panels" data-spw-pack-region="body" aria-live="polite">
                         <section class="mode-panel" id="home-lens-reading" data-mode-group="home-lens" data-mode-panel="reading" data-spw-role="orientation" data-spw-kind="lens">
-                            <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="home.perspective.reading" data-spw-semantic-expression="(reading)craft{ notes, essays, kitchen }">
+                            <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="home.perspective.reading" data-spw-semantic-expression="(reading)craft{ notes, essays, kitchen }" data-spw-operator="scene">
                                 <span class="spw-living-term" data-spw-living-term data-spw-concept="reading">.reading</span>: Field notes, essays, and studio traditions built to be revisited — centering <a href="#card-entry-components">component architecture</a> and <a href="#card-entry-recipes">the test kitchen</a>.
                             </p>
                             <p class="hook-sub">
@@ -274,7 +274,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                             <p class="home-seat-line" data-spw-operator="ground" aria-label="This seat as one Spw line: the seat, what it holds, where it leads"><code><span class="home-seat-line__subject">home</span><span class="home-seat-line__mode" title="the seat you chose">[reading]</span><span class="home-seat-line__body" title="what this seat holds; words you hold on other pages join it here">{<span class="home-seat-line__held">craft</span>}</span><a class="home-seat-line__next" href="/topics/craft/" title="where this seat leads">&lt;entry&gt;</a></code></p>
                         </section>
                         <section class="mode-panel" id="home-lens-systems" data-mode-group="home-lens" data-mode-panel="systems" data-spw-role="schema" data-spw-kind="lens" hidden>
-                            <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="home.perspective.systems" data-spw-semantic-expression="^systems{ grammar, parsers, components }&lt;inspect&gt;">
+                            <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="home.perspective.systems" data-spw-semantic-expression="^systems{ grammar, parsers, components }&lt;inspect&gt;" data-spw-operator="integration">
                                 <span class="spw-living-term" data-spw-living-term data-spw-concept="systems">^systems</span>: Name the slots, name the states, change one behavior. Grammar you can run, anatomy you can audit — the <a href="#card-entry-components">component stack</a>.
                             </p>
                             <p class="hook-sub">
@@ -283,7 +283,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                             <p class="home-seat-line" data-spw-operator="integration" aria-label="This seat as one Spw line: the seat, what it holds, where it leads"><code><span class="home-seat-line__subject">home</span><span class="home-seat-line__mode" title="the seat you chose">[systems]</span><span class="home-seat-line__body" title="what this seat holds; words you hold on other pages join it here">{<span class="home-seat-line__held">parser</span>}</span><a class="home-seat-line__next" href="/topics/software/spw/" title="where this seat leads">&lt;inspect&gt;</a></code></p>
                         </section>
                         <section class="mode-panel" id="home-lens-play" data-mode-group="home-lens" data-mode-panel="play" data-spw-role="scenario" data-spw-kind="lens" hidden>
-                            <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="home.perspective.play" data-spw-semantic-expression="~play(wednesday){ table; canon; lore }">
+                            <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="home.perspective.play" data-spw-semantic-expression="~play(wednesday){ table; canon; lore }" data-spw-operator="potential">
                                 <span class="spw-living-term" data-spw-living-term data-spw-concept="play">~play</span>: RPG Wednesday campaigns, <a href="/tools/character-sheet/#builder-form">character sheets</a>, and shared world lore — spotlighting <a href="#card-entry-rpgw">the table</a>, <a href="#town-library-gateway">the Town Library</a>, and <a href="#wonder-rewards">skill thanks</a>.
                             </p>
                             <p class="hook-sub">
@@ -292,7 +292,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                             <p class="home-seat-line" data-spw-operator="potential" aria-label="This seat as one Spw line: the seat, what it holds, where it leads"><code><span class="home-seat-line__subject">home</span><span class="home-seat-line__mode" title="the seat you chose">[play]</span><span class="home-seat-line__body" title="what this seat holds; words you hold on other pages join it here">{<span class="home-seat-line__held">table</span>}</span><a class="home-seat-line__next" href="/play/rpg-wednesday/" title="where this seat leads">&lt;session&gt;</a></code></p>
                         </section>
                         <section class="mode-panel" id="home-lens-studio" data-mode-group="home-lens" data-mode-panel="studio" data-spw-role="projection" data-spw-kind="lens" hidden>
-                            <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="home.perspective.studio" data-spw-semantic-expression="@studio{ briefs, prints, editions }">
+                            <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="home.perspective.studio" data-spw-semantic-expression="@studio{ briefs, prints, editions }" data-spw-operator="perspective">
                                 <span class="spw-living-term" data-spw-living-term data-spw-concept="studio">@studio</span>: Commissions, prototypes, and tactile print editions — spotlighting <a href="#card-entry-recipes">the kitchen</a>, <a href="#card-entry-texture">texture surfaces</a>, <a href="#home-folios">studio scans</a>, and <a href="#local-record-thesis">local records</a>.
                             </p>
                             <p class="hook-sub">
@@ -446,7 +446,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             <figure class="image-study topic-photo-card" data-spw-slot="figure" data-spw-image-prominence="supporting"
                     data-spw-image-shape="landscape" data-spw-accent="resonance" data-spw-accent-palette="warm"
                     data-spw-accent-anchor="occasion threshold celebration route" data-spw-accent-operator="surface"
-                    data-spw-semantic-expression="occasion[threshold]{celebrate.return}">
+                    data-spw-semantic-expression="occasion[threshold]{celebrate{return}}">
                 <picture>
                     <source
                         srcset="/public/images/assets/folios/folio-octvember-novel-under-test-thumb.avif 256w,
@@ -618,13 +618,13 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
         <aside class="home-microcosm-strip" aria-label="Image studies for home page microcosms"
                data-spw-feature="home-image-ux" data-spw-hydration="ready"
                data-spw-box-model="image-study-grid" data-spw-composition-flow="grid"
-               data-spw-semantic-expression="image[field]{microcosm.hydrate}">
+               data-spw-semantic-expression="image[field]{hydrate{microcosm}}">
             <figure class="image-study home-microcosm-figure"
                     data-spw-image-prominence="supporting"
                     data-spw-image-shape="square"
                     data-spw-accent="resonance"
                     data-spw-accent-palette="warm"
-                    data-spw-semantic-expression="component[hydration]{canopy.local-system}">
+                    data-spw-semantic-expression="component[hydration]{canopy ~ system[local]}">
                 <picture>
                     <source
                         srcset="/public/images/assets/folios/folio-components-domains-landing-features-thumb.avif 201w,
@@ -653,7 +653,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     data-spw-image-shape="square"
                     data-spw-accent="resonance"
                     data-spw-accent-palette="cool"
-                    data-spw-semantic-expression="navigation[resonance]{parallel.paths}">
+                    data-spw-semantic-expression="navigation[resonance]{paths[parallel]}">
                 <picture>
                     <source
                         srcset="/public/images/assets/folios/folio-header-rod-menu-frame-thumb.avif 202w,
@@ -683,7 +683,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                data-spw-role="route-discovery"
                data-spw-box-model="image-route-grid"
                data-spw-composition-flow="grid"
-               data-spw-semantic-expression="components[discover]{image.route.region}">
+               data-spw-semantic-expression="components[discover]{image, route, region}">
             <header class="home-component-discovery__header">
                 <p class="spec-kicker">Component discovery</p>
                 <h3 id="home-component-discovery-title">Find the page region by the component you want to touch.</h3>
@@ -1323,7 +1323,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
         data-spw-collectability="medium"
         data-spw-feature="living-concepts"
         data-spw-pack="fill"
-        data-spw-semantic-expression="concepts[atlas]{discover.use.extend}"
+        data-spw-semantic-expression="#&gt;concepts[atlas]{discover; use; extend}" data-spw-operator="frame"
         data-spw-box-model="frame-register"
         data-spw-composition-flow="stack"
     >
@@ -1356,7 +1356,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             <figure class="image-study topic-photo-card" data-spw-slot="figure" data-spw-image-prominence="supporting"
                     data-spw-image-shape="landscape" data-spw-accent="resonance" data-spw-accent-palette="lattice"
                     data-spw-accent-anchor="cauldron garden hold grow" data-spw-accent-operator="potential"
-                    data-spw-semantic-expression="cauldron[garden]{hold.grow}">
+                    data-spw-semantic-expression="cauldron[garden]{hold; grow}">
                 <picture>
                     <source
                         srcset="/public/images/assets/folios/folio-how-to-make-honk-thumb.avif 256w,
@@ -1438,7 +1438,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             </ul>
 
             <div class="frame-grid frame-grid--dense living-concepts-grid" data-spw-box-model="concept-details-grid" data-spw-composition-flow="grid" data-spw-pack="fill dense">
-                <details id="attention-posture" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="attention-posture" data-spw-concept="attention-posture" data-spw-operator="perspective" data-spw-cauldron-candidate="true" data-spw-semantic-expression="attention[posture]{self.local.global}">
+                <details id="attention-posture" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="attention-posture" data-spw-concept="attention-posture" data-spw-operator="perspective" data-spw-cauldron-candidate="true" data-spw-semantic-expression="attention[posture]{self, local, global}">
                     <summary>
                         <span class="living-concept-card__name">Attention Posture</span>
                         <span class="living-concept-card__short">self / local / global</span>
@@ -1452,7 +1452,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                 </details>
 
-                <details id="spw-operators" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="spw-operators" data-spw-concept="spw-operators" data-spw-operator="frame" data-spw-cauldron-candidate="true" data-spw-semantic-expression="operator[handle]{address.probe.commit}">
+                <details id="spw-operators" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="spw-operators" data-spw-concept="spw-operators" data-spw-operator="frame" data-spw-cauldron-candidate="true" data-spw-semantic-expression="operator[handle]{address; probe; commit}">
                     <summary>
                         <span class="living-concept-card__name">Spw Operators</span>
                         <span class="living-concept-card__short">handles for action</span>
@@ -1480,7 +1480,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                 </details>
 
-                <details id="developmental-climate" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="developmental-climate" data-spw-concept="developmental-climate" data-spw-operator="ground" data-spw-cauldron-candidate="true" data-spw-semantic-expression="climate[reading]{orient.anchor.offer}">
+                <details id="developmental-climate" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="developmental-climate" data-spw-concept="developmental-climate" data-spw-operator="ground" data-spw-cauldron-candidate="true" data-spw-semantic-expression="climate[reading]{orient; anchor; offer}">
                     <summary>
                         <span class="living-concept-card__name">Developmental Climate</span>
                         <span class="living-concept-card__short">orient / anchor / offer</span>
@@ -1494,7 +1494,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                 </details>
 
-                <details id="town-atlas" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="town-atlas" data-spw-concept="town-atlas" data-spw-operator="frame" data-spw-cauldron-candidate="true" data-spw-semantic-expression="town[atlas]{place.rule.guide}">
+                <details id="town-atlas" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="town-atlas" data-spw-concept="town-atlas" data-spw-operator="frame" data-spw-cauldron-candidate="true" data-spw-semantic-expression="town[atlas]{place, rule, guide}">
                     <summary>
                         <span class="living-concept-card__name">Town Atlas</span>
                         <span class="living-concept-card__short">world rulebook</span>
@@ -1508,7 +1508,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                 </details>
 
-                <details id="proof-cards" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="proof-cards" data-spw-concept="proof-cards" data-spw-operator="integration" data-spw-cauldron-candidate="true" data-spw-semantic-expression="proof[card]{claim.evidence.action}">
+                <details id="proof-cards" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="proof-cards" data-spw-concept="proof-cards" data-spw-operator="integration" data-spw-cauldron-candidate="true" data-spw-semantic-expression="proof[card]{claim, evidence, action}">
                     <summary>
                         <span class="living-concept-card__name">Proof Cards</span>
                         <span class="living-concept-card__short">claim / evidence / action</span>
@@ -1522,7 +1522,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                 </details>
 
-                <details id="motif-table" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="motif-table" data-spw-concept="motif-table" data-spw-operator="wonder" data-spw-cauldron-candidate="true" data-spw-semantic-expression="sticker[motif]{theme.pressure}">
+                <details id="motif-table" class="living-concept-card" data-spw-kind="panel" data-spw-pack-local data-concept="motif-table" data-spw-concept="motif-table" data-spw-operator="wonder" data-spw-cauldron-candidate="true" data-spw-semantic-expression="sticker[motif]{theme, pressure}">
                     <summary>
                         <span class="living-concept-card__name">Motif Table</span>
                         <span class="living-concept-card__short">sticker / motif / theme</span>
@@ -2007,7 +2007,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                         <strong>Proof beats vague intention.</strong>
                         <p>When a thought matters, turn it into a page, card, quest, prompt, or small semantic spell someone else can point at, inspect, and replay.</p>
                     </div>
-                    <div class="returner-ledger-item" data-spw-semantic-expression="return[depth]{novelty.integration}">
+                    <div class="returner-ledger-item" data-spw-semantic-expression="return[depth]{novelty, integration}">
                         <strong>Novelty should deepen, not reset.</strong>
                         <p>If you already read an earlier version, skip the intro and enter through a loop: pantry economics, a recipe category, an SVG behavior, a character hook, or a tool that turns the same idea into a local record.</p>
                     </div>
@@ -2048,7 +2048,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
         data-spw-promptability="visible"
         data-spw-collectability="high"
         data-spw-feature="integration-atlas"
-        data-spw-semantic-expression="atlas[integration]{loop.category.behavior.tool}"
+        data-spw-semantic-expression="#&gt;atlas[integration]{loop, category, behavior, tool}" data-spw-operator="frame"
     >
         <header class="frame-heading" data-spw-slot="header">
             <span class="spw-delimiter spw-delimiter--brace" aria-hidden="true">{</span>
@@ -2066,27 +2066,27 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             </p>
 
             <div class="spw-wisdom-deck" aria-label="Cross-site integration loops" data-spw-box-model="wisdom-deck" data-spw-composition-flow="grid">
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary economics play" data-spw-semantic-expression="pantry[loop]{scarcity.substitute.trade}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary economics play" data-spw-semantic-expression="pantry[loop]{scarcity; substitute; trade}">
                     <strong>Pantry microeconomics</strong>
                     <p>A limited pantry is a rules surface: substitution cost, batch base, trade route, spoilage clock, and who benefits when a byproduct becomes stock. Use <a href="/tools/budgeting/">budgeting</a> for sprint money, <a href="/recipes/">recipes</a> for ingredient grammar, and <a href="/play/rpg-wednesday/">RPG Wednesday</a> when scarcity should become scene pressure.</p>
                     <code>resource → price → choice</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary learning craft" data-spw-semantic-expression="recipe[category]{technique.scene.prompt}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary learning craft" data-spw-semantic-expression="recipe[category]{technique, scene, prompt}">
                     <strong>Recipe category handles</strong>
                     <p>Principle routes teach verbs before dishes: <a href="/recipes/mise-en-place/">mise</a>, <a href="/recipes/reduction/">reduction</a>, <a href="/recipes/fermentation/">fermentation</a>. Category clusters — soup system, wing sauce, batch base, byproduct realm — are promptable without pretending the full recipe already exists.</p>
                     <code>verb → cluster → scene</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="design software craft" data-spw-semantic-expression="svg[behavior]{path.field.handoff}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="design software craft" data-spw-semantic-expression="svg[behavior]{path, field, handoff}">
                     <strong>SVG behavior lab</strong>
                     <p>Path weight, label spacing, pointer fields, and wonder-memory carryover are easier to judge live. Start in <a href="/design/experiments/svg/">SVG experiments</a>, compare against <a href="/design/experiments/css/">CSS experiments</a>, then project a diagram into <a href="/tools/midjourney/">Midjourney bench</a> or a recipe card illustration.</p>
                     <code>stroke → field → screenshot</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="design interaction" data-spw-semantic-expression="css[behavior]{state.charge.gesture}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="design interaction" data-spw-semantic-expression="css[behavior]{state, charge, gesture}">
                     <strong>CSS behavior lab</strong>
                     <p>Contour grammar, cascade layers, and gesture states (charge, armed, sustained) are the same family as cauldron microinteractions. Tune in <a href="/design/experiments/css/">CSS experiments</a>, inspect on <a href="/settings/">Settings</a>, then read the contract in <a href="/about/website/">the field guide</a>.</p>
                     <code>token → state → legibility</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="play character tools" data-spw-semantic-expression="character[hook]{pressure.voice.proof}">
+                <article class="spw-wisdom-card" data-spw-semantic-cluster="play character tools" data-spw-semantic-expression="character[hook]{pressure, voice, proof}">
                     <strong>Character and world hooks</strong>
                     <p>Stock mentor, pickle trickster, and sauce mediator are recipe-native characters that can migrate to <a href="/play/rpg-wednesday/cast/">cast</a>, <a href="/play/rpg-wednesday/world/">world</a>, or <a href="/tools/character-sheet/">character sheet</a> without losing their kitchen logic.</p>
                     <code>ingredient → person → trace</code>
@@ -2201,7 +2201,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                 <article class="gratitude-card gratitude-card--reward" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace">
                     <p class="gratitude-kicker" data-spw-slot="meta">Rewards</p>
                     <div class="gratitude-list" aria-label="Wonder rewards" data-spw-slot="body">
-                        <div class="gratitude-item" data-spw-semantic-expression="reward[next.step]{action}">
+                        <div class="gratitude-item" data-spw-semantic-expression="reward[next]{action}">
                             <strong>A smaller next step</strong>
                             <p>A route, card, or tool that makes the work feel startable.</p>
                         </div>

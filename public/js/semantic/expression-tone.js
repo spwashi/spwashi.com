@@ -4,7 +4,7 @@
  * The site refuses a tone attribute (.spw/conventions/copy-accessor.spw
  * #voice_register). The words of an expression carry their own valence, so
  * the posture of a host is the mode slot of its expression, led by any
- * boonhonk charge: `about[navigational]{question.route}` reads navigational,
+ * boonhonk charge: `about[navigational]{question; route}` reads navigational,
  * `boon table[generous]{...}` reads boon generous. A host with no expression
  * falls back to its authored context.
  */

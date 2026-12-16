@@ -63,7 +63,7 @@ const IMAGE_LENS_SEMANTICS = Object.freeze({
   integrate: {
     sigil: '^',
     capacity: 'circulate',
-    expression: 'lens[integrate]{bind.circulation}',
+    expression: 'lens[integrate]{bind{circulation}}',
     hint: 'bind parts into shared circulation memory',
   },
   stream: {

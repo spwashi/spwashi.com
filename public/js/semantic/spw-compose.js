@@ -94,18 +94,18 @@ export function composeExpression({
 }
 
 /**
- * A mode-switch names the seat in [ ]. `{open.sit}` is one occupancy identifier,
- * not sibling variants. Seats stay in [ ]; do not join seat names with `.`.
+ * A mode-switch names the seat in [ ]. `{sit[open]}` is one occupancy, a seat held
+ * open, not sibling variants. Seats stay in [ ]; do not join seat names with `.`.
  */
 export function composeModeSeatExpression({ subject = 'lens', seat = 'mode' } = {}) {
   const nucleus = String(subject || 'lens').trim() || 'lens';
   const mode = String(seat || 'mode').trim() || 'mode';
-  return `${nucleus}[${mode}]{open.sit}`;
+  return `${nucleus}[${mode}]{sit[open]}`;
 }
 
 /** One job per wrap. `{ }` holds one identifier of that ground, never sibling verbs. */
 export const WRAP_JOBS = Object.freeze({
-  mode: Object.freeze({ wrap: 'mode', job: 'display', verb: 'sit', body: 'open.sit' }),
+  mode: Object.freeze({ wrap: 'mode', job: 'display', verb: 'sit', body: 'sit[open]' }),
   direction: Object.freeze({ wrap: 'direction', job: 'navigate', verb: 'travel', body: 'travel' }),
   scene: Object.freeze({ wrap: 'scene', job: 'learn', verb: 'enter', body: 'stage' }),
   wonder: Object.freeze({ wrap: 'wonder', job: 'learn', verb: 'inspect', body: 'kin' }),
