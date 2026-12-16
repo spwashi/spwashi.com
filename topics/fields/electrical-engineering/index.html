@@ -67,17 +67,17 @@
                     <h2>Principles</h2>
                 </header>
                 <div class="frame-grid ref-grid" data-spw-density="dense">
-                    <article class="spw-panel ref-card" data-spw-form="circle" data-spw-semantic-expression="principle[kirchhoff]{node_current.loop_voltage.conservation}<circuit>">
+                    <article class="spw-panel ref-card" data-spw-form="circle" data-spw-semantic-expression="principle[kirchhoff]{node_current, loop_voltage, conservation}<circuit>">
                         <h3>KCL and KVL</h3>
                         <p>Node current sums to zero. Loop voltage sums to zero. A capacitor then makes current proportional to how fast voltage changes, which is why circuits become <a href="/topics/math/differential-equations/">differential equations</a>.</p>
                         <a class="ref-link" href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/" target="_blank" rel="noopener noreferrer">mit ocw: 6.002</a>
                     </article>
-                    <article class="spw-panel ref-card" data-spw-form="circle" data-spw-semantic-expression="principle[mosfet_switch]{cutoff.triode.saturation}<logic>">
+                    <article class="spw-panel ref-card" data-spw-form="circle" data-spw-semantic-expression="principle[mosfet_switch]{cutoff, triode, saturation}<logic>">
                         <h3>The transistor as a switch</h3>
                         <p>Cutoff, triode, saturation. Digital logic lives in cutoff and saturation. The in-between region is where analog circuits work, and where a careless gate burns power.</p>
                         <a class="ref-link" href="https://en.wikipedia.org/wiki/MOSFET" target="_blank" rel="noopener noreferrer">wiki: MOSFET</a>
                     </article>
-                    <article class="spw-panel ref-card" data-spw-form="circle" data-spw-semantic-expression="principle[nyquist_rate]{sample_rate.bandwidth.aliasing}<signal>">
+                    <article class="spw-panel ref-card" data-spw-form="circle" data-spw-semantic-expression="principle[nyquist_rate]{sample_rate, bandwidth, aliasing}<signal>">
                         <h3>Nyquist–Shannon</h3>
                         <p>Sample above twice the highest frequency you mean to keep, or the reconstructed wave aliases into a lower one. <a href="/topics/software/compression/">Compression</a> starts after that choice: what you decided not to store.</p>
                         <a class="ref-link" href="https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem" target="_blank" rel="noopener noreferrer">wiki: sampling theorem</a>
@@ -97,7 +97,7 @@
                 </header>
                 <p data-spw-textual-role="note">The circuit laws above carry European names. These results came from India and China, in parallel or earlier, and each extended what electromagnetism could do.</p>
                 <div class="frame-grid ref-grid" data-spw-density="dense">
-                    <article class="spw-panel ref-card" data-spw-form="circle" data-spw-semantic-expression="theory[bose_millimeter_waves]{waveguide.detector.microwave}&lt;india&gt;">
+                    <article class="spw-panel ref-card" data-spw-form="circle" data-spw-semantic-expression="theory[bose_millimeter_waves]{waveguide, detector, microwave}&lt;india&gt;">
                         <h3>J. C. Bose and millimeter waves</h3>
                         <p>In 1890s Calcutta, Jagadish Chandra Bose generated and detected millimeter-wave radiation with waveguides and semiconductor detectors, decades before microwave engineering became a field.</p>
                         <a class="ref-link" href="https://en.wikipedia.org/wiki/Jagadish_Chandra_Bose" target="_blank" rel="noopener noreferrer">wiki: J. C. Bose</a>
@@ -108,7 +108,7 @@
                         <a class="ref-link" href="https://en.wikipedia.org/wiki/Shen_Kuo" target="_blank" rel="noopener noreferrer">wiki: Shen Kuo</a>
                     </article>
                 </div>
-                <div data-spw-join="crawl" data-spw-semantic-expression="learning[depth]{scaffold.retrieve.transfer}<index>">
+                <div data-spw-join="crawl" data-spw-semantic-expression="learning[depth]{scaffold; retrieve; transfer}<index>">
                     <p data-spw-copy-depth="entry" data-spw-copy-label="Scaffold" data-spw-semantic-expression="learning[depth]{scaffold}">Current into a node sums to zero. Voltage around a loop sums to zero. Sampling keeps a wave only past twice its highest frequency.</p>
                     <p data-spw-copy-depth="normal" data-spw-copy-label="Retrieve" data-spw-semantic-expression="learning[depth]{retrieve}">Kirchhoff, 1845. Kotelnikov, 1933, between Nyquist and Shannon. MIT 6.002 for the course. <a href="/topics/math/differential-equations/">Differential equations</a> for i = C dv/dt.</p>
                     <p data-spw-copy-depth="rich" data-spw-copy-label="Transfer" data-spw-semantic-expression="learning[depth]{transfer}">An <a href="https://en.wikipedia.org/wiki/Acequia">acequia</a> junction obeys the same sum as Kirchhoff: water in equals water out. Ibn al-Haytham's Book of Optics is the experimental account of straight-line light. Read the ditch with <a href="/play/rpg-wednesday/#realworld-analogs">a crop clock</a>, and the ray with <a href="/topics/math/vector-calculus/">vector calculus</a>.</p>

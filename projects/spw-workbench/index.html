@@ -38,7 +38,7 @@
         </div>
         <p class="spec-kicker">Projects / Spw Workbench</p>
         <h1 id="workbench-title">Spw Workbench</h1>
-        <p id="projects-workbench-lede" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.lede" data-spw-copy-depth="entry" data-spw-semantic-expression="workbench[mount]{parse.run.answer}&lt;tool&gt;"><span class="spw-living-term" data-spw-living-term data-spw-concept="spw">Spw</span> is a small notation I write ideas in. The workbench keeps its parser (<code>spw-seed</code>), runtime (<code>spw-runtime</code>), language server (<code>spw-lsp</code>), CLI (<code>spw-cli</code>), and editor plugins in one system mounted at <code>.spw/_workbench</code> (<code>0ecd2af8</code>).</p>
+        <p id="projects-workbench-lede" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.lede" data-spw-copy-depth="entry" data-spw-semantic-expression="workbench[mount]{parse; run; answer}&lt;tool&gt;"><span class="spw-living-term" data-spw-living-term data-spw-concept="spw">Spw</span> is a small notation I write ideas in. The workbench keeps its parser (<code>spw-seed</code>), runtime (<code>spw-runtime</code>), language server (<code>spw-lsp</code>), CLI (<code>spw-cli</code>), and editor plugins in one system mounted at <code>.spw/_workbench</code> (<code>0ecd2af8</code>).</p>
         <div class="spw-reason-strip" aria-label="How the workbench works and where to touch it">
             <div id="workbench-quest" data-spw-emphasis="primary">
                 <strong>Start across spw.quest</strong>
@@ -87,12 +87,12 @@
         </nav>
     </section>
 
-    <section class="spw-frame" id="workbench-direction" aria-labelledby="workbench-direction-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[direction]{kernel.policy.slots}&lt;align&gt;">
+    <section class="spw-frame" id="workbench-direction" aria-labelledby="workbench-direction-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[direction]{kernel, policy, slots}&lt;align&gt;">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-direction" data-spw-operator="concept-edge">&gt;direction</a>
             <h2 id="workbench-direction-title">Project direction</h2>
         </header>
-        <p id="projects-workbench-direction" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.direction" data-spw-semantic-expression="kernel[separation]{seed.policy.tokens}&lt;align&gt;">As of <time datetime="2026-11-19">November 19, 2026</time>, workbench work unifies parsing, container-order reading, highlighting, and editor tooling behind one parameterized kernel—see the <a href="#workbench-backlog">agent queue</a> below.</p>
+        <p id="projects-workbench-direction" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.direction" data-spw-semantic-expression="kernel[separation]{seed, policy, tokens}&lt;align&gt;">As of <time datetime="2026-11-19">November 19, 2026</time>, workbench work unifies parsing, container-order reading, highlighting, and editor tooling behind one parameterized kernel—see the <a href="#workbench-backlog">agent queue</a> below.</p>
         <div class="spw-theme-bench" data-spw-theme-expression><code class="language-spw">theme@[neutral-paper]{auto}(reading)&lt;systems&gt;</code></div>
         <div class="spw-copy-variants" aria-live="polite">
             <p data-spw-copy-lens="default" data-spw-copy-label="overview" data-spw-semantic-expression="workbench[direction]{seed.kernel}&lt;align&gt;">Consumers across <code>spwashi.com</code>, <code>spw.quest</code>, and <code>factshift.center</code> share this kernel contract while keeping domain-specific readings local.</p>
@@ -136,12 +136,12 @@
         </div>
     </section>
 
-    <section class="spw-frame" id="parsing-issues" aria-labelledby="parsing-issues-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[issues]{digraph.escape.slot}&lt;audit&gt;">
+    <section class="spw-frame" id="parsing-issues" aria-labelledby="parsing-issues-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[issues]{digraph, escape, slot}&lt;audit&gt;">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#parsing-issues" data-spw-operator="probe">?parsing_issues</a>
             <h2 id="parsing-issues-title">Open parsing issues</h2>
         </header>
-        <p id="projects-workbench-issues" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.issues" data-spw-semantic-expression="corpus[parse]{clean.error.degrade}&lt;audit&gt;">The corpus census stands from <code>bcf0da18</code> (<time datetime="2026-11-17">Nov 17</time>): 1,311 of 1,322 tracked <code>.spw</code> files and all 1,035 distinct HTML expressions parsed without errors. The slot and digraph classes were remeasured at the current pin <code>0ecd2af8</code> on <time datetime="2026-12-15">Dec 15</time>. Five issue classes remain, and the first two are narrower than the November reading.</p>
+        <p id="projects-workbench-issues" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.issues" data-spw-semantic-expression="corpus[parse]{clean, error, degrade}&lt;audit&gt;">The corpus census stands from <code>bcf0da18</code> (<time datetime="2026-11-17">Nov 17</time>): 1,311 of 1,322 tracked <code>.spw</code> files and all 1,035 distinct HTML expressions parsed without errors. The slot and digraph classes were remeasured at the current pin <code>0ecd2af8</code> on <time datetime="2026-12-15">Dec 15</time>. Five issue classes remain, and the first two are narrower than the November reading.</p>
         <dl class="context-readout" aria-label="Corpus parse census at bcf0da18, November 17">
             <div><dt>tracked .spw files</dt><dd><data value="1322">1,322</data> (8.41&nbsp;MB outside <code>_workbench</code>)</dd></div>
             <div><dt>parse time</dt><dd>8.55&nbsp;s (<code>eventPolicy: 'diagnostics'</code>)</dd></div>
@@ -177,7 +177,7 @@
             </div>
         </header>
         <h2 id="workbench-backlog-title">What to develop next (agent queue)</h2>
-        <p id="projects-workbench-backlog" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.backlog" data-spw-semantic-expression="workbench[backlog]{seed.cli.lsp.contracts}&lt;handoff&gt;">If you are an agent or engineer working on <code>spw-workbench</code>, this queue turns live evidence from <code>spwashi.com</code> (1,322 <code>.spw</code> files, 1,112 HTML expressions), <code>spw.quest</code> (433 worker tests), and <code>factshift.center</code> into ranked work packages and open directions with minimal repros and acceptance checks.</p>
+        <p id="projects-workbench-backlog" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.backlog" data-spw-semantic-expression="workbench[backlog]{seed, cli, lsp, contracts}&lt;handoff&gt;">If you are an agent or engineer working on <code>spw-workbench</code>, this queue turns live evidence from <code>spwashi.com</code> (1,322 <code>.spw</code> files, 1,112 HTML expressions), <code>spw.quest</code> (433 worker tests), and <code>factshift.center</code> into ranked work packages and open directions with minimal repros and acceptance checks.</p>
         <article class="spw-panel" id="dec-13-wishes" data-spw-semantic-expression="?wishes(dec_13){ reflection; dot_access; ast; spans }&lt;workbench&gt;" data-spw-operator="wonder">
             <h3>December 13 release wishes (for today’s <code>spw-workbench</code> update)</h3>
             <p>Six focused goals that directly unblock <code>spwashi.com</code>, <code>spw.quest</code>, and <code>factshift.center</code> on the next pin bump — also recorded in <code>.spw/reviews/upstream-workbench-recommendations.spw#dec_13_wishes</code>:</p>
@@ -344,12 +344,12 @@
         <p>This is not the first Spw parser. <code>spw-client</code> (2020) was an interface for an early Spw; <code>ts-language</code> built grammars; <code>spw-editor</code> was a text editor for the language; <code>spw-js</code> (2021–2024) held the grammar, parser and runtime; <code>spw-parser</code> (2022–2025) rewrote part of it from scratch; <code>parser</code> (2023–2024) put one in the browser. The workbench gathers what those tried into one mountable piece. The longer story is on the <a href="/about/website/#spw-arc">website field guide</a>, and every repository is on the <a href="/projects/#lineage">projects hub</a>.</p>
     </section>
 
-    <section class="spw-frame" id="workbench-taught" aria-labelledby="workbench-taught-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[report]{measure.repair}">
+    <section class="spw-frame" id="workbench-taught" aria-labelledby="workbench-taught-title" data-spw-kind="frame" data-spw-role="reference" data-spw-semantic-expression="workbench[report]{measure; repair}">
         <header class="frame-heading" data-spw-slot="header">
             <a class="frame-sigil" href="#workbench-taught" data-spw-operator="probe">?taught</a>
             <h2 id="workbench-taught-title">What using it taught</h2>
         </header>
-        <p id="projects-workbench-taught" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.taught" data-spw-semantic-expression="workbench[consumer]{measure.report}&lt;record&gt;">This site keeps <code>.spw/workbench-report.spw</code> addressed to the workbench, measured on a mounted consumer rather than theorised. Between <time datetime="2026-09-29">September 29</time> and <time datetime="2026-11-17">November 17, 2026</time>, walk, alignment, and trace fixes landed upstream.</p>
+        <p id="projects-workbench-taught" data-spw-textual-role="lede" data-spw-copy-unit="projects.workbench.taught" data-spw-semantic-expression="workbench[consumer]{measure; report}&lt;record&gt;">This site keeps <code>.spw/workbench-report.spw</code> addressed to the workbench, measured on a mounted consumer rather than theorised. Between <time datetime="2026-09-29">September 29</time> and <time datetime="2026-11-17">November 17, 2026</time>, walk, alignment, and trace fixes landed upstream.</p>
         <p data-spw-textual-role="note">Resolved findings from the consumer report include walk isolation, <code>parse()</code>/<code>parseExpression()</code> alignment, <code>~&gt;</code> project-joins, <code>spw lint</code>/<code>resolve</code>/<code>fingerprint</code>, <code>))</code> n-range closing, and zero-trace <code>eventPolicy</code> modes, while the open cases above are tracked against <code>0ecd2af8</code>.</p>
         <ul class="frame-list">
             <li><strong>One stray mark can dominate parse cost — and trace skipping cut full-corpus reads 6×.</strong> In September, one stray backtick pushed a single file from 514&nbsp;ms to 7,062&nbsp;ms. With <code>bcf0da18</code>'s zero-trace mode, reading all 1,322 tracked <code>.spw</code> files (8.41&nbsp;MB) dropped from September's 53.3&nbsp;s (923 files, 839 clean) to 8.55&nbsp;s (1,311 clean).</li>
