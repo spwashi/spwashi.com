@@ -187,6 +187,20 @@ function renderModulePreloadLinks(value = '') {
     .join('\n');
 }
 
+/**
+ * The body face. `reset/base.css` sets body text in --site-mono-font, which is
+ * JetBrains Mono unless a reader picks another; its latin file is only found
+ * once core.css has downloaded and parsed. Preloading it starts that fetch
+ * with the stylesheets, so text swaps from the fallback sooner. The href and
+ * crossorigin must match the `@font-face` in `tokens/fonts.css` exactly, or
+ * the browser fetches the file twice.
+ */
+const BODY_FONT_PRELOAD_HREF = '/public/fonts/jetbrains-mono-latin.woff2';
+
+function renderBodyFontPreload() {
+  return `    <link href="${BODY_FONT_PRELOAD_HREF}" rel="preload" as="font" type="font/woff2" crossorigin />`;
+}
+
 function renderAnalyticsScript(vars) {
   const engine = firstValue(vars.analytics_engine, vars.analytics, vars.head_analytics, 'none').toLowerCase();
   if (!engine || isOff(engine) || engine === 'none') return '';
@@ -331,6 +345,7 @@ export function renderSiteHead(vars) {
   const modulePreloadLinks = renderModulePreloadLinks(
     [...new Set([...(includeSiteScript ? ['/public/js/site.js'] : []), ...authoredPreloads])].join('|'),
   );
+  const includeFontPreload = !isOff(firstValue(vars.font_preload, vars.head_font_preload));
   const extraStyles = renderExtraStyles(vars.extra_styles);
   const extraScripts = renderExtraScripts(vars.extra_scripts);
   const pageJsonLd = renderPageJsonLd(vars);
@@ -367,6 +382,7 @@ export function renderSiteHead(vars) {
     `    <meta name="spw:source-locale" content="${attrEscape(sourceLocale)}" />`,
     '',
     preconnectLinks,
+    includeFontPreload ? renderBodyFontPreload() : '',
     modulePreloadLinks,
     '',
     '    <link href="/favicon.ico" rel="icon" type="image/x-icon" sizes="any" />',

@@ -15,6 +15,7 @@
  *   <spw-site-head></spw-site-head>
  *     Generates the standard route head from page vars.
  *     Optional attrs: analytics="off", prepaint="off", site_script="off",
+ *     font_preload="off",
  *     analytics_engine="none|custom", analytics_src="/path/to/script.js",
  *     preconnect="https://example.com|https://cdn.example.com",
  *     modulepreloads="/public/js/module.js|/public/js/other.js".
