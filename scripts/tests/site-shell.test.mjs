@@ -247,6 +247,26 @@ test('scripts and styles come from the network first; images from the cache whil
   assert.equal((await get('/public/fonts/never-seen.woff2', 'font')).status, 503, 'a font has no stand-in');
 });
 
+test('a script, a style or an image is answered before its copy is kept', async () => {
+  const shell = loadWorker(site);
+  const assets = await shell.caches.open(shell.constant('CACHE.assets'));
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  const put = assets.put.bind(assets);
+  assets.put = async (request, response) => { await held; return put(request, response); };
+
+  const events = [
+    shell.fetch('/public/css/bundles/core.css', { destination: 'style' }),
+    shell.fetch('/public/js/site.js', { destination: 'script' }),
+    shell.fetch('/public/images/icon-512.png', { destination: 'image' }),
+  ];
+  for (const event of events) assert.equal((await event.responded).status, 200, 'answered while the copy waits');
+  assert.equal(paths(assets).length, 0, 'nothing kept yet');
+  release();
+  await Promise.all(events.flatMap((event) => event.waits));
+  assert.deepEqual(paths(assets).sort(), ['/public/css/bundles/core.css', '/public/images/icon-512.png', '/public/js/site.js']);
+});
+
 test('what the worker should not answer goes to the network untouched', () => {
   const shell = loadWorker(site);
   for (const [at, options] of [
