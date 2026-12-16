@@ -1,6 +1,7 @@
 import { emitSpwAction } from '/public/js/kernel/shared.js';
 import { createAssetAtlasController } from '/public/js/modules/rpg-wednesday/asset-atlas.js';
 import { initRpgCharacterLab } from '/public/js/modules/rpg-wednesday/character-lab.js';
+import { initRpgTropeDeck } from '/public/js/modules/rpg-wednesday/trope-deck.js';
 import { RPG_WORKBENCH_COPY, notifyRpgStateChange, workbenchLegendHtml } from '/public/js/modules/rpg-wednesday/contract.js';
 import { ensureRpgCuratorWidget } from '/public/js/modules/rpg-wednesday/curate.js';
 import { initRpgLanguageEvolution } from '/public/js/modules/rpg-wednesday/language-evolution.js';
@@ -353,6 +354,12 @@ export const initRpgWednesday = () => {
     if (characterSection instanceof HTMLElement && characterSection.dataset.rpgHydrated !== 'true') {
         const characterLab = initRpgCharacterLab(characterSection);
         if (characterLab) controllers.push(characterLab);
+    }
+
+    const tropeDeckSection = document.querySelector('[data-rpg-trope-deck]');
+    if (tropeDeckSection instanceof HTMLElement && tropeDeckSection.dataset.rpgHydrated !== 'true') {
+        const tropeDeck = initRpgTropeDeck(tropeDeckSection);
+        if (tropeDeck) controllers.push(tropeDeck);
     }
 
     const languageSection = document.querySelector('[data-rpg-language-evolution]');

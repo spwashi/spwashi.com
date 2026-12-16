@@ -36,6 +36,40 @@ const copyText = async (text) => {
     fallback.remove();
 };
 
+// Five boonhonk questions from /play/rpg-wednesday/character/#boonhonk-profile-mix,
+// offered as one-tap starts so a blank draft has somewhere to begin.
+const CHARACTER_SPARKS = [
+    { key: 'boon', question: 'What makes the character more generous or possible?' },
+    { key: 'bone', question: 'What is the stable skeleton?' },
+    { key: 'bane', question: 'What breaks, tempts, or narrows the character?' },
+    { key: 'bonk', question: 'What happens when the character experiments badly?' },
+    { key: 'honk', question: 'What rewards discovery?' }
+];
+
+const TROPE_PARAM_LIMIT = 280;
+
+const readTropeHandoff = () => {
+    let params;
+    try {
+        params = new URLSearchParams(window.location.search);
+    } catch {
+        return null;
+    }
+    const trope = (params.get('trope') || '').trim().slice(0, 80);
+    const hook = (params.get('hook') || '').trim().slice(0, TROPE_PARAM_LIMIT);
+    if (!trope && !hook) return null;
+
+    params.delete('trope');
+    params.delete('hook');
+    const query = params.toString();
+    try {
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+    } catch {
+        /* history may be unavailable; the handoff still applies once */
+    }
+    return { trope, hook };
+};
+
 const buildCharacterSeed = (character) => {
     const parts = [
         previewText(character.name, 'Unnamed character'),
@@ -233,6 +267,26 @@ export const initRpgCharacterLab = (section) => {
         className: 'frame-note rpg-character-lab__starter',
         text: 'Table narrator: what if the first pass stays narrow? Add the properties someone just gave you, then let name, face, role, and pressure catch up.'
     });
+    const sparkRow = createElement('div', {
+        className: 'frame-operators rpg-character-lab__sparks',
+        role: 'group',
+        'aria-label': 'Start from a boonhonk question'
+    }, CHARACTER_SPARKS.map((spark) => {
+        const button = createElement('button', {
+            className: 'spw-chip',
+            type: 'button',
+            title: spark.question,
+            'data-spw-operator': 'probe',
+            text: `? ${spark.key}`
+        });
+        button.addEventListener('click', () => addSpark(spark));
+        return button;
+    }).concat(createElement('a', {
+        className: 'spw-chip',
+        href: RPG_CURATOR_ROUTES.tropes,
+        'data-spw-operator': 'ref',
+        text: '~ start from a trope'
+    })));
     const composer = createElement('div', {
         className: 'rpg-character-lab__composer'
     }, [
@@ -245,6 +299,7 @@ export const initRpgCharacterLab = (section) => {
             }, [densityButton])
         ]),
         starter,
+        sparkRow,
         summary,
         createElement('div', { className: 'rpg-character-lab__field-grid' }, [
             nameField,
@@ -290,14 +345,30 @@ export const initRpgCharacterLab = (section) => {
         syncWorkbenchAttributes();
     };
 
-    const syncStatus = (message) => {
+    const syncStatus = (message, holdMs = 2200) => {
         clearTimeout(statusTimer);
         status.textContent = message;
         statusTimer = window.setTimeout(() => {
             status.textContent = storage.available
                 ? 'Character notes, art, and seeds stay in this browser unless you copy or export them elsewhere.'
                 : 'Local storage is unavailable in this browser context. Character drafts will not persist after this page closes.';
-        }, 2200);
+        }, holdMs);
+    };
+
+    const appendLine = (input, line) => {
+        const current = input.value.replace(/\s+$/, '');
+        input.value = current ? `${current}\n${line}` : line;
+    };
+
+    const addSpark = (spark) => {
+        if (density === 'lean') {
+            density = 'full';
+            syncDensity();
+        }
+        appendLine(propertiesInput, `${spark.key}: `);
+        propertiesInput.focus();
+        propertiesInput.setSelectionRange(propertiesInput.value.length, propertiesInput.value.length);
+        syncStatus(`${spark.key}: ${spark.question}`, 8000);
     };
 
     const resetDraft = () => {
@@ -576,6 +647,7 @@ export const initRpgCharacterLab = (section) => {
             createElement('a', { className: 'spw-chip', href: RPG_CURATOR_ROUTES.language, 'data-spw-operator': 'ref', text: '~ language evolution' }),
             createElement('a', { className: 'spw-chip', href: RPG_CURATOR_ROUTES.kit, 'data-spw-operator': 'ref', text: '~ local kit' }),
             createElement('a', { className: 'spw-chip', href: RPG_CURATOR_ROUTES.cast, 'data-spw-operator': 'ref', text: '~ cast register' }),
+            createElement('a', { className: 'spw-chip', href: RPG_CURATOR_ROUTES.tropes, 'data-spw-operator': 'ref', text: '~ trope deck' }),
             createElement('a', { className: 'spw-chip', href: '/tools/character-sheet/', 'data-spw-operator': 'object', text: '^ translation sheet' })
         ]),
         status
@@ -590,6 +662,24 @@ export const initRpgCharacterLab = (section) => {
         hookInput.value = [hookInput.value.trim(), pendingHook].filter(Boolean).join('\n\n');
         syncStatus('Language brief routed into hook');
         hookInput.focus();
+    }
+
+    const tropeHandoff = readTropeHandoff();
+    if (tropeHandoff) {
+        if (tropeHandoff.hook) {
+            hookInput.value = [hookInput.value.trim(), tropeHandoff.hook].filter(Boolean).join('\n\n');
+        }
+        if (tropeHandoff.trope) {
+            if (density === 'lean') {
+                density = 'full';
+                syncDensity();
+            }
+            appendLine(propertiesInput, `trope: ${tropeHandoff.trope}`);
+        }
+        syncStatus(tropeHandoff.trope
+            ? `Started from the trope ${tropeHandoff.trope}. Name the person to keep going.`
+            : 'Trope hook routed into the draft. Name the person to keep going.', 8000);
+        nameInput.focus();
     }
 
     return {
