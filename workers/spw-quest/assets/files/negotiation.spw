@@ -1,0 +1,36 @@
+#>vendor_sla_negotiation
+#:contract #!procurement
+@incident: ~"./incident.spw"
+@gradient: ~"./gradient.spw"
+
+targets = ^sla{ %uptime[99.95%] %rto[4h] %rpo[15m] %p99_webhook[250ms] }
+non_negotiable = =security{
+  soc2_type2,
+  eu_residency,
+  breach_notice[24h],
+  key_rotation[90d]
+}
+
+stances = {
+  @security[compliance]{audit_logs, subprocessor_notice}(pre_sign)<gate>,
+  @legal[liability]{indemnity_cap, termination_notice}(msa)<redline>,
+  @product[timeline]{sandbox_access, webhook_replay}(q4_launch)<value>
+}
+
+redlines = path{
+  ~request[48h_breach_window ~> 24h_breach_window];
+  =anchor[cap_2x_annual ~> cap_12m_fees];
+  ^bundle[sso_saml, scim_provisioning]{included_at_tier}
+}
+
+^"rounds"{
+  >>[2026-11-04 11:00] draft — vendor standard MSA omitted subprocessor 30d objection right
+  >>[2026-11-08 15:20] revise — vendor accepted 24h breach notice and EU cluster pinning
+  >>[2026-11-13 10:15] counter — legal swapped unlimited cap for 2x fees plus data escrow
+}
+
+#[episode]{
+  ~[scene]{ launch slipped two weeks while security and vendor legal argued indemnity wording }
+  ![change]{ separate operational security controls from liability cap using escrow trigger }
+  *[verify]{ countersigned DPA plus passing sandbox webhook replay test before cutoff }
+}

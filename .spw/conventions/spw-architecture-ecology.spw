@@ -11,20 +11,21 @@
 #:fixity #!tending
 #:layer #!editor_inspectability
 
-@plan: ~"../../.agents/plans/spw-architecture-ecology/PLAN.md"
+@plan: ~"../../.agents/plans/archive/spw-architecture-ecology/PLAN.md"
 @planning_ecology: ~"./planning-ecology.spw"
 @plan_index: ~"./plan-index.spw"
 @semantic_capacity: ~"./semantic-capacity.spw"
-@surface_normalization_plan: ~"../../.agents/plans/spw-surface-normalization/PLAN.md"
+@surface_normalization_plan: ~"../../.agents/plans/archive/spw-surface-normalization/PLAN.md"
 @surface_normalization_review: ~"../reviews/spw-surface-normalization.spw"
 @agent_optimization: ~"../../.agents/plans/agent-optimization/PLAN.md"
 @agentic_contracts: ~"../../.agents/plans/agentic-dev-contracts/PLAN.md"
 @modular_experience_slices: ~"../../.agents/plans/modular-experience-slices/PLAN.md"
 @spw_language_v04: ~"../language/v04/index.spw"
 @spw_metaphysical_language: ~"../../.agents/plans/spw-metaphysical-language/PLAN.md"
-@language_reclustering: ~"../../.agents/plans/language-reclustering/PLAN.md"
+@language_reclustering: ~"../../.agents/plans/archive/language-reclustering/PLAN.md"
 @component_region_personality: ~"./component-region-personality.spw"
 @operational_semantics: ~"./operational-semantics.spw"
+@owner_registry: ~"./owner-registry.spw"
 @precipitates_projections: ~"./precipitates-and-projections.spw"
 @wip_notebook: ~"./wip-notebook.spw"
 @site: ~"../site.spw"
@@ -44,7 +45,7 @@ fixity = "tending"
 }[reg=facet]
 
 ^"thesis"{
- claim: "The plan tree is indexed; the .spw layer needs an explicit ecology: where artifacts live, how they promote, who owns concepts, and how agents/editors route without re-reading 182 folders or 92 site.spw refs."
+ claim: "The plan tree is indexed; the .spw layer needs an explicit ecology: where artifacts live, how they promote, who owns concepts, and how agents/editors route without re-reading 214 folders or 172 site.spw refs."
  audience: "Agents, human editors, media-company authoring team, language contributors."
  risk: "Parallel plans and duplicate reviews invent parallel vocabulary; site.spw becomes a junk drawer; conventions lack falsifiable claims; slices stay theoretical."
  rule: "Route through ecology coordinators and owner-registry before adding plan refs to site.spw or new convention prose."
@@ -159,44 +160,44 @@ fixity = "tending"
 
 ^"ecology_coordinators"{
  definition: "Thin convention dispatch files that route cross-plan work without new PLAN sprawl."
- status: "prime — files land in wave A"
+ status: "landed — six coordinator files exist; conventions/index.spw ecologies facet and site.spw translations.ecologies dispatch them (2026-09-08); construct-codex and site.spw ref pruning remain"
  coordinators: .{
   copy_ecology: .{
-    path = "~\"./copy-ecology.spw\" (planned)"
+    path = "~\"./copy-ecology.spw\""
     owner_plan = "semantic-copy-depth (sequence) + component-region-personality (voice/templates)"
     satellite_plans = #[`hook-region-anatomy`, `audience-onboarding-copy`, `copy-localization`][reg=set]
     conventions = #[`living-medium-copy`, `copy-localization`, `coloring-depth`, `component-region-personality`][reg=set]
     conflict_rule = "Public copy contracts beat plan prose; copy-unit ids beat raw English."
   }[reg=facet]
   region_component_ecology: .{
-    path = "~\"./region-component-ecology.spw\" (planned)"
+    path = "~\"./region-component-ecology.spw\""
     owner_plan = "page-region-discoverability"
     satellite_plans = #[`hook-region-anatomy`, `webpage-trope-vocabulary`, `component-region-personality`][reg=set]
     slice = "page-region-discoverability"
     conventions = #[`page-model`, `component-taxonomy`, `page-anatomy-vocabulary`, `component-region-personality`][reg=set]
   }[reg=facet]
   language_ecology: .{
-    path = "~\"./language-ecology.spw\" (planned)"
+    path = "~\"./language-ecology.spw\""
     owner_plan = "spw-metaphysical-language"
-    satellite_plans = #[`language-reclustering`, `homonym-renaming`, `spw-language-v04`, `shell-model-vocabulary-consolidation`][reg=set]
+    satellite_plans = #[`language-reclustering`, `homonym-renaming`, `spw-inquiry-loop`, `shell-model-vocabulary-consolidation`][reg=set]
     conventions = #[`data-spw-attribute-governance`, `naming-and-structured-values`, `operator-semantics`, `construct-codex (planned)`][reg=set]
     conflict_rule = "construct-codex drift ledger arbitrates glyph and operator disputes; reclustering assigns clusters; homonym-renaming executes word moves."
   }[reg=facet]
   interaction_ecology: .{
-    path = "~\"./interaction-ecology.spw\" (planned)"
+    path = "~\"./interaction-ecology.spw\""
     owner_plan = "interaction-loop-contract"
     satellite_plans = #[`gesture-state-refinement`, `navigation-header-disclosure`, `floating-chrome-stack`, `chrome-navigation-wonder`][reg=set]
     conventions = #[`interaction-microstates`, `attention-field`, `page-anatomy-vocabulary#floating_islands`][reg=set]
   }[reg=facet]
   capture_ecology: .{
-    path = "~\"./capture-ecology.spw\" (planned)"
+    path = "~\"./capture-ecology.spw\""
     owner_plan = "spellcraft-authoring"
     satellite_plans = #[`relational-attention-media`, `literacy-precipitation-press`, `rpg-asset-capture-frames`][reg=set]
     conventions = #[`relational-attention-media`, `component-region-personality#screenshot_literacy`][reg=set]
     note = "Unifies screenshot/model interpretability vocabulary; retires proof-card as default noun."
   }[reg=facet]
   agent_ecology: .{
-    path = "~\"./agent-ecology.spw\" (planned)"
+    path = "~\"./agent-ecology.spw\""
     owner_plan = "agent-optimization"
     satellite_plans = #[`agentic-dev-contracts`, `plan-wip-index-conventions`, `context-sensitive-variants-and-agent-qa`][reg=set]
     conventions = #[`planning-ecology`, `plan-index`, `wip-notebook`, `codebase-perusal`][reg=set]
@@ -207,7 +208,7 @@ fixity = "tending"
 
 ^"owner_registry"{
  definition: "Machine- and human-readable concept → owner map."
- path: "~\"./owner-registry.spw\" (planned wave B)"
+ path: "~\"./owner-registry.spw\" (landed 2026-09-08 — 31 rows; owner_convention is a live ~ edge, not a quoted path string)"
  entry_shape: .{
   concept = "stable stem, e.g. copy-depth, perspective-pair, cauldron-phase"
   owner_plan = "single sequencing owner"
@@ -281,8 +282,9 @@ fixity = "tending"
   `invariants [reg=set]`
   `validation [reg=set] when checks exist`
  ][reg=set]
- validator: "scripts/validate-conventions.mjs using language/v04/pillars/profiles-and-validator.spw rules (wave D partial)"
+ validator: "npm run audit:spw-tree (scripts/audit-spw-tree.mjs, 2026-10-12): header marks against the semantic-capacity canon, duplicate aliases, index coverage, size. The planned validate-conventions.mjs was never written; profile rules in language/v04/pillars/profiles-and-validator.spw are not yet read."
  baseline_gap: "As of 2026-07 audit: 54 conventions; few declare dimensions; one owner_claim; language census ~18% full-trace."
+ baseline_2026_10_12: "audit:spw-tree reads 390 surfaces: every one has a title, an anchor, and operation, fixity and layer in the semantic-capacity canon; no alias is declared twice; every file is named by an index; spw lint finds one malformed axis, a linter misread inside a phrase. Eight durable files run over 400 lines; site-semantics.spw holds 44 frames in 1,473 lines."
  on_touch_rule: "Any touched convention in an architecture-ecology wave must meet hygiene checklist."
 }
 
@@ -359,11 +361,13 @@ fixity = "tending"
  wave_a_coordinators: .{
   name = "Ecology coordinator shells"
   deliver = #[`copy-ecology.spw`, `region-component-ecology.spw`, `language-ecology.spw`, `interaction-ecology.spw`, `capture-ecology.spw`, `agent-ecology.spw`][reg=set]
-  wire = #[`conventions/index.spw`, `planning-ecology.spw`][reg=set]
+  wire = #[`conventions/index.spw#ecologies`, `site.spw translations.ecologies`, `planning-ecology.spw#ecologies`][reg=set]
+  status = "landed 2026-09-08"
  }[reg=facet]
  wave_b_owner_registry: .{
   name = "Owner registry"
   deliver = `owner-registry.spw seeded from operational-semantics + coordinators`
+  status = "landed 2026-09-08 — live ~ owner_convention edges; cold-cache successors named"
  }[reg=facet]
  wave_c_precipitates: .{
   name = "Agent/editor indexes"
@@ -403,8 +407,8 @@ fixity = "tending"
  layer = "pragmatic"
  hypothesis = `An explicit .spw ecology with a typed relation graph, coordinators, owner-registry, promotion protocol, and precipitates reduces agent/editor discovery cost while keeping hand-authored routes primary.`
  spec_ref = ~"./spw-architecture-ecology.spw"
- impl_ref = ~"../../.agents/plans/spw-architecture-ecology/PLAN.md"
- probe_ref = `rg 'spw-architecture-ecology|ecology_coordinators|owner-registry' .spw .agents/plans/spw-architecture-ecology`
+ impl_ref = ~"../../.agents/plans/archive/spw-architecture-ecology/PLAN.md"
+ probe_ref = `rg 'spw-architecture-ecology|ecology_coordinators|owner-registry' .spw .agents/plans/archive/spw-architecture-ecology`
  falsification = `Agents still reconstruct authority and dependencies from file names, graph edges remain prose strings, or site.spw still lists >80 plan-level @ refs without coordinator routing.`
  status = "active"
 }[reg=facet]
@@ -438,6 +442,7 @@ fixity = "tending"
 dispatch: .{
  plan = @plan
  planning = @planning_ecology
+ owners = @owner_registry
  semantic_capacity = @semantic_capacity
  relational_design = @relational_design
  site = @site

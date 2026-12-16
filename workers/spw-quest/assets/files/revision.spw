@@ -1,0 +1,5 @@
+#[episode]{
+  ~[scene]{ a panel body drew a second wall on a phone, and its text sat on the line }
+  ![change]{ a body slot keeps no wall of its own below 45rem }
+  *[verify]{ heading, body and first line share one edge on fourteen frames }
+}

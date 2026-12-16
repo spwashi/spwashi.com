@@ -23,8 +23,8 @@
   --site-body-font: var(--site-editorial-font);
   font-family: var(--site-editorial-font);
   font-optical-sizing: auto;
-  line-height: 1.6;
-  font-size: clamp(1.1rem, 2vw, 1.25rem); /* Fluid type for optimal reading */
+  line-height: 1.62;
+  font-size: clamp(1.1rem, 1.02rem + 0.25vw, 1.26rem); /* Fluid type for optimal reading */
   max-inline-size: 65ch; /* Ideal line length for serifs */
   margin-inline: auto; /* Center structural columns */
   background-color: var(--surface-editorial);
@@ -34,15 +34,25 @@
 :where([data-spw-typeset="editorial"] [data-spw-typeset-surface="editorial"] :is(h1, h2)) {
   font-family: var(--site-editorial-font);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-variation-settings: "opsz" 36; /* Request display optics for large text */
   text-wrap: balance;
-  margin-block-end: 1rem;
+  margin-block-end: 0.75rem;
 }
 
 :where([data-spw-typeset="editorial"] [data-spw-typeset-surface="editorial"] :is(h3, h4)) {
   font-family: var(--site-editorial-font);
   font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 24;
+}
+
+:where([data-spw-typeset="editorial"] [data-spw-typeset-surface="editorial"] :is(.subheading, p.subheading)) {
+  font-family: var(--site-editorial-font);
+  font-size: 1.25em;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.76));
   font-variation-settings: "opsz" 24;
 }
 
@@ -55,7 +65,7 @@
 
 /* Contextual Spacing */
 :where([data-spw-typeset="editorial"] [data-spw-typeset-surface="editorial"] p + p) {
-  margin-block-start: 1.5em;
+  margin-block-start: 1.4em;
 }
 
 /* ==========================================================================
@@ -147,7 +157,9 @@
    3b. Reading Groove (Scroll Activation)
    ========================================================================== */
 
-:where(html[data-spw-reading-groove="on"], body[data-spw-reading-groove="on"]) {
+/* Declared on <body> as well as <html>: the mixes below read --ink, which a
+   surface may set on <body>, and the groove's colors follow the surface. */
+:where(html[data-spw-reading-groove="on"], html[data-spw-reading-groove="on"] > body) {
   --spw-reading-rest-opacity: 0.86;
   --spw-reading-near-opacity: 0.96;
   --spw-reading-lead-opacity: 1;
@@ -168,7 +180,7 @@
     inset 0.08rem 0 0 var(--spw-reading-lead-accent, transparent);
 }
 
-:where(html[data-spw-reading-groove="off"], body[data-spw-reading-groove="off"]) {
+:where(html[data-spw-reading-groove="off"], html[data-spw-reading-groove="off"] > body) {
   --spw-reading-rest-opacity: 1;
   --spw-reading-near-opacity: 1;
   --spw-reading-lead-opacity: 1;
@@ -176,7 +188,7 @@
 
 :where(
   html[data-spw-reading-groove="on"] main :is(article, > section) :is(
-    p, li, blockquote, figcaption, .inline-note, .frame-note, h2, h3
+    p, li, blockquote, figcaption, .inline-note, [data-spw-textual-role="note"], h2, h3
   )
 ) {
   transition:
@@ -188,10 +200,25 @@
     box-shadow 420ms var(--ease-settle, ease);
 }
 
+/* A frame you are in should not stay dim. Do not wait for reading-groove
+   JS; groove-off still forces full ink below. */
+:where(.spw-frame:is(:hover, :focus-within, :has([data-spw-reading-beat="lead"]))) {
+  --spw-reading-rest-opacity: var(--spw-reading-near-opacity, 0.96);
+  --spw-attention-opacity: var(--spw-reading-near-opacity, 0.96);
+}
+
+:where(html[data-spw-reading-groove="off"] .spw-frame) {
+  --spw-reading-rest-opacity: 1;
+}
+
 :where(html[data-spw-reading-groove="on"] [data-spw-reading-beat="rest"]) {
-  opacity: var(--spw-reading-rest-opacity, 0.86);
+  opacity: var(--spw-attention-opacity, var(--spw-reading-rest-opacity, 0.86));
   color: var(--spw-reading-rest-color, inherit);
   filter: saturate(0.98);
+}
+
+:where(html[data-spw-reading-groove="on"] [data-spw-reading-beat="rest"]:is(:hover, :focus-within)) {
+  opacity: var(--spw-reading-near-opacity, 0.96);
 }
 
 :where(html[data-spw-reading-groove="on"] [data-spw-reading-beat="near"]) {
@@ -231,10 +258,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(
-    html[data-spw-reading-groove="on"] [data-spw-reading-beat],
-    body[data-spw-reading-groove="on"] [data-spw-reading-beat]
-  ) {
+  :where(html[data-spw-reading-groove="on"] [data-spw-reading-beat]) {
     transition: none;
     transform: none;
     filter: none;
@@ -246,8 +270,32 @@
   }
 }
 
+/* Opacity composites through ancestors: a list item and its paragraph are one
+   reading seat, not two successive dimmers. These rules follow the reduced-motion
+   rest floor so focused controls retain full ink in either motion preference. */
+:where(html[data-spw-reading-groove="on"] [data-spw-reading-beat] [data-spw-reading-beat]) {
+  opacity: 1;
+}
+
+:where(html[data-spw-reading-groove="on"] [data-spw-reading-beat]:focus-within) {
+  opacity: var(--spw-reading-lead-opacity, 1);
+}
+
+:where(.spw-frame:focus-within) {
+  --spw-attention-opacity: var(--spw-reading-lead-opacity, 1);
+}
+
 :where(html[data-spw-pinch-scaling="true"], body[data-spw-pinch-scaling="true"]) {
+  --spw-pinch-origin: var(--spw-pinch-origin-x, 0px) var(--spw-pinch-origin-y, 0px);
   cursor: ns-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:where(html[data-spw-pinch-scaling="true"]) :where(main) {
+  transition:
+    padding var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+    gap var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
 /* ==========================================================================

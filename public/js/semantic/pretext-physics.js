@@ -1,15 +1,11 @@
 /**
  * pretext-physics.js
  * ---------------------------------------------------------------------------
- * Pretext Physics Runtime
+ * Lab projection over copy-flow. Not the site's text primitive.
  *
- * Purpose
- * - Make text behavior measurable, inspectable, and semantically responsive.
- * - Give designers a legible API for reading-aware interaction and
- *   microanimation.
- * - Keep runtime bounded, cache-heavy, and root-scoped.
- * - Expose useful internal concepts for later refinement without turning the
- *   module into a public grab-bag.
+ * Sitewide analysis: scripts/page-copy-audit.mjs
+ * Live orchestration: pretext-measurement-bus.js
+ * This module only mounts on [data-spw-pretext-live] inside pretext-lab.
  *
  * Public API
  * - initPretextPhysics(options)
@@ -616,7 +612,7 @@ function unmountInstance(state) {
    ========================================================================== */
 
 function resolveSemanticContext(el) {
-  const nearestFrame = el.closest('.site-frame');
+  const nearestFrame = el.closest('.spw-frame');
   const nearestArticle = el.closest('article');
   const nearestSection = el.closest('section');
   const nearestFigure = el.closest('figure');
@@ -1417,7 +1413,7 @@ function readFontProfile(computed) {
 }
 
 function readOperatorContext(el) {
-  return el.closest('.site-frame')?.dataset.spwOperator || FALLBACK_OPERATOR;
+  return el.closest('.spw-frame')?.dataset.spwOperator || FALLBACK_OPERATOR;
 }
 
 function classifyWidthClass(width) {
@@ -1432,8 +1428,14 @@ function widthKey(width, step) {
   return String(quantize(width, step));
 }
 
+/* Same floor pretext-measurement-bus applies: a collapsed host (0/near-0 width)
+   must not reach the layout engine, which projects one-character-per-line
+   columns from degenerate widths. Clamping here keeps widthKey cache keys and
+   measured layouts coherent. */
+const MIN_LAYOUT_WIDTH_PX = 40;
+
 function quantize(value, step) {
-  return Math.round(value / step) * step;
+  return Math.max(MIN_LAYOUT_WIDTH_PX, Math.round(value / step) * step);
 }
 
 function quantizeInfluence(value) {
@@ -1473,3 +1475,40 @@ function normalizeText(value = '') {
 function humanize(value = '') {
   return normalizeText(value).replace(/[_-]+/g, ' ').toLowerCase();
 }
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'pretext-physics',
+  mount: (_ctx, root) => {
+    if (!root || root.nodeType !== 1) return;
+    // Catalog-mounted lab hosts stay quiet: measure and classify, do not
+    // ornament, pulse, or project from pointer. DEFAULTS keep those on for
+    // compose/direct callers.
+    return initPretextPhysics({
+      root,
+      ornamentEnabled: false,
+      rhythmEnabled: false,
+      pointerProjectionEnabled: false,
+    });
+  },
+  describes: 'lab[copy-flow.projection] live-host[wrap.width-class] not-sitewide-physics',
+  updates: [
+    'measure:data-text-wrap',
+    'measure:data-text-measure',
+    'measure:data-text-width-class',
+    'measure:data-spw-pretext-width-class',
+    'measure:--pretext-canonical-width',
+    'measure:--pretext-projected-width',
+  ],
+  evaluates: [],
+  timingArc: 'visible-lab',
+  effectScope: ['local-dom', 'css-vars', 'geometry'],
+  contract: Object.freeze({
+    story: 'Measures real text measure and width class inside opt-in editorial frames so CSS can adapt wrapping to content geometry without mutating copy globally.',
+    wonder: ['constraint', 'comparison'],
+    host: '[data-spw-pretext-live] or opt-in [data-spw-feature~="pretext-lab"]',
+    css: ['public/css/systems/pretext-physics.css'],
+    value: 'Brings typographic measure awareness as CSS custom properties and legible attributes with clean opt-in containment.',
+  }),
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

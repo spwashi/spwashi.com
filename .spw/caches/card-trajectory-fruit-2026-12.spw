@@ -1,0 +1,198 @@
+# Spw Card Primitive, Subvocal Trajectory, Ephemeral Infrastructure & Professional Fruit (2026-12) — prime
+#
+# Declared Spw operation: prime
+# Tightens four coupled architectural axes onto existing coordinates without
+# adding a new data-spw-* family or forking workbench grammar:
+#   1. Spw syntax utility & unified Spw Card altitudes (atom ~> line ~> block)
+#   2. Subvocalizing attentional trajectory (prosody = stance & breath & juncture)
+#   3. Supportive, ephemeral, and transitionary regimes + single-owner leases
+#   4. Shareable OG/summary voice, premise tightening, and professional fruit across peers
+
+#>card_trajectory_fruit_2026_12
+#:cache #!prime #!cards #!trajectory #!ephemeral #!peers #!voice
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@scholarly_utilization: ~"../language/scholarly-expression-utilization.spw"
+@operator_typography: ~"../language/operator-typography.spw"
+@expression_card: ~"../conventions/expression-card.spw"
+@interaction_cache: ~"../conventions/interaction-cache.spw"
+@charge_cycle: ~"../conventions/charge-cycle.spw"
+@attention_field: ~"../conventions/attention-field.spw"
+@cauldron_registers: ~"../conventions/cauldron-registers.spw"
+@expressive_registers: ~"../conventions/expressive-registers.spw"
+@semantic_braces: ~"../conventions/semantic-braces.spw"
+@copy_accessor: ~"../conventions/copy-accessor.spw"
+@word_sets: ~"../conventions/word-sets.spw"
+@ecosystem_bundles: ~"../surfaces/ecosystem-marketing-bundles.spw"
+@product_lines: ~"../surfaces/product-lines.spw"
+@collectible_ecology: ~"./collectible-chip-typographic-ecology-2026-12.spw"
+@nav_ergonomics: ~"./spw-navigation-ergonomics-2026-11.spw"
+@native_components: ~"./spw-native-components-2026-11.spw"
+@permaculture_model: ~"./permaculture-data-model-2026-09.spw"
+@read_aloud: ~"./read-aloud-typography-2026-11.spw"
+@set_marks_brief: ~"./set-marks-render-brief-2026-11.spw"
+@og_preview_study: ~"../../public/images/renders/2026-12-06-og-preview-study/study.spw"
+@spw_expression_el: ~"../../public/js/interface/spw-expression.js"
+@pronunciation_ui: ~"../../public/js/interface/pronunciation.js"
+@interaction_story: ~"../../public/js/runtime/interaction/story.js"
+@charge_field_runtime: ~"../../public/js/runtime/physics/charge-field.js"
+@expression_query: ~"../../public/js/semantic/expression-query.js"
+
+operation = "prime"
+fixity = "experimental"
+expression = spw[utility]{ atom ~> line ~> card } ~> prosody(trajectory) ~> { .supportive, ?ephemeral, ~transitionary } ~> *fruit<peers>
+
+^"thesis"{
+  claim #card-trajectory-fruit-001 {
+    layer = "pragmatic"
+    hypothesis = `Projecting one parsed Spw model across three altitudes (chip, line, card), reading joins and operators as subvocal trajectory prosody, deriving supportive/ephemeral/transitionary regimes from existing coordinates, and treating shareable OG summaries as outbound fruit seeds eliminates parallel expression builders and closes Carry/Return across peers.`
+    expression = model[single]{ card & prosody & lease } ~> (*fruit ~ @ecosystem_bundles)<no_new_attrs>
+    *evidence = `Five JS modules currently assemble expressions separately (@expression_card), three modules write data-spw-charge independently (@charge_cycle), 12 of 19 operator geometries lack typographic projection (@operator_typography), and 5 active peer hosts carry 0 return links (@ecosystem_bundles).`
+    spec_ref = ~"./card-trajectory-fruit-2026-12.spw"
+    impl_ref = @expression_query
+    probe_ref = `npm run spw:integrity && npm run wonder -- --surface card-trajectory-fruit-2026-12 && rg -l 'compileSpwBlock|composedExpression|scanSpwExpression' public/js`
+    falsification = `A sixth expression builder or new data-spw-* persistence family is minted, ephemeral hints leave DOM/storage residue after Escape, or OG route tags ship container-voice placards before passing peer-utterance review.`
+    status = "active"
+  }
+}[reg=facet]
+
+^"measurements_2026_12_06"{
+  %parallel_expression_builders {
+    kind = "objective"
+    source = "rg -l compileSpwBlock|composedExpression|scanSpwExpression|SPW_EXPRESSION_TAG public/js"
+    value = 5
+    unit = "modules (lab, toolmaker, registers, spw-expression, seed-card)"
+  }
+  %authored_editable_hosts {
+    kind = "objective"
+    source = ".spw/conventions/expression-card.spw#dissolution_direction"
+    value = 0
+    unit = "HTML hosts carrying data-spw-editable=true"
+  }
+  %independent_charge_writers {
+    kind = "objective"
+    source = ".spw/conventions/charge-cycle.spw#disambiguation"
+    value = 3
+    unit = "modules (brace-gestures, haptics, brace-pivots)"
+  }
+  %unprojected_operator_geometries {
+    kind = "objective"
+    source = ".spw/language/operator-typography.spw#wiring_boundary"
+    value = 12
+    unit = "geometries (of 19 derived)"
+  }
+  %peer_hosts_zero_return {
+    kind = "objective"
+    source = ".spw/surfaces/ecosystem-marketing-bundles.spw#summary"
+    value = 5
+    unit = "active peer hosts with 0 return links to spwashi.com"
+  }
+}[reg=facet]
+
+^"law_1_spw_card_altitudes"{
+  ~#with: @expression_card @nav_ergonomics @native_components @expression_query
+  altitudes = {
+    atom[chip]: op & noun & bracket[one_max];
+    line[handle]: @spw_expression_el{ slots, scrub, peek, noscript_links };
+    block[card]: @expression_card{ joins, empty_slot_reading, close_collect, capture_crop }
+  }
+  convergence = builders[five] ~> primitive[single]{ render; turn; serialize; collect }
+  vocabulary_lock = {
+    lens: selection[content, conduit];
+    form: silhouette{ collar, well, sleeve, rim };
+    register: @expressive_registers[channel_weights];
+    polarity: (open[objective] ~ close[subjective]) & ~!(valence[boon, bane])
+  }
+  premise_tightener = idea[foggy] ~> card[atomic_slots]{ goal & limit } ~> %verify{ turn_modes, crop_1200x630, read_aloud }
+}[reg=facet]
+
+^"law_2_subvocal_attentional_trajectory"{
+  ~#with: @operator_typography @semantic_braces @read_aloud @pronunciation_ui @interaction_story
+  definition = rehearsal[inner_speech]{ here ~> primed ~ consequence } & ~!(isolated_sigil_gloss)
+  stance_axes = {
+    points[anchor, ground]: weight & ~!(width_shift);
+    threads[potential, subject]: tracking[roomy_only];
+    planes[layer, substrate, scene]: recession[figure_leads];
+    edges[concept, scope]: asymmetry(open ~ close);
+    events[wonder, action, lift]: slant[motion_only];
+    quantities[value, ratio, mode]: numerals[tabular_fixed]
+  }
+  juncture_rhythm = { comma[parallel], semicolon[ordinal], arrow[anticipatory], tilde[echo], ampersand[coupled] }
+  single_reader = { @pronunciation_ui, @spw_expression_el, @interaction_story } ~> #readSubvocalTrajectory{ visual_slope & hold_peek & aria_status }
+}[reg=facet]
+
+^"law_3_supportive_ephemeral_transitionary"{
+  ~#with: @cauldron_registers @interaction_cache @charge_cycle @attention_field @word_sets
+  coordinate_rule = regimes[three] <~ (fixity & charge_phase & seam) & ~!(attr_family[new])
+  regimes = .{
+    supportive = .ground[stable, local]{ landmarks, slot_walls, handle_rest, noscript_html } ~> planes[recede]
+    ephemeral = ?rehearsal[arming, preview, local]{ hold_peek, subvocal_whisper, resonance_ring, credit_delta } ~> decay[zero_residue]
+    transitionary = ~bridge[transferring, cross_seam]{ close_brace_collect, cauldron_carry, url_spw_handoff } ~> (.settled & bridge[dissolve])
+  }[reg=facet]
+  plumbing = {
+    charge_owner: writers[three] ~> @charge_field_runtime[single];
+    ephemeral_lease: timers[ad_hoc] ~> phase_arc_lease{ settle_120ms, max_2000ms, escape_clear, capture_quantize };
+    carry_face: { .cauldron; ~cauldron; *cauldron; ^cauldron } & ~!(verb_rail[redundant])
+  }
+}[reg=facet]
+
+^"law_4_shareable_voice_and_professional_fruit"{
+  ~#with: @copy_accessor @ecosystem_bundles @product_lines @permaculture_model @set_marks_brief @og_preview_study
+  outbound_card = card[entry]{ figure & premise & handle } ~> ~share[cold_arrival]{ utterance[peer_forward] & proof[tactile_crop] & door[return] }
+  og_guards = {
+    utterance: @copy_accessor[beet_stain] & { phenomenon, (goal & limit) } & ~!(container_placard);
+    crop: figure[scan, swatch, diagram] & premise[greyscale_durable, thumb_legible] & ~!(miniature_chrome);
+    reference_shelf: @og_preview_study[unintegrated] ~> ?wonder_og_shareable_fruit
+  }
+  orchard_cycle = .soil(supportive_craft) ~> ?blossom(free_10s_wonder) ~> *fruit[day_13th, day_26th]{ client_value & public_edition } ~> ~seed(shareable_card ~> peer@guild)
+  peer_grafting = {
+    domain_peers: hosts[specialized] & return_legs[quiet_craft] & boundary[smut_decoupled];
+    human_peers: { engineer, illustrator, author }[sovereign] <~> card_joint{ scope_card, taste_card, folio, referral_card }
+  }
+}[reg=facet]
+
+# ── Wonders: Premise Tightening, Subvocal Prosody & Shareable Fruit ────
+
+#>wonder_card_premise_tightener
+?["Does constraining a route or service premise into one turnable Spw Card (atomic slots + live joins + empty-slot reading) expose weak framing faster than prose editing?"]{
+  #:depth #!educational ~#lens(constraint)
+  ~#with: @expression_card @scholarly_utilization @copy_accessor
+  ~#taste: "A card whose slots turn should act like a lathe for ideas: if the chips do not bite when turned across [wonder], [brief], and [peer], the premise is still fog."
+  ~#hypothesis: "Authoring root[posture]{goal & limit}<conduit> with 1-2 word tokens forces container meta-copy out before layout or share-card rendering begins."
+  ~#expect: "Five separate JS expression builders currently exist and 0 HTML hosts stamp data-spw-editable=true, so no live route yet uses the unified card primitive as an authoring bench."
+  ~#tension: "Over-compressing nuanced editorial essays into four rigid boxes risks sloganizing warmth if the card replaces prose instead of anchoring it."
+  !probe{ "rg -l 'compileSpwBlock|composedExpression|scanSpwExpression' public/js && rg -c 'data-spw-editable' --glob '*.html' ." }
+  $%[card.buildersRemaining, card.turnableHosts, premise.containerCopyCut]
+}
+
+#>wonder_subvocal_trajectory_prosody
+?["When hold-peek and operator typography project one subvocal trajectory (here ~> primed ~ consequence), can a reader anticipate where a turn or hop lands without tooltip clutter?"]{
+  #:depth #!experiential ~#lens(resonance)
+  ~#with: @operator_typography @pronunciation_ui @interaction_story @spw_expression_el
+  ~#taste: "Inner speech wants rhythm and direction — stance at the front, breath at the walls, and honest silence once settled."
+  ~#hypothesis: "Replacing isolated sigil tooltips (pronunciation.js) with one trajectory phrase shared across hold-peek, room-free typographic slope, and aria status makes movement predictable on both coarse touch and keyboard."
+  ~#expect: "pronunciation.js listens only to brace:charged for single-operator glosses, while story.js formats !phase ~> $pulse with zero visible or spoken consumers."
+  ~#tension: "Speaking every hover or scroll transition becomes chatter; the lease must gate subvocal cues strictly to intentional arming/hold and silent rest."
+  !probe{ "rg -n 'brace:charged|readInteractionStory|slotSummary' public/js/interface public/js/runtime" }
+  $%[trajectory.readersUnified, trajectory.chatterZeroAtRest, trajectory.anticipationAccuracy]
+}
+
+#>wonder_og_shareable_fruit
+?["What OG preview card and summary grammar makes a link feel like peer-shared fruit (utterance + tactile proof) rather than an administrative directory placard?"]{
+  #:depth #!stylistic ~#lens(projection)
+  ~#with: @og_preview_study @set_marks_brief @copy_accessor @ecosystem_bundles
+  ~#taste: "A shared link in chat is one maker handing another a piece of fruit: the skin should show the grain of the work and speak in a voice worth quoting."
+  ~#hypothesis: "Pairing one uncropped tactile scan or specimen with a 3-6 word greyscale-durable premise and a peer-forward og_description (phenomenon or goal & limit) outperforms miniature webpage layouts at 320px chat width."
+  ~#expect: "Three 2026-12-06 1200x630 folio-composited studies sit unintegrated in public/images/renders/2026-12-06-og-preview-study/ as baseline references while live route og_image tags remain untouched."
+  ~#tension: "Zero-lettering material silhouettes (@set_marks_brief) travel cleanly across hosts, whereas lettered premise cards carry sharper context in feeds that strip og_description."
+  !probe{ "ls -la public/images/renders/2026-12-06-og-preview-study/ && npm run audit:copy:accessor" }
+  $%[og.silhouetteOnly, og.scanPlusPremise, og.capturedSpwCard]
+}
+
+validation = #[
+  `npm run spw:integrity`,
+  `npm run wonder -- --surface card-trajectory-fruit-2026-12`,
+  `npm run check:local`,
+][reg=set]

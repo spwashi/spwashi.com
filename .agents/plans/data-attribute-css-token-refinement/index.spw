@@ -1,0 +1,93 @@
+# Review 2026-11-06 — keep as the stable token/attribute alignment owner; items 1-2 hold, item 3 waits on the creator with a sharper fallback-only form on the table; near archive once it is decided.
+# Data Attribute and CSS Token Refinement — dispatch
+#
+# 2026-08-22. Token anchors, attribute bridges, and fallback hygiene.
+
+#>data_attribute_css_token_refinement
+#:plan #!tokens #!attributes #!css #!semantics
+#:operation #!align
+#:fixity #!stable
+#:layer #!tokens
+
+expression = #>data_attribute_css_token_refinement[align]{tokens.fallbacks}(css)<one_definition>
+
+operation = "align"
+fixity = "stable"
+date = "2026-08-22"
+
+@plan: ~"./PLAN.md"
+@attribute_governance: ~"../../../.spw/conventions/data-spw-attribute-governance.spw"
+@dimension_vocabulary: ~"../../../.spw/conventions/dimension-vocabulary.spw"
+@core_tokens: ~"../../../public/css/tokens/core.css"
+@dimensions_tokens: ~"../../../public/css/tokens/dimensions.css"
+@flourish_tokens: ~"../../../public/css/tokens/flourish-defaults.css"
+@plans_root: ~"../../../.agents/plans/index.spw"
+
+intent: .{
+  owner = #data_attribute_css_token_refinement
+  kind = #!plan
+  bucket = #!css_layout_interaction
+  artifacts = { @plan }
+  goal = { @core_tokens; @dimensions_tokens; @flourish_tokens } ~> fallback_hygiene<one_definition>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { observation, align, tending }
+  layer = #!tokens
+  phase = { align, contract }
+  memory = #!hot
+  bucket = #!css_layout_interaction
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = phenomenon[one_name] & data_attr[typed_bridge] ~> tokens_bedrock
+  concepts = { token_bedrock, typed_attr_bridge, fallback_hygiene, semantic_writes, one_definition }
+  surfaces = { @core_tokens, @dimensions_tokens, @flourish_tokens, @attribute_governance, @dimension_vocabulary }
+  fixity = #!stable
+}[reg=facet]
+
+^"token_algebra"{
+  bedrock_precedence = { @core_tokens, @flourish_tokens } ~> { grammar, components, routes }
+  thermodynamic_bridge = data_spw{ tangibility, viscosity, coherence, accent_strength } ~> typed_attr<css_custom_property>
+  write_governance = { author_owned; transient_state; inspection_hint } & dom_contracts<guarded_write>
+  fallback_hygiene = var_ref@css & (defined@core_tokens & uniform_fallback) ~> ~!(silent_fork)
+}[reg=facet]
+
+^"owner_claim"{
+  claim_id = "plan-data_attribute_css_token_refinement-001"
+  layer = "pragmatic"
+  expression = tokens[bedrock]{ @core_tokens & @dimensions_tokens } ~> fallback_hygiene<one_definition>
+  hypothesis = "Anchoring shared tokens in tokens/ and bridging thermodynamic data attributes via typed attr() eliminates unanchored and conflicting fallbacks."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../public/css/tokens/core.css"
+  probe_ref = `npm run audit:css-custom-properties && npm run check:css`
+  falsification = "A shared custom property resolves differently across call sites, lacks a tokens/ anchor, or bypasses guarded runtime writes."
+  status = "active"
+}[reg=facet]
+
+^"invariants"{
+  token_anchor = shared_tokens ~> { @core_tokens, @flourish_tokens }<single_anchor>
+  attr_bridge = @dimensions_tokens[supports_attr] ~> { spw_tangibility, spw_viscosity, spw_coherence, spw_accent_strength }
+  guarded_writes = js_attribute_writes ~> dom_contracts[guarded] & ~!(css_mutation[silent])
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run check:css" }
+  !run{ "npm run audit:css-custom-properties" }
+  !run{ "npm run catalog" }
+  !run{ "npm run check:local" }
+}[reg=facet]
+
+#>wonder_token_fallback_hygiene
+?["Is item 3 wanted: a report of var() references with no definition and no fallback in the five files it names?"]{
+  #:depth #!computational ~#lens(constraint)
+  ~#with: @plan @core_tokens
+  ~#taste: "A token read only through fallbacks is a quiet fork: each call site picks its own value, and a reader tracing --shape-panel finds three answers."
+  ~#hypothesis: "A var() with neither a definition nor a fallback paints nothing and says nothing; a report-only check names each one before a page shows it."
+  ~#tension: "audit:css-custom-properties already reads self-references and root writes; a third report is one more to read, for a failure no one has seen land."
+  ~#expect: "Most references in the five files carry no fallback, and nearly all of those name a token core.css defines, so the report would be short."
+  ~#unblocks: "item 3's report-only check, or closing the plan as the bedrock rule it already is"
+  ~#probe(run)
+  !probe{ "rg -o 'var\\(--[a-z0-9-]+\\)' public/css/grammar/syntax.css public/css/components/foundation.css public/css/systems/pretext-physics.css public/css/effects/metaphysical-paper.css src/styles/entries/design-experiments.css | wc -l" }
+  $%[item3.wanted, item3.declined, item3.folded, item3.fallbackOnly]
+}

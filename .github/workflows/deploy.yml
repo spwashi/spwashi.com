@@ -18,26 +18,56 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      # The push test archives the workbench gitlink. An empty submodule
+      # directory makes that archive walk up into this repo, where the pin
+      # is not a tree. Depth 1 of the recorded commit is enough to archive it.
+      - uses: actions/checkout@v7
         with:
-          node-version: '20'
+          submodules: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
           cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            .spw/_workbench/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build site
-        run: npm run build
+      - name: Install pinned workbench tools
+        run: npm ci --prefix .spw/_workbench --ignore-scripts
+
+      # tsc incremental state and input-hash stamps. A stale entry is safe: a pass
+      # whose inputs changed misses its stamp and runs. Test stamps are not cached,
+      # so the module suite always runs here.
+      - name: Restore compile stamps
+        uses: actions/cache@v6
+        with:
+          path: .tmp/tsc
+          key: tsc-${{ runner.os }}-node26-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            tsc-${{ runner.os }}-node26-${{ hashFiles('package-lock.json') }}-
+
+      # Site gate only. Browser smoke, the plan index, citations, and npm audit
+      # run from nightly.yml on this commit once the workflow completes.
+      - name: Validate source and generated contracts
+        run: npm run check:local
+
+      - name: Build and validate deploy artifact
+        run: npm run build:site:run
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          # v4 and later leave dot folders out unless asked. dist/ serves
+          # .well-known (security.txt) and .spw (site.spw).
+          include-hidden-files: true
 
   deploy:
     needs: build
@@ -48,4 +78,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

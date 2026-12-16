@@ -1,5 +1,9 @@
 # Plan: profile-character-card-development
 
+**Status 2026-11-06.** The substrate and slots landed: `renderProfileCard` in `public/js/modules/profile/builder.js` emits the `data-spw-slot` contract (53e21f01, 2026-06-01). Since 2026-10-10 this plan also owns the RPG Wednesday route, whose direction was the Inktober table (28eb4dba). October has now closed, and the frame still invites October drawing (`index.spw#wonder_profile_character_card_development_after_october`). Since 2026-10-10 only cross-cutting commits touched these paths (1a8f2acf, 49cb094e). The cast lens and the author handoff have not started, and `/play/rpg-wednesday/cast/` has no cards. Next slice: one cast card promoted from one session note, gated on the creator picking the figure and the session. Found on re-read: the card's "develop style in Midjourney" action left `/tools/character-sheet/` in the shell migration (a46d9041, 2026-07-26), while `/tools/midjourney/` still reads `?style-packet=` (slice 2).
+
+**Related:** [skill-folio-operating-system](../archive/skill-folio-operating-system/PLAN.md) (archived). **Absorbed 2026-10-06:** [rpg-character-hub](../archive/rpg-character-hub/PLAN.md) · [rpg-session-notes](../archive/rpg-session-notes/PLAN.md). **Absorbed 2026-10-10:** [rpg-portal-fantasy](../archive/rpg-portal-fantasy/PLAN.md) (route ownership).
+
 Refine the shared concept behind the existing profile builder, character sheet builder, and future cast references so they read as one development model instead of adjacent tools with overlapping language, and so their editorial utility is explicit rather than incidental.
 
 ## Goal
@@ -35,16 +39,7 @@ It should not require:
 
 ## Files
 
-[NEW] .agents/plans/profile-character-card-development/PLAN.md
-[NEW] .agents/plans/profile-character-card-development/profile-character-card-development.spw
-[MOD?] tools/profile/index.html — if the route copy should explicitly describe lensing rather than a single professional use case
-[MOD?] tools/character-sheet/index.html — if the route copy should explicitly describe shared substrate plus translation lens
-[MOD?] play/rpg-wednesday/cast/index.html — if future cast entries should be framed as character-card promotions rather than generic references
-[MOD?] public/js/spw-profile-builder.js — if the data model should expose lens, development state, or card family more explicitly
-[MOD?] public/js/spw-profile-tool.js — if presets should become named lenses instead of route-specific presets only
-[MOD?] public/css/profile-card.css — if development-state and family semantics need clearer variable contracts
-[MOD?] .agents/plans/blog-blob-spw/PLAN.md — if blobs become a source object for some profile/character cards
-[MOD?] .agents/plans/rpg-session-notes/PLAN.md — if session notes become a source object for cast-card promotion
+The seams, when a slice needs them: `tools/profile/index.html` and `tools/character-sheet/index.html` (route copy for lenses), `play/rpg-wednesday/cast/index.html` (cast cards), `public/js/modules/profile/builder.js` and `tool.js` (lens, development state, family), and `public/css/components/cards/profile-card.css` (state and family variables). The source objects are [blog-blob-spw](../blog-blob-spw/PLAN.md) and the archived [rpg-session-notes](../archive/rpg-session-notes/PLAN.md).
 
 Craft guard:
 - The card substrate must stay shared enough to feel like one family.
@@ -62,7 +57,7 @@ Current repo shape:
 - `/tools/profile/` uses the shared card system as a local-only professional profile builder.
 - `/tools/character-sheet/` already proves that the same substrate can support a character-to-application translation lens.
 - `public/js/modules/profile/builder.js` and `public/js/modules/profile/tool.js` provide one shared data and rendering path.
-- `public/css/profile-card.css` already carries development-state semantics such as depth, completeness, focus, and card charge.
+- `public/css/components/cards/profile-card.css` already carries development-state semantics such as depth, completeness, focus, and card charge.
 - `/play/rpg-wednesday/cast/` currently has no card implementation, but its eventual recurring-character references fit the same family.
 
 The concept gap is not renderer capability. The gap is doctrine: what kind of thing this card is, when it should be used, and how its lenses relate.
@@ -78,45 +73,6 @@ The concept gap is not renderer capability. The gap is doctrine: what kind of th
    - `character lens` for fictional or worldbuilding articulation
    - `translation lens` for moving between imaginative and professional language
    - `cast lens` for recurring campaign references
-
-## 2026 Self-Imagination + Funding/Services Tranche (Cross-Ref)
-This tranche (detailed in expressive-layout-tropes-fidget-manuscript/PLAN.md "Funding, Services..." section and funding-proof-cards/PLAN.md) makes the character/profile card system an explicit instrument for **self-imagination as funding and capacity development**:
-
-- Character Sheet Builder is reframed (in copy + optional flows) as the place where a creator practices the personality, theme, and developmental posture of the self/work that will later commission or be commissioned.
-- Optional process flows (playful random seeds, wonder-primed generation, lens cycling, priming pressures to cauldron) reduce friction while inviting depth. The card becomes a living record of "who I am becoming in order to do the next work."
-- Microinteractions + grounding (trope marks on preset/random/field changes, vocabulary resonance, richer cauldron ingredients with character-origin) create the literacy and trace channels powerusers expect.
-- Direct tie to budgeting tool and services register: "Map the character arc → fund the capacity → commission the work that fits the person you practiced becoming."
-- Metacognitive profiles (from prior tranche) can gently surface inside the builder as developmental climate suggestions (never required).
-- Strengthens the "lenses not collapse" doctrine: the translation map and multi-lens presets already embody this; the tranche makes the *why* (self-imagination for clearer, more personal asks) even more legible.
-
-No change to the shared renderer or core data model unless a future patch requires it. This work keeps the card substrate honest as a portable, multi-lens identity instrument while giving it a clear role in the funding/self-prep ecology.
-
-See also:
-- expressive-layout-tropes-fidget-manuscript/PLAN.md (primary coordination + execution log)
-- funding-proof-cards/PLAN.md (funding surface evolution)
-
-### Clarity of Semantic Layers, Option/Subitem Flow/Wrapping/Hierarchy, Component Composition (Current Pass)
-This pass directly addressed "clarity of semantic layers, option or subitem flow/wrapping/hierarchy; component composition":
-
-- **Rendered cards now emit the canonical slot contract**: Updated `modules/profile/builder.js` renderProfileCard to add `data-spw-slot="header"`, `data-spw-slot="meta"`, `data-spw-slot="body"`, `data-spw-slot="footer"` on the major regions of the live `.profile-card`. This makes every published character/profile card a first-class, inspectable specimen of the universal slots anatomy documented in `/design/slots/`.
-- **Improved clarity in live builders**: Added explicit guidance in the character-sheet builder navigation area explaining that the panels are compositional slots with clear hierarchy (primary/secondary/tertiary from the taxonomy). On narrow screens they stack cleanly; the preview is the composed result.
-- **Hierarchy + wrapping enhancements**: Strengthened visual distinction for badge clusters (primary/approach/role vs. secondary/context/domain) in `profile-card.css` with better opacity/weight and explicit flex-wrap behavior that holds up on mobile without breaking composition.
-- **Design surface wiring**: Added a direct call-out in `/design/components/` linking the live rendered cards (now with proper slots) back to the glossary and `/design/slots/`. This closes the "edit → render → inspect composition" loop for producers, designers, and powerusers.
-- **Semantic layer consistency**: The change reinforces that the same slot grammar (header → meta → body → figure → actions → footer) applies across frames, cards, and the visual canon tools (Midjourney packets, etc.).
-
-These are minimal, high-leverage patches that make the semantic model more legible without altering visual design or adding bloat. The rendered card is now both a practical output *and* a teaching specimen for component composition.
-
-All changes pass git diff --check + node --check. Plans and live surfaces are now better aligned on slots, hierarchy, and composition.
-This tranche directly improved the *value and discoverability of the rendered .profile-card / character cards* as first-class inputs to visual style work:
-- One-click "develop style in Midjourney" action from the live rendered preview that constructs a portable style/identity packet, copies it, and navigates with `?style-packet=...` query combinatorics.
-- Producer/director copy added in Midjourney bench and design/slots explicitly explaining how to use rendered cards + slots + palettes + Midjourney packets to develop and maintain a coherent visual style across a project.
-- Local image mounting/pasting UX enhanced with an explicit drop/paste zone on the Midjourney bench that participates in image-metaphysics + prompt memory (associates studies with packets for recall).
-- Slots (design/slots + builder panels) wired as the ergonomic tuning grammar between card rendering and image canon.
-- Edit/read/preview modes in the builder benefit from the stronger "rendered output as contract" emphasis and the preview panel now surfaces the style handoff affordance.
-- Runtime instrumentability: bus events (`rendered-card-to-style-packet`, `style-packet-from-card`), query param consumption, and data attrs for the flows.
-- Consolidation: packet concept (vision seed, style packet, character tropes) now flows more cleanly between cauldron → character builder → Midjourney.
-
-All changes surgical, build on existing Spw semantics (data-spw-slot, operators on cards, promptability), respect AGENTS.md, and make the "rendered card" a high-value, discoverable artifact for both personal imagination development and professional visual production.
 
 3. **Family over template clones**
    These are not separate widgets. They are one family of cards with shared anatomy and different projection rules.
@@ -146,6 +102,19 @@ All changes surgical, build on existing Spw semantics (data-spw-slot, operators 
    - what voice or pressure should remain legible
    - what evidence or canon boundaries matter
    - what simplifications would become distortions
+
+## Landed passes
+
+- **Self-imagination tranche (2026-06-01, 53e21f01).** The character sheet builder became the place where a creator practises the personality, theme and developmental posture of the self that will later commission, or be commissioned: "Map the character arc → fund the capacity → commission the work that fits the person you practiced becoming." It came with optional seeds and lens cycling, and no change to the renderer. The detail is in the archived [expressive-layout-tropes-fidget-manuscript](../archive/expressive-layout-tropes-fidget-manuscript/PLAN.md) and [funding-proof-cards](../archive/funding-proof-cards/PLAN.md).
+- **Slots and composition (same commit).** Rendered cards emit `data-spw-slot` (header, meta, body, footer). The character sheet says its panels are compositional slots (`tools/character-sheet/index.html`, "The panels below are compositional slots"). `/design/components/` links the live cards to `/design/slots/`, and `profile-card.css` separates primary from secondary badge clusters with a flex-wrap that holds on a phone.
+- **Card to Midjourney, half left.** The same commit added a "develop style in Midjourney" action on the character sheet's preview, which built a style packet and sent it as `?style-packet=`. The shell migration (a46d9041) dropped that producer from `tools/character-sheet/index.html`. The consumer in `tools/midjourney/index.html` (its inline script, `style-packet-from-card`) and the drop/paste zone remain.
+
+## Next slices
+
+1. **The first cast card.** One recurring figure, promoted from one session note (`play/rpg-wednesday/sessions/2026-05-13/` is the only one), authored as static markup with the slot contract in `play/rpg-wednesday/cast/index.html`, so that it reads with JavaScript off. Gate: the creator picks the figure and the session (`index.spw#wonder_profile_character_card_development_first_cast`). Verify: `rg -c "profile-card" play/rpg-wednesday/cast/index.html` reads 1, and the card holds the figure's story, not its players.
+2. **The style packet's other half.** Restore one action on the character sheet's preview, retire the consumer on `/tools/midjourney/`, or point the packet at a scan instead of a render. Since 2026-11-05 the creator has wanted their own art first and Midjourney only where it belongs, which makes this a choice, not a repair (`index.spw#wonder_profile_character_card_development_style_packet`). Verify: `rg -n "style-packet" tools/` shows either both halves or neither.
+3. **After October.** `#inktober-31` on `/play/rpg-wednesday/` still opens "October is a good month to draw with the table". What the frame becomes is the creator's call (`index.spw#wonder_profile_character_card_development_after_october`); the table shelf below it, where "new table art lands … mine first", is where the creator's own art would open the route (midjourney-design-concepts, slice 4).
+4. **Film's bridge stays with topics.** Read 2026-11-17: `/play/` and `/topics/craft/` already link `/tools/character-sheet/`. `/topics/film/` does not. That link is [topic-building-blocks](../topic-building-blocks/PLAN.md) H3. This plan still owns the card.
 
 ## Distinctions
 
@@ -240,7 +209,7 @@ Author-handoff rule:
 - semantic read-through against `tools/profile/index.html`
 - semantic read-through against `tools/character-sheet/index.html`
 - semantic read-through against `.agents/plans/blog-blob-spw/PLAN.md`
-- semantic read-through against `.agents/plans/rpg-session-notes/PLAN.md`
+- semantic read-through against `.agents/plans/archive/rpg-session-notes/PLAN.md`
 - confirm the distinctions between profile card, character card, cast card, and translation lens are crisp enough to guide later implementation
 
 ## Failure Modes
@@ -256,3 +225,9 @@ Author-handoff rule:
 ## Recommendation
 
 Treat the existing profile-card system as a shared identity-card substrate with explicit lenses rather than route-specific one-off concepts. Keep the renderer family unified, let routes choose projection rules, and let future blog blobs and RPG session notes serve as source seams for deeper card development. Editorially, treat cards as compact recurring reference objects that help prose stay anchored, not only as exportable artifacts. For future hired authors, treat cards as compact briefing surfaces that preserve identity, pressure, and terminology without replacing a fuller assignment brief.
+
+## Absorbed 2026-10-10 — rpg-portal-fantasy (RPG Wednesday route)
+
+Source: [rpg-portal-fantasy](../archive/rpg-portal-fantasy/PLAN.md). Its patches 001–012 landed by 2026-05-27; Patch 012's home consequence block left `index.html` in a7cacb5d, and its Kernel Codex station never started. It is not carried here. This plan now answers for `/play/rpg-wednesday/`.
+- Current direction (28eb4dba, creator 2026-09-28): the table is joined on your own time (make a character, bring a doodle, keep a sheet). `#inktober-31` offers a piece a day or a batch scanned by the 31st. Its closes `*ink[13]{A}`, `*ink[26]{B}`, `*ink[31]{C}` light through `public/js/modules/rpg-wednesday/morale-closes.js`, stay in the reader's browser, and read as plain milestones with JS off.
+- Keep: no invitation to live sessions, and no copy that assumes a fixed group. The legal name stays off the name-cadence easter egg. The fantasy is a projection layer that never replaces the home's identity, and portal language must feel earned rather than bolted on.

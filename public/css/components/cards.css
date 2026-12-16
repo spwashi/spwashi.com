@@ -8,17 +8,11 @@
    10. Frame cards and link cards
    ========================================================================== */
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .ref-card) {
-  /* Debug / inspection */
-  --spw-debug-layer-owner: "components";
-  --spw-debug-layer-color: #9933cc;
-
-  /* Component accent now inherits semantic accent family via foundation bridge for consistent theming */
-}
-
 :where(
+  .spw-card,
+  .spw-panel,
   .frame-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .media-card,
   .media-focus-card,
   .software-card,
@@ -27,752 +21,611 @@
   .ref-card,
   .compare-card
 ) {
-  --card-secondary-opacity: var(--component-card-detail-opacity, 0.86);
+  /* Debug & inspection tokens */
+  --spw-debug-layer-owner: "components";
+  --spw-debug-layer-color: #9933cc;
+
+  /* Card detail tokens. Occupancy recedes secondary when the host is full;
+     resonance/charge lift it. Hover below still wins at 1. */
+  --card-secondary-opacity: clamp(
+    0.7,
+    calc(
+      var(--component-card-detail-opacity, 0.86)
+      + ((var(--spw-pack-occupancy-weight, 0.5) - 0.5) * 0.32)
+      + (var(--spw-attention-resonance, 0) * 0.16)
+      + (var(--spw-attention-charge, 0) * 0.08)
+    ),
+    1
+  );
   --card-secondary-shift: calc(var(--component-card-detail-shift, 0) * 1px);
   --card-secondary-weight: var(--component-card-detail-weight, 0);
+  --card-rhythm: clamp(0.58rem, 1.8cqi, 0.85rem);
 }
 
-:where(a.frame-card, .frame-card > a:first-child) {
-  /* Layout */
+:where(
+  .spw-card,
+  .spw-panel,
+  .frame-card,
+  :is(.spw-panel, .frame-panel),
+  .media-card,
+  .media-focus-card,
+  .software-card,
+  .operator-card,
+  .plan-card,
+  .ref-card,
+  .compare-card
+):is([data-spw-density="compact"], [data-spw-density="dense"]) {
+  --card-rhythm: clamp(0.4rem, 1.4cqi, 0.62rem);
+}
+
+:where(
+  .spw-card,
+  .frame-card,
+  :is(.spw-panel, .frame-panel),
+  .media-card,
+  .media-focus-card,
+  .software-card,
+  .operator-card,
+  .plan-card,
+  .ref-card,
+  .compare-card
+):is([data-spw-density="roomy"], [data-spw-density="soft"], [data-spw-density="reading"]) {
+  --card-rhythm: clamp(0.7rem, 2.1cqi, 1.05rem);
+}
+
+:where(
+  .spw-card,
+  .frame-card,
+  :is(.spw-panel, .frame-panel),
+  .media-card,
+  .media-focus-card,
+  .software-card,
+  .operator-card,
+  .plan-card,
+  .ref-card,
+  .compare-card
+):is(:hover, :focus-within, [data-spw-gesture="armed"], [data-spw-card-state="active"], [data-spw-card-state="expanded"]) {
+  --card-secondary-opacity: 1;
+}
+
+:where(.spw-card, .frame-card, .frame-card > a:first-child, .spw-card > a:first-child) {
+  /* Layout & container query */
+  justify-items: start;
+  container: spw-card / inline-size;
+
+  /* Visual surface */
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--component-route-accent) calc(3% + (4% * (1 - var(--spw-tangibility, 0.5)))), transparent) 0%,
+      transparent 22%
+    ),
+    color-mix(in srgb, var(--component-surface-strong) calc(88% + (10% * var(--spw-tangibility, 0.5))), var(--component-route-accent) 5%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 48%, transparent),
+    var(--component-shadow);
+
+  /* Transitions */
+  transition:
+    opacity 220ms var(--ease-settle, ease),
+    /* A transition token is a duration and an easing; calc() takes only the duration, or the whole declaration drops. */
+    background calc(var(--duration-deliberate, 360ms) * var(--spw-motion-scale, 1) * (0.8 + (0.4 * var(--spw-viscosity, 0.3)))) var(--ease-paper, ease),
+    border-color calc(var(--duration-fast, 140ms) * (0.8 + (0.4 * var(--spw-viscosity, 0.3)))) var(--ease-mechanical, ease),
+    box-shadow calc(var(--duration-deliberate, 360ms) * var(--spw-motion-scale, 1) * (0.8 + (0.4 * var(--spw-viscosity, 0.3)))) var(--ease-paper, ease),
+    transform var(--component-transition-fast);
+}
+
+:where(a.spw-card, a.frame-card, .spw-card > a:first-child, .frame-card > a:first-child) {
+  /* Anchor card grid layout */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--component-gap-tight);
 
-  /* Box */
+  /* Box dimensions */
   inline-size: 100%;
   max-inline-size: 100%;
   min-width: 0;
+  min-inline-size: 0;
 
   /* Typography */
   color: inherit;
   font-weight: inherit;
   text-decoration: none;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
-:where(.frame-card, .frame-card > a:first-child) {
-  /* Layout */
-  justify-items: start;
+:where(a.spw-card, a.frame-card, .spw-card > a:first-child, .frame-card > a:first-child):active {
+  transform: translateY(var(--spw-control-press-depth, 1px)) scale(var(--spw-micro-press-scale, 0.998));
+  transition-duration: var(--touch-acknowledge, 90ms);
+}
 
-  /* Visual */
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--component-route-accent) 5%, transparent) 0%,
-      transparent 22%
-    ),
-    color-mix(in srgb, var(--component-surface-strong) 95%, var(--component-route-accent) 5%);
-  box-shadow: var(--component-shadow);
-
-  /* Interaction */
-  transition:
-    opacity 220ms var(--ease-settle, ease),
-    background var(--component-transition-deliberate),
-    border-color var(--component-transition-base),
-    box-shadow var(--component-transition-deliberate),
-    transform var(--component-transition-fast);
+@supports (grid-template-rows: subgrid) {
+  :where(.spw-card, .frame-card) {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
 }
 
 @starting-style {
-  :where(.frame-card, .frame-card > a:first-child) {
+  :where(.spw-card, .frame-card, .frame-card > a:first-child, .spw-card > a:first-child) {
     opacity: 0;
     transform: translateY(8px);
   }
 }
 
-:where(.frame-card) {
-  --card-rhythm: clamp(0.58rem, 1.15vw, 0.85rem);
+/* 4-Slot Anatomy: header -> media -> body -> actions */
+:where(.spw-card__header, .frame-card-header, header[data-spw-slot="header"], div[data-spw-slot="header"]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs, 0.35rem);
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+:where(.spw-card__media, .frame-card-media, [data-spw-slot="media"], [data-spw-slot="figure"]) {
+  min-inline-size: 0;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--component-radius-sm, 6px);
+}
+
+/* The general case of the defect drift.css and page-anatomy.css each patched
+   locally: grid with no track means one implicit `auto` column, and auto is
+   minmax(auto, max-content), so a wide child sizes the track instead of
+   shrinking to it. inline-size is already 100%; the track has to agree. 100% not
+   1fr because an fr needs free space and these bodies are often grid items. */
+:where(.spw-card__body, .frame-card-body, div[data-spw-slot="body"], section[data-spw-slot="body"]) {
+  min-inline-size: 0;
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 100%);
+  gap: var(--card-rhythm, 0.6rem);
+}
+
+:where(.spw-card__actions, .frame-card-actions, [data-spw-slot="actions"]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs, 0.38rem);
+  margin-block-start: auto;
+  inline-size: 100%;
+}
+
+/* space-between on a row that cannot wrap is a promise the content has to keep;
+   a footer holding prose beside a chip nav crushed the nav. Wrap keeps the
+   two-ends reading whenever both still fit the line. */
+:where(.spw-card__footer, .frame-card-footer, [data-spw-slot="footer"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs, 0.35rem);
+  min-inline-size: 0;
+  inline-size: 100%;
+  padding-block-start: 0.3rem;
+  border-block-start: 1px dashed color-mix(in srgb, var(--line, rgba(0, 0, 0, 0.12)) 80%, transparent);
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
+}
+
+/* Embedded Spw expressions inside cards */
+:where(.spw-card, .frame-card) :where([data-spw-semantic-expression], .spw-embedded-expression) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.12rem;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.82em;
+  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 82%, var(--active-op-color, var(--teal)) 18%);
+  background: color-mix(in srgb, var(--surface-soft, rgba(0, 0, 0, 0.04)) 88%, var(--active-op-color, var(--teal)) 12%);
+  border-radius: 4px;
+  padding: 0.08rem 0.34rem;
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 24%, var(--line, rgba(0, 0, 0, 0.1)));
+}
+
+/* A card's line is the expression, on the code plate. Open walls lean objective,
+   close walls subjective, both light enough to read on that plate. The mode is
+   the salient token. The canvas door keeps the objective hue; the pivot door
+   keeps the subjective hue. */
+.spw-embedded-expression {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+  min-inline-size: 0;
+  margin: 0.35rem 0 0;
+  padding: 0.28rem 0.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-code, #12171b);
+  /* The code plate's ink is the literal reset and ornament already use for code. */
+  --spw-line-ink: #f9e8bf;
+  color: var(--spw-line-ink);
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.92rem;
+  font-variant-ligatures: none;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: var(--line-height-mono, 1.42);
+}
+
+.spw-line__subject {
+  color: var(--spw-line-ink);
+  font-weight: 500;
+}
+
+.spw-line__mode,
+.spw-line__projection {
+  color: var(--spw-line-ink);
+  font-weight: 650;
+}
+
+.spw-line__body {
+  color: color-mix(in srgb, var(--spw-line-ink) 68%, transparent);
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+
+.spw-line__wall {
+  font-weight: 700;
+  transition: color 160ms linear;
+}
+
+/* The plate is dark, so the brace token is mixed toward the line ink until it reads. */
+.spw-line__wall[data-half="open"] {
+  color: color-mix(in srgb, var(--grammar-objective-brace-color) 48%, var(--spw-line-ink));
+}
+
+.spw-line__wall[data-half="close"] {
+  color: color-mix(in srgb, var(--grammar-subjective-brace-color) 42%, var(--spw-line-ink));
+}
+
+:is(.frame-card, .spw-frame):is(:hover, :focus-within) .spw-line__wall[data-half="open"] {
+  color: color-mix(in srgb, var(--grammar-objective-brace-color) 22%, var(--spw-line-ink));
+}
+
+:is(.frame-card, .spw-frame):is(:hover, :focus-within) .spw-line__wall[data-half="close"] {
+  color: color-mix(in srgb, var(--grammar-subjective-brace-color) 18%, var(--spw-line-ink));
+}
+
+.spw-card-doors {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  margin: 0.28rem 0 0.1rem;
+  padding: 0;
+}
+
+.spw-card-doors a {
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.35;
+  white-space: normal;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 160ms linear;
+}
+
+.spw-card-doors a.spw-card-door-canvas {
+  color: var(--grammar-objective-brace-color);
+}
+
+.spw-card-doors a.spw-card-door-pivot {
+  color: var(--grammar-subjective-brace-color);
+}
+
+@media (pointer: coarse) {
+  .spw-card-doors a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target-min, 44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spw-line__wall,
+  .spw-card-doors a {
+    transition: none;
+  }
 }
 
 /* Explicit defaults for consistent layout/wrapping/alignment across cards and panels */
-:where(.frame-card, .frame-panel, .math-lens-card, .topic-reference-card, .spw-principle-card) {
-  --card-internal-gap: 0.45rem;
+:where(.spw-card, .spw-panel, .frame-card, :is(.spw-panel, .frame-panel), .math-lens-card, .topic-reference-card, .spw-principle-card) {
+  --card-internal-gap: 0.42rem;
   display: grid;
   gap: var(--card-internal-gap);
   align-content: start;
+  align-self: stretch;
+  min-inline-size: 0;
   text-align: start;
-}
-
-/* Screenshot-utility defaults for reference-style token/spec cards across the site.
-   Makes sections like Environment Synchronization, sync specimens, and similar
-   denser, higher-contrast, and more legible when captured. */
-:where(.frame-panel.sync-specimen, .sync-specimen) {
-  padding: 0.6rem 0.75rem;
-  gap: 0.32rem;
-}
-
-:where(.frame-panel.sync-specimen h4, .sync-specimen h4) {
-  font-size: 0.8rem;
-  margin: 0;
-  letter-spacing: 0.015em;
-}
-
-:where(.frame-panel.sync-specimen code, .sync-specimen code) {
-  font-size: 0.76rem;
-  padding: 0.1rem 0.38rem;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--ink) 13%, var(--surface-strong, #fff));
-  color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
-  font-family: var(--font-family-mono);
-  font-weight: 600;
-}
-
-:where(.frame-panel.sync-specimen .frame-note, .sync-specimen .frame-note) {
-  font-size: 0.7rem;
-  line-height: 1.32;
-  color: var(--ink-mid, color-mix(in srgb, var(--ink) 58%, transparent));
-  margin: 0;
-}
-
-/* Brace placement + box model consistency for card anatomy.
-   When a frame-card itself carries the brace form (common for semantic grouping),
-   the corner visuals (from grammar) "bite" into the corners. Compensate the
-   internal vertical rhythm slightly using central tokens so content doesn't
-   feel cramped at top/bottom compared to non-braced cards. This improves
-   consistency of the slot-like anatomy (even without explicit data-spw-slot
-   on every card child) and works with gesture states (charging etc. on braces).
-   Gesture affordances (haptics, pivots) that change density will still compose
-   cleanly because we use the component rhythm tokens. */
-:where(.frame-card[data-spw-form="brace"]) {
-  --card-rhythm: calc(var(--card-rhythm, 0.92rem) * 1.08);
-  padding-top: calc(var(--spw-component-pad-tight, 0.65rem) + 0.1rem);
-  padding-bottom: calc(var(--spw-component-pad-tight, 0.65rem) + 0.1rem);
-}
-
-:where(.frame-card > a:first-child) {
-  gap: var(--card-rhythm);
-}
-
-:where(.frame-card, .frame-card > a:first-child) > :where(
-  .spw-semantic-seam,
-  p,
-  ul,
-  ol,
-  figure,
-  .frame-note,
-  .frame-copy,
-  .card-sub-links,
-  span:not(.frame-card-sigil):not(.spw-component-tag):not(.spw-guide-chip)
-) {
-  justify-self: stretch;
-}
-
-:where(.frame-card, .frame-card > a:first-child) > :is(strong, h2, h3, h4, h5, h6) {
-  max-inline-size: 30ch;
-  line-height: 1.22;
-  text-wrap: balance;
-}
-
-/* Light upgrade for .frame-panel used in card-like roles on landing pages.
-   Gives them better wrapping, rhythm, and hover behavior without requiring a full class change.
-   This is especially useful on design, blog, about, math, and play hubs. */
-/* Content-specific card variants: authored intent + runtime tone feedback. */
-:where([data-spw-content-variant]) {
-  --spw-content-variant-accent: var(--active-op-color, var(--component-accent));
-  --spw-content-variant-pad: var(--component-pad, 0.85rem);
-  --spw-content-variant-gap: var(--card-internal-gap, 0.45rem);
-}
-
-:where(.frame-panel[data-spw-content-variant="entry"], .frame-card[data-spw-content-variant="entry"]) {
-  --spw-content-variant-accent: var(--op-frame-color, var(--component-accent));
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  align-content: start;
-  min-height: 100%;
-  gap: var(--spw-content-variant-gap);
-  padding: var(--spw-content-variant-pad);
-}
-
-:where([data-spw-content-variant="entry"]) :where(h3, h4) {
-  max-inline-size: 30ch;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-:where([data-spw-content-variant="entry"]) :where(.spw-card-reason, .card-sub-links, .frame-operators) {
-  margin-block-start: auto;
-}
-
-:where([data-spw-content-variant="compact"]) {
-  --spw-content-variant-pad: 0.72rem;
-  --spw-content-variant-gap: 0.34rem;
-  padding: var(--spw-content-variant-pad);
-  gap: var(--spw-content-variant-gap);
-}
-
-:where([data-spw-content-variant="rich"]) {
-  --spw-content-variant-pad: clamp(0.9rem, 1.6vw, 1.05rem);
-  --spw-content-variant-gap: 0.52rem;
-  padding: var(--spw-content-variant-pad);
-  gap: var(--spw-content-variant-gap);
-}
-
-:where([data-spw-content-variant="rich"]) :where(p, .frame-note) {
-  max-inline-size: 48ch;
-}
-
-:where(.frame-panel[data-spw-content-tone="dense"],
-       .frame-panel[data-spw-content-tone="operator-heavy"],
-       .frame-card[data-spw-content-tone="dense"],
-       .frame-card[data-spw-content-tone="operator-heavy"]) {
-  --spw-content-variant-gap: 0.36rem;
-  --spw-content-variant-pad: calc(var(--component-pad, 0.85rem) * 0.9);
-  padding: var(--spw-content-variant-pad);
-  gap: var(--spw-content-variant-gap);
-}
-
-:where(.frame-panel[data-spw-content-tone="text-long"],
-       .frame-card[data-spw-content-tone="text-long"]) {
-  --spw-content-variant-gap: 0.5rem;
-}
-
-:where(.frame-panel[data-spw-content-tone="light"],
-       .frame-card[data-spw-content-tone="light"]) {
-  --spw-content-variant-pad: calc(var(--component-pad, 0.85rem) * 1.06);
-  padding: var(--spw-content-variant-pad);
-}
-
-:where(.frame-panel[data-spw-kind="card"], .frame-panel[data-spw-role="reference"][data-spw-category-family]) {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--component-route-accent, var(--active-op-color, #008080)) 4%, transparent) 0%,
-      transparent 20%
-    ),
-    color-mix(in srgb, var(--component-surface-strong, #fff) 96%, var(--component-route-accent, var(--active-op-color, #008080)) 4%);
-  border: 1px solid color-mix(in srgb, var(--component-line, var(--line, rgba(14, 18, 20, 0.14))) 70%, transparent);
-  border-radius: var(--component-radius, 10px);
-  padding: var(--component-pad, 0.85rem);
-  transition: box-shadow var(--component-transition-base), border-color var(--component-transition-fast);
-}
-
-:where(.frame-panel[data-spw-kind="card"], .frame-panel[data-spw-role="reference"][data-spw-category-family]):is(:hover, :focus-within) {
-  box-shadow: var(--component-shadow-active);
-  border-color: color-mix(in srgb, var(--component-route-accent, var(--active-op-color, #008080)) 35%, transparent);
-}
-
-:where(.frame-panel[data-spw-kind="card"] p,
-       .frame-panel[data-spw-role="reference"][data-spw-category-family] p) {
-  max-inline-size: 42ch;
-  text-wrap: pretty;
-}
-
-/* Gesture state enhancements for cards, panels, and variants.
-   Provides visual feedback during tap/hold/drag on recognizable card surfaces
-   (math-lens-card, topic-reference-card, principle cards, gratitude/returner variants, etc.).
-   Works alongside brace-gestures.js armed/charging states. */
-:where(
-  .frame-card, .frame-panel, .math-lens-card, .topic-reference-card,
-  .spw-principle-card, .gratitude-card, .returner-card
-)[data-spw-gesture="armed"] {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color, #008080) 35%, transparent);
-  transition: box-shadow var(--component-transition-fast);
-}
-
-:where(
-  .frame-card, .frame-panel, .math-lens-card, .topic-reference-card,
-  .spw-principle-card, .gratitude-card, .returner-card
-)[data-spw-gesture="charging"] {
-  transform: translateY(calc(var(--component-micro-lift, 1px) * -1));
-  box-shadow: var(--component-shadow-active);
-}
-
-:where(
-  .frame-card, .frame-panel, .math-lens-card, .topic-reference-card,
-  .spw-principle-card, .gratitude-card, .returner-card
-)[data-spw-gesture="sustained"] {
-  border-color: color-mix(in srgb, var(--active-op-color, #008080) 28%, transparent);
-}
-
-/* Card/region layout + variant selection enhancements for cauldron hook + visual modes.
-   Jump targets (from cauldron ingredient click) get temporary highlight.
-   Regions or cards can carry data-spw-region="cauldron-target" or data-spw-component-variant="cauldron-candidate"
-   for persistent differential styling when visibility=prominent.
-   Improves token cascade (uses --cauldron-highlight, --region-jump-target from tokens) + layout (breathing, focus ring). */
-.is-cauldron-jump-target,
-[data-spw-cauldron-category],
-[data-spw-component-variant="cauldron-candidate"],
-[data-spw-region="cauldron-target"] {
-  --cauldron-highlight: color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
-  box-shadow: 0 0 0 2px var(--cauldron-highlight), var(--component-shadow);
-  transition: box-shadow 120ms var(--component-transition-fast);
-}
-.cauldron-highlight,
-.is-cauldron-jump-target {
-  animation: cauldron-jump-pulse 1.8s ease-out 1;
-}
-@keyframes cauldron-jump-pulse {
-  0% { box-shadow: 0 0 0 0 var(--cauldron-highlight); }
-  70% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--cauldron-highlight) 40%, transparent); }
-  100% { box-shadow: 0 0 0 2px var(--cauldron-highlight); }
-}
-/* When visibility prominent, candidates get stronger presence in cards/regions too */
-html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-component-variant="cauldron-candidate"],
-html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauldron-target"] {
-  --region-jump-target: color-mix(in srgb, var(--active-op-color, var(--teal)) 22%, transparent);
-  border-color: var(--region-jump-target);
-}
-
-:where(.frame-card, .frame-card > a:first-child) > :is(
-  p,
-  .frame-note,
-  .frame-copy,
-  span:not(.frame-card-sigil):not(.spw-component-tag):not(.spw-guide-chip)
-) {
-  max-inline-size: 42ch;
-  line-height: 1.54;
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
 
-/* Stronger defaults for layout, wrapping, and alignment in cards/panels */
-:where(.frame-card, .frame-panel, .math-lens-card, .topic-reference-card) {
-  text-align: start;
-  align-items: start;
+:where(.spw-card, .spw-panel, .frame-card, :is(.spw-panel, .frame-panel)) :where(p) {
+  line-height: var(--site-line-height-tight, 1.4);
 }
 
-:where(.frame-card, .frame-panel) > * {
-  min-width: 0;
+:where(.spw-card, .spw-panel, .frame-card, :is(.spw-panel, .frame-panel)) :where(h1, h2, h3, h4, h5, h6, .frame-card-title, .spw-card__title) {
+  line-height: var(--line-height-heading-sm, 1.2);
+  margin-block-start: 0;
 }
 
-:where(a.frame-card, .frame-card > a:first-child):is(:hover, :focus-visible) {
-  color: inherit;
-  text-decoration: none;
+:where(.frame-grid, .frame-grid--dense, .card-grid, .spw-grid) {
+  align-items: stretch;
 }
 
-:where(a.frame-card, .frame-card > a:first-child):is(:hover, :focus-visible) {
-  box-shadow: var(--component-shadow-active);
-}
-
-.frame-card > a:first-child:last-child {
-  min-block-size: 100%;
-}
-
-:where(.frame-card-sigil, .operator-symbol, .ref-card-sigil) {
-  display: inline-block;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 72%, var(--active-op-color, var(--component-accent)) 28%);
-  transition: color var(--component-transition-fast);
-}
-
-:where(.frame-card:is(:hover, :focus-within) .frame-card-sigil, .operator-symbol:is(:hover, :focus-visible)) {
-  color: var(--active-op-color, var(--component-accent));
-}
-
-:where(.frame-card[data-spw-role="routing"], .frame-card[data-spw-role="routing"] > a:first-child) {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--component-route-accent) 11%, transparent) 0%,
-      transparent 24%
-    ),
-    color-mix(in srgb, var(--component-surface-strong) 93%, var(--component-route-accent) 7%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--component-route-accent) 18%, transparent),
-    var(--component-shadow);
-}
-
-:where(.frame-card[data-spw-role="reference"], .frame-card[data-spw-role="reference"] > a:first-child) {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--component-accent) 4%, transparent) 0%,
-      transparent 18%
-    ),
-    color-mix(in srgb, var(--component-surface-strong) 97%, var(--component-accent) 3%);
-}
-
-:where(.frame-card.frame-card--illustrated > a:first-child) {
-  gap: var(--spw-component-gap, var(--space-md, 1rem));
-}
-
-:where(.frame-card.frame-card--illustrated .frame-card-media) {
-  margin-block-end: var(--space-3xs, 0.125rem);
-}
-
-:where(
-  .frame-card,
-  .frame-panel,
-  .media-card,
-  .media-focus-card,
-  .software-card,
-  .operator-card,
-  .plan-card,
-  .ref-card,
-  .compare-card
-) :where(.card-sub-links, .ref-links, .plan-links) {
-  opacity: var(--card-secondary-opacity);
-  transform: translateY(var(--card-secondary-shift));
-  transition:
-    opacity var(--component-transition-base),
-    transform var(--component-transition-base),
-    max-height var(--component-transition-deliberate),
-    margin-top var(--component-transition-base);
-}
-
-:where(.card-sub-links, .ref-links, .plan-links) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--component-gap-tight, 0.4rem) var(--component-gap-tight, 0.5rem);
-  min-width: 0;
-  margin-top: auto;
-}
-
-:where(:is(.card-sub-links, .ref-links) a, a.ref-link) {
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  align-items: center;
-  gap: var(--space-3xs, 0.125rem);
-  color: var(--ink-soft, rgba(0, 0, 0, 0.6));
-  text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-:where(:is(.card-sub-links, .ref-links) a, a.ref-link):is(:hover, :focus-visible) {
-  color: var(--component-accent);
-}
-
-:where(.frame-card[data-spw-evidence]) {
-  border-color: color-mix(in srgb, var(--op-action-color, var(--component-accent)) 24%, var(--line, transparent));
-}
-
-:where(.frame-card[data-spw-evidence]) :where(.spw-evidence-protocol) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.38rem;
-  margin-block-start: auto;
-  padding-block-start: 0.45rem;
-}
-
-:where(.spw-evidence-protocol__chip) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.55rem;
-  max-inline-size: 100%;
-  padding: 0.16rem 0.48rem;
-  border: 1px solid color-mix(in srgb, var(--op-action-color, var(--component-accent)) 26%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--component-surface-soft, #fff) 88%, var(--op-action-color, var(--component-accent)) 8%);
-  color: color-mix(in srgb, var(--ink, #111) 82%, var(--op-action-color, var(--component-accent)) 18%);
-  font-size: 0.76rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-:where(.spw-evidence-brief-btn) {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 1.7rem;
-  max-inline-size: 100%;
-  padding: 0.2rem 0.56rem;
-  border: 1px solid color-mix(in srgb, var(--op-frame-color, var(--component-accent)) 34%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--component-surface-strong, #fff) 84%, var(--op-frame-color, var(--component-accent)) 10%);
-  color: var(--ink, #111);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.76rem;
-  font-weight: 800;
-  line-height: 1.15;
-  text-decoration: none;
-  transition:
-    transform var(--component-transition-fast, 140ms ease),
-    border-color var(--component-transition-fast, 140ms ease),
-    box-shadow var(--component-transition-fast, 140ms ease);
-}
-
-:where(.spw-evidence-brief-btn):is(:hover, :focus-visible) {
-  transform: translateY(calc(var(--component-micro-lift, 1px) * -1));
-  border-color: color-mix(in srgb, var(--op-frame-color, var(--component-accent)) 58%, transparent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--op-frame-color, var(--component-accent)) 16%, transparent);
-}
-
-:where(.frame-card[data-spw-card-state="copied"]) :where(.spw-evidence-brief-btn) {
-  border-color: color-mix(in srgb, var(--op-topic-color, var(--component-accent)) 54%, transparent);
-  background: color-mix(in srgb, var(--component-surface-strong, #fff) 80%, var(--op-topic-color, var(--component-accent)) 14%);
-}
-
-:where(
-  .frame-card,
-  .frame-panel,
-  .media-card,
-  .media-focus-card,
-  .software-card,
-  .operator-card,
-  .plan-card,
-  .ref-card,
-  .compare-card
-):is(:hover, :focus-within, [data-spw-card-state="expanded"], [data-spw-gesture="charging"]) :where(.card-sub-links, .ref-links, .plan-links) {
-  --card-secondary-opacity: 1;
-  --card-secondary-shift: 0;
-  margin-top: auto;
-}
-
-:where(
-  .frame-card,
-  .frame-panel,
-  .media-card,
-  .media-focus-card,
-  .software-card,
-  .operator-card,
-  .plan-card,
-  .ref-card,
-  .compare-card
-)[data-spw-card-state="compact"] :where(.card-sub-links, .ref-links, .plan-links) {
-  --card-secondary-opacity: 0.76;
-}
-
-@media (pointer: coarse) {
-  :where(
-    .frame-card,
-    .frame-panel,
-    .media-card,
-    .media-focus-card,
-    .software-card,
-    .operator-card,
-    .plan-card,
-    .ref-card,
-    .compare-card
-  ) :where(.card-sub-links, .ref-links, .plan-links) {
-    gap: var(--component-gap-tight, 0.45rem);
-  }
-
-  :where(:is(.card-sub-links, .ref-links) a, a.ref-link) {
-    min-height: max(2.3rem, var(--touch-target-min, 2.75rem));
-    align-items: center;
-  }
-}
-
-.spw-playable-hook {
-  max-inline-size: 64ch;
-  margin-block: var(--component-gap) var(--component-gap-loose);
-  padding: var(--spw-component-pad-tight, 0.65rem) var(--spw-component-pad, 0.84rem);
-  border-inline-start: 0.25rem solid var(--active-op-color, var(--component-accent));
-  border-radius: var(--component-radius-loose);
-  background: color-mix(in srgb, var(--component-surface-strong) 88%, var(--active-op-color, var(--component-accent)) 8%);
-  color: var(--ink, rgba(14, 18, 20, 0.92));
-  font-weight: 700;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-:where(.spw-reason-strip, .spw-role-hooks) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: var(--component-gap-tight);
-  min-width: 0;
-  margin-block: var(--component-gap) var(--component-gap-loose);
-  padding: 0;
-  list-style: none;
-}
-
-:where(.spw-copy-motif-strip) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spw-list-charge-gap, 0.38rem);
-  min-width: 0;
-  margin: var(--component-gap-tight) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-:where(.spw-copy-motif-strip li) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.9rem;
-  padding: 0.18rem 0.62rem;
-  border: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 86%, transparent);
-  border-radius: var(--component-radius-pill, 999px);
-  background: color-mix(in srgb, var(--component-surface-soft) 80%, var(--active-op-color, var(--component-accent)) 10%);
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 70%, var(--active-op-color, var(--component-accent)) 30%);
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: lowercase;
+:where(.spw-card, .spw-panel, .frame-card, :is(.spw-panel, .frame-panel)) :where(.spw-chip, .frame-sigil) {
   white-space: nowrap;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-
-:where(.spw-reason-strip > *, .spw-role-hooks > *) {
-  min-width: 0;
-  padding: var(--component-pad-tight);
-  border: var(--component-border-quiet);
-  border-radius: var(--component-radius-loose);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--active-op-color, var(--component-accent)) 7%, transparent) 0%,
-      transparent 46%
-    ),
-    color-mix(in srgb, var(--component-surface-strong) 94%, var(--active-op-color, var(--component-accent)) 4%);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--component-accent)) 6%, transparent),
-    var(--component-shadow-quiet);
-}
-
-:where(.spw-reason-strip strong, .spw-role-hooks strong, .spw-card-meta strong) {
-  display: block;
-  margin-block-end: var(--space-2xs, 0.25rem);
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 82%, var(--active-op-color, var(--component-accent)) 18%);
-  font-size: 0.84rem;
-  font-weight: 800;
-  letter-spacing: 0.055em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-:where(.spw-reason-strip > * > strong, .spw-role-hooks > * > strong) {
-  padding-block-end: var(--space-3xs, 0.125rem);
-  border-bottom: 1px dotted color-mix(in srgb, var(--active-op-color, var(--component-accent)) 22%, transparent);
-}
-
-:where(.spw-reason-strip p, .spw-role-hooks p, .spw-card-meta p) {
-  margin: 0;
-  color: var(--ink-soft, rgba(0, 0, 0, 0.62));
-  line-height: 1.46;
-  text-wrap: pretty;
-}
-
-.spw-card-meta {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.spw-card-reason {
-  justify-self: stretch;
-  min-width: 0;
-  margin-block-start: var(--component-gap-tight);
-  padding: 0.65rem 0.75rem;
-  border: 1px dashed color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 88%, transparent);
-  border-radius: var(--component-radius-loose);
-  background: color-mix(in srgb, var(--component-surface-soft) 82%, transparent);
-  color: var(--ink-soft, rgba(0, 0, 0, 0.62));
-}
-
-.spw-card-reason > summary {
-  cursor: pointer;
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 80%, var(--active-op-color, var(--component-accent)) 20%);
-  font-weight: 800;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-
-.spw-card-reason > :where(p, ul, ol) {
-  margin-block-start: 0.65rem;
-}
-
-.spw-card-reason > :where(p, li) {
-  max-inline-size: 60ch;
-  line-height: 1.48;
-}
-
-:where(.frame-card, .frame-panel, .returner-card):is(:hover, :focus-within)
-  :where(.spw-card-meta strong, .spw-card-reason > summary) {
-  color: var(--active-op-color, var(--component-accent));
-}
-
-.card-sub-links a[data-spw-nav-tokenized="true"]::before,
-.card-sub-links a[data-spw-nav-tokenized="true"]::after {
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.76em;
-  color: color-mix(in srgb, var(--component-accent) 58%, transparent);
-}
-
-.card-sub-links a[data-spw-nav-tokenized="true"]::before {
-  content: attr(data-spw-nav-prefix);
-}
-
-.card-sub-links a[data-spw-nav-tokenized="true"]::after {
-  content: attr(data-spw-nav-postfix);
-}
-
 
 /* ==========================================================================
-   11. Inner type hygiene
+   Spw Dialect Extensions
    ========================================================================== */
 
+/* Canonical Dialect: explicit operator sigils, rigid monospaced alignment, high structure */
+:where([data-spw-dialect="canonical"] .spw-card, .spw-card[data-spw-dialect="canonical"]) {
+  font-feature-settings: "tnum" 1;
+  border-inline-start-width: 2.5px;
+  border-inline-start-color: var(--active-op-color, var(--component-accent, var(--teal)));
+}
+
+/* Inline Dialect: natural typographic flow with soft dotted reference seams */
+:where([data-spw-dialect="inline"] .spw-card, .spw-card[data-spw-dialect="inline"]) {
+  border-radius: var(--component-radius-md, 8px);
+}
+
+/* Systems Dialect: technical matrix contrast, dark-mode code wash, tabular bounds */
+:where([data-spw-dialect="systems"] .spw-card, .spw-card[data-spw-dialect="systems"]) {
+  background: color-mix(in srgb, var(--surface-strong, #fff) 96%, var(--op-frame-color, var(--teal)) 4%);
+  border-color: color-mix(in srgb, var(--line, rgba(0, 0, 0, 0.15)) 75%, var(--op-frame-color, var(--teal)) 25%);
+}
+
+/* Ludic Dialect: spring physics, playful responsive lift, chromatic highlights */
+:where([data-spw-dialect="ludic"] .spw-card, .spw-card[data-spw-dialect="ludic"]) {
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms ease,
+    border-color 140ms ease;
+}
+
+:where([data-spw-dialect="ludic"] .spw-card:hover, .spw-card[data-spw-dialect="ludic"]:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--component-accent, var(--teal)) 15%, transparent);
+}
+
+/* ==========================================================================
+   Spw Hyperphysics & Interaction Semantics Suite
+   ========================================================================== */
+
+/* Card Base Hyperphysics Coordinate Space */
 :where(
+  .spw-card,
   .frame-card,
+  .plan-card,
+  .ref-card,
   .media-card,
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
-  .mode-panel,
-  .plan-card,
   .compare-card,
-  .spec-column,
-  .ref-card
-) :is(
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  ul,
-  ol,
-  li,
-  blockquote,
-  pre,
-  code,
-  figure,
-  figcaption,
-  .frame-note,
-  .frame-copy,
-  .specimen-material,
-  .operator-snippet-note,
-  .plan-thesis,
-  .plan-wonder p
+  .math-lens-card,
+  .topic-reference-card,
+  .spw-principle-card,
+  [data-spw-card]
 ) {
-  min-width: 0;
+  --card-lift: 0px;
+  --card-scale: 1;
+  --card-shadow-color: color-mix(in srgb, var(--active-op-color, var(--component-accent, var(--teal))) 14%, rgba(0, 0, 0, 0.08));
+  --card-specular-opacity: 0;
+  transform: perspective(1000px) rotateX(var(--card-tilt-y, 0deg)) rotateY(var(--card-tilt-x, 0deg)) translateY(var(--card-lift, 0px)) scale(var(--card-scale, 1));
+  transform-style: preserve-3d;
+  transition:
+    transform calc(var(--duration-fast, 140ms) * var(--spw-physics-mass, 1)) cubic-bezier(0.2, 0.8, 0.25, 1),
+    box-shadow calc(var(--duration-fast, 140ms) * var(--spw-physics-mass, 1)) ease,
+    border-color var(--component-transition-fast, 140ms ease),
+    background var(--component-transition-fast, 140ms ease),
+    opacity var(--component-transition-fast, 140ms ease),
+    filter var(--component-transition-fast, 140ms ease);
+  position: relative;
+}
+
+/* Dynamic Specular Pointer Reflection Highlight */
+:where(
+  .spw-card,
+  .frame-card,
+  .plan-card,
+  .ref-card,
+  .media-card,
+  .media-focus-card,
+  .software-card,
+  .operator-card,
+  .compare-card,
+  .math-lens-card,
+  .topic-reference-card,
+  .spw-principle-card,
+  [data-spw-card]
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 50%),
+    color-mix(in srgb, var(--active-op-color, var(--component-accent, var(--teal))) 14%, transparent) 0%,
+    color-mix(in srgb, var(--active-op-color, var(--component-accent, var(--teal))) 4%, transparent) 38%,
+    transparent 70%
+  );
+  opacity: var(--card-specular-opacity);
+  transition: opacity var(--component-transition-fast, 140ms ease);
+  z-index: 1;
 }
 
 :where(
+  .spw-card,
   .frame-card,
+  .plan-card,
+  .ref-card,
   .media-card,
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
-  .mode-panel,
-  .plan-card,
   .compare-card,
-  .spec-column,
-  .ref-card
-) :is(h2, h3, h4, p, ul, ol, pre, figure, figcaption) {
-  margin: 0;
+  .math-lens-card,
+  .topic-reference-card,
+  .spw-principle-card,
+  [data-spw-card]
+):is(:hover, :focus-within, [data-spw-gesture="charging"], [data-spw-gesture="active"]) {
+  --card-specular-opacity: 1;
 }
 
-:where(
-  .frame-card,
-  .media-card,
-  .media-focus-card,
-  .software-card,
-  .operator-card,
-  .frame-panel,
-  .mode-panel,
-  .plan-card,
-  .compare-card,
-  .spec-column,
-  .ref-card
-) :is(
-  p,
-  li,
-  span:not(.frame-card-sigil):not(.media-card-tag):not(.media-focus-operator):not(.operator-symbol):not(.spec-pill):not(.plan-status)
-) {
-  line-height: 1.46;
-  max-inline-size: 60ch;
+/* Liminality: Entry */
+:where([data-spw-liminality="entry"]) {
+  --spw-physics-mass: 0.85;
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 24%, var(--line, rgba(0, 0, 0, 0.12)));
+}
+:where([data-spw-liminality="entry"]:is(:hover, :focus-within)) {
+  --card-lift: -1px;
+  box-shadow: 0 6px 18px var(--card-shadow-color);
+}
+
+/* Liminality: Threshold */
+:where([data-spw-liminality="threshold"]) {
+  --spw-physics-mass: 0.95;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 45%, var(--line, rgba(0, 0, 0, 0.15)));
+}
+:where([data-spw-liminality="threshold"]:is(:hover, :focus-within)) {
+  --card-lift: -1.5px;
+  --card-scale: var(--spw-hover-scale, 1.006);
+  border-style: solid;
+  border-color: var(--active-op-color, var(--teal));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
+}
+
+/* Liminality: Deep */
+:where([data-spw-liminality="deep"]) {
+  --spw-physics-mass: 1.25;
+  background: color-mix(in srgb, var(--component-surface-strong, #fff) 94%, var(--active-op-color, var(--teal)) 6%);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.05), var(--component-shadow);
+}
+:where([data-spw-liminality="deep"]:is(:hover, :focus-within)) {
+  --card-lift: -1px;
+  box-shadow: inset 0 3px 18px color-mix(in srgb, var(--active-op-color, var(--teal)) 8%, rgba(0, 0, 0, 0.08)), 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Liminality: Projected */
+:where([data-spw-liminality="projected"]) {
+  --spw-physics-mass: 1.1;
+  --card-lift: -1.5px;
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 60%, var(--line, transparent));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
+}
+:where([data-spw-liminality="projected"]:is(:hover, :focus-within)) {
+  --card-lift: -2px;
+  --card-scale: var(--spw-armed-scale, 1.01);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--active-op-color, var(--teal)) 25%, transparent);
+}
+
+/* Liminality: Settled */
+:where([data-spw-liminality="settled"]) {
+  --spw-physics-mass: 1.4;
+  border-width: 2px;
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 35%, var(--line, rgba(0, 0, 0, 0.2)));
+}
+
+/* Valence: Positive (Magnetic Lift) */
+:where([data-spw-valence="positive"]:is(:hover, :focus-within)) {
+  --card-lift: -1.5px;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--op-frame-color, var(--teal)) 20%, transparent);
+}
+
+/* Valence: Negative (Inward Tuck) */
+:where([data-spw-valence="negative"]) {
+  border-color: color-mix(in srgb, var(--ink, #111) 22%, var(--line, transparent));
+}
+:where([data-spw-valence="negative"]:is(:hover, :focus-within)) {
+  --card-lift: 1px;
+  --card-scale: 0.995;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Valence: Charged (Aura Pulse) */
+:where([data-spw-valence="charged"]) {
+  border-color: var(--active-op-color, var(--teal));
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--active-op-color, var(--teal)) 40%, transparent), 0 6px 18px color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent);
+}
+:where([data-spw-valence="charged"]:is(:hover, :focus-within)) {
+  --card-lift: -2px;
+  box-shadow: 0 0 0 2.5px var(--active-op-color, var(--teal)), 0 12px 28px color-mix(in srgb, var(--active-op-color, var(--teal)) 28%, transparent);
+}
+
+/* Charge: Accumulating */
+:where([data-spw-charge="accumulating"]) {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 65%, transparent);
+  background: color-mix(in srgb, var(--component-surface-strong, #fff) 92%, var(--active-op-color, var(--teal)) 8%);
+}
+
+/* Charge: Primed / Armed */
+:where([data-spw-charge="primed"], [data-spw-gesture="armed"]) {
+  border-color: var(--active-op-color, var(--teal));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 70%, transparent), 0 8px 24px color-mix(in srgb, var(--active-op-color, var(--teal)) 22%, transparent);
+}
+
+/* Charge: Discharging */
+:where([data-spw-charge="discharging"]) {
+  animation: spw-card-discharge 420ms cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+@keyframes spw-card-discharge {
+  0% {
+    box-shadow: 0 0 0 6px var(--active-op-color, var(--teal)), 0 14px 36px color-mix(in srgb, var(--active-op-color, var(--teal)) 35%, transparent);
+    transform: scale(var(--spw-armed-scale, 1.01));
+  }
+  100% {
+    box-shadow: var(--component-shadow);
+    transform: scale(1);
+  }
+}
+
+/* Cluster-local tide: attention creates a footprint without changing card geometry.
+   Existing card material keeps ownership of its shadow, padding, and grid. */
+:where(.frame-grid, [data-spw-cluster], .spw-card-group):has(:where(.spw-card, .frame-card, .plan-card, .ref-card):is(:hover, :focus-within, [data-spw-gesture="charging"], [data-spw-gesture="active"]))
+  :where(.spw-card, .frame-card, .plan-card, .ref-card):not(:hover):not(:focus-within):not([data-spw-gesture="charging"]):not([data-spw-gesture="active"]) {
+  opacity: 0.91;
+  filter: saturate(0.96);
+  --spw-compression-depth: 0.35;
+}
+
+/* The focused card is a recently pressed footprint: present, crisp, and local. */
+:where(.frame-grid, [data-spw-cluster], .spw-card-group):has(:where(.spw-card, .frame-card, .plan-card, .ref-card):is(:hover, :focus-within, [data-spw-gesture="charging"], [data-spw-gesture="active"]))
+  :where(.spw-card, .frame-card, .plan-card, .ref-card):is(:hover, :focus-within, [data-spw-gesture="charging"], [data-spw-gesture="active"]) {
+  --spw-compression-depth: 1;
+  outline: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 32%, transparent);
+  outline-offset: 2px;
+}
+
+/* Temporal Flux & Kinematics */
+:where([data-spw-temporal-flux="frozen"]) {
+  transition: none !important;
+}
+
+:where([data-spw-temporal-flux="accelerating"]) {
+  transition-timing-function: cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  transition-duration: 160ms;
+}
+
+:where([data-spw-temporal-flux="decaying"]) {
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition-duration: 480ms;
 }

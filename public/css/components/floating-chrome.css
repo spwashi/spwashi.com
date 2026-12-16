@@ -61,14 +61,155 @@
   box-sizing: border-box;
   min-inline-size: 0;
   max-inline-size: calc(100vi - (2 * var(--spw-floating-inline-gutter, 0.75rem)));
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   text-wrap: pretty;
 }
 
-:where([data-spw-floating-chrome="true"]) :where(button, a, [role="button"], p, li, span) {
+:where([data-spw-floating-chrome="true"]) :where(p, li) {
   min-inline-size: 0;
   max-inline-size: 100%;
 }
+
+:where([data-spw-floating-chrome="true"]:not(.spw-region-menu)) :where(button, a, [role="button"], label, summary) {
+  min-inline-size: max-content;
+  overflow-wrap: normal;
+  text-wrap: nowrap;
+}
+
+:where([data-spw-floating-chrome="true"]) :where(.spw-popover-dismiss) {
+  min-inline-size: var(--spw-floating-control-size);
+  min-block-size: var(--spw-floating-control-size);
+  inline-size: var(--spw-floating-control-size);
+  block-size: var(--spw-floating-control-size);
+}
+
+:where(
+  [data-spw-floating-chrome="true"][data-spw-chrome-role="state-inspector"],
+  [data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle"],
+  [data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]
+) {
+  min-inline-size: max-content;
+  overflow-wrap: normal;
+}
+
+/* --------------------------------------------------------------------------
+   Control size — one token for every tappable chrome control
+   --------------------------------------------------------------------------
+   Controls read --spw-floating-control-size and only this block assigns it.
+   The role values reproduce the sizes each sheet used to set as its own
+   literal, so routing them here changed no resolved size. They are the spread
+   a sizing pass reconciles, not a decision about what the size should be.
+
+   Still outside this token: at 48rem and below, the ornament layer's
+   :where(button, .spw-chip, label) min-height wins over every control here.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --spw-floating-control-size: var(--touch-target-compact, 2.15rem);
+}
+
+:where(.spw-state-inspector__launch) {
+  --spw-floating-control-size: 2.2rem;
+}
+
+:where(.spw-console-expand-btn, .spw-console-collapse-btn) {
+  --spw-floating-control-size: 1.9rem;
+}
+
+:where(.spw-console.is-collapsed .spw-console-expand-btn) {
+  --spw-floating-control-size: 1.6rem;
+}
+
+:where([data-spw-bottom-lane-mode]) :where(.spw-reward-dock-trigger) {
+  --spw-floating-control-size: 2.75rem;
+}
+
+@media (pointer: coarse) {
+  :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(button) {
+    --spw-floating-control-size: var(--touch-target-min, 2.75rem);
+  }
+}
+
+@media (max-width: 45rem) {
+  :where(.spw-console.is-collapsed .spw-console-expand-btn) {
+    --spw-floating-control-size: 1.25rem;
+  }
+}
+
+/* Viewport docks keep their intrinsic contents; semantic enrichment must not
+   turn the satchel into a size-contained 16px box. */
+:where([data-spw-floating-chrome="true"]) {
+  container-type: normal;
+}
+
+/* The section rail is a shrinking flex row. Preserve real button targets while
+   allowing its current-room sentence to yield before the next-room control. */
+:where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) {
+  min-inline-size: 0;
+}
+
+:where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(button) {
+  min-inline-size: var(--spw-floating-control-size);
+}
+
+:where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(.spw-section-handle-current) {
+  min-inline-size: 8ch;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+/* Expanded on a phone, the summary takes its own row with its layer, and the
+   travel controls wrap beneath it instead of squeezing it to one letter.
+   Written here, after the flex rule above, because this layer outranks shell. */
+@media (max-width: 45rem) {
+  :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"][data-spw-handle-shell-state="expanded"]) {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+
+  :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"][data-spw-handle-shell-state="expanded"]) > :where(.spw-section-handle-layer, .spw-section-handle-current) {
+    order: -1;
+  }
+
+  :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"][data-spw-handle-shell-state="expanded"]) > :where(.spw-section-handle-current) {
+    /* Leave the layer button and the row's gap beside it. */
+    flex: 1 0 calc(100% - var(--spw-floating-control-size, 2.75rem) - 1rem);
+  }
+}
+
+/* Summoned satchel (?spw-satchel=rail, a demo): until it is open, the satchel
+   leaves the screen to the rail's $, and the rail keeps vertical swipes so a
+   swipe up on it can summon the satchel. */
+html[data-spw-satchel-summon="rail"] :where([data-spw-chrome-role="state-inspector"]:not([data-spw-state-inspector="open"])) {
+  display: none;
+}
+
+html[data-spw-satchel-summon="rail"] :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) {
+  /* Also restated in effects/cinematic.css, whose touch rule would win once the flourish pack loads. */
+  touch-action: none;
+}
+
+/* The $ takes the rail's room; the cauldron count stays in the expanded rail. */
+html[data-spw-satchel-summon="rail"] :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"][data-spw-handle-shell-state="collapsed"]) :where(.spw-section-handle-cauldron) {
+  display: none;
+}
+
+:where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(.spw-section-handle-satchel) {
+  min-inline-size: var(--touch-target-compact, 2.15rem);
+  color: color-mix(in srgb, var(--op-substrate-color, var(--active-op-color, #008080)) 78%, var(--ink));
+  font-family: var(--grammar-mono-font, var(--site-mono-font, monospace));
+  font-weight: 700;
+}
+
+/* Later layers restyle operator buttons as flex; collapsed advanced travel
+   must stay out of the pocket row so the current-room sentence can yield. */
+:where(
+  [data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"][data-spw-handle-shell-state="collapsed"]
+) :where([data-spw-handle-advanced="true"]) {
+  display: none;
+}
+
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-tier="floating"]) {
   --spw-floating-tier-z: var(--z-floating, var(--layer-floating, 100));
@@ -130,6 +271,10 @@
   );
   overflow: auto;
   overscroll-behavior: contain;
+}
+
+:where([data-spw-floating-chrome="true"].spw-topic-popover) {
+  overflow: visible;
 }
 
 :where([data-spw-floating-chrome="true"][data-spw-popup-placement="popover"][data-spw-popup-vertical="above"]) {
@@ -202,10 +347,24 @@
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"]) {
   position: fixed;
-  inset: auto;
   margin: 0;
   pointer-events: none;
   visibility: hidden;
+}
+
+:where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"]:not([data-spw-popup-placement="sheet"])) {
+  inset: auto;
+}
+
+/* A sheet already has viewport insets. Keep long readings above the dock
+   and keep the text underneath from showing through the source. */
+.spw-region-menu {
+  background-color: var(--paper, #f5efe4);
+}
+
+.spw-region-menu[data-spw-popup-placement="sheet"] {
+  max-inline-size: min(26rem, calc(100vw - 1.5rem));
+  margin-inline: auto;
 }
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-tier="popover"][data-spw-chrome-role$="popover"].is-visible) {
@@ -259,14 +418,35 @@
 :where([data-spw-floating-chrome="true"]) {
   --chrome-pad: 0.45rem;
   --chrome-font: 0.82rem;
-  --chrome-gap: 0.35rem;
+  --chrome-gap: 0.38rem;
   font-size: var(--chrome-font);
   padding: var(--chrome-pad);
+  border-radius: var(--shape-control, 0.78rem);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 8px 24px -4px rgba(0, 0, 0, 0.12),
+    0 2px 6px -1px rgba(0, 0, 0, 0.06);
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    scale 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease;
 }
+
+:where([data-spw-floating-chrome="true"]:is([data-spw-chrome-role="state-inspector"], [data-spw-chrome-role="section-handle"], [data-spw-chrome-role="surface-map"])) {
+  opacity: 0.92;
+}
+
+:where([data-spw-floating-chrome="true"]:is([data-spw-chrome-role="state-inspector"], [data-spw-chrome-role="section-handle"], [data-spw-chrome-role="surface-map"])):is(:hover, :focus-within) {
+  opacity: 1;
+}
+
 :where([data-spw-floating-chrome="true"][data-spw-enhancement-level="minimal"]) {
   --chrome-pad: 0.32rem;
   --chrome-font: 0.76rem;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 :root[data-spw-floating-chrome-competition="stacked"] {
@@ -292,6 +472,15 @@ html[data-spw-discovery-notices-active="true"][data-spw-bottom-lane-managed="tru
   );
 }
 
+/* Centered promo briefs keep the reserved bottom lane for satchel and cauldron. */
+html[data-spw-discovery-notices-active="true"][data-spw-bottom-lane-managed="true"] .spw-discovery-notice-modal {
+  padding-block-end: calc(
+    max(1rem, env(safe-area-inset-bottom))
+    + var(--spw-bottom-chrome-clearance, 0px)
+    + var(--spw-floating-discovery-stack-lift, 0.75rem)
+  );
+}
+
 html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :where(
   [data-spw-floating-chrome="true"][data-spw-chrome-role$="toast-stack"]
 ) {
@@ -312,7 +501,7 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
   /* resonance: material from global or local for glass/matte clear contrast on ephemeral too */
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   :root {
     --spw-floating-slot-control: clamp(2.8rem, 12vw, 3.15rem);
     --spw-floating-quiet-opacity: 0.74;
@@ -412,12 +601,6 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
     max-inline-size: none;
   }
 
-  :where([data-spw-floating-chrome="true"][data-spw-chrome-role="state-inspector"]) .spw-state-inspector__launch {
-    min-inline-size: var(--spw-floating-slot-control);
-    min-block-size: var(--spw-floating-slot-control);
-    padding-inline: 0.75rem;
-  }
-
   html[data-spw-bottom-lane-managed="true"] :where(
     [data-spw-floating-chrome="true"][data-spw-chrome-role="discovery-toast-stack"],
     .spw-discovery-notice-stack
@@ -482,8 +665,7 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
 :where(.spw-reward-dock[data-spw-chrome-role="collection-dock"]) {
   position: fixed;
   inset-block-end: calc(
-    var(--spw-floating-slot-bottom-base, max(0.75rem, env(safe-area-inset-bottom)))
-    + var(--spw-floating-menu-clearance, 0px)
+    var(--spw-floating-slot-collection, var(--spw-floating-slot-bottom-base, max(0.75rem, env(safe-area-inset-bottom))))
   );
   inset-inline-start: 50%;
   translate: -50% 0;
@@ -517,7 +699,7 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
   gap: 0.4rem;
   padding: 0.3rem 0.7rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface, #fbfaf7) 86%, var(--teal, #008080) 6%);
   color: var(--ink, #1b2a2a);
   font: inherit;
@@ -610,7 +792,7 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
 }
 :where(.spw-reward-kind) {
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   font-size: 0.74rem;
   /* Chips are single tokens; never let ambient layout squeeze them into
      letter-stacks. */
@@ -731,4 +913,131 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
 }
 :where(html[data-spw-reduce-motion="on"]) :where(.spw-reward-dock, .spw-reward-toast) {
   transition: none;
+}
+
+/* ==========================================================================
+   Bottom-lane reduction — one lane, one mode, a stated order of sacrifice
+   --------------------------------------------------------------------------
+   The lane already computes what state it is in and writes it to the root:
+   data-spw-bottom-lane-mode is one of desktop-snap, split, handle-only,
+   satchel-only, crowded, stacked. Three CSS rules read it. So each occupant
+   was left to reduce on its own — the section handle, console and inspector
+   each grew their own media queries, and the collection dock never grew any,
+   which is why it kept its full width into viewports that had no room for it
+   and sat on top of the navigation.
+
+   Independent reduction cannot work here, because the constraint is shared. An
+   occupant deciding alone whether it is cramped is guessing about room that
+   another occupant is also using.
+
+   So the order of sacrifice is stated once, and it is an order of purpose
+   rather than of source order:
+
+     navigation last    the section handle is how a reader leaves. It reduces
+                        only when nothing else can.
+     status next        the console and inspector report state; a glyph still
+                        reports it.
+     collection first   the dock is a reward surface. It is the most reducible
+                        thing in the lane because nothing breaks if it is only
+                        a glyph.
+
+   Reduction is label-then-padding, never the target. Lane modes reduce what a
+   control shows; the control's size comes from --spw-floating-control-size
+   (see "Control size" near the top of this sheet), not from the mode.
+   ========================================================================== */
+
+:where([data-spw-bottom-lane-mode]) :where(.spw-reward-dock-trigger) {
+  min-block-size: var(--spw-floating-control-size);
+  min-inline-size: var(--spw-floating-control-size);
+}
+
+/* ---- crowded / stacked: collection reduces to its glyph ---- */
+
+:where([data-spw-bottom-lane-mode='crowded'], [data-spw-bottom-lane-mode='stacked'])
+  :where(.spw-reward-dock-count) {
+  /* Not display:none — the count stays available to assistive tech, and the
+     trigger already carries the same fact in its aria-label. */
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:where([data-spw-bottom-lane-mode='crowded'], [data-spw-bottom-lane-mode='stacked'])
+  :where(.spw-reward-dock-trigger) {
+  padding-inline: 0.55rem;
+  gap: 0;
+}
+
+/* ---- stacked is the tightest state: status text reduces too ---- */
+
+:where([data-spw-bottom-lane-mode='stacked']) :where(.spw-console-action-token) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the handle keeps its label until the lane is stacked ---- */
+
+:where([data-spw-bottom-lane-handle='compact']) :where(.spw-section-handle-label) {
+  max-inline-size: 8ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- satchel-only / handle-only: the sole occupant may use the room ---- */
+
+:where([data-spw-bottom-lane-mode='satchel-only']) :where(.spw-state-inspector__launch),
+:where([data-spw-bottom-lane-mode='handle-only']) :where(.spw-section-handle) {
+  max-inline-size: min(100%, var(--spw-floating-handle-max-inline-size, 26rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-spw-bottom-lane-mode]) :where(.spw-reward-dock-trigger) {
+    transition: none;
+  }
+}
+
+/* A dock is a stable gravity well. Feedback presses the control, not its anchor. */
+:where(.spw-state-inspector__launch, .spw-section-handle-step, .spw-section-handle-current, .spw-section-handle-toggle, .spw-header-action--search):focus-visible {
+  outline: 2px solid var(--active-op-color, var(--op-probe-color, #6a3fb8));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not([data-spw-reduce-motion="on"])) :where(.spw-section-handle-step, .spw-section-handle-current, .spw-section-handle-toggle, .spw-header-action--search):not(:disabled):not([aria-disabled="true"]):active {
+    translate: 0 var(--spw-control-press-depth, 1px);
+  }
+}
+
+/* Pocket utility row: collection yields its label before covering navigation. */
+@media (max-width: 45rem), (pointer: coarse) {
+  .spw-reward-dock[data-spw-chrome-role="collection-dock"] {
+    inset-inline-start: var(--spw-floating-inline-gutter);
+    translate: none;
+    align-items: flex-start;
+    max-inline-size: calc(100vi - 2 * var(--spw-floating-inline-gutter));
+  }
+
+  .spw-reward-dock .spw-reward-dock-count {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .spw-reward-dock .spw-reward-dock-trigger {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.55rem;
+    gap: 0;
+  }
 }

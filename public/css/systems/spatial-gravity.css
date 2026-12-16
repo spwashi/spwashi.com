@@ -1,7 +1,7 @@
 /* ==========================================================================
  * spatial-gravity.css
  * --------------------------------------------------------------------------
- * The visible + functional half of runtime/spatial-gravity.js. Opt-in via
+ * The visible + functional half of runtime/physics/spatial-gravity.js. Opt-in via
  * [data-spw-gravity]; the runtime writes edge/vertical gravity, extent, and a
  * proximity custom property, and these rules turn that into behavior you can
  * feel: expansions open toward room, and the nearest viewport edge announces
@@ -12,6 +12,10 @@
  * responds to. Ungated so any surface can opt a component in.
  * ========================================================================== */
 
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+
+@layer systems {
+
 [data-spw-gravity] {
     --spw-edge-proximity: 0;
     --spw-proximity-top: 0;
@@ -20,6 +24,36 @@
     --spw-proximity-right: 0;
     --spw-vertical-bias: 0;
     --spw-horizontal-bias: 0;
+    --spw-magnet-x: 0;
+    --spw-magnet-y: 0;
+    --spw-magnet-pull: 0;
+    transform: translate3d(
+      calc(var(--spw-magnet-x, 0) * var(--spw-magnet-pull, 0) * var(--spw-magnetic-coupling, 0.45) * 3px),
+      calc(
+        (var(--spw-magnet-y, 0) * var(--spw-magnet-pull, 0) * var(--spw-magnetic-coupling, 0.45) * 2px)
+        + (var(--spw-vertical-bias, 0) * var(--spw-magnetic-coupling, 0.45) * 1.25px)
+      ),
+      0
+    );
+    transition: transform calc(var(--duration-base, 220ms) * var(--spw-empathy-grace, 1)) var(--ease-settle, ease-out);
+}
+
+[data-spw-gravity][data-spw-magnet-kin="attracted"] {
+    border-color: color-mix(
+      in srgb,
+      var(--active-op-color, #008080) calc(var(--spw-magnet-pull, 0) * var(--spw-magnetic-coupling, 0.45) * 42%),
+      var(--line, rgba(14, 18, 20, 0.14))
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-spw-gravity] {
+        transform: none;
+    }
+}
+
+:root[data-spw-reduce-motion="on"] [data-spw-gravity] {
+    transform: none;
 }
 
 /* ─── Edge proximity: feel each edge independently ──────────────────────── */
@@ -36,7 +70,7 @@
    this rule lives in a later cascade layer and would otherwise override the
    author's position and drop the element out of its anchor. Fixed/absolute
    already form a containing block, so the ::after still anchors correctly. */
-[data-spw-gravity]:not([data-spw-edge-gravity="none"]):not([data-spw-floating-chrome="true"]) {
+[data-spw-gravity]:not([data-spw-floating-chrome="true"]) {
     position: relative;
 }
 
@@ -159,7 +193,7 @@
 
 /* ─── Boundary overlap: the yielded layer demotes visibly ───────────────── */
 /*
- * When runtime/spatial-gravity.js marks a lower-salience element as yielded in
+ * When runtime/physics/spatial-gravity.js marks a lower-salience element as yielded in
  * a boundary contest, it recedes — quieter, desaturated, non-interactive on the
  * contested frame — rather than clipping silently. The winner is untouched.
  */
@@ -183,10 +217,11 @@
     pointer-events: none;
 }
 
-/* Salience as a resting emphasis, independent of density. */
-[data-spw-salience="focal"] { --spw-salience-weight: 1; }
-[data-spw-salience="ambient"] { --spw-salience-weight: 0.5; }
-[data-spw-salience="background"] { --spw-salience-weight: 0.25; opacity: 0.82; }
+/* Overlap rank on gravity hosts only. Field strength is data-spw-field-salience. */
+[data-spw-gravity][data-spw-salience="focal"] { --spw-salience-weight: 1; }
+[data-spw-gravity][data-spw-salience="primary"] { --spw-salience-weight: 0.75; }
+[data-spw-gravity][data-spw-salience="ambient"] { --spw-salience-weight: 0.5; }
+[data-spw-gravity][data-spw-salience="background"] { --spw-salience-weight: 0.25; opacity: 0.82; }
 
 /* ─── Gravity readout (resonance) ───────────────────────────────────────── */
 /*
@@ -288,4 +323,42 @@
     inset-block-start: 3.5rem;
     inset-inline-start: 30%;
     border-color: color-mix(in srgb, var(--active-op-color, #008080) 40%, var(--line, rgba(14, 18, 20, 0.14)));
+}
+
+/* ─── Edge membrane & page interaction semantics ────────────────────────── */
+
+:where(.spw-frame, .frame-card, [data-spw-edge-gravity]) {
+    --spw-edge-tension: 0;
+}
+
+:where(.spw-frame, .frame-card, [data-spw-edge-gravity]):hover {
+    --spw-edge-tension: 0.72;
+    border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) calc(var(--spw-edge-tension, 0.72) * 36%), var(--line, rgba(14, 18, 20, 0.14)));
+}
+
+:where(html[data-spw-scroll-band="top"]) body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--active-op-color, #008080) 44%, transparent), transparent);
+    pointer-events: none;
+    z-index: 120;
+    opacity: 0.88;
+}
+
+:where(html[data-spw-scroll-band="deep"]) body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--op-object-color, #a67c00) 36%, transparent), transparent);
+    pointer-events: none;
+    z-index: 120;
+    opacity: 0.82;
+}
 }

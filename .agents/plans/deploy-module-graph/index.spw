@@ -1,0 +1,133 @@
+# Review 2026-11-06 — keep as the boot-graph and pack owner; the three early pulls are re-ordered by payoff (paste's seed card first, the console's knowledge map second, the link trail's region menu parked on engage arming), and surfaces carry their public/ paths.
+# Plan Index — Deploy Module Graph
+#
+# A first visit should feel like a local introduction: a small boot graph arrives first, richer catalogs introduce themselves by address, and timings() can name those dimensions.…
+
+#>plan_deploy_module_graph_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>deploy_module_graph[prime]{packs.pulls.schedule}(boot)<fewer_bytes>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #<deploy_module_graph>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = { boot_graph; address_catalogs; idle_packs } ~> timings<readable_locality>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = boot_graph & acyclic_cut ~> pack_pulls[ordered]<fewer_bytes>
+ concepts = { boot_graph, chunk, idle_pack, leaf_import, expression_manifest }
+ surfaces = { @spw_expressions, @spw_paste, @cognitive_core, @pulse_timing, @site }
+ fixity = #!tending
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@spw_expressions: ~"../../../public/js/generated/spw-expressions.js"
+@cognitive_core: ~"../../../public/js/runtime/memory/cognitive-core.js"
+@pulse_timing: ~"../../../public/js/runtime/physics/pulse-timing.js"
+@js: ~"../../../public/js"
+@index: ~"../../../scripts/ts/build/index.mts"
+@css_bundle: ~"../../../scripts/ts/css-bundle.mts"
+@template: ~"../../../scripts/template.mjs"
+@site: ~"../../../public/js/site.js"
+@spw_paste: ~"../../../public/js/modules/tools/spw-paste.js"
+@expression_resonance: ~"../../../public/js/runtime/expression/expression-resonance.js"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+ spw_expressions = @spw_expressions
+ cognitive_core = @cognitive_core
+ pulse_timing = @pulse_timing
+ js = @js
+ index = @index
+ css_bundle = @css_bundle
+ template = @template
+ site = @site
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #model_guided_refinement
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-deploy_module_graph-001"
+ layer = "pragmatic"
+ expression = boot_graph ~> { @spw_paste; @cognitive_core; @expression_resonance } ~> %measure{ payload_bytes }
+ hypothesis = "Keeping the boot graph acyclic and deferring catalog and idle packs reduces initial bytes while preserving readable ESM locality."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../public/js/generated/spw-expressions.js"
+ probe_ref = `npm run check:runtime && node --check public/js/generated/spw-expressions.js`
+ falsification = "A static boot import pulls an idle pack eagerly or breaks module runtime contracts across public/js."
+ status = "active"
+}[reg=facet]
+
+^"boot_algebra"{
+ ~#with: @scholarly_utilization
+ acyclic_cut = @site & ~!(chunk_cycles) ~> %measure{ boot_bytes }
+ pull_order = @spw_paste ~> @cognitive_core ~> engage_arming<parked_trail>
+ manifest_schedule = boot_graph ~> idle_pack{ @expression_resonance & @spw_expressions }
+}[reg=facet]
+
+^"measurements"{
+ %expression_manifest_gzip_kb {
+  kind = "objective"
+  source = "wonder_deploy_module_graph_manifest_split (gzip -9)"
+  value = 31
+  unit = "KB"
+ }
+ %idle_lab_gzip_bytes {
+  kind = "objective"
+  source = "wonder_deploy_module_graph_manifest_split (idle-lab ceiling)"
+  value = 40287
+  unit = "bytes"
+ }
+}[reg=facet]
+
+^"invariants"{
+ acyclic_boot = boot_graph & ~!(chunk_cycles)
+ esm_locality = @js ~> native_esm<readable_locality>
+ defer_order = idle_pack ~> deferred_load & engage_arming
+}
+
+^"validation"{
+ runtime = !run{ "npm run check:runtime" }
+ local = !run{ "npm run check:local" }
+ manifest_syntax = !run{ "node --check public/js/generated/spw-expressions.js" }
+}
+
+#>wonder_deploy_module_graph_manifest_split
+?["Does the expression manifest still earn a per-route split, now that it is 31 KB at gzip and loads only at idle?"]{
+  #:depth #!pragmatics ~#lens(transport)
+  ~#with: @plan @spw_expressions @expression_resonance
+  ~#hypothesis: "expression-resonance loads the whole manifest at idle to build the cross-route kin index, so a route pays for every route's expressions. A per-route file plus precomputed kin edges would pay only for its own."
+  ~#tension: "The kin index is the point: a route's expressions resonate with other routes'. A split must keep those edges whole, and two smaller files on a warm return can cost more requests than one cached file."
+  ~#expect: "Between 25 and 40 KB at gzip -9, under idle-lab's 40,287 B, so a split pays only if a typical route needs a small share of the kin edges."
+  ~#unblocks: "the expression-harvest step absorbed from js-surface-ecology"
+  ~#probe(run)
+  !probe{ "gzip -9c public/js/generated/spw-expressions.js | wc -c" }
+  $%[manifest.whole_at_idle, manifest.per_route_with_kin_edges, manifest.on_engagement]
+  ~<"./PLAN.md"> ~<"../../../.spw/audits/js-tree-value-2026-09.spw">
+}

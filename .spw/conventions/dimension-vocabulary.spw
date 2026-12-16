@@ -7,6 +7,8 @@
 #>dimension_vocabulary
 #:convention #!tokens #!layout #!color #!lifecycle
 #:layer #!pragmatics
+#:operation #!align
+#:fixity #!stable
 
 @css: ~"../../public/css/tokens/dimensions.css"
 @typography_packing: ~"./typography-packing.spw"
@@ -34,14 +36,15 @@
       `data-spw-pack-occupancy`
     ][reg=set]
     occupancy = #[`sparse`, `balanced`, `full`][reg=set]
-    tokens = #[`--spw-pack-tier`, `--spw-pack-occupancy-weight`, `--spw-pack-measure-active`][reg=set]
+    tokens = #[`--spw-rhythm-unit`, `--spw-spacing-scale`, `--spw-pack-tier`, `--spw-pack-occupancy-weight`, `--spw-pack-measure-active`][reg=set]
+    quantum = `--spw-rhythm-unit is the page space unit. Packing attrs choose the rung (pad/gap/measure), not a fifth scale factor.`
   }
 
   temporal: .{
     ecology_phases = #[`discovering`, `prefetching`, `measuring`, `mounting`, `settling`, `personalizing`, `settled`][reg=set]
     positioning_phases = #[`approach`, `recall`, `restore`, `anchor`, `dormancy`][reg=set]
     lifecycle = #[`pre`, `loading`, `ready`, `empty`, `default`, `error`][reg=set]
-    tokens = #[`--spw-position-phase`, `--spw-position-bias-y`, `--spw-lifecycle-phase`][reg=set]
+    tokens = #[`--spw-position-phase`, `--spw-position-bias-y`, `--spw-lifecycle-phase`, `--spw-lifecycle-presence`, `--spw-interaction-phase-weight`, `--spw-enhancement-factor`, `--spw-arrival-shell`, `--spw-arrival-vertical`][reg=set]
   }
 
   color: .{
@@ -62,7 +65,11 @@
   layout_posture: .{
     attrs = #[`data-spw-layout`, `data-spw-layout-posture`, `data-spw-explore-posture`, `data-spw-layout-tuner`, `data-spw-query-parity`][reg=set]
     tokens = #[`--spw-layout-posture-weight`, `--spw-layout-posture-measure-bias`, `--spw-layout-posture-grid-bias`][reg=set]
+    frame_tokens = #[`--spw-shell-frame-cap`, `--spw-shell-frame-max`, `--spw-real-estate-frame`][reg=set]
+    measure_tokens = #[`--spw-layout-measure`, `--spw-real-estate-inline`, `--shell-reading-measure`][reg=set]
     css = ~"../../public/css/systems/layout-postures.css"
+    @page_frame_sizing = ~"./page-frame-sizing.spw"
+    rule = `frame = rem page column; measure = ch prose — layout attrs set frame-cap, not real-estate-inline`
   }
 
   attention: .{
@@ -108,7 +115,7 @@
       `--spw-module-style-modulator`
     ][reg=set]
     css = ~"../../public/css/systems/interactive-medium.css"
-    js = ~"../../public/js/runtime/interactive-medium.js"
+    js = ~"../../public/js/runtime/shell/interactive-medium.js"
     note = "Imported last in systems layer so module-added scene/key-event styles spend shared device tokens."
   }
 
@@ -148,6 +155,23 @@
     ][reg=set]
     rule = `CSS/JS patches that change refresh cost or mount timing declare cost_class. Soft ecology/cognition nouns are optional projections.`
     room = `New cost distinctions become new cost_class values with a claim — not new metaphor essays alone.`
+  }[reg=facet]
+
+  thermodynamic_continuum: .{
+    operation = "contract"
+    fixity = "stable"
+    claim = `Replaces discrete elemental metaphors with a differentiable, continuous hyperdimensional manifold governed by physical order parameters.`
+    phase_states = #[`radiant`, `fluid`, `plastic`, `lattice`, `ground`, `membrane`][reg=set]
+    dimensions = .{
+      tangibility: `tau in [0.0, 1.0] — substrate density, inertia, opacity, tactile resistance`
+      viscosity: `eta in [0.0, 1.0] — relaxation time, morphogenetic damping, transition duration`
+      coherence: `kappa in [0.0, 1.0] — phase order parameter, symmetry alignment, boundary crispness`
+      edge_tension: `sigma in [0.0, 1.0] — membrane permeability, boundary resistance, enclosure fixity`
+    }
+    attrs = #[`data-spw-phase`, `data-spw-tangibility`, `data-spw-viscosity`, `data-spw-coherence`, `data-spw-fixity`][reg=set]
+    tokens = #[`--spw-tangibility`, `--spw-viscosity`, `--spw-coherence`, `--spw-edge-tension`, `--spw-phase-default`][reg=set]
+    css = ~"../../public/css/systems/paper-motif.css"
+    material_css = ~"../../public/css/effects/material.css"
   }[reg=facet]
 
   lexicon_register: .{

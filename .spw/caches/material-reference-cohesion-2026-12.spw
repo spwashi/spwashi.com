@@ -1,0 +1,19 @@
+#>material_reference_cohesion_2026_12
+#:operation #!cache
+#:fixity #!tending
+
+operation = "cache"
+fixity = "tending"
+source = `/Users/spwashi/Downloads/midjourney_session.zip; reviewed 24 representative images`
+ink = `Translucent plum and moss bloom over warm peach paper. Useful for diffusion, overlapping edges, and soft fiber; not a generic purple filter.`
+enamel = `Blue-green glazed pools catch amber highlights at fine boundaries. Useful for refraction, crazing, and figure-ground transitions.`
+weave = `Brocade and bakelite meet as teal-grain fields, copper boundaries, and small metallic cells; already represented by brass weave.`
+study = `Two new OpenAI-generated studies interpret the ink and enamel references; their linked style images are references, not claims of seamless tiling.`
+translation = `Texture's ink tide and caustic ripples are periodic procedural sketches, not simulations of fluid physics; palettes map the reviewed color progressions.`
+use = `The glass material panel shows the enamel specimen in responsive sizes; texture.website exposes both references for prompt building.`
+
+^"generation_prompts"{
+  tool = "OpenAI built-in image generation"
+  plum = `Use the reference as visual inspiration, not a target to reproduce. Create a new square style-reference specimen for texture.website: translucent overlapping ink blooms in warm apricot paper, muted plum and deep moss, feathered diffusion, handmade paper fibres, subtle embossed arcs and soft washed edges. Material sample fills the frame, sophisticated and tactile, restrained light with visible fine grain. No words, symbols, borders, frames, logos, faces or UI. Make the look useful across a wide range of future image subjects rather than depicting a single object.`
+  enamel = `Use the reference image as visual inspiration, not a target to reproduce. Create a new wide landscape editorial material study for an art and software studio: layered deep teal and midnight-blue translucent enamel pools with restrained warm amber glints, finely crazed ceramic and subtle relief, gentle overlapping circular boundaries with a legible quiet center and detail that holds up when cropped to a square. Photograph-like tactile light, plausible material edges, deeply crafted, not cosmic or neon. No lettering, logos, border, UI, or figures. Also useful as an independent style reference.`
+}

@@ -134,7 +134,7 @@
   min-height: auto;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--ink-soft);
   font: inherit;
@@ -171,7 +171,7 @@
   margin-inline-start: auto;
   padding: 0.18rem 0.52rem;
   border: 1px solid color-mix(in srgb, var(--op-action-color, #0d7a72) 28%, var(--line, rgba(14, 18, 20, 0.14)) 72%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 58%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 92%, var(--op-action-color, #0d7a72) 8%);
@@ -279,7 +279,7 @@
   scroll-snap-type: none;
   mask-image: none;
   -webkit-mask-image: none;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   gap: 0.28rem 0.32rem;
   padding: 0.12rem 0.04rem 0.16rem;
 }
@@ -377,7 +377,7 @@
   min-height: 1.84rem;
   padding: 0.14rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 82%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--teal, #008080) 8%);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   text-decoration: none;
@@ -435,7 +435,7 @@
   min-width: 0;
   padding: calc(var(--spw-control-padding-block, 0.22rem) + 0.02rem) calc(var(--spw-control-padding-inline, 0.48rem) - 0.04rem);
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--ink, rgba(14, 18, 20, 0.92));
   font: inherit;
@@ -558,7 +558,7 @@
   margin: 0.12rem 0 0;
   padding: 0.2rem 0.46rem;
   border: 1px solid color-mix(in srgb, var(--teal, #008080) 14%, var(--line, rgba(14, 18, 20, 0.14)) 86%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--teal, #008080) 8%);
   font-size: 0.64rem;
 }
@@ -644,7 +644,7 @@
   animation: spw-breadcrumb-copy-clarify 100ms ease-out;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   :where(.site-header, body > header) .spw-spell-path {
     width: 100%;
     margin-block: 0;
@@ -719,9 +719,10 @@
 }
 
 .spell-ingredient {
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
+  display: inline-flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   align-items: center;
   gap: 0.08rem;
   min-height: 2rem;
@@ -729,9 +730,15 @@
   border: 1px solid color-mix(in srgb, var(--teal, #008080) 20%, transparent);
   border-radius: 0.42rem;
   background: color-mix(in srgb, var(--surface-strong, #fff) 96%, transparent);
+  color: inherit;
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.76rem;
+  font-size: var(--text-size-xs, 0.8rem);
   line-height: 1.1;
+  text-decoration: none;
+}
+
+a.spell-ingredient:hover {
+  text-decoration: none;
 }
 
 .spell-ingredient[data-spw-operator-left-role],
@@ -744,7 +751,7 @@
 }
 
 .spell-ingredient[data-spw-operator-flow*="subjective-to-objective"] {
-  --spell-geometry-rail: color-mix(in srgb, var(--op-action-color, var(--teal-dark)) 22%, transparent);
+  --spell-geometry-rail: color-mix(in srgb, var(--op-action-color, var(--teal-deep)) 22%, transparent);
 }
 
 .spell-ingredient[data-spw-operator-flow*="objective-to-subjective"] {
@@ -774,12 +781,19 @@
 }
 
 .spell-ingredient-nucleus {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--ink, rgba(14, 18, 20, 0.92));
 }
 
-.spell-ledger {
+.spell-ledger[open] {
   display: grid;
   gap: 0.55rem;
+}
+
+.spell-ledger > summary {
+  cursor: pointer;
+  font-size: var(--text-size-sm, 0.9rem);
 }
 
 .spell-register-strip {
@@ -794,19 +808,20 @@
   align-items: center;
   gap: 0.24rem;
   padding: 0.16rem 0.46rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface, #fff) 92%, transparent);
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 74%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.68rem;
+  font-size: var(--text-size-xs, 0.8rem);
 }
 
 .spell-note {
   margin: 0;
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
-  font-size: 0.8rem;
-  line-height: 1.55;
+  max-inline-size: var(--measure-reading, 68ch);
+  font-size: var(--text-size-sm, 0.9rem);
+  line-height: var(--site-line-height, 1.64);
 }
 
 .spell-source {
@@ -821,8 +836,8 @@
 .spell-source code {
   display: block;
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.74rem;
-  line-height: 1.6;
+  font-size: var(--text-size-xs, 0.8rem);
+  line-height: var(--line-height-mono, 1.42);
 }
 
 .spell-source--compact {
@@ -877,4 +892,3 @@
   font-size: 0.74rem;
   line-height: 1.5;
 }
-

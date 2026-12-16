@@ -1,0 +1,128 @@
+# Review 2026-11-06 — keep as the settings umbrella and shelf owner. Row 4 of settings-theme-wiring closed (da8bc279); next is the try-a-look mock, with two wonders for the creator.
+# Plan Index — Settings Ornament Resonance
+#
+# Let a reader pick up a look, reading size, fix, kit, writing mode, motion level, view or instrument from the /settings/ shelf, see the change on the box and in the "wearing now"…
+
+#>plan_settings_ornament_resonance_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>settings_ornament_resonance[prime]{shelf.try_a_look}(settings)<seen_change>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #<settings_ornament_resonance>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = shelf[settings]{ look, size, fix, kit, motion, view } ~> window[wearing_now]<seen_change>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = settings_shelf & preview[ephemeral] ~> pressed_state[visible]<wearing_now>
+ concepts = { settings_shelf, look, patch_bay, satchel, deviation }
+ surfaces = { @index, @settings_shelf, @packs, @site_settings_ui, @site_settings_engine }
+ fixity = #!tending
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@index: ~"../../../settings/index.html"
+@settings_shelf: ~"../../../public/css/routes/surfaces/settings-shelf.css"
+@packs: ~"../../../public/css/themes/packs.css"
+@site_settings_ui: ~"../../../public/js/interface/site-settings-ui.js"
+@site_settings_engine: ~"../../../public/js/kernel/site-settings-engine.js"
+@state_inspector: ~"../../../public/js/interface/state-inspector.js"
+@frame_navigator: ~"../../../public/js/runtime/navigation/frame-navigator.js"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+ index = @index
+ settings_shelf = @settings_shelf
+ packs = @packs
+ settings_ui = @site_settings_ui
+ settings_engine = @site_settings_engine
+ state_inspector = @state_inspector
+ frame_navigator = @frame_navigator
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #model_guided_refinement
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-settings_ornament_resonance-001"
+ layer = "pragmatic"
+ expression = @site_settings_ui & @site_settings_engine ~> @index[wearing_now]{ pressed_state }
+ hypothesis = "Picking a look or mode from /settings/ reflects immediately on the pressed box and wearing-now window via site-settings-engine."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../settings/index.html"
+ probe_ref = `npm run check:runtime && rg -n 'settings-shelf__window-sigil|data-site-setting' settings/index.html public/js/interface/site-settings-ui.js`
+ falsification = "Settings shelf boxes fail to reflect active root state or settings writes bypass site-settings-engine."
+ status = "active"
+}[reg=facet]
+
+^"shelf_algebra"{
+ ~#with: @scholarly_utilization
+ shelf_loop = !press(aisle_box) ~> @site_settings_engine[root_dataset] ~> window[wearing_now]
+ preview_modes = { neighbour_path; pivot[wearing]; expression_preview } ~> ~!(hover_reflow)
+ satchel_partition = @state_inspector{ page_spw, patch_bay, receipt_seat }
+}[reg=facet]
+
+^"invariants"{
+ settings_writer = settings_write ~> @site_settings_engine & ~!(storage[ad_hoc])
+ shelf_calm = preview[ephemeral] ~> ~!(shelf_reflow)
+}
+
+^"validation"{
+ runtime = !run{ "npm run check:runtime" }
+ local = !run{ "npm run check:local" }
+ operators = !run{ "npm run audit:operator-controls" }
+}
+
+#>wonder_settings_ornament_resonance_try_a_look
+?["Which guided way to try a look does the shelf offer: a short path through neighbouring looks, a pivot from what you wear, or the window's Spw line previewing each press?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @index @site_settings_ui
+  ~#taste: "Guided, not random: a step shows where it lands before you take it, names what it turns, and keeps the way back (spw.quest /pivot)."
+  ~#hypothesis: "The window's sample sigil, rewritten as the reader's settings in one Spw line, teaches the language while it previews, so the preview can serve either path."
+  ~#tension: "A preview that rewrites on hover can grate on repeat visits and must never reflow the shelf; a path needs an order, and an order of looks is itself a taste call."
+  ~#expect: "No guided mock exists on settings/index.html yet. The only 'guided' text on the page is an unrelated debug option, and the window's sigil is the static #>sample_frame."
+  ~#unblocks: "the mock's second commit, which keeps one variant"
+  ~#probe(run)
+  !probe{ "rg -n -i 'pivot|guided|settings-shelf__window-sigil' settings/index.html" }
+  ~#probed(2026-11-06): "One hit for 'guided emphasis' in a debug option's label, plus the static sigil line; nothing else."
+  $%[neighbour_path, pivot_from_wearing, expression_preview]
+}
+
+#>wonder_settings_ornament_resonance_satchel_holds
+?["Does one satchel hold the page's Spw, the patch bay of what the page is now, and the receipts of what just happened, or do receipts live elsewhere?"]{
+  #:depth #!pragmatics ~#lens(placement)
+  ~#with: @plan @state_inspector
+  ~#hypothesis: "Since 1107f93f the satchel opens on the page's Spw line with copy, pivot and take apart; the bay would sit under that line as the controls that rewrite it, and a receipt would be that line's last change."
+  ~#tension: "The chrome-ecology prime (.spw/caches/chrome-ecology-2026-11.spw) makes receipts part of every floating piece. If they all land in the satchel, the satchel becomes a log, and a pocket satchel has room for one row before it covers the page."
+  ~#expect: "state-inspector.js holds the page-Spw row and its two spw.quest links, and no data-site-setting-set control and no receipt yet."
+  ~#unblocks: "the bay specimen on /settings/ (the sensation gate in PLAN.md, 'The satchel as a site-nav synthesizer') and runtime-plane-consolidation's satchel rebuild"
+  ~#probe(run)
+  !probe{ "rg -n -i 'receipt|data-site-setting-set|pivotLink' public/js/interface/state-inspector.js" }
+  ~#probed(2026-11-06): "pivotLink and buildLink only (from 1107f93f); no settings control and no receipt."
+  $%[one_satchel_three_rows, bay_in_satchel_receipts_on_rail, receipts_on_each_piece]
+}

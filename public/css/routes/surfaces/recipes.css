@@ -139,7 +139,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   min-width: 0;
 }
 
-:where(body[data-spw-surface="recipes"] :is(main > section, main > nav, article > .site-frame)) {
+:where(body[data-spw-surface="recipes"] :is(main > section, main > nav, article > .spw-frame)) {
   position: relative;
   overflow: clip;
   border-color: var(--recipes-line);
@@ -147,7 +147,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   box-shadow: var(--recipes-shadow);
 }
 
-:where(body[data-spw-surface="recipes"] :is(main > section, main > nav, article > .site-frame))::before {
+:where(body[data-spw-surface="recipes"] :is(main > section, main > nav, article > .spw-frame))::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -158,7 +158,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   opacity: 0.82;
 }
 
-:where(body[data-spw-surface="recipes"] :is(main > section, main > nav, article > .site-frame) > *) {
+:where(body[data-spw-surface="recipes"] :is(main > section, main > nav, article > .spw-frame) > *) {
   position: relative;
   z-index: 1;
 }
@@ -183,7 +183,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   text-wrap: balance;
 }
 
-:where(body[data-spw-surface="recipes"] #recipe-field .recipe-hero-copy > :is(p, .frame-note)) {
+:where(body[data-spw-surface="recipes"] #recipe-field .recipe-hero-copy > :is(p, [data-spw-textual-role="note"])) {
   max-width: 66ch;
 }
 
@@ -238,7 +238,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   color: color-mix(in srgb, var(--recipes-ink) 86%, var(--recipes-accent));
 }
 
-@media (min-width: 70rem) {
+@media (min-width: 72rem) {
   :where(body[data-spw-surface="recipes"] #recipe-field .recipe-hero-figure-rail) {
     width: 100%;
     justify-self: stretch;
@@ -270,7 +270,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   }
 }
 
-@media (max-width: 34rem) {
+@media (max-width: 35rem) {
   :where(body[data-spw-surface="recipes"] #recipe-field [data-spw-slot="header"] .spec-strip) {
     grid-template-columns: 1fr;
   }
@@ -311,7 +311,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   background: var(--recipes-panel-warm);
 }
 
-:where(body[data-spw-surface="recipes"] .frame-note,
+:where(body[data-spw-surface="recipes"] [data-spw-textual-role="note"],
        body[data-spw-surface="recipes"] .inline-note,
        body[data-spw-surface="recipes"] .frame-card span:last-child,
        body[data-spw-surface="recipes"] .frame-card p) {
@@ -339,4 +339,234 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   /* Material grammar cards receive lab-like emphasis as core transferable expertise handles */
   background: var(--recipes-panel-warm);
   border-color: color-mix(in srgb, var(--recipes-ember) 22%, var(--recipes-line));
+}
+
+/* Nested cluster is not main > .spw-frame, so it needs its own inline-size
+   container for pack-span and region-track to follow the seat, not the viewport. */
+:where(body[data-spw-surface="recipes"] #chicagoland-season) {
+  container-type: inline-size;
+  container-name: spw-region;
+}
+
+:where(body[data-spw-surface="recipes"] #chicagoland-season .frame-grid) {
+  align-items: stretch;
+  gap: clamp(0.65rem, 1.4cqi, 1.05rem);
+}
+
+:where(body[data-spw-surface="recipes"] #chicagoland-season :is(.spw-panel, .frame-panel)) {
+  background: var(--recipes-panel);
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="recipes"] #chicagoland-season :is(.spw-panel, .frame-panel)[data-spw-pack-span="full"]) {
+  background: var(--recipes-panel-warm);
+}
+
+:where(body[data-spw-surface="recipes"] #chicagoland-season .frame-operators) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.4rem, 1cqi, 0.65rem);
+}
+
+@container spw-region (max-width: 36rem) {
+  :where(body[data-spw-surface="recipes"] #chicagoland-season .frame-grid) {
+    grid-template-columns: 1fr;
+  }
+
+  :where(body[data-spw-surface="recipes"] #chicagoland-season :is(.spw-panel, .frame-panel)[data-spw-pack-span="full"]) {
+    grid-column: 1;
+  }
+}
+
+@container spw-region (min-width: 40rem) {
+  :where(body[data-spw-surface="recipes"] #chicagoland-season .frame-grid) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  }
+}
+
+/* Production season is an authored score, not a date-driven dashboard. The
+   route keeps the complete 96-day reading in HTML; this chapter only changes
+   packing and gives the proportional SVG movements enough visual separation
+   to survive both phone reading and screenshot interpretation. */
+:where(body[data-spw-surface="recipes"] #production-season) {
+  container-type: inline-size;
+  container-name: production-season;
+  background:
+    radial-gradient(circle at 8% 4%, color-mix(in srgb, var(--recipes-ember) 13%, transparent), transparent 34%),
+    radial-gradient(circle at 92% 92%, color-mix(in srgb, var(--recipes-accent) 10%, transparent), transparent 38%),
+    var(--recipes-paper);
+  border-color: color-mix(in srgb, var(--recipes-ember) 26%, var(--recipes-line));
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-intro) {
+  max-inline-size: 78ch;
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pack-tier-compact-grid, 12rem)), 1fr));
+  gap: clamp(0.7rem, 1.5cqi, 1.05rem);
+  align-items: stretch;
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-card) {
+  min-inline-size: 0;
+  background: var(--recipes-panel);
+  border-block-start: 0.2rem solid var(--production-cadence-accent, var(--recipes-accent));
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-card[data-spw-cadence="daily"]) {
+  --production-cadence-accent: var(--op-action-color, var(--recipes-accent));
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-card[data-spw-cadence="weekly"]) {
+  --production-cadence-accent: var(--op-probe-color, var(--recipes-ember));
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-card[data-spw-cadence="cycle"]) {
+  --production-cadence-accent: var(--op-frame-color, var(--recipes-accent));
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-recipe) {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  background: var(--recipes-panel-warm);
+  border-color: color-mix(in srgb, var(--recipes-ember) 30%, var(--recipes-line));
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-recipe__method) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: clamp(0.65rem, 1.2cqi, 0.9rem);
+  margin-block: 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: production-recipe-step;
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-recipe__method li) {
+  counter-increment: production-recipe-step;
+  min-inline-size: 0;
+  padding: 0.75rem 0.82rem;
+  border: 1px solid var(--recipes-line);
+  border-radius: var(--shape-component, 0.75rem);
+  background: color-mix(in srgb, var(--recipes-surface-strong) 94%, var(--recipes-gold) 6%);
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-recipe__method li)::before {
+  content: counter(production-recipe-step, decimal-leading-zero);
+  display: block;
+  margin-block-end: 0.3rem;
+  color: color-mix(in srgb, var(--recipes-ember) 74%, var(--recipes-ink));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-participation) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: clamp(0.55rem, 1.2cqi, 0.85rem);
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-participation > div) {
+  min-inline-size: 0;
+  padding: 0.72rem 0.8rem;
+  border-inline-start: 0.18rem solid color-mix(in srgb, var(--recipes-accent) 48%, var(--recipes-line));
+  background: color-mix(in srgb, var(--recipes-surface) 92%, transparent);
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score) {
+  margin-block: clamp(1rem, 2.6cqi, 1.6rem);
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__ground) {
+  stroke: color-mix(in srgb, var(--recipes-ink) 18%, transparent);
+  stroke-width: 2;
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement) {
+  color: var(--production-score-color, var(--recipes-accent));
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement rect) {
+  fill: color-mix(in srgb, currentColor 15%, var(--recipes-surface-strong));
+  stroke: color-mix(in srgb, currentColor 72%, var(--recipes-line));
+  stroke-width: 2;
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement--ink) {
+  --production-score-color: var(--op-action-color, #006d6d);
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement--novel) {
+  --production-score-color: var(--op-probe-color, #4a2180);
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement--holiday) {
+  --production-score-color: var(--recipes-ember);
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement--coda) {
+  --production-score-color: var(--op-frame-color, #008080);
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement .spw-svg-label) {
+  fill: color-mix(in srgb, currentColor 78%, var(--recipes-ink));
+  font-weight: 800;
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement .spw-svg-note) {
+  fill: color-mix(in srgb, currentColor 54%, var(--recipes-ink-soft));
+}
+
+:where(body[data-spw-surface="recipes"] #production-season .production-season-score__coda-mark) {
+  stroke: var(--op-frame-color, var(--recipes-accent));
+  stroke-width: 2;
+}
+
+@container production-season (max-width: 30rem) {
+  :where(body[data-spw-surface="recipes"] #production-season .production-season-grid) {
+    grid-template-columns: 1fr;
+  }
+
+  :where(body[data-spw-surface="recipes"] #production-season .production-season-recipe) {
+    grid-column: 1;
+  }
+}
+
+:where(body[data-spw-surface="recipes"] #plants-and-sorcery) {
+  margin-block-start: clamp(0.75rem, 2vw, 1.15rem);
+}
+
+:where(body[data-spw-surface="recipes"] #plants-and-sorcery h3) {
+  font-size: 1.02rem;
+  margin-block-end: 0.35rem;
+}
+
+:where(body[data-spw-surface="recipes"] #grower-start .frame-details) {
+  margin-block-start: clamp(0.65rem, 1.6vw, 1rem);
+}
+
+:where(body[data-spw-surface="recipes"] #grower-start .frame-details + .frame-details) {
+  margin-block-start: 0.45rem;
+}
+
+:where(body[data-spw-surface="recipes"] #grower-start .frame-details summary) {
+  cursor: pointer;
+}
+
+/* Stained 4x6 test-kitchen index-card ledger genre */
+:where(body[data-spw-surface="recipes"] .spw-cms-card) {
+  border-block-start: 3px solid color-mix(in srgb, var(--recipes-ember) 68%, var(--recipes-accent));
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 1.62rem,
+      color-mix(in srgb, var(--recipes-accent) 7%, transparent) 1.62rem,
+      color-mix(in srgb, var(--recipes-accent) 7%, transparent) 1.68rem
+    ),
+    var(--recipes-panel-warm);
 }

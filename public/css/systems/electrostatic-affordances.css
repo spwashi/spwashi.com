@@ -1,0 +1,392 @@
+/* ==========================================================================
+   electrostatic-affordances.css
+   --------------------------------------------------------------------------
+   Infer discharge from the operator terminal. Regions already channel via
+   projection-attenuation.css. Authors write the electrode; they do not
+   resticker the spark.
+
+   See .spw/conventions/electrostatic-affordances.spw
+   ========================================================================== */
+
+/* Terminal → discharge kind. Same table as charge-field.js OPERATOR_DISCHARGE. */
+:where([data-spw-operator="wonder"], [data-spw-operator="probe"], [data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"], [data-spw-operator="normalize"]) {
+  --spw-discharge-kind: release;
+  --spw-discharge-color: var(--op-probe-color, #4a2180);
+}
+
+/* route/stream/surface once sat outside this table; they are concept-edge and
+   value, and ride with their operator's class now. */
+:where(
+  [data-spw-operator="potential"], [data-spw-operator="ref"],
+  [data-spw-operator="perspective"], [data-spw-operator="situate"],
+  [data-spw-operator="subject"], [data-spw-operator="merge"], [data-spw-operator="confluence"],
+  [data-spw-operator="substrate"], [data-spw-operator="meta"], [data-spw-operator="resource"], [data-spw-operator="support"],
+  [data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"],
+  [data-spw-operator="value"], [data-spw-operator="stream"]
+) {
+  --spw-discharge-kind: transfer;
+  --spw-discharge-color: var(--op-ref-color, #355f77);
+}
+
+:where([data-spw-operator="frame"], [data-spw-operator="address"], [data-spw-operator="binding"], [data-spw-operator="vibration"], [data-spw-operator="ground"], [data-spw-operator="baseline"], [data-spw-operator="intrinsic"]) {
+  --spw-discharge-kind: ground;
+  --spw-discharge-color: var(--op-frame-color, #008080);
+}
+
+:where([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"], [data-spw-operator="value"], [data-spw-operator="stream"]) {
+  --spw-discharge-kind: project;
+  --spw-discharge-color: var(--op-object-color, #a67c00);
+}
+
+/* Latent electrode: operator present, no runtime phase. Quiet terminal. */
+:where([data-spw-operator]:not([data-spw-charge])) {
+  --spw-electrode: latent;
+}
+
+/* Acted electrode — runtime phase is the only charge sticker. */
+:where([data-spw-charge="armed"], [data-spw-charge-phase="arming"]) {
+  --spw-electrode: armed;
+}
+
+:where([data-spw-charge="preview"], [data-spw-charge-phase="preview"]) {
+  --spw-electrode: preview;
+}
+
+:where([data-spw-charge="charged"], [data-spw-charge-phase="charged"]) {
+  --spw-electrode: acted;
+}
+
+/* Brace-gestures writes charging | active | sustained | charged. Map those
+   buckets onto the electrode ladder so a tap is not invisible to this file. */
+:where([data-spw-charge="charging"]) {
+  --spw-electrode: armed;
+}
+
+:where([data-spw-charge="sustained"]) {
+  --spw-electrode: armed;
+}
+
+:where([data-spw-charge="active"]) {
+  --spw-electrode: acted;
+}
+
+/* ==========================================================================
+   Grounded — the negative pole
+   --------------------------------------------------------------------------
+   Everything above this point is a way of saying yes. The ladder could report
+   latent, armed, preview and acted, and could name four kinds of discharge,
+   but it had no way at all to say "your touch arrived and there was no arc
+   here" — so that case rendered as nothing, which is indistinguishable from a
+   surface that is broken. charge-cycle.spw always listed `grounded` among its
+   phases and charge-field.js always carried an intensity for it; this is the
+   reading that was missing, and it is what makes the ladder signed.
+
+   Grounded must not look like a reward. Charge sinks inward instead of
+   sparking outward: the ring collapses to an inset, saturation drops, and
+   nothing travels. A reader should be able to tell "nothing is here" from
+   "something happened" without being taught which is which.
+
+   kernel/dom-contracts.js#groundInteraction is the only writer, it is always
+   driven by a real interaction, and it clears itself — a host is never
+   grounded at first paint. See electrostatic-affordances.spw#do_not_author.
+   ========================================================================== */
+:where([data-spw-charge="grounded"], [data-spw-charge-phase="grounded"]):not(:focus-visible) {
+  --spw-electrode: latent;
+  --spw-electrode-ring: 0;
+  --spw-induced-field: 0;
+  --spw-discharge-color: color-mix(in srgb, currentColor 34%, transparent);
+
+  /* Outline rather than box-shadow, deliberately. This file is `systems`, and
+     handles, effects and ornament all paint above it — a box-shadow here loses
+     on any handle, chip or piece of floating chrome, which is most of what a
+     reader actually taps. Nothing sets an outline at rest, so this one lands
+     everywhere; :focus-visible is excluded so it never fights a focus ring.
+
+     Solid and flush, not dashed. Dashed already means potential in this
+     vocabulary (an armed hook), and grounded is the opposite claim — a closed
+     circuit with nowhere to go. It should not read as "something is about to
+     happen here". */
+  outline: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  outline-offset: 0;
+  filter: saturate(0.82);
+  transition:
+    outline-color var(--spw-time-ack, 90ms) var(--spw-ease-ack, ease),
+    filter var(--spw-time-control, 140ms) var(--spw-ease-control, ease);
+}
+
+/* Channel: placing an acted terminal into a region multiplies hold.
+   Material lives in projection-attenuation.css. This only names the role.
+   data-spw-region is seat-exclusive (region-component-ecology.spw) — it
+   names one of six page seats and only ever appears on a .spw-frame. Most
+   hero/entry seats site-wide are marked with the region-role alias alone
+   (204 of 212 entry-spine authorings carry no data-spw-region="hook" at
+   all), so a rule keyed only to the bare attribute misses the seat almost
+   every time it is asked to recognize one. data-spw-region-role has no such
+   restriction — region-seats.css and projection-attenuation.css already
+   read entry-spine/reading as hook/read for seat layout; path-node has no
+   seat equivalent (it marks a step inside a sequence, not a seat itself)
+   but still deserves a channel, so it is read here as an alias of path. */
+:where([data-spw-region="hook"], [data-spw-region-role="entry-spine"]) { --spw-channel: store; --spw-e-channel: 1.15; }
+:where([data-spw-region="hub"], [data-spw-region="wide"]) { --spw-channel: conduct; --spw-e-channel: 1; }
+:where([data-spw-region="cluster"]) { --spw-channel: couple; --spw-e-channel: 0.85; }
+:where([data-spw-region="path"], [data-spw-region-role="path-node"]) { --spw-channel: leak; --spw-e-channel: 0.72; }
+:where([data-spw-region="read"], [data-spw-region-role="reading"]) { --spw-channel: resist; --spw-e-channel: 0.55; }
+
+/* Multidimensional electrostatics: terminal × channel × nest. Edge is
+   magnetism on that product, not a fourth field — proximity raises impact,
+   absence leaves it unchanged. */
+:where([data-spw-operator]) { --spw-e-terminal: 1; }
+:where(
+  .spw-frame,
+  .frame-card,
+  [data-spw-form="brace"],
+  .spw-page-landmarks,
+  .spw-section-handle,
+  .spw-section-handle-shell,
+  .spw-ornament-cluster
+) {
+  --spw-e-nest: var(--spw-nest-attenuate, 1);
+  --spw-e-edge: var(--spw-edge-proximity, 0);
+  --spw-impact-scale: calc(
+    var(--spw-e-terminal, 1)
+    * var(--spw-e-channel, 1)
+    * var(--spw-e-nest, 1)
+    * (1 + (0.22 * var(--spw-e-edge, 0)))
+  );
+}
+
+/* Induction: kin of a charged terminal echo without their own charge attr.
+   [data-spw-region-role] alongside the seat attribute for the same reason
+   as the channel rules above — most seats only carry the role alias. */
+:where(
+  [data-spw-region]:has([data-spw-operator][data-spw-charge="charged"]),
+  [data-spw-region]:has([data-spw-operator][data-spw-charge-phase="charged"]),
+  [data-spw-region]:has([data-spw-operator][data-spw-charge="active"]),
+  [data-spw-region-role]:has([data-spw-operator][data-spw-charge="charged"]),
+  [data-spw-region-role]:has([data-spw-operator][data-spw-charge-phase="charged"]),
+  [data-spw-region-role]:has([data-spw-operator][data-spw-charge="active"])
+) {
+  --spw-induced-field: calc(
+    var(--spw-projected-field, var(--spw-charge-field, 0))
+    * 0.55
+    * var(--spw-impact-scale, 1)
+  );
+}
+
+/* Room-level arming. interaction-progression writes the phase; this is how
+   the terminal becomes an electrode without a second charge sticker. */
+html[data-spw-interaction-phase="approach"] { --spw-electrode-room: armed; }
+html[data-spw-interaction-phase="prime"],
+html[data-spw-interaction-phase="charge"] { --spw-electrode-room: preview; }
+html[data-spw-interaction-phase="inspect"],
+html[data-spw-interaction-phase="discover"] { --spw-electrode-room: acted; }
+
+html[data-spw-interaction-phase="discover"] :where(.spw-frame, .frame-card),
+html[data-spw-interaction-phase="inspect"] :where(.spw-frame, .frame-card),
+html[data-spw-interaction-phase="charge"] :where(.spw-frame, .frame-card) {
+  --spw-projected-field: max(
+    var(--spw-projected-field, 0),
+    calc(var(--spw-interaction-phase-weight, 0) * 0.48)
+  );
+}
+
+/* Edge magnetism: the current room and the handle are closer, not louder. */
+:where([data-spw-section-state="active"], :target) {
+  --spw-e-edge: max(var(--spw-edge-proximity, 0), 0.72);
+}
+
+:where(
+  .spw-page-landmarks a[aria-current="location"],
+  .spw-page-landmarks a[data-spw-loop-state="activated"],
+  .spw-section-handle-shell[data-spw-handle-phase="traveling"],
+  .spw-section-handle[data-spw-handle-phase="traveling"]
+) {
+  --spw-e-edge: max(var(--spw-edge-proximity, 0), 0.86);
+}
+
+:where([data-spw-approach="approaching"]) {
+  --spw-e-edge: max(var(--spw-edge-proximity, 0), 0.55);
+}
+
+:where([data-spw-approach="arrival"]) {
+  --spw-e-edge: max(var(--spw-edge-proximity, 0), 0.82);
+}
+
+/* Attention chrome is material too: landmarks leak (a path), the handle stores. */
+.spw-page-landmarks {
+  --spw-channel: leak;
+  --spw-e-channel: 0.72;
+}
+
+.spw-section-handle-shell,
+.spw-section-handle {
+  --spw-channel: store;
+  --spw-e-channel: 1.05;
+}
+
+.spw-ornament-cluster[data-spw-sibling-resonance="true"] {
+  --spw-channel: couple;
+  --spw-e-channel: 0.85;
+}
+
+/* Induction from the current room, not only an explicit charge sticker. */
+:where(
+  [data-spw-region]:has([data-spw-section-state="active"]),
+  [data-spw-region]:has(:target),
+  [data-spw-region-role]:has([data-spw-section-state="active"]),
+  [data-spw-region-role]:has(:target)
+) {
+  --spw-induced-field: max(
+    var(--spw-induced-field, 0),
+    calc(var(--spw-interaction-phase-weight, 0) * 0.42 * var(--spw-impact-scale, 1))
+  );
+}
+
+/* Induced field and electrode ring spend into --spw-resonance.
+   wonder.css paints the ring; this file does not resticker box-shadow. */
+:where([data-spw-operator]) {
+  --spw-electrode-ring: 0;
+  --spw-resonance: max(
+    var(--spw-resonance, 0),
+    var(--spw-induced-field, 0),
+    var(--spw-electrode-ring, 0)
+  );
+}
+
+:where([data-spw-operator][data-spw-charge="armed"]),
+:where([data-spw-operator][data-spw-charge-phase="arming"]),
+html[data-spw-interaction-phase="approach"] :where([data-spw-operator]:is(:hover, :focus-visible)) {
+  --spw-electrode: armed;
+  --spw-electrode-ring: 0.55;
+}
+
+/* Contact. :hover and :focus-visible are proximity readings — neither one fires
+   for a finger, so before this rule a terminal could only light on a fine
+   pointer or a keyboard. A touch went straight from latent to armed-after-hold,
+   which is 420ms of nothing. Contact is the terminal actually closing, so it
+   reads at least as strongly as approach and needs no phase on the root to say
+   so. Not folded into the acted rule below: acted is a landed discharge and
+   should stay durable, while this lasts exactly as long as the finger does. */
+:where([data-spw-operator]:active) {
+  --spw-electrode: preview;
+  --spw-electrode-ring: max(var(--spw-electrode-ring, 0), 0.62);
+}
+
+/* Tried and rejected 2026-09-08: tinting the contact ring with
+   --spw-discharge-color so a press would show what the terminal *does*
+   (release/transfer/ground/project) rather than what it *is*. The idea does not
+   survive contact with the table above — release maps to the probe colour and
+   probe operators already carry it, transfer maps to the ref colour, ground to
+   the frame colour. Measured on /topics/software/: of 223 operators, 44 ground,
+   59 transfer and 39 release resolve a discharge colour identical to their
+   identity colour, 63 have no discharge kind at all, and only the 18 in the
+   project family differ — and that difference reads as a gap in the table
+   rather than as signal. A rule that changes 8% of terminals cannot carry a
+   claim about narrating consequence, so it is not here.
+   The real finding is the 63: operators like `state` sit in no discharge family,
+   the same shape as the route/stream/surface omission fixed above. Filling that
+   in is a semantics call for the operator owner, not a paint change. */
+
+:where([data-spw-operator][data-spw-charge="charged"]),
+:where([data-spw-operator][data-spw-charge="active"]),
+:where([data-spw-operator][data-spw-charge-phase="charged"]),
+html[data-spw-interaction-phase="inspect"] :where([data-spw-section-state="active"] [data-spw-operator]),
+html[data-spw-interaction-phase="discover"] :where([data-spw-section-state="active"] [data-spw-operator]) {
+  --spw-electrode: acted;
+  --spw-electrode-ring: max(var(--spw-electrode-ring, 0), 0.72);
+}
+
+/* Lifecycle beats already resolved on components — they join the same field. */
+:where([data-spw-lifecycle-beat-resolved="approach"], [data-spw-lifecycle-beat-resolved="gather"]) {
+  --spw-electrode: armed;
+  --spw-e-edge: max(var(--spw-edge-proximity, 0), 0.42);
+}
+
+:where([data-spw-lifecycle-beat-resolved="commit"]) {
+  --spw-electrode: acted;
+  --spw-e-edge: max(var(--spw-edge-proximity, 0), 0.7);
+}
+
+:where([data-spw-lifecycle-beat-resolved="release"], [data-spw-lifecycle-beat-resolved="settle"]) {
+  --spw-electrode: preview;
+}
+
+/* Paper containers and living terms read the room electrode without a second
+   charge sticker. JS may still write data-charge; CSS carries the hop. */
+html[data-spw-interaction-phase="approach"] :where([data-container-type]),
+html[data-spw-interaction-phase="prime"] :where([data-container-type]) {
+  --field-intensity: max(var(--field-intensity, 0.5), 0.66);
+  --coherence: max(var(--coherence, 0.8), 0.78);
+}
+
+html[data-spw-interaction-phase="charge"] :where([data-container-type]) {
+  --field-intensity: max(var(--field-intensity, 0.5), 0.8);
+  --charge-accent: var(--kinetic-color, var(--op-merge-color, #2a8a8a));
+}
+
+html[data-spw-interaction-phase="discover"] :where([data-container-type]),
+html[data-spw-interaction-phase="inspect"] :where([data-container-type]) {
+  --field-intensity: max(
+    var(--field-intensity, 0.5),
+    0.9,
+    calc(0.42 + (var(--spw-charge-field, 0) * 0.48))
+  );
+  --coherence: max(var(--coherence, 0.8), 0.92);
+  --charge-accent: var(--manifest-color, var(--active-op-color, #008080));
+}
+
+html[data-spw-microinteraction-pulse] :where(
+  .spw-living-term[data-spw-motion],
+  [data-spw-living-term][data-spw-motion],
+  [data-spw-form="brace"][data-spw-motion]
+) {
+  --spw-motion-duration: var(--spw-microinteraction-pulse-duration, 280ms);
+}
+
+/* Parchment crease: operator list items drink contact into a start-edge fold.
+   Chips and sigils stay quartz (ring). Following siblings take a thinner
+   crease — attentional liquid pooling down the list. */
+:where(.spw-copy-motif-strip li[data-spw-operator]) {
+  border-radius: 0 var(--component-radius-pill, 999px) var(--component-radius-pill, 999px) 0;
+  border-inline-start-width: 0.22rem;
+  border-inline-start-color: color-mix(
+    in srgb,
+    var(--spw-discharge-color, var(--spw-operator-color, var(--active-op-color, #008080))) 62%,
+    transparent
+  );
+}
+
+:where(
+  .spw-copy-motif-strip li[data-spw-operator]:is(:active, [data-spw-charge]:not([data-spw-charge="grounded"]))
+) {
+  border-inline-start-width: 0.32rem;
+  border-inline-start-color: var(--spw-discharge-color, var(--spw-operator-color, var(--active-op-color, #008080)));
+}
+
+:where(
+  .spw-copy-motif-strip li[data-spw-operator]:is(:active, [data-spw-charge]:not([data-spw-charge="grounded"]))
+  ~ li[data-spw-operator]
+) {
+  border-inline-start-width: 0.16rem;
+  border-inline-start-color: color-mix(
+    in srgb,
+    var(--spw-discharge-color, var(--spw-operator-color, var(--active-op-color, #008080))) 34%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Reduce movement, not acknowledgement. This block used to force every
+     terminal back to latent with a zero ring, which removed the only feedback a
+     reduced-motion reader had left — the ring is a static outline, not motion,
+     and the reward contract does not exempt anyone from it. Terminals keep the
+     ring they earn; what stops is travel and the induced field's drift. */
+  :where([data-spw-operator]) {
+    --spw-induced-field: 0;
+  }
+
+  :where([data-spw-operator]:not(:active):not(:hover):not(:focus-visible):not([data-spw-charge])) {
+    --spw-electrode: latent;
+    --spw-electrode-ring: 0;
+  }
+}

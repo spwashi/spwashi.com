@@ -1,144 +1,38 @@
+<spw-page
+    title="Profile Builder · Spwashi Tools"
+    description="Describe what you do in a clear profile that travels."
+    canonical="https://spwashi.com/tools/profile/"
+    og_title="Profile Builder · Spwashi Tools"
+    og_description="Describe what you do in a clear profile that travels."
+    og_image="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"
+    og_image_alt="Profile Builder · Spwashi Tools illustrated metadata card on Spwashi."
+    keywords="profile, builder, local, only, json, extensible, screenshottable, build, identity, skills, context, sections"
+    breadcrumb_label="Profile Builder · Spwashi Tools"
+    header_current="Profile Builder · Spwashi Tools"
+    header_current_href="/tools/profile/"
+    header_indicator="tools-profile"
+    surface="tools-profile"
+    page_family="workshop"
+    page_role="tool-surface"
+    page_modes="edit inspect export compare"
+    wonder="comparison locality consequence"
+    route_family="editorial profile workshop"
+    features="operators navigator console"
+    related_routes="/|/about/|/topics/film/|/tools/|/tools/character-sheet/|/tools/midjourney/|/tools/budgeting/|/services/|/settings/"
+    stylesheet_mode="scoped"
+></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#1a9999"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <title>Profile Builder · Spwashi Tools</title>
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="stylesheet" href="/public/css/style.css">
-    <link rel="stylesheet" href="/public/css/components/cards/profile-card.css">
-    <script type="module" src="/public/js/site.js"></script>
-    <script type="application/json" id="profile-default-seed">
-    {
-      "header": { "name": "samwashington", "role": "Software Engineer & Artist", "status": "looking", "sigil": "^", "tagline": "I build software and make art. ~15 years writing code; I make systems learnable." },
-      "badges": [
-        { "cluster": "stack", "value": "C++" },
-        { "cluster": "stack", "value": "TypeScript" },
-        { "cluster": "stack", "value": "JavaScript" },
-        { "cluster": "stack", "value": "full-stack / web" },
-        { "cluster": "domain", "value": "e-commerce" },
-        { "cluster": "domain", "value": "applied learning science" },
-        { "cluster": "domain", "value": "publishing platforms" },
-        { "cluster": "approach", "value": "semantic systems" },
-        { "cluster": "approach", "value": "pedagogy-driven" },
-        { "cluster": "approach", "value": "inspectable by design" },
-        { "cluster": "context", "value": "Digital Applications Developer" },
-        { "cluster": "context", "value": "e-commerce SWE (2020–2025)" },
-        { "cluster": "context", "value": "UIUC — Applied Learning Science" },
-        { "cluster": "role", "value": "full-stack engineer" }
-      ],
-      "sections": [
-        { "heading": "What I bring", "operator": "^", "body": "A full-stack engineer who treats a codebase as learnable material. I turn sprawling systems into named, traceable structure — the way this site maps data-spw-* attributes to CSS clusters to philosophy docs — so other people (and agents) can navigate the work instead of re-deriving it." },
-        { "heading": "Context", "operator": "~", "body": "Started in C++ ~15 years ago wanting to know how transistors worked; went to UIUC in 2014, landed in the Division of General Studies, and declared Applied Learning Science. Left to work and to support my student org, Student Body for Meaningful Education. First role was Digital Applications Developer; then several years as a full-stack e-commerce engineer (2020–2025)." },
-        { "heading": "Currently building", "operator": "!", "body": "The Spw language — precise notation for how belief clusters form and progress — and spwashi.com as its working surface. Earlier explorations live at factshift.com. I'm aiming this toward a novel publishing platform that extends the structure and fire of school-age learning into adulthood. On the art side, a film releasing 2027." },
-        { "heading": "Looking for", "operator": "*", "body": "Engineering work that values semantic clarity and learnability, a path back toward graduate study in learning science, and collaborators building publishing and learning tools." }
-      ],
-      "footer": { "contact": "sam@spwashi.com", "links": [ { "label": "spwashi.com", "href": "https://spwashi.com/" }, { "label": "factshift.com", "href": "https://factshift.com/" } ] }
-    }
-    </script>
-    <script type="module">
-        import { initSpwProfileTool } from '/public/js/modules/profile/tool.js';
-
-        initSpwProfileTool({
-            storageKey: 'spw-profile-builder',
-            defaultProfileScriptId: 'profile-default-seed',
-        });
-    </script>
-    <link rel="canonical" href="https://spwashi.com/tools/profile/">
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Spwashi"/>
-    <meta property="og:title" content="Profile Builder · Spwashi Tools"/>
-    <meta property="og:description" content="Describe what you do in a form that travels."/>
-    <meta property="og:url" content="https://spwashi.com/tools/profile/"/>
-    <meta property="og:image" content="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"/>
-    <meta property="og:image:alt" content="Profile Builder · Spwashi Tools illustrated metadata card on Spwashi."/>
-    <meta property="og:image:width" content="1200"/>
-    <meta property="og:image:height" content="630"/>
-    <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Profile Builder · Spwashi Tools"/>
-    <meta name="twitter:description" content="Describe what you do in a form that travels."/>
-    <meta name="twitter:image" content="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"/>
-    <meta name="twitter:image:alt" content="Profile Builder · Spwashi Tools illustrated metadata card on Spwashi."/>
-            <meta name="keywords" content="profile, builder, local, only, json, extensible, screenshottable, build, identity, skills, context, sections"/>
-            <script type="application/ld+json" data-spw-generated="page">
-        {
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                "name": "Profile Builder · Spwashi Tools",
-                "description": "",
-                "url": "https://spwashi.com/tools/profile/",
-                "isPartOf": {
-                        "@type": "WebSite",
-                        "name": "Spwashi",
-                        "url": "https://spwashi.com/"
-                },
-                "about": [
-                        "profile",
-                        "builder",
-                        "local",
-                        "only",
-                        "json",
-                        "extensible",
-                        "screenshottable",
-                        "build"
-                ],
-                "additionalProperty": [
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwSurface",
-                                "value": "tools-profile"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageFamily",
-                                "value": "workshop"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageRole",
-                                "value": "tool-surface"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwWonder",
-                                "value": "comparison locality consequence"
-                        }
-                ]
-        }
-    </script>
-    <script type="application/ld+json" data-spw-generated="breadcrumbs">
-        {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                        {
-                                "@type": "ListItem",
-                                "position": 1,
-                                "name": "Home",
-                                "item": "https://spwashi.com/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 2,
-                                "name": "Tools",
-                                "item": "https://spwashi.com/tools/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 3,
-                                "name": "Profile Builder · Spwashi Tools",
-                                "item": "https://spwashi.com/tools/profile/"
-                        }
-                ]
-        }
-    </script>
+    <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="tools-profile"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial profile workshop" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-page-family="workshop" data-spw-page-modes="edit inspect export compare" data-spw-page-seed="page_tools_tools_profile" data-spw-page-role="tool-surface" data-spw-related-routes="/|/about/|/tools/|/tools/character-sheet/|/tools/midjourney/|/services/|/settings/">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial profile workshop" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-page-family="workshop" data-spw-page-modes="edit inspect export compare" data-spw-page-seed="page_tools_tools_profile" data-spw-page-role="tool-surface" data-spw-related-routes="/|/about/|/topics/film/|/tools/|/tools/character-sheet/|/tools/midjourney/|/tools/budgeting/|/services/|/settings/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<a class="spw-section-handle" href="#main-content" data-spw-handle-state="hidden" aria-label="Jump to current profile builder section">
+<a class="spw-section-handle" href="#main-content" data-spw-handle-state="hidden"
+       data-spw-gravity
+       data-spw-seating="flush-viewport"
+       data-spw-salience="ambient" aria-label="Jump to current profile builder section">
     <span class="spw-section-handle__op" aria-hidden="true">#&gt;</span>
     <span class="spw-section-handle__label">Profile Builder</span>
 </a>
@@ -148,7 +42,7 @@
         current_href="/tools/profile/"
         indicator="frame"
         seed="page_tools_tools_profile__site_header"
-        related_routes="/|/about/|/tools/|/tools/character-sheet/|/tools/midjourney/|/services/|/settings/"
+        related_routes="/|/about/|/topics/film/|/tools/|/tools/character-sheet/|/tools/midjourney/|/tools/budgeting/|/services/|/settings/"
         context_relevance="profile builder local only json extensible screenshottable build"
         nav_items="Home:/|About:/about|Tools:/tools/|Profile:/tools/profile/|Services:/services/|Settings:/settings/"
     ></spw-site-header>
@@ -156,15 +50,16 @@
     <main data-spw-kind="surface" data-spw-role="reference" data-spw-context="analysis" data-spw-seed="page_tools_tools_profile__main_surface" data-spw-wonder="comparison locality consequence" id="main-content" tabindex="-1" aria-labelledby="profile-title">
         <article>
 
-            <section class="site-frame site-hero" id="profile-builder-frame"
+            <section class="spw-frame" data-spw-region-role="entry-spine" id="profile-builder-frame"
                 aria-labelledby="profile-title"
                 aria-describedby="profile-lede profile-privacy-note"
                 data-spw-role="context"
                 data-spw-form="brace"
-                data-spw-meaning="professional profile card wizard for laid-off engineers and peers"
-                data-spw-operator="object" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="workshop" data-spw-locality="high" data-spw-consequence="memory" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_tools_tools_profile__profile_builder_frame" data-spw-context-relevance="profile builder local only json extensible screenshottable build" data-spw-related-routes="/|/about/|/tools/|/tools/character-sheet/|/tools/midjourney/|/services/|/settings/">
-                <div class="frame-topline">
-                    <a class="frame-sigil" href="#profile-builder-frame">^"profile_builder"</a>
+                data-spw-meaning="profile card builder for the six public practices"
+                data-spw-operator="object" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="workshop" data-spw-locality="high" data-spw-consequence="memory" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_tools_tools_profile__profile_builder_frame" data-spw-context-relevance="profile builder local only json extensible screenshottable build" data-spw-related-routes="/|/about/|/topics/film/|/tools/|/tools/character-sheet/|/tools/midjourney/|/tools/budgeting/|/services/|/settings/"
+                data-spw-region-purpose="public-spine">
+                <div class="frame-topline" data-spw-slot="header">
+                    <a class="frame-sigil" href="#profile-builder-frame" data-spw-operator="integration">^"profile_builder"</a>
                     <div class="spec-strip">
                         <span class="spec-pill" data-cluster="tool">local-only</span>
                         <span class="spec-pill" data-cluster="tool">JSON-extensible</span>
@@ -172,9 +67,9 @@
                     </div>
                 </div>
                 <h1 id="profile-title">Profile Builder</h1>
-                <p id="profile-lede" class="site-lede">Describe what you do in a form that travels.</p>
-                <p>This tool is for engineers, collaborators, and peers who need to articulate their work quickly and clearly. Fill in the fields, get a card, copy the JSON, or screenshot the result.</p>
-                <p id="profile-privacy-note" class="frame-note">Everything stays in this browser. Nothing is sent anywhere.</p>
+                <p id="profile-lede" data-spw-textual-role="lede">Describe the practices you already do in a form that travels.</p>
+                <p>Software, film, illustration, design, oration, organization — pick the doors that are true this week. Fill in the fields, get a card, copy the JSON, or screenshot the result. The years on <a href="/about/#about-years">About</a> are the timing.</p>
+                <p id="profile-privacy-note" data-spw-textual-role="note">Everything stays in this browser. Nothing is sent anywhere.</p>
                 <div class="spw-reason-strip" aria-label="Profile builder reasons" data-spw-feature="profile-builder-reasons">
                     <div>
                         <strong>This tool exists because</strong>
@@ -182,7 +77,7 @@
                     </div>
                     <div>
                         <strong>Use this when</strong>
-                        <p>you need a clear work summary for a hiring manager, collaborator, or yourself.</p>
+                        <p>you need a card a collaborator, a table, or a later-you can actually read.</p>
                     </div>
                     <div>
                         <strong>What it can produce</strong>
@@ -190,24 +85,27 @@
                     </div>
                 </div>
                 <nav class="frame-operators" aria-label="Profile builder sections" data-spw-feature="profile-builder-routes">
-                    <a class="operator-chip" href="#builder-form">^ fill in</a>
-                    <a class="operator-chip" href="#builder-preview">~ preview</a>
-                    <a class="operator-chip" href="#import-export">@ import / export</a>
-                    <a class="operator-chip" href="/tools/character-sheet/">@ character sheet</a>
-                    <a class="operator-chip" href="/tools/midjourney/">~ midjourney bench</a>
-                    <a class="operator-chip" href="/tools/">tools index</a>
-                    <a class="operator-chip" href="/services/">services</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#builder-form" data-spw-operator="integration" data-spw-action="publish">^fill_in</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#builder-preview" data-spw-operator="potential" data-spw-action="explore">~preview</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#import-export" data-spw-operator="perspective">@import_export</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/tools/character-sheet/" data-spw-operator="perspective" data-spw-action="enter">@character_sheet</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/tools/midjourney/" data-spw-operator="potential" data-spw-action="explore">~midjourney_bench</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/about/#resume-practices" data-spw-operator="integration">^practices</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/film/" data-spw-operator="stream">*film</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/tools/budgeting/#year-mix" data-spw-operator="potential">~year_mix</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/tools/" data-spw-operator="integration" data-spw-action="publish">^tools_index</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/services/" data-spw-operator="perspective" data-spw-action="enter">@services</a>
                 </nav>
             </section>
 
             <!-- Builder: form + live preview -->
-            <section class="site-frame" id="builder-form"
+            <section class="spw-frame" id="builder-form"
                 aria-labelledby="builder-form-title"
                 data-spw-role="vessel"
                 data-spw-form="brace"
-                data-spw-meaning="profile wizard — form fields that drive live card preview" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_tools_tools_profile__builder_form" data-spw-context-relevance="profile builder local only json extensible screenshottable build" data-spw-related-routes="/|/about/|/tools/|/tools/character-sheet/|/tools/midjourney/|/services/|/settings/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#builder-form">^"build"</a>
+                data-spw-meaning="profile wizard — form fields that drive live card preview" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_tools_tools_profile__builder_form" data-spw-context-relevance="profile builder local only json extensible screenshottable build" data-spw-related-routes="/|/about/|/topics/film/|/tools/|/tools/character-sheet/|/tools/midjourney/|/tools/budgeting/|/services/|/settings/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#builder-form" data-spw-operator="integration">^"build"</a>
                     <h2 id="builder-form-title">Build your profile card</h2>
                 </header>
                 <div class="profile-wizard">
@@ -216,7 +114,7 @@
                     <div class="profile-wizard-form" id="builder-inputs">
 
                         <!-- Identity -->
-                        <div class="frame-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_1">
+                        <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_1">
                             <h3>Identity</h3>
 
                             <div class="profile-field">
@@ -272,12 +170,12 @@
                         </div>
 
                         <!-- Badges -->
-                        <div class="frame-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_2">
+                        <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_2">
                             <h3>Skills &amp; Context</h3>
-                            <p class="frame-note">Comma-separated. Each entry becomes a badge.</p>
+                            <p data-spw-textual-role="note">Comma-separated. Each entry becomes a badge.</p>
                             <div class="badge-input-row">
-                                <input id="badge-input" type="text" placeholder="React, TypeScript, …" spellcheck="false"/>
-                                <select id="badge-cluster">
+                                <input id="badge-input" type="text" aria-label="Skill or context badge name" placeholder="React, TypeScript, …" spellcheck="false"/>
+                                <select id="badge-cluster" aria-label="Skill or context badge category">
                                     <option value="stack">stack</option>
                                     <option value="domain">domain</option>
                                     <option value="approach">approach</option>
@@ -290,40 +188,40 @@
                         </div>
 
                         <!-- Sections -->
-                        <div class="frame-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_3">
+                        <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_3">
                             <h3>Sections</h3>
 
                             <div class="profile-field" style="margin-bottom:0.75rem">
                                 <div style="display:grid;grid-template-columns:auto 1fr;gap:0.4rem;align-items:center">
-                                    <select class="section-operator" style="width:auto">
+                                    <select class="section-operator" style="width:auto" aria-label="First section operator">
                                         <option value="^">^</option>
                                         <option value="~">~</option>
                                         <option value="@">@</option>
                                         <option value="?[">?[</option>
                                         <option value=">">></option>
                                     </select>
-                                    <input class="section-heading" type="text" placeholder="What I bring" spellcheck="false"/>
+                                    <input class="section-heading" type="text" aria-label="First section heading" placeholder="What I bring" spellcheck="false"/>
                                 </div>
-                                <textarea class="section-body" style="margin-top:0.3rem" placeholder="2–4 sentences about your work, approach, or what you are looking for." rows="3"></textarea>
+                                <textarea class="section-body" style="margin-top:0.3rem" aria-label="First section details" placeholder="2–4 sentences about your work, approach, or what you are looking for." rows="3"></textarea>
                             </div>
 
                             <div class="profile-field">
                                 <div style="display:grid;grid-template-columns:auto 1fr;gap:0.4rem;align-items:center">
-                                    <select class="section-operator" style="width:auto">
+                                    <select class="section-operator" style="width:auto" aria-label="Second section operator">
                                         <option value="^">^</option>
                                         <option value="~" selected>~</option>
                                         <option value="@">@</option>
                                         <option value="?[">?[</option>
                                         <option value=">">></option>
                                     </select>
-                                    <input class="section-heading" type="text" placeholder="Context" spellcheck="false"/>
+                                    <input class="section-heading" type="text" aria-label="Second section heading" placeholder="Context" spellcheck="false"/>
                                 </div>
-                                <textarea class="section-body" style="margin-top:0.3rem" placeholder="Where your work is visible — GitHub, portfolio, past roles, open source." rows="3"></textarea>
+                                <textarea class="section-body" style="margin-top:0.3rem" aria-label="Second section details" placeholder="Where your work is visible — GitHub, portfolio, past roles, open source." rows="3"></textarea>
                             </div>
                         </div>
 
                         <!-- Contact -->
-                        <div class="frame-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_4">
+                        <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_4">
                             <h3>Contact</h3>
 
                             <div class="profile-field">
@@ -339,8 +237,8 @@
                                     <span class="profile-field-hint">label + URL</span>
                                 </label>
                                 <div class="badge-input-row">
-                                    <input id="link-input" type="text" placeholder="GitHub" spellcheck="false"/>
-                                    <input id="link-href" type="url" placeholder="https://…" spellcheck="false" style="grid-column:span 2"/>
+                                    <input id="link-input" type="text" aria-label="Link label" placeholder="GitHub" spellcheck="false"/>
+                                    <input id="link-href" type="url" aria-label="Link URL" placeholder="https://…" spellcheck="false" style="grid-column:span 2"/>
                                 </div>
                                 <button id="link-add" type="button" class="profile-add-btn" style="margin-top:0.3rem">add link</button>
                                 <div class="profile-tag-strip" id="link-strip" style="margin-top:0.4rem"></div>
@@ -349,17 +247,17 @@
 
                         <!-- Export actions -->
                         <div class="profile-export-actions">
-                            <button class="profile-export-btn" data-export="json">copy JSON</button>
-                            <button class="profile-export-btn" data-export="spw">copy Spw seed</button>
-                            <button class="profile-export-btn" data-export="screenshot">screenshot mode</button>
-                            <button class="profile-export-btn" data-export="clear">clear</button>
+                            <button type="button" class="profile-export-btn" data-export="json">copy JSON</button>
+                            <button type="button" class="profile-export-btn" data-export="spw">copy Spw seed</button>
+                            <button type="button" class="profile-export-btn" data-export="screenshot">screenshot mode</button>
+                            <button type="button" class="profile-export-btn" data-export="clear">clear</button>
                         </div>
 
                     </div>
 
                     <!-- Right: live preview -->
                     <div id="builder-preview">
-                        <div class="frame-panel" style="padding:0;background:transparent;border:none" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_5">
+                        <div class="spw-panel" style="padding:0;background:transparent;border:none" data-spw-kind="panel" data-spw-role="reference" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_tools_tools_profile__panel_5">
                             <div id="profile-preview"></div>
                         </div>
                     </div>
@@ -368,35 +266,35 @@
             </section>
 
             <!-- Import / Export -->
-            <section class="site-frame" id="import-export"
+            <section class="spw-frame" id="import-export"
                 aria-labelledby="import-export-title"
                 data-spw-role="vessel"
                 data-spw-form="square"
-                data-spw-meaning="JSON import — paste a saved profile to restore it" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_tools_tools_profile__import_export" data-spw-context-relevance="profile builder local only json extensible screenshottable build" data-spw-related-routes="/|/about/|/tools/|/tools/character-sheet/|/tools/midjourney/|/services/|/settings/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#import-export">@"import"</a>
+                data-spw-meaning="JSON import — paste a saved profile to restore it" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_tools_tools_profile__import_export" data-spw-context-relevance="profile builder local only json extensible screenshottable build" data-spw-related-routes="/|/about/|/topics/film/|/tools/|/tools/character-sheet/|/tools/midjourney/|/tools/budgeting/|/services/|/settings/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#import-export" data-spw-operator="perspective">@"import"</a>
                     <h2 id="import-export-title">Import or restore JSON</h2>
                 </header>
-                <p class="inline-note">Paste a previously exported profile JSON to restore it. The card format is stable — a JSON exported today will still work here later.</p>
+                <p data-spw-textual-role="note">Paste a previously exported profile JSON to restore it. The card format is stable — a JSON exported today will still work here later.</p>
                 <div class="profile-field">
-                    <textarea id="json-import-area" rows="6" placeholder='{"header":{"name":"..."},...}'></textarea>
+                    <textarea id="json-import-area" rows="6" aria-label="Profile JSON to import" placeholder='{"header":{"name":"..."},...}'></textarea>
                 </div>
                 <div class="profile-export-actions" style="margin-top:0.5rem">
-                    <button class="profile-export-btn" id="json-import-btn">load JSON</button>
+                    <button type="button" class="profile-export-btn" id="json-import-btn">load JSON</button>
                 </div>
             </section>
 
             <!-- Schema reference -->
-            <section class="site-frame" id="schema-reference"
+            <section class="spw-frame" id="schema-reference"
                 aria-labelledby="schema-reference-title"
                 data-spw-role="reference"
                 data-spw-form="square"
-                data-spw-meaning="profile card JSON schema reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_tools_tools_profile__schema_reference" data-spw-context-relevance="profile builder local only json extensible screenshottable build" data-spw-related-routes="/|/about/|/tools/|/tools/character-sheet/|/tools/midjourney/|/services/|/settings/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#schema-reference">~"schema"</a>
+                data-spw-meaning="profile card JSON schema reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison locality consequence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_tools_tools_profile__schema_reference" data-spw-context-relevance="profile builder local only json extensible screenshottable build" data-spw-related-routes="/|/about/|/topics/film/|/tools/|/tools/character-sheet/|/tools/midjourney/|/tools/budgeting/|/services/|/settings/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#schema-reference" data-spw-operator="potential">~"schema"</a>
                     <h2 id="schema-reference-title">Schema reference</h2>
                 </header>
-                <p class="inline-note">The profile card is driven by a plain JSON object. Any page that imports the <code>renderProfileCard</code> function can render one. The format is intentionally stable.</p>
+                <p data-spw-textual-role="note">The profile card is driven by a plain JSON object. Any page that imports the <code>renderProfileCard</code> function can render one. The format is intentionally stable.</p>
                 <pre class="spw-codeblock" data-spw-form="brace"><code>{
   "header": {
     "name":    "your name",

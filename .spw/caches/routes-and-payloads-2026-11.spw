@@ -1,0 +1,217 @@
+# Routes and payloads across the set: places, state, private state, machine answers (2026-11-28) — prime
+#
+# Asked: consider the design of routes and HTTP payloads across spwashi.com's
+# ecosystem (spw.quest and factshift.center first, then the other units in
+# workers/cluster.json and spwashi.com's static routes). Propose; do not
+# implement. Why now: spw.quest/embed landed (7dc529a11), every og:image took
+# SOCIAL_IMAGE_VERSION (f10f8c53e), and 20a94dab4 (unpushed, undeployed) put
+# Hear behind an address flag (?flags=hear, #flags=hear in a frame) with no
+# route, after a /flags catalog was built and dropped: a switch is not a place.
+#
+# Read from the tree at 20a94dab4: workers/README.md, cluster.json,
+# workers/lib/{http,shell,carry,flags,set-ring}.js; spw-quest src/{index,crawl,
+# addresses,embed,flags,display,starters,pivot,lens,build,specimens,physics,
+# shell-pin}.js, its unit config, assets/_headers and carried files,
+# carry-{rooms,guide,answers}.mjs, test/static.test.mjs; factshift-center
+# src/{index,manifest,shell}.js and version.json; every other unit's config,
+# assets and _headers, smut-today and autonomous-feedback src/index.js,
+# site-hub-next src/mutex.js; spwashi.com's robots.txt, llms.txt and
+# public/js/kernel/ecosystem-links.js, and the address keys its runtime reads.
+# One live probe: two GETs of spw.quest/pivot (both answered by files, so no
+# script ran). Sensor: check:workers green, 20 units, 19 hosts (16 files,
+# 2 mixed, 2 script). It stays green with rp-001 live, which is rp-003.
+
+#>routes_and_payloads_2026_11
+#:prime #!routes #!payloads #!addresses #!quest #!factshift #!cluster
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@cluster: ~"../../workers/cluster.json"
+@workers_readme: ~"../../workers/README.md"
+@http: ~"../../workers/lib/http.js"
+@flags_lib: ~"../../workers/lib/flags.js"
+@set_ring: ~"../../workers/lib/set-ring.js"
+@quest_index: ~"../../workers/spw-quest/src/index.js"
+@crawl: ~"../../workers/spw-quest/src/crawl.js"
+@addresses: ~"../../workers/spw-quest/src/addresses.js"
+@embed: ~"../../workers/spw-quest/src/embed.js"
+@quest_flags: ~"../../workers/spw-quest/src/flags.js"
+@display: ~"../../workers/spw-quest/src/display.js"
+@static_test: ~"../../workers/spw-quest/test/static.test.mjs"
+@carry_rooms: ~"../../workers/spw-quest/carry-rooms.mjs"
+@carry_guide: ~"../../workers/spw-quest/carry-guide.mjs"
+@factshift_worker: ~"../../workers/factshift-center/src/index.js"
+@factshift_manifest: ~"../../workers/factshift-center/src/manifest.js"
+@ecosystem_links: ~"../../public/js/kernel/ecosystem-links.js"
+@router_cache: ~"./quest-library-router-2026-11.spw"
+@roundtrip: ~"./ecosystem-roundtrip-architecture-2026-11.spw"
+@loops: ~"./behavior-loops-2026-11.spw"
+@marks: ~"./set-marks-render-brief-2026-11.spw"
+
+operation = "prime"
+fixity = "experimental"
+expression = ^address[grammar]{route, query, fragment, payload}<reader>
+
+summary = #[
+  `The grammar: a route is a place (it answers with no parameters and earns a sitemap or llms.txt line); a query is state a server or a crawler must see, so it is honest only on a path a script answers; a fragment is state only the page needs, private, read by the page's own script; a payload field is the same facts for agents and tools, mirrored from a page and named by schema. A switch is none of these: it is a reader's choice, a framing host's fragment key, or a payload field.`,
+  `The headline finding (rp-001): since 2026-11-23 spw.quest's /pivot, /specimens and /physics are files, and a file cannot see its query. Every /pivot?line=, /specimens?q=, /specimens?a=&b= and /physics?line= opens the bare room. The live probe got identical bytes and entity tag for /pivot and /pivot?line=…, with the line absent and "index, follow" on the query variant. llms.txt still advertises those addresses as pages that read with no script, the rooms' own forms submit GET to themselves, and spwashi.com's questPivotHref sends every pivot door there. Since 2026-11-16 /?example= reaches only scripted readers, and /?parser= reaches no one, though the release notice still links to it.`,
+  `Hear: fold it into the Display choices as an off-by-default "Said" row, let a framing host ask for it with #said in the embed's fragment, and drop ?flags=, #flags= and workers/lib/flags.js before 20a94dab4 is pushed. No public address has ever served the flag, so nothing migrates. quest.json lists the Display choices and the embed's fragment; llms.txt gains the Embed address it lacks. Retire Hear at the December 13 close if the creator has not kept it on.`,
+  `Then: carry smut.today's constant answers as files (a first view runs its script about seven times) and make www redirects permanent; give the set one contract for pages any site may frame (four policies today across three hosts, and none on factshift.center); and decide the address-key homonyms (line, from, lens) before any return leg is built on from=.`,
+  `The checks that would hold it: an edge router in test/static.test.mjs that applies the unit's file list to every llms.txt address and asks whether the answer reads its own parameters, and a cross-unit pass in check:workers over frame stance, payload schemas, robots and www redirects.`,
+][reg=set]
+
+contents = #[
+  ~"./routes-and-payloads-2026-11.spw#inventory_quest",
+  ~"./routes-and-payloads-2026-11.spw#inventory_factshift",
+  ~"./routes-and-payloads-2026-11.spw#inventory_set",
+  ~"./routes-and-payloads-2026-11.spw#inventory_spwashi",
+  ~"./routes-and-payloads-2026-11.spw#grammar",
+  ~"./routes-and-payloads-2026-11.spw#findings",
+  ~"./routes-and-payloads-2026-11.spw#changes",
+  ~"./routes-and-payloads-2026-11.spw#checks",
+][reg=set]
+
+^"inventory_quest"{
+  ~#note: "Each row: path · methods · file or script · query and #fragment keys · answer by Accept · Cache-Control · frame · robots · who it serves. File means the unit's file list (STATIC_PATTERNS in src/crawl.js) sends the path to the files, matching the path only, so a query on it opens the same file. Frame DENY means X-Frame-Options DENY and frame-ancestors 'none'."
+  guide = `/ · GET HEAD · file since 2026-11-16 (carry-guide.mjs) · query read only by the page's script: example, at, lens, from, flags; ?parser= is read by nothing at the edge (the switch is rendered by the script, parser-switch.js) · HTML for every Accept; the script's text and JSON branches and its Vary: Accept, User-Agent no longer run · 120 · DENY · index, follow · readers`
+  rooms_as_files = `/pivot, /specimens, /physics, /constructs · GET HEAD · files since 2026-11-23 (carry-rooms.mjs) · the documented query reaches nothing: line, s, from, t, op, opi, add, join on /pivot; q, a, b on /specimens; line, share on /physics. The pages' scripts read only lens, from and flags · HTML · 300 (/specimens 300, s-maxage 3600, stale-while-revalidate 86400) · DENY · index, follow, query variants included · readers, and agents sent by llms.txt`
+  embed = `/embed · GET HEAD · file (carry-rooms.mjs) · #line=, #spw64=, #flags=, read by the card's module, nothing kept · HTML, and a message to its parent on every resize: {type: "spw-embed", height, line} · 300 · frame-ancestors *, no X-Frame-Options, CORP cross-origin, form-action 'none', doors open new tabs · noindex, nofollow · framing hosts (spwashi.com/about/domains/ is the one in the tree)`
+  shelves = `/shelf/, /shelf/plans/, /forms/, /arcs/, /bench/ · GET HEAD · files (carry-shelf.mjs, carry-arcs.mjs); the slashless forms run the script for a 301; serveShelf in index.js answers paths the files already answer · HTML · 300 · DENY · index, follow · readers`
+  constant_text = `/llms.txt, /llms-full.txt, /init, /init.md, /git.txt as text/plain, /git.md as text/markdown · GET · files (carry-answers.mjs) · 300 · DENY · no X-Robots-Tag · agents. /init.md answers text/plain where /git.md answers text/markdown`
+  constant_json = `/quest.json (quest.v2), /prompts.json (prompts.v1), /specimens.json (specimens.v1) · GET · files · application/json, CORS *, X-Robots-Tag noindex · 300 · agents and tools. None names /embed, the Display choices or an experiment`
+  parser_files = `/parser.js (3600), /parser/index.json (300, CORS *), /parser/<date>/*.js and *.map (immutable, CORS *), /parser/<date>/manifest.json (300, CORS *), /arcs/index.json (3600, CORS *) · files · pages that load the reader, other hosts included`
+  kit = `/fonts/*, /peer/* (immutable), /icons/* (86400), /sw.js (60, no CSP so it does not become the shell's own), /robots.txt, /sitemap.xml (3600) · files`
+  learn = `/learn · GET HEAD · script · ?word= · HTML · 120 · DENY · index, follow · readers`
+  build = `/build · GET HEAD POST · script · GET: ?script= (to 1800 when shared), ?kind=, ?filename=, ?line= (a line number from 1), slot words; #spw64= and #build read by the page. POST form: script, filename, tool (format, download), at (the line in hand, from 1) · HTML; GET 300, POST no-store · DENY · index, follow bare, noindex, nofollow with a query · readers; the one room that must compute on a post`
+  script_spw = `/script.spw · GET POST · script · the /build keys · text/plain attachment, no-store · DENY · disallowed · readers saving a file`
+  read = `/read · GET · script · ?step= (write, act, hold, name, point, ask, grow), ?word=, ?line= · HTML; an unknown step answers a 404 page listing the steps · 300 · disallowed · learners`
+  card = `/card, /card.txt, and a line as the path (spw.quest/rpgwednesday<card>) · GET · script · ?line= · /card.txt text; /card and the path answer text for a text Accept or a model's user agent (wantsText), else HTML, with Vary: Accept, User-Agent · 300 · disallowed · agents and link unfurls`
+  canvas = `/canvas · GET · script · ?line= (to FACTSHIFT_LIMIT) or ?s= (a shelf id) · a 302 to factshift.center/?spw=, or a text refusal (400 too long, 404 nothing given) that says how to ask again · 300 · disallowed · agents and readers`
+  rest = `/install (registers the shell; index, follow), /offline, /parser/ and /parser/<date>/ (index, follow), /manifest.webmanifest, /.well-known/autonomous-feedback.json (300), /health and /ready (no-store) · script`
+  edges = `www.spw.quest answers a 302 to the apex; /learn/, /build/ … /card/ answer a 301 to the bare path, query kept; any other method answers 405 naming GET, HEAD; anything else answers a text 404 naming /llms.txt`
+  robots = `robots.txt disallows /*?, /script.spw, /canvas, /read, /card and any path holding <, [, { or (; Crawl-delay 5; the sitemap lists STABLE_ROOMS, 17 places, three of them text`
+}[reg=facet]
+
+^"inventory_factshift"{
+  canvas = `/ and any path no file names · GET · file; the unknown-path fallback answers the canvas with 200 · query: spw (one line, to 400) and 38 settings named in version.json's query list (alpha … zoom, debug and display among them); #spw64= a whole script · HTML · 60 · no frame policy, no nosniff, no referrer policy and no CSP: assets/_headers sets only Cache-Control on / · the head says index, follow for /, so every query variant and every fallback path says it too · readers`
+  second_document = `/_spwashi@/ · file · noindex, follow`
+  files = `/sw.js (60, nosniff), /manifest.json (300; every other unit with a manifest names /manifest.webmanifest), /robots.txt (allow all), /sitemap.xml (/ only), /v0.0.2-alpha/*, /assets/*, /branding/*`
+  script = `runs only when no file answers: www to the apex with a 301`
+  lacks = `no llms.txt, no ecosystem.json, no machine answer of its own. An agent learns the canvas's address forms only from spw.quest's llms.txt (Canvas) and from spwashi.com's ecosystem-links.js`
+}[reg=facet]
+
+^"inventory_set"{
+  attention_productions = `files; unknown paths answer the front page (subject as the path: /a-laminated-folio) · query: shot, lens (a focal length), light, from (where light falls from), move, ratio, focus, material · DENY, no-referrer · llms.txt, ecosystem.json, registry.json, robots allow all, no sitemap · frames mutex.buzz/now/ on its front page`
+  mutex_buzz = `files in its own unit, while cluster.json says site-hub-next's script still answers the host until its route moves · / DENY; /now/ frame-ancestors 'self' https: with no X-Frame-Options (its llms.txt: any https page may frame it); site-hub-next's copy (src/mutex.js) sends no X-Frame-Options on any page and frame-ancestors 'self' https://attention.productions · /now.json (mutex.schedule.v1, CORS *), /closes.ics, /lock.js (CORS), /lock.spw, llms.txt, ecosystem.json, registry.json, 404 page · strict-origin-when-cross-origin`
+  tealstripesvibes = `files, with the script first for /m/*, /stamp/*, /tuple, /og/* and /*.json; unknown paths answer the front page · state in the path (/harbor/pr/night,hush, /@2026-11-16T21, /@lock) and tuning in the query (angle, drift, beats, steps, turn, say) · /tuple answers JSON, or Spw lines for Accept: text/plain, on a script path · every page allows frame-ancestors 'self', attention.productions and mutex.buzz, and no iframe in the tree frames it · strict-origin-when-cross-origin · llms.txt, ecosystem.json, registry.json`
+  texture_website = `files; unknown paths answer the front page · per material /<name>.png, .spw, .txt; /vocabulary.json · DENY, no-referrer · llms.txt; no ecosystem.json`
+  wap_mom = `files, with the script first for /cabinet, /cabinet/* and /*/draw · /<issue>/ is the place, /<issue>/draw the computed view its GET form opens: the file and script split rp-001 needs · /feed.xml, /sitemap.xml, /now.json (no schema field), robots disallows /cabinet · DENY, no-referrer · no llms.txt`
+  smut_today = `script for everything but /icons/* · the script answers nine constant answers: /favicon.svg, /manifest.webmanifest, /text-scale-head.js, /text-scale.js, /text-scale.css, the pinch module, /app.js, /sw.js, /robots.txt (Disallow: /) · the day and the reader's choices: /, /today.json, /settle, /to-you, /pitches · www answers a 302`
+  autonomous_feedback = `script for everything · /, /privacy, /robots.txt, /health, /{host}, /{host}/{kind} · reads https://{host}/.well-known/autonomous-feedback.json (autonomous-feedback.client.v0, five minutes) · words never ride in an address`
+  doors = `ten held names, files: /, /favicon.svg, /robots.txt (Disallow: /), /ecosystem.json and /registry.json, byte for byte the same file · DENY · www answers from site-hub-next's script with a 302`
+  site_hub_next = `script · www on the door hosts and www.tealstripesvibes.com, 302 to the apex; mutex.buzz until its route moves; www.attention.productions · every request counts against the account's daily budget`
+}[reg=facet]
+
+^"inventory_spwashi"{
+  pages = `route directories with index.html; the built sitemap lists the tracked canonicals · GET · files from a static host that sends no custom headers, so no frame or referrer stance is declared and none can be · robots.txt disallows /*?, /.agents/, /.spw/_workbench/, /scripts/, /workers/ · readers`
+  machine = `/llms.txt, /robots.txt, /sitemap.xml, /.well-known/autonomous-feedback.json, /.spw/**.spw as text, /public/data/*.json (site-search-index and nine others), /manifest.webmanifest, /sw.js`
+  content_keys = `content state in the query, read by page scripts: spw_source and spw_sample (the parser), spw_prompt_{focus, generator, host, note, open, target}, ?spw= on /settings/, q, shared, and the specimen* and component* keys`
+  switch_keys = `switches in the query, read by page scripts: spw-module-{audit, only, skip, delay, timing, visuals}, spw-debug, spw-log, spw-reflow, spw-runtime-timing, spw-beat-window, spw-layer-order, spw-arming, spw-atlas, spw-rail, spw-satchel, spw-lens, spw-diagnostics, and 22 spw-svg-* tunings (svg-tunability.js). spwashi.com already keeps switches on the address of what they change, client-applied, with a spw- prefix and hyphens; its content keys use underscores`
+  outbound = `ecosystem-links.js: canvasHref (factshift ?spw= to 400, else #spw64=, named), questBuildHref (/build?script= to 1800 with filename=, else #spw64=), questPivotHref (/pivot?line= to 200, #turn-<slot>)`
+  frames = `/about/domains/ frames spw.quest/embed#line=…`
+}[reg=facet]
+
+^"grammar"{
+  place = `A route is a place: it answers with no parameters, reads with scripts off, and earns a sitemap line or an llms.txt line. A new route needs a reader who goes there for content. A file is the default answer for a place.`
+  query = `A query is state a server or a crawler must see: what the answer is made from (a line to pivot, a shelf query, a post's fields). It is honest only on a path a script answers, because a file cannot see it. On a file path a query may carry only what the file's own script applies (lens, from and flags on spw.quest's rooms; example and at on the guide), and the page must read whole without it.`
+  fragment = `A fragment is state only the page needs, and private: no server, log or referrer sees it. A long or private carried text (#spw64=), what a framing host asks of the frame (#line=, and the proposed #said), a place on the page (#turn-mode, #build). The page reads it with its own script; with scripts off the page says what it shows instead (the embed's noscript line).`
+  payload = `A payload field is the same facts for agents and tools: a constant file mirrored from a page (llms.txt from ADDRESSES, quest.json from QUEST, specimens.json from SPECIMENS), naming its schema as <noun>.v<n> or <host-word>.<noun>.v<n>. Settings an agent should know about (Display choices, the embed's fragment keys, a trial) are payload fields, never routes.`
+  switch = `A switch is not a place. In order of preference: a reader's choice on their device (spw.quest's Display, spwashi.com's settings), a framing host's fragment key, a diagnostic query key on a page that applies it in its own script (spwashi.com's spw-*), a payload field. A switch on a file path must be applied by the page's script or it does nothing, silently (?parser= on / since 2026-11-16).`
+  mirrors = `Once a path is a file, text and JSON mirror a page by address, not by Accept: /llms.txt for /, /card.txt for /card, /quest.json for the recipe, /specimens.json for the shelf. Accept and user-agent negotiation belong to script paths only (/card, tealstripesvibes /tuple). A file answers one representation and never sends Vary.`
+  handoffs = `Carried text crosses hosts in one lossless form, #spw64= (base64url of UTF-8), which every peer reads (factshift.center, /build, /embed; spw64() in set-ring.js, toSpw64 in ecosystem-links.js). A short readable form rides in the query only where a script renders it (/build?script=, /pivot?line=, /card?line=, /canvas?line=). factshift.center's ?spw= is the canvas app's own contract, read in the browser, and stays readable as it is. A return leg rides in the fragment beside the text; its value is an https address on a set host, and the receiving page offers a way back only to a host in SET (set-ring.js), so no address can send a reader elsewhere. The return key is chosen once (rp-007), before behavior-loops p1 and p5 and the roundtrip's leg 1 build on it.`
+  keys = `One key, one meaning, wherever it crosses hosts. Existing keys keep their meaning on their own host; a new cross-host key takes a word no host uses. Content keys say what they hold (line holds a line's text, never a number); positions in a file are at.`
+  frames = `A page any site may frame is a place named for being framed (/embed, /now/): frame-ancestors * or https:, no X-Frame-Options, no form, doors in new tabs with no referrer, nothing kept, and its height told by one message shape. Every other page says DENY and frame-ancestors 'none'. A frame allowance with no framer in the tree goes.`
+  budget = `A file costs no script request; a 302 is asked again on every visit and a 301 is remembered; a constant answer the script still sends spends the daily budget every host shares. A unit moves a constant answer to a file before adding a scripted route.`
+}[reg=facet]
+
+^"findings"{
+  ~#note: "Ids are stable; status is updated in place. Evidence is a path and line, a commit, or the probe."
+  rp_001 = `open, live since 2026-11-23 (98c9fdc45): queried rooms open the bare room. carry-rooms.mjs and crawl.js:24 say "a query on those rooms opens the same file"; the 98c9fdc45 body does not mention what that drops. The carried /pivot, /specimens and /physics read only lens, from and flags in script. Probe 2026-11-28 about 11:20:/pivot and /pivot?line=zz9plural[probe]{q} answered the same bytes and entity tag, the line absent, X-Robots-Tag index, follow. Broken with it: llms.txt's Pivot, Find, Compare and At rest examples (addresses.js says each "answers with a page that reads with no script"), the rooms' own GET forms (/pivot, /specimens#found, /physics), 168 /pivot? links on /specimens and the turn links on /pivot, and spwashi.com's questPivotHref doors.`
+  rp_002 = `open since 2026-11-16: the guide's switches. carry-guide.mjs says ?example=, ?at= and ?parser= "now open the plain guide"; the page's script recovers example and at for scripted readers (note.js decideBoot, land), so llms.txt's "Read a file" (/?example=record) reaches an agent as the default file. Nothing applies ?parser=, and shell-pin.js:57 still offers /?parser=<name> as the newer-release link. Dead with it: the text and JSON branches for / and its Vary in index.js:1061, 1068 and 1137, serveShelf for paths the files answer, and crawl.js's comment that "/" stays with the worker and answers by Accept.`
+  rp_003 = `open: the tests model the script, not the edge. static.test.mjs asks worker.fetch for /specimens?q=%5Bearned%5D and /pivot?a=subject and asserts noindex, nofollow; at the edge those addresses are files saying index, follow and reading nothing. The file list's glob test checks only that each pattern names files. check:workers is green with rp-001 and rp-002 live.`
+  rp_004 = `open, undeployed: Hear as an address flag. Only ?flags=hear or #flags=hear shows it; spwashi.com/about/domains/ frames the card without #flags, and no page or payload lists the flag, by decision. The only tester is someone handed the address, and nothing is counted, by the set's stance. workers/lib/flags.js is a third switch shape beside Display (spw.quest) and spw-* (spwashi.com), and applyFlags is inlined into every quest page's head. Display's "Marks: In color, Plain" is already a choice about how a line is shown; Hear is one more.`
+  rp_005 = `open: smut.today's nine constant answers run the script (smut-today/src/index.js:2019–2110), and its page asks for six of them (favicon, manifest, text-scale.css, text-scale-head.js, app.js, sw.js) plus what those load, so a first view spends about seven requests. cluster.json's tier note carries only /icons/*. www answers a 302 on spw.quest (index.js:1209), smut.today and site-hub-next, and a browser asks for a 302 again on every visit; factshift.center answers a 301.`
+  rp_006 = `open: four frame policies across three hosts, and one host with none. spw.quest/embed: frame-ancestors *. mutex.buzz/now/: 'self' https: in the mutex-buzz unit, but 'self' https://attention.productions in site-hub-next's copy, which sends no X-Frame-Options on any mutex.buzz page and answers the host until its route moves, so the stance a reader gets depends on which unit answers. tealstripesvibes: every page frameable by attention.productions and mutex.buzz, and no framer in the tree. factshift.center: no security set at all on the canvas, the one unit whose files skip securityHeaders. spwashi.com cannot declare one. Until mutex.buzz answers from its own unit, each attention.productions view spends one script request on its frame.`
+  rp_007 = `open: homonyms in address keys. line is a line's text on /pivot, /physics, /read, /card, /canvas and #line= on /embed, and a line number on /build (build.js:207), whose own POST calls the same thing at. from is the referring host (lens.js:176, 343), the line a pivot trail started at (pivot.js:216), where light falls from on attention.productions (compose.js:113), and the return provenance proposed in @roundtrip leg 1 and @loops p1. lens is a domain lens on spw.quest and a focal length on attention.productions.`
+  rp_008 = `open: payload shape. ecosystem.json and registry.json are the same bytes on sixteen units (registry.json says schema ecosystem.v1). now.json is mutex.schedule.v1 on mutex.buzz and has no schema field on wap.mom. llms.txt is absent on factshift.center and wap.mom. spw.quest's llms.txt omits /embed, while mutex.buzz's lists /now/ with its iframe code. quest.json does not say what a reader may set (Display) or what a framing host may ask.`
+  rp_009 = `noted: four units answer unknown paths with their front page and 200 (attention.productions, factshift.center, tealstripesvibes, texture.website). Three of them keep state in the path, which needs the fallback; a mistyped path still answers 200 and says what the front page says to robots. No change proposed until a host's own script can say noindex for a path it does not know.`
+}[reg=facet]
+
+^"changes"{
+  ~#note: "Ranked by what each restores for the least new surface. Proposals only; deploys and pushes are the creator's. Each is one patch, and each names its migration."
+  c1_rooms_read_their_address = `Every advertised address reads its own parameters (rp-001, rp-002). Recommended: take /pivot, /specimens and /physics off the file list, back to the script. /constructs and /embed read no query and stay files; carry-rooms.mjs keeps those two. Gate: one day of the unit's request counts, bare against queried, before choosing. Robots has kept crawlers off /*? since 2026-11-17, so the queried views should be readers and agents. If the bare rooms turn out to be what spent the budget, take the wap.mom split instead: the bare room stays a file, and the views that read a line move to a path the script owns, the line as the last segment as the card's is (spw.quest/pivot/home[hook]{software.art}), which robots.txt already disallows. That split retargets ADDRESSES, the rooms' forms and links, questPivotHref and its tests. The bare file gets one head line that replaces itself with the new path when its address carries line, s, q, a or b, so shared links still land for readers with scripts. Either way, the release notice links to the dated release page /parser/<name>/ (a script page that exists and is indexed) instead of /?parser=. llms.txt's "Read a file" points at /llms-full.txt, which holds every example whole, and keeps ?example= as a reader's link that needs scripts. The same patch deletes the guide's dead Accept branches, the Vary and the stale crawl.js comment.`
+  c2_hear_into_display = `Fold Hear into the Display choices, and drop the address flag before 20a94dab4 is pushed (rp-004). DISPLAY_CHOICES gains said: off, on (default off); the Display panel gains a row, Said: Hidden, Under the line; html[data-display-said="on"] shows the said line the starters already print. On the embed, a framing host asks with #said beside #line or #spw64, and nothing is kept. Remove workers/lib/flags.js, src/flags.js, FLAG_HEAD, FRAMED_FLAG_HEAD, FLAG_CSS and the data-flag attributes, and the README's Experiments bullet. quest.json gains display (key, choices, defaults, kept on this device, no address sets them) and embed (path, fragment line, spw64 and said, the spw-embed message, limit 600), additive under quest.v2. ADDRESSES gains Embed, so llms.txt says how to put a line on a page. Migration: none. No public address ever served ?flags=, and once deployed and shared it would become a promise. Retire: at the December 13 close, if the creator has not kept Said on, the row goes; spokenLine stays in the reader. A later trial that is not a reading choice takes the same shape: a Display row marked trying, with since and until in quest.json. Still no route and no flag grammar.`
+  c3_constant_answers_as_files = `Carry smut.today's nine constant answers as files with workers/lib/carry.js, as wap.mom and mutex.buzz do; the script runs first only for /, /today.json, /settle, /to-you and /pitches (rp-005). Make www to the apex a 301 in spw.quest, smut.today and site-hub-next, which keep answering www until it is answered before any script. Migration: update cluster.json's tier note; robots stays Disallow: /. The creator moves mutex.buzz's route when they choose, and site-hub-next's src/mutex.js goes after (rp-006).`
+  c4_one_frame_contract = `One stance for pages any site may frame (rp-006). http.js names it once (frame: null, corp cross-origin, frame-ancestors *, form-action 'none'), and spw.quest/embed and mutex.buzz/now/ both take it. Every other HTML answer keeps DENY. factshift.center's carry-shell.mjs writes the security set for /* into _headers (nosniff, X-Frame-Options DENY, Referrer-Policy no-referrer, and a CSP of frame-ancestors 'none' alone, leaving the app's script policy for a tested patch). tealstripesvibes drops attention.productions and mutex.buzz from frame-ancestors unless the creator names a framer. Migration: none for readers; a host that frames a page outside the two places stops working, and the tree has none.`
+  c5_keys_and_return = `Decide the keys before a return leg is built (rp-007, @roundtrip leg 1, @loops p1 and p5). The return key is back, in the fragment, beside the text: #spw64=…&back=https%3A%2F%2Fspw.quest%2Fbuild%3Fexample%3Drecord, honoured only for a host in SET. /build's line number becomes at, as its POST already calls it, and /build keeps reading a numeric ?line= so old links land. from, lens and line keep their meanings on their own hosts. ecosystem.json stays the name, and registry.json is read but no longer advertised. wap.mom's now.json gains a schema field. Migration: ecosystem-links.js and set-ring.js emit back when they carry a return; nothing published changes meaning.`
+}[reg=facet]
+
+^"checks"{
+  ~#note: "What would hold the grammar. k1–k4 extend workers/spw-quest/test/static.test.mjs; k5–k8 are cross-unit passes in scripts/check-workers.mjs (check:workers, inside check:local)."
+  k1_edge_router = `An edge(href) helper that routes as the edge does: the path (never the query) against STATIC_PATTERNS answers from assets/ with _headers applied, and anything else goes to worker.fetch. Every robots and headers test runs through it.`
+  k2_addresses_read_their_parameters = `For each ADDRESSES entry, fetch addressHref through edge() and assert 200 and that the answer holds the example's value (escaped), or for Canvas that it redirects with it. Today this fails Pivot, Find, Compare, At rest and Read a file, which is rp-001 and rp-002 made visible.`
+  k3_forms_and_links_reach_a_reader = `Parse every carried HTML file: a form with method get, and every same-origin link with a query, must reach a script path, or carry only the keys that page applies in its own script. Declare those per path beside STATIC_PATTERNS (CLIENT_KEYS: / takes example, at, lens, from; the rooms lens and from; /embed none, its state in the fragment). spwashi.com's ecosystem-links.js test asks the same of questPivotHref, questBuildHref and canvasHref.`
+  k4_switches_on_files = `No key in a file path's links, its notice or llms.txt is applied only by the script (catches ?parser= on /). No _headers rule sets Vary, and no code path that sets Vary answers a path on the file list.`
+  k5_frame_stance = `Every unit's HTML (its carried _headers, or its script's answers for /, a page and a 404) says X-Frame-Options DENY or frame-ancestors 'none', except a declared FRAMED list (spw.quest /embed, mutex.buzz /now/), each of which must have frame-ancestors * or https:, no X-Frame-Options and form-action 'none'. factshift.center fails today; tealstripesvibes fails until its framers are named.`
+  k6_payload_schema = `Every JSON file in every unit's assets names a schema field; no two machine paths in one unit serve the same bytes unless an alias list says why (registry.json); every unit with a page has robots.txt, and either llms.txt or robots Disallow: /.`
+  k7_www_and_constants = `www redirects in unit code answer 301. A script answer that reads nothing from the request (the carry rule) is a file, or appears on a named list with its reason.`
+  k8_switch_grammar = `Once c2 lands, workers/ has no ?flags=, #flags= or data-flag; DISPLAY_CHOICES and quest.json's display agree (one test); the embed's documented fragment keys equal what embedClient reads.`
+  sense = `npm run check:workers · node --test workers/spw-quest/test/static.test.mjs · node workers/spw-quest/carry-rooms.mjs --check (through the repo's register-public-imports loader, as carry-rooms prints)`
+}[reg=facet]
+
+#>wonder_rooms_file_or_script
+?["Should /pivot, /specimens and /physics go back to the script, or split into a file place and a script view?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @crawl @carry_rooms @ecosystem_links
+  ~#hypothesis: "Since robots.txt keeps crawlers off /*?, the queried views are readers and agents, and their count is small beside the budget; the bare rooms were hot for a reason the file answer still serves."
+  ~#expect: "One day of the unit's counts shows bare-room requests far above queried ones."
+  ~#probe(read)
+  !probe{ "Read one day of spw.quest's request counts by path, bare against queried, for /pivot, /specimens and /physics. Choose c1's recommendation if queried views are under a tenth of the budget; the split otherwise." }
+  $%[rooms.script, rooms.split]
+  ~<"../../workers/spw-quest/src/crawl.js">
+}
+
+#>wonder_hear
+?["Should Hear be kept as an address flag, folded into the Display choices, or retired?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @display @quest_flags @embed
+  ~#hypothesis: "Hear is a choice about how a line is shown, like marks in color; as a Display row a reader can find it, and the creator can test it by keeping it on, which an unlisted flag never allows."
+  ~#expect: "No reader sees Hear today without being handed ?flags=hear; nothing counts it; 20a94dab4 is unpushed."
+  ~#probe(read)
+  !probe{ "Read displayMenu in display.js and sayLine in starters.js. Say whether one Display row and one CSS rule carry what flags.js does for this one experiment." }
+  $%[hear.display, hear.flag, hear.retire]
+  ~<"../../workers/spw-quest/src/display.js">
+}
+
+#>wonder_return_key
+?["Should a cross-host return leg ride as back in the fragment rather than from?"]{
+  #:depth #!semantic ~#lens(comparison)
+  ~#with: @roundtrip @loops @set_ring
+  ~#hypothesis: "from already means three things across the set; a fresh word for the way back keeps every existing address meaning what it meant."
+  ~#expect: "from is read in lens.js, pivot.js and attention.productions compose.js with three meanings; no host reads back."
+  ~#probe(read)
+  !probe{ "rg -n 'params.get|searchParams.get' workers/spw-quest/src/lens.js workers/spw-quest/src/pivot.js workers/attention-productions/src/compose.js" }
+  $%[return.back, return.from]
+}
+
+^"holds"{
+  owners = `Routes and payloads are each unit's (workers/<unit>); spw.quest's plan is @router_cache's and .agents/plans/spw-quest/PLAN.md's; the canvas app's address contract (?spw=, its 38 settings) is factshift's app repository's and is read here, never edited.`
+  opens = `No new data-spw-* family (Display's attributes are data-display-*, already spw.quest's), no package, no new route, no workbench edit, no deploy.`
+}[reg=facet]
+
+^"stream"{
+ >>[2026-11-28 11:30] prime — read the set's routes and payloads from the tree at 20a94dab4, probed spw.quest/pivot live (files only), and proposed a four-part address grammar, nine findings led by queried rooms opening bare files, five ranked changes (Hear into Display before the push), and eight checks.
+}
+
+~#taste: "A place answers with nothing asked of it; anything asked of it is either seen by the thing that answers or kept out of the address."

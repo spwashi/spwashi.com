@@ -1,41 +1,71 @@
-export const BUILD_EXCLUDED_TOP_LEVEL = [
-    '.agents',
-    '.git',
-    '.github',
-    '.idea',
-    '.gitignore',
-    '.gitmodules',
-    '00.unsorted',
-    '_partials',
-    'dist',
-    'dist-vite',
-    'node_modules',
-    'scripts',
-    'src',
-    'types',
-    'AGENTS.md',
-    'package.json',
-    'package-lock.json',
-    'split-css.js',
-    'tsconfig.json',
-    'tsconfig.runtime.json',
-    'tsconfig.scripts.json',
-    'vite.config.ts',
+export const SITE_ROOT_FILES = [
+    'CNAME',
+    'favicon.ico',
+    'index.html',
+    'llms.txt',
+    'manifest.webmanifest',
+    'robots.txt',
+    'sw.js',
 ];
+export const SITE_ROOT_DIRS = [
+    '.spw',
+    '.well-known',
+    'about',
+    'blog',
+    'cards',
+    'care',
+    'contact',
+    'coordination',
+    'curriculum',
+    'design',
+    'holidays',
+    'membership',
+    'newyear',
+    'now',
+    'offline',
+    'open',
+    'play',
+    'privacy',
+    'projects',
+    'public',
+    'recipes',
+    'research',
+    'rpg',
+    'services',
+    'settings',
+    'tiktok',
+    'tools',
+    'topics',
+    'town',
+];
+export const SITE_ENTRIES = [
+    ...SITE_ROOT_FILES,
+    ...SITE_ROOT_DIRS,
+];
+const SITE_ENTRY_SET = new Set(SITE_ENTRIES);
 export const BUILD_EXCLUDED_BASENAMES = [
     '.DS_Store',
 ];
 export const BUILD_EXCLUDED_PREFIXES = [
     '.spw/_workbench',
+    '.spw/gen',
+    'design/components/captures',
     'public/ts',
     'public/images/renders/_raw',
     'public/images/renders/_raw-2x2',
 ];
+export const VITE_IGNORED_PREFIXES = [
+    '.spw',
+    'design/catalog',
+];
 export const VALIDATION_IGNORED_SEGMENTS = [
     '.agents',
+    '.claude',
     '.git',
     '.idea',
+    '.references',
     '.spw',
+    '.tmp',
     '00.unsorted',
     'dist',
     'dist-vite',
@@ -43,7 +73,12 @@ export const VALIDATION_IGNORED_SEGMENTS = [
 ];
 export const VALIDATION_IGNORED_PREFIXES = [
     'design/catalog/',
-    'design/experiments/load-symphony/',
+    'design/components/captures/',
+    'design/experiments/symphony/',
+    // Worker assets and local app checkouts are validated by check:workers, not as site routes.
+    'workers/',
+    // Local instruments (npm run dev:attribute-cloud) are pages for the workspace, never site routes.
+    'scripts/attribute-cloud/',
 ];
 export const IMAGE_EXTENSIONS = [
     '.avif',
@@ -58,6 +93,12 @@ export const IMAGE_EXTENSIONS = [
 export function toPosixPath(value) {
     return value.split('\\').join('/');
 }
+export function isErrnoCode(error, code) {
+    return Boolean(error
+        && typeof error === 'object'
+        && 'code' in error
+        && error.code === code);
+}
 export function firstPathSegment(repoPath) {
     return toPosixPath(repoPath).replace(/^\/+/, '').split('/')[0] || '';
 }
@@ -66,18 +107,27 @@ export function hasRepoPathPrefix(repoPath, prefix) {
     const normalizedPrefix = toPosixPath(prefix).replace(/^\/+|\/+$/g, '');
     return normalizedPath === normalizedPrefix || normalizedPath.startsWith(`${normalizedPrefix}/`);
 }
-export function shouldExcludeBuildPath(repoPath, outputRelativePath = 'dist') {
+export function isServedPath(repoPath, outputRelativePath = 'dist') {
     const normalizedPath = toPosixPath(repoPath).replace(/^\/+/, '');
     if (!normalizedPath)
-        return true;
-    if (BUILD_EXCLUDED_TOP_LEVEL.includes(firstPathSegment(normalizedPath)))
-        return true;
+        return false;
+    if (!SITE_ENTRY_SET.has(firstPathSegment(normalizedPath)))
+        return false;
     if (outputRelativePath && hasRepoPathPrefix(normalizedPath, outputRelativePath))
-        return true;
+        return false;
     if (BUILD_EXCLUDED_PREFIXES.some((prefix) => hasRepoPathPrefix(normalizedPath, prefix)))
-        return true;
+        return false;
     const basename = normalizedPath.split('/').pop() || '';
-    return BUILD_EXCLUDED_BASENAMES.includes(basename);
+    return !BUILD_EXCLUDED_BASENAMES.includes(basename);
+}
+export function shouldExcludeBuildPath(repoPath, outputRelativePath = 'dist') {
+    return !isServedPath(repoPath, outputRelativePath);
+}
+export function shouldIgnoreViteEntry(relativePath) {
+    const normalizedPath = toPosixPath(relativePath).replace(/^\/+/, '');
+    if (!isServedPath(normalizedPath))
+        return true;
+    return VITE_IGNORED_PREFIXES.some((prefix) => hasRepoPathPrefix(normalizedPath, prefix));
 }
 export function shouldIgnoreValidationPath(relativePath) {
     const normalizedPath = toPosixPath(relativePath).replace(/^\/+/, '');

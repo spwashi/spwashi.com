@@ -1,11 +1,23 @@
-/*
- * metaphysical-paper.css
- *
- * Semantic ornament for image-bearing surfaces. The goal is not to impose a
- * universal card treatment, but to let image studies, SVG figures, and page
- * artifacts share a readable image ritual: semantic treatment, hold-to-visit,
- * and a persistent visited glow.
- */
+/* ==========================================================================
+   effects/metaphysical-paper.css — the image ritual
+   --------------------------------------------------------------------------
+   Reads as: image-bearing surfaces dressed as paper artifacts — semantic
+   treatment, hold-to-visit, and a persistent visited glow. Not a universal card
+   treatment: image studies, SVG figures and page artifacts share one ritual
+   while keeping their own anatomy.
+   Genome — states sensed: data-spw-image-prominence, data-spw-image-effect,
+   data-spw-image-gesture, data-spw-image-layout, data-spw-image-preview,
+   data-spw-image-resonance, data-spw-hold-state, html[data-spw-pointer-mode],
+   data-spw-brush-active, data-spw-brush-mode, data-spw-contrast-state,
+   data-spw-controls-open, data-spw-effect, data-spw-effect-stop
+   Genome — custom properties defined: 50; intent hooks consumed: none
+   Probe: open /topics/craft/ or /design/materials/ and hold on a figure; the
+   visited glow persists after release. html[data-spw-debug-layers="on"] shows
+   which layer owns each treatment.
+   Tier: enhancement — 34KB currently shipped in core.css, though every surface
+   it dresses is legible without it. See .spw/conventions/stylesheet-ecology.spw
+   #progressive_enhancement; this is one of the named eviction candidates.
+   ========================================================================== */
 
 .spw-metaphysics-host {
   --spw-image-accent: var(--teal);
@@ -352,7 +364,7 @@
   pointer-events: none;
   transition:
     opacity 220ms ease,
-    width 220ms ease,
+    transform 220ms ease,
     background 220ms ease;
 }
 
@@ -363,11 +375,11 @@
 }
 
 .spw-metaphysics-host[data-spw-image-state="primed"] .spw-image-hint {
-  width: 3.4rem;
+  transform: translateX(-50%) scaleX(1.3);
   opacity: 0.96;
 }
 
-.spw-metaphysics-host[data-spw-image-input="coarse"] .spw-image-hint {
+html[data-spw-pointer-mode="coarse"] .spw-metaphysics-host .spw-image-hint {
   height: 4px;
 }
 
@@ -491,7 +503,7 @@
 
 .spw-image-helper__stop {
   height: 0.28rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--spw-image-accent) 10%, rgba(255, 255, 255, 0.16));
   opacity: 0.72;
   transition:
@@ -510,7 +522,7 @@
   .spw-image-helper[data-spw-effect="watercolor"] [data-spw-effect-stop="watercolor"],
   .spw-image-helper[data-spw-effect="clarify"] [data-spw-effect-stop="clarify"]
 ) {
-  background: color-mix(in srgb, var(--spw-image-accent) 44%, rgba(255, 255, 255, 0.92));
+  background: color-mix(in srgb, var(--spw-image-accent) 44%, var(--surface-strong, rgba(255, 255, 255, 0.92)));
   opacity: 1;
   transform: scaleY(1.08);
 }
@@ -615,15 +627,15 @@
 }
 
 .spw-image-palette-swatch:hover {
-  transform: scale(1.18);
+  transform: scale(var(--spw-armed-scale, 1.01));
   border-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
 .spw-image-palette-swatch[data-active="true"] {
-  transform: scale(1.24);
+  transform: scale(var(--spw-burst-scale, 1.012));
   border-color: #fff;
-  box-shadow: 0 0 0 2px var(--swatch-color), 0 2px 6px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 0 2px var(--swatch-color, var(--spw-image-accent, currentColor)), 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 /* ─── Brush Mode Controls ──────────────────────────────────────────────── */
@@ -718,7 +730,7 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 45rem) {
   .spw-image-brush-controls {
     display: none;
     grid-template-columns: 1fr;
@@ -734,10 +746,14 @@
   }
 }
 
-html[data-spw-show-semantic-metadata="off"] .spw-image-memory__value {
+.spw-image-memory__value {
   max-width: 8.5rem;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+html[data-spw-show-semantic-metadata="on"] .spw-image-memory__value {
+  max-width: none;
 }
 
 .spw-metaphysics-host[data-spw-visited="true"] {
@@ -842,7 +858,7 @@ html[data-spw-show-semantic-metadata="off"] .spw-image-memory__value {
   order: 3;
 }
 
-.spw-metaphysics-host[data-spw-image-layout="compact"][data-spw-image-input="coarse"] :where(
+html[data-spw-pointer-mode="coarse"] .spw-metaphysics-host[data-spw-image-layout="compact"] :where(
   .spw-image-helper,
   .spw-image-memory,
   .spw-image-brush-toggle

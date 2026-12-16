@@ -1,4 +1,4 @@
-# Review 2026-07-12 — keep only with a real second-site consumer; extraction must not turn spwashi.com into a framework.
+# Review 2026-11-06 — keep: a second-site consumer exists (spw.quest, through the peer kit), the inventory fix is ungated, and the first pilot waits on the creator's first-portable answer.
 # Plan Index — Site Starter And Component Kit
 #
 # Make this repository useful as a source for new static sites and new component work without turning spwashi.com into a generic framework. A future builder should be able to answer…
@@ -6,43 +6,35 @@
 #>plan_site_starter_component_kit_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
+
+expression = #>site_starter_component_kit[prime]{compose.inventory.peer}(kit)<second_site>
 
 operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Make this repository useful as a source for new static sites and new component work without turning spwashi.com into a generic framework. A future builder should be able to answer three questions quickly: - Which files are portable starter-kit material? - Which public routes are component-design specimens? - Which parts are personal Spwashi site shell, copy, route identity, or runtime behavior that should stay behind? This is a codebase reuse and design-systems track. The first patch establishes the inventory and contract; later patches may add scaffold templates only after the portable boundary proves stable.`
- owner = `site-starter-component-kit`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #<site_starter_component_kit>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @bundling_plan, @bundling_prime }
+ goal = { portable_kit, specimen_routes } ~ personal_shell ~> second_site<compose_door>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Make this repository useful as a source for new static sites and new component work without turning spwashi.com into a…`
- concepts = #[
-  `which`,
-  `component`,
-  `new`,
-  `spwashi`,
-  `portable`,
- ][reg=set]
- surfaces = #[
-  `.spw/conventions/site-starter-component-kit.spw`,
-  `css/compose.css`,
-  `js/compose.js`,
-  `design/catalog/`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = { slots, states, styles, assets } & @public_css_compose_css ~> @peer_kit<second_site>
+ concepts = { portable_boundary, compose_entrypoint, component_promotion, capability_bundle, host_mount, peer_kit }
+ surfaces = { @site_starter_component_kit, @public_css_compose_css, @public_js_compose_js, @starter_inventory, @peer_kit }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -50,62 +42,112 @@ intent: .{
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
-@plan_site_source_layout: ~"./site-source-layout/index.spw"
+@wip: ~"./wip.spw"
+@bundling_plan: ~"./BUNDLING.md"
+@bundling_prime: ~"./bundling.spw"
+@plan_site_source_layout: ~"../site-source-layout/index.spw"
 @site_starter_component_kit: ~"../../../.spw/conventions/site-starter-component-kit.spw"
 @public_css_compose_css: ~"../../../public/css/compose.css"
 @public_js_compose_js: ~"../../../public/js/compose.js"
-@catalog: ~"../../../design/catalog/"
+@catalog: `design/catalog/ (gitignored: written by npm run catalog, so no clean checkout has it)`
 @starter_inventory: ~"../../../scripts/starter-inventory.mjs"
 @public_css_readme_md: ~"../../../public/css/README.md"
 @public_js_readme_md: ~"../../../public/js/README.md"
 @style: ~"../../../public/css/style.css"
+@portable_audit: ~"../../../scripts/portable-audit.mjs"
+@peer_kit: ~"../../../scripts/build-peer-kit.mjs"
+@portable_css_cache: ~"../../../.spw/caches/portable-css-2026-09.spw"
+@plan_ecosystem_architecture: ~"../ecosystem-architecture/index.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 
 dispatch: .{
  plan = @plan
- plan_site_source_layout = @plan_site_source_layout
- site_starter_component_kit = @site_starter_component_kit
- public_css_compose_css = @public_css_compose_css
- public_js_compose_js = @public_js_compose_js
+ bundling_plan = @bundling_plan
+ bundling_prime = @bundling_prime
+ source_layout = @plan_site_source_layout
+ starter_kit = @site_starter_component_kit
+ compose_css = @public_css_compose_css
+ compose_js = @public_js_compose_js
  catalog = @catalog
  starter_inventory = @starter_inventory
- public_css_readme_md = @public_css_readme_md
- public_js_readme_md = @public_js_readme_md
+ css_readme = @public_css_readme_md
+ js_readme = @public_js_readme_md
  style = @style
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
- related_plans = #[
-  `site-source-layout`,
- ][reg=set]
+ owner_rail = #model_guided_refinement
+ related_plans = { @plan_site_source_layout, @plan_ecosystem_architecture, #designer_conversation_canvas, #workers_wonder_kit }
+ caches = { @portable_css_cache }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-site_starter_component_kit-001"
  layer = "pragmatic"
- hypothesis = `Make this repository useful as a source for new static sites and new component work without turning spwashi.com into a generic framework. A future builder should be able to answer three questions quickly: - Which files are portable starter-kit material? - Which public routes are component-design specimens? - Which parts are personal Spwashi site shell, copy, route identity, or runtime behavior that should stay behind? This is a codebase reuse and design-systems track. The first patch establishes the inventory and contract; later patches may add scaffold templates only after the portable boundary proves stable.`
+ expression = portable_kit{ @public_css_compose_css, @public_js_compose_js } ~ personal_shell ~> !run{ "npm run starter:inventory -- --check" }
+ hypothesis = "Declaring a strict portable boundary around compose entrypoints lets second sites adopt components without turning spwashi.com into a framework."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/conventions/site-starter-component-kit.spw"
- probe_ref = `npm run starter:inventory -- --check`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.spw/conventions/site-starter-component-kit.spw unchanged or untested.`
+ probe_ref = `npm run starter:inventory -- --check && npm run audit:portable`
+ falsification = "Starter inventory drifts from compose entrypoints or portable modules implicitly depend on personal site shell."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `npm run starter:inventory -- --check`,
- `node --check scripts/starter-inventory.mjs`,
- `git diff --check`,
- `npm run check:local when CSS, JS, route HTML, or build behavior changes`,
-][reg=set]
+^"kit_algebra"{
+ ~#with: @scholarly_utilization
+ compose_door = { @public_css_compose_css, @public_js_compose_js } ~> host_mount & ~!(personal_shell)
+ pilot_options = { texture_slice; design_specimen; spw_instrument } ~> creator_gate<first_portable>
+ layer_split = @public_css_compose_css[seven_layers] ~ @portable_css_cache[pc_006] ~ @peer_kit[tokens_only]
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does site-starter-component-kit own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of site-starter-component-kit?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether site-starter-component-kit still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"measurements"{
+ %compose_declared_layers {
+  kind = "objective"
+  source = "wonder_site_starter_layer_set (public/css/compose.css:11)"
+  value = 7
+  unit = "CSS layers (excluding reset)"
+ }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Make this repository useful as a source for new static sites and new component work without turning spwashi.com into a generic framework. A…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+ portable_boundary = portable_piece ~> { slots, states, styles, assets } & ~!(personal_shell)
+ inventory_parity = @starter_inventory & @portable_audit ~> boundary_verified
+}
+
+^"validation"{
+ inventory = !run{ "npm run starter:inventory -- --check" }
+ portable = !run{ "npm run audit:portable" }
+ script_syntax = !run{ "node --check scripts/starter-inventory.mjs" }
+ local = !run{ "npm run check:local" }
+}
+
+#>wonder_site_starter_first_portable
+?["Should the first piece this plan sends to another site be a capability (texture-slice), the design specimen design-hub left waiting, or the Spw instrument ecosystem-architecture proposes?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @bundling_plan @starter_inventory @peer_kit @plan_ecosystem_architecture
+  ~#taste: "The first thing to travel teaches every later one how a host adopts Spw, so it should be the piece a second site would ask for."
+  ~#hypothesis: "BUNDLING.md picks texture-slice: focused JS, opt-in markup, stylesheet-relative motifs, and audit:portable calls it portable now. design-hub's open slice, a specimen in a second site, passed to designer-conversation-canvas, which waits on the creator naming a reviewer. ecosystem-architecture S4 proposes the Spw instrument (reader bundle, spw-highlight.js, spw-source.css), because spw.quest already runs on the peer kit and would paint with it."
+  ~#tension: "A capability proves relocation and cleanup; a specimen proves the component kit reads well outside this site; the instrument has a consumer waiting but travels by the peer kit rather than this plan's bundle. Building more than one at once doubles the pilot."
+  ~#expect: "Three lines, one per option's owner: design-hub's Status, ecosystem-architecture's S4 naming this wonder as its gate, and designer-conversation-canvas's review sitting."
+  ~#unblocks: "ecosystem-architecture S4a and S4b, or BUNDLING.md steps 2 and 3, or the canvas's export bundle."
+  ~#probe(run)
+  !probe{ `rg -n "second site|wonder_site_starter_first_portable|first_portable" .agents/plans/archive/design-hub/PLAN.md .agents/plans/ecosystem-architecture/PLAN.md .agents/plans/designer-conversation-canvas/PLAN.md` }
+  $%[starter.texture_slice, starter.design_specimen, starter.spw_instrument]
+  ~<"./BUNDLING.md"> ~<"../archive/design-hub/index.spw"> ~<"../designer-conversation-canvas/index.spw"> ~<"../ecosystem-architecture/PLAN.md">
+}
+
+# Carried 2026-11-06 from wip.spw's open list and PLAN.md's absorbed portable-css section.
+#>wonder_site_starter_layer_set
+?["Which layers does a portable stylesheet ship: pc-006's set, the seven compose.css declares, or only what a peer already takes?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @public_css_compose_css @portable_css_cache @peer_kit
+  ~#taste: "A host should get the layers it can read without this site's page around them, and nothing it would have to undo."
+  ~#hypothesis: "compose.css declares tokens, typography, grammar, components, systems, handles, effects: no reset, and its systems layer imports only systems/semantic-copy-lens.css. pc-006 adds reset and refuses systems. The frame-grid--2up packing lives in systems/surfaces/base.css, which only style-core.css imports. The peer kit reads tokens/core.css and tokens/fonts.css itself and takes neither set."
+  ~#tension: "Carrying systems lets a host read the site's lenses and packing; refusing it leaves a host's layout its own. A reset helps a bare host and fights one that already has its own."
+  ~#expect: "compose.css line 11 still declares the seven layers without reset; pc-006 still names reset and refuses systems."
+  ~#unblocks: "The first emitted portable bundle, and whether the peer kit's token read becomes that bundle's first layer."
+  ~#probe(run)
+  !probe{ `rg -n "^@layer|layers =|refuse =" public/css/compose.css .spw/caches/portable-css-2026-09.spw` }
+  $%[layers.pc006, layers.compose, layers.peer_tokens]
+  ~<"./PLAN.md"> ~<"../../../.spw/caches/portable-css-2026-09.spw">
+}

@@ -1,0 +1,564 @@
+/* ==========================================================================
+   region-seats.css — family × region × device-reason
+   --------------------------------------------------------------------------
+   Authored seats CSS actually spends. A region is a seat; a family biases
+   the seat; newspaper reason chooses how seats relate. Dual-read: media
+   queries spend the reason. html[data-spw-layout-reason] is a receipt.
+   See .spw/caches/css-combinatorics.spw
+   ========================================================================== */
+
+:where(main > .spw-frame[data-spw-region], main > .spw-frame[data-spw-region-role]) {
+  --spw-region-wash: 0%;
+  --spw-region-seam: 16%;
+  --spw-harmony-wash-bias: 0%;
+  --spw-harmony-seam-bias: 0%;
+  --spw-density-wash-bias: 0%;
+  --spw-density-seam-bias: 0%;
+  /* Regional geometry reads the frame's inherited reports. These are small
+     bounded spends: a live region becomes more articulate without turning
+     every descendant into a glow. */
+  --spw-region-attention-wash: calc(
+    (var(--spw-attention-light, 0.48) - 0.48) * 100% * var(--attention-region-wash-weight, 0.08)
+  );
+  --spw-region-attention-seam: calc(
+    var(--spw-attention-resonance, 0) * 100% * var(--attention-region-seam-weight, 0.14)
+  );
+  --spw-region-track: 16rem;
+  --spw-region-prose: min(100%, var(--shell-reading-measure, 68ch));
+  container-type: inline-size;
+  container-name: spw-region;
+}
+
+/* Cluster desks wrap inner frames, so hero-split and pack-span must query
+   the desk, not wait for main > .spw-frame. */
+:where(main [data-spw-cluster]) {
+  container-type: inline-size;
+  container-name: spw-region;
+}
+
+:where(
+  .spw-frame[data-spw-region="hook"],
+  .spw-frame[data-spw-region="hero"],
+  .spw-frame[data-spw-region-role="entry-spine"]
+) {
+  --spw-region-wash: 5%;
+  --spw-region-seam: 26%;
+}
+
+:where(.spw-frame[data-spw-region="hub"]) {
+  --spw-region-wash: 4%;
+  --spw-region-seam: 20%;
+}
+
+:where(.spw-frame[data-spw-region="cluster"]) {
+  --spw-region-wash: 3%;
+  --spw-region-seam: 14%;
+  border-style: dashed;
+}
+
+:where(.spw-frame[data-spw-region="path"]) {
+  --spw-region-wash: 2%;
+  --spw-region-seam: 18%;
+}
+
+:where(.spw-frame[data-spw-region="read"], .spw-frame[data-spw-region-role="reading"]) {
+  --spw-region-wash: 0%;
+  --spw-region-seam: 12%;
+}
+
+:where(.spw-frame[data-spw-region], .spw-frame[data-spw-region-role="entry-spine"]) {
+  /* Harmony/density biases plus grammar climate. Defaults (0.34 / 0.24 / 0.5)
+     cancel, so unset climate does not restyle the seat. */
+  --spw-region-wash-spent: min(
+    12%,
+    calc(
+      var(--spw-region-wash, 0%)
+      + var(--spw-harmony-wash-bias, 0%)
+      + var(--spw-density-wash-bias, 0%)
+      + var(--spw-region-attention-wash, 0%)
+      + (6% * (var(--grammar-edge-softness, 0.24) - 0.24))
+    )
+  );
+  --spw-region-seam-spent: min(
+    36%,
+    calc(
+      var(--spw-region-seam, 16%)
+      + var(--spw-harmony-seam-bias, 0%)
+      + var(--spw-density-seam-bias, 0%)
+      + var(--spw-region-attention-seam, 0%)
+      + (8% * (var(--grammar-boundary-weight, 0.34) - 0.34))
+      + (4% * (var(--spw-pack-occupancy-weight, 0.5) - 0.5))
+    )
+  );
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--component-accent, var(--active-op-color, #008080)) var(--spw-region-wash-spent), transparent),
+      transparent 28%
+    ),
+    color-mix(in srgb, var(--component-surface, var(--surface, #fff)) 97%, var(--component-accent, var(--active-op-color, #008080)) 3%);
+  --site-frame-seam-color: color-mix(
+    in srgb,
+    var(--component-accent, var(--active-op-color, #008080)) var(--spw-region-seam-spent),
+    transparent
+  );
+}
+
+/* Family bias — same seats, different material. */
+:where(body[data-spw-page-family="kernel-atlas"]) {
+  --spw-family-accent: var(--op-frame-color, #178282);
+}
+
+:where(body[data-spw-page-family="field-guide"], body[data-spw-page-family="atlas"]) {
+  --spw-family-accent: var(--op-probe-color, #4a2180);
+}
+
+:where(body[data-spw-page-family="kitchen-atlas"], body[data-spw-page-family="recipe-book"]) {
+  --spw-family-accent: var(--op-object-color, #a67c00);
+}
+
+:where(body[data-spw-page-family="menu"], body[data-spw-page-family="register"]) {
+  --spw-family-accent: var(--op-action-color, #005959);
+}
+
+:where(body[data-spw-page-family="curriculum"]) {
+  --spw-family-accent: var(--op-probe-color, #4a2180);
+}
+
+:where(body[data-spw-page-family]) .spw-frame[data-spw-region],
+:where(body[data-spw-page-family]) .spw-frame[data-spw-region-role="entry-spine"] {
+  --component-accent: var(--spw-family-accent, var(--component-accent));
+}
+
+/* wide is a hub alias — home and hubs authored it before seats were named. */
+:where(.spw-frame[data-spw-region="wide"]) {
+  --spw-region-wash: 4%;
+  --spw-region-seam: 20%;
+}
+
+/* Profiler climate. Paint only — packing stays on the density ladder. */
+:where(.spw-frame[data-spw-harmony="indexed"]) {
+  --spw-harmony-seam-bias: 6%;
+}
+
+:where(.spw-frame[data-spw-harmony="structured"]) {
+  --spw-harmony-seam-bias: 4%;
+  --spw-harmony-wash-bias: 1%;
+}
+
+:where(.spw-frame[data-spw-harmony="responsive"]) {
+  --spw-harmony-wash-bias: 2%;
+}
+
+:where(.spw-frame[data-spw-harmony="measured"]) {
+  --spw-harmony-seam-bias: 3%;
+}
+
+:where(.spw-frame[data-spw-harmony="anchored"]) {
+  --spw-harmony-seam-bias: 5%;
+  --spw-harmony-wash-bias: 1%;
+}
+
+:where(.spw-frame[data-spw-harmony="editorial"]) {
+  --spw-harmony-wash-bias: 2%;
+}
+
+:where(.spw-frame[data-spw-harmony="modular"]) {
+  --spw-harmony-wash-bias: 2%;
+  --spw-harmony-seam-bias: 2%;
+}
+
+:where(
+  .spw-frame[data-spw-density="compact"],
+  .spw-frame[data-spw-density="dense"]
+) {
+  --spw-density-seam-bias: 3%;
+  --spw-density-wash-bias: 1%;
+}
+
+:where(
+  .spw-frame[data-spw-density="roomy"],
+  .spw-frame[data-spw-density="reading"],
+  .spw-frame[data-spw-density="soft"]
+) {
+  --spw-density-seam-bias: -2%;
+}
+
+/*
+ * Each region is an inline-size container. Tropes spend that size.
+ * Dual-read: first paint. html[data-spw-layout-reason] is a receipt.
+ * Copy flow is authored in HTML; these rules only fit it.
+ */
+/* Nested wide/hub seats (cluster desks) pack from their own width.
+   Do not wait for main > .spw-frame — home wraps the sorter in a cluster. */
+:where(
+  .spw-frame[data-spw-region="hub"],
+  .spw-frame[data-spw-region="wide"]
+) {
+  container-type: inline-size;
+  container-name: spw-region spw-hub;
+}
+
+:where(main > .spw-frame[data-spw-region="path"]) {
+  container-name: spw-region spw-path;
+}
+
+:where(main > .spw-frame[data-spw-region="read"], main > .spw-frame[data-spw-region-role="reading"]) {
+  container-name: spw-region spw-read;
+}
+
+/* Family personality biases the track, not the grammar. */
+:where(body[data-spw-page-family="kernel-atlas"]) {
+  --spw-region-track: 15rem;
+}
+
+:where(body[data-spw-page-family="field-guide"], body[data-spw-page-family="atlas"]) {
+  --spw-region-track: 16.5rem;
+}
+
+:where(body[data-spw-page-family="kitchen-atlas"], body[data-spw-page-family="recipe-book"]) {
+  --spw-region-track: 14.5rem;
+}
+
+:where(body[data-spw-page-family="menu"], body[data-spw-page-family="register"]) {
+  --spw-region-track: 14rem;
+}
+
+:where(body[data-spw-page-family="curriculum"]) {
+  --spw-region-track: 16.25rem;
+}
+
+/* Pocket still of the curriculum hook should name the three practice beds,
+   not a second prose wall after the lede. Fold stills keep the cauldron note. */
+@media (max-width: 45rem) {
+  :where(body[data-spw-page-family="curriculum"] #curriculum-hero .topic-hero-copy > [data-spw-textual-role="note"]) {
+    display: none;
+  }
+}
+
+/* Lede / orientation: one breath. Do not columnize a greeting. */
+:where(
+  .spw-frame[data-spw-region] :is([data-spw-textual-role="lede"], .entrance-lede),
+  .spw-frame[data-spw-region-role="entry-spine"] [data-spw-textual-role="lede"],
+  .spw-frame[data-spw-region="hero"] [data-spw-textual-role="lede"]
+) {
+  max-inline-size: var(--spw-region-prose);
+}
+
+/* Sustained voice may use width when the seat actually has it. */
+@container spw-region (min-width: 44rem) {
+  :where(
+    .spw-narration,
+    [data-spw-textual-role="narration"],
+    [data-spw-box-model="narration-card"]
+  ) {
+    max-inline-size: none;
+    column-width: 32ch;
+    column-gap: clamp(1.1rem, 2vw, 1.6rem);
+    column-rule: 1px solid color-mix(in srgb, var(--site-frame-seam-color, var(--line)) 70%, transparent);
+    column-fill: auto;
+  }
+
+  :where(.spw-narration__cue, [data-spw-textual-role="cue"]) {
+    column-span: all;
+  }
+}
+
+/* Cluster: fill the seat with cards. */
+:where(
+  .spw-frame[data-spw-region="cluster"] .frame-grid,
+  .spw-frame[data-spw-region="cluster"] .frame-grid--dense,
+  .spw-frame[data-spw-region="cluster"] .semantic-contract-grid,
+  .spw-frame[data-spw-region="cluster"] .living-concepts-grid
+) {
+  --spw-grid-min-base: var(--spw-region-track);
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--spw-region-track)), 1fr));
+}
+
+/* Hub / wide: inner grids auto-fit. Do not two-col the whole .frame-body —
+   that reserved an empty track beside discovery asides and image strips. */
+@container spw-hub (min-width: 40rem) {
+  :where(.frame-body) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Path: steps share a row when there is a path to walk. Pocket keeps a spine
+   without flattening the grid into flex (pack tracks still apply). */
+@container spw-path (max-width: 35.99rem) {
+  :where(.frame-grid, .frame-grid--dense) {
+    gap: clamp(0.65rem, 2cqi, 0.95rem);
+    padding-inline-start: clamp(0.75rem, 2.5cqi, 1.15rem);
+    border-inline-start: var(--spw-region-step-spine-width, 2px) solid color-mix(in srgb, var(--site-frame-seam-color, var(--line)) 78%, transparent);
+  }
+}
+
+@container spw-path (min-width: 36rem) {
+  :where(.frame-grid, .frame-grid--dense) {
+    --spw-grid-min-base: 12.5rem;
+    align-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  }
+}
+
+/* Inner slots query the frame. Do not style the named container as if it were a child. */
+@container spw-frame (max-width: 32rem) {
+  :where(.frame-body, .frame-heading, .frame-topline) {
+    gap: calc(0.55rem * var(--spw-region-aspect-bias, 1));
+  }
+
+  :where(.page-actions, .card-actions, .section-actions, [data-spw-slot="actions"]) {
+    gap: 0.35rem 0.5rem;
+  }
+}
+
+@container spw-frame (min-width: 36rem) and (max-width: 54rem) {
+  :where(.spw-frame[data-spw-region="cluster"] .frame-grid) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  }
+}
+
+@container spw-frame (min-width: 55rem) {
+  :where(.frame-body) {
+    padding-inline: calc(var(--spw-region-pad-broadsheet, 1.1rem) * 0.35 * var(--spw-region-aspect-bias, 1));
+  }
+}
+
+/* Read: prose measure; a second column only when 2×32ch fits. */
+:where(
+  .spw-frame[data-spw-region="read"] .frame-body > :is(p, [data-spw-textual-role="note"], .inline-note),
+  .spw-frame[data-spw-region-role="reading"] .frame-body > :is(p, [data-spw-textual-role="note"], .inline-note)
+) {
+  max-inline-size: var(--spw-region-prose);
+}
+
+@container spw-read (min-width: 52rem) {
+  :where(.frame-body) {
+    column-width: 32ch;
+    column-gap: clamp(1.2rem, 2vw, 1.7rem);
+    column-rule: 1px solid color-mix(in srgb, var(--site-frame-seam-color, var(--line)) 64%, transparent);
+    column-fill: auto;
+  }
+
+  :where(.frame-body > :is(h2, h3, figure, .frame-grid, aside, nav, pre, blockquote)) {
+    column-span: all;
+  }
+}
+
+/* Prose companions sit at measure. Packing asides — discovery grids,
+   image strips, visual boards — fill the seat. 72ch on those left a
+   leftover column beside Algorithm labs. */
+:where(
+  .spw-frame[data-spw-region] aside:not(
+    [data-spw-box-model],
+    [data-spw-feature],
+    [data-spw-composition-flow]
+  )
+) {
+  max-inline-size: min(100%, 72ch);
+}
+
+:where(.spw-frame[data-spw-region] .spw-route-bridge) {
+  max-inline-size: min(100%, 72ch);
+}
+
+/* Hub/wide/hook/cluster bodies spend leftover. Read seats keep prose measure
+   on their notes. */
+:where(
+  .spw-frame[data-spw-region="hub"] > .frame-body,
+  .spw-frame[data-spw-region="wide"] > .frame-body,
+  .spw-frame[data-spw-region="cluster"] > .frame-body,
+  .spw-frame[data-spw-region="hook"] > .frame-body,
+  .spw-frame[data-spw-region-role="entry-spine"] > .frame-body
+) {
+  max-inline-size: none;
+}
+
+/* Nested leftover: a figure inside the body slot is still a leftover
+   occupant. Do not reserve a sibling column for a plate that is not there. */
+@container (min-width: 60rem) {
+  :where(
+    .spw-frame[data-spw-anatomy="hero-split"]:not(:has(> :is(figure, [data-spw-slot="figure"])))
+    > [data-spw-slot="body"]:has(> :is(figure, [data-spw-slot="figure"]))
+  ) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(13rem, 17rem);
+    align-items: start;
+    column-gap: clamp(0.9rem, 1.8cqi, 1.5rem);
+  }
+
+  :where(
+    .spw-frame[data-spw-anatomy="hero-split"]:not(:has(> :is(figure, [data-spw-slot="figure"])))
+    > [data-spw-slot="body"]:has(> :is(figure, [data-spw-slot="figure"]))
+    > :not(:is(figure, [data-spw-slot="figure"]))
+  ) {
+    grid-column: 1;
+  }
+
+  :where(
+    .spw-frame[data-spw-anatomy="hero-split"]:not(:has(> :is(figure, [data-spw-slot="figure"])))
+    > [data-spw-slot="body"]:has(> :is(figure, [data-spw-slot="figure"]))
+    > :is(figure, [data-spw-slot="figure"])
+  ) {
+    grid-column: 2;
+    justify-self: stretch;
+    max-inline-size: 17rem;
+  }
+}
+
+/*
+ * Leftover desk. One primitive at two levels: main (and main > article)
+ * and page clusters. Flex wrap, not auto-fit grid.
+ *
+ * Auto-fit + 1/-1 leaves empty tracks beside a spanning sibling.
+ * flex-basis: 100% on an inline-size container resolves as content,
+ * then min-width: 0 collapses the seat to a sigil (~44px). Span with
+ * inline-size: 100%. Leftover keeps a 16rem floor so two share and
+ * one grows. Shell sets flex-direction: column — desks set row.
+ *
+ * Play nests clusters in main > article. Contact has no clusters.
+ * About and services author 12-col grids in routes and stay out.
+ */
+body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]),
+body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]),
+body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) {
+  --spw-desk-leftover: min(100%, 18rem);
+  --spw-cluster-leftover: var(--spw-desk-leftover);
+}
+
+@media (min-width: 61.25rem) {
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]),
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]),
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) {
+    --spw-desk-leftover: min(100%, 28rem);
+    --spw-cluster-leftover: var(--spw-desk-leftover);
+  }
+}
+
+@media (min-width: 35rem) {
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article),
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article),
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article),
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]),
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]),
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: clamp(0.85rem, 1.8cqi, 1.6rem) clamp(1rem, 2vw, 1.6rem);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  /* The desk may wrap its children, but main still owns the route frame cap.
+     Replacing that cap with 100% made ultra-wide screens into an unbounded
+     empty canvas and pinned capped seats to the left edge. */
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article),
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article),
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article) {
+    max-inline-size: var(--spw-main-width);
+    margin-inline: auto;
+  }
+
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article) > .spw-frame,
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article) > .spw-frame,
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article) > .spw-frame,
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > .spw-frame,
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > .spw-frame,
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > .spw-frame {
+    flex: 1 1 var(--spw-desk-leftover, min(100%, 18rem));
+    box-sizing: border-box;
+    min-inline-size: min(100%, 16rem);
+    max-inline-size: 100%;
+  }
+
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article) > :is([data-spw-cluster], [data-spw-region-role="entry-spine"], [data-spw-region="hook"], [data-spw-region="hub"], [data-spw-region="wide"], [data-spw-pack~="balanced"], [data-spw-pack~="fill"]),
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article) > :is([data-spw-cluster], [data-spw-region-role="entry-spine"], [data-spw-region="hook"], [data-spw-region="hub"], [data-spw-region="wide"], [data-spw-pack~="balanced"], [data-spw-pack~="fill"]),
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main, main > article) > :is([data-spw-cluster], [data-spw-region-role="entry-spine"], [data-spw-region="hook"], [data-spw-region="hub"], [data-spw-region="wide"], [data-spw-pack~="balanced"], [data-spw-pack~="fill"]),
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > :is([data-spw-region-role="entry-spine"], [data-spw-region="hook"], [data-spw-region="hub"], [data-spw-region="wide"], [data-spw-pack~="balanced"], [data-spw-pack~="fill"]),
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > :is([data-spw-region-role="entry-spine"], [data-spw-region="hook"], [data-spw-region="hub"], [data-spw-region="wide"], [data-spw-pack~="balanced"], [data-spw-pack~="fill"]),
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > :is([data-spw-region-role="entry-spine"], [data-spw-region="hook"], [data-spw-region="hub"], [data-spw-region="wide"], [data-spw-pack~="balanced"], [data-spw-pack~="fill"]) {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    margin-inline: auto;
+  }
+
+  body[data-spw-layout="newspaper"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > :not(.spw-frame),
+  body[data-spw-layout="atlas"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > :not(.spw-frame),
+  body[data-spw-layout="wide"]:not([data-spw-surface="about"]):not([data-spw-surface="services"]) :is(main > [data-spw-cluster], main > article > [data-spw-cluster]) > :not(.spw-frame) {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+}
+
+/* Compact-height / Shallow Landscape viewports (≤34rem height) */
+@media (orientation: landscape) and (max-height: 34rem) {
+  :where(.spw-frame[data-spw-region], .spw-frame[data-spw-region-role]) {
+    padding-block: clamp(0.55rem, 1.6vw, 0.85rem);
+    gap: clamp(0.45rem, 1.4vw, 0.75rem);
+  }
+
+  :where(.spw-frame > .frame-heading, .spw-frame > .frame-topline) {
+    margin-block-end: 0.15rem;
+  }
+}
+
+html[data-spw-high-contrast="on"] :where(.spw-frame[data-spw-region], .spw-frame[data-spw-region-role="entry-spine"]) {
+  --spw-region-wash: 0%;
+}
+
+/* Kin echo: the active region's similar / contrast / resonate neighbors. */
+:where(main .spw-frame[data-spw-region-relation~="similar"]) {
+  --spw-region-seam: 22%;
+}
+
+:where(main .spw-frame[data-spw-region-relation~="contrast"]) {
+  --spw-region-wash: 6%;
+  border-style: dotted;
+}
+
+:where(main .spw-frame[data-spw-region-relation~="resonate"]) {
+  --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
+}
+
+/* Region-local component echo. Page-wide operator kin stays in wonder.css;
+   authored expression kin stays in expression-resonance.css. Paint-only:
+   apply the extra ring only when a sibling is live, so resting cards keep
+   their own shadow. */
+@supports selector(:has(*)) {
+  :where(.spw-frame[data-spw-region]):has(.frame-card:is(:hover, :focus-visible), .spw-card:is(:hover, :focus-visible))
+    :where(.frame-card, .spw-card):not(:hover):not(:focus-visible) {
+    --spw-region-resonance: calc(var(--attention-field-radius, 0.4) * 0.7);
+    --spw-region-wash: calc(var(--spw-region-wash, 3%) + 2%);
+    box-shadow:
+      var(--spw-local-shadow, none),
+      0 0 0 calc(1px * var(--spw-region-resonance))
+        color-mix(in srgb, var(--component-accent, var(--active-op-color, #008080)) 28%, transparent);
+  }
+
+  :where(.spw-frame[data-spw-region]):has([data-spw-expression-resonating])
+    :where([data-spw-expression-kin]) {
+    --spw-region-resonance: calc(var(--attention-field-radius, 0.4) * 0.85);
+    box-shadow:
+      var(--spw-local-shadow, none),
+      0 0 0 calc(1px * var(--spw-region-resonance))
+        color-mix(in srgb, var(--component-accent, var(--active-op-color, #008080)) 32%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.spw-frame[data-spw-region], .spw-frame[data-spw-region-role]) {
+    transition: none;
+  }
+}

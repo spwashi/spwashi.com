@@ -2,11 +2,18 @@
    charge-cycle.css
    --------------------------------------------------------------------------
    Field-level charge/discharge projection when explore posture reveals anatomy.
+
+   Colour follows the carrier. charge-field.js writes --spw-charge-field-color
+   from the operator the reader touched (var(--op-<carrier>-color)) while the
+   field is live and removes it at quiet, so the wash, the charged ring, and
+   the discharge echo take that operator's colour and fall back to the
+   ambient accent. Theme packs recolour the operator tokens, so the field
+   follows the pack without a palette of its own.
    ========================================================================== */
 
 :root {
   --spw-charge-field: 0;
-  --spw-arc-color: var(--active-op-color, var(--semantic-accent, #008080));
+  --spw-arc-color: var(--spw-charge-field-color, var(--active-op-color, var(--semantic-accent, #008080)));
 }
 
 /* Ambient field wash — stronger in workshop, subtle in field */
@@ -14,7 +21,7 @@
   background-image:
     radial-gradient(
       ellipse 120% 80% at 50% -10%,
-      color-mix(in srgb, var(--op-probe-color, #4a2180) calc(var(--spw-charge-field, 0) * 14%), transparent),
+      color-mix(in srgb, var(--spw-charge-field-color, var(--op-probe-color, #4a2180)) calc(var(--spw-charge-field, 0) * 14%), transparent),
       transparent 58%
     ),
     radial-gradient(
@@ -29,7 +36,7 @@
   background-image:
     radial-gradient(
       ellipse 120% 80% at 50% -10%,
-      color-mix(in srgb, var(--op-probe-color, #4a2180) calc(var(--spw-charge-field, 0) * 18%), transparent),
+      color-mix(in srgb, var(--spw-charge-field-color, var(--op-probe-color, #4a2180)) calc(var(--spw-charge-field, 0) * 18%), transparent),
       transparent 58%
     ),
     radial-gradient(
@@ -46,18 +53,18 @@
   html[data-spw-explore-posture="workshop"],
   html[data-spw-tuning-discoverability="ambient"],
   html[data-spw-tuning-discoverability="revealed"]
-) :where(.site-frame[data-spw-charge-phase="preview"], .site-frame[data-spw-charge-phase="charged"]) {
+) :where(.spw-frame[data-spw-charge-phase="preview"], .spw-frame[data-spw-charge-phase="charged"]) {
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--active-op-color, #008080) 16%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--spw-charge-field-color, var(--active-op-color, #008080)) 16%, transparent),
     0 0 0 calc(1px + (var(--spw-charge-field, 0) * 2px))
-    color-mix(in srgb, var(--op-probe-color, #4a2180) calc(var(--spw-charge-field, 0) * 28%), transparent);
+    color-mix(in srgb, var(--spw-charge-field-color, var(--op-probe-color, #4a2180)) calc(var(--spw-charge-field, 0) * 28%), transparent);
 }
 
 :where(
   html[data-spw-explore-posture="field"],
   html[data-spw-explore-posture="workshop"],
   html[data-spw-tuning-discoverability="revealed"]
-) :where(.site-frame[data-spw-discharge-kind]) {
+) :where(.spw-frame[data-spw-discharge-kind]) {
   animation: spw-discharge-echo 1.1s ease-out both;
 }
 
@@ -75,27 +82,60 @@
 }
 
 /* Discharge kind accent on frame edge */
-:where(.site-frame[data-spw-discharge-kind="release"]) {
+:where(.spw-frame[data-spw-discharge-kind="release"]) {
   --spw-discharge-color: var(--op-probe-color, #4a2180);
 }
 
-:where(.site-frame[data-spw-discharge-kind="transfer"]) {
+:where(.spw-frame[data-spw-discharge-kind="transfer"]) {
   --spw-discharge-color: var(--op-ref-color, #355f77);
 }
 
-:where(.site-frame[data-spw-discharge-kind="ground"]) {
+:where(.spw-frame[data-spw-discharge-kind="ground"]) {
   --spw-discharge-color: var(--op-frame-color, #008080);
 }
 
-:where(.site-frame[data-spw-discharge-kind="project"]) {
+:where(.spw-frame[data-spw-discharge-kind="project"]) {
   --spw-discharge-color: var(--op-object-color, #a67c00);
 }
 
-:where(.site-frame[data-spw-discharge-kind]) {
+:where(.spw-frame[data-spw-discharge-kind]) {
   border-color: color-mix(in srgb, var(--spw-discharge-color, var(--active-op-color)) 24%, var(--line, rgba(14, 18, 20, 0.14)) 76%);
 }
 
 /* Embedded workshop charge readout */
 :where(.spw-embedded-workshop [data-charge-field-readout]) {
   font-variant-numeric: tabular-nums;
+}
+
+/* ─── Environmental Charge Pulse Communication ──────────────────────────── */
+
+:where(body[data-spw-charge="pulse"] .spw-frame, [data-spw-charge="pulse"]) {
+  animation: spw-charge-pulse-ripple 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes spw-charge-pulse-ripple {
+  0% {
+    box-shadow:
+      var(--spw-monolith-rim-light, inset 0 1px 0 rgba(255, 255, 255, 0.3)),
+      0 0 0 0 color-mix(in srgb, var(--active-op-color, #008080) 48%, transparent),
+      var(--material-local-shadow, 0 4px 12px rgba(0, 0, 0, 0.06));
+  }
+  60% {
+    box-shadow:
+      var(--spw-monolith-rim-light, inset 0 1px 0 rgba(255, 255, 255, 0.3)),
+      0 0 0 8px color-mix(in srgb, var(--active-op-color, #008080) 14%, transparent),
+      var(--material-local-shadow, 0 4px 12px rgba(0, 0, 0, 0.06));
+  }
+  100% {
+    box-shadow:
+      var(--spw-monolith-rim-light, inset 0 1px 0 rgba(255, 255, 255, 0.3)),
+      0 0 0 1px color-mix(in srgb, var(--active-op-color, #008080) 18%, transparent),
+      var(--material-local-shadow, 0 4px 12px rgba(0, 0, 0, 0.06));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(body[data-spw-charge="pulse"] .spw-frame, [data-spw-charge="pulse"]) {
+    animation: none !important;
+  }
 }

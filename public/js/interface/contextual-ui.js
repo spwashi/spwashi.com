@@ -22,6 +22,9 @@ import {
   writeDatasetValueIfMissing,
   writeStyleValue,
 } from '/public/js/kernel/dom-contracts.js';
+import {
+  syncDeviceContext,
+} from '/public/js/runtime/shell/measurement.js';
 import { buildRouteMenuLink } from '/public/js/semantic/link-copy.js';
 import {
   normalizePathname,
@@ -262,11 +265,11 @@ function applyModuleSemantics(root = document) {
     writeDatasetValue(el, 'spwContextProjectionResolved', contextProjection.join(' '));
     writeDatasetValue(el, 'spwContextMatch', contextMatched ? 'active' : 'idle');
 
-    if (writeDatasetValueIfMissing(el, 'spwModuleCopy', el.matches('.site-frame') ? 'scope-link' : 'fragment')) {
+    if (writeDatasetValueIfMissing(el, 'spwModuleCopy', el.matches('.spw-frame') ? 'scope-link' : 'fragment')) {
       writeDatasetValue(el, 'spwModuleCopyInferred', 'true');
     }
 
-    if (writeDatasetValueIfMissing(el, 'spwModuleHydration', el.matches('.site-frame') ? 'defer' : 'ready')) {
+    if (writeDatasetValueIfMissing(el, 'spwModuleHydration', el.matches('.spw-frame') ? 'defer' : 'ready')) {
       writeDatasetValue(el, 'spwModuleHydrationInferred', 'true');
     }
 
@@ -364,33 +367,8 @@ function bindModuleInteractionStates() {
   };
 }
 
-function computeViewportTier(width = window.innerWidth) {
-  if (width < 420) return 'compact';
-  if (width < 720) return 'narrow';
-  if (width < 980) return 'mid';
-  if (width < 1280) return 'regular';
-  return 'wide';
-}
-
-function computePointerMode() {
-  if (window.matchMedia('(pointer: coarse)').matches) return 'coarse';
-  return 'fine';
-}
-
 function applyDeviceContext() {
-  const tier = computeViewportTier(window.innerWidth);
-  const pointer = computePointerMode();
-  const hover = window.matchMedia('(hover: hover)').matches ? 'hover' : 'touch';
-
-  writeDatasetValue(HTML, 'spwViewportTier', tier);
-  writeDatasetValue(HTML, 'spwPointerMode', pointer);
-  writeDatasetValue(HTML, 'spwHoverMode', hover);
-  writeDatasetValue(HTML, 'spwDeviceContext', `${tier}-${pointer}`);
-  writeDatasetValue(
-    HTML,
-    'spwLayoutFlow',
-    tier === 'compact' || tier === 'narrow' ? 'vertical-ribbon' : 'column'
-  );
+  syncDeviceContext(null, document, window);
 }
 
 function collectExistingNavPaths(navList) {
@@ -470,10 +448,10 @@ function createRouteMenu(hostHeader, navList) {
   const summary = document.createElement('summary');
   summary.className = 'spw-route-menu-trigger';
   summary.id = 'spw-route-menu-trigger';
-  summary.setAttribute('aria-label', 'Open nearby routes');
+  summary.setAttribute('aria-label', 'More routes');
   summary.setAttribute('aria-expanded', 'false');
-  summary.dataset.spwMeaning = 'open-nearby-routes';
-  summary.dataset.spwGestureContract = 'tap opens related-route popover; Escape closes';
+  summary.dataset.spwMeaning = 'open-more-routes';
+  summary.dataset.spwGestureContract = 'tap opens route popover; Escape closes';
 
   const label = document.createElement('span');
   label.className = 'spw-route-menu-label';
@@ -485,8 +463,7 @@ function createRouteMenu(hostHeader, navList) {
 
   const panel = document.createElement('div');
   panel.className = 'spw-route-menu-panel';
-  panel.setAttribute('aria-label', 'Additional top-level routes');
-  panel.setAttribute('aria-labelledby', summary.id);
+  panel.setAttribute('aria-label', 'More site routes');
 
   details.append(summary, panel);
   host.append(details);
@@ -541,10 +518,42 @@ function createRouteMenu(hostHeader, navList) {
   return host;
 }
 
+function isReaderDisplayLayer() {
+  const layer = document.body?.dataset?.spwDisplayLayer || 'reader';
+  return layer === 'reader';
+}
+
+function markAuthoredNavVisual(header) {
+  if (!(header instanceof HTMLElement)) return;
+  if (!header.dataset.spwNavVisual) {
+    header.dataset.spwNavVisual = 'authored';
+  }
+  const prior = new Set((header.dataset.spwNavAnnotatedBy || '').split(/\s+/).filter(Boolean));
+  prior.add('contextual-ui');
+  const next = [...prior].join(' ');
+  if (header.dataset.spwNavAnnotatedBy !== next) header.dataset.spwNavAnnotatedBy = next;
+}
+
 function updateRouteMenu() {
   const header = document.querySelector('body > header, .site-header');
   const navList = header?.querySelector('nav > ul');
   if (!header || !navList) return;
+
+  markAuthoredNavVisual(header);
+
+  /*
+   * Nearby is an inspect-layer affordance. Injecting it into the authored
+   * <ul> changes first-paint geometry (overflow, nav-fit, clipped labels).
+   * Reader keeps the template list; inspect/editor may grow a host.
+   */
+  if (isReaderDisplayLayer()) {
+    navList.querySelector(':scope > .spw-route-menu-host')?.remove();
+    header.dataset.spwRouteDiscovery = 'inspect-only';
+    delete header.dataset.spwRouteDiscoveryCount;
+    delete header.dataset.spwRouteDiscoveryLayout;
+    delete header.dataset.spwRouteDiscoveryScope;
+    return;
+  }
 
   const routeDiscoveryEnabled = document.body?.dataset.spwFeatures?.split(/\s+/).includes('route-discovery');
   if (!routeDiscoveryEnabled) {
@@ -590,7 +599,8 @@ function updateRouteMenu() {
     ? `${discoveryRoutes.length} nearby ${discoveryRoutes.length === 1 ? 'path' : 'paths'}`
     : `${discoveryRoutes.length} additional ${discoveryRoutes.length === 1 ? 'route' : 'routes'}`;
 
-  label.textContent = 'Nearby';
+  const menuLabel = scope === 'related' ? 'Related routes' : 'More routes';
+  label.textContent = menuLabel;
   count.textContent = `+${discoveryRoutes.length}`;
   details.dataset.spwRouteMenuCount = String(discoveryRoutes.length);
   details.dataset.spwRouteMenuLabel = routeCountLabel;
@@ -602,7 +612,10 @@ function updateRouteMenu() {
   header.dataset.spwRouteDiscoveryCount = String(discoveryRoutes.length);
   header.dataset.spwRouteDiscoveryLayout = compact ? 'expanded' : 'compact';
   header.dataset.spwRouteDiscoveryScope = scope;
-  details.querySelector(':scope > summary')?.setAttribute('aria-label', `Open nearby routes: ${routeCountLabel}`);
+  const summary = details.querySelector(':scope > summary');
+  summary?.setAttribute('aria-label', `${menuLabel}: ${routeCountLabel}`);
+  if (summary) summary.dataset.spwMeaning = scope === 'related' ? 'open-related-routes' : 'open-more-routes';
+  panel.setAttribute('aria-label', menuLabel);
 
   panel.replaceChildren(
     ...discoveryRoutes.map((route) => buildRouteMenuLink(route)),
@@ -617,17 +630,22 @@ function updateHeaderFit() {
   const list = nav?.querySelector('ul');
   if (!header || !nav || !list) return;
 
+  markAuthoredNavVisual(header);
+
+  const host = list.querySelector(':scope > .spw-route-menu-host');
+  const hostWasHidden = host?.hidden;
+  if (host && isReaderDisplayLayer()) host.hidden = true;
+
   const ratio = list.scrollWidth && nav.clientWidth
     ? list.scrollWidth / Math.max(nav.clientWidth, 1)
     : 1;
 
-  if (ratio > 1.12) {
-    header.dataset.spwNavFit = 'compressed';
-  } else if (ratio > 0.96) {
-    header.dataset.spwNavFit = 'tight';
-  } else {
-    header.dataset.spwNavFit = 'roomy';
-  }
+  if (host && hostWasHidden === false) host.hidden = false;
+
+  const fit = ratio > 1.12 ? 'compressed' : ratio > 0.96 ? 'tight' : 'roomy';
+  /* The header ResizeObserver calls this on every header size change; an
+     unchanged fit is not a mutation. */
+  if (header.dataset.spwNavFit !== fit) header.dataset.spwNavFit = fit;
 }
 
 function bindRouteMenuDismissal() {
@@ -708,3 +726,29 @@ export function initSpwContextualUi() {
     },
   };
 }
+
+export const SPW_CONTEXTUAL_UI_CONTRACT = Object.freeze({
+  id: 'contextual-ui',
+  selector: 'main, .site-header, header',
+  describes: 'header[nav-fit|route-discovery]{module-inference}',
+  updates: Object.freeze([
+    'structural:data-spw-module',
+    'html:inspect:data-spw-route-discovery',
+    'inspect:data-spw-route-menu-state',
+    'html:measure:data-spw-nav-fit',
+    'html:inspect:data-spw-layout-reason',
+  ]),
+  mount: 'initSpwContextualUi',
+});
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'contextual-ui',
+  contract: SPW_CONTEXTUAL_UI_CONTRACT,
+  describes: SPW_CONTEXTUAL_UI_CONTRACT.describes,
+  updates: SPW_CONTEXTUAL_UI_CONTRACT.updates,
+  mount: (ctx, root) => initSpwContextualUi(ctx, root),
+});
+
+export const spwModule = SPW_MODULE_EXPORT;
+
+export default initSpwContextualUi;

@@ -1,0 +1,243 @@
+# Review 2026-11-06 — the panel rewrite, the build surface and the creator's direction for spw.quest; the slices, prompts and guards stay in PLAN.md.
+# wip — spw-quest
+#
+#>plan_spw_quest_wip
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+# Handles the blocks below use. ^"architecture" says what each worker part does and how they connect.
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@worker: ~"../../../workers/spw-quest/src/index.js"
+@steps: ~"../../../workers/spw-quest/src/steps.js"
+@panel: ~"../../../workers/spw-quest/src/panel.js"
+@reader: ~"../../../workers/spw-quest/src/reader.js"
+@build: ~"../../../workers/spw-quest/src/build.js"
+@guide: ~"../../../workers/spw-quest/src/guide.js"
+@paper: ~"../../../workers/spw-quest/src/paper.js"
+@peer_kit: ~"../../../workers/lib/peer-kit.js"
+@peer_kit_script: ~"../../../scripts/build-peer-kit.mjs"
+@examples: ~"../../../workers/spw-quest/src/examples.js"
+@file_reader: ~"../../../workers/spw-quest/src/file-reader.js"
+@carry_parser: ~"../../../workers/spw-quest/carry-parser.mjs"
+@routes_test: ~"../../../workers/spw-quest/test/routes.test.mjs"
+@quest_source: ~"../../../.spw/_workbench/docs/learn/quest.spw"
+@domain_page: ~"../../../about/domains/spw.quest/index.html"
+@workbench_page: ~"../../../projects/spw-workbench/index.html"
+@parser_link: ~"../../../public/js/kernel/parser-link.js"
+@operator_physics: ~"../../../public/js/kernel/operator-detection.js"
+@brace_pivots: ~"../../../public/js/runtime/interaction/brace-pivots.js"
+@corpus_completion: ~"../../../.spw/conventions/corpus-completion.spw"
+@expression_query: ~"../../../public/js/semantic/expression-query.js"
+@expression_geometry: ~"../../../public/js/semantic/spw-expression-geometry.js"
+
+operation = "cache"
+fixity = "tending"
+
+^"stream"{
+ >>[2026-10-12 10:59] verify — spw.quest serves the guide and the install page and has no recorded use. The plan (e69c1abd) ranks six slices; A is an Open in the parser link on Read one page, then a scripts-off GET box, both landing on spwashi.com/tools/spw-parser/ through spw_source. Phone at 390 px holds; the narrow-desktop crop is Chrome's minimum window, not overflow.
+ >>[2026-10-12 15:45] verify — Uncommitted, not deployed: the guide now leads with seven storyboard panels at one door, copied verbatim from the workbench's docs/learn/quest.spw into workers/spw-quest/src/steps.js (a route test compares them whenever the mount carries that file). Each panel names its scene and speaker, holds its try line in a balloon shaped by its bubble kind, and is read by the site's parser bundle: in the page through /parser.js, carried as src/parser-text.js by carry-parser.mjs, and in the worker for /read?step=&line= with scripts off. The checks walk the parse AST; hold fails on hinge.frame.key and passes on commas; grow says it runs in a terminal. spwashi.com's paper tokens replace the dark identity on every page, light with the site's dark substrate when the system asks; the spiral is gone, the origin paragraphs stay verbatim, /init and the prompts end with grow, and only the guide's CSP adds script-src 'self'. check:workers passes; phone stills are in .tmp/spw-quest-look/.
+ >>[2026-10-12 18:22] implement — styles tuned, uncommitted: a numbered path of the seven panels (current node lit on :target and on /read), prev/next edges on each panel, operator and brace entries link back to the panels that use them, braces in a reading link to their entry, # self-links on section headings, a hairline frame with a settle ring on landing, Notice/Grow/Layer as a label column with a four-step layer scale. Site mount and installer both at 4fe8b9d8 (14553207).
+ >>[2026-10-12 18:32] implement — nuances scan as rows: a panel whose lines differ by one mark (act: ~door ?door !door) shows them aligned, the changed mark lit, with balloon and operator beside each; the sigils are a table of sigil, name, reading, runtime and the panels that use it. Twelve sigils: the <> couple is no longer shown as one (creator: the count of 13 included the containers). The spiral line is a source comment on about/website, not copy.
+ >>[2026-10-12 18:32] decide — creator direction for the next look: each operator's physical model (operator-detection.js carries one per sigil: ~ superposition defer, ? measurement onset, ! kinetic injection…); braces that select their group in a line; Spw as a nuanced query language; room to experiment with geometry. Felt, not named in the copy.
+ >>[2026-10-12 18:38] implement — Put one together, on the guide after the panels and at /build: a mark, a word and the four brace slots make one line; the reading names each part, and with a mode and a definition it counts what { } holds, so {hinge, frame, key} reads as three parts and {hinge.frame.key} as one name. One row per slot swaps that slot and keeps the rest, every swap a link; pointing at a row lights its part of the line. The lede now says the first act in two sentences. Route tests 13 of 13.
+ >>[2026-10-12 18:46] implement — committed together at the creator's word: the panels, the path, the nuance rows, the sigil table, Put one together, and this notebook's architecture block. Not deployed.
+ >>[2026-10-12 19:16] implement — uncommitted, not deployed: dated parser releases (workbench plan parser-releases, quest_parser_routes). wrangler.jsonc binds ASSETS to workers/spw-quest/assets with run_worker_first; src/parser-releases.js serves /parser/ and /parser/index.json, /parser/<release>/ (each file with variant, form, bytes, integrity, an import line and a script tag, and the workbench revision) and its manifest.json, the files themselves (text/javascript or application/json, CORS *, CORP cross-origin, nosniff, immutable for a year), /parser/latest.js as a five-minute 302 to the newest alias, and a 404 under /parser/ that lists what exists, as JSON when asked. The manifest, the release page and the index stay at five minutes, because a re-cut moves the manifest to a newer offset. carry-parser-release.mjs <release-dir> verifies bytes, sha256, integrity and the alias against the manifest, refuses a dirty cut without --allow-dirty and any carried file whose bytes would change, keeps older offsets, and rewrites index.json; --check verifies assets. /parser.js and every other route are unchanged. parser-releases.test.mjs 12 of 12 (in check:workers); a scratch cut from the real builder carries, checks, serves, and imports.
+ >>[2026-10-12 20:41] implement — uncommitted, not deployed: parser builds are named, not offset (creator): a release YYYY.MM.DD, a prerelease YYYY.MM.DD-pre.N, a patch YYYY.MM.DD-patch.N; within a day pre.N < release < patch.N. One flat folder per name under assets/parser/ (parser.js = full.min.js, full/lite min and debug, maps, manifest spw.parser-release/2). Releases and patches are tracked and listed in index.json (schema /2); prereleases are gitignored (*-pre.*/ and prereleases.json) and deploy from the working tree. Routes: /parser/<name>/ page, manifest and immutable files; latest.js 302 to the newest release or patch, never a prerelease; next.js a one-minute 302 to the newest prerelease, 404 with a reason when none; /parser/ lists prereleases labelled, only when one exists. carry-parser-release.mjs verifies hashes, the parser.js alias and each script's stamp, refuses any carried name with different bytes (a published day never changes; cut a patch), --allow-dirty, --prune N for prereleases only, --check over both indexes. The guide takes ?parser=next|latest|<name>, strictly validated and otherwise ignored unreflected; a banner names the build that runs from its SPW_PARSER_BUILD stamp, or says it fell back to /parser.js; /read keeps the worker's parser. Workbench 2026.10.13-pre.1 (749899ee) is carried into the gitignored assets, every sha256 matching; headless Chrome ran it through next.js and fell back on an uncarried name. Worker tests 39 of 39; check:workers green.
+ >>[2026-10-12 20:50] implement — /init re-pinned from 4fe8b9d8 to a6d69642 (workbench plan onboarding-quest, pin_spw_quest): on upstream, carries the mounted-root measure fix, init templates unchanged; parser-text.js stays at 4fe8b9d8 until the mount moves. Committed with the named parser builds at the creator's word; not deployed.
+ >>[2026-10-12 20:58] revise — c76d4c5a moved the mount and parser-text.js to 749899ee, now on upstream, so /init follows it: one revision for the mount, the built-in parser, /init and 2026.10.13-pre.1. The CLI is unchanged between a6d69642 and 749899ee.
+ >>[2026-10-13 09:51] implement — /init pins 813444dc, the revision the mount and the built-in parser now run (the rule from c234c5da); /parser.js carries the 74.0 KiB bundle with the new stream-entry lexer.
+ >>[2026-10-13 18:55] implement — /init pins 138d2a28, the revision the mount and the built-in parser now run; the parser bytes are unchanged from 813444dc.
+ >>[2026-10-13 20:59] implement — /init pins 76e17bd4, the revision the mount and the built-in parser now run.
+ >>[2026-10-13 21:02] implement — release day: the workbench at 76e17bd4 cut parser 2026.10.13 (npm --prefix .spw/_workbench run bundle:parser -- --release 2026.10.13 --out a scratch folder, so nothing was written in the mount), and carry-parser-release.mjs carried it into assets/parser/2026.10.13/ with every sha256 and integrity matching. full.min.js and parser.js 75,850 B (19,164 gzipped), lite.min.js 3,206 B, debug builds with maps. Through the worker: /parser/2026.10.13/ lists each file with its import line and integrity, the files are immutable with CORS *, /parser/latest.js now answers 302 to it, and the served parser.js imports and parses. Not deployed.
+ >>[2026-10-13 21:06] implement — the script leads the tool (creator: editing, expression mutation, snippets, the workbench and parser within reach). A swap rewrites only the script's focus line, the first line shaped like one expression, keeping its indentation and every other line, and lands on the row that was used (#pivot-<slot>). /build?script= opens any script by address; slot parameters then rewrite only its focus line, and /script.spw takes the same address. Read re-reads the edited script without formatting, and ⌘/Ctrl+Enter reads too. A link to the script when it fits in 1,800 characters copies itself. A shelf of five snippets: one word with three marks, a name and a citation, a question with a probe, a day's entry, the morning page. A note points to /parser/ for a dated build and to /install for linting a repository. Worker tests 40 of 40.
+ >>[2026-10-13 21:50] implement — creator: the UX still is not good and the examples are toys. The guide now opens with five files people keep (garden notebook, mildew question with its probe, a decision, reading notes, a commit note) in an editor whose paint sits under the field, and beside it what a tool reads: names, entries by kind, questions and probes, frames, fields, links, and checks that turn when a file's point is taken out (no *[verify], no !probe, an entry without a kind). Panels moved to /learn (old #act links forward); /build takes !bake<sourdough>(kitchen)[overnight]{flour, water, salt, starter} apart. scripts/build-peer-kit.mjs generates workers/lib/peer-kit.js from core.css and fonts.css and carries Newsreader and JetBrains Mono into assets/fonts under hashed names; pages allow font-src 'self'. The site gives $ and % no dark value. 43 tests; not deployed.
+ >>[2026-10-13 23:05] implement — /init pins c17f57a8, the revision the mount and the built-in parser now run. Upstream's release now carries a reader with highlighted HTML and a workbench build; neither is carried into assets/parser/ yet, and the reader could replace the guide's own paint once a release ships it.
+ >>[2026-10-13 23:19] implement — /init pins 0eb1d1c0. Release 2026.10.13 is cut again in place from 0eb1d1c0, at the creator's word and before anyone fetched it (no new name): reader and workbench join full and lite, and the release page says what each variant is for and gives its import line.
+ >>[2026-10-14 18:33] revise — creator: the examples read with a negative valence (mildew, a duplicated watering, readers stopping at the install step); choose examples for persona modeling and literary and academic development. The five files are now a reading log (Middlemarch: read, notice, draft), a seminar question with its probe (a question before reading, recall a week later), a narrator's persona held in regard (voice, regards, affirms, stayed: the regard and what-stayed framing, never try on), reading notes (Make It Stick applied to a syllabus week), and a revision note in the episode form (a chapter read aloud, a turn found in workshop). /build's line is !draft<chapter>(study)[second_pass]{voice, scene, turn}. The reading's field lists are .pairs, out of the shell's two-column .fields, and a word after = is a field, not a marked word.
+ >>[2026-10-14 18:43] implement — PR 1 of note-shell-design.md: one note on the device. src/note.js holds noteKit (fromJson, record, questAddress, decideBoot, decideTemplate, decideInput), pasted by toString like fileKit, and noteBoot, a classic script placed right after the file form. Departures from the design, each kept to its rules: boot runs right after the form, not in the end-of-body script, because the textarea sits near byte 52,000 of 85,000 and a browser can paint the template before the end of body (the design forbids that flash); it still runs before toolActions binds Copy and Download. Boot also sizes the paint layer to the note, so the field does not jump when color arrives. The scripts-off sentence is a noscript, not a line hidden by html.js, which layout adds only at the end of body. The kit is one factory rather than four pasted functions. The guide Download carries data-tool="download" (a blob, no navigation, scripts on; the same POST, scripts off); /build keeps the POST. Headless, 17 behaviors: an edit keeps the note at ?note, a reload restores it, a dirty example asks, input and a tab click write nothing while it asks, Keep writes nothing, Open the template writes and moves, Download saves a blob in place, another tab reaches an idle field, the bare guide restores and keeps ?parser, scripts off shows the template. 52 tests.
+ >>[2026-10-14 19:17] implement — creator: bring spwashi.com's electrostatics, pinch gestures and markup anatomy to spw.quest, a specific build from the site's script assets welcome; pinch to resize text first, and display options for the code behind a menu or a tap. The pinch gesture moved out of runtime/attention/pinch-scale.js into kernel/pinch-text-scale.js, import-free (the site module is now an adapter over it, same behavior: the site pinch still steps 100 to 120). build-peer-kit bundles named site modules per unit into assets/peer/ by content hash (pinch-text-scale, 3.6 KB; bundling the site module as it was pulled 34 KiB from 35 files), served under /peer/ for a year and drift-checked with the faces. src/display.js: a Display menu (and a tap on the file name) for text size, wrap or scroll, marks in color or plain, and spacing, kept under spw.quest.display/1 and applied in <head> before the body paints; a pinch over the page or the code steps the text and says so in a badge. Measured for next: charge-field (electrostatics) bundles to 58 KiB and sigil-anatomy to 29 KiB, both through kernel/shared.js; each wants the same extraction before it travels.
+ >>[2026-10-25 17:13] decide — Proposed G, H and I in PLAN.md, sequenced with ecosystem-architecture. G: /specimens, a shelf read on the worker with provenance links to spwashi.com, any two compared as ground then the edge by slot, and a ?q= partial-slot filter. H: how Spw is developing, as one specimen read by two parser releases (one release today, 2026.10.13). I: the shelf and readings as Spw for agents. Slice A is marked superseded by /read. Nothing built; the note's deploy, the note-shell order and the physical-model commit stay ahead of these.
+ >>[2026-10-25 21:02] implement — ecosystem-architecture S3 moves the worker's readings and /parser.js onto the site's reader bundle (87,530 B; same parse on every tracked .spw file); carry-parser carries it. The note-shell design's background still describes /parser.js as the parser bundle at 75,779 B; that file stays verbatim. The guide's import URL is unchanged, so PR 2's pin is still PR 2's. Not deployed.
+ >>[2026-10-25 21:19] implement — G on the local branch quest/specimens, not merged: /specimens with the herbarium, the pages' rarer lines and the gallery, a slot search over all 1019 specimens, and two lines read as ground then edge. Read at carry time (552 KB carried, 75 KB gzip) so a request costs 1–2 ms instead of 520 ms of parsing. Nine herbarium forms are read in part by expression-query's slot reader; spw-language-v04 owns that reader. Stills at 390 px light and dark, no overflow. Quest tests 54 pass (2 need the mount); carry --check matches. Waits on the note's deploy and the creator's look.
+ >>[2026-10-26 12:19] implement — creator: merge spw.quest to test it live. quest/specimens rebased onto main and fast-forwarded (b13f685b); the next deploy carries the note and G together. check:workers green on main, quest tests 56 of 56 with the mount.
+ >>[2026-10-27 13:32] probe — wonder_spw_quest_motion: git tracks one parser release, 2026.10.13, beside index.json; 2026.10.13-pre.1 is on disk and untracked. The ~#expect was written first and held, so H has one public reading to stand on and waits on a second cut before it can show a pair.
+ >>[2026-10-27 14:56] implement — J at the creator's word, to relate spw.quest to Spw's patterns and constructs with tools and cards for moving between and changing them: /constructs (cards for 12 marks, 4 braces, 9 forms in a line, 10 in a file, 5 patterns between lines; usage by position from the shelf; How lines join and Where the names part) and /pivot (any line and the lines one change away, each shown before you go, the way back kept). New modules src/cards.js, src/constructs.js, src/pivot.js; index.js gains two routes; /specimens cards gain a Pivot link. Guide, masthead and note shell untouched. check:workers green; phone stills at 390 px light and dark show no overflow after the join table folded to four columns.
+ >>[2026-11-05 21:38] decide — Proposed slices K to O in PLAN.md for utility and interactive value: K aligns about/domains/spw.quest/index.html (and copy-agentic-direction-2026-09.spw) with /learn, /build, /specimens, /constructs, /pivot, and the runnable inquiry loop; L bridges the < > ( ) [ ] { } guide slot order in src/build.js with the [ ] { } ( ) < > route-atlas slot order in src/pivot.js and public/js/semantic/expression-query.js; M adds interior body-separator pivots ({a.b.c} vs {a, b, c} vs {a; b; c} vs {a ~> b ~> c} vs {a}.{b}.{c}) and bounded walk trails to /pivot; N carries a learner's chosen noun across the 7 steps of /learn while preserving quest.spw parity; O links expressions in the / device note into /pivot, /specimens, and /install alongside Slice I's text/plain .spw oracle responses. Added #>wonder_spw_quest_slot_order in index.spw.
+ >>[2026-11-05 22:45] land — deployed at the creator's word: check:workers 111 of 111, specimens match their sources, then deployed (version 10690dc2). Live after: / 200, /learn 200, /build 200, /specimens 200 (239 KB, today's shelf), /constructs 200, /pivot 200, and /pivot reads all four join specimens on the domain page (8 to 22 pivots each). Slice K landed on spwashi.com in the same pass.
+ >>[2026-11-05 23:40] land — on main, not deployed: the slot-order answer (accept both) in expression-query.js, /build and /pivot; body turns on /pivot; Pivot this line and Find it on the shelf on /build; Shelf in the masthead with a room row on the three shelf pages; a contents line on /specimens. The site manifest came out identical apart from its stamp; six partial herbarium forms re-read without truncated bodies; check-workers passes, with the guide guard narrowed to the masthead link now that the note is deployed. Pocket screenshots taken on a local worker.
+ >>[2026-11-06 12:05] probe — wonder_spw_quest_published_cli: spw-cli, spw-lsp, spw-runtime and spw-seed each say "private": true, all at 0.3.0. The ~#expect held: npx init cannot exist yet, so slice C can only reorder /install.
+ >>[2026-11-06 12:07] probe — wonder_spw_quest_public_plan: no "/plan route in src/index.js. The ~#expect held; /parser/index.json is the only public record of what changes.
+ >>[2026-11-06 12:09] probe — wonder_spw_quest_look: no spiral anywhere in workers/spw-quest/src, and color-scheme only in paper.js and panel.js. Answered material.paper on landed code: 38f45e6e and 5cad3133, deployed 2026-11-05. Slice D's remaining notes stay the creator's phone review.
+ >>[2026-11-06 12:11] probe — wonder_spw_quest_motion: git still tracks one release, 2026.10.13, beside index.json. H still waits on a second cut.
+ >>[2026-11-06 12:20] plan — PLAN.md re-cut for the review pass. Landed history is dated lines with hashes, 38f45e6e to 48733987. The state was re-measured: pin 850077ab from 1bbd754f, 65 quest tests in six files, and the footer now links spw.quest. Next work is one-session slices (M2, M3, N1, N2, O1 to O3, R, the shell PRs), each with its paths, gate and check. Retired with reasons: A, B, F, L's order toggle (the author's order needs no toggle) and D's spiral notes. M's fifth turn, {a}.{b}.{c}, is not in BODY_TURNS, so it became M3. The 10690dc2 in the old Status was the version id, not a commit; it stays only in the 22:45 entry above.
+ >>[2026-11-06 12:24] hygiene — index.spw: owner_rail moves from the archived spw-architecture-ecology to ecosystem-architecture; the goal, claim and falsification now name the worker and a slot-keeping pivot instead of the harness; the slot-order answer cites 5e3461bc and 48733987 and names order.either from its set.
+ >>[2026-11-06 22:40] land — deployed as version 3a85cd84 (from 1de3641e): the shelf carries 53 plans, each in one line, /canvas?s=<id> redirects a line to factshift.center, and /parser.js is the workbench reader at 27fa1e3d. Then the creator asked for examples with Spw's archival and scripting value, toward a lab notebook for developer-creators with a library and information science slant on a component and theming ecology, student metacognition from several perspectives, and prompts that start an agent swarm on a cluster of production: eleven examples in three rows (bench, study, agents).
+ >>[2026-11-06 23:30] decide — the creator on the examples: the scripts are worth what they do for real journaling and production management; less a swarm, more a parallel persona loop board and a gradient space, with professional personas regarding one structure or reference; metacognition about what is planned ahead, what runs in series (;) and what in parallel (,); customizable but valuable as is; a library that shows Spw's value and steps toward a professional setting. Wrapping and highlighting: tokens kept at 32 characters or fewer so no word breaks in a phone's editor, and the shelf's plan lines painted like every card with breaks where a slot ends or a join falls.
+ >>[2026-11-06 23:31] plan — directions the creator named for later: register custom scripts and use Spw indexing (slot queries) to select and sort them, a local library beside the one note; seed job portals from persona boards (roles as personas regarding a product line); and tell a story whose characters hold perspectives on a subject or product line, to plant a direction early. Not built; the board files are the shape these would take. Deploy of the new examples held by the creator.
+ >>[2026-11-07 00:30] land — the creator asked to improve navigation into and between expressions, adding to the body, choosing link types, and the activation and actualization of operators. /pivot now: the way here as a trail written origin ~> step ~> now (t= in the address, five steps kept; this is M2, the walk trail); each part of the line as a handle to its turns; the operators as handles, activating one primes the line it would make (op=) and Actualize goes there with the way back kept, a second press lets it go; and a form that adds a part to the body joined by the link chosen in plain words (. one name, , together, ; in order, ~> a path), the body's own link offered first. Spw text on the page shows as typed, without ligatures.
+ >>[2026-11-08 15:40] land — deployed at the creator's ask as version 1398fe6a (from 2460cf9e), after the 2026-11-07 deploy 28e829de at c82f0080: the note and #spw64= fix (ddec8392), the museum-line re-carry (c3662862), S0 installable with /install leading with the phone (5b75d40d), and W, the guide opening on the walk (91429d88). check:workers green; dry run read 44 assets; live: /manifest.webmanifest and /icons/quest-192.png 200, the guide carries the manifest link and "Your walk, in Spw", /install leads with "Keep Spw on your phone, or in a repository."
+ >>[2026-11-08 16:20] land — redeployed at the creator's ask as version f70014f9 (from 9e2f8ad2): the walk's second line reads you@guide, the context before @ and the subject after it, with @ painted as a mark between two words. Live: the guide serves you<span data-t="perspective">@</span>guide.
+ >>[2026-11-08 17:10] land — redeployed at the creator's ask as version 66b97388 (from f4b5d444): the guide's stage row (syntax.spw, headings.spw with {student, classmate, later}@indexing, perform.spw setting the field's theme) joins the walk. Live: /?example=headings serves headings.spw and the stage row, and the walk still paints you@guide.
+ >>[2026-11-08 18:20] land — deployed at the creator's ask as version 5878bb9a (from 7b143357): the shell (S1, PRs 2 and 3). Live: the guide's policy carries img-src, worker-src and connect-src 'self'; /sw.js serves as text/javascript with max-age=60, X-Spw-Shell 1 and no policy; /offline serves; the guide imports the pinned reader.min.js and registers /sw.js. The img-src fix closes the no-acceptable-icon install failure the S0 deploys carried.
+ >>[2026-11-09 09:46] implement — fields read one body deep and five examples with constructs they lacked (PLAN.md, Next slices). file-reader.js: a field's shape runs to its statement's end with nested bodies folded to {…}, no stray =[mode] frames; syntax nests two deep, loops relays by ~>, calibration measures with %, perspectives gathers with &, question has an address. 105 of 105 quest tests, check:workers green. Taste: headings' shape, gradient's cut, the says sentences.
+ >>[2026-11-10 04:20] prime — a physics floor as a design concept with a demo (physics-floor.md), uncommitted and not deployed. /physics draws one line as bodies inside bodies and brings it to rest; a hand can touch (a part comes home), let a visitor in (the line stays as written), and keep it (the line gains the visitor before the body's closing brace, and Undo returns every byte). The rules are the workbench's depiction proposals at pin be2df2ff: a mark as its body's law with a share inward, a clock per body, key: value as a joint, @name as a sight line that moves nothing, closed braces neutral from outside. The line is read by the site's reader in the worker (the floor at rest, with scripts off) and by /parser.js in the page; src/physics.js holds one kit for both, and its table of laws is the simulation's data. From the creator while it was made: the page body sits on one axis outside cards and tables; Stand in steps the view into a body without moving the page, with a rule that says the scale; Carry this line opens the line as it reads now in Pivot, Build and on the canvas, and Build, Pivot, Constructs and Forms offer the floor where it can read the line (physicsHref). Physics joins the shelf row and the sitemap, so the five static pages were rendered again from the data on disk (the arcs season was not re-read). 14 tests beside the routes, 119 in the worker, check:workers green. Headless at 390 and 1366 through the harness's CdpSession: no widening, no exceptions; a bare visitor in sky moved sun 9.8 px and rain 15.9 px and 0.0 px outside the braces; out, 0.0 px from rest in 1.0 s; keep wrote ", pebble" at 40; undo gave back 61 of 61 bytes; reduced motion gave the same numbers at once; scripts off shows the stage, the measures and the rules. The feel, the room's name, what a marked visitor does, and whether a part comes home or stays are the creator's (physics-floor.md, The creator's calls). Proposed there and not built: the axis rule in PAGE_CSS, the scale row shared with Build and the shelf, and one line in hand across the rooms.
+ >>[2026-11-10 07:10] land — deployed at the creator's ask as version 37b8a679. Live: /physics is 200, titled "A line at rest", and with scripts off it says this is the line at rest. Six static assets uploaded: sitemap, arcs, bench, forms, shelf, and shelf/plans. The feel, the room's name, what a marked visitor does, and whether a part comes home or stays stay the creator's.
+ >>[2026-11-13 23:58] land — carried parser release 2026.11.13 from the workbench, cut at 0bb93f60 from a clean checkout: full, lite, reader and workbench in min and debug forms with source maps, parser.js the same bytes as full.min.js, 14 files. carry-parser-release --check matches every file of both releases and the prerelease to its manifest, and index.json lists 2026.11.13 newest. The workbench's prereleases pre.1 to pre.5 of this day carried seed twice in workbench.min.js and were never carried here.
+ >>[2026-11-17 13:37] align — Updated spw-quest PLAN.md and index.spw with 2026-11-17 trajectory refinements: recorded that 2026.10.13 + 2026.11.13 unblocks slice H's two-release pairing once reading-drift specimen diffs land; added #>wonder_spw_quest_pre_reveal_expect (pre-reveal guest prediction before showing pivot/compare results, closing the 2026-11-12 journal gap); queued S4a spw-highlight peer-kit sharing, spw.pivots/1 + digraph stack convergence, collectible slot-handle UI parity with attention.productions/texture.website, and number-theory ratio/modulus construct specimens. Working tree in workers/spw-quest/ stayed untouched.
+ >>[2026-11-26 22:18] align — Updated PLAN.md Status (recorded 6a1ddad3 four holiday guide files, cleared the bare deploy id warning in audit:plans by keeping 96f38b9c in wip.spw alone); anchored /physics per-body warm/cool clocks as the reference locality model for factshift.center P1, aligned /pivot onto the cross-host 28px prime-then-keep scrub contract (workers-wonder-kit S8), and queued bidirectional from= return legs plus S4c gesture-measure.js via build:peer-kit.
+ >>[2026-11-28 07:00] align — the phone keeps one rule for chrome, owned by pickRow in page.js: a set you pick from is one row that scrolls sideways (shelf rooms, lenses, a file's tools, each group of the 42 files, the trace's acts), text you read stacks. The twelve mark cards are one snapping row on a phone under a six-pair map (each mark over its partner, the axis under them) that leads to any card at every width; the trace dock is a 210 px strip, not 680. /pivot names its room before the lenses. Measured at 390 px: the guide 15,165 → 9,632 px tall, no sideways overflow.
+ >>[2026-11-28 08:10] align — /init follows the mount to 39bea1be (was 850077ab): its recipe ran clean in a scratch repository, the six expected files and five more quest surfaces, doctor ok but for the borrowed node_modules link. The reader bundle and /parser.js stay at bcf0da18: built at 39bea1be, a file with one undated >> entry reads as prose whole and the log check goes silent (upstream-workbench-recommendations week_2026_11_28).
+}
+
+^"architecture"{
+  summary = "A request reaches @worker, which answers with a page put together from parts: the panels' words from @steps, the reading of each line from @reader, one panel's markup from @panel, the build surface from @build, the language reference from @guide, and the look from @paper. Every page reads with scripts off; the guide adds one module script that reads lines in the page with the same parser."
+  flow = `@quest_source → @steps → @reader → @panel → @worker → the page; @paper dresses every page; @carry_parser → /parser.js → the page's own reading`
+
+  worker = .{
+    is = @worker
+    does = `routes each request: / the guide, /read one panel with your line, /build one line put together, /install, /init and /quest.json for agents, /parser.js the parser as a script`
+    composes = #[@steps, @panel, @build, @guide, @paper, @reader][reg=set]
+    shell = `workers/lib/shell.js lays out every page (head, security policy, footer); @worker hands it a body and its CSS`
+  }[reg=facet]
+
+  steps = .{
+    is = @steps
+    does = `holds the seven panels as data: id, scene, speaker, bubble, layer, the try line and its then lines, reads, notice, check, grow`
+    from = @quest_source
+    rule = `copied word for word; @routes_test compares the two whenever the mount carries @quest_source`
+  }[reg=facet]
+
+  reader = .{
+    is = @reader
+    does = `reads one line for one panel: parses it, runs the panel's check, names each operator and brace pair it finds, and picks the balloon the leading mark asks for`
+    twice = `on the worker it imports the site's reader bundle directly, for /read, /build and the guide with scripts off; in the page it imports /parser.js, the same bundle carried in by @carry_parser, so a reading changes as you type`
+  }[reg=facet]
+
+  panel = .{
+    is = @panel
+    does = `draws one panel: its number linked to its own address, the scene, the speaker and balloon kind, the line in a balloon inside a plain GET form to /read, the reading, nuance rows when the panel's lines differ by one mark, Notice, Grow and Layer, and on the guide, links to the panels on either side`
+    reads = #[@reader, @steps][reg=set]
+    css = `PANEL_CSS: the frame and its settle ring on landing, the balloons by kind, the reading, the nuance rows, the label column and the four-step layer scale`
+  }[reg=facet]
+
+  build = .{
+    is = @build
+    does = `puts one line together from a mark, a word and the four brace slots; reads it with @reader and counts what { } holds; draws one swap row per slot, each swap a link that keeps the other slots`
+    css = `BUILD_CSS: pointing at a row or a field lights its part of the line through :has()`
+  }[reg=facet]
+
+  guide = .{
+    is = @guide
+    does = `the language reference the guide shows: the twelve sigils with their reading and runtime, the four brace pairs, the journal page and its line notes, and who might find Spw interesting`
+    names = `the workbench's reader vocabulary; @routes_test holds each name to it`
+  }[reg=facet]
+
+  paper = .{
+    is = @paper
+    does = `how spw.quest sets its elements on the site's material: headings, links, chips, fields, and a color per token kind for the paint`
+    from = @peer_kit
+    feeds = `every spw.quest page, through the layout's themeCss; @panel, @build and @file_reader only use its variables`
+  }[reg=facet]
+
+  peer_kit = .{
+    is = @peer_kit
+    does = `the site's tokens (light, and dark where the site restates them), the names workers/lib/shell.js speaks, the faces and each sigil's color, generated from public/css/tokens/core.css and fonts.css`
+    carried_by = @peer_kit_script
+    why = `inlined and self-hosted, so spw.quest looks like the site without loading anything from spwashi.com, and without a hand copy that drifts`
+    sensor = `npm run check:workers runs build-peer-kit --check`
+  }[reg=facet]
+
+  examples = .{
+    is = @examples
+    does = `five files people keep, each with what it is for and one edit whose effect shows in the reading`
+  }[reg=facet]
+
+  file_reader = .{
+    is = @file_reader
+    does = `reads a whole file into facts and checks, paints its tokens, and draws the editor; the same kit runs in the worker and travels to the page by toString`
+  }[reg=facet]
+
+  carry_parser = .{
+    is = @carry_parser
+    does = `copies public/js/semantic/spw-workbench-reader.js into the worker as text, src/parser-text.js`
+    when = `after npm run build:spw-parser, which follows each workbench bump; --check says when the copy has drifted from the bundle`
+  }[reg=facet]
+
+  sensors = .{
+    is = @routes_test
+    does = `65 tests in six files as of 2026-11-06 (13 when this block was written): every route answers, the panels match @quest_source, the names match the workbench, each panel links its neighbors, and /build keeps the other slots when one changes`
+    also = `npm run check:workers routes every host the workers answer`
+  }[reg=facet]
+
+  around = .{
+    pages = #[@domain_page, @workbench_page][reg=set]
+    does = `spwashi.com's own pages about spw.quest: the domain page (install, the crawl prompt, the register, keyed by sentence) and the workbench page, which opens with the invitation tile`
+    superseded = `@parser_link, a plain link into spwashi.com's parser, was slice A's first idea; the page now reads lines itself`
+  }[reg=facet]
+}[reg=facet]
+
+^"direction"{
+  received = "2026-10-12, from the creator, while the panels were being tuned."
+  feel = #[
+    `links all the way down: every part of a reading lands somewhere, and the state of a page lives in its address`,
+    `Spw's physics: focus and hover charge a thing, a landing settles it, and nothing on the page jumps`,
+    `math intuition: aligned columns, tabular numerals, a visible sequence, and differences shown rather than described`,
+    `moving along edges: panel to panel, mark to sigil, sigil back to the panels that use it`,
+  ][reg=set]
+  rule = "Felt, never named. None of those words belong in the copy."
+  focus = #[ `expression construction`, `pivoting: change one slot, keep the rest`, `play`, `onboarding clarity` ][reg=set]
+  next = #[ `the physical model of each operator`, `braces that select their group`, `Spw as a nuanced query language`, `room to experiment with geometry` ][reg=set]
+  counts = "Twelve sigils. The creator's thirteen counted the containers; <> is not shown as a sigil here."
+  spiral = "The spiral overstated the idea. 'My thoughts were already spirals' was a note to the agent, now a source comment beside the 2017 entry on about/website."
+}
+
+^"built"{
+  state = "Committed in 38f45e6e (2026-10-12), moved to /learn in 5cad3133, deployed 2026-11-05. The panels came first (15:45 entry); the rest was layered on them the same evening."
+  surfaces = #[
+    `seven panels from @quest_source, each line read by the parser in the page and by the worker at /read with scripts off`,
+    `a numbered path of the panels; the node of the panel you land on lights, and /read and /build carry the same path`,
+    `previous and next links at the foot of each panel; the panel number links to the panel's own address`,
+    `nuance rows where a panel's lines differ by one mark (act), the changed mark lit, balloon and operator beside each`,
+    `the twelve sigils as a table: sigil, name, reading, runtime, and the panels whose lines use it; brace entries link back the same way`,
+    `Put one together (@build): the line, its reading with the parts count, one swap row per slot, and the slots as a GET form`,
+    `# self-links on section headings; a hairline frame that settles with a fading ring on landing; Notice, Grow and Layer as a label column with a four-step layer scale`,
+    `spwashi.com's paper material (@paper); the parser bundle carried into the worker as text by @carry_parser`,
+  ][reg=set]
+  sensors = #[ `node --test workers/spw-quest/test/routes.test.mjs (13)`, `npm run check:workers`, `stills at phone and laptop width, light and dark, with no horizontal overflow` ][reg=set]
+}
+
+^"next_moves"{
+  physical_model = "@operator_physics carries one per sigil: ~ superposition defer, ? measurement onset, ! kinetic injection, @ perspective push, * materialization, . bound handle, ^ upward emission, # resonance tag, & entanglement, = bias field, % scalar observation, $ addressing potential. A fourth column in the sigil table, or a small drawing per sigil. Three names differ between the workbench's reader vocabulary and the site canon (^ ascension or integration, = configuration or binding, % measure or normalization)."
+  braces_select = "In the built line, pointing at a row already lights its slot through :has(). Next: in any reading, a brace pair selects its group inside the line. @brace_pivots frames the walls as objective on the left and subjective on the right, and @corpus_completion names a pivot as a subject, its modes and its parts."
+  query = "Run an expression query (@expression_query) over the journal page, such as what the entry holds under wonder, and show the matches; swap rows then refine a query instead of a line."
+  geometry = "@expression_geometry lays an expression out in space on spwashi.com. A small view of the built line, its slots as a shape whose sides are the braces, is the play surface."
+  onboarding = "On a phone, the kicker, the title, the two-sentence lede, the path and panel 1's head now sit near the first screen. If first visits stall, fold Grow and Layer behind one disclosure."
+}
+
+^"proposed_commits"{
+  panels = `+[quest] Lead the guide with seven panels at one door, read by the parser in the page and by the worker with scripts off :: quest[panels]{line.reading.scripts_off}<door>`
+  build = `+[quest] Put one expression together, and change one slot while the rest hold :: quest[build]{mark.word.braces.swap}<play>`
+  path = `~[quest] Walk the panels as a path, and let each sigil point back to the panels that use it :: quest[path]{edges.backlinks}<walk>`
+  physics = `+[quest] Give each sigil its physical model beside its reading :: sigil[physics]{model.reading}<table>`
+}[reg=facet]
+
+^"open"{
+ constructs = ~"./index.spw#wonder_spw_quest_constructs"
+ origin_wording = "The origin paragraph now opens 'The difficulty was not having language…'. Keep it, or put it in the creator's own words? The creator's call."
+ operator_voice = "Names: the guide speaks the workbench's (ascension, configuration, measure), and the route test holds them (PLAN.md Guards). Still open for slice R: the twelve physics phrases come from the site's operator-detection.js, and the creator reads them before they go public."
+ commit_shape = "Settled 2026-10-12: committed together in 38f45e6e at the creator's word."
+ look = "Answered 2026-11-06, material.paper (./index.spw#wonder_spw_quest_look)."
+ public_plan = ~"./index.spw#wonder_spw_quest_public_plan"
+ published_cli = ~"./index.spw#wonder_spw_quest_published_cli"
+}
+
+^"cache"{
+ ~#status: "live from the 2026-11-10 deploy (version 96f38b9c, on 74546803), plus 6a1ddad3 holiday files, 2026.11.13 parser release, /physics, /forms, /bench, /arcs, /specimens.json, and /llms.txt"
+ ~#next_commit: "creator phone review at 390 px, pre-reveal ~#expect prompt trial, S4a spw-highlight + S4c gesture-measure peer-kit share, bidirectional from= return links, and N2 keep finished quest"
+ ~#files_hot: "workers/spw-quest/src/file-reader.js, workers/spw-quest/src/physics.js, workers/spw-quest/src/pivot.js, workers/spw-quest/src/index.js"
+ ~#gate: "the creator's calls on the hand: whether the slot rows on /build fold or retire, whether the hand sits on the guide's first screen, and the wording of each consequence; the < & > swipe against brace-semantics §D and P and Q still wait on brace-semantics#wonder_brace_semantics_highlighter_then_now"
+ ~#last_stream: "2026-11-28"
+}

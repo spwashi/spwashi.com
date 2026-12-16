@@ -1,9 +1,9 @@
 <spw-page
     title="Spwashi • Settings"
-    description="Local browser settings for Spwashi runtime surfaces: author workflow, developmental climate, presets, reading comfort, accessibility, runtime appearance, saved state, and deeper inspection of how the site behaves in this browser."
+    description="Browser-local settings for reading comfort, accessibility, appearance, saved state, and author tools on Spwashi."
     canonical="https://spwashi.com/settings/"
     og_title="Spwashi • Settings"
-    og_description="Local browser settings for Spwashi runtime surfaces: author workflow, developmental climate, presets, reading comfort, accessibility, runtime appearance, saved state, and deeper inspection of how the site behaves in this browser."
+    og_description="Browser-local settings for reading comfort, accessibility, appearance, saved state, and author tools on Spwashi."
     og_image="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"
     og_image_alt="Settings illustrated metadata card on Spwashi."
     keywords="settings, local browser, runtime, author workflow, developmental climate, appearance, typography, accessibility, offline, chrome, presets, diagnostics, spwashi"
@@ -14,7 +14,7 @@
     header_indicator="settings"
     header_seed="page_settings_settings__site_header"
     header_context_relevance="local browser runtime appearance author workflow developmental climate"
-    related_routes="/|/about/|/about/plans/|/topics/software/|/topics/craft/|/play/|/blog/|/about/website/"
+    related_routes="/|/about/|/about/plans/|/topics/software/|/topics/craft/|/play/|/blog/|/about/website/|/topics/math/|/topics/software/browser/|/topics/software/compilers/|/topics/software/lattices/|/topics/software/spw/operators/binding/"
     extra_styles="/public/css/components/cards/payment-card.css"
 ></spw-page>
 <!DOCTYPE html>
@@ -39,7 +39,7 @@
     data-spw-related-routes="/|/about/|/about/plans/|/topics/software/|/topics/craft/|/topics/pedagogy/|/play/|/play/rpg-wednesday/library/|/curriculum/|/blog/|/about/website/|/recipes/"
     data-spw-route-family="editorial runtime observatory authoring"
     data-spw-wonder="comparison constraint locality"
->
+ data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <spw-site-header header_annotation="state lab"></spw-site-header>
@@ -56,31 +56,27 @@
 >
     <article>
         <section
-            class="site-frame site-hero"
-            data-spw-affordance="tune"
-            data-spw-category-family="register"
-            data-spw-collectability="some"
-            data-spw-consequence="state"
-            data-spw-context="settings"
-            data-spw-context-relevance="local browser runtime author workflow developmental climate"
-            data-spw-kind="frame"
-            data-spw-liminality="entry"
-            data-spw-locality="high"
-            data-spw-meaning="local runtime preferences"
-            data-spw-promptability="latent"
-            data-spw-copy-motifs="preset workflow climate density inspect"
-            data-spw-related-routes="/|/about/|/about/plans/|/topics/software/|/topics/craft/|/topics/pedagogy/|/play/|/play/rpg-wednesday/library/|/curriculum/|/blog/|/about/website/"
-            data-spw-role="control"
-            data-spw-feature="settings-workbench-entry"
-            data-spw-attentional-weight="1.25"
-            data-spw-gradient-boundary="hard"
-            data-spw-composition-stability="anchored"
-            data-spw-seed="page_settings_settings__settings_surface"
-            data-spw-wonder="comparison constraint locality"
+            class="spw-frame" data-spw-kind="frame" data-spw-region-role="entry-spine"
             id="settings-surface"
-        >
+            data-spw-feature="settings-workbench-entry"
+            data-spw-form="brace"
+            data-spw-phase="lattice"
+            data-spw-tangibility="0.75"
+            data-spw-viscosity="0.35"
+            data-spw-coherence="0.80"
+            data-spw-fixity="stable"
+            data-spw-biome="lab"
+            data-spw-charge-state="prime"
+            data-spw-definition="#>settings_surface[observatory]{presets.climate.density.physics} #:fixity #!stable"
+            data-spw-liminality="entry"
+            data-spw-region="hook"
+        data-spw-semantic-expression="settings[hook]{presets.climate}<observatory>"
+        data-spw-region-purpose="public-spine"
+        data-spw-region-role="entry-spine"
+            data-spw-wonder="comparison constraint locality"
+            data-spw-related-routes="/|/about/|/about/plans/|/topics/software/|/topics/craft/|/topics/pedagogy/|/play/|/play/rpg-wednesday/library/|/curriculum/|/blog/|/about/website/">
             <div class="frame-topline" data-spw-slot="header">
-                <a class="frame-sigil" href="#settings-surface">#&gt;settings_surface</a>
+                <a class="frame-sigil" aria-keyshortcuts="Alt+Enter" data-spw-reading-cue="Which adjustment lets you stay with the words?" data-spw-semantic-expression="view[reading]{type, motion}" href="#settings-surface" data-spw-operator="frame">#&gt;settings_surface</a>
                 <div class="spec-strip">
                     <span class="spec-pill" data-spw-badge-type="state">browser-local state</span>
                     <span class="spec-pill" data-spw-badge-type="workflow">author workflow</span>
@@ -125,6 +121,630 @@
                 </p>
             </div>
 
+            <nav
+                aria-label="Settings sections"
+                class="settings-hero-actions"
+                data-spw-feature="settings-section-index"
+            >
+                <a class="spw-chip" data-spw-handle="true" href="#presets" data-spw-operator="frame" data-spw-action="address">#&gt;presets</a>
+                <a class="spw-chip" data-spw-handle="true" href="#reader-builder-modes" data-spw-operator="frame" data-spw-action="address">#&gt;viewing_modes</a>
+                <a class="spw-chip" data-spw-handle="true" href="#author-workflow-settings" data-spw-operator="frame" data-spw-action="address">#&gt;workflow</a>
+                <a class="spw-chip" data-spw-handle="true" href="#climate-settings" data-spw-operator="frame" data-spw-action="address">#&gt;climate</a>
+                <a class="spw-chip" data-spw-handle="true" href="#attention-posture-settings" data-spw-operator="frame" data-spw-action="address">#&gt;attention_posture</a>
+                <a class="spw-chip" data-spw-handle="true" href="#runtime-preferences" data-spw-operator="frame" data-spw-action="address">#&gt;preferences</a>
+                <a class="spw-chip" data-spw-handle="true" href="#applied-state" data-spw-operator="frame" data-spw-action="address">#&gt;runtime_state</a>
+                <a class="spw-chip" data-spw-handle="true" href="#feature-scopes" data-spw-operator="frame" data-spw-action="address">#&gt;feature_scopes</a>
+                <a class="spw-chip" data-spw-handle="true" href="#partial-theatrics-lab" data-spw-operator="frame" data-spw-action="address">#&gt;partial_lab</a>
+                <a class="spw-chip" data-spw-handle="true" href="#designer-conversation-settings" data-spw-operator="frame" data-spw-action="address">#&gt;designer_conversation</a>
+                <a class="spw-chip" data-spw-handle="true" href="#settings-notes" data-spw-operator="frame" data-spw-action="address">#&gt;notes_resets</a>
+                <a class="spw-chip" data-spw-handle="true" href="#stored-data" data-spw-operator="frame" data-spw-action="address">#&gt;saved_data</a>
+                <a class="spw-chip" data-spw-handle="true" href="/privacy/" data-spw-operator="potential" data-spw-action="explore">~privacy_local_state</a>
+                <a class="spw-chip" data-spw-handle="true" href="#runtime-map" data-spw-operator="frame" data-spw-action="address">#&gt;runtime_map</a>
+            </nav>
+            <div class="spw-reason-strip" aria-label="Settings reasons">
+                <div>
+                    <strong>Use this page</strong>
+                    <p>to shift comfort, workflow, and semantic visibility without changing the public shape of the site.</p>
+                </div>
+                <div>
+                    <strong>Best for</strong>
+                    <p>quick tuning first, deeper inspection later.</p>
+                </div>
+                <div>
+                    <strong>Leave with</strong>
+                    <p>a calmer or richer surface, readable local state, and clearer reset paths.</p>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="spw-frame"
+            data-site-settings-scope
+            data-spw-affordance="tune"
+            data-spw-category-family="register"
+            data-spw-collectability="medium"
+            data-spw-consequence="state"
+            data-spw-context="settings"
+            data-spw-kind="frame"
+            data-spw-liminality="threshold"
+            data-spw-region="presets"
+            data-spw-locality="medium"
+            data-spw-promptability="ambient"
+            data-spw-role="control"
+            data-spw-seed="page_settings_settings__presets"
+            data-spw-wonder="comparison constraint locality"
+            id="presets"
+        >
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#presets" data-spw-operator="integration">^"shelf"{</a>
+                <h2>Pick something up. The page changes as you do.</h2>
+            </header>
+
+            <p class="settings-shelf__kicker">settings, on the shelf</p>
+
+            <nav class="settings-shelf__aisles" aria-label="Settings aisles">
+                <a href="#aisle-looks">Looks</a>
+                <a href="#aisle-reading">Reading</a>
+                <a href="#aisle-fixes">Fixes</a>
+                <a href="#aisle-kits">Kits</a>
+                <a href="#aisle-writing">Writing</a>
+                <a href="#aisle-motion">Motion</a>
+                <a href="#reader-builder-modes">Views</a>
+                <a href="#aisle-instruments">Instruments</a>
+                <a href="#runtime-preferences">Every dial</a>
+            </nav>
+
+            <div class="spw-theme-bench" data-spw-theme-expression><code class="language-spw">theme@[neutral-paper]{auto}(reading)&lt;reading&gt;</code></div>
+
+            <div class="settings-shelf" data-site-settings-panel data-spw-feature="settings-shelf">
+                <div class="settings-shelf__stack">
+                    <section class="settings-shelf__aisle" id="aisle-looks" aria-labelledby="aisle-looks-tag">
+                        <h3 class="settings-shelf__tag" id="aisle-looks-tag">Looks <span>seven papers and inks</span></h3>
+                        <ul class="settings-shelf__row">
+                            <li>
+                                <button class="settings-shelf__box spw-theme-specimen" data-spw-theme-pack="neutral-paper" data-site-setting-set="themePack:neutral-paper" type="button">
+                                    <span class="settings-shelf__swatch" aria-hidden="true"><span class="settings-shelf__swatch-brace">{</span><span class="settings-shelf__swatch-aa">Aa</span><span class="settings-shelf__swatch-chips"><i></i><i></i><i></i></span><span class="settings-shelf__swatch-lines"><i></i><i></i></span></span>
+                                    <span class="settings-shelf__label"><b>Neutral paper</b><small aria-hidden="true">neutral-paper</small></span>
+                                    <span class="settings-shelf__price" aria-hidden="true">No. 1</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box spw-theme-specimen" data-spw-theme-pack="oxide-ledger" data-site-setting-set="themePack:oxide-ledger" type="button">
+                                    <span class="settings-shelf__swatch" aria-hidden="true"><span class="settings-shelf__swatch-brace">{</span><span class="settings-shelf__swatch-aa">Aa</span><span class="settings-shelf__swatch-chips"><i></i><i></i><i></i></span><span class="settings-shelf__swatch-lines"><i></i><i></i></span></span>
+                                    <span class="settings-shelf__label"><b>Oxide ledger</b><small aria-hidden="true">oxide-ledger</small></span>
+                                    <span class="settings-shelf__price" aria-hidden="true">No. 2</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box spw-theme-specimen" data-spw-theme-pack="electric-studio" data-site-setting-set="themePack:electric-studio" type="button">
+                                    <span class="settings-shelf__swatch" aria-hidden="true"><span class="settings-shelf__swatch-brace">{</span><span class="settings-shelf__swatch-aa">Aa</span><span class="settings-shelf__swatch-chips"><i></i><i></i><i></i></span><span class="settings-shelf__swatch-lines"><i></i><i></i></span></span>
+                                    <span class="settings-shelf__label"><b>Electric studio</b><small aria-hidden="true">electric-studio</small></span>
+                                    <span class="settings-shelf__price" aria-hidden="true">No. 3</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box spw-theme-specimen" data-spw-theme-pack="ritual-vellum" data-site-setting-set="themePack:ritual-vellum" type="button">
+                                    <span class="settings-shelf__swatch" aria-hidden="true"><span class="settings-shelf__swatch-brace">{</span><span class="settings-shelf__swatch-aa">Aa</span><span class="settings-shelf__swatch-chips"><i></i><i></i><i></i></span><span class="settings-shelf__swatch-lines"><i></i><i></i></span></span>
+                                    <span class="settings-shelf__label"><b>Ritual vellum</b><small aria-hidden="true">ritual-vellum</small></span>
+                                    <span class="settings-shelf__price" aria-hidden="true">No. 4</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box spw-theme-specimen" data-spw-theme-pack="copper-brace" data-site-setting-set="themePack:copper-brace" type="button">
+                                    <span class="settings-shelf__swatch" aria-hidden="true"><span class="settings-shelf__swatch-brace">{</span><span class="settings-shelf__swatch-aa">Aa</span><span class="settings-shelf__swatch-chips"><i></i><i></i><i></i></span><span class="settings-shelf__swatch-lines"><i></i><i></i></span></span>
+                                    <span class="settings-shelf__label"><b>Copper brace</b><small aria-hidden="true">copper-brace</small></span>
+                                    <span class="settings-shelf__price" aria-hidden="true">No. 5</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box spw-theme-specimen" data-spw-theme-pack="glass-console" data-site-setting-set="themePack:glass-console" type="button">
+                                    <span class="settings-shelf__swatch" aria-hidden="true"><span class="settings-shelf__swatch-brace">{</span><span class="settings-shelf__swatch-aa">Aa</span><span class="settings-shelf__swatch-chips"><i></i><i></i><i></i></span><span class="settings-shelf__swatch-lines"><i></i><i></i></span></span>
+                                    <span class="settings-shelf__label"><b>Glass console</b><small aria-hidden="true">glass-console</small></span>
+                                    <span class="settings-shelf__price" aria-hidden="true">No. 6</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box spw-theme-specimen" data-spw-theme-pack="banked-ember" data-site-setting-set="themePack:banked-ember" type="button">
+                                    <span class="settings-shelf__swatch" aria-hidden="true"><span class="settings-shelf__swatch-brace">{</span><span class="settings-shelf__swatch-aa">Aa</span><span class="settings-shelf__swatch-chips"><i></i><i></i><i></i></span><span class="settings-shelf__swatch-lines"><i></i><i></i></span></span>
+                                    <span class="settings-shelf__label"><b>Banked ember</b><small aria-hidden="true">banked-ember</small></span>
+                                    <span class="settings-shelf__price" aria-hidden="true">No. 7</span>
+                                </button>
+                            </li>
+                        </ul>
+                        <spw-include src="scripts-off-tuning"></spw-include>
+                        <div class="settings-shelf__edge" role="group" aria-label="Lighting">
+                            <span aria-hidden="true">Lighting</span>
+                            <button data-site-setting-set="colorMode:auto" type="button">auto</button>
+                            <button data-site-setting-set="colorMode:light" type="button">light</button>
+                            <button data-site-setting-set="colorMode:dark" type="button">dark</button>
+                        </div>
+                        <spw-include src="scripts-off-tuning"></spw-include>
+                    </section>
+
+                    <section class="settings-shelf__aisle" id="aisle-reading" aria-labelledby="aisle-reading-tag">
+                        <h3 class="settings-shelf__tag" id="aisle-reading-tag">Reading <span>type size, felt in a sentence</span></h3>
+                        <ul class="settings-shelf__row">
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="fontSizeScale:70" type="button">
+                                    <span class="settings-shelf__type" style="--settings-shelf-scale: 0.7" aria-hidden="true"><b>Aa</b><span>A sentence to read by.</span></span>
+                                    <span class="settings-shelf__label"><b>70%</b><small>smaller</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="fontSizeScale:80" type="button">
+                                    <span class="settings-shelf__type" style="--settings-shelf-scale: 0.8" aria-hidden="true"><b>Aa</b><span>A sentence to read by.</span></span>
+                                    <span class="settings-shelf__label"><b>80%</b><small>smaller</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="fontSizeScale:90" type="button">
+                                    <span class="settings-shelf__type" style="--settings-shelf-scale: 0.9" aria-hidden="true"><b>Aa</b><span>A sentence to read by.</span></span>
+                                    <span class="settings-shelf__label"><b>90%</b><small>smaller</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="fontSizeScale:100" type="button">
+                                    <span class="settings-shelf__type" style="--settings-shelf-scale: 1" aria-hidden="true"><b>Aa</b><span>A sentence to read by.</span></span>
+                                    <span class="settings-shelf__label"><b>100%</b><small>as written</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="fontSizeScale:110" type="button">
+                                    <span class="settings-shelf__type" style="--settings-shelf-scale: 1.1" aria-hidden="true"><b>Aa</b><span>A sentence to read by.</span></span>
+                                    <span class="settings-shelf__label"><b>110%</b><small>larger</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="fontSizeScale:120" type="button">
+                                    <span class="settings-shelf__type" style="--settings-shelf-scale: 1.2" aria-hidden="true"><b>Aa</b><span>A sentence to read by.</span></span>
+                                    <span class="settings-shelf__label"><b>120%</b><small>larger</small></span>
+                                </button>
+                            </li>
+                        </ul>
+                        <spw-include src="scripts-off-tuning"></spw-include>
+                    </section>
+
+                    <section class="settings-shelf__aisle" id="aisle-fixes" aria-labelledby="aisle-fixes-tag">
+                        <h3 class="settings-shelf__tag" id="aisle-fixes-tag">Fixes <span>when the site feels too loud, dense or opaque</span></h3>
+                        <ul class="settings-shelf__row">
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="calm" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">✓</span>
+                                    <span class="settings-shelf__label"><b>Calm the site</b><small aria-hidden="true">~calm_the_site</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="readable" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">✓</span>
+                                    <span class="settings-shelf__label"><b>Make reading easier</b><small aria-hidden="true">!make[reading_easier]</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="accessible" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">✓</span>
+                                    <span class="settings-shelf__label"><b>Reduce friction</b><small aria-hidden="true">!reduce[friction]</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="expressive" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">✓</span>
+                                    <span class="settings-shelf__label"><b>Make it expressive</b><small aria-hidden="true">!make[it_expressive]</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="focus" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">✓</span>
+                                    <span class="settings-shelf__label"><b>Focus the page</b><small aria-hidden="true">~focus_the_page</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="developer" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">✓</span>
+                                    <span class="settings-shelf__label"><b>Inspect the system</b><small aria-hidden="true">~system_inspection</small></span>
+                                </button>
+                            </li>
+                        </ul>
+                        <spw-include src="scripts-off-tuning"></spw-include>
+                    </section>
+
+                    <section class="settings-shelf__aisle" id="aisle-kits" aria-labelledby="aisle-kits-tag">
+                        <h3 class="settings-shelf__tag" id="aisle-kits-tag">Kits <span>several settings in one box</span></h3>
+                        <ul class="settings-shelf__row">
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="metacognitiveStance:witness;developmentalIndicators:on;operationalVisibility:off" type="button">
+                                    <span class="settings-shelf__label"><b>Witness</b><small aria-hidden="true">kit · 3 settings</small></span>
+                                    <span class="settings-shelf__contents"><span>anchors quiet</span><span>indicators on</span></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="metacognitiveStance:composer;developmentalIndicators:on;operationalVisibility:on;processAttention:compose" type="button">
+                                    <span class="settings-shelf__label"><b>Composer</b><small aria-hidden="true">kit · 4 settings</small></span>
+                                    <span class="settings-shelf__contents"><span>artifacts and actions</span><span>machinery shown</span></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="metacognitiveStance:explorer;developmentalIndicators:on;wonderMemory:sitewide;processAttention:scan" type="button">
+                                    <span class="settings-shelf__label"><b>Explorer</b><small aria-hidden="true">kit · 4 settings</small></span>
+                                    <span class="settings-shelf__contents"><span>routes and prompts</span><span>memory sitewide</span></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="metacognitiveStance:integrator;developmentalIndicators:on;relationalVisualization:on;processAttention:trace" type="button">
+                                    <span class="settings-shelf__label"><b>Integrator</b><small aria-hidden="true">kit · 4 settings</small></span>
+                                    <span class="settings-shelf__contents"><span>relations drawn</span><span>trace</span></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="metacognitiveStance:overflow;developmentalIndicators:on;semanticDensity:rich;operationalVisibility:on;overflowMode:generous" type="button">
+                                    <span class="settings-shelf__label"><b>Overflow</b><small aria-hidden="true">kit · 5 settings</small></span>
+                                    <span class="settings-shelf__contents"><span>dense traces</span><span>everything on</span></span>
+                                </button>
+                            </li>
+                        </ul>
+                        <spw-include src="scripts-off-tuning"></spw-include>
+                    </section>
+
+                    <section class="settings-shelf__aisle" id="aisle-writing" aria-labelledby="aisle-writing-tag">
+                        <h3 class="settings-shelf__tag" id="aisle-writing-tag">Writing <span>the work this surface supports</span></h3>
+                        <ul class="settings-shelf__row">
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="authorMode:draft" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">~</span>
+                                    <span class="settings-shelf__label"><b>Draft</b><small>author mode</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="authorMode:revise" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">~</span>
+                                    <span class="settings-shelf__label"><b>Revise</b><small>author mode</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="authorMode:polish" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">~</span>
+                                    <span class="settings-shelf__label"><b>Polish</b><small>author mode</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="authorMode:publish" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">!</span>
+                                    <span class="settings-shelf__label"><b>Publish</b><small>author mode</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="authorMode:archive" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">~</span>
+                                    <span class="settings-shelf__label"><b>Archive</b><small>author mode</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="draft" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">&amp;</span>
+                                    <span class="settings-shelf__label"><b>Draft comfortably</b><small aria-hidden="true">~draft_comfortably</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="revise" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">&amp;</span>
+                                    <span class="settings-shelf__label"><b>Revise with notes</b><small aria-hidden="true">~revise_with_annotations</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-settings-recipe="publish" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">&amp;</span>
+                                    <span class="settings-shelf__label"><b>Prepare for readers</b><small aria-hidden="true">!prepare[for_readers]</small></span>
+                                </button>
+                            </li>
+                        </ul>
+                        <spw-include src="scripts-off-tuning"></spw-include>
+                    </section>
+
+                    <section class="settings-shelf__aisle" id="aisle-motion" aria-labelledby="aisle-motion-tag">
+                        <h3 class="settings-shelf__tag" id="aisle-motion-tag">Motion <span>how much the page moves and remembers</span></h3>
+                        <ul class="settings-shelf__row">
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="enhancementLevel:minimal" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">·</span>
+                                    <span class="settings-shelf__label"><b>Still</b><small>flourish minimal</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="enhancementLevel:balanced" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">∿</span>
+                                    <span class="settings-shelf__label"><b>Breathing</b><small>flourish balanced</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="enhancementLevel:rich" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">≋</span>
+                                    <span class="settings-shelf__label"><b>Lively</b><small>flourish rich</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="wonderMemory:off" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">○</span>
+                                    <span class="settings-shelf__label"><b>Forget</b><small>no wonder memory</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="wonderMemory:nearby" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">◐</span>
+                                    <span class="settings-shelf__label"><b>Nearby</b><small>remember this page</small></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="settings-shelf__box" data-site-setting-set="wonderMemory:sitewide" type="button">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">●</span>
+                                    <span class="settings-shelf__label"><b>Everywhere</b><small>remember across pages</small></span>
+                                </button>
+                            </li>
+                        </ul>
+                        <spw-include src="scripts-off-tuning"></spw-include>
+                    </section>
+
+                    <section class="settings-shelf__aisle" id="reader-builder-modes" aria-labelledby="reader-builder-modes-tag">
+                        <h3 class="settings-shelf__tag" id="reader-builder-modes-tag">Views <span>ways to load this page</span></h3>
+                        <ul class="settings-shelf__row">
+                            <li>
+                                <a class="settings-shelf__box" data-site-settings-query-mode="reader" href="?view=readable&amp;meaning=readable&amp;interaction=calm">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">?</span>
+                                    <span class="settings-shelf__label"><b>Reader</b><small>calm for browsing</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" data-site-settings-query-mode="builder" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=basic&amp;log=layout-shift&amp;log-level=debug&amp;physics=calm&amp;module-audit=on">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">?</span>
+                                    <span class="settings-shelf__label"><b>Builder</b><small>structure, low theatrics</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" data-site-settings-query-mode="inspect" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=basic&amp;log=site-settings,layout-shift&amp;log-level=debug&amp;module-audit=on&amp;module-visuals=on">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">?</span>
+                                    <span class="settings-shelf__label"><b>Inspector</b><small>debug chrome and module audit</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" data-site-settings-query-mode="lab" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=verbose&amp;log=site-settings,layout-shift&amp;log-level=debug&amp;physics=screenshot&amp;palette=craft&amp;reflow=interaction&amp;module-audit=on&amp;module-visuals=on&amp;runtime-timing=eager">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">?</span>
+                                    <span class="settings-shelf__label"><b>Lab</b><small>screenshots, QA, comparison</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="?runtime-timing=normal">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">⧗</span>
+                                    <span class="settings-shelf__label"><b>Normal load</b><small>the default timing</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="?runtime-timing=eager&amp;module-visuals=on">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">⧗</span>
+                                    <span class="settings-shelf__label"><b>Eager load</b><small>everything now, with visuals</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="?runtime-timing=quiet">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">⧗</span>
+                                    <span class="settings-shelf__label"><b>Quiet load</b><small>calm arrival</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="?runtime-timing=defer">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">⧗</span>
+                                    <span class="settings-shelf__label"><b>Deferred load</b><small>non-critical later</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" data-site-settings-query-mode="inspect" href="?view=inspect&amp;meaning=inspect&amp;module-audit=on&amp;module-visuals=on">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">⧗</span>
+                                    <span class="settings-shelf__label"><b>Inspect this load</b><small>audit and visuals</small></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="settings-shelf__aisle" id="aisle-instruments" aria-labelledby="aisle-instruments-tag">
+                        <h3 class="settings-shelf__tag" id="aisle-instruments-tag">Instruments <span>tools that measure this page</span></h3>
+                        <ul class="settings-shelf__row">
+                            <li>
+                                <a class="settings-shelf__box" href="#typography-measurement-preview">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">¶</span>
+                                    <span class="settings-shelf__label"><b>Measure a line</b><small>line count, height, wrap</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="#token-navigator">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">$</span>
+                                    <span class="settings-shelf__label"><b>Token navigator</b><small>which dial drives what</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="#runtime-map">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">#&gt;</span>
+                                    <span class="settings-shelf__label"><b>Runtime map</b><small>what is running here</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="#query-composer">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">&amp;</span>
+                                    <span class="settings-shelf__label"><b>Build a link</b><small>share these choices</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="#stored-data">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">*</span>
+                                    <span class="settings-shelf__label"><b>Saved data</b><small>what this browser keeps</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="settings-shelf__box" href="#live-interaction-playground">
+                                    <span class="settings-shelf__glyph" aria-hidden="true">~</span>
+                                    <span class="settings-shelf__label"><b>Live tuning</b><small>variants and companions</small></span>
+                                </a>
+                            </li>
+                        </ul>
+                        <p class="settings-shelf__note" data-spw-textual-role="note">In the console: <code>window.__SPW_SITE__.discoverRuntimeLoad()</code> and <code>window.__SPW_SITE__.discoverRuntimeResources()</code>.</p>
+                    </section>
+                </div>
+
+                <aside class="settings-shelf__window" aria-labelledby="settings-shelf-window-title">
+                    <p class="settings-shelf__window-kicker" id="settings-shelf-window-title">wearing now</p>
+                    <div class="settings-shelf__window-page" aria-hidden="true">
+                        <p class="settings-shelf__window-sigil">#&gt;sample_frame <span>{</span></p>
+                        <p class="settings-shelf__window-title">A sentence to read by</p>
+                        <p class="settings-shelf__window-body">Light, type and density change how the same words meet you.</p>
+                        <p class="settings-shelf__window-chips"><span>^lift</span><span>?probe</span><span>~drift</span></p>
+                    </div>
+                    <dl class="settings-shelf__readout">
+                            <div><dt>look</dt><dd data-settings-state="themePack">—</dd></div>
+                            <div><dt>lighting</dt><dd data-settings-state="colorMode">—</dd></div>
+                            <div><dt>type</dt><dd data-settings-state="fontSizeScale">—</dd></div>
+                            <div><dt>flourish</dt><dd data-settings-state="enhancementLevel">—</dd></div>
+                            <div><dt>memory</dt><dd data-settings-state="wonderMemory">—</dd></div>
+                            <div><dt>stance</dt><dd data-settings-state="metacognitiveStance">—</dd></div>
+                            <div><dt>author</dt><dd data-settings-state="authorMode">—</dd></div>
+                            <div><dt>climate</dt><dd data-settings-state="currentDevelopmentalClimate">—</dd></div>
+                    </dl>
+                    <p class="settings-shelf__deviations">differs from the default: <span data-site-deviation-count>0</span></p>
+                    <div aria-live="polite" class="site-deviation-surface" data-site-deviation-list="resettable"></div>
+                    <span aria-live="polite" class="settings-status" data-site-settings-status role="status"></span>
+                </aside>
+            </div>
+
+                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="control-card" id="live-interaction-playground">
+                    <div class="vibe-widget-header">
+                        <p class="vibe-widget-kicker">Live tuning</p>
+                        <h3 class="vibe-widget-title">Play with variants, currents, and nearby companions</h3>
+                    </div>
+                    <p class="vibe-widget-copy">
+                        A small playground for layout feel. Pinch to change type size, tap a card to cycle <strong>component variants</strong>,
+                        and watch how density, posture, wonder, and load timing surface different companion actions.
+                    </p>
+                    <div class="spw-effect-legend spw-effect-legend--settings" aria-label="How to read variant effects">
+                        <button type="button" class="spw-effect-chip spw-effect-chip--lens" data-spw-operator="frame" data-spw-sigil="#>" data-spw-image-lens-capacity="weigh" data-spw-semantic-expression="variant[frame]{weight.density}" data-spw-gesture-contract="tap:cycle-variant" data-companion-action="cycle-variant" aria-label="#> weigh — cycle the primary card through its variants" title="#> weigh"><span class="spw-effect-chip__sigil" aria-hidden="true">#&gt;</span><span class="spw-effect-chip__capacity spw-effect-verb">weigh</span></button>
+                        <button type="button" class="spw-effect-chip spw-effect-chip--lens" data-spw-operator="probe" data-spw-sigil="?" data-spw-image-lens-capacity="bias" data-spw-semantic-expression="variant[probe]{measure.bias}" data-spw-gesture-contract="tap:surface-current" data-companion-action="surface-current" aria-label="? bias — surface the current tuning cluster on the primary card" title="? bias"><span class="spw-effect-chip__sigil" aria-hidden="true">?</span><span class="spw-effect-chip__capacity spw-effect-verb">bias</span></button>
+                        <button type="button" class="spw-effect-chip spw-effect-chip--lens" data-spw-operator="ref" data-spw-sigil="~" data-spw-image-lens-capacity="surface" data-spw-semantic-expression="variant[ref]{companion.actions}" data-spw-gesture-contract="tap:open-companion" data-companion-action="open-companion" aria-label="~ surface — move focus to the primary card's companion actions" title="~ surface"><span class="spw-effect-chip__sigil" aria-hidden="true">~</span><span class="spw-effect-chip__capacity spw-effect-verb">surface</span></button>
+                    </div>
+
+                    <!-- Mini playground using real component patterns -->
+                    <div class="vibe-widget-actions" style="display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));" data-spw-feature="tuning-playground">
+                        <div class="frame-card" data-spw-component-variant="primary" data-spw-semantic-expression="tuning:primary" style="padding: 0.6rem;">
+                            <strong>Primary variant</strong>
+                            <p style="font-size: 0.9em; margin: 0.3rem 0 0;">Tap to cycle how this card presents itself. Extra copy here shows how nearby companion actions appear when the cluster changes.</p>
+                            <div class="card-sub-links" style="margin-top: 0.4rem;">
+                                <a href="#" data-companion-action="cycle-variant">Cycle variant</a>
+                                <a href="#" data-companion-action="surface-current">Surface current</a>
+                            </div>
+                        </div>
+
+                        <div class="frame-card" data-spw-component-variant="reference" data-spw-semantic-expression="tuning:reference" style="padding: 0.6rem;">
+                            <strong>Reference variant</strong>
+                            <p style="font-size: 0.9em; margin: 0.3rem 0 0;">A quieter presentation for supporting detail. Companion links stay low-friction and respond to your current tuning cluster.</p>
+                            <div class="card-sub-links" style="margin-top: 0.4rem;">
+                                <a href="#" data-companion-action="cycle-variant">Cycle variant</a>
+                                <a href="#" data-companion-action="surface-current">Surface current</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vibe-widget-meta">
+                        <span class="spec-pill">Current cluster responds to your tuners + gestures (pinch, tap, density, load posture)</span>
+                        <span class="spec-pill" data-spw-vocabulary-term data-spw-operator="meta">This cluster is a live cognitive instrument — changes here ripple as tropes and can be chained into spells.</span>
+                        <a class="spec-pill" href="/design/" data-spw-operator="ref" data-spw-ingredient-type="design-hub">Explore design hubs →</a>
+                    </div>
+                </article>
+
+                <script type="module">
+                // Tiny progressive playground for the live tuning section.
+                // Demonstrates variant cycling, nearby companion actions, and a taste of "currents" as storytelling.
+                // Real implementation would live in a shared tuning or experiential module.
+                (function initTuningPlayground() {
+                    const playground = document.getElementById('live-interaction-playground');
+                    if (!playground) return;
+
+                    playground.addEventListener('click', (e) => {
+                        const actor = e.target.closest('[data-companion-action]');
+                        const action = actor?.dataset.companionAction;
+                        // Legend chips sit outside the cards and act on the primary card,
+                        // so tap:cycle-variant / surface-current / open-companion land
+                        // where the chip says they will instead of on nothing.
+                        const card = e.target.closest('.frame-card') || (actor ? playground.querySelector('.frame-card') : null);
+
+                        if (!card || !action) return;
+                        if (actor.tagName === 'A') e.preventDefault();
+
+                        if (action === 'open-companion') {
+                            card.querySelector('[data-companion-action]')?.focus();
+                        }
+
+                        if (action === 'cycle-variant') {
+                            const variants = ['primary', 'reference', 'prompt', 'ambient'];
+                            const current = card.dataset.spwComponentVariant || 'primary';
+                            const next = variants[(variants.indexOf(current) + 1) % variants.length];
+                            card.dataset.spwComponentVariant = next;
+                            card.dataset.spwSemanticExpression = `tuning:${next}`;
+                        }
+
+                        if (action === 'surface-current') {
+                            // Simulate runtime "current" response as lightweight storytelling mechanic.
+                            // In a fuller system this would come from a currents composer reacting to clusters.
+                            const currentNote = document.createElement('div');
+                            currentNote.className = 'spw-narrative-drawer';
+                            currentNote.style.cssText = 'margin-top:0.4rem; font-size:0.8em; opacity:0.85;';
+                            currentNote.textContent = `Current cluster: ${document.documentElement.dataset.spwSemanticDensity || 'balanced'} + ${document.documentElement.dataset.spwLoadPosture || 'normal'} + gesture`;
+                            card.appendChild(currentNote);
+                            setTimeout(() => currentNote.remove(), 2400);
+                        }
+                    });
+
+                    // Bonus: make the playground itself respond to global tuners (pinch, density, load posture)
+                    // by lightly modulating its own "presence" — a micro storytelling response.
+                    const observer = new MutationObserver(() => {
+                        const posture = document.documentElement.dataset.spwLoadPosture;
+                        if (posture === 'quiet') {
+                            playground.style.opacity = '0.85';
+                        } else {
+                            playground.style.opacity = '';
+                        }
+                    });
+                    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-spw-load-posture', 'data-spw-semantic-density'] });
+                })();
+                </script>
+        </section>
+
+        <section
+            class="spw-frame" data-spw-kind="frame"
+            data-spw-affordance="read"
+            data-spw-category-family="register"
+            data-spw-collectability="medium"
+            data-spw-consequence="memory"
+            data-spw-context="settings"
+            data-spw-form="brace"
+            data-spw-form-options="brace,block"
+            data-spw-inspect="runtime_preferences"
+            data-spw-inspect-fields="authorMode,currentDevelopmentalClimate,colorMode,themePack,paletteResonance,baseMetamaterial,componentDensity,operatorSaturation,grainIntensity,animationIntensity,wonderMemory,narrativeMode,rewardDisplay,imageProvenance,busDiagnostics"
+            data-spw-kind="frame"
+            data-spw-liminality="threshold"
+            data-spw-region="preferences"
+            data-spw-pack="fill"
+            data-spw-locality="medium"
+            data-spw-meaning="runtime preference controls"
+            data-spw-promptability="ambient"
+            data-spw-role="settings"
+            data-spw-seed="page_settings_settings__runtime_preferences"
+            data-spw-wonder="comparison constraint locality"
+            id="runtime-preferences"
+        >
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#runtime-preferences" data-spw-operator="integration">^"runtime_preferences"{</a>
+                <h2>Tune the Site</h2>
+            </header>
+
+            <p data-spw-textual-role="note">
+                Use this register when the shelf above is not enough. The categories move from writing task and
+                attention posture into appearance, reading comfort, accessibility, semantic detail, and diagnostics.
+                Many pages also carry compact contextual versions of these controls placed directly next to the content they affect (see design/components and topics pages for live specimens).
+            </p>
+
             <aside
                 class="spw-tuning-vocabulary"
                 aria-label="Tuning vocabulary"
@@ -132,7 +752,7 @@
                 data-spw-semantic-expression="settings[tune]{vocabulary.presentation-content}"
             >
                 <p class="vibe-widget-kicker">Tuning vocabulary</p>
-                <p class="frame-note">
+                <p data-spw-textual-role="note">
                     The site is material you can tune. The words stay put, but light, density, contrast, and rhythm change how they meet you. Think like a baker or potter for a minute: the same substrate behaves differently when moisture, pressure, timing, grain, or tool marks change. A button is still a button. It just may arrive wearing better shoes.
                 </p>
                 <div class="spw-tuning-vocabulary__grid">
@@ -213,408 +833,6 @@
                     Open <strong>Weather</strong> in the header for theme chips, resonance swatches, and depth guard cycles — or use <strong>Reveal tuners</strong> to find embedded dials on any route. Set vocabulary to <em>Field</em> or <em>Rich</em> for ambient slot labels and gesture hints; turn on cognitive handles for full anatomy rails. See <a href="/design/slots/">slot anatomy</a> and <a href="/design/palettes/">palette depth</a>.
                 </p>
             </aside>
-
-            <nav
-                aria-label="Settings sections"
-                class="settings-hero-actions"
-                data-spw-feature="settings-section-index"
-            >
-                <a class="operator-chip" href="#presets">presets</a>
-                <a class="operator-chip" href="#reader-builder-modes">viewing modes</a>
-                <a class="operator-chip" href="#author-workflow-settings">workflow</a>
-                <a class="operator-chip" href="#climate-settings">climate</a>
-                <a class="operator-chip" href="#attention-posture-settings">attention posture</a>
-                <a class="operator-chip" href="#runtime-preferences">preferences</a>
-                <a class="operator-chip" href="#applied-state">runtime state</a>
-                <a class="operator-chip" href="#feature-scopes">feature scopes</a>
-                <a class="operator-chip" href="#partial-theatrics-lab">partial lab</a>
-                <a class="operator-chip" href="#designer-conversation-settings">designer conversation</a>
-                <a class="operator-chip" href="#settings-notes">notes + resets</a>
-                <a class="operator-chip" href="#stored-data">saved data</a>
-                <a class="operator-chip" href="/privacy/">privacy + local state</a>
-                <a class="operator-chip" href="#runtime-map">runtime map</a>
-            </nav>
-            <div class="spw-reason-strip" aria-label="Settings reasons">
-                <div>
-                    <strong>Use this page</strong>
-                    <p>to shift comfort, workflow, and semantic visibility without changing the public shape of the site.</p>
-                </div>
-                <div>
-                    <strong>Best for</strong>
-                    <p>quick tuning first, deeper inspection later.</p>
-                </div>
-                <div>
-                    <strong>Leave with</strong>
-                    <p>a calmer or richer surface, readable local state, and clearer reset paths.</p>
-                </div>
-            </div>
-        </section>
-
-        <section
-            class="site-frame"
-            data-site-settings-scope
-            data-spw-affordance="tune"
-            data-spw-category-family="register"
-            data-spw-collectability="medium"
-            data-spw-consequence="state"
-            data-spw-context="settings"
-            data-spw-kind="frame"
-            data-spw-liminality="entry"
-            data-spw-locality="medium"
-            data-spw-promptability="ambient"
-            data-spw-role="control"
-            data-spw-seed="page_settings_settings__presets"
-            data-spw-wonder="comparison constraint locality"
-            id="presets"
-        >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#presets">^"quick_start"{</a>
-                <h2>Quick Start</h2>
-            </header>
-
-            <p class="frame-note">
-                These are the fastest useful controls. Choose a preset for an immediate baseline, then set author workflow,
-                climate, reading comfort, or appearance before opening the deeper registers below.
-            </p>
-
-            <div class="vibe-widget-grid settings-quickstart-grid" data-spw-box-model="choice-field" data-spw-composition-flow="grid" data-spw-feature="settings-quickstart">
-                <article class="vibe-widget vibe-widget--feature" data-site-settings-panel data-spw-box-model="control-card">
-                    <div class="vibe-widget-header" data-spw-slot="header">
-                        <p class="vibe-widget-kicker">Quick presets</p>
-                        <h3 class="vibe-widget-title">Choose a whole-site starting point</h3>
-                    </div>
-                    <p class="vibe-widget-copy" data-spw-slot="body" data-spw-interaction="tap">
-                        Presets apply coherent baselines so uncurious visitors get an immediate, useful surface while active learners and playful wanderers have clear starting points to explore or tune. You can still refine every setting afterward. Tap or click a preset to feel the difference instantly across desktop, tablet, or phone.
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;opacity:.6;margin-left:.3em;" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
-                    </p>
-                    <div class="settings-presets" data-settings-presets data-spw-feature="presets-as-ingredients">
-                        <button class="settings-preset-btn" data-preset="hearth" type="button" data-spw-ingredient-type="climate-base">
-                            <strong>Hearth</strong>
-                            <span>Quiet defaults. Draft-friendly, minimal enhancement, low grain, and stable orientation.</span>
-                        </button>
-                        <button class="settings-preset-btn" data-preset="loom" type="button" data-spw-ingredient-type="semantic-weave">
-                            <strong>Loom</strong>
-                            <span>Richer semantic weave. Revision-friendly, active handles, richer density, and adaptive infospace.</span>
-                        </button>
-                        <button class="settings-preset-btn" data-preset="workshop" type="button" data-spw-ingredient-type="inspection-layer">
-                            <strong>Workshop</strong>
-                            <span>Developer-facing inspection. Expanded console, metadata visibility, and implementation focus.</span>
-                        </button>
-                        <button class="settings-preset-btn" data-preset="access" type="button" data-spw-ingredient-type="accessibility-base">
-                            <strong>Access</strong>
-                            <span>High contrast, reduced motion, larger type, looser spacing, and stronger guidance cues.</span>
-                        </button>
-                        <button class="settings-preset-btn" data-preset="contemplative-hearth" type="button" data-spw-ingredient-type="relational-attention">
-                            <strong>Contemplative Hearth</strong>
-                            <span>Quiet reading, breath-led self relation, witness-local context, and stewardship as the wider horizon.</span>
-                        </button>
-                    </div>
-                    <span aria-live="polite" class="settings-status vibe-widget-status" data-site-settings-status role="status"></span>
-                </article>
-
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="control-card" id="reader-builder-modes">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Bespoke modes</p>
-                        <h3 class="vibe-widget-title">Choose a reader, builder, or inspector posture</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        Each mode is a named way to load the site. <strong>Reader</strong> stays calm for browsing.
-                        <strong>Builder</strong> exposes structure with low theatrics. <strong>Inspector</strong> adds debug chrome and module audit.
-                        <strong>Lab</strong> pushes further for screenshots, QA, and comparison.
-                    </p>
-                    <div aria-label="Audience and inspection modes" class="vibe-widget-actions" role="group">
-                        <a class="operator-chip" data-site-settings-query-mode="reader" href="?view=readable&amp;meaning=readable&amp;interaction=calm">Reader view</a>
-                        <a class="operator-chip" data-site-settings-query-mode="builder" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=basic&amp;log=layout-shift&amp;log-level=debug&amp;physics=calm&amp;module-audit=on">Builder view</a>
-                        <a class="operator-chip" data-site-settings-query-mode="inspect" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=basic&amp;log=site-settings,layout-shift&amp;log-level=debug&amp;module-audit=on&amp;module-visuals=on">Inspector view</a>
-                        <a class="operator-chip" data-site-settings-query-mode="lab" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=verbose&amp;log=site-settings,layout-shift&amp;log-level=debug&amp;physics=screenshot&amp;palette=craft&amp;reflow=interaction&amp;module-audit=on&amp;module-visuals=on&amp;runtime-timing=eager">Lab view</a>
-                    </div>
-                </article>
-
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="control-card">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Author workflow</p>
-                        <h3 class="vibe-widget-title">Choose what kind of writing work this surface should support</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        Author workflow is separate from climate. Draft, revise, polish, publish, and archive describe the writer’s
-                        task; climate describes the attention posture around that task.
-                    </p>
-                    <div aria-label="Author workflow variants" class="vibe-widget-actions" role="group">
-                        <button class="operator-chip" data-site-setting-set="authorMode:draft" type="button">Draft</button>
-                        <button class="operator-chip" data-site-setting-set="authorMode:revise" type="button">Revise</button>
-                        <button class="operator-chip" data-site-setting-set="authorMode:polish" type="button">Polish</button>
-                        <button class="operator-chip" data-site-setting-set="authorMode:publish" type="button">Publish</button>
-                        <button class="operator-chip" data-site-setting-set="authorMode:archive" type="button">Archive</button>
-                    </div>
-                    <div class="vibe-widget-meta">
-              <span class="spec-pill">author mode:
-                <span class="vibe-widget-state" data-settings-state="authorMode">draft</span>
-              </span>
-                        <span class="spec-pill" data-spw-vocabulary-term data-spw-operator="stream" title="This combination can be primed into cauldron or saved as a personal spell">primable as spell</span>
-                    </div>
-                </article>
-
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="control-card">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Writing recipes</p>
-                        <h3 class="vibe-widget-title">Use task-first bundles</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        These recipes combine author workflow, climate, reading mode, and semantic visibility into common writing states.
-                        Each is a ready-to-cast bundle — tap one and it can be primed directly into your cauldron or saved as a personal spell for later resonance.
-                    </p>
-                    <div aria-label="Author writing recipes" class="vibe-widget-actions" role="group">
-                        <button class="operator-chip" data-site-settings-recipe="draft" type="button">Draft comfortably</button>
-                        <button class="operator-chip" data-site-settings-recipe="revise" type="button">Revise with annotations</button>
-                        <button class="operator-chip" data-site-settings-recipe="publish" type="button">Prepare for readers</button>
-                    </div>
-                </article>
-
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="control-card" data-spw-role="practice" data-spw-promptability="visible" data-spw-semantic-expression="posture[settings]{select.salience}">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Perspective posture</p>
-                        <h3 class="vibe-widget-title">Choose what should become salient</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        Choose what the page should emphasize while you work. <strong>Witness</strong> keeps anchors quiet.
-                        <strong>Composer</strong> foregrounds artifacts and actions. <strong>Explorer</strong> raises routes and prompts.
-                        <strong>Integrator</strong> favors relations between regions. <strong>Overflow</strong> exposes dense semantic traces.
-                        Turn developmental indicators on when you want to see the shift happen on the page.
-                    </p>
-                    <div aria-label="Metacognitive stances" class="vibe-widget-actions" role="group">
-                        <button class="operator-chip" data-site-setting-set="metacognitiveStance:witness;developmentalIndicators:on;operationalVisibility:off" type="button">Witness</button>
-                        <button class="operator-chip" data-site-setting-set="metacognitiveStance:composer;developmentalIndicators:on;operationalVisibility:on;processAttention:compose" type="button">Composer</button>
-                        <button class="operator-chip" data-site-setting-set="metacognitiveStance:explorer;developmentalIndicators:on;wonderMemory:sitewide;processAttention:scan" type="button">Explorer</button>
-                        <button class="operator-chip" data-site-setting-set="metacognitiveStance:integrator;developmentalIndicators:on;relationalVisualization:on;processAttention:trace" type="button">Integrator</button>
-                        <button class="operator-chip" data-site-setting-set="metacognitiveStance:overflow;developmentalIndicators:on;semanticDensity:rich;operationalVisibility:on;overflowMode:generous" type="button">Overflow</button>
-                    </div>
-                    <div class="vibe-widget-meta">
-                        <span class="spec-pill" data-spw-vocabulary-term data-spw-operator="meta">Current stance:
-                            <span class="vibe-widget-state" data-settings-state="metacognitiveStance">witness</span>
-                        </span>
-                        <a class="operator-chip" href="#climate-settings" data-spw-operator="ref">~state links</a>
-                        <a class="operator-chip" href="/play/rpg-wednesday/#story-trope-forge" data-spw-operator="probe">?story posture</a>
-                    </div>
-                </article>
-
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="control-card" id="runtime-load-timing">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Runtime load</p>
-                        <h3 class="vibe-widget-title">Control when and how modules discover and activate</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        The runtime exposes timing policy (normal / eager / defer / quiet / manual), per-module overrides,
-                        and resource readiness. Use these to change targeting, discovery feel, and whether route modules should
-                        be prefetched, cached, or deferred for the current connection and offline posture.
-                    </p>
-                    <div aria-label="Load timing postures" class="vibe-widget-actions" role="group">
-                        <a class="operator-chip" href="?runtime-timing=normal">Normal load</a>
-                        <a class="operator-chip" href="?runtime-timing=eager&amp;module-visuals=on">Eager + visuals</a>
-                        <a class="operator-chip" href="?runtime-timing=quiet">Quiet / calm load</a>
-                        <a class="operator-chip" href="?runtime-timing=defer">Defer non-critical</a>
-                        <a class="operator-chip" href="?view=inspect&amp;meaning=inspect&amp;module-audit=on&amp;module-visuals=on" data-site-settings-query-mode="inspect">Inspect current load</a>
-                    </div>
-                    <div class="vibe-widget-meta">
-                        <span class="spec-pill">Try <code>window.__SPW_SITE__.discoverRuntimeLoad()</code> in console</span>
-                        <span class="spec-pill">Try <code>window.__SPW_SITE__.discoverRuntimeResources()</code> in console</span>
-                    </div>
-                </article>
-
-                <!-- Live Tuning Playground: makes settings useful for interaction tuning + comparing variants + "digging for extras" while in context -->
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="control-card" id="live-interaction-playground">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Live tuning</p>
-                        <h3 class="vibe-widget-title">Play with variants, currents, and nearby companions</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        A small playground for layout feel. Pinch to change type size, tap a card to cycle <strong>component variants</strong>,
-                        and watch how density, posture, wonder, and load timing surface different companion actions.
-                    </p>
-                    <div class="spw-effect-legend spw-effect-legend--settings" aria-label="How to read variant effects">
-                        <span class="spw-effect-chip spw-effect-chip--lens" data-spw-operator="frame" data-spw-sigil="#>" data-spw-image-lens-capacity="weigh" data-spw-semantic-expression="variant[frame]{weight.density}" data-spw-gesture-contract="tap:cycle-variant" aria-pressed="true" title="#> weigh"><span class="spw-effect-chip__sigil" aria-hidden="true">#&gt;</span><span class="spw-effect-chip__capacity spw-effect-verb">weigh</span></span>
-                        <span class="spw-effect-chip spw-effect-chip--lens" data-spw-operator="probe" data-spw-sigil="?" data-spw-image-lens-capacity="bias" data-spw-semantic-expression="variant[probe]{measure.bias}" data-spw-gesture-contract="tap:surface-current" title="? bias"><span class="spw-effect-chip__sigil" aria-hidden="true">?</span><span class="spw-effect-chip__capacity spw-effect-verb">bias</span></span>
-                        <span class="spw-effect-chip spw-effect-chip--lens" data-spw-operator="ref" data-spw-sigil="~" data-spw-image-lens-capacity="surface" data-spw-semantic-expression="variant[ref]{companion.actions}" data-spw-gesture-contract="tap:open-companion" title="~ surface"><span class="spw-effect-chip__sigil" aria-hidden="true">~</span><span class="spw-effect-chip__capacity spw-effect-verb">surface</span></span>
-                    </div>
-
-                    <!-- Mini playground using real component patterns -->
-                    <div class="vibe-widget-actions" style="display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));" data-spw-feature="tuning-playground">
-                        <div class="frame-card" data-spw-component-variant="primary" data-spw-semantic-expression="tuning:primary" style="padding: 0.6rem;">
-                            <strong>Primary variant</strong>
-                            <p style="font-size: 0.9em; margin: 0.3rem 0 0;">Tap to cycle how this card presents itself. Extra copy here shows how nearby companion actions appear when the cluster changes.</p>
-                            <div class="card-sub-links" style="margin-top: 0.4rem;">
-                                <a href="#" data-companion-action="cycle-variant">Cycle variant</a>
-                                <a href="#" data-companion-action="surface-current">Surface current</a>
-                            </div>
-                        </div>
-
-                        <div class="frame-card" data-spw-component-variant="reference" data-spw-semantic-expression="tuning:reference" style="padding: 0.6rem;">
-                            <strong>Reference variant</strong>
-                            <p style="font-size: 0.9em; margin: 0.3rem 0 0;">A quieter presentation for supporting detail. Companion links stay low-friction and respond to your current tuning cluster.</p>
-                            <div class="card-sub-links" style="margin-top: 0.4rem;">
-                                <a href="#" data-companion-action="cycle-variant">Cycle variant</a>
-                                <a href="#" data-companion-action="surface-current">Surface current</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="vibe-widget-meta">
-                        <span class="spec-pill">Current cluster responds to your tuners + gestures (pinch, tap, density, load posture)</span>
-                        <span class="spec-pill" data-spw-vocabulary-term data-spw-operator="meta">This cluster is a live cognitive instrument — changes here ripple as tropes and can be chained into spells.</span>
-                        <a class="spec-pill" href="/design/" data-spw-operator="ref" data-spw-ingredient-type="design-hub">Explore design hubs →</a>
-                    </div>
-                </article>
-
-                <script type="module">
-                // Tiny progressive playground for the live tuning section.
-                // Demonstrates variant cycling, nearby companion actions, and a taste of "currents" as storytelling.
-                // Real implementation would live in a shared tuning or experiential module.
-                (function initTuningPlayground() {
-                    const playground = document.getElementById('live-interaction-playground');
-                    if (!playground) return;
-
-                    playground.addEventListener('click', (e) => {
-                        const card = e.target.closest('.frame-card');
-                        const action = e.target.closest('[data-companion-action]')?.dataset.companionAction;
-
-                        if (!card) return;
-
-                        if (action === 'cycle-variant') {
-                            const variants = ['primary', 'reference', 'prompt', 'ambient'];
-                            const current = card.dataset.spwComponentVariant || 'primary';
-                            const next = variants[(variants.indexOf(current) + 1) % variants.length];
-                            card.dataset.spwComponentVariant = next;
-                            card.dataset.spwSemanticExpression = `tuning:${next}`;
-                        }
-
-                        if (action === 'surface-current') {
-                            // Simulate runtime "current" response as lightweight storytelling mechanic.
-                            // In a fuller system this would come from a currents composer reacting to clusters.
-                            const currentNote = document.createElement('div');
-                            currentNote.className = 'spw-narrative-drawer';
-                            currentNote.style.cssText = 'margin-top:0.4rem; font-size:0.8em; opacity:0.85;';
-                            currentNote.textContent = `Current cluster: ${document.documentElement.dataset.spwSemanticDensity || 'balanced'} + ${document.documentElement.dataset.spwLoadPosture || 'normal'} + gesture`;
-                            card.appendChild(currentNote);
-                            setTimeout(() => currentNote.remove(), 2400);
-                        }
-                    });
-
-                    // Bonus: make the playground itself respond to global tuners (pinch, density, load posture)
-                    // by lightly modulating its own "presence" — a micro storytelling response.
-                    const observer = new MutationObserver(() => {
-                        const posture = document.documentElement.dataset.spwLoadPosture;
-                        if (posture === 'quiet') {
-                            playground.style.opacity = '0.85';
-                        } else {
-                            playground.style.opacity = '';
-                        }
-                    });
-                    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-spw-load-posture', 'data-spw-semantic-density'] });
-                })();
-                </script>
-
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="control-card">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Common fixes</p>
-                        <h3 class="vibe-widget-title">Apply practical bundles</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        Use these when the site feels too loud, too dense, too difficult to read, or too opaque to inspect.
-                    </p>
-                    <div aria-label="Common settings fixes" class="vibe-widget-actions" role="group">
-                        <button class="operator-chip" data-site-settings-recipe="calm" type="button">Calm the site</button>
-                        <button class="operator-chip" data-site-settings-recipe="readable" type="button">Make reading easier</button>
-                        <button class="operator-chip" data-site-settings-recipe="accessible" type="button">Reduce friction</button>
-                        <button class="operator-chip" data-site-settings-recipe="expressive" type="button">Make it expressive</button>
-                        <button class="operator-chip" data-site-settings-recipe="focus" type="button">Focus the page</button>
-                        <button class="operator-chip" data-site-settings-recipe="developer" type="button">Inspect the system</button>
-                    </div>
-                </article>
-
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="readout-card">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Current state</p>
-                        <h3 class="vibe-widget-title">Read the active state</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        This is the fast feedback loop: the current state should stay legible while you experiment.
-                    </p>
-                    <div class="vibe-widget-meta">
-              <span class="spec-pill">author:
-                <span class="vibe-widget-state" data-settings-state="authorMode">draft</span>
-              </span>
-                        <span class="spec-pill">climate:
-                <span class="vibe-widget-state" data-settings-state="currentDevelopmentalClimate">orient</span>
-              </span>
-                        <span class="spec-pill">mode:
-                <span class="vibe-widget-state" data-settings-state="colorMode">auto</span>
-              </span>
-                        <span class="spec-pill">pack:
-                <span class="vibe-widget-state" data-settings-state="themePack">neutral paper</span>
-              </span>
-                        <span class="spec-pill">memory:
-                <span class="vibe-widget-state" data-settings-state="wonderMemory">nearby</span>
-              </span>
-                        <span class="spec-pill">self:
-                <span class="vibe-widget-state" data-settings-state="attentionSelfRelation">breath</span>
-              </span>
-                        <span class="spec-pill">local:
-                <span class="vibe-widget-state" data-settings-state="attentionLocalRelation">immediate field</span>
-              </span>
-                        <span class="spec-pill">global:
-                <span class="vibe-widget-state" data-settings-state="attentionGlobalRelation">horizon systems</span>
-              </span>
-                    </div>
-                </article>
-
-                <article class="vibe-widget" data-site-settings-panel data-spw-box-model="deviation-card">
-                    <div class="vibe-widget-header">
-                        <p class="vibe-widget-kicker">Deviation register</p>
-                        <h3 class="vibe-widget-title">What differs from the authored default</h3>
-                    </div>
-                    <p class="vibe-widget-copy">
-                        Every setting that deviates from the authored default is listed here and can be reset individually.
-                    </p>
-                    <div class="vibe-widget-meta">
-              <span class="spec-pill">deviations:
-                <span class="vibe-widget-state" data-site-deviation-count>0</span>
-              </span>
-                    </div>
-                    <div aria-live="polite" class="site-deviation-surface" data-site-deviation-list="resettable"></div>
-                </article>
-            </div>
-        </section>
-
-        <section
-            class="site-frame"
-            data-spw-affordance="read"
-            data-spw-category-family="register"
-            data-spw-collectability="medium"
-            data-spw-consequence="memory"
-            data-spw-context="settings"
-            data-spw-form="brace"
-            data-spw-form-options="brace,block"
-            data-spw-inspect="runtime_preferences"
-            data-spw-inspect-fields="authorMode,currentDevelopmentalClimate,colorMode,themePack,paletteResonance,baseMetamaterial,baseAffordance,componentDensity,operatorSaturation,grainIntensity,animationIntensity,wonderMemory,narrativeMode,rewardDisplay,busDiagnostics"
-            data-spw-kind="frame"
-            data-spw-liminality="entry"
-            data-spw-locality="medium"
-            data-spw-meaning="runtime preference controls"
-            data-spw-promptability="ambient"
-            data-spw-role="settings"
-            data-spw-seed="page_settings_settings__runtime_preferences"
-            data-spw-wonder="comparison constraint locality"
-            id="runtime-preferences"
-        >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#runtime-preferences">^"runtime_preferences"{</a>
-                <h2>Tune the Site</h2>
-            </header>
-
-            <p class="frame-note">
-                Use this register when the quick-start cards are not enough. The categories move from writing task and
-                attention posture into appearance, reading comfort, accessibility, semantic detail, and diagnostics.
-                Many pages also carry compact contextual versions of these controls placed directly next to the content they affect (see design/components and topics pages for live specimens).
-            </p>
 
             <div class="settings-shortcuts" data-spw-box-model="route-choice-field" data-spw-composition-flow="grid" data-spw-feature="settings-shortcuts">
                 <a class="settings-shortcut-card" href="#author-workflow-settings">
@@ -728,7 +946,7 @@
             <form class="settings-form" data-site-settings-form data-spw-box-model="settings-instrument" data-spw-composition-flow="stack" data-spw-feature="settings-runtime-form">
                 <details class="settings-category" data-spw-box-model="settings-fold" id="author-workflow-settings" open>
                     <summary class="settings-category-header">Author Workflow</summary>
-                    <p class="frame-note">
+                    <p data-spw-textual-role="note">
                         Author workflow answers: what is the writer doing? It changes author-facing tokens such as annotation
                         strength, margin presence, thread density, draft privacy, and publication readiness. It should not replace
                         developmental climate.
@@ -782,9 +1000,9 @@
                         <fieldset class="settings-fieldset">
                             <legend>Task bundles</legend>
                             <div class="vibe-widget-actions" role="group" aria-label="Author workflow recipes">
-                                <button class="operator-chip" data-site-settings-recipe="draft" type="button">Draft comfortably</button>
-                                <button class="operator-chip" data-site-settings-recipe="revise" type="button">Revise with annotations</button>
-                                <button class="operator-chip" data-site-settings-recipe="publish" type="button">Prepare for readers</button>
+                                <button class="spw-chip" data-spw-handle="true" data-site-settings-recipe="draft" type="button" data-spw-operator="potential" data-spw-action="explore">~draft_comfortably</button>
+                                <button class="spw-chip" data-spw-handle="true" data-site-settings-recipe="revise" type="button" data-spw-operator="potential" data-spw-action="explore">~revise_with_annotations</button>
+                                <button class="spw-chip" data-spw-handle="true" data-site-settings-recipe="publish" type="button" data-spw-operator="action" data-spw-action="explore">!prepare[for_readers]</button>
                             </div>
                             <p class="settings-option-hint">
                                 These apply multiple settings at once while keeping the full form editable.
@@ -795,10 +1013,10 @@
 
                 <details class="settings-category" data-spw-box-model="settings-fold" id="climate-settings">
                     <summary class="settings-category-header">Developmental Climate</summary>
-                    <p class="frame-note">
+                    <p data-spw-textual-role="note">
                         Developmental climate answers: what kind of attention is this surface inviting? It should behave like
                         editorial weather: hints, seams, annotations, connections, and offering cues rather than a full-page theme.
-                        Curriculum surfaces (see <a class="operator-chip" href="/curriculum/" data-spw-operator="frame">#&gt;curriculum</a>) use climate + Learning Mode presets as first-class equity buffers (vocabulary density, grain, spacing, visual richness) so the same economic-analogy modules work for K-12 visual learners through corporate risk framing.
+                        Curriculum surfaces (see <a class="spw-chip" data-spw-handle="true" href="/curriculum/" data-spw-operator="frame" data-spw-action="address">#&gt;curriculum</a>) use climate + Learning Mode presets as first-class equity buffers (vocabulary density, grain, spacing, visual richness) so the same economic-analogy modules work for K-12 visual learners through corporate risk framing.
                     </p>
 
                     <div class="settings-grid">
@@ -887,26 +1105,6 @@
                         </fieldset>
 
                         <fieldset class="settings-fieldset">
-                            <legend>Depth indicators</legend>
-
-                            <label class="settings-option">
-                                <input checked name="depthIndicators" type="radio" value="off" />
-                                <span class="settings-option-copy">
-                    <strong>Off</strong>
-                    <span>Keep projection depth implicit.</span>
-                  </span>
-                            </label>
-
-                            <label class="settings-option">
-                                <input name="depthIndicators" type="radio" value="on" />
-                                <span class="settings-option-copy">
-                    <strong>On</strong>
-                    <span>Expose depth and projection hints where supported.</span>
-                  </span>
-                            </label>
-                        </fieldset>
-
-                        <fieldset class="settings-fieldset">
                             <legend>Operational visibility</legend>
                             <p class="settings-option-hint">Lightweight surface for the new contracts: operator projections, subjective/objective measures, and priming state.</p>
                             <label class="settings-option">
@@ -923,14 +1121,14 @@
                                     <span>Surface measure kinds, active operator projections, and primeable handles more visibly across the site.</span>
                   </span>
                             </label>
-                            <p class="settings-option-hint">This is a progressive layer — the contracts (see <a class="operator-chip" href="/curriculum/" data-spw-operator="frame">#&gt;curriculum</a> and the operator atlas) work either way.</p>
+                            <p class="settings-option-hint">This is a progressive layer — the contracts (see <a class="spw-chip" data-spw-handle="true" href="/curriculum/" data-spw-operator="frame" data-spw-action="address">#&gt;curriculum</a> and the operator atlas) work either way.</p>
                         </fieldset>
                     </div>
                 </details>
 
                 <details class="settings-category" data-spw-box-model="settings-fold" id="attention-posture-settings" open>
                     <summary class="settings-category-header">Attention Posture</summary>
-                    <p class="frame-note">
+                    <p data-spw-textual-role="note">
                         Attention posture answers: what relation is being stabilized? These dimensions make meditation practical
                         without making the site clinical: self relation, local context, and global horizon become settings that
                         media surfaces can read, copy, and reuse.
@@ -989,9 +1187,71 @@
                                 storyboard, lyric, curriculum, and visual work.
                             </p>
                             <div class="vibe-widget-actions" role="group" aria-label="Attention posture presets">
-                                <button class="operator-chip" data-preset="contemplative-hearth" type="button">Contemplative Hearth</button>
-                                <a class="operator-chip" href="/play/#media-cauldron" data-spw-operator="ref">~media cauldron</a>
+                                <button class="spw-chip" data-spw-handle="true" data-preset="contemplative-hearth" type="button" data-spw-operator="potential" data-spw-action="explore">~contemplative_hearth</button>
+                                <a class="spw-chip" data-spw-handle="true" href="/play/#media-cauldron" data-spw-operator="potential" data-spw-action="explore">~media_cauldron</a>
                             </div>
+                        </fieldset>
+
+                        <fieldset class="settings-fieldset" data-spw-feature="process-attention">
+                            <legend>Attentional arc &amp; timing cadence</legend>
+                            <label class="settings-option" for="process-attention-select">
+                                <span class="settings-option-copy">
+                                    <strong>Process attention</strong>
+                                    <span>Tunes slot reveal delay, hover dwell patience, and magnetic kin pull across frames.</span>
+                                </span>
+                            </label>
+                            <select id="process-attention-select" name="processAttention">
+                                <option value="breath">Breath — unhurried (1.32× cadence, soft tether)</option>
+                                <option value="scan">Scan — brisk orientation (0.72× cadence)</option>
+                                <option value="trace">Trace — follow kin (1.04× cadence, high magnetism)</option>
+                                <option value="compose">Compose — ready synthesis (0.88× cadence)</option>
+                            </select>
+                        </fieldset>
+
+                        <fieldset class="settings-fieldset" data-spw-feature="metacognitive-stance">
+                            <legend>Machine empathy stance</legend>
+                            <label class="settings-option" for="metacognitive-stance-select">
+                                <span class="settings-option-copy">
+                                    <strong>Reader stance</strong>
+                                    <span>Decides which handles step forward subtly and how much timing grace the interface grants.</span>
+                                </span>
+                            </label>
+                            <select id="metacognitive-stance-select" name="metacognitiveStance">
+                                <option value="witness">Witness — calm background + 28% extra hover grace</option>
+                                <option value="composer">Composer — action handles &amp; controls step forward</option>
+                                <option value="explorer">Explorer — probes &amp; wonder paths step forward</option>
+                                <option value="integrator">Integrator — expressions &amp; register panels align</option>
+                                <option value="overflow">Overflow — generous semantic connections &amp; traces</option>
+                            </select>
+                        </fieldset>
+
+                        <fieldset class="settings-fieldset" data-spw-feature="spw-disposition-combinatorics">
+                            <legend>Machine empathy &amp; Spw disposition exchange</legend>
+                            <p class="settings-option-hint">
+                                <strong data-settings-empathy-title>@witness(breath) · responsive</strong> —
+                                <span data-settings-empathy-summary>Keeps background calm and yields extra dwell grace.</span>
+                            </p>
+                            <p class="settings-option-hint">
+                                Active Spw configuration: <code data-settings-spw-line>@witness(breath)[neutral-paper.auto]{draft+orient|reading.soft}&lt;nearby.field&gt;</code>
+                            </p>
+                            <p class="settings-option-hint">
+                                Precipitated wonder line: <code data-settings-wonder-line>?[comparison+constraint+locality]{/settings/|draft+orient}&lt;@witness(breath){nearby}&gt;</code>
+                            </p>
+                            <label class="settings-option" for="settings-spw-cast-input">
+                                <span class="settings-option-copy">
+                                    <strong>Cast a Spw expression</strong>
+                                    <span>Paste a disposition shared from another route or ecosystem site (e.g. <code>@composer(trace)[banked-ember.dark]{polish+weave}&lt;sitewide.choral&gt;</code>).</span>
+                                </span>
+                            </label>
+                            <input id="settings-spw-cast-input" data-settings-spw-input type="text" placeholder="@composer(trace)[oxide-ledger.light]{revise+weave}" />
+                            <div class="vibe-widget-actions" role="group" aria-label="Spw disposition actions">
+                                <button class="spw-chip" type="button" data-settings-spw-action="cast-spw" data-spw-operator="action">!cast_spw</button>
+                                <button class="spw-chip" type="button" data-settings-spw-action="copy-spw" data-spw-operator="integration">^copy_spw</button>
+                                <button class="spw-chip" type="button" data-settings-spw-action="copy-spw-url" data-spw-operator="ref">~copy_link</button>
+                                <button class="spw-chip" type="button" data-settings-spw-action="copy-wonder" data-spw-operator="probe">?copy_wonder</button>
+                                <a class="spw-chip" href="/tools/spw-parser/" data-settings-spw-parser-link data-spw-operator="surface">&gt;open_in_parser</a>
+                            </div>
+                            <span aria-live="polite" class="settings-status" data-settings-spw-status role="status"></span>
                         </fieldset>
                     </div>
                 </details>
@@ -1019,48 +1279,55 @@
                             </label>
                         </fieldset>
 
-                        <fieldset class="settings-fieldset">
-                            <legend>Theme pack</legend>
+                        <fieldset class="settings-fieldset" data-spw-feature="theme-pack-selector">
+                            <legend>Theme pack &amp; contrast character</legend>
                             <label class="settings-option">
                                 <input checked name="themePack" type="radio" value="neutral-paper" />
                                 <span class="settings-option-copy">
                     <strong>Neutral paper</strong>
-                    <span>Calm default paper and operator balance.</span>
+                    <span>Warm editorial parchment with soft slate charcoal contrast (~11:1).</span>
                   </span>
                             </label>
                             <label class="settings-option">
                                 <input name="themePack" type="radio" value="oxide-ledger" />
                                 <span class="settings-option-copy">
                     <strong>Oxide ledger</strong>
-                    <span>Warmer copper, moss, and ledger-like contrast.</span>
+                    <span>Botanical sage and mint ground with oxidized copper &amp; malachite ink.</span>
                   </span>
                             </label>
                             <label class="settings-option">
                                 <input name="themePack" type="radio" value="electric-studio" />
                                 <span class="settings-option-copy">
                     <strong>Electric studio</strong>
-                    <span>Signal blues, bright cyan, and charged violet.</span>
+                    <span>Signal cobalt, crisp cyan radiance, and charged royal violet accents.</span>
                   </span>
                             </label>
                             <label class="settings-option">
                                 <input name="themePack" type="radio" value="ritual-vellum" />
                                 <span class="settings-option-copy">
                     <strong>Ritual vellum</strong>
-                    <span>Vellum paper, plum resonance, and brass accents.</span>
+                    <span>Antique ceremonial vellum with deep plum-wine ink and burnished brass.</span>
                   </span>
                             </label>
                             <label class="settings-option">
                                 <input name="themePack" type="radio" value="copper-brace" />
                                 <span class="settings-option-copy">
                     <strong>Copper brace</strong>
-                    <span>Forged warmth with teal brace edges.</span>
+                    <span>Forged terracotta warmth with roasted sienna and oxidized teal seams.</span>
                   </span>
                             </label>
                             <label class="settings-option">
                                 <input name="themePack" type="radio" value="glass-console" />
                                 <span class="settings-option-copy">
                     <strong>Glass console</strong>
-                    <span>Icy panels, cool shell chrome, and console depth.</span>
+                    <span>Frosted ice slate with high-clarity navy ink (~14:1) and sapphire signals.</span>
+                  </span>
+                            </label>
+                            <label class="settings-option">
+                                <input name="themePack" type="radio" value="banked-ember" />
+                                <span class="settings-option-copy">
+                    <strong>Banked ember</strong>
+                    <span>Deep volcanic basalt shell with glowing gold flame and jade fissure pulses.</span>
                   </span>
                             </label>
                         </fieldset>
@@ -1085,36 +1352,36 @@
                         <fieldset class="settings-fieldset">
                             <legend>Dimensional resonance</legend>
                             <label class="settings-option">
-                                <input checked name="paletteResonance" type="radio" value="route" />
+                                <input checked name="paletteResonance" type="radio" value="situate" />
                                 <span class="settings-option-copy">
-                    <strong>Context-led</strong>
-                    <span>Let local path adjacency and current route context lead the resonance.</span>
+                    <strong>Situate</strong>
+                    <span>Ink follows the charged viewpoint and the page operator. The unmarked bias.</span>
                   </span>
-                                <a class="operator-chip" href="/design/palettes/#spectral-resonance-mapping" data-spw-operator="frame" style="margin-left:0.4rem; font-size:0.75rem;">semantics</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/palettes/#spectral-resonance-mapping" data-spw-operator="frame" style="margin-left:0.4rem; font-size:0.75rem;" data-spw-action="address">#&gt;semantics</a>
                             </label>
                             <label class="settings-option">
-                                <input name="paletteResonance" type="radio" value="craft" />
+                                <input name="paletteResonance" type="radio" value="hand" />
                                 <span class="settings-option-copy">
-                    <strong>Craft-led</strong>
-                    <span>Bias accents toward material, design, SVG, and editorial surfaces.</span>
+                    <strong>Hand</strong>
+                    <span>Warm material bias — amber, pragma, brass. How a made thing answers color.</span>
                   </span>
-                                <a class="operator-chip" href="/design/palettes/#spectral-resonance-mapping" data-spw-operator="frame" style="margin-left:0.4rem; font-size:0.75rem;">semantics</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/palettes/#spectral-resonance-mapping" data-spw-operator="frame" style="margin-left:0.4rem; font-size:0.75rem;" data-spw-action="address">#&gt;semantics</a>
                             </label>
                             <label class="settings-option">
-                                <input name="paletteResonance" type="radio" value="software" />
+                                <input name="paletteResonance" type="radio" value="lattice" />
                                 <span class="settings-option-copy">
-                    <strong>Software-led</strong>
-                    <span>Bias accents toward parsers, operators, references, and tools.</span>
+                    <strong>Lattice</strong>
+                    <span>Cool structural bias — teal, reference, topic. How a system answers color.</span>
                   </span>
-                                <a class="operator-chip" href="/design/palettes/#spectral-resonance-mapping" data-spw-operator="frame" style="margin-left:0.4rem; font-size:0.75rem;">semantics</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/palettes/#spectral-resonance-mapping" data-spw-operator="frame" style="margin-left:0.4rem; font-size:0.75rem;" data-spw-action="address">#&gt;semantics</a>
                             </label>
                             <label class="settings-option">
-                                <input name="paletteResonance" type="radio" value="math" />
+                                <input name="paletteResonance" type="radio" value="inquiry" />
                                 <span class="settings-option-copy">
-                    <strong>Math-led</strong>
-                    <span>Bias accents toward diagrams, proof-like contrast, and formal structure.</span>
+                    <strong>Inquiry</strong>
+                    <span>Asking violet bias — probe, topic, relation. How a question answers color.</span>
                   </span>
-                                <a class="operator-chip" href="/design/palettes/#spectral-resonance-mapping" data-spw-operator="frame" style="margin-left:0.4rem; font-size:0.75rem;">semantics</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/palettes/#spectral-resonance-mapping" data-spw-operator="frame" style="margin-left:0.4rem; font-size:0.75rem;" data-spw-action="address">#&gt;semantics</a>
                             </label>
                         </fieldset>
 
@@ -1219,7 +1486,7 @@
 
                 <details class="settings-category" data-spw-box-model="settings-fold" id="interface-physics-settings">
                     <summary class="settings-category-header">Interface Physics</summary>
-                    <p class="frame-note">
+                    <p data-spw-textual-role="note">
                         Tune structural attributes for components across the site: material, affordance, contour, stroke, density,
                         field resonance, and motion intensity.
                     </p>
@@ -1257,41 +1524,9 @@
                             </label>
                         </fieldset>
 
-                        <p class="frame-note">
+                        <p data-spw-textual-role="note">
                           Compare live in the <a href="/design/#material-contrast-bench" data-spw-interaction="tap-hold">design hub material bench</a> (global apply supported).
                         </p>
-
-                        <fieldset class="settings-fieldset">
-                            <legend>Base affordance</legend>
-                            <label class="settings-option">
-                                <input checked name="baseAffordance" type="radio" value="read" />
-                                <span class="settings-option-copy">
-                    <strong>Read</strong>
-                    <span>Stable, inactive layout.</span>
-                  </span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="baseAffordance" type="radio" value="tune" />
-                                <span class="settings-option-copy">
-                    <strong>Tune</strong>
-                    <span>Interactive state ready.</span>
-                  </span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="baseAffordance" type="radio" value="inspect" />
-                                <span class="settings-option-copy">
-                    <strong>Inspect</strong>
-                    <span>Hover-reactive traces.</span>
-                  </span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="baseAffordance" type="radio" value="orient" />
-                                <span class="settings-option-copy">
-                    <strong>Orient</strong>
-                    <span>Guide-first layout.</span>
-                  </span>
-                            </label>
-                        </fieldset>
 
                         <fieldset class="settings-fieldset">
                             <legend>Component density</legend>
@@ -1300,21 +1535,21 @@
                                 <input name="componentDensity" type="radio" value="dense" />
                                 <span class="settings-option-copy">
                     <strong>Dense</strong>
-                    <span>Tightly packed lists.</span>
+                    <span>Tight pad and gap inside cards.</span>
                   </span>
                             </label>
                             <label class="settings-option">
                                 <input checked name="componentDensity" type="radio" value="soft" />
                                 <span class="settings-option-copy">
                     <strong>Soft</strong>
-                    <span>Comfortable breathing room.</span>
+                    <span>Default pad and gap inside cards.</span>
                   </span>
                             </label>
                             <label class="settings-option">
                                 <input name="componentDensity" type="radio" value="roomy" />
                                 <span class="settings-option-copy">
                     <strong>Roomy</strong>
-                    <span>Expansive hero spacing.</span>
+                    <span>Loose pad and gap inside cards.</span>
                   </span>
                             </label>
                         </fieldset>
@@ -1387,21 +1622,21 @@
                             <legend>Spacing tuner</legend>
                             <label class="settings-option">
                                 <input name="spacingTuner" type="radio" value="compact" />
-                                <span class="settings-option-copy"><strong>Compact</strong><span>Closer controls and denser region frames.</span></span>
+                                <span class="settings-option-copy"><strong>Compact</strong><span>Shrink the shared space unit. Cards still pack from component density.</span></span>
                             </label>
                             <label class="settings-option">
                                 <input checked name="spacingTuner" type="radio" value="balanced" />
-                                <span class="settings-option-copy"><strong>Balanced</strong><span>Default spacing for mixed reading and tuning.</span></span>
+                                <span class="settings-option-copy"><strong>Balanced</strong><span>Default space unit for mixed reading and tuning.</span></span>
                             </label>
                             <label class="settings-option">
                                 <input name="spacingTuner" type="radio" value="roomy" />
-                                <span class="settings-option-copy"><strong>Roomy</strong><span>More air for screenshots, touch, and narration.</span></span>
+                                <span class="settings-option-copy"><strong>Roomy</strong><span>Enlarge the shared space unit for touch, screenshots, and narration.</span></span>
                             </label>
                         </fieldset>
 
                         <fieldset class="settings-fieldset">
                             <legend>Layout tuner</legend>
-                            <p class="frame-note">Sets page width and grid breathing room. Saved settings sync back to readable query keys such as <code>layout</code> and <code>component-density</code> when you share a link.</p>
+                            <p data-spw-textual-role="note">Sets page width and grid breathing room. Saved settings sync back to readable query keys such as <code>layout</code> and <code>component-density</code> when you share a link.</p>
                             <label class="settings-option">
                                 <input checked name="layoutTuner" type="radio" value="reading" />
                                 <span class="settings-option-copy"><strong>Reading</strong><span>Use a restrained measure for prose and documentation.</span></span>
@@ -1420,7 +1655,7 @@
                             </label>
                         </fieldset>
 
-                        <fieldset class="settings-fieldset">
+                        <fieldset class="settings-fieldset" id="interaction-tuner-settings">
                             <legend>Interaction tuner</legend>
                             <label class="settings-option">
                                 <input checked name="interactionTuner" type="radio" value="calm" />
@@ -1433,6 +1668,27 @@
                             <label class="settings-option">
                                 <input name="interactionTuner" type="radio" value="expressive" />
                                 <span class="settings-option-copy"><strong>Expressive</strong><span>More visible semantic motion where supported.</span></span>
+                            </label>
+                        </fieldset>
+
+                        <fieldset class="settings-fieldset settings-rhythm-authority" id="rhythm-authority-settings">
+                            <legend>Rhythm authority</legend>
+                            <p data-spw-textual-role="note">Chooses who sets the site's ambient tempo: the authored baseline, your interaction tuner, or this page's live runtime. The rail plays at the tempo that wins, and one node brightens on each prime beat.</p>
+                            <p class="settings-rhythm-readout">
+                                <span class="spw-site-rhythm" data-spw-ornament="site-rhythm" aria-hidden="true"><span class="spw-site-rhythm__rail"><span class="spw-site-rhythm__node"></span><span class="spw-site-rhythm__node"></span><span class="spw-site-rhythm__node"></span></span></span>
+                                <span>Tempo <output data-spw-site-rhythm-readout="tempo">1.00×</output>, set by <strong data-spw-site-rhythm-readout="authority">the live runtime</strong></span>
+                            </p>
+                            <label class="settings-option">
+                                <input name="rhythmAuthority" type="radio" value="authored" />
+                                <span class="settings-option-copy"><strong>Authored</strong><span>Hold the baseline tempo the stylesheet ships with.</span></span>
+                            </label>
+                            <label class="settings-option">
+                                <input name="rhythmAuthority" type="radio" value="tuner" />
+                                <span class="settings-option-copy"><strong>Your tuner</strong><span>Follow the interaction tuner: calm is slower, expressive is livelier.</span></span>
+                            </label>
+                            <label class="settings-option">
+                                <input checked name="rhythmAuthority" type="radio" value="runtime" />
+                                <span class="settings-option-copy"><strong>Live runtime</strong><span>Follow how quickly this page's modules load and settle.</span></span>
                             </label>
                         </fieldset>
 
@@ -1460,7 +1716,7 @@
 
                 <details class="settings-category" data-spw-box-model="settings-fold" id="pedagogical-flavor-settings">
                     <summary class="settings-category-header">Pedagogical Flavor</summary>
-                    <p class="frame-note">
+                    <p data-spw-textual-role="note">
                         A pedagogical flavor is the metaphor family that helps concepts become memorable across routes.
                         Culinary is the current strong flavor because recipes, mise en place, reduction, sauce, soup,
                         appetizers, bread, pastry, fermentation, and service make software and RPG concepts easier to hold.
@@ -1510,11 +1766,12 @@
                         </dl>
                     </div>
                     <div class="vibe-widget-actions" role="group" aria-label="Pedagogical flavor tuning links">
-                        <button class="operator-chip" data-site-setting-set="semanticDensity:minimal" type="button">Quiet vocabulary</button>
-                        <button class="operator-chip" data-site-setting-set="semanticDensity:rich" type="button">Reveal vocabulary</button>
-                        <button class="operator-chip" data-site-setting-set="fieldResonance:choral" type="button">Echo related terms</button>
-                        <button class="operator-chip" data-site-setting-set="paletteResonance:craft" type="button">Craft palette</button>
+                        <button class="spw-chip" data-spw-handle="true" data-site-setting-set="semanticDensity:minimal" type="button" data-spw-operator="potential" data-spw-action="explore">~quiet_vocabulary</button>
+                        <button class="spw-chip" data-spw-handle="true" data-site-setting-set="semanticDensity:rich" type="button" data-spw-operator="potential">~reveal_vocabulary</button>
+                        <button class="spw-chip" data-spw-handle="true" data-site-setting-set="fieldResonance:choral" type="button" data-spw-operator="potential" data-spw-action="explore">~echo_related_terms</button>
+                        <button class="spw-chip" data-spw-handle="true" data-site-setting-set="paletteResonance:hand" type="button" data-spw-operator="potential" data-spw-action="explore">~hand_palette</button>
                     </div>
+                    <spw-include src="scripts-off-tuning"></spw-include>
                 </details>
 
                 <details class="settings-category" data-spw-box-model="settings-fold" id="typography-settings">
@@ -1549,12 +1806,12 @@
                                     <span class="settings-option-copy"><strong>120%</strong></span>
                                 </label>
                             </div>
-                            <p class="frame-note">Normalization: scale × preset multiplier (small=0.93, normal=1, large=1.12) sets --site-root-font-size. The measurement preview below updates from the same root tokens designers inspect on <a href="/design/#conversation-canvas">/design/</a>.</p>
+                            <p data-spw-textual-role="note">Normalization: scale × preset multiplier (small=0.93, normal=1, large=1.12) sets --site-root-font-size. The measurement preview below updates from the same root tokens designers inspect on <a href="/design/#conversation-canvas">/design/</a>.</p>
                         </fieldset>
 
                         <fieldset class="settings-fieldset settings-fieldset--wide" id="typography-measurement-preview" data-spw-feature="typography-measurement-preview" data-spw-box-model="control-card" data-spw-typography-measure-width="360">
                             <legend>Measurement preview</legend>
-                            <p class="frame-note">Objective typography telemetry for designer conversation: line count, projected height, and wrap volatility at a chosen measure. Subjective taste still lives in presets and climate — this panel only reports what Pretext can honestly compute.</p>
+                            <p data-spw-textual-role="note">Objective typography telemetry for designer conversation: line count, projected height, and wrap volatility at a chosen measure. Subjective taste still lives in presets and climate — this panel only reports what Pretext can honestly compute.</p>
 
                             <div class="settings-measure-preview" data-spw-measure-kind="objective" data-spw-measure-source="settings-typography-preview">
                                 <label class="settings-measure-preview__width" for="typography-measure-width">
@@ -1574,10 +1831,10 @@
                             </div>
 
                             <div class="vibe-widget-actions" role="group" aria-label="Designer conversation links">
-                                <a class="operator-chip" href="/design/#conversation-canvas">#&gt; conversation canvas</a>
-                                <a class="operator-chip" href="/design/components/">^ component specimens</a>
-                                <a class="operator-chip" href="/design/catalog/">? design catalog</a>
-                                <a class="operator-chip" href="/topics/software/pretext/">~ pretext lab</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/#conversation-canvas" data-spw-operator="frame" data-spw-action="address">#&gt;conversation_canvas</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/components/" data-spw-operator="integration" data-spw-action="publish">^component_specimens</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/catalog/" data-spw-operator="wonder" data-spw-action="inspect">? design catalog</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/topics/software/pretext/" data-spw-operator="potential" data-spw-action="explore">~pretext_lab</a>
                             </div>
                         </fieldset>
 
@@ -1711,7 +1968,7 @@
                     <div class="settings-grid">
                         <fieldset class="settings-fieldset settings-fieldset--wide">
                             <legend>Conversation canvas</legend>
-                            <p class="frame-note">
+                            <p data-spw-textual-role="note">
                                 Spwashi is a demo of a conversation between author, designer, and runtime — a public worktable where specimens, tokens, measurements, and taste notes share one route. Specimens stay in HTML; tokens stay in CSS; measurements stay objective; taste stays subjective.
                             </p>
                             <ul class="settings-conversation-primitives">
@@ -1725,27 +1982,27 @@
                         <fieldset class="settings-fieldset">
                             <legend>Handoff surfaces</legend>
                             <div class="vibe-widget-actions" role="group" aria-label="Designer handoff routes">
-                                <a class="operator-chip" href="/design/#conversation-canvas">#&gt; design canvas</a>
-                                <a class="operator-chip" href="/design/#component-ecology-specimens">~ living specimen</a>
-                                <a class="operator-chip" href="/design/components/#specimen-builder-rail">@ specimen builders</a>
-                                <a class="operator-chip" href="/design/#rendering-contexts">^ rendering contexts</a>
-                                <a class="operator-chip" href="/topics/software/pretext/">? pretext field lab</a>
-                                <a class="operator-chip" href="/settings/#runtime-diagnostics-settings">~ runtime diagnostics</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/#conversation-canvas" data-spw-operator="frame" data-spw-action="address">#&gt;design_canvas</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/#component-ecology-specimens" data-spw-operator="potential" data-spw-action="explore">~living_specimen</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/components/#specimen-builder-rail" data-spw-operator="perspective" data-spw-action="enter">@specimen_builders</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/#rendering-contexts" data-spw-operator="integration" data-spw-action="publish">^rendering_contexts</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/topics/software/pretext/" data-spw-operator="wonder" data-spw-action="inspect">? pretext field lab</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/settings/#runtime-diagnostics-settings" data-spw-operator="potential" data-spw-action="explore">~runtime_diagnostics</a>
                             </div>
-                            <p class="frame-note">Turn on <strong>spec pills</strong> or <strong>debug seams</strong> in runtime diagnostics when you want frame metrics and inspector overlays during a review session.</p>
+                            <p data-spw-textual-role="note">Turn on <strong>spec pills</strong> or <strong>debug seams</strong> in runtime diagnostics when you want frame metrics and inspector overlays during a review session.</p>
                         </fieldset>
 
                         <fieldset class="settings-fieldset settings-fieldset--wide" data-spw-semantic-expression="settings[specimen]{posture.deep-link}">
                             <legend>Living specimen postures</legend>
-                            <p class="frame-note">
+                            <p data-spw-textual-role="note">
                                 These links open the Design page with a specific component specimen state. Use them when a setting
                                 conversation needs an object on the table: calm stacked reading, social split drafting, or inspectable atlas state.
                             </p>
                             <div class="vibe-widget-actions" role="group" aria-label="Living component specimen posture links">
-                                <a class="operator-chip" href="/design/?componentSpecimen=calm:soft:rest:stack#component-ecology-specimens">calm soft stack</a>
-                                <a class="operator-chip" href="/design/?componentSpecimen=social:ledger:draft:split#component-ecology-specimens">social ledger split</a>
-                                <a class="operator-chip" href="/design/?componentSpecimen=inspect:signal:collected:atlas#component-ecology-specimens">inspect signal atlas</a>
-                                <a class="operator-chip" href="/design/components/#specimen-builder-rail">choose builder</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/?componentSpecimen=calm:soft:rest:stack#component-ecology-specimens" data-spw-operator="wonder" data-spw-action="inspect">? calm soft stack</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/?componentSpecimen=social:ledger:draft:split#component-ecology-specimens" data-spw-operator="wonder" data-spw-action="inspect">? social ledger split</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/?componentSpecimen=inspect:signal:collected:atlas#component-ecology-specimens" data-spw-operator="wonder">? signal atlas</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/components/#specimen-builder-rail" data-spw-operator="potential">~choose_builder</a>
                             </div>
                         </fieldset>
                     </div>
@@ -1896,16 +2153,26 @@
                         </fieldset>
 
                         <fieldset class="settings-fieldset">
-                            <legend>Viewport activation</legend>
+                            <legend>Image provenance</legend>
                             <label class="settings-option">
-                                <input checked name="viewportActivation" type="radio" value="off" />
-                                <span class="settings-option-copy"><strong>Off</strong></span>
+                                <input checked name="imageProvenance" type="radio" value="mark" />
+                                <span class="settings-option-copy">
+                    <strong>Mark</strong>
+                    <span>A small sigil on each picture: * original, ~ generated.</span>
+                  </span>
                             </label>
                             <label class="settings-option">
-                                <input name="viewportActivation" type="radio" value="on" />
+                                <input name="imageProvenance" type="radio" value="named" />
                                 <span class="settings-option-copy">
-                    <strong>On</strong>
-                    <span>Scroll updates active frame.</span>
+                    <strong>Named</strong>
+                    <span>The sigil and the word, original or generated.</span>
+                  </span>
+                            </label>
+                            <label class="settings-option">
+                                <input name="imageProvenance" type="radio" value="off" />
+                                <span class="settings-option-copy">
+                    <strong>Off</strong>
+                    <span>No mark on the picture; screen readers still hear it.</span>
                   </span>
                             </label>
                         </fieldset>
@@ -1939,18 +2206,6 @@
                         </fieldset>
 
                         <fieldset class="settings-fieldset">
-                            <legend>Show spec pills</legend>
-                            <label class="settings-option">
-                                <input name="showSpecPills" type="radio" value="on" />
-                                <span class="settings-option-copy"><strong>On</strong></span>
-                            </label>
-                            <label class="settings-option">
-                                <input checked name="showSpecPills" type="radio" value="off" />
-                                <span class="settings-option-copy"><strong>Off</strong></span>
-                            </label>
-                        </fieldset>
-
-                        <fieldset class="settings-fieldset">
                             <legend>Image lazy loading</legend>
                             <label class="settings-option">
                                 <input checked name="imageLazyLoading" type="radio" value="on" />
@@ -1966,7 +2221,7 @@
 
                 <details class="settings-category" data-spw-box-model="settings-fold" id="semantic-settings">
                     <summary class="settings-category-header">Semantic Detail</summary>
-                    <p class="frame-note">
+                    <p data-spw-textual-role="note">
                         Tune how much the site explains itself: density, operator presentation, metadata, handles, relation,
                         nesting, copy depth, and whether recent wonder stays local or keeps echoing through nearby surfaces.
                     </p>
@@ -2043,34 +2298,6 @@
                             <label class="settings-option">
                                 <input name="operatorPresentation" type="radio" value="text" />
                                 <span class="settings-option-copy"><strong>Text</strong></span>
-                            </label>
-                        </fieldset>
-
-                        <fieldset class="settings-fieldset">
-                            <legend>Operator highlighting</legend>
-                            <label class="settings-option">
-                                <input checked name="operatorHighlighting" type="radio" value="off" />
-                                <span class="settings-option-copy"><strong>Off</strong></span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="operatorHighlighting" type="radio" value="on" />
-                                <span class="settings-option-copy"><strong>On</strong></span>
-                            </label>
-                        </fieldset>
-
-                        <fieldset class="settings-fieldset">
-                            <legend>Shell menu presentation</legend>
-                            <label class="settings-option">
-                                <input checked name="shellMenuPresentation" type="radio" value="adaptive" />
-                                <span class="settings-option-copy"><strong>Adaptive</strong><span>Inline when roomy, modal when the header needs to condense.</span></span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="shellMenuPresentation" type="radio" value="modal" />
-                                <span class="settings-option-copy"><strong>Modal</strong><span>Use a dimmed overlay and fixed menu shell so the header does not push content around.</span></span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="shellMenuPresentation" type="radio" value="drawer" />
-                                <span class="settings-option-copy"><strong>Drawer</strong><span>Keep the menu as a pulled-out field for wider screens and inspection-heavy sessions.</span></span>
                             </label>
                         </fieldset>
 
@@ -2172,18 +2399,6 @@
                         </fieldset>
 
                         <fieldset class="settings-fieldset">
-                            <legend>Fractal nesting</legend>
-                            <label class="settings-option">
-                                <input checked name="fractalNesting" type="radio" value="off" />
-                                <span class="settings-option-copy"><strong>Off</strong></span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="fractalNesting" type="radio" value="on" />
-                                <span class="settings-option-copy"><strong>On</strong></span>
-                            </label>
-                        </fieldset>
-
-                        <fieldset class="settings-fieldset">
                             <legend>Implementation mutations</legend>
                             <label class="settings-option">
                                 <input checked name="implementationMutations" type="radio" value="off" />
@@ -2199,6 +2414,7 @@
 
                 <details class="settings-category" data-spw-box-model="settings-fold" id="developer-settings">
                     <summary class="settings-category-header">Developer</summary>
+                    <p data-spw-textual-role="note">To read the runtime's structure instead of tuning it, open the <a href="/design/runtime/#runtime-atlas">runtime atlas</a>: its families, each module's contract as Spw, and the stylesheets that read what each module writes. Add <code>?spw-atlas=</code> and a module id to open one directly.</p>
 
                     <div class="settings-grid">
                         <fieldset class="settings-fieldset">
@@ -2213,39 +2429,16 @@
                             </label>
                         </fieldset>
 
-                        <fieldset class="settings-fieldset">
-                            <legend>Show frame metadata</legend>
-                            <label class="settings-option">
-                                <input checked name="showFrameMetadata" type="radio" value="off" />
-                                <span class="settings-option-copy"><strong>Off</strong></span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="showFrameMetadata" type="radio" value="on" />
-                                <span class="settings-option-copy"><strong>On</strong></span>
-                            </label>
-                        </fieldset>
-
-                        <fieldset class="settings-fieldset">
-                            <legend>Verbose logging</legend>
-                            <label class="settings-option">
-                                <input checked name="verboseLogging" type="radio" value="off" />
-                                <span class="settings-option-copy"><strong>Off</strong></span>
-                            </label>
-                            <label class="settings-option">
-                                <input name="verboseLogging" type="radio" value="on" />
-                                <span class="settings-option-copy"><strong>On</strong></span>
-                            </label>
-                        </fieldset>
                     </div>
                 </details>
 
                 <details class="settings-category" data-spw-box-model="settings-fold" id="runtime-diagnostics-settings" data-spw-page-hook="runtime-diagnostics" data-spw-page-hook-label="Runtime diagnostics">
                     <summary class="settings-category-header">Internal Runtime / Bus</summary>
-                    <p class="frame-note">
+                    <p data-spw-textual-role="note">
                         Power-user diagnostics for runtime coordination. Reader-facing defaults stay on native CSS flow and
                         sizing; these controls only change how much measured runtime state is surfaced for inspection.
                     </p>
-                    <p class="frame-note">
+                    <p data-spw-textual-role="note">
                         The same model is also available in the browser console through
                         <code>window.spwCompose.controls.pageState</code>,
                         <code>window.spwCompose.controls.frameState</code>, and
@@ -2316,7 +2509,7 @@
                         </fieldset>
                     </div>
 
-                    <article class="frame-panel settings-console-snippets" data-spw-box-model="console-recipe" data-spw-page-hook="console-snippets" data-spw-page-hook-label="Console snippets">
+                    <article class="spw-panel settings-console-snippets" data-spw-box-model="console-recipe" data-spw-page-hook="console-snippets" data-spw-page-hook-label="Console snippets">
                         <h3>Console snippets</h3>
                         <p>
                             Hobbyists and extension authors can paste these into DevTools to inspect the same shared runtime
@@ -2344,15 +2537,15 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                 </details>
 
                 <div class="settings-actions" data-spw-feature="settings-form-actions">
-                    <button class="operator-chip" type="submit">@ save settings</button>
-                    <button class="operator-chip" data-site-settings-reset type="button">! reset authored defaults</button>
+                    <button class="spw-chip" data-spw-handle="true" type="submit" data-spw-operator="action" data-spw-action="enter">!save[settings]</button>
+                    <button class="spw-chip" data-spw-handle="true" data-site-settings-reset type="button" data-spw-operator="action">!reset[authored_defaults]</button>
                     <span aria-live="polite" class="settings-status" data-site-settings-status role="status"></span>
                 </div>
             </form>
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="read"
             data-spw-category-family="register"
             data-spw-collectability="medium"
@@ -2360,7 +2553,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-context="settings"
             data-spw-form="brace"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="deep"
+            data-spw-region="state"
             data-spw-locality="medium"
             data-spw-promptability="ambient"
             data-spw-role="reference"
@@ -2368,12 +2562,12 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="applied-state"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#applied-state">&gt;"applied_state"</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#applied-state" data-spw-operator="concept-edge">&gt;"applied_state"</a>
                 <h2>Current Runtime State</h2>
             </header>
 
-            <p class="frame-note" data-spw-copy-lens="default" data-spw-copy-label="default">
+            <p data-spw-textual-role="note" data-spw-copy-lens="default" data-spw-copy-label="default">
                 A readable local summary of what the site is currently expressing in this browser.
             </p>
             <p data-spw-copy-depth="entry" data-spw-copy-label="entry">
@@ -2431,17 +2625,12 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
 
                 <article class="settings-state-card">
                     <span class="settings-state-label">dimensional resonance</span>
-                    <strong data-settings-state="paletteResonance">route</strong>
+                    <strong data-settings-state="paletteResonance">situate</strong>
                 </article>
 
                 <article class="settings-state-card">
                     <span class="settings-state-label">base metamaterial</span>
                     <strong data-settings-state="baseMetamaterial">glass</strong>
-                </article>
-
-                <article class="settings-state-card">
-                    <span class="settings-state-label">base affordance</span>
-                    <strong data-settings-state="baseAffordance">read</strong>
                 </article>
 
                 <article class="settings-state-card">
@@ -2501,7 +2690,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             </div>
 
             <article
-                class="frame-panel settings-feature-scope-panel"
+                class="spw-panel settings-feature-scope-panel"
                 data-site-feature-scope-panel
                 data-spw-box-model="technical-readout"
                 data-spw-feature="settings-feature-scopes"
@@ -2552,7 +2741,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             </article>
 
             <article
-                class="frame-panel settings-partial-lab-panel"
+                class="spw-panel settings-partial-lab-panel"
                 data-site-feature-lab-panel
                 data-site-settings-scope
                 data-spw-box-model="control-card"
@@ -2579,7 +2768,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                     data-spw-query-composer-label="settings share setup"
                     data-spw-collectability="medium"
                     data-spw-guide-badge="collect"
-                    aria-labelledby="query-composer-title"
+                    id="query-composer" aria-labelledby="query-composer-title"
                 >
                     <p class="spw-query-composer__kicker settings-panel-kicker">Share setup · query</p>
                     <h3 id="query-composer-title" class="spw-query-composer__title">Build a link for this page</h3>
@@ -2591,9 +2780,9 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                     <div data-spw-query-composer-fields class="spw-query-composer__fields"></div>
                     <code class="spw-query-composer__preview settings-query-preview" data-spw-query-composer-preview>…</code>
                     <div class="spw-query-composer__actions vibe-widget-actions" data-spw-query-composer-actions>
-                        <button type="button" class="operator-chip" data-spw-query-composer-copy>Copy link</button>
-                        <button type="button" class="operator-chip" data-spw-query-composer-apply>Apply setup</button>
-                        <button type="button" class="operator-chip" data-spw-query-composer-cauldron>Offer to cauldron</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-spw-query-composer-copy data-spw-operator="potential">~copy_link</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-spw-query-composer-apply data-spw-operator="action">!apply[setup]</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-spw-query-composer-cauldron data-spw-operator="potential" data-spw-action="explore">~offer_to_cauldron</button>
                     </div>
                 </section>
 
@@ -2608,10 +2797,11 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                             Does not unload modules.
                         </p>
                         <div class="vibe-widget-actions" role="group" aria-label="Enhancement level">
-                            <button class="operator-chip" type="button" data-site-setting-set="enhancementLevel:minimal" data-spw-operator="select">Minimal</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="enhancementLevel:balanced" data-spw-operator="select">Balanced</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="enhancementLevel:rich" data-spw-operator="select">Rich</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="enhancementLevel:minimal" data-spw-operator="mode">[Minimal]</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="enhancementLevel:balanced" data-spw-operator="mode">[Balanced]</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="enhancementLevel:rich" data-spw-operator="mode">[Rich]</button>
                         </div>
+                        <spw-include src="scripts-off-tuning"></spw-include>
                         <div class="vibe-widget-meta">
                             <span class="spec-pill">enhancement: <span data-settings-state="enhancementLevel">minimal</span></span>
                         </div>
@@ -2627,10 +2817,10 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                             Use these when a reflow feels like a lump — it should feel like a phase.
                         </p>
                         <div class="vibe-widget-actions" role="group" aria-label="Orchestration recipes">
-                            <a class="operator-chip" href="?module-visuals=on&amp;module-audit=on&amp;view=inspect&amp;meaning=inspect" data-spw-operator="probe">Show mounts</a>
-                            <a class="operator-chip" href="?module-visuals=on&amp;module-delay=450&amp;runtime-timing=eager&amp;view=inspect" data-spw-operator="probe">Slow mounts</a>
-                            <a class="operator-chip" href="?module-visuals=on&amp;module-only=feature-discovery,loading-ecology,module-effects&amp;view=inspect" data-spw-operator="probe">Only discovery path</a>
-                            <a class="operator-chip" href="?" data-spw-operator="ref">Clear query</a>
+                            <a class="spw-chip" data-spw-handle="true" href="?module-visuals=on&amp;module-audit=on&amp;view=inspect&amp;meaning=inspect" data-spw-operator="wonder" data-spw-action="inspect">? Show mounts</a>
+                            <a class="spw-chip" data-spw-handle="true" href="?module-visuals=on&amp;module-delay=450&amp;runtime-timing=eager&amp;view=inspect" data-spw-operator="wonder" data-spw-action="inspect">? Slow mounts</a>
+                            <a class="spw-chip" data-spw-handle="true" href="?module-visuals=on&amp;module-only=feature-discovery,loading-ecology,module-effects&amp;view=inspect" data-spw-operator="wonder" data-spw-action="inspect">? Only discovery path</a>
+                            <a class="spw-chip" data-spw-handle="true" href="?" data-spw-operator="action">!clear[query]</a>
                         </div>
                     </article>
 
@@ -2647,7 +2837,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                             <span class="spec-pill">status: <span data-site-feature-lab-status>authored body features</span></span>
                             <span class="spec-pill">ops: <code data-site-feature-lab-ops>none</code></span>
                         </div>
-                        <p class="frame-note">
+                        <p data-spw-textual-role="note">
                             Authored: <code data-site-feature-lab-authored>…</code><br>
                             Active: <code data-site-feature-lab-active>…</code>
                         </p>
@@ -2658,7 +2848,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                             data-site-feature-lab-toggles
                         ></div>
                         <div class="vibe-widget-actions">
-                            <button class="operator-chip" type="button" data-site-feature-lab-clear data-spw-operator="action">Clear session lab + reload</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-feature-lab-clear data-spw-operator="action">!clear[session_lab_reload]</button>
                         </div>
                     </article>
                 </div>
@@ -2666,14 +2856,15 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="read"
             data-spw-category-family="register"
             data-spw-collectability="medium"
             data-spw-consequence="memory"
             data-spw-context="settings"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="deep"
+            data-spw-region="read"
             data-spw-locality="medium"
             data-spw-meaning="settings behavior notes"
             data-spw-promptability="ambient"
@@ -2682,18 +2873,18 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="settings-notes"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#settings-notes">~"settings_notes"</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#settings-notes" data-spw-operator="potential">~"settings_notes"</a>
                 <h2>Local Notes + Reset Paths</h2>
             </header>
 
-            <p class="frame-note settings-section-lead" data-spw-interaction="tap-hold">
+            <p class="settings-section-lead" data-spw-textual-role="note" data-spw-interaction="tap-hold">
                 This section is the practical cleanup shelf for both active learners (who want to save notes, inspect state, and restore precise bundles) and playful wanderers (who want a single "reset to calm" without fear). Save local notes, understand reset granularity, and choose the lightest touch that matches your curiosity level.
             </p>
 
             <div class="frame-grid" data-spw-feature="settings-notes-grid">
                 <div
-                    class="frame-panel settings-note-register"
+                    class="spw-panel settings-note-register"
                     data-spw-category-family="specimen"
                     data-spw-collectability="medium"
                     data-spw-consequence="memory"
@@ -2722,9 +2913,9 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         ></textarea>
                         <input data-local-note-context type="hidden" value="settings" />
                         <div class="settings-note-form__actions">
-                            <button class="operator-chip" type="submit">@ save note</button>
-                            <button class="operator-chip" data-local-note-draft-clear type="button">! clear draft</button>
-                            <button class="operator-chip" data-local-notes-clear type="button">~ clear all</button>
+                            <button class="spw-chip" data-spw-handle="true" type="submit" data-spw-operator="action" data-spw-action="enter">!save[note]</button>
+                            <button class="spw-chip" data-spw-handle="true" data-local-note-draft-clear type="button" data-spw-operator="action">!clear[draft]</button>
+                            <button class="spw-chip" data-spw-handle="true" data-local-notes-clear type="button" data-spw-operator="action">!clear[all]</button>
                         </div>
                         <p aria-live="polite" class="settings-status" data-local-note-status role="status"></p>
                     </form>
@@ -2735,7 +2926,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         <p>Latest save: <span data-local-note-latest-time>not saved yet</span></p>
                     </div>
 
-                    <p class="frame-note" data-local-notes-empty>
+                    <p data-spw-textual-role="note" data-local-notes-empty>
                         No local notes yet. The footer quick-capture seam and this register write to the same local shelf.
                     </p>
 
@@ -2743,7 +2934,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                 </div>
 
                 <div
-                    class="frame-panel settings-reset-panel"
+                    class="spw-panel settings-reset-panel"
                     data-spw-category-family="specimen"
                     data-spw-kind="panel"
                     data-spw-role="reference"
@@ -2764,14 +2955,16 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="inspect"
             data-spw-category-family="register"
             data-spw-collectability="medium"
             data-spw-consequence="memory"
             data-spw-context="settings"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="projected"
+            data-spw-region="storage"
+            data-spw-pack="fill"
             data-spw-locality="medium"
             data-spw-promptability="ambient"
             data-spw-role="reference"
@@ -2779,12 +2972,12 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="stored-data"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#stored-data">~"stored_data"</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#stored-data" data-spw-operator="potential">~"stored_data"</a>
                 <h2>Saved Data + App Status</h2>
             </header>
 
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 These readouts describe what this browser is doing locally. Cache, connection, and service worker state also
                 influence how aggressively the runtime prefetches modules or calms enhancement when a visit is offline or constrained.
             </p>
@@ -2804,9 +2997,9 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                     <p class="settings-panel-kicker">Inspect next</p>
                     <h3>Follow the local-state trail</h3>
                     <div class="settings-storage-actions">
-                        <a class="operator-chip" href="#settings-notes">notes + reset paths</a>
-                        <a class="operator-chip" href="/privacy/">privacy surface</a>
-                        <a class="operator-chip" href="#runtime-map">runtime map</a>
+                        <a class="spw-chip" data-spw-handle="true" href="#settings-notes" data-spw-operator="frame" data-spw-action="address">#&gt;notes_reset_paths</a>
+                        <a class="spw-chip" data-spw-handle="true" href="/privacy/" data-spw-operator="potential" data-spw-action="explore">~privacy_surface</a>
+                        <a class="spw-chip" data-spw-handle="true" href="#runtime-map" data-spw-operator="frame" data-spw-action="address">#&gt;runtime_map</a>
                     </div>
                 </article>
             </div>
@@ -2833,7 +3026,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                 </article>
             </div>
 
-            <article class="frame-panel settings-persistence-panel" data-spw-feature="persistence-register">
+            <article class="spw-panel settings-persistence-panel" data-spw-feature="persistence-register">
                 <p class="settings-panel-kicker">Browser-local registers</p>
                 <h3>Persistence register</h3>
                 <p>
@@ -2849,7 +3042,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                 <div class="settings-persistence-list" data-site-persistence-list="resettable"></div>
             </article>
 
-            <article class="frame-panel settings-collection-panel" data-spw-feature="component-collection">
+            <article class="spw-panel settings-collection-panel" data-spw-feature="component-collection">
                 <p class="settings-panel-kicker">Discovered across the site</p>
                 <h3>Component collection</h3>
                 <p>
@@ -2864,7 +3057,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="inspect"
             data-spw-category-family="map"
             data-spw-collectability="medium"
@@ -2872,7 +3065,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-context="settings"
             data-spw-form="brace"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="projected"
+            data-spw-region="read"
             data-spw-locality="medium"
             data-spw-promptability="ambient"
             data-spw-role="schema"
@@ -2880,18 +3074,18 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="runtime-map"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#runtime-map">^"runtime_map"{</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#runtime-map" data-spw-operator="integration">^"runtime_map"{</a>
                 <h2>Runtime Map</h2>
             </header>
 
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 Settings are not isolated form fields. They flow into datasets, CSS variables, event bus diagnostics, and
                 progressively enhanced modules. Module readiness, cauldron phases, and cadence discovery follow the same
                 rule: explicit state first, visual response second.
             </p>
 
-            <aside class="frame-panel" data-spw-box-model="composition-note" data-spw-semantic-cluster="javascript layout storytelling settings">
+            <aside class="spw-panel" data-spw-box-model="composition-note" data-spw-semantic-cluster="javascript layout storytelling settings">
                 <h3>Component composition is inspectable</h3>
                 <p>
                     The Settings page now labels representative regions as stages, folds, choice fields, readouts, token cards,
@@ -2906,37 +3100,37 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             </aside>
 
             <div class="frame-grid" data-spw-box-model="runtime-sequence" data-spw-composition-flow="grid">
-                <article class="frame-panel" data-spw-box-model="runtime-step">
+                <article class="spw-panel" data-spw-box-model="runtime-step">
                     <h3>1. Normalize</h3>
                     <p>Stored values are merged with defaults and checked against allowed options.</p>
                     <code>normalizeSiteSettings(storage.get())</code>
                 </article>
 
-                <article class="frame-panel" data-spw-box-model="runtime-step">
+                <article class="spw-panel" data-spw-box-model="runtime-step">
                     <h3>2. Derive</h3>
                     <p>Settings become author, climate, typography, motion, grain, ecology, semantic, field, and wonder modifiers.</p>
                     <code>deriveArchitecturalModifiers(settings)</code>
                 </article>
 
-                <article class="frame-panel" data-spw-box-model="runtime-step">
+                <article class="spw-panel" data-spw-box-model="runtime-step">
                     <h3>3. Apply</h3>
                     <p>Datasets and CSS variables are written to the document root and body.</p>
                     <code>document.documentElement.dataset.spw*</code>
                 </article>
 
-                <article class="frame-panel" data-spw-box-model="runtime-step">
+                <article class="spw-panel" data-spw-box-model="runtime-step">
                     <h3>4. Emit</h3>
                     <p>Canonical bus events announce settings, author mode, development shifts, and deviations.</p>
                     <code>bus.emit("settings:changed", settings)</code>
                 </article>
 
-                <article class="frame-panel" data-spw-box-model="runtime-step">
+                <article class="spw-panel" data-spw-box-model="runtime-step">
                     <h3>5. Warm</h3>
                     <p>Eligible modules declare whether they were considered, prefetched, cached, or deferred by connection posture.</p>
                     <code>window.__SPW_SITE__.discoverRuntimeResources()</code>
                 </article>
 
-                <article class="frame-panel settings-query-panel" data-site-settings-query-lab data-spw-box-model="query-recipe-lab" data-spw-feature="settings-query-lab" data-spw-page-hook="query-recipes" data-spw-page-hook-label="Landing modes">
+                <article class="spw-panel settings-query-panel" data-site-settings-query-lab data-spw-box-model="query-recipe-lab" data-spw-feature="settings-query-lab" data-spw-page-hook="query-recipes" data-spw-page-hook-label="Landing modes">
                     <h3>Query recipes</h3>
                     <p class="settings-query-lede">
                         Named landing modes you can share in the address bar. Each recipe uses readable query keys —
@@ -2950,25 +3144,25 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         readable surface, inspectable structure, or a console story you can follow.
                     </p>
                     <div class="settings-query-actions" role="group" aria-label="Query recipes">
-                        <a class="operator-chip" data-site-settings-query-mode="reader" href="?view=readable&amp;meaning=readable&amp;interaction=calm">Reader view</a>
-                        <a class="operator-chip" data-site-settings-query-mode="builder" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=basic&amp;log=layout-shift&amp;log-level=debug&amp;physics=calm&amp;module-audit=on">Builder view</a>
-                        <a class="operator-chip" data-site-settings-query-mode="inspect" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=basic&amp;log=site-settings,layout-shift&amp;log-level=debug&amp;module-audit=on&amp;module-visuals=on">Inspector view</a>
-                        <a class="operator-chip" data-site-settings-query-mode="lab" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=verbose&amp;log=site-settings,layout-shift&amp;log-level=debug&amp;physics=screenshot&amp;palette=craft&amp;reflow=interaction&amp;module-audit=on&amp;module-visuals=on&amp;runtime-timing=eager">Lab view</a>
+                        <a class="spw-chip" data-spw-handle="true" data-site-settings-query-mode="reader" href="?view=readable&amp;meaning=readable&amp;interaction=calm" data-spw-operator="wonder" data-spw-action="inspect">? Reader view</a>
+                        <a class="spw-chip" data-spw-handle="true" data-site-settings-query-mode="builder" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=basic&amp;log=layout-shift&amp;log-level=debug&amp;physics=calm&amp;module-audit=on" data-spw-operator="wonder" data-spw-action="inspect">? Builder view</a>
+                        <a class="spw-chip" data-spw-handle="true" data-site-settings-query-mode="inspect" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=basic&amp;log=site-settings,layout-shift&amp;log-level=debug&amp;module-audit=on&amp;module-visuals=on" data-spw-operator="wonder" data-spw-action="inspect">? Inspector view</a>
+                        <a class="spw-chip" data-spw-handle="true" data-site-settings-query-mode="lab" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=verbose&amp;log=site-settings,layout-shift&amp;log-level=debug&amp;physics=screenshot&amp;palette=craft&amp;reflow=interaction&amp;module-audit=on&amp;module-visuals=on&amp;runtime-timing=eager" data-spw-operator="wonder" data-spw-action="inspect">? Lab view</a>
                     </div>
                     <p class="settings-query-preview-copy">
                         Current query:
                         <code class="settings-query-preview" data-site-settings-query-preview data-spw-handle="query-preview" data-spw-page-hook-label="Current query">?view=inspect&meaning=inspect&debug=css,layout&diagnostics=basic&log=site-settings,layout-shift&log-level=debug&module-audit=on&module-visuals=on</code>
                     </p>
                     <div class="settings-query-footer">
-                        <button class="operator-chip" data-site-settings-query-copy="inspect" data-spw-handle="query-copy" data-spw-page-hook-label="Copy inspect query" type="button">Copy inspect query</button>
-                        <button class="operator-chip" data-site-settings-query-copy="share" data-spw-handle="query-share" data-spw-page-hook-label="Copy settings share link" type="button">Copy settings link</button>
+                        <button class="spw-chip" data-site-settings-query-copy="inspect" data-spw-handle="query-copy" data-spw-page-hook-label="Copy inspect query" type="button" data-spw-operator="potential">~copy_inspect_query</button>
+                        <button class="spw-chip" data-site-settings-query-copy="share" data-spw-handle="query-share" data-spw-page-hook-label="Copy settings share link" type="button" data-spw-operator="potential">~copy_settings_link</button>
                     </div>
                 </article>
             </div>
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="inspect"
             data-spw-category-family="reference"
             data-spw-collectability="medium"
@@ -2976,7 +3170,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-context="settings"
             data-spw-form="brace"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="projected"
+            data-spw-region="tokens"
             data-spw-locality="medium"
             data-spw-promptability="ambient"
             data-spw-role="schema"
@@ -2984,12 +3179,12 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="token-navigator"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#token-navigator">^"token_navigator"{</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#token-navigator" data-spw-operator="integration">^"token_navigator"{</a>
                 <h2>CSS Token Navigator</h2>
             </header>
 
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 The settings model ultimately spends values through token families. These cards are a local index for the main
                 runtime token groups.
             </p>
@@ -3005,8 +3200,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         <li><code>--climate-connection-strength</code></li>
                         <li><code>--climate-publication-strength</code></li>
                     </ul>
-                    <a class="operator-chip" href="#author-workflow-settings">@ author controls</a>
-                    <a class="operator-chip" href="#climate-settings">? climate controls</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#author-workflow-settings" data-spw-operator="perspective" data-spw-action="enter">@author_controls</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#climate-settings" data-spw-operator="wonder" data-spw-action="inspect">? climate controls</a>
                 </article>
 
                 <article class="settings-nav-card" data-spw-box-model="token-card">
@@ -3017,7 +3212,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         <li><code>--site-line-height</code></li>
                         <li><code>--site-mono-font</code></li>
                     </ul>
-                    <a class="operator-chip" href="#typography-settings">^ typography controls</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#typography-settings" data-spw-operator="integration" data-spw-action="publish">^typography_controls</a>
                 </article>
 
                 <article class="settings-nav-card" data-spw-box-model="token-card">
@@ -3029,7 +3224,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         <li><code>--duration-base</code></li>
                         <li><code>--duration-slow</code></li>
                     </ul>
-                    <a class="operator-chip" href="#accessibility-settings">~ motion controls</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#accessibility-settings" data-spw-operator="potential" data-spw-action="explore">~motion_controls</a>
                 </article>
 
                 <article class="settings-nav-card" data-spw-box-model="token-card">
@@ -3042,7 +3237,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         <li><code>--spw-operator-saturation-factor</code></li>
                         <li><code>--spw-wonder-memory-strength</code></li>
                     </ul>
-                    <a class="operator-chip" href="#semantic-settings">? semantic controls</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#semantic-settings" data-spw-operator="wonder" data-spw-action="inspect">? semantic controls</a>
                 </article>
 
                 <article class="settings-nav-card" data-spw-box-model="token-card">
@@ -3054,13 +3249,13 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         <li><code>--shape-surface</code></li>
                         <li><code>--line-mid</code></li>
                     </ul>
-                    <a class="operator-chip" href="#interface-physics-settings">@ material controls</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#interface-physics-settings" data-spw-operator="perspective" data-spw-action="enter">@material_controls</a>
                 </article>
             </div>
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="inspect"
             data-spw-category-family="specimen"
             data-spw-collectability="medium"
@@ -3068,7 +3263,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-context="settings"
             data-spw-form="brace"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="projected"
+            data-spw-region="structures"
             data-spw-locality="medium"
             data-spw-promptability="ambient"
             data-spw-role="schema"
@@ -3076,36 +3272,33 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="data-structures"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#data-structures">^"data_structures"{</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#data-structures" data-spw-operator="integration">^"data_structures"{</a>
                 <h2>Underlying Data Structures</h2>
             </header>
 
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 The page is backed by registries and derived structures, not isolated form fields.
             </p>
 
-            <aside class="spw-settings-cluster" data-spw-region="cluster" data-spw-region-role="settings-cluster" data-spw-box-model="configuration-cluster" data-spw-composition-flow="stack" data-spw-feature="settings-query-hub" data-spw-semantic-cluster="settings qa mood-reading layout contrast">
+            <aside class="spw-settings-cluster" data-spw-region-role="settings-cluster" data-spw-box-model="configuration-cluster" data-spw-composition-flow="stack" data-spw-feature="settings-query-hub" data-spw-semantic-cluster="settings qa mood-reading layout contrast">
                 <header class="spw-settings-cluster__header">
                     <p class="eyebrow">Configuration links</p>
                     <h3 class="spw-settings-cluster__title">Share a layout and tuning setup in one link.</h3>
                     <p class="spw-settings-cluster__copy">When your controls drift from defaults, the address bar can carry that difference forward in plain words — for example <code>?layout=wide&amp;explore-posture=workshop&amp;component-density=dense</code>. These shortcuts are teaching lenses, not separate themes: named ways to show spacing, contrast, module behavior, and region framing during QA or walkthroughs.</p>
-                    <p class="frame-note" style="margin-top:0.4rem;">
+                    <p data-spw-textual-role="note" style="margin-top:0.4rem;">
                         State lives in localStorage; the surface uses progressive enhancement, CSS custom properties, and inspectable modules rather than a client framework. Customize the shortcuts below when you need a project-specific lens.
                     </p>
                 </header>
                 <div class="spw-settings-cluster__actions" id="config-shortcuts" role="group" aria-label="Configuration links">
-                    <a class="operator-chip" href="?view=readable&amp;meaning=readable&amp;interaction=calm&amp;lighting=balanced">Readable</a>
-                    <a class="operator-chip" href="?view=inspect&amp;meaning=inspect&amp;module-audit=on&amp;module-visuals=on&amp;layout=wide&amp;lighting=guarded">Inspect layout</a>
-                    <a class="operator-chip" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=verbose&amp;layout=atlas&amp;lighting=guarded">QA atlas</a>
-                    <a class="operator-chip" href="?view=readable&amp;meaning=rich&amp;flavor=culinary&amp;palette=craft">Culinary lens</a>
-                    <a class="operator-chip" href="?semanticDensity=rich&amp;cognitiveHandles=on&amp;showSemanticMetadata=on&amp;interaction=responsive&amp;fieldResonance=field">Region menu</a>
-                    <a class="operator-chip" href="?semanticDensity=rich&amp;cognitiveHandles=on&amp;showSemanticMetadata=on&amp;interaction=expressive&amp;fieldResonance=choral&amp;operatorHighlighting=on">Ornament valve</a>
+                    <a class="spw-chip" data-spw-handle="true" href="?view=readable&amp;meaning=readable&amp;interaction=calm&amp;lighting=balanced" data-spw-operator="wonder" data-spw-action="inspect">? Readable</a>
+                    <a class="spw-chip" data-spw-handle="true" href="?view=inspect&amp;meaning=inspect&amp;module-audit=on&amp;module-visuals=on&amp;layout=wide&amp;lighting=guarded" data-spw-operator="wonder">? Inspect layout</a>
+                    <a class="spw-chip" data-spw-handle="true" href="?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;diagnostics=verbose&amp;layout=atlas&amp;lighting=guarded" data-spw-operator="wonder" data-spw-action="inspect">? QA atlas</a>
+                    <a class="spw-chip" data-spw-handle="true" href="?view=readable&amp;meaning=rich&amp;flavor=culinary&amp;palette=craft" data-spw-operator="wonder" data-spw-action="inspect">? Culinary lens</a>
+                    <a class="spw-chip" data-spw-handle="true" href="?semanticDensity=rich&amp;cognitiveHandles=on&amp;showSemanticMetadata=on&amp;interaction=responsive&amp;fieldResonance=field" data-spw-operator="wonder" data-spw-action="inspect">? Region menu</a>
+                    <a class="spw-chip" data-spw-handle="true" href="?semanticDensity=rich&amp;cognitiveHandles=on&amp;showSemanticMetadata=on&amp;interaction=expressive&amp;fieldResonance=choral" data-spw-operator="wonder" data-spw-action="inspect">? Ornament valve</a>
                 </div>
-                <button type="button" class="operator-chip" id="customize-shortcuts" data-spw-feature="custom-shortcuts">customize shortcuts</button>
-                <span class="spw-settings-cluster__note" style="font-size:0.68rem; opacity:0.8; display:block; margin-top:0.2rem;">
-                  Menu chrome: <code>data-spw-shell-menu-presentation</code> or <code>?shellMenuPresentation=modal</code> (adaptive | modal | drawer). Modal uses layer dimmer + overlay nav (no content push). Experimental; see shell-disclosure + chrome.css.
-                </span>
+                <button type="button" class="spw-chip" data-spw-handle="true" id="customize-shortcuts" data-spw-feature="custom-shortcuts" data-spw-operator="potential" data-spw-action="explore">~customize_shortcuts</button>
                 <div class="spw-settings-cluster__readout" aria-label="Active tuner readout">
                     <span class="spec-pill">color <span data-settings-state="colorTuner">balanced</span></span>
                     <span class="spec-pill">layout <span data-settings-state="layoutTuner">reading</span></span>
@@ -3158,7 +3351,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                     container.innerHTML = '';
                     list.forEach(item => {
                         const a = document.createElement('a');
-                        a.className = 'operator-chip';
+                        a.className = 'spw-chip';
+                        a.dataset.spwHandle = 'true';
                         a.href = item.href;
                         a.textContent = item.label;
                         container.appendChild(a);
@@ -3173,7 +3367,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                         {label: 'QA atlas', href: '?view=inspect&meaning=inspect&debug=css,layout&diagnostics=verbose&layout=atlas&lighting=guarded'},
                         {label: 'Culinary lens', href: '?view=readable&meaning=rich&flavor=culinary&palette=craft'},
                         {label: 'Region menu', href: '?semanticDensity=rich&cognitiveHandles=on&showSemanticMetadata=on&interaction=responsive&fieldResonance=field'},
-                        {label: 'Ornament valve', href: '?semanticDensity=rich&cognitiveHandles=on&showSemanticMetadata=on&interaction=expressive&fieldResonance=choral&operatorHighlighting=on'}
+                        {label: 'Ornament valve', href: '?semanticDensity=rich&cognitiveHandles=on&showSemanticMetadata=on&interaction=expressive&fieldResonance=choral'}
                     ];
                 }
 
@@ -3259,7 +3453,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="read"
             data-spw-category-family="register"
             data-spw-collectability="medium"
@@ -3267,7 +3461,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-context="settings"
             data-spw-form="circle"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="settled"
+            data-spw-region="curriculum"
             data-spw-locality="medium"
             data-spw-promptability="ambient"
             data-spw-role="reference"
@@ -3275,28 +3470,24 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="curriculum-control"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#curriculum-control">@curriculum_control</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#curriculum-control" data-spw-operator="perspective">@curriculum_control</a>
                 <h2>Curriculum Management</h2>
             </header>
 
-            <p class="inline-note">
+            <p data-spw-textual-role="note">
                 Manage your Consideration Register. You can save your current progress as a checkpoint or reset the substrate
                 to its default un-popped state.
             </p>
 
             <div class="button-group">
-                <button class="operator-chip" id="btn-save-checkpoint" type="button">
-                    <span class="log-op">$</span> save_checkpoint
-                </button>
-                <button class="operator-chip" id="btn-reset-haptics" type="button">
-                    <span class="log-op">!</span> reset_curriculum
-                </button>
+                <button class="spw-chip" data-spw-handle="true" id="btn-save-checkpoint" type="button" data-spw-operator="substrate" data-spw-action="save"><span class="log-op">$</span>save_checkpoint</button>
+                <button class="spw-chip" data-spw-handle="true" id="btn-reset-haptics" type="button" data-spw-operator="action" data-spw-action="reset"><span class="log-op">!</span>reset_curriculum</button>
             </div>
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="read"
             data-spw-category-family="register"
             data-spw-collectability="medium"
@@ -3304,7 +3495,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-context="settings"
             data-spw-form="brace"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="settled"
+            data-spw-region="read"
             data-spw-locality="medium"
             data-spw-promptability="ambient"
             data-spw-role="spell-board"
@@ -3312,12 +3504,12 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="spell-board"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#spell-board">@spell_board</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#spell-board" data-spw-operator="perspective">@spell_board</a>
                 <h2>Spell Board</h2>
             </header>
 
-            <p class="inline-note">Gathered curriculum ingredients appear here as a technical spell.</p>
+            <p data-spw-textual-role="note">Keep a trail of links and sections you want to revisit. Save it with a name, restore it later, or reopen its items in the cauldron to mix something new. Spw calls this reusable trail a spell.</p>
             <div class="spw-reason-strip" aria-label="Spell gesture seeds">
                 <div>
                     <strong>Charge preview</strong>
@@ -3332,7 +3524,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                     <p><code>@gesture_settle { cue: "Escape" return: "focused prose" }</code></p>
                 </div>
             </div>
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 If you are imagining RPG Wednesday enchantments, think of these as three small spell families:
                 <strong>charge</strong> to inspect a sigil without commitment, <strong>project</strong> to open the
                 brace or region menu on purpose, and <strong>settle</strong> to close the layer cleanly and keep the
@@ -3362,7 +3554,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
         </script>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="read"
             data-spw-category-family="register"
             data-spw-collectability="medium"
@@ -3370,7 +3562,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-context="settings"
             data-spw-form="brace"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="settled"
+            data-spw-region="trace"
             data-spw-locality="medium"
             data-spw-promptability="ambient"
             data-spw-role="registry"
@@ -3378,12 +3571,12 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-wonder="comparison constraint locality"
             id="cognitive-trace"
         >
-            <header class="frame-heading">
-                <a class="frame-sigil" href="#cognitive-trace">$cognitive_trace</a>
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#cognitive-trace" data-spw-operator="substrate">$cognitive_trace</a>
                 <h2>Cognitive Web Trace</h2>
             </header>
 
-            <p class="inline-note">
+            <p data-spw-textual-role="note">
                 A transparent interpretation of your technical resonance. As you develop care and focus through the technical
                 substrate, your subjective frame settles into this operable spell.
             </p>
@@ -3396,7 +3589,7 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
         </section>
 
         <section
-            class="site-frame"
+            class="spw-frame"
             data-spw-affordance="tune"
             data-spw-category-family="register"
             data-spw-collectability="medium"
@@ -3404,7 +3597,8 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
             data-spw-context="settings"
             data-spw-form="circle"
             data-spw-kind="frame"
-            data-spw-liminality="entry"
+            data-spw-liminality="settled"
+            data-spw-region="payment"
             data-spw-locality="medium"
             data-spw-meaning="which payment methods to display on the support card"
             data-spw-promptability="ambient"
@@ -3417,17 +3611,33 @@ spwCompose.controls.composition.snapshot().map(box => box.story)
                 <h2>Support Card Payment Options</h2>
             </header>
 
-            <p class="inline-note">
-                Choose which payment methods appear on the support card. One must always remain active.
+            <p data-spw-textual-role="note">
+                Recurring doors — Patreon and GitHub Sponsors — stay on <a href="/services/#support">Services</a>. This list is for the one-time card. One method must always remain active.
             </p>
 
-            <div data-spw-region="body" id="payment-settings-container">
+            <div data-spw-slot="body" id="payment-settings-container">
                 <!-- Rendered by payment-card.js -->
             </div>
         </section>
 
-        <spw-site-footer></spw-site-footer>
+        <section class="spw-frame" id="wonder-kin" data-spw-kind="frame" data-spw-role="routing" data-spw-region="path" data-spw-liminality="settled" data-spw-wonder="comparison constraint locality" data-spw-seed="page_settings_settings__wonder_kin">
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#wonder-kin" data-spw-operator="wonder">?[same_questions]</a>
+                <h2 id="wonder-kin-title">Same Questions, Other Rooms</h2>
+            </header>
+            <p data-spw-textual-role="note" data-spw-copy-depth="normal">Settings asks what differs (differ), what the rules are (rules), and what stays local (local), as controls. Every chip below shares all three as prose, so the brackets stay full.</p>
+            <nav class="frame-operators" aria-labelledby="wonder-kin-title">
+                <a class="spw-chip" data-spw-handle="true" href="/topics/software/" data-spw-operator="concept-edge" data-spw-wonder="comparison constraint locality" title="what differs · what the rules are · what stays local. Readable source, named structure, deterministic projections.">&gt;software[differ.rules.local]</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/math/" data-spw-operator="concept-edge" data-spw-wonder="comparison constraint locality" title="what differs · what the rules are · what stays local. Field notes from topology and symmetry to thresholds.">&gt;math[differ.rules.local]</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/software/browser/" data-spw-operator="concept-edge" data-spw-wonder="comparison constraint locality" title="what differs · what the rules are · what stays local. The event loop and rendering pipeline under these controls.">&gt;browser[differ.rules.local]</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/software/compilers/" data-spw-operator="concept-edge" data-spw-wonder="comparison constraint locality" title="what differs · what the rules are · what stays local. How source is lowered into forms a machine can run.">&gt;compilers[differ.rules.local]</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/software/lattices/" data-spw-operator="concept-edge" data-spw-wonder="comparison constraint locality" title="what differs · what the rules are · what stays local. Order theory and type systems that preserve meaning.">&gt;lattices[differ.rules.local]</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/binding/" data-spw-operator="concept-edge" data-spw-wonder="comparison constraint locality" title="what differs · what the rules are · what stays local. The = operator: a local value with a stable name, the sigil this register wears.">&gt;binding[differ.rules.local]</a>
+            </nav>
+        </section>
     </article>
 </main>
+
+<spw-site-footer></spw-site-footer>
 </body>
 </html>

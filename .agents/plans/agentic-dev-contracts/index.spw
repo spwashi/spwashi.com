@@ -1,60 +1,27 @@
-# Review 2026-07-12 — keep; this plan owns executable checks and invalidatable caches, not the broader planning ecology.
+# Review 2026-11-06 — archive as landed; check:local is the door, every live plan names it, and both wonders are answered from the tree.
 # Plan Index — agentic-dev-contracts
-#
-# The desired end state is a repo where an agent can answer two basic questions cheaply: "what is this route?" and "did I break the site contract?" The first answer should come from…
 
 #>plan_agentic_dev_contracts_index
 #:index #!plan
 #:operation #!contract
+#:fixity #!stable
 #:layer #!pragmatics
+
+expression = #>agentic_dev_contracts[contract]{check_local.manifest}(scripts)<one_door>
 
 operation = "contract"
 fixity = "stable"
 
-intent: .{
- goal = `The desired end state is a repo where an agent can answer two basic questions cheaply: "what is this route?" and "did I break the site contract?" The first answer should come from a generated manifest instead of repeated ad hoc parsing. The second should come from a single check command instead of remembered shell rituals. This keeps the site hand-authored while making its structure more inspectable. The next optimization layer is agentic development caching: derived, invalidatable summaries that help an agent avoid re-reading the same broad surfaces every turn while still treating authored files as the source of truth.`
- owner = `agentic-dev-contracts`
- kind = `plan`
- bucket = `semantic_rails`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "semantics | pragmatics"
- collaboration_phase = "tending"
- memory_tier = "warm"
- bucket = "semantic_rails"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `Cheap falsification: route manifest, check posture, generated caches with explicit invalidation.`
- concepts = #[
-  `route-manifest`,
-  `check-local`,
-  `invalidation`,
-  `agentic-cache`,
-  `manifest-contract`,
- ][reg=set]
- surfaces = #[
-  `scripts/`,
-  `package.json check scripts`,
-  `.agents/state/`,
- ][reg=set]
- fixity_tier = `stable`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Engineering checklist — commands over opinions.`
- accuracy = `check:local and runtime contracts largely landed; precipitated indexes partial.`
- direction = `Wire plans-index.json invalidation before expanding agentic caches.`
- inspiration = `Did I break it? should be one command away.`
- alignment = `agent-optimization, runtime-bootstrap-performance`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
+@package_json: ~"../../../package.json"
+@plan_agent_optimization: ~"../agent-optimization/index.spw"
+@plan_typescript_integration: ~"../archive/typescript-integration/wip.spw"
+@plan_spw_architecture_ecology: ~"../archive/spw-architecture-ecology/index.spw"
+@plan_spw_inquiry_loop: ~"../spw-inquiry-loop/index.spw"
+@workbench_report: ~"../../../.spw/workbench-report.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
 @site_contracts: ~"../../../scripts/site-contracts.mjs"
 @generate_route_runtime_manifest: ~"../../../scripts/generate-route-runtime-manifest.mjs"
@@ -64,72 +31,141 @@ intent: .{
 @index: ~"../../../.spw/conventions/index.spw"
 @agentic_development_2026_07: ~"../../../.spw/audits/agentic-development-2026-07/"
 @ts: ~"../../../scripts/ts"
+@scripts_dir: ~"../../../scripts/"
+@agents_state_dir: ~"../../../.agents/state/"
+@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
+@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
+@tooling_output_2026_11: ~"../../../.spw/caches/tooling-output-2026-11.spw"
+
+intent: .{
+  owner = #agentic_dev_contracts
+  kind = #!plan
+  bucket = #!semantic_rails
+  artifacts = { @plan }
+  goal = { route_manifest, check_local, invalidation_stamp } ~> cheap_falsification<one_door>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!warm
+  bucket = #!semantic_rails
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = { @generate_route_runtime_manifest, @site_contracts, invalidation_stamp } ~> check_local<one_door>
+  concepts = { route_manifest, check_local, invalidation, agentic_cache, manifest_contract }
+  surfaces = { @scripts_dir, @package_json, @agents_state_dir }
+  fixity = #!stable
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!checklist ~ commands & ~!opinions
+  accuracy = { @generate_route_runtime_manifest, @check_site[stamp] } & ~!(cache[index]{ plans, skills })
+  direction = check_local[one_door] & manifest_staged[moved_pages]
+  inspiration = verification[local] ~> command[single]
+  alignment = { @plan_agent_optimization, #runtime_bootstrap_performance }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- site_contracts = @site_contracts
- generate_route_runtime_manifest = @generate_route_runtime_manifest
- check_site = @check_site
- public_js_site_js = @public_js_site_js
- spw_site_spw = @spw_site_spw
- index = @index
- agentic_development_2026_07 = @agentic_development_2026_07
- ts = @ts
+  plan = @plan
+  site_contracts = @site_contracts
+  generate_route_runtime_manifest = @generate_route_runtime_manifest
+  check_site = @check_site
+  public_js_site_js = @public_js_site_js
+  spw_site_spw = @spw_site_spw
+  index = @index
+  agentic_development_2026_07 = @agentic_development_2026_07
+  ts = @ts
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `plan_ecology_semantics` ; path = `.spw/audits/plan-ecology-semantics-2026-07.spw` }[reg=facet],
-  .{ label = `commit_skill_induction` ; path = `.spw/audits/commit-skill-induction-2026-07/index.spw` }[reg=facet],
-  .{ label = `spw_architecture_ecology` ; path = `.spw/conventions/spw-architecture-ecology.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+  audits = { @plan_ecology_semantics, @commit_skill_induction_2026_07 }
+  conventions = { @spw_architecture_ecology }
+  caches = { @tooling_output_2026_11 }
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `self`
+  owner_rail = #self
+  related_plans = { @plan_agent_optimization, @plan_typescript_integration, @plan_spw_architecture_ecology, @plan_spw_inquiry_loop, #site_source_layout }
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-agentic_dev_contracts-001"
- layer = "pragmatic"
- hypothesis = `The desired end state is a repo where an agent can answer two basic questions cheaply: "what is this route?" and "did I break the site contract?" The first answer should come from a generated manifest instead of repeated ad hoc parsing. The second should come from a single check command instead of remembered shell rituals. This keeps the site hand-authored while making its structure more inspectable. The next optimization layer is agentic development caching: derived, invalidatable summaries that help an agent avoid re-reading the same broad surfaces every turn while still treating authored files as the source of truth.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../scripts/site-contracts.mjs"
- probe_ref = `node scripts/generate-route-runtime-manifest.mjs`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../scripts/site-contracts.mjs unchanged or untested.`
- status = "active"
+  claim_id = "plan-agentic_dev_contracts-001"
+  layer = "pragmatic"
+  expression = { @generate_route_runtime_manifest, @site_contracts } ~> check_local<one_door>
+  hypothesis = "A generated route manifest with a stamped search index and check:local gate verifies site contracts without network calls."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../scripts/site-contracts.mjs"
+  probe_ref = `node scripts/generate-route-runtime-manifest.mjs && npm run check:local`
+  falsification = "Route metadata requires ad-hoc HTML scraping, check:local invokes network audit, or stale index stamps pass unnoticed."
+  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope: a generated route/runtime manifest, a unified npm run check entrypoint, and validation for required route metadata plus shared entry assets.`,
-  `In scope: SVG/spec maps derived from route HTML and public SVG assets so agents can find structural diagram surfaces without grepping the repo.`,
-  `In scope: repo-local script helpers that read route HTML and the site.js staged runtime registry.`,
-  `In scope: future repo-local cache surfaces that summarize plan ownership, skill availability, validation posture, route metadata, and recent maintenance sweeps.`,
- ][reg=set]
- out = #[
-  `Out of scope: caching model opinions, hiding source files behind generated summaries, or treating a past validation result as current without a source-tree invalidation check.`,
- ][reg=set]
+^"contracts_algebra"{
+  ~#with: @scholarly_utilization
+  two_questions = { route_identity; contract_status } ~> { @generate_route_runtime_manifest, @check_site }
+  stamp_ring = manifest_staged[staged_routes] ~ check_site[disk_pages] ~ pre_commit[staged_only]
+  door_split = check_local[offline] & ~!(npm_audit) ~ check[dependency_gate]
 }[reg=facet]
 
-validation: #[
- `node scripts/generate-route-runtime-manifest.mjs`,
- `npm run check`,
- `git diff --check`,
- `node --check for new/edited script modules`,
- `For future generated agent caches: verify the artifact names its source files and invalidation basis, and keep generated outputs out of commits unless the repo already tracks that artifact class.`,
-][reg=set]
+^"measurements"{
+  %check_local_validations {
+    kind = "objective"
+    source = "wonder_plan_script_door (commit 04f58309)"
+    value = 20
+    unit = "plan validations moved onto check:local"
+  }
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does agentic-dev-contracts own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of agentic-dev-contracts?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for agentic-dev-contracts?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether agentic-dev-contracts still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"scope"{
+  in = { @generate_route_runtime_manifest, @site_contracts, @check_site, spec_map[svg], invalidatable_cache }
+  out = { opinions[cached], sources[hidden], receipts[stale] }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: The desired end state is a repo where an agent can answer two basic questions cheaply: "what is this route?" and "did I break the site…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  cache_invalidation = generated_cache ~> { source_files; invalidation_basis }
+  offline_gate = check_local[offline] & ~!(registry_call[network])
+  manifest_authority = @public_js_site_js & route_html ~> @generate_route_runtime_manifest[authoritative]
+}[reg=facet]
+
+^"validation"{
+  !run{ "node scripts/generate-route-runtime-manifest.mjs" }
+  !run{ "npm run check:local" }
+}[reg=facet]
+
+# Prime 2026-09-28. Week of 183 commits: the local door, the staged stamp, and the atlas
+# landed in package.json. These questions keep that door list checkable.
+
+#>wonder_plan_script_door
+?["Which package.json script is the door for did I break the site, and which scripts must stay visible beside it?"]{
+  #:depth #!computational ~#lens(constraint)
+  ~#with: @package_json @plan_agent_optimization
+  ~#taste: "A script stays on the door list only while a broken tree makes that script fail and a quiet tree finishes without a registry call."
+  ~#hypothesis: "check:local is the door. manifest:staged, atlas, audit:portable, wonder, and spw:integrity are instruments the door calls or leaves for a narrower question. check still runs npm audit before that door."
+  ~#tension: "A plan that still names the bare check script sends the next session through npm audit and the network for a question the local gate already answers."
+  ~#expect: "Exit 0: every named instrument is a script, check still runs audit before check:local, and check:local does not."
+  ~#probe(run)
+  !probe{ `node -e 'import fs from "node:fs"; const scripts = JSON.parse(fs.readFileSync("package.json","utf8")).scripts; const need = ["check:local","manifest:staged","atlas","wonder","spw:integrity","audit:portable","typecheck","ecology:language"]; const missing = need.filter((name) => !scripts[name]); if (missing.length || !scripts.check.includes("audit") || scripts["check:local"].includes("audit")) process.exit(1)'` }
+  $%[script.door, script.audit, script.visible]
+  ~#answer: "script.door (2026-11-06). check:local is the door: package.json gives it no audit step, 04f58309 moved the last twenty plan validations onto it, and no live plan names the bare check script. check is check:local after npm audit, kept for dependency changes (AGENTS.md, Validation). The instruments stay visible beside it as their own scripts."
+  ~<"../agent-optimization/index.spw"> ~<"../archive/typescript-integration/wip.spw">
+}
+
+#>wonder_plan_stamp
+?["Does a green check:local mean the search index matches the pages this commit staged?"]{
+  #:depth #!computational ~#lens(memory)
+  ~#with: @package_json @generate_route_runtime_manifest
+  ~#taste: "A generated index stays trusted only while its stamp names the pages that moved it."
+  ~#hypothesis: "manifest:staged builds the index from the staged set. check-site compares the stamp to the pages on disk. The pre-commit hook compares it to the pages staged. Those are three readings of one affordance."
+  ~#tension: "Two sessions can share a tree. A stamp built from the other session's pages can look current until the hook, or the hook can omit pages this session meant to include."
+  ~#expect: "check-site.mts reads the stamp against disk first and, when it drifts, passes only if the staged index matches the staged routes; the pre-commit hook runs manifest-stamp.mjs --staged."
+  ~#probe(run)
+  !probe{ `rg -n "stagedConsistent|manifest-stamp.mjs --staged" scripts/ts/check-site.mts scripts/githooks/pre-commit` }
+  $%[stamp.staged, stamp.disk, stamp.hook]
+  ~#answer: "stamp.hook (2026-11-06). A green check:local reads stamp.disk and, since da9ff415, forgives drift that lives only in unstaged pages once the staged index matches the staged routes. Only the pre-commit hook (scripts/lib/manifest-stamp.mjs --staged, ee230e19) asks of this commit alone. The tension's last case stays human: a page the session forgot to stage is invisible to all three."
+  ~<"../site-source-layout/wip.spw">
+}

@@ -22,7 +22,7 @@
     data-spw-page-role="composition-reference"
     data-spw-layout="reading"
     data-spw-register="editorial"
-    data-spw-related-routes="/design/|/design/runtime/|/design/components/|/design/experiments/css/|/about/website/|/topics/software/spw/|/play/|/settings/">
+    data-spw-related-routes="/design/|/design/runtime/|/design/components/|/design/experiments/css/|/about/website/|/topics/software/spw/|/play/|/settings/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <spw-site-header
@@ -34,7 +34,7 @@
 
 <main id="main-content" tabindex="-1" aria-labelledby="composition-title">
     <article
-        class="site-frame"
+        class="spw-frame"
         id="composition-bundles"
         data-spw-kind="frame"
         data-spw-role="reference"
@@ -44,9 +44,9 @@
         data-spw-composition-flow="stack"
         data-spw-inspect-mode-group="composition-lens"
     >
-        <div class="frame-topline composition-topline">
+        <div class="frame-topline composition-topline" data-spw-slot="header">
             <div class="composition-topline__meta">
-                <a class="frame-sigil" href="#composition-bundles">#&gt;composition_bundles</a>
+                <a class="frame-sigil" href="#composition-bundles" data-spw-operator="frame">#&gt;composition_bundles</a>
                 <div class="spec-strip">
                     <span class="spec-pill">standalone CSS</span>
                     <span class="spec-pill">portable JS</span>
@@ -61,6 +61,8 @@
                 data-spw-role="control"
                 data-spw-lens-chrome="silent"
                 data-spw-lens-track="row"
+                data-spw-operator="mode"
+                data-spw-semantic-expression="composition[read]{open.sit}"
             >
                 <button type="button" class="frame-sigil" data-mode-group="composition-lens" data-set-mode="read" aria-pressed="true">read</button>
                 <button type="button" class="frame-sigil" data-mode-group="composition-lens" data-set-mode="inspect" aria-pressed="false">inspect</button>
@@ -68,7 +70,7 @@
             </div>
         </div>
 
-        <div class="composition-hero" data-spw-feature="composition-hero">
+        <div class="composition-hero" data-spw-feature="composition-hero" data-spw-feature-traits="field-guide inspectable" data-spw-feature-progression="familiarity" data-spw-feature-memory="session" data-spw-feature-trigger="view">
             <section
                 class="hook-call"
                 id="composition-hook"
@@ -78,20 +80,23 @@
                 data-spw-affordance="orient"
                 aria-label="Composition entry hook"
             >
-                <p class="hook-lede spw-playable-hook">Take one contract home — not the whole site shell.</p>
+                <p id="design-composition-lede" class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="design.composition.hook.lede" data-spw-semantic-expression="composition[bundle]{contract}(home)<route>">Take one contract home — not the whole site shell.</p>
+                <p class="hook-invitation">Open the composition lens with <kbd>[</kbd>. Sit with <kbd>]</kbd>.</p>
                 <p class="hook-sub">
                     <span data-spw-perspective="objective">Objective:</span> CSS and JS bundles that stay inspectable.
                 </p>
                 <p class="hook-sub">
-                    <span data-spw-perspective="subjective">Subjective:</span> enough wonder left that reuse still feels like browser craft.
+                    <span data-spw-perspective="subjective">Subjective:</span> enough wonder left that reuse still feels like browser craft. Read, inspect, and reuse deepen for this session.
                 </p>
             </section>
 
             <div class="composition-hero__title">
-                <p class="page-kicker">Design / Composition / Reuse</p>
+                <p data-spw-textual-role="kicker">Design / Composition / Reuse</p>
                 <h1 id="composition-title">Standalone bundles should teach composition, theming, and browser behavior without carrying the whole site.</h1>
             </div>
         </div>
+
+        <div class="spw-theme-bench" data-spw-theme-expression><code class="language-spw">theme@[neutral-paper]{auto}(reading)&lt;read&gt;</code></div>
 
         <div class="composition-copy-stack" data-spw-feature="composition-copy-layers" aria-label="Copy layers by lens and depth">
             <p data-spw-copy-lens="default read" data-spw-copy-label="default">
@@ -109,6 +114,12 @@
                 Reuse means copy a disposition: tokens, grammar, and small inspectable gestures.
                 Leave ornament and route shell behind so the host page keeps its own weather.
             </p>
+            <p data-spw-copy-lens="banked-ember dark" data-spw-copy-label="ember theme" data-spw-semantic-expression="composition[ember]{contrast.charge}&lt;night&gt;">
+                In ember dark mode, translucent surfaces drop decorative elevation first so ink contrast holds along structural seams.
+            </p>
+            <p data-spw-copy-lens="glass-console workbench" data-spw-copy-label="console theme" data-spw-semantic-expression="composition[console]{inspect.timing}&lt;workbench&gt;">
+                With Glass Console active, bundle boundaries align to catalog timing arcs and explicit root attributes.
+            </p>
             <p data-spw-copy-depth="rich" data-spw-copy-label="rich">
                 Treat scripts as spells: small repeatable gestures that change the document in inspectable ways.
             </p>
@@ -123,7 +134,7 @@
             <p><strong>share path</strong> query composer · cauldron offer</p>
         </div>
 
-        <section class="frame-panel" aria-labelledby="browser-wonder-title" data-spw-kind="panel" data-spw-role="principle" data-spw-wonder="browser literate extensible" data-spw-component-variant="ambient">
+        <section class="spw-panel" id="browser-wonder" aria-labelledby="browser-wonder-title" data-spw-kind="panel" data-spw-role="principle" data-spw-wonder="browser literate extensible" data-spw-component-variant="ambient">
             <h2 id="browser-wonder-title">Browser wonder</h2>
             <p data-mode-group="composition-lens" data-mode-panel="read">
                 A browser is an unusually generous runtime: markup can stay readable, stylesheets can express a
@@ -141,7 +152,7 @@
         </section>
 
         <section
-            class="frame-panel"
+            class="spw-panel"
             aria-labelledby="partial-lab-title"
             data-site-feature-lab-panel
             data-site-settings-scope
@@ -152,9 +163,9 @@
             data-spw-wonder="orchestration presence theatrics"
             id="partial-theatrics-lab"
         >
-            <p class="page-kicker">Specimen · feature partial theatrics</p>
+            <p data-spw-textual-role="kicker">Specimen · feature partial theatrics</p>
             <h2 id="partial-lab-title">Tune presence, schedule, and theatrics in situ</h2>
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 This route already declares <code>feature-discovery</code> on the body.
                 Clusters with <code>data-spw-feature</code> get field-guide ornaments when that module mounts.
                 Enhancement climate (live) changes how loud those ornaments feel;
@@ -179,16 +190,17 @@
                     <div data-spw-query-composer-fields class="spw-query-composer__fields"></div>
                     <code class="spw-query-composer__preview" data-spw-query-composer-preview>…</code>
                     <div class="spw-query-composer__actions vibe-widget-actions" data-spw-query-composer-actions>
-                        <button type="button" class="operator-chip" data-spw-query-composer-copy>Copy link</button>
-                        <button type="button" class="operator-chip" data-spw-query-composer-apply>Apply setup</button>
-                        <button type="button" class="operator-chip" data-spw-query-composer-cauldron>Offer to cauldron</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-spw-query-composer-copy data-spw-operator="potential">~copy_link</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-spw-query-composer-apply data-spw-operator="action">!apply[setup]</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-spw-query-composer-cauldron data-spw-operator="potential" data-spw-action="explore">~offer_to_cauldron</button>
                     </div>
                 </section>
                 <div class="vibe-widget-actions" role="group" aria-label="Enhancement climate">
-                    <button class="operator-chip" type="button" data-site-setting-set="enhancementLevel:minimal">Minimal theatrics</button>
-                    <button class="operator-chip" type="button" data-site-setting-set="enhancementLevel:balanced">Balanced</button>
-                    <button class="operator-chip" type="button" data-site-setting-set="enhancementLevel:rich">Rich theatrics</button>
+                    <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="enhancementLevel:minimal" data-spw-operator="potential" data-spw-action="explore">~minimal_theatrics</button>
+                    <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="enhancementLevel:balanced" data-spw-operator="potential" data-spw-action="explore">~balanced</button>
+                    <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="enhancementLevel:rich" data-spw-operator="potential" data-spw-action="explore">~rich_theatrics</button>
                 </div>
+                <spw-include src="scripts-off-tuning"></spw-include>
                 <div class="vibe-widget-meta">
                     <span class="spec-pill">enhancement: <span data-settings-state="enhancementLevel">minimal</span></span>
                     <span class="spec-pill">lab: <span data-site-feature-lab-status>authored</span></span>
@@ -201,13 +213,13 @@
                     data-site-feature-lab-toggles
                 ></div>
                 <div class="vibe-widget-actions">
-                    <button class="operator-chip" type="button" data-site-feature-lab-clear>Clear session lab + reload</button>
-                    <a class="operator-chip" href="/settings/#partial-theatrics-lab">Full lab on settings</a>
+                    <button class="spw-chip" data-spw-handle="true" type="button" data-site-feature-lab-clear data-spw-operator="action">!clear[session_lab_reload]</button>
+                    <a class="spw-chip" data-spw-handle="true" href="/settings/#partial-theatrics-lab" data-spw-operator="potential" data-spw-action="explore">~full_lab_on_settings</a>
                 </div>
             </div>
         </section>
 
-        <section class="frame-panel" aria-labelledby="css-bundle-title" data-spw-kind="panel" data-spw-role="bundle">
+        <section class="spw-panel" id="css-bundle" aria-labelledby="css-bundle-title" data-spw-kind="panel" data-spw-role="bundle">
             <h2 id="css-bundle-title">CSS composition bundle</h2>
             <p>
                 <code>/public/css/compose.css</code> imports tokens, typography, grammar, components, handles, and
@@ -216,12 +228,12 @@
                 keep its own layout.
             </p>
             <pre><code>&lt;link rel="stylesheet" href="/public/css/compose.css"&gt;</code></pre>
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 Direct file: <a href="/public/css/compose.css">compose.css</a>
             </p>
         </section>
 
-        <section class="frame-panel" aria-labelledby="js-bundle-title" data-spw-kind="panel" data-spw-role="bundle">
+        <section class="spw-panel" id="js-bundle" aria-labelledby="js-bundle-title" data-spw-kind="panel" data-spw-role="bundle">
             <h2 id="js-bundle-title">JavaScript composition bundle</h2>
             <p>
                 <code>/public/js/compose.js</code> exports selector contracts, dataset/style writers, interaction-loop
@@ -234,12 +246,12 @@
   createLoopRecord,
   getPaletteResonanceSwatches
 } from '/public/js/compose.js';</code></pre>
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 Direct file: <a href="/public/js/compose.js">compose.js</a>
             </p>
         </section>
 
-        <section class="frame-panel" aria-labelledby="starter-inventory-title" data-spw-kind="panel" data-spw-role="starter-inventory">
+        <section class="spw-panel" id="starter-inventory" aria-labelledby="starter-inventory-title" data-spw-kind="panel" data-spw-role="starter-inventory">
             <h2 id="starter-inventory-title">Starter inventory</h2>
             <p>
                 New-site and component experiments should begin by inventorying the portable layer. The local command
@@ -247,12 +259,12 @@
                 Spwashi-specific surfaces that should stay behind by default.
             </p>
             <pre><code>npm run starter:inventory -- --check</code></pre>
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 Start with the inventory, then choose one component specimen from <a href="/design/components/">the component glossary</a>.
             </p>
         </section>
 
-        <section class="frame-panel" aria-labelledby="expressive-register-title" data-spw-kind="panel" data-spw-role="register-demo" data-spw-register="depth">
+        <section class="spw-panel" id="expressive-register" aria-labelledby="expressive-register-title" data-spw-kind="panel" data-spw-role="register-demo" data-spw-register="depth">
             <h2 id="expressive-register-title">Expressive register sample</h2>
             <p>
                 Registers let portable components show approach, distance, and arrival through a shared scalar field
@@ -268,7 +280,63 @@
 &lt;/section&gt;</code></pre>
         </section>
 
-        <section class="frame-panel" aria-labelledby="console-instrumentation-title" data-spw-kind="panel" data-spw-role="instrumentation">
+        <section class="spw-panel" id="compare-differentials" aria-labelledby="compare-differentials-title" data-spw-kind="panel" data-spw-role="compare-demo" data-spw-register="attention">
+            <h2 id="compare-differentials-title">Inline comparison differentials</h2>
+            <p>
+                A register says how loudly a channel speaks. A comparison says where two marks sit on one range.
+                Keep both poles as handles so an editor can retune place or measure-kind without rewriting the sentence.
+            </p>
+            <p>
+                Felt load versus measured cost
+                <span class="spw-compare" data-spw-compare="energy" data-spw-compare-kind="hybrid" data-spw-register="attention" data-spw-semantic-expression="compare[energy]{query.fleet}">
+                    <span class="spw-compare__axis">energy</span>
+                    <span class="spw-compare__rail" aria-hidden="true">
+                        <i class="spw-compare__tick" data-spw-place="low"></i>
+                        <i class="spw-compare__tick" data-spw-place="high"></i>
+                    </span>
+                    <a class="spw-chip spw-compare__pole" data-spw-handle="true" href="/topics/software/spw/#concept-form-lab" data-spw-place="low" data-spw-measure-kind="objective" data-spw-operator="value">*0.3Wh</a>
+                    <span class="spw-compare__diff" data-spw-operator="potential">~</span>
+                    <a class="spw-chip spw-compare__pole" data-spw-handle="true" href="/topics/software/spw/#concept-form-lab" data-spw-place="high" data-spw-measure-kind="objective" data-spw-operator="value">*fleet</a>
+                </span>
+            </p>
+            <pre><code>&lt;span class="spw-compare" data-spw-compare="energy" data-spw-compare-kind="hybrid" data-spw-register="attention"&gt;
+  &lt;a class="spw-chip" data-spw-handle="true" data-spw-place="low" data-spw-measure-kind="objective" data-spw-operator="value"&gt;*0.3Wh&lt;/a&gt;
+  &lt;span data-spw-operator="potential"&gt;~&lt;/span&gt;
+  &lt;a class="spw-chip" data-spw-handle="true" data-spw-place="high" data-spw-measure-kind="objective" data-spw-operator="value"&gt;*fleet&lt;/a&gt;
+&lt;/span&gt;</code></pre>
+            <p data-spw-textual-role="note">Contract: <code>.spw/conventions/comparison-differentials.spw</code>. Atlas specimen: <a href="/topics/software/spw/#compare-differentials">concept-form lab</a>.</p>
+        </section>
+
+        <section class="spw-panel" id="join-crawl" aria-labelledby="join-crawl-title" data-spw-kind="panel" data-spw-role="join-demo" data-spw-form="brace">
+            <h2 id="join-crawl-title">Joins you can challenge</h2>
+            <div class="semantic-contract-grid" data-spw-feature="join-specimens">
+                <article class="semantic-contract-card" data-spw-join="common" data-spw-semantic-expression="bin[feedstock]{cullet,grog,fiber}">
+                    <span class="semantic-contract-token">{cullet,grog,fiber}</span>
+                    <strong>Common</strong>
+                    <p>Feedstock in one bin. Not a crawl.</p>
+                </article>
+                <article class="semantic-contract-card" data-spw-join="ident" data-spw-semantic-expression="board[workshop]{mill.laminate.cure}">
+                    <span class="semantic-contract-token">{mill.laminate.cure}</span>
+                    <strong>Identifier</strong>
+                    <p>One name. Parser keeps it whole.</p>
+                </article>
+                <article class="semantic-contract-card" data-spw-join="crawl">
+                    <span class="semantic-contract-token">{mill}.{laminate}.{cure}</span>
+                    <strong>Crawl</strong>
+                    <p>Complete practices. Hydration does not infer this from dots.</p>
+                </article>
+                <article class="semantic-contract-card" data-spw-join="project">
+                    <span class="semantic-contract-token">scrap ~&gt; mill ~&gt; temper</span>
+                    <strong>Project</strong>
+                    <p>Potential, then an edge.</p>
+                </article>
+            </div>
+            <p data-spw-textual-role="note">
+                Contract: <code>.spw/language/dot-join.spw</code>. Atlas: <a href="/topics/software/spw/#join-crawl">joins</a>. Parser: <code>__SPW_SITE__.parser.parse</code>. Quest: <a href="/about/domains/spw.quest/">spw.quest</a> (crawl prompt on that page).
+            </p>
+        </section>
+
+        <section class="spw-panel" id="console-instrumentation" aria-labelledby="console-instrumentation-title" data-spw-kind="panel" data-spw-role="instrumentation">
             <h2 id="console-instrumentation-title">Console instrumentability</h2>
             <p>
                 The composition bundle includes small logging and inspection helpers for browser-console work. They do
@@ -285,7 +353,7 @@ markInstrumented('[data-spw-kind="card"]', 'demo-spell');
 spwCompose.inspect('[data-spw-kind="card"]');</code></pre>
         </section>
 
-        <section class="frame-panel" aria-labelledby="query-disposition-title" data-spw-kind="panel" data-spw-role="query-disposition">
+        <section class="spw-panel" id="query-disposition" aria-labelledby="query-disposition-title" data-spw-kind="panel" data-spw-role="query-disposition">
             <h2 id="query-disposition-title">Query disposition</h2>
             <p>
                 Documentation and demos can opt into URL-driven tuning. Query parameters can set CSS variables,
@@ -299,14 +367,14 @@ spwCompose.inspect('[data-spw-kind="card"]');</code></pre>
 &amp;spw-reflow=density</code></pre>
         </section>
 
-        <section class="frame-panel" aria-labelledby="css-svg-learning-title" data-spw-kind="panel" data-spw-role="learning-path" data-spw-wonder="css svg inspection">
+        <section class="spw-panel" id="css-svg-learning" aria-labelledby="css-svg-learning-title" data-spw-kind="panel" data-spw-role="learning-path" data-spw-wonder="css svg inspection">
             <h2 id="css-svg-learning-title">CSS and SVG learning path</h2>
             <p>
                 The portable files should be useful for people who learn by inspecting a living page. Start with the
-                CSS rule bench to see selector scope, cascade layer, and box model as visible state. Then move to the
+                CSS rule bench to see selector scope, cascade layer, and box model as visible state. The layer is priority, not a download. Then move to the
                 SVG lab to see how the same variables become paths, nodes, labels, and screenshot-ready diagrams.
             </p>
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 Start here: <a href="/design/experiments/css/#css-rule-bench">CSS rule bench</a>,
                 <a href="/design/experiments/css/#css-variable-lab">CSS variable lab</a>,
                 <a href="/design/experiments/svg/#svg-tunability-contract">SVG tunability</a>.
@@ -316,7 +384,7 @@ spwDesignExperiments.inspectTokens();
 spwCompose.inspect('[data-spw-svg-host]');</code></pre>
         </section>
 
-        <section class="frame-panel" aria-labelledby="reuse-boundary-title" data-spw-kind="panel" data-spw-role="boundary">
+        <section class="spw-panel" id="reuse-boundary" aria-labelledby="reuse-boundary-title" data-spw-kind="panel" data-spw-role="boundary">
             <h2 id="reuse-boundary-title">Reuse boundary</h2>
             <p>
                 Use these bundles when the goal is to study or reuse composition primitives. Use <code>style.css</code>
@@ -324,7 +392,7 @@ spwCompose.inspect('[data-spw-svg-host]');</code></pre>
             </p>
         </section>
 
-        <section class="frame-panel" aria-labelledby="spellcasting-title" data-spw-kind="panel" data-spw-role="metaphor" data-spw-wonder="spellcasting composition">
+        <section class="spw-panel" id="spellcasting" aria-labelledby="spellcasting-title" data-spw-kind="panel" data-spw-role="metaphor" data-spw-wonder="spellcasting composition">
             <h2 id="spellcasting-title">Scripts as spells, stylesheets as disposition</h2>
             <p>
                 The browser is the field where documents become interactive surfaces. A script spell is a small, named
@@ -337,7 +405,7 @@ writeDatasetValue(card, 'spwCast', 'preview');
 const record = createLoopRecord('preview', 'operator');</code></pre>
         </section>
 
-        <section class="frame-panel" aria-labelledby="spatial-gravity-title" data-spw-kind="panel" data-spw-role="spatial-demo" data-spw-wonder="gravity edge extent variant">
+        <section class="spw-panel" id="spatial-gravity" aria-labelledby="spatial-gravity-title" data-spw-kind="panel" data-spw-role="spatial-demo" data-spw-wonder="gravity edge extent variant">
             <h2 id="spatial-gravity-title">Spatial gravity bench</h2>
             <p>
                 Width and height are two independent axes. <code>measure</code> is the inline band; <code>extent</code>
@@ -348,7 +416,7 @@ const record = createLoopRecord('preview', 'operator');</code></pre>
             </p>
             <p>
                 Scroll the page and watch each specimen narrate its own gravity. Nothing is hard-coded to a breakpoint;
-                <code>runtime/spatial-gravity.js</code> measures the live rectangle and writes the variant.
+                <code>runtime/physics/spatial-gravity.js</code> measures the live rectangle and writes the variant.
             </p>
 
             <div class="spatial-gravity-bench"
@@ -398,13 +466,13 @@ const record = createLoopRecord('preview', 'operator');</code></pre>
                             <p class="spatial-gravity-status"><span data-spw-pack-readout>resize to see the variant</span></p>
                         </div>
                         <div class="pack-card__actions" data-spw-pack-region="actions" data-spw-slot="actions">
-                            <a class="operator-chip" href="#literate-extension-title">inspect contract</a>
-                            <a class="operator-chip" href="/design/components/">compare components</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#literate-extension-title" data-spw-operator="frame">#&gt;inspect_contract</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/design/components/" data-spw-operator="potential" data-spw-action="explore">~components</a>
                         </div>
                     </div>
                 </article>
             </div>
-            <p class="frame-note">
+            <p data-spw-textual-role="note">
                 <strong>Slot report:</strong> this compact specimen maps figure → media, body → body, and actions → actions.
                 Header and footer are intentionally absent rather than silently inferred.
             </p>
@@ -429,7 +497,7 @@ const record = createLoopRecord('preview', 'operator');</code></pre>
             </div>
         </section>
 
-        <section class="frame-panel" aria-labelledby="literate-extension-title" data-spw-kind="panel" data-spw-role="extension-contract">
+        <section class="spw-panel" id="literate-extension" aria-labelledby="literate-extension-title" data-spw-kind="panel" data-spw-role="extension-contract">
             <h2 id="literate-extension-title">Literate extension contract</h2>
             <p>
                 Extensible behavior should be explainable from the document outward. Name the field with CSS variables,

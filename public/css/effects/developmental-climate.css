@@ -6,7 +6,12 @@
    - Uses subtle structural, spatial, and interaction cues.
    - Maintains full backward compatibility with older [data-spw-spirit-phase].
    - Consumes modern --climate-* variables when available.
+   Loaded with the climate runtime — weather, not first-paint structure.
    ========================================================================== */
+
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+
+@layer effects {
 
 /* ==========================================================================
    1. Climate Interface + Legacy Aliases
@@ -293,7 +298,7 @@ body {
 }
 
 /* Subtle structural cues only */
-:where(.site-frame) {
+:where(.spw-frame) {
   background-image: var(--climate-seam);
   border-inline-start: var(--climate-seam-width) solid var(--climate-frame-left-rail);
   transition:
@@ -310,7 +315,7 @@ body {
 /* Card-like surfaces */
 :where(
   .frame-card, .media-card, .media-focus-card, .operator-card,
-  .frame-panel, .mode-panel, .pretext-surface, .settings-category,
+  :is(.spw-panel, .frame-panel), .mode-panel, .pretext-surface, .settings-category,
   .settings-fieldset, .spw-console, .spw-nav-panel, .vibe-widget,
   .settings-state-card, .settings-nav-card, .settings-structure-card
 ) {
@@ -324,7 +329,7 @@ body {
 
 :where(
   .frame-card, .media-card, .media-focus-card, .operator-card,
-  .frame-panel, .mode-panel, .vibe-widget,
+  :is(.spw-panel, .frame-panel), .mode-panel, .vibe-widget,
   .settings-state-card, .settings-nav-card, .settings-structure-card
 ):is(:hover, :focus-within) {
   transform: translateY(var(--climate-hover-lift));
@@ -380,19 +385,19 @@ body {
    ========================================================================== */
 
 :where(
-  .site-frame, .frame-panel, .frame-card, .media-card,
+  .spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .media-card,
   .media-focus-card, .operator-card, .mode-panel, .vibe-widget, .settings-fieldset
 ) {
   --climate-local-gap: calc(var(--component-gap, 0.9rem) * var(--climate-gap-scale));
   --climate-local-pad: calc(var(--component-pad, 0.9rem) * var(--climate-pad-scale));
 }
 
-:where(.site-frame) {
+:where(.spw-frame) {
   gap: var(--climate-local-gap, 1rem);
 }
 
 :where(
-  .frame-panel, .frame-card, .media-card, .media-focus-card,
+  :is(.spw-panel, .frame-panel), .frame-card, .media-card, .media-focus-card,
   .operator-card, .mode-panel, .vibe-widget, .settings-fieldset
 ) {
   gap: var(--climate-local-gap, 0.55rem);
@@ -405,7 +410,7 @@ body {
   [data-author-surface],
   .author-surface,
   .manuscript-surface
-) :where(.frame-panel, .frame-card, .vibe-widget, .settings-fieldset) {
+) :where(:is(.spw-panel, .frame-panel), .frame-card, .vibe-widget, .settings-fieldset) {
   padding: var(--climate-local-pad, 0.9rem);
 }
 
@@ -459,20 +464,20 @@ body {
    ========================================================================== */
 
 :where(
-  .site-frame, .frame-card, .media-card, .media-focus-card, .operator-card,
-  .frame-panel, .mode-panel, .spec-pill, .operator-chip, .frame-sigil,
+  .spw-frame, .frame-card, .media-card, .media-focus-card, .operator-card,
+  :is(.spw-panel, .frame-panel), .mode-panel, .spec-pill, .spw-chip, .frame-sigil,
   .syntax-token, .spw-delimiter
 )[data-spw-selection="focused"] {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--climate-accent) 16%, transparent);
 }
 
 :where(
-  .site-frame, .frame-card, .media-card, .media-focus-card, .operator-card,
-  .frame-panel, .mode-panel, .spec-pill, .operator-chip, .frame-sigil
+  .spw-frame, .frame-card, .media-card, .media-focus-card, .operator-card,
+  :is(.spw-panel, .frame-panel), .mode-panel, .spec-pill, .spw-chip, .frame-sigil
 )[data-spw-selection="active"],
 :where(
-  .site-frame, .frame-card, .media-card, .media-focus-card, .operator-card,
-  .frame-panel, .mode-panel, .spec-pill, .operator-chip, .frame-sigil
+  .spw-frame, .frame-card, .media-card, .media-focus-card, .operator-card,
+  :is(.spw-panel, .frame-panel), .mode-panel, .spec-pill, .spw-chip, .frame-sigil
 )[data-spw-selection="selected"] {
   border-color: var(--climate-accent-line-strong);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--climate-accent) 22%, transparent),
@@ -641,7 +646,7 @@ body {
 }
 
 :where(html:is([data-spw-developmental-indicators="off"], [data-spw-phase-indicators="off"]))
-:where(.site-frame) {
+:where(.spw-frame) {
   background-image: none;
   border-inline-start-color: transparent;
 }
@@ -655,17 +660,23 @@ body {
    10. Dark Mode + High Contrast + Reduced Motion
    ========================================================================== */
 
+html[data-spw-color-mode="dark"] {
+  --climate-badge-bg: color-mix(in srgb, var(--climate-accent) 16%, var(--surface-strong));
+  --climate-badge-text: color-mix(in srgb, var(--climate-accent) 56%, var(--ink-strong));
+  --climate-menu-bg: color-mix(in srgb, var(--surface-strong) 90%, var(--climate-accent) 10%);
+  --climate-menu-shadow: 0 12px 30px color-mix(in srgb, black 24%, transparent);
+}
+
 @media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="dark"],
-  html:not([data-spw-color-mode="light"]) {
-    --climate-badge-bg: color-mix(in srgb, var(--climate-accent) 16%, rgba(22, 24, 28, 0.92));
-    --climate-badge-text: color-mix(in srgb, var(--climate-accent) 56%, white);
-    --climate-menu-bg: color-mix(in srgb, rgba(18, 20, 24, 0.94) 90%, var(--climate-accent) 10%);
+  html[data-spw-color-mode="auto"] {
+    --climate-badge-bg: color-mix(in srgb, var(--climate-accent) 16%, var(--surface-strong));
+    --climate-badge-text: color-mix(in srgb, var(--climate-accent) 56%, var(--ink-strong));
+    --climate-menu-bg: color-mix(in srgb, var(--surface-strong) 90%, var(--climate-accent) 10%);
     --climate-menu-shadow: 0 12px 30px color-mix(in srgb, black 24%, transparent);
   }
 }
 
-:where(html[data-spw-high-contrast="on"]) {
+html[data-spw-high-contrast="on"] {
   --climate-accent-line: color-mix(in srgb, var(--climate-accent) 58%, var(--ink, currentColor));
   --climate-accent-line-strong: color-mix(in srgb, var(--climate-accent) 72%, var(--ink, currentColor));
   --climate-hint-opacity: 0.82;
@@ -673,18 +684,10 @@ body {
   --climate-outline-strength: 0.44;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :where(*, *::before, *::after) {
-    transition-duration: 1ms !important;
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* The universal animation/transition/scroll-behavior reset for reduced
+   motion lives once, in reset/base.css §12. Because !important resolves
+   earlier-layer-first across @layer boundaries, restating it here (effects
+   layer, which loads after reset) had zero effect — reset's copy always
+   won this contest regardless of specificity. */
 
-:where(html[data-spw-reduce-motion="on"]) :where(*, *::before, *::after) {
-  transition-duration: 1ms !important;
-  animation-duration: 1ms !important;
-  animation-iteration-count: 1 !important;
-  scroll-behavior: auto !important;
 }

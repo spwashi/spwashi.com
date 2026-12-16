@@ -17,7 +17,8 @@
 :where(.site-header nav, body > header nav) {
   grid-area: nav;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  justify-content: safe flex-start;
   align-items: center;
   width: 100%;
   max-inline-size: min(100%, var(--shell-nav-max-width));
@@ -33,6 +34,7 @@
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.55rem;
   border: 1.5px solid color-mix(in oklab, var(--spw-shell-chrome-line-local) 86%, transparent);
   border-radius: var(--shell-panel-radius-loose);
   background:
@@ -41,17 +43,30 @@
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.36),
     var(--spw-elevation-card-shadow, 0 4px 12px rgba(0,0,0,0.032));
+  /*
+   * Never fade the start. A two-sided mask plus overflow is what ate
+   * "Home / About". Overflow hint is trailing-only, and only when tight.
+   */
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+:where(
+  .site-header[data-spw-nav-fit="tight"] nav,
+  .site-header[data-spw-nav-fit="compressed"] nav,
+  body > header[data-spw-nav-fit="tight"] nav,
+  body > header[data-spw-nav-fit="compressed"] nav
+) {
+  justify-content: flex-start;
   mask-image: linear-gradient(
     90deg,
-    transparent,
-    #000 1.1rem,
+    #000 0,
     #000 calc(100% - 1.1rem),
     transparent
   );
   -webkit-mask-image: linear-gradient(
     90deg,
-    transparent,
-    #000 1.1rem,
+    #000 0,
     #000 calc(100% - 1.1rem),
     transparent
   );
@@ -62,7 +77,7 @@
      comfortable targets.
    - Nav surface can host .spw-site-rhythm for living momentum without
      competing with link text. */
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   :where(.site-header nav, body > header nav) {
     padding-inline: 0.35rem;
     scroll-snap-type: x mandatory;
@@ -90,6 +105,7 @@
    it picks up a bit more of the living rhythm without overpowering text. */
 :where(.site-header nav a[data-spw-grounded="true"],
        body > header nav a[data-spw-grounded="true"],
+       .site-footer a[data-spw-grounded="true"],
        .site-header nav a[aria-current="page"],
        body > header nav a[aria-current="page"]) {
   opacity: 0.98;
@@ -174,6 +190,36 @@
   transform-origin: top center;
 }
 
+/* --------------------------------------------------------------------------
+   Toggle mode is a disclosed menu, not a clipped strip.
+
+   The base nav is a horizontally scrollable row — `display: flex` with
+   `overflow-x: auto` — which is right for the inline mode where it sits in the
+   header as a strip. Toggle mode inherited that layout and only clipped it
+   vertically, so a disclosed mobile menu opened as the same sideways-scrolling
+   row: every destination past the viewport edge sat off-screen behind a
+   horizontal scroll nobody expects a menu to need.
+
+   Clipping is a reveal, not a layout. A disclosed menu is a list, so toggle
+   mode changes the axis rather than only the clip. Inline mode keeps the strip.
+   -------------------------------------------------------------------------- */
+
+:where(.site-header[data-spw-menu-mode="toggle"] nav, body > header[data-spw-menu-mode="toggle"] nav) {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  /* A menu wraps to its own height; it never scrolls sideways. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: none;
+  max-block-size: min(70svh, 32rem);
+}
+
+:where(.site-header[data-spw-menu-mode="toggle"] nav, body > header[data-spw-menu-mode="toggle"] nav) > * {
+  inline-size: 100%;
+  scroll-snap-align: none;
+}
+
 :where(.site-header[data-spw-menu-mode="toggle"] nav, body > header[data-spw-menu-mode="toggle"] nav) {
   clip-path: inset(0 0 100% 0 round var(--shape-panel, 0.82rem));
   transition:
@@ -192,9 +238,9 @@
 :where(.site-header[data-spw-menu-mode="toggle"] nav, body > header[data-spw-menu-mode="toggle"] nav)::before {
   content: "";
   position: absolute;
-  inset: -18% -10% auto;
+  inset: -18% 0 auto;
   block-size: 56%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   pointer-events: none;
   opacity: calc(var(--spw-nav-field-depth, 0) * 0.78);
   background:
@@ -470,10 +516,11 @@
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
+  justify-content: safe center;
   gap: calc(var(--shell-nav-gap-block) + 0.08rem) calc(var(--shell-nav-gap-inline) - 0.06rem);
   list-style: none;
   margin: 0;
-  padding: 0.48rem 0;
+  padding: 0.48rem 0.2rem;
   min-width: 0;
   width: max-content;
   min-width: 100%;
@@ -484,9 +531,14 @@
   width: 100%;
   min-width: 0;
   justify-content: center;
+  justify-content: safe center;
 }
 
 :where(.site-header li, body > header li) {
+  /* list-item keeps an anonymous line box beside the link. That strut
+     grows after first paint and drops the page. Flex makes the item the link. */
+  display: flex;
+  align-items: center;
   margin: 0;
   min-width: 0;
   flex: 0 0 auto;
@@ -526,7 +578,7 @@
   text-decoration: none;
   font-size: var(--shell-nav-font-size);
   font-weight: 500;
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 86%, transparent);
+  color: var(--ink, #14181a);
   line-height: var(--spw-control-line-height, 1.04);
   text-align: center;
   text-wrap: nowrap;
@@ -571,7 +623,7 @@
   position: absolute;
   inset: auto 0.62rem 0.32rem;
   height: var(--spw-shell-link-trace-weight, 1.5px);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 70%, transparent);
   opacity: var(--spw-shell-link-trace-opacity, 0);
   transform: scaleX(var(--spw-shell-link-trace-scale, 0.24));
@@ -589,11 +641,11 @@
   clip-path: inset(0 0 0 0 round 999px);
 }
 
-:where(.site-header nav a, body > header nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip) {
+:where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header nav a, body > header nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip) {
   gap: 0.34rem;
 }
 
-:where(.site-header nav a, body > header nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip)::before {
+:where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header nav a, body > header nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip)::before {
   content: attr(data-spw-nav-prefix);
   display: inline-flex;
   align-items: center;
@@ -607,11 +659,11 @@
   flex: 0 0 auto;
 }
 
-:where(.site-header nav a, body > header nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip)::after {
+:where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header nav a, body > header nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip)::after {
   display: none;
 }
 
-:where(.site-header nav a, body > header nav a)[data-spw-nav-destination="projection"]:not(.operator-chip) {
+:where(.site-header nav a, body > header nav a)[data-spw-nav-destination="projection"]:not(.spw-chip) {
   border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 14%, transparent);
 }
 
@@ -656,7 +708,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   text-decoration: none;
 }
 
-@media (min-width: 981px) {
+@media (min-width: 61.25rem) {
   :where(.site-header, body > header) {
     --shell-header-height: 3.1rem;
     --shell-header-pad-block: 0.12rem;
@@ -669,20 +721,6 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
     max-inline-size: min(100%, var(--shell-nav-max-width));
     padding: 0.28rem 0.42rem;
     border-radius: calc(var(--shell-panel-radius-loose) - 0.16rem);
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 0.85rem,
-      #000 calc(100% - 0.85rem),
-      transparent
-    );
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 0.85rem,
-      #000 calc(100% - 0.85rem),
-      transparent
-    );
   }
 
   :where(.site-header ul, body > header ul) {
@@ -741,12 +779,12 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   }
 
   .spw-header-actions {
-    max-inline-size: min(36vw, 19rem);
+    max-inline-size: min(44vw, 28rem);
   }
 
   .spw-attention-posture-pill {
-    inline-size: 12.4rem;
-    max-inline-size: 12.4rem;
+    inline-size: auto;
+    max-inline-size: 22rem;
   }
 
   .header-op-indicator {
@@ -765,7 +803,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   }
 }
 
-@media (min-width: 981px) and (max-width: 1240px) {
+@media (min-width: 61.25rem) and (max-width: 76rem) {
   :where(.site-header[data-spw-menu-mode="inline"] ul, body > header[data-spw-menu-mode="inline"] ul) {
     flex-wrap: wrap;
     justify-content: center;
@@ -781,6 +819,24 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   --shell-nav-font-size: var(--text-size-label, 0.8rem);
   --shell-nav-gap-inline: 0.36rem;
   --shell-nav-padding-inline: 0.64rem;
+}
+
+:where(
+  .site-header[data-spw-nav-fit="tight"] nav,
+  .site-header[data-spw-nav-fit="compressed"] nav,
+  body > header[data-spw-nav-fit="tight"] nav,
+  body > header[data-spw-nav-fit="compressed"] nav
+) {
+  justify-content: flex-start;
+}
+
+:where(
+  .site-header[data-spw-nav-fit="tight"] ul,
+  .site-header[data-spw-nav-fit="compressed"] ul,
+  body > header[data-spw-nav-fit="tight"] ul,
+  body > header[data-spw-nav-fit="compressed"] ul
+) {
+  justify-content: flex-start;
 }
 
 .spw-route-menu-host {
@@ -827,7 +883,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   align-items: start;
 }
 
-@media (min-width: 981px) {
+@media (min-width: 61.25rem) {
   :where(.site-header[data-spw-shell-layout="inline-stacked"], body > header[data-spw-shell-layout="inline-stacked"]) {
     --spw-shell-grid-columns: minmax(0, 1fr) minmax(14rem, 19rem) 0 max-content;
   }
@@ -853,6 +909,75 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   gap: var(--spw-shell-row-gap, 0.25rem);
 }
 
+.site-header[data-spw-shell-layout="toggle-field"] .spw-nav-toggle,
+body > header[data-spw-shell-layout="toggle-field"] .spw-nav-toggle {
+  min-inline-size: var(--touch-target-min, 2.75rem);
+  min-block-size: var(--touch-target-min, 2.75rem);
+  padding-inline: 0.55rem;
+  gap: 0;
+}
+
+.site-header[data-spw-shell-layout="toggle-field"] .spw-nav-toggle-copy,
+.site-header[data-spw-shell-layout="toggle-field"] .spw-nav-toggle-meta,
+body > header[data-spw-shell-layout="toggle-field"] .spw-nav-toggle-copy,
+body > header[data-spw-shell-layout="toggle-field"] .spw-nav-toggle-meta {
+  display: none;
+}
+
+/* Pocket and coarse: one disclosure. The hamburger is the control; the
+   strip is not also in the header. Same query as shell-disclosure
+   prefersDrawerMenu(). Open nav occupies the second grid row. */
+@media (pointer: coarse), (max-width: 45rem) {
+  .site-header,
+  body > header {
+    --spw-shell-grid-columns: minmax(0, 1fr) auto auto;
+    --spw-shell-grid-areas:
+      "sigil actions toggle"
+      "nav nav nav";
+  }
+
+  .site-header .spw-nav-toggle,
+  body > header .spw-nav-toggle {
+    display: inline-flex;
+    min-inline-size: var(--touch-target-min, 2.75rem);
+    min-block-size: var(--touch-target-min, 2.75rem);
+    padding-inline: 0.55rem;
+    gap: 0;
+  }
+
+  .site-header .spw-nav-toggle-copy,
+  .site-header .spw-nav-toggle-meta,
+  body > header .spw-nav-toggle-copy,
+  body > header .spw-nav-toggle-meta {
+    display: none;
+  }
+
+  .site-header:not([data-spw-menu="open"]) nav,
+  body > header:not([data-spw-menu="open"]) nav {
+    display: none;
+  }
+
+  .site-header[data-spw-menu="open"] nav,
+  body > header[data-spw-menu="open"] nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-snap-type: none;
+    max-block-size: min(70svh, 32rem);
+    clip-path: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 45rem) {
+  .site-header:not([data-spw-shell-layout="toggle-field"]) .spw-nav-toggle,
+  body > header:not([data-spw-shell-layout="toggle-field"]) .spw-nav-toggle {
+    display: none;
+  }
+}
+
 :where(body[data-spw-features~="shell-trace"] .site-header[data-spw-shell-layout="inline-ribbon"],
        body[data-spw-features~="shell-trace"] > header[data-spw-shell-layout="inline-ribbon"]) {
   --spw-shell-grid-areas:
@@ -860,7 +985,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
     "trace trace trace trace trace";
 }
 
-@media (min-width: 981px) {
+@media (min-width: 61.25rem) {
   .site-header:has(.spw-spell-path),
   body > header:has(.spw-spell-path) {
     --spw-shell-grid-columns: max-content minmax(0, 1fr) minmax(14rem, 19rem) 0 max-content;
@@ -882,39 +1007,31 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
     "trace trace trace trace";
 }
 
-:where(.site-header[data-spw-shell-tune-surface="knob"] .spw-shell-tools-disclosure,
-       body > header[data-spw-shell-tune-surface="knob"] .spw-shell-tools-disclosure) {
+:where(.site-header, body > header)[data-spw-shell-tune-surface="knob"] :where(.spw-shell-tools-disclosure, .spw-shell-utility-disclosure) {
   display: block;
   grid-area: tune;
   justify-self: end;
   align-self: center;
 }
 
-:where(.site-header[data-spw-shell-tune-surface="nested"] .spw-shell-tools-disclosure,
-       body > header[data-spw-shell-tune-surface="nested"] .spw-shell-tools-disclosure) {
+:where(.site-header, body > header)[data-spw-shell-tune-surface="nested"] :where(.spw-shell-tools-disclosure, .spw-shell-utility-disclosure) {
   display: block;
   grid-area: actions;
   justify-self: end;
   align-self: center;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
   overflow: visible;
 }
 
-:where(.site-header[data-spw-shell-tune-surface="nested"] .spw-shell-tools-summary,
-       body > header[data-spw-shell-tune-surface="nested"] .spw-shell-tools-summary) {
+:where(.site-header, body > header)[data-spw-shell-tune-surface="nested"] :where(.spw-shell-tools-summary, .spw-shell-utility-disclosure__summary) {
   min-block-size: 1.82rem;
   padding-inline: 0.34rem;
 }
 
-:where(.site-header[data-spw-shell-tune-surface="nested"] .spw-shell-tools-summary__label,
-       body > header[data-spw-shell-tune-surface="nested"] .spw-shell-tools-summary__label) {
+:where(.site-header, body > header)[data-spw-shell-tune-surface="nested"] :where(.spw-shell-tools-summary__label, .spw-shell-utility-disclosure__label) {
   display: none;
 }
 
-:where(.site-header[data-spw-shell-tune-surface="strip"] .spw-shell-tools-disclosure,
-       body > header[data-spw-shell-tune-surface="strip"] .spw-shell-tools-disclosure) {
+:where(.site-header, body > header)[data-spw-shell-tune-surface="strip"] :where(.spw-shell-tools-disclosure, .spw-shell-utility-disclosure) {
   display: block;
   grid-area: tools;
   grid-column: 1 / -1;
@@ -923,8 +1040,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   overflow: clip;
 }
 
-:where(.site-header[data-spw-shell-tune-surface="knob"] .spw-shell-tools-disclosure[open] > .spw-shell-utility-row,
-       body > header[data-spw-shell-tune-surface="knob"] .spw-shell-tools-disclosure[open] > .spw-shell-utility-row) {
+:where(.site-header, body > header)[data-spw-shell-tune-surface="knob"] :where(.spw-shell-tools-disclosure, .spw-shell-utility-disclosure)[open] > .spw-shell-utility-row {
   position: absolute;
   z-index: calc(var(--z-header, 1000) + 6);
   inset-block-start: calc(100% + 0.38rem);
@@ -937,16 +1053,18 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
     0 14px 34px rgba(14, 18, 20, 0.14);
 }
 
-:where(.site-header[data-spw-shell-tune-surface="strip"] .spw-shell-tools-disclosure[open] > .spw-shell-utility-row,
-       body > header[data-spw-shell-tune-surface="strip"] .spw-shell-tools-disclosure[open] > .spw-shell-utility-row) {
+:where(.site-header, body > header)[data-spw-shell-tune-surface="strip"] :where(.spw-shell-tools-disclosure, .spw-shell-utility-disclosure)[open] > .spw-shell-utility-row {
   position: static;
   inline-size: 100%;
   max-inline-size: 100%;
   box-shadow: none;
 }
 
-:where(.site-header[data-spw-shell-tune-surface="strip"] .spw-attention-posture-panel,
-       body > header[data-spw-shell-tune-surface="strip"] .spw-attention-posture-panel) {
+/* Deliberately not wrapped in :where(). The base rule in header.css is a bare
+   class (0,1,0); flattening this contextual override to 0,0,0 made its
+   `position: fixed` dead code, so the strip variant never applied. */
+.site-header[data-spw-shell-tune-surface="strip"] .spw-attention-posture-panel,
+body > header[data-spw-shell-tune-surface="strip"] .spw-attention-posture-panel {
   position: fixed;
   inset-block-start: calc(var(--spw-shell-menu-offset, var(--shell-header-height, 4rem)) + 0.55rem);
   inset-inline: var(--page-gutter-inline, 1rem);
@@ -954,7 +1072,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   max-inline-size: none;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   :where(.site-header:not([data-spw-shell-layout]), body > header:not([data-spw-shell-layout])) {
     --spw-shell-grid-columns: minmax(0, 1fr);
     --spw-shell-grid-areas:
@@ -963,7 +1081,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25rem) {
   :where(.site-header[data-spw-shell-tune-surface="strip"] .spw-shell-tools-summary__label,
          body > header[data-spw-shell-tune-surface="strip"] .spw-shell-tools-summary__label),
   :where(.site-header[data-spw-shell-tune-surface="knob"] .spw-shell-tools-summary__label,
@@ -1239,7 +1357,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
 
 :where(.site-header[data-spw-menu-mode="toggle"], body > header[data-spw-menu-mode="toggle"]) .header-sigil,
 :where(.site-header[data-spw-menu-mode="toggle"], body > header[data-spw-menu-mode="toggle"]) .spw-nav-toggle {
-  padding-inline: 1rem;
+  padding-inline: 0.55rem;
 }
 
 :where(.site-header[data-spw-menu-mode="toggle"], body > header[data-spw-menu-mode="toggle"]) .header-sigil {
@@ -1318,7 +1436,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   width: 100%;
   box-sizing: border-box;
   justify-content: flex-start;
-  min-height: 2.28rem;
+  min-height: var(--touch-target-min);
   padding: 0.34rem 0.58rem;
   border: 1px solid var(--spw-shell-mobile-card-border);
   border-radius: calc(var(--shape-control, 0.78rem) - 0.16rem);
@@ -1329,8 +1447,8 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
     0 0 0 0 transparent;
 }
 
-:where(.site-header[data-spw-menu-mode="toggle"] nav a, body > header[data-spw-menu-mode="toggle"] nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip)::before,
-:where(.site-header[data-spw-menu-mode="toggle"] nav a, body > header[data-spw-menu-mode="toggle"] nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip)::after {
+:where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header[data-spw-menu-mode="toggle"] nav a, body > header[data-spw-menu-mode="toggle"] nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip)::before,
+:where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header[data-spw-menu-mode="toggle"] nav a, body > header[data-spw-menu-mode="toggle"] nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip)::after {
   content: none;
   display: none;
 }
@@ -1393,7 +1511,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
 :where(.site-header[data-spw-menu-topology="screen-field"] nav, body > header[data-spw-menu-topology="screen-field"] nav) {
   position: fixed;
   inset-block-start: auto;
-  inset-block-end: max(0.65rem, env(safe-area-inset-bottom));
+  inset-block-end: 0;
   inset-inline: max(0.65rem, env(safe-area-inset-left)) max(0.65rem, env(safe-area-inset-right));
   z-index: calc(var(--z-header) + 1);
   display: grid;
@@ -1405,13 +1523,16 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   max-height: min(80dvh, 38rem);
   overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior-x: contain;
-  overscroll-behavior-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y pinch-zoom;
   padding: 0.3rem;
+  padding-block-end: max(0.85rem, env(safe-area-inset-bottom));
   border-width: 1px;
+  border-block-end-width: 0;
   border-radius: clamp(0.82rem, 3vw, 1.05rem);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
   background:
     linear-gradient(180deg, var(--spw-shell-mobile-sheen), transparent 12rem),
     var(--spw-shell-mobile-panel-bg);
@@ -1492,7 +1613,7 @@ body > header[data-spw-shell-pointer="tracking"] nav a:is(:hover, :focus-visible
   min-height: 0;
 }
 
-@media (min-width: 721px) and (max-width: 980px) {
+@media (min-width: 45rem) and (max-width: 61.25rem) {
   :where(.site-header[data-spw-shell-layout="inline-tablet"] nav,
          body > header[data-spw-shell-layout="inline-tablet"] nav,
          .site-header[data-spw-shell-layout="inline-stacked"] nav,

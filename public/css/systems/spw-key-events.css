@@ -15,31 +15,31 @@
   --spw-reveal-frame-strength: 0;
 }
 
-:where(html[data-spw-key-selection="potentiated"]) {
+html[data-spw-key-selection="potentiated"] {
   --spw-key-potential-strength: calc(0.42 + (var(--spw-freshness-weight, 0.5) * 0.2));
 }
 
-:where(html[data-spw-key-selection="actualized"]) {
+html[data-spw-key-selection="actualized"] {
   --spw-key-potential-strength: calc(0.62 + (var(--spw-freshness-weight, 0.5) * 0.28));
 }
 
-:where(html[data-spw-scene-depth]) {
+html[data-spw-scene-depth] {
   --spw-scene-context-strength: calc(0.18 + (min(3, var(--spw-scene-depth, 0)) * 0.12));
 }
 
-:where(html[data-spw-reveal-phase="framing"]) {
+html[data-spw-reveal-phase="framing"] {
   --spw-reveal-frame-strength: calc(0.28 + (var(--spw-reveal-phase-weight, 0.35) * 0.4));
 }
 
-:where(html[data-spw-reveal-phase="revealing"]) {
+html[data-spw-reveal-phase="revealing"] {
   --spw-reveal-frame-strength: calc(0.52 + (var(--spw-reveal-phase-weight, 0.72) * 0.35));
 }
 
-:where(html[data-spw-reveal-phase="revealed"]) {
+html[data-spw-reveal-phase="revealed"] {
   --spw-reveal-frame-strength: calc(0.68 + (var(--spw-reveal-phase-weight, 1) * 0.22));
 }
 
-:where(html[data-spw-reveal-phase="settling"]) {
+html[data-spw-reveal-phase="settling"] {
   --spw-reveal-frame-strength: calc(0.22 + (var(--spw-reveal-phase-weight, 0.28) * 0.3));
 }
 
@@ -269,6 +269,95 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+:where([data-spw-feature="wrap-jobs"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.32rem 0.42rem;
+  margin-block: 0.42rem 0.08rem;
+}
+
+:where([data-spw-feature="wrap-jobs"] .spw-chip) {
+  --spw-control-min-height: 1.7rem;
+  --spw-control-padding-block: 0.16rem;
+  --spw-control-padding-inline: 0.5rem;
+  flex: 1 1 5.2rem;
+  min-inline-size: min(100%, 5.2rem);
+  justify-content: center;
+  text-align: center;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.74rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  max-inline-size: 100%;
+  background: var(--surface-strong, #fff);
+  color: var(--ink-strong, CanvasText);
+  border-color: color-mix(in srgb, var(--line-strong, rgba(14, 18, 20, 0.18)) 68%, var(--active-op-color, var(--teal, #008080)) 32%);
+}
+
+:where([data-spw-feature="wrap-jobs"] .spw-chip[aria-current="true"]) {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--op-mode-color, var(--op-probe-color, #4a2180)) 38%, transparent);
+}
+
+html[data-spw-color-mode="dark"] :where([data-spw-feature="wrap-jobs"] .spw-chip) {
+  background: color-mix(in srgb, var(--surface-panel-strong, var(--surface-strong)) 86%, var(--active-op-color, var(--teal)) 10%);
+  color: var(--ink-strong, CanvasText);
+  border-color: color-mix(in srgb, var(--line-strong) 65%, var(--active-op-color, var(--teal)) 35%);
+}
+
+html[data-spw-color-mode="dark"] [data-spw-surface="about"] :where([data-spw-feature="wrap-jobs"] .spw-chip) {
+  background: var(--about-surface-strong, hsl(24 11% 18%));
+  color: var(--about-ink, var(--ink-strong));
+  border-color: var(--about-line-strong, var(--line-strong));
+}
+
+:where([data-spw-feature="wrap-jobs"] [data-spw-copy-depth]) {
+  display: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+:where([data-spw-feature="wrap-jobs"] [data-spw-copy-depth])::before,
+:where([data-spw-feature="wrap-jobs"] [data-spw-copy-depth])::after {
+  content: none;
+  display: none;
+}
+
+:where(
+  html[data-spw-semantic-density="minimal"] [data-spw-feature="wrap-jobs"] [data-spw-copy-depth="entry"],
+  html:not([data-spw-semantic-density]) [data-spw-feature="wrap-jobs"] [data-spw-copy-depth="entry"]
+) {
+  display: inline;
+}
+
+:where(
+  html[data-spw-semantic-density="normal"] [data-spw-feature="wrap-jobs"] [data-spw-copy-depth="normal"]
+) {
+  display: inline;
+}
+
+:where(
+  html[data-spw-runtime-posture="precision"] [data-spw-feature="wrap-jobs"] [data-spw-copy-depth="technical"],
+  html[data-spw-semantic-density="rich"] [data-spw-feature="wrap-jobs"] [data-spw-copy-depth="technical"]
+) {
+  display: inline;
+}
+
+:where(
+  html[data-spw-runtime-posture="precision"] [data-spw-feature="wrap-jobs"] [data-spw-copy-depth]:not([data-spw-copy-depth="technical"]),
+  html[data-spw-semantic-density="rich"] [data-spw-feature="wrap-jobs"] [data-spw-copy-depth]:not([data-spw-copy-depth="technical"])
+) {
+  display: none;
+}
+
+:where(.hook-call[data-spw-scene-state="entered"] .hook-sub) {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {

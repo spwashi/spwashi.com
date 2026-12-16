@@ -17,7 +17,7 @@
     gap: 0.9rem;
   }
 
-  & :is(#plan-relationships, #plan-discovery) .frame-panel {
+  & :is(#plan-relationships, #plan-discovery) :is(.spw-panel, .frame-panel) {
     min-width: 0;
     border-color: color-mix(in srgb, var(--plans-line) 96%, transparent);
     border-radius: 12px;
@@ -27,22 +27,22 @@
       0 5px 14px rgba(34, 22, 14, 0.035);
   }
 
-  & :is(#plan-relationships, #plan-discovery) .frame-panel h3 {
+  & :is(#plan-relationships, #plan-discovery) :is(.spw-panel, .frame-panel) h3 {
     color: color-mix(in srgb, var(--plans-ink) 90%, var(--plans-accent-2));
   }
 
-  & :is(#plan-relationships, #plan-discovery) .frame-panel :is(p, li) {
+  & :is(#plan-relationships, #plan-discovery) :is(.spw-panel, .frame-panel) :is(p, li) {
     color: var(--plans-ink-mid);
   }
 
   /* Links and chips */
-  & a:not(.frame-card, .operator-chip, .frame-sigil, .syntax-token) {
+  & a:not(.frame-card, .spw-chip, .frame-sigil, .syntax-token) {
     color: color-mix(in srgb, var(--plans-accent) 86%, var(--plans-ink));
     text-decoration-color: color-mix(in srgb, var(--plans-accent) 28%, transparent);
     text-underline-offset: 0.16em;
   }
 
-  & a:not(.frame-card, .operator-chip, .frame-sigil, .syntax-token):is(:hover, :focus-visible) {
+  & a:not(.frame-card, .spw-chip, .frame-sigil, .syntax-token):is(:hover, :focus-visible) {
     color: color-mix(in srgb, var(--plans-accent-2) 82%, var(--plans-accent));
     text-decoration-color: currentColor;
     outline: none;
@@ -52,8 +52,8 @@
     gap: 0.5rem 0.6rem;
   }
 
-  & .operator-chip {
-    border-radius: 999px;
+  & .spw-chip {
+    border-radius: var(--radius-pill, 999px);
     background: color-mix(in srgb, var(--plans-surface-strong) 94%, var(--plans-accent) 6%);
     border-color: color-mix(in srgb, var(--plans-accent) 18%, transparent);
     color: color-mix(in srgb, var(--plans-accent) 86%, var(--plans-ink));
@@ -62,7 +62,7 @@
       0 1px 3px rgba(35, 22, 16, 0.04);
   }
 
-  & .operator-chip:is(:hover, :focus-visible) {
+  & .spw-chip:is(:hover, :focus-visible) {
     background: color-mix(in srgb, var(--plans-surface-strong) 90%, var(--plans-accent) 10%);
     border-color: color-mix(in srgb, var(--plans-accent) 28%, transparent);
     color: var(--plans-ink);

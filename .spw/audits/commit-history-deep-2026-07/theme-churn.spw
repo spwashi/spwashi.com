@@ -3,6 +3,8 @@
 #>commit_history_deep_theme_churn
 #:audit #!git #!history
 #:operation #!audit
+#:fixity #!tending
+#:layer #!pragmatics
 
 @index: ~"./index.spw"
 @commit_skill_induction: ~"../commit-skill-induction-2026-07/index.spw"
@@ -19,7 +21,7 @@
   }[reg=facet]
 
   conventional_commits: .{
-    `feat:` ≈ 15
+    `feat:` = `≈ 15`
     `feat(site):` = 5
     `fix:` = 7
     `refactor(css):` = 4

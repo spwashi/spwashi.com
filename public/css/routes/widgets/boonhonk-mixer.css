@@ -403,7 +403,7 @@
   }
 
   &[data-spw-selection="focused"] .bhm-node-dot {
-    transform: scale(1.09);
+    transform: scale(var(--spw-armed-scale, 1.01));
     stroke: color-mix(in oklab, var(--bhm-operator-color, var(--bhm-accent)) 44%, white);
     stroke-width: 2.6;
     filter:
@@ -417,7 +417,7 @@
   }
 
   &[data-spw-selection="selected"] .bhm-node-dot {
-    transform: scale(1.03);
+    transform: scale(var(--spw-hover-scale, 1.006));
   }
 
   &[data-spw-selection="focused"] .bhm-node-label,
@@ -508,6 +508,16 @@
   gap: 0.65rem;
 }
 
+.bhm-expression {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  letter-spacing: 0.02em;
+  color: var(--ink-soft, inherit);
+}
+
 .bhm-color-preview {
   width: 100%;
   height: 2.5rem;
@@ -536,7 +546,7 @@
   width: fit-content;
   padding: 0.18rem 0.5rem;
   border: 1px solid color-mix(in oklab, var(--bhm-accent) 18%, var(--bhm-line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--bhm-bg) 78%, transparent);
   color: var(--bhm-text-soft);
   font-family: var(--site-mono-font, var(--font-mono, monospace));
@@ -617,7 +627,7 @@
   padding: 0.2rem 0.5rem;
   border: 1px solid color-mix(in oklab, var(--bhm-operator-border, var(--bhm-line)) 86%, var(--bhm-line));
   border-radius: 0.35rem;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--surface-soft, rgba(255, 255, 255, 0.5));
   color: var(--bhm-text-soft);
   font-family: var(--site-mono-font, var(--font-mono, monospace));
   font-size: 0.72rem;
@@ -672,7 +682,7 @@
   min-height: 1.55rem;
   padding: 0.14rem 0.44rem;
   border: 1px solid color-mix(in oklab, var(--bhm-accent) 16%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--page-bg, #f8f7f5) 92%, transparent);
   color: var(--bhm-text-soft);
   font-family: var(--site-mono-font, var(--font-mono, monospace));
@@ -706,7 +716,7 @@
    7. Responsive
    ========================================================================== */
 
-@media (max-width: 500px) {
+@media (max-width: 32rem) {
   .bhm-wrapper {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
@@ -725,25 +735,8 @@
 
 /* ==========================================================================
    8. Reduced motion
+   --------------------------------------------------------------------------
+   The static-glyph contract for .bhm-* parts lives once, in
+   effects/material.css ("Static Glyph Contract"), merged with the
+   equivalent rules for seed-card and services-configurator.
    ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .bhm-polygon,
-  .bhm-spoke,
-  .bhm-center,
-  .bhm-center-label,
-  .bhm-node-dot,
-  .bhm-node-label,
-  .bhm-color-preview,
-  .bhm-val,
-  .bhm-op-chip,
-  .bhm-taste-chip,
-  .bhm-secondary-polygon,
-  .bhm-taste-envelope,
-  .bhm-bias-ring {
-    transition: none !important;
-    animation: none !important;
-    transform: none !important;
-    filter: none !important;
-  }
-}

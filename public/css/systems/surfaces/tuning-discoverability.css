@@ -16,13 +16,24 @@
   --tuning-edge-strength: 0.28;
 }
 
+/* Anchor context authored at first paint so idle tuning-discovery does not flip positioning. */
+:where(
+  [data-site-settings-scope],
+  [data-spw-affordance="tune"],
+  .page-panel,
+  .generic-panel,
+  .reading-card,
+  .note-card
+) {
+  position: relative;
+}
+
 /* Ambient vellum edge on outermost tunable scopes */
 :where(html[data-spw-tuning-discoverability="ambient"], html[data-spw-tuning-discoverability="revealed"])
   :where(
     [data-spw-tuning-surface="true"][data-site-settings-scope],
     [data-spw-tuning-surface="true"][data-spw-affordance="tune"]
   ) {
-  position: relative;
   border-inline-start: 2px solid color-mix(
     in srgb,
     var(--tuning-pulse-color) calc(var(--tuning-edge-strength) * 100%),
@@ -66,7 +77,7 @@
   gap: 0.22rem;
   align-items: center;
   padding: 0.12rem 0.34rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px dashed color-mix(in srgb, var(--tuning-pulse-color) 28%, transparent);
   background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 88%, var(--tuning-pulse-color) 12%);
   color: color-mix(in srgb, var(--tuning-pulse-color) 72%, var(--ink) 28%);
@@ -84,10 +95,6 @@
 }
 
 /* Embedded extension handles: component anatomy, not separate settings panels. */
-:where([data-spw-embedded-tuning-host="true"]) {
-  position: relative;
-}
-
 :where(.spw-embedded-tuning-handle) {
   --embedded-tuning-accent: var(--active-op-color, #008080);
   position: absolute;
@@ -100,7 +107,7 @@
   max-inline-size: min(100%, 22rem);
   padding: 0.12rem;
   border: 1px solid color-mix(in srgb, var(--embedded-tuning-accent) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, color-mix(in srgb, #fff 18%, transparent), transparent),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 88%, var(--embedded-tuning-accent) 12%);
@@ -155,21 +162,18 @@
   appearance: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.22rem;
+  min-inline-size: 3.2rem;
   min-block-size: 1.35rem;
   padding: 0.12rem 0.38rem;
   border: 1px solid color-mix(in srgb, var(--embedded-tuning-accent) 18%, var(--line, rgba(0, 0, 0, 0.14)));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
   cursor: pointer;
   font: inherit;
   letter-spacing: 0.04em;
-}
-
-:where(.spw-embedded-tuning-handle[data-spw-hypermedia-extension] .spw-embedded-tuning-handle__chip) {
-  min-inline-size: 3.2rem;
-  justify-content: center;
 }
 
 :where(.spw-embedded-tuning-handle__chip:is(:hover, :focus-visible)) {
@@ -190,7 +194,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--embedded-tuning-accent) 12%, transparent);
 }
 
-@media (max-width: 620px) {
+@media (max-width: 40rem) {
   :where(.spw-embedded-tuning-handle) {
     inset-block-start: auto;
     inset-block-end: max(0.42rem, env(safe-area-inset-bottom));
@@ -257,7 +261,7 @@
   min-block-size: 1.45rem;
   padding: 0.14rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color) 18%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong) 90%, var(--active-op-color) 10%);
   color: var(--ink);
   font-size: 0.62rem;

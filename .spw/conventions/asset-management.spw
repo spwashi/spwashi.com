@@ -1,12 +1,17 @@
+# Asset Management — standard workflow for adding and managing semantic image assets across the site
 #>asset_management_convention
 #:convention #!assets
+#:operation #!contract
+#:fixity #!tending
+#:layer #!pragmatics
 
 ^"workflow"{
   ~#note: "Standard workflow for adding and managing semantic image assets across the site"
 
   intake: {
-    source: "Midjourney renders, illustrations, screenshots, motifs"
+    source: "Midjourney renders, Grok Imagine stills, illustrations, screenshots, motifs"
     destination: "public/images/renders/{date}-{purpose}/ for archiving; public/images/assets/{surface}/ for deployment"
+    imagine: "An Imagine still is an image asset: spirit name, sidecar .spw, register in assets.spw. Do not leave it as anonymous chat fodder."
   }
 
   naming: {
@@ -19,7 +24,7 @@
     tools: [
       "/image-naming-magic [image-path] — interactive visual analysis and name suggestion"
     ]
-    documentation: ~"../assets.spw :: workflow.naming"
+    documentation: ~"../assets.spw#workflow"
   }
 
   optimization: {
@@ -35,7 +40,7 @@
       motifs: { icon: "64x64", display: "256x256", large: "512x512" }
     }
     quality_targets: { thumb: 40, display: 60, hero: 75 }
-    documentation: ~"../assets.spw :: workflow.optimization"
+    documentation: ~"../assets.spw#workflow"
   }
 
   metadata: {
@@ -127,10 +132,40 @@
   }
 }
 
+^"staging"{
+  ~#note: "Algorithmic pre-processing for raw renders that are candidates for a theme pack or a component-genre primitive, not yet a named/optimized asset. This is upstream of naming and optimization, not a replacement for them — a staged primitive still needs image-naming-magic and image-optimize before it can be promoted."
+  ~#thesis: "midjourney-design-concepts/PLAN.md already governs promotion: render inspiration -> extract design principle -> prototype in CSS/HTML -> validate on real routes -> optionally promote optimized image asset. Staging is the first arrow. A staged primitive is reference material, same as any other unpromoted render — do not treat 'sliced' as a shortcut past that pipeline."
+
+  method: {
+    tool: ~"../../scripts/slice-render-primitives.mjs"
+    approach: "ImageMagick grid-crop a source render into N square candidates at a target tile size, plus wash (quiet bleed), edge (structure map), icon (64px punch), and nucleus (center 55%). No new npm dependency. Approximate tropes are allowed because stills now interpret; replace_later stays true until a human names the sidecar and a route actually uses the crop."
+    output: "public/images/renders/_staged-primitives/<slug>/ — draft .spw sidecar per derivative, fixity=experimental, promoted=false. Never a route or theme-pack reference; that edit stays human-judged."
+    source_pools: [
+      "00.unsorted/tiles/ — renders authored with MJ's --tile flag; the intended source for background-texture candidates",
+      "00.unsorted/aesthetics/, 00.unsorted/hero-images/ — untapped candidates for hero/card promotion, same review gate as public/images/renders/unsorted-curation/",
+      "public/images/renders/_raw/, renders/papergami/ — larger archives; sample deliberately, do not batch-process the whole folder in one pass"
+    ]
+  }[reg=facet]
+
+  affinity_fields: {
+    ~#note: "Added to a staged sidecar's own facet, alongside spirit/thematic_mapping — a hypothesis to test against real routes, not a rule that binds the asset."
+    theme_pack_candidate: "One of neutral-paper | ritual-vellum | oxide-ledger | electric-studio | copper-brace | glass-console | banked-ember | none — which public/css/themes/packs.css token palette the render's color/material reads closest to, if any."
+    component_genre_candidate: "One of frame-card | media-card | software-card | operator-card | plan-card | compare-card | none — which card family (public/css/components/cards.css) the crop's scale and material suit, if any."
+    theme_set: "A named climate (vellum-hex, algorithm-lattice, …). A still of 3–4 icons from one set should ask which pack you are in. That is the reason to wonder."
+    trope: "Approximate visual story. Screenshots interpret tropes; the crop may be replaced later without renaming the spirit."
+    icon_candidate: "true when the 64px edge-punch is legible as a glyph in a set."
+    replace_later: "true until a human demo on a real route. Staging on /design/materials/ is allowed as a replace-later bed."
+    rule: "Do not embed these rasters in core CSS. Flourish/idle plates and design-lab figures only. Sensation-review-gate still applies before a pack or card family consumes a crop."
+  }[reg=facet]
+}[reg=facet]
+
 ^"documentation_references"{
   @asset_discovery: ~"../assets.spw"
   @naming_skill: ~"../../.agents/skills/image-naming-magic/SKILL.md"
   @optimization_skill: ~"../../.agents/skills/image-optimize/SKILL.md"
   @naming_vocabulary: ~"../../.agents/skills/image-naming-magic/references/naming-lexicon.spw"
   @size_tiers: ~"../../.agents/skills/image-optimize/references/size-tiers.spw"
+  @slicing_script: ~"../../scripts/slice-render-primitives.mjs"
+  @midjourney_promotion_rule: ~"../../.agents/plans/midjourney-design-concepts/PLAN.md"
+  @style_cohesion: ~"../../.agents/plans/archive/style-image-cohesion/PLAN.md"
 }

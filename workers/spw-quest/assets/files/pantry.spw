@@ -1,0 +1,9 @@
+#>pantry_census
+#:record #!inventory
+
+pantry = shelf[full]{
+  oats, rice, lentils, barley,
+  salt, sugar, yeast, honey,
+  vinegar, oil, cumin, clove,
+  bay, thyme, sage, dill
+}

@@ -242,7 +242,10 @@ function createChip(term) {
   return chip;
 }
 
-export function initAttnRegister(root = document, options = {}) {
+export function initAttnRegister(ctx, root, options = {}) {
+  if (!(root instanceof Node)) {
+    root = (typeof document !== 'undefined' && document.querySelector('main')) || document;
+  }
   const config = createAttnRegisterConfig(options);
   const rootEl = getRootElement(root);
   const body = getSurfaceBody();
@@ -437,11 +440,9 @@ export function initAttnRegister(root = document, options = {}) {
 
     const current = body.dataset.theme || 'atelier-light';
     const next = current === 'atelier-light' ? 'atelier-dark' : 'atelier-light';
-    body.dataset.theme = next;
-
-    document.querySelectorAll('[data-theme-set]').forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.themeSet === next));
-    });
+    document.dispatchEvent(new CustomEvent('spw:blog-theme-set', {
+      detail: { theme: next, source: 'attn-register' },
+    }));
   }
 
   function maybeRefreshFromMutations(mutations) {

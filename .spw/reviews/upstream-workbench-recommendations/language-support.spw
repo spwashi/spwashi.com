@@ -1,0 +1,301 @@
+# Language support — tokens, symbols, navigation and operator-driven reflection
+#
+# What the lexer already knows that the editor does not use.
+#
+# Detail for the review hub beside this folder
+# (upstream-workbench-recommendations.spw). Every ask keeps the same slots in
+# the same order: rank, claim, exists, gap, measured, recommendation, replaces,
+# probe, question. The original asks cite 229aedcf. Later trials name their pin. Nothing here
+# writes to .spw/_workbench.
+
+#>workbench_asks_language_support
+#:review #!workbench #!developer_experience
+#:operation #!audit
+#:fixity #!tending
+#:layer #!pragmatics
+
+@hub: ~"../upstream-workbench-recommendations.spw"
+@positions: ~"../../language/expressions/positional-sets.spw"
+@joins: ~"../../language/dot-join.spw"
+
+operation = "audit"
+fixity = "tending"
+
+expression = asks[language]{tokens.symbols.highlighting.navigation}<upstream>
+
+# ==============================================================================
+# 1d. LANGUAGE SUPPORT — tokens, symbols, highlighting, navigation
+# ==============================================================================
+# Measured with .tmp/lsp_probe.mjs (now scripts/lsp-probe.mjs) against the real server, and with seed.lex()
+# and lite scan() run directly. The lexer and the lite scanner already read
+# this repo's files correctly; the editor and the site do not use them.
+
+^"language_support"{
+
+  tokenizer_integration: .{
+    rank = 1
+    claim: "One language is tokenized six ways, and the two correct tokenizers are used by neither the editor nor the site."
+    exists: "spw-seed lex() and the lite scanner (published as lite-parser in the spwashi scope: browser target, zero dependencies, size-budgeted) share SPW_OPERATORS and SPW_BOUNDS."
+    gap: "Semantic tokens use a regex scanner, the TextMate grammar keeps its own taxonomy, and the site keeps its own operator table and expression readers."
+    measured: .{
+      tokenizers = #[
+        `spw-seed lex(): correct (comments as hash-prose, strings and phrases whole)`,
+        `lite scan(): correct on site expressions, with offsets and bound kinds`,
+        `spw-lsp semantic-tokens.ts: a line scanner of regexes`,
+        `spw.tmLanguage.json: 15 repositories, its own operator taxonomy (arrows, ranges, streams)`,
+        `site operator-detection.js: 19 prefixes, the meaning table`,
+        `site expression-query.js: its own slot reader, query parser and join readers`,
+      ][reg=set]
+      lite_on_a_site_expression = "home[hook]{software.art.practice}(atlas)<person> scans into an identifier, a frame bound and a body bound, with offsets"
+      operator_tables = "lite has 13 operators; the site table has 19 prefixes, adding the frame and layer particles and five characters lite reads as bounds"
+      site_imports_of_lite = 0
+      unused_tools = "seed exports compareLex and classifyTokenGaps"
+    }[reg=facet]
+    recommendation = #[
+      `move the operator table into the workbench as the one character table`,
+      `the lexer and the lite scanner read that table; the TextMate grammar is generated from it, with a fixture check that the two agree`,
+      `semantic tokens come from lex()`,
+      `the site's expression-query.js scans with lite scan()`,
+      `the site's operator-detection.js imports the table and keeps only what the creator decides stays site-side`,
+      `a sensor that runs compareLex across the tokenizers over the corpus and reports where they differ`,
+    ][reg=set]
+    replaces: "hand-kept tables in four places that drift apart"
+    unlocks = #[ `syntax_highlighting`, `symbol_resolution`, `spw_beyond_spw_files`, `expression_query_grammar` ][reg=set]
+    probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs -e "import('./.spw/_workbench/packages/spw-seed/src/lite.ts').then((m) => console.log(m.SPW_OPERATORS))"`
+    creator_call = "2026-10-11: Spw operators should be in the workbench so they can be studied more mindfully within the ethos of Spw development"
+    question: "Which operator meanings move with the characters (names, speech, intent), and which stay as site presentation?"
+  }[reg=facet]
+
+  symbol_resolution: .{
+    rank = 2
+    claim: "Local aliases carry most of the corpus's links, and none of them can be followed."
+    exists: "Go-to-definition on a path citation; diagnostics for root references."
+    gap: "No binder: a use of an alias has no definition or references; duplicates and unused aliases pass; the root-reference regex reads inside phrases."
+    measured: .{
+      alias_declarations = 3977
+      alias_uses = 2947
+      files_using_an_alias = 252
+      definition_on_a_use = "0 results for the operational_semantics use at site.spw:198 and the architecture_ecology use at capture-ecology.spw:44"
+      references_on_a_use = 0
+      duplicate_declaration = "operational_semantics is declared twice in site.spw (lines 99 and 193), unflagged"
+      false_root_reference = "an npm package name inside a backtick phrase (build-runtime-performance-2026-07/build.spw:28) flagged unresolved; the scoped lite-parser name tripped it in this file too until reworded"
+      lint_reads_phrases = "spw lint reports malformed-axis inside a backtick phrase (audits/naming-grammar-js-types-2026-07/naming.spw, the stem_families facet), the same regex-over-parser shape"
+    }[reg=facet]
+    recommendation = #[
+      `a binder over the parse tree: an alias declaration is scoped to its file`,
+      `a use jumps to its declaration; a second jump reaches the file it names`,
+      `references and rename across every use of an alias`,
+      `diagnostics for duplicate, unused and undeclared aliases`,
+      `phrases and strings never bind`,
+      `workspace roots from workspace.spw resolve through the same binder at workspace scope`,
+    ][reg=set]
+    replaces: "searching the file for the alias by hand"
+    unlocks = #[ `file_navigation`, `references_that_navigate` ][reg=set]
+    probe: `node scripts/lsp-probe.mjs . .spw/site.spw definition 198:15`
+    question: "Should an alias jump to its declaration first, or straight to the file it names?"
+  }[reg=facet]
+
+  syntax_highlighting: .{
+    rank = 3
+    claim: "Comments in this repo's style are coloured as code."
+    exists: "The TextMate grammar treats hash lines as comments only as box-drawing dividers, dash banners, wip headers and metadata; the semantic-token scanner documents double-slash comments."
+    gap: "Neither matches the lexer, which reads every hash-space line as a hash-prose comment."
+    measured: .{
+      divider = "a hash-equals divider line returns 78 property.readonly tokens, one per equals sign (upstream-workbench-recommendations.spw:39 and :41)"
+      prose_comment = "a numbered section comment returns number, operator and declaration tokens for its digits, periods and parentheses"
+      strings_and_phrases = "returned whole, as single tokens"
+      legend = "9 token types, 6 modifiers"
+    }[reg=facet]
+    recommendation = #[
+      `semantic tokens from lex()`,
+      `the TextMate grammar reads a hash-space line as a comment, so the first paint agrees with the lexer`,
+      `modifiers that carry meaning: alias declaration and use, anchor declaration, an archived target dimmed, an unresolved citation marked`,
+    ][reg=set]
+    replaces: "dividers and section notes that read as code in every .spw file here"
+    unlocks = #[ `capture_mode` ][reg=set]
+    probe: `node scripts/lsp-probe.mjs . .spw/reviews/upstream-workbench-recommendations.spw tokens 55-57`
+    question: "Should comments read as quiet prose, or as a distinct voice the way the site sets annotations?"
+  }[reg=facet]
+
+  file_navigation: .{
+    rank = 4
+    claim: "A plain citation opens its file; fragments, routes and nested facets do not."
+    exists: "Go-to-definition lands on file line 1; document symbols; workspace symbols over frames and annotations; document links."
+    gap: "A fragment becomes part of the filename; a leading slash reads as the filesystem root; the outline is flat; workspace symbols are partial while indexing."
+    measured: .{
+      fragment = "the metaphysics_model fragment on site-semantics.spw opens a nonexistent file named with the fragment; the frame is at line 489"
+      route = "the home-frame-note route citation (copy-accessor.spw:24) resolves to ../../../.. instead of index.html:146"
+      outline = "35 flat entries for this file when probed: the anchor, alias declarations and 7 frames, no facets"
+      workspace_symbols = "copy_accessor returned only the 2026-09 audit anchor after 90s; metaphysics_model returned nothing after 60s"
+      route_resolve_2026_10_25 = "spw resolve now settles a leading-slash route through the consumer root (via_root), and also passes ~\"/about/domains/bane.land/#no-such-id\": a page fragment is not read"
+      anchor_lines_2026_10_25 = "anchor-lines.ts lands only on #> deixis; the route trees cite HTML ids (#bane-frame) and facet keys (_family.spw#shape_2), both of which spw:integrity accepts, and both open at line 1"
+      rooted_warnings_2026_10_25 = "the editor marks 1512 rooted citations unresolved across 209 generated route trees, 7 on bane.land.spw, while spw resolve and spw:routes --check land every one: the CLI and the editor read a leading slash from different roots"
+    }[reg=facet]
+    recommendation = #[
+      `resolve a fragment against the target's parsed anchors, with the anchor rules spw:integrity uses`,
+      `a route adapter: a leading slash is the site root, then the element by id`,
+      `hierarchical document symbols (frames, facets, keys) for the outline, breadcrumbs and sticky scroll`,
+      `workspace symbols from the fact store, with its readiness shown`,
+      `plans and open questions as symbols once plans are indexed`,
+    ][reg=set]
+    replaces: "a search for the anchor name after every jump to line 1"
+    unlocks = #[ `plans_and_questions_views` ][reg=set]
+    probe: `node scripts/lsp-probe.mjs . .spw/conventions/charge-cycle.spw definition 10:30`
+    question: "Should Go to Symbol in a file list facets, or only frames and anchors?"
+  }[reg=facet]
+
+  valence_fragment: .{
+    rank = 5
+    claim: "A fragment that begins with a valence word does not tokenize."
+    exists: "The lexer reads boon, bane, bone, bonk and honk as a valence chain that rides a noun (3eaab63)."
+    gap: "After # it reads those words as the chain, so a hyphen after one is an unexpected character. This site names anchors with them: bane-frame, boon-crossings, bone-role."
+    measured: .{
+      fails = "x = @page#bane-frame, #boon-frame, #bone-role and #honk-x: Unexpected character: - at the hyphen (seed parse, 2026-10-25)"
+      parses = "#slop-hero, #lore-frame and #bane_frame"
+      cost = "the bane.land, bone.land and boon.land route trees did not parse until their anchors were cited as full path refs"
+    }[reg=facet]
+    recommendation = #[
+      `read a valence word after # as part of the name when a hyphen or word character follows`,
+      `a lexer fixture with each of the five words leading a hyphenated anchor`,
+    ][reg=set]
+    replaces: "citing a valence-named anchor through a full path ref so the file parses"
+    probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs -e "import('./.spw/_workbench/packages/spw-seed/src/index.ts').then((s) => console.log(s.parse('x = @page#bane-frame\\n').errors?.[0]?.data))"`
+    question: "Should @handle#fragment be a citation the server resolves, so a tree can cite a page anchor through its @page handle instead of a path?"
+  }[reg=facet]
+
+  valence_charge: .{
+    rank = 6
+    claim: "Boon, bane, bone, bonk and honk are one ordered charge. A reading is a projection on that charge. They are not five operators, and a glued name is not the chain."
+    exists: "parseExpression keeps boon.honk as frames.valence on the noun, reads a valence word in the subject seat as charge, and normalizes a bare boon.honk as a charge frame with sigil _. boonhonk stays an identifier. boon..honk degrades to prose. Query can match a modifier. The site reads charge plus mode as tone and writes no tone attribute (public/js/semantic/expression-tone.js). Brace physics stays the objective to subjective gradient (site-semantics.spw)."
+    gap: "The chain is stored and barely asked. BOON_OPS matches boon on ! only. lore.land already holds three readings of the same words, and nothing in the language names which reading a file is using."
+    measured: .{
+      pin = "edbc5500, expression-charge.test.ts unchanged by the three commits since 27fa1e3d; probe below run 2026-11-08"
+      chain = "boon.honk home[hook]{orient} → valence [boon, honk], subject home"
+      glued = "boonhonk → subject boonhonk, valence []"
+      interval = "boon..honk → prose-degradation"
+      bare = "boon.honk → sigil _, reg charge, valence [boon, honk], no invented noun"
+      lore = "lore.land keeps three readings. story-boonhonk.spw#three_lands asks three questions: boon what this could become, bane what it will cost, bone what will remain. #the_lift carries boon from bane toward boon and the meaning turns into bone. domains.spw#literal_valence_realms names five realms, bonk.land and honk.land included, on one selector. surfaces/index.spw maps boon to select, bone to transform, bonk to validate, honk to emit, bane to fallback."
+      site = "The genre cache reads bonk as collision and honk as signal. Charge colors mood. It does not own the braces. Mixer polarity stays off OPERATOR_DEFINITIONS."
+    }[reg=facet]
+    recommendation = #[
+      `keep the five words as an ordered charge frame; a selector can ask for the first, the last, and the words between`,
+      `document each consumer's reading beside the tests, and do not collapse them into one gloss: the story's three questions, the five realm names, and the pipeline stages are three projections of one chain`,
+      `a land is a projection on that charge, word<bone>, not a new sigil and not a new node`,
+      `query fixtures for all five modifiers, not only boon on !`,
+      `leave boonhonk as one identifier, the story's name`,
+      `leave boon..honk out until a second consumer needs a range`,
+      `the hyphenated-anchor fix in valence_fragment stays separate, so #bane-frame is a name`,
+    ][reg=set]
+    replaces: "five colors, or five operators, standing in for one chain"
+    unlocks = #[ `valence_fragment` ][reg=set]
+    probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs -e "import('./.spw/_workbench/packages/spw-seed/src/index.ts').then((s) => { const charge = (n) => n?.modifiers?.modifiers?.map((m) => m.value) ?? []; const subj = (e) => (e?.terms?.[0]?.type === 'Identifier' ? e.terms[0].token.value : null); const codes = (r) => (r.warnings ?? []).map((w) => w.data?.code).filter(Boolean); const chain = s.parseExpression('boon.honk home[hook]{orient}'); const glued = s.parseExpression('boonhonk'); const interval = s.parseExpression('boon..honk'); const bare = s.normalizeToONF(s.parseExpression('boon.honk').ast); console.log(JSON.stringify({ chain: charge(chain.ast), subject: subj(chain.ast), glued: subj(glued.ast), gluedValence: charge(glued.ast), interval: codes(interval), bare: { sigil: bare.sigil, reg: bare.frames.reg, valence: bare.frames.valence } })); })"`
+    question: "Is a land the projection on the charge, word<bone>, or a second frame the charge opens?"
+    serves = "a mark says what a word is doing"
+    keeps = "the chain stays ordered; the glued name stays a name; brace physics stays objective to subjective"
+  }[reg=facet]
+}
+
+#>operator_driven_reflection
+^"operator_driven_reflection"{
+  pin = "320515e0"
+  date = "2026-12-13"
+  method = "Read each specimen as a whole line on its own. Even an assignment wrapper changes the tree. The questions below are possible readings a writer can take or leave."
+  expression = ?{?remember{rain}}
+
+  prepositional_wonder: .{
+    rank = 7
+    claim = "A small movement can change what a question is about. Let the reader follow the relation while the words stay still."
+    exists = "At site 9de77c795, spw.quest pivotsOf moves ? between the two edges of remember{rain}. Swapping the body preserves the trailing mark. The workbench parse locates operations and normalizeToONF distinguishes a label from an argument. See @positions."
+    gap = "The two-way pivot skips the middle stop. Can the reader explain why moving ? past just the word splits the line, while moving it past the brace gathers the word and body together?"
+    measured: .{
+      before = `?remember{rain} — remember labels the probe. Do you remember rain?`
+      between = `remember?{rain} — an identifier followed by a probe of the body. I remember something. Rain?`
+      after = `remember{rain}? — the postfix probe takes the identifier and body as arguments. Was that a memory?`
+      around = `?{remember{rain}} — the body contains a construction. What counts as remembering rain?`
+      nested = `?{?remember{rain}} — the body contains another probe. Why did I ask you that?`
+    }[reg=facet]
+    recommendation = #[
+      `Select the mark and underline the source it governs. Let a writer step across the name, the closing brace, then out around the whole expression. Keep the previous line beside the candidate.`,
+      `Try the same movement without a sigil. In (rain)hear, what else is audible in the rain? In hear(rain), what comes through it? In hear[rain], what could pass for rain? Let a reader supply a different preposition.`,
+      `Keep a proposed reading attached to the selected occurrence. A suggestion from pivotsOf still needs a full parse. Show a split, a reference or a comment wherever that is what the parser found.`
+    ][reg=set]
+    replaces = "Inferring what a mark governs from its nearest word or assigning each delimiter a fixed English preposition."
+    probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs scripts/spw-prepositions.mjs remember rain`
+    question = "If I put the question mark outside the memory, does it reach the weather, the remembering, or the person asking?"
+  }[reg=facet]
+
+  reflection: .{
+    rank = 8
+    claim = "An operator should be able to inspect another operation without performing it. Preserve the difference between the written form and what a run returned."
+    exists = "The parser binds tight $ to an operation. The CLI can stop at normalize. projectONFForValue records omitted attachments. The interpreter evaluates arguments before dispatching the outer operator."
+    gap = "Tight binding alone provides no quotation guarantee. Evaluating a question to populate a hover can change the very context under inspection."
+    measured: .{
+      adjacency = `$?remember{rain} nests a probe under substrate. $ ?remember{rain} is a sequence. Neither observation establishes a request for a trace.`
+      order = `~{!decide} and !{~decide} normalize with opposite outer operators. Both return {"deferred":null} in a fresh interpreter. Can I reopen an action? Can I choose to wait?`
+      effects = `?{=rain{1}} returns true and writes once to the focus register. ?{hear{=rain{1}}} also returns true, with no write because value projection omits the attached body.`
+    }[reg=facet]
+    recommendation = #[
+      `First expose a read-only selection through existing inspection products. Start at form. Require a separate choice to evaluate. Preserve existing $ register behavior, ? conditionals and ordinary source evaluation.`,
+      `Form asks what was written. Show the selected occurrence, operator side, label, ordered arguments, attachment spans and any projection omissions. Keep source revision and coordinate space. Flag unmapped text.`,
+      `Value asks what came back. Trace asks how it came back. Context asks which observer, bindings and settings were in scope. Read only what the selected run recorded and permits sharing. Distinguish unavailable evidence from a recorded null. Never substitute the current environment.`,
+      `Try @ around a question to ask who is asking, % to ask what was measured, and ? again to question the premise. Offer these readings as prompts. A measure needs a named quantity before it can give a number.`
+    ][reg=set]
+    replaces = "Recovering intent from a result, or rerunning an expression to explain it."
+    probe: `cd .spw/_workbench && node --import tsx --input-type=module -e 'import {parse} from "@spwashi/spw-seed"; import {interpretSeed} from "./packages/spw-runtime/src/interpreter/interpreter.ts"; for(const s of ["~{!decide}","!{~decide}","?{=rain{1}}","?{hear{=rain{1}}}"]){const r=interpretSeed(parse(s).ast); console.log(s,r.onf.frames.reg,r.value,r.registers.entries[r.registers.focusKey].meta.writes)}'`
+    question = "Could a writer ask what made a decision possible even when they have declined to run it?"
+  }[reg=facet]
+
+  metaprogramming: .{
+    rank = 9
+    claim = "Let the result of inspecting a form become the subject of another question. A writer should be able to walk back out of each fold."
+    exists = "Construction metadata preserves authored attachment order. The projection receipt names an argument path in the original normalized tree and the source span of each omitted attachment."
+    gap = "A path through a value cannot recover the omitted question. A repeated word alone cannot identify which occurrence the writer meant."
+    measured: .{
+      site = `At site 9de77c795, questionForm in public/js/runtime/regions/region-menu.js wrapped all 1,112 indexed expressions. Each candidate parsed without errors or warnings in the bundled reader. Copy and parser follow the preview. Unfold restores the authored line. This tests whole lines only.`
+      scope = `The spw.quest shelf reads kitchen{bread{flour, water}, soup{stock}} as two dishes. The first comma belongs to the bread. Likewise the inner question in ?{?remember{rain}} stays inside the outer body.`
+      fold = `?{remember{rain}} retains {rain} in the form. Value projection omits it at construction path [0,0].`
+      deeper = `?{remember{remember{rain}}} omits the whole outer attachment {remember{rain}} at that same path. Inspect the original form to reach the second remember.`
+      access = `remember.rain stays a qualified identifier. .[path: descriptor.accessMode]{$} explicitly walks a runtime value. Keep the distinction in @joins when addressing form data.`
+    }[reg=facet]
+    recommendation = #[
+      `Select the inner remember by its authored range. Ask about its enclosing operation, then ask what would disappear on the way to a value. Each answer should point back to its source and the previous selection.`,
+      `In ?{remember{remember{rain}}} select the inner construction remember{rain} at authored UTF-16 range [11,25). Preview ?{remember{?{remember{rain}}}}. Reparse the whole candidate and show which question now governs the inner memory. Compare projection omissions separately.`,
+      `Keep the source revision and both selections. The inner construction shifts to [13,27). Undo must recover [11,25) and the original bytes. Repeat after inserting an emoji on a preceding line. Reject the old offsets and refuse an ambiguous match.`,
+      `Try this with the existing reader first. Ask for new language syntax only if the writer cannot express the next selection or recover the original. Keep qualified names stable regardless of which registers happen to exist.`
+    ][reg=set]
+    replaces = "Editing by name, guessing a property path from punctuation, or rebuilding a form from its evaluated value."
+    probe: `cd .spw/_workbench && node --import tsx --input-type=module -e 'import {parse,normalizeToONF,projectONFForValue} from "@spwashi/spw-seed"; for(const s of ["?{remember{rain}}","?{remember{remember{rain}}}","?{remember{?{remember{rain}}}}"]){const n=normalizeToONF(parse(s).ast); console.log(s,JSON.stringify(n),projectONFForValue(n).receipt.omissions.map(o=>[o.path,o.attachments.map(a=>s.slice(a.source.start.offset,a.source.end.offset))]))}'`
+    question = "When I remember remembering rain, which memory did I just change?"
+  }[reg=facet]
+
+  # A design trial in a separate inspection profile. No new meaning in ordinary evaluation.
+  form_trial: .{
+    rank = 10
+    claim = "Try asking a question to name its own verb. Let Spw carry the answer into a second operation."
+    exists = "The parser accepts both lines below. In the normalized question the label is remember. The dot operator already accepts a named path."
+    gap = "The current substrate operator evaluates its argument. Writing form in a frame does not quote the body."
+    measured: .{
+      select = `$[form]{?remember{rain}} — returns null in a fresh interpreter.`
+      follow = `.[path: frames.label]{$[form]{?remember{rain}}} — returns undefined.`
+      counterexample = `$[form]{=rain{1}} — writes once. Never use this spelling as a guard against evaluation.`
+    }[reg=facet]
+    recommendation = #[
+      `Prototype only in an opt-in inspection profile. Intercept the selection before value projection and argument evaluation. Return the single enclosed normalized operation as data, with its source mapping alongside. Report an ambiguous selection for multiple roots.`,
+      `In that trial, following frames.label should return remember with a link to the word. Move ? to the end of remember{rain}? and ask again. The name is now an argument. Show the missing label and the argument that took its place.`,
+      `Try @{?remember{rain}} and ?{@{remember{rain}}}. Whose question is it? Is that really their perspective? Show which operation encloses which, leaving the speaker free to answer.`,
+      `Reject the trial if inspection invokes the inner assignment, if a previous value is mistaken for a form, or if default $ behavior changes. Test whether a reader can follow the word without learning internal field names before stabilizing a public path.`
+    ][reg=set]
+    replaces = "A host-only explanation of a binding the writer cannot ask about in Spw."
+    probe: `cd .spw/_workbench && node --import tsx --input-type=module -e 'import {parse} from "@spwashi/spw-seed"; import {interpretSeed} from "./packages/spw-runtime/src/interpreter/interpreter.ts"; for(const s of ["$[form]{?remember{rain}}",".[path: frames.label]{$[form]{?remember{rain}}}","$[form]{=rain{1}}"]){const r=interpretSeed(parse(s).ast); console.log(s,r.value,r.registers.entries[r.registers.focusKey].meta.writes)}'`
+    question = "When the word stays put and its role changes, should my next question follow the word or follow the role?"
+  }[reg=facet]
+}
+
+#>wonder_operator_driven_reflection
+?["Can I ask a question about my question and still find the first one?"]{
+  ~#with: @positions @joins
+  ~#hypothesis: "A reader can move from the outer question to the exact inner occurrence through form alone, even when two readings yield the same value."
+  ~#expect: "Moving back restores the same source range. Inspection produces no writes. If no run exists, the trace stays unavailable."
+  !probe{ "Select the inner remember in ?{remember{remember{rain}}}. Preview a probe around it. Return to the original. Repeat with an assignment in the body and check the register snapshot before and after inspection." }
+  $%[selection.restored, source.unchanged, register.writes]
+}

@@ -1,0 +1,14 @@
+#>distributed_replicas
+#:showcase #!computing #!systems
+@algorithms: ~"./algorithms.spw"
+@adr: ~"./adr-014.spw"
+
+crdt_set = =merge[commutative]{replica_a, replica_b}<converge>
+wal_log = !append[ordered]{prepare; fsync; ack}<durable>
+lease = #mutex[30s]{holder, fencing_token}(epoch)<exclusive>
+stream = {ingest} ~> {batch[64]} ~> {compact}
+
+?["Why does a leased mutex still need a monotonic fencing token?"]{
+  ~#expect: `a paused holder waking after 30s must be rejected by storage on its stale token`
+  !probe{ "pause replica_a for 35s mid-write and verify storage rejects its lower epoch" }
+}

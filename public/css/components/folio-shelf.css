@@ -1,0 +1,679 @@
+/* ==========================================================================
+   folio-shelf.css
+   --------------------------------------------------------------------------
+   Purpose
+   - A shelf of scanned folios: tiles that open a native popover, a thread
+     filter, and a count of what is showing. Loads where body
+     [data-spw-features] names folio-shelf (/design/folios/#release-set).
+
+   Reading
+   - The thread radios reuse the folio probe pill (routes/surfaces/design.css),
+     so the page teaches one control once.
+   - :has() filters with JS off. The shelf's counter skips hidden tiles, so the
+     readout after the list says how many are left.
+   - Tiles hold every scan in a square so portrait and landscape pieces sit
+     together without cropping. Popovers are native; Esc and the Close button
+     both dismiss.
+   - Every control on the stage climbs the chips' ladder: proximity inks the
+     edge (a tile also lifts), contact seats it, held fills it. The travel and
+     press tokens are the chips' own, so a tile answers a finger the way a
+     chip does. Contract: interaction-microstates.spw#charge_ladder_ordering.
+   - Moves travel as discharge (interaction-microstates.spw#discharge_motion):
+     open projects a scan out of its slot, a flip transfers it to the neighbor,
+     close grounds it back in the slot, a thread gathers its kin.
+     modules/design/folio-shelf.js names the moving parts for a view
+     transition; the rules at the foot give each move its signature. Without
+     that module a view still rises and falls on @starting-style.
+   ========================================================================== */
+
+.folio-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 44%), 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: folio-shown;
+}
+
+.folio-tile {
+  min-inline-size: 0;
+  counter-increment: folio-shown;
+}
+
+.folio-tile__open {
+  display: grid;
+  /* An auto track's floor is the thumb's intrinsic width, so at pocket the
+     picture ran ~20px past its column to the screen edge. A zero floor lets
+     it take the column; the img's max sizes keep the scan whole. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  inline-size: 100%;
+  padding: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent);
+  color: var(--ink);
+  text-align: start;
+  cursor: zoom-in;
+  /* ornament/whimsy.css §4 replaces every button's transition list today, so
+     this lift and seat snap until the cascade review lets owners keep motion
+     (.agents/plans/css-cascade-stratification/). Labels are not overruled. */
+  transition:
+    translate var(--spw-time-surface, 220ms) var(--spw-spring-contact, ease-out),
+    scale var(--spw-time-surface, 220ms) var(--spw-spring-contact, ease-out),
+    border-color var(--spw-time-ack, 90ms) var(--spw-ease-ack, ease-out),
+    box-shadow var(--spw-time-surface, 220ms) var(--spw-ease-surface, ease-out);
+}
+
+.folio-tile__open picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface-strong, #fff));
+}
+
+/* A clear release holds pieces keyed off the scanner lid, so they have no ground
+   of their own; the reader picks one from a .folio-grounds group (dusk, paper,
+   or the lid they were scanned on), and tile and plate lie on it. */
+.folio-release--clear {
+  --folio-clear-ground: #1d2629;
+}
+
+.folio-release--clear:has(.folio-grounds [value="paper"]:checked) {
+  --folio-clear-ground: #efe7d6;
+}
+
+.folio-release--clear:has(.folio-grounds [value="lid"]:checked) {
+  --folio-clear-ground: #2c2930;
+}
+
+.folio-release--clear .folio-tile__open picture,
+.folio-release--clear .folio-view__plate {
+  background: var(--folio-clear-ground);
+}
+
+.folio-tile__open img {
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  transition: opacity var(--spw-time-surface, 220ms) var(--spw-ease-surface, ease-out);
+}
+
+/* Proximity: the edge inks. A tile is a larger electrode than a chip, so where
+   hover exists it lifts twice the chip's travel and casts a shadow to show it. */
+.folio-tile__open:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 60%, var(--line));
+}
+
+@media (hover: hover) {
+  .folio-tile__open:hover {
+    translate: 0 calc(var(--spw-control-hover-lift, -1px) * 2);
+    box-shadow: 0 0.55rem 1.1rem -0.8rem color-mix(in srgb, var(--shadow-color, #111) 60%, transparent);
+  }
+}
+
+/* Contact outranks proximity: the press seats the tile below rest. The
+   house contact rule already scales a pressed button (and the interaction
+   tuner attenuates it), so the tile adds only the seat. */
+.folio-tile__open:active {
+  translate: 0 var(--spw-control-press-depth, 1.5px);
+  box-shadow: none;
+  transition-duration: var(--duration-instant, 50ms);
+}
+
+.folio-tile:target .folio-tile__open {
+  outline: 2px solid var(--active-op-color, var(--teal, #008080));
+  outline-offset: 3px;
+}
+
+/* Held: while a folio is open its edge stays inked and its slot stands nearly
+   empty, so the shelf shows where the piece will come back to. */
+.folio-tile:has(> .folio-view:popover-open) .folio-tile__open {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 60%, var(--line));
+}
+
+.folio-tile:has(> .folio-view:popover-open) .folio-tile__open img {
+  opacity: 0.16;
+}
+
+.folio-tile__label {
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.folio-tile__no {
+  margin-inline-end: 0.2rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-release:has(.folio-threads [value="wap"]:checked) .folio-tile:not([data-folio-thread~="wap"]),
+.folio-release:has(.folio-threads [value="operators"]:checked) .folio-tile:not([data-folio-thread~="operators"]),
+.folio-release:has(.folio-threads [value="valence"]:checked) .folio-tile:not([data-folio-thread~="valence"]),
+.folio-release:has(.folio-threads [value="rooms"]:checked) .folio-tile:not([data-folio-thread~="rooms"]),
+.folio-release:has(.folio-threads [value="practice"]:checked) .folio-tile:not([data-folio-thread~="practice"]),
+.folio-release:has(.folio-threads [value="washes"]:checked) .folio-tile:not([data-folio-thread~="washes"]) {
+  display: none;
+}
+
+.folio-shelf__count {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.folio-shelf__count::after {
+  content: counter(folio-shown) " of 31 showing";
+}
+
+/* The mat and its ink rule come from components/dialog-edges.css: a folio
+   view holds a specimen. */
+.folio-view {
+  inline-size: min(92vw, 56rem);
+  max-block-size: 92vh;
+  overflow: auto;
+  /* The surface is translucent; a print sits on opaque paper, so the page
+     behind never reads through a narrow view. */
+  background: linear-gradient(var(--surface-strong, transparent) 0 0), var(--bg, #fff);
+  color: var(--ink);
+}
+
+.folio-view::backdrop {
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+
+.folio-view img {
+  inline-size: auto;
+  max-block-size: 72vh;
+  margin-inline: auto;
+}
+
+.folio-view__title {
+  margin-block: 0.6rem 0.2rem;
+  font-weight: 700;
+}
+
+.folio-view__note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.folio-view__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block: 0.6rem 0;
+}
+
+.folio-view__close {
+  min-block-size: 44px;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill, 999px);
+  cursor: pointer;
+}
+
+/* The week's high-res five: the mark follows the popover's link, so the shelf cannot disagree with it. */
+.folio-tile:has([data-folio-highres]) .folio-tile__label::after {
+  content: " · high-res";
+  color: var(--active-op-color, var(--teal, #008080));
+  font-weight: 700;
+}
+
+/* Thread notes: only the checked thread's line shows, so choosing a thread says what ties it.
+   Keyed on the radio's value, not its id, so every release shelf on the page shares one rule. */
+.folio-thread-note {
+  display: none;
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.folio-release:has(.folio-threads [value="all"]:checked) [data-folio-thread-note="all"],
+.folio-release:has(.folio-threads [value="wap"]:checked) [data-folio-thread-note="wap"],
+.folio-release:has(.folio-threads [value="operators"]:checked) [data-folio-thread-note="operators"],
+.folio-release:has(.folio-threads [value="valence"]:checked) [data-folio-thread-note="valence"],
+.folio-release:has(.folio-threads [value="rooms"]:checked) [data-folio-thread-note="rooms"],
+.folio-release:has(.folio-threads [value="practice"]:checked) [data-folio-thread-note="practice"],
+.folio-release:has(.folio-threads [value="washes"]:checked) [data-folio-thread-note="washes"] {
+  display: block;
+}
+
+/* The plate is square, so a turned page always fits the same room. */
+.folio-view__plate {
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 70vh);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+/* The picture is the plate's one grid item. Given the plate's box, it lets the
+   img's 100% caps resolve, so a tall scan lies whole instead of running past
+   the clipped edge. Flex, not grid: a <source> computes as a block here. */
+.folio-view__plate > picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.folio-view__plate img {
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  margin: 0;
+  transition: rotate var(--spw-time-reveal, 360ms) var(--spw-spring-travel, ease);
+}
+
+.folio-view:has([value="90"]:checked) .folio-view__plate img { rotate: 90deg; }
+.folio-view:has([value="180"]:checked) .folio-view__plate img { rotate: 180deg; }
+.folio-view:has([value="270"]:checked) .folio-view__plate img { rotate: 270deg; }
+
+.folio-view__desc {
+  margin: 0.4rem 0 0;
+  line-height: 1.45;
+}
+
+/* The question a folio seems to ask, from its sidecar's ^"dialog" opens. It reads
+   as prose with or without JS; the note below answers it where a browser can keep one. */
+.folio-view__question {
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.folio-note {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 0.6rem 0;
+  font-size: 0.86rem;
+}
+
+.folio-note textarea {
+  inline-size: 100%;
+  min-block-size: 3.2rem;
+  resize: vertical;
+  font: inherit;
+}
+
+.folio-note .spw-chip {
+  justify-self: start;
+}
+
+/* A note that nothing could keep would be a promise the page cannot honor. */
+@media (scripting: none) {
+  .folio-note {
+    display: none;
+  }
+}
+
+.folio-view__turn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.folio-view__turn legend {
+  float: inline-start;
+  margin-inline-end: 0.3rem;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.folio-view__turn label,
+.folio-view__thread,
+.folio-view__flip button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 44px;
+  padding-inline: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent);
+  color: var(--ink);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* Stage controls take the tile's rungs at pill size: no lift, the same seat.
+   The probe pill's paint belongs to routes/surfaces/design.css; it passes its
+   edge through --folio-probe-edge so proximity can ink it from here. */
+.folio-probe label,
+.folio-view__turn label,
+.folio-view__thread,
+.folio-view__flip button,
+.folio-view__close {
+  transition:
+    translate var(--spw-time-surface, 220ms) var(--spw-spring-contact, ease-out),
+    scale var(--spw-time-surface, 220ms) var(--spw-spring-contact, ease-out),
+    border-color var(--spw-time-ack, 90ms) var(--spw-ease-ack, ease-out),
+    background-color var(--spw-time-control, 140ms) var(--spw-ease-control, ease-out);
+}
+
+.folio-view__turn input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--active-op-color, var(--teal, #008080));
+}
+
+/* A view's thread chip inks while its thread is the one chosen. Keyed by the
+   radio's value, like the filter above, so every release's own radio ids work:
+   each chip's for= ends in -<thread> (folio-thread-wap, folio-0927-thread-wap, …). */
+.folio-view__turn label:has(:checked),
+.folio-release:has(.folio-threads [value="wap"]:checked) .folio-view__thread[for$="-wap"],
+.folio-release:has(.folio-threads [value="operators"]:checked) .folio-view__thread[for$="-operators"],
+.folio-release:has(.folio-threads [value="valence"]:checked) .folio-view__thread[for$="-valence"],
+.folio-release:has(.folio-threads [value="rooms"]:checked) .folio-view__thread[for$="-rooms"],
+.folio-release:has(.folio-threads [value="practice"]:checked) .folio-view__thread[for$="-practice"],
+.folio-release:has(.folio-threads [value="washes"]:checked) .folio-view__thread[for$="-washes"] {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 55%, var(--line));
+  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, var(--surface-strong, #fff));
+}
+
+.folio-view__threads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.84rem;
+}
+
+.folio-view__flip {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0.7rem 0 0;
+}
+
+.folio-view__flip button {
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-view__flip button:focus-visible,
+.folio-view__close:focus-visible {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 60%, var(--line));
+}
+
+@media (hover: hover) {
+  .folio-view__turn label:hover,
+  .folio-view__thread:hover,
+  .folio-view__flip button:hover,
+  .folio-view__close:hover {
+    border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 60%, var(--line));
+  }
+
+  .folio-probe label:hover {
+    --folio-probe-edge: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 60%, var(--line));
+  }
+}
+
+/* Buttons already take the house press scale; labels borrow its formula so
+   the tuner attenuates both alike. Every stage control takes the same seat. */
+.folio-probe label:active,
+.folio-view__turn label:active,
+.folio-view__thread:active,
+.folio-view__flip button:active,
+.folio-view__close:active {
+  translate: 0 var(--spw-control-press-depth, 1.5px);
+  transition-duration: var(--duration-instant, 50ms);
+}
+
+.folio-probe label:active,
+.folio-view__turn label:active,
+.folio-view__thread:active {
+  scale: calc(1 - ((1 - var(--spw-micro-press-scale, 0.985)) * var(--spw-interaction-scale, 1)));
+}
+
+.folio-view__turn label:has(:focus-visible) {
+  outline: 2px solid var(--active-op-color, var(--teal, #008080));
+  outline-offset: 2px;
+}
+
+/* Wide enough for two columns, the piece sits left and its words and controls
+   stand beside it in reading order, so flip and Close are in reach without
+   scrolling the view. Stacked, a laptop-height screen hid both below the
+   view's fold (1280×800 through 1920×1080). The last row takes the plate's
+   extra height, so the text rows stay packed at the top. */
+@media (width >= 48rem) {
+  .folio-view:popover-open {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(15rem, 2fr);
+    grid-template-rows: repeat(7, auto) 1fr;
+    column-gap: 1.2rem;
+    align-items: start;
+    inline-size: min(94vw, 88rem);
+  }
+
+  .folio-view__plate {
+    grid-row: 1 / -1;
+    grid-column: 1;
+    inline-size: min(100%, 84vh);
+  }
+
+  .folio-view:popover-open > :not(.folio-view__plate) {
+    grid-column: 2;
+  }
+
+  .folio-view:popover-open .folio-view__title {
+    margin-block-start: 0;
+  }
+}
+
+/* Without the travel module, or without view transitions, a view still rises
+   into place and its backdrop still dims in: @starting-style is the entry,
+   :not(:popover-open) the exit. A running view transition owns the motion,
+   so these step aside while one is active. */
+@media (prefers-reduced-motion: no-preference) {
+  .folio-view {
+    transition:
+      opacity var(--spw-time-surface, 220ms) var(--spw-ease-surface, ease-out),
+      translate var(--spw-time-reveal, 360ms) var(--spw-spring-settle, ease-out),
+      overlay var(--spw-time-surface, 220ms) allow-discrete,
+      display var(--spw-time-surface, 220ms) allow-discrete;
+  }
+
+  .folio-view:not(:popover-open) {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+
+  .folio-view::backdrop {
+    transition:
+      background-color var(--spw-time-surface, 220ms) var(--spw-ease-surface, ease-out),
+      overlay var(--spw-time-surface, 220ms) allow-discrete,
+      display var(--spw-time-surface, 220ms) allow-discrete;
+  }
+
+  .folio-view:not(:popover-open)::backdrop {
+    background-color: transparent;
+  }
+
+  @starting-style {
+    .folio-view:popover-open {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+
+    .folio-view:popover-open::backdrop {
+      background-color: transparent;
+    }
+  }
+
+  :root:active-view-transition .folio-view,
+  :root:active-view-transition .folio-view::backdrop {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-tile__open,
+  .folio-tile__open img,
+  .folio-view__plate img {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Discharge signatures. While a move runs, the module names two parts:
+   folio-scan (the piece) and folio-view (its card). The transition's type
+   says which move it is; each move keeps one direction the eye can follow.
+   -------------------------------------------------------------------------- */
+
+::view-transition-group(folio-scan) {
+  z-index: 2;
+  animation-duration: var(--spw-time-travel, 570ms);
+  animation-timing-function: var(--spw-spring-travel, ease);
+}
+
+::view-transition-old(folio-scan),
+::view-transition-new(folio-scan) {
+  animation-duration: var(--spw-time-reveal, 360ms);
+}
+
+::view-transition-group(folio-view) {
+  animation-duration: var(--spw-time-reveal, 360ms);
+  animation-timing-function: var(--spw-spring-settle, ease);
+}
+
+/* project: the card rises beneath a piece already on its way */
+:root:active-view-transition-type(folio-open)::view-transition-new(folio-view) {
+  animation: folio-card-rise var(--spw-time-reveal, 360ms) var(--spw-spring-settle, ease) both;
+}
+
+/* ground: the card lets go first, then the piece settles into its slot */
+:root:active-view-transition-type(folio-close)::view-transition-old(folio-view) {
+  animation: folio-card-let-go var(--spw-time-control, 140ms) var(--spw-ease-ack, ease) both;
+}
+
+/* transfer: the piece slides toward the neighbor it becomes */
+:root:active-view-transition-type(folio-flip)::view-transition-old(folio-scan),
+:root:active-view-transition-type(folio-flip)::view-transition-new(folio-scan) {
+  mix-blend-mode: normal;
+}
+
+:root:active-view-transition-type(folio-flip-next)::view-transition-old(folio-scan) {
+  animation: folio-leave-toward-start var(--spw-time-surface, 220ms) var(--spw-ease-ack, ease) both;
+}
+
+:root:active-view-transition-type(folio-flip-next)::view-transition-new(folio-scan) {
+  animation: folio-arrive-from-end var(--spw-time-travel, 570ms) var(--spw-spring-travel, ease) both;
+}
+
+:root:active-view-transition-type(folio-flip-prev)::view-transition-old(folio-scan) {
+  animation: folio-leave-toward-end var(--spw-time-surface, 220ms) var(--spw-ease-ack, ease) both;
+}
+
+:root:active-view-transition-type(folio-flip-prev)::view-transition-new(folio-scan) {
+  animation: folio-arrive-from-start var(--spw-time-travel, 570ms) var(--spw-spring-travel, ease) both;
+}
+
+/* kin gather: a thread's tiles glide into their new places; the rest fall away */
+:root:active-view-transition-type(folio-thread) .folio-tile {
+  view-transition-name: match-element;
+  view-transition-class: folio-tile;
+}
+
+::view-transition-group(*.folio-tile) {
+  animation-duration: var(--spw-time-travel, 570ms);
+  animation-timing-function: var(--spw-spring-travel, ease);
+}
+
+::view-transition-old(*.folio-tile):only-child {
+  animation: folio-tile-fall var(--spw-time-surface, 220ms) var(--spw-ease-ack, ease) both;
+}
+
+::view-transition-new(*.folio-tile):only-child {
+  animation: folio-tile-rise var(--spw-time-reveal, 360ms) var(--spw-spring-settle, ease) both;
+}
+
+@keyframes folio-card-rise {
+  from { opacity: 0; translate: 0 1rem; scale: 0.985; }
+}
+
+@keyframes folio-card-let-go {
+  to { opacity: 0; translate: 0 0.5rem; }
+}
+
+@keyframes folio-leave-toward-start {
+  to { opacity: 0; translate: -14% 0; }
+}
+
+@keyframes folio-leave-toward-end {
+  to { opacity: 0; translate: 14% 0; }
+}
+
+@keyframes folio-arrive-from-end {
+  from { opacity: 0; translate: 14% 0; }
+}
+
+@keyframes folio-arrive-from-start {
+  from { opacity: 0; translate: -14% 0; }
+}
+
+@keyframes folio-tile-fall {
+  to { opacity: 0; scale: 0.92; }
+}
+
+@keyframes folio-tile-rise {
+  from { opacity: 0; scale: 0.92; }
+}
+
+/* Panel faces: two-sided panel canvases shown one face at a time. The demo pair
+   sits side by side and says it is a demo; the lists keep scan order. */
+.panel-faces__list,
+.panel-faces__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 44vw), 1fr));
+  gap: 0.8rem;
+  margin: 0.6rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.panel-faces__pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-inline-size: 34rem;
+  margin: 0;
+}
+
+.panel-faces__demo {
+  margin: 0.8rem 0 1.2rem;
+}
+
+.panel-faces__demo figcaption {
+  margin-block-start: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.panel-face a {
+  display: grid;
+  gap: 0.3rem;
+  color: inherit;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.panel-face img {
+  inline-size: 100%;
+  block-size: auto;
+}

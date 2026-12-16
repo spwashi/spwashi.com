@@ -4,33 +4,83 @@
    Clean-capture visibility rules for screenshots and archival renders.
    ========================================================================== */
 
-html[data-spw-capture-mode="clean"] .spw-console,
-html[data-spw-capture-mode="clean"] .spw-state-inspector,
-html[data-spw-capture-mode="clean"] .spw-discovery-notice-stack,
-html[data-spw-capture-mode="clean"] [data-spw-floating-chrome="true"],
-html[data-spw-capture-mode="clean"] [data-spw-runtime-status] {
+:is(html, body):is([data-spw-capture-mode="clean"], [data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"]) :is(
+  .spw-console,
+  .spw-state-inspector,
+  .spw-discovery-notice-stack,
+  .spw-discovery-notice,
+  .spw-discovery-notice-modal,
+  [data-spw-discovery-notice],
+  [data-spw-discovery-notice-stack],
+  [data-spw-discovery-notice-modal],
+  [data-spw-runtime-reward],
+  [data-spw-chrome-role="discovery-toast-stack"],
+  .spw-section-handle,
+  .spw-section-handle-shell,
+  .spw-section-handle-current,
+  .spw-section-handle-step,
+  .spw-section-handle-toggle,
+  [data-spw-chrome-role="section-handle"],
+  [data-pwa-toast],
+  .spw-toast,
+  [data-spw-floating-chrome="true"]:not(dialog, [role="dialog"], [role="menu"], [role="status"]),
+  [data-spw-runtime-status],
+  body > .promo-wonder-cycle__card,
+  .promo-wonder-cycle__card[data-spw-presentation="modal"]
+) {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* SVG surfaces: freeze flows and drop pointer artifacts so the same tuned
    diagram captures identically every time. Labels stay at full presence. */
-html[data-spw-capture-mode="clean"] .spw-svg-flow--animated {
+html:is([data-spw-capture-mode="clean"], [data-spw-capture-mode="screenshot"]) .spw-svg-flow--animated {
   animation-play-state: paused !important;
 }
 
-html[data-spw-capture-mode="clean"] .spw-svg-figure {
+html:is([data-spw-capture-mode="clean"], [data-spw-capture-mode="screenshot"]) .spw-svg-figure {
   --spw-svg-device-pointer-lift: 0 !important;
 }
 
-html[data-spw-capture-mode="clean"] .spw-svg-figure[data-spw-svg-pointer]::after {
+html:is([data-spw-capture-mode="clean"], [data-spw-capture-mode="screenshot"]) .spw-svg-figure[data-spw-svg-pointer]::after {
   opacity: 0 !important;
 }
 
-html[data-spw-capture-mode="clean"] .spw-svg-surface {
+html:is([data-spw-capture-mode="clean"], [data-spw-capture-mode="screenshot"]) .spw-svg-surface {
   transform: none !important;
 }
 
-html[data-spw-capture-mode="clean"] .spw-svg-label,
-html[data-spw-capture-mode="clean"] .spw-svg-note {
+html:is([data-spw-capture-mode="clean"], [data-spw-capture-mode="screenshot"]) .spw-svg-label,
+html:is([data-spw-capture-mode="clean"], [data-spw-capture-mode="screenshot"]) .spw-svg-note {
   opacity: 1 !important;
+}
+
+/* Still-readable interaction: pressed lens and landmark path stay visible
+   after chrome is hidden. Slot/lens labels live in gesture-anatomy and
+   frame-controls; this only thickens the pressed groove. */
+html:is([data-spw-capture-mode="clean"], [data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
+  :is(
+    .spw-region-menu[data-spw-state="open"],
+    .spw-topic-popover.is-visible,
+    .spw-pronunciation-hint.is-visible,
+    .spw-concept-popover.is-visible
+  ) {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
+  :where(.mode-switch .frame-sigil[aria-pressed="true"]) {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--spw-control-axis-color, var(--active-op-color, #008080)) 70%, transparent);
+  font-weight: 750;
+}
+
+html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
+  :where(.spw-page-landmarks) {
+  outline: 1px dashed color-mix(in srgb, var(--active-op-color, #008080) 28%, transparent);
+  outline-offset: 4px;
 }

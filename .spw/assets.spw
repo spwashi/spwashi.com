@@ -1,5 +1,10 @@
+# Asset Index — semantic asset register: images organized by purpose/surface with sidecar .spw metadata
+
 #>asset_index
 #:index #!assets
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
 
 ^"asset_discovery"{
   ~#note: "Semantic asset register — images organized by purpose/surface with sidecar .spw metadata. Each image has a paired .spw sidecar documenting spirit name, thematic mapping, usage, and optimization metadata."
@@ -28,8 +33,84 @@
     rpg_wednesday: {
       path: ~"../public/images/assets/rpg-wednesday/"
       purpose: "RPG Wednesday scene, character, and UI renders"
-      status: "ready-for-populating"
-      images: []
+      status: "active"
+      images: [
+        { name: "rpg-character-lndr-rockgnome-study", spirit: "rpg-character-lndr-rockgnome-study", role: "character-portrait" }
+      ]
+    }
+
+    folios: {
+      path: ~"../public/images/assets/folios/"
+      purpose: "Scanned laminated folios, the creator's original canon; one .spw sidecar per folio carries its source id, alt text, and tiers, and from the September 27 set on, a draft ^expression and ^dialog the creator develops"
+      status: "active"
+      masters: "public/images/renders/_raw/folio-scans-<scan date>/ (untracked)"
+      formats: "avif + webp, thumb 256 / display 512 / hero 1024; no PNG derivatives; full 2400px WebP for the weekly high-res five"
+      record: ~"./surfaces/folio-archive/release-2026-09-26.spw"
+      record_second: ~"./surfaces/folio-archive/release-2026-09-27.spw"
+      record_october: ~"./surfaces/folio-archive/release-2026-10-31.spw"
+      images: "94 — folio-2026-09-26-00 through -30, folio-2026-09-27-00 through -26, and thirty-six October folios scanned October 17 to 22; the release records list them"
+    }
+
+    panels: {
+      path: ~"../public/images/assets/panels/"
+      purpose: "Faces of laminated panel canvases painted on both sides; a sidecar names one scanned face, and which front meets which back stays open"
+      status: "active"
+      masters: "public/images/renders/_raw/folio-scans-2026-09-27/ and folio-scans-2026-10-22, -26 (untracked)"
+      formats: "avif + webp, thumb 256 / display 512 / hero 1024"
+      record: ~"./surfaces/folio-archive/release-2026-09-27.spw"
+      record_october: ~"./surfaces/folio-archive/release-2026-10-31.spw"
+      images: "30 — panel-2026-09-27-front-00 through -12 and -back-00 through -11, panel-2026-10-22-00 through -02, panel-2026-10-26-00 and -01"
+    }
+
+    worktable: {
+      path: ~"../public/images/assets/worktable/"
+      purpose: "The day's worktable: the planning sheet alone and under pieces, and the groceries of Thanks for groceries"
+      status: "active"
+      masters: "public/images/renders/_raw/folio-scans-2026-09-27/ (untracked)"
+      formats: "avif + webp, thumb 256 / display 512 / hero 1024"
+      record: ~"./surfaces/folio-archive/release-2026-09-27.spw"
+      images: "7 — sheet-2026-09-27-00 through -03, grocery-2026-09-27-00 through -02"
+    }
+
+    scraps: {
+      path: ~"../public/images/assets/scraps/"
+      purpose: "Square scraps, two to three inches of ink, pencil, and watercolor on paper; one sits again inside a prime"
+      status: "active"
+      masters: "public/images/renders/_raw/folio-scans-2026-09-28/ (untracked)"
+      formats: "avif + webp, thumb 256 / display 512; no hero, since the scans are under 1024px"
+      record: ~"./surfaces/folio-archive/release-2026-09-28.spw"
+      images: "8 — scrap-2026-09-28-00 through -07"
+    }
+
+    collectibles: {
+      path: ~"../public/images/assets/collectibles/"
+      purpose: "Pieces by other makers that the creator keeps; the maker stays < ? > unless the creator names them, and a face that carries a maker's mark is held back"
+      status: "active"
+      masters: "public/images/renders/_raw/folio-scans-2026-09-28/ (untracked)"
+      formats: "avif + webp, thumb 256 / display 512"
+      record: ~"./surfaces/folio-archive/release-2026-09-28.spw"
+      images: "1 face — collectible-2026-09-28-00-front; its back is held"
+    }
+
+    primes: {
+      path: ~"../public/images/assets/primes/"
+      purpose: "Folio primes: hand-lettered cutouts arranged and rearranged on a clear sheet, and the painted boards beside them; the lid is keyed to transparent, and each sidecar's * handles name the cutouts it shares with its neighbours"
+      status: "active"
+      masters: "public/images/renders/_raw/folio-scans-2026-09-28/ and the October scan dates (untracked)"
+      formats: "avif + webp with alpha, thumb 256 / display 512 / hero 1024"
+      record: ~"./surfaces/folio-archive/release-2026-09-28.spw"
+      record_october: ~"./surfaces/folio-archive/release-2026-10-31.spw"
+      images: "67 — prime-2026-09-28-00 through -24, and forty-two October arrangements scanned October 17 to 22"
+    }
+
+    pads: {
+      path: ~"../public/images/assets/pads/"
+      purpose: "Scratchpad pages: spiral-pad pages and loose sheets in pencil, pen, and marker, the planning a folio grows from; the creator's word for them is scratchpads"
+      status: "active"
+      masters: "public/images/renders/_raw/folio-scans-2026-10-17, -21, -22/ (untracked)"
+      formats: "avif + webp, thumb 256 / display 512 / hero 1024"
+      record: ~"./surfaces/folio-archive/release-2026-10-31.spw"
+      images: "31 — pad-2026-10-17-00 and -01, pad-2026-10-21-00 through -25, pad-2026-10-22-00 through -02"
     }
 
     pretext_lab: {
@@ -46,7 +127,16 @@
       images: [
         { name: "lore-land-signal-poster.png", spirit: "signal-atlas", role: "domain-illustration" },
         { name: "lore-land-og-card.jpg", spirit: "lore-atlas-card", role: "social-preview" },
-        { name: "home-og-card.jpg", spirit: "prism-workbench-card", role: "social-preview" }
+        { name: "home-og-card.jpg", spirit: "prism-workbench-card", role: "social-preview" },
+        { name: "design-papergami-layout-machine", spirit: "design-papergami-layout-machine", role: "system-specimen" },
+        { name: "craft-biofilm-papyrus-substrate", spirit: "craft-biofilm-papyrus-substrate", role: "material-study" },
+        { name: "artifact-ovoid-monolith-study", spirit: "artifact-ovoid-monolith-study", role: "proof-artifact" },
+        { name: "material-weathered-copper-moss-study", spirit: "material-weathered-copper-moss-study", role: "material-study" },
+        { name: "boon-crown-splash", spirit: "boon-crown-splash", role: "boonhonk-valence-study" },
+        { name: "lore-seed-pod-nebula", spirit: "lore-seed-pod-nebula", role: "series-home-study" },
+        { name: "craft-paper-crane-unfurling", spirit: "craft-paper-crane-unfurling", role: "craft-fold-study" },
+        { name: "boon-dough-pearl-skin", spirit: "boon-dough-pearl-skin", role: "culinary-boon-study" },
+        { name: "garden-bed-atlas", spirit: "garden-bed-atlas", role: "mechanism-illustration" }
       ]
     }
 
@@ -55,7 +145,14 @@
       purpose: "Reusable design motifs — operator palettes, constellation patterns, UI elements"
       status: "active"
       images: [
-        { name: "spwashi-alchemy-token.png", spirit: "threshold-seal", role: "identity-token" }
+        { name: "spwashi-alchemy-token.png", spirit: "threshold-seal", role: "identity-token" },
+        { name: "texture-paper-fiber", spirit: "morning-material-tiles", role: "css-slice-tile" },
+        { name: "texture-linen-weave", spirit: "morning-material-tiles", role: "css-slice-tile" },
+        { name: "texture-harlequin-diamonds", spirit: "morning-material-tiles", role: "css-slice-tile" },
+        { name: "texture-cream-ochre-wash", spirit: "morning-material-tiles", role: "css-slice-tile" },
+        { name: "ornament-scaffold-lattice", spirit: "ornament-scaffold", role: "css-scaffold-plate" },
+        { name: "ornament-scaffold-bone", spirit: "ornament-scaffold", role: "css-scaffold-plate" },
+        { name: "ornament-scaffold-flow", spirit: "ornament-scaffold", role: "css-scaffold-plate" }
       ]
     }
   }
@@ -64,11 +161,50 @@
     path: ~"../public/images/renders/"
     purpose: "Archived full-resolution AI renders (Midjourney, etc.) — source material for potential asset extraction"
     studies: [
+      { date: "2026-09-07", name: "scaffold-tiles", status: "optimized-and-named", images: 3, content: [
+        { spirit_name: "ornament-scaffold", variants: ["lattice", "bone", "flow"], formats: ["avif", "webp"],
+          note: "Paper maquettes for empty .spw-scaffold CSS plates. Consume via wonder.css. Display 768x432 in assets/motifs." }
+      ]},
       { date: "2026-03-10", name: "favicon-study", status: "optimized-and-named", images: 1, content: [
         { spirit_name: "threshold-poise", variants: ["icon", "display", "large"], formats: ["avif", "webp", "png"] }
       ]},
       { date: "2026-04-10", name: "papergami-machinery-study", status: "archived-source-and-extracted", images: 11, content: [
-        { spirit_name: "papergami-machinery", variants: ["raw", "raw-2x2", "social-card", "study-panels"], formats: ["png", "jpg", "webp"] }
+        { spirit_name: "papergami-machinery", variants: ["raw", "raw-2x2", "social-card", "study-panels"], formats: ["png", "jpg", "webp"],
+          note: "Longstanding favourite. Seven studies (architecture, botanical, cognitive, collage, cubes, kinetic, layout) extracted to assets/illustrations at thumb, display, hero; the palette is already the site's, so these read as material language rather than illustration." }
+      ]},
+      { date: "2026-08-13", name: "spw-fluid-study", status: "archived-source-and-extracted", images: 5, content: [
+        { spirit_name: "cauldron-spw-fluid", variants: ["1", "2", "3", "4"], formats: ["avif"],
+          note: "Spw fluid as the substance that maintains narrative consistency. Dark matte vessel, iridescent teal-to-gold fluid cresting the rim in distinct rivulets. Read into the cauldron's fill/overflow states — see shell/chrome/adaptive.css." },
+        { spirit_name: "charge-wall", variants: ["archive", "thumb", "display", "hero"], formats: ["avif", "webp"],
+          note: "Commissioned as a design reference, not decoration — and it changed the code. arrival-electrostatics.css drew a ring with a soft bloom until this showed the boundary is one hard side, the charge is grain concentrating toward it, and the nucleus is about one percent of the frame." },
+        { spirit_name: "boonhonk-attentional-fluid", variants: ["archive", "thumb", "display", "hero"], formats: ["avif", "webp"],
+          note: "Preferred. Flat contour-bounded teal fields with warm gold nuclei inside rings and vertical threads between them — attention moving through fields separated by walls, with no glow spill. Closest reference the site has to arrival-electrostatics: a bounded ring with a warm centre rather than a bloom. Extracted to assets/illustrations with a .spw sidecar." }
+      ]},
+      { date: "2026-08-31", name: "morning", status: "archived-source-and-extracted", images: 176, content: [
+        { spirit_name: "texture-session-5", variants: ["paper", "linen", "harlequin", "wash"], formats: ["avif", "webp"],
+          note: "Material tiles for CSS slices and screenshot inoculation. Consume via texture-slice.css." },
+        { spirit_name: "boon-crown-splash", variants: ["thumb", "display", "hero"], formats: ["avif", "webp"],
+          note: "Pearl becoming crown — boonhonk valence study on /about/#boonhonk-register." },
+        { spirit_name: "lore-seed-pod-nebula", variants: ["thumb", "display", "hero"], formats: ["avif", "webp"],
+          note: "Closed seed with interior light — series-home and lore.land." },
+        { spirit_name: "craft-paper-crane-unfurling", variants: ["thumb", "display", "hero"], formats: ["avif", "webp"],
+          note: "Fold that travels — craft page and Imagine share seed." },
+        { spirit_name: "boon-dough-pearl-skin", variants: ["thumb", "display", "hero"], formats: ["avif", "webp"],
+          note: "Pearl under dumpling dough — culinary valence on /recipes/." }
+      ]},
+      { date: "2026-09-04", name: "staged-theme-sets", status: "staged-primitives", images: 8, content: [
+        { spirit_name: "vellum-hex", variants: ["r0c0-ground", "r0c1-recess", "r1c0-fold-edge", "r1c1-blush"], formats: ["webp"],
+          note: "Cream hex climate. ritual-vellum / frame-card. Icons ask 'paper pack?' Crops are tropes; replace_later." },
+        { spirit_name: "algorithm-lattice", variants: ["r0c0-ember-well", "r0c1-score-curtain", "r1c0-copper-orb", "r1c1-asterisk-gate"], formats: ["webp"],
+          note: "Teal-oxide + copper glyph climate. oxide-ledger / software-card. Icons ask 'algorithm pack?' Opposite of vellum-hex." }
+      ]},
+      { date: "2026-08-22", name: "recovered-gold-study", status: "archived-source", images: 3, content: [
+        { spirit_name: "recovered-gold-voyager", variants: ["source"], formats: ["jpg"],
+          note: "Grok Imagine. Faceless gold traveler descending into a deserted bowl. Situating image for the 2024–2028 mix window. Not a ceremony-costume replica and not a performer likeness. Cache: .spw/caches/golden-voyager-window.spw." },
+        { spirit_name: "crew-gold-record", variants: ["source"], formats: ["jpg"],
+          note: "Grok Imagine. A gold disc compiled for whoever finds it. Cohesion image: sidecar curriculum, capture archive, shared seed." },
+        { spirit_name: "upcycled-gold-feedstock", variants: ["source"], formats: ["jpg"],
+          note: "Grok Imagine. Sequins, cullet, and grog on a bench. Common join, not crawl. Workshop teaching set kinship." }
       ]}
     ]
   }
@@ -106,10 +242,8 @@
   purpose: `Culinary abstractions and fantastical gardening rhythms — plausible mathematical patterns (waves, spirals, repetition, cycles) rendered as quiet magic for gardeners, chefs, and parents.`
   images: [
     { name: "fermentation-bubble-choir.jpg", spirit: "bubble-choir", valence: "honk", role: "slow-signal" },
-    { name: "dough-tide-fold.jpg", spirit: "dough-tide", valence: "boon", role: "lunar-memory" },
     { name: "pollination-golden-spiral.jpg", spirit: "golden-flight", valence: "boon", role: "visible-order" },
-    { name: "brassica-twilight-transformation.jpg", spirit: "brassica-veil", valence: "bane-to-boon", role: "hidden-work" },
-    { name: "knife-rhythm-lattice.jpg", spirit: "knife-lattice", valence: "bone", role: "repetition-as-grammar" }
+    { name: "brassica-twilight-transformation.jpg", spirit: "brassica-veil", valence: "bane-to-boon", role: "hidden-work" }
   ]
   animation: { name: "fermentation-bubble-rhythm.mp4", spirit: "bubble-choir", role: "living-rhythm" }
   optimization_complete: true
@@ -117,15 +251,27 @@
 }
 
 ^"open_questions"{
-  ?["Which images from the Midjourney render study are candidates for extraction to asset/illustrations?"]{ #:open }
-  ?["What thematic motifs should be generated or commissioned for the motifs/ directory?"]{ #:open }
-  ?["Should the naming-magic skill analyze image pixels, or primarily work from user description?"]{ #:open }
+  ?["Which images from the Midjourney render study are candidates for extraction to asset/illustrations?"]{
+    #:open
+    !probe{ "for each render under public/images/renders/, check whether any tracked page names its file stem (git grep -l <stem> -- '*.html'); bring the unplaced renders whose sidecar spirit fits a route to the creator as a shortlist of five; a candidate is one they place on a page this season" }
+    $%[render.sidecar_spirit, route.reference, creator.placement]
+  }
+  ?["What thematic motifs should be generated or commissioned for the motifs/ directory?"]{
+    #:open
+    !probe{ "list what public/images/assets/motifs/ holds and which pages use each (git grep -l <stem> -- '*.html'); a motif to make is one a page family or wonder names that no held motif serves; bring those gaps to the creator as prompts and count which they keep after a week" }
+    $%[motif.held, motif.placed, route.page_family, creator.kept]
+  }
+  ?["Should the naming-magic skill analyze image pixels, or primarily work from user description?"]{
+    #:open
+    !probe{ "name ten recent renders twice with the skill's grammar, once from the creator's description alone and once from the pixels alone; the creator picks the better name of each pair without knowing its source; the source that wins seven of ten becomes the default, and the skill records what the other caught" }
+    $%[name.from_description, name.from_pixels, creator.blind_pick]
+  }
 }
 
 ^"cross_references"{
   @style_development: ~"./conventions/style-development.spw"
   @asset_management: ~"./conventions/asset-management.spw"
-  @rpg_asset_capture: ~"../.agents/plans/rpg-asset-capture-frames/rpg-asset-capture-frames.spw"
+  @rpg_asset_capture: ~"../.agents/plans/archive/rpg-asset-capture-frames/rpg-asset-capture-frames.spw"
   @naming_skill: ~"../.agents/skills/image-naming-magic/SKILL.md"
   @optimize_skill: ~"../.agents/skills/image-optimize/SKILL.md"
 }

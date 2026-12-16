@@ -1,0 +1,17 @@
+#>craft_creature_image_reading_2026_12
+#:cache #!images #!materials #!creatures #!wonder
+operation = "cache"
+fixity = "tending"
+
+^"reference_reading"{
+  sources = `midjourney_session.zip: sealed teal glass egg 440afd73-c29f-49a7-ba4f-d95ccd1fb870_0; handmade wire and cotton figure 3d48707d-5810-4116-9630-a1d57675288b_0; brocade and bakelite fac8deaa-c42c-4ecc-af80-ccb265a9e0f0_0; metallic fluid wave 0e033a96-2eab-47cd-89db-0b01eafc67d5_1.`
+  material = `Glass holds and refracts; wool and wire reveal the making of a body; woven and embossed surfaces bring seams, dents, fibers and knots into view. Nearby materials meet through edges rather than flattening into one finish.`
+  light = `Teal and moss carry depth; amber light gathers at a boundary or within a vessel. Warm light is a clue to an encounter or a process, not a universal glow on everything.`
+  scale = `Close texture makes a world tangible; the small figure and moss put a body within it. A wider scene can show the same materials as shelter, tool, ground, or passage.`
+  creature = `A tentative creature seed can be recognized by silhouette, material, movement and a relation to its place. Give it a need, a trace, or a shared object; do not treat a generated image as a named character's canon.`
+  links = `A vessel may hold a possibility; a seam may join materials; an opening may lead onward. These are visual questions that can accompany Spw expressions without printing invented glyphs onto the image.`
+  probe = `Can a reader distinguish what is held, joined, or passed between two images, and can the image still answer the page's subject when the shared palette is removed?`
+  placements = `Craft's fragments card: craft-threaded-page-study.webp, generated from the wire-and-cotton figure and brocade references. RPG Wednesday share card: rpg-wednesday-shared-map-og.jpg, generated from that figure and the teal glass egg. Both are exploratory beings, not named canon.`
+  blanks = `Character sheet: character-clay-wire-blank.webp and character-linen-paper-blank.webp are generated open material studies, informed by the wire-and-cotton figure and brocade references. They offer a body and a garment without assigning a face, name, or character canon.`
+  operator_studies = `Twelve generated figure-and-biome studies on /tools/character-sheet/#character-style-blanks interpret the twelve unary sigils through material posture. Shared visual references: the wire-and-cotton figure and brocade from midjourney_session.zip; derivative names follow public/images/routes/operator-{name}-character-study.webp. They are speculative visual prompts, not operator definitions or named-character designs.`
+}[reg=facet]

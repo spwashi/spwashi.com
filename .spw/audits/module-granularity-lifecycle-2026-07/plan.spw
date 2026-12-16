@@ -7,12 +7,13 @@
 #:audit #!plan #!runtime #!catalog
 #:operation #!prime
 #:fixity #!tending
+#:layer #!pragmatics
 
 @index: ~"./index.spw"
 @lifecycle: ~"./lifecycle.spw"
 @granularity: ~"./granularity.spw"
 @inertia: ~"./inertia.spw"
-@decomposition: ~"../../../.agents/plans/runtime-module-decomposition/PLAN.md"
+@decomposition: ~"../../../.agents/plans/archive/runtime-module-decomposition/PLAN.md"
 @bootstrap: ~"../../../.agents/plans/runtime-bootstrap-performance/PLAN.md"
 @brp: ~"../build-runtime-performance-2026-07/index.spw"
 @kernel_audit: ~"../runtime-kernel-consolidation-2026-07.spw"
@@ -105,8 +106,8 @@
       id = `P1.1`
       title = `attention L3 catalog children`
       surfaces = #[
-        `public/js/runtime/module-catalog-enhancement.js`,
-        `public/js/runtime/attention-architecture.js`,
+        `public/js/runtime/catalog/enhancement.js`,
+        `public/js/runtime/attention/attention-architecture.js`,
         `public/js/runtime/attention/*`
       ][reg=set]
       work = `Add catalog ids per @granularity proposed_attention_L3; orchestrator becomes optional thin CORE/IMMEDIATE or dissolves; preserve ATTENTION_ARCHITECTURE_CONTRACT`
@@ -119,8 +120,8 @@
       surfaces = #[
         `public/js/kernel/site-settings.js`,
         `public/js/kernel/site-settings-engine.js`,
-        `public/js/kernel/site-settings-ui.js`,
-        `module-catalog-core.js`,
+        `public/js/interface/site-settings-ui.js`,
+        `catalog/core.js`,
         `settings-page feature def`
       ][reg=set]
       work = `First-paint: apply datasets only (no static UI import). UI bind dynamic on settings route / IDLE / explicit init. Align with @bootstrap Phase 2`
@@ -130,7 +131,7 @@
     .{
       id = `P1.3`
       title = `component-semantics schedule`
-      surfaces = #[`module-catalog-enhancement.js`, `public/js/semantic/component-semantics.js`][reg=set]
+      surfaces = #[`catalog/enhancement.js`, `public/js/semantic/component-semantics.js`][reg=set]
       work = `Prefer VISIBLE for broad annotate; optional IDLE inspect projection; or split resolve vs project if needed`
       level = `L1 then L3 if still heavy`
       acceptance = `Not IMMEDIATE without selector gate proof; no regression on authored role/kind`
@@ -138,7 +139,7 @@
     .{
       id = `P1.4`
       title = `html-root IMMEDIATE trim`
-      surfaces = #[`module-catalog-enhancement.js`][reg=set]
+      surfaces = #[`catalog/enhancement.js`][reg=set]
       work = `topical-payload wait medium-ready or VISIBLE; interaction-progression INTERACTION/IDLE; precipitation IDLE/beforeprint`
       level = `L1`
       acceptance = `catalogOptimization enhancementImmediate drops; smoke keyboard and print`
@@ -272,7 +273,7 @@
     .{
       id = `P3.1`
       title = `family file = layer`
-      work = `Move ENHANCEMENT defs out of module-catalog-feature.js into enhancement family`
+      work = `Move ENHANCEMENT defs out of catalog/feature.js into enhancement family`
     }
     .{
       id = `P3.2`
@@ -311,7 +312,7 @@
   validation = #[
     `npm run check:runtime`,
     `rg module_granularity_lifecycle .spw`,
-    `git log --oneline -- public/js/runtime/shell-disclosure.js | head` # touch rate should fall after P2,
+    `git log --oneline -- public/js/runtime/shell/shell-disclosure.js | head` # touch rate should fall after P2,
     `update this audit grades when phases land`
   ][reg=set]
 }[reg=facet]

@@ -13,7 +13,7 @@
 <body
     data-spw-surface="website"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console themes inspectability"
+    data-spw-features="operators navigator console themes inspectability runtime-atlas"
     data-spw-route-family="design runtime documentation"
     data-spw-context="analysis"
     data-spw-wonder="browser runtime configurability console puppetry performance svg"
@@ -21,7 +21,7 @@
     data-spw-page-modes="inspect tune debug"
     data-spw-page-role="runtime-lab"
     data-spw-layout="reading"
-    data-spw-related-routes="/design/|/design/composition/|/design/experiments/css/|/design/experiments/svg/|/design/components/|/play/|/settings/">
+    data-spw-related-routes="/design/|/design/composition/|/design/experiments/css/|/design/experiments/svg/|/design/components/|/play/|/settings/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <spw-site-header
@@ -32,9 +32,9 @@
 ></spw-site-header>
 
 <main id="main-content" tabindex="-1" aria-labelledby="runtime-lab-title">
-    <article class="site-frame" id="runtime-lab" data-spw-kind="frame" data-spw-role="lab" data-spw-context="analysis" data-spw-wonder="browser runtime configurability console puppetry performance svg" data-spw-inspect="runtime_lab">
-        <div class="frame-topline">
-            <a class="frame-sigil" href="#runtime-lab">#&gt;runtime_lab</a>
+    <article class="spw-frame" id="runtime-lab" data-spw-kind="frame" data-spw-role="lab" data-spw-context="analysis" data-spw-wonder="browser runtime configurability console puppetry performance svg" data-spw-inspect="runtime_lab">
+        <div class="frame-topline" data-spw-slot="header">
+            <a class="frame-sigil" href="#runtime-lab" data-spw-operator="frame">#&gt;runtime_lab</a>
             <div class="spec-strip">
                 <span class="spec-pill">query tuning</span>
                 <span class="spec-pill">console inspection</span>
@@ -44,15 +44,110 @@
             </div>
         </div>
 
-        <p class="page-kicker">Design / Runtime / Browser Behavior</p>
+        <p data-spw-textual-role="kicker">Design / Runtime / Browser Behavior</p>
         <h1 id="runtime-lab-title">Runtime behavior should be inspectable before it becomes configurable.</h1>
 
-        <p>
-            This page is for learning how browser behavior is tuned: URL parameters declare temporary disposition,
-            console helpers inspect the result, and data attributes explain why a surface may reflow.
+        <p id="design-runtime-lede" data-spw-copy-unit="design.runtime.hook.lede" data-spw-semantic-expression="behavior[tuned]{declare;inspect;explain}">
+            Every module on this site announces what it enhances, what DOM and CSS names it touches,
+            and how cleanly it detaches. Read the contract in plain HTML attributes, tune disposition with URL flags,
+            or take a verified portable ES module straight onto your own page.
         </p>
 
-        <section class="frame-panel" id="performance-puppetry" aria-labelledby="performance-puppetry-title" data-spw-kind="panel" data-spw-role="performance-model" data-spw-wonder="puppetry performance browser svg">
+        <section class="spw-panel" id="inoculants" aria-labelledby="inoculants-title" data-spw-kind="panel" data-spw-role="register" data-spw-wonder="possibility relationship transfer">
+            <h2 id="inoculants-title">Standalone inoculants for web wonder</h2>
+            <p id="design-runtime-inoculants-lede" data-spw-textual-role="lede" data-spw-copy-unit="design.runtime.inoculants.lede" data-spw-semantic-expression="runtime[inoculant]{portable;reversible;transparent}">
+                Small zero-build ES modules built to seed Spw habits elsewhere: authored HTML survives with scripts off,
+                mount returns an honest cleanup function, CSS reads declared tokens, and no module hides behind a bundler or tracker.
+            </p>
+            <ul class="spw-grid" data-spw-columns="3">
+                <li class="spw-card">
+                    <h3><a href="?spw-atlas=operator-symmetry#runtime-atlas">operator-symmetry</a> · 3 KiB</h3>
+                    <p>Reversible D4 square permutations keeping focus order, ARIA labels, and real links intact.</p>
+                </li>
+                <li class="spw-card">
+                    <h3><a href="?spw-atlas=care-handle#runtime-atlas">care-handle</a> · 7 KiB</h3>
+                    <p>Four gentle inputs precipitate a portable handle, plain sentence, and filename with zero persistence.</p>
+                </li>
+                <li class="spw-card">
+                    <h3><a href="?spw-atlas=texture-slice#runtime-atlas">texture-slice</a> · 10 KiB</h3>
+                    <p>Procedural CSS material surfaces with smooth pointer response and capture-safe attribute state.</p>
+                </li>
+                <li class="spw-card">
+                    <h3><a href="?spw-atlas=fit-report#runtime-atlas">fit-report</a> · 10 KiB</h3>
+                    <p>ResizeObserver layout-fit telemetry that reports overflow or starvation without fighting CSS.</p>
+                </li>
+                <li class="spw-card">
+                    <h3><a href="?spw-atlas=spw-code#runtime-atlas">spw-code</a> · 62 KiB</h3>
+                    <p>Wakes plain-text <code>code.language-spw</code> blocks with syntax color and one-corner actions.</p>
+                </li>
+                <li class="spw-card">
+                    <h3><a href="?spw-atlas=pretext-physics#runtime-atlas">pretext-physics</a> · 68 KiB</h3>
+                    <p>Typographic measure and width-class CSS tokens inside opt-in editorial frames.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="spw-panel" id="runtime-atlas" aria-labelledby="runtime-atlas-title" data-spw-kind="panel" data-spw-role="register" data-spw-wonder="structure change relationship">
+            <h2 id="runtime-atlas-title">Runtime atlas</h2>
+            <p id="design-runtime-atlas-lede" data-spw-textual-role="lede" data-spw-copy-unit="design.runtime.atlas.lede" data-spw-semantic-expression="runtime[atlas]{family.contract.writes}(stylesheet)<sentence>">
+                The runtime as its families, its module contracts, and the names each module writes, with every stylesheet that reads them. Open a module to read its contract as one Spw sentence, follow a stylesheet back to the modules that feed it, replay how the tree moved, or walk the handles the folio sidecars share.
+            </p>
+            <div class="runtime-atlas" data-runtime-atlas data-runtime-atlas-src="/public/data/runtime-atlas.json">
+                <!-- runtime-atlas:static -->
+                <div class="runtime-atlas__static">
+                    <dl class="runtime-atlas__ratchets">
+                        <div><dt>families</dt><dd>16</dd></div>
+                        <div><dt>modules</dt><dd>149</dd></div>
+                        <div><dt>portable</dt><dd>43</dd></div>
+                        <div><dt>host-policy</dt><dd>72</dd></div>
+                        <div><dt>site-only</dt><dd>34</dd></div>
+                        <div><dt>loose runtime files</dt><dd>0</dd></div>
+                        <div><dt>undeclared root writes</dt><dd>41</dd></div>
+                        <div><dt>multi-owner root tokens</dt><dd>2</dd></div>
+                    </dl>
+                    <ol class="runtime-atlas__families">
+                        <li><h3>arrival</h3><p>7 files · frame-size-memory, hydration-passes, loading-ecology, module-effects</p></li>
+                        <li><h3>attention</h3><p>9 files · attention-pinch-scale, attention-reading-groove, attention-resonance-probe, attention-scroll-cadence, attention-section-handle</p></li>
+                        <li><h3>catalog</h3><p>11 files</p></li>
+                        <li><h3>diagnostics</h3><p>5 files · fit-report, layout-shift-audit, observation-beats</p></li>
+                        <li><h3>discovery</h3><p>4 files · feature-discovery, tuning-discovery</p></li>
+                        <li><h3>experiential</h3><p>10 files · experiential</p></li>
+                        <li><h3>expression</h3><p>8 files · dom-probes, expression-resonance, semantics-gate, image-provenance, precipitation-request, reactive-spine, sigil-anatomy, topical-payload</p></li>
+                        <li><h3>interaction</h3><p>16 files · brace-actions, brace-physics, brace-pivots, gesture-anatomy, interaction-progression, scene-interaction, spw-key-events, wrap-jobs</p></li>
+                        <li><h3>labs</h3><p>4 files · ingredient-lab, interactive-expression-lab, spw-hero-kinetic-stage, toolmaker-submissions</p></li>
+                        <li><h3>memory</h3><p>12 files · cauldron-fluency, cognition, component-collection, effect-ledger, learnability-ledger, reward-ui, spells, visitation</p></li>
+                        <li><h3>navigation</h3><p>5 files · frame-navigator, navigation-locomotion, navigation-spells, query-link-composer, site-search</p></li>
+                        <li><h3>orchestration</h3><p>8 files</p></li>
+                        <li><h3>page</h3><p>13 files · frame-metrics, home-seat-line, lens-intent, page-anatomy, site-core-minimal, operator-phases</p></li>
+                        <li><h3>physics</h3><p>8 files · charge-field, palette-treat-discovery, pulse-beat-tuner, settings-momentum, spatial-gravity</p></li>
+                        <li><h3>regions</h3><p>10 files · annotation-layer, composition-box-model, layout-assumptions, page-region-rail, positioning-orchestration, region-enhancer, region-menu, variant-selection</p></li>
+                        <li><h3>shell</h3><p>9 files · interactive-medium, pwa-update-handler, shell-disclosure</p></li>
+                    </ol>
+                </div>
+                <!-- /runtime-atlas:static -->
+            </div>
+            <p data-spw-textual-role="note">Generated by <code>npm run atlas</code> from the catalog, the stylesheets, and git's rename record; the file's own history is how the structure changed. Link a module with <code>?spw-atlas=&lt;id&gt;</code>.</p>
+        </section>
+
+        <section class="spw-panel" id="load-locality" aria-labelledby="load-locality-title" data-spw-kind="panel" data-spw-role="load-model" data-spw-wonder="locality performance introduction">
+            <h2 id="load-locality-title">Load as a local introduction</h2>
+            <p>
+                The first script is a small boot graph. Core settings apply before the feature, region, and
+                enhancement catalogs parse. Those families keep their <code>/public/js</code> addresses and arrive
+                through <code>import()</code>. A parse-time <code>modulepreload</code> introduces the boot graph
+                while CSS lands. <code>timings()</code> names the dimensions: core, catalog families, visible, idle.
+                A later module should be worth recognizing: either its source is readable at that address, or it
+                hydrates a distinct capability (<code>when</code> / <code>describes</code>) instead of arriving as
+                another anonymous immediate script.
+            </p>
+            <pre><code>__SPW_SITE__.timings().summary
+// bootToReady, immediateCore, nonCoreCatalog, immediateNonCore</code></pre>
+            <p>
+                <a class="spw-chip" data-spw-handle="true" href="/design/runtime/?log=spw-runtime&amp;log-level=debug#load-locality" data-spw-operator="wonder">? log the boot sequence</a>
+            </p>
+        </section>
+
+        <section class="spw-panel" id="performance-puppetry" aria-labelledby="performance-puppetry-title" data-spw-kind="panel" data-spw-role="performance-model" data-spw-wonder="puppetry performance browser svg">
             <h2 id="performance-puppetry-title">Performance puppetry</h2>
             <p>For live use, runtime behavior can become puppetry: query strings set the stage, scripts pull named strings, CSS changes disposition, SVG art carries visible figures, and logs narrate which controller moved which surface.</p>
             <pre><code>const puppet = spwCompose.logger('stage-puppet', {
@@ -65,10 +160,10 @@ puppet.describe();
 puppet.reflow('#runtime-lab', 'interaction', { scope: 'stage' });</code></pre>
         </section>
 
-        <section class="frame-panel" id="svg-art-runtime" aria-labelledby="svg-art-runtime-title" data-spw-kind="panel" data-spw-role="future-surface" data-spw-wonder="svg art performance">
+        <section class="spw-panel" id="svg-art-runtime" aria-labelledby="svg-art-runtime-title" data-spw-kind="panel" data-spw-role="future-surface" data-spw-wonder="svg art performance">
             <h2 id="svg-art-runtime-title">SVG art as a controllable surface</h2>
             <p>SVG belongs in this model because it can be semantic markup, visual art, and a live puppet surface at the same time. Hosts can expose named palettes, brand color overrides, pointer modes, and repaint cost so screenshots remain interpretable by people and image models.</p>
-            <p class="frame-note">Newer power-user surfaces (observation beats and Screenshot QA Mode via <code>?qa=screenshot-qa</code>) extend this legibility: short rhythmic capture windows pair what the page looks like with where the reader is, when the capture happened, and which semantic handles were active. Keyboard <kbd>s</kbd> or a long-press in QA mode can turn that moment into a cauldron ingredient for later comparison.</p>
+            <p data-spw-textual-role="note">Newer power-user surfaces (observation beats and Screenshot QA Mode via <code>?qa=screenshot-qa</code>) extend this legibility: short rhythmic capture windows pair what the page looks like with where the reader is, when the capture happened, and which semantic handles were active. Keyboard <kbd>s</kbd> or a long-press in QA mode can turn that moment into a cauldron ingredient for later comparison.</p>
             <pre><code>import {
   applySvgQueryTunability,
   SPW_SVG_PALETTES
@@ -76,71 +171,72 @@ puppet.reflow('#runtime-lab', 'interaction', { scope: 'stage' });</code></pre>
 
 applySvgQueryTunability(document);
 console.table(SPW_SVG_PALETTES);</code></pre>
-            <p><a class="operator-chip" href="/design/experiments/svg/?spw-svg-palette=signal&amp;spw-svg-pointer=field&amp;spw-reflow=theme#svg-brand-screenshot">open tuned SVG lab</a></p>
+            <p><a class="spw-chip" data-spw-handle="true" href="/design/experiments/svg/?spw-svg-palette=signal&amp;spw-svg-pointer=field&amp;spw-reflow=theme#svg-brand-screenshot" data-spw-operator="wonder">? open tuned SVG lab</a></p>
         </section>
 
-        <section class="frame-panel" id="query-controls" aria-labelledby="query-controls-title" data-spw-kind="panel" data-spw-role="query-contract">
+        <section class="spw-panel" id="query-controls" aria-labelledby="query-controls-title" data-spw-kind="panel" data-spw-role="query-contract">
             <h2 id="query-controls-title">Query tuning links</h2>
             <p>These links keep behavior visible in the URL so a tester, teammate, or language model can see the configuration without opening storage. The short aliases are meant to be typed from memory; the longer <code>spw-*</code> names remain available for forks that want stricter namespacing. The same presets are also exposed at <code>spwCompose.queryPresets</code> and <code>window.spwDebugPresets</code>.</p>
             <nav class="frame-operators" aria-label="Runtime query examples">
-                <a class="operator-chip" href="/design/runtime/?palette=craft&view=readable&spw-color-active-op=%23008080&spw-var-shape-component=8px&reflow=density#query-controls">^ craft readable</a>
-                <a class="operator-chip" href="/design/runtime/?view=inspect&debug=layout&reflow=layout#query-controls"># inspect layout</a>
-                <a class="operator-chip" href="/design/runtime/?interaction=puppet&log=attention-architecture,spw-compose&log-level=debug&reflow=interaction#console-contract">@ puppet logging</a>
-                <a class="operator-chip" href="/design/runtime/?view=screenshot&interaction=screenshot&palette=software&reflow=theme#query-controls">= screenshot pass</a>
-                <a class="operator-chip" href="/design/runtime/?spw-var-material-blur=18px&spw-reflow=theme#reflow-contract">~ blur disposition</a>
-                <a class="operator-chip" href="/design/experiments/svg/?spw-svg-palette=warm-offer&amp;spw-svg-stroke=1.35&amp;spw-svg-space=1rem&amp;spw-svg-pointer=trace#svg-brand-screenshot">^ SVG palette QA</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/runtime/?palette=craft&view=readable&spw-color-active-op=%23008080&spw-var-shape-component=8px&reflow=density#query-controls" data-spw-operator="integration" data-spw-action="publish">^craft_readable</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/runtime/?view=inspect&debug=layout&reflow=layout#query-controls" data-spw-operator="vibration"># inspect layout</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/runtime/?interaction=puppet&log=attention-architecture,spw-compose&log-level=debug&reflow=interaction#console-contract" data-spw-operator="perspective" data-spw-action="enter">@puppet_logging</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/runtime/?view=screenshot&interaction=screenshot&palette=software&reflow=theme#query-controls" data-spw-operator="binding" data-spw-action="configure">=screenshot_pass</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/runtime/?spw-var-material-blur=18px&spw-reflow=theme#reflow-contract" data-spw-operator="potential" data-spw-action="explore">~blur_disposition</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/experiments/svg/?spw-svg-palette=warm-offer&amp;spw-svg-stroke=1.35&amp;spw-svg-space=1rem&amp;spw-svg-pointer=trace#svg-brand-screenshot" data-spw-operator="integration" data-spw-action="publish">^svg_palette_qa</a>
             </nav>
+            <p>Links that leave this site follow the same rule. A line bound for factshift.center rides as <code>?spw=</code> while it is short enough to read; a whole script rides as <code>#spw64=</code>, named by its first line; a file bound for spw.quest's editor rides as <code>?script=</code>. The canvas also takes settings in its address (a view, a zoom, a physics preset), and only the ones it understands are ever passed. Still open: should a link carry the view it was made in, or let each reader's own settings win? The other questions about links between the sites are on the <a href="/design/website/#ecosystem-questions">website page</a>.</p>
         </section>
 
-        <section class="frame-panel" id="debug-presets" aria-labelledby="debug-presets-title" data-spw-kind="panel" data-spw-role="debug-contract">
+        <section class="spw-panel" id="debug-presets" aria-labelledby="debug-presets-title" data-spw-kind="panel" data-spw-role="debug-contract">
             <h2 id="debug-presets-title">View and interaction presets</h2>
             <p><code>view</code> tunes semantic density, <code>interaction</code> tunes motion and response, and <code>debug</code> reveals ownership. They compose cleanly because they target different layers of the runtime model.</p>
             <div class="frame-grid frame-grid--2up">
-                <article class="frame-panel">
+                <article class="spw-panel">
                     <h3>Viewing</h3>
                     <p>Use <code>?view=quiet</code>, <code>?view=readable</code>, <code>?view=inspect</code>, or <code>?view=screenshot</code> when the question is how much meaning should stay visible.</p>
-                    <p><a class="operator-chip" href="/design/runtime/?view=inspect#debug-presets">open inspect view</a></p>
+                    <p><a class="spw-chip" data-spw-handle="true" href="/design/runtime/?view=inspect#debug-presets" data-spw-operator="wonder">? open inspect view</a></p>
                 </article>
-                <article class="frame-panel">
+                <article class="spw-panel">
                     <h3>Interaction</h3>
                     <p>Use <code>?interaction=calm</code>, <code>?interaction=tactile</code>, <code>?interaction=puppet</code>, or <code>?interaction=screenshot</code> when the question is how physically responsive a surface should feel.</p>
-                    <p><a class="operator-chip" href="/design/runtime/?interaction=puppet#debug-presets">open puppet interaction</a></p>
+                    <p><a class="spw-chip" data-spw-handle="true" href="/design/runtime/?interaction=puppet#debug-presets" data-spw-operator="wonder">? open puppet interaction</a></p>
                 </article>
-                <article class="frame-panel">
+                <article class="spw-panel">
                     <h3>Debug</h3>
                     <p>Use <code>?debug=css</code> for structure tags, <code>?debug=layout</code> for ownership overlays, and comma-join them when the question is where a rule belongs.</p>
-                    <p><a class="operator-chip" href="/design/runtime/?debug=css,layout#debug-presets">open layout debug</a></p>
+                    <p><a class="spw-chip" data-spw-handle="true" href="/design/runtime/?debug=css,layout#debug-presets" data-spw-operator="wonder">? open layout debug</a></p>
                 </article>
-                <article class="frame-panel">
+                <article class="spw-panel">
                     <h3>Bundle handoff</h3>
                     <p>The same query contract travels with the portable bundles, so vendors or teammates can read the URL, inspect the DOM, and know which runtime posture they are seeing.</p>
-                    <p><a class="operator-chip" href="/design/composition/#css-svg-learning-title">open bundle docs</a></p>
+                    <p><a class="spw-chip" data-spw-handle="true" href="/design/composition/#css-svg-learning-title" data-spw-operator="potential">~bundle_docs</a></p>
                 </article>
             </div>
         </section>
 
-        <section class="frame-panel" id="memory-garden-mirror" aria-labelledby="memory-garden-mirror-title" data-spw-kind="panel" data-spw-role="runtime-mirror" data-spw-feature="cauldron-garden">
+        <section class="spw-panel" id="memory-garden-mirror" aria-labelledby="memory-garden-mirror-title" data-spw-kind="panel" data-spw-role="runtime-mirror" data-spw-feature="cauldron-garden">
             <h2 id="memory-garden-mirror-title">Memory garden mirror</h2>
-            <p>The cauldron and spell systems expose live lifecycle phases and gardening affordances. Root data attributes (<code>data-spw-cauldron-phase</code>, <code>data-spw-cauldron-count</code>, per-ingredient <code>data-spw-ingredient-phase</code>) plus bus events make the current "garden" of semantic memory observable and lightly tunable in any surface that loads the composition runtime.</p>
+            <p>The cauldron and spell systems expose live lifecycle phases and gardening affordances. The root's <code>data-spw-cauldron-state</code> bundles them (<code>phase:mixing count:4 element:fluid</code>), each ingredient carries <code>data-spw-ingredient-phase</code>, and bus events make the current "garden" of semantic memory observable and lightly tunable in any surface that loads the composition runtime.</p>
 
-            <div class="frame-note" data-spw-cauldron-mirror>
+            <div data-spw-textual-role="note" data-spw-cauldron-mirror>
                 <strong>Live state (when active):</strong>
                 <span data-spw-mirror-label="phase">phase</span>
                 <span data-spw-mirror-label="count">count</span>
                 <span data-spw-mirror-label="operators">operators</span>
             </div>
             <div class="frame-operators" aria-label="Memory garden actions">
-                <button class="operator-chip" type="button" data-spw-cauldron-action="nourish" data-spw-groundable="false">~ nourish latest</button>
-                <button class="operator-chip" type="button" data-spw-cauldron-action="plant" data-spw-groundable="false">^ plant mix</button>
-                <button class="operator-chip" type="button" data-spw-cauldron-action="prune" data-spw-groundable="false">! prune stale</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="nourish" data-spw-groundable="false" data-spw-operator="potential" data-spw-action="explore">~nourish_latest</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="plant" data-spw-groundable="false" data-spw-operator="integration">^plant_mix</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="prune" data-spw-groundable="false" data-spw-operator="action">!prune[stale]</button>
             </div>
 
-            <p class="inline-note">Inline tuning: the same <code>[data-spw-cauldron-action="prune|nourish|plant|mix|clear"]</code> buttons that appear in the footer work anywhere. They respect the current garden phase and keep capturedAt / origin context for reflective learning.</p>
-            <p>The same memory garden and <span class="spw-living-term" data-spw-living-term data-spw-concept="brace-physics" tabindex="0">brace physics</span> that appear in the public <a href="/play/rpg-wednesday/library/#garden">Library</a> are observable and tunable here. The <a class="operator-chip" href="/design/composition/">full composition + cauldron docs</a> live alongside the gentler garden introduction for visitors coming from the fantasy surfaces.</p>
+            <p data-spw-textual-role="note">Inline tuning: the same <code>[data-spw-cauldron-action="prune|nourish|plant|mix|clear"]</code> buttons that appear in the footer work anywhere. They respect the current garden phase and keep capturedAt / origin context for reflective learning.</p>
+            <p>The same memory garden and <a href="/#brace-physics" class="spw-living-term" data-spw-living-term data-spw-concept="brace-physics">brace physics</a> that appear in the public <a href="/play/rpg-wednesday/library/#garden">Library</a> are observable and tunable here. The <a class="spw-chip" data-spw-handle="true" href="/design/composition/" data-spw-operator="potential" data-spw-action="explore">~full_composition_cauldron_docs</a> live alongside the gentler garden introduction for visitors coming from the fantasy surfaces.</p>
         </section>
 
         <section
-            class="frame-panel spw-interaction-contract"
+            class="spw-panel spw-interaction-contract"
             id="brace-interaction-contract"
             aria-labelledby="brace-interaction-contract-title"
             data-spw-kind="panel"
@@ -153,7 +249,7 @@ console.table(SPW_SVG_PALETTES);</code></pre>
             data-spw-interaction-double-click="inspect and prime immediately"
             data-spw-interaction-keyboard="Enter or Space mirrors the committed brace path">
             <h2 id="brace-interaction-contract-title">Brace interaction contract</h2>
-            <p>Brace targets need visible consequences in the viewport. The contract is simple: tap inspects, hold primes, drag projects, double-click inspects and primes, and keyboard commit follows the same collection path. This is the same <span class="spw-living-term" data-spw-living-term data-spw-concept="brace-physics" tabindex="0">attentive containment</span> described in the Library's living tools disclosure.</p>
+            <p>Brace targets need visible consequences in the viewport. The contract is simple: tap inspects, hold primes, drag projects, double-click inspects and primes, and keyboard commit follows the same collection path. This is the same <a href="/#brace-physics" class="spw-living-term" data-spw-living-term data-spw-concept="brace-physics">attentive containment</a> described in the Library's living tools disclosure.</p>
 
             <div class="spw-interaction-contract__grid" aria-label="Brace gesture outcomes">
                 <article class="spw-interaction-contract__step">
@@ -194,7 +290,7 @@ console.table(SPW_SVG_PALETTES);</code></pre>
             </div>
         </section>
 
-        <section class="frame-panel" id="console-contract" aria-labelledby="console-contract-title" data-spw-kind="panel" data-spw-role="console-contract">
+        <section class="spw-panel" id="console-contract" aria-labelledby="console-contract-title" data-spw-kind="panel" data-spw-role="console-contract">
             <h2 id="console-contract-title">Console contract</h2>
             <p>The portable bundle exposes a deliberate console API. Install it when a lab page needs inspection without mounting the whole site runtime.</p>
             <pre><code>import { installSpwCompositionConsole } from '/public/js/compose.js';
@@ -204,7 +300,7 @@ spwCompose.query(document.documentElement);
 spwCompose.inspect('#runtime-lab');</code></pre>
         </section>
 
-        <section class="frame-panel" id="logging-contract" aria-labelledby="logging-contract-title" data-spw-kind="panel" data-spw-role="logging-contract">
+        <section class="spw-panel" id="logging-contract" aria-labelledby="logging-contract-title" data-spw-kind="panel" data-spw-role="logging-contract">
             <h2 id="logging-contract-title">Namespaced logging</h2>
             <p>Loggers stay quiet unless debug mode or a namespace query enables them. Each logger can describe its role, metaphor, owned surface, and target snapshot.</p>
             <pre><code>?spw-log=spw-compose,spw-core&amp;spw-log-level=debug
@@ -218,7 +314,7 @@ logger.describe();
 logger.trace('after query disposition', '#runtime-lab');</code></pre>
         </section>
 
-        <section class="frame-panel" id="reflow-contract" aria-labelledby="reflow-contract-title" data-spw-kind="panel" data-spw-role="reflow-contract">
+        <section class="spw-panel" id="reflow-contract" aria-labelledby="reflow-contract-title" data-spw-kind="panel" data-spw-role="reflow-contract">
             <h2 id="reflow-contract-title">Reflow reasons</h2>
             <p>When behavior can move layout, write the reason and tuning scope. The point is not to prevent reflow; it is to make the cause inspectable.</p>
             <pre><code>spwCompose.reflow('#runtime-lab', 'density', {
@@ -227,12 +323,12 @@ logger.trace('after query disposition', '#runtime-lab');</code></pre>
 });</code></pre>
         </section>
 
-        <section class="frame-panel" id="resource-readiness" aria-labelledby="resource-readiness-title" data-spw-kind="panel" data-spw-role="resource-contract" data-spw-wonder="prefetch cache offline responsiveness">
+        <section class="spw-panel" id="resource-readiness" aria-labelledby="resource-readiness-title" data-spw-kind="panel" data-spw-role="resource-contract" data-spw-wonder="prefetch cache offline responsiveness">
             <h2 id="resource-readiness-title">Resource readiness</h2>
             <p>The module loader now exposes what it can know before a module mounts: route and selector eligibility, effective timing, inferred module URLs, cache presence, connection posture, and whether a conservative prefetch hint was issued.</p>
             <pre><code>spwCompose.controls.modules.discovery()
 window.__SPW_SITE__.discoverRuntimeResources()</code></pre>
-            <p class="frame-note">Prefetch is intentionally selective. It is skipped for offline, data-saver, quiet, and manual postures. Cached/offline state appears as document-level tokens so CSS can calm rendering rather than pretending every context has the same bandwidth.</p>
+            <p data-spw-textual-role="note">Prefetch is intentionally selective. It is skipped for offline, data-saver, quiet, and manual postures. Cached/offline state appears as document-level tokens so CSS can calm rendering rather than pretending every context has the same bandwidth.</p>
         </section>
     </article>
 </main>

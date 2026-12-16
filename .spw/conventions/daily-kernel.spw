@@ -6,9 +6,11 @@
 #>daily_kernel
 #:conventions #!practice #!brand-physics #!regions #!collaboration
 #:layer #!pragmatics
+#:operation #!prime
+#:fixity #!tending
 
-@plan: ~"../../.agents/plans/daily-kernel-development/PLAN.md"
-@template: ~"../../.agents/plans/daily-kernel-development/templates/daily-kernel-note.spw"
+@plan: ~"../../.agents/plans/archive/daily-kernel-development/PLAN.md"
+@template: ~"../../.agents/plans/archive/daily-kernel-development/templates/daily-kernel-note.spw"
 @model_guided_refinement: ~"./model-guided-refinement.spw"
 @semantic_capacity: ~"./semantic-capacity.spw"
 @site_semantics: ~"./site-semantics.spw"
@@ -58,6 +60,26 @@
     needs = #[`cadence`, `motif`, `loop`, `score`, `timbre`, `performance`, `session`][reg=set]
     best_entry = #[`promo/wonder cycle`, `attention rhythm`, `play sessions`, `cauldron mixing`, `operator voices`][reg=set]
     risk = "metaphor that does not produce a timing, interaction, or return contract"
+  }[reg=facet]
+  actor: .{
+    needs = #[`blocking`, `beat`, `scene`, `recoverable rehearsal`, `audience path`][reg=set]
+    best_entry = #[`play routes`, `theater region`, `inspect source structure`, `postfix noun contour`][reg=set]
+    risk = "performance copy that cannot be blocked or rehearsed on the page"
+  }[reg=facet]
+  puppeteer: .{
+    needs = #[`hand`, `joint`, `string`, `operator as gesture`, `brace as joint`][reg=set]
+    best_entry = #[`operator chips`, `frame/body/scope/capsule`, `cauldron`, `spell replay`][reg=set]
+    risk = "string metaphor with no actual operator or brace contract"
+  }[reg=facet]
+  fashion: .{
+    needs = #[`grain`, `cut`, `collection`, `season boundary`, `edition`][reg=set]
+    best_entry = #[`tokens/core`, `material physics`, `product lines`, `inspect source tokens`][reg=set]
+    risk = "wardrobe language that silently re-buckets a collection"
+  }[reg=facet]
+  writer: .{
+    needs = #[`copy ecology`, `dual visitor path`, `series home`, `notes-as-start`][reg=set]
+    best_entry = #[`/services/creator/`, `copy-accessor`, `lore.land surface`, `living-medium-copy`][reg=set]
+    risk = "requiring Spw or a new format before a manuscript can have a room"
   }[reg=facet]
 }
 
@@ -127,7 +149,7 @@
     layer = "pragmatic"
     hypothesis = "Daily kernel exercises will improve semantic capacity without overwhelming the codebase if each exercise declares focus, disciplines, region, brand physics, intensity, semantic operation, output, validation, and do-not-touch."
     spec_ref = ".spw/conventions/daily-kernel.spw#kernel_shape"
-    impl_ref = ".agents/plans/daily-kernel-development/PLAN.md + daily-kernel-note template + future insight caches"
+    impl_ref = ".agents/plans/archive/daily-kernel-development/PLAN.md + daily-kernel-note template + future insight caches"
     probe_ref = "Review a daily kernel note; confirm it can be completed or audited in one session without broad CSS/JS exploration."
     falsification = "A daily kernel turns into broad redesign, broad runtime cleanup, or unbounded metaphor with no validation path."
     status = "active"

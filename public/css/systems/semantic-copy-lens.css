@@ -59,6 +59,12 @@
 }
 
 /* Match document active lens (from lens-modes.js) */
+:where(html[data-spw-active-lens-mode="reading"] [data-spw-copy-lens~="reading"]),
+:where(html[data-spw-active-lens-mode="studio"] [data-spw-copy-lens~="studio"]),
+:where(html[data-spw-active-lens-mode="cook"] [data-spw-copy-lens~="cook"]),
+:where(html[data-spw-active-lens-mode="theory"] [data-spw-copy-lens~="theory"]),
+:where(html[data-spw-active-lens-mode="garden"] [data-spw-copy-lens~="garden"]),
+:where(html[data-spw-active-lens-mode="hospitality"] [data-spw-copy-lens~="hospitality"]),
 :where(html[data-spw-active-lens-mode="surface"] [data-spw-copy-lens~="surface"]),
 :where(html[data-spw-active-lens-mode="syntax"] [data-spw-copy-lens~="syntax"]),
 :where(html[data-spw-active-lens-mode="artifacts"] [data-spw-copy-lens~="artifacts"]),
@@ -76,7 +82,8 @@
 :where(html[data-spw-active-lens-mode="read"] [data-spw-copy-lens~="read"]),
 :where(html[data-spw-active-lens-mode="inspect"] [data-spw-copy-lens~="inspect"]),
 :where(html[data-spw-active-lens-mode="reuse"] [data-spw-copy-lens~="reuse"]),
-:where(html[data-spw-active-lens-mode="play"] [data-spw-copy-lens~="play"]) {
+:where(html[data-spw-active-lens-mode="play"] [data-spw-copy-lens~="play"]),
+:where(html[data-spw-active-lens-mode="table"] [data-spw-copy-lens~="play"]) {
   display: block;
   animation: spw-lens-copy-in 420ms var(--ease-smooth, ease);
 }
@@ -89,9 +96,36 @@
 :where([data-spw-lens-mode="read"] [data-spw-copy-lens~="read"]),
 :where([data-spw-lens-mode="inspect"] [data-spw-copy-lens~="inspect"]),
 :where([data-spw-lens-mode="reuse"] [data-spw-copy-lens~="reuse"]),
-:where([data-spw-lens-mode="play"] [data-spw-copy-lens~="play"]) {
+:where([data-spw-lens-mode="play"] [data-spw-copy-lens~="play"]),
+:where([data-spw-lens-mode="memory"] [data-spw-copy-lens~="memory"]),
+:where([data-spw-lens-mode="making"] [data-spw-copy-lens~="making"]),
+:where([data-spw-lens-mode="table"] [data-spw-copy-lens~="play"]) {
   display: block;
   animation: spw-lens-copy-in 420ms var(--ease-smooth, ease);
+}
+
+/* Selected, theme-pack, posture, or active profile copy variants */
+:where(
+  [data-spw-copy-lens][data-spw-variant-selected="true"],
+  [data-spw-copy-lens][data-spw-lens-reach~="profile"],
+  html[data-spw-theme-pack="banked-ember"] :is([data-spw-copy-lens~="ember"], [data-spw-copy-lens~="banked-ember"]),
+  html[data-spw-theme-pack="electric-studio"] [data-spw-copy-lens~="studio"],
+  html[data-spw-theme-pack="glass-console"] :is([data-spw-copy-lens~="workbench"], [data-spw-copy-lens~="console"]),
+  html[data-spw-theme-pack="oxide-ledger"] :is([data-spw-copy-lens~="records"], [data-spw-copy-lens~="ledger"]),
+  html[data-spw-theme-pack="ritual-vellum"] :is([data-spw-copy-lens~="ritual"], [data-spw-copy-lens~="play"]),
+  html[data-spw-theme-pack="copper-brace"] :is([data-spw-copy-lens~="craft"], [data-spw-copy-lens~="copper"]),
+  html[data-spw-theme-pack="neutral-paper"] [data-spw-copy-lens~="paper"],
+  html[data-spw-color-mode="dark"] [data-spw-copy-lens~="dark"],
+  html[data-spw-explore-posture="workshop"] [data-spw-copy-lens~="workshop"],
+  html[data-spw-explore-posture="field"] [data-spw-copy-lens~="field"]
+) {
+  display: block;
+  animation: spw-lens-copy-in 420ms var(--ease-smooth, ease);
+}
+
+/* When profile selection chose a variant in this group, hide unselected siblings */
+:where(*:has(> [data-spw-copy-lens][data-spw-variant-selected="true"]) > [data-spw-copy-lens]:not([data-spw-variant-selected="true"])) {
+  display: none;
 }
 
 @keyframes spw-lens-copy-in {
@@ -185,4 +219,34 @@
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--spw-variant-accent, var(--active-op-color)) 28%, transparent),
     0 0 14px color-mix(in srgb, var(--spw-variant-accent, var(--active-op-color)) 12%, transparent);
+}
+
+/* Cross-route lens reach + progressive filter mode */
+:where(main [data-spw-lens-reach~="profile"]:not([data-spw-copy-lens])) {
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--active-op-color, var(--op-probe-color, #7a4fb5)) 52%, transparent);
+}
+
+:where(main [data-spw-lens-reach="recede"]) {
+  opacity: 0.72;
+  filter: saturate(0.55);
+}
+
+:where(html[data-spw-lens-filter="matched"] main :is(.spw-card, .frame-card)[data-spw-lens-reach="recede"]) {
+  display: none;
+}
+
+:where([data-spw-lens-filter-toggle][aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--active-op-color, #7a4fb5) 14%, var(--surface-strong, #fff));
+  border-color: color-mix(in srgb, var(--active-op-color, #7a4fb5) 55%, var(--line, currentColor));
+}
+
+/* The shared chip rule clips a label down to a glyph. This control's
+   name is the whole sentence of the last press, so it keeps its width. */
+:where(.spw-lens-filter-toggle) {
+  justify-self: start;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
 }

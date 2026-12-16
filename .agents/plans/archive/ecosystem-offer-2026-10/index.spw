@@ -1,0 +1,8 @@
+# Review 2026-11-06 — archived: October closed and the copy landed; the two creator questions moved to promo-wonder-cycle/index.spw with their names.
+# Plan Index — ecosystem-offer-2026-10
+#
+# PLAN.md sequences the season's offer copy. This file carries the questions
+# only the creator can settle; financial and sponsorship wording waits on them.
+
+moved_wonders = ~"../../promo-wonder-cycle/index.spw#wonder_ecosystem_offer_prices"
+moved_wonders_film = ~"../../promo-wonder-cycle/index.spw#wonder_ecosystem_offer_film_backer"

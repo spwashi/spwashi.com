@@ -28,7 +28,7 @@ html[data-spw-layout-tuner="newspaper"] main > article {
   gap: var(--page-section-gap);
 }
 
-html[data-spw-layout-tuner="newspaper"] :where(p, li, .frame-note, .frame-copy) {
+html[data-spw-layout-tuner="newspaper"] :where(p, li, [data-spw-textual-role="note"], .frame-copy) {
   font-size: clamp(0.94rem, 0.9rem + 0.08vw, 1.02rem);
   line-height: var(--site-line-height, 1.52);
   hyphens: auto;
@@ -43,15 +43,25 @@ html[data-spw-layout-tuner="newspaper"] :where(h3) {
   font-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.16rem);
 }
 
+/*
+ * Newspaper columns belong to read/narration seats, not every frame-body.
+ * Blind column-count: 2 + balance made a skinny first column of any long
+ * hook or hub. Region-seats.css spends column-width: 32ch when the seat fits.
+ */
 @media (min-width: 64rem) {
-  html[data-spw-layout-tuner="newspaper"] :where(.frame-body, .frame-copy, [data-spw-slot="body"]) {
-    column-count: 2;
+  html[data-spw-layout-tuner="newspaper"] :where(
+    .spw-frame[data-spw-region="read"] > .frame-body,
+    .spw-frame[data-spw-region-role="reading"] > .frame-body,
+    .spw-narration,
+    [data-spw-textual-role="narration"]
+  ) {
+    column-width: 32ch;
     column-gap: clamp(1rem, 2vw, 1.45rem);
     column-rule: 1px solid color-mix(in srgb, var(--paper-rule, rgba(14, 18, 20, 0.12)) 88%, transparent);
-    column-fill: balance;
+    column-fill: auto;
   }
 
-  html[data-spw-layout-tuner="newspaper"] :where(.frame-body, .frame-copy) > :is(h2, h3, figure, .frame-grid, .site-frame, pre, blockquote) {
+  html[data-spw-layout-tuner="newspaper"] :where(.frame-body, .frame-copy) > :is(h2, h3, figure, .frame-grid, .spw-frame, pre, blockquote) {
     break-inside: avoid;
     column-span: all;
   }
@@ -61,7 +71,7 @@ html[data-spw-layout-tuner="newspaper"] :where(h3) {
     gap: 0.52rem;
   }
 
-  html[data-spw-layout-tuner="newspaper"] :where(.frame-card, .site-frame) {
+  html[data-spw-layout-tuner="newspaper"] :where(.spw-card, .frame-card, .spw-frame) {
     --component-pad: 0.68rem;
     --component-gap-tight: 0.34rem;
   }
@@ -73,22 +83,22 @@ html[data-spw-layout-flow="vertical-ribbon"] main > article {
 }
 
 @media (max-width: 48rem) {
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.site-frame, section.site-frame) {
+  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame) {
     --spw-mobile-rhythm: stack;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.site-frame, section.site-frame):nth-child(3n + 1) {
+  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 1) {
     --spw-mobile-rhythm: full-bleed;
     margin-inline: calc(var(--page-gutter-inline, 1rem) * -0.42);
     border-radius: 0;
     border-inline: none;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.site-frame, section.site-frame):nth-child(3n + 2) {
+  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 2) {
     --spw-mobile-rhythm: inset;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.site-frame, section.site-frame):nth-child(3n) {
+  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n) {
     --spw-mobile-rhythm: ribbon;
     padding-block: 0.35rem;
     border: none;
@@ -96,7 +106,7 @@ html[data-spw-layout-flow="vertical-ribbon"] main > article {
     box-shadow: none;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.site-frame, section.site-frame):nth-child(3n)::before {
+  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n)::before {
     opacity: 0.28;
   }
 
@@ -105,14 +115,34 @@ html[data-spw-layout-flow="vertical-ribbon"] main > article {
     gap: 0.78rem;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] :where(.frame-card--illustrated .frame-card-media) {
+  html[data-spw-layout-flow="vertical-ribbon"] :where(.spw-card--illustrated .frame-card-media, .frame-card--illustrated .frame-card-media) {
     max-block-size: 10.5rem;
   }
 }
 
+/* Spread flow — balanced multi-pane or fold rhythm */
+html[data-spw-layout-flow="spread"] main > article {
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+html[data-spw-layout-flow="spread"] :where(.frame-grid:not(.frame-grid--dense)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: clamp(0.72rem, 1.5vw, 1.1rem);
+}
+
+/* Broadsheet flow — wide panoramic reader / desktop rhythm */
+html[data-spw-layout-flow="broadsheet"] main > article {
+  gap: clamp(1.25rem, 2.8vw, 1.95rem);
+}
+
+html[data-spw-layout-flow="broadsheet"] :where(.frame-grid:not(.frame-grid--dense)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+}
+
 /* Attention architecture: active section emphasis */
 html[data-spw-page-section-phase="settled"] :where(
-  .site-frame[data-spw-section-state="active"],
+  .spw-frame[data-spw-section-state="active"],
   section[data-spw-section-state="active"]
 ) {
   border-color: color-mix(in srgb, var(--active-op-color) 22%, var(--line, transparent));
@@ -122,7 +152,7 @@ html[data-spw-page-section-phase="settled"] :where(
 }
 
 html[data-spw-page-section-phase="traveling"] :where(
-  .site-frame[data-spw-section-state="active"],
+  .spw-frame[data-spw-section-state="active"],
   section[data-spw-section-state="active"]
 ) {
   box-shadow:
@@ -148,7 +178,7 @@ html[data-spw-reading-groove="on"][data-spw-layout-flow="vertical-ribbon"] :wher
 
 @media (prefers-reduced-motion: reduce) {
   html[data-spw-page-section-phase="traveling"] :where(
-    .site-frame[data-spw-section-state="active"],
+    .spw-frame[data-spw-section-state="active"],
     section[data-spw-section-state="active"]
   ) {
     transition: none;

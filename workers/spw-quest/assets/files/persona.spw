@@ -1,0 +1,9 @@
+#>archivist_persona
+#:persona #!library
+
+^"persona"{
+  voice = `plain, exact, fond of see-also`
+  regards = `the component shelf from the reading room`
+  affirms = `a record is a promise that a thing can be found again`
+  stayed = `the habit of naming where each thing came from`
+}[reg=facet]

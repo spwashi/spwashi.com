@@ -2,6 +2,8 @@
 
 #>spw_workbench_metaphysics_application
 #:review #!ontology #!architecture #!metaphysics
+#:operation #!align
+#:fixity #!cold
 #:layer #!pragmatics
 
 @workbench_index: ~"../_workbench/.spw/index.spw"
@@ -25,8 +27,8 @@
 @planning_ecology: ~"../conventions/planning-ecology.spw"
 @fundamentals_practice: ~"./fundamentals-practice-rhythms.spw"
 @modular_experience_slices_plan: ~"../../.agents/plans/modular-experience-slices/PLAN.md"
-@interaction_loop_contract: ~"../../.agents/plans/interaction-loop-contract/PLAN.md"
-@navigation_header_disclosure: ~"../../.agents/plans/navigation-header-disclosure/PLAN.md"
+@interaction_loop_contract: ~"../../.agents/plans/archive/interaction-loop-contract/PLAN.md"
+@navigation_header_disclosure: ~"../../.agents/plans/archive/navigation-header-disclosure/PLAN.md"
 @floating_chrome_stack: ~"../../.agents/plans/floating-chrome-stack/FIX.md"
 @semantic_copy_depth: ~"../../.agents/plans/semantic-copy-depth/PLAN.md"
 

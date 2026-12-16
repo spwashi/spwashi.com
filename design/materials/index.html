@@ -1,39 +1,28 @@
+<spw-page
+    title="Spwashi • Metamaterial Attributes"
+    description="Rendering behavior and surface materials for Spwashi components."
+    canonical="https://spwashi.com/design/materials/"
+    og_title="Spwashi • Metamaterial Attributes"
+    og_description="Rendering behavior and surface materials for Spwashi components."
+    breadcrumb_label="Metamaterial Attributes"
+    header_current="Metamaterial Attributes"
+    header_current_href="/design/materials/"
+    header_indicator="website"
+    surface="website"
+    page_family="spec"
+    page_role="design-reference"
+    page_modes="reading inspect compare design"
+    wonder="projection orientation locality"
+    route_family="editorial design systems"
+    layout="reading"
+    features="operators navigator console themes field-guide inspectability promptability"
+    related_routes="/design/|/design/website/|/design/density/|/design/slots/|/design/affordance/"
+    stylesheet_mode="scoped"
+></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#1a9999"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    <meta name="apple-mobile-web-app-title" content="Spwashi"/>
-    <title>Spwashi • Metamaterial Attributes</title>
-    <meta name="description" content="A design hub utility covering the rendering physics and surface materials of Spwashi components.">
-    
-    <link rel="canonical" href="https://spwashi.com/design/materials/">
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Spwashi"/>
-    <meta property="og:title" content="Spwashi • Metamaterial Attributes"/>
-    <meta property="og:description" content="A design hub utility covering the rendering physics and surface materials of Spwashi components."/>
-    <meta property="og:url" content="https://spwashi.com/design/materials/"/>
-    
-    <script type="application/ld+json" data-spw-generated="breadcrumbs">
-        {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spwashi.com/" },
-                { "@type": "ListItem", "position": 2, "name": "Design", "item": "https://spwashi.com/design/" },
-                { "@type": "ListItem", "position": 3, "name": "Materials", "item": "https://spwashi.com/design/materials/" }
-            ]
-        }
-    </script>
-<script type="module" src="/public/js/site.js"></script>
-
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any">
-    <link rel="apple-touch-icon" href="/public/images/apple-touch-icon.png">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="stylesheet" href="/public/css/style.css">
+    <spw-site-head></spw-site-head>
 </head>
 <body
     data-spw-surface="website"
@@ -47,7 +36,7 @@
     data-spw-page-seed="page_design_materials"
     data-spw-page-role="design-reference"
     data-spw-layout="reading"
-    data-spw-related-routes="/design/|/design/website/|/design/density/|/design/slots/|/design/affordance/">
+    data-spw-related-routes="/design/|/design/website/|/design/density/|/design/slots/|/design/affordance/" data-spw-display-layer="reader">
 
     <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -60,39 +49,242 @@
 
     <main data-spw-kind="surface" data-spw-role="reference" id="main-content" tabindex="-1">
         <article>
-            <section class="site-frame site-hero" data-spw-role="orientation" data-spw-kind="frame">
-                <div class="frame-topline">
-                    <a class="frame-sigil" href="/design/">#>design</a>
-                    <div class="spec-strip">
+            <section class="spw-frame" id="metamaterial-attributes" data-spw-role="orientation" data-spw-kind="frame" data-spw-attentional-weight="1.25" data-spw-semantic-expression="materials[spec]{paper,glass,matte,field,bioplastic,ledger}<metamaterial>" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+                <div class="frame-topline" data-spw-slot="header">
+                    <a class="frame-sigil" href="/design/" data-spw-operator="frame">#>design</a>
+                    <div class="spec-strip" data-spw-cluster="spec">
                         <span class="spec-pill">rendering physics</span>
                         <span class="spec-pill">surface materials</span>
                     </div>
                 </div>
 
-                <p class="spec-kicker">Component Options / Physics</p>
+                <p class="spec-kicker" data-spw-textual-role="kicker">Component Options / Physics</p>
                 <h1>Metamaterial Attributes</h1>
 
-                <p class="site-lede">
-                    Metamaterials dictate how a surface responds to the scroll canvas beneath it. It affects opacity, blur, and base contrast.
+                <p id="design-materials-lede" data-spw-textual-role="lede" data-spw-feature="metamaterial-response" data-spw-feature-traits="field-guide inspectable" data-spw-feature-progression="familiarity" data-spw-feature-memory="session" data-spw-feature-trigger="view" data-spw-copy-unit="design.materials.hook.lede" data-spw-semantic-expression="material[surface]{press ~> answer}">
+                    <span id="design-materials-lede-respond" data-spw-copy-unit="design.materials.hook.lede.respond">A material is what a surface does with a press.</span>
+                    <span id="design-materials-lede-affects" data-spw-copy-unit="design.materials.hook.lede.affects">Paper takes the mark into the fiber. Glass hands the highlight back.</span>
+                    <span id="design-materials-lede-six" data-spw-copy-unit="design.materials.hook.lede.six">The six materials below are one feature: the same press, a different answer, familiar again this session.</span>
+                </p>
+                <p data-spw-textual-role="note" data-spw-semantic-expression="operator[force]{press.lens.thread.lift}<material>">
+                    An operator is a force; a material is what the surface does with it. The same four chips sit on every panel below: paper absorbs the press, glass returns it as a highlight, matte holds it flat, field charges around it, bioplastic lets a tint through, and a ledger rules it to a baseline. Each panel also carries its own corner, edge, and optics, plus a pocket expression resting over prose so you can judge whether the ground holds underlying text clear.
                 </p>
 
-                <div class="frame-grid frame-grid--dense">
-                    <article class="frame-panel" data-spw-metamaterial="paper">
-                        <h3>Material: Paper</h3>
+                <div class="frame-grid frame-grid--dense" data-spw-slot="body">
+                    <article class="spw-panel" id="material-paper" data-spw-metamaterial="paper">
+                        <figure class="image-study" data-spw-slot="figure" style="margin: 0 0 0.75rem 0;">
+                            <img src="/public/images/assets/illustrations/craft-biofilm-papyrus-substrate-display.webp" alt="Papyrus and biofilm material study demonstrating cellulose grain and warm tactile reading surface." loading="lazy" decoding="async" width="512" height="512">
+                        </figure>
+                        <h2 data-spw-textual-role="subhead">Material: Paper</h2>
                         <p>Opaque and warm. Used for stable documents that want full reading focus without the distraction of layers passing underneath.</p>
+                        <p class="frame-operators" role="group" aria-label="Operators on paper" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/probe/" data-spw-operator="wonder">?inspect</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/action/" data-spw-operator="action">!press</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/ref/" data-spw-operator="potential">~thread</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/object/" data-spw-operator="integration">^lift</a>
+                        </p>
+                        <div class="material-pocket-probe">
+                            <p class="material-pocket-probe__prose">Reading comes first: when a pocket expression sits over a paragraph at phone width, the ground underneath must stay clear and calm.</p>
+                            <div class="material-pocket-probe__bar" role="group" aria-label="Pocket expression on paper">
+                                <code class="material-pocket-probe__expr"><span class="material-pocket-probe__op">*</span>cauldron<a class="material-pocket-probe__slot" href="#material-earned">[study]</a><span class="material-pocket-probe__open">{</span>paper, fiber<span class="material-pocket-probe__close">}</span><span class="material-pocket-probe__proj">&lt;quest&gt;</span></code>
+                            </div>
+                        </div>
                     </article>
-                    <article class="frame-panel" data-spw-metamaterial="glass">
-                        <h3>Material: Glass</h3>
+                    <article class="spw-panel" id="material-glass" data-spw-metamaterial="glass">
+                        <figure class="image-study" data-spw-slot="figure" style="margin: 0 0 0.75rem 0;">
+                            <img src="/public/images/assets/illustrations/material-tidal-enamel-study-display.webp" srcset="/public/images/assets/illustrations/material-tidal-enamel-study-display.webp 512w, /public/images/assets/illustrations/material-tidal-enamel-study-hero.webp 1024w" sizes="(max-width: 48rem) 100vw, 32rem" alt="Overlapping teal enamel fields with fine cracks and amber light at their edges." loading="lazy" decoding="async" width="512" height="288">
+                        </figure>
+                        <h2 data-spw-textual-role="subhead">Material: Glass</h2>
+                        <p>Study the layered light as <a href="https://texture.website/caustic-ripples?palette=tidal-enamel&amp;sref=tidal-enamel">a texture and style reference</a>.</p>
                         <p>Translucent with a heavily blurred backdrop (like `backdrop-filter: blur`). Best for floating panels that should feel lightweight and aware of their environment.</p>
+                        <p class="frame-operators" role="group" aria-label="Operators on glass" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/probe/" data-spw-operator="wonder">?inspect</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/action/" data-spw-operator="action">!press</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/ref/" data-spw-operator="potential">~thread</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/object/" data-spw-operator="integration">^lift</a>
+                        </p>
+                        <div class="material-pocket-probe">
+                            <p class="material-pocket-probe__prose">Reading comes first: glass carries its specular rim and softened corner while clamping frost opacity so prose never ghosts through.</p>
+                            <div class="material-pocket-probe__bar" role="group" aria-label="Pocket expression on glass">
+                                <code class="material-pocket-probe__expr"><span class="material-pocket-probe__op">*</span>cauldron<a class="material-pocket-probe__slot" href="#material-earned">[study]</a><span class="material-pocket-probe__open">{</span>glass, rim<span class="material-pocket-probe__close">}</span><span class="material-pocket-probe__proj">&lt;quest&gt;</span></code>
+                            </div>
+                        </div>
                     </article>
-                    <article class="frame-panel" data-spw-metamaterial="matte">
-                        <h3>Material: Matte</h3>
+                    <article class="spw-panel" id="material-matte" data-spw-metamaterial="matte">
+                        <figure class="image-study" data-spw-slot="figure" style="margin: 0 0 0.75rem 0;">
+                            <img src="/public/images/assets/illustrations/material-weathered-copper-moss-study-display.webp" alt="Weathered copper and moss living surface study with organic matte patina." loading="lazy" decoding="async" width="512" height="512">
+                        </figure>
+                        <h2 data-spw-textual-role="subhead">Material: Matte</h2>
                         <p>Flat, low-contrast, and solid. Used for background structures, secondary asides, or anything that needs to recede from primary attention.</p>
+                        <p class="frame-operators" role="group" aria-label="Operators on matte" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/probe/" data-spw-operator="wonder">?inspect</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/action/" data-spw-operator="action">!press</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/ref/" data-spw-operator="potential">~thread</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/object/" data-spw-operator="integration">^lift</a>
+                        </p>
+                        <div class="material-pocket-probe">
+                            <p class="material-pocket-probe__prose">Reading comes first: matte drops specular return and blur so dense controls keep a flat architectural hairline and strong ink.</p>
+                            <div class="material-pocket-probe__bar" role="group" aria-label="Pocket expression on matte">
+                                <code class="material-pocket-probe__expr"><span class="material-pocket-probe__op">*</span>cauldron<a class="material-pocket-probe__slot" href="#material-earned">[study]</a><span class="material-pocket-probe__open">{</span>matte, ink<span class="material-pocket-probe__close">}</span><span class="material-pocket-probe__proj">&lt;quest&gt;</span></code>
+                            </div>
+                        </div>
                     </article>
-                    <article class="frame-panel" data-spw-metamaterial="field">
-                        <h3>Material: Field</h3>
+                    <article class="spw-panel" id="material-field" data-spw-metamaterial="field">
+                        <figure class="image-study" data-spw-slot="figure" style="margin: 0 0 0.75rem 0;">
+                            <img src="/public/images/assets/illustrations/boonhonk-attentional-fluid-display.webp" alt="Contour-bounded attentional fluid study showing high-contrast energy rings and directed fields." loading="lazy" decoding="async" width="512" height="512">
+                        </figure>
+                        <h2 data-spw-textual-role="subhead">Material: Field</h2>
                         <p>High-contrast, saturated environment used for interactive staging, active tests, or alert states.</p>
+                        <p class="frame-operators" role="group" aria-label="Operators on field" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/probe/" data-spw-operator="wonder">?inspect</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/action/" data-spw-operator="action">!press</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/ref/" data-spw-operator="potential">~thread</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/object/" data-spw-operator="integration">^lift</a>
+                        </p>
+                        <div class="material-pocket-probe">
+                            <p class="material-pocket-probe__prose">Reading comes first: a field dock holds steady over prose and spends its halo only on the slot receiving attention.</p>
+                            <div class="material-pocket-probe__bar" role="group" aria-label="Pocket expression on field">
+                                <code class="material-pocket-probe__expr"><span class="material-pocket-probe__op">*</span>cauldron<a class="material-pocket-probe__slot" href="#material-earned">[study]</a><span class="material-pocket-probe__open">{</span>field, charge<span class="material-pocket-probe__close">}</span><span class="material-pocket-probe__proj">&lt;quest&gt;</span></code>
+                            </div>
+                        </div>
                     </article>
+                    <article class="spw-panel" id="material-bioplastic" data-spw-metamaterial="bioplastic">
+                        <h2 data-spw-textual-role="subhead">Material: Bioplastic</h2>
+                        <p>Translucent and slightly warm. A grown film that lets the prime color through as a tint; used for surfaces that should read as living rather than manufactured.</p>
+                        <p class="frame-operators" role="group" aria-label="Operators on bioplastic" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/probe/" data-spw-operator="wonder">?inspect</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/action/" data-spw-operator="action">!press</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/ref/" data-spw-operator="potential">~thread</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/object/" data-spw-operator="integration">^lift</a>
+                        </p>
+                        <div class="material-pocket-probe">
+                            <p class="material-pocket-probe__prose">Reading comes first: bioplastic molds round and pairs an opaque inner veil with a warm prime-tinted rim over text.</p>
+                            <div class="material-pocket-probe__bar" role="group" aria-label="Pocket expression on bioplastic">
+                                <code class="material-pocket-probe__expr"><span class="material-pocket-probe__op">*</span>cauldron<a class="material-pocket-probe__slot" href="#material-earned">[study]</a><span class="material-pocket-probe__open">{</span>bioplastic, tint<span class="material-pocket-probe__close">}</span><span class="material-pocket-probe__proj">&lt;quest&gt;</span></code>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="spw-panel" id="material-ledger" data-spw-metamaterial="ledger">
+                        <h2 data-spw-textual-role="subhead">Material: Ledger</h2>
+                        <p>Ruled and opaque. A record surface with a single accent rule across the top; used for records, tallies, and anything that should read as kept rather than composed.</p>
+                        <p class="frame-operators" role="group" aria-label="Operators on ledger" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/probe/" data-spw-operator="wonder">?inspect</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/action/" data-spw-operator="action">!press</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/ref/" data-spw-operator="potential">~thread</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/operators/object/" data-spw-operator="integration">^lift</a>
+                        </p>
+                        <div class="material-pocket-probe">
+                            <p class="material-pocket-probe__prose">Reading comes first: a ledger drops its side walls and rules a square opaque strip across the margin so more tokens fit.</p>
+                            <div class="material-pocket-probe__bar" role="group" aria-label="Pocket expression on ledger">
+                                <code class="material-pocket-probe__expr"><span class="material-pocket-probe__op">*</span>cauldron<a class="material-pocket-probe__slot" href="#material-earned">[study]</a><span class="material-pocket-probe__open">{</span>ledger, rule<span class="material-pocket-probe__close">}</span><span class="material-pocket-probe__proj">&lt;quest&gt;</span></code>
+                            </div>
+                        </div>
+                    </article>
+                    </div>
+
+                <section class="spw-frame" id="material-earned" aria-labelledby="material-earned-title" data-spw-kind="frame" data-spw-role="reference">
+                    <p class="spec-kicker" data-spw-textual-role="kicker">Where a material comes from</p>
+                    <h2 id="material-earned-title">A material is earned from the work</h2>
+                    <p id="material-earned-lede" data-spw-textual-role="lede" data-spw-copy-unit="design.materials.earned.lede" data-spw-semantic-expression="materials[earned]{folio.press.ground}&lt;work&gt;">A surface takes a material when the thing it shows is made of it. The folios are laminated, so a folio scan may catch a laminate's glare; a list of links has nothing to catch it with.</p>
+                    <ul>
+                        <li>The folios set the vocabulary. Across 197 of them the same physics keeps returning: cut, boxed, laminated, washed, and wound. A cutout gives an edge, a box holds, a wash spreads a field of color, a spiral winds toward a center. Tape barely appears in them.</li>
+                        <li>Reading comes first. Anything that floats over a paragraph takes a ground the text cannot read through.</li>
+                        <li>Braces are material too. An opening brace takes the teal of where a thing begins and a closing brace the rose of where it is seen from, so a form left open reads as a held note until it closes.</li>
+                    </ul>
+                </section>
+
+                <section class="spw-frame" id="staged-theme-sets" aria-labelledby="staged-theme-sets-title" data-spw-kind="frame" data-spw-role="specimen" data-spw-feature="staged-theme-sets">
+                    <i class="spw-ornament-corner" aria-hidden="true"></i>
+                    <p class="spec-kicker" data-spw-textual-role="kicker">Staged primitives · replace later</p>
+                    <h2 id="staged-theme-sets-title">Staged abstract climates a still can ask about</h2>
+                    <p data-spw-textual-role="lede">A row of 64px icons is the question: paper hex, algorithm lattice, papergami fold, library archive, comic voltage, or typographical mesh? Crops are tropes. Sidecars name the pack and card family. Nothing here is in core CSS.</p>
+                    <div class="frame-grid frame-grid--dense">
+                        <article class="spw-panel" data-spw-metamaterial="paper">
+                            <h3>vellum-hex</h3>
+                            <p>ritual-vellum · frame-card. Fold-edge is the primitive; blush is wash only.</p>
+                            <p>
+                                <img src="/public/images/renders/_staged-primitives/neutral-hex/r0c0-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/neutral-hex/r0c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/neutral-hex/r1c0-512-icon.webp" alt="Hex fold as a 64-pixel icon." width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/neutral-hex/r1c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                            </p>
+                            <figure class="image-study" data-spw-slot="figure">
+                                <img src="/public/images/renders/_staged-primitives/neutral-hex/r1c0-512.webp" alt="Cream hex crease against blush paper — staged vellum climate." loading="lazy" decoding="async" width="512" height="512">
+                            </figure>
+                        </article>
+                        <article class="spw-panel" data-spw-metamaterial="field">
+                            <h3>algorithm-lattice</h3>
+                            <p>oxide-ledger · software-card. Asterisk-orb is the icon; copper orbs are objects.</p>
+                            <p>
+                                <img src="/public/images/renders/_staged-primitives/algorithm-lattice/r0c0-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/algorithm-lattice/r0c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/algorithm-lattice/r1c0-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/algorithm-lattice/r1c1-512-icon.webp" alt="Amber asterisk over a marked orb, 64 pixels." width="64" height="64" loading="lazy" decoding="async">
+                            </p>
+                            <figure class="image-study" data-spw-slot="figure">
+                                <img src="/public/images/renders/_staged-primitives/algorithm-lattice/r1c1-512.webp" alt="Amber asterisk over a teal inscribed orb — staged algorithm climate." loading="lazy" decoding="async" width="512" height="512">
+                            </figure>
+                        </article>
+                        <article class="spw-panel" data-spw-metamaterial="paper">
+                            <h3>papergami-cubes</h3>
+                            <p>tactile-geometry · layout-panel. Folded cube facets; woodcut structure survives edge detection.</p>
+                            <p>
+                                <img src="/public/images/renders/_staged-primitives/papergami-cubes/r0c0-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/papergami-cubes/r0c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/papergami-cubes/r1c0-512-icon.webp" alt="Geometric paper cube fold as a 64-pixel icon." width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/papergami-cubes/r1c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                            </p>
+                            <figure class="image-study" data-spw-slot="figure">
+                                <img src="/public/images/renders/_staged-primitives/papergami-cubes/r0c0-512.webp" alt="Folded paper architectural cube facets in teal, gold, and cream." loading="lazy" decoding="async" width="512" height="512">
+                            </figure>
+                        </article>
+                        <article class="spw-panel" data-spw-metamaterial="glass">
+                            <h3>library-cozy</h3>
+                            <p>archival-vellum · catalog-shelf. Shelf-line is the primitive; amber warm glow is the nucleus.</p>
+                            <p>
+                                <img src="/public/images/renders/_staged-primitives/library-cozy/r0c0-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/library-cozy/r0c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/library-cozy/r1c0-512-icon.webp" alt="Cozy library shelf as a 64-pixel icon." width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/library-cozy/r1c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                            </p>
+                            <figure class="image-study" data-spw-slot="figure">
+                                <img src="/public/images/renders/_staged-primitives/library-cozy/r1c0-512.webp" alt="Cozy library background with wooden shelves and warm book-lined compartments." loading="lazy" decoding="async" width="512" height="512">
+                            </figure>
+                        </article>
+                        <article class="spw-panel" data-spw-metamaterial="signal">
+                            <h3>boonhonk-abstract</h3>
+                            <p>comic-voltage · playful-card. Signal-flare is the primitive; teal-amber blast is the wash.</p>
+                            <p>
+                                <img src="/public/images/renders/_staged-primitives/boonhonk-abstract/r0c0-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/boonhonk-abstract/r0c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/boonhonk-abstract/r1c0-512-icon.webp" alt="Comic voltage flare as a 64-pixel icon." width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/boonhonk-abstract/r1c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                            </p>
+                            <figure class="image-study" data-spw-slot="figure">
+                                <img src="/public/images/renders/_staged-primitives/boonhonk-abstract/r0c1-512.webp" alt="Abstract web design study with comic pressure, playful shapes, and teal-amber flares." loading="lazy" decoding="async" width="512" height="512">
+                            </figure>
+                        </article>
+                        <article class="spw-panel" data-spw-metamaterial="matte">
+                            <h3>text-tile</h3>
+                            <p>typographical-seam · header-mesh. Letterform edges form a quiet tactile wallpaper.</p>
+                            <p>
+                                <img src="/public/images/renders/_staged-primitives/text-tile/r0c0-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/text-tile/r0c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/text-tile/r1c0-512-icon.webp" alt="Typographical letterform texture as a 64-pixel icon." width="64" height="64" loading="lazy" decoding="async">
+                                <img src="/public/images/renders/_staged-primitives/text-tile/r1c1-512-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                            </p>
+                            <figure class="image-study" data-spw-slot="figure">
+                                <img src="/public/images/renders/_staged-primitives/text-tile/r0c0-512.webp" alt="Typographical text tile texture with teal and ochre glyph seams." loading="lazy" decoding="async" width="512" height="512">
+                            </figure>
+                        </article>
+                    </div>
+                </section>
+
+                <div class="frame-actions" data-spw-slot="actions" data-spw-cluster="actions">
+                    <a class="spw-chip" data-spw-handle="true" href="/design/slots/" data-spw-operator="frame">#>slots</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/density/" data-spw-operator="probe">?density</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/palettes/" data-spw-operator="concept-edge">>palettes</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#staged-theme-sets" data-spw-operator="wonder">?climates</a>
                 </div>
             </section>
         </article>

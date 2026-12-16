@@ -1,19 +1,13 @@
 @layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
 
-/* JetBrains Mono — site body font.
-   Weights: 300 thin, 400 regular, 500 medium, 600 semi-bold, 700 bold.
-   Italic 400 for oblique operator typography (probe, ref, meta operators).
-   display=swap prevents FOIT while the font loads. */
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap");
-
-/* Newsreader — optical sizing variable serif for editorial typesetting and "wonder modes".
-   Weights 200..800, Optical Sizing opsz 6..72pt */
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap");
-
+/* Pour 1 (Substrate): browser baseline, font faces, @property physics, raw scales. */
 @import url('/public/css/reset/base.css') layer(reset);
+@import url('/public/css/tokens/fonts.css') layer(tokens);
 @import url('/public/css/tokens/core.css') layer(tokens);
 @import url('/public/css/tokens/dimensions.css') layer(tokens);
+@import url('/public/css/tokens/flourish-defaults.css') layer(tokens);
 
+/* Pour 2 (Meaning): structural room, display modes, editorial measures, brace syntax. */
 @import url('/public/css/shell/layout.css') layer(shell);
 @import url('/public/css/shell/chrome/header.css') layer(shell);
 @import url('/public/css/shell/chrome/navigation.css') layer(shell);
@@ -30,48 +24,71 @@
 
 @import url('/public/css/grammar/syntax.css') layer(grammar);
 
+/* Pour 3 (Composition): named component anatomy, card variants, and inner hygiene. */
 @import url('/public/css/components/foundation.css') layer(components);
 @import url('/public/css/components/typography-packing.css') layer(components);
 @import url('/public/css/components/surfaces.css') layer(components);
 @import url('/public/css/components/signals.css') layer(components);
 @import url('/public/css/components/cards.css') layer(components);
+@import url('/public/css/components/cards/variants.css') layer(components);
+@import url('/public/css/components/cards/hygiene.css') layer(components);
+@import url('/public/css/components/folio-strip.css') layer(components);
+@import url('/public/css/components/hook-visual.css') layer(components);
+/* profile-card.css moved to the tools-profile route bundle 2026-08-12:
+   32KB of card CSS for markup only modules/profile/builder.js generates,
+   on one route, shipped to every visitor via core. */
 @import url('/public/css/components/semantic-learning.css') layer(components);
 @import url('/public/css/components/semantic-variants.css') layer(components);
 @import url('/public/css/components/semantic-resonance.css') layer(components);
 @import url('/public/css/components/card-ecology.css') layer(components);
 @import url('/public/css/components/frames.css') layer(components);
 @import url('/public/css/components/content.css') layer(components);
+@import url('/public/css/components/readout-ledger.css') layer(components);
 @import url('/public/css/components/controls.css') layer(components);
 @import url('/public/css/components/shell-controls.css') layer(components);
 @import url('/public/css/components/gesture-anatomy.css') layer(components);
 @import url('/public/css/components/page-anatomy.css') layer(components);
 @import url('/public/css/components/floating-chrome.css') layer(components);
+@import url('/public/css/components/dialog-edges.css') layer(components);
+@import url('/public/css/components/site-search.css') layer(components);
 @import url('/public/css/components/runtime-states.css') layer(components);
 @import url('/public/css/components/query-composer.css') layer(components);
 @import url('/public/css/components/embedded-workshop.css') layer(components);
+@import url('/public/css/components/interactive-expression.css') layer(components);
 @import url('/public/css/components/frame-controls.css') layer(components);
 @import url('/public/css/components/charge-cycle.css') layer(components);
 
+/* Pour 3b (Field Ecology): cross-route packing, postures, resonance, and surface tones. */
 @import url('/public/css/systems/image-utilization.css') layer(systems);
 @import url('/public/css/systems/image-interaction.css') layer(systems);
-@import url('/public/css/systems/interaction-progression.css') layer(systems);
+@import url('/public/css/systems/image-theming.css') layer(systems);
+@import url('/public/css/systems/paper-motif.css') layer(systems);
+@import url('/public/css/systems/component-biome.css') layer(systems);
 @import url('/public/css/systems/scroll-gesture.css') layer(systems);
-@import url('/public/css/systems/spatial-gravity.css') layer(systems);
 @import url('/public/css/systems/component-packing.css') layer(systems);
 @import url('/public/css/systems/print-precipitation.css') layer(systems);
 @import url('/public/css/systems/layout-postures.css') layer(systems);
 @import url('/public/css/systems/effect-interpretation.css') layer(systems);
-@import url('/public/css/systems/film-scene-composition.css') layer(systems);
-@import url('/public/css/systems/scene-interaction.css') layer(systems);
 @import url('/public/css/systems/substrate-ecology.css') layer(systems);
 @import url('/public/css/systems/registers.css') layer(systems);
+@import url('/public/css/systems/comparison.css') layer(systems);
+@import url('/public/css/systems/region-seats.css') layer(systems);
+@import url('/public/css/systems/layout-squeeze.css') layer(systems);
+@import url('/public/css/systems/projection-attenuation.css') layer(systems);
+@import url('/public/css/systems/electrostatic-affordances.css') layer(systems);
+@import url('/public/css/systems/field-physics.css') layer(systems);
+@import url('/public/css/systems/arrival-electrostatics.css') layer(systems);
+@import url('/public/css/systems/probe-legibility.css') layer(systems);
+@import url('/public/css/systems/affordance-legibility.css') layer(systems);
+@import url('/public/css/systems/legibility-lens.css') layer(systems);
+@import url('/public/css/systems/module-potential.css') layer(systems);
+@import url('/public/css/systems/electrostatic-roles.css') layer(systems);
 @import url('/public/css/systems/surfaces/base.css') layer(systems);
 @import url('/public/css/systems/surfaces/media.css') layer(systems);
 @import url('/public/css/systems/surfaces/topics.css') layer(systems);
 @import url('/public/css/systems/surfaces/drift.css') layer(systems);
 @import url('/public/css/systems/surfaces/tuning.css') layer(systems);
 @import url('/public/css/systems/surfaces/tuning-discoverability.css') layer(systems);
-@import url('/public/css/systems/surfaces/learnability-ledger.css') layer(systems);
 @import url('/public/css/systems/surfaces/palette-depth.css') layer(systems);
 @import url('/public/css/systems/palette-treat.css') layer(systems);
 @import url('/public/css/systems/spw-key-events.css') layer(systems);
@@ -81,6 +98,7 @@
 @import url('/public/css/systems/surfaces/reading-layout.css') layer(systems);
 @import url('/public/css/systems/surfaces/philosophy.css') layer(systems);
 
+/* Pour 4 (Time & Affordance): interactive sigils, cognitive handles, and breadcrumbs. */
 @import url('/public/css/handles/cognitive-handles.css') layer(handles);
 @import url('/public/css/handles/operators/tokens.css') layer(handles);
 @import url('/public/css/handles/operators/primitive.css') layer(handles);
@@ -92,28 +110,22 @@
 @import url('/public/css/handles/operators/metrics-and-cognition.css') layer(handles);
 @import url('/public/css/handles/operators/adaptive.css') layer(handles);
 @import url('/public/css/handles/operators/geometry-projection.css') layer(handles);
-@import url('/public/css/handles/metrics.css') layer(handles);
 @import url('/public/css/handles/phase-controls.css') layer(handles);
 @import url('/public/css/handles/logo.css') layer(handles);
 @import url('/public/css/handles/page-region-rail.css') layer(handles);
+@import url('/public/css/handles/living-motion-labels.css') layer(handles);
 
 /* Effects project semantic state; they must stay additive. */
 @import url('/public/css/effects/material.css') layer(effects);
-@import url('/public/css/effects/enhancements.css') layer(effects);
-@import url('/public/css/effects/grain-texture.css') layer(effects);
-@import url('/public/css/effects/electromagnetic-container.css') layer(effects);
-@import url('/public/css/effects/circuit-anatomy.css') layer(effects);
-@import url('/public/css/effects/cinematic.css') layer(effects);
-@import url('/public/css/effects/developmental-climate.css') layer(effects);
-@import url('/public/css/effects/enrichment.css') layer(effects);
-@import url('/public/css/effects/demos.css') layer(effects);
-@import url('/public/css/effects/wonder.css') layer(effects);
-@import url('/public/css/effects/metaphysical-paper.css') layer(effects);
-@import url('/public/css/effects/narrative.css') layer(effects);
-@import url('/public/css/effects/debug.css') layer(effects);
+/* grain, cinematic, circuit anatomy, metaphysical paper, and wonder
+   idle-load through flourish-pack.css.
+   Tokens stay here (flourish-defaults). Spend is atmosphere, not first paint. */
+/* developmental-climate.css and enrichment.css load with the climate runtime. */
+/* narrative.css loads with the opt-in narrative instrumentation module. */
+/* debug.css is loaded on demand by kernel/deferred-styles.js — every rule
+   in it is gated behind data-spw-debug-mode / data-spw-debug, so it is pure
+   weight for ordinary reading. */
 
 @import url('/public/css/ornament/whimsy.css') layer(ornament);
-@import url('/public/css/ornament/relational-state.css') layer(ornament);
 @import url('/public/css/ornament/canvas-accents.css') layer(ornament);
-@import url('/public/css/ornament/layout-assumptions.css') layer(ornament);
-@import url('/public/css/ornament/ornament.css') layer(ornament);
+/* ornament.css idle-loads with the flourish pack — visible grammar, not structure. */

@@ -1,0 +1,86 @@
+# Positional Sets — prefix, infix, postfix
+#
+# Where the operator sits relative to its operand, and what each position leaves
+# unclaimed. Node counts are from parse(); the surprises are the entries.
+
+#>spw_positional_sets
+#:language #!grammar #!position
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!semantics
+
+@instrument: ~"../../../scripts/spw-prepositions.mjs"
+@formations: ~"./index.spw"
+@containers: ~"./container-formations.spw"
+@operator_spaces: ~"../../../public/js/semantic/operator-spaces.js"
+@operator_semantics: ~"../../conventions/operator-semantics.spw"
+
+operation = "prime"
+fixity = "experimental"
+
+# Counts in the first three sections include the assignment operator.
+expression = position[set]{prefix, medial, postfix}<claim>
+
+^"prefix"{
+  ~#note: "Operator leads. The operand takes the right role; the left role is never stated, and that unstated role is the niche."
+  ~#reading(stable): "The site's whole authored corpus is effectively this, with the operator omitted."
+
+  ground: .{ form = `#>site{route.surface}`, parse = `Op:1 Fr:0 Bd:1 Md:0`, opens = `address-source`,
+    note = `Grounds without a frame. #> is the only prefix here that takes no [mode] — an address is not read under a mode, it simply holds.` }[reg=facet]
+  probe: .{ form = `?atlas[open]{aperture.edge}`, parse = `Op:2 Fr:1 Bd:1`, opens = `known-edge`,
+    note = `The question is stated and what is already known is not. Two questions share that niche and compete for it.` }[reg=facet]
+  induct: .{ form = `~carry[register]{loss.less}`, parse = `Op:2 Fr:1 Bd:1`, opens = `current-perspective`,
+    note = `Charge moves register without loss. The observer is unstated, so a reader can occupy it.` }[reg=facet]
+  project: .{ form = `^lift[evidence]{parts.whole}`, parse = `Op:2 Fr:1 Bd:1`, opens = `parts-or-evidence`,
+    note = `Implicit made explicit. Geometry is lift.` }[reg=facet]
+  subject: .{ form = `&subject[claim]{binding}`, parse = `Op:2 Fr:1 Bd:1` }[reg=facet]
+  substrate: .{ form = `$ground[material]{grain.tooth}`, parse = `Op:2 Fr:1 Bd:1` }[reg=facet]
+}
+
+^"postfix"{
+  settle: .{ form = `orientation.`, parse = `Op:2 Fr:0 Bd:0 Md:1`, opens = `local-baseline`,
+    note = `Alone the dot is a postfix Operation on orientation. Wrapped, it reaches back across the configuration. The ModifierChain belongs to the configuration.` }[reg=facet]
+}
+
+^"infix"{
+  lens_bare: .{ form = `viewer@subject`, parse = `Op:1 Fr:0 Bd:0 Md:1`,
+    note = `Alone this is an identifier followed by a Reference. The viewer looking at a subject is a possible reading.` }[reg=facet]
+  lens_framed: .{ form = `reader@atlas[route]{path}`, parse = `Op:1 Fr:1 Bd:1 Md:1`,
+    note = `Which of the two names would you expect the frame to travel with?` }[reg=facet]
+}
+
+^"prepositional_wonder"{
+  ~#note: "Hold two words still. Move the relation. Read each form alone. The questions are invitations, the structures come from normalization."
+  rain_before: .{ form = `?hear{rain}`, structure = `probe(around)`,
+    note = `Can you hear the rain?` }[reg=facet]
+  rain_seam: .{ form = `hear?{rain}`, structure = `sequence(id, probe)`,
+    note = `I hear something. Rain?` }[reg=facet]
+  rain_after: .{ form = `hear{rain}?`, structure = `probe(id, around)`,
+    note = `Was that hearing, or did you know it was raining from the smell?` }[reg=facet]
+  rain_fold: .{ form = `?{hear{rain}}`, structure = `probe(around)`,
+    note = `What would count as hearing rain? The inner construction loses its body during value projection.` }[reg=facet]
+
+  rain_in: .{ form = `(rain)hear`, structure = `sequence(scope, id)`,
+    note = `In the rain, what else can you hear?` }[reg=facet]
+  rain_through: .{ form = `hear(rain)`, structure = `construction(id, scope)`,
+    note = `Through the rain, can you still hear the train?` }[reg=facet]
+  rain_as: .{ form = `hear[rain]`, structure = `construction(id, inner)`,
+    note = `What else could you hear as rain?` }[reg=facet]
+  rain_toward: .{ form = `hear<rain>`, structure = `composite(id)`,
+    note = `Before the first drop, which sound turns you toward rain?` }[reg=facet]
+
+  expression = ?{hear{rain}}
+  ~#exercise: "Try remember with tide. Then switch the words. What does the tide remember about you?"
+}
+
+^"structural_findings"{
+  pivot = "pivotsOf moves ? across hear to the seam. To question the completed hearing, move past the closing brace too. Reparse every candidate."
+  reflection = "A shared outer shape can hide an inner fold. Compare before with fold and inspect omissions before substituting one for the other."
+  punctuation = "hear.rain is one name. hear. is postfix. A spaced dot starts another operation. A trailing hash can become commentary when a newline follows."
+  couple = "A trailing <> opens a separate couple. Position on the page alone cannot establish postfix binding."
+}
+
+^"validation"{
+  probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs scripts/spw-prepositions.mjs hear rain`
+  falsification: "Check operation direction, normalized arguments and value omissions separately. No expression needs to run to inspect its shape."
+}

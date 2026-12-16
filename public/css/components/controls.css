@@ -46,6 +46,7 @@
   display: grid;
   gap: 0.52rem;
   min-width: 0;
+  margin-inline: 0;
   padding: var(--component-pad);
   border: var(--component-border-quiet);
   border-radius: var(--component-radius-tight);
@@ -218,6 +219,58 @@
   gap: 0.42rem;
 }
 
+/* Portable, static-first grouping for a short run of related links or controls. */
+:where(.tuning-strip) {
+  --tuning-strip-gap: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tuning-strip-gap);
+  align-items: center;
+}
+
+:where(.tuning-strip > .spw-chip) {
+  min-height: 1.6rem;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+:where(.tuning-strip)
+  :is(.spw-chip, .spec-pill)[data-site-setting-active="true"] {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 70%),
+    color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 18%, var(--surface-strong, rgba(255,255,255,0.96)));
+  border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 52%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 22%, transparent),
+    0 1px 3px rgba(0,0,0,0.06);
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateY(-0.5px);
+}
+
+:where(.tuning-strip .spw-chip[data-site-setting-active="true"]::after) {
+  content: "";
+  display: inline-block;
+  width: 0.35em;
+  height: 0.35em;
+  margin-left: 0.35em;
+  border-radius: 50%;
+  background: var(--spw-palette-probe-1, var(--active-op-color, #008080));
+  vertical-align: middle;
+  opacity: 0.9;
+}
+
+@media (max-width: 32rem) {
+  :where(.tuning-strip) {
+    --tuning-strip-gap: 0.32rem;
+  }
+
+  :where(.tuning-strip > .spw-chip) {
+    padding: 0.16rem 0.48rem;
+    font-size: 0.78rem;
+  }
+}
+
 /* Embeddable partial theatrics / feature-lab stack (settings + design specimens) */
 :where(.spw-partial-lab-stack) {
   display: grid;
@@ -384,7 +437,7 @@
   height: 1rem;
   display: grid;
   place-items: center;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   font-size: 0.68rem;
   font-weight: 800;
   line-height: 1;
@@ -436,3 +489,148 @@
     transform: none;
   }
 }
+
+/* Writing surfaces: native fields keep their form semantics; cauldron tools
+   appear only at the field being used. Route-specific skins remain owners. */
+:where(main input:not([type]), main input:is([type="text"], [type="search"], [type="email"], [type="url"], [type="tel"], [type="password"]), main textarea) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--touch-target-min, 2.75rem);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line, currentColor);
+  border-radius: var(--component-radius-tight, 0.4rem);
+  background: var(--component-surface-strong, var(--surface));
+  color: var(--ink);
+  caret-color: var(--component-accent, currentColor);
+  line-height: 1.5;
+}
+
+:where(main textarea) {
+  inline-size: 100%;
+  min-block-size: 6rem;
+  resize: vertical;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+:where(main input, main textarea):focus-visible {
+  outline: 2px solid var(--component-accent, currentColor);
+  outline-offset: 3px;
+}
+
+:where(main input, main textarea):disabled { cursor: not-allowed; }
+:where(main textarea[readonly], main input[readonly]) { border-style: dashed; }
+:where(main fieldset) { min-inline-size: 0; }
+
+.spw-field-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.spw-field-tools[hidden], .spw-field-tools button[hidden] { display: none; }
+.spw-field-tools output { font-variant-numeric: tabular-nums; }
+.spw-field-tools [role="status"] { overflow-wrap: anywhere; }
+
+.spw-field-picker {
+  box-sizing: border-box;
+  inline-size: min(36rem, calc(100% - 2rem));
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  overflow: auto;
+  border-radius: var(--component-radius, 0.75rem);
+  background: var(--bg-field, var(--bg));
+  color: var(--ink);
+  /* It draws from the cauldron, so it wears the vessel's halo (components/dialog-edges.css). */
+}
+
+.spw-field-picker[open] { display: grid; gap: 0.8rem; }
+.spw-field-picker::backdrop { background: #0007; }
+.spw-field-picker :where(h2, p) { margin: 0; }
+.spw-field-picker label { display: grid; gap: 0.35rem; min-inline-size: 0; }
+.spw-field-picker :is(select, textarea) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.65rem;
+  border: 1px solid var(--line, currentColor);
+  border-radius: var(--component-radius-tight, 0.4rem);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.spw-field-picker textarea { resize: vertical; line-height: 1.5; }
+.spw-field-picker :is(button, select, textarea):focus-visible,
+.spw-field-tools button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.spw-field-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.spw-field-picker button, .spw-field-tools button {
+  min-block-size: var(--touch-target-min, 2.75rem);
+  white-space: normal;
+}
+.spw-field-picker :is(p, button) { overflow-wrap: anywhere; }
+
+@media (pointer: coarse) {
+  :where(main input:not([type]), main input:is([type="text"], [type="search"], [type="email"], [type="url"], [type="tel"], [type="password"]), main textarea),
+  .spw-field-picker :is(select, textarea) { font-size: max(1rem, 16px); }
+}
+
+/* Arc bench (/projects/#arc-bench): an opt-in practice surface reached only by
+   deep link. The section is authored [hidden], which keeps it out of runtime
+   section lists and search harvests; :target shows it, and :focus-within
+   keeps it shown while a field holds focus. The !important answers
+   runtime-states.css's :where([hidden]) { display: none !important }, which
+   shares this layer; the extra specificity is what decides it. */
+.arc-bench[hidden]:is(:target, :focus-within) {
+  display: grid !important;
+}
+
+.arc-bench {
+  gap: var(--component-gap, 0.9rem);
+  margin-block: var(--component-gap, 0.9rem);
+  padding: var(--component-pad, 0.9rem);
+  border: 1px dashed var(--line, currentColor);
+  border-radius: var(--component-radius, 10px);
+  min-inline-size: 0;
+}
+
+.arc-bench :where(h2, h3, p) { margin: 0; }
+
+.arc-bench__form { display: grid; gap: var(--component-gap, 0.9rem); min-inline-size: 0; }
+
+.arc-bench :where(.arc-bench__names, .arc-bench__lines) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line, currentColor);
+  border-radius: var(--component-radius-tight, 0.4rem);
+}
+
+.arc-bench :where(legend) { padding-inline: 0.25rem; font-weight: 700; }
+.arc-bench :where(label) { display: grid; gap: 0.3rem; min-inline-size: 0; }
+.arc-bench :where(input, textarea) { inline-size: 100%; }
+.arc-bench :where(textarea) { min-block-size: 3.4rem; }
+
+.arc-bench__spw {
+  margin: 0;
+  padding: 0.75rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line, currentColor);
+  border-radius: var(--component-radius-tight, 0.4rem);
+}
+
+.arc-bench__exits { display: flex; flex-wrap: wrap; gap: 0.5rem; }

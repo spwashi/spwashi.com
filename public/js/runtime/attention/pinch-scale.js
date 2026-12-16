@@ -1,117 +1,79 @@
+import { bindPinchTextScale, supportsPinchTextScaleInput } from '/public/js/kernel/pinch-text-scale.js';
 import {
   FONT_SCALE_STEPS,
   PINCH_ACTIVE_ATTR,
-  PINCH_TEXT_SCALE_ATTR,
   getRootPreference,
+  resolveAttentionMain,
   writeAttributes,
 } from './shared.js';
 
-function getCurrentFontScale() {
-  const current = window.spwSettings?.get?.()?.fontSizeScale
-    || document.documentElement.dataset.spwFontSizeScale
+function getCurrentFontScale(doc = document) {
+  const current = doc.defaultView?.spwSettings?.get?.()?.fontSizeScale
+    || doc.documentElement?.dataset?.spwFontSizeScale
     || '100';
   return FONT_SCALE_STEPS.includes(String(current)) ? String(current) : '100';
 }
 
-function clampFontScaleIndex(index) {
-  return Math.max(0, Math.min(FONT_SCALE_STEPS.length - 1, index));
+function isPinchTextScaleEnabled(doc = document) {
+  return getRootPreference('spwPinchTextScale', 'on', doc) !== 'off';
 }
 
-function getTouchDistance(touches) {
-  if (!touches || touches.length < 2) return 0;
-  const [first, second] = touches;
-  return Math.hypot(second.clientX - first.clientX, second.clientY - first.clientY);
+/* interaction-microstates.spw's reward_contract: a gesture that moves
+   nothing should reveal potential instead of being silently absorbed. A
+   real two-finger pinch over readable content is a deliberate, legible
+   gesture — if the setting is off, say so and point at the switch, rather
+   than doing nothing. Routes through the existing discovery-notice toast
+   (autoDismissMs default ~4.6s, pauses on hover/focus, dismissible) instead
+   of building a parallel hint surface. See .spw/conventions/
+   interaction-microstates.spw#reward_contract. */
+function announcePinchDisabledHint(doc) {
+  doc.dispatchEvent(new CustomEvent('spw:discovery-reward', {
+    detail: {
+      label: 'Gesture noticed',
+      title: 'Pinch-to-resize text is off',
+      summary: 'That two-finger pinch would step the text size, but the setting is off right now.',
+      cta: 'Open Settings',
+      href: '/settings/#typography-settings',
+      why: 'attention[pinch-scale] recognized the gesture and is naming the switch instead of doing nothing.',
+      presentation: 'toast',
+      source: 'pinch-scale-hint',
+      cadence: 'learning',
+    },
+    bubbles: true,
+  }));
 }
 
-function isPinchTextScaleEnabled() {
-  return getRootPreference('spwPinchTextScale', 'on') !== 'off';
-}
+// The gesture lives in kernel/pinch-text-scale.js, import-free, so spw.quest's peer
+// build can carry it; this module binds it to the site's settings and attention helpers.
+export { supportsPinchTextScaleInput };
 
 export function initPinchTextScale(root) {
-  const main = root.querySelector?.('main');
+  if (!supportsPinchTextScaleInput()) return () => {};
+  const main = root?.matches?.('main') ? root : root?.querySelector?.('main');
   if (!(main instanceof HTMLElement)) return () => {};
-
-  const state = {
-    active: false,
-    startDistance: 0,
-    startIndex: clampFontScaleIndex(FONT_SCALE_STEPS.indexOf(getCurrentFontScale())),
-    previewIndex: clampFontScaleIndex(FONT_SCALE_STEPS.indexOf(getCurrentFontScale())),
-  };
-
-  const clearPinchState = () => {
-    state.active = false;
-    state.startDistance = 0;
-    state.startIndex = clampFontScaleIndex(FONT_SCALE_STEPS.indexOf(getCurrentFontScale()));
-    state.previewIndex = state.startIndex;
-    [document.documentElement, document.body, main].forEach((node) => {
-      if (!(node instanceof HTMLElement)) return;
-      node.removeAttribute(PINCH_ACTIVE_ATTR);
-    });
-  };
-
-  const isAllowedTarget = (target) => {
-    if (!(target instanceof Element)) return false;
-    if (!main.contains(target)) return false;
-    return !target.closest(
-      'a, button, input, select, textarea, label, summary, details, video, audio, iframe, [contenteditable="true"]'
-    );
-  };
-
-  const handleTouchStart = (event) => {
-    if (!isPinchTextScaleEnabled()) return;
-    if (event.touches.length !== 2) return;
-    if (!isAllowedTarget(event.target)) return;
-
-    state.active = true;
-    state.startDistance = getTouchDistance(event.touches);
-    state.startIndex = clampFontScaleIndex(FONT_SCALE_STEPS.indexOf(getCurrentFontScale()));
-    state.previewIndex = state.startIndex;
-
-    [document.documentElement, document.body, main].forEach((node) => {
-      if (!(node instanceof HTMLElement)) return;
-      writeAttributes(node, {
-        [PINCH_ACTIVE_ATTR]: 'true',
-      });
-    });
-  };
-
-  const handleTouchMove = (event) => {
-    if (!state.active || event.touches.length !== 2) return;
-    if (!isPinchTextScaleEnabled()) return;
-
-    const distance = getTouchDistance(event.touches);
-    if (!(distance > 0) || !(state.startDistance > 0)) return;
-
-    const delta = Math.log2(distance / state.startDistance);
-    const stepChange = Math.round(delta / 0.12);
-    const nextIndex = clampFontScaleIndex(state.startIndex + stepChange);
-    event.preventDefault();
-
-    if (nextIndex === state.previewIndex) return;
-    state.previewIndex = nextIndex;
-
-    const nextScale = FONT_SCALE_STEPS[nextIndex];
-    if (nextScale && nextScale !== getCurrentFontScale()) {
-      if (window.spwSettings?.setFontSizeScale) window.spwSettings.setFontSizeScale(nextScale);
-      else window.spwSettings?.save?.({ fontSizeScale: nextScale });
-    }
-  };
-
-  const handleTouchEnd = () => {
-    if (!state.active) return;
-    clearPinchState();
-  };
-
-  main.addEventListener('touchstart', handleTouchStart, { passive: true });
-  main.addEventListener('touchmove', handleTouchMove, { passive: false });
-  main.addEventListener('touchend', handleTouchEnd, { passive: true });
-  main.addEventListener('touchcancel', handleTouchEnd, { passive: true });
-
-  return () => {
-    main.removeEventListener('touchstart', handleTouchStart);
-    main.removeEventListener('touchmove', handleTouchMove);
-    main.removeEventListener('touchend', handleTouchEnd);
-    main.removeEventListener('touchcancel', handleTouchEnd);
-    clearPinchState();
-  };
+  const doc = main.ownerDocument || document;
+  return bindPinchTextScale({
+    main,
+    steps: FONT_SCALE_STEPS,
+    getScale: () => getCurrentFontScale(doc),
+    setScale: (nextScale) => {
+      const view = doc.defaultView || window;
+      if (view.spwSettings?.setFontSizeScale) view.spwSettings.setFontSizeScale(nextScale);
+      else view.spwSettings?.save?.({ fontSizeScale: nextScale });
+    },
+    isEnabled: () => isPinchTextScaleEnabled(doc),
+    onDisabledPinch: () => announcePinchDisabledHint(doc),
+    activeAttr: PINCH_ACTIVE_ATTR,
+    write: writeAttributes,
+  });
 }
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'attention-pinch-scale',
+  mount: (ctx, root) => initPinchTextScale(resolveAttentionMain(ctx, root) || root),
+  describes: 'attention[pinch-scale] optional coarse-pointer text scale preview',
+  timingArc: 'interaction-attention',
+  effectScope: ['css-vars', 'listeners', 'root-state', 'window'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

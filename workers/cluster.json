@@ -1,0 +1,170 @@
+{
+  "version": "0.0.1",
+  "canon": "workers/",
+  "note": "This tree is the source for the public host cluster. Do not attach a Worker to spwashi.com. Do not mention infrastructure ownership in public HTML.",
+  "pages_subjects": ["spwashi.com", "resume.spwashi.com", "lore.land"],
+  "notes": {
+    "worker": "autonomous-feedback",
+    "path": "/{host}",
+    "stores": false
+  },
+  "serving": {
+    "note": "How each host answers (2026-11-11). A fixed answer is a file, served at the edge without running code; the worker runs for what computes. files: the assets layer answers everything and the worker runs only for its declared exceptions (or never). mixed: the worker runs first, with declared file exceptions. script: the worker answers everything. check:workers holds each unit's wrangler config to its tier. A held name never redirects to spwashi.com, since public HTML must not show ownership; its next step is a file-only worker of its own. www to each apex belongs to a Redirect Rule in the dashboard.",
+    "tiers": {
+      "factshift-center": { "now": "files", "next": "a www Redirect Rule" },
+      "wap-mom": { "now": "files", "script": ["/cabinet", "/cabinet/*", "/*/draw"], "next": "a www Redirect Rule" },
+      "spw-quest": { "now": "mixed", "next": "bare /pivot, /specimens, /physics and /constructs are files since 2026-11-23 (carry-rooms.mjs); a query on those paths opens the same file. /build stays scripted because Read and Format post to it. /learn, /install, the card and a line as a path stay scripted. / is a file since 2026-11-16 (carry-guide.mjs)" },
+      "smut-today": { "now": "mixed", "next": "app icons are static files; the day and the reader's choices still come from the worker" },
+      "autonomous-feedback": { "now": "script", "next": "home, privacy and robots as files; the write and card pages stay script while each site's client file shapes them. Nothing is stored and nothing runs on a schedule" },
+      "tealstripesvibes": { "now": "files", "script": ["/m/*", "/stamp/*", "/tuple", "/og/*", "/*.json"], "next": "tealstripesvibes.com/* answers here since 2026-11-24. www.tealstripesvibes.com/* stays on site-hub-next and 302s to the apex. Pages are files painted in the reader's browser; the worker keeps signed masks, stamps and the machine readings. TSV_SIGNING_KEY is not set, so pages say unsigned. The first paint calls choices, valueNow and same, so those three are function declarations" },
+      "mutex-buzz": { "now": "files", "next": "mutex.buzz answers here: on 2026-12-12 its apex answered with this unit's files and headers. www.mutex.buzz/* stays on site-hub-next, which 302s to the apex. Which hold is open is worked out in the reader's browser; /now.json is the schedule through 2027, and carry.mjs extends it" },
+      "attention-productions": { "now": "files", "next": "attention.productions answers here since 2026-11-16 through the Worker route attention.productions/* (fail closed). Cloudflare refused it as a custom domain because the apex is a proxied CNAME to site-hub-bih.pages.dev (externally managed DNS); with no route on it the apex shows error 1014, so the route stays until that record is deleted and the custom domain added. www.attention.productions/* is still a site-hub-next route, which answers 429 (1027) while the daily Worker requests are spent; a Redirect Rule from www to the apex would answer it before any Worker. site-hub-next src/hosts/attention.js can go once www no longer reaches it" },
+      "texture-website": { "now": "files", "next": "texture.website answers here since 2026-11-11 (its route moved in the dashboard); www.texture.website/* can leave site-hub-next, since a Redirect Rule answers it first" },
+      "boon-land": { "now": "files", "next": "boon.land/* answers here since 2026-11-24. www.boon.land/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "bane-land": { "now": "files", "next": "bane.land/* answers here since 2026-11-24. www.bane.land/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "bone-land": { "now": "files", "next": "bone.land/* answers here since 2026-11-24. www.bone.land/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "rpgwednesday-shop": { "now": "files", "next": "rpgwednesday.shop/* answers here since 2026-11-24. www.rpgwednesday.shop/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "trope-wiki": { "now": "files", "next": "trope.wiki/* answers here since 2026-11-24. www.trope.wiki/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "newyear-life": { "now": "files", "next": "newyear.life/* answers here since 2026-11-24. www.newyear.life/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "brainstorm-monster": { "now": "files", "next": "brainstorm.monster/* answers here since 2026-11-24. www.brainstorm.monster/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "spw-rest": { "now": "files", "next": "spw.rest/* answers here since 2026-11-24. www.spw.rest/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "spwashi-biz": { "now": "files", "next": "spwashi.biz/* answers here since 2026-11-24. www.spwashi.biz/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" },
+      "spwashi-click": { "now": "files", "next": "spwashi.click/* answers here since 2026-11-24. www.spwashi.click/* stays on site-hub-next, which 302s to the apex; that www request still counts (error 1027)" }
+    }
+  },
+  "units": [
+    {
+      "id": "boon-land",
+      "script": "boon-land",
+      "dir": "workers/boon-land",
+      "hosts": ["boon.land"],
+      "origin": "worker"
+    },
+    {
+      "id": "bane-land",
+      "script": "bane-land",
+      "dir": "workers/bane-land",
+      "hosts": ["bane.land"],
+      "origin": "worker"
+    },
+    {
+      "id": "bone-land",
+      "script": "bone-land",
+      "dir": "workers/bone-land",
+      "hosts": ["bone.land"],
+      "origin": "worker"
+    },
+    {
+      "id": "rpgwednesday-shop",
+      "script": "rpgwednesday-shop",
+      "dir": "workers/rpgwednesday-shop",
+      "hosts": ["rpgwednesday.shop"],
+      "origin": "worker"
+    },
+    {
+      "id": "trope-wiki",
+      "script": "trope-wiki",
+      "dir": "workers/trope-wiki",
+      "hosts": ["trope.wiki"],
+      "origin": "worker"
+    },
+    {
+      "id": "newyear-life",
+      "script": "newyear-life",
+      "dir": "workers/newyear-life",
+      "hosts": ["newyear.life"],
+      "origin": "worker"
+    },
+    {
+      "id": "brainstorm-monster",
+      "script": "brainstorm-monster",
+      "dir": "workers/brainstorm-monster",
+      "hosts": ["brainstorm.monster"],
+      "origin": "worker"
+    },
+    {
+      "id": "spw-rest",
+      "script": "spw-rest",
+      "dir": "workers/spw-rest",
+      "hosts": ["spw.rest"],
+      "origin": "worker"
+    },
+    {
+      "id": "spwashi-biz",
+      "script": "spwashi-biz",
+      "dir": "workers/spwashi-biz",
+      "hosts": ["spwashi.biz"],
+      "origin": "worker"
+    },
+    {
+      "id": "spwashi-click",
+      "script": "spwashi-click",
+      "dir": "workers/spwashi-click",
+      "hosts": ["spwashi.click"],
+      "origin": "worker"
+    },
+    {
+      "id": "smut-today",
+      "script": "smut-today",
+      "dir": "workers/smut-today",
+      "hosts": ["smut.today"],
+      "origin": "worker"
+    },
+    {
+      "id": "autonomous-feedback",
+      "script": "autonomous-feedback",
+      "dir": "workers/autonomous-feedback",
+      "hosts": ["autonomous.feedback"],
+      "origin": "worker"
+    },
+    {
+      "id": "spw-quest",
+      "script": "spw-quest",
+      "dir": "workers/spw-quest",
+      "hosts": ["spw.quest"],
+      "origin": "worker"
+    },
+    {
+      "id": "factshift-center",
+      "script": "factshift-center",
+      "dir": "workers/factshift-center",
+      "hosts": ["factshift.center"],
+      "origin": "worker"
+    },
+    {
+      "id": "texture-website",
+      "script": "texture-website",
+      "dir": "workers/texture-website",
+      "hosts": ["texture.website"],
+      "origin": "worker"
+    },
+    {
+      "id": "attention-productions",
+      "script": "attention-productions",
+      "dir": "workers/attention-productions",
+      "hosts": ["attention.productions"],
+      "origin": "worker"
+    },
+    {
+      "id": "mutex-buzz",
+      "script": "mutex-buzz",
+      "dir": "workers/mutex-buzz",
+      "hosts": ["mutex.buzz"],
+      "origin": "worker"
+    },
+    {
+      "id": "tealstripesvibes",
+      "script": "tealstripesvibes",
+      "dir": "workers/tealstripesvibes",
+      "hosts": ["tealstripesvibes.com"],
+      "origin": "worker"
+    },
+    {
+      "id": "wap-mom",
+      "script": "wap-mom",
+      "dir": "workers/wap-mom",
+      "hosts": ["wap.mom"],
+      "origin": "worker"
+    }
+  ]
+}

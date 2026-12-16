@@ -1,0 +1,364 @@
+/* ==========================================================================
+   field-physics.css
+   --------------------------------------------------------------------------
+   THE PRESENCE FIELD — one place to read, one place to change.
+
+   If you are here because you recognised a dimension in the HTML and wondered
+   where it goes: this is where it goes. Everything below is the whole system.
+
+   ── The idea ─────────────────────────────────────────────────────────────
+   Attributes across this site do not paint. They make a claim about how much
+   presence a component is asking for. Those claims multiply together into one
+   number, --spw-field-presence, and that number is spent once, here, on edge
+   definition and depth. Nothing else in the codebase needs to know about it.
+
+   The consequence is that dimensions COMPOSE. A card that is charged, sitting
+   in a path region, asking to be tuned, is more present than any one of those
+   alone — without a single selector having to beat another one.
+
+   ── The dimensions, and where each is declared ───────────────────────────
+     locality          components/foundation.css   sets the baseline (0.6/0.9)
+     charge            components/foundation.css   x1.10 / x1.22
+     region            components/foundation.css   x0.95 (hub) / x1.05 (path)
+     region-role       components/foundation.css   x1.05 (path-node)
+     machinability     components/foundation.css   -> motion axis
+     physics-reason    components/foundation.css   -> motion axis
+     affordance        THIS FILE                   x0.94 .. x1.20
+
+   ── How to add a dimension (the whole recipe) ────────────────────────────
+     1. Pick a name:      --spw-salience-<yours>
+     2. Declare values:   [data-spw-<yours>="calm"] { --spw-salience-<yours>: 0.95; }
+     3. Default is 1:     an element that never mentions it is unaffected.
+     4. Multiply it into --spw-field-presence in the renderer below.
+     5. Add its attribute to the two selector lists.
+   That is the entire change. No new paint, no new file, no specificity fight.
+
+   ── Why affordance gets its own axis, and the older feeders do not ───────
+   The dimensions in foundation.css all write the SAME property
+   (--spw-architecture-salience). Two of them on one element therefore do not
+   stack — the cascade picks one winner and the other is silently lost. They
+   only accumulate down the tree, ancestor to descendant. Any dimension that
+   needs to compose on a single element needs its own axis, as affordance has
+   here. Worth knowing before you add the ninth one.
+
+   ── Safety properties, deliberately ──────────────────────────────────────
+   * Presence is normalised against the 0.6 baseline, so an element with no
+     dimensions resolves to EXACTLY its previous appearance. This file is an
+     identity transform until an attribute opts in.
+   * Presence is spent on borders and shadows only — never on ink, never on
+     page background — so text contrast is untouched and AA holds no matter
+     how many dimensions stack.
+   * clamp() bounds the product, so no pile of multipliers can run away.
+   * Motion is NOT rendered here. --spw-motion-scale folds into
+     --spw-motion-quick / -settle / -expressive in tokens/core.css, which
+     reaches all existing consumers without this file overriding anyone's
+     transition.
+
+   Layer: systems (inferred from path) — after `components`, so the
+   --component-* values tuned here win over component defaults, which is the
+   point. Contracts: .spw#page_architecture_vocabulary,
+   .spw#tunable_material_narrative_surface.
+   ========================================================================== */
+
+/* ── Dimension: affordance ─────────────────────────────────────────────────
+   Twelve values, ~503 elements already carrying one. Ordered by demand on
+   attention: reading asks least, acting asks most.
+
+   `~=` matches inside space-separated stacks (`navigate ground replay`), so a
+   component can hold more than one affordance — and so the exact-match
+   asymmetry that `tune` has in page-region-rail.js does not repeat here. */
+[data-spw-affordance~="read"]     { --spw-salience-affordance: 0.94; }
+[data-spw-affordance~="reflect"]  { --spw-salience-affordance: 0.96; }
+[data-spw-affordance~="revisit"]  { --spw-salience-affordance: 1.02; }
+[data-spw-affordance~="learn"],
+[data-spw-affordance~="practice"] { --spw-salience-affordance: 1.06; }
+[data-spw-affordance~="orient"],
+[data-spw-affordance~="navigate"] { --spw-salience-affordance: 1.08; }
+[data-spw-affordance~="inspect"]  { --spw-salience-affordance: 1.12; }
+[data-spw-affordance~="choose"],
+[data-spw-affordance~="reward"]   { --spw-salience-affordance: 1.16; }
+[data-spw-affordance~="tune"],
+[data-spw-affordance~="act"]      { --spw-salience-affordance: 1.2; }
+
+/* ── Dimension: runtime charge ─────────────────────────────────────────────
+   MIND THE TWO VOCABULARIES. `data-spw-charge` is written from both ends and
+   they do not use the same words:
+
+     authored in HTML   "2" | "3" | "full" | "artifact"   -> foundation.css
+     written by JS      "arming" | "preview" | "charged" | "armed"
+
+   haptics.js drives the second set through an interaction cycle (arming on
+   press, preview for passive charge, charged on completion), and none of those
+   strings match the selectors in foundation.css. The runtime half of the charge
+   system has therefore never reached the field. This block is that missing
+   half; it is a separate axis so it composes with the authored one rather than
+   fighting it for the same property.
+
+   Discharge is the release edge of the same cycle, not a negative charge:
+   `data-spw-discharge-kind` (ground | release | project | situate) says where
+   the accumulated charge goes. It is deliberately NOT given a salience value
+   here — discharge is an event, and animating presence off the back of it
+   belongs with the echo keyframes in components/charge-cycle.css, which
+   already own `spw-discharge-echo`. Adding it here would double the motion. */
+[data-spw-charge~="arming"]  { --spw-salience-charge-runtime: 1.06; }
+[data-spw-charge~="preview"] { --spw-salience-charge-runtime: 1.04; }
+[data-spw-charge~="armed"]   { --spw-salience-charge-runtime: 1.12; }
+[data-spw-charge~="charged"] { --spw-salience-charge-runtime: 1.18; }
+/* Prime is the wind-up before charge accumulates; a touch above rest. */
+[data-spw-charge-state="prime"]  { --spw-salience-charge-runtime: 1.05; }
+[data-spw-charge-state="charge"] { --spw-salience-charge-runtime: 1.14; }
+
+/* ── The renderer ──────────────────────────────────────────────────────────
+   Step 1 of 2: resolve every dimension into one number. */
+:where([data-spw-region], [data-spw-region-role], [data-spw-charge], [data-spw-charge-state], [data-spw-machinability], [data-spw-affordance]) {
+  --spw-field-presence: clamp(
+    0,
+    calc((
+      var(--spw-architecture-salience, 0.6)
+      * var(--spw-salience-affordance, 1)
+      * var(--spw-salience-charge-runtime, 1)
+      * var(--spw-salience-carry, 1)
+      * var(--spw-salience-stance, 1)
+      - 0.6
+    ) * 2.5),
+    1
+  );
+}
+
+/* Step 2 of 2: spend it. Tuning custom properties rather than `border-color`
+   and `box-shadow` directly is the house idiom — attributes tune variables,
+   components decide whether and where to spend them. At presence 0 every value
+   below resolves to its original definition. */
+:where([data-spw-region], [data-spw-region-role], [data-spw-charge], [data-spw-charge-state], [data-spw-affordance])[data-spw-kind] {
+  /* Tone: the accent bleeds into the edge as presence rises. */
+  --component-border: 1px solid color-mix(
+    in oklab,
+    var(--component-accent, var(--line, currentColor)) calc(var(--spw-field-presence, 0) * 38%),
+    var(--line, transparent)
+  );
+  /* Value: a low, wide, accent-tinted lift layered ON TOP of the existing
+     elevation rather than replacing it — the original default is restated as
+     the second layer so every --component-shadow consumer keeps its depth.
+     At presence 0 the first layer is `0 0 0 transparent`, i.e. a no-op. */
+  --component-shadow:
+    0 calc(var(--spw-field-presence, 0) * 2px)
+      calc(var(--spw-field-presence, 0) * 10px)
+      color-mix(in oklab, var(--component-accent, var(--ink, currentColor)) calc(var(--spw-field-presence, 0) * 14%), transparent),
+    var(--spw-elevation-card-shadow, var(--shadow-base, 0 10px 24px rgba(0, 0, 0, 0.06)));
+}
+
+/* ── Concept twinkle: the cauldron's page-side echo ───────────────────────
+   An earned, occasional wiggle — not a blink, and not a loop you notice. The
+   timeline is idle for ~95% of its duration; the motion is a sub-degree
+   rotation with a fractional-pixel rise. It reads as "alive" in peripheral
+   vision and all but disappears when looked at directly.
+
+   NOTHING TWINKLES BY DEFAULT, and nothing here invents its own bookkeeping.
+   The earned set IS the cauldron. interface/cauldron/resonance.js already walks
+   every ingredient, finds the source elements on the page that produced it, and
+   marks them `data-spw-cauldron-collected="true"` — that mark is the signal
+   this animation reads. Gather a fragment and its source begins to stir;
+   remove it and syncCollectedSourceMarks() deletes the attribute, so the page
+   goes still again on its own. No separate "earned" store, no drift between
+   what the cauldron holds and what the page shows.
+
+   The set is self-limiting by construction: MAX_INGREDIENTS is 6, so at most
+   six concepts can ever be moving at once no matter how long someone browses.
+
+   The wave arcs across conceptual kin instead of firing in unison —
+   --spw-cluster-index is the cluster ordinal from storage.js. Kin that share
+   an operator, region, liminality, or route blink together; unclustered
+   fragments keep later unique ordinals.
+
+   Amplitude rides the same presence field as everything else, so a collected
+   concept that is also charged, or in a path region, wiggles slightly more.
+   The reward and the architecture share one scale rather than competing. */
+@property --spw-twinkle-amplitude {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Tuned for repeat exposure rather than first impression. The active window is
+   ~5% of a 14s period, so a given concept moves for roughly 0.7s and is then
+   still for over thirteen. Amplitude is sub-degree on purpose: the eye should
+   catch it peripherally and find nothing when it looks straight at it. */
+@keyframes spw-concept-twinkle {
+  0%, 95%, 100% { transform: none; }
+  96.4% { transform: rotate(calc(var(--spw-twinkle-amplitude, 1) * -0.45deg)) translateY(calc(var(--spw-twinkle-amplitude, 1) * -0.5px)); }
+  97.8% { transform: rotate(calc(var(--spw-twinkle-amplitude, 1) * 0.3deg)) translateY(calc(var(--spw-twinkle-amplitude, 1) * -0.2px)); }
+  99%   { transform: rotate(calc(var(--spw-twinkle-amplitude, 1) * -0.1deg)); }
+}
+
+/* ── Dimension: familiarity (habituation and rediscovery) ─────────────────
+   `data-spw-visited="true"` is already written at runtime by haptics.js and
+   image-metaphysics.js; until now no stylesheet read it. It is the site's
+   existing record of "the visitor has already seen this happen."
+
+   Wiring it here makes the whimsy considerate: something you have already met
+   moves less. It does not stop — going silent would read as broken — it drops
+   to roughly a third, which is under the threshold where repetition starts to
+   nag but above the one where it reads as dead.
+
+   Rediscovery is the other half. Familiarity DAMPS amplitude but charge FEEDS
+   presence, and amplitude is built from both. So a concept you have long since
+   seen becomes lively again when it gets charged — by re-engagement, or by
+   whatever else drives data-spw-charge (JS writes it in 13 places). Whimsy is
+   spent on first contact, then re-earned rather than replayed. Time-based
+   decay of the visited flag itself belongs in JS, not here. */
+[data-spw-visited="true"] { --spw-familiarity: 0.34; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-spw-cauldron-collected="true"]) {
+    /* 0.8 at rest, 1.3 when fully fed — then scaled by familiarity, so a
+       seen-and-uncharged concept lands near 0.27 and a seen-but-recharged one
+       climbs back toward 0.44. */
+    --spw-twinkle-amplitude: calc((0.8 + var(--spw-field-presence, 0) * 0.5) * var(--spw-familiarity, 1));
+    display: inline-block; /* transforms need a box; inline concepts have none */
+    animation: spw-concept-twinkle 14s var(--ease-settle, ease-in-out) infinite;
+    /* 900ms stagger against a 14s period spreads a cluster of ten across most
+       of the cycle, so members arc one after another instead of pulsing as a
+       block. Density of motion stays roughly constant as the earned set grows —
+       the wave gets longer, not busier. */
+    animation-delay: calc(var(--spw-cluster-index, 0) * -900ms);
+    /* Deliberately no will-change: the timeline is idle ~95% of the time, so a
+       permanent layer promotion per earned concept would cost memory for a set
+       that is designed to grow. The compositor handles the brief active window. */
+  }
+
+  /* Reading wins over reward. While a reader is actually in a region — pointer
+     over it or focus inside it — its concepts hold still, so the twinkle never
+     competes with the sentence being read. This is the main thing keeping the
+     effect from wearing out over repeat visits. */
+  :where(:hover, :focus-within) > :where([data-spw-cauldron-collected="true"]),
+  :where([data-spw-cauldron-collected="true"]):is(:hover, :focus-visible) {
+    animation-play-state: paused;
+    transform: none;
+  }
+}
+
+/* Reduced motion keeps the earned state legible without moving anything. */
+@media (prefers-reduced-motion: reduce) {
+  :where([data-spw-cauldron-collected="true"]) {
+    text-decoration: underline dotted
+      color-mix(in oklab, var(--component-accent, currentColor) 55%, transparent);
+    text-underline-offset: 0.22em;
+  }
+}
+
+/* Page-body easter-egg reveal (sol-003): when a rare tier unlocks,
+   the rare reveal lands on the concept that was gathered in the page body,
+   where the reader is looking, rather than exclusively on the dock trigger.
+   Salience and reduced motion are respected via --spw-reward-egg-accent. */
+:where(html[data-spw-reward-easter-egg]) :where([data-spw-cauldron-collected="true"]) {
+  box-shadow: 0 0 0 2px var(--spw-reward-egg-accent, transparent);
+  border-radius: var(--radius-sm, 2px);
+}
+
+/* ── Dimension: what the visitor is carrying ──────────────────────────────
+   contract.js#publishCauldronCapacity puts --spw-cauldron-load-ratio (0..1) and
+   data-spw-cauldron-load on the document element every time the gathering
+   changes. Because they live on :root, any page can respond to how full the
+   cauldron is without importing the cauldron or knowing it exists.
+
+   Fill is deliberately weak — at most a 6% lift across the whole page. It
+   should register as the room getting slightly more attentive as you carry
+   more, not as a difficulty setting. Capacity is a stat, so raising it makes
+   the same number of ingredients read as a lighter load, which is the correct
+   feeling: a bigger cauldron should make six things feel manageable. */
+:root {
+  --spw-salience-carry: calc(1 + var(--spw-cauldron-load-ratio, 0) * 0.06);
+}
+
+/* ── The brew: an easter egg with a lesson in it ──────────────────────────
+   Operators map to phases, and there are exactly six of each. Base capacity is
+   also six, so gathering one ingredient of every phase is an exact set — the
+   cauldron holds the whole operator grammar at once and nothing is wasted.
+   computeCauldronBrew() in contract.js names that state `spectrum`.
+
+   The states are expressed through the TIMING of the twinkle rather than new
+   colour or ornament, because timing is what the visitor has actually been
+   watching all along. Nothing announces itself; the rhythm changes and you
+   notice you changed it.
+
+     pure      one phase throughout. The wave collapses to unison — every
+               collected source moves as one body, which is what "pure" should
+               feel like and is immediately legible against the usual arc.
+     spectrum  all six phases. The arc lengthens and the motion opens up: the
+               longest, calmest wave the system can produce. It is the reward
+               for gathering broadly, and it is quieter rather than louder.
+     mixed     the ordinary arc; no override needed. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Pure: phase offset removed, so the gathering breathes together. */
+  :root[data-spw-cauldron-brew="pure"] :where([data-spw-cauldron-collected="true"]) {
+    animation-delay: 0s;
+  }
+
+  /* Spectrum: a slower period and a wider stagger. Six sources spread across
+     ~7.2s of an 18s cycle — the wiggle crosses the page as one long pass
+     instead of a tight ripple, and each source rests longer between turns. */
+  :root[data-spw-cauldron-brew="spectrum"] :where([data-spw-cauldron-collected="true"]) {
+    animation-duration: 18s;
+    animation-delay: calc(var(--spw-cluster-index, 0) * -1200ms);
+    --spw-twinkle-amplitude: calc((0.9 + var(--spw-field-presence, 0) * 0.5) * var(--spw-familiarity, 1));
+  }
+}
+
+/* A full cauldron is the one load state worth marking outside of motion, since
+   it is the moment gathering more starts displacing what you already have.
+   The cue sits on the cauldron chrome only — the page at large stays quiet. */
+:root[data-spw-cauldron-load="full"] :where([data-spw-cauldron]) {
+  --component-border: 1px solid color-mix(
+    in oklab,
+    var(--component-accent, currentColor) 46%,
+    var(--line, transparent)
+  );
+}
+
+/* ── Attentional Arc & Machine Empathy ────────────────────────────────────
+   site-settings-engine.js writes data-spw-process-attention and
+   data-spw-metacognitive-stance onto <html>. Until now CSS did not spend
+   those two posture dimensions. They modulate timing patience (cadence),
+   dwell forgiveness (empathy grace), and magnetic neighbor coupling without
+   touching text ink or layout geometry. */
+:root {
+  --spw-attention-cadence: 1;
+  --spw-empathy-grace: 1;
+  --spw-magnetic-coupling: 0.45;
+  --spw-salience-stance: 1;
+}
+
+:root[data-spw-process-attention="breath"]  { --spw-attention-cadence: 1.32; --spw-magnetic-coupling: 0.32; }
+:root[data-spw-process-attention="scan"]    { --spw-attention-cadence: 0.72; --spw-magnetic-coupling: 0.52; }
+:root[data-spw-process-attention="trace"]   { --spw-attention-cadence: 1.04; --spw-magnetic-coupling: 0.96; }
+:root[data-spw-process-attention="compose"] { --spw-attention-cadence: 0.88; --spw-magnetic-coupling: 0.82; }
+
+:root[data-spw-metacognitive-stance="witness"]    { --spw-empathy-grace: 1.28; }
+:root[data-spw-metacognitive-stance="composer"]   { --spw-empathy-grace: 0.92; }
+:root[data-spw-metacognitive-stance="explorer"]   { --spw-empathy-grace: 1.08; }
+:root[data-spw-metacognitive-stance="integrator"] { --spw-empathy-grace: 1.18; }
+:root[data-spw-metacognitive-stance="overflow"]   { --spw-empathy-grace: 1.34; }
+
+/* Stance-sensitive border salience: what the posture is listening for
+   quietly steps forward within bounded 4–8% border weight when resting. */
+:root[data-spw-metacognitive-stance="composer"] :where([data-spw-role="control"], [data-spw-affordance~="act"]) {
+  --spw-salience-stance: 1.06;
+}
+:root[data-spw-metacognitive-stance="explorer"] :where([data-spw-role="probe"], [data-spw-operator="wonder"], [data-spw-operator="probe"]) {
+  --spw-salience-stance: 1.07;
+}
+:root[data-spw-metacognitive-stance="integrator"] :where([data-spw-semantic-expression], [data-spw-kind="panel"][data-spw-role="register"]) {
+  --spw-salience-stance: 1.06;
+}
+:root[data-spw-metacognitive-stance="overflow"] :where([data-spw-semantic-expression], [data-spw-wonder]) {
+  --spw-salience-stance: 1.08;
+}
+
+/* Consequence afterglow on discharge: subtle accent halo matching discharge kind */
+[data-spw-discharge-kind] {
+  transition: border-color calc(var(--duration-base, 220ms) * var(--spw-empathy-grace, 1)) var(--ease-settle, ease-out);
+}
+[data-spw-discharge-kind="ground"]  { --component-border: 1px solid color-mix(in oklab, var(--op-frame-color, var(--active-op-color, #008080)) 34%, var(--line, transparent)); }
+[data-spw-discharge-kind="release"] { --component-border: 1px solid color-mix(in oklab, var(--op-probe-color, var(--active-op-color, #008080)) 38%, var(--line, transparent)); }
+[data-spw-discharge-kind="project"] { --component-border: 1px solid color-mix(in oklab, var(--op-object-color, var(--active-op-color, #008080)) 38%, var(--line, transparent)); }
+[data-spw-discharge-kind="situate"] { --component-border: 1px solid color-mix(in oklab, var(--op-ref-color, var(--active-op-color, #008080)) 34%, var(--line, transparent)); }

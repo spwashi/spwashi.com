@@ -3,17 +3,19 @@
 
 #>runtime_audit_seams
 #:review #!surface
+#:operation #!audit
+#:fixity #!tending
 #:layer #!pragmatics
 
 @runtime: ~"../../../public/js/site.js"
-@page_metadata: ~"../../../public/js/kernel/page-metadata.js"
+@page_metadata: ~"../../../public/js/semantic/page-metadata.js"
 @component_semantics: ~"../../../public/js/semantic/component-semantics.js"
 @semantic_chrome: ~"../../../public/js/interface/semantic-chrome.js"
 @contextual_ui: ~"../../../public/js/interface/contextual-ui.js"
 @settings: ~"../../../public/js/kernel/site-settings.js"
-@brace_pivots: ~"../../../public/js/runtime/brace-pivots.js"
-@wonder_memory: ~"../../../public/js/interface/wonder-memory.js"
-@accent_palette: ~"../../../public/js/interface/accent-palette.js"
+@brace_pivots: ~"../../../public/js/runtime/interaction/brace-pivots.js"
+@wonder_memory: ~"../../../public/js/runtime/memory/wonder-memory.js"
+@accent_palette: ~"../../../public/js/semantic/accent-palette.js"
 
 thesis: .{
  claim = `The application's seams are real and mostly well-intentioned, but several are implicit rather than declared.`
@@ -22,7 +24,7 @@ thesis: .{
 
 handoff_stream: ?<
  `page HTML authors explicit data-spw-* fields`,
- `kernel/page-metadata.js normalizes page shell, landmarks, and missing route metadata`,
+ `semantic/page-metadata.js normalizes page shell, landmarks, and missing route metadata`,
  `site.js collects regions and assigns region state, harmony, tempo, and density`,
  `semantic/component-semantics.js snapshots richer component semantics onto datasets`,
  `interface/semantic-chrome.js projects those semantics into helper controls and meta tags`,
@@ -135,7 +137,7 @@ brand_expression_pathways: .{
   ][reg=set]
   to = `visible palette accent colors site-wide — the most personal brand expression surface`
   brand_stake = `When brace-pivots bypasses the manager, palette resonance does not flow through the canonical channel. The brand expression surface the user is engaging with only partially updates.`
-  current_risk = `brace-pivots.js writes localStorage('spw-site-settings') directly and emits a partial settings:changed payload.`
+  current_risk = `brace-pivots.js now goes through saveSiteSettings. Remaining seam is settings:changed payload shape, not a second storage writer.`
  }[reg=facet]
  wonder_memory_channel = .{
   from = `user settings (wonder memory strength and reach)`

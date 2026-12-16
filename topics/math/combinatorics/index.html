@@ -1,112 +1,34 @@
+<spw-page
+    title="Spwashi • Combinatorics: Finite Structure You Can Count"
+    description="Field notes on combinatorics, partitions, graphs, and counting patterns for visualizing pure math through finite structure."
+    canonical="https://spwashi.com/topics/math/combinatorics/"
+    og_title="Spwashi • Combinatorics: Finite Structure You Can Count"
+    og_description="Field notes on combinatorics, partitions, graphs, and counting patterns for visualizing pure math through finite structure."
+    og_image="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"
+    og_image_alt="Combinatorics route on Spwashi showing grid paths, partitions, and graphs."
+    keywords="combinatorics, counting, partitions, graphs, recursion, finite structure, pure math, visualization"
+    breadcrumb_label="Combinatorics: Finite Structure You Can Count"
+    header_current="Combinatorics: Finite Structure You Can Count"
+    header_current_href="/topics/math/combinatorics/"
+    header_indicator="topics"
+    surface="topics"
+    page_family="field-guide"
+    page_role="combinatorics-register"
+    page_modes="reading inspect compare build"
+    wonder="counting adjacency recursion"
+    route_family="editorial math field-guide"
+    features="operators navigator console"
+    related_routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/math/calculus/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/|/services/creator/|/tools/spw-parser/"
+    stylesheet_mode="scoped"
+    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.2"
+></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#1a9999"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    <meta name="apple-mobile-web-app-title" content="Spwashi"/>
-    <title>Spwashi • Combinatorics: Finite Structure You Can Count</title>
-    <meta name="description" content="Field notes on combinatorics, partitions, graphs, and counting patterns for visualizing pure math through finite structure.">
-    <link rel="stylesheet" href="/public/css/style.css">
-    <script type="module" src="/public/js/site.js"></script>
-    <link rel="canonical" href="https://spwashi.com/topics/math/combinatorics/">
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Spwashi"/>
-    <meta property="og:title" content="Spwashi • Combinatorics: Finite Structure You Can Count"/>
-    <meta property="og:description" content="Field notes on combinatorics, partitions, graphs, and counting patterns for visualizing pure math through finite structure."/>
-    <meta property="og:url" content="https://spwashi.com/topics/math/combinatorics/"/>
-    <meta property="og:image" content="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"/>
-    <meta property="og:image:alt" content="Combinatorics route on Spwashi showing grid paths, partitions, and graphs."/>
-    <meta property="og:image:width" content="1200"/>
-    <meta property="og:image:height" content="630"/>
-    <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Spwashi • Combinatorics: Finite Structure You Can Count"/>
-    <meta name="twitter:description" content="Field notes on combinatorics, partitions, graphs, and counting patterns for visualizing pure math through finite structure."/>
-    <meta name="twitter:image" content="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"/>
-    <meta name="twitter:image:alt" content="Combinatorics route on Spwashi showing grid paths, partitions, and graphs."/>
-    <meta name="keywords" content="combinatorics, counting, partitions, graphs, recursion, finite structure, pure math, visualization"/>
-    <script type="application/ld+json" data-spw-generated="page">
-        {
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                "name": "Spwashi • Combinatorics: Finite Structure You Can Count",
-                "description": "Field notes on combinatorics, partitions, graphs, and counting patterns for visualizing pure math through finite structure.",
-                "url": "https://spwashi.com/topics/math/combinatorics/",
-                "isPartOf": {
-                        "@type": "WebSite",
-                        "name": "Spwashi",
-                        "url": "https://spwashi.com/"
-                },
-                "about": [
-                        "combinatorics",
-                        "counting",
-                        "partitions",
-                        "graphs",
-                        "recursion",
-                        "finite structure",
-                        "pure math"
-                ],
-                "additionalProperty": [
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwSurface",
-                                "value": "topics"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageFamily",
-                                "value": "field-guide"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageRole",
-                                "value": "combinatorics-register"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwWonder",
-                                "value": "counting adjacency recursion"
-                        }
-                ]
-        }
-    </script>
-    <script type="application/ld+json" data-spw-generated="breadcrumbs">
-        {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                        {
-                                "@type": "ListItem",
-                                "position": 1,
-                                "name": "Home",
-                                "item": "https://spwashi.com/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 2,
-                                "name": "Topics",
-                                "item": "https://spwashi.com/topics/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 3,
-                                "name": "Math",
-                                "item": "https://spwashi.com/topics/math/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 4,
-                                "name": "Combinatorics",
-                                "item": "https://spwashi.com/topics/math/combinatorics/"
-                        }
-                ]
-        }
-    </script>
+    <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_combinatorics" data-spw-page-role="combinatorics-register" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_combinatorics" data-spw-page-role="combinatorics-register" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -114,15 +36,15 @@
         current_href="/topics/math/combinatorics/"
         indicator="count"
         seed="page_topics_topics_math_combinatorics__site_header"
-        related_routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/"
+        related_routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/"
         context_relevance="combinatorics counting partitions graphs recursion finite structure"
         nav_items="Home:/|About:/about|Topics:/topics/|Math:/topics/math/|Combinatorics:/topics/math/combinatorics/|Software:/topics/software/|Play:/play/"
     ></spw-site-header>
     <main data-spw-kind="surface" data-spw-role="reference" data-spw-context="analysis" data-spw-seed="page_topics_topics_math_combinatorics__main_surface" data-spw-wonder="counting adjacency recursion" id="main-content" tabindex="-1" aria-labelledby="combinatorics-title">
         <article>
-            <section class="site-frame site-hero" id="combinatorics-hero" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="high" data-spw-consequence="framing" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_hero" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/">
-                <div class="frame-topline">
-                    <a class="frame-sigil" href="#combinatorics-hero">#&gt;finite_structure_you_can_count</a>
+            <section class="spw-frame" data-spw-region-role="entry-spine" id="combinatorics-hero" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="high" data-spw-consequence="framing" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_hero" data-spw-semantic-expression="count[structure]{paths.partitions.graphs}<lab>" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+                <div class="frame-topline" data-spw-slot="header">
+                    <a class="frame-sigil" href="#combinatorics-hero" data-spw-operator="frame">#&gt;finite_structure_you_can_count</a>
                     <div class="spec-strip">
                         <span class="spec-pill">paths</span>
                         <span class="spec-pill">partitions</span>
@@ -131,15 +53,19 @@
                 </div>
                 <p class="spec-kicker">Math / Pure Structure</p>
                 <h1 id="combinatorics-title">Combinatorics turns possibility into a visible arrangement.</h1>
-                <p>This route is for the side of pure math that treats finite structure as something you can count, compare, and reorganize. Combinatorics is not only about big answers; it is about learning to see recurrence, adjacency, and equivalence classes inside small examples. A handful of points, paths, or boxes can already contain the full pattern.</p>
+                <p id="math-combinatorics-hero-lede" data-spw-copy-unit="math.combinatorics.hero.lede">Finite structure you can count, compare, and reorganize. A small example is often the whole pattern. The lab below is a porch: paths, then a five-voice dummy. The dummy is not the house.</p>
+                <p><a href="#cue-orders">Count six tiny shows made from three cue cards</a>, or <a href="#combinatorics-lab">change a count in the lab</a> and record what caused it.</p>
                 <nav class="frame-operators" aria-label="Combinatorics routes">
-                    <a class="operator-chip" href="#combinatorics-intuition">intuition first</a>
-                    <a class="operator-chip" href="#combinatorics-map">counting map</a>
-                    <a class="operator-chip" href="#combinatorics-handles">visual handles</a>
-                    <a class="operator-chip" href="/topics/math/">math hub</a>
-                    <a class="operator-chip" href="/topics/math/topology/#topology-map">topology map</a>
-                    <a class="operator-chip" href="/topics/math/symmetry/#symmetry-map">symmetry map</a>
-                    <a class="operator-chip" href="/topics/software/lattices/">lattices</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#combinatorics-intuition" data-spw-operator="frame" data-spw-action="address">#&gt;intuition_first</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#combinatorics-map" data-spw-operator="frame" data-spw-action="address">#&gt;counting_map</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#combinatorics-lab" data-spw-operator="frame" data-spw-action="address">#&gt;count_lab</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#combinatorics-handles" data-spw-operator="frame" data-spw-action="address">#&gt;visual_handles</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/about/#boonhonk-register" data-spw-operator="value" data-spw-action="materialize">*boonhonk</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/services/creator/#first-beat" data-spw-operator="concept">beat[unary]&lt;offer&gt;</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/math/" data-spw-operator="potential" data-spw-action="explore">~math_hub</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/math/topology/#topology-map" data-spw-operator="potential" data-spw-action="explore">~topology_map</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/math/symmetry/#symmetry-map" data-spw-operator="potential" data-spw-action="explore">~symmetry_map</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/software/lattices/" data-spw-operator="potential" data-spw-action="explore">~lattices</a>
                 </nav>
             </section>
 
@@ -148,18 +74,19 @@
                     <li><a href="#combinatorics-hero">Overview</a></li>
                     <li><a href="#combinatorics-intuition">Intuition First</a></li>
                     <li><a href="#combinatorics-map">Counting Map</a></li>
+                    <li><a href="#combinatorics-lab">Count Lab</a></li>
                     <li><a href="#combinatorics-handles">What To Look For</a></li>
                     <li><a href="#combinatorics-neighbors">Neighbor Routes</a></li>
                 </ul>
             </nav>
 
-            <section class="site-frame" id="combinatorics-intuition" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_intuition" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#combinatorics-intuition">.intuition_first</a>
+            <section class="spw-frame" id="combinatorics-intuition" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_intuition" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#combinatorics-intuition" data-spw-operator="ground">.intuition_first</a>
                     <h2>Intuition First</h2>
                 </header>
-                <p class="frame-note">A friendly way into combinatorics is to ask ordinary questions very carefully: how many ways can you walk across a city grid, deal a hand, arrange guests, or break a number into smaller parts? The field becomes powerful because it teaches you that the same answer can wear many visual forms.</p>
-                <p class="frame-note">This is why small examples matter so much. In combinatorics, a four-node graph or a short staircase of boxes is not a toy version of the real problem. It is often the real problem in miniature. Once you can see recurrence, symmetry, or adjacency in the small case, the general argument becomes easier to trust.</p>
+                <p data-spw-textual-role="note">A friendly way into combinatorics is to ask ordinary questions very carefully: how many ways can you walk across a city grid, deal a hand, arrange guests, or break a number into smaller parts? The field becomes powerful because it teaches you that the same answer can wear many visual forms.</p>
+                <p data-spw-textual-role="note">This is why small examples matter so much. In combinatorics, a four-node graph or a short staircase of boxes is not a toy version of the real problem. It is often the real problem in miniature. Once you can see recurrence, symmetry, or adjacency in the small case, the general argument becomes easier to trust. Five letters with a pair rule is already twenty-five scenes. See <a href="/about/#boonhonk-register">Boonhonk Register</a>.</p>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
                         <h3>Familiar picture</h3>
@@ -179,12 +106,12 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="combinatorics-map" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_map" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#combinatorics-map">^"counting_map"{</a>
+            <section class="spw-frame" id="combinatorics-map" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_map" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#combinatorics-map" data-spw-operator="integration">^"counting_map"{</a>
                     <h2>Three Common Counting Pictures</h2>
                 </header>
-                <p class="frame-note">Many combinatorial arguments begin by translating one problem into another picture: a path problem, a partition picture, or a graph relation.</p>
+                <p data-spw-textual-role="note">Many combinatorial arguments begin by translating one problem into another picture: a path problem, a partition picture, or a graph relation.</p>
                 <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
                     <svg viewBox="0 0 720 320" role="img" aria-labelledby="combinatorics-map-title combinatorics-map-desc">
                         <title id="combinatorics-map-title">Combinatorics counting map</title>
@@ -230,13 +157,96 @@
                         <text x="360" y="264" text-anchor="middle" font-size="14" fill="var(--ink-soft)">count by stacking units into shape</text>
                         <text x="586" y="264" text-anchor="middle" font-size="14" fill="var(--ink-soft)">count by naming adjacency relations</text>
                     </svg>
-                    <figcaption class="frame-note">The strength of combinatorics is translation. A hard question often softens when it becomes a path count, a partition diagram, or a graph with a better notion of neighborhood.</figcaption>
+                    <figcaption data-spw-textual-role="note">The strength of combinatorics is translation. A hard question often softens when it becomes a path count, a partition diagram, or a graph with a better notion of neighborhood. The labs below keep that picture live.</figcaption>
                 </figure>
             </section>
 
-            <section class="site-frame" id="combinatorics-handles" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_handles" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#combinatorics-handles">~"visual_handles"</a>
+            <section class="spw-frame" id="cue-orders" aria-labelledby="cue-orders-title" data-spw-kind="frame">
+                <header class="frame-heading" data-spw-slot="header">
+                    <h2 id="cue-orders-title">How many shows fit on two cards?</h2>
+                </header>
+                <p>Take the <a href="/curriculum/#tiny-show">bell, lantern, and ribbon cards</a>. For this count, suppose all three props are available. Choose two different cues and put them in order. There are three choices for the first position and two left for the second: <strong>3 × 2 = 6 orders</strong>.</p>
+                <ul class="frame-list">
+                    <li>Bell → lantern; bell → ribbon.</li>
+                    <li>Lantern → bell; lantern → ribbon.</li>
+                    <li>Ribbon → bell; ribbon → lantern.</li>
+                </ul>
+                <p>Now change the question. If you only need to pack two props and order does not matter, each reversed pair becomes the same choice: <strong>3 pairs</strong>. If you allow the same cue twice and order matters, each position has three choices: <strong>3 × 3 = 9 orders</strong>.</p>
+                <p><strong>Apply a constraint:</strong> restore the <a href="/topics/math/logic/#logic-try">quiet-room rule</a>. The bell drops out. With the lantern and ribbon available and no repeats, only lantern → ribbon and ribbon → lantern remain.</p>
+                <p><strong>Keep:</strong> a count with its assumptions about availability, order, and repetition. <a href="/play/#tiny-show-rehearsal">Rehearse the two quiet orders</a> to compare their effect. The count makes the choices visible; it does not choose the better scene.</p>
+            </section>
+
+            <section class="spw-frame" id="combinatorics-lab" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="practice" data-spw-liminality="threshold" data-spw-category-family="workshop" data-spw-locality="high" data-spw-consequence="entry" data-spw-promptability="visible" data-spw-collectability="high" data-spw-seed="page_topics_topics_math_combinatorics__lab" data-spw-feature="combinatorics-count-lab" data-spw-semantic-expression="count[dummy]{paths.mix}<next>">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#combinatorics-lab" data-spw-operator="integration">^"count_lab"{</a>
+                    <h2>Predict, change one choice, keep the result</h2>
+                </header>
+                <p id="combinatorics-lab-note" data-spw-textual-role="note" data-spw-copy-unit="math.combinatorics.lab.lede" data-spw-semantic-expression="count[lab]{paths.beats}&lt;learn&gt;">These controls make two different counting problems visible. The grid arranges east and north steps. The <span class="spw-living-term" data-spw-living-term data-spw-concept="boonhonk">boonhonk</span> mixer chooses from five named voices: invite, limit, hold, hit, and signal. Before changing a control, predict what will change. Keep the input, count, and one sentence about why.</p>
+                <p><strong>Grid challenge:</strong> set east to 2 and north to 1. The three routes are east–east–north, east–north–east, and north–east–east. Add one east step and predict the new count. This arranges repeated kinds of steps; the <a href="#cue-orders">cue-card exercise</a> arranges distinct props.</p>
+
+                <div class="math-interactive-lab" data-math-visual="lattice-paths" data-spw-feature="lattice-path-lab">
+                    <div class="math-diagram-controls">
+                        <label class="math-control">
+                            <span>east <output data-output="rightSteps">3</output></span>
+                            <input data-control="rightSteps" type="range" min="1" max="6" value="3" aria-label="East steps">
+                        </label>
+                        <label class="math-control">
+                            <span>north <output data-output="upSteps">3</output> / paths <output data-output="pathCount">20</output></span>
+                            <input data-control="upSteps" type="range" min="1" max="6" value="3" aria-label="North steps">
+                        </label>
+                    </div>
+                    <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer">
+                        <svg viewBox="0 0 720 320" role="img" aria-labelledby="lattice-paths-title lattice-paths-desc">
+                            <title id="lattice-paths-title">Lattice path count</title>
+                            <desc id="lattice-paths-desc">A grid with two highlighted monotone paths from southwest to northeast. Path count is the binomial coefficient.</desc>
+                        </svg>
+                        <figcaption data-spw-textual-role="note">If the controls are unavailable, read a 3-by-3 grid: twenty monotone paths, two drawn. Orange runs east then north. Violet interleaves.</figcaption>
+                    </figure>
+                    <p class="math-diagram-status" data-role="status" aria-live="polite">Three east and three north steps have 20 orders. With two east and one north there are 3; adding one east step gives 4.</p>
+                    <p class="math-diagram-next" data-spw-semantic-expression="count[state]{next}<channel>"><span data-role="next-reason">Use an explicit list to check a small count before generalizing.</span> <a data-role="next" href="#cue-orders">Count the cue-card orders</a></p>
+                </div>
+
+                <p><strong>Voice challenge:</strong> choose boon → honk (invite, then signal), then reverse it. The number of possible pairs stays the same, while your selected order changes. Write a two-beat scene for each. Choosing one voice twice is shown as a single held voice here—a convention of this mixer, not a rule of counting.</p>
+                <div class="math-interactive-lab" data-math-visual="boonhonk-count" data-spw-feature="boonhonk-count-lab">
+                    <div class="math-diagram-controls">
+                        <label class="math-control">
+                            <span>first voice <output data-output="firstVoice">boon</output></span>
+                            <select data-control="firstVoice" aria-label="First voice">
+                                <option value="boon" selected>boon — invite</option>
+                                <option value="bane">bane — limit</option>
+                                <option value="bone">bone — hold</option>
+                                <option value="bonk">bonk — hit</option>
+                                <option value="honk">honk — signal</option>
+                            </select>
+                        </label>
+                        <label class="math-control">
+                            <span>second voice <output data-output="secondVoice">honk</output> / <output data-output="sceneKind">ordered pair (20)</output></span>
+                            <select data-control="secondVoice" aria-label="Second voice">
+                                <option value="boon">boon — invite</option>
+                                <option value="bane">bane — limit</option>
+                                <option value="bone">bone — hold</option>
+                                <option value="bonk">bonk — hit</option>
+                                <option value="honk" selected>honk — signal</option>
+                            </select>
+                        </label>
+                    </div>
+                    <figure class="spw-svg-figure" data-spw-svg-persona="learner artist storyteller">
+                        <svg viewBox="0 0 720 320" role="img" aria-labelledby="boonhonk-count-title boonhonk-count-desc">
+                            <title id="boonhonk-count-title">Boonhonk unary and pair count</title>
+                            <desc id="boonhonk-count-desc">Five voices on a field. Selecting the same voice twice is a unary. Two different voices are an ordered pair. Five plus twenty is twenty-five scenes.</desc>
+                        </svg>
+                        <figcaption data-spw-textual-role="note">Five choices in each position give 25 selections: 5 matching selections and 20 with different voices. Without the controls, compare “invite → signal” with “signal → invite,” then write what a performer would do in each order.</figcaption>
+                    </figure>
+                    <p class="math-diagram-status" data-role="status" aria-live="polite">Selected: invite → signal, one of 20 selections with different voices. Reversing it gives another selection with the same total count.</p>
+                    <p class="math-diagram-next" data-spw-semantic-expression="beat[pair]{pieces}<channel>"><span data-role="next-reason">Give the selected order a timing instruction and see whether another person can perform it.</span> <a data-role="next" href="/play/#tiny-show-rehearsal">Rehearse an order</a></p>
+                    <p><a class="spw-chip" data-spw-handle="true" href="/tools/spw-parser/?spw_sample=boonhonk#literal-parser" data-spw-operator="wonder">? parse[boonhonk]</a> <a class="spw-chip" data-spw-handle="true" href="/about/#boonhonk-register" data-spw-operator="value">*mixer</a> <a class="spw-chip" data-spw-handle="true" href="/design/palettes/" data-spw-operator="concept-edge">&gt;color_field</a></p>
+                </div>
+                <p><strong>Keep:</strong> “I selected ___ then ___. I predicted ___. The count was ___. Changing ___ affected ___.” Add it to your <a href="/public/learning/tiny-show-cue-sheet.md" download="tiny-show-cue-sheet.md">cue sheet</a>. A saved observation is useful when its inputs and assumptions travel with it.</p>
+            </section>
+
+            <section class="spw-frame" id="combinatorics-handles" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_handles" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#combinatorics-handles" data-spw-operator="potential">~"visual_handles"</a>
                     <h2>What To Look For</h2>
                 </header>
                 <div class="math-lens-grid">
@@ -267,9 +277,9 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="combinatorics-neighbors" data-spw-role="directory" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="navigate" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="entry" data-spw-promptability="ambient" data-spw-collectability="index" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_neighbors" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#combinatorics-neighbors">&amp;["neighbor_routes"]</a>
+            <section class="spw-frame" id="combinatorics-neighbors" data-spw-role="directory" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-affordance="navigate" data-spw-liminality="entry" data-spw-region="cluster" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="entry" data-spw-promptability="ambient" data-spw-collectability="index" data-spw-seed="page_topics_topics_math_combinatorics__combinatorics_neighbors" data-spw-context-relevance="combinatorics counting partitions graphs recursion finite structure" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/|/topics/software/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#combinatorics-neighbors" data-spw-operator="subject">&amp;["neighbor_routes"]</a>
                     <h2>Neighbor Routes</h2>
                 </header>
                 <div class="topic-reference-grid">
@@ -292,6 +302,26 @@
                         <h3>Parsers</h3>
                         <p>Grammar trees, derivations, and ambiguity counts are combinatorial objects wearing a language coat.</p>
                         <a href="/topics/software/parsers/">route: Parsers</a>
+                    </article>
+                    <article class="topic-reference-card">
+                        <h3>Boonhonk mixes</h3>
+                        <p>Compare 5 matching selections and 20 with different voices. Choose one, reverse it, and describe the change in a scene.</p>
+                        <a href="#combinatorics-lab">Try the voice comparison</a>
+                    </article>
+                    <article class="topic-reference-card">
+                        <h3>Commission a finished piece</h3>
+                        <p>If you want to develop a scene into a commissioned piece, the first-beat offer explains scope and pricing.</p>
+                        <a href="/services/creator/#first-beat">Read the first-beat offer</a>
+                    </article>
+                    <article class="topic-reference-card">
+                        <h3>Dimensional path</h3>
+                        <p>The same mix travels handle, vector, form, field, replay.</p>
+                        <a href="/topics/software/#dimensional-expression-path">route: expression ascent</a>
+                    </article>
+                    <article class="topic-reference-card">
+                        <h3>Year mix</h3>
+                        <p>Income × skill × expectation: 3×3×3 if you want the count. A ledger for the mix you are in, not a second résumé ontology.</p>
+                        <a href="/tools/budgeting/#year-mix">route: year mix</a>
                     </article>
                 </div>
             </section>

@@ -1,0 +1,79 @@
+// Every address on this site that does something with a line, said the way a
+// tool is described to a new colleague: when to reach for it, what comes back,
+// and what it will not take. A link is a call and a page is its result, so a
+// reader following links, person or agent, gets from this what a tool
+// description gives: a name, parameters named for what they hold, and an error
+// that says how to ask again. The shape follows Anthropic's "Writing effective
+// tools for agents" and the llms.txt form its own documentation serves.
+//
+// An agent's fetch runs no scripts, sends no fragment and sets no headers, so
+// each example is a percent-encoded path and query, and the line it carries is
+// written out beside it. Limits come from the worker's own constants, and each
+// example is called in test/addresses.test.mjs.
+import { ANSWER_FORM, fullIndex } from "./answer.js";
+import { SHARE_MAX } from "./build.js";
+import { PIVOT_LIMIT } from "./pivot.js";
+import { LINE_LIMIT } from "./reader.js";
+import { FACTSHIFT_LIMIT } from "./specimens.js";
+
+/** The example files the index names; /forms/ lists every one, so the index spends its bytes on the form. */
+export const NAMED_EXAMPLES = Object.freeze(["debate", "perspectives", "question", "record", "kept-encounters"]);
+const EXAMPLE_IDS = `a file's id, as https://spw.quest/forms/ lists them: ${NAMED_EXAMPLES.slice(0, -1).join(", ")} or ${NAMED_EXAMPLES.at(-1)}`;
+
+export const ADDRESSES = Object.freeze([
+  { name: "Card", path: "/card.txt", params: [["line", "rpgwednesday<card>"]], when: "You hold a line and want what the site holds for its word before answering it.", takes: `line: one line, ${PIVOT_LIMIT} characters. /card unfurls it as a link card.` },
+  { name: "Pivot", path: "/pivot.txt", params: [["line", "home[hook]{software.art}"]], when: "You hold one line and want the lines one change away from it, grouped by the slot each turns.", takes: `line: one line, ${PIVOT_LIMIT} characters, or s: a shelf id. /pivot is the page.` },
+  { name: "Find", path: "/specimens.txt", params: [["q", "recipe[*]"]], when: "You want the lines on spwashi.com with some shape: one word through other lenses, one lens on other words.", takes: "q: slots to match, with * for any value. /specimens is the page." },
+  { name: "Compare", path: "/specimens.txt", params: [["a", "h-capsule"], ["b", "h-induct_join"]], when: "You hold two shelf lines and want the slots they share and the slot where they part.", takes: "a, b: shelf ids, as Find prints them." },
+  { name: "Take apart", path: "/build", params: [["script", "~door[ajar]{hinge}"]], when: "You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines.", takes: `script: up to ${SHARE_MAX} characters. line: which of its lines to take apart, counted from 1.` },
+  { name: "Read a file", path: "/files/record.spw", params: [], when: "You want a whole example file: a log, a record, or a question with a probe.", takes: `In place of record, ${EXAMPLE_IDS}. /?example=record reads it as a page.` },
+  { name: "Check a line", path: "/read", params: [["step", "act"], ["line", "~door"]], when: "You are learning one mark and want a line checked against its panel's rule.", takes: `step: write, act, hold, name, point, ask or grow. line: up to ${LINE_LIMIT} characters.` },
+  { name: "At rest", path: "/physics", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line drawn as bodies at rest.", takes: "line: one line." },
+  { name: "Canvas", path: "/canvas", params: [["line", "home[hook]{software.art}"]], when: "You want a person to see a line as a force-directed canvas.", takes: `line: up to ${FACTSHIFT_LIMIT} characters, or s: a shelf id. Answers with a redirect.` },
+]);
+
+const ORIGIN = "https://spw.quest";
+const encoded = (params) => params.map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join("&");
+
+/** An address's example as a link any client can follow. */
+export const addressHref = ({ path, params }) => (params.length ? `${path}?${encoded(params)}` : path);
+
+/** /llms.txt: what can be done here by address, then where the rest is. */
+export const ADDRESS_INDEX = `# spw.quest
+
+> Spw is a notation for readings you can compare: a brace says which slot a word fills, and a mark the force it carries. A line can be parsed, turned one slot at a time, and opened as a card or a canvas.
+
+${ANSWER_FORM}
+
+## Addresses
+
+Each address answers a fetch with text, or a page that reads with no script; At rest and Canvas draw for a person.
+
+${ADDRESSES.map((address) => `- [${address.name}](${ORIGIN}${addressHref(address)}): ${address.when} ${address.takes} ${address.params.length ? `Example: ${address.params.map(([key, value]) => `${key} = ${value}`).join(", ")}.` : ""}`.trimEnd()).join("\n")}
+
+## Reference
+
+- [Marks and braces](${ORIGIN}/#operators): each mark and brace, what it reads as, and what the runtime does with it.
+- [Constructs](${ORIGIN}/constructs): the shapes a line takes, each with a pressed example.
+- [specimens.json](${ORIGIN}/specimens.json): every line on the shelf, where it comes from and its note.
+- [Dated parser builds](${ORIGIN}/parser/): the parser as a file to load on your own page.
+
+## Optional
+
+- [Initialize a repository](${ORIGIN}/init): the recipe for mounting Spw Workbench, for an agent asked to set one up.
+- [quest.json](${ORIGIN}/quest.json): that recipe's facts as data.
+- [Every example file](${ORIGIN}/llms-full.txt): this index, then each file whole.
+`;
+
+/** /llms-full.txt. */
+// The examples' indented blank lines carry no meaning; the index is carried as a file, so it leaves clean.
+export const FULL_INDEX = fullIndex(ADDRESS_INDEX).replace(/[ \t]+$/gm, "");
+
+/** A 404 that says where to go. */
+export const notFoundText = (path) => `Not found: ${path}\nEvery address this site answers is at ${ORIGIN}/llms.txt\n`;
+
+/** Why /canvas could not open, and how to ask again. */
+export function canvasRefusal(line, limit = FACTSHIFT_LIMIT) {
+  if (!line) return `No line to open. Ask with one line, /canvas?line=${encodeURIComponent("home[hook]{software.art}")}, or a shelf id, /canvas?s=h-capsule.\nEvery address this site answers is at ${ORIGIN}/llms.txt\n`;
+  return `This line is ${line.length} characters and the canvas holds ${limit}. Shorten it, or open it in /build, which carries a whole file to the canvas.\n`;
+}

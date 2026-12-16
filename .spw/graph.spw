@@ -15,7 +15,7 @@ fixity = "stable"
 @site: ~"./site.spw"
 @conventions: ~"./conventions/index.spw"
 @architecture: ~"./conventions/spw-architecture-ecology.spw"
-@architecture_plan: ~"../.agents/plans/spw-architecture-ecology/PLAN.md"
+@architecture_plan: ~"../.agents/plans/archive/spw-architecture-ecology/PLAN.md"
 @semantic_capacity: ~"./conventions/semantic-capacity.spw"
 @planning_ecology: ~"./conventions/planning-ecology.spw"
 @plan_ecology_audit: ~"./audits/plan-ecology-semantics-2026-07.spw"
@@ -25,7 +25,12 @@ fixity = "stable"
 @attention_field: ~"./conventions/attention-field.spw"
 @spatial_grammar: ~"./philosophy/spatial-grammar.spw"
 @wonder: ~"./philosophy/wonder-doctrine.spw"
+@wonder_architecture: ~"./conventions/wonder-architecture.spw"
 @cognitive_surface: ~"./philosophy/cognitive-surface.spw"
+@one_physics: ~"./philosophy/one-physics.spw"
+@pacing: ~"./philosophy/pacing.spw"
+@operator_typography: ~"./language/operator-typography.spw"
+@aesthetic_alignment: ~"./audits/aesthetic-alignment-2026-08.spw"
 @typed_references: ~"./language/v04/pillars/typed-references-indexing.spw"
 @claim_probes: ~"./language/v04/pillars/claim-probe-syntax.spw"
 
@@ -210,6 +215,14 @@ fixity = "stable"
     fixity = "stable"
     status = "active"
   }[reg=facet]
+  wonder_architecture = .{
+    id = "wonder_architecture"
+    ref = @wonder_architecture
+    role = `Aligns doctrine, types, copy tokens, field, ornament, and loop so they are not a seventh type.`
+    layer = "pragmatics"
+    fixity = "stable"
+    status = "active"
+  }[reg=facet]
   cognitive_surface = .{
     id = "cognitive_surface"
     ref = @cognitive_surface
@@ -300,6 +313,15 @@ fixity = "stable"
     evidence = @cognitive_surface
     status = "active"
   }[reg=facet]
+  wonder_architecture_routes_wonder = .{
+    id = "wonder_architecture_routes_wonder"
+    source = @wonder_architecture
+    relation = "routes"
+    target = @wonder
+    consequence = `Doctrine stays the falsification test; types, copy, field, and ornament spend it without inventing data-spw-wonder-type.`
+    evidence = @wonder_architecture
+    status = "active"
+  }[reg=facet]
   operator_semantics_projects_attention = .{
     id = "operator_semantics_projects_attention"
     source = @operator_semantics
@@ -356,7 +378,7 @@ fixity = "stable"
     @operational_semantics
   >[reg=stream]
   architecture_confluence = &[@architecture, @semantic_capacity, @typed_references]
-  cognition_confluence = &[@wonder, @cognitive_surface, @attention_field]
+  cognition_confluence = &[@wonder, @wonder_architecture, @cognitive_surface, @attention_field]
   rule = `Streams encode intentional reading order; confluences encode peers that must be considered together without inventing a false sequence.`
 }[reg=facet]
 
@@ -406,9 +428,21 @@ fixity = "stable"
 }[reg=facet]
 
 ^"open_seams"{
-  ?["Which recurring cross-document relation still lacks an owner or observable consequence?"]{ #:open }
-  ?["Which active edge can be removed because it no longer changes routing, validation, or editing decisions?"]{ #:open }
-  ?["Should a repeated local relation become a slice contract instead of another global graph edge?"]{ #:open }
+  ?["Which recurring cross-document relation still lacks an owner or observable consequence?"]{
+    #:open
+    !probe{ "list pairs of .spw documents that cite each other (@ reference or ~ path) in three or more files outside graph.spw, skipping _workbench; a pair with no relationship_edges entry, or whose edge has no consequence, answers the question" }
+    $%[spw.citation_pair, graph.edge, edge.consequence]
+  }
+  ?["Which active edge can be removed because it no longer changes routing, validation, or editing decisions?"]{
+    #:open
+    !probe{ "for each active edge, look for a reader of its id outside graph.spw (rg <edge id> .spw .agents scripts) and for a commit that cites it in the last ninety days (git log -S <edge id> --since=90.days); an edge with neither changes no decision, and removing it leaves npm run spw:integrity green" }
+    $%[graph.edge.id, edge.readers, edge.last_cited]
+  }
+  ?["Should a repeated local relation become a slice contract instead of another global graph edge?"]{
+    #:open
+    !probe{ "find edges whose source and target both live under one .spw/slices/<name>/ folder or one plan; move one into that slice's contract, and keep the move if npm run spw:integrity stays green and nothing outside the slice cited the edge" }
+    $%[edge.locality, slice.contract, graph.global_readers]
+  }
 }[reg=facet]
 
 ^"validation"{

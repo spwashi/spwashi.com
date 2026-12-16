@@ -27,9 +27,11 @@ const STRICT = process.argv.includes('--strict');
 const KNOWN_OPERATOR_TYPES = new Set([
   'frame', 'object', 'probe', 'ref', 'action', 'topic', 'stream', 'surface',
   'potential', 'wonder', 'ground', 'baseline', 'value', 'subject', 'binding',
-  'perspective', 'integration', 'integrate', 'concept', 'scene', 'mode',
+  'perspective', 'integration', 'integrate', 'concept', 'concept-edge', 'concept_edge', 'scene', 'mode',
   'select', 'route', 'address', 'normalize', 'situate', 'act', 'merge',
-  'substrate', 'meta', 'resource', 'support', 'measure',
+  'substrate', 'meta', 'resource', 'support', 'measure', 'layer', 'bind',
+  'vibration', 'intrinsic', 'observer', 'collapse', 'constraint', 'selector',
+  'annotation', 'ground_handle', 'direction', 'pragma',
 ]);
 
 async function walkFiles(dir, predicate, acc = []) {
@@ -40,7 +42,7 @@ async function walkFiles(dir, predicate, acc = []) {
     return acc;
   }
   for (const entry of entries) {
-    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === 'dist' || entry.name === 'dist-vite') continue;
+    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === 'dist' || entry.name === 'dist-vite' || entry.name === '.references') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (entry.name === '_workbench' && dir.endsWith('.spw')) continue;

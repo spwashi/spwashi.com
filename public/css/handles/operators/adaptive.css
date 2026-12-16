@@ -34,14 +34,17 @@
   }
 }
 
-@media (max-width: 600px) {
-  .operator-chip {
+@media (max-width: 37.5rem) {
+  .spw-chip {
     min-height: var(--spw-control-min-height, 2.02rem);
     padding: var(--spw-control-padding-block, 0.2rem) var(--spw-control-padding-inline, 0.6rem);
   }
 
   .mode-switch .frame-sigil {
-    min-height: calc(var(--spw-control-min-height, 2.02rem) - 0.06rem);
+    min-height: max(
+      var(--touch-target-min, 2.75rem),
+      calc(var(--spw-control-min-height, 2.02rem) - 0.06rem)
+    );
     padding-inline: var(--spw-control-padding-inline, 0.6rem);
   }
 
@@ -54,7 +57,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   html[data-spw-show-semantic-metadata="on"] .spw-component-guides {
     display: none !important;
   }
@@ -68,8 +71,10 @@
     .frame-topline > .spw-component-meta,
     .frame-heading > .spw-component-meta,
     .frame-topline > .spec-strip,
-    .frame-topline > .frame-operators
+    .frame-topline > .frame-operators,
+    .frame-heading > :is(h1, h2, h3)
   ) {
+    flex: 1 0 100%;
     width: 100%;
     margin-left: 0;
     margin-inline-start: 0;
@@ -84,14 +89,21 @@
 }
 
 @media (max-width: 32rem) {
+  /* Brace pair stays a row. Titles and spec strips already took
+     100% at 45rem, so they wrap under `{` + sigil instead of
+     column-stacking the delimiter onto its own line. */
   :where(.frame-topline, .frame-heading) {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
   }
 
   :where(.frame-heading > :is(h1, h2, h3)) {
-    flex: 0 1 auto;
+    flex: 1 0 100%;
+    inline-size: 100%;
+    min-inline-size: 0;
     max-inline-size: 100%;
+    text-wrap: wrap;
   }
 
   :where(.frame-topline > [data-spw-slot="meta"], .frame-heading > [data-spw-slot="meta"]) {
@@ -107,8 +119,13 @@
     margin-block-start: 0;
   }
 
-  :where(.frame-topline > .frame-sigil, .frame-heading > .frame-sigil, .frame-topline > .spw-delimiter) {
-    align-self: flex-start;
+  :where(
+    .frame-topline > .frame-sigil,
+    .frame-topline > .spw-delimiter,
+    .frame-heading > .frame-sigil,
+    .frame-heading > .spw-delimiter
+  ) {
+    align-self: center;
   }
 }
 
@@ -118,7 +135,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :where(
-    .operator-chip,
+    .spw-chip,
     .syntax-token,
     .spec-pill,
     .badge,
@@ -149,6 +166,8 @@
 /* Pronunciation Hints */
 .spw-pronunciation-hint {
   position: absolute;
+  z-index: var(--z-popover, 40);
+  max-inline-size: min(18rem, calc(100vw - 1.5rem));
   pointer-events: none;
   opacity: 0;
   transform: translateY(4px);
@@ -164,13 +183,15 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
+  max-inline-size: 100%;
   padding: 0.35rem 0.65rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 28%, transparent);
   border-radius: var(--handle-radius-tight);
   background: color-mix(in srgb, var(--surface-strong, #fff) 94%, transparent);
   backdrop-filter: blur(8px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .spw-pronunciation-hint__pronunciation {
@@ -198,41 +219,97 @@
   box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.5);
 }
 
-.spw-living-term {
-  border-bottom: 1px dotted color-mix(in srgb, var(--active-op-color, var(--teal)) 35%, transparent);
-  cursor: default;
+/* One phrase, even across a line break. This read `white-space: nowrap`, which
+   let long terms overrun the measure and clip; the default `slice` fragmentation
+   is what keeps a wrapped phrase reading as one highlight, where `clone` would
+   redraw the radius and wash on each half and make it read as two chips. */
+.spw-living-term,
+[data-spw-living-term] {
+  display: inline;
+  font-weight: 600;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--active-op-color, var(--teal)) 62%, transparent);
+  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 8%, transparent);
+  cursor: help;
   position: relative;
-  transition: border-color var(--handle-duration-fast, 140ms) var(--handle-ease);
+  border-radius: 3px;
+  padding: 0.04em 0.22em;
+  margin: -0.04em -0.22em;
+  text-decoration-skip-ink: none;
+  touch-action: manipulation;
+  transition:
+    border-color var(--handle-duration-fast, 140ms) var(--handle-ease),
+    background-color var(--handle-duration-fast, 140ms) var(--handle-ease),
+    box-shadow var(--handle-duration-fast, 140ms) var(--handle-ease);
+}
+
+/* In prose the term bleeds 0.22em to sit flush with the text; inside a chip the
+   term is the label and the bleed paints past it. */
+:where(.spw-chip, .frame-sigil, .syntax-token) > .spw-living-term,
+:where(.spw-chip, .frame-sigil, .syntax-token) > [data-spw-living-term] {
+  padding-inline: 0;
+  margin-inline: 0;
+}
+
+/* The ✧ hangs outside the term for running text; a chip clips it anyway. */
+:where(.spw-chip, .frame-sigil, .syntax-token) > .spw-living-term::after,
+:where(.spw-chip, .frame-sigil, .syntax-token) > [data-spw-living-term]::after {
+  content: none;
 }
 
 /* Make gestureability easy to discover even when idle — subtle garden marker that only appears on interaction or focus */
-.spw-living-term::after {
+.spw-living-term::after,
+[data-spw-living-term]::after {
   content: "✧";
-  position: absolute;
-  right: -0.45em; /* tighter to reduce line-box pressure and wrapping artifacts at end of balanced text */
-  top: -0.08em;
+  /* A zero-width inline-block: it rides the end of the last fragment and spends
+     no measure. Absolute positioning resolved against the union of a wrapped
+     inline's fragments and stranded the marker mid-sentence; giving it real
+     width pushed the punctuation after the term. */
+  display: inline-block;
+  inline-size: 0;
+  vertical-align: 0.42em;
   font-size: 0.52em;
-  color: color-mix(in srgb, var(--active-op-color, var(--teal)) 25%, transparent);
-  opacity: 0.4;
+  color: color-mix(in srgb, var(--active-op-color, var(--teal)) 42%, transparent);
+  opacity: 0.55;
   pointer-events: none;
   transition: opacity 120ms ease, color 120ms ease;
 }
 
 .spw-living-term:hover::after,
-.spw-living-term:focus-visible::after {
-  opacity: 0.85;
+.spw-living-term:focus-visible::after,
+[data-spw-living-term]:hover::after,
+[data-spw-living-term]:focus-visible::after {
+  opacity: 0.95;
   color: var(--active-op-color, var(--teal));
 }
 
 .spw-living-term:hover,
-.spw-living-term:focus-visible {
+.spw-living-term:focus-visible,
+[data-spw-living-term]:hover,
+[data-spw-living-term]:focus-visible {
   border-bottom-color: var(--active-op-color, var(--teal));
-  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 6%, transparent);
+  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent);
 }
 
-.spw-living-term[tabindex="0"]:focus-visible {
-  outline: 1px solid var(--active-op-color, var(--teal));
+.spw-living-term[tabindex="0"]:focus-visible,
+[data-spw-living-term][tabindex="0"]:focus-visible {
+  outline: 1.5px solid var(--active-op-color, var(--teal));
   outline-offset: 2px;
+}
+
+.spw-living-term[data-spw-gesture="charging"],
+[data-spw-living-term][data-spw-gesture="charging"] {
+  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--active-op-color, var(--teal)) 22%, transparent);
+  border-bottom-color: var(--active-op-color, var(--teal));
+}
+
+.spw-living-term[data-spw-gesture="armed"],
+[data-spw-living-term][data-spw-gesture="armed"] {
+  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 26%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--active-op-color, var(--teal)) 38%, transparent);
+  border-bottom-style: solid;
+  border-bottom-color: var(--active-op-color, var(--teal));
 }
 
 /* Numericity emphasis mode — makes rhythm numbers easy to discover and interact with.
@@ -282,7 +359,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   min-height: 1.35rem;
   padding: 0.08rem 0.38rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 94%, transparent);
   font-size: 0.65rem;
   white-space: nowrap;
@@ -305,7 +382,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   font-family: inherit;
   font-size: 0.64rem;
   padding: 0.1rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   cursor: pointer;
   transition: background 120ms ease, border-color 120ms ease;
 }
@@ -417,7 +494,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   font-size: 0.58rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   .spell-capability {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.04rem;
@@ -456,7 +533,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   align-items: center;
   padding: 0.06rem 0.32rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 95%, transparent);
   font-size: 0.63rem;
   white-space: nowrap;
@@ -486,7 +563,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   font-size: 0.64rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   :is(.site-header, body > header)[data-spw-menu-mode="toggle"]
     .spw-spell-path[data-spw-breadcrumb-viewport="compact"]
     .spw-spell-path__header {
@@ -512,4 +589,3 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
     display: none;
   }
 }
-

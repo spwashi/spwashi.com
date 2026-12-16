@@ -5,6 +5,8 @@
 #>spw_css_instruction
 #:conventions #!css #!instruction
 #:layer #!pragmatics
+#:operation #!contract
+#:fixity #!stable
 
 ^"purpose"{
   statement: "Every CSS file should teach its ownership boundary before it styles a surface."
@@ -27,7 +29,25 @@
     "5. responsive/reduced-motion policy"
   ]
   selector_rule: "Prefer semantic scope -> component noun -> slot/state. Avoid long child-order selectors unless the child order is itself the contract."
+  combinator_literature: "The readable physics lives in the selectors. `>` is a child. `+` is the next sibling. `:has()` is a parent that knows what it holds. An observant reader should hear kinship, not only a patch recipe. Banner comments are not the worldbuilding."
+  combinator_vs_wrap: "`~` and `>` describe the authored tree. Cluster wrappers (div[data-spw-cluster]) make seats cousins. A catalog or CSS sibling combinator that assumed main > frame ~ frame will miss public routes. Prefer a descendant seat noun (.spw-frame, [data-spw-region-role]) and let the module's own collect() enforce sibling business rules."
+  focus_within: "To lift a frame you are in, use .spw-frame:focus-within (or :hover), not .spw-frame:has(:focus-within). Live stills at 4771b685 showed the nested :has form left rest ink at 0.86 while focus was held."
   comment_rule: "Comments should be concise and scannable; prefer one-line guardrails near semantic boundaries."
+}
+
+^"inherited_channel_spend"{
+  rule: "--charge and --spw-resonance are @property inherits:false. A :root calc resolves at rest and descendants inherit that number."
+  reports: "Frames report inheriting --spw-attention-charge / --spw-attention-resonance. Spend --spw-attention-opacity and --spw-attention-light from those, or from a higher-layer restatement on :focus-within."
+  anti: "Do not redeclare the reports on cards or ::before — var(--charge, 0) on a child is the registered initial 0 and wipes the frame report."
+  verify: "npm run visual:checks — curriculum-hero-focus / software-frame-probe / curriculum-memory-pin. An attention-miss receipt is the test, not a JPEG hash."
+  contract: ~"./attention-field.spw"
+}
+
+^"color_owner"{
+  claim: "Colors come from shared tokens, and one place decides light or dark."
+  found: "2026-12-13: color-scheme has three writers. tokens/core.css sets it by color mode; runtime/arrival/prepaint-state.js and kernel/site-settings-engine.js each write it inline on html for banked-ember."
+  successor: "Key the banked-ember branch in tokens/core.css on html[data-spw-theme-pack], which the preflight already writes, and drop the two inline writes. That moves first paint, so check it in a browser with the pack switched."
+  receipt: "The capture checks do not measure contrast yet, so a dark still can pass with unreadable text."
 }
 
 ^"semantic_normalization"{
@@ -38,28 +58,63 @@
   state_truth: "Runtime state belongs in existing data-spw-* families before new names are introduced."
 }
 
+^"projection_layers"{
+  claim: "Class, data-spw, and ARIA are three projections of one object, not three naming systems."
+  class_noun: "One structural noun per object: spw-frame, spw-card, spw-panel, spw-chip. No parallel site-* / frame-* / spw-* triples."
+  data_grammar: "data-spw-kind, data-spw-role, data-spw-slot, data-spw-operator, data-spw-textual-role, data-spw-region-role carry meaning CSS and JS share."
+  aria_speech: "aria-current, aria-pressed, aria-expanded, aria-busy, aria-live speak the same state to people. Do not invent a class for a state ARIA already names."
+  load_story: "html[data-spw-hydration] is authored presence. html[data-spw-page-state] is the visit. html[data-spw-runtime-stage] is the instrument. CSS should spend --spw-lifecycle-presence across those three, not a fourth class."
+  do_not: "Do not keep site-frame, site-hero, or page-lede as required selectors once the attribute is authored."
+}
+
+^"identity_and_state"{
+  claim: "Identity is authored; state is written at runtime. CSS lays out on identity. Runtime state may repaint, but it must not move what the visitor already read."
+  found: "2026-12-13: component-semantics fills features, role, stance and text-variant where they are missing, after first paint, and CSS lays out on all four (16 couplings over 119 rules). It already stopped filling kind, form and density for the same reason."
+  declare: "A module names every attribute it writes in its catalog updates. A write left off that list is invisible to the runtime atlas and to the arrival gate."
+  executable_contract: "audit:arrival-geometry holds declared passive writes against layout rules. audit:undeclared-writes reads the newest germs run for what the runtime wrote that no module declares, and which of those reach layout rules."
+}
+
 ^"debug_contract"{
   global_toggle: "html[data-spw-debug-mode=\"on\"] enables inspection-forward CSS projected from public/js/kernel/site-settings.js."
   local_toggle: "[data-spw-debug~=\"css\"] opts a subtree into CSS structure overlays without changing settings."
   layout_toggle: "[data-spw-debug~=\"layout\"] highlights ownership roles such as data-spw-layout-owner and data-spw-floating-chrome."
-  owner: "public/css/debug.css exposes structure only. It must not become required for layout or comprehension."
+  owner: "public/css/effects/debug.css (generated from src/styles/entries/debug.css) exposes structure only. It must not become required for layout or comprehension."
   devtools_path: [
     "Find the visible element.",
     "Read data-spw-surface / data-spw-feature / data-spw-slot / data-spw-module.",
-    "Open public/css/style.css to find the owning layer.",
+    "Open public/css/style-core.css (kernel) or public/css/style.css (the rest) to find the owning layer.",
     "Patch the smallest file that owns that semantic level."
   ]
 }
 
 ^"flow_ownership"{
   rule: "Broad child-lifting selectors may protect ordinary content from pseudo-element substrate layers, but they must not silently reclassify overlays, toasts, skip links, or dismissable shells as flow content."
-  floating_chrome_contract: "Use annotateFloatingChromeElement(...) for runtime-created chrome, or data-spw-floating-chrome='true' with data-spw-layout-owner='floating-chrome' for authored viewport-pinned affordances that should stay outside normal component flow."
+  floating_chrome_contract: "Use annotateFloatingChromeElement(...) for runtime-created chrome, or data-spw-floating-chrome='true' with data-spw-layout-owner='floating-chrome' for authored viewport-pinned affordances that should stay outside normal component flow. Search stays beside the brand and opens before its index loads. Focus/press belong to controls, not docks."
   anatomy_rule: "Slot-bearing card anatomy owns readable content. Floating chrome and overlays are separate roles even when they borrow the same material tokens."
   failure_mode: "A generic > * selector assigns position or min-width to a fixed affordance, then debugging starts by guessing which broad rule stole layout ownership."
+  containing_block: "Do not put contain:layout, contain:inline-size, or position:relative on html, body, or [data-spw-floating-chrome]. Reset contain on article/aside must skip floating roots so the satchel keeps its launcher width. 95a2bf2f: html[data-spw-region-state] contain:layout plus ornament position:relative parked the pocket travel rail thousands of pixels off-screen while AT still announced it."
+  hidden_display: "Do not wrap [hidden] in :where() when a later :where() display:flex/grid would paint the node. Author `.mode-panel[hidden], [data-mode-panel][hidden] { display: none }` without :where()."
+}
+
+^"fit_or_escape"{
+  claim: "A decoration fits its host or escapes it. It never hangs over an edge the host clips."
+  diagnosis: "runtime/diagnostics/fit-report.js reads two directions. Bottom-up: content exceeds its own box, so scrollWidth beats clientWidth. Top-down: the container refuses the room its content needs. Name the direction before choosing a fix."
+  host_says: "A host that clips its own label says so where it clips. .mode-switch .frame-sigil sets --spw-corner-badge-inset beside overflow:hidden, and the region-preview badge in grammar/syntax.css reads it. The badge keeps one owner, and the host keeps the fact about itself."
+  give_way: "Content of unknown length declares how it gives way: it wraps, scrolls in a lane, or truncates with the full text still reachable."
+  track_minimum: "An auto-fit grid of authored labels takes its track minimum from its widest label. 2026-12-13: the footer's 8rem columns formed under \"factshift.center\", which needs 10rem."
+  receipt: "A visual:checks handle-clipped receipt names where the node sits, its first words, and what crosses the edge: a child, a run of text, or a pseudo-element."
+}
+
+^"spread_columns"{
+  claim: "In a spread, columns are opt-in. A region spans the full measure until it asks for a column, so a new region never lands in a column its copy was not written for."
 }
 
 ^"spacing_contract"{
   rule: "Spacing is public trust infrastructure. It decides whether the site feels maintained, inspectable, and safe to fund before any single feature explains itself."
+  quantum: "One unit: --spw-rhythm-unit. Four factors only — visitor --spw-spacing-scale (html[data-spw-spacing-tuner]), type --spw-type-space-scale, device --spw-device-space-scale, leading --spw-container-space-scale. First-paint CSS and runtime writes must share those names. Keep tuner scales in sync with SPACING_TUNER_PROFILE."
+  pack_rung: "compact|balanced|roomy is how a card spends the unit (pad/gap/measure), not a fifth multiplier. componentDensity writes data-spw-packing-state. spacingTuner does not."
+  anti_restate: "A selector that sets a quantum factor must not also restate --spw-component-pad, --spw-component-gap, or --spw-flow-space. Derived tokens stay multipliers of --spw-rhythm-unit."
+  chrome_floor: "Touch targets stay rem floors (--touch-target-min, --touch-target-compact). Shell gaps may follow the quantum. Do not shrink hit targets to pack a page."
   page_measure: "Every reachable route should preserve a readable main measure, stable side gutters, and a clear separation between page shell, region body, component clusters, and floating chrome."
   component_measure: "Cards, panels, figures, and tool surfaces need stable internal padding, predictable gaps, and enough line height for long words, operator chips, and runtime labels to wrap without collision."
   route_rule: "Route CSS may set local rhythm and personality, but shared spacing failures belong in shell, typography, grammar, components, systems, or handles before a route-local patch is accepted."
@@ -106,16 +161,53 @@
   audience = "A supporter, collaborator, or future maintainer should be able to infer that interactions were designed, tested, and can be extended."
 }
 
+^"cascade_vs_delivery"{
+  claim: "@layer is cascade geology — which rule wins — not a load, cache, or request schedule."
+  misconception: "Treating cascade layers as a load-optimization technique. Reordering the layer list does not shrink core.css and does not delay a download."
+  delivery: "What file arrives, when, and how it is cached lives in style-core, route/behavior bundles, and deferred-styles.js. That schedule is orthogonal to layer order."
+  late_link: "A stylesheet appended after paint must restate the same @layer list and import each file into its owner layer. Unlayered rules beat every layer."
+  keep: "Add imports inside the existing owner layer. Do not move a file to a later layer to 'make it load later'."
+  load_literate: "An audience that already understands how assets load can live with a soft core budget warning, a flourish sheet arriving after interactive, or a named @property that interpolates before JS. Those are delivery facts, not broken pages."
+  not_tolerable: "Hiding, moving, or resizing what the visitor already read. A JS alias map that conflates two operators. Unlayered late CSS that beats the stack."
+}
+
+^"root_state_specificity"{
+  claim: "A root-state branch must out-weigh the :root base it is trying to move."
+  mechanism: "`:root` is one class of specificity. `:where(...)` is zero. A rule written as `:where(html[data-spw-x=\"y\"])` therefore loses to a bare `:root` declaration of the same custom property in the same layer, whatever the source order. The branch reads as authored intent and applies to nothing."
+  found: "2026-09-11: 70 rules across 13 files. Every layout tuner, explore posture, pointer-mode touch size, viewport tier, medium register, reveal phase and loading-ecology phase was inert. A forced-attribute browser probe moved 19 of 20 sampled branches not at all."
+  rule: "Write a root-subject state branch as plain `html[data-spw-...]`. Keep `:where()` for the descendant branches in the same selector list so nothing outside the root changes weight."
+  compose_not_reenter: "A branch that modulates a token must not read the token it is setting. `--x: calc(var(--x) * 0.9)` is a cycle, and a cycle is invalid at computed-value time, so activating such a rule drops the token instead of scaling it. Split the token into the parts that compose: an absolute step or level, a multiplicative gain, and a floor or ceiling; resolve them once on :root."
+  seeded_pair: "A branch that biases measure, gap or touch size must also be seeded by the preflight, or activating it buys a first-paint reflow in exchange for the repair. prepaint-state.js and DEFAULT_SITE_SETTINGS are one contract: what the seed writes and what the engine settles on have to agree."
+  executable_contract: "scripts/ts/css-contracts.mts fails a zero-specificity root-subject rule that collides with its own file's :root base."
+  successor: "25 root-subject declarations still read the property they set, in sigils-and-chips, electrostatic-affordances, arrival-electrostatics, learnability-ledger, enrichment, texture-slice, grain-texture, packs and core. They are live selectors holding dead arithmetic. Each needs its own compose split and paired receipt; do not fold them into one sweep."
+}
+
+^"pseudo_element_placement"{
+  claim: "A pseudo-element goes after the parenthesis: write :where(.a)::before, not :where(.a::before)."
+  mechanism: ":is() and :where() take forgiving lists, so a pseudo-element argument is dropped without a word and that branch styles nothing. :not() and :has() are unforgiving, so the same slip throws away the whole rule."
+  found: "2026-12-13: 97 rules in 32 files, including ornament/whimsy.css's content:none for every frame sigil and grammar/syntax.css's brace glyph. Neither has ever applied."
+  executable_contract: "scripts/ts/css-contracts.mts holds the count per file in scripts/css-pseudo-in-logical-baseline.json. A file may only lose sites, and a :not()/:has() site fails outright. Deleting a held rule changes nothing on screen; making one live is a visual change to check in a browser."
+}
+
+^"late_restyle"{
+  claim: "A late stylesheet may only add atmosphere to a surface that already held."
+  hook: "First paint must already be worth staying for: a named person, a next action, readable structure, fast enough to trust."
+  angry: "Hiding, moving, or resizing something the visitor already read — navigation restyle, measure change, type jump, content vanishing. 2026-09-28: a flourish rule giving charged hosts position: relative unpinned the fixed travel rail."
+  prettier: "Deferred spend may only make an existing element more aesthetically pleasing. It may not invent a new layout."
+  rough_then_flourish: "The interesting load is: core already chose packing and measure; idle flourish dresses that choice. Keep that sequence perceptible. Do not precompute a second layout in JS to hide it."
+}
+
 ^"import_manifest"{
-  entrypoint: "public/css/style.css is the ordered manifest."
+  entrypoint: "public/css/style.css is the ordered manifest; it imports public/css/style-core.css first, whose line 1 declares the layer order."
   layer_rule: "Do not change the @layer declaration order casually; add imports inside the existing owner layer."
   import_rule: "The import order should read like instruction: reset -> tokens -> shell -> typography -> grammar -> components -> systems -> routes -> handles -> effects -> ornament."
   executable_contract: "scripts/ts/css-contracts.mts checks that a public/css/<layer>/ file is imported with the matching cascade layer and that root-level CSS remains limited to style.css and compose.css."
+  bundle_rule: "scripts/ts/css-bundle.mts strips the @layer order statement, so bundles/core.css opens layers in first-appearance order and never opens routes; on routed pages the shipped order is routes > handles > effects > ornament (audits/operator-controls-2026-09.spw#findings.layer_order). Emitting the statement, and any change to the declaration order, belongs to one plan: .agents/plans/css-cascade-stratification/PLAN.md (model: caches/css-cascade-stratification-2026-09.spw), browser-reviewed before it lands. Sibling plans cite it; they do not forbid it."
 }
 
 ^"source_direction"{
   stance: "Prefer native CSS plus PostCSS for source refactors; SCSS remains allowed when it clarifies ownership."
-  module_rule: "Future source modules must compile or copy to public/css while preserving the style.css layer contract."
+  module_rule: "Future source modules must compile or copy to public/css while preserving the layer contract declared at style-core.css:1."
   naming_rule: "Module files should be named by semantic owner: shell, chrome, grammar, component, surface, route, effect, ornament."
   postcss_rule: "PostCSS plugins are optional and should support standards-aligned CSS rather than hiding semantic selectors."
 }
@@ -126,6 +218,7 @@
   debug_as_product: "Debug overlays become the only way to understand what the page is doing."
   duplicate_semantics: "A new data-spw-* name repeats an existing surface, feature, slot, module, role, or state concept."
   fundraising_theater: "A feature looks impressive in one screenshot but has weak focus states, cramped spacing, or broken mobile/fixed chrome behavior on adjacent accessible pages."
+  stranded_mechanism: "A fix comment names a mechanism, such as a clip, a cycle or a dead branch, and stays a comment. Promote it to a block here and, where it can be counted, to a check."
 }
 
 ^"dispatch"{
@@ -134,4 +227,11 @@
   @css_source_plan: ~"../../.agents/plans/archive/css-semantic-modules/PLAN.md"
   @style_development: ~"./style-development.spw"
   @site_semantics: ~"./site-semantics.spw"
+  @stylesheet_ecology: ~"./stylesheet-ecology.spw"
+  @css_architecture: ~"../../.agents/plans/css-architecture-readability/PLAN.md"
+  @core_css_spend_cut: ~"../../.agents/plans/core-css-spend-cut/PLAN.md"
+  @flourish_pack: ~"../../public/css/effects/flourish-pack.css"
+  @spacing_tokens: ~"../../public/css/tokens/core.css"
+  @spacing_runtime: ~"../../public/js/kernel/site-settings-profiles.js"
+  @typography_packing: ~"./typography-packing.spw"
 }

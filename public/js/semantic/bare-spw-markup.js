@@ -4,10 +4,11 @@
 // Wraps delimiter tokens and inline operator sigils so runtime modules,
 // gesture physics, and geometry projection can address them consistently.
 
-import { BARE_SPW_CONTAINER_SELECTOR } from '/public/js/kernel/dom-contracts.js';
-import { detectOperator } from '/public/js/kernel/shared.js';
+import { BARE_SPW_CONTAINER_SELECTOR, observeAddedMatches } from '/public/js/kernel/dom-contracts.js';
+import { scanSpwExpression } from '/public/js/semantic/spw-expression-geometry.js';
 
 let initialized = false;
+let disconnectAddedMatches = null;
 
 const SKIP_ANCESTOR_SELECTOR = [
   'script',
@@ -18,7 +19,7 @@ const SKIP_ANCESTOR_SELECTOR = [
   'svg',
   'math',
   '.syntax-token',
-  '.operator-chip',
+  '.spw-chip',
   '.frame-sigil',
   '.frame-card-sigil',
   '.frame-panel-sigil',
@@ -29,6 +30,7 @@ const SKIP_ANCESTOR_SELECTOR = [
   '[data-spw-bare-spw-enhanced="true"]',
 ].join(', ');
 
+// Workbench relation: extension. The site's material words for braces (brace, block, angle, circle) and their objective and subjective walls.
 const DELIMITER_FORMS = Object.freeze({
   '{': Object.freeze({ form: 'brace', className: 'spw-delimiter--brace', perspective: 'objective' }),
   '}': Object.freeze({ form: 'brace', className: 'spw-delimiter--brace', perspective: 'subjective' }),
@@ -40,8 +42,6 @@ const DELIMITER_FORMS = Object.freeze({
   ')': Object.freeze({ form: 'circle', className: 'spw-delimiter--paren', perspective: 'subjective' }),
 });
 
-const BARE_TOKEN_RE = /(#>|#:|#|\.|\^|~|\?|@|\*|&|=|\$|%|!)(?:"[^"]+"|'[^']+'|[^\s,.;:!?[\]{}()<>"']+)|[{}[\]<>()]/g;
-
 const shouldSkipTextNode = (node) => {
   if (!(node instanceof Text)) return true;
   const parent = node.parentElement;
@@ -51,6 +51,16 @@ const shouldSkipTextNode = (node) => {
 };
 
 const createDelimiterSpan = (char) => {
+  if (char === '<>') {
+    const span = document.createElement('span');
+    span.className = 'spw-delimiter spw-delimiter--angle';
+    span.dataset.spwForm = 'angle';
+    span.dataset.spwDelimiter = char;
+    span.dataset.spwBareSpw = 'enhanced';
+    span.setAttribute('aria-hidden', 'true');
+    span.textContent = char;
+    return span;
+  }
   const meta = DELIMITER_FORMS[char];
   if (!meta) return document.createTextNode(char);
 
@@ -65,43 +75,35 @@ const createDelimiterSpan = (char) => {
   return span;
 };
 
-const createSyntaxToken = (text) => {
+const createSyntaxToken = (text, operator = '') => {
   const span = document.createElement('span');
   span.className = 'syntax-token';
   span.textContent = text;
   span.dataset.spwBareSpw = 'enhanced';
 
-  const op = detectOperator(text);
-  if (op) span.dataset.spwOperator = op.type;
+  if (operator) span.dataset.spwOperator = operator;
 
   return span;
 };
 
 const enhanceTextNode = (textNode) => {
   const text = textNode.textContent;
-  if (!text || !BARE_TOKEN_RE.test(text)) return false;
+  if (!text) return false;
 
-  BARE_TOKEN_RE.lastIndex = 0;
+  const geometry = scanSpwExpression(text);
+  const meaningfulTokens = geometry.tokens.filter((token) => token.type !== 'text');
+  if (!meaningfulTokens.length) return false;
   const fragment = document.createDocumentFragment();
-  let lastIndex = 0;
-  let match;
-
-  while ((match = BARE_TOKEN_RE.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+  for (const token of geometry.tokens) {
+    if (token.type === 'text') {
+      fragment.appendChild(document.createTextNode(token.value));
+      continue;
     }
-
-    const token = match[0];
     fragment.appendChild(
-      DELIMITER_FORMS[token]
-        ? createDelimiterSpan(token)
-        : createSyntaxToken(token),
+      token.type === 'boundary'
+        ? createDelimiterSpan(token.value)
+        : createSyntaxToken(token.value, token.operator),
     );
-    lastIndex = match.index + token.length;
-  }
-
-  if (lastIndex < text.length) {
-    fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
   }
 
   textNode.parentNode?.replaceChild(fragment, textNode);
@@ -142,29 +144,34 @@ const enhanceBareSpwMarkup = (root = document) => {
   scope.querySelectorAll(BARE_SPW_CONTAINER_SELECTOR).forEach(enhanceContainer);
 };
 
-export function initBareSpwMarkup() {
+function initBareSpwMarkupInternal() {
   if (initialized) return () => {};
   initialized = true;
 
   enhanceBareSpwMarkup();
 
-  const observer = new MutationObserver((records) => {
-    for (const record of records) {
-      for (const node of record.addedNodes) {
-        if (!(node instanceof Element)) continue;
-        if (node.matches?.(BARE_SPW_CONTAINER_SELECTOR)) {
-          enhanceContainer(node);
-          continue;
-        }
-        enhanceBareSpwMarkup(node);
-      }
-    }
-  });
-
-  observer.observe(document.body, { childList: true, subtree: true });
+  disconnectAddedMatches = observeAddedMatches(BARE_SPW_CONTAINER_SELECTOR, enhanceBareSpwMarkup);
 
   return () => {
-    observer.disconnect();
+    disconnectAddedMatches?.();
+    disconnectAddedMatches = null;
     initialized = false;
   };
 }
+
+let activeBareMarkupCleanup = null;
+
+export function initBareSpwMarkup() {
+  unmountBareSpwMarkup();
+  activeBareMarkupCleanup = initBareSpwMarkupInternal();
+  return activeBareMarkupCleanup;
+}
+
+export function unmountBareSpwMarkup() {
+  if (activeBareMarkupCleanup) {
+    try { activeBareMarkupCleanup(); } catch (_) {}
+    activeBareMarkupCleanup = null;
+  }
+}
+
+export { unmountBareSpwMarkup as unmount };

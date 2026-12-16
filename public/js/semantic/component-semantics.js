@@ -34,6 +34,7 @@ import {
   COMPONENT_SELECTOR,
   buildAxisGenome,
   inferTopographyKind,
+  isInsideShellChrome,
   resolveCompositionTier,
   writeDatasetValue,
   writeDatasetValueIfMissing,
@@ -53,6 +54,8 @@ import {
   deriveSemanticBraceExpression,
 } from '/public/js/semantic/semantic-braces.js';
 import { describeRelationship } from '/public/js/semantic/component-relationships.js';
+import { inferComponentRole } from '/public/js/semantic/role-inference.js';
+import { expressionTone } from '/public/js/semantic/expression-tone.js';
 
 const DEFAULT_SELECTOR = COMPONENT_SELECTOR;
 
@@ -133,45 +136,7 @@ function getKind(el) {
 }
 
 function inferRole(el, kind) {
-  if (el.dataset.spwRole) return normalizeToken(el.dataset.spwRole);
-
-  const haystack = humanizeToken([
-    el.id,
-    el.getAttribute('role'),
-    el.dataset.spwMeaning,
-    el.dataset.spwInspect,
-    getHeading(el),
-    el.textContent?.slice(0, 220) || ''
-  ].filter(Boolean).join(' '));
-
-  if (kind === 'main') return 'orientation';
-  if (kind === 'nav') return 'routing';
-  if (kind === 'aside') return 'reference';
-  if (kind === 'figure') return 'artifact';
-  if (el.classList.contains('site-hero')) return 'orientation';
-
-  if (/register|registry|bookmarks/.test(haystack)) return 'registry';
-  if (/index|routes|surfaces|navigation|nav/.test(haystack)) return 'routing';
-  if (/settings|controls|preferences|runtime preferences/.test(haystack)) return 'control';
-  if (/syntax|grammar|structure|schema|map|data structures/.test(haystack)) return 'schema';
-  if (/status|current|applied state/.test(haystack)) return 'status';
-  if (/probe|lab|observatory|question/.test(haystack)) return 'probe';
-
-  if (kind === 'hook') {
-    const hookRole = normalizeToken(el.dataset.spwRole || '');
-    if (hookRole === 'call' || hookRole === 'invocation') return 'orientation';
-    if (hookRole === 'gate') return 'routing';
-    return 'probe';
-  }
-
-  if (kind === 'frame') return 'orientation';
-  if (kind === 'panel') return 'reference';
-  if (kind === 'card') return 'artifact';
-  if (kind === 'lens') return 'control';
-  if (kind === 'surface') return 'surface';
-  if (kind === 'metric') return 'telemetry';
-
-  return 'reference';
+  return inferComponentRole(el, kind);
 }
 
 function inferMeaning(el, kind) {
@@ -326,6 +291,25 @@ function inferInspectTarget(el) {
   return normalizeToken(el.dataset.spwInspect || el.id || '');
 }
 
+function inferTextVariant(el, snapshotBase = {}) {
+  if (el.dataset.spwTextVariant) return normalizeToken(el.dataset.spwTextVariant);
+
+  const text = (el.textContent || '').trim();
+  const charCount = text.length;
+  const kind = snapshotBase.kind || '';
+  const climate = document.body?.dataset?.spwClimate || document.documentElement?.dataset?.spwClimate || '';
+
+  if (climate === 'ludic' || el.dataset.spwClimate === 'ludic') return 'ludic';
+
+  if (kind === 'card' || kind === 'panel') {
+    if (charCount > 0 && charCount <= 120) return 'punchy';
+    if (charCount >= 280) return 'editorial';
+    if (snapshotBase.role === 'schema' || snapshotBase.role === 'registry' || el.querySelector('code, pre, .spec-strip')) return 'matrix';
+  }
+
+  return '';
+}
+
 function inferComponentId(el, snapshotBase = {}) {
   if (el.dataset.spwComponentId) return normalizeSlug(el.dataset.spwComponentId);
   if (el.id) return normalizeSlug(el.id);
@@ -418,7 +402,7 @@ function inferAffordances(el, role, features) {
   if (featureSet.has('inspectable')) affordances.push('inspect');
   if (el.querySelector('[data-preset]')) affordances.push('preset-apply');
   if (el.querySelector('[data-site-settings-form], [data-site-settings-scope]')) affordances.push('settings-bind');
-  if (el.querySelector('.operator-chip, a[href^="#"]')) affordances.push('navigate');
+  if (el.querySelector('.spw-chip, a[href^="#"]')) affordances.push('navigate');
 
   return unique(affordances);
 }
@@ -527,7 +511,7 @@ function inferFunctionalContract(el, snapshotBase = {}) {
     || ''
   );
   const tone = normalizeText(
-    el.dataset.spwTone
+    expressionTone(el.dataset.spwSemanticExpression || '')
     || el.dataset.spwContext
     || snapshotBase.context
     || ''
@@ -717,6 +701,7 @@ function snapshotComponentSemantics(el, options = {}) {
     paletteDepth: interaction.paletteDepth,
     themingPosture: interaction.themingPosture,
     interactionGenome: interaction.interactionGenome,
+    textVariant: inferTextVariant(el, componentBase),
     semanticTagged: 'true',
     semanticVersion: options.semanticVersion || SEMANTIC_REGISTRY_VERSION
   };
@@ -726,22 +711,34 @@ function applySemanticSnapshot(el, snapshot, options = {}) {
   const { overwrite = true } = options;
   const writer = overwrite ? setOrReplace : setIfMissing;
 
-  writer(el, 'spwKind', snapshot.kind);
+  // Never backfill geometry-driving base attributes (data-spw-kind, data-spw-form,
+  // data-spw-density) onto elements that did not author them in HTML: those
+  // attributes trigger containment, brace borders, and spacing in core CSS and
+  // cause post-paint arrival reflow. Inferred kind rides in spwComponentKind
+  // (decoupled from layout CSS) and the in-memory semantic registry.
+  if (!isInsideShellChrome(el) && el.hasAttribute?.('data-spw-kind')) {
+    writer(el, 'spwKind', snapshot.kind);
+  }
   writer(el, 'spwRole', snapshot.role);
   writer(el, 'spwMeaning', snapshot.meaning);
-  writer(el, 'spwForm', snapshot.form);
+  if (el.hasAttribute?.('data-spw-form')) {
+    writer(el, 'spwForm', snapshot.form);
+  }
   writer(el, 'spwSubstrate', snapshot.substrate);
   writer(el, 'spwPhrase', snapshot.phrase);
   writer(el, 'spwContext', snapshot.context);
 
   writer(el, 'spwImportance', snapshot.importance);
-  writer(el, 'spwDensity', snapshot.density);
+  if (el.hasAttribute?.('data-spw-density')) {
+    writer(el, 'spwDensity', snapshot.density);
+  }
   writer(el, 'spwEmphasis', snapshot.emphasis);
   writer(el, 'spwInteractivity', snapshot.interactivity);
   writer(el, 'spwInspectability', snapshot.inspectability);
   writer(el, 'spwConfigDomain', snapshot.configDomain);
   writer(el, 'spwValueLayer', snapshot.valueLayer);
   writer(el, 'spwStance', snapshot.stance);
+  if (snapshot.textVariant) writer(el, 'spwTextVariant', snapshot.textVariant);
   if (snapshot.compositionStabilitySource === 'authored') {
     writeDatasetValueIfMissing(el, 'spwCompositionStability', snapshot.compositionStability);
     writeDatasetValueIfMissing(el, 'spwCompositionStabilitySource', 'authored');
@@ -756,7 +753,7 @@ function applySemanticSnapshot(el, snapshot, options = {}) {
   writer(el, 'spwSemanticVersion', snapshot.semanticVersion);
   writer(el, 'spwComponentId', snapshot.componentId);
   writer(el, 'spwComponentName', snapshot.componentName);
-  writer(el, 'spwComponentKind', snapshot.kind);
+  if (!isInsideShellChrome(el)) writer(el, 'spwComponentKind', snapshot.kind);
   writer(el, 'spwComponentAddress', snapshot.componentAddress);
   writer(el, 'spwComponentGenome', snapshot.componentGenome);
   writer(el, 'spwSemanticOwner', snapshot.semanticOwner);
@@ -773,7 +770,6 @@ function applySemanticSnapshot(el, snapshot, options = {}) {
   if (snapshot.input) writer(el, 'spwInput', snapshot.input);
   if (snapshot.operation) writer(el, 'spwOperation', snapshot.operation);
   if (snapshot.returnValue) writer(el, 'spwReturn', snapshot.returnValue);
-  if (snapshot.tone) writer(el, 'spwTone', snapshot.tone);
   if (snapshot.signature) writer(el, 'spwSignature', snapshot.signature);
   if (snapshot.semanticBrace?.expression) writer(el, 'spwSemanticExpression', snapshot.semanticBrace.expression);
   if (snapshot.semanticBrace?.key) writer(el, 'spwSemanticKey', snapshot.semanticBrace.key);
@@ -1089,9 +1085,12 @@ export function initSpwComponentSemantics(options = {}) {
   };
 }
 
+export function unmountComponentSemantics() {}
+
 export {
   applySemanticSnapshot,
   collectSemanticTargets,
   getSemanticRegistry,
-  snapshotComponentSemantics
+  snapshotComponentSemantics,
+  unmountComponentSemantics as unmount
 };

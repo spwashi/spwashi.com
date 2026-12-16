@@ -1,0 +1,22 @@
+#>asset_metadata
+#:layer #!materials
+
+^"spirit"{
+  whimsy_name: "material-plum-diffusion-study"
+  description: "Translucent plum and moss ink drifting over warm, fibrous paper."
+  visual_qualities: "soft overlapping ink, paper grain, plum, moss, peach"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "responsive style reference specimen"
+  dimensions: { width: 512, height: 512 }
+  formats_available: ["webp"]
+  alt_text: "Plum and moss ink layers drifting across warm peach paper."
+}
+
+^"provenance"{
+  maker: "OpenAI image generation"
+  reference: "Midjourney ink bloom study from midjourney_session.zip, 562e48cd-f708-4338-b4f4-f99a8c7941af_0"
+  note: "A new interpretation, not a scan or a seamless tile."
+}

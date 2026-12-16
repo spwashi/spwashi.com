@@ -6,6 +6,7 @@
 #:audit #!build #!performance
 #:operation #!audit
 #:fixity #!tending
+#:layer #!pragmatics
 
 @index: ~"./index.spw"
 @package: ~"../../../package.json"
@@ -17,14 +18,17 @@
 ^"pipeline"{
   graph = #[
     `typecheck — tsc --noEmit + tsconfig.scripts + tsconfig.runtime`,
+    `build:compile — root noEmit + scripts emit + runtime emit; each project checked once`,
     `build:tools — tsc -p tsconfig.scripts.json → scripts/typed/`,
     `build:runtime — tsc -p tsconfig.runtime.json + fix-typed-imports`,
     `build:css — css-build.mjs route/behavior bundles + behavior-scopes`,
     `build:site — build.mjs → dist/ static deploy`,
-    `check:local — typecheck + tools + runtime + css + check-site + check-generated (no npm audit)`
+    `check:local — build:compile + css + check-site + check-generated + component/module contracts (no npm audit)`
   ][reg=set]
   deploy = `.github/workflows/deploy.yml runs npm run build → dist/ GitHub Pages`
   no_runtime_npm_deps = `devDependencies only: typescript, vite, postcss, @types/node — good for payload`
+  invoke = `package.json scripts call node node_modules/typescript/bin/tsc, same as scripts/build-compile.mjs. PATH tsc in this environment is a stub that exits 0 without compiling.`
+  worktree = `A new worktree has no node_modules. npm ci --ignore-scripts before build:tools / dev. Committed scripts/typed/ lets css-build --from-change run without a tsc pass.`
 }[reg=facet]
 
 ^"sample_timings_2026_07_10"{
@@ -64,19 +68,92 @@
   check_local = `Right default for non-dep patches — no registry audit`
   check_full = `Includes npm audit — network; use before dep landings only`
   plans_index = `plans:index:check mechanical; cheap vs typecheck`
+  ci_2026_09_22 = `deploy and validate run Node 22 and restore .tmp/tsc (stamps + tsbuildinfo; a stale entry misses its hash and runs). nightly.yml: smoke:nav on five routes plus plans:index:check and spw:integrity with the submodule, never blocking a deploy`
+  ci_2026_09_28 = `validate and nightly browser jobs now call smoke:nav:ci: Chrome, runtime settlement, console, and horizontal overflow are required. Failed cells print named reasons; CI uses the compact route table instead of the full probe JSON. CI checks a cold first route and uses the normal settle budget.`
   direction = #[
-    `CI: cache tsc incremental / node_modules; shard typecheck if wall grows`,
+    `CI: cache tsc incremental / node_modules; shard typecheck if wall grows — tsc cache landed 2026-09-22`,
     `Local: prefer npm run build:runtime or build:css alone when scope is known`,
     `Do not require full build:site for pure .spw contract caches`
   ][reg=set]
+}[reg=facet]
+
+^"testing_smells_2026_09_28"{
+  sample = `One local check:local: check-site 26.83s, runtime bindings 24.07s, module suite 19.43s (474 passing tests). Compile passes were cached except public-sources at 3.30s. The gate failed check-generated because another session had an uncommitted core CSS bundle; its source patch was outside this slice.`
+  weak_gate = `PR and nightly jobs invoked the permissive smoke:nav command. Without Chrome it could pass an HTTP shell probe; without strict flags it could pass before runtime ready or with console errors and horizontal overflow.`
+  output_smell = `smoke:nav:ci used --json, which emitted a large nested browser probe into CI logs even for one passing route. The compact route table and named failure reasons carry the actionable result.`
+  timing_smell = `The workflow forced --settle-ms 4000 and the CI script warmed the first route. Strict local PR smoke then failed /topics/software/ as runtime-unsettled at 10.8s. CI now tests the cold route without a spare navigation and allows the normal settle budget.`
+  brittle_contract = `The composite build test in infrastructure-contracts.test.mjs asserts exact package script strings and source substrings. It protects wiring but does not prove that a changed source causes the right rebuild; prefer a behavioral invalidation probe if this area changes again.`
+  named_patch = `Strict browser smoke CI and failure reasons; no new package, plan index, or runtime dependency.`
+}[reg=facet]
+
+^"css_inspection_context_2026_09_28"{
+  baseline = `check:css took 10.89s in one local sample. It built 3 stylesheet sources and 33 bundles, then checked those same 3 and 33 outputs; the build could hide stale generated CSS before inspection saw it.`
+  align = `build:css remains the explicit output writer. build:css:check selects only the cached build:tools pass and checks CSS outputs once with strict budgets; check:css composes that check with CSS contracts and the custom-property audit. Sitewide generated-output hygiene remains in check:local.`
+  local_gate = `check:local now checks CSS outputs on every run. A source-input stamp plus core.css sentinel could miss a stale or absent route bundle; the full check costs about 0.7s on the sampled warm tree.`
+  deploy = `Deploy keeps source validation before build:site:run; the latter writes dist/ and checks the rendered PWA contract. CSS output freshness belongs to inspection, while the publish builder copies verified artifacts.`
+  timing_limit = `Post-change check:css samples took 13.06s and 20.43s while other sessions used the shared tree. The structural change removes one CSS pass and a warm tools compilation; these wall samples do not establish a speedup.`
+}[reg=facet]
+
+^"check_site_infrastructure_2026_07"{
+  landed_at = `2026-07-12`
+  syntax = `runSyntaxChecks uses a bounded worker pool (default min(8, availableParallelism)) and preserves deterministic failure order; check-site prints phase boundaries before long work`
+  sample = `276 syntax targets · concurrency 8 · full check-site wall 34.72s on the local developer machine; directional, not an SLO`
+  manifest_cache = `check-site remains read-only while comparing the ignored cache to the live semantic manifest; generatedAt + repoRoot are volatile, stale/invalid caches fail with npm run manifest guidance, absent caches warn`
+  local_capture_boundary = `design/components/captures is local review evidence, excluded from build copy, route validation, recursive authored-HTML inventories, and check:watch triggers`
+  watch = `check:watch defaults to check:local; check:watch:full opts into the network-backed audit path`
+  watch_2026_09_22 = `one recursive fs.watch on darwin/win32 (per-directory fallback elsewhere); ignores .tmp, .claude, .spw/gen, public/js/typed, scripts/typed so the gate's own emit and stamps cannot retrigger it; 1000 ms debounce (SPW_CHECK_WATCH_DELAY_MS); check:local spawned as node, not through npm`
+  validation = #[
+    `npm run build:tools`,
+    `node --test scripts/tests/infrastructure-contracts.test.mjs`,
+    `npm run manifest`,
+    `node scripts/typed/check-site.mjs`
+  ][reg=set]
+  cost_class = `working_memory_pressure`
+}[reg=facet]
+
+^"composite_build_dedup_2026_07_13"{
+  question = `Can deploy and local-check pipelines preserve the exhaustive TypeScript contract without compiling emitted projects twice?`
+  hypothesis = `The emitting scripts/runtime builds already typecheck their projects, so composite pipelines only need a separate root noEmit pass.`
+  implementation = `build:compile = typecheck:root + build:tools + build:runtime; build/check call direct CSS and site leaves; standalone typecheck/build:css/build:site remain exhaustive convenience commands`
+  structural_delta = `full build tsc processes 6 → 3 (scripts 3→1, runtime 2→1, root stays 1); check:local tsc processes 5 → 3`
+  paired_warm_sample = `legacy pre-site chain 8.595s → deduplicated pre-site chain 7.045s on one local warm sample (17.9%); directional, not an SLO`
+  harness = `bench:build now samples non-overlapping typecheck:root, tools emit, runtime emit, and CSS leaf stages; one 2026-07-13 sample 7.097s`
+  invariant = `npm run typecheck still performs all three noEmit checks when an explicit no-output typecheck is requested`
+  proof = #[
+    `scripts/tests/infrastructure-contracts.test.mjs build graph contract`,
+    `npm run build:compile`,
+    `npm run bench:build -- --json`
+  ][reg=set]
+  cost_class = `premature_commitment`
+}[reg=facet]
+
+^"catalog_linear_scan_2026_07_13"{
+  question = `Why did a three-file design catalog output consume nearly the whole publish build?`
+  evidence = `baseline direct catalog run: 290.92s real / 243.22s user; lineOf rescanned each file from byte zero for every CSS/HTML/JS/.spw match`
+  hypothesis = `One newline-start index per source makes line lookup logarithmic per match instead of rescanning source prefixes.`
+  implementation = `createLineLocator indexes newlines once; dist-vite and public/css/bundles generated copies are excluded from authored-source discovery`
+  after = `linear full-tree control 5.724s; authored-source standalone samples 2.306s / 1.791s / 1.897s, median 1.897s (99.35% below the 290.92s baseline); directional, not an SLO`
+  full_publish_leaf = `npm run build:site:run completed in 5.911s end-to-end / 5.253s internal for 1,019 output files, versus the prior 281.75s directional sample`
+  full_pipeline_sample = `bench:build:full completed the non-overlapping root/tools/runtime/css/site graph in 16.391s; the prior audit stage samples sum to ~306.62s (94.65% directional reduction across different warm states)`
+  payload = `catalog.json 25,568,257 B → 11,356,884 B after generated-copy exclusion; tokens unchanged at 2,508; 11 stale generated-only attribute names left the census`
+  inspect = `SOURCE_DATE_EPOCH=0 node scripts/generate-design-catalog.mjs --out /tmp/spw-catalog --quiet`
+  proof = #[
+    `line-locator + generated-path contracts in scripts/tests/infrastructure-contracts.test.mjs`,
+    `no dist-vite CSS/JS consumers in authored catalog`,
+    `no public/css/bundles files in catalog cssFiles`,
+    `npm run build:site:run`,
+    `npm run bench:build:full -- --json`
+  ][reg=set]
+  cost_class = `working_memory_pressure`
 }[reg=facet]
 
 ^"seams"{
   .{
     id = `triple-typecheck`
     cost_class = `premature_commitment`
-    seam = `typecheck runs three tsc projects serially on every check:local`
-    direction = `Document which project a patch needs; optional composite project references if TS graph allows`
+    seam = `composite pipelines rechecked scripts/runtime with noEmit before compiling the same projects for output`
+    direction = `build:compile owns one root check plus one emitting check per scripts/runtime project; explicit typecheck remains exhaustive`
+    landed = `2026-07-13 package scripts + non-overlapping benchmark graph + infrastructure contract`
   }
   .{
     id = `css-bundle-fanout`
@@ -95,7 +172,8 @@
     id = `design-catalog-in-build`
     cost_class = `premature_commitment`
     seam = `build:site regenerates full design catalog every deploy (~catalog scan of whole tree); sample dominated build:site wall (~277s of ~282s reported in log as write window)`
-    direction = `Keep catalog on publish; for local HTML/JS iteration use build:runtime/css only; consider catalog --check or cached skip when inputs unchanged`
+    direction = `Keep catalog on publish; line lookup is indexed once per file and generated dist-vite/CSS bundle copies stay outside authored discovery`
+    landed = `2026-07-13 linear line locator + generated-copy exclusions; baseline 290.92s → 5.724s full-tree linear control before exclusions`
   }
   .{
     id = `core-css-bundle-size`
@@ -111,6 +189,47 @@
     direction = `data-spw-stylesheet-mode=scoped sitewide; template rewrites to core+route+behavior bundles; ROUTE_SURFACE_ALIASES.software→topics`
     landed = `2026-07-12 route aliases, orphan CSS ownership, sitewide scoped attribute, css:payload report`
   }
+  .{
+    id = `compile-stamp-and-css-overlap`
+    cost_class = `premature_commitment`
+    seam = `check:local and npm run build waited for all four tsc passes before css-build, and a no-change loop still paid a full typecheck`
+    direction = `Hash authored inputs into .tmp/tsc/*.stamp and skip the pass when the sentinel still exists; start css-build as soon as build:tools is green. --force or SPW_TSC_FORCE=1 ignores stamps.`
+    landed = `2026-09-17 build-compile.mjs stamps + --with-css; check:local and package.json build consume it`
+    sample = `warm miss 12.47s compile+css; warm cache 1.83s; deleting typecheck:root.stamp rebuilt only that pass`
+  }
+  .{
+    id = `pre-push-bindings-and-tests`
+    cost_class = `premature_commitment`
+    seam = `pre-push check:local waited on check-runtime-bindings (~43s createProgram ignoring tsconfig.public incremental) and test:modules (~32s), including an 840ms real sleep in feature-discovery`
+    direction = `createIncrementalProgram + .tmp/tsc/runtime-bindings.stamp; mock timers for ATTENTION_SETTLE_DWELL_MS`
+    landed = `2026-09-17 bindings collector incremental; check-runtime-bindings.mjs stamp; engagement-features.test.mjs ticks instead of sleeping`
+    sample = `bindings miss 54s → stamp 2.67s; settle test 908ms → 11ms; check:local wall was max(bindings, tests, check-site)`
+  }
+  .{
+    id = `module-suite-reruns-unchanged-tree`
+    cost_class = `premature_commitment`
+    seam = `test:modules was the check:local long pole (18s alone, 85s CPU); run serially most of ~45s is one Node boot per file plus the public-import hooks worker, so a pre-push after a green check:local paid it twice`
+    direction = `path → git blob id fingerprint of the tree as it sits on disk (scripts/lib/tree-fingerprint.mjs); run-module-tests --cached skips when it matches the last green run; staging or committing unchanged content keeps the key. --force or SPW_TEST_FORCE=1 runs; CI has no stamp`
+    refused = `--experimental-test-isolation=none cancels every test: files share timers and DOM globals and rolldown's exit hooks end the shared loop`
+    landed = `2026-09-22 735b31cf`
+    sample = `repeat check:local over an unchanged tree: test:modules 12.7s → 0.9s`
+  }
+  .{
+    id = `sitemap-catalog-serial-in-build`
+    cost_class = `premature_commitment`
+    seam = `build ran generate-sitemap (2.2s) and generate-design-catalog (3.8s) as blocking spawnSync before the JS bundle, though neither writes what the bundle, minify, or CSS strip passes touch`
+    direction = `runNodeScript spawns and buffers; both start after copy and settle before the first pass that rewrites every .html (boot modulepreload, then fingerprints)`
+    landed = `2026-09-22 e1e46c35`
+    sample = `copy-end → preload-inject 17.5s → 9.7s and 55.0s → 8.6s in two back-to-back pairs at load 23–60; outputs identical but for the catalog generatedAt`
+  }
+  .{
+    id = `selector-audit-reparse`
+    cost_class = `working_memory_pressure`
+    seam = `audit:module-selectors, the first sensor AGENTS names, re-parsed the right-hand compound inside a left × right loop (parseCompound 8.6s self time)`
+    direction = `compound parse cache; each combinator step filters the right side once against a set of left indexes; previous siblings derived once per element list`
+    landed = `2026-09-22 a040dda8`
+    sample = `11.7s → 2.3s; text report byte-identical`
+  }
 }[reg=set]
 
 ^"defaults"{
@@ -119,7 +238,10 @@
     `JS runtime modules: node --check + check:runtime; build:runtime if typed outputs`,
     `CSS: build:css or check:css; avoid full typecheck if only CSS`,
     `Deps: full check including audit`,
-    `Sample stage walls: npm run bench:build (skip site) or bench:build:full`,
+    `Sample non-overlapping stage walls: npm run bench:build (skip site) or bench:build:full`,
+    `Repeat compile+css: node scripts/build-compile.mjs --with-css (stamps under .tmp/tsc; --force to ignore)`,
+    `Repeat gate: check:local skips test:modules on an unchanged tree (.tmp/stage-stamps); check:local --force runs every stage`,
+    `Slow sensors: spw:integrity is ~80s of workbench parse (.spw/workbench-report.spw#parse_cost); CI runs it nightly, so run it locally only when citations moved`,
     `Headless route smoke: npm run smoke:nav · with layout/debugQa: npm run smoke:nav:qa`,
     `CSS agent loop: npm run build:css:fast or build:css -- --only home,settings --skip-core --bundles-only`,
     `CSS single file: npm run build:css:run -- --bundles-only --from-change public/css/routes/surfaces/home.css`,
@@ -151,7 +273,7 @@
 
 ^"bench_and_nav_scripts"{
   at = `2026-07-12`
-  build_performance = `scripts/build-performance.mjs — wall times per npm stage; --skip-site default via bench:build; --json for agents`
+  build_performance = `scripts/build-performance.mjs — non-overlapping build leaf wall times; --skip-site default via bench:build; --json for agents; directional single samples, not SLOs`
   harness = `scripts/lib/chrome-headless-harness.mjs — shared Chrome CDP, dev-server spawn, viewport emulation, settle probes`
   headless_nav = `scripts/headless-nav.mjs — route smoke; --require-settled --retries; free port`
   perf_matrix = `scripts/perf-matrix.mjs — pages × viewports; wall/boot/immediate/mainW/horizontal overflow; --warm --quick --json --csv --out --fail-on-overflow-x`

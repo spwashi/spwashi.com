@@ -1,0 +1,25 @@
+#>lndr_portable_holiday_practice_2026_12
+#:cache #!character #!holiday #!linguistics #!factshift
+operation = "prime"
+fixity = "experimental"
+
+@character: ~"../../play/rpg-wednesday/index.html#rpgw-character"
+@voice: ~"./speech-bubble-voices-2026-09.spw"
+@images: ~"./image-review-2026-09.spw"
+@factshift: ~"./factshift-document-ia-2026-12.spw"
+
+^"practice"{
+  source = `Creator's invitation: develop 'l'n'd'r as a portable holiday spirit, instantiable across the land, whose linguistic practice can inform factshift.center.`
+  continuity = `The existing character studies speech-bubble physics and how claimed spells reverberate in body, speech and action. The clay body and concern for stabilization and care are already named on the character page.`
+  proposal = `A visit is a practice rather than a fixed location: notice a phrase, hold a possibility, ask what changes when a mark or boundary moves, and leave a trace that another person may revisit.`
+  expression = `?phrase[visit]{hold.turn.return}<place>`
+  portability = `A host may offer its own material and scale: a line in spw.quest, a spatial expression in factshift.center, a room in lore.land, or a shared table. Each host keeps its own actions and the person's control of memory.`
+  factshift = `Try the practice as an optional story built from live expressions: compare foo, foo;, foo, and foo~; point to the changed boundary or relation, let the reader make the next turn, and allow a return to the prior frame. Do not claim a runtime meaning the reader cannot show.`
+  inheritance = `Creator's direction: a flexible avatar channels development wisdom across the ecosystem into factshift.center as speech-bubble magic. A bubble can carry a question, a demonstrated move, or a source to revisit; its host and evidence travel with the lesson rather than becoming an unquestioned rule.`
+  example = `A texture.website material line can arrive from a named composition; the bubble invites a change to one boundary; spw.quest can inspect the line; factshift can show the resulting relation. Compare what each host actually accepts and keep the return path visible.`
+  maturity = `Separate a creator-authored principle from a measured behavior, a proposed interpretation, and an open question. A future avatar may adapt to the host and the current expression without inventing an authoritative character voice.`
+  cadence = `RPG Wednesday recurs each Wednesday. A table can try one linguistic question and leave a revisitable trace; the practice can travel between gatherings without assuming a particular session took place.`
+  care = `Read and compare before running an effect; say what is held and what a gesture changes. A holiday visit should be easy to enter and leave without silently keeping or clearing someone's work.`
+  boundary = `This is a design hypothesis, not new character canon. The creator owns the character's voice, appearance, holiday specifics and redesign; avoid assigning them from this note.`
+  probe = `Can a visitor make one punctuation change, see the actual difference, return to the earlier expression, and describe what the visit made possible?`
+}[reg=facet]

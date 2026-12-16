@@ -6,33 +6,47 @@
 #>hypermedia_2d
 #:convention #!hypermedia #!layout #!spells
 #:layer #!semantics
+#:operation #!align
+#:fixity #!stable
 
 @site_semantics: ~"./site-semantics.spw"
 @dimension_vocabulary: ~"./dimension-vocabulary.spw"
 @sigil_identifier: ~"./sigil-identifier-contract.spw"
-@spells_js: ~"../../public/js/runtime/spells.js"
+@spells_js: ~"../../public/js/runtime/memory/spells.js"
 @layout_css: ~"../../public/css/shell/layout.css"
 @workbench_runtime: ~"../_workbench/docs/runtime/spw/runtime-foundation.spw"
 @viewing_reason: ~"./viewing-reason.spw"
+@scenes: ~"../scenes/index.spw"
 
 ^"axes"{
   vertical: .{
     html: #[`main > section`, `main > .site-frame`, `main > article`][reg=set]
-    tokens: #[`--page-section-gap`, `--page-stack-gap`, `--spw-real-estate-block`][reg=set]
+    tokens: #[`--page-section-gap`, `--page-stack-gap`, `--spw-real-estate-block`, `--spw-real-estate-section`][reg=set]
     spw: "succession and region profiling — Y-axis narrative depth"
   }
 
-  horizontal: .{
+  horizontal_frame: .{
+    html: #[`main`, `.site-footer__inner`, `[data-spw-page-role="content"]`][reg=set]
+    tokens: #[`--page-width-*`, `--spw-shell-frame-cap`, `--spw-shell-frame-max`, `--spw-real-estate-frame`][reg=set]
+    unit: `rem`
+    spw: "page column cap — X-axis frame, not prose"
+  }
+
+  horizontal_measure: .{
     html: #[`p`, `.frame-copy`, `.prose`, `[data-reading-region]`][reg=set]
-    tokens: #[`--measure-reading`, `--measure-panel`, `--spw-real-estate-inline`, `--spw-pack-measure-active`][reg=set]
-    spw: "measure and packing tiers — X-axis reading width"
+    tokens: #[`--measure-reading`, `--measure-panel`, `--spw-layout-measure`, `--spw-real-estate-inline`, `--spw-pack-measure-active`][reg=set]
+    unit: `ch`
+    spw: "prose line length inside the frame — packing tiers modulate this"
   }
 
   edges: .{
     html: #[`a[href]`, `[data-spw-interaction-contract]`, `[data-spw-deep-link]`][reg=set]
     spells: "route + hash + settings checkpoint — hypermedia extensions"
     sigil_vs_id: "sigil labels the edge grammar; identifier names the anchor node"
+    copy_unit: "A data-spw-copy-unit on a host with an id is a hypermedia localization key (route + hash), not only a spreadsheet row. See copy-accessor.spw#authoring and ../caches/copy-hypermedia-key-2026-09.spw#hk-001."
   }
+
+  @page_frame_sizing: ~"./page-frame-sizing.spw"
 }
 
 ^"hydration_passes"{
@@ -74,7 +88,7 @@
 }
 
 ^"variant_selection"{
-  module: "public/js/runtime/variant-selection.js"
+  module: "public/js/runtime/regions/variant-selection.js"
   hosts: #[`.site-frame`, `.frame-card`, `[data-spw-feature]`, `[data-spw-semantic-variant]`, `[data-spw-content-variant]`][reg=set]
   attrs: #[`data-spw-variant-selected`, `data-spw-component-variant-active`, `data-spw-query-variant`][reg=set]
   query: "?variant=<mode-panel|semantic-variant> primes mode-switch and raises --spw-variant-selection-weight"
@@ -127,6 +141,8 @@
   interaction: "mode-switch lanes per bed; screenshot stage as proof artifact"
   scene_interaction: "scene-interaction.js — lane radiogroup, image lens coupling, localStorage memory strip per mode panel"
   attrs: #[`data-spw-scene-interactive`, `data-spw-scene-lane`, `data-spw-scene-lane-bind`, `data-spw-scene-focus-lane`][reg=set]
+  minds_module = "Site-local .spw/scenes — dialects, ToM scripts, beat rungs, and $ output substrate. Lanes stay attrs; minds stay in the module."
+  @scenes: @scenes
 }
 
 ^"effect_interpretation"{

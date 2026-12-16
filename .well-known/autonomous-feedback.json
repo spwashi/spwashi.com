@@ -1,0 +1,308 @@
+{
+  "schema": "autonomous-feedback.client.v0",
+  "host": "spwashi.com",
+  "name": "Spwashi",
+  "title": "What happened on the site?",
+  "about": "site",
+  "intro": "A note about using this site. What was hard to find, what broke, and what worked.",
+  "thanks": "Thank you. I read these, and they shape what I make next.",
+  "routes": [
+    {
+      "name": "Home",
+      "path": "/"
+    },
+    {
+      "name": "Contact",
+      "path": "/contact/"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "start",
+      "name": "Getting started",
+      "paths": [
+        "/",
+        "/about",
+        "/now",
+        "/contact"
+      ],
+      "prompt": "What were you hoping to find on the site?",
+      "example": "I came from a video and could not tell where the recipes were.",
+      "kinds": [
+        "confusing",
+        "missing",
+        "question",
+        "appreciation"
+      ],
+      "asks": [
+        "How did you get here?"
+      ],
+      "threads": [
+        {
+          "id": "where-to-start",
+          "name": "Not sure where to start",
+          "kind": "confusing"
+        },
+        {
+          "id": "looking-for",
+          "name": "Looking for something specific",
+          "kind": "missing"
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "name": "Topics and guides",
+      "paths": [
+        "/topics"
+      ],
+      "prompt": "What got in the way of using this page?",
+      "example": "I could not tell which section I was in, or how to get back.",
+      "kinds": [
+        "confusing",
+        "wrong",
+        "missing",
+        "appreciation"
+      ],
+      "asks": [
+        "Which page were you on?",
+        "What were you trying to do?"
+      ],
+      "threads": [
+        {
+          "id": "lost-me",
+          "name": "This page lost me",
+          "kind": "confusing"
+        },
+        {
+          "id": "wrong",
+          "name": "Something on this page is wrong",
+          "kind": "wrong"
+        },
+        {
+          "id": "more",
+          "name": "I could not find the next part",
+          "kind": "missing"
+        },
+        {
+          "id": "helped",
+          "name": "This page was easy to use",
+          "kind": "appreciation"
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "name": "Components and design",
+      "paths": [
+        "/design"
+      ],
+      "prompt": "Which part of the page, and what happened?",
+      "example": "The card grid overlaps on an iPhone SE in landscape.",
+      "kinds": [
+        "broken",
+        "confusing",
+        "question",
+        "appreciation"
+      ],
+      "asks": [
+        "Which browser and device?",
+        "What were you building?"
+      ],
+      "threads": [
+        {
+          "id": "broken-here",
+          "name": "Looks broken on my device",
+          "kind": "broken"
+        },
+        {
+          "id": "reuse",
+          "name": "Can I use this in my project?",
+          "kind": "question"
+        }
+      ]
+    },
+    {
+      "id": "spw",
+      "name": "Spw",
+      "paths": [
+        "/topics/software/spw",
+        "/tools/spw-parser"
+      ],
+      "prompt": "What were you trying to do on this page?",
+      "example": "I could not tell which example the page was showing.",
+      "kinds": [
+        "confusing",
+        "broken",
+        "question",
+        "appreciation"
+      ],
+      "asks": [
+        "What were you trying to do?"
+      ],
+      "threads": [
+        {
+          "id": "operator",
+          "name": "I could not tell what this page was saying",
+          "kind": "confusing"
+        },
+        {
+          "id": "parser",
+          "name": "The tool on this page did something unexpected",
+          "kind": "broken"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "name": "Recipes",
+      "paths": [
+        "/recipes"
+      ],
+      "prompt": "What got in the way of using this page?",
+      "example": "I could not tell which amount went with which step.",
+      "kinds": [
+        "wrong",
+        "missing",
+        "question",
+        "appreciation"
+      ],
+      "asks": [
+        "Which page were you on?",
+        "What were you trying to do?"
+      ],
+      "threads": [
+        {
+          "id": "amounts",
+          "name": "An amount or a step on the page looked wrong",
+          "kind": "wrong"
+        },
+        {
+          "id": "substitution",
+          "name": "I could not find what I needed on the page",
+          "kind": "missing"
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "name": "RPG Wednesday",
+      "paths": [
+        "/play",
+        "/rpg"
+      ],
+      "prompt": "What got in the way of using this page?",
+      "example": "I could not tell which Wednesday the next session was.",
+      "kinds": [
+        "question",
+        "broken",
+        "missing",
+        "appreciation"
+      ],
+      "asks": [
+        "What were you trying to do?"
+      ],
+      "threads": [
+        {
+          "id": "join",
+          "name": "How do I join a session?",
+          "kind": "question"
+        },
+        {
+          "id": "tool",
+          "name": "A tool did not work at the table",
+          "kind": "broken"
+        }
+      ]
+    },
+    {
+      "id": "folios",
+      "name": "Folios",
+      "paths": [
+        "/design/folios"
+      ],
+      "prompt": "What happened when you tried to use this page?",
+      "example": "I sent the card and could not tell what would happen next.",
+      "kinds": [
+        "question",
+        "broken",
+        "confusing",
+        "appreciation"
+      ],
+      "asks": [
+        "Which page were you on?",
+        "What did you expect the page to do next?"
+      ],
+      "threads": [
+        {
+          "id": "order-by-card",
+          "name": "Ordering is by card, not checkout",
+          "kind": "question",
+          "stance": "On purpose for now: each order starts as a conversation from the card you send. Payment is settled in the reply.",
+          "link": "/design/folios/#folio-request"
+        },
+        {
+          "id": "which-folio",
+          "name": "I could not tell which folio this page was",
+          "kind": "confusing"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Services",
+      "paths": [
+        "/services"
+      ],
+      "prompt": "What were you looking for, and what did the page not answer?",
+      "example": "I could not tell whether a small site fits the creator lane.",
+      "kinds": [
+        "question",
+        "confusing",
+        "missing"
+      ],
+      "asks": [
+        "What are you hoping to make?",
+        "What would help you decide?"
+      ],
+      "threads": [
+        {
+          "id": "pricing",
+          "name": "Pricing was not clear",
+          "kind": "confusing"
+        },
+        {
+          "id": "work-together",
+          "name": "I would like to work together",
+          "kind": "question"
+        }
+      ]
+    }
+  ],
+  "kinds": [
+    "broken",
+    "confusing",
+    "missing",
+    "wrong",
+    "question",
+    "appreciation"
+  ],
+  "labels": {
+    "broken": {
+      "prompt": "What failed, and which page you were on."
+    }
+  },
+  "contact": {
+    "bluesky": "spwashi.com",
+    "x": "spwashi"
+  },
+  "from": "optional",
+  "theme": {
+    "mode": "light",
+    "background": "#eee9dd",
+    "text": "#0e1214",
+    "accent": "#158484",
+    "corners": "round",
+    "font": "serif"
+  }
+}

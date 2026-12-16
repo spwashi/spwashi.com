@@ -13,6 +13,10 @@
    ========================================================================== */
 
 :where(body[data-spw-surface="blog"]) {
+  /* Debug / inspection */
+  --spw-debug-layer-owner: "routes";
+  --spw-debug-layer-color: #a67c00;
+
   /* surface identity */
   --blog-measure: 68ch;
   --spw-main-width: 1100px;
@@ -157,7 +161,7 @@
   max-width: 100%;
 }
 
-:where(body[data-spw-surface="blog"]) :is(.frame-note, .blog-transition) {
+:where(body[data-spw-surface="blog"]) :is([data-spw-textual-role="note"], .blog-transition) {
   max-width: var(--blog-measure);
 }
 

@@ -6,9 +6,10 @@
 #>cache_feature_wiring_timing_2026_07
 #:cache #!features #!runtime #!catalog
 #:operation #!cache
-#:fixity #!tending
+#:fixity #!cold
+#:layer #!pragmatics
 
-@module_catalog: ~"../../public/js/runtime/module-catalog.js"
+@module_catalog: ~"../../public/js/runtime/catalog/index.js"
 @runtime_contracts: ~"../../scripts/ts/runtime-contracts.mts"
 @feature_utilization: ~"../conventions/feature-utilization.spw"
 @feature_theatrics: ~"../conventions/feature-partial-theatrics.spw"
@@ -16,7 +17,15 @@
 @progressive_css: ~"../audits/progressive-css-module-scopes-2026-07/index.spw"
 
 operation = "cache"
-fixity = "tending"
+fixity = "cold"
+
+^"archive_status"{
+  operation = "archive"
+  cold_marked_at = `2026-09-08`
+  why = `July catalog/timing judgments landed; live rules now live in the runtime feature-pack contract and its instruments.`
+  successor = #[~"../conventions/feature-utilization.spw", `npm run ecology`, `npm run check:runtime`][reg=set]
+  keep = `Insights explain why MODULE_DEFS timing and wiring look the way they do; read for lineage, not for current rules.`
+}[reg=facet]
 
 ^"insights"{
   insight #fwt-001 {
@@ -59,9 +68,9 @@ fixity = "tending"
 
 ^"timing_arc_families"{
   boot = #[`boot-core`, `boot-feedback`, `boot-shell`, `boot-medium`, `boot-frame`][reg=set]
-  immediate = #[`immediate-grammar`, `immediate-gesture`, `immediate-semantics`, `immediate-orchestration`, `immediate-diagnostics`, `immediate-attention`, `feature-route`, …][reg=set]
-  visible = #[`visible-media`, `visible-lab`, `visible-semantics`, `visible-memory`, …][reg=set]
-  enhance = #[`enhance-collectible`, `enhance-navigator`, `enhance-metacognition`, `enhance-ledger`, …][reg=set]
+  immediate = #[`immediate-grammar`, `immediate-gesture`, `immediate-semantics`, `immediate-orchestration`, `immediate-diagnostics`, `immediate-attention`, `feature-route`, `…`][reg=set]
+  visible = #[`visible-media`, `visible-lab`, `visible-semantics`, `visible-memory`, `…`][reg=set]
+  enhance = #[`enhance-collectible`, `enhance-navigator`, `enhance-metacognition`, `enhance-ledger`, `…`][reg=set]
 }[reg=facet]
 
 ^"follow_up_timing_chunk_updates_2026_07"{
@@ -92,13 +101,24 @@ fixity = "tending"
   pointer = @progressive_css
   claim = `BEHAVIOR_SCOPES grow only for real CSS + wired features (fwt-001); PRESENCE stays JS-only. Core demotions pair with VISIBLE/IDLE reclass and costClass paint_composite / demand_coupled — see progressive-css coordinate_parity.`
   golden = `feature-discovery: IDLE + features + CSS core→behavior (already landed)`
+  paint_composite_2026_07 = `attention-architecture + operators + hydration-passes role-prefix updates; wonder contain on operator/sigil; section-handle cauldron-resonance flourish CSS`
+}[reg=facet]
+
+^"timing_contract_pass_2026_07"{
+  stems = #[`boot`, `immediate`, `feature`, `visible`, `enhance`, `idle`, `settled`, `region`][reg=set]
+  loader = `settled-layer measure + rAF/timeout yield; idle-chunk dataset plan inspect pill`
+  probe = `PERF_PROBE idleChunks + settledLayer; getSpwPerformanceTimings.summary`
+  contracts = `runtime-contracts timingArc stem hygiene + paint_composite+IMMEDIATE role: recommendation + idleChunks rollup`
+  catalog = `attention/operators/hydration/region role topology; layout-assumptions → settled-layout-assumptions`
 }[reg=facet]
 
 validation: #[
   `npm run check:runtime`
   `npm run ecology`
   `node --check public/js/runtime/module-catalog.js`
-  `node --check public/js/runtime/module-catalog-normalize.js`
+  `node --check public/js/runtime/catalog/normalize.js`
   `node --check public/js/runtime/module-updates-contract.js`
-  `node --check public/js/runtime/effect-ledger.js`
+  `node --check public/js/runtime/memory/effect-ledger.js`
+  `node --check public/js/runtime/module-loader.js`
+  `npm run test:headless`
 ][reg=set]

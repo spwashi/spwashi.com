@@ -1,0 +1,113 @@
+{
+  "about": "High-res folio scans open five at a time, one set per ISO week. The folio page links only the latest week's five; scripts/audit-folio-highres.mjs checks the cap and warns when the set goes stale.",
+  "record": ".spw/surfaces/folio-archive/release-2026-09-26.spw",
+  "perWeek": 5,
+  "capBytes": 1048576,
+  "longEdge": 2400,
+  "weeks": [
+    {
+      "week": "2026-W39",
+      "opened": "2026-09-26",
+      "folios": [
+        {
+          "id": "folio-2026-09-26-00",
+          "slug": "operator-curriculum-teal"
+        },
+        {
+          "id": "folio-2026-09-26-09",
+          "slug": "octvember-novel-under-test"
+        },
+        {
+          "id": "folio-2026-09-26-14",
+          "slug": "red-eyes-calendar-test"
+        },
+        {
+          "id": "folio-2026-09-26-20",
+          "slug": "what-kind-of-guy-counts-to-pie"
+        },
+        {
+          "id": "folio-2026-09-26-26",
+          "slug": "lore-land-webcomic-zine"
+        }
+      ]
+    },
+    {
+      "week": "2026-W40",
+      "opened": "2026-09-28",
+      "folios": [
+        {
+          "id": "folio-2026-09-27-07",
+          "slug": "bean-green-tale-lore"
+        },
+        {
+          "id": "folio-2026-09-27-17",
+          "slug": "practice-collaborating-communication"
+        },
+        {
+          "id": "folio-2026-09-27-21",
+          "slug": "factshift-open-source-version-test"
+        },
+        {
+          "id": "folio-2026-09-27-22",
+          "slug": "boon-bane-bone-land-tree"
+        },
+        {
+          "id": "folio-2026-09-27-26",
+          "slug": "shop-logo-vibe-menu-time"
+        }
+      ]
+    },
+    {
+      "week": "2026-W44",
+      "opened": "2026-10-31",
+      "folios": [
+        {
+          "id": "folio-2026-10-20-01",
+          "slug": "dang-literal-boon-land"
+        },
+        {
+          "id": "folio-2026-10-20-06",
+          "slug": "headline-honk-clown-downtown"
+        },
+        {
+          "id": "folio-2026-10-20-08",
+          "slug": "late-night-scene-workshop"
+        },
+        {
+          "id": "folio-2026-10-20-10",
+          "slug": "magenta-wash-pencil-eye"
+        },
+        {
+          "id": "folio-2026-10-20-14",
+          "slug": "concept-topic-structure-quality"
+        }
+      ]
+    },
+    {
+      "week": "2026-W46",
+      "opened": "2026-11-13",
+      "folios": [
+        {
+          "id": "folio-2026-10-18-00",
+          "slug": "spwashi-design-and-development"
+        },
+        {
+          "id": "folio-2026-10-18-01",
+          "slug": "it-is-my-boonhat"
+        },
+        {
+          "id": "folio-2026-10-18-02",
+          "slug": "unary-motions-of-my-brand"
+        },
+        {
+          "id": "folio-2026-10-18-05",
+          "slug": "four-screens-dark-arrow"
+        },
+        {
+          "id": "folio-2026-10-18-06",
+          "slug": "how-water-works-agua"
+        }
+      ]
+    }
+  ]
+}

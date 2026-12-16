@@ -1,0 +1,229 @@
+# Review 2026-11-06 — keep, active. spw.quest is live from the 2026-11-05 deploy; L and M's body turns are on main for the next one, and M2, the walk trail, is the next slice.
+# Plan Index — spw-quest
+#
+# spw.quest is the language's own room: a guide that keeps one note on the device, a shelf of lines found on spwashi.com, cards for the shapes a line takes, and pivots one change away.
+
+#>plan_spw_quest_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>spw_quest[prime]{guide.pivot.build}(worker)<clarity>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #spw_quest
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @expert_rooms, @note_shell_design, @physics_floor }
+ goal = line[authored] ~> { @worker, @pivot, @build_src, @specimens_src }[no_js_ok] <clarity>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = line[any_slot_order] ~> @pivot[one_change] ~> @build_src & ~!(slot_loss)
+ concepts = { guide & note, specimen_shelf, construct_cards, single_slot_pivot, preserved_slot_order, dated_parser_release }
+ surfaces = { @worker, @pivot, @build_src, @specimens_src, @index, @chrome_headless_harness }
+ fixity = #!tending
+}[reg=facet]
+
+^"quest_algebra"{
+ ~#with: @worker @pivot @compound
+ slot_invariant = { <concept>, (scene), [mode], {definition} } ~> any_order & lossless_roundtrip
+ pivot_step = line[N] ~> single_slot_edit ~> line[next] & (preview ~> jump)
+ static_first = { @worker; @specimens_src } ~> scripts_off_reading & progressive_enhance
+}[reg=facet]
+
+^"measurements"{
+ %route_expressions {
+  kind = "objective"
+  source = "wonder_spw_quest_slot_order (~#hypothesis)"
+  value = 986
+  unit = "route expressions"
+ }
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@expert_rooms: ~"./expert-rooms.spw"
+@wip: ~"./wip.spw"
+@worker: ~"../../../workers/spw-quest/src/index.js"
+@pivot: ~"../../../workers/spw-quest/src/pivot.js"
+@chrome_headless_harness: ~"../../../scripts/lib/chrome-headless-harness.mjs"
+@index: ~"../../../about/domains/spw.quest/index.html"
+@compound: ~"../../../.spw/conventions/compound-expressions.spw"
+@note_shell_design: ~"./note-shell-design.md"
+@physics_floor: ~"./physics-floor.md"
+@build_src: ~"../../../workers/spw-quest/src/build.js"
+@specimens_src: ~"../../../workers/spw-quest/src/specimens.js"
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+ worker = @worker
+ pivot = @pivot
+ chrome_headless_harness = @chrome_headless_harness
+ index = @index
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #ecosystem_architecture
+ replaces = #spw_architecture_ecology
+ coordinates = { S3_reader_bundle, S4_query_instrument }
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-spw_quest-001"
+ layer = "pragmatic"
+ expression = { @specimens_src, @pivot, @build_src } ~> lossless_slots & scripts_off_reading
+ hypothesis = "Every spw.quest room renders a line server-side without scripts and carries lines across /specimens, /pivot, and /build preserving all slots and order."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = @worker
+ probe_ref = "npm run check:workers && node --import ./scripts/tests/register-public-imports.mjs workers/spw-quest/carry-specimens.mjs --check"
+ falsification = "Pivoting ?line=beans<food>(kitchen)[mode]{stew} drops scene or concept, or a room returns no reading with scripts off."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ scripts_off = all_rooms ~> reading[scripts_off] & progressive_typing
+ slot_symmetry = slot_carry ~> preserved_slots & author_order
+ deploy_gate = deploy[worker] ~> creator_only & ~!(agent_deploy)
+}[reg=facet]
+
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=spw-quest --check" }
+ !run{ "npm run check:workers" }
+ !run{ "npm run spw:doctor" }
+}[reg=facet]
+
+#>wonder_spw_quest_published_cli
+?["Should Spw be runnable without a git submodule, through a published CLI, or is the mounted workbench the point?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan
+  ~#taste: "A first reward in seconds earns the minutes an install costs; a mount that keeps its revision honest earns the trust a package can lose."
+  ~#tension: "Publishing spw-cli makes npx init possible and moves a release cadence into the workbench; keeping the submodule keeps one pinned, reviewed revision per consumer."
+  ~#expect: "All four packages say private: true, so npx init cannot exist yet and slice C can only reorder /install."
+  ~#unblocks: "slice C, and whether /install leads with one command"
+  ~#probe(run)
+  !probe{ "rg -n '\"private\"' .spw/_workbench/packages/spw-cli/package.json .spw/_workbench/packages/spw-lsp/package.json .spw/_workbench/packages/spw-runtime/package.json .spw/_workbench/packages/spw-seed/package.json" }
+  $%[cli.published, mount.only, cli.beside_mount]
+}
+
+#>wonder_spw_quest_public_plan
+?["Should spw.quest show what is next for Spw in public at /plan, or keep plans in the repository only?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @worker
+  ~#taste: "An agent can already be sent to spw.quest/init; a public plan lets the same sentence send it to review what comes next."
+  ~#tension: "A public plan is a promise readers can hold the site to; a private one moves without witnesses."
+  ~#hypothesis: "Slice H offers a middle way: a count of open questions says the language is alive without publishing what they are."
+  ~#expect: "No /plan route in the worker; the only public record of what changes is the parser release index at /parser/index.json."
+  ~#unblocks: "slice E, and the count H's strip would carry"
+  ~#probe(run)
+  !probe{ "rg -n '\"/plan' workers/spw-quest/src/index.js" }
+  $%[plan.public, plan.repo_only, plan.count_only]
+}
+
+#>wonder_spw_quest_look
+?["Should spw.quest keep its own dark spiral identity, or borrow spwashi.com's paper material?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @plan
+  ~#taste: "The spiral is the creator's own figure for a thought; the material around it decides whether it reads as a sibling site or a separate room."
+  ~#tension: "A shared material ties the ecosystem together; a distinct one lets the language stand apart from any one site."
+  ~#expect: "No spiral in the worker's source, and color-scheme set only by the paper and panel styles the peer kit feeds."
+  ~#answer(2026-11-06): "material.paper. Landed code settled it: 38f45e6e, committed at the creator's word, dressed every page in the site's paper material and took the spiral out; 5cad3133 carries the site's tokens and faces through the peer kit; the creator deployed it on 2026-11-05. The finer look, slice D, stays the creator's phone review."
+  ~#probe(run)
+  !probe{ "rg -n 'spiral|color-scheme' workers/spw-quest/src" }
+  $%[material.own_dark, material.paper]
+}
+
+#>wonder_spw_quest_motion
+?["Should how Spw is developing read as a feed of changes, or as the same specimen read by two releases?"]{
+  ~#with: @plan
+  ~#taste: "A change a reader can open on a line they already know teaches more than a subject line about it."
+  ~#hypothesis: "Two releases reading one specimen show the language moving as ground and an edge; a feed of commit subjects says that something moved without showing what."
+  ~#tension: "A pair of readings needs two releases and a specimen whose reading changed; a feed needs only the log, and its subjects need the creator's wording before they go public."
+  ~#expect: "One tracked release, 2026.10.13, with 2026.10.13-pre.1 beside it and ignored by git, so a pair has one public reading to stand on and H waits on a second cut."
+  ~#unblocks: "slice H, and the count of open questions the guide's strip would carry"
+  ~#probe(run)
+  !probe{ "git ls-files workers/spw-quest/assets/parser | cut -d/ -f5 | sort -u" }
+  $%[motion.pair, motion.feed, release.count]
+}
+
+#>wonder_spw_quest_constructs
+?["Do construct cards and pivots make Spw's structures easier to imagine moving between, or do they add a second shelf to learn?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan
+  ~#taste: "A structure is easier to imagine when you can see where one change lands before you make it."
+  ~#hypothesis: "The pivot page carries most of it: a line and its neighbours one slot away teach the slots without naming them first; the construct cards are the key a reader returns to."
+  ~#expect: "A first reader starts from a pivot, not the cards, and opens a card only to name a slot they already moved."
+  ~#unblocks: "whether a masthead link or a guide door is worth asking for, which is the creator's call"
+  ~#probe(read)
+  !probe{ "on a phone, open /pivot, follow three pivots, then /constructs; say which page you came back to and why" }
+  $%[pivot.first, cards.first, second_shelf]
+}
+
+#>wonder_spw_quest_slot_order
+?["Should /build and expression-query accept both the guide slot order (< > ( ) [ ] { }) and the route-atlas slot order ([ ] { } ( ) < >) without losing slots?"]{
+  #:depth #!computational ~#lens(comparison)
+  ~#with: @plan
+  ~#taste: "A line moved from /specimens or /pivot into /build should keep every brace slot it already holds."
+  ~#hypothesis: "Container delimiters (<>, (), [], {}) already identify the four slots unambiguously, so accepting either order bridges /build with the 986 route expressions while letting the author choose which order to emit."
+  ~#expect: "build.js currently enforces <concept>(scene)[mode]{definition} while pivot.js and expression-query.js emit [mode]{body}(scene)<projection>."
+  ~#unblocks: "Slice L (slot-order bridge between /build and /pivot + /specimens)"
+  ~#answer(2026-11-05): "order.either. The creator: each brace pair names its slot wherever it sits. Landed in 5e3461bc (readSlotOrder, readContainers) and 48733987 (/build and /pivot): either order is read, a line is written back in the order its author used, and a new slot joins that order."
+  ~#probe(run)
+  !probe{ "rg -n 'assemble\\(|lineFrom\\(' workers/spw-quest/src/build.js workers/spw-quest/src/pivot.js" }
+  $%[order.either, order.guide_only, order.atlas_only]
+}
+
+#>wonder_spw_quest_architecture
+?["Should spw.quest move to static landing and index pages written at carry time, with the worker keeping only search, compare, pivot, build, canvas and the note?"]{
+  #:depth #!computational ~#lens(choice)
+  ~#with: @plan
+  ~#taste: "The creator: willing to consider a different architecture if it is becoming more appropriate; mind cognitive overload, familiarity and customization; balance search and discovery as Suno and Spotify do."
+  ~#hypothesis: "Static pages for what does not change per request make the landing small and fast, let indexes be design components shared with spwashi.com, and end the shelf's weight squeeze; the worker stays for what must be live."
+  ~#tension: "Two places now render a shelf card (the carry script and the worker), so the card renderer must be one module both import, or the static pages and the search results drift."
+  ~#expect: "Every shelf view renders in the worker today; assets/ holds the parser releases and static files, and no carried HTML page."
+  ~#probe(read)
+  !probe{ "rg -n 'renderSpecimens|specimensBody' workers/spw-quest/src/index.js workers/spw-quest/src/specimens.js" }
+  ~#answer(2026-11-06): "architecture.static_first. The creator: static landing and index seem like a good idea. First slice: carry-shelf.mjs writes /shelf/ (search, the operators as handles, plans by operation, browse tiles) and /shelf/plans/ (plans grouped by operation) into assets/shelf/, served by the worker; /specimens stays as it is until the creator's look."
+  $%[architecture.static_first, architecture.paged_in_worker, architecture.as_is]
+}
+
+#>wonder_spw_quest_expert_rooms
+?["Which of the expert-room claims can the next quest slice spend without a new route?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @expert_rooms @plan @worker
+  ~#hypothesis: "E1 can open on the line the visitor brought. An example's try can be a mutation whose reading shows the aboutness move. Install can return to that line. The route list stays the list handleQuest already serves."
+  ~#expect: "expert-rooms.spw names a local file for each claim, and S1, E1, and M2 stay the slices already queued."
+  ~#probe(read)
+  !probe{ "Read expert-rooms.spw queues, then expression-first's order. Name the one slice that can spend the arrival claim." }
+  $%[spend.arrival, spend.aboutness, spend.install_return, spend.none]
+  ~<"./expert-rooms.spw"> ~<"./expression-first.md"> ~<"./PLAN.md">
+}
+
+#>wonder_spw_quest_pre_reveal_expect
+?["Should /pivot and /specimens?a=&b= ask the reader for a brief ~#expect guess before revealing the transformed line or shared ground?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan @pivot
+  ~#taste: "Prediction before feedback turns passive browsing into active structural fluency, provided guessing stays optional and zero-friction with scripts off."
+  ~#hypothesis: "An optional prediction prompt (guessing which slot moves or whether a ground token holds) improves comprehension of brace roles and interstitials without blocking direct links."
+  ~#expect: "Today /pivot and /specimens show all transformations and comparisons immediately upon load; no surface captures a pre-reveal guess from a guest."
+  ~#unblocks: "extended-wonder pre-reveal inquiry across spw.quest and workbench onboarding-quest ~[expect_before_reveal]"
+  ~#probe(read)
+  !probe{ "rg -n 'expect|guess|predict' workers/spw-quest/src/pivot.js workers/spw-quest/src/specimens.js" }
+  $%[expect.optional_gate, expect.direct_reveal, expect.toggle]
+}

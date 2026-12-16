@@ -34,11 +34,18 @@ import {
   createSpwLogger,
   markInstrumented,
 } from '/public/js/kernel/instrumentation.js';
+import {
+  composeOpBundle,
+  getOperatorThresholdState,
+  splitOperatorExpression,
+} from '/public/js/kernel/shared.js';
+import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
+import { readViewportBox } from '/public/js/kernel/viewport.js';
 
 const COLLECTION_KEY = 'spw-badge-collection';
 
 const AMBIENT_SELECTOR = [
-  '.operator-chip',
+  '.spw-chip',
   '.frame-sigil',
   '.frame-card-sigil',
   '.spec-pill',
@@ -71,22 +78,11 @@ const logger = createSpwLogger('guide-badge', {
 
 const store = {
   read() {
-    try {
-      const raw = localStorage.getItem(COLLECTION_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
+    return readJson(COLLECTION_KEY, [], { requireArray: true });
   },
   write(entries) {
-    try {
-      localStorage.setItem(COLLECTION_KEY, JSON.stringify(entries));
-    } catch {
-      /* non-fatal */
-    }
-  }
+    writeJson(COLLECTION_KEY, entries);
+  },
 };
 
 function isCollectible(element) {
@@ -228,14 +224,14 @@ function emitTransientBadgeToast(anchor, message) {
      Progressive: if no container, just a transient that fades via CSS. */
   try {
     const chip = document.createElement('span');
-    chip.className = 'spw-disappear-chip operator-chip';
+    chip.className = 'spw-disappear-chip spw-chip';
     chip.setAttribute('role', 'status');
     chip.textContent = message;
     chip.dataset.spwToast = 'transient';
     chip.style.position = 'fixed';
     chip.style.zIndex = 'var(--z-toast, 2200)';
     const rect = (anchor && anchor.getBoundingClientRect) ? anchor.getBoundingClientRect() : { right: 20, bottom: 60 };
-    chip.style.left = `${Math.min(rect.right + 6, window.innerWidth - 120)}px`;
+    chip.style.left = `${Math.min(rect.right + 6, readViewportBox().innerWidth - 120)}px`;
     chip.style.top = `${Math.max(8, rect.bottom - 8)}px`;
     document.body.appendChild(chip);
     setTimeout(() => {
@@ -320,6 +316,24 @@ function attachAmbient(element) {
     if (element.dataset.spwInteractionContext !== 'inspecting'
       && element.dataset.spwInteractionContext !== 'collecting') {
       setContext(element, 'browsing');
+    }
+
+    const text = (element.textContent || '').trim();
+    if (text) {
+      if (!element.dataset.spwOp) {
+        element.dataset.spwOp = composeOpBundle(text);
+      }
+      const split = splitOperatorExpression(text);
+      const threshold = getOperatorThresholdState(split.operator || split.prefix);
+      if (split.operator && !element.hasAttribute('title')) {
+        const opLabel = split.prefix || split.operator;
+        const operandLabel = split.operand ? ` → ${split.operand}` : '';
+        const stateLabel = threshold ? ` [${threshold.state}]` : '';
+        element.setAttribute(
+          'title',
+          `Spw AST: ${opLabel}${operandLabel}${stateLabel} | Verbatim copyable`
+        );
+      }
     }
   };
 
@@ -440,7 +454,10 @@ function attachCollectionControl(element) {
   };
 }
 
-export function initGuideBadges(root = document) {
+export function initGuideBadges(ctx, root) {
+  if (!(root instanceof Node)) {
+    root = document;
+  }
   const cleanups = [];
   const seen = new WeakSet();
 

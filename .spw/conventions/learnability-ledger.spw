@@ -1,5 +1,8 @@
 # learnability-ledger
 #>learnability_ledger
+#:operation #!align
+#:fixity #!stable
+#:layer #!pragmatics
 # Metacognitive accounting layer: posture, process attention, gesture/feature
 # discoverability, and layout-contract alignment across the static runtime.
 
@@ -8,8 +11,8 @@ operation: align
 claim: `Spw philosophy is not only copy — it is inspectable posture. The visitor's metacognitive stance (witness|composer|explorer|integrator|overflow) and process attention (breath|scan|trace|compose) should modulate which features resonate without hiding authored content.`
 
 contract: .{
-  module: "public/js/runtime/learnability-ledger.js",
-  hub: "public/js/runtime/dom-sync-hub.js",
+  module: "public/js/runtime/memory/learnability-ledger.js",
+  hub: "public/js/runtime/orchestration/dom-sync-hub.js",
   css: "public/css/systems/surfaces/learnability-ledger.css",
   companions: "gesture-anatomy, tuning-discovery, dom-sync-hub, enrichment.css perspective salience, attention-architecture",
   root_attrs: "data-spw-learnability-posture, data-spw-learnability-process, data-spw-learnability-cue, data-spw-learnability-ledger, data-spw-layout-contract, data-spw-learnability-tier",
@@ -37,4 +40,25 @@ metacognitive_accounting: .{
   overflow: "rich visibility for concepts, features, vocabulary",
 }
 
-validation: ?< hold living term → ledger resonance prime; switch stance in settings → footer posture + cue target update; enable developmental indicators → implicit hosts outlined; verify html keeps head/body after ledger sync >
+operator_lens: .{
+  ~note = "Reading, not renaming — METACOGNITIVE_CUES keys in learnability-ledger.js stay literal; this names which underused operator each posture already embodies."
+
+  .ground {
+    on = "witness"
+    role = "orientation and grounding are literally the settlement/baseline posture."
+  }
+  &subject {
+    on = "composer"
+    role = "gather/compose loops bind their focus around one subject before crystallizing."
+  }
+  (scene) {
+    on = "explorer"
+    role = "scanning routes/wonders is staged midprocess observability — no commitment yet."
+  }
+  <concept> {
+    on = "integrator, overflow"
+    role = "tracing references and holding concepts richly visible are both conceptual-conduit work."
+  }
+}[reg=facet]
+
+validation: ?< hold living term ~> ledger resonance prime; switch stance in settings ~> footer posture + cue target update; enable developmental indicators ~> implicit hosts outlined; verify html keeps head/body after ledger sync >

@@ -1,0 +1,26 @@
+#>resolve_misunderstanding
+#:dialogue #!mediation
+@critique: ~"./review.spw#stance"
+
+topic = term[shared]{"hold the cut on Friday"}
+
+maya@[picture]{pacing, sound_lock}(friday)<cut>
+devon@[budget]{overtime, gear_return}(friday)<cut>
+priya@[story]{opening_scene, title_card}(tuesday)<cut>
+
+^"assumptions"{
+  ~#maya_expects(friday locks picture; mix runs next week)
+  ~#devon_expects(friday ends stage rental and overtime)
+  ~#priya_expects(tuesday trims narrative before sound mixes)
+}
+
+^"rounds"{
+  >>[2026-11-12 10:00] crux — Maya heard timing, Devon heard spend, Priya heard deletion
+  >>[2026-11-12 10:15] reframe — separate priya@<trim> on Tuesday from maya@<lock> and devon@<wrap> on Friday
+  >>[2026-11-12 10:30] settle — three named milestones replace the single overloaded word
+}
+
+?["Can Tuesday narrative trim clear before Friday sound and wrap without overtime?"]{
+  ~#expect: `naming trim and wrap separately turns one impasse into an ordered sequence`
+  !probe{ "trace Tuesday trim ~> Thursday mix ~> Friday wrap and ask each speaker which blocker remains" }
+}

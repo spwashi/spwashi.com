@@ -7,20 +7,153 @@
 #:convention #!components #!screenshots #!publishing #!starter
 #:operation #!contract
 #:fixity #!tending
+#:layer #!pragmatics
 
 @starter_kit: ~"./site-starter-component-kit.spw"
 @fixtures: ~"../../public/ts/component-fixtures.ts"
+@ecology_fixtures: ~"../../public/ts/region-ecology-fixtures.ts"
+@plan_lib: ~"../../scripts/lib/visual-capture-plan.mjs"
 @capture_script: ~"../../scripts/component-snapshots.mjs"
 @harness: ~"../../scripts/lib/chrome-headless-harness.mjs"
 @design_components: ~"../../design/components/index.html"
 @compose_css: ~"../../public/css/compose.css"
+@copy_flow: ~"./copy-flow.spw"
+@region_ecology: ~"./region-component-ecology.spw"
 @layout_qa: ~"../audits/layout-qa-measurement-2026-07/index.spw"
 @perf_matrix: ~"../../scripts/perf-matrix.mjs"
+@visual_plan: ~"../../.agents/plans/archive/visual-capture-ecology/PLAN.md"
+@recipes: ~"../../scripts/lib/viewport-still-recipes.mjs"
+@profiles: ~"../../scripts/lib/capture-profiles.mjs"
+@germs_lib: ~"../../scripts/lib/visual-capture-germs.mjs"
+@keeping_lib: ~"../../scripts/lib/visual-capture-germ-keeping.mjs"
+@keep_script: ~"../../scripts/keep-germs.mjs"
+@constants: ~"../caches/design-constants-and-realities-2026-11.spw"
+@screenshot_semantics: ~"../../.agents/plans/screenshot-semantics/index.spw"
 
 ^"thesis"{
-  claim = `Screenshot value comes from named capture *flows* (page / component / template) plus a manifest agents can read — not from dumping full-page PNGs into git.`
+  claim = `Screenshot value comes from named capture *tracks* (qa device-reason vs social content-fit) plus a manifest agents can read — not from dumping full-page PNGs into git.`
   risk = `Pixel baselines without owners create noise; full-page-only captures hide whether the portable unit still works under compose.css.`
-  rule = `Fixtures declare capture value and publish targets; capture packs are review artifacts; baselines are opt-in per fixture later.`
+  rule = `Fixtures declare capture value, size token, and publish targets. Packs are review artifacts. Precipitates are named stills + hashes. Baselines stay opt-in.`
+  refuse_storybook = `Do not stand up Storybook. Specimens live on routes. Situations are stills of those specimens in a room.`
+}[reg=facet]
+
+^"navigate"{
+  ~#note: "For a model new to the capture: each key is a question, its value is where to look. Read it once, top to bottom, then follow one line."
+  what_is_a_still = `^asset_names below: print, situation, set, clip, page, and germ (the reading beside a still)`
+  which_stills_exist = `@fixtures (components), @ecology_fixtures (regions, each in a seat), @recipes (page stills, checks, wanders); npm run visual:plan -- --profile germs lists a run's jobs without Chrome`
+  how_a_run_is_shaped = `@profiles: ambient, walk, checks, survey, explore, stabilize, wander, germs; a profile picks stills, checks, walks and frames`
+  where_a_run_lands = `design/components/captures/runs/<day>/<profile>/<clock>--<hash>/, and runs/latest.json points at the newest; stills sit at captures/<frame>/NN-<id>.jpg, misses at captures/errors/<frame>--<kind>--<id>`
+  what_a_still_connects_to = `germs.json in the run (^germs)`
+  how_a_germ_moved = `the ledger in the pack root's own git history (^germ_keeping)`
+  what_the_creator_kept = `design/components/germs.spw, written by npm run visual:keep (^germ_keeping)`
+  names = `ids are kebab-case (home-hook); Spw names are snake_case (home_hook); a germ id is <flow>/<id>@<frame> (region/home-hook@pocket), since one fixture can be both a region and a component still; frames are pocket, phablet, fold, broadsheet, or a social aspect; flows are page, region, component, template; seats are hook, hub, cluster, path, read, wide; realities are light, room, reading, motion, arrival (@constants)`
+  vocabularies = `technical flows (page, region, component, template) and public names (print, situation, set) name the same things; germ names the reading, not the image; seed already means the wander's random seed (--seed) and capture-ecology's media seeds`
+  next_heading = `to change what is captured, edit a fixture or recipe; to change what a germ reads, @germs_lib; to change where germs are kept, @keeping_lib or @keep_script; then npm run visual:germs -- --ids <id> and read the gallery`
+}[reg=facet]
+
+^"asset_names"{
+  print = `Isolated card on the compose.css bed — the manufactured part. Additive: you deposit the object, you do not mill the factory.`
+  situation = `Component + live copy seated in an environmental context (a region/room). The still shows how the component works there. Not a Storybook story.`
+  set = `A plate of situations for review and direction — the Midjourney move of generating many and screenshotting the grid.`
+  clip = `Anatomy without the room.`
+  page = `Whole-route still. Chrome noise. Use sparingly.`
+  germ = `A still read as a prompt for connected design: where it sits (within, holds, kin), what it leans on, what may re-stage it, and restage, connect and vary prompts. Named apart from the wander's --seed and capture-ecology's media seeds.`
+  technical = `flows stay page|region|component|template. Public speech uses print|situation|set.`
+  b2b = `Hand the print or the situation, not a dump of the shop. A frontend team ships a part; a studio reviews a set, then locks one print.`
+}[reg=facet]
+
+^"tracks"{
+  qa = `Named device-reasons: pocket / fold / broadsheet (phablet opt-in). Default QA and ecology stills use those names, not generic phone/desktop aliases. Answers: does this seat pack?`
+  social = `unique content-fit cards (pretext measure token) plus named feed crops (1/1, 4/5, 9/16, 16/9, 1.91/1). Answers: is this combination worth posting?`
+  size_reasons = #[`device-reason`, `pretext-fit`, `social-crop`][reg=set]
+  size_tokens = #[`measure-compact`, `measure-card`, `measure-reading`][reg=set]
+  pretext = `@copy_flow measure is the unique card's width. Do not invent a second crop physics. Live pretext-physics stays lab-only.`
+}[reg=facet]
+
+^"local_archive"{
+  claim = `Stills are copied into a dated local pack so a review can return to what was seen — including named glitches.`
+  path = `design/components/captures/archive/images/`
+  names = `images/_wip/{stamp}--{fixture}--{viewport}--{flow} until commit; then images/<shortsha>/`
+  skim = `archive/index.html clusters by commit folder. npm run visual:archive rebuilds it. post-commit seals _wip only when it has stills (no Node, no Chrome otherwise).`
+  errors = `blank--, collision--, failed--, miss-- prefixes. The error name is the artifact. miss-- is a header-only clip of a region/component. Keep glitches; they diagnose later stills.`
+  clip = `Region and component stills clip the element's document box with captureBeyondViewport. A retry must keep the clip — never fall back to an unclipped page still.`
+  gallery = `design/components/captures/index.html (latest) and archive/index.html (dated packs). Errors get their own section.`
+  prune = `npm run visual:prune keeps --retain dated packs (default 12). Compost, not a landfill.`
+  refuse = `Do not commit the packs. Pixels stay gitignored. Do not drop a blank without naming it.`
+}[reg=facet]
+
+^"review_loop"{
+  steps = #[`capture`, `gallery + review.json hints`, `smallest honest patch`, `npm run visual:review (--changed --keep)`, `precipitate lock`][reg=set]
+  skip = `--keep skips unchanged fingerprints. Do not recapture the whole ecology to review one card.`
+  enhance = `Wrap volatile / leftover-track / xs width-class are enhancement hints, not failures.`
+}[reg=facet]
+
+^"measurement_boundary"{
+  composition = `Consume snapshotCompositionBox() so capture, layout QA, and runtime inspection share one physical receipt.`
+  pretext = `Invoke Pretext only for an actual data-spw-flow="pretext" host. Record wrap and line evidence; never make capture measurement a public packing writer.`
+  css = `Container queries own component packing. Runtime attributes report the chosen state and must not become a second layout engine.`
+  occupancy = #[`empty`, `light`, `balanced`, `dense`, `visual-led`, `unknown`][reg=set]
+  occupancy_rule = `Media contributes presence. Low character density alone must not classify an image-led card as vacant.`
+  attention = `Named still checks read inheriting --spw-attention-* reports. Pin requires region-mark=capture; probe requires operator resonance > 0; spend/focus fails if rest ink stays at 0.86 while charge, resonance, or :focus-within is live. Pixel goldens stay out of git.`
+  expressions = `precipitate stills keep generated capture expression and authored componentExpression as separate fields.`
+}[reg=facet]
+
+^"marketing_teasers"{
+  claim = `Intermediate measures are prompts. Wrap volatility, leftover-track packing, unique content-fit ratios, and visibility-lens stills are teasers — not only QA diagnostics.`
+  store = `precipitate.json stills[].prompt + review.json items[].prompt`
+  publish = `marketing-teaser`
+  refuse = `Do not auto-post. A human picks the still. Do not turn wrap class into a slogan CMS.`
+}[reg=facet]
+
+^"intelligence_bands"{
+  claim = `Tooling across a range of intelligence. Same still, four readings. Visitors never wait on a model.`
+  bands = #[`mosey`, `search`, `agent`, `llm`][reg=set]
+  mosey = `Visible copy. Notice the size. No glossary required.`
+  search = `Haystack words on the specimen route + a components facet.`
+  agent = `Recapture contract: id, flow, selector, size reason.`
+  llm = `Editor-side prompt to restage the still. Optional model assistance later. Never a public chat client.`
+  refuse = `Do not require authentication or remote services to inspect specimens.`
+}[reg=facet]
+
+^"review_arc"{
+  claim = `A capture pack is a walk, not a dump. Stills inherit a chapter from fixture role so iteration can follow one progression: linguistics → physics → region → personality → page → climate.`
+  chapters = #[`linguistics`, `physics`, `region`, `personality`, `page`, `climate`][reg=set]
+  mapping = `operators/chips/braces = linguistics; packing/occupancy/metamaterial = physics; seats = region; cluster leftover desks = personality; named stills and walks = page; theme/env/attention pins = climate.`
+  refuse = `Do not invent a data-spw-chapter family. Chapter is capture-catalog metadata.`
+}[reg=facet]
+
+^"combination_budget"{
+  claim = `Theme × viewport × flow is a factorial. Priority score plus a nav budget keep growth linear.`
+  rule = `Theme and env checks stay on pocket unless a profile widens them. Drop lowest-priority navs when --budget / profile maxNavs is set.`
+  profiles = #{
+    explore = `pocket stills + ecology + pocket climate; 12 navs. Cheap iteration.`
+    stabilize = `recapture latest named misses at pocket+fold.`
+    survey = `named stills, checks, and walks on core routes.`
+  }[reg=map]
+  next = `index.json names recapture ids and the stabilize command.`
+}[reg=facet]
+
+^"failure_kinds"{
+  kinds = #[`miss`, `blank`, `gone`, `collision`, `failed`][reg=set]
+  miss = `Selector absent, empty, or starved (clip thinner than a chip). Fail before a screenshot.`
+  blank = `Compressor-empty still. Keep the named glitch.`
+  gone = `Tab closed. Recreate the page once, then skip the rest of that nav group.`
+  collision = `Identical hash to another still.`
+  failed = `Anything else. Do not retry the whole pack to chase one miss.`
+  iterate = `npm run visual:stabilize reads the latest pack's errorArtifacts.`
+}[reg=facet]
+
+^"visibility_lenses"{
+  claim = `Some design dimensions make a still more or less visible or tangible. Those stills are lenses into sizing and Spw relationships — not extra chrome.`
+  lenses = #[`density`, `enhancement`, `tangibility`, `labels`][reg=set]
+  asks: .{
+    density = `Does the measure token still hold when packing changes?`
+    enhancement = `What is structural vs ornament?`
+    tangibility = `Does the object still occupy space when it recedes?`
+    labels = `Does the Spw relationship survive without captions?`
+  }
+  spend = `Opt-in: npm run visual:social -- --lenses density,labels. Do not factorial these against every viewport.`
+  mapping = `Reuse existing query keys (density, enhancement, meaning) and data-spw-* attrs. Do not invent a parallel lens family.`
 }[reg=facet]
 
 ^"flows"{
@@ -29,6 +162,13 @@
     value = `Context, surrounding chrome, packing in real layout, agent page briefs`
     consumers = #[`design review`, `route demos`, `agent page briefs`, `OG/social stills`][reg=set]
     cost = `Heavier; chrome noise; still essential for “does it belong on a page?”`
+  }[reg=facet]
+
+  region: .{
+    source = `stable owning-section selector on the live specimen route`
+    value = `Hierarchy, surrounding spacing, responsive packing, and component ownership`
+    consumers = #[`design review`, `layout QA`, `agent briefs`][reg=set]
+    cost = `Requires a stable regionSelector. Clip is the element's document box (beyond the viewport), capped at 8000px tall.`
   }[reg=facet]
 
   component: .{
@@ -55,8 +195,10 @@
     .{ pipeline = `template-pipeline`, prefers = #[`template`][reg=set], store = `snippets + compose.css; optional export zip later` },
     .{ pipeline = `agent-brief`, prefers = #[`component`, `page`][reg=set], store = `manifest.json semantics + alt text` },
     .{ pipeline = `layout-qa`, prefers = #[`component`][reg=set], store = `structural metrics (perf-matrix/layout-qa), not pixels` },
-    .{ pipeline = `design-catalog`, prefers = #[][reg=set], store = `attributes/tokens only — do not dump PNGs into catalog generator` },
-    .{ pipeline = `external-art`, prefers = #[`template`, `component`][reg=set], store = `clip exports as stills for illustration tools` }
+    .{ pipeline = `design-catalog`, prefers = #[`human-curated public image`, `route-anchored still`][reg=set], store = `generated image index with authored alt, route use, sidecars, and model brief — never ingest gitignored capture packs` },
+    .{ pipeline = `external-art`, prefers = #[`template`, `component`][reg=set], store = `clip exports as stills for illustration tools` },
+    .{ pipeline = `marketing-teaser`, prefers = #[`fit`, `region`][reg=set], store = `prompt + unique still; human-curated post` },
+    .{ pipeline = `ecology-qa`, prefers = #[`region`][reg=set], store = `seat tropes at pocket/fold/broadsheet` }
   ][reg=set]
 }[reg=facet]
 
@@ -73,18 +215,47 @@
   ][reg=set]
 }[reg=facet]
 
+^"germs"{
+  claim = `A still serves connected design when it says what it is, where it sits and how it may change. The capture writes that beside every page, region and component still.`
+  id = `<flow>/<still id>@<frame>, e.g. region/home-hook@pocket; the still id is a fixture or recipe id, and the flow keeps a fixture's region and component stills apart`
+  line = `~subject[flow]{what it holds}<the realities that may re-stage it>, e.g. ~home_hook[region]{frame, hook, measured, clearing}<room, light, motion, reading>`
+  own_line = `the author's data-spw-semantic-expression, read from the served HTML: the subject's own, else the region around it, else the first inside; lines scripts write (link-copy's nav[...]) never count`
+  relations = `within and holds test every known fixture and recipe selector on the route; a whole-page still holds everything captured on its route and frame; kin share an operator, seat, region voice (harmony, tempo, canopy) or a material the subject owns, and a material inherited from the root makes no kin`
+  assumes = `scripts (they make it, finish it, or it reads either way), runtime-written data-spw-* attributes, claimed ::before and ::after, containment, and how far the box slid before it settled`
+  free = `the wander axes the still's conditions leave open, grouped by the reality that re-binds them; a scripts-off still keeps only script-free axes`
+  prompts = `restage keeps its operator, seat, holdings and owned material and makes one deterministic move; connect says where it sits and names kin; vary says what it leans on and what is free`
+  files = `germs.json and germs.spw beside each run's manifest.json; the gallery folds each germ under its still with copy buttons`
+  commands = #[`npm run visual:germs`, `npm run visual:capture -- --rebuild-germs`, `npm run visual:keep -- <germ id> --note "why"`][reg=set]
+  lib = @germs_lib
+}[reg=facet]
+
+^"germ_keeping"{
+  ledger = `design/components/captures/ (ignored by the site) is its own local git repository; each run (and each --rebuild-germs of a run kept there) commits germs/<profile>.spw and .json with the site commit in the message; a full profile run replaces its ledger, --ids, --changed and retries update their own germs; a pack written elsewhere with --out records nothing, and --no-ledger skips it; git -C design/components/captures log -p germs/germs.spw shows how a germ moved`
+  shelf = `design/components/germs.spw in the site holds germs the creator chose, one block each, with an optional note; npm run visual:keep writes it and a re-keep keeps the note`
+  stable = `line, own line, route, selector, subject (kind, seat, operator, voice, owned material), within, holds, kin, leans (scripts, made, pseudo, contain), free realities, restage, connect`
+  volatile = `attribute counts, slide and settle times, geometry and the vary prompt move with machine load, so they stay in the run`
+  refuse = `No submodule: it would publish a local path or the stills. Pixels never enter the site.`
+  lib = @keeping_lib
+  script = @keep_script
+}[reg=facet]
+
 ^"output_pack"{
-  command = `npm run component:screenshots -- --base <url>`
+  command = `npm run visual:capture`
+  plan = `npm run visual:plan`
+  ecology = `npm run visual:ecology`
+  social = `npm run visual:social`
+  review = `npm run visual:review`
   auto_server = `omit --base to spawn dev-server`
   directory = `design/components/captures/`
-  files = #[`manifest.json`, `pipeline.json`, `index.html`, `captures/*.png`][reg=set]
+  files = #[`manifest.json`, `pipeline.json`, `precipitate.json`, `review.json`, `germs.json`, `germs.spw`, `index.html`, `captures/*`][reg=set]
   gitignore = `design/components/captures/ — packs are local/CI artifacts by default`
-  value_fields = #[`flow`, `viewport`, `selector`, `snippetHash`, `semantics`, `alt`, `publish[]`][reg=set]
+  value_fields = #[`track`, `flow`, `viewport`, `aspect`, `sizeReason`, `sizeToken`, `expression`, `componentExpression`, `componentExpressionSource`, `composition`, `pretext`, `occupancy`, `prompt`, `hint`, `sha256`, `publish[]`][reg=set]
 }[reg=facet]
 
 ^"fixture_contract"{
   registry = @fixtures
   required = #[`id`, `selector`, `specimenRoute`, `snippet`, `cssOwner`, `layoutScenarios`][reg=set]
+  conditional = `regionSelector is required when captureFlows includes region`
   recommended = #[`captureFlows`, `publishTargets`, `captureValue`][reg=set]
   validation = `npm run component:check`
 }[reg=facet]
@@ -110,13 +281,33 @@
     falsification = "Manifest lacks selector, flow, or publish targets for each image."
     status = "active"
   }
+  claim #capture-pipeline-003 {
+    layer = "publishing"
+    hypothesis = "A public still becomes useful design evidence when the catalog keeps authored description and live-route context attached, while noisy capture packs remain local."
+    probe_ref = "npm run catalog; inspect /design/catalog/assets/ and catalog.json imageAssets[].usages"
+    falsification = "The public catalog dumps the local capture archive, or an image card offers no authored description, route context, or reusable study brief."
+    status = "active"
+  }
 }[reg=set]
+
+^"ontology_refinements_2026_12"{
+  ~#note: "Prime refinements aligning capture, germ kin, and navigation onto one authored Spw expression ontology without adding a data-spw-* family."
+  modular_internals = `scripts/lib/snapshots/{cli,measure,outputs,prepare,geometry,nightly}.mjs`
+  canonical_kin = `operator[alias] ~> operator[canonical] via public/js/kernel/operator-detection.js (probe->wonder, object->integration, ref->potential, address->frame, surface|route->concept-edge, topic->concept)`
+  scale_floors = `block[96x40] | line_scale[36x16]{measure_compact, linguistics, chip}`
+  shared_expression_line = `data-spw-semantic-expression ~> { capture[target | page-line]; rail[& -> subject[mode]]; crumb[spw:chrome-interaction] }`
+  compositor_settle = `captureBeyondViewport ~> scroll_reset(0, 0) & raf[2]`
+}[reg=facet]
 
 ^"validation"{
   commands = #[
     `npm run component:check`,
-    `npm run component:screenshots -- --ids frame-card --flows component,template --viewports phone`,
+    `npm run visual:plan -- --ecology --social --ids frame-card,about-years`,
+    `npm run visual:capture -- --ids frame-card --flows component --viewports phone --quick`,
     `test -f design/components/captures/manifest.json`,
-    `test -f design/components/captures/index.html`
+    `test -f design/components/captures/precipitate.json`
   ][reg=set]
 }[reg=facet]
+
+>>[2026-11-29 21:20] align — germs: each page, region and component still writes where it sits, what it leans on and what may re-stage it (^germs); the pack root keeps a local git ledger of them and the site keeps a shelf of chosen ones (^germ_keeping); ^navigate routes a new model by question. Plan: @screenshot_semantics.
+>>[2026-12-06 17:24] prime — consolidated snapshot/capture internals under scripts/lib/snapshots/{cli,measure,outputs,prepare,geometry,nightly}.mjs (02895aeb9, b6090868a), landed hash-clip grouping G1.1, compositor settle G1.2, line-scale floor G1.3, canonical operator-alias kin G2.1, and viewport-midpoint Spw-line fallback (4de97e455, 24ef995a9), aligned with section-handle & layer expressionComponentName() (74523d85f).

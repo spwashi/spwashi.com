@@ -1,0 +1,112 @@
+# Review 2026-11-06 — keep as the single layout owner (seats, squeeze, coverage, edges); next is still the Home entry-panel inset after chrome-navigation-wonder's home ids; coverage holds at 60% unseated; the creator question lives in wip.spw
+# Plan Index — Layout Seat Squeeze
+#
+# Flagship pages sit in named seats (hook, hub, cluster, path, read, wide). Cards squeeze from their own box and leftover room, not from a guessed breakpoint.
+
+#>plan_layout_seat_squeeze_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>layout_seat_squeeze[prime]{seats.squeeze.edges}(layout)<one_edge>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #<layout_seat_squeeze>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = { hook, hub, cluster, path, read, wide } & intrinsic_squeeze ~> %measure{ qa_alignment }<one_edge>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = named_seats & container_box ~> card_squeeze<intrinsic>
+ concepts = { seat, squeeze, frame_coverage, edge, inset }
+ surfaces = { @region_component_ecology, @region_kin, @cards, @semantic_resonance }
+ fixity = #!tending
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@region_component_ecology: ~"../../../.spw/conventions/region-component-ecology.spw"
+@region_kin: ~"../../../public/js/runtime/regions/region-kin.js"
+@cards: ~"../../../public/css/components/cards.css"
+@semantic_resonance: ~"../../../public/css/components/semantic-resonance.css"
+@topics: ~"../../../public/css/routes/surfaces/topics.css"
+@about: ~"../../../public/css/routes/surfaces/about.css"
+@component_fit_lens_journey_2026_09: ~"../../../.spw/caches/component-fit-lens-journey-2026-09.spw"
+@alignment_audit: ~"../../../scripts/alignment-audit.mjs"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+ region_ecology = @region_component_ecology
+ region_kin = @region_kin
+ cards = @cards
+ semantic_resonance = @semantic_resonance
+ topics = @topics
+ about = @about
+ fit_journey = @component_fit_lens_journey_2026_09
+ alignment_audit = @alignment_audit
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #model_guided_refinement
+ caches = { @component_fit_lens_journey_2026_09 }
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-layout_seat_squeeze-001"
+ layer = "pragmatic"
+ expression = named_seat & container_query ~> intrinsic_squeeze ~> %measure{ unseated_coverage }
+ hypothesis = "Sizing flagship seats by named region role and container room eliminates breakpoint guesswork and keeps card edges aligned."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../.spw/conventions/region-component-ecology.spw"
+ probe_ref = `npm run qa:alignment && npm run audit:region-seats`
+ falsification = "Flagship routes regress to unseated hero regions or cards overflow their container measure."
+ status = "active"
+}[reg=facet]
+
+^"layout_algebra"{
+ ~#with: @scholarly_utilization
+ seat_grammar = { hook; hub; cluster; path; read; wide } ~> @region_component_ecology
+ squeeze_law = container_box & leftover_room ~> @cards[inset]
+ inset_probe = @alignment_audit ~> entry_panel@home ~> @alignment_audit
+}[reg=facet]
+
+^"measurements"{
+ %unseated_frame_coverage {
+  kind = "objective"
+  source = "Review 2026-11-06"
+  value = 60
+  unit = "percent unseated"
+ }
+}[reg=facet]
+
+^"invariants"{
+ seated_routes = flagship_routes & ~!(region_hero)
+ box_squeeze = card_squeeze ~> intrinsic_box & ~!(guessed_breakpoint)
+}
+
+^"validation"{
+ alignment = !run{ "npm run qa:alignment" }
+ seats = !run{ "npm run audit:region-seats" }
+ css = !run{ "npm run check:css" }
+ diff = !run{ "git diff --check" }
+}

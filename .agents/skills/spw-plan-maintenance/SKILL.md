@@ -7,53 +7,53 @@ description: After a real multi-surface landing, archive and re-link plans/skill
 
 Read first: `../_shared/site-workflow.md`, `../_shared/site-vs-workbench.md`.
 
-## Intent (honest)
+---
 
-This skill was written to keep the planning ecology navigable. It also generated
-a lot of `index.spw` and dispatch wiring. Maintenance that does not **archive**
-is just compost without a pile limit.
+## ⚡ Quick Strike
 
-**Success:** the next sweep has fewer hidden WIPs, fewer empty indexes, clearer
-owners. **Failure:** another mechanical generation pass with no closures.
+* **The Golden Rule:** Maintenance that does not **archive** landed or abandoned plans is just compounding bloat.
+* **Success Metric:** The next census has *fewer* active plans, *zero* empty `index.spw` files, and clean link paths.
+* **Stop Condition:** Do not run this skill after small single-file commits. Reserve it for real multi-surface landings.
+* **After catalog or public class-noun landings:** `npm run audit:module-selectors`. Do not add a new `index.spw` to record the run.
 
-## When to use
+---
 
-- A landing moved plans, skills, or `.spw` dispatch for real
-- Links are broken after renames
-- A census shows empty folders, WIP-only sludge, or oversized generated artifacts
+## 🛡️ Constitutional Guardrails
 
-## When not to use
+* 🚫 **No Zombie Indexes:** Do not generate empty `index.spw` files in folders without an active `PLAN.md`.
+* 🚫 **No Unbounded Growth:** When a new canonical plan lands, look for the plan it supersedes or the finished one beside it and move it to `.agents/plans/archive/`. The active count should not climb with each landing.
+* 🚫 **Preserve Link Integrity:** When moving or archiving plans, verify all markdown links in `/about/plans/` and related `.spw` files.
 
-- After every small commit
-- To “complete” indexes for folders with no PLAN.md
-- As a substitute for archiving landed work
+---
 
-## Workflow
+## 📐 Plan Lifecycle & Triage Matrix
 
-1. Census first: PLAN / FIX-only / WIP-only / template / empty / huge.
-2. **Archive or close** at least as much as you re-link (quota mindset).
-3. Update dispatch only for durable concepts (`site.spw`, conventions index).
-4. Touch public `/about/plans/` only when human navigation actually broke.
-5. Prefer virtual IA (indexes, archive notes) over mass directory moves.
-6. Record the sweep briefly on `agent-optimization/PLAN.md` if meta-track.
+| Status Category | Criteria | Location | Action |
+| :--- | :--- | :--- | :--- |
+| **Canonical Track** | Evergreen, foundational architecture tracks | `.agents/plans/<track>/` | Keep active and cross-linked |
+| **Active Backlog** | In-progress multi-surface engineering | `.agents/plans/<slug>/` | Complete within milestone |
+| **FIX Queue** | Narrow regression triage | `.agents/plans/<slug>/FIX.md` | Close & delete/archive post-fix |
+| **Landed / Dormant** | Shipped feature or abandoned exploration | `.agents/plans/archive/` | Move to archive, update links |
 
-## Overgrowth (take seriously)
+---
 
-- No new empty `index.spw` without an owner plan.
-- FIX.md-only folders are queues—keep them narrow and closable.
-- Template-only folders are tooling—label them, do not treat as backlog.
-- If you keep re-running the same census, propose a small cache under
-  `.agents/state/` (see agentic-dev-contracts)—do not hand-regenerate forever.
-- Promote only durable rules into `planning-ecology.spw`.
+## 🌌 Tooling & Validation Ladder
 
-## Validation
+Check plan drift with the site's own sensor. The `spw:plan:*` aliases read the workbench's plans, not these, and fail here with "no active feature plan".
 
-- `git diff --check`
-- `rg` for moved slugs and dispatch entries
-- Skills README still makes sense
-- Nonstandard folder list shrank or was consciously documented
+```bash
+# 1. What each live plan claims, checked against the tree (stale Status, broken links,
+#    missing scripts, renamed paths, unknown commits); --check fails on a broken instruction:
+npm run audit:plans -- --check
+npm run plans:index:check
 
-## Related
+# 2. Census: active plans and empty indexes (compare before and after; `spw tree` resolves inside the workbench and does not see these)
+find .agents/plans -name PLAN.md -not -path '*/archive/*' | wc -l
+find .agents/plans -name index.spw -not -path '*/archive/*' -empty | wc -l
 
-Commit-skill-induction audit: plan ecology inflation is a measured failure mode.
-Archive is a first-class semantic-capacity operation.
+# 3. Verify markdown & diff hygiene:
+git diff --check
+
+# 4. Full local verification gate:
+npm run check:local
+```

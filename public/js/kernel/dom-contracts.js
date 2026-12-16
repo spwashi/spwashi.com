@@ -9,11 +9,16 @@
  * --------------------------------------------------------------------------
  */
 
-import { detectOperator } from '/public/js/kernel/shared.js';
+import { detectOperator } from '/public/js/kernel/operator-detection.js';
+import { createMeasuredLane } from '/public/js/kernel/measured-frame.js';
+import { readViewportBox } from '/public/js/kernel/viewport.js';
 
 export const CORE_COMPONENT_SELECTORS = Object.freeze([
-  '.site-frame',
+  '.spw-frame',
+  '[data-spw-kind="frame"]',
+  '.spw-panel',
   '.frame-panel',
+  '.spw-card',
   '.frame-card',
   '.media-card',
   '.media-focus-card',
@@ -60,11 +65,13 @@ export const SEMANTIC_ATTRIBUTE_SELECTORS = Object.freeze([
 ]);
 
 export const OPERATOR_SIGNAL_SELECTORS = Object.freeze([
+  '[data-spw-operator]',
+  '[data-spw-handle]',
+  '.spw-chip',
   '.frame-sigil',
   '.frame-card-sigil',
   '.frame-panel-sigil',
   '.syntax-token',
-  '.operator-chip',
   '.spec-pill',
   '.header-sigil',
   '.site-footer__brand',
@@ -96,6 +103,18 @@ export const COMPONENT_KIND_VALUES = Object.freeze([
 
 export const COMPONENT_KIND_SHELL_EXCLUSION = ':not(body):not(main)';
 
+/**
+ * Shell and floating chrome are hosts, not page components. Annotators may read
+ * and describe what sits inside them, but never stamp a component kind there:
+ * the component rules in components/foundation.css (containment, padding)
+ * then reflow the header after load and push the page down.
+ */
+export const SHELL_CHROME_SELECTOR = '.site-header, body > header, nav[data-spw-kind="shell"], [data-spw-floating-chrome="true"]';
+
+export function isInsideShellChrome(el) {
+  return Boolean(el?.parentElement?.closest?.(SHELL_CHROME_SELECTOR));
+}
+
 export const COMPONENT_KIND_MIRROR_SELECTOR = [
   `[data-spw-component-kind]${COMPONENT_KIND_SHELL_EXCLUSION}`,
   `[data-spw-kind]${COMPONENT_KIND_SHELL_EXCLUSION}`,
@@ -109,7 +128,7 @@ export const HOOK_REGION_SELECTOR = [
 ].join(', ');
 
 export const REGION_SELECTORS = Object.freeze([
-  '.site-frame',
+  '.spw-frame',
   '[data-spw-kind="frame"]',
   '[data-spw-kind="panel"]',
   '[data-spw-kind="card"]',
@@ -136,7 +155,9 @@ export const COMPONENT_SELECTORS = Object.freeze([
 ]);
 
 export const MODULE_SELECTORS = Object.freeze([
-  '.site-frame',
+  '.spw-frame',
+  '[data-spw-kind="frame"]',
+  '.spw-panel',
   '.frame-panel',
   '.frame-card',
   '.software-card',
@@ -146,7 +167,9 @@ export const MODULE_SELECTORS = Object.freeze([
 ]);
 
 export const SEMANTIC_CHROME_SELECTORS = Object.freeze([
-  '.site-frame',
+  '.spw-frame',
+  '[data-spw-kind="frame"]',
+  '.spw-panel',
   '.frame-panel',
   '.frame-card',
   '.mode-panel',
@@ -161,8 +184,10 @@ export const MODULE_SELECTOR = MODULE_SELECTORS.join(', ');
 export const REGION_SELECTOR = REGION_SELECTORS.join(', ');
 export const SEMANTIC_CHROME_SELECTOR = SEMANTIC_CHROME_SELECTORS.join(', ');
 
-export const FRAME_SELECTOR = '.site-frame, [data-spw-kind="frame"]';
-export const REGION_HOST_SELECTOR = '.site-frame, .frame-panel, .frame-card, [data-spw-kind], [data-spw-role]';
+export const FRAME_SELECTOR = '.spw-frame, [data-spw-kind="frame"]';
+export const REGION_HOST_SELECTOR = '.spw-frame, [data-spw-kind="frame"], .spw-panel, .frame-panel, .spw-card, .frame-card, [data-spw-kind], [data-spw-role]';
+export const ENTRY_SPINE_SELECTOR = '[data-spw-region-role="entry-spine"]';
+export const CHIP_SELECTOR = '[data-spw-operator], .spw-chip, .frame-sigil';
 
 export const ANNOTATION_LAYER_REGION_SELECTORS = Object.freeze([
   'main [data-spw-kind]',
@@ -219,14 +244,33 @@ export const FLOATING_CHROME_CONTRACT = Object.freeze({
     'surface-map',
     'surface-map-panel',
     'state-inspector',
-    'state-satchel',
     'pwa-status',
     'persona-tooltip',
     'persona-burst',
+    'attention-posture-panel',
     'pronunciation-hint',
     'collection-dock',
     'collection-toast-stack',
+    'site-search',
+    /*
+     * `debug` has no producer by design. It is the opt-in role for chrome that
+     * should disappear in the reader display layer (modes/display-layers.css).
+     * Reader is the default layer, so opting in hides the element site-wide.
+     */
+    'debug',
+  ]),
+  /*
+   * Islands name the persistent surface a piece of chrome belongs to, which is
+   * a different axis from role (what it is) and tier (how high it paints).
+   * Several islands host chrome under more than one role.
+   */
+  islands: Object.freeze([
+    'state-satchel',
     'query-composer',
+    'region-menu-popover',
+    'parallel-navigator',
+    'attention-posture-preview',
+    'search-dialog',
   ]),
   portableUse:
     'Use annotateFloatingChromeElement(...) when a runtime-created element floats above normal document flow and CSS needs a readable layer tier.',
@@ -239,7 +283,6 @@ const FLOATING_CHROME_DOCKED_ROLES = Object.freeze([
   'section-handle',
   'section-handle-shell',
   'state-inspector',
-  'state-satchel',
   'collection-dock',
 ]);
 
@@ -249,7 +292,6 @@ const FLOATING_CHROME_ROLE_SLOTS = Object.freeze({
   'section-handle': 'bottom-left-travel',
   'section-handle-shell': 'bottom-left-travel',
   'state-inspector': 'bottom-right-satchel',
-  'state-satchel': 'bottom-right-satchel',
   'cauldron-chip': 'bottom-right-satchel',
   'surface-map': 'right-middle',
   'surface-map-panel': 'right-middle',
@@ -264,11 +306,12 @@ const FLOATING_CHROME_ROLE_SLOTS = Object.freeze({
   'pwa-status': 'toast',
   'persona-tooltip': 'popover',
   'persona-burst': 'toast',
+  'attention-posture-panel': 'popover',
   'pronunciation-hint': 'popover',
   'discovery-modal': 'modal',
   'collection-dock': 'bottom-center',
   'collection-toast-stack': 'toast',
-  'query-composer': 'bottom-right-satchel',
+  'site-search': 'sheet',
 });
 
 export const FEATURE_CLUSTER_CONTRACT = Object.freeze({
@@ -339,6 +382,7 @@ export function createFloatingChromeDescriptor(options = {}) {
     role = '',
     tier = '',
     slot = '',
+    island = '',
     mutator = '',
     reason = '',
     stylingAxis = 'floating-chrome',
@@ -353,6 +397,7 @@ export function createFloatingChromeDescriptor(options = {}) {
     spwChromeRole: role || null,
     spwChromeTier: tier || null,
     spwChromeSlot: resolvedSlot || null,
+    spwChromeIsland: island || null,
     spwRuntimeMutator: mutator || null,
     spwRuntimeMutationReason: reason || null,
     spwRuntimeStylingAxis: stylingAxis || null,
@@ -364,6 +409,7 @@ export function createFloatingChromeDescriptor(options = {}) {
     role,
     tier,
     slot: resolvedSlot,
+    island,
     mutator,
     reason,
     stylingAxis,
@@ -384,10 +430,14 @@ export function annotateFloatingChromeElement(el, options = {}) {
    */
   const descriptor = createFloatingChromeDescriptor(options);
 
-  return writeRuntimeDatasetValues(el, descriptor.entries, {
+  const changed = writeRuntimeDatasetValues(el, descriptor.entries, {
     source: descriptor.mutator || 'floating-chrome',
     reason: descriptor.reason || 'floating-chrome',
   });
+  // Observation is lifecycle wiring, not a side effect of annotation changing.
+  // Authored or remounted chrome may already carry the complete descriptor.
+  observeFloatingChromeSize(el);
+  return changed;
 }
 
 function isSectionHandleShellSibling(el) {
@@ -471,6 +521,32 @@ function measureFloatingChromeOcclusion(nodes = []) {
   };
 }
 
+/*
+ * Stranded chrome: docked chrome that is rendered, has a box, and lies wholly
+ * outside the visual viewport. Occlusion cannot see it, because nothing
+ * overlaps an element that is not on screen, and the lane reads it as a
+ * healthy occupant. The shape it catches is a fixed box whose containing
+ * block stopped being the viewport: a transform, contain, or position on html
+ * or on a floating ancestor (css-instruction.spw#flow_ownership), or a slot
+ * offset pushed past an edge. Only docked roles are measured; transient
+ * toasts and the skip link park off-canvas by design.
+ */
+export function measureFloatingChromeStranding(nodes = [], viewport = readViewportBox()) {
+  const stranded = [];
+  nodes.forEach((node) => {
+    const role = node?.dataset?.spwChromeRole || 'chrome';
+    if (!FLOATING_CHROME_DOCKED_ROLES.includes(role)) return;
+    const rect = node.getBoundingClientRect?.();
+    if (!rect || rect.width <= 0 || rect.height <= 0) return;
+    const outside = rect.bottom <= viewport.top
+      || rect.top >= viewport.bottom
+      || rect.right <= viewport.left
+      || rect.left >= viewport.right;
+    if (outside) stranded.push(`${role}:${node.dataset?.spwChromeSlot || 'unassigned'}`);
+  });
+  return stranded;
+}
+
 function resolveFloatingChromeCompetition(openCount, dockedOpenCount, overlap = false) {
   if (overlap) return 'crowded';
   if (openCount <= 1 && dockedOpenCount <= 1) return 'clear';
@@ -484,6 +560,8 @@ const BOTTOM_LANE_MENU_CLEARANCE_PX = 68;
 const BOTTOM_LANE_MANAGED_STYLE_KEYS = Object.freeze([
   '--spw-floating-slot-section-handle',
   '--spw-floating-slot-satchel',
+  '--spw-floating-slot-collection',
+  '--spw-floating-slot-cauldron',
   '--spw-floating-slot-console',
   '--spw-floating-slot-parallel-nav',
   '--spw-floating-bottom-rail',
@@ -498,37 +576,240 @@ const BOTTOM_LANE_MANAGED_STYLE_KEYS = Object.freeze([
 ]);
 
 let bottomLaneListenersBound = false;
+let floatingChromeResizeObserver = null;
+const floatingChromeSeenConnected = new WeakSet();
+const pendingFloatingChromeSources = new Set();
+const pendingFloatingChromeReasons = new Set();
+
+/*
+ * The lane measures geometry, so it settles at most once per frame, after that
+ * frame's own style pass (kernel/measured-frame.js): a pass taken inside the
+ * frame callback read the viewport box and root style against everything the
+ * frame's other writers had just dirtied. Callers that do not read the
+ * returned snapshot request a pass instead of running one; sources and reasons
+ * from the same frame travel together so the pass stays attributable in the
+ * runtime mutation log.
+ */
+const floatingChromeSyncLane = createMeasuredLane(() => {
+  const source = [...pendingFloatingChromeSources].join(' ') || 'floating-chrome';
+  const reason = [...pendingFloatingChromeReasons].join(' ') || 'requested';
+  pendingFloatingChromeSources.clear();
+  pendingFloatingChromeReasons.clear();
+  syncFloatingChromeState(globalThis.document, { source, reason });
+});
+
+export function requestFloatingChromeSync(options = {}) {
+  if (options.source) pendingFloatingChromeSources.add(options.source);
+  if (options.reason) pendingFloatingChromeReasons.add(options.reason);
+  floatingChromeSyncLane.schedule();
+}
+
+/*
+ * Chrome announces its own arc. A ResizeObserver reports the first box when an
+ * element mounts, each size change as it expands, reduces, or hides, and an
+ * empty box when it leaves. The lane re-measures when chrome changes instead of
+ * on every scroll frame. Targets that were connected and then left are released
+ * so transient toasts are not retained.
+ */
+function observeFloatingChromeSize(el) {
+  if (typeof globalThis.ResizeObserver !== 'function') {
+    requestFloatingChromeSync({ source: 'floating-chrome', reason: 'chrome-annotated' });
+    return;
+  }
+  floatingChromeResizeObserver ||= new globalThis.ResizeObserver((entries) => {
+    entries.forEach(({ target }) => {
+      if (target.isConnected) floatingChromeSeenConnected.add(target);
+      else if (floatingChromeSeenConnected.has(target)) floatingChromeResizeObserver.unobserve(target);
+    });
+    requestFloatingChromeSync({ source: 'floating-chrome', reason: 'chrome-resized' });
+  });
+  floatingChromeResizeObserver.observe(el);
+}
 
 function ensureBottomLaneListeners() {
   if (bottomLaneListenersBound || typeof globalThis.window === 'undefined') return;
   bottomLaneListenersBound = true;
-  const resync = () => {
-    globalThis.requestAnimationFrame(() => {
-      syncFloatingChromeState(globalThis.document, {
-        source: 'floating-chrome',
-        reason: 'viewport-resize',
-      });
-    });
-  };
+  // Scroll does not move fixed chrome; a changed viewport box does. Chrome that
+  // moves on scroll (the section handle) already reports its own visibility.
+  const resync = () => requestFloatingChromeSync({ source: 'floating-chrome', reason: 'viewport-resize' });
   globalThis.window.addEventListener('resize', resync, { passive: true });
   globalThis.window.visualViewport?.addEventListener?.('resize', resync, { passive: true });
-  globalThis.window.addEventListener('scroll', resync, { passive: true });
 }
 
-function isMobileBottomLane() {
+/* The one canonical answer to "is this a small/coarse-pointer viewport",
+   shared instead of re-authored — layout-assumptions.js, region-menu.js, and
+   state-inspector.js each used to carry their own copy of this exact query
+   string. See .spw/audits/pointer-device-detection-2026-09.spw. */
+export function isMobileBottomLane() {
   return globalThis.matchMedia?.(BOTTOM_LANE_MOBILE_QUERY)?.matches ?? false;
 }
 
+/* The shared answer to "does the primary pointer both hover and resolve
+   finely" — resonance-probe.js and interaction-progression.js each carried
+   their own copy of this exact query. Takes a view (not just reads
+   globalThis) so a root in another document/defaultView still resolves
+   against its own window, not the top-level one. */
+export function supportsFinePointerHover(view = globalThis) {
+  return view?.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches === true;
+}
+
+/* The two single-axis environment reads underneath contextual-ui.js,
+   shell-disclosure.js, and svg-tunability.js's own pointer/hover
+   classifiers — each authored the same '(pointer: coarse)' / '(hover:
+   hover)' queries independently and combined them into a three-way token
+   with its own vocabulary and precedence. Sharing these two booleans lets
+   each caller keep its own output tokens (coarse/fine, hover/touch,
+   hoverless/coarse/fine, ...) without re-typing the query. Named to match
+   image-metaphysics.js's existing isCoarsePointerEnvironment rather than
+   adding a third naming style; that file and the *Event(event) variants in
+   region-menu.js/brace-gestures.js (per-interaction pointerType, not an
+   environment query) are a separate consolidation, out of scope here — see
+   .spw/audits/pointer-device-detection-2026-09.spw. */
+export function isCoarsePointerEnvironment(view = globalThis) {
+  return view?.matchMedia?.('(pointer: coarse)')?.matches === true;
+}
+
+export function supportsHoverEnvironment(view = globalThis) {
+  return view?.matchMedia?.('(hover: hover)')?.matches === true;
+}
+
+/* Native activation that gesture machines must not steal. summary is the
+   details disclosure; contenteditable is an editor. label is its control's
+   hit area: a frame that captured a press on a pill's text took the release
+   too, and the radio inside never heard the click (folio thread pills,
+   2026-09-26). tabindex is omitted — chips and living terms use it and ARE
+   the affordance. See .spw/audits/touch-gesture-contracts-2026-09.spw. */
+export const NATIVE_CONTROL_SELECTOR = [
+  'a[href]',
+  'button',
+  'input',
+  'label',
+  'select',
+  'textarea',
+  'summary',
+  '[role="button"]',
+  '[role="link"]',
+  '[role="switch"]',
+  '[contenteditable="true"]',
+].join(', ');
+
+export function isNativeControl(node) {
+  return Boolean(node?.matches?.(NATIVE_CONTROL_SELECTOR));
+}
+
+/* True when `target` is the handle itself, or no native control sits between
+   them. A nested link/button/summary keeps its own click; the handle's
+   hold/arm machine must not run. Lifted from annotation-layer.js after the
+   header-nav steal; brace-gestures and region-menu had the same closest()
+   shape on hooks and feature hosts. */
+export function isOwnAffordanceTarget(handle, target) {
+  if (!handle) return false;
+  if (!target || target === handle) return true;
+  if (typeof target.closest !== 'function') return true;
+  const interactive = target.closest(NATIVE_CONTROL_SELECTOR);
+  return !interactive || interactive === handle;
+}
+
+/* Mode-switch buttons reuse .frame-sigil, which brace and region-menu treat as
+   gesture hosts. The leaf control is the lens; hold, double-tap, and brace
+   must not claim it. See .spw/audits/touch-gesture-contracts-2026-09.spw. */
+export const LENS_MODE_CONTROL_SELECTOR = [
+  '.mode-switch',
+  '[data-mode-group][data-set-mode]',
+].join(', ');
+
+export function isLensModeControl(node) {
+  return Boolean(node?.closest?.(LENS_MODE_CONTROL_SELECTOR));
+}
+
+/* How long a grounded reading stays legible. Long enough to be seen as an
+   answer, short enough that it never reads as a stuck state. Matches the
+   commit band rather than the settle band: grounding is a resolution, not a
+   decay. */
+const GROUNDED_READING_MS = 520;
+
+/* The negative pole of the charge ladder.
+ *
+ * charge-cycle.spw has always listed `grounded` among its phases and
+ * charge-field.js has always carried an intensity for it, but nothing ever
+ * wrote it as a *reading* — so an interaction that moved nothing produced
+ * nothing, which is the one outcome interaction-microstates.spw#reward_contract
+ * forbids: "An interaction the surface swallows is a contract violation, not a
+ * neutral outcome." Its own potential_forms names the remedy, "unavailable arcs
+ * read as grounded, with the reason inspectable". This is that writer.
+ *
+ * Grounding is deliberately event-driven and self-clearing. A host grounded at
+ * first paint would advertise deadness before anyone touched it, which
+ * electrostatic-affordances.spw#do_not_author rules out for charge stickers
+ * generally. Nothing here is persisted and nothing accumulates.
+ *
+ * `reason` rides the existing runtime-mutation channel rather than a new
+ * attribute family, so the answer to "why did nothing happen" is inspectable
+ * in the same place every other runtime write already explains itself.
+ */
+export function groundInteraction(el, reason = 'no-arc', options = {}) {
+  if (!(el instanceof Element)) return false;
+  // Never overwrite a live charge. A terminal mid-discharge is doing something;
+  // grounding is only for the case where nothing is.
+  const current = el.dataset?.spwCharge;
+  if (current && current !== 'grounded') return false;
+
+  writeRuntimeDatasetValues(el, {
+    spwCharge: 'grounded',
+    spwRuntimeMutator: options.mutator || 'ground',
+    spwRuntimeMutationReason: reason,
+    spwRuntimeStylingAxis: 'charge',
+  }, {
+    source: options.mutator || 'ground',
+    reason,
+  });
+
+  const view = el.ownerDocument?.defaultView || globalThis;
+  view.clearTimeout?.(groundedTimers.get(el));
+  groundedTimers.set(el, view.setTimeout?.(() => {
+    groundedTimers.delete(el);
+    if (el.dataset?.spwCharge === 'grounded') {
+      removeDatasetValues(el, ['spwCharge', 'spwRuntimeMutationReason']);
+    }
+  }, options.duration || GROUNDED_READING_MS));
+
+  return true;
+}
+
+const groundedTimers = new WeakMap();
+
+/**
+ * Inline room actually available to floating chrome.
+ *
+ * `innerWidth` ignores the visual viewport, so under pinch-zoom or a virtual
+ * keyboard the lane maths believed it had the full layout width and sized the
+ * chrome for room that was not on screen. This file already reads
+ * `visualViewport` elsewhere; the bottom lane was the one place still asking
+ * the window.
+ */
+function viewportInlinePx() {
+  return Math.max(1, readViewportBox().width || 360);
+}
+
+/* One lane pass holds one root computed style. Resolving it again for every
+   converted slot value and every inset edge repeated the lookup up to eleven
+   times per pass. */
+let laneRootStyle = null;
+
+function readLaneRootStyle() {
+  return laneRootStyle
+    || globalThis.getComputedStyle?.(globalThis.document?.documentElement)
+    || null;
+}
+
 function pxToRem(px) {
-  const rootStyle = globalThis.getComputedStyle?.(globalThis.document?.documentElement);
-  const fontSize = Number.parseFloat(rootStyle?.fontSize) || 16;
+  const fontSize = Number.parseFloat(readLaneRootStyle()?.fontSize) || 16;
   return `${(px / fontSize).toFixed(3)}rem`;
 }
 
 function readSafeAreaInsetPx(edge = 'bottom') {
-  const root = globalThis.document?.documentElement;
-  if (!root || !globalThis.getComputedStyle) return BOTTOM_LANE_SLOT_GAP_PX;
-  const style = globalThis.getComputedStyle(root);
+  const style = readLaneRootStyle();
+  if (!style) return BOTTOM_LANE_SLOT_GAP_PX;
   const token = style.getPropertyValue(
     edge === 'bottom' ? '--spw-floating-slot-bottom-base' : '--spw-floating-slot-gutter'
   ).trim();
@@ -580,6 +861,24 @@ function findBottomLaneInspector(doc) {
   return doc.querySelector('[data-spw-state-inspector-root]');
 }
 
+/**
+ * The collection dock shares the bottom lane.
+ *
+ * It registers as `collection-dock` floating chrome anchored bottom-center, so
+ * it participates in occlusion and competition by role — but its height never
+ * entered the lane arithmetic, which is why it sat on top of the navigation.
+ * A lane occupant the lane cannot measure is an occupant the lane will cover
+ * something with.
+ */
+function findBottomLaneCollectionDock(doc) {
+  const dock = doc.querySelector('.spw-reward-dock');
+  if (!(dock instanceof globalThis.HTMLElement)) return null;
+  if (dock.hidden || dock.getAttribute('aria-hidden') === 'true') return null;
+  // Pending reveal means it is not painted yet and owes the lane nothing.
+  if (dock.dataset.spwRewardReveal !== 'revealed') return null;
+  return dock;
+}
+
 function findBottomLaneConsole(doc) {
   const consoleNode = doc.querySelector('.spw-console');
   if (!(consoleNode instanceof globalThis.HTMLElement)) return null;
@@ -618,6 +917,8 @@ function measureAndApplyBottomLane(doc, html, { competition, occlusion }) {
     ? inspectorRoot?.querySelector?.('.spw-state-inspector__panel:not([hidden])')
     : null;
   const launchMeasure = measureElementChrome(inspectorLaunch);
+  const dockMeasure = measureElementChrome(findBottomLaneCollectionDock(doc));
+  const cauldronMeasure = measureElementChrome(doc.querySelector('.spw-cauldron-chip:not([hidden])'));
   const panelMeasure = measureElementChrome(inspectorPanel);
   const navOpen = mobile && (
     surfaceMapEl?.classList?.contains('is-open')
@@ -634,7 +935,7 @@ function measureAndApplyBottomLane(doc, html, { competition, occlusion }) {
     ? measureElementChrome(surfaceMapEl?.querySelector?.('.spw-nav-strip') || surfaceMapEl)
     : null;
 
-  if (!handleMeasure && !launchMeasure && !consoleMeasure && !surfaceMeasure && !panelMeasure && !navPanelMeasure) {
+  if (!handleMeasure && !launchMeasure && !consoleMeasure && !surfaceMeasure && !panelMeasure && !navPanelMeasure && !dockMeasure && !cauldronMeasure) {
     clearBottomLaneManagedStyles(html);
     writeRuntimeDatasetValues(html, {
       spwBottomLaneManaged: null,
@@ -662,7 +963,7 @@ function measureAndApplyBottomLane(doc, html, { competition, occlusion }) {
     vars['--spw-floating-slot-console'] = pxToRem(safeBottomPx + menuClearancePx);
   }
 
-  const travelRowHeightPx = Math.max(handleMeasure?.height || 0, launchMeasure?.height || 0, 0);
+  const travelRowHeightPx = Math.max(handleMeasure?.height || 0, launchMeasure?.height || 0, dockMeasure?.height || 0, 0);
   const travelRowBottomPx = tierBottomPx;
 
   vars['--spw-floating-slot-section-handle'] = pxToRem(travelRowBottomPx);
@@ -704,12 +1005,20 @@ function measureAndApplyBottomLane(doc, html, { competition, occlusion }) {
   if (mobile && (handleMeasure || launchMeasure)) {
     const satchelLanePx = launchMeasure?.width
       ? Math.ceil(launchMeasure.width + 16)
-      : Math.min(184, ((globalThis.innerWidth || 360) * 0.5) - 13);
+      : Math.min(184, ((viewportInlinePx() || 360) * 0.5) - 13);
     const gutterPx = Math.max(BOTTOM_LANE_SLOT_GAP_PX, safeSidePx);
-    const leftLaneMaxPx = Math.max(
-      152,
-      (globalThis.innerWidth || 360) - satchelLanePx - (gutterPx * 2) - BOTTOM_LANE_SLOT_GAP_PX
-    );
+    // Mobile docks occupy separate rows: current-room text must not compete
+    // with the satchel's intrinsic label width.
+    const leftLaneMaxPx = Math.max(1, viewportInlinePx() - (gutterPx * 2));
+    if (handleMeasure && launchMeasure) {
+      const satchelBottomPx = travelRowBottomPx + handleMeasure.height + BOTTOM_LANE_SLOT_GAP_PX;
+      const navBottomPx = satchelBottomPx + launchMeasure.height + BOTTOM_LANE_SLOT_GAP_PX;
+      vars['--spw-floating-slot-satchel'] = pxToRem(satchelBottomPx);
+      vars['--spw-floating-bottom-rail'] = pxToRem(satchelBottomPx);
+      vars['--spw-floating-slot-parallel-nav'] = pxToRem(navBottomPx);
+      clearancePx = Math.max(clearancePx, navBottomPx + (surfaceMeasure?.height || 0));
+      vars['--spw-bottom-chrome-clearance'] = pxToRem(clearancePx + BOTTOM_LANE_SLOT_GAP_PX);
+    }
 
     vars['--spw-floating-inline-gutter'] = pxToRem(gutterPx);
     vars['--spw-floating-satchel-lane'] = pxToRem(satchelLanePx);
@@ -718,20 +1027,51 @@ function measureAndApplyBottomLane(doc, html, { competition, occlusion }) {
     vars['--spw-floating-handle-transform'] = 'none';
     vars['--spw-floating-handle-max-inline-size'] = pxToRem(leftLaneMaxPx);
 
-    if (handleMeasure && launchMeasure) laneMode = 'split';
+    if (handleMeasure && launchMeasure && laneMode !== 'stacked') laneMode = 'split';
     else if (handleMeasure) laneMode = 'handle-only';
     else laneMode = 'satchel-only';
   } else if (!mobile) {
     const gutterPx = Math.max(BOTTOM_LANE_SLOT_GAP_PX, safeSidePx);
-    const leftSnapMaxPx = Math.max(240, Math.min(420, (globalThis.innerWidth || 1200) * 0.38));
+    const leftSnapMaxPx = Math.max(240, Math.min(420, (viewportInlinePx() || 1200) * 0.38));
+
+    /*
+     * The satchel lane is the satchel's own width, not the handle's budget.
+     *
+     * This branch used to assign `leftSnapMaxPx` to both, which gave the satchel
+     * a max-inline-size of 240-420px regardless of what it contains — and the
+     * error did not stop there. `--spw-floating-left-lane-max` is derived by
+     * subtracting the satchel lane from the viewport, so a satchel lane taken
+     * from the handle's budget also told the left lane it had far less room
+     * than it does. One wrong value mis-sized the satchel and starved the page
+     * navigation beside it.
+     *
+     * `launchMeasure` is resolved above for every viewport, so the measurement
+     * was already available; only the mobile branch was using it.
+     */
+    const satchelLanePx = launchMeasure?.width
+      ? Math.ceil(launchMeasure.width + BOTTOM_LANE_SLOT_GAP_PX)
+      : leftSnapMaxPx;
+
     vars['--spw-floating-inline-gutter'] = pxToRem(gutterPx);
     vars['--spw-floating-handle-inline-start'] = pxToRem(gutterPx);
     vars['--spw-floating-handle-inline-end'] = 'auto';
     vars['--spw-floating-handle-transform'] = 'none';
     vars['--spw-floating-handle-max-inline-size'] = pxToRem(leftSnapMaxPx);
-    vars['--spw-floating-satchel-lane'] = pxToRem(leftSnapMaxPx);
+    vars['--spw-floating-satchel-lane'] = pxToRem(satchelLanePx);
     laneMode = 'desktop-snap';
   }
+
+  // Collection shares the utility row with the satchel, never the travel rail.
+  // The cauldron shortcut gets the next free row; toast clearance includes it.
+  const utilityBottomPx = mobile && handleMeasure
+    ? travelRowBottomPx + handleMeasure.height + BOTTOM_LANE_SLOT_GAP_PX
+    : travelRowBottomPx;
+  vars['--spw-floating-slot-collection'] = pxToRem(utilityBottomPx);
+  if (dockMeasure) clearancePx = Math.max(clearancePx, utilityBottomPx + dockMeasure.height);
+  const cauldronBottomPx = clearancePx + BOTTOM_LANE_SLOT_GAP_PX;
+  vars['--spw-floating-slot-cauldron'] = pxToRem(cauldronBottomPx);
+  if (cauldronMeasure) clearancePx = cauldronBottomPx + cauldronMeasure.height;
+  vars['--spw-bottom-chrome-clearance'] = pxToRem(clearancePx + BOTTOM_LANE_SLOT_GAP_PX);
 
   const overlap = occlusion?.state === 'overlap';
   if (competition === 'crowded' || overlap) {
@@ -741,8 +1081,10 @@ function measureAndApplyBottomLane(doc, html, { competition, occlusion }) {
     handleLane = 'compact';
   }
 
+  // Change-only: these land on the root, and a redundant set still invalidates
+  // style for the whole document on the next read.
   Object.entries(vars).forEach(([key, value]) => {
-    html.style.setProperty(key, value);
+    if (html.style.getPropertyValue(key) !== value) html.style.setProperty(key, value);
   });
 
   writeRuntimeDatasetValues(html, {
@@ -770,13 +1112,19 @@ function measureAndApplyBottomLane(doc, html, { competition, occlusion }) {
 // this list to opt a role into pressure-driven collapse.
 const FLOATING_CHROME_COLLAPSIBLE_ROLES = Object.freeze(['collection-dock']);
 
+/* The settled pulse: emitted after a pass that changed who occupies the lane or
+   how it is packed. Consumers re-measure on it instead of polling for late chrome. */
+export const FLOATING_CHROME_SETTLED_EVENT = 'spw:floating-chrome-settled';
+let lastFloatingChromeSignature = '';
+let crowdedHoldKey = '';
+
 function applyChromeCollapse(open = [], competition = 'clear', collidingNodes = new Set()) {
   let collapsed = 0;
   for (const node of open) {
     if (!FLOATING_CHROME_COLLAPSIBLE_ROLES.includes(node.dataset.spwChromeRole)) continue;
     const pressured = competition === 'crowded' || collidingNodes.has(node);
     if (pressured) {
-      node.dataset.spwChromeCollapse = 'pressured';
+      if (node.dataset.spwChromeCollapse !== 'pressured') node.dataset.spwChromeCollapse = 'pressured';
       collapsed += 1;
     } else if (node.dataset.spwChromeCollapse) {
       delete node.dataset.spwChromeCollapse;
@@ -803,15 +1151,28 @@ export function syncFloatingChromeState(root = document, options = {}) {
   const dockedOpen = open.filter((node) => FLOATING_CHROME_DOCKED_ROLES.includes(node.dataset.spwChromeRole));
   const dockedOpenCount = dockedOpen.length;
   const occlusion = measureFloatingChromeOcclusion(open);
-  const competition = resolveFloatingChromeCompetition(
-    open.length,
-    dockedOpenCount,
-    occlusion.state === 'overlap'
-  );
+  const stranded = measureFloatingChromeStranding(rendered);
+  const overlap = occlusion.state === 'overlap';
+  /* Reduction is a response, not a new layout to re-test. Once overlap crowds
+     the lane it stays crowded until its occupants or the viewport width change;
+     otherwise reduced chrome stops overlapping, expands, and overlaps again,
+     and the resize observer would carry that flicker frame after frame. */
+  const holdKey = `${openRoles.join(' ')}|${Math.round(viewportInlinePx())}`;
+  const held = !overlap && crowdedHoldKey === holdKey;
+  const competition = held
+    ? 'crowded'
+    : resolveFloatingChromeCompetition(open.length, dockedOpenCount, overlap);
+  crowdedHoldKey = overlap || held ? holdKey : '';
   // Redundancy handling: collapse ambient chrome that is crowded or overlapping.
   const collapsedCount = applyChromeCollapse(open, competition, occlusion.collidingNodes);
   ensureBottomLaneListeners();
-  const bottomLane = measureAndApplyBottomLane(doc, html, { competition, occlusion });
+  laneRootStyle = globalThis.getComputedStyle?.(html) || null;
+  let bottomLane = null;
+  try {
+    bottomLane = measureAndApplyBottomLane(doc, html, { competition, occlusion });
+  } finally {
+    laneRootStyle = null;
+  }
 
   writeRuntimeDatasetValues(html, {
     spwFloatingChromeCount: String(rendered.length),
@@ -824,6 +1185,7 @@ export function syncFloatingChromeState(root = document, options = {}) {
     spwFloatingChromeBottom: dockedOpenCount ? 'occupied' : 'clear',
     spwFloatingChromeOcclusion: open.length > 1 ? occlusion.state : 'clear',
     spwFloatingChromeOcclusionPairs: occlusion.collisions.join('|') || null,
+    spwFloatingChromeStranded: stranded.join(' ') || null,
     spwFloatingChromeCollapsed: collapsedCount ? String(collapsedCount) : null,
     spwRuntimeMutator: options.source || 'floating-chrome',
     spwRuntimeMutationReason: options.reason || 'chrome-state-sync',
@@ -832,6 +1194,30 @@ export function syncFloatingChromeState(root = document, options = {}) {
     source: options.source || 'floating-chrome',
     reason: options.reason || 'chrome-state-sync',
   });
+
+  const signature = [
+    openRoles.join(' '),
+    competition,
+    occlusion.state,
+    stranded.join(' '),
+    collapsedCount,
+    bottomLane?.laneMode || '',
+    bottomLane?.handleLane || '',
+    Math.round(bottomLane?.clearancePx || 0),
+  ].join('|');
+  if (signature !== lastFloatingChromeSignature) {
+    lastFloatingChromeSignature = signature;
+    doc.dispatchEvent?.(new globalThis.CustomEvent(FLOATING_CHROME_SETTLED_EVENT, {
+      detail: {
+        source: options.source || 'floating-chrome',
+        reason: options.reason || 'chrome-state-sync',
+        openRoles,
+        competition,
+        laneMode: bottomLane?.laneMode || null,
+        clearancePx: bottomLane ? Math.round(bottomLane.clearancePx) : null,
+      },
+    }));
+  }
 
   return {
     count: rendered.length,
@@ -843,6 +1229,7 @@ export function syncFloatingChromeState(root = document, options = {}) {
     openSlots,
     competition,
     occlusion,
+    stranded,
     collapsedCount,
     bottomLane,
   };
@@ -852,22 +1239,6 @@ function clearPopupPlacementStyles(popover) {
   ['left', 'right', 'top', 'bottom', 'width', 'maxWidth', 'maxHeight'].forEach((property) => {
     popover.style[property] = '';
   });
-}
-
-function readViewportBox() {
-  const viewport = globalThis.visualViewport;
-  const offsetLeft = viewport?.offsetLeft || 0;
-  const offsetTop = viewport?.offsetTop || 0;
-  const width = Math.max(1, viewport?.width || globalThis.innerWidth || 1);
-  const height = Math.max(1, viewport?.height || globalThis.innerHeight || 1);
-  return {
-    left: offsetLeft,
-    top: offsetTop,
-    right: offsetLeft + width,
-    bottom: offsetTop + height,
-    width,
-    height,
-  };
 }
 
 function resolvePopupCollision(horizontalClamped, verticalFlipped) {
@@ -1148,6 +1519,35 @@ export function serializeDatasetValue(value, options = {}) {
   return allowEmpty ? '' : null;
 }
 
+/* Assigning textContent replaces the child text node even when the text is
+   identical, which queues childList records for every subtree observer. Sync
+   passes that rewrite readouts from a MutationObserver-driven flush then
+   schedule their own next flush, so readout writers go through this. */
+export function writeTextContent(el, text) {
+  if (!el || text == null) return false;
+  const next = String(text);
+  if (el.textContent === next) return false;
+  el.textContent = next;
+  return true;
+}
+
+/* Inline custom properties keep their authored text, so a string compare is
+   exact. Root custom-property writes invalidate the whole tree; write only
+   changes. Empty or nullish values remove the property. */
+export function writeStyleProperty(el, name, value) {
+  if (!el?.style || !name) return false;
+  const current = typeof el.style.getPropertyValue === 'function' ? el.style.getPropertyValue(name) : null;
+  if (value == null || value === '') {
+    if (current === '') return false;
+    el.style.removeProperty(name);
+    return true;
+  }
+  const next = String(value);
+  if (current === next) return false;
+  el.style.setProperty(name, next);
+  return true;
+}
+
 export function writeDatasetValueIfMissing(el, key, value, options = {}) {
   return writeDatasetValue(el, key, value, { ...options, missingOnly: true });
 }
@@ -1156,6 +1556,7 @@ export function syncComponentKindMirror(el, options = {}) {
   if (!el?.dataset) return false;
 
   const { missingOnly = true } = options;
+  if (isInsideShellChrome(el)) return false;
   const kind = normalizeTopographyToken(el.dataset.spwKind || el.dataset.spwComponentKind || '');
   if (!kind) return false;
 
@@ -1184,6 +1585,164 @@ export function writeDatasetValues(el, entries = {}, options = {}) {
     changed = writeDatasetValue(el, key, value, options) || changed;
   });
   return changed;
+}
+
+const RENDER_SIGNATURES = new WeakMap();
+
+/**
+ * Key DOM subtree renders by a comparable signature so repeat sync or observer
+ * passes leave an unchanged host untouched instead of tearing down innerHTML.
+ *
+ * @param {object | null | undefined} host
+ * @param {unknown} signature
+ * @param {(host: any) => void} render
+ * @param {{ slot?: string, force?: boolean }} [options]
+ * @returns {boolean} true when render ran, false when signature matched
+ */
+export function renderIfChanged(host, signature, render, options = {}) {
+  if (!host || typeof render !== 'function') return false;
+  const slot = String(options.slot || 'default');
+  const next = signature == null ? '' : String(signature);
+  let slots = RENDER_SIGNATURES.get(host);
+  if (!slots) {
+    slots = new Map();
+    RENDER_SIGNATURES.set(host, slots);
+  }
+  if (!options.force && slots.has(slot) && slots.get(slot) === next) {
+    return false;
+  }
+  render(host);
+  slots.set(slot, next);
+  return true;
+}
+
+/**
+ * Clear a host's remembered render signature(s) so the next renderIfChanged runs.
+ *
+ * @param {object | null | undefined} host
+ * @param {string} [slot]
+ */
+export function resetRenderSignature(host, slot) {
+  if (!host) return;
+  if (slot == null) {
+    RENDER_SIGNATURES.delete(host);
+    return;
+  }
+  RENDER_SIGNATURES.get(host)?.delete(String(slot));
+}
+
+export const PROJECTION_TIERS = Object.freeze({
+  AUTHOR_OWNED: 'author-owned',
+  TRANSIENT: 'transient',
+  INSPECTION: 'inspection',
+});
+
+export const SPW_PROJECTION_TIERS_CONTRACT = Object.freeze({
+  tiers: PROJECTION_TIERS,
+  definitions: Object.freeze({
+    [PROJECTION_TIERS.AUTHOR_OWNED]: 'Author-owned semantic attributes (context, wonder, operator); explicit user action or opt-in only.',
+    [PROJECTION_TIERS.TRANSIENT]: 'Dynamic runtime or gesture visual state (charge, pinned, open, posture); writeDatasetValue.',
+    [PROJECTION_TIERS.INSPECTION]: 'Diagnostic and inspection hints (resolved-*, ready markers); writeDatasetValueIfMissing by default.',
+  }),
+});
+
+/**
+ * Write dataset entries scoped to a formalized projection tier.
+ *
+ * @param {HTMLElement} el target element
+ * @param {'author-owned' | 'transient' | 'inspection'} tier projection posture
+ * @param {Record<string, unknown>} entries dataset key-value pairs
+ * @param {object} [options]
+ * @returns {boolean} true if any dataset value changed
+ */
+export function writeProjectionTier(el, tier, entries = {}, options = {}) {
+  if (!el?.dataset || !entries || typeof entries !== 'object') return false;
+
+  const resolvedTier = String(tier || PROJECTION_TIERS.TRANSIENT).toLowerCase();
+  const tierOptions = resolvedTier === PROJECTION_TIERS.INSPECTION
+    ? { missingOnly: true, ...options }
+    : options;
+
+  return writeDatasetValues(el, entries, tierOptions);
+}
+
+/**
+ * Shared added-node observer for annotate-on-mutation modules.
+ *
+ * The naive shape — `new MutationObserver(annotateAll)` with
+ * `{ childList: true, subtree: true }` — couples a module's full-document
+ * pass to every other module's DOM writes, and because observer callbacks
+ * run as microtasks, two such modules reacting to each other can hard-freeze
+ * the renderer without ever yielding to the event loop. This helper gates on
+ * added nodes that actually match the module's selector and coalesces the
+ * callback through requestAnimationFrame so every pass yields.
+ *
+ * @param {string} selector matches the nodes the module annotates
+ * @param {(roots?: HTMLElement[]) => void} onRelevant coalesced callback
+ * @param {{ root?: Node, collectRoots?: boolean }} [options]
+ * @returns {() => void} disconnect
+ */
+export function observeAddedMatches(selector, onRelevant, options = {}) {
+  const root = options.root || document.body || document.documentElement;
+  if (typeof MutationObserver !== 'function' || !root || typeof onRelevant !== 'function') {
+    return () => {};
+  }
+
+  let frame = 0;
+  const pending = new Set();
+  const collect = (node) => {
+    for (const queued of pending) {
+      if (queued.contains(node)) return;
+      if (node.contains(queued)) pending.delete(queued);
+    }
+    pending.add(node);
+  };
+  const schedule = () => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      if (!options.collectRoots) {
+        onRelevant();
+        return;
+      }
+      const roots = [...pending].filter((node) => root.contains(node));
+      pending.clear();
+      if (roots.length) onRelevant(roots);
+    });
+  };
+
+  const observer = new MutationObserver((records) => {
+    if (options.collectRoots) {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!(node instanceof HTMLElement)) continue;
+          if (!node.matches(selector) && !node.querySelector(selector)) continue;
+          collect(node);
+          // Added markup can change the text of an existing operator host.
+          const host = record.target instanceof HTMLElement ? record.target.closest(selector) : null;
+          if (host && root.contains(host)) collect(host);
+        }
+      }
+      if (pending.size) schedule();
+      return;
+    }
+    const relevant = records.some((record) => Array.from(record.addedNodes).some((node) => (
+      node instanceof HTMLElement
+      && (node.matches?.(selector) || Boolean(node.querySelector?.(selector)))
+    )));
+    if (relevant) schedule();
+  });
+
+  observer.observe(root, { childList: true, subtree: true });
+
+  return () => {
+    observer.disconnect();
+    pending.clear();
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  };
 }
 
 export function removeDatasetValues(el, keys = []) {
@@ -1388,14 +1947,32 @@ export function compareCompositionTiers(left = 'unknown', right = 'unknown') {
   return leftIndex - rightIndex;
 }
 
+export function insertAfterFrameSignature(mount, node) {
+  if (!(mount instanceof HTMLElement) || !(node instanceof HTMLElement)) return node;
+  const delimiter = Array.from(mount.children).find((child) => (
+    child instanceof HTMLElement && child.classList.contains('spw-delimiter')
+  ));
+  const sigil = delimiter?.nextElementSibling instanceof HTMLElement
+    && delimiter.nextElementSibling.classList.contains('frame-sigil')
+    ? delimiter.nextElementSibling
+    : null;
+  const anchor = sigil || delimiter;
+  if (anchor) {
+    anchor.insertAdjacentElement('afterend', node);
+    return node;
+  }
+  mount.append(node);
+  return node;
+}
+
 export function inferTopographyKind(el, fallback = 'component') {
   if (!el) return fallback;
   if (el.dataset?.spwKind) return normalizeTopographyToken(el.dataset.spwKind);
   if (el.dataset?.spwComponentKind) return normalizeTopographyToken(el.dataset.spwComponentKind);
 
   if (matchesAny(el, SURFACE_COMPONENT_SELECTORS)) return 'surface';
-  if (hasClass(el, 'site-frame')) return 'frame';
-  if (hasClass(el, 'frame-panel') || hasClass(el, 'intent-cluster')) return 'panel';
+  if (hasClass(el, 'spw-frame')) return 'frame';
+  if (hasClass(el, 'spw-panel') || hasClass(el, 'frame-panel') || hasClass(el, 'intent-cluster')) return 'panel';
   if (hasClass(el, 'mode-panel') || el.matches?.('[data-spw-kind="lens"], [data-spw-component-kind="lens"]')) return 'lens';
   if (el.matches?.('[data-spw-kind="hook"], [data-spw-component-kind="hook"]')) return 'hook';
   if (el.matches?.('[data-spw-kind="surface"], [data-spw-component-kind="surface"]')) return 'surface';
@@ -1415,6 +1992,8 @@ export function inferTopographyKind(el, fallback = 'component') {
     || hasClass(el, 'context-edge-card')
     || hasClass(el, 'semantic-contract-card')
   ) return 'card';
+
+  if (el.dataset?.spwSlot || el.matches?.('[data-spw-slot], .frame-topline, .frame-heading')) return 'slot';
 
   if (el.matches?.('main')) return 'main';
   if (el.matches?.('nav')) return 'nav';

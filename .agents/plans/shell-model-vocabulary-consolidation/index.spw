@@ -1,4 +1,4 @@
-# Review 2026-07-12 — keep as the shell naming rail; consolidate existing strata before introducing another metaphor.
+# Review 2026-11-06 — dormant, an archive candidate: the glossary gate has waited on the creator since July while pocket and floating-chrome kept spreading; consolidate existing strata before introducing another metaphor.
 # Plan Index — shell-model-vocabulary-consolidation
 #
 # A human team member should be able to hold the site's structural vocabulary in their head: a small set of names for where things sit (shell strata), how they float (chrome tiers),…
@@ -6,61 +6,108 @@
 #>plan_shell_model_vocabulary_consolidation_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
+
+expression = #>shell_model_vocabulary_consolidation[prime]{glossary.pocket.chrome}(shell)<one_word>
 
 operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `A human team member should be able to hold the site's structural vocabulary in their head: a small set of names for where things sit (shell strata), how they float (chrome tiers), how they cover (overlays), and how they cling to boundaries (edges/rails) - with the same names appearing in CSS selectors, JS modules, data-spw-* attributes, and .spw conventions. Today the vocabulary has accreted: floating-chrome (~20 files), chrome-tier, data-spw-overlay, vessel, gutter/region rails, islands, and the section-context "pocket" handle all describe adjacent ideas with separate words. The taste note is fewer, truer words: consolidation should feel like a glossary tightening, not a rename storm.`
- owner = `shell-model-vocabulary-consolidation`
- kind = `plan`
- bucket = `css_layout_interaction`
- artifact_shape = `PLAN.md | index.spw`
+ owner = #shell_model_vocabulary_consolidation
+ kind = #!plan
+ bucket = #!css_layout_interaction
+ artifacts = { @plan }
+ goal = { shell_strata, chrome_tiers, overlays, edges_rails } ~> one_glossary & ~!(rename_storm)
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "css_layout_interaction"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!css_layout_interaction
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Census-then-glossary for shell/chrome/overlay words and the data-spw attribute lexicon.`
- concepts = #[
-  `shell-vocabulary`,
-  `attribute-census`,
-  `glossary`,
-  `chrome-edge-overlay`,
-  `homonym-gate`,
- ][reg=set]
- surfaces = #[
-  `.spw/audits/language-census.spw`,
-  `public/css/shell/`,
-  `rg data-spw-`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = @census ~> glossary{ strata, tiers, overlays, edges } & ~!(homonym_drift)
+ concepts = { shell_vocabulary, attribute_census, glossary, chrome_edge_overlay, homonym_gate }
+ surfaces = { @census, @readme, @dom_contracts }
+ fixity = #!tending
+}[reg=facet]
+
+^"vocabulary_algebra"{
+ four_strata = { shell[place]; tier[float]; overlay[cover]; edge[cling] }
+ glossary_gate = { @census; creator_review } ~> rename@css & rename@js & rename@spw
+ attribute_fold = multi_name_family ~> { axis_value_bundle, role_enum } & ~!(new_spw_family)
+ pocket_question = pocket@viewport ~ rail@edge ~> %measure{ file_scatter }
+}[reg=facet]
+
+^"measurements"{
+ %floating_chrome_files_baseline {
+  kind = "objective"
+  source = "intent (July baseline)"
+  value = 20
+  unit = "files"
+ }
+ %pocket_css_files_oct {
+  kind = "objective"
+  source = "#wonder_shell_model_vocabulary_pocket (2026-10-10)"
+  value = 15
+  unit = "CSS files (up from 1 in July)"
+ }
+ %pocket_js_files_oct {
+  kind = "objective"
+  source = "#wonder_shell_model_vocabulary_pocket (2026-10-10)"
+  value = 7
+  unit = "JS files (up from 2 in July)"
+ }
+ %chrome_css_files_jul {
+  kind = "objective"
+  source = "#wonder_shell_model_vocabulary_glossary (July)"
+  value = 30
+  unit = "CSS files"
+ }
+ %chrome_js_files_jul {
+  kind = "objective"
+  source = "#wonder_shell_model_vocabulary_glossary (July)"
+  value = 28
+  unit = "JS files"
+ }
+ %top_family_names_before {
+  kind = "objective"
+  source = "#wonder_shell_model_vocabulary_attribute_grammar"
+  value = 195
+  unit = "attribute names across top ten families"
+ }
+ %top_family_names_target {
+  kind = "objective"
+  source = "#wonder_shell_model_vocabulary_attribute_grammar"
+  value = 25
+  unit = "attribute names under G1/G2 target"
+ }
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Lexicographer — merge synonyms only with human review gate.`
- accuracy = `Census exists; consolidated glossary not yet authoritative sitewide.`
- direction = `Publish one shell-term decision record before renaming attributes.`
- inspiration = `Shared words should reduce arguments, not create them.`
- alignment = `homonym-renaming, language-reclustering, page-component-census`
+ tone = lexicographer ~> { merge_synonyms; creator_gate }
+ accuracy = @census[exists] & glossary[pending] ~> ?creator_choice
+ direction = @census ~> decision_record ~> rename_attributes
+ inspiration = shared_words ~ reduced_friction
+ alignment = { #homonym_renaming, #language_reclustering, #page_component_census }
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
-@plan_floating_chrome_stack: ~"./floating-chrome-stack/index.spw"
-@plan_navigation_header_disclosure: ~"./navigation-header-disclosure/index.spw"
-@plan_symphonic_loading_layered_editions: ~"./symphonic-loading-layered-editions/index.spw"
+@census: ~"./vocabulary-census.md"
+@plan_floating_chrome_stack: ~"../floating-chrome-stack/index.spw"
+@plan_navigation_header_disclosure: ~"../archive/navigation-header-disclosure/index.spw"
+@plan_symphonic_loading_layered_editions: ~"../archive/symphonic-loading-layered-editions/index.spw"
 @readme: ~"../../../public/css/README.md"
 @dom_contracts: ~"../../../public/js/kernel/dom-contracts.js"
+@compositional_css_electrostatics: ~"../archive/compositional-css-electrostatics/index.spw"
 
 dispatch: .{
  plan = @plan
@@ -69,51 +116,81 @@ dispatch: .{
  plan_symphonic_loading_layered_editions = @plan_symphonic_loading_layered_editions
  readme = @readme
  dom_contracts = @dom_contracts
+ compositional_css_electrostatics = @compositional_css_electrostatics
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `page_spacing_runtime` ; path = `.spw/audits/page-spacing-runtime-synthesis-2026-07.spw` }[reg=facet],
-  .{ label = `vocabulary_metaphor` ; path = `.spw/audits/vocabulary-metaphor-growth-synthesis-2026-07.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+ local_research = { #page_spacing_runtime_synthesis, #vocabulary_metaphor_growth_synthesis, @census }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `css-architecture-readability`
- related_plans = #[
-  `floating-chrome-stack`,
-  `navigation-header-disclosure`,
-  `symphonic-loading-layered-editions`,
- ][reg=set]
+ owner_rail = #css_architecture_readability
+ related_plans = { @plan_floating_chrome_stack, @plan_navigation_header_disclosure, @compositional_css_electrostatics, @plan_symphonic_loading_layered_editions }
+ handoff = @census ~> shell_disclosure[replace] & @compositional_css_electrostatics[evidence_only]
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-shell_model_vocabulary_consolidation-001"
  layer = "pragmatic"
- hypothesis = `A human team member should be able to hold the site's structural vocabulary in their head: a small set of names for where things sit (shell strata), how they float (chrome tiers), how they cover (overlays), and how they cling to boundaries (edges/rails) - with the same names appearing in CSS selectors, JS modules, data-spw-* attributes, and .spw conventions. Today the vocabulary has accreted: floating-chrome (~20 files), chrome-tier, data-spw-overlay, vessel, gutter/region rails, islands, and the section-context "pocket" handle all describe adjacent ideas with separate words. The taste note is fewer, truer words: consolidation should feel like a glossary tightening, not a rename storm.`
+ expression = glossary[shell]{ strata, tiers, overlays, edges } ~> @dom_contracts & @readme
+ hypothesis = "Consolidating shell, chrome, overlay, and pocket synonyms through a census-backed glossary reduces attribute and selector scatter across CSS, JS, and .spw."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/css/README.md"
- probe_ref = `Census numbers before/after each migration word (scatter must go down, never up).`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/css/README.md unchanged or untested.`
+ probe_ref = `rg -l pocket public/css public/js --glob '!**/bundles/**' --glob '!**/generated/**'`
+ falsification = "Scatter across shell/chrome terms grows after glossary review, or CSS/JS renames introduce another synonym without retiring the old one."
  status = "active"
 }[reg=facet]
 
-validation: #[
- `Census numbers before/after each migration word (scatter must go down, never up).`,
- `npm run check:local plus flattened-bundle equivalence per CSS pass.`,
- `A new-collaborator test: someone from the network reads the glossary and correctly predicts which file styles a floating handle, an overlay, and a rail.`,
-][reg=set]
+^"invariants"{
+ glossary_first = @census ~> glossary_decision ~> rename@css & rename@js
+ scatter_shrinks = word_scatter[after] ~< word_scatter[before]
+ strata_first = strata[consolidate] ~> ?new_metaphor
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does shell-model-vocabulary-consolidation own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of shell-model-vocabulary-consolidation?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for shell-model-vocabulary-consolidation?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether shell-model-vocabulary-consolidation still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"validation"{
+ !run{ "npm run census" }
+ !run{ "npm run check:css" }
+ !run{ "npm run check:local" }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: A human team member should be able to hold the site's structural vocabulary in their head: a small set of names for where things sit (shell…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+#>wonder_shell_model_vocabulary_pocket
+?["Is pocket a word to keep, now that it names the phone frame across the shell rather than one section-context component?"]{
+  #:depth #!semantic ~#lens(vocabulary)
+  ~#with: @plan @dom_contracts @plan_floating_chrome_stack
+  ~#taste: "Fewer, truer words. A word that spread on its own may have earned its place, or may be the sprawl the glossary exists to tighten."
+  ~#hypothesis: "Both July glossary candidates retire pocket into rail. Since then pocket has spread from 1 CSS and 2 JS files to 15 and 7 (bundles and generated files excluded), and CLAUDE.md names pocket chrome as a touch-target posture. That makes it a strata word for a viewport, not a rail."
+  ~#tension: "Keeping pocket gives the shell vocabulary a viewport word next to shell, tier, overlay and rail. Retiring it touches about 24 CSS and JS files, some 52 .spw files, and the agent instructions."
+  ~#expect: "If the hypothesis holds, the count only grows: at least 15 CSS and 7 JS files, as on 2026-10-10, with no file that uses pocket for a rail."
+  ~#unblocks: "the first line of the glossary review, and whether a third candidate needs a viewport word"
+  ~#probe(run)
+  !probe{ "rg -l pocket public/css public/js --glob '!**/bundles/**' --glob '!**/generated/**'" }
+  $%[pocket.keep_as_viewport, pocket.retire_into_rail]
+  ~<"./vocabulary-census.md">
+}
+
+#>wonder_shell_model_vocabulary_glossary
+?["Which glossary should the shell speak: Stagecraft, which retires chrome, Tightened Chrome, which keeps it, or either one written as Spw lines?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @plan @census @plan_floating_chrome_stack
+  ~#taste: "A glossary a reader can learn once and see used everywhere; vocabulary is codebase feeling."
+  ~#tension: "A pays a large rename (chrome in 30 CSS and 28 JS files in July, and the shell/chrome/ folder) for one theatrical voice. B costs little and keeps two registers. Written as Spw lines, either one teaches the brace grammar, but a line is one more thing to keep true."
+  ~#expect: "The floating pieces already took operators on 2026-11-05 ($satchel, .cauldron{}, #> for the rail), so the review will find part of the glossary already written as Spw, on the floating tier only."
+  ~#unblocks: "Phase 3, one word at a time, starting in the shell/chrome/ chapters and dom-contracts.js"
+  ~#probe(read)
+  !probe{ "read vocabulary-census.md's candidates A and B beside floating-chrome-stack/index.spw#wonder_floating_chrome_stack_piece_operators, and write the four strata words as one Spw line each under each candidate" }
+  $%[glossary.stagecraft, glossary.tightened_chrome, glossary.in_spw]
+}
+
+#>wonder_shell_model_vocabulary_attribute_grammar
+?["How may one data-spw-* value fold several axes: as axis:value bundles, as role enums, both, or neither?"]{
+  #:depth #!structural ~#lens(choice)
+  ~#with: @plan @census
+  ~#taste: "Richer values in fewer names, read the same way in DevTools and in view-source."
+  ~#tension: "G1 and G2 cut the top ten families from about 195 names to about 25, but an axis:value token is a small language inside an attribute, and CLAUDE.md already forbids new data-spw-* families."
+  ~#expect: "The JS-written families the census named first (accent, state-inspector, image) still carry their multi-name shape, so a migration would start where writer and reader change in one patch."
+  ~#unblocks: "any attribute migration; nothing is renamed before it"
+  ~#probe(read)
+  !probe{ "count the data-spw-accent-* and data-spw-state-inspector-* names in public/js and public/css today, and read G1 and G2 in vocabulary-census.md against them" }
+  $%[grammar.axis_bundles, grammar.role_enums, grammar.both, grammar.neither]
+}

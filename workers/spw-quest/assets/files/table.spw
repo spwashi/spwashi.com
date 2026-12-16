@@ -1,0 +1,16 @@
+#>thanksgiving_table
+#:social #!meal
+@potluck: ~"./potluck.spw"
+
+seats = %places[8]{table}
+kitchen = {
+  @ada[stove]{turkey, gravy, greens}(thursday)<heat>,
+  @nio[sides]{rolls, cranberry, pie}(counter)<share>,
+  @ren[labels]{gluten_free, nut_free}(board)<safety>
+}
+thanks = path{~arrive[15:00]; *toast[16:00]; !plates[16:20]}
+
+?["Can every guest take a full plate from a labeled tray?"]{
+  ~#expect: `three labeled mains sit apart before the toast`
+  !probe{ "walk the board with Ren at 15:40 and read each card" }
+}

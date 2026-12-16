@@ -10,6 +10,10 @@
    ========================================================================== */
 
 :where(body[data-spw-surface="website"]) {
+  /* Debug / inspection */
+  --spw-debug-layer-owner: "routes";
+  --spw-debug-layer-color: #a67c00;
+
   --website-accent: var(--semantic-accent, color-mix(in srgb, var(--teal, #008080) 76%, var(--amber, #c58b2a) 24%));
   --website-accent-soft: color-mix(in srgb, var(--website-accent) 14%, transparent);
   --website-accent-quiet: color-mix(in srgb, var(--website-accent) 8%, transparent);
@@ -181,7 +185,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   gap: clamp(1rem, 2.2vw, 1.5rem);
 }
 
-:where(body[data-spw-surface="website"] article > .site-frame) {
+:where(body[data-spw-surface="website"] article > .spw-frame) {
   position: relative;
   overflow: clip;
   border-color: var(--website-line);
@@ -189,12 +193,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   box-shadow: var(--website-shadow);
 }
 
-:where(body[data-spw-surface="website"] article > .site-frame:hover) {
+:where(body[data-spw-surface="website"] article > .spw-frame:hover) {
   box-shadow: var(--website-shadow-active);
 }
 
 /* subtle topographic wash */
-:where(body[data-spw-surface="website"] article > .site-frame)::before {
+:where(body[data-spw-surface="website"] article > .spw-frame)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -253,40 +257,40 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    3. Section identity by category family
    ========================================================================== */
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="nook"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="nook"]) {
   --family-accent: color-mix(in srgb, var(--website-accent) 74%, var(--amber, #c58b2a) 26%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="register"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="register"]) {
   --family-accent: color-mix(in srgb, var(--op-ref-color, #1d57a3) 62%, var(--website-accent) 38%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="portal"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="portal"]) {
   --family-accent: color-mix(in srgb, var(--op-probe-color, #4a2180) 54%, var(--website-accent) 46%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="specimen"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="specimen"]) {
   --family-accent: color-mix(in srgb, var(--op-object-color, #2f5d8d) 56%, var(--website-accent) 44%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="workshop"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="workshop"]) {
   --family-accent: color-mix(in srgb, var(--op-binding-color, #8f401f) 58%, var(--website-accent) 42%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="theatre"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="theatre"]) {
   --family-accent: color-mix(in srgb, var(--op-surface-color, #178282) 58%, var(--website-accent) 42%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="archive"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="archive"]) {
   --family-accent: color-mix(in srgb, var(--op-meta-color, #324a85) 56%, var(--website-accent) 44%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family]) {
   border-left-width: 2px;
   border-left-color: color-mix(in srgb, var(--family-accent, var(--website-accent)) 34%, transparent);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family] .frame-heading h2) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family] .frame-heading h2) {
   text-wrap: balance;
 }
 
@@ -300,16 +304,16 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
     var(--website-paper);
 }
 
-:where(body[data-spw-surface="website"] #design-details .frame-panel) {
+:where(body[data-spw-surface="website"] #design-details :is(.spw-panel, .frame-panel)) {
   background: var(--website-panel);
 }
 
-:where(body[data-spw-surface="website"] #design-details .frame-panel h3) {
+:where(body[data-spw-surface="website"] #design-details :is(.spw-panel, .frame-panel) h3) {
   position: relative;
   padding-bottom: 0.3rem;
 }
 
-:where(body[data-spw-surface="website"] #design-details .frame-panel h3)::after {
+:where(body[data-spw-surface="website"] #design-details :is(.spw-panel, .frame-panel) h3)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -368,7 +372,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   gap: var(--gap-panel, 0.85rem);
 }
 
-:where(body[data-spw-surface="website"] .feature-ladder .frame-panel) {
+:where(body[data-spw-surface="website"] .feature-ladder :is(.spw-panel, .frame-panel)) {
   background: var(--website-panel);
 }
 
@@ -411,7 +415,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   inset: auto 0.7rem 0.7rem auto;
   width: 0.52rem;
   height: 0.52rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--op-surface-color, #178282) 62%, var(--website-surface-strong) 38%);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--op-surface-color, #178282) 10%, transparent);
   pointer-events: none;
@@ -515,15 +519,30 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    ========================================================================== */
 
 :where(body[data-spw-surface="website"] .frame-operators) {
-  gap: 0.42rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem 0.5rem;
 }
 
-:where(body[data-spw-surface="website"] .operator-chip) {
-  border-color: color-mix(in srgb, var(--website-accent) 18%, transparent);
-  background: var(--website-chip-bg);
+:where(body[data-spw-surface="website"] #website-field-guide [data-spw-textual-role="lede"] .spw-chip) {
+  display: inline-flex;
+  vertical-align: baseline;
+  margin-inline: 0.1em;
 }
 
-:where(body[data-spw-surface="website"] .operator-chip:hover) {
+/* The surface names its chip palette; the chip itself is painted once, in
+   handles/operators/sigils-and-chips.css, from --operator-chip-*-intent. A
+   nearer host (a metamaterial panel) may set the same intents and win by
+   proximity, which a direct background here would have blocked — the route
+   bundle's @layer routes is declared after core's handles and beat it.
+   See .spw/audits/operator-controls-2026-09.spw#findings. */
+:where(body[data-spw-surface="website"]) {
+  --operator-chip-bg-intent: var(--website-chip-bg);
+  --operator-chip-border-intent: color-mix(in srgb, var(--website-accent) 18%, transparent);
+  --operator-chip-hover-bg-intent: var(--website-chip-bg);
+}
+
+:where(body[data-spw-surface="website"] .spw-chip:hover) {
   border-color: color-mix(in srgb, var(--website-accent) 30%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--website-accent) 10%, transparent);
 }
@@ -551,7 +570,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    12. Responsive tuning
    ========================================================================== */
 
-@media (max-width: 860px) {
+@media (max-width: 54rem) {
   :where(body[data-spw-surface="website"] #website-field-guide h1) {
     max-width: 100%;
   }
@@ -562,8 +581,8 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   }
 }
 
-@media (max-width: 640px) {
-  :where(body[data-spw-surface="website"] article > .site-frame) {
+@media (max-width: 40rem) {
+  :where(body[data-spw-surface="website"] article > .spw-frame) {
     box-shadow:
       0 6px 14px rgba(0, 0, 0, 0.05),
       0 1px 4px rgba(0, 0, 0, 0.03);
@@ -580,11 +599,11 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
 
 @media (prefers-reduced-motion: reduce) {
   :where(
-    body[data-spw-surface="website"] article > .site-frame,
+    body[data-spw-surface="website"] article > .spw-frame,
     body[data-spw-surface="website"] .media-card,
     body[data-spw-surface="website"] .media-focus-card,
     body[data-spw-surface="website"] #promptability-register .frame-card,
-    body[data-spw-surface="website"] .operator-chip
+    body[data-spw-surface="website"] .spw-chip
   ) {
     transition: none !important;
     transform: none !important;
@@ -599,7 +618,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    stage geometry: topline rows, hero packing, copy auto-fit.
    ========================================================================== */
 
-:where(body[data-spw-page-role="composition-reference"] #composition-bundles.site-frame) {
+:where(body[data-spw-page-role="composition-reference"] #composition-bundles.spw-frame) {
   /* Keep the default flex stage — do NOT use display:grid here.
      Box-model annotates computed display onto data-spw-composition-flow; grid
      on a stage was activating multi-column auto-fit packing of children. */
@@ -717,14 +736,14 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   align-content: start;
 }
 
-:where(body[data-spw-page-role="composition-reference"] .composition-hero__title > .page-kicker) {
+:where(body[data-spw-page-role="composition-reference"] .composition-hero__title > [data-spw-textual-role="kicker"]) {
   display: inline-flex;
   width: fit-content;
   max-inline-size: 100%;
   min-block-size: 1.7rem;
   margin: 0;
   aspect-ratio: auto;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 :where(body[data-spw-page-role="composition-reference"] #composition-title) {
@@ -770,7 +789,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   width: 100%;
 }
 
-:where(body[data-spw-page-role="composition-reference"] .frame-panel) {
+:where(body[data-spw-page-role="composition-reference"] :is(.spw-panel, .frame-panel)) {
   min-inline-size: 0;
   width: 100%;
 }
@@ -814,4 +833,23 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
       max-inline-size: none;
     }
   }
+}
+
+/* Engineering register numbers: paired meters share a max, the figure stays
+   text, and the weekly table scrolls in its own box. */
+:where(body[data-spw-surface="website"]) {
+  .website-measure { display: grid; gap: 1rem; margin: 0; }
+  .website-measure > div { display: grid; gap: 0.35rem; }
+  .website-measure dt { font-weight: 600; }
+  .website-measure dd { display: grid; grid-template-columns: minmax(6rem, 14rem) minmax(0, 1fr); align-items: center; gap: 0.8rem; margin: 0; }
+  :is(.website-measure, .website-measure-table) { font-variant-numeric: tabular-nums; }
+  .website-measure meter { inline-size: 100%; block-size: 0.8rem; }
+  .website-measure-scroll { overflow-x: auto; }
+  .website-measure-table { inline-size: 100%; border-collapse: collapse; }
+  .website-measure-table caption { text-align: start; padding-block-end: 0.55rem; }
+  .website-measure-table :is(th, td) { padding: 0.3rem 0.6rem 0.3rem 0; text-align: start; white-space: nowrap; border-block-end: 1px solid var(--website-line); }
+  .website-measure-table meter { inline-size: clamp(5rem, 24vw, 12rem); vertical-align: middle; }
+}
+:where(.website-visual-register > :only-child) {
+  max-inline-size: 34rem;
 }

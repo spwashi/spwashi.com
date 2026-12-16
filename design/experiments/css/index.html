@@ -1,36 +1,29 @@
+<spw-page
+    title="Spwashi • CSS Experiments"
+    description="A live CSS learning lab for selector scope, cascade layers, box model behavior, custom properties, SVG-adjacent diagrams, and inspectable browser state on Spwashi."
+    canonical="https://spwashi.com/design/experiments/css/"
+    og_title="Spwashi • CSS Experiments"
+    og_description="A live CSS learning lab for selector scope, cascade layers, box model behavior, custom properties, SVG-adjacent diagrams, and inspectable browser state on Spwashi."
+    breadcrumb_label="CSS Experiments"
+    header_current="CSS Experiments"
+    header_current_href="/design/experiments/css/"
+    header_indicator="website"
+    surface="website"
+    page_family="experiment-lab"
+    page_role="design-lab"
+    page_modes="inspect tune compare carry"
+    wonder="resonance constraint locality"
+    route_family="design experiments systems"
+    context="analysis"
+    layout="wide"
+    features="operators navigator console themes inspectability promptability svg-surfaces"
+    related_routes="/design/|/design/website/|/design/experiments/svg/|/settings/|/about/website/"
+    stylesheet_mode="scoped"
+></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#1a9999"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    <meta name="apple-mobile-web-app-title" content="Spwashi"/>
-    <title>Spwashi • CSS Experiments</title>
-    <meta name="description" content="A live CSS learning lab for selector scope, cascade layers, box model behavior, custom properties, SVG-adjacent diagrams, and inspectable browser state on Spwashi.">
-    <link rel="canonical" href="https://spwashi.com/design/experiments/css/">
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Spwashi"/>
-    <meta property="og:title" content="Spwashi • CSS Experiments"/>
-    <meta property="og:description" content="A live CSS learning lab for selector scope, cascade layers, box model behavior, custom properties, SVG-adjacent diagrams, and inspectable browser state on Spwashi."/>
-    <meta property="og:url" content="https://spwashi.com/design/experiments/css/"/>
-    <script type="application/ld+json" data-spw-generated="breadcrumbs">
-        {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spwashi.com/" },
-                { "@type": "ListItem", "position": 2, "name": "Design", "item": "https://spwashi.com/design/" },
-                { "@type": "ListItem", "position": 3, "name": "CSS Experiments", "item": "https://spwashi.com/design/experiments/css/" }
-            ]
-        }
-    </script>
-<script type="module" src="/public/js/site.js"></script>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any">
-    <link rel="apple-touch-icon" href="/public/images/apple-touch-icon.png">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="stylesheet" href="/public/css/style.css">
+    <spw-site-head></spw-site-head>
 </head>
 <body
     data-spw-surface="website"
@@ -44,7 +37,7 @@
     data-spw-page-seed="page_design_experiments_css"
     data-spw-page-role="design-lab"
     data-spw-layout="wide"
-    data-spw-related-routes="/design/|/design/website/|/design/experiments/svg/|/settings/|/about/website/">
+    data-spw-related-routes="/design/|/design/website/|/design/experiments/svg/|/settings/|/about/website/" data-spw-display-layer="reader">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <a class="spw-section-handle"
@@ -59,14 +52,14 @@
         current="Design"
         current_href="/design/"
         indicator="css experiments"
-        nav_items="Home:/|About:/about/|Design:/design/|Topics:/topics/|Blog:/blog/|Settings:/settings/"
+        nav_items="Home:/|About:/about/|Design:/design/|Experiments:/design/experiments/|Topics:/topics/|Blog:/blog/|Settings:/settings/"
     ></spw-site-header>
 
     <main data-spw-kind="surface" data-spw-role="reference" id="main-content" tabindex="-1">
         <article data-design-experiments-root data-spw-feature="design-experiments">
-            <section class="site-frame site-hero design-experiment-hero" id="css-experiments" data-spw-kind="frame" data-spw-role="orientation" data-spw-context="analysis">
-                <div class="frame-topline">
-                    <a class="frame-sigil" href="/design/">#&gt;design</a>
+            <section class="spw-frame design-experiment-hero" id="css-experiments" data-spw-kind="frame" data-spw-role="orientation" data-spw-context="analysis" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+                <div class="frame-topline" data-spw-slot="header">
+                    <a class="frame-sigil" href="/design/" data-spw-operator="frame">#&gt;design</a>
                     <div class="spec-strip">
                         <span class="spec-pill">contour grammar</span>
                         <span class="spec-pill">stroke grammar</span>
@@ -75,17 +68,17 @@
                 </div>
 
                 <p class="spec-kicker">Design / Experiments / CSS</p>
-                <h1>CSS experiments should teach rules, variables, and SVG-adjacent structure, not only show decoration.</h1>
+                <h1>Explore CSS as a low-pressure studio: move one variable, watch the field answer, and see why a rule exists.</h1>
 
                 <div class="spw-narration" data-spw-textual-role="narration" data-spw-form="brace">
                     <p class="spw-narration__cue" data-spw-textual-role="cue">Landing surface</p>
-                    <p class="spw-narration__text" data-spw-textual-role="narration-text">This route tunes three low-level axes that can travel to the rest of the site: contour profile, stroke profile, and field resonance. The rule bench adds selector scope, cascade layer, and box-model comparison, while the SVG map shows how the same grammar can become a diagram.</p>
-                    <p class="spw-narration__text" data-spw-textual-role="narration-text">The settings are browser-local and persist after you leave the lab, so you can tune here, then inspect the same atmosphere on the <a href="/design/website/">website design</a> route or the broader <a href="/about/website/">website field guide</a>.</p>
+                    <p class="spw-narration__text" data-spw-textual-role="narration-text">Interfaces are outgrowing rows of heavy bordered cards—moving toward continuous fields, translucent liquid glass, foldable spans, and calm, task-aware workspaces (much like modern IDEs tucking chrome back so the work breathes). Here you can touch three gentle dials—contour, stroke, and field resonance—without memorizing a framework.</p>
+                    <p class="spw-narration__text" data-spw-textual-role="narration-text">Everything saves locally in your browser so you can nudge one slider, step over to <a href="/design/website/">website design</a> or the <a href="/about/website/">website field guide</a>, and borrow whatever clicks for your own site.</p>
                 </div>
 
                 <aside class="spw-route-bridge" aria-label="CSS experiment integration exits" data-spw-feature="css-integration-bridge">
                     <header>
-                        <h3>Carry CSS behavior into live routes</h3>
+                        <h2 data-spw-textual-role="subhead">Carry CSS behavior into live routes</h2>
                         <p>Charge, hover preview, hold prime, and explicit collect should read on long pages — not only in the lab.</p>
                     </header>
                     <ul class="spw-route-bridge__links">
@@ -97,23 +90,23 @@
                 </aside>
 
                 <nav class="design-experiment-actions" aria-label="Experiment routes">
-                    <a class="operator-chip" href="#bundle-register">~ bundles</a>
-                    <a class="operator-chip" href="#css-specimens">^ specimens</a>
-                    <a class="operator-chip" href="#css-rule-bench">% rule bench</a>
-                    <a class="operator-chip" href="#css-variable-lab">$ variables</a>
-                    <a class="operator-chip" href="#css-token-register">? token register</a>
-                    <a class="operator-chip" href="/design/experiments/css/controls/">open controls</a>
-                    <a class="operator-chip" href="/design/experiments/svg/">open SVG experiments</a>
-                    <a class="operator-chip" href="/settings/">open settings</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#bundle-register" data-spw-operator="potential" data-spw-action="explore">~bundles</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#css-specimens" data-spw-operator="integration" data-spw-action="publish">^specimens</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#css-rule-bench" data-spw-operator="normalize" data-spw-action="measure">%rule_bench</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#css-variable-lab" data-spw-operator="substrate" data-spw-action="support">$variables</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#css-token-register" data-spw-operator="wonder" data-spw-action="inspect">? token register</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/experiments/css/controls/" data-spw-operator="potential">~controls</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/experiments/svg/" data-spw-operator="potential">~svg_experiments</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/settings/" data-spw-operator="potential">~settings</a>
                 </nav>
             </section>
 
-            <section class="site-frame design-experiment-frame" id="bundle-register" data-site-settings-scope data-spw-kind="frame" data-spw-role="control" data-spw-context="analysis">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#bundle-register">@ "css_bundle_register"</a>
-                    <h2>Choose A Baseline, Then Refine</h2>
+            <section class="spw-frame design-experiment-frame" id="bundle-register" aria-labelledby="bundle-register-title" data-site-settings-scope data-spw-kind="frame" data-spw-role="control" data-spw-context="analysis">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#bundle-register" data-spw-operator="perspective">@"css_bundle_register"</a>
+                    <h2 id="bundle-register-title">Choose A Baseline, Then Refine</h2>
                 </header>
-                <p class="frame-note">
+                <p class="" data-spw-textual-role="note">
                     The bundle buttons set a coherent starting point. The chips below them let you separate contour, stroke,
                     wonder carryover, and field reach so the grammar becomes inspectable instead of magical.
                 </p>
@@ -157,56 +150,60 @@
                         <h3>Contour Profile</h3>
                         <p>Corner families and blur depth. This changes how components feel cut, braced, or softened.</p>
                         <div class="design-experiment-axis" role="group" aria-label="Contour profile choices">
-                            <button class="operator-chip" type="button" data-site-setting-set="contourProfile:tight">Tight</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="contourProfile:balanced">Balanced</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="contourProfile:soft">Soft</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="contourProfile:tight" data-spw-operator="potential" data-spw-action="explore">~tight</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="contourProfile:balanced" data-spw-operator="potential" data-spw-action="explore">~balanced</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="contourProfile:soft" data-spw-operator="potential" data-spw-action="explore">~soft</button>
                         </div>
+                        <spw-include src="scripts-off-tuning"></spw-include>
                     </article>
 
                     <article class="design-axis-card">
                         <h3>Stroke Profile</h3>
                         <p>Line width, annotation weight, and the severity of structural seams.</p>
                         <div class="design-experiment-axis" role="group" aria-label="Stroke profile choices">
-                            <button class="operator-chip" type="button" data-site-setting-set="strokeProfile:hairline">Hairline</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="strokeProfile:structural">Structural</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="strokeProfile:bold">Bold</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="strokeProfile:hairline" data-spw-operator="potential" data-spw-action="explore">~hairline</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="strokeProfile:structural" data-spw-operator="potential" data-spw-action="explore">~structural</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="strokeProfile:bold" data-spw-operator="potential" data-spw-action="explore">~bold</button>
                         </div>
+                        <spw-include src="scripts-off-tuning"></spw-include>
                     </article>
 
                     <article class="design-axis-card">
                         <h3>Field Resonance</h3>
                         <p>How widely the page's local attention field echoes when operators are hovered, focused, or remembered.</p>
                         <div class="design-experiment-axis" role="group" aria-label="Field resonance choices">
-                            <button class="operator-chip" type="button" data-site-setting-set="fieldResonance:local">Local</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="fieldResonance:field">Field</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="fieldResonance:choral">Choral</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="fieldResonance:local" data-spw-operator="potential" data-spw-action="explore">~local</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="fieldResonance:field" data-spw-operator="potential" data-spw-action="explore">~field</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="fieldResonance:choral" data-spw-operator="potential" data-spw-action="explore">~choral</button>
                         </div>
+                        <spw-include src="scripts-off-tuning"></spw-include>
                     </article>
 
                     <article class="design-axis-card">
                         <h3>Wonder Carryover</h3>
                         <p>This uses the site's existing wonder-memory setting so the tuned field can remain nearby or travel route-to-route.</p>
                         <div class="design-experiment-axis" role="group" aria-label="Wonder memory choices">
-                            <button class="operator-chip" type="button" data-site-setting-set="wonderMemory:off">Focused</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="wonderMemory:nearby">Connected</button>
-                            <button class="operator-chip" type="button" data-site-setting-set="wonderMemory:sitewide">Immersive</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="wonderMemory:off" data-spw-operator="potential" data-spw-action="explore">~focused</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="wonderMemory:nearby" data-spw-operator="potential" data-spw-action="explore">~connected</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="wonderMemory:sitewide" data-spw-operator="potential" data-spw-action="explore">~immersive</button>
                         </div>
+                        <spw-include src="scripts-off-tuning"></spw-include>
                     </article>
                 </div>
 
                 <p class="design-experiment-status" data-site-settings-status>These controls save locally and remain active on later routes.</p>
                 <div class="design-experiment-toolbar">
-                    <button class="operator-chip" type="button" data-site-settings-reset>reset authored defaults</button>
-                    <a class="operator-chip" href="/design/experiments/css/controls/">open CSS controls</a>
-                    <a class="operator-chip" href="/design/experiments/svg/">continue into SVG</a>
-                    <a class="operator-chip" href="/design/website/">test on website design</a>
+                    <button class="spw-chip" data-spw-handle="true" type="button" data-site-settings-reset data-spw-operator="action">!reset[authored_defaults]</button>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/experiments/css/controls/" data-spw-operator="potential">~css_controls</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/experiments/svg/" data-spw-operator="potential" data-spw-action="explore">~continue_into_svg</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/website/" data-spw-operator="potential" data-spw-action="explore">~test_on_website_design</a>
                 </div>
             </section>
 
-            <section class="site-frame design-experiment-frame" id="design-lab-prologue" data-spw-kind="frame" data-spw-role="reference" data-spw-lore-role="bridge" data-spw-context="analysis" data-spw-wonder="resonance constraint locality" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_design_experiments_css__design_lab_prologue" data-spw-feature="design-lab-prologue">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#design-lab-prologue">#"design_lab_prologue"</a>
-                    <h2>The rule beneath the surface.</h2>
+            <section class="spw-frame design-experiment-frame" id="design-lab-prologue" aria-labelledby="design-lab-prologue-title" data-spw-kind="frame" data-spw-role="reference" data-spw-lore-role="bridge" data-spw-context="analysis" data-spw-wonder="resonance constraint locality" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_design_experiments_css__design_lab_prologue" data-spw-feature="design-lab-prologue">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#design-lab-prologue" data-spw-operator="vibration">#"design_lab_prologue"</a>
+                    <h2 id="design-lab-prologue-title">The rule beneath the surface.</h2>
                 </header>
                 <div class="spw-narration" data-spw-textual-role="narration">
                     <p class="spw-narration__cue" data-spw-textual-role="cue">Cold read</p>
@@ -219,18 +216,18 @@
                     </article>
                     <article class="frame-panel">
                         <blockquote class="spw-literary-verse">A rule is an address plus a responsibility.</blockquote>
-                        <p>The lab’s work is visible rule physics: selector scope, cascade layers, box model behavior, custom properties, and inspectable browser state all leave readable reasons behind.</p>
+                        <p>The lab’s work is visible rule physics: selector scope, cascade layers, box model behavior, custom properties, and inspectable browser state all leave readable reasons behind. A child combinator names a child. A next-sibling combinator names the interval. <code>@layer</code> names who wins, not who arrives.</p>
                     </article>
                 </div>
-                <p class="frame-note spw-literary-note">That gives the town optionality. Practical routes stay practical. Story routes stay story-rich. The in-between surfaces can be inspected, tuned, and read aloud without becoming cryptic.</p>
+                <p class="spw-literary-note" data-spw-textual-role="note">That gives the town optionality. Practical routes stay practical. Story routes stay story-rich. The in-between surfaces can be inspected, tuned, and read aloud without becoming cryptic.</p>
             </section>
 
-            <section class="site-frame design-experiment-frame" id="css-specimens" data-spw-kind="frame" data-spw-role="lab" data-spw-context="analysis">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#css-specimens">^ "css_specimens"</a>
-                    <h2>Watch The Same Variables Touch Multiple Surface Types</h2>
+            <section class="spw-frame design-experiment-frame" id="css-specimens" aria-labelledby="css-specimens-title" data-spw-kind="frame" data-spw-role="lab" data-spw-context="analysis">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#css-specimens" data-spw-operator="integration">^"css_specimens"</a>
+                    <h2 id="css-specimens-title">Watch The Same Variables Touch Multiple Surface Types</h2>
                 </header>
-                <p class="frame-note">
+                <p class="" data-spw-textual-role="note">
                     The point is not a single pretty card. The same grammar should shape panels, annotations, chips,
                     separators, and hover-field behavior together.
                 </p>
@@ -239,7 +236,7 @@
                     <div class="design-css-stage">
                         <div class="design-css-stack">
                             <article class="frame-card design-specimen-card" data-spw-metamaterial="glass" data-spw-depth="2" data-spw-wonder-state="resonant">
-                                <div class="frame-topline">
+                                <div class="frame-topline" data-spw-slot="header">
                                     <span class="frame-sigil">#&gt;</span>
                                     <span class="spec-pill">surface specimen</span>
                                 </div>
@@ -256,12 +253,12 @@
                         </div>
 
                         <div class="design-css-chip-cloud" aria-label="Repeated operator chips for resonance testing">
-                            <a class="operator-chip" href="/design/website/" data-spw-operator="frame">#&gt;website</a>
-                            <a class="operator-chip" href="/design/website/" data-spw-operator="frame">#&gt;surface</a>
-                            <a class="operator-chip" href="/topics/architecture/" data-spw-operator="probe">? boundary</a>
-                            <a class="operator-chip" href="/topics/architecture/" data-spw-operator="probe">? contour</a>
-                            <a class="operator-chip" href="/design/experiments/svg/" data-spw-operator="ref">~ diagram</a>
-                            <a class="operator-chip" href="/design/experiments/svg/" data-spw-operator="ref">~ carryover</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/design/website/" data-spw-operator="frame" data-spw-action="address">#&gt;website</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/design/website/" data-spw-operator="frame" data-spw-action="address">#&gt;surface</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/architecture/" data-spw-operator="wonder" data-spw-action="inspect">? boundary</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/architecture/" data-spw-operator="wonder" data-spw-action="inspect">? contour</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/design/experiments/svg/" data-spw-operator="potential" data-spw-action="explore">~diagram</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/design/experiments/svg/" data-spw-operator="potential" data-spw-action="explore">~carryover</a>
                         </div>
                     </div>
 
@@ -282,50 +279,49 @@
                 </div>
             </section>
 
-            <section class="site-frame design-experiment-frame" id="css-literature" data-spw-kind="frame" data-spw-role="reference" data-spw-context="analysis" data-spw-wonder="resonance constraint locality" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_design_experiments_css__css_literature" data-spw-feature="css-literature">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#css-literature">~ "css_literature"</a>
-                    <h2>CSS as literature.</h2>
+            <section class="spw-frame design-experiment-frame" id="css-literature" aria-labelledby="css-literature-title" data-spw-kind="frame" data-spw-role="reference" data-spw-context="analysis" data-spw-wonder="resonance constraint locality" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_design_experiments_css__css_literature" data-spw-feature="css-literature">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#css-literature" data-spw-operator="potential">~"css_literature"</a>
+                    <h2 id="css-literature-title">CSS as literature.</h2>
                 </header>
-                <p class="frame-note spw-literary-note">
-                    A selector is a title, a declaration is a sentence, a layer is a chapter, and the cascade is revision.
-                    The page becomes easier to read when the code can be quoted back as prose and the prose can point back
-                    to the rule that made it possible.
+                <p class="spw-literary-note" data-spw-textual-role="note">
+                    A selector is a title, a declaration is a sentence, a layer is a cumulative pour, and the cascade is revision.
+                    When rules cure from substrate to finish, a page stops looking like stacked boxes and starts reading like an intentional workspace—whether on a phone, a foldable hinge, or a wide screen.
                 </p>
 
                 <div class="design-literary-grid">
                     <article class="design-literary-card">
                         <h3>Selectors name the subject.</h3>
-                        <p>The first clause of a rule tells you what is being addressed and why the address should be narrow enough to stay teachable.</p>
+                        <p>The first clause tells you what is being addressed—whether a card, a container region, or a liquid-glass panel—and keeps the scope small enough for a newcomer to trace in seconds.</p>
                     </article>
                     <article class="design-literary-card">
                         <h3>Declarations carry the line.</h3>
-                        <p>Each declaration is a promise about weight, space, color, or motion. Too many promises in one place reads like clutter, not style.</p>
+                        <p>Each declaration is one clear promise about measure, blur, spacing, or motion. When fields and container queries replace nested borders, one variable tunes the whole mood cleanly.</p>
                     </article>
                     <article class="design-literary-card">
-                        <h3>Layers act like chapters.</h3>
-                        <p>Tokens, components, surfaces, and ornament are easier to remember when the reader can follow the order in which meaning is written.</p>
+                        <h3>Layers cure like pours.</h3>
+                        <p>Substrate, meaning, composition, handles, finish, and reader governors build in order—so you can wonder how one layer adds physics without fighting overrides.</p>
                     </article>
                     <article class="design-literary-card design-literary-card--stanza">
                         <h3>Read a rule as a stanza.</h3>
                         <pre class="design-literary-stanza spw-literary-verse"><code>@layer tokens, components, ornament;
 
-:where(.site-frame) {
+:where(.spw-frame) {
   border-radius: var(--shape-surface);
-  background: color-mix(in srgb, var(--surface-strong) 96%, transparent);
+  background: color-mix(in oklab, var(--surface-strong) 96%, transparent);
 }</code></pre>
                         <p>The stanza works because the line breaks make revision visible. The reader can see where the rule starts, where it turns, and which responsibility it keeps.</p>
                     </article>
                 </div>
             </section>
 
-            <section class="site-frame design-experiment-frame" id="css-rule-bench" data-design-css-rule-bench data-design-selector-scope="component" data-design-cascade-layer="components" data-design-box-model="border-box" data-spw-kind="frame" data-spw-role="lab" data-spw-context="analysis" data-spw-feature="css-rule-bench">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#css-rule-bench">% "css_rule_bench"</a>
-                    <h2>CSS Rule Anatomy Bench</h2>
+            <section class="spw-frame design-experiment-frame" id="css-rule-bench" aria-labelledby="css-rule-bench-title" data-design-css-rule-bench data-design-selector-scope="component" data-design-cascade-layer="components" data-design-box-model="border-box" data-spw-kind="frame" data-spw-role="lab" data-spw-context="analysis" data-spw-feature="css-rule-bench">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#css-rule-bench" data-spw-operator="normalize">%"css_rule_bench"</a>
+                    <h2 id="css-rule-bench-title">CSS Rule Anatomy Bench</h2>
                 </header>
-                <p class="frame-note">
-                    Rules become easier to learn when selector scope, cascade layer, and box model are visible at the same time. Change one axis, then read the specimen before touching another.
+                <p class="" data-spw-textual-role="note">
+                    Rules become easier to learn when selector scope, cascade layer, and box model are visible at the same time. The cascade-layer axis is who wins, not who arrives. Change one axis, then read the specimen before touching another.
                 </p>
 
                 <div class="design-rule-grid">
@@ -333,9 +329,9 @@
                         <h3>Selector Scope</h3>
                         <p>Choose whether the rule addresses the whole region, one component, or a slot inside the component.</p>
                         <div class="design-experiment-axis" role="group" aria-label="Selector scope choices">
-                            <button class="operator-chip" type="button" data-design-rule-axis="selectorScope" data-design-rule-value="region">region</button>
-                            <button class="operator-chip" type="button" data-design-rule-axis="selectorScope" data-design-rule-value="component">component</button>
-                            <button class="operator-chip" type="button" data-design-rule-axis="selectorScope" data-design-rule-value="slot">slot</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="selectorScope" data-design-rule-value="region" data-spw-operator="potential" data-spw-action="explore">~region</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="selectorScope" data-design-rule-value="component" data-spw-operator="potential" data-spw-action="explore">~component</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="selectorScope" data-design-rule-value="slot" data-spw-operator="potential" data-spw-action="explore">~slot</button>
                         </div>
                     </article>
 
@@ -343,9 +339,9 @@
                         <h3>Cascade Layer</h3>
                         <p>Move the same idea through token, component, and ornament responsibilities.</p>
                         <div class="design-experiment-axis" role="group" aria-label="Cascade layer choices">
-                            <button class="operator-chip" type="button" data-design-rule-axis="cascadeLayer" data-design-rule-value="tokens">tokens</button>
-                            <button class="operator-chip" type="button" data-design-rule-axis="cascadeLayer" data-design-rule-value="components">components</button>
-                            <button class="operator-chip" type="button" data-design-rule-axis="cascadeLayer" data-design-rule-value="ornament">ornament</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="cascadeLayer" data-design-rule-value="tokens" data-spw-operator="potential" data-spw-action="explore">~tokens</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="cascadeLayer" data-design-rule-value="components" data-spw-operator="potential" data-spw-action="explore">~components</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="cascadeLayer" data-design-rule-value="ornament" data-spw-operator="potential" data-spw-action="explore">~ornament</button>
                         </div>
                     </article>
 
@@ -353,9 +349,9 @@
                         <h3>Box Model</h3>
                         <p>Compare predictable sizing with a content-box rule that lets padding and border change the apparent footprint.</p>
                         <div class="design-experiment-axis" role="group" aria-label="Box model choices">
-                            <button class="operator-chip" type="button" data-design-rule-axis="boxModel" data-design-rule-value="border-box">border-box</button>
-                            <button class="operator-chip" type="button" data-design-rule-axis="boxModel" data-design-rule-value="content-box">content-box</button>
-                            <button class="operator-chip" type="button" data-design-rule-axis="boxModel" data-design-rule-value="contained">contained</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="boxModel" data-design-rule-value="border-box" data-spw-operator="potential" data-spw-action="explore">~border_box</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="boxModel" data-design-rule-value="content-box" data-spw-operator="potential" data-spw-action="explore">~content_box</button>
+                            <button class="spw-chip" data-spw-handle="true" type="button" data-design-rule-axis="boxModel" data-design-rule-value="contained" data-spw-operator="potential" data-spw-action="explore">~contained</button>
                         </div>
                     </article>
                 </div>
@@ -393,15 +389,15 @@
                     </figure>
 
                     <article class="design-rule-specimen" data-design-rule-target>
-                        <div class="frame-topline design-rule-slot" data-design-rule-slot="header">
+                        <div class="frame-topline design-rule-slot" data-spw-slot="header" data-design-rule-slot="header">
                             <span class="frame-sigil">#&gt;rule_specimen</span>
                             <span class="spec-pill">component</span>
                         </div>
                         <h3 class="design-rule-slot" data-design-rule-slot="heading">A rule is an address plus a responsibility.</h3>
                         <p class="design-rule-slot" data-design-rule-slot="body">Selector scope decides what is addressed. Cascade layer decides which responsibility is being expressed. The box model decides whether the component keeps its promised footprint.</p>
                         <div class="design-rule-slot design-css-chip-cloud" data-design-rule-slot="actions">
-                            <a class="operator-chip" href="#css-token-register">read token</a>
-                            <a class="operator-chip" href="#css-variable-lab">tune variable</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#css-token-register" data-spw-operator="frame">#&gt;read_token</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#css-variable-lab" data-spw-operator="action">!tune[variable]</a>
                         </div>
                     </article>
 
@@ -428,12 +424,12 @@
                 </div>
             </section>
 
-            <section class="site-frame design-experiment-frame" id="css-variable-lab" data-design-css-variable-lab data-spw-kind="frame" data-spw-role="control" data-spw-context="analysis">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#css-variable-lab">$ "css_variable_lab"</a>
-                    <h2>CSS Variable Lab</h2>
+            <section class="spw-frame design-experiment-frame" id="css-variable-lab" aria-labelledby="css-variable-lab-title" data-design-css-variable-lab data-spw-kind="frame" data-spw-role="control" data-spw-context="analysis">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#css-variable-lab" data-spw-operator="substrate">$"css_variable_lab"</a>
+                    <h2 id="css-variable-lab-title">CSS Variable Lab</h2>
                 </header>
-                <p class="frame-note">
+                <p class="" data-spw-textual-role="note">
                     Learn the live custom-property vocabulary here. Move a slider, watch the token register update below, then reset before comparing another route.
                 </p>
 
@@ -500,17 +496,17 @@
                 </div>
 
                 <div class="design-variable-actions">
-                    <button class="operator-chip" type="button" data-design-css-var-reset>reset CSS variables</button>
+                    <button class="spw-chip" data-spw-handle="true" type="button" data-design-css-var-reset data-spw-operator="action">!reset[css_variables]</button>
                     <p class="design-variable-status" data-design-css-var-status>Adjust a variable, then compare the token register under it.</p>
                 </div>
             </section>
 
-            <section class="site-frame design-experiment-frame" id="css-token-register" data-spw-kind="frame" data-spw-role="reference" data-spw-context="analysis">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#css-token-register">? "css_token_register"</a>
-                    <h2>Current Token Register</h2>
+            <section class="spw-frame design-experiment-frame" id="css-token-register" aria-labelledby="css-token-register-title" data-spw-kind="frame" data-spw-role="reference" data-spw-context="analysis">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#css-token-register" data-spw-operator="wonder">? "css_token_register"</a>
+                    <h2 id="css-token-register-title">Current Token Register</h2>
                 </header>
-                <p class="frame-note">
+                <p class="" data-spw-textual-role="note">
                     These are live computed values from the document root, not hard-coded copy. They update when the experiment settings change.
                 </p>
 

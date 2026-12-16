@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en"
+      itemscope
+      itemtype="https://schema.org/WebApplication"
+      data-app="factshift"
+      data-app-version="0.0.2-alpha">
+<head>
+    <meta charset="UTF-8">
+    <title>&lt;concept&gt;</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Lay out an idea as nodes to move, link, and rewrite.">
+    <meta itemprop="name" content="Factshift">
+    <meta itemprop="description" content="Lay out an idea as nodes to move, link, and rewrite.">
+    <link rel="manifest" href="/manifest.json">
+  <script type="module" crossorigin src="/assets/main-HCza9cIo.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/index-gzrRg-P4.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-tabhU29Z.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-_qtzgt2L.css">
+    <meta name="factshift-site-head" content="14" data-factshift-site-head>
+    <meta name="theme-color" content="#4c1d1d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" sizes="32x32" href="/branding/icon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/branding/icon-180.png">
+    <meta name="apple-mobile-web-app-title" content="factshift">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="factshift.center">
+    <meta property="og:title" content="factshift.center">
+    <meta property="og:description" content="Lay out an idea as nodes to move, link, and rewrite.">
+    <meta property="og:url" content="https://factshift.center/">
+    <meta property="og:image" content="https://factshift.center/branding/share.png?v=2026-11-28">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Factshift’s maroon frame surrounds a gray canvas with a highlighted focal square and linked nodes.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://factshift.center/">
+    <meta name="robots" content="index, follow">
+    <style id="spw-marks">:root { --spw-op-vibration: hsl(180 62% 62%); --spw-op-ground: hsl(42 24% 68%); --spw-op-integration: hsl(36 70% 64%); --spw-op-potential: hsl(214 58% 68%); --spw-op-wonder: hsl(268 48% 72%); --spw-op-perspective: hsl(176 58% 58%); --spw-op-value: hsl(160 42% 62%); --spw-op-subject: hsl(188 42% 64%); --spw-op-binding: hsl(24 48% 66%); --spw-op-substrate: hsl(220 38% 72%); --spw-op-normalize: hsl(95 30% 66%); --spw-op-action: hsl(176 58% 58%); }</style>
+</head>
+<body data-mode="nothing"
+      data-interface-depth="standard"
+      data-spw-feature="mode-navigation">
+
+<!-- ── header: title + wonder ─────────────────────────────────── -->
+<header role="banner" data-region="header">
+    <button id="main-wonder-button"
+            aria-label="Open wonder prompt"
+            data-action="wonder">?</button>
+    <h1 itemprop="name">&lt;concept&gt;</h1>
+    <a id="title-md5" tabindex="-1" aria-hidden="true"></a>
+</header>
+
+<!-- ── simulation canvas ──────────────────────────────────────── -->
+<main role="main" data-region="canvas">
+    <div id="content" data-role="simulation-viewport">
+        <svg id="simulation"
+             role="group"
+             aria-label="Force simulation canvas">
+            <g class="simulation-content" data-layer="scene">
+                <g class="simulation-rects" data-layer="rects" aria-hidden="true"></g>
+                <g class="simulation-edges" data-layer="edges" aria-hidden="true"></g>
+                <g class="simulation-nodes" data-layer="nodes"></g>
+            </g>
+        </svg>
+    </div>
+</main>
+
+<!-- ── event log ──────────────────────────────────────────────── -->
+<aside id="main-log" role="log" aria-label="Event log" data-region="log">
+    <ul class="events-log" aria-live="polite"></ul>
+</aside>
+
+<!-- ── media container ────────────────────────────────────────── -->
+<aside id="main-image-container"
+       role="complementary"
+       aria-label="Media preview"
+       data-region="media"></aside>
+
+<!-- ── websocket integration ──────────────────────────────────── -->
+<section id="main-websocket-container"
+         role="complementary"
+         aria-label="WebSocket connection"
+         data-region="websocket">
+    <spwashi-websocket-container></spwashi-websocket-container>
+</section>
+
+<!-- ── focal controls ─────────────────────────────────────────── -->
+<nav role="toolbar"
+     aria-label="Focal controls"
+     data-region="focal">
+    <button id="focal-square"
+            type="button"
+            data-focal-status="active"
+            data-spw-feature="mode-navigation"
+            aria-label="Open menu. Drag to move the mark."
+            title="Open menu. Drag moves the mark.">
+        <span id="focal-mark" aria-hidden="true">◎</span>
+    </button>
+    <div id="tool-lens"
+         tabindex="0"
+         role="group"
+         aria-label="Lens: arrows choose, Enter toggles the tool"
+         hidden></div>
+    <output id="tool-indicator"
+            aria-label="Active tool"
+            data-role="tool-indicator"></output>
+    <div id="tool-palette" role="toolbar" aria-label="Superpower tools" data-role="tool-palette"></div>
+    <button id="ws-toggle"
+            aria-label="Toggle WebSocket panel"
+            data-action="toggle-ws"
+            title="Toggle WebSocket panel">ws</button>
+</nav>
+
+<!-- ── mode panels ────────────────────────────────────────────── -->
+<aside id="mode-container"
+       aria-label="Mode panels"
+       data-region="modes"
+       data-spw-feature="mode-navigation">
+    <section id="spw-mode-container" data-mode-panel="spw">
+        <div id="spw-container" data-role="spw-input">
+            <div class="spw-field">
+                <label class="spw-head" for="spw-parse-field">
+                    <span class="spw-name">spw</span>
+                    <span data-role="spw-form"></span>
+                    <!-- Where the caret stands, by its slot (line-paint.ts). -->
+                    <span data-role="spw-at"></span>
+                </label>
+                <!-- The line in one container, its front mark in a gutter: the
+                     operator field opens from where an operator goes. -->
+                <div class="spw-line">
+                    <button type="button"
+                            class="spw-front"
+                            data-action="spw-operator-open"
+                            aria-controls="spw-operator-field"
+                            title="The mark before the word">&#9676;</button>
+                    <pre id="spw-print"
+                         data-role="spw-print"
+                         tabindex="0"
+                         aria-label="Spw expression"></pre>
+                    <textarea id="spw-parse-field"
+                              aria-label="Spw expression input"></textarea>
+                    <!-- The primed line, under the text it would replace: tapping it uses it. -->
+                    <button type="button"
+                            class="spw-primed"
+                            data-action="spw-operator-actualize"
+                            disabled>
+                        <code data-role="spw-operator-line"></code>
+                        <span data-role="spw-operator-said" aria-live="polite"></span>
+                    </button>
+                </div>
+                <details id="spw-endings" hidden>
+                    <summary>Compare endings</summary>
+                    <label>Continue with <input type="text" placeholder="bar" maxlength="64" spellcheck="false"></label>
+                    <dl aria-live="polite" aria-atomic="true"></dl>
+                </details>
+            </div>
+            <p id="spw-reading" data-role="spw-reading" aria-label="What the line meets"></p>
+            <!-- The joints of the held line. A joint primes; the primed joint acts. -->
+            <div class="spw-operator-field" id="spw-operator-field" data-role="spw-operator-field" data-primed="false">
+                <div class="spw-keys" role="group" aria-label="Joints of the line" data-role="spw-operator-keys"></div>
+            </div>
+            <output id="spw-prime-context"
+                    aria-live="polite"
+                    data-role="spw-prime-context"></output>
+            <output id="spw-selection-context"
+                    aria-live="polite"
+                    data-role="spw-selection-context"></output>
+            <output id="spw-prompt-status"
+                    aria-live="polite"
+                    data-role="spw-prompt-status"></output>
+            <p data-role="spw-hint">Cmd/Ctrl+Enter run · Esc canvas</p>
+            <!-- Clear stands beside run, only while there is something to clear, so the line keeps its whole width. -->
+            <div data-role="spw-actions">
+                <button type="button"
+                        data-action="clear-spw-prompt"
+                        title="Empty the prompt"
+                        hidden>clear</button>
+                <button id="parse-spw"
+                        type="button"
+                        data-action="parse-spw"
+                        title="Run (Cmd/Ctrl+Enter)">run</button>
+            </div>
+        </div>
+    </section>
+    <section id="story-mode-container" data-mode-panel="story">
+        <div class="action-group"></div>
+    </section>
+    <section id="map-mode-container" data-mode-panel="map">
+        <!-- Lines built alike: a line's shape is what it writes with its words
+             taken out (~·[]{,}<>). "like" selects every line shaped like the one
+             in hand, so the cast below reaches them; the chips are the shapes
+             two or more lines share (map-like.ts, shape.ts). -->
+        <div role="group" aria-label="lines shaped alike" data-role="map-like">
+            <button type="button" data-action="map-like" disabled>like this</button>
+        </div>
+        <output data-role="map-like-said" aria-live="polite"></output>
+        <details data-role="map-braces" hidden>
+            <summary>Select by brace {}</summary>
+            <label>Body <select data-role="map-brace"></select></label>
+            <div data-role="map-acts">
+                <button type="button" data-action="map-perimeter" title="Select the expression that owns this brace">Perimeter · owner</button>
+                <button type="button" data-action="map-interior" title="Select the parts directly inside this brace">Interior · parts</button>
+            </div>
+        </details>
+        <form data-role="map-cast">
+            <label for="map-cast">Rewrite a slot</label>
+            <input id="map-cast"
+                   data-role="map-cast-line"
+                   type="text"
+                   spellcheck="false"
+                   autocomplete="off"
+                   autocapitalize="off"
+                   placeholder="[body]{from ~> to}"
+                   aria-describedby="map-count map-example">
+            <div role="group" aria-label="slot" data-role="slot-chips">
+                <button type="button" data-slot="word">word</button>
+                <button type="button" data-slot="mode">mode []</button>
+                <button type="button" data-slot="body">body {}</button>
+                <button type="button" data-slot="scene">scene ()</button>
+                <button type="button" data-slot="concept">concept &lt;&gt;</button>
+            </div>
+            <output id="map-count" data-role="map-count" aria-live="polite"></output>
+            <output id="map-example" data-role="map-example" aria-live="off" hidden></output>
+            <div data-role="map-acts">
+                <button type="submit" id="submit-node-mapper" data-action="submit-mapper" data-submit disabled>Apply rewrite</button>
+                <button type="button" data-action="map-undo" disabled>Undo rewrite</button>
+            </div>
+        </form>
+        <details>
+            <summary>js</summary>
+            <div id="node-mapper" class="code-editor" data-role="node-mapper"></div>
+            <button type="button" data-action="submit-mapper-js">run</button>
+        </details>
+    </section>
+    <section id="filter-mode-container" data-mode-panel="filter">
+        <form data-role="filter-query">
+            <output id="filter-said" data-role="filter-count" aria-live="polite">selection[]</output>
+            <input id="node-filter-query"
+                   data-role="filter-line"
+                   type="text"
+                   spellcheck="false"
+                   autocomplete="off"
+                   autocapitalize="off"
+                   placeholder="cut{rough} & ~·"
+                   aria-label="Filter: which nodes to keep"
+                   aria-describedby="filter-said">
+            <!-- Each piece by its word and its mark; the line above says the
+                 whole filter back in words (selection-words.ts). -->
+            <div role="group" aria-label="pieces of a filter" data-role="algebra-chips">
+                <button type="button" data-insert="·" title="the nodes selected now">selected <code>·</code></button>
+                <button type="button" data-insert="*" title="every node">all <code>*</code></button>
+                <button type="button" data-insert="&amp;" title="in both">and <code>&amp;</code></button>
+                <button type="button" data-insert="|" title="in either">or <code>|</code></button>
+                <button type="button" data-insert="\" title="in the first and not the second">without <code>\</code></button>
+                <button type="button" data-insert="~" title="everything else">not <code>~</code></button>
+                <button type="button" data-slot="concept" data-insert="&lt;&gt;" data-caret="1" title="lines with a concept; type inside to name it">concept <code>&lt;&gt;</code></button>
+                <button type="button" data-slot="scene" data-insert="()" data-caret="1" title="lines with a scene; type inside to name it">scene <code>()</code></button>
+                <button type="button" data-slot="mode" data-insert="[]" data-caret="1" title="lines with a mode; type inside to name it">mode <code>[]</code></button>
+                <button type="button" data-slot="body" data-insert="{}" data-caret="1" title="lines with a body; type inside to name what it holds">body <code>{}</code></button>
+            </div>
+            <button type="submit" id="submit-node-filter" data-action="submit-filter" data-submit>keep</button>
+        </form>
+        <details>
+            <summary>js</summary>
+            <div id="node-filter" class="code-editor" data-role="node-filter"></div>
+            <button type="button" data-action="submit-filter-js">run</button>
+        </details>
+    </section>
+    <section id="querymod-mode-container" data-mode-panel="query">
+        <!-- The canvas's address: what a link to this canvas carries, by name,
+             the feel in the feel card's words (mode-querystring.ts,
+             address-words.ts). Copy shares it; as text edits it. -->
+        <div id="query-parameters" data-role="query-input">
+            <output class="address-hand" data-role="query-selection" aria-live="polite" title="Nodes selected on the canvas. The address below carries the held line.">selection[]</output>
+            <p class="address-head">a link to this canvas carries</p>
+            <dl data-role="address-rows"></dl>
+            <div class="address-acts">
+                <button type="button" data-action="copy-address">copy link</button>
+                <output data-role="address-said" aria-live="polite"></output>
+            </div>
+            <details data-role="address-text">
+                <summary>as text</summary>
+                <label>
+                    <span>one key=value a line; shift+apply reloads with it</span>
+                    <textarea class="query-value"
+                              aria-label="The address as text, one key=value a line"></textarea>
+                </label>
+                <button class="query-submit" data-action="submit-query" data-submit>apply</button>
+            </details>
+        </div>
+    </section>
+    <section id="node-mode-container" data-mode-panel="node">
+        <!-- The node tool: names to add, what is selected and how it is
+             arranged, what this browser keeps, and the motion. It stays open;
+             the line at the foot says what the last press did, and undo puts
+             back the last selection or arrangement (node-panel.ts,
+             node-select-arrange.ts). -->
+        <div id="node-panel" data-role="node-panel" data-altitude="empty">
+            <p class="node-altitude" data-role="node-altitude">.node{}</p>
+            <div id="controls" data-role="simulation-controls">
+                <!-- By intent, top to bottom: make nodes, choose them, arrange
+                     them, keep them, how the canvas feels, and its motion by
+                     the thumb. Each card folds to its title and its state;
+                     make, select and arrange start open, and this browser
+                     keeps what you open or fold (card-folds.ts). -->
+                <details class="card" data-group="make" open>
+                    <summary class="card-header">make</summary>
+                    <div class="card-body" id="node-input-container" data-role="node-input">
+                        <input id="nodes-input"
+                               aria-label="Names for new nodes, or nodes as JSON"
+                               placeholder="seed sprout root"
+                               autocomplete="off" autocapitalize="off" spellcheck="false"/>
+                        <div class="action-group" data-group="node-input">
+                            <button class="add" data-action="add-nodes">add</button>
+                            <button class="replace" data-action="replace-nodes">replace</button>
+                            <button class="generate-nodes" data-action="generate-nodes">more</button>
+                        </div>
+                    </div>
+                </details>
+                <!-- What is selected, in words, and ways to grow it: region
+                     goes one region wider each press. -->
+                <details class="card" data-group="select" open>
+                    <summary class="card-header">select <span class="node-panel-state" data-role="select-state"></span></summary>
+                    <div class="card-body">
+                        <p class="node-selection" data-role="node-selection">none yet: tap a node, or all</p>
+                        <div class="action-group" role="group" aria-label="select">
+                            <button type="button" data-action="select-all" title="Select every node">all</button>
+                            <button type="button" data-action="select-none" title="Select nothing">none</button>
+                            <button type="button" data-action="select-opposite" title="Select what is not selected, and only that">opposite</button>
+                            <button type="button" data-action="select-neighbors" title="Add every node one tie away">neighbors</button>
+                            <button type="button" data-action="select-region" title="Add the region around the selection, one region wider each press">region</button>
+                        </div>
+                    </div>
+                </details>
+                <!-- On the selection, else every node: where they stand, then a
+                     figure in the order the held line names them, pinned. -->
+                <details class="card" data-group="arrange" open>
+                    <summary class="card-header">arrange <span class="node-panel-state" data-role="arrange-state"></span></summary>
+                    <div class="card-body">
+                        <p class="node-next" data-role="arrange-next"></p>
+                        <div class="action-group" role="group" aria-label="where they stand">
+                            <button type="button" data-action="arrange-stay" title="Pin them where they stand">stay</button>
+                            <button type="button" data-action="arrange-let-go" title="Let them go: each drifts back to its home">let go</button>
+                        </div>
+                        <div class="action-group" role="group" aria-label="a figure">
+                            <button type="button" data-action="arrange-together" title="Draw them in close, at their middle">together</button>
+                            <button type="button" data-action="arrange-row" title="A row, in the order the line names them">row</button>
+                            <button type="button" data-action="arrange-column" title="A column, in the order the line names them">column</button>
+                            <button type="button" data-action="arrange-ring" title="A ring from the top, clockwise in the order the line names them">ring</button>
+                        </div>
+                        <div class="action-group" role="group" aria-label="scale their places">
+                            <button type="button" data-action="arrange-larger" title="Scale their places out from their middle, by 1.25. Pins stay pins.">×1.25</button>
+                            <button type="button" data-action="arrange-smaller" title="Scale their places in toward their middle, by 1.25. Pins stay pins.">÷1.25</button>
+                        </div>
+                        <div class="action-group" role="group" aria-label="reflect their positions">
+                            <button type="button" data-action="arrange-flip-vertical" aria-label="Flip top to bottom" title="Reflect top and bottom around their middle; keep pins and the written line">↕ flip</button>
+                            <button type="button" data-action="arrange-flip-horizontal" aria-label="Flip left to right" title="Reflect left and right around their middle; keep pins and the written line">↔ flip</button>
+                        </div>
+                        <output class="node-panel-state" data-role="arrange-span" aria-live="off" title="Distance between the outermost node centers, in canvas units"></output>
+                    </div>
+                </details>
+                <!-- What this page keeps of the canvas, in this browser; the
+                     remember tool lists it with everything else kept. Empty
+                     asks on its second press (press-twice.ts). -->
+                <details class="card" data-group="data">
+                    <summary class="card-header">store <span class="node-panel-state" data-role="save-state"></span></summary>
+                    <div class="card-body">
+                        <p class="node-card-line">save or restore this page's canvas in your browser</p>
+                        <div class="action-group" data-group="data-actions">
+                            <button class="save-nodes" data-action="save-nodes" title="Save the current canvas nodes to this browser">save canvas</button>
+                            <button class="read-nodes" data-action="read-nodes" title="Restore saved nodes missing from the canvas">restore saved</button>
+                            <button class="clear-saved-nodes" data-action="clear-nodes" title="Clear canvas and saved nodes (press twice to confirm)">clear all</button>
+                        </div>
+                        <details data-role="saved-frames">
+                            <summary>snapshots for this page</summary>
+                            <p>save a named snapshot of nodes, links, and physics together</p>
+                            <label>browse snapshots <input type="range" min="1" max="1" value="1" disabled data-role="frame-scrub"></label>
+                            <output data-role="frame-choice">No snapshots saved yet</output>
+                            <div class="action-group">
+                                <button type="button" data-action="keep-frame">save snapshot</button>
+                                <button type="button" data-action="restore-frame" disabled>load snapshot</button>
+                            </div>
+                        </details>
+                    </div>
+                </details>
+                <details class="card" data-group="feel">
+                    <summary class="card-header">feel <span class="node-panel-state" data-role="feel-state"></span></summary>
+                    <!-- Each row a choice of feels; the physics behind them is
+                         in physics-params.ts. -->
+                    <div class="card-body node-feels">
+                        <button type="button" class="node-feel-toggle" aria-pressed="false" title="Show each feel as the parameter it sets">as parameters</button>
+                        <div class="node-feel" data-param="repel"><span>spacing</span><div class="action-group"></div></div>
+                        <div class="node-feel" data-param="drag"><span>flow</span><div class="action-group"></div></div>
+                        <div class="node-feel" data-param="centering"><span>gather</span><div class="action-group"></div></div>
+                        <div class="node-feel" data-param="link-pull"><span>ties</span><div class="action-group"></div></div>
+                        <div class="node-feel" data-param="scene"><span>scene</span><div class="action-group"></div></div>
+                        <div class="node-feel" data-param="inertia"><span>axis inertia</span><div class="action-group"></div></div>
+                        <button type="button" data-inertia-scrub aria-pressed="false" title="Use the right edge to preview and choose axis inertia for held lines">Scrub inertia on right edge</button>
+                        <div class="node-feel" data-param="layout"><span>layout</span><div class="action-group"></div></div>
+                        <div class="node-feel" data-param="scale"><span>scale</span><div class="action-group"></div></div>
+                        <div class="node-feel" data-param="palette"><span>palette</span><div class="action-group"></div></div>
+                        <div class="node-feel" data-param="contrast"><span>contrast</span><div class="action-group"></div></div>
+                        <details class="node-feel-doc" data-role="settings-doc-fold">
+                            <summary>as .spw</summary>
+                            <textarea class="node-feel-spw" data-role="settings-spw" rows="3" spellcheck="false" aria-label="Canvas settings as Spw expression or document" placeholder="^canvas{ =scene[field] =palette[operator] =layout[auto] }"></textarea>
+                            <div class="action-group node-feel-doc-actions">
+                                <button type="button" data-settings-action="apply">apply</button>
+                                <button type="button" data-settings-action="doc" title="Expand into a multi-section .spw document with a phone override example">doc</button>
+                                <button type="button" data-settings-action="copy">copy</button>
+                                <button type="button" data-settings-action="reset">reset</button>
+                            </div>
+                        </details>
+                    </div>
+                </details>
+                <details class="card" data-group="simulation">
+                    <summary class="card-header">move <span class="node-panel-state" data-role="motion-state"></span></summary>
+                    <div class="card-body action-group" data-group="simulation-actions">
+                        <button class="play" data-action="sim-play" aria-pressed="true">pause</button>
+                        <button class="tick" data-action="sim-tick">step</button>
+                        <button class="reinit" data-action="sim-reinit">restart</button>
+                    </div>
+                </details>
+            </div>
+            <div class="node-foot">
+                <output data-role="node-said" aria-live="polite"></output>
+                <button type="button" data-action="node-undo" disabled title="nothing to undo">undo</button>
+            </div>
+        </div>
+    </section>
+    <section id="color-mode-container" data-mode-panel="color">
+        <p class="color-focus" data-role="color-mode">@color</p>
+        <div id="colors" role="group" aria-label="Color palette">
+            <button data-dataindex="spwashi-datum-0" class="color-swatch color-swatch--0" aria-label="Color 0"></button>
+            <button data-dataindex="spwashi-datum-1" class="color-swatch color-swatch--1" aria-label="Color 1"></button>
+            <button data-dataindex="spwashi-datum-2" class="color-swatch color-swatch--2" aria-label="Color 2"></button>
+            <button data-dataindex="spwashi-datum-3" class="color-swatch color-swatch--3" aria-label="Color 3"></button>
+            <button data-dataindex="spwashi-datum-4" class="color-swatch color-swatch--4" aria-label="Color 4"></button>
+            <button data-dataindex="spwashi-datum-5" class="color-swatch color-swatch--5" aria-label="Color 5"></button>
+            <button data-dataindex="spwashi-datum-6" class="color-swatch color-swatch--6" aria-label="Color 6"></button>
+            <button data-dataindex="spwashi-datum-7" class="color-swatch color-swatch--7" aria-label="Color 7"></button>
+            <button data-dataindex="spwashi-datum-8" class="color-swatch color-swatch--8" aria-label="Color 8"></button>
+            <button data-dataindex="spwashi-datum-9" class="color-swatch color-swatch--9" aria-label="Color 9"></button>
+            <button data-dataindex="spwashi-datum-10" class="color-swatch color-swatch--10" aria-label="Color 10"></button>
+            <button data-dataindex="spwashi-datum-11" class="color-swatch color-swatch--11" aria-label="Color 11"></button>
+            <button data-dataindex="spwashi-datum-12" class="color-swatch color-swatch--12" aria-label="Color 12"></button>
+        </div>
+    </section>
+    <section id="reflex-mode-container" data-mode-panel="reflex">
+        <div id="reflexes" role="group" aria-label="Reflex actions"></div>
+    </section>
+    <section id="debug-mode-container" data-mode-panel="debug">
+        <!-- Behavior, and what it leaves: what happened (the last run in
+             full, then this visit's effects, newest first) and what is kept,
+             by reach, with forget on a second press (modes/debug/). -->
+        <p class="debug-status" data-role="debug-status">$debug[happened]</p>
+        <div class="debug-faces" role="group" aria-label="What a run keeps">
+            <button type="button" data-action="spw-trace" data-trace="off" aria-pressed="true" title="A run keeps its line">$line</button>
+            <button type="button" data-action="spw-trace" data-trace="on" aria-pressed="false" title="A run also keeps its stages, events, and registers">$steps</button>
+        </div>
+        <div class="debug-faces" role="group" aria-label="What debug shows">
+            <button type="button" data-action="debug-face" data-face="happened" aria-pressed="true" title="The last run, then this visit">$happened</button>
+            <button type="button" data-action="debug-face" data-face="kept" aria-pressed="false" title="What the canvas keeps, by reach">$kept</button>
+        </div>
+        <div data-role="debug-steps"></div>
+        <div data-role="happened" aria-label="What happened"></div>
+        <div data-role="memory" aria-label="What this canvas keeps" hidden></div>
+        <output data-role="memory-said" aria-live="polite"></output>
+    </section>
+</aside>
+
+<!-- ── navigation: mode shortcuts + hotkeys ───────────────────── -->
+<nav id="mainmenu-shortcuts"
+     role="navigation"
+     aria-label="Mode menu"
+     data-region="shortcuts"
+     data-spw-feature="mode-navigation">
+    <button id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mode-menu"
+            data-action="toggle-menu">Menu</button>
+    <ol id="mode-menu" role="list"></ol>
+</nav>
+<aside id="held-expressions" aria-label="Expressions on the canvas" hidden><ol></ol></aside>
+<button id="hotkey-menu-toggle"
+        type="button"
+        aria-label="Open action menu"
+        aria-expanded="false"
+        data-action="toggle-hotkeys"
+        data-spw-feature="mode-navigation">[...]</button>
+<nav id="hotkey-container"
+     role="navigation"
+     aria-label="Action menu"
+     data-interface-element="hotkey-menu"
+     data-region="hotkeys"
+     data-spw-feature="mode-navigation">
+    <ul id="keystroke-options" role="list" aria-label="Available actions"></ul>
+</nav>
+<script data-factshift-shell>(function registerFactshiftShell() {
+  if (!("serviceWorker" in navigator)) return;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloading) location.reload();
+  });
+  const offer = (registration) => {
+    if (!registration.waiting || !navigator.serviceWorker.controller || document.getElementById("factshift-shell-line")) return;
+    const line = document.createElement("p");
+    line.id = "factshift-shell-line";
+    line.setAttribute("role", "status");
+    line.style.cssText = "position:fixed;left:50%;bottom:calc(.75rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:.5rem;margin:0;padding:.15rem .25rem .15rem .85rem;border-radius:.4rem;background:#f5deb3;color:#4c1d1d;font:500 .85rem/1.2 system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)";
+    line.append("A new canvas is saved.");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Reload to use it";
+    button.style.cssText = "min-height:44px;padding:0 .75rem;border:0;border-radius:.3rem;background:#4c1d1d;color:#f5deb3;font:inherit;cursor:pointer";
+    button.addEventListener("click", () => {
+      reloading = true;
+      registration.waiting?.postMessage({ type: "skip-waiting" });
+    });
+    line.append(button);
+    document.body.append(line);
+  };
+  const start = () => navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).then((registration) => {
+    registration.update().catch(() => {});
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") registration.update().catch(() => {});
+    });
+    offer(registration);
+    const watch = (worker) => worker?.addEventListener("statechange", () => {
+      if (worker.state === "installed") offer(registration);
+    });
+    // An install can already be under way by the time this runs, and then updatefound has passed.
+    watch(registration.installing);
+    registration.addEventListener("updatefound", () => watch(registration.installing));
+  }).catch(() => {});
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start, { once: true });
+
+  // PWA File Handling: files opened via OS association (.spw, .txt) dispatch to the canvas drop handler
+  if ("launchQueue" in window && "files" in window.LaunchParams.prototype) {
+    window.launchQueue.setConsumer(async (params) => {
+      if (!params || !params.files || !params.files.length) return;
+      for (const handle of params.files) {
+        try {
+          const file = await handle.getFile();
+          if (file && typeof DataTransfer !== "undefined") {
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            document.dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }));
+          }
+        } catch {}
+      }
+    });
+  }
+})();</script>
+</body>
+</html>

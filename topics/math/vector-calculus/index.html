@@ -1,117 +1,42 @@
+<spw-page
+    title="Spwashi • Vector Calculus: Gradient, Divergence, and Flow Fields"
+    description="Intuition-first field notes on gradients, divergence, curl, and vector fields, with a portable interactive vector field simulation."
+    canonical="https://spwashi.com/topics/math/vector-calculus/"
+    og_title="Spwashi • Vector Calculus: Gradient, Divergence, and Flow Fields"
+    og_description="Intuition-first field notes on gradients, divergence, curl, and vector fields, with a portable interactive vector field simulation."
+    og_image="https://spwashi.com/public/images/routes/math-signal-field-og.jpg"
+    og_image_alt="A mathematical signal field suggesting flow, direction, and divergence."
+    keywords="vector calculus, gradient, divergence, curl, vector field, euler method, convection, wind mapping, ley lines, math intuition"
+    breadcrumb_label="Vector Calculus: Gradient, Divergence, and Flow Fields"
+    header_current="Vector Calculus: Gradient, Divergence, and Flow Fields"
+    header_current_href="/topics/math/vector-calculus/"
+    header_indicator="topics"
+    surface="topics"
+    page_family="field-guide"
+    page_role="vector-calculus-register"
+    page_modes="reading inspect compare build"
+    wonder="flow direction circulation"
+    route_family="editorial math field-guide"
+    features="operators navigator console"
+    related_routes="/topics/math/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/numerical-methods/|/topics/software/renderers/|/topics/software/geometry/|/play/rpg-wednesday/world/"
+    stylesheet_mode="scoped"
+    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.2"
+></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#1a9999"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    <meta name="apple-mobile-web-app-title" content="Spwashi"/>
-    <title>Spwashi • Vector Calculus: Gradient, Divergence, and Flow Fields</title>
-    <meta name="description" content="Intuition-first field notes on gradients, divergence, curl, and vector fields, with a portable interactive vector field simulation.">
-    <link rel="stylesheet" href="/public/css/style.css">
-    <script type="module" src="/public/js/site.js"></script>
-    <script type="module" src="/public/js/modules/math/diagrams.js?v=0.0.1"></script>
-    <link rel="canonical" href="https://spwashi.com/topics/math/vector-calculus/">
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Spwashi"/>
-    <meta property="og:title" content="Spwashi • Vector Calculus: Gradient, Divergence, and Flow Fields"/>
-    <meta property="og:description" content="Intuition-first field notes on gradients, divergence, curl, and vector fields, with a portable interactive vector field simulation."/>
-    <meta property="og:url" content="https://spwashi.com/topics/math/vector-calculus/"/>
-    <meta property="og:image" content="https://spwashi.com/public/images/routes/math-signal-field-og.jpg"/>
-    <meta property="og:image:alt" content="A mathematical signal field suggesting flow, direction, and divergence."/>
-    <meta property="og:image:width" content="1200"/>
-    <meta property="og:image:height" content="630"/>
-    <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Spwashi • Vector Calculus: Gradient, Divergence, and Flow Fields"/>
-    <meta name="twitter:description" content="Intuition-first field notes on gradients, divergence, curl, and vector fields, with a portable interactive vector field simulation."/>
-    <meta name="twitter:image" content="https://spwashi.com/public/images/routes/math-signal-field-og.jpg"/>
-    <meta name="twitter:image:alt" content="A mathematical signal field suggesting flow, direction, and divergence."/>
-    <meta name="keywords" content="vector calculus, gradient, divergence, curl, vector field, euler method, convection, wind mapping, ley lines, math intuition">
-    <script type="application/ld+json" data-spw-generated="page">
-        {
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                "name": "Spwashi • Vector Calculus: Gradient, Divergence, and Flow Fields",
-                "description": "Intuition-first field notes on gradients, divergence, curl, and vector fields, with a portable interactive vector field simulation.",
-                "url": "https://spwashi.com/topics/math/vector-calculus/",
-                "isPartOf": {
-                        "@type": "WebSite",
-                        "name": "Spwashi",
-                        "url": "https://spwashi.com/"
-                },
-                "about": [
-                        "vector calculus",
-                        "gradient",
-                        "divergence",
-                        "curl",
-                        "vector field",
-                        "euler method"
-                ],
-                "additionalProperty": [
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwSurface",
-                                "value": "topics"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageFamily",
-                                "value": "field-guide"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageRole",
-                                "value": "vector-calculus-register"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwWonder",
-                                "value": "flow direction circulation"
-                        }
-                ]
-        }
-    </script>
-    <script type="application/ld+json" data-spw-generated="breadcrumbs">
-        {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                        {
-                                "@type": "ListItem",
-                                "position": 1,
-                                "name": "Home",
-                                "item": "https://spwashi.com/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 2,
-                                "name": "Topics",
-                                "item": "https://spwashi.com/topics/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 3,
-                                "name": "Math",
-                                "item": "https://spwashi.com/topics/math/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 4,
-                                "name": "Vector Calculus",
-                                "item": "https://spwashi.com/topics/math/vector-calculus/"
-                        }
-                ]
-        }
-    </script>
+    <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_vector_calculus" data-spw-page-role="vector-calculus-register" data-spw-related-routes="/topics/math/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/numerical-methods/|/topics/software/renderers/|/topics/software/geometry/|/play/rpg-wednesday/world/">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_vector_calculus" data-spw-page-role="vector-calculus-register" data-spw-related-routes="/topics/math/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/numerical-methods/|/topics/software/renderers/|/topics/software/geometry/|/play/rpg-wednesday/world/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <a class="spw-section-handle"
        href="#main-content"
        data-spw-handle-state="hidden"
+       data-spw-gravity
+       data-spw-seating="flush-viewport"
+       data-spw-salience="ambient"
        aria-label="Jump to top of current section">
         <span class="spw-section-handle__op" aria-hidden="true">#&gt;</span>
         <span class="spw-section-handle__label">section</span>
@@ -129,9 +54,9 @@
 
     <main data-spw-kind="surface" data-spw-role="reference" data-spw-context="analysis" data-spw-seed="page_topics_topics_math_vector_calculus__main_surface" data-spw-wonder="flow direction circulation" id="main-content" tabindex="-1" aria-labelledby="vector-calculus-title">
         <article>
-            <section class="site-frame site-hero site-hero--split-figure" id="vector-calculus-hero" data-spw-image-hero="true" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="high" data-spw-consequence="framing" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_topics_topics_math_vector_calculus__hero" data-spw-context-relevance="vector calculus gradient divergence curl flow field" data-spw-related-routes="/topics/math/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/numerical-methods/|/topics/software/renderers/|/topics/software/geometry/">
+            <section class="spw-frame" data-spw-region-role="entry-spine" data-spw-anatomy="hero-split" id="vector-calculus-hero" data-spw-image-hero="true" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="high" data-spw-consequence="framing" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_topics_topics_math_vector_calculus__hero" data-spw-context-relevance="vector calculus gradient divergence curl flow field" data-spw-related-routes="/topics/math/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/numerical-methods/|/topics/software/renderers/|/topics/software/geometry/" data-spw-region-purpose="public-spine">
                 <div class="frame-topline" data-spw-slot="header">
-                    <a class="frame-sigil" href="#vector-calculus-hero">#&gt;flow_field_literacy</a>
+                    <a class="frame-sigil" href="#vector-calculus-hero" data-spw-operator="frame">#&gt;flow_field_literacy</a>
                     <div class="spec-strip">
                         <span class="spec-pill">gradient</span>
                         <span class="spec-pill">divergence</span>
@@ -143,15 +68,15 @@
                     <h1 id="vector-calculus-title">Vector calculus maps local change onto flow and fields.</h1>
                     <p>When a space has a direction and magnitude at every point, it is described by a vector field. Vector calculus extends single-variable rates into directional operations. The gradient points most uphill on a hill. Divergence measures whether flow is generating or draining. Curl measures local rotation and spin. This page is built to provide concrete intuition first, linking these operations to wind systems in RPG world building and liquid patterns in <a href="/recipes/" data-spw-operator="frame">culinary recipes</a> (the <a href="/recipes/reduction/">reduction</a> and <a href="/recipes/mise-en-place/">mise en place</a> registers are especially close) before diving into the formulas. If you want the rate foundation first, go to <a href="/topics/math/calculus/#calculus-lab">calculus</a>. If you want the step-wise approximations that trace vectors over time, go next to <a href="/topics/math/numerical-methods/#numerical-stepping-lab">numerical methods</a>.</p>
                     <nav class="frame-operators" aria-label="Vector calculus routes">
-                        <a class="operator-chip" href="#vector-calculus-metaphors">cross-disciplinary metaphors</a>
-                        <a class="operator-chip" href="#vector-field-lab">vector field lab</a>
-                        <a class="operator-chip" href="#vector-operators">operators</a>
-                        <a class="operator-chip" href="#reasons-to-practice">reasons to practice</a>
-                        <a class="operator-chip" href="/topics/math/numerical-methods/#numerical-stepping-lab">numerical methods</a>
+                        <a class="spw-chip" data-spw-handle="true" href="#vector-calculus-metaphors" data-spw-operator="frame" data-spw-action="address">#&gt;cross_disciplinary_metaphors</a>
+                        <a class="spw-chip" data-spw-handle="true" href="#vector-field-lab" data-spw-operator="frame" data-spw-action="address">#&gt;vector_field_lab</a>
+                        <a class="spw-chip" data-spw-handle="true" href="#vector-operators" data-spw-operator="frame" data-spw-action="address">#&gt;operators</a>
+                        <a class="spw-chip" data-spw-handle="true" href="#reasons-to-practice" data-spw-operator="frame" data-spw-action="address">#&gt;reasons_to_practice</a>
+                        <a class="spw-chip" data-spw-handle="true" href="/topics/math/numerical-methods/#numerical-stepping-lab" data-spw-operator="potential" data-spw-action="explore">~numerical_methods</a>
                     </nav>
                 </div>
                 <figure class="image-study topic-photo-card" data-spw-slot="figure" data-spw-image-prominence="hero" data-spw-image-shape="square" data-spw-accent="resonance" data-spw-accent-palette="cool" data-spw-accent-resonance="image anchor recent manual" data-spw-accent-colors="#2a8c76, #d58c40, #6a3fb8, #1d57a3" data-spw-accent-anchor="vector calculus flow field direction curl divergence" data-spw-accent-operator="topic" data-spw-accent-strength="0.95" data-spw-realization="hybrid" data-spw-substrate="frame">
-                    <img src="/public/images/routes/math-signal-field-square.webp" alt="A mathematical signal field suggesting vector flow and circulation.">
+                    <img width="1600" height="1600" src="/public/images/routes/math-signal-field-square.webp" alt="A mathematical signal field suggesting vector flow and circulation." decoding="async">
                     <figcaption>
                         <strong>Directional fields</strong>
                         <span>Vector lines trace local orientation, allowing operations like divergence and curl to define flow behaviors across a continuous plane.</span>
@@ -170,12 +95,12 @@
                 </ul>
             </nav>
 
-            <section class="site-frame" id="vector-calculus-metaphors" data-spw-role="reference" data-spw-kind="frame" data-spw-context="learning" data-spw-wonder="flow direction circulation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="visible" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_vector_calculus__metaphors" data-spw-context-relevance="metaphors divergence curl gradient culinary worldbuilding">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#vector-calculus-metaphors">.expert_metaphors</a>
+            <section class="spw-frame" id="vector-calculus-metaphors" data-spw-role="reference" data-spw-kind="frame" data-spw-context="learning" data-spw-wonder="flow direction circulation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="visible" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_vector_calculus__metaphors" data-spw-context-relevance="metaphors divergence curl gradient culinary worldbuilding">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#vector-calculus-metaphors" data-spw-operator="ground">.expert_metaphors</a>
                     <h2>Cross-Disciplinary Metaphors</h2>
                 </header>
-                <p class="frame-note">We understand mathematical abstractions when they land in processes we can taste or play with. Use these frames to translate vector properties between physical cooking steps and game world structures.</p>
+                <p data-spw-textual-role="note">We understand mathematical abstractions when they land in processes we can taste or play with. Use these frames to translate vector properties between physical cooking steps and game world structures.</p>
                 <div class="topic-reference-grid" aria-label="Vector calculus metaphors">
                     <article class="topic-reference-card" id="metaphor-gradient">
                         <h3>Gradient (uphill push)</h3>
@@ -200,12 +125,12 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="vector-field-lab" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_vector_calculus__lab" data-spw-context-relevance="vector field divergence curl gradient euler stepping simulation" data-spw-related-routes="/topics/math/calculus/#calculus-lab|/topics/math/numerical-methods/#numerical-stepping-lab|/play/rpg-wednesday/world/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#vector-field-lab">^"vector_field_lab"{</a>
+            <section class="spw-frame" id="vector-field-lab" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_vector_calculus__lab" data-spw-context-relevance="vector field divergence curl gradient euler stepping simulation" data-spw-related-routes="/topics/math/calculus/#calculus-lab|/topics/math/numerical-methods/#numerical-stepping-lab|/play/rpg-wednesday/world/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#vector-field-lab" data-spw-operator="integration">^"vector_field_lab"{</a>
                     <h2>Interactive Vector Field Lab</h2>
                 </header>
-                <p class="frame-note">Select a vector field type and move the inputs. The vector grid shows flow direction. The probe outputs calculated values for divergence and curl at the coordinate. The dashed Euler path traces the trajectory step-by-step from the probe position, showing how local vectors dictate motion.</p>
+                <p data-spw-textual-role="note">Select a vector field type and move the inputs. The vector grid shows flow direction. The probe outputs calculated values for divergence and curl at the coordinate. The dashed Euler path traces the trajectory step-by-step from the probe position, showing how local vectors dictate motion.</p>
                 <div class="math-interactive-lab" data-math-visual="vector-field-lab">
                     <div class="math-diagram-controls">
                         <label class="math-control">
@@ -239,9 +164,10 @@
                             <title id="vector-lab-title">Interactive vector field visualizer</title>
                             <desc id="vector-lab-desc">An interactive vector field showing field arrows, a draggable probe, divergence and curl values, and a path traced via Euler integration.</desc>
                         </svg>
-                        <figcaption class="frame-note">If the controls are unavailable, read the default state as a vortex field with a probe at (1.0, 1.0). The vortex shows high curl and zero divergence, representing a pure circular flow.</figcaption>
+                        <figcaption data-spw-textual-role="note">If the controls are unavailable, read the default state as a vortex field with a probe at (1.0, 1.0). The vortex shows high curl and zero divergence, representing a pure circular flow.</figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status">Change coordinates or flow type to observe divergence and curl properties.</p>
+                    <p class="math-diagram-next" data-spw-semantic-expression="field[state]{next}<channel>"><span data-role="next-reason">The field decides the next walk.</span> <a data-role="next" href="/topics/math/combinatorics/#combinatorics-lab">path count lab</a></p>
                     <div class="topic-reference-grid">
                         <article class="topic-reference-card">
                             <h3>What changes</h3>
@@ -267,12 +193,12 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="vector-operators" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_vector_calculus__operators" data-spw-context-relevance="vector calculus gradient divergence curl formulas math equations">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#vector-operators">~"vector_operators"</a>
+            <section class="spw-frame" id="vector-operators" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_vector_calculus__operators" data-spw-context-relevance="vector calculus gradient divergence curl formulas math equations">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#vector-operators" data-spw-operator="potential">~"vector_operators"</a>
                     <h2>Operators and Equations</h2>
                 </header>
-                <p class="frame-note">These equations define the vector calculus toolkit. Subvocalize them by connecting the symbols to the flow patterns in the visualizer above.</p>
+                <p data-spw-textual-role="note">These equations define the vector calculus toolkit. Subvocalize them by connecting the symbols to the flow patterns in the visualizer above.</p>
                 <div class="math-lens-grid">
                     <article class="math-lens-card">
                         <span class="frame-card-sigil">∇f</span>
@@ -317,38 +243,38 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="reasons-to-practice" data-spw-role="reference" data-spw-kind="frame" data-spw-context="learning" data-spw-wonder="flow direction circulation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="visible" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_vector_calculus__practice" data-spw-context-relevance="practice benefits application reasons engineering game physics">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#reasons-to-practice">$"why_practice"</a>
+            <section class="spw-frame" id="reasons-to-practice" data-spw-role="reference" data-spw-kind="frame" data-spw-context="learning" data-spw-wonder="flow direction circulation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="visible" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_vector_calculus__practice" data-spw-context-relevance="practice benefits application reasons engineering game physics">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#reasons-to-practice" data-spw-operator="substrate">$"why_practice"</a>
                     <h2>Why We Practice This Exercise</h2>
                 </header>
-                <p class="frame-note">We don't compute vector derivatives only to pass academic exams. We practice vector field mathematics because it provides structural mechanisms for solving design, software, and simulation challenges:</p>
+                <p data-spw-textual-role="note">We don't compute vector derivatives only to pass academic exams. We practice vector field mathematics because it provides structural mechanisms for solving design, software, and simulation challenges:</p>
                 <div class="frame-grid frame-grid--dense">
-                    <article class="frame-panel">
+                    <article class="spw-panel">
                         <h3>Fluid and Wind Simulation</h3>
                         <p>Whether simulating wind blowing across an RPG town or steam escaping from a boiled stock pot, we use Navier-Stokes solvers which resolve divergence and curl to enforce physical realism.</p>
                     </article>
-                    <article class="frame-panel">
+                    <article class="spw-panel">
                         <h3>Game Physics and Particles</h3>
                         <p>Particle systems (sparks, smoke, magic spells) follow velocity fields. Calculating particle positions turn-by-turn uses Euler stepping over vector fields to create natural flow patterns.</p>
                     </article>
-                    <article class="frame-panel">
+                    <article class="spw-panel">
                         <h3>Gradient descent pathfinding</h3>
                         <p>How does a character navigate toward safety or a target? By following the negative gradient of a distance field, avoiding obstacles by flowing downhill around them.</p>
                     </article>
-                    <article class="frame-panel">
+                    <article class="spw-panel">
                         <h3>Procedural terrain generation</h3>
                         <p>Perlin or Simplex noise uses gradients to generate natural-looking mountains and valleys, defining slope normals for light rendering.</p>
                     </article>
                 </div>
             </section>
 
-            <section class="site-frame" id="vector-calculus-neighbors" data-spw-role="directory" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-affordance="navigate" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="entry" data-spw-promptability="ambient" data-spw-collectability="index" data-spw-seed="page_topics_topics_math_vector_calculus__neighbors" data-spw-context-relevance="calculus numerical methods differential equations renderers geometry" data-spw-related-routes="/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/numerical-methods/|/topics/software/renderers/|/topics/software/geometry/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#vector-calculus-neighbors">&amp;["flow_neighbors"]</a>
+            <section class="spw-frame" id="vector-calculus-neighbors" data-spw-role="directory" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="flow direction circulation" data-spw-affordance="navigate" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="entry" data-spw-promptability="ambient" data-spw-collectability="index" data-spw-seed="page_topics_topics_math_vector_calculus__neighbors" data-spw-context-relevance="calculus numerical methods differential equations renderers geometry" data-spw-related-routes="/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/numerical-methods/|/topics/software/renderers/|/topics/software/geometry/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#vector-calculus-neighbors" data-spw-operator="subject">&amp;["flow_neighbors"]</a>
                     <h2>Neighbor Routes</h2>
                 </header>
-                <p class="frame-note">Vector fields connect local rate observations to physical trajectories and rendering maps. Follow these links to see where the abstractions land next:</p>
+                <p data-spw-textual-role="note">Vector fields connect local rate observations to physical trajectories and rendering maps. Follow these links to see where the abstractions land next:</p>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
                         <h3>Calculus</h3>

@@ -1,5 +1,9 @@
 # Plan: literacy-precipitation-press
 
+**Status 2026-11-06.** Reference: the north-star ladder, not a work queue. Rung 1 landed (bd0d7951): `public/js/runtime/memory/effect-ledger.js`, mounted as the `effect-ledger` feature in `public/js/runtime/catalog/feature.js`. Nothing in the ladder's paths has changed since 2026-10-10. No bulletin-board route exists, and rungs 2 to 5 are the creator's calls. The open question is whether the folio release shelf or the RPG table shelf already serves as rung 2 (index.spw). Since 2026-11-06 the creator's washi-tape spells give the ladder its first artifact that runs the whole way down and back ("A spell on tape", below).
+
+**Related:** [visual-capture-ecology](../archive/visual-capture-ecology/PLAN.md).
+
 North-star lore and staged architecture for spwashi.com as a place where literacy precipitates into physical form: named abilities become tangible items, learning leaves printable residue on bulletin boards, the site becomes a publishing surface, and eventually - literally - a paper manufacturer for aesthetics tuned to learnability and genre preferences. (Spwashi direction, 2026-07-03.)
 
 ## The Lore (kept intact)
@@ -8,21 +12,28 @@ Learning about the web is play with tangible things. Navigational constructs are
 
 ## The Precipitation Ladder
 
-Each rung is a real deliverable; each inherits the one below:
+Each rung is a real deliverable; each inherits the one below.
+
+A lesson's six seats, read from lore.land's PLAN.E on 2026-11-08 ([lore-land-plans.spw](../ecosystem-architecture/lore-land-plans.spw)): data, build, runtime, a reader surface, canon, and a probe. A rung is done when the next rung can stand on what it left. Rung 1 is the effect ledger, and it is live. Rungs 2 to 5 stay the creator's calls. A saying the plan already keeps is the local form of the plan becoming philosophy. One stone at a time.
 
 1. **Named effects (digital, near-term):** casting, decomposing, completing arcs, and demonstrating abilities surface as named, described effects - the discovery-reward credit system already emits these on spell cast; extend to a legible effect ledger. Owner: `spellcraft-authoring/` + the achievement/collection substrate (`article-incentives` memory).
-2. **Bulletin boards (digital surface):** a route family where precipitated artifacts pin publicly - seed cards, spell records, proof cards, reading residue. The board is the first "publishing surface": curation, not feed. Aligns with `webpage-trope-vocabulary/` (bulletin board is a literal website trope) and the RPG proof-card architecture.
-3. **Print precipitation (digital-to-physical bridge):** `systems/print-precipitation.css` already names the concept - grow it into a real print pipeline: any board artifact renders to a print-faithful sheet (seed-card format, capture-mode legible, edition-stamped). Screenshot-interpretation (Midjourney/Grok) and print stylesheets are siblings: both are projections onto fixed media.
-4. **Publishing surface (editorial):** curated collections of precipitated artifacts become publishable editions - the deploy-time edition machinery from `symphonic-loading-layered-editions/` gives each publication a version identity.
+2. **Bulletin boards (digital surface):** a route family where precipitated artifacts pin publicly - seed cards, spell records, proof cards, reading residue. The board is the first "publishing surface": curation, not feed. Aligns with the archived `webpage-trope-vocabulary` (bulletin board is a literal website trope), whose anatomy vocabulary component-region-personality now holds and the RPG proof-card architecture.
+3. **Print precipitation (digital-to-physical bridge):** `public/css/systems/print-precipitation.css` already names the concept - grow it into a real print pipeline: any board artifact renders to a print-faithful sheet (seed-card format, capture-mode legible, edition-stamped). Screenshot-interpretation (Midjourney/Grok) and print stylesheets are siblings: both are projections onto fixed media.
+4. **Publishing surface (editorial):** curated collections of precipitated artifacts become publishable editions - the deploy-time edition machinery from the archived [symphonic-loading-layered-editions](../archive/symphonic-loading-layered-editions/PLAN.md) gives each publication a version identity.
 5. **Paper manufacturer (physical, long-term):** paper stocks, textures, and layouts tuned to learnability and genre preference - the material grammar (paper/bioplastic/machine art direction) made literal. Applied Learning Science is the tuning discipline: legibility, spacing, rhythm, and genre cues as manufactured parameters.
+
+## A spell on tape (proposal, 2026-11-06)
+
+The creator is weighing spells handwritten on washi tape, folded into origami or pop-up work, and scanned (spellcraft-authoring, "Operators, not verbs; magic, not cooking"; the intake rule in midjourney-design-concepts). Such a spell climbs the ladder in reverse: it starts as rung 5's paper, becomes a scan with a sidecar, and lands on the site as a rung 1 effect a reader can cast. A taped spell pinned to rung 2's board beside a reader's seed card would be the first board artifact that has physically been paper. That makes it the smallest honest proof of "understanding condenses", needing no print pipeline yet. Gate: the creator's first scan; the board is `index.spw#wonder_literacy_precipitation_press_rung_two`.
 
 ## Supporting Concepts (routed)
 
 - **Pulsing** - vessel/effect heartbeat cues; owner `spellcraft-authoring/` microinteractions.
 - **Local component state caching** - components remember their local state per the interaction-cache stratum; owner `runtime-bootstrap-performance/`.
-- **Measurement arcs** - `runtime/observation-beats.js` beats extended into named arcs whose completion can itself precipitate an artifact ("you watched this settle; here is its trace").
+- **Measurement arcs** - `runtime/diagnostics/observation-beats.js` beats extended into named arcs whose completion can itself precipitate an artifact ("you watched this settle; here is its trace").
 - **Gentle state management** - opportunities to touch state that invite rather than demand; cauldron panel affordances are the pattern.
 - **Tangible navigation** - spells as carryable items (the RPG item model); a route you have mastered is a thing in your bag.
+- **One character, one precipitate** (2026-11-10). The next curriculum grain is a sitting that sets a goal and a limit on the character sheet, scripts off. The professional reading is the following lesson, after that sentence exists. lore.land PLAN.E is the shape: one increment, then a precipitate the next lesson can stand on. The cache is [character-constraint-onboarding-2026-11](../../../.spw/caches/character-constraint-onboarding-2026-11.spw). It does not add a rung, and it does not move the taped spell.
 
 ## Physical Model Rule
 
@@ -43,7 +54,7 @@ The entire ladder above rung 1 is editorial/brand territory: board curation mode
 Spw's endgame is a **layer of materialized attention** - the notation itself becomes merchandise, music, and curriculum:
 
 - **Souvenir boilerplates:** empty or placeholder `.spw` scripts sold as physical artifacts in souvenir shops - a blank spell is a gift the way a fine blank notebook is. Rung 5's paper manufacturing gains a product line: printed boilerplates whose emptiness is the point (open valences at retail). The bench/specimen discipline supplies the print masters.
-- **Symphonic sigil animation:** braces and sigils translate into animation with **tone and resonance minded** - the operator geometry table (flow, charge roles, brace bias) becomes a scoring vocabulary. Coordinates with `symphonic-loading-layered-editions/` (movements) and the `data-spw-op` grammar (each operator x operand combination is a phrase that can sound). Audio is opt-in and capture-mode aware; reduced-motion implies reduced-sonance.
+- **Symphonic sigil animation:** braces and sigils translate into animation with **tone and resonance minded** - the operator geometry table (flow, charge roles, brace bias) becomes a scoring vocabulary. Coordinates with the archived `symphonic-loading-layered-editions` (movements) and the `data-spw-op` grammar (each operator x operand combination is a phrase that can sound). Audio is opt-in and capture-mode aware; reduced-motion implies reduced-sonance.
 - **The math bridge:** Spw as a reason to learn the abstract math meaningful for acoustics and materials science - resonance, wave behavior, and material response are already the metaphor layer; make them the curriculum layer too, routed through `topics/math/` (field theory, complexity) with the Applied Learning Science lens. A visitor who plays with brace resonance should find a graded path to the real mathematics of why bells ring and materials sing.
 
 Gates: product decisions (what sells in a shop), sonic palette, and curriculum sequencing are Spwashi's; the agent-executable groundwork is keeping operator geometry, resonance vocabulary, and specimen discipline coherent enough that sound, print, and curriculum can all read from the same contracts.

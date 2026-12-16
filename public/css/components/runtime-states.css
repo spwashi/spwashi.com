@@ -54,6 +54,17 @@
 
 :where([data-spw-section-state]) {
   --spw-section-local-resonance: 0;
+  /* Viewport rank is a low-authority reading cue. The authored region seat
+     supplies the electrostatic channel; material tangibility tempers it. */
+  --spw-section-viewport-authority: clamp(
+    0.42,
+    calc(
+      var(--spw-e-channel, 0.78)
+      * (0.72 + (0.28 * var(--spw-tangibility, 0.5)))
+    ),
+    1
+  );
+  --spw-section-attention-authority: var(--spw-section-viewport-authority);
   transition:
     border-color var(--spw-interaction-commit, var(--component-transition-base)),
     box-shadow var(--spw-interaction-settle, var(--component-transition-base)),
@@ -62,14 +73,33 @@
     transform var(--spw-interaction-settle, var(--component-transition-base));
 }
 
+/* Address, focus, selection, and deliberate marking outrank the viewport's
+   automatic guess without inventing another attention state. */
+:where([data-spw-section-state]:is(
+  :target,
+  :focus-within,
+  [data-spw-region-mark],
+  [data-spw-active="true"],
+  [data-spw-selection="focused"]
+)) {
+  --spw-section-attention-authority: 1;
+}
+
 :where([data-spw-section-state="active"]) {
-  --spw-section-local-resonance: var(--spw-transition-hierarchy-resonance, 0.12);
+  --spw-section-local-resonance: calc(
+    var(--spw-transition-hierarchy-resonance, 0.12)
+    * var(--spw-section-attention-authority, 1)
+  );
   box-shadow: var(--spw-transition-hierarchy-shadow, var(--spw-local-shadow, var(--component-shadow, none)));
   transform: translateY(calc(var(--spw-section-inertia-shift, 0px) * -1));
 }
 
 :where([data-spw-section-state="previous"], [data-spw-section-state="next"]) {
-  --spw-section-local-resonance: calc(var(--spw-transition-hierarchy-resonance, 0.12) * 0.42);
+  --spw-section-local-resonance: calc(
+    var(--spw-transition-hierarchy-resonance, 0.12)
+    * 0.42
+    * var(--spw-section-attention-authority, 1)
+  );
   filter: saturate(calc(1 + var(--spw-section-local-resonance, 0) * 0.12));
 }
 
@@ -95,114 +125,8 @@
   --spw-module-trigger-color: var(--component-accent, var(--active-op-color, var(--teal)));
 }
 
-:where(html[data-spw-module-visuals="on"], html[data-spw-debug-mode="on"]) :where([data-spw-module-trigger]) {
-  position: relative;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--spw-module-trigger-color) 12%, transparent),
-    var(--component-shadow, none);
-}
-
-:where(html[data-spw-module-visuals="on"]:not([data-spw-debug-mode="on"])) :where([data-spw-module-trigger]) > :where(.frame-topline, .frame-heading)::after {
-  content: none;
-}
-
-:where(html[data-spw-module-visuals="on"], html[data-spw-debug-mode="on"]) :where([data-spw-module-trigger]) > :where(.frame-topline, .frame-heading)::after {
-  content: "mount trigger";
-  display: inline-flex;
-  max-inline-size: min(32ch, 100%);
-  overflow: hidden;
-  margin-inline-start: auto;
-  padding: 0.18rem 0.44rem;
-  border: 1px solid color-mix(in srgb, var(--spw-module-trigger-color) 28%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--spw-module-trigger-color) 8%);
-  color: color-mix(in srgb, var(--ink, #111) 84%, var(--spw-module-trigger-color) 16%);
-  font-family: var(--site-mono-font, monospace);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-  pointer-events: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-:where(html[data-spw-module-visuals="on"], html[data-spw-debug-mode="on"]) :where([data-spw-module-trigger-status="queued"], [data-spw-module-trigger-status="waiting"]) > :where(.frame-topline, .frame-heading)::after {
-  opacity: 0.72;
-}
-
-/* Feature partial presence — learnable islands when orchestration is visible.
-   Outline only (no layout shift). Session feature-lab mutes use the same rail. */
-:where(html[data-spw-module-visuals="on"]) :where([data-spw-feature]) {
-  --spw-feature-island-ring:
-    0 0 0 1px color-mix(in srgb, var(--op-topic-color, #2f6f5e) 28%, transparent);
-  box-shadow: var(--spw-feature-island-ring), var(--spw-local-shadow, var(--component-shadow, none));
-  transition:
-    box-shadow var(--duration-base, 220ms) var(--ease-smooth, ease),
-    opacity var(--duration-base, 220ms) var(--ease-smooth, ease);
-}
-
-:where(html[data-spw-module-visuals="on"]) :where([data-spw-feature][data-spw-feature-encounter]) {
-  --spw-feature-island-ring:
-    0 0 0 1px color-mix(in srgb, var(--active-op-color, #008080) 38%, transparent),
-    0 0 12px color-mix(in srgb, var(--active-op-color, #008080) 10%, transparent);
-}
-
-/* Session feature lab: show that body features were rewritten this visit.
-   Prefer html::after so we do not fight body::after grain/debug overlays. */
-:where(body[data-spw-feature-lab="session"]) {
-  --spw-feature-lab-cue: 1;
-}
-
-:where(html[data-spw-module-visuals="on"]:has(body[data-spw-feature-lab="session"]))::after {
-  content: "feature lab active";
-  position: fixed;
-  inset-block-end: 0.65rem;
-  inset-inline-end: 0.65rem;
-  z-index: 40;
-  max-inline-size: min(28ch, calc(100vw - 1.5rem));
-  padding: 0.35rem 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--op-probe-color, #7a4fb5) 36%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--op-probe-color, #7a4fb5) 8%);
-  color: color-mix(in srgb, var(--ink, #111) 82%, var(--op-probe-color, #7a4fb5) 18%);
-  font-family: var(--site-mono-font, monospace);
-  font-size: 0.68rem;
-  letter-spacing: 0.03em;
-  pointer-events: none;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-}
-
-/* Mount pulse: brief learnable flash when a module writes effect tokens. */
-:where(html[data-spw-module-visuals="on"][data-spw-module-effect-pulse]) {
-  --spw-module-effect-pulse-ring:
-    inset 0 0 0 2px color-mix(in srgb, var(--op-action-color, #006666) 22%, transparent);
-  outline: 2px solid color-mix(in srgb, var(--op-action-color, #006666) 28%, transparent);
-  outline-offset: -2px;
-  transition: outline-color 320ms var(--ease-smooth, ease);
-}
-
-/* Ecology phase label for inspect postures — teaches reflow as a sequence.
-   html::before keeps body free for grain texture. */
-:where(
-  html[data-spw-module-visuals="on"][data-spw-loading-ecology-phase]:not([data-spw-loading-ecology-phase="settled"])
-)::before {
-  content: "load · " attr(data-spw-loading-ecology-phase);
-  position: fixed;
-  inset-block-start: 0.55rem;
-  inset-inline-start: 0.55rem;
-  z-index: 40;
-  padding: 0.3rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--op-action-color, #006666) 30%, transparent);
-  background: color-mix(in srgb, var(--surface-strong, #fff) 90%, var(--op-action-color, #006666) 10%);
-  color: color-mix(in srgb, var(--ink, #111) 80%, var(--op-action-color, #006666) 20%);
-  font-family: var(--site-mono-font, monospace);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-  text-transform: lowercase;
-  pointer-events: none;
-}
+/* Module-visuals SHOW overlays live in runtime-inspect.css (deferred).
+   Suppressors below stay in core so public routes stay quiet without the pack. */
 
 
 /* ==========================================================================
@@ -218,8 +142,8 @@ html:not([data-spw-debug-mode="on"]):not([data-spw-cognitive-handles="on"]) body
   [data-spw-surface="website"],
   [data-spw-surface="plans"]
 ) :where(
-  .site-frame [data-spw-slot-label]::before,
-  .site-frame .spw-anatomy-stack-rail,
+  .spw-frame [data-spw-slot-label]::before,
+  .spw-frame .spw-anatomy-stack-rail,
   .frame-card [data-spw-slot-label]::before,
   .frame-card .spw-anatomy-stack-rail,
   .vibe-widget [data-spw-slot-label]::before,
@@ -234,7 +158,7 @@ html:not([data-spw-debug-mode="on"]):not([data-spw-cognitive-handles="on"]) body
   [data-spw-surface="website"],
   [data-spw-surface="plans"]
 ) :where(
-  .site-frame[data-spw-anatomy-stack="true"],
+  .spw-frame[data-spw-anatomy-stack="true"],
   .frame-card[data-spw-anatomy-stack="true"]
 ) {
   border-inline-start: 0;
@@ -246,8 +170,8 @@ html:not([data-spw-debug-mode="on"]):not([data-spw-cognitive-handles="on"]):not(
   [data-spw-surface="website"],
   [data-spw-surface="plans"]
 ) :where(
-  .site-frame [data-spw-box-model],
-  .site-frame [data-spw-box-presence="overfull"],
+  .spw-frame [data-spw-box-model],
+  .spw-frame [data-spw-box-presence="overfull"],
   .frame-card [data-spw-box-model],
   .frame-card [data-spw-box-presence="overfull"]
 ) {
@@ -262,7 +186,7 @@ html:not([data-spw-debug-mode="on"]):not([data-spw-cognitive-handles="on"]):not(
   [data-spw-surface="website"],
   [data-spw-surface="plans"]
 ) :where(
-  .site-frame [data-spw-box-story],
+  .spw-frame [data-spw-box-story],
   .frame-card [data-spw-box-story]
 )::after {
   display: none;
@@ -313,7 +237,7 @@ html:not([data-spw-debug-mode="on"]) body:not(
 }
 
 html[data-spw-debug-mode="on"] :where(
-  .site-frame [data-spw-slot],
+  .spw-frame [data-spw-slot],
   .frame-card [data-spw-slot]
 ) {
   scroll-margin-top: calc(var(--header-height, 4rem) + 0.5rem);
@@ -323,6 +247,26 @@ html[data-spw-debug-mode="on"] :where(
   --state-inspector-accent: var(--op-probe-color, #4a2180);
   color: var(--ink, #111);
   font-family: var(--site-mono-font, monospace);
+  min-inline-size: max-content;
+}
+
+/* Room signal (kernel/room-signal.js): the satchel's own identity is the
+   probe-violet above — this blends in a small wash of the accent from
+   whichever region/family the reader is currently in, so the satchel reads
+   as rooted in the page rather than identical everywhere. Ambient tint, not
+   a species change: capped low enough that probe-violet stays legible. */
+.spw-state-inspector[data-spw-room-family] {
+  --state-inspector-accent: color-mix(
+    in oklab,
+    var(--op-probe-color, #4a2180) 78%,
+    var(--spw-room-accent, var(--op-probe-color, #4a2180)) 22%
+  );
+}
+
+/* The toggle this room's family actually benefits from — see
+   relevantToggleKeyForFamily() in state-inspector.js. */
+[data-spw-state-toggle][data-spw-room-relevant="true"] {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--state-inspector-accent) 42%, transparent);
 }
 
 .spw-state-inspector__launch[data-spw-page-state-mirror] {
@@ -336,7 +280,7 @@ html[data-spw-debug-mode="on"] :where(
   max-inline-size: min(16rem, 70vw);
   padding: 0.14rem 0.38rem;
   border: 1px solid color-mix(in srgb, var(--state-inspector-accent) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--state-inspector-accent) 8%);
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.72)) 86%, var(--state-inspector-accent) 14%);
   font-size: 0.58rem;
@@ -362,8 +306,11 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 }
 
 .spw-state-inspector__launch {
-  min-block-size: 2.2rem;
+  min-block-size: var(--spw-floating-control-size, 2.2rem);
+  min-inline-size: max-content;
   padding: 0.38rem 0.68rem;
+  overflow-wrap: normal;
+  white-space: nowrap;
   border: 1px solid color-mix(in srgb, var(--state-inspector-accent) 24%, transparent);
   border-radius: var(--shape-control, 0.78rem);
   background:
@@ -437,6 +384,25 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   line-height: 1.45;
 }
 
+/* The satchel's first row: the page's own Spw, then three ways to carry it. */
+.spw-state-inspector__spw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  align-items: center;
+}
+
+.spw-state-inspector__spw-line {
+  flex: 1 1 100%;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.spw-state-inspector__spw .spw-chip {
+  flex: 1 1 auto;
+}
+
 .spw-state-inspector__actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -449,7 +415,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   gap: 0.32rem;
 }
 
-.spw-state-inspector__position-actions .operator-chip {
+.spw-state-inspector__position-actions .spw-chip {
   flex: 1 1 6.4rem;
   justify-content: center;
   min-block-size: 1.85rem;
@@ -478,13 +444,13 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   opacity: 0.62;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35rem) {
   .spw-state-inspector__actions {
     grid-template-columns: 1fr;
   }
 }
 
-@media (min-width: 721px) {
+@media (min-width: 45rem) {
   .spw-state-inspector[data-spw-state-inspector="open"][data-spw-satchel-anchor="chrome-rail"] {
     position: fixed;
     inset: auto max(0.85rem, env(safe-area-inset-right)) calc(max(0.85rem, env(safe-area-inset-bottom)) + var(--spw-floating-menu-clearance, 0px)) auto;
@@ -541,7 +507,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   html[data-spw-page-state="region-enhanced"] .spw-state-inspector__launch[data-spw-page-state-mirror]::before,
   html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-state-mirror]::before {
     opacity: 0;
@@ -577,6 +543,21 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     pointer-events: none;
   }
 
+  /* Open, the satchel is as wide as its insets allow. The closed pill keeps
+     min-inline-size: max-content so it cannot shrink to a sliver; open, that
+     floor followed the launcher's one-line state mirror to 1,200px and pushed
+     every control's label off the right edge. */
+  .spw-state-inspector[data-spw-state-inspector="open"] {
+    min-inline-size: 0;
+  }
+
+  .spw-state-inspector[data-spw-state-inspector="open"] .spw-state-inspector__launch {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .spw-state-inspector[data-spw-state-inspector="open"] > *,
   .spw-state-inspector[data-spw-state-inspector="open"][data-spw-satchel-anchor="chrome-rail"] > * {
     pointer-events: auto;
@@ -590,9 +571,10 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 
   .spw-state-inspector[data-spw-state-inspector="closed"]:not([data-spw-satchel-positioned="user"]) .spw-state-inspector__launch {
     min-block-size: var(--touch-target-compact, 2.25rem);
-    max-inline-size: min(8.8rem, calc(50vw - 0.7rem));
+    min-inline-size: max-content;
+    max-inline-size: min(14rem, calc(100vw - 1.6rem));
     padding: 0.28rem 0.56rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill, 999px);
     box-shadow:
       0 0.45rem 1.1rem color-mix(in srgb, var(--shadow-color, #111111) 18%, transparent),
       inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
@@ -614,7 +596,11 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   }
 }
 
-:where(main > section.site-frame[data-spw-section-state], main > article > section.site-frame[data-spw-section-state]) {
+:where(
+  main > section.spw-frame[data-spw-section-state],
+  main > article > section.spw-frame[data-spw-section-state],
+  main > [data-spw-cluster] > section.spw-frame[data-spw-section-state]
+) {
   transition:
     box-shadow var(--spw-layout-measure-settle, var(--component-transition-deliberate)),
     border-color var(--spw-component-settle-transition, var(--component-transition-deliberate)),
@@ -622,28 +608,44 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     opacity var(--component-transition-arrival);
 }
 
-:where(main > section.site-frame[data-spw-section-state="active"], main > article > section.site-frame[data-spw-section-state="active"]) {
+:where(
+  main > section.spw-frame[data-spw-section-state="active"],
+  main > article > section.spw-frame[data-spw-section-state="active"],
+  main > [data-spw-cluster] > section.spw-frame[data-spw-section-state="active"]
+) {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--component-accent) 12%, transparent),
   var(--component-shadow-active);
 }
 
-:where(main > section.site-frame[data-spw-section-state="active"], main > article > section.site-frame[data-spw-section-state="active"]) :where(h1, h2, h3) {
+:where(
+  main > section.spw-frame[data-spw-section-state="active"],
+  main > article > section.spw-frame[data-spw-section-state="active"],
+  main > [data-spw-cluster] > section.spw-frame[data-spw-section-state="active"]
+) :where(h1, h2, h3) {
   color: color-mix(in srgb, var(--ink, currentColor) 90%, var(--component-accent) 10%);
 }
 
 :where(html[data-spw-scroll-cadence="on"]) {
-  & main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state] {
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state] {
     position: relative;
     overflow: clip;
   }
 
-  & main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state]::before {
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state]::before {
     content: "";
     position: absolute;
     inset-block: 1rem;
     inset-inline-start: 0.55rem;
     width: 0.16rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill, 999px);
     background: color-mix(in oklab, var(--component-accent) 46%, transparent);
     opacity: 0;
     transform: scaleY(0.24);
@@ -654,7 +656,11 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     pointer-events: none;
   }
 
-  & main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state]::after {
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state]::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -664,55 +670,105 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     pointer-events: none;
   }
 
-  & main > :is(section.site-frame, article > section.site-frame):is(
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  ):is(
     [data-spw-section-state="previous"],
     [data-spw-section-state="next"]
   )::before {
-    opacity: 0.24;
+    opacity: clamp(
+      0.16,
+      calc(0.24 * var(--spw-section-attention-authority, 1)),
+      0.24
+    );
     transform: scaleY(0.56);
   }
 
-  & main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state="active"] {
-    border-color: color-mix(in oklab, var(--component-accent) 18%, transparent);
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state="active"] {
+    border-color: color-mix(
+      in oklab,
+      var(--component-accent) calc(18% * var(--spw-section-attention-authority, 1)),
+      transparent
+    );
     box-shadow:
-      inset 0 0 0 1px color-mix(in oklab, var(--component-accent) 10%, transparent),
-      0 0.55rem 1.4rem color-mix(in oklab, var(--component-accent) 5%, transparent),
+      inset 0 0 0 1px color-mix(
+        in oklab,
+        var(--component-accent) calc(10% * var(--spw-section-attention-authority, 1)),
+        transparent
+      ),
+      0 0.55rem 1.4rem color-mix(
+        in oklab,
+        var(--component-accent) calc(5% * var(--spw-section-attention-authority, 1)),
+        transparent
+      ),
       var(--component-shadow-active);
   }
 
-  & main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state="active"]::before {
-    opacity: 0.58;
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state="active"]::before {
+    opacity: clamp(
+      0.3,
+      calc(0.5 * var(--spw-section-attention-authority, 1)),
+      0.5
+    );
     transform: scaleY(1);
   }
 
-  & main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state="active"]::after {
-    opacity: 1;
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state="active"]::after {
+    opacity: clamp(
+      0.28,
+      calc(0.68 * var(--spw-section-attention-authority, 1)),
+      0.68
+    );
   }
 
-  & main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state="active"]
-    :where(.frame-sigil, h1, h2, h3, .inline-note, .frame-note) {
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state="active"]
+    :where(.frame-sigil, h1, h2, h3, .inline-note, [data-spw-textual-role="note"]) {
     transition:
-      transform var(--component-transition-deliberate),
       color var(--component-transition-deliberate),
       opacity var(--component-transition-deliberate);
   }
 
-  & main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state="active"]
-    :where(.frame-sigil, h1, h2, h3) {
-    transform: translateX(0.08rem);
-  }
-
-  & main > :is(section.site-frame, article > section.site-frame):is(
+  & :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  ):is(
     [data-spw-section-state="previous"],
     [data-spw-section-state="next"]
-  ) :where(.inline-note, .frame-note) {
+  ) :where(.inline-note, [data-spw-textual-role="note"]) {
     opacity: 0.94;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(html[data-spw-scroll-cadence="on"] main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state])::before,
-  :where(html[data-spw-scroll-cadence="on"] main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state="active"]) :where(.frame-sigil, h1, h2, h3, .inline-note, .frame-note) {
+  :where(html[data-spw-scroll-cadence="on"] :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state])::before,
+  :where(html[data-spw-scroll-cadence="on"] :is(
+    main > section.spw-frame,
+    main > article > section.spw-frame,
+    main > [data-spw-cluster] > section.spw-frame
+  )[data-spw-section-state="active"]) :where(.frame-sigil, h1, h2, h3, .inline-note, [data-spw-textual-role="note"]) {
     transition: none;
     transform: none;
   }
@@ -761,6 +817,25 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     --spw-region-profile-intensity var(--spw-region-profile-refresh-duration, 220ms) var(--ease-settle, ease);
 }
 
+/* Rhythm authority: the reader chooses who sets the ambient tempo
+   (data-spw-site-rhythm-authority, the rhythmAuthority setting). The settings
+   engine writes --spw-tuner-rhythm-tempo and module-loader writes
+   --spw-runtime-rhythm-tempo; only this rule writes --spw-site-rhythm-tempo.
+   Its specificity outranks the :where() pulse nudges in this layer and the
+   settings-momentum nudge in tokens — the precedence the engine's and loader's
+   inline writes used to have — so the chosen author is the one you see. */
+html[data-spw-site-rhythm-authority="authored"] {
+  --spw-site-rhythm-tempo: 1;
+}
+
+html[data-spw-site-rhythm-authority="tuner"] {
+  --spw-site-rhythm-tempo: var(--spw-tuner-rhythm-tempo, 1);
+}
+
+html[data-spw-site-rhythm-authority="runtime"] {
+  --spw-site-rhythm-tempo: var(--spw-runtime-rhythm-tempo, var(--spw-tuner-rhythm-tempo, 1));
+}
+
 /* Page lifecycle cascade — region metadata enrichment is deferred until interactive. */
 :where(html[data-spw-page-state="booting"], html[data-spw-page-state="interactive"]) {
   --spw-layout-cascade-hold: 1;
@@ -801,8 +876,8 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   html[data-spw-page-state="booting"],
   html[data-spw-page-state="interactive"]
 ) :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   [data-spw-kind]:not(body):not(main),
   [data-spw-box-model]
@@ -829,24 +904,13 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   --spw-site-rhythm-tempo: min(var(--spw-site-rhythm-tempo, 1), 0.82);
 }
 
-:where(html[data-spw-connection-posture="offline"]) :where(.site-frame, .frame-panel, .frame-card) {
+:where(html[data-spw-connection-posture="offline"]) :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card) {
   --component-accent:
     color-mix(in srgb, var(--component-accent, var(--teal, #008080)) 72%, var(--ink-soft, rgba(14, 18, 20, 0.72)) 28%);
 }
 
-/* Module effect surface — root-level tokens derived from mounted module side effects.
-   Pulse window: --spw-module-effect-pulse-duration (module-effects.js). */
-:where(html[data-spw-module-effects-active]) {
-  --spw-module-effect-surface: 1;
-}
-
-:where(html[data-spw-module-effect-pulse]) {
-  --spw-module-effect-pulse: 1;
-  /* Mount blip: barely audible tempo nudge, not a tempo shift. */
-  --spw-site-rhythm-tempo: 1.035;
-  transition:
-    --spw-site-rhythm-tempo var(--spw-module-effect-pulse-duration, 520ms) var(--ease-settle, ease);
-}
+/* Modules waking after idle are drawn on the shell mark, not the root:
+   ornament/module-arrival.css, loaded with module-effects.js. */
 
 /* Effect ledger flourishes — precipitated residue as soft ornament knobs.
    Defaults live in tokens/core.css; effect-ledger.js overrides on html when residue lands.
@@ -865,38 +929,9 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     calc(1 + (max(var(--spw-effect-charge), 0.08) * 0.05));
 }
 
-:where(html[data-spw-module-visuals="on"][data-spw-effect-pulse]) {
-  --spw-effect-pulse-ring:
-    inset 0 0 0 1px color-mix(in srgb, var(--op-object-color, #c9862a) calc(12% + (var(--spw-effect-charge) * 10%)), transparent);
-  outline: 1px solid color-mix(in srgb, var(--op-object-color, #c9862a) calc(10% + (var(--spw-effect-charge) * 8%)), transparent);
-  outline-offset: -1px;
-  transition: outline-color var(--spw-effect-pulse-duration, 720ms) var(--ease-settle, ease);
-}
-
-/* Runtime load diagnostic — module-loader writes avg mount ms; inspect surfaces may read it. */
-:where(html[data-spw-module-visuals="on"]) {
-  --spw-runtime-load-bias: clamp(
-    0,
-    calc(var(--spw-runtime-avg-module-ms) / 120),
-    1
-  );
-}
-
-:where(html[data-spw-module-visuals="on"][data-spw-runtime-stage="ready"]) {
-  --spw-site-rhythm-density: max(
-    var(--spw-site-rhythm-density, 0.5),
-    calc(0.42 + (var(--spw-runtime-load-bias) * 0.18))
-  );
-}
-
 :where(html[data-spw-reduce-motion="on"][data-spw-effect-pulse]) {
   --spw-effect-pulse-active: 0;
   --spw-microinteraction-pulse-intensity: 1;
-}
-
-:where(html[data-spw-reduce-motion="on"][data-spw-module-effect-pulse]) {
-  --spw-module-effect-pulse: 0;
-  --spw-site-rhythm-tempo: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -904,23 +939,6 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     --spw-effect-pulse-active: 0;
     --spw-microinteraction-pulse-intensity: 1;
   }
-
-  :where(html[data-spw-module-effect-pulse]) {
-    --spw-module-effect-pulse: 0;
-    --spw-site-rhythm-tempo: 1;
-  }
-}
-
-:where(html[data-spw-runtime-enhancement-active="true"]) {
-  --spw-runtime-enhancement-intensity: max(var(--spw-runtime-enhancement-intensity, 0.32), 0.72);
-}
-
-:where(html[data-spw-runtime-feature-active="true"]) {
-  --spw-runtime-feature-intensity: max(var(--spw-runtime-feature-intensity, 0.22), 0.62);
-}
-
-:where(html[data-spw-runtime-layer-pulse="dense"]) {
-  --spw-site-rhythm-density: max(var(--spw-site-rhythm-density, 0.5), 0.92);
 }
 
 :where([data-spw-interaction-contract]) {
@@ -1100,12 +1118,23 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
    26. Accessibility and visibility
    ========================================================================== */
 
-:where([hidden]) {
+/* Except a lens panel when scripts never ran: nothing could open it, so it
+   stays open (modes/hydration.css). */
+:where([hidden]):not(:where(html:not([data-spw-runtime-stage]) :is(.mode-panel, [data-mode-panel]))) {
   display: none !important;
 }
 
+/* Keep the outline; add the glow. This used to set `outline: none` and put the
+   whole focus ring in a box-shadow, which loses it in two common places: a
+   box-shadow is clipped by any overflow:hidden ancestor, and any component that
+   sets its own :focus box-shadow replaces it outright. The reset's outline
+   (reset/base.css) is the ring that survives both, and because components
+   outranks reset this zero-specificity rule was silently removing it site-wide
+   — along with --focus-ring-color and --focus-ring-offset, which had no other
+   consumer left. The shadow stays as the soft halo it was always drawing. */
 :where(:focus-visible) {
-  outline: none;
+  outline: 2px solid var(--focus-ring-color, var(--teal, #008080));
+  outline-offset: var(--focus-ring-offset, 3px);
   box-shadow: var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18));
 }
 
@@ -1122,7 +1151,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   --component-border-strong: 2px solid color-mix(in srgb, var(--component-accent) 58%, var(--ink, currentColor));
 }
 
-:where(html[data-spw-high-contrast="on"]) :where(.operator-chip, .spec-pill, .settings-option, .settings-fieldset) {
+:where(html[data-spw-high-contrast="on"]) :where(.spw-chip, .spec-pill, .settings-option, .settings-fieldset) {
   border-width: 2px;
 }
 
@@ -1134,19 +1163,10 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     --spw-ecology-settle-weight: 0;
   }
 
-  :where(*, *::before, *::after) {
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 1ms !important;
-  }
-}
-
-:where(html[data-spw-reduce-motion="on"]) :where(*, *::before, *::after) {
-  animation-duration: 1ms !important;
-  animation-iteration-count: 1 !important;
-  scroll-behavior: auto !important;
-  transition-duration: 1ms !important;
+  /* The universal animation/transition/scroll-behavior reset lives once,
+     in reset/base.css §12. Because !important resolves earlier-layer-first
+     across @layer boundaries, restating it here (components layer, which
+     loads after reset) had zero effect — reset's copy always won. */
 }
 
 
@@ -1155,13 +1175,16 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
    ========================================================================== */
 
 @supports (container-type: inline-size) {
-  @container (max-width: 36rem) {
+  @container (max-width: 35rem) {
     :where([data-spw-slot="header"], .frame-topline, .frame-heading) {
       gap: var(--spw-slot-gap-tight, 0.34rem 0.46rem);
     }
 
     :where([data-spw-slot="meta"], [data-spw-slot="actions"], .spec-strip, .button-group, .frame-operators) {
       width: 100%;
+      /* The route-marker strip below adds padding and a border; a content-box
+         strip at 100% then overran its card by that padding on both sides. */
+      box-sizing: border-box;
       gap: var(--spw-slot-gap-tight, 0.34rem 0.46rem);
     }
 
@@ -1200,11 +1223,11 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
       justify-content: center;
     }
 
-    :where(.site-hero--split-figure) > [data-spw-slot="body"] {
+    :where([data-spw-anatomy="hero-split"]) > [data-spw-slot="body"] {
       gap: var(--component-gap);
     }
 
-    :where(.site-lede, .page-lede) {
+    :where([data-spw-textual-role="lede"]) {
       font-size: clamp(0.96rem, 0.9rem + 0.24vw, 1.08rem);
       line-height: 1.5;
     }
@@ -1217,18 +1240,14 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   }
 }
 
-@media (max-width: 760px) {
-  :where(.site-frame) {
+@media (max-width: 48rem) {
+  :where(.spw-frame) {
     --surface-padding: var(--spw-surface-padding, 0.82rem);
     border-radius: var(--component-radius-tight);
   }
 
-  :where(.site-frame)::before {
+  :where(.spw-frame)::before {
     inset-inline: var(--surface-padding);
-  }
-
-  :where(.frame-grid--2up, .frame-grid--3up) {
-    grid-template-columns: 1fr;
   }
 
   :where(.settings-grid) {
@@ -1240,7 +1259,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     padding-inline: var(--component-pad-tight);
   }
 
-  :where(.operator-chip, .spec-pill) {
+  :where(.spw-chip, .spec-pill) {
     white-space: normal;
   }
 
@@ -1248,7 +1267,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     gap: 0.4rem;
   }
 
-  :where(.frame-operators > .operator-chip, .card-sub-links a, .ref-links a, .plan-links a) {
+  :where(.frame-operators > .spw-chip, .card-sub-links a, .ref-links a, .plan-links a) {
     flex: 1 1 11rem;
     justify-content: flex-start;
     min-height: 2.55rem;
@@ -1264,13 +1283,13 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   }
 }
 
-@media (max-width: 420px) {
-  :where(.site-frame, .frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .frame-panel, .mode-panel, .plan-card, .compare-card, .spec-column, .ref-card) {
+@media (max-width: 26.25rem) {
+  :where(.spw-frame, .frame-card, .media-card, .media-focus-card, .software-card, .operator-card, :is(.spw-panel, .frame-panel), .mode-panel, .plan-card, .compare-card, .spec-column, .ref-card) {
     --component-pad: 0.68rem;
     --component-gap-tight: 0.42rem;
   }
 
-  :where(.frame-operators > .operator-chip, .card-sub-links a, .ref-links a, .plan-links a) {
+  :where(.frame-operators > .spw-chip, .card-sub-links a, .ref-links a, .plan-links a) {
     flex-basis: 100%;
   }
 
@@ -1278,7 +1297,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     grid-template-columns: 1fr;
   }
 
-  :where(.settings-state-grid, .settings-navigator-grid, .settings-structures-grid, .settings-quickstart-grid) {
+  :where(.settings-state-grid, .settings-navigator-grid, .settings-structures-grid) {
     grid-template-columns: 1fr;
   }
 }
@@ -1287,7 +1306,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
    Prevents bad wrapping and "missing element" visual breakage under seams, metadata, or dense inspect content.
    Also protects padding/chrome areas as potential gesture surfaces. */
 :where(html[data-spw-debug-mode="on"], [data-spw-state-inspector="open"]) :where(
-  .frame-card, .site-frame, .frame-panel, .brace-surface, [data-spw-brace]
+  .frame-card, .spw-frame, :is(.spw-panel, .frame-panel), .brace-surface, [data-spw-brace]
 ) {
   /* Stronger wrapping defense */
   overflow-wrap: break-word;
@@ -1296,34 +1315,35 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 }
 
 :where(html[data-spw-debug-mode="on"], [data-spw-state-inspector="open"]) :where(
-  .frame-card, .site-frame, .frame-panel, .brace-surface, [data-spw-brace]
+  .frame-card, .spw-frame, :is(.spw-panel, .frame-panel), .brace-surface, [data-spw-brace]
 ) :where(.frame-topline, .frame-heading, .card-body, [data-spw-slot]) {
   min-height: 0; /* prevent flex/grid collapse */
 }
 
 :where(html[data-spw-debug-mode="on"], [data-spw-state-inspector="open"]) :where(
-  .frame-card, .site-frame
+  .frame-card, .spw-frame
 ) :where(p, li, .prose, [data-spw-content]) {
   /* Give prose areas inside cards breathing room even when seams/overlays are present */
   max-width: 100%;
 }
 
-/* Module updates contract — grouped inspection surfaces on mounted triggers */
+/* Module describes + updates — inspect chips name the Spw expression, then the write brief */
 :where([data-spw-module-updates-contract]) {
   --spw-module-updates-accent: color-mix(in srgb, var(--op-probe-color, #6a3fb8) 58%, var(--teal, #008080) 42%);
 }
 
 :where(html[data-spw-debug-mode="on"], [data-spw-debug~="layout"]) :where(
-  [data-spw-module][data-spw-module-updates-brief]
+  [data-spw-module][data-spw-module-updates-brief],
+  [data-spw-module][data-spw-module-describes-spell]
 )::after {
-  content: attr(data-spw-module) " · " attr(data-spw-module-updates-brief);
+  content: attr(data-spw-module);
   position: absolute;
   inset-block-end: calc(100% + 0.18rem);
   inset-inline-start: 0;
   max-inline-size: min(22rem, 78vw);
   padding: 0.12rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--spw-module-updates-accent) 28%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--spw-module-updates-accent) 8%);
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.72)) 82%, var(--spw-module-updates-accent) 18%);
   font-family: var(--site-mono-font, monospace);
@@ -1336,6 +1356,24 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   text-overflow: ellipsis;
   pointer-events: none;
   opacity: 0.92;
+}
+
+:where(html[data-spw-debug-mode="on"], [data-spw-debug~="layout"]) :where(
+  [data-spw-module][data-spw-module-updates-brief]
+)::after {
+  content: attr(data-spw-module) " · " attr(data-spw-module-updates-brief);
+}
+
+:where(html[data-spw-debug-mode="on"], [data-spw-debug~="layout"]) :where(
+  [data-spw-module][data-spw-module-describes-spell]
+)::after {
+  content: attr(data-spw-module-describes-spell);
+}
+
+:where(html[data-spw-debug-mode="on"], [data-spw-debug~="layout"]) :where(
+  [data-spw-module][data-spw-module-describes-spell][data-spw-module-updates-brief]
+)::after {
+  content: attr(data-spw-module-describes-spell) " · " attr(data-spw-module-updates-brief);
 }
 
 :where(html[data-spw-debug-mode="on"], [data-spw-debug~="layout"]) :where(
@@ -1374,90 +1412,6 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   [data-spw-module-updates-kinds~="css-var"]
 ) {
   outline-color: color-mix(in srgb, var(--op-object-color, #c9a227) 36%, transparent);
-}
-
-/* Updates topology roles — flourish residue vs structural identity */
-:where(html[data-spw-debug-mode="on"], [data-spw-module-visuals="on"]) :where(
-  [data-spw-module-updates-roles~="flourish"]
-) {
-  --spw-module-updates-role-accent: var(--op-object-color, #c9862a);
-  box-shadow:
-    var(--spw-local-shadow, none),
-    0 0 0 1px color-mix(in srgb, var(--spw-module-updates-role-accent) 22%, transparent);
-}
-
-:where(html[data-spw-debug-mode="on"], [data-spw-module-visuals="on"]) :where(
-  [data-spw-module-updates-roles~="residue"]
-) {
-  --spw-module-updates-role-accent: var(--op-ref-color, #1d57a3);
-}
-
-:where(html[data-spw-debug-mode="on"], [data-spw-module-visuals="on"]) :where(
-  [data-spw-module-updates-flourishes]
-)::after {
-  content: "flourish · " attr(data-spw-module-updates-flourishes);
-  position: absolute;
-  inset-block-start: 0.2rem;
-  inset-inline-end: 0.2rem;
-  max-inline-size: min(18rem, 70vw);
-  padding: 0.1rem 0.35rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--op-object-color, #c9862a) 30%, transparent);
-  background: color-mix(in srgb, var(--surface-strong, #fff) 90%, var(--op-object-color, #c9862a) 10%);
-  color: color-mix(in srgb, var(--ink, #111) 78%, var(--op-object-color, #c9862a) 22%);
-  font-family: var(--site-mono-font, monospace);
-  font-size: 0.54rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  pointer-events: none;
-  opacity: 0.88;
-}
-
-/* Idle chunk schedule — teach residue → collectible → chrome → lab ordering */
-:where(html[data-spw-module-visuals="on"][data-spw-runtime-idle-chunk]) {
-  --spw-idle-chunk-accent: var(--op-action-color, #006666);
-}
-
-:where(html[data-spw-module-visuals="on"][data-spw-runtime-idle-chunk="idle-residue"]) {
-  --spw-idle-chunk-accent: var(--op-ref-color, #1d57a3);
-}
-
-:where(html[data-spw-module-visuals="on"][data-spw-runtime-idle-chunk="idle-collectible"]) {
-  --spw-idle-chunk-accent: var(--op-object-color, #c9862a);
-}
-
-:where(html[data-spw-module-visuals="on"][data-spw-runtime-idle-chunk="idle-chrome"]) {
-  --spw-idle-chunk-accent: var(--op-frame-color, #1a9999);
-}
-
-:where(html[data-spw-module-visuals="on"][data-spw-runtime-idle-chunk="idle-lab"]) {
-  --spw-idle-chunk-accent: var(--op-probe-color, #6a3fb8);
-}
-
-:where(html[data-spw-module-visuals="on"][data-spw-runtime-idle-chunk])::after {
-  content: "idle · " attr(data-spw-runtime-idle-chunk);
-  position: fixed;
-  inset-block-end: 0.55rem;
-  inset-inline-start: 0.55rem;
-  z-index: 40;
-  padding: 0.28rem 0.48rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--spw-idle-chunk-accent) 34%, transparent);
-  background: color-mix(in srgb, var(--surface-strong, #fff) 90%, var(--spw-idle-chunk-accent) 10%);
-  color: color-mix(in srgb, var(--ink, #111) 80%, var(--spw-idle-chunk-accent) 20%);
-  font-family: var(--site-mono-font, monospace);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  pointer-events: none;
-  opacity: 0.9;
-}
-
-:where(html[data-spw-reduce-motion="on"][data-spw-runtime-idle-chunk])::after {
-  opacity: 0.72;
 }
 
 :where(html[data-spw-debug-mode="on"], [data-spw-debug~="layout"]) :where(

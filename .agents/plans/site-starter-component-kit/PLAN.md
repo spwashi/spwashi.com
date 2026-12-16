@@ -1,5 +1,11 @@
 # Site Starter And Component Kit
 
+**Status 2026-11-27.** Between `1739fcb1` and `18dd9afd` (plus `67261257` kernel gesture/scrub/ladder/pinch unification), an 8-commit decoupling arc moved `npm run audit:portable` from `28 portable / 52 host-policy / 66 site-only` (`37` blocked) to **`45 portable / 71 host-policy / 32 site-only`** across `148` catalog modules, leaving **`11` blocked** (`K4` below). On 2026-11-27 `K1` and `K2` landed: `scripts/starter-inventory.mjs` now resolves root-relative `/public/js/...` re-exports in `compose.js` (`npm run starter:inventory -- --check` exits 0) and prints the `travellingPieces` ledger (`gesture-measure`, `pinch-text-scale`, `spw-expression`, `spw-workbench-reader`, `texture-slice`, `peer-kit`). On the peer-kit road (`scripts/build-peer-kit.mjs`), `PEER_GESTURES`, `PEER_PINCH`, and `PEER_SCRUB_COMMIT_MODES` now travel alongside `pinch-text-scale` and `workers/lib/slot-scrub.{js,css}`. [ecosystem-architecture](../ecosystem-architecture/PLAN.md) S4 proposes the Spw instrument travel next, names this plan its owner, and waits on `wonder_site_starter_first_portable`. Next ungated slice: `K4` (triage the 11 remaining blocked modules).
+
+**Related:** [ecosystem-architecture](../ecosystem-architecture/PLAN.md) (S4) · [designer-conversation-canvas](../designer-conversation-canvas/PLAN.md) (the specimen) · [portable-css](../archive/portable-css/PLAN.md) (absorbed 2026-10-10) · [typescript-integration](../archive/typescript-integration/PLAN.md) · [component-variant-alignment](../archive/component-variant-alignment/PLAN.md) (archived).
+
+**A library tier (the creator, 2026-11-08):** [runtime-library-architecture](../../../.spw/caches/runtime-library-architecture-2026-11.spw) measures `compose.js` at 102 files and 36,014 lines, more than `site.js`. It proposes L1, a read-only `audit:library` over the six pieces that already travel clean (gesture-measure, pinch-text-scale, spw-expression, the reader, texture-slice, the peer kit), alongside K2. It also proposes L5, a `library/` tier with `compose.js` as its barrel, held for K3 and `wonder_site_starter_first_portable`.
+
 ## Public Goal
 
 Make this repository useful as a source for new static sites and new component work without turning `spwashi.com` into a generic framework. A future builder should be able to answer three questions quickly:
@@ -101,8 +107,20 @@ an opt-in next layer once a component has a concrete visual regression history.
 ### Snippets And Layout Evidence
 
 `design/components/snippets/` contains minimal, copyable HTML specimens for
-the frame, card, and operator-chip families. Each stays attached to the typed
-fixture registry and is checked for its selector and required slots.
+the frame, card, operator-chip, and tuning-strip families. Each stays attached
+to the typed fixture registry and is checked for its selector and required slots.
+
+The public `/design/components/#component-recipes-capture` section now exposes
+the frame, card, and tuning-strip recipes beside the page/component/template
+capture path. The recipes stay static-first; stateful behavior remains an
+optional host concern rather than a requirement of the portable markup.
+
+The portable `compose.css` entrypoint now follows the modular operator-handle
+split and declares its `systems` layer explicitly, so starter inventory checks
+and isolated template captures resolve the same current CSS graph as the site.
+The responsive browser pass also moved the `frame-grid--2up` / `--3up` packing
+rules into their systems-layer owner; later base-grid rules no longer erase the
+modifier contract and recipe cards now render two-up wide, one-up compact.
 
 `npm run component:screenshots -- --base http://127.0.0.1:4173` captures each
 fixture at phone and desktop viewports into a temporary directory. These are
@@ -113,34 +131,18 @@ from becoming a maintenance burden.
 
 ## Patch Sequence
 
-### Phase 1 - Inventory And Contract
+Landed: Phase 1, inventory and contract (8626a8ed: `scripts/starter-inventory.mjs`, `npm run starter:inventory`, `.spw/conventions/site-starter-component-kit.spw`, the CSS/JS README links and the `/about/plans/` card). Phase 3, recipe snippets for frame, card, operator chip and tuning strip in `design/components/snippets/`, exposed on `/design/components/` (dc4399d8). Host mount (5220dafa) and `audit:portable` (ca4ab969), from [BUNDLING.md](./BUNDLING.md).
 
-- Add this plan.
-- Add the `.spw` convention.
-- Add the read-only starter inventory script and npm command.
-- Update CSS/JS README entrypoints.
+- **K1. Make the inventory honest.** `parseJsExports` in `scripts/starter-inventory.mjs` joins every re-export specifier onto `public/js/`, so `compose.js`'s four root-relative re-exports (lines 225, 407, 415, 420) become `public/js/public/js/…` and `--check` calls them missing. Resolve `/public/js/` from the repo root as `resolveImport` in `scripts/portable-audit.mjs` does, and add a test with one relative and one root-relative specifier to the list in `scripts/module-tests.mjs`. Folding the walk into `audit:portable` waits: that audit starts from the module catalog and exports no resolver. Ungated. Verify: `npm run starter:inventory -- --check` exits 0; `node --check scripts/starter-inventory.mjs`.
+- **K2 (proposal). One line per travelling piece.** The inventory reads `compose.js` alone, and none of the pieces that travel or are proposed to (`pinch-text-scale`, texture-slice, the Spw instrument) is a `compose.js` export. After K1 it could also read the two roads that carry code today, `SCRIPTS` in `scripts/build-peer-kit.mjs` and the verdicts `npm run audit:portable` prints, and give each piece one line: where it lives, which road carries it, who runs it. Ungated.
+- **K3. The first pilot.** texture-slice ([BUNDLING.md](./BUNDLING.md) steps 2–3), the design specimen, or the Spw instrument (ecosystem-architecture S4a). Gate: the creator answers `wonder_site_starter_first_portable`. The bundle's layer set is `wonder_site_starter_layer_set`.
+- **K4. Close the remaining 11 `audit:portable` blockers (2026-11-17 triage).** After `1739fcb1`–`18dd9afd` (`45` portable, `71` host-policy, `32` site-only, `11` blocked):
+  - **K4a (unlock 3):** Decouple `module-effects` from `ctx.registry` and stop rotating `.header-sigil` by `15deg` per waking deferred module (`NOTCH_DEG` in `public/js/runtime/arrival/module-effects.js` / `ornament/module-arrival.css`) in favor of a small opt-in loading indicator; parameterize `openPath`/storage options in `spw-document-room` and `spw-paste` so they stop importing hardcoded routes from `runtime/shell/spw-document-launch.js`.
+  - **K4b (boundary call, 1):** `query-link-composer` (imports `site-settings-profiles.js`); unlock only if peer domains need cross-origin query-parameter composition.
+  - **K4c (reclassify 7 as explicit `site-only`):** `guide`, `haptics`, `prompt-utils`, `settings-page`, `smart-console`, `spells`, and `tuning-discovery` are `spwashi.com`'s own cockpit/navigator layer wired into `site-settings` and `grounded-registry`. Marking them `site-only` in the catalog keeps `audit:portable` honest without forcing external portability onto site chrome. Verify: `npm run audit:portable` and `npm run check:runtime`.
+- **Tuning horizon (2026-11-27, seed — not an active goal rn):** [spw-cms-mirrors-cauldron-2026-11](../../../.spw/caches/spw-cms-mirrors-cauldron-2026-11.spw#attention_theater_and_ecosystem_mirrors) records the creator's tuning thought on ecosystem sites (`attention.productions`, `spw.quest`, `factshift.center`, `texture.website`, `wap.mom`, `mutex.buzz`) as embedded components with native mirrors on `spwashi.com`, backed by peer-kits that are ejected and domain-modified snapshots of this codebase rather than a rigid shared runtime monolith. Active proving slice today: the privacy-safe `attention.productions` theater endpoint embed on `/` and `/topics/software/spw/`.
 
-### Phase 2 - Starter Examples
-
-- Add a small starter README or example host only after the inventory has been used at least once.
-- Keep examples static-first and dependency-free.
-- Do not copy Spwashi identity or route copy into examples.
-
-### Phase 3 - Component Recipes
-
-- Add one or two component recipe snippets for a frame, card, and tuning strip.
-- Use the existing slot anatomy and data-spw families.
-- Prefer route docs before adding new generated artifacts.
-
-### Phase 4 - Scaffold Candidate
-
-- Consider a local `starter:scaffold` only if repeated manual setup proves the inventory alone is not enough.
-- Any scaffold must be zero-dependency unless a separate plan and human review approves package changes.
-- Generated output should land outside tracked site source by default.
-
-### Phase 5 - Source Layout Alignment
-
-- If `site-source-layout/PLAN.md` moves the authored site into `site/`, update the inventory script and `.spw` references in the same patch.
+Held until their condition: a starter README or example host once the inventory has been used (Phase 2), static-first, dependency-free, with no Spwashi identity or route copy; a zero-dependency `starter:scaffold` only if manual setup repeats, writing outside tracked source (Phase 4); inventory and `.spw` paths move in the same patch if `site-source-layout/PLAN.md` moves the site into `site/` (Phase 5).
 
 ## Risks
 
@@ -159,13 +161,16 @@ from becoming a maintenance burden.
 - `git diff --check`
 - `npm run check:local` when CSS, JS, route HTML, or build behavior changes
 
-## Status
+## Absorbed 2026-10-10 — portable-css
 
-- [x] Plan created
-- [x] Starter inventory script added
-- [x] npm script added
-- [x] `.spw` convention wired into dispatch
-- [x] Public `/about/plans/` register card added
-- [ ] First starter example added
-- [ ] Component recipe snippets added
-- [ ] Scaffold candidate evaluated after real use
+[portable-css](../archive/portable-css/PLAN.md) only routed to `.spw/caches/portable-css-2026-09.spw`; its entry was never built (`public/css/style-portable.css` does not exist). What is still owed:
+
+- `public/css/compose.css` is already the portable CSS entrypoint (see Portable Boundary). Reconcile toward it; do not add a second entry beside it.
+- pc-006's layer set differs. It ships reset, tokens, typography, grammar and the `.spw-frame` / `.spw-chip` components, and refuses shell/chrome, systems and routes. `compose.css:11` declares `tokens, typography, grammar, components, systems, handles, effects`: no reset, and it carries systems. Choose one set before emitting a portable bundle (`wonder_site_starter_layer_set`).
+- pc-007 holds: the autonomous-feedback and spw-quest workers keep `workers/lib/shell.js` until that bundle exists.
+
+The claims stay in the cache; this section only names what is open.
+
+## Capability bundling prime (2026-09-20)
+
+[BUNDLING.md](./BUNDLING.md) holds the extraction sequence and [bundling.spw](./bundling.spw) the imagined authored and distribution trees (operation `prime`, fixity `experimental`). Its census, 37 CSS imports and 315 JS exports, still held on 2026-11-06.

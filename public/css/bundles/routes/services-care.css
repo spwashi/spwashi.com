@@ -10,119 +10,228 @@
    - Keep the surface readable while carrying more atmosphere.
    ========================================================================== */
 
---services-accent-cool: #455342;
-    --services-glow: #8d945e;
-    --spw-main-width: 1160px;
-    --services-line:
-      color-mix(in srgb, var(--services-accent-cool) 18%, rgba(18, 24, 28, 0.12));
-    --services-line-strong:
-      color-mix(in srgb, var(--services-accent) 32%, transparent);
-    --services-paper:
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.94),
-        rgba(248, 245, 239, 0.92)
-      );
-    --services-panel:
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.86),
-        rgba(245, 241, 234, 0.94)
-      );
+:where(body[data-spw-surface="services"]) {
+  /* Debug / inspection */
+  --spw-debug-layer-owner: "routes";
+  --spw-debug-layer-color: #a67c00;
+
+  /* Route Tokens */
+  --services-accent: var(--semantic-accent, #986134);
+  --services-accent-cool: #455342;
+  --services-glow: #8d945e;
+  --spw-main-width: 1160px;
+  --services-line:
+    color-mix(in srgb, var(--services-accent-cool) 18%, var(--line, rgba(18, 24, 28, 0.12)));
+  --services-line-strong:
+    color-mix(in srgb, var(--services-accent) 32%, transparent);
+  --services-paper:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 97%, var(--services-accent) 3%),
+      color-mix(in srgb, var(--surface, rgba(248, 245, 239, 0.92)) 95%, var(--services-accent) 5%)
+    );
+  --services-panel:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.86)) 95%, var(--services-accent) 5%),
+      color-mix(in srgb, var(--surface, rgba(245, 241, 234, 0.94)) 94%, var(--services-accent) 6%)
+    );
+  background:
+    radial-gradient(
+      circle at top center,
+      color-mix(in srgb, var(--services-glow) 10%, transparent),
+      transparent 34%
+    ),
+    linear-gradient(180deg, var(--bg-field, rgba(248, 245, 239, 0.92)), var(--bg, rgba(241, 237, 230, 0.98)));
+
+  & main > article {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.4rem);
+  }
+
+  & [data-spw-cluster] {
+    min-inline-size: 0;
+  }
+
+  & [data-spw-cluster] + [data-spw-cluster] {
+    padding-block-start: clamp(0.9rem, 1.8vw, 1.3rem);
+    border-block-start: 1px solid color-mix(in srgb, var(--services-line-strong) 62%, var(--services-line));
+  }
+
+  & article > .spw-frame {
+    overflow: clip;
+    border-color: var(--services-line);
+    background: var(--services-paper);
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.05),
+      0 2px 8px rgba(0, 0, 0, 0.025);
+
+    &:hover {
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.07),
+        0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+  }
+
+  & #services-frame {
+    min-height: clamp(22rem, 50vw, 30rem);
     background:
-      radial-gradient(
-        circle at top center,
-        color-mix(in srgb, var(--services-glow) 10%, transparent),
-        transparent 34%
+      linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--surface-strong, #faf7f1) 96%, transparent) 0%,
+        color-mix(in srgb, var(--surface-strong, #faf7f1) 90%, transparent) 28%,
+        color-mix(in srgb, var(--surface-strong, #faf7f1) 72%, transparent) 54%,
+        rgba(36, 46, 45, 0.42) 100%
       ),
-      linear-gradient(180deg, rgba(248, 245, 239, 0.92), rgba(241, 237, 230, 0.98));
+      radial-gradient(
+        circle at 82% 18%,
+        color-mix(in srgb, var(--services-accent) 24%, transparent),
+        transparent 24%
+      ),
+      url('/public/images/services/studio-house-hero.webp') center/cover no-repeat;
 
-    & main > article {
+    & :is(.frame-topline, h1, p, nav) {
+      max-width: min(50rem, 100%);
+    }
+
+    & [data-spw-textual-role="lede"] {
+      color: color-mix(in srgb, var(--ink, #1f2423) 88%, var(--services-accent-cool));
+    }
+
+    & .spec-pill {
+      border-color: color-mix(in srgb, var(--services-accent) 18%, transparent);
+      background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.96)) 95%, var(--services-accent) 5%);
+      color: color-mix(in srgb, var(--ink, #1f2423) 82%, var(--services-accent-cool) 18%);
+    }
+  }
+
+  & :is(.spw-panel, .frame-panel) {
+    background: var(--services-panel);
+    border-color: color-mix(in srgb, var(--services-accent) 14%, var(--line));
+
+    &:hover .panel-image img {
+      transform: scale(1.018);
+      filter: saturate(1.04) contrast(1.02);
+    }
+  }
+
+  & .panel-image {
+    margin: 0 0 0.9rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--services-line-strong) 46%, var(--services-line));
+    border-radius: 12px;
+    background: var(--surface-soft, rgba(255, 255, 255, 0.72));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      0 8px 18px rgba(0, 0, 0, 0.04);
+
+    & img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition:
+        transform var(--duration-deliberate, 360ms) var(--ease-mechanical, ease),
+        filter var(--duration-deliberate, 360ms) var(--ease-mechanical, ease);
+    }
+  }
+
+  & .svc-svg[data-state~="resolved"] .svc-center {
+    filter: none;
+    animation: none;
+  }
+}
+
+/* Studio-house brochure: the threshold remains a wide cover, while the
+   material below packs into offer, terms, proof, and support spreads. */
+@media (min-width: 61.25rem) {
+  :where(body[data-spw-surface="services"]) {
+    & [data-spw-cluster] {
       display: grid;
-      gap: clamp(1rem, 2vw, 1.4rem);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+      gap: clamp(1rem, 2vw, 1.6rem);
     }
 
-    & article > .site-frame {
-      overflow: clip;
-      border-color: var(--services-line);
-      background: var(--services-paper);
-      box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.05),
-        0 2px 8px rgba(0, 0, 0, 0.025);
-
-      &:hover {
-        box-shadow:
-          0 14px 34px rgba(0, 0, 0, 0.07),
-          0 4px 12px rgba(0, 0, 0, 0.03);
-      }
+    & [data-spw-cluster] > .spw-frame {
+      min-inline-size: 0;
+      margin-block-start: 0;
     }
 
-    & #services-frame {
-      min-height: clamp(22rem, 50vw, 30rem);
-      background:
-        linear-gradient(
-          110deg,
-          rgba(250, 247, 241, 0.96) 0%,
-          rgba(250, 247, 241, 0.9) 28%,
-          rgba(250, 247, 241, 0.7) 54%,
-          rgba(36, 46, 45, 0.42) 100%
-        ),
-        radial-gradient(
-          circle at 82% 18%,
-          color-mix(in srgb, var(--services-accent) 24%, transparent),
-          transparent 24%
-        ),
-        url('/public/images/services/studio-house-hero.webp') center/cover no-repeat;
-
-      & :is(.frame-topline, h1, p, nav) {
-        max-width: min(50rem, 100%);
-      }
-
-      & .site-lede {
-        color: color-mix(in srgb, var(--ink, #1f2423) 88%, var(--services-accent-cool));
-      }
-
-      & .spec-pill {
-        border-color: color-mix(in srgb, var(--services-accent) 18%, transparent);
-        background: color-mix(in srgb, rgba(255, 255, 255, 0.96) 95%, var(--services-accent) 5%);
-        color: color-mix(in srgb, var(--ink, #1f2423) 82%, var(--services-accent-cool) 18%);
-      }
+    & [data-spw-cluster="orientation-overview"] > #services-frame,
+    & [data-spw-cluster="commercial-terms"] > #render-queue,
+    & [data-spw-cluster="public-proof-entry"] > #learning-demos {
+      grid-column: 1 / -1;
     }
 
-    & .frame-panel {
-      background: var(--services-panel);
-      border-color: color-mix(in srgb, var(--services-accent) 14%, var(--line));
-
-      &:hover .panel-image img {
-        transform: scale(1.018);
-        filter: saturate(1.04) contrast(1.02);
-      }
+    & [data-spw-cluster="orientation-overview"] > #services-tuning,
+    & [data-spw-cluster="commercial-terms"] > :is(#pricing, #cadence),
+    & [data-spw-cluster="public-proof-entry"] > #services-reentry {
+      grid-column: span 5;
     }
 
-    & .panel-image {
-      margin: 0 0 0.9rem;
-      overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--services-line-strong) 46%, var(--services-line));
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.38),
-        0 8px 18px rgba(0, 0, 0, 0.04);
-
-      & img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-        transition:
-          transform var(--duration-deliberate, 360ms) var(--ease-mechanical, ease),
-          filter var(--duration-deliberate, 360ms) var(--ease-mechanical, ease);
-      }
+    & [data-spw-cluster="orientation-overview"] > #b2b-share,
+    & [data-spw-cluster="commercial-terms"] > :is(#configure, #custom-quote),
+    & [data-spw-cluster="public-proof-entry"] > #conversion-paths {
+      grid-column: span 7;
     }
 
-    & .svc-svg[data-state~="resolved"] .svc-center {
-      filter: none;
-      animation: none;
+    & [data-spw-cluster="service-offerings"] > #three-paths {
+      grid-column: span 7;
+    }
+
+    & [data-spw-cluster="service-offerings"] > #service-proof {
+      grid-column: span 5;
+    }
+
+    & [data-spw-cluster="portable-support"] > .spw-frame {
+      grid-column: span 4;
+    }
+
+    & #services-frame > .frame-body {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+      inline-size: 100%;
+      max-inline-size: none;
+      column-gap: clamp(1.1rem, 2.6vw, 2rem);
+    }
+
+    /* The room path is an orientation strip, not a column of the spread. Left
+       unplaced it took one of the twelve tracks, 75px for a 103px list. */
+    & #services-frame > .frame-body > #services-hook,
+    & #services-frame > .frame-body > .spw-page-landmarks,
+    & #services-frame > .frame-body > .spw-room-path,
+    & #services-frame > .frame-body > :is(.frame-operators, .page-index),
+    & #services-frame > .frame-body > figure + p {
+      grid-column: 1 / -1;
+    }
+
+    & #services-frame > .frame-body > :is(
+      h1,
+      #services-description,
+      [data-spw-copy-depth="entry"],
+      [data-spw-copy-depth="normal"],
+      .spw-metric-grid
+    ) {
+      grid-column: 1 / 6;
+    }
+
+    & #services-frame > .frame-body > .image-study {
+      grid-column: 6 / -1;
+      grid-row: 2 / span 5;
+      margin-block: 0;
+    }
+
+    & #services-frame > .frame-body > figure + p + p,
+    & #services-frame > .frame-body > .frame-list + p {
+      grid-column: 1 / 6;
+      max-inline-size: none;
+    }
+
+    & #services-frame > .frame-body > .frame-list,
+    & #services-frame > .frame-body > .frame-list + p + p {
+      grid-column: 6 / -1;
+      max-inline-size: none;
     }
   }
 }
@@ -132,7 +241,7 @@
   to { opacity: 1; }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 52rem) {
   :where(body[data-spw-surface="services"]) {
     & main {
       --spw-main-padding-inline: 0.8rem;
@@ -145,16 +254,16 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   :where(body[data-spw-surface="services"]) {
     & #services-frame {
       padding-inline: 0.9rem;
       background:
         linear-gradient(
           180deg,
-          rgba(250, 247, 241, 0.97) 0%,
-          rgba(250, 247, 241, 0.94) 46%,
-          rgba(250, 247, 241, 0.88) 100%
+          color-mix(in srgb, var(--surface-strong, #faf7f1) 97%, transparent) 0%,
+          color-mix(in srgb, var(--surface-strong, #faf7f1) 94%, transparent) 46%,
+          color-mix(in srgb, var(--surface-strong, #faf7f1) 88%, transparent) 100%
         ),
         radial-gradient(
           circle at 82% 18%,
@@ -167,14 +276,36 @@
         max-width: 100%;
       }
 
+      & > .frame-topline {
+        align-items: stretch;
+      }
+
+      & > .frame-topline > .spec-strip {
+        flex: 0 1 auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        inline-size: 100%;
+        min-inline-size: 0;
+      }
+
       & .spec-strip {
         gap: 0.34rem 0.42rem;
       }
 
       & .spec-pill {
+        min-inline-size: 0;
+        max-inline-size: 100%;
         min-height: 1.72rem;
         padding: 0.16rem 0.5rem;
         font-size: 0.74rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      & #services-hook > p {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
       }
     }
 
@@ -182,6 +313,677 @@
     & #social-context .frame-grid {
       grid-template-columns: 1fr;
     }
+  }
+}
+
+/* ==========================================================================
+   Compose a bundle — skills as checkable chips, one readout, one block
+   -------------------------------------------------------------------------- */
+:where(body[data-spw-surface="services"] .bundle-composer) {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 61.25rem) {
+  :where(body[data-spw-surface="services"] .bundle-composer) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr);
+    align-items: start;
+  }
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__lanes) {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="services"] .bundle-lane) {
+  margin: 0;
+  padding: 0.55rem 0.7rem 0.7rem;
+  border: 1px solid var(--services-line);
+  border-radius: var(--shape-component, 0.6rem);
+  background: var(--services-panel, var(--surface, #fff));
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="services"] .bundle-lane > legend) {
+  padding-inline: 0.3rem;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.7));
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.55rem;
+  align-items: baseline;
+  padding: 0.42rem 0.5rem;
+  min-height: var(--touch-target-min, 2.75rem);
+  border-radius: var(--shape-element, 0.4rem);
+  cursor: pointer;
+  transition: background-color var(--duration-fast, 120ms) ease;
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill:hover),
+:where(body[data-spw-surface="services"] .bundle-skill:focus-within) {
+  background: color-mix(in srgb, var(--services-accent) 8%, transparent);
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill[data-checked]) {
+  background: color-mix(in srgb, var(--services-accent) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--services-accent) 38%, transparent);
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill > input) {
+  margin: 0;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  accent-color: var(--services-accent);
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill > span) {
+  font-weight: 600;
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill > small) {
+  grid-column: 2;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.7));
+  font-size: var(--text-size-xs, 0.84rem);
+  line-height: 1.4;
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill:has(> .bundle-skill__qty)) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+/* A count sits on the item's own row; typing in it checks the item. */
+:where(body[data-spw-surface="services"] .bundle-skill__qty) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  inline-size: 3.6rem;
+  min-block-size: 2.25rem;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--services-line-strong);
+  border-radius: var(--shape-element, 0.4rem);
+  background: var(--services-paper, var(--surface, #fff));
+  color: inherit;
+  font: inherit;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  text-align: center;
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill:not([data-checked]) > .bundle-skill__qty) {
+  opacity: 0.7;
+}
+
+:where(body[data-spw-surface="services"] .bundle-lane__note) {
+  margin: 0.55rem 0.5rem 0.2rem;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.7));
+  font-size: var(--text-size-xs, 0.84rem);
+}
+
+:where(body[data-spw-surface="services"] .bundle-lane__note:first-of-type) {
+  margin-top: 0.1rem;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__presets) {
+  display: grid;
+  gap: 0.4rem;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__presets-title) {
+  margin: 0;
+  font-size: var(--text-size-sm, 0.92rem);
+  font-weight: 600;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__preset-group) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__preset-scale) {
+  min-inline-size: 4.2rem;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  color: var(--ink-soft, rgba(14, 18, 20, 0.7));
+}
+
+/* Each preset states its range, read from the same inputs the readout sums. */
+:where(body[data-spw-surface="services"] .bundle-composer [data-preset-range])::after {
+  content: " · " attr(data-preset-range);
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer [data-bundle-preset][aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--services-accent) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--services-accent) 48%, transparent);
+}
+
+/* The 13-day rhythm: lanes in season carry a quiet mark; a deal shows only when the reader turned numericity up. */
+:where(body[data-spw-surface="services"] .bundle-skill[data-rhythm-season] > span)::after {
+  content: " ·";
+  color: var(--services-accent);
+}
+
+:where(body[data-spw-surface="services"] .bundle-skill > small[data-rhythm-deal])::after {
+  content: " · " attr(data-rhythm-deal);
+  color: var(--services-accent);
+  font-weight: 600;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__rhythm) {
+  margin: 0;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.7));
+  font-size: var(--text-size-xs, 0.84rem);
+}
+
+/* Before anything is chosen, the starting bundles lead the readout. */
+:where(body[data-spw-surface="services"] .bundle-composer[data-bundle-state="empty"] .bundle-composer__presets) {
+  order: -1;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__readout) {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 1px solid var(--services-line-strong);
+  border-radius: var(--shape-component, 0.6rem);
+  background: var(--services-paper, var(--surface, #fff));
+  position: sticky;
+  top: calc(var(--spw-shell-menu-offset, 4rem) + 0.6rem);
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__name) {
+  margin: 0;
+  font-size: var(--text-size-lg, 1.2rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__range) {
+  margin: 0;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-sm, 0.92rem);
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__expression) {
+  font-size: var(--text-size-2xs, 0.72rem);
+  color: var(--ink-soft, rgba(14, 18, 20, 0.7));
+  overflow-wrap: anywhere;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__block) {
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  max-height: 14rem;
+  overflow: auto;
+  border-radius: var(--shape-element, 0.4rem);
+  background: color-mix(in srgb, var(--ink, #1b2a2a) 5%, transparent);
+  font-size: var(--text-size-2xs, 0.72rem);
+  line-height: 1.5;
+  white-space: pre;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer__block:empty) {
+  display: none;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer[data-bundle-state="empty"] .bundle-composer__actions [data-bundle-action]) {
+  opacity: 0.6;
+}
+
+:where(body[data-spw-surface="services"] .bundle-composer .spw-chip[data-state="success"]) {
+  background: color-mix(in srgb, var(--services-glow) 30%, transparent);
+}
+}
+
+/* /public/css/routes/widgets/care-intake.css */
+@layer routes {
+/* ==========================================================================
+   routes/widgets/care-intake.css
+   --------------------------------------------------------------------------
+   Purpose
+   - Visual contract for the care intake form and output profile card.
+   - Warm, legible, and structurally clear — not clinical, not cold.
+   - The profile card is screenshottable: self-contained, print-safe,
+     and designed to be shared on the person's own terms.
+
+   State contract (via --care-charge):
+   - 0     → empty (generate button disabled)
+   - 0–0.5 → filling
+   - 0.5–1 → ready
+   - 1     → complete
+
+   Screenshot mode (data-screenshot-mode on .care-profile-card):
+   - [data-screenshot-hidden] children are hidden
+   - Card gets print-safe background and tighter borders
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Form container
+   ========================================================================== */
+
+.care-intake-form {
+  --care-charge: 0;
+  --care-accent: var(--op-ref-color, hsl(215 58% 42%));
+  --care-accent-soft: color-mix(in srgb, var(--care-accent) 12%, transparent);
+  --care-accent-wash: color-mix(in srgb, var(--care-accent) 6%, transparent);
+  --care-line: color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 90%, var(--care-accent) 10%);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-gap, 1rem);
+}
+
+/* ==========================================================================
+   2. Form steps
+   ========================================================================== */
+
+.care-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.care-step-label {
+  display: block;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--care-accent);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--care-line);
+}
+
+.care-step-hint {
+  font-size: 0.84rem;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.68));
+  line-height: 1.5;
+  margin: 0;
+  max-inline-size: 62ch;
+}
+
+/* ==========================================================================
+   3. Selectable chips
+   ========================================================================== */
+
+.care-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+}
+
+.care-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2rem;
+  padding: 0.22rem 0.7rem;
+  border: 1px solid var(--care-line);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--component-surface-soft, rgba(255, 255, 255, 0.72));
+  color: var(--ink, rgba(14, 18, 20, 0.88));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    border-color var(--component-transition-fast, 120ms ease),
+    background  var(--component-transition-fast, 120ms ease),
+    color       var(--component-transition-fast, 120ms ease),
+    box-shadow  var(--component-transition-fast, 120ms ease);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.care-chip:hover {
+  border-color: color-mix(in srgb, var(--care-accent) 38%, transparent);
+  background: var(--care-accent-wash);
+}
+
+.care-chip:focus-visible {
+  outline: 2px solid var(--care-accent);
+  outline-offset: 2px;
+}
+
+.care-chip[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--care-accent) 64%, transparent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 62%),
+    var(--care-accent-soft);
+  color: color-mix(in srgb, var(--care-accent) 82%, var(--ink, rgba(14, 18, 20, 0.92)));
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--care-accent) 14%, transparent);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. Textarea
+   ========================================================================== */
+
+.care-textarea {
+  width: 100%;
+  min-height: 5rem;
+  max-inline-size: 62ch;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--care-line);
+  border-radius: var(--component-radius-tight, 6px);
+  background: var(--component-surface-soft, rgba(255, 255, 255, 0.72));
+  color: var(--ink, rgba(14, 18, 20, 0.92));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  resize: vertical;
+  transition:
+    border-color var(--component-transition-fast, 120ms ease),
+    box-shadow   var(--component-transition-base, 180ms ease);
+}
+
+.care-textarea:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--care-accent) 48%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--care-accent) 12%, transparent);
+}
+
+.care-textarea::placeholder {
+  color: var(--ink-faint, rgba(14, 18, 20, 0.32));
+}
+
+/* ==========================================================================
+   5. Form actions
+   ========================================================================== */
+
+.care-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.care-form-actions [data-care-generate] {
+  font-weight: 600;
+}
+
+.care-form-actions [data-care-generate]:disabled {
+  opacity: 0.42;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   6. Profile card (output)
+   ========================================================================== */
+
+.care-profile-card {
+  --profile-accent: var(--care-accent, hsl(215 58% 42%));
+  --profile-ink:    var(--ink, rgba(14, 18, 20, 0.92));
+  --profile-ink-soft: var(--ink-soft, rgba(14, 18, 20, 0.68));
+  --profile-line:   color-mix(in srgb, var(--profile-accent) 22%, var(--line, rgba(14, 18, 20, 0.14)));
+
+  position: relative;
+  width: min(580px, 100%);
+  padding: 1.4rem 1.5rem 1.2rem;
+  border: 1px solid var(--profile-line);
+  border-radius: var(--component-radius, 10px);
+  border-inline-start: 3px solid color-mix(in srgb, var(--profile-accent) 64%, transparent);
+  background: var(--component-surface-matte, rgba(247, 244, 238, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 18px rgba(0, 0, 0, 0.05);
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--profile-ink);
+}
+
+/* ── Header ── */
+
+.care-profile-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--profile-line);
+}
+
+.care-profile-sigil {
+  color: color-mix(in srgb, var(--profile-accent) 72%, transparent);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.care-profile-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--profile-ink);
+}
+
+.care-profile-date {
+  margin-inline-start: auto;
+  color: var(--profile-ink-soft);
+  font-size: 0.72rem;
+}
+
+/* ── Body rows ── */
+
+.care-profile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.care-profile-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.5rem;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.care-profile-key {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--profile-ink-soft);
+  white-space: nowrap;
+}
+
+.care-profile-val {
+  color: var(--profile-ink);
+  font-size: 0.82rem;
+}
+
+.care-profile-note-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  margin-top: 0.3rem;
+}
+
+.care-profile-quote {
+  margin: 0;
+  padding: 0;
+  font-style: italic;
+  color: var(--profile-ink);
+  border: none;
+  font-family: inherit;
+}
+
+/* ── Sections (approaches, questions) ── */
+
+.care-profile-section {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--profile-line) 60%, transparent);
+}
+
+.care-profile-section-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--profile-accent) 72%, transparent);
+  margin-bottom: 0.55rem;
+}
+
+.care-approaches-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.care-approach-item {
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+.care-approach-name {
+  font-weight: 600;
+}
+
+.care-approach-desc {
+  color: var(--profile-ink-soft);
+  font-weight: 400;
+}
+
+.care-questions-list {
+  padding-inline-start: 1.2rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.care-questions-list li {
+  font-size: 0.8rem;
+  color: var(--profile-ink);
+  line-height: 1.45;
+}
+
+/* ── Footer ── */
+
+.care-profile-footer {
+  margin-top: 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--profile-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.care-profile-ai-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.care-profile-ai-note .care-profile-key {
+  display: block;
+}
+
+.care-profile-ai-note p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--profile-ink-soft);
+  line-height: 1.55;
+  max-inline-size: 60ch;
+  font-family: inherit;
+}
+
+.care-profile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.care-profile-privacy {
+  font-size: 0.68rem;
+  color: color-mix(in srgb, var(--profile-ink-soft) 70%, transparent);
+}
+
+.care-profile-brand {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--profile-accent) 56%, transparent);
+}
+
+/* ── Controls (screenshot toggle) ── */
+
+.care-profile-controls {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* ==========================================================================
+   7. Screenshot mode
+   ========================================================================== */
+
+[data-care-profile][data-screenshot-mode] {
+  background: #faf8f4;
+  box-shadow: none;
+  border-color: rgba(14, 18, 20, 0.18);
+  border-inline-start-color: color-mix(in srgb, var(--profile-accent) 72%, transparent);
+}
+
+[data-care-profile][data-screenshot-mode] [data-screenshot-hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   8. Responsive
+   ========================================================================== */
+
+@media (max-width: 35rem) {
+  .care-profile-row,
+  .care-profile-note-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .care-profile-card {
+    padding: 1rem 1.1rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .care-chip {
+    font-size: 0.74rem;
+    padding: 0.2rem 0.6rem;
+  }
+}
+
+/* ==========================================================================
+   9. Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .care-chip,
+  .care-textarea {
+    transition: none;
   }
 }
 }

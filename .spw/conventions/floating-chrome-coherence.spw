@@ -7,9 +7,9 @@
 #:layer #!pragmatics
 
 @interface_satchel: ~"../../public/js/interface/state-inspector.js"
-@runtime_state_blocks: ~"../../public/js/runtime/state-inspector.js"
+@runtime_state_blocks: ~"../../public/js/interface/state-inspector.js"
 @dom_contracts: ~"../../public/js/kernel/dom-contracts.js"
-@navigation_locomotion: ~"../../public/js/runtime/navigation-locomotion.js"
+@navigation_locomotion: ~"../../public/js/runtime/navigation/navigation-locomotion.js"
 @attention_field: ~"./attention-field.spw"
 @spatial_gravity: ~"./spatial-gravity.spw"
 @viewing_reason: ~"./viewing-reason.spw"
@@ -18,6 +18,13 @@
 
 operation = "align"
 fixity = "tending"
+
+^"satchel_ownership_2026_09_19"{
+  ~#finding: "the satchel's seams and tags toggles wrote data-spw-debug-mode and data-spw-show-semantic-metadata straight onto the root while the settings engine wrote the same two from debugMode and showSemanticMetadata — two owners of one attribute, so a satchel toggle did not persist and the next settings apply reset it"
+  rule = `a satchel toggle that names a setting asks the engine (saveSiteSettings) and mirrors settings:changed; the engine owns the root attribute. Mount visuals and learning toasts stay satchel-local until they earn a setting.`
+  ~#reading: "the satchel is a projection of settings and page state, not a second register — which is the ground the site-nav-synthesizer proposal in settings-ornament-resonance builds on"
+  probe: `grep -n "saveSiteSettings\|settingKey" public/js/interface/state-inspector.js`
+}
 
 ^"naming_collision"{
   problem: "Two modules share the state-inspector name with different jobs."
@@ -28,7 +35,7 @@ fixity = "tending"
     chrome_role = "state-inspector"
   }[reg=facet]
   runtime_blocks: .{
-    file = "runtime/state-inspector.js"
+    file = "interface/state-inspector.js"
     role = "inline opt-in state blocks on data-spw-inspect surfaces"
     selector = "data-spw-inspect | data-spw-image-managed"
   }[reg=facet]
@@ -93,4 +100,11 @@ fixity = "tending"
     `On open, syncFloatingChromeState + gravity overlap test against satchel and reward dock`
   ][reg=set]
   validation: `Topic filter on a long route: popover opens toward room, narrates yield if satchel overlaps, inspectable in state inspector.`
+}
+
+^"chrome_is_somewhere_to_go_2026_09_28"{
+  late_sheets = "A late sheet may dress chrome, never move it. effects/wonder.css gave every charged host position: relative, and in the effects layer it beat the rail's position: fixed; floating chrome is now excluded (c89f27a1)."
+  not_reading_material = "kernel/navigation-chrome.js names header navigation and floating chrome as places to go: sigil priming, brace capture, and the inspect field pass them by, and the arc lifecycle keeps their press-and-land feedback (b9147049)."
+  rail_summary = "The travel rail shows a Spw position at a layer the reader cycles: #> region, . path, & component (around the reading groove's lead), ! recent activation (d9fe712e)."
+  summoned_satchel = "Behind ?spw-satchel=rail the satchel leaves the screen until the rail's $ or a swipe up on the rail summons it (state-inspector:summon); open on a phone, it takes its insets instead of its launcher's one-line width (aa59916c)."
 }

@@ -8,26 +8,20 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
-import { getGroundedRegistry } from '/public/js/interface/haptics.js';
+import { renderIfChanged } from '/public/js/kernel/dom-render.js';
+import { getGroundedRegistry } from '/public/js/kernel/grounded-registry.js';
 import { LATTICE } from '/public/js/semantic/lattice.js';
 import { getSiteSettings } from '/public/js/kernel/site-settings.js';
+import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
 
 const COUPLING_KEY = (path = window.location.pathname) => `spw-coupling:${path}`;
 
-const safeJsonParse = (raw, fallback) => {
-    try {
-        return raw ? JSON.parse(raw) : fallback;
-    } catch {
-        return fallback;
-    }
-};
-
 const writeCouplingMap = (map, path = window.location.pathname) => {
-    localStorage.setItem(COUPLING_KEY(path), JSON.stringify(map));
+    writeJson(COUPLING_KEY(path), map);
 };
 
 function getCouplingMap(path = window.location.pathname) {
-    return safeJsonParse(localStorage.getItem(COUPLING_KEY(path)), {});
+    return readJson(COUPLING_KEY(path), {}, { requireObject: true });
 }
 
 function getCurrentPageMetadata() {
@@ -169,8 +163,10 @@ function escapeHtml(str) {
 
 function renderCognitiveSurface(mount) {
     if (getSiteSettings().cognitiveHandles === 'off') {
-        mount.innerHTML = '';
-        mount.setAttribute('hidden', '');
+        renderIfChanged(mount, 'off', (host) => {
+            host.innerHTML = '';
+            host.setAttribute('hidden', '');
+        });
         return;
     }
 
@@ -181,8 +177,10 @@ function renderCognitiveSurface(mount) {
     );
 
     if (!Object.keys(active).length) {
-        mount.innerHTML = '';
-        mount.setAttribute('hidden', '');
+        renderIfChanged(mount, 'empty', (host) => {
+            host.innerHTML = '';
+            host.setAttribute('hidden', '');
+        });
         return;
     }
 
@@ -192,9 +190,11 @@ function renderCognitiveSurface(mount) {
     const next = inferNextEncounters(activeKeys);
     const grouped = groupActiveCouplings(active);
     const spwBlock = serializeCognitiveWeb(active);
+    const signature = JSON.stringify([pageMeta.path, pageMeta.title, pageMeta.description, phase, spwBlock]);
 
-    mount.removeAttribute('hidden');
-    mount.innerHTML = `
+    renderIfChanged(mount, signature, (host) => {
+        host.removeAttribute('hidden');
+        host.innerHTML = `
         <div class="cognitive-surface-frame" data-spw-operator="frame" data-spw-form="brace">
             <header class="cognitive-surface-header">
                 <span class="frame-sigil" data-spw-operator="frame">#&gt;cognitive_web</span>
@@ -259,8 +259,8 @@ function renderCognitiveSurface(mount) {
 
             <footer class="cognitive-surface-footer">
                 <div class="cognitive-action-row">
-                    <button class="operator-chip" data-spw-operator="action" onclick="spwSpells?.cast()">!cast_spell</button>
-                    <button class="operator-chip" data-spw-operator="action" onclick="spwSpells?.checkpoint()">!checkpoint</button>
+                    <button class="spw-chip" data-spw-operator="action" onclick="spwSpells?.cast()">!cast_spell</button>
+                    <button class="spw-chip" data-spw-operator="action" onclick="spwSpells?.checkpoint()">!checkpoint</button>
                 </div>
             </footer>
 
@@ -271,8 +271,9 @@ function renderCognitiveSurface(mount) {
         </div>
     `;
 
-    mount.querySelector('.cognitive-surface-close')?.addEventListener('click', () => {
-        mount.setAttribute('hidden', '');
+        host.querySelector('.cognitive-surface-close')?.addEventListener('click', () => {
+            host.setAttribute('hidden', '');
+        });
     });
 }
 

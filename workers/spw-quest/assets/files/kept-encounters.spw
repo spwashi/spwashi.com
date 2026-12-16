@@ -1,0 +1,21 @@
+#>two_encounters
+#:study #!memory
+@garden: ~"./garden.spw#garden_line"
+@reading: ~"./part-memory.spw#part_memory"
+
+garden[care]{seed, water}(after_rain)<review>
+
+^encounter_one[kept]{
+  source = `garden[care]{seed, water}`
+  from = morning_walk
+}
+
+^encounter_two[kept]{
+  source = `garden[care]{seed, water}`
+  from = after_rain
+}
+
+^correction[example]{
+  target = @encounter_two
+  source = `garden[care]{seed, rain}`
+}

@@ -1,0 +1,41 @@
+// Written by workers/factshift-center/carry-shell.mjs from assets/ and version.json; do not edit by hand.
+// check-workers runs it with --check, so a refreshed snapshot without a fresh carry fails.
+export const SNAPSHOT = Object.freeze({"revision":"1f98688","snapshot":"2026-12-13"});
+
+export const SNAPSHOT_FILES = Object.freeze([
+  "/",
+  "/_spwashi@/",
+  "/assets/edges-cNpgrtqL.js",
+  "/assets/index-gzrRg-P4.js",
+  "/assets/index-tabhU29Z.css",
+  "/assets/keystrokes-bdq_FVZ4.js",
+  "/assets/main-_qtzgt2L.css",
+  "/assets/main-HCza9cIo.js",
+  "/assets/mode-mapfilter-gG8ytGQz.js",
+  "/assets/mutex-feed-LeXO7sKa.js",
+  "/assets/nodes--gj4GvjE.js",
+  "/assets/pipeline-h5gsA93Q.js",
+  "/assets/rects-jqUOT9M5.js",
+  "/assets/reinit-zn7OUwUH.js",
+  "/assets/sounds/bonk.mp3",
+  "/assets/spwashi@-g0YoMZaz.css",
+  "/assets/spwashi@-tYLOkey1.js",
+  "/assets/workbench-adapter-MHKSUFJM.js",
+  "/branding/icon-180.png",
+  "/branding/icon-192.png",
+  "/branding/icon-32.png",
+  "/branding/icon-512.png",
+  "/branding/icon-96.png",
+  "/branding/maskable-512.png",
+  "/manifest.json",
+  "/v0.0.1/favicon/16.png",
+  "/v0.0.1/favicon/192.png",
+  "/v0.0.1/favicon/32.png",
+  "/v0.0.1/favicon/512.png",
+  "/v0.0.1/favicon/96.png",
+  "/v0.0.2-alpha/favicon/16.png",
+  "/v0.0.2-alpha/favicon/192.png",
+  "/v0.0.2-alpha/favicon/32.png",
+  "/v0.0.2-alpha/favicon/512.png",
+  "/v0.0.2-alpha/favicon/96.png"
+]);

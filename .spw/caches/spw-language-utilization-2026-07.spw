@@ -6,7 +6,8 @@
 #>cache_spw_language_utilization_2026_07
 #:cache #!language #!operators #!v04
 #:operation #!cache
-#:fixity #!tending
+#:fixity #!cold
+#:layer #!semantics
 
 @language_utilization: ~"../language/feature-utilization.spw"
 @language_recursive: ~"../language/recursive-improvement.spw"
@@ -15,7 +16,15 @@
 @semantic_braces: ~"../conventions/semantic-braces.spw"
 
 operation = "cache"
-fixity = "tending"
+fixity = "cold"
+
+^"archive_status"{
+  operation = "archive"
+  cold_marked_at = `2026-09-08`
+  why = `Language-utilization measurement moved to the language tree's own entry and loop; do not conflate this July census with current baselines.`
+  successor = #[~"../language/feature-utilization.spw", ~"../language/recursive-improvement.spw", `npm run ecology:language`][reg=set]
+  keep = `lang-00x claims and probe lineage; quote 2026-09 baselines, not these counts.`
+}[reg=facet]
 
 ^"insights"{
   insight #lang-001 {
@@ -100,7 +109,7 @@ fixity = "tending"
 ^"next_questions"{
   ?<
     Which underused operators (.ground *value (scene) [mode]) should appear on play/design practice beds first?,
-    Should ecology:language --strict fail when data-spw-operator values are outside OPERATOR_DEFINITIONS aliases?,
+    Should ecology:language `--strict` fail when data-spw-operator values are outside OPERATOR_DEFINITIONS aliases?,
     When does a site language pillar promote via submodule_bridge vs stay local?
   >[reg=stream]
 }[reg=set]

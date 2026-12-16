@@ -29,7 +29,7 @@
     color var(--handle-duration-fast) var(--handle-ease);
 }
 
-:where([data-spw-features~="metrics"] .site-frame[data-state~="active"] .frame-metrics-bar,
+:where([data-spw-features~="metrics"] .spw-frame[data-state~="active"] .frame-metrics-bar,
        [data-spw-features~="metrics"] .frame-metrics-bar:hover) {
   opacity: 1;
 }
@@ -61,8 +61,8 @@
 
 /* Guiding should only style component-family containers, not arbitrary nodes. */
 :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .software-card,
   .operator-card,
@@ -79,8 +79,8 @@
 
 /* Guided threshold states should read as an earned seam, not a generic highlight. */
 :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .software-card,
   .operator-card,
@@ -90,16 +90,16 @@
 }
 
 html[data-spw-show-semantic-metadata="on"] :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .software-card,
   .operator-card,
   .mode-panel
 )[data-spw-guided="true"] > .spw-component-guides,
 html[data-spw-show-semantic-metadata="on"] :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .software-card,
   .operator-card,
@@ -113,8 +113,8 @@ html[data-spw-cognitive-handles="off"] :is(.spw-smart-console-host, .cognitive-s
 }
 
 html[data-spw-cognitive-handles="off"] :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .software-card,
   .operator-card,

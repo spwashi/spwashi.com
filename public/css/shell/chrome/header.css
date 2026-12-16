@@ -34,7 +34,7 @@
   min-height: 2.25rem;
   padding: 0.35rem 0.7rem;
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 90%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.92)) 96%, transparent);
@@ -61,45 +61,65 @@
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 26%, transparent);
 }
 
+/* Bottom chrome clearance: how much of the viewport's foot the console,
+   state inspector, and pocket section handle hold. Each piece names the floor
+   it needs and the clearance is the largest of them. A property cannot raise
+   itself — `--x: max(var(--x), 3rem)` is a cycle, and a cycle computes to
+   nothing — so the floors carry their own names and :root takes the max once.
+   The stack floor covers two pieces sharing the lane, which needs more than
+   either alone. layout-assumptions.js and the bottom lane write a measured
+   value inline on html; that wins over these floors once they run.
+   Registered as a length so readers get pixels, not a max() expression. */
+@property --spw-bottom-chrome-clearance {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 :root {
-  --spw-bottom-chrome-clearance: 0px;
+  --spw-bottom-chrome-clearance: max(
+    var(--spw-chrome-floor-console, 0px),
+    var(--spw-chrome-floor-inspector, 0px),
+    var(--spw-chrome-floor-handle, 0px),
+    var(--spw-chrome-floor-stack, 0px)
+  );
 }
 
 :root:has(.spw-console) {
-  --spw-bottom-chrome-clearance: max(var(--spw-bottom-chrome-clearance, 0px), 3.1rem);
+  --spw-chrome-floor-console: 3.1rem;
 }
 
 :root:has(.spw-console:not(.is-collapsed)) {
-  --spw-bottom-chrome-clearance: 5.5rem;
+  --spw-chrome-floor-console: 5.5rem;
 }
 
 :root:has([data-spw-state-inspector-root]) {
-  --spw-bottom-chrome-clearance: max(var(--spw-bottom-chrome-clearance, 0px), 3.35rem);
+  --spw-chrome-floor-inspector: 3.35rem;
 }
 
 :root:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
-  --spw-bottom-chrome-clearance: max(var(--spw-bottom-chrome-clearance, 0px), 11.5rem);
+  --spw-chrome-floor-inspector: 11.5rem;
 }
 
 :root:has(.spw-console):has([data-spw-state-inspector-root]) {
-  --spw-bottom-chrome-clearance: max(var(--spw-bottom-chrome-clearance, 0px), 4.85rem);
+  --spw-chrome-floor-stack: 4.85rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   :root:has([data-spw-state-inspector-root]) {
-    --spw-bottom-chrome-clearance: max(var(--spw-bottom-chrome-clearance, 0px), 4.1rem);
+    --spw-chrome-floor-inspector: 4.1rem;
   }
 
   :root:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
-    --spw-bottom-chrome-clearance: max(var(--spw-bottom-chrome-clearance, 0px), 13.5rem);
+    --spw-chrome-floor-inspector: 13.5rem;
   }
 
   :root:has(.spw-section-handle[data-spw-handle-state="visible"], [data-spw-chrome-role="section-handle"][data-spw-handle-state="visible"]) {
-    --spw-bottom-chrome-clearance: max(var(--spw-bottom-chrome-clearance, 0px), 3.85rem);
+    --spw-chrome-floor-handle: 3.85rem;
   }
 
   :root:has(.spw-section-handle[data-spw-handle-state="visible"], [data-spw-chrome-role="section-handle"][data-spw-handle-state="visible"]):has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
-    --spw-bottom-chrome-clearance: max(var(--spw-bottom-chrome-clearance, 0px), 14.25rem);
+    --spw-chrome-floor-stack: 14.25rem;
   }
 }
 
@@ -139,10 +159,51 @@
 
   padding-top: 0;
   padding-bottom: max(var(--shell-header-pad-block), 0.16rem);
-  padding-left: max(var(--shell-header-pad-inline), env(safe-area-inset-left));
-  padding-right: max(var(--shell-header-pad-inline), env(safe-area-inset-right));
+  /* Body already owns safe-area insets; align content edge with main/footer. */
+  padding-left: var(--shell-header-pad-inline, var(--page-gutter-inline, 1rem));
+  padding-right: var(--shell-header-pad-inline, var(--page-gutter-inline, 1rem));
 
   color: var(--ink, rgba(14, 18, 20, 0.92));
+
+  /* Paint lives on .header-surface, not here. `backdrop-filter` establishes a
+     containing block for `position: fixed` descendants, which trapped the
+     disclosure menu (navigation.css) inside the header box instead of the
+     viewport. The header keeps layout and its sticky stacking context only. */
+
+  transition: border-color 160ms var(--shell-ease);
+}
+
+/* The header is never a containing block for fixed descendants: the route
+   menu's sheet and the header's popovers are fixed to the viewport. Generic
+   rules kept reaching it anyway (a hover lift on [data-spw-interaction-contract],
+   a gesture scale on [data-spw-gesture], boot-time containment), and on a phone,
+   where hover sticks after a tap, the menu opened above the screen. These are
+   the properties that make one; !important so no later layer can set them here
+   (css-instruction.spw#flow_ownership). */
+:where(.site-header, body > header) {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  perspective: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  will-change: auto !important;
+  contain: none !important;
+}
+
+/* The header's painted surface: base gradient, elevation, and backdrop blur.
+   `z-index: -1` places it above the header's own (now empty) background box and
+   below in-flow header content, so it never washes over the nav. It cannot
+   escape the header — .site-header establishes a stacking context via
+   `position: sticky` + `z-index`. The pointer-field ::before and brace-rail
+   ::after are unaffected; both still paint above content as positioned
+   descendants. */
+:where(.site-header, body > header) > .header-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   opacity: var(--spw-header-opacity-local);
   background:
     linear-gradient(
@@ -160,8 +221,7 @@
   transition:
     background 160ms var(--shell-ease),
     box-shadow 160ms var(--shell-ease),
-    opacity 120ms var(--shell-ease),
-    border-color 160ms var(--shell-ease);
+    opacity 120ms var(--shell-ease);
 }
 
 :where(.site-header, body > header) {
@@ -197,21 +257,29 @@
   --spw-header-opacity-local: 0.97;
 }
 
-@media (pointer: fine) {
-  /* Menu lock is for shell navigation only. */
-  :where(html[data-spw-shell-menu-lock="true"], body[data-spw-shell-menu-lock="true"]) {
-    overflow: hidden;
-  }
+/* Open toggle menus own page scroll on every pointer class. Avoid position:fixed
+   on body — the sticky shell must stay pinned while the route field is open. */
+:where(html[data-spw-shell-menu-lock="true"], body[data-spw-shell-menu-lock="true"]) {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
-:where(.site-header[data-spw-shell-scroll="lifted"], body > header[data-spw-shell-scroll="lifted"]) {
+:where(html[data-spw-shell-menu-lock="true"]) {
+  height: 100%;
+}
+
+:where(.site-header[data-spw-shell-scroll="lifted"], body > header[data-spw-shell-scroll="lifted"]) > .header-surface {
   box-shadow:
     inset 0 -1px 0 color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 90%, transparent),
     var(--spw-elevation-shell-shadow-lifted, 0 6px 18px rgba(0, 0, 0, 0.06));
 }
 
+/* The opacity token stays on the header so it cascades to .header-surface. */
 :where(.site-header[data-spw-shell-scroll="deep"], body > header[data-spw-shell-scroll="deep"]) {
   --spw-header-opacity-local: 0.99;
+}
+
+:where(.site-header[data-spw-shell-scroll="deep"], body > header[data-spw-shell-scroll="deep"]) > .header-surface {
   box-shadow:
     inset 0 -1px 0 color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 90%, transparent),
     var(--spw-elevation-shell-shadow-deep, 0 10px 28px rgba(0, 0, 0, 0.08));
@@ -276,7 +344,9 @@
 .header-sigil {
   display: inline-flex;
   align-items: center;
-  min-width: 0;
+  flex: none;
+  white-space: nowrap;
+  overflow: visible;
   gap: 0.5rem;
   color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 74%, var(--active-op-color, var(--teal, #008080)) 26%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -292,6 +362,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  flex-wrap: nowrap;
   min-width: 0;
   max-width: 100%;
 }
@@ -301,10 +372,9 @@
   content: "";
   flex: 0 0 auto;
   display: inline-block;
-  width: 0.95rem;
+  width: clamp(1.85rem, 1.6rem + 1vw, 2.25rem);
   aspect-ratio: 48 / 52;
-  background: currentColor;
-  opacity: 0.88;
+  background: color-mix(in srgb, var(--teal, #008080) 72%, currentColor);
   mask: url('/public/images/logo/spw-mark-mask.svg') center / contain no-repeat;
   -webkit-mask: url('/public/images/logo/spw-mark-mask.svg') center / contain no-repeat;
 }
@@ -360,12 +430,6 @@
   overflow: clip;
 }
 
-.site-header:has(.spw-spell-path) .spw-header-actions,
-body > header:has(.spw-spell-path) .spw-header-actions {
-  min-inline-size: min(14rem, 32vw);
-  overflow: clip;
-}
-
 .spw-header-action,
 .spw-attention-posture-pill {
   appearance: none;
@@ -408,6 +472,29 @@ body > header:has(.spw-spell-path) .spw-header-actions {
   transform: translateY(-1px);
 }
 
+.spw-header-action--search {
+  min-block-size: var(--touch-target-min, 2.75rem);
+  flex: 0 0 auto;
+  inline-size: auto;
+  min-inline-size: var(--touch-target-min, 2.75rem);
+  padding-inline: 0.7rem;
+  color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 78%, var(--op-probe-color, #6a3fb8) 22%);
+  font-size: var(--text-size-label, 0.76rem);
+  font-weight: 720;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.header-brand > .spw-header-action--search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--touch-target-min, 2.75rem);
+  min-inline-size: var(--touch-target-min, 2.75rem);
+  padding-inline: 0.55rem;
+}
+
 .spw-header-action--cauldron {
   flex: 0 0 auto;
   inline-size: 5.6rem;
@@ -421,14 +508,6 @@ body > header:has(.spw-spell-path) .spw-header-actions {
 
 :where(.site-header:has(.spw-spell-path),
        body > header:has(.spw-spell-path)) .spw-header-action--cauldron {
-  flex: 0 1 5.4rem;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.site-header:has(.spw-spell-path) .spw-header-action--cauldron,
-body > header:has(.spw-spell-path) .spw-header-action--cauldron {
   flex: 0 1 5.4rem;
   min-inline-size: 0;
   overflow: hidden;
@@ -455,15 +534,6 @@ body > header:has(.spw-spell-path) .spw-header-action--cauldron {
   overflow: hidden;
 }
 
-.site-header:has(.spw-spell-path) .spw-attention-posture-pill,
-body > header:has(.spw-spell-path) .spw-attention-posture-pill {
-  flex: 1 1 8.5rem;
-  min-inline-size: 0;
-  inline-size: auto;
-  max-inline-size: 12.4rem;
-  overflow: hidden;
-}
-
 .spw-attention-posture-pill__kicker,
 .spw-attention-posture-pill__value {
   min-width: 0;
@@ -474,7 +544,7 @@ body > header:has(.spw-spell-path) .spw-attention-posture-pill {
 
 .spw-attention-posture-pill__kicker {
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.68)) 88%, transparent);
-  font-size: 0.56rem;
+  font-size: 0.66rem;
   font-weight: 760;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -482,14 +552,17 @@ body > header:has(.spw-spell-path) .spw-attention-posture-pill {
 
 .spw-attention-posture-pill__value {
   color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 82%, var(--spw-shell-chrome-accent-local) 18%);
-  font-size: 0.66rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   font-weight: 640;
   letter-spacing: 0;
 }
 
 .spw-attention-posture-panel {
   position: absolute;
-  z-index: calc(var(--spw-shell-z-index, 80) + 4);
+  /* Was calc(var(--spw-shell-z-index, 80) + 4) — --spw-shell-z-index is defined
+     nowhere, so this always resolved to 84, a value outside every token family.
+     The panel is positioned inside the header, so its rank is local-stack. */
+  z-index: var(--spw-local-layer-overlay);
   inset-block-start: calc(100% + 0.42rem);
   inset-inline-end: 0;
   display: grid;
@@ -607,6 +680,7 @@ body > header:has(.spw-spell-path) .spw-attention-posture-pill {
 .header-annotation {
   display: inline-flex;
   align-items: center;
+  min-block-size: var(--touch-target-compact, 2.15rem);
   max-width: min(18ch, 28vw);
   padding: 0.1rem 0.4rem;
   border: 1px solid color-mix(in srgb, var(--spw-shell-chrome-line-local) 82%, transparent);
@@ -671,7 +745,7 @@ body > header:has(.spw-spell-path) .spw-attention-posture-pill {
   min-block-size: var(--spw-header-trace-min-block, 2.35rem);
 }
 
-@media (min-width: 721px) {
+@media (min-width: 45rem) {
   :where(.site-header, body > header) .spw-header-trace:has(.spw-spell-path[data-spw-breadcrumb-state="open"]) {
     max-block-size: min(9rem, 26dvh);
     overflow-x: hidden;
@@ -764,7 +838,7 @@ body > header:has(.spw-spell-path) .spw-attention-posture-pill {
 }
 
 .spw-sample-dock {
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .spw-sample-dock-body {

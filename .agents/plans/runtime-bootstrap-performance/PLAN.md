@@ -1,5 +1,9 @@
 # Runtime Bootstrap Performance
 
+**Status 2026-11-17.** Landed through `68e3f380` (change-only scroll writers held by `scripts/tests/change-only-writes.test.mjs`), `ab684d0d` (**B1** `navigation-spells.js` shell-nav `data-spw-operator-geometry` churn guard + quiet below-fold `frame-size-memory` warming + passive `semantic-chrome` scroll listeners), and `18dd9afd` (`layout-shift-audit` decoupled onto `ctx.bus`). What stays open: **B3** (`contextual-ui` unread `--spw-*-weight` custom properties) and replacing `module-effects.js`'s load-time `.header-sigil` spool rotation (`NOTCH_DEG = 15`, tracked with [site-starter-component-kit](../site-starter-component-kit/PLAN.md) K4a). Aligned with `motion-and-marks-2026-11.spw` (2026-11-16) arrival/CLS measurements (`7–18 s` late topline/hint settle) and `modern-web-guidance` INP (`< 50ms` tasks with `scheduler.yield()` fallback, keeping first-paint frames stable before late mounts, and keeping live `spw-paste.js` door sync progressive on input rather than shifting first paint). Holds the five threads of locomotion-collapse-redistribution.
+
+**Related:** [runtime-plane-consolidation](../runtime-plane-consolidation/PLAN.md) · [module-contract-overhaul](../module-contract-overhaul/PLAN.md) · [interaction-cache](../archive/interaction-cache/PLAN.md) (archived). **Absorbed 2026-10-06:** [locomotion-collapse-redistribution](../archive/locomotion-collapse-redistribution/PLAN.md).
+
 ## Public Goal
 
 Reduce main-thread blocking time, serial dynamic import penalties, and observer/listener fragmentation in the shared JS runtime bootstrap (`site.js` + kernel/runtime modules) while preserving (and strengthening) the existing staged lifecycle model, policy-driven tuning surface, rich `spw:*` observability, and progressive-enhancement guarantees.
@@ -22,6 +26,8 @@ Cache strata to keep distinct:
 
 Optimization rule: a patch should say which cache stratum it improves, what should remain volatile, and how a visitor or editor can inspect the result. Do not persist a state only because it is convenient. Do persist or precompute when it improves return-visit continuity, route comprehension, or editor auditability.
 
+CSS delivery is a sibling schedule, not a JS mount gate. Flourish sheets idle-load after interactive (`core-css-spend-cut`). Public first-paint HTML work lives in `public-entrance-runtime-payload`. Do not reorder CSS `@layer` to win a JS demotion; layer order is owned by `css-cascade-stratification`, and the Phase 3 recalc data here is its measurement baseline.
+
 Metacognitive utility: the runtime should help a reader notice how the page became meaningful. A fast page that explains its hydration, route posture, and local memory is stronger proof than a fast page that hides all structure.
 
 ## Current Baseline
@@ -38,11 +44,11 @@ Metacognitive utility: the runtime should help a reader notice how the page beca
 - `mountImmediateLayer` (and similar loops) use serial `await mountDefinition(...)` → dynamic imports and mount work are serialized even when independent.
 - High immediate surface: ~50+ `MOUNT_WHEN.IMMEDIATE` declarations. On rich pages many still qualify after selector/route checks.
 - Heavy early modules:
-  - `kernel/site-settings.js` (~102 KB / 2.9k LOC) is CORE immediate on every page. It owns palettes, developmental climate, author workflow, pin registry, cauldron storage, discovery dismissals, image visit state, etc.
+  - `kernel/site-settings.js` (~102 KB / 2.9k LOC; a 659 B barrel on 2026-10-25) is CORE immediate on every page. It owns palettes, developmental climate, author workflow, pin registry, cauldron storage, discovery dismissals, image visit state, etc.
   - Several ENHANCEMENT immediate modules (canvas-accents, image-metaphysics, svg-*, composition-box-model, semantic-crossrefs, attention-architecture, experiential, haptics, etc.) each perform queryAll + listener + observer setup.
 - Observer fragmentation: 53+ observer/listener setups across ~24 files (multiple dedicated IntersectionObservers for regions, visible features, attention sections, plus per-module observers in canvas/image/svg surfaces).
 - Per-module mount overhead: every module writes 8–12 dataset attributes, pushes lifecycle stages, emits on bus (history + legacy + charge), and participates in token/rhythm sync.
-- `site.js` entry itself is 121 KB (orchestrator + contracts + helpers) — acceptable for the richness, but the combination of entry + immediate dynamic imports creates measurable parse/execute cost before `interactive`.
+- `site.js` entry itself is 121 KB (52.6 KB on 2026-10-25) (orchestrator + contracts + helpers) — acceptable for the richness, but the combination of entry + immediate dynamic imports creates measurable parse/execute cost before `interactive`.
 
 Total runtime JS across the tree is ~1.85 MB (uncompressed); lazy loading helps, but the *width* of the immediate layer and serialization inside it are the dominant first-load costs.
 
@@ -66,29 +72,26 @@ No new framework or heavy client dependencies are involved. The site remains han
 
 **Later / supporting (Phase 3+):**
 - Shared attention / region observer primitives (possible new small module under `runtime/` or augmentation of `attention-architecture.js` + `frame-metrics.js`).
+
+2026-08-18 continuation: `observeIntersections()` in `runtime-helpers.js` is the shared IO lane. `contextual-ui` and `bare-spw-markup` moved to `VISIBLE`. `site.js` lazy-binds composition/gesture inspect APIs. Spatial-gravity and interaction-progression CSS are deferred. Scene-bed CSS moved onto play/rpg-wednesday/topics route bundles. Core CSS 1839→1777 KiB on this pass; immediate catalog 8→6. Flourish idle-load (`core-css-spend-cut`) later took core to 1623 KiB.
 - Optional "module budget" or cost hint in the existing runtime policy / discovery surfaces (purely additive, using the already-rich instrumentation).
 
 **Out of scope for the initial plan:**
 - Large rewrites of individual heavy modules (those are separate craft-quality or per-route passes).
 - New visual chrome or data attributes unless they fall out of existing token writers.
-- Changes to CSS layer ordering or the `ornament` contract.
+- Changes to CSS layer ordering (`css-cascade-stratification`) or the `ornament` contract.
 - Anything that would require new npm dependencies.
 
 When a reusable concept emerges (e.g., "load budget", "module cost class", "observer federation"), it will be modeled in `.spw` (likely an extension to `site-semantics.spw`, `narrative-instrumentation.spw`, or a lightweight new convention) and wired via the usual dispatch.
 
 ## Patch Sequence (Phased, Reviewable)
 
-**Phase 0 — Orientation (this document)**
-- Create `.agents/plans/runtime-bootstrap-performance/PLAN.md`.
-- Cross-reference from `agent-optimization/PLAN.md`, `runtime-load-instrumentation/PLAN.md`, `runtime-module-fluency/PLAN.md`, and `js-runtime-composability/PLAN.md`.
-- Run initial `spw-plan-maintenance` hygiene after the file lands (if the skill is active).
-
 **Phase 1 — Parallel Immediate Mounts (smallest, highest-ROI patch)**
 - Refactor `mountImmediateLayer` (and any identical patterns) to collect qualifying definitions then `await Promise.all(...)` (or small concurrent batches) while preserving any ordering invariants that actually exist.
 - Add a single `performance.measure('spw:immediate-layer-parallel')` (or similar) so the existing instrumentation immediately shows the win.
 - Keep the per-module `spw:module:*` marks/measures and logger events unchanged.
 - Update the module contract comment in `site.js` to note the parallel expectation for independent immediate work.
-- Validation: `node --check`, `git diff --check`, `npm run check`, smoke on home + a long content route with `?spw-runtime-timing=normal` and with `quiet`.
+- Validation: `node --check`, `git diff --check`, `npm run check:local`, smoke on home + a long content route with `?spw-runtime-timing=normal` and with `quiet`.
 
 Implementation note: the per-layer mount loop is now concurrent, `site.js` keeps core immediate modules ordered first, and feature/enhancement immediate layers mount together with label-safe marks (`spw:immediate-layer:core:parallel`, `spw:immediate-layer:feature:parallel`, `spw:immediate-layer:enhancement:parallel`) plus `spw:immediate-non-core-layers` for the overlapped wave. Independent visible/idle prefetch hinting also runs concurrently after the immediate wave.
 
@@ -100,6 +103,14 @@ Implementation note: the per-layer mount loop is now concurrent, `site.js` keeps
 - Use the already-landed `timings()` + Performance surfaces to quantify before/after on representative routes.
 
 Implementation note: Phase 2a moved six selector-gated enhancement helpers from `IMMEDIATE` to `VISIBLE`: `gesture-anatomy`, `page-anatomy`, `ingredient-lab`, `image-discovery-rewards`, `local-memory-controls`, and `prompt-utils`. This keeps first-page readability, settings, shell disclosure, console/state surfaces, and core interaction state in the immediate wave while shifting helper, reward, prompt, and route-local lab work into near-viewport scheduling. `eager` and per-module timing overrides still provide the existing QA escape hatch.
+
+2026-07-13 continuation: `settings-momentum` now mounts in the `idle-chrome` chunk because it has no initial synchronization responsibility; it only reacts to future canonical settings events. The same landing bounded the CacheStorage discovery probes awaited before `page-interactive` with one loader-owned concurrency pool (default four) while preserving catalog-order readiness records and resource hints. New `spw:runtime-resource-prefetch:visible|idle` measures make that prefetch span inspectable without adding another public runtime state family.
+
+2026-07-26 continuation: the feature-gated diagnostic `console` moved from
+`IMMEDIATE` to the existing `idle-chrome` chunk. It remains available on the
+same routes and retains the eager/per-module timing override for QA, but no
+longer competes with the first reading posture on the 135 routes that advertise
+the console feature.
 
 **Phase 3 — Observer & Listener Consolidation (if measurement justifies it)**
 - Evaluate a thin shared "region/attention observer coordinator" (or lightweight extension to existing attention-architecture primitives).
@@ -117,7 +128,7 @@ Implementation note: Phase 2a moved six selector-gated enhancement helpers from 
 For every landed patch:
 - `git diff --check`
 - `node --check public/js/site.js` (and any edited kernel/runtime modules)
-- `npm run check` (full, or at minimum the typecheck + runtime build + check-site + generated checks portions)
+- `npm run check:local` (full, or at minimum the typecheck + runtime build + check-site + generated checks portions)
 - Targeted `rg` for the changed mount loops, policy paths, and any new timing marks
 - Browser smoke (multiple routes, multiple timing policies):
   - DevTools Performance recording shows reduced "immediate layer" duration and better parallel network/parse lanes.
@@ -157,18 +168,67 @@ If a patch introduces a new reusable semantic family or runtime state contract, 
 
 ## Status
 
+### 2026-09 interaction and arrival pass
+
+Public goal: a useful first view with responsive navigation, then richer behavior
+as the visitor explores. Operation `align`; runtime semantics are stable, the
+performance experiments are experimental. Source: interaction-paint-cost cache,
+candidate E and its separately gated subtree successor.
+
+- Guard annotation writes in `semantic/sigil-annotation.js`, preserving empty
+  strings, authored overrides, accessibility labels and defaults.
+- Measure added-node refreshes; extend the existing observer's ownership contract
+  only if bounded refreshes preserve matching hosts, descendants, late prerequisites,
+  removal, explicit refresh and cleanup. Keep default behavior for other consumers.
+- Report browser interactive, runtime-ready and bounded post-visible observation
+  separately in the existing headless harness. Record pending work honestly.
+- Inspect default home/about/settings boot, errors, first menu open, paced focus,
+  settings restoration and pocket arrival. Repair observed failures in their owner.
+- Compare source behavior and paired browser work before claiming improvement;
+  retain raw receipts under `/tmp/spw-ipc-e`. Run local checks and pocket visuals.
+- No new framework, animation, attribute family, speculative folder split or blanket
+  removal of material effects. Marketing claims require production measurements.
+- Landed 2026-09-12: `PAGE_STATES.INTERACTIVE` and `spw:page-interactive` fire
+  after CORE + shell bindings, before the non-core catalog and operator wave.
+  `spw:boot-to-interactive` is a distinct measure from `spw:boot-to-ready`.
+  First-view chips keep `--handle-arrival-opacity` at the handle default;
+  boot no longer washes them to 0.68. Annotation idempotence and bounded
+  added-root refresh stay in `semantic/`; harness windows stay distinct.
+
 - [x] Plan written and placed under `.agents/plans/runtime-bootstrap-performance/`
 - [x] Phase 0 cross-references added (listed in `.agents/plans/README.md` under high-signal runtime items; pointer added to `agent-optimization/PLAN.md`; discoverable via existing `@plans` / `@agent_optimization` dispatch in `.spw`)
 - [x] Light `spw-plan-maintenance` sweep recorded (indexes + agent-optimization cross-link landed; no new durable semantic family yet so no immediate `.spw` dispatch change required)
 - [x] Phase 1 patch (parallel immediate mounts) implemented; source/runtime validation passed, with `check:local` still reporting the refreshed generated core CSS bundle until that output is staged
-- [x] Phase 2a patch (selected module reclassification) implemented; `site-settings` cold-path split remains future Phase 2b work
-- [ ] Measurement baseline captured (before) and re-captured (after) using existing tooling
+- [x] Phase 2a patch (selected module reclassification) implemented
+- [x] Phase 2b patch: `kernel/site-settings.js` is now a 15-line re-export shell over `site-settings-profiles.js` + `site-settings-engine.js` (CORE, immediate). `site-settings-ui.js` (1452 lines: forms, readouts, recipes) loads only when `apply()` finds a settings scope/form on the page, the settings-page catalog module mounts, or a console caller touches a bind/init/recipe method — confirmed 2026-09-03, no code change needed, this plan's checklist was stale
+- [x] Phase 2a follow-up landed: event-only settings momentum deferred; eligible cache probes stay bounded and ordered, while pocket/coarse readers record deferred resources without paying catalog-wide CacheStorage probes or speculative hints before interactive (2026-09-11 phone baseline: 139 scripts / 2353 KiB transferred, 10.4s immediate, of which ~5.6s followed the mounted immediate waves)
+- [x] Phase 2a follow-up: feature-gated console diagnostics deferred to `idle-chrome`
+- [x] Static before/after census captured (37→36 immediate; 23→22 immediate enhancements) and build evidence recorded in the existing BRP audit; representative route timing remains a follow-up once the browser harness settle/target lifecycle is hardened
+- [x] Phase 3, the scroll path's forced passes and repeat writers. Each receipt is in its commit's `*[verify]` line; method and ablations in `.spw/audits/runtime-recalc-cost-2026-09.spw`.
+  - Landed 110d85e5 (09-17): `kernel/measured-frame.js` runs every geometry lane in one task after the frame's style pass, read phase then write phase; `kernel/viewport.js` caches the viewport box. `/about/` pocket, script-forced passes median 18.5 → 10.5.
+  - Landed c9e927fd (09-20): the section handle, shell scroll band, logo charge, spatial gravity and home section index read in the lane and write after it. Scroll window: forced passes 16 → 10, rAF callbacks 4520 → 236ms.
+  - Landed 813c9cd2 (09-28): the link trail, shell nav tokenizing, living terms' `aria-haspopup` and the bus charge write only what moved; their same-value records went to 0. With 756a2a66 the same day, the creator's call: a touch lights kin through inspection, so a scroll touch lights no crossref.
+  - Landed b9eddb21 (09-28): `runtime/regions/composition-box-model.js` reads every box before it writes, and `runtime/page/frame-metrics.js` stops scheduling itself. `/topics/software/` gestures finish in 35.5s instead of 46.0s; the long-task count holds, because a full pass still costs ~300ms. Ablation ruled out the 92 root `:has()` selectors, the hero-split rules and the pulse modules as the scroll lever (`scroll_long_tasks_2026_09_28`).
+  - Landed 68e3f380 (10-07): the section handle, utility row, posture pill and current-section hash links compare before they write; same-value records 680/504 → 10/10.
+  - Probe gotcha: the dev server live-reloads on any file change, so another session's edit reloads a run. Set `window.__SPW_DEV_RELOAD__ = true` in the init script and discard runs with more than one load.
+- [x] Observer census, 2026-11-06 (unchanged from 2026-11-05): 31 `new MutationObserver` (27 on 2026-09-03), 13 `new IntersectionObserver`, 10 `new ResizeObserver`, 13 `addEventListener('scroll'` sites in `public/js/`; three modules share `observeIntersections()` (`kernel/browser-primitives.js`). Each observer watches a different host or attribute, so merging waits for a profile that shows observer cost; federation is co-owned with [runtime-plane-consolidation](../runtime-plane-consolidation/PLAN.md) Phase 3.
 - [ ] .spw bridge added only if a stable new reusable contract emerges
 - [ ] `spw-plan-maintenance` run after significant landings (per its skill contract)
+
+## Next slices (2026-11-06)
+
+One session and one commit each, in the order `.spw/audits/runtime-recalc-cost-2026-09.spw` `^"next"` supports. Section-handle and utility-row churn, listed here until 2026-11-05, landed in 68e3f380 and is retired. B1 landed in `ab684d0d`. The open slice is B3.
+
+- **B1 — operator-geometry flip.** *Landed `ab684d0d`.* Touches `annotateLink`'s `shellReader` branch and `applyNavigationSpellRecord` in `public/js/runtime/navigation/navigation-spells.js`, plus a reader-layer case in `scripts/tests/change-only-writes.test.mjs`. The branch skips operator geometry instead of writing it and deleting it. `applyInteractionSemanticsToLink` (`public/js/semantic/link-copy.js`) also calls `applyOperatorGeometryToElement` when handed an operator, so both paths need the skip. The other six roles `applyOperatorGeometry` writes (left and right role, flow, brace bias, overload, charge role) stay. Gate: the new test fails on HEAD and passes after; the scroll receipt shows no `data-spw-operator-geometry` records on header links.
+- **B2 — the hash-link expression pair.** A code reading, so the B1 receipt decides. `syncSectionLocomotionExpression` (same file) writes `data-spw-nav-expression` on the current section's hash links as `token label`, and a re-annotation writes `record.expression` back through `setLinkDataset` and `applyInteractionSemanticsToLink`. If the receipt counts records on hash links, give the attribute one writer. If not, retire B2 with the count.
+- **B3 — unread context weights.** `applyModuleSemantics` in `public/js/interface/contextual-ui.js` writes `--spw-perspective-weight`, `--spw-potential-weight`, `--spw-salience-weight`, `--spw-dimension-count` and three `--spw-context-*` counts on every module host. This is the context-weight writer behind the ~800 panel writes the 09-28 receipt saw when its `VISIBLE` mount landed mid-scroll. On 2026-11-06 no `var()` in `public/css` or `public/js` reads six of them; the seventh is read only by its own self-reference on `html` (`systems/interaction-progression.css:80`). Stop writing them. The unread defaults in `components/foundation.css` can leave in a CSS commit of their own, since that commit rebuilds the core bundle. Gate: the `rg` reader check in `wip.spw` (2026-11-06 12:14) still finds only that self-reference, and the receipt shows the panel writes gone. Nothing should change on screen, because nothing reads them.
+- **B4 — the idle pulse.** At rest a prime beat costs two full passes. `writeBeat` in `public/js/runtime/physics/pulse-beat-tuner.js` sets `data-spw-beat-prime`, and `pulseFreshness` sets `data-spw-freshness-pulse` on `html` and clears it after the pulse duration. This is a sensation call, held as `index.spw` `#>wonder_runtime_bootstrap_performance_idle_pulse`. It ends at a proposal and a browser demo for the creator.
+- **Proposal — the scroll receipt as a sensor.** Every gate above is the same hand-run probe: a CDP touch scroll with a document MutationObserver counting records. `audit:root-writes` (`scripts/root-write-census.mjs`) already hooks four write doors on `html` and `body` and names the module on each stack, and [engagement-clusters](../engagement-clusters/PLAN.md) E1 proposes a `--hosts` mode for arrival. Adding a `--gesture scroll` mode to that census would let these gates run as one command. It could print one line per writer as a Spw action: `!navigation-spells[data-spw-operator-geometry]{write 112 · delete 112}` reads as a flip at a glance. Following the approved output rule, a clean run prints headlines only, and a writer that repeats prints in full with its stack. The verdict comes last.
 
 ## Follow-Up & Future Increments
 
 - If the wins are large, consider a lightweight "runtime posture" preset in the settings surface (reader vs. resonant vs. lab) that bakes in good default timing policies.
+- Deploy-time JS graph bundling and parse-time `modulepreload` live in `deploy-module-graph/PLAN.md`. Do not grow this plan with rolldown/chunk work.
 - Long-term: a tiny build-time or catalog-time report of per-route "immediate module cost" (derived from the manifest + static analysis of defs) could live in the design catalog or a private editor surface — only if it proves low-maintenance.
 - Long-term: a cache posture report could distinguish cold boot, warm return, restored posture, restored checkpoint, and debug/audit posture without requiring analytics or network services.
 - Any canvas/SVG/image work that remains immediate for visual reasons can be further optimized inside those modules (e.g., rAF batching, off-main-thread where safe) as separate craft passes.

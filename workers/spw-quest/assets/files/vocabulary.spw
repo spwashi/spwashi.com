@@ -1,0 +1,14 @@
+#>theme_vocabulary
+#:vocabulary #!themes
+
+^"matte"{
+  use_for = #[`flat`, `chalk`][reg=set]
+  scope = `a surface that takes no light; text sits on it at full contrast`
+  broader = `metamaterial`
+}[reg=facet]
+
+^"glass"{
+  use_for = #[`frosted`, `liquid`][reg=set]
+  scope = `a surface that lets what lies beneath show through, refracted`
+  broader = `metamaterial`
+}[reg=facet]

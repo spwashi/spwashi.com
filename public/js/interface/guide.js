@@ -8,7 +8,7 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
-import { getGroundedRegistry } from '/public/js/interface/haptics.js';
+import { getGroundedRegistry } from '/public/js/kernel/grounded-registry.js';
 import { getSiteSettings } from '/public/js/kernel/site-settings.js';
 
 const SCAFFOLD_MAP = {
@@ -19,7 +19,8 @@ const SCAFFOLD_MAP = {
 };
 
 const GUIDED_COMPONENT_SELECTOR = [
-    '.site-frame',
+    '.spw-frame',
+    '.spw-panel',
     '.frame-panel',
     '.frame-card',
     '.software-card',
@@ -98,8 +99,8 @@ function getActiveSubstrates() {
 
 function getSubstrateCandidates(substrate) {
     const selector = [
-        `.site-frame[data-spw-substrate="${substrate}"]`,
-        `.frame-panel[data-spw-substrate="${substrate}"]`,
+        `.spw-frame[data-spw-substrate="${substrate}"]`,
+        `.spw-panel[data-spw-substrate="${substrate}"], .frame-panel[data-spw-substrate="${substrate}"]`,
         `.frame-card[data-spw-substrate="${substrate}"]`,
     ].join(', ');
 

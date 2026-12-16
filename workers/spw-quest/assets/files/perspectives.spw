@@ -1,0 +1,10 @@
+#>four_readings
+#:reflection #!metacognition
+@measured: ~"./calibration.spw"
+
+me = student@ch2[sure]{recall}<quiz>
+peer = peer@ch2[unsure]{spacing}<ask>
+later = later@ch2[review]{kept}<exam>
+tutor = tutor@ch2[watch]{gap}<lesson>
+
+&ch2{recall, spacing, kept, gap}

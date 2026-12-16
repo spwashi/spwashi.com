@@ -1,10 +1,10 @@
-# Review 2026-07-12 — planning evidence; use the drift ledger, but route grammar, show, and public workshop work to separate owners.
+# Review 2026-11-06 — hot notes for the four passes, the layout lab and the codex shell; the workstreams, drift seeds and show program stay in PLAN.md and the plan's named .spw files.
 # wip — spw-metaphysical-language
 #
 # Spw already behaves like a language on this site — operators prime attention, braces hold charge, positions carry force — but its description is distributed…
 
 #>plan_spw_metaphysical_language_wip
-#:operation #!prime
+#:operation #!cache
 #:fixity #!tending
 #:layer #!pragmatics
 
@@ -13,11 +13,11 @@
 @plans_root: ~"../../../.agents/plans/index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 
-operation = "prime"
+operation = "cache"
 fixity = "tending"
 
 ^"selection_probes"{
- probes = #[ `rg 'spw-metaphysical-language' .spw/_workbench/`, `git diff --check; npm run check after any HTML/CSS/JS touch.`, `test -f .spw/_workbench/`, ][reg=set]
+ probes = #[ `rg 'spw-metaphysical-language' .spw/_workbench/`, `git diff --check; npm run check:local after any HTML/CSS/JS touch.`, `test -f .spw/_workbench/`, ][reg=set]
  rule = "Run probes before trusting cached plan_context."
 }[reg=facet]
 
@@ -26,33 +26,34 @@ fixity = "tending"
  owner = `spw-metaphysical-language`
  operation = "prime"
  bucket = "semantic_rails"
- validation = #[ `git diff --check; npm run check after any HTML/CSS/JS touch.`, `Codex completeness probe: every data-spw-operator value and every sigil in`, `Drift-ledger probe: each ledger row has claim_id, evidence refs, and status.`, `Bridge probe: rg confirms codex entries cite (not restate) owner`, `Print pilot probe: operator-deck print stylesheet renders one legible card`, `Industry pilot probe: each load-bearing brief names an existing route or`, ][reg=set]
+ validation = #[ `git diff --check; npm run check:local after any HTML/CSS/JS touch.`, `Codex completeness probe: every data-spw-operator value and every sigil in`, `Drift-ledger probe: each ledger row has claim_id, evidence refs, and status.`, `Bridge probe: rg confirms codex entries cite (not restate) owner`, `Print pilot probe: operator-deck print stylesheet renders one legible card`, `Industry pilot probe: each load-bearing brief names an existing route or`, ][reg=set]
  hot_files = #[ `.spw/_workbench/`, `.spw/conventions/`, ][reg=set]
 }[reg=facet]
 ^["roots"]{
- @plan: ~".agents/plans/spw-metaphysical-language/PLAN.md"
- @index: ~".agents/plans/spw-metaphysical-language/index.spw"
- @matrix: ~".agents/plans/spw-metaphysical-language/sigil-property-matrix.spw"
- @research: ~".agents/plans/spw-metaphysical-language/sigil-physics-research.spw"
- @operator_semantics: ~".spw/conventions/operator-semantics.spw"
- @operator_alignment: ~".spw/conventions/operator-alignment.spw"
- @sigil_contract: ~".spw/conventions/sigil-identifier-contract.spw"
- @semantic_braces: ~".spw/conventions/semantic-braces.spw"
- @charge_cycle: ~".spw/conventions/charge-cycle.spw"
- @semantic_capacity: ~".spw/conventions/semantic-capacity.spw"
- @precipitates: ~".spw/conventions/precipitates-and-projections.spw"
- @planning_ecology: ~".spw/conventions/planning-ecology.spw"
- @product_lines: ~".spw/surfaces/product-lines.spw"
- @spatial_grammar: ~".spw/philosophy/spatial-grammar.spw"
- @brace_physics: ~".spw/_workbench/.spw/registries/brace-physics.spw"
- @atlas: ~"topics/software/spw/index.html"
- @operators_route: ~"topics/software/spw/operators/"
- @operators_js: ~"public/js/semantic/operators.js"
- @shared_kernel: ~"public/js/kernel/shared.js"
- @operators_css: ~"public/css/handles/operators.css"
- @sibling_semantics_plan: ~".agents/plans/operator-semantics-refinement/PLAN.md"
- @sibling_pages_plan: ~".agents/plans/spw-operator-pages/PLAN.md"
- @sibling_production_plan: ~".agents/plans/production-demonstration-pass/PLAN.md"
+ @plan: ~"PLAN.md"
+ @index: ~"index.spw"
+ @research: ~"sigil-physics-research.spw"
+ @operator_semantics: ~"../../../.spw/conventions/operator-semantics.spw"
+ @operator_alignment: ~"../../../.spw/conventions/operator-alignment.spw"
+ @sigil_contract: ~"../../../.spw/conventions/sigil-identifier-contract.spw"
+ @semantic_braces: ~"../../../.spw/conventions/semantic-braces.spw"
+ @charge_cycle: ~"../../../.spw/conventions/charge-cycle.spw"
+ @semantic_capacity: ~"../../../.spw/conventions/semantic-capacity.spw"
+ @precipitates: ~"../../../.spw/conventions/precipitates-and-projections.spw"
+ @planning_ecology: ~"../../../.spw/conventions/planning-ecology.spw"
+ @product_lines: ~"../../../.spw/surfaces/product-lines.spw"
+ @spatial_grammar: ~"../../../.spw/philosophy/spatial-grammar.spw"
+ @variety_roadmap: ~"../../../.spw/caches/expression-projection-precipitation-2026-11.spw"
+ @compound_expressions: ~"../../../.spw/conventions/compound-expressions.spw"
+ @brace_physics: ~"../../../.spw/_workbench/.spw/registries/brace-physics.spw"
+ @atlas: ~"../../../topics/software/spw/index.html"
+ @operators_route: ~"../../../topics/software/spw/operators/"
+ @operators_js: ~"../../../public/js/semantic/operators.js"
+ @shared_kernel: ~"../../../public/js/kernel/shared.js"
+ @operators_css: ~"../../../public/css/handles/operators/"
+ @sibling_semantics_plan: ~"../archive/operator-semantics-refinement/PLAN.md"
+ @sibling_pages_plan: ~"../archive/spw-operator-pages/PLAN.md"
+ @sibling_production_plan: ~"../archive/production-demonstration-pass/PLAN.md"
 }
 
 ^["intent"]{
@@ -64,7 +65,7 @@ fixity = "tending"
  lane: #semantic_rail
  ladder: #convention_to_manufacture
  develops: [#construct_codex, #sigil_properties, #drift_arbitration, #production_ladder, #industry_projection]
- review_surfaces: [@plan, @matrix, @operator_alignment, @atlas]
+ review_surfaces: [@plan, @operator_alignment, @atlas]
 }
 
 ^["concept_index"]{
@@ -103,13 +104,35 @@ fixity = "tending"
  >>[2026-07-07 10:17] maintain - sigil-physics-research.spw written with five claim chains (skim-001, verso-002, sound-003, motion-004, evolution-005), all untested; PLAN.md gained Workstream E, show risks, segment validation probes, and renumbered commits; show-production industry brief upgraded exploratory -> near-term since the show is its pilot.
  >>[2026-07-07 11:02] semantics - fable_charm section minted: ten cross-surface observations, each with saw/wisdom/toward shape, each discharging toward one plan direction. Strongest cross-site reading: the domain register is an operator atlas at biographical scale (newyear.life = threshold held annually, brainstorm.monster = ~ potential in public, clit.video = ! immediacy layered) — four longitudinal selection environments already running for the evolution fabric.
  >>[2026-07-07 11:04] taste - A charm is not doctrine: it spends charge when read and recharges only through disagreement plus evidence. The discharge_rule routes charm mismatches back into this stream so the charm stays falsifiable like everything else in the plan.
+ >>[2026-10-12 10:59] verify — only commit 1 of 10 has landed (009acd60), so its line left the commits block. .spw/conventions/construct-codex.spw does not exist, and neither does a sigil property matrix or an alignment protocol. The next slice is the codex as a minimal shell: a header, a drift_ledger facet, and one stub per operator citing its owner convention; the shell has no gate, and any change to what an operator means needs the creator's sign-off. On touch, @matrix was removed (the file was never written) and @brace_physics and @operators_route now resolve from this folder.
+ >>[2026-10-27 13:40] hygiene — status planned to implementing: commit 1 of 10 has landed and the codex shell has no gate; operator meanings still need the creator (audit:plans).
+ >>[2026-10-27 14:29] decide — the creator: revisit the theory through copy updates and focused passes on Spw parsing and HTML layout with CSS depth, considering script or WebGL for further depth, and integrate nested wonder. The plan is not archived. Four passes now lead (PLAN.md, Passes); the codex shell waits for a pass with a drift to record. #>wonder_metaphysical_depth holds one question per pass inside one outer question, each with a guess written before its probe.
+ >>[2026-10-27 14:29] probe — wonder_metaphysical_depth_layout: 0 route expressions nest a brace inside a brace, of 1066 that carry one; the herbarium under .spw/language/expressions/ has 7 nesting lines. The ~#expect held, more strongly than written: the routes are flat, so the layout pass starts from pressed forms.
+ >>[2026-10-27 14:57] observe — the first drifts are measured, which is what the codex shell waits on: spw.quest/constructs counted how the shelf's 1003 lines use each mark by position and found five places where a mark's names part (project names two forms, lens two things, ~ reads three ways, the dot is one word or three parts, 17 lines carry a charge with no word). They are asked in compound-expressions.spw as #>wonder_compound_consistency, each with a guess. The codex shell can now open with a real drift ledger; the meanings stay the creator's.
+ >>[2026-10-27 15:15] observe — the census across the codebase: every layer agrees on the characters, and names come from two sources that disagree (the workbench's ascension, configuration, measure, definition; the kernel's integration, binding, normalize, direction). The copy pass has to choose which column printed copy speaks; that is #>wonder_operator_names in ../../../.spw/caches/operator-consistency-2026-10.spw.
+ >>[2026-10-27 15:37] decide — the creator finds [ ] as a frame compelling and worth exploring. Pass 2's layout lab can draw [ ] as a frame around the word, and #>wonder_square_as_frame asks what a frame says that a mode does not.
+ >>[2026-11-05 21:45] revise — a rewrite of the atlas's language section and the parser's specimen notes, landed in a53d6477 after corrections against roadmap.spw#capabilities; the operator paragraph names prime, traverse and precipitate. Pass 1's gate, the creator's words, stays open.
+ >>[2026-11-05 22:29] plan — Expression Usage & Variety Roadmap captured in @variety_roadmap#variety_roadmap_2026_11, @compound_expressions, and PLAN.md from the 986-expression SPW_EXPRESSION_MANIFEST census (625 ident joins, 49 ordinal, 12 common, 0 project, 0 nested route braces, 7 prefix-led, 0 postfix, 17 wordless charges, 339 subjects vs 574 modes). Five slices queued: (1) slot-reader & manifest fidelity, (2) repair 17 wordless charges, (3) flagship route variety & herbarium promotion, (4) cross-route stems & mode rings, (5) advisory variety sensor.
+ >>[2026-11-05 23:15] cache — the creator: Spw integration needs improvement, and a wonder about what would make editing feel easy, how the tooling relates to mutation, and the composability of the language. Held as #>wonder_spw_metaphysical_editing_mutation_composability beside the instruments that already mutate a line and the composition the routes lack.
+ >>[2026-11-05 23:58] cache — the creator: the UI should be more intentional in developing the theory of Spw as a language. Proposed in floating-chrome-stack: each floating piece is one construct's specimen (rail #> traversal, satchel $ substrate, cauldron chip .cauldron{}), so Pass 2, Spw laid out as nested layout, can take the chrome as its first specimens.
+ >>[2026-11-06 12:58] verify — since 2026-11-05: 25b7fb0a settled @ as perspective regarding its operand in both layers (operator-semantics.spw workbench_canon), which answers drift-at-001 and retires ?[cascade], whose premise was @ as ref; the census numbers hold against today's manifest (986, 625 ident, 0 nested, 7 prefix-led, 17 of 17 wordless charges). The 22:29 line was a draft's "decide"; compound-expressions.spw:100 calls the roadmap proposed, not decided, so its kind is plan.
+ >>[2026-11-06 13:00] probe — wonder_metaphysical_depth_copy, a reading and not the gate: the language section's prose names capabilities by contract (citation.resolve/1, header.axes/1) and apparatus (Peircean interpretant, anti-unification); imagery survives in a few phrases ("a compiler for meaning", crawl, relay). Mostly schema, as expected, now a capability ledger rather than a version roadmap. Its six cards already wear sigil heads, which PLAN.md Pass 1 now offers as the place for one imagery sentence each.
+ >>[2026-11-06 13:02] probe — wonder_spw_metaphysical_editing_mutation_composability: pivot.js names its moves swap, add, drop, turn and mark (no split); the mark move writes a real front sigil into the line (pivot.js:137), but the moves themselves are plain verbs, so the ~#expect held.
+ >>[2026-11-06 13:04] probe — wonder_metaphysical_sigil_craft_register: the ~#expect missed. Discharge is already public: the atlas says charge "may accumulate on entry and discharge on exit" (topics/software/spw/index.html:861), and the action and surface operator pages say the brace discharges. "Compressed intent" and "sigil craft" appear nowhere, so the physics is public and the lineage is not.
+ >>[2026-11-06 13:06] revise — PLAN.md collapsed by 40-odd lines: the status, Pass 1's landing, the variety roadmap (numbers stay in the cache), the registry and @ drifts, file surfaces, phased commits and hygiene became Landed or pointer lines with commits; the labeled-brace convention question now waits on brace-semantics decision 4; the draft's proposed-commit facet was cut, since slice 1's prefix half belongs to spw-inquiry-loop Slice 2 and its commit tails were not the repo's format.
+ >>[2026-11-27 07:25] align — cached Curiosity as a Physics of Wonder (curiosity-physics-wonder-2026-11.spw: .ground -> ~gap -> ~#expect -> ~>hinge -> !act -> *precipitate -> ?wonder) and Spw as a static-first CMS ecosystem (spw-cms-mirrors-cauldron-2026-11.spw: .spw/cms/*.spw compiled via spw-workbench-reader.js into _partials/cms/*.html with active [data-spw-copy-lens] projections, Material Triptychs, and an attention.productions theater endpoint), to be featured directly on /topics/software/spw/ and /tools/spw-parser/.
+ >>[2026-12-13 05:06] align — The Operator Atlas offers particle, field and crease as readings of a mark. Probe moves the question, Scene changes the listener’s surroundings, Meta compares form with value. Follow the three links from #operator-readings and parse each example. Reflective evaluation stays a proposal.
+ >>[2026-12-13 05:42] align — Operator reflection at tending fixity. Entry sigils pair a local question with an expression. The shared region menu folds the line into ?{…}, carries that reading to copy and parser, and unfolds without changing the handle. Check the Probe, Atlas, home and footer with keyboard and touch. Grammar stays upstream.
 }
 
 ^["open"]{
+ depth = ~"./index.spw#wonder_metaphysical_depth"
+ names_by_position = ~"../../../.spw/conventions/compound-expressions.spw#wonder_compound_consistency"
+ names_by_source = ~"../../../.spw/caches/operator-consistency-2026-10.spw#wonder_operator_names"
+ square_as_frame = ~"../../../.spw/caches/operator-consistency-2026-10.spw#wonder_square_as_frame"
  ?[codex_shape]: "One dense construct-codex.spw or a codex/ directory — at what entry count does the split rule from spw-surface-normalization trigger?"
- ?[sigil_craft_register]: "Is the charged-compressed-intent correspondence public copy or editor-layer lore? Strongest claim, easiest to misread as decoration."
- ?[cascade]: "If @ arbitrates to ref, does ~ narrow to potential/thread exclusively — and which copy surfaces cascade?"
- ?[brace_convention]: "Does the labeled-brace coverage algebra get its own convention now or after selection-span runtime stabilizes?"
+ sigil_craft_register = ~"./index.spw#wonder_metaphysical_sigil_craft_register"
+ ?[brace_convention]: "Does the labeled-brace coverage algebra get its own convention now or after selection-span runtime stabilizes? Waits on brace-semantics decision 4 (nesting only, or overlap)."
  ?[second_artifact]: "After the operator deck, which industry earns the next physical artifact — recipe card or show cue sheet?"
  ?[deck_anatomy]: "Does the operator deck reuse the character-sheet card schema verbatim, or does a card-per-operator need a geometry panel the Lego schema lacks?"
  ?[episode_one]: "Single sigil (candidates: ~ or !) or one cross-sigil probe — the verso trial covers the whole set at once?"
@@ -181,7 +204,6 @@ fixity = "tending"
 }
 
 ^["commits"]{
- ~[1]: "#[spw-lang] - plan, wip, and index for the metaphysical-language track"
  ~[2]: "&[codex] - construct codex convention with census, entry shape, and bridges"
  ~[3]: "%[sigils] - sigil property matrix, drift ledger, and evidence gathering"
  ~[4]: "?[show] - sigil-physics research program, axes, claims, and segment format"
@@ -194,12 +216,12 @@ fixity = "tending"
 }
 
 ^["cache"]{
- ~#status: "planned"
- ~#hygiene_split: "none"
- ~#files_hot: ".agents/plans/spw-metaphysical-language/PLAN.md, .agents/plans/spw-metaphysical-language/index.spw, .agents/plans/spw-metaphysical-language/wip.spw, .agents/plans/spw-metaphysical-language/sigil-physics-research.spw"
- ~#next_commit: "1"
- ~#open_count: "11"
- ~#last_stream: "2026-07-07 11:04"
+ ~#status: "implementing"
+ ~#next_commit: "+[lab] Lay one pressed form's parse out as nested regions, a body inside a body, readable whole with scripts off"
+ ~#files_hot: "public/js/semantic/spw-highlight.js, public/js/semantic/spw-expression-geometry.js, .spw/language/expressions/, topics/software/spw/index.html"
+ ~#gate: "nothing to build the layout lab; its look, pass 3's depth, and the copy pass's words wait on the creator"
+ ~#open_count: "10"
+ ~#last_stream: "2026-12-13"
  ~#mantlepiece: "fable_charm — ten saw/wisdom/toward objects; recharge by disagreement plus evidence"
  ~#taste_debt: "Do not let the codex restate owner conventions; do not arbitrate operator meanings by fiat; do not let industry briefs enter conventions without a pilot artifact; do not let stage excitement write canon or let segments air without a pre-registered expectation."
 }

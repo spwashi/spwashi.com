@@ -4,11 +4,14 @@
 
 #>planning_ecology
 #:convention #!agents
+#:operation #!contract
+#:fixity #!stable
 #:layer #!editor_inspectability
 
 @agents: ~"../../.agents/README.md"
 @plans: ~"../../.agents/plans/README.md"
 @agent_optimization: ~"../../.agents/plans/agent-optimization/PLAN.md"
+@markdown_spend: ~"../caches/agent-markdown-spend-2026-09.spw"
 @agentic_contracts: ~"../../.agents/plans/agentic-dev-contracts/PLAN.md"
 @plan_maintenance: ~"../../.agents/skills/spw-plan-maintenance/SKILL.md"
 @plan_maintenance_sweep_2026_06_19: ~"../../.agents/plans/archive/2026-06-19-plan-maintenance.md"
@@ -16,9 +19,9 @@
 @plan_maintenance_sweep_2026_06_21: ~"../../.agents/plans/archive/2026-06-21-planning-ecology-recursive-maintenance.md"
 @plan_maintenance_sweep_2026_06_30: ~"../../.agents/plans/archive/2026-06-30-plan-maintenance.md"
 @public_plans: ~"../../about/plans/index.html"
-@interaction_loop_contract: ~"../../.agents/plans/interaction-loop-contract/PLAN.md"
-@gesture_state_refinement: ~"../../.agents/plans/gesture-state-refinement/PLAN.md"
-@navigation_header_disclosure: ~"../../.agents/plans/navigation-header-disclosure/PLAN.md"
+@interaction_loop_contract: ~"../../.agents/plans/archive/interaction-loop-contract/PLAN.md"
+@gesture_state_refinement: ~"../../.agents/plans/archive/gesture-state-refinement/PLAN.md"
+@navigation_header_disclosure: ~"../../.agents/plans/archive/navigation-header-disclosure/PLAN.md"
 @floating_chrome_stack: ~"../../.agents/plans/floating-chrome-stack/FIX.md"
 @semantic_copy_depth: ~"../../.agents/plans/semantic-copy-depth/PLAN.md"
 @modular_experience_slices: ~"../../.agents/plans/modular-experience-slices/PLAN.md"
@@ -31,22 +34,29 @@
 @component_taxonomy: ~"./component-taxonomy.spw"
 @wip_notebook: ~"./wip-notebook.spw"
 @plan_directory_indexes: ~"../../scripts/maintain-plan-directory-indexes.mjs"
-@plan_wip_index_conventions: ~"../../.agents/plans/plan-wip-index-conventions/PLAN.md"
+@plan_wip_index_conventions: ~"../../.agents/plans/archive/plan-wip-index-conventions/PLAN.md"
 @plan_index: ~"./plan-index.spw"
 @plans_root: ~"../../.agents/plans/index.spw"
-@spw_language_v04_plan: ~"../../.agents/plans/spw-language-v04/PLAN.md"
-@spw_language_v04_plan_index: ~"../../.agents/plans/spw-language-v04/index.spw"
+@spw_inquiry_loop_plan: ~"../../.agents/plans/spw-inquiry-loop/PLAN.md"
+@spw_inquiry_loop_plan_index: ~"../../.agents/plans/spw-inquiry-loop/index.spw"
 @language_v04: ~"../language/v04/index.spw"
-@module_export_uniformity: ~"../../.agents/plans/module-export-uniformity/PLAN.md"
-@module_export_uniformity_index: ~"../../.agents/plans/module-export-uniformity/index.spw"
+@module_export_uniformity: ~"../../.agents/plans/archive/module-export-uniformity/PLAN.md"
+@module_export_uniformity_index: ~"../../.agents/plans/archive/module-export-uniformity/index.spw"
 @runtime_medium_ecology: ~"./runtime-medium-ecology.spw"
 @module_export_contract: ~"./module-export-contract.spw"
 @module_export_audit: ~"../audits/module-export-standalone-2026-07.spw"
 @runtime_module_medium: ~"../surfaces/runtime-module-medium.spw"
 @spw_architecture_ecology: ~"./spw-architecture-ecology.spw"
-@spw_architecture_ecology_plan: ~"../../.agents/plans/spw-architecture-ecology/PLAN.md"
+@spw_architecture_ecology_plan: ~"../../.agents/plans/archive/spw-architecture-ecology/PLAN.md"
 @agent_ecology: ~"./agent-ecology.spw"
+@copy_ecology: ~"./copy-ecology.spw"
+@region_component_ecology: ~"./region-component-ecology.spw"
+@language_ecology: ~"./language-ecology.spw"
+@interaction_ecology: ~"./interaction-ecology.spw"
+@capture_ecology: ~"./capture-ecology.spw"
+@owner_registry: ~"./owner-registry.spw"
 @plan_ecology_semantics_audit: ~"../audits/plan-ecology-semantics-2026-07.spw"
+@plan_spw_tree_2026_09: ~"../audits/plan-spw-tree-2026-09.spw"
 @commit_history_deep: ~"../audits/commit-history-deep-2026-07/index.spw"
 @commit_skill_induction: ~"../audits/commit-skill-induction-2026-07/index.spw"
 @appendices_index: ~"../audits/appendices/index.spw"
@@ -54,10 +64,23 @@
 @metaphor_primitive_research: ~"../audits/metaphor-primitive-research-branching-2026-07.spw"
 @plan_maintenance_sweep_2026_07_12: ~"../../.agents/plans/archive/2026-07-12-plan-ecology-semantics-architecture.md"
 
+ecologies: .{
+ note = `Coordinator routing per spw-architecture-ecology.spw#ecology_coordinators. Sequencing stays on owner plans; do not add satellite PLAN.md paths here.`
+ copy = @copy_ecology
+ region_component = @region_component_ecology
+ language = @language_ecology
+ interaction = @interaction_ecology
+ capture = @capture_ecology
+ agent = @agent_ecology
+ architecture = @spw_architecture_ecology
+ owners = @owner_registry
+}[reg=facet]
+
 dispatch: .{
  agents = @agents
  plans = @plans
  agent_optimization = @agent_optimization
+ markdown_spend = @markdown_spend
  agent_contracts = @agentic_contracts
  plan_maintenance = @plan_maintenance
  plan_maintenance_sweep_2026_06_19 = @plan_maintenance_sweep_2026_06_19
@@ -83,8 +106,8 @@ dispatch: .{
  plan_wip_index_conventions = @plan_wip_index_conventions
  plan_index = @plan_index
  plans_root = @plans_root
- spw_language_v04_plan = @spw_language_v04_plan
- spw_language_v04_plan_index = @spw_language_v04_plan_index
+ spw_inquiry_loop_plan = @spw_inquiry_loop_plan
+ spw_inquiry_loop_plan_index = @spw_inquiry_loop_plan_index
  language_v04 = @language_v04
  module_export_uniformity = @module_export_uniformity
  module_export_uniformity_index = @module_export_uniformity_index
@@ -96,6 +119,7 @@ dispatch: .{
  spw_architecture_ecology_plan = @spw_architecture_ecology_plan
  agent_ecology = @agent_ecology
  plan_ecology_semantics_audit = @plan_ecology_semantics_audit
+ plan_spw_tree_2026_09 = @plan_spw_tree_2026_09
  commit_history_deep = @commit_history_deep
  commit_skill_induction = @commit_skill_induction
  appendices_index = @appendices_index
@@ -170,13 +194,14 @@ archive_policy: .{
     `model-guided-refinement` = #[@vocabulary_metaphor_synthesis, `model-guided-refinement.spw`][reg=set]
     `spw-architecture-ecology` = #[@plan_ecology_semantics_audit, @spw_architecture_ecology][reg=set]
     `agent-optimization` = #[@commit_skill_induction, @plan_ecology_semantics_audit][reg=set]
-    `language-reclustering` = #[`language-census.spw`, `spw-language-v04`][reg=set]
+    `language-reclustering` = #[`language-census.spw`, `spw-inquiry-loop`][reg=set]
     `copy-localization` = #[@vocabulary_metaphor_synthesis, @appendices_index][reg=set]
   }[reg=facet]
 }
 
 tree_optimization: .{
-  observation = `As of 2026-07-12: 183 active top-level folders, 174 PLAN.md, 187 index.spw, 13 FIX.md; virtual buckets add completed_reference for landed work retained in place.`
+  observation = `As of 2026-09-07: 214 live plan dirs, 201 PLAN.md, 196 index.spw, 14 FIX.md, 117 conventions, 344 site .spw files. 2026-07-12: 183/174/187/13. Current census: @plan_spw_tree_2026_09.`
+  latest_census = @plan_spw_tree_2026_09
   latest_archive = @plan_maintenance_sweep_2026_07_12
   prior_archive = @plan_maintenance_sweep_2026_06_30
   virtual_buckets = `Canonical tracks, semantic rails, CSS/layout/interaction, runtime/JS/validation, media/image/sensory, public route/proof/genre, fix queue, active backlog, completed_reference, archive, templates/tooling.`

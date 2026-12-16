@@ -4,6 +4,8 @@ import { initRpgCharacterLab } from '/public/js/modules/rpg-wednesday/character-
 import { RPG_WORKBENCH_COPY, notifyRpgStateChange, workbenchLegendHtml } from '/public/js/modules/rpg-wednesday/contract.js';
 import { ensureRpgCuratorWidget } from '/public/js/modules/rpg-wednesday/curate.js';
 import { initRpgLanguageEvolution } from '/public/js/modules/rpg-wednesday/language-evolution.js';
+import { initNameCadence } from '/public/js/modules/rpg-wednesday/name-cadence.js';
+import { initMoraleCloses } from '/public/js/modules/rpg-wednesday/morale-closes.js';
 import { initRpgWorldLab } from '/public/js/modules/rpg-wednesday/world-lab.js';
 import {
     createElement,
@@ -11,6 +13,7 @@ import {
     createFrameHeading,
     createShortcutToken
 } from '/public/js/modules/rpg-wednesday/dom.js';
+import { createClockFace, gatherTableForce, mountTablePhysics } from '/public/js/modules/rpg-wednesday/table-play.js';
 import {
     RPG_SHORTCUT_ACTIONS,
     RPG_SHORTCUT_SECTIONS,
@@ -20,7 +23,6 @@ import {
     CLOCK_SEGMENT_OPTIONS,
     DASH_VALUE,
     RPG_ROUTE_RE,
-    buildClockText,
     buildSessionBrief,
     clearStateAssetImages,
     cloneDefaultState,
@@ -60,7 +62,7 @@ const buildRpgModeDescriptor = () => {
         return {
             pill: 'cast memory',
             title: 'RPG Mode',
-            note: 'Cast is the collective register. Use the separate character-development page for one-person iteration, then move stable versions here once the canon is ready to keep.'
+            note: 'Try a voice in character development. If someone at the table asks to hear it again, give the speaker a place in the cast.'
         };
     }
 
@@ -76,7 +78,7 @@ const buildRpgModeDescriptor = () => {
         return {
             pill: 'world register',
             title: 'RPG Mode',
-            note: 'Keep setting notes downstream of play. Log the event, update the character card if it changed, then let lore settle into the world register.'
+            note: 'Write down what happened. If it changes what the next visitor can do, keep the rule here.'
         };
     }
 
@@ -109,7 +111,8 @@ const ensureRpgModeWidget = () => {
     const article = document.querySelector('main article');
     if (!article) return;
 
-    const hero = article.querySelector('.site-hero');
+    // Keep the authored opening above the two tools, including on register pages.
+    const hero = article.querySelector(':scope > .site-hero, :scope > [data-spw-region-role="entry-spine"]');
     const descriptor = buildRpgModeDescriptor();
     const hasLocalKit = Boolean(document.querySelector('[data-rpg-gameplay-kit], #local-gameplay-kit'));
     const actions = createElement('div', {
@@ -118,34 +121,34 @@ const ensureRpgModeWidget = () => {
         'aria-label': 'RPG mode actions'
     }, [
         createElement('a', {
-            className: 'operator-chip',
+            className: 'spw-chip',
             href: '/play/rpg-wednesday/character/',
             text: '@ character development'
         }),
         createElement('a', {
-            className: 'operator-chip',
+            className: 'spw-chip',
             href: '/play/rpg-wednesday/cast/',
             text: '~ cast register'
         }),
         createElement('a', {
-            className: 'operator-chip',
+            className: 'spw-chip',
             href: '/tools/character-sheet/',
             text: '^ translation sheet'
         }),
         createElement('a', {
-            className: 'operator-chip',
+            className: 'spw-chip',
             href: hasLocalKit ? '#local-gameplay-kit' : '/play/rpg-wednesday/sessions/',
             text: hasLocalKit ? '@ local kit' : '@ session log'
         }),
         createElement('a', {
-            className: 'operator-chip',
+            className: 'spw-chip',
             href: '/topics/',
             text: '? topics atlas'
         })
     ]);
 
     const widget = createElement('aside', {
-        className: 'site-frame rpg-mode-widget',
+        className: 'spw-frame rpg-mode-widget',
         'data-rpg-mode-widget': 'true',
         'data-spw-kind': 'frame',
         'data-spw-role': 'guidance',
@@ -170,7 +173,7 @@ const ensureRpgModeWidget = () => {
                 createElement('p', { text: descriptor.note }),
                 createElement('p', {
                     className: 'frame-note',
-                    text: 'Use the builder when a sheet changes. Use sessions for dated truth. Use cast once a character has enough recurrence to deserve memory.'
+                    text: 'Update a sheet in the builder. Link each change to the session where it happened.'
                 })
             ]),
             actions
@@ -341,6 +344,10 @@ export const initRpgWednesday = () => {
     if (curator) controllers.push(curator);
     const evidenceCards = initEvidenceProtocolCards();
     if (evidenceCards) controllers.push(evidenceCards);
+    const nameCadence = initNameCadence(document);
+    if (nameCadence) controllers.push(nameCadence);
+    const moraleCloses = initMoraleCloses(document, { emit: emitSpwAction });
+    if (moraleCloses) controllers.push(moraleCloses);
 
     const characterSection = document.querySelector('[data-rpg-character-lab]');
     if (characterSection instanceof HTMLElement && characterSection.dataset.rpgHydrated !== 'true') {
@@ -373,8 +380,9 @@ export const initRpgWednesday = () => {
 
     const storage = createStorage();
     let state = storage.read();
+    let physicsApi = null;
 
-    section.className = 'site-frame rpg-gameplay-kit rpg-workbench rpg-workbench--kit';
+    section.className = 'spw-frame rpg-gameplay-kit rpg-workbench rpg-workbench--kit';
     section.id = 'local-gameplay-kit';
     section.dataset.rpgGameplayKit = 'true';
     section.dataset.rpgHydrated = 'true';
@@ -406,16 +414,17 @@ export const initRpgWednesday = () => {
         className: 'rpg-gameplay-jumpbar',
         'aria-label': 'Local gameplay kit sections'
     }, [
-        createElement('a', { className: 'operator-chip', href: '#rpg-kit-scene', text: '@ scene' }),
-        createElement('a', { className: 'operator-chip', href: '#rpg-kit-initiative', text: '@ initiative' }),
-        createElement('a', { className: 'operator-chip', href: '#rpg-kit-clocks', text: '@ clocks' }),
-        createElement('a', { className: 'operator-chip', href: '#rpg-kit-assets', text: '@ assets' }),
-        createElement('a', { className: 'operator-chip', href: '#rpg-kit-notes', text: '~ notes' }),
-        createElement('a', { className: 'operator-chip', href: '#rpg-kit-brief', text: '~ brief' }),
-        createElement('a', { className: 'operator-chip', href: '#rpgw-state-curator', text: '~ curator' }),
-        createElement('a', { className: 'operator-chip', href: '/play/rpg-wednesday/#language-evolution', text: '~ language' }),
-        createElement('a', { className: 'operator-chip', href: '/play/rpg-wednesday/character/#character-development', text: '@ character' }),
-        createElement('a', { className: 'operator-chip', href: '/play/rpg-wednesday/world/#world-slots', text: '^ world' })
+        createElement('a', { className: 'spw-chip', href: '#rpg-kit-scene', text: '@ scene' }),
+        createElement('a', { className: 'spw-chip', href: '#rpg-kit-initiative', text: '@ initiative' }),
+        createElement('a', { className: 'spw-chip', href: '#rpg-kit-clocks', text: '@ clocks' }),
+        createElement('a', { className: 'spw-chip', href: '#rpg-kit-physics', text: '@ physics' }),
+        createElement('a', { className: 'spw-chip', href: '#rpg-kit-assets', text: '@ assets' }),
+        createElement('a', { className: 'spw-chip', href: '#rpg-kit-notes', text: '~ notes' }),
+        createElement('a', { className: 'spw-chip', href: '#rpg-kit-brief', text: '~ brief' }),
+        createElement('a', { className: 'spw-chip', href: '#rpgw-state-curator', text: '~ curator' }),
+        createElement('a', { className: 'spw-chip', href: '/play/rpg-wednesday/#language-evolution', text: '~ language' }),
+        createElement('a', { className: 'spw-chip', href: '/play/rpg-wednesday/character/#character-development', text: '@ character' }),
+        createElement('a', { className: 'spw-chip', href: '/play/rpg-wednesday/world/#world-slots', text: '^ world' })
     ]);
 
     const shortcutGroups = createElement('div', {
@@ -657,7 +666,7 @@ export const initRpgWednesday = () => {
                 placeholder: 'HP, condition, intent'
             });
             const remove = createElement('button', {
-                className: 'operator-chip',
+                className: 'spw-chip',
                 type: 'button',
                 text: 'remove'
             });
@@ -733,36 +742,21 @@ export const initRpgWednesday = () => {
                 }));
             }
 
-            const meter = createElement('progress', {
-                max: clock.segments,
-                value: clock.progress,
-                text: buildClockText(clock)
-            });
-            const text = createElement('span', {
-                className: 'rpg-gameplay-clock-text',
-                text: buildClockText(clock)
-            });
-            const decrement = createElement('button', {
-                className: 'operator-chip',
-                type: 'button',
-                text: '-'
-            });
-            const increment = createElement('button', {
-                className: 'operator-chip',
-                type: 'button',
-                text: '+'
-            });
             const remove = createElement('button', {
-                className: 'operator-chip',
+                className: 'spw-chip',
                 type: 'button',
                 text: 'remove'
             });
-
-            const syncClockDisplay = () => {
-                meter.max = clock.segments;
-                meter.value = clock.progress;
-                text.textContent = buildClockText(clock);
-            };
+            const gatherClock = createElement('button', {
+                className: 'spw-chip',
+                type: 'button',
+                text: '~ gather'
+            });
+            const face = createClockFace(clock, (next) => {
+                clock.progress = Math.max(0, Math.min(clock.segments, next));
+                save('filled gameplay clock');
+                renderClocks();
+            });
 
             name.addEventListener('input', () => {
                 clock.name = name.value;
@@ -771,18 +765,17 @@ export const initRpgWednesday = () => {
             segments.addEventListener('change', () => {
                 clock.segments = Number(segments.value);
                 clock.progress = Math.min(clock.progress, clock.segments);
-                syncClockDisplay();
                 save('updated gameplay clock segments');
+                renderClocks();
             });
-            decrement.addEventListener('click', () => {
-                clock.progress = Math.max(0, clock.progress - 1);
-                syncClockDisplay();
-                save('decremented gameplay clock');
-            });
-            increment.addEventListener('click', () => {
-                clock.progress = Math.min(clock.segments, clock.progress + 1);
-                syncClockDisplay();
-                save('incremented gameplay clock');
+            gatherClock.addEventListener('click', () => {
+                const name = clock.name.trim() || 'clock';
+                const expression = gatherTableForce({
+                    expression: `clock[table]{${name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'clock'}.${clock.progress}.${clock.segments}}`,
+                    label: `${name} ${clock.progress}/${clock.segments}`,
+                    kind: 'clock',
+                });
+                setTransientStatus(`gathered ${expression}`);
             });
             remove.addEventListener('click', () => {
                 state.clocks = state.clocks.filter((item) => item.id !== clock.id);
@@ -790,7 +783,7 @@ export const initRpgWednesday = () => {
                 renderClocks();
             });
 
-            row.append(name, segments, meter, text, decrement, increment, remove);
+            row.append(name, segments, face, gatherClock, remove);
             clocksList.appendChild(row);
         });
     };
@@ -839,21 +832,21 @@ export const initRpgWednesday = () => {
     });
 
     const addActorButton = createElement('button', {
-        className: 'operator-chip',
+        className: 'spw-chip',
         type: 'button',
         text: '@ add actor'
     });
     addActorButton.addEventListener('click', addActor);
 
     const nextTurnButton = createElement('button', {
-        className: 'operator-chip',
+        className: 'spw-chip',
         type: 'button',
         text: '@ next turn'
     });
     nextTurnButton.addEventListener('click', nextTurn);
 
     const initiativePanel = createElement('div', {
-        className: 'frame-panel rpg-gameplay-panel rpg-gameplay-panel--initiative',
+        className: 'spw-panel rpg-gameplay-panel rpg-gameplay-panel--initiative',
         id: 'rpg-kit-initiative',
         'data-spw-feature': 'rpg-kit-initiative'
     }, [
@@ -866,14 +859,14 @@ export const initRpgWednesday = () => {
     ]);
 
     const addClockButton = createElement('button', {
-        className: 'operator-chip',
+        className: 'spw-chip',
         type: 'button',
         text: '@ add clock'
     });
     addClockButton.addEventListener('click', addClock);
 
     const clocksPanel = createElement('div', {
-        className: 'frame-panel rpg-gameplay-panel rpg-gameplay-panel--clocks',
+        className: 'spw-panel rpg-gameplay-panel rpg-gameplay-panel--clocks',
         id: 'rpg-kit-clocks',
         'data-spw-feature': 'rpg-kit-clocks'
     }, [
@@ -885,7 +878,7 @@ export const initRpgWednesday = () => {
     ]);
 
     const scenePanel = createElement('div', {
-        className: 'frame-panel rpg-gameplay-panel rpg-gameplay-panel--scene',
+        className: 'spw-panel rpg-gameplay-panel rpg-gameplay-panel--scene',
         id: 'rpg-kit-scene',
         'data-spw-feature': 'rpg-kit-scene'
     }, [
@@ -898,7 +891,7 @@ export const initRpgWednesday = () => {
     ]);
 
     const notesPanel = createElement('div', {
-        className: 'frame-panel rpg-gameplay-panel rpg-gameplay-panel--notes',
+        className: 'spw-panel rpg-gameplay-panel rpg-gameplay-panel--notes',
         id: 'rpg-kit-notes',
         'data-spw-feature': 'rpg-kit-notes'
     }, [
@@ -912,25 +905,25 @@ export const initRpgWednesday = () => {
             'aria-label': 'Promote scratch notes'
         }, [
             createElement('button', {
-                className: 'operator-chip',
+                className: 'spw-chip',
                 type: 'button',
                 text: '~ to beat',
                 onclick: () => appendScratchToLane(characterBeatInput, 'character beat')
             }),
             createElement('button', {
-                className: 'operator-chip',
+                className: 'spw-chip',
                 type: 'button',
                 text: '^ to canon',
                 onclick: () => appendScratchToLane(canonCandidatesInput, 'canon candidates')
             }),
             createElement('button', {
-                className: 'operator-chip',
+                className: 'spw-chip',
                 type: 'button',
                 text: '@ to recap',
                 onclick: () => appendScratchToLane(seedsInput, 'recap seeds')
             }),
             createElement('button', {
-                className: 'operator-chip',
+                className: 'spw-chip',
                 type: 'button',
                 text: '~ to fabric',
                 onclick: () => appendScratchToLane(nameFabricInput, 'name fabric')
@@ -953,7 +946,7 @@ export const initRpgWednesday = () => {
     });
 
     const copyBriefButton = createElement('button', {
-        className: 'operator-chip',
+        className: 'spw-chip',
         type: 'button',
         text: '~ copy brief'
     });
@@ -977,7 +970,7 @@ export const initRpgWednesday = () => {
     });
 
     const briefPanel = createElement('div', {
-        className: 'frame-panel rpg-gameplay-panel rpg-gameplay-panel--brief',
+        className: 'spw-panel rpg-gameplay-panel rpg-gameplay-panel--brief',
         id: 'rpg-kit-brief',
         'data-spw-feature': 'rpg-kit-brief'
     }, [
@@ -990,12 +983,12 @@ export const initRpgWednesday = () => {
         createElement('div', { className: 'rpg-gameplay-actions' }, [
             copyBriefButton,
             createElement('a', {
-                className: 'operator-chip',
+                className: 'spw-chip',
                 href: '#rpgw-state-curator',
                 text: '~ open curator'
             }),
             createElement('a', {
-                className: 'operator-chip',
+                className: 'spw-chip',
                 href: '/play/rpg-wednesday/#rpgw-promotion-ladder',
                 text: '? promotion ladder'
             })
@@ -1003,7 +996,7 @@ export const initRpgWednesday = () => {
     ]);
 
     const exportButton = createElement('button', {
-        className: 'operator-chip',
+        className: 'spw-chip',
         type: 'button',
         text: '~ export'
     });
@@ -1014,11 +1007,11 @@ export const initRpgWednesday = () => {
         id: 'rpg-gameplay-import'
     });
     const importLabel = createElement('label', {
-        className: 'operator-chip rpg-gameplay-import-label',
+        className: 'spw-chip rpg-gameplay-import-label',
         text: '~ import'
     }, [importInput]);
     const clearButton = createElement('button', {
-        className: 'operator-chip',
+        className: 'spw-chip',
         type: 'button',
         text: '! clear local'
     });
@@ -1053,6 +1046,7 @@ export const initRpgWednesday = () => {
         canonCandidatesInput.value = state.canonCandidates;
         seedsInput.value = state.seeds;
         nameFabricInput.value = state.nameFabric;
+        physicsApi?.setValue(state.script || '');
         save('imported local gameplay state');
         renderInitiative();
         renderClocks();
@@ -1077,6 +1071,7 @@ export const initRpgWednesday = () => {
         canonCandidatesInput.value = '';
         seedsInput.value = '';
         nameFabricInput.value = '';
+        physicsApi?.setValue('');
         renderInitiative();
         renderClocks();
         assetAtlas.resetComposer();
@@ -1084,6 +1079,29 @@ export const initRpgWednesday = () => {
         refreshDerivedSurfaces();
         setTransientStatus('local gameplay state cleared');
         emitSpwAction('!local_gameplay.clear', 'cleared local gameplay state');
+    });
+
+    physicsApi = mountTablePhysics({
+        getScript: () => state.script || '',
+        setScript: (value) => {
+            state.script = value;
+            debouncedTextSave();
+        },
+        onApplyClock: ({ name, segments, usedFallback }) => {
+            const clock = {
+                id: makeId(),
+                name,
+                segments,
+                progress: 0,
+            };
+            state.clocks.push(clock);
+            save(usedFallback ? 'clock used the 4-segment fallback' : 'clock took its size from the script');
+            renderClocks();
+            setTransientStatus(usedFallback
+                ? 'No parts in the script, so the clock has 4 segments'
+                : `${name} clock has ${segments} segments`);
+        },
+        onStatus: setTransientStatus,
     });
 
     const controls = createElement('div', { className: 'rpg-gameplay-actions rpg-gameplay-actions--footer' }, [
@@ -1103,6 +1121,7 @@ export const initRpgWednesday = () => {
             scenePanel,
             initiativePanel,
             clocksPanel,
+            physicsApi.panel,
             assetAtlas.panel,
             notesPanel,
             briefPanel

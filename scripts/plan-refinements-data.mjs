@@ -40,7 +40,7 @@ export const PLAN_REFINEMENTS = {
     },
     refinement: {
       tone: 'Honest meta-work — celebrate inspectability wins, name inflation costs.',
-      accuracy: 'The 2026-07-12 manual sweep reviewed all 279 plan .spw files and found owner overlap, stale WIP state, and generated conceptual filler.',
+      accuracy: '2026-09-09 recensus: 195 live PLAN.md vs 11 archived — still inverted. Do not generate indexes to record the count.',
       direction: 'Consolidate from the reviewed keep/merge/rework/archive decisions; do not run another mass index expansion.',
       inspiration: 'The next agent session should cost less discovery than the last.',
       alignment: 'commit-skill-induction audit, agentic-dev-contracts, spw-plan-maintenance skill',
@@ -78,7 +78,7 @@ export const PLAN_REFINEMENTS = {
     conceptual: {
       thesis: 'One-session kernels pair disciplines without broad rewrites — one focus, one pair, one output, one validation.',
       concepts: ['daily-kernel', 'discipline-pair', 'brand-physics', 'semantic-operation', 'validation-path'],
-      surfaces: ['.spw/conventions/daily-kernel.spw', '.agents/plans/daily-kernel-development/'],
+      surfaces: ['.spw/conventions/daily-kernel.spw', '.agents/plans/archive/daily-kernel-development/'],
     },
     refinement: {
       tone: 'Workshop schedule — concrete enough to start today.',
@@ -116,18 +116,18 @@ export const PLAN_REFINEMENTS = {
       alignment: 'vocabulary-metaphor-growth-synthesis, component-region-personality',
     },
   },
-  'spw-language-v04': {
+  'spw-inquiry-loop': {
     conceptual: {
-      thesis: 'Land Spw language v04 pillars (profiles, validator, claims) as inspectable upstream-aligned grammar.',
-      concepts: ['v04-pillar', 'claim-chain', 'profile-validator', 'operator-grammar', 'worktree-merge'],
-      surfaces: ['.spw/language/v04/', 'npm run ecology:language'],
+      thesis: 'Close the loop from question to probe to answer to receipt, keep a ledger of the capabilities it runs on, and let a plan see when a concept it cites has moved.',
+      concepts: ['inquiry-loop', 'probe-receipt', 'capability-contract', 'cross-plan-reference', 'operator-grammar'],
+      surfaces: ['scripts/wonder.mjs', 'scripts/plan-twinkle.mjs', '.spw/reviews/upstream-workbench-recommendations/capabilities.spw', '.spw/language/v04/roadmap.spw'],
     },
     refinement: {
-      tone: 'Grammar documentation — precise, version-aware.',
-      accuracy: 'v04 worktree merged; pillar coverage and validator strictness still tending.',
-      direction: 'Close one pillar gap with ecology:language green before new operators.',
+      tone: 'Grammar and evidence — precise, dated, receipt first.',
+      accuracy: 'The pillars are history; probes run read-only with receipts; one wonder is answered, by the creator.',
+      direction: 'Answer what a run settles before adding marks; then tend the plans plans:twinkle lights.',
       inspiration: 'Language disputes resolve through codex, not ad hoc renames.',
-      alignment: 'language-reclustering, spw-metaphysical-language, language-census audit',
+      alignment: 'spw-metaphysical-language, ecosystem-architecture, agent-optimization',
     },
   },
   'component-region-personality': {
@@ -162,14 +162,14 @@ export const PLAN_REFINEMENTS = {
     conceptual: {
       thesis: 'Census-driven attribute/event lexicon clusters with trace coverage and event-grammar boundaries.',
       concepts: ['attribute-cluster', 'event-grammar', 'trace-coverage', 'nutritious-architecture', 'census-driven'],
-      surfaces: ['.spw/audits/language-census.spw', 'public/js/runtime/module-catalog.js'],
+      surfaces: ['.spw/audits/language-census.spw', 'public/js/runtime/catalog/index.js'],
     },
     refinement: {
       tone: 'Taxonomist — rename only with echo-vs-homonym verdict.',
       accuracy: '1200+ attrs cataloged; consolidation waves are selective, not wholesale.',
       direction: 'One cluster alignment pass with homonym-renaming gate before new data-spw families.',
       inspiration: 'Vocabulary should feel nutritious, not noisy.',
-      alignment: 'homonym-renaming, spw-language-v04, javascript-module-census',
+      alignment: 'homonym-renaming, spw-inquiry-loop, javascript-module-census',
     },
   },
   'spw-metaphysical-language': {
@@ -183,7 +183,7 @@ export const PLAN_REFINEMENTS = {
       accuracy: 'Codex shell tending; full industry integration briefs are aspirational.',
       direction: 'Extend drift ledger with one resolved dispute from recent commits.',
       inspiration: 'Language is a craft material, not a config file.',
-      alignment: 'spw-language-v04, appendices computer-science + manufacturing history',
+      alignment: 'spw-inquiry-loop, appendices computer-science + manufacturing history',
     },
   },
   'chrome-navigation-wonder': {
@@ -194,17 +194,47 @@ export const PLAN_REFINEMENTS = {
     },
     refinement: {
       tone: 'Inviting wayfinding — curiosity without chrome sprawl.',
-      accuracy: 'Section handle and resonance landed; full scientifically-social taxonomy is long-horizon.',
-      direction: 'One mobile chrome polish pass on header + handle before new menu experiments.',
+      accuracy: 'Hamburger on coarse/pocket landed. CSS/JS share DRAWER_MENU_QUERY. Closed-toggle swipe cycles rooms. Open-drawer swipe is unpaid and must stay unpaid until priming names next verbs.',
+      direction: 'Hold the shared drawer query. Do not invent a fourth swipe engine on the open drawer.',
       inspiration: 'Navigation should feel like entering a workshop, not a settings panel.',
-      alignment: 'relational-attention-media, space-menu-arcs-electrical, metaphor-primitive-research',
+      alignment: 'navigation-header-disclosure, interaction-microstates expected_behavior, touch-gesture-contracts f14',
+    },
+  },
+  'navigation-header-disclosure': {
+    goal: 'Reduce header overload. Coarse/pocket disclosure is a glyph hamburger. Labeled Routes is inline-mode copy on a hover/fine pointer.',
+    conceptual: {
+      thesis: 'Coarse/pocket hamburger; Routes chip only as inline-mode copy.',
+      concepts: ['hamburger', 'disclosure', 'overlay', 'drawer-menu', 'inline-routes'],
+      surfaces: ['scripts/template.mjs', 'public/css/shell/chrome/navigation.css', 'public/js/runtime/shell/shell-disclosure.js'],
+    },
+    refinement: {
+      tone: 'Pocket-first chrome — glyph when a finger is on the page.',
+      accuracy: 'Hamburger landed b893cec3. CSS and JS share DRAWER_MENU_QUERY so the strip and the toggle cannot dual-paint.',
+      direction: 'Keep hamburger/CSS/JS query one string. Do not re-label Routes as primary on coarse.',
+      inspiration: 'A finger gets a drawer, not a ribbon.',
+      alignment: 'chrome-navigation-wonder, interaction-microstates expected_behavior, gesture-state-refinement',
+    },
+  },
+  'gesture-state-refinement': {
+    goal: 'Make shared gesture behavior calmer on mobile: leaf controls stay themselves; prime names the next reachable verb.',
+    conceptual: {
+      thesis: 'Gesture hosts must not claim leaf controls. A prime names the next verb, not just a glow.',
+      concepts: ['leaf-control', 'prime-telegraph', 'brace', 'region-menu', 'lens-mode'],
+      surfaces: ['public/js/kernel/dom-contracts.js', 'public/js/runtime/interaction/brace-gestures.js', 'public/js/runtime/regions/region-menu.js', 'public/js/semantic/image-interaction.js'],
+    },
+    refinement: {
+      tone: 'Do this / expect this — not a fourth gesture ladder.',
+      accuracy: 'isLensModeControl skips brace/hold/double-tap on mode-switch. Image prime names swipe and hold. Settings copy still unpaid.',
+      direction: 'Keep leaf-control skips in one helper. Do not teach swipe on tab strips.',
+      inspiration: 'A tap should teach what can follow.',
+      alignment: 'touch-gesture-contracts f13/f14, interaction-microstates expected_behavior',
     },
   },
   'spellcraft-authoring': {
     conceptual: {
       thesis: 'Spells are writable programs — select, style, cast, decompose — workshop bench not ledger.',
       concepts: ['cauldron', 'spellbook', 'decompose', 'op-disposition', 'checkpoint'],
-      surfaces: ['public/js/interface/cauldron/', 'public/js/runtime/spells.js', 'play/ spell routes'],
+      surfaces: ['public/js/interface/cauldron/', 'public/js/runtime/memory/spells.js', 'play/ spell routes'],
     },
     refinement: {
       tone: 'Workshop delight — legible verbs, camera-ready demos.',
@@ -232,28 +262,62 @@ export const PLAN_REFINEMENTS = {
     conceptual: {
       thesis: 'Staged loading with observability — shrink serial work and IMMEDIATE width without losing inspectability.',
       concepts: ['MOUNT_WHEN', 'cache-stratum', 'bootstrap-budget', 'module-catalog', 'warm-return'],
-      surfaces: ['public/js/runtime/module-catalog.js', 'public/js/kernel/', 'npm run check:runtime'],
+      surfaces: ['public/js/runtime/catalog/index.js', 'public/js/kernel/', 'npm run check:runtime'],
     },
     refinement: {
       tone: 'Performance engineer who keeps the console — measure before claiming.',
-      accuracy: 'Kernel extraction and batching wins landed; IMMEDIATE count still high per skill-induction.',
-      direction: 'Default new modules VISIBLE/IDLE unless justified; profile one cold route.',
+      accuracy: 'Kernel extraction and batching wins landed; IMMEDIATE count still high per skill-induction. CSS flourish now idle-loads beside JS idle mounts.',
+      direction: 'Default new modules VISIBLE/IDLE unless justified; profile one cold route. Do not reorder @layer to win a JS demotion.',
       inspiration: 'Fast return visits should feel remembered, not re-downloaded.',
-      alignment: 'agentic-dev-contracts, javascript-module-census, commit-skill-induction',
+      alignment: 'public-entrance-runtime-payload, core-css-spend-cut, agentic-dev-contracts',
     },
   },
   'css-architecture-readability': {
     conceptual: {
-      thesis: 'CSS files are instructional artifacts — scope, owner, debug hooks before rules.',
-      concepts: ['layer-order', 'debug-owner', 'literate-css', 'resonant-pause', 'ux-traceability'],
-      surfaces: ['public/css/', 'AGENTS.md CSS layer table', '.spw/conventions/css-instruction.spw'],
+      thesis: 'CSS files are instructional artifacts — scope, owner, debug hooks before rules. Cascade is priority; delivery is a request schedule; kinship is the combinators.',
+      concepts: ['layer-order', 'debug-owner', 'literate-css', 'cascade-vs-delivery', 'combinator-kinship', 'ux-traceability'],
+      surfaces: ['public/css/', 'AGENTS.md CSS layer table', '.spw/conventions/css-instruction.spw', '.spw/conventions/stylesheet-ecology.spw'],
     },
     refinement: {
       tone: 'Teacher at the whiteboard — name why a rule lives where it does.',
-      accuracy: 'Layered tree and bundles landed; per-file instructional headers are uneven.',
-      direction: 'Add debug-owner + scope header to one high-churn route CSS file as template.',
+      accuracy: 'Layered tree and scoped bundles landed. Flourish spend now idle-loads; @layer is named as cascade, not load.',
+      direction: 'When touching ornament or wonder, make child and sibling combinators the readable sentence. Evict metaphysical-paper only if first paint still holds.',
       inspiration: 'Future editors read CSS as curriculum, not archaeology.',
-      alignment: 'canonical track — start here for CSS ambiguity',
+      alignment: 'canonical CSS rail — core-css-spend-cut, stylesheet-ecology, css-instruction',
+    },
+  },
+  'css-state-legibility': {
+    conceptual: {
+      thesis: 'Shared layers own idle, hover, focus, and pressed. Route layers provide palette. Kinship is the combinator.',
+      concepts: ['state-contract', 'aria-pressed', 'handle-ownership', 'combinator-kinship'],
+      surfaces: ['public/css/handles/', 'public/css/shell/', 'public/css/routes/surfaces/'],
+    },
+    refinement: {
+      tone: 'State as readable sentence — who is idle, who is pressed, who is kin.',
+      accuracy: 'The contract is live; listed filenames in PLAN.md are historical (spw-handles.css era).',
+      direction: 'Project one handle state through current handles/ + ARIA before adding route overrides.',
+      inspiration: 'A stylesheet should explain where a button’s pressed look comes from.',
+      alignment: 'css-architecture-readability, semantic-classname-layers, core-css-spend-cut',
+    },
+  },
+  'core-css-spend-cut': {
+    conceptual: {
+      thesis: 'First paint ships structure. Atmosphere idle-loads in the same cascade layers. Selectors name kinship; @layer does not schedule requests.',
+      concepts: ['flourish-defaults', 'flourish-pack', 'late-restyle', 'cascade-vs-delivery', 'combinator-kinship'],
+      surfaces: [
+        'public/css/tokens/flourish-defaults.css',
+        'public/css/effects/flourish-pack.css',
+        'public/js/kernel/deferred-styles.js',
+        '.spw/conventions/css-instruction.spw',
+        '.spw/conventions/stylesheet-ecology.spw',
+      ],
+    },
+    refinement: {
+      tone: 'Mechanic, not showrunner — name what arrives and which combinators may speak.',
+      accuracy: 'First cut landed. Core 1779 to 1623 KiB. Grain, cinematic, wonder, and ornament idle-load. Inspect overlays left runtime-states.',
+      direction: 'Evict metaphysical-paper.css if first paint still holds. Combinator literature is practice, not a new plan.',
+      inspiration: 'A visitor never watches the page shove what they already read; a reader hears kinship in the selectors.',
+      alignment: 'css-architecture-readability, public-entrance-runtime-payload, stylesheet-ecology, css-instruction',
     },
   },
   'color-motion': {
@@ -264,10 +328,10 @@ export const PLAN_REFINEMENTS = {
     },
     refinement: {
       tone: 'Motion designer restraint — feel intent, not spectacle.',
-      accuracy: 'Tokens and wonder memory exist; full personality audit checklist is open.',
-      direction: 'Audit one operator family timing end-to-end before new animation surfaces.',
+      accuracy: 'Tokens and wonder memory exist; wonder and ornament now idle-load. Full personality audit checklist is open.',
+      direction: 'Audit one operator family timing end-to-end on a surface that already holds. Motion spend that can arrive late belongs in flourish delivery.',
       inspiration: 'Operators should feel like instruments with temperament.',
-      alignment: 'relational-attention-media, settings-theme-packs',
+      alignment: 'core-css-spend-cut, css-architecture-readability, relational-attention-media',
     },
   },
   'midjourney-design-concepts': {

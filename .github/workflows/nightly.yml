@@ -1,0 +1,385 @@
+name: Drift notice
+
+# Deploy publishes dist/ after check:local on a clean checkout. This workflow
+# is the notice for everything that check does not cover and that should not
+# stop Pages. Each job writes a short receipt. The last job assembles
+# notice.json: smoke reasons, the plan index, citation verdicts, high
+# advisories, the day's subjects, and the pocket attention receipt.
+# The receipt is about-opening plus the roster slot's still and state. The
+# roster walks one non-home still a slot, and slots 7, 14, 21, and 28 also keep
+# that week's climate still. Home stays out. The ledger keeps the last slot a
+# scheduled run finished and every run takes the slot after it, so a run that
+# GitHub starts late, or a day it skips, moves on one slot and loses no room.
+# Runs after a deploy take the same slot and leave the place where it was.
+# Smoke keeps five core routes and adds that day's route. Dark and
+# high-contrast add a query. Other states stay on the still.
+# Readings use a closed vocabulary. A missed prepare is step-not-landed.
+# A light model reads that file. It follows the commit Deploy just judged,
+# and runs again each morning so a day with no push still gets a look.
+# The morning run also builds dist/ and loads every catalog module from it.
+# built-modules.yml does the same on a push that changes the bundle's shape.
+#
+# Between runs a ledger (drift-notice.mjs, kept in the Actions cache) holds
+# what is open. A still or a route that failed is carried into the next runs
+# until it passes. Each open failure is
+# new or standing. Advisories and pending worker deploys (worker-drift.mjs)
+# are decisions: listed apart, never red. Sunday's run takes every still of
+# the month, so a broken check shows within a week, not on its one day. The
+# notice is also written to the run's summary.
+#
+# The notice sets the run's color. A check job passes on its check's exit and
+# hands it to the notice, so a check job goes red only when it could not run
+# its check. Red asks for a look today: a deploy that did not succeed (the
+# notice opens with the step it stopped at and the last successful Pages
+# deploy), a check that did not finish, or a failure first seen this run. A
+# standing failure is listed with its age and reddens only Sunday's run, so
+# it neither reddens every run nor fades. The notice's lines are annotations
+# on the Notice job, which the public API serves without a login:
+# npm run drift:last prints the newest.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+    # Sunday: every still of the month.
+    - cron: '47 9 * * 0'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'workflow_run' && 'drift-notice-deploy' || 'drift-notice-scheduled' }}
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    name: Browser smoke
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      exit: ${{ steps.check.outputs.exit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - name: Commit under test
+        run: git rev-parse HEAD && git log -1 --oneline
+      - name: Open failures from earlier runs
+        uses: actions/cache/restore@v6
+        with:
+          path: drift-ledger.json
+          key: drift-ledger-${{ github.run_id }}
+          restore-keys: drift-ledger-
+      - name: Require settled browser smoke with clean console and layout
+        id: check
+        run: |
+          set -o pipefail
+          # The roster slot due, from the ledger; the UTC day only starts it.
+          slot=$(node scripts/drift-notice.mjs slot --ledger drift-ledger.json --fallback "$(date -u +%-d)")
+          echo "slot=${slot}"
+          base=$(SLOT="${slot}" node --input-type=module -e "
+            import { nightlyMonthReceipt } from './scripts/lib/visual-capture-plan.mjs';
+            const receipt = nightlyMonthReceipt(Number(process.env.SLOT));
+            process.stdout.write(receipt.smoke.routes.join(','));
+          ")
+          # A route that failed stays in until it passes.
+          routes=$(node scripts/drift-notice.mjs carry --ledger drift-ledger.json --job smoke --base "${base}")
+          echo "routes=${routes}"
+          # The notice judges the exit; the step passes either way.
+          npm run smoke:nav:ci -- --routes "${routes}" --receipt smoke-receipt.json | tee smoke.txt && status=0 || status=$?
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: drift-smoke
+          path: |
+            smoke.txt
+            smoke-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  attention:
+    name: Pocket attention
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event.schedule == '47 9 * * 0' && 45 || 12 }}
+    outputs:
+      exit: ${{ steps.check.outputs.exit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - name: Commit under test
+        run: git rev-parse HEAD && git log -1 --oneline
+      - name: Open failures from earlier runs
+        uses: actions/cache/restore@v6
+        with:
+          path: drift-ledger.json
+          key: drift-ledger-${{ github.run_id }}
+          restore-keys: drift-ledger-
+      - name: Record the roster slot
+        env:
+          WHOLE_MONTH: ${{ github.event.schedule == '47 9 * * 0' && '1' || '' }}
+        run: |
+          node --input-type=module -e "
+            import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+            import { nightlyMonthReceipt } from './scripts/lib/visual-capture-plan.mjs';
+            import { carryList, ledgerSlot } from './scripts/drift-notice.mjs';
+            const ledger = existsSync('drift-ledger.json') ? JSON.parse(readFileSync('drift-ledger.json', 'utf8')) : null;
+            // The roster slot due, from the ledger; the UTC day only starts it.
+            const receipt = nightlyMonthReceipt(ledgerSlot(ledger, new Date().getUTCDate()));
+            // Sunday takes every still of the month; other days take the day's,
+            // plus any still that failed and has not passed since.
+            const whole = process.env.WHOLE_MONTH === '1';
+            const base = whole
+              ? [...new Set(Array.from({ length: 31 }, (_, i) => nightlyMonthReceipt(i + 1).ids).flat())]
+              : receipt.ids;
+            const ids = carryList(ledger, 'attention', base);
+            const carried = ids.filter((id) => !base.includes(id));
+            const ran = { ...receipt, ids, carried, whole };
+            mkdirSync('drift-attention', { recursive: true });
+            writeFileSync('drift-attention/month-receipt.json', JSON.stringify(ran, null, 2) + '\n');
+            writeFileSync('drift-attention/ids.txt', ids.join(','));
+            process.stdout.write('day=' + receipt.day + ' week=' + receipt.week + ' state=' + receipt.state + ' route=' + receipt.route + (whole ? ' whole-month' : '') + ' ids=' + ids.join(',') + (carried.length ? ' carried=' + carried.join(',') : '') + '\n' + receipt.reading + '\n');
+          "
+      - name: About opening plus the day's month still
+        id: check
+        run: |
+          ids=$(cat drift-attention/ids.txt)
+          echo "ids=${ids}"
+          node scripts/component-snapshots.mjs --stills --checks --viewports pocket --ids "${ids}" --out drift-attention && status=0 || status=$?
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: drift-attention
+          path: |
+            drift-attention/attention-receipt.json
+            drift-attention/month-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  citations:
+    name: Plan index and .spw citations
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      plans_exit: ${{ steps.plans.outputs.exit }}
+      citations_exit: ${{ steps.citations.outputs.exit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          submodules: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .spw/_workbench/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix .spw/_workbench --ignore-scripts
+      - name: Commit under test
+        run: git rev-parse HEAD && git log -1 --oneline
+      - name: Plan directory indexes
+        id: plans
+        run: |
+          npm run plans:index:check -- --receipt plan-receipt.json && status=0 || status=$?
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: drift-plans
+          path: plan-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Every .spw citation resolves
+        id: citations
+        if: always()
+        run: |
+          set +e
+          npm run --silent spw:integrity -- --json > citations.json
+          status=$?
+          node scripts/drift-notice.mjs citations < citations.json > citations-receipt.json || true
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: drift-citations
+          path: citations-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  dependencies:
+    name: Dependency audit
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - name: Commit under test
+        run: git rev-parse HEAD && git log -1 --oneline
+      - name: Registry audit
+        # A decision, not drift: the notice lists advisories (new ones marked)
+        # and the run stays green on them. Fixes wait on the creator's review.
+        run: |
+          set +e
+          npm audit --json --audit-level=moderate > audit.json
+          node scripts/drift-notice.mjs audit < audit.json > audit-receipt.json || true
+          exit 0
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: drift-audit
+          path: audit-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  built-modules:
+    name: Built site modules
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      exit: ${{ steps.check.outputs.exit }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - name: Commit under test
+        run: git rev-parse HEAD && git log -1 --oneline
+      - name: Build the deploy artifact
+        run: npm run build
+      - name: Every catalog module loads from dist
+        id: check
+        run: |
+          npm run check:built -- --receipt built-receipt.json && status=0 || status=$?
+          echo "exit=${status}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: drift-built
+          path: built-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  notice:
+    name: Notice
+    needs: [browser-smoke, citations, dependencies, attention, built-modules]
+    if: always() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # actions: read, to read the deploy this run follows.
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # Every commit and tree, without old file contents: worker-drift.mjs
+          # walks each unit's history back to the commit its host serves.
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - uses: actions/download-artifact@v8
+        with:
+          path: receipts
+      - name: Open failures from earlier runs
+        uses: actions/cache/restore@v6
+        with:
+          path: drift-ledger.json
+          key: drift-ledger-${{ github.run_id }}
+          restore-keys: drift-ledger-
+      - name: Day's subjects
+        run: git log --since='24 hours ago' --format='%h %s' > subjects.txt
+      - name: Worker deploys
+        run: node scripts/worker-drift.mjs --receipt workers-receipt.json || true
+      - name: The deploy this run follows
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [[ "${DEPLOY_CONCLUSION}" != success ]]; then
+            gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${DEPLOY_RUN}/jobs?filter=latest" > deploy-jobs.json || echo '{}' > deploy-jobs.json
+            gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?status=success&per_page=1" > deploy-served.json || echo '{}' > deploy-served.json
+          fi
+          node scripts/drift-notice.mjs deploy --conclusion "${DEPLOY_CONCLUSION}" --sha "${DEPLOY_SHA}" \
+            --jobs deploy-jobs.json --served deploy-served.json > deploy-receipt.json
+      - name: Assemble the notice, which sets the run's color
+        env:
+          # Each check job's result and its check's exit.
+          SMOKE: ${{ needs.browser-smoke.result }}/${{ needs.browser-smoke.outputs.exit }}
+          ATTENTION: ${{ needs.attention.result }}/${{ needs.attention.outputs.exit }}
+          PLANS: ${{ needs.citations.result }}/${{ needs.citations.outputs.plans_exit }}
+          CITATIONS: ${{ needs.citations.result }}/${{ needs.citations.outputs.citations_exit }}
+          BUILT: ${{ needs.built-modules.result }}/${{ needs.built-modules.outputs.exit }}
+        run: |
+          set +e
+          node scripts/drift-notice.mjs assemble \
+            --sha "${{ github.event.workflow_run.head_sha || github.sha }}" \
+            --out notice.json \
+            --ledger drift-ledger.json \
+            --ledger-out drift-ledger.json \
+            --summary notice.md \
+            --workers workers-receipt.json \
+            --smoke receipts/drift-smoke/smoke-receipt.json \
+            --plans receipts/drift-plans/plan-receipt.json \
+            --citations receipts/drift-citations/citations-receipt.json \
+            --audit receipts/drift-audit/audit-receipt.json \
+            --attention receipts/drift-attention/attention-receipt.json \
+            --month receipts/drift-attention/month-receipt.json \
+            --built receipts/drift-built/built-receipt.json \
+            --subjects subjects.txt \
+            --deploy deploy-receipt.json \
+            --checks "smoke=${SMOKE},attention=${ATTENTION},plans=${PLANS},citations=${CITATIONS},built=${BUILT}" \
+            --annotate --judge ${{ github.event_name == 'schedule' && '--advance' || '' }}
+          code=$?
+          cat notice.md >> "$GITHUB_STEP_SUMMARY" || exit 1
+          exit $code
+      - name: Keep the open failures for the next run
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: drift-ledger.json
+          key: drift-ledger-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: drift-notice
+          path: |
+            notice.json
+            notice.md
+            drift-ledger.json
+          if-no-files-found: ignore
+          retention-days: 14

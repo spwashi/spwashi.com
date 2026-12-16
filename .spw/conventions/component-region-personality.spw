@@ -30,9 +30,20 @@
 @design_catalog: ~"../../scripts/generate-design-catalog.mjs"
 @harmony_audit: ~"../audits/component-philosophy-harmony-2026-07.spw"
 @component_packing: ~"./component-packing.spw"
+@deep_link_plan: ~"../../.agents/plans/archive/deep-link-feature-discovery/PLAN.md"
+@aesthetic_alignment: ~"../audits/aesthetic-alignment-2026-08.spw"
+@history_strands: ~"../caches/history-conflict-strands-2026-09.spw"
 
 operation = "contract"
 fixity = "tending"
+
+^"variant_selection_alignment"{
+  operation = "align"
+  fixity = "stable"
+  claim = "Authored text/content variants outrank inferred text, climate, and content tone. Compact and rich content layouts consume shared component spacing tokens."
+  runtime = "Unavailable mode requests preserve visibility, keyboard selection, and events; selection marks belong to the activated panel."
+  plan = ~"../../.agents/plans/archive/component-variant-alignment/PLAN.md"
+}
 
 ^"thesis"{
   claim: "Public HTML should feel like a developing component ecology with region personality, not a repeated meta-documentation scaffold. Mechanical voice belongs in referential components; invitation copy should route attention into tunable surfaces; screenshots should be treated as first-class interpretable media."
@@ -46,7 +57,7 @@ fixity = "tending"
   fixity = "tending"
   source = @harmony_audit
   claim = `Component passport, packing axes, and field physics are technical-tier language. Public and editorial tiers keep creator-first invitation and route reasons.`
-  where_passport_lives = #[`/design/components/`, `/design/composition/`, `/design/slots/`, software curriculum, settings, agent .spw`][reg=set]
+  where_passport_lives = #[`/design/components/`, `/design/composition/`, `/design/slots/`, `software curriculum`, `settings`, `agent .spw`][reg=set]
   where_it_does_not = `Home/about/care invitation ledes — no "shell-width axis" or "register diffusion" in public voice.`
   packing_voice = `When a production card gains pack-local, copy does not need to explain packing; optional inspect readout stays technical tier.`
   related = @component_packing
@@ -56,7 +67,7 @@ fixity = "tending"
   operation: "audit"
   source: "HTML copy review, 2026-07-07"
   findings: #[
-    `Objective terminal / Subjective terminal pair appears verbatim on seven hub routes (topics, design, design/components, services, about, load-symphony a/b).`,
+    `Objective terminal / Subjective terminal pair appears verbatim on seven hub routes (topics, design, design/components, services, about, load-symphony a/b). Wave 1 (2026-08-22): public hubs now use Holds / First move. Specimen remains /design/components/#perspective-pair.`,
     `Home hero includes agent-instruction copy: Operational entry: select a conceptual route...`,
     `Tour-guide openers cluster: Return here when, Use this page as, Start here, Dive into, Explore the, For a deep.`,
     `Duplicated paragraphs on services/ (hook vs site-lede) and topics/ (hook vs frame-note).`,
@@ -133,6 +144,7 @@ fixity = "tending"
     `progressive clarity via heading order, aria landmarks, skip links, section-handle — not label noise`
   ][reg=set]
   accessibility_rule: "Liminality must remain navigable when labels are suppressed: color/register shifts, focus order, and section handles carry progression."
+  landmark_rule: "Flagship hubs keep a compact `nav.spw-page-landmarks` of stable fragment ids (Hook, Index, Return). Copy inside those rooms may change; the ids and liminality order should not. Header rooms use a *different* HTML shape per vocabulary (dl host-stand, ol sequence, ul place-settings, anatomy-strip) so the same destinations do not clone one scaffold. A landmark hop is a discover pulse plus aria-current=location — the rooms teach themselves by remaining the same place."
   spw_expression: "Compact labels like surface[readable]{interact} stay in data-spw-semantic-expression; human invitation stays in visible hook-lede."
 }
 
@@ -163,7 +175,7 @@ fixity = "tending"
     copy_unit = `data-spw-copy-unit on each face for translation`
   }[reg=facet]
   presence_rule: "At most one perspective-pair per landing page above the fold. Leaf routes omit unless teaching inspect literacy."
-  audit: `rg 'Objective terminal' **/*.html` should trend toward 0 in public copy; matches should live in template specimen or glossary."
+  audit: `rg 'Objective terminal' **/*.html should trend toward 0 in public copy; matches should live in template specimen or glossary."`
 }
 
 ^"agent_anatomy_component"{
@@ -181,11 +193,12 @@ fixity = "tending"
 ^"copy_collectible"{
   definition: "Named prose unit (frame-note, page-lede, inline-note) that an editing team can audit, swap, and translate."
   html_contract: .{
-    copy_unit = `data-spw-copy-unit="route.surface.block_id" stable semantic id — never raw English text`
+    copy_unit = `data-spw-copy-unit="route.surface.block_id" stable semantic id — never raw English text. Extra dots nest categories; they are not extra dimensions. See copy-accessor.spw.`
     locale = `data-spw-locale when emitted; source locale implicit until /es/ rollout`
     copy_depth = `data-spw-copy-depth per coloring_depth ladder`
-    semantic_expression = `data-spw-semantic-expression optional compact Spw label`
+    semantic_expression = `data-spw-semantic-expression is the multidimensional handle (subject[mode]{direction}<capsule>) for the same collectible`
     collectible_role = `data-spw-textual-role="lede|note|aside|kicker|invitation|narration"`
+    subhead_role = `data-spw-textual-role="subhead" on a heading: the level follows the outline and the size follows the seat. An h2 under a hero h1 that labels a panel, a bridge or a lab card carries it and is set at the h3 scale of that seat (components/frames.css). It is a value of the existing stem, not a new family.`
   }[reg=facet]
   team_workflow: #[
     `Author in HTML with copy-unit ids on collectibles.`,
@@ -244,9 +257,11 @@ fixity = "tending"
     chip_jump: .{ class = "operator-chip", when = "cross-route jump with operator semantics" }[reg=facet]
     prose_reference: .{ class = "plain a", when = "in-sentence human reference" }[reg=facet]
     visual_card: .{ class = "spw-visual-link-card | home-discovery-card", when = "hub → major child with figure" }[reg=facet]
+    header_echo: .{ class = "spw-route-bridge[data-spw-feature=nav-spine-echo]", when = "flagship hub restates the header rooms with a reason, not a second chip row" }[reg=facet]
     taxonomy_pill: .{ class = "spec-pill href", when = "plan/topic taxonomy hop" }[reg=facet]
     query_tune: .{ attr = "data-spw-link-intent=query", when = "tunable reading surface" }[reg=facet]
     glossary_anchor: .{ href = "/design/components/#...", when = "technical term first use" }[reg=facet]
+    deep_link: .{ attr = "data-spw-deep-link + stable fragment id", when = "a region is a shareable destination; optional ?spw-lens=<group>:<mode>#<host-id> for a tuned posture" }[reg=facet]
   }[reg=facet]
   density_rule: "Above the fold: ≤6 operator chips + ≥1 non-chip link pattern per hero region."
   destination_effects: #[
@@ -270,12 +285,39 @@ fixity = "tending"
   rollout: "Add to topic leaf template partial before one-off per-page edits."
 }
 
+^"deep_link_recognizability"{
+  operation: "align"
+  claim: "A deep-linked region must be recognizable on arrival across devices — the fragment names a place, and the place answers with the same identity in pocket and desktop shells. Aesthetic and interactive models are one bond: arrival state is the visual, the visual is the state."
+  bond: `region[deep-link]{fragment.lens} ^ visual[identity]{pocket.desktop}<arrival>`
+  existing_machinery: .{
+    address = `[data-spw-deep-link] carries scroll-margin against shell header height and a :target outline routed through --component-accent (public/css/components/runtime-states.css) — no JS required for the link to land.`
+    authority = `:target / :focus-within / [data-spw-region-mark] raise --spw-section-attention-authority to 1, so the addressed region outranks the viewport's automatic guess without a new attention state.`
+    lens = `?spw-lens=<group>:<mode>#<host-id> writes data-spw-lens-* and data-spw-deep-link-state per @deep_link_plan — a tuned posture is a shareable URL, not new route copy.`
+    landmarks = `nav.spw-page-landmarks fragment ids stay stable per liminality_projection.landmark_rule; a landmark hop is a discover pulse plus aria-current="location".`
+  }[reg=facet]
+  device_rule: "Recognizability is carried by identity + accent + one region-family extra (per screenshot_literacy.pocket_variety), never by hover-only cues. The :target answer must survive touch (no hover), reduced motion (outline, not animation), and pocket width (scroll-margin clears floating chrome)."
+  churn_guards: #[
+    `hs-002 (@history_strands): a deep-link destination is one of the five named primitives (frame, card, panel, chip, prose) — do not mint a destination class.`,
+    `hs-004 (@history_strands): fragment ids are public nouns; a rename that does not travel to every citing href is a silent miss. Grep hrefs before renaming an id.`,
+    `F8 (@aesthetic_alignment): the addressed carrier owns its measure — arrival emphasis must not re-cap descendants.`,
+    `F1 (@aesthetic_alignment): arrival state rides existing attributes (data-spw-deep-link, data-spw-section-state, lens datasets) — no new data-spw-* family and no new phase vocabulary.`
+  ][reg=set]
+  authoring_rule: "When a region earns a personality pass, check whether it is a shareable destination. If yes: stable id + data-spw-deep-link + one-line reason on at least one citing link (linking_contour.deep_link). If no: do not decorate it with an id it cannot honor."
+  validation: #[
+    `rg 'data-spw-deep-link' public/css/components/runtime-states.css`,
+    `rg -o 'href="#[a-z0-9_-]+' --glob '*.html' | sort | uniq -c — every cited fragment resolves to an id`,
+    `npm run visual:checks — arrival outline present in pocket stills`
+  ][reg=set]
+}
+
 ^"screenshot_literacy"{
   thesis: "A captured page region is interpretable media — design choices should survive screenshot → model → blog discussion."
   public_copy_stem: "Publish surfaces worth capturing: labeled regions, stable anatomy, readable hierarchy even in silent label mode."
   avoids: #[`proof card as default noun`, `chip-only navigation with no prose anchors`, `duplicate scaffolds that confuse model summary`][reg=set]
   supports: #[`copy-unit ids in catalog`, `page-anatomy vocabulary`, `emphasis tiers data-spw-emphasis`, `regional figures with study-summary`][reg=set]
   blog_bridge: "Blog routes may cite capture artifacts and name which component regions were intentional."
+  capture_grooves: "Under data-spw-capture-mode=screenshot|study, slot names, lens/form axis labels, and aria-pressed mode handles stay visible; floating chrome stays hidden. Niche routes should carry a labeled SVG a model can name without hover."
+  pocket_variety: "The first pocket still may add one dense extra besides identity and the lens — diagram, climate rail, or landmark path. Repeating all three on every hook makes models name the scaffold. Route families should disagree about which extra they keep."
 }
 
 ^"component_ecology_audit"{
@@ -352,6 +394,8 @@ fixity = "tending"
   "Copy-unit ids are semantic and stable — not English sentence hashes.",
   "Screenshot literacy is taught with capture-friendly anatomy, not proof-card branding.",
   "Meta-documentation lives in technical or agent referentiality — not stacked on public invitation.",
+  "A published fragment id is a stable public noun: renaming it without updating every citing href is a regression, not a refactor.",
+  "Deep-link arrival stays recognizable without hover, motion, or JS — outline and attention authority carry it on every device.",
 }
 
 ^"validation"{

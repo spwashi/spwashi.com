@@ -1,0 +1,102 @@
+# Review 2026-11-12 — keep as the module contract owner (mounts, reads, writes, rests); R1 to R3 landed (the rests field, change-only as a check, the audit's receipt); next is a third change-only declaration, then R4; the writer audit runs under check:runtime and in no gate.
+# Plan Index — Module Contract Overhaul
+#
+# A settled page rests. Every module can say, in Spw, what it mounts on, what wakes it, what it reads, what it writes, and what it promises to leave unchanged. Those statements…
+
+#>plan_module_contract_overhaul_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>module_contract_overhaul[prime]{mounts.reads.writes.rests}(runtime)<declared_rest>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #<module_contract_overhaul>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = module_def[contract]{ mounts, wakes, reads, writes, rests } ~> runtime_checks<declared_rest>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = declared_writers & rests[change_only] ~> audit[repeat_path]{ ~!(raw_write) }
+ concepts = { module_contract, writers, rests, change_only, wakes }
+ surfaces = { @change_only_writes_test, @operator_detection, @module_catalog_d, @public_data_runtime_atlas_json }
+ fixity = #!tending
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@change_only_writes_test: ~"../../../scripts/tests/change-only-writes.test.mjs"
+@operator_detection: ~"../../../public/js/kernel/operator-detection.js"
+@module_catalog_d: ~"../../../types/module-catalog.d.ts"
+@public_data_runtime_atlas_json: ~"../../../public/data/runtime-atlas.json"
+@catalog: ~"../../../public/js/runtime/catalog/"
+@orchestration: ~"../../../public/js/runtime/orchestration/"
+@measured_frame: ~"../../../public/js/kernel/measured-frame.js"
+@public_js_modules_design_runtime_atlas_js: ~"../../../public/js/modules/design/runtime-atlas.js"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+ writes_test = @change_only_writes_test
+ operator_detection = @operator_detection
+ catalog_types = @module_catalog_d
+ atlas_json = @public_data_runtime_atlas_json
+ catalog = @catalog
+ orchestration = @orchestration
+ measured_frame = @measured_frame
+ atlas_module = @public_js_modules_design_runtime_atlas_js
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #model_guided_refinement
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-module_contract_overhaul-001"
+ layer = "pragmatic"
+ expression = module_contract{ mounts, reads, writes, rests } ~> !run{ "npm run audit:module-writers" }
+ hypothesis = "Declaring mounts, reads, writes, and rests: change-only in module defs enables static writer audits to catch repeat-path DOM churn."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../scripts/tests/change-only-writes.test.mjs"
+ probe_ref = `npm run audit:module-writers && npm run check:runtime`
+ falsification = "A module declaring rests: change-only performs an unguarded dataset or textContent write on a repeat path and passes."
+ status = "active"
+}[reg=facet]
+
+^"contract_algebra"{
+ ~#with: @scholarly_utilization
+ module_signature = @module_catalog_d[def]{ mounts, wakes, reads, writes, rests } ~> @public_data_runtime_atlas_json
+ rest_guard = rests[change_only] ~> ~!(dataset_write[raw] & text_write[unguarded])
+ next_slice = { r1; r2; r3 } ~> def[third_change] ~> r4 & guard[unchanged]
+}[reg=facet]
+
+^"invariants"{
+ settled_rest = settled_page ~> rests[change_only] & ~!(churn[repeat_path])
+ writer_guard = module_writes ~> catalog[declared] & (writer_audit ~> check)
+}
+
+^"validation"{
+ writers = !run{ "npm run audit:module-writers" }
+ runtime = !run{ "npm run check:runtime" }
+ modules = !run{ "npm run test:modules:run" }
+ diff = !run{ "git diff --check" }
+}

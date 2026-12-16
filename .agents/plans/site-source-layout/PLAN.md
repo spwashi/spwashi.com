@@ -1,5 +1,11 @@
 # Plan: site-source-layout
 
+**Status 2026-12-06.** M0 landed: `scripts/ts/shared/build-topology.mts` now owns a positive `SITE_ENTRIES` allow-list (`isServedPath`, `shouldIgnoreViteEntry`), `vite.config.ts` imports it via `scripts/typed/shared/build-topology.mjs` (typed by `build-topology.d.mts`) instead of duplicating `ignoredSegments`, obsolete root `split-css.js` was removed along with its guards, `.junie/` is gitignored, and the 12 leaked repo-control entries (model adapters, `README.md`, `docs/`, `postcss.config.mjs`, `tsconfig.public*.json`, `.cursorrules`, `.gitattributes`, `.vscode/`) no longer ship into `dist/`. Next: M2 (`public/ts` → `src/ts`) in one commit; the `site/` move stays parked. This plan owns the TypeScript decisions (absorbed below).
+
+**Related:** [deploy-module-graph](../deploy-module-graph/PLAN.md) · [site-starter-component-kit](../site-starter-component-kit/PLAN.md) · [pwa-experience](../archive/pwa-experience/PLAN.md). **Absorbed 2026-10-10:** [typescript-integration](../archive/typescript-integration/PLAN.md).
+
+**Readable by folder (the creator, 2026-11-08):** [runtime-library-architecture](../../../.spw/caches/runtime-library-architecture-2026-11.spw) proposes that every folder answer one question and say it in an `index.spw` beside the code: the question, the layers it may import, and its owner. That slice is L0, ungated, and this plan owns it. The same cache proposes one home per concept and an operator for each folder as a reading. The kernel's eight facades over `typed/` collapse with M2.
+
 Reframe the repository around an explicit authored-site boundary so the root stops doubling as both source tree and project-control surface. The target shape is `site/` for publishable source, `dist/` for generated output, `scripts/` for the pipeline, and optional `docs/` only for maintainer-facing documentation.
 
 ## Public Goal
@@ -75,7 +81,7 @@ AGENTS.md
   - bundler adoption
   - changing route URLs
   - changing root-relative public asset conventions
-  - converting the site into `src/html`, `src/css`, `src/js`, `src/ts`
+  - sorting the served site by file type into `src/html`, `src/css`, `src/js`. Route-shaped or served files never live in `src/`. Compiled input that never ships verbatim may: `src/styles/entries` already does, and `wip.spw` step M2 moves `public/ts` to `src/ts` on the same rule.
   - broad `.spw` ontology redesign unless the site/source boundary itself needs explicit inspection notes
 
 ## Current Seams
@@ -165,7 +171,7 @@ Recommended implementation seam:
 ## Risks
 
 - A broad move-first patch without path abstraction will create avoidable breakage across build, dev server, sitemap, and validation scripts.
-- The current worktree already has uncommitted edits in `scripts/build.mjs` and `scripts/generate-sitemap.mjs`; migration work should integrate with those edits rather than overwrite them.
+- Other sessions commit to `main` in this tree, so a move must start from a clean tree and never shelve their edits (the `wip.spw` guardrails).
 - Catalog and manifest scripts may accidentally mix repo-root and site-root assumptions if they are only partially migrated.
 - Service worker and manifest paths can silently regress if the site-root move is handled as an internal file move rather than a public-site source move.
 - `.spw` route references may go stale if the repo adopts `site/` but the inspection surfaces keep pointing at old paths.
@@ -176,7 +182,7 @@ Recommended implementation seam:
 - `git diff --check`
 - `node --check` for each edited script module
 - `npm run build`
-- `npm run check`
+- `npm run check:local`
 - targeted route checks in local dev on:
   - `/`
   - `/about/`
@@ -197,6 +203,17 @@ Choose `src/` only if the repo is intentionally becoming a compile-first applica
 
 Choose `docs/` only for maintainer documentation, not as a second home for public site content.
 
+## Shared Steps - 2026-09-27
+
+`wip.spw` now holds the refined concept (one-hop URL invariant, four bins) and the near-term moves M0 through M3. Two of those moves change TypeScript configs; since 2026-10-10 their decisions are this plan's (see the absorbed section below):
+
+- **M0 — one list of what ships.** Touches `scripts/ts/shared/build-topology.mts` (a positive `SITE_ENTRIES` / `isServedPath` beside today's exclusions), its compiled twin in `scripts/typed/`, and `vite.config.ts` (drop `ignoredSegments`, import the list). Gate: the creator's pick of the import method. Verify: `npm run typecheck`, and the `dist/` file list from `npm run build:site:run` is identical before and after.
+- **M1 — editor excludes.** `.idea/` is untracked, so this is a local setting, not a commit. `dist`, `dist-vite` and `.tmp` are already excluded; `00.unsorted`, `design/components/captures` and the generated `public/` folders are not. Ungated.
+- **M2 — `public/ts` to `src/ts`.** One commit: `rootDir` and `include` in the three tsconfigs, the touch list in `wip.spw` `M2_ts_home`, and the `spw-typescript-affordances` matrix. Output, path alias and URLs do not move. Verify: `git diff --stat public/js/typed` shows nothing, and `npm run spw:integrity` passes.
+- **Proposal — ask the bins.** After M0, one small command could answer the one-hop rule for any path in plain words. Asked about `public/ts/bus.ts`, it would answer "compiled input; ships as /public/js/typed/bus.js". The answer is one of four: served as authored, compiled input, generated, or project control. A reader would learn the four bins by asking about files they already know, without opening a script.
+
+Order: the M0 import decision, then M0, then M2 as one commit. The four bins are promoted into this file only after M0 and M2 land.
+
 ## Active Refinement - 2026-06-19 Conversation Audit
 
 This plan owns only the repository-boundary part of the broader architectural refinement audit. Do not use it as a dumping ground for HTML, CSS, or `.spw` normalization tasks.
@@ -209,7 +226,16 @@ Current decision:
 
 Redistributed elsewhere:
 
-- HTML route skeleton: `semantic-html-normalization/PLAN.md`
-- CSS selector/layer cleanup: `css-maintainability-refactor/PLAN.md`
-- Runtime lifecycle/inspectability: `runtime-module-fluency/PLAN.md`
-- `.spw` dispatch and file style: `spw-surface-normalization/PLAN.md`
+- HTML route skeleton: [semantic-html-normalization](../semantic-html-normalization/PLAN.md)
+- CSS selector/layer cleanup: [css-maintainability-refactor](../archive/css-maintainability-refactor/PLAN.md) (archived)
+- Runtime lifecycle/inspectability: [runtime-module-fluency](../archive/runtime-module-fluency/PLAN.md) (archived; its owed questions live in module-contract-overhaul)
+- `.spw` dispatch and file style: [spw-surface-normalization](../archive/spw-surface-normalization/PLAN.md) (archived)
+
+## Absorbed 2026-10-10 — typescript-integration
+
+[typescript-integration](../archive/typescript-integration/PLAN.md) landed scripts-first TypeScript. `tsconfig.scripts.json` compiles `scripts/ts/**/*.mts` to committed `scripts/typed/`. Thirteen typed browser modules in `public/ts/` compile to `public/js/typed/`. `types/*.d.ts` carries mirror shapes. Rule kept: no public-runtime TS-plus-bundler path unless it becomes its own explicit project. Still owed, decided here:
+
+- **M0 import method.** There are three ways: cast the compiled `.mjs`, import the `.mts` source with `allowImportingTsExtensions`, or add a hand-written sibling declaration as `scripts/template.d.mts` already does (root `tsconfig.json` includes `scripts/**/*.d.mts`). This is the creator question.
+- **M2.** `rootDir` and `include` in `tsconfig.runtime.json`, `tsconfig.public-sources.json` and `tsconfig.public.json`; update the `spw-typescript-affordances` matrix in the same commit.
+- **L3.** Whether committed `public/js/typed/` and `scripts/typed/` can become gitignored output. Not decided; do not act on it.
+- **Precache as a built artifact (Workstream 2.75).** `REQUIRED_PRECACHE_URLS` in `sw.js` is still a hand-kept list, and `?v=` bumps are editorial. Derive the list from build output, coordinated with `pwa-experience` (its built-artifact contract).

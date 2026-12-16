@@ -1,0 +1,38 @@
+#>checkout_accessibility_study
+#:research #!ux
+@calibration: ~"./calibration.spw"
+@incident: ~"./incident.spw"
+
+sample = ^cohort{
+  %sessions[14]{screen_reader[5], low_vision[4], keyboard_only[3], voice[2]}
+  %completion[0.64(0.12)]{coupon_flow}(mobile)
+  %time_on_task[148(31)s ~> 62(14)s]{after_focus_fix}
+}
+
+mental_models = {
+  @newcomer[visual]{expects_inline_error_by_button}(card_form)<feedback>,
+  @screen_reader[sequential]{loses_focus_when_promo_drawer_remounts}(dom)<trap>,
+  @keyboard_user[rapid]{needs_skip_to_pay_above_shipping_upsells}(tab_order)<speed>
+}
+
+tensions = &friction{
+  speed_upsell ~ accessibility,
+  animation ~ focus_stability,
+  compact_summary ^ full_line_item_clarity
+}
+
+^"bets"{
+  *bet_one[inline_live_region]{announce coupon delta in aria_live instead of modal}<week>
+  *bet_two[preserve_focus]{keep focus on toggle button across drawer open and close}<week>
+  ~bet_three[one_page_summary]{collapse itemized taxes behind explicit disclosure}<quarter>
+}
+
+^"sessions"{
+  >>[2026-11-05 10:30] observe — VoiceOver jumped to footer when discount field cleared DOM
+  >>[2026-11-09 14:15] prototype — stable DOM container cut promo abandonment in 4 of 5 trials
+}
+
+?["Does fixing focus restoration raise VoiceOver completion past 0.85 without slowing sighted users?"]{
+  ~#expect: `keeping one live node lifts screen-reader pass rate and trims median checkout by 18s`
+  !probe{ "re-run the 5-task scripted benchmark with 8 assistive-tech testers on staging build" }
+}

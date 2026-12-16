@@ -17,7 +17,12 @@
      supporting context rather than the main voice
    ========================================================================== */
 
-[data-spw-surface="about"] {
+:where(body[data-spw-surface="about"]) {
+  /* Debug / inspection */
+  --spw-debug-layer-owner: "routes";
+  --spw-debug-layer-color: #a67c00;
+
+  /* Route Tokens */
   --about-bg: hsl(42 34% 95%);
   --about-bg-deep: hsl(38 24% 89%);
   --about-bg-field: hsl(44 28% 97%);
@@ -76,23 +81,28 @@
   --spw-prompt-block-line: color-mix(in srgb, var(--about-accent) 22%, var(--about-line));
   --spw-prompt-block-ink: var(--about-ink);
 
+  --component-surface: var(--about-surface);
+  --component-surface-strong: var(--about-surface-strong);
+  --component-text: var(--about-ink);
+  --component-text-soft: var(--about-ink-soft);
+
   color: var(--about-ink);
 }
 
-html[data-spw-color-mode="dark"] [data-spw-surface="about"] {
+:where(html[data-spw-color-mode="dark"] [data-spw-surface="about"]) {
   --about-bg: hsl(18 10% 11%);
   --about-bg-deep: hsl(18 12% 8%);
   --about-bg-field: hsl(24 10% 13%);
 
-  --about-surface: rgba(255, 248, 239, 0.08);
-  --about-surface-strong: rgba(255, 248, 239, 0.12);
-  --about-surface-soft: rgba(255, 248, 239, 0.06);
-  --about-surface-matte: rgba(255, 248, 239, 0.08);
+  --about-surface: hsl(24 12% 15%);
+  --about-surface-strong: hsl(24 11% 18%);
+  --about-surface-soft: hsl(24 10% 13%);
+  --about-surface-matte: hsl(24 12% 16%);
 
-  --about-ink: hsl(32 22% 91%);
-  --about-ink-soft: hsl(30 12% 72%);
-  --about-ink-mid: hsla(30, 12%, 72%, 0.72);
-  --about-ink-faint: hsla(30, 12%, 72%, 0.40);
+  --about-ink: hsl(32 22% 93%);
+  --about-ink-soft: hsl(30 16% 82%);
+  --about-ink-mid: hsla(30, 16%, 82%, 0.82);
+  --about-ink-faint: hsla(30, 16%, 82%, 0.52);
 
   --about-line: rgba(255, 240, 225, 0.12);
   --about-line-strong: rgba(209, 164, 134, 0.22);
@@ -119,20 +129,20 @@ html[data-spw-color-mode="dark"] [data-spw-surface="about"] {
 }
 
 @media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"] [data-spw-surface="about"] {
+  :where(html[data-spw-color-mode="auto"] [data-spw-surface="about"]) {
     --about-bg: hsl(18 10% 11%);
     --about-bg-deep: hsl(18 12% 8%);
     --about-bg-field: hsl(24 10% 13%);
 
-    --about-surface: rgba(255, 248, 239, 0.08);
-    --about-surface-strong: rgba(255, 248, 239, 0.12);
-    --about-surface-soft: rgba(255, 248, 239, 0.06);
-    --about-surface-matte: rgba(255, 248, 239, 0.08);
+    --about-surface: hsl(24 12% 15%);
+    --about-surface-strong: hsl(24 11% 18%);
+    --about-surface-soft: hsl(24 10% 13%);
+    --about-surface-matte: hsl(24 12% 16%);
 
-    --about-ink: hsl(32 22% 91%);
-    --about-ink-soft: hsl(30 12% 72%);
-    --about-ink-mid: hsla(30, 12%, 72%, 0.72);
-    --about-ink-faint: hsla(30, 12%, 72%, 0.40);
+    --about-ink: hsl(32 22% 93%);
+    --about-ink-soft: hsl(30 16% 82%);
+    --about-ink-mid: hsla(30, 16%, 82%, 0.82);
+    --about-ink-faint: hsla(30, 16%, 82%, 0.52);
 
     --about-line: rgba(255, 240, 225, 0.12);
     --about-line-strong: rgba(209, 164, 134, 0.22);
@@ -144,6 +154,18 @@ html[data-spw-color-mode="dark"] [data-spw-surface="about"] {
     --about-accent-soft: color-mix(in srgb, var(--about-accent) 11%, transparent);
     --about-accent-2-soft: color-mix(in srgb, var(--about-accent-2) 11%, transparent);
     --about-accent-3-soft: color-mix(in srgb, var(--about-accent-3) 9%, transparent);
+
+    --active-op-color: var(--about-accent);
+    --active-op-border: color-mix(in srgb, var(--about-accent) 32%, transparent);
+    --active-op-bg-soft: color-mix(in srgb, var(--about-accent) 10%, transparent);
+
+    --grain-panel-fill-local: color-mix(in srgb, rgba(255,255,255,0.10) 88%, transparent);
+    --grain-panel-shadow-local:
+      0 2px 8px rgba(0, 0, 0, 0.22),
+      0 18px 36px rgba(0, 0, 0, 0.28);
+    --grain-panel-glow-local:
+      0 0 0 1px rgba(209, 164, 134, 0.10),
+      0 0 24px rgba(209, 164, 134, 0.08);
   }
 }
 
@@ -163,8 +185,10 @@ body[data-spw-surface="about"] {
 
 [data-spw-surface="about"] main {
   gap: clamp(1.05rem, 2.3vw, 1.55rem);
-  max-width: min(var(--page-width-wide, 84rem), calc(100vw - (var(--page-gutter-inline, 1rem) * 2)));
-  margin-top: clamp(0.8rem, 1.5vw, 1.25rem);
+  /* Essay-weighted route: newspaper frame cap; spent width still mins with
+     layout tuner. Gutter lives in padding only. */
+  --spw-shell-frame-cap: var(--page-width-newspaper);
+  margin-block-start: clamp(0.8rem, 1.5vw, 1.25rem);
 }
 
 [data-spw-surface="about"] main > section + section,
@@ -173,26 +197,109 @@ body[data-spw-surface="about"] {
   margin-top: clamp(0.1rem, 0.5vw, 0.35rem);
 }
 
+/* The shell owns the outer gutter. At broadsheet width, about owns the
+   internal topology: a wide identity band, a register matrix, then two
+   parallel operating columns. This keeps the memo-like route distinct while
+   allowing the hero's existing wide composition to open honestly. */
+@media (min-width: 61.25rem) {
+  [data-spw-surface="about"] main {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: clamp(1rem, 2vw, 1.6rem);
+    row-gap: clamp(1.25rem, 2.4vw, 1.8rem);
+  }
+
+  /* Clusters place themselves below. Anything else that sits directly in
+     main (a domain page's frames, a bridge) takes the whole row; without
+     this each one lands in a single twelfth. */
+  [data-spw-surface="about"] main > :not([data-spw-cluster]) {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  [data-spw-surface="about"] main > [data-spw-cluster] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(1rem, 2vw, 1.6rem);
+    min-inline-size: 0;
+    margin-block-start: 0;
+  }
+
+  [data-spw-surface="about"] main > [data-spw-cluster] + [data-spw-cluster] {
+    padding-block-start: clamp(0.9rem, 1.8vw, 1.3rem);
+    border-block-start: 1px solid color-mix(in srgb, var(--about-line-accent) 72%, var(--about-line));
+  }
+
+  [data-spw-surface="about"] [data-spw-cluster] > .spw-frame {
+    min-inline-size: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    margin-block-start: 0;
+  }
+
+  [data-spw-surface="about"] [data-spw-cluster="kernel-identity"] > #about-frame {
+    grid-column: 1 / -1;
+  }
+
+  [data-spw-surface="about"] main > [data-spw-cluster="systems-architecture"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-spw-surface="about"] main > [data-spw-cluster="creative-domains"] {
+    grid-column: 1 / 7;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-spw-surface="about"] main > [data-spw-cluster="kernel-mechanics"] {
+    grid-column: 7 / -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* At the newspaper measure the hero topline is tighter; let the spec strip
+     claim enough row to keep pills at two-per-line instead of a tall tower. */
+  [data-spw-surface="about"] .frame-topline > .spec-strip {
+    flex: 2 1 26rem;
+  }
+}
+
 /* ==========================================================================
    2. Generic frame tuning
    ========================================================================== */
 
-[data-spw-surface="about"] .site-frame {
+/* Domain pages name each land in a few short panels (role, relation, visit).
+   The grid class had no grid; the panels sit side by side when there is room. */
+[data-spw-surface="about"] .domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(0.6rem, 1.4vw, 1rem);
+}
+
+[data-spw-surface="about"] .spw-frame > .frame-actions:has(> .spw-delimiter:only-child) {
+  margin-block: 0;
+  padding-block: 0.1rem 0;
+  min-block-size: 0;
+  flex-grow: 0;
+}
+
+[data-spw-surface="about"] .spw-frame {
   border-color: color-mix(in srgb, var(--about-line) 96%, transparent);
   border-radius: var(--about-panel-radius);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--about-accent-soft) 56%, transparent), transparent 18%),
     var(--about-surface);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    var(--material-highlight-inset),
     var(--about-frame-shadow);
   color: var(--about-ink);
 }
 
-[data-spw-surface="about"] .site-frame:is(:hover, :focus-within) {
+[data-spw-surface="about"] .spw-frame:is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--about-accent) 18%, var(--about-line));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    var(--material-highlight-inset),
     var(--about-frame-shadow-hover);
 }
 
@@ -200,7 +307,7 @@ body[data-spw-surface="about"] {
   color: color-mix(in srgb, var(--about-ink-soft) 90%, var(--about-accent));
 }
 
-[data-spw-surface="about"] .frame-note,
+[data-spw-surface="about"] [data-spw-textual-role="note"],
 [data-spw-surface="about"] .inline-note {
   color: var(--about-ink-soft);
 }
@@ -216,7 +323,9 @@ body[data-spw-surface="about"] {
 
 [data-spw-surface="about"] #about-frame {
   position: relative;
-  overflow: hidden;
+  /* Hidden clipped the pocket `{` + #>about_frame pair. The wash
+     sits inset 0 with the frame radius; it does not need a clip. */
+  overflow: visible;
   padding: clamp(1.05rem, 2vw, 1.6rem);
   border-radius: var(--about-panel-radius-loose);
   background:
@@ -235,6 +344,7 @@ body[data-spw-surface="about"] {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
   background:
     linear-gradient(
@@ -249,6 +359,7 @@ body[data-spw-surface="about"] {
 
 [data-spw-surface="about"] #about-title {
   max-width: 14ch;
+  margin-block: 0 0.12em;
   color: color-mix(in srgb, var(--about-ink) 90%, var(--about-accent-2));
   font-family: var(--craft-display, var(--site-display-font));
   font-size: clamp(2.35rem, 4.6vw, 3.8rem);
@@ -258,16 +369,168 @@ body[data-spw-surface="about"] {
   text-wrap: balance;
 }
 
-[data-spw-surface="about"] #about-orientation-note.page-lede,
-[data-spw-surface="about"] #about-frame .page-lede {
+[data-spw-surface="about"] #about-frame .about-tagline,
+[data-spw-surface="about"] #about-frame [data-spw-textual-role="tagline"] {
+  max-inline-size: min(30ch, 100%);
+  margin: 0;
+  color: color-mix(in srgb, var(--about-ink-soft) 88%, var(--about-accent-2) 12%);
+  font-family: var(--site-editorial-font, "Newsreader", Georgia, serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.35rem, 1.05rem + 1.5vw, 2.1rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+[data-spw-surface="about"] #about-orientation-note[data-spw-textual-role="lede"],
+[data-spw-surface="about"] #about-frame [data-spw-textual-role="lede"] {
   max-width: 60ch;
+  margin-block-start: 0.55em;
   color: color-mix(in srgb, var(--about-ink-soft) 92%, var(--about-accent));
   font-size: clamp(1.02rem, 1.1rem + 0.2vw, 1.14rem);
   line-height: 1.72;
 }
 
+[data-spw-surface="about"] #about-frame > .frame-body > .mode-switch {
+  margin-block: 0.85rem 0.35rem;
+  justify-self: start;
+}
+
+[data-spw-surface="about"] #about-frame #about-hook.hook-call,
+[data-spw-surface="about"] #about-frame #about-hook .mode-panel {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
 [data-spw-surface="about"] #about-frame strong {
   color: color-mix(in srgb, var(--about-ink) 92%, var(--about-accent-2));
+}
+
+/* Intrinsic, not queried. Two @container steps used to pack this to three
+   tracks, but the nearest container is #about-frame (1345px) while the list sits
+   in a 470px track of .frame-body — 151px tracks for a chip that cannot shrink
+   below 124px. auto-fit reads the room the list is standing in; 18rem is the
+   measure at which a record's dd still reads as prose rather than a stack of
+   two-word lines, which is why the pinch-scale rule below already used it. */
+[data-spw-surface="about"] .about-years {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.55rem;
+  margin-block: 1rem 1.15rem;
+  padding: 0;
+  list-style: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+[data-spw-surface="about"] .about-years > .resume-record {
+  --material-surface: var(--about-surface-strong);
+  --material-line: color-mix(in srgb, var(--about-line-accent) 58%, var(--about-line));
+  --material-prime-color: var(--about-accent);
+  display: grid;
+  gap: 0.48rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: clamp(0.75rem, 2.4vw, 0.95rem);
+  border-color: color-mix(in srgb, var(--about-line-accent) 58%, var(--about-line));
+  background:
+    linear-gradient(145deg, var(--about-accent-soft), transparent 62%),
+    var(--about-surface-strong);
+  box-shadow: var(--about-frame-shadow);
+}
+
+[data-spw-surface="about"] .about-years > .resume-record > :is(
+  header[data-spw-slot="header"],
+  footer[data-spw-slot="actions"]
+) {
+  --material-surface: transparent;
+  --material-line: transparent;
+  --material-shadow-rest: none;
+  --material-highlight-inset: none;
+  --interaction-glow: none;
+}
+
+[data-spw-surface="about"] .about-years header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  padding-block-end: 0.32rem;
+}
+
+[data-spw-surface="about"] .about-years time {
+  font-family: var(--grammar-mono-font, var(--site-mono-font, monospace));
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  color: color-mix(in srgb, var(--about-accent) 78%, var(--about-ink));
+}
+
+[data-spw-surface="about"] .about-years header strong {
+  font-size: clamp(0.98rem, 0.93rem + 0.22vw, 1.08rem);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+/* Each year is a readout: components/readout-ledger.css lays it out, the about
+   palette inks it. */
+[data-spw-surface="about"] .about-years {
+  --readout-key-ink: var(--about-ink-mid);
+  --readout-value-ink: var(--about-ink-soft);
+  --readout-rule: color-mix(in srgb, var(--about-line-accent) 55%, var(--about-line));
+}
+
+[data-spw-surface="about"] .about-years dd {
+  font-size: clamp(0.88rem, 0.84rem + 0.16vw, 0.95rem);
+  line-height: 1.56;
+}
+
+[data-spw-surface="about"] .about-years footer,
+[data-spw-surface="about"] .resume-record footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block-start: 0.1rem;
+  padding: 0.42rem 0 0;
+}
+
+[data-spw-surface="about"] .spw-reason-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  margin-block: 0.3rem 1rem;
+}
+
+[data-spw-surface="about"] .spw-reason-strip > * {
+  padding: 0.72rem 0.75rem;
+}
+
+[data-spw-surface="about"] .spw-reason-strip strong {
+  margin-block-end: 0.22rem;
+  font-size: clamp(0.88rem, 0.86rem + 0.08vw, 0.94rem);
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+}
+
+[data-spw-surface="about"] .spw-reason-strip p {
+  color: var(--about-ink-soft);
+  font-size: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  line-height: 1.5;
+}
+
+@media (orientation: landscape) and (max-height: 40rem) {
+  [data-spw-surface="about"] .about-years {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 40rem) {
+  [data-spw-surface="about"] .spw-reason-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 [data-spw-surface="about"] .about-story-map {
@@ -306,7 +569,7 @@ body[data-spw-surface="about"] {
 [data-spw-surface="about"] .about-story-map__cue {
   width: fit-content;
   padding: 0.12rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--about-accent) 9%, transparent);
   color: color-mix(in srgb, var(--about-accent) 84%, var(--about-ink));
   font-family: var(--grammar-mono-font, var(--site-mono-font, monospace));
@@ -330,7 +593,8 @@ body[data-spw-surface="about"] {
 @supports (container-type: inline-size) {
   @container (min-width: 860px) {
     [data-spw-surface="about"] #about-frame {
-      grid-template-columns: minmax(18rem, 0.78fr) minmax(26rem, 1.22fr);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: clamp(2rem, 5vw, 4.25rem);
       row-gap: clamp(0.75rem, 1.4vw, 1rem);
       align-items: start;
@@ -338,28 +602,101 @@ body[data-spw-surface="about"] {
 
     [data-spw-surface="about"] #about-frame > .frame-topline {
       grid-column: 1 / -1;
+      justify-content: flex-start;
+      column-gap: 0;
       margin-bottom: clamp(0.35rem, 1vw, 0.7rem);
     }
 
-    [data-spw-surface="about"] #about-frame > .page-kicker,
-    [data-spw-surface="about"] #about-frame > #about-title,
-    [data-spw-surface="about"] #about-frame > .page-lede {
-      grid-column: 1;
+    [data-spw-surface="about"] #about-frame > .frame-body {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(18rem, 0.78fr) minmax(26rem, 1.22fr);
+      /* Keep the masthead together; the spanning plate leaves its extra
+         height in the controls row instead of between the three text rows. */
+      grid-template-rows: repeat(3, min-content) minmax(min-content, 1fr);
+      grid-auto-flow: dense;
+      inline-size: 100%;
+      max-inline-size: none;
+      column-gap: clamp(2rem, 5vw, 4.25rem);
+      row-gap: clamp(0.75rem, 1.4vw, 1rem);
+      align-items: start;
     }
 
-    [data-spw-surface="about"] #about-frame > p:not(.page-kicker):not(.page-lede) {
+    [data-spw-surface="about"] #about-frame > .frame-body > #about-hook {
+      grid-column: 1 / -1;
+      grid-row: 5;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > .about-years,
+    [data-spw-surface="about"] #about-frame > .frame-body > .spw-reason-strip,
+    [data-spw-surface="about"] #about-frame > .frame-body > .about-story-map,
+    [data-spw-surface="about"] #about-frame > .frame-body > #about-origin-question {
+      grid-column: 1 / -1;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > :is(.about-years, .spw-reason-strip, .about-story-map, #about-origin-question) {
+      inline-size: 100%;
+      max-inline-size: none;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > #about-title {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > :is(.about-tagline, [data-spw-textual-role="tagline"]) {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > :is(#about-orientation-note, [data-spw-textual-role="lede"]) {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > .mode-switch {
+      grid-column: 1;
+      grid-row: 4;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > .image-study {
+      grid-column: 2;
+      grid-row: 1 / 5;
+      inline-size: min(100%, 34rem);
+      justify-self: end;
+      margin: 0;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > [data-spw-textual-role="kicker"] {
+      grid-column: 1 / -1;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-body > p:not([data-spw-textual-role="kicker"]):not([data-spw-textual-role="lede"]):not([data-spw-textual-role="tagline"]):not(.about-tagline):has(~ .about-story-map) {
       grid-column: 2;
       max-inline-size: var(--measure-panel);
       margin-block: 0;
     }
 
-    [data-spw-surface="about"] #about-frame > p:not(.page-kicker):not(.page-lede) + p:not(.page-kicker):not(.page-lede) {
-      margin-top: 0.8rem;
+    [data-spw-surface="about"] #about-frame > .frame-body > .about-story-map ~ p:not(#about-origin-question) {
+      grid-column: auto;
+      max-inline-size: var(--measure-panel);
+      margin-block: 0;
+    }
+
+    [data-spw-surface="about"] #about-frame > .frame-actions {
+      grid-column: 1;
+      grid-row: 3;
+      align-self: start;
+      margin-block-start: 0;
+    }
+
+    [data-spw-surface="about"] #about-frame > .spw-brace-actions {
+      grid-column: 1 / -1;
     }
   }
 }
 
-[data-spw-surface="about"] #about-frame a:not(.operator-chip):not(.frame-sigil) {
+[data-spw-surface="about"] #about-frame a:not(.spw-chip):not(.frame-sigil) {
   color: color-mix(in srgb, var(--about-accent) 84%, var(--about-ink));
 }
 
@@ -403,7 +740,7 @@ body[data-spw-surface="about"] {
   gap: 0.95rem;
 }
 
-[data-spw-surface="about"] .frame-panel {
+[data-spw-surface="about"] :is(.spw-panel, .frame-panel) {
   min-width: 0;
   border-color: color-mix(in srgb, var(--about-line) 96%, transparent);
   border-radius: 12px;
@@ -419,7 +756,7 @@ body[data-spw-surface="about"] {
     transform var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
-[data-spw-surface="about"] .frame-panel:is(:hover, :focus-within) {
+[data-spw-surface="about"] :is(.spw-panel, .frame-panel):is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--about-accent) 18%, transparent);
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--about-accent) 8%, transparent),
@@ -427,7 +764,7 @@ body[data-spw-surface="about"] {
   transform: translateY(-1px);
 }
 
-[data-spw-surface="about"] .frame-panel h3 {
+[data-spw-surface="about"] :is(.spw-panel, .frame-panel) :is(h3, :where([data-spw-textual-role="subhead"])) {
   color: color-mix(in srgb, var(--about-ink) 90%, var(--about-accent-2));
   font-family: var(--site-sans-font, Inter, sans-serif);
   font-size: 1rem;
@@ -435,12 +772,12 @@ body[data-spw-surface="about"] {
   letter-spacing: 0.004em;
 }
 
-[data-spw-surface="about"] .frame-panel p,
-[data-spw-surface="about"] .frame-panel li {
+[data-spw-surface="about"] :is(.spw-panel, .frame-panel) p,
+[data-spw-surface="about"] :is(.spw-panel, .frame-panel) li {
   color: var(--about-ink-soft);
 }
 
-[data-spw-surface="about"] .frame-panel strong {
+[data-spw-surface="about"] :is(.spw-panel, .frame-panel) strong {
   color: color-mix(in srgb, var(--about-ink) 92%, var(--about-accent));
 }
 
@@ -448,14 +785,14 @@ body[data-spw-surface="about"] {
    6. Links and operator chips
    ========================================================================== */
 
-[data-spw-surface="about"] a:not(.frame-card):not(.operator-chip):not(.frame-sigil):not(.syntax-token) {
+[data-spw-surface="about"] a:not(.frame-card):not(.spw-chip):not(.frame-sigil):not(.syntax-token) {
   color: color-mix(in srgb, var(--about-accent) 86%, var(--about-ink));
   text-decoration-color: color-mix(in srgb, var(--about-accent) 28%, transparent);
   text-underline-offset: 0.16em;
 }
 
-[data-spw-surface="about"] a:not(.frame-card):not(.operator-chip):not(.frame-sigil):not(.syntax-token):hover,
-[data-spw-surface="about"] a:not(.frame-card):not(.operator-chip):not(.frame-sigil):not(.syntax-token):focus-visible {
+[data-spw-surface="about"] a:not(.frame-card):not(.spw-chip):not(.frame-sigil):not(.syntax-token):hover,
+[data-spw-surface="about"] a:not(.frame-card):not(.spw-chip):not(.frame-sigil):not(.syntax-token):focus-visible {
   color: color-mix(in srgb, var(--about-accent-2) 82%, var(--about-accent));
   text-decoration-color: currentColor;
   outline: none;
@@ -465,8 +802,8 @@ body[data-spw-surface="about"] {
   gap: 0.5rem 0.6rem;
 }
 
-[data-spw-surface="about"] .operator-chip {
-  border-radius: 999px;
+[data-spw-surface="about"] .spw-chip {
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, rgba(255,255,255,0.18), transparent 62%),
     color-mix(in srgb, var(--about-accent) 7%, transparent);
@@ -477,8 +814,8 @@ body[data-spw-surface="about"] {
     0 1px 3px rgba(35, 22, 16, 0.04);
 }
 
-[data-spw-surface="about"] .operator-chip:hover,
-[data-spw-surface="about"] .operator-chip:focus-visible {
+[data-spw-surface="about"] .spw-chip:hover,
+[data-spw-surface="about"] .spw-chip:focus-visible {
   background:
     linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in srgb, var(--about-accent) 11%, transparent);
@@ -500,8 +837,8 @@ body[data-spw-surface="about"] {
     var(--about-surface);
 }
 
-[data-spw-surface="about"] #documentation-register .frame-panel,
-[data-spw-surface="about"] #website-register .frame-panel {
+[data-spw-surface="about"] #documentation-register :is(.spw-panel, .frame-panel),
+[data-spw-surface="about"] #website-register :is(.spw-panel, .frame-panel) {
   background:
     linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in srgb, var(--about-surface-matte) 94%, transparent);
@@ -514,10 +851,101 @@ body[data-spw-surface="about"] {
    ========================================================================== */
 
 [data-spw-surface="about"] #boonhonk-register {
+  /* Nested in data-spw-cluster, so it is not main > .spw-frame. */
+  container-type: inline-size;
+  container-name: spw-region;
   background:
     radial-gradient(circle at top left, color-mix(in srgb, var(--about-accent-3-soft) 88%, transparent), transparent 34%),
     linear-gradient(180deg, color-mix(in srgb, var(--about-accent-soft) 42%, transparent), transparent 18%),
     var(--about-surface);
+}
+
+[data-spw-surface="about"] #boonhonk-window-theme > #boonhonk-valence-study {
+  --spw-image-frame-pad: clamp(0.3rem, 0.8cqi, 0.46rem);
+  --spw-image-frame-line: color-mix(in srgb, var(--boon-border) 28%, var(--about-line));
+  --spw-image-mat: color-mix(in srgb, var(--about-surface-strong) 94%, var(--boon-bg-soft) 6%);
+  inline-size: min(100%, 36rem);
+  margin-block: clamp(0.75rem, 1.8cqi, 1.05rem);
+  scroll-margin-block-start: clamp(4.5rem, 10vh, 7rem);
+  box-shadow: 0 0.85rem 2rem color-mix(in srgb, var(--about-ink) 7%, transparent);
+}
+
+[data-spw-surface="about"] #boonhonk-valence-study > picture {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: clip;
+  border-radius: calc(var(--component-radius-tight, 8px) - 2px);
+  background: color-mix(in srgb, var(--about-surface-matte) 88%, var(--boon-bg-soft) 12%);
+}
+
+[data-spw-surface="about"] #boonhonk-valence-study img {
+  aspect-ratio: 16 / 10;
+  border-radius: inherit;
+}
+
+[data-spw-surface="about"] #boonhonk-valence-study figcaption {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.32rem;
+  padding: clamp(0.74rem, 1.8cqi, 1rem) clamp(0.78rem, 2cqi, 1.1rem) clamp(0.82rem, 2.2cqi, 1.08rem);
+  border-block-start: 1px solid color-mix(in srgb, var(--boon-border) 18%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--boon-bg-soft) 14%, transparent), transparent 58%),
+    color-mix(in srgb, var(--about-surface-strong) 96%, transparent);
+}
+
+[data-spw-surface="about"] #boonhonk-valence-study figcaption strong {
+  color: color-mix(in srgb, var(--about-ink) 84%, var(--boon-border));
+  font-size: clamp(0.92rem, 1.5cqi, 1.04rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+[data-spw-surface="about"] #boonhonk-valence-study figcaption span {
+  max-inline-size: 58ch;
+  color: var(--about-ink-soft);
+  line-height: 1.48;
+}
+
+[data-spw-surface="about"] #boonhonk-register .frame-grid {
+  align-items: stretch;
+  gap: clamp(0.65rem, 1.4cqi, 1.05rem);
+}
+
+[data-spw-surface="about"] #boonhonk-register :is(.spw-panel, .frame-panel) {
+  min-width: 0;
+}
+
+[data-spw-surface="about"] #boonhonk-register .spw-route-bridge {
+  margin-block-start: 1rem;
+}
+
+@container spw-region (max-width: 36rem) {
+  [data-spw-surface="about"] #boonhonk-window-theme > #boonhonk-valence-study {
+    --spw-image-frame-pad: 0.28rem;
+    inline-size: 100%;
+    box-shadow: 0 0.65rem 1.4rem color-mix(in srgb, var(--about-ink) 5%, transparent);
+  }
+
+  [data-spw-surface="about"] #boonhonk-valence-study figcaption {
+    padding: 0.7rem 0.76rem 0.8rem;
+  }
+
+  [data-spw-surface="about"] #boonhonk-register .frame-grid {
+    grid-template-columns: 1fr;
+  }
+
+  [data-spw-surface="about"] #boonhonk-register :is(.spw-panel, .frame-panel)[data-spw-pack-span="full"] {
+    grid-column: 1;
+  }
+}
+
+@container spw-region (min-width: 40rem) {
+  [data-spw-surface="about"] #boonhonk-register .frame-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  }
 }
 
 [data-spw-surface="about"] #boonhonk-register .boonhonk-mixer-panel {
@@ -627,7 +1055,7 @@ body[data-spw-surface="about"] {
   color: var(--honk-color);
 }
 
-@media (max-width: 719px) {
+@media (max-width: 45rem) {
   [data-spw-surface="about"] #boonhonk-disposition-diagram .spw-svg-rail {
     display: flex;
     flex-wrap: wrap;
@@ -691,7 +1119,7 @@ body[data-spw-surface="about"] {
     var(--about-surface-strong);
 }
 
-[data-spw-surface="about"] #nutrition-register .frame-panel {
+[data-spw-surface="about"] #nutrition-register :is(.spw-panel, .frame-panel) {
   background:
     linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     linear-gradient(135deg, color-mix(in srgb, var(--about-accent-2) 7%, transparent), transparent 42%),
@@ -734,7 +1162,7 @@ body[data-spw-surface="about"] {
   line-height: 1.08;
 }
 
-[data-spw-surface="about"] h3 {
+[data-spw-surface="about"] :is(h3, :where([data-spw-textual-role="subhead"])) {
   color: color-mix(in srgb, var(--about-ink) 88%, var(--about-accent));
   font-family: var(--site-sans-font, Inter, sans-serif);
   font-size: 1rem;
@@ -746,10 +1174,59 @@ body[data-spw-surface="about"] {
    14. Responsive
    ========================================================================== */
 
-@media (max-width: 760px) {
+@media (max-width: 48rem) {
   [data-spw-surface="about"] #about-title {
     max-width: none;
     font-size: 2rem;
+  }
+
+  [data-spw-surface="about"] #about-frame > .frame-topline {
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 0;
+    min-width: 0;
+  }
+
+  [data-spw-surface="about"] #about-frame > .frame-topline > .frame-sigil {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    margin-inline-start: 0;
+    max-inline-size: calc(100% - 1.75rem);
+  }
+
+  [data-spw-surface="about"] #about-frame .mode-switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  [data-spw-surface="about"] #about-frame .mode-switch::before {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  [data-spw-surface="about"] #about-frame .mode-switch > .frame-sigil {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  [data-spw-surface="about"] #about-frame > .frame-topline > .spec-strip {
+    flex: 0 1 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.28rem 0.38rem;
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+
+  [data-spw-surface="about"] #about-frame .spec-pill {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   [data-spw-surface="about"] .frame-grid {
@@ -762,8 +1239,8 @@ body[data-spw-surface="about"] {
   }
 }
 
-@media (max-width: 520px) {
-  [data-spw-surface="about"] .frame-panel {
+@media (max-width: 32rem) {
+  [data-spw-surface="about"] :is(.spw-panel, .frame-panel) {
     min-height: 0;
   }
 }
@@ -773,12 +1250,42 @@ body[data-spw-surface="about"] {
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  [data-spw-surface="about"] .site-frame,
-  [data-spw-surface="about"] .frame-panel,
+  [data-spw-surface="about"] .spw-frame,
+  [data-spw-surface="about"] :is(.spw-panel, .frame-panel),
   [data-spw-surface="about"] .about-story-map__item,
-  [data-spw-surface="about"] .operator-chip {
+  [data-spw-surface="about"] .spw-chip {
     transition: none !important;
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/* A sister site framed live (spw.quest/embed, the one page it lets a frame
+   hold). The card draws its own surface, so the frame draws nothing; its
+   height follows the card at each width, with no script on this side. */
+:where(body[data-spw-surface="about"]) .spw-embed-figure {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+}
+
+:where(body[data-spw-surface="about"]) .spw-embed {
+  display: block;
+  width: 100%;
+  height: 170px;
+  border: 0;
+  background: transparent;
+}
+
+:where(body[data-spw-surface="about"]) .spw-embed-figure figcaption {
+  color: var(--about-ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 40rem) {
+  :where(body[data-spw-surface="about"]) .spw-embed {
+    height: 240px;
   }
 }

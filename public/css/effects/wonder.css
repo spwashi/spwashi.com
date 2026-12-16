@@ -19,42 +19,7 @@
        html[data-spw-persona]
    ========================================================================== */
 
-:root {
-  --wonder-accent-color: var(--spw-wonder-accent-base-color, var(--amber, #ffbf00));
-  --delight-color: var(--spw-delight-base-color, var(--teal, #008080));
-  --spw-curiosity-color:
-    color-mix(in srgb, var(--op-probe-color, #8f5cff) 70%, var(--amber, #ffbf00));
-  --spw-relationship-color:
-    color-mix(in srgb, var(--op-ref-color, #2f6fba) 64%, var(--op-topic-color, #2e9f7f));
-  --spw-architecture-color:
-    color-mix(in srgb, var(--op-frame-color, #008080) 62%, var(--op-object-color, #c2872b));
-  --spw-curiosity-reward: 0;
-  --spw-relationship-reward: 0;
-  --spw-architecture-reward: 0;
-  --spw-conceptual-nuance: 0;
 
-  /* Align with core motion ladder — taste favors settle over bounce. */
-  --spw-wonder-duration-fast: var(--duration-fast, 140ms);
-  --spw-wonder-duration-base: var(--duration-base, 220ms);
-  --spw-wonder-duration-deliberate: var(--duration-deliberate, 360ms);
-  --spw-wonder-duration-slow: var(--duration-slow, 480ms);
-
-  --spw-wonder-ease: var(--ease-paper, var(--cinematic-ease, ease-in-out));
-  --spw-wonder-ease-settle: var(--ease-settle, ease-out);
-  --spw-wonder-ease-mechanical: var(--ease-mechanical, ease);
-
-  --spw-wonder-ring:
-    0 0 0 1px color-mix(in srgb, var(--wonder-accent-color) 16%, transparent),
-    0 4px 12px color-mix(in srgb, var(--wonder-accent-color) 6%, transparent);
-
-  --spw-delight-ring:
-    0 0 0 1px color-mix(in srgb, var(--delight-color) 18%, transparent),
-    0 4px 12px color-mix(in srgb, var(--delight-color) 6%, transparent);
-
-  /* Burst/scale taste knobs — keep recognition, avoid carnival. */
-  --spw-delight-burst-scale: 1.035;
-  --spw-delight-burst-glow: 12px;
-}
 
 /* ==========================================================================
    1. Shared wonder-ready targets
@@ -64,17 +29,19 @@
    ========================================================================== */
 
 :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .mode-panel,
   .software-card,
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .spw-topic,
   [data-spw-topic],
   .spw-delimiter,
   .spw-svg-surface,
+  .spw-svg-figure,
+  .image-study,
   .spw-metaphysics-host,
   .spw-wonder-block,
   .spw-scaffold,
@@ -88,13 +55,80 @@
   [data-spw-accent-concept],
   [data-spw-visual-cues],
   [data-spw-region-role]
-) {
+):where(:not([data-spw-floating-chrome="true"])) {
+  /* Floating chrome owns its own position; a charge or region role arriving
+     with the idle flourish pack must not turn a fixed rail relative. */
   /* Debug / inspection */
   --spw-debug-layer-owner: "effects";
   --spw-debug-layer-color: #d23669;
 
   /* Layering / containment */
   position: relative;
+}
+
+/* paint_composite alignment: operator/grammar chips isolate paint so
+   flourish resonance (--spw-resonance / data-spw-resonance-probe) does not
+   dirty large layout subtrees (coordinate_parity with operators + attention). */
+:where(
+  .spw-chip,
+  .spec-pill,
+  .spw-topic,
+  [data-spw-topic],
+  .persona-chip,
+  .spw-component-tag,
+  .spw-guide-chip,
+  [data-spw-operator],
+  [data-spw-sigil]
+) {
+  contain: layout paint style;
+}
+
+:where([data-spw-operator]:is(:hover, :focus-visible), [data-spw-sigil]:is(:hover, :focus-visible)) {
+  /* Keep interaction paint local; geometry stays structural (operators catalog). */
+  will-change: box-shadow, filter;
+}
+
+/* ==========================================================================
+   Interaction Phase Semantics
+   --------------------------------------------------------------------------
+   Drives visual feedback when JS sets data-spw-interaction-phase on
+   interactable elements (approach, prime, charge, inspect, discover, settle).
+
+   Scoped under body on purpose. interaction/progression.js writes the same
+   attribute on html as the page's story phase, and a bare attribute selector
+   matched the root: approach lifted the whole page 1px, charge scaled the
+   whole document, and settle left transform: translateY(0) on html. Any
+   transform on html makes it the containing block for fixed chrome, so the
+   reward dock and satchel were pinned to the bottom of the document instead
+   of the viewport (css-instruction.spw#flow_ownership, containing_block).
+   ========================================================================== */
+
+:where(body [data-spw-interaction-phase="approach"]) {
+  transform: translateY(-1px);
+  transition: transform var(--spw-wonder-duration-fast) var(--spw-wonder-ease-settle);
+}
+
+:where(body [data-spw-interaction-phase="inspect"]) {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 35%, transparent);
+  transition: box-shadow var(--spw-wonder-duration-base) var(--spw-wonder-ease);
+}
+
+:where(body [data-spw-interaction-phase="charge"]) {
+  transform: scale(0.985);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber, #ffbf00) 45%, transparent);
+  transition: transform var(--spw-wonder-duration-fast) var(--spw-wonder-ease),
+              box-shadow var(--spw-wonder-duration-fast) var(--spw-wonder-ease);
+}
+
+:where(body [data-spw-interaction-phase="settle"]) {
+  transform: translateY(0);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 20%, transparent);
+  transition: transform var(--spw-wonder-duration-base) var(--spw-wonder-ease-settle),
+              box-shadow var(--spw-wonder-duration-base) var(--spw-wonder-ease-settle);
+}
+
+html[data-spw-reduce-motion="on"] :where([data-spw-operator], [data-spw-sigil]) {
+  will-change: auto;
 }
 
 /* ==========================================================================
@@ -130,7 +164,7 @@
 }
 
 :where(
-  .operator-chip.spw-delight,
+  .spw-chip.spw-delight,
   .spec-pill.spw-delight,
   .spw-topic.spw-delight,
   [data-spw-topic].spw-delight,
@@ -141,8 +175,8 @@
 }
 
 :where(
-  .site-frame[data-spw-delight="settled"],
-  .frame-panel[data-spw-delight="settled"],
+  .spw-frame[data-spw-delight="settled"],
+  :is(.spw-panel, .frame-panel)[data-spw-delight="settled"],
   .frame-card[data-spw-delight="settled"],
   .mode-panel[data-spw-delight="settled"]
 ) {
@@ -181,13 +215,15 @@
 }
 
 :where(
-  .site-frame[data-spw-wonder-state="resonant"],
-  .frame-panel[data-spw-wonder-state="resonant"],
+  .spw-frame[data-spw-wonder-state="resonant"],
+  :is(.spw-panel, .frame-panel)[data-spw-wonder-state="resonant"],
   .frame-card[data-spw-wonder-state="resonant"],
   .mode-panel[data-spw-wonder-state="resonant"],
   .intent-cluster[data-spw-wonder-state="resonant"],
   .context-edge-card[data-spw-wonder-state="resonant"],
   .topic-photo-card[data-spw-wonder-state="resonant"],
+  .image-study[data-spw-wonder-state="resonant"],
+  .spw-svg-figure[data-spw-wonder-state="resonant"],
   .math-lens-card[data-spw-wonder-state="resonant"]
 ) {
   box-shadow:
@@ -209,6 +245,7 @@
   .intent-cluster[data-spw-wonder-state="resonant"] .intent-cluster-kicker,
   .context-edge-card[data-spw-wonder-state="resonant"] .intent-cluster-kicker,
   .topic-photo-card[data-spw-wonder-state="resonant"] figcaption strong,
+  .image-study[data-spw-wonder-state="resonant"] figcaption strong,
   .math-lens-card[data-spw-wonder-state="resonant"] .frame-card-sigil
 ) {
   color: var(--wonder-accent-color) !important;
@@ -237,38 +274,15 @@ html[data-spw-interaction-wonder="architecture"] {
   --wonder-accent-color: var(--spw-architecture-color);
 }
 
-:where(
-  [data-spw-operator="wonder"],
-  [data-spw-operator="probe"],
-  [data-spw-operator="action"],
-  [data-spw-accent-concept],
-  [data-spw-visual-cues]
-) {
+:where([data-spw-operator="wonder"], [data-spw-operator="probe"], [data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"], [data-spw-accent-concept], [data-spw-visual-cues]) {
   --spw-reward-color: var(--spw-curiosity-color);
 }
 
-:where(
-  [data-spw-operator="ref"],
-  [data-spw-operator="route"],
-  [data-spw-operator="stream"],
-  [data-spw-operator="surface"],
-  main [data-spw-related-routes],
-  main [data-spw-route-link],
-  main [data-spw-route-family]
-) {
+:where([data-spw-operator="potential"], [data-spw-operator="ref"], [data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"], [data-spw-operator="value"], [data-spw-operator="stream"], main [data-spw-related-routes], main [data-spw-route-link], main [data-spw-route-family]) {
   --spw-reward-color: var(--spw-relationship-color);
 }
 
-:where(
-  [data-spw-operator="frame"],
-  [data-spw-operator="address"],
-  [data-spw-operator="object"],
-  [data-spw-operator="integration"],
-  main [data-spw-region-role],
-  main [data-spw-component-kind],
-  main [data-spw-kind="frame"],
-  main [data-spw-kind="surface"]
-) {
+:where([data-spw-operator="frame"], [data-spw-operator="address"], [data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"], main [data-spw-region-role], main [data-spw-component-kind], main [data-spw-kind="frame"], main [data-spw-kind="surface"]) {
   --spw-reward-color: var(--spw-architecture-color);
 }
 
@@ -278,7 +292,7 @@ html[data-spw-interaction-wonder="architecture"] {
   main [data-spw-component-kind],
   main [data-spw-accent-concept],
   main [data-spw-visual-cues],
-  .operator-chip,
+  .spw-chip,
   .frame-sigil,
   .spw-component-tag,
   .spw-guide-chip
@@ -297,7 +311,7 @@ html[data-spw-interaction-wonder="architecture"] {
   main [data-spw-component-kind],
   main [data-spw-accent-concept],
   main [data-spw-visual-cues],
-  .operator-chip,
+  .spw-chip,
   .frame-sigil,
   .spw-component-tag,
   .spw-guide-chip
@@ -323,12 +337,7 @@ html[data-spw-interaction-wonder="architecture"] {
     inset 0 0 0 1px color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 10%, transparent);
 }
 
-:where(html[data-spw-concept-relation="curiosity"]) :where(
-  main [data-spw-accent-concept],
-  main [data-spw-visual-cues],
-  .operator-chip[data-spw-operator="probe"],
-  .operator-chip[data-spw-operator="wonder"]
-) {
+:where(html[data-spw-concept-relation="curiosity"]) :where(main [data-spw-accent-concept], main [data-spw-visual-cues], .spw-chip:is([data-spw-operator="wonder"], [data-spw-operator="probe"])) {
   --spw-reward-color: var(--spw-curiosity-color);
   box-shadow:
     var(--spw-local-shadow, none),
@@ -336,12 +345,7 @@ html[data-spw-interaction-wonder="architecture"] {
     0 0 10px color-mix(in srgb, var(--spw-curiosity-color) calc(var(--spw-curiosity-reward, 0) * 10%), transparent);
 }
 
-:where(html[data-spw-concept-relation="relationship"]) :where(
-  main [data-spw-related-routes],
-  main [data-spw-feature],
-  .operator-chip[data-spw-operator="ref"],
-  .operator-chip[data-spw-operator="route"]
-) {
+:where(html[data-spw-concept-relation="relationship"]) :where(main [data-spw-related-routes], main [data-spw-feature], .spw-chip:is([data-spw-operator="potential"], [data-spw-operator="ref"]), .spw-chip:is([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"])) {
   --spw-reward-color: var(--spw-relationship-color);
   box-shadow:
     var(--spw-local-shadow, none),
@@ -349,13 +353,7 @@ html[data-spw-interaction-wonder="architecture"] {
     0 0 10px color-mix(in srgb, var(--spw-relationship-color) calc(var(--spw-relationship-reward, 0) * 10%), transparent);
 }
 
-:where(html[data-spw-concept-relation="architecture"]) :where(
-  main [data-spw-region-role],
-  main [data-spw-component-kind],
-  .operator-chip[data-spw-operator="frame"],
-  .operator-chip[data-spw-operator="address"],
-  .operator-chip[data-spw-operator="object"]
-) {
+:where(html[data-spw-concept-relation="architecture"]) :where(main [data-spw-region-role], main [data-spw-component-kind], .spw-chip:is([data-spw-operator="frame"], [data-spw-operator="address"]), .spw-chip:is([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"])) {
   --spw-reward-color: var(--spw-architecture-color);
   box-shadow:
     var(--spw-local-shadow, none),
@@ -364,23 +362,93 @@ html[data-spw-interaction-wonder="architecture"] {
 }
 
 @supports selector(:has(*)) {
-  :where(main, body):has(:where([data-spw-operator="wonder"], [data-spw-operator="probe"]):is(:hover, :focus-visible))
-    :where(main [data-spw-feature], main [data-spw-accent-concept], main [data-spw-visual-cues]) {
+  :where(main, body):has(:where([data-spw-operator="wonder"], [data-spw-operator="probe"]):is(:hover, :focus-visible)) :where(main [data-spw-feature], main [data-spw-accent-concept], main [data-spw-visual-cues], [data-spw-operator="wonder"], [data-spw-operator="probe"]) {
     --spw-reward-color: var(--spw-curiosity-color);
     --spw-resonance: 0.42;
   }
 
-  :where(main, body):has(:where([data-spw-operator="ref"], [data-spw-operator="route"], [data-spw-operator="stream"]):is(:hover, :focus-visible))
-    :where(main [data-spw-related-routes], main [data-spw-route-link], main [data-spw-feature]) {
+  :where(main, body):has(:where([data-spw-operator="potential"], [data-spw-operator="ref"], [data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"], [data-spw-operator="value"], [data-spw-operator="stream"]):is(:hover, :focus-visible)) :where(main [data-spw-related-routes], main [data-spw-route-link], main [data-spw-feature], [data-spw-operator="potential"], [data-spw-operator="ref"]) {
     --spw-reward-color: var(--spw-relationship-color);
     --spw-resonance: 0.4;
   }
 
-  :where(main, body):has(:where([data-spw-operator="frame"], [data-spw-operator="address"], [data-spw-operator="object"]):is(:hover, :focus-visible))
-    :where(main [data-spw-region-role], main [data-spw-component-kind], main [data-spw-kind]) {
+  :where(main, body):has(:where([data-spw-operator="frame"], [data-spw-operator="address"], [data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]):is(:hover, :focus-visible)) :where(main [data-spw-region-role], main [data-spw-component-kind], main [data-spw-kind], [data-spw-operator="frame"], [data-spw-operator="address"], [data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]) {
     --spw-reward-color: var(--spw-architecture-color);
     --spw-resonance: 0.38;
   }
+
+  :where(main, body):has(:where([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]):is(:hover, :focus-visible)) :where([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]) {
+    --spw-resonance: 0.45;
+  }
+
+  :where(main, body):has(:where([data-spw-operator="perspective"], [data-spw-operator="situate"]):is(:hover, :focus-visible)) :where([data-spw-operator="perspective"], [data-spw-operator="situate"]) {
+    --spw-resonance: 0.45;
+  }
+
+  :where(main, body):has(:where([data-spw-operator="concept"], [data-spw-operator="topic"], [data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]):is(:hover, :focus-visible)) :where([data-spw-operator="concept"], [data-spw-operator="topic"], [data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]) {
+    --spw-resonance: 0.36;
+  }
+}
+
+/* ==========================================================================
+   4.1 Resonance Depth Microinteractions
+   --------------------------------------------------------------------------
+   Fine-grained physical presence, elevation, and tactile response across
+   operator families.
+   ========================================================================== */
+
+:where(.spw-chip, [data-spw-operator]):is([data-spw-operator="wonder"], [data-spw-operator="probe"]):is(:hover, :focus-visible) {
+  transform: translateY(var(--spw-control-hover-lift, -1px));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--op-probe-color) 38%, transparent),
+    var(--op-probe-glow);
+}
+
+:where(.spw-chip, [data-spw-operator]):is([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]):is(:hover, :focus-visible) {
+  transform: translateY(var(--spw-control-hover-lift, -1px)) scale(var(--spw-hover-scale, 1.006));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--op-object-color) 38%, transparent),
+    var(--op-object-glow);
+}
+
+:where(.spw-chip, [data-spw-operator]):is([data-spw-operator="potential"], [data-spw-operator="ref"]):is(:hover, :focus-visible) {
+  transform: translateY(var(--spw-control-hover-lift, -1px));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--op-ref-color) 38%, transparent),
+    var(--op-ref-glow);
+}
+
+:where(.spw-chip, [data-spw-operator]):is([data-spw-operator="perspective"], [data-spw-operator="situate"], [data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]):is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--op-action-color) 42%, transparent),
+    var(--op-action-glow);
+}
+
+:where(.spw-chip, [data-spw-operator]):is([data-spw-operator="concept"], [data-spw-operator="topic"], [data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]):is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--op-topic-color) 38%, transparent),
+    var(--op-topic-glow);
+}
+
+:where(.spw-chip, [data-spw-operator]):is([data-spw-operator="substrate"], [data-spw-operator="meta"]):is(:hover, :focus-visible) {
+  transform: translateY(-0.5px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--op-substrate-color) 34%, transparent),
+    var(--op-substrate-glow);
+}
+
+:where(.spw-chip, [data-spw-operator]):is([data-spw-operator="ground"], [data-spw-operator="baseline"], [data-spw-operator="intrinsic"]):is(:hover, :focus-visible) {
+  transform: translateY(0);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--op-baseline-color) 30%, transparent),
+    var(--op-baseline-glow);
+}
+
+:where(.spw-chip, [data-spw-operator]):active {
+  transform: scale(0.975);
+  transition-duration: var(--duration-instant, 60ms);
 }
 
 /* ==========================================================================
@@ -391,7 +459,7 @@ html[data-spw-interaction-wonder="architecture"] {
    ========================================================================== */
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .spw-topic,
   [data-spw-topic],
@@ -408,7 +476,7 @@ html[data-spw-interaction-wonder="architecture"] {
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .spw-topic,
   [data-spw-topic],
@@ -427,7 +495,7 @@ html[data-spw-interaction-wonder="architecture"] {
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .spw-topic,
   [data-spw-topic],
@@ -447,7 +515,7 @@ html[data-spw-interaction-wonder="architecture"] {
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .spw-topic,
   [data-spw-topic],
@@ -490,8 +558,8 @@ html[data-spw-interaction-wonder="architecture"] {
 }
 
 :where(
-  .site-frame[data-spw-charge="sustained"],
-  .frame-panel[data-spw-charge="sustained"],
+  .spw-frame[data-spw-charge="sustained"],
+  :is(.spw-panel, .frame-panel)[data-spw-charge="sustained"],
   .frame-card[data-spw-charge="sustained"],
   .mode-panel[data-spw-charge="sustained"]
 ) {
@@ -578,7 +646,7 @@ html[data-spw-semantic-density="minimal"] .persona-selector-mount {
   opacity: 0.6;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .persona-selector-frame {
     width: 100%;
     justify-content: space-between;
@@ -605,7 +673,7 @@ html[data-spw-semantic-density="minimal"] .persona-selector-mount {
   border-color: var(--teal-soft, #1a9999) !important;
 }
 
-[data-spw-persona="viewer"] :where(.site-frame, .frame-panel, .frame-card)[data-spw-wonder-state="resonant"] {
+[data-spw-persona="viewer"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card)[data-spw-wonder-state="resonant"] {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--wonder-accent-color) 18%, transparent),
     0 0 14px color-mix(in srgb, var(--wonder-accent-color) 10%, transparent);
@@ -616,7 +684,7 @@ html[data-spw-semantic-density="minimal"] .persona-selector-mount {
   letter-spacing: 0.05em;
 }
 
-[data-spw-persona="doodler"] :where(.operator-chip, .spw-topic, [data-spw-topic])[data-spw-wonder-state="accented"] {
+[data-spw-persona="doodler"] :where(.spw-chip, .spw-topic, [data-spw-topic])[data-spw-wonder-state="accented"] {
   transform: rotate(-1deg);
 }
 
@@ -688,7 +756,7 @@ html[data-spw-semantic-density="minimal"] .persona-selector-mount {
   min-height: 1.95rem;
   padding: 0.2rem 0.58rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal-soft, #1a9999)) 22%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 92%, transparent);
   color: color-mix(in srgb, var(--active-op-color, var(--teal-soft, #1a9999)) 84%, var(--ink, currentColor));
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
@@ -831,7 +899,7 @@ html[data-spw-semantic-density="minimal"] .persona-selector-mount {
   opacity: 1;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   .frame-prompt-copy {
     position: static;
     margin-top: 0.2rem;
@@ -841,24 +909,79 @@ html[data-spw-semantic-density="minimal"] .persona-selector-mount {
 /* ==========================================================================
    10. Metaphysics scaffolding
    --------------------------------------------------------------------------
-   Supports related JS for progressive reveal, attention pinning, and stateful
-   image or figure inspection.
+   Empty .spw-scaffold hosts spend a paper-maquette plate via background-image.
+   Hosts that already hold img/svg keep the photo; the debug label is inspect-only.
+   Tiles live in public/images/assets/motifs/ornament-scaffold-*-display.{avif,webp}.
    ========================================================================== */
 
 .spw-scaffold {
+  --spw-scaffold-image: none;
   position: relative;
   margin-bottom: 1.5rem;
   padding: 0.5rem;
   border: 1px dashed var(--line-strong, #008080);
   border-radius: 6px;
-  background: var(--surface-soft, rgba(255, 255, 255, 0.05));
+  background-color: var(--surface-soft, rgba(255, 255, 255, 0.05));
+  background-image: var(--spw-scaffold-image);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 
-.spw-scaffold::before {
+.spw-scaffold:not(:has(img, svg, .spw-svg-surface)) {
+  --spw-scaffold-image: image-set(
+    url('/public/images/assets/motifs/ornament-scaffold-bone-display.avif') type('image/avif'),
+    url('/public/images/assets/motifs/ornament-scaffold-bone-display.webp') type('image/webp')
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: clamp(10rem, 42vw, 22rem);
+}
+
+.spw-scaffold[data-spw-accent="lattice"]:not(:has(img, svg, .spw-svg-surface)) {
+  --spw-scaffold-image: image-set(
+    url('/public/images/assets/motifs/ornament-scaffold-lattice-display.avif') type('image/avif'),
+    url('/public/images/assets/motifs/ornament-scaffold-lattice-display.webp') type('image/webp')
+  );
+}
+
+.spw-scaffold[data-spw-accent="flow"]:not(:has(img, svg, .spw-svg-surface)) {
+  --spw-scaffold-image: image-set(
+    url('/public/images/assets/motifs/ornament-scaffold-flow-display.avif') type('image/avif'),
+    url('/public/images/assets/motifs/ornament-scaffold-flow-display.webp') type('image/webp')
+  );
+}
+
+.spw-scaffold:not(:has(img, svg, .spw-svg-surface)) > figcaption {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--paper, #f8f7f5) 88%, transparent);
+}
+
+html[data-spw-color-mode="dark"] .spw-scaffold:not(:has(img, svg, .spw-svg-surface)) {
+  background-color: color-mix(in srgb, var(--charcoal-dark, #111) 62%, transparent);
+  background-blend-mode: multiply;
+}
+
+html[data-spw-color-mode="dark"] .spw-scaffold:not(:has(img, svg, .spw-svg-surface)) > figcaption {
+  background: color-mix(in srgb, var(--charcoal-dark, #111) 78%, transparent);
+}
+
+html[data-spw-high-contrast="on"] .spw-scaffold {
+  --spw-scaffold-image: none;
+  background-image: none;
+}
+
+html:is([data-spw-debug-mode="on"], [data-spw-debug~="css"]) .spw-scaffold::before {
   content: "SCFFLD@METAPHYSICS";
   position: absolute;
   top: -10px;
   left: 10px;
+  z-index: 2;
   padding: 0 6px;
   border: 1px solid var(--line-strong);
   background: var(--charcoal-dark, #111);
@@ -889,8 +1012,8 @@ html[data-spw-semantic-density="minimal"] .persona-selector-mount {
 }
 
 [data-spw-semantics="unlocked"] :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .mode-panel,
   .spw-svg-surface,
@@ -1015,9 +1138,7 @@ html[data-spw-active-layers="core"] :where(
 }
 
 /* Computational modulation: higher layer count = slightly more present wonder (still restrained). */
-:root {
-  --spw-wonder-layer-mod: calc(1 + (var(--spw-runtime-layer-count, 2) - 2) * 0.05);
-}
+
 [data-spw-wonder-state] {
   animation-duration: calc(var(--spw-wonder-duration-slow, 480ms) * 2.4 / var(--spw-wonder-layer-mod, 1));
 }
@@ -1071,32 +1192,31 @@ html[data-spw-active-layers="core"] :where(
    ========================================================================== */
 
 @supports selector(:has(*)) {
-  :where(main, body):has(:where([data-spw-operator="frame"]:is(:hover, :focus-visible)))
-    :where([data-spw-operator="frame"]:not(:hover):not(:focus-visible)) {
+  :where(main, body):has(:where([data-spw-operator="frame"], [data-spw-operator="address"]):is(:hover, :focus-visible)) :where([data-spw-operator="frame"], [data-spw-operator="address"]):not(:hover):not(:focus-visible) {
     --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
   }
-  :where(main, body):has(:where([data-spw-operator="object"]:is(:hover, :focus-visible)))
-    :where([data-spw-operator="object"]:not(:hover):not(:focus-visible)) {
+  :where(main, body):has(:where([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]):is(:hover, :focus-visible)) :where([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]):not(:hover):not(:focus-visible) {
     --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
   }
-  :where(main, body):has(:where([data-spw-operator="probe"]:is(:hover, :focus-visible)))
-    :where([data-spw-operator="probe"]:not(:hover):not(:focus-visible)) {
+  :where(main, body):has(:where([data-spw-operator="wonder"], [data-spw-operator="probe"]):is(:hover, :focus-visible)) :where([data-spw-operator="wonder"], [data-spw-operator="probe"]):not(:hover):not(:focus-visible) {
     --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
   }
-  :where(main, body):has(:where([data-spw-operator="ref"]:is(:hover, :focus-visible)))
-    :where([data-spw-operator="ref"]:not(:hover):not(:focus-visible)) {
+  :where(main, body):has(:where([data-spw-operator="potential"], [data-spw-operator="ref"]):is(:hover, :focus-visible)) :where([data-spw-operator="potential"], [data-spw-operator="ref"]):not(:hover):not(:focus-visible) {
     --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
   }
-  :where(main, body):has(:where([data-spw-operator="action"]:is(:hover, :focus-visible)))
-    :where([data-spw-operator="action"]:not(:hover):not(:focus-visible)) {
+  :where(main, body):has(:where([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]):is(:hover, :focus-visible)) :where([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]):not(:hover):not(:focus-visible) {
     --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
   }
-  :where(main, body):has(:where([data-spw-operator="stream"]:is(:hover, :focus-visible)))
-    :where([data-spw-operator="stream"]:not(:hover):not(:focus-visible)) {
+  :where(main, body):has(:where([data-spw-operator="perspective"], [data-spw-operator="situate"]):is(:hover, :focus-visible)) :where([data-spw-operator="perspective"], [data-spw-operator="situate"]):not(:hover):not(:focus-visible) {
     --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
   }
-  :where(main, body):has(:where([data-spw-operator="surface"]:is(:hover, :focus-visible)))
-    :where([data-spw-operator="surface"]:not(:hover):not(:focus-visible)) {
+  :where(main, body):has(:where([data-spw-operator="concept"], [data-spw-operator="topic"]):is(:hover, :focus-visible)) :where([data-spw-operator="concept"], [data-spw-operator="topic"]):not(:hover):not(:focus-visible) {
+    --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
+  }
+  :where(main, body):has(:where([data-spw-operator="value"], [data-spw-operator="stream"]):is(:hover, :focus-visible)) :where([data-spw-operator="value"], [data-spw-operator="stream"]):not(:hover):not(:focus-visible) {
+    --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
+  }
+  :where(main, body):has(:where([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]):is(:hover, :focus-visible)) :where([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]):not(:hover):not(:focus-visible) {
     --spw-resonance: calc(var(--attention-field-radius, 0.4) * 1);
   }
 
@@ -1119,26 +1239,46 @@ html[data-spw-active-layers="core"] :where(
   }
 }
 
+/* Family resonance: OPERATOR_DEFINITIONS in operator-detection.js groups
+   sigils into families — frame/layer/vibration are all "resonance", ground/
+   binding are "grounding", integration/subject are "relational", concept-
+   edge/concept are "conceptual". Pinning one only ever echoed its own exact
+   type; this gives its kin a fainter echo too. Source of truth is the
+   `family` field on OPERATOR_DEFINITIONS — regroup here only if that field
+   changes. Declared before the exact-match block below, so a member that is
+   also the pinned type gets the stronger exact-match strength instead. */
+html[data-spw-resonance-family="resonance"] :where([data-spw-operator="frame"], [data-spw-operator="address"], [data-spw-operator="layer"], [data-spw-operator="vibration"]):not(:hover):not(:focus-visible),
+html[data-spw-resonance-family="grounding"] :where([data-spw-operator="ground"], [data-spw-operator="baseline"], [data-spw-operator="intrinsic"], [data-spw-operator="binding"]):not(:hover):not(:focus-visible),
+html[data-spw-resonance-family="relational"] :where([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"], [data-spw-operator="subject"], [data-spw-operator="merge"]):not(:hover):not(:focus-visible),
+html[data-spw-resonance-family="conceptual"] :where([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"], [data-spw-operator="concept"], [data-spw-operator="topic"]):not(:hover):not(:focus-visible) {
+  --spw-resonance: calc(var(--attention-field-radius, 0.4) * var(--attention-field-decay, 0.65) * 0.6);
+}
+
 /* Pinned resonance: when JS (or a future interaction) places
-   [data-spw-resonance-probe] on <html>, it acts as a sustained probe
-   across the whole page for that operator family. */
-html[data-spw-resonance-probe="frame"] :where([data-spw-operator="frame"]:not(:hover):not(:focus-visible)),
-html[data-spw-resonance-probe="object"] :where([data-spw-operator="object"]:not(:hover):not(:focus-visible)),
-html[data-spw-resonance-probe="probe"] :where([data-spw-operator="probe"]:not(:hover):not(:focus-visible)),
-html[data-spw-resonance-probe="ref"] :where([data-spw-operator="ref"]:not(:hover):not(:focus-visible)),
-html[data-spw-resonance-probe="action"] :where([data-spw-operator="action"]:not(:hover):not(:focus-visible)),
-html[data-spw-resonance-probe="stream"] :where([data-spw-operator="stream"]:not(:hover):not(:focus-visible)),
-html[data-spw-resonance-probe="surface"] :where([data-spw-operator="surface"]:not(:hover):not(:focus-visible)) {
+   [data-spw-resonance-probe] on <html>, it acts as a sustained probe for
+   that exact operator (plus its authored aliases — a chip may still carry
+   the pre-alignment sigil name directly in data-spw-operator). */
+html:is([data-spw-resonance-probe="frame"], [data-spw-resonance-probe="address"]) :where([data-spw-operator="frame"], [data-spw-operator="address"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="object"], [data-spw-resonance-probe="integration"], [data-spw-resonance-probe="integrate"]) :where([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="probe"], [data-spw-resonance-probe="wonder"]) :where([data-spw-operator="wonder"], [data-spw-operator="probe"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="ref"], [data-spw-resonance-probe="potential"]) :where([data-spw-operator="potential"], [data-spw-operator="ref"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="action"]) :where([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="perspective"]) :where([data-spw-operator="perspective"], [data-spw-operator="situate"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="topic"], [data-spw-resonance-probe="concept"]) :where([data-spw-operator="concept"], [data-spw-operator="topic"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="stream"]) :where([data-spw-operator="value"], [data-spw-operator="stream"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="surface"], [data-spw-resonance-probe="concept-edge"]) :where([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]):not(:hover):not(:focus-visible) {
   --spw-resonance: calc(var(--attention-field-radius, 0.4) * var(--attention-field-decay, 0.65) + 0.25);
 }
 
-html[data-spw-resonance-probe="frame"] :where(a, button, .operator-chip, .frame-sigil, .spec-pill)[data-spw-operator="frame"]:not(:hover):not(:focus-visible),
-html[data-spw-resonance-probe="object"] :where(a, button, .operator-chip, .frame-sigil, .spec-pill)[data-spw-operator="object"]:not(:hover):not(:focus-visible),
-html[data-spw-resonance-probe="probe"] :where(a, button, .operator-chip, .frame-sigil, .spec-pill)[data-spw-operator="probe"]:not(:hover):not(:focus-visible),
-html[data-spw-resonance-probe="ref"] :where(a, button, .operator-chip, .frame-sigil, .spec-pill)[data-spw-operator="ref"]:not(:hover):not(:focus-visible),
-html[data-spw-resonance-probe="action"] :where(a, button, .operator-chip, .frame-sigil, .spec-pill)[data-spw-operator="action"]:not(:hover):not(:focus-visible),
-html[data-spw-resonance-probe="stream"] :where(a, button, .operator-chip, .frame-sigil, .spec-pill)[data-spw-operator="stream"]:not(:hover):not(:focus-visible),
-html[data-spw-resonance-probe="surface"] :where(a, button, .operator-chip, .frame-sigil, .spec-pill)[data-spw-operator="surface"]:not(:hover):not(:focus-visible) {
+html:is([data-spw-resonance-probe="frame"], [data-spw-resonance-probe="address"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="frame"], [data-spw-operator="address"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="object"], [data-spw-resonance-probe="integration"], [data-spw-resonance-probe="integrate"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="probe"], [data-spw-resonance-probe="wonder"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="wonder"], [data-spw-operator="probe"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="ref"], [data-spw-resonance-probe="potential"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="potential"], [data-spw-operator="ref"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="action"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="perspective"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="perspective"], [data-spw-operator="situate"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="topic"], [data-spw-resonance-probe="concept"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="concept"], [data-spw-operator="topic"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="stream"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="value"], [data-spw-operator="stream"]):not(:hover):not(:focus-visible),
+html:is([data-spw-resonance-probe="surface"], [data-spw-resonance-probe="concept-edge"]) :where(a, button, .spw-chip, .frame-sigil, .spec-pill):is([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]):not(:hover):not(:focus-visible) {
   border-color: color-mix(
     in srgb,
     var(--spw-operator-color, var(--active-op-color, var(--teal))) 28%,
@@ -1152,8 +1292,211 @@ html[data-spw-resonance-probe="surface"] :where(a, button, .operator-chip, .fram
     );
 }
 
+/* Concept & Ingredient Resonance Probes */
+html[data-spw-resonance-concept] :where([data-spw-concept]):not(:hover):not(:focus-visible) {
+  --spw-resonance: 0.75;
+  border-bottom-color: color-mix(in srgb, var(--op-topic-color, #2e9f7f) 64%, transparent);
+}
+
+html[data-spw-resonance-ingredient] :where([data-spw-ingredient]):not(:hover):not(:focus-visible) {
+  --spw-resonance: 0.75;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 34%, transparent);
+}
+
+/* Navigation-target kinship: quick-move chips author data-spw-target as a
+   freeform destination label. Unlike concept/ingredient above, target values
+   are numerous and one-off, so exact matching happens in JS
+   (attention/resonance-probe.js finds every element sharing the hovered/
+   focused chip's target and marks it) rather than as an enumerated CSS
+   value list. This teaches "these chips lead to the same place" without
+   requiring the reader to read every href. Sets --spw-resonance rather than
+   drawing its own box-shadow, same as the operator/family/pinned rules
+   above — the shared :where([data-spw-operator]) rule (@supports block,
+   above) draws the actual ring in that element's own operator color, and
+   whichever resonance signal's rule is declared latest wins, matching this
+   file's existing compositing rule for the other resonance sources. */
+:where([data-spw-target-kin]):not(:hover):not(:focus-visible) {
+  --spw-resonance: 0.6;
+}
+
+/* Relation triad: when a probed operator carries a known relation classification
+   (curiosity, relationship, architecture), bias the probe glow so the visitor
+   senses structural intent vs inquiry vs connection without new paint weight. */
+html[data-spw-probe-relation="curiosity"] {
+  --spw-probe-relation-bias: 1;
+}
+html[data-spw-probe-relation="relationship"] {
+  --spw-probe-relation-bias: 2;
+}
+html[data-spw-probe-relation="architecture"] {
+  --spw-probe-relation-bias: 3;
+}
+
+/* Block resonance echo: when an operator or concept is actively probed,
+   matching Spw definition or reference blocks receive transient block resonance,
+   connecting living chips to their defining grammar. */
+:where([data-spw-block-resonance="echoed"]) {
+  outline: 1px dashed color-mix(
+    in srgb,
+    var(--spw-reward-color, var(--wonder-accent-color, var(--spw-operator-color, var(--active-op-color, var(--teal))))) 40%,
+    transparent
+  );
+  outline-offset: 4px;
+  box-shadow: 0 0 12px -2px color-mix(
+    in srgb,
+    var(--spw-reward-color, var(--wonder-accent-color, var(--spw-operator-color, var(--active-op-color, var(--teal))))) 18%,
+    transparent
+  );
+  transition:
+    outline-color var(--motion-duration-fast, 0.2s) ease,
+    box-shadow var(--motion-duration-fast, 0.2s) ease;
+}
+
+/* ==========================================================================
+   Transferable Spw Interactive Momentum & Genomic Resonance
+   --------------------------------------------------------------------------
+   Supports seamless attentional momentum across intra-site page navigations.
+   When pages share Spw genomics (braces, climate, wonder), arrival resonance
+   reweights custom properties to highlight structural kinship.
+   ========================================================================== */
+
+
+
+html[data-spw-transit-momentum="active"] {
+  --spw-transit-momentum: 1;
+}
+
+html[data-spw-genomic-resonance="high"] {
+  --spw-genomic-resonance: 0.85;
+}
+
+html[data-spw-genomic-resonance="medium"] {
+  --spw-genomic-resonance: 0.45;
+}
+
+/* Transferred operator arrival resonance */
+html[data-spw-transit-momentum="active"][data-spw-transferred-operator="frame"] :where([data-spw-operator="frame"], [data-spw-operator="address"]):not(:hover):not(:focus-visible),
+html[data-spw-transit-momentum="active"][data-spw-transferred-operator="object"] :where([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]):not(:hover):not(:focus-visible),
+html[data-spw-transit-momentum="active"][data-spw-transferred-operator="probe"] :where([data-spw-operator="wonder"], [data-spw-operator="probe"]):not(:hover):not(:focus-visible),
+html[data-spw-transit-momentum="active"][data-spw-transferred-operator="ref"] :where([data-spw-operator="potential"], [data-spw-operator="ref"]):not(:hover):not(:focus-visible),
+html[data-spw-transit-momentum="active"][data-spw-transferred-operator="action"] :where([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]):not(:hover):not(:focus-visible),
+html[data-spw-transit-momentum="active"][data-spw-transferred-operator="stream"] :where([data-spw-operator="value"], [data-spw-operator="stream"]):not(:hover):not(:focus-visible),
+html[data-spw-transit-momentum="active"][data-spw-transferred-operator="surface"] :where([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]):not(:hover):not(:focus-visible) {
+  --spw-resonance: calc(var(--attention-field-radius, 0.4) * (1 + var(--spw-transit-momentum, 0) * 0.7));
+  border-color: color-mix(
+    in srgb,
+    var(--spw-operator-color, var(--active-op-color, var(--teal))) 24%,
+    var(--line, rgba(14, 18, 20, 0.14))
+  );
+}
+
+/* Shared structural brace/climate resonance when genomics align */
+html[data-spw-transit-momentum="active"] :where([data-spw-form="brace"], .mode-switch, [data-spw-climate]) {
+  box-shadow:
+    0 0 0 calc(1px * var(--spw-genomic-resonance, 0)) color-mix(in srgb, var(--active-op-color, var(--teal)) 20%, transparent),
+    var(--card-shadow, none);
+  transition: box-shadow 0.6s var(--ease-settle, ease-out), border-color 0.6s var(--ease-settle, ease-out);
+}
+
+/* ==========================================================================
+   Active Lens Depth & Relevance Gradients
+   --------------------------------------------------------------------------
+   When an active lens is engaged, elements matching the lens gain focal clarity
+   and vivid saturation, while tangential background sections receive a calm
+   atmospheric depth gradient falloff.
+   ========================================================================== */
+
+
+
+/* Matched lens elements: high clarity, elevated resonance */
+:where([data-spw-active-lens]) :where([data-spw-lens-target="active"], [data-mode-panel][data-spw-lens-active="true"]) {
+  --spw-lens-relevance: 1;
+  --spw-resonance: 0.85;
+  filter: none;
+  opacity: 1;
+}
+
+/* Attenuation for out-of-lens background elements within an inspected frame */
+:where(.spw-frame:has(.mode-switch [aria-pressed="true"])) :where([data-mode-panel]:not([data-spw-lens-active="true"]):not(:target)) {
+  --spw-lens-relevance: 0.25;
+}
+
+/* Regional Depth Planes */
+:where([data-spw-depth="surface"]) {
+  --spw-depth-plane-blur: 0px;
+  background: var(--surface-strong, rgba(255, 255, 255, 0.94));
+}
+
+:where([data-spw-depth="middle"]) {
+  --spw-depth-plane-blur: 4px;
+  background: color-mix(in srgb, var(--surface-soft, rgba(0, 0, 0, 0.04)) 90%, var(--active-op-color, var(--teal)) 10%);
+}
+
+:where([data-spw-depth="deep"]) {
+  --spw-depth-plane-blur: 8px;
+  background: color-mix(in srgb, var(--surface-panel-strong, rgba(255, 255, 255, 0.8)) 86%, var(--active-op-color, var(--teal)) 14%);
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   Spw Consequence Suite
+   --------------------------------------------------------------------------
+   Durable visual and interaction cues that map to specific module consequences
+   (model, framing, entry, memory, prose, record, practice, spell).
+   ========================================================================== */
+
+:where([data-spw-consequence="model"], [data-spw-consequence="framing"]) {
+  --active-consequence-color: var(--op-frame-color, var(--teal));
+  border-inline-start-color: var(--active-consequence-color);
+}
+
+:where([data-spw-consequence="entry"]) {
+  --active-consequence-color: var(--op-topic-color, #2e9f7f);
+  border-inline-start-color: var(--active-consequence-color);
+}
+
+:where([data-spw-consequence="memory"]) {
+  --active-consequence-color: var(--op-ref-color, #2b6cb0);
+  border-inline-start-color: var(--active-consequence-color);
+}
+
+:where([data-spw-consequence="prose"]) {
+  --active-consequence-color: var(--ink, #111);
+}
+
+:where([data-spw-consequence="record"]) {
+  --active-consequence-color: var(--op-object-color, var(--amber));
+  border-inline-start-color: var(--active-consequence-color);
+}
+
+:where([data-spw-consequence="practice"]) {
+  --active-consequence-color: var(--op-action-color, var(--teal-deep, #006b6b));
+  border-inline-start-color: var(--active-consequence-color);
+}
+
+:where([data-spw-consequence="spell"]) {
+  --active-consequence-color: var(--op-probe-color, var(--violet, #8a4baf));
+  border-inline-start-color: var(--active-consequence-color);
+}
+
+:where(.spw-consequence-badge) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--active-consequence-color, var(--teal)) 12%, transparent);
+  color: color-mix(in srgb, var(--active-consequence-color, var(--teal)) 88%, var(--ink, #111) 12%);
+  border: 1px solid color-mix(in srgb, var(--active-consequence-color, var(--teal)) 24%, transparent);
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :where([data-spw-operator]) {
+  :where([data-spw-operator], [data-spw-form="brace"], .mode-switch) {
     transition: none !important;
   }
 }

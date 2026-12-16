@@ -19,8 +19,8 @@ import {
     dispatchImageRefresh,
     IMAGE_REFRESH_EVENT,
     IMAGE_REFRESH_REASONS
-} from '/public/js/runtime/interaction-loop.js';
-import { getCanvasAccentInstance } from '/public/js/interface/canvas-accents.js';
+} from '/public/js/runtime/interaction/loop.js';
+import { getCanvasAccentInstance } from '/public/js/media/canvas-accents.js';
 
 const PROMPT_MEMORY_KEY = STORAGE_KEYS.IMAGE_PROMPT_MEMORY;
 const HOLD_DURATION_MS = 480;
@@ -29,10 +29,22 @@ const PRIMED_DELAY_MS = 120;
 const HOST_SELECTOR = [
     '.spw-scaffold',
     '.image-study',
+    '.topic-photo-card',
     '.domain-visual',
     '.spw-svg-figure',
     '[data-spw-image-surface]'
 ].join(', ');
+const IMAGE_ORNAMENT_STATE = Object.freeze({
+    settled: 'settled',
+    preview: 'glowing',
+    primed: 'revealed',
+    engaged: 'active'
+});
+const CONTRAST_FIELD_INTENSITY = Object.freeze({
+    rest: '0.18',
+    raised: '0.46',
+    focused: '0.82'
+});
 const EFFECT_SEQUENCE = ['semantic', 'pixelize', 'watercolor', 'clarify'];
 const EFFECT_META = Object.freeze({
     semantic: {
@@ -109,7 +121,10 @@ const HOST_RESIZE_OBSERVER = typeof ResizeObserver === 'function'
 
 const getMedium = (host) => (host.querySelector('svg') ? 'vector' : 'raster');
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const isCoarsePointerEnvironment = () => window.matchMedia?.('(pointer: coarse)')?.matches === true;
+const isCoarsePointerEnvironment = () => (
+    document.documentElement.dataset.spwPointerMode === 'coarse'
+    || window.matchMedia?.('(pointer: coarse)')?.matches === true
+);
 
 function getHostRuntime(host) {
     let runtime = HOST_RUNTIME.get(host);
@@ -129,7 +144,6 @@ function getHostRuntime(host) {
 function setHostInput(host, input = '') {
     const runtime = getHostRuntime(host);
     runtime.input = input || (isCoarsePointerEnvironment() ? IMAGE_INPUTS.COARSE : IMAGE_INPUTS.FINE);
-    host.dataset.spwImageInput = runtime.input;
 }
 
 function resolveImageLayout(host) {
@@ -177,7 +191,6 @@ function resolveContrastState(host, imageState = resolveImageState(host)) {
 }
 
 function syncInteractionState(host) {
-    const runtime = getHostRuntime(host);
     const imageState = resolveImageState(host);
     const contrastState = resolveContrastState(host, imageState);
     const imageLayout = resolveImageLayout(host);
@@ -185,9 +198,15 @@ function syncInteractionState(host) {
     host.dataset.spwImageState = imageState;
     host.dataset.spwContrastState = contrastState;
     host.dataset.spwImageLayout = imageLayout;
-    host.dataset.spwImageInput = runtime.input || (isCoarsePointerEnvironment() ? IMAGE_INPUTS.COARSE : IMAGE_INPUTS.FINE);
     host.dataset.spwImagePrimed = host.dataset.spwImagePrimed === 'true' ? 'true' : 'false';
     host.dataset.spwImageMemoryState = host.dataset.spwVisited === 'true' ? 'visited' : 'fresh';
+    host.dataset.spwOrnamentState = IMAGE_ORNAMENT_STATE[imageState] || 'idle';
+    const fieldIntensity = CONTRAST_FIELD_INTENSITY[contrastState] || CONTRAST_FIELD_INTENSITY.rest;
+    host.style.setProperty('--ornament-field-intensity', fieldIntensity);
+    host.style.setProperty(
+        '--ornament-resonance',
+        host.dataset.spwVisited === 'true' ? '0.55' : fieldIntensity
+    );
 
     const strip = host.querySelector('.spw-image-helper-strip');
     const button = host.querySelector('.spw-image-helper');
@@ -198,7 +217,6 @@ function syncInteractionState(host) {
         node.dataset.spwImageState = imageState;
         node.dataset.spwContrastState = contrastState;
         node.dataset.spwImageLayout = imageLayout;
-        node.dataset.spwImageInput = host.dataset.spwImageInput;
     });
 }
 
@@ -270,8 +288,17 @@ const normalizeKey = (value) => {
     }
 };
 
+function isReturnable(host) {
+    return host.getAttribute('data-spw-returnable') !== 'false';
+}
+
 function getSurfaceKey(host) {
-    if (host.dataset.spwImageKey) return host.dataset.spwImageKey;
+    const authored = (host.dataset.spwImageKey || '').trim();
+    const page = window.location.pathname;
+    const returnable = isReturnable(host);
+
+    if (authored) return returnable ? authored : `${page}#${authored}`;
+    if (!returnable) return '';
 
     const img = host.querySelector('img');
     if (img) {
@@ -286,10 +313,11 @@ function getSurfaceKey(host) {
             || svg.querySelector('title')?.textContent?.trim()
             || host.id
             || 'svg-surface';
-        return `${window.location.pathname}#${label}`;
+        return `${page}#${label}`;
     }
 
-    return `${window.location.pathname}:${host.textContent.trim().slice(0, 80)}`;
+    const excerpt = host.textContent.trim().slice(0, 80);
+    return excerpt ? `${page}:${excerpt}` : '';
 }
 
 function getSemanticContext(host) {
@@ -313,7 +341,7 @@ function getSemanticContext(host) {
 
 function getProminence(host) {
     if (host.dataset.spwImageProminence) return host.dataset.spwImageProminence;
-    if (host.closest('.site-hero')) return 'hero';
+    if (host.closest('[data-spw-region-role="entry-spine"], .site-hero')) return 'hero';
     if (host.matches('.topic-photo-card, .image-study, .domain-visual')) return 'feature';
     return 'study';
 }
@@ -620,14 +648,15 @@ function ensureHelper(host) {
 function syncHost(host) {
     const context = getSemanticContext(host);
     const key = getSurfaceKey(host);
-    const visited = Boolean(readVisitedMap()[key]);
+    const returnable = isReturnable(host);
+    const visited = Boolean(returnable && key && readVisitedMap()[key]);
     const prominence = getProminence(host);
     const resonance = getResonance(host, context, prominence);
 
     host.classList.add('spw-metaphysics-host');
     host.dataset.spwImageManaged = 'true';
     host.dataset.spwImageSurface = 'true';
-    host.dataset.spwImageKey = key;
+    if (key) host.dataset.spwImageKey = key;
     host.dataset.spwMedium = context.medium;
     host.dataset.spwRealization = context.realization;
     host.dataset.spwSubstrate = context.substrate;
@@ -649,8 +678,18 @@ function syncHost(host) {
 }
 
 function markVisited(host) {
+    if (!isReturnable(host)) {
+        delete host.dataset.spwHoldState;
+        syncHost(host);
+        return;
+    }
+
     const key = getSurfaceKey(host);
     const medium = getMedium(host);
+    if (!key) {
+        delete host.dataset.spwHoldState;
+        return;
+    }
 
     recordVisitedSurface({
         key,
@@ -706,7 +745,6 @@ function registerHoldGesture(host) {
 
         if (shouldAddPoint) {
             pathBuffer.push({ x, y, time: now });
-            lastPathPointTime = now;
         }
 
         // Emit particles from buffered path segment
@@ -926,21 +964,64 @@ function scan(root = document) {
     });
 }
 
-export function initSpwImageMetaphysics() {
-    scan(document);
-    window.addEventListener('resize', () => {
-        if (HOST_RESIZE_OBSERVER) return;
-        document.querySelectorAll('[data-spw-image-managed="true"]').forEach((host) => syncInteractionState(host));
-    }, { passive: true });
-
-    document.addEventListener('spw:component-semantics-ready', () => {
-        scan(document);
-    });
-
-    bus.on('settings:changed', () => {
-        document.querySelectorAll('[data-spw-image-managed="true"]').forEach((host) => syncHost(host));
-    });
+function onViewportResize() {
+    if (HOST_RESIZE_OBSERVER) return;
+    document.querySelectorAll('[data-spw-image-managed="true"]').forEach((host) => syncInteractionState(host));
 }
+
+function onSemanticsReady() {
+    scan(document);
+}
+
+function onSettingsChanged() {
+    document.querySelectorAll('[data-spw-image-managed="true"]').forEach((host) => syncHost(host));
+}
+
+let activeUnsubscribes = [];
+let moduleAbort = null;
+
+export function initSpwImageMetaphysics() {
+    unmountImageMetaphysics();
+    scan(document);
+
+    moduleAbort = new AbortController();
+    const { signal } = moduleAbort;
+    window.addEventListener('resize', onViewportResize, { passive: true, signal });
+    document.addEventListener('spw:component-semantics-ready', onSemanticsReady, { signal });
+    activeUnsubscribes.push(bus.on('settings:changed', onSettingsChanged));
+    return unmountImageMetaphysics;
+}
+
+export function unmountImageMetaphysics() {
+    moduleAbort?.abort();
+    moduleAbort = null;
+    for (const un of activeUnsubscribes) {
+        try { if (typeof un === 'function') un(); } catch (_) {}
+    }
+    activeUnsubscribes = [];
+}
+
+export { unmountImageMetaphysics as unmount };
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+    id: 'image-metaphysics',
+    mount: () => initSpwImageMetaphysics(),
+    describes: 'image[managed|effect|memory|gesture] metaphysics',
+    updates: [
+        'structural:data-spw-image-managed',
+        'structural:data-spw-image-state',
+        'structural:data-spw-contrast-state',
+        'flourish:data-spw-image-effect',
+        'flourish:data-spw-ornament-state',
+        'flourish:--ornament-field-intensity',
+        'residue:data-spw-visited',
+        'residue:data-spw-image-key',
+    ],
+    timingArc: 'visible-media',
+    effectScope: ['local-dom', 'listeners', 'storage'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;
 
 /* Local image memory for prompts (enhancement for creative resonance + annotation)
    - Associates an image/SVG surface with a prompt string locally (dataset + localStorage).

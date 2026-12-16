@@ -1,0 +1,40 @@
+# Review 2026-11-06 — hot notes for the after receipt and the lens-slot proposal; owners, measurements and landed notes stay in PLAN.md.
+# wip — cauldron-lens-composition
+#
+#>plan_cauldron_lens_composition_wip
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@evidence: ~"../../../.spw/caches/cauldron-lens-composition-2026-09.spw"
+@still_recipes: ~"../../../scripts/lib/viewport-still-recipes.mjs"
+@cauldron_chrome: ~"../../../public/js/interface/cauldron/chrome.js"
+@live_expression: ~"../../../public/js/interface/cauldron/live-expression.js"
+@kept_record_evidence: ~"../../../.spw/caches/kept-record-evidence-2026-12.spw"
+
+operation = "cache"
+fixity = "tending"
+
+^"stream"{
+ >>[2026-10-12 10:59] verify — the lens-aware mix (9cb4bde2) and the native dialog (3755dd36) stand, and the home-cauldron-open recipe is still at viewport-still-recipes.mjs:507. Its fixture receipt has not been taken. The nearest evidence is be11d069 on October 8, whose verify opened the cauldron dialog at desktop and pocket widths for the dialog edges, which is not this receipt. Corner sharing lives in floating-chrome-stack now.
+ >>[2026-10-25 17:46] verify — Read against the tree for the UI review sitting: the home-cauldron-open recipe still sits at viewport-still-recipes.mjs:507 and its receipt is still untaken. Status now orders it before spellcraft-authoring's phase-attribute fold, which moves its baseline, and the plan records that it receives state-block-projections' second-use lens seat offer.
+ >>[2026-11-05 20:22] probe — the pocket receipt: npm run sense -- doctor sound (loopback, Chrome, no orphans, bundles fresh, no uncommitted CSS), then npm run visual:checks -- --ids=home-cauldron-open took one still in 15.4s with 0 errors (run 2026-11-05/checks/20-21-57--7e4d53, gitignored). The dialog opens above the dimmed page; the title, the three-sentence lede, .cauldron{} 0 held, the empty-state prompt with its count (325 holdable on Home), Living concepts and How it works, and the Vessel & Spw notation disclosure all sit in the first pocket screen. Close is at the top right and takes --touch-target-min (cauldron.css:1093). attention-receipt ok: the still asked for no attention and reads as a dense card. This is the baseline the spell fold moves.
+ >>[2026-11-06 12:50] plan — PLAN.md's 2026-09 and 2026-10 narratives collapsed into two Landed lines with their rules kept; the "sigils with readable verbs" rule is marked superseded by spellcraft-authoring's operators-not-verbs section; the owner claim now names composition.js and a real falsification. Next: the after receipt (ungated), then the lens-slot proposal (a look).
+ >>[2026-11-06 12:52] probe — wonder_cauldron_lens_composition_lens_slot: live-expression.js names no lens or mode; composition.js reads #cauldron-page-lens (:726), html's spwActiveLensMode (:1501) and calls requestLensMode with source 'cauldron' (:755). The lens shapes the mix but has no token in the line the reader watches.
+ >>[2026-11-27 07:25] align — anchored the ground-up Spw-native cauldron register (op cauldron[lens]{parts}<projection>, spw-cms-mirrors-cauldron-2026-11.spw#cauldron_ground_up_redesign) to follow immediately after the active multi-lens CMS/copy refactor pass across Home, Recipes, and Spw routes.
+ >>[2026-12-10 18:00] audit — keeping is not holding: a kept care handle now lives in its own provisional record (care-arc.js, spwashi.care-arc/0, dc10d86bd) and the cauldron stays a working set of six. Private ingredients stay off Home's seat lines and out of the field dialog until shown. What it taught, and the creator's decisions for the workbench's kept record, are in .spw/caches/kept-record-evidence-2026-12.spw; the contract belongs to the workbench, not this plan.
+}
+
+^"open"{
+ lens_slot = ~"./index.spw#wonder_cauldron_lens_composition_lens_slot"
+}
+
+^"cache"{
+ ~#status: "tending"
+ ~#next_commit: "=[cauldron] Take the after receipt of the open cauldron at pocket, now the fold and the chip's live expression have landed"
+ ~#files_hot: "scripts/lib/viewport-still-recipes.mjs, .spw/caches/cauldron-lens-composition-2026-09.spw, public/js/interface/cauldron/chrome.js, public/css/components/cauldron.css"
+ ~#gate: "nothing for the receipt; a demo for the creator's look for the lens slot"
+ ~#last_stream: "2026-11-27"
+}

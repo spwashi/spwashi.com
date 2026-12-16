@@ -1,0 +1,40 @@
+# Factshift context, representation, and inertia — 2026-12-10
+# A source-grounded experiment, not an implemented interaction contract.
+
+#>factshift_context_inertia_2026_12
+#:cache #!factshift #!physics #!context #!representation
+#:layer #!pragmatics
+#:operation #!cache
+#:fixity #!experimental
+
+^"premise"{
+  source = "Creator inquiry about physics, representation, menus, symmetry, and the friction and meaning of context switching; source and interaction-plan review."
+  claim = "A change of context is easier to understand when one recognizable thing stays in hand, the changed scope is visible, and the return path restores the prior place."
+  evidence = #[
+    `workers/factshift-center/app/src/ts/simulation/inertia.ts offers off, role, rows, and columns; role resists disturbance along the axis carrying an expression's written relationships while leaving the node's own seat pull whole. Off is the default.`,
+    `workers/factshift-center/app/src/ts/simulation/operator-physics.ts already assigns bounded force behaviors to leading marks and skips pinned nodes.`,
+    `workers/factshift-center/app/src/js/ui/tool-steps.ts keeps a column across vertical control steps, distinguishes stepping from focus, and returns from a card to its tool.`,
+    `.agents/plans/factshift-center/INTERACTION.md separates scope, resolution, and camera; records that right on a tool takes its primed act while a tap opens it; and identifies unnamed submenu levels.`,
+  ][reg=set]
+  caution = "Cognitive inertia here is a design hypothesis about continuity of attention, not a measurement of a person's mental state or a reason to prevent a deliberate change."
+}
+
+^"experiment"{
+  scenario = "With a Garden line held, select one part; move between the line, its enclosing body, and a tool card; return to the part."
+  anchor = "Keep the selected part recognizable by its name and position in the enclosing path; if a reading hides it, show the nearest visible ancestor and indicate the hidden selection."
+  representation = "Offer as-written, parts, and particles as readings of the same held line. A reading change carries the selection when a counterpart exists, identifies an unmatched selection when it does not, and leaves the source line untouched. Camera zoom alone changes neither scope nor verbs."
+  menus = "At each level name the object, scope, and primed consequence in the existing sentence or landmark. Preview on stepping and commit on the existing press; do not silently repeat a last action merely because it occupied the same place. Verify the existing tool prime policy before changing it."
+  symmetry = "Entering and leaving a scope should restore the parent object and menu row. Representation switching should have a visible way back. An inverse restores the relevant place and selection; it need not reverse an authored edit, which retains its own undo. Preserve the existing distinction between right-to-act and tap-to-open."
+  physical_inertia = "Try role inertia as an opt-in comparison: preserve the written-order axis while letting movement on the other axis remain expressive. Do not carry physical velocity across unrelated contexts without testing whether it obscures the new reading."
+  cognitive_inertia = "Hold the prior landmark and the next available act long enough to orient, then let the visitor proceed immediately. Do not introduce a forced pause, automatic navigation, or hidden persistence."
+  reduced_motion = "Use a stable outline, path, and text to show continuity when movement is reduced; the transition must not depend on animation or color."
+  effect = "A representation or submenu visit is session-level navigation; a line or physics-parameter write must be named separately and retain its existing undo path."
+}
+
+^"probe"{
+  compare = "Compare the same selection through as-written and parts readings, then compare a tool card with the enclosing body; use phone touch and desktop keyboard at fixed initial camera and positions."
+  observe = "Can a visitor name what stayed selected, what changed, the next act, and how to return? Record actions and errors for an outward-and-back task, plus whether unrelated landmarks moved. Compare with the current app rather than assuming fewer actions means better comprehension."
+  falsification = "Drop the proposed cue or memory if visitors misidentify the object or action, return to the wrong place, see stale selection, lose a keyboard route, or find that preserving a landmark makes the target harder to perceive."
+  first_patch = "After a rendered probe, choose one existing submenu level and name its object, scope, and primed consequence using its existing announcement surface; test return to the same row. Do not add a new gesture or change simulation forces in that patch."
+  validation = "Inspect the app on phone and desktop, including keyboard, reduced motion, selection with no counterpart, and return after cancel. Run app tests, typecheck, build, and relevant interaction checks for any later implementation."
+}

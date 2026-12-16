@@ -1,4 +1,4 @@
-# Review 2026-07-12 — keep as the static semantic skeleton owner; normalize by route family and preserve authored meaning.
+# Review 2026-11-06 — keep as the static semantic skeleton owner: every route has main and the skip link, H1 (the scripts-off diff) is next behind a headless browser, and the script-only buttons' reading is a wonder.
 # Plan Index — semantic-html-normalization
 #
 # The desired end state is a site where the static HTML carries a clearer, more consistent semantic skeleton across as many routes as practical: predictable main targets, skip…
@@ -6,43 +6,35 @@
 #>plan_semantic_html_normalization_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
+
+expression = #>semantic_html_normalization[prime]{landmarks.scripts_off.access}(html)<honest_page>
 
 operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `The desired end state is a site where the static HTML carries a clearer, more consistent semantic skeleton across as many routes as practical: predictable main targets, skip links, stronger section labeling, and less ad hoc page-to-page drift. The runtime should then reinforce that structure by inferring the repetitive metadata and filling in missing relationships instead of requiring every page to hand-author the same semantic boilerplate. Taste note: improve clarity, layering, and a11y while keeping the site's genre-rich semantics readable rather than over-instrumented.`
- owner = `semantic-html-normalization`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | wip.spw | index.spw`
+ owner = #<semantic_html_normalization>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = static_html{ landmarks, skip_link, section_labels } ~> inferred[runtime]<honest_page>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `The desired end state is a site where the static HTML carries a clearer, more consistent semantic skeleton across as…`
- concepts = #[
-  `semantic`,
-  `semantic-html-normalization`,
-  `desired`,
-  `end`,
-  `state`,
- ][reg=set]
- surfaces = #[
-  `about/website/index.html`,
-  `settings/index.html`,
-  `topics/math/index.html`,
-  `topics/site-design/index.html`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = skeleton[noscript]{ landmarks, headings, links, names } ~> inferred[runtime, progressive]
+ concepts = { landmark, skip_link, scripts_off, accessible_name, button[script_only] }
+ surfaces = { @about_website_index_html, @settings_index_html, @topics_math_index_html, @topics_site_design_index_html, @page_structure }
+ fixity = #!tending
 }[reg=facet]
 
 
@@ -56,63 +48,89 @@ intent: .{
 @topics_math_index_html: ~"../../../topics/math/index.html"
 @topics_site_design_index_html: ~"../../../topics/site-design/index.html"
 @topics_software_index_html: ~"../../../topics/software/index.html"
+@page_structure: ~"../../../scripts/audit-page-structure.mjs"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@review_record: ~"../archive/2026-07-12-review-execution.md"
 
 dispatch: .{
  plan = @plan
  wip = @wip
- about_website_index_html = @about_website_index_html
- settings_index_html = @settings_index_html
- topics_math_index_html = @topics_math_index_html
- topics_site_design_index_html = @topics_site_design_index_html
- topics_software_index_html = @topics_software_index_html
+ about_website = @about_website_index_html
+ settings_page = @settings_index_html
+ topics_math = @topics_math_index_html
+ topics_design = @topics_site_design_index_html
+ topics_software = @topics_software_index_html
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
+ owner_rail = #model_guided_refinement
 }[reg=facet]
 
 ^"absorbs"{
- reviewed = `2026-07-12`
- plans = #[
-  `brace-literacy-guides`,
- ][reg=set]
- rule = `Absorbed by 2026-07-12 review; see each source review_disposition and archive/2026-07-12-review-execution.md.`
+ reviewed = "2026-07-12"
+ plans = { #brace_literacy_guides }
+ record = @review_record
+}[reg=facet]
+
+^"scope"{
+ in = { landmark_normalization, skip_targets, labels[aria, region], inferred[runtime] }
+ out = { copy_redesign[route], strip[data_spw], layout_overhaul }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-semantic_html_normalization-001"
  layer = "pragmatic"
- hypothesis = `The desired end state is a site where the static HTML carries a clearer, more consistent semantic skeleton across as many routes as practical: predictable main targets, skip links, stronger section labeling, and less ad hoc page-to-page drift. The runtime should then reinforce that structure by inferring the repetitive metadata and filling in missing relationships instead of requiring every page to hand-author the same semantic boilerplate. Taste note: improve clarity, layering, and a11y while keeping the site's genre-rich semantics readable rather than over-instrumented.`
+ expression = static_skeleton{ main, skip_link, accessible_names } ~> scripts_off<honest_page>
+ hypothesis = "Normalizing static landmarks, skip targets, and accessible names in HTML keeps every route honest with scripts off while letting JS infer repetitive metadata."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../about/website/index.html"
- probe_ref = `Hypotheses: most routes should converge on the same top-level semantic skeleton; repeated section frames should expose clearer accessible names; and the runtime should be able to infer more metadata with less HTML boilerplate.`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../about/website/index.html unchanged or untested.`
+ probe_ref = `npm run audit:page-structure -- --all && npm run check:local`
+ falsification = "Routes lose main or skip-link targets, or script-only controls present unannotated actions when scripts are off."
  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope: normalize top-level landmarks and skip-target structure across route HTML files; add or derive ids and ARIA labels/relationships for repeated page regions; trim reliance on hand-authored semantic bookkeeping where the runtime can infer it; and simplify nearby CSS/JS that duplicates semantic state groupings or region-normalization behavior.`,
- ][reg=set]
- out = #[
-  `: redesign route copy, rewrite every semantic data attribute out of the site, change major visual layout patterns, or touch unrelated local drift unless it directly intersects the normalization pass.`,
- ][reg=set]
+^"skeleton_algebra"{
+ ~#with: @scholarly_utilization
+ honest_skeleton = { header; nav; main; footer } & skip_link ~> scripts_off<readable>
+ noscript_diff = scripts_on@route ~ scripts_off@route ~> %measure{ structural_parity }
+ script_triage = control[script_only] ~> { note[switched_off]; stepped_back; native_fallback }
 }[reg=facet]
 
-validation: #[
- `Hypotheses: most routes should converge on the same top-level semantic skeleton; repeated section frames should expose clearer accessible names; and the runtime should be able to infer more metadata with less HTML boilerplate.`,
- `Negative controls: page copy, route order, and existing interactive settings/image behaviors should remain functionally unchanged.`,
- `Demo sequence: open representative pages from /, /about/website/, /settings/, /topics/math/, /topics/software/parsers/, and /topics/software/spw/operators/ref/; verify skip-link behavior, main targeting, section labeling, and semantic metadata overlays still make sense.`,
-][reg=set]
+^"measurements"{
+ %script_only_buttons {
+  kind = "objective"
+  source = "wonder_semantic_html_normalization_script_only_buttons (audit:page-structure)"
+  value = 223
+  unit = "buttons"
+ }
+ %script_only_button_pages {
+  kind = "objective"
+  source = "wonder_semantic_html_normalization_script_only_buttons (audit:page-structure)"
+  value = 25
+  unit = "pages"
+ }
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does semantic-html-normalization own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of semantic-html-normalization?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether semantic-html-normalization still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"invariants"{
+ route_landmarks = every_route ~> main & skip_link
+ inferred_meta = static_html & (inferred[runtime] ~> ~!(boilerplate[authored]))
+}
 
-invariants: #[
- `Owner intent: The desired end state is a site where the static HTML carries a clearer, more consistent semantic skeleton across as many routes as…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ page_structure = !run{ "npm run audit:page-structure -- --all" }
+ local = !run{ "npm run check:local" }
+}
+
+#>wonder_semantic_html_normalization_script_only_buttons
+?["How should a button that only a script answers read when scripts are off: switched off with a note, stepped back, or turned into something HTML can do?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @page_structure
+  ~#taste: "A control that promises an action it cannot take is the one dishonest thing a page can show with scripts off."
+  ~#hypothesis: "Each family has a native fallback of its own: copy buttons can show the text to select, mode switches already step back under the scripts-off hook, and a set of state buttons can name its choices in plain words, so one rule per family covers most of the 223."
+  ~#tension: "Settings chips took 'switched off, with a note' (the creator's call, 7416204f); repeating that note on /design/'s 40 and /services/care/'s 28 would fill the pages with apologies."
+  ~#expect: "audit:page-structure still counts 223 script-only buttons on 25 pages, led by /design/ 40, /services/care/ 28, /settings/ 21 and /tools/spw-parser/ 15."
+  ~#unblocks: "the Access section's script-only row, and designer-conversation-canvas D2 on /design/"
+  ~#probe(run)
+  !probe{ "npm run -s audit:page-structure -- --all" }
+  $%[family.switched_off_with_note, family.stepped_back, family.native_fallback]
+}

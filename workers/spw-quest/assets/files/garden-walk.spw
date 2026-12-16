@@ -1,0 +1,4 @@
+#>garden_walk
+#:study #!navigation
+garden[care]{seed, water}
+orchard[care]{soil, canopy{shade, rain}}

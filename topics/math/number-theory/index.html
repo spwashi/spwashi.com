@@ -1,112 +1,34 @@
+<spw-page
+    title="Spwashi • Number Theory: Arithmetic With Memory"
+    description="Intuition-first field notes on primes, residues, divisibility, and congruence, with a portable interactive number-theory clock."
+    canonical="https://spwashi.com/topics/math/number-theory/"
+    og_title="Spwashi • Number Theory: Arithmetic With Memory"
+    og_description="Intuition-first field notes on primes, residues, divisibility, and congruence, with a portable interactive number-theory clock."
+    og_image="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"
+    og_image_alt="Number theory route on Spwashi with modular arithmetic and divisibility diagrams."
+    keywords="number theory, primes, congruence, modular arithmetic, divisibility, residues, portable interactive math"
+    breadcrumb_label="Number Theory: Arithmetic With Memory"
+    header_current="Number Theory: Arithmetic With Memory"
+    header_current_href="/topics/math/number-theory/"
+    header_indicator="topics"
+    surface="topics"
+    page_family="field-guide"
+    page_role="number-theory-register"
+    page_modes="reading inspect compare build"
+    wonder="residue divisibility recurrence"
+    route_family="editorial math field-guide"
+    features="operators navigator console"
+    related_routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/"
+    stylesheet_mode="scoped"
+    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.1"
+></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#1a9999"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    <meta name="apple-mobile-web-app-title" content="Spwashi"/>
-    <title>Spwashi • Number Theory: Arithmetic With Memory</title>
-    <meta name="description" content="Intuition-first field notes on primes, residues, divisibility, and congruence, with a portable interactive number-theory clock.">
-    <link rel="stylesheet" href="/public/css/style.css">
-    <script type="module" src="/public/js/site.js"></script>
-    <script type="module" src="/public/js/modules/math/diagrams.js?v=0.0.1"></script>
-    <link rel="canonical" href="https://spwashi.com/topics/math/number-theory/">
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Spwashi"/>
-    <meta property="og:title" content="Spwashi • Number Theory: Arithmetic With Memory"/>
-    <meta property="og:description" content="Intuition-first field notes on primes, residues, divisibility, and congruence, with a portable interactive number-theory clock."/>
-    <meta property="og:url" content="https://spwashi.com/topics/math/number-theory/"/>
-    <meta property="og:image" content="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"/>
-    <meta property="og:image:alt" content="Number theory route on Spwashi with modular arithmetic and divisibility diagrams."/>
-    <meta property="og:image:width" content="1200"/>
-    <meta property="og:image:height" content="630"/>
-    <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Spwashi • Number Theory: Arithmetic With Memory"/>
-    <meta name="twitter:description" content="Intuition-first field notes on primes, residues, divisibility, and congruence, with a portable interactive number-theory clock."/>
-    <meta name="twitter:image" content="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"/>
-    <meta name="twitter:image:alt" content="Number theory route on Spwashi with modular arithmetic and divisibility diagrams."/>
-    <meta name="keywords" content="number theory, primes, congruence, modular arithmetic, divisibility, residues, portable interactive math"/>
-    <script type="application/ld+json" data-spw-generated="page">
-        {
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                "name": "Spwashi • Number Theory: Arithmetic With Memory",
-                "description": "Intuition-first field notes on primes, residues, divisibility, and congruence, with a portable interactive number-theory clock.",
-                "url": "https://spwashi.com/topics/math/number-theory/",
-                "isPartOf": {
-                        "@type": "WebSite",
-                        "name": "Spwashi",
-                        "url": "https://spwashi.com/"
-                },
-                "about": [
-                        "number theory",
-                        "primes",
-                        "congruence",
-                        "modular arithmetic",
-                        "divisibility",
-                        "residues"
-                ],
-                "additionalProperty": [
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwSurface",
-                                "value": "topics"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageFamily",
-                                "value": "field-guide"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageRole",
-                                "value": "number-theory-register"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwWonder",
-                                "value": "residue divisibility recurrence"
-                        }
-                ]
-        }
-    </script>
-    <script type="application/ld+json" data-spw-generated="breadcrumbs">
-        {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                        {
-                                "@type": "ListItem",
-                                "position": 1,
-                                "name": "Home",
-                                "item": "https://spwashi.com/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 2,
-                                "name": "Topics",
-                                "item": "https://spwashi.com/topics/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 3,
-                                "name": "Math",
-                                "item": "https://spwashi.com/topics/math/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 4,
-                                "name": "Number Theory",
-                                "item": "https://spwashi.com/topics/math/number-theory/"
-                        }
-                ]
-        }
-    </script>
+    <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_number_theory" data-spw-page-role="number-theory-register" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_number_theory" data-spw-page-role="number-theory-register" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -120,9 +42,9 @@
     ></spw-site-header>
     <main data-spw-kind="surface" data-spw-role="reference" data-spw-context="analysis" data-spw-seed="page_topics_topics_math_number_theory__main_surface" data-spw-wonder="residue divisibility recurrence" id="main-content" tabindex="-1" aria-labelledby="number-theory-title">
         <article>
-            <section class="site-frame site-hero site-hero--split-figure" id="number-theory-hero" data-spw-image-hero="true" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="high" data-spw-consequence="framing" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_topics_topics_math_number_theory__hero" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
+            <section class="spw-frame" data-spw-region-role="entry-spine" data-spw-anatomy="hero-split" id="number-theory-hero" data-spw-image-hero="true" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="high" data-spw-consequence="framing" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_topics_topics_math_number_theory__hero" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/" data-spw-region-purpose="public-spine">
                 <div class="frame-topline" data-spw-slot="header">
-                    <a class="frame-sigil" href="#number-theory-hero">#&gt;arithmetic_with_memory</a>
+                    <a class="frame-sigil" href="#number-theory-hero" data-spw-operator="frame">#&gt;arithmetic_with_memory</a>
                     <div class="spec-strip">
                         <span class="spec-pill">primes</span>
                         <span class="spec-pill">congruence</span>
@@ -130,23 +52,27 @@
                     </div>
                 </div>
                 <div class="topic-hero-copy" data-spw-slot="body">
-                        <p class="spec-kicker">Math / Pure Structure</p>
-                        <h1 id="number-theory-title">Number theory is arithmetic that remembers structure.</h1>
-                        <p>Addition and multiplication look familiar in number theory, but familiar operations start leaving visible fingerprints: divisibility, remainders, prime factorization, and cyclic repetition. The field is deep because the integers are simple enough to doodle and stubborn enough to keep surprising you. If you want the nearest algebraic continuation, go next to <a href="/topics/math/field-theory/#prime-fields">field theory</a>; if you want the software-facing echo, go to <a href="/topics/software/parsers/#parser-doodles">parsers</a>.</p>
+                        <p class="spec-kicker">Math · Toy-First Monograph</p>
+                        <h1 id="number-theory-title">Count by 4 on a 12-hour clock and you trap a triangle; count by 5 and you weave a star.</h1>
+                        <p>Throw away full turns and keep only the remainder: suddenly plain integers grow grain, bottlenecks, and hidden symmetry. Drag the modular clock right below from composite <code>12</code> to prime <code>13</code> before reading a single definition — watch shared factors collapse into spokes while coprimes touch every hour.</p>
+                        <aside class="spw-curiosity-hinge" aria-label="Sideways connections">
+                            <a class="spw-chip" href="/recipes/#cms-recipes-ledger" data-spw-operator="potential">~&gt;fermentation_brines</a>
+                            <span>Kitchen succession stages and parser state machines fold along the same residue classes as <a href="/topics/math/field-theory/#prime-fields">prime fields</a> and <a href="/topics/software/parsers/#parser-doodles">parsers</a>.</span>
+                        </aside>
                         <nav class="frame-operators" aria-label="Number theory routes">
-                            <a class="operator-chip" href="#number-theory-intuition">intuition first</a>
-                            <a class="operator-chip" href="#modular-clock">modular clock</a>
-                            <a class="operator-chip" href="#divisibility-handles">divisibility handles</a>
-                            <a class="operator-chip" href="/topics/math/field-theory/#prime-fields">field theory</a>
-                            <a class="operator-chip" href="/topics/math/combinatorics/#combinatorics-intuition">combinatorics</a>
-                            <a class="operator-chip" href="/topics/math/category-theory/#category-insight">category insight</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#modular-clock" data-spw-operator="frame" data-spw-action="address">#&gt;modular_clock</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#number-theory-intuition" data-spw-operator="frame" data-spw-action="address">#&gt;intuition_first</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#divisibility-handles" data-spw-operator="frame" data-spw-action="address">#&gt;divisibility_handles</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/math/field-theory/#prime-fields" data-spw-operator="potential" data-spw-action="explore">~field_theory</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/math/combinatorics/#combinatorics-intuition" data-spw-operator="potential" data-spw-action="explore">~combinatorics</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/math/category-theory/#category-insight" data-spw-operator="potential" data-spw-action="explore">~category_insight</a>
                         </nav>
                 </div>
-                <figure class="image-study topic-photo-card" data-spw-slot="figure" data-spw-image-prominence="hero" data-spw-image-shape="square" data-spw-accent="crystal" data-spw-accent-palette="warm" data-spw-realization="realized" data-spw-substrate="object">
-                    <img src="/public/images/renders/papergami/papergami-cubes.webp" alt="A clustered study of luminous cubes and folded blocks suggesting repeating residue classes and discrete arithmetic structure." width="800" height="800">
+                <figure class="image-study topic-photo-card" data-spw-slot="figure" data-spw-image-prominence="hero" data-spw-image-shape="landscape" data-spw-accent="crystal" data-spw-accent-palette="warm" data-spw-realization="realized" data-spw-substrate="object">
+                    <img src="/public/images/assets/folios/folio-red-eyes-calendar-test-display.webp" srcset="/public/images/assets/folios/folio-red-eyes-calendar-test-display.webp 512w, /public/images/assets/folios/folio-red-eyes-calendar-test-hero.webp 1024w" sizes="(max-width: 48rem) 100vw, 36rem" alt="Two red eyes and a dark spike over a page of calendar numbers, with a column of labeled practices from logistics to production" width="512" height="396" decoding="async">
                     <figcaption>
-                        <strong>Residue lattice</strong>
-                        <span>Discrete blocks falling into repeating neighborhoods, close to the <a href="#modular-clock">modular clock</a> and the jump into <a href="/topics/math/field-theory/#prime-fields">prime fields</a>.</span>
+                        <strong><a href="/design/folios/#folio-14">Calendar residues<small> · on the shelf</small></a></strong>
+                        <span>A calendar page is already a residue lattice: numbers falling into repeating weeks, close to the <a href="#modular-clock">modular clock</a> and the jump into <a href="/topics/math/field-theory/#prime-fields">prime fields</a>.</span>
                     </figcaption>
                 </figure>
             </section>
@@ -154,45 +80,19 @@
             <nav class="page-index" aria-label="Number theory sections">
                 <ul>
                     <li><a href="#number-theory-hero">Overview</a></li>
-                    <li><a href="#number-theory-intuition">Intuition First</a></li>
                     <li><a href="#modular-clock">Modular Clock</a></li>
+                    <li><a href="#number-theory-intuition">Why It Folds</a></li>
                     <li><a href="#divisibility-handles">Divisibility Handles</a></li>
                     <li><a href="#number-theory-neighbors">Neighbor Routes</a></li>
                 </ul>
             </nav>
 
-            <section class="site-frame" id="number-theory-intuition" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_number_theory__intuition" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#number-theory-intuition">.intuition_first</a>
-                    <h2>Intuition First</h2>
+            <section class="spw-frame" id="modular-clock" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_number_theory__modular_clock" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#modular-clock" data-spw-operator="integration">^"modular_clock"{</a>
+                    <h2>Try the clock first: i ↦ k × i (mod n)</h2>
                 </header>
-                <p class="frame-note">A good first feeling for number theory is that integers carry more memory than real-number arithmetic suggests. Ask whether one number divides another, or what remains after division, and suddenly arithmetic stops being smooth and starts forming textures: periodicity, factor families, prime bottlenecks, and repeating cycles. The <a href="#divisibility-handles">divisibility handles</a> below turn that feeling into a few reusable ideas.</p>
-                <p class="frame-note">This is why clocks are such a useful entry point. A clock throws away full turns and remembers only the residue class. That small act of forgetting is mathematically productive. It lets you see congruence as a pattern language: two numbers can be different in the usual sense and still be the same from the perspective of a chosen modulus, which is exactly the move that prepares you for <a href="/topics/math/field-theory/#prime-fields">prime fields</a>.</p>
-                <div class="topic-reference-grid">
-                    <article class="topic-reference-card" data-spw-kind="card" data-spw-role="reference" data-spw-category-family="specimen" data-spw-form="brace">
-                        <h3 data-spw-slot="header">Prime numbers</h3>
-                        <p data-spw-slot="body">Primes act like structural atoms. They are not the only important objects, but many later patterns depend on how integers break into prime pieces.</p>
-                        <a href="#divisibility-handles" data-spw-slot="actions">anchor: divisibility handles</a>
-                    </article>
-                    <article class="topic-reference-card" data-spw-kind="card" data-spw-role="reference" data-spw-category-family="specimen" data-spw-form="brace">
-                        <h3 data-spw-slot="header">Congruence</h3>
-                        <p data-spw-slot="body">Saying two numbers are congruent modulo n means they land in the same residue class after division by n.</p>
-                        <a href="#modular-clock" data-spw-slot="actions">anchor: modular clock</a>
-                    </article>
-                    <article class="topic-reference-card" data-spw-kind="card" data-spw-role="reference" data-spw-category-family="specimen" data-spw-form="brace">
-                        <h3 data-spw-slot="header">Field bridge</h3>
-                        <p data-spw-slot="body">Prime moduli are special because modular arithmetic modulo p behaves cleanly enough to form a field.</p>
-                        <a href="/topics/math/field-theory/#prime-fields" data-spw-slot="actions">next: prime fields</a>
-                    </article>
-                </div>
-            </section>
-
-            <section class="site-frame" id="modular-clock" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_number_theory__modular_clock" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#modular-clock">^"modular_clock"{</a>
-                    <h2>Portable Diagram: Multiplication On A Clock</h2>
-                </header>
-                <p class="frame-note">This SVG diagram maps each residue i to k × i (mod n). To read it intuitively, watch four things at once: what moves, what stays fixed, where different residues collapse onto the same destination, and which patterns only appear because divisibility is quietly organizing the picture. That contrast is the bridge into <a href="/topics/math/field-theory/#prime-fields">field theory</a> and a useful analogy for <a href="/topics/software/parsers/#parser-memory">parser equivalence classes</a>.</p>
+                <p data-spw-textual-role="note"><strong>~#expect before you drag:</strong> keep modulus at <code>12</code> and slide multiplier from <code>5</code> to <code>6</code> — predict how many hours survive on the rim. Then slide modulus to <code>13</code> and try to make <em>any</em> multiplier collapse. You cannot: prime moduli have no shared divisors to fold along, which is the whole doorway into <a href="/topics/math/field-theory/#prime-fields">finite fields</a> and <a href="/topics/software/parsers/#parser-memory">parser equivalence classes</a>.</p>
                 <div class="math-interactive-lab" data-math-visual="mod-clock">
                     <div class="math-diagram-controls">
                         <label class="math-control">
@@ -209,37 +109,40 @@
                             <title id="number-clock-title">Modular multiplication clock</title>
                             <desc id="number-clock-desc">A modular arithmetic clock diagram that updates when the modulus and multiplier controls move.</desc>
                         </svg>
-                        <figcaption class="frame-note">If the controls are unavailable, read the default picture as multiplication by 5 on a 12-hour clock. The diagram still shows the basic idea: one operation keeps moving the marks, the clock face stays fixed, and shared factors show up as visible folding.</figcaption>
+                        <figcaption data-spw-textual-role="note">Default state (scripts off): multiplication by 5 on a 12-hour clock — coprime stride, zero collapsed spokes.</figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status">Move the controls to compare prime and composite moduli.</p>
-                    <div class="topic-reference-grid">
-                        <article class="topic-reference-card">
-                            <h3>What changes</h3>
-                            <p>Each residue travels to a new position under multiplication by the chosen factor.</p>
-                            <a href="#modular-clock">anchor: modular clock</a>
-                        </article>
-                        <article class="topic-reference-card">
-                            <h3>What stays fixed</h3>
-                            <p>The modulus keeps the clock face stable. Only the routing of positions changes inside that fixed habitat.</p>
-                            <a href="#number-theory-intuition">anchor: intuition first</a>
-                        </article>
-                        <article class="topic-reference-card">
-                            <h3>What collapses</h3>
-                            <p>When the multiplier shares factors with the modulus, several residues land in the same sector. That collapse is divisibility made visible.</p>
-                            <a href="#divisibility-handles">next: divisibility handles</a>
-                        </article>
-                        <article class="topic-reference-card">
-                            <h3>Where it leads</h3>
-                            <p>Prime moduli behave more cleanly, which is why this picture naturally hands off to finite fields and inverses.</p>
-                            <a href="/topics/math/field-theory/#prime-fields">route: prime fields</a>
-                        </article>
-                    </div>
                 </div>
             </section>
 
-            <section class="site-frame" id="divisibility-handles" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_number_theory__handles" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
+            <section class="spw-frame" id="number-theory-intuition" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_number_theory__intuition" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#number-theory-intuition" data-spw-operator="ground">.intuition_first</a>
+                    <h2>Why forgetting full turns reveals hidden grain</h2>
+                </header>
+                <p data-spw-textual-role="note">Real-number division smooths everything out (<code>14 ÷ 12 = 1.166…</code>). Integer arithmetic refuses to forget the remainder (<code>14 ≡ 2 mod 12</code>). That productive act of throwing away full turns turns an infinite line into a finite wheel where prime bottlenecks, cyclic orbits, and shared factors become visible geometry.</p>
+                <div class="topic-reference-grid">
+                    <article class="topic-reference-card" data-spw-kind="card" data-spw-role="reference" data-spw-category-family="specimen" data-spw-form="brace">
+                        <h3 data-spw-slot="header">Prime bottlenecks</h3>
+                        <p data-spw-slot="body">Primes cannot be factored into smaller steps, so on a prime clock every non-zero multiplier permutes all hours cleanly without collisions.</p>
+                        <a href="#divisibility-handles" data-spw-slot="actions">anchor: divisibility handles</a>
+                    </article>
+                    <article class="topic-reference-card" data-spw-kind="card" data-spw-role="reference" data-spw-category-family="specimen" data-spw-form="brace">
+                        <h3 data-spw-slot="header">Visible folding</h3>
+                        <p data-spw-slot="body">When <code>gcd(k, n) = d &gt; 1</code>, the wheel folds <code>d</code>-to-1 onto a smaller sub-polygon — divisibility drawn as chord density.</p>
+                        <a href="#modular-clock" data-spw-slot="actions">anchor: modular clock</a>
+                    </article>
+                    <article class="topic-reference-card" data-spw-kind="card" data-spw-role="reference" data-spw-category-family="specimen" data-spw-form="brace">
+                        <h3 data-spw-slot="header">Field bridge</h3>
+                        <p data-spw-slot="body">Because prime wheels never fold to zero, every non-zero residue has a multiplicative inverse — turning clock arithmetic into a full field.</p>
+                        <a href="/topics/math/field-theory/#prime-fields" data-spw-slot="actions">next: prime fields</a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="spw-frame" id="divisibility-handles" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_number_theory__handles" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
                 <header class="frame-heading">
-                    <a class="frame-sigil" href="#divisibility-handles">~"visual_handles"</a>
+                    <a class="frame-sigil" href="#divisibility-handles" data-spw-operator="potential">~"visual_handles"</a>
                     <h2>Divisibility Handles</h2>
                 </header>
                 <div class="math-lens-grid">
@@ -270,9 +173,9 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="number-theory-neighbors" data-spw-role="directory" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="navigate" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="entry" data-spw-promptability="ambient" data-spw-collectability="index" data-spw-seed="page_topics_topics_math_number_theory__neighbors" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#number-theory-neighbors">&amp;["neighbor_routes"]</a>
+            <section class="spw-frame" id="number-theory-neighbors" data-spw-role="directory" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-affordance="navigate" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="entry" data-spw-promptability="ambient" data-spw-collectability="index" data-spw-seed="page_topics_topics_math_number_theory__neighbors" data-spw-context-relevance="number theory primes congruence modular arithmetic divisibility residues" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#number-theory-neighbors" data-spw-operator="subject">&amp;["neighbor_routes"]</a>
                     <h2>Neighbor Routes</h2>
                 </header>
                 <div class="topic-reference-grid">

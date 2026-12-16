@@ -102,7 +102,7 @@
   min-height: 2rem;
   padding: 0.35rem 0.6rem;
   border: 1px solid color-mix(in srgb, var(--review-rail-line) 86%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.88)) 94%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-size: 0.82rem;
@@ -155,7 +155,7 @@
 
 :where(.review-constellation__link):is(:hover, :focus-visible) .review-constellation__node,
 :where(.review-constellation__link[data-review-active="true"]) .review-constellation__node {
-  transform: translateY(-1px) scale(1.06);
+  transform: translateY(var(--spw-control-hover-lift, -1px)) scale(var(--spw-hover-scale, 1.006));
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--review-rail-accent) 20%, transparent));
 }
 
@@ -169,7 +169,7 @@
   color: color-mix(in srgb, var(--review-rail-accent) 76%, var(--ink, rgba(14, 18, 20, 0.92)));
 }
 
-@media (max-width: 760px) {
+@media (max-width: 48rem) {
   :where(.spw-review-rail) {
     padding: 0.9rem;
   }

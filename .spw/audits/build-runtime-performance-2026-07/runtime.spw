@@ -6,10 +6,11 @@
 #:audit #!runtime #!performance
 #:operation #!audit
 #:fixity #!tending
+#:layer #!pragmatics
 
 @index: ~"./index.spw"
-@catalog: ~"../../../public/js/runtime/module-catalog.js"
-@loader: ~"../../../public/js/runtime/module-loader.js"
+@catalog: ~"../../../public/js/runtime/catalog/index.js"
+@loader: ~"../../../public/js/runtime/orchestration/loader.js"
 @site: ~"../../../public/js/site.js"
 @cognition: ~"../../conventions/js-architecture-cognition.spw"
 @harmony: ~"../component-philosophy-harmony-2026-07.spw"
@@ -54,11 +55,11 @@
 }[reg=facet]
 
 ^"catalog_census_2026_07_normalize_pass"{
-  at = `2026-07-12`
+  at = `2026-07-13`
   mount_when = .{
-    IMMEDIATE = 37
+    IMMEDIATE = 36
     VISIBLE = 34
-    IDLE = 22
+    IDLE = 23
     SETTLED = 1
     REGION = 1
     INTERACTION = 0
@@ -72,8 +73,8 @@
     `canvas-accents → VISIBLE`,
     `composition-box-model → VISIBLE`
   ][reg=set]
-  enhancement_immediate = 23
-  residual = `html orchestration (module-effects, loading-ecology, hydration-passes, settings-momentum, …) + grammar/gesture/semantics still IMMEDIATE`
+  enhancement_immediate = 22
+  residual = `html orchestration (module-effects, loading-ecology, hydration-passes, …) + grammar/gesture/semantics still IMMEDIATE`
   probe = `__SPW_SITE__.catalogOptimization() or listModuleCatalogIndex()`
 }[reg=facet]
 
@@ -96,6 +97,20 @@
     feature_discovery = `IDLE + features:feature-discovery; CSS moved from core to a behavior bundle`
     result = `61 IMMEDIATE / 22 VISIBLE / 9 IDLE across 94 definitions; core bundle no longer carries feature-discovery.css`
   }[reg=facet]
+  resource_prefetch_2026_07_13 = .{
+    seam = `site boot awaited serial CacheStorage probes inside each visible/idle prefetch group before page-interactive`
+    implementation = `one loader-owned FIFO probe pool, default concurrency 4 across both groups; Promise.all inspection keeps each catalog result list stable before ordered hint insertion`
+    instrumentation = #[`spw:runtime-resource-prefetch:visible`, `spw:runtime-resource-prefetch:idle`, `spw:runtime-resources-profiled.probeConcurrency`][reg=set]
+    proof = `engagement test forces out-of-order probe completion, observes max concurrency 3 under a test override, and verifies hint/readiness order`
+    cost_class = `working_memory_pressure`
+  }[reg=facet]
+  settings_momentum_2026_07_13 = .{
+    reclass = `settings-momentum IMMEDIATE → IDLE idle-chrome`
+    reason = `module writes no initial state; it only listens for future canonical settings-change events and produces progressive ornament pulses`
+    result = `37→36 IMMEDIATE; 23→22 ENHANCEMENT IMMEDIATE across 95 definitions`
+    escape_hatch = `eager or spw-module-timing=settings-momentum:immediate keeps the existing QA posture`
+    browser_smoke = `home, settings, topics/software reached runtime stage=ready and page=region-enhanced; 3/3 routes passed`
+  }[reg=facet]
 }[reg=facet]
 
 ^"remaining_runtime_seams"{
@@ -103,7 +118,7 @@
     id = `immediate-width`
     cost_class = `premature_commitment`
     stratum = `orchestration`
-    evidence = `37 IMMEDIATE / 23 ENHANCEMENT after normalize reclass; residual: module-effects, loading-ecology, hydration-passes, settings-momentum, attention-architecture, component-semantics, semantic-crossrefs, gesture/grammar`
+    evidence = `36 IMMEDIATE / 22 ENHANCEMENT after settings-momentum defer; residual: module-effects, loading-ecology, hydration-passes, attention-architecture, component-semantics, semantic-crossrefs, gesture/grammar`
     direction = `Reclassify residual orchestration/semantics when first reading posture does not need them; use catalogOptimization().reclassCandidates; keep CORE thin`
     ecology = `too many shoots at germination`
     cognition = `self_model overloaded with deep_interpretation and metacognition`
@@ -166,6 +181,12 @@
     `state-inspector → IDLE`,
     `layout-shift-audit → IDLE`
   ][reg=set]
+  landed_2026_07_13 = #[
+    `settings-momentum → IDLE idle-chrome`
+  ][reg=set]
+  landed_2026_07_26 = #[
+    `console → IDLE idle-chrome`
+  ][reg=set]
   already_demand = #[
     `image-utilization`, `image-interaction`, `svg-tunability`, `guide-badge`,
     `observation-beats`, `design-experiments`, `design-review-surfaces`
@@ -175,13 +196,11 @@
     `module-effects`,
     `loading-ecology`,
     `hydration-passes`,
-    `settings-momentum`,
     `pulse-beat-tuner`
   ][reg=set]
   toward_idle_residual = #[
     `component-semantics`,
-    `semantic-crossrefs`,
-    `console` # feature-gated; still body-wide when console token present
+    `semantic-crossrefs`
   ][reg=set]
   keep_immediate_coreish = #[
     `site-settings`,
@@ -205,5 +224,51 @@
   after_interactive = #[
     `Deep interpretation and metacognition should feel like depth, not layout repair (@lifecycles brand arrival)`,
     `Capture/reduced-motion → settle; do not add observers`
+  ][reg=set]
+}[reg=facet]
+
+^"forced_recalc_hot_paths_2026_07_13"{
+  # Live CDP probe (headless, scroll stress on /): main thread saturated for
+  # tens of seconds during VISIBLE mount waves; profile attributed the wall to
+  # forced style recalc against the full core.css bundle on hot event paths.
+  probed_with = `scratchpad cdp-probe.mjs — Debugger.pause live stacks + Profiler samples during scripted scroll`
+  offenders_fixed = #[
+    `pulse-beat-tuner readPulseDurationMs/readBeatIntervalMs — getComputedStyle per interaction-phase/component-lifecycle/ecology emit; now cached until settings/runtime-token change`,
+    `page-state measureFixedViewportCorrection — subtree MutationObserver scheduled a forced-layout pass per mutation frame; now 240ms trailing throttle + no-chrome early bail`,
+    `reading-groove initReadingGroove — synchronous 201-beat getBoundingClientRect pass at mount + O(n^2) indexOf; now deferred to rAF, visible-set only, index map`,
+    `dom-sync-hub tasks — same-value textContent/rail rebuild churn re-triggered the observer every frame (landed via parallel session commit)`
+  ][reg=set]
+  residual = #[
+    `core.css ~1.5MB makes every forced recalc 30-500ms; per-pass cost dominates any remaining measure-on-mutation module (composition-box-model readBoxModel, dom-contracts measureFloatingChromeOcclusion next)`,
+    `mount waves still produce multi-second stalls under scroll stress; batching/staggering VISIBLE mounts is the structural lever`,
+    `pretext-physics layoutWithLines lacks the >=40px width clamp the measurement bus applies — narrow hosts project one-char-per-line columns (seen on home Algorithm labs card)`
+  ][reg=set]
+  verification = `extension tab on 127.0.0.1:4173 (real profile): scroll + screenshots responsive; previously froze renderer at 99% CPU within ~1 minute`
+}[reg=facet]
+
+^"observer_annotator_hardening_2026_07_13"{
+  # Follow-up wave: seeded-profile CDP probes reproduced the remaining hard
+  # freezes (renderer pinned, Runtime.evaluate timeouts) on /research/ and
+  # profile-state-heavy routes after the forced-recalc fixes landed.
+  root_cause = `annotate-on-mutation modules used new MutationObserver(annotateAll) with childList+subtree: every module's DOM writes re-ran every annotator's full-document pass as a microtask, and two such observers reacting to each other never yield — a renderer-level hard freeze independent of pass cost`
+  shared_contract = `kernel/dom-contracts.js observeAddedMatches(selector, onRelevant, {root}) — added-node relevance gate + rAF coalescing; every pass yields to the event loop`
+  converted = #[
+    `semantic/operators.js — full-doc refreshOperatorSemantics per mutation`,
+    `semantic/concept-salience.js — full-doc annotateAll per mutation`,
+    `semantic/image-utilization.js — full-doc image scan per mutation`,
+    `semantic/image-interaction.js — full-doc figure bind per mutation`,
+    `runtime/regions/variant-selection.js — full-doc bindModeSwitches per mutation, plus a real listener leak: no per-button bound guard, so every pass stacked duplicate click handlers`
+  ][reg=set]
+  also = #[
+    `module-loader mountVisibleFeatures — intersection waves mounted all matches through one Promise.all microtask chain (one long task); now a 10ms frame-budgeted drain queue (spw:visible-layer:drain measure)`,
+    `sigil-annotation applyOperatorMetadata — 8 unconditional dataset writes per pass now change-only, so settled elements stay silent for attribute-filtered observers`,
+    `pretext-physics quantize — clamped to >=40px matching pretext-measurement-bus, killing one-char-per-line projections from collapsed hosts`,
+    `shell/layout.css variants — data-spw-layout was inert below 92rem viewports because --spw-layout-frame-max (a frame measure) capped --spw-main-width to <=56rem; variants now min() against the viewport like the >=92rem rules`
+  ][reg=set]
+  verification = `cdp-probe with scripted scroll: /, /about/, /research/, /topics/ (clean + seeded profile) all end responsive with zero unresponsive scroll steps; real-profile extension tab confirms /topics/ interactive; check:runtime + test:engagement pass`
+  residual = #[
+    `remaining childList observers (guide-badge, navigation-spells, bare-spw-markup, haptics, shell-disclosure, scene-interaction, spatial-gravity, palette-treat-discovery, attn-register, layout-shift-audit) are added-node-gated or debug-gated; migrate opportunistically to observeAddedMatches`,
+    `core.css recalc wall still prices every forced read; scoped-delivery work is the lever`,
+    `routes relying on data-spw-layout wide/atlas widen from the collapsed 56rem to their declared width below 92rem viewports — sample captures looked composed (grids are minmax-fluid), but a route-by-route look pass is worth a session`
   ][reg=set]
 }[reg=facet]

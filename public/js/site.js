@@ -1,7 +1,7 @@
 import {
   enrichRegionMetadata,
   normalizeDocumentMetadata,
-} from './kernel/page-metadata.js';
+} from '/public/js/semantic/page-metadata.js';
 import {
   FEATURE_CLUSTER_CONTRACT,
   describeFeatureClusterElement,
@@ -22,6 +22,8 @@ import {
   PAGE_ATTENTION_EVENT,
   PAGE_PRESENCE,
   PAGE_STATES,
+  ATTENTION_ARCS,
+  resolveImplicitAttentionArc,
   PAGE_TRANSITION_EVENT,
   SPW_PAGE_STATE_CONTRACT,
   annotateFloatingChrome,
@@ -33,13 +35,18 @@ import {
   setPageState,
   setPageAttentionState,
   snapshotPageState,
-} from './runtime/page-state.js';
-import { annotatePageHooks, describePageHook } from './runtime/page-hooks.js';
+} from './runtime/page/page-state.js';
 import {
-  annotateCompositionBoxes,
-  snapshotCompositionBox,
-  snapshotCompositionBoxes,
-} from './runtime/composition-box-model.js';
+  annotatePageHooks,
+  describePageHook,
+  focusPageHook,
+  listPageHooks,
+  pulsePageHook,
+  resolvePageHook,
+  snapshotPageHooks,
+  PAGE_HOOK_STATES,
+  SPW_PAGE_HOOK_CONTRACT,
+} from './runtime/page/page-hooks.js';
 import {
   applyDebugQaPostureToRoot,
   describeDebugQaPosture,
@@ -48,54 +55,62 @@ import {
   readDebugQaPosture,
   SPW_DEBUG_QA_CONTRACT,
   SPW_DEBUG_QA_PRESETS,
-} from './runtime/debug-qa-posture.js';
+} from './runtime/diagnostics/debug-qa-posture.js';
 import {
   cancelIdle,
-  createRegistry,
-  describeRuntimePolicy,
-  inferRuntimePosture,
   isFn,
-  parseFeatureList,
-  readRuntimePolicy,
+  onIdle,
   safeQuery,
   safeQueryAll,
   whenDocumentReady,
   whenWindowLoaded,
-} from './runtime/runtime-helpers.js';
-import { applyFeatureLabToBody } from './runtime/feature-lab.js';
+} from './kernel/browser-primitives.js';
+import { createRegistry } from './kernel/module-registry.js';
+import { describeRuntimePolicy, inferRuntimePosture, readRuntimePolicy } from './runtime/orchestration/policy.js';
+import { parseFeatureList } from './runtime/orchestration/features.js';
+import {
+  ensureFlourishStyles,
+  ensureInspectStyles,
+} from './kernel/deferred-styles.js';
+import { applyFeatureLabToBody } from './runtime/discovery/feature-lab.js';
 import {
   DISPLAY_LAYERS,
   HYDRATION_STATES,
   initHydration,
   progressHydration,
 } from './kernel/hydration.js';
+import { CORE_DEFS } from './runtime/catalog/core.js';
+import { MOUNT_WHEN } from './runtime/catalog/constants.js';
 import {
-  CORE_DEFS,
-  ENHANCEMENT_DEFS as ENHANCEMENT_DEFS_BASE,
-  FEATURE_DEFS,
   filterEnhancementDefs,
   listModuleCatalogIndex,
-  MOUNT_WHEN,
-  REGION_DEFS,
+  resolveRuntimeModuleSpecifier,
   summarizeModuleCatalogOptimization,
-} from './runtime/module-catalog.js';
-import {
-  collectRelatedRouteSamples,
-  describeComponentSample,
-  describeCurrentPageSample,
-  describeGestureContract,
-  describeGestureTarget,
-  GESTURE_SPELL_SEEDS,
-  normalizeRoutePath,
-  snapshotFeatureClusters,
-  snapshotGestureTargets,
-} from './runtime/gesture-contract.js';
+} from './runtime/catalog/normalize.js';
 import {
   clearPageCascadeTiming,
   primeRegions,
   refreshRegionProfiles,
-} from './runtime/region-profiler.js';
-import { createModuleLoader } from './runtime/module-loader.js';
+} from './runtime/regions/region-profiler.js';
+import { createModuleLoader } from './runtime/orchestration/loader.js';
+import { describePageCategory, readPageCategory } from './runtime/page/page-category.js';
+import * as expressionGeometry from './semantic/spw-expression-geometry.js';
+import * as moduleTimingContract from './kernel/module-timing-contract.js';
+import { installDocumentLaunchConsumer } from './runtime/shell/spw-document-launch.js';
+
+installDocumentLaunchConsumer();
+
+function loadCompositionBox() {
+  return import('./runtime/regions/composition-box-model.js');
+}
+
+function loadGestureContract() {
+  return import('./runtime/interaction/gesture-contract.js');
+}
+
+function loadExpressionGeometry() {
+  return Promise.resolve(expressionGeometry);
+}
 /**
  * site.js
  * --------------------------------------------------------------------------
@@ -138,7 +153,9 @@ import { createModuleLoader } from './runtime/module-loader.js';
  * - route?: string | string[]
  * - features?: string | string[] — body[data-spw-features] tokens required before scheduling (aligns with CSS behavior bundles)
  * - reason?: human-readable load reason for audit surfaces
- * - describes?: Spw-style semantic expression describing what the module does or the structures it affects (strongly preferred for clarity)
+ * - describes?: catalog Spw dialect — one or more subject[mode]{direction}<capsule>
+ *   clauses naming what the module is. Trailing English is gloss. Parsed by
+ *   module-describes-contract.js; inspect chips and spellbook use the expression.
  * - updates?: string[] | { kind, name, scope? }[] — attrs, css vars, aria, classes, events,
  *   selectors, or properties the module writes. Flat strings are inferred (`data-spw-*`,
  *   `--token`, `aria-*`, `.class`, `spw:event`). Explicit kind prefixes (`attr:…`,
@@ -167,8 +184,10 @@ import { createModuleLoader } from './runtime/module-loader.js';
  * Load instrumentation contract
  * - Phases and per-module costs are recorded with performance.mark/measure using the 'spw:' prefix
  *   (visible in DevTools Performance panel, getEntriesByType, and the timings() surfaces).
- * - Immediate core modules mount first; independent feature/enhancement layers then mount together.
- *   Modules with strict ordering requirements should stay in core or move behind visible/idle scheduling.
+ * - Immediate core modules mount first; feature/region/enhancement catalogs then introduce
+ *   themselves from their /public/js addresses (`spw:non-core-catalog`); independent
+ *   feature/enhancement layers then mount together. Modules with strict ordering
+ *   requirements should stay in core or move behind visible/idle scheduling.
  * - Key transitions and module events are also emitted via the 'spw-runtime' logger (LIFECYCLE relation)
  *   so they respect ?log=spw-runtime&log-level=debug and the shared instrumentation controls.
  * - Existing internal timings (loadMs, durationMs, registry records, moduleAudit, data-spw-runtime-* attrs)
@@ -191,11 +210,11 @@ let SITE_SURFACE = BODY?.dataset?.spwSurface || 'default';
 let runtimeCtx = null;
 
 function describeCurrentPageSampleForSite(root = document) {
-  return describeCurrentPageSample(root, SITE_SURFACE);
+  return loadGestureContract().then((m) => m.describeCurrentPageSample(root, SITE_SURFACE));
 }
 
 function describeComponentSampleForSite(target) {
-  return describeComponentSample(target, SITE_SURFACE);
+  return loadGestureContract().then((m) => m.describeComponentSample(target, SITE_SURFACE));
 }
 
 // Runtime load instrumentation (Performance API + structured lifecycle logging)
@@ -207,21 +226,66 @@ const runtimeLogger = createSpwLogger('spw-runtime', {
   metaphor: 'boot-sequence',
 });
 
+async function getModuleTimingContract() {
+  return moduleTimingContract;
+}
+getModuleTimingContract.mod = moduleTimingContract;
+
 function getSpwPerformanceTimings() {
-  const filter = (entry) => entry && typeof entry.name === 'string' && entry.name.startsWith('spw:');
+  // Sync path for compose.controls.modules.timings(); prefers typed contract when already loaded.
+  const contract = moduleTimingContract;
+  if (contract?.collectSpwPerformanceTimings) {
+    return contract.collectSpwPerformanceTimings(performance);
+  }
   try {
+    const marks = performance.getEntriesByType('mark')
+      .filter((m) => m && typeof m.name === 'string' && m.name.startsWith('spw:'))
+      .map((m) => ({ name: m.name, startTime: Math.round(m.startTime) }));
+    const measures = performance.getEntriesByType('measure')
+      .filter((m) => m && typeof m.name === 'string' && m.name.startsWith('spw:'))
+      .map((m) => ({
+        name: m.name,
+        duration: Math.round(m.duration),
+        startTime: Math.round(m.startTime),
+      }));
+    const pick = (...names) => {
+      for (const n of names) {
+        const hit = measures.find((m) => m.name === n);
+        if (hit) return hit.duration;
+      }
+      return null;
+    };
+    const idleChunks = measures
+      .filter((m) => m.name.startsWith('spw:idle-chunk:') && !m.name.includes(':start') && !m.name.includes(':end'))
+      .map((m) => ({
+        chunk: m.name.replace(/^spw:idle-chunk:/, ''),
+        duration: m.duration,
+      }));
     return {
-      marks: performance.getEntriesByType('mark')
-        .filter(filter)
-        .map((m) => ({ name: m.name, startTime: Math.round(m.startTime) })),
-      measures: performance.getEntriesByType('measure')
-        .filter(filter)
-        .map((m) => ({ name: m.name, duration: Math.round(m.duration), startTime: Math.round(m.startTime) })),
+      marks,
+      measures,
+      summary: {
+        bootToInteractive: pick('spw:boot-to-interactive'),
+        bootToReady: pick('spw:boot-to-ready'),
+        immediateLayer: pick('spw:immediate-layer', 'spw:immediate-layer-parallel'),
+        immediateCore: pick('spw:immediate-layer:core:parallel'),
+        immediateNonCore: pick('spw:immediate-non-core-layers'),
+        nonCoreCatalog: pick('spw:non-core-catalog'),
+        settledLayer: pick('spw:settled-layer'),
+        fullBoot: pick('spw:full-boot'),
+        idleChunks,
+        idleChunkTotal: idleChunks.reduce((s, r) => s + (r.duration || 0), 0),
+        markCount: marks.length,
+        measureCount: measures.length,
+        moduleMeasures: {},
+        layerMeasures: {},
+      },
     };
   } catch {
-    return { marks: [], measures: [] };
+    return { marks: [], measures: [], summary: null };
   }
 }
+
 
 annotateFloatingChrome(document);
 annotatePageHooks(document);
@@ -264,11 +328,27 @@ function shouldPrefetchRuntimeResources(ctx) {
   if (!ctx || !navigator.onLine) return false;
   if (ctx.runtimePolicy.timing === 'manual' || ctx.runtimePolicy.timing === 'quiet') return false;
 
+  // Pocket and coarse-pointer devices should spend their first reading posture
+  // on modules they actually mount. Speculatively probing and hinting the full
+  // visible/idle catalog defeats the staged lifecycle on phones: the browser
+  // still parses and transfers those modules even when their roots stay below
+  // the fold. Explicit eager timing remains the QA/editor escape hatch.
+  if (ctx.runtimePolicy.timing !== 'eager') {
+    const pocket = window.matchMedia?.('(max-width: 45rem)').matches;
+    const coarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
+    if (pocket || coarsePointer) return false;
+  }
+
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
   if (connection?.saveData) return false;
   const effectiveType = String(connection?.effectiveType || '').toLowerCase();
-  return effectiveType !== 'slow-2g' && effectiveType !== '2g';
+  return effectiveType !== 'slow-2g' && effectiveType !== '2g' && effectiveType !== '3g';
 }
+
+// Desktop speculation caps (component-runtime-review crr-001). Catalog order
+// decides which eligible modules are hinted first.
+const VISIBLE_MODULEPRELOAD_LIMIT = 12;
+const IDLE_PREFETCH_LIMIT = 8;
 
 function extractDynamicImportSpecifier(def) {
   const source = String(def?.load || '');
@@ -277,12 +357,9 @@ function extractDynamicImportSpecifier(def) {
 }
 
 function moduleSpecifierToUrl(specifier = '') {
-  if (!specifier || !specifier.startsWith('./')) return '';
-  try {
-    return new URL(specifier, new URL('/public/js/site.js', window.location.origin)).href;
-  } catch {
-    return '';
-  }
+  // Resolve against the origin that served this runtime, not the page: on
+  // another origin, hints must still point at spwashi.com's modules.
+  return resolveRuntimeModuleSpecifier(specifier, new URL(import.meta.url).origin, import.meta.url);
 }
 
 function ensureResourceHint(href, rel = 'modulepreload') {
@@ -419,6 +496,7 @@ function createRuntimeContext() {
     featureLab,
     features: parseFeatureList(BODY?.dataset?.spwFeatures),
     routeFamily: parseFeatureList(BODY?.dataset?.spwRouteFamily),
+    pageCategory: readPageCategory(BODY),
     debug: parseFeatureList(HTML?.dataset?.spwDebug || BODY?.dataset?.spwDebug),
     runtimePolicy: readRuntimePolicy(),
     moduleAudit: [],
@@ -437,6 +515,7 @@ function createRuntimeContext() {
   writeDatasetValue(HTML, 'spwRuntimePolicy', describeRuntimePolicy(ctx.runtimePolicy));
   writeDatasetValue(HTML, 'spwModuleAudit', ctx.runtimePolicy.audit ? 'on' : null);
   writeDatasetValue(HTML, 'spwModuleVisuals', ctx.runtimePolicy.visuals ? 'on' : null);
+  if (ctx.runtimePolicy.visuals) ensureInspectStyles(true);
   if (ctx.runtimePolicy.delay) {
     writeDatasetValue(HTML, 'spwModuleDelay', String(ctx.runtimePolicy.delay));
   }
@@ -447,6 +526,7 @@ function createRuntimeContext() {
   const loadPosture = inferRuntimePosture(ctx.runtimePolicy);
   writeDatasetValue(HTML, 'spwLoadPosture', loadPosture);
   writeDatasetValue(HTML, 'spwLoadTiming', ctx.runtimePolicy.timing);
+  writeDatasetValue(HTML, 'spwLoadCategory', describePageCategory(ctx.pageCategory) || null);
   writeDatasetValue(HTML, 'spwConnectionPosture', readConnectionPosture());
   writeDatasetValue(HTML, 'spwPrefetchMode', shouldPrefetchRuntimeResources(ctx) ? 'eligible' : 'conservative');
 
@@ -522,30 +602,45 @@ function createRuntimeContext() {
   return ctx;
 }
 
-const ENHANCEMENT_DEFS = filterEnhancementDefs(
-  ENHANCEMENT_DEFS_BASE,
-  shouldActivateLayoutDebugInstrumentation(),
-);
+const MODULE_DEFS = [...CORE_DEFS];
+const NON_CORE_DEFS = [];
+let FEATURE_DEFS = [];
+let REGION_DEFS = [];
+let ENHANCEMENT_DEFS = [];
 
-const MODULE_DEFS = [
-  ...CORE_DEFS,
-  ...FEATURE_DEFS,
-  ...REGION_DEFS,
-  ...ENHANCEMENT_DEFS,
-];
-
-// Non-core timing stages are semantic schedules, not layer-specific privileges.
-// Run feature + enhancement definitions through the same visible/interaction/
-// idle pipeline so a valid catalog timing cannot become unreachable.
-const NON_CORE_DEFS = [
-  ...FEATURE_DEFS,
-  ...ENHANCEMENT_DEFS,
-];
+async function loadNonCoreCatalog() {
+  if (NON_CORE_DEFS.length) return;
+  performance.mark('spw:non-core-catalog-start');
+  const [featureMod, regionMod, enhancementMod] = await Promise.all([
+    import('./runtime/catalog/feature.js'),
+    import('./runtime/catalog/region.js'),
+    import('./runtime/catalog/enhancement.js'),
+  ]);
+  FEATURE_DEFS = featureMod.FEATURE_DEFS;
+  REGION_DEFS = regionMod.REGION_DEFS;
+  ENHANCEMENT_DEFS = filterEnhancementDefs(
+    enhancementMod.ENHANCEMENT_DEFS,
+    shouldActivateLayoutDebugInstrumentation(),
+  );
+  MODULE_DEFS.length = 0;
+  MODULE_DEFS.push(...CORE_DEFS, ...FEATURE_DEFS, ...REGION_DEFS, ...ENHANCEMENT_DEFS);
+  NON_CORE_DEFS.push(...FEATURE_DEFS, ...ENHANCEMENT_DEFS);
+  performance.mark('spw:non-core-catalog-complete');
+  performance.measure(
+    'spw:non-core-catalog',
+    'spw:non-core-catalog-start',
+    'spw:non-core-catalog-complete',
+  );
+  runtimeLogger.info(
+    'non-core catalog introduced',
+    { families: ['feature', 'region', 'enhancement'], count: MODULE_DEFS.length },
+    SPW_LOG_RELATIONSHIPS.LIFECYCLE,
+  );
+}
 
 const moduleLoader = createModuleLoader({
   moduleDefs: MODULE_DEFS,
   html: HTML,
-  body: BODY,
   logger: runtimeLogger,
   logRelationships: SPW_LOG_RELATIONSHIPS,
   logLabel: 'site.js',
@@ -572,6 +667,9 @@ const {
   snapshotRuntimeModules,
   snapshotRuntimeAsSpellbook,
   mountModuleById,
+  loadModuleById,
+  unmountModuleById,
+  unmountAllModules,
   buildLoadDiscoverySnapshot,
   snapshotRuntimeResourceReadiness,
   prefetchRuntimeResources,
@@ -580,6 +678,7 @@ const {
   mountImmediateLayer,
   mountVisibleFeatures,
   mountInteractionFeatures,
+  mountInvitedFeatures,
   mountRegionLayer,
   queueIdleEnhancements,
   refreshRuntime,
@@ -607,7 +706,9 @@ function annotateDeepLinkTargets(root = document) {
 
     const sigil = el.querySelector?.(':scope > .frame-topline .frame-sigil[href^="#"], :scope > .frame-heading .frame-sigil[href^="#"]');
     if (sigil instanceof HTMLAnchorElement && !sigil.title) {
-      sigil.title = `Deep link: #${el.id}`;
+      sigil.title = sigil.hasAttribute('data-spw-swappable')
+        ? `Deep link: #${el.id} • hold or ←/→: swap operator`
+        : `Deep link: #${el.id}`;
     }
   });
 
@@ -652,6 +753,7 @@ function snapshotSemanticExpressions() {
       vocab: el.dataset.spwVocab || null,
       topic: el.dataset.spwTopic || null,
       operator: el.dataset.spwOperator || null,
+      within: el.parentElement?.closest('[data-spw-semantic-expression]')?.dataset.spwSemanticExpression || null,
       href: el instanceof HTMLAnchorElement ? el.getAttribute('href') : null,
       route: window.location.pathname,
     }));
@@ -662,16 +764,22 @@ function snapshotProjectionEquations() {
     .map((entry) => entry.expression)
     .filter(Boolean);
 
-  return expressions.map((expression) => {
+  return loadExpressionGeometry().then((geometry) => expressions.map((expression) => {
+    const described = geometry.describeSpwExpression(expression);
     const match = expression.match(/^([^\[\{\(]+)(?:\[([^\]]+)\])?(?:\{([^}]+)\})?(?:\(([^)]+)\))?/);
     return {
       expression,
-      noun: match?.[1]?.trim() || expression,
+      noun: described.root || match?.[1]?.trim() || expression,
       variant: match?.[2] || null,
       behavior: match?.[3] || null,
       scene: match?.[4] || null,
+      forms: described.forms,
+      operators: described.operators,
+      balanced: described.balanced,
+      formSignature: described.formSignature,
+      wake: described.wake,
     };
-  });
+  }));
 }
 
 function normalizeWhitespace(value = '') {
@@ -713,16 +821,25 @@ function scheduleRegionEnrichment(pageMeta, ctx) {
   if (regionEnrichmentPromise) return regionEnrichmentPromise;
 
   regionEnrichmentPromise = new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      enrichRegionMetadata(pageMeta, { body: ctx.body || BODY });
+      if (!ctx.regions.length) {
+        primeRegions(ctx);
+      }
+      refreshRegionProfiles(ctx, 'region-metadata-enrichment');
+      resolve();
+    };
+
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        enrichRegionMetadata(pageMeta, { body: ctx.body || BODY });
-        if (!ctx.regions.length) {
-          primeRegions(ctx);
-        }
-        refreshRegionProfiles(ctx, 'region-metadata-enrichment');
-        resolve();
-      });
+      requestAnimationFrame(finish);
     });
+
+    // Fallback: if rAF never fires (headless Chrome, background tab, etc),
+    // resolve after 200ms so the boot sequence completes.
+    setTimeout(finish, 200);
   });
 
   return regionEnrichmentPromise;
@@ -742,11 +859,26 @@ async function bootSite() {
     source: 'site-runtime',
     scope: 'document',
   });
-  const { applyPrecipitationRequest } = await import('./runtime/precipitation-request.js');
-  applyPrecipitationRequest(document);
+  if (/(?:^|[?&])(?:condense|precipitate|screenshot)=/.test(window.location.search)) {
+    const { applyPrecipitationRequest } = await import('./runtime/expression/precipitation-request.js');
+    applyPrecipitationRequest(document);
+  }
 
   runtimeCtx = createRuntimeContext();
   runtimeCtx.queryDisposition = queryDisposition;
+  // Subscribe before any module mounts, or the trace misses the arrivals it
+  // exists to record. The module itself is a bus handler and an array; the
+  // costly parts of the instrument are opt-in calls on __SPW_SITE__.loadTrace.
+  import('./runtime/arrival/load-trace.js')
+    .then((m) => m.initLoadTrace(runtimeCtx))
+    .catch(() => {});
+  // Same reason, same seat: arrival-shells decides whether a landing is
+  // perceptible, so it must be listening before the first module lands. On the
+  // 124 flat routes it surveys the page, finds no wall, and does nothing
+  // further — the cost of being wired everywhere is one querySelectorAll pass.
+  import('./runtime/arrival/arrival-shells.js')
+    .then((m) => runtimeCtx.addCleanup(m.initArrivalShells(runtimeCtx)))
+    .catch(() => {});
   // Project debug/qa posture after query disposition so dataset + URL agree.
   runtimeCtx.debugQa = applyDebugQaPostureToRoot(HTML, readDebugQaPosture());
   // Refresh debug token set for catalog gates (may have been filled by posture).
@@ -754,13 +886,34 @@ async function bootSite() {
   runtimeCtx.addCleanup(wireRuntimeTokens(runtimeCtx));
   performance.mark('spw:boot-start');
   runtimeLogger.info('runtime boot started', { route: runtimeCtx.route }, SPW_LOG_RELATIONSHIPS.LIFECYCLE);
-  const [
-    { orchestrator: frameState, bindGlobalInteractions },
-    pageHooks,
-  ] = await Promise.all([
-    import('./runtime/state-orchestrator.js'),
-    import('./runtime/page-hooks.js'),
-  ]);
+  setPageState(PAGE_STATES.BOOTING);
+  writeDatasetValue(document.documentElement, 'spwRuntimeStage', 'boot');
+  runtimeCtx.addCleanup(initPageAttentionLifecycle(runtimeCtx));
+  runtimeCtx.addCleanup(initRuntimeResourceAwareness(runtimeCtx));
+  runtimeCtx.bus.emit('spw:page-boot', { route: runtimeCtx.route });
+
+  // Settings/shell first; compose console and frame bindings overlap with that
+  // parse instead of blocking dataset apply.
+  const orchestratorReady = import('./runtime/page/state-orchestrator.js');
+  await mountImmediateLayer(CORE_DEFS, runtimeCtx, { label: 'core' });
+  const { orchestrator: frameState, bindGlobalInteractions } = await orchestratorReady;
+
+  // Arm the visit after core: navigation, settings, and shell are enough to
+  // read. Operator annotation and later waves still run immediately, but they
+  // no longer hold the first useful view.
+  bindGlobalInteractions();
+  annotateDeepLinkTargets(document);
+  setPageState(PAGE_STATES.INTERACTIVE);
+  performance.mark('spw:page-interactive');
+  performance.measure('spw:boot-to-interactive', 'spw:boot-start', 'spw:page-interactive');
+  runtimeCtx.bus.emit('spw:page-interactive', { route: runtimeCtx.route });
+  // The document is readable and navigable here. Components still hydrating
+  // carry their own local busy state; the page no longer claims to be busy.
+  document.body?.setAttribute('aria-busy', 'false');
+  schedulePageArrival(runtimeCtx, runtimeCtx.pageArrivalKind || PAGE_ARRIVAL.ENTERING, 'page-enter');
+  onIdle(() => ensureFlourishStyles());
+
+  await loadNonCoreCatalog();
 
   const composeApi = installSpwCompositionConsole(window, {
     namespace: 'site-runtime',
@@ -775,6 +928,8 @@ async function bootSite() {
         states: PAGE_STATES,
         presence: PAGE_PRESENCE,
         arrival: PAGE_ARRIVAL,
+        arcs: ATTENTION_ARCS,
+        resolveArc: resolveImplicitAttentionArc,
         events: {
           attention: PAGE_ATTENTION_EVENT,
           transition: PAGE_TRANSITION_EVENT,
@@ -788,15 +943,15 @@ async function bootSite() {
         snapshot: snapshotPageState,
       },
       pageHooks: {
-        annotate: pageHooks.annotatePageHooks,
+        annotate: annotatePageHooks,
         describe: describePageHook,
-        focus: pageHooks.focusPageHook,
-        contract: pageHooks.SPW_PAGE_HOOK_CONTRACT,
-        list: pageHooks.listPageHooks,
-        pulse: pageHooks.pulsePageHook,
-        resolve: pageHooks.resolvePageHook,
-        snapshot: pageHooks.snapshotPageHooks,
-        states: pageHooks.PAGE_HOOK_STATES,
+        focus: focusPageHook,
+        contract: SPW_PAGE_HOOK_CONTRACT,
+        list: listPageHooks,
+        pulse: pulsePageHook,
+        resolve: resolvePageHook,
+        snapshot: snapshotPageHooks,
+        states: PAGE_HOOK_STATES,
       },
       frameState: {
         ...frameState,
@@ -806,6 +961,8 @@ async function bootSite() {
         audit: () => [...(runtimeCtx?.moduleAudit || [])],
         definitions: () => listModuleDefinitions(runtimeCtx),
         mount: (id, options = {}) => mountModuleById(id, runtimeCtx, options),
+        unmount: (id, options = {}) => unmountModuleById(id, runtimeCtx, options),
+        unmountAll: () => unmountAllModules(runtimeCtx),
         policy: () => runtimeCtx?.runtimePolicy || null,
         records: () => snapshotRuntimeModules(runtimeCtx),
         resources: () => snapshotRuntimeResourceReadiness(runtimeCtx),
@@ -827,26 +984,39 @@ async function bootSite() {
         list: (root = document) => snapshotDeepLinks(root),
       },
       composition: {
-        annotate: (root = document, options = {}) => annotateCompositionBoxes(root, options),
-        inspect: (target, options = {}) => snapshotCompositionBox(target, options),
-        snapshot: (root = document, options = {}) => snapshotCompositionBoxes(root, options),
+        annotate: (root = document, options = {}) => loadCompositionBox().then((m) => m.annotateCompositionBoxes(root, options)),
+        inspect: (target, options = {}) => loadCompositionBox().then((m) => m.snapshotCompositionBox(target, options)),
+        snapshot: (root = document, options = {}) => loadCompositionBox().then((m) => m.snapshotCompositionBoxes(root, options)),
+      },
+      physics: {
+        snapshot: (root = document) => import('./runtime/physics/physical-model.js').then((m) => m.snapshotPhysicalModel(root)),
+        describe: (value) => import('./runtime/physics/physical-model.js').then((m) => (
+          value && value.spatial
+            ? m.describePhysicalModelSummary(value)
+            : m.describePhysicalModelSummary()
+        )),
+        contract: () => import('./runtime/physics/physical-model.js').then((m) => m.SPW_PHYSICAL_MODEL_CONTRACT),
+      },
+      attention: {
+        snapshot: (root = document) => import('./runtime/attention/attention-architecture.js').then((m) => m.describeAttentionArchitecture(root)),
+        contract: () => import('./runtime/attention/attention-architecture.js').then((m) => m.SPW_ATTENTION_ARCHITECTURE_CONTRACT || m.ATTENTION_ARCHITECTURE_CONTRACT),
       },
       featureClusters: {
         inspect: (target) => describeFeatureClusterElement(target),
-        list: (root = document) => snapshotFeatureClusters(root),
+        list: (root = document) => loadGestureContract().then((m) => m.snapshotFeatureClusters(root)),
         contract: FEATURE_CLUSTER_CONTRACT,
       },
       gestures: {
-        contract: describeGestureContract,
-        inspect: (target) => describeGestureTarget(target),
-        list: (root = document) => snapshotGestureTargets(root),
-        seeds: () => GESTURE_SPELL_SEEDS.slice(),
+        contract: () => loadGestureContract().then((m) => m.describeGestureContract()),
+        inspect: (target) => loadGestureContract().then((m) => m.describeGestureTarget(target)),
+        list: (root = document) => loadGestureContract().then((m) => m.snapshotGestureTargets(root)),
+        seeds: () => loadGestureContract().then((m) => m.GESTURE_SPELL_SEEDS.slice()),
       },
       routes: {
         current: () => describeCurrentPageSampleForSite(document),
-        list: (root = document) => collectRelatedRouteSamples(root),
-        open: (pathname = '') => {
-          const href = normalizeRoutePath(pathname);
+        list: (root = document) => loadGestureContract().then((m) => m.collectRelatedRouteSamples(root)),
+        open: async (pathname = '') => {
+          const href = (await loadGestureContract()).normalizeRoutePath(pathname);
           if (!href) return '';
           window.location.assign(href);
           return href;
@@ -864,18 +1034,7 @@ async function bootSite() {
     },
   });
   runtimeCtx.compose = composeApi;
-  setPageState(PAGE_STATES.BOOTING);
-  writeDatasetValue(document.documentElement, 'spwRuntimeStage', 'boot');
-  runtimeCtx.addCleanup(initPageAttentionLifecycle(runtimeCtx));
-  runtimeCtx.addCleanup(initRuntimeResourceAwareness(runtimeCtx));
 
-  runtimeCtx.bus.emit('spw:page-boot', { route: runtimeCtx.route });
-
-  // Initialize relational state and global interactions
-  bindGlobalInteractions();
-  annotateDeepLinkTargets(document);
-
-  await mountImmediateLayer(CORE_DEFS, runtimeCtx, { label: 'core' });
   performance.mark('spw:immediate-non-core-layers-start');
   await Promise.all([
     mountImmediateLayer(FEATURE_DEFS, runtimeCtx, { label: 'feature' }),
@@ -888,31 +1047,34 @@ async function bootSite() {
     'spw:immediate-non-core-layers-complete',
   );
   progressHydration(HYDRATION_STATES.ACTIVATING);
-  await Promise.all([
-    prefetchRuntimeResources(runtimeCtx, NON_CORE_DEFS, MOUNT_WHEN.VISIBLE, 'modulepreload'),
-    prefetchRuntimeResources(runtimeCtx, NON_CORE_DEFS, MOUNT_WHEN.IDLE, 'prefetch'),
-  ]);
+  // Visible roots earn a bounded preload. Idle catalog eligibility is a weaker
+  // signal, so its hints wait for idle time and never hold the visible wave.
+  await prefetchRuntimeResources(runtimeCtx, NON_CORE_DEFS, MOUNT_WHEN.VISIBLE, 'modulepreload', {
+    limit: VISIBLE_MODULEPRELOAD_LIMIT,
+  });
+  onIdle(() => {
+    prefetchRuntimeResources(runtimeCtx, NON_CORE_DEFS, MOUNT_WHEN.IDLE, 'prefetch', {
+      limit: IDLE_PREFETCH_LIMIT,
+    }).catch(() => {});
+  });
   performance.mark('spw:immediate-layer-complete');
   performance.measure('spw:immediate-layer', 'spw:boot-start', 'spw:immediate-layer-complete');
   runtimeLogger.info('immediate layers mounted', { route: runtimeCtx.route }, SPW_LOG_RELATIONSHIPS.LIFECYCLE);
   primeRegions(runtimeCtx);
   refreshRegionProfiles(runtimeCtx, 'immediate-enrichment');
 
-  schedulePageArrival(runtimeCtx, runtimeCtx.pageArrivalKind || PAGE_ARRIVAL.ENTERING, 'page-enter');
-
-  setPageState(PAGE_STATES.INTERACTIVE);
-  runtimeCtx.bus.emit('spw:page-interactive', { route: runtimeCtx.route });
-
   scheduleRegionEnrichment(normalized.pageMeta, runtimeCtx);
 
   await mountVisibleFeatures(NON_CORE_DEFS, runtimeCtx);
   await mountInteractionFeatures(NON_CORE_DEFS, runtimeCtx);
+  // Invitations are written last so a root that is already mounting by another
+  // timing is never also advertised as waiting.
+  await mountInvitedFeatures(NON_CORE_DEFS, runtimeCtx);
 
   progressHydration(HYDRATION_STATES.READY);
   setPageState(PAGE_STATES.HYDRATED);
   performance.mark('spw:page-hydrated');
   runtimeCtx.bus.emit('spw:page-hydrated', { route: runtimeCtx.route });
-  document.body?.setAttribute('aria-busy', 'false');
 
   await scheduleRegionEnrichment(normalized.pageMeta, runtimeCtx);
   await mountRegionLayer(REGION_DEFS, runtimeCtx);
@@ -943,7 +1105,7 @@ async function bootSite() {
 
   // When layout/agent debug is active, warm layout-qa and log a one-line summary.
   if (runtimeCtx.debugQa?.layoutDebug || runtimeCtx.debugQa?.agentQa) {
-    void import('./runtime/layout-qa.js').then(async (m) => {
+    void import('./runtime/diagnostics/layout-qa.js').then(async (m) => {
       try {
         const report = m.snapshotLayoutQa({ ctx: runtimeCtx });
         const summary = m.summarizeLayoutQa(report);
@@ -982,6 +1144,10 @@ window.__SPW_SITE__ = {
   /** BRP-oriented rollup: byCostClass, enhancementImmediate, reclassCandidates. */
   catalogOptimization: () => summarizeModuleCatalogOptimization(MODULE_DEFS),
   mountModule: (id, options = {}) => mountModuleById(id, runtimeCtx, options),
+  /** Load without mounting; `npm run check:built` asks this of every id. */
+  loadModule: (id) => loadModuleById(id),
+  unmountModule: (id, options = {}) => unmountModuleById(id, runtimeCtx, options),
+  unmountAllModules: () => unmountAllModules(runtimeCtx),
   snapshotModules: () => snapshotRuntimeModules(runtimeCtx),
   timings: () => runtimeCtx
     ? {
@@ -1003,28 +1169,66 @@ window.__SPW_SITE__ = {
   discoverQuery: () => snapshotSpwQueryState(HTML),
   discoverDeepLinks: (root = document) => snapshotDeepLinks(root),
   composition: {
-    annotate: (root = document, options = {}) => annotateCompositionBoxes(root, options),
-    inspect: (target, options = {}) => snapshotCompositionBox(target, options),
-    snapshot: (root = document, options = {}) => snapshotCompositionBoxes(root, options),
+    annotate: (root = document, options = {}) => loadCompositionBox().then((m) => m.annotateCompositionBoxes(root, options)),
+    inspect: (target, options = {}) => loadCompositionBox().then((m) => m.snapshotCompositionBox(target, options)),
+    snapshot: (root = document, options = {}) => loadCompositionBox().then((m) => m.snapshotCompositionBoxes(root, options)),
+  },
+  /**
+   * Workbench parser plus site join reading. Lazy — boot does not load it.
+   * parse(source) uses parse(), not parseExpression(). join(source) is the
+   * site-owned reading of `.` `,` `;` `~>` and `{mill}.{laminate}.{cure}`.
+   */
+  parser: {
+    parse: (source, options) => import('./semantic/spw-runtime-parser.js').then((m) => m.parseSpw(source, options)),
+    join: (source) => import('./semantic/expression-query.js').then((m) => m.readJoinChain(source)),
+    hydrate: (el) => import('./semantic/expression-query.js').then((m) => m.readSpwHydration(el)),
+    block: (el) => import('./semantic/spw-block-association.js').then((m) => m.resolveElementSpwBlock(el)),
+    challenge: (source, options) => import('./semantic/spw-block-association.js').then((m) => m.challengeSpwDefinition(source, options)),
+    build: () => import('./semantic/spw-workbench-reader.js').then((m) => m.SPW_PARSER_BUILD),
+    contract: () => import('./semantic/spw-runtime-parser.js').then((m) => m.SPW_RUNTIME_PARSER_CONTRACT),
   },
   /**
    * Layout / packing / reflow / page-sizing QA for humans + agents.
    * Lazy-loads layout-qa.js. Prefer ?debug=layout for full CLS history.
    */
+  /**
+   * Step through this page's arrival and see what each step cost.
+   * loadTrace.summary() for the rollup, .steps() for the sequence,
+   * .highlight(n) to mark what step n touched, .stepTo(n) to wind back.
+   * Recording is ambient and trivial; everything here is opt-in.
+   */
+  loadTrace: {
+    steps: () => import('./runtime/arrival/load-trace.js').then((m) => m.getLoadSteps()),
+    summary: () => import('./runtime/arrival/load-trace.js').then((m) => m.summarizeLoadTrace()),
+    highlight: (index, options) => import('./runtime/arrival/load-trace.js').then((m) => m.highlightStep(index, options)),
+    clear: () => import('./runtime/arrival/load-trace.js').then((m) => m.clearLoadTraceHighlight()),
+    stepTo: (count) => import('./runtime/arrival/load-trace.js').then((m) => m.stepTo(count, window.__SPW_SITE__)),
+  },
+  /**
+   * Why this page's arrivals were or were not perceptible.
+   * field() reports shells, walls, dielectrics and whether the page can
+   * conduct at all; reset() forgets grounding so a discharge can be seen
+   * again on the next load. Pairs with `npm run reasons` for the static half.
+   */
+  arrivalField: {
+    field: () => import('./runtime/arrival/arrival-shells.js').then((m) => m.describeArrivalField()),
+    survey: () => import('./runtime/arrival/arrival-shells.js').then((m) => m.surveyArrivalField()),
+    reset: (surface) => import('./runtime/arrival/arrival-shells.js').then((m) => m.resetArrivalGrounding(surface)),
+  },
   layoutQa: {
-    snapshot: (options = {}) => import('./runtime/layout-qa.js').then((m) => m.snapshotLayoutQa({
+    snapshot: (options = {}) => import('./runtime/diagnostics/layout-qa.js').then((m) => m.snapshotLayoutQa({
       ...options,
       ctx: runtimeCtx,
     })),
-    summary: (options = {}) => import('./runtime/layout-qa.js').then(async (m) => {
+    summary: (options = {}) => import('./runtime/diagnostics/layout-qa.js').then(async (m) => {
       const report = await m.snapshotLayoutQa({ ...options, ctx: runtimeCtx });
       return m.summarizeLayoutQa(report);
     }),
-    page: () => import('./runtime/layout-qa.js').then((m) => m.snapshotPageSizing()),
-    packing: (root = document, options = {}) => import('./runtime/layout-qa.js').then((m) => m.snapshotPacking(root, options)),
-    inspect: (target, options = {}) => import('./runtime/layout-qa.js').then((m) => m.inspectLayoutTarget(target, options)),
-    recipes: () => import('./runtime/layout-qa.js').then((m) => m.layoutQaRecipes()),
-    contract: () => import('./runtime/layout-qa.js').then((m) => m.SPW_LAYOUT_QA_CONTRACT),
+    page: () => import('./runtime/diagnostics/layout-qa.js').then((m) => m.snapshotPageSizing()),
+    packing: (root = document, options = {}) => import('./runtime/diagnostics/layout-qa.js').then((m) => m.snapshotPacking(root, options)),
+    inspect: (target, options = {}) => import('./runtime/diagnostics/layout-qa.js').then((m) => m.inspectLayoutTarget(target, options)),
+    recipes: () => import('./runtime/diagnostics/layout-qa.js').then((m) => m.layoutQaRecipes()),
+    contract: () => import('./runtime/diagnostics/layout-qa.js').then((m) => m.SPW_LAYOUT_QA_CONTRACT),
   },
   /** Shared ?debug / ?qa / ?log posture (layout-shift, debugOnly modules, agents). */
   debugQa: {
@@ -1045,20 +1249,20 @@ window.__SPW_SITE__ = {
   },
   featureClusters: {
     inspect: (target) => describeFeatureClusterElement(target),
-    list: (root = document) => snapshotFeatureClusters(root),
+    list: (root = document) => loadGestureContract().then((m) => m.snapshotFeatureClusters(root)),
     contract: FEATURE_CLUSTER_CONTRACT,
   },
   gestures: {
-    contract: describeGestureContract,
-    inspect: (target) => describeGestureTarget(target),
-    list: (root = document) => snapshotGestureTargets(root),
-    seeds: () => GESTURE_SPELL_SEEDS.slice(),
+    contract: () => loadGestureContract().then((m) => m.describeGestureContract()),
+    inspect: (target) => loadGestureContract().then((m) => m.describeGestureTarget(target)),
+    list: (root = document) => loadGestureContract().then((m) => m.snapshotGestureTargets(root)),
+    seeds: () => loadGestureContract().then((m) => m.GESTURE_SPELL_SEEDS.slice()),
   },
   beats: {
     snapshot: () => {
       try {
         // Lazy to keep surface small when not debug-gated
-        return import('./runtime/observation-beats.js').then(m => m.snapshotObservationBeats?.() || { active: [], contract: null });
+        return import('./runtime/diagnostics/observation-beats.js').then(m => m.snapshotObservationBeats?.() || { active: [], contract: null });
       } catch {
         return { active: [], contract: null };
       }
@@ -1075,9 +1279,9 @@ window.__SPW_SITE__ = {
   },
   routes: {
     current: () => describeCurrentPageSampleForSite(document),
-    list: (root = document) => collectRelatedRouteSamples(root),
-    open: (pathname = '') => {
-      const href = normalizeRoutePath(pathname);
+    list: (root = document) => loadGestureContract().then((m) => m.collectRelatedRouteSamples(root)),
+    open: async (pathname = '') => {
+      const href = (await loadGestureContract()).normalizeRoutePath(pathname);
       if (!href) return '';
       window.location.assign(href);
       return href;
@@ -1108,8 +1312,8 @@ window.__SPW_SITE__ = {
 if (window.spwRuntimeAudit) {
   window.spwRuntimeAudit = Object.freeze({
     ...window.spwRuntimeAudit,
-    gestures: (root = document) => snapshotGestureTargets(root),
-    gestureContract: describeGestureContract,
+    gestures: (root = document) => loadGestureContract().then((m) => m.snapshotGestureTargets(root)),
+    gestureContract: () => loadGestureContract().then((m) => m.describeGestureContract()),
   });
 }
 

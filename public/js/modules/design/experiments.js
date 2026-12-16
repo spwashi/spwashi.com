@@ -11,14 +11,7 @@ import {
   markInstrumented,
   snapshotInstrumentationTarget,
 } from '/public/js/kernel/instrumentation.js';
-import {
-  getSiteSettings,
-  saveSiteSettings,
-  setBaseMetamaterial,
-  setClearContrastMatte,
-  setHighContrast,
-  validatePartialSettings
-} from '/public/js/kernel/site-settings.js';
+import { readJson, removeJson, writeJson } from '/public/js/kernel/storage-utils.js';
 
 const ROOT_SELECTOR = '[data-design-experiments-root]';
 const BUNDLE_SELECTOR = '[data-design-setting-bundle]';
@@ -118,6 +111,31 @@ function clampNumber(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
+function readRootSettings() {
+  const hostSettings = globalThis.window?.spwSettings?.get?.();
+  if (hostSettings && typeof hostSettings === 'object') return hostSettings;
+  const dataset = document.documentElement?.dataset || {};
+  const derived = {};
+  Object.entries(dataset).forEach(([key, value]) => {
+    if (!key.startsWith('spw') || key.length <= 3) return;
+    const rawName = key.slice(3);
+    const settingKey = `${rawName.charAt(0).toLowerCase()}${rawName.slice(1)}`;
+    derived[settingKey] = value;
+  });
+  return derived;
+}
+
+function requestSettingsPatch(patch = {}) {
+  const root = document.documentElement;
+  if (root?.dataset) {
+    Object.entries(patch).forEach(([key, value]) => {
+      root.dataset[`spw${key.charAt(0).toUpperCase()}${key.slice(1)}`] = String(value);
+    });
+  }
+  bus.emit('spw:settings-request', { patch, source: 'design-experiments' });
+  return readRootSettings();
+}
+
 function parseBundle(bundle = '') {
   const entries = String(bundle)
     .split(';')
@@ -136,33 +154,16 @@ function parseNumericToken(value = '') {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function safeParseJson(value, fallback) {
-  try {
-    return value ? JSON.parse(value) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 function readVariableStore() {
-  try {
-    return safeParseJson(window.localStorage.getItem(VARIABLE_STORAGE_KEY), {});
-  } catch {
-    return {};
-  }
+  return readJson(VARIABLE_STORAGE_KEY, {}, { requireObject: true });
 }
 
 function writeVariableStore(next) {
-  try {
-    if (!next || !Object.keys(next).length) {
-      window.localStorage.removeItem(VARIABLE_STORAGE_KEY);
-      return;
-    }
-
-    window.localStorage.setItem(VARIABLE_STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // Local storage is optional here.
+  if (!next || !Object.keys(next).length) {
+    removeJson(VARIABLE_STORAGE_KEY);
+    return;
   }
+  writeJson(VARIABLE_STORAGE_KEY, next);
 }
 
 function findVariableStatusNode(root) {
@@ -937,16 +938,7 @@ function createDesignExperimentsConsole(roots) {
       // The setter will re-apply the authoritative datasets via applySiteSettings.
       root.dataset.spwBaseMetamaterial = 'matte';
       if (root.dataset.spwHighContrast !== 'on') root.dataset.spwHighContrast = 'on';
-      try {
-        if (typeof setClearContrastMatte === 'function') {
-          setClearContrastMatte(true);
-        } else if (typeof setBaseMetamaterial === 'function' && typeof setHighContrast === 'function') {
-          setBaseMetamaterial('matte');
-          setHighContrast('on');
-        } else if (typeof saveSiteSettings === 'function') {
-          saveSiteSettings({ baseMetamaterial: 'matte', highContrast: 'on' });
-        }
-      } catch {}
+      requestSettingsPatch({ baseMetamaterial: 'matte', highContrast: 'on' });
       // Refresh local benches to match
       getMaterialBenchList().forEach((b) => { b.dataset.designMaterialMode = 'matte'; syncMaterialBench(b); });
       return { baseMetamaterial: 'matte', highContrast: 'on' };
@@ -1034,7 +1026,7 @@ function syncTokenValues(root) {
   });
 }
 
-function syncBundleButtons(root, settings = getSiteSettings()) {
+function syncBundleButtons(root, settings = readRootSettings()) {
   if (!(root instanceof HTMLElement)) return;
 
   root.querySelectorAll(BUNDLE_SELECTOR).forEach((button) => {
@@ -1052,7 +1044,7 @@ function syncBundleButtons(root, settings = getSiteSettings()) {
   });
 }
 
-function syncRoot(root, settings = getSiteSettings()) {
+function syncRoot(root, settings = readRootSettings()) {
   syncTokenValues(root);
   syncBundleButtons(root, settings);
   getVariableLabs(root).forEach((lab) => {
@@ -1069,14 +1061,16 @@ function applyBundle(button, root) {
   const bundle = parseBundle(button.getAttribute('data-design-setting-bundle'));
   if (!bundle) return null;
 
-  const validation = validatePartialSettings(bundle);
-  if (!validation.valid) {
-    writeStatus(findStatusNode(root), 'Bundle contains an invalid setting.', 'info');
-    return null;
+  const validator = globalThis.window?.spwSettings?.validatePartialSettings;
+  if (typeof validator === 'function') {
+    const validation = validator(bundle);
+    if (!validation?.valid) {
+      writeStatus(findStatusNode(root), 'Bundle contains an invalid setting.', 'info');
+      return null;
+    }
   }
 
-  // Bundle paths already go through canonical saveSiteSettings (validate + normalize + apply + bus).
-  const saved = saveSiteSettings(bundle);
+  const saved = requestSettingsPatch(bundle);
   const label = button.getAttribute('data-design-bundle-label') || button.textContent?.trim() || 'bundle';
 
   syncRoot(root, saved);
@@ -1132,7 +1126,10 @@ function resolveRoots(root = document) {
   return Array.from(root.querySelectorAll(ROOT_SELECTOR));
 }
 
-export function initDesignExperiments(root = document) {
+export function initDesignExperiments(ctx, root) {
+  if (!(root instanceof Node)) {
+    root = document;
+  }
   const roots = resolveRoots(root);
   if (!roots.length) return undefined;
 
@@ -1199,7 +1196,7 @@ export function initDesignExperiments(root = document) {
           });
         } else if (action === 'toast-ping') {
           const chip = document.createElement('span');
-          chip.className = 'spw-disappear-chip operator-chip';
+          chip.className = 'spw-disappear-chip spw-chip';
           chip.textContent = 'speech bubble noted';
           chip.dataset.spwToast = 'transient';
           Object.assign(chip.style, { position: 'fixed', left: '40%', top: '28%', zIndex: '2200' });
@@ -1210,14 +1207,14 @@ export function initDesignExperiments(root = document) {
     });
   });
 
-  const syncAll = (settings = getSiteSettings()) => {
+  const syncAll = (settings = readRootSettings()) => {
     roots.forEach((scope) => syncRoot(scope, settings));
   };
 
   syncAll();
 
   const off = bus.on('settings:changed', (event) => {
-    syncAll(event.detail || getSiteSettings());
+    syncAll(event.detail || readRootSettings());
   });
 
   return {

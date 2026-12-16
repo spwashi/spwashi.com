@@ -14,9 +14,9 @@
 @relational_attention_media: ~"./relational-attention-media.spw"
 @product_lines: ~"../surfaces/product-lines.spw"
 @spellcraft_plan: ~"../../.agents/plans/spellcraft-authoring/PLAN.md"
-@relational_media_plan: ~"../../.agents/plans/relational-attention-media/PLAN.md"
+@relational_media_plan: ~"../../.agents/plans/archive/relational-attention-media/PLAN.md"
 @literacy_press_plan: ~"../../.agents/plans/literacy-precipitation-press/PLAN.md"
-@rpg_capture_plan: ~"../../.agents/plans/rpg-asset-capture-frames/PLAN.md"
+@rpg_capture_plan: ~"../../.agents/plans/archive/rpg-asset-capture-frames/PLAN.md"
 @screenshot_semantics_plan: ~"../../.agents/plans/screenshot-semantics/PLAN.md"
 
 operation = "align"
@@ -24,7 +24,7 @@ fixity = "tending"
 
 ^"routing"{
  owner_plan: "spellcraft-authoring"
- satellite_plans: #[`relational-attention-media`, `literacy-precipitation-press`, `rpg-asset-capture-frames`, `screenshot-semantics`][reg=set]
+ satellite_plans: #[`relational-attention-media`, `literacy-precipitation-press`, `rpg-asset-capture-frames`, `screenshot-semantics`, `visual-capture-ecology`][reg=set]
  conventions: #[`relational-attention-media`, `component-region-personality#screenshot_literacy`][reg=set]
  vocabulary_rule: "Prefer screenshot artifact, capture note, interpretable capture — not proof card as default noun."
  media_company_bridge: "product-lines.spw for offers; capture surfaces must read on camera and in model interpretation."

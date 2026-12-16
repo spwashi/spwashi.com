@@ -5,7 +5,7 @@
 import {
   DEFAULT_PALETTE_RESONANCE,
   PALETTE_RESONANCE_OPTIONS,
-} from '/public/js/interface/palette-resonance.js';
+} from '/public/js/kernel/palette-resonance.js';
 import { AUTHOR_WORKFLOW_MODES } from '/public/js/kernel/shared.js';
 import { STORAGE_KEYS } from '/public/js/kernel/storage-utils.js';
 
@@ -21,12 +21,15 @@ const THEME_PACK_OPTIONS = Object.freeze([
   'electric-studio',
   'ritual-vellum',
   'copper-brace',
-  'glass-console'
+  'glass-console',
+  // Dark, ember-lit shell — the only pack that starts near-black. Charge-
+  // responsive seams; see tokens/core.css "banked-ember".
+  'banked-ember'
 ]);
 
 // Icon pack consideration (theming + icon packs plan started per while-working note).
 // Lightweight semantic extension for different icon/visual treatments (text operators vs symbol vs regional/project motifs).
-// Integrates with existing SVG tunability (project-motif), operator-chip, spec-pill, and design/ specimens.
+// Integrates with existing SVG tunability (project-motif), spw-chip, spec-pill, and design/ specimens.
 // Stubbed here so the settings system, dataset writes, and design catalog can recognize 'iconPack' immediately.
 // No UI or heavy logic yet; just the semantic + defaults for forward compatibility and instrumentation.
 const ICON_PACK_OPTIONS = Object.freeze([
@@ -114,17 +117,36 @@ const COLOR_TUNER_PROFILE = Object.freeze({
   guarded: Object.freeze({lightingGuard: 0.58, regionFrameAlpha: 0.38, regionFillAlpha: 0.1, controlContrastLift: 0.3})
 });
 
+/* Quantum only. Keep scale in sync with html[data-spw-spacing-tuner] in tokens/core.css.
+   Packing rung is componentDensity → data-spw-packing-state, not this profile. */
 const SPACING_TUNER_PROFILE = Object.freeze({
   compact: Object.freeze({scale: 0.88}),
   balanced: Object.freeze({scale: 1}),
   roomy: Object.freeze({scale: 1.16})
 });
 
+/* Frame caps use page-width-* (rem). Measures use ch. Never swap units. */
 const LAYOUT_TUNER_PROFILE = Object.freeze({
-  reading: Object.freeze({measure: '72ch', frameMax: 'var(--page-width-reading, 68rem)', columnMin: '16rem'}),
-  newspaper: Object.freeze({measure: '54ch', frameMax: 'var(--page-width-wide, 84rem)', columnMin: '11.25rem'}),
-  wide: Object.freeze({measure: '82ch', frameMax: 'var(--page-width-wide, 82rem)', columnMin: '18rem'}),
-  atlas: Object.freeze({measure: '92ch', frameMax: 'var(--page-width-atlas, 96rem)', columnMin: '20rem'})
+  reading: Object.freeze({
+    measure: '72ch',
+    frameMax: 'var(--page-width-reading)',
+    columnMin: '16rem',
+  }),
+  newspaper: Object.freeze({
+    measure: '54ch',
+    frameMax: 'var(--page-width-newspaper)',
+    columnMin: '11.25rem',
+  }),
+  wide: Object.freeze({
+    measure: '82ch',
+    frameMax: 'var(--page-width-wide)',
+    columnMin: '18rem',
+  }),
+  atlas: Object.freeze({
+    measure: '92ch',
+    frameMax: 'var(--page-width-atlas)',
+    columnMin: '20rem',
+  }),
 });
 
 const INTERACTION_TUNER_PROFILE = Object.freeze({
@@ -409,12 +431,15 @@ const DEFAULT_SITE_SETTINGS = Object.freeze({
   spellPathDisplay: 'auto',
   consoleDisplay: 'hidden',
   rewardDisplay: 'docked',
+  imageProvenance: 'mark',
   viewportActivation: 'off',
 
   reduceMotion: 'off',
   highContrast: 'off',
   fontSize: 'normal',
 
+  // 'auto' so the prepaint seed and this default agree. Seeding one and
+  // settling on the other made a dark-OS visitor's first paint flip to light.
   colorMode: 'auto',
   colorTuner: 'balanced',
   themePack: 'neutral-paper',
@@ -425,6 +450,7 @@ const DEFAULT_SITE_SETTINGS = Object.freeze({
   baseAffordance: 'read',
   componentDensity: 'soft',
   operatorSaturation: 'normal',
+  legibleChannel: 'off',
   numericityEmphasis: 'subtle',
   animationIntensity: 'normal',
   contourProfile: 'balanced',
@@ -435,6 +461,9 @@ const DEFAULT_SITE_SETTINGS = Object.freeze({
   spacingTuner: 'balanced',
   layoutTuner: 'reading',
   interactionTuner: 'calm',
+  /* Who sets the ambient site tempo. runtime matches the previous behavior,
+     where the loader's load-speed tempo overwrote the tuner after mount. */
+  rhythmAuthority: 'runtime',
   componentLifecycle: 'stable',
 
   debugMode: 'off',
@@ -508,6 +537,7 @@ const SETTING_OPTIONS = Object.freeze({
   spellPathDisplay: new Set(['collapsed', 'auto', 'expanded']),
   consoleDisplay: new Set(['collapsed', 'expanded', 'hidden']),
   rewardDisplay: new Set(['docked', 'toasts', 'hidden']),
+  imageProvenance: new Set(['mark', 'named', 'off']),
   viewportActivation: new Set(['off', 'on']),
 
   reduceMotion: new Set(['off', 'on']),
@@ -524,6 +554,7 @@ const SETTING_OPTIONS = Object.freeze({
   baseAffordance: new Set(['read', 'tune', 'inspect', 'orient']),
   componentDensity: new Set(['dense', 'soft', 'roomy']),
   operatorSaturation: new Set(['muted', 'normal', 'vibrant']),
+  legibleChannel: new Set(['off', 'structural', 'measure', 'residue', 'inspect', 'temporal', 'flourish', 'diagnostic']),
   numericityEmphasis: new Set(['subtle', 'prominent', 'cauldron-first']),
   animationIntensity: new Set(['reduced', 'normal', 'enhanced']),
   contourProfile: new Set(['tight', 'balanced', 'soft']),
@@ -534,6 +565,7 @@ const SETTING_OPTIONS = Object.freeze({
   spacingTuner: new Set(['compact', 'balanced', 'roomy']),
   layoutTuner: new Set(['reading', 'newspaper', 'wide', 'atlas']),
   interactionTuner: new Set(['calm', 'responsive', 'expressive']),
+  rhythmAuthority: new Set(['authored', 'tuner', 'runtime']),
   componentLifecycle: new Set(['draft', 'stable', 'active', 'archived']),
 
   debugMode: new Set(['off', 'on']),
@@ -605,7 +637,7 @@ const PRESETS = Object.freeze({
     currentDevelopmentalClimate: 'orient',
     navigatorDisplay: 'quiet',
     consoleDisplay: 'hidden',
-    colorMode: 'auto',
+    colorMode: 'light',
     colorTuner: 'balanced',
     themePack: 'neutral-paper',
     pedagogicalFlavor: 'culinary',
@@ -786,6 +818,7 @@ const SETTING_VALUE_LABELS = Object.freeze({
   spellPathDisplay: Object.freeze({collapsed: 'Collapsed', auto: 'Auto', expanded: 'Expanded'}),
   consoleDisplay: Object.freeze({collapsed: 'Collapsed', expanded: 'Expanded', hidden: 'Hidden'}),
   rewardDisplay: Object.freeze({docked: 'Docked', toasts: 'Toasts only', hidden: 'Hidden'}),
+  imageProvenance: Object.freeze({mark: 'Mark', named: 'Named', off: 'Off'}),
   viewportActivation: Object.freeze({off: 'Off', on: 'On'}),
   reduceMotion: Object.freeze({off: 'Motion allowed', on: 'Reduced motion'}),
   highContrast: Object.freeze({off: 'Standard contrast', on: 'High contrast'}),
@@ -802,10 +835,12 @@ const SETTING_VALUE_LABELS = Object.freeze({
   }),
   pedagogicalFlavor: Object.freeze({culinary: 'Culinary', garden: 'Garden', studio: 'Studio', runtime: 'Runtime'}),
   paletteResonance: Object.freeze({
-    route: 'Context-led',
-    craft: 'Craft-led',
-    software: 'Software-led',
-    math: 'Math-led'
+    situate: 'Situate',
+    hand: 'Hand',
+    lattice: 'Lattice',
+    inquiry: 'Inquiry',
+    ludic: 'Ludic',
+    studio: 'Studio'
   }),
   baseMetamaterial: Object.freeze({paper: 'Paper', glass: 'Glass', matte: 'Matte', field: 'Field'}),
   baseAffordance: Object.freeze({read: 'Read', tune: 'Tune', inspect: 'Inspect', orient: 'Orient'}),
@@ -820,6 +855,7 @@ const SETTING_VALUE_LABELS = Object.freeze({
   spacingTuner: Object.freeze({compact: 'Compact', balanced: 'Balanced', roomy: 'Roomy'}),
   layoutTuner: Object.freeze({reading: 'Reading', newspaper: 'Newspaper', wide: 'Wide', atlas: 'Atlas'}),
   interactionTuner: Object.freeze({calm: 'Calm', responsive: 'Responsive', expressive: 'Expressive'}),
+  rhythmAuthority: Object.freeze({authored: 'Authored', tuner: 'Your tuner', runtime: 'Live runtime'}),
   componentLifecycle: Object.freeze({draft: 'Draft', stable: 'Stable', active: 'Active', archived: 'Archived'}),
   narrativeMode: Object.freeze({off: 'Off', on: 'On'}),
   debugMode: Object.freeze({off: 'Off', on: 'On'}),
@@ -929,9 +965,9 @@ const TUNING_LEXICON = Object.freeze({
     key: 'paletteResonance',
     label: 'Resonance',
     sigil: '◎',
-    metaphor: 'Which discipline colors the field',
+    metaphor: 'How ink answers the charged viewpoint',
     relation: 'bridge',
-    contentLink: 'Topic copy remains; accent bias follows craft, software, math, or route context.',
+    contentLink: 'Topic copy remains; accent bias situates, warms a hand, cools a lattice, or opens inquiry.',
     settingsAnchor: '#appearance-settings',
   }),
   memory: Object.freeze({
@@ -1122,7 +1158,7 @@ const UX_RECIPES = Object.freeze({
     label: 'Make it expressive',
     settings: Object.freeze({
       themePack: 'electric-studio',
-      paletteResonance: 'route',
+      paletteResonance: 'situate',
       operatorSaturation: 'vibrant',
       semanticDensity: 'rich',
       enhancementLevel: 'rich',

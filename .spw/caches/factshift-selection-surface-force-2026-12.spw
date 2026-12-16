@@ -1,0 +1,41 @@
+# Factshift selection, surfaces, edges, and forces — 2026-12-10
+
+#>factshift_selection_surface_force_2026_12
+#:cache #!factshift #!selection #!surface #!physics
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+^"evidence"{
+  source = "Creator inquiry; source review of Factshift app 10b3725, existing interaction notes and desktop observations."
+  selection = "selection.ts holds selected IDs and nodes, keeps a bounded nonempty selection history, supports rectangular and additive selection, and can warm the simulation when selection changes. Group dragging temporarily pins selected nodes; release behavior depends on pin and placement state."
+  region_selection = "selection-grow.ts finds the smallest drawn rectangle geometrically containing the chosen nodes and expands to nodes inside it; its neighbor operation traverses the current link collection."
+  local_law = "local-forces.ts uses each region's recorded member IDs for operator-local forces, scaled by heat and depth. A body's own word determines its local mark. This member list is not the geometric region-selection test."
+  region_effect = "regions.ts checks geometric position for region effects. Its center pull applies only to the eligible innermost pulling region for a loose unanchored node; other effects have their own conditions. The existence of a region is not evidence of an impassable wall."
+  links = "relations.ts defines relation-specific drawing and force values, including zero-strength relations. INTERACTION.md notes that the held-line layout seats parts by anchors and does not emit holds ties; link force can also be disabled or scaled."
+  limitation = "These are code-level observations and earlier stills, not a claim that a user can perceive each force or that every gesture currently exposes these distinctions."
+}
+
+^"theory"{
+  selection = "Selection is a temporary answer to 'what will this act reach?', not proof that the selected things form a semantic group or a single rigid body. A selection should expose its members, basis, and scope before a consequential act."
+  bases = #[
+    `authored: the source expression says which part belongs to which body; moving a drawing alone need not rewrite it.`,
+    `spatial: nodes currently inside a drawn region or rectangle; moving them can change this answer without a source edit.`,
+    `relational: nodes reached by a declared class of tie; the tie's meaning and whether it pulls are separate questions.`,
+    `explicit: nodes chosen by the person, including an intentional set that need not be closed under any of the above.`,
+  ][reg=set]
+  surface = "A visible region can represent a source container, a spatial field, or a gesture target. Those roles can overlap, but a boundary should not silently promise all three. Its inspection should say what determines membership and which actions it accepts."
+  edge = "Distinguish an enclosure boundary, a semantic relation, a physical coupling, and a screen-edge gesture. Each answers a different question: inside what, related how, moved by what, or navigate where. A drawn line alone cannot guarantee a spring."
+  physics = "Keep constraints separate from forces: an explicit pin fixes coordinates; a home anchor pulls; role inertia resists some velocity changes; a region may apply local effects; a link may or may not exert force. A proposed semantic rule needs a stated scope, inputs, and test before it is made physical."
+  interaction = "Before a drag or drop, show the object and consequence available at that location. A transient preview should be cancellable; a position hold, structural rewrite, and pin should be named separately and retain their actual inverse. Preserve the app's existing one-pointer ownership."
+  symmetry = "Offer meaningful inverse pairs where supported: add/remove selection, enter/return scope, pin/release, apply/undo. A reverse gesture is only symmetric when it restores the relevant state, not merely when it moves in the opposite direction."
+}
+
+^"experiment"{
+  scenario = "In orchard[care]{soil, canopy{shade, rain}}, select shade and move it across a visible boundary without dropping it into a new source container. Compare its authored parent, the region selected by grow, and the local law's recorded members before and after. Repeat with an explicit structural drop as a separate act."
+  comparison = "Name and visualize the selection basis in an inspection mock: 'written in canopy', 'currently inside region', or 'connected by relation'. Preserve the same canvas positions and held line while changing the inspection, and expose the resulting members without relying on color alone."
+  physics_probe = "With fixed initial positions and force settings, perturb a loose member, sample its relative position and velocity against its home over equal ticks, then compare with a placed or pinned member. Isolate anchor, local law, and link toggles; record simulation heat and actual active forces. Do not use a single still as force evidence."
+  falsification = "The distinction fails if the same label selects different members without explanation, a geometric move silently rewrites the source, a drawn-only relation is described as pulling, inspection itself changes the source, or the probe cannot isolate selection-induced reheating."
+  first_patch = "After a browser and force probe, clarify one existing region-selection receipt with its geometric basis. Do not change membership, geometry, or force laws in that patch."
+  validation = "Run existing app tests and targeted measurements, then verify the example on desktop and phone with keyboard and reduced motion. Confirm source text, selected IDs, region bounds, local member IDs, and position/velocity before and after each act."
+}

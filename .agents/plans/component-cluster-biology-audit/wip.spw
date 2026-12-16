@@ -1,0 +1,33 @@
+# Review 2026-12-06 — active wip notebook; ten atomic commits queued starting with C1.1.
+# wip — component-cluster-biology-audit
+#>plan_component_cluster_biology_audit_wip
+#:operation #!audit
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@page_audit: ~"../page-cluster-ontology-audit/PLAN.md"
+@biome: ~"../../../.spw/conventions/component-biome.spw"
+
+operation = "audit"
+fixity = "experimental"
+
+^"stream"{
+  >>[2026-12-06 07:55] observe — Opened component-cluster-biology-audit as a standalone audit plan strictly separated from page-cluster-ontology-audit. Models components as biological guilds (soil, canopy, brace/chip charge metabolism, glyph-room, decomposers) with three workbench/compiler/LSP plugin wonders.
+  >>[2026-12-06 07:57] revise — Split C1-C4 into 10 atomic planned commits (C1.1-C1.3, C2.1-C2.3, C3.1-C3.2, C4.1-C4.2), enforcing one Spw operation, one seam, and one sensor gate per commit.
+}
+
+^"open"{
+  decomposer_plugin = ~"./index.spw#wonder_component_cluster_decomposer_plugin"
+  partial_compilation = ~"./index.spw#wonder_component_cluster_partial_compilation"
+  lsp_biology_lens = ~"./index.spw#wonder_component_cluster_lsp_biology_lens"
+}
+
+^"cache"{
+  ~#status: "planned — 10 atomic commits queued (C1.1 next)"
+  ~#next_commit: "C1.1 — ?[components] Measure selector depth, writers, and locality"
+  ~#files_hot: ".agents/plans/component-cluster-biology-audit/PLAN.md, .spw/conventions/component-biome.spw"
+  ~#gate: "run C1.1 sensors (module-selectors, module-writers, root-writes, check:observation) before C1.2"
+  ~#last_stream: "2026-12-06 07:57"
+}

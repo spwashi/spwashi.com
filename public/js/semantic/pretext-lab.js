@@ -1,19 +1,25 @@
+const BRACE_EXPRESSION_LADDER = Object.freeze([
+    { id: 'tight', expression: 'copy[hook]{wrap}' },
+    { id: 'fit', expression: 'copy[hook]{wrap}<align>' },
+    { id: 'pack', expression: 'copy[hook]{wrap.align}<pack>' },
+    { id: 'full', expression: '?copy[fit]{brace.select}<measure>' },
+]);
+
 const SAMPLE_TEXTS = {
-    mixed: `AGI 春天到了. بدأت الرحلة — layout without reflow.
-
-Files can stay legible while surfaces become more deliberate.
-Tabs, hard breaks, and mixed scripts should still feel native.`,
-    chat: `Hey — can we predict this bubble height before the stream lands?
-
-Yes. Prepare once, then re-layout it at any width without DOM reflow.`,
-    notes: `# Local-first note
-
-The file remains readable.
-The surface becomes measurable.
-The layout learns to breathe.`
+    hook: `A component is a small machine for arranging attention.`,
+    bubble: `Can we know this bubble's height before it lands?`,
+    mixed: `AGI 春天到了. بدأت الرحلة — one handle, any width.`,
+    expr: `copy[hook]{wrap}<align>`,
 };
 
 import { loadPretext } from '/public/js/semantic/pretext-utils.js';
+import { scanSpwExpression } from '/public/js/semantic/spw-expression-geometry.js';
+import {
+  classifyWrapVolatility,
+  publishMeasurement,
+  selectFittingExpression,
+  writePretextMeasurementDataset,
+} from '/public/js/semantic/pretext-measurement-bus.js';
 
 const DEMO_FONT = '16px system-ui';
 const SANDBOX_MIN_WIDTH = 100;
@@ -42,6 +48,12 @@ const initPretextLab = async () => {
     const handleState = document.querySelector('#pretext-handle-state');
     const modeState = document.querySelector('#pretext-mode-state');
     const widestWidth = document.querySelector('#pretext-widest-width');
+    const wrapState = document.querySelector('#pretext-wrap-state');
+    const braceExpression = document.querySelector('#pretext-brace-expression');
+    const braceFitMeta = document.querySelector('#pretext-brace-fit-meta');
+    const braceFitId = document.querySelector('#pretext-brace-fit-id');
+    const braceHost = document.querySelector('#pretext-brace-fit');
+    const liveHost = document.querySelector('[data-spw-pretext-live="true"]');
     const presetButtons = Array.from(document.querySelectorAll('[data-pretext-sample]'));
 
     const targets = {
@@ -102,6 +114,25 @@ const initPretextLab = async () => {
         inspectOverlay.hidden = false;
     };
 
+    const decorateLineText = (el, raw) => {
+        const geometry = scanSpwExpression(raw);
+        const hasSpw = (geometry.operators?.length || 0) + (geometry.forms?.length || 0) > 0;
+        if (!hasSpw) {
+            el.textContent = raw || ' ';
+            return;
+        }
+        el.replaceChildren();
+        for (const token of geometry.tokens || []) {
+            const span = document.createElement('span');
+            span.className = 'pretext-expr-token';
+            span.dataset.spwExprToken = token.type || 'text';
+            if (token.operator) span.dataset.spwOperator = token.operator;
+            if (token.form) span.dataset.spwForm = token.form;
+            span.textContent = token.value;
+            el.append(span);
+        }
+    };
+
     const renderLines = (container, lines, isInteractive = false) => {
         if (!container) return;
         container.replaceChildren();
@@ -130,7 +161,7 @@ const initPretextLab = async () => {
 
             const text = document.createElement('code');
             text.className = 'pretext-line-text';
-            text.textContent = line.text || ' ';
+            decorateLineText(text, line.text || ' ');
 
             const width = document.createElement('span');
             width.className = 'pretext-line-width';
@@ -165,6 +196,35 @@ const initPretextLab = async () => {
     let prepared;
     let lastKey = '';
 
+    const updateBraceFit = (availableWidth, lineHeight) => {
+        if (!pretext || !braceExpression) return null;
+        const innerWidth = Math.max(40, Math.round(availableWidth));
+        const fit = selectFittingExpression({
+            engine: pretext,
+            variants: BRACE_EXPRESSION_LADDER,
+            width: innerWidth,
+            font: DEMO_FONT,
+            lineHeightPx: lineHeight,
+            maxLines: 1,
+        });
+        const chosen = fit.chosen;
+        if (chosen) {
+            decorateLineText(braceExpression, chosen.expression);
+            if (braceFitId) braceFitId.textContent = chosen.id;
+            if (braceHost instanceof HTMLElement) {
+                braceHost.dataset.spwSemanticExpression = chosen.expression;
+                braceHost.dataset.spwBraceFit = chosen.id;
+            }
+        }
+        if (braceFitMeta) {
+            const rejected = fit.measured.filter((item) => !item.fits).map((item) => item.id);
+            braceFitMeta.textContent = chosen
+                ? `${innerWidth}px between braces → ${chosen.expression}${rejected.length ? ` · skipped ${rejected.join(', ')}` : ''}`
+                : `${innerWidth}px between braces → no fit`;
+        }
+        return fit;
+    };
+
     const setSandboxWidth = (nextWidth, rerender = true) => {
         if (!sandboxContainer || !sandboxLines) return;
 
@@ -186,6 +246,7 @@ const initPretextLab = async () => {
         const lineHeight = Number(lineHeightInput.value);
         const result = pretext.layoutWithLines(prepared, width, lineHeight);
         renderLines(sandboxLines, result.lines, true);
+        updateBraceFit(width, lineHeight);
     };
 
     const prepareHandle = () => {
@@ -216,29 +277,59 @@ const initPretextLab = async () => {
             const lineHeight = Number(lineHeightInput.value);
             const widths = surfaceWidths(baseWidth);
             let maxWidth = 0;
+            const lineCounts = {};
 
             Object.entries(widths).forEach(([name, width]) => {
                 const result = pretext.layoutWithLines(prepared, width, lineHeight);
                 const { meta, preview } = targets[name];
                 const longest = result.lines.reduce((current, line) => Math.max(current, line.width), 0);
                 maxWidth = Math.max(maxWidth, longest);
+                lineCounts[name] = result.lineCount ?? result.lines.length ?? 0;
 
                 if (meta) {
-                    meta.textContent = `${width}px wide · ${result.lineCount} lines · ${result.height}px tall`;
+                    meta.textContent = `${width}px wide · ${lineCounts[name]} lines · ${result.height}px tall`;
                 }
 
                 renderLines(preview, result.lines);
             });
 
+            const wrap = classifyWrapVolatility(lineCounts.poster || 0, lineCounts.phone || 0);
+            if (wrapState) wrapState.textContent = wrap;
             if (sandboxLines) {
+                sandboxLines.dataset.textWrap = wrap;
                 const sandboxWidth = sandboxLines.getBoundingClientRect().width || baseWidth;
                 setSandboxWidth(sandboxWidth, false);
                 const sandboxResult = pretext.layoutWithLines(prepared, sandboxWidth, lineHeight);
                 renderLines(sandboxLines, sandboxResult.lines, true);
+                updateBraceFit(sandboxWidth, lineHeight);
             }
+            const probe = scanSpwExpression(input.value);
+            const expression = (probe.operators?.length || probe.forms?.length)
+                ? String(input.value).trim()
+                : '';
+            if (liveHost instanceof HTMLElement) {
+                writePretextMeasurementDataset(liveHost, {
+                    wrap,
+                    lineCount: lineCounts.phone,
+                    projectedLineCount: lineCounts.poster,
+                    measure: 'standard',
+                    source: 'pretext-lab',
+                });
+                if (expression) liveHost.dataset.spwSemanticExpression = expression;
+            }
+            publishMeasurement({
+                host: liveHost || sandboxLines,
+                wrap,
+                lineCount: lineCounts.phone,
+                projectedLineCount: lineCounts.poster,
+                widthPx: widths.phone,
+                compareWidth: widths.poster,
+                expression,
+                source: 'pretext-lab',
+            });
 
             widestWidth.textContent = `${Math.round(maxWidth)}px`;
-            setStatus('Prepared once. Layout recalculates instantly as widths change.');
+            setStatus(`Prepared once. Wrap is ${wrap} from phone ${lineCounts.phone}L vs poster ${lineCounts.poster}L.`);
         } catch (error) {
             handleState.textContent = 'error';
             const message = error instanceof Error ? error.message : 'Unknown Pretext.js error';
@@ -343,4 +434,21 @@ const initPretextLab = async () => {
     }
 };
 
-export { initPretextLab };
+const unmountPretextLab = () => {
+    initialized = false;
+};
+
+export { initPretextLab, unmountPretextLab as unmount };
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+    id: 'pretext-lab',
+    mount: async () => {
+        await initPretextLab();
+        return unmountPretextLab;
+    },
+    describes: 'pretext[layout|sandbox|projection] lab[observe|resize|inspect]',
+    timingArc: 'visible-lab',
+    effectScope: ['local-dom', 'css-vars', 'geometry'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

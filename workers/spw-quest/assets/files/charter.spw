@@ -1,0 +1,37 @@
+#>eastside_tool_coop
+#:civic #!commons
+@gathering: ~"./potluck.spw"
+@debate: ~"./debate.spw"
+
+stewardship = ^membership{
+  $dues[15..45usd]{sliding_scale, work_trade_option}
+  ?badge[certified]{bandsaw, risograph, kiln}(orientation)<safety>
+  =access{keycard[7..22h], buddy_rule[power_tools]}
+}
+
+roles = {
+  @librarian[catalog]{barcodes, overdue_nudges, waitlist}(desk)<circulation>,
+  @mechanic[shop]{blade_tension, belt_check, calibration}(bench)<safety>,
+  @treasurer[ledger]{grants, rent_split, fee_waivers}(books)<solvency>,
+  @mediator[care]{conflict_notes, repair_circle, boundary}(room)<trust>
+}
+
+borrow_cycle = path{
+  ~reserve[7d];
+  ?verify_badge;
+  !checkout[log_condition];
+  *use[safe_hours];
+  %inspect[clean, sharp];
+  !return
+}
+
+^"audit"{
+  >>[2026-10-18 14:00] inspect — replaced frayed cord on orbital sander before Sunday hours
+  >>[2026-11-02 19:15] policy — waived late fees during transit strike week for all members
+  >>[2026-11-14 16:40] workshop — certified 9 new risograph stewards with two-color run
+}
+
+?["Do sliding-scale dues and two annual grants cover shop rent plus blades?"]{
+  ~#expect: `38 active members at 26usd median plus grant headroom keeps 3 months reserve`
+  !probe{ "reconcile October bank statements against tool replacement invoices at open meeting" }
+}

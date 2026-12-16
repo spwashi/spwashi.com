@@ -25,7 +25,7 @@ intent: .{
 }[reg=facet]
 
 @roadmap: ~"./roadmap.spw"
-@plan: ~"../../../.agents/plans/spw-language-v04/PLAN.md"
+@plan: ~"../../../.agents/plans/spw-inquiry-loop/PLAN.md"
 @operator_atlas: ~"../../../topics/software/spw/index.html#language-evolution-v04"
 @site_grammar_audit: ~"../../audits/naming-grammar-js-types-2026-07/grammar-evolution.spw"
 @naming_grammar_js_types_audit: ~"../../audits/naming-grammar-js-types-2026-07/index.spw"
@@ -76,6 +76,7 @@ priority_stack: ?<
 editor_prompts: #[
  .{ ask = `Which pillar should I read for indexing strength vs executable claims?`, see = @roadmap }[reg=facet],
  .{ ask = `What is the upstream/submodule handoff for this pillar set?`, see = @submodule_bridge }[reg=facet],
+ .{ ask = `Which owner should go-to-definition choose for body[data-spw-wonder], and should rename of a wonder type be refused?`, see = @lsp_editor_lenses }[reg=facet],
 ][reg=set]
 
 invariants: #[

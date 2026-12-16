@@ -1,5 +1,11 @@
 # Modular Experience Slices & Earthy Rhythms of Participation
 
+**Status 2026-11-06.** Landed: five slice contracts in `.spw/slices/` and the attention scheduling slice (c2d5da00, 73d6f2ad). Nothing on the math surfaces or `.spw/slices/` has moved since 2026-10-25. Next slices: S1, S2 and S3 under Pilot A, which together review the committed math labs and leave the first tending note in `.spw/slices/math-practice-labs/`. S1 (one arrow marker per lab) is ungated. S2 (what a lab shows with scripts off) ends at the creator's look. S3 records the pilot's verdict. Phases 3–6 are speculative and wait for that note. Holds the dimensional navigation slice contract (`.spw/slices/dimensional-expression-navigation/`).
+
+**Review sitting:** [ui-review-sitting-2026-10](../../../.spw/caches/ui-review-sitting-2026-10.spw) — topics.math_labs, access.math_inputs.
+
+**Related:** [page-region-discoverability](../archive/page-region-discoverability/PLAN.md). **Absorbed 2026-10-06:** [dimensional-expression-navigation](../archive/dimensional-expression-navigation/PLAN.md).
+
 ## Public Goal
 
 Evolve the file tree and collaboration surfaces *of this repository* so that stable "experience slices" (operator grammar, attention/resonance field, cauldron/composition, musical/rhythmic projection, wonder/ornament, brace physics, region harmony, creative play surfaces, math practice labs, etc.) can be owned and iteratively tended by human developer teams over years — like layers of an abstract painting or beds in a long-lived garden — while preserving core Spw contracts and inspectability. The planning target stays local to this repository; the slice model should help humans coordinate work here, not become an upstream workbench proposal.
@@ -33,7 +39,7 @@ These reviews and this plan together define:
 - Define and stabilize the major experience slices as first-class concepts (initially in .spw).
 - Prototype bolder file tree structures (starting with CSS `slices/` parallel or embedded, with possible JS symmetry).
 - Develop and document earthy participation rhythms (per-slice .spw contracts, sedimentation notes, seasonal or cyclical review practices, and natural handoff surfaces), especially for the first concrete pilots that already have nearby review surfaces.
-- Pilot with 1-2 slices, starting with the concrete math-practice-labs work already emerging in a sibling worktree, then generalizing only what proves useful.
+- Pilot with 1-2 slices, starting with the math-practice-labs work now committed in this checkout, then generalizing only what proves useful.
 - Allow route visual redesign when the redesign clarifies semantic flow, exposes practice beds, improves accessibility, or makes the slice easier to inspect.
 - Allow CSS layer-order changes only when a specific semantic-flow problem cannot be solved by file redistribution, import manifests, or clearer ownership inside the existing layers.
 
@@ -46,22 +52,30 @@ These reviews and this plan together define:
 
 **Pilot A — math-practice-labs**
 
-This is the first concrete pilot because it already exists as uncommitted work in the Gemini worktree (`enhance-educational-semantic-structure`) and can be reviewed as a real practice-bed patch rather than a theory exercise. The current candidate files are:
+This is the first concrete pilot because it began as worktree work and is now committed here (the 2026-09-20 reconciliation below), so it can be reviewed as a real practice-bed patch rather than a theory exercise. The files are:
 - `public/js/modules/math/diagrams.js`
 - `topics/math/vector-calculus/index.html`
 - `topics/math/numerical-methods/index.html`
 
 The slice goal is to turn math vocabulary into playable reading/observation/gesture surfaces: vector fields, divergence, curl, Euler stepping, stability, and approximation error become directly inspectable. This is a useful bridge between fundamentals practice and the site's broader operator/field/rhythm vocabulary.
 
-Review posture before landing:
-- Keep the patch focused on the two math routes and the shared math diagram module.
-- Confirm generated SVG IDs are unique per lab instance before the work lands, especially marker IDs referenced with `url(#...)`.
-- Run `node --check public/js/modules/math/diagrams.js`, `git diff --check`, and a browser smoke on both math routes.
-- Add a tending note after review that records what the math labs taught about practice-bed structure.
+Review posture: keep each patch to the two math routes and `public/js/modules/math/diagrams.js`. Smoke both routes live, then with scripts off, at `/topics/math/vector-calculus/#vector-field-lab` and `/topics/math/numerical-methods/#numerical-stepping-lab`. Run `node --check public/js/modules/math/diagrams.js` and `git diff --check`.
+
+Next slices (2026-11-06), one commit each:
+
+- **S1 — one marker per lab.** `diagrams.js:1251` gives the vector arrow marker the fixed id `arrow-vector`, and `marker-end` points at `url(#arrow-vector)` (`:1315`). Derive the id from the lab host's id. No page collides today, since only `/topics/math/vector-calculus/` mounts a vector field, once. This guards the second lab. Ungated.
+- **S2 — scripts-off honesty.** With scripts off, the vector lab's 5 controls and the stepping lab's 2 stay live and do nothing. Each SVG holds only its title and desc, so the figcaption carries the figure (`topics/math/vector-calculus/index.html:138-167`, `topics/math/numerical-methods/index.html:138-150`). Neither page has a `<noscript>` note, though the site has one ready in `_partials/scripts-off-tuning.html`. Which reading to give is `index.spw` `#>wonder_modular_experience_slices_scripts_off_figure`. It ends at the creator's look in a browser with scripts off.
+- **S3 — the first tending note.** After S1 and the smoke, write the first note in `.spw/slices/math-practice-labs/` from `templates/tending-note.spw`. It records the pilot's verdict (`index.spw` `#>wonder_modular_experience_slices_math_pilot`) and what the labs taught about practice-bed structure.
 
 **Pilot B — attention-resonance-field**
 
-This remains the best second pilot because it crosses CSS, JS, runtime state, and editor inspectability. Candidate surfaces include `public/js/runtime/attention-architecture.js`, `public/css/effects/wonder.css`, `public/css/ornament/ornament.css`, `.spw/conventions/attention-field.spw`, and the design/runtime surfaces. The first useful patch should not restructure the whole field. It should create a slice contract that maps the existing authored HTML, data attributes, runtime events, and CSS selectors so a returning developer can understand where attention state is read, written, and projected.
+This remains the best second pilot because it crosses CSS, JS, runtime state, and editor inspectability. Candidate surfaces include `public/js/runtime/attention/attention-architecture.js`, `public/css/effects/wonder.css`, `public/css/ornament/ornament.css`, `.spw/conventions/attention-field.spw`, and the design/runtime surfaces. The first useful patch should not restructure the whole field. It should create a slice contract that maps the existing authored HTML, data attributes, runtime events, and CSS selectors so a returning developer can understand where attention state is read, written, and projected.
+
+The first ownership seam is now explicit: attention emits coarse settled-section state but stores no regional history; `feature-discovery` may consume that state for an explicitly authored `attention-settle` feature, using session memory by default. This supports regional surprises without turning hover, resonance, or passive scroll into a permanent trail. Rich reveals remain scoped to play/scene/practice surfaces and essential reading content remains present before enhancement.
+
+### Landed scheduling slice — independent attention children
+
+Landed in c2d5da00 and 73d6f2ad: each attention affordance (section handle, resonance probe, reading groove, pinch scale, scroll cadence) loads only when its own region, timing and input posture can use it; `attention-architecture.js` stays a compatibility facade. The catalog definitions now hold the blueprint. Guards that still apply: no new storage in attention, no per-hover history, no viewport polling loop, no required content behind enhancement, and no CSS layer-order change.
 
 ## Practice Beds
 
@@ -74,7 +88,7 @@ Practice beds are the durable participation units inside each slice. They should
 - `sedimentation`: notes or code comments that record why a pattern now belongs to the stable ground.
 - `succession`: handoff notes for the next contributor or a later season of work.
 
-The initial template lives at `.agents/plans/modular-experience-slices/templates/tending-note.spw`. Slice-specific notes may later move under `.spw/slices/<slice>/tending-notes/` once `.spw/slices/` exists.
+The initial template lives at `.agents/plans/modular-experience-slices/templates/tending-note.spw`. Slice-specific notes may later move under `.spw/slices/<slice>/tending-notes/`; `.spw/slices/` exists.
 
 ## Slice Composability And Discoverability
 
@@ -108,37 +122,26 @@ The slice should support both rhythms:
 - Cross-links from css-architecture-alignment.spw, spw-css-architecture/PLAN.md, runtime-bootstrap-performance/PLAN.md, and agent-optimization/PLAN.md.
 
 **Phase 1 — Slice Definition & Contracts**
-- Create `.spw/slices/` (or equivalent) with one canonical .spw per major slice containing runtime contract, CSS/JS ownership map, current state, and open seams.
+- Done: `.spw/slices/` holds one canonical .spw per major slice containing runtime contract, CSS/JS ownership map, current state, and open seams (five, verified 2026-10-10).
 - Update css-instruction.spw and planning-ecology.spw with slice ownership + volleyball guidance.
-- Start with `math-practice-labs` as a pilot contract only after the Gemini math-lab patch is reviewed or ported.
+- The `math-practice-labs` contract already exists (`.spw/slices/math-practice-labs/index.spw`, since 546d6ccc); the pilot review tends it rather than creating it.
 
 **Phase 2 — Tending Notes & Practice Artifacts**
 - Use the tending-note template after a real review or implementation session.
-- Record one note for `math-practice-labs` once the vector-calculus / numerical-methods pilot is accepted, rejected, or split.
+- Record one note for `math-practice-labs` once the vector-calculus / numerical-methods pilot is accepted, rejected, or split (slice S3).
 - Prefer `.spw` notes for durable concepts and plan-local template notes for draft coordination.
 
-**Phase 3 — Bolder Tree Prototype (CSS first)**
-- Implement one of the bolder proposals from the review (e.g., `public/css/slices/<slice-name>/` with layer-specific contribution files), or a manifest pattern that makes slice ownership visible without moving files.
-- Update style.css imports only after proving the manifest does not obscure the cascade.
-- If layer order changes are proposed, land them as their own patch with route screenshots, reduced-motion checks, and a rollback note.
+**Speculative, not scheduled (Phases 3–6).** These wait until the math-labs tending note exists and shows the slice model reduced friction for someone.
 
-**Phase 4 — JS + Runtime Symmetry (optional but powerful)**
-- Explore parallel `public/js/slices/` structure or formalize ownership within the existing kernel/semantic/runtime/interface/modules layout using the same slice contracts.
-- Enhance MODULE_DEFS or add slice metadata so the runtime itself knows which modules "belong" to which painted slice.
-
-**Phase 5 — Volleyball Rituals & Tooling**
-- Pilot human session → handoff using the protocol in the review.
-- Enhance or document use of spw-plan-maintenance, spw-ontology-workbench, and existing spell/checkpoint surfaces for between-volley maintenance.
-- Add lightweight session review templates.
-
-**Phase 6 — Measurement & Refinement**
-- After several real human volleys, assess friction reduction for new/returning contributors.
-- Refine the slice boundaries and tree as the painting reveals what works.
+- Phase 3, bolder tree prototype: a `public/css/slices/<slice>/` tree or a manifest that shows slice ownership without moving files. Any layer-order change lands alone, with route screenshots, reduced-motion checks and a rollback note.
+- Phase 4, JS and runtime symmetry: slice metadata on module definitions, so the runtime knows which modules belong to which slice.
+- Phase 5, volleyball rituals: a human session-to-handoff pilot using the protocol in the volleyball review.
+- Phase 6, measurement: after several real handoffs, ask whether new or returning contributors found the work easier.
 
 ## Validation
 
 - Strict respect for AGENTS.md (css-instruction.spw, surgical changes, no un-planned deps). If the CSS layer order itself changes, that patch must update AGENTS.md and the relevant `.spw` convention in the same reviewable unit.
-- `git diff --check`, `npm run check` (CSS and full subsets), manual review on key routes.
+- `git diff --check`, `npm run check:local`, manual review on key routes.
 - A new contributor (or returning one after months) should be able to make a coherent change to one slice by primarily working inside that slice's directories + its .spw contract.
 - Existing editor surfaces (design catalog, runtime timings, state inspector) continue to work and ideally become more useful because ownership is clearer.
 
@@ -152,11 +155,23 @@ The slice should support both rhythms:
 
 - [x] Plan created with primary artifact in `.spw/reviews/modular-experience-slices-volleyball.spw`
 - [x] Practice-bed pilot and tending-note template path added
-- [ ] Slice definitions formalized in .spw
+- [x] Initial slice definitions formalized in `.spw/slices/` (math, page-region discovery, dimensional navigation, production rhythm, feedback desk flow; five, verified 2026-10-10)
 - [ ] `math-practice-labs` pilot reviewed and either ported, split, or rejected with a tending note
-- [ ] Bolder tree prototype (CSS) implemented and validated
-- [ ] First human volleyball pilot completed with handoff artifacts
-- [ ] Tooling and instruction updates landed
-- [ ] `attention-resonance-field` slice contract clarified alongside the current attention-field / wonder / ornament surfaces
+- [ ] Bolder tree prototype (CSS) implemented and validated (speculative)
+- [ ] First human volleyball pilot completed with handoff artifacts (speculative)
+- [ ] Tooling and instruction updates landed (speculative)
+- [x] First `attention-resonance-field` ownership seam clarified: attention observes; feature discovery owns opt-in bounded memory
+- [x] Attention children independently scheduled with the authored HTML/CSS prior preserved
+- [ ] Full `attention-resonance-field` slice contract clarified alongside the current attention-field / wonder / ornament surfaces
+
+## Progress Reconciliation — 2026-09-20
+
+Operation `align`, fixity `tending`. The math slice and runtime exist in this
+checkout; the earlier sibling-worktree description is historical context.
+Existence does not close the pilot's accessibility, fallback, or handoff review.
+Keep those checks open. A slice maps ownership across existing CSS/JS folders;
+it does not require relocating their sources. Connect validated specimens to
+[portable capability proof](../site-starter-component-kit/BUNDLING.md): package
+entries select those owners rather than duplicate their implementations.
 
 This plan treats the site as a living, multi-author artwork that improves through deliberate, inspectable, volleyed contributions rather than big-bang rewrites.

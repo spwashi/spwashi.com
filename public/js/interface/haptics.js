@@ -29,30 +29,41 @@
  * - spell:checkpoint
  */
 
+import { isNavigationChrome } from '/public/js/kernel/navigation-chrome.js';
 import { bus } from '/public/js/kernel/bus.js';
-import { COMPONENT_KIND_MIRROR_SELECTOR, writeRuntimeDatasetValues } from '/public/js/kernel/dom-contracts.js';
+import { COMPONENT_KIND_MIRROR_SELECTOR, groundInteraction, isOwnAffordanceTarget, observeAddedMatches, writeRuntimeDatasetValues } from '/public/js/kernel/dom-contracts.js';
 import { guardCall } from '/public/js/kernel/dom-render.js';
-import { normalizePathname } from '/public/js/kernel/route-utils.js';
+import { runCriticalPath } from '/public/js/kernel/storage-utils.js';
+import { resolvePopoverPosition } from '/public/js/kernel/viewport.js';
 import {
-  readJson,
-  removeJson,
-  runCriticalPath,
-  STORAGE_KEYS,
-  writeJson,
-} from '/public/js/kernel/storage-utils.js';
+  addToGroundedRegistry as addToRegistry,
+  clearGroundedMemory,
+  getGlobalCouplings,
+  getGroundedCouplings,
+  getGroundedRegistry,
+  getPathCouplings,
+  getSigilCollection,
+  isGlobalCouplingKey as isGlobalKey,
+  removeCoupling,
+  removeFromGroundedRegistry as removeFromRegistry,
+  restoreGroundedCheckpoint,
+  saveGroundedCheckpoint,
+  writeCoupling,
+  writeSigilCollection,
+} from '/public/js/kernel/grounded-registry.js';
 import { collapseText as normalizeText } from '/public/js/kernel/text-normalization.js';
 import { detectOperator, getOperatorDefinition } from '/public/js/kernel/shared.js';
 import { bindArcLifecycle } from '/public/js/interface/arc-lifecycle.js';
+import { buildTermNoteContext, readTermNoteRows } from '/public/js/semantic/term-note-rows.js';
 
-const STORAGE_KEY = STORAGE_KEYS.GROUNDED_REGISTRY;
-const SIGIL_COLLECTION_KEY = STORAGE_KEYS.SIGIL_COLLECTION;
-const CHECKPOINT_PREFIX = STORAGE_KEYS.CHECKPOINT_PREFIX;
-const GLOBAL_COUPLING_KEY = STORAGE_KEYS.COUPLING_GLOBAL;
-const couplingKeyForPath = (path = normalizePathname(window.location.pathname)) => `spw-coupling:${path}`;
-const COUPLING_KEY = couplingKeyForPath;
+/* The grounded memory itself (registry, couplings, sigils) is kernel storage
+   in kernel/grounded-registry.js; this file is the hand that writes it.
+   Readers that only need the memory import the kernel file; these re-exports
+   keep the older import path working. */
+export { getGroundedCouplings, getGroundedRegistry, getSigilCollection };
 
 const GROUND_SELECTORS = [
-  '.operator-chip',
+  '.spw-chip',
   '.syntax-token',
   '.frame-sigil',
   '.spec-pill',
@@ -79,10 +90,16 @@ const CAULDRON_CANDIDATE_SELECTORS = [
   '[data-spw-semantic-expression]'
 ].join(', ');
 
+/* The gesture hint is a tooltip, so it belongs on the word, chip, or image a
+   reader aims a hold at. Written onto paragraphs, articles, and sections it
+   followed the pointer across whole regions and became their description. */
+const GESTURE_HINT_HOST_SELECTOR = 'a, abbr, button, code, dfn, em, img, kbd, mark, small, span, strong, time';
+
 const CHARGE_SELECTORS = [
   GROUND_SELECTORS,
-  '.site-frame',
+  '.spw-frame',
   '.frame-card',
+  '.spw-panel',
   '.frame-panel',
   '.mode-panel',
   '.plan-card',
@@ -99,7 +116,7 @@ const CHARGE_SELECTORS = [
 ].join(', ');
 
 let initialized = false;
-let restoreObserver = null;
+let disconnectRestoreObserver = null;
 let cleanupArcLifecycle = null;
 let unsubscribeBus = [];
 const passiveChargeTimers = new WeakMap();
@@ -107,6 +124,39 @@ const holdPrimeTimers = new WeakMap();
 const suppressClickTargets = new WeakSet();
 const PASSIVE_CHARGE_DELAY_MS = 220;
 const HOLD_PRIME_DELAY_MS = 520;
+const HOLD_PRIME_DELAY_COARSE_MS = 420;
+const HOLD_SLOP_PX = 16;
+const HOLD_SLOP_COARSE_PX = 40;
+const DOUBLE_TAP_MS = 340;
+
+let lastPrimeTap = { target: null, at: 0 };
+
+function prefersQuietMotion() {
+  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+}
+
+function isCoarsePointer() {
+  return Boolean(window.matchMedia?.('(pointer: coarse)')?.matches);
+}
+
+function holdPrimeDelayMs() {
+  return isCoarsePointer() ? HOLD_PRIME_DELAY_COARSE_MS : HOLD_PRIME_DELAY_MS;
+}
+
+function holdSlopPx() {
+  return isCoarsePointer() ? HOLD_SLOP_COARSE_PX : HOLD_SLOP_PX;
+}
+
+/** Short device tick. Quiet when the reader asked for less motion. */
+function tick(pattern = 8) {
+  if (prefersQuietMotion()) return;
+  if (typeof navigator?.vibrate !== 'function') return;
+  try {
+    navigator.vibrate(pattern);
+  } catch {
+    // Vibration is optional fidget, not a contract.
+  }
+}
 
 function setGroundedFlags(el, grounded) {
   el.dataset.spwGrounded = grounded ? 'true' : 'false';
@@ -144,22 +194,6 @@ function clearGroundedMetadata(el) {
   }
 }
 
-function updateRegistryStore(transform) {
-  const current = getGroundedRegistry();
-  const next = transform(current);
-  writeJson(STORAGE_KEY, next);
-  return next;
-}
-
-function updateCouplingStore(key, transform) {
-  const global = isGlobalKey(key);
-  const current = global ? getGlobalCouplings() : getPathCouplings();
-  const next = transform(current);
-  if (global) writeJson(GLOBAL_COUPLING_KEY, next);
-  else writeJson(COUPLING_KEY(), next);
-  return next;
-}
-
 export function initSpwHaptics() {
   if (initialized) return () => {};
   initialized = true;
@@ -172,6 +206,7 @@ export function initSpwHaptics() {
 
   document.addEventListener('click', onGroundToggleClick, true);
   document.addEventListener('keydown', onGroundToggleKeydown, true);
+  document.addEventListener('keydown', onPrimeKeydown, true);
 
   document.addEventListener('pointerdown', onPrimePointerDown, true);
   document.addEventListener('pointerup', onPrimePointerEnd, true);
@@ -181,10 +216,15 @@ export function initSpwHaptics() {
   document.addEventListener('pointerout', onChargeLeave, true);
   document.addEventListener('focusin', onChargeFocusIn, true);
   document.addEventListener('focusout', onChargeFocusOut, true);
+  document.addEventListener('keydown', onConceptInspectKeydown);
+  document.addEventListener('click', onConceptInspectOutsideClick);
 
   unsubscribeBus = [
-    bus.on('spell:reset', () => guardCall('haptics:reset', resetHaptics)),
-    bus.on('spell:checkpoint', (event) => guardCall('haptics:checkpoint', () => saveCheckpoint(event))),
+    // guardCall(fn, source) returns the guarded function; it is the handler,
+    // not something to call inside one.
+    bus.on('spell:reset', guardCall(resetHaptics, 'haptics:reset')),
+    bus.on('spell:checkpoint', guardCall(saveCheckpoint, 'haptics:checkpoint')),
+    bus.on('spell:checkpoint-restored', guardCall(reprojectGroundedState, 'haptics:checkpoint-restore')),
   ];
 
   return () => {
@@ -192,6 +232,7 @@ export function initSpwHaptics() {
 
     document.removeEventListener('click', onGroundToggleClick, true);
     document.removeEventListener('keydown', onGroundToggleKeydown, true);
+    document.removeEventListener('keydown', onPrimeKeydown, true);
 
     document.removeEventListener('pointerdown', onPrimePointerDown, true);
     document.removeEventListener('pointerup', onPrimePointerEnd, true);
@@ -201,12 +242,15 @@ export function initSpwHaptics() {
     document.removeEventListener('pointerout', onChargeLeave, true);
     document.removeEventListener('focusin', onChargeFocusIn, true);
     document.removeEventListener('focusout', onChargeFocusOut, true);
+    document.removeEventListener('keydown', onConceptInspectKeydown);
+    document.removeEventListener('click', onConceptInspectOutsideClick);
+    closeConceptInspect();
 
     unsubscribeBus.forEach((off) => off?.());
     unsubscribeBus = [];
 
-    restoreObserver?.disconnect();
-    restoreObserver = null;
+    disconnectRestoreObserver?.();
+    disconnectRestoreObserver = null;
     cleanupArcLifecycle?.();
     cleanupArcLifecycle = null;
   };
@@ -223,6 +267,21 @@ function onGroundToggleClick(event) {
     suppressClickTargets.delete(target);
     event.preventDefault();
     event.stopPropagation();
+    // The hold already gathered this term, so the click riding out behind it
+    // must not toggle grounding a second time — but cancelling it silently is
+    // the reward contract's own counter-example. Show the tap being absorbed
+    // and say why, instead of letting it disappear.
+    groundInteraction(target, 'already-gathered', { mutator: 'haptics' });
+    return;
+  }
+  // The tap half of `tap:inspect hold:prime-to-cauldron`. This has to sit
+  // ahead of shouldIgnoreGroundToggle, which refuses living terms outright so
+  // that a tap cannot latch one — correct, but on its own it left the tap
+  // doing nothing at all.
+  if (isInspectableLivingTerm(target)) {
+    event.preventDefault();
+    event.stopPropagation();
+    openConceptInspect(target, { source: 'tap' });
     return;
   }
   if (shouldIgnoreGroundToggle(target, event)) return;
@@ -236,19 +295,30 @@ function onPrimePointerDown(event) {
   const target = getInteractiveTarget(event.target, CAULDRON_CANDIDATE_SELECTORS);
   if (!target || shouldIgnorePrimeCandidate(target, event)) return;
 
+  const now = performance.now();
+  if (lastPrimeTap.target === target && now - lastPrimeTap.at <= DOUBLE_TAP_MS) {
+    lastPrimeTap = { target: null, at: 0 };
+    collectPrimeCandidate(target, event);
+    return;
+  }
+
   target.dataset.spwCauldronCandidate = 'true';
   setPrimeState(target, 'candidate');
   setGestureState(target, 'charging');
+  tick(8);
 
+  const delay = holdPrimeDelayMs();
   const armedTimer = window.setTimeout(() => {
     if (!holdPrimeTimers.has(target)) return;
     setGestureState(target, 'armed');
-  }, Math.round(HOLD_PRIME_DELAY_MS * 0.55));
+    tick(12);
+  }, Math.round(delay * 0.55));
 
   const timer = window.setTimeout(() => {
     holdPrimeTimers.delete(target);
+    lastPrimeTap = { target: null, at: 0 };
     collectPrimeCandidate(target, event);
-  }, HOLD_PRIME_DELAY_MS);
+  }, delay);
 
   holdPrimeTimers.set(target, {
     timer,
@@ -256,6 +326,7 @@ function onPrimePointerDown(event) {
     pointerId: event.pointerId,
     x: event.clientX,
     y: event.clientY,
+    startedAt: performance.now(),
   });
 }
 
@@ -265,13 +336,16 @@ function onPrimePointerMove(event) {
   const record = holdPrimeTimers.get(target);
   if (!record || record.pointerId !== event.pointerId) return;
   const distance = Math.hypot(event.clientX - record.x, event.clientY - record.y);
-  if (distance > 12) cancelHoldPrime(target);
+  if (distance > holdSlopPx()) cancelHoldPrime(target);
 }
 
 function onPrimePointerEnd(event) {
   const target = getInteractiveTarget(event.target, CAULDRON_CANDIDATE_SELECTORS);
   if (!target) return;
+  const record = holdPrimeTimers.get(target);
   cancelHoldPrime(target);
+  if (!record || event.type === 'pointercancel') return;
+  lastPrimeTap = { target, at: performance.now() };
 }
 
 function cancelHoldPrime(target) {
@@ -291,11 +365,16 @@ function shouldIgnorePrimeCandidate(target, event) {
   if (!(target instanceof Element)) return true;
   if (target.closest('[data-spw-groundable="false"], input, textarea, select, button[data-spw-cauldron-action]')) return true;
   if (event?.pointerType === 'mouse' && target.closest('a[href]')) return true;
+  // An authored data-spw-swappable gives the hold to brace-gestures (swap
+  // operator). Both engines listen on the same sigil; without this a touch
+  // hold collected the sigil to the cauldron and swapped it in one beat.
+  if (target.hasAttribute('data-spw-swappable')) return true;
+  if (!isOwnAffordanceTarget(target, event?.target)) return true;
   return false;
 }
 
-function collectPrimeCandidate(target, event) {
-  const detail = buildSemanticDetail(target, { source: 'hold-prime' });
+function collectPrimeCandidate(target, event, source = 'hold-prime') {
+  const detail = buildSemanticDetail(target, { source });
   setPrimeState(target, 'primed');
   setGestureState(target, 'committed');
   target.dataset.spwCauldronCandidate = 'true';
@@ -303,12 +382,13 @@ function collectPrimeCandidate(target, event) {
   suppressClickTargets.add(target);
   window.setTimeout(() => suppressClickTargets.delete(target), 800);
   animateSettle(target, 'spw-pop-snap');
+  tick([10, 28, 14]);
 
   bus.emit('spell:capture', {
     ...detail,
     origin: detail.context || document.body?.dataset?.spwSurface || 'page',
     originLabel: detail.context || document.body?.dataset?.spwSurface || 'page',
-    primedBy: 'hold-prime',
+    primedBy: source,
     chargeContext: detail.substrate || detail.context || '',
     gestureHistory: `notice->prime->gather:${detail.key.split(':').pop()}`,
     sourceElement: detail.key,
@@ -320,6 +400,30 @@ function collectPrimeCandidate(target, event) {
   window.setTimeout(() => setGestureState(target, ''), 420);
 
   bus.emit('prime:collected', detail, { target, element: target });
+}
+
+function onPrimeKeydown(event) {
+  if (event.defaultPrevented) return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+
+  const target = getInteractiveTarget(event.target, CAULDRON_CANDIDATE_SELECTORS);
+  if (!target || shouldIgnorePrimeCandidate(target, event)) return;
+  if (target.closest('a[href], button, input, textarea, select') && !isInspectableLivingTerm(target)) return;
+
+  event.preventDefault();
+
+  // Keyboard parity with the pointer, on the same verb. Enter used to gather a
+  // living term outright, which meant Enter and a tap did different things to
+  // the same word and the keyboard had no way to reach the inspect side at
+  // all. Enter now opens the note, and the note carries a gather button — so
+  // both paths reach both arcs. Everything else that primes still primes.
+  if (isInspectableLivingTerm(target)) {
+    openConceptInspect(target, { source: 'keyboard' });
+    return;
+  }
+
+  collectPrimeCandidate(target, event, 'keyboard-prime');
 }
 
 function onGroundToggleKeydown(event) {
@@ -605,69 +709,9 @@ function cancelPassiveCharge(el) {
    Persistence
    ========================================================================== */
 
-export function getGroundedRegistry() {
-  return readJson(STORAGE_KEY, [], { requireArray: true });
-}
-
-function isGlobalKey(key = '') {
-  return String(key).startsWith('global:') || String(key).startsWith('shared:');
-}
-
-function getPathCouplings() {
-  return readJson(COUPLING_KEY(), {}, { requireObject: true });
-}
-
-function getGlobalCouplings() {
-  return readJson(GLOBAL_COUPLING_KEY, {}, { requireObject: true });
-}
-
-function getStoredCouplings() {
-  return {
-    ...getGlobalCouplings(),
-    ...getPathCouplings(),
-  };
-}
-
-export function getGroundedCouplings() {
-  return getStoredCouplings();
-}
-
-function setPathCouplings(value) {
-  writeJson(COUPLING_KEY(), value);
-}
-
-function setGlobalCouplings(value) {
-  writeJson(GLOBAL_COUPLING_KEY, value);
-}
-
-function addToRegistry(key) {
-  updateRegistryStore((registry) => (
-    registry.includes(key) ? registry : [...registry, key]
-  ));
-}
-
-function removeFromRegistry(key) {
-  updateRegistryStore((registry) => registry.filter((entry) => entry !== key));
-}
-
-function writeCoupling(key, value) {
-  updateCouplingStore(key, (couplings) => ({
-    ...couplings,
-    [key]: value
-  }));
-}
-
-function removeCoupling(key) {
-  updateCouplingStore(key, (couplings) => {
-    const next = { ...couplings };
-    delete next[key];
-    return next;
-  });
-}
-
 function restoreGroundedState(root = document) {
   const registry = getGroundedRegistry();
-  const couplings = getStoredCouplings();
+  const couplings = getGroundedCouplings();
 
   queryGroundables(root).forEach((el) => {
     const key = getElementKey(el);
@@ -680,17 +724,13 @@ function restoreGroundedState(root = document) {
 function initRestoreObserver() {
   if (!document.body) return;
 
-  restoreObserver = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      mutation.addedNodes.forEach((node) => {
-        if (!(node instanceof Element)) return;
-        restoreGroundedState(node);
-        annotateCauldronCandidates(node);
-      });
-    });
-  });
-
-  restoreObserver.observe(document.body, { childList: true, subtree: true });
+  disconnectRestoreObserver = observeAddedMatches(
+    `${GROUND_SELECTORS}, ${CAULDRON_CANDIDATE_SELECTORS}`,
+    () => {
+      restoreGroundedState();
+      annotateCauldronCandidates();
+    }
+  );
 }
 
 function annotateCauldronCandidates(root = document) {
@@ -703,10 +743,311 @@ function annotateCauldronCandidates(root = document) {
   nodes.forEach((node) => {
     if (!(node instanceof HTMLElement)) return;
     if (node.closest('[data-spw-groundable="false"]')) return;
-    node.dataset.spwCauldronCandidate = node.dataset.spwCauldronCandidate || 'true';
-    node.dataset.spwGestureContract = node.dataset.spwGestureContract || 'tap:inspect hold:prime-to-cauldron';
-    if (!node.title) node.title = 'tap to inspect; hold to gather as a cauldron ingredient';
+    /* This pass re-walks every candidate whenever matching nodes are added
+       anywhere; assigning an existing value still queues a mutation record for
+       every subtree observer, so only missing values are written. */
+    if (!node.dataset.spwCauldronCandidate) node.dataset.spwCauldronCandidate = 'true';
+    // A route link's tap travels; saying "inspect" promised something else.
+    if (!node.dataset.spwGestureContract) {
+      node.dataset.spwGestureContract = node.matches('a[href]') && isNavigationChrome(node)
+        ? 'tap:travel hold:prime-to-cauldron'
+        : 'tap:inspect hold:prime-to-cauldron';
+    }
+    if (!node.title && node.matches(GESTURE_HINT_HOST_SELECTOR)) {
+      node.title = 'tap to inspect; hold to gather as a cauldron ingredient';
+    }
+    annotateLivingTermRole(node);
   });
+}
+
+/* ==========================================================================
+   Concept inspection — the tap half of the living-term contract
+   --------------------------------------------------------------------------
+   The home page says it in running copy: "Highlighted words are living
+   concepts — tap to inspect, hold to prime." Every living term carries
+   `tap:inspect hold:prime-to-cauldron` from annotateCauldronCandidates above.
+
+   Hold has always worked, and so has Enter. Tap did not. shouldIgnoreGroundToggle
+   deliberately refuses to latch a living term on tap — its comment reads "A tap
+   should inspect, not latch" — but nothing was ever wired to do the inspecting,
+   so the tap fell past every handler and the reader got nothing back. Silence
+   is the one outcome interaction-microstates rules out: an interaction either
+   rewards with feedback or with clarity about the arcs available. This section
+   is the missing half, and it keeps the pointer and the keyboard on the same
+   verb so the two paths stay honest with each other.
+   ========================================================================== */
+
+const LIVING_TERM_SELECTOR = '.spw-living-term, [data-spw-living-term]';
+const CONCEPT_POPOVER_CLASS = 'spw-concept-popover';
+
+let conceptPopover = null;
+let conceptPopoverTerm = null;
+
+/** A living term is the bare word in running copy. Chips, sigils and real
+ *  links already carry their own affordance and must keep it. */
+function isInspectableLivingTerm(el) {
+  if (!(el instanceof HTMLElement)) return false;
+  if (!el.matches(LIVING_TERM_SELECTOR)) return false;
+  if (el.matches('.spw-chip, .frame-sigil, button, summary')) return false;
+  // A term written as <a href> is a living term with a home. With scripts off
+  // the link is the whole affordance; with scripts on it inspects like a span
+  // and the note carries the home. Other links keep their own behaviour.
+  if (el.matches('a[href]') && !el.hasAttribute('data-spw-concept')) return false;
+  return !el.closest('[data-spw-groundable="false"]');
+}
+
+/** The affordance title the runtime writes at mount; anything else in title is a definition the author wrote. */
+const RUNTIME_AFFORDANCE_TITLE = 'tap to inspect; hold to gather as a cauldron ingredient';
+
+function authoredDefinition(term) {
+  const title = (term.getAttribute('title') || '').trim();
+  if (!title || title === RUNTIME_AFFORDANCE_TITLE || /^tap[: ]/i.test(title)) return '';
+  return title;
+}
+
+/** Say out loud what the term already behaves like.
+ *
+ *  These render as `<span tabindex="0">` with no role and no state, so a
+ *  screen reader announced the site's central mechanic as plain prose: the
+ *  word was reachable by Tab and did something on Enter, and nothing said so.
+ *  The visible text stays the accessible name, which keeps the sentence
+ *  readable; the title set above carries the gesture pair as the description. */
+function annotateLivingTermRole(node) {
+  if (!isInspectableLivingTerm(node)) return;
+  const isLink = node.matches('a[href]');
+  if (!isLink && !node.hasAttribute('role')) node.setAttribute('role', 'button');
+  if (!isLink && !node.hasAttribute('tabindex')) node.tabIndex = 0;
+  if (node.getAttribute('aria-haspopup') !== 'dialog') node.setAttribute('aria-haspopup', 'dialog');
+  if (!node.hasAttribute('aria-expanded')) node.setAttribute('aria-expanded', 'false');
+}
+
+function formatWonderPhrase(wonder) {
+  if (typeof wonder !== 'string') return '';
+  const tokens = wonder.trim().split(/\s+/).filter(Boolean);
+  if (tokens.length <= 1) return wonder.trim();
+  return tokens.join(' · ');
+}
+
+function conceptRowsFor(detail, term) {
+  return [
+    ['means', term ? authoredDefinition(term) : ''],
+    ['expression', detail.expression],
+    ['reads as', detail.substrate],
+    ['climate', detail.context],
+    ['wonder', formatWonderPhrase(detail.wonder)],
+    ['sits beside', detail.adjacent],
+    ['not to be confused with', detail.contrast],
+    ['practised as', detail.practice],
+  ].filter(([, value]) => typeof value === 'string' && value.trim());
+}
+
+function buildConceptPopover(term) {
+  const detail = buildSemanticDetail(term, { source: 'inspect' });
+  // Title the note with the word the reader actually tapped. Both detail.label
+  // and getElementText read data-spw-concept first, which is the slug, so the
+  // note opened saying "living-concepts" over a sentence that says "living
+  // concepts". The visible text is the thing the reader aimed at; the slug is
+  // already on the expression row directly below.
+  const spoken = normalizeText(term.textContent || '') || detail.label;
+  const popover = document.createElement('div');
+  const header = document.createElement('div');
+  const title = document.createElement('span');
+  const dismiss = document.createElement('button');
+  const grid = document.createElement('div');
+  const actions = document.createElement('div');
+  const gather = document.createElement('button');
+  const hint = document.createElement('p');
+
+  popover.className = CONCEPT_POPOVER_CLASS;
+  // Visible from the element's very first style resolution, before it is ever
+  // appended. The shared popover rule starts the family at visibility:hidden
+  // and `.is-visible` lifts it, but focus() on a visibility-hidden element is
+  // a no-op and the lift does not reach computed style until a recalc — which
+  // on this page is not promptly (see
+  // .spw/caches/interaction-paint-cost-2026-09.spw). Setting it after append
+  // therefore raced, and lost: the note opened with focus still on the word,
+  // and since the note lives at the end of <body> a keyboard reader could not
+  // Tab to the gather button at all. Declared here, the element is never
+  // computed as hidden; opacity and transform still carry the entrance.
+  popover.style.visibility = 'visible';
+  popover.setAttribute('role', 'dialog');
+  popover.setAttribute('aria-modal', 'false');
+  popover.setAttribute('aria-label', `${spoken} — living concept`);
+  popover.tabIndex = -1;
+  popover.id = `spw-concept-popover-${Math.random().toString(36).slice(2, 10)}`;
+
+  header.className = 'spw-concept-popover__header';
+  title.className = 'spw-concept-popover__title';
+  title.textContent = spoken;
+
+  dismiss.type = 'button';
+  dismiss.className = 'spw-popover-dismiss';
+  dismiss.setAttribute('aria-label', `Close ${spoken} note`);
+  dismiss.textContent = '×';
+
+  grid.className = 'spw-concept-popover__grid';
+  conceptRowsFor(detail, term).forEach(([label, value]) => {
+    const row = document.createElement('div');
+    const key = document.createElement('span');
+    const val = document.createElement('span');
+    row.className = 'spw-concept-popover__row';
+    key.className = 'spw-concept-popover__label';
+    val.className = 'spw-concept-popover__value';
+    key.textContent = label;
+    val.textContent = value;
+    row.append(key, val);
+    grid.append(row);
+  });
+  // Rows from whatever is mounted (search, cauldron, lens, carried intent),
+  // read now that the note is opening and never before.
+  readTermNoteRows(buildTermNoteContext(term)).forEach(({ label, value, href }) => {
+    const row = document.createElement('div');
+    const key = document.createElement('span');
+    const val = document.createElement(href ? 'a' : 'span');
+    row.className = 'spw-concept-popover__row';
+    key.className = 'spw-concept-popover__label';
+    val.className = 'spw-concept-popover__value';
+    if (href) val.href = href;
+    key.textContent = label;
+    val.textContent = value;
+    row.append(key, val);
+    grid.append(row);
+  });
+
+  actions.className = 'spw-concept-popover__actions';
+  gather.type = 'button';
+  gather.className = 'spw-chip spw-concept-popover__gather';
+  // Hold is a pointer gesture with no keyboard equivalent. Without this button
+  // a keyboard reader could inspect a concept and never gather one, so the two
+  // paths would part company at exactly the interesting moment.
+  gather.textContent = isGrounded(term) ? 'gathered' : 'gather to cauldron';
+  actions.append(gather);
+
+  // A term with a home keeps it reachable from the note: the tap that opened
+  // this note swallowed the link's own navigation.
+  const href = term.matches('a[href]') ? term.getAttribute('href') : '';
+  if (href) {
+    const home = document.createElement('a');
+    home.className = 'spw-chip spw-concept-popover__home';
+    home.href = href;
+    home.textContent = href.startsWith('#') ? 'go to it on this page' : 'go to its home';
+    actions.append(home);
+  }
+
+  hint.className = 'spw-concept-popover__hint';
+  hint.textContent = 'Esc to close · hold the word to gather without opening this';
+
+  header.append(title, dismiss);
+  popover.append(header, grid, actions, hint);
+  return { popover, dismiss, gather, detail };
+}
+
+function positionConceptPopover(popover, term) {
+  const rect = term.getBoundingClientRect();
+  const popRect = popover.getBoundingClientRect();
+  const bottomClearance = Number.parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--spw-floating-menu-clearance')
+  ) || 0;
+  const { top, left } = resolvePopoverPosition(rect, popRect, { edge: 10, bottomClearance });
+
+  popover.style.top = `${top}px`;
+  popover.style.left = `${left}px`;
+}
+
+export function closeConceptInspect({ restoreFocus = false } = {}) {
+  const term = conceptPopoverTerm;
+  const current = conceptPopover;
+  conceptPopover = null;
+  conceptPopoverTerm = null;
+
+  if (term) {
+    term.setAttribute('aria-expanded', 'false');
+    term.removeAttribute('aria-describedby');
+    if (restoreFocus) term.focus();
+    bus.emit('concept:released', { concept: term.dataset.spwConcept || '' }, { target: term });
+  }
+
+  if (!current) return;
+  current.classList.remove('is-visible');
+  current.addEventListener('transitionend', () => current.remove(), { once: true });
+  window.setTimeout(() => current.remove(), 240);
+}
+
+function openConceptInspect(term, { source = 'tap' } = {}) {
+  if (conceptPopoverTerm === term) {
+    closeConceptInspect({ restoreFocus: true });
+    return;
+  }
+
+  closeConceptInspect();
+
+  const { popover, dismiss, gather, detail } = buildConceptPopover(term);
+  conceptPopover = popover;
+  conceptPopoverTerm = term;
+
+  document.body.append(popover);
+  positionConceptPopover(popover, term);
+
+  dismiss.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    closeConceptInspect({ restoreFocus: true });
+  });
+
+  gather.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    collectPrimeCandidate(term, event, `${source}-inspect-gather`);
+    gather.textContent = 'gathered';
+    gather.setAttribute('aria-disabled', 'true');
+  });
+
+  term.setAttribute('aria-expanded', 'true');
+  term.setAttribute('aria-describedby', popover.id);
+  setPrimeState(term, term.dataset.spwPrimeState || 'candidate');
+  tick(8);
+
+  bus.emit('concept:inspected', { ...detail, inspectedBy: source }, { target: term, element: term });
+
+  // Reveal and focus without waiting on a frame.
+  //
+  // The shared popover base rule starts at visibility:hidden and only
+  // `.is-visible` lifts it, and focus() on a visibility-hidden element is a
+  // no-op. Doing either inside requestAnimationFrame made opening the note
+  // depend on the next painted frame, and on this page that frame can be a
+  // long way off — see .spw/caches/interaction-paint-cost-2026-09.spw. The
+  // note stayed hidden and focus stayed on the word.
+  //
+  // Reading offsetHeight after the class flushes style, so the element is
+  // genuinely visible by the time focus lands. The note is appended to <body>,
+  // nowhere near the term in DOM order, so if focus does not move here a
+  // keyboard reader cannot reach the gather button at all.
+  // `.is-visible` alone is not enough to focus into. The shared rule starts at
+  // visibility:hidden and transitions visibility, so the computed value is
+  // still hidden in the tick the class lands — and focus() on a
+  // visibility-hidden element is a no-op. Waiting for a frame instead is worse
+  // here: on this page the next painted frame can be a long way off (see
+  // .spw/caches/interaction-paint-cost-2026-09.spw), and the note would open
+  // unfocused or not at all. The note declares its own visibility at
+  // construction so it is focusable the moment it lands; this class only
+  // carries opacity and transform.
+  popover.classList.add('is-visible');
+  popover.focus({ preventScroll: true });
+}
+
+function onConceptInspectKeydown(event) {
+  if (event.key !== 'Escape' || !conceptPopover) return;
+  event.preventDefault();
+  closeConceptInspect({ restoreFocus: true });
+}
+
+function onConceptInspectOutsideClick(event) {
+  if (!conceptPopover) return;
+  const el = event.target;
+  if (!(el instanceof Element)) return;
+  if (el.closest(`.${CONCEPT_POPOVER_CLASS}`)) return;
+  if (isInspectableLivingTerm(el.closest(LIVING_TERM_SELECTOR))) return;
+  closeConceptInspect();
 }
 
 /* ==========================================================================
@@ -714,59 +1055,28 @@ function annotateCauldronCandidates(root = document) {
    ========================================================================== */
 
 export function saveCheckpoint(event) {
-  const name = event?.detail?.name || `checkpoint_${Date.now()}`;
-  const payload = {
-    registry: getGroundedRegistry(),
-    couplings: {
-      global: getGlobalCouplings(),
-      path: getPathCouplings(),
-    },
-    savedAt: Date.now(),
-    path: window.location.pathname
-  };
+  saveGroundedCheckpoint(event?.detail?.name || undefined);
+}
 
-  writeJson(`${CHECKPOINT_PREFIX}${name}`, payload);
-
-  bus.emit(
-    'spell:checkpoint-saved',
-    { name, count: payload.registry.length, path: payload.path },
-    { target: document }
-  );
+/* Storage is the kernel's; the hand re-projects. Whoever restores (this file,
+   the spell board through the kernel, another tab) emits the same event, so
+   the projection lives once, in the listener below. */
+function reprojectGroundedState() {
+  document.querySelectorAll('[data-spw-grounded="true"]').forEach(clearGroundedState);
+  restoreGroundedState(document);
 }
 
 export function restoreCheckpoint(name) {
   if (!name) return false;
-
-  const parsed = readJson(`${CHECKPOINT_PREFIX}${name}`, null);
-  if (!parsed) return false;
-
   try {
-    const registry = Array.isArray(parsed?.registry) ? parsed.registry : [];
-    const couplings = resolveCheckpointCouplings(parsed?.couplings);
-
-    writeJson(STORAGE_KEY, registry);
-    setGlobalCouplings(couplings.global);
-    setPathCouplings(couplings.path);
-
-    document.querySelectorAll('[data-spw-grounded="true"]').forEach(clearGroundedState);
-    restoreGroundedState(document);
-
-    bus.emit(
-      'spell:checkpoint-restored',
-      { name, count: registry.length, path: window.location.pathname },
-      { target: document }
-    );
-
-    return true;
+    return restoreGroundedCheckpoint(name) !== null;
   } catch {
     return false;
   }
 }
 
 export function resetHaptics() {
-  removeJson(STORAGE_KEY);
-  removeJson(COUPLING_KEY());
-  removeJson(GLOBAL_COUPLING_KEY);
+  clearGroundedMemory();
 
   document
     .querySelectorAll('[data-spw-passive-charge], [data-spw-charge], [data-spw-charge-pending]')
@@ -775,10 +1085,6 @@ export function resetHaptics() {
   document.querySelectorAll('[data-spw-grounded="true"]').forEach((el) => {
     clearGroundedState(el);
   });
-}
-
-export function getSigilCollection() {
-  return readJson(SIGIL_COLLECTION_KEY, {}, { requireObject: true });
 }
 
 function collectSigil(detail = {}) {
@@ -800,7 +1106,7 @@ function collectSigil(detail = {}) {
     }
   };
 
-  writeJson(SIGIL_COLLECTION_KEY, next);
+  writeSigilCollection(next);
   writeRuntimeDatasetValues(document.documentElement, {
     spwSigilCollectionCount: String(Object.keys(next).length),
   }, {
@@ -1013,7 +1319,7 @@ function inferSubstrate(el, overrides = {}) {
 }
 
 function getFieldRoot(el) {
-  return el.closest('[data-spw-field-root], .site-frame, main, body') || document.body;
+  return el.closest('[data-spw-field-root], .spw-frame, main, body') || document.body;
 }
 
 function getElementKey(el) {
@@ -1102,6 +1408,13 @@ function shouldIgnoreGroundToggle(target, event) {
 
   if (target.closest('[data-spw-groundable="false"]')) return true;
   if (isPlainNavigableLink(target, event)) return true;
+  // Living terms stash on hold or double-tap. A tap should inspect, not latch.
+  if (
+    target.matches('[data-spw-living-term], .spw-living-term')
+    && !target.matches('.spw-chip, .frame-sigil, a.spw-chip')
+  ) {
+    return true;
+  }
 
   const activeTag = document.activeElement?.tagName;
   if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || document.activeElement?.isContentEditable) {
@@ -1129,38 +1442,4 @@ function animateSettle(el, className) {
 
   el.classList.add(className);
   window.setTimeout(() => el.classList.remove(className), 200);
-}
-
-function resolveCheckpointCouplings(source) {
-  if (!source || typeof source !== 'object') {
-    return { global: {}, path: {} };
-  }
-
-  if (
-    source.global && typeof source.global === 'object'
-    || source.path && typeof source.path === 'object'
-  ) {
-    return {
-      global: source.global && typeof source.global === 'object' ? source.global : {},
-      path: source.path && typeof source.path === 'object' ? source.path : {},
-    };
-  }
-
-  const legacy = {};
-  Object.entries(source).forEach(([key, value]) => {
-    legacy[key] = value;
-  });
-
-  const global = {};
-  const path = {};
-
-  Object.entries(legacy).forEach(([key, value]) => {
-    if (isGlobalKey(key)) {
-      global[key] = value;
-    } else {
-      path[key] = value;
-    }
-  });
-
-  return { global, path };
 }

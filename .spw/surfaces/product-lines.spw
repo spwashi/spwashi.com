@@ -7,16 +7,20 @@
 
 #>spw_product_lines
 #:model #!narrative
+#:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 @page_model: ~"./page-model.spw"
 @approach_topography: ~"./approach-topography.spw"
 @attention_field: ~"../conventions/attention-field.spw"
 @wonder_vocabulary: ~"../conventions/wonder-vocabulary.spw"
+@wonder_architecture: ~"../conventions/wonder-architecture.spw"
 @ornament_contract: ~"../conventions/ornament-contract.spw"
 @site_semantics: ~"../conventions/site-semantics.spw"
 @model_guided_refinement: ~"../conventions/model-guided-refinement.spw"
 @semantic_capacity: ~"../conventions/semantic-capacity.spw"
+@ecosystem_marketing_bundles: ~"./ecosystem-marketing-bundles.spw"
 @promo_feed: ~"../../public/data/promo-wonder-cycle.json"
 
 thesis: .{
@@ -51,6 +55,34 @@ product_lines: .{
   ][reg=set]
   next_step = `Add deeper instances and keep the route in active use.`
  }[reg=facet]
+ }[reg=facet]
+ series_home = .{
+  pitch = `A public reading surface for a serial: chapters someone can open, not only a file in a store. lore.land is the working example. The author keeps the world.`
+  feature_shape = `Opening = home + 3 chapter pages + share image ($4,000, one or two closes). Further chapter = $800, one close. Series home = opening + 10 further chapters + reading path ($12,000, a season). Cover, EPUB, and plates remain add-ons. Optional $500 taste pass from the ~30-person orbit before a 13th/26th close.`
+  collectible_unit = `A chapter page; a share image; a season of chapters; a taste note.`
+  audience_primary = illustrator
+  audience_bridge = #[
+   `authors read it as a home for the series`,
+   `engineers read it as a composed PWA`,
+   `librarians read it as a catalog the public can actually open`
+  ][reg=set]
+  integration_contract = .{
+   audience = `writer/worldbuilder; engineer/toolmaker is a bridge, not the public lead.`
+   offer = `A reading home for a series, with notes or a manuscript as valid starts.`
+   proof = `lore.land; the creator route's opening, chapter, and season shapes.`
+   resonance = `A serial gains a room people can return to after the studio, the model, and the training pipeline — not only a file or a pitch.`
+   extension = `A chapter, share image, cover, EPUB, or optional taste pass can be added without redefining the story.`
+   next_action = `/services/creator/#series-home → /services/ecosystem/#taste → /contact/?subject=series-home.`
+  }[reg=facet]
+  current_state = .{
+   summary = `Offered as creator work. Proof is lore.land. Taste lives on the ecosystem orbit.`
+   evidence = #[
+    `route copy at /services/creator/#series-home`,
+    `pricing ladder on /services/#pricing`,
+    `taste pass at /services/ecosystem/#taste`
+   ][reg=set]
+   next_step = `Walk one opening with a manuscript in hand; do not require Spw or .scene first.`
+  }[reg=facet]
  }[reg=facet]
  seed_cards = .{
   pitch = `Configurable, screenshottable cards for rates, asks, and offerings. The same card shape serves 'my hourly rate is X' and 'I need groceries this week'.`
@@ -139,6 +171,38 @@ product_lines: .{
    next_step = `Define the session card shape and collectibility rules.`
   }[reg=facet]
  }[reg=facet]
+ folio_editions = .{
+  pitch = `Printer-paper-sized laminated originals kept as a returning stack: collage and laminate what is current, paint a season across several folios, then paint those same surfaces again the next year. Tempera and matte varnish keep the stack from welding. Prints and custom collages mint from the same source. The archive is an original, continuous canon — a few years of wonder that overlaps no one else's work; lore.land is a second source for new pieces, RPG Wednesday the shared table.`
+  feature_shape = `Studio practice (collage → laminate → seasonal paint → restack) feeds one source folio → original, print, or collage release, plus new story-led art that becomes a new source.`
+  collectible_unit = `A minted original, a numbered or open print, a handmade or printed collage, a provenance card.`
+  audience_primary = illustrator
+  audience_bridge = #[
+   `homebrew players read it as a physical ingredient`,
+   `collectors read it as a lore object`,
+   `commissioners read it as a custom collage or story-led piece`,
+   `followers read the stack as a meditative process that also yields posts`
+  ][reg=set]
+  integration_contract = .{
+   audience = `people who want a durable studio practice, bridging to collectors, homebrew players, and component designers.`
+   offer = `Explore new, legacy and integrated laminated folios with provisional guide prices of about $8, $11 and $14; ask by card and confirm the piece, availability, price and shipping in the reply. Series and custom work are scoped by conversation.`
+   proof = `/design/folios/#studio-practice names collage, lamination, yearly paint, paint seasons, and stackable materials; #collect-a-folio keeps formats and planning ranges without checkout; #folio-request is a seed card (piece · form · story · range · relay) that copies as a Spw block.`
+   resonance = `Authenticity is the return to the same surface. A paint season can connect several folios; the stack is also a source of pictures and posts.`
+   extension = `studio stack → lore.land pantry → RPG Wednesday table → folio worktable.`
+   next_action = `/design/folios/#studio-practice → /design/folios/#collect-a-folio → #folio-request card → /contact/ → /services/#pricing for existing commissions.`
+  }[reg=facet]
+  current_state = .{
+   summary = `Practice named on the worktable; orders open by card (screenshot, seed, or .spw.txt) as of 2026-09-18; prices settle per reply until the first documented release.`
+   evidence = #[
+    `route copy at /design/folios/#studio-practice and #collect-a-folio`,
+    `request card at /design/folios/#folio-request (seed-card template folio; no checkout)`,
+    `soil / nutrient framing cached in .spw/caches/folio-soil-ecosystem-2026-09.spw, not yet on the route`,
+    `today's receipt on /now/ (2026-09-17)`,
+    `promo pair in public/data/promo-wonder-cycle.json`,
+    `landing invitations on home, about, services, now, play, RPG Wednesday, lore.land, design hub`
+   ][reg=set]
+   next_step = `Keep the practice current. First scan census, then a small named release; record each card-order as a release record in .spw/surfaces/folio-archive.spw. Do not list live folio prices on /services/#pricing.`
+  }[reg=facet]
+ }[reg=facet]
  skill_os = .{
   pitch = `A professional development simulator disguised as a worldbuilding platform: character sheets, budgeting, RPG Wednesday, Town Library quests, and proof cards form one loop for turning imagination into operational capacity.`
   feature_shape = `Cross-route loop: choose/build character -> define pressure -> fund sprint -> simulate/practice -> log evidence -> publish/reuse artifact -> choose next quest.`
@@ -156,6 +220,141 @@ product_lines: .{
     `copyable evidence briefs in the RPG Wednesday module`
    ][reg=set]
    next_step = `Move the protocol to another route so it proves it is not route-local ornament.`
+  }[reg=facet]
+ }[reg=facet]
+ systems_kits = .{
+  pitch = `Physical-and-page kits for homeschooling families and lifelong learners. Each box names one mechanism, one test, one artifact. The next box consumes that artifact as residue — systems thinking as a household practice, not a 72-hour certificate.`
+  feature_shape = `A small sequence of boxes (or printable packets) whose later module reads the earlier module's leftover: a log, a culture, a proof card, a map. Garden, kitchen, and curriculum are doors, not three brands.`
+  collectible_unit = `One kit box; the artifact it leaves; the next box that can only start if that residue exists.`
+  audience_primary = shared
+  audience_bridge = #[
+   `homeschool households read it as a week's practice`,
+   `lifelong learners read it as a self-paced lab`,
+   `engineers read it as COST_COMMITMENT.RESIDUE`,
+   `growers read it as /recipes/#grower-start`
+  ][reg=set]
+  integration_contract = .{
+   audience = `homeschooling families and lifelong learners; curriculum and grower are bridges, not the public lead.`
+   offer = `A kit whose later box needs the earlier box's leftover — one mechanism, one boundary test, one artifact you can hold or export.`
+   proof = `/curriculum/ (analogy, then where it breaks) and /recipes/#grower-start (living cultures, sourcing, restaurant as horizon). No kit SKU yet.`
+   resonance = `A household can practice systems without buying Holmgren as labels or a certificate as the yield.`
+   extension = `Garden pad → curriculum proof → Town Library / skill_os as a sibling loop, not the kit SKU.`
+   next_action = `/services/#services-description names service vs product. Do not add /kits/ or /permaculture/. Curriculum and grower-start stay the proof, not a sixth lane.`
+  }[reg=facet]
+  current_state = .{
+   summary = `Named. Not routed. Services register now distinguishes product from service. Data-model projection stays in the permaculture cache.`
+   evidence = #[
+    `services.entry.lede on /services/#services-description`,
+    `services.hook.lede`,
+    `.spw/caches/permaculture-data-model-2026-09.spw product_later and pd-006`,
+    `curriculum.hook.lede: one mechanism, one test, one artifact`,
+    `recipes/#grower-start: analogy, then break`
+   ][reg=set]
+   next_step = `Design one box pair that shares residue. Do not implement kits from the data-model prime. Do not put PDC ethics in a first fold.`
+  }[reg=facet]
+ }[reg=facet]
+ development_services = .{
+  pitch = `Website code and development services, proven on this site first. Pacing is the craft: what a page owes a reader first, what can wait, and a measured result — core CSS 40% lighter over the wire with no rule changed.`
+  feature_shape = `The engineering register on /about/website/ as proof; /services/systems/#web and #curricularize as the offers; css:payload and the dist delivery form as the numbers a client can rerun.`
+  collectible_unit = `A paced site, a measured before-and-after, or a codebase whose plans, checks, and change notes teach the team that inherits it.`
+  audience_primary = shared
+  audience_bridge = #[
+   `independent creators read it as a fast site that stays theirs`,
+   `small teams read it as a codebase their next hire can learn from`,
+   `engineers read the measured delivery form and the change grammar`,
+   `mentees read it as decentralized apprenticeship`
+   `peers with SOAP or REST pipelines read /services/systems/#protocols and the process-and-flow lineage behind it`
+  ][reg=set]
+  integration_contract = .{
+   audience = `creators and small teams who need a site or a codebase, and the community threads that keep returning: learning in the open, the Wednesday table, what I am learning.`
+   offer = `Web development paced for first paint; protocol and integration pipelines (SOAP, REST) built so a failure says where it happened; codebase curricularization. All three live on /services/systems/.`
+   proof = `/about/website/#engineering-register: 320 → 191 KiB gzip core CSS, reproducible with npm run css:payload.`
+   resonance = `Speed a visitor feels, without deleting the commentary that makes the code learnable.`
+   extension = `A client reruns the measure; a mentee picks up a plan; a conversation starts from a thread the community already cares about.`
+   next_action = `/services/systems/#web or /services/systems/#curricularize.`
+  }[reg=facet]
+  monetization_prime = .{
+   operation = `prime`
+   claim = `The code serves the creator's own ecosystem first. Paid structure arrives later as niche features or support channels, not as a gate on the site that proves the work.`
+   do_not_promote_until = `The creator names which niche features or support channels exist; do not invent tiers, prices, or a support SKU from this prime.`
+  }[reg=facet]
+  current_state = .{
+   summary = `Offers exist on /services/systems/. Proof now lives on /about/website/ and links back. No new tier or price.`
+   next_step = `Pick one support channel to name, then give it a card_shape before it gets a route.`
+  }[reg=facet]
+ }[reg=facet]
+ spw_language_medium = .{
+  pitch = `Spw as an expressive plain-text language, zero-framework browser projection engine, and human-agent co-creation medium. Proven across 144+ routes and 279 verified convention surfaces.`
+  feature_shape = `Language hub, live AST parser (/tools/spw-parser/), operator atlas (/topics/software/spw/), and executable knowledge audits (spw-integrity.mjs).`
+  collectible_unit = `A custom DSL sprint, living medium commission, interactive curriculum, or semantic architecture blueprint.`
+  audience_primary = shared
+  audience_bridge = #[
+   `engineers read the zero-framework runtime and compiler pipeline`,
+   `artists read the living medium, physical box models, and generative spaces`,
+   `librarians read the 3600+ citation graph and executable integrity checks`
+  ][reg=set]
+  current_state = .{
+   summary = `Live on-site as the operational backbone; market surface live at /topics/software/spw/#spw-living-medium.`
+   evidence = #[
+    `operator atlas with living medium proof and future horizons`,
+    `literal parser tool with live AST and token reconstruction`,
+    `upstream workbench recommendations review surface`
+   ][reg=set]
+   next_step = `Expand collaborative case studies and upstream CLI tooling integration.`
+  }[reg=facet]
+ }[reg=facet]
+ pfp_drops = .{
+  pitch = `Small-batch avatar editions and commissioned profile kits — a visual handle for creators, streamers, bot builders, and tabletop players that carries one coherent studio world instead of stock icons.`
+  feature_shape = `Two shapes: numbered seasonal PFP drops aligned to the 13th/26th close, and custom PFP + identity kits (portrait/mark, stream or profile banner, matching tealstripesvibes.com palette seed, and optional /tools/character-sheet/ card).`
+  collectible_unit = `A numbered avatar edition, a custom profile kit, or a palette-paired character card.`
+  audience_primary = illustrator
+  audience_bridge = #[
+   `streamers and community members read it as a wearable studio mark`,
+   `bot and tool builders read it as an unmistakable agent or project face`,
+   `collectors read it as a small-batch edition alongside physical folios`
+  ][reg=set]
+  integration_contract = .{
+   audience = `creators, streamers, indie devs, bot builders, and supporters in the orbit.`
+   offer = `Numbered cycle PFP drops; custom profile pictures, banners and identity kits; and a visual reference session using material studies and prompts. An optional laminated folio can extend digital art. Scope, revisions, tool costs and price are agreed before work starts.`
+   proof = `Curated edition renders (bot avatars, handmade desk figures, boonhonk characters) kept separate from scanned physical folios, paired with /services/creator/#pfp-drops.`
+   resonance = `Gives a person, character, or agent a recognizable handle anchored in the same material and color grammar as the studio.`
+   extension = `PFP or banner → tealstripesvibes.com palette URL → /tools/character-sheet/ profile → optional folio; texture.website and attention.productions provide material and shot studies.`
+   next_action = `/services/creator/#pfp-drops → /services/creator/#first-beat → /contact/?subject=pfp-drop.`
+  }[reg=facet]
+  current_state = .{
+   summary = `Named and surfaced on /services/creator/#pfp-drops; edition imagery routes into dedicated renders/pfp-drops/ derivatives rather than physical folio scans.`
+   evidence = #[
+    `route copy at /services/creator/#pfp-drops`,
+    `first-beat unary scoping on /services/creator/#first-beat`
+   ][reg=set]
+   next_step = `Curate the first small-batch drop derivatives under public/images/renders/pfp-drops/ and pair each edition with a palette seed.`
+  }[reg=facet]
+ }[reg=facet]
+ ecosystem_event_themes = .{
+  pitch = `Coordinated seasonal and live-event branding across rooms — turning a launch, livestream, game night, or 13th/26th close into a shared atmospheric theme across backdrops, share cards, and companion web seeds.`
+  feature_shape = `Event Theme Kit: 9:16 mobile/stream backdrop, OG share card, badge/caption register, idle flourish-pack styling (never bloating core CSS), and coordinated sibling seeds (mutex.buzz hold cadence, tealstripesvibes.com stripe palette, texture.website material, attention.productions light mood).`
+  collectible_unit = `A seasonal theme pack, a live-room backdrop set, or a commemorative event share card.`
+  audience_primary = shared
+  audience_bridge = #[
+   `live hosts and streamers read it as a ready room skin (9:16 backdrop + share card + palette)`,
+   `ecosystem cohorts read it as a shared visual pulse on a 13th/26th close or holiday`,
+   `engineers read it as idle-loaded flourish-pack CSS plus deterministic worker seed URLs`
+  ][reg=set]
+  integration_contract = .{
+   audience = `live hosts, community cohorts, indie launches, RPG tables, and studio seasons.`
+   offer = `Turnkey stream/event theme kits and coordinated ecosystem skins timed to a close or occasion.`
+   proof = `Seasonal boonhonk and live-room backdrop studies, mutex.buzz folio-synergy holds, and wonder-architecture.spw idle flourish-pack discipline.`
+   resonance = `Makes a release, holiday, or live session feel like an authored atmospheric world while keeping core page weight light.`
+   extension = `Event theme → matching PFP drop → commemorative /cards/ proof card → archived season note.`
+   next_action = `/services/ecosystem/#event-themes → /services/ecosystem/#cadence → /contact/?subject=event-theme.`
+  }[reg=facet]
+  current_state = .{
+   summary = `Named and surfaced on /services/ecosystem/#event-themes; seasonal theme assets belong under renders/event-themes/ and idle flourish layers, never core CSS.`
+   evidence = #[
+    `route copy at /services/ecosystem/#event-themes`,
+    `idle flourish boundary in .spw/conventions/wonder-architecture.spw`
+   ][reg=set]
+   next_step = `Promote one live-room pack and one seasonal event kit under public/images/renders/event-themes/ as the first public proof specimens.`
   }[reg=facet]
  }[reg=facet]
 }[reg=facet]
@@ -184,7 +383,7 @@ audience_register: .{
  }[reg=facet]
  illustrator = .{
   profile = `Passionate multimodal artist; reads aesthetic and material language fluently; values substrate and composition.`
-  doors = #[recipes, domain_cards, seed_cards][reg=set]
+  doors = #[recipes, domain_cards, seed_cards, series_home][reg=set]
   reads_for = `substrate, figure, palette, the opposing-brace orientation as negative space, motion through gradient`
   served_by = `paper grain, ornament restraint, motion that carries meaning, palette that distinguishes regions`
  }[reg=facet]
@@ -217,6 +416,7 @@ narrativization: .{
 creative_marketing_engine: .{
  note = `The product-line layer is the narrative source for a coherent creative marketing engine. It should make musicians, visual artists, writers, engineers, and patrons feel that the site is not only promoting work, but offering a system they can explore, remix, commission, cite, or extend.`
  contract = @model_guided_refinement
+ bundles = @ecosystem_marketing_bundles
  feed = @promo_feed
  card_shape = .{
   audience = `Who is this for right now?`
@@ -229,12 +429,17 @@ creative_marketing_engine: .{
  musician_path = .{
   doorways = #[operator_atlas, play_sessions, recipes][reg=set]
   language = #[`rhythm`, `motif`, `loop`, `score`, `timbre`, `session`, `cadence`][reg=set]
-  expansion_prime = `Treat promo/wonder cadence, operator voices, runtime timing, and cauldron mixing as a score that a musician can read, perform, or remix.`
+  expansion_prime = `Treat promo/wonder cadence, operator voices, runtime timing, cauldron mixing, and boonhonk mixes as a score. Jazz is flow over that form. Hip-hop pillars stay practices (DJ, MC, writing, breaking). Funk is instrumentation. Disco is fashion-linguistic occasion.`
  }[reg=facet]
  visual_artist_path = .{
   doorways = #[seed_cards, domain_cards, operator_atlas][reg=set]
   language = #[`substrate`, `palette`, `composition`, `texture`, `figure-ground`, `edition`, `studio`][reg=set]
   expansion_prime = `Treat design palettes, grain, cards, image sidecars, and product-line editions as a studio system that can support commissions and collectible variants.`
+ }[reg=facet]
+ patron_path = .{
+  doorways = #[operator_atlas, now, midjourney_bench, services][reg=set]
+  language = #[`handle`, `notice`, `direction`, `coherence`, `commission`, `support`][reg=set]
+  expansion_prime = `Copy names what a software-adjacent supporter of the arts might notice. Attention architecture and material models circulate that notice. Midjourney renders keep the world coherent across rooms.`
  }[reg=facet]
  audit_rule = `Before adding or rewriting a promo/wonder card, answer the six card_shape fields and compare at least one musician path and one visual artist path when the card claims to serve creative practitioners.`
  semantic_capacity_rule = `If a marketing idea is promising but not ready for copy or runtime, cache it using semantic-capacity.spw instead of expanding the feed immediately.`

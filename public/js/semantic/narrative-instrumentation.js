@@ -8,6 +8,7 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
+import { ensureNarrativeStyles } from '/public/js/kernel/deferred-styles.js';
 import { annotateFloatingChromeElement } from '/public/js/kernel/dom-contracts.js';
 
 const NARRATIVE_PROSE_SELECTOR = [
@@ -264,12 +265,14 @@ function createTokenSpan(tokenText) {
   return span;
 }
 
+// Workbench relation: extension. Narrative kinds: @ character as perspective, # location as frame, $ prop as substrate, ! action, ? theme as probe.
 function parseNarrativeToken(tokenText) {
+  // A character is a point of view: @ regards what it names (operator-semantics.spw).
   if (tokenText.startsWith('@')) {
     return {
       kind: 'character',
-      operator: 'ref',
-      sigil: '~',
+      operator: 'perspective',
+      sigil: '@',
       value: tokenText.slice(1),
     };
   }
@@ -286,8 +289,8 @@ function parseNarrativeToken(tokenText) {
   if (tokenText.startsWith('$')) {
     return {
       kind: 'prop',
-      operator: 'object',
-      sigil: '^',
+      operator: 'substrate',
+      sigil: '$',
       value: tokenText.slice(1),
     };
   }
@@ -296,7 +299,7 @@ function parseNarrativeToken(tokenText) {
     return {
       kind: 'action',
       operator: 'action',
-      sigil: '@',
+      sigil: '!',
       value: tokenText.slice(1),
     };
   }
@@ -393,6 +396,18 @@ function showInspectorDrawer(token) {
   wireInspectorDrawer(drawer, occurrences, seed);
 }
 
+// A nested copy unit (home.hook.lede.atlas inside home.hook.lede) reads the
+// expression of the unit it sits in unless it carries its own.
+function inheritedUnitExpression(owner) {
+  if (!owner.dataset.spwCopyUnit) return '';
+  let unit = owner.parentElement?.closest('[data-spw-copy-unit]');
+  while (unit) {
+    if (unit.dataset.spwSemanticExpression) return unit.dataset.spwSemanticExpression;
+    unit = unit.parentElement?.closest('[data-spw-copy-unit]');
+  }
+  return '';
+}
+
 function collectNarrativeMetadata(token) {
   const owner = token.closest(NARRATIVE_METADATA_SELECTOR);
 
@@ -416,7 +431,7 @@ function collectNarrativeMetadata(token) {
     copyUnit: owner.dataset.spwCopyUnit || '',
     copyRole: owner.dataset.spwCopyRole || '',
     copyPurpose: owner.dataset.spwCopyPurpose || '',
-    semanticExpression: owner.dataset.spwSemanticExpression || '',
+    semanticExpression: owner.dataset.spwSemanticExpression || inheritedUnitExpression(owner),
     semanticCluster: owner.dataset.spwSemanticCluster || '',
     vocab: owner.dataset.spwVocab || '',
     narrativeCopy: owner.dataset.spwNarrativeCopy || '',
@@ -471,7 +486,7 @@ function buildInspectorDrawerMarkup(descriptor, metadata, occurrences, totalCoun
   return `
     <button class="drawer-close" aria-label="Close narrative inspector">×</button>
     <div class="drawer-header">
-      <span class="operator-chip" data-spw-operator="${descriptor.operator}">${escapeHtml(`${descriptor.sigil}${descriptor.kind}`)}</span>
+      <span class="spw-chip" data-spw-operator="${descriptor.operator}">${escapeHtml(`${descriptor.sigil}${descriptor.kind}`)}</span>
       <h3>${escapeHtml(descriptor.name)}</h3>
     </div>
     <div class="drawer-body">
@@ -488,7 +503,7 @@ function buildInspectorDrawerMarkup(descriptor, metadata, occurrences, totalCoun
       <div class="drawer-spw-seed">
         <h4>Spw Entity Seed</h4>
         <pre><code class="language-spw">${escapeHtml(seed)}</code></pre>
-        <button class="copy-seed-btn operator-chip" data-spw-operator="action">Copy Seed</button>
+        <button class="copy-seed-btn spw-chip" data-spw-operator="action">Copy Seed</button>
       </div>
     </div>
   `;
@@ -666,6 +681,7 @@ function setNarrativeModeFromValue(value) {
 }
 
 export function initNarrativeInstrumentation() {
+  ensureNarrativeStyles();
   const html = document.documentElement;
   setNarrativeModeFromValue(html.dataset.spwNarrativeMode);
 

@@ -6,13 +6,19 @@
 #>spw_site_semantics
 #:semantics #!surface
 #:layer #!pragmatics
+#:operation #!contract
+#:fixity #!stable
 
 ^"roots"{
   @selection: ~"../_workbench/.spw/conventions/selection.spw"
   @naming: ~"../_workbench/.spw/conventions/naming.spw"
+  @submodule: ~"../_workbench/.spw/conventions/submodule.spw"
   @brace_physics: ~"../_workbench/.spw/registries/brace-physics.spw"
   @literate_ui: ~"../_workbench/.spw/patterns/literate-ui.spw"
+  @query_composition: ~"../_workbench/.spw/patterns/query-composition.spw"
   @symmetry_ui: ~"../_workbench/.spw/applications/symmetry/symmetry-ui-design.spw"
+  @surface_archetypes: ~"../_workbench/.spw/surfaces/surface-archetypes.spw"
+  @claim_protocol: ~"../_workbench/.spw/harness/claim-protocol.spw"
   @naming_structured_values: ~"./naming-and-structured-values.spw"
 }
 
@@ -52,6 +58,24 @@
   html_contract: "Prefer data-spw-semantic-expression or related data-spw-semantic-* attributes for authored markup; literal angle brackets should remain markup-safe."
   learnability_rule: "Use semantic suffixes when they add a discoverable distinction. Do not mint them just to decorate prose."
   navigation_rule: "When a semantic family is expanded, the user should be able to move between same-root instances without losing the root label."
+}
+
+^"expression_geometry_canonical_reader"{
+  rule: "All runtime expression scanning, operator extraction, and boundary parsing MUST resolve through semantic/spw-expression-geometry.js (scanSpwExpression, parseSpwExpression, describeSpwExpression)."
+  anti_pattern: "Do not invent ad-hoc regex splitters for sigils or brackets in route scripts or runtime modules."
+  runtime_authority: "public/js/semantic/spw-expression-geometry.js"
+}
+
+^"spatial_grounding_model"{
+  rule: "Region profiling and attentional weight MUST bridge real geometry (spw-spatial-gravity outputs: spwEdgeGravity, spwExtent, spwMeasureBand, spwSalienceRank) with semantic role inference."
+  subtraction_law: "A spatial model earns its keep by reporting real layout constraints that the author did not manually type, rather than reflecting static synonym lookup tables."
+  override_hierarchy: "Authored data-spw-density / data-spw-tempo / data-spw-harmony attributes act as authoritative overrides; absent overrides derive dynamically from measured viewport geometry."
+}
+
+^"dimensional_ascent_model"{
+  rule: "Spw script patterns generalize across five distinct dimensional orders: 0D identity handles (#>), 1D positional vectors (? ~ ^ @ ! > < = . *), 2D spatial containers ([] {} () <>), 3D electrostatic attention fields and wonder memory, and 4D temporal locomotion trajectories and replayable spells."
+  invariance_principle: "Higher-order projections MUST preserve underlying 1D semantics. A 4D spell decompresses losslessly into its constituent 1D vectors and 0D anchors."
+  citation: "dimensional-ascent-script-patterns.spw"
 }
 
 ^"component_grammar"{
@@ -257,18 +281,29 @@
   definition = "A lens mode is a reversible reading/filter state that changes visible consequence, host semantics, QA state, and optional shareable URL state without changing route identity."
   html_contract = "Use .mode-switch with data-mode-group + data-set-mode controls and matching data-mode-panel surfaces. Put data-spw-inspect-mode-group on the nearest honest host when the state should be inspectable as one feature."
   runtime_contract = .{
-    writer = "public/js/runtime/site-core-minimal.js owns normal page clicks; public/js/interface/console.js mirrors the same state for console, brace, and QA callers."
+    writer = "public/js/runtime/page/site-core-minimal.js owns normal page clicks; public/js/interface/console.js mirrors the same state for console, brace, and QA callers."
     host_state = #[`data-spw-lens-group`, `data-spw-lens-mode`, `data-spw-lens-state`, `data-spw-lens-deep-link`, `data-spw-deep-link-state`][reg=set]
     switch_state = #[`data-spw-lens-group`, `data-spw-lens-mode`, `data-spw-lens-state`, `data-spw-lens-deep-link`, `--spw-lens-count`, `--spw-lens-index`][reg=set]
     panel_state = #[`data-spw-lens-panel-state`, `data-spw-lens-group`, `data-spw-lens-mode`][reg=set]
-    root_state = #[`html[data-spw-active-lens-group]`, `html[data-spw-active-lens-mode]`][reg=set]
+    region_state = #[`data-spw-lens-reach`][reg=set]
+    root_state = #[`html[data-spw-active-lens-group]`, `html[data-spw-active-lens-mode]`, `html[data-spw-active-lens-source]`][reg=set]
     event = "Emit canonical frame:mode through the site bus; legacy listeners continue to receive spw:mode-change."
-    query = "A shareable lens link may use ?lens=<group>:<mode>#<host-id>. Query state is an enhancement; hash targets and IDs must still work without JavaScript."
+    query = "A shareable lens link uses ?spw-lens=<group>:<mode>#<host-id>. Bare ?lens= is the legible-channel setting, which the settings sync rewrites on load, so a seat written there is dropped (found 2026-10-25). Query state is an enhancement; hash targets and IDs must still work without JavaScript."
   }[reg=facet]
   css_contract = "Shared CSS should read data-spw-lens-mode / data-spw-lens-state and --spw-lens-cascade-color. Route CSS may consume those variables for local preview depth, but should not duplicate switch pressed-state logic."
   marketing_use = "A marketing or offer surface can link to a frame plus lens mode when the pitch needs to show a specific proof posture: prose, syntax, artifact, system, QA, or feature demonstration."
   qa_use = "A QA pass can assert root, host, switch, and panel state after changing a lens; deep-link QA should verify both URL query application and panel visibility."
   anti_pattern = "A route invents .syntax-active/.marketing-active classes, updates panel display locally, and leaves no bus event, root state, or deep-linkable handle for QA."
+  reader_contract = .{
+    opening = "The seat a page opens on says nothing the reader chose. It shows its panel and reweights nothing; html[data-spw-active-lens-source] reads initial until a reader picks a seat or a ?lens= link names one (2026-10-25)."
+    consequence = "A seat says what it changes, in its own panel beside the switch, with a link to what it keeps bright. An effect a reader cannot see from the switch reads as nothing."
+    memory = "A reader's pick, by pointer or arrow key, is written back to the address with replaceState as ?spw-lens=<group>:<mode>, keeping the reader's hash, so a reload or a shared link keeps the seat. Navigation caches ignore the query (sw.js normalizeCacheKey)."
+    reweight = "A receding card keeps AA contrast. Home's card text measured 14.9:1, 6.2:1 at opacity 0.72 and 2.5:1 at 0.42, so 0.72 is the floor and desaturation carries the rest."
+    touch = "Only a reader's pick buzzes; the opening write and a link's are silent."
+    contour = "A chosen seat reads each frame two ways and keeps them apart (public/js/runtime/page/lens-reach.js). Declared: the page says the frame serves the seat (data-spw-lens-pass). Parsed: the frame's own handles, read through the operator table sigil first, carry the seat's operator at 1.8 times its page share or more, on two handles at least. data-spw-lens-reach holds declared, parsed, or both, and the seat's operator color outlines them solid, dashed, or double. Where both hold, the page and its Spw share ground; where one holds, that is the edge. Only a page that declares a pass is read; Home marks four cards and ten frames."
+    reach = "The lens feedback names the two readings apart, as in table lore · 2 declared, 3 lean its way in their Spw, 1 both; a page that declares none keeps the panel's role and kind."
+    attention = "A lens pick does not focus its frame or dim the others (state-orchestrator.js). A dimmed frame never blocks input, and keeps AA: muted prose measured 2.7:1 at the old 0.62 and needs 0.86, so it holds at 0.88 and grayscale carries the rest (relational-state.css)."
+  }[reg=facet]
 }
 
 ^"pressed_handle_state_contract"{
@@ -704,6 +739,10 @@ frame #social-kitchen-grammar
   concept culinary hosting holiday planning projection budgeting expertise
   note "The six social kitchen skills (mise for presence, batch bases & provisions, service as reading/repair, recovery & byproduct alchemy, flexible technique verbs, rhythm & layered attention) form a coherent grammar for cooking for friends and family. They also project cleanly as a budgeting and concept development lens for holidays and annual rituals. Cooking is treated as a primary developable expertise domain with its own progression, not only a metaphor source for other surfaces."
 
+  runtime_alignment = "window.spwRecipes projects authored cards, composition panels, and recipe articles into a common component envelope: sectionId/source, componentId/componentAddress when mounted, kind/role, expression/sectionExpression, operator, brace, and cadence. Read-time extraction follows component annotations without creating a second ID system."
+  recipe_projection = "Method steps and participation groups preserve order and expression. Ingredients list only explicitly marked concepts in the method; it is not a complete shopping list and supplies no inferred quantities. Existing principle/practice/flavor fields remain available; version 2 includes reading state and recipe records in the page-universe handoff."
+  recipe_disclosure = "Compact/full and low/high hide and restore supporting nodes in their registers, preserving links, expressions, and original hidden state. Exported authored content remains complete in every reading posture; unmount restores the owned disclosure and root state."
+
 frame #culinary-sensory-media
   role extension
   surface recipes settings home
@@ -759,7 +798,7 @@ frame #component-collection-reward-contract
   role runtime_contract
   fixity stable_tending
   operation contract
-  surface public/js/runtime/region-profiler.js + public/js/runtime/component-collection.js + public/js/runtime/reward-ui.js + public/js/kernel/site-settings-*.js + settings/index.html + public/css/components/floating-chrome.css
+  surface public/js/runtime/regions/region-profiler.js + public/js/runtime/memory/component-collection.js + public/js/runtime/memory/reward-ui.js + public/js/kernel/site-settings-*.js + settings/index.html + public/css/components/floating-chrome.css
   concept region_diversity component_collection reward_display persistence reset inspectable_root_state
   storage_key = "spw-component-collection"
   events = #[
@@ -887,7 +926,7 @@ frame #compact-tuning-widget
   placement = "immediately before or inside the content whose reaction demonstrates the setting (text block for semanticDensity, operator list for operatorSaturation, figure/accent area for paletteResonance or wonderMemory)"
   markup = "small .tuning-strip or .vibe-widget--compact containing .operator-chip[data-site-setting-set=\"name:value\"] + optional [data-settings-state] readouts. Uses existing binding + aria-pressed."
   active-state = "data-site-setting-active=\"true\" + aria-pressed (strong resonance-colored treatment via tuning.css compact rules)"
-  vocabulary = "chip labels are the canonical short names (Context-led, Rich, Focused, Vibrant, etc.). Immediate visual effect on adjacent content teaches the meaning faster than prose."
+  vocabulary = "chip labels are the canonical short names (Situate, Hand, Lattice, Inquiry, Rich, Focused, Vibrant, etc.). Immediate visual effect on adjacent content teaches the meaning faster than prose."
   cross-link = "tiny 'related tuning' or 'full settings' chip at end of cluster, pointing to /settings/ anchor or /design/palettes/#spectral-workshop when palette-related"
   note "Compact contextual tuning widgets turn passive settings into an active, learnable vocabulary layer. They are always secondary in visual hierarchy (kicker + one short sentence max + chips). The global effect on the page is intentional — the whole site is the teaching instrument. Documented here so the design catalog and future editors can discover the exact reusable pattern for adding one near any high-impact component. Also supports wrapping/packing and light surrounding copy passes for component diversity and region value when the widget is introduced."
 
@@ -1051,7 +1090,7 @@ claim #model-guided-refinement-001 {
   layer = "pragmatic"
   hypothesis = "Patches prepared for lower-creativity models become safer when they declare focus dimension, fixity tier, primary element, owner surface, validation, and out-of-scope files before editing."
   spec_ref = ".spw/conventions/model-guided-refinement.spw#model_handoff_checklist"
-  impl_ref = ".agents/plans/model-guided-refinement/PLAN.md + plan-local templates + future slice handoff notes"
+  impl_ref = ".agents/plans/archive/model-guided-refinement/PLAN.md + plan-local templates + future slice handoff notes"
   probe_ref = "Open the patch plan or .spw note; confirm the checklist fields exist and the diff stays inside the declared owner surface."
   falsification = "A broad CSS/JS/HTML patch lands from a general instruction with no focus dimension, no fixity tier, and no explicit files to avoid."
   status = "active"
@@ -1061,7 +1100,7 @@ claim #semantic-capacity-diff-value-001 {
   layer = "semantic"
   hypothesis = ".spw diffs remain useful during semantic expansion when each addition declares an operation (cache, audit, align, prime, contract, archive), evidence, pattern consideration, expansion prime, and validation."
   spec_ref = ".spw/conventions/semantic-capacity.spw#diff_value_rules + #insight_cache_shape"
-  impl_ref = ".spw/conventions, .spw/reviews, .spw/slices, .agents/plans/model-guided-refinement/templates/semantic-insight-cache.spw"
+  impl_ref = ".spw/conventions, .spw/reviews, .spw/slices, .agents/plans/reference-assignment-template/templates/semantic-insight-cache.spw"
   probe_ref = "Review a new .spw addition and classify whether it changes selection, validation, comparison, or extension behavior."
   falsification = "New .spw surfaces accumulate evocative but operationally identical prose and future agents still cannot tell where to focus."
   status = "active"
@@ -1071,7 +1110,7 @@ claim #daily-kernel-ergonomics-001 {
   layer = "pragmatic"
   hypothesis = "Cross-discipline creative/product exploration becomes safer when a daily kernel names one focus, one discipline pair, one university-style region, one brand-physics variable, one intensity, one semantic operation, and one validation path."
   spec_ref = ".spw/conventions/daily-kernel.spw#kernel_shape"
-  impl_ref = ".agents/plans/daily-kernel-development/PLAN.md + daily-kernel-note template + future route/CSS/HTML/product-line kernels"
+  impl_ref = ".agents/plans/archive/daily-kernel-development/PLAN.md + daily-kernel-note template + future route/CSS/HTML/product-line kernels"
   probe_ref = "Review a daily-kernel note or patch; confirm an engineer, animator, illustrator, designer, or musician can identify their entry point and what not to touch."
   falsification = "A cross-discipline patch mixes CSS, HTML, JS, copy, and metaphor broadly without declaring region, brand physics, intensity, or validation."
   status = "active"
@@ -1088,7 +1127,7 @@ frame #minimalist_material_motif
 frame #rpg_wednesday_linguistic_metaphysics_driver
   role driver
   surface rpg-wednesday/* + design + cards + chrome + badges + .spw
-  concept l'n'd'r Bjrknptpf clay golem speech-bubble metaphysical expertise
+  concept "l'n'd'r Bjrknptpf clay golem speech-bubble metaphysical expertise"
   character = "'l'n'd'r Bjrknptpf (jumble of consonants like bar-patron affirmation); clay/golem; main magic speech bubble metaphysical expertise"
   magic = "explore cognitive metaphysics of linguistics; relate to materials the same way as paint or art materials; branch to real physics; inclusive dynamics so accuracy or fantasy players can chime with descriptions they like"
   usage = "RPG Wednesday recurring quality driver + PWA/cultural curiosity engine: visitors wonder about progressive web apps and remain curious about developing relationships with cultural development, community, art, software, math, physics, writing, production, gardening, storytelling, etc. Enhances topical navigability, stub thoroughness, state traversability."
@@ -1182,7 +1221,7 @@ frame #inline_settings_toggles_state_traversability
 
 frame #spell_cauldron_wonder_vocabulary
   role extension
-  surface public/js/runtime/spells.js + navigation-spells + guide-badge + experiential + settings + .spw/wonder-vocabulary
+  surface public/js/runtime/memory/spells.js + navigation-spells + guide-badge + experiential + settings + .spw/wonder-vocabulary
   concept spell + cauldron as enhanced discovery mechanism + satisfying tangential control
   data-spw-spell, data-spw-cauldron*, data-spw-wonder*, settings (physics-reason for ease, semantic-density for vocab richness)
   usage = "Spells serialize grounded tokens with prefix/postfix + enriched vocab on rich semantic density; cauldron collects for later mix/plant. Wired to settings for modulation (fluid vs deliberate cast feel). Encourages bumbling interactive links, scroll through varied page structures, semantic density in markup for magic (while perf minded via enhancement-level). Tangential control over experience; culture of wonder + iterative AI synthesis across systems."
@@ -1192,7 +1231,7 @@ frame #hypermedia_extension_coherence
   role contract
   operation align
   fixity tending
-  surface public/js/kernel/shared.js + public/js/runtime/spells.js + public/js/runtime/experiential.js + public/js/runtime/tuning-discovery.js + public/js/runtime/shell-disclosure.js + public/js/interface/composition.js + public/js/interface/cauldron/chrome.js + _partials/site-footer.html + public/css/shell/chrome.css + public/css/handles/operators.css + public/css/systems/surfaces/tuning-discoverability.css
+  surface public/js/kernel/shared.js + public/js/runtime/memory/spells.js + public/js/runtime/experiential/experiential.js + public/js/runtime/discovery/tuning-discovery.js + public/js/runtime/shell/shell-disclosure.js + public/js/interface/composition.js + public/js/interface/cauldron/chrome.js + _partials/site-footer.html + public/css/shell/chrome.css + public/css/handles/operators.css + public/css/systems/surfaces/tuning-discoverability.css
   concept spells cauldron breadcrumbs embedded_settings as hypermedia capabilities
   data-spw-hypermedia-extension = "trail | routes | regions | deep-link | state | output | resume | presentation | layout | gesture | state-fragment"
   data-spw-operator-* = "left-role right-role flow brace-bias geometry overload charge-role"
@@ -1206,7 +1245,7 @@ frame #operator_geometry_mantlepiece_contract
   role contract
   operation align
   fixity tending
-  surface .spw/conventions/operator-semantics.spw + public/js/kernel/shared.js + public/js/runtime/spells.js + public/js/runtime/experiential.js + public/js/interface/composition.js + public/css/handles/operators.css + public/css/shell/chrome.css
+  surface .spw/conventions/operator-semantics.spw + public/js/kernel/shared.js + public/js/runtime/memory/spells.js + public/js/runtime/experiential/experiential.js + public/js/interface/composition.js + public/css/handles/operators.css + public/css/shell/chrome.css
   concept operator left-right argument geometry + brace objective/subjective flow + semantic charge + ordinality
   usage = "OPERATOR_GEOMETRY names leftRole/rightRole/flow/braceBias/geometry/overload/chargeRole. Spell chips project these as data-spw-operator-*; breadcrumbs and cauldron fragments carry data-spw-deep-link so a charged object can be returned to by route/hash."
   rule = "Components may feel ornamental only when the ornament is a readable mantlepiece for semantics: a stable ledge for charge, order, argument direction, or a return path. If a chip claims ordinal or semantic charge, it must expose a data attribute or .spw note that names the charge."
@@ -1241,9 +1280,24 @@ frame #media_tropes_legacy_ai_wonder
   usage = "Copy clusters for book-like readability + professional rels + visual variety (narrational flow, topical salience); AI wonder notes in recipes/venue/rpg; design-eng path (explore copy with wonder); pragmatic engineering (interviews, tech rels, exp design pace, personality frames, abstractions discovery/teaching respecting perspective frames)."
   note "Paves hire design engineer; leans frontend/design eng; unique to spwashi wonder (Spw + material + rpg/venue as synthesis surface)."
 
+frame #image_provenance
+  role extension
+  operation contract
+  fixity tending
+  surface public/js/runtime/expression/image-provenance.js + public/js/generated/image-provenance.js + public/css/systems/image-utilization.css + site-settings (imageProvenance) + settings/index.html
+  concept "every picture says where it came from; the tone of acknowledgement is the reader's to set"
+  root_attributes = #[
+    `data-spw-image-provenance`
+  ][reg=set]
+  marks = "* original (value: a made thing, the sigil the site gives its art and folios); ~ generated (potential: a projection of a prompt, the sigil of the depiction bench)"
+  source_rule = "Provenance is read, never guessed: /public/images/renders/ is generated and the scan folders under /public/images/assets/ (folios, panels, worktable, scraps, primes, pads) are original by path; anywhere else the picture's .spw sidecar decides (a generator or model field, or a source kept under renders/ or named in a generator's download form), compiled to public/js/generated/image-provenance.js by npm run images:provenance and held current by scripts/tests/image-provenance.test.mjs. No record, no mark. A new kind of original (photographs, paintings) earns its own path or record before it earns a mark."
+  display_rule = "imageProvenance is the canonical setting: mark (the sigil, default), named (sigil and word), off (no visual mark). Assistive tech hears the provenance in every tone through aria-description on the picture."
+  placement_rule = "The mark is anchored to its picture with CSS anchor positioning and sits out of flow; no image or wrapper changes its layout. Without anchor positioning the visual mark stays hidden and the description remains."
+  note "Creator, 2026-09-26: there should be a visual notation to distinguish original from generated art, and it should be another configurable surface, a tone of acknowledgement."
+
 frame #utility_menu_layout
   role extension
-  surface public/css/shell/chrome.css + public/js/runtime/shell-disclosure.js + header HTML
+  surface public/css/shell/chrome.css + public/js/runtime/shell/shell-disclosure.js + header HTML
   concept improve utility menu layout for ergonomics, learnability, cluster grouping (sigil/arg as cognitive lines)
   data-spw-utility-cluster, data-spw-shell-action, data-spw-locality/component-locality on clusters
   usage = "Flex/grid tweaks for baseline align, gaps for targeting, compact mode, resonance with cognitive planes (2/3 clusters). Configurable via physics-reason / enhancement for feedback density in controls."
@@ -1251,11 +1305,13 @@ frame #utility_menu_layout
 
 frame #footer_cauldron_layout
   role extension
-  surface public/css/shell/chrome.css + cards.css + composition.js + guide-badge
-  concept improve footer cauldron layout + button alignment at bottom of cards/footers
-  data-spw-cauldron, .site-footer__cauldron , .spw-cauldron-footer
-  usage = "Flex column for status+ingredients, align-self flex-end on removes/actions, consistent min-heights/gaps for learnability and visual flow. Ties cauldron as garden/feedback surface."
-  note "Builds on recent cauldron-footer; makes collection state more readable/ergonomic in footer context across routes."
+  operation align
+  fixity stable
+  surface public/css/components/cauldron.css + public/js/interface/composition.js + public/js/interface/cauldron/* + _partials/site-footer.html
+  concept improve footer cauldron layout, ingredient token ecology, empty states, and crystallization readability
+  data-spw-cauldron, .site-footer__cauldron, [data-cauldron-ingredients], .cauldron-ingredient, .cauldron-ingredient-op, [data-spw-ingredient-phase], [data-spw-ingredient-primed]
+  usage = "Flex/wrap layout for ingredients with distinct operator badges (frame, probe, object, ref, action, topic), breadcrumb lanes (origin, gesture, reach), empty-state guidance, and syntax-highlighted combination/crystallization outputs with cast form recommendations."
+  note "Builds on the composition cauldron and memory garden; renders ingredient cards with operator colors and accessible actions across all responsive viewports."
 
 frame #configurable_feedback_learnability
   role extension
@@ -1269,7 +1325,7 @@ frame #ephemeral_chrome_architecture
   role extension
   surface floating-chrome.css + state-inspector.js + console.js + discovery-notices + shell (for integration)
   concept improve ephemeral chrome architecture (toasts, satchel, console, handles) for consistency, material, snap/fluid, ergonomics
-  data-spw-floating-chrome + chrome-tier/role , data-spw-chrome-fluid/snap , data-spw-popup-placement/vertical/horizontal/collision , root data-spw-floating-chrome-* pressure state , shared --chrome-* vars
+  attrs = "data-spw-floating-chrome + chrome-tier/role , data-spw-chrome-fluid/snap , data-spw-popup-placement/vertical/horizontal/collision , root data-spw-floating-chrome-* pressure state , shared --chrome-* vars"
   usage = "Shared containment (z via tier, material, pad/gap/font for resonance), JS annotate + sync for satchel/console/popups. Feature code owns content, chrome.css owns layout policy + learnability (feedback level affects chrome presence)."
   note "Extends existing floating_chrome_contract. Console now uses attrs for arch; satchel/console resonate visually/ergonomically."
 
@@ -1326,7 +1382,7 @@ frame #cauldron_hook_jump_highlight
 
 frame #visual_mode_cauldron_spell_visibility
   role extension
-  surface site-settings.js (cauldronCandidateVisibility + dataset), shell-disclosure (toggle cluster + sync), chrome/foundation/cards (differential CSS using data-spw-cauldron-candidate-visibility + --cauldron-candidate-wash / --spell-candidate-wash)
+  surface "site-settings.js (cauldronCandidateVisibility + dataset), shell-disclosure (toggle cluster + sync), chrome/foundation/cards (differential CSS using data-spw-cauldron-candidate-visibility + --cauldron-candidate-wash / --spell-candidate-wash)"
   concept visual mode toggle and settings wiring to make cauldron and spell candidates differentially visible (subtle/balanced/prominent)
   data-spw-cauldron-candidate-visibility, enhancementLevel synergy, [data-spw-ingredient-primed], .cauldron-ingredient, living-term candidates
   usage = "Utility toggle or settings cycles visibility. Prominent makes candidates/ingredients pop (wash, outline, shadow) for discovery; subtle quiets for reading. Wired through save/apply/bus like other settings."
@@ -1334,14 +1390,14 @@ frame #visual_mode_cauldron_spell_visibility
 
 frame #cauldron_spell_token_cascade_card_region_enhance
   role extension
-  surface tokens/core.css (new @property --cauldron-candidate-wash etc + --region-jump-target), cards/foundation/chrome (rules + variant=cauldron-candidate, region=cauldron-target, jump highlight anim)
+  surface "tokens/core.css (new @property --cauldron-candidate-wash etc + --region-jump-target), cards/foundation/chrome (rules + variant=cauldron-candidate, region=cauldron-target, jump highlight anim)"
   concept improvements to relevant token logic and cascade; card or region layout or variant selection enhancements
   usage = "Tokens early in cascade (core). Visibility + highlight compose with material, gesture, card-state. Cards/regions gain cauldron-target variant for layout (focus ring, shadow) when hooked or prominent."
   note "Respects layer order. Enhances prior cauldron layout + gesture state work."
 
 frame #subvocal_attentional_resonance_refinements
   role extension
-  surface public/js/runtime/attention-architecture.js (SUBVOCAL_REHEARSAL_ATTR, CAULDRON_RESONANCE_ATTR, hasCauldronResonance check in updateSectionHandleState + bus nudge on cauldron:ingredient-inspected), public/js/interface/composition.js (set data-spw-attention=rehearsal on jump targets + cleanup), spells/composition ties
+  surface public/js/runtime/attention/section-handle.js (SUBVOCAL_REHEARSAL_ATTR, CAULDRON_RESONANCE_ATTR, hasCauldronResonance check in updateSectionHandleState + handle-local bus nudge on cauldron:ingredient-inspected), public/js/runtime/attention/attention-architecture.js (direct-import compatibility facade), public/js/interface/composition.js (set data-spw-attention=rehearsal on jump targets + cleanup), spells/composition ties
   concept subvocalization (inner-speech rehearsal, speech-bubble metaphysics as anticipatory linguistic act) + attentional architecture refinements (section handle locomotion, resonance probe operator echo) now explicitly resonate with spells and cauldron (priming, jump+highlight hook, gesture/discharge on lists/sections, visibility modes, bidirectional discovery)
   data-spw-subvocal-rehearsal, data-spw-cauldron-resonance, data-spw-attention=rehearsal on targets, integration with enhancement-level for cue richness, data-spw-cauldron-candidate-visibility
   usage = "When cauldron hook jumps or visibility makes candidates prominent, the section handle and active regions mark rehearsal state so locomotion and focus feel like 'speaking back' the collected operators. RPG l'n'd'r driver + spw topic copy surface this as learnable metaphysics. Supports venue service (speech-bubble orders as readable acts)."
@@ -1356,21 +1412,21 @@ frame #component_image_diversity_semantic_emphasis
 
 frame #component_identity_vs_compositional_esteem
   role distinction
-  surface design/palettes/index.html (data-spw-component-identity + data-spw-compositional-esteem on spectral swatches, projection studies, top context/dials panels, and role maps; used to distinguish a seed's stable self from the esteem it earns only when clustered in a scene or experience), design-surface.css + tuning.css (supporting rules for stable grids without inline)
-  concept the review distinction called out for palettes and design surfaces: component identity (its own assignment, role, pure pigment or seed) vs compositional esteem (how it behaves, attends, or earns place when combined — salience in cluster, flow in timing, locality in a spatial or AR scene). Prevents premature promotion and redundancy; each seed must prove unique value and combinatori c utility before it becomes shared material.
+  surface "design/palettes/index.html (data-spw-component-identity + data-spw-compositional-esteem on spectral swatches, projection studies, top context/dials panels, and role maps; used to distinguish a seed's stable self from the esteem it earns only when clustered in a scene or experience), design-surface.css + tuning.css (supporting rules for stable grids without inline)"
+  concept "the review distinction called out for palettes and design surfaces: component identity (its own assignment, role, pure pigment or seed) vs compositional esteem (how it behaves, attends, or earns place when combined — salience in cluster, flow in timing, locality in a spatial or AR scene). Prevents premature promotion and redundancy; each seed must prove unique value and combinatori c utility before it becomes shared material."
   usage = "Apply on reference seeds, pigment demos, and projection cards so editors and learners can see at a glance what is the thing itself vs what it becomes in composition. Ties directly to 'value as inspiration and diversity to minimize redundancy', 'distinction of component identity and compositional esteem', 'page architecture as a material basis', and 'combinatoric salience/clustering... for scannability and spell behavior'."
   note "Added during palettes review pass driven by the visual reference + dense review brief (component alignment/overflow/reflow, handles/labels, semantic hierarchy, space, link/icon aesthetics, screenshot poetry, design as math for physical/AR-VR experiences, learning science, dense interactive semantics + tunable hooks). Extends prior component_grammar and semantic_brace_annotation. Makes the palettes page itself a stronger prompt cabinet and learning surface for the full philosophy."
 
 frame #ephemeral_credits_floating_chrome
   role extension
-  surface public/css/shell/chrome.css ( .spw-discovery-notice--credits + --credits-linger, fixed bottom-center "film credits" roll, safe-area + console clearance, matte variant, touch min-heights), public/js/interface/discovery-notices.js (ensureCreditsRoot, showApplicationCredit helper + routing for presentation=credits, annotate, bus/settings integration), design/index.html (preload rAF simulation that scans [data-spw-*] hooks + measures layout rect then "queues" + surfaces credit; colorful palette tunability buttons that trigger credits post-apply; copy/note surfacing tokens --active-op-color / --spw-palette-probe-* + ranges + impact)
+  surface `public/css/shell/chrome.css ( .spw-discovery-notice--credits + --credits-linger, fixed bottom-center "film credits" roll, safe-area + console clearance, matte variant, touch min-heights), public/js/interface/discovery-notices.js (ensureCreditsRoot, showApplicationCredit helper + routing for presentation=credits, annotate, bus/settings integration), design/index.html (preload rAF simulation that scans [data-spw-*] hooks + measures layout rect then "queues" + surfaces credit; colorful palette tunability buttons that trigger credits post-apply; copy/note surfacing tokens --active-op-color / --spw-palette-probe-* + ranges + impact)`
   concept module or settings application may be surfaced in a configurable ephemeral floating chrome element like how some films show credits after an opening sequence. Pages/hubs may have preloading phases that queue modules (after scanning/identifying mount hooks/handles + measuring layout) that then impact styling or layout. The credits notice is the surface: timed linger, subtle enter, clickable dismiss, carries the "applied" deltas (tokens, resonance, material) so the change is communicable and verifiable with premium timing feel. Improves colorful interactive for readability/materials, palette tunability (live accent buttons), device/touch (larger targets, safe offsets, responsive), copy impact (tokens + ranges listed).
   usage = "On design hub load: after rAF 'preload/measure' a credits appears with hook count + token ranges. Click a 'warm craft' / 'math probe' colorful button: live token apply + post-measure credits surfaces the impact. Settings changes on the hub may emit credits. The same helper + --credits class can be used from any page for 'module X applied after layout measure'. Runtime credits with documentation href are whole-surface clickable, keyboard openable, deduplicated, capped, and auto-dismiss after a pause-on-hover/focus linger."
   note "Direct response to the /design/ screenshot (bad translucent/tall modal + stacked lower-right notice + console overlap) + the request text. Fixed shared chrome (stronger modal material, max-height compact, safer stack offsets clearing console, z layers). Added credits variant as the 'film credits' surface. Later refinement: credits stay transient but useful when they link to docs; expanded console moves to the lower-left lane while collapsed console remains lower-right. Also colorful tuners + token copy on the hub for the 'improve colorful interactive... palette tunability... surface design tokens and ranges' parts. Touch/device helped by offsets + sizes."
 
 frame #learnability_reward_credits_spell_cauldron_state
   role extension
-  surface public/js/interface/composition.js (rewardSpellCauldronAction helper + calls on hook-jump, mix, plant, nourish, prune, re-gather; dispatches 'spw:discovery-reward' with presentation:credits), public/js/runtime/spells.js (dispatch on cast), public/js/interface/discovery-notices.js (support presentation=credits in show/root/create, handle reward, expose showApplicationCredit, window attach), public/css/shell/chrome.css (phase/primed state reflection on footer cauldron + ingredients; compact .cauldron-instruction-link in footer status), _partials/site-footer.html (compact link to palettes hooks instructions in status for discoverability)
+  surface public/js/interface/composition.js (rewardSpellCauldronAction helper + calls on hook-jump, mix, plant, nourish, prune, re-gather; dispatches 'spw:discovery-reward' with presentation:credits), public/js/runtime/memory/spells.js (dispatch on cast), public/js/interface/discovery-notices.js (support presentation=credits in show/root/create, handle reward, expose showApplicationCredit, window attach), public/css/shell/chrome.css (phase/primed state reflection on footer cauldron + ingredients; compact .cauldron-instruction-link in footer status), _partials/site-footer.html (compact link to palettes hooks instructions in status for discoverability)
   concept learnability/reward improvements with similar architecture (the credits/ephemeral floating chrome + timed "film credits" roll for application feedback): on spell/cauldron actions, surface transient credits that teach the concepts (hook as bidirectional state traversal, mix as emergence, plant as persistence, nourish/prune as tending) while reflecting live state (count, phase, primed, gesture). Enhances spell/cauldron state UX by making changes (jump, collect, cast) produce visible, narratable, rewarding ephemeral chrome instead of silent footer update. Footer itself improved for discoverability (compact instruction link) and state reflection (phase visuals, primed glow on chips). Links to instructions (palettes hooks section with contract/demo) are compact and relevant.
   usage = "Hold living term → cauldron collect + reward credit appears (teaches prime + state). Inspect ingredient in footer → jump + credit 'hook: follow the trail' with state summary. Mix/plant → credits reward the emergence/gardening. Footer cauldron shows phase glow + compact 'hooks & learnability' link that survives live status updates. All use the credits layer for consistent ephemeral architecture."
   note "Addresses 'learnability/reward improvements with similar architecture, enhance spell/cauldron state UX' + the follow-up 'link to instructions where relevant, compact; improve footer discoverability, state reflection'. Builds directly on the credits added for module/settings application. Surgical, reuses reward event + floating contract."
@@ -1385,14 +1441,14 @@ frame #perspective_posture_salience_feedback
 
 frame #shell_instrument_navigation_rail
   role contract
-  surface public/js/runtime/shell-disclosure.js (click-only canonical menu activation, pointer contact as state, utility row data-spw-role=state-rail + rail[utility]{read.tune.inspect}, row state datasets), public/css/shell/chrome.css (compact tune rail, snap-aligned clusters, active group feedback, toggle nav scroll containment, tighter route cards, footer route index columns), index/home route CSS (lens row alignment)
+  surface public/js/runtime/shell/shell-disclosure.js (click-only canonical menu activation, pointer contact as state, utility row data-spw-role=state-rail + rail[utility]{read.tune.inspect}, row state datasets), public/css/shell/chrome.css (compact tune rail, snap-aligned clusters, active group feedback, toggle nav scroll containment, tighter route cards, footer route index columns), index/home route CSS (lens row alignment)
   concept shell chrome should feel like a navigable machine or instrument: stable rails, selected-state marks, compact grouped controls, clear route projection, smooth contact feedback, and footer as an archival route index rather than a second noisy header.
   usage = "Click toggles menu; pointer events describe contact only. Utility rail shows a quiet tune label, grouped controls, active state underline, and scroll snap. Toggle nav has its own scroll lane and compact route cards. Footer links scan as columns."
   note "Responds to utility row attractiveness, smoother interactions as navigability, clear feedback, and the preference for a machine/instrument feel."
 
 frame #header_action_disclosure_contract
   role contract
-  surface scripts/template.mjs + public/js/runtime/shell-disclosure.js + public/css/shell/chrome.css + .agents/plans/navigation-header-disclosure/PLAN.md
+  surface scripts/template.mjs + public/js/runtime/shell/shell-disclosure.js + public/css/shell/chrome.css + .agents/plans/archive/navigation-header-disclosure/PLAN.md
   concept reduce header overload by separating primary routing, primary creative action, posture state, and secondary tuning controls.
   data-spw-feature = "shell-primary-actions | shell-tune-disclosure"
   data-spw-shell-action = "open-media-cauldron | tune-attention-posture | secondary display actions"
@@ -1413,5 +1469,15 @@ frame #interaction_timing_as_premium_verify
   concept timing of interaction (the 260ms settle window, the copy feedback linger) is treated as a first-class "premium" feature whose job is to let the visitor verify that the setting applied and to communicate the styling/material benefit in human terms ("the craft-led resonance just made the operators warmer and more grounded — here is the exact query to return to this personality"). Favors communicability over silent instant change; minds attentional UX by being deliberate yet contained (enhancement-level can scale richness); works with query wiring so the verified state is shareable and round-trippable.
   usage = "Click a theme swatch or resonance dial on palettes (or any data-site-setting-set control); watch the probe/operator cluster update instantly (responsive), then receive the short crafted verify cue on the readouts (premium confirmation). Use the copy button to capture the exact combination as ?themePack=...&paletteResonance=... — the aliases make common names work. The same pattern can be adopted by other labs for consistent 'I changed it, I see why it matters, I can come back' loop."
   note "Direct response to 'improve query string wiring, discoverability; visual feedback on settings application, mind UX, favor communicability; consider timing of interaction as a feature meant to offer a \"premium\" feel to verify and communicate feature application and styling benefits'. Implemented on the palettes surface (the aesthetics instrument shown in the reference image) while expanding the kernel wiring so it benefits design links, direct ? visits, and future share flows. No new runtime surface; reuses bus, datasets, copy helper, and existing immediate/live update paths."
+
+frame #living_concept_circulation
+  role contract
+  operation align
+  fixity tending
+  surface index.html (#living-concepts), topics/index.html, topics/search/index.html, play/index.html, cards/index.html, coordination/index.html
+  concept a metacognitive circulation model in which a concept moves through notice, name, connect, practice, and return; links act as vessels, semantic landmarks make the route perceivable, and a public artifact lets the next visit begin with evidence rather than recall alone
+  usage = "Use ordinary headings, links, ordered lists, and existing living-term behavior to expose the loop. A route should contribute a distinct transformation instead of repeating the same invitation in different words."
+  validation = "Read the Living Concepts sequence without JavaScript; follow each linked stage; confirm every destination performs the named job and retains a visible return path."
+  falsification = "The vascular metaphor adds atmosphere but a reader still cannot tell where a concept entered, changed, became practice, or returned as evidence."
 
 # Also update wonder-vocabulary for AI/pragmatic/liminal/venue if space, but site-semantics dispatch covers.

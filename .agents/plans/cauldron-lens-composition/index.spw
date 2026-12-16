@@ -1,0 +1,109 @@
+# Review 2026-11-06 — keep as the owner of what a lens does to a composition; the after receipt is owed, and whether the lens shows as the live expression's [mode] slot is open.
+# Plan Index — Cauldron lens composition
+#
+# Status 2026-11-05. Landed: the lens-aware mix with pocket slots (9cb4bde2) and the native dialog (3755dd36). The pocket receipt for the home-cauldron-open still is taken…
+
+#>plan_cauldron_lens_composition_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>cauldron_lens_composition[prime]{lens.mix.receipt}(cauldron)<mode_slot>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #cauldron_lens_composition
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = cauldron[lens]{ @composition } ~> @live_expression[mode_slot] & pocket_receipt
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = lens[requestLensMode] ~> @composition[composeLensPrompt] ~> @live_expression
+ concepts = { cauldron, lens_mode, composition_mix, native_dialog, pocket_receipt }
+ surfaces = { @composition, @live_expression }
+ fixity = #!tending
+}[reg=facet]
+
+^"cauldron_algebra"{
+ ~#with: @composition @live_expression
+ lens_fold = dialog[lens_choice] ~> requestLensMode ~> composeLensPrompt
+ live_line = *cauldron[mode]{ held_parts } & ~!(second_store)
+ receipt_cycle = still_before ~> { fold, live_expression } ~> still_after
+}[reg=facet]
+
+^"measurements"{
+ %holdable_words_home {
+  kind = "objective"
+  source = "home-cauldron-open still receipt (2026-11-05)"
+  value = 325
+  unit = "words"
+ }
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@live_expression: ~"../../../public/js/interface/cauldron/live-expression.js"
+@composition: ~"../../../public/js/interface/composition.js"
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #model_guided_refinement
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-cauldron_lens_composition-001"
+ layer = "pragmatic"
+ expression = cauldron[lens]{ @composition } ~> requestLensMode & composeLensPrompt
+ hypothesis = "The cauldron lens choice routes through requestLensMode and folds into composeLensPrompt without a second store or attribute family."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../public/js/interface/composition.js"
+ probe_ref = "rg -n 'composeLensPrompt\\(|requestLensMode\\(' public/js/interface/composition.js"
+ falsification = "A mix ignores the chosen lens, or lens state is stored outside lens-modes.js and the URL."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ single_owner = cauldron[lens_owner] ~> lens_modes & ~!(second_store)
+ attribute_canon = ~!(family[data_spw, new]) & dialog[native]
+}[reg=facet]
+
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=cauldron-lens-composition --check" }
+ !run{ "npm run check:runtime" }
+ !run{ "npm run visual:checks" }
+}[reg=facet]
+
+#>wonder_cauldron_lens_composition_lens_slot
+?["Should the lens a reader picks in the cauldron show as the [mode] slot of its live expression?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @plan @live_expression @composition
+  ~#taste: "A lens is a choice the reader makes; if picking it rewrites one visible token, the cauldron teaches what a mode slot is by being one."
+  ~#hypothesis: "composeLiveExpression writes a prefix and braces only, while the dialog's lens select shapes the mix out of sight; writing *cauldron[reading]{a.b.c} gives the lens its slot in the same line, and gives state-block-projections' second-use seat offer a place to land."
+  ~#tension: "The chip clips its parts at 14ch on a phone (f0f19ef3), so a mode slot spends width the held words need; and a page lens that is merely active, not chosen, could fill the slot without the reader having acted."
+  ~#expect: "live-expression.js has no lens or mode slot; composition.js reads the lens from #cauldron-page-lens and html's active lens mode, and calls requestLensMode with source 'cauldron'."
+  ~#unblocks: "PLAN.md slice 2, and the lens slot of spellcraft-authoring's proposed ^cauldron[lens]{parts}<projection>"
+  ~#probe(run)
+  !probe{ "rg -n 'lens|mode' public/js/interface/cauldron/live-expression.js; rg -n 'cauldron-page-lens|spwActiveLensMode|requestLensMode' public/js/interface/composition.js" }
+  $%[slot.chosen_lens, slot.active_lens, slot.none]
+}

@@ -1,5 +1,7 @@
 # Chrome Navigation And Hover Stability Fix
 
+**Status 2026-07.** The width hold landed in `public/css/shell/chrome/navigation.css`. Later chrome belongs to this folder's `PLAN.md`. Left: a feel check on one narrow, one mid, and one wide route.
+
 ## Visible Failures
 
 - Primary header navigation shifts subtly when hover/focus state changes because some chrome affordances are visually rich but not geometry-stable.
@@ -20,7 +22,7 @@
 
 ## Landed (2026-07)
 
-- `public/css/shell/chrome/navigation.css` reserves `min-inline-size` on `.spw-nav-toggle-copy` and `.spw-nav-toggle-label` so disclosure copy changes do not reflow the header grid.
+- `public/css/shell/chrome/navigation.css` reserves `min-inline-size` on `.spw-nav-toggle-copy` and `.spw-nav-toggle-label` so disclosure copy changes do not reflow the header grid. That copy is inline-mode only; toggle-field / coarse / pocket hide it and keep the glyph.
 
 ## Deferred Follow-Ups
 

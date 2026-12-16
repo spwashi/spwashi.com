@@ -5,18 +5,19 @@
 #>interaction_microstates
 #:convention #!interaction #!gesture #!progression
 #:layer #!pragmatics
-#:operation contract
+#:operation #!contract
+#:fixity #!stable
 
-@interaction_vocabulary: ~"../../public/js/runtime/interaction-vocabulary.js"
-@interaction_progression: ~"../../public/js/runtime/interaction-progression.js"
-@pulse_beat_tuner: ~"../../public/js/runtime/pulse-beat-tuner.js"
-@palette_treat_discovery: ~"../../public/js/runtime/palette-treat-discovery.js"
-@feature_discovery: ~"../../public/js/runtime/feature-discovery.js"
-@interactive_medium: ~"../../public/js/runtime/interactive-medium.js"
+@interaction_vocabulary: ~"../../public/js/runtime/interaction/vocabulary.js"
+@interaction_progression: ~"../../public/js/runtime/interaction/progression.js"
+@pulse_beat_tuner: ~"../../public/js/runtime/physics/pulse-beat-tuner.js"
+@palette_treat_discovery: ~"../../public/js/runtime/physics/palette-treat-discovery.js"
+@feature_discovery: ~"../../public/js/runtime/discovery/feature-discovery.js"
+@interactive_medium: ~"../../public/js/runtime/shell/interactive-medium.js"
 @css_interactive_medium: ~"../../public/css/systems/interactive-medium.css"
 @css_palette_treat: ~"../../public/css/systems/palette-treat.css"
 @css_feature_discovery: ~"../../public/css/systems/feature-discovery.css"
-@brace_gestures: ~"../../public/js/runtime/brace-gestures.js"
+@brace_gestures: ~"../../public/js/runtime/interaction/brace-gestures.js"
 @pinch_scale: ~"../../public/js/runtime/attention/pinch-scale.js"
 @link_copy: ~"../../public/js/semantic/link-copy.js"
 @css_progression: ~"../../public/css/systems/interaction-progression.css"
@@ -24,9 +25,32 @@
 @coloring_depth: ~"./coloring-depth.spw"
 @component_interaction_semantics: ~"../../public/js/semantic/component-interaction-semantics.js"
 @component_semantics: ~"../../public/js/semantic/component-semantics.js"
-@charge_field: ~"../../public/js/runtime/charge-field.js"
-@effect_ledger: ~"../../public/js/runtime/effect-ledger.js"
+@charge_field: ~"../../public/js/runtime/physics/charge-field.js"
+@effect_ledger: ~"../../public/js/runtime/memory/effect-ledger.js"
 @attribute_governance: ~"./data-spw-attribute-governance.spw"
+@microinteraction_expressions: ~"./microinteraction-expressions.spw"
+@discovery_notices: ~"../../public/js/interface/discovery-notices.js"
+@pointer_device_detection: ~"../audits/pointer-device-detection-2026-09.spw"
+@touch_gesture_contracts: ~"../audits/touch-gesture-contracts-2026-09.spw"
+@electrostatic_affordances: ~"./electrostatic-affordances.spw"
+@folio_shelf_js: ~"../../public/js/modules/design/folio-shelf.js"
+@folio_shelf_css: ~"../../public/css/components/folio-shelf.css"
+
+operation = "contract"
+fixity = "stable"
+
+expression = interaction[microstate]{touch.phase.resolution}<never-silent>
+
+^"awareness"{
+  ~#note: "What a component knows about having been touched, as opposed to what it does about it."
+  senses: #[`pointer`, `focus`, `gesture`, `dwell`, `charge phase`][reg=set]
+  remembers: #[`effect ledger`, `expression salience`, `visited surfaces`, `ingredient phase`][reg=set]
+  ~#reading(the gap): `a component senses far more than it remembers, and remembers nothing about who touched it`
+  &asymmetry: sensing ^ remembering
+  ~#law(reward_contract): "never silent absorption"
+  probe: `count interactive affordances on a route against those that produce feedback or reveal an arc`
+  $%[affordance.count, affordance.resolving, interaction.silent]
+}
 
 ^"phase_ladder"{
   html_attr: `data-spw-interaction-phase`
@@ -36,8 +60,41 @@
     `interaction-progression.js — hover/focus/tap/pinch/swipe/ecology/image`
     `brace-gestures.js — data-spw-gesture on local targets`
     `pinch-scale.js — data-spw-pinch-scaling during text scale preview`
+    `variant-selection.js — spw:variant-selected → prime + selection pulse`
+    `layout selection — settings layoutTuner change → approach + layout-selection-pulse`
+    `hashchange / landmark hop — discover; cauldron gather → charge, inspect → inspect, release → settle`
   ][reg=set]
+  resting: #[`idle`, `settle`][reg=set]
+  resting_rule: `settle and idle do not pin the ladder; a new interaction may start a fresh arc`
 }
+
+^"selection_arcs"{
+  layout: .{
+    attrs: #[`data-spw-layout`, `data-spw-layout-tuner`, `data-spw-layout-selection-pulse`][reg=set]
+    tokens: #[`--spw-layout-selection-duration`, `--spw-layout-measure`, `--spw-shell-frame-max`][reg=set]
+    phase: `approach`
+    owner: `settings-query-parity + interaction-progression`
+  }
+  variant: .{
+    attrs: #[`data-spw-variant-selected`, `data-spw-component-variant-active`, `data-spw-variant-selection-pulse`][reg=set]
+    tokens: #[`--spw-variant-selection-weight`, `--spw-variant-selection-duration`][reg=set]
+    phase: `prime`
+    event: `spw:variant-selected`
+    event_edge: `detail.edge = { from, to, changed, label }; detail.previousVariant preserves the departure endpoint. Query selection lands after authored defaults so the edge stays truthful.`
+    owner: `variant-selection.js`
+  }
+  measure_vs_frame: `layout selection re-resolves frame (rem) and measure (ch) separately — see page-frame-sizing.spw`
+}
+
+^"expected_behavior"{
+  claim = `Complex behavior is learnable only when the finger's target and the motion's meaning are the same object.`
+  electrode = `Contact travel and press scale live on the control that received the finger. A room that contains links is not a control.`
+  disclosure = `A coarse primary pointer gets a glyph hamburger. The labeled Routes chip is inline-mode copy on a hover pointer, not pocket chrome.`
+  flourish = `Motion that does not name what happened is spectacle. Hover lift does not run where hover is none. Ornament idle-loads; first-paint contact does not wait on it.`
+  prime = `A prime names the next reachable verbs on that same object, not just a glow. After a home lens tap, only that view's first move stays. After an image prime, swipe and hold remain the extra verbs on that figure.`
+  swipe = `Swipe is a unique verb only on a host that already names the cycle. Collapsed section-handle swipe:cycle is rooms. Expanded swipe:cycle-nearby is kin. A tab strip is tap. A page is scroll. A swipe that only tints a rail does not teach what it led to.`
+  refuse = `Do not scale a host to acknowledge a nested link. Do not keep an inline strip on a finger because width hysteresis said fold. Do not let brace or region-menu claim a mode-switch button because it is also a .frame-sigil.`
+}[reg=facet]
 
 ^"reward_contract"{
   claim: `Every interaction resolves into feedback or arc clarity - never silent absorption. A touch that moves state shows the movement; a touch that moves nothing reveals potential instead: which arcs are reachable from here, what charging would become, where a gesture could land. An interaction the surface swallows is a contract violation, not a neutral outcome.`
@@ -53,6 +110,37 @@
     `unavailable arcs read as grounded, with the reason inspectable`
   ][reg=set]
   boundary_rule: "Potential display is pulse/charge-shaped (transient, settles on leave); reward display is residue-shaped (durable, ledger-backed) - the temporal shapes in @attribute_governance rhythm. Do not promote a preview into residue without a deliberate landing."
+}
+
+#>wonder_interaction_microstates_1
+?["Is the reward contract actually held, or only stated?"]{
+  #:depth #!computational ~#lens(absorption)
+  ~#tension: "the contract forbids silent absorption and nothing counts silences. an unheld contract reads identically to a held one from inside the surface that declares it."
+  ~#hypothesis: "most affordances resolve, and the exceptions cluster in chrome rather than in content — chrome was built before the contract existed"
+  !probe{ "enumerate every element carrying a gesture contract or an operator, touch each, and record whether anything changed or any arc was revealed. the silent set is the contract's actual violation list." }
+  $%[affordance.count, affordance.resolving, interaction.silent, region.kind]
+  ~#probed(2026-09-03): `37 data-spw-gesture-contract authorings site-wide. brace-gestures.js's braceTarget() — the selector that actually gates the tap/hold/charge state machine — never included [data-spw-kind="hook"]. 13 of the 37 (one per major route's hero, all "tap:prime hold:inspect") sat on exactly that element and were fully silent: tapping or holding a hook did nothing, despite frames.css already carrying a dashed-border [data-spw-kind="hook"][data-spw-gesture="armed"] rule written for a pairing that had never been wired. The hypothesis was wrong about location — this was content, and load-bearing content (every route's entry hook) — but right that the gap was structural (one missing selector clause) rather than scattered.`
+  ~#fixed(2026-09-03): `[data-spw-kind="hook"], [data-spw-component-kind="hook"] added to braceTarget() in brace-gestures.js. Hooks also default to text-friendly in the same pass (hold no longer forces userSelect:none on a hook) — a hook's job is to carry the memorable line, and data-spw-text-friendly/-gesture-priority, the general opt-in for that, is authored nowhere on the site, so making hooks opt in by default was the honest fix rather than asking 13 routes to each remember an attribute.`
+  ~#open: `24 of the remaining contracts (gather-search-term, toggle-lens, expand-trail, cycle-nearby, surface-current, open-companion, cycle-variant) were not audited element-by-element this pass — some may already resolve through component-specific JS outside brace-gestures.js (topics/search's cards matched braceTarget on their own markup, unlike hooks), some may not. Re-run the probe per-verb before assuming they hold.`
+  ~#probed(2026-09-03, cauldron-capture / prime-to-cauldron): `traced the living-term / cauldron pathway (@component_interaction_semantics, interface/haptics.js, this file). The promise holds, through a system this file does not own: interface/haptics.js carries its own CAULDRON_CANDIDATE_SELECTORS (.spw-living-term, [data-spw-living-term], [data-spw-cauldron-candidate="true"], ...) and a complete onPrimePointerDown hold-timer that resolves the specific term, reads its data-spw-concept correctly, and emits spell:capture on commit. That is the real "hold to prime into the cauldron" mechanism, and it worked before this pass.`
+  ~#fixed(2026-09-03, same probe): `what did not hold was isolation between the two engines. Neither file's listener stops propagation, and this file's own braceTarget() never named a living term — so a hold on one resolved, via [data-spw-semantic-expression]/[data-spw-form], to whatever ancestor paragraph or section happened to be nearest, arming the wrong element (dashed border, userSelect:none across the whole paragraph) alongside haptics.js's correct feedback on the term itself. This file's own capturePrimedContainment also gates on meta.semantic.expression, which a living term's data-spw-concept never populates, so the second system was contributing exactly one thing: a stray, mismatched armed state. braceTarget() now excludes .spw-living-term / [data-spw-living-term] / [data-spw-cauldron-candidate="true"] and defers to haptics.js — but only for a bare term/candidate (137 of 140 site-wide) with no brace-target markup of its own. 3 (the footer's garden/media cauldron vessels) carry data-spw-cauldron-candidate="true" AND data-spw-form="brace" on the same element deliberately — a re-primeable vessel that is also its own legitimate brace target — and for those the exclusion is a no-op, so their existing expand/swap/pin behavior is unchanged.`
+  ~#probed(2026-09-05, pinch-scale + the reward pipeline itself): `user report ("pinching to change font size wasn't working") traced to pinch-scale.js mounting on MOUNT_WHEN.INTERACTION — the loader's own interaction listener is what imports the module, so the touchstart that begins a pinch is the same event that triggers loading the handler that would see it, and the first pinch on any fresh page always failed with nothing shown. Fixed by moving to MOUNT_WHEN.IDLE (see .spw/audits/pointer-device-detection-2026-09.spw#f5). While adding potential-display for the other silent case (gesture recognized, spwPinchTextScale off), found the reward pipeline itself was the deeper violation: discovery-notices.js's normalizeNotice() treated any truthy raw.source as a nested object to unwrap — real for selectScheduleItems()'s feed rows, but state-inspector.js, query-link-composer.js, and this file's own handleFeatureLearningToast all pass a flat payload with a plain source: '<string>' field, which normalizeNotice read as the wrapper, pulled title/href/summary off a String primitive, and silently returned null. Three real reward dispatches — "State changed", "Setup offered", and "Feature learned" (the mount-teaching toast this very file's writers table names) — never rendered, ever. This is the sharper case the tension above names: the contract was violated inside its own enforcement mechanism, invisibly, because a broken toast and a toast nobody triggered look identical from outside.`
+  ~#fixed(2026-09-05, same probe): `normalizeNotice() now only unwraps raw.source when it is genuinely an object (typeof check), so a string source falls through to raw itself. Added regression tests for both shapes — a flat payload with a string source, and a feed row wrapping its fields under source — since neither had coverage before (engagement-features.test.mjs already tested normalizeNotice, just never with a source field present). pinch-scale.js now dispatches spw:discovery-reward with label 'Gesture noticed' / title 'Pinch-to-resize text is off', linking to /settings/#typography-settings, when a real two-finger gesture is recognized but the setting is off — the concrete instance of potential_forms's "unavailable arcs read as grounded, with the reason inspectable" for this affordance. First pass, gated behind nothing but the existing spwDiscoveryNotices off-switch; wording/timing/placement have not had a sensation review in a real browser yet.`
+  ~#open: `handleFeatureLearningToast (the "mounted because X" toast for every catalog module) was silently dead site-wide until this fix — its actual feel, frequency, and wording have never been seen by a real reader. Re-run this probe's own method (enumerate, touch, record) against it before assuming it teaches anything useful now that it can render.`
+  ~#probed(2026-09-05, tap/swipe/hold vs fundamentals): `closer census in @touch_gesture_contracts — 80 authored contracts, brace-gestures does not parse the string, tap:prime on container hooks wraps real buttons, charge-field/region-menu/navigation-locomotion still INTERACTION-mount. Do not build a fourth ladder; deepen image swipe, pinch, and hold-to-cauldron.`
+  ~#fixed(2026-09-16, operator swap): `data-spw-swappable was a full runtime (hold→armed→swap, Shift+Enter, bias-and-phrases.css dashed hint) authored on no public route. Now on Home's #>home_frame sigil as "#>,?,^". Three things kept it inert once authored: page-metadata's inferred data-spw-affordance list replaced the classifier's own (swap never listed); commitArmedInteraction ranked an inferred semantic family above an authored swap; the text rewrite looked for a sigil child when the sigil was the target. Links own Shift+Enter (new window), so ←/→ cycle the operator on a focused swappable — the same key the image lens uses. A committed hold on a link swallows the one click that rides behind it. haptics.js yields its touch hold on swappable targets. Haptic beats: 4 at armed, [6,24,6] at swap, distinct from lens-modes' 8 and the cauldron's [10,28,14].`
+  ~#aligned(2026-09-16, operator vocabulary): `brace-gestures' private PREFIX_TO_TYPE is gone; prefix, alias, and swap resolution go through kernel/operator-detection.js, so gesture events and swapped data-spw-operator carry wonder/integration/potential, not probe/object/ref. HTML's address/integrate were already kernel aliases. Remaining ~#open: only one sigil swaps; widen swappable per frame, not per site, and demo the feel first.`
+  ~#fixed(2026-09-29): `Default lens assignment during image prime dispatched spw:image-lens, so load charged the phase ladder and wrote scene memory. Lens chips settled in 220ms and dropped the next-verb note; they now share swipe's 720ms lensed-then-primed arc. A header-room swipe called room.click() inside a once click guard, so that activation consumed the guard and the finger's click still navigated. Pinch-to-resize off announced on two resting contacts; the hint waits for a separation step. shell-disclosure's hop writer can no longer replace the progression phase owner.`
+  ~#probed(2026-11-05, gesture census): `36 authored contracts, each on an element some engine claims; the one unanswered verb is tap:prime on two film mode panels. Two holds answer twice or answer something else: haptics' [data-spw-gesture-contract*="prime"] also matches tap:prime, so a hold on a hook or a study figure inspects and gathers at once, and the two film mode panels' hold only gathers. Table in @touch_gesture_contracts#verb_census_2026_11_05.`
+}
+
+#>wonder_interaction_microstates_2
+?["Can a component be aware of a reader without remembering them?"]{
+  #:depth #!experiential ~#lens(awareness)
+  ~#tension: "sensing is per-event and remembering is per-reader. the site senses pointer, focus, gesture, dwell and charge, and remembers only aggregate residue — so a component knows it was touched and never knows by whom, which is either a privacy property or an amnesia."
+  ~#hypothesis: "it is a privacy property and should be stated as one, because the same absence read as amnesia invites building the thing that would remove it"
+  !probe{ "for each persisted store, ask whether it distinguishes readers or only counts events. if none distinguishes, the site is structurally incapable of recognising a returning person and that is a design commitment, not a gap." }
+  $%[storage.perReader, storage.perEvent, privacy.boundary]
 }
 
 ^"sigil_payload_transition"{
@@ -74,9 +162,10 @@
     `operator-interactions.js — reads page anatomy/topical payload plus nearest region profile`
     `operators.css — spends phase, tempo, and payload scope as local outline/filter/translate motion`
   ][reg=set]
-  api: `window.__SPW_SIGIL_TRANSITIONS__.snapshot()` 
+  api: `window.__SPW_SIGIL_TRANSITIONS__.snapshot()`
   event: `spw:sigil-transition`
   bus_event: `sigil:transition`
+  expression: `event detail.expression uses the experimental microinteraction expression grammar; it is narration, not layout authority or persisted spell state`
   rule: "Sigil transitions should carry the page key and nearest profiled region when available; visual motion is tending, payload keys are stable."
 }
 
@@ -94,21 +183,99 @@
   css: ~"../../public/css/components/gesture-anatomy.css#gesture-state-anatomy"
 }
 
+^"charge_ladder_ordering"{
+  ~#note: "Contact is conduction. Proximity is only induction. A press must outrank a hover."
+  rungs: #[`rest`, `proximity`, `contact`, `held`][reg=set]
+  tokens: #[
+    `--spw-excitement-rest`, `--spw-excitement-proximity`,
+    `--spw-excitement-contact`, `--spw-excitement-held`
+  ][reg=set]
+  spends: `--interaction-excitement, which drives handle glow and lift in handles/operators/primitive.css`
+  ~#probed(2026-09-08, ladder ran backwards): `press set --interaction-excitement 0.42 against hover's 0.82, so a click made a handle dimmer and lower than pointing at it, and a touch — which has no hover — got under half the charge proximity alone earned. The core bundle carried 327 :hover rules against 27 :active. Press travel was --spw-micro-press-scale 0.997 and --spw-control-press-depth 0.75px, about a tenth of a pixel on a chip: authored, delivered, and beneath perception.`
+  ~#fixed(2026-09-08): `Rungs named in tokens/core.css so the ordering is readable in one place rather than inferred from four selectors; contact raised above proximity; travel deepened to 0.985 / 1.5px. Reported as "touch items don't respond immediately to taps or clicks".`
+  rule: "Do not add a rung below contact for a state that involves the reader actually touching the surface."
+}
+
+^"contact_delivery"{
+  claim: "Press feedback is pure CSS and must never wait on a module."
+  ~#probed(2026-09-08): `the :active rules for gesture-contract hosts, landmarks and section-handle steps lived in systems/interaction-progression.css, which kernel/deferred-styles.js injects only when the VISIBLE interaction-progression module mounts. Nothing in those rules read data-spw-interaction-phase, so the elements that advertise a gesture contract were the last on a cold page to acknowledge a tap. The ring was also inside @media (hover: none) and (pointer: coarse), so a mouse click on a section, article or figure got nothing at all.`
+  ~#fixed(2026-09-08): `Moved to components/gesture-anatomy.css, which core delivers, and ungated from the coarse-pointer query. Phase-keyed rules stay deferred — they genuinely need the module that writes the attribute. Verified on the live home route: 307 of 307 [data-spw-gesture-contract] hosts match the contact rule while the progression sheet is not loaded.`
+  ~#fixed(2026-09-08, tuner): `html[data-spw-interaction-tuner="calm"] .frame-card:active set transform:none. calm is the site default (site-settings-profiles.js), so every default visitor on a touch device lost card press feedback with nothing in its place. The tuner now attenuates by its own scale (0.82) instead of switching the press off.`
+  rule: "A tuner attenuates a sensation. It does not delete one."
+}
+
+^"grounded_reading"{
+  ~#note: "The negative pole. Everything else in the ladder is a way of saying yes."
+  attr: `data-spw-charge="grounded" — an existing charge-cycle.spw phase, not a new family`
+  writer: `kernel/dom-contracts.js#groundInteraction`
+  reason_channel: `data-spw-runtime-mutation-reason, so "why did nothing happen" is inspectable where every other runtime write already explains itself`
+  sites: #[
+    `brace-gestures.js — a coarse tap that armed, dragged and expanded nothing`,
+    `haptics.js — the click swallowed behind a hold-capture`
+  ][reg=set]
+  paint: `outline, not box-shadow. electrostatic-affordances.css is systems; handles, effects and ornament all paint above it, so a box-shadow there rendered as nothing on chips, section handles and cards. Cards resolve theirs in effects/material.css, which already owns outline-color as a state channel.`
+  ~#probed(2026-09-08): `the reward contract's own potential_forms has always said "unavailable arcs read as grounded, with the reason inspectable", charge-cycle.spw has always listed the phase, and charge-field.js has always carried PHASE_INTENSITY.grounded = 0.55 — but nothing ever wrote it as a reading, so an interaction that moved nothing rendered as nothing. A surface with no arc and a surface that is broken looked identical.`
+  boundary_rule: "Event-driven and self-clearing. A host grounded at first paint advertises deadness before anyone touched it — see electrostatic-affordances.spw#do_not_author. Nothing persists and nothing accumulates."
+  ~#open: `Grounding is written on the two silent paths found this pass. The 24 unaudited gesture-contract verbs (gather-search-term, toggle-lens, expand-trail, cycle-nearby, surface-current, open-companion, cycle-variant) still advertise arcs with no engine; grounding gives them somewhere honest to land, but the per-verb census has not been run.`
+  ~#probed(2026-09-16, per-verb census): `Ran the enumerate-touch-record method statically against every authored host. Resolving: gather-search-term (7, topics/search living-term panels: haptics tap inspects, hold gathers), cauldron-capture (3 living terms: same haptics pair; the authored tap:prime is really tap:inspect), toggle-lens on the 6 image-study figures (image-interaction swipe → spw:image-swipe → progression discover phase), tap:discover (coordination figure carries data-spw-image-discovery), cycle-nearby (runtime-written by section-handle, which handles it). Silent: the three Settings legend chips (spans; the verbs lived on sub-links inside the cards, never on the chips), the rpg-wednesday scene-bed section (scene-interaction handles lane click only; the figure inside owns the study contract at runtime), double-click:expand-trail on two garden details plus eight living-term titles saying "follow related trail" (no engine; a double tap gathers), and drag:cycle on the math lens card (brace-gestures projects on drag; nothing cycles). Fixed the same pass: chips are button.spw-effect-chip with data-companion-action and the playground script resolves the primary card for them; the other three hosts stop advertising the verb. Open: the audit was static plus one browser pass on Settings; the seven resolving figures were not re-touched on a phone.`
+}
+
+^"discharge_motion"{
+  ~#note: "The ladder says how a terminal arms. Discharge says where the charge goes. Travel is the discharge made visible."
+  claim: `A move that relocates something travels from the thing touched and comes back to it. The motion names the discharge kind (@electrostatic_affordances), so it teaches instead of decorating.`
+  kinds: .{
+    project: `open — the piece leaves its slot and becomes the plate; the card rises beneath it (folio-open)`
+    transfer: `flip — the plate slides toward the neighbor it becomes; ← and → flip too (folio-flip-next | folio-flip-prev)`
+    ground: `close — the card lets go, the piece settles back into its slot, focus returns to that tile (folio-close)`
+    induct: `thread — inductance, kin share momentum: a thread's tiles glide into place and the rest fall away (folio-thread)`
+  }[reg=facet]
+  springs: #[
+    `--spw-spring-contact — damping 0.62, the pop of a released press`,
+    `--spw-spring-travel — damping 0.74, a piece between places`,
+    `--spw-spring-settle — damping 1, text arriving without overshoot`
+  ][reg=set]
+  timing: `--spw-time-travel rides the duration primitives; reduced motion collapses it with them. Béziers stand in where linear() is missing.`
+  host: `design/folios #release-set: @folio_shelf_js names folio-scan and folio-view for each move and releases them when it ends; @folio_shelf_css carries the signatures under :active-view-transition-type()`
+  ~#fixed(2026-09-26, flip nested views): `a flip button sits inside the view it leaves, so a native popovertarget flip nested the neighbor on top: three flips left three views and three 55% backdrops open, and focus fell to body. A flip now replaces the view and focuses the same control in the next one; quick presses chain from the view a pending move is heading to.`
+  ~#fixed(2026-09-26, controls below the fold): `stacked, the view hid Next and Close below its own fold on every laptop and desktop size measured (1280×800 through 1920×1080). From 48rem the piece sits left and its words and controls stand beside it in reading order; the plate grew at every size but the largest.`
+  ~#fixed(2026-09-26, label press): `brace-gestures captured the pointer on #release-set when a press began on a pill's label, so the release and click landed on the frame and the thread radios never checked with a mouse. label joins NATIVE_CONTROL_SELECTOR (kernel/dom-contracts.js): a label is its control's hit area.`
+  rules: #[
+    `Every stage control climbs the chips' ladder with the chips' tokens: proximity inks, contact seats, held fills.`,
+    `Motion only where it names a discharge. No travel on hover.`,
+    `A tap during a move is never eaten: during a transition the browser hits <html> whatever ::view-transition's pointer-events say (Chrome 152), so kernel/view-transition-tap.js finishes the move on that pointerdown and hands the click to the control under the pointer. A quick flip never light-dismisses its view; a quick second lens is never dropped.`,
+    `A scan warms on intent and a move waits one beat for it to decode, so the piece never lands on an empty plate.`,
+    `Reduced motion, capture mode, and engines without view-transition types get the same moves in place.`,
+    `A part carries a view-transition name only while its move runs.`
+  ][reg=set]
+  fixity: `experimental — the folio shelf is the demo. Widen to other popovers, lenses, and route hops only after a browser review of the feel.`
+}
+
 ^"input_families"{
   hover: .{ phase: approach, spend: "pre-state visibility, gesture hints, contract lift" }[reg=facet]
   focus: .{ phase: prime, spend: "operator resonance, variant selection weight" }[reg=facet]
-  tap: .{ phase: "prime|charge per contract", spend: ":active press depth on coarse pointers" }[reg=facet]
+  tap: .{ phase: "prime|charge per contract", spend: ":active press depth on every pointer, not only coarse" }[reg=facet]
   hold: .{ phase: charge, spend: "brace armed/sustained, cauldron prime" }[reg=facet]
   pinch: .{ phase: approach, spend: "font scale preview + palette-depth-strength bump" }[reg=facet]
   swipe: .{ phase: discover, spend: "horizontal scroll rails, vocabulary underline pulse" }[reg=facet]
 }
 
+^"cross_component_hops"{
+  claim: "A hop between components is an interaction arc, not a silent URL change."
+  landmark: `nav.spw-page-landmarks a — hashchange writes discover, aria-current=location, and data-spw-loop-state=activated on the landed room`
+  cauldron: `gather writes charge; inspect writes inspect and jumps to the source; release writes settle`
+  selector: `IN_PAGE_HOP_SELECTOR in interaction-vocabulary.js — landmarks and cauldron provenance links`
+  tap: `phaseFromContractKind(contract, "tap") — tap:travel on landmarks and the section handle becomes discover; toggle stays prime`
+  swipe: `landmark swipe cycles rooms; collapsed handle swipe:cycle is rooms; expanded handle swipe:cycle-nearby is kin. swipe:cycle maps to discover without inheriting tap.`
+  story: `readInteractionStory() joins phase + pulse + liminality + loop + hash + handle-phase. The section handle current-form is the documentation vehicle during the pulse.`
+  rule: "Do not invent a parallel phase attr. Document-level data-spw-interaction-phase plus local loop-state is the hop residue."
+}
+
 ^"contract_layers"{
-  gesture_contract: `data-spw-gesture-contract="tap:inspect hold:prime"` — local affordance grammar
-  interaction_contract: `data-spw-interaction-contract="tap ground navigate"` — link/menu semantics from link-copy.js
-  loop_state: `data-spw-loop-state="preview|activated|resolved"` — sequence progression on navigable handles
+  gesture_contract: `data-spw-gesture-contract="tap:inspect hold:prime" — local affordance grammar`
+  interaction_contract: `data-spw-interaction-contract="tap ground navigate" — link/menu semantics from link-copy.js`
+  loop_state: `data-spw-loop-state="preview|activated|resolved" — sequence progression on navigable handles`
   loop_to_phase: .{ preview: prime, activated: charge, resolved: settle }[reg=facet]
-  image_swipe_event: `spw:image-swipe` — lens cycle discover pulse from image-interaction.js
+  image_swipe_event: `spw:image-swipe — lens cycle discover pulse from image-interaction.js`
   rule: "Gesture contract teaches local verbs; interaction contract teaches navigation consequence; loop state teaches sequence position."
 }
 
@@ -136,15 +303,15 @@
 ^"pulse_beat_tuner"{
   module: @pulse_beat_tuner
   catalog: "pulse-beat-tuner in module-catalog.js — mounts initPulseBeatTuner at boot."
-  beat_attr: `data-spw-beat` — 1..13 baker's-dozen cycle
-  playing_attr: `data-spw-playing` — on|off when rhythm enabled
-  freshness_attr: `data-spw-freshness-pulse` — beat-prime|phase-*|component-lifecycle|settings-tuning
+  beat_attr: `data-spw-beat — 1..13 baker's-dozen cycle`
+  playing_attr: `data-spw-playing — on|off when rhythm enabled`
+  freshness_attr: `data-spw-freshness-pulse — beat-prime|phase-*|component-lifecycle|settings-tuning`
   prime_beats: #[1, 5, 9, 13][reg=set]
-  event: `spw:freshness-pulse` — bus echo for discovery/reward surfaces
+  event: `spw:freshness-pulse — bus echo for discovery/reward surfaces`
   settings_writer: "site-settings-engine.js derives pulseDurationMs, beatIntervalMs, freshnessWeight from interactionTuner profile."
   css_spend: @css_progression#pulse-beat-tuner
   disable_when: #[`data-spw-reduce-motion=on`, `data-spw-animation-throttling=heavy`, `data-spw-freshness-weight<0.2`][reg=set]
-  palette_treats: @palette_treat_discovery — listens to freshness-pulse and discovery; spends @css_palette_treat on probe chips.
+  palette_treats: @palette_treat_discovery  # listens to freshness-pulse and discovery; spends @css_palette_treat on probe chips
 }
 
 ^"feature_field_guide"{
@@ -208,6 +375,7 @@
 
 validation: #[
   `Every interactive affordance resolves per reward_contract: state movement is shown or reachable arcs are revealed; no silent absorption.`
+  `Contact travel is on the electrode; a coarse pointer's disclosure is a glyph hamburger.`
   `Pinch preview sets data-spw-pinch-scaling and bumps approach-phase tokens.`
   `Brace gestures write data-spw-gesture; progression maps armed/charging to charge/prime.`
   `Arc lifecycle writes data-spw-loop-state; progression maps preview/activated/resolved to prime/charge/settle.`

@@ -1,6 +1,7 @@
 import {
   annotateFloatingChromeElement,
-  syncFloatingChromeState,
+  isMobileBottomLane,
+  requestFloatingChromeSync,
   writeRuntimeDatasetValues,
 } from '/public/js/kernel/dom-contracts.js';
 import { bus } from '/public/js/kernel/bus.js';
@@ -11,6 +12,11 @@ import {
   STORAGE_KEYS,
   writeJson,
 } from '/public/js/kernel/storage-utils.js';
+import { readRoom } from '/public/js/semantic/room-signal.js';
+import { saveSiteSettings } from '/public/js/kernel/site-settings.js';
+import { ensureDebugStyles } from '/public/js/kernel/deferred-styles.js';
+import { ECOSYSTEM_JOBS, ecosystemLinks } from '/public/js/kernel/ecosystem-links.js';
+import { readViewportBox } from '/public/js/kernel/viewport.js';
 
 const ROOT_ATTR = 'data-spw-state-inspector-root';
 const PANEL_ID = 'spw-state-inspector-panel';
@@ -20,6 +26,7 @@ const TOGGLES = [
     key: 'debug',
     label: 'Inspect seams',
     datasetKey: 'spwDebugMode',
+    settingKey: 'debugMode',
     on: 'on',
     off: null,
     dimension: 'accessibility inspectability layout',
@@ -36,6 +43,7 @@ const TOGGLES = [
     key: 'metadata',
     label: 'Show tags',
     datasetKey: 'spwShowSemanticMetadata',
+    settingKey: 'showSemanticMetadata',
     on: 'on',
     off: null,
     dimension: 'semantic-density component-tags',
@@ -44,16 +52,27 @@ const TOGGLES = [
     key: 'learning',
     label: 'Learning toasts',
     datasetKey: 'spwFeatureLearning',
-    on: null,
-    off: 'off',
+    on: 'on',
+    off: null,
     dimension: 'feedback discovery learnability',
-    inverted: true,
   },
 ];
 
-function writeSatchelState(root, entries, reason) {
-  if (!(root instanceof HTMLElement)) return;
-  writeRuntimeDatasetValues(root, entries, {
+// Which toggle actually earns its keep depends on the room: a lab/workshop
+// page wants runtime mounts visible; a reading/field-guide page wants
+// learning toasts; an atlas/reference page wants semantic tags. Coarse on
+// purpose — a family-name substring check, not a lookup table to maintain
+// in lockstep with page-template-authoring.spw's full personality set.
+function relevantToggleKeyForFamily(family = '') {
+  if (/lab|workshop|toolbench|studio/.test(family)) return 'mounts';
+  if (/reading|field-guide|topic|glossary/.test(family)) return 'learning';
+  if (/atlas|curriculum|operator|spec/.test(family)) return 'metadata';
+  return '';
+}
+
+function writeSatchelState(satchelEl, entries, reason) {
+  if (!(satchelEl instanceof HTMLElement)) return;
+  writeRuntimeDatasetValues(satchelEl, entries, {
     source: 'state-inspector',
     reason,
   });
@@ -64,16 +83,16 @@ function getToggleState(config) {
   return config.inverted ? value !== config.off : value === config.on;
 }
 
-function syncSatchelMaterial(root, launch, panel) {
+function syncSatchelMaterial(satchelEl, launch, panel) {
   const base = document.documentElement.dataset.spwBaseMetamaterial
     || document.documentElement.dataset.spwMetamaterial
     || 'glass';
 
-  if (root) root.dataset.spwMetamaterial = base;
+  if (satchelEl) satchelEl.dataset.spwMetamaterial = base;
   if (panel) panel.dataset.spwMetamaterial = base;
   if (launch) launch.dataset.spwMetamaterial = base;
 
-  root
+  satchelEl
     ?.querySelectorAll?.('[data-spw-floating-chrome]')
     .forEach((element) => {
       element.dataset.spwMetamaterial = base;
@@ -109,16 +128,16 @@ function readRootRemPx(value, fallbackRem = 0) {
 }
 
 function getViewportBox() {
-  const viewport = window.visualViewport;
+  const viewport = readViewportBox();
   return {
     width: Math.max(1, Math.min(
-      viewport?.width || Number.POSITIVE_INFINITY,
-      window.innerWidth || Number.POSITIVE_INFINITY,
+      viewport.width || Number.POSITIVE_INFINITY,
+      viewport.innerWidth || Number.POSITIVE_INFINITY,
       document.documentElement?.clientWidth || Number.POSITIVE_INFINITY
     )),
     height: Math.max(1, Math.min(
-      viewport?.height || Number.POSITIVE_INFINITY,
-      window.innerHeight || Number.POSITIVE_INFINITY,
+      viewport.height || Number.POSITIVE_INFINITY,
+      viewport.innerHeight || Number.POSITIVE_INFINITY,
       document.documentElement?.clientHeight || Number.POSITIVE_INFINITY
     )),
   };
@@ -183,28 +202,28 @@ function getFloatingChromeBottomReserve() {
 }
 
 function shouldSnapSatchelOnRelease() {
-  return window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
+  return isMobileBottomLane();
 }
 
 function isMobileSatchelViewport() {
-  return window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
+  return isMobileBottomLane();
 }
 
-function clearSatchelInlinePosition(root) {
-  if (!(root instanceof HTMLElement)) return;
-  root.style.position = '';
-  root.style.left = '';
-  root.style.top = '';
-  root.style.right = '';
-  root.style.bottom = '';
-  root.style.transform = '';
-  root.style.inlineSize = '';
-  root.style.maxBlockSize = '';
-  delete root.dataset.spwSatchelRail;
+function clearSatchelInlinePosition(satchelEl) {
+  if (!(satchelEl instanceof HTMLElement)) return;
+  satchelEl.style.position = '';
+  satchelEl.style.left = '';
+  satchelEl.style.top = '';
+  satchelEl.style.right = '';
+  satchelEl.style.bottom = '';
+  satchelEl.style.transform = '';
+  satchelEl.style.inlineSize = '';
+  satchelEl.style.maxBlockSize = '';
+  delete satchelEl.dataset.spwSatchelRail;
 }
 
 function syncInspectorBottomLane(reason = 'state-inspector') {
-  syncFloatingChromeState(document, {
+  requestFloatingChromeSync({
     source: 'state-inspector',
     reason,
   });
@@ -274,12 +293,46 @@ function formatPageStateLabel() {
   return bits.join(' · ');
 }
 
-function syncPageStateAwareness(root) {
-  if (!(root instanceof HTMLElement)) return;
-  const launch = root.querySelector('.spw-state-inspector__launch');
-  const status = root.querySelector('[data-spw-state-inspector-status]');
+function syncSatchelRoom(satchelEl) {
+  if (!(satchelEl instanceof HTMLElement)) return;
+
+  const room = readRoom(satchelEl);
+  if (room.family) satchelEl.dataset.spwRoomFamily = room.family;
+  else delete satchelEl.dataset.spwRoomFamily;
+  if (room.region) satchelEl.dataset.spwRoomRegion = room.region;
+  else delete satchelEl.dataset.spwRoomRegion;
+  if (room.accent) satchelEl.style.setProperty('--spw-room-accent', room.accent);
+  else satchelEl.style.removeProperty('--spw-room-accent');
+
+  const relevantKey = relevantToggleKeyForFamily(room.family);
+  satchelEl.querySelectorAll('[data-spw-state-toggle]').forEach((node) => {
+    const key = node.getAttribute('data-spw-state-toggle');
+    node.dataset.spwRoomRelevant = key && key === relevantKey ? 'true' : 'false';
+  });
+
+  // The region's authored expression is the most specific true statement about
+  // what this part of the page is. Carrying subject/register/payload lets the
+  // satchel say where it is standing in the author's own words rather than
+  // repeating identical chrome on every route. Attributes only — the panel
+  // stays inspectable and CSS can spend them; no generated copy.
+  const expr = room.expression;
+  if (expr?.subject) satchelEl.dataset.spwRoomSubject = expr.subject;
+  else delete satchelEl.dataset.spwRoomSubject;
+  if (expr?.register) satchelEl.dataset.spwRoomRegister = expr.register;
+  else delete satchelEl.dataset.spwRoomRegister;
+  if (expr?.payload?.length) satchelEl.dataset.spwRoomAffords = expr.payload.join(' ');
+  else delete satchelEl.dataset.spwRoomAffords;
+  if (expr?.geometry?.formSignature) satchelEl.dataset.spwRoomForm = expr.geometry.formSignature;
+  else delete satchelEl.dataset.spwRoomForm;
+}
+
+function syncPageStateAwareness(satchelEl) {
+  if (!(satchelEl instanceof HTMLElement)) return;
+  const launch = satchelEl.querySelector('.spw-state-inspector__launch');
+  const status = satchelEl.querySelector('[data-spw-state-inspector-status]');
   const label = formatPageStateLabel();
-  root.dataset.spwPageStateMirror = label;
+  satchelEl.dataset.spwPageStateMirror = label;
+  syncSatchelRoom(satchelEl);
   if (launch instanceof HTMLElement) {
     launch.dataset.spwPageStateMirror = label;
     launch.setAttribute(
@@ -287,7 +340,7 @@ function syncPageStateAwareness(root) {
       `Page state ${label}. Drag to reposition on coarse pointers; double-tap area near edges to snap.`
     );
   }
-  if (status instanceof HTMLElement && root.dataset.spwStateInspector !== 'open') {
+  if (status instanceof HTMLElement && satchelEl.dataset.spwStateInspector !== 'open') {
     status.textContent = label;
   }
 }
@@ -297,8 +350,8 @@ function snapSatchelPosition(launch, left, top) {
     return { left, top };
   }
 
-  const root = launch.closest?.(`[${ROOT_ATTR}]`);
-  if (!(root instanceof HTMLElement)) {
+  const satchelEl = launch.closest?.(`[${ROOT_ATTR}]`);
+  if (!(satchelEl instanceof HTMLElement)) {
     return { left, top };
   }
 
@@ -338,7 +391,7 @@ function snapSatchelPosition(launch, left, top) {
     }
   });
 
-  root.dataset.spwSatchelSnap = nearest.edge;
+  satchelEl.dataset.spwSatchelSnap = nearest.edge;
   return { left: nearest.left, top: nearest.top };
 }
 
@@ -388,19 +441,28 @@ function sanitizeRestoredPosition(left, top, width, height, viewportWidth, viewp
 
 function applyPositionToLaunch(launch, left, top, fallback = false) {
   if (!launch) return;
-  const root = launch.closest?.(`[${ROOT_ATTR}]`);
-  if (!(root instanceof HTMLElement)) return;
+  const satchelEl = launch.closest?.(`[${ROOT_ATTR}]`);
+  if (!(satchelEl instanceof HTMLElement)) return;
 
-  if (root.dataset.spwSatchelAnchor === 'chrome-rail' || root.dataset.spwStateInspector === 'open') {
+  if (satchelEl.dataset.spwSatchelAnchor === 'chrome-rail' || satchelEl.dataset.spwStateInspector === 'open') {
     if (isMobileSatchelViewport()) return;
   }
 
   const { width: vw, height: vh } = getViewportBox();
   const rect = launch.getBoundingClientRect();
-  const rootRect = root.getBoundingClientRect();
+  const rootRect = satchelEl.getBoundingClientRect();
   const w = rect.width || 120;
   const h = rect.height || 36;
-  const rootW = Math.min(rootRect.width || 400, Math.max(1, vw - 16));
+  // The root can never be narrower than the control it holds.
+  //
+  // The right-rail branch below places the root by subtracting rootW, so it
+  // trusts rootW to describe the box the launch button actually occupies.
+  // A collapsed satchel measures a few pixels wide while the button inside it
+  // is still ~120px, and that gap became the offset: at a 1433px viewport the
+  // root landed flush against the right margin and the button ran 106px past
+  // it, leaving a ~13px sliver of "state satchel" to aim at. Taking the wider
+  // of the two keeps the clamp honest whichever way the root is measured.
+  const rootW = Math.min(Math.max(rootRect.width || 400, w), Math.max(1, vw - 16));
 
   const margin = 8;
   const bottomReserve = getFloatingChromeBottomReserve();
@@ -422,14 +484,14 @@ function applyPositionToLaunch(launch, left, top, fallback = false) {
     ? clampedLeft
     : Math.max(margin, Math.min(clampedLeft + w - rootW, vw - rootW - margin));
 
-  root.style.position = 'fixed';
-  root.style.left = `${rootLeft}px`;
-  root.style.top = `${clampedTop}px`;
-  root.style.right = 'auto';
-  root.style.bottom = 'auto';
-  root.style.transform = 'none';
-  root.style.inlineSize = '';
-  root.dataset.spwSatchelRail = rail;
+  satchelEl.style.position = 'fixed';
+  satchelEl.style.left = `${rootLeft}px`;
+  satchelEl.style.top = `${clampedTop}px`;
+  satchelEl.style.right = 'auto';
+  satchelEl.style.bottom = 'auto';
+  satchelEl.style.transform = 'none';
+  satchelEl.style.inlineSize = '';
+  satchelEl.dataset.spwSatchelRail = rail;
 
   launch.style.position = '';
   launch.style.left = '';
@@ -440,35 +502,35 @@ function applyPositionToLaunch(launch, left, top, fallback = false) {
 
   if (fallback) {
     // Mark that we're using a user-dragged or restored position
-    root.dataset.spwSatchelPositioned = 'user';
+    satchelEl.dataset.spwSatchelPositioned = 'user';
     launch.dataset.spwSatchelPositioned = 'user';
   }
 }
 
-function snapLaunchToEdge(root, edge = 'bottom-right') {
-  const launch = root?.querySelector?.('.spw-state-inspector__launch');
-  if (!(root instanceof HTMLElement) || !(launch instanceof HTMLElement)) return;
+function snapLaunchToEdge(satchelEl, edge = 'bottom-right') {
+  const launch = satchelEl?.querySelector?.('.spw-state-inspector__launch');
+  if (!(satchelEl instanceof HTMLElement) || !(launch instanceof HTMLElement)) return;
 
-  delete root.dataset.spwSatchelAnchor;
-  root.dataset.spwSatchelRail = edge.includes('left') ? 'left' : 'right';
+  delete satchelEl.dataset.spwSatchelAnchor;
+  satchelEl.dataset.spwSatchelRail = edge.includes('left') ? 'left' : 'right';
   const position = getSatchelSnapPosition(launch, edge);
   applyPositionToLaunch(launch, position.left, position.top, true);
   const settled = launch.getBoundingClientRect();
   savePosition(settled.left, settled.top);
-  root.dataset.spwSatchelSnap = edge;
-  root.dataset.spwSatchelPositioned = 'user';
+  satchelEl.dataset.spwSatchelSnap = edge;
+  satchelEl.dataset.spwSatchelPositioned = 'user';
   launch.dataset.spwSatchelPositioned = 'user';
 }
 
 function resetLaunchToDefault(launch) {
   if (!launch) return;
-  const root = launch.closest?.(`[${ROOT_ATTR}]`);
-  if (root instanceof HTMLElement) {
-    clearSatchelInlinePosition(root);
-    delete root.dataset.spwSatchelPositioned;
-    delete root.dataset.spwSatchelSnap;
-    delete root.dataset.spwSatchelAnchor;
-    delete root.dataset.spwSatchelRail;
+  const satchelEl = launch.closest?.(`[${ROOT_ATTR}]`);
+  if (satchelEl instanceof HTMLElement) {
+    clearSatchelInlinePosition(satchelEl);
+    delete satchelEl.dataset.spwSatchelPositioned;
+    delete satchelEl.dataset.spwSatchelSnap;
+    delete satchelEl.dataset.spwSatchelAnchor;
+    delete satchelEl.dataset.spwSatchelRail;
   }
   launch.style.position = '';
   launch.style.left = '';
@@ -480,15 +542,15 @@ function resetLaunchToDefault(launch) {
   clearSavedPosition();
 }
 
-function restoreSavedLaunchPosition(root) {
-  if (!(root instanceof HTMLElement)) return false;
-  if (root.dataset.spwSatchelPositioned !== 'user') return false;
+function restoreSavedLaunchPosition(satchelEl) {
+  if (!(satchelEl instanceof HTMLElement)) return false;
+  if (satchelEl.dataset.spwSatchelPositioned !== 'user') return false;
 
-  const launch = root.querySelector('.spw-state-inspector__launch');
+  const launch = satchelEl.querySelector('.spw-state-inspector__launch');
   const saved = loadSavedPosition();
   if (!(launch instanceof HTMLElement) || !saved) return false;
 
-  delete root.dataset.spwSatchelAnchor;
+  delete satchelEl.dataset.spwSatchelAnchor;
   applyPositionToLaunch(launch, saved.left, saved.top, true);
   return true;
 }
@@ -497,14 +559,33 @@ function setToggleState(config, enabled) {
   const value = config.inverted
     ? (enabled ? null : config.off)
     : (enabled ? config.on : config.off);
-  writeRuntimeDatasetValues(document.documentElement, {
-    [config.datasetKey]: value,
+  const bookkeeping = {
     spwStateInspectorChanged: config.key,
     spwStateSerializationDimensions: TOGGLES.map((entry) => entry.dimension).join(' | '),
-  }, {
-    source: 'state-inspector',
-    reason: 'state-toggle',
-  });
+  };
+  if (config.settingKey) {
+    // Seams and tags are settings. The engine owns their root attributes, so
+    // the settings page, presets, and recipes see the same value and a later
+    // settings apply cannot silently undo the satchel. The satchel asks.
+    saveSiteSettings({ [config.settingKey]: enabled ? 'on' : 'off' });
+    writeRuntimeDatasetValues(document.documentElement, bookkeeping, {
+      source: 'state-inspector',
+      reason: 'state-toggle',
+    });
+  } else {
+    writeRuntimeDatasetValues(document.documentElement, {
+      [config.datasetKey]: value,
+      ...bookkeeping,
+    }, {
+      source: 'state-inspector',
+      reason: 'state-toggle',
+    });
+  }
+
+  // Seam overlays live outside the core bundle; fetch them the first time
+  // someone actually inspects. The attribute is already written above, so the
+  // rules apply the moment the sheet lands.
+  if (config.datasetKey === 'spwDebugMode' && enabled) ensureDebugStyles(true);
 }
 
 function snapshotStateDimensions() {
@@ -592,7 +673,7 @@ function emitFeedback(message, action = 'inspect') {
   });
   document.dispatchEvent(new CustomEvent('spw:discovery-reward', {
     detail: {
-      label: 'State satchel',
+      label: 'Satchel',
       title: 'State changed',
       summary: message,
       href: `${window.location.pathname}${window.location.hash || ''}`,
@@ -630,7 +711,7 @@ function syncControls(root) {
 function createToggleButton(config) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'operator-chip spw-state-inspector__toggle';
+  button.className = 'spw-chip spw-state-inspector__toggle';
   button.dataset.spwStateToggle = config.key;
   button.dataset.spwStateDimension = config.dimension;
   button.textContent = config.label;
@@ -638,7 +719,7 @@ function createToggleButton(config) {
 }
 
 function createInspector() {
-  const root = document.createElement('aside');
+  const satchelEl = document.createElement('aside');
   const launch = document.createElement('button');
   const panel = document.createElement('div');
   const title = document.createElement('h2');
@@ -646,33 +727,39 @@ function createInspector() {
   const actions = document.createElement('div');
   const copy = document.createElement('button');
   const copySpw = document.createElement('button');
+  const spwRow = document.createElement('div');
+  const spwLine = document.createElement('code');
+  const pivotLink = document.createElement('a');
+  const buildLink = document.createElement('a');
+  const canvasLink = document.createElement('a');
   const positionActions = document.createElement('div');
   const status = document.createElement('p');
   const close = document.createElement('button');
 
-  root.className = 'spw-state-inspector';
-  root.setAttribute(ROOT_ATTR, '');
-  root.dataset.spwStateInspector = 'closed';
-  root.dataset.spwStateSerialization = 'route runtime accessibility layering interaction';
-  root.dataset.spwChromeIsland = 'state-satchel';
-  root.dataset.spwDismissible = 'panel';
-  annotateFloatingChromeElement(root, {
+  satchelEl.className = 'spw-state-inspector';
+  satchelEl.setAttribute(ROOT_ATTR, '');
+  satchelEl.dataset.spwStateInspector = 'closed';
+  satchelEl.dataset.spwStateSerialization = 'route runtime accessibility layering interaction';
+  satchelEl.dataset.spwDismissible = 'panel';
+  annotateFloatingChromeElement(satchelEl, {
     role: 'state-inspector',
+    island: 'state-satchel',
     tier: 'drawer',
     mutator: 'state-inspector',
     reason: 'state-inspection-controls',
     stylingAxis: 'state-inspector',
   });
-  root.dataset.spwSnap = 'corners';
-  root.dataset.spwChromeFluid = 'springy';
+  satchelEl.dataset.spwSnap = 'corners';
+  satchelEl.dataset.spwChromeFluid = 'springy';
 
-  syncSatchelMaterial(root, launch, panel);
+  syncSatchelMaterial(satchelEl, launch, panel);
 
   launch.type = 'button';
   launch.className = 'spw-state-inspector__launch';
   launch.setAttribute('aria-expanded', 'false');
   launch.setAttribute('aria-controls', PANEL_ID);
-  launch.textContent = 'state satchel';
+  // The satchel is the $ substrate a page rests on; the mark is shown, the name is read.
+  launch.innerHTML = '<span aria-hidden="true">$</span>satchel';
   launch.dataset.spwDragState = 'idle'; // explicit initial state
 
   panel.id = PANEL_ID;
@@ -684,26 +771,45 @@ function createInspector() {
   panel.hidden = true;
 
   title.id = 'spw-state-inspector-title';
-  title.textContent = 'State satchel';
+  title.innerHTML = '<span aria-hidden="true">$</span>satchel';
 
   summary.className = 'spw-state-inspector__summary';
-  summary.textContent = 'Inspect and nudge temporary page state. Changes are announced and visible as data-spw-* attributes. Drag or snap the satchel to a clear rail when it competes with reading.';
+  summary.textContent = 'This page as Spw, then the temporary state it rests on. Changes are announced and visible as data-spw-* attributes. Drag or snap the satchel to a clear rail when it competes with reading.';
 
   actions.className = 'spw-state-inspector__actions';
   TOGGLES.forEach((config) => actions.append(createToggleButton(config)));
 
   copy.type = 'button';
-  copy.className = 'operator-chip';
+  copy.className = 'spw-chip';
   copy.dataset.spwStateInspectorCopy = 'snapshot';
   copy.textContent = 'copy snapshot';
 
   copySpw.type = 'button';
-  copySpw.className = 'operator-chip';
+  copySpw.className = 'spw-chip';
   copySpw.dataset.spwStateInspectorCopy = 'page-spw';
   copySpw.textContent = 'copy page Spw';
 
+  // First offer: the page's own Spw. A visitor rarely arrives holding a line,
+  // so the satchel hands over the one nearest the middle of the screen, ready
+  // to copy, pivot or take apart on spw.quest (floating-chrome-stack FIX.md),
+  // or lay out on factshift.center's canvas; the addresses are ecosystem-links.js's.
+  spwRow.className = 'spw-state-inspector__spw';
+  spwRow.setAttribute('aria-label', "This page's Spw");
+  spwLine.className = 'spw-state-inspector__spw-line';
+  spwLine.dataset.spwStateInspectorLine = '';
+  for (const [link, kind] of [[pivotLink, 'pivot'], [buildLink, 'build'], [canvasLink, 'canvas']]) {
+    link.className = 'spw-chip';
+    link.dataset.spwStateInspectorQuest = kind;
+    link.textContent = ECOSYSTEM_JOBS[kind].label;
+    link.title = ECOSYSTEM_JOBS[kind].title;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.hidden = true;
+  }
+  spwRow.append(spwLine, copySpw, pivotLink, buildLink, canvasLink);
+
   close.type = 'button';
-  close.className = 'operator-chip';
+  close.className = 'spw-chip';
   close.dataset.spwStateInspectorClose = 'true';
   close.textContent = 'close';
 
@@ -713,7 +819,7 @@ function createInspector() {
   ['bottom-left', 'bottom-right'].forEach((edge) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'operator-chip spw-state-inspector__position';
+    button.className = 'spw-chip spw-state-inspector__position';
     button.dataset.spwStateInspectorPosition = edge;
     button.textContent = edge === 'bottom-left' ? 'lower left' : 'lower right';
     positionActions.append(button);
@@ -721,7 +827,7 @@ function createInspector() {
 
   const resetPos = document.createElement('button');
   resetPos.type = 'button';
-  resetPos.className = 'operator-chip spw-state-inspector__reset-pos';
+  resetPos.className = 'spw-chip spw-state-inspector__reset-pos';
   resetPos.dataset.spwStateInspectorResetPosition = 'true';
   resetPos.textContent = 'reset rail';
   positionActions.append(resetPos);
@@ -748,16 +854,16 @@ function createInspector() {
   shareNote.textContent = 'Expand to build a link. Offer to cauldron joins spells/collectibles.';
   shareHost.append(shareKicker, shareNote);
 
-  panel.append(title, summary, actions, shareHost, positionActions, copy, copySpw, close, status);
-  root.append(launch, panel);
-  return root;
+  panel.append(title, summary, spwRow, actions, shareHost, positionActions, copy, close, status);
+  satchelEl.append(launch, panel);
+  return satchelEl;
 }
 
 function ensureSatchelQueryComposer(root) {
   const host = root.querySelector?.('[data-spw-query-composer]');
   if (!(host instanceof HTMLElement) || host.dataset.spwQueryComposerBound === 'true') return;
 
-  import('/public/js/runtime/query-link-composer.js')
+  import('/public/js/runtime/navigation/query-link-composer.js')
     .then((mod) => {
       mod.hydrateQueryComposer?.(host);
       mod.bindQueryComposers?.(root);
@@ -767,19 +873,20 @@ function ensureSatchelQueryComposer(root) {
     });
 }
 
-function setOpen(root, open) {
-  const launch = root.querySelector('.spw-state-inspector__launch');
-  const panel = root.querySelector('.spw-state-inspector__panel');
+function setOpen(satchelEl, open) {
+  const launch = satchelEl.querySelector('.spw-state-inspector__launch');
+  const panel = satchelEl.querySelector('.spw-state-inspector__panel');
   if (!(launch instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) return;
-  root.dataset.spwStateInspector = open ? 'open' : 'closed';
+  satchelEl.dataset.spwStateInspector = open ? 'open' : 'closed';
   launch.setAttribute('aria-expanded', open ? 'true' : 'false');
   panel.hidden = !open;
-  updateStatus(root, open ? 'State satchel opened.' : formatPageStateLabel());
+  updateStatus(satchelEl, open ? 'Satchel opened.' : formatPageStateLabel());
   if (open) {
-    anchorSatchelToChromeRail(root, { open: true });
-    syncControls(root);
-    syncPageStateAwareness(root);
-    ensureSatchelQueryComposer(root);
+    syncPageLine(satchelEl);
+    anchorSatchelToChromeRail(satchelEl, { open: true });
+    syncControls(satchelEl);
+    syncPageStateAwareness(satchelEl);
+    ensureSatchelQueryComposer(satchelEl);
     panel.focus({ preventScroll: true });
     syncInspectorBottomLane('inspector-open');
     return;
@@ -787,26 +894,26 @@ function setOpen(root, open) {
 
   if (isMobileSatchelViewport()) {
     requestAnimationFrame(() => {
-      if (restoreSavedLaunchPosition(root)) {
-        syncPageStateAwareness(root);
+      if (restoreSavedLaunchPosition(satchelEl)) {
+        syncPageStateAwareness(satchelEl);
         syncInspectorBottomLane('inspector-closed-saved');
         return;
       }
-      anchorSatchelToChromeRail(root, { open: false });
-      syncPageStateAwareness(root);
+      anchorSatchelToChromeRail(satchelEl, { open: false });
+      syncPageStateAwareness(satchelEl);
       syncInspectorBottomLane('inspector-closed-mobile');
     });
     return;
   }
 
-  if (restoreSavedLaunchPosition(root)) {
-    syncPageStateAwareness(root);
+  if (restoreSavedLaunchPosition(satchelEl)) {
+    syncPageStateAwareness(satchelEl);
     syncInspectorBottomLane('inspector-closed-saved');
     return;
   }
 
-  delete root.dataset.spwSatchelAnchor;
-  syncPageStateAwareness(root);
+  delete satchelEl.dataset.spwSatchelAnchor;
+  syncPageStateAwareness(satchelEl);
   syncInspectorBottomLane('inspector-closed');
 }
 
@@ -821,6 +928,33 @@ async function copySnapshot(root) {
     updateStatus(root, 'Snapshot ready in console.');
     console.info('[state inspector snapshot]', snapshot);
     emitFeedback('Clipboard unavailable. Snapshot logged to console instead.', 'console');
+  }
+}
+
+/** The expression nearest the middle of the screen, or the first one the page carries. */
+function readPageLine() {
+  const main = document.querySelector('main') || document.body;
+  const probe = document.elementFromPoint?.(innerWidth / 2, innerHeight / 2);
+  const near = probe instanceof Element ? probe.closest('[data-spw-semantic-expression]') : null;
+  const host = near && main.contains(near) ? near : main.querySelector('[data-spw-semantic-expression]');
+  // The host's id names the line where a door has room for a name (ecosystem-links.js).
+  return { line: String(host?.getAttribute('data-spw-semantic-expression') || '').trim(), name: host?.id || '' };
+}
+
+function syncPageLine(root) {
+  const { line, name } = readPageLine();
+  const code = root.querySelector('[data-spw-state-inspector-line]');
+  if (code instanceof HTMLElement) {
+    if (code.textContent !== line) code.textContent = line;
+    code.hidden = !line;
+  }
+  const doors = new Map(ecosystemLinks(line, { jobs: ['pivot', 'build', 'canvas'], name }).map((door) => [door.job, door.href]));
+  for (const link of root.querySelectorAll('[data-spw-state-inspector-quest]')) {
+    if (!(link instanceof HTMLAnchorElement)) continue;
+    const job = link.dataset.spwStateInspectorQuest;
+    const href = job === 'build' && doors.has('pivot') ? '' : (doors.get(job) || '');
+    if (href && link.href !== href) link.href = href;
+    link.hidden = !href;
   }
 }
 
@@ -932,8 +1066,8 @@ const SATCHEL_DRAG_SLOP_PX = 6;
 const SATCHEL_FLING_PROJECTION_MS = 120;
 const SATCHEL_FLING_MAX_PROJECTION_PX = 320;
 
-function bindSatchelDrag(root) {
-  const launch = root.querySelector('.spw-state-inspector__launch');
+function bindSatchelDrag(satchelEl) {
+  const launch = satchelEl.querySelector('.spw-state-inspector__launch');
   if (!launch) return () => {};
 
   let pressed = false;
@@ -953,7 +1087,7 @@ function bindSatchelDrag(root) {
     dragging = true;
     launch.dataset.spwDragState = 'dragging';
     launch.dataset.spwDragging = 'true'; // the click handler reads this to swallow the post-drag click
-    root.dataset.spwDragState = 'dragging'; // explicit state on container for broader styling
+    satchelEl.dataset.spwDragState = 'dragging'; // explicit state on container for broader styling
     // Mind attentional physics during drag (tap/hold/drag are gestures in the field model; drag here is
     // repositioning the satchel "mass" within the attention field). Use data attrs so CSS/inspect
     // (wonder, ornament) can respond; this makes satchel a first-class participant in cognitive physics.
@@ -963,7 +1097,7 @@ function bindSatchelDrag(root) {
 
   const onPointerDown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
-    if (root.dataset.spwStateInspector === 'open') return;
+    if (satchelEl.dataset.spwStateInspector === 'open') return;
 
     pressed = true;
     activePointerId = e.pointerId;
@@ -1030,7 +1164,7 @@ function bindSatchelDrag(root) {
 
     dragging = false;
     launch.dataset.spwDragState = 'idle';
-    delete root.dataset.spwDragState;
+    delete satchelEl.dataset.spwDragState;
     // Clear attentional/gesture markers on release (field model decay; satchel no longer "charged" by the drag gesture).
     delete launch.dataset.spwGesture;
     delete launch.dataset.spwAttention;
@@ -1158,13 +1292,23 @@ export function initStateInspector() {
   // open/inspect reads the current material/attention/wonder state).
   const l = root.querySelector('.spw-state-inspector__launch');
   const p = root.querySelector('#' + PANEL_ID);
-  const reapply = () => syncSatchelMaterial(root, l, p);
+  const reapply = () => {
+    syncSatchelMaterial(root, l, p);
+    // A settings change elsewhere (the settings page, a preset) moves the
+    // seams and tags toggles too; the satchel mirrors, it does not remember.
+    syncControls(root);
+  };
   document.addEventListener('spw:settings:changed', reapply, { passive: true });
   bus?.on?.('settings:changed', reapply);
   const mo = new MutationObserver(reapply);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-spw-base-metamaterial','data-spw-metamaterial','data-spw-attention','data-spw-wonder-state','data-spw-physics-reason','data-spw-high-contrast'] });
 
+  // Summoned from elsewhere (the travel rail's $, a swipe up on the rail): open
+  // where it is, so its launcher need not stay on screen to be reachable.
+  const offSummon = bus?.on?.('state-inspector:summon', () => setOpen(root, true)) || null;
+
   return () => {
+    offSummon?.();
     cleanupBindings();
     cleanupDrag?.();
     document.removeEventListener('spw:page-attention-state', handlePageStateAwareness);
@@ -1184,6 +1328,9 @@ export function initStateInspector() {
   };
 }
 
-export const spwModule = {
-  mount: initStateInspector,
-};
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'state-inspector',
+  mount: () => initStateInspector(),
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

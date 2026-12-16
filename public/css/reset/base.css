@@ -5,32 +5,9 @@
    - Global baseline, interaction resets, flow defaults, and default typography.
    - Own shared reading rhythm, anchor behavior, overflow safety, and semantic
      document flow before route/shell layers specialize the page.
-   Dependency: None (includes hardcoded fallbacks if tokens are missing).
+   Dependency: tokens/core.css owns the flow gaps, focus ring, and selection
+   colors this sheet spends; colors and fonts keep hardcoded fallbacks.
    ========================================================================== */
-
-/* ── 0. Shared Baseline Flow Variables ─────────────────────────────────── */
-
-:root {
-  --site-root-font-size: 100%;
-  --site-line-height: 1.68;
-
-  --flow-gap-2xs: 0.35rem;
-  --flow-gap-xs: 0.55rem;
-  --flow-gap-sm: 0.8rem;
-  --flow-gap-md: 1rem;
-  --flow-gap-lg: 1.4rem;
-  --flow-gap-xl: 2rem;
-  --flow-gap-2xl: 3rem;
-
-  --flow-section-gap: clamp(1.4rem, 3vw, 2.6rem);
-  --flow-stack-gap: clamp(0.9rem, 1.8vw, 1.25rem);
-  --flow-reading-gap: clamp(0.8rem, 1.6vw, 1.1rem);
-
-  --focus-ring-color: var(--teal, #008080);
-  --focus-ring-offset: 3px;
-  --selection-bg: var(--active-op-bg-soft, rgba(0, 128, 128, 0.18));
-  --selection-ink: var(--ink, #161c1d);
-}
 
 /* ── 1. Core Box Model & Interaction Limits ────────────────────────────── */
 
@@ -129,9 +106,9 @@ main > aside {
   min-width: 0;
 }
 
-article,
-section,
-aside {
+article:not([data-spw-floating-chrome="true"]),
+section:not([data-spw-floating-chrome="true"]),
+aside:not([data-spw-floating-chrome="true"]) {
   contain: inline-size style;
 }
 
@@ -186,6 +163,14 @@ main > :where(h1, h2, h3, p, ul, ol, figure):last-child {
   flex-direction: column;
   gap: var(--flow-stack-gap);
   min-width: 0;
+}
+
+/* Infix sigil hosts: zero border floor. handles/operators/sigils-and-chips.css
+   restyles infix borders dashed without a width; a host that authors no width
+   (a lede, a kicker) otherwise resolves `medium` and draws a 3px dashed box.
+   Any width a later layer authors still wins. */
+:where([data-spw-sigil-position="infix"]) {
+  border-width: 0;
 }
 
 /* ── 3. Media & Objects ─────────────────────────────────────────────────── */
@@ -330,11 +315,10 @@ a {
 }
 
 article a,
-.frame-panel a,
+:is(.spw-panel, .frame-panel) a,
 .inline-note a,
-.site-lede a,
-.page-lede a,
-.frame-note a {
+[data-spw-textual-role="lede"] a,
+[data-spw-textual-role="note"] a {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
@@ -344,10 +328,10 @@ article a,
 }
 
 article a:hover,
-.frame-panel a:hover,
+:is(.spw-panel, .frame-panel) a:hover,
 .inline-note a:hover,
-.page-lede a:hover,
-.frame-note a:hover {
+[data-spw-textual-role="lede"] a:hover,
+[data-spw-textual-role="note"] a:hover {
   text-decoration-color: var(--active-op-color, #008080);
   color: var(--active-op-color, #008080);
 }
@@ -465,7 +449,7 @@ code {
 
 ::-webkit-scrollbar-thumb {
   background: rgba(0, 128, 128, 0.22);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -474,17 +458,12 @@ code {
 
 /* ── 10. Website Flow Safety Defaults ──────────────────────────────────── */
 
-/* Prevent flex/grid children from blowing out widths */
+/* Prevent flex/grid children from blowing out widths. The landmark elements
+   already get min-width: 0 in §2; this roster names the component classes. */
 :where(
-  main,
-  article,
-  section,
-  aside,
-  nav,
-  figure,
-  .site-frame,
+  .spw-frame,
   .frame-grid,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .mode-panels,
   .mode-panel,
@@ -500,15 +479,13 @@ code {
 }
 
 /* Common interactive regions should allow vertical scroll gestures */
-:where(main, article, section, aside, .site-frame, .mode-panel, .plan-card) {
-  touch-action: pan-y;
+:where(main, article, section, aside, .spw-frame, .mode-panel, .plan-card) {
+  touch-action: pan-y pinch-zoom;
 }
 
 /* Safer text wrapping for long symbolic strings */
 :where(
-  .frame-sigil,
-  .frame-card-sigil,
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .plan-status,
   .syntax-token,
@@ -516,6 +493,12 @@ code {
   pre
 ) {
   overflow-wrap: anywhere;
+}
+
+:where(.frame-sigil, .frame-card-sigil) {
+  overflow-wrap: normal;
+  white-space: nowrap;
+  min-inline-size: min-content;
 }
 
 /* ── 11. Surface-specific baseline bridges ─────────────────────────────── */

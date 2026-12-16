@@ -8,12 +8,16 @@
    8. Operator / route accent mapping
    ========================================================================== */
 
-:where([data-spw-primary-operator="probe"]) {
+:where([data-spw-primary-operator="probe"], [data-spw-primary-operator="wonder"]) {
   --component-route-accent: var(--op-probe-color, var(--component-accent));
 }
 
 :where([data-spw-primary-operator="action"]) {
   --component-route-accent: var(--op-action-color, var(--component-accent));
+}
+
+:where([data-spw-primary-operator="object"], [data-spw-primary-operator="integration"]) {
+  --component-route-accent: var(--op-object-color, var(--component-accent));
 }
 
 :where([data-spw-primary-operator="merge"]) {
@@ -28,12 +32,16 @@
   --component-route-accent: var(--op-frame-color, var(--component-accent));
 }
 
-:where([data-spw-primary-operator="surface"]) {
+:where([data-spw-primary-operator="surface"], [data-spw-primary-operator="concept-edge"]) {
   --component-route-accent: var(--op-surface-color, var(--component-accent));
 }
 
-:where([data-spw-primary-operator="ref"]) {
+:where([data-spw-primary-operator="ref"], [data-spw-primary-operator="potential"]) {
   --component-route-accent: var(--op-ref-color, var(--component-accent));
+}
+
+:where([data-spw-primary-operator="topic"], [data-spw-primary-operator="concept"]) {
+  --component-route-accent: var(--op-topic-color, var(--component-accent));
 }
 
 :where([data-spw-feature]) {
@@ -41,17 +49,20 @@
   --component-route-accent: var(--component-feature-accent, var(--component-accent));
 }
 
+/* Room for the marker, reserved only where the marker draws (below). */
 :where(
-  [data-spw-component-kind]:not(body):not(main),
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state]:not([data-spw-route-state="none"]) {
+)[data-spw-route-state]:not([data-spw-route-state="none"]):not([data-spw-role]) {
   padding-block-start: calc(var(--component-pad) + 0.82rem);
 }
 
+/* The marker draws only where its ::before is free. On a region with a role,
+   the ornament role edge and the effects grain claim the same ::before in
+   later layers: they blanked the marker's words and stretched its pill
+   into an empty bar across the top of each frame (2026-11-28). */
 :where(
-  [data-spw-component-kind]:not(body):not(main),
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state]:not([data-spw-route-state="none"]):not(.media-focus-card):not(.plan-card)::before,
+)[data-spw-route-state]:not([data-spw-route-state="none"]):not(.media-focus-card):not(.plan-card):not([data-spw-role])::before,
 :where(.media-focus-card, .plan-card)[data-spw-route-state]:not([data-spw-route-state="none"])::after {
   content: attr(data-spw-route-marker);
   position: absolute;
@@ -64,7 +75,7 @@
   padding: 0.08rem 0.42rem;
   overflow: hidden;
   border: 1px solid var(--component-route-marker-line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--component-route-marker-bg);
   color: var(--component-route-marker-text);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -84,7 +95,6 @@
 }
 
 :where(
-  [data-spw-component-kind]:not(body):not(main),
   [data-spw-kind]:not(body):not(main)
 )[data-spw-route-state="branching"] {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--component-route-accent) 12%, transparent),
@@ -92,7 +102,6 @@
 }
 
 :where(
-  [data-spw-component-kind]:not(body):not(main),
   [data-spw-kind]:not(body):not(main)
 )[data-spw-route-state="branching"] :where(.card-sub-links, .frame-operators, [data-spw-slot="actions"]) {
   padding-top: 0.14rem;
@@ -100,7 +109,6 @@
 }
 
 :where(
-  [data-spw-component-kind]:not(body):not(main),
   [data-spw-kind]:not(body):not(main)
 )[data-spw-route-state]:not([data-spw-route-state="none"]):not(.media-focus-card):not(.plan-card):is(:hover, :focus-within)::before,
 :where(.media-focus-card, .plan-card)[data-spw-route-state]:not([data-spw-route-state="none"]):is(:hover, :focus-within)::after {
@@ -120,12 +128,12 @@
   --spw-site-rhythm-tempo: min(var(--spw-site-rhythm-tempo, 1), 0.88);
 }
 
-:where(html[data-spw-page-arrival="settled"]) :where(.site-frame[data-state~="active"]) {
+:where(html[data-spw-page-arrival="settled"]) :where(.spw-frame[data-state~="active"]) {
   --site-frame-seam-color: color-mix(in srgb, var(--component-accent) 28%, transparent);
 }
 
 :where(html[data-spw-page-arrival="settled"]) :where(
-  .operator-chip,
+  .spw-chip,
   .frame-sigil,
   .mode-switch .frame-sigil,
   .spw-nav-toggle,
@@ -144,7 +152,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -164,48 +172,48 @@
 :where(
   html[data-spw-page-arrival]:not([data-spw-page-arrival="settled"]),
   html[data-spw-page-settling="true"]
-) :where(main > .site-frame, main > article > .site-frame) {
+) :where(main > .spw-frame, main > article > .spw-frame) {
   transition:
     opacity var(--component-transition-arrival),
     transform var(--component-transition-arrival);
 }
 
-:where(html[data-spw-page-arrival-step="1"]) :where(main > .site-frame, main > article > .site-frame):not(:target):not(:focus-within) {
+:where(html[data-spw-page-arrival-step="1"]) :where(main > .spw-frame, main > article > .spw-frame):not(:target):not(:focus-within) {
   --frame-arrival-offset: var(--spw-settle-offset-start, 2px);
   --frame-arrival-opacity: var(--spw-settle-opacity-start, 0.96);
 }
 
-:where(html[data-spw-page-arrival-step="2"]) :where(main > .site-frame, main > article > .site-frame):not(:target):not(:focus-within) {
+:where(html[data-spw-page-arrival-step="2"]) :where(main > .spw-frame, main > article > .spw-frame):not(:target):not(:focus-within) {
   --frame-arrival-offset: var(--spw-settle-offset-mid, 1px);
   --frame-arrival-opacity: var(--spw-settle-opacity-mid, 0.985);
 }
 
-:where(html[data-spw-page-arrival-step="3"]) :where(main > .site-frame, main > article > .site-frame):not(:target):not(:focus-within) {
+:where(html[data-spw-page-arrival-step="3"]) :where(main > .spw-frame, main > article > .spw-frame):not(:target):not(:focus-within) {
   --frame-arrival-offset: var(--spw-settle-offset-end, 0.25px);
   --frame-arrival-opacity: var(--spw-settle-opacity-end, 0.995);
 }
 
-:where(html[data-spw-page-settling="true"]) main > :where(.site-frame, article > .site-frame):nth-child(1) {
+:where(html[data-spw-page-settling="true"]) main > :where(.spw-frame, article > .spw-frame):nth-child(1) {
   transition-delay: 0ms;
 }
 
-:where(html[data-spw-page-settling="true"]) main > :where(.site-frame, article > .site-frame):nth-child(2) {
+:where(html[data-spw-page-settling="true"]) main > :where(.spw-frame, article > .spw-frame):nth-child(2) {
   transition-delay: calc(var(--spw-settle-stagger-step, 18ms) * (1 - var(--spw-layout-cascade-hold, 0)));
 }
 
-:where(html[data-spw-page-settling="true"]) main > :where(.site-frame, article > .site-frame):nth-child(3) {
+:where(html[data-spw-page-settling="true"]) main > :where(.spw-frame, article > .spw-frame):nth-child(3) {
   transition-delay: calc(var(--spw-settle-stagger-step, 18ms) * 2 * (1 - var(--spw-layout-cascade-hold, 0)));
 }
 
-:where(html[data-spw-page-settling="true"]) main > :where(.site-frame, article > .site-frame):nth-child(4) {
+:where(html[data-spw-page-settling="true"]) main > :where(.spw-frame, article > .spw-frame):nth-child(4) {
   transition-delay: calc(var(--spw-settle-stagger-step, 18ms) * 3 * (1 - var(--spw-layout-cascade-hold, 0)));
 }
 
-:where(html[data-spw-page-settling="true"]) main > :where(.site-frame, article > .site-frame):nth-child(5) {
+:where(html[data-spw-page-settling="true"]) main > :where(.spw-frame, article > .spw-frame):nth-child(5) {
   transition-delay: calc(var(--spw-settle-stagger-step, 18ms) * 4 * (1 - var(--spw-layout-cascade-hold, 0)));
 }
 
-:where(html[data-spw-page-settling="true"]) main > :where(.site-frame, article > .site-frame):nth-child(6) {
+:where(html[data-spw-page-settling="true"]) main > :where(.spw-frame, article > .spw-frame):nth-child(6) {
   transition-delay: calc(var(--spw-settle-stagger-step, 18ms) * 5 * (1 - var(--spw-layout-cascade-hold, 0)));
 }
 
@@ -267,7 +275,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -291,7 +299,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -315,7 +323,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -342,7 +350,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -417,7 +425,7 @@
 
 :where(
   [data-spw-arc],
-  .operator-chip,
+  .spw-chip,
   .frame-sigil,
   .spw-nav-toggle,
   .site-header nav a,

@@ -9,6 +9,7 @@ import {
   getOperatorDefinition,
   getOperatorGeometry,
 } from '/public/js/kernel/shared.js';
+import { resolveOwnerDocument } from '/public/js/kernel/browser-primitives.js';
 
 const FIGURE_SELECTOR = [
   '.topic-photo-card',
@@ -33,6 +34,7 @@ const LENS_VIEW_LABELS = Object.freeze({
   action: 'Action',
 });
 
+// Workbench relation: extension. Image lenses read as sigils. route maps to < here, while the kernel resolves route to > (open).
 const IMAGE_LENS_SEMANTICS = Object.freeze({
   probe: {
     sigil: '?',
@@ -104,7 +106,7 @@ const IMAGE_LENS_SEMANTICS = Object.freeze({
 
 const STATE_LABELS = Object.freeze({
   idle: '',
-  primed: 'Focused',
+  primed: 'swipe to change view · hold to inspect',
   inspecting: 'inspecting',
   lensed: 'view shifted',
   discovered: 'discovered',
@@ -300,7 +302,10 @@ function syncStateReadout(figure) {
   const state = figure.dataset.spwImageInteractionState || 'idle';
   const lens = figure.dataset.spwImageLensActive || '';
   const readout = ensureStateReadout(figure);
-  const label = STATE_LABELS[state] || '';
+  const viewLabel = lens ? `${LENS_VIEW_LABELS[lens] || lens} view` : '';
+  const label = state === 'lensed' && viewLabel
+    ? viewLabel
+    : (STATE_LABELS[state] || '');
 
   readout.textContent = label;
   readout.dataset.spwEffectStateValue = state;
@@ -354,3 +359,13 @@ export function initEffectInterpretation(root = document) {
     observer?.disconnect();
   };
 }
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'effect-interpretation',
+  mount: (ctx, root) => initEffectInterpretation(resolveOwnerDocument(ctx, root)),
+  describes: 'effect[interpretation]{lens|cues|state} visual legend',
+  timingArc: 'visible-media',
+  effectScope: ['local-dom', 'element-state'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

@@ -4,46 +4,70 @@
    Interaction phase tokens and microinteraction pulses for progressive states.
    ========================================================================== */
 
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+
+@layer systems {
+
 :root {
+  /* Phase tuning resolves from an enhancement level and a density gain so the
+     density branches modulate the level instead of reading themselves. */
+  --spw-interaction-phase-level: 1;
+  --spw-interaction-phase-density-gain: 1;
+  --spw-interaction-phase-tuning: calc(
+    var(--spw-interaction-phase-level) * var(--spw-interaction-phase-density-gain)
+  );
+  --spw-microinteraction-pulse-scale: 1;
+  --spw-microinteraction-pulse-duration: 280ms;
+  --spw-microinteraction-pulse-intensity: 1;
+  /* Selection arcs share the micro pulse quantum (settings may overwrite). */
+  --spw-layout-selection-duration: var(--spw-microinteraction-pulse-duration, 280ms);
+  --spw-variant-selection-duration: var(--spw-microinteraction-pulse-duration, 280ms);
+}
+
+html[data-spw-enhancement-level="minimal"] {
+  --spw-interaction-phase-level: 0.72;
+  --spw-hover-scale: 1;
+  --spw-armed-scale: 1.004;
+  --spw-burst-scale: 1.006;
+}
+
+html[data-spw-enhancement-level="rich"], html[data-spw-enhancement-level="theatrical"] {
+  --spw-interaction-phase-level: 1.14;
+  --spw-hover-scale: 1;
+  --spw-armed-scale: 1.016;
+  --spw-burst-scale: 1.02;
+}
+
+html[data-spw-semantic-density="minimal"] {
+  --spw-microinteraction-pulse-scale: 1;
+  --spw-interaction-phase-density-gain: 0.86;
+}
+
+html[data-spw-semantic-density="rich"] {
+  --spw-interaction-phase-density-gain: 1.08;
+}
+
+:where(html:not([data-spw-interaction-phase]), html[data-spw-interaction-phase="idle"]) {
   --spw-interaction-phase-weight: 0;
-  --spw-microinteraction-pulse-scale: 1;
-  --spw-interaction-phase-tuning: 1;
-}
-
-:where(html[data-spw-enhancement-level="minimal"]) {
-  --spw-interaction-phase-tuning: 0.72;
-}
-
-:where(html[data-spw-enhancement-level="rich"]) {
-  --spw-interaction-phase-tuning: 1.14;
-}
-
-:where(html[data-spw-semantic-density="minimal"]) {
-  --spw-microinteraction-pulse-scale: 1;
-  --spw-interaction-phase-tuning: calc(var(--spw-interaction-phase-tuning, 1) * 0.86);
-}
-
-:where(html[data-spw-semantic-density="rich"]) {
-  --spw-interaction-phase-tuning: calc(var(--spw-interaction-phase-tuning, 1) * 1.08);
 }
 
 :where(html[data-spw-interaction-phase="approach"]) {
-  --spw-interaction-phase-weight: calc(0.28 * var(--spw-interaction-phase-tuning, 1));
+  --spw-interaction-phase-weight: calc(0.28 * var(--spw-interaction-phase-tuning, 1) * var(--spw-enhancement-factor, 1));
   --spw-pre-state-visibility: max(var(--spw-pre-state-visibility, 0.5), 0.62);
 }
 
 :where(html[data-spw-interaction-phase="prime"]) {
-  --spw-interaction-phase-weight: calc(0.46 * var(--spw-interaction-phase-tuning, 1));
+  --spw-interaction-phase-weight: calc(0.46 * var(--spw-interaction-phase-tuning, 1) * var(--spw-enhancement-factor, 1));
   --spw-variant-selection-weight: max(var(--spw-variant-selection-weight, 0), 0.34);
 }
 
 :where(html[data-spw-interaction-phase="charge"]) {
-  --spw-interaction-phase-weight: calc(0.58 * var(--spw-interaction-phase-tuning, 1));
+  --spw-interaction-phase-weight: calc(0.58 * var(--spw-interaction-phase-tuning, 1) * var(--spw-enhancement-factor, 1));
   --spw-ecology-twinkle: max(var(--spw-ecology-twinkle, 0), 0.42);
 }
 
 :where(html[data-spw-interaction-phase="inspect"]) {
-  --spw-interaction-phase-weight: calc(0.72 * var(--spw-interaction-phase-tuning, 1));
+  --spw-interaction-phase-weight: calc(0.72 * var(--spw-interaction-phase-tuning, 1) * var(--spw-enhancement-factor, 1));
   --spw-color-layer-accent-apparent: color-mix(
     in srgb,
     var(--active-op-color, var(--teal, #008080)) 52%,
@@ -52,17 +76,19 @@
 }
 
 :where(html[data-spw-interaction-phase="discover"]) {
-  --spw-interaction-phase-weight: calc(0.86 * var(--spw-interaction-phase-tuning, 1));
+  --spw-interaction-phase-weight: calc(0.86 * var(--spw-interaction-phase-tuning, 1) * var(--spw-enhancement-factor, 1));
   --spw-salience-weight: max(var(--spw-salience-weight, 0.34), 0.72);
 }
 
 :where(html[data-spw-interaction-phase="settle"]) {
-  --spw-interaction-phase-weight: calc(0.34 * var(--spw-interaction-phase-tuning, 1));
+  --spw-interaction-phase-weight: calc(0.34 * var(--spw-interaction-phase-tuning, 1) * var(--spw-enhancement-factor, 1));
   --spw-ecology-settle-weight: max(var(--spw-ecology-settle-weight, 0), 0.88);
 }
 
-:where(html[data-spw-microinteraction-pulse]) {
-  --spw-microinteraction-pulse-scale: 1.012;
+html[data-spw-microinteraction-pulse] {
+  --spw-microinteraction-pulse-scale: calc(
+    1 + (0.012 * var(--spw-microinteraction-pulse-intensity, 1))
+  );
 }
 
 :where(html[data-spw-microinteraction-pulse] :where(
@@ -71,9 +97,71 @@
   .study-summary
 )) {
   transition:
-    box-shadow 220ms var(--ease-settle, ease),
-    border-color 220ms var(--ease-settle, ease),
-    transform 220ms var(--ease-settle, ease);
+    box-shadow var(--spw-microinteraction-pulse-duration, 280ms) var(--ease-settle, ease),
+    border-color var(--spw-microinteraction-pulse-duration, 280ms) var(--ease-settle, ease),
+    transform var(--spw-microinteraction-pulse-duration, 280ms) var(--ease-settle, ease);
+}
+
+/* Variant selection — weight rise is residue-shaped only while pulse is live. */
+:where([data-spw-variant-selected="true"]) {
+  --spw-variant-selection-weight: 0.72;
+}
+
+:where(html[data-spw-variant-selection-pulse], html[data-spw-variant-selection-weight="raised"]) {
+  --spw-variant-selection-weight: 0.58;
+  --spw-interaction-phase-weight: 0.42;
+}
+
+:where(html[data-spw-layout-selection-pulse]) {
+  --spw-interaction-phase-weight: 0.32;
+}
+
+:where(
+  [data-spw-variant-selected="true"],
+  [data-spw-component-variant-active]
+) {
+  transition:
+    border-color var(--spw-variant-selection-duration, 280ms) var(--ease-settle, ease),
+    box-shadow var(--spw-variant-selection-duration, 280ms) var(--ease-settle, ease),
+    background-color var(--spw-variant-selection-duration, 280ms) var(--ease-settle, ease);
+}
+
+:where(html[data-spw-microinteraction-pulse="discover"] :where(
+  :target,
+  .spw-page-landmarks a[data-spw-loop-state="activated"],
+  .spw-page-landmarks a[aria-current="location"]
+)) {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--landmark-mark, var(--active-op-color, var(--teal, #008080))) 30%, transparent),
+    var(--spw-local-shadow, var(--component-shadow, none));
+}
+
+:where(html[data-spw-microinteraction-pulse="inspect"] :where(
+  .cauldron-ingredient[data-spw-ingredient-inspect="active"],
+  .is-cauldron-jump-target
+)) {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 28%, transparent),
+    var(--spw-local-shadow, var(--component-shadow, none));
+}
+
+:where(html[data-spw-microinteraction-pulse="charge"] :where(
+  [data-spw-cauldron],
+  .cauldron-ingredient.is-cauldron-ingredient-new
+)) {
+  --spw-ecology-twinkle: max(var(--spw-ecology-twinkle, 0), 0.5);
+}
+
+:where(html[data-spw-interaction-phase="charge"] [data-spw-motion="discharge"]),
+:where(html[data-spw-interaction-phase="discover"] [data-spw-motion="discharge"]) {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--op-action-color, #0f6b6b) 28%, transparent),
+    var(--spw-local-shadow, none);
+}
+
+:where(html[data-spw-interaction-phase="inspect"] [data-spw-motion="collapse"]),
+:where(html[data-spw-interaction-phase="prime"] [data-spw-motion="lift"]) {
+  --spw-electrode-ring: max(var(--spw-electrode-ring, 0), 0.45);
 }
 
 :where(html[data-spw-microinteraction-pulse="prime"] :where([data-spw-image-interaction-state="primed"])) {
@@ -91,8 +179,24 @@
   --spw-salience-weight: calc(0.34 + (var(--spw-interaction-phase-weight, 0) * 0.22));
 }
 
-:where(html[data-spw-reduce-motion="on"]) {
+html[data-spw-reduce-motion="on"] {
   --spw-microinteraction-pulse-scale: 1;
+}
+
+:where(html[data-spw-reduce-motion="on"] :where(
+  [data-spw-variant-selected="true"],
+  [data-spw-component-variant-active]
+)) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    [data-spw-variant-selected="true"],
+    [data-spw-component-variant-active]
+  ) {
+    transition: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -164,23 +268,14 @@
   filter: saturate(0.94);
 }
 
-/* Coarse pointer: tap replaces hover affordance */
-@media (hover: none) and (pointer: coarse) {
-  :where(
-    [data-spw-interaction-contract]:active,
-    [data-spw-gesture-contract]:active,
-    .operator-chip:active
-  ) {
-    --spw-interaction-phase-weight: max(var(--spw-interaction-phase-weight, 0), 0.42);
-    transform: scale(0.992);
-  }
-
-  :where([data-spw-gesture-contract]:active) {
-    box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, var(--active-op-color) 24%, transparent),
-      0 0 0 3px color-mix(in srgb, var(--active-op-color) 8%, transparent);
-  }
-}
+/* Contact moved to components/gesture-anatomy.css.
+   This sheet is injected at runtime by a VISIBLE module (kernel/deferred-styles
+   ensureInteractionProgressionStyles), which is right for everything keyed on
+   data-spw-interaction-phase — those rules genuinely need the module that writes
+   the attribute. It was wrong for the :active press rules that used to live
+   here: they are pure CSS, depend on no phase, and made the elements that
+   advertise a gesture contract the last ones on the page to acknowledge a tap.
+   Press feedback should not wait on a module it does not use. */
 
 /* Scroll-rail swipe discoverability */
 :where([data-spw-scroll-rail], .spw-visual-link-board__grid, .frame-grid--media) {
@@ -204,50 +299,64 @@
    Pulse-beat tuner: settings-driven freshness + baker's-dozen beat cycle
    -------------------------------------------------------------------------- */
 
-:where(html[data-spw-playing="on"]) {
+/* Beats are scoped to the elements that spend them. data-spw-beat and
+   data-spw-freshness-pulse change on <html> every beat; a custom property set
+   on the root there re-resolves style for the whole tree (~200ms against
+   core.css), while a descendant rule touches only its consumers.
+   audit:css-custom-properties rejects root-subject rules keyed on these
+   periodic attributes.
+
+   Consumers: twinkle keyframes and settle stagger (geometry-projection.css) on
+   chips, tokens, operators, and interaction contracts; readiness rings
+   (runtime-states.css) on modules and image rewards. */
+:where(html[data-spw-playing="on"]) :where(
+  .spw-chip, .syntax-token, [data-spw-operator], [data-spw-interaction-contract],
+  [data-spw-module], [data-spw-image-reward], [data-spw-image-discovery]
+) {
   --spw-ecology-beat-align: calc(0.18 + (var(--spw-freshness-weight, 0.62) * 0.42));
 }
 
-:where(html[data-spw-playing="on"][data-spw-beat="1"]) {
+:where(html[data-spw-playing="on"][data-spw-beat-prime="1"]) :where(
+  .spw-chip, .syntax-token, [data-spw-operator], [data-spw-interaction-contract],
+  [data-spw-module], [data-spw-image-reward], [data-spw-image-discovery]
+) {
   --spw-ecology-beat-align: calc(0.34 + (var(--spw-freshness-weight, 0.62) * 0.48));
 }
 
-:where(html[data-spw-playing="on"][data-spw-beat="5"]),
-:where(html[data-spw-playing="on"][data-spw-beat="9"]),
-:where(html[data-spw-playing="on"][data-spw-beat="13"]) {
+:where(
+  html[data-spw-playing="on"][data-spw-beat-prime="5"],
+  html[data-spw-playing="on"][data-spw-beat-prime="9"],
+  html[data-spw-playing="on"][data-spw-beat-prime="13"]
+) :where(
+  .spw-chip, .syntax-token, [data-spw-operator], [data-spw-interaction-contract],
+  [data-spw-module], [data-spw-image-reward], [data-spw-image-discovery]
+) {
   --spw-ecology-beat-align: calc(0.52 + (var(--spw-freshness-weight, 0.62) * 0.38));
-  --spw-ecology-twinkle: max(var(--spw-ecology-twinkle, 0), calc(0.22 * var(--spw-freshness-weight, 0.62)));
+  --spw-ecology-twinkle: calc(0.22 * var(--spw-freshness-weight, 0.62));
 }
 
-:where(html[data-spw-freshness-pulse]) {
-  --spw-microinteraction-pulse-scale: calc(1 + (0.018 * var(--spw-microinteraction-pulse-intensity, 1) * var(--spw-freshness-weight, 0.62)));
-  --spw-ecology-twinkle: max(var(--spw-ecology-twinkle, 0), calc(0.34 * var(--spw-freshness-weight, 0.62)));
-  transition:
-    --spw-microinteraction-pulse-scale var(--spw-microinteraction-pulse-duration, 280ms) var(--ease-settle, ease),
-    --spw-ecology-twinkle var(--spw-microinteraction-pulse-duration, 280ms) var(--ease-settle, ease);
+/* substrate-ecology.css reads the beat on the root while the page settles.
+   That window is bounded by loading-ecology, so the root write stays there. */
+:where(html[data-spw-loading-ecology-phase="settling"][data-spw-playing="on"]) {
+  --spw-ecology-beat-align: calc(0.18 + (var(--spw-freshness-weight, 0.62) * 0.42));
 }
 
-:where(html[data-spw-freshness-pulse="beat-prime"]) {
-  --spw-salience-weight: max(var(--spw-salience-weight, 0.34), calc(0.48 + (var(--spw-freshness-weight, 0.62) * 0.22)));
+:where(html[data-spw-freshness-pulse]) :where(
+  .spw-chip, .syntax-token, [data-spw-operator], [data-spw-interaction-contract],
+  [data-spw-module], [data-spw-image-reward], [data-spw-image-discovery]
+) {
+  --spw-ecology-twinkle: calc(0.34 * var(--spw-freshness-weight, 0.62));
 }
 
-:where(html[data-spw-freshness-pulse^="phase-"]) {
-  --spw-interaction-phase-weight: max(
-    var(--spw-interaction-phase-weight, 0),
-    calc(0.28 + (var(--spw-freshness-weight, 0.62) * 0.24))
-  );
-}
-
-:where(html[data-spw-freshness-pulse="component-lifecycle"]) {
-  --spw-interaction-loop-preview: 1;
-}
-
-:where(html[data-spw-freshness-pulse="settings-tuning"]) {
-  --spw-site-rhythm-density: max(var(--spw-site-rhythm-density, 0.5), calc(0.62 + (var(--spw-freshness-weight, 0.62) * 0.28)));
-}
+/* Removed root writes, each inert or harmful:
+   --spw-microinteraction-pulse-scale, salience weight, and loop preview had no
+   reader of the root value; `--x: max(var(--x), …)` on one element is a cycle,
+   so the phase-pulse rule reset --spw-interaction-phase-weight to 0 exactly when
+   a phase pulsed, and the settings-tuning rule reset rhythm density to its
+   initial value. The rhythm ornament now reads the tuning pulse locally. */
 
 :where(html[data-spw-freshness-pulse] :where(
-  .operator-chip,
+  .spw-chip,
   [data-spw-operator],
   [data-spw-interaction-contract],
   [data-spw-gesture-contract],
@@ -260,7 +369,7 @@
     transform var(--spw-microinteraction-pulse-duration, 280ms) var(--ease-settle, ease);
 }
 
-:where(html[data-spw-freshness-pulse="beat-prime"] :where(.operator-chip, [data-spw-operator])) {
+:where(html[data-spw-freshness-pulse="beat-prime"] :where(.spw-chip, [data-spw-operator])) {
   box-shadow:
     var(--spw-local-shadow, none),
     0 0 0 1px color-mix(in srgb, var(--spw-operator-color, var(--active-op-color)) calc(14% + (var(--spw-freshness-weight, 0.62) * 10%)), transparent);
@@ -270,8 +379,15 @@
   transform: scale(calc(1 + (0.06 * var(--spw-freshness-weight, 0.62))));
 }
 
-:where(html[data-spw-reduce-motion="on"][data-spw-playing="on"]),
-:where(html[data-spw-reduce-motion="on"][data-spw-freshness-pulse]) {
+:where(html[data-spw-reduce-motion="on"]) :where(
+  .spw-chip, .syntax-token, [data-spw-operator], [data-spw-interaction-contract],
+  [data-spw-module], [data-spw-image-reward], [data-spw-image-discovery]
+) {
   --spw-ecology-beat-align: 0;
   --spw-ecology-twinkle: 0;
+}
+
+:where(html[data-spw-reduce-motion="on"][data-spw-loading-ecology-phase="settling"]) {
+  --spw-ecology-beat-align: 0;
+}
 }

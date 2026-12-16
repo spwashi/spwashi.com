@@ -6,10 +6,11 @@
 #:audit #!lifecycle #!runtime #!events
 #:operation #!audit
 #:fixity #!tending
+#:layer #!pragmatics
 
 @index: ~"./index.spw"
-@loader: ~"../../../public/js/runtime/module-loader.js"
-@page_state: ~"../../../public/js/runtime/page-state.js"
+@loader: ~"../../../public/js/runtime/orchestration/loader.js"
+@page_state: ~"../../../public/js/runtime/page/page-state.js"
 @site: ~"../../../public/js/site.js"
 @alignment: ~"../alignment-shell-lifecycle-sensitivity-2026-07/index.spw"
 

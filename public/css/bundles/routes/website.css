@@ -13,6 +13,10 @@
    ========================================================================== */
 
 :where(body[data-spw-surface="website"]) {
+  /* Debug / inspection */
+  --spw-debug-layer-owner: "routes";
+  --spw-debug-layer-color: #a67c00;
+
   --website-accent: var(--semantic-accent, color-mix(in srgb, var(--teal, #008080) 76%, var(--amber, #c58b2a) 24%));
   --website-accent-soft: color-mix(in srgb, var(--website-accent) 14%, transparent);
   --website-accent-quiet: color-mix(in srgb, var(--website-accent) 8%, transparent);
@@ -184,7 +188,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   gap: clamp(1rem, 2.2vw, 1.5rem);
 }
 
-:where(body[data-spw-surface="website"] article > .site-frame) {
+:where(body[data-spw-surface="website"] article > .spw-frame) {
   position: relative;
   overflow: clip;
   border-color: var(--website-line);
@@ -192,12 +196,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   box-shadow: var(--website-shadow);
 }
 
-:where(body[data-spw-surface="website"] article > .site-frame:hover) {
+:where(body[data-spw-surface="website"] article > .spw-frame:hover) {
   box-shadow: var(--website-shadow-active);
 }
 
 /* subtle topographic wash */
-:where(body[data-spw-surface="website"] article > .site-frame)::before {
+:where(body[data-spw-surface="website"] article > .spw-frame)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -256,40 +260,40 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    3. Section identity by category family
    ========================================================================== */
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="nook"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="nook"]) {
   --family-accent: color-mix(in srgb, var(--website-accent) 74%, var(--amber, #c58b2a) 26%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="register"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="register"]) {
   --family-accent: color-mix(in srgb, var(--op-ref-color, #1d57a3) 62%, var(--website-accent) 38%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="portal"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="portal"]) {
   --family-accent: color-mix(in srgb, var(--op-probe-color, #4a2180) 54%, var(--website-accent) 46%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="specimen"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="specimen"]) {
   --family-accent: color-mix(in srgb, var(--op-object-color, #2f5d8d) 56%, var(--website-accent) 44%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="workshop"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="workshop"]) {
   --family-accent: color-mix(in srgb, var(--op-binding-color, #8f401f) 58%, var(--website-accent) 42%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="theatre"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="theatre"]) {
   --family-accent: color-mix(in srgb, var(--op-surface-color, #178282) 58%, var(--website-accent) 42%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family="archive"]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family="archive"]) {
   --family-accent: color-mix(in srgb, var(--op-meta-color, #324a85) 56%, var(--website-accent) 44%);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family]) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family]) {
   border-left-width: 2px;
   border-left-color: color-mix(in srgb, var(--family-accent, var(--website-accent)) 34%, transparent);
 }
 
-:where(body[data-spw-surface="website"] .site-frame[data-spw-category-family] .frame-heading h2) {
+:where(body[data-spw-surface="website"] .spw-frame[data-spw-category-family] .frame-heading h2) {
   text-wrap: balance;
 }
 
@@ -303,16 +307,16 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
     var(--website-paper);
 }
 
-:where(body[data-spw-surface="website"] #design-details .frame-panel) {
+:where(body[data-spw-surface="website"] #design-details :is(.spw-panel, .frame-panel)) {
   background: var(--website-panel);
 }
 
-:where(body[data-spw-surface="website"] #design-details .frame-panel h3) {
+:where(body[data-spw-surface="website"] #design-details :is(.spw-panel, .frame-panel) h3) {
   position: relative;
   padding-bottom: 0.3rem;
 }
 
-:where(body[data-spw-surface="website"] #design-details .frame-panel h3)::after {
+:where(body[data-spw-surface="website"] #design-details :is(.spw-panel, .frame-panel) h3)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -371,7 +375,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   gap: var(--gap-panel, 0.85rem);
 }
 
-:where(body[data-spw-surface="website"] .feature-ladder .frame-panel) {
+:where(body[data-spw-surface="website"] .feature-ladder :is(.spw-panel, .frame-panel)) {
   background: var(--website-panel);
 }
 
@@ -414,7 +418,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   inset: auto 0.7rem 0.7rem auto;
   width: 0.52rem;
   height: 0.52rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--op-surface-color, #178282) 62%, var(--website-surface-strong) 38%);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--op-surface-color, #178282) 10%, transparent);
   pointer-events: none;
@@ -518,15 +522,30 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    ========================================================================== */
 
 :where(body[data-spw-surface="website"] .frame-operators) {
-  gap: 0.42rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem 0.5rem;
 }
 
-:where(body[data-spw-surface="website"] .operator-chip) {
-  border-color: color-mix(in srgb, var(--website-accent) 18%, transparent);
-  background: var(--website-chip-bg);
+:where(body[data-spw-surface="website"] #website-field-guide [data-spw-textual-role="lede"] .spw-chip) {
+  display: inline-flex;
+  vertical-align: baseline;
+  margin-inline: 0.1em;
 }
 
-:where(body[data-spw-surface="website"] .operator-chip:hover) {
+/* The surface names its chip palette; the chip itself is painted once, in
+   handles/operators/sigils-and-chips.css, from --operator-chip-*-intent. A
+   nearer host (a metamaterial panel) may set the same intents and win by
+   proximity, which a direct background here would have blocked — the route
+   bundle's @layer routes is declared after core's handles and beat it.
+   See .spw/audits/operator-controls-2026-09.spw#findings. */
+:where(body[data-spw-surface="website"]) {
+  --operator-chip-bg-intent: var(--website-chip-bg);
+  --operator-chip-border-intent: color-mix(in srgb, var(--website-accent) 18%, transparent);
+  --operator-chip-hover-bg-intent: var(--website-chip-bg);
+}
+
+:where(body[data-spw-surface="website"] .spw-chip:hover) {
   border-color: color-mix(in srgb, var(--website-accent) 30%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--website-accent) 10%, transparent);
 }
@@ -554,7 +573,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    12. Responsive tuning
    ========================================================================== */
 
-@media (max-width: 860px) {
+@media (max-width: 54rem) {
   :where(body[data-spw-surface="website"] #website-field-guide h1) {
     max-width: 100%;
   }
@@ -565,8 +584,8 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   }
 }
 
-@media (max-width: 640px) {
-  :where(body[data-spw-surface="website"] article > .site-frame) {
+@media (max-width: 40rem) {
+  :where(body[data-spw-surface="website"] article > .spw-frame) {
     box-shadow:
       0 6px 14px rgba(0, 0, 0, 0.05),
       0 1px 4px rgba(0, 0, 0, 0.03);
@@ -583,11 +602,11 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
 
 @media (prefers-reduced-motion: reduce) {
   :where(
-    body[data-spw-surface="website"] article > .site-frame,
+    body[data-spw-surface="website"] article > .spw-frame,
     body[data-spw-surface="website"] .media-card,
     body[data-spw-surface="website"] .media-focus-card,
     body[data-spw-surface="website"] #promptability-register .frame-card,
-    body[data-spw-surface="website"] .operator-chip
+    body[data-spw-surface="website"] .spw-chip
   ) {
     transition: none !important;
     transform: none !important;
@@ -602,7 +621,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    stage geometry: topline rows, hero packing, copy auto-fit.
    ========================================================================== */
 
-:where(body[data-spw-page-role="composition-reference"] #composition-bundles.site-frame) {
+:where(body[data-spw-page-role="composition-reference"] #composition-bundles.spw-frame) {
   /* Keep the default flex stage — do NOT use display:grid here.
      Box-model annotates computed display onto data-spw-composition-flow; grid
      on a stage was activating multi-column auto-fit packing of children. */
@@ -720,14 +739,14 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   align-content: start;
 }
 
-:where(body[data-spw-page-role="composition-reference"] .composition-hero__title > .page-kicker) {
+:where(body[data-spw-page-role="composition-reference"] .composition-hero__title > [data-spw-textual-role="kicker"]) {
   display: inline-flex;
   width: fit-content;
   max-inline-size: 100%;
   min-block-size: 1.7rem;
   margin: 0;
   aspect-ratio: auto;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 :where(body[data-spw-page-role="composition-reference"] #composition-title) {
@@ -773,7 +792,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   width: 100%;
 }
 
-:where(body[data-spw-page-role="composition-reference"] .frame-panel) {
+:where(body[data-spw-page-role="composition-reference"] :is(.spw-panel, .frame-panel)) {
   min-inline-size: 0;
   width: 100%;
 }
@@ -817,6 +836,25 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
       max-inline-size: none;
     }
   }
+}
+
+/* Engineering register numbers: paired meters share a max, the figure stays
+   text, and the weekly table scrolls in its own box. */
+:where(body[data-spw-surface="website"]) {
+  .website-measure { display: grid; gap: 1rem; margin: 0; }
+  .website-measure > div { display: grid; gap: 0.35rem; }
+  .website-measure dt { font-weight: 600; }
+  .website-measure dd { display: grid; grid-template-columns: minmax(6rem, 14rem) minmax(0, 1fr); align-items: center; gap: 0.8rem; margin: 0; }
+  :is(.website-measure, .website-measure-table) { font-variant-numeric: tabular-nums; }
+  .website-measure meter { inline-size: 100%; block-size: 0.8rem; }
+  .website-measure-scroll { overflow-x: auto; }
+  .website-measure-table { inline-size: 100%; border-collapse: collapse; }
+  .website-measure-table caption { text-align: start; padding-block-end: 0.55rem; }
+  .website-measure-table :is(th, td) { padding: 0.3rem 0.6rem 0.3rem 0; text-align: start; white-space: nowrap; border-block-end: 1px solid var(--website-line); }
+  .website-measure-table meter { inline-size: clamp(5rem, 24vw, 12rem); vertical-align: middle; }
+}
+:where(.website-visual-register > :only-child) {
+  max-inline-size: 34rem;
 }
 }
 
@@ -979,7 +1017,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   letter-spacing: 0.01em;
 }
 
-:where(body[data-spw-page-seed^="page_design_"]) .sync-specimen .frame-note {
+:where(body[data-spw-page-seed^="page_design_"]) .sync-specimen [data-spw-textual-role="note"] {
   font-size: 0.72rem;
   line-height: 1.35;
   color: var(--design-surface-ink-mid);
@@ -995,7 +1033,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   border-radius: calc(var(--shape-surface, 10px) - 2px);
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.site-frame) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-frame) {
   position: relative;
   overflow: clip;
   border: 1px solid color-mix(in srgb, var(--design-surface-line) 90%, transparent);
@@ -1008,30 +1046,49 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.site-hero) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where([data-spw-region-role="entry-spine"]) {
   background:
     radial-gradient(circle at 14% 0%, color-mix(in srgb, var(--design-surface-accent) 14%, transparent), transparent 36%),
     linear-gradient(180deg, color-mix(in srgb, var(--design-surface-base-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-panel-strong) 96%, transparent));
 }
 
-:where(body[data-spw-page-seed^="page_design_"]) :where(.site-frame) .frame-grid--dense,
-:where(body[data-spw-page-seed^="page_design_"]) :where(.site-frame) .panel-grid {
+:where(body[data-spw-page-seed^="page_design_"]) :where(.spw-frame) .frame-grid--dense,
+:where(body[data-spw-page-seed^="page_design_"]) :where(.spw-frame) .panel-grid {
   gap: 0.6rem;
 }
 
-:where(body[data-spw-page-seed^="page_design_"]) :where(.site-frame) .frame-panel {
+:where(body[data-spw-page-seed^="page_design_"]) :where(.spw-frame) :is(.spw-panel, .frame-panel) {
   padding: 0.65rem 0.8rem;
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.site-frame h1) {
-  max-inline-size: 18ch;
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-frame h1) {
+  max-inline-size: min(22ch, 100%);
+  text-wrap: balance;
+}
+
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(#design-hub .frame-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(#design-hub .frame-operators) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+}
+
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(#design-hub .frame-operators > .spw-chip) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.frame-operators) {
   gap: 0.5rem 0.55rem;
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.frame-operators > .operator-chip) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.frame-operators > .spw-chip) {
   border-color: color-mix(in srgb, var(--design-surface-accent-strong) 52%, var(--design-surface-line) 48%);
   background:
     linear-gradient(180deg,
@@ -1043,7 +1100,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.frame-operators > .operator-chip:is(:hover, :focus-visible)) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.frame-operators > .spw-chip:is(:hover, :focus-visible)) {
   border-color: color-mix(in srgb, var(--design-surface-accent-strong) 70%, var(--design-surface-line) 30%);
   background:
     linear-gradient(180deg,
@@ -1079,7 +1136,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   color: var(--design-surface-ink-soft);
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__actions .operator-chip) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__actions .spw-chip) {
   border-color: color-mix(in srgb, var(--design-surface-accent) 42%, var(--design-surface-line) 58%);
   background:
     linear-gradient(180deg,
@@ -1088,7 +1145,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   color: var(--design-surface-ink);
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__actions .operator-chip:is(:hover, :focus-visible)) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__actions .spw-chip:is(:hover, :focus-visible)) {
   border-color: color-mix(in srgb, var(--design-surface-accent-strong) 60%, var(--design-surface-line) 40%);
   background:
     linear-gradient(180deg,
@@ -1097,23 +1154,23 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   color: var(--design-surface-ink);
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(article > .site-frame) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(article > .spw-frame) {
   color: var(--design-surface-ink);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(
-  article > .site-frame :is(p, li, figcaption, .frame-note, .spec-kicker, .spec-pill)
+  article > .spw-frame :is(p, li, figcaption, [data-spw-textual-role="note"], .spec-kicker, .spec-pill)
 ) {
   color: var(--design-surface-ink-soft);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(
-  article > .site-frame :is(h1, h2, h3, h4, strong)
+  article > .spw-frame :is(h1, h2, h3, h4, strong)
 ) {
   color: var(--design-surface-ink);
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(article > .site-frame a:not(.operator-chip)) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(article > .spw-frame a:not(.spw-chip)) {
   color: var(--design-surface-link);
 }
 
@@ -1245,7 +1302,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   gap: 0.45rem;
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-material-controls .operator-chip[aria-pressed="true"]) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-material-controls .spw-chip[aria-pressed="true"]) {
   --operator-chip-active-border-intent: color-mix(in srgb, var(--design-surface-accent-strong) 70%, var(--design-surface-line) 30%);
   --operator-chip-active-bg-intent: color-mix(in srgb, var(--design-surface-accent) 16%, var(--design-surface-matte-strong));
   --operator-chip-active-ink-intent: var(--design-surface-ink);
@@ -1525,12 +1582,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   gap: 0.35rem;
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-control-row .operator-chip) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-control-row .spw-chip) {
   min-block-size: 1.82rem;
   font-size: 0.74rem;
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-control-row .operator-chip[aria-pressed="true"]) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-control-row .spw-chip[aria-pressed="true"]) {
   --operator-chip-active-border-intent: color-mix(in srgb, var(--design-ecology-accent) 66%, var(--design-surface-line) 34%);
   --operator-chip-active-bg-intent: color-mix(in srgb, var(--design-ecology-accent) 18%, var(--design-surface-matte-strong));
   --operator-chip-active-shadow-intent:
@@ -1692,7 +1749,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   gap: 0.4rem;
 }
 
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-actions .operator-chip) {
+:where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-actions .spw-chip) {
   min-block-size: 1.85rem;
   border-color: color-mix(in srgb, var(--design-ecology-accent) 24%, var(--design-surface-line) 76%);
   background: color-mix(in srgb, var(--design-ecology-accent) 8%, var(--design-surface-base-strong));
@@ -1714,7 +1771,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   overflow: hidden;
   padding-inline: 0.5rem;
   border: 1px solid color-mix(in srgb, var(--design-ecology-accent) 24%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--design-surface-base-strong) 88%, transparent);
 }
 
@@ -1857,7 +1914,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     0 12px 28px color-mix(in srgb, var(--op-action-color, #008080) 10%, transparent);
   color: var(--ink, currentColor);
   cursor: pointer;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 :where(body[data-spw-page-family="design"]) :where(.spw-interaction-demo:is(:hover, :focus-visible)) {
@@ -1900,7 +1957,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   letter-spacing: 0.03em;
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 40rem) {
   :where(body[data-spw-page-family="design"]) :where(.spw-interaction-demo) {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -2051,7 +2108,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
    palettes hero cards and status for now; the data attr + class can be reused site-wide for
    communicable, premium-feel verification of material/UX changes. */
 :where(body[data-spw-page-seed="page_design_palettes"]) [data-settings-state],
-:where(body[data-spw-page-seed="page_design_palettes"]) .frame-panel[data-spw-component-identity] {
+:where(body[data-spw-page-seed="page_design_palettes"]) :is(.spw-panel, .frame-panel)[data-spw-component-identity] {
   transition:
     box-shadow 260ms var(--ease-mechanical, ease),
     border-color 260ms var(--ease-mechanical, ease),
@@ -2076,7 +2133,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   font-size: 0.75rem;
   opacity: 0.82;
 }
-@media (max-width: 560px) {
+@media (max-width: 35rem) {
   :where(body[data-spw-page-seed="page_design_palettes"]) :where(.spectral-grid) {
     grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
     gap: 0.36rem;
@@ -2178,11 +2235,410 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   gap: 1rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   :where(body[data-spw-page-seed="page_design_folios"]) .folio-lens-switcher .frame-sigil {
     flex: 1 1 calc(50% - 0.35rem);
     min-width: 0;
   }
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe {
+  display: grid;
+  gap: 0.8rem;
+  margin-block-start: 0.4rem;
+  padding: 0.8rem 0;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe legend {
+  padding: 0;
+  margin-block-end: 0.35rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  border: 1px solid var(--folio-probe-edge, color-mix(in srgb, var(--line) 80%, transparent));
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent);
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe label:has(:focus-visible) {
+  outline: 2px solid var(--active-op-color, var(--teal, #008080));
+  outline-offset: 2px;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe label:has(:checked) {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 55%, var(--line));
+  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, var(--surface-strong, #fff));
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--active-op-color, var(--teal, #008080));
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__card {
+  position: relative;
+  min-height: 5.4rem;
+  padding: 0.8rem 0.9rem 0.8rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: var(--shape-small, 0.55rem);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 94%, transparent);
+  transition: box-shadow 280ms ease;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__edge {
+  position: absolute;
+  inset-block: 0.75rem;
+  inset-inline-start: 0;
+  width: 0.28rem;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--op-object-color, #c58b2a);
+  transition: inset-block 280ms ease, width 280ms ease;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="fold"] .folio-probe__open {
+  display: none;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="fold"]:has([value="open"]:checked) .folio-probe__card {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--op-object-color, #c58b2a) 45%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="fold"]:has([value="open"]:checked) .folio-probe__edge {
+  inset-block: 0;
+  width: 0.55rem;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="fold"]:has([value="open"]:checked) .folio-probe__open {
+  display: block;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="fold"]:has([value="open"]:checked) .folio-probe__rest {
+  display: none;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__organism {
+  width: min(100%, 9.5rem);
+  justify-self: center;
+  overflow: visible;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__unit,
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__branches circle {
+  fill: color-mix(in srgb, var(--op-probe-color, #7a5ea7) 16%, transparent);
+  stroke: var(--op-probe-color, #7a5ea7);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms ease, opacity 320ms ease, stroke-dasharray 320ms ease;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__unit--1,
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__unit--2,
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__branches {
+  opacity: 0.22;
+  transform: scale(0.58);
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="growth"]:has([value="branch"]:checked) :is(.folio-probe__unit--1, .folio-probe__unit--2, .folio-probe__branches) {
+  opacity: 1;
+  transform: scale(1);
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="growth"]:has([value="fold"]:checked) :is(.folio-probe__unit--1, .folio-probe__unit--2, .folio-probe__branches) {
+  opacity: 0.88;
+  transform: scale(0.64);
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="growth"]:has([value="stop"]:checked) .folio-probe__unit--2 {
+  opacity: 1;
+  transform: scale(1);
+  stroke-dasharray: 4 3;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="growth"]:has([value="stop"]:checked) .folio-probe__branches {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe__readout {
+  display: none;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="growth"]:has([value="rest"]:checked) .folio-probe__readout[data-growth="rest"],
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="growth"]:has([value="branch"]:checked) .folio-probe__readout[data-growth="branch"],
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="growth"]:has([value="fold"]:checked) .folio-probe__readout[data-growth="fold"],
+:where(body[data-spw-page-seed="page_design_folios"]) .folio-probe[data-folio-probe="growth"]:has([value="stop"]:checked) .folio-probe__readout[data-growth="stop"] {
+  display: block;
+}
+
+:where(body[data-spw-page-seed="page_design_folios"]) #folio-prices .spec-pill {
+  margin-inline-start: 0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(body[data-spw-page-seed="page_design_folios"]) :is(.folio-probe__card, .folio-probe__edge, .folio-probe__unit, .folio-probe__branches, .folio-probe__branches circle) {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Pocket-expression probe on /design/materials/ (2026-12-01)
+   Per-material corners, optics, and chip intents now live in effects/material.css.
+   This block keeps only the static bench's prose-overlap probe and pocket tokens.
+   See .spw/conventions/material-physics.spw#geometry_and_pocket_expressions
+   ========================================================================== */
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="paper"]) {
+  --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 96%, rgba(215, 193, 160, 0.16));
+  --material-pocket-border: color-mix(in oklab, var(--material-line, rgba(14, 18, 20, 0.16)) 82%, rgba(120, 92, 64, 0.18));
+  --material-pocket-shadow: 0 1px 2px color-mix(in oklab, var(--material-ink, #161c1d) 8%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="glass"]) {
+  --material-pocket-bg: linear-gradient(180deg, color-mix(in oklab, var(--material-surface-strong, #fff) 95%, transparent), color-mix(in oklab, var(--material-surface-matte, #f7f4ee) 93%, transparent));
+  --material-pocket-border: color-mix(in oklab, var(--specular-soft, #fff) 55%, var(--material-line, rgba(14, 18, 20, 0.16)));
+  --material-pocket-shadow: inset 0 1px 0 color-mix(in srgb, var(--specular, #fff) 76%, transparent), 0 4px 12px color-mix(in oklab, var(--material-ink, #161c1d) 10%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="matte"]) {
+  --material-pocket-bg: var(--material-surface-matte-strong, #fcf9f3);
+  --material-pocket-border: color-mix(in oklab, var(--material-ink-matte, #161c1d) 24%, transparent);
+  --material-pocket-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte, #161c1d) 10%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="field"]) {
+  --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 90%, var(--active-op-color, var(--teal)) 10%);
+  --material-pocket-border: color-mix(in oklab, var(--active-op-color, var(--teal)) 44%, var(--material-line, rgba(14, 18, 20, 0.14)));
+  --material-pocket-shadow: 0 0 0 1px color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, transparent), 0 4px 14px color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="bioplastic"]) {
+  --material-pocket-bg: color-mix(in oklab, var(--material-surface-matte-strong, #fcf9f3) 90%, var(--material-prime-color, var(--teal)) 10%);
+  --material-pocket-border: color-mix(in oklab, var(--material-prime-color, var(--teal)) 34%, transparent);
+  --material-pocket-shadow: inset 0 0 0 1px color-mix(in srgb, var(--specular, #fff) 48%, transparent), 0 2px 8px color-mix(in oklab, var(--material-prime-color, var(--teal)) 10%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="ledger"]) {
+  --material-pocket-bg: var(--material-surface-matte, #f7f4ee);
+  --material-pocket-border: color-mix(in oklab, var(--material-prime-color, var(--teal)) 36%, var(--material-line, rgba(14, 18, 20, 0.14)));
+  --material-pocket-shadow: none;
+}
+
+/* Pocket expression over reading prose — static bench probe (2026-12-01) */
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe {
+  display: grid;
+  grid-template-rows: auto auto;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px dashed color-mix(in oklab, var(--material-line, currentColor) 70%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__prose {
+  grid-area: 1 / 1 / 3 / 2;
+  margin: 0;
+  padding-block-end: 1.55rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--material-ink-soft, var(--ink-soft));
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__bar {
+  grid-area: 2 / 1 / 3 / 2;
+  align-self: end;
+  z-index: 1;
+  padding: 0.32rem 0.55rem;
+  border: 1px solid var(--material-pocket-border, var(--material-line));
+  border-radius: var(--shape-control, 6px);
+  background: var(--material-pocket-bg, var(--material-surface-matte-strong));
+  box-shadow: var(--material-pocket-shadow, none);
+  color: var(--material-ink-strong, var(--material-ink));
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="ledger"]) .material-pocket-probe__bar {
+  border-inline-width: 0;
+  padding-inline: 0.25rem;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  :where(html:not([data-spw-filters="off"])) :where(body[data-spw-page-seed="page_design_materials"]) :where([data-spw-metamaterial="glass"]) .material-pocket-probe__bar {
+    backdrop-filter: blur(var(--material-blur, 10px)) saturate(1.06);
+    -webkit-backdrop-filter: blur(var(--material-blur, 10px)) saturate(1.06);
+  }
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__expr {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.04rem;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.78rem;
+  font-variant-ligatures: no-contextual;
+  font-variant-numeric: slashed-zero tabular-nums;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__op {
+  color: var(--op-value-color, var(--active-op-color, var(--teal)));
+  font-weight: 700;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__open {
+  color: var(--objective-brace-color, hsl(188 46% 31%));
+  font-weight: 600;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__close {
+  color: var(--subjective-brace-color, hsl(342 38% 35%));
+  font-weight: 600;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__proj {
+  color: var(--op-concept-color, var(--material-ink-soft));
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__slot {
+  display: inline-block;
+  padding: 0 0.24rem;
+  margin-inline: 0.08rem;
+  border: 1px solid var(--operator-chip-border-intent, transparent);
+  border-radius: var(--shape-control, 4px);
+  background: var(--operator-chip-bg-intent, transparent);
+  box-shadow: var(--operator-chip-shadow-intent, none);
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .material-pocket-probe__slot:is(:hover, :focus-visible) {
+  background: var(--operator-chip-hover-bg-intent, var(--operator-chip-bg-intent));
+  outline: 2px solid color-mix(in oklab, var(--active-op-color, var(--teal)) 55%, transparent);
+  outline-offset: 1px;
+}
+
+/* ==========================================================================
+   Lens seats — /design/components/#lens-seats bench (experimental, 2026-09-19)
+   A lens chooses the panel a frame shows. The authored chassis (A) spends a
+   2×2 grid, a label capsule, and a feedback line on four short seats. B is a
+   seat row: one line of chips, the pressed seat carrying its operator color,
+   and the expression the lens owner already writes on the switch shown as
+   its consequence. C is the same row, silent. Scoped to this page until one
+   is approved in a browser; the approved treatment then moves to
+   handles/operators/state-semantics.css as a lens-chrome value.
+   See .agents/plans/state-block-projections/PLAN.md (2026-09-19).
+   ========================================================================== */
+
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-track="row"] {
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  padding: 0.18rem;
+}
+
+/* The panel is a kind host with inline-size containment; as a flex item of
+   the specimen card it could not shrink-to-fit, so it stretches. */
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .spw-panel > .mode-panel {
+  align-self: stretch;
+  inline-size: 100%;
+  margin-block-start: 0.6rem;
+}
+
+/* The design page appends its kind tag inside every kind host; in a row it
+   took a seat. It wraps to its own line here, after the seats. */
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-track="row"] > .spw-component-meta {
+  flex: 1 1 100%;
+  order: 2;
+  justify-content: flex-end;
+}
+
+/* The dot restated what the pressed seat's color already says. */
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-track="row"] > .frame-sigil::after {
+  display: none;
+}
+
+/* The pressed seat carries its operator through the intent seam the
+   handles layer already reads; the chip never reads the bench. The seat
+   color comes from the operator tokens the sigil already resolves to. */
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-track="row"] > .frame-sigil {
+  --spw-lens-seat-color: var(--spw-operator-color, var(--active-op-color, var(--teal, #008080)));
+  --mode-switch-active-bg-intent: color-mix(in oklab, var(--spw-lens-seat-color) 26%, var(--surface-strong, #fff));
+  --mode-switch-active-ink-intent: color-mix(in oklab, var(--ink, #14181b) 80%, var(--spw-lens-seat-color) 20%);
+  flex: 1 1 0;
+  min-inline-size: 0;
+  justify-content: center;
+}
+
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-track="row"] > .frame-sigil[data-spw-operator="ground"] {
+  --spw-lens-seat-color: var(--op-ground-color, var(--op-baseline-color, #6b6b6b));
+}
+
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-track="row"] > .frame-sigil[data-spw-operator="integration"] {
+  --spw-lens-seat-color: var(--op-integration-color, var(--op-object-color, #b8741a));
+}
+
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-track="row"] > .frame-sigil[data-spw-operator="potential"] {
+  --spw-lens-seat-color: var(--op-potential-color, var(--op-ref-color, #1d57a3));
+}
+
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-track="row"] > .frame-sigil[data-spw-operator="perspective"] {
+  --spw-lens-seat-color: var(--op-perspective-color, var(--op-action-color, #8a3b8f));
+}
+
+/* B: the seat expression the runtime writes on the switch is its consequence. */
+:where(body[data-spw-page-seed="page_design_components"]) #lens-seats .mode-switch[data-spw-lens-chrome~="seat"]::after {
+  content: attr(data-spw-semantic-expression);
+  display: block;
+  flex: 1 1 100%;
+  min-inline-size: 0;
+  max-inline-size: none;
+  overflow: visible;
+  padding: 0.12rem 0.36rem 0.06rem;
+  border-radius: 0;
+  color: color-mix(in srgb, var(--ink-muted, rgba(14, 18, 20, 0.64)) 72%, var(--spw-lens-cascade-color) 28%);
+  font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-transform: none;
+  white-space: normal;
 }
 }
 
@@ -2485,7 +2941,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 
 [data-spw-page-family="experiment-lab"] .design-css-annotation {
   padding-inline-start: 1rem;
-  border-inline-start: var(--boundary-rail-width-strong) solid color-mix(in srgb, var(--active-op-color) 42%, transparent);
+  border-inline-start: var(--boundary-rail-width-strong, var(--line-heavy, 3px)) solid color-mix(in srgb, var(--active-op-color) 42%, transparent);
 }
 
 [data-spw-page-family="experiment-lab"] .design-literary-grid {
@@ -2518,7 +2974,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 }
 
 [data-spw-page-family="experiment-lab"] .design-literary-card--stanza {
-  border-inline-start: var(--boundary-rail-width-strong) solid color-mix(in srgb, var(--op-ref-color) 38%, transparent);
+  border-inline-start: var(--boundary-rail-width-strong, var(--line-heavy, 3px)) solid color-mix(in srgb, var(--op-ref-color) 38%, transparent);
 }
 
 [data-spw-page-family="experiment-lab"] .design-literary-stanza {
@@ -2648,7 +3104,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
-[data-design-selector-scope="region"] .design-rule-stage :where(.design-rule-specimen, .design-rule-readout, .operator-chip, .spec-pill) {
+[data-design-selector-scope="region"] .design-rule-stage :where(.design-rule-specimen, .design-rule-readout, .spw-chip, .spec-pill) {
   outline: 1px dashed color-mix(in srgb, var(--design-rule-accent) 46%, transparent);
   outline-offset: 0.18rem;
 }
@@ -3058,7 +3514,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   min-height: 2rem;
   padding: 0.35rem 0.6rem;
   border: 1px solid color-mix(in srgb, var(--review-rail-line) 86%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.88)) 94%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-size: 0.82rem;
@@ -3111,7 +3567,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 
 :where(.review-constellation__link):is(:hover, :focus-visible) .review-constellation__node,
 :where(.review-constellation__link[data-review-active="true"]) .review-constellation__node {
-  transform: translateY(-1px) scale(1.06);
+  transform: translateY(var(--spw-control-hover-lift, -1px)) scale(var(--spw-hover-scale, 1.006));
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--review-rail-accent) 20%, transparent));
 }
 
@@ -3125,9 +3581,154 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   color: color-mix(in srgb, var(--review-rail-accent) 76%, var(--ink, rgba(14, 18, 20, 0.92)));
 }
 
-@media (max-width: 760px) {
+@media (max-width: 48rem) {
   :where(.spw-review-rail) {
     padding: 0.9rem;
   }
+}
+}
+
+/* /public/css/effects/enhancements.css */
+@layer routes {
+/* ==========================================================================
+ * enhancements.css
+ * --------------------------------------------------------------------------
+ * Progressive enhancement layer.
+ *
+ * These selectors make planned features easier to read, but they do not own
+ * route structure. Removing this file should leave the pages navigable.
+ * Integrated with Spw semantic tokens, surface depths, and motion grammar.
+ * ========================================================================== */
+
+:where(.feature-map, .feature-ladder, .motif-grid, .capture-preset-grid) {
+    display: grid;
+    gap: var(--space-md, 1rem);
+}
+
+:where(.feature-map) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:where(.feature-map--asymmetric) {
+    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 0.9fr));
+}
+
+:where(.feature-card--primary) {
+    grid-row: span 2;
+    background: var(--surface, rgba(255, 255, 255, 0.68));
+    box-shadow: var(--shadow-sm, 0 2px 6px rgba(0, 0, 0, 0.05));
+    border-radius: var(--shape-surface, 10px);
+}
+
+:where(.feature-ladder) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+:where(.feature-ladder :is(.spw-panel, .frame-panel)) {
+    min-height: auto;
+}
+
+:where(.motif-grid) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:where(.motif-card, .capture-preset) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs, 0.5rem);
+    padding: var(--inset-component, 1rem);
+    border: 1px solid var(--line, rgba(14, 18, 20, 0.14));
+    border-radius: var(--shape-component, 8px);
+    background: var(--surface, rgba(255, 255, 255, 0.68));
+    box-shadow: var(--card-shadow, 0 1px 3px rgba(0, 0, 0, 0.05));
+    overflow: hidden;
+    transition:
+        transform var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+        box-shadow var(--duration-base, 220ms) var(--ease-settle, ease),
+        border-color var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+        background-color var(--duration-base, 220ms) var(--ease-paper, ease);
+}
+
+:where(.motif-card:hover, .capture-preset:hover,
+       .motif-card:focus-within, .capture-preset:focus-within) {
+    transform: translateY(var(--spw-control-hover-lift, -1px));
+    box-shadow: var(--card-shadow-hover, 0 4px 14px rgba(0, 0, 0, 0.07));
+    border-color: var(--card-border-hover, rgba(0, 128, 128, 0.28));
+    background: var(--surface-strong, rgba(255, 255, 255, 0.88));
+}
+
+:where(.motif-card::before, .capture-preset::before) {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0.28rem;
+    background: var(--active-op-color, #008080);
+    opacity: 0.5;
+    transition:
+        width var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+        opacity var(--duration-fast, 140ms) var(--ease-mechanical, ease);
+}
+
+:where(.motif-card:hover::before, .capture-preset:hover::before,
+       .motif-card:focus-within::before, .capture-preset:focus-within::before) {
+    width: 0.35rem;
+    opacity: 0.85;
+}
+
+:where(.motif-card > *, .capture-preset > *) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Operator Tints for Motif Cards */
+:where(.motif-card--operator::before)     { background: var(--op-probe-color, #4a2180); }
+:where(.motif-card--land::before)         { background: var(--op-ref-color, #1d57a3); }
+:where(.motif-card--constellation::before){ background: var(--op-stream-color, #208259); }
+:where(.motif-card--archive::before)      { background: var(--op-binding-color, #8f401f); }
+
+:where(.capture-preset-grid) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:where(.capture-preset) {
+    min-height: 9.5rem;
+    justify-content: flex-end;
+}
+
+:where(.capture-preset--portrait) { aspect-ratio: 4 / 5; }
+:where(.capture-preset--square)   { aspect-ratio: 1 / 1; }
+:where(.capture-preset--wide)     { aspect-ratio: 16 / 10; }
+:where(.capture-preset--tall)     { aspect-ratio: 9 / 13; }
+
+/* ==========================================================================
+ * Responsive Breakpoints
+ * ========================================================================== */
+
+@media (max-width: 54rem) {
+    :where(.feature-map, .feature-map--asymmetric, .feature-ladder, .motif-grid, .capture-preset-grid) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    :where(.feature-card--primary) {
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 40rem) {
+    :where(.feature-map, .feature-map--asymmetric, .feature-ladder, .motif-grid, .capture-preset-grid) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+ * Reduced Motion Handlers
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.motif-card, .capture-preset, .motif-card::before, .capture-preset::before) {
+        transition: none !important;
+        transform: none !important;
+    }
 }
 }

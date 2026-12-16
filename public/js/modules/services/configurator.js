@@ -101,10 +101,10 @@ const TIERS = {
     },
     fast: {
         label: 'Creator Work',
-        price: '$600–$2,500+',
-        note: 'Covers. Formatting. Launch.',
+        price: '$600–$12,000+',
+        note: 'Covers. Formatting. Series homes.',
         accent: 'hsl(188 72% 34%)',
-        paymentNote: 'Authored deliverables for authors, illustrators, and independent makers.',
+        paymentNote: 'Pieces from $600 (plates $250). Story surfaces from $4,000. A $500 taste pass lets the orbit read a page before a close.',
         primaryHref: '/services/creator/',
         primaryLabel: 'open creator work',
         secondaryHref: '/services/#pricing',
@@ -754,7 +754,10 @@ class ServicesConfigurator {
 }
 
 // ── Public initializer ────────────────────────────────────────────────────────
-export function initServicesConfigurators(root = document) {
+export function initServicesConfigurators(ctx, root) {
+  if (!(root instanceof Node)) {
+    root = document;
+  }
     root.querySelectorAll('[data-services-configurator]').forEach(container => {
         if (container._svcInstance) return;
         const instance = new ServicesConfigurator(container);
@@ -767,3 +770,20 @@ export function initServicesConfigurators(root = document) {
         resetAll: () => { /* ... */ },
     };
 }
+
+export function unmountServicesConfigurators(ctx, root) {
+    if (!(root instanceof Node)) {
+        root = document;
+    }
+    root.querySelectorAll('[data-services-configurator]').forEach(container => {
+        if (container._svcInstance) {
+            try { container._svcInstance.destroy?.(); } catch (_) {}
+            delete container._svcInstance;
+        }
+    });
+    if (typeof window !== 'undefined' && window.spwServicesConfig) {
+        delete window.spwServicesConfig;
+    }
+}
+
+export { unmountServicesConfigurators as unmount };

@@ -1,0 +1,260 @@
+# Plan and .spw Tree Census (2026-09-07)
+#
+# operation: audit
+# The 2026-07-12 review classified 73 plans and forbade merge slugs from
+# regaining active_backlog status. The root index still listed them as
+# live work. This census measures the trees and names the next slices.
+
+#>plan_spw_tree_2026_09
+#:audit #!plans #!agents #!ecology
+#:operation #!audit
+#:fixity #!tending
+#:layer #!editor_inspectability
+
+@semantic_capacity: ~"../conventions/semantic-capacity.spw"
+@planning_ecology: ~"../conventions/planning-ecology.spw"
+@plan_index_convention: ~"../conventions/plan-index.spw"
+@architecture_ecology: ~"../conventions/spw-architecture-ecology.spw"
+@plan_ecology_semantics: ~"./plan-ecology-semantics-2026-07.spw"
+@markdown_spend: ~"../caches/agent-markdown-spend-2026-09.spw"
+@agent_optimization: ~"../../.agents/plans/agent-optimization/PLAN.md"
+@plans_root: ~"../../.agents/plans/index.spw"
+@plans_readme: ~"../../.agents/plans/README.md"
+@review_execution: ~"../../.agents/plans/archive/2026-07-12-review-execution.md"
+@surface_normalization: ~"../../.agents/plans/archive/spw-surface-normalization/PLAN.md"
+@maintain_script: ~"../../scripts/maintain-plan-directory-indexes.mjs"
+
+operation = "audit"
+fixity = "tending"
+source = "chat 2026-09-07: deep revision of the .spw tree and plans"
+
+audit_run: .{
+  at = `2026-09-07`
+  method = `find + index.spw disposition parse + @ref counts + citation scan outside each plan folder`
+  posture = `Do not rewrite every .spw file. Do not generate missing plan index.spw in batch. Do not physically move folders until a ref-safe pass names every remaining citation.`
+  this_patch = `Census + root-index bucket truth. Follow-on archive: seven citation-safe folders moved 2026-09-07.`
+}[reg=facet]
+
+^"thesis"{
+  claim: "The trees grew after the last review, and the routing surfaces still treat merged work as backlog. A smaller next census needs truthful buckets first, then citation-safe archive, not more generated indexes."
+  complements: #[@plan_ecology_semantics, @markdown_spend, @architecture_ecology][reg=set]
+  falsification: `Root index still lists disposition=merge slugs in active_backlog, or this file's census counts no longer match find.`
+}
+
+^"recensus_2026_09_20"{
+  operation = "audit"
+  fixity = "tending"
+  before = "155 live PLAN.md; 63 recursive archive PLAN.md"
+  after = "154 live PLAN.md; 64 recursive archive PLAN.md"
+  method = "Python pathlib: plans/*/PLAN.md and plans/archive/**/PLAN.md; untracked plans included."
+  scope = "All live plan sizes and checkbox counts inventoried; targeted contents and implementation evidence reviewed for the design/reuse cluster. No claim of exhaustive behavioral review."
+  archive = ~"../../.agents/plans/archive/input-cauldron/PLAN.md"
+  evidence = "f74dc615; field-composition module and enhancement registration; scripts/module-tests.mjs registers field-composition tests."
+  corrected = "Three missing first-line review decisions; initial slice-definition checkbox; design CSS owner paths; source-presence vs proposal status."
+  integration = ~"../../.agents/plans/site-starter-component-kit/bundling.spw#integrated_design_tree"
+  tooling = "Mounted plan:check cannot locate a branch-associated feature plan; use repository plans:index:check for authored-tree integrity."
+  remaining = "Most plans have no checkboxes; checkbox counts cannot establish portfolio completion. Large historical plans require owner-focused review rather than bulk regeneration."
+}
+
+^"census"{
+  measured_at = `2026-09-07`
+  prior_2026_07_12 = `183 folders, 174 PLAN.md, 187 index.spw, 13 FIX.md`
+  prior_2026_09_06 = `199 active PLAN.md, 5 archived plan md (@markdown_spend)`
+  live = .{
+    plan_dirs = 214
+    plan_md = 201
+    plan_index_spw = 196
+    fix_md = 14
+    dirs_without_plan_md = 13
+    plan_md_without_index = 23
+    live_dirs_absent_from_root_index = 30
+    dispositions = .{ merge = 36 ; completed_reference = 12 ; rework = 12 ; split = 7 ; idea_cache = 1 ; tooling = 1 }[reg=facet]
+    archive_status_indexes = 8
+    archive_dir = `5 plan folders + dated sweep notes; not 5 md files only`
+  }[reg=facet]
+  spw = .{
+    site_spw_files = 344
+    conventions = 117
+    audits = 77
+    caches = 31
+    reviews = 18
+    missing_anchor = 0
+    conventions_missing_operation = 29
+    conventions_missing_fixity = 30
+    site_spw_at_refs = 172
+    conventions_index_at_refs = 146
+    planning_ecology_at_refs = 48
+  }[reg=facet]
+  stale_plan_js_paths = `81 active plan files still cite public/js/spw-*.js`
+}[reg=facet]
+
+^"routing_lie"{
+  claim: `@plans_root active_backlog still named merge and completed_reference slugs, against @review_execution and the root index's own next_rule.`
+  evidence = #[
+    `attention-cue-gestures disposition=merge, bucket=merged in its index, listed in active_backlog`
+    `author-craft-ramps disposition=completed_reference, listed in active_backlog`
+    `theme-palette-marketability disposition=merge, listed in fix_queue`
+    `completed_reference bucket declared count=6; 12 live dispositions exist`
+    `archive bucket named 2 folders; 5 plan folders already live under archive/`
+  ][reg=set]
+  this_patch = `Move those slugs into merged, completed_reference, and archive buckets. Keep folders in place.`
+}
+
+^"architecture_gap"{
+  wave_a_coordinators = `copy, region-component, language, interaction, capture, agent ecology files exist; convention still said planned`
+  landed_2026_09_08 = `owner-registry.spw (wave B, live ~ edges); conventions/index.spw#ecologies; site.spw translations.ecologies; planning-ecology.spw#ecologies; three July caches marked cold`
+  missing = #[
+    `construct-codex.spw`
+    `surfaces/component-templates.spw`
+    `scripts/validate-conventions.mjs`
+    `.agents/state/plans-index.json owner_map (wave C)`
+    `.agents/state/skills-index.json`
+  ][reg=set]
+  site_spw = `translations.ecologies hub is present; Wave H still owns pruning the remaining plan-level @ refs`
+  do_not = `Do not invent a second owner-registry. Do not slim site.spw in this audit patch.`
+}
+
+^"open_first_unindexed"{
+  note = `AGENTS.md / plans README already name these as rails, but they have PLAN.md and no index.spw. Do not batch-generate indexes.`
+  members = #[
+    `history-reflow`
+    `core-css-spend-cut`
+    `dimensional-expression-navigation`
+  ][reg=set]
+  rule = `Author index.spw on next touch of that plan. Root index lists them under since_2026_07_12 until then.`
+}
+
+^"citation_safety"{
+  scan = `outside each plan folder, 4695 site files, skip _workbench/node_modules/dist`
+  sample = #[
+    `core-css-spend-cut 17 (AGENTS.md, expressions, refinements)`
+    `history-reflow 9 (adapters, README)`
+    `card-anatomy-interactions 13 (maintain script, refinements, root index)`
+    `site-copy-component-settings-june-2026 2 (root index + review execution)`
+  ][reg=set]
+  archived_2026_09_07 = #[
+    `site-copy-component-settings-june-2026`
+    `javascript-standalone-utility`
+    `curricularize-codebase-typescript`
+    `living-medium-copy-pass`
+    `shell-harmony-pass`
+    `theme-palette-marketability`
+    `semantic-navigation-geometry`
+  ][reg=set]
+  stay_in_place = #[
+    `author-craft-ramps (merge target)`
+    `brace-cauldron-primed-collection`
+    `dev-hot-reload (operational foundation)`
+    `unsorted-image-rollout (sibling plan cites)`
+  ][reg=set]
+  rule = `Physical archive only in a pass that updates every remaining citation, including scripts/maintain-plan-directory-indexes.mjs BUCKETS. Virtual buckets first.`
+}
+
+^"wave_a_wiring"{
+  files = `six ecology coordinators exist`
+  hubs_2026_09_08 = `conventions/index.spw#ecologies, site.spw translations.ecologies, planning-ecology.spw#ecologies dispatch the six coordinators plus architecture/owners`
+  july_caches_cold = #[
+    `caches/feature-wiring-timing-2026-07.spw → conventions/feature-utilization.spw`
+    `caches/recursive-improvement-2026-07.spw → conventions/recursive-improvement.spw`
+    `caches/spw-language-utilization-2026-07.spw → language/feature-utilization.spw`
+  ][reg=set]
+}
+
+^"recensus_2026_09_09"{
+  measured_at = `2026-09-09`
+  live_plan_md = 195
+  archived_plan_md = 11
+  total_plan_md = 206
+  plan_index_spw = 197
+  site_spw_files = 352
+  caches = 37
+  integrity = `labeled-brace pathRefs (~"open") are not files; spw-integrity skips them via isFollowablePathRef`
+  disclosure_ia = `navigation-header-disclosure named Routes as primary; coarse glyph hamburger landed b893cec3; owner plan, index, and PLAN_REFINEMENTS retargeted; CSS/JS share DRAWER_MENU_QUERY`
+  gesture_ia = `gesture-state-refinement now names leaf-control skips and prime telegraph (f13/f14). Open-drawer swipe stays unpaid.`
+  still_inverted = `195 live vs 11 archived. Do not generate indexes to record this.`
+}[reg=facet]
+
+^"recensus_2026_09_27"{
+  operation = "audit"
+  fixity = "tending"
+  before = "154 live PLAN.md; 64 archived (2026-09-20)"
+  after = "163 live PLAN.md; 64 archived"
+  reading = `Nine folders opened in seven days and none closed. The archive rule in spw-plan-maintenance is not being run by the sessions that land work; the quota inverts further each week.`
+  citations = .{
+    method = `backticked repo-root-anchored paths in every live PLAN.md and FIX.md checked against git ls-files; bare basenames and route URLs not counted`
+    counts = `1094 anchored citations; 155 unresolved across 63 plans; 1 had exactly one current home and was rewritten (quest-workbench-feedback worker path); 4 are deliberate non-paths (site-source-layout src/* scope line); the rest are split files the 2026-09-17 README legend reads, or .agents/state precipitates never committed`
+    rule = `Do not rewrite split-file citations plan by plan; the legend is the reader. css-architecture-readability sits at its 850-line budget and keeps 22 pre-split names on purpose.`
+  }[reg=facet]
+  index_check = `plans:index:check was red on topical-learning-links/learning-transfer.spw (no first-line review, since 2026-09-23); reviewed in place. Eleven live folders the root index never named (opened 2026-09-19 through 2026-09-26) wired into since_2026_07_12; only topic-building-blocks carries an index.spw. Buckets hold no archived slugs.`
+  priority = `runtime_js_validation reads in this order today: typescript-integration doc refresh (landed 688491a2), then the M0 vite import decision, then site-source-layout M0, then M2. L1 route move and L3 uncommitted output stay behind those. Two dated release-day folders (2026-09-13, 2026-09-26) are the nearest archive candidates once receipts are written into an owner.`
+  never = `move folders without a citation-safe pass; author eleven index.spw in batch; rewrite the legend's split citations`
+}[reg=facet]
+
+^"recensus_2026_10_06"{
+  operation = "audit"
+  fixity = "tending"
+  before = "162 live PLAN.md (168 folders); 70 archived"
+  after = "84 live PLAN.md (88 folders); 148 archived"
+  reading = `Every live folder read against the tree and its own git history. 80 archived with a reason on the first line of each moved index.spw: 65 landed, 10 dormant with a named owner, 5 superseded by their own ownership notes. Owed content went to owners before the move. The quota stops inverting when sessions that land work archive in the same patch.`
+  citations = .{
+    method = `relative markdown ](path) and spw ~"path" links in live plans (archive excluded), resolved from each file's folder`
+    counts = `311 broken before the pass; 10 after. Retargeted by the move, by a unique tracked-file suffix match, and by a hand map of the runtime family and catalog renames. Left: one false positive, a never-committed sigil-property-matrix.spw, a workbench path, three files deleted in history`
+    rule = `Root-anchored ~"..." in wip.spw roots blocks were rewritten relative, matching what plans:index generates. Backticked split names in css-architecture-readability stay, per the 2026-09-27 rule.`
+  }[reg=facet]
+  ownership = `Each live plan opens with a dated Status and Related links; owners list what they absorbed. Shared seams got one owner: kernel extraction (runtime-module-decomposition), settings-changed consolidation (module-contract-overhaul), the design bundling pilot (site-starter-component-kit).`
+  oversized = `midjourney-design-concepts, color-motion and css-architecture-readability checked patch by patch; 146 history lines moved to sibling HISTORY.md files; css-architecture-readability 850 -> 801 lines, open-first cap ratcheted to 810.`
+  readme = ~"../../.agents/plans/README.md"
+  ledger = ~"../../.agents/plans/archive/README.md"
+}[reg=facet]
+
+^"deeper_pass_2026_09_27"{
+  operation = "align"
+  fixity = "tending"
+  clusters = `CSS architecture and the tokens the JS runtime writes; Spw interpreter integration and progressive enhancement`
+  archived = `seven folders (see archive_sweep_2026_09_27 in the root index); live PLAN.md 163 -> 157 after the moves, one folder having landed from a concurrent session during the pass`
+  ownership_closed = #[
+    `JS custom-property writes: css-sensitive-attribute-writes names style-property-contract.mts (allowance families, dynamic-write files) and the measurement (40 files, 115 properties); data-attribute-css-token-refinement points at it`,
+    `interpreter in the site: spw-language-v04 Phase 4 owns the generated v0.3.0 parser, the on-demand runtime parser, the build-time expression manifest, and expression-query; feature-utilization#dual_path records the path as realized`,
+    `JS-off parity: semantic-html-normalization owns the HTML side of progressive enhancement and names the missing probe`
+  ][reg=set]
+  accuracy = `stale paths and stale scope fixed in operator-semantics-refinement, spw-operator-pages, mobile-runtime-foundation (parser no longer out of scope), language-ladder (instrumentation half landed elsewhere), state-block-projections, css-state-legibility (landed; archive after cascade Phase 1), css-architecture-readability tracking query (chapter globs), spw-language-v04 (Phase 2 never opened upstream; worktree gone)`
+  priority_css = `css-cascade-stratification Phase 1 browser decision on layer order; then core-css-spend-cut delivery; then data-attribute bedrock. Sensors: check:css, audit:css-custom-properties, check:runtime for property writes.`
+  priority_spw = `spw-as-handle cache as v04 Phase 4's next slice (search, cauldron, satchel one grammar); JS-off parity probe as semantic-html-normalization's next slice; operator plans cool, not grow.`
+  not_done = `build-expression-manifest.mjs header still says 441 expressions (912 today): code comment, next code touch. Phase 2 upstream v04 spec is human-gated.`
+}[reg=facet]
+
+^"next_slices"{
+  done_here = `audit + root-index bucket truth; 2026-09-07 archive of seven citation-safe folders`
+  landed_2026_09_08 = `owner-registry wave B; ecology hubs; July caches cold`
+  later = #[
+    `archive: remaining citation-bound merge folders only after sibling ~ paths are retargeted`
+    `align: add operation/fixity to owner conventions on touch, not as a batch rewrite`
+    `prime: wave C plans-index.json owner_map from owner-registry (do not hand-author the json)`
+    `audit: stale public/js/spw-*.js plan paths on next touch of those plans`
+  ][reg=set]
+  never = #[
+    `rewrite every .spw file`
+    `generate 23 missing plan index.spw in one pass`
+    `rewrite AGENTS.md from this census`
+    `paint AI onto the archived optimization diary`
+    `--force-generated plan indexes`
+  ][reg=set]
+}
+
+^"owner_claim"{
+  claim #plan-spw-tree-2026-09-001 {
+    layer = "pragmatic"
+    hypothesis = `After this patch, grep of .agents/plans/index.spw active_backlog does not contain disposition=merge slugs, and find counts in this census stay the probe.`
+    spec_ref = ".spw/audits/plan-spw-tree-2026-09.spw#routing_lie"
+    impl_ref = ".agents/plans/index.spw"
+    probe_ref = `python3 -c "from pathlib import Path; print(sum(1 for _ in Path('.agents/plans').glob('*/PLAN.md')))"`
+    falsification = `A merge slug returns to active_backlog, or a generated --force-generated rebuild undoes the 2026-07-12 review first lines.`
+    status = "active"
+  }
+}
+
+validation: #[
+  `npm run plans:index:check`
+  `git diff --check`
+  `test -f .spw/audits/plan-spw-tree-2026-09.spw`
+][reg=set]

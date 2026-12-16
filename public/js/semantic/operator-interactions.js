@@ -4,19 +4,22 @@
  * Progressive behaviors for operator-bearing controls (probe wiring, ref labels).
  */
 
+import { isNavigationChrome } from '/public/js/kernel/navigation-chrome.js';
 import { bus } from '/public/js/kernel/bus.js';
 import {
   REGION_SELECTOR,
   writeDatasetValue,
 } from '/public/js/kernel/dom-contracts.js';
 import { normalizeToken } from '/public/js/kernel/shared.js';
+import { formatMicrointeractionExpression } from '/public/js/semantic/interaction-expression.js';
+import { collapseText as normalizeText } from '/public/js/kernel/text-normalization.js';
 
 const SIGIL_TRANSITION_SELECTOR = [
   '.frame-sigil',
   '.frame-card-sigil',
   '.frame-panel-sigil',
   '.syntax-token',
-  '.operator-chip',
+  '.spw-chip',
   '.spec-pill',
   '.header-sigil',
   '.site-footer__brand',
@@ -90,10 +93,6 @@ export function snapshotSigilTransition(html = document.documentElement) {
     from: html.dataset.spwSigilTransitionFrom || '',
     to: html.dataset.spwSigilTransitionTo || '',
   };
-}
-
-function normalizeText(value = '') {
-  return String(value).replace(/\s+/g, ' ').trim();
 }
 
 function safeDatasetToken(value = '') {
@@ -270,9 +269,18 @@ function clearLocalPayloadState(element) {
 }
 
 function emitSigilTransition(payload, phase, source, previousKey = '') {
+  const expression = formatMicrointeractionExpression({
+    input: payload.key || payload.sigil || 'sigil',
+    gesture: source || 'interaction',
+    transform: `!${phase} ~> $sigil`,
+    destination: payload.region?.key || payload.page?.key || 'page',
+    register: payload.operator || 'sigil',
+    state: phase,
+  });
   const detail = {
     phase,
     source,
+    expression,
     key: payload.key,
     sigil: payload.sigil,
     operator: payload.operator,
@@ -368,6 +376,8 @@ function findSigilTransitionTarget(event) {
   const target = event.target?.closest?.(SIGIL_TRANSITION_SELECTOR);
   if (!(target instanceof HTMLElement)) return null;
   if (target.matches('.spw-delimiter')) return null;
+  // A route link is somewhere to go; priming it wrote eight root attributes.
+  if (isNavigationChrome(target)) return null;
   return target;
 }
 
@@ -391,10 +401,10 @@ function publishSigilTransitionApi() {
 
 export function wireSigilTransitions(root = document) {
   root.querySelectorAll?.(SIGIL_TRANSITION_SELECTOR).forEach(prepareSigilTransitionTarget);
-  publishSigilTransitionApi();
 
   if (sigilTransitionsBound) return;
   sigilTransitionsBound = true;
+  publishSigilTransitionApi();
 
   document.addEventListener('pointerover', (event) => {
     const target = findSigilTransitionTarget(event);
@@ -438,7 +448,7 @@ export function wireProbeSigils(root = document) {
   for (const sigil of probeSigils) {
     if (sigil.dataset.spwProbeWired === 'true') continue;
 
-    const frame = sigil.closest('.site-frame');
+    const frame = sigil.closest('.spw-frame');
     if (!frame) continue;
 
     const panels = Array.from(frame.querySelectorAll('[data-mode-panel]'));
@@ -456,11 +466,15 @@ export function wireProbeSigils(root = document) {
       sigil.addEventListener('click', (event) => {
         if (sigil.tagName === 'A') event.preventDefault();
 
-        if (target.dataset.modeGroup && target.dataset.modePanel && window.spwInterface?.setGroupMode) {
-          window.spwInterface.setGroupMode(target.dataset.modeGroup, target.dataset.modePanel, {
-            source: 'probe',
-            force: true,
-          });
+        if (target.dataset.modeGroup && target.dataset.modePanel) {
+          // The lens owner lives a layer up; a probe asks it at click time.
+          const request = { group: target.dataset.modeGroup, mode: target.dataset.modePanel, source: 'probe' };
+          import('/public/js/runtime/page/lens-modes.js')
+            .then((mod) => mod.requestLensMode(bus, request))
+            .catch(() => {
+              target.hidden = false;
+              target.classList.add('is-active-panel');
+            });
         } else {
           target.hidden = false;
           target.classList.add('is-active-panel');
@@ -487,7 +501,8 @@ export function annotateRefs(root = document) {
     const match = text.match(/~["#]?([^"}\s]+)/);
     if (match) {
       const ref = match[1].replace(/['"]/g, '');
-      sigil.setAttribute('aria-label', `reference: ${ref}`);
+      const label = `reference: ${ref}`;
+      if (sigil.getAttribute('aria-label') !== label) sigil.setAttribute('aria-label', label);
       if (!sigil.title) sigil.title = `~"${ref}"`;
     }
   }

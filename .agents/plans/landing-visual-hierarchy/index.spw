@@ -1,0 +1,212 @@
+# Review 2026-11-06 — keep as the landing hierarchy owner; dated companion audits remain evidence, not parallel owners, and the first piece of art on each landing is now this plan's call.
+# Landing Visual Hierarchy — dispatch
+#
+# 2026-08-21. Agents start here, then open the audit and one session packet.
+
+#>landing_visual_hierarchy
+#:plan #!landing #!hierarchy #!commons
+#:operation #!audit
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>landing_visual_hierarchy[audit]{rank.promise.art}(landings)<one_next_move>
+
+operation = "audit"
+fixity = "tending"
+date = "2026-08-21"
+
+@plan: ~"./PLAN.md"
+@audit: ~"./audit.spw"
+@cluster_map: ~"./cluster-map.spw"
+@ownership: ~"./region-ownership.spw"
+@nutrient: ~"./biome-nutrient.spw"
+@models: ~"./climate-models.spw"
+@harmony: ~"./ontology-harmony.spw"
+@grower: ~"./pnsb-grower.spw"
+@session: ~"./session-2026-08-21.spw"
+@measured_companion: ~"../archive/landing-page-hierarchy-2026-08-21/index.spw"
+@route_census: ~"../archive/landing-page-hierarchy-2026-08-21/route-census.spw"
+@hierarchy_lens: ~"../archive/landing-page-hierarchy-2026-08-21/hierarchy-lens.spw"
+@wrap_jobs: ~"../archive/wrap-job-utility/PLAN.md"
+@card_grid: ~"../archive/card-grid-density-audit/PLAN.md"
+@typography_packing: ~"../../../.spw/conventions/typography-packing.spw"
+@daily_kernel: ~"../../../.spw/conventions/daily-kernel.spw"
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@services_html: ~"../../../services/index.html"
+@settings_html: ~"../../../settings/index.html"
+@image_resources: ~"../../../public/data/image-resources.json"
+
+intent: .{
+  owner = #landing_visual_hierarchy
+  kind = #!plan
+  bucket = #!css_layout_interaction
+  artifacts = { @plan }
+  goal = landings{ identity; notice; action; proof } & distinct_silhouette ~> one_next_move
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = #!pragmatics
+  phase = { audit, align, exchange }
+  memory = #!hot
+  bucket = #!css_layout_interaction
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = identity[gravity] ~> notice ~> action[one_rail] ~> proof & ~!(shared_silhouette)
+  concepts = { identity_gravity, notice, action_rail, proof, route_fingerprint, team_desk, guild, limiting_factor, electrostatic_material }
+  surfaces = { @services_html, @settings_html, @image_resources, @typography_packing, @daily_kernel }
+  fixity = #!tending
+}[reg=facet]
+
+^"hierarchy_algebra"{
+  spine_sequence = { identity; notice; action; proof } ~> { orientation, depth }
+  desk_habitat = cluster[team_desk] & seat[habitat] & component[guild]{ one_limiting_factor }
+  rail_silhouette = fold_action[one_rail] ~ route_silhouette[distinct_role]
+  folio_opening = primary_landing[visual] ~> creator_scan@image_resources
+}[reg=facet]
+
+^"thesis"{
+  claim = { identity; notice; action; proof } ~> { extra_rails; reason_strips; essays }[below_fold]
+  rule = cluster[named_change] & ~!(fifth_action_rail)
+}[reg=facet]
+
+^"landings"{
+  primary_navigation = { home, about, topics, play, design_folios, services, now, settings }
+  adjacent_exemplars = { design, recipes }
+  roles = { home[creator_atlas], about[identity_memo], topics[topic_atlas], play[play_threshold], design_folios[folio_loop], services[service_ladder], now[live_bulletin], settings[settings_workbench] }
+}[reg=facet]
+
+^"read_order"{
+  path = { @plan; @audit; @cluster_map; @ownership; @nutrient; @models; @harmony; @route_census; @hierarchy_lens; @session }
+}[reg=facet]
+
+^"owner_claim"{
+  claim_id = "plan-landing-visual-hierarchy-001"
+  layer = "pragmatic"
+  expression = landings[spine]{ identity; notice; action; proof } & ~!(universal_hero)
+  hypothesis = "Reordering HTML clusters and route-local hierarchy sharpens public landing scan order without collapsing distinct route silhouettes."
+  spec_ref = @plan
+  impl_ref = @session
+  probe_ref = `npm run audit:copy:align && npm run visual:checks -- --ids=services-opening`
+  falsification = "Identity, next action, or proof remains ambiguous in the first two viewports, or distinct landings share one generic hero silhouette."
+  status = "active"
+}[reg=facet]
+
+^"research_bridge"{
+  local_research = { @route_census, @hierarchy_lens, @audit, @cluster_map }
+  rule = #repo_local_evidence & ~!(landing_template[generic])
+}[reg=facet]
+
+^"connection_points"{
+  measured_companion = @measured_companion
+  related_plans = { @wrap_jobs, @card_grid, #page_region_discoverability, #component_region_personality, #model_guided_refinement, #daily_kernel_development }
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = { quiet, indexed, one_seating_voice } & experimental_ontologies[demoted]
+  accuracy = { @audit[measured], @ownership[html_matched], wuxing_diets[demoted], @grower[private] }
+  direction = claim_packet{ L, M } & @harmony ~> ~!(extra_climate_file)
+  inspiration = team_desk ~ chord_models & ~!(competing_essays)
+  alignment = { #region_seats_tropes, #electrostatic_affordances, #thermodynamic_phase_attrs, #component_philosophy_harmony, #copy_ecology_soil }
+}[reg=facet]
+
+dispatch: .{
+  plan = @plan
+  audit = @audit
+  cluster_map = @cluster_map
+  ownership = @ownership
+  nutrient = @nutrient
+  models = @models
+  harmony = @harmony
+  grower = @grower
+  session = @session
+  measured_companion = @measured_companion
+  route_census = @route_census
+  hierarchy_lens = @hierarchy_lens
+}[reg=facet]
+
+^"invariants"{
+  scan_spine = landing_spine ~> { identity; notice; action; proof }
+  route_silhouettes = route_fingerprints & ~!(universal_hero_grid)
+  climate_gate = @harmony[gate] ~> new_climate_ontology
+}[reg=facet]
+
+^"validation"{
+  !run{ "node scripts/check-site.mjs" }
+  !run{ "node scripts/spw-anatomy-audit.mjs" }
+  !run{ "npm run audit:copy:align" }
+  !run{ "npm run check:local" }
+}[reg=facet]
+
+#>wonder_landing_visual_hierarchy_projects_nav
+?["Should Projects join the eight primary navigation items?"]{
+  #:depth #!experiential ~#lens(threshold)
+  ~#with: @public_nav_items @sw_core_routes @projects_hub @route_census
+  ~#taste: "A route earns the primary nav when a first visit would miss it, not when it is finished."
+  ~#hypothesis: "Home, Now and about/website/ already link /projects/. The nav would make it a ninth landing that every phone menu carries."
+  ~#tension: "Joining the nav also means sw.js CORE_ROUTES and a ninth route in this plan's census and gates. Staying out keeps the eight-route fingerprints as they are."
+  ~#expect: "No match: /projects/ is in neither PUBLIC_NAV_ITEMS nor PRIMARY_NAV_ITEMS in scripts/template.mjs, nor in sw.js."
+  ~#probe(run)
+  !probe{ `rg -n "href: '/projects/'" scripts/template.mjs sw.js` }
+  $%[nav.primary, nav.coreRoutes, landing.census]
+  ~<"../archive/projects-hub/PLAN.md">
+}
+
+#>wonder_landing_visual_hierarchy_one_rail
+?["Which rule wins at the top of a landing: at most one above-fold action rail, or no universal hero shape?"]{
+  #:depth #!stylistic ~#lens(constraint)
+  ~#with: @validation_rail_cap @route_fingerprints @session_packets
+  ~#taste: "A first visit reads identity, one notice, one action, one proof, but each landing keeps its own silhouette."
+  ~#hypothesis: "Validation 2 caps above-fold action clusters at one rail on every landing. The absorbed companion forbids a universal hero, action slot or grid and keeps eight distinct route fingerprints."
+  ~#tension: "Applied literally, the rail cap becomes the shared silhouette the fingerprints rule refuses. Settings is a workbench, and Play is a threshold with more than one door."
+  ~#expect: "Both rules stand in text with no reconciling line: Validation 2 and session-2026-08-21.spw's rail cap on one side, the archived companion's 'No universal hero' and 'without sharing one silhouette' on the other."
+  ~#probe(run)
+  !probe{ `rg -n "action clusters|action rails|universal hero|one silhouette" .agents/plans/landing-visual-hierarchy .agents/plans/archive/landing-page-hierarchy-2026-08-21` }
+  $%[landing.railCap, landing.fingerprints]
+  ~<"./session-2026-08-21.spw"> ~<"../archive/landing-page-hierarchy-2026-08-21/PLAN.md">
+}
+
+#>wonder_landing_visual_hierarchy_services_tuning_seat
+?["Where does Tune sit on /services/ once the offer comes first: beside the share card further down, inside the commercial terms after pricing, or where it is, folded?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @route_census
+  ~#taste: "A business reader meets what is offered and what it costs first; a returning reader still finds the tuning panel where the page's own path says it is."
+  ~#hypothesis: "Parcel B was written as a reorder, but #services-tuning shares a 5/7 row with #b2b-share inside orientation-overview (routes/surfaces/services.css:164-174, three bundles), and the page's Service path nav names it the threshold step (Hook, Tune, Queue, Return, services/index.html:163-168)."
+  ~#tension: "A. Move tuning and the share card together after the service-offerings cluster: the row survives, and the path nav reorders. B. Move tuning alone into commercial-terms after #pricing: the share card goes full width in orientation, and one CSS seat changes. C. Leave the order and fold tuning into a closed disclosure: the offer reads first by height, the path stays, and the panel's controls wait behind a tap. Each changes what a first screen shows, so the services-opening still decides it."
+  ~#expect: "At pocket the first screen ends inside the hero, before #services-tuning (:215), so A, B and C differ below the fold; the choice shows at fold and broadsheet, where the 5/7 row with #b2b-share is visible."
+  ~#probe(run)
+  !probe{ `npm run visual:checks -- --ids=services-opening` }
+  $%[services.tuningSeat, services.pathNav, services.firstScreen]
+  ~<"../../../services/index.html"> ~<"../../../public/css/routes/surfaces/services.css">
+}
+
+#>wonder_landing_visual_hierarchy_services_first_piece
+?["Should Services open on one of the creator's own pieces, as the other primary landings with an image now do?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @plan @services_html @image_resources
+  ~#taste: "A picture on the first screen belongs to its page and is a wonder to daydream about; a business reader meeting the studio should meet the studio's hand."
+  ~#hypothesis: "In source order, Home, About, Topics, Play, Design folios and Now meet a folio scan first. Services meets public/images/services/studio-house-hero.webp, a studio render with no sidecar and no concepts, so it is the one primary landing that opens on art the creator did not make."
+  ~#tension: "The services photo is the first pocket frame's one extra dense object under Wave 5, so a scan replaces it rather than joining it; and a business reader may read a hand-made piece as less finished unless it names the service, the way a4d43637 matched scans to pages by their own lettering."
+  ~#expect: "The first img under each of the eight PUBLIC_NAV_ITEMS routes is a public/images/assets/folios/ scan on six, studio-house-hero.webp on services, and none on settings."
+  ~#unblocks: "PLAN.md next slice 3, and component-region-personality's H4 cards on the same hero"
+  ~#probe(run)
+  !probe{ "for f in index.html about/index.html topics/index.html play/index.html design/folios/index.html services/index.html now/index.html settings/index.html; do rg -n -o '<img[^>]*src=\"[^\"]+' $f | head -1; done" }
+  $%[services.scan, services.render_kept, services.no_figure]
+}
+
+#>wonder_landing_visual_hierarchy_settings_aisles
+?["Do the settings shelf's eight aisles already answer parcel C, or does settings still want task-shaped clusters with progressive disclosure?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @settings_html
+  ~#taste: "A workbench is read by what a reader came to change; an aisle named for a task is already a cluster, whatever attribute it carries."
+  ~#hypothesis: "The shelf (5ca51bff) already shapes settings by task: eight sections, each a named aisle with its own heading (looks, reading, fixes, kits, writing, motion, reader-builder modes, instruments), so parcel C may be done in substance and owe only the cluster attribute the desk model reads."
+  ~#tension: "Validation 6 lights a six-seat trope only on a claimed data-spw-cluster, and settings has none; adding one is markup only, but a workbench may not want a landing's trope at all, which is the one-rail wonder's question again."
+  ~#expect: "Eight section.settings-shelf__aisle elements, each with an id and aria-labelledby, and zero data-spw-cluster on the page."
+  ~#unblocks: "parcel C, or its retirement"
+  ~#probe(run)
+  !probe{ "rg -c 'class=\"settings-shelf__aisle\"' settings/index.html; rg -c 'data-spw-cluster=' settings/index.html" }
+  $%[parcel_c.done_by_aisles, parcel_c.cluster_attribute, parcel_c.task_regions]
+}

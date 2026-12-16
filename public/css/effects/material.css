@@ -29,7 +29,7 @@
   --material-duration-deliberate: var(--duration-deliberate, 360ms);
 
   --material-prime-color:   var(--active-op-color, #008080);
-  --material-highlight-inset: inset 0 1px 0 rgba(255, 255, 255, 0.52);
+  --material-highlight-inset: inset 0 1px 0 var(--specular, color-mix(in oklab, white 52%, transparent));
 
   --material-depth-opacity-1: 0.88;
   --material-depth-opacity-2: 0.93;
@@ -39,9 +39,9 @@
   --material-layer-content: var(--spw-local-layer-content, 1);
   --material-layer-overlay: var(--spw-local-layer-overlay, 2);
 
-  --material-blur-frame: var(--material-blur, 12px);
-  --material-blur-card:  calc(var(--material-blur, 12px) * 0.8);
-  --material-blur-soft:  calc(var(--material-blur, 12px) * 0.5);
+  --material-blur-frame: var(--material-blur, 16px);
+  --material-blur-card:  calc(var(--material-blur, 16px) * 0.8);
+  --material-blur-soft:  calc(var(--material-blur, 16px) * 0.5);
 
   /* Interaction Field */
   --interaction-excitement: 0;
@@ -53,14 +53,18 @@
    ========================================================================== */
 
 :where(
-  .site-frame,
+  .spw-frame,
   .frame-card,
   .media-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
-  [data-spw-component-kind]:not(body):not(main),
-  [data-spw-kind]:not(body):not(main),
+  /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind.
+     A slot is a seam too: semantic chrome writes component-kind="slot" on body, header and
+     footer slots after load, and as a card each grew a border, a fill and a consequence-colored
+     edge its text sat flush against (2026-11-28). The region profiler never writes kind="slot". */
+  [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
+  [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
   .design-promo-specimen
 ) {
   /* Debug / inspection */
@@ -68,7 +72,7 @@
   --spw-debug-layer-color: #d23669;
 
   /* Local tokens */
-  --material-depth-opacity: var(--material-depth-opacity-2);
+  --material-depth-opacity: calc(0.72 + (0.26 * var(--spw-tangibility, 0.5)));
   --material-local-surface:
     color-mix(
       in oklab,
@@ -76,8 +80,10 @@
       transparent
     );
   --material-local-background: var(--material-local-surface);
-  --material-local-border-color: var(--material-line);
+  --material-local-border-color: color-mix(in oklab, var(--material-line) calc(100% * var(--spw-coherence, 0.5)), var(--material-prime-color) calc(18% * (1 - var(--spw-coherence, 0.5))));
   --material-local-shadow: var(--material-shadow-rest);
+  --material-local-duration-base: calc(140ms + (240ms * var(--spw-viscosity, 0.3)));
+  --material-local-duration-fast: calc(90ms + (120ms * var(--spw-viscosity, 0.3)));
 
   /* Typography */
   color: var(--material-ink);
@@ -88,34 +94,51 @@
   outline: 1px solid transparent;
   outline-offset: 2px;
   box-shadow:
+    var(--material-highlight-inset),
     var(--material-local-shadow),
     var(--interaction-glow);
 
   /* Interaction */
   transition:
-    transform    var(--material-duration-fast) var(--material-lift-ease),
-    box-shadow   var(--material-duration-base) var(--material-settle-ease),
-    border-color var(--material-duration-base) var(--material-glide-ease),
-    background   var(--material-duration-base) var(--material-glide-ease),
-    color        var(--material-duration-fast) var(--material-glide-ease),
-    outline-color var(--material-duration-fast) var(--material-glide-ease);
+    transform    var(--material-local-duration-fast) var(--material-lift-ease),
+    box-shadow   var(--material-local-duration-base) var(--material-settle-ease),
+    border-color var(--material-local-duration-base) var(--material-glide-ease),
+    background   var(--material-local-duration-base) var(--material-glide-ease),
+    color        var(--material-local-duration-fast) var(--material-glide-ease),
+    outline-color var(--material-local-duration-fast) var(--material-glide-ease);
 
   &:hover {
     --interaction-excitement: 0.08;
-    --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 18%, var(--material-line));
+    --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 24%, var(--material-line));
   }
 
-  &:focus-visible {
+  &:focus-visible,
+  &:focus-within {
     --interaction-excitement: 0.16;
-    --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 30%, var(--material-line));
+    --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 38%, var(--material-line));
     outline-color: color-mix(in oklab, var(--material-prime-color) 28%, transparent);
   }
 
-  &[data-state~="active"] {
+  /* Contact. The carrier had hover, focus and a durable selected state but no
+     press rung at all, so a card could be touched without its own excitement
+     channel registering anything — the same inversion the handles carried,
+     one altitude up. Placed above hover and focus because contact is
+     conduction, and below [data-state~="active"] because that state is a
+     landed choice while this lasts only as long as the finger.
+     Scale is the material's own, not the handle ladder's: a carrier glows a
+     fraction of what a terminal does. See electrostatic-affordances.spw#sign. */
+  &:active {
+    --interaction-excitement: 0.2;
+    --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 42%, var(--material-line));
+  }
+
+  &[data-state~="active"],
+  &[data-spw-active="true"] {
     --interaction-excitement: 0.24;
-    --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 34%, var(--material-line));
+    --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 44%, var(--material-line));
     --material-local-shadow: var(--material-shadow-lift);
-    --interaction-glow: 0 0 0 1px color-mix(in oklab, var(--material-prime-color) 12%, transparent);
+    --interaction-glow: 0 0 0 1px color-mix(in oklab, var(--material-prime-color) 16%, transparent),
+      0 4px 20px -2px color-mix(in oklab, var(--material-prime-color) calc(14% * var(--spw-regional-lighting-bias, 1)), transparent);
   }
 
   &[data-spw-attention="dimmed"] {
@@ -129,13 +152,147 @@
     --material-depth-opacity: var(--material-depth-opacity-3);
     z-index: var(--material-layer-content);
   }
+
+  /* Grounded — a touch this material had no arc for.
+     systems/electrostatic-affordances.css declares the grounded reading and
+     drops the electrode tokens, but it cannot paint it here: that file is
+     `systems`, and this block sets `outline: 1px solid transparent` plus a
+     filter from `effects` and `routes`, both of which outrank it. The outline
+     is already this file's state channel — focus-visible tints the same
+     property, and the transition above already covers outline-color — so the
+     grounded tint belongs with the rest of the material's states rather than
+     fighting them from a lower layer.
+     Quieter than focus and desaturating rather than lifting: the reader should
+     be able to tell "nothing here" from "something happened" at a glance. */
+  &[data-spw-charge="grounded"]:not(:focus-visible) {
+    --interaction-excitement: 0;
+    --material-local-shadow: var(--material-shadow-rest);
+    outline-color: color-mix(in oklab, var(--material-ink) 16%, transparent);
+    outline-offset: 0;
+    filter: saturate(0.82);
+  }
+}
+
+/* A body slot is an anatomy seam, not a lifted card. The runtime tags every
+   [data-spw-slot] with kind "slot", which pulls it into the baseline above: a
+   wall and a surface with no inset, so at pocket width the content sat 1px
+   inside a second rule while the frame heading stood on the first. Here the
+   slot keeps no wall of its own and its content shares the heading's edge. */
+@media (max-width: 45rem) {
+  [data-spw-kind="slot"] {
+    border-width: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   2b. Secondary carriers
+   --------------------------------------------------------------------------
+   Route bridges, reason strips, and the lens track are surfaces that sit on
+   a frame rather than beside it. They kept their own color-mix chrome, so a
+   reader who set paper, glass, matte, or field saw the frame change and the
+   bridge inside it stay put. They now read the host's resolved material
+   (--material-local-background is inherited from the frame that owns them)
+   through a thin veil of the strong surface, so the same setting reaches
+   both altitudes: glass returns a specular edge, matte holds flat, paper
+   absorbs, field charges. Layout stays with the owning component sheet;
+   only surface, seam, shadow, and the two material states move here.
+   ========================================================================== */
+:where(
+  .spw-route-bridge,
+  .spw-route-bridge__links > li > a,
+  .spw-reason-strip > *,
+  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+) {
+  --spw-debug-layer-owner: "effects";
+  --material-veil-opacity: calc(0.34 + (0.26 * var(--spw-tangibility, 0.5)));
+  --material-secondary-veil: color-mix(
+    in oklab,
+    var(--material-surface-strong) calc(var(--material-veil-opacity) * 100%),
+    transparent
+  );
+  --material-secondary-border: color-mix(
+    in oklab,
+    var(--material-local-border-color, var(--material-line)) 78%,
+    var(--material-prime-color) 22%
+  );
+  --material-secondary-shadow: var(--material-shadow-rest);
+  background:
+    linear-gradient(var(--material-secondary-veil), var(--material-secondary-veil)),
+    var(--material-local-background, var(--material-surface));
+  border-color: var(--material-secondary-border);
+  box-shadow:
+    var(--material-highlight-inset),
+    var(--material-secondary-shadow);
+  transition:
+    box-shadow   var(--material-local-duration-base, var(--material-duration-base)) var(--material-settle-ease),
+    border-color var(--material-local-duration-base, var(--material-duration-base)) var(--material-glide-ease),
+    background   var(--material-local-duration-base, var(--material-duration-base)) var(--material-glide-ease),
+    transform    var(--material-local-duration-fast, var(--material-duration-fast)) var(--material-lift-ease);
+}
+
+/* The two states, same as the primary carrier: rest and lift. A link inside a
+   bridge lifts on hover or focus; the aside and the strip item stay at rest. */
+:where(.spw-route-bridge__links > li > a):is(:hover, :focus-visible) {
+  --material-secondary-shadow: var(--material-shadow-lift);
+  --material-secondary-border: color-mix(
+    in oklab,
+    var(--material-prime-color) 42%,
+    var(--material-local-border-color, var(--material-line))
+  );
+}
+
+/* Matte is the clear-contrast safeguard at every altitude: no specular return
+   on a secondary surface either, and a flat one-pixel foot instead of a lift. */
+:where([data-spw-metamaterial="matte"]) :where(
+  .spw-route-bridge,
+  .spw-route-bridge__links > li > a,
+  .spw-reason-strip > *,
+  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+) {
+  --material-highlight-inset: none;
+  --material-secondary-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 8%, transparent);
+}
+
+/* Glass returns light through the veil too, so the veil thins. */
+:where([data-spw-metamaterial="glass"]) :where(
+  .spw-route-bridge,
+  .spw-route-bridge__links > li > a,
+  .spw-reason-strip > *,
+  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+) {
+  --material-veil-opacity: calc(0.22 + (0.2 * var(--spw-tangibility, 0.5)));
 }
 
 /* ==========================================================================
    3. Material kinds (Refined with oklab)
    ========================================================================== */
 
-:where([data-spw-metamaterial="matte"]) {
+/* Palette-depth: a frame returns the light its canopy admits. Resolve on
+   the host: the root biome attenuation has already computed before local
+   canopy reports arrive. Only the inset changes; ink keeps its own budget. */
+:where(.spw-frame, .spw-svg-figure) {
+  --material-highlight-inset: inset 0 1px 0 color-mix(in oklab, white calc(
+    100% * clamp(0, var(--material-specular, 0.28), 1)
+    * (1 - clamp(0, (
+      var(--spw-canopy, 0) + var(--spw-canopy-depth, 0)
+      + var(--spw-canopy-edge, 0) + var(--spw-canopy-sibling, 0)
+      + var(--spw-edge-proximity, 0) * 0.14
+    ) * var(--spw-enhancement-factor, 1), 1))
+  ), transparent);
+}
+
+/* Global substrate projection via html[data-spw-base-metamaterial] on hosts
+   that have not declared an explicit local data-spw-metamaterial attribute. */
+:where(html[data-spw-base-metamaterial="matte"]) :where(
+  .spw-frame,
+  .frame-card,
+  :is(.spw-panel, .frame-panel),
+  .mode-panel,
+  .operator-card
+):not([data-spw-metamaterial]) {
+  --material-highlight-inset: none;
   --material-local-background:
     linear-gradient(
       180deg,
@@ -144,12 +301,131 @@
     );
   --material-local-border-color: color-mix(in oklab, var(--material-line) 92%, var(--material-prime-color) 8%);
   --material-local-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 8%, transparent);
+  color: var(--material-ink-matte-strong, var(--ink-on-matte-strong, var(--material-ink-matte)));
+}
+
+:where(html[data-spw-base-metamaterial="matte"]) :where(
+  .spw-frame,
+  .frame-card,
+  :is(.spw-panel, .frame-panel),
+  .mode-panel,
+  .operator-card
+):not([data-spw-metamaterial]) :where(p, li, dd, figcaption, [data-spw-textual-role="note"], .spec-kicker) {
+  color: var(--material-ink-matte-soft);
+}
+
+:where(html[data-spw-base-metamaterial="paper"]) :where(
+  .spw-frame,
+  .frame-card,
+  :is(.spw-panel, .frame-panel),
+  .mode-panel,
+  .operator-card
+):not([data-spw-metamaterial]) {
+  --material-local-background: color-mix(in oklab, var(--material-surface) 96%, rgba(215, 193, 160, 0.12));
+  --material-local-border-color: color-mix(in oklab, var(--material-line) 82%, rgba(120, 92, 64, 0.08));
+}
+
+:where(html[data-spw-base-metamaterial="field"]) :where(
+  .spw-frame,
+  .frame-card,
+  :is(.spw-panel, .frame-panel),
+  .mode-panel,
+  .operator-card
+):not([data-spw-metamaterial]) {
+  --material-local-background:
+    radial-gradient(
+      circle at 14% 18%,
+      color-mix(in oklab, var(--material-prime-color) 10%, transparent) 0%,
+      transparent 34%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--material-surface) 94%, transparent) 0%,
+      var(--material-surface) 100%
+    );
+  --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 16%, var(--material-line));
+}
+
+:where(html[data-spw-base-metamaterial="glass"]) :where(
+  .spw-frame,
+  .frame-card,
+  :is(.spw-panel, .frame-panel),
+  .mode-panel,
+  .operator-card
+):not([data-spw-metamaterial]) {
+  --material-local-background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--specular, white) 36%, transparent) 0%,
+      color-mix(in oklab, var(--material-surface) 92%, transparent) 100%
+    );
+  --material-local-border-color: color-mix(in oklab, var(--specular-soft, white) 48%, var(--material-line));
+  --material-local-shadow:
+    var(--material-shadow-rest),
+    var(--material-highlight-inset);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  :where(html[data-spw-base-metamaterial="glass"]:not([data-spw-filters="off"])) :where(
+    .spw-frame,
+    .frame-card,
+    :is(.spw-panel, .frame-panel),
+    .mode-panel
+  ):not([data-spw-metamaterial]) {
+    backdrop-filter: blur(var(--material-blur-soft)) saturate(1.04);
+    -webkit-backdrop-filter: blur(var(--material-blur-soft)) saturate(1.04);
+  }
+}
+
+/* Explicit metamaterial hosts own their surface corner, control corner, optics,
+   and operator-chip intents (promoted from /design/materials/ bench, 2026-12-01).
+   See .spw/conventions/material-physics.spw#geometry_and_pocket_expressions */
+:where(
+  .spw-frame,
+  .frame-card,
+  .media-card,
+  .operator-card,
+  :is(.spw-panel, .frame-panel),
+  .mode-panel,
+  .design-material-specimen
+):where(
+  [data-spw-metamaterial="matte"],
+  [data-spw-metamaterial="paper"],
+  [data-spw-metamaterial="bioplastic"],
+  [data-spw-metamaterial="ledger"],
+  [data-spw-metamaterial="field"],
+  [data-spw-metamaterial="glass"]
+) {
+  border-radius: var(--shape-surface, var(--component-radius));
+}
+
+:where([data-spw-metamaterial="matte"]) {
+  --shape-surface: 5px;
+  --component-radius: 5px;
+  --shape-control: 4px;
+  --spw-control-radius: 4px;
+  --spw-paper-corner: 4px;
+  --material-transmission: 0;
+  --material-specular: 0;
+  --material-blur: 0px;
+  --material-local-background:
+    linear-gradient(
+      180deg,
+      var(--material-surface-matte-strong),
+      color-mix(in oklab, var(--material-surface-matte) 96%, var(--material-prime-color) 4%)
+    );
+  --material-local-border-color: color-mix(in oklab, var(--material-line) 92%, var(--material-prime-color) 8%);
+  --material-local-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 8%, transparent);
+  --operator-chip-bg-intent: transparent;
+  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 30%, var(--material-line, var(--line, rgba(14, 18, 20, 0.14))));
+  --operator-chip-shadow-intent: none;
+  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 6%, transparent);
   /* Matte as the clear contrast safeguard: use strong ink for primary text by default.
      This fulfills the surface_material_contract for dense reading, forms, inspection. */
   color: var(--material-ink-matte-strong, var(--ink-on-matte-strong, var(--material-ink-matte)));
 }
 
-:where([data-spw-metamaterial="matte"]) :where(p, li, dd, figcaption, .frame-note, .spec-kicker) {
+:where([data-spw-metamaterial="matte"]) :where(p, li, dd, figcaption, [data-spw-textual-role="note"], .spec-kicker) {
   color: var(--material-ink-matte-soft);
 }
 
@@ -167,21 +443,80 @@
   color: var(--material-ink-contrast);
 }
 
-:where([data-spw-metamaterial="contrast"]) :where(p, li, dd, figcaption, .frame-note, .spec-kicker) {
+:where([data-spw-metamaterial="contrast"]) :where(p, li, dd, figcaption, [data-spw-textual-role="note"], .spec-kicker) {
   color: color-mix(in oklab, var(--material-ink-contrast) 82%, var(--material-prime-color) 18%);
 }
 
 :where([data-spw-metamaterial="paper"]) {
+  --shape-surface: 2px;
+  --component-radius: 2px;
+  --shape-control: 2px;
+  --spw-control-radius: 2px;
+  --spw-paper-corner: 2px;
+  --material-transmission: 0;
+  --material-specular: 0.04;
+  --material-blur: 0px;
   --material-local-background: color-mix(in oklab, var(--material-surface) 96%, rgba(215, 193, 160, 0.12));
   --material-local-border-color: color-mix(in oklab, var(--material-line) 82%, rgba(120, 92, 64, 0.08));
+  --operator-chip-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 9%, var(--material-surface-matte, var(--surface-matte, #f7f4ee)));
+  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 12%, transparent);
+  --operator-chip-shadow-intent: inset 0 1px 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent);
+  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 14%, var(--material-surface-matte, var(--surface-matte, #f7f4ee)));
 }
 
 :where([data-spw-metamaterial="bioplastic"]) {
+  --shape-surface: 16px;
+  --component-radius: 16px;
+  --shape-control: var(--radius-pill, 999px);
+  --spw-control-radius: var(--radius-pill, 999px);
+  --spw-paper-corner: var(--radius-pill, 999px);
+  --material-transmission: 0.12;
+  --material-specular: 0.24;
+  --material-blur: 4px;
   --material-local-background: color-mix(in oklab, var(--material-surface) 94%, var(--material-prime-color) 6%);
   --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 22%, var(--material-line));
+  --operator-chip-bg-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 14%, color-mix(in srgb, var(--specular, #fff) 30%, transparent));
+  --operator-chip-border-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 28%, transparent);
+  --operator-chip-shadow-intent: inset 0 0 0 1px color-mix(in srgb, var(--specular, #fff) 40%, transparent);
+  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--material-prime-color, var(--active-op-color, var(--teal))) 22%, color-mix(in srgb, var(--specular, #fff) 30%, transparent));
+}
+
+:where([data-spw-metamaterial="ledger"]) {
+  --shape-surface: 0px;
+  --component-radius: 0px;
+  --shape-control: 0px;
+  --spw-control-radius: 0px;
+  --spw-paper-corner: 0px;
+  --material-transmission: 0;
+  --material-specular: 0.02;
+  --material-blur: 0px;
+  --material-local-background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--material-prime-color) 26%, transparent) 0 1px,
+      transparent 1px 100%
+    ),
+    var(--material-surface-matte);
+  --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 22%, var(--material-line));
+  --operator-chip-bg-intent: linear-gradient(0deg, color-mix(in srgb, var(--active-op-color, var(--teal)) 55%, transparent) 0 2px, transparent 2px);
+  --operator-chip-border-intent: transparent;
+  --operator-chip-shadow-intent: none;
+  --operator-chip-hover-bg-intent: linear-gradient(0deg, color-mix(in srgb, var(--active-op-color, var(--teal)) 80%, transparent) 0 2px, color-mix(in srgb, var(--active-op-color, var(--teal)) 6%, transparent) 2px);
+}
+
+:where([data-spw-metamaterial="ledger"]) :where(.spw-chip) {
+  border-inline-width: 0;
 }
 
 :where([data-spw-metamaterial="field"]) {
+  --shape-surface: 8px;
+  --component-radius: 8px;
+  --shape-control: 6px;
+  --spw-control-radius: 6px;
+  --spw-paper-corner: 6px;
+  --material-transmission: 0.06;
+  --material-specular: 0.16;
+  --material-blur: 0px;
   --material-local-background:
     radial-gradient(
       circle at 14% 18%,
@@ -194,6 +529,10 @@
       var(--material-surface) 100%
     );
   --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 16%, var(--material-line));
+  --operator-chip-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 16%, transparent);
+  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 48%, transparent);
+  --operator-chip-shadow-intent: 0 0 0 3px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent), 0 0 12px color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
+  --operator-chip-hover-bg-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 24%, transparent);
 }
 
 :where([data-spw-metamaterial="signal"]) {
@@ -202,39 +541,158 @@
 }
 
 :where([data-spw-metamaterial="glass"]) {
+  --shape-surface: 12px;
+  --component-radius: 12px;
+  --shape-control: 10px;
+  --spw-control-radius: 10px;
+  --spw-paper-corner: 10px;
+  --material-transmission: 0.18;
+  --material-specular: 0.42;
+  --material-blur: 10px;
   --material-local-background:
     linear-gradient(
       180deg,
-      color-mix(in oklab, #fff 12%, transparent) 0%,
+      color-mix(in oklab, var(--specular, white) 40%, transparent) 0%,
       color-mix(in oklab, var(--material-surface) 92%, transparent) 100%
     );
-  --material-local-border-color: color-mix(in oklab, #fff 14%, var(--material-line));
+  --material-local-border-color: color-mix(in oklab, var(--specular-soft, white) 50%, var(--material-line));
   --material-local-shadow:
     var(--material-shadow-rest),
     var(--material-highlight-inset);
+  --operator-chip-bg-intent: linear-gradient(180deg, color-mix(in srgb, var(--specular, #fff) 46%, transparent), color-mix(in srgb, var(--specular, #fff) 8%, transparent));
+  --operator-chip-border-intent: color-mix(in oklab, var(--active-op-color, var(--teal)) 26%, var(--specular-soft, #fff));
+  --operator-chip-shadow-intent: inset 0 1px 0 color-mix(in srgb, var(--specular, #fff) 70%, transparent), 0 1px 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent);
+  --operator-chip-hover-bg-intent: linear-gradient(180deg, color-mix(in srgb, var(--specular, #fff) 60%, transparent), color-mix(in srgb, var(--specular, #fff) 14%, transparent));
 }
 
-/* Site utility and satchel (floating chrome) participate in material definition/tunability.
-   When they carry data-spw-metamaterial (synced from global base or local), their surfaces use the
-   current glass/matte/contrast treatment. This audits consistency: utilities/satchel now mind the
-   same material contract as frames, specimens, notices. Tap/hold/drag on them are attentional gestures
-   that should feel the material physics (e.g. no blur on matte, strong ink for legibility). */
-:where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel)[data-spw-metamaterial="matte"] {
-  background: var(--material-surface-matte);
+/* A traced card keeps the gesture sheen, and the material names the light. */
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-spw-metamaterial="paper"]) :where([data-spw-kind="panel"], [data-spw-kind="frame"], .spw-panel, .spw-frame)[data-spw-charge="charging"],
+  :where([data-spw-kind="panel"], [data-spw-kind="frame"], .spw-panel, .spw-frame)[data-spw-metamaterial="paper"][data-spw-charge="charging"] {
+    box-shadow:
+      inset var(--spw-trace-shift, 0px) 0 calc(28px * var(--spw-expression-resonance, 1))
+        color-mix(in oklab, var(--paper-warm, var(--paper)) 48%, transparent);
+  }
+
+  :where([data-spw-metamaterial="glass"]) :where([data-spw-kind="panel"], [data-spw-kind="frame"], .spw-panel, .spw-frame)[data-spw-charge="charging"],
+  :where([data-spw-kind="panel"], [data-spw-kind="frame"], .spw-panel, .spw-frame)[data-spw-metamaterial="glass"][data-spw-charge="charging"] {
+    box-shadow:
+      var(--material-highlight-inset),
+      inset var(--spw-trace-shift, 0px) 0 calc(22px * var(--spw-expression-resonance, 1))
+        color-mix(in oklab, var(--specular, white) 55%, transparent);
+  }
+
+  :where([data-spw-metamaterial="ledger"]) :where([data-spw-kind="panel"], [data-spw-kind="frame"], .spw-panel, .spw-frame)[data-spw-charge="charging"],
+  :where([data-spw-kind="panel"], [data-spw-kind="frame"], .spw-panel, .spw-frame)[data-spw-metamaterial="ledger"][data-spw-charge="charging"] {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--material-prime-color) 28%, transparent),
+      inset var(--spw-trace-shift, 0px) 0 calc(12px * var(--spw-expression-resonance, 1))
+        color-mix(in oklab, var(--material-prime-color) 18%, transparent);
+  }
+
+  :where([data-spw-metamaterial="matte"]) :where([data-spw-kind="panel"], [data-spw-kind="frame"], .spw-panel, .spw-frame)[data-spw-charge="charging"],
+  :where([data-spw-kind="panel"], [data-spw-kind="frame"], .spw-panel, .spw-frame)[data-spw-metamaterial="matte"][data-spw-charge="charging"] {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--material-line) 40%, transparent);
+  }
+}
+
+/* Floating chrome and pocket expressions participate in the metamaterial contract.
+   Reading comes first: every floating surface takes an opaque enough ground that
+   underlying prose cannot bleed through, while inheriting the active material's
+   corner, edge, and optics (explicit [data-spw-metamaterial] or html base).
+   See .spw/conventions/material-physics.spw#geometry_and_pocket_expressions */
+:where(
+  html[data-spw-base-metamaterial="matte"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="matte"]
+) {
+  background: var(--material-surface-matte-strong, var(--material-surface-matte));
+  border-color: color-mix(in oklab, var(--material-ink-matte) 22%, transparent);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 10%, transparent);
   color: var(--material-ink-matte-strong);
   backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
-:where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel)[data-spw-metamaterial="glass"] {
-  background: var(--material-surface);
-  color: var(--material-ink);
+
+:where(
+  html[data-spw-base-metamaterial="paper"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="paper"]
+) {
+  background: color-mix(in oklab, var(--material-surface-matte-strong, var(--material-surface)) 96%, rgba(215, 193, 160, 0.16));
+  border-color: color-mix(in oklab, var(--material-line) 82%, rgba(120, 92, 64, 0.18));
+  border-radius: 2px;
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--material-ink) 8%, transparent);
+  color: var(--material-ink-strong, var(--material-ink));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
+
+:where(
+  html[data-spw-base-metamaterial="field"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="field"]
+) {
+  background: color-mix(in oklab, var(--material-surface-matte-strong, var(--material-surface)) 92%, var(--material-prime-color) 8%);
+  border-color: color-mix(in oklab, var(--material-prime-color) 42%, var(--material-line));
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--material-prime-color) 14%, transparent), 0 4px 14px color-mix(in oklab, var(--material-prime-color) 14%, transparent);
+  color: var(--material-ink-strong, var(--material-ink));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:where(
+  html[data-spw-base-metamaterial="bioplastic"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="bioplastic"]
+) {
+  background: color-mix(in oklab, var(--material-surface-matte-strong, var(--material-surface)) 90%, var(--material-prime-color) 10%);
+  border-color: color-mix(in oklab, var(--material-prime-color) 34%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--specular, #fff) 48%, transparent), 0 2px 8px color-mix(in oklab, var(--material-prime-color) 10%, transparent);
+  color: var(--material-ink-strong, var(--material-ink));
+}
+
+:where(
+  html[data-spw-base-metamaterial="ledger"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="ledger"]
+) {
+  background: var(--material-surface-matte);
+  border-color: color-mix(in oklab, var(--material-prime-color) 36%, var(--material-line));
+  border-inline-width: 0;
+  border-radius: 0px;
+  box-shadow: none;
+  color: var(--material-ink-strong, var(--material-ink));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:where(
+  html[data-spw-base-metamaterial="glass"] :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
+  :where(.spw-shell-utility-row, .spw-state-inspector__launch, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell)[data-spw-metamaterial="glass"]
+) {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--material-surface-strong) 95%, transparent),
+      color-mix(in oklab, var(--material-surface-matte) 93%, transparent)
+    );
+  border-color: color-mix(in oklab, var(--specular-soft, white) 52%, var(--material-line));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--specular, white) 72%, transparent),
+    var(--material-shadow-rest);
+  color: var(--material-ink-strong, var(--material-ink));
+}
+
 @supports (backdrop-filter: blur(1px)) {
   :where(html:not([data-spw-filters="off"])) :where(
+    html[data-spw-base-metamaterial="glass"] :where(.spw-shell-utility-row, .spw-state-inspector__panel, .spw-cauldron-chip, .spw-section-handle-shell):not([data-spw-metamaterial]),
     .spw-shell-utility-row[data-spw-metamaterial="glass"],
-    .spw-state-inspector__panel[data-spw-metamaterial="glass"]
+    .spw-state-inspector__panel[data-spw-metamaterial="glass"],
+    .spw-cauldron-chip[data-spw-metamaterial="glass"],
+    .spw-section-handle-shell[data-spw-metamaterial="glass"]
   ) {
-    backdrop-filter: blur(var(--material-blur-soft));
-    -webkit-backdrop-filter: blur(var(--material-blur-soft));
+    backdrop-filter: blur(var(--material-blur-soft)) saturate(1.06);
+    -webkit-backdrop-filter: blur(var(--material-blur-soft)) saturate(1.06);
   }
 }
 
@@ -243,10 +701,12 @@
    This makes matte a reliable clear-contrast page posture when chosen in settings
    without forcing every child to carry the attr. Used by design hub experiments and
    any route that wants the safeguard for its primary reading surfaces. */
-:where(body[data-spw-base-metamaterial="matte"]) :where(.site-frame, .frame-card, .frame-panel, .mode-panel, [data-spw-component-kind]:not(body):not(main), [data-spw-kind]:not(body):not(main)) {
-  /* Inherit the matte projection; explicit metamaterial on a child can still override. */
-}
-:where(body[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.site-frame, .frame-card, .frame-panel, .mode-panel, [data-spw-component-kind]:not(body):not(main), [data-spw-kind]:not(body):not(main)) {
+/* Read the base metamaterial from either root. The preflight seed runs in <head>,
+   where there is no body yet, so a body-only selector could not colour the first
+   paint; every other base-metamaterial rule in the tree already keys on html.
+   Children inherit the matte projection, and an explicit data-spw-metamaterial on
+   a child still wins on cascade and specificity. */
+:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]), [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"])) {
   /* When matte + high-contrast, force the strongest clear ink for the treatment. */
   color: var(--material-ink-matte-strong);
 }
@@ -269,7 +729,7 @@
       var(--material-surface) 100%
     );
   --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 24%, var(--material-line));
-  --material-local-shadow: var(--material-shadow-rest), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  --material-local-shadow: var(--material-shadow-rest), inset 0 1px 0 var(--specular-soft, rgba(255, 255, 255, 0.38));
 }
 
 /* ==========================================================================
@@ -298,7 +758,7 @@
 @supports selector(:has(*)) {
   :where(
     .frame-card:has(img, video, canvas, .frame-card-media):not([data-spw-overlay]),
-    .site-frame:has(img, video, canvas):not([data-spw-overlay])
+    .spw-frame:has(img, video, canvas):not([data-spw-overlay])
   )::after {
     content: "";
     position: absolute;
@@ -310,5 +770,113 @@
     z-index: var(--material-layer-overlay);
     border-radius: inherit;
     transition: opacity var(--material-duration-base) var(--material-glide-ease);
+  }
+}
+
+/* ==========================================================================
+   6. Atmospheric Lighting & Interactive Posture Immersion
+   ========================================================================== */
+
+/* Reading Posture: Focused diffuse illumination & distraction minimization */
+:where(html[data-spw-interaction-context="reading"], body[data-spw-layout="reading"]) :where(main article, .prose, .focus-lens-container) {
+  text-rendering: optimizeLegibility;
+}
+
+:where(html[data-spw-interaction-context="reading"]) :where(.spec-strip:not(:hover):not(:focus-within), .domain-kicker) {
+  opacity: 0.76;
+  filter: saturate(0.85);
+  transition: opacity var(--duration-base, 220ms) ease, filter var(--duration-base, 220ms) ease;
+}
+
+/* Inspection Posture: Structural lucidity & luminous hairline edges */
+:where(html[data-spw-interaction-context="inspecting"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel) {
+  --material-local-border-color: color-mix(in oklab, var(--active-op-color, #008080) 38%, var(--line-strong));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--active-op-color, #008080) 14%, transparent),
+    var(--material-local-shadow);
+}
+
+:where(html[data-spw-interaction-context="inspecting"]) :where(.spw-delimiter, .frame-sigil, .spec-pill) {
+  opacity: 1;
+  filter: saturate(1.15);
+}
+
+/* Collecting Posture: Warm magnetic resonance around saveable fragments */
+:where(html[data-spw-interaction-context="collecting"]) :where(.spw-living-term, [data-spw-guide-badge="collect"], [data-spw-operator]) {
+  box-shadow:
+    var(--spw-local-shadow, none),
+    0 0 0 1.5px color-mix(in srgb, var(--delight-color, #008080) 36%, transparent),
+    0 0 12px color-mix(in srgb, var(--delight-color, #008080) 18%, transparent);
+}
+
+/* Atmospheric Lighting: Ambient top-down specular highlight.
+   --surface-sheen follows color-scheme; do not restyle with a second
+   hardcoded white wash that ignores auto. */
+:where(.spw-frame, .frame-card, .mode-panel, .operator-card) {
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      color-mix(in srgb, var(--active-op-color, #008080) calc(5% * var(--spw-charge-field, 1)), transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      var(--surface-sheen, rgba(255, 255, 255, 0.08)) 0%,
+      transparent 32%
+    );
+}
+
+/* ─── Static Glyph Contract (Reduced Motion) ────────────────────────────
+   Precision geometric widget parts (radar polygons, mixer spokes, seed
+   vessels) pin transform/filter to a hard stop under reduced motion,
+   not just a faster duration — a snapping transform can still read as
+   a flash even at 0.01ms. reset/base.css §12 already speeds every
+   animation/transition site-wide; this adds the stronger "don't move
+   at all" contract, once, for the widgets that draw exact geometry.
+   Previously reimplemented independently in seed-card.css,
+   services-configurator.css, and boonhonk-mixer.css. */
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    /* seed-card */
+    .seed-card,
+    .seed-card::after,
+    .seed-field,
+    .seed-field-op,
+    .seed-field-label,
+    .seed-output,
+    .seed-action,
+    .seed-pivot-btn,
+    /* services-configurator */
+    .svc-polygon,
+    .svc-spoke,
+    .svc-center,
+    .svc-center-tier,
+    .svc-center-price,
+    .svc-node-dot,
+    .svc-node-label,
+    .svc-node-step,
+    .svc-cta,
+    .svc-cta__btn,
+    .svc-readout__bar::before,
+    .svc-legend__chip,
+    /* boonhonk-mixer */
+    .bhm-polygon,
+    .bhm-spoke,
+    .bhm-center,
+    .bhm-center-label,
+    .bhm-node-dot,
+    .bhm-node-label,
+    .bhm-color-preview,
+    .bhm-val,
+    .bhm-op-chip,
+    .bhm-taste-chip,
+    .bhm-secondary-polygon,
+    .bhm-taste-envelope,
+    .bhm-bias-ring
+  ) {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
   }
 }

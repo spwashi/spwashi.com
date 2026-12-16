@@ -29,7 +29,6 @@
 
   /* Line */
   --component-border: 1px solid var(--line, rgba(0, 128, 128, 0.18));
-  --component-border-strong: 1px solid var(--line-strong, rgba(0, 128, 128, 0.32));
   --component-border-quiet: 1px solid color-mix(in srgb, var(--line, rgba(0, 128, 128, 0.18)) 72%, transparent);
 
   /* Surface */
@@ -37,8 +36,6 @@
   --component-surface-strong: var(--surface-strong, rgba(255, 255, 255, 0.98));
   --component-surface-soft: color-mix(in srgb, var(--component-surface) 86%, transparent);
   --component-surface-matte: color-mix(in srgb, var(--component-surface-strong) 94%, var(--bg, #f7f4ee));
-  --component-surface-elevated:
-    color-mix(in srgb, var(--component-surface-strong) 96%, var(--component-accent) 4%);
 
   /* Shadow */
   --component-shadow: var(--spw-elevation-card-shadow, var(--shadow-base, 0 10px 24px rgba(0, 0, 0, 0.06)));
@@ -51,13 +48,6 @@
      Falls back through active-op-color (runtime) then teal primitive. */
   --component-accent: var(--semantic-accent, var(--active-op-color, var(--teal, #008080)));
   --component-accent-soft: color-mix(in srgb, var(--component-accent) 20%, transparent);
-  --component-accent-strong: color-mix(in srgb, var(--component-accent) 42%, transparent);
-  --component-accent-wash: color-mix(in srgb, var(--component-accent) 8%, transparent);
-
-  /* Semantic accent aliases for component contexts (secondary weight, subtle wash, emphasis) */
-  --component-accent-secondary: var(--semantic-accent-secondary, color-mix(in srgb, var(--component-accent) 72%, var(--ink-soft, var(--component-accent)) 28%));
-  --component-accent-subtle: var(--semantic-accent-subtle, color-mix(in srgb, var(--component-accent) 18%, transparent));
-  --component-accent-emphasis: var(--semantic-accent-emphasis, var(--component-accent));
 
   /* Route accent */
   --component-route-accent: var(--component-accent);
@@ -89,15 +79,11 @@
   /* Pretext */
   --pretext-line-gap: 0.18rem;
   --pretext-line-height: 1.55;
-  --pretext-width: auto;
-  --pretext-canonical-width: auto;
-  --pretext-projected-width: auto;
   --pretext-influence: 0;
   --pretext-direction: 0;
   --pretext-scaffold-opacity: 0.74;
 
   /* Component chrome */
-  --component-rail-width: 3px;
   --component-header-min-height: 1.5rem;
   --component-chip-height: var(--spw-control-min-height, 2rem);
 
@@ -122,17 +108,25 @@
    2. Base component ownership
    ========================================================================== */
 
-/* Shared registry: add only route-portable component nouns. */
+/* Shared registry: add only route-portable component nouns.
+
+   The shell header is excluded for the same reason `body` and `main` are below:
+   it is chrome, not a component. It carries data-spw-kind="shell", so without
+   the exclusion it inherited component-local layering — `z-index:
+   var(--component-layer-base)` (0) plus `isolation: isolate` — from the
+   `components` layer, which lands AFTER `shell` in the master layer order. That
+   silently overrode the header's own stacking and made every open-menu raise
+   unwinnable until it was escalated to a literal in the `ornament` layer. */
 :where(
-  [data-spw-component-kind],
-  [data-spw-kind],
-  .site-frame,
+  [data-spw-kind]:not(.site-header),
+  .spw-frame,
+  .spw-card,
   .frame-card,
   .media-card,
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -164,17 +158,22 @@
   isolation: isolate;
 }
 
+/* `container-type` implies `contain: layout`, which establishes a containing
+   block and removes intrinsic inline contribution. Key containment strictly on
+   authored HTML nouns (static classes and authored [data-spw-kind]) — never on
+   runtime-inferred [data-spw-component-kind] — so late hydration cannot collapse
+   or wrap elements seconds after first paint. */
 :where(
-  [data-spw-component-kind]:not(body):not(main),
-  [data-spw-kind]:not(body):not(main),
-  .site-frame,
+  [data-spw-kind]:not(body):not(main):not(.site-header):not(:is(.site-header, body > header) *):not([data-spw-slot]):not(.spw-component-tag):not(.mode-switch):not([data-spw-floating-chrome="true"]),
+  .spw-frame,
+  .spw-card,
   .frame-card,
   .media-card,
   .media-focus-card,
   .topic-reference-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -192,27 +191,45 @@
   container-type: inline-size;
 }
 
-:where(.frame-card, .operator-chip) {
+/* Cards and panels are flex columns that align their items to start, so a
+   chip or a button keeps its own width. An inline-size container has no width
+   of its own to keep: placed there it folds to its border (a figure, a lens,
+   a seed card in a folio panel). Containers, and wrappers whose direct child
+   is one, fill the card column; everything else still hugs its content. */
+:where(
+  :where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .spw-panel, .frame-panel, .mode-panel, .plan-card, .compare-card, .spec-column, .ref-card, .settings-state-card, .math-lens-card, .topic-reference-card)
+  > :is(
+    [data-spw-kind],
+    .spw-frame, .spw-card, .frame-card, .media-card, .media-focus-card, .topic-reference-card,
+    .software-card, .operator-card, .spw-panel, .frame-panel, .mode-panel, .plan-card,
+    .compare-card, .spec-column, .ref-card, .payment-card, .seed-card,
+    :has(> :is([data-spw-kind], .spw-card, .frame-card, .spw-panel, .frame-panel))
+  ):not([data-spw-slot], .spw-component-tag, .mode-switch, [data-spw-floating-chrome="true"], .spw-chip, a, button)
+) {
+  align-self: stretch;
+}
+
+:where(.spw-card, .frame-card, .spw-chip) {
   transition:
     transform 80ms var(--ease-settle, ease),
     box-shadow var(--component-transition-fast, 120ms ease),
     border-color var(--component-transition-fast, 120ms ease);
 }
 
-:where(.frame-card, .operator-chip):active {
+:where(.spw-card, .frame-card, .spw-chip):active {
   transform: scale(0.984);
 }
 
 /* Region flow utilities: opt in when a region or component needs explicit
    containment behavior rather than inheriting the route default. */
 :where(
-  .site-frame,
+  .spw-frame,
   .frame-card,
   .media-card,
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -232,13 +249,13 @@
 }
 
 :where(
-  .site-frame,
+  .spw-frame,
   .frame-card,
   .media-card,
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -263,7 +280,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -291,7 +308,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -314,7 +331,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -330,13 +347,44 @@
 }
 
 @media (pointer: coarse) {
+  /* Ground-control class. This components-layer floor beats shell compact
+     sizes, so floating chrome must be excluded rather than enlarged.
+     Chips and sigils take both axes; native buttons take block size only. */
   :where(
+    button,
+    summary,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    [role="button"],
+    .spw-chip,
+    .frame-sigil
+  ):not(:where(
+    [data-spw-floating-chrome] *,
+    .spw-section-handle-shell *
+  )) {
+    min-block-size: var(--touch-target-min, 2.75rem);
+    touch-action: manipulation;
+  }
+
+  :where(
+    .spw-chip,
+    .frame-sigil
+  ):not(:where(
+    [data-spw-floating-chrome] *,
+    .spw-section-handle-shell *
+  )) {
+    min-inline-size: var(--touch-target-min, 2.75rem);
+  }
+
+  :where(
+    .spw-card,
     .frame-card,
     .media-card,
     .media-focus-card,
     .software-card,
     .operator-card,
-    .frame-panel,
+    :is(.spw-panel, .frame-panel),
     .mode-panel,
     .plan-card,
     .compare-card,
@@ -349,6 +397,54 @@
   ) {
     --component-card-detail-opacity: 0.9;
   }
+}
+
+:where(html[data-spw-pointer-mode="coarse"]) :where(
+  button,
+  summary,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  .spw-chip,
+  .frame-sigil
+):not(:where(
+  [data-spw-floating-chrome] *,
+  .spw-section-handle-shell *
+)) {
+  min-block-size: var(--touch-target-min, 2.75rem);
+  touch-action: manipulation;
+}
+
+:where(html[data-spw-pointer-mode="coarse"]) :where(
+  .spw-chip,
+  .frame-sigil
+):not(:where(
+  [data-spw-floating-chrome] *,
+  .spw-section-handle-shell *
+)) {
+  min-inline-size: var(--touch-target-min, 2.75rem);
+}
+
+:where(html[data-spw-pointer-mode="coarse"]) :where(
+  .spw-card,
+  .frame-card,
+  .media-card,
+  .media-focus-card,
+  .software-card,
+  .operator-card,
+  :is(.spw-panel, .frame-panel),
+  .mode-panel,
+  .plan-card,
+  .compare-card,
+  .ref-card,
+  .settings-state-card,
+  .settings-nav-card,
+  .settings-structure-card,
+  .settings-map-card,
+  .pwa-status-card
+) {
+  --component-card-detail-opacity: 0.9;
 }
 
 :where([data-spw-region-flow="stack"], .spw-region-stack) {
@@ -373,6 +469,144 @@
   min-width: 0;
 }
 
+/* Structural section clusters: tight internal gap, breathing inter-cluster margin */
+:where([data-spw-cluster]) {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-stack-gap);
+
+  /* Box */
+  min-width: 0;
+  width: 100%;
+}
+
+:where([data-spw-cluster="actions"], [data-spw-cluster="buttons"]) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--component-gap-tight, 0.55rem);
+}
+
+:where([data-spw-cluster="spec"], [data-spw-cluster="tags"]) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  width: auto;
+  gap: var(--space-3xs, 0.25rem);
+}
+
+:where(main) > :where([data-spw-cluster]) + :where([data-spw-cluster]),
+:where(main) > :where([data-spw-cluster]) + :where(.spw-frame),
+:where(main) > :where(.spw-frame) + :where([data-spw-cluster]) {
+  margin-block-start: var(--page-section-gap-tight);
+}
+
+/* In-page navigation ribbon: landmark jumps with tactile chips and micro-interactions */
+:where(.page-index) {
+  display: block;
+  margin-block: 1rem 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line-dim, color-mix(in srgb, var(--ink, #111) 12%, transparent));
+  border-radius: var(--component-radius-loose, 0.75rem);
+  background: color-mix(in srgb, var(--component-surface-soft, #fff) 85%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--component-shadow-quiet, 0 2px 8px color-mix(in srgb, var(--shadow-color, #000) 6%, transparent));
+}
+
+:where(.page-index ul) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.page-index li) {
+  display: inline-flex;
+}
+
+:where(.page-index a) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  letter-spacing: -0.01em;
+  color: var(--ink-soft, color-mix(in srgb, var(--ink, #111) 75%, transparent));
+  border-radius: var(--radius-sm, 0.45rem);
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--op-frame-color, #008080)) 18%, transparent);
+  background: color-mix(in srgb, var(--active-op-color, var(--op-frame-color, #008080)) 4%, transparent);
+  text-decoration: none;
+  transition: color 150ms cubic-bezier(0.2, 0, 0, 1),
+              background 150ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+              transform 150ms cubic-bezier(0.2, 0, 0, 1),
+              box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:where(.page-index a)::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--active-op-color, var(--op-frame-color, #008080));
+  opacity: 0.38;
+  transform: scale(0.85);
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1),
+              opacity 150ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:where(.page-index a:hover, .page-index a:focus-visible) {
+  color: var(--ink-strong, var(--ink, #111));
+  border-color: var(--active-op-color, var(--op-frame-color, #008080));
+  background: color-mix(in srgb, var(--active-op-color, var(--op-frame-color, #008080)) 14%, transparent);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--active-op-color, #008080) 15%, transparent);
+  outline: none;
+}
+
+:where(.page-index a:hover, .page-index a:focus-visible)::before {
+  opacity: 0.9;
+  transform: scale(var(--spw-armed-scale, 1.01));
+}
+
+:where(.page-index a:focus-visible) {
+  outline: 2px solid var(--active-op-color, var(--op-frame-color, #008080));
+  outline-offset: 2px;
+}
+
+:where(.page-index a:is([aria-current="page"], [aria-current="true"], :target, [data-spw-active="true"])) {
+  color: var(--ink-strong, var(--ink, #111));
+  border-color: var(--active-op-color, var(--op-frame-color, #008080));
+  background: color-mix(in srgb, var(--active-op-color, var(--op-frame-color, #008080)) 18%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color, #008080) 28%, transparent),
+              0 3px 8px color-mix(in srgb, var(--active-op-color, #008080) 14%, transparent);
+}
+
+:where(.page-index a:is([aria-current="page"], [aria-current="true"], :target, [data-spw-active="true"]))::before {
+  opacity: 1;
+  transform: scale(var(--spw-burst-scale, 1.012));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--active-op-color, #008080) 50%, transparent);
+}
+
+:where(.page-index a:active) {
+  transform: translateY(0);
+  background: color-mix(in srgb, var(--active-op-color, var(--op-frame-color, #008080)) 24%, transparent);
+}
+
+:where(.page-index:has(a:is([aria-current="page"], :target))) {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--op-frame-color, #008080)) 26%, var(--line-dim, var(--line-quiet, color-mix(in srgb, var(--ink, #111) 12%, transparent))));
+}
+
 :where([data-spw-region-flow="overlay"], .spw-region-overlay) {
   /* Layout */
   display: grid;
@@ -390,22 +624,30 @@
 }
 
 /* Lift ordinary flow content above generated rails, seams, and debug labels.
-   Floating chrome keeps its own geometry contract and must opt out here. */
+   Floating chrome keeps its own geometry contract and must opt out here.
+
+   The shell header opts out as a parent: it carries both data-spw-kind and a
+   runtime-mirrored data-spw-component-kind, so without the exclusion every
+   header child — the disclosure nav and .header-surface included — was forced
+   to `position: relative; z-index: 1` from the `components` layer. That
+   overrode the nav's own `position: fixed` menu topologies and inverted the
+   surface's `z-index: -1`. */
 :where(
-  [data-spw-component-kind] > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  [data-spw-kind] > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .site-frame > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .frame-card > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .media-card > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .media-focus-card > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .software-card > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .operator-card > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .frame-panel > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .mode-panel > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .plan-card > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .compare-card > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .spec-column > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell),
-  .ref-card > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell)
+  :is(
+    [data-spw-kind]:not(.site-header),
+    .spw-frame,
+    .frame-card,
+    .media-card,
+    .media-focus-card,
+    .software-card,
+    .operator-card,
+    :is(.spw-panel, .frame-panel),
+    .mode-panel,
+    .plan-card,
+    .compare-card,
+    .spec-column,
+    .ref-card
+  ) > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell)
 ) {
   position: relative;
   z-index: 1;
@@ -427,8 +669,8 @@
    an explicit stretch, prose slots collapse to min-content and render as a
    vertical ribbon of words. */
 :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .media-card,
   .software-card,
@@ -449,14 +691,16 @@
 :where([data-spw-slot="header"], .frame-topline, .frame-heading) {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  /* flex-start + meta margin-inline-start:auto parks the tag without
+     distributing leftover between `{`, sigil, and title. */
+  justify-content: flex-start;
   flex-wrap: wrap;
   /* Block gap < inline gap: wrapped meta/actions sit closer under the title. */
   gap: var(--gap-block-tight, 0.45rem) var(--spw-slot-gap, clamp(0.6rem, 1.6vw, 0.9rem));
   min-width: 0;
 }
 
-:where(.frame-topline) {
+:where(.frame-topline, .spw-frame > [data-spw-slot="header"], [data-spw-kind="frame"] > [data-spw-slot="header"]) {
   align-items: center;
   min-height: var(--component-header-min-height);
   margin-bottom: 0;
@@ -469,7 +713,7 @@
     box-shadow var(--spw-component-settle-transition, 220ms var(--ease-settle, ease));
 }
 
-:where(.site-frame[data-state~="active"] .frame-topline) {
+:where(.spw-frame[data-state~="active"] .frame-topline) {
   border-bottom-color: color-mix(in srgb, var(--component-accent) 32%, transparent);
 }
 
@@ -490,11 +734,20 @@
   max-inline-size: 100%;
 }
 
-/* When meta wraps under the title, occupy the full row instead of a right stub. */
+/* Park meta at the end of the heading row. Do not flex-grow into a 10rem
+   track that clips `threshold` when leftover is tight. Spec strips may wrap. */
 :where(
   [data-spw-slot="header"] > [data-spw-slot="meta"],
   .frame-heading > [data-spw-slot="meta"],
-  .frame-topline > [data-spw-slot="meta"],
+  .frame-topline > [data-spw-slot="meta"]
+) {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  justify-content: flex-end;
+}
+
+:where(
   .frame-topline > .spec-strip,
   .frame-topline > .frame-operators
 ) {
@@ -537,7 +790,7 @@
   display: none;
 }
 
-:where(.spw-semantic-seam[data-spw-generated="semantic-chrome"]) {
+:where(.spw-semantic-seam) {
   display: none;
 }
 
@@ -585,7 +838,7 @@
 }
 
 :where([data-spw-empty="true"], [data-spw-component-state="empty"], [data-spw-component-state="default"], [data-spw-lifecycle="empty"], [data-spw-lifecycle="default"])
-  :where(.frame-sigil, .spw-component-tag, .spw-guide-chip, .operator-chip[data-spw-nav-tokenized]) {
+  :where(.frame-sigil, .spw-component-tag, .spw-guide-chip, .spw-chip[data-spw-nav-tokenized]) {
   opacity: calc(0.42 + (var(--spw-pre-state-visibility, 0.34) * 0.28));
 }
 
@@ -619,6 +872,16 @@
       var(--component-module-rail-start),
       var(--component-module-rail-end)
   );
+}
+
+/* At pocket width a body slot's content starts on its own edge, the frame
+   heading's (effects/material.css), so a rail at inset 0 sat under the first
+   letters. There the rail steps into the gutter beside the content, a margin
+   mark that still names the module without crowding what it marks. */
+@media (max-width: 45rem) {
+  :where([data-spw-module])::after {
+    inset-inline-start: calc(-0.4rem - var(--component-module-rail-width));
+  }
 }
 
 /* Hydration/context states are visual confidence cues, not layout states. */
@@ -704,7 +967,7 @@
 }
 
 :where(html[data-spw-module-visuals="on"]) :where(
-  [data-spw-module-evaluates~="semantics"] .operator-chip,
+  [data-spw-module-evaluates~="semantics"] .spw-chip,
   [data-spw-module-evaluates~="semantics"] .frame-sigil,
   [data-spw-module-evaluates~="semantics"] .frame-card-sigil,
   [data-spw-module-evaluates~="semantics"] .spec-pill
@@ -860,6 +1123,18 @@
   --spw-architecture-salience: calc(var(--spw-architecture-salience, 0.6) * 1.05);
 }
 
+/* The dimensions above (locality, charge, region, region-role, machinability,
+   physics-reason) accumulate into --spw-architecture-salience and
+   --spw-motion-scale. Nothing in THIS file reads them.
+
+   They are resolved and spent in systems/field-physics.css, which also holds
+   the affordance dimension, the recipe for adding your own, and the concept
+   twinkle. If you are following a dimension to find out what it does, go
+   there — it is the whole system in one file.
+
+   Motion is the exception: --spw-motion-scale folds into --spw-motion-quick /
+   -settle / -expressive in tokens/core.css. */
+
 /* Color/contrast audit across components: ensure material tunability and semantic contrast tokens
    (from tokens/core: --text-on-matte*, --material-ink-matte-strong, --ink-on-*) propagate to component
    foundations (cards, frames, controls) for better legibility on glass/matte/contrast, dark, high-contrast.
@@ -925,7 +1200,11 @@ html[data-spw-cauldron-candidate-visibility="prominent"] .spw-living-term[aria-p
     outline-color var(--spw-control-transition-fast, 120ms ease);
 }
 
-:is(.spw-living-term, [data-spw-living-term], [data-spw-gesture-contract*="prime"])[data-spw-cauldron-candidate="true"]:not([data-spw-prime-state]):not(.cauldron-ingredient):not([data-spw-groundable="false"]) {
+/* Terms only. A gesture contract that mentions prime also lands on main,
+   sections, and paragraphs ("hold:prime-to-cauldron"), and an underline on a
+   block propagates to every line inside it — ruling the whole page and hiding
+   which words are links. */
+:is(.spw-living-term, [data-spw-living-term])[data-spw-cauldron-candidate="true"]:not([data-spw-prime-state]):not(.cauldron-ingredient):not([data-spw-groundable="false"]) {
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-thickness: 0.06em;
@@ -1018,8 +1297,16 @@ html[data-spw-cauldron-candidate-visibility="subtle"] {
   --component-module-rail-end: color-mix(in srgb, var(--op-object-color, var(--component-accent)) 20%, transparent);
 }
 
-/* Region profiler + deferred enrichment: reserve outline budget before harmony rails activate. */
-:where([data-spw-region-state]) {
+/* Region profiler + deferred enrichment: reserve outline budget before harmony rails activate.
+
+   The document roots and shell header are excluded. The region profiler writes
+   data-spw-region-state onto <html>/<body> as well as onto in-page regions, so
+   without the exclusion `contain: layout` applied to a full-document box — establishing a
+   containing block for EVERY `position: fixed` descendant in the document.
+   Console, state-inspector, discovery toasts, region-menu and site-search all
+   append themselves to document.body, so all of them were being contained by
+   the full-height body box instead of the viewport. */
+:where([data-spw-region-state]:not(html):not(body):not(.site-header)) {
   contain: layout style;
   min-width: 0;
   outline: var(--spw-layout-shift-guard, 1px) solid transparent;
@@ -1064,14 +1351,14 @@ html[data-spw-cauldron-candidate-visibility="subtle"] {
   margin-block: calc(var(--local-bleed-offset) * -1);
 }
 
-:where(.site-frame, .frame-panel, .frame-card, .plan-card) > .spw-bleed:first-child,
-:where(.site-frame, .frame-panel, .frame-card, .plan-card) > .spw-bleed-block:first-child {
+:where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .plan-card) > .spw-bleed:first-child,
+:where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .plan-card) > .spw-bleed-block:first-child {
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;
 }
 
-:where(.site-frame, .frame-panel, .frame-card, .plan-card) > .spw-bleed:last-child,
-:where(.site-frame, .frame-panel, .frame-card, .plan-card) > .spw-bleed-block:last-child {
+:where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .plan-card) > .spw-bleed:last-child,
+:where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .plan-card) > .spw-bleed-block:last-child {
   border-end-start-radius: inherit;
   border-end-end-radius: inherit;
 }

@@ -1,0 +1,27 @@
+# Factshift tool palette attention — source-based hypothesis, 2026-12-10
+
+#>factshift_tool_palette_attention_2026_12
+#:cache #!factshift #!attention #!hierarchy
+#:layer #!pragmatics
+#:operation #!cache
+#:fixity #!experimental
+
+^"insight"{
+  id = "factshift-tool-palette-attention"
+  operation = "cache"
+  fixity = "experimental"
+  source = "Creator request for visual psychology; source review of the canvas and its interaction contract. Browser preview was unavailable."
+  claim = "The tool palette may make available actions harder to notice and read than the active tool, particularly without hover."
+  evidence = #[
+    `workers/factshift-center/app/src/stylesheets/interaction/tool-palette.scss sets palette opacity to 0.65 at rest and 0.95 on hover or focus, with 0.65rem button text and #999 ink on #222; active buttons use accent color and border.`,
+    `The coarse-pointer rule raises button height and text size, but the rest opacity remains.`,
+    `workers/factshift-center/app/src/index.html names the palette Superpower tools and places it with the focal controls; .agents/plans/factshift-center/INTERACTION.md describes priming and actualizing tools.`,
+  ][reg=set]
+  pattern_consideration = #[
+    `Compare palette rest and focus states with the focal mark and title, on a new visit and with a tool active.`,
+    `Compare a coarse-pointer phone with a desktop keyboard session; preserve the canvas as the primary field.`,
+  ][reg=set]
+  expansion_prime = "If the probe confirms the gap, adjust the palette's rest legibility and active-state distinction in tool-palette.scss as one bounded hierarchy patch; retain focus visibility and touch sizing."
+  validation = "Inspect a fresh local app at phone and desktop widths, including keyboard focus, an active tool, and reduced motion; compare computed contrast over the actual canvas. Run the app build and relevant checks after any implementation."
+  do_not_promote_until = "A rendered comparison shows that the palette is difficult to identify or read without making the canvas visually subordinate."
+}

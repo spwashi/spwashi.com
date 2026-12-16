@@ -73,8 +73,12 @@
   align-content: start;
 }
 
+/* Third instance of the same shape: display:grid with no track, so the implicit
+   auto column sizes to max-content and a prose item overruns its own card.
+   Measured on /about/ at broadsheet, 150px of track inside 112px. */
 :where(.returner-ledger-item) {
   display: grid;
+  grid-template-columns: minmax(0, 100%);
   gap: 0.32rem;
   padding-left: 0.85rem;
   border-left: 2px solid color-mix(in srgb, var(--active-op-color, #008080) 28%, transparent);
@@ -84,9 +88,20 @@
   color: var(--ink);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 61.25rem) {
   :where(.returner-grid) {
     grid-template-columns: 1fr;
+  }
+}
+
+/* The viewport is the wrong ruler: on /services/, /topics/ and /play/ the
+   reentry frame is a 469px column of a wide spread, so the query above never
+   fires. .spw-frame is already an inline-size container (foundation.css). */
+@supports (container-type: inline-size) {
+  @container (max-width: 46rem) {
+    :where(.returner-grid) {
+      grid-template-columns: 1fr;
+    }
   }
 }
 
@@ -155,7 +170,7 @@
   border-left: 2px solid color-mix(in srgb, var(--active-op-color, #008080) 26%, transparent);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 61.25rem) {
   :where(.gratitude-grid) {
     grid-template-columns: 1fr;
   }

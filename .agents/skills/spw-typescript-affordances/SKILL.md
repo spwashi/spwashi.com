@@ -7,38 +7,46 @@ description: Use TypeScript where checks and contracts pay off. Do not convert t
 
 Read first: `../_shared/site-workflow.md`, `../_shared/site-vs-workbench.md`.
 
-## Intent (honest)
+---
 
-It was unclear whether the site should become a TypeScript codebase. What proved
-useful was typing **build and validation**, not rewriting every module.
+## ⚡ Quick Strike
 
-## Use TypeScript for
+* **Where TS Lives:** Build tooling (`scripts/ts/`), contract checkers, shared type contracts (`types/`), and portable kernel edges (`public/ts/`).
+* **Where TS Does Not Live:** Public routes, DOM narratives, and ordinary progressive modules. They stay vanilla ES modules so the browser runs what the repo shows, with no build between a reader and the source.
+* **Stop Condition:** Converting route `index.html` scripts or a progressive module to TypeScript is out of scope. Add JSDoc against `types/` instead.
 
-| Surface | Why |
-|---------|-----|
-| `scripts/ts/site-contracts/` | Route body keys, manifest shape |
-| `scripts/ts/runtime-contracts.mts` | Catalog mount/feature hygiene |
-| `scripts/ts/css-manifest.mts` | BEHAVIOR_SCOPES / ROUTE_SCOPES |
-| `public/ts/*` (few files) | bus, feeds, dom-contracts—portable edges |
+---
 
-## Prefer plain JS for
+## 🛡️ Constitutional Guardrails
 
-- Route modules, most `interface/` and `runtime/` processes
-- Quick progressive enhancement
-- Anything that is mostly DOM narrative
+* 🚫 **No Client-Side Transpilation Bundlers:** The public site serves standard `.js` ES modules directly to the browser.
+* 🚫 **No Runtime npm Types:** Do not import `@types/*` into client-facing scripts.
+* 🚫 **Preserve Vanilla JS Ergonomics:** In plain JS runtime files, use `Object.freeze()`, structured constants, and JSDoc (`@typedef {import('<relative>/types/module-catalog').SpwModuleDef}`) for type hints.
 
-In plain JS: closed string sets, `Object.freeze` contracts, normalize helpers,
-JSDoc at boundaries when it reduces real ambiguity.
+---
 
-## Feature / bundle hygiene (adjacent)
+## 📐 TypeScript Architecture & Compilation Matrix
 
-- Catalog `features:` must match CSS behavior scope keys when used as gates.
-- New modules: prefer `visible` / `idle` / `interaction`; `immediate` + enhancement → `timingArc` or reclassify. `npm run check:runtime` reports the aggregate mount-hygiene debt and reserves per-module warnings for ungated or broad-effect cases.
-- Review CSS under layer folders; treat `bundles/*` as generated.
-- Manifest: `npm run manifest` → `.agents/state/runtime/route-runtime-manifest.json`.
+| Target Surface | Source Path | Compiled Output | Build Script | Purpose |
+| :--- | :--- | :--- | :--- | :--- |
+| **Shared contracts** | `types/**/*.d.ts` | *(ambient / type-only)* | included by every tsconfig | Catalog `SpwModuleDef`, cost axes, feeds, dataset |
+| **Scripts / Tooling** | `scripts/ts/**/*.mts` | `scripts/typed/` | `npm run build:tools` | Type-safe manifest, CSS, & runtime contract checkers |
+| **Typed Kernel Runtime**| `public/ts/**/*.ts` | `public/js/typed/` | `npm run build:runtime` | Portable edges (bus, feeds, core DOM contracts) |
+| **Vanilla Runtime** | `public/js/**/*.js` | Native execution | *(None / direct)* | Standard browser modules, UI controllers, routes |
 
-## Validation
+---
 
-- `npm run build:tools` after `scripts/ts/**` edits
-- `npm run check:runtime` for catalog/contract work
-- `node --check` for plain JS
+## 🌌 Tooling & Validation Ladder
+
+When modifying TypeScript files:
+
+```bash
+# Fast loop while editing:
+npm run typecheck
+
+# Gate (compiles tools, runtime, and public sources with tsc):
+npm run check:local
+
+# Only when catalog defs or import boundaries moved:
+npm run check:runtime
+```

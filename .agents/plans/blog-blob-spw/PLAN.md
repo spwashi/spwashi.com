@@ -1,5 +1,9 @@
 # Plan: blog-blob-spw
 
+**Status 2026-11-06.** Unchanged in what it owns since 2026-10-10. The lifecycle and the Starter unit are designed (1df7679d), and `blog/` still holds only its index, which since learned the workbench's operator names (25b7fb0a) and highlights its Spw blocks (1a8f2acf). There is no post and no `starter.spw`. The first slice is a post the creator writes, `blog/<slug>/index.html` readable with JS off, with its starter beside it; its subject is the creator's call (`#>wonder_blog_blob_spw_first_post` in `index.spw`). November gives the call a candidate: the ways cache says November writing feeds starters, and Home and `/now/` say November writes a book for lore.land, with chapters on Sundays (bfaf31b0). `scripts/blog-weave.mjs` and `npm run blog:weave` stay unbuilt until real starters exist to weave.
+
+**Related:** [site-starter-component-kit](../site-starter-component-kit/PLAN.md) · [media-publishing](../archive/media-publishing/PLAN.md) (archived).
+
 Define a `blog blob` concept for `spwashi.com`: a durable, inspectable Spw-adjacent content unit that sits between raw input and a published post.
 
 ## Goal
@@ -32,13 +36,10 @@ It should not require:
 
 ## Files
 
-[NEW] .agents/plans/blog-blob-spw/PLAN.md
-[NEW] .agents/plans/blog-blob-spw/blog-blob-spw.spw
-[MOD?] .agents/plans/blog-input-interpreter/PLAN.md — reference blob as the next durable state after local interpretation
-[MOD?] blog/index.html — add visible blob framing only when the public blog route needs it
-[MOD?] public/js/spw-blog-interpreter.js — optional future output mode that emits a blob scaffold instead of only a seed
-[MOD?] .spw/conventions/copy-localization.spw — if blobs become translation-facing source objects for multilingual editorial work
-[MOD?] .spw/site.spw — if blob semantics become part of the durable site bridge rather than only a plan artifact
+Written: this plan and `blog-blob-spw.spw` (the model; its `^"hk_002_reading"` holds the twin rule). Touched only when a real starter asks:
+- `blog/index.html`: visible starter framing, once there is a starter to frame.
+- `public/js/modules/blog/interpreter.js`: an output mode that emits a starter scaffold instead of only a seed.
+- `.spw/conventions/copy-localization.spw`: if starters become translation-facing source objects.
 
 Craft guard:
 - A blob must be a meaningful editorial unit, not a trash pile for leftovers.
@@ -111,7 +112,7 @@ That makes it a plausible source object for future Spw-informed translation work
 ## Validation
 
 - `git diff --check`
-- semantic read-through against `.agents/plans/blog-input-interpreter/PLAN.md`
+- semantic read-through against `.agents/plans/archive/blog-input-interpreter/PLAN.md`
 - semantic read-through against `.spw/conventions/copy-localization.spw`
 - confirm the distinctions between note, seed, blob, and post are crisp enough to use in later implementation
 
@@ -126,3 +127,14 @@ That makes it a plausible source object for future Spw-informed translation work
 ## Recommendation
 
 Treat the blog blob as an optional intermediate object between interpreter seed and post: stable enough to inspect, loose enough to evolve, and rich enough to carry future translation seams. Build the concept first in `.spw` and planning notes before deciding whether it becomes a public route affordance, an author-only file shape, or both.
+
+## Starter (2026-10-05)
+
+The blob gets its public name: **Starter**, a culture you feed over time, divide, and pass on. The lifecycle above is unchanged; "starter" reads where "blog blob" did.
+
+- **Files:** `blog/<slug>/index.html` (the post, readable with JS off) and `blog/<slug>/starter.spw` (fed over time, linked from the post). Frame id `#>blog_starter_<slug>`, tag `#!blog_starter`; the bare `#!starter` tag and `npm run starter:inventory` belong to the site-starter component kit.
+- **Feeding:** dated `>>` stream entries with the wip-notebook verbs. An entry may record which slot of the starter's expression moved, following the season of an expression in `.spw/caches/ways-2026-10.spw`.
+- **Status:** `live | cooling | projected`, read as visit cadence (hot, warm, cold) per `visit_policy` in `.spw/workbench-report.spw`.
+- **Weave (proposed, not built):** `scripts/blog-weave.mjs` (`npm run blog:weave`, `blog:weave:check` in `check:local`) would read live and cooling starters with the bundled parser and write only between existing weave markers: a dated feed, the topics a starter passes through, open wonders, a starter index on `/blog/`, and passing-through asides on topic hubs.
+- **Twin rule:** a `starter.spw` beside its post follows the folio-sidecar precedent; it is not a `.spw/<route>/index.spw` twin (`^"hk_002_reading"` in `blog-blob-spw.spw`).
+- **Gate:** one real starter before any of this becomes convention, as the 2026-07-12 review asked.

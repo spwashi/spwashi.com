@@ -75,13 +75,13 @@
   --grammar-focus-outline: 2px solid var(--active-op-color, var(--teal, #008080));
   --grammar-focus-offset: 2px;
 
-  /* form defaults */
-  --grammar-form-open: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 28%, transparent);
-  --grammar-form-close: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, transparent);
-
-  /* objective / subjective rails */
+  /* objective / subjective rails — open leans shared setup, close leans residue */
   --grammar-objective-brace-color: var(--objective-brace-color, hsl(188 58% 32%));
   --grammar-subjective-brace-color: var(--subjective-brace-color, hsl(342 48% 36%));
+
+  /* form defaults: crawl the brace gradient instead of one hue at two opacities */
+  --grammar-form-open: color-mix(in srgb, var(--grammar-objective-brace-color) 42%, transparent);
+  --grammar-form-close: color-mix(in srgb, var(--grammar-subjective-brace-color) 38%, transparent);
 
   /* grammar energy / motion safety */
   --grammar-motion-budget: var(--local-motion-budget, var(--energy-budget-motion, 0.26));
@@ -96,8 +96,8 @@
 
 /* Grammar owns route-portable structural semantics. */
 :where(
-  .site-frame,
-  .frame-panel,
+  .spw-frame,
+  :is(.spw-panel, .frame-panel),
   .frame-card,
   .software-card,
   .mode-panel,
@@ -114,17 +114,11 @@
 /* Lift ordinary flow content above generated braces, rails, and ornaments.
    Out-of-flow roles keep their own geometry contract. */
 :where(
-  .site-frame > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"]),
-  .frame-panel > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"]),
-  .frame-card > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"]),
-  .software-card > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"]),
-  .mode-panel > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"]),
-  .plan-card > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"]),
-  .compare-card > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"]),
-  .spec-column > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"])
+  :is(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .software-card, .mode-panel, .plan-card, .compare-card, .spec-column)
+    > :not([data-spw-overlay], [data-spw-region-flow="popout"], [data-spw-floating-chrome="true"])
 ) {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-content, 1);
   min-width: 0;
 }
 
@@ -142,7 +136,7 @@
 :where(
   .spw-component-tag,
   .frame-sigil,
-  .operator-chip,
+  .spw-chip,
   .frame-card-sigil,
   .spec-kicker,
   .syntax-token,
@@ -262,13 +256,13 @@
    6. Frame primitives
    ========================================================================== */
 
-:where(.site-frame, [data-spw-form], [data-spw-brace], .spw-topic, [data-spw-topic]) {
+:where(.spw-frame, [data-spw-form], [data-spw-brace], .spw-topic, [data-spw-topic]) {
   /* Debug / inspection */
   --spw-debug-layer-owner: "grammar";
   --spw-debug-layer-color: #ee6622;
 }
 
-:where(.site-frame) {
+:where(.spw-frame) {
   /* Layout */
   display: flex;
   flex-direction: column;
@@ -296,7 +290,7 @@
 
   /* Interaction */
   scroll-margin-top: calc(var(--header-height, 4rem) + 1rem);
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   transition:
     background var(--grammar-duration-deliberate) var(--grammar-ease-mechanical),
     border-color var(--grammar-duration-base) var(--grammar-ease-mechanical),
@@ -307,26 +301,27 @@
   container-type: inline-size;
 }
 
-:where(.site-frame[data-state~="active"]) {
+:where(.spw-frame[data-state~="active"]) {
   border-color: var(--grammar-line-strong);
   background: var(--grammar-surface-strong);
   box-shadow: var(--grammar-shadow-active);
 }
 
-:where(.site-frame[data-spw-attention="focused"]) {
+:where(.spw-frame[data-spw-attention="focused"]) {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, transparent),
     var(--grammar-shadow-active);
 }
 
-:where(.site-hero) {
+:where([data-spw-region-role="entry-spine"]) {
   gap: 1.1rem;
 }
 
 :where(.frame-topline, .frame-heading) {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  /* Leftover width belongs to meta (`margin-inline-start: auto`), not the breath. */
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: clamp(0.6rem, 1.6vw, 0.9rem);
 }
@@ -338,7 +333,7 @@
   transition: border-color var(--grammar-duration-base) var(--grammar-ease-mechanical);
 }
 
-:where(.site-frame[data-state~="active"] .frame-topline) {
+:where(.spw-frame[data-state~="active"] .frame-topline) {
   border-bottom-color: color-mix(in oklab, var(--active-op-color, var(--teal, #008080)) 32%, transparent);
 }
 
@@ -351,12 +346,13 @@
 
 :where(.frame-topline, .frame-heading) > .spw-delimiter {
   flex: 0 0 auto;
-  align-self: flex-start;
+  align-self: center;
   display: inline-grid;
   place-items: center;
-  min-inline-size: 1.28rem;
-  min-block-size: 1.9rem;
-  margin-inline-end: -0.18rem;
+  min-inline-size: 0.92rem;
+  min-block-size: 1.62rem;
+  margin-inline-end: 0;
+  padding: 0 0.08rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 26%, transparent);
   border-inline-end: 0;
   border-radius: var(--shape-small, 0.55rem) 0 0 var(--shape-small, 0.55rem);
@@ -371,13 +367,20 @@
   opacity: 0.72;
 }
 
+:where(.frame-topline, .frame-heading) > .spw-delimiter + .frame-sigil {
+  margin-inline-start: calc(0px - var(--spw-slot-gap, 0.55rem));
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
 :where(.frame-actions > .spw-delimiter) {
   display: inline-grid;
   place-items: center;
-  min-inline-size: 1.28rem;
-  min-block-size: 1.9rem;
+  min-inline-size: 0.92rem;
+  min-block-size: 1.62rem;
   justify-self: end;
-  margin-inline-start: auto;
+  margin-inline-start: -0.28rem;
+  padding: 0 0.08rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, transparent);
   border-inline-start: 0;
   border-radius: 0 var(--shape-small, 0.55rem) var(--shape-small, 0.55rem) 0;
@@ -392,11 +395,17 @@
   opacity: 0.62;
 }
 
-:where(.site-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter)) {
+.frame-actions:has(> .spw-delimiter:only-child) > .spw-delimiter {
+  min-block-size: 0;
+  min-inline-size: 1.05rem;
+  line-height: 1;
+}
+
+:where(.spw-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter)) {
   position: relative;
 }
 
-:where(.site-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter))::after {
+:where(.spw-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter))::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -413,7 +422,7 @@
   opacity: 0.26;
 }
 
-:where(.site-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter):is(:hover, :focus-within))::after {
+:where(.spw-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter):is(:hover, :focus-within))::after {
   opacity: 0.48;
 }
 
@@ -429,10 +438,10 @@
     transform var(--grammar-duration-fast) var(--grammar-ease-settle);
 }
 
-:where(.frame-heading > .frame-sigil[data-spw-operator], .frame-topline > .frame-sigil[data-spw-operator])::after {
+:where(.frame-heading > .frame-sigil[data-spw-operator], .frame-topline > .frame-sigil[data-spw-operator]):is(:hover, :focus-visible)::after {
   content: attr(data-spw-operator);
   position: absolute;
-  z-index: 1;
+  z-index: var(--z-content, 1);
   inset: calc(100% + 0.22rem) auto auto 0;
   max-inline-size: 18ch;
   padding: 0.12rem 0.34rem;
@@ -442,17 +451,14 @@
   box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--shadow-color, #111) 10%, transparent);
   color: color-mix(in srgb, var(--ink, #111) 78%, var(--spw-sigil-accent) 22%);
   font-family: var(--grammar-mono-font);
-  font-size: 0.62rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.15;
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
   text-transform: uppercase;
-  transform: translateY(-0.18rem);
-  transition:
-    opacity var(--grammar-duration-fast) var(--grammar-ease-mechanical),
-    transform var(--grammar-duration-fast) var(--grammar-ease-settle);
+  transform: translateY(0);
 }
 
 :where(.frame-heading > .frame-sigil[data-spw-operator], .frame-topline > .frame-sigil[data-spw-operator]):is(:hover, :focus-visible) {
@@ -461,14 +467,9 @@
   transform: translateY(-0.04rem);
 }
 
-:where(.frame-heading > .frame-sigil[data-spw-operator], .frame-topline > .frame-sigil[data-spw-operator]):is(:hover, :focus-visible)::after {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 :where(.frame-heading:has(> .frame-sigil:is(:hover, :focus-visible)),
        .frame-topline:has(> .frame-sigil:is(:hover, :focus-visible))) > .spw-delimiter,
-:where(.site-frame:focus-within > .frame-actions > .spw-delimiter) {
+:where(.spw-frame:focus-within > .frame-actions > .spw-delimiter) {
   opacity: 0.9;
   text-shadow: 0 0 0.66rem color-mix(in srgb, var(--spw-operator-color, var(--active-op-color, var(--teal, #008080))) 32%, transparent);
 }
@@ -485,7 +486,7 @@
 }
 
 :where(.frame-sigil[data-spw-region-preview="true"],
-       .operator-chip[data-spw-region-preview="true"],
+       .spw-chip[data-spw-region-preview="true"],
        [data-spw-semantic-expression][data-spw-region-preview="true"]) {
   box-shadow:
     var(--spw-local-shadow, none),
@@ -493,42 +494,45 @@
     0 0 1.1rem color-mix(in srgb, var(--spw-operator-color, var(--active-op-color, var(--teal, #008080))) 12%, transparent);
 }
 
-:where(.frame-sigil[data-spw-region-preview="true"], .operator-chip[data-spw-region-preview="true"])::before {
+:where(.frame-sigil[data-spw-region-preview="true"], .spw-chip[data-spw-region-preview="true"])::before {
   content: "?";
   position: absolute;
-  z-index: 2;
-  inset: -0.46rem -0.42rem auto auto;
+  z-index: var(--z-overlay, 2);
+  /* Hangs off the corner of an open host. A host that clips its own label
+     sets --spw-corner-badge-inset so the badge sits inside the corner rather
+     than over the cut edge. */
+  inset: var(--spw-corner-badge-inset, -0.46rem -0.42rem auto auto);
   display: inline-grid;
   place-items: center;
   inline-size: 1rem;
   block-size: 1rem;
   border: 1px solid color-mix(in srgb, var(--spw-operator-color, var(--active-op-color, var(--teal, #008080))) 42%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 86%, var(--spw-operator-color, var(--active-op-color, var(--teal, #008080))) 14%);
   color: color-mix(in srgb, var(--ink, #111) 72%, var(--spw-operator-color, var(--active-op-color, var(--teal, #008080))) 28%);
   font: 800 0.62rem/1 var(--grammar-mono-font);
   pointer-events: none;
 }
 
-:where(.site-frame[data-spw-region-mark="active"], .site-frame[data-spw-region-charge="active"]) {
+:where(.spw-frame[data-spw-region-mark="active"], .spw-frame[data-spw-region-charge="active"]) {
   --spw-region-current: 1;
-  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 48%, var(--card-border));
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 48%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14))));
   box-shadow:
     var(--shadow-sm),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, transparent),
     0 0 2rem color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 10%, transparent);
 }
 
-:where(.site-frame[data-spw-region-mark="active"], .site-frame[data-spw-region-charge="active"]) > :where(.frame-topline, .frame-heading) > .spw-delimiter,
-:where(.site-frame[data-spw-region-mark="active"], .site-frame[data-spw-region-charge="active"]) > .frame-actions > .spw-delimiter {
+:where(.spw-frame[data-spw-region-mark="active"], .spw-frame[data-spw-region-charge="active"]) > :where(.frame-topline, .frame-heading) > .spw-delimiter,
+:where(.spw-frame[data-spw-region-mark="active"], .spw-frame[data-spw-region-charge="active"]) > .frame-actions > .spw-delimiter {
   opacity: 0.96;
   color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 72%, var(--ink));
 }
 
-:where(.site-frame[data-spw-region-mark="active"][data-spw-signature], .site-frame[data-spw-region-charge="active"][data-spw-signature]) > :where(.frame-topline, .frame-heading)::after {
+:where(.spw-frame[data-spw-region-mark="active"][data-spw-signature], .spw-frame[data-spw-region-charge="active"][data-spw-signature]) > :where(.frame-topline, .frame-heading)::after {
   content: attr(data-spw-signature);
   flex-basis: 100%;
-  color: color-mix(in srgb, var(--ink-muted) 72%, var(--active-op-color, var(--teal, #008080)) 28%);
+  color: color-mix(in srgb, var(--ink-muted, rgba(14, 18, 20, 0.58)) 72%, var(--active-op-color, var(--teal, #008080)) 28%);
   font-family: var(--grammar-mono-font);
   font-size: clamp(0.66rem, 1.5vw, 0.8rem);
   letter-spacing: 0.045em;
@@ -560,13 +564,14 @@
   position: fixed;
   z-index: var(--z-popover, 50);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.42rem;
   inline-size: min(19rem, calc(100vw - 1.5rem));
   max-block-size: min(26rem, calc(100vh - 1.5rem));
   overflow: auto;
   overscroll-behavior: contain;
   padding: 0.72rem;
-  border: 1px solid color-mix(in srgb, var(--spw-region-menu-accent) 28%, var(--card-border));
+  border: 1px solid color-mix(in srgb, var(--spw-region-menu-accent) 28%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14))));
   border-radius: var(--shape-medium, 0.85rem);
   background:
     linear-gradient(
@@ -588,19 +593,19 @@
     background 160ms var(--shell-ease, ease);
 }
 
-.spw-region-menu:has(.spw-region-menu__action-group[data-spw-interaction-lane="inspect"] button:is(:hover, :focus-visible)) {
+.spw-region-menu:has(.spw-region-menu__action-group[data-spw-interaction-lane="inspect"] :is(button, a[role="menuitem"]):is(:hover, :focus-visible)) {
   --spw-region-menu-accent: var(--op-probe-color, var(--teal, #008080));
 }
 
-.spw-region-menu:has(.spw-region-menu__action-group[data-spw-interaction-lane="collect"] button:is(:hover, :focus-visible)) {
+.spw-region-menu:has(.spw-region-menu__action-group[data-spw-interaction-lane="collect"] :is(button, a[role="menuitem"]):is(:hover, :focus-visible)) {
   --spw-region-menu-accent: var(--op-action-color, var(--teal, #008080));
 }
 
-.spw-region-menu:has(.spw-region-menu__action-group[data-spw-interaction-lane="mark"] button:is(:hover, :focus-visible)) {
+.spw-region-menu:has(.spw-region-menu__action-group[data-spw-interaction-lane="mark"] :is(button, a[role="menuitem"]):is(:hover, :focus-visible)) {
   --spw-region-menu-accent: var(--op-object-color, var(--teal, #008080));
 }
 
-.spw-region-menu:has(.spw-region-menu__action-group[data-spw-interaction-lane="reset"] button:is(:hover, :focus-visible)) {
+.spw-region-menu:has(.spw-region-menu__action-group[data-spw-interaction-lane="reset"] :is(button, a[role="menuitem"]):is(:hover, :focus-visible)) {
   --spw-region-menu-accent: var(--ink-muted, #66706b);
 }
 
@@ -640,7 +645,7 @@
   margin: 0;
   color: color-mix(in srgb, var(--ink-muted, #66706b) 82%, var(--active-op-color, var(--teal, #008080)) 18%);
   font-family: var(--grammar-mono-font);
-  font-size: 0.62rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.25;
@@ -651,8 +656,8 @@
   flex: 0 0 auto;
   min-block-size: 1.85rem;
   padding: 0.22rem 0.44rem;
-  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, var(--card-border));
-  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14))));
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 84%, transparent);
   color: var(--ink-soft);
   cursor: pointer;
@@ -662,49 +667,56 @@
 }
 
 .spw-region-menu__dismiss:is(:hover, :focus-visible) {
-  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, var(--card-border));
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14))));
   color: var(--ink);
   outline: none;
 }
 
 .spw-region-menu__summary {
-  color: var(--ink-muted);
+  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
   font-size: 0.78rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
+/* A reading is local to the open menu. Keep the question, exact source and
+   its actions together at pocket width, even when the expression is long. */
+.spw-region-menu__reading {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.4rem;
+  min-inline-size: 0;
+  padding: 0.6rem;
+  border-inline-start: 3px solid var(--spw-region-menu-accent);
+  border-radius: var(--shape-small, 0.55rem);
+  background: color-mix(in srgb, var(--spw-region-menu-accent) 7%, transparent);
+}
+
+.spw-region-menu__reading > :is(p, code, .spw-region-menu__fold) {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.spw-region-menu__reading > code {
+  white-space: pre-wrap;
+  font-family: var(--grammar-mono-font);
+  max-block-size: 7em;
+  overflow: auto;
+}
+
+/* handle-row, subtitle, suggestions, and the range thumb are declared once,
+   below, beside the surface they sit on. They used to be stated here as well
+   and again there: two grid-template-columns for the same row, two accent
+   colors for the same slider, and a grid template on a box the later pass
+   turned into a flex wrap. The later pass won every conflict, so the earlier
+   declarations were reachable only by reading them. */
 .spw-region-menu__handles,
-.spw-region-menu__suggestions,
 .spw-region-menu__action-group {
   display: grid;
   gap: 0.34rem;
-}
-
-.spw-region-menu__handle-row {
-  display: grid;
-  grid-template-columns: minmax(5.8rem, max-content) minmax(6rem, 1fr);
-  align-items: center;
-  gap: 0.52rem;
-  font: 700 0.68rem/1.2 var(--grammar-mono-font);
-  letter-spacing: 0.045em;
-}
-
-.spw-region-menu__handle-row input[type="range"] {
-  inline-size: 100%;
-  accent-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 72%, var(--ink));
-}
-
-.spw-region-menu__subtitle {
-  margin: 0.16rem 0 0;
-  color: var(--ink-muted);
-  font: 800 0.64rem/1.2 var(--grammar-mono-font);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.spw-region-menu__suggestions {
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
 }
 
 .spw-region-menu__contract {
@@ -713,7 +725,7 @@
   gap: 0.18rem 0.55rem;
   margin: 0.08rem 0 0.12rem;
   padding: 0.48rem;
-  border: 1px dashed color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, var(--card-border));
+  border: 1px dashed color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14))));
   border-radius: var(--shape-small, 0.55rem);
   background: color-mix(in srgb, var(--surface, #fff) 86%, transparent);
 }
@@ -726,7 +738,7 @@
 }
 
 .spw-region-menu__contract dt {
-  color: color-mix(in srgb, var(--ink-muted) 76%, var(--active-op-color, var(--teal, #008080)) 24%);
+  color: color-mix(in srgb, var(--ink-muted, rgba(14, 18, 20, 0.58)) 76%, var(--active-op-color, var(--teal, #008080)) 24%);
   font-family: var(--grammar-mono-font);
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -738,14 +750,15 @@
   overflow-wrap: anywhere;
 }
 
-.spw-region-menu button {
+/* A menu item is a button, or a link when the item is an address (Read in the parser). */
+.spw-region-menu :is(button, a[role="menuitem"]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-inline-size: 0;
   min-block-size: 2.1rem;
   padding: 0.45rem 0.58rem;
-  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 20%, var(--card-border));
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 20%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14))));
   border-radius: var(--shape-small, 0.55rem);
   background: color-mix(in srgb, var(--surface, #fff) 90%, var(--active-op-color, var(--teal, #008080)) 10%);
   color: var(--ink);
@@ -753,26 +766,32 @@
   font: 700 0.75rem/1.2 var(--grammar-mono-font);
   letter-spacing: 0;
   text-align: start;
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.spw-region-menu button:is(:hover, :focus-visible) {
-  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 44%, var(--card-border));
+.spw-region-menu :is(button, a[role="menuitem"]):is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 44%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14))));
   background: color-mix(in srgb, var(--surface-strong, #fff) 78%, var(--active-op-color, var(--teal, #008080)) 22%);
   outline: none;
   transform: translateY(-0.03rem);
 }
 
-.spw-region-menu button:active {
+.spw-region-menu :is(button, a[role="menuitem"]):active {
   background: color-mix(in srgb, var(--surface-strong, #fff) 68%, var(--active-op-color, var(--teal, #008080)) 32%);
   transform: translateY(0);
+}
+
+.spw-region-menu :is(button, a[role="menuitem"]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
 }
 
 .spw-region-menu .spw-region-menu__dismiss {
   justify-content: center;
   min-block-size: 1.85rem;
   padding: 0.22rem 0.44rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   font-size: 0.62rem;
 }
 
@@ -787,9 +806,11 @@
 
 .spw-region-menu__handle-row {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
+  font: 700 0.68rem/1.2 var(--grammar-mono-font);
+  letter-spacing: 0.045em;
 }
 
 .spw-region-menu__handle-row label {
@@ -802,6 +823,8 @@
 }
 
 .spw-region-menu__handle-row input[type="range"] {
+  inline-size: 100%;
+  min-inline-size: 0;
   cursor: ew-resize;
   accent-color: var(--active-op-color, var(--teal, #008080));
 }
@@ -811,9 +834,12 @@
   font-family: var(--grammar-mono-font);
   font-size: 0.62rem;
   font-weight: 800;
+  /* Was inherited from the earlier pass's `font:` shorthand. Stated now that
+     the shorthand is gone, so the label keeps its tight single-line rhythm. */
+  line-height: 1.2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
 }
 
 .spw-region-menu__suggestions {
@@ -821,6 +847,11 @@
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-bottom: 0.45rem;
+}
+
+.spw-region-menu__suggestions > button {
+  max-inline-size: 100%;
+  white-space: normal;
 }
 
 .spw-region-menu__action-group {
@@ -833,7 +864,7 @@
 .spw-region-menu__action-label {
   grid-column: 1 / -1;
   margin: 0;
-  color: color-mix(in srgb, var(--ink-muted, #66706b) 78%, var(--active-op-color, var(--teal, #008080)) 22%);
+  color: color-mix(in srgb, var(--ink-muted, rgba(14, 18, 20, 0.58)) 78%, var(--active-op-color, var(--teal, #008080)) 22%);
   font-family: var(--grammar-mono-font);
   font-size: 0.6rem;
   font-weight: 850;
@@ -855,24 +886,45 @@
 }
 
 .spw-region-menu__action-group[data-spw-interaction-lane="reset"] {
-  --active-op-color: var(--ink-muted, #66706b);
+  --active-op-color: var(--ink-muted, rgba(14, 18, 20, 0.58));
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   .spw-region-menu[data-spw-region-menu-placement="sheet"] {
-    max-block-size: min(42dvh, calc(100dvh - var(--spw-bottom-chrome-clearance, 3.1rem) - 5rem));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.42rem;
+    row-gap: 0.32rem;
+    max-block-size: min(62dvh, calc(100dvh - var(--spw-bottom-chrome-clearance, 3.1rem) - 4rem));
+    padding-block: 0.6rem 0.68rem;
     border-radius: var(--shape-floating, 1rem) var(--shape-floating, 1rem) var(--shape-medium, 0.85rem) var(--shape-medium, 0.85rem);
     box-shadow:
       0 -0.35rem 1.4rem color-mix(in srgb, var(--shadow-color, #111) 14%, transparent),
       0 0.8rem 2.2rem color-mix(in srgb, var(--shadow-color, #111) 18%, transparent);
   }
 
+  .spw-region-menu[data-spw-region-menu-placement="sheet"] > :not([data-spw-interaction-lane="mark"]):not([data-spw-interaction-lane="reset"]) {
+    grid-column: 1 / -1;
+  }
+
   .spw-region-menu[data-spw-region-menu-placement="sheet"] .spw-region-menu__action-group {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .spw-region-menu[data-spw-region-menu-placement="sheet"] .spw-region-menu__contract {
-    grid-template-columns: 1fr;
+  .spw-region-menu[data-spw-region-menu-placement="sheet"] .spw-region-menu__action-group[data-spw-interaction-lane="mark"],
+  .spw-region-menu[data-spw-region-menu-placement="sheet"] .spw-region-menu__action-group[data-spw-interaction-lane="reset"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A lane with an odd count left its last action alone in a two-column row
+     with an empty cell beside it — inspect ships three (show related, next
+     match, previous match). Span the trailing odd action instead of orphaning
+     the cell. nth-of-type counts buttons only, so the lane's own label does
+     not shift the parity. */
+  .spw-region-menu[data-spw-region-menu-placement="sheet"]
+    .spw-region-menu__action-group:not([data-spw-interaction-lane="mark"]):not([data-spw-interaction-lane="reset"])
+    > button:last-of-type:nth-of-type(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -881,11 +933,11 @@
   align-items: center;
   min-block-size: 1.62rem !important;
   padding: 0.12rem 0.48rem !important;
-  border: 1px dashed color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--card-border)) !important;
-  border-radius: 999px !important;
+  border: 1px dashed color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--card-border, var(--line, rgba(14, 18, 20, 0.14)))) !important;
+  border-radius: var(--radius-pill, 999px) !important;
   background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent) !important;
   color: color-mix(in srgb, var(--ink) 82%, var(--active-op-color, var(--teal, #008080)) 18%) !important;
-  font-size: 0.65rem !important;
+  font-size: var(--text-size-2xs, 0.72rem) !important;
   font-weight: 600 !important;
   cursor: copy !important;
 }
@@ -893,7 +945,7 @@
 .spw-suggestion-chip:hover {
   border-style: solid !important;
   background: color-mix(in srgb, var(--surface-strong, #fff) 96%, var(--active-op-color, var(--teal, #008080)) 4%) !important;
-  transform: scale(1.02) !important;
+  transform: scale(var(--spw-hover-scale, 1.006)) !important;
 }
 
 @supports (container-type: inline-size) {
@@ -902,13 +954,9 @@
       align-items: stretch;
     }
 
-    :where(
-      .frame-topline > .spec-strip,
-      .frame-topline > .mode-switch,
-      .frame-topline > .frame-operators,
-      .frame-topline > .spw-component-meta,
-      .frame-heading > .spw-component-meta
-    ) {
+    .frame-topline > :where(.spec-strip, .mode-switch, .frame-operators, .spw-component-meta),
+    .frame-heading > .spw-component-meta {
+      flex: 1 0 100%;
       width: 100%;
       margin-left: 0;
       margin-inline-start: 0;
@@ -940,21 +988,30 @@
       .frame-topline > .mode-switch:not([data-spw-lens-track="row"]) > .frame-sigil,
       .frame-topline > .frame-operators > *
     ) {
-      flex: 1 1 0;
+      flex: 1 1 auto;
       justify-content: center;
-      min-inline-size: min(100%, 4.25rem);
+      min-inline-size: 0;
       white-space: nowrap;
+      text-overflow: ellipsis;
     }
   }
 
   @container (max-width: 32rem) {
+    /* `{` + sigil stay a brace pair. Titles / spec strips wrap
+       underneath via 100% basis — do not column the delimiter. */
     :where(.frame-topline, .frame-heading) {
-      flex-direction: column;
-      align-items: stretch;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
-    :where(.frame-topline > .frame-sigil, .frame-heading > .frame-sigil, .frame-topline > .spw-delimiter) {
-      align-self: flex-start;
+    :where(
+      .frame-topline > .frame-sigil,
+      .frame-heading > .frame-sigil,
+      .frame-topline > .spw-delimiter,
+      .frame-heading > .spw-delimiter
+    ) {
+      align-self: center;
     }
   }
 
@@ -975,7 +1032,7 @@
    7. Role-based frame identity
    ========================================================================== */
 
-:where(.site-frame[data-spw-role="probe"]) {
+:where(.spw-frame[data-spw-role="probe"]) {
   background-image:
     linear-gradient(
       180deg,
@@ -989,7 +1046,7 @@
     );
 }
 
-:where(.site-frame[data-spw-role="surface"]) {
+:where(.spw-frame[data-spw-role="surface"]) {
   background-image:
     linear-gradient(
       0deg,
@@ -1003,17 +1060,17 @@
     );
 }
 
-:where(.site-frame[data-spw-role="reference"]) {
+:where(.spw-frame[data-spw-role="reference"]) {
   border-left-width: 2px;
   border-left-color: var(--op-ref-border, rgba(0, 128, 128, 0.22));
 }
 
-:where(.site-frame[data-spw-role="schema"]) {
+:where(.spw-frame[data-spw-role="schema"]) {
   border-style: dashed;
   border-color: var(--grammar-line);
 }
 
-:where(.site-frame[data-spw-role="broadcast"]) {
+:where(.spw-frame[data-spw-role="broadcast"]) {
   background-image:
     linear-gradient(
       180deg,
@@ -1027,58 +1084,87 @@
     );
 }
 
-:where(.site-frame[data-spw-role="pragma"]) {
+:where(.spw-frame[data-spw-role="pragma"]) {
   border-bottom-width: 2px;
   border-bottom-color: var(--op-pragma-border, rgba(0, 128, 128, 0.22));
 }
 
-:where(.site-frame[data-spw-harmony="indexed"]) {
+:where(.spw-frame[data-spw-harmony="indexed"]) {
   --grammar-boundary-weight: 0.5;
+  --grammar-edge-softness: 0.1;
 }
 
-:where(.site-frame[data-spw-harmony="structured"]) {
+:where(.spw-frame[data-spw-harmony="structured"]) {
+  --grammar-boundary-weight: 0.46;
   --grammar-edge-softness: 0.12;
 }
 
-:where(.site-frame[data-spw-harmony="responsive"]) {
+:where(.spw-frame[data-spw-harmony="responsive"]) {
   --grammar-motion-budget: 0.32;
+  --grammar-edge-softness: 0.2;
+}
+
+:where(.spw-frame[data-spw-harmony="measured"]) {
+  --grammar-boundary-weight: 0.42;
+  --grammar-motion-budget: 0.18;
+}
+
+:where(.spw-frame[data-spw-harmony="anchored"]) {
+  --grammar-boundary-weight: 0.48;
+  --grammar-edge-softness: 0.08;
+  --grammar-motion-budget: 0.16;
+}
+
+:where(.spw-frame[data-spw-harmony="editorial"]) {
+  --grammar-edge-softness: 0.3;
+  --grammar-motion-budget: 0.22;
+}
+
+:where(.spw-frame[data-spw-harmony="modular"]) {
+  --grammar-boundary-weight: 0.38;
+  --grammar-motion-budget: 0.28;
+}
+
+:where(.spw-frame[data-spw-harmony="ambient"]) {
+  --grammar-boundary-weight: 0.28;
+  --grammar-edge-softness: 0.26;
 }
 
 /* Region tempo shapes local cascade offsets without overriding page-level arrival steps. */
-:where(.site-frame[data-spw-tempo="snap"]) {
+:where(.spw-frame[data-spw-tempo="snap"]) {
   --spw-settle-stagger-step: 10ms;
   --spw-component-arrival-transition: 96ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1));
 }
 
-:where(.site-frame[data-spw-tempo="fast"]) {
+:where(.spw-frame[data-spw-tempo="fast"]) {
   --spw-settle-stagger-step: 12ms;
   --spw-component-arrival-transition: 112ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1));
 }
 
-:where(.site-frame[data-spw-tempo="deliberate"]) {
+:where(.spw-frame[data-spw-tempo="deliberate"]) {
   --spw-settle-stagger-step: 24ms;
   --spw-component-arrival-transition: 180ms var(--ease-settle, ease);
 }
 
-:where(.site-frame[data-spw-tempo="settle"]) {
+:where(.spw-frame[data-spw-tempo="settle"]) {
   --spw-settle-stagger-step: 28ms;
   --spw-component-arrival-transition: 220ms var(--ease-settle, ease);
 }
 
 /* Region lifecycle harmonizes grammar tokens after deferred enrichment lands. */
-:where(.site-frame[data-spw-region-state="queued"], .site-frame[data-spw-region-state="primed"]) {
+:where(.spw-frame[data-spw-region-state="queued"], .spw-frame[data-spw-region-state="primed"]) {
   --grammar-motion-budget: min(var(--grammar-motion-budget, 0.26), 0.14);
   --grammar-boundary-weight: min(var(--grammar-boundary-weight, 0.34), 0.22);
 }
 
-:where(.site-frame[data-spw-region-state="hydrating"], .site-frame[data-spw-region-state="interactive"]) {
+:where(.spw-frame[data-spw-region-state="hydrating"], .spw-frame[data-spw-region-state="interactive"]) {
   --grammar-motion-budget: calc(
     min(var(--grammar-motion-budget, 0.26), 0.32)
     * (0.42 + (0.58 * var(--spw-region-profile-intensity, 1)))
   );
 }
 
-:where(.site-frame[data-spw-region-state="enhanced"], .site-frame[data-spw-region-state="settling"]) {
+:where(.spw-frame[data-spw-region-state="enhanced"], .spw-frame[data-spw-region-state="settling"]) {
   --grammar-motion-budget: var(--grammar-motion-budget, var(--local-motion-budget, var(--energy-budget-motion, 0.26)));
 }
 
@@ -1089,10 +1175,15 @@
 :where(.spw-component-tag) {
   display: inline-flex;
   align-items: center;
+  flex: 0 1 auto;
   width: fit-content;
+  min-inline-size: min-content;
   max-width: 100%;
   padding: 0.18rem 0.42rem;
-  white-space: normal;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   border: 1px solid var(--semantic-metadata-line);
   border-radius: var(--shape-element, 0.35rem);
   background: var(--semantic-metadata-bg);
@@ -1100,7 +1191,6 @@
   font-size: var(--semantic-metadata-font-size);
   letter-spacing: var(--semantic-metadata-tracking);
   text-transform: uppercase;
-  text-wrap: pretty;
 }
 
 :where(.spw-component-meta) {
@@ -1109,13 +1199,27 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.22rem 0.32rem;
-  min-width: 0;
+  min-width: min-content;
 }
 
 :where(.frame-topline > .spw-component-meta, .frame-heading > .spw-component-meta) {
   margin-left: auto;
   justify-content: flex-end;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
+
+:where(.frame-topline > .spw-component-meta > .spw-component-tag,
+       .frame-heading > .spw-component-meta > .spw-component-tag) {
+  flex-shrink: 1;
+  min-inline-size: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Pocket drop of the rail tag lives in handles/primitive.css (later layer). */
 
 :where(.spw-component-guides) {
   display: none;
@@ -1403,79 +1507,84 @@
   transition: border-color var(--grammar-duration-base) var(--grammar-ease-mechanical);
 }
 
-:where(.site-frame[data-spw-form="brace"]) {
+:where(.spw-frame[data-spw-form="brace"]) {
   --brace-corner-width: 2.2rem;
   --brace-corner-height: 1.6rem;
   --brace-corner-stroke: 2px;
 }
 
+:where([data-spw-form="brace"]):is(:hover, :focus-within)::before {
+  border-color: color-mix(in oklab, var(--brace-open-color) 78%, var(--active-op-color, var(--teal, #008080)) 22%);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--brace-open-color) 45%, transparent));
+}
+
+:where([data-spw-form="brace"]):is(:hover, :focus-within)::after {
+  border-color: color-mix(in oklab, var(--brace-close-color) 78%, var(--active-op-color, var(--teal, #008080)) 22%);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--brace-close-color) 45%, transparent));
+}
+
 :where([data-spw-form="brace"][data-spw-realization="conceptual"]) {
-  --brace-open-color: color-mix(in srgb, var(--spw-substrate-color, var(--teal, #008080)) 36%, transparent);
-  --brace-close-color: color-mix(in srgb, var(--spw-substrate-color, var(--teal, #008080)) 14%, transparent);
+  --brace-open-color: color-mix(in srgb, var(--grammar-objective-brace-color) 36%, transparent);
+  --brace-close-color: color-mix(in srgb, var(--grammar-subjective-brace-color) 18%, transparent);
 }
 
 :where([data-spw-form="brace"][data-spw-realization="realized"]) {
-  --brace-open-color: color-mix(in srgb, var(--spw-substrate-color, var(--teal, #008080)) 18%, transparent);
-  --brace-close-color: color-mix(in srgb, var(--spw-substrate-color, var(--teal, #008080)) 38%, transparent);
+  --brace-open-color: color-mix(in srgb, var(--grammar-objective-brace-color) 18%, transparent);
+  --brace-close-color: color-mix(in srgb, var(--grammar-subjective-brace-color) 38%, transparent);
 }
 
 :where([data-spw-form="brace"][data-spw-realization="hybrid"]) {
-  --brace-open-color: color-mix(in srgb, var(--spw-substrate-color, var(--teal, #008080)) 26%, transparent);
-  --brace-close-color: color-mix(in srgb, var(--spw-substrate-color, var(--teal, #008080)) 24%, transparent);
+  --brace-open-color: color-mix(in srgb, var(--grammar-objective-brace-color) 26%, transparent);
+  --brace-close-color: color-mix(in srgb, var(--grammar-subjective-brace-color) 24%, transparent);
 }
 
-:where(.site-frame[data-state~="active"][data-spw-form="brace"]) {
-  --brace-open-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 40%, transparent);
-  --brace-close-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 24%, transparent);
+:where(.spw-frame[data-state~="active"][data-spw-form="brace"]) {
+  --brace-open-color: color-mix(in srgb, var(--grammar-objective-brace-color) 40%, transparent);
+  --brace-close-color: color-mix(in srgb, var(--grammar-subjective-brace-color) 24%, transparent);
 }
 
 /* operator-specific brace hues */
-:where([data-spw-form="brace"][data-spw-operator="frame"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="frame"], [data-spw-operator="address"])) {
   --brace-open-color: color-mix(in srgb, var(--op-frame-color) 38%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-frame-color) 20%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="object"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"])) {
   --brace-open-color: color-mix(in srgb, var(--op-object-color) 38%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-object-color) 20%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="ref"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="potential"], [data-spw-operator="ref"])) {
   --brace-open-color: color-mix(in srgb, var(--op-ref-color) 38%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-ref-color) 20%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="probe"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="wonder"], [data-spw-operator="probe"])) {
   --brace-open-color: color-mix(in srgb, var(--op-probe-color) 38%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-probe-color) 20%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="action"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"])) {
   --brace-open-color: color-mix(in srgb, var(--op-action-color) 42%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-action-color) 24%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="stream"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="value"], [data-spw-operator="stream"])) {
   --brace-open-color: color-mix(in srgb, var(--op-stream-color) 38%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-stream-color) 20%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="merge"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="subject"], [data-spw-operator="merge"])) {
   --brace-open-color: color-mix(in srgb, var(--op-merge-color) 38%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-merge-color) 20%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="pragma"]) {
-  --brace-open-color: color-mix(in srgb, var(--op-pragma-color) 36%, transparent);
-  --brace-close-color: color-mix(in srgb, var(--op-pragma-color) 18%, transparent);
-}
-
-:where([data-spw-form="brace"][data-spw-operator="meta"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="substrate"], [data-spw-operator="meta"])) {
   --brace-open-color: color-mix(in srgb, var(--op-meta-color) 38%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-meta-color) 20%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="surface"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"])) {
   --brace-open-color: color-mix(in srgb, var(--op-surface-color) 40%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-surface-color) 22%, transparent);
 }
@@ -1495,7 +1604,7 @@
   --brace-close-color: color-mix(in srgb, var(--op-layer-color) 14%, transparent);
 }
 
-:where([data-spw-form="brace"][data-spw-operator="baseline"]) {
+:where([data-spw-form="brace"]:is([data-spw-operator="ground"], [data-spw-operator="baseline"], [data-spw-operator="intrinsic"])) {
   --brace-open-color: color-mix(in srgb, var(--op-baseline-color) 32%, transparent);
   --brace-close-color: color-mix(in srgb, var(--op-baseline-color) 16%, transparent);
 }
@@ -1523,7 +1632,7 @@
   --brace-corner-height: 1.1rem;
 }
 
-:where(.frame-panel[data-spw-form="brace"]) {
+:where(:is(.spw-panel, .frame-panel)[data-spw-form="brace"]) {
   --brace-corner-offset: 0.3rem;
   --brace-corner-width: 1.2rem;
   --brace-corner-height: 0.85rem;
@@ -1679,7 +1788,7 @@
   --block-depth-color: color-mix(in srgb, var(--grammar-ink) 2%, transparent);
 }
 
-:where(.frame-panel[data-spw-form="block"]) {
+:where(:is(.spw-panel, .frame-panel)[data-spw-form="block"]) {
   --block-inset: 0.25rem;
   --block-radius: calc(var(--grammar-radius-sm) - 0.06rem);
   --block-highlight-offset: 0.6px;
@@ -1704,8 +1813,8 @@
    ========================================================================== */
 
 :where(
-  .site-frame > .spw-component-tag,
-  .frame-panel > .spw-component-tag,
+  .spw-frame > .spw-component-tag,
+  :is(.spw-panel, .frame-panel) > .spw-component-tag,
   .frame-card > .spw-component-tag,
   .software-card > .spw-component-tag,
   .mode-panel > .spw-component-tag,
@@ -1724,14 +1833,15 @@
   .frame-topline > .spw-component-tag,
   .frame-heading > .spw-component-tag
 ) {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 :where(.frame-topline > .spw-component-meta > .spw-component-tag,
        .frame-heading > .spw-component-meta > .spw-component-tag) {
-  min-inline-size: 10.5ch;
+  flex: 0 1 auto;
+  min-inline-size: 0;
   max-inline-size: min(100%, 34ch);
-  padding-inline: 0.7rem;
+  padding-inline: 0.55rem;
 }
 
 :where([data-spw-form="brace"] > .spw-component-tag::before) {
@@ -1776,28 +1886,41 @@
    15. Topic lens
    ========================================================================== */
 
-:where([data-spw-operator="topic"]) {
+:where([data-spw-operator="concept"], [data-spw-operator="topic"]) {
   --spw-operator-color: var(--op-topic-color, hsl(192 62% 32%));
   --angle-open-color: color-mix(in srgb, var(--op-topic-color, hsl(192 62% 32%)) 38%, transparent);
   --angle-close-color: color-mix(in srgb, var(--op-topic-color, hsl(192 62% 32%)) 38%, transparent);
 }
 
+/*
+ * The mark is grammar first, decoration second.
+ *
+ * This rule used to change five channels at once (family, size, colour,
+ * background, border) while drawing the actual operator at 0.34 opacity, so
+ * `<software>` read as bare prose in a screenshot and the size break knocked
+ * every marked term off the baseline. Horizontal padding pushed trailing
+ * punctuation off the word, which is what produced lines starting with an
+ * orphaned comma. Keep one tint, keep the operator legible, sit on the
+ * baseline, and let punctuation stay attached.
+ */
 :where(.spw-topic, [data-spw-topic]) {
   display: inline;
   min-width: 0;
-  padding: 0 0.18em 0.05em;
+  padding-inline: 0.14em;
+  padding-block: 0.02em;
   border: 0;
-  border-bottom: 1px solid var(--op-topic-border, hsla(192, 62%, 32%, 0.3));
-  border-radius: 0.22rem;
+  border-radius: 2px;
   background:
     linear-gradient(
       180deg,
-      transparent 0 58%,
-      color-mix(in srgb, var(--op-topic-bg-soft, rgba(228, 246, 252, 0.72)) 72%, transparent) 58% 100%
+      transparent 0 54%,
+      color-mix(in srgb, var(--op-topic-bg-soft, rgba(228, 246, 252, 0.72)) 78%, transparent) 54% 100%
     );
+  box-shadow: inset 0 -0.08em 0 color-mix(in srgb, var(--op-topic-color, hsl(192 62% 32%)) 32%, transparent);
   color: var(--op-topic-color, hsl(192 62% 32%));
   font-family: var(--grammar-mono-font);
-  font-size: 0.89em;
+  /* Optical match for the mono face, not a size step the baseline can feel. */
+  font-size: 0.96em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   -webkit-box-decoration-break: clone;
@@ -1812,16 +1935,34 @@
     outline-offset var(--grammar-duration-fast) var(--grammar-ease-mechanical);
 }
 
+/*
+ * The angle brackets are the concept operator, so they have to survive a
+ * screenshot: a reader (or a model transcribing the capture) should be able to
+ * read `<software>` back as Spw. 0.34 did not survive downscaling.
+ */
 :where(.spw-topic, [data-spw-topic])::before {
   content: "<";
-  opacity: 0.34;
-  font-weight: 400;
+  opacity: 0.72;
+  font-weight: 500;
+  font-size: 0.92em;
 }
 
 :where(.spw-topic, [data-spw-topic])::after {
   content: ">";
-  opacity: 0.34;
-  font-weight: 400;
+  opacity: 0.72;
+  font-weight: 500;
+  font-size: 0.92em;
+}
+
+/* Topic inductance — kin of the same terminal share a quieter underline.
+   One room; no second topic palette. */
+:where(main, body):has(:where(.spw-topic, [data-spw-topic]):is(:hover, :focus-visible))
+  :where(.spw-topic, [data-spw-topic]):not(:hover):not(:focus-visible) {
+  box-shadow: inset 0 -0.08em 0 color-mix(
+    in srgb,
+    var(--op-topic-color, hsl(192 62% 32%)) calc(var(--attention-field-radius, 0.4) * 38%),
+    transparent
+  );
 }
 
 :where(.spw-topic:hover, [data-spw-topic]:hover) {
@@ -1861,10 +2002,14 @@
     0 0 0 3px color-mix(in srgb, var(--op-topic-color, hsl(192 62% 32%)) 14%, transparent);
 }
 
-:where(.spw-topic-popover, .spw-semantic-popover) {
+:where(.spw-topic-popover, .spw-semantic-popover, .spw-concept-popover) {
   position: fixed;
   inset: auto;
+  z-index: var(--z-drawer, var(--z-popover, 2020));
+  isolation: isolate;
   max-width: min(28rem, calc(100vw - 1.25rem));
+  min-inline-size: 0;
+  overflow: visible;
   padding: 0.72rem 0.88rem 0.68rem;
   pointer-events: none;
   visibility: hidden;
@@ -1873,8 +2018,12 @@
   border: 1px solid color-mix(in srgb, var(--grammar-line, rgba(14, 18, 20, 0.14)) 72%, var(--active-op-color, var(--teal, #008080)) 28%);
   border-radius: var(--grammar-radius);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent 52%),
-    var(--floating-bg, color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.97)) 96%, transparent));
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-strong, #fff) 88%, var(--active-op-color, var(--teal, #008080)) 12%),
+      var(--surface-strong, #fff) 46%
+    ),
+    var(--surface-strong, #fff);
   box-shadow:
     var(--floating-shadow, 0 14px 34px rgba(0, 0, 0, 0.16)),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 10%, transparent);
@@ -1887,7 +2036,7 @@
     visibility var(--grammar-duration-fast) var(--grammar-ease-mechanical);
 }
 
-:where(.spw-topic-popover.is-visible, .spw-semantic-popover.is-visible) {
+:where(.spw-topic-popover.is-visible, .spw-semantic-popover.is-visible, .spw-concept-popover.is-visible) {
   pointer-events: auto;
   visibility: visible;
   opacity: 1;
@@ -1898,9 +2047,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   margin-inline-start: auto;
-  min-width: 1.65rem;
-  min-height: 1.65rem;
+  min-width: var(--touch-target-compact, 2.15rem);
+  min-height: var(--touch-target-compact, 2.15rem);
   padding: 0;
   border: 1px solid color-mix(in srgb, var(--grammar-line, rgba(14, 18, 20, 0.14)) 78%, transparent);
   border-radius: var(--grammar-radius-sm);
@@ -1918,13 +2068,13 @@
   outline: none;
 }
 
-:where(.spw-topic-popover-header, .spw-semantic-popover-header) {
+:where(.spw-topic-popover-header, .spw-semantic-popover-header, .spw-concept-popover__header) {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
 }
 
-:where(.spw-topic-popover-hint, .spw-semantic-popover-hint) {
+:where(.spw-topic-popover-hint, .spw-semantic-popover-hint, .spw-concept-popover__hint) {
   margin: 0.45rem 0 0;
   padding-top: 0.42rem;
   border-top: 1px solid color-mix(in srgb, var(--grammar-line, rgba(14, 18, 20, 0.14)) 72%, transparent);
@@ -1950,23 +2100,38 @@
     0 0 0.55rem color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 16%, transparent);
 }
 
-html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popover) {
+html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popover, .spw-concept-popover) {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 48%),
-    color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.96)) 98%, transparent);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), var(--surface-strong, #192025) 48%),
+    var(--surface-strong, #192025);
   box-shadow:
     0 16px 36px rgba(0, 0, 0, 0.38),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, transparent);
 }
 
 :where(.spw-topic-popover-header) {
-  align-items: baseline;
+  align-items: center;
+  min-inline-size: 0;
   margin-bottom: 0.4rem;
 }
 
 :where(.spw-topic-popover-header .spw-popover-dismiss) {
-  align-self: flex-start;
-  margin-block-start: -0.08rem;
+  flex: 0 0 auto;
+  min-inline-size: var(--touch-target-compact, 2.15rem);
+  text-wrap: nowrap;
+}
+
+:where([data-spw-floating-chrome="true"].spw-topic-popover) :where(
+  a,
+  p,
+  span,
+  .spw-topic-popover-link,
+  .spw-topic-popover-count,
+  .spw-topic-popover-sigil
+) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
 }
 
 :where(.spw-topic-popover-sigil) {
@@ -2072,8 +2237,69 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   color: var(--grammar-ink);
 }
 
+/* Concept note — the tap half of the living-term contract.
+ *
+ * A third popover family rather than a fourth kind of surface: it borrows the
+ * shell, the dismiss button and the hint rule above, and only says what a
+ * concept note holds that a semantic note does not. Wired in
+ * interface/haptics.js, which already owns living-term gestures. */
+:where(.spw-concept-popover) {
+  max-block-size: min(70dvh, 24rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-inline-size: 0;
+}
+
+:where(.spw-concept-popover__title) {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--grammar-ink);
+}
+
+:where(.spw-concept-popover__grid) {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+:where(.spw-concept-popover__row) {
+  display: grid;
+  grid-template-columns: minmax(5.2rem, auto) minmax(8rem, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+}
+
+:where(.spw-concept-popover__label) {
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--grammar-ink-soft);
+}
+
+:where(.spw-concept-popover__value) {
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  color: var(--grammar-ink);
+}
+
+:where(.spw-concept-popover__actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+:where(.spw-concept-popover__gather[aria-disabled="true"]) {
+  opacity: 0.62;
+  pointer-events: none;
+}
+
 :where(.is-badge-active) {
-  background: color-mix(in srgb, var(--teal, #008080) 16%, rgba(255, 255, 255, 0.5));
+  background: color-mix(in srgb, var(--teal, #008080) 16%, var(--surface-soft, rgba(255, 255, 255, 0.5)));
   border-color: var(--teal, #008080);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal, #008080) 14%, transparent);
 }
@@ -2108,31 +2334,36 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
     opacity var(--grammar-duration-fast) var(--grammar-ease-mechanical);
 }
 
+:where(.spw-delimiter--brace) {
+  color: color-mix(in srgb, var(--op-frame-color, var(--teal)) 70%, var(--ink, #111) 30%);
+  --spw-operator-color: var(--op-frame-color, var(--teal));
+}
+
 :where(.spw-delimiter--paren) {
-  color: var(--teal-soft);
-  --spw-operator-color: var(--teal);
+  color: color-mix(in srgb, var(--op-ref-color, #2b6cb0) 70%, var(--ink, #111) 30%);
+  --spw-operator-color: var(--op-ref-color, #2b6cb0);
 }
 
 :where(.spw-delimiter--square) {
-  color: var(--pink-soft);
-  --spw-operator-color: var(--pink);
+  color: color-mix(in srgb, var(--op-object-color, #b7791f) 70%, var(--ink, #111) 30%);
+  --spw-operator-color: var(--op-object-color, #b7791f);
 }
 
 :where(.spw-delimiter--angle) {
-  color: var(--amber-soft);
-  --spw-operator-color: var(--amber);
+  color: color-mix(in srgb, var(--op-topic-color, #2e7d32) 70%, var(--ink, #111) 30%);
+  --spw-operator-color: var(--op-topic-color, #2e7d32);
 }
 
 :where(.spw-delimiter:hover, [data-spw-gesture="charging"].spw-delimiter) {
   color: var(--spw-operator-color);
-  text-shadow: 0 0 8px var(--spw-operator-color);
-  transform: scale(1.1);
+  text-shadow: 0 0 4px color-mix(in srgb, var(--spw-operator-color) 45%, transparent);
+  transform: translateY(-0.5px) scale(var(--spw-hover-scale, 1.006));
 }
 
 :where([data-spw-gesture="active"].spw-delimiter) {
-  color: #fff;
-  text-shadow: 0 0 15px var(--spw-operator-color);
-  transform: scale(1.2);
+  color: var(--spw-operator-color);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--spw-operator-color) 65%, transparent);
+  transform: translateY(-0.5px) scale(var(--spw-armed-scale, 1.01));
 }
 
 :where([data-spw-popped="true"].spw-delimiter) {
@@ -2141,11 +2372,35 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 }
 
 :where([data-spw-selection="selected"].spw-delimiter) {
-  padding: 0 4px;
-  border-radius: 4px;
-  background: var(--delight-color, color-mix(in srgb, var(--spw-operator-color, var(--teal, #008080)) 22%, transparent));
-  color: #fff !important;
-  box-shadow: 0 0 15px var(--delight-color, var(--spw-operator-color, var(--teal, #008080)));
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--delight-color, var(--spw-operator-color, var(--teal, #008080))) 18%, transparent);
+  color: var(--ink-strong) !important;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--delight-color, var(--spw-operator-color, var(--teal, #008080))) 18%, transparent),
+    0 0 6px color-mix(in srgb, var(--delight-color, var(--spw-operator-color, var(--teal, #008080))) 32%, transparent);
+}
+
+:where(.spw-delimiter[data-spw-pivot]) {
+  cursor: pointer;
+  border-radius: var(--shape-control, 3px);
+  padding-inline: 0.2em;
+  transition:
+    transform var(--grammar-duration-fast, 120ms) var(--grammar-ease-settle, ease),
+    color var(--grammar-duration-fast, 120ms) ease,
+    background-color var(--grammar-duration-fast, 120ms) ease,
+    text-shadow var(--grammar-duration-fast, 120ms) ease;
+}
+
+:where(.spw-delimiter[data-spw-pivot]:is(:hover, :focus-visible)) {
+  transform: scale(1.2);
+  text-shadow: 0 0 8px currentColor;
+  background-color: color-mix(in srgb, var(--spw-operator-color, var(--teal, #008080)) 15%, transparent);
+}
+
+:where(.spw-delimiter[data-spw-pivot][data-spw-pivot-active="true"]) {
+  transform: scale(1.35);
+  text-shadow: 0 0 14px currentColor;
+  background-color: color-mix(in srgb, var(--spw-operator-color, var(--teal, #008080)) 28%, transparent);
 }
 
 /* ==========================================================================
@@ -2165,7 +2420,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 
   50% {
     opacity: 1;
-    transform: scale(1.05);
+    transform: scale(var(--spw-hover-scale, 1.006));
     text-shadow: 0 0 10px var(--teal-soft);
   }
 }
@@ -2178,7 +2433,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 
 :where([data-spw-persona="scribe"] .spw-delimiter--angle:hover::after) {
   content: " [projection]";
-  font-size: 0.5rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   vertical-align: super;
   opacity: 0.7;
 }
@@ -2222,7 +2477,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
     [data-spw-depth],
     [data-spw-container="cluster"],
     [data-spw-container="concept"],
-    .site-frame,
+    .spw-frame,
     .frame-topline,
     .spw-topic,
     [data-spw-topic]
@@ -2231,4 +2486,102 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   19. Semantic Fixity, Phase-Field Continuum & Tangibility Gradients
+   --------------------------------------------------------------------------
+   Linguistic flow and metamorphic snippets grounded in physical phase space:
+   - Fixity tiers (fixed, stable, tending, experimental)
+   - Phase States (ground, fluid, plastic, lattice, radiant, membrane)
+   - Continuous Tangibility Gradients (data-spw-tangibility)
+   - Prairie Succession (spore, root, cluster, canopy)
+   ========================================================================== */
+
+/* Fixity Tiers */
+:where([data-spw-fixity="fixed"]) {
+  --spw-fixity-border: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, var(--ink, #000) 24%);
+  border-inline-start: 2px solid var(--spw-fixity-border);
+}
+
+:where([data-spw-fixity="stable"]) {
+  --spw-fixity-border: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 28%, transparent);
+  border-inline-start: 1.5px solid var(--spw-fixity-border);
+}
+
+:where([data-spw-fixity="tending"]) {
+  --spw-fixity-border: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, transparent);
+  border-inline-start: 1.5px dashed var(--spw-fixity-border);
+}
+
+:where([data-spw-fixity="experimental"]) {
+  --spw-fixity-border: color-mix(in srgb, var(--op-probe-color, #8f5cff) 36%, transparent);
+  border-inline-start: 1.5px dotted var(--spw-fixity-border);
+}
+
+/* Phase-Field Continuum (Ground, Fluid, Plastic, Lattice, Radiant, Membrane) */
+:where([data-spw-phase="ground"], [data-spw-element="earth"])    { --active-op-color: var(--op-frame-color, var(--teal, #008080)); --spw-tangibility: 0.95; }
+:where([data-spw-phase="fluid"], [data-spw-element="water"])     { --active-op-color: var(--op-ref-color, var(--blue, #2d68c4)); --spw-tangibility: 0.35; }
+:where([data-spw-phase="radiant"], [data-spw-element="air"])     { --active-op-color: var(--op-probe-color, #7a4fb5); --spw-tangibility: 0.15; }
+:where([data-spw-phase="plastic"], [data-spw-element="fire"])    { --active-op-color: var(--op-action-color, var(--teal-deep, #0d5f5f)); --spw-tangibility: 0.55; }
+:where([data-spw-phase="lattice"], [data-spw-element="metal"])   { --active-op-color: var(--op-object-color, var(--amber, #c07a1e)); --spw-tangibility: 0.75; }
+:where([data-spw-phase="membrane"], [data-spw-element="wood"])   { --active-op-color: var(--op-topic-color, #227c67); --spw-tangibility: 0.50; }
+
+/* Prairie Succession */
+:where([data-spw-succession="canopy"]) { font-weight: 600; }
+:where([data-spw-succession="cluster"]) { font-weight: 550; }
+:where([data-spw-succession="root"]) { font-weight: 500; }
+:where([data-spw-succession="spore"]) { font-weight: 450; opacity: 0.88; }
+
+/* ─── Interactive Brace Actions ({ entry, } projection) ─────────────────── */
+
+.spw-brace-actions {
+  position: absolute;
+  inset-inline: 0.4rem;
+  inset-block-start: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity var(--duration-fast, 140ms) ease;
+}
+
+:where([data-spw-form="brace"]):is(:hover, :focus-within) > .spw-brace-actions {
+  opacity: 1;
+}
+
+.spw-brace-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  border-radius: var(--shape-element, 4px);
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--line, rgba(14, 18, 20, 0.14)));
+  background: color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
+  color: var(--active-op-color, var(--teal, #008080));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(4px);
+  transition:
+    transform var(--duration-instant, 50ms) ease,
+    background-color var(--duration-fast, 140ms) ease,
+    border-color var(--duration-fast, 140ms) ease,
+    box-shadow var(--duration-fast, 140ms) ease;
+}
+
+.spw-brace-action:hover,
+.spw-brace-action:focus-visible {
+  border-color: var(--active-op-color, var(--teal, #008080));
+  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 15%, var(--surface-strong, #fff));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 24%, transparent);
+  transform: scale(var(--spw-armed-scale, 1.01));
+}
+
+.spw-brace-action:active {
+  transform: scale(var(--spw-micro-press-scale, 0.997));
 }

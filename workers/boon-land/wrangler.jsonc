@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler.json",
+  "name": "boon-land",
+  "compatibility_date": "2026-11-23",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Files only. The apex route points here since 2026-11-24.
+  // www.* still points at site-hub-next, which redirects to the apex.
+  // That www request still counts toward the daily Worker limit (error 1027).
+  "assets": {
+    "directory": "./assets"
+  }
+}

@@ -6,6 +6,8 @@
 #>spw_site_conventions
 #:index #!conventions
 #:layer #!pragmatics
+#:operation #!align
+#:fixity #!tending
 
 @spw: ~".."
 @site_semantics: ~"./site-semantics.spw"
@@ -18,30 +20,47 @@
 @precipitates_projections: ~"./precipitates-and-projections.spw"
 @semantic_braces: ~"./semantic-braces.spw"
 @asset_management: ~"./asset-management.spw"
+@provider_relationships: ~"./provider-relationships.spw"
 @copy_localization: ~"./copy-localization.spw"
+@copy_accessor: ~"./copy-accessor.spw"  # dotted copy-unit is the flat i18n projection; host id makes it a hypermedia key
+@copy_ecology: ~"./copy-ecology.spw"  # dispatch: accessor, localization, hypermedia-key cache, clustered working sets
 @living_medium_copy: ~"./living-medium-copy.spw"
 @operator_semantics: ~"./operator-semantics.spw"
 @operator_alignment: ~"./operator-alignment.spw"
+@operator_operand_semantics: ~"./operator-operand-semantics.spw"
+@operator_chip_grammar: ~"./operator-chip-grammar.spw"  # the grammar an operator chip follows in HTML, grounded in the workbench parser
 @annotation_layer: ~"./annotation-layer.spw"
 @query_disposition: ~"./query-disposition.spw"
 @planning_ecology: ~"./planning-ecology.spw"
+@skill_invocation: ~"./skill-invocation.spw"  # operation is the lens; focuses are emphases; #roles write-deny; #shunt is the word-budget block
+@agent_ecology: ~"./agent-ecology.spw"  # #harness roles + sensors + host write-deny; no ASTRA.md
+@language_ecology: ~"./language-ecology.spw"  # dispatch: v04 grammar, reclustering, homonym renames, attribute governance
+@interaction_cache: ~"./interaction-cache.spw"
+@interaction_ecology: ~"./interaction-ecology.spw"  # dispatch: interaction feedback, gestures, chrome disclosure, floating islands
+@capture_ecology: ~"./capture-ecology.spw"  # dispatch: screenshot literacy, spell authoring, media seeds
 @wip_notebook: ~"./wip-notebook.spw"
 @plan_index: ~"./plan-index.spw"
 @plans_root: ~"../../.agents/plans/index.spw"
 @surfaces_index: ~"../surfaces/index.spw"
 @operator_site_projection: ~"./operator-site-projection.spw"
 @operational_semantics: ~"./operational-semantics.spw"
+@owner_registry: ~"./owner-registry.spw"  # concept → owner map; one row per stem with probe_ref + falsification
 @measurement_contract: ~"./measurement-contract.spw"
+@page_copy_audit: ~"./page-copy-audit.spw"
+@copy_flow: ~"./copy-flow.spw"
 @designer_conversation_canvas: ~"./designer-conversation-canvas.spw"
 @typography_packing: ~"./typography-packing.spw"
 @dimension_vocabulary: ~"./dimension-vocabulary.spw"
+@dimensional_ascent: ~"./dimensional-ascent-script-patterns.spw"
 @spatial_gravity: ~"./spatial-gravity.spw"
 @component_packing: ~"./component-packing.spw"
 @sigil_identifier_contract: ~"./sigil-identifier-contract.spw"
 @hypermedia_2d: ~"./hypermedia-2d.spw"
+@page_frame_sizing: ~"./page-frame-sizing.spw"
 @semantic_hierarchy: ~"./semantic-hierarchy.spw"
 @coloring_depth: ~"./coloring-depth.spw"
 @interaction_microstates: ~"./interaction-microstates.spw"
+@microinteraction_expressions: ~"./microinteraction-expressions.spw"
 @model_guided_refinement: ~"./model-guided-refinement.spw"
 @semantic_capacity: ~"./semantic-capacity.spw"
 @discovery_powerups: ~"./discovery-powerups.spw"
@@ -49,29 +68,64 @@
 @data_spw_attribute_governance: ~"./data-spw-attribute-governance.spw"
 @naming_structured_values: ~"./naming-and-structured-values.spw"
 @relational_attention_media: ~"./relational-attention-media.spw"
-@attention_field: ~"./attention-field.spw"  # now carries aligned operational_semantics for cognitive+computational use
+@attention_field: ~"./attention-field.spw"  # operational_semantics + ink_and_light_spend; prove with visual:checks
 @charge_cycle: ~"./charge-cycle.spw"
+@electrostatic_affordances: ~"./electrostatic-affordances.spw"
+@arrival_electrostatics: ~"./arrival-electrostatics.spw"  # arrival as potential difference; carries the site's first probeable wonders
+@module_load_contract: ~"./module-load-contract.spw"  # interaction triggers, subfeature granularity, affordance story, electrostatics; selector_host_nouns = public .spw-frame / audit:module-selectors
+@stylesheet_ecology: ~"./stylesheet-ecology.spw"  # a stylesheet is a standalone document; cascade is not delivery; combinators are the literature
+@semantic_expression_consequence: ~"./semantic-expression-consequence.spw"  # 441 authored expressions parsed at build time; kinship as inductance
+@depth_perspectives: ~"./depth-perspectives.spw"  # beginner/advanced as projections, not rungs; why the arrows stalled
+@intergenerational_literacy: ~"./intergenerational-literacy.spw"  # task-local proficiency, plural media, and production-note paths
+@corpus_completion: ~"./corpus-completion.spw"  # authoring completions derived from what the copy already says
+@compound_expressions: ~"./compound-expressions.spw"  # compounds parse today and are unused; declared bonds vs inferred kinship
+@html_spw_block_association: ~"./html-spw-block-association.spw"  # HTML-Spw block association, local AST mapping algorithms, and selection affordances
+@spw_serialization_hydration: ~"./spw-serialization-hydration.spw"  # Spw serialization architecture, two-way projection, and progressive kinetic hydration
+@surface_interaction_combinatorics: ~"./surface-interaction-combinatorics.spw"  # Combinatorics across scroll, tap, drag, hover, and swipe channels
+@component_biome: ~"./component-biome.spw"  # components as land features; light, canopy, exchange, succession
+@material_physics: ~"./material-physics.spw"  # what a surface does with the light canopy delivers
+@material_projection: ~"./material-projection.spw"  # how a .spw declaration becomes HTML, and what the runtime does with it there
+@world_physics: ~"./world-physics.spw"  # choosing which physics a world runs on, the way a designer picks a series' mechanics
+@cauldron_dynamics: ~"./cauldron-dynamics.spw"  # intake, digestion, absorption, return — and what an editor writes to feed it
+@cauldron_registers: ~"./cauldron-registers.spw"  # the spaces an ingredient has coordinates in, and how each one composes
 @wonder_vocabulary: ~"./wonder-vocabulary.spw"
+@wonder_architecture: ~"./wonder-architecture.spw"  # doctrine/types/field/ornament/loop; no new wonder-type
+@ornament_contract: ~"./ornament-contract.spw"  # how ornaments read semantic and field state to express the site's identity
+@wonder_doctrine: ~"../philosophy/wonder-doctrine.spw"
 @page_anatomy_vocabulary: ~"./page-anatomy-vocabulary.spw"
+@page_template_authoring: ~"./page-template-authoring.spw"
 @codebase_perusal: ~"./codebase-perusal.spw"
 @site_starter_component_kit: ~"./site-starter-component-kit.spw"
 @expressive_registers: ~"./expressive-registers.spw"
+@comparison_differentials: ~"./comparison-differentials.spw"
+@scenes: ~"../scenes/index.spw"
 @slices: ~"../slices/index.spw"
 @composable_art: ~"./composable-art-system.spw"
 @workbench_selection: ~"../_workbench/.spw/conventions/selection.spw"
 @workbench_naming: ~"../_workbench/.spw/conventions/naming.spw"
 @workbench_submodule: ~"../_workbench/.spw/conventions/submodule.spw"
+@workbench_cli: ~"../_workbench/.spw/conventions/cli.spw"
+@workbench_packaging: ~"../_workbench/.spw/conventions/packaging.spw"
+@workbench_surface_archetypes: ~"../_workbench/.spw/surfaces/surface-archetypes.spw"
+@workbench_claim_protocol: ~"../_workbench/.spw/harness/claim-protocol.spw"
+@workbench_mounted_docs: ~"../_workbench/docs/runtime/md/mounted-workbench.md"
 @component_taxonomy: ~"./component-taxonomy.spw"
 @component_region_personality: ~"./component-region-personality.spw"
+@component_capture_pipeline: ~"./component-capture-pipeline.spw"
+@plant_ecology_operations: ~"./plant-ecology-operations.spw"
+@dregg_lineage: ~"./dregg-lineage.spw"
+@what_im_learning: ~"./what-im-learning.spw"
+@resume_record: ~"./resume-record.spw"
 @spw_architecture_ecology: ~"./spw-architecture-ecology.spw"
 @relational_design_graph: ~"../graph.spw"
-@spw_architecture_ecology_plan: ~"../../.agents/plans/spw-architecture-ecology/PLAN.md"
+@spw_architecture_ecology_plan: ~"../../.agents/plans/archive/spw-architecture-ecology/PLAN.md"
 @chrome_navigation_wonder: ~"../../.agents/plans/chrome-navigation-wonder/PLAN.md"
 @language: ~"../language/index.spw"
 @language_v04: ~"../language/v04/index.spw"
 @runtime_medium_ecology: ~"./runtime-medium-ecology.spw"
 @js_architecture_cognition: ~"./js-architecture-cognition.spw"
 @metaphor_dimensional_lexicon: ~"./metaphor-dimensional-lexicon.spw"
+@word_sets: ~"./word-sets.spw"  # ordered words per coordinate; change the words here first
 @js_architecture_aerodynamics: ~"./js-architecture-aerodynamics.spw"  # archive stub
 @module_export_contract: ~"./module-export-contract.spw"
 @module_export_audit: ~"../audits/module-export-standalone-2026-07.spw"
@@ -79,12 +133,17 @@
 @component_philosophy_harmony_audit: ~"../audits/component-philosophy-harmony-2026-07.spw"
 @composition_box_model: ~"./composition-box-model.spw"
 @region_component_ecology: ~"./region-component-ecology.spw"
+@region_passes: ~"./region-passes.spw"  # what each zone of a page is for, so a pass over it knows what to improve
+@projection_attenuation: ~"./projection-attenuation.spw"  # page → region → slot field hold; live CSS
+@literary_operational_motifs: ~"./literary-operational-motifs.spw"  # cookbook/magazine/research discharge registers
+@expression_card: ~"./expression-card.spw"  # one primitive under lab, toolmaker, and cauldron expression hosts
 @kernel_rhizosphere: ~"./kernel-rhizosphere.spw"
 @text_token_normalization: ~"./text-token-normalization.spw"
 @route_transit_memory: ~"./route-transit-memory.spw"
 @storage_topology: ~"./storage-topology.spw"
 @visitation_memory: ~"./visitation-memory.spw"
 @floating_chrome_coherence: ~"./floating-chrome-coherence.spw"
+@folding_chrome_organelle: ~"./folding-chrome-organelle.spw"
 @viewing_reason: ~"./viewing-reason.spw"
 @viewing_reason_audit: ~"../audits/viewing-reason-cross-media-2026-07.spw"
 @page_component_census_audit: ~"../audits/page-component-census-2026-07.spw"
@@ -103,12 +162,29 @@
 @commit_skill_induction_audit: ~"../audits/commit-skill-induction-2026-07/index.spw"
 @commit_history_deep_audit: ~"../audits/commit-history-deep-2026-07/index.spw"
 @plan_ecology_semantics_audit: ~"../audits/plan-ecology-semantics-2026-07.spw"
+@plan_spw_tree_2026_09: ~"../audits/plan-spw-tree-2026-09.spw"
 @agentic_development_audit: ~"../audits/agentic-development-2026-07/index.spw"
 @feature_partial_theatrics: ~"./feature-partial-theatrics.spw"
 @feature_utilization: ~"./feature-utilization.spw"
 @recursive_improvement: ~"./recursive-improvement.spw"
 @audits_index: ~"../audits/index.spw"
-@caches_recursive: ~"../caches/recursive-improvement-2026-07.spw"
+@caches_recursive: ~"../caches/recursive-improvement-2026-07.spw"  # cold 2026-09-08; successor: ./recursive-improvement.spw
+@learnability_ledger: ~"./learnability-ledger.spw"  # posture, process attention, discoverability and layout-contract alignment across the runtime
+@narrative_instrumentation: ~"./narrative-instrumentation.spw"  # selected prose as inspectable narrative handles, readable without scripts
+@sidecar_references: ~"./sidecar-references.spw"  # neighboring checkouts kept gitignored under .references/ for reading and crawling
+
+ecologies: .{
+ note = `Coordinator dispatch per spw-architecture-ecology.spw#ecology_coordinators: route cross-plan work through one coordinator before adding leaf refs here or to site.spw.`
+ copy = @copy_ecology
+ region_component = @region_component_ecology
+ language = @language_ecology
+ interaction = @interaction_ecology
+ capture = @capture_ecology
+ agent = @agent_ecology
+ planning = @planning_ecology
+ architecture = @spw_architecture_ecology
+ owners = @owner_registry
+}[reg=facet]
 
 dispatch: .{
  semantics = @site_semantics
@@ -116,18 +192,29 @@ dispatch: .{
  style = @style_development
  composable_art = @composable_art
  assets = @asset_management
+ providers = @provider_relationships
  localization = @copy_localization
+ copy_accessor = @copy_accessor
+ copy_ecology = @copy_ecology
  living_medium_copy = @living_medium_copy
  operators = @operator_semantics
  operator_alignment = @operator_alignment
  operator_site_projection = @operator_site_projection
  operational_semantics = @operational_semantics
+ owner_registry = @owner_registry
  measurement = @measurement_contract
+ page_copy_audit = @page_copy_audit
+ copy_flow = @copy_flow
  designer_conversation = @designer_conversation_canvas
  typography_packing = @typography_packing
  annotation_layer = @annotation_layer
  query_disposition = @query_disposition
  planning_ecology = @planning_ecology
+ agent_ecology = @agent_ecology
+ language_ecology = @language_ecology
+ interaction_ecology = @interaction_ecology
+ capture_ecology = @capture_ecology
+ skill_invocation = @skill_invocation
  wip_notebook = @wip_notebook
  plan_index = @plan_index
  plans_root = @plans_root
@@ -137,11 +224,15 @@ dispatch: .{
  semantic_capacity = @semantic_capacity
  discovery_powerups = @discovery_powerups
  daily_kernel = @daily_kernel
+ intergenerational_literacy = @intergenerational_literacy
  relational_attention_media = @relational_attention_media
  page_anatomy_vocabulary = @page_anatomy_vocabulary
+ page_template_authoring = @page_template_authoring
  codebase_perusal = @codebase_perusal
  site_starter_component_kit = @site_starter_component_kit
  expressive_registers = @expressive_registers
+ comparison_differentials = @comparison_differentials
+ scenes = @scenes
  data_spw_attribute_governance = @data_spw_attribute_governance
  naming_structured_values = @naming_structured_values
  containers = @electromagnetic_containers
@@ -154,16 +245,29 @@ dispatch: .{
  selection = @workbench_selection
  naming = @workbench_naming
  submodule = @workbench_submodule
+ workbench_cli = @workbench_cli
+ workbench_packaging = @workbench_packaging
+ workbench_surface_archetypes = @workbench_surface_archetypes
+ workbench_claim_protocol = @workbench_claim_protocol
+ workbench_mounted_docs = @workbench_mounted_docs
  component_taxonomy = @component_taxonomy
  component_region_personality = @component_region_personality
+ component_capture_pipeline = @component_capture_pipeline
+ plant_ecology_operations = @plant_ecology_operations
+ dregg_lineage = @dregg_lineage
+ what_im_learning = @what_im_learning
  spw_architecture_ecology = @spw_architecture_ecology
  relational_design_graph = @relational_design_graph
  chrome_navigation_wonder = @chrome_navigation_wonder
+ wonder_architecture = @wonder_architecture
+ wonder_vocabulary = @wonder_vocabulary
+ wonder_doctrine = @wonder_doctrine
  language = @language
  language_v04 = @language_v04
  runtime_medium_ecology = @runtime_medium_ecology
  js_architecture_cognition = @js_architecture_cognition
  metaphor_dimensional_lexicon = @metaphor_dimensional_lexicon
+ word_sets = @word_sets
  js_architecture_aerodynamics = @js_architecture_aerodynamics
  module_export_contract = @module_export_contract
  module_export_audit = @module_export_audit
@@ -182,6 +286,7 @@ dispatch: .{
  caches_recursive = @caches_recursive
  visitation = @visitation_memory
  floating_chrome = @floating_chrome_coherence
+ folding_organelle = @folding_chrome_organelle
  spatial_gravity = @spatial_gravity
  component_packing = @component_packing
  viewing_reason = @viewing_reason
@@ -202,8 +307,8 @@ dispatch: .{
  commit_skill_induction_audit = @commit_skill_induction_audit
  commit_history_deep_audit = @commit_history_deep_audit
  plan_ecology_semantics_audit = @plan_ecology_semantics_audit
+ plan_spw_tree_2026_09 = @plan_spw_tree_2026_09
  agentic_development_audit = @agentic_development_audit
- feature_partial_theatrics = @feature_partial_theatrics
 }[reg=facet]
 
 invariants: #[

@@ -8,40 +8,40 @@
    17. Meaningful card utilities
    ========================================================================== */
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-density="soft"] {
+:where(:is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-density="soft"], :is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-density="reading"]) {
   --component-pad: 1rem;
   --component-gap-tight: 0.65rem;
 }
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-density="dense"] {
+:where(:is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-density="dense"], :is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-density="compact"]) {
   --component-pad: 0.75rem;
   --component-gap-tight: 0.4rem;
 }
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-density="roomy"] {
+:where(:is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-density="roomy"]) {
   --component-pad: 1.2rem;
   --component-gap-tight: 0.8rem;
 }
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-reading="measure"] {
+:where(:is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-reading="measure"]) {
   max-inline-size: min(100%, var(--component-measure));
 }
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-reading="code"] {
+:where(:is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-reading="code"]) {
   max-inline-size: min(100%, var(--component-code-measure));
 }
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-reading="ambient"] {
+:where(:is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-reading="ambient"]) {
   color: color-mix(in srgb, var(--ink, currentColor) 94%, transparent);
 }
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-attention="focused"] {
+:where(:is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-attention="focused"]) {
   border-color: color-mix(in srgb, var(--component-accent) 34%, var(--line, transparent));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--component-accent) 18%, transparent),
   var(--component-shadow);
 }
 
-:where(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-attention="held"] {
+:where(:is(.frame-card, .media-card, .media-focus-card, .software-card, .operator-card, .plan-card, .compare-card, .spec-column, .ref-card)[data-spw-attention="held"]) {
   border-color: color-mix(in srgb, var(--component-accent) 44%, var(--line, transparent));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--component-accent) 24%, transparent),
   var(--component-shadow-active);
@@ -64,7 +64,6 @@
   .settings-state-grid,
   .settings-navigator-grid,
   .settings-structures-grid,
-  .settings-quickstart-grid,
   .vibe-widget-grid,
   .spw-principle-grid,
   .pwa-status-grid
@@ -83,7 +82,22 @@
   display: grid;
   gap: var(--spw-grid-gap-active);
   align-items: stretch;
+  align-self: stretch;
   min-width: 0;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+/* These grid classes were authored for a plain <div>/<article> pack. None of
+   the base reset (reset/base.css) strips list-style for ordinary <ol>/<ul> —
+   it only zeroes padding-left there — so a route that reaches for one of
+   them on a semantically-correct <ol> (e.g. a sequence of steps that should
+   be an ordered list, not four unordered :is(.spw-panel, .frame-panel) divs) gets a decimal
+   marker column fighting the grid's own columns. Defensive, not speculative:
+   contact/index.html's #contact-intake inquiry steps do exactly this. */
+:where(ol, ul):where(.frame-grid, .plans-grid, .contact-grid, .spec-grid, .directory-grid, .ref-grid) {
+  list-style: none;
+  padding-inline-start: 0;
 }
 
 :where(
@@ -97,7 +111,6 @@
   .settings-state-grid,
   .settings-navigator-grid,
   .settings-structures-grid,
-  .settings-quickstart-grid,
   .vibe-widget-grid,
   .spw-principle-grid,
   .pwa-status-grid
@@ -150,24 +163,6 @@
   --spw-grid-gap-compact: 0.72rem;
 }
 
-:where(.frame-grid--media) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-}
-
-:where(.frame-grid--2up) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-:where(.frame-grid--3up) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 64rem) {
-  :where(.frame-grid--2up, .frame-grid--3up) {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--spw-grid-min-active)), 1fr));
-  }
-}
-
 html[data-spw-viewport-tier="mid"] :where(.frame-grid, .plans-grid, .contact-grid, .gallery-overlays, .compare-sets, .spec-grid, .directory-grid, .ref-grid, .spw-principle-grid) {
   --spw-grid-min-active: var(--spw-grid-min-mid);
   --spw-grid-gap-active: var(--spw-grid-gap-mid);
@@ -192,19 +187,21 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
    --------------------------------------------------------------------------
    Cluster A: packing grids (auto-fit) for content clusters only.
    Cluster B: stack as single-column grid for non-stage hosts.
-   Cluster C: stages (.site-frame / panels) force flex column — never masonry.
+   Cluster C: stages (.spw-frame / panels) force flex column — never masonry.
    Never apply multi-column auto-fit to stages: box-model may mirror computed
    display onto data-spw-composition-flow, and a stage that is only
    `display:grid` for vertical stacking must not pack its children.
    Authored flow works without JS; annotation is enhancement.
    -------------------------------------------------------------------------- */
 
-/* Cluster A — multi-column packing (exclude stages + known grid hosts) */
+/* Cluster A — multi-column packing (exclude stages, known card grids, and
+   shells whose children are chrome + an inner grid). A header beside a
+   card grid is leftover inside the component, not packing. */
 :where(
   [data-spw-composition-flow="grid"]:not(
     :is(
-      .site-frame,
-      .frame-panel,
+      .spw-frame,
+      :is(.spw-panel, .frame-panel),
       .mode-panel,
       [data-spw-kind="frame"],
       [data-spw-box-model="stage"]
@@ -221,7 +218,6 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
       .settings-state-grid,
       .settings-navigator-grid,
       .settings-structures-grid,
-      .settings-quickstart-grid,
       .vibe-widget-grid,
       .spw-principle-grid,
       .pwa-status-grid,
@@ -232,9 +228,12 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
       .spw-role-hooks,
       .spw-route-bridge__links,
       .spw-resonance-lab,
+      .home-microcosm-strip,
       .spw-learning-game,
       .spw-semantic-emphasis-map
-    )
+    ),
+    :has(> header),
+    :has(> [class$="__grid"])
   )
 ) {
   display: grid;
@@ -248,8 +247,8 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 :where(
   [data-spw-composition-flow="stack"]:not(
     :is(
-      .site-frame,
-      .frame-panel,
+      .spw-frame,
+      :is(.spw-panel, .frame-panel),
       .mode-panel,
       [data-spw-kind="frame"],
       [data-spw-box-model="stage"],
@@ -267,18 +266,33 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Cluster C — stages stay single-column flex even if display:grid is used for gap. */
+/* Cluster C — stages stay single-column flex even if display:grid is used for gap.
+   Missing flow is treated as stack so a late JS write of the attribute does not reflow. */
 :where(
-  .site-frame[data-spw-composition-flow="stack"],
-  .frame-panel[data-spw-composition-flow="stack"],
-  .mode-panel[data-spw-composition-flow="stack"],
-  [data-spw-kind="frame"][data-spw-composition-flow="stack"],
-  [data-spw-box-model="stage"][data-spw-composition-flow="stack"]
+  .spw-frame:not([data-spw-composition-flow]):not([hidden]),
+  :is(.spw-panel, .frame-panel):not([data-spw-composition-flow]):not([hidden]),
+  .mode-panel:not([data-spw-composition-flow]):not([hidden]),
+  [data-spw-kind="frame"]:not([data-spw-composition-flow]):not([hidden]),
+  [data-spw-box-model="stage"]:not([data-spw-composition-flow]):not([hidden]),
+  .spw-frame[data-spw-composition-flow="stack"]:not([hidden]),
+  :is(.spw-panel, .frame-panel)[data-spw-composition-flow="stack"]:not([hidden]),
+  .mode-panel[data-spw-composition-flow="stack"]:not([hidden]),
+  [data-spw-kind="frame"][data-spw-composition-flow="stack"]:not([hidden]),
+  [data-spw-box-model="stage"][data-spw-composition-flow="stack"]:not([hidden])
 ) {
   display: flex;
   flex-direction: column;
   align-content: stretch;
   grid-template-columns: none;
+}
+
+/* Author display:flex above is :where() (specificity 0). Without this, a
+   hidden lens panel still paints, so tapping Study/Build/Play looks like a
+   no-op. Do not wrap [hidden] in :where(). Topics lanes and other hosts use
+   [data-mode-panel] without .mode-panel. */
+:where(html[data-spw-runtime-stage]) .mode-panel[hidden],
+:where(html[data-spw-runtime-stage]) [data-mode-panel][hidden] {
+  display: none;
 }
 
 :where([data-spw-composition-flow="inline-wrap"]:not(.spw-copy-motif-strip)) {
@@ -325,8 +339,9 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   grid-column: 1 / -1;
 }
 
-@media (max-width: 48rem) {
+@container (max-width: 48rem) {
   :where(
+    .spw-grid > [data-spw-pack-span="2"],
     .frame-grid > [data-spw-pack-span="2"],
     [data-spw-composition-flow="grid"] > [data-spw-pack-span="2"]
   ) {
@@ -378,19 +393,19 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--spw-wisdom-deck-min)), 1fr));
 }
 
-/* Tighter mobile behavior for dense illustrated card grids (e.g. "Three good first loops") */
-@media (max-width: 640px) {
-  :where(.frame-grid--dense) {
+/* Tighter container behavior for dense illustrated card grids (e.g. "Three good first loops") */
+@container (max-width: 40rem) {
+  :where(.spw-grid--dense, .frame-grid--dense) {
     grid-template-columns: 1fr;
     gap: 0.85rem;
   }
 
-  :where(.frame-card--illustrated .frame-card-media) {
+  :where(:is(.spw-card--illustrated, .frame-card--illustrated) :is(.spw-card__media, .frame-card-media)) {
     margin: calc(var(--component-pad) * -0.75);
     margin-bottom: 0.35rem;
   }
 
-  :where(#entry-loops .frame-card--illustrated .frame-card-media) {
+  :where(#entry-loops :is(.spw-card--illustrated, .frame-card--illustrated) :is(.spw-card__media, .frame-card-media)) {
     position: relative;
     max-block-size: 8rem;
     overflow: hidden;
@@ -420,6 +435,12 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
     block-size: 8rem;
     object-fit: cover;
   }
+
+  /* The card's chrome covers the strip's top edge; a laminated scan lies
+     below it, whole, on a mat instead of being cut by it. */
+  :where(#entry-loops .frame-card--illustrated .frame-card-media img[src*="/public/images/assets/folios/"]) {
+    --laminate-mat: 1.3rem 0.6rem 0.45rem;
+  }
 }
 
 :where(.frame-grid > li, .contact-grid > li, .compare-sets > li, .spec-grid > li, .directory-grid > li, .ref-grid > li) {
@@ -441,9 +462,9 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   .compare-card,
   .spec-column,
   .ref-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
-  .site-frame
+  .spw-frame
 ) :is(code, kbd, samp) {
   max-inline-size: 100%;
   overflow-wrap: anywhere;
@@ -459,9 +480,9 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   .compare-card,
   .spec-column,
   .ref-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
-  .site-frame
+  .spw-frame
 ) :is(pre, .frame-code-enrichment, .demo-code-output) {
   max-inline-size: 100%;
   min-inline-size: 0;
@@ -504,11 +525,16 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   border-bottom: 0;
 }
 
+/* The lab panel is a flex column that does not stretch its children, so the grid
+   sized from its own content and the 46rem rule below cut five tracks out of
+   178px. A grid describing a full row asks for the row. */
 :where(.spw-amount-grid) {
   --spw-amount-accent: var(--op-object-color, var(--active-op-color, #a67c00));
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
   gap: var(--component-gap-tight, 0.65rem);
+  inline-size: 100%;
+  min-inline-size: 0;
   margin-block: var(--component-gap, 1rem);
 }
 
@@ -602,7 +628,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   }
 }
 
-@media (max-width: 42rem) {
+@container (max-width: 40rem) {
   :where([data-spw-table="responsive-comparison"]) {
     display: block;
     border: 0;
@@ -714,7 +740,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   line-height: 1.45;
 }
 
-@media (max-width: 36rem) {
+@media (max-width: 35rem) {
   :where(.spw-character-prompt-card) {
     grid-template-columns: 1fr;
   }
@@ -761,7 +787,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
    20. Chips, badges, metadata
    ========================================================================== */
 
-:where(.operator-chip, .spec-pill, .spw-component-tag, .media-card-tag, .plan-status) {
+:where(.spw-chip, .spec-pill, .spw-component-tag, .media-card-tag, .plan-status) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -790,7 +816,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   box-shadow var(--component-transition-fast);
 }
 
-:where(.operator-chip:is(:hover, :focus-visible), a.spec-pill:is(:hover, :focus-visible)) {
+:where(.spw-chip:is(:hover, :focus-visible), a.spec-pill:is(:hover, :focus-visible)) {
   border-color: color-mix(in srgb, var(--component-accent) 34%, transparent);
   background: color-mix(in srgb, var(--component-accent) 11%, var(--component-surface-strong));
   color: color-mix(in srgb, var(--component-accent) 84%, var(--ink, currentColor));
@@ -798,7 +824,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   text-decoration: none;
 }
 
-:where(.operator-chip[aria-pressed="true"], .operator-chip[data-site-setting-active="true"]) {
+:where(.spw-chip[aria-pressed="true"], .spw-chip[data-site-setting-active="true"]) {
   --operator-chip-active-border-intent: color-mix(in srgb, var(--component-accent) 44%, transparent);
   --operator-chip-active-bg-intent: color-mix(in srgb, var(--component-accent) 14%, var(--component-surface-strong));
   --operator-chip-active-shadow-intent: 0 0 0 1px color-mix(in srgb, var(--component-accent) 16%, transparent);
@@ -830,11 +856,103 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
    21. Notes, prose helpers, lists
    ========================================================================== */
 
-:where(.frame-note, .inline-note, .settings-note, .settings-start-note) {
+:where([data-spw-textual-role="note"], .inline-note, .settings-note, .settings-start-note) {
   max-inline-size: var(--component-measure);
   color: var(--ink-mid, rgba(14, 18, 20, 0.68));
   line-height: 1.58;
   text-wrap: pretty;
+}
+
+/* Production notes keep one public premise buildable at several task-local
+   proficiencies. They describe paths through material; they do not rank the
+   reader or gate the complete base story. */
+:where(.spw-production-note) {
+  --production-note-accent: var(--active-op-color, var(--component-accent, var(--teal, #008080)));
+  --production-note-line: color-mix(in srgb, var(--production-note-accent) 30%, var(--line, rgba(14, 18, 20, 0.14)));
+  --production-note-surface: color-mix(in srgb, var(--component-surface-strong, var(--matte-surface, #f4efe5)) 94%, var(--production-note-accent) 6%);
+
+  container: spw-production-note / inline-size;
+  display: grid;
+  gap: clamp(0.72rem, 1.6vw, 1.05rem);
+  max-inline-size: min(100%, var(--component-measure-wide, 78rem));
+  margin-block: clamp(1rem, 2.4vw, 1.65rem);
+  padding: clamp(0.9rem, 2.2vw, 1.35rem);
+  border: 1px solid var(--production-note-line);
+  border-inline-start-width: var(--boundary-rail-width-strong, 3px);
+  border-radius: var(--component-radius-loose, 0.8rem);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--production-note-accent) 7%, transparent), transparent 42%),
+    var(--production-note-surface);
+  box-shadow: var(--component-shadow-soft, 0 0.45rem 1.4rem rgba(14, 18, 20, 0.08));
+}
+
+:where(.spw-production-note__header) {
+  display: grid;
+  gap: 0.28rem;
+  max-inline-size: var(--component-measure, 68ch);
+}
+
+:where(.spw-production-note__eyebrow) {
+  margin: 0;
+  color: color-mix(in srgb, var(--production-note-accent) 78%, var(--ink, currentColor));
+  font-size: var(--text-size-label, 0.76rem);
+  font-weight: 750;
+  letter-spacing: 0.075em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+:where(.spw-production-note__header :is(h2, h3, h4), .spw-production-note__path :is(h3, h4, h5)) {
+  margin: 0;
+  text-wrap: balance;
+}
+
+:where(.spw-production-note__header > p:last-child, .spw-production-note__path > p) {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+:where(.spw-production-note__paths) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pack-tier-compact-grid, 12rem)), 1fr));
+  gap: 0.62rem;
+}
+
+:where(.spw-production-note__path) {
+  display: grid;
+  align-content: start;
+  gap: 0.34rem;
+  min-width: 0;
+  padding: 0.72rem 0.78rem;
+  border: 1px solid color-mix(in srgb, var(--production-note-line) 72%, transparent);
+  border-radius: var(--component-radius-tight, 0.5rem);
+  background: color-mix(in srgb, var(--component-surface-strong, #fff) 86%, transparent);
+}
+
+:where(.spw-production-note__path[data-spw-proficiency="novice"]) {
+  border-block-start-color: color-mix(in srgb, var(--op-frame-color, var(--production-note-accent)) 58%, transparent);
+}
+
+:where(.spw-production-note__path[data-spw-proficiency="intermediate"]) {
+  border-block-start-color: color-mix(in srgb, var(--op-ref-color, var(--production-note-accent)) 58%, transparent);
+}
+
+:where(.spw-production-note__path[data-spw-proficiency="advanced"], .spw-production-note__path[data-spw-proficiency="expert"]) {
+  border-block-start-color: color-mix(in srgb, var(--op-probe-color, var(--production-note-accent)) 58%, transparent);
+}
+
+:where(.spw-production-note__footer) {
+  max-inline-size: var(--component-measure, 68ch);
+  padding-block-start: 0.62rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--production-note-line) 64%, transparent);
+  color: var(--ink-mid, rgba(14, 18, 20, 0.68));
+  font-size: 0.86rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+:where(.spw-production-note__footer > :first-child) {
+  margin-block-start: 0;
 }
 
 :where(.frame-copy) {
@@ -886,6 +1004,50 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   text-underline-offset: 0.14em;
 }
 
+/* Token + gloss lists. Stack on a narrow host; sit token | gloss when the
+   list itself has room. Surfaces may recolor; they should not re-invent the grid. */
+:where(.syntax-list) {
+  container: syntax-list / inline-size;
+  display: grid;
+  gap: var(--component-gap-tight, 0.55rem);
+  margin-block: 0.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.syntax-list > li) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.28rem 0.85rem;
+  align-items: baseline;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 88%, transparent);
+  border-radius: var(--component-radius-loose, 0.7rem);
+}
+
+:where(.syntax-list > li > .syntax-token) {
+  min-width: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+}
+
+:where(.syntax-list > li > :not(.syntax-token)) {
+  min-width: 0;
+  max-inline-size: min(100%, 60ch);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@supports (container-type: inline-size) {
+  @container syntax-list (min-width: 28rem) {
+    :where(.syntax-list > li) {
+      grid-template-columns: minmax(min(100%, 11rem), max-content) minmax(0, 1fr);
+    }
+  }
+}
+
 /* Portable literary surfaces. Safe to copy into a rogue page or generator
    output when the stylesheet itself needs to read like an annotated text. */
 :where(.spw-literary-note, [data-spw-textual-role="note"]) {
@@ -898,7 +1060,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 :where(.spw-literary-verse, .spw-literary-stanza, [data-spw-textual-role="verse"]) {
   display: block;
   padding: 0.9rem 1rem;
-  border-inline-start: var(--boundary-rail-width-strong) solid color-mix(in srgb, var(--component-accent) 34%, transparent);
+  border-inline-start: var(--boundary-rail-width-strong, var(--line-heavy, 3px)) solid color-mix(in srgb, var(--component-accent) 34%, transparent);
   border-radius: var(--component-radius-tight);
   background: color-mix(in srgb, var(--component-surface-strong) 94%, transparent);
   color: color-mix(in srgb, var(--ink, currentColor) 92%, var(--component-accent) 8%);
@@ -931,7 +1093,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   gap: 0.45rem;
   max-inline-size: var(--component-measure-wide);
   padding: 0.95rem 1rem 1rem;
-  border-inline-start: var(--boundary-rail-width-strong) solid color-mix(in srgb, var(--component-accent) 30%, transparent);
+  border-inline-start: var(--boundary-rail-width-strong, var(--line-heavy, 3px)) solid color-mix(in srgb, var(--component-accent) 30%, transparent);
   border-radius: var(--component-radius-loose);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--component-surface-strong) 98%, transparent), color-mix(in srgb, var(--component-surface-strong) 94%, transparent)),
@@ -1003,12 +1165,24 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   text-wrap: pretty;
 }
 
+main :where(.frame-card-media, .image-study, .topic-photo-card, figure) figcaption {
+  max-width: 100%;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong > a[href]):is(:hover, :focus-within) > figcaption > strong > a[href] {
+  color: var(--active-op-color, var(--teal, #008080));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
 /* Tighter, more balanced spacing for long narration / "Current Direction" style blocks on desktop */
 :where(.spw-narration, [data-spw-box-model="narration-card"]) {
   max-inline-size: 72ch;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56rem) {
   :where(.spw-narration, [data-spw-box-model="narration-card"]) {
     max-inline-size: 68ch;
   }
@@ -1037,6 +1211,9 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   font-size: var(--text-size-2xs, 0.72rem);
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   pointer-events: none;
 }
 
@@ -1055,6 +1232,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 :where(.spw-visual-link-board) {
   --spw-visual-link-accent: var(--active-op-color, var(--teal, #008080));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.78rem;
   margin-block: 1rem;
 }
@@ -1078,8 +1256,10 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 
 :where(.spw-visual-link-board__grid) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
   gap: 0.72rem;
+  min-width: 0;
+  inline-size: 100%;
 }
 
 :where(.spw-visual-link-card) {
@@ -1151,7 +1331,7 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 
 :where(.spw-visual-link-card:is(:hover, :focus-visible) .spw-visual-link-card__media img) {
   filter: saturate(1.08) contrast(1.03);
-  transform: scale(1.025);
+  transform: scale(var(--spw-hover-scale, 1.006));
 }
 
 :where(.spw-visual-link-card__kicker, .spw-visual-link-card__cue) {
@@ -1183,4 +1363,63 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   border-block-start: 1px dashed color-mix(in srgb, var(--spw-visual-link-accent) 24%, transparent);
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.68)) 76%, var(--spw-visual-link-accent) 24%);
   text-transform: none;
+}
+
+/* ==========================================================================
+   Inline disclosure: the chevron the shell disclosures already turn
+   (components/shell-controls.css), so one sign means "this opens" in chrome
+   and in content alike. The reset hides the native marker on every summary.
+   ========================================================================== */
+
+:where(.spw-inline-disclosure) > summary::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.46rem;
+  block-size: 0.46rem;
+  margin-inline-start: 0.55rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  opacity: 0.72;
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform 140ms ease;
+}
+
+:where(.spw-inline-disclosure[open]) > summary::after {
+  transform: translateY(0.05rem) rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.spw-inline-disclosure) > summary::after {
+    transition: none;
+  }
+}
+
+/* One line as syntax, then the packages that run it. Ink and brace color
+   follow the reader's settings. The viewBox is the phone width, so a wide
+   page only grows the same drawing. */
+:where(.workbench-dimensions) {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  block-size: auto;
+  color: var(--ink, currentColor);
+}
+
+:where(.workbench-dimensions text) {
+  fill: currentColor;
+  font-family: var(--site-mono-font, ui-monospace, monospace);
+}
+
+:where(.workbench-dimensions .dim-open) {
+  fill: var(--grammar-objective-brace-color);
+}
+
+:where(.workbench-dimensions .dim-close) {
+  fill: var(--grammar-subjective-brace-color);
+}
+
+:where(.workbench-dimensions .dim-box) {
+  fill: color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
+  stroke: currentColor;
+  stroke-width: 1;
 }

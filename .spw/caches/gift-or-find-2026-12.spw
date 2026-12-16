@@ -1,0 +1,15 @@
+#>gift_or_find
+#:operation #!align
+#:fixity #!tending
+
+@town: ~"../../town/index.html#town-origin-leftovers"
+@trader: ~"../../play/rpg-wednesday/cast/index.html#cast-specimens"
+@world: ~"../../play/rpg-wednesday/world/index.html#world-register"
+@palette: ~"../../_partials/site-footer.html#memory-garden-cauldron"
+
+^"daily_question"{
+  observed = "The empty cauldron counted 351 possible holds on Home. It offered no first ingredient."
+  hinge = "Someone left a slice on the curb. A gift or a find? Deskar can trade, but cannot take a gift."
+  test = "Change the intention of the person who left it. Can the player now do something different?"
+  boundary = "Show a possibility before saving it. A prompt is private play until the table decides otherwise."
+}

@@ -1,0 +1,49 @@
+# Factshift Map: menu hierarchy and state — 2026-12-10
+
+#>factshift_map_menu_states_2026_12
+#:cache #!factshift #!map #!menus #!interaction
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+^"evidence"{
+  source = "Creator's Map screenshot and request for broader menu aesthetics, option clarity, visual motifs, hierarchy, and state machines; review of current app at 10b3725."
+  picture = "Like this, a shape/count chip, a brace disclosure, rewrite field, slot buttons, selection status, Apply, Undo, and a JavaScript disclosure occupy one surface. Borders give several different kinds of control similar emphasis. The screenshot alone does not establish their enabled states."
+  behavior = #[
+    `places.ts scopePlaces uses selected editable lines when there is a selection, otherwise all editable lines on the canvas. A selected slot node need not itself be an editable line.`,
+    `mode-mapfilter.ts parses the cast, counts lines that would change, lights matching nodes, displays one before/after slot example, and enables Apply only when at least one hit exists.`,
+    `Slot buttons call putSlot: they build or change the slot in the text field; they are not independent filters. The parsed slot receives an underline.`,
+    `A successful cast can rename loose nodes or rewrite locations in the held line; it records one local undo and reports the result. Undo becomes unavailable after it is used.`,
+    `slot-cast.ts accepts [slot]{from ~> to} and whole-slot replacement; body matches can replace more than one matching part. The exact preview and count must come from the existing parser, not a second interpretation.`,
+  ][reg=set]
+}
+
+^"design"{
+  premise = "Map is a small transformation instrument: establish the target, compose a change, see its reach, then apply or take it back. Discovery and selection are related but distinct acts."
+  hierarchy = "Give the panel a quiet title and a scope line first; group Like and Select by brace as ways to choose targets; keep the rewrite field and slot builder together; put the count and example beside Apply; place Undo beside the result it reverses. Keep the JavaScript fold as an explicitly separate advanced path."
+  scope = "Say 'selected: N editable lines' or 'all N editable lines' from the same scopePlaces result used for the cast. If a selection contains no editable lines, say that rather than suggesting all lines will be changed. Do not infer editable-line count from selected-node count."
+  motif = "Use a consistent visual grammar: enclosure for scope, a written arrow for a proposed transformation, a restrained solid accent for an available commit, and a plain receipt with an inverse for a completed change. Combine text, shape, and focus state; no state should depend on color, animation, or a new data-spw family."
+  example = "For shelf{rice, oats}, the draft [body]{rice ~> barley} can show 'rice → barley' and the number of affected editable lines before applying. This is a slot example, not a promise that every affected full line will have the same output."
+  differentiation = "A selector chooses what is affected; slot buttons construct the expression; a preview reports a possible effect; Apply writes; Undo restores the most recent supported cast. Distinguish those jobs in placement and wording without inventing new behavior."
+}
+
+^"state_model"{
+  independent_axes = "Scope, draft validity, match count, and undo availability are independent. Changing a draft or selection must not erase the last undo or imply a write. Avoid one mutually exclusive status that hides another."
+  draft = #[
+    `empty: identify scope and invite a slot or expression; Apply unavailable.`,
+    `incomplete or invalid: retain the text, name the expected form, and leave Apply unavailable.`,
+    `valid with no changes: explain that no editable lines would change; distinguish empty scope where possible.`,
+    `valid with matches: show N of M eligible lines and the existing first slot example; Apply available.`,
+    `applied: report the actual changed count and expose Undo while still showing the current draft and scope.`,
+    `undone: report the reversal and disable Undo until another cast; recalculate the draft's current matches.`,
+  ][reg=set]
+  transitions = "Input or slot choice recalculates a preview without writing; selection changes recalculate scope; Apply commits only current matches; Undo restores the captured cast. A stale preview must never be the authority for a later commit."
+  disclosure = "Opening Like, brace selection, or JavaScript changes disclosure, not draft or source. A disclosure's expanded state and a selected slot's parsed state must be distinguishable from keyboard focus."
+}
+
+^"probe"{
+  compare = "At desktop and 390px, compare current Map with a mock of the hierarchy above. Start with shelf{rice, oats} and one additional editable line; run [body]{rice ~> barley} with no selection, a selected eligible line, a selected non-editable slot, and a valid no-match draft."
+  observe = "Before pressing, ask which lines can change, which slot is targeted, what the preview represents, and how to undo. Verify actual source and selection before and after, including undo after changing the draft or selection. Test focus, keyboard, touch, and reduced motion."
+  failure = "Reject any design that obscures the all-lines fallback, implies every preview is a full-line diff, makes disabled controls the sole explanation, loses the prior undo, or changes the cast's semantics."
+  first_patch = "After a rendered probe, make one Map-only patch that clarifies the current scope and preview using the existing computation; do not redesign all tools or introduce a new state system in that patch."
+}

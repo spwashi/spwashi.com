@@ -8,6 +8,7 @@
 
 import { bus } from '/public/js/kernel/bus.js';
 import { createSpwLogger } from '/public/js/kernel/instrumentation.js';
+import { collapseText as cleanText } from '/public/js/kernel/text-normalization.js';
 
 const renderLogger = createSpwLogger('spw-render');
 
@@ -16,6 +17,11 @@ export const SKELETON_ROLES = Object.freeze(['heading', 'line', 'card']);
 
 const VAR_RE = /\{\{\s*([a-zA-Z][a-zA-Z0-9_-]*)\s*\}\}/g;
 
+/**
+ * @param {unknown} error
+ * @param {string} [fallback]
+ * @returns {string}
+ */
 export function normalizeError(error, fallback = 'unknown error') {
   if (error instanceof Error) return error.message || fallback;
   if (typeof error === 'string') return error || fallback;
@@ -27,6 +33,12 @@ export function normalizeError(error, fallback = 'unknown error') {
   }
 }
 
+/**
+ * @param {string} source
+ * @param {unknown} error
+ * @param {{ host?: Element | null, silent?: boolean }} [options]
+ * @returns {{ source: string, message: string, host: Element | null }}
+ */
 export function reportRenderError(source, error, options = {}) {
   const message = normalizeError(error);
   const payload = {
@@ -49,6 +61,14 @@ export function reportRenderError(source, error, options = {}) {
   return payload;
 }
 
+/**
+ * Run a task and return an outcome record instead of throwing.
+ *
+ * @template T
+ * @param {(() => T | Promise<T>) | Promise<T>} task
+ * @param {{ source?: string, fallback?: T, host?: Element | null, silent?: boolean }} [options]
+ * @returns {Promise<{ ok: boolean, value: T | null, error: unknown }>}
+ */
 export async function runSafe(task, options = {}) {
   const source = options.source || 'run-safe';
 
@@ -61,6 +81,15 @@ export async function runSafe(task, options = {}) {
   }
 }
 
+/**
+ * Wrap a function so a throw becomes a reported error and a fallback value.
+ *
+ * @template {(...args: any[]) => any} F
+ * @param {F | null | undefined} fn
+ * @param {string} [source]
+ * @param {{ fallback?: ReturnType<F>, host?: Element | null, silent?: boolean }} [options]
+ * @returns {(...args: Parameters<F>) => ReturnType<F> | undefined}
+ */
 export function guardCall(fn, source = 'guard-call', options = {}) {
   if (typeof fn !== 'function') return () => options.fallback;
 
@@ -103,9 +132,7 @@ export function appendToDocument(node, options = {}) {
   return false;
 }
 
-export function cleanText(value = '') {
-  return String(value).replace(/\s+/g, ' ').trim();
-}
+export { cleanText };
 
 export function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -394,9 +421,11 @@ export function createJsonFeedLoader(url, fallbackValue, options = {}) {
   return loader;
 }
 
+export { renderIfChanged, resetRenderSignature } from '/public/js/kernel/dom-contracts.js';
+
 export const SPW_DOM_RENDER_CONTRACT = Object.freeze({
   hydrationStates: HYDRATION_STATES,
   skeletonRoles: SKELETON_ROLES,
   portableUse:
-    'Use el(), interpolateTemplate(), and hydrateHost() when a module needs safe rendering, async projection, or visible loading/error states.',
+    'Use el(), interpolateTemplate(), renderIfChanged(), and hydrateHost() when a module needs safe rendering, change-only projection, or visible loading/error states.',
 });

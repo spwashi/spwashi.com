@@ -55,8 +55,10 @@ export {
   hydrateHost,
   interpolateTemplate,
   normalizeError,
+  renderIfChanged,
   replaceChildren,
   reportRenderError,
+  resetRenderSignature,
   runSafe,
   setHydrationState,
   setTrustedHtml,
@@ -86,31 +88,34 @@ export {
   writeDatasetValue,
   writeDatasetValueIfMissing,
   writeDatasetValues,
+  writeProjectionTier,
   writeStyleValue,
+  PROJECTION_TIERS,
+  SPW_PROJECTION_TIERS_CONTRACT,
 } from './kernel/dom-contracts.js';
 
 export {
   cancelIdle,
-  createRegistry,
-  describeRuntimePolicy,
-  inferRuntimePosture,
   isFn,
-  normalizeRuntimeToken,
-  normalizeMountHandle,
   onIdle,
   once,
-  matchesFeatures,
-  normalizeFeatureRequirements,
-  parseFeatureList,
-  readDelimitedSet,
-  readModuleTimingMap,
-  readRuntimePolicy,
   safeQuery,
   safeQueryAll,
   whenDocumentReady,
   whenWindowLoaded,
+} from './kernel/browser-primitives.js';
+export { createRegistry } from './kernel/module-registry.js';
+export {
+  describeRuntimePolicy,
+  inferRuntimePosture,
+  normalizeRuntimeToken,
+  readDelimitedSet,
+  readModuleTimingMap,
+  readRuntimePolicy,
   SPW_RUNTIME_HELPERS_CONTRACT,
-} from './runtime/runtime-helpers.js';
+} from './runtime/orchestration/policy.js';
+export { normalizeMountHandle } from './runtime/orchestration/lifecycle.js';
+export { matchesFeatures, normalizeFeatureRequirements, parseFeatureList } from './runtime/orchestration/features.js';
 
 export {
   PAGE_ARRIVAL,
@@ -128,7 +133,7 @@ export {
   setPageAttentionState,
   setPageState,
   snapshotPageState,
-} from './runtime/page-state.js';
+} from './runtime/page/page-state.js';
 
 export {
   INTERACTION_LOOP_CONTRACT,
@@ -143,7 +148,7 @@ export {
   getImageRefreshTransition,
   getLoopTiming,
   readDurationMs,
-} from './runtime/interaction-loop.js';
+} from './runtime/interaction/loop.js';
 
 export {
   SPW_COMPOSITION_BOX_MODEL_CONTRACT,
@@ -152,7 +157,7 @@ export {
   initSpwCompositionBoxModel,
   snapshotCompositionBox,
   snapshotCompositionBoxes,
-} from './runtime/composition-box-model.js';
+} from './runtime/regions/composition-box-model.js';
 
 export {
   SPW_LAYOUT_QA_CONTRACT,
@@ -163,12 +168,12 @@ export {
   snapshotPacking,
   snapshotPageSizing,
   summarizeLayoutQa,
-} from './runtime/layout-qa.js';
+} from './runtime/diagnostics/layout-qa.js';
 
 export {
   snapshotLayoutAssumptions,
   SPW_LAYOUT_ASSUMPTIONS_CONTRACT,
-} from './runtime/layout-assumptions.js';
+} from './runtime/regions/layout-assumptions.js';
 
 export {
   SPW_DEBUG_QA_CONTRACT,
@@ -179,12 +184,20 @@ export {
   hasDebugOrQAMode,
   hasLayoutDebug,
   readDebugQaPosture,
-} from './runtime/debug-qa-posture.js';
+} from './runtime/diagnostics/debug-qa-posture.js';
 
 export {
   ATTENTION_ARCHITECTURE_CONTRACT,
+  SPW_ATTENTION_ARCHITECTURE_CONTRACT,
+  SPW_MODULE_EXPORT as attentionArchitectureExport,
+  describeAttentionArchitecture,
+  initPinchTextScale,
+  initReadingGroove,
+  initResonanceProbe,
+  initScrollCadenceState,
+  initSectionHandle,
   initSpwAttentionArchitecture,
-} from './runtime/attention-architecture.js';
+} from './runtime/attention/attention-architecture.js';
 
 export {
   PAGE_HOOK_SELECTOR,
@@ -198,7 +211,7 @@ export {
   resolvePageHook,
   setPageHookState,
   snapshotPageHooks,
-} from './runtime/page-hooks.js';
+} from './runtime/page/page-hooks.js';
 
 export {
   SPW_NARRATIVE_INSTRUMENTATION_CONTRACT,
@@ -211,7 +224,7 @@ export {
   getPaletteResonanceSwatches,
   getPaletteResonanceTokens,
   normalizePaletteResonance,
-} from './interface/palette-resonance.js';
+} from '/public/js/kernel/palette-resonance.js';
 
 export {
   SPW_INSTRUMENTATION_CONTRACT,
@@ -259,18 +272,33 @@ export {
 
 export {
   COST_CLASS,
+  COST_COMMITMENT,
+  COST_COPY,
+  COST_SPEND,
   MODULE_LAYERS,
   MOUNT_WHEN,
+  costClassFromModel,
+  describeModuleCost,
   filterEnhancementDefs,
+  inferModuleCost,
   listModuleCatalogIndex,
   summarizeModuleCatalogOptimization,
-} from './runtime/module-catalog.js';
+} from './runtime/catalog/index.js';
 
 export {
   MODULE_TIMING_STAGES,
   SPW_MODULE_LOADER_CONTRACT,
   createModuleLoader,
-} from './runtime/module-loader.js';
+} from './runtime/orchestration/loader.js';
+
+export {
+  MODULE_DESCRIBES_GRADES,
+  SPW_MODULE_DESCRIBES_CONTRACT,
+  annotateModuleDescribesTarget,
+  describeModuleDescribes,
+  formatModuleDescribesSpell,
+  parseModuleDescribes,
+} from './runtime/catalog/describes-contract.js';
 
 export {
   SPW_MODULE_UPDATES_CONTRACT,
@@ -289,7 +317,7 @@ export {
   readModuleUpdatesFromTarget,
   summarizeModuleUpdates,
   validateModuleUpdateToken,
-} from './runtime/module-updates-contract.js';
+} from './runtime/catalog/updates-contract.js';
 
 export {
   SPW_MODULE_EXPORT_CONTRACT,
@@ -297,13 +325,13 @@ export {
   createModuleExport,
   describeModuleExport,
   resolveModuleMount,
-} from './runtime/module-export-contract.js';
+} from './runtime/catalog/export-contract.js';
 
 export {
   BEHAVIOR_SCOPE_BUNDLES,
   BEHAVIOR_SCOPE_KEYS,
   SPW_BEHAVIOR_SCOPES_CONTRACT,
-} from './runtime/behavior-scopes.js';
+} from './runtime/orchestration/behavior-scopes.js';
 
 export {
   QUERY_COMPOSER_INSTRUMENTS,
@@ -316,28 +344,86 @@ export {
   hydrateQueryComposer,
   initQueryLinkComposer,
   syncQueryComposer,
-} from './runtime/query-link-composer.js';
+} from './runtime/navigation/query-link-composer.js';
 
 export {
   GESTURE_SPELL_SEEDS,
   GESTURE_VOCABULARY,
   SPW_GESTURE_CONTRACT,
+  TOUCH_COMPACT_EXCLUSION_SELECTOR,
   collectRelatedRouteSamples,
   describeComponentSample,
   describeCurrentPageSample,
   describeGestureContract,
   describeGestureTarget,
+  isTouchFloorHost,
   snapshotFeatureClusters,
   snapshotGestureTargets,
-} from './runtime/gesture-contract.js';
+} from './runtime/interaction/gesture-contract.js';
 
 export {
   REGION_STATES,
   SPW_REGION_PROFILER_CONTRACT,
+  describeRegionProfile,
   primeRegions,
   refreshRegionProfiles,
   setRegionState,
-} from './runtime/region-profiler.js';
+} from './runtime/regions/region-profiler.js';
+
+export {
+  SEAT_COMPLEMENT,
+  OPERATOR_COMPLEMENT,
+  KIN_MOVES,
+  KIN_CYCLE,
+  SPW_REGION_KIN_CONTRACT,
+  classifyRegionRelation,
+  describeRegionKin,
+  pickKinLabel,
+  pickRegionKin,
+  nextKinRelation,
+} from './runtime/regions/region-kin.js';
+
+export {
+  SPW_PHYSICAL_MODEL_CONTRACT,
+  describePhysicalModelSummary,
+  snapshotPhysicalModel,
+} from './runtime/physics/physical-model.js';
+
+export {
+  SPW_CHARGE_FIELD_CONTRACT,
+  describeChargeFieldState,
+  initChargeField,
+  unmountChargeField,
+} from './runtime/physics/charge-field.js';
+
+export {
+  SPW_PULSE_BEAT_TUNER_CONTRACT,
+  describePulseBeatTunerState,
+} from './runtime/physics/pulse-beat-tuner.js';
+
+export { readMicrointeractionPulseMs } from './runtime/physics/pulse-timing.js';
+
+export {
+  SPW_WONDER_MEMORY_CONTRACT,
+  describeWonderMemorySnapshot,
+} from '/public/js/runtime/memory/wonder-memory.js';
+
+export {
+  DEVELOPMENTAL_CLIMATES,
+  SPW_DEVELOPMENTAL_CLIMATE_CONTRACT,
+  applyDevelopmentalClimate,
+  describeDevelopmentalClimate,
+  normalizeDevelopmentalClimate,
+} from '/public/js/runtime/physics/developmental-climate.js';
+
+export {
+  SPW_CANVAS_ACCENTS_CONTRACT,
+  describeCanvasAccentInstance,
+} from '/public/js/media/canvas-accents.js';
+
+export {
+  SPW_HERO_KINETIC_STAGE_CONTRACT,
+} from './runtime/labs/spw-hero-kinetic-stage.js';
 
 export {
   SPW_ROLE_INFERENCE_CONTRACT,
@@ -352,3 +438,31 @@ export {
   ANNOTATION_LAYER_REGION_SELECTOR,
   ANNOTATION_LAYER_REGION_SELECTORS,
 } from './kernel/dom-contracts.js';
+
+export {
+  SPW_DIMENSIONAL_ASCENT,
+  SPW_DIMENSIONAL_EDGES,
+  SPW_EXPRESSION_GEOMETRY_CONTRACT,
+  describeSpwDimensionality,
+  describeSpwExpression,
+  parseSpwExpression,
+  scanSpwExpression,
+} from './semantic/spw-expression-geometry.js';
+
+export {
+  SPW_INTERACTION_EXPRESSION_CONTRACT,
+  formatMicrointeractionExpression,
+} from './semantic/interaction-expression.js';
+
+export {
+  SPW_STORAGE_CONTRACT,
+  STORAGE_KEYS,
+  STORAGE_TOPOLOGY,
+  readJson,
+  writeJson,
+  removeJson,
+  readStorageFlag,
+  writeStorageFlag,
+  readStorageText,
+  writeStorageText,
+} from './kernel/storage-utils.js';

@@ -14,7 +14,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -32,31 +32,45 @@
   --component-arrival-opacity: 1;
   --component-surface-lift: 0px;
 
+  /* Layout & Display */
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
+  align-items: start;
   gap: var(--component-gap-tight);
+  contain: paint style;
+
+  /* Box Model & Sizing */
   min-width: 0;
   min-height: 100%;
   padding: var(--component-pad);
+  overflow: clip;
+
+  /* Typography */
   color: var(--ink, currentColor);
+
+  /* Visual Surfaces & Borders */
   background: color-mix(in srgb, var(--component-surface-strong) 94%, var(--component-route-accent) 6%);
   border: var(--component-border);
   border-radius: var(--component-radius-tight);
   box-shadow: var(--component-shadow);
   opacity: var(--component-arrival-opacity);
+
+  /* Effects & Transforms */
   transform: translateY(calc(
     var(--component-arrival-offset)
     + var(--spw-component-arrival-bias, 0px)
     - var(--component-surface-lift, 0px)
   ));
-  overflow: clip;
-  contain: paint style;
-  transition: background var(--component-transition-deliberate),
-  border-color var(--component-transition-base),
-  box-shadow var(--component-transition-deliberate),
-  color var(--component-transition-fast),
-  opacity var(--component-transition-fast),
-  transform var(--component-transition-arrival);
+
+  /* Transitions */
+  transition:
+    background var(--component-transition-deliberate),
+    border-color var(--component-transition-base),
+    box-shadow var(--component-transition-deliberate),
+    color var(--component-transition-fast),
+    opacity var(--component-transition-fast),
+    transform var(--component-transition-arrival);
 }
 
 :where(
@@ -65,7 +79,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -73,7 +87,9 @@
   .ref-card
 ) {
   --component-text: var(--ink-strong, currentColor);
-  --component-text-soft: var(--ink-mid, currentColor);
+  --component-text-soft: light-dark(var(--ink-mid, currentColor), var(--ink-soft, currentColor));
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
 }
 
 :where(
@@ -82,13 +98,13 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
   .spec-column,
   .ref-card
-) :is(p, li, .frame-note, .frame-copy, .media-card-summary, .media-focus-card > p, .media-focus-copy) {
+) :is(p, li, [data-spw-textual-role="note"], .frame-copy, .media-card-summary, .media-focus-card > p, .media-focus-copy) {
   color: var(--component-text-soft);
 }
 
@@ -98,7 +114,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -108,25 +124,36 @@
   color: var(--component-text);
 }
 
-:where(
+html[data-spw-color-mode="dark"] :where(
   .frame-card,
   .media-card,
-  .media-focus-card,
-  .software-card,
-  .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
   .spec-column,
-  .ref-card
+  .ref-card,
+  .operator-card
 ) {
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+  --component-text: var(--ink-strong, CanvasText);
+  --component-text-soft: var(--ink-soft, CanvasText);
 }
 
-:where(.mode-panel[hidden]) {
-  display: none;
+@media (prefers-color-scheme: dark) {
+  html[data-spw-color-mode="auto"] :where(
+    .frame-card,
+    .media-card,
+    :is(.spw-panel, .frame-panel),
+    .mode-panel,
+    .plan-card,
+    .compare-card,
+    .spec-column,
+    .ref-card,
+    .operator-card
+  ) {
+    --component-text: var(--ink-strong, CanvasText);
+    --component-text-soft: var(--ink-soft, CanvasText);
+  }
 }
 
 :where(
@@ -135,7 +162,7 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
@@ -171,7 +198,7 @@
   --spw-utility: 0.42;
   transform: translateY(0);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.28),
+    inset 0 1px 0 var(--specular-soft, rgba(255,255,255,0.28)),
     0 0 0 1px color-mix(in srgb, var(--component-accent) 18%, transparent),
     var(--component-shadow-quiet);
 }
@@ -183,7 +210,7 @@
     .media-focus-card,
     .software-card,
     .operator-card,
-    .frame-panel,
+    :is(.spw-panel, .frame-panel),
     .mode-panel,
     .plan-card,
     .compare-card,
@@ -243,7 +270,7 @@
   margin: 0;
 }
 
-:where(.media-focus-card .operator-chip) {
+:where(.media-focus-card .spw-chip) {
   justify-self: start;
 }
 
@@ -253,14 +280,14 @@
   .media-focus-card,
   .software-card,
   .operator-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .mode-panel,
   .plan-card,
   .compare-card,
   .spec-column,
   .ref-card
 ) > :last-child:is(
-  .operator-chip,
+  .spw-chip,
   .media-card-cta,
   .frame-operators,
   .plan-links,

@@ -1,0 +1,21 @@
+#>thursday_reading_circle
+#:social #!study
+@perspectives: ~"./perspectives.spw"
+@headings: ~"./headings.spw"
+
+protocol = =session[60m]{
+  silent_read[10m],
+  descriptive_echo[15m],
+  open_questions[20m],
+  maker_response[15m]
+}
+stances = {
+  @first_reader[surface]{pacing, opening_hook}<clarity>,
+  @craft_peer[structure]{transitions, evidence_links}<form>,
+  @skeptic[assumption]{edge_cases, missing_voices}<rigor>
+}
+
+?["Did the group name what the draft actually does before advising fixes?"]{
+  ~#expect: `fifteen minutes of descriptive echo keeps early advice from flattening intent`
+  !probe{ "ask the maker which observation in phase two surprised them most" }
+}

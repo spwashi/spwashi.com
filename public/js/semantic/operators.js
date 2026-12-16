@@ -1,6 +1,6 @@
 // operators.js — orchestrates sigil annotation and operator interaction wiring.
 
-import { OPERATOR_SIGNAL_SELECTOR } from '/public/js/kernel/dom-contracts.js';
+import { OPERATOR_SIGNAL_SELECTOR, observeAddedMatches } from '/public/js/kernel/dom-contracts.js';
 import {
   detectOperator,
   detectOperatorFromElement,
@@ -50,16 +50,51 @@ const refreshOperatorSemantics = (root = document) => {
   annotateRefs(root);
 };
 
+// Annotation owns the added host as well as its descendants. A single query
+// surface deduplicates overlapping roots without changing the public full refresh.
+const refreshAddedOperatorSemantics = (roots) => {
+  const scope = {
+    querySelectorAll(selector) {
+      const matches = new Set();
+      for (const root of roots) {
+        if (root.matches(selector)) matches.add(root);
+        for (const element of root.querySelectorAll(selector)) matches.add(element);
+      }
+      return [...matches];
+    },
+  };
+  annotateSignals(scope);
+  annotateSemanticExpressions(scope);
+  wireSigilTransitions(scope);
+  annotateRefs(scope);
+  // A newly mounted panel can satisfy an older probe elsewhere in its frame.
+  // Preserve that dependency scan; it is not a document-wide metadata refresh.
+  wireProbeSigils(document);
+};
+
+let observerDisconnect = null;
+
 const initSpwOperators = () => {
   if (initialized) return;
   initialized = true;
 
   refreshOperatorSemantics(document);
 
-  const observer = new MutationObserver(() => {
-    refreshOperatorSemantics(document);
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
+  observerDisconnect = observeAddedMatches(
+    EXTENDED_OPERATOR_SIGNAL_SELECTOR,
+    refreshAddedOperatorSemantics,
+    { collectRoots: true },
+  );
 };
+
+export function unmountSpwOperators() {
+  if (observerDisconnect) {
+    try { observerDisconnect(); } catch (_) {}
+    observerDisconnect = null;
+  }
+  initialized = false;
+}
+
+export const unmount = unmountSpwOperators;
 
 export { initSpwOperators, refreshOperatorSemantics };

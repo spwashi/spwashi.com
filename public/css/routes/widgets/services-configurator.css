@@ -145,7 +145,7 @@
       filter:
         drop-shadow(0 0 10px color-mix(in oklab, currentColor 26%, transparent))
         drop-shadow(0 0 22px color-mix(in oklab, currentColor 10%, transparent));
-      transform: scale(1.05);
+      transform: scale(var(--spw-armed-scale, 1.01));
     }
     & .svc-center-hit { cursor: pointer; }
     & :is(.svc-center-utility, .svc-center-reason, .svc-center-shift) {
@@ -390,12 +390,12 @@
   padding: 0.18rem 0.5rem;
   border: 1px solid var(--svc-line);
   border-radius: 0.35rem;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--surface-soft, rgba(255, 255, 255, 0.5));
   color: var(--svc-text-soft);
   white-space: nowrap;
   text-decoration: none;
   font-family: var(--site-mono-font, var(--font-mono, monospace));
-  font-size: 0.7rem;
+  font-size: var(--text-size-2xs, 0.72rem);
   transition:
     background var(--svc-duration-fast) var(--svc-ease),
     border-color var(--svc-duration-fast) var(--svc-ease),
@@ -457,7 +457,7 @@
 .svc-readout__bar {
   position: relative;
   height: 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   overflow: hidden;
   background: color-mix(in oklab, var(--svc-accent) 8%, transparent);
 
@@ -604,27 +604,11 @@
 
 /* ==========================================================================
    9. Reduced motion
+   --------------------------------------------------------------------------
+   The static-glyph contract for .svc-* parts lives once, in
+   effects/material.css ("Static Glyph Contract"), merged with the
+   equivalent rules for seed-card and boonhonk-mixer.
    ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .svc-polygon,
-  .svc-spoke,
-  .svc-center,
-  .svc-center-tier,
-  .svc-center-price,
-  .svc-node-dot,
-  .svc-node-label,
-  .svc-node-step,
-  .svc-cta,
-  .svc-cta__btn,
-  .svc-readout__bar::before,
-  .svc-legend__chip {
-    transition: none !important;
-    animation: none !important;
-    transform: none !important;
-    filter: none !important;
-  }
-}
 
 /* ==========================================================================
    10. Dark mode

@@ -1,0 +1,149 @@
+#>ecosystem_references
+#:audit #!references #!graph #!registries #!handles
+
+expression = ~references[kinds]{path, handle, place, registry, handoff}<owner>
+
+summary = #[
+  `The ecosystem refers in ten ways, from a path in a .spw file to
+    a line carried in a fragment between hosts. Every path resolves
+    (spw:integrity: 7,963 across 520 surfaces).`,
+  `The graph points inward: of 7,957 path citations counted here,
+    5,934 reach another .spw file, 286 a page and 179 a worker. The
+    reasons rarely cite the place they explain.`,
+  `Declaring is not referring: 2,488 of 5,678 declared handles (44
+    percent) are never used in the body of their own file, in 455 of
+    521 files.`,
+  `Five registries say what the set is and none owns the others
+    (ea-004). Saying a thing once where it lives is the rule the set
+    most often breaks.`,
+][reg=set]
+
+contents = #[
+  ~"./references.spw#kinds",
+  ~"./references.spw#graph",
+  ~"./references.spw#registries",
+  ~"./references.spw#say_once",
+][reg=set]
+
+^"kinds"{
+  ~#note: "Each kind as an expression, what resolves it, how many there are, and why it exists. Counts from the tree at 20a94dab4."
+  path = .{
+    form = `~"file.spw#anchor"`
+    resolves = `spw:integrity, which also follows a route's ids`
+    count = `7,957 counted here (435 with an anchor); 7,963 resolved by spw:integrity, all`
+    why = `A citation that can break loudly keeps a claim honest about where it comes from.`
+  }[reg=facet]
+  handle = .{
+    form = `@name: ~"file"`
+    resolves = `the editor's link following; nothing checks that a declared handle is used`
+    count = `5,678 declared, 2,488 never used in their file's body`
+    why = `A handle names a source once so prose can cite it next to the claim it supports; unused, it is a link list on the first screen (@first_screen).`
+  }[reg=facet]
+  frame = .{
+    form = #>name
+    resolves = `a ~"file#name" citation; spw:integrity reports a missing anchor`
+    count = `821 frames, plus 3,316 facet blocks that also serve as anchors`
+    why = `A frame is a place inside a file a reader can be sent to.`
+  }[reg=facet]
+  place = .{
+    form = `~"/route/#host_id"`
+    resolves = `spw:integrity reads the page's ids (@copy_accessor authoring cite_by_place)`
+    count = `412 copy units on 214 pages, each a key at a place`
+    why = `The hypermedia key: a string is cited where it lives, not by its name in prose (@hypermedia_key).`
+  }[reg=facet]
+  expression_handle = .{
+    form = subject[mode]{direction}<capsule>
+    resolves = `kinship and packing read it at runtime; the accessor audit checks its pairing with a copy unit`
+    count = `976 on routes (914 distinct); 5,371 in all HTML the language ecology scans`
+    why = `The multidimensional handle a host carries, read by tools rather than by translators.`
+  }[reg=facet]
+  route_family = .{
+    form = `data-spw-related-routes, data-spw-page-family`
+    resolves = `nothing checks both ends`
+    count = `724 hosts on 213 routes`
+    why = `The information architecture's graph; @copy_accessor clustered_update calls copy units the collectibles on it.`
+  }[reg=facet]
+  cross_host = .{
+    form = `https://host/path`
+    resolves = `nothing in check:workers; a moved route is found by a reader`
+    count = `the ring's carrying lines, door links, spwashi.com's ecosystem doors, the about/domains pages`
+    why = `The set is many hosts; a link is how a reader crosses.`
+  }[reg=facet]
+  registry = .{
+    form = #[host, job][reg=set]
+    resolves = `nothing compares them (registries below)`
+    count = `five`
+    why = `A list of the set lets every host say the same thing about the others.`
+  }[reg=facet]
+  payload = .{
+    form = *llms_txt, *quest_json, *now_json
+    resolves = `each carry's --check against what its worker answers`
+    count = `@routes inventory`
+    why = `The same facts for agents, mirrored from a page.`
+  }[reg=facet]
+  handoff = .{
+    form = `#spw64=…`
+    resolves = `the receiving page's script; nothing server-side ever sees it`
+    count = `four edges (architecture.spw edges)`
+    why = `A line carried whole and privately from one host to another.`
+  }[reg=facet]
+}[reg=facet]
+
+^"graph"{
+  targets = `.spw 5,934 · scripts and styles 984 · markdown plans 458 · pages 286 · workers 179. The tree explains itself to itself; the pages and workers it explains are cited about once for every twenty internal citations.`
+  hubs = #[
+    `semantic-capacity 77`, `attention-field 73`, `site-semantics 63`, `operator-semantics 54`, `wonder-architecture 47`, `interaction-microstates 46`,
+    `arrival-electrostatics 44`, `philosophy/wonder-doctrine 42`, `audits/component-philosophy-harmony-2026-07 40`, `metaphor-dimensional-lexicon 40`, `copy-accessor 36`, `semantic-braces 36`,
+  ][reg=set]
+  reading = `The hubs are theory (capacity, attention, semantics, operators, wonder), not places. No hub is a page or a host, and @site_cluster, the one surface that says why the hosts are related, is cited far less than the theory it would ground.`
+  orphans = `13 authored files are cited by none, all under production/.`
+}[reg=facet]
+
+^"registries"{
+  ~#note: "What each list says the set is, 2026-11-28."
+  ecosystem_json = `9 products with a job line each: spwashi.com, attention.productions, texture.website, spw.quest, autonomous.feedback, lore.land, factshift.center, wap.mom, resume.spwashi.com (@ecosystem_json; registry.json is the same bytes).`
+  set_ring = `7 hosts in the ring: attention.productions, mutex.buzz, tealstripesvibes.com, factshift.center, spw.quest, wap.mom, texture.website (@set_ring SET).`
+  cluster_json = `19 hosts in 20 units, the doors and the hub included (@cluster).`
+  site_cluster = `3 roles: spwashi, quest, factshift; the others "live in their own plans" (@site_cluster roles).`
+  quest_lens = `10 hosts mapped to a lens: spwashi.com, attention.productions, texture.website, tealstripesvibes.com, mutex.buzz, wap.mom, smut.today, factshift.center, autonomous.feedback, lore.land (@quest_lens).`
+  disagreements = `mutex.buzz and tealstripesvibes.com are in the ring and the lens table but have no job line; smut.today is in the lens table and cluster.json only; lore.land and resume.spwashi.com have job lines but no unit; spwashi.com is in no ring. Every list is right for its own use; none says which is the set.`
+}[reg=facet]
+
+^"say_once"{
+  rule = ~say[once]{owner} ~> point
+  evidence = #[
+    `spwashi.com's page about each host shares 0–7 percent of its five-word phrases with the host's own pages and quotes none of the job lines (@visit va-001)`,
+    `about/domains/spw.quest/ says 38 interactive files and 42 examples on one page; the guide carries 42`,
+    `autonomous.feedback's job line still offers a desk retired on 2026-11-27`,
+    `spw.quest's own plan keeps a drift rule for the strip that restates its instruction sets, which is a restatement held by a note rather than a reference`,
+  ][reg=set]
+  why = `A reference cannot drift from its owner; a restatement drifts the first time the owner moves. The set already has the owners (job lines, llms.txt, payloads); its pages need to point at them.`
+}[reg=facet]
+
+#>wonder_handles_in_use
+?["Should a .spw file declare only the handles its body uses?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @first_screen
+  ~#hypothesis: "A handle used beside its claim is a reference; one declared and never used is a link list a reader has to scroll past."
+  ~#expect: "2,488 of 5,678 handles are unused in their own file, in 455 of 521 files."
+  ~#probe(read)
+  !probe{ "Pick five files with the most unused handles; say whether each unused handle is a reference worth placing beside a claim or a link to drop." }
+  $%[handles.used_only, handles.as_is]
+}
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Counted by a scratch reader over the authored .spw tree (gen/ and the workbench left out) and every route's index.html on 2026-11-28; spw:integrity and the language ecology run the same day.`
+
+# Handles.
+@first_screen: ~"../../reviews/spw-tree-dx-2026-10.spw"
+@copy_accessor: ~"../../conventions/copy-accessor.spw"
+@hypermedia_key: ~"../copy-hypermedia-key-2026-09.spw"
+@site_cluster: ~"../../surfaces/site-cluster.spw"
+@ecosystem_json: ~"../../../workers/boon-land/assets/ecosystem.json"
+@set_ring: ~"../../../workers/lib/set-ring.js"
+@cluster: ~"../../../workers/cluster.json"
+@quest_lens: ~"../../../workers/spw-quest/src/lens.js"
+@routes: ~"../routes-and-payloads-2026-11.spw"
+@visit: ~"../visit-anatomy-2026-11.spw"

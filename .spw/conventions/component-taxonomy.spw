@@ -23,6 +23,7 @@ fixity = "tending"
 @site_starter_component_kit: ~"./site-starter-component-kit.spw"
 @harmony_audit: ~"../audits/component-philosophy-harmony-2026-07.spw"
 @plan: ~"../../.agents/plans/chrome-navigation-wonder/PLAN.md"
+@history_strands: ~"../caches/history-conflict-strands-2026-09.spw"
 
 ^"dimensions"{
  temporal_rhythm = "sedimentation | observation"
@@ -33,10 +34,23 @@ fixity = "tending"
 }[reg=facet]
 
 ^"thesis"{
- claim = "A component is a stable interaction pattern between operator forces and field state — not merely a CSS class or a DOM wrapper."
+ claim = "A component is a stable interaction pattern between operator forces and field state — projected through four clean surface primitives."
  operator_layer = "Operators remain the elemental grammar: frame, probe, object, ref, action, surface."
  accent_layer = "Semantic-accent and component-accent tokens project lived surface mood without replacing operator identity."
  ornament_layer = "Ornament is the visual projection of field balance, resonance, and collection strength."
+}[reg=facet]
+
+^"rederived_surface_primitives"{
+  primitives = #[
+    .{ name = `spw-frame`, role = `Top-level section/hero container`, contract = `class=spw-frame + data-spw-kind=frame`, container = `container: spw-frame / inline-size` },
+    .{ name = `spw-card`, role = `Discrete item/grid tile`, contract = `class=spw-card + data-spw-kind=card` },
+    .{ name = `spw-panel`, role = `Matte/flat informational callout`, contract = `class=spw-panel + data-spw-kind=panel` },
+    .{ name = `spw-chip`, role = `Operator handle (address or portable link)`, contract = `a|button[data-spw-operator]; header slot = address, actions slot = chip` },
+    .{ name = `spw-prose`, role = `Manuscript reading flow`, contract = `data-spw-textual-role=lede|note|kicker|tagline` }
+  ][reg=set]
+  slot_anatomy = #[`header`, `meta`, `body`, `figure`, `actions`, `footer`][reg=set]
+  named_containers = #[`spw-shell (main)`, `spw-frame (section)`, `spw-card (article)`][reg=set]
+  retired = #[`site-frame`, `site-hero`, `page-lede`, `frame-note as required class`][reg=set]
 }[reg=facet]
 
 ^"taxonomic_dimensions"{

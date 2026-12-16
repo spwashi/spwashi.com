@@ -15,7 +15,7 @@
 <body
     data-spw-surface="website"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console themes inspectability promptability svg-surfaces"
+    data-spw-features="operators navigator console themes inspectability"
     data-spw-route-family="design experiments systems"
     data-spw-context="analysis"
     data-spw-wonder="resonance constraint locality"
@@ -24,7 +24,7 @@
     data-spw-page-seed="page_design_experiments_css_controls"
     data-spw-page-role="design-lab"
     data-spw-layout="split"
-    data-spw-related-routes="/design/experiments/css/|/design/experiments/svg/|/settings/|/design/website/">
+    data-spw-related-routes="/design/experiments/css/|/design/experiments/svg/|/settings/|/design/website/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <a class="spw-section-handle" href="#main-content" data-spw-handle-state="hidden" aria-label="Jump to top of current section">
     <span class="spw-section-handle__op" aria-hidden="true">#&gt;</span>
@@ -35,17 +35,23 @@
     current="Design"
     current_href="/design/"
     indicator="css controls"
-    nav_items="Home:/|Design:/design/|Catalog:/design/catalog/|Settings:/settings/"
+    nav_items="Home:/|Design:/design/|Experiments:/design/experiments/|Catalog:/design/catalog/|Settings:/settings/"
 ></spw-site-header>
 
 <main data-spw-kind="surface" data-spw-role="reference" id="main-content" tabindex="-1">
-    <article class="catalog-main">
+    <article class="catalog-main spw-frame" data-spw-kind="frame" data-spw-liminality="entry">
         <header class="catalog-masthead">
             <h1>CSS Controls</h1>
             <p class="catalog-masthead__lede">
                 A narrower control surface for the CSS experiment page. Use this when you want to tune the live settings and rule bench
                 without carrying the entire essay and specimen stack.
             </p>
+            <div class="frame-topline" data-spw-slot="header" style="margin: 1rem 0;">
+                <a class="spw-chip" data-spw-handle="true" href="/design/experiments/css/#bundle-register" data-spw-operator="frame">#&gt;bundles</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/experiments/css/#css-rule-bench" data-spw-operator="action">!rule-bench</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/experiments/css/#css-variable-lab" data-spw-operator="probe">?variables</a>
+                <a class="spw-chip" data-spw-handle="true" href="/design/experiments/css/#css-token-register" data-spw-operator="object">^tokens</a>
+            </div>
             <nav class="catalog-toc catalog-toc--compact" aria-label="CSS control links">
                 <a href="/design/experiments/css/#bundle-register">bundle register</a>
                 <a href="/design/experiments/css/#css-rule-bench">rule bench</a>
@@ -55,17 +61,17 @@
             </nav>
         </header>
 
-        <section class="catalog-section">
+        <section class="catalog-section spw-frame" data-spw-kind="frame" data-spw-role="reference" data-spw-liminality="threshold">
             <h2>What this page is for</h2>
             <div class="catalog-entries">
-                <article class="catalog-entry">
+                <article class="catalog-entry frame-card" data-spw-metamaterial="glass" data-spw-role="reference" data-spw-affordance="tune">
                     <header class="catalog-entry__header">
                         <code class="catalog-entry__name">controls first</code>
                         <span class="catalog-entry__meta">bundle + bench + tokens</span>
                     </header>
                     <p class="catalog-entry__line">This page exists so the tuning surface can be reviewed directly, while the main CSS experiment page keeps the longer contextual writing and specimens.</p>
                 </article>
-                <article class="catalog-entry">
+                <article class="catalog-entry frame-card" data-spw-metamaterial="glass" data-spw-role="reference" data-spw-affordance="tune">
                     <header class="catalog-entry__header">
                         <code class="catalog-entry__name">linked back</code>
                         <span class="catalog-entry__meta">same root settings</span>

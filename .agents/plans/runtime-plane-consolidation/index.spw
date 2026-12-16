@@ -1,0 +1,211 @@
+# Review 2026-11-06 — keep active: phases 0, 1, 4 and 5 landed, phase 2 half done; the next slice moves positioning onto the measured lane, and the passive-listener slice is retired as a no-op.
+# Plan Index — Runtime Plane Consolidation
+#
+# Make the runtime's canonical contracts the default path rather than one option
+# among several, so the JS planes stop re-growing local copies of decisions that
+# already have an owner.
+
+#>plan_runtime_plane_consolidation_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>runtime_plane_consolidation[prime]{write.observe.schedule}(runtime)<one_lane>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #runtime_plane_consolidation
+ kind = #!plan
+ bucket = #!runtime_js_validation
+ artifacts = { @plan, @wip }
+ goal = { @dom_contracts; @dom_sync_hub; @expression_geometry; @module_loader } ~> default_path<one_lane>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, measurement, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!runtime_js_validation
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = adoption[canonical_contracts] ~> decomposition & ~!(bypassed_owners)
+ concepts = { contract_adoption, route_scoped_scheduling, write_guard, observer_federation, single_reader, grounded_spatial_model, single_concern }
+ surfaces = { @dom_contracts, @module_loader, @region_profiler, @expression_geometry, @build }
+ fixity = #!tending
+}[reg=facet]
+
+^"consolidation_algebra"{
+ write_guard = dom_mutation ~> @dom_contracts{ writeDatasetValue, writeStyleValue } & ~!(raw_dataset_write)
+ observer_federation = dom_mutations ~> @dom_sync_hub[one_observer] ~> subscribers
+ single_reader = spw_expression ~> @expression_geometry[parse_once] ~> consumers
+ adoption_order = { consolidate_call_sites; route_scope; decompose_overloaded } ~> %measure{ recalc_cost }
+}[reg=facet]
+
+^"measurements"{
+ %eager_graph_kb {
+  kind = "objective"
+  source = "intent (2026-07-26 baseline)"
+  value = 631
+  unit = "KB eager module graph"
+ }
+ %boilerplate_lines {
+  kind = "objective"
+  source = "intent (2026-07-26 baseline)"
+  value = 350
+  unit = "lines of catalog boilerplate"
+ }
+ %mounted_modules_per_route {
+  kind = "objective"
+  source = "#wonder_runtime_plane_consolidation_arrival_lever"
+  value = 56
+  unit = "modules mounting on every route"
+ }
+ %unread_root_write_modules {
+  kind = "objective"
+  source = "#wonder_runtime_plane_consolidation_arrival_lever (~#expect)"
+  value = 27
+  unit = "modules mounting without root writes"
+ }
+ %haptics_lines {
+  kind = "objective"
+  source = "#wonder_runtime_plane_consolidation_file_ceiling"
+  value = 1452
+  unit = "lines in public/js/interface/haptics.js"
+ }
+ %shell_disclosure_lines {
+  kind = "objective"
+  source = "#wonder_runtime_plane_consolidation_file_ceiling"
+  value = 1249
+  unit = "lines in public/js/runtime/shell/shell-disclosure.js"
+ }
+}[reg=facet]
+
+^"plan_refinement"{
+ tone = adoption_auditor ~> { count_backed_claim; probe_backed_count }
+ accuracy = { { p0, p1, p4, p5 }[landed], phase_2[half_done], counts[probed] }
+ direction = { phase_3[p1_measured_lane, p2_width, p3_guarded_writes]; phase_2[route_scope]; phase_6[catalog_split] }
+ inspiration = existing_primitives[sparse] ~> default_path[canonical]
+ alignment = { @plan_bootstrap_performance, @plan_module_export_uniformity, @plan_module_decomposition, @plan_css_sensitive_writes, @plan_navigation_geometry }
+}[reg=facet]
+
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@modules: ~"./modules.spw"
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+
+@plan_bootstrap_performance: ~"../runtime-bootstrap-performance/index.spw"
+@plan_module_export_uniformity: ~"../archive/module-export-uniformity/index.spw"
+@plan_module_decomposition: ~"../archive/runtime-module-decomposition/index.spw"
+@plan_css_sensitive_writes: ~"../archive/css-sensitive-attribute-writes/index.spw"
+@plan_css_architecture: ~"../css-architecture-readability/index.spw"
+@plan_navigation_geometry: ~"../archive/semantic-navigation-geometry/PLAN.md"
+@plan_js_runtime_composability: ~"../archive/js-runtime-composability/index.spw"
+
+@site: ~"../../../public/js/site.js"
+@module_loader: ~"../../../public/js/runtime/orchestration/loader.js"
+@dom_contracts: ~"../../../public/js/kernel/dom-contracts.js"
+@dom_sync_hub: ~"../../../public/js/runtime/orchestration/dom-sync-hub.js"
+@module_export_contract: ~"../../../public/js/runtime/catalog/export-contract.js"
+@region_profiler: ~"../../../public/js/runtime/regions/region-profiler.js"
+@spatial_gravity: ~"../../../public/js/runtime/physics/spatial-gravity.js"
+@expression_geometry: ~"../../../public/js/semantic/spw-expression-geometry.js"
+@shell_disclosure: ~"../../../public/js/runtime/shell/shell-disclosure.js"
+@experiential: ~"../../../public/js/runtime/experiential/experiential.js"
+@shared: ~"../../../public/js/kernel/shared.js"
+@build: ~"../../../scripts/build.mjs"
+@route_manifest: `.agents/state/runtime/route-runtime-manifest.json (gitignored: written by npm run manifest, so no clean checkout has it)`
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+ modules = @modules
+ plan_bootstrap_performance = @plan_bootstrap_performance
+ plan_module_export_uniformity = @plan_module_export_uniformity
+ plan_module_decomposition = @plan_module_decomposition
+ plan_css_sensitive_writes = @plan_css_sensitive_writes
+ plan_navigation_geometry = @plan_navigation_geometry
+ site = @site
+ module_loader = @module_loader
+ dom_contracts = @dom_contracts
+ region_profiler = @region_profiler
+ expression_geometry = @expression_geometry
+ shell_disclosure = @shell_disclosure
+ experiential = @experiential
+ build = @build
+}[reg=facet]
+
+^"research_bridge"{
+ local_research = { #javascript_module_census, #module_export_standalone, @modules }
+ rule = #repo_local_audits & ~!(external_web)
+}[reg=facet]
+
+^"connection_points"{
+ related_plans = { @plan_bootstrap_performance, @plan_module_export_uniformity, @plan_module_decomposition, @plan_css_sensitive_writes, @plan_css_architecture, @plan_navigation_geometry }
+ boundary = #cross_plane_adoption & ~!(scope_theft)
+}[reg=facet]
+
+^"phase_ladder"{
+ p0 = flight_landing[landed]
+ p1 = { payload, boilerplate }[landed]
+ p2 = route_scoped_scheduling[half_done] ~> browser_demo
+ p3 = { @dom_contracts; @dom_sync_hub }[next] ~> { trace_p1, browser_demo }
+ p4 = @expression_geometry[landed] ~> browser_demo
+ p5 = @spatial_gravity[landed] ~> browser_demo
+ p6 = overloaded_modules[extract, partial]
+ p7 = css_core_decomposition[open] & @plan_css_architecture
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-runtime_plane_consolidation-001"
+ layer = "pragmatic"
+ expression = runtime[planes]{ @dom_contracts & @dom_sync_hub & @expression_geometry & @module_loader } ~> default_path
+ hypothesis = "Routing writes, DOM observation, expression parsing, and module mounting through canonical contracts eliminates bypass drift without losing observability."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../public/js/runtime/orchestration/loader.js"
+ probe_ref = `npm run audit:module-writers && npm run check:runtime`
+ falsification = "Canonical contracts remain bypassed by runtime call sites after a consolidation phase lands."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ contract_first = contract_adoption ~> file_decomposition
+ dated_counts = every_count ~> date & probe
+ paced_receipts = pacing_change ~> browser_demo & sensor_gate
+}[reg=facet]
+
+^"validation"{
+ !run{ "npm run audit:root-writes" }
+ !run{ "npm run audit:module-writers" }
+ !run{ "npm run check:runtime" }
+ !run{ "npm run check:local" }
+}[reg=facet]
+
+#>wonder_runtime_plane_consolidation_arrival_lever
+?["When 56 modules mount on every route, which lever owns the fix: scoping by route family, or arming on a reader's engagement?"]{
+  #:depth #!pragmatics ~#lens(arrival)
+  ~#with: @plan @site @module_loader
+  ~#tension: "Phase 2 here scopes modules by route family (ctx.routeFamily is parsed at site.js:498 and read by nothing). engagement-clusters arms a module per host when a reader engages it (kernel/engagement.js, d3525e91). Both answer the same census and are two theories of how a page arrives; neither plan names the other, and building both doubles the gates a def can carry."
+  ~#expect: "The census lists the modules that mount and never write to the root (27 on its last reading). If they gather in a few route families, scoping by family is the cheaper lever. If they spread across every family, arming on engagement is."
+  !probe{ "npm run audit:root-writes" }
+  $%[runtime.arrival, catalog.gates]
+  ~<"./PLAN.md"> ~<"../engagement-clusters/PLAN.md">
+}
+
+#>wonder_runtime_plane_consolidation_file_ceiling
+?["Is 600 lines a real ceiling for a runtime file, or a hint that yields to the generalizability rule?"]{
+  #:depth #!craft ~#lens(legibility)
+  ~#with: @plan @modules @plan_module_decomposition @shell_disclosure
+  ~#tension: "The absorbed decomposition plan guarded 'no file over 600 lines' and also said never to split by line count alone. interface/haptics.js grew 1,168 to 1,452 lines while the rule stood; shell-disclosure.js is 1,249. If the number is real, it drives splits; if not, the two-adopter rule alone decides."
+  ~#expect: "All three stay above 1,200 lines, with none split since 2026-10-10, so the number has not driven a split. Only the two-adopter rule has."
+  ~#probe(run)
+  !probe{ "wc -l public/js/interface/haptics.js public/js/runtime/shell/shell-disclosure.js public/js/kernel/shared.js" }
+  $%[runtime.decomposition, craft.guard]
+  ~<"./PLAN.md"> ~<"../archive/runtime-module-decomposition/PLAN.md">
+}

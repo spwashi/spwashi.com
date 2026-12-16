@@ -7,39 +7,65 @@
 
    Vocabulary (canonical + aliases) lives in tokens/dimensions.css:
    compact | balanced | roomy
-   Aliases: dense→compact, soft/spacious→roomy
+   Aliases: dense→compact, medium→balanced, soft/spacious/reading→roomy
    Occupancy: sparse→compact, full→roomy
    ========================================================================== */
 
 :root {
-  --pack-tier-compact-pad: var(--spw-component-pad-tight, 0.65rem);
-  --pack-tier-compact-gap: var(--component-gap-tight, 0.55rem);
+  --pack-tier-compact-pad: var(--spw-component-pad-tight, 0.62rem);
+  --pack-tier-compact-gap: var(--component-gap-tight, 0.5rem);
   --pack-tier-compact-grid: var(--grid-min-compact, 12rem);
   --pack-tier-compact-measure: var(--measure-compact, 32ch);
-  --pack-tier-compact-flow: calc(var(--spw-rhythm-unit, 1rem) * 0.78);
+  --pack-tier-compact-flow: calc(var(--spw-rhythm-unit, 1rem) * 0.72);
 
-  --pack-tier-balanced-pad: var(--spw-component-pad, 0.9rem);
-  --pack-tier-balanced-gap: var(--component-gap, 0.9rem);
+  --pack-tier-balanced-pad: var(--spw-component-pad, 0.88rem);
+  --pack-tier-balanced-gap: var(--component-gap, 0.88rem);
   --pack-tier-balanced-grid: var(--grid-min-card, 15rem);
   --pack-tier-balanced-measure: var(--measure-panel, 52ch);
-  --pack-tier-balanced-flow: calc(var(--spw-rhythm-unit, 1rem) * 0.95);
+  --pack-tier-balanced-flow: calc(var(--spw-rhythm-unit, 1rem) * 0.92);
 
   --pack-tier-roomy-pad: var(--spw-component-pad-loose, 1.15rem);
   --pack-tier-roomy-gap: var(--component-gap-loose, 1.2rem);
   --pack-tier-roomy-grid: var(--grid-min-feature, 19rem);
   --pack-tier-roomy-measure: var(--measure-reading, 68ch);
-  --pack-tier-roomy-flow: calc(var(--spw-rhythm-unit, 1rem) * 1.12);
+  --pack-tier-roomy-flow: calc(var(--spw-rhythm-unit, 1rem) * 1.15);
 }
 
 /* --------------------------------------------------------------------------
    Packing tiers (density)
    -------------------------------------------------------------------------- */
 
+:where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body) {
+  --spw-flow-space: var(--spw-pack-flow-active, var(--pack-tier-balanced-flow));
+  --component-pad: var(--spw-pack-pad-active, var(--pack-tier-balanced-pad));
+  --component-gap: var(--spw-pack-gap-active, var(--pack-tier-balanced-gap));
+}
+
+/* Packing attributes are state reporting (root field projections, profiler
+   writes on regions) — they tune spacing physics via custom properties but
+   never set their carrier's geometry. Spending --spw-pack-measure-active as
+   max-inline-size here clamped html and every profiled frame to a prose
+   measure; measure belongs to content-role rules (prose, notes, kickers)
+   that spend the token deliberately. */
+:where([data-spw-packing-state], [data-spw-pack-occupancy]) {
+  --component-pad: var(--spw-pack-pad-active, var(--pack-tier-balanced-pad));
+  --component-gap: var(--spw-pack-gap-active, var(--pack-tier-balanced-gap));
+}
+
 :where(
+  [data-spw-density="compact"],
   [data-spw-density="dense"],
+  [data-spw-component-density="compact"],
   [data-spw-component-density="dense"],
-  html[data-spw-component-density="dense"] :where(.site-frame, .frame-panel, .frame-card)
+  [data-spw-pinch-variant="compact"],
+  html[data-spw-density="compact"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body),
+  html[data-spw-component-density="compact"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body),
+  html[data-spw-component-density="dense"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body),
+  html[data-spw-pinch-variant="compact"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body)
 ) {
+  --spw-pack-pad-active: var(--pack-tier-compact-pad);
+  --spw-pack-gap-active: var(--pack-tier-compact-gap);
+  --spw-pack-flow-active: var(--pack-tier-compact-flow);
   --component-pad: var(--pack-tier-compact-pad);
   --component-gap: var(--pack-tier-compact-gap);
   --spw-grid-min-active: var(--pack-tier-compact-grid);
@@ -59,9 +85,18 @@
 :where(
   [data-spw-density="soft"],
   [data-spw-density="roomy"],
+  [data-spw-density="reading"],
   [data-spw-component-density="roomy"],
-  html[data-spw-component-density="roomy"] :where(.site-frame, .frame-panel, .frame-card)
+  [data-spw-pinch-variant="roomy"],
+  html[data-spw-density="soft"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body),
+  html[data-spw-density="roomy"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body),
+  html[data-spw-density="reading"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body),
+  html[data-spw-component-density="roomy"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body),
+  html[data-spw-pinch-variant="roomy"] :where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .frame-body)
 ) {
+  --spw-pack-pad-active: var(--pack-tier-roomy-pad);
+  --spw-pack-gap-active: var(--pack-tier-roomy-gap);
+  --spw-pack-flow-active: var(--pack-tier-roomy-flow);
   --component-pad: var(--pack-tier-roomy-pad);
   --component-gap: var(--pack-tier-roomy-gap);
   --spw-grid-min-active: var(--pack-tier-roomy-grid);
@@ -78,55 +113,32 @@
   );
 }
 
-:where(.site-frame, .frame-panel, .frame-card, .frame-body) {
-  --spw-flow-space: var(--pack-tier-balanced-flow);
-  --component-pad: var(--spw-pack-pad-active, var(--pack-tier-balanced-pad));
-  --component-gap: var(--spw-pack-gap-active, var(--pack-tier-balanced-gap));
-}
-
-/* Packing attributes are state reporting (root field projections, profiler
-   writes on regions) — they tune spacing physics via custom properties but
-   never set their carrier's geometry. Spending --spw-pack-measure-active as
-   max-inline-size here clamped html and every profiled frame to a prose
-   measure; measure belongs to content-role rules (prose, notes, kickers)
-   that spend the token deliberately. */
-:where([data-spw-packing-state], [data-spw-pack-occupancy]) {
-  --component-pad: var(--spw-pack-pad-active);
-  --component-gap: var(--spw-pack-gap-active);
-}
-
-/* Settings line-spacing routes into packing + typography together */
+/* Leading only. Block rhythm follows --spw-container-space-scale on the quantum. */
 :where(html[data-spw-line-spacing="compact"]) {
-  --site-line-height: var(--site-line-height-tight, 1.52);
-  --component-gap: calc(var(--pack-tier-balanced-gap) * 0.9);
-  --component-pad: calc(var(--pack-tier-balanced-pad) * 0.94);
-  --spw-flow-space: calc(var(--pack-tier-balanced-flow) * 0.92);
+  --site-line-height: var(--site-line-height-tight, 1.32);
 }
 
 :where(html[data-spw-line-spacing="loose"]) {
-  --site-line-height: var(--site-line-height-loose, 1.82);
-  --component-gap: calc(var(--pack-tier-balanced-gap) * 1.1);
-  --component-pad: calc(var(--pack-tier-balanced-pad) * 1.05);
-  --spw-flow-space: calc(var(--pack-tier-balanced-flow) * 1.08);
+  --site-line-height: var(--site-line-height-loose, 1.8);
 }
 
 /* --------------------------------------------------------------------------
    Typography surfaces (measure + rhythm)
    -------------------------------------------------------------------------- */
 
-:where(.frame-note, .inline-note, .settings-note, .settings-start-note) {
-  font-size: var(--text-size-sm, 0.88rem);
-  line-height: var(--site-line-height-tight, 1.4);
+:where([data-spw-textual-role="note"], .inline-note, .settings-note, .settings-start-note) {
+  font-size: var(--text-size-sm, 0.84rem);
+  line-height: var(--site-line-height-tight, 1.32);
   max-inline-size: min(100%, var(--pack-tier-balanced-measure));
   text-wrap: pretty;
   overflow-wrap: break-word;
   color: color-mix(in srgb, var(--ink, #161c1d) 78%, transparent);
 }
 
-:where(.spec-kicker, .page-kicker, .vibe-widget-kicker) {
-  font-size: var(--text-size-label, 0.74rem);
+:where(.spec-kicker, [data-spw-textual-role="kicker"], .vibe-widget-kicker) {
+  font-size: var(--text-size-label, 0.7rem);
   letter-spacing: var(--tracking-spec, 0.06em);
-  line-height: var(--site-line-height-tight, 1.35);
+  line-height: var(--line-height-ui, 1.1);
   max-inline-size: min(100%, var(--measure-card, 42ch));
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -139,7 +151,10 @@
   max-inline-size: 100%;
 }
 
-:where(.frame-body > .prose, .frame-body[data-spw-slot="body"]) {
+/* Measure belongs on prose, not on the packing body. Capping
+   .frame-body[data-spw-slot="body"] at 68ch left hub/wide asides
+   (discovery, visual boards) in a leftover column. */
+:where(.frame-body > .prose) {
   max-inline-size: min(100%, var(--measure-reading, 68ch));
   min-width: 0;
 }
@@ -162,8 +177,8 @@
   [data-spw-measure-kind="objective"]
 ) {
   font-family: var(--site-mono-font, monospace);
-  font-size: var(--text-size-xs, 0.76rem);
-  line-height: var(--site-line-height-tight, 1.35);
+  font-size: var(--text-size-xs, 0.72rem);
+  line-height: var(--line-height-mono, 1.42);
   letter-spacing: 0.01em;
 }
 

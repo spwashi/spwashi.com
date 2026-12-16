@@ -20,7 +20,7 @@
 }
 
 :where(
-  .operator-chip[aria-current="page"],
+  .spw-chip[aria-current="page"],
   [data-spw-selection="active"],
   [data-spw-selection="selected"]
 ) {
@@ -71,7 +71,7 @@
   inset: auto 0.28rem 0.16rem auto;
   width: 0.36rem;
   height: 0.36rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--amber, #ffaa00) 72%, transparent);
   opacity: 0.82;
 }
@@ -133,11 +133,21 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
    Routes set palette via --mode-switch-*-intent and opt into chrome/track:
 
      data-spw-lens-chrome="silent"  — AT keeps aria-label; visual label chip off
+     data-spw-lens-chrome="quiet"   — flat editorial tabs; no capsule chassis
      data-spw-lens-track="row"      — full-width equal-share flex track (no 2×2)
 
    Progressive enhancement: labeled chrome only when aria-label is present;
    silent/row are pure attribute contracts (no JS).
    -------------------------------------------------------------------------- */
+
+/* Hidden panels: handles outranks routes. Topics lanes set display:grid in
+   the routes layer, which beats the components-layer display:none. Do not
+   wrap [hidden] in :where(). Only once scripts run (modes/hydration.css):
+   without them, nothing could open a hidden panel. */
+:where(html[data-spw-runtime-stage]) .mode-panel[hidden],
+:where(html[data-spw-runtime-stage]) [data-mode-panel][hidden] {
+  display: none;
+}
 
 /* Cluster A — track layout (flex-first; grid only as a narrow 4+ fallback) */
 .mode-switch {
@@ -159,6 +169,14 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   isolation: isolate;
 }
 
+/* The footer cauldron's vessel switch waits behind Show while the panel is
+   compact: a first visit read five vessel buttons and a Spw expression before
+   any sentence. The rule lives here, not in components/cauldron.css, because
+   this layer's `.mode-switch { display: flex }` outranks the components layer. */
+.site-footer__cauldron[data-spw-cauldron-panel="compact"] .mode-switch.site-footer__cauldron-vessels {
+  display: none;
+}
+
 /* Cluster B — labeled chrome (default when aria-label is authored) */
 .mode-switch[aria-label]::before {
   content: attr(aria-label);
@@ -167,7 +185,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   overflow: hidden;
   padding: 0.14rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow: var(--spw-chassis-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.2));
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.72)) 82%, var(--active-op-color, var(--teal)) 18%);
   font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
@@ -181,6 +199,15 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   white-space: nowrap;
 }
 
+@media (min-width: 61.25rem) {
+  .mode-switch[aria-label]::before {
+    max-inline-size: min(100%, 36ch);
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+}
+
 .mode-switch[data-spw-lens-feedback]::after {
   content: attr(data-spw-lens-feedback);
   flex: 1 1 9rem;
@@ -188,7 +215,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   max-inline-size: min(100%, 24ch);
   overflow: hidden;
   padding: 0.14rem 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: color-mix(in srgb, var(--ink-muted, rgba(14, 18, 20, 0.64)) 78%, var(--spw-lens-cascade-color) 22%);
   font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
   font-size: 0.6rem;
@@ -208,6 +235,62 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   display: none;
 }
 
+/* Quiet chrome keeps the same mode semantics and touch geometry but removes
+   the nested capsule treatment when a local editorial instrument already has
+   an authored label and boundary. */
+.mode-switch[data-spw-lens-chrome~="quiet"] {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-block-end: 1px solid color-mix(in srgb, var(--spw-lens-cascade-color) 24%, var(--line, transparent) 76%);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mode-switch[data-spw-mode-seat="open"] {
+  --spw-lens-cascade-color: var(--op-mode-color, var(--op-probe-color, #4a2180));
+  border-color: color-mix(in srgb, var(--op-mode-color, var(--op-probe-color, #4a2180)) 46%, var(--line, rgba(14, 18, 20, 0.14)) 54%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--surface-strong, #fff) 44%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--op-mode-color, var(--op-probe-color, #4a2180)) 28%, transparent);
+}
+
+.mode-switch[data-spw-mode-seat="open"]::before,
+.mode-switch[data-spw-mode-seat="open"][aria-label]::before,
+.mode-switch[data-spw-mode-seat="open"][data-spw-lens-chrome~="silent"]::before {
+  content: "[";
+  display: inline-flex;
+  flex: 0 0 auto;
+  max-inline-size: none;
+  padding: 0.08rem 0.28rem;
+  border: 0;
+  box-shadow: none;
+  color: var(--op-mode-color, var(--op-probe-color, #4a2180));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mode-switch[data-spw-mode-seat="open"]::after,
+.mode-switch[data-spw-mode-seat="open"][data-spw-lens-feedback]::after,
+.mode-switch[data-spw-mode-seat="open"][data-spw-lens-chrome~="silent"]::after {
+  content: "]";
+  display: inline-flex;
+  flex: 0 0 auto;
+  max-inline-size: none;
+  padding: 0.08rem 0.28rem;
+  border: 0;
+  color: var(--op-mode-color, var(--op-probe-color, #4a2180));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* Cluster D — dedicated full-row track (composition hub, standalone lens rows) */
 .mode-switch[data-spw-lens-track="row"] {
   display: flex;
@@ -219,6 +302,17 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   margin: 0;
   box-sizing: border-box;
   grid-template-columns: none;
+}
+
+/* Broadsheet: a full-row lens steals the meta tag (kernel_entry, spec pills).
+   Share the topline when leftover room exists. Pocket/fold keep 100% width. */
+@media (min-width: 61.25rem) {
+  .frame-topline > .mode-switch[data-spw-lens-track="row"],
+  .frame-heading > .mode-switch[data-spw-lens-track="row"] {
+    width: auto;
+    flex: 1 1 16rem;
+    max-inline-size: min(100%, 38rem);
+  }
 }
 
 .mode-switch[data-spw-lens-track="row"] > .frame-sigil {
@@ -233,10 +327,77 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   text-align: center;
 }
 
+/* Cluster D2 — the seat glides.
+   The pressed option names itself as an anchor and the track's ::after is a
+   bar positioned to it: wherever the pressed option sits (a row, a wrapped
+   pocket track, a 2×2 grid) the bar sits under it, and because anchor()
+   resolves to lengths, the inset transitions and the bar slides to the next
+   option instead of blinking. Silent chrome leaves ::after free (Cluster C);
+   labeled chrome keeps ::after for its feedback chip and keeps the pressed
+   dot. anchor-scope keeps each track's bar on its own pressed option when a
+   page hosts several switches. Browsers without anchor positioning keep the
+   pressed state as it was. Reduced motion keeps the bar and drops the slide. */
+@supports (anchor-name: --spw-lens-seat) and (anchor-scope: --spw-lens-seat) {
+  .mode-switch[data-spw-lens-mode][data-spw-lens-chrome~="silent"]:not([data-spw-mode-seat="open"]) {
+    --spw-lens-seat-color: color-mix(in srgb, var(--spw-lens-cascade-color) 58%, var(--ink, #111) 42%);
+    position: relative;
+    anchor-scope: --spw-lens-seat;
+  }
+
+  .mode-switch[data-spw-lens-mode][data-spw-lens-chrome~="silent"]:not([data-spw-mode-seat="open"]) > .frame-sigil[aria-pressed="true"] {
+    anchor-name: --spw-lens-seat;
+  }
+
+  .mode-switch[data-spw-lens-mode][data-spw-lens-chrome~="silent"]:not([data-spw-mode-seat="open"])::after {
+    content: "";
+    display: block;
+    position: absolute;
+    position-anchor: --spw-lens-seat;
+    inset-inline-start: calc(anchor(left) + 0.42rem);
+    inset-block-start: calc(anchor(bottom) - 0.46rem);
+    inline-size: calc(anchor-size(width) - 0.84rem);
+    block-size: 0.18rem;
+    border-radius: var(--radius-pill, 999px);
+    background: var(--spw-lens-seat-color);
+    pointer-events: none;
+    z-index: 1;
+    transition:
+      inset-inline-start var(--spw-interaction-settle, var(--touch-recover, 320ms) var(--ease-settle, cubic-bezier(0.2, 0.8, 0.2, 1))),
+      inset-block-start var(--spw-interaction-settle, var(--touch-recover, 320ms) var(--ease-settle, cubic-bezier(0.2, 0.8, 0.2, 1))),
+      inline-size var(--spw-interaction-settle, var(--touch-recover, 320ms) var(--ease-settle, cubic-bezier(0.2, 0.8, 0.2, 1)));
+  }
+
+  /* Hover previews the move: the idle option under the pointer takes the seat
+     ink, so the reader feels where the bar goes before pressing. Fine pointers
+     only; a thumb has no hover to preview with. */
+  @media (hover: hover) and (pointer: fine) {
+    .mode-switch[data-spw-lens-mode][data-spw-lens-chrome~="silent"] > .frame-sigil:not([aria-pressed="true"]):hover {
+      color: var(--spw-lens-seat-color);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mode-switch[data-spw-lens-mode]::after {
+      transition: none;
+    }
+  }
+}
+
+/* Row tracks pack tighter: the label sits closer to its neighbours and the
+   chassis loses the breathing room a 2×2 grid needed. The 44px floor stays. */
+.mode-switch[data-spw-lens-track="row"] {
+  gap: calc(var(--spw-control-gap, 0.24rem) + 0.1rem);
+  padding: 0.16rem;
+}
+
+.mode-switch[data-spw-lens-track="row"] > .frame-sigil {
+  padding-block: calc(var(--spw-control-padding-block, 0.24rem) - 0.08rem);
+}
+
 /* Cluster E — tablet / narrow shells: flex equal-share, not 2×2 masonry.
    A rigid 2×2 grid clipped 3-button lenses (read|inspect|reuse). */
 @media (max-width: 56rem) {
-  .mode-switch[aria-label]:not([data-spw-lens-track="row"]) {
+  .mode-switch[aria-label]:not([data-spw-lens-track]) {
     display: flex;
     flex-flow: row wrap;
     align-items: stretch;
@@ -262,7 +423,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
     text-wrap: balance;
   }
 
-  .mode-switch:not([data-spw-lens-track="row"]) .frame-sigil {
+  .mode-switch:not([data-spw-lens-track]) .frame-sigil {
     flex: 1 1 0;
     inline-size: auto;
     width: auto;
@@ -277,17 +438,39 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   /* Inside a frame topline: occupy a full second row so chips don't steal width. */
   .frame-topline > .mode-switch,
   .frame-heading > .mode-switch {
-    flex: 1 1 100%;
+    flex: 1 0 100%;
     width: 100%;
     margin-inline-start: 0;
   }
+
+  /* Play only: leftover sigil was stretching beside a clipped lens. */
+  body[data-spw-surface="play"] #play-surface > .frame-topline {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  body[data-spw-surface="play"] #play-surface > .frame-topline > .frame-sigil {
+    align-self: flex-start;
+    flex: 0 0 auto;
+    position: static;
+  }
+
+  body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
+    width: 100%;
+    max-inline-size: 100%;
+    flex: 1 0 auto;
+  }
 }
 
-/* Cluster F — phone density; 2×2 only for labeled multi-option tracks (not row) */
-@media (max-width: 32rem) {
+/* Cluster F — phone density; 2×2 for multi-option tracks (not row).
+   Keep the 44px floor. Compact type is fine; shrinking the tap height is not. */
+@media (max-width: 48rem) {
   .mode-switch .frame-sigil {
     min-inline-size: 0;
-    min-block-size: max(2.15rem, var(--touch-target-compact, 2.15rem));
+    min-block-size: var(--touch-target-min, 2.75rem);
+    min-height: var(--touch-target-min, 2.75rem);
     padding-inline: 0.4rem;
     font-size: clamp(0.68rem, 3.2vw, 0.8rem);
   }
@@ -297,14 +480,30 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
     padding-inline: 0.4rem;
   }
 
-  /* 4+ lens options: 2×2 only when the track is narrow and not a forced row. */
-  .mode-switch[aria-label]:has(> .frame-sigil:nth-child(4)):not([data-spw-lens-track="row"]) {
+  /* 3+ lens options: 2×2 when the track is narrow and not a forced row. */
+  .mode-switch[aria-label]:has(> .frame-sigil:nth-child(3)):not([data-spw-lens-track]) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.32rem;
+    width: 100%;
+    inline-size: 100%;
   }
 
-  .mode-switch[aria-label]:has(> .frame-sigil:nth-child(4)):not([data-spw-lens-track="row"])::before,
-  .mode-switch[aria-label]:has(> .frame-sigil:nth-child(4)):not([data-spw-lens-track="row"])[data-spw-lens-feedback]::after {
+  /* The compact footer cauldron keeps its vessel switch hidden on narrow
+     tracks too; this outranks the 2×2 fallback above (five selectors, later). */
+  .site-footer__cauldron[data-spw-cauldron-panel="compact"] .mode-switch[aria-label].site-footer__cauldron-vessels {
+    display: none;
+  }
+
+  .mode-switch:not([data-spw-lens-track]) > .frame-sigil {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .mode-switch[aria-label]:not([data-spw-lens-track])::before,
+  .mode-switch[aria-label]:not([data-spw-lens-track])[data-spw-lens-feedback]::after {
     grid-column: 1 / -1;
   }
 }
@@ -312,7 +511,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 /* Progressive: honor container width when the parent establishes a container. */
 @supports (container-type: inline-size) {
   @container (max-width: 38rem) {
-    .mode-switch[aria-label]:not([data-spw-lens-track="row"]) {
+    .mode-switch[aria-label]:not([data-spw-lens-track]) {
       display: flex;
       flex-flow: row wrap;
       width: 100%;
@@ -328,12 +527,171 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
       text-wrap: balance;
     }
 
-    .mode-switch:not([data-spw-lens-track="row"]) > .frame-sigil {
+    .mode-switch:not([data-spw-lens-track]) > .frame-sigil {
       flex: 1 1 0;
       min-inline-size: min(100%, 4.25rem);
       white-space: nowrap;
       justify-content: center;
     }
+  }
+}
+
+/* Cluster G — grid track: a deck of seats that counts itself.
+   data-spw-lens-track="grid" lays seats out by their number and the track's
+   own inline size, never the viewport's: four seats go 4 | 2 | 1, three go
+   3 | 1, two stay side by side until the track is too narrow for both. A
+   narrow rail on a wide screen still gets the compact posture, and no set
+   strands its last seat. The thresholds are tokens a host may set; the grid
+   resolves them against its own width (the layout-squeeze technique).
+   row stays "never 2×2". Contract: component-fit-lens-journey flj-009. */
+.mode-switch[data-spw-lens-track="grid"] {
+  --spw-lens-gap: var(--spw-lens-gap-intent, 0.22rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--spw-lens-seat-min, 4.75rem)), 1fr));
+  gap: var(--spw-lens-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--spw-lens-gap);
+  box-sizing: border-box;
+}
+
+.mode-switch[data-spw-lens-track="grid"]:has(> .frame-sigil:nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max((100% - 3 * var(--spw-lens-gap)) / 4, min((100% - var(--spw-lens-gap)) / 2, (var(--spw-lens-four-up, 24rem) - 100%) * 999), (var(--spw-lens-one-up, 7rem) - 100%) * 999)), 1fr));
+}
+
+.mode-switch[data-spw-lens-track="grid"]:has(> .frame-sigil:nth-child(3):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max((100% - 2 * var(--spw-lens-gap)) / 3, (var(--spw-lens-three-up, 15rem) - 100%) * 999)), 1fr));
+}
+
+.mode-switch[data-spw-lens-track="grid"]:has(> .frame-sigil:nth-child(2):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max((100% - var(--spw-lens-gap)) / 2, (var(--spw-lens-one-up, 7rem) - 100%) * 999)), 1fr));
+}
+
+.mode-switch[data-spw-lens-track="grid"]::before,
+.mode-switch[data-spw-lens-track="grid"][data-spw-lens-feedback]::after {
+  grid-column: 1 / -1;
+}
+
+/* A seat stacks its name over its token: the word a reader chooses, then the
+   Spw term it sits. The token is code, so it keeps its own case. */
+.mode-switch[data-spw-lens-track="grid"] > .frame-sigil {
+  flex-direction: column;
+  gap: 0.1rem;
+  inline-size: auto;
+  min-inline-size: 0;
+  min-block-size: var(--spw-lens-seat-min-block, var(--touch-target-min, 2.75rem));
+  padding: 0.3rem 0.4rem;
+  line-height: 1.1;
+}
+
+.mode-switch[data-spw-lens-track="grid"] > .frame-sigil > span + span {
+  color: var(--spw-lens-token-ink, color-mix(in srgb, currentColor 72%, transparent));
+  font-family: var(--site-mono-font, monospace);
+  font-size: max(0.66rem, 0.76em);
+  font-variant-caps: normal;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.mode-switch[data-spw-lens-track="grid"] > .frame-sigil[aria-pressed]::after {
+  content: none;
+}
+
+/* Operator chrome: each seat wears its own operator's ink. The seat's
+   data-spw-operator already resolves --spw-operator-color through the one
+   table of operator colors (effects/cinematic.css); this chrome spends it as
+   the seat's --active-op-color, so the pressed fill, the hover wash, the
+   token, and the focus ring all speak the operator the seat names. */
+.mode-switch[data-spw-lens-chrome~="operator"] > .frame-sigil[data-spw-operator] {
+  --active-op-color: var(--spw-operator-color, var(--teal));
+  --mode-switch-idle-bg-intent: transparent;
+  --mode-switch-idle-border-intent: transparent;
+  --mode-switch-idle-shadow-intent: none;
+  --mode-switch-idle-ink-intent: color-mix(in srgb, var(--ink, currentColor) 84%, var(--active-op-color) 16%);
+  --mode-switch-hover-bg-intent: color-mix(in srgb, var(--active-op-color) 10%, transparent);
+  --mode-switch-hover-border-intent: color-mix(in srgb, var(--active-op-color) 34%, transparent);
+  --mode-switch-hover-shadow-intent: none;
+  --mode-switch-active-bg-intent: color-mix(in srgb, var(--active-op-color) 18%, var(--surface-strong, transparent));
+  --mode-switch-active-border-intent: color-mix(in srgb, var(--active-op-color) 48%, transparent);
+  --mode-switch-active-ink-intent: var(--ink-strong, var(--ink, currentColor));
+  --mode-switch-active-shadow-intent: none;
+  --mode-switch-focus-shadow-intent: 0 0 0 2px color-mix(in srgb, var(--active-op-color) 60%, transparent);
+  --mode-switch-pressed-animation-intent: none;
+  --spw-lens-token-ink: color-mix(in srgb, var(--active-op-color) 78%, var(--ink, currentColor) 22%);
+}
+
+/* The glide bar is the track's, so it learns the pressed seat's operator
+   through :has(). Alias lists match effects/cinematic.css. */
+@supports (anchor-name: --spw-lens-seat) and (anchor-scope: --spw-lens-seat) {
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="ground"], [data-spw-operator="baseline"], [data-spw-operator="intrinsic"])) { --spw-lens-seat-color: var(--op-ground-color, var(--op-baseline-color, #594d3f)); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"])) { --spw-lens-seat-color: var(--op-integration-color, var(--op-object-color, #a67c00)); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="potential"], [data-spw-operator="ref"])) { --spw-lens-seat-color: var(--op-potential-color, var(--op-ref-color, #1d57a3)); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="perspective"], [data-spw-operator="situate"])) { --spw-lens-seat-color: var(--op-perspective-color, var(--op-action-color, #005959)); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="wonder"], [data-spw-operator="probe"])) { --spw-lens-seat-color: var(--op-wonder-color, var(--op-probe-color, #4a2180)); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"])) { --spw-lens-seat-color: var(--op-action-color, #005959); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="mode"], [data-spw-operator="select"])) { --spw-lens-seat-color: var(--op-mode-color, var(--op-probe-color, #4a2180)); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"])) { --spw-lens-seat-color: var(--op-concept-edge-color, var(--op-surface-color, #178282)); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="frame"], [data-spw-operator="address"])) { --spw-lens-seat-color: var(--op-frame-color, #008080); }
+  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="value"], [data-spw-operator="stream"])) { --spw-lens-seat-color: var(--op-value-color, var(--op-stream-color, #208259)); }
+}
+
+/* Carried intent (runtime/page/lens-intent.js). Holding a seat carries its
+   operator across pages; every seat that shares it wears a ring in its own
+   ink. The ring fills while the hold charges, lands with a small spring, and
+   reads dashed where the intent is carried but not sat on this page: an
+   offer, never a switch. Outline keeps its own channel apart from the pressed
+   fill and the focus shadow; the charge is an animation because ornament
+   owns a button's transition list. Contract: intent-across-pages s2. */
+.mode-switch .frame-sigil[data-set-mode] {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.mode-switch .frame-sigil.is-holding {
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+  animation: spw-lens-carry-charge var(--spw-lens-carry-hold, 450ms) linear forwards;
+}
+
+.mode-switch .frame-sigil.is-carried {
+  outline: 2px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 74%, transparent);
+  outline-offset: -3px;
+}
+
+.mode-switch .frame-sigil.is-carried:not([aria-pressed="true"]) {
+  outline-style: dashed;
+}
+
+.mode-switch .frame-sigil.is-carry-landed {
+  animation: spw-lens-carry-land var(--spw-time-reveal, 360ms) var(--spw-spring-contact, ease-out);
+}
+
+.mode-switch-intent-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes spw-lens-carry-charge {
+  from { outline-color: transparent; outline-offset: 2px; }
+  to { outline-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 74%, transparent); outline-offset: -3px; }
+}
+
+@keyframes spw-lens-carry-land {
+  from { outline-offset: -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-switch .frame-sigil:is(.is-holding, .is-carry-landed) {
+    animation: none;
+  }
+
+  .mode-switch .frame-sigil.is-holding {
+    outline-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 40%, transparent);
   }
 }
 
@@ -355,7 +713,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   --mode-switch-hover-ink: var(--mode-switch-hover-ink-intent, var(--ink, rgba(14, 18, 20, 0.92)));
   --mode-switch-hover-shadow: var(--mode-switch-hover-shadow-intent,
     inset 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent));
-  --mode-switch-hover-lift: var(--mode-switch-hover-lift-intent, var(--spw-control-hover-lift, -1px));
+  --mode-switch-hover-lift: var(--mode-switch-hover-lift-intent, 0);
   --mode-switch-active-bg: var(--mode-switch-active-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.9)) 72%, var(--active-op-color, var(--teal)) 28%));
   --mode-switch-active-border: var(--mode-switch-active-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal)) 58%, transparent));
   --mode-switch-active-ink: var(--mode-switch-active-ink-intent, var(--ink, rgba(14, 18, 20, 0.92)));
@@ -377,7 +735,10 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   inline-size: auto;
   width: auto;
   max-width: 100%;
-  min-height: calc(var(--spw-control-min-height, 2.1rem) - 0.22rem);
+  min-height: max(
+    var(--touch-target-min, 2.75rem),
+    calc(var(--spw-control-min-height, 2.1rem) - 0.22rem)
+  );
   padding: calc(var(--spw-control-padding-block, 0.24rem) - 0.04rem) calc(var(--spw-control-padding-inline, 0.72rem) - 0.08rem);
   border: var(--mode-switch-border-width) solid var(--mode-switch-idle-border);
   border-radius: var(--spw-control-radius, var(--shape-control, 0.68rem));
@@ -392,10 +753,13 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   word-break: keep-all;
   overflow: hidden;
   text-overflow: ellipsis;
+  /* The clip above would cut a corner badge, so badges sit inside the corner. */
+  --spw-corner-badge-inset: 0.12rem 0.12rem auto auto;
   color: var(--mode-switch-idle-ink);
   font-weight: var(--mode-switch-idle-weight);
   font-size: var(--text-size-chip, 0.84rem);
   line-height: 1.02;
+  cursor: default;
   transition:
     background-color var(--spw-interaction-commit, var(--touch-commit, 180ms) var(--ease-mechanical, ease)),
     border-color var(--spw-interaction-commit, var(--touch-commit, 180ms) var(--ease-mechanical, ease)),
@@ -433,7 +797,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   inline-size: 0.38rem;
   block-size: 0.38rem;
   margin-inline-start: 0.38rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: currentColor;
   opacity: 0.18;
   transform: scale(0.72);
@@ -459,7 +823,6 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   color: var(--mode-switch-hover-ink);
   box-shadow: var(--mode-switch-hover-shadow);
   opacity: 1;
-  transform: translateY(var(--mode-switch-hover-lift));
 }
 
 .mode-switch .frame-sigil:focus-visible {
@@ -496,6 +859,46 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 
 .mode-switch .frame-sigil:not([aria-pressed="true"]):is(:hover, :focus-visible) {
   opacity: 1;
+}
+
+/* Quiet-state composition follows the shared pressed/idle rules so the local
+   editorial treatment remains the final handle-layer decision. */
+.mode-switch[data-spw-lens-chrome~="quiet"] > .frame-sigil {
+  --mode-switch-border-width-intent: 0;
+  --mode-switch-idle-bg-intent: transparent;
+  --mode-switch-idle-shadow-intent: none;
+  --mode-switch-hover-bg-intent: color-mix(in srgb, var(--active-op-color, var(--teal)) 7%, transparent);
+  --mode-switch-hover-border-intent: transparent;
+  --mode-switch-hover-shadow-intent: none;
+  --mode-switch-hover-lift-intent: 0;
+  --mode-switch-active-bg-intent: color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
+  --mode-switch-active-border-intent: transparent;
+  --mode-switch-active-shadow-intent: inset 0 -0.2rem 0 color-mix(in srgb, var(--active-op-color, var(--teal)) 82%, transparent);
+  --mode-switch-active-ink-intent: var(--ink-strong, var(--ink, currentColor));
+  --mode-switch-idle-ink-intent: color-mix(in srgb, var(--ink, currentColor) 78%, var(--active-op-color, var(--teal)) 22%);
+  --mode-switch-active-lift-intent: 0;
+  --mode-switch-focus-shadow-intent: inset 0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 26%, transparent);
+  --mode-switch-pressed-animation-intent: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.mode-switch[data-spw-lens-chrome~="quiet"] > .frame-sigil:not([aria-pressed="true"]) {
+  background: transparent;
+  color: var(--mode-switch-idle-ink);
+  box-shadow: none;
+}
+
+.mode-switch[data-spw-lens-chrome~="quiet"] > .frame-sigil[aria-pressed="true"] {
+  border: 0;
+  background: var(--mode-switch-active-bg-intent, color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent));
+  color: var(--mode-switch-active-ink-intent, var(--ink-strong, var(--ink, currentColor)));
+  box-shadow: var(--mode-switch-active-shadow-intent, inset 0 -0.2rem 0 color-mix(in srgb, var(--active-op-color, var(--teal)) 82%, transparent));
+}
+
+.mode-switch[data-spw-lens-chrome~="quiet"] > .frame-sigil[aria-pressed]::after {
+  content: none;
+  display: none;
 }
 
 @keyframes spw-lens-commit-pulse {
@@ -550,14 +953,14 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   animation: spw-lens-commit-pulse 520ms var(--handle-ease, ease-out);
 }
 
-:where(.site-frame[data-spw-lens-mode]) > :where(.frame-topline, .frame-heading) {
+:where(.spw-frame[data-spw-lens-mode]) > :where(.frame-topline, .frame-heading) {
   border-color: color-mix(in srgb, var(--spw-lens-cascade-color) 20%, var(--line, rgba(14, 18, 20, 0.14)) 80%);
   box-shadow:
     inset 0 -1px 0 color-mix(in srgb, var(--spw-lens-cascade-color) 18%, transparent),
     var(--spw-local-shadow, none);
 }
 
-:where(.site-frame[data-spw-lens-state="changed"]) > :where(.frame-topline, .frame-heading) {
+:where(.spw-frame[data-spw-lens-state="changed"]) > :where(.frame-topline, .frame-heading) {
   transition:
     border-color var(--handle-duration-base, 180ms) var(--handle-ease, ease),
     box-shadow var(--handle-duration-base, 180ms) var(--handle-ease, ease);
@@ -576,7 +979,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   overflow: hidden;
   padding: 0.12rem 0.38rem;
   border: 1px dashed color-mix(in srgb, var(--spw-lens-cascade-color) 26%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: color-mix(in srgb, var(--ink-soft, currentColor) 74%, var(--spw-lens-cascade-color) 26%);
   font-family: var(--handle-meta-font);
   font-size: 0.56rem;
@@ -693,7 +1096,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 [data-spw-vocabulary-term],
 [data-spw-semantic-expression],
 .inline-note code,
-.frame-note code {
+[data-spw-textual-role="note"] code {
   transition: color var(--duration-fast), background var(--duration-fast), box-shadow var(--duration-fast);
   cursor: help;
 }
@@ -701,7 +1104,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 [data-spw-vocabulary-term]:is(:hover, :focus-visible),
 [data-spw-semantic-expression]:is(:hover, :focus-visible),
 .inline-note code:is(:hover, :focus-visible),
-.frame-note code:is(:hover, :focus-visible) {
+[data-spw-textual-role="note"] code:is(:hover, :focus-visible) {
   color: var(--active-op-color);
   background: color-mix(in srgb, var(--active-op-color) 8%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color) 25%, transparent);
@@ -756,4 +1159,3 @@ body:has([data-spw-gesture="sustained"][data-spw-form="brace"]) [data-spw-cauldr
   border-style: dashed;
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 32%, var(--cauldron-chip-border));
 }
-

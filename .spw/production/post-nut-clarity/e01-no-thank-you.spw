@@ -1,0 +1,145 @@
+# pnc / e01 — No thank you
+#
+# First episode of the show. It is about writing the show.
+# The storyline on the page is two squirrels at a Halloween party.
+# The writer does not see that it parallels their own life.
+# Held. Not a public page.
+
+#>pnc_e01
+#:episode #!pnc
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@series: ~"./series.spw"
+@movie: ~"../movie-2027.spw"
+@languages: ~"../../caches/post-nut-clarity-2026-09.spw#pnc-003_two_languages"
+@rpg_cloud: ~"../../../public/images/assets/primes/prime-alfredo-sauce-rpg-wednesday.spw"
+@table: ~"../../../play/rpg-wednesday/index.html"
+
+operation = "prime"
+fixity = "experimental"
+
+namespace = `pnc`
+
+^"episode"{
+  slug = `e01-no-thank-you`
+  series = `pnc`
+  bit = `the two languages`
+  making = `Writing the show Post-Nut Clarity, inside the 2027 movie about the creator as a producer. The episode is of the show. It is not a scene of the movie unless a cut says so.`
+  heat = #[
+    `A writer is writing the show.`,
+    `Two squirrels in a relationship go to a Halloween party.`,
+    `One of them falls in love with a rat dressed as a squirrel.`,
+    `The costume is the whole introduction. In the city, at the party, the rat is readable as one of them.`,
+    `Producing the show looks like the way to resolve what the writer cannot name.`
+  ][reg=set]
+  after = #[
+    `No thank you: the writer does not have the self-awareness to recognize a storyline that parallels their own life.`,
+    `The squirrel had already decided to leave the trees of upstate New York. That decision is the clarity. The writer does not catch it as their own.`,
+    `Producing Post-Nut Clarity might have been how the ambiguity got resolved. What replaces it is the complexities of TV production.`
+  ][reg=set]
+  mark = `The joke is the replacement. The ambiguity the writer pursues is still there. The production schedule is what they are holding instead.`
+  lust = `A Halloween costume, a rat dressed as a squirrel, a party that explains a leaving, and a show whose title promises the writer will finally see.`
+  survived = `The decision in the trees, unseen by the person writing it. And the work of making television, which is real, and is not the recognition.`
+  grounds = `The 2027 movie can see the producer seeing this. The writer inside the show cannot. That distance is the episode.`
+  status = `held`
+  refuse = `Do not play the three-line meeting as this episode. Do not name the squirrels Ethan or Hila. Do not invent the unnamed person in the news as the rat. Do not post this.`
+}[reg=facet]
+
+^"no_thank_you"{
+  claim = `No thank you is the missed recognition. Someone writing the show does not notice when the storyline parallels their own life.`
+  joke = `Producing Post-Nut Clarity might be the way to resolve the ambiguity the writer pursues. It replaces that ambiguity with the complexities of TV production.`
+  parallel = `The writer pursues an ambiguity in a life. On the page, two squirrels in a relationship go to a Halloween party, and one falls in love with a rat dressed as a squirrel. The writer treats that as a storyline. They do not treat it as theirs.`
+}[reg=facet]
+
+^"skeleton"{
+  claim = `Ethan and Hila Klein inspired the skeleton: two seats at one table. One brings what the internet is doing. The other will not perform it back. The seats are the show's shape. They are not the squirrels, and they are not the writer.`
+  seats = #[
+    `the squirrel who falls in love at the party with a rat dressed as a squirrel, and who has already decided to leave the trees`,
+    `the squirrel who remains, and who receives the leaving as a story about a rat`
+  ][reg=set]
+  timely = `The heat on the creator's mind, the week of 23 October 2026: Hila Klein said Ethan had been in an affair for over six months, that the account widened lie by lie, and that she knew she was done when a lie caught. The show went on hiatus. The other person was not named. That shape sits under the storyline. The writer of the episode does not claim it as the parallel.`
+}[reg=facet]
+
+^"dynamic"{
+  claim = `What the episode elaborates is a writer who goes to production instead of recognition.`
+  writing = `The first episode is the squirrels, because the first episode is the writing of the show. The page is a Halloween party: two squirrels in a relationship, and one falling in love with a rat dressed as a squirrel.`
+  ambiguity = `The ambiguity is the unnamed parallel: a life that has already chosen, and a story still looking for a cause that photographs.`
+  production = `Calls, cuts, a crew, a title that says clarity. Each one is a real complexity. None of them is the moment the writer notices the page is their life.`
+  open = `Whether anyone else at the table can see the parallel the writer will not say.`
+}[reg=facet]
+
+^"turn"{
+  contest = `The squirrels meet the rat at a costume contest (creator, decided 2026-10-31, said on a live 2026-11-01).`
+  creator = `The creator's rat (2026-11-01): it goes to the Halloween party dressed as a squirrel, the way someone dresses as a celebrity, to perform being that squirrel. The costume convinces another squirrel, and that is how their relationship starts. It does not mean to mislead, but it is comfortable with the attention, has little reason to clarify, has poor boundaries, and changes its personality to fit whoever gives it attention instead of being itself. This keeps the lines above: a rat dressed as a squirrel.`
+  raven = `Raven's rat, as the creator remembers it and will check with Raven: dyed orange, it goes to the party and is perceived as a squirrel. Said on the live as: "it chooses to pretend that it's a costume, but it's not. It's who they actually are."`
+  three = `A possible frame from the creator: three storylines in a row around the same plot, as in some long Japanese films. Two tellings of the rat exist so far.`
+  open = `Whether the contest is held at the Halloween party or in its place stays the creator's call; which rat the episode keeps is the wonder below.`
+}[reg=facet]
+
+#>wonder_pnc_e01_two_rats
+?["Which rat does the episode keep: the costumed rat, Raven's dyed rat, or both as tellings of one night?"]{
+  #:depth #!experiential ~#lens(perspective)
+  ~#tension: "The costumed rat gives up who it is to keep attention; the dyed rat calls who it is a costume. Either alone is a story about a rat. Side by side, they are a story about what the squirrel saw."
+  ~#hypothesis: "The creator's frame, three storylines in a row around one plot, has two tellings already; the third may be the squirrel's."
+  ~#probe(read)
+  !probe{ "ask Raven how the rat got dyed orange; then tell the party once per rat, a paragraph each, and read them in a row" }
+  $%[rat.costumed, rat.dyed, telling.count]
+}
+
+^"cloud"{
+  ~#note: "The open calls of the 2026-11-06 telling, laid out as gradients for RPG Wednesday to play before any of them hardens into canon."
+  expression = cloud[table]{meet.rat.win.see.leave.names}<canon>
+  handle = `*rpg.wednesday.cloud, lettered on @rpg_cloud (a prime dated 2025-10-29)`
+  rule = `0.10 holds the outline as written; 0.90 reaches as far as the takes go. @table plays a station, says what stayed, and the creator places what hardens.`
+  source = `Claude's improvised telling (local scratch, 2026-11-06.draft.txt) on the creator's world from the takes of 2026-11-02; the campus was worked out with Raven, and the dyed rat is Raven's.`
+  next = `2026-11-11, the next Wednesday`
+  meet = #[
+    `0.10 the Halloween party, the costume contest its main event`,
+    `0.40 a fall exchange season that ends at the contest, as in the telling`,
+    `0.70 a summer exchange, as first spoken, with the party in October`,
+    `0.90 the contest in place of the party`
+  ][reg=list]
+  rat = #[
+    `0.10 Tully, the costumed rat: the outline's rat dressed as a squirrel`,
+    `0.50 Clementine, the dyed rat (Raven's), who is taken for a squirrel`,
+    `0.90 both, one telling each, as two summers of the exchange`
+  ][reg=list]
+  win = #[
+    `0.20 Clementine, in no costume at all`,
+    `0.40 Tully, for a costume made of discards`,
+    `0.60 Juniper's pinecone, which nobody recognized`,
+    `0.90 nobody: the Upper Crust keeps the golden pecan`
+  ][reg=list]
+  see = #[
+    `0.10 Bram sees nothing and says "No thank you"`,
+    `0.50 Bram sees, and says nothing`,
+    `0.90 Bram sees, and says so at the table`
+  ][reg=list]
+  leave = #[
+    `0.20 the train south with Tully`,
+    `0.50 Juniper stays at Midway`,
+    `0.80 the bus north, a season late`
+  ][reg=list]
+  school = #[
+    `0.20 the Lower Crust`,
+    `0.40 the Bottom Crust, which holds the pie up`,
+    `0.60 the Crumb`,
+    `0.80 the Heel`
+  ][reg=list]
+  names = `Juniper, Bram, Tully, Clementine, Persimmon, Headmaster Lid, and Rho Alpha Tau: the telling's names, each the table's to keep or rename`
+  moves = #[
+    `the letter over the fire barrel → keep it | let Bram decide`,
+    `mid-question → cut in again | wait for him to finish`,
+    `at the station → the train south with Tully | the bus north, a season late`
+  ][reg=list]
+  raven = `How Clementine turned orange is not a station: it is Raven's to answer.`
+  wonder = `The rat gradient plays wonder_pnc_e01_two_rats at the table.`
+}[reg=facet]
+
+^"moments"{
+  rule = `As in lore.land's chapters: one entry is one moment, written as line · <text>, panel · <asset slug> · <caption>, or choice · <prompt> → <option> | <option>. They count toward lore.land's 50,000 (@series count).`
+  list = #[
+  ][reg=list]
+}[reg=facet]

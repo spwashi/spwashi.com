@@ -6,18 +6,23 @@
 
 #>spw_attention_field
 #:model #!field
+#:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
 
 @page_model: ~"../surfaces/page-model.spw"
 @ornament_contract: ~"./ornament-contract.spw"
 @site_semantics: ~"./site-semantics.spw"
-@wonder_memory_runtime: ~"../../public/js/interface/wonder-memory.js"
-@accent_palette_runtime: ~"../../public/js/interface/accent-palette.js"
+@wonder_memory_runtime: ~"../../public/js/runtime/memory/wonder-memory.js"
+@attention_compatibility_runtime: ~"../../public/js/runtime/attention/attention-architecture.js"
+@attention_catalog: ~"../../public/js/runtime/catalog/enhancement.js"
+@accent_palette_runtime: ~"../../public/js/semantic/accent-palette.js"
 @wonder_doctrine: ~"../philosophy/wonder-doctrine.spw"
+@wonder_architecture: ~"./wonder-architecture.spw"
+@wonder_vocabulary: ~"./wonder-vocabulary.spw"
 @cognitive_surface: ~"../philosophy/cognitive-surface.spw"
 @expressive_registers: ~"./expressive-registers.spw"
 @circuit_components: ~"./circuit-components.spw"
-@ornament_contract: ~"./ornament-contract.spw"
 @harmony_audit: ~"../audits/component-philosophy-harmony-2026-07.spw"
 @metaphor_dimensional_lexicon: ~"./metaphor-dimensional-lexicon.spw"
 
@@ -26,6 +31,7 @@ thesis: .{
  why_this_model = `The metaphor captures something the click/event model does not: attention has weight, direction, and neighborhood effects. Hovering near a concept for a moment should do something different from navigating directly to it.`
  limitation = `The fully continuous local-hormonal model is O(n²) in components. The register-diffusion model is a tractable approximation that preserves the neighborhood structure.`
  coordinate = `This field model is the 'field' lexicon_register over @metaphor_dimensional_lexicon#coordinate_space express_channel (charge/resonance/attention/field_intensity). Circuit (@circuit_components) and expressive registers (@expressive_registers) reproject the same coordinate — one physics, three dictionaries.`
+ wonder_altitude = `This file is the field altitude of @wonder_architecture. Runtime writes data-spw-wonder-state / data-spw-field-wonder / data-spw-wonder-memory. Authors name page questions on body data-spw-wonder (@wonder_vocabulary). Do not author a parallel wonder-type key.`
 }[reg=facet]
 
 local_hormonal_model: .{
@@ -49,7 +55,7 @@ local_hormonal_model: .{
  }[reg=facet]
  temporal_decay = .{
   function = `σ(Δt) = σ₀ · exp(−Δt / τ)`
-  parameter_τ = `Current wonder-memory TTL ≈ 28 seconds -> τ ≈ 40s`
+  parameter_tau = `Current wonder-memory TTL ≈ 28 seconds -> τ ≈ 40s`
   collecting_floor = `Collected signals decay to a floor σ_min > 0 rather than to zero.`
   note = `τ should be tunable per context.`
  }[reg=facet]
@@ -74,6 +80,23 @@ local_hormonal_model: .{
   specificity = `Tokens that appear on only a few components carry more specificity.`
  }[reg=facet]
 }[reg=facet]
+
+operation = "prime"
+fixity = "tending"
+
+expression = attention[field]{gradient.uptake.scarcity}<spend>
+
+^"as_nutrient"{
+  ~#note: "The field is usually read as a gradient. Read as a nutrient it behaves differently, and the difference is testable."
+  gradient_reading: .{ moves = `from high to low`, conserved = `no`, competed_for = `no` }[reg=facet]
+  nutrient_reading: .{ moves = `by uptake`, conserved = `per visit`, competed_for = `yes` }[reg=facet]
+  ~#reading(why it matters): `a gradient has no budget, so nothing can be overdrawn and no component ever loses`
+  ~#with: ~"./component-biome.spw"
+  &scarce: attention ^ tokens
+  ~#law: "components compete for attention and never for custom properties"
+  probe: `count what one route's components demand of a visit against what a visit supplies`
+  $%[page.componentCount, visit.dwellTotal, salience.deposits, arrival.discharges]
+}
 
 ^"operational_semantics"{
   definition: "The attention field is not only a mathematical model. It is an operational contract that must be queryable, claim-bearing, and useful for both human cognitive work and machine computational work — emergent cognitive+computational communication in action."
@@ -105,7 +128,7 @@ local_hormonal_model: .{
       layer = "pragmatic"
       hypothesis = "The attention field must be observable through stable data-spw-* attributes and resonance effects so that both humans and agents can inspect current bias without reverse-engineering CSS."
       spec_ref = ".spw/conventions/attention-field.spw#operational_semantics + site-semantics.spw#ui_resonance_contract"
-      impl_ref = "public/js/interface/wonder-memory.js + data-spw-wonder-state / data-spw-attention on frames and operator chips"
+      impl_ref = "public/js/runtime/memory/wonder-memory.js + data-spw-wonder-state / data-spw-attention on frames and operator chips"
       probe_ref = "Hover or focus an operator; data-spw-resonance-probe and visual glow must appear; state inspector must reflect the field bias."
       falsification = "A strong resonance or attention effect exists whose current state cannot be read from the DOM or design catalog."
       status = "active"
@@ -115,17 +138,50 @@ local_hormonal_model: .{
       layer = "semantic"
       hypothesis = "Signal decay must be consistent with the documented temporal model (τ ≈ 40s) so that wonder memory behaves predictably across sessions."
       spec_ref = ".spw/conventions/attention-field.spw#local_hormonal_model"
-      impl_ref = "public/js/interface/wonder-memory.js TTL and decay logic"
+      impl_ref = "public/js/semantic/accent-palette.js#getRecentPathSignalStrength (σ(Δt)=σ₀·exp(−Δt/τ), τ=--spw-wonder-memory-ttl-ms) consumed by wonder-memory.js#applyWonderMemoryState"
       probe_ref = "Perform an action, wait measured time, observe attention/resonance state decay in inspector and visuals."
       falsification = "Attention effects persist far longer or decay far faster than the model without an explicit exception in the projection."
-      status = "active"
+      status = "confirmed"
+      note = "2026-08-12: was a hard TTL cutoff (full strength until Δt<τ, then a step to zero) with no exp() term at all — corrected to real exponential decay. Still event-sampled (recomputed on interaction/settings-change, not on a running timer), so it does not visibly animate between events; the strength value itself now genuinely decays per the formula whenever it's read."
     }
   }[reg=facet]
 
   validation: "Any new resonance, collection, or attention-bearing surface must declare the data attributes it writes and the events it emits, then survive the two claims above."
 }
 
+^"ink_and_light_spend"{
+  operation = "contract"
+  fixity = "tending"
+  claim = `Opacity and light follow attention by composing inherited reports, not by reading --charge or --spw-resonance on descendants.`
+  why = `--charge and --spw-resonance are @property inherits:false (local JS/CSS writes). A :root calc resolves at rest (resonance 0) and children inherit that number, so ink ignores the place you are looking.`
+  reports = .{
+    charge = `--spw-attention-charge, set on .spw-frame from local --charge`
+    resonance = `--spw-attention-resonance, set on .spw-frame from local --spw-resonance and on [data-spw-operator] from the neighbor echo`
+    attention = `--spw-attention already inherits; approach/register surfaces lift without a proxy`
+    occupancy = `--spw-pack-occupancy-weight from density/occupancy; full recedes rest and secondary, sparse lifts`
+  }[reg=facet]
+  spend = .{
+    ink = `--spw-attention-opacity on the frame: rest floor minus occupancy nudge, plus resonance, charge×0.45, attention×0.25, clamp 0.72–1`
+    light = `--spw-attention-light on the frame: 0.48 + charge×0.32 + resonance×0.22 + attention×0.12, clamp 0.32–0.95`
+    rest_beats = `[data-spw-reading-beat=rest] spends --spw-attention-opacity; hover/focus-within still wins at near`
+    nested_ink = `Nested reading beats compose opacity only once. Focused beats reach lead ink. Place these rules after the reduced-motion rest floor so that motion preference cannot dim a focused control twice.`
+    channel = `channel ::before spends --spw-attention-light; do not calc --charge on the pseudo`
+    cards = `--card-secondary-opacity mixes occupancy-weight, reports, and --component-card-detail-opacity; hover/focus-within = 1`
+  }[reg=facet]
+  neighbors = `wonder.css :has() writes --spw-resonance on matching operators (ring). Frame :is(:hover, :focus-within, :has(lead)) lifts rest opacity to near so rest copy in the attended frame is not left dim.`
+  region_relative = `Seats (hook/hub/cluster/path/read) spend wash/seam via --spw-region-*-spent plus harmony/density/occupancy biases. Do not factorial route × region selectors for ink.`
+  anti = `Do not redeclare --spw-attention-charge or --spw-attention-resonance on cards or ::before — var(--charge, 0) on a child is the registered initial 0 and wipes the frame report.`
+  impl_ref = `public/css/tokens/core.css + typography/typesetting.css + components/cards.css + systems/electrostatic-roles.css + effects/wonder.css + systems/region-seats.css + tokens/dimensions.css`
+  probe_ref = `With npm run dev active: node scripts/check-hypermedia.mjs — real Chrome, pocket and desktop, nested focus and reduced motion.`
+}
+
 ^"practice_and_resonance_rhythms"{
+  finite_pulses: .{
+    evidence = "align / stable, 2026-09-14: charge decayed once; repeated discharges shared no timer ownership."
+    rule = "Charge decays to quiet with no timer left running. A frame owns one discharge timeout; settle and unmount cancel it. Hidden or motion-disabled pages clear transient freshness pulses."
+    impl_ref = "public/ts/charge-field-contract.ts + public/js/runtime/physics/charge-field.js + public/js/runtime/physics/pulse-beat-tuner.js"
+    probe_ref = "scripts/tests/charge-field.test.mjs + scripts/tests/pulse-beat-tuner.test.mjs + visual:checks -- --ids=home-opening"
+  }[reg=facet]
   definition: "Attention-bearing features should support a cycle of noticing, adjustment, resonance, and sedimentation without making every interaction loud."
   notice: .{
     role = "A reader detects an available handle, operator, surface, or cluster."
@@ -156,6 +212,18 @@ local_hormonal_model: .{
   }[reg=facet]
   balance_rule = "Use seamless adjustment for care work; use resonant pause for learning work; use sedimentation for architecture work."
 }
+
+^"progressive_runtime_schedule"{
+  fixity = `tending around stable data-spw-* and section-event contracts`
+  compatibility = `attention-architecture.js remains the direct-consumer facade; the runtime catalog imports children independently`
+  section_handle = `visible on a static handle or an eligible section ecology; owns section state, locomotion, region kin, handle-local cauldron nudge, and a transient mirror of the active section's authored cadence/motion`
+  resonance_probe = `visible event delegation; keyboard focus on every device, delayed hover only on fine hover pointers`
+  reading_groove = `idle on substantial prose; ordinary authored reading remains when observers are unavailable`
+  pinch_scale = `interaction scheduled; listeners mount only for multi-touch or coarse-pointer capability; site settings remains scale authority`
+  scroll_cadence = `idle on sectioned routes; projects the preference consumed by existing section-state CSS`
+  memory = `none of these attention children owns regional history; cadence mirroring is current-section annotation only, and opt-in encounter memory belongs to feature-discovery`
+  anti = `do not reassemble the five children behind one catalog load or hide essential copy behind their attributes`
+}[reg=facet]
 
 register_diffusion_model: .{
  note = `The scalable approximation. Preserves neighborhood structure via shared register membership.`
@@ -274,6 +342,24 @@ open_questions: #[
  .{ ask = `Can the field model support multi-user superposition — two visitors whose fields overlap on the same page?` },
  .{ ask = `At what bias threshold should the field visibly change ornament state, and should this be tunable per ornament?` }
 ][reg=set]
+
+#>wonder_attention_field_1
+?["Does the field have a budget, or only a shape?"]{
+  #:depth #!mathematical ~#lens(nutrient)
+  ~#tension: "every formalism here describes distribution — where attention is denser and where it thins. none describes exhaustion, so the model cannot say that a page asked for more than a visit had."
+  ~#hypothesis: "a budget exists and is already measured in pieces — dwell, arrival discharges, salience deposits — and has simply never been summed"
+  !probe{ "sum one visit's dwell against the affordances a route offers. if offered exceeds spent by a wide margin, the field is oversubscribed and its distribution is describing a demand nobody can meet." }
+  $%[visit.dwellTotal, route.affordances, field.oversubscribed]
+}
+
+#>wonder_attention_field_2
+?["Where does spent attention go?"]{
+  #:depth #!experiential ~#lens(cycle)
+  ~#tension: "the field model has sources and gradients and no sink. attention arrives, distributes, and the model stops — which is the same missing return pass the biome convention names for residue."
+  ~#hypothesis: "it precipitates: the ledger, salience bands and grounding are all attention that was spent and left a mark, so the sink exists and is unclaimed by this model"
+  !probe{ "for one session, compare what was attended against what persisted afterwards. the ratio is how much of the field settles rather than dissipating." }
+  $%[session.attended, storage.persisted, residue.ratio]
+}
 
 ^"harmony_prime_2026_07"{
   operation = "prime"

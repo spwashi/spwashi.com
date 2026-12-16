@@ -24,6 +24,16 @@ fixity = "stable"
   standalone_rule = "A plan index must be readable without opening PLAN.md first: one-sentence thesis, concept nouns, falsification, and at least one research or convention bridge."
 }
 
+^"head_line"{
+  ~#added: "2026-11-06"
+  rule = `A plan states itself as one Spw line, set as expression = right after the #>plan_<slug>_index frame and its claims, before operation =, so the file opens frame, expression, summary (the first-screen order the creator confirmed 2026-10-27).`
+  shape = #>slug[operation]{concepts}(scene)<projection>
+  slots = `#> the plan as a frame; [mode] its operation (align, prime, contract, audit); {body} two to four concept words joined by .; (scene) where it acts, a layer, route or site; <projection> what it lands as, in a word or two.`
+  limits = `Under 120 characters, lowercase words, joined with _ inside a word; no new data-spw family. factshift.center holds a line of up to 400 characters, so any head line opens there.`
+  reads = `spwashi.com's expression-query readExpressionSlots and seed's slot reader (readLine) both read every slot; checked 2026-11-06 on #>spw_quest[prime]{guide.pivot.build}(worker)<spw.quest>.`
+  travels = `spw.quest harvests head lines as plan specimens, so a plan can be searched by slot, pivoted, and taken apart, and each opens on factshift.center as a canvas (.spw/surfaces/site-cluster.spw).`
+}[reg=facet]
+
 ^"required_spw_features"{
   anchors = #[
     `#>plan_<slug>_index`,
@@ -86,6 +96,8 @@ fixity = "stable"
   }[reg=facet]
   minimum = `Semantic rails, canonical tracks, and completed_reference carry hand-authored plan_refinement; maintain script preserves PLAN_REFINEMENTS map.`
   anti_pattern = `Pasting PLAN.md Public Goal into all five fields — each axis must add distinct steering.`
+  goal_extraction = `intent.goal is the first paragraph of Goal/Public Goal, or PLAN_REFINEMENTS[slug].goal. Never concatenate the whole section. A --force-generated rebuild that dumps every bullet into goal restales stale primary-affordance copy.`
+  owner = ~"../../scripts/lib/plan-index-goal.mjs"
 }
 
 ^"research_bridge_template"{
@@ -107,6 +119,15 @@ fixity = "stable"
     superseded_by = `owner plan slug when status=completed_reference`
     public_surface = `route or /about/plans/ anchor when human-facing`
   }[reg=facet]
+}
+
+^"ontology_harmony"{
+  when = `A plan holds two or more experimental or unstable models for the same job.`
+  template = ~"../../.agents/plans/reference-assignment-template/templates/ontology-harmony.spw"
+  specimen = ~"../../.agents/plans/landing-visual-hierarchy/ontology-harmony.spw"
+  job = `Make the chord indexed (named voices + status), structured (one seating voice), and responsive (question picks laboratory).`
+  rule = `Optional. Do not add the block to plans with a single ontology. Status values: keep | climate | authored | flavor | demote | compare | private.`
+  refuse = `A fourth physics dictionary. Harmonizing by restating every model as seating.`
 }
 
 ^"archive_status_template"{

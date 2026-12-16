@@ -5,6 +5,9 @@
  * for screenshot-worthy, reference-friendly markup.
  */
 
+import { observeAddedMatches } from '/public/js/kernel/dom-contracts.js';
+import { resolveOwnerDocument } from '/public/js/kernel/browser-primitives.js';
+
 const TARGET_SELECTOR = [
   '[data-spw-concept]',
   '[data-spw-semantic-expression]',
@@ -25,7 +28,8 @@ const DIMENSION_BY_ATTR = Object.freeze({
   'data-spw-accent-operator': 'semantic',
   'data-spw-image-lens-active': 'semantic',
   'data-spw-wonder': 'attention',
-  'data-spw-salience': 'attention',
+  'data-spw-field-salience': 'attention',
+  'data-spw-salience': 'spatial',
 });
 
 let initialized = false;
@@ -51,7 +55,7 @@ function inferConceptRef(element) {
 }
 
 function inferLearnableDimension(element) {
-  const host = element.closest('.site-frame, [data-spw-feature], main') || element;
+  const host = element.closest('.spw-frame, [data-spw-feature], main') || element;
   for (const [attr, dimension] of Object.entries(DIMENSION_BY_ATTR)) {
     const name = attr.replace(/^data-/, '').replace(/-([a-z])/g, (_, c) => c.toUpperCase());
     if (host.dataset?.[name]) return dimension;
@@ -101,7 +105,7 @@ function annotateTarget(element) {
   }
 }
 
-export function initConceptSalience(root = document) {
+function initConceptSalienceInternal(root = document) {
   if (initialized) return () => {};
   initialized = true;
 
@@ -113,14 +117,39 @@ export function initConceptSalience(root = document) {
 
   annotateAll();
 
-  const observer = typeof MutationObserver === 'function'
-    ? new MutationObserver(annotateAll)
-    : null;
-
-  observer?.observe(root.body || root.documentElement, { childList: true, subtree: true });
+  const disconnect = observeAddedMatches(TARGET_SELECTOR, annotateAll, {
+    root: root.body || root.documentElement,
+  });
 
   return () => {
-    observer?.disconnect();
+    disconnect();
     initialized = false;
   };
 }
+
+let activeSalienceCleanup = null;
+
+export function initConceptSalience(root = document) {
+  unmountConceptSalience();
+  activeSalienceCleanup = initConceptSalienceInternal(root);
+  return activeSalienceCleanup;
+}
+
+export function unmountConceptSalience() {
+  if (activeSalienceCleanup) {
+    try { activeSalienceCleanup(); } catch (_) {}
+    activeSalienceCleanup = null;
+  }
+}
+
+export { unmountConceptSalience as unmount };
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'concept-salience',
+  mount: (ctx, root) => initConceptSalience(resolveOwnerDocument(ctx, root)),
+  describes: 'concept[salience|vocabulary|collectible] learnable-dimension',
+  timingArc: 'visible-semantics',
+  effectScope: ['local-dom', 'element-state'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

@@ -5,6 +5,7 @@
 #:surface #!settings
 #:operation #!contract
 #:fixity #!stable
+#:layer #!pragmatics
 
 @component_packing: ~"./component-packing.spw"
 @component_taxonomy: ~"./component-taxonomy.spw"
@@ -19,17 +20,17 @@ purpose: .{
 
 attributes: .{
  data_spw_box_model = `component role: stage, fold, control-card, control-group, choice-field, token-card, runtime-step, figure-rail, or local extension.`
- data_spw_composition_flow = `layout flow: stack, grid, flex, inline, or the computed display fallback.`
+ data_spw_composition_flow = `layout flow: stack, grid, flex, inline, or the computed display fallback. An authored value is kept by the mirror (2026-09-19): CSS packs from it before mount, and display:grid used for stacking gaps must not come back as flow=grid. Stages — frames, panels, details folds — report stack unless authored otherwise.`
  data_spw_box_measure = `computed measure band: narrow, compact, comfortable, wide.`
  data_spw_box_presence = `presence state: hidden, waiting, present, overfull.`
  data_spw_box_overflow = `true when scroll size exceeds visible box size.`
  data_spw_box_story = `short narrative-readable summary for console, screenshots, and model hydration.`
- data_spw_lens_chrome = `mode-switch visual chrome: silent hides decorative aria-label chip (AT still uses aria-label). Lives in handles — not a route override.`
+ data_spw_lens_chrome = `mode-switch visual chrome: silent hides the decorative aria-label chip (AT still uses aria-label); quiet removes the capsule chassis for a locally labeled editorial tab row. Lives in handles — not a route override.`
  data_spw_lens_track = `mode-switch track layout: row = full-width equal-share flex (no phone 2×2). Authored progressive contract.`
 }[reg=facet]
 
 runtime: .{
- module = `public/js/runtime/composition-box-model.js`
+ module = `public/js/runtime/regions/composition-box-model.js`
  portable_entrypoint = `public/js/compose.js`
  console = `window.spwCompose.controls.composition.inspect(target)`
  site_hook = `window.__SPW_SITE__.composition.inspect(target)`

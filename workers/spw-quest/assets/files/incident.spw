@@ -1,0 +1,23 @@
+#>inc_2026_11_12_checkout
+#:postmortem #!sre
+@pipeline: ~"./pipeline.spw"
+@records: ~"./records.spw#ticket"
+
+impact = ^checkout{ %p95[412ms ~> 1840ms] %errors[0.1 ~> 4.8%] $window[19m] }
+responders = {
+  @oncall[triage]{rollback, feature_flag}<mitigate>,
+  @db_lead[diagnostics]{connection_pool, lock_wait}<root_cause>,
+  @comms[status_page]{customer_notice, merchant_eta}<trust>
+}
+
+#[episode]{
+  ~[scene]{ a catalog sync deployed without jitter drained checkout read replicas }
+  ![change]{ cap sync workers at 4 with exponential backoff and pool isolation }
+  *[verify]{ soak test at 3x Tuesday peak holds p95 below 380ms }
+}
+
+^"timeline"{
+  >>[2026-11-12 14:02] alert — checkout p95 crossed 1200ms threshold in us-east
+  >>[2026-11-12 14:11] isolate — paused catalog sync workers; connection wait dropped
+  >>[2026-11-12 14:21] resolve — error rate returned to 0.08% across all shards
+}

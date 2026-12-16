@@ -1,4 +1,4 @@
-# Review 2026-07-12 — keep as the shared card-family owner; lenses may vary while substrate and identity boundaries stay stable.
+# Review 2026-11-06 — keep as the shared card-family owner and the RPG Wednesday route owner; three slices wait on the creator (first cast card, the style packet's other half, after October).
 # Plan Index — profile-character-card-development
 #
 # The desired end state is a card model that can describe a person, a role, a character, or a recurring campaign figure without pretending those are the same thing. The site already…
@@ -6,57 +6,85 @@
 #>plan_profile_character_card_development_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
+
+expression = #>profile_character_card_development[prime]{cards.cast.sheet}(rpg_wednesday)<profile>
 
 operation = "prime"
 fixity = "tending"
-
-intent: .{
- goal = `The desired end state is a card model that can describe a person, a role, a character, or a recurring campaign figure without pretending those are the same thing. The site already has one shared renderer and visual system for profile cards, but the surrounding concept is still split: /tools/profile/ frames the card as a professional identity artifact, /tools/character-sheet/ frames it as a translation device from character grammar into mentorship-facing engineering language, and /play/rpg-wednesday/cast/ hints at future character references without yet sharing the card doctrine explicitly. The refinement should clarify that there is one card substrate with multiple lenses and multiple promotion paths, and that cards are also compact editorial instruments: they help routes summarize a figure, help writers keep recurring identity legible, help longer prose stay anchored in a stable local model, and eventually give hired authors a reliable briefing surface for writing in alignment with the site's voice and semantics. The taste note is identity under lens, not identity collapse: a card can project different aspects of a person or character without flattening them into one static summary.`
- owner = `profile-character-card-development`
- kind = `plan`
- bucket = `active_backlog`
- artifact_shape = `PLAN.md | profile-character-card-development.spw | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "active_backlog"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `The desired end state is a card model that can describe a person, a role, a character, or a recurring campaign figure…`
- concepts = #[
-  `card`,
-  `character`,
-  `identity`,
-  `one`,
-  `help`,
- ][reg=set]
- surfaces = #[
-  `js/modules/profile/builder.js`,
-  `js/modules/profile/tool.js`,
-  `.agents/plans/blog-blob-spw/PLAN.md`,
-  `.agents/plans/rpg-session-notes/PLAN.md`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
 
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
 @profile_character_card_development: ~"./profile-character-card-development.spw"
-@plan_blog_blob_spw: ~"./blog-blob-spw/index.spw"
-@plan_rpg_session_notes: ~"./rpg-session-notes/index.spw"
+@plan_blog_blob_spw: ~"../blog-blob-spw/index.spw"
+@plan_rpg_session_notes: ~"../archive/rpg-session-notes/index.spw"
 @public_js_modules_profile_builder_js: ~"../../../public/js/modules/profile/builder.js"
 @tool: ~"../../../public/js/modules/profile/tool.js"
 @agents_plans_blog_blob_spw_plan_md: ~"../../../.agents/plans/blog-blob-spw/PLAN.md"
-@agents_plans_rpg_session_notes_plan_md: ~"../../../.agents/plans/rpg-session-notes/PLAN.md"
+@agents_plans_rpg_session_notes_plan_md: ~"../archive/rpg-session-notes/PLAN.md"
+@cast: ~"../../../play/rpg-wednesday/cast/index.html"
+@rpg_wednesday: ~"../../../play/rpg-wednesday/index.html"
+@character_sheet: ~"../../../tools/character-sheet/index.html"
+@midjourney_tool: ~"../../../tools/midjourney/index.html"
+@profile_route: ~"../../../tools/profile/index.html"
+@profile_card_css: ~"../../../public/css/components/cards/profile-card.css"
+@model_guided_refinement: ~"../../../.spw/conventions/model-guided-refinement.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+intent: .{
+ owner = #profile_character_card_development
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @profile_character_card_development }
+ goal = #card_substrate[lens]{ profile, character, translation, cast } ~> #revisitable_identity
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = #card_substrate & { #profile_lens; #character_lens; #translation_lens; #cast_lens } ~> #identity[lens]
+ concepts = { card_substrate, identity_lens, development_state, cast_promotion, editorial_brief }
+ surfaces = { @public_js_modules_profile_builder_js, @tool, @profile_card_css, @profile_route, @character_sheet, @cast, @rpg_wednesday }
+ fixity = #!tending
+}[reg=facet]
+
+^"card_algebra"{
+ ~#with: @scholarly_utilization
+ lens_projection = #substrate[slots] ~> { profile@tools; character_sheet@tools; cast@rpg_wednesday }
+ cast_promotion = @plan_rpg_session_notes & #recurrence ~> #cast_card & ~!(roster_membership)
+ development_state = { #seed; #depth; #focus; #charge } ~> ~!(gamified_completion)
+ style_handoff = #creator_scan ~> #style_packet ~> @midjourney_tool
+}[reg=facet]
+
+^"measurements"{
+ %published_sessions {
+  kind = "objective"
+  source = "wonder_profile_character_card_development_first_cast (probed 2026-11-06)"
+  value = 1
+  unit = "session folder (2026-05-13)"
+ }
+ %cast_page_profile_cards {
+  kind = "objective"
+  source = "wonder_profile_character_card_development_first_cast (probed 2026-11-06)"
+  value = 0
+  unit = "profile-card elements on play/rpg-wednesday/cast/index.html"
+ }
+ %style_packet_hits_midjourney {
+  kind = "objective"
+  source = "wonder_profile_character_card_development_style_packet (probed 2026-11-06)"
+  value = 4
+  unit = "hits in tools/midjourney/index.html (0 on character sheet)"
+ }
+}[reg=facet]
 
 dispatch: .{
  plan = @plan
@@ -70,50 +98,81 @@ dispatch: .{
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
- related_plans = #[
-  `blog-blob-spw`,
-  `rpg-session-notes`,
- ][reg=set]
+ owner_rail = @model_guided_refinement
+ related = { @plan_blog_blob_spw, @plan_rpg_session_notes }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-profile_character_card_development-001"
  layer = "pragmatic"
- hypothesis = `The desired end state is a card model that can describe a person, a role, a character, or a recurring campaign figure without pretending those are the same thing. The site already has one shared renderer and visual system for profile cards, but the surrounding concept is still split: /tools/profile/ frames the card as a professional identity artifact, /tools/character-sheet/ frames it as a translation device from character grammar into mentorship-facing engineering language, and /play/rpg-wednesday/cast/ hints at future character references without yet sharing the card doctrine explicitly. The refinement should clarify that there is one card substrate with multiple lenses and multiple promotion paths, and that cards are also compact editorial instruments: they help routes summarize a figure, help writers keep recurring identity legible, help longer prose stay anchored in a stable local model, and eventually give hired authors a reliable briefing surface for writing in alignment with the site's voice and semantics. The taste note is identity under lens, not identity collapse: a card can project different aspects of a person or character without flattening them into one static summary.`
+ expression = #card_substrate{ data_spw_slot } ~> #lens_projection & ~!(identity_collapse)
+ hypothesis = "One shared card substrate projected through route-specific lenses serves professional profiles, translation sheets, and recurring RPG cast without identity collapse."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../public/js/modules/profile/builder.js"
- probe_ref = `git diff --check`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/js/modules/profile/builder.js unchanged or untested.`
+ probe_ref = `npm run audit:plans -- --slug=profile-character-card-development --check && rg -n 'renderProfileCard|data-spw-slot' public/js/modules/profile/builder.js`
+ falsification = "Lenses diverge into separate widget renderers, or cast cards become player membership records rather than recurring story figures."
  status = "active"
 }[reg=facet]
 
-scope: .{
- in = #[
-  `In scope: conceptual relationship between profile card, character sheet card, and future cast/character cards; how lenses differ from underlying card structure; development-state semantics; editorial utility for route copy, summaries, recurring references, and future author handoff; promotion paths from notes or session memory into cards; route and runtime implications for shared JS/CSS.`,
- ][reg=set]
- out = #[
-  `: redesigning the live UI, changing the renderer contract immediately, implementing cast cards, or introducing a full authoring database.`,
- ][reg=set]
+^"scope"{
+ in = { card_substrate, lens_projection, state[dev], editorial_briefing, promotion[session_note] }
+ out = { ui_redesign, break[renderer, immediate], pass[cast], authoring_database }
 }[reg=facet]
 
-validation: #[
- `git diff --check`,
- `semantic read-through against tools/profile/index.html`,
- `semantic read-through against tools/character-sheet/index.html`,
- `semantic read-through against .agents/plans/blog-blob-spw/PLAN.md`,
- `semantic read-through against .agents/plans/rpg-session-notes/PLAN.md`,
- `confirm the distinctions between profile card, character card, cast card, and translation lens are crisp enough to guide later implementation`,
-][reg=set]
+^"invariants"{
+ single_renderer = #card_family ~> @public_js_modules_profile_builder_js & ~!(renderer[forked])
+ story_recurrence = #cast_card ~> #recurrence & ~!(roster[weekly])
+ state_posture = #state[dev] ~> (#maturity & #focus) & ~!(gamified_completion)
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does profile-character-card-development own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of profile-character-card-development?`, see = @index }[reg=facet],
- .{ ask = `What command or check falsifies whether profile-character-card-development still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=profile-character-card-development --check" }
+ modules = !run{ "npm run test:modules" }
+ integrity = !run{ "npm run spw:integrity" }
+ local = !run{ "npm run check:local" }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: The desired end state is a card model that can describe a person, a role, a character, or a recurring campaign figure without pretending…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+#>wonder_profile_character_card_development_first_cast
+?["Which recurring figure earns the first cast card, and which session note does it come from?"]{
+  #:depth #!experiential ~#lens(memory)
+  ~#with: @plan @cast @plan_rpg_session_notes @public_js_modules_profile_builder_js
+  ~#taste: "A cast card is earned by a figure who keeps returning to the story, whoever is at the table that week."
+  ~#hypothesis: "One published session note exists (sessions/2026-05-13/) and the cast page has no cards. A figure that recurs across that note and the Inktober table can be promoted without a roster."
+  ~#tension: "A card that leans on who played turns a campaign figure into a membership record. Seats change from week to week, so the card should hold the figure's story, not its players."
+  ~#expect: "One session folder (2026-05-13) and no profile-card on the cast page, so rg -c exits empty."
+  ~#probe(run)
+  !probe{ `ls play/rpg-wednesday/sessions/ && rg -c "profile-card" play/rpg-wednesday/cast/index.html` }
+  ~#probed(2026-11-06): "sessions/ holds 2026-05-13 and an index; the cast page has no profile-card. Since 28eb4dba the table shelf on /play/rpg-wednesday/ is where scanned table art lands, so a first card's figure could be a scan rather than a description."
+  $%[cast.firstCard, cast.sourceSession]
+  ~<"./PLAN.md"> ~<"../archive/rpg-session-notes/PLAN.md">
+}
+
+#>wonder_profile_character_card_development_style_packet
+?["The character sheet's 'develop style in Midjourney' action is gone, and /tools/midjourney/ still waits for its packet. Restore it, retire the consumer, or let the packet carry a scan?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @character_sheet @midjourney_tool
+  ~#taste: "The creator's own art first; Midjourney only where it belongs to its page (2026-11-05)."
+  ~#hypothesis: "A card that hands its identity to a Midjourney bench made sense in June. Since November the stronger move is a packet that names one of the creator's scans as its figure, so a generated study starts from the hand."
+  ~#tension: "Restoring the action reopens a path toward generated imagery that the image plan has been narrowing. Retiring the consumer drops a working query-string flow and its drop/paste zone context. Pointing it at a scan needs a scan picker on the character sheet."
+  ~#expect: "style-packet appears only in tools/midjourney/index.html (the consumer); nothing under tools/character-sheet/ or public/js/modules/profile/ writes it since a46d9041."
+  ~#unblocks: "PLAN.md slice 2"
+  ~#probe(run)
+  !probe{ "rg -n 'style-packet' tools public/js/modules/profile" }
+  ~#probed(2026-11-06): "four hits, all in tools/midjourney/index.html's inline script (lines 623-658); none on the character sheet."
+  $%[restore_action, retire_consumer, packet_carries_a_scan]
+}
+
+#>wonder_profile_character_card_development_after_october
+?["October has closed. Does the Inktober frame stay as October's record, turn to what the table draws next, or step behind the table shelf?"]{
+  #:depth #!experiential ~#lens(time)
+  ~#with: @plan @rpg_wednesday
+  ~#taste: "The table is joined on your own time; copy never assumes a fixed group or invites to a live session."
+  ~#hypothesis: "Kept as a record, the frame's closes (*ink[13]{A}, *ink[26]{B}, *ink[31]{C}) become a finished month a reader can still walk; the table shelf, where scanned table art lands with the creator's first, becomes the route's living part."
+  ~#tension: "Copy that still says October is a good month to draw reads as stale in November; replacing it names a next practice that only the creator can choose; folding it away loses the plainest invitation the route has."
+  ~#expect: "The frame's lede still begins 'If you draw, October is a good month to draw with the table' (play/rpg-wednesday/index.html, #inktober-31)."
+  ~#unblocks: "PLAN.md slice 3, and which art opens the route (midjourney-design-concepts slice 4)"
+  ~#probe(run)
+  !probe{ "rg -n 'October is a good month' play/rpg-wednesday/index.html" }
+  ~#probed(2026-11-06): "one hit at line 566."
+  $%[inktober.record, inktober.next_practice, inktober.behind_the_shelf]
+}

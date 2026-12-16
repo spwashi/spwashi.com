@@ -6,7 +6,7 @@
    3. Brace perspective frames
    ========================================================================== */
 
-:where(body[data-spw-surface="blog"]) .site-frame {
+:where(body[data-spw-surface="blog"]) .spw-frame {
   --blog-frame-objective-opacity: 0.22;
   --blog-frame-subjective-opacity: 0.18;
 
@@ -23,8 +23,8 @@
     transform var(--blog-transition-ui);
 }
 
-:where(body[data-spw-surface="blog"]) .site-frame::before,
-:where(body[data-spw-surface="blog"]) .site-frame::after {
+:where(body[data-spw-surface="blog"]) .spw-frame::before,
+:where(body[data-spw-surface="blog"]) .spw-frame::after {
   position: absolute;
   font-family: var(--site-mono-font, 'JetBrains Mono', monospace);
   font-size: 0.88rem;
@@ -33,7 +33,7 @@
   transition: opacity var(--blog-transition-ui);
 }
 
-:where(body[data-spw-surface="blog"]) .site-frame::before {
+:where(body[data-spw-surface="blog"]) .spw-frame::before {
   content: "{";
   top: 0.55rem;
   left: 0.65rem;
@@ -41,7 +41,7 @@
   opacity: var(--blog-frame-objective-opacity);
 }
 
-:where(body[data-spw-surface="blog"]) .site-frame::after {
+:where(body[data-spw-surface="blog"]) .spw-frame::after {
   content: "}";
   right: 0.65rem;
   bottom: 0.5rem;
@@ -49,50 +49,50 @@
   opacity: var(--blog-frame-subjective-opacity);
 }
 
-:where(body[data-spw-surface="blog"]) .site-frame:hover::before {
+:where(body[data-spw-surface="blog"]) .spw-frame:hover::before {
   opacity: max(var(--blog-frame-objective-opacity), 0.34);
 }
 
-:where(body[data-spw-surface="blog"]) .site-frame:hover::after {
+:where(body[data-spw-surface="blog"]) .spw-frame:hover::after {
   opacity: max(var(--blog-frame-subjective-opacity), 0.34);
 }
 
 :where(body[data-spw-surface="blog"]) :is(
-  .site-frame[data-state~="active"],
-  .site-frame:focus-within,
-  .site-frame:target
+  .spw-frame[data-state~="active"],
+  .spw-frame:focus-within,
+  .spw-frame:target
 ) {
   --blog-frame-objective-opacity: 0.48;
   --blog-frame-subjective-opacity: 0.48;
   
-  border-color: color-mix(in srgb, var(--blog-accent) calc(48% + var(--blog-rhythm-accent-mix, 0%)), var(--blog-line));
+  border-color: color-mix(in srgb, var(--blog-accent) calc(48% + var(--blog-rhythm-accent-mix, 0%) + var(--blog-rhythm-beat-lift, 0%)), var(--blog-line));
   box-shadow:
     0 0 0 3px var(--blog-focus-ring),
     0 0.6rem 1.6rem rgba(0, 0, 0, var(--blog-rhythm-shadow-strength, 0.06));
 }
 
 /* Perspective Routing */
-:where(body[data-spw-surface="blog"]) :is(.site-frame[data-spw-liminality="threshold"], .site-frame[data-wonder-level="w0"]) {
+:where(body[data-spw-surface="blog"]) .spw-frame:is([data-spw-liminality="threshold"], [data-wonder-level="w0"]) {
   --blog-frame-objective-opacity: 0.16;
   --blog-frame-subjective-opacity: 0.16;
 }
 
-:where(body[data-spw-surface="blog"]) :is(.site-frame[data-spw-perspective="objective"], .site-frame[data-wonder-level="w1"]) {
+:where(body[data-spw-surface="blog"]) .spw-frame:is([data-spw-perspective="objective"], [data-wonder-level="w1"]) {
   --blog-frame-objective-opacity: 0.36;
   --blog-frame-subjective-opacity: 0.18;
 }
 
-:where(body[data-spw-surface="blog"]) .site-frame[data-wonder-level="w2"] {
+:where(body[data-spw-surface="blog"]) .spw-frame[data-wonder-level="w2"] {
   --blog-frame-objective-opacity: 0.32;
   --blog-frame-subjective-opacity: 0.22;
 }
 
-:where(body[data-spw-surface="blog"]) :is(.site-frame[data-spw-perspective="balanced"], .site-frame[data-wonder-level="w3"]) {
+:where(body[data-spw-surface="blog"]) .spw-frame:is([data-spw-perspective="balanced"], [data-wonder-level="w3"]) {
   --blog-frame-objective-opacity: 0.28;
   --blog-frame-subjective-opacity: 0.28;
 }
 
-:where(body[data-spw-surface="blog"]) :is(.site-frame[data-spw-perspective="subjective"], .site-frame[data-wonder-level="w5"]) {
+:where(body[data-spw-surface="blog"]) .spw-frame:is([data-spw-perspective="subjective"], [data-wonder-level="w5"]) {
   --blog-frame-objective-opacity: 0.22;
   --blog-frame-subjective-opacity: 0.38;
 }
@@ -124,7 +124,7 @@
   border-bottom-color: var(--blog-accent);
 }
 
-:where(body[data-spw-surface="blog"]) :is([data-spw-charge-state="pinned"]) {
+:where(body[data-spw-surface="blog"]) [data-spw-charge-state="pinned"] {
   color: var(--blog-wonder);
   background-color: var(--blog-wonder-bg);
   border-bottom-color: var(--blog-wonder);
@@ -146,14 +146,14 @@
   border-left: 2px solid var(--blog-line);
 }
 
-:where(body[data-spw-surface="blog"]) :is(.frame-note a, .blog-transition a) {
+:where(body[data-spw-surface="blog"]) :is([data-spw-textual-role="note"] a, .blog-transition a) {
   color: var(--blog-accent);
   text-decoration: none;
   border-bottom: 1px solid var(--blog-line);
   transition: border-color var(--blog-transition-fast);
 }
 
-:where(body[data-spw-surface="blog"]) :is(.frame-note a:hover, .blog-transition a:hover) {
+:where(body[data-spw-surface="blog"]) :is([data-spw-textual-role="note"] a:hover, .blog-transition a:hover) {
   border-color: var(--blog-accent);
 }
 
@@ -232,12 +232,18 @@
    7. Beat-aware ambient emphasis
    ========================================================================== */
 
-:where(html[data-spw-playing="on"][data-spw-beat="1"] body[data-spw-surface="blog"]) {
-  --blog-rhythm-accent-mix: calc(var(--blog-rhythm-accent-mix) + 3%);
+/* The beat lift is its own term. `--blog-rhythm-accent-mix: calc(var(--blog-rhythm-accent-mix) + 3%)`
+   referenced itself on one element, which CSS resolves as a cycle: prime beats
+   dropped the phase accent to its 0% fallback instead of lifting it. The lift is
+   scoped to the frames that spend it, not written on body each beat. */
+:where(html[data-spw-playing="on"][data-spw-beat-prime="1"]) :where(body[data-spw-surface="blog"]) :where(.spw-frame) {
+  --blog-rhythm-beat-lift: 3%;
 }
 
-:where(html[data-spw-playing="on"][data-spw-beat="5"] body[data-spw-surface="blog"]),
-:where(html[data-spw-playing="on"][data-spw-beat="9"] body[data-spw-surface="blog"]),
-:where(html[data-spw-playing="on"][data-spw-beat="13"] body[data-spw-surface="blog"]) {
-  --blog-rhythm-accent-mix: calc(var(--blog-rhythm-accent-mix) + 2%);
+:where(
+  html[data-spw-playing="on"][data-spw-beat-prime="5"],
+  html[data-spw-playing="on"][data-spw-beat-prime="9"],
+  html[data-spw-playing="on"][data-spw-beat-prime="13"]
+) :where(body[data-spw-surface="blog"]) :where(.spw-frame) {
+  --blog-rhythm-beat-lift: 2%;
 }

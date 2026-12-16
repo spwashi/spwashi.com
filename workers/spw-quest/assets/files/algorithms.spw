@@ -1,0 +1,26 @@
+#>algorithms
+#:study #!computing
+@primitives: ~"./primitives.spw"
+@pipeline: ~"./pipeline.spw#steps"
+
+linear_search = path{~scan{each}; ?compare{target}}<O(n)>
+binary_search = path{
+  =range{low, high};
+  ~halve{mid};
+  ?compare{target};
+  @return{index}
+}<O(log n)>
+merge_sort = path{~split{half}; *sort{each}; ^merge{runs}}<O(n log n)>
+recurrence = `T(n) = 2T(n/2) + n`
+bfs = path{=queue{start}; ~visit{edges}; #seen{node}}<O(V + E)>
+dfs = path{=stack{start}; ~visit{edges}; #seen{node}}<O(V + E)>
+dijkstra = path{=heap{start}; ~relax{edges}; #seen{node}}<O(E log V)>
+topo_sort = path{=queue{no_incoming}; ~remove{edges}; @emit{order}}<O(V + E)>
+dedupe = path{=set{seen}; ?has{row}; !add{row}}<O(n)>
+window = path{=edges{left, right}; ~slide; %sum{inside}}<O(n)>
+memo = path{?seen{subproblem}; !solve; #keep{answer}}<O(states)>
+
+?["Which two lines differ in one word, and what does it change?"]{
+  ~#expect: `bfs and dfs: a queue walks out by distance, a stack down by depth`
+  !probe{ "walk the site's links from Home both ways and list the first five pages each reaches" }
+}

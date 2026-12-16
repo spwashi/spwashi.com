@@ -1,17 +1,21 @@
 /**
  * modules/services/care-intake.js
  *
- * A reflective intake form for people considering therapy.
+ * A reflective check-in for continuing conversations.
  * Not a diagnostic tool — a thinking aid and care-profile generator.
  *
  * State: localStorage under key 'spw:care-intake'
  * Output: a screenshottable care profile card
  *
- * Design intent: help someone arrive at a first conversation with a therapist
- * already knowing what they want to say.
+ * Design intent: hold onto something to revisit in a continuing conversation.
  */
 
+import { escapeHtml } from '/public/js/kernel/dom-render.js';
+import { createIntake } from '/public/js/interface/intake.js';
+import { bindSeedExits } from '/public/js/interface/seed-exits.js';
+
 const STORAGE_KEY = 'spw:care-intake';
+const CHARGE_FIELDS = ['situation', 'support', 'format', 'medium', 'readiness'];
 
 // Maps selections → therapy approaches (each approach scores a point per match)
 const APPROACH_MATRIX = {
@@ -110,12 +114,12 @@ function buildProfileCard(state) {
   const approaches = suggestApproaches(state);
   const questions = approaches.filter(a => APPROACH_QUESTIONS[a]).slice(0, 3);
 
-  const situations = (state.situation || []).map(s => SITUATION_LABELS[s] || s);
-  const supports   = (state.support || []).map(s => SUPPORT_LABELS[s] || s);
-  const readiness  = state.readiness ? READINESS_LABELS[state.readiness] || state.readiness : null;
-  const format     = state.format || null;
-  const medium     = state.medium || null;
-  const note       = (state.note || '').trim();
+  const situations = (state.situation || []).map(s => escapeHtml(SITUATION_LABELS[s] || s));
+  const supports   = (state.support || []).map(s => escapeHtml(SUPPORT_LABELS[s] || s));
+  const readiness  = state.readiness ? escapeHtml(READINESS_LABELS[state.readiness] || state.readiness) : null;
+  const format     = state.format ? escapeHtml(state.format) : null;
+  const medium     = state.medium ? escapeHtml(state.medium) : null;
+  const note       = escapeHtml((state.note || '').trim());
 
   const row = (key, val) => val
     ? `<div class="care-profile-row"><span class="care-profile-key">${key}</span><span class="care-profile-val">${val}</span></div>`
@@ -154,7 +158,7 @@ function buildProfileCard(state) {
 
     ${questions.length ? `
     <div class="care-profile-section">
-      <span class="care-profile-section-label">questions to ask a prospective therapist</span>
+      <span class="care-profile-section-label">questions to revisit together</span>
       <ol class="care-questions-list">
         ${questions.map(a => `<li>${APPROACH_QUESTIONS[a]}</li>`).join('')}
       </ol>
@@ -172,155 +176,75 @@ function buildProfileCard(state) {
     </div>
   </footer>
 
-  <div class="care-profile-controls" data-screenshot-hidden>
-    <button class="operator-chip" data-care-screenshot aria-label="Toggle screenshot mode">@ screenshot mode</button>
+  <div class="care-profile-controls frame-operators" data-screenshot-hidden>
+    <button class="spw-chip" data-spw-handle="true" data-care-copy data-spw-operator="wonder">? copy profile</button>
+    <button class="spw-chip" data-spw-handle="true" data-care-download data-spw-operator="value" title="Save the profile as a .spw.txt you can bring to our next conversation">*download .txt</button>
+    <button class="spw-chip" data-spw-handle="true" data-care-screenshot data-spw-operator="perspective" aria-label="Toggle screenshot mode">@ screenshot mode</button>
+    <a class="spw-chip" data-spw-handle="true" href="#practices" data-spw-operator="potential" data-spw-action="explore">~revisit the practices</a>
   </div>
 </div>`.trim();
 }
 
-// ─── Charge ───────────────────────────────────────────────────────────────────
-
-function computeCharge(state) {
-  const fields = ['situation', 'support', 'format', 'medium', 'readiness'];
-  const filled = fields.filter(k => {
-    const v = state[k];
-    return Array.isArray(v) ? v.length > 0 : !!v;
-  }).length;
-  return Math.min((filled + (state.note ? 0.5 : 0)) / (fields.length + 0.5), 1);
-}
-
-// ─── Storage ──────────────────────────────────────────────────────────────────
-
-function loadState() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
-  catch { return {}; }
-}
-
-function saveState(state) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+/* The profile as Spw, the way the order card and the services bundle
+   serialize: one block a person can paste into a message or keep. */
+function buildProfileSeed(state) {
+  const year = new Date().getFullYear();
+  const line = (key, value) => `  ${key.padEnd(10)}: "${String(value || '').replace(/"/g, '\\"')}"`;
+  const approaches = suggestApproaches(state);
+  return [
+    `^seed[Care.Profile ref:${year}]{`,
+    line('situation', (state.situation || []).map(s => SITUATION_LABELS[s] || s).join(' · ')),
+    line('support', (state.support || []).map(s => SUPPORT_LABELS[s] || s).join(' · ')),
+    line('setting', [state.format, state.medium].filter(Boolean).join(', ')),
+    line('readiness', state.readiness ? READINESS_LABELS[state.readiness] || state.readiness : ''),
+    line('note', (state.note || '').trim()),
+    line('approaches', approaches.join(' · ')),
+    line('next', 'bring this to our next conversation; nothing here is a diagnosis'),
+    '}',
+  ].join('\n');
 }
 
 // ─── Mount ────────────────────────────────────────────────────────────────────
 
-export function mount(root) {
-  if (!root) return;
+/**
+ * Care is one intake (interface/intake.js): chips keyed data-care-*, a note,
+ * a charge, a generated card. The card's exits are the site's (interface/
+ * seed-exits.js): copy the ^seed block, download it as .spw.txt, screenshot
+ * posture. The catalog loader passes (ctx, root); a direct caller passes (root).
+ */
+export function mount(ctxOrRoot, rootArg) {
+  const root = rootArg instanceof Element ? rootArg : (ctxOrRoot instanceof Element ? ctxOrRoot : null);
+  if (!root) return () => {};
 
-  let state = loadState();
-
-  // Restore selections
-  root.querySelectorAll('[data-care-key][data-care-val]').forEach(chip => {
-    const { careKey: key, careVal: val } = chip.dataset;
-    const saved = state[key];
-    const active = Array.isArray(saved) ? saved.includes(val) : saved === val;
-    chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+  const intake = createIntake(root, {
+    ns: 'care',
+    storageKey: STORAGE_KEY,
+    fields: CHARGE_FIELDS,
+    noteKey: 'note',
+    render: buildProfileCard,
+    onChange: (_state, charge) => root.style.setProperty('--care-charge', charge.toFixed(2)),
+    labels: { generate: '!generate[care_profile]', regenerate: '!regenerate[care_profile]' },
   });
 
-  // Restore textarea
-  const textarea = root.querySelector('[data-care-key="note"]');
-  if (textarea && state.note) textarea.value = state.note;
-
-  refresh(root, state);
-
-  // Chip toggles
-  root.addEventListener('click', e => {
-    const chip = e.target.closest('[data-care-key][data-care-val]');
-    if (chip) {
-      handleChip(chip, state, root);
-      return;
-    }
-    const generateBtn = e.target.closest('[data-care-generate]');
-    if (generateBtn) {
-      generate(root, state);
-      return;
-    }
-    const resetBtn = e.target.closest('[data-care-reset]');
-    if (resetBtn) {
-      reset(root, state);
-    }
+  const unbindExits = bindSeedExits(root, {
+    seed: () => buildProfileSeed(intake.state),
+    filename: () => `care-profile-${new Date().getFullYear()}`,
+    card: () => root.querySelector('[data-care-profile]'),
+    actions: { copy: '[data-care-copy]', download: '[data-care-download]', screenshot: '[data-care-screenshot]' },
+    hook: 'data-screenshot-mode',
+    labels: { screenshotOn: '@ exit screenshot mode', screenshotOff: '@ screenshot mode' },
   });
 
-  // Screenshot toggle (delegated — card is dynamically inserted)
-  root.addEventListener('click', e => {
-    const btn = e.target.closest('[data-care-screenshot]');
-    if (!btn) return;
-    const card = root.querySelector('[data-care-profile]');
-    if (!card) return;
-    const on = card.hasAttribute('data-screenshot-mode');
-    card.toggleAttribute('data-screenshot-mode', !on);
-    btn.textContent = on ? '@ screenshot mode' : '@ exit screenshot mode';
-  });
-
-  // Textarea
-  if (textarea) {
-    textarea.addEventListener('input', () => {
-      state.note = textarea.value.trim();
-      saveState(state);
-      refresh(root, state);
-    });
-  }
+  return () => {
+    unbindExits();
+    intake.destroy();
+  };
 }
 
-function handleChip(chip, state, root) {
-  const { careKey: key, careVal: val, careMulti } = chip.dataset;
-  const multi = careMulti === 'true';
-
-  if (multi) {
-    const current = Array.isArray(state[key]) ? state[key] : [];
-    const idx = current.indexOf(val);
-    if (idx >= 0) {
-      current.splice(idx, 1);
-      chip.setAttribute('aria-pressed', 'false');
-    } else {
-      current.push(val);
-      chip.setAttribute('aria-pressed', 'true');
-    }
-    state[key] = current;
-  } else {
-    root.querySelectorAll(`[data-care-key="${key}"][data-care-val]`).forEach(c => {
-      c.setAttribute('aria-pressed', 'false');
-    });
-    state[key] = val;
-    chip.setAttribute('aria-pressed', 'true');
-  }
-
-  saveState(state);
-  refresh(root, state);
-}
-
-function refresh(root, state) {
-  const charge = computeCharge(state);
-  root.style.setProperty('--care-charge', charge.toFixed(2));
-
-  const generateBtn = root.querySelector('[data-care-generate]');
-  if (generateBtn) {
-    generateBtn.disabled = charge < 0.1;
-    generateBtn.textContent = charge >= 0.1
-      ? (root.querySelector('[data-care-profile]') ? '@ regenerate profile' : '@ generate care profile')
-      : '@ generate care profile';
-  }
-}
-
-function generate(root, state) {
-  const output = root.querySelector('[data-care-output]');
-  if (!output) return;
-  output.innerHTML = buildProfileCard(state);
-  output.removeAttribute('hidden');
-  output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  refresh(root, state);
-}
-
-function reset(root, state) {
-  localStorage.removeItem(STORAGE_KEY);
-  Object.keys(state).forEach(k => delete state[k]);
-  root.querySelectorAll('[data-care-key][data-care-val]').forEach(c => {
-    c.setAttribute('aria-pressed', 'false');
-  });
-  const textarea = root.querySelector('[data-care-key="note"]');
-  if (textarea) textarea.value = '';
-  const output = root.querySelector('[data-care-output]');
-  if (output) {
-    output.innerHTML = '';
-    output.setAttribute('hidden', '');
-  }
-  refresh(root, state);
-}
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'care-intake',
+  mount,
+  describes: 'care[situation|support|setting|readiness]{profile.card} intake[chips|note|charge] exits[copy|download|screenshot]',
+  timingArc: 'visible-feature',
+  effectScope: ['local-dom', 'storage'],
+});

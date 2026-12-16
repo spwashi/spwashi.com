@@ -15,6 +15,13 @@
    - Layer labels show diagnostic owner markers, not full CSS provenance.
    ========================================================================== */
 
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+
+@layer effects {
+
+/* ── 1. Semantic labels ───────────────────────────────────────────────────
+   An outline on each surface that names itself, a ::before that says what it
+   is called, and a colour per kind of name. */
 :where(
   html[data-spw-debug-mode="on"],
   [data-spw-debug~="css"],
@@ -39,7 +46,7 @@
   [data-spw-semantic-owner],
   [data-spw-layout-owner],
   [data-spw-floating-chrome="true"]
-) {
+):not(body) {
   --spw-css-debug-color: var(--active-op-color, var(--teal, #008080));
   outline: 1px dashed color-mix(in srgb, var(--spw-css-debug-color) 46%, transparent);
   outline-offset: 3px;
@@ -68,7 +75,7 @@
   [data-spw-semantic-owner],
   [data-spw-layout-owner],
   [data-spw-floating-chrome="true"]
-) {
+):not(body) {
   position: relative;
 }
 
@@ -95,11 +102,11 @@
   [data-spw-semantic-owner],
   [data-spw-layout-owner],
   [data-spw-floating-chrome="true"]
-)::before {
+):not(body)::before {
   position: absolute;
   z-index: 20;
   inset: auto auto calc(100% + 0.18rem) 0;
-  max-inline-size: min(32ch, calc(100vw - 2rem));
+  max-inline-size: min(32ch, 100%);
   overflow: hidden;
   padding: 0.16rem 0.36rem;
   border: 1px solid color-mix(in srgb, var(--spw-css-debug-color) 42%, transparent);
@@ -238,6 +245,8 @@
   --spw-css-debug-color: var(--op-action-color, #005959);
 }
 
+/* ── 2. Runtime footer ────────────────────────────────────────────────────
+   One fixed readout at the foot of the page. */
 :where(html[data-spw-debug-mode="on"], [data-spw-debug~="css"], [data-spw-debug~="layout"]) body::after {
   position: fixed;
   z-index: 200;
@@ -261,6 +270,8 @@
   pointer-events: none;
 }
 
+/* ── 1, continued. Semantic label colours for kinds and owners ───────────
+   These sit after the footer because no rule moves for a banner. */
 :where(html[data-spw-debug-mode="on"], [data-spw-debug~="css"], [data-spw-debug~="layout"]) [data-spw-kind] {
   --spw-css-debug-color: var(--op-object-color, #a67c00);
 }
@@ -277,7 +288,8 @@
   --spw-css-debug-color: color-mix(in srgb, var(--op-action-color, #005959) 70%, var(--teal, #008080));
 }
 
-/* Layer labels show cascade-resolved diagnostic markers, not full CSS provenance. */
+/* ── 3. Layer-owner labels ────────────────────────────────────────────────
+   Layer labels show cascade-resolved diagnostic markers, not full CSS provenance. */
 :where(
   html[data-spw-debug-layers="on"],
   html[data-spw-debug~="layers"],
@@ -290,13 +302,14 @@
   article,
   nav,
   aside,
-  .site-frame,
+  .spw-frame,
+  .spw-panel,
   .frame-panel,
   .frame-card,
   .media-card,
   .operator-card,
   .mode-panel,
-  .operator-chip,
+  .spw-chip,
   .frame-sigil,
   [data-cognitive-handle],
   [data-spw-feature],
@@ -334,13 +347,14 @@
   article,
   nav,
   aside,
-  .site-frame,
+  .spw-frame,
+  .spw-panel,
   .frame-panel,
   .frame-card,
   .media-card,
   .operator-card,
   .mode-panel,
-  .operator-chip,
+  .spw-chip,
   .frame-sigil,
   [data-cognitive-handle],
   [data-spw-feature],
@@ -357,7 +371,7 @@
 )::after {
   /* Layout */
   display: inline-block;
-  max-inline-size: min(42ch, calc(100vw - 2rem));
+  max-inline-size: min(42ch, 100%);
   overflow: hidden;
   padding: 0.18rem 0.42rem;
   margin-block-start: 0.24rem;
@@ -398,6 +412,8 @@
   inset: calc(100% + 0.22rem) auto auto 0;
 }
 
+/* ── 4. Reduced motion ────────────────────────────────────────────────────
+   Every overlay holds still when the reader asks for less motion. */
 @media (prefers-reduced-motion: reduce) {
   :where(
     html[data-spw-debug-mode="on"],
@@ -410,4 +426,5 @@
     animation-duration: 0.01ms;
     animation-iteration-count: 1;
   }
+}
 }

@@ -204,7 +204,10 @@ const writeOutput = (root, value) => {
   output.dispatchEvent(new Event('input', { bubbles: true }));
 };
 
-export function initMediaCauldron(root = document) {
+export function initMediaCauldron(ctx, root) {
+  if (!(root instanceof Node)) {
+    root = document;
+  }
   const cauldron = root.matches?.('[data-media-cauldron]') ? root : root.querySelector?.('[data-media-cauldron]');
   if (!(cauldron instanceof HTMLElement)) return null;
 
@@ -267,8 +270,18 @@ export function initMediaCauldron(root = document) {
   copyMarkdown?.addEventListener('click', handleCopyMarkdown);
   const fields = [...cauldron.querySelectorAll('select, textarea, input')];
   fields.forEach((field) => field.addEventListener('change', handleGenerate));
+  const textFields = [...cauldron.querySelectorAll('textarea:not([data-media-cauldron-output])')];
+  const handleShortcut = (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+      event.preventDefault();
+      handleGenerate();
+      generate?.focus();
+    }
+  };
+  textFields.forEach((field) => field.addEventListener('keydown', handleShortcut));
 
   handleGenerate();
+  if (status) status.textContent = 'Ready locally. The seed above comes from the example fields; replace an ingredient and generate again.';
 
   return {
     cleanup() {
@@ -278,6 +291,7 @@ export function initMediaCauldron(root = document) {
       copyTownNote?.removeEventListener('click', handleCopyTownNote);
       copyMarkdown?.removeEventListener('click', handleCopyMarkdown);
       fields.forEach((field) => field.removeEventListener('change', handleGenerate));
+      textFields.forEach((field) => field.removeEventListener('keydown', handleShortcut));
     },
     refresh() {
       handleGenerate();

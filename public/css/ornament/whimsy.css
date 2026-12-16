@@ -29,12 +29,20 @@
    1. Sigils & Operators
    ========================================================================== */
 
-:where(.frame-sigil, [data-spw-operator], .operator-chip) {
-    position: relative;
+:where(.frame-sigil, [data-spw-operator], .spw-chip) {
     transition:
         color var(--spw-fold-duration) var(--spw-fold-ease),
         background-color var(--spw-fold-duration) var(--spw-fold-ease),
         border-color var(--spw-fold-duration) var(--spw-fold-ease);
+}
+
+/* Ornament may tint operator chrome; its layout remains with the chrome owner. */
+:where(
+    .frame-sigil:not([data-spw-floating-chrome="true"]),
+    [data-spw-operator]:not([data-spw-floating-chrome="true"]),
+    .spw-chip:not([data-spw-floating-chrome="true"])
+) {
+    position: relative;
 }
 
 :where(.frame-sigil:hover, .frame-sigil:focus-visible,
@@ -51,20 +59,21 @@
    2. Frames
    ========================================================================== */
 
-:where(.site-frame) {
+:where(.spw-frame) {
     position: relative;
     transition:
         border-color var(--spw-fold-duration) var(--spw-fold-ease),
         background-color var(--spw-fold-duration) var(--spw-fold-ease);
 }
 
-:where(.site-frame:hover) {
+:where(.spw-frame:hover) {
     border-color: var(--spw-paper-focus);
 }
 
 :where(.frame-heading) {
     display: flex;
-    align-items: baseline;
+    /* Alignment stays with foundation/adaptive — baseline + wrap on a
+       column heading packed titles into extra columns at pocket width. */
     gap: var(--space-md, 1rem);
     margin-bottom: var(--space-lg, 1.5rem);
     position: relative;
@@ -78,7 +87,7 @@
     transition: border-color var(--spw-fold-duration) var(--spw-fold-ease);
 }
 
-:where(.site-frame:hover .frame-heading::after) {
+:where(.spw-frame:hover .frame-heading::after) {
     border-color: var(--active-op-border, rgba(0, 128, 128, 0.34));
 }
 
@@ -112,7 +121,7 @@
    4. Buttons & Chips
    ========================================================================== */
 
-:where(.operator-chip, button, input[type="button"], input[type="submit"]) {
+:where(.spw-chip, button, input[type="button"], input[type="submit"]) {
     border-radius: var(--spw-paper-corner);
     transition:
         background-color var(--spw-fold-duration) var(--spw-fold-ease),
@@ -120,11 +129,11 @@
         color var(--spw-fold-duration) var(--spw-fold-ease);
 }
 
-:where(.operator-chip::before, button::before) {
+:where(.spw-chip::before, button::before) {
     content: none;
 }
 
-:where(.operator-chip:hover, button:hover,
+:where(.spw-chip:hover, button:hover,
        input[type="button"]:hover, input[type="submit"]:hover) {
     border-color: var(--active-op-border, rgba(0, 128, 128, 0.34));
     background:
@@ -136,20 +145,59 @@
     color: var(--ink-strong, var(--ink, #161c1d));
 }
 
-:where(button:active, .operator-chip:active) {
+:where(button:active, .spw-chip:active) {
     border-color: var(--active-op-color, #008080);
+}
+
+/* Proof tools use explicit dark controls so theme-level surface mixes cannot
+   collapse foreground and background contrast on hover. */
+:where(
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-samples button,
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-file-action,
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-actions .spw-chip
+) {
+    background: #15302d;
+    color: #e7f5ef;
+}
+
+:where(
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-samples button:hover,
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-samples button:focus-visible,
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-file-action:hover,
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-file-action:focus-within,
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-actions .spw-chip:hover,
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-actions .spw-chip:focus-visible
+) {
+    border-color: #7dd1c2;
+    background: #234842;
+    color: #ffffff;
+}
+
+:where(
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-editor h3,
+    body[data-spw-surface="tools-spw-parser"] .literal-parser-editor [data-spw-textual-role="note"]
+) {
+    color: #122420;
+}
+
+:where(body[data-spw-surface="tools-spw-parser"] .literal-parser-editor [data-spw-textual-role="note"]) {
+    background: #f7f3ec;
 }
 
 /* ==========================================================================
    5. Spec Tokens
    ========================================================================== */
 
+/* Ornament paints the token; it does not re-seat the box. `inline-block` here
+   outranked the handle primitive's centred inline-flex (ornament is the last
+   layer), so a pill holding a min-height parked its label at the top edge. */
 :where(.spec-pill) {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     padding: 0.25rem 0.65rem;
-    border: 1px solid var(--token-border, rgba(0, 128, 128, 0.55));
+    border: 1px solid var(--token-border, color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--line, rgba(0, 128, 128, 0.35))));
     border-radius: var(--spw-paper-corner);
-    background: var(--token-bg, rgba(255, 255, 255, 0.82));
+    background: var(--token-bg, color-mix(in srgb, var(--surface-strong, #fff) 94%, var(--active-op-color, var(--teal, #008080)) 6%));
     color: var(--ink, #161c1d);
     font-size: var(--text-size-sm, 0.8rem);
     font-weight: 600;
@@ -197,7 +245,7 @@
 /* A swipe in flight (topic-discovery.js marks the rail) acknowledges itself the
    same way hover does — the rail is awake and listening, not silently absorbing. */
 :where(.spec-strip[data-spw-gesture="swipe"] .spec-pill,
-       .frame-operators[data-spw-gesture="swipe"] .operator-chip) {
+       .frame-operators[data-spw-gesture="swipe"] .spw-chip) {
     border-color: var(--token-border-strong, rgba(0, 128, 128, 0.8));
     color: var(--ink-strong, var(--ink, #161c1d));
 }
@@ -224,7 +272,7 @@
     color: var(--ink-strong, var(--ink, #161c1d));
 }
 
-:where(html[data-spw-color-mode="dark"]) :where(.operator-chip:hover, button:hover,
+:where(html[data-spw-color-mode="dark"]) :where(.spw-chip:hover, button:hover,
        input[type="button"]:hover, input[type="submit"]:hover),
 :where(html[data-spw-color-mode="dark"]) :where(.spec-strip:hover .spec-pill),
 :where(html[data-spw-color-mode="dark"]) :where(label.settings-option:hover, .settings-option:hover) {
@@ -238,7 +286,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    :where(html[data-spw-color-mode="auto"]) :where(.operator-chip:hover, button:hover,
+    :where(html[data-spw-color-mode="auto"]) :where(.spw-chip:hover, button:hover,
            input[type="button"]:hover, input[type="submit"]:hover),
     :where(html[data-spw-color-mode="auto"]) :where(.spec-strip:hover .spec-pill),
     :where(html[data-spw-color-mode="auto"]) :where(label.settings-option:hover, .settings-option:hover) {
@@ -321,9 +369,15 @@
 
 :where(footer:not(.site-footer)) {
     position: relative;
+    border-top: 1px solid var(--line, rgba(14, 18, 20, 0.14));
+}
+
+/* A footer that holds only `}` is a frame's closing brace, not a page footer.
+   It keeps the hairline and takes its size from components/frames.css; the
+   page-footer spacing below would put 156px of air above one glyph. */
+:where(footer:not(.site-footer):not(:has(> .spw-delimiter:only-child))) {
     margin-top: var(--space-3xl, 4rem);
     padding: var(--space-xl, 2rem) 0;
-    border-top: 1px solid var(--line, rgba(14, 18, 20, 0.14));
 }
 
 :where(footer:not(.site-footer)::before) {
@@ -346,10 +400,29 @@
     }
 }
 
-@media (max-width: 768px) {
-    :where(button, .operator-chip, label) {
+/* Ground control on a coarse pointer (CLAUDE.md): standalone buttons and
+   chips take the 44px target. It sits in this last layer because the handles
+   layer sizes .spw-chip after components/foundation.css sets the floor.
+   Pocket chrome keeps --touch-target-compact; a label takes the target only
+   where it wraps its own control and its own rule says so; a chip inside a
+   hook's sentence is inline (handles/operators/sigils-and-chips.css).
+   Until 2026-11-28 this lifted every button, chip and label below 48rem,
+   pocket chrome and fine pointers included. The creator: a mistake. */
+@media (pointer: coarse) {
+    :where(button, .spw-chip):not(:where(
+        [data-spw-floating-chrome],
+        [data-spw-floating-chrome] *,
+        .spw-section-handle-shell *,
+        :is(.hook-lede, .hook-sub, .hook-invitation:not([data-spw-feature="wrap-jobs"])) > .spw-chip
+    )) {
         min-height: var(--touch-target-min, 2.75rem);
-        display: flex;
-        align-items: center;
     }
+}
+
+/* Operator-handle paint in handles/operators/primitive.css is display:inline-flex.
+   Collapsed page-travel must keep advanced kin steps out of the pocket row. */
+:where(
+    [data-spw-floating-chrome="true"][data-spw-handle-shell-state="collapsed"]
+) :where([data-spw-handle-advanced="true"]) {
+    display: none;
 }

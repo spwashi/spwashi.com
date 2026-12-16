@@ -1,0 +1,83 @@
+# Cache 2026-09-17 — laminated folios as soil for a marketing ecosystem.
+# Source: creator notes in a Claude session, given as six mid-turn messages.
+# Operation: prime. Nothing here is route copy yet; product-lines.spw#folio_editions stays the offer of record.
+
+#>folio_soil_ecosystem
+#:cache #!prime #!experimental
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+^"insight"{
+  id = "folio-soil-ecosystem-2026-09"
+  operation = "prime"
+  fixity = "experimental"
+  source = "chat"
+  claim = "The laminated folios can be marketed as soil: a substrate artists maintain and add nutrients to over years, not a catalogue of finished pictures."
+  evidence = #[
+    `design/folios/index.html#studio-practice — the returning stack (collage → laminate → seasonal paint → restack) already reads as maintenance over years`,
+    `design/folios/index.html#collect-a-folio — planning ranges, no checkout; #folio-request seed card lands 2026-09-17`,
+    `.spw/surfaces/product-lines.spw#folio_editions — lore.land is the pantry, RPG Wednesday the shared table`,
+    `public/js/modules/cards/seed-card.js — folio template: piece · form · story · range · relay`,
+    `TikTok: the creator has posted the folios for years; the lore predates the route`
+  ][reg=set]
+  pattern_consideration = #[
+    `newyear seed card — a vessel that is filled, copied, and revisited; the request card reuses it rather than adding a checkout`,
+    `.spw/caches/permaculture-data-model-2026-09.spw — soil / nutrient vocabulary may already have a data shape to reuse before a new one is named`,
+    `.spw/conventions/model-guided-refinement.spw#creative_marketing_engine — audience · offer · proof · resonance · extension · next action per offer`,
+    `feedback: brand emerges from the work; do not print "soil" on the route before the practice shows it`
+  ][reg=set]
+  expansion_prime = "A folio series page keeps one series as one soil bed: what was laid down (collage, laminate), what was added each season (paint, story, post), and what a collector or player can add next. The request card is the first nutrient a visitor can offer."
+  validation = "rg 'folio' design/folios/index.html .spw/surfaces/product-lines.spw; npm run audit:copy:accessor; browser on /design/folios/#folio-request at pocket and desktop."
+  do_not_promote_until = "Two series are documented on the route and one request has arrived through the card; then decide whether soil / nutrient becomes route copy or stays creator vocabulary."
+}
+
+^"creator_notes"{
+  ~#note: "verbatim-ish, 2026-09-17, in the order given"
+  soil = `Market the laminated folios as soil for a marketing ecosystem that artists can maintain and add nutrients to over years.`
+  lore = `Years of TikTok posts about the folios; ready to integrate their lore into spwashi.com and make other art for lore.land.`
+  clown_lore = `The folios carry a lot of WAP-themed clown lore meant to teach design and computer science. (WAP = Wonder About Pi(e); see wap below.)`
+  curriculum = `Parents could discern which folios suit their children and share a curriculum.`
+  discernment_risk = `A product that requires parents to discern sets some of them up for failure.`
+  placement = `So the discernment piece may not sit directly beside the folio contents, and the WAP theme may become a more specific series rather than the whole line.`
+  wap = `WAP expands to "Wonder About Pi(e)" — given as a reply after the session asked; the series name keeps the parenthesis.`
+}
+
+^"open_questions"{
+  series = `Which folios form the Wonder About Pi(e) clown-lore series, and does that series get its own soil bed (route section) apart from the general stack?`
+  pi_pie = `Pi(e) holds both readings at once: the constant (the math modules under public/js/modules/math and /topics/) and the baked thing (the recipes route, culinary + learning science). Which reading leads a given folio, and does the clown carry the pun on purpose?`
+  curriculum_home = `If a shared curriculum exists, it belongs with /curriculum/ and the parent-facing register, not beside the folio scans; the route should carry the pictures and the practice, and let the curriculum route carry the discernment.`
+  lore_land = `What lore.land needs from spwashi.com: a pantry index, chapter anchors the folio records can point at, or only the art.`
+}
+
+^"novel_production"{
+  ~#note(prime, 2026-09-17): "three ingredients a new production keeps needing; the site already has the beats"
+  seed = `A laminated folio from a set or series. It has a picture, a material history, and a scan that travels; the series is the bed the studio adds to each season, so a seed keeps its lineage when the production outgrows it. Field: productionSeed (timing-data-localization.spw#data_contract).`
+  frame = `A TikTok group chat with a streak is already a room with a clock. It is the common frame for dialogue and show beats: seed in on Monday (probe.prepare), table on Wednesday (frame.play), 13th/26th closes (close.bind), the day after (reflect.produce), streak milestone (celebrate.transform). Dialogue becomes beats when the room agrees on the calendar.`
+  anchor = `A popcorn streak pet: a small customizable mascot the group names and dresses, grown by return rather than points, standing for a team or one scene. Proposed as a card in the seed-card family (fill, screenshot, send), not as a points system — cognitive-toy-2026-09.spw#refuse still holds.`
+  surfaces = #[
+    `/about/plans/#production-seeds — the public statement of the triad`,
+    `/design/folios/#folio-request — the seed's ask`,
+    `/play/rpg-wednesday/ — the frame's table`,
+    `public/js/modules/cards/seed-card.js — where the anchor would be a template`
+  ][reg=set]
+  risks = `Storyline metaphor leaking into system semantics (the pet must not become a data-spw-* family); streak-as-obligation. Route both through the queue-and-protocol posture, not upfront prohibition.`
+  open = `"Popcorn" is the creator's word and is not expanded here; ask before it names a template. Which group owns the first pet, and does a scene pet outlive its scene?`
+}
+
+^"creator_notes_2026_09_18"{
+  archive = `The laminated folios are an archive of wonder over the past few years; the continuing canon is all original and overlaps no one else's work specifically.`
+  order = `People can send a screenshot of an order and ask for a folio. The order card is the seed card; it copies a seed, downloads a .spw.txt, or screenshots.`
+  spw_script = `A .spw script should be downloadable with a .txt extension or copied to the clipboard — landed on every seed card (download .txt).`
+  card_anatomy = `Card anatomy, Spw integration, and Spw linguistics across components asked for; seed cards now carry slot anatomy (header · meta · body · actions) and each field is an expression atom (op + key). Tiny-expression axis: @collectible_expressions.`
+  toy = `Toys "R" Us is reopening stores; the aspiration is a product someone finds relatable and worth wondering about for a long time. The folio is that product candidate; the cognitive-toy prime (cognitive-toy-2026-09.spw) is the site-side half.`
+  @collectible_expressions: ~"./collectible-expressions-2026-09.spw"
+  @archive_surface: ~"../surfaces/folio-archive.spw"
+}
+
+^"next_session"{
+  1 = `Read this cache and product-lines.spw#folio_editions before touching /design/folios/.`
+  2 = `Confirm the request card renders at /design/folios/#folio-request on pocket and desktop; check copy seed output.`
+  3 = `Draft the series model (one soil bed per series) as a cache extension, then a daily kernel if it crosses into illustration or curriculum.`
+  4 = `If the popcorn streak pet moves, it is a seed-card template first (piece → pet: name · look · scene · streak · relay); demo in the browser before any catalog or attribute change.`
+}

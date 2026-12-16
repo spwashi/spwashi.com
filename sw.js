@@ -8,7 +8,7 @@
  * - Prefer network for HTML, prefer cache for versioned/static assets.
  */
 
-const CACHE_SCHEMA_VERSION = 'v3';
+const CACHE_SCHEMA_VERSION = 'v7';
 const CACHE_NAMESPACE = `spw-${CACHE_SCHEMA_VERSION}`;
 
 const CACHE = {
@@ -17,148 +17,127 @@ const CACHE = {
   assets: `${CACHE_NAMESPACE}-assets`,
 };
 
+const CACHE_LIMITS = {
+  pages: 48,
+  assets: 160,
+};
+
+const CACHE_ROLES = {
+  [CACHE.core]: 'core',
+  [CACHE.pages]: 'pages',
+  [CACHE.assets]: 'assets',
+};
+
 const LEGACY_CACHE_PREFIXES = [
   'spw-core',
   'spw-pages',
   'spw-assets',
   'spw-v',
-  'spw-v2',
 ];
 
 const OFFLINE_URL = '/offline/';
 const FALLBACK_IMAGE_URL = '/public/images/icon-192.png';
+const OFFLINE_FOLIO_THUMB_URL = '/public/images/assets/folios/folio-what-kind-of-guy-counts-to-pie-thumb.webp';
 
+// The week's five opened folio scans (public/data/folio-highres.json) are
+// read at install. Install only reruns when this file's bytes change, so
+// scripts/folio-highres-rotate.mjs rewrites FOLIO_WEEK below, and
+// audit-folio-highres --check fails when it lags the record. The shelf's
+// srcset asks a phone (44vw at DPR 2-3) for the display tier (400-512w), so that
+// tier rides along in avif (the <source type=image/avif> wins wherever it
+// decodes); the thumbs serve DPR-1 screens. Under 200KB for the five.
+const FOLIO_WEEK = '2026-W46';
+const FOLIO_WEEK_RECORD_URL = '/public/data/folio-highres.json';
+const FOLIO_THUMB_BASE = '/public/images/assets/folios/folio-';
+const FOLIO_THUMB_TIERS = ['-thumb.avif', '-thumb.webp', '-display.avif'];
+
+// Kept in sync with PUBLIC_NAV_ITEMS in scripts/template.mjs (the top-level
+// header nav) plus a few high-value content hubs. /now/ is deliberately
+// excluded — its own nav note calls it "current sprint, asks, and live
+// notes"; hard-precaching it would let an install serve a stale snapshot
+// offline as if it were current, which the plan's trust/containment taste
+// note (.agents/plans/archive/pwa-experience/PLAN.md) rules out. It still becomes
+// available offline the ordinary way once visited once, same as any route.
 const CORE_ROUTES = [
   '/',
-  '/about',
-  '/about/website/',
-  '/blog/',
-  '/contact',
-  '/settings/',
-  '/play/',
-  '/play/rpg-wednesday/',
-  '/play/rpg-wednesday/sessions/',
-  '/play/rpg-wednesday/world/',
-  '/play/rpg-wednesday/cast/',
-  '/play/rpg-wednesday/arcs/',
+  '/about/',
   '/topics/',
-  '/topics/architecture/',
+  '/play/',
+  '/design/folios/',
+  '/services/',
+  '/settings/',
+  '/open/',
+  '/blog/',
   '/topics/craft/',
-  '/topics/craft/fragments/',
-  '/topics/craft/svg/',
-  '/topics/craft/files/',
-  '/topics/pedagogy/',
-  '/design/website/',
-  '/design/experiments/css/',
-  '/design/experiments/svg/',
-  '/topics/math/',
-  '/topics/math/topology/',
-  '/topics/math/symmetry/',
-  '/topics/math/combinatorics/',
-  '/topics/math/number-theory/',
-  '/topics/math/field-theory/',
-  '/topics/math/category-theory/',
-  '/topics/math/complexity/',
   '/topics/software/',
-  '/topics/software/renderers/',
-  '/topics/software/geometry/',
-  '/topics/software/lattices/',
-  '/topics/software/schedulers/',
-  '/topics/software/parsers/',
-  '/topics/software/spw/',
-  '/topics/software/spw/operators/frame/',
-  '/topics/software/spw/operators/layer/',
-  '/topics/software/spw/operators/baseline/',
-  '/topics/software/spw/operators/object/',
-  '/topics/software/spw/operators/ref/',
-  '/topics/software/spw/operators/probe/',
-  '/topics/software/spw/operators/action/',
-  '/topics/software/spw/operators/stream/',
-  '/topics/software/spw/operators/merge/',
-  '/topics/software/spw/operators/binding/',
-  '/topics/software/spw/operators/meta/',
-  '/topics/software/spw/operators/normalize/',
-  '/topics/software/spw/operators/pragma/',
-  '/topics/software/spw/operators/surface/',
-  '/tools/',
-  '/tools/profile/',
-  '/tools/character-sheet/',
-  '/tools/midjourney/',
   OFFLINE_URL,
 ];
 
 const CORE_ASSETS = [
   '/manifest.webmanifest',
-
-  '/public/css/style.css',
-  '/public/css/effects/enhancements.css',
-  '/public/css/routes/surfaces/design-experiments.css',
-
+  '/public/css/bundles/core.css',
   '/public/js/site.js',
-  '/public/js/kernel/dom-contracts.js',
-  '/public/js/kernel/dom-render.js',
-  '/public/js/kernel/page-metadata.js',
-  '/public/js/typed/json-feeds.js',
-  '/public/js/typed/media-publishing.js',
-  '/public/js/typed/promo-wonder-cycle.js',
-  '/public/js/typed/feed-utils.js',
-  '/public/js/kernel/site-settings.js',
-  '/public/js/modules/design/experiments.js',
-  '/public/js/interface/palette-resonance.js',
-  '/public/js/modules/math/diagrams.js',
-  '/public/js/semantic/component-semantics.js',
-  '/public/js/interface/contextual-ui.js',
-  '/public/js/interface/semantic-chrome.js',
-  '/public/js/kernel/shared.js',
-  '/public/js/media/image-metaphysics.js',
-  '/public/js/media/svg-filters.js',
-  '/public/js/interface/canvas-accents.js',
-  '/public/js/kernel/bus.js',
-  '/public/js/runtime/interaction-loop.js',
-  '/public/js/runtime/pwa-update-handler.js',
-
+  '/public/images/app-icon.svg',
   '/public/images/apple-touch-icon.png',
   '/public/images/icon-192.png',
   '/public/images/icon-512.png',
   '/public/images/icon-maskable-512.png',
-  '/public/images/routes/about-attention-register-hero.webp',
-  '/public/images/routes/blog-thread-laboratory-hero.webp',
-  '/public/images/routes/blog-thread-laboratory-square.webp',
-  '/public/images/routes/craft-fragment-studio-hero.webp',
-  '/public/images/routes/craft-fragment-studio-square.webp',
-  '/public/images/routes/math-signal-field-square.webp',
-  '/public/images/routes/site-design-resonance-hero.webp',
-  '/public/images/routes/software-parser-weather-square.webp',
-  '/public/images/routes/topics-atlas-register-square.webp',
-  '/public/images/routes/website-field-instrument-hero.webp',
-  '/public/images/routes/website-field-instrument-square.webp',
-  '/public/data/promo-wonder-cycle.json',
+  '/favicon.ico',
+  // The offline page's one folio scan (No. 20, also the home preview), so
+  // a phone with no signal still opens onto art.
+  OFFLINE_FOLIO_THUMB_URL,
+];
+
+// A failed required shell must fail installation and leave the current worker
+// in control. Routes and richer assets are useful offline, but they may warm
+// opportunistically without making an otherwise sound update unusable.
+const REQUIRED_PRECACHE_URLS = [
+  OFFLINE_URL,
+  '/manifest.webmanifest',
+  '/public/css/bundles/core.css',
+  '/public/js/site.js',
+  '/public/images/app-icon.svg',
+  '/public/images/apple-touch-icon.png',
+  '/public/images/icon-192.png',
+  '/public/images/icon-512.png',
+  '/public/images/icon-maskable-512.png',
   '/favicon.ico',
 ];
 
-const PRECACHE_URLS = [...new Set([...CORE_ROUTES, ...CORE_ASSETS])];
+const requiredPrecacheSet = new Set(REQUIRED_PRECACHE_URLS);
+const OPTIONAL_PRECACHE_URLS = [...new Set([...CORE_ROUTES, ...CORE_ASSETS])]
+  .filter((url) => !requiredPrecacheSet.has(url));
+const PRECACHE_URLS = [...REQUIRED_PRECACHE_URLS, ...OPTIONAL_PRECACHE_URLS];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE.core);
 
-      const results = await Promise.allSettled(
-        PRECACHE_URLS.map((url) => precacheUrl(cache, url))
+      await Promise.all(
+        REQUIRED_PRECACHE_URLS.map((url) => precacheUrl(cache, url))
       );
 
-      const failed = results.filter((result) => result.status === 'rejected');
+      const optionalResults = await Promise.allSettled(
+        OPTIONAL_PRECACHE_URLS.map((url) => precacheUrl(cache, url))
+      );
+
+      const folioThumbUrls = await readWeeklyFolioThumbUrls();
+      const folioResults = await Promise.allSettled(
+        folioThumbUrls.map((url) => precacheUrl(cache, url))
+      );
+
+      const failed = [...optionalResults, ...folioResults]
+        .filter((result) => result.status === 'rejected');
       if (failed.length) {
         console.warn(
-          `[SW ${CACHE_SCHEMA_VERSION}] Partial precache failure: ${failed.length}/${PRECACHE_URLS.length}`
+          `[SW ${CACHE_SCHEMA_VERSION}] Optional precache failure: ${failed.length}/${OPTIONAL_PRECACHE_URLS.length + folioThumbUrls.length}`
         );
       } else {
         console.log(`[SW ${CACHE_SCHEMA_VERSION}] Precache complete`);
       }
 
-      await pruneCacheEntries(CACHE.core, PRECACHE_URLS);
-
-      self.skipWaiting();
+      await pruneCacheEntries(CACHE.core, [...PRECACHE_URLS, ...folioThumbUrls]);
     })()
   );
 });
@@ -199,6 +178,11 @@ self.addEventListener('message', (event) => {
     return;
   }
 
+  if (event.data?.type === 'SPW_PWA_STATUS') {
+    event.waitUntil(replyWithPwaStatus(event));
+    return;
+  }
+
   if (event.data?.type === 'SPW_PREFETCH_URLS') {
     const urls = Array.isArray(event.data.urls) ? event.data.urls : [];
     event.waitUntil(prefetchUrls(urls).then((summary) => {
@@ -210,8 +194,48 @@ self.addEventListener('message', (event) => {
   }
 });
 
+const DOCUMENT_SHARE_CACHE = 'spw-document-share';
+const DOCUMENT_SHARE_PENDING = '/share/spw-pending';
+const DOCUMENT_SHARE_LIMIT = 256 * 1024;
+
+function shareRedirect(query) {
+  const url = new URL(`/open/?${query}`, self.location.origin);
+  return Response.redirect(url.href, 303);
+}
+
+async function handleDocumentShare(request) {
+  try {
+    const form = await request.formData();
+    const file = form.get('spw');
+    if (!file || typeof file.text !== 'function' || typeof file.size !== 'number') {
+      return shareRedirect('shared=empty');
+    }
+    const name = file.name || 'shared.spw';
+    const type = String(file.type || '').toLowerCase();
+    const allowed = name.toLowerCase().endsWith('.spw') || type === 'application/x-spw';
+    if (!allowed) return shareRedirect('shared=rejected');
+    if (file.size > DOCUMENT_SHARE_LIMIT) return shareRedirect('shared=large');
+    const cache = await caches.open(DOCUMENT_SHARE_CACHE);
+    await cache.put(DOCUMENT_SHARE_PENDING, new Response(await file.text(), {
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+        'x-spw-name': encodeURIComponent(name),
+      },
+    }));
+    return shareRedirect('shared=1');
+  } catch {
+    return shareRedirect('shared=empty');
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
+  const shareUrl = new URL(request.url);
+
+  if (shareUrl.origin === self.location.origin && shareUrl.pathname === '/share/spw' && request.method === 'POST') {
+    event.respondWith(handleDocumentShare(request));
+    return;
+  }
 
   if (!shouldHandleRequest(request)) return;
 
@@ -299,6 +323,37 @@ function isMediaAssetRequest(request, url) {
    Install / precache
    ========================================================================== */
 
+async function readWeeklyFolioThumbUrls() {
+  try {
+    const response = await fetch(FOLIO_WEEK_RECORD_URL, { cache: 'no-cache' });
+    if (!response.ok) return [];
+    const record = await response.json();
+    const weeks = Array.isArray(record?.weeks) ? record.weeks : [];
+    const latest = weeks[weeks.length - 1];
+    const folios = Array.isArray(latest?.folios) ? latest.folios : [];
+    return folios
+      .map((folio) => String(folio?.slug || ''))
+      .filter((slug) => /^[a-z0-9-]+$/.test(slug))
+      .flatMap((slug) => FOLIO_THUMB_TIERS.map((tier) => `${FOLIO_THUMB_BASE}${slug}${tier}`));
+  } catch (error) {
+    console.warn(`[SW ${CACHE_SCHEMA_VERSION}] Folio week record unreadable`, error);
+    return [];
+  }
+}
+
+// The week's folio files are chosen at install, so the summary counts the
+// folio scans that actually sit in the core cache (the week's files plus the
+// offline page's one) rather than a list the worker forgets on restart.
+async function countWeeklyFolioEntries() {
+  try {
+    const cache = await caches.open(CACHE.core);
+    const keys = await cache.keys();
+    return keys.filter((request) => new URL(request.url).pathname.startsWith(FOLIO_THUMB_BASE)).length;
+  } catch {
+    return 0;
+  }
+}
+
 async function precacheUrl(cache, url) {
   const request = new Request(url, {
     credentials: 'same-origin',
@@ -377,12 +432,16 @@ async function networkFirst(request, cacheName) {
 async function staleWhileRevalidate(event, request, cacheName) {
   const cache = await caches.open(cacheName);
   const cacheKey = normalizeCacheKey(request);
-  const cached = await cache.match(cacheKey);
+  // Install-time images (icons, the weekly folio thumbs) live in the core
+  // cache; read them there too so they show offline and on first open.
+  const cached = (await cache.match(cacheKey))
+    || (await caches.match(cacheKey, { cacheName: CACHE.core }));
 
   const networkPromise = fetch(request)
     .then(async (response) => {
       if (isCacheableResponse(response)) {
         await cache.put(cacheKey, response.clone());
+        await trimRuntimeCache(CACHE.assets);
       }
       return response;
     })
@@ -417,8 +476,29 @@ async function cacheResponse(cacheName, request, response) {
   try {
     const cache = await caches.open(cacheName);
     await cache.put(normalizeCacheKey(request), response);
+    await trimRuntimeCache(cacheName);
   } catch (error) {
     console.warn(`[SW ${CACHE_SCHEMA_VERSION}] Cache put failed`, error);
+  }
+}
+
+async function trimRuntimeCache(cacheName) {
+  const limit = cacheName === CACHE.pages
+    ? CACHE_LIMITS.pages
+    : cacheName === CACHE.assets
+      ? CACHE_LIMITS.assets
+      : 0;
+  if (!limit) return;
+
+  try {
+    const cache = await caches.open(cacheName);
+    const requests = await cache.keys();
+    const overflow = requests.length - limit;
+    if (overflow <= 0) return;
+
+    await Promise.all(requests.slice(0, overflow).map((request) => cache.delete(request)));
+  } catch (error) {
+    console.warn(`[SW ${CACHE_SCHEMA_VERSION}] Cache trim failed`, error);
   }
 }
 
@@ -465,18 +545,7 @@ async function pruneCacheEntries(cacheName, allowlistUrls) {
 
 async function replyWithCacheSummary(event) {
   try {
-    const names = await caches.keys();
-    const managed = names.filter(isManagedCacheName);
-    const entries = [];
-
-    for (const name of managed) {
-      const cache = await caches.open(name);
-      const requests = await cache.keys();
-      entries.push({
-        name,
-        count: requests.length,
-      });
-    }
+    const entries = await collectManagedCacheEntries();
 
     event.source?.postMessage?.({
       type: 'SPW_CACHE_SUMMARY_RESULT',
@@ -491,6 +560,49 @@ async function replyWithCacheSummary(event) {
       caches: [],
     });
   }
+}
+
+async function replyWithPwaStatus(event) {
+  try {
+    event.source?.postMessage?.({
+      type: 'SPW_PWA_STATUS_RESULT',
+      status: {
+        version: CACHE_SCHEMA_VERSION,
+        namespace: CACHE_NAMESPACE,
+        offlineUrl: OFFLINE_URL,
+        fallbackImageUrl: FALLBACK_IMAGE_URL,
+        requiredPrecacheCount: REQUIRED_PRECACHE_URLS.length,
+        optionalPrecacheCount: OPTIONAL_PRECACHE_URLS.length,
+        folioPrecacheCount: await countWeeklyFolioEntries(),
+        cacheLimits: CACHE_LIMITS,
+        caches: await collectManagedCacheEntries(),
+      },
+    });
+  } catch (error) {
+    event.source?.postMessage?.({
+      type: 'SPW_PWA_STATUS_RESULT',
+      error: error?.message || String(error),
+      status: null,
+    });
+  }
+}
+
+async function collectManagedCacheEntries() {
+  const names = await caches.keys();
+  const managed = names.filter(isManagedCacheName);
+  const entries = [];
+
+  for (const name of managed) {
+    const cache = await caches.open(name);
+    const requests = await cache.keys();
+    entries.push({
+      name,
+      role: CACHE_ROLES[name] || 'legacy',
+      count: requests.length,
+    });
+  }
+
+  return entries;
 }
 
 async function prefetchUrls(urls) {
@@ -512,6 +624,7 @@ async function prefetchUrls(urls) {
 
   const cache = await caches.open(CACHE.assets);
   const results = await Promise.allSettled(normalized.map((url) => precacheUrl(cache, url)));
+  await trimRuntimeCache(CACHE.assets);
   return {
     requested: normalized.length,
     cached: results.filter((result) => result.status === 'fulfilled').length,

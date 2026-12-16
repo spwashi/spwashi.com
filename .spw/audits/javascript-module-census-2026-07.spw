@@ -7,9 +7,10 @@
 #>javascript_module_census_2026_07
 #:audit #!javascript #!runtime #!modules
 #:operation #!audit
+#:fixity #!tending
 #:layer #!pragmatics
 
-@module_catalog: ~"../../public/js/runtime/module-catalog.js"
+@module_catalog: ~"../../public/js/runtime/catalog/index.js"
 @module_export_contract: ~"../conventions/module-export-contract.spw"
 @module_export_audit: ~"./module-export-standalone-2026-07.spw"
 @runtime_medium_ecology: ~"../conventions/runtime-medium-ecology.spw"
@@ -19,7 +20,7 @@
 @page_spacing_runtime_synthesis: ~"./page-spacing-runtime-synthesis-2026-07.spw"
 @vocabulary_metaphor_growth_synthesis: ~"./vocabulary-metaphor-growth-synthesis-2026-07.spw"
 @site_js: ~"../../public/js/site.js"
-@module_loader: ~"../../public/js/runtime/module-loader.js"
+@module_loader: ~"../../public/js/runtime/orchestration/loader.js"
 @dom_contracts: ~"../../public/js/kernel/dom-contracts.js"
 
 audit_run: .{
@@ -27,6 +28,7 @@ audit_run: .{
   scope = `95 catalog modules + 198 source files under public/js/ (typed/ excluded from line census)`
   method = `parse module-catalog-{core,feature,region,enhancement}.js load paths; per-mount-file export shape, line count, writeDataset density; HTML selector coverage counts on 149 routes`
   posture = `module-by-module inventory through catalog; support files classified by guild, not treated as orphans`
+  do_not_quote_as_current = `2026-09 kinship + selector-depth: 113 MODULE_DEFS; boot IMMEDIATE is four core mounts, not 43. Open those audits before citing these layer/when counts.`
 }[reg=facet]
 
 ^"catalog_overview"{
@@ -52,13 +54,13 @@ audit_run: .{
 ^"file_guild_totals"{
   claim: `198 files / ~82k lines across six guilds plus site bootstrap.`
   guilds: .{
-    runtime = .{ files = 82 ; lines ≈ 32253 ; role = `catalog defs, loader, enhancement mounts, attention subfolder` }[reg=facet]
-    interface = .{ files = 31 ; lines ≈ 12689 ; role = `satchel, cauldron, haptics, contextual UI, console` }[reg=facet]
-    kernel = .{ files = 23 ; lines ≈ 12057 ; role = `settings, dom-contracts, bus, hydration, shared resolver` }[reg=facet]
-    semantic = .{ files = 28 ; lines ≈ 8491 ; role = `component semantics, operators, pretext, image interaction` }[reg=facet]
-    modules = .{ files = 28 ; lines ≈ 14217 ; role = `route feature packs: blog, rpg, design, cards, services` }[reg=facet]
-    media = .{ files = 4 ; lines ≈ 2314 ; role = `svg-tunability, image-metaphysics, image-store, svg-filters` }[reg=facet]
-    bootstrap = .{ files = 2 ; site_js ≈ 1075 ; compose ≈ 325 ; role = `staged bootstrap + portable compose surface` }[reg=facet]
+    runtime = .{ files = 82 ; lines = `≈ 32253` ; role = `catalog defs, loader, enhancement mounts, attention subfolder` }[reg=facet]
+    interface = .{ files = 31 ; lines = `≈ 12689` ; role = `satchel, cauldron, haptics, contextual UI, console` }[reg=facet]
+    kernel = .{ files = 23 ; lines = `≈ 12057` ; role = `settings, dom-contracts, bus, hydration, shared resolver` }[reg=facet]
+    semantic = .{ files = 28 ; lines = `≈ 8491` ; role = `component semantics, operators, pretext, image interaction` }[reg=facet]
+    modules = .{ files = 28 ; lines = `≈ 14217` ; role = `route feature packs: blog, rpg, design, cards, services` }[reg=facet]
+    media = .{ files = 4 ; lines = `≈ 2314` ; role = `svg-tunability, image-metaphysics, image-store, svg-filters` }[reg=facet]
+    bootstrap = .{ files = 2 ; site_js = `≈ 1075` ; compose = `≈ 325` ; role = `staged bootstrap + portable compose surface` }[reg=facet]
   }[reg=facet]
   support_rule: `Files not listed as catalog load targets are support/infrastructure when imported by a mount, site.js, or route-local import(). Only a small set are truly ad-hoc route scripts.`
 }

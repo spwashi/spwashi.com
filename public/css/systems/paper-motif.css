@@ -1,0 +1,116 @@
+/* ==========================================================================
+   paper-motif.css — first-paint family physics only
+   --------------------------------------------------------------------------
+   Page-family → tangibility / viscosity / coherence / phase. Cards and
+   runtime-states spend these tokens on first paint.
+
+   The papergami *plate* (html::before + image-set URLs) is atmosphere.
+   It idle-loads from effects/paper-motif-plate.css via flourish-pack.
+   Do not put raster or SVG fragment URLs in this file.
+   ========================================================================== */
+
+html {
+  --spw-paper-motif-image: none;
+  --spw-paper-motif-opacity: 0.07;
+  --spw-paper-motif-blend: multiply;
+  --spw-paper-motif-size: min(46vw, 620px);
+}
+
+/* Architecture: built, structural, load-bearing */
+:where(html:has(body[data-spw-page-family="spec"]),
+       html:has(body[data-spw-page-family="runtime-observatory"]),
+       html:has(body[data-spw-page-family="design"]),
+       html:has(body[data-spw-page-family="switchboard"]),
+       html:has(body[data-spw-page-family="observatory"]),
+       html:has(body[data-spw-page-family="coordination"]),
+       html:has(body[data-spw-page-family="policy"]),
+       html:has(body[data-spw-page-family="membership"])) {
+  --spw-tangibility: 0.95;
+  --spw-viscosity: 0.50;
+  --spw-coherence: 0.90;
+  --spw-phase-default: ground;
+}
+
+/* Collage: assembled from fragments */
+:where(html:has(body[data-spw-page-family="atlas"]),
+       html:has(body[data-spw-page-family="register"]),
+       html:has(body[data-spw-page-family="research"]),
+       html:has(body[data-spw-page-family="constellation"]),
+       html:has(body[data-spw-page-family="kernel-atlas"]),
+       html:has(body[data-spw-page-family="kitchen-atlas"]),
+       html:has(body[data-spw-page-family="operator-atlas"]),
+       html:has(body[data-spw-page-family="syntax-atlas"]),
+       html:has(body[data-spw-page-family="folio-archive"]),
+       html:has(body[data-spw-page-family="town-library"]),
+       html:has(body[data-spw-page-family="roadmap"])) {
+  --spw-tangibility: 0.75;
+  --spw-viscosity: 0.35;
+  --spw-coherence: 0.80;
+  --spw-phase-default: lattice;
+}
+
+/* Cubes: discrete, modular, countable */
+:where(html:has(body[data-spw-page-family="toolbench"]),
+       html:has(body[data-spw-page-family="laboratory"]),
+       html:has(body[data-spw-page-family="lab"]),
+       html:has(body[data-spw-page-family="experiment-lab"]),
+       html:has(body[data-spw-page-family="workshop"]),
+       html:has(body[data-spw-page-family="proof-cards"])) {
+  --spw-tangibility: 0.40;
+  --spw-viscosity: 0.15;
+  --spw-coherence: 0.70;
+  --spw-regional-lighting-bias: 1.25;
+  --spw-phase-default: radiant;
+}
+
+/* Botanical: grown, cultivated — includes seasonal */
+:where(html:has(body[data-spw-page-family="recipe-book"]),
+       html:has(body[data-spw-page-family="seasonal"]),
+       html:has(body[data-spw-page-family="curriculum"]),
+       html:has(body[data-spw-page-family="care-interface"]),
+       html:has(body[data-spw-page-family="practice-bed"]),
+       html:has(body[data-spw-page-family="studio"])) {
+  --spw-tangibility: 0.65;
+  --spw-viscosity: 0.60;
+  --spw-coherence: 0.55;
+  --spw-phase-default: plastic;
+}
+
+/* Kinetic: in motion */
+:where(html:has(body[data-spw-page-family="campaign"]),
+       html:has(body[data-spw-page-family="field-guide"]),
+       html:has(body[data-spw-page-family="playfield"]),
+       html:has(body[data-spw-page-family="menu"]),
+       html:has(body[data-spw-page-family="kernel-portrait"]),
+       html:has(body[data-spw-page-family="funding"]),
+       html:has(body[data-spw-page-family="topic"]),
+       html:has(body[data-spw-page-family="topic-hub"]),
+       html:has(body[data-spw-page-family="topic-stub"])) {
+  --spw-tangibility: 0.35;
+  --spw-viscosity: 0.25;
+  --spw-coherence: 0.60;
+  --spw-phase-default: fluid;
+}
+
+/* Cognitive: logic, mapping, ontology */
+:where(html:has(body[data-spw-page-family="memory"]),
+       html:has(body[data-spw-page-family="ontology"]),
+       html:has(body[data-spw-page-family="logic"]),
+       html:has(body[data-spw-page-family="concept"])) {
+  --spw-tangibility: 0.50;
+  --spw-viscosity: 0.40;
+  --spw-coherence: 0.85;
+  --spw-phase-default: membrane;
+}
+
+/* Layout: spatial, interface, grid */
+:where(html:has(body[data-spw-page-family="wireframe"]),
+       html:has(body[data-spw-page-family="interface"]),
+       html:has(body[data-spw-page-family="surface"]),
+       html:has(body[data-spw-page-family="canvas"]),
+       html:has(body[data-spw-page-family="grid"])) {
+  --spw-tangibility: 0.85;
+  --spw-viscosity: 0.45;
+  --spw-coherence: 0.88;
+  --spw-phase-default: ground;
+}

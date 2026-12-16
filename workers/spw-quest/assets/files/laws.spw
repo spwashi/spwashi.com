@@ -1,0 +1,10 @@
+#>kitchen_laws
+#:showcase #!physics
+@perform: ~"./perform.spw"
+
+kitchen = {
+  ^bread{flour, water},
+  ~soup{beans, salt},
+  =spice{cumin, clove},
+  ?stock{bones, time}
+}

@@ -1,0 +1,14 @@
+#>home_folio_wonder_2026_12
+#:cache #!home #!folios #!wonder #!offer
+operation = "align"
+fixity = "tending"
+
+^"offer"{
+  audience = `A reader, player, or collector who wants a physical piece of the studio or a story to develop.`
+  offer = `Ask about an available laminated folio; provisional $8 new, $11 legacy and $14 integrated guides invite a pricing ecology, with the exact piece, availability and shipping confirmed by reply.`
+  proof = `The folio archive shows the actual scanned sheets and gives each an ask action.`
+  resonance = `A drawn mark can become a physical folio, a story in lore.land, and an expression to explore in factshift.center.`
+  extension = `A person can bring a motif or expression to discuss a story-linked piece; custom work is quoted to its scope.`
+  next_action = `/design/folios/#folio-request → contact with the chosen piece or idea.`
+  boundary = `These tier names and guide prices are starting points to test, not settled taxonomy; series and custom scope are discussed. Working prices may change; do not imply every archived original is available or that shipping is included.`
+}[reg=facet]

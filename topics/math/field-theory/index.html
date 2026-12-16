@@ -1,127 +1,50 @@
+<spw-page
+    title="Spwashi • Field Theory: Arithmetic Habitats"
+    description="Intuition-first notes on fields, prime fields, inverses, and extensions, with bridges to number theory and structure-preserving maps."
+    canonical="https://spwashi.com/topics/math/field-theory/"
+    og_title="Spwashi • Field Theory: Arithmetic Habitats"
+    og_description="Intuition-first notes on fields, prime fields, inverses, and extensions, with bridges to number theory and structure-preserving maps."
+    og_image="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"
+    og_image_alt="Field theory route on Spwashi with prime fields and extension diagrams."
+    keywords="field theory, prime fields, finite fields, inverses, extensions, algebra, number theory"
+    breadcrumb_label="Field Theory: Arithmetic Habitats"
+    header_current="Field Theory: Arithmetic Habitats"
+    header_current_href="/topics/math/field-theory/"
+    header_indicator="topics"
+    surface="topics"
+    page_family="field-guide"
+    page_role="field-theory-register"
+    page_modes="reading inspect compare build"
+    wonder="inverse extension arithmetic"
+    route_family="editorial math field-guide"
+    features="operators navigator console"
+    related_routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/"
+    next_href="/topics/math/number-theory/#modular-clock"
+    next_label="Pivot to the modular clock"
+    stylesheet_mode="scoped"
+></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#1a9999"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    <meta name="apple-mobile-web-app-title" content="Spwashi"/>
-    <title>Spwashi • Field Theory: Arithmetic Habitats</title>
-    <meta name="description" content="Intuition-first notes on fields, prime fields, inverses, and extensions, with bridges to number theory and structure-preserving maps.">
-    <link rel="stylesheet" href="/public/css/style.css">
-    <script type="module" src="/public/js/site.js"></script>
-    <link rel="canonical" href="https://spwashi.com/topics/math/field-theory/">
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Spwashi"/>
-    <meta property="og:title" content="Spwashi • Field Theory: Arithmetic Habitats"/>
-    <meta property="og:description" content="Intuition-first notes on fields, prime fields, inverses, and extensions, with bridges to number theory and structure-preserving maps."/>
-    <meta property="og:url" content="https://spwashi.com/topics/math/field-theory/"/>
-    <meta property="og:image" content="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"/>
-    <meta property="og:image:alt" content="Field theory route on Spwashi with prime fields and extension diagrams."/>
-    <meta property="og:image:width" content="1200"/>
-    <meta property="og:image:height" content="630"/>
-    <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Spwashi • Field Theory: Arithmetic Habitats"/>
-    <meta name="twitter:description" content="Intuition-first notes on fields, prime fields, inverses, and extensions, with bridges to number theory and structure-preserving maps."/>
-    <meta name="twitter:image" content="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"/>
-    <meta name="twitter:image:alt" content="Field theory route on Spwashi with prime fields and extension diagrams."/>
-    <meta name="keywords" content="field theory, prime fields, finite fields, inverses, extensions, algebra, number theory">
-    <script type="application/ld+json" data-spw-generated="page">
-        {
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                "name": "Spwashi • Field Theory: Arithmetic Habitats",
-                "description": "Intuition-first notes on fields, prime fields, inverses, and extensions, with bridges to number theory and structure-preserving maps.",
-                "url": "https://spwashi.com/topics/math/field-theory/",
-                "isPartOf": {
-                        "@type": "WebSite",
-                        "name": "Spwashi",
-                        "url": "https://spwashi.com/"
-                },
-                "about": [
-                        "field theory",
-                        "prime fields",
-                        "finite fields",
-                        "inverses",
-                        "extensions",
-                        "algebra"
-                ],
-                "additionalProperty": [
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwSurface",
-                                "value": "topics"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageFamily",
-                                "value": "field-guide"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwPageRole",
-                                "value": "field-theory-register"
-                        },
-                        {
-                                "@type": "PropertyValue",
-                                "name": "spwWonder",
-                                "value": "inverse extension arithmetic"
-                        }
-                ]
-        }
-    </script>
-    <script type="application/ld+json" data-spw-generated="breadcrumbs">
-        {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                        {
-                                "@type": "ListItem",
-                                "position": 1,
-                                "name": "Home",
-                                "item": "https://spwashi.com/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 2,
-                                "name": "Topics",
-                                "item": "https://spwashi.com/topics/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 3,
-                                "name": "Math",
-                                "item": "https://spwashi.com/topics/math/"
-                        },
-                        {
-                                "@type": "ListItem",
-                                "position": 4,
-                                "name": "Field Theory",
-                                "item": "https://spwashi.com/topics/math/field-theory/"
-                        }
-                ]
-        }
-    </script>
+    <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_field_theory" data-spw-page-role="field-theory-register" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_field_theory" data-spw-page-role="field-theory-register" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
-        current="Field Theory"
-        current_href="/topics/math/field-theory/"
+        current="Topics"
+        current_href="/topics/"
         indicator="inverse"
         seed="page_topics_topics_math_field_theory__site_header"
         related_routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/"
         context_relevance="field theory prime fields finite fields inverses extensions algebra"
-        nav_items="Home:/|About:/about|Topics:/topics/|Math:/topics/math/|Field Theory:/topics/math/field-theory/|Software:/topics/software/|Play:/play/"
     ></spw-site-header>
     <main data-spw-kind="surface" data-spw-role="reference" data-spw-context="analysis" data-spw-seed="page_topics_topics_math_field_theory__main_surface" data-spw-wonder="inverse extension arithmetic" id="main-content" tabindex="-1" aria-labelledby="field-theory-title">
         <article>
-            <section class="site-frame site-hero site-hero--split-figure" id="field-theory-hero" data-spw-image-hero="true" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="high" data-spw-consequence="framing" data-spw-promptability="latent" data-spw-collectability="some" data-spw-seed="page_topics_topics_math_field_theory__hero" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
+            <section class="spw-frame" data-spw-region-role="entry-spine" data-spw-anatomy="hero-split" id="field-theory-hero" data-spw-image-hero="true" data-spw-role="orientation" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="orient" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="high" data-spw-consequence="framing" data-spw-promptability="latent" data-spw-collectability="some" data-spw-semantic-expression="#&gt;arithmetic_habitats{ prime, rational }&lt;field&gt;" data-spw-seed="page_topics_topics_math_field_theory__hero" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/" data-spw-region-purpose="public-spine">
                 <div class="frame-topline" data-spw-slot="header">
-                    <a class="frame-sigil" href="#field-theory-hero">#&gt;arithmetic_habitats</a>
+                    <a class="frame-sigil" href="#field-theory-hero" data-spw-operator="frame">#&gt;arithmetic_habitats</a>
                     <div class="spec-strip">
                         <span class="spec-pill">inverses</span>
                         <span class="spec-pill">prime fields</span>
@@ -131,18 +54,19 @@
                 <div class="topic-hero-copy" data-spw-slot="body">
                         <p class="spec-kicker">Math / Pure Structure</p>
                         <h1 id="field-theory-title">Field theory studies arithmetic habitats where division behaves cleanly.</h1>
-                        <p>The first intuitive move in field theory is to stop hearing “field” as an empty abstraction and start hearing it as an environment. In a field, addition and multiplication interact coherently, subtraction is always available, and every nonzero element has a multiplicative inverse. Once that habitat is stable, you can ask how fields grow, nest, and preserve structure. The quickest neighboring routes are the <a href="/topics/math/number-theory/#modular-clock">number-theory clock</a> and <a href="/topics/math/category-theory/#category-insight">category insight</a>.</p>
+                        <p data-spw-copy-unit="math.field_theory.lede" data-spw-textual-role="lede" data-spw-semantic-expression="?field[prime]{ nonzero &lt;&gt; inverse }&lt;extension&gt;">The first intuitive move in field theory is to stop hearing “field” as an empty abstraction and start hearing it as an environment. In a <span class="spw-living-term" data-spw-living-term data-spw-concept="algebraic-field" title="A number habitat where addition, subtraction, multiplication, and division by any nonzero element stay closed.">field</span>, addition and multiplication interact coherently, subtraction is always available, and every nonzero element has a multiplicative <span class="spw-living-term" data-spw-living-term data-spw-concept="inverse" title="A paired element that undoes an operation and returns you to identity.">inverse</span>. Once that habitat is stable, you can ask how <span class="spw-living-term" data-spw-living-term data-spw-concept="field-extension" title="A larger field built by adjoining a new element while preserving the smaller field inside it.">extensions</span> grow, nest, and preserve structure. The quickest neighboring routes are the <a href="/topics/math/number-theory/#modular-clock">number-theory clock</a> and <a href="/topics/math/category-theory/#category-insight">category insight</a>.</p>
+                        <p data-spw-textual-role="note">Topic seed: <code data-spw-cauldron-candidate="true" data-spw-semantic-expression="?field[prime]{ nonzero &lt;&gt; inverse }&lt;extension&gt;">?field[prime]{ nonzero &lt;&gt; inverse }&lt;extension&gt;</code> · <a href="https://spw.quest/pivot?line=%3Ffield%5Bprime%5D%7B%20nonzero%20%3C%3E%20inverse%20%7D%3Cextension%3E">Pivot on spw.quest ↗</a> · <a href="https://factshift.center/?spw=%3Ffield%5Bprime%5D%7B%20nonzero%20%3C%3E%20inverse%20%7D%3Cextension%3E">Map on factshift.center ↗</a> · <a href="/tools/spw-parser/?spw_source=%3Ffield%5Bprime%5D%7B+nonzero+%3C%3E+inverse+%7D%3Cextension%3E&amp;spw_source_name=field-theory.spw#literal-parser">Inspect in parser</a></p>
                         <nav class="frame-operators" aria-label="Field theory routes">
-                            <a class="operator-chip" href="#field-theory-intuition">intuition first</a>
-                            <a class="operator-chip" href="#prime-fields">prime fields</a>
-                            <a class="operator-chip" href="#field-extensions">field extensions</a>
-                            <a class="operator-chip" href="/topics/math/number-theory/#modular-clock">number theory clock</a>
-                            <a class="operator-chip" href="/topics/math/category-theory/#category-insight">category insight</a>
-                            <a class="operator-chip" href="/topics/software/geometry/">geometry</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#field-theory-intuition" data-spw-operator="frame" data-spw-action="address">#&gt;intuition_first</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#prime-fields" data-spw-operator="frame" data-spw-action="address">#&gt;prime_fields</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#field-extensions" data-spw-operator="frame" data-spw-action="address">#&gt;field_extensions</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/math/number-theory/#modular-clock" data-spw-operator="potential" data-spw-action="explore">~number_theory_clock</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/math/category-theory/#category-insight" data-spw-operator="potential" data-spw-action="explore">~category_insight</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/geometry/" data-spw-operator="potential" data-spw-action="explore">~geometry</a>
                         </nav>
                 </div>
                 <figure class="image-study topic-photo-card" data-spw-slot="figure" data-spw-image-prominence="hero" data-spw-image-shape="square" data-spw-accent="crystal" data-spw-accent-palette="warm" data-spw-realization="realized" data-spw-substrate="object">
-                    <img src="/public/images/assets/compression-crystals.png" alt="A crystal-like study of clustered facets and luminous planes suggesting stable arithmetic habitats and clean inverse structure." width="1024" height="1024">
+                    <img src="/public/images/assets/compression-crystals.png" alt="A crystal-like study of clustered facets and luminous planes suggesting stable arithmetic habitats and clean inverse structure." width="1024" height="1024" decoding="async">
                     <figcaption>
                         <strong>Inverse habitat</strong>
                         <span>Facets locking into a stable environment, with the short route back to <a href="#prime-fields">prime fields</a> and the earlier <a href="/topics/math/number-theory/#modular-clock">number-theory clock</a>.</span>
@@ -160,13 +84,13 @@
                 </ul>
             </nav>
 
-            <section class="site-frame" id="field-theory-intuition" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_field_theory__intuition" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#field-theory-intuition">.intuition_first</a>
+            <section class="spw-frame" id="field-theory-intuition" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="read" data-spw-liminality="threshold" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_field_theory__intuition" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#field-theory-intuition" data-spw-operator="ground">.intuition_first</a>
                     <h2>Intuition First</h2>
                 </header>
-                <p class="frame-note">The rationals are a familiar field. You can add, subtract, multiply, and divide by any nonzero rational and stay inside the same habitat. The integers are not a field because division leaks outside the system. This contrast is the simplest way to feel why field theory cares so much about inverses, and it sets up the <a href="#prime-fields">prime-field comparison</a> below.</p>
-                <p class="frame-note">Finite fields arrive through number theory. Arithmetic modulo a prime p behaves cleanly because every nonzero residue has a multiplicative inverse. Modulo a composite number, that clean behavior can fail. That is why prime moduli are a recurring threshold, and the <a href="/topics/math/number-theory/#modular-clock">modular clock</a> makes that threshold easier to see before the formal language arrives.</p>
+                <p data-spw-textual-role="note">The rationals are a familiar field. You can add, subtract, multiply, and divide by any nonzero rational and stay inside the same habitat. The integers are not a field because division leaks outside the system. This contrast is the simplest way to feel why field theory cares so much about inverses, and it sets up the <a href="#prime-fields">prime-field comparison</a> below.</p>
+                <p data-spw-textual-role="note">Finite fields arrive through number theory. Arithmetic modulo a prime p behaves cleanly because every nonzero residue has a multiplicative inverse. Modulo a composite number, that clean behavior can fail. That is why prime moduli are a recurring threshold, and the <a href="/topics/math/number-theory/#modular-clock">modular clock</a> makes that threshold easier to see before the formal language arrives.</p>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
                         <h3>Field feeling</h3>
@@ -186,12 +110,12 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="prime-fields" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_field_theory__prime_fields" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#prime-fields">^"prime_fields"{</a>
+            <section class="spw-frame" id="prime-fields" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="read" data-spw-liminality="deep" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_field_theory__prime_fields" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#prime-fields" data-spw-operator="integration">^"prime_fields"{</a>
                     <h2>Prime Fields</h2>
                 </header>
-                <p class="frame-note">A quick visual way to compare modular systems is to ask whether every nonzero residue can be paired with an inverse. Prime moduli say yes. Composite moduli can fail because zero divisors get in the way. Read the picture by asking what arithmetic remains legal, what breaks, and why prime structure keeps the habitat cleaner. This is the short bridge back to <a href="/topics/math/number-theory/#modular-clock">number theory</a> and forward to <a href="/topics/math/category-theory/#category-insight">structure-preserving maps</a>.</p>
+                <p data-spw-textual-role="note">A quick visual way to compare modular systems is to ask whether every nonzero residue can be paired with an inverse. Prime moduli say yes. Composite moduli can fail because zero divisors get in the way. Read the picture by asking what arithmetic remains legal, what breaks, and why prime structure keeps the habitat cleaner. This is the short bridge back to <a href="/topics/math/number-theory/#modular-clock">number theory</a> and forward to <a href="/topics/math/category-theory/#category-insight">structure-preserving maps</a>.</p>
                 <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
                     <svg viewBox="0 0 720 320" role="img" aria-labelledby="prime-fields-title prime-fields-desc">
                         <title id="prime-fields-title">Prime fields versus composite modulus</title>
@@ -219,7 +143,7 @@
                         <text x="360" y="232" text-anchor="middle" fill="var(--ink-soft)" font-size="14">prime modulus → field</text>
                         <text x="586" y="232" text-anchor="middle" fill="var(--ink-soft)" font-size="14">composite modulus → not a field</text>
                     </svg>
-                    <figcaption class="frame-note">This is the shortest bridge from number theory into field theory: prime moduli produce a clean arithmetic habitat, while composite moduli can break the inverse structure. The diagram is really classifying which modular worlds support dependable division.</figcaption>
+                    <figcaption data-spw-textual-role="note">This is the shortest bridge from number theory into field theory: prime moduli produce a clean arithmetic habitat, while composite moduli can break the inverse structure. The diagram is really classifying which modular worlds support dependable division.</figcaption>
                 </figure>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
@@ -245,12 +169,12 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="field-extensions" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_field_theory__extensions" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#field-extensions">~"field_extensions"</a>
+            <section class="spw-frame" id="field-extensions" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="read" data-spw-liminality="deep" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_field_theory__extensions" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#field-extensions" data-spw-operator="potential">~"field_extensions"</a>
                     <h2>Field Extensions</h2>
                 </header>
-                <p class="frame-note">Extensions are what happen when the current field is too small for the arithmetic you want to do. Adjoining a new element changes the habitat while preserving a disciplined relationship to the smaller field inside it. That preserved relationship is why this section sits so naturally next to <a href="/topics/math/category-theory/#category-insight">category theory</a> and even the <a href="/topics/software/parsers/#parser-map">parser story about normalization</a>.</p>
+                <p data-spw-textual-role="note">Extensions are what happen when the current field is too small for the arithmetic you want to do. Adjoining a new element changes the habitat while preserving a disciplined relationship to the smaller field inside it. That preserved relationship is why this section sits so naturally next to <a href="/topics/math/category-theory/#category-insight">category theory</a> and even the <a href="/topics/software/parsers/#parser-map">parser story about normalization</a>.</p>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
                         <h3>From Q to Q(√2)</h3>
@@ -270,30 +194,31 @@
                 </div>
             </section>
 
-            <section class="site-frame" id="field-theory-neighbors" data-spw-role="directory" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="navigate" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="entry" data-spw-promptability="ambient" data-spw-collectability="index" data-spw-seed="page_topics_topics_math_field_theory__neighbors" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#field-theory-neighbors">&amp;["neighbor_routes"]</a>
-                    <h2>Neighbor Routes</h2>
+            <section class="spw-frame" id="field-theory-neighbors" data-spw-role="directory" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-affordance="navigate" data-spw-liminality="projected" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="entry" data-spw-promptability="ambient" data-spw-collectability="index" data-spw-seed="page_topics_topics_math_field_theory__neighbors" data-spw-context-relevance="field theory prime fields finite fields inverses extensions algebra" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#field-theory-neighbors" data-spw-operator="subject">&amp;["neighbor_routes"]</a>
+                    <h2>Connections &amp; Slot Pivots</h2>
                 </header>
+                <p data-spw-textual-role="note">Hold the field-theory seed into the Spw register to compare it against another topic, or pivot one slot of <code>?field[prime]{ nonzero &lt;&gt; inverse }&lt;extension&gt;</code> below.</p>
                 <div class="topic-reference-grid">
                     <article class="topic-reference-card">
-                        <h3>Number Theory</h3>
-                        <p>Number theory provides the cleanest entry to finite fields through modular arithmetic and prime residues.</p>
+                        <h3>Number Theory · pivot <code>[prime]</code> → <code>[modulus]</code></h3>
+                        <p>Number theory provides the cleanest entry to finite fields by contrasting prime moduli with composite zero divisors.</p>
                         <a href="/topics/math/number-theory/#modular-clock">route: Number theory clock</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Category Theory</h3>
-                        <p>Once fields are stable objects, structure-preserving maps and extensions start sounding category-theoretic almost immediately.</p>
+                        <h3>Category Theory · pivot <code>&lt;extension&gt;</code> → <code>&lt;morphism&gt;</code></h3>
+                        <p>Once fields are stable objects, structure-preserving maps and extensions become category-theoretic immediately.</p>
                         <a href="/topics/math/category-theory/#commuting-square">route: Commuting square</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Complexity</h3>
-                        <p>Algebraic structure may simplify a problem or move it into a richer habitat, but complexity keeps asking what that move costs.</p>
+                        <h3>Complexity · pivot <code>{ nonzero &lt;&gt; inverse }</code> → <code>{ step; budget }</code></h3>
+                        <p>Algebraic structure can simplify a problem or enlarge its habitat, while complexity keeps asking what that move costs.</p>
                         <a href="/topics/math/complexity/#complexity-intuition">route: Complexity intuition</a>
                     </article>
                     <article class="topic-reference-card">
-                        <h3>Geometry</h3>
-                        <p>Coordinate systems, transformations, and many geometric formalisms lean on the arithmetic habitats that fields provide.</p>
+                        <h3>Geometry · pivot <code>{extension}</code> → <code>{coordinate}</code></h3>
+                        <p>Coordinate systems, transformations, and geometric formalisms lean directly on the arithmetic habitats fields provide.</p>
                         <a href="/topics/software/geometry/">route: Geometry</a>
                     </article>
                 </div>

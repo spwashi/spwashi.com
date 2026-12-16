@@ -1,6 +1,37 @@
 # Plan: spellcraft-authoring
 
+**Status 2026-11-06.** Landed: the decompose verb and the `data-spw-cauldron-state` bundle in `semantic/cauldron/contract.js` (`bd0d7951`, 2026-07-03), saved trails that survive clearing the current one (`7b5f0a63`), and the phase-attribute fold: the dominant resonance now rides html's bundle as `element:<plane>` (`interface/cauldron/resonance.js`), `palette-depth.css` reads `html[data-spw-cauldron-state~="element:…"]` at the same specificity, `dom-sync-hub.js` no longer lists the old name (its observer watches `body`, so the entry never fired), and `/design/runtime/` names the bundle. On 2026-11-06 the creator asked for operators in place of the cauldron's verbs, a magic that feels like magic, and the expression as a component; the chip now writes the live expression (`f0f19ef3`), and the next slice is the expression as a component (see "Operators, not verbs; magic, not cooking"). What is still owed of Phase 1:
+- 27 distinct kebab `data-spw-cauldron-*` names remain in `public/js`, `public/css` and the partials (28 before the fold), against a target of about 4.
+- No SPELL_CONTRACT exists.
+- `effects/electromagnetic-container.css:316-317` match `html[data-spw-cauldron-state="primed"]` and `="mixing"` exactly; the bundle always carries several tokens, so those two arms have never matched. Reviving them as `~="phase:primed"` would turn on a content wash while something is held, which is a sensation call.
+
+Next slice: the next G1 axis into the bundle, by the same method (writer through `applyCauldronState`, CSS readers in the same patch, the bundle's token readers checked for exact matches). The decompose browser demo, a creator walk through hold-prime, decompose and re-mix, waits on the creator's walk at `/design/experiments/spellcraft/#bench-decompose`. It is the Phase 2 promotion gate, owed since 2026-07-03. Phases 3–4 stay sensation-gated.
+
+**Review sitting:** [ui-review-sitting-2026-10](../../../.spw/caches/ui-review-sitting-2026-10.spw) — ungated.spell_fold, design.spell_decompose, seams.cauldron, seams.breadcrumbs.
+
+Breadcrumbs, 2026-10-25: the sitting's `seams.breadcrumbs` proposes that the spell trail stays here and the rail's route path stays in [chrome-navigation-wonder](../chrome-navigation-wonder/PLAN.md), and that both read the one anatomy reader `.spw/caches/craft-shelves-2026-10.spw` primes. The breadcrumbs wonder stays open.
+
+**Related:** [operator-semantics-refinement](../archive/operator-semantics-refinement/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) · [visual-capture-ecology](../archive/visual-capture-ecology/PLAN.md). **Absorbed 2026-10-06:** [cognitive-navigation](../archive/cognitive-navigation/PLAN.md) · [discovery-powerups](../archive/discovery-powerups/PLAN.md) · [spell-cauldron-lifecycle-memory-gardening](../archive/spell-cauldron-lifecycle-memory-gardening/PLAN.md) · [spell-cognition-familiarity](../archive/spell-cognition-familiarity/PLAN.md) · [spellbook-utility](../archive/spellbook-utility/PLAN.md).
+
 Reorganize the spell and cauldron concepts around authorship: writing and editing spells, and selecting and styling elements, concepts, and artifacts. Consolidates five prior tracks into one owner model, applies the Stagecraft glossary and the G1/G2 attribute grammar (per Spwashi, 2026-07-03), and treats every authoring surface as simultaneously a live-performance and screenshot-interpretation surface.
+
+## Operators, not verbs; magic, not cooking — 2026-11-06
+
+The creator: the cauldron verbs are not clear and should rather be operators; the metaphor should move away from its earlier semantics; operating the cauldron should feel more like magic; and the Spw expression it shows should behave like a component. On material: spells written on washi tape, with origami or pop-up work for depth; Grok Imagine can animate the scans, and Midjourney can interpret the materials into a more imaginative frame.
+
+Where it stands:
+
+- The panel already writes the cauldron's state as one live expression whose prefix is the state: `.cauldron{}` nothing held, `~cauldron{a}` one held, `*cauldron{a, b}` ready from two, `^cauldron{…}` mixed (`interface/cauldron/live-expression.js`, since 2026-10-06; held expressions whole and comma-joined since 2026-11-28).
+- Landed 2026-11-06: the floating chip writes that same expression and lost its four verbs (gather, prime, compose, cast), retired first in `.spw/conventions/word-sets.spw#cauldron_progress`. Its accessible name says the state in words. `chipPhase` and `chipCount` left the contract with their last writer, two fewer cauldron attribute names.
+- Still verbs: the status lines ("Hold one more to make a mix"), and the nine action buttons in `_partials/site-footer.html` (Mix, then the tend, keep and sweep groups), whose labels pair a glyph with a cooking or garden word ("! Mix fragments", "~ Nourish", "^ Save trail").
+
+Proposed next, ending at a browser demo:
+
+1. **The expression is the component.** `^cauldron[lens]{parts}<projection>`, each slot operable, after the 2026-10-06 sketch: the prefix is the next operation, and tapping it performs it; each part is a held word, and tapping it opens its tape card or returns to where it was held; the braces are the vessel, opened or cleared; `<projection>` is where a spell goes (copied, kept, shared). Captions in words appear on focus and hover (hyperanatomy), so the operators teach themselves. The nine buttons fold into the slots.
+2. **Operators only.** The 2026-10-06 handles were `!precipitate ~copy #>keep .clear`; the chemistry word goes with the cooking ones, and the handles are the operators themselves. Which operator performs which move is the creator's (`index.spw#wonder_spellcraft_operator_moves`), from the table in `public/js/kernel/operator-detection.js`.
+3. **Magic as a felt transition.** An operation shows as its prefix becoming the next one, the held parts settling into the braces, and a cast arriving as tape. Motion respects reduced motion and capture mode, and the feel is the creator's to judge live.
+4. **The creator's material.** Spells handwritten on washi tape and folded or popped up become scans with sidecars like every other hand-made piece. A Grok Imagine animation of a scan can carry a cast, and a Midjourney interpretation can frame the vessel, each through the image plan's intake rule (one image, with sidecar and registry, in one placement). Until those scans exist, nothing new is drawn in their place.
+5. **Ground-up Spw-native cauldron pass (sequenced 2026-11-27, after the route/CMS/lens refactor).** Per [spw-cms-mirrors-cauldron-2026-11](../../../.spw/caches/spw-cms-mirrors-cauldron-2026-11.spw#cauldron_ground_up_redesign), follow the CMS/copy/lens refactor with a clean-sheet Spw-native cauldron prototype where the cauldron is literally one operable 4-slot expression register (`op cauldron[lens]{term_1, term_2 ~> term_3}<projection>`): prefix operator cycles phase/cast, `[lens]` mirrors the active page lens, body separators (`, ; ~> .`) replace the colliding 9-button garden/cooking verb bank, `<projection>` routes to `<copy|parser|quest|canvas|theater>`, and saved lines replace cassette-tape skeuomorphs (`decompose = parse`, `mix = serialize`).
 
 ## Public Goal
 
@@ -8,10 +39,20 @@ A visitor (or Spwashi on camera) can *write* a spell, not merely accumulate one:
 
 ## Current State (read 2026-07-03)
 
-- `runtime/spells.js` (864 lines): spells are serialized navigation paths over grounded tokens; actions cast/checkpoint/reset; no edit, no selection verb, no styling verb.
-- `interface/cauldron/` (contract.js, storage.js, trace.js, resonance.js, undo.js, chrome.js, helpers.js): real bones - `CAULDRON_CONTRACT` centralizes phases (`empty -> primed -> mixing -> spell-ready`), ingredient lifecycle (`gathering -> resonant -> mature -> decayed`), eight actions, max six ingredients, garden pruning. Composes "extension drafts," not reopenable spells.
+### Resumable trail alignment — 2026-09-16
+
+- Public goal: a first-time reader can save a navigation trail, clear the current one, and still restore or reopen the save in the cauldron.
+- Operation `align`, fixity `tending`; focus is the return loop. Evidence is in `index.spw#return_loop_audit_2026_09_16`.
+- Owners: `runtime/memory/spells.js`, the spell block in `handles/operators/spell-breadcrumbs.css`, and the existing Settings spell-board introduction.
+- Keep useful actions ahead of optional notation; use canonical chips and existing reading tokens. Preserve controls on unchanged refreshes; batch event bursts and react only to dock breakpoint crossings.
+- Boundaries: no new operators, storage schema, runtime dependencies, or autonomous spell execution.
+- Verify save → clear → restore → reopen, unchanged control identity, event batching/cleanup, pocket containment, `audit:module-selectors`, `visual:checks`, and `check:local`.
+
+- `runtime/memory/spells.js` (864 lines): spells are serialized navigation paths over grounded tokens; actions cast/checkpoint/reset; no edit, no selection verb, no styling verb.
+- `semantic/cauldron/` (contract.js, storage.js, helpers.js) and `interface/cauldron/` (trace.js, resonance.js, undo.js, chrome.js): real bones - `CAULDRON_CONTRACT` centralizes phases (`empty -> primed -> mixing -> spell-ready`), ingredient lifecycle (`gathering -> resonant -> mature -> decayed`), eight actions, max six ingredients, garden pruning. Composes "extension drafts," not reopenable spells.
 - `components/cauldron.css` (332 lines) + `handles/operators/spell-breadcrumbs.css` (869-line chapter).
 - Attribute families: `data-spw-cauldron-*` 26 names (19 JS-written), `data-spw-spell-*` 9, `data-spw-ingredient-*` 4.
+- Note 2026-10-25: the line counts above are the 07-03 reading. `wc -l` now gives `spells.js` 976 (was 864), `cauldron.css` 1267 (was 332) and `spell-breadcrumbs.css` 894 (was 869).
 
 ## The Model
 
@@ -27,7 +68,7 @@ Styling authority: spells style through the sanctioned channels only - `-intent`
 - Vocabulary: cauldron dock and spellbook are **tier** citizens (floating above content); the expanded editing surface is an **overlay**; the phase indicator is a **rail**. No new structural words; `spell/cauldron/ingredient` are domain words, not strata words.
 - G2 role enum: the ~12 role-flavored cauldron names (`-panel`, `-panel-toggle`, `-remove`, `-mirror`, `-phase-rail`, `-candidate`, `-cue`, `-action`, ...) fold into `data-spw-cauldron="host|panel|toggle|remove|mirror|phase-rail|candidate|cue"` plus `data-spw-cauldron-action="mix|plant|nourish|prune|vision|clear|undo|re-gather|decompose"`.
 - G1 axis bundle: the state/axis names (`-phase`, `-garden-phase`, `-resonance`, `-count`, `-collected`, `-visibility`, `-discoverability`, `-output-state`, ...) fold into `data-spw-cauldron-state="phase:mixing garden:tending resonance:2 count:4"`.
-- Target: cauldron 26 -> ~4 names, spell 9 -> ~3, ingredient 4 -> 1. `interface/cauldron/contract.js` is the single refit point for writers; CSS readers migrate in the same patch (family is 73% JS-written - cheap per the census cost model).
+- Target: cauldron 26 -> ~4 names, spell 9 -> ~3, ingredient 4 -> 1. Recount 2026-10-10: cauldron 33, rising rather than falling. `semantic/cauldron/contract.js` is the single refit point for writers; CSS readers migrate in the same patch (family is 73% JS-written - cheap per the census cost model).
 
 ## Performance And Capture Constraints (Spwashi, 2026-07-03)
 
@@ -53,7 +94,7 @@ This plan supersedes as owner (each keeps its file with a merged-into note; idea
 
 ## Validation
 
-- Attribute census before/after (26+9+4 -> ~8) with no orphaned CSS readers (`rg` per family).
+- Attribute census before/after (26+9+4 -> ~8) with no orphaned CSS readers (`rg` per family). For the cauldron count, take `data-spw-cauldron-*` from `public/`, `_partials/` and `scripts/` (bundles excluded) plus camelCase `spwCauldron*` dataset writes.
 - A spell written, cast, edited, and re-cast in one take on a phone-width viewport (the TikTok test).
 - A screenshot of a serialized spell interpreted by Grok Imagine yields the spell's intent (the capture test).
 - No-JS: spell surfaces degrade to readable prose traces; nothing sole-source hides behind the overlay.
@@ -66,19 +107,19 @@ This plan supersedes as owner (each keeps its file with a merged-into note; idea
 
 ## Implementation Note - 2026-07-03 Phase 1 + 2 Landed
 
-- `interface/cauldron/contract.js` now names every live cauldron attribute (23 documented), owns the G1 state-bundle grammar (`composeCauldronState` / `readCauldronState` / `applyCauldronState`, axes: phase, count, garden, resonance, collected, discoverability), documents the top-down/bottom-up selectability principle, and registers the `decompose` action + `spell:decomposed` event.
-- Consolidated the quadruplicated vessel state: `data-spw-cauldron-phase`, `-count`, `-force-count`, and host/preview `data-spw-ingredient-count` all retired into `data-spw-cauldron-state="phase:x count:n"`. Writers migrated: composition.js (root, hosts, mirrors), cauldron/chrome.js (chip, rail), site-settings-engine.js (kernel-side literal with contract pointer), module-catalog.js manifest. Reader migrated: observation-beats.js via `readCauldronState`.
+- `semantic/cauldron/contract.js` now names every live cauldron attribute (23 documented), owns the G1 state-bundle grammar (`composeCauldronState` / `readCauldronState` / `applyCauldronState`, axes: phase, count, garden, resonance, collected, discoverability), documents the top-down/bottom-up selectability principle, and registers the `decompose` action + `spell:decomposed` event.
+- Consolidated the quadruplicated vessel state: `data-spw-cauldron-phase`, `-count`, `-force-count`, and host/preview `data-spw-ingredient-count` all retired into `data-spw-cauldron-state="phase:x count:n"`. Writers migrated: composition.js (root, hosts, mirrors), cauldron/chrome.js (chip, rail), site-settings-engine.js (kernel-side literal with contract pointer), module-catalog.js manifest. Reader migrated: observation-beats.js via `readCauldronState`. Correction 2026-10-10: `data-spw-cauldron-phase` was not fully retired. `interface/cauldron/resonance.js:102` writes it on the root for the dominant resonance, and `runtime/orchestration/dom-sync-hub.js:71` still lists it, so Phase 1 is partial, not landed.
 - CSS matchers rewritten to token grammar (`[data-spw-cauldron-state~="phase:empty"]`) in `shell/chrome/adaptive.css` and `components/cauldron.css`; genome banners regenerated; cauldron.css gained its chapter banner naming the contract as source of truth.
 - **Decompose verb landed:** spellbook bundle cards gain `$ decompose`; `window.spwSpells.decompose(name)` replays a checkpoint's registry through the `spell:capture` front door (cauldron owns all storage mutations), capped at maxIngredients, emitting `spell:decomposed`. Edit = decompose, adjust, re-mix is now real.
 - Validation: `check:local` passed; contract helpers smoke-tested (write/merge/read round-trip). Browser gesture-path verification (hold-prime -> decompose -> re-mix) still owed per the Phase 2 gate - demo before promotion.
 
 ## Concept Intake - 2026-07-03 (Spwashi direction)
 
-Queued for integration, routed per ecology: **pulsing** (vessel heartbeat; microinteraction owner here), **local component state caching** (interaction-cache stratum per `runtime-bootstrap-performance/`), **measurement arcs** (extends `runtime/observation-beats.js` beats into named arcs), **gentle opportunities to interact with and manage state** (cauldron/panel affordances), **navigational constructs as tangible items** (spells as carryable objects - the item model from the RPG substrate), **recognized abilities as named esoteric effects** (casting/decomposing surfaces named effects via components, panels, popups, overlays - ties to discovery-reward credits already emitted on cast). The bulletin-board / publishing / paper-manufacturing lore lives in `literacy-precipitation-press/PLAN.md`.
+Queued for integration, routed per ecology: **pulsing** (vessel heartbeat; microinteraction owner here), **local component state caching** (interaction-cache stratum per `runtime-bootstrap-performance/`), **measurement arcs** (extends `runtime/diagnostics/observation-beats.js` beats into named arcs), **gentle opportunities to interact with and manage state** (cauldron/panel affordances), **navigational constructs as tangible items** (spells as carryable objects - the item model from the RPG substrate), **recognized abilities as named esoteric effects** (casting/decomposing surfaces named effects via components, panels, popups, overlays - ties to discovery-reward credits already emitted on cast). The bulletin-board / publishing / paper-manufacturing lore lives in `literacy-precipitation-press/PLAN.md`.
 
 ## QA Surface - 2026-07-03
 
-`/design/experiments/spellcraft-bench/` is the deterministic screenshot/QA bench: static vessel-phase specimens (state bundles authored in markup), operator/operand atom grammar including open valences, effect-ledger seed/readout controls, and the decompose walkthrough that serves as this plan's Phase 2 promotion gate. Specimens are contracts made visible - if a screenshot changes, a contract moved.
+`/design/experiments/spellcraft/` is the deterministic screenshot/QA bench: static vessel-phase specimens (state bundles authored in markup), operator/operand atom grammar including open valences, effect-ledger seed/readout controls, and the decompose walkthrough that serves as this plan's Phase 2 promotion gate. Specimens are contracts made visible - if a screenshot changes, a contract moved.
 
 ## Implementation Note - 2026-07-03 Sigil Position, Disposition, And Contours
 
@@ -125,7 +166,7 @@ Audit method is reproducible: alias-resolved sigil-vs-attribute comparison over 
 
 ## Implementation Note - 2026-07-03 Sigil Anatomy Hydration
 
-Per Spwashi: sigils should be wrapped in HTML distinct from their operand, with raw HTML allowed to differ from the hydrated expression. Landed as `runtime/sigil-anatomy.js` (module catalog, enhancement/immediate):
+Per Spwashi: sigils should be wrapped in HTML distinct from their operand, with raw HTML allowed to differ from the hydrated expression. Landed as `runtime/expression/sigil-anatomy.js` (module catalog, enhancement/immediate):
 
 - Raw authored HTML keeps the fused readable form (`$ now`); hydration wraps `.spw-sigil` + `.spw-operand` spans with spacing preserved byte-for-byte, so anatomization causes zero layout shift. No-JS reading IS the fused text - the degradation is the original.
 - Hosts with existing nested markup are marked `authored` and left alone (spell atoms keep their prefix/nucleus/postfix anatomy); sigil-less chips are marked `bare`. The pass is idempotent via `:not([data-spw-sigil-anatomy])`.

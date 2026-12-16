@@ -1,0 +1,252 @@
+# Expression Projection & Precipitation (2026-11)
+#
+# operation: cache
+# Why the majority of the 986 authored data-spw-semantic-expression strings
+# read as static filing labels rather than active Spw constructs, and how each
+# grammatical element (force, subject, [mode], {body}, (scene), <projection>,
+# and compound joins) projects or precipitates lived experience.
+
+#>expression_projection_precipitation_2026_11
+#:cache #!expression #!semantics #!projection #!precipitation #!experience
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = expression[projection]{force;subject;mode;body;scene;projection}<precipitate>
+
+operation = "cache"
+fixity = "tending"
+source = "2026-11-05 census of SPW_EXPRESSION_MANIFEST (986 authored expressions) against language/expressions/* and semantic-expression-consequence.spw"
+
+^"thesis"{
+  claim = "Most of the 986 authored data-spw-semantic-expression strings across spwashi.com use Spw syntax as a three-box filing label (section[where]{nouns}) rather than an experiential formula. An expression only earns its braces when its slots distinguish what is under pressure (subject), what posture or lens is switchable ([mode]), how the internal mechanism moves ({body: , vs ; vs ~>}), under what witness condition it runs ((scene)), and what outward experience or artifact it projects or precipitates (<projection>)."
+  distinction = .{
+    projecting = "Casting an internal structure onto a reading surface, lens, or neighbor host — handled by [mode] (posture selection), (scene) (witnessed stage), <projection> (outward channel), and ~> / ^ (directed transfer or register lift)."
+    precipitating = "Condensing held tension, ingredients, or sequential steps into an inspectable residue, receipt, or cauldron synthesis — handled by {body} separators (, ingredient set, ; causal sequence), postfix settling (. / !), and compound joins (~, &, ^, @)."
+  }[reg=facet]
+  falsifier = "If swapping an expression's [mode], {body} separator, and <projection> with a generic label like route[section]{part.item} changes neither the reader's mental model of the encounter nor any runtime behavior (kinship lighting, lens pivot, cauldron synthesis, or breadcrumb anatomy), the expression was decorative metadata."
+}[reg=facet]
+
+^"diagnosed_pathologies"{
+  # Measured against public/js/generated/spw-expressions.js (986 expressions).
+  p1_filing_label_syndrome = .{
+    id = "epp-001"
+    status = "open"
+    measured = "Of 986 expressions in @expression_manifest on 2026-11-05, 618 carry no projection, compound or charge, and 625 have tight-dot bodies; the shared container topology is what @expression_consequence#two_measurements_that_changed_the_design found when it measured rank and kin. Strings like folio[table]{issue}, series[home]{season}, and about[wrap]{rail} restate DOM hierarchy (route[container]{child}) instead of naming an experiential transformation."
+    defect = "When every slot holds a static location noun, the brackets lose their distinct modal forces: [table] is not a switchable posture, and {issue} is not an internal mechanism."
+  }[reg=facet]
+
+  p2_tight_dot_homogenization = .{
+    id = "epp-002"
+    status = "open"
+    measured = "63% of expression bodies (625 of 986, 2026-11-05) use tight dots ({open.sit}, {code.print.lore.artifact}, {mount.doctor.guide}), which parse() collapses into a single flat IDENTIFIER path (@compound_expressions#separator_variety). The manifest holds 49 bodies with ; (ordinal sequence) and 12 with , (co-present set), and none with ~> (project-join); @semantic_after_charge#spine lists 7 hosts."
+    defect = "Using . for everything erases the internal physics of {body}: readers and tools cannot tell whether {a.b.c} is a bag of co-equal ingredients (a,b,c), a temporal/causal pipeline (a;b;c), a spatial handoff (a~>b~>c), or a single qualified property path (a.b.c). Generic bodies like {open.sit} sat on 7 unrelated routes when @spw_assembly#probe_2026_09_28 counted them; 27 manifest entries carry it on 2026-11-05."
+  }[reg=facet]
+
+  p3_collapsed_operator_dynamics = .{
+    id = "epp-003"
+    status = "open"
+    measured = "Although @dynamic_categories#from_the_table defines seven operator flows (fixing #>, layering #:, naming #, reaching ~, settling ., surfacing ^, opening ?), 95.4% of route expressions (941 of 986) use only bare static naming. Almost none lead with a prefix operator (? opening a probe, ~ holding potential, ^ lifting a register, ! committing an action) or close with a postfix residue (commit!, ground.) (@spw_as_handle)."
+    defect = "Without prefix/postfix operator force or charge-signs (@semantic_after_charge), expressions cannot state whether a component is asking a question (?), holding an uncollapsed option (~), lifting a rule (^), or settling a receipt (.)."
+  }[reg=facet]
+
+  p4_dead_end_projections_and_singleton_isolation = .{
+    id = "epp-004"
+    status = "open"
+    measured = "334 expressions carry <projection> (2026-11-05), yet many end in vague nouns (<shape>, <part>, <item>) rather than experiential precipitates (<receipt>, <residue>, <still>, <horizon>, <canon>). 20 expressions in the manifest use a compound join, all ~ and none ^, though @compound_expressions#the_grammar_already_holds defines ~, &, ^, and @."
+    defect = "Singleton expressions with vague <projection> slots cannot form cross-card circuits or tell the cauldron what precipitates when two components meet."
+  }[reg=facet]
+}[reg=facet]
+
+^"construct_experiential_map"{
+  # What each Spw construct is meant to project (outward cast) or precipitate (condensed residue).
+  force_and_charge = .{
+    syntax = "?subject · ~subject · ^subject · !subject · boon.honk subject · subject!"
+    projects = "The epistemic or affective vector approaching the host: ? opens an unanswered question; ~ holds a branch without collapsing it; ^ lifts an inspectable principle; ! commits a state change (@positional_sets#prefix, @positional_sets#postfix)."
+    precipitates = "Postfix operators (commit!, ground.) mark that the action has already fired and only its settled trace remains in the component."
+  }[reg=facet]
+
+  subject = .{
+    syntax = "subject (or observer@subject)"
+    projects = "The medium, substance, or tension under attention — not the page slug. Adding @ binds whose viewpoint is looking (e.g., reader@folio vs maker@folio)."
+    precipitates = "Topic kinship across routes when the same medium (e.g., laminate, canon, rhythm, wonder) appears under different lenses."
+  }[reg=facet]
+
+  mode_square = .{
+    syntax = "[mode]"
+    projects = "A switchable posture, condition, or instrument through which the subject is engaged ([reading] vs [bench] vs [inspect], or [cold] vs [ferment]). Implies an unchosen sibling mode exists on the same subject."
+    precipitates = "A live or conceptual modality pivot (spw.quest/pivot): asking 'what changes if I hold this same subject in [play] instead of [study]?'"
+  }[reg=facet]
+
+  body_brace = .{
+    syntax = "{a,b,c} · {a;b;c} · {a~>b} · {a.b}"
+    projects = "The interior mechanism or chamber where work happens (@compound_expressions#separator_variety):"
+    comma_set = "{author,illustrator,musician} — co-present ingredients or peers held in one bowl; order does not matter."
+    semicolon_seq = "{sheet;collage;laminate;paint;varnish} — irreversible temporal or causal stages; step 2 depends on step 1."
+    project_join = "{draft~>press~>folio} — directional relay across thresholds or mediums."
+    dot_path = "{identity.compass} — a single refinement chain narrowing one concept."
+    precipitates = "Cauldron ingredient extraction and step-by-step procedural readability."
+  }[reg=facet]
+
+  scene_paren = .{
+    syntax = "(scene)"
+    projects = "The live witness context, constraint, or time-slice in which the body's work is staged — e.g., (atlas), (person), (brace) on the site's routes (@semantic_after_charge#spine)."
+    precipitates = "Situational grounding: separates how the mechanism works ({body}) from where/when it is witnessed ((scene))."
+  }[reg=facet]
+
+  projection_angle = .{
+    syntax = "<projection>"
+    projects = "The outward surface, channel, or perceptual shift cast by the encounter — what the reader walks away seeing differently."
+    precipitates = "The concrete artifact, receipt, or state deposited at the end of the pass (<receipt>, <residue>, <folio>, <canon>, <horizon>). Stamps data-spw-projection for cross-route kinship (@expression_resonance)."
+  }[reg=facet]
+
+  compound_joins = .{
+    syntax = "A ~ B · A & B · A ^ B · A @ B"
+    projects = "How two components couple across space (@compound_expressions#the_grammar_already_holds): ~ (coupled by induction), & (one is the subject of the other), ^ (concrete A projects into B), @ (perspective: in viewer@subject the left side is the viewer, @positional_sets#infix)."
+    precipitates = "A multi-component circuit where interacting with A predicts what shifts in B."
+  }[reg=facet]
+}[reg=facet]
+
+^"before_after_specimens"{
+  # Concrete upgrades contrasting weak filing-label expressions against expressive constructs.
+  specimen_1_folio = .{
+    before = "folio[table]{issue}"
+    problem = "Names three static nouns (page, furniture, object); no transformation, no witness condition, no precipitate."
+    after = "folio[bench]{sheet;collage;laminate;cure}(year)<artifact>"
+    why_better = "Shows the studio posture ([bench]), the irreversible physical sequence ({sheet;collage;laminate;cure}), the slow time-horizon ((year)), and what precipitates (<artifact>)."
+  }[reg=facet]
+
+  specimen_2_reading_intro = .{
+    before = "about[reading]{open.sit}"
+    problem = "{open.sit} repeats as filler (27 manifest entries on 2026-11-05); it says nothing about what reading About actually projects."
+    after = "?about[reading]{person,software,art}(threshold)<orientation>"
+    why_better = "Leads with ? (an open inquiry at the threshold), holds the three co-present facets of creator identity ({person,software,art}), stages the arrival ((threshold)), and precipitates <orientation>."
+  }[reg=facet]
+
+  specimen_3_series_card = .{
+    before = "series[home]{season}"
+    problem = "Restates route and card type; zero internal mechanism or outward cast."
+    after = "~series[cadence]{seed;issue;variation;return}(season)<canon>"
+    why_better = "Marks held potential (~), names the rhythmic lens ([cadence]), traces how a serial work accumulates ({seed;issue;variation;return}) over a (season), and precipitates <canon>."
+  }[reg=facet]
+
+  specimen_4_cross_card_circuit = .{
+    before = "quest[spw]{mount.doctor.guide}"
+    problem = "Treats three CLI steps as a single dotted identifier with no verification output or rule lift."
+    after = "!quest[spw]{mount;doctor;verify}(worktree)<receipt> ^ grammar[contract]{parse;resolve}<law>"
+    why_better = "Frames the quest as an action (!), sequences the steps ({mount;doctor;verify}) inside a (worktree) to precipitate a <receipt>, and lifts (^) that concrete run into a grammar <law>."
+  }[reg=facet]
+}[reg=facet]
+
+^"authoring_litmus_tests"{
+  test_1_mode_pivot = "Can you name at least one sibling [mode] that could sit on the same subject? If [mode] cannot pivot (e.g. [wrap], [div]), it is a layout noun, not a mode."
+  test_2_separator_honesty = "Inside {body}, ask: 'Does order matter?' If yes, use ; (or ~> for handoffs). If they are co-present peers, use ,. Reserve . for narrowing a single concept (a.b)."
+  test_3_precipitate_tangibility = "Does <projection> name something that can be witnessed, collected, or compared (<receipt>, <residue>, <canon>, <still>, <horizon>)? Avoid container synonyms (<box>, <part>, <section>)."
+  test_4_consequence_floor = "Follow @expression_consequence#authoring_rule and @compound_expressions#what_to_write_next: rather than backfilling 900 routes with slightly fancier labels, author rich expressions where a reader, lens, kinship highlight, or cauldron mix actually reads the difference."
+}[reg=facet]
+
+^"variety_roadmap_2026_11"{
+  # Captured 2026-11-05 from SPW_EXPRESSION_MANIFEST (986 unique route expressions)
+  # and the 27 pressed herbarium forms in .spw/language/expressions/index.spw.
+  baseline_census = .{
+    total_expressions = 986
+    joins = "ident (.): 625 (91.1% of 686 multi-part bodies) | none (single-part): 300 | ordinal (;): 49 | common (,): 12 | project (~>): 0"
+    containers = "with [mode]+{body}: ~97% | with <projection>: 334 (33.9%) | with (scope): 70 (7.1%) | nested braces on routes: 0 (0%)"
+    positional_sigils = "leading prefix: ? (6), ~ (1), all other 10 sigils (0) | trailing postfix (!, ., #): 0 (0%)"
+    compounds = "20 (2.0%) binary joins (~, &, ^, @) | 0 three-way pipelines (a ~ b ~> c)"
+    charges = "17 with charge (boon/bane/bone/bonk/honk) — 17 of 17 (100%) have no word: readExpressionSlots reads a leading valence word as charge. Whether a lone valence word is the line's word is #>wonder_compound_consistency_charge in @compound_expressions, open"
+    cardinality = "339 unique subjects vs 574 unique modes (mode inflation + route-named subjects like home, folio, workbench)"
+  }[reg=facet]
+
+  dimensions = .{
+    d1_separator_and_container_variety = "Retire default tight-dot bodies where co-present sets (a, b, c -> join: common), causal sequences (a; b; c -> join: ordinal), interior relays (a ~> b -> join: project), or exterior dot-crawls across closed practices () are the true physics; add (scene) witness contexts and <projection> precipitates where consequence is observable."
+    d2_operator_and_valence_positions = "Exercise the 10 unused prefix sigils (*, ^, !, %, =, $, &, #, ., @) where epistemic stance warrants it; introduce infix observer@subject perspective bindings and postfix ! / . settlement marks; repair the 17 wordless-charge expressions so valence prefixes modify an explicit subject or bare valence nouns remain the subject."
+    d3_structural_depth_herbarium_promotion = "Promote the 9 unhosted herbarium shapes from @herbarium_index onto public HTML routes: nested bodies, grouped perspective over a compound (lens@(a ~ b)), three-way relay pipelines (a ~ b ~> c), and chained projections."
+    d4_cross_route_kinship_and_mode_rings = "Shift from route-named subjects (home, about, folio) and 574 one-off modes toward shared cross-route concept stems and a compact ~40-mode phase vocabulary (hook, frame, mechanism, practice, specimen, comparison, witness, receipt, threshold, portal, canon, variation), authoring deliberate Mode Rings across 3-5 routes for @expression_resonance and spw.quest/pivot."
+    d5_slot_reader_and_manifest_fidelity = "Upgrade @expression_query and build-expression-manifest.mjs to preserve prefix/postfix operators, bare valence subjects, interior ~> project joins, compound join kinds, and single-level nested bodies, plus an advisory variety/smell summary during npm run manifest."
+  }[reg=facet]
+
+  slices = #[
+    .{
+      id = "slice-1-parser-manifest-fidelity"
+      operation = "align"
+      title = "Slot-Reader & Manifest Fidelity"
+      targets = "public/js/semantic/expression-query.js, scripts/build-expression-manifest.mjs, scripts/tests/"
+      deliverables = "Keep bare boon/bane/bone/bonk/honk as subject when no second noun follows; preserve prefix and postfix sigils in parsed shapes; record compound.join consistently (readBodyJoins already reads ~> inside a body as project; routes author none); read single-level nested braces, where the reader now stops (2026-11-05) so all 27 herbarium forms in @herbarium_index round-trip cleanly."
+      verify = "node --import ./scripts/lib/register-public-imports.mjs --test scripts/tests/spw-literal-parser-tool.test.mjs && npm run manifest:expressions"
+      gate = "the tooling half lands on its own; keeping a lone valence word as the word waits on #>wonder_compound_consistency_charge, and slice 2 is its alternative"
+    }[reg=facet],
+    .{
+      id = "slice-2-wordless-charge-repair"
+      operation = "contract"
+      title = "Repair the 17 Wordless-Charge Route Hosts"
+      targets = "about/index.html, topics/software/spw/index.html, and remaining charged route hosts"
+      deliverables = "Audit all 17 charge expressions in SPW_EXPRESSION_MANIFEST; either add the missing subject noun after the valence prefix (e.g. boon.honk arrival[hook]) or re-express valence-specimen cards as valence[boon] so 0 expressions have subject == empty string."
+      verify = "npm run manifest && npm run audit:copy:accessor"
+      gate = "the alternative to slice 1's valence half: both wait on #>wonder_compound_consistency_charge in @compound_expressions"
+    }[reg=facet],
+    .{
+      id = "slice-3-flagship-route-variety"
+      operation = "prime"
+      title = "Flagship Route Expression Variety & Herbarium Promotion"
+      targets = "topics/software/spw/index.html, tools/spw-parser/index.html, index.html, design/index.html, play/rpg-wednesday/index.html"
+      deliverables = "Host nested braces, grouped perspective compounds (lens@(a ~ b)), three-way pipelines (a ~ b ~> c), interior ~> relays, comma-sets, semicolon-sequences, prefix stances (?, *, ^, %), and postfix settlement marks (!, .) on flagship routes where visible copy and layout reflect the structure."
+      verify = "npm run manifest && node scripts/check-site.mjs && git diff --check"
+      gate = "the creator, route by route, and only where a reader, a lens, kinship or the cauldron reads the difference (#authoring_litmus_tests test_4); a richer label on a host nothing reads is the backfill test_4 refuses"
+    }[reg=facet],
+    .{
+      id = "slice-4-cross-route-mode-rings"
+      operation = "align"
+      title = "Cross-Route Stems & Mode Rings for Resonance"
+      targets = "index.html, about/index.html, topics/software/spw/index.html, design/index.html, play/index.html"
+      deliverables = "Replace route-slug subjects (home, about) and filler {open.sit} bodies on high-traffic frames with shared domain stems (wonder, notation, craft, cadence, ecology) across complementary [mode] phases (hook, mechanism, practice, receipt) so kinOf() in @expression_resonance and spw.quest/pivot light intentional cross-site constellations."
+      verify = "npm run manifest && npm run check:local"
+      gate = "the creator: replacing route-named subjects and settling a shared mode vocabulary are taste calls, not tooling"
+    }[reg=facet],
+    .{
+      id = "slice-5-variety-sensor"
+      operation = "audit"
+      title = "Advisory Expression Variety & Smell Sensor"
+      targets = "scripts/build-expression-manifest.mjs"
+      deliverables = "Emit a compact variety receipt during manifest generation (join distribution, nested count, prefix/postfix count, wordless-charge count, repeated filler bodies >= 4 routes, and singleton-mode ratio) so regressions toward tight-dot monoculture are immediately visible."
+      verify = "npm run manifest:expressions"
+      gate = "nothing; advisory output only"
+    }[reg=facet]
+  ][reg=set]
+}[reg=facet]
+
+#>wonder_expression_projection_precipitation
+?["Which repeated filler bodies (starting with {open.sit}) should be retired or rewritten into genuine sequence/set bodies first?"]{
+  #:depth #!educational ~#lens(living_system)
+  ~#with: @spw_assembly @positional_sets @expression_consequence
+  ~#hypothesis: "Retiring repeated filler bodies like {open.sit} on generic frames and upgrading only high-consequence hosts (where lens pivots, cauldron ingredients, or cross-route kinship actually read the slots) raises expression signal without decorative churn."
+  ~#expect: "Identify body strings occurring >= 4 times across unrelated subjects in public/js/generated/spw-expressions.js; drop decorative ones and rewrite process/ingredient hosts with ; or , separators."
+  ~#probe(run)
+  !probe{ "node -e \"import('./public/js/generated/spw-expressions.js').then(m => console.log(Object.keys(m.SPW_EXPRESSION_MANIFEST).length))\"" }
+  $%[body.filler_retirement, body.separator_honesty, projection.tangibility]
+
+  #>wonder_expression_separator_rendering
+  ?["How should the cauldron and expression inspector visually distinguish comma-sets {a,b,c}, semicolon-pipelines {a;b;c}, and project-joins {a~>b} when a visitor collects an expression?"]{
+    #:depth #!stylistic ~#lens(formal_structure)
+    ~#with: @expression_query @positional_sets
+    ~#hypothesis: "If the manifest records separator species alongside parts, the cauldron and inspector can render comma-sets as co-equal chips, semicolon-pipelines as stepped stages, and project-joins as directed relays."
+    ~#expect: "Preserve separator species in shapeFromExpression and readShape so authored {a,b,c} vs {a;b;c} reaches runtime consumers."
+    ~#probe(run)
+    !probe{ "rg -n 'parts|sequence' public/js/semantic/expression-query.js scripts/build-expression-manifest.mjs" }
+    $%[separator.comma_set, separator.semicolon_seq, separator.project_join]
+  }
+}
+
+# Handles, declared last.
+@expression_consequence: ~"../conventions/semantic-expression-consequence.spw"
+@compound_expressions: ~"../conventions/compound-expressions.spw"
+@herbarium_index: ~"../language/expressions/index.spw"
+@dynamic_categories: ~"../language/expressions/dynamic-categories.spw"
+@positional_sets: ~"../language/expressions/positional-sets.spw"
+@container_formations: ~"../language/expressions/container-formations.spw"
+@spw_assembly: ~"./spw-assembly-2026-09.spw"
+@semantic_after_charge: ~"./semantic-after-charge-sign-2026-09.spw"
+@spw_as_handle: ~"./spw-as-handle-2026-09.spw"
+@expression_manifest: ~"../../public/js/generated/spw-expressions.js"
+@expression_resonance: ~"../../public/js/runtime/expression/expression-resonance.js"
+@expression_query: ~"../../public/js/semantic/expression-query.js"

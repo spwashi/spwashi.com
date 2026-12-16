@@ -6,20 +6,24 @@
 
 #>data_spw_attribute_governance
 #:conventions #!attributes #!interaction-state #!runtime
+#:operation #!contract
+#:fixity #!stable
+#:layer #!pragmatics
 
 @site_semantics: ~"./site-semantics.spw"
 @interaction_microstates: ~"./interaction-microstates.spw"
 @dimension_vocabulary: ~"./dimension-vocabulary.spw"
-@page_state: ~"../../public/js/runtime/page-state.js"
+@page_state: ~"../../public/js/runtime/page/page-state.js"
 @dom_contracts: ~"../../public/js/kernel/dom-contracts.js"
 @dom_probes: ~"../../.agents/debugging/dom-probes.md"
 @harmony_audit: ~"../audits/component-philosophy-harmony-2026-07.spw"
 @naming_structured: ~"./naming-and-structured-values.spw"
+@wonder_architecture: ~"./wonder-architecture.spw"
 
 claim: "data-spw-* attributes are an authoring and runtime language. Authored values must remain legible, inferred values must identify themselves, and interaction state must name whether it is transient, selected, marked, grounded, or collected. Temporal shape, altitude, and register (see rhythm below) make the language learnable dimension by dimension; the settle-declaration-contract in @site_semantics and the reward_contract in @interaction_microstates are its two anchor applications."
 
 states: .{
-  charge = `Transient passive attention. Hover, focus, or nearby preview may arm, preview, charge, and settle it. Charge does not mean saved, chosen, grounded, or collected.`
+  charge = `Transient passive attention. Hover, focus, or nearby preview may arm, preview, charge, and settle it. Charge does not mean saved, chosen, grounded, or collected. Authors write the operator terminal; runtime writes phase. Do not author data-spw-discharge-kind on a handle that already has data-spw-operator — infer it. See electrostatic-affordances.spw.`
   prime = `Current working selected meaning. Prime belongs to the module or region doing the current work and should be cleared or replaced when the working focus changes.`
   mark = `Deliberate local region emphasis. Mark is reviewable UI state and should use data-spw-region-mark for region-menu marking.`
   ground = `Deliberate persistent memory. Grounding means the user or runtime intentionally retained the concept in the page/path registry.`
@@ -31,6 +35,15 @@ inference: .{
   suffix = `Runtime-inferred semantic values use a Resolved dataset key, projected in HTML as data-spw-*-resolved.`
   base_rule = `Do not overwrite an authored base data-spw-* attribute with an inferred value. A runtime may backfill the base key only when it is absent and existing CSS or JS still reads that base key.`
   preferred_key = `When resonance or matching needs a stable handle, prefer an explicit data-spw-resonance-key over scraping copy.`
+}[reg=facet]
+
+^"wonder_coordinates"{
+  claim = `Four uses of "wonder" must not share one attribute. Authored page questions, inferred field residue, the probe operator, and the doctrine test are different altitudes of @wonder_architecture.`
+  authored = `body[data-spw-wonder] — space-separated subset of the seven types.`
+  inferred = `data-spw-wonder-state, data-spw-field-wonder, data-spw-wonder-memory — runtime writes; authors do not invent parallel keys.`
+  operator = `data-spw-operator="probe" is the inquiry sigil, not a type list.`
+  doctrine = `wonder-doctrine.spw is a falsification, not an attribute.`
+  refuse = `Do not add data-spw-wonder-type.`
 }[reg=facet]
 
 rhythm: .{
@@ -56,19 +69,20 @@ region_menu: .{
 }[reg=facet]
 
 ^"salience_namespace"{
-  claim: `data-spw-salience names three unrelated concepts; gravity overlap ranks must not collide with module field or attention vocabulary.`
+  claim: `Overlap rank and field strength are different attributes. data-spw-salience is gravity overlap. data-spw-field-salience is module field strength.`
   families: .{
     gravity_overlap = .{
       scope = `[data-spw-gravity] opt-in hosts only`,
       values = #[`background`, `ambient`, `primary`, `focal`][reg=set],
-      consumer = `runtime/spatial-gravity.js — pairwise yield + data-spw-salience-rank`,
-      convention = `@spatial_gravity boundary_overlap`
+      consumer = `runtime/physics/spatial-gravity.js — pairwise yield + data-spw-salience-rank`,
+      convention = `@spatial_gravity`
     }[reg=facet]
     module_field = .{
       scope = `semantic-contract-card and module semantics specimens`,
-      values = #[`near`, `ambient`, `strong`, …][reg=set],
+      attr = `data-spw-field-salience`,
+      values = #[`near`, `ambient`, `strong`][reg=set],
       consumer = `authored HTML + concept-salience attention mapping`,
-      rename_target = `data-spw-field-salience or data-spw-module-salience when rename window opens`
+      landed = `2026-08-17 — software contract cards and the specimen snippet`
     }[reg=facet]
     viewing_reason = .{
       scope = `figure/card audience facets — not salience`,
@@ -76,7 +90,7 @@ region_menu: .{
       convention = `@viewing_reason`
     }[reg=facet]
   }[reg=facet]
-  rule: `Never opt a card into [data-spw-gravity] while using module-field salience tokens. Agents grep salience against the owning family before editing.`
+  rule: `Never put data-spw-gravity on a field-salience card. CSS overlap ranks must stay scoped to [data-spw-gravity].`
 }
 
 ^"packing_field_lifecycle_prime"{
@@ -91,12 +105,24 @@ region_menu: .{
   inference = `content-tone may be resolved; prefer data-spw-content-tone-resolved if overwriting risk appears — today JS fills base when absent.`
 }[reg=facet]
 
+^"thermodynamic_continuum_bridge"{
+  claim: `Thermodynamic continuum attributes are authored numbers. The attribute is the value. CSS reads it with typed attr() onto @property --spw-tangibility / --spw-viscosity / --spw-coherence / --spw-accent-strength.`
+  parameters: .{
+    tangibility = `tau in [0, 1]: material presence and edge weight.`
+    viscosity = `eta in [0, 1]: motion resistance and transition tempo.`
+    coherence = `kappa in [0, 1]: harmonic alignment.`
+    accent_strength = `Pigment intensity multiplier around 1.`
+  }[reg=facet]
+  bridge_rule = `Do not enumerate float strings as selectors. 0.72 would stay dead. @property initials hold when typed attr() is unavailable. No JS reflow.`
+}
+
 validation: #[
   `Hover/focus writes only transient charge state and must settle it on leave, blur, cancel, or reset.`,
   `Click, keyboard, saved spell, and explicit collection paths own persistent ground/collect state.`,
   `Component semantic inference writes data-spw-*-resolved and preserves authored base attributes.`,
   `Local region state should be readable through lane attributes before global ornament effects are added.`,
-  `Gravity salience ranks apply only on data-spw-gravity hosts; module-field and viewing-reason attrs stay separate per salience_namespace.`,
+  `Gravity overlap ranks apply only on data-spw-gravity hosts; field strength is data-spw-field-salience; viewing-reason stays off both.`,
   `Pack-layout and pack-fill mirrors must not be required for correct packing layout without JS.`,
-  `New packing/field attrs map to existing families or are rejected (harmony claim component-harmony-005).`
+  `New packing/field attrs map to existing families or are rejected (harmony claim component-harmony-005).`,
+  `Thermodynamic order parameters (tangibility, viscosity, coherence, accent-strength) map cleanly to CSS tokens in dimensions.css.`
 ][reg=set]

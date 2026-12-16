@@ -5,21 +5,34 @@
    Placement and grid ownership stay in shell/chrome.css.
    ========================================================================== */
 
-.spw-shell-tools-disclosure {
+.spw-shell-tools-disclosure,
+.spw-shell-utility-disclosure {
   position: relative;
   display: none;
   min-width: 0;
   max-inline-size: 100%;
-  border: 1px solid color-mix(in oklab, var(--spw-shell-chrome-accent-local) 10%, var(--line, rgba(14,18,20,0.14)) 90%);
+  border: 1px solid color-mix(in oklab, var(--spw-shell-chrome-accent-local) 12%, var(--line, rgba(14,18,20,0.14)) 88%);
   border-radius: var(--shape-control, 0.78rem);
-  background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 94%, var(--spw-shell-chrome-accent-local) 6%);
+  background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.82)) 92%, var(--spw-shell-chrome-accent-local) 8%);
+  backdrop-filter: blur(10px) saturate(1.04);
+  -webkit-backdrop-filter: blur(10px) saturate(1.04);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.28),
-    0 1px 4px rgba(14, 18, 20, 0.035);
+    inset 0 1px 0 rgba(255,255,255,0.32),
+    0 2px 6px rgba(14, 18, 20, 0.04);
   overflow: visible;
 }
 
-.spw-shell-tools-summary {
+/* Nested tune surface: disclosure becomes transparent — grid slot owned by navigation.css. */
+:where(.site-header, body > header)[data-spw-shell-tune-surface="nested"] :where(.spw-shell-tools-disclosure, .spw-shell-utility-disclosure) {
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.spw-shell-tools-summary,
+.spw-shell-utility-disclosure__summary {
   display: inline-flex;
   align-items: center;
   gap: 0.34rem;
@@ -44,7 +57,7 @@
   inline-size: 1.42rem;
   block-size: 1.42rem;
   border: 1px solid color-mix(in oklab, var(--spw-shell-chrome-accent-local) 22%, var(--line, rgba(14,18,20,0.14)) 78%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     radial-gradient(circle at 34% 28%, rgba(255,255,255,0.42), transparent 58%),
     conic-gradient(
@@ -71,7 +84,9 @@
 }
 
 .spw-shell-tools-disclosure:is(:hover, :focus-within) .spw-shell-tools-summary__knob,
-.spw-shell-tools-disclosure[open] .spw-shell-tools-summary__knob {
+.spw-shell-tools-disclosure[open] .spw-shell-tools-summary__knob,
+.spw-shell-utility-disclosure:is(:hover, :focus-within) .spw-shell-tools-summary__knob,
+.spw-shell-utility-disclosure[open] .spw-shell-tools-summary__knob {
   transform: rotate(18deg);
   border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 34%, transparent);
   box-shadow:
@@ -80,15 +95,18 @@
     0 2px 6px rgba(14, 18, 20, 0.06);
 }
 
-.spw-shell-tools-disclosure[open] .spw-shell-tools-summary__knob {
+.spw-shell-tools-disclosure[open] .spw-shell-tools-summary__knob,
+.spw-shell-utility-disclosure[open] .spw-shell-tools-summary__knob {
   transform: rotate(132deg);
 }
 
-.spw-shell-tools-summary::-webkit-details-marker {
+.spw-shell-tools-summary::-webkit-details-marker,
+.spw-shell-utility-disclosure__summary::-webkit-details-marker {
   display: none;
 }
 
-.spw-shell-tools-summary::after {
+.spw-shell-tools-summary::after,
+.spw-shell-utility-disclosure__summary::after {
   content: "";
   inline-size: 0.46rem;
   block-size: 0.46rem;
@@ -99,14 +117,17 @@
   transition: transform 140ms var(--shell-ease);
 }
 
-.spw-shell-tools-disclosure[open] > .spw-shell-tools-summary::after {
+.spw-shell-tools-disclosure[open] > .spw-shell-tools-summary::after,
+.spw-shell-utility-disclosure[open] > .spw-shell-utility-disclosure__summary::after {
   transform: translateY(0.08rem) rotate(225deg);
 }
 
 .spw-shell-tools-disclosure:is(:hover, :focus-within),
-.spw-shell-tools-disclosure[open] {
-  border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 20%, transparent);
-  background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 90%, var(--spw-shell-chrome-accent-local) 10%);
+.spw-shell-tools-disclosure[open],
+.spw-shell-utility-disclosure:is(:hover, :focus-within),
+.spw-shell-utility-disclosure[open] {
+  border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 22%, transparent);
+  background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.86)) 88%, var(--spw-shell-chrome-accent-local) 12%);
 }
 
 .spw-shell-utility-row {
@@ -145,7 +166,8 @@
   /* Utility chrome lives in its own scroll lane so condensed menus cannot visually collide with route copy. */
 }
 
-.spw-shell-tools-disclosure[open] > .spw-shell-utility-row {
+.spw-shell-tools-disclosure[open] > .spw-shell-utility-row,
+.spw-shell-utility-disclosure[open] > .spw-shell-utility-row {
   display: flex;
 }
 
@@ -228,7 +250,7 @@
 }
 
 .spw-utility-cluster[data-spw-utility-cluster="color-mode"] {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   padding: 0.1rem;
   background:
     linear-gradient(180deg, rgba(255,255,255,0.2), transparent 62%),
@@ -246,7 +268,7 @@
   flex: 0 0 auto;
   inline-size: 0.18rem;
   block-size: 0.18rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 28%, transparent);
   opacity: 0.5;
 }
@@ -254,8 +276,7 @@
 .spw-shell-utility-row[data-spw-color-mode="dark"] [data-spw-utility-cluster="color-mode"],
 .spw-shell-utility-row[data-spw-base-material="matte"] [data-spw-utility-cluster="material-contrast"],
 .spw-shell-utility-row[data-spw-high-contrast="on"] [data-spw-utility-cluster="material-contrast"],
-.spw-shell-utility-row:not([data-spw-font-scale="1"]) [data-spw-utility-cluster="typography-scale"],
-.spw-shell-utility-row[data-spw-cauldron-visibility="prominent"] [data-spw-utility-cluster="cauldron-visibility"] {
+.spw-shell-utility-row:not([data-spw-font-scale="1"]) [data-spw-utility-cluster="typography-scale"] {
   border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 18%, transparent);
   background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.86)) 82%, var(--spw-shell-chrome-accent-local) 8%);
 }
@@ -303,7 +324,7 @@
 .spw-shell-utility-button[data-spw-shell-action^="color-"] {
   min-width: 1.62rem;
   padding-inline: 0.28rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 .spw-utility-cluster[data-spw-utility-cluster="color-mode"] .spw-shell-utility-button[aria-pressed="true"] {
@@ -316,7 +337,7 @@
 
 .spw-utility-cluster[data-spw-utility-cluster="typography-scale"] .spw-shell-utility-button[data-spw-shell-action="font-down"],
 .spw-utility-cluster[data-spw-utility-cluster="typography-scale"] .spw-shell-utility-button[data-spw-shell-action="font-up"] {
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   min-inline-size: 1.72rem;
 }
 
@@ -487,7 +508,7 @@ html[data-spw-high-contrast="on"] .spw-shell-utility-button[aria-pressed="true"]
   inset-block-end: 0.2rem;
   inset-inline: 0.42rem;
   block-size: 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 72%, var(--ink, currentColor) 28%);
 }
 
@@ -509,10 +530,4 @@ html[data-spw-color-mode="dark"] .spw-shell-utility-row .spw-shell-utility-butto
   background: color-mix(in oklab, var(--surface-strong, rgba(25, 32, 37, 0.92)) 82%, var(--spw-shell-chrome-accent-local) 18%);
   color: var(--ink, rgba(236, 241, 238, 0.96));
   border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 34%, transparent);
-}
-
-/* Special affordance for the clear-matte action button itself when active. */
-.spw-shell-utility-button[data-spw-shell-action="clear-matte"][aria-pressed="true"] {
-  border-color: color-mix(in oklab, var(--op-action-color, var(--teal)) 32%, transparent);
-  background: color-mix(in oklab, var(--surface-matte-strong, rgba(252, 249, 243, 0.98)) 90%, var(--op-action-color, var(--teal)) 10%);
 }

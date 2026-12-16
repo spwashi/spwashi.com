@@ -1,0 +1,37 @@
+# Factshift representation challenge — desktop observation, 2026-12-10
+
+#>factshift_representation_challenge_2026_12
+#:cache #!factshift #!representation #!attention #!physics
+#:layer #!pragmatics
+#:operation #!cache
+#:fixity #!experimental
+
+^"observation"{
+  source = "Creator request to test more examples and challenge the interface premise. Local Factshift app at 10b3725, native Chrome desktop; no phone or controlled motion measurement. Quest examples: workers/spw-quest/src/examples.js."
+  cases = #[
+    `Garden: garden[care]{seed, water} placed the parent above two named parts in a box, with [care] above the parent; the held line could remain alongside the stage.`,
+    `Outline: term{unit{week{read{chapter, margin}}}} exposed the nesting as a column of nodes inside successive boxes. The innermost name, box label, ties, braces, and handles shared a small area.`,
+    `Local laws: kitchen{^bread{flour,water},~soup{beans,salt},=spice{cumin,clove},?stock{bones,time}} showed distinct colored words and separate operator marks; several links crossed labels and box headers. A still cannot establish whether the laws can be inferred from motion.`,
+    `Recurrence: rain[light]{gutter,rain}(rain)<rain> showed repeated rain in word, part, scene, and concept roles, with similar color, written delimiters on scene and concept, and faint dotted ties.`,
+    `Wide body: shelf{rice,oats,lentils,salt,yeast,honey,oil,cumin,bay,thyme,sage,dill} arranged twelve parts around a ring; the ring made equal membership visible, but did not explicitly mark a starting point or direction for the written sequence.`,
+    `On Wide body, the action menu grouped reading under line[shelf]. Opening its three-verb submenu repeated the current box-label action; selecting brace view changed boxes to particles, changed nodes[13] to nodes[15], and showed a receipt. Selecting it again returned boxes and nodes[13].`,
+  ][reg=set]
+  limitation = "These are observations of one desktop session, not timed comprehension tests, touch tests, contrast measurements, or proof of a physics difference. The menu and node-count change were observed; selection continuity was not tested."
+}
+
+^"challenges"{
+  one_shape = "Does every syntactic part need a circle? Circles support grasping and comparison, but punctuation, relationships, and containers may become peers of the things they qualify. Compare a spatial field with an ordered outline of the same source before treating either as default."
+  symmetry = "A ring can communicate company and equal status while suggesting a cycle; a comma-separated body need not be cyclic. Test whether people can find the first, last, and next written item without guessing a direction."
+  inertia = "Physical continuity preserves landmarks only when those landmarks still mean the same thing. A representation change can add brace particles to the node count: separate source parts from displayed marks in any future count, and retain selection by source occurrence when there is a counterpart."
+  scope = "A menu grouped by line, nodes, stage, and forces mixes the selected object, the picture, and the simulation. Test an object-first path: say what is in hand, then offer inspect, change reading, and move as distinct consequences; keep existing actions available."
+  motion = "A moving glyph is not self-explanatory evidence of a law. Compare one mark change against a baseline under the same initial conditions; show which rule changed and offer a static explanation when motion is off. Do not imply a physical rule from color or placement alone."
+  cost = "More faithful simultaneous detail can cost legibility: preserve the enclosing path and hidden-child count while considering a local focus view rather than forcing every nested wall and connection into one frame."
+}
+
+^"next_probe"{
+  hypothesis = "An ordered outline paired with the existing field can lower the cost of locating a part and its parent without sacrificing the field's value for relationships."
+  trial = "Use Outline and Wide body. From the same starting scale, ask for the first and last child, the parent of chapter, and a return to the same item after changing reading. Compare existing canvas alone with an ordered textual outline beside it; do not rearrange or rewrite the line."
+  measures = "Record correct answers, navigation steps, wrong selections, and return success for each condition; counterbalance order. Repeat on a phone, with keyboard and reduced motion. Ask what the person thinks the visual marks mean before explaining them."
+  failure = "Reject the extra reading if it obscures the canvas, adds more lost selections, or fails to improve at least one task without worsening the others; do not infer usability from a still."
+  first_patch = "After testing, consider one reversible ordered reading of the selected body using existing source order and selection identity. Keep it scoped to that body, with an explicit return; do not alter simulation physics or the grammar in the same patch."
+}

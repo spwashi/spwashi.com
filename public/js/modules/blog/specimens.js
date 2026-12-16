@@ -17,7 +17,10 @@
  * - initBlogSpecimens(root?, options?)
  */
 
-export function initBlogSpecimens(root = document, options = {}) {
+export function initBlogSpecimens(ctx, root, options = {}) {
+  if (!(root instanceof Node)) {
+    root = (typeof document !== 'undefined' && document.querySelector('main')) || document;
+  }
   const rootEl = root instanceof Element ? root : document;
   const html = document.documentElement;
   const body = document.body;
@@ -71,19 +74,30 @@ function initThemeSwatches(root) {
     });
   }
 
-  function onClick(e) {
-    const btn = e.target.closest('[data-theme-set]');
-    if (!btn) return;
-
-    const theme = btn.dataset.themeSet;
+  function applyTheme(theme) {
+    if (!theme) return;
     document.body.dataset.theme = theme;
     syncPressed(theme);
   }
 
+  function onClick(e) {
+    const btn = e.target.closest('[data-theme-set]');
+    if (!btn) return;
+    applyTheme(btn.dataset.themeSet);
+  }
+
+  function onThemeSetEvent(e) {
+    applyTheme(e?.detail?.theme);
+  }
+
   root.addEventListener('click', onClick);
+  document.addEventListener('spw:blog-theme-set', onThemeSetEvent);
   syncPressed();
 
-  return () => root.removeEventListener('click', onClick);
+  return () => {
+    root.removeEventListener('click', onClick);
+    document.removeEventListener('spw:blog-theme-set', onThemeSetEvent);
+  };
 }
 
 /* ==========================================================================
@@ -149,17 +163,17 @@ function initOperatorCards(root, flags) {
 function initBraceCharge(root, flags) {
   if (!flags.charge) return noop;
 
-  const nodes = root.querySelectorAll('.site-frame');
+  const nodes = root.querySelectorAll('.spw-frame');
   if (!nodes.length) return noop;
 
   function onEnter(e) {
-    const frame = e.target.closest('.site-frame');
+    const frame = e.target.closest('.spw-frame');
     if (!frame) return;
     frame.classList.add('has-active-charge');
   }
 
   function onLeave(e) {
-    const frame = e.target.closest('.site-frame');
+    const frame = e.target.closest('.spw-frame');
     if (!frame) return;
     frame.classList.remove('has-active-charge');
   }

@@ -11,8 +11,12 @@
   transition-property: opacity, transform, filter, box-shadow, border-color;
 }
 
-html[data-spw-hydration="static"] :where(.site-header, body > header, .site-header nav, body > header nav, [data-spw-frame="hero"] .frame-topline, [data-spw-activates]),
-html[data-spw-hydration="activating"] :where(.site-header, body > header, .site-header nav, body > header nav, [data-spw-frame="hero"] .frame-topline, [data-spw-activates]) {
+/* The header itself is left out: it holds floating chrome. Layout containment
+   makes it the containing block for the route menu's fixed sheet, which then
+   opened off-screen above a phone's header until hydration finished
+   (css-instruction.spw#flow_ownership, containing_block). */
+html[data-spw-hydration="static"] :where(.site-header nav, body > header nav, [data-spw-frame="hero"] .frame-topline, [data-spw-activates]),
+html[data-spw-hydration="activating"] :where(.site-header nav, body > header nav, [data-spw-frame="hero"] .frame-topline, [data-spw-activates]) {
   contain: layout style;
 }
 
@@ -20,22 +24,108 @@ html[data-spw-hydration="ready"] :where(.site-header, body > header, .site-heade
   contain: none;
 }
 
-/* Pass momentum — brief surface echo when lex → semantic → pragmatic advances */
+/* Pass tokens follow authored data-spw-hydration first. The pass attribute is
+   a flourish alias, not a second layout owner. Presence lives in the temporal
+   cluster (--spw-lifecycle-presence); the old surface name is an alias. */
+html[data-spw-hydration="static"],
 html[data-spw-hydration-pass="lex"] {
-  --spw-hydration-pass-surface: 0.42;
+  --spw-lifecycle-presence: 0.42;
+  --spw-hydration-pass-surface: var(--spw-lifecycle-presence);
 }
 
+html[data-spw-hydration="activating"],
 html[data-spw-hydration-pass="semantic"],
 html[data-spw-hydration-pass-momentum="active"] {
-  --spw-hydration-pass-surface: 0.72;
+  --spw-lifecycle-presence: 0.72;
+  --spw-hydration-pass-surface: var(--spw-lifecycle-presence);
 }
 
+html[data-spw-hydration="ready"],
 html[data-spw-hydration-pass="pragmatic"] {
-  --spw-hydration-pass-surface: 1;
+  --spw-lifecycle-presence: 1;
+  --spw-hydration-pass-surface: var(--spw-lifecycle-presence);
 }
 
+html[data-spw-hydration="activating"] :where([data-spw-sigil-role="grammar"], .syntax-token),
 html[data-spw-hydration-pass="semantic"] :where([data-spw-sigil-role="grammar"], .syntax-token) {
   transition:
     color var(--spw-component-arrival-transition, 140ms var(--ease-settle)),
     opacity var(--spw-component-arrival-transition, 140ms var(--ease-settle));
+}
+
+/* Visit story: hydration is authored presence; page-state is the visit;
+   runtime-stage is the instrument. One presence token, three speakers. */
+html[data-spw-page-state="booting"],
+html[data-spw-runtime-stage="boot"] {
+  --spw-lifecycle-presence: 0.4;
+}
+
+html[data-spw-page-state="interactive"] {
+  --spw-lifecycle-presence: 0.76;
+}
+
+html[data-spw-page-state="hydrated"] {
+  --spw-lifecycle-presence: 0.9;
+}
+
+html[data-spw-page-state="region-enhanced"],
+html[data-spw-page-state="enhanced"],
+html[data-spw-runtime-stage="ready"] {
+  --spw-lifecycle-presence: 1;
+}
+
+/* First-view chips keep the handle default. Later waves add grammar, not ink. */
+
+html[data-spw-page-arrival="entering"] :where(.spw-frame, [data-spw-kind="frame"]) {
+  --frame-arrival-opacity: var(--spw-lifecycle-presence, 1);
+}
+
+.site-header a[aria-current="page"] {
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--active-op-color, currentColor) 55%, transparent);
+}
+
+body[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* Scripts never ran. The pre-paint script stamps data-spw-runtime-stage on
+   <html> before <body> parses, so a scripted visit never matches below. A
+   lens is a set of panels a script switches between; without scripts every
+   panel stays open (in its own authored display; block only beats the
+   browser's [hidden], and runtime-states.css steps its [hidden] rule aside)
+   and the switch, which nothing would answer, is not offered. !important as
+   in capture.css: a page mode governs later layers. */
+html:not([data-spw-runtime-stage]) :is(.mode-panel, [data-mode-panel])[hidden] {
+  display: block;
+}
+
+/* A panel fills its lens's one slot (min-height: 100% from the card rule);
+   stacked, each would claim the whole slot and spill past the section. */
+html:not([data-spw-runtime-stage]) :is(.mode-panel, [data-mode-panel]) {
+  min-block-size: auto !important;
+}
+
+html:not([data-spw-runtime-stage]) :is(.mode-switch:has([data-set-mode]), [data-set-mode]) {
+  display: none !important;
+}
+
+/* A settings chip sets a site setting through a script. Without one the
+   chips are shown switched off, and a <noscript> note after each group
+   (_partials/scripts-off-tuning.html) says why. */
+html:not([data-spw-runtime-stage]) [data-site-setting-set] {
+  opacity: 0.5 !important;
+  filter: saturate(0) !important;
+  pointer-events: none !important;
+}
+
+html:not([data-spw-runtime-stage]) noscript:has(> .spw-scripts-off-note) {
+  display: block;
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+}
+
+.spw-scripts-off-note {
+  margin-block: 0.35rem 0;
+  color: var(--ink-soft, currentColor);
+  font-size: var(--text-size-xs, 0.8rem);
 }

@@ -9,6 +9,7 @@
      to one teachable ladder without rewriting every route.
    - Owns pre-state / empty-state visibility and theme-diverse color stacks.
    - Does not spend layout rules; components and systems consume these tokens.
+   - --spw-pack-tier is an inspectable receipt. Pad/gap and --spw-pack-occupancy-weight spend.
 
    Dimension axes
    - spatial   : packing tiers, occupancy, room, measure
@@ -20,7 +21,7 @@
    See also
    - .spw/conventions/dimension-vocabulary.spw
    - public/css/components/typography-packing.css
-   - public/js/runtime/loading-ecology.js (DIMENSION_VOCABULARY)
+   - public/js/runtime/arrival/loading-ecology.js (DIMENSION_VOCABULARY)
    ========================================================================== */
 
 :root {
@@ -33,22 +34,56 @@
   --spw-pack-pad-active: var(--spw-component-pad, 0.9rem);
   --spw-pack-gap-active: var(--component-gap, 0.9rem);
 
+  /* Fluid container coordinate system: cqi for the box, rhythm-unit for the quantum */
+  --spw-space-fluid: clamp(calc(var(--spw-rhythm-unit, 1rem) * 0.7), 2cqi, calc(var(--spw-rhythm-unit, 1rem) * 1.25));
+  --spw-space-fluid-sm: clamp(calc(var(--spw-rhythm-unit, 1rem) * 0.45), 1.4cqi, calc(var(--spw-rhythm-unit, 1rem) * 0.8));
+  --spw-space-fluid-lg: clamp(calc(var(--spw-rhythm-unit, 1rem) * 1), 3cqi, calc(var(--spw-rhythm-unit, 1rem) * 1.85));
+  --spw-card-pad: clamp(calc(var(--spw-rhythm-unit, 1rem) * 0.7), 2.2cqi, calc(var(--spw-rhythm-unit, 1rem) * 1.15));
+  --spw-card-rhythm: clamp(calc(var(--spw-rhythm-unit, 1rem) * 0.48), 1.6cqi, calc(var(--spw-rhythm-unit, 1rem) * 0.82));
+
+  /* Regional form-factor & aspect-ratio padding ladders */
+  --spw-region-pad-pocket: clamp(calc(var(--spw-rhythm-unit, 1rem) * 0.65), 2cqi, calc(var(--spw-rhythm-unit, 1rem) * 0.9));
+  --spw-region-pad-fold: clamp(calc(var(--spw-rhythm-unit, 1rem) * 0.9), 2.4cqi, calc(var(--spw-rhythm-unit, 1rem) * 1.3));
+  --spw-region-pad-broadsheet: clamp(calc(var(--spw-rhythm-unit, 1rem) * 1.1), 2.8cqi, calc(var(--spw-rhythm-unit, 1rem) * 1.6));
+  --spw-region-pad-atlas: clamp(calc(var(--spw-rhythm-unit, 1rem) * 1.4), 3.4cqi, calc(var(--spw-rhythm-unit, 1rem) * 2.4));
+  --spw-region-aspect-bias: 1;
+  --spw-region-step-spine-width: 2px;
+
   /* ------------------------------------------------------------------------
      Temporal — positioning phases (salience direction + page ecology)
      ------------------------------------------------------------------------ */
   --spw-position-phase: anchor;
   --spw-position-bias-y: 0px;
   --spw-position-depth: var(--depth-settled, 10);
+  --spw-interaction-phase-weight: 0;
+  --spw-interaction-phase-tuning: 1;
+  --spw-enhancement-factor: 1;
+  /* Arrival field geometry: shell depth (entry→settled) and vertical travel. */
+  --spw-arrival-shell: 0;
+  --spw-arrival-vertical: 0;
 
   /* ------------------------------------------------------------------------
      Lifecycle — pre-state / empty / hydration visibility
      subtle (0.22) → balanced (0.5) → apparent (0.82)
+     presence is the hydration arc (lex 0.42 → pragmatic 1)
      ------------------------------------------------------------------------ */
   --spw-lifecycle-phase: ready;
+  --spw-lifecycle-presence: 0.42;
+  --spw-hydration-pass-surface: var(--spw-lifecycle-presence);
   --spw-pre-state-visibility: 0.5;
   --spw-pre-state-fill-mix: 0.08;
   --spw-pre-state-line-mix: 0.18;
   --spw-pre-state-ink-mix: 0.62;
+
+  /* ------------------------------------------------------------------------
+     Thermodynamic Continuum — phase order parameters & substrate physics
+     tau in [0, 1] (tangibility), eta in [0, 1] (viscosity), kappa in [0, 1] (coherence)
+     ------------------------------------------------------------------------ */
+  --spw-tangibility: 0.5;
+  --spw-viscosity: 0.3;
+  --spw-coherence: 0.5;
+  --spw-edge-tension: 0;
+  --spw-phase-default: ground;
 
   /* ------------------------------------------------------------------------
      Color layering — theme-agnostic stack aliases (spend fill/ink/line/rest)
@@ -75,8 +110,16 @@
   --spw-variant-selection-weight: 0;
   --spw-variant-accent: var(--component-accent, var(--active-op-color, var(--teal, #008080)));
 
-  /* Real estate — horizontal measure + vertical stack (hypermedia 2D axes) */
-  --spw-real-estate-inline: var(--measure-reading, 68ch);
+  /* Real estate — hypermedia 2D axes (frame rem ≠ prose ch)
+     frame  : page column (--spw-shell-frame-max)
+     inline : prose measure (ch)
+     block  : stack gap between regions
+     section: stronger section seams */
+  --spw-real-estate-frame: var(--spw-shell-frame-max, var(--page-width-reading, 56rem));
+  --spw-real-estate-inline: min(
+    var(--measure-reading, 68ch),
+    var(--spw-layout-measure, 72ch)
+  );
   --spw-real-estate-block: var(--page-stack-gap, clamp(1rem, 2.3vw, 1.7rem));
   --spw-real-estate-section: var(--page-section-gap, clamp(1.85rem, 4vw, 3.25rem));
   --spw-typography-rank-1: 1;
@@ -85,7 +128,7 @@
   --spw-typography-rank-4: 0.64;
 
   /* Interactive medium — device + entertainment register (spent in systems layer) */
-  --spw-medium-touch-min: 2.75rem;
+  --spw-medium-touch-min: var(--touch-target-min, 2.75rem);
   --spw-medium-lane-pad: 0.55rem;
   --spw-medium-layout-gap-scale: 1;
   --spw-medium-reveal-stagger-step: 72ms;
@@ -98,13 +141,15 @@
    1. Packing tier routing
    ========================================================================== */
 
+html[data-spw-design-ecology-packing="compact"],
 :where(
   [data-spw-packing-state="compact"],
+  [data-spw-density="compact"],
   [data-spw-density="dense"],
+  [data-spw-component-density="compact"],
   [data-spw-component-density="dense"],
   [data-spw-pack="compact"],
-  [data-spw-pack="dense"],
-  html[data-spw-design-ecology-packing="compact"]
+  [data-spw-pack="dense"]
 ) {
   --spw-pack-tier: compact;
   --spw-pack-occupancy-weight: 0.28;
@@ -113,11 +158,14 @@
   --spw-pack-gap-active: var(--pack-tier-compact-gap, var(--component-gap-tight, 0.55rem));
 }
 
+html[data-spw-design-ecology-packing="balanced"],
 :where(
   [data-spw-packing-state="balanced"],
+  [data-spw-density="balanced"],
+  [data-spw-density="medium"],
+  [data-spw-component-density="balanced"],
   [data-spw-pack="balanced"],
-  [data-spw-pack-occupancy="balanced"],
-  html[data-spw-design-ecology-packing="balanced"]
+  [data-spw-pack-occupancy="balanced"]
 ) {
   --spw-pack-tier: balanced;
   --spw-pack-occupancy-weight: 0.5;
@@ -126,15 +174,16 @@
   --spw-pack-gap-active: var(--pack-tier-balanced-gap, var(--component-gap, 0.9rem));
 }
 
+html[data-spw-design-ecology-packing="spacious"],
+html[data-spw-design-ecology-packing="roomy"],
 :where(
   [data-spw-packing-state="roomy"],
   [data-spw-packing-state="spacious"],
   [data-spw-density="soft"],
   [data-spw-density="roomy"],
+  [data-spw-density="reading"],
   [data-spw-component-density="roomy"],
-  [data-spw-pack="roomy"],
-  html[data-spw-design-ecology-packing="spacious"],
-  html[data-spw-design-ecology-packing="roomy"]
+  [data-spw-pack="roomy"]
 ) {
   --spw-pack-tier: roomy;
   --spw-pack-occupancy-weight: 0.78;
@@ -143,7 +192,9 @@
   --spw-pack-gap-active: var(--pack-tier-roomy-gap, var(--component-gap-loose, 1.2rem));
 }
 
-:where([data-spw-pack-occupancy="sparse"]) {
+/* Frame occupancy from region-profiler. Not data-spw-pack-fill (card-local).
+   compact is a leftover density word; treat it as sparse. */
+:where([data-spw-pack-occupancy="sparse"], [data-spw-pack-occupancy="compact"]) {
   --spw-pack-tier: compact;
   --spw-pack-occupancy-weight: 0.22;
 }
@@ -157,29 +208,29 @@
    2. Positioning phase routing
    ========================================================================== */
 
-:where(html[data-spw-loading-ecology-salience="forward"], html[data-spw-page-arrival="entering"]) {
+html[data-spw-loading-ecology-salience="forward"], html[data-spw-page-arrival="entering"] {
   --spw-position-phase: approach;
   --spw-position-bias-y: var(--spw-ecology-salience-shift, var(--spw-settle-offset-start, 2px));
   --spw-position-depth: var(--depth-ambient, 1);
 }
 
-:where(html[data-spw-loading-ecology-salience="return"], html[data-spw-page-arrival="returning"]) {
+html[data-spw-loading-ecology-salience="return"], html[data-spw-page-arrival="returning"] {
   --spw-position-phase: recall;
   --spw-position-bias-y: calc(var(--spw-ecology-salience-shift, var(--spw-settle-offset-start, 2px)) * -1);
 }
 
-:where(html[data-spw-loading-ecology-salience="restore"], html[data-spw-page-arrival="restored"]) {
+html[data-spw-loading-ecology-salience="restore"], html[data-spw-page-arrival="restored"] {
   --spw-position-phase: restore;
   --spw-position-depth: var(--depth-active, 50);
 }
 
-:where(html[data-spw-loading-ecology-salience="anchor"], html[data-spw-page-arrival="settled"]) {
+html[data-spw-loading-ecology-salience="anchor"], html[data-spw-page-arrival="settled"] {
   --spw-position-phase: anchor;
   --spw-position-bias-y: 0px;
   --spw-position-depth: var(--depth-settled, 10);
 }
 
-:where(html[data-spw-loading-ecology-salience="dormancy"], html[data-spw-page-presence="background"]) {
+html[data-spw-loading-ecology-salience="dormancy"], html[data-spw-page-presence="background"] {
   --spw-position-phase: dormancy;
   --spw-position-depth: var(--depth-ambient, 1);
 }
@@ -275,6 +326,17 @@
   --spw-color-layer-fill-muted: color-mix(in srgb, var(--pigment-charcoal-fiber, #1a2024) 92%, var(--active-op-color, #008080) 8%);
 }
 
+@media (prefers-color-scheme: dark) {
+  :where(html[data-spw-color-mode="auto"]) :where(
+    [data-spw-empty="true"],
+    [data-spw-component-state="empty"],
+    [data-spw-hydration="loading"]
+  ) {
+    --spw-pre-state-fill-mix: calc(0.06 + (var(--spw-pre-state-visibility, 0.5) * 0.08));
+    --spw-color-layer-fill-muted: color-mix(in srgb, var(--pigment-charcoal-fiber, #1a2024) 92%, var(--active-op-color, #008080) 8%);
+  }
+}
+
 /* ==========================================================================
    5. Variant and content-variant selection
    ========================================================================== */
@@ -287,33 +349,71 @@
   --spw-variant-selection-weight: max(var(--spw-variant-selection-weight, 0), 0.42);
 }
 
-:where(html[data-spw-layout="reading"]) {
-  --spw-real-estate-inline: var(--page-width-reading, 56rem);
+/* Layout attrs own frame (rem), not prose measure (ch). Cap only —
+   shell-frame-max still mins with the settings tuner. */
+html[data-spw-layout="reading"],
+:where(
+  body[data-spw-layout="reading"]
+) {
+  --spw-shell-frame-cap: var(--page-width-reading);
+  --spw-real-estate-frame: var(--spw-shell-frame-max, var(--page-width-reading));
 }
 
-:where(html[data-spw-layout="wide"], html[data-spw-layout="atlas"]) {
-  --spw-real-estate-inline: var(--page-width-wide, 84rem);
+html[data-spw-layout="newspaper"],
+:where(
+  body[data-spw-layout="newspaper"]
+) {
+  --spw-shell-frame-cap: var(--page-width-newspaper);
+  --spw-real-estate-frame: var(--spw-shell-frame-max, var(--page-width-newspaper));
 }
 
-:where(html[data-spw-layout="split"]) {
-  --spw-real-estate-inline: min(var(--page-width-wide, 84rem), 100%);
+@media (min-width: 61.25rem) {
+  html[data-spw-layout="newspaper"],
+:where(
+  body[data-spw-layout="newspaper"]
+) {
+    --spw-shell-frame-cap: var(--page-width-atlas);
+    --spw-real-estate-frame: var(--spw-shell-frame-max, var(--page-width-atlas));
+  }
+}
+
+html[data-spw-layout="wide"],
+:where(
+  body[data-spw-layout="wide"]
+) {
+  --spw-shell-frame-cap: var(--page-width-wide);
+  --spw-real-estate-frame: var(--spw-shell-frame-max, var(--page-width-wide));
+}
+
+html[data-spw-layout="atlas"],
+:where(
+  body[data-spw-layout="atlas"]
+) {
+  --spw-shell-frame-cap: var(--page-width-atlas);
+  --spw-real-estate-frame: var(--spw-shell-frame-max, var(--page-width-atlas));
+}
+
+html[data-spw-layout="split"],
+:where(
+  body[data-spw-layout="split"]
+) {
+  --spw-shell-frame-cap: var(--page-width-wide);
+  --spw-real-estate-frame: var(--spw-shell-frame-max, var(--page-width-wide));
 }
 
 :where(main, [data-spw-page-role="content"]) {
   --flow-space: var(--spw-real-estate-block);
 }
 
-:where(html[data-spw-hydration-pass="lex"]) {
-  --spw-real-estate-block: calc(var(--page-stack-gap, 1rem) * 0.94);
-}
-
-:where(html[data-spw-hydration-pass="pragmatic"]) {
+/* Stack gap is authored. Do not shrink it when JS later writes lex —
+   that arrival used to flash --flow-space. Pass attrs stay flourish-only. */
+html[data-spw-hydration="ready"], html[data-spw-hydration-pass="pragmatic"] {
   --spw-real-estate-block: var(--page-stack-gap, clamp(1rem, 2.3vw, 1.7rem));
 }
 
-:where(html[data-spw-settings-momentum="pulse"]) {
-  --spw-variant-selection-weight: max(var(--spw-variant-selection-weight, 0), 0.62);
-  --spw-site-rhythm-tempo: min(calc(var(--spw-site-rhythm-tempo, 1) * 1.06), 3);
+html[data-spw-settings-momentum="pulse"] {
+  --spw-variant-selection-weight: 0.62;
+  --spw-site-rhythm-tempo: 1.06;
 }
 
 :where(html[data-spw-loading-ecology-dimensions~="variant"]) {
@@ -323,4 +423,27 @@
     var(--component-accent, var(--active-op-color, var(--teal, #008080))) 68%,
     var(--pigment-violet-ink, #5a3d8a) 32%
   );
+}
+
+/* ==========================================================================
+   6. Thermodynamic continuum
+   --------------------------------------------------------------------------
+   The attribute is the number. @property initials on :root hold when the
+   browser cannot type attr(); authored HTML still inspects. Do not enumerate
+   float strings — 0.72 would stay dead.
+   ========================================================================== */
+
+@supports (top: attr(data-x type(<length>), 0px)) {
+  :where([data-spw-tangibility]) {
+    --spw-tangibility: attr(data-spw-tangibility type(<number>), 0.5);
+  }
+  :where([data-spw-viscosity]) {
+    --spw-viscosity: attr(data-spw-viscosity type(<number>), 0.3);
+  }
+  :where([data-spw-coherence]) {
+    --spw-coherence: attr(data-spw-coherence type(<number>), 0.5);
+  }
+  :where([data-spw-accent-strength]) {
+    --spw-accent-strength: attr(data-spw-accent-strength type(<number>), 1);
+  }
 }

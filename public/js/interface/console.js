@@ -5,10 +5,11 @@ import {
 } from '/public/js/kernel/shared.js';
 import { bus } from '/public/js/kernel/bus.js';
 import { getSiteSettings } from '/public/js/kernel/site-settings.js';
-import { annotateFloatingChromeElement } from '/public/js/kernel/dom-contracts.js';
-import { writeLensModeState } from '/public/js/runtime/lens-modes.js';
+import { annotateFloatingChromeElement, requestFloatingChromeSync } from '/public/js/kernel/dom-contracts.js';
+import { requestLensMode } from '/public/js/runtime/page/lens-modes.js';
 
 let initialized = false;
+let activeConsoleCleanup = null;
 
 // ─── Ring buffer for action history ──────────────────────────────────────────
 
@@ -47,15 +48,15 @@ const getBusDiagnostics = () => {
 };
 
 const getActiveFrame = () =>
-    document.querySelector('.site-frame[data-state~="active"], .site-frame[data-spw-active="true"]')
-    || document.querySelector('.site-frame');
+    document.querySelector('.spw-frame[data-state~="active"], .spw-frame[data-spw-active="true"]')
+    || document.querySelector('.spw-frame');
 
 const createConsoleInterface = () => ({
     getActiveFrame,
     getFrameMeta,
     activateFrame(frame, options = {}) {
         if (!(frame instanceof HTMLElement)) return;
-        document.querySelectorAll('.site-frame').forEach((candidate) => {
+        document.querySelectorAll('.spw-frame').forEach((candidate) => {
             const active = candidate === frame;
             candidate.dataset.spwActive = active ? 'true' : 'false';
             if (active) candidate.dataset.state = 'active';
@@ -71,23 +72,9 @@ const createConsoleInterface = () => ({
         }));
     },
     setGroupMode(group, mode, options = {}) {
-        if (!group || !mode) return;
-        const buttons = [...document.querySelectorAll(`[data-mode-group="${CSS.escape(group)}"][data-set-mode]`)];
-        const detail = writeLensModeState({
-            group,
-            mode,
-            buttons,
-            source: options.source || 'console',
-            setTransientState: (element) => {
-                element.dataset.spwLensState = 'changed';
-            },
-        });
-        if (detail) {
-            bus.emit('frame:mode', {
-                ...detail,
-                frameMeta: getFrameMeta(getActiveFrame()),
-            });
-        }
+        // The console asks; the lens owner (site-core-minimal) writes and
+        // emits frame:mode, which the console already listens to.
+        requestLensMode(bus, { group, mode, source: options.source || 'console' });
     },
 });
 
@@ -151,8 +138,8 @@ const el = (tag, className, attrs = {}) => {
 };
 
 const createConsole = () => {
-    const root = el('aside', 'spw-console', { 'aria-label': 'Spw textual interface' });
-    annotateFloatingChromeElement(root, {
+    const consoleEl = el('aside', 'spw-console', { 'aria-label': 'Spw textual interface' });
+    annotateFloatingChromeElement(consoleEl, {
         role: 'console',
         tier: 'priority',
         mutator: 'console',
@@ -161,7 +148,7 @@ const createConsole = () => {
     });
     // Initial material resonance (sync later with settings like satchel).
     const initMat = document.documentElement.dataset.spwBaseMetamaterial || 'glass';
-    root.dataset.spwMetamaterial = initMat;
+    consoleEl.dataset.spwMetamaterial = initMat;
 
     // ── Collapsed bar (always visible, clicking expands) ──
     const collapsedBar = el('div', 'spw-console-collapsed-bar');
@@ -228,7 +215,7 @@ const createConsole = () => {
         '<a class="spw-runtime-settings-link" href="/settings/">settings</a>';
 
     body.append(headerLine, frameLine, modeLine, diagnosticsLine, actionLine, historyList, spellsLine);
-    root.append(collapsedBar, body);
+    consoleEl.append(collapsedBar, body);
 
     return {
       actionCopy,
@@ -244,7 +231,7 @@ const createConsole = () => {
       frameLink,
       historyList,
       modeButtons,
-      root
+      root: consoleEl
     };
 };
 
@@ -333,7 +320,7 @@ const renderModes = (nodes, frame, api) => {
     }
 
     buttons.forEach((sourceButton) => {
-        const button = el('button', 'operator-chip spw-console-mode-btn', { type: 'button' });
+        const button = el('button', 'spw-chip spw-console-mode-btn', { type: 'button' });
         button.textContent = sourceButton.textContent.trim();
         button.dataset.modeGroup = sourceButton.dataset.modeGroup || '';
         button.dataset.setMode = sourceButton.dataset.setMode || '';
@@ -546,19 +533,26 @@ const getDefaultCollapsedState = (storageKey, settings = getSiteSettings()) => {
 
 const initSpwConsole = () => {
     if (initialized && document.querySelector('.spw-console')) return;
-    if (initialized) initialized = false;
+    activeConsoleCleanup?.();
+    initialized = false;
 
     const api = window.spwInterface || createConsoleInterface();
     if (!window.spwInterface) window.spwInterface = api;
     initialized = true;
+    // One signal owns every document listener this mount registers.
+    const lifecycle = new AbortController();
+    const listen = (type, handler, options = {}) => {
+        document.addEventListener(type, handler, { ...options, signal: lifecycle.signal });
+    };
 
     const history = makeRingBuffer(HISTORY_SIZE);
     const nodes = createConsole();
-    document.body.appendChild(nodes.root);
+    const consoleEl = nodes.root;
+    document.body.appendChild(consoleEl);
     // Ephemeral chrome + satchel resonance: sync material for glass/matte, participate in settings for configurable feedback/learnability (e.g. enhancement-level affects idle opacity, history verbosity, transient feedback richness).
     const syncConsoleMaterial = () => {
       const mat = document.documentElement.dataset.spwBaseMetamaterial || document.documentElement.dataset.spwMetamaterial || 'glass';
-      nodes.root.dataset.spwMetamaterial = mat;
+      consoleEl.dataset.spwMetamaterial = mat;
     };
     syncConsoleMaterial();
     const feedbackLevel = () => document.documentElement.dataset.spwEnhancementLevel || 'standard';
@@ -566,13 +560,13 @@ const initSpwConsole = () => {
     const applyFeedback = () => {
       const level = feedbackLevel();
       const idleOpacity = level === 'minimal' ? '0.92' : (level === 'rich' ? '0.6' : '0.76');
-      nodes.root.style.setProperty('--console-idle-opacity', idleOpacity);
-      if (level === 'rich') nodes.root.classList.add('feedback-rich');
-      else nodes.root.classList.remove('feedback-rich');
+      consoleEl.style.setProperty('--console-idle-opacity', idleOpacity);
+      if (level === 'rich') consoleEl.classList.add('feedback-rich');
+      else consoleEl.classList.remove('feedback-rich');
     };
     applyFeedback();
     // Listen for settings changes (like satchel reapply).
-    document.addEventListener('spw:settings:changed', () => { syncConsoleMaterial(); applyFeedback(); }, { passive: true });
+    listen('spw:settings:changed', () => { syncConsoleMaterial(); applyFeedback(); }, { passive: true });
     if (window.spwSettings && window.spwSettings.bus) {
       // if bus available
     }
@@ -670,13 +664,13 @@ const initSpwConsole = () => {
     };
 
     // ── Event subscriptions ──
-    document.addEventListener('spw:frame-change', (event) => {
+    listen('spw:frame-change', (event) => {
         sync(event.detail);
         setAction(nodes, history, ...describeFrameAction(event.detail), describeFrameSelection(event.detail, api.getActiveFrame()));
         wake();
     });
 
-    document.addEventListener('spw:mode-change', (event) => {
+    listen('spw:mode-change', (event) => {
         const frameMeta = event.detail.frameMeta
             ? { ...event.detail.frameMeta, frame: event.detail.frame }
             : null;
@@ -689,7 +683,7 @@ const initSpwConsole = () => {
         wake();
     });
 
-    document.addEventListener('spw:action', (event) => {
+    listen('spw:action', (event) => {
         const detail = event.detail || {};
         if (!detail.token || !detail.description) return;
         setAction(nodes, history, detail.token, detail.description, {
@@ -701,13 +695,13 @@ const initSpwConsole = () => {
         wake();
     });
 
-    document.addEventListener('spw:settings-change', (event) => {
+    listen('spw:settings-change', (event) => {
         const display = event.detail?.consoleDisplay;
         if (display === 'expanded') applyCollapsed(false, true);
         if (display === 'collapsed' || display === 'hidden') applyCollapsed(true, true);
     });
 
-    document.addEventListener('spw:development-shifted', (event) => {
+    listen('spw:development-shifted', (event) => {
         if (!shouldNarrateDiagnostics('basic')) return;
         setAction(nodes, history, ...describeDevelopmentAction(event.detail), {
             source: 'development-shift',
@@ -718,7 +712,7 @@ const initSpwConsole = () => {
         wake();
     });
 
-    document.addEventListener('spw:semantic-snapshot', (event) => {
+    listen('spw:semantic-snapshot', (event) => {
         if (!shouldNarrateDiagnostics('verbose')) return;
         setAction(nodes, history, ...describeSemanticSnapshot(event.detail), {
             source: 'semantic-snapshot',
@@ -729,7 +723,7 @@ const initSpwConsole = () => {
         wake();
     });
 
-    document.addEventListener('spw:runtime-refresh', (event) => {
+    listen('spw:runtime-refresh', (event) => {
         if (!shouldNarrateDiagnostics('verbose')) return;
         setAction(nodes, history, ...describeRuntimeRefresh(event.detail), {
             source: 'runtime-refresh',
@@ -740,7 +734,7 @@ const initSpwConsole = () => {
         wake();
     });
 
-    document.addEventListener('spw:layout-shift', (event) => {
+    listen('spw:layout-shift', (event) => {
         if (!shouldNarrateDiagnostics('basic')) return;
         setAction(nodes, history, ...describeLayoutShiftAction(event.detail), {
             source: 'layout-shift',
@@ -750,6 +744,36 @@ const initSpwConsole = () => {
         });
         wake();
     });
+
+    activeConsoleCleanup = () => {
+        lifecycle.abort();
+        window.clearTimeout(idleTimer);
+        nodes.root.remove();
+        requestFloatingChromeSync({ source: 'console', reason: 'console-unmount' });
+        // window.spwInterface may already be shared with other modules; only the
+        // console handle is released.
+        if (window.spwConsole?.refresh === refresh) delete window.spwConsole;
+        activeConsoleCleanup = null;
+        initialized = false;
+    };
 };
 
-export { initSpwConsole };
+export function unmountSpwConsole() {
+    if (activeConsoleCleanup) activeConsoleCleanup();
+    else initialized = false;
+}
+
+export { initSpwConsole, unmountSpwConsole as unmount };
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+    id: 'console',
+    mount: () => {
+        initSpwConsole();
+        return unmountSpwConsole;
+    },
+    describes: 'console[frame|mode|bus|layout] diagnostics[screenshot]',
+    timingArc: 'idle-diagnostics',
+    effectScope: ['root-state', 'floating-chrome', 'bus'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

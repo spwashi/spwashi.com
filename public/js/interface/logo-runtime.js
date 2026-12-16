@@ -10,6 +10,7 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
+import { createMeasuredLane } from '/public/js/kernel/measured-frame.js';
 
 const SCROLL_CHARGE_DEPTH = 320; // px of scroll over which charge builds
 
@@ -26,73 +27,69 @@ export function setLogoState(logo, state, charge) {
   }
 }
 
-/**
- * Bind pointer and scroll behavior to a logo element.
- * @param {HTMLElement} logo
- */
+let activeUnsubscribes = [];
+
 function bindLogo(logo) {
+  const controller = new AbortController();
+  const { signal } = controller;
+
   // Pointer: preview on enter, charged on press, emitting on copy/export, settled on leave
   logo.addEventListener('pointerenter', () => {
     setLogoState(logo, 'preview', 0.3);
-  });
+  }, { signal });
 
   logo.addEventListener('pointerleave', () => {
     setLogoState(logo, 'settled', 0);
-  });
+  }, { signal });
 
   logo.addEventListener('pointerdown', () => {
     setLogoState(logo, 'charged', 0.7);
-  });
+  }, { signal });
 
   logo.addEventListener('pointerup', () => {
-    // Brief emitting flash, then settle
     setLogoState(logo, 'emitting', 1);
     setTimeout(() => {
       setLogoState(logo, 'settled', 0);
-    }, 520);
+    }, 420);
+  }, { signal });
+
+  // Scroll charge: one scrollY read per frame after the frame's style pass
+  // (kernel/measured-frame.js), and a write only when the state or the charge
+  // (in hundredths) moves. Writing on every scroll event dirtied style between
+  // the frame and the lanes that measure after it, so each of them paid a
+  // full pass.
+  const scrollLane = createMeasuredLane({
+    name: 'logo-scroll',
+    measure: () => window.scrollY || 0,
+    apply: (scrollY) => {
+      if (logo.dataset.logoState === 'charged' || logo.dataset.logoState === 'emitting') return;
+      const charge = Math.min(1, scrollY / SCROLL_CHARGE_DEPTH);
+      const state = charge > 0.05 ? 'preview' : 'settled';
+      const level = state === 'preview' ? Math.round(charge * 40) / 100 : 0;
+      if (logo.dataset.logoState === state && logo.style.getPropertyValue('--logo-charge') === level.toFixed(3)) return;
+      setLogoState(logo, state, level);
+    },
   });
+  const onScroll = () => {
+    scrollLane.schedule();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true, signal });
 
-  logo.addEventListener('pointercancel', () => {
-    setLogoState(logo, 'settled', 0);
-  });
-
-  // Keyboard: respond to Enter/Space like a button
-  logo.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      setLogoState(logo, 'charged', 0.7);
-    }
-  });
-
-  logo.addEventListener('keyup', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      setLogoState(logo, 'emitting', 1);
-      setTimeout(() => setLogoState(logo, 'settled', 0), 520);
-    }
-  });
-
-  // Scroll: charge arc opacity as page scrolls (scroll down = more structure visible)
-  if (logo.dataset.logoScroll !== undefined || logo.closest('header')) {
-    logo.dataset.logoScroll = '';
-
-    const onScroll = () => {
-      const raw = window.scrollY / SCROLL_CHARGE_DEPTH;
-      const charge = Math.min(raw, 1);
-      logo.style.setProperty('--logo-charge', charge.toFixed(3));
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); // initialize immediately
-  }
-
-  // Bus: emit when relevant site events fire
-  bus.on('copy:succeeded', () => {
+  const u1 = bus.on('wonder:memorized', () => {
     setLogoState(logo, 'emitting', 1);
     setTimeout(() => setLogoState(logo, 'settled', 0), 520);
   });
 
-  bus.on('spell:grounded', () => {
+  const u2 = bus.on('spell:grounded', () => {
     setLogoState(logo, 'emitting', 1);
     setTimeout(() => setLogoState(logo, 'settled', 0), 520);
+  });
+
+  activeUnsubscribes.push(() => {
+    controller.abort();
+    scrollLane.cancel();
+    if (typeof u1 === 'function') u1();
+    if (typeof u2 === 'function') u2();
   });
 }
 
@@ -100,10 +97,21 @@ function bindLogo(logo) {
  * Initialize all .spw-logo elements on the page.
  */
 export function initLogoRuntime() {
+  unmountLogoRuntime();
   document.querySelectorAll('.spw-logo').forEach(logo => {
     bindLogo(logo);
   });
+  return unmountLogoRuntime;
 }
+
+export function unmountLogoRuntime() {
+  for (const un of activeUnsubscribes) {
+    try { un(); } catch (_) {}
+  }
+  activeUnsubscribes = [];
+}
+
+export { unmountLogoRuntime as unmount };
 
 /**
  * Build the logo HTML component and insert it.
@@ -135,14 +143,14 @@ export function mountLogo(selector, opts = {}) {
       <path
         id="mark-arc-${Math.random().toString(36).slice(2,6)}"
         class="mark-layer mark-layer--arc"
-        d="M 9 18 C 14 6 28 4 37 10 C 44 14 44 23 38 28 C 32 32 23 32 18 26"
+        d="M 4 9.19 C 1.83 11.12 1.06 15.45 4.93 16.23 C 10.5 17.31 19.4 10.04 28.3 5.24 C 35.26 1.83 43.16 1.06 45.33 4.93 C 47.26 9.26 43.16 16 35.26 20.72 C 29.85 23.97 23.5 27.22 19.94 26.75 C 17.47 26.44 17.77 22.88 19.63 21.64"
         stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"
       />
       <path
         id="mark-w-${Math.random().toString(36).slice(2,6)}"
         class="mark-layer mark-layer--w"
-        d="M 8 26 L 16 45 L 24 27 L 32 45 L 40 26"
-        stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"
+        d="M 8.18 24.51 L 9.57 37.66 L 14.37 32.63 L 19.17 49.66 L 22.11 29.54"
+        stroke="currentColor" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6" fill="none"
       />
     </svg>
     <span class="spw-logo-wordmark" aria-hidden="${isLink}">${wordmark}</span>

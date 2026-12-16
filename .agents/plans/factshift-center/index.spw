@@ -1,0 +1,502 @@
+# Review 2026-11-26 — keep, tending; app carried in dbdb3364 (thread left, parts right), re-derived around six distributed principles (P0-P5) and symmetric open <-> quiet <-> close grain aperture. Next canvas cut: P0 gesture arbitration, P1 per-frame heat clocks, and Slice 5 typed reader.
+# Plan Index — factshift.center
+#
+# factshift.com is the prototype. factshift.center examines which concepts a particular
+# set of physics can represent. This file carries the questions that examination raises.
+
+#>plan_factshift_center_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>factshift_center[prime]{canvas.reader.tools}(app)<hyperindex>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #factshift_center
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @hosts, @wip, @interaction, @tools }
+ goal = prototype[factshift_com] ~> examination[physics, cohesion] <@snapshot>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = line[held]{ body & (scene) & <concept> & join_pull } ~> physics_examination
+ concepts = { prototype, examination, held_line, physics, cohesion, snapshot }
+ surfaces = { @domain_center, @domain_prototype, @version, @snapshot, @ui_model }
+ fixity = #!tending
+}[reg=facet]
+
+^"factshift_algebra"{
+ ~#with: @ui_model @hub @aperture_cache
+ line_layout = held_line[spw]{ body_parts & (scene) & <concept> & join_pull }
+ aperture_ladder = open ~ quiet ~ close & { L0_lean; L1_hold }
+ carry_sync = app[own_repo] ~> @snapshot & @version & ~!(source_fork)
+ distributed_core = { P0_arbitration[gesture]; P1_heat[frame]; slice_5 & reader[typed] }
+}[reg=facet]
+
+^"measurements"{
+ %distributed_principles {
+  kind = "objective"
+  source = "Review 2026-11-26 (P0-P5)"
+  value = 6
+  unit = "principles"
+ }
+ %runtime_type_imports {
+  kind = "objective"
+  source = "wonder_factshift_rebundle (~#expect)"
+  value = 13
+  unit = "types from spw-workbench/runtime"
+ }
+ %edge_history_band {
+  kind = "objective"
+  source = "wonder_factshift_devices (~#known)"
+  value = 72
+  unit = "px"
+ }
+ %body_quick_ms {
+  kind = "objective"
+  source = "wonder_factshift_body_hand (~#expect, body-gestures.ts)"
+  value = 280
+  unit = "ms"
+ }
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@interaction: ~"./INTERACTION.md"
+@tools: ~"./TOOLS.md"
+# The canvas's UI model in the site's .spw tree: ground, tool levels, primed
+# and actualized acts, the line's layout and ties, decisions apart from readings.
+@ui_model: ~"../../../.spw/surfaces/factshift-center.spw"
+@version: ~"../../../workers/factshift-center/version.json"
+# The app's sources live in its own repository (workers/factshift-center/app,
+# gitignored here), so this index links its built snapshot and names the
+# sources as plain paths in conceptual_model.surfaces.
+@snapshot: ~"../../../workers/factshift-center/assets/index.html"
+@parser_releases: ~"../../../workers/spw-quest/assets/parser/index.json"
+@brace_semantics: ~"../brace-semantics/index.spw"
+@inquiry_loop: ~"../spw-inquiry-loop/index.spw"
+# Studio jobs as readings of one line, and a concept route's physics as its operator's packet.
+@concept_routes: ~"../../../.spw/caches/concept-route-physics-2026-11.spw"
+# One align: a lean that expires, the document cursor, a hand that writes on a keep, and the hosts that own the grammar.
+@hosts: ~"./HOSTS.md"
+# The open hold as the expression a reader starts from, and attention's ladders as the devices that frame it.
+@hub: ~"./hub.spw"
+@aperture_cache: ~"../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw"
+@roundtrip_cache: ~"../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw"
+@ecosystem_audit: ~"../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw"
+@domain_center: ~"../../../about/domains/factshift.center/index.html"
+@domain_prototype: ~"../../../about/domains/factshift.com/index.html"
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+ version = @version
+ snapshot = @snapshot
+ parser_releases = @parser_releases
+ interaction = @interaction
+ hosts = @hosts
+ hub = @hub
+ ui_model = @ui_model
+ aperture_cache = @aperture_cache
+ roundtrip_cache = @roundtrip_cache
+ ecosystem_audit = @ecosystem_audit
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #spw_inquiry_loop
+ related_plans = { @brace_semantics, @inquiry_loop }
+ peers = #ecosystem_architecture
+ next_sitting = { @tools, @interaction }
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-factshift_center-001"
+ layer = "pragmatic"
+ expression = held_line[hook]{ parts } ~> @snapshot[scene, concept, definition]
+ hypothesis = "factshift.center extends the factshift.com physics prototype so any held Spw line renders distinct scene, concept, definition, and hook regions."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = @snapshot
+ probe_ref = "npm run check:workers && test -f workers/factshift-center/test/snapshot.test.mjs"
+ falsification = "Opening the snapshot with ?spw=home[hook]{software.art.practice}(atlas)<person> drops the scene, concept, definition, or [hook] frame."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ prototype_ground = factshift_com[ground] ~> proportions_kept & behavior_extends
+ snapshot_carry = app_repo[commit] ~> @snapshot[carry] & creator_deploy
+}[reg=facet]
+
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=factshift-center --check" }
+ !run{ "npm run check:workers" }
+ !run{ "npm run spw:integrity" }
+}[reg=facet]
+
+#>wonder_factshift_spaces
+?["Can the canvas set conceptual space apart from performative or descriptive space, so a reader sees which part of a line names an idea and which part does or describes something?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#taste: "A concept is somewhere you can stand; a performance happens somewhere; a description is laid over something else."
+  ~#expect: "Partly. Concept < > and scene ( ) already have regions of their own. The body { } mixes describing and doing, and only the marks inside it can tell them apart."
+  ~#unblocks: "whether the definition region splits, and what an ! action draws as"
+  ~#probe(read)
+  !probe{ "hold three lines with ?spw=: a definition, a line with an ! action in its body, and a description built from . paths. Say which space each part reads as, and where the canvas put it." }
+  $%[spaces.distinct, spaces.mixed, spaces.need_marks]
+}
+
+#>wonder_factshift_frames_channels
+?["Is [mode] a frame drawn around a word, or a channel the word speaks through, and does the canvas need both?"]{
+  #:depth #!structural ~#lens(projection)
+  ~#with: @plan @brace_semantics
+  ~#hypothesis: "A frame encloses and a channel connects. The mode is drawn now as a square frame; a join (~ ^ & @) is drawn only as a link, which says that two things touch but not what passes between them."
+  ~#expect: "Both. Frames read at once, but channels need a drawing of their own before a join reads as more than a line."
+  ~#probe(read)
+  !probe{ "hold a[x]{p} ~ b[y]{q} and a[x]{p} @ b[y]{q}, and say whether the two bonds read differently or only as two lines" }
+  $%[frame.reads, channel.reads, channel.needs_drawing]
+}
+
+#>wonder_factshift_language_gaps
+?["Where does the canvas show what Spw reads well, and where does it show residue no slot reads?"]{
+  #:depth #!structural ~#lens(projection)
+  ~#with: @plan @inquiry_loop
+  ~#tension: "A layout has to put every character somewhere. Text the slot reader leaves unread has no region, so the canvas either drops it or shows it as a gap."
+  ~#expect: "Slots and nesting read well. Three things leave residue: text outside any slot, a body that mixes separators, and a join between two charged lines."
+  ~#unblocks: "an unread region on the canvas, and capability asks for the workbench"
+  ~#probe(read)
+  !probe{ "hold ten lines from spw.quest's shelf and list every character that lands in no region; each kind of residue is a candidate ask" }
+  $%[gaps.none, gaps.residue, gaps.reader_ask]
+}
+
+#>wonder_factshift_parity
+?["Which of the workbench's readings would the canvas take first, now that it is catching up, and what would they have grown if it had kept pace through 2025?"]{
+  #:depth #!computational ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#taste: "Parity is not a copy of the workbench; it is the canvas drawing what the workbench already knows how to read."
+  ~#expect: "Four readings, in this order. Canon names first. Then the reader's roles as paint. Then the lexer's node kinds (frame, body, scope, capsule) as geometry. Then error spans as visible gaps. Kept since 2025, the anatomy would have arrived as a reader output and not as a second slot reader in the app."
+  ~#probe(read)
+  !probe{ "read one line with the app's workbench and with the site's reader, and list what the newer reader names that the canvas cannot yet draw" }
+  $%[parity.names, parity.roles, parity.geometry, parity.gaps]
+}
+
+#>wonder_factshift_rebundle
+?["Should the app carry a dated workbench build, bump its workbench submodule, or import the site's reader?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @plan @parser_releases
+  ~#hypothesis: "spw.quest's 2026.10.13 workbench build already exports the five runtime names and the parse the app imports, at about the weight the app now compiles from source."
+  ~#tension: "The build carries values, not types: the app also imports thirteen types from spw-workbench/runtime, and the release ships no .d.ts, so tsc would still read the submodule's source or wait on a workbench ask."
+  ~#expect: "Carry the dated build, the way spw.quest does: pinned bytes, a manifest, and no runtime dependency on another host. Bump the submodule only for the workbench's source tools (its dev server and language server). Importing spwashi.com's own JS would tie two deploys together."
+  ~#unblocks: "slice 5 in PLAN.md, and whether the workbench cuts a release past the one spw.quest carries"
+  ~#probe(run)
+  !probe{ `grep -rhoE "from '(spw-workbench/[a-z]+)'" workers/factshift-center/app/src | sort | uniq -c` }
+  $%[carry.dated_build, bump.submodule, import.site_reader]
+}
+
+#>wonder_factshift_relations
+?["Once each link reads its relation instead of one global strength, which relations should pull, and how hard?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#expect: "Four relations are enough. Hold (a part to its word) and bond (a join) set the layout. Resonance (the same word twice) and stage (the run's order) only lean."
+  ~#unblocks: "slice 3 in PLAN.md"
+  ~#probe(read)
+  !probe{ "a demo with per-relation strengths at three settings, held on the same line; the creator picks by feel in the browser" }
+  $%[relations.four, relations.more, relations.global_enough]
+}
+
+#>wonder_factshift_priming_dialects
+?["What should the Spw panel's priming become, now that Spw has dialects and distinct representational contexts?"]{
+  #:depth #!semantic ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#tension: "The prime buttons (*boon, @, #, <>) were designed for a Spw with one representation. The language now reads a line differently by dialect and context, and the panel cannot say which one it is reading in."
+  ~#expect: "A chooser for the context, not for the operator. The reading under the prompt names slots in that context's words, and priming becomes a starting line drawn from it."
+  ~#probe(read)
+  !probe{ "list the dialects and contexts the workbench names, then read one line in two of them and say what the panel would have to show differently" }
+  $%[priming.context_chooser, priming.keep_operators, priming.retire]
+}
+
+#>wonder_factshift_gestures
+?["Which gestures does each tool take next, and how should the grammar settle the choices the demo leaves open?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#taste: "One rule taught once, meaning what each tool makes it mean: tap acts, hold learns, across chooses, along reaches, hold-then-drag places."
+  ~#hypothesis: "The tools that hold a set take across, and the tools that hold an amount take along. The tool palette steps tools across and turns a tool around along. The held-line box steps through lines across, and along opens a line in Spw or puts the box away. A row of the Spw reading pivots its slot to a line one change away, as spw.quest does. A shortcut row turns off and on, or a value down and up. A hold on the canvas starts a selection where touch has none."
+  ~#expect: "Four choices are the creator's. Should the handle's arrow keys follow the swipes (↑ modes, ↓ menu, → tool, ← back)? Today they nudge it. Does a node's across run its tool's two directions (grow and shrink), or stay a throw? Is the found count play or pressure? Is a buzz on landing welcome?"
+  ~#unblocks: "the gesture commit, and the tools after the mark and the node"
+  ~#probe(read)
+  !probe{ "on a phone, swipe and hold the mark and a node for a minute with no instructions; then open the gestures row, and name which gesture was found first, which was missed, and which surprised" }
+  $%[gestures.learnable, gestures.too_many, gestures.missing]
+}
+
+#>wonder_factshift_spells
+?["How does a spell map over a set: named once, cast on the selection, and read as a story across the nodes it touched?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#asked: "the creator, 2026-10-27: map mode should be more functional; mapping a spell onto a set; a naming spell easy to select as a story; swiping to fill a Spw expression from what is selected and what is possible; priming and activating, sequencing, arcs across nodes; added nodes easier to configure at once"
+  ~#tension: "Map mode is a JavaScript editor whose (node, i) => node runs over every node. The selection's verbs set many nodes at once, but one verb at a time, and nothing records what was cast."
+  ~#hypothesis: "Map mode takes a line of Spw and casts it on the selection (or every node), in the selection's order. An ordered body is a story: {dawn.road.door} names the set in order, and the run between selects a chapter. The lens's → on a selection fills the spell from what the set has in common, and each cast primes the next node, so a sequence is an arc to step through."
+  ~#expect: "Two of the three go through verbs that exist, one verb at a time and with nothing recorded: the size (larger, smaller) and the link pattern (linked in a row, linked to each other). The name story does not, because names come from one word and a count (names.ts), so {dawn.road.door} is the spell only a line of Spw can say."
+  ~#unblocks: "whether map mode takes Spw before it takes JavaScript"
+  ~#probe(read)
+  !probe{ "write three spells by hand for one selection (a name story, a size, a link pattern), cast each through the selection verbs that exist, and note which a single line of Spw could have said" }
+  $%[spells.map_mode, spells.selection_verbs, spells.story_names]
+}
+
+#>wonder_factshift_containers
+?["What can a container's delimiters configure, and when is a container a node, a boundary or a frame?"]{
+  #:depth #!semantic ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#asked: "the creator, 2026-10-27: container delimiters useful for configurable physics; wrapping a node in a container, nodes that represent boundaries, tapping into a node or mounting it as a frame; saving nodes as Spw expressions parsed as documents and navigated by titles; cross-page linking or physics; layering, outlines, z-index"
+  ~#tension: "Delimiters already choose a layout (a.b.c is a row, a, b a ring) and each region has its pull, but a reader cannot set either, a container is never a thing to hold, and the canvas is one page."
+  ~#hypothesis: "Each delimiter names a physics: ( ) loose and drifting, < > gathering, { } holding by its separator. Wrapping a selection writes a container into the held line. A boundary node is the container's own handle, and tapping into a node mounts its line as the frame, with the title as the way back. A saved set is a .spw document whose titles are its table of contents."
+  ~#expect: "The delimiters differ by place more than by physics. line-anatomy.ts gives ( ), { } and < > nearly one pull (friction 0.8 or 0.92, gravity 0.04 to 0.05) and [ ] none of its own, and the separator inside { } sets the only layout difference, a row or a ring. So most effects the probe lists belong to placement, and the hypothesis's physics are still to be built."
+  ~#probe(read)
+  !probe{ "list the regions' effects in line-anatomy.ts against the delimiters' meanings in .spw/site.spw, and say which delimiter each effect would belong to" }
+  ~#probed: "2026-11-09: the delimiters still differ by place, not physics. What a body now carries is its word's mark: a { } body moves its own members by the operator its word leads with (local-forces.ts, app dbb44f8). So the physics a container configures comes from the operator before the brace, not from the brace. And { } folds: a body can be drawn as its literal, one node in place of its parts (brace-folds.ts). PLAN.md, Body laws and brace folds."
+  $%[containers.physics, containers.frames, containers.documents]
+}
+
+#>wonder_factshift_sizes
+?["How should size, count and selection carry along a node's arcs and layers?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#asked: "the creator, 2026-10-27: pinching and radius effects should depend on linking arcs and layering; selection as a topographical prioritization; whether ↑ on the lens adds one node or throws a batch by what more nodes is set to; ↓ as a reduction"
+  ~#tension: "A pinch or the ring resizes one node (or the selection). Links only keep their length past the ends' radii. Layers (z) decide drawing, not reach. ↑ on the lens adds one node; ↓ opens the menu."
+  ~#hypothesis: "A resize falls off along the arcs: what a node accesses or holds grows less, by its distance in links, and only within its layer. Selection becomes a height map: selected is high ground, its arcs the slopes, and a pinch or a spell reaches as far as the ground stays high. ↑ adds what more nodes is set to, one or a batch, arriving selected; ↓ reduces the selection the same way: the farthest from the center of its arcs go first."
+  ~#expect: "Today only the pinched node changes (pinch.ts resizes the node under the fingers alone); its parts keep their radius and are pushed out by link length. So for each part the probe will name a falloff the canvas does not yet have."
+  ~#probe(read)
+  !probe{ "on a held line with a dotted body, pinch the word and the first part, then say for each part how much it should have grown and why" }
+  $%[sizes.along_arcs, sizes.by_layer, sizes.per_node]
+}
+
+#>wonder_factshift_examination
+?["Which concepts can this physics represent, once agentic development is how the prototype gains cohesion and performance?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @plan
+  ~#asked: "the creator, 2026-10-30: factshift.com is the prototype; factshift.center examines which concepts a particular set of physics can represent. The differential is relevant because of hesitance to AI. The creator understands that hesitance and, as an engineer, can't really mind it. Center extends the prototype by agentic development that adds depth to cohesion and performance."
+  ~#expect: "The public page says that difference in the creator's voice. The canvas keeps drawing the line. The next cut carries the workbench's reading, so the physics are what the parse already holds."
+  ~#probe(read)
+  !probe{ "read /about/domains/factshift.center/ beside the prototype page and say whether a concept the physics cannot hold is still visible as a gap in the line" }
+  $%[examination.physics, examination.cohesion, examination.performance]
+}
+
+#>wonder_factshift_interaction
+?["When does a behavior prime a concept, when does it actualize one, and how does a device, a pressure, or an annotation say which?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#asked: "the creator, 2026-10-30: extend the examination through interaction behaviors, submenus, primed and actualized state, devices and pressure, accessibility and annotation"
+  ~#taste: "A reading for the creator to confirm, not yet theirs: one grammar. Priming names what would happen and leaves the line. Actualizing writes the line or a change the line or the address can say back. Pressure is a magnitude the canvas already has: distance, speed, hold, pinch. A device that reports force uses that scale."
+  ~#expect: "The three levels stay the tool menu, a tool's cards, and a card's controls. A stepped level, a primed act, and an actualized act each have one sentence, and that sentence is the accessible name. Hue does not carry it. The concept's region stays unlabeled."
+  ~#probe(read)
+  !probe{ "with a tool open, step tool menu, card, and control from the nub and from the keyboard; name the sentence for each level, then take a primed act and an actualized one and say which rewrote the line" }
+  ~#extended: "devices carry on in #>wonder_factshift_devices (2026-11-08)"
+  $%[interaction.prime, interaction.actualize, interaction.pressure, interaction.annotate]
+}
+
+#>wonder_factshift_devices
+?["What should each device add to the canvas's one grammar, and what should it hold back, so that a phone in a tab, an installed phone, a tablet with a pen, a laptop's trackpad, a keyboard alone and a screen reader each find the canvas theirs?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @plan @snapshot
+  ~#asked: "the creator, 2026-11-08: extend the wonder about factshift device specific affordances; consider this while integrating change in the working tree further"
+  ~#known: "At app 8de4f19 and the working tree's integration of 2026-11-08. Concepts are the browser's history, so a phone tab's own edge swipe (iOS), Android's system back from either edge, a trackpad's two-finger swipe and Alt+← → all walk the path the canvas's edges walk. On touch a 72px band inside each side carries the step (the system takes the bare edge), it may start on a region (the band keeps that touch from the region's move), a tab names where it lands, and a mouse never starts one. On a coarse pointer the prompt rests as its print and a tap opens the painted editor, so a keyboard rises only when asked; a fine pointer keeps the editor open. Alt+Shift+→ grows the selection, Alt+↑ ↓ moves a part, Tab closes only what a line owes; the bar under the line is the same acts for a thumb. A pinch resizes nodes and, begun on the lens, zooms the camera; so does a trackpad pinch over the lens."
+  ~#taste: "A reading for the creator to confirm: a device is a configuration the canvas reads once and can say back as one line, =device[phone]{coarse, no_hover, installed, keyboard_down}, the way =menu{} keeps the menu. Each surface consults that line instead of sniffing on its own; ?device= emulates it; the debug tool shows it; and a gesture a device lacks is still a visible control on it."
+  ~#tension: "Android's back takes both edges, so forward from the right works only from inside the band. In an iOS tab the browser's edge swipe and the band can both answer one motion. Installed, there is no browser back, and the edges are the only way. A phone's keyboard covers the lower window unless the window follows the visual viewport. A hold is the canvas's grip and also the system's text selection and callout. A pen reports pressure and tilt the canvas does not read, and a pencil's hover is a hover the coarse rule ignores. navigator.vibrate is absent on iOS, so the buzz is silent there. A screen reader has no swipe at all, only the controls and the polite notes."
+  ~#expect: "Each device class has one sentence of what it adds and what it holds back, shown where the device is named (the =device line, the debug tool, the gestures card). Edges move and never edit, on every device. The edit bar sits above a phone's keyboard. A pen's force, once read, rides the magnitudes the canvas already has (distance, speed, hold, pinch), never a channel of its own."
+  ~#unblocks: "the Spw window placed by the visual viewport; the =device line and ?device= emulation; a pen's force on grow and shrink; the gestures card per device"
+  ~#probe(read)
+  !probe{ "on a phone in a tab, the same phone installed, and a laptop: after one concept move, swipe in from each bare edge and from 50px in, swipe two fingers on the trackpad, press Alt+←; open the prompt and note whether a keyboard rose and where the bar sits; then name what each device could not do" }
+  $%[devices.phone_tab, devices.phone_installed, devices.tablet_pen, devices.trackpad, devices.keyboard, devices.reader, devices.line]
+}
+
+#>wonder_factshift_tool_operators
+?["Which operator does each of the nine tools take, so that its window can open on its act written as one line?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @tools @interaction
+  ~#hypothesis: "Read by each tool's job: reflex ! action, color @ perspective, map ~ potential, filter ? wonder, node . ground, query #> frame, debug $ substrate, story ^ integration, spw & subject; every receipt is a * value line, so the ten canon operators mark nine tools and the one receipt."
+  ~#tension: "A tool's operator would be read before its word; one that misnames a tool (color as perspective is the code's reading, never stated) teaches the wrong force."
+  ~#expect: "No tool names an operator today: the mode buttons carry only words (src/js/modes/index.ts, createModeSelectionItem), and only the spw prompt shows a sigil."
+  ~#unblocks: "TOOLS.md C2 (head line and receipt), and every per-tool slice after it"
+  ~#probe(read)
+  !probe{ "rg -n 'innerText = mode' workers/factshift-center/app/src/js/modes/index.ts" }
+  $%[table.as_proposed, table.revised, tools.words_only]
+}
+
+#>wonder_factshift_tool_close
+?["Does a press close its tool's window, or does the window stay open with the receipt showing?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @tools
+  ~#hypothesis: "A window that stays open with its receipt rewards the press and invites the next one; the handle or the lens closes it."
+  ~#tension: "Color, map, filter and reflex close on a press and node and spw stay open, so a reader learns two rules; a tool used once per visit may read cleaner if it gets out of the way."
+  ~#expect: "Four tools close on a press and two stay open; story and query differ by control."
+  ~#probe(read)
+  !probe{ "rg -n 'setDocumentMode\\(null' workers/factshift-center/app/src/js/modes" }
+  $%[close.stay_open, close.act_and_close, close.by_tool]
+}
+
+#>wonder_factshift_filter_sense
+?["Should filter keep the nodes that answer its question, or remove them as it does today?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @tools
+  ~#hypothesis: "Keep: a filter in every language a reader knows keeps what matches, and a ? question keeps its answers."
+  ~#tension: "Saved filters in a reader's browser were written for the removing sense; flipping it would flip them."
+  ~#expect: "selectOppositeNodes returns nodes.filter((node, i, nodes) => !fn(node, i, nodes))."
+  ~#probe(run)
+  !probe{ "rg -n '!fn\\(node' workers/factshift-center/app/src/js/simulation/nodes/data/selectors/multiple.ts" }
+  $%[filter.keeps, filter.removes_renamed, filter.removes]
+}
+
+#>wonder_factshift_tool_words
+?["The nine modes are tools; what is the word for what a reader holds in hand (link, grow, shrink, remove, color, raise, spin)?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @tools @plan
+  ~#hypothesis: "One word per thing: tools are the column, and what is held is a hand; the palette becomes the hand's tray."
+  ~#tension: "The code calls them superpowers (superpower=hyperlink in stories), the plan calls them the tool in hand, and the palette file is tool-palette.ts."
+  ~#expect: "Both senses use the word tool in PLAN.md's interaction contract and in ui/tool-palette.ts."
+  ~#probe(read)
+  !probe{ "rg -n 'superpower|tool in hand' .agents/plans/factshift-center/PLAN.md workers/factshift-center/app/src/js/ui/tool-palette.ts" }
+  $%[held.hand, held.superpower, held.tool_in_hand]
+}
+
+#>wonder_factshift_glass_tool
+?["Should factshift.center's tool windows become a glass layer in the manner of Apple's Liquid Glass, and if so, the windows alone or the whole chrome?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @tools
+  ~#taste: "The creator: curious about designing a tool that could accommodate Apple's Liquid Glass design future."
+  ~#hypothesis: "Glass suits windows that float above a canvas: the canvas shows through, refracted, and the window's tint tells what lies beneath; the handle and lens stay solid so the focal point is never lost."
+  ~#tension: "Refraction over a busy force-directed canvas can cost legibility and frame time; reduced transparency, higher contrast and capture mode each need the matte form."
+  ~#expect: "No window in the app sets backdrop-filter today."
+  ~#probe(run)
+  !probe{ "rg -n 'backdrop-filter' workers/factshift-center/app/src/stylesheets" }
+  $%[glass.windows, glass.all_chrome, glass.none]
+}
+
+#>wonder_factshift_multitouch
+?["On a phone, should spreading two fingers on a node enter it as a frame, and closing them inside a frame return to its parent?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @tools
+  ~#taste: "The creator: consider gestures related to multi-touch on the frame against the canvas; perspective indexing, layering, fractals and embedded frames."
+  ~#hypothesis: "Spreading to enter and closing to leave makes the fractal a motion of the hands; on the canvas the same fingers keep moving the camera, so where the fingers land says which is meant."
+  ~#tension: "A pinch on a node resizes it today (9bfe7ce), and a pinch is close to a spread; entering by spread could steal a resize, so a node may need its own threshold or a hold before the spread."
+  ~#expect: "A two-finger pinch on a node resizes it, and no gesture enters a frame; entering is a choice in the node panel (6b85a42)."
+  ~#probe(read)
+  !probe{ "rg -n 'pinch' workers/factshift-center/app/src/js/ui/focal-point.ts" }
+  $%[enter.spread, enter.hold_then_spread, enter.panel_only]
+}
+
+#>wonder_factshift_body_laws
+?["Where should a body's law reach, and which bodies arrive folded?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @plan
+  ~#taste: "The creator, 2026-11-09: open wonder; replacing nodes with literal braces and their contents; unique forces that are expression-local."
+  ~#hypothesis: "The operator before a brace is that body's law, felt only by its own members. A part's own mark could be scoped the same way: ! makes room among its siblings, not across the stage, and @ leans toward its body's middle. A ~ body could arrive folded, a potential held as written until it is opened, while ? never folds."
+  ~#tension: "A part's own mark moves it across the whole stage today (operator-physics.ts), so scoping it changes every line's feel at once. Arriving folded hides parts the reader has not chosen to hide. Both are felt decisions, and the creator makes them in a browser."
+  ~#expect: "Body laws are built for { } only, on by default and switched off from the [...] forces row. Folds start open for every mark. operator-physics.ts still measures @ from the stage's middle and lets ! push every loose node within its room."
+  ~#probe(read)
+  !probe{ "rg -n \"case '[@!]'\" workers/factshift-center/app/src/ts/simulation/operator-physics.ts workers/factshift-center/app/src/ts/simulation/local-forces.ts" }
+  $%[law.body_only, law.parts_scoped_too, fold.tilde_arrives_folded, fold.all_open]
+}
+
+#>wonder_factshift_molecule
+?["Should the canvas read a line as a molecule by default, and which other slots earn a material?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @plan
+  ~#taste: "The creator, 2026-11-09: { and } as separate particles in a charge relationship; garden[care] as some sort of molecule; { } body replaced with stronger visual or material cues and no braces; label positioning and typography."
+  ~#hypothesis: "The well and its tab serve every reading, so the body's material stays on. Particles teach what braces are and suit a study of one line; regions and frames suit a file. A scene might wrap the word and body as a sleeve without naming its part of speech."
+  ~#tension: "A default decides what a first visit learns, and the particle reading adds nodes a phone must fit. The scene's part of speech is the creator's to leave open."
+  ~#expect: "The particle reading is off until chosen, kept in this browser; only the body has a material; ( ) is a dashed box titled ( )."
+  ~#probe(read)
+  !probe{ "rg -n \"particles: read|isBody\" workers/factshift-center/app/src/js/modes/spw/reading.ts workers/factshift-center/app/src/js/simulation/rects/region-rects.ts" }
+  $%[molecule.default, molecule.chosen, scene.sleeve, scene.box]
+}
+
+#>wonder_factshift_body_hand
+?["Are the body's quick acts the ones a hand predicts, at the speeds a hand moves?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @plan
+  ~#taste: "The creator, 2026-11-09: edge and diagonal swipe and pinch gestures on the body; quick vs slow differentiation; swipes across for breadth and vertically between strata."
+  ~#hypothesis: "Slow changes an amount and quick a state, as a node's throw already does. Edges step siblings as the screen's edges step history, pinches change depth, ↑ ↓ change strata, and the corners are the verb ring's."
+  ~#tension: "On a phone the outermost body's left edge lies inside the screen's 72px history band; ↑ ↓ mean strata on a body but a new node and the menu on the lens; 280 ms and 36 px were chosen, not measured on a person."
+  ~#expect: "body-gestures.ts holds QUICK_MS 280, FLICK_PX 36, EDGE_PX 24, quick pinch 0.8 and 1.25; frame-refresh.ts takes touches that start in the outer 72px."
+  ~#probe(read)
+  !probe{ "rg -n \"QUICK_MS|FLICK_PX|EDGE_PX|QUICK_CLOSE|QUICK_SPREAD\" workers/factshift-center/app/src/js/modes/spw/body-gestures.ts" }
+  $%[hand.as_built, hand.tuned_on_a_phone, hand.strata_everywhere]
+}
+
+#>wonder_factshift_hold
+?["Is the open hold on mutex.buzz the expression a reader starts from, and are attention.productions' ladders the storytelling devices that frame it on the way?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @hub @plan
+  ~#taste: "mutex.buzz is the friendly, themed ground. One hold, said as two lines, in the lock's own marks. attention.productions supplies novelty in framing by spending @, the viewpoint the lock already names. Each other worker spends one mark and displays the line that comes back. A first tap primes. A second writes."
+  ~#expect: "liveLines already writes the pair, and consumeMutex then appends the whole rule. The set ring's four carries already leave mutex for the canvas, the stripes, the shot, and the build. The canvas does not mount the ring, and no slat shows a sentence before it leaves."
+  ~#unblocks: "hub.spw slices"
+  ~#probe(read)
+  !probe{ "hold mutex.buzz as the title and say whether the thread opens on the two live lines with the rule folded, or on the whole of lock.spw" }
+  $%[hold.pair_first, hold.rule_folded, hold.shot_returns, hold.ring_mounted]
+}
+
+#>wonder_factshift_field
+?["Should typing a domain show the theme it already has, and should the held line tune the forces and the alignment?"]{
+  #:depth #!experiential ~#lens(projection)
+  ~#with: @hub @plan
+  ~#taste: "factshift.center is a creative surface for an idea. A domain typed into the title shows how that idea has been themed, from a record that already exists, and the field can be pushed. The expression, not the hostname, chooses the force profile and the seats."
+  ~#tension: "entropy, force, and signal add a kick every tick while alpha is up, so a line that is still finding its slots never arrives. formatSpw, bodyPlan, and arrange each read the braces on their own."
+  ~#expect: "SITE_CONFIGS themes four hostnames at load and leaves factshift.center empty. The set's other hosts are not in that table. A title that names one of them does not apply a hue, a mark, or a profile."
+  ~#unblocks: "hub.spw path, and hub.spw field"
+  ~#probe(read)
+  !probe{ "rg -n \"SITE_CONFIGS|entropyForce|function arrange|function formatSpw|function bodyPlan\" workers/factshift-center/app/src/ts/domains/config.ts workers/factshift-center/app/src/ts/simulation/dimensional-forces.ts workers/factshift-center/app/src/js/simulation/arrange.ts workers/factshift-center/app/src/js/modes/spw/line-format.ts workers/factshift-center/app/src/js/modes/spw/line-anatomy.ts" }
+  $%[field.theme_on_type, field.expression_tunes, field.one_matrix, field.as_built]
+}
+
+#>wonder_factshift_ephemeral
+?["Which lean is worth a sitting: the note on its own surface, the scrub speaking before it commits, a joint's turn shown before it writes, a theme that expires unless kept, or an HTTP reply that is one line?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @interaction @hub
+  ~#taste: "One sentence at a time. The clock starts when the hand lifts. A scrub that returns home writes nothing. A theme you only looked at returns to the ground. /{path} is the title by default, files and /demo and /help excepted. A domain is that title, not its own route. curl of / returns the line."
+  ~#expect: "sayNearHandle is one output on one 2.4s hold. resolveEdgeScrub already splits where and how, and a scrub that ends at its start commits nothing. jointsOf names the places a line can change. The worker returns whatever the asset returned, including a 404."
+  ~#unblocks: "INTERACTION.md, Ephemeral UI"
+  ~#probe(read)
+  !probe{ "rg -n \"sayNearHandle|function resolveEdgeScrub|export function jointsOf|ASSETS.fetch\" workers/factshift-center/app/src/js/ui/handle-said.ts workers/factshift-center/app/src/js/ui/edge-scrub.ts workers/factshift-center/app/src/js/modes/spw/line-joints.ts workers/factshift-center/src/index.js" }
+  $%[ephemeral.note_on_surface, ephemeral.scrub_speaks, ephemeral.joint_preview, ephemeral.theme_expires, ephemeral.http_line]
+}
+
+#>wonder_factshift_interstitials
+?["Should factshift.center elevate intra-line delimiters (. , ; ~> -> || :) and inter-line ties into distinct physical joint laws beside brace-pair dipole wells?"]{
+  #:depth #!semantic ~#lens(projection)
+  ~#with: @plan @hub
+  ~#taste: "Containers hold things inside; interstitials declare how adjacent things couple, flow, alternate, or bind across seams. Both halves belong in the field."
+  ~#hypothesis: "Giving each delimiter its own joint mechanics (fused chain for ., symmetric ring for ,, directional spline for ; and ~>, parallel non-collision lanes for ||, anchored key-value tether for :) turns layout spacing from arbitrary constants into legible syntax physics."
+  ~#expect: "relations.ts and line-anatomy.ts currently distinguish only . (access), ; / ~> (follows), and comma rings; ||, ->, and key-value : bindings lack distinct joint kinematics, and left/right joint crumbs emit unparseable prose prefixes."
+  ~#unblocks: "typed interstitial joints in app relations.ts and alignment with upstream line-kit ~[interstitial_pivot_turns]"
+  ~#probe(read)
+  !probe{ "rg -n \"follows|accesses|bonded|joint\" workers/factshift-center/app/src/js/simulation/edges/relations.ts workers/factshift-center/app/src/js/modes/spw/line-joints.ts" }
+  $%[interstitial.typed_joints, interstitial.uniform_links, interstitial.crumb_parseable]
+}
+
+#>wonder_factshift_grain_aperture
+?["Should the active frame's brace boundary expose a symmetric open <-> quiet <-> close grain aperture (L0 lean in flight, L1 session hold on lift) after P0 clears horizontal collisions and P1 localizes heat?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @plan @interaction @aperture_cache @ecosystem_audit
+  ~#taste: "Potential needs a boundary, and the square is the seat, not the boundary — but the brace boundary is an aperture (open/close disclosure), never a fifth meaning of charge."
+  ~#hypothesis: "Once P0 moves container resize to corners and retires horizontal swipe on #held-expressions, and P1 ports spw.quest's per-frame heat clocks, a horizontal scrub on the active grain's real brace rim discloses unnamed slots toward the opener and symmetrically settles/folds them toward the closer on a four-rung ladder (quiet, lean, hold, saturate) without touching forces.charge or = node pinning."
+  ~#tension: "body-gestures.ts currently claims 24px side edges for slow resize, #held-expressions claims horizontal swipe, #frame-scrub is unmounted in index.html, and global d3 alpha leaks wakes into settled sibling frames."
+  ~#expect: "edge-scrub.ts owns the page's left where and right how rails, #frame-scrub has zero DOM mount, and d3 simulation runs on one global alpha."
+  ~#unblocks: "P0 gesture arbitration, P1 per-frame heat clocks, and P3 symmetric grain aperture in PLAN.md"
+  ~#probe(read)
+  !probe{ "rg -n \"frame-scrub|EDGE_PX|alphaTarget\" workers/factshift-center/app/src" }
+  $%[aperture.symmetric_open_close, aperture.open_only, aperture.defer_until_p1]
+}

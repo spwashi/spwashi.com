@@ -10,8 +10,8 @@
 #:layer #!pragmatics
 
 @css_manifest: ~"../../scripts/ts/css-manifest.mts"
-@behavior_scopes: ~"../../public/js/runtime/behavior-scopes.js"
-@module_catalog: ~"../../public/js/runtime/module-catalog.js"
+@behavior_scopes: ~"../../public/js/runtime/orchestration/behavior-scopes.js"
+@module_catalog: ~"../../public/js/runtime/catalog/index.js"
 @feature_partial_theatrics: ~"./feature-partial-theatrics.spw"
 @semantic_capacity: ~"./semantic-capacity.spw"
 @ecology_script: ~"../../scripts/spw-ecology-inventory.mjs"
@@ -23,6 +23,7 @@ fixity = "tending"
   this_file = `SITE RUNTIME packs: body[data-spw-features] (capability gates)`
   language = `Spw LANGUAGE features: operators, braces, claims — see ../language/feature-utilization.spw`
   note = `Token "operators" here means a runtime pack including operator chips, not the Spw operator alphabet.`
+  copy_units = `data-spw-copy-unit selects prose collectibles (locale, stills, timed feeds). It does not gate CSS/JS packs. See ../caches/copy-hypermedia-key-2026-09.spw#hk-005.`
 }[reg=facet]
 
 ^"thesis"{
@@ -56,6 +57,7 @@ fixity = "tending"
   behavior_scopes = .{
     tokens = #[
       `console`
+      `demos`
       `feature-discovery`
       `media-publishing`
       `metrics`
@@ -145,7 +147,7 @@ fixity = "tending"
   dominant = `operators 146, navigator 137, console 135 (of 146 bodies / 149 authored files)`
   mid = `metrics 26, route-discovery 20, svg-surfaces 19, inspectability 16, themes 13, promptability 12`
   rare = `14 single-use narrative tokens; media-publishing 2, prompt-utils 2`
-  drift_closed = `route-discovery and prompt-utils were UNTIERED — registered under route_presence / inspect_lab this pass; ecology now prints an UNTIERED review line so new tokens cannot land silently`
+  drift_closed = `route-discovery and prompt-utils were UNTIERED — registered under route_presence / inspect_lab; demos joined behavior_scopes with its demand-coupled CSS demotion; ecology prints an UNTIERED review line so new tokens cannot land silently`
 }[reg=facet]
 
 validation: #[

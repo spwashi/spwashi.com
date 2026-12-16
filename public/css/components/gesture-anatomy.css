@@ -8,7 +8,18 @@
    ========================================================================== */
 
 :root {
-  --gesture-anatomy-opacity: 0.5;
+  /* Opacity resolves once from three parts so a modulating branch never has to
+     read the property it is setting (a self-reference is a cycle, not a step).
+     step  : the absolute reveal level a disclosure state asks for
+     gain  : theme/palette modulation applied on top of that level
+     max   : the ceiling a modulating branch is allowed to reach */
+  --gesture-anatomy-opacity-step: 0.5;
+  --gesture-anatomy-opacity-gain: 1;
+  --gesture-anatomy-opacity-max: 1;
+  --gesture-anatomy-opacity: min(
+    calc(var(--gesture-anatomy-opacity-step) * var(--gesture-anatomy-opacity-gain)),
+    var(--gesture-anatomy-opacity-max)
+  );
   --gesture-anatomy-size: 0.56rem;
   --gesture-anatomy-accent: var(--active-op-color, var(--component-accent, var(--teal, #008080)));
   --gesture-anatomy-surface: var(--surface-strong, #fff);
@@ -18,51 +29,60 @@
   --gesture-anatomy-ease: var(--ease-settle, ease);
 }
 
-:where(html[data-spw-cognitive-handles="on"], html[data-spw-tuning-discoverability="revealed"]) {
-  --gesture-anatomy-opacity: 0.72;
+html[data-spw-cognitive-handles="on"],
+html[data-spw-capture-mode="screenshot"],
+html[data-spw-capture-mode="study"],
+html[data-spw-tuning-discoverability="revealed"] {
+  --gesture-anatomy-opacity-step: 0.72;
   --gesture-anatomy-size: 0.58rem;
 }
 
-:where(html[data-spw-tuning-discoverability="ambient"]) {
-  --gesture-anatomy-opacity: 0.38;
+html[data-spw-capture-mode="screenshot"], html[data-spw-capture-mode="study"] {
+  --gesture-anatomy-opacity-step: 0.88;
+}
+
+html[data-spw-tuning-discoverability="ambient"] {
+  --gesture-anatomy-opacity-step: 0.38;
   --gesture-anatomy-size: 0.54rem;
 }
 
 /* Theme / material posture — anatomy chrome spends the same palette as components. */
-:where(html[data-spw-color-mode="dark"]) {
+html[data-spw-color-mode="dark"] {
   --gesture-anatomy-surface: color-mix(in srgb, var(--surface-strong, #1a1e20) 92%, var(--gesture-anatomy-accent) 8%);
 }
 
-:where(html[data-spw-base-metamaterial="matte"]) {
+html[data-spw-base-metamaterial="matte"] {
   --gesture-anatomy-surface: var(--matte-surface, var(--surface-strong, #fff));
 }
 
-:where(html[data-spw-base-metamaterial="glass"]) {
+html[data-spw-base-metamaterial="glass"] {
   --gesture-anatomy-surface: color-mix(in srgb, var(--surface-strong, #fff) 86%, transparent);
 }
 
-:where(html[data-spw-theme-biome="shade-garden"]) {
+html[data-spw-theme-biome="shade-garden"] {
   --gesture-anatomy-accent: color-mix(in srgb, var(--active-op-color, #008080) 78%, hsl(28 40% 42%) 22%);
 }
 
-:where(html[data-spw-theme-biome="signal-reef"]) {
+html[data-spw-theme-biome="signal-reef"] {
   --gesture-anatomy-accent: color-mix(in srgb, var(--active-op-color, #008080) 72%, var(--blue, #2f69b1) 28%);
 }
 
-:where(html[data-spw-theme-biome="glasshouse"]) {
-  --gesture-anatomy-opacity: calc(var(--gesture-anatomy-opacity, 0.5) * 0.92);
+html[data-spw-theme-biome="glasshouse"] {
+  --gesture-anatomy-opacity-gain: 0.92;
 }
 
-:where(html[data-spw-palette-resonance="high"], html[data-spw-palette-resonance="vivid"]) {
-  --gesture-anatomy-opacity: min(calc(var(--gesture-anatomy-opacity, 0.5) * 1.12), 0.88);
+html[data-spw-palette-resonance="high"], html[data-spw-palette-resonance="vivid"] {
+  --gesture-anatomy-opacity-gain: 1.12;
+  --gesture-anatomy-opacity-max: 0.88;
 }
 
 /* Module synergy: when effect ledger / module-effects are active, anatomy reads slightly denser. */
-:where(html[data-spw-gesture-anatomy="active"][data-spw-module-effects-active]) {
-  --gesture-anatomy-opacity: min(calc(var(--gesture-anatomy-opacity, 0.5) * 1.06), 0.86);
+html[data-spw-gesture-anatomy="active"][data-spw-module-effects-active] {
+  --gesture-anatomy-opacity-gain: 1.06;
+  --gesture-anatomy-opacity-max: 0.86;
 }
 
-:where(html[data-spw-anatomy-theme-link*="semantics"]) {
+html[data-spw-anatomy-theme-link*="semantics"] {
   --gesture-anatomy-accent: color-mix(
     in srgb,
     var(--active-op-color, var(--teal, #008080)) 88%,
@@ -73,10 +93,11 @@
 /* Slot role labels on framed components */
 :where(
   html[data-spw-cognitive-handles="on"],
-  html[data-spw-tuning-discoverability="ambient"],
+  html[data-spw-capture-mode="screenshot"],
+  html[data-spw-capture-mode="study"],
   html[data-spw-tuning-discoverability="revealed"]
 ) :where(
-  .site-frame [data-spw-slot],
+  .spw-frame [data-spw-slot],
   .frame-card [data-spw-slot],
   .vibe-widget [data-spw-slot]
 ) {
@@ -85,20 +106,24 @@
 
 :where(
   html[data-spw-cognitive-handles="on"],
+  html[data-spw-capture-mode="screenshot"],
+  html[data-spw-capture-mode="study"],
   html[data-spw-tuning-discoverability="revealed"]
 ) :where(
-  .site-frame [data-spw-slot]:not([data-spw-slot=""]),
+  .spw-frame [data-spw-slot]:not([data-spw-slot=""]),
   .frame-card [data-spw-slot]:not([data-spw-slot=""]),
   .vibe-widget [data-spw-slot]:not([data-spw-slot=""])
 ) {
   outline: 1px dashed color-mix(in srgb, var(--gesture-anatomy-accent) 14%, transparent);
-  outline-offset: 3px;
+  outline-offset: -2px;
+  padding-block-start: 0.62rem;
   transition: outline-color var(--gesture-anatomy-duration) var(--gesture-anatomy-ease);
 }
 
 :where(
   html[data-spw-cognitive-handles="on"],
-  html[data-spw-tuning-discoverability="ambient"],
+  html[data-spw-capture-mode="screenshot"],
+  html[data-spw-capture-mode="study"],
   html[data-spw-tuning-discoverability="revealed"]
 ) :where([data-spw-slot-label])::before {
   content: attr(data-spw-slot-label);
@@ -111,7 +136,7 @@
   max-inline-size: min(100%, 16rem);
   overflow: hidden;
   padding: 0.08rem 0.34rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--gesture-anatomy-accent) 20%, transparent);
   background: color-mix(in srgb, var(--gesture-anatomy-surface) 90%, var(--gesture-anatomy-accent) 10%);
   color: color-mix(in srgb, var(--gesture-anatomy-accent) 62%, var(--gesture-anatomy-ink-soft) 38%);
@@ -128,12 +153,47 @@
   transition: opacity var(--gesture-anatomy-duration) var(--gesture-anatomy-ease);
 }
 
+:where(
+  html[data-spw-capture-mode="screenshot"],
+  html[data-spw-capture-mode="study"]
+) :where(
+  .spw-frame [data-spw-slot]:not([data-spw-slot=""]):not([data-spw-slot-label]),
+  .frame-card [data-spw-slot]:not([data-spw-slot=""]):not([data-spw-slot-label])
+)::before {
+  content: attr(data-spw-slot);
+  position: absolute;
+  inset-block-start: -0.55rem;
+  inset-inline-start: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: min(100%, 16rem);
+  overflow: hidden;
+  padding: 0.08rem 0.34rem;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid color-mix(in srgb, var(--gesture-anatomy-accent) 20%, transparent);
+  background: color-mix(in srgb, var(--gesture-anatomy-surface) 90%, var(--gesture-anatomy-accent) 10%);
+  color: color-mix(in srgb, var(--gesture-anatomy-accent) 62%, var(--gesture-anatomy-ink-soft) 38%);
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--gesture-anatomy-size, 0.56rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  opacity: var(--gesture-anatomy-opacity, 0.88);
+  pointer-events: none;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 /* Vertical anatomy stack rail on multi-slot frames */
 :where(
   html[data-spw-cognitive-handles="on"],
+  html[data-spw-capture-mode="screenshot"],
+  html[data-spw-capture-mode="study"],
   html[data-spw-tuning-discoverability="revealed"]
 ) :where(
-  .site-frame[data-spw-anatomy-stack="true"],
+  .spw-frame[data-spw-anatomy-stack="true"],
   .frame-card[data-spw-anatomy-stack="true"],
   .vibe-widget[data-spw-anatomy-stack="true"]
 ) {
@@ -166,15 +226,11 @@
 
 :where(
   html[data-spw-cognitive-handles="on"],
+  html[data-spw-capture-mode="screenshot"],
+  html[data-spw-capture-mode="study"],
   html[data-spw-tuning-discoverability="revealed"]
 ) :where(.spw-anatomy-stack-rail) {
   display: flex;
-}
-
-:where(html[data-spw-tuning-discoverability="ambient"]) :where(.spw-anatomy-stack-rail) {
-  display: flex;
-  opacity: 0.62;
-  border-style: dotted;
 }
 
 /* Theming posture from component-semantics — rail personality without new chrome. */
@@ -217,9 +273,11 @@
 
 :where(
   html[data-spw-cognitive-handles="on"],
+  html[data-spw-capture-mode="screenshot"],
+  html[data-spw-capture-mode="study"],
   html[data-spw-tuning-discoverability="ambient"],
   html[data-spw-tuning-discoverability="revealed"]
-) :where([data-spw-gesture-hint]:is(:hover, :focus-visible, [data-spw-gesture="charging"], [data-spw-gesture="armed"], [data-spw-gesture="sustained"]))::after {
+) :where([data-spw-gesture-hint]:not(.frame-sigil):is(:hover, :focus-visible, [data-spw-gesture="charging"], [data-spw-gesture="armed"], [data-spw-gesture="sustained"]))::after {
   content: attr(data-spw-gesture-hint);
   position: absolute;
   z-index: 4;
@@ -227,11 +285,13 @@
   inset-inline-start: 50%;
   translate: -50% 0;
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   max-inline-size: min(14rem, 70vw);
-  overflow: hidden;
+  overflow: visible;
   padding: 0.16rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--gesture-anatomy-accent) 24%, transparent);
-  border-radius: 999px;
+  border-radius: var(--shape-control, 0.78rem);
   background: color-mix(in srgb, var(--gesture-anatomy-surface) 92%, var(--gesture-anatomy-accent) 8%);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--shadow-color, #111) 10%, transparent);
   color: var(--gesture-anatomy-ink);
@@ -242,8 +302,9 @@
   opacity: 0.96;
   pointer-events: none;
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-overflow: unset;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 :where(.spw-living-term[data-spw-gesture-hint])::after {
@@ -272,7 +333,7 @@
   inset-inline-start: 50%;
   inline-size: min(4.8rem, 34%);
   block-size: 0.18rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--active-op-color) 26%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--surface-strong) 52%, transparent);
   opacity: 0.28;
@@ -305,12 +366,14 @@
 }
 
 :where([data-spw-gesture="charging"]) {
+  transform: scale(var(--spw-hover-scale, 1.006));
   box-shadow:
     inset 0 0 0 1px var(--gesture-anatomy-ring, transparent),
     0 0 0 2px color-mix(in srgb, var(--gesture-anatomy-accent) 10%, transparent);
 }
 
 :where([data-spw-gesture="armed"]) {
+  transform: scale(var(--spw-armed-scale, 1.01));
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--gesture-anatomy-accent) 30%, transparent),
     0 0 0 3px color-mix(in srgb, var(--gesture-anatomy-accent) 12%, transparent);
@@ -341,6 +404,10 @@
   :where(.spw-living-term[data-spw-gesture-hint])::after {
     transition: none;
   }
+
+  :where([data-spw-gesture="charging"], [data-spw-gesture="armed"]) {
+    transform: none;
+  }
 }
 
 :where(html[data-spw-reduce-motion="on"]) :where(
@@ -351,4 +418,109 @@
   [data-spw-gesture="sustained"]
 ) {
   transition: none;
+}
+
+/* ==========================================================================
+   Contact
+   --------------------------------------------------------------------------
+   One press state for every interactive family. Contact is conduction — the
+   moment the reader actually closes the circuit — so it reads on every pointer,
+   not only a coarse one. Three separate things used to go wrong here, and all
+   three reach a person as the same sentence, "it didn't respond":
+
+   - the ring for gesture-contract hosts sat inside a coarse-pointer media
+     query, so a mouse click on a section, article or figure got nothing;
+   - it also sat in systems/interaction-progression.css, which a VISIBLE module
+     injects at runtime, so on a cold page the elements advertising a gesture
+     contract were precisely the ones with no press feedback. Those rules are
+     pure CSS and depend on no phase attribute, so they had no reason to wait;
+   - the calm tuner, which is the site default, zeroed the card press outright.
+
+   Travel is on the electrode, not the room. A hook, section, or card that
+   contains links is not a control: shrinking it slides the real target out
+   from under the finger. Phase weight may still rise on the host; transform
+   does not. Floating chrome is excluded from the transform only — a
+   transform would make it a containing block for its own fixed descendants,
+   which css-instruction.spw#flow_ownership forbids.
+   ========================================================================== */
+
+:where(
+  button,
+  summary,
+  [role="button"],
+  .frame-card,
+  .spw-chip,
+  .spec-pill,
+  [data-spw-interaction-contract],
+  [data-spw-gesture-contract],
+  .spw-page-landmarks a,
+  .spw-section-handle-step
+):active {
+  --spw-interaction-phase-weight: max(var(--spw-interaction-phase-weight, 0), 0.42);
+  transition-duration: var(--touch-acknowledge, 90ms);
+  transition-timing-function: var(--ease-precise, cubic-bezier(0.2, 0, 0.12, 1));
+}
+
+:where(
+  button,
+  summary,
+  [role="button"],
+  .spw-chip,
+  .spec-pill,
+  .spw-page-landmarks a,
+  .spw-section-handle-step
+):not(:where(
+  [data-spw-floating-chrome],
+  [data-spw-floating-chrome] *,
+  :has(a[href], button, summary, [role="button"])
+)):active {
+  transform: scale(
+    calc(1 - ((1 - var(--spw-micro-press-scale, 0.985)) * var(--spw-interaction-scale, 1)))
+  );
+}
+
+/* Leaf gesture hosts may ring. Rooms that wrap native controls must not:
+   the glow would claim the whole block was the target. */
+:where([data-spw-gesture-contract]:not(:has(a[href], button, summary, [role="button"])):active) {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--active-op-color) 24%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--active-op-color) 8%, transparent);
+}
+
+@media (hover: none) {
+  :where(
+    button,
+    summary,
+    [role="button"],
+    .frame-card,
+    .spw-chip,
+    .spec-pill,
+    .spw-nav-toggle,
+    .site-header nav a,
+    body > header nav a
+  ):hover {
+    transform: none;
+  }
+}
+
+/* Links are inline boxes, so a transform does not apply to them. Prose links
+   had no press state of any kind; they now finish the same reading the reset
+   starts on hover instead of borrowing a control's shrink. */
+:where(a[href]):active {
+  text-decoration-color: var(--active-op-color, currentColor);
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    button,
+    summary,
+    [role="button"],
+    .spw-chip,
+    .spec-pill,
+    .spw-page-landmarks a,
+    .spw-section-handle-step
+  ):active {
+    transform: none;
+  }
 }

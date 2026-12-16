@@ -25,11 +25,13 @@
 
   margin-top: auto;
   min-height: var(--shell-footer-min-height);
+  /* Horizontal: same page gutter as main (body owns safe-area).
+     Bottom: keep safe-area + floating-chrome clearance for end-of-page reach. */
   padding:
     clamp(1rem, 2.1vw, 1.55rem)
-    max(var(--page-gutter-inline), env(safe-area-inset-right))
+    var(--page-gutter-inline, 1rem)
     calc(clamp(1rem, 2.1vw, 1.55rem) + env(safe-area-inset-bottom) + var(--spw-bottom-chrome-clearance, 0px))
-    max(var(--page-gutter-inline), env(safe-area-inset-left));
+    var(--page-gutter-inline, 1rem);
   box-sizing: border-box;
   background:
     linear-gradient(
@@ -49,10 +51,11 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
 }
 
 .site-footer__inner {
-  width: min(100%, var(--page-width));
+  /* Share the layout-variant frame cap with main when body sets it. */
+  width: min(100%, var(--spw-shell-frame-max, var(--page-width)));
   margin-inline: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(0.9rem, 2vw, 1.45rem) clamp(1.2rem, 3.2vw, 2.35rem);
   align-items: start;
 }
@@ -61,7 +64,7 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
    while preserving semantic structure and safe-area padding already present
    on the parent .site-footer. Keeps touch targets comfortable and rhythm
    intact. */
-@media (max-width: 520px) {
+@media (max-width: 32rem) {
   .site-footer__inner {
     grid-template-columns: 1fr;
     gap: var(--component-gap, 0.65rem);
@@ -95,6 +98,32 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   .site-footer__nav {
     justify-content: flex-start;
     padding-top: 0.35rem;
+  }
+
+  .site-footer__nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__nav a {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Very narrow phones need one unambiguous tap target per footer task. */
+@media (max-width: 24rem) {
+  .site-footer__nav-links {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__note-row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__note-row .spw-chip {
+    justify-content: center;
   }
 }
 
@@ -233,11 +262,92 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   gap: 0.3rem 0.35rem;
 }
 
-.site-footer__settings-actions .operator-chip {
+.site-footer__settings-actions .spw-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 1.85rem;
+  min-height: var(--touch-target-min, 2.75rem);
 }
+
+.site-footer__exits {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.15rem;
+}
+
+.site-footer__next,
+.site-footer__nav-note {
+  margin: 0;
+}
+
+.site-footer__exits .site-footer__return-top,
+.site-footer__next a,
+.site-footer__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min, 2.75rem);
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: inherit;
+  font-size: var(--text-size-xs, 0.84rem);
+}
+
+.site-footer__qa {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.site-footer__qa-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.site-footer__pill {
+  padding: 0.28rem 0.8rem;
+  border: 1px solid var(--footer-panel-line);
+  border-radius: var(--pill, 999px);
+  background: var(--footer-panel-bg-soft);
+  color: var(--ink, rgba(14, 18, 20, 0.92));
+  text-decoration: none;
+}
+
+.site-footer__pill:is(:hover, :focus-visible) {
+  border-color: var(--footer-accent, var(--teal, #008080));
+  color: var(--footer-accent, var(--teal, #008080));
+  outline: none;
+}
+
+.site-footer__more {
+  margin-top: 0.2rem;
+}
+
+.site-footer__more > summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--touch-target-min, 2.75rem);
+  cursor: pointer;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+}
+
+.site-footer__more > summary:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-footer__nav-note {
+  color: var(--ink-soft, rgba(14, 18, 20, 0.68));
+  font-size: var(--text-size-xs, 0.84rem);
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+.site-footer__nav-note[hidden] {
+  display: none;
+}
+
+
 
 .site-footer__note-entry {
   display: grid;
@@ -262,12 +372,14 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   align-items: stretch;
 }
 
-.site-footer__note-row .operator-chip {
+.site-footer__note-row .spw-chip {
   min-height: 2.2rem;
 }
 
 .site-footer__note-input {
   flex: 1 1 12rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   min-height: 2.2rem;
   padding: 0.5rem 0.72rem;
   border: 1px solid var(--footer-panel-line);
@@ -394,7 +506,7 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
     transform var(--shell-duration-fast) var(--shell-settle-ease);
 }
 
-.site-footer__nav a[data-spw-nav-tokenized="true"]::before {
+:where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) .site-footer__nav a[data-spw-nav-tokenized="true"]::before {
   content: attr(data-spw-nav-prefix);
   flex: 0 0 auto;
   color: color-mix(in oklab, var(--active-op-color, var(--teal, #008080)) 62%, transparent);
@@ -423,19 +535,23 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   text-underline-offset: 0.18em;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 48rem) {
+  /* The widest label, "factshift.center", needs about 10rem at footer type,
+     so no column is narrower than that. A longer label wraps inside its
+     link instead of running into the next column. */
   .site-footer__nav-links {
     display: grid;
-    grid-template-columns: repeat(2, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: 0.28rem 0.42rem;
   }
 
   .site-footer__nav a {
     justify-content: flex-start;
+    overflow-wrap: anywhere;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   .site-footer__inner {
     grid-template-columns: 1fr;
     gap: 0.75rem;
@@ -464,11 +580,38 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
 
 .site-footer__legal {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
   padding-top: 0.72rem;
   border-top: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 78%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: var(--text-size-label, 0.76rem);
+}
+
+.site-footer__runtime {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+}
+
+.site-footer__runtime a {
+  color: var(--op-object-color, #9a6500);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-footer__runtime a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-footer__runtime-copy {
+  color: var(--ink-soft, rgba(14, 18, 20, 0.68));
 }
 
 /* Discovery notices stay fixed, readable, and easy to dismiss. */
@@ -553,7 +696,7 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
 .spw-discovery-notice--modal {
   gap: 0.6rem; /* tighter for role as quick brief, better internal spacing without feeling cramped */
   padding: 0.95rem 1rem 0.9rem;
-  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-dark, #006b6b)) 22%, var(--line, rgba(14, 18, 20, 0.14)) 78%);
+  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-deep, #006b6b)) 22%, var(--line, rgba(14, 18, 20, 0.14)) 78%);
   /* Stronger modal material: higher surface mix + more gradient weight so it competes less with page content.
      Still glass by default for atmosphere, but opaque enough for its focal role. When global matte or high-contrast
      is active the data-spw-metamaterial rule below wins for clear-contrast "credits-like" readability. */
@@ -606,7 +749,7 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   margin-bottom: -0.3rem;
   padding: 0.18rem 0.42rem;
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 64%, var(--ink-soft, rgba(14, 18, 20, 0.72)) 36%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: var(--text-size-2xs, 0.72rem);
@@ -628,7 +771,7 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
 }
 
 .spw-discovery-notice[data-spw-promo-theme="signal"] {
-  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-dark, #006b6b)) 24%, var(--line, rgba(14, 18, 20, 0.14)) 76%);
+  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-deep, #006b6b)) 24%, var(--line, rgba(14, 18, 20, 0.14)) 76%);
 }
 
 .spw-discovery-notice.is-dismissing {
@@ -643,6 +786,40 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   font-size: var(--text-size-2xs, 0.72rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Closure sits in the head row: the label on the left, a way out on the
+   right, before the reader has read a word of the offer. */
+.spw-discovery-notice__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.spw-discovery-notice__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  margin-inline-end: -0.3rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.spw-discovery-notice__close:hover,
+.spw-discovery-notice__close:focus-visible {
+  border-color: color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 78%, transparent);
+  color: var(--ink, rgba(14, 18, 20, 0.92));
 }
 
 .spw-discovery-notice__title {
@@ -755,6 +932,37 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 16%, transparent);
 }
 
+/* Three CTA shapes say what accepting costs. `here` stays on the page: an
+   outlined chip with a down mark. `there` moves to another route: the filled
+   chip. `out` leaves the site: underlined, with the outward mark, in a new tab. */
+.spw-discovery-notice__cta[data-spw-cta-shape="here"] {
+  background: transparent;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, transparent);
+}
+
+.spw-discovery-notice__cta[data-spw-cta-shape="here"]::after {
+  content: " ↓";
+  opacity: 0.7;
+}
+
+.spw-discovery-notice__cta[data-spw-cta-shape="there"]::after {
+  content: " →";
+  opacity: 0.7;
+}
+
+.spw-discovery-notice__cta[data-spw-cta-shape="out"] {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.spw-discovery-notice__cta[data-spw-cta-shape="out"]::after {
+  content: " ↗";
+  opacity: 0.7;
+}
+
 .spw-discovery-notice__dismiss {
   background: transparent;
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
@@ -766,9 +974,9 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
    notices become opaque matte surfaces with --ink-on-matte-strong for legibility. */
 html[data-spw-color-mode="dark"] .spw-discovery-notice {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 62%),
-    color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.92)) 97%, transparent);
-  color: var(--ink, rgba(228, 235, 232, 0.92));
+    linear-gradient(180deg, var(--surface-sheen, rgba(255, 255, 255, 0.05)), transparent 62%),
+    color-mix(in srgb, var(--surface-strong) 97%, transparent);
+  color: var(--ink);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
 }
 html[data-spw-color-mode="dark"] .spw-discovery-notice--modal {
@@ -777,7 +985,7 @@ html[data-spw-color-mode="dark"] .spw-discovery-notice--modal {
     linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 46%),
     color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.97)) 99%, transparent);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
-  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-dark, #006b6b)) 32%, var(--line, rgba(246, 248, 248, 0.18)) 68%);
+  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-deep, #006b6b)) 32%, var(--line, rgba(246, 248, 248, 0.18)) 68%);
 }
 
 html[data-spw-color-mode="dark"] .spw-discovery-notice__label,
@@ -790,30 +998,32 @@ html[data-spw-color-mode="dark"] .spw-discovery-notice__meta-value {
   color: var(--ink, rgba(236, 241, 238, 0.95));
 }
 
-html[data-spw-color-mode="auto"] .spw-discovery-notice--modal {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--ink, rgba(236, 241, 238, 0.95)) 7%, transparent), transparent 48%),
-    color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.96)) 98%, transparent);
-  color: var(--ink, rgba(236, 241, 238, 0.95));
-  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 26%, var(--line, rgba(246, 248, 248, 0.18)) 74%);
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.34);
-}
+@media (prefers-color-scheme: dark) {
+  html[data-spw-color-mode="auto"] .spw-discovery-notice--modal {
+    background:
+      linear-gradient(180deg, var(--surface-sheen, rgba(255, 255, 255, 0.07)), transparent 48%),
+      color-mix(in srgb, var(--surface-strong) 98%, transparent);
+    color: var(--ink);
+    border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 26%, var(--line) 74%);
+    box-shadow: var(--floating-shadow, 0 22px 46px rgba(0, 0, 0, 0.34));
+  }
 
-html[data-spw-color-mode="auto"] .spw-discovery-notice--modal :is(
-  .spw-discovery-notice__title,
-  .spw-discovery-notice__summary,
-  .spw-discovery-notice__offer,
-  .spw-discovery-notice__meta-value
-) {
-  color: var(--ink, rgba(236, 241, 238, 0.95));
-}
+  html[data-spw-color-mode="auto"] .spw-discovery-notice--modal :is(
+    .spw-discovery-notice__title,
+    .spw-discovery-notice__summary,
+    .spw-discovery-notice__offer,
+    .spw-discovery-notice__meta-value
+  ) {
+    color: var(--ink);
+  }
 
-html[data-spw-color-mode="auto"] .spw-discovery-notice--modal :is(
-  .spw-discovery-notice__label,
-  .spw-discovery-notice__dismiss,
-  .spw-discovery-notice__why
-) {
-  color: var(--ink-soft, rgba(202, 214, 210, 0.78));
+  html[data-spw-color-mode="auto"] .spw-discovery-notice--modal :is(
+    .spw-discovery-notice__label,
+    .spw-discovery-notice__dismiss,
+    .spw-discovery-notice__why
+  ) {
+    color: var(--ink-soft);
+  }
 }
 
 /* "Film credits" style ephemeral chrome for module / settings application.
@@ -837,7 +1047,7 @@ html[data-spw-color-mode="auto"] .spw-discovery-notice--modal :is(
   letter-spacing: 0.03em;
   background: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.94)) 94%, transparent);
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 70%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.06);
   color: var(--ink-soft, rgba(14,18,20,0.72));
   backdrop-filter: blur(6px);
@@ -877,7 +1087,7 @@ html[data-spw-color-mode="auto"] .spw-discovery-notice--modal :is(
   min-height: 1.65rem;
   padding: 0.2rem 0.55rem;
   font-size: 0.68rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 /* Matte high-contrast variant for credits (clear, premium, readable on any material) */
@@ -931,4 +1141,80 @@ html[data-spw-base-metamaterial="matte"] .spw-discovery-notice .spw-discovery-no
   outline: none;
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 26%, transparent);
   transform: translateY(-1px);
+}
+
+/* Give the working footer more room than the directory; legal copy gets a row. */
+.site-footer__inner > * {
+  min-inline-size: 0;
+}
+
+.site-footer__legal {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 45rem) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  .site-footer :is(button, select, input, .site-footer__nav a, .site-footer__settings-link, .site-footer__return-top) {
+    min-block-size: var(--touch-target-min, 2.75rem);
+  }
+}
+
+/* Native composition controls wrap within the vessel, including long lens names. */
+.site-footer__composition-controls:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.65rem;
+  min-inline-size: 0;
+  margin: 0 0 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--footer-panel-line);
+  border-radius: var(--shape-control, 0.78rem);
+}
+
+.site-footer__composition-controls :is(p, label) {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.site-footer__composition-controls label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.site-footer__composition-controls select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--touch-target-min, 2.75rem);
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-strong);
+  border: 1px solid var(--footer-panel-line);
+  border-radius: var(--shape-control, 0.5rem);
+}
+
+.site-footer__composition-controls select:focus-visible {
+  outline: 2px solid var(--active-op-color, var(--teal));
+  outline-offset: 2px;
+}
+
+.site-footer__composition-impact {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.site-footer__cauldron :is(pre, code, .site-footer__cauldron-expression) {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.site-footer__cauldron pre {
+  white-space: pre-wrap;
 }

@@ -1,0 +1,591 @@
+/* ==========================================================================
+   routes/surfaces/curriculum.css
+   --------------------------------------------------------------------------
+   Scoped route stylesheet for /curriculum/ (body[data-spw-surface="curriculum"]).
+   Owns mobile aesthetics, tablet 2-col and desktop 3-col packing, calm
+   settling across devices, and tactile boundary-test / proof / route-map UI.
+   Uses only canonical rem breakpoint rungs (40rem, 45rem, 61.25rem, 72rem).
+   ========================================================================== */
+
+:where(body[data-spw-surface="curriculum"]) {
+  --spw-debug-layer-owner: "routes";
+  --spw-debug-layer-color: #2c6b61;
+
+  --curriculum-accent: var(--semantic-accent, #245c56);
+  --curriculum-warm: #a25b2a;
+  --curriculum-surface-card: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.88)) 94%, hsl(42 26% 94%));
+  --curriculum-surface-inset: color-mix(in srgb, var(--surface, rgba(255, 255, 255, 0.68)) 92%, hsl(40 20% 91%));
+  --curriculum-border: color-mix(in srgb, var(--curriculum-accent) 20%, var(--line, rgba(14, 18, 20, 0.14)));
+  --curriculum-border-strong: color-mix(in srgb, var(--curriculum-accent) 44%, var(--line, rgba(14, 18, 20, 0.18)));
+  --curriculum-checked-bg: color-mix(in srgb, var(--curriculum-accent) 11%, var(--curriculum-surface-card));
+  --curriculum-code-bg: color-mix(in srgb, var(--ink, #141a1d) 5%, var(--curriculum-surface-inset));
+
+  background:
+    radial-gradient(ellipse 85% 32% at 50% 0%, color-mix(in srgb, var(--curriculum-accent) 7%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(248, 246, 241, 0.98), rgba(238, 234, 225, 0.98));
+}
+
+:where(html[data-spw-color-mode="dark"] body[data-spw-surface="curriculum"]) {
+  --curriculum-accent: #7fc3b8;
+  --curriculum-warm: #d9a471;
+  --curriculum-surface-card: rgba(24, 30, 33, 0.92);
+  --curriculum-surface-inset: rgba(17, 22, 25, 0.9);
+  --curriculum-border: color-mix(in srgb, var(--curriculum-accent) 22%, rgba(226, 234, 231, 0.12));
+  --curriculum-border-strong: color-mix(in srgb, var(--curriculum-accent) 52%, rgba(226, 234, 231, 0.16));
+  --curriculum-checked-bg: color-mix(in srgb, var(--curriculum-accent) 16%, rgba(24, 30, 33, 0.95));
+  --curriculum-code-bg: rgba(11, 15, 18, 0.92);
+
+  background:
+    radial-gradient(ellipse 85% 32% at 50% 0%, color-mix(in srgb, var(--curriculum-accent) 9%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(13, 17, 20, 0.99), rgba(10, 13, 16, 0.99));
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html[data-spw-color-mode="auto"] body[data-spw-surface="curriculum"]) {
+    --curriculum-accent: #7fc3b8;
+    --curriculum-warm: #d9a471;
+    --curriculum-surface-card: rgba(24, 30, 33, 0.92);
+    --curriculum-surface-inset: rgba(17, 22, 25, 0.9);
+    --curriculum-border: color-mix(in srgb, var(--curriculum-accent) 22%, rgba(226, 234, 231, 0.12));
+    --curriculum-border-strong: color-mix(in srgb, var(--curriculum-accent) 52%, rgba(226, 234, 231, 0.16));
+    --curriculum-checked-bg: color-mix(in srgb, var(--curriculum-accent) 16%, rgba(24, 30, 33, 0.95));
+    --curriculum-code-bg: rgba(11, 15, 18, 0.92);
+
+    background:
+      radial-gradient(ellipse 85% 32% at 50% 0%, color-mix(in srgb, var(--curriculum-accent) 9%, transparent), transparent 72%),
+      linear-gradient(180deg, rgba(13, 17, 20, 0.99), rgba(10, 13, 16, 0.99));
+  }
+}
+
+/* Cluster stack rhythm: clear visual breathing room between sections */
+:where(body[data-spw-surface="curriculum"] main > [data-spw-cluster]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-stack-gap, clamp(1rem, 2.2vw, 1.65rem));
+  min-width: 0;
+}
+
+/* Hero figure settles cleanly beside copy on desktop and frames warmly on mobile */
+:where(body[data-spw-surface="curriculum"] #curriculum-hero .topic-hero-copy) {
+  display: grid;
+  gap: clamp(0.72rem, 1.5vw, 1.05rem);
+  align-content: start;
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] #curriculum-hero .spec-kicker) {
+  max-inline-size: none;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+:where(body[data-spw-surface="curriculum"] #curriculum-hero figure.topic-photo-card) {
+  margin: 0;
+  border-radius: var(--shell-panel-radius, 10px);
+  border: 1px solid var(--curriculum-border);
+  background: var(--curriculum-surface-card);
+  overflow: clip;
+}
+
+:where(body[data-spw-surface="curriculum"] #curriculum-hero figure.topic-photo-card img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 512 / 397;
+  object-fit: cover;
+}
+
+:where(body[data-spw-surface="curriculum"] #curriculum-hero figure.topic-photo-card figcaption) {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.72rem 0.9rem;
+  font-size: var(--text-size-sm, 0.88rem);
+  line-height: 1.48;
+}
+
+/* Reason strip inside hero: crisp equal-height cards on mobile through desktop */
+:where(body[data-spw-surface="curriculum"] .spw-reason-strip) {
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+:where(body[data-spw-surface="curriculum"] .spw-reason-strip > div) {
+  padding: 0.68rem 0.82rem;
+  border-radius: var(--shell-panel-radius-tight, 6px);
+  border: 1px solid var(--curriculum-border);
+  background: var(--curriculum-surface-inset);
+  height: 100%;
+}
+
+:where(body[data-spw-surface="curriculum"] .spw-reason-strip p) {
+  margin: 0;
+  font-size: var(--text-size-sm, 0.88rem);
+  line-height: 1.48;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.74));
+}
+
+/* Page index: clean multi-column jump grid on tablet/desktop, touch-friendly on mobile */
+:where(body[data-spw-surface="curriculum"] .page-index) {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--shell-panel-radius, 10px);
+  border: 1px solid var(--curriculum-border);
+  background: var(--curriculum-surface-card);
+}
+
+:where(body[data-spw-surface="curriculum"] .page-index ul) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.38rem 0.85rem;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(body[data-spw-surface="curriculum"] .page-index a) {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.35rem;
+  padding-block: 0.25rem;
+  line-height: 1.35;
+}
+
+/* Code blocks and inline code never cause horizontal page scroll */
+:where(body[data-spw-surface="curriculum"] pre) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--shell-panel-radius-tight, 6px);
+  border: 1px solid var(--curriculum-border);
+  background: var(--curriculum-code-bg);
+  font-size: clamp(0.78rem, 0.74rem + 0.2vw, 0.88rem);
+  line-height: 1.55;
+}
+
+:where(body[data-spw-surface="curriculum"] :not(pre) > code) {
+  overflow-wrap: anywhere;
+}
+
+/* Track cards (#seats) & module cards (#modules-stub) */
+:where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.8rem, 1.8vw, 1.15rem);
+  align-items: stretch;
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid > .spw-panel) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid > .spw-panel h3) {
+  margin: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid > .spw-panel > p:not(.spec-kicker)) {
+  margin: 0;
+  font-size: var(--text-size-sm, 0.9rem);
+  color: var(--ink-soft, rgba(14, 18, 20, 0.74));
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid ol) {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.42rem;
+  font-size: var(--text-size-sm, 0.9rem);
+  line-height: 1.48;
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-modules-grid) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.75rem, 1.6vw, 1rem);
+  align-items: stretch;
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-modules-grid > .frame-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.92rem 1rem;
+  border-radius: var(--shell-panel-radius, 10px);
+  border: 1px solid var(--curriculum-border);
+  background: var(--curriculum-surface-card);
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-modules-grid > .frame-card span:not(.frame-card-sigil)) {
+  font-size: var(--text-size-sm, 0.89rem);
+  line-height: 1.5;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.78));
+}
+
+/* Blockquotes in #tiny-show and #dream-on-it */
+:where(body[data-spw-surface="curriculum"] blockquote) {
+  margin: 0;
+  padding: 0.85rem 1.05rem;
+  border-inline-start: 3px solid var(--curriculum-accent);
+  border-radius: 0 var(--shell-panel-radius-tight, 6px) var(--shell-panel-radius-tight, 6px) 0;
+  background: var(--curriculum-surface-inset);
+}
+
+:where(body[data-spw-surface="curriculum"] blockquote p) {
+  margin: 0;
+}
+
+/* Boundary Test Form */
+:where(body[data-spw-surface="curriculum"] .boundary-test-form) {
+  display: grid;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-test-form fieldset) {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--curriculum-border);
+  border-radius: var(--shell-panel-radius-tight, 6px);
+  background: var(--curriculum-surface-inset);
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-test-form legend) {
+  padding-inline: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-check) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.55rem 0.68rem;
+  border-radius: var(--shell-panel-radius-tight, 6px);
+  border: 1px solid transparent;
+  background: var(--curriculum-surface-card);
+  font-size: var(--text-size-sm, 0.9rem);
+  line-height: 1.48;
+  cursor: pointer;
+  transition:
+    background-color var(--shell-duration-fast, 140ms) var(--shell-ease, ease),
+    border-color var(--shell-duration-fast, 140ms) var(--shell-ease, ease);
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-check input[type="checkbox"]) {
+  margin-block-start: 0.22rem;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  accent-color: var(--curriculum-accent);
+  flex-shrink: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-check:has(input:checked)) {
+  border-color: var(--curriculum-border-strong);
+  background: var(--curriculum-checked-bg);
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-reflection),
+:where(body[data-spw-surface="curriculum"] .proof-capture__field) {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-reflection > span),
+:where(body[data-spw-surface="curriculum"] .proof-capture__field > span) {
+  font-size: var(--text-size-sm, 0.88rem);
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-reflection textarea),
+:where(body[data-spw-surface="curriculum"] .proof-textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 68ch;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--curriculum-border);
+  border-radius: var(--shell-panel-radius-tight, 6px);
+  background: var(--curriculum-surface-card);
+  color: inherit;
+  font: 0.9rem/1.5 var(--site-mono-font, ui-monospace, monospace);
+  resize: vertical;
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-reflection textarea:focus-visible),
+:where(body[data-spw-surface="curriculum"] .proof-textarea:focus-visible) {
+  outline: 2px solid var(--focus-ring, var(--curriculum-accent));
+  outline-offset: 2px;
+  border-color: var(--curriculum-border-strong);
+}
+
+:where(body[data-spw-surface="curriculum"] .proof-capture) {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] .boundary-actions),
+:where(body[data-spw-surface="curriculum"] .proof-actions),
+:where(body[data-spw-surface="curriculum"] .progress-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+}
+
+:where(body[data-spw-surface="curriculum"] :is(.boundary-status, .proof-status, .progress-status)) {
+  font-family: var(--site-mono-font, ui-monospace, monospace);
+  font-size: 0.78rem;
+  color: var(--curriculum-accent);
+}
+
+/* Local Route Map (#progress-stub) */
+:where(body[data-spw-surface="curriculum"] .progress-map) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+:where(body[data-spw-surface="curriculum"] .progress-item) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.65rem;
+  row-gap: 0.15rem;
+  align-items: start;
+  padding: 0.68rem 0.82rem;
+  border: 1px solid var(--curriculum-border);
+  border-radius: var(--shell-panel-radius-tight, 6px);
+  background: var(--curriculum-surface-card);
+  cursor: pointer;
+  transition:
+    background-color var(--shell-duration-fast, 140ms) var(--shell-ease, ease),
+    border-color var(--shell-duration-fast, 140ms) var(--shell-ease, ease);
+}
+
+:where(body[data-spw-surface="curriculum"] .progress-item input[type="checkbox"]) {
+  grid-row: 1 / span 2;
+  margin-block-start: 0.18rem;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  accent-color: var(--curriculum-accent);
+}
+
+:where(body[data-spw-surface="curriculum"] .progress-item .progress-title) {
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.32;
+}
+
+:where(body[data-spw-surface="curriculum"] .progress-item .progress-meta) {
+  font-family: var(--site-mono-font, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.7));
+}
+
+:where(body[data-spw-surface="curriculum"] .progress-item[data-complete]),
+:where(body[data-spw-surface="curriculum"] .progress-item:has(input:checked)) {
+  border-color: var(--curriculum-border-strong);
+  background: var(--curriculum-checked-bg);
+}
+
+/* Machine-extension fold (#for-agents) */
+:where(body[data-spw-surface="curriculum"] .curriculum-reference-fold) {
+  border: 1px solid var(--curriculum-border);
+  border-radius: var(--shell-panel-radius, 10px);
+  background: var(--curriculum-surface-inset);
+  padding: 0.75rem 0.95rem;
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-reference-fold > summary) {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  min-block-size: 2.25rem;
+  display: flex;
+  align-items: center;
+}
+
+:where(body[data-spw-surface="curriculum"] .curriculum-reference-fold__body) {
+  display: grid;
+  gap: var(--surface-gap, 1rem);
+  margin-block-start: 0.85rem;
+}
+
+:where(body[data-spw-surface="curriculum"] .spw-ontology-list) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+:where(body[data-spw-surface="curriculum"] .spw-ontology-list dt) {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--curriculum-accent);
+  margin-block-start: 0.35rem;
+}
+
+:where(body[data-spw-surface="curriculum"] .spw-ontology-list dd) {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--shell-panel-radius-tight, 6px);
+  border: 1px solid var(--curriculum-border);
+  background: var(--curriculum-surface-card);
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--text-size-sm, 0.88rem);
+  line-height: 1.5;
+}
+
+/* Coarse pointer comfort on mobile & tablets */
+@media (pointer: coarse) {
+  :where(body[data-spw-surface="curriculum"] .page-index a),
+  :where(body[data-spw-surface="curriculum"] .boundary-check),
+  :where(body[data-spw-surface="curriculum"] .progress-item),
+  :where(body[data-spw-surface="curriculum"] .curriculum-reference-fold > summary) {
+    min-block-size: var(--touch-target-min, 2.75rem);
+  }
+}
+
+/* Tablet packing (45rem–61.25rem): clean 2-up rhythm with zero half-row orphans */
+@media (min-width: 45rem) {
+  :where(body[data-spw-surface="curriculum"] #curriculum-hero .spw-reason-strip) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .page-index ul) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid > :nth-child(3):last-child) {
+    grid-column: 1 / -1;
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid > :nth-child(3):last-child ol) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.4rem;
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-modules-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .progress-map) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .progress-item--capstone) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop / broadsheet packing (>= 61.25rem): split hero, 3-up tracks, 3x2 modules, 3x2 map */
+@media (min-width: 61.25rem) {
+  :where(body[data-spw-surface="curriculum"] #curriculum-hero) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(17.5rem, 0.88fr);
+    gap: clamp(0.9rem, 1.8vw, 1.45rem);
+    align-items: start;
+  }
+
+  :where(body[data-spw-surface="curriculum"] #curriculum-hero > [data-spw-slot="header"]) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  :where(body[data-spw-surface="curriculum"] #curriculum-hero > [data-spw-slot="body"]) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  :where(body[data-spw-surface="curriculum"] #curriculum-hero > [data-spw-slot="figure"]) {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  :where(body[data-spw-surface="curriculum"] .page-index ul) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid > :nth-child(3):last-child) {
+    grid-column: auto;
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid > :nth-child(3):last-child ol) {
+    grid-template-columns: 1fr;
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-modules-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .progress-map) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(body[data-spw-surface="curriculum"] .spw-ontology-list) {
+    grid-template-columns: minmax(14rem, 0.34fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.65rem 1.15rem;
+  }
+
+  :where(body[data-spw-surface="curriculum"] .spw-ontology-list dt) {
+    padding-block-start: 0.65rem;
+  }
+}
+
+/* Wide desktop (>= 72rem): pair #curriculum-hero figure comfortably beside copy */
+@media (min-width: 72rem) {
+  :where(body[data-spw-surface="curriculum"] #curriculum-hero) {
+    align-items: start;
+  }
+
+  :where(body[data-spw-surface="curriculum"] #curriculum-hero figure.topic-photo-card) {
+    position: sticky;
+    top: var(--spw-scroll-target-top-clearance, 5rem);
+  }
+}
+
+/* Calm hover lift only on fine pointers; disabled under reduced motion */
+@media (hover: hover) and (pointer: fine) {
+  :where(body[data-spw-surface="curriculum"] .curriculum-modules-grid > .frame-card),
+  :where(body[data-spw-surface="curriculum"] .progress-item) {
+    transition:
+      transform var(--shell-duration-fast, 140ms) var(--shell-settle-ease, ease),
+      border-color var(--shell-duration-fast, 140ms) var(--shell-ease, ease),
+      background-color var(--shell-duration-fast, 140ms) var(--shell-ease, ease);
+  }
+
+  :where(body[data-spw-surface="curriculum"] .curriculum-modules-grid > .frame-card:hover),
+  :where(body[data-spw-surface="curriculum"] .progress-item:hover) {
+    border-color: var(--curriculum-border-strong);
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(body[data-spw-surface="curriculum"] :is(.boundary-check, .progress-item, .curriculum-modules-grid > .frame-card)) {
+    transition: none;
+    transform: none;
+  }
+}

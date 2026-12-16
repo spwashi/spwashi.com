@@ -1,4 +1,4 @@
-# Review 2026-07-12 — keep as the chrome owner, narrowed to header, section handle, breadcrumbs, and footer behavior.
+# Review 2026-11-06 — keep as the chrome owner, narrowed to header, section handle, breadcrumbs, and footer behavior; the next slice is what the rail's & layer calls a component.
 # Plan Index — Chrome, Navigation, and Metaphysical Wonder (2026 review)
 #
 # Improve the primary navigation (header via <spw-site-header>), section handles, breadcrumbs, and footer so they are genuinely pleasant on mobile, encourage…
@@ -6,50 +6,50 @@
 #>plan_chrome_navigation_wonder_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
+
+expression = #>chrome_navigation_wonder[prime]{header.rail.breadcrumbs}(shell)<way_back>
 
 operation = "prime"
 fixity = "tending"
 
 intent: .{
- goal = `Improve the primary navigation (header via <spw-site-header>), section handles, breadcrumbs, and footer so they are genuinely pleasant on mobile, encourage curiosity/discovery/wonder, and feel like part of the Spw attentional field rather than administrative chrome. Simultaneously honor the philosophical shift: operators as "elements or forces" for metaphysical play (grammar of thought, interactions that produce resonance and emergence), with surface theming carried by the semantic accent family rather than direct operator hues. This keeps the operator palette as a stable, inspectable "periodic table" of forces while surfaces and ornament project lived accent. Support the longer-term vision of a scientifically-social component taxonomy: a model with enough depth and rhythmic discovery that it naturally invites wonder about the underlying sciences of attention, systemic resonance, and emergence — and makes art a natural extension rather than a separate domain.`
- owner = `chrome-navigation-wonder`
- kind = `plan`
- bucket = `css_layout_interaction`
- artifact_shape = `PLAN.md | FIX.md | index.spw`
+ owner = #chrome_navigation_wonder
+ kind = #!plan
+ bucket = #!css_layout_interaction
+ artifacts = { @plan, @fix }
+ goal = { header, section_handle, breadcrumbs, footer } & #!mobile_first ~> ^attention_field{ operators[forces], semantic_accent[lived] }<wonder>
 }[reg=facet]
 
 ^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "css_layout_interaction"
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!css_layout_interaction
 }[reg=facet]
 
 ^"conceptual_model"{
- thesis = `Chrome participates in the attention field — mobile-first pleasure, wonder, operators as forces not admin paint.`
- concepts = #[
-  `section-handle`,
-  `attention-field`,
-  `semantic-accent`,
-  `mobile-chrome`,
-  `cognitive-navigation`,
- ][reg=set]
- surfaces = #[
-  `public/css/shell/chrome/`,
-  `public/js/runtime/attention/`,
-  `.spw/surfaces/menu-field.spw`,
- ][reg=set]
- fixity_tier = `tending`
+ thesis = chrome & attention_field ~> ^operators{ periodic_table } ~ ^surface{ semantic_accent }
+ concepts = { section_handle, attention_field, semantic_accent, mobile_chrome, cognitive_navigation }
+ surfaces = { @section_handle, @section_context, @navigation, @footer, @menu_field }
+ fixity = #!tending
+}[reg=facet]
+
+^"chrome_algebra"{
+ drawer_gate = css@navigation & js@section_handle ~> DRAWER_MENU_QUERY<shared_posture>
+ edge_hops = { closed_header, collapsed_rail, landmark_rail } ~> !swipe{ cycle_rooms } ~ !open_drawer{ tap_only }
+ force_accent = operators[periodic_table]{ stable } & surfaces[semantic_accent]{ lived } ~> %measure{ wonder }
+ crumb_carry = rail_crumb@page_turn ~> spw_rail_crumb<way_back>
 }[reg=facet]
 
 ^"plan_refinement"{
- tone = `Inviting wayfinding — curiosity without chrome sprawl.`
- accuracy = `Section handle and resonance landed; full scientifically-social taxonomy is long-horizon.`
- direction = `One mobile chrome polish pass on header + handle before new menu experiments.`
- inspiration = `Navigation should feel like entering a workshop, not a settings panel.`
- alignment = `relational-attention-media, space-menu-arcs-electrical, metaphor-primitive-research`
+ tone = wayfinding ~> ?curiosity ~!(chrome_sprawl)
+ accuracy = { pocket_hamburger, shared_drawer_query, closed_toggle_swipe } & ~!(open_drawer_swipe)
+ direction = hold@DRAWER_MENU_QUERY & ~!(fourth_swipe_engine)
+ inspiration = navigation ~ workshop_entry & ~!(settings_panel)
+ alignment = { #navigation_header_disclosure, #interaction_microstates, #touch_gesture_contracts }
 }[reg=facet]
 
 @plans_root: ~"../../../.agents/plans/index.spw"
@@ -57,7 +57,7 @@ intent: .{
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
 @plan: ~"./PLAN.md"
 @fix: ~"./FIX.md"
-@plan_space_menu_arcs_electrical: ~"./space-menu-arcs-electrical/index.spw"
+@plan_space_menu_arcs_electrical: ~"../archive/space-menu-arcs-electrical/index.spw"
 @menu_field: ~"../../../.spw/surfaces/menu-field.spw"
 @circuit_components: ~"../../../.spw/conventions/circuit-components.spw"
 @component_taxonomy: ~"../../../.spw/conventions/component-taxonomy.spw"
@@ -82,51 +82,80 @@ dispatch: .{
 }[reg=facet]
 
 ^"research_bridge"{
- local_research = #[
-  .{ label = `page_spacing_runtime` ; path = `.spw/audits/page-spacing-runtime-synthesis-2026-07.spw` }[reg=facet],
-  .{ label = `vocabulary_metaphor` ; path = `.spw/audits/vocabulary-metaphor-growth-synthesis-2026-07.spw` }[reg=facet],
- ][reg=set]
- rule = `Repo-local audits/appendices/conventions — not external web.`
+ local_research = { #page_spacing_runtime_synthesis, #vocabulary_metaphor_growth_synthesis, @menu_field, @cognitive_navigation }
+ rule = #repo_local_audits & ~!(external_web)
 }[reg=facet]
 
 ^"connection_points"{
- owner_rail = `model-guided-refinement`
- related_plans = #[
-  `space-menu-arcs-electrical`,
- ][reg=set]
+ owner_rail = #model_guided_refinement
+ related_plans = { @plan_space_menu_arcs_electrical }
 }[reg=facet]
 
 ^"absorbs"{
- reviewed = `2026-07-12`
- plans = #[
-  `chrome-distribution-momentum-pass`,
-  `mobile-brace-path-polish`,
-  `shell-harmony-pass`,
-  `shell-semantic-physics`,
-  `space-menu-arcs-electrical`,
- ][reg=set]
- rule = `Absorbed by 2026-07-12 review; see each source review_disposition and archive/2026-07-12-review-execution.md.`
+ reviewed = "2026-07-12"
+ plans = { #chrome_distribution_momentum_pass, #mobile_brace_path_polish, #shell_harmony_pass, #shell_semantic_physics, @plan_space_menu_arcs_electrical }
 }[reg=facet]
 
 ^"owner_claim"{
  claim_id = "plan-chrome_navigation_wonder-001"
  layer = "pragmatic"
- hypothesis = `Improve the primary navigation (header via <spw-site-header>), section handles, breadcrumbs, and footer so they are genuinely pleasant on mobile, encourage curiosity/discovery/wonder, and feel like part of the Spw attentional field rather than administrative chrome. Simultaneously honor the philosophical shift: operators as "elements or forces" for metaphysical play (grammar of thought, interactions that produce resonance and emergence), with surface theming carried by the semantic accent family rather than direct operator hues. This keeps the operator palette as a stable, inspectable "periodic table" of forces while surfaces and ornament project lived accent. Support the longer-term vision of a scientifically-social component taxonomy: a model with enough depth and rhythmic discovery that it naturally invites wonder about the underlying sciences of attention, systemic resonance, and emergence — and makes art a natural extension rather than a separate domain.`
+ expression = chrome[pocket]{ @section_handle & @navigation & @footer } ~> @menu_field<attentional>
+ hypothesis = "Mobile header, section handles, breadcrumbs, and footer participate in the attentional field via semantic accent while keeping operators as stable forces."
  spec_ref = ~"./PLAN.md"
  impl_ref = ~"../../../.spw/surfaces/menu-field.spw"
- probe_ref = `rg 'chrome-navigation-wonder' .agents/plans/chrome-navigation-wonder`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../.spw/surfaces/menu-field.spw unchanged or untested.`
+ probe_ref = `rg -n 'DRAWER_MENU_QUERY|componentOf' public/js/runtime/attention/section-handle.js public/js/runtime/shell/shell-disclosure.js`
+ falsification = "Open-drawer scroll triggers accidental swipes, operators lose periodic palette stability, or mobile chrome drops out of the attentional field."
  status = "active"
 }[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does chrome-navigation-wonder own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of chrome-navigation-wonder?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for chrome-navigation-wonder?`, see = @index#plan_refinement }[reg=facet],
-][reg=set]
+^"invariants"{
+ one_threshold = DRAWER_MENU_QUERY@navigation & DRAWER_MENU_QUERY@section_handle ~> pocket_threshold
+ operator_stability = operators[periodic_table]{ hue_stable } & chrome[surface]{ semantic_accent }
+ handle_focus = locomotion_handle[state]{ reach, return, invitation } & ~!(duplicate_root_attrs)
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Improve the primary navigation (header via <spw-site-header>), section handles, breadcrumbs, and footer so they are genuinely pleasant on…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"validation"{
+ !run{ "npm run check:css" }
+ !run{ "npm run visual:checks -- --ids=home-nav-open" }
+ !run{ "npm run check:local" }
+}[reg=facet]
+
+#>wonder_chrome_navigation_wonder_breadcrumbs
+?["Who owns breadcrumbs: this plan, as the rail's path layer, or spellcraft-authoring, as the trail a spell is made from?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @section_handle
+  ~#hypothesis: "This plan calls breadcrumbs its Phase 2, inherited from cognitive-navigation. spellcraft-authoring says it absorbed cognitive-navigation. The live code sits on both sides: the rail's `.` path layer (d9fe712e) and runtime/experiential/breadcrumb-spell.js, which assembles the trail and the live spell path."
+  ~#tension: "If chrome owns breadcrumbs, the trail is a place to stand. If spellcraft owns them, the trail is an ingredient to carry. With two owners, neither plan finishes the seam."
+  ~#expect: "breadcrumb-spell.js holds nearly every mention and section-handle.js one comment; spells.js none. The trail lives in experiential/, the place in the rail, and no module joins them."
+  ~#probe(run)
+  !probe{ "rg -n 'breadcrumb' public/js/runtime/attention/section-handle.js public/js/runtime/experiential/breadcrumb-spell.js public/js/runtime/memory/spells.js | head -40" }
+  $%[breadcrumbs.chrome, breadcrumbs.spellcraft, breadcrumbs.shared_reader]
+  ~<"./PLAN.md"> ~<"../spellcraft-authoring/PLAN.md">
+}
+
+#>wonder_chrome_navigation_wonder_drawer_swipe
+?["Should an open route drawer answer a swipe at all, or does tap-to-choose stay its only verb?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @navigation
+  ~#hypothesis: "The closed header (02c7757a), the section-handle rail and the landmark rail already cycle rooms on swipe. shell-disclosure.js has no swipe handling, so the open drawer is the last of the four edges this plan named."
+  ~#tension: "Finishing the set makes the gesture learnable everywhere. But an open drawer is a list a reader scrolls and taps, and gesture-state-refinement spent its passes removing accidental activations during scrolling. A swipe that travels from inside a list can land somewhere the reader did not choose. wonder_history_drawer asks how the drawer should swipe; this question asks whether it should."
+  ~#expect: "grep prints 0, and on a phone the open list scrolls only vertically, so a sideways swipe inside it has no competing meaning yet."
+  ~#probe(read)
+  !probe{ "grep -c swipe public/js/runtime/shell/shell-disclosure.js; then on a phone, open the drawer on /about/ and try to scroll the list sideways" }
+  $%[drawer.swipe_cycles, drawer.tap_only]
+  ~<"./PLAN.md"> ~<"../../../public/js/runtime/shell/shell-disclosure.js"> ~<"../../../.spw/caches/history-conflict-strands-2026-09.spw">
+}
+
+#>wonder_chrome_navigation_wonder_component_name
+?["When a component has no heading, what should the rail's & layer call it?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @plan @section_handle
+  ~#taste: "The & layer should name the thing the reader is on in words the page already holds, and if those words are Spw, the rail teaches a slot by reading it."
+  ~#hypothesis: "Reading the nearest expression's subject[mode] gives every unheaded component a name without new copy: home's lens panels would read home[reading], home[systems], home[play] and home[studio], from ledes that already carry them."
+  ~#tension: "A heading is the creator's voice and helps every reader, rail or not; an expression slot is terse and may read as code to a visitor who does not yet hold Spw. The kind ('lens') is honest but names nothing."
+  ~#expect: "componentOf in section-handle.js reads h2, h3, h4, figcaption and .frame-card-title, then data-spw-kind; home's four .mode-panel sections hold none of those, and each lede carries data-spw-semantic-expression."
+  ~#unblocks: "PLAN.md next slice 1"
+  ~#probe(run)
+  !probe{ "rg -n 'function componentOf' -A8 public/js/runtime/attention/section-handle.js; rg -o 'home.perspective.[a-z]+\" data-spw-semantic-expression=\"[^\"]+' index.html" }
+  $%[name.heading_copy, name.expression_slot, name.kind]
+}

@@ -1,0 +1,276 @@
+<spw-page
+    title="Spwashi • Spellcraft Bench"
+    description="A deterministic QA bench for spellcraft phases, operator atoms, effect residue, and reproducible screenshots."
+    canonical="https://spwashi.com/design/experiments/spellcraft/"
+    og_title="Spwashi • Spellcraft Bench"
+    og_description="A deterministic QA bench for spellcraft phases, operator atoms, effect residue, and reproducible screenshots."
+    robots="noindex"
+    breadcrumb_label="Spellcraft Bench"
+    header_current="Spellcraft Bench"
+    header_current_href="/design/experiments/spellcraft/"
+    header_indicator="website"
+    surface="website"
+    page_family="spec"
+    page_role="qa-bench"
+    page_modes="reading inspect compare"
+    wonder="reproducibility recognition"
+    route_family="design experiments qa"
+    layout="wide"
+    features="operators navigator console inspectability"
+    related_routes="/design/experiments/|/design/|/design/components/"
+    stylesheet_mode="scoped"
+></spw-page>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <spw-site-head></spw-site-head>
+</head>
+<body
+    data-spw-surface="website"
+    data-spw-stylesheet-mode="scoped"
+    data-spw-features="operators navigator console inspectability"
+    data-spw-route-family="design experiments qa"
+    data-spw-context="verification"
+    data-spw-wonder="reproducibility recognition"
+    data-spw-page-family="spec"
+    data-spw-page-modes="reading inspect compare"
+    data-spw-page-seed="page_design_experiments_spellcraft_bench"
+    data-spw-page-role="qa-bench"
+    data-spw-layout="wide"
+    data-spw-related-routes="/design/experiments/|/design/|/design/components/" data-spw-display-layer="reader">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+    <nav aria-label="Bench navigation">
+        <a href="/design/">design</a>
+        <a href="/design/experiments/">experiments</a>
+        <a href="/design/components/">components</a>
+        <a href="/topics/">topics</a>
+    </nav>
+</header>
+
+<main id="main-content">
+    <article class="spw-frame" id="spellcraft-bench" data-spw-kind="frame" data-spw-role="reference">
+        <header data-spw-slot="header">
+            <h1>Spellcraft Bench</h1>
+            <p class="" data-spw-textual-role="note">Every specimen below is authored in static markup with explicit state bundles, so a screenshot taken today matches one taken next month unless a contract changed. Capture order for QA runs: vessel phases, atom grammar, ledger residue, decompose walkthrough.</p>
+        </header>
+
+        <section data-spw-anatomy="specimen-set" aria-labelledby="bench-phases">
+            <h2 id="bench-phases">1. Vessel phases (static state bundles)</h2>
+            <p>Four hosts carrying each <code>data-spw-cauldron-state</code> phase token. CSS must render each distinctly with no JS present.</p>
+            <div class="frame-grid">
+                <div class="frame-panel site-footer__cauldron" data-spw-cauldron data-spw-cauldron-state="phase:empty count:0">
+                    <strong>empty</strong> <code>phase:empty count:0</code>
+                </div>
+                <div class="frame-panel site-footer__cauldron" data-spw-cauldron data-spw-cauldron-state="phase:primed count:1">
+                    <strong>primed</strong> <code>phase:primed count:1</code>
+                </div>
+                <div class="frame-panel site-footer__cauldron" data-spw-cauldron data-spw-cauldron-state="phase:mixing count:2">
+                    <strong>mixing</strong> <code>phase:mixing count:2</code>
+                </div>
+                <div class="frame-panel site-footer__cauldron" data-spw-cauldron data-spw-cauldron-state="phase:spell-ready count:3">
+                    <strong>spell-ready</strong> <code>phase:spell-ready count:3</code>
+                </div>
+            </div>
+        </section>
+
+        <section data-spw-anatomy="specimen-set" aria-labelledby="bench-atoms">
+            <h2 id="bench-atoms">2. Atom grammar (operator × operand)</h2>
+            <p>Operand-bearing atoms show the binding seam; bare operators read as open valences (italic, dimmed). Combinatoric probe: <code>[data-spw-op~="operator:frame"]</code>.</p>
+            <p>
+                <span class="spell-ingredient" data-spw-atom="chip" data-spw-op="operator:frame operand:address position:prefix"><span class="spell-ingredient-prefix">#&gt;</span><span class="spell-ingredient-nucleus">address</span></span>
+                <span class="spell-ingredient" data-spw-atom="chip" data-spw-op="operator:probe operand:system position:prefix"><span class="spell-ingredient-prefix">^</span><span class="spell-ingredient-nucleus">system</span></span>
+                <span class="spell-ingredient" data-spw-atom="chip" data-spw-op="operand:orientation position:postfix"><span class="spell-ingredient-nucleus">orientation</span><span class="spell-ingredient-postfix">.</span></span>
+                <span class="spell-ingredient" data-spw-atom="chip" data-spw-op="operator:frame position:prefix"><span class="spell-ingredient-prefix">#&gt;</span><span class="spell-ingredient-nucleus">(open valence)</span></span>
+                <span class="cauldron-ingredient" data-spw-cauldron-ingredient data-spw-op="operator:stream operand:structure position:prefix" data-spw-semantic-expression="~structure">~structure</span>
+            </p>
+            <h3>Sigil anatomy (raw vs hydrated)</h3>
+            <p>Chips below are authored as fused text; with JS the sigil-anatomy module wraps <code>.spw-sigil</code>/<code>.spw-operand</code> with spacing preserved (inspect to compare raw source vs hydrated DOM — zero layout shift is the contract). Without JS the fused text is the reading.</p>
+            <p>
+                <a class="spw-chip" data-spw-handle="true" href="/now/" data-spw-operator="substrate" data-spw-action="support">$now</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="value" data-spw-action="materialize">*topics</a>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-spw-operator="ground" data-spw-action="ground">.orientation</button>
+            </p>
+            <h3>Disposition physics (container determines payload)</h3>
+            <p>The same chip under each disposition. Charge pulls inward, discharge radiates, reference points (dotted), dereference resolves (solid).</p>
+            <p>
+                <span data-spw-op-disposition="charge"><button class="spw-chip" data-spw-handle="true" type="button" data-spw-operator="substrate" data-spw-action="support">$in_a_charging_vessel</button></span>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-spw-operator="action" data-spw-op-disposition="discharge" data-spw-action="apply">!discharge[cast]</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-spw-operator="binding" data-spw-op-disposition="reference" data-spw-action="configure">=minted_reference</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-spw-operator="potential" data-spw-op-disposition="dereference" data-spw-action="explore">~resolved_dereference</button>
+            </p>
+        </section>
+
+        <section data-spw-anatomy="specimen-set" aria-labelledby="bench-affordances">
+            <h2 id="bench-affordances">2a. Effect vocabulary (one table, one source)</h2>
+            <p>Verbs per operator role from <code>OPERATOR_AFFORDANCES</code> in <code>kernel/shared.js</code>. Bold rows are Spwashi-given vocabulary; the rest are intent-derived drafts awaiting tuning. Atom tooltips read from the same table.</p>
+            <div style="overflow-x: auto;">
+            <table>
+                <thead><tr><th>sigil</th><th>role</th><th>affords</th></tr></thead>
+                <tbody>
+                    <tr><td><code>$</code></td><td><strong>substrate</strong></td><td><strong>charge, inspect</strong></td></tr>
+                    <tr><td><code>!</code></td><td><strong>action</strong></td><td><strong>prime, dry-run, preview</strong></td></tr>
+                    <tr><td><code>&amp;</code></td><td><strong>subject</strong></td><td><strong>collect</strong></td></tr>
+                    <tr><td><code>@</code></td><td><strong>perspective</strong></td><td><strong>trace, pivot</strong></td></tr>
+                    <tr><td><code>~</code></td><td><strong>potential</strong></td><td><strong>store, discharge</strong></td></tr>
+                    <tr><td><code>#&gt;</code></td><td>frame</td><td>ring, address</td></tr>
+                    <tr><td><code>#:</code></td><td>layer</td><td>peel, sound</td></tr>
+                    <tr><td><code>#</code></td><td>vibration</td><td>name, resonate</td></tr>
+                    <tr><td><code>.</code></td><td>ground</td><td>settle, return</td></tr>
+                    <tr><td><code>^</code></td><td>integration</td><td>lift, join</td></tr>
+                    <tr><td><code>?</code></td><td>wonder</td><td>open, ask</td></tr>
+                    <tr><td><code>*</code></td><td>value</td><td>weigh, mark</td></tr>
+                    <tr><td><code>=</code></td><td>binding</td><td>pin, label</td></tr>
+                    <tr><td><code>%</code></td><td>normalize</td><td>measure, tune</td></tr>
+                    <tr><td><code>&lt;</code> <code>&gt;</code></td><td>concept / edge</td><td>enter, bound / close, seal</td></tr>
+                    <tr><td><code>(</code> <code>[</code> <code>{</code></td><td>scene / mode / direction</td><td>stage, observe / choose, compare / steer, hold</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section data-spw-anatomy="specimen-set" aria-labelledby="bench-contour">
+            <h2 id="bench-contour">2b. Contour anatomy (static)</h2>
+            <p>A contour is a compound expression painted over an article; the brace type is the semantic slot. Parser: <code>parseContourExpression</code> in <code>kernel/shared.js</code>. The painting overlay itself is gated design work — this specimen documents the grammar only.</p>
+            <p class="" data-spw-textual-role="note" style="font-family: var(--site-mono-font, monospace);">
+                <span data-spw-contour-head>topic</span><span data-spw-contour-slot="payload">(primary payload)</span><span data-spw-contour-slot="mode">[mode]</span><span data-spw-contour-slot="queue">{specific discussion queue…}</span>
+            </p>
+        </section>
+
+        <section data-spw-anatomy="specimen-set" aria-labelledby="bench-ledger">
+            <h2 id="bench-ledger">3. Effect ledger residue</h2>
+            <p>With JS: the buttons below seed and read <code>window.spwEffects</code>; the <code>&lt;html&gt;</code> element carries <code>data-spw-effects="count:n last:kind"</code>. Without JS this section stays prose — the ledger is residue, never load-bearing.</p>
+            <p>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-bench-action="seed-effect" data-spw-operator="action" data-spw-action="apply">!seed[one_effect]</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-bench-action="list-effects" data-spw-operator="wonder" data-spw-action="inspect">? list to console</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-bench-action="clear-effects" data-spw-operator="binding">=clear[ledger]</button>
+            </p>
+            <output data-bench-ledger-readout aria-live="polite"></output>
+        </section>
+
+        <section data-spw-anatomy="specimen-set" aria-labelledby="bench-decompose">
+            <h2 id="bench-decompose">4. Decompose walkthrough (the gated demo)</h2>
+            <ol>
+                <li>Hold-prime any living term or brace on a content route to gather ingredients.</li>
+                <li>Save a working set from the spell dock (checkpoint).</li>
+                <li>Press <code>$ decompose</code> on the saved bundle card: its registry re-enters the cauldron through <code>spell:capture</code>.</li>
+                <li>Confirm the vessel phase bundle advances and the ledger records <code>spell-decomposed</code>.</li>
+            </ol>
+            <p class="" data-spw-textual-role="note">This walkthrough is the promotion gate for the decompose verb: it must feel like reopening a draft, not replaying a log.</p>
+        </section>
+
+        <section id="wander-spells" data-spw-anatomy="specimen-set" aria-labelledby="bench-wander"
+            data-spw-semantic-expression="spell[wander]{seed.route.hold.cast.notice.upkeep}(bench)<receipt>">
+            <h2 id="bench-wander">5. Wander spells (QA as a walk)</h2>
+            <p id="wander-spells-lede" data-spw-textual-role="lede" data-spw-copy-unit="spellcraft.wander.lede"
+                data-spw-semantic-expression="spell[wander]{walk.hold.cast.notice}(seed)<walk>">The team checks the site by walking it. Each spell below is one walk: a place to go, one thing to carry, one verb to cast on arrival, and the crack this path tends to find. The seed is the spell's name, so two people who cast the same spell walk the same ground and can compare what they saw.</p>
+            <ol>
+                <li id="wander-lamina" data-spw-spell="lamina" data-spw-copy-unit="spellcraft.wander.lamina"
+                    data-spw-semantic-expression="spell[wander]{route.image.scan}(lamina)<notice>">
+                    <strong>lamina</strong> — carry a scanned page from the stack to the front door.
+                    <dl>
+                        <dt>walk</dt><dd><a href="/design/folios/#release-set">/design/folios/#release-set</a>, then <a href="/#home-title">home</a>, where the No. 20 folio waits beside the name</dd>
+                        <dt>hold</dt><dd>an image: one folio scan, paper sealed under its laminate</dd>
+                        <dt>cast</dt><dd><em>Find a prompt</em></dd>
+                        <dt>notice</dt><dd>a scan cropped to fill a frame, a laminate with no rim, or a prompt that describes a render when what you held was paper</dd>
+                        <dt>sense</dt><dd><code>npm run sense -- wander lamina</code> · still <code>home-folio-hero</code></dd>
+                        <dt>attention kept</dt><dd>walked again whenever the weekly five turn over, so the page it checks is always this week's paper</dd>
+                    </dl>
+                </li>
+                <li id="wander-wash" data-spw-spell="wash" data-spw-copy-unit="spellcraft.wander.wash"
+                    data-spw-semantic-expression="spell[wander]{route.image.ink}(wash)<still>">
+                    <strong>wash</strong> — read the recipe hero after dark.
+                    <dl>
+                        <dt>walk</dt><dd><a href="/recipes/#recipe-field">/recipes/#recipe-field</a> with the dark palette on</dd>
+                        <dt>hold</dt><dd>an image: the cream-and-ochre wash behind the kitchen's opening</dd>
+                        <dt>cast</dt><dd><em>Nourish</em></dd>
+                        <dt>notice</dt><dd>ink that collapses into the darkened wash, so a heading reads as texture instead of words</dd>
+                        <dt>sense</dt><dd><code>npm run sense -- wander wash</code> · still <code>recipes-hero-dark</code></dd>
+                        <dt>attention kept</dt><dd>the climate chapter of the review; walked after any change to a theme pack or the dark palette</dd>
+                    </dl>
+                </li>
+                <li id="wander-seats" data-spw-spell="seats" data-spw-copy-unit="spellcraft.wander.seats"
+                    data-spw-semantic-expression="spell[wander]{route.variant.lens}(seats)<notice>">
+                    <strong>seats</strong> — sit in each lens seat and carry two views of one component.
+                    <dl>
+                        <dt>walk</dt><dd><a href="/design/components/#lens-seats">/design/components/#lens-seats</a></dd>
+                        <dt>hold</dt><dd>a component variant: turn a seat's lens, hold the panel it reveals, turn it again, hold the second</dd>
+                        <dt>cast</dt><dd><em>Mix</em>, with both variants of the same component in the vessel</dd>
+                        <dt>notice</dt><dd>a variant that only exists once scripts run, a seat whose pressed state disappears in high contrast, or a mix that cannot tell the two views apart</dd>
+                        <dt>sense</dt><dd><code>npm run sense -- wander seats</code> · no still yet</dd>
+                        <dt>attention kept</dt><dd>whoever changes the lens owner or the variant marks walks this before the change lands</dd>
+                    </dl>
+                </li>
+                <li id="wander-siblings" data-spw-spell="siblings" data-spw-copy-unit="spellcraft.wander.siblings"
+                    data-spw-semantic-expression="spell[wander]{route.term.depth}(siblings)<notice>">
+                    <strong>siblings</strong> — read the kitchen's notes at genre depth, one paragraph at a time.
+                    <dl>
+                        <dt>walk</dt><dd><a href="/recipes/#recipe-field-note">/recipes/#recipe-field-note</a> down through the sensory and technique notes</dd>
+                        <dt>hold</dt><dd>a term: <em>culture day</em>, then one genre-depth note beside it</dd>
+                        <dt>cast</dt><dd><em>Mix</em></dd>
+                        <dt>notice</dt><dd>a genre sibling duplicated: two notes telling the same kitchen twice, or a genre note standing beside its plainer twin when only one should show</dd>
+                        <dt>sense</dt><dd><code>npm run sense -- wander siblings</code> · no still yet</dd>
+                        <dt>attention kept</dt><dd>the copy pass that edits one note in a cluster walks the rest of its siblings in the same sitting</dd>
+                    </dl>
+                </li>
+                <li id="wander-pocket" data-spw-spell="pocket" data-spw-copy-unit="spellcraft.wander.pocket"
+                    data-spw-semantic-expression="spell[wander]{route.image.chrome}(pocket)<still>">
+                    <strong>pocket</strong> — open the site from a phone's home screen and keep a trail.
+                    <dl>
+                        <dt>walk</dt><dd><a href="/#home-title">home</a>, installed and opened standalone, at pocket width</dd>
+                        <dt>hold</dt><dd>an image and a component: the No. 20 folio preview, then the ingredient chip in its corner</dd>
+                        <dt>cast</dt><dd><em>Save trail</em></dd>
+                        <dt>notice</dt><dd>a standalone crop that shrinks the folio to a stamp, chips crowding one corner, or a saved trail coming back into the pot as a new ingredient</dd>
+                        <dt>sense</dt><dd><code>npm run sense -- wander pocket</code> · one still: home, with the ingredient chip opened</dd>
+                        <dt>attention kept</dt><dd>walked on a real phone at each release threshold, by whoever cut the release</dd>
+                    </dl>
+                </li>
+                <li id="wander-anchor" data-spw-spell="anchor" data-spw-copy-unit="spellcraft.wander.anchor"
+                    data-spw-semantic-expression="spell[wander]{route.term.home}(anchor)<notice>">
+                    <strong>anchor</strong> — follow a highlighted spell word with scripts off, then on.
+                    <dl>
+                        <dt>walk</dt><dd><a href="/topics/search/#spell-ingredients-title">/topics/search/#spell-ingredients-title</a></dd>
+                        <dt>hold</dt><dd>a term: <em>anchor spell</em></dd>
+                        <dt>cast</dt><dd><em>Nourish</em></dd>
+                        <dt>notice</dt><dd>a highlighted word that promises meaning and, with scripts off, gives neither a definition nor a way home</dd>
+                        <dt>sense</dt><dd><code>npm run sense -- wander anchor</code> and <code>npm run audit:living-terms</code> · no still yet</dd>
+                        <dt>attention kept</dt><dd>stays on this list until its word carries the creator's own definition; then it is walked with the living-terms census</dd>
+                    </dl>
+                </li>
+            </ol>
+            <p class="" data-spw-textual-role="note">Casting a spell by name prints its receipt from this page: the seed, the walk, what to hold, what to cast, and what to look for, with the spell's own still first when it has one. What you noticed is yours to write beside it. A spell nobody has walked in a season is due; walking it again is the upkeep that keeps it on this list.</p>
+        </section>
+    </article>
+</main>
+
+<footer class="site-footer">
+    <p>Spellcraft bench — a QA surface. Specimens are contracts made visible; if a screenshot here surprises you, a contract moved.</p>
+</footer>
+
+<script type="module">
+  const readout = document.querySelector('[data-bench-ledger-readout]');
+  const render = () => {
+    const entries = window.spwEffects?.list() || [];
+    readout.textContent = entries.length
+      ? `${entries.length} effects — latest: ${entries[0].label} (${entries[0].kind})`
+      : 'ledger empty';
+  };
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-bench-action]');
+    if (!btn) return;
+    const action = btn.dataset.benchAction;
+    if (action === 'seed-effect') {
+      document.dispatchEvent(new CustomEvent('spw:discovery-reward', {
+        detail: { label: 'Bench specimen effect', summary: 'Seeded deterministically from the spellcraft bench.', rewardKind: 'bench-seed', presentation: 'silent' },
+      }));
+    }
+    if (action === 'list-effects') console.table(window.spwEffects?.list() || []);
+    if (action === 'clear-effects') window.spwEffects?.clear();
+    setTimeout(render, 50);
+  });
+  setTimeout(render, 600);
+</script>
+</body>
+</html>

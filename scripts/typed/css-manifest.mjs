@@ -12,8 +12,14 @@ export const BEHAVIOR_SCOPES = Object.freeze({
     console: [
         '/public/css/components/cauldron.css',
     ],
+    demos: [
+        '/public/css/effects/demos.css',
+    ],
     'feature-discovery': [
         '/public/css/systems/feature-discovery.css',
+    ],
+    'folio-shelf': [
+        '/public/css/components/folio-shelf.css',
     ],
     'media-publishing': [
         '/public/css/components/promo-wonder-cycle.css',
@@ -24,6 +30,9 @@ export const BEHAVIOR_SCOPES = Object.freeze({
     ],
     'rpg-gameplay': [
         '/public/css/systems/surfaces/rpg.css',
+    ],
+    'runtime-atlas': [
+        '/public/css/components/runtime-atlas.css',
     ],
     'svg-surfaces': [
         '/public/css/systems/svg-surfaces.css',
@@ -48,19 +57,24 @@ export const ROUTE_SCOPES = Object.freeze({
         '/public/css/routes/surfaces/blog-layouts.css',
         '/public/css/routes/surfaces/blog-motion.css',
     ],
-    care: [],
+    care: ['/public/css/routes/widgets/care-intake.css', '/public/css/routes/widgets/care-handle.css'],
     cards: [],
     contact: ['/public/css/routes/surfaces/contact.css'],
     coordination: [],
     craft: ['/public/css/routes/surfaces/craft.css'],
-    curriculum: [],
+    curriculum: ['/public/css/routes/surfaces/curriculum.css'],
     home: [
         '/public/css/routes/surfaces/home.css',
         '/public/css/routes/surfaces/home-panels.css',
+        '/public/css/components/spw-paste.css',
+        '/public/css/components/folio-day.css',
+        '/public/css/components/spw-cms.css',
     ],
     membership: [],
-    newyear: [],
-    now: [],
+    newyear: ['/public/css/components/cards/seed-card.css'],
+    now: [
+        '/public/css/components/folio-day.css',
+    ],
     offline: [],
     plans: [
         '/public/css/routes/surfaces/plans.css',
@@ -68,38 +82,67 @@ export const ROUTE_SCOPES = Object.freeze({
         '/public/css/routes/surfaces/plans-relationships.css',
         '/public/css/routes/surfaces/plans-responsive.css',
     ],
-    play: ['/public/css/routes/surfaces/play.css'],
+    play: [
+        '/public/css/routes/surfaces/play.css',
+        '/public/css/components/spw-hero-kinetic-stage.css',
+        '/public/css/systems/film-scene-composition.css',
+        '/public/css/systems/scene-interaction.css',
+    ],
     privacy: [],
-    recipes: ['/public/css/routes/surfaces/recipes.css'],
+    projects: [],
+    recipes: [
+        '/public/css/routes/surfaces/recipes.css',
+        '/public/css/components/spw-cms.css',
+    ],
     research: [],
     'rpg-wednesday': [
         '/public/css/routes/surfaces/play.css',
         '/public/css/routes/surfaces/rpg-wednesday.css',
+        '/public/css/systems/film-scene-composition.css',
+        '/public/css/systems/scene-interaction.css',
+        '/public/css/effects/enhancements.css',
     ],
-    services: ['/public/css/routes/surfaces/services.css'],
-    'services-care': ['/public/css/routes/surfaces/services.css'],
-    'services-creator': ['/public/css/routes/surfaces/services.css'],
-    'services-ecosystem': ['/public/css/routes/surfaces/services.css'],
-    'services-systems': ['/public/css/routes/surfaces/services.css'],
+    services: [
+        '/public/css/components/cards/seed-card.css',
+        '/public/css/components/cards/payment-card.css',
+        '/public/css/routes/surfaces/services.css',
+        '/public/css/routes/widgets/services-configurator.css',
+    ],
+    'services-care': [
+        '/public/css/routes/surfaces/services.css',
+        '/public/css/routes/widgets/care-intake.css',
+    ],
+    // The services surface alone, without the hub's cards and configurator; creator, ecosystem and systems alias here.
+    'services-surface': ['/public/css/routes/surfaces/services.css'],
     settings: [
         '/public/css/routes/surfaces/settings.css',
         '/public/css/routes/surfaces/settings-forms.css',
         '/public/css/routes/surfaces/settings-notes.css',
         '/public/css/routes/surfaces/settings-runtime.css',
         '/public/css/routes/surfaces/settings-cues.css',
+        '/public/css/routes/surfaces/settings-shelf.css',
     ],
-    topics: ['/public/css/routes/surfaces/topics.css'],
+    topics: [
+        '/public/css/routes/surfaces/topics.css',
+        '/public/css/components/spw-cms.css',
+        '/public/css/systems/film-scene-composition.css',
+        '/public/css/systems/scene-interaction.css',
+        '/public/css/effects/enhancements.css',
+    ],
+    tiktok: [],
     town: [],
     tools: [],
     'tools-budgeting': ['/public/css/routes/surfaces/tools-budgeting-surface.css'],
-    'tools-character-sheet': [],
+    'tools-character-sheet': ['/public/css/components/cards/profile-card.css'],
     'tools-midjourney': [],
-    'tools-profile': [],
+    'tools-profile': ['/public/css/components/cards/profile-card.css'],
+    'tools-spw-parser': ['/public/css/routes/surfaces/tools-spw-parser.css'],
     website: [
         '/public/css/routes/surfaces/website.css',
         '/public/css/routes/surfaces/design.css',
         '/public/css/routes/surfaces/design-experiments.css',
         '/public/css/routes/surfaces/review-surfaces.css',
+        '/public/css/effects/enhancements.css',
     ],
 });
 /**
@@ -107,6 +150,11 @@ export const ROUTE_SCOPES = Object.freeze({
  * Keeps topic curriculum pages (software) on topics.css without duplicate bundles.
  */
 export const ROUTE_SURFACE_ALIASES = Object.freeze({
+    design: 'website',
+    folios: 'website',
+    'services-creator': 'services-surface',
+    'services-ecosystem': 'services-surface',
+    'services-systems': 'services-surface',
     software: 'topics',
 });
 /** Resolve alias → canonical ROUTE_SCOPES key (or the surface itself). */
@@ -122,7 +170,7 @@ const ROUTE_BUNDLE_SLUGS = Object.freeze(Object.fromEntries(Object.entries(ROUTE
 const BEHAVIOR_BUNDLE_SLUGS = Object.freeze(Object.fromEntries(Object.keys(BEHAVIOR_SCOPES).map((feature) => [feature, feature.replace(/[^a-z0-9]+/gi, '-')])));
 export const CORE_BUNDLE_HREF = '/public/css/bundles/core.css';
 export const FULL_STYLESHEET_HREF = '/public/css/style.css';
-export const BEHAVIOR_SCOPE_MODULE_HREF = '/public/js/runtime/behavior-scopes.js';
+export const BEHAVIOR_SCOPE_MODULE_HREF = '/public/js/runtime/orchestration/behavior-scopes.js';
 export function routeBundleHref(surface) {
     const canonical = resolveCanonicalRouteSurface(surface);
     const files = ROUTE_SCOPES[canonical];
@@ -155,11 +203,13 @@ export function parseStyleImports(source) {
     const importPattern = /@import\s+url\((['"]?)([^'")]+)\1\)\s*(?:layer\(([^)]+)\))?\s*;/g;
     for (const match of source.matchAll(importPattern)) {
         const [, , file, layer] = match;
-        const href = stripQueryHash(file);
+        const normalizedFile = file.trim();
+        const external = /^https?:\/\//i.test(normalizedFile);
+        const href = external ? normalizedFile : stripQueryHash(normalizedFile);
         imports.push({
             file: href,
             layer: layer?.trim() || null,
-            external: /^https?:\/\//i.test(href),
+            external,
         });
     }
     return imports;
@@ -429,9 +479,13 @@ export function onlyTokensForTargets(targets) {
     }
     return tokens;
 }
-/** Soft budgets (bytes) for agent/publish hygiene — warn only unless --strict-budget. */
+/**
+ * Soft budgets in delivered bytes (after cssForDelivery() strips prose comments
+ * and indentation, matching what dist/ actually ships to visitors). Warn only
+ * unless --strict-budget. Never penalizes literate CSS banners or comments.
+ */
 export const CSS_BUNDLE_SOFT_BUDGETS = Object.freeze({
-    core: 1.6 * 1024 * 1024,
-    route: 120 * 1024,
+    core: 1360 * 1024,
+    route: 136 * 1024,
     behavior: 48 * 1024,
 });

@@ -13,7 +13,7 @@ fixity = "stable"
 
 intent: .{
  goal = `Route agents and editors through plan folders by reviewed disposition first, then by durable owner and virtual bucket. Generated owner claims and bucket labels are supporting metadata, not a substitute for reading the file-local review decision.`
- scope = `All 279 .spw files under .agents/plans/, including historical WIPs, semantic notes, archives, and explicitly labeled tooling templates.`
+ scope = `Live plan ecology under .agents/plans/. 2026-09-07 census: .spw/audits/plan-spw-tree-2026-09.spw. Tooling templates stay in templates_tooling.`
 }[reg=facet]
 
 ^"dimensions"{
@@ -32,12 +32,105 @@ intent: .{
  regeneration_rule = `Do not regenerate these decisions. Re-read the affected file and edit its disposition deliberately.`
 }[reg=facet]
 
+^"plan_pass_2026_11_17"{
+ census = `curricular-wonder-architecture opened its own folder in 04409995 and was removed the same day. Slices that survived a read of the tree went to topic-building-blocks, semantic-copy-depth, spw-inquiry-loop, and promo-wonder-cycle. No new folder.`
+ ledger = ~"./README.md"
+}[reg=facet]
+
+^"plan_pass_2026_11_12"{
+ census = `The creator's asks of 2026-11-12, given to existing owners with no new folder: the curriculum keeps its promises (topic-building-blocks C1–C5), the technique curriculum on texture.website (texture-website T1–T5), Spw-native components (component-region-personality N1–N5), one set of mark names a learner meets (operator-resonance-alignment slice 4). Public copy that was wrong about texture.website was fixed in the same pass; its domain page landed.`
+ prime = ~"../../.spw/caches/next-session-prime-2026-11.spw"
+ evidence = ~"../../.spw/caches/spw-tree-shape-2026-11.spw"
+ ledger = ~"./README.md"
+}[reg=facet]
+
+^"plan_pass_2026_11_06"{
+ census = `All 54 live plans read against the tree by area, for granularity, meaningful reference, creativity and wonder. Next work is cut into one-session slices with paths, a gate and a check; landed narrative collapsed into Landed lines with commits (PLAN and FIX prose 9,219 -> 7,709 lines). Every kept path, line, anchor and commit was opened; audit:plans went from 27 warn to 0. Plan wonders 74 -> 112, and probes with no ~#expect site-wide 195 -> 140. A finished session's uncommitted drafts in six plans were checked claim by claim: true claims kept, false ones cut.`
+ archived = `ecosystem-offer-2026-10, by its own October rule; its two questions moved to promo-wonder-cycle under their names. Held as candidates with evidence, not moved: agentic-dev-contracts, operator-resonance-alignment, shell-model-vocabulary-consolidation, data-attribute-css-token-refinement, model-collaborator-lore-surfaces.`
+ tooling = `scripts/wonder.mjs reads a dated mark (~#answer(YYYY-MM-DD):, ~#retired(…):) like a plain one, so settled questions leave the open count; check:agents caps css-architecture-readability at 405 lines (was 810) and history-reflow fits the default.`
+ ledger = ~"./README.md"
+}[reg=facet]
+
+^"design_pass_2026_11_05"{
+ census = `The creator's design directions of 2026-11-05, each given one owner with its evidence: the floating chrome theory (floating-chrome-stack, a six-line revision whose first line makes each floating piece one Spw expression whose slots are its controls), harmony across components (component-region-personality, with color-motion for timing), useful, informative and playful (interaction-grammar, with settings-ornament-resonance for the satchel), the creator's own art first and between pages (midjourney-design-concepts, with landing-visual-hierarchy for the first screen: 23 of 214 route pages open on hand-made art, 138 carry no image), and Spw integration as editing, mutation and composability (spw-metaphysical-language).`
+ evidence = ~"../../.spw/caches/chrome-ecology-2026-11.spw"
+ questions = #[
+  ~"./component-region-personality/index.spw#wonder_component_region_role_not_element",
+  ~"./midjourney-design-concepts/index.spw#wonder_midjourney_design_concepts_whose_hand",
+  ~"./spw-metaphysical-language/index.spw#wonder_spw_metaphysical_editing_mutation_composability",
+  ~"./brace-semantics/index.spw#wonder_brace_semantics_highlighter_then_now",
+ ][reg=set]
+ ledger = ~"./README.md"
+}[reg=facet]
+
+^"ui_pass_2026_10_25"{
+ census = `Seventeen UI and UX plans read against the tree; every browser look they wait on gathered into one sitting grouped by where the reader stands, with what can land without a look first, the files two plans claim and their order, and the access gaps no plan owned.`
+ sitting = ~"../../.spw/caches/ui-review-sitting-2026-10.spw"
+ ledger = ~"./README.md"
+}[reg=facet]
+
+^"plan_sensor_2026_10_12"{
+ census = `50 live folders (48 PLAN.md, 3 FIX.md). npm run audit:plans checks each live plan against the tree: a dated Status and its age, relative links, npm run names, named repo paths and cited commits; first run 5 hard and 99 warn, then 0 and 0.`
+ sensor = ~"../../scripts/audit-plans.mjs"
+ ledger = ~"./README.md"
+}[reg=facet]
+
+^"archive_sweep_2026_10_10"{
+ census = `40 folders moved under archive/ after a review of all 88 live folders for intent, detail and value in implementation: 17 landed, 14 merged (each owner carries an Absorbed 2026-10-10 section), 7 dormant, 2 superseded. Live folders 88 -> 48. Each surviving plan opens with a Status dated 2026-10-10.`
+ rule = `Same as 2026-10-06, plus: open questions for the creator live as #>wonder blocks in the owner's index.spw or wip.spw (npm run wonder harvests them and skips archive/), so the three blocks inside moved folders were carried or answered first. model-guided-refinement/templates moved to reference-assignment-template/templates.`
+ ledger = ~"./archive/README.md"
+}[reg=facet]
+
+^"archive_sweep_2026_10_06"{
+ census = `80 folders moved under archive/ after reading all 168 live folders: 65 landed (routes, modules or conventions exist and are cited), 10 dormant (untouched since the 2026-07-12 review, with an owner named for what remains), 5 superseded (their own ownership notes merged them). Live PLAN.md 162 -> 84.`
+ rule = `Same as 2026-09-27, plus: content an archived plan still owed was handed to its owner before the move (promo-wonder-cycle, settings-theme-wiring FIX, css-cascade-stratification, operator-semantics-refinement). Each dormant or superseded reason names its owner.`
+ ledger = ~"./archive/README.md"
+}[reg=facet]
+
+^"archive_sweep_2026_09_27"{
+ census = `Seven folders moved under archive/ after the CSS-token and Spw-interpreter plan pass: two landed palette plans, the never-implemented site-color-tuning, the landed minimal-brace-disclosure, the closed css-scroll-dark-regression fix, the landed theme-text-contrast receipt (probe.mjs travels with it), and theming-icon-packs-public-versioning split to its four owners. Live PLAN.md 163 -> 157 after the moves; a concurrent session added one folder during the pass.`
+ rule = `Same as 2026-09-17: citations retargeted in the same patch; moved index.spw carry operation archive, fixity cold; reasons per folder in archive/README.md.`
+ ledger = ~"./archive/README.md"
+}[reg=facet]
+
+^"archive_sweep_2026_09_17"{
+ census = `57 folders moved under archive/: the 30 citation-safe merge dispositions and all 11 completed references from 2026-07-12, plus 16 landed slices with evidence in their own Status or in the tree (zero manual heads remain; resume-record and wrap-job features present)`
+ rule = `Physical move only with citations retargeted in the same patch; moved index.spw carry operation archive, fixity cold; hook-region-anatomy stays in place, cited by CSS and the expression harvest.`
+ ledger = ~"./archive/README.md"
+}[reg=facet]
+
+^"review_sweep_2026_09_07"{
+ census = `214 live dirs, 201 PLAN.md, 196 index.spw, 14 FIX.md; 30 dirs absent from this file; 36 merge + 12 completed_reference still treated as live work`
+ audit = ~"../../.spw/audits/plan-spw-tree-2026-09.spw"
+ action = `Execute the 2026-07-12 next_rule on this root index: merged and completed_reference leave active_backlog, fix_queue, and topic buckets. Folders stay. Do not --force-generated.`
+}[reg=facet]
+
+^"recensus_2026_09_09"{
+ census = `195 live PLAN.md, 11 archived PLAN.md, 197 index.spw, 352 site .spw, 37 caches`
+ audit = ~"../../.spw/audits/plan-spw-tree-2026-09.spw#recensus_2026_09_09"
+ still_inverted = `Archive quota remains inverted. Do not generate indexes to record the count.`
+}[reg=facet]
+
 @readme: ~"./README.md"
+@capability_design_prime: ~"./site-starter-component-kit/bundling.spw#integrated_design_tree"
+
+^"refresh_2026_09_20"{
+ operation = "align"
+ fixity = "tending"
+ census = "154 live PLAN.md; 64 archived PLAN.md after archiving input-cauldron"
+ method = "Immediate child PLAN.md census, recursive archive PLAN.md census; counts are files, not validated completion percentages."
+ review_scope = "Tree-wide census; focused source reconciliation of starter kit, design hub, designer conversation, modular slices, module contracts, and input handoff."
+ route = @capability_design_prime
+ sequence = "specimen -> measured review -> portable capability -> independent reproduction -> second-site evidence"
+ archived = ~"./archive/input-cauldron/PLAN.md"
+ rule = "Implementation present, historically validated, freshly validated, and proposed are distinct progress states."
+}
 @planning_ecology: ~"../../.spw/conventions/planning-ecology.spw"
 @plan_index_convention: ~"../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../.spw/conventions/wip-notebook.spw"
 @maintain_script: ~"../../scripts/maintain-plan-directory-indexes.mjs"
 @plan_ecology_semantics: ~"../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@plan_spw_tree_2026_09: ~"../../.spw/audits/plan-spw-tree-2026-09.spw"
 @planning_ecology_convention: ~"../../.spw/conventions/planning-ecology.spw#research_bridge_map"
 
 reading_order: .{
@@ -62,429 +155,549 @@ reading_order: .{
 @plan_reference_assignment_template: ~"./reference-assignment-template/index.spw"
 ^"semantic_rails"{
  label = "semantic rails"
- count = 17
+ count = 8
  members = #[
   `agent-optimization`,
   `agentic-dev-contracts`,
   `component-region-personality`,
-  `daily-kernel-development`,
-  `discovery-powerups`,
   `homonym-renaming`,
-  `language-reclustering`,
-  `model-guided-refinement`,
   `modular-experience-slices`,
-  `module-export-uniformity`,
-  `plan-wip-index-conventions`,
-  `relational-attention-media`,
   `semantic-copy-depth`,
-  `spw-architecture-ecology`,
-  `spw-language-v04`,
+  `spw-inquiry-loop`,
   `spw-metaphysical-language`,
-  `spw-surface-normalization`,
  ][reg=set]
 }[reg=facet]
 
 @plan_agent_optimization: ~"./agent-optimization/index.spw"
 @plan_agentic_dev_contracts: ~"./agentic-dev-contracts/index.spw"
 @plan_component_region_personality: ~"./component-region-personality/index.spw"
-@plan_daily_kernel_development: ~"./daily-kernel-development/index.spw"
-@plan_discovery_powerups: ~"./discovery-powerups/index.spw"
+@plan_daily_kernel_development: ~"./archive/daily-kernel-development/index.spw"
+@plan_discovery_powerups: ~"./archive/discovery-powerups/index.spw"
 @plan_homonym_renaming: ~"./homonym-renaming/index.spw"
-@plan_language_reclustering: ~"./language-reclustering/index.spw"
-@plan_model_guided_refinement: ~"./model-guided-refinement/index.spw"
+@plan_language_reclustering: ~"./archive/language-reclustering/index.spw"
+@plan_model_guided_refinement: ~"./archive/model-guided-refinement/index.spw"
 @plan_modular_experience_slices: ~"./modular-experience-slices/index.spw"
-@plan_module_export_uniformity: ~"./module-export-uniformity/index.spw"
-@plan_plan_wip_index_conventions: ~"./plan-wip-index-conventions/index.spw"
-@plan_relational_attention_media: ~"./relational-attention-media/index.spw"
+@plan_module_export_uniformity: ~"./archive/module-export-uniformity/index.spw"
+@plan_plan_wip_index_conventions: ~"./archive/plan-wip-index-conventions/index.spw"
+@plan_relational_attention_media: ~"./archive/relational-attention-media/index.spw"
 @plan_semantic_copy_depth: ~"./semantic-copy-depth/index.spw"
-@plan_spw_architecture_ecology: ~"./spw-architecture-ecology/index.spw"
-@plan_spw_language_v04: ~"./spw-language-v04/index.spw"
+@plan_spw_architecture_ecology: ~"./archive/spw-architecture-ecology/index.spw"
+@plan_spw_inquiry_loop: ~"./spw-inquiry-loop/index.spw"
 @plan_spw_metaphysical_language: ~"./spw-metaphysical-language/index.spw"
-@plan_spw_surface_normalization: ~"./spw-surface-normalization/index.spw"
+@plan_spw_surface_normalization: ~"./archive/spw-surface-normalization/index.spw"
 ^"css_layout_interaction"{
  label = "css layout interaction"
- count = 13
+ count = 6
  members = #[
-  `card-grid-density-audit`,
   `chrome-navigation-wonder`,
-  `component-box-model-responsive-audit`,
-  `css-maintainability-refactor`,
-  `css-state-legibility`,
-  `gesture-state-refinement`,
-  `hook-region-anatomy`,
-  `interaction-loop-contract`,
-  `navigation-header-disclosure`,
-  `page-region-discoverability`,
+  `core-css-spend-cut`,
+  `css-cascade-stratification`,
+  `data-attribute-css-token-refinement`,
+  `landing-visual-hierarchy`,
   `shell-model-vocabulary-consolidation`,
-  `space-menu-arcs-electrical`,
-  `vertical-rhythm-container-audit`,
  ][reg=set]
 }[reg=facet]
 
-@plan_card_grid_density_audit: ~"./card-grid-density-audit/index.spw"
+@plan_card_grid_density_audit: ~"./archive/card-grid-density-audit/index.spw"
 @plan_chrome_navigation_wonder: ~"./chrome-navigation-wonder/index.spw"
-@plan_component_box_model_responsive_audit: ~"./component-box-model-responsive-audit/index.spw"
-@plan_css_maintainability_refactor: ~"./css-maintainability-refactor/index.spw"
-@plan_css_state_legibility: ~"./css-state-legibility/index.spw"
-@plan_gesture_state_refinement: ~"./gesture-state-refinement/index.spw"
-@plan_hook_region_anatomy: ~"./hook-region-anatomy/index.spw"
-@plan_interaction_loop_contract: ~"./interaction-loop-contract/index.spw"
-@plan_navigation_header_disclosure: ~"./navigation-header-disclosure/index.spw"
-@plan_page_region_discoverability: ~"./page-region-discoverability/index.spw"
+@plan_component_box_model_responsive_audit: ~"./archive/component-box-model-responsive-audit/index.spw"
+@plan_compositional_css_electrostatics: ~"./archive/compositional-css-electrostatics/index.spw"
+@plan_core_css_spend_cut: ~"./core-css-spend-cut/index.spw"
+@plan_css_cascade_stratification: ~"./css-cascade-stratification/index.spw"
+@plan_css_maintainability_refactor: ~"./archive/css-maintainability-refactor/index.spw"
+@plan_css_state_legibility: ~"./archive/css-state-legibility/index.spw"
+@plan_data_attribute_css_token_refinement: ~"./data-attribute-css-token-refinement/index.spw"
+@plan_gesture_state_refinement: ~"./archive/gesture-state-refinement/index.spw"
+@plan_hook_region_anatomy: ~"./archive/hook-region-anatomy/index.spw"
+@plan_interaction_loop_contract: ~"./archive/interaction-loop-contract/index.spw"
+@plan_landing_visual_hierarchy: ~"./landing-visual-hierarchy/index.spw"
+@plan_navigation_header_disclosure: ~"./archive/navigation-header-disclosure/index.spw"
+@plan_page_region_discoverability: ~"./archive/page-region-discoverability/index.spw"
 @plan_shell_model_vocabulary_consolidation: ~"./shell-model-vocabulary-consolidation/index.spw"
-@plan_space_menu_arcs_electrical: ~"./space-menu-arcs-electrical/index.spw"
-@plan_vertical_rhythm_container_audit: ~"./vertical-rhythm-container-audit/index.spw"
+@plan_space_menu_arcs_electrical: ~"./archive/space-menu-arcs-electrical/index.spw"
+@plan_vertical_rhythm_container_audit: ~"./archive/vertical-rhythm-container-audit/index.spw"
 ^"runtime_js_validation"{
  label = "runtime js validation"
- count = 10
+ count = 3
  members = #[
-  `curricularize-codebase-typescript`,
-  `javascript-standalone-utility`,
-  `js-surface-ecology`,
-  `js-taxonomy-cleanup`,
   `runtime-bootstrap-performance`,
-  `runtime-load-instrumentation`,
-  `runtime-module-fluency`,
-  `runtime-settings`,
+  `runtime-plane-consolidation`,
   `site-source-layout`,
-  `typescript-integration`,
  ][reg=set]
 }[reg=facet]
 
-@plan_curricularize_codebase_typescript: ~"./curricularize-codebase-typescript/index.spw"
-@plan_javascript_standalone_utility: ~"./javascript-standalone-utility/index.spw"
-@plan_js_surface_ecology: ~"./js-surface-ecology/index.spw"
-@plan_js_taxonomy_cleanup: ~"./js-taxonomy-cleanup/index.spw"
+@plan_curricularize_codebase_typescript: ~"./archive/curricularize-codebase-typescript/index.spw"
+@plan_javascript_standalone_utility: ~"./archive/javascript-standalone-utility/index.spw"
+@plan_js_surface_ecology: ~"./archive/js-surface-ecology/index.spw"
+@plan_js_taxonomy_cleanup: ~"./archive/js-taxonomy-cleanup/index.spw"
 @plan_runtime_bootstrap_performance: ~"./runtime-bootstrap-performance/index.spw"
-@plan_runtime_load_instrumentation: ~"./runtime-load-instrumentation/index.spw"
-@plan_runtime_module_fluency: ~"./runtime-module-fluency/index.spw"
-@plan_runtime_settings: ~"./runtime-settings/index.spw"
+@plan_runtime_load_instrumentation: ~"./archive/runtime-load-instrumentation/index.spw"
+@plan_runtime_module_fluency: ~"./archive/runtime-module-fluency/index.spw"
+@plan_runtime_plane_consolidation: ~"./runtime-plane-consolidation/index.spw"
+@plan_runtime_settings: ~"./archive/runtime-settings/index.spw"
 @plan_site_source_layout: ~"./site-source-layout/index.spw"
-@plan_typescript_integration: ~"./typescript-integration/index.spw"
+@plan_typescript_integration: ~"./archive/typescript-integration/index.spw"
 ^"media_image_sensory"{
  label = "media image sensory"
- count = 7
+ count = 0
  members = #[
-  `image-metaphysics-aesthetic-pass`,
-  `image-visit-metaphysics`,
-  `palette-semantics-improvements`,
-  `palette-theme-composability-instrumentability`,
-  `site-color-tuning`,
-  `style-image-cohesion`,
-  `unsorted-image-rollout`,
  ][reg=set]
 }[reg=facet]
 
-@plan_image_metaphysics_aesthetic_pass: ~"./image-metaphysics-aesthetic-pass/index.spw"
-@plan_image_visit_metaphysics: ~"./image-visit-metaphysics/index.spw"
-@plan_palette_semantics_improvements: ~"./palette-semantics-improvements/index.spw"
-@plan_palette_theme_composability_instrumentability: ~"./palette-theme-composability-instrumentability/index.spw"
-@plan_site_color_tuning: ~"./site-color-tuning/index.spw"
-@plan_style_image_cohesion: ~"./style-image-cohesion/index.spw"
-@plan_unsorted_image_rollout: ~"./unsorted-image-rollout/index.spw"
+@plan_image_metaphysics_aesthetic_pass: ~"./archive/image-metaphysics-aesthetic-pass/index.spw"
+@plan_image_visit_metaphysics: ~"./archive/image-visit-metaphysics/index.spw"
+@plan_palette_semantics_improvements: ~"./archive/palette-semantics-improvements/index.spw"
+@plan_palette_theme_composability_instrumentability: ~"./archive/palette-theme-composability-instrumentability/index.spw"
+@plan_site_color_tuning: ~"./archive/site-color-tuning/index.spw"
+@plan_style_image_cohesion: ~"./archive/style-image-cohesion/index.spw"
+@plan_unsorted_image_rollout: ~"./archive/unsorted-image-rollout/index.spw"
 ^"public_route_proof_genre"{
  label = "public route proof genre"
- count = 12
+ count = 2
  members = #[
-  `care-interface-atlas`,
-  `design-hub`,
-  `expressive-layout-tropes-fidget-manuscript`,
   `literacy-precipitation-press`,
-  `professional-skill-development-worldbuilding`,
-  `rpg-local-gameplay`,
-  `rpg-portal-fantasy`,
-  `rpg-wednesday-learning-library`,
-  `services-ladder-and-topic-ctas`,
   `spellcraft-authoring`,
-  `town-atlas-story-kit`,
-  `webpage-trope-vocabulary`,
  ][reg=set]
 }[reg=facet]
 
-@plan_care_interface_atlas: ~"./care-interface-atlas/index.spw"
-@plan_design_hub: ~"./design-hub/index.spw"
-@plan_expressive_layout_tropes_fidget_manuscript: ~"./expressive-layout-tropes-fidget-manuscript/index.spw"
+@plan_care_interface_atlas: ~"./archive/care-interface-atlas/index.spw"
+@plan_design_hub: ~"./archive/design-hub/index.spw"
+@plan_expressive_layout_tropes_fidget_manuscript: ~"./archive/expressive-layout-tropes-fidget-manuscript/index.spw"
 @plan_literacy_precipitation_press: ~"./literacy-precipitation-press/index.spw"
-@plan_professional_skill_development_worldbuilding: ~"./professional-skill-development-worldbuilding/index.spw"
-@plan_rpg_local_gameplay: ~"./rpg-local-gameplay/index.spw"
-@plan_rpg_portal_fantasy: ~"./rpg-portal-fantasy/index.spw"
-@plan_rpg_wednesday_learning_library: ~"./rpg-wednesday-learning-library/index.spw"
-@plan_services_ladder_and_topic_ctas: ~"./services-ladder-and-topic-ctas/index.spw"
+@plan_professional_skill_development_worldbuilding: ~"./archive/professional-skill-development-worldbuilding/index.spw"
+@plan_rpg_local_gameplay: ~"./archive/rpg-local-gameplay/index.spw"
+@plan_rpg_portal_fantasy: ~"./archive/rpg-portal-fantasy/index.spw"
+@plan_rpg_wednesday_learning_library: ~"./archive/rpg-wednesday-learning-library/index.spw"
+@plan_services_ladder_and_topic_ctas: ~"./archive/services-ladder-and-topic-ctas/index.spw"
 @plan_spellcraft_authoring: ~"./spellcraft-authoring/index.spw"
-@plan_town_atlas_story_kit: ~"./town-atlas-story-kit/index.spw"
-@plan_webpage_trope_vocabulary: ~"./webpage-trope-vocabulary/index.spw"
+@plan_town_atlas_story_kit: ~"./archive/town-atlas-story-kit/index.spw"
+@plan_webpage_trope_vocabulary: ~"./archive/webpage-trope-vocabulary/index.spw"
 ^"fix_queue"{
  label = "fix queue"
- count = 7
+ count = 2
  members = #[
-  `attention-shell-contrast`,
-  `chrome-copy-collision`,
-  `component-semantics-document-host`,
   `floating-chrome-stack`,
-  `gesture-aria-hygiene`,
   `settings-theme-wiring`,
-  `theme-palette-marketability`,
  ][reg=set]
 }[reg=facet]
 
-@plan_attention_shell_contrast: ~"./attention-shell-contrast/index.spw"
-@plan_chrome_copy_collision: ~"./chrome-copy-collision/index.spw"
-@plan_component_semantics_document_host: ~"./component-semantics-document-host/index.spw"
+@plan_attention_shell_contrast: ~"./archive/attention-shell-contrast/index.spw"
+@plan_chrome_copy_collision: ~"./archive/chrome-copy-collision/index.spw"
+@plan_component_semantics_document_host: ~"./archive/component-semantics-document-host/index.spw"
 @plan_floating_chrome_stack: ~"./floating-chrome-stack/index.spw"
-@plan_gesture_aria_hygiene: ~"./gesture-aria-hygiene/index.spw"
+@plan_gesture_aria_hygiene: ~"./archive/gesture-aria-hygiene/index.spw"
 @plan_settings_theme_wiring: ~"./settings-theme-wiring/index.spw"
-@plan_theme_palette_marketability: ~"./theme-palette-marketability/index.spw"
+@plan_theme_palette_marketability: ~"./archive/theme-palette-marketability/index.spw"
 ^"active_backlog"{
  label = "active backlog"
- count = 107
+ count = 13
+ members = #[
+  `blog-blob-spw`,
+  `copy-localization`,
+  `designer-conversation-canvas`,
+  `interaction-grammar`,
+  `model-collaborator-lore-surfaces`,
+  `operator-resonance-alignment`,
+  `profile-character-card-development`,
+  `promo-wonder-cycle`,
+  `screenshot-semantics`,
+  `semantic-html-normalization`,
+  `site-starter-component-kit`,
+  `state-block-projections`,
+  `workers-wonder-kit`,
+ ][reg=set]
+}[reg=facet]
+
+@plan_algorithm_scale_statistics_rpg_bridges: ~"./archive/algorithm-scale-statistics-rpg-bridges/index.spw"
+@plan_attention_cue_gestures: ~"./archive/attention-cue-gestures/index.spw"
+@plan_audience_onboarding_copy: ~"./archive/audience-onboarding-copy/index.spw"
+@plan_author_craft_ramps: ~"./archive/author-craft-ramps/index.spw"
+@plan_author_rpg_notebooks: ~"./archive/author-rpg-notebooks/index.spw"
+@plan_blog_blob_spw: ~"./blog-blob-spw/index.spw"
+@plan_blog_input_interpreter: ~"./archive/blog-input-interpreter/index.spw"
+@plan_brace_cauldron_primed_collection: ~"./archive/brace-cauldron-primed-collection/index.spw"
+@plan_brace_literacy_guides: ~"./archive/brace-literacy-guides/index.spw"
+@plan_cadence_text_resonance: ~"./archive/cadence-text-resonance/index.spw"
+@plan_calculus_trigonometry_field_guides: ~"./archive/calculus-trigonometry-field-guides/index.spw"
+@plan_care_stats_notes_and_rpg_atlas: ~"./archive/care-stats-notes-and-rpg-atlas/index.spw"
+@plan_catalog_demo_splits: ~"./archive/catalog-demo-splits/index.spw"
+@plan_chrome_distribution_momentum_pass: ~"./archive/chrome-distribution-momentum-pass/index.spw"
+@plan_cinematic_handles: ~"./archive/cinematic-handles/index.spw"
+@plan_cognitive_navigation: ~"./archive/cognitive-navigation/index.spw"
+@plan_component_rhythm_variety: ~"./archive/component-rhythm-variety/index.spw"
+@plan_content_responsive_layout: ~"./archive/content-responsive-layout/index.spw"
+@plan_context_sensitive_variants_and_agent_qa: ~"./archive/context-sensitive-variants-and-agent-qa/index.spw"
+@plan_copy_localization: ~"./copy-localization/index.spw"
+@plan_css_progressive_ornaments: ~"./archive/css-progressive-ornaments/index.spw"
+@plan_css_sensitive_attribute_writes: ~"./archive/css-sensitive-attribute-writes/index.spw"
+@plan_culinary_excellence: ~"./archive/culinary-excellence/index.spw"
+@plan_dark_contrast_pass: ~"./archive/dark-contrast-pass/index.spw"
+@plan_deep_link_feature_discovery: ~"./archive/deep-link-feature-discovery/index.spw"
+@plan_designer_conversation_canvas: ~"./designer-conversation-canvas/index.spw"
+@plan_dev_hot_reload: ~"./archive/dev-hot-reload/index.spw"
+@plan_discovery_notice_popups: ~"./archive/discovery-notice-popups/index.spw"
+@plan_editable_page_shell: ~"./archive/editable-page-shell/index.spw"
+@plan_explore_anatomy: ~"./archive/explore-anatomy/index.spw"
+@plan_fairytale_cookbook_theory: ~"./archive/fairytale-cookbook-theory/index.spw"
+@plan_funding_proof_cards: ~"./archive/funding-proof-cards/index.spw"
+@plan_gesture_inspectability_metaphysics: ~"./archive/gesture-inspectability-metaphysics/index.spw"
+@plan_hero_image_whimsy: ~"./archive/hero-image-whimsy/index.spw"
+@plan_instrumentation_legibility: ~"./archive/instrumentation-legibility/index.spw"
+@plan_interaction_grammar: ~"./interaction-grammar/index.spw"
+@plan_js_runtime_composability: ~"./archive/js-runtime-composability/index.spw"
+@plan_language_ladder_runtime_instrumentation: ~"./archive/language-ladder-runtime-instrumentation/index.spw"
+@plan_learning_science_community_pass: ~"./archive/learning-science-community-pass/index.spw"
+@plan_learning_science_enhancement: ~"./archive/learning-science-enhancement/index.spw"
+@plan_living_learning_surface: ~"./archive/living-learning-surface/index.spw"
+@plan_living_medium_copy_pass: ~"./archive/living-medium-copy-pass/index.spw"
+@plan_locomotion_collapse_redistribution: ~"./archive/locomotion-collapse-redistribution/index.spw"
+@plan_lore_land_marketing: ~"./archive/lore-land-marketing/index.spw"
+@plan_math_topic_expansion: ~"./archive/math-topic-expansion/index.spw"
+@plan_media_feature_brief: ~"./archive/media-feature-brief/index.spw"
+@plan_media_publishing: ~"./archive/media-publishing/index.spw"
+@plan_mindful_collection_controls: ~"./archive/mindful-collection-controls/index.spw"
+@plan_minimal_brace_disclosure: ~"./archive/minimal-brace-disclosure/index.spw"
+@plan_mobile_brace_path_polish: ~"./archive/mobile-brace-path-polish/index.spw"
+@plan_mobile_runtime_foundation: ~"./archive/mobile-runtime-foundation/index.spw"
+@plan_model_collaborator_lore_surfaces: ~"./model-collaborator-lore-surfaces/index.spw"
+@plan_narration_markup_cold_reads: ~"./archive/narration-markup-cold-reads/index.spw"
+@plan_narrative_grammar_infrastructure: ~"./archive/narrative-grammar-infrastructure/index.spw"
+@plan_nutrition_crop_language: ~"./archive/nutrition-crop-language/index.spw"
+@plan_operator_resonance_alignment: ~"./operator-resonance-alignment/index.spw"
+@plan_operator_semantics_refinement: ~"./archive/operator-semantics-refinement/index.spw"
+@plan_palette_resonance: ~"./archive/palette-resonance/index.spw"
+@plan_pretext_whimsy_lab: ~"./archive/pretext-whimsy-lab/index.spw"
+@plan_production_demonstration_pass: ~"./archive/production-demonstration-pass/index.spw"
+@plan_profile_character_card_development: ~"./profile-character-card-development/index.spw"
+@plan_promo_wonder_cycle: ~"./promo-wonder-cycle/index.spw"
+@plan_promptable_image_library_pass: ~"./archive/promptable-image-library-pass/index.spw"
+@plan_pure_math_routes: ~"./archive/pure-math-routes/index.spw"
+@plan_pwa_experience: ~"./archive/pwa-experience/index.spw"
+@plan_reader_builder_entrances: ~"./archive/reader-builder-entrances/index.spw"
+@plan_return_visitor_surface_pass: ~"./archive/return-visitor-surface-pass/index.spw"
+@plan_review_surfaces_babbling: ~"./archive/review-surfaces-babbling/index.spw"
+@plan_rpg_asset_capture_frames: ~"./archive/rpg-asset-capture-frames/index.spw"
+@plan_rpg_boonwap_fabric: ~"./archive/rpg-boonwap-fabric/index.spw"
+@plan_rpg_character_hub: ~"./archive/rpg-character-hub/index.spw"
+@plan_rpg_live_session_atlas: ~"./archive/rpg-live-session-atlas/index.spw"
+@plan_rpg_playable_copy: ~"./archive/rpg-playable-copy/index.spw"
+@plan_rpg_seed_metacognition_pass: ~"./archive/rpg-seed-metacognition-pass/index.spw"
+@plan_rpg_session_notes: ~"./archive/rpg-session-notes/index.spw"
+@plan_rpg_wednesday_kit_refactor: ~"./archive/rpg-wednesday-kit-refactor/index.spw"
+@plan_runtime_module_decomposition: ~"./archive/runtime-module-decomposition/index.spw"
+@plan_screenshot_semantics: ~"./screenshot-semantics/index.spw"
+@plan_semantic_html_normalization: ~"./semantic-html-normalization/index.spw"
+@plan_settings_discoverability_consolidation: ~"./archive/settings-discoverability-consolidation/index.spw"
+@plan_settings_theme_packs: ~"./archive/settings-theme-packs/index.spw"
+@plan_settings_widgets_low_friction: ~"./archive/settings-widgets-low-friction/index.spw"
+@plan_shell_harmony_pass: ~"./archive/shell-harmony-pass/index.spw"
+@plan_shell_logo_branding: ~"./archive/shell-logo-branding/index.spw"
+@plan_shell_semantic_physics: ~"./archive/shell-semantic-physics/index.spw"
+@plan_site_copy_component_settings_june_2026: ~"./archive/site-copy-component-settings-june-2026/index.spw"
+@plan_site_starter_component_kit: ~"./site-starter-component-kit/index.spw"
+@plan_skill_folio_operating_system: ~"./archive/skill-folio-operating-system/index.spw"
+@plan_spell_cauldron_lifecycle_memory_gardening: ~"./archive/spell-cauldron-lifecycle-memory-gardening/index.spw"
+@plan_spell_cauldron_microinteractions: ~"./archive/spell-cauldron-microinteractions/index.spw"
+@plan_spell_cognition_familiarity: ~"./archive/spell-cognition-familiarity/index.spw"
+@plan_spellbook_utility: ~"./archive/spellbook-utility/index.spw"
+@plan_spw_operator_pages: ~"./archive/spw-operator-pages/index.spw"
+@plan_state_block_projections: ~"./state-block-projections/index.spw"
+@plan_story_prompt_surface_pass: ~"./archive/story-prompt-surface-pass/index.spw"
+@plan_svg_aesthetic_depth_pass: ~"./archive/svg-aesthetic-depth-pass/index.spw"
+@plan_svg_handoff_copy_alignment: ~"./archive/svg-handoff-copy-alignment/index.spw"
+@plan_svg_surface_integration: ~"./archive/svg-surface-integration/index.spw"
+@plan_symphonic_loading_layered_editions: ~"./archive/symphonic-loading-layered-editions/index.spw"
+@plan_team_orientation: ~"./archive/team-orientation/index.spw"
+@plan_template_shell_refactor: ~"./archive/template-shell-refactor/index.spw"
+@plan_theming_icon_packs_public_versioning: ~"./archive/theming-icon-packs-public-versioning/index.spw"
+@plan_top_level_route_seo: ~"./archive/top-level-route-seo/index.spw"
+@plan_topic_photo_svg_pass: ~"./archive/topic-photo-svg-pass/index.spw"
+@plan_typography_reading_groove: ~"./archive/typography-reading-groove/index.spw"
+@plan_vibe_setting_widgets: ~"./archive/vibe-setting-widgets/index.spw"
+@plan_voice_grounding_pass: ~"./archive/voice-grounding-pass/index.spw"
+@plan_wonder_memory: ~"./archive/wonder-memory/index.spw"
+@plan_workers_wonder_kit: ~"./workers-wonder-kit/index.spw"
+^"completed_reference"{
+ label = "completed reference"
+ count = 0
+ note = `2026-09-17: all eleven moved to archive/ with their citations retargeted; the bucket stays for the next completed reference.`
+ members = #[
+ ][reg=set]
+}[reg=facet]
+
+@plan_card_anatomy_interactions: ~"./archive/card-anatomy-interactions/index.spw"
+@plan_menu_containment_navigation: ~"./archive/menu-containment-navigation/index.spw"
+@plan_mobile_image_effects: ~"./archive/mobile-image-effects/index.spw"
+@plan_overlay_layer_ownership: ~"./archive/overlay-layer-ownership/index.spw"
+@plan_runtime_route_css_regressions: ~"./archive/runtime-route-css-regressions/index.spw"
+@plan_state_satchel_card_gesture_fixes: ~"./archive/state-satchel-card-gesture-fixes/index.spw"
+^"archive"{
+ label = "archive"
+ count = 196
  members = #[
   `algorithm-scale-statistics-rpg-bridges`,
+  `alignment-content-fit`,
   `attention-cue-gestures`,
+  `attention-shell-contrast`,
   `audience-onboarding-copy`,
   `author-craft-ramps`,
   `author-rpg-notebooks`,
-  `blog-blob-spw`,
   `blog-input-interpreter`,
   `brace-cauldron-primed-collection`,
   `brace-literacy-guides`,
   `cadence-text-resonance`,
   `calculus-trigonometry-field-guides`,
+  `canopy-material-depth`,
+  `card-anatomy-interactions`,
+  `card-grid-density-audit`,
+  `care-interface-atlas`,
   `care-stats-notes-and-rpg-atlas`,
   `catalog-demo-splits`,
+  `chrome-copy-collision`,
   `chrome-distribution-momentum-pass`,
   `cinematic-handles`,
   `cognitive-navigation`,
+  `component-box-model-responsive-audit`,
   `component-rhythm-variety`,
+  `component-semantics-document-host`,
+  `component-variant-alignment`,
+  `compositional-css-electrostatics`,
   `content-responsive-layout`,
   `context-sensitive-variants-and-agent-qa`,
-  `copy-localization`,
+  `creator-pathways`,
+  `css-maintainability-refactor`,
   `css-progressive-ornaments`,
+  `css-scroll-dark-regression`,
+  `css-semantic-modules`,
   `css-sensitive-attribute-writes`,
+  `css-state-legibility`,
   `culinary-excellence`,
+  `curricularize-codebase-typescript`,
+  `daily-kernel-development`,
   `dark-contrast-pass`,
   `deep-link-feature-discovery`,
-  `designer-conversation-canvas`,
+  `design-experiment-template-migration`,
+  `design-hub`,
+  `design-studio`,
+  `design-surfaces-discoverability`,
+  `desktop-lens-alignment`,
   `dev-hot-reload`,
+  `dimensional-expression-navigation`,
   `discovery-notice-popups`,
+  `discovery-powerups`,
+  `domain-route-template-migration`,
   `editable-page-shell`,
+  `editorial-readability`,
   `explore-anatomy`,
+  `expressive-layout-tropes-fidget-manuscript`,
   `fairytale-cookbook-theory`,
+  `film-route-template-migration`,
   `funding-proof-cards`,
+  `gesture-aria-hygiene`,
   `gesture-inspectability-metaphysics`,
+  `gesture-state-refinement`,
   `hero-image-whimsy`,
+  `hook-region-anatomy`,
+  `image-metaphysics-aesthetic-pass`,
+  `image-visit-metaphysics`,
   `instrumentation-legibility`,
-  `interaction-grammar`,
+  `interaction-cache`,
+  `interaction-loop-contract`,
+  `javascript-standalone-utility`,
   `js-runtime-composability`,
+  `js-surface-ecology`,
+  `js-taxonomy-cleanup`,
+  `landing-page-hierarchy-2026-08-21`,
   `language-ladder-runtime-instrumentation`,
+  `language-reclustering`,
   `learning-science-community-pass`,
   `learning-science-enhancement`,
+  `lens-seat-and-secondary-materials`,
   `living-learning-surface`,
   `living-medium-copy-pass`,
   `locomotion-collapse-redistribution`,
   `lore-land-marketing`,
+  `math-route-template-migration`,
   `math-topic-expansion`,
   `media-feature-brief`,
   `media-publishing`,
+  `menu-containment-navigation`,
+  `microinteraction-motion-lifecycle`,
   `mindful-collection-controls`,
   `minimal-brace-disclosure`,
   `mobile-brace-path-polish`,
+  `mobile-chrome-alignment`,
+  `mobile-image-effects`,
   `mobile-runtime-foundation`,
+  `model-guided-refinement`,
+  `module-export-uniformity`,
   `narration-markup-cold-reads`,
   `narrative-grammar-infrastructure`,
+  `navigation-header-disclosure`,
   `nutrition-crop-language`,
-  `operator-resonance-alignment`,
+  `operator-route-template-migration`,
   `operator-semantics-refinement`,
+  `overlay-layer-ownership`,
+  `page-frame-sizing`,
+  `page-region-discoverability`,
   `palette-resonance`,
+  `palette-semantics-improvements`,
+  `palette-theme-composability-instrumentability`,
+  `plan-wip-index-conventions`,
+  `portable-css`,
+  `portable-experiment-template-migration`,
   `pretext-whimsy-lab`,
   `production-demonstration-pass`,
-  `profile-character-card-development`,
-  `promo-wonder-cycle`,
+  `production-season-rhythm`,
+  `professional-skill-development-worldbuilding`,
+  `projects-hub`,
   `promptable-image-library-pass`,
+  `public-entrance-runtime-payload`,
   `pure-math-routes`,
   `pwa-experience`,
+  `quest-workbench-feedback`,
   `reader-builder-entrances`,
+  `recent-plan-templates`,
+  `region-attenuation-coverage`,
+  `relational-attention-media`,
+  `release-day-discovery-2026-09-26`,
+  `release-day-resonance-2026-09-13`,
+  `resume-record`,
   `return-visitor-surface-pass`,
   `review-surfaces-babbling`,
   `rpg-asset-capture-frames`,
   `rpg-boonwap-fabric`,
   `rpg-character-hub`,
   `rpg-live-session-atlas`,
+  `rpg-local-gameplay`,
   `rpg-playable-copy`,
+  `rpg-portal-fantasy`,
   `rpg-seed-metacognition-pass`,
   `rpg-session-notes`,
   `rpg-wednesday-kit-refactor`,
+  `rpg-wednesday-learning-library`,
+  `runtime-load-instrumentation`,
   `runtime-module-decomposition`,
-  `screenshot-semantics`,
-  `semantic-html-normalization`,
+  `runtime-module-fluency`,
+  `runtime-route-css-regressions`,
+  `runtime-settings`,
+  `semantic-classname-layers`,
+  `semantic-navigation-geometry`,
+  `services-ladder-and-topic-ctas`,
   `settings-discoverability-consolidation`,
   `settings-theme-packs`,
   `settings-widgets-low-friction`,
   `shell-harmony-pass`,
   `shell-logo-branding`,
   `shell-semantic-physics`,
+  `site-color-tuning`,
   `site-copy-component-settings-june-2026`,
-  `site-starter-component-kit`,
   `skill-folio-operating-system`,
+  `space-menu-arcs-electrical`,
   `spell-cauldron-lifecycle-memory-gardening`,
   `spell-cauldron-microinteractions`,
   `spell-cognition-familiarity`,
   `spellbook-utility`,
+  `spw-architecture-ecology`,
+  `spw-css-architecture`,
+  `spw-document-room`,
   `spw-operator-pages`,
-  `state-block-projections`,
+  `spw-surface-normalization`,
+  `state-satchel-card-gesture-fixes`,
   `story-prompt-surface-pass`,
+  `style-image-cohesion`,
   `svg-aesthetic-depth-pass`,
   `svg-handoff-copy-alignment`,
   `svg-surface-integration`,
   `symphonic-loading-layered-editions`,
   `team-orientation`,
+  `template-dimensional-editorial-refinement`,
   `template-shell-refactor`,
+  `theme-palette-marketability`,
+  `theme-text-contrast`,
   `theming-icon-packs-public-versioning`,
   `top-level-route-seo`,
   `topic-photo-svg-pass`,
+  `topical-learning-links`,
+  `town-atlas-story-kit`,
+  `typescript-integration`,
   `typography-reading-groove`,
+  `unsorted-image-rollout`,
+  `vertical-rhythm-container-audit`,
   `vibe-setting-widgets`,
+  `visual-capture-ecology`,
   `voice-grounding-pass`,
+  `webpage-trope-vocabulary`,
+  `wonder-kin-routes`,
   `wonder-memory`,
- ][reg=set]
-}[reg=facet]
-
-@plan_algorithm_scale_statistics_rpg_bridges: ~"./algorithm-scale-statistics-rpg-bridges/index.spw"
-@plan_attention_cue_gestures: ~"./attention-cue-gestures/index.spw"
-@plan_audience_onboarding_copy: ~"./audience-onboarding-copy/index.spw"
-@plan_author_craft_ramps: ~"./author-craft-ramps/index.spw"
-@plan_author_rpg_notebooks: ~"./author-rpg-notebooks/index.spw"
-@plan_blog_blob_spw: ~"./blog-blob-spw/index.spw"
-@plan_blog_input_interpreter: ~"./blog-input-interpreter/index.spw"
-@plan_brace_cauldron_primed_collection: ~"./brace-cauldron-primed-collection/index.spw"
-@plan_brace_literacy_guides: ~"./brace-literacy-guides/index.spw"
-@plan_cadence_text_resonance: ~"./cadence-text-resonance/index.spw"
-@plan_calculus_trigonometry_field_guides: ~"./calculus-trigonometry-field-guides/index.spw"
-@plan_care_stats_notes_and_rpg_atlas: ~"./care-stats-notes-and-rpg-atlas/index.spw"
-@plan_catalog_demo_splits: ~"./catalog-demo-splits/index.spw"
-@plan_chrome_distribution_momentum_pass: ~"./chrome-distribution-momentum-pass/index.spw"
-@plan_cinematic_handles: ~"./cinematic-handles/index.spw"
-@plan_cognitive_navigation: ~"./cognitive-navigation/index.spw"
-@plan_component_rhythm_variety: ~"./component-rhythm-variety/index.spw"
-@plan_content_responsive_layout: ~"./content-responsive-layout/index.spw"
-@plan_context_sensitive_variants_and_agent_qa: ~"./context-sensitive-variants-and-agent-qa/index.spw"
-@plan_copy_localization: ~"./copy-localization/index.spw"
-@plan_css_progressive_ornaments: ~"./css-progressive-ornaments/index.spw"
-@plan_css_sensitive_attribute_writes: ~"./css-sensitive-attribute-writes/index.spw"
-@plan_culinary_excellence: ~"./culinary-excellence/index.spw"
-@plan_dark_contrast_pass: ~"./dark-contrast-pass/index.spw"
-@plan_deep_link_feature_discovery: ~"./deep-link-feature-discovery/index.spw"
-@plan_designer_conversation_canvas: ~"./designer-conversation-canvas/index.spw"
-@plan_dev_hot_reload: ~"./dev-hot-reload/index.spw"
-@plan_discovery_notice_popups: ~"./discovery-notice-popups/index.spw"
-@plan_editable_page_shell: ~"./editable-page-shell/index.spw"
-@plan_explore_anatomy: ~"./explore-anatomy/index.spw"
-@plan_fairytale_cookbook_theory: ~"./fairytale-cookbook-theory/index.spw"
-@plan_funding_proof_cards: ~"./funding-proof-cards/index.spw"
-@plan_gesture_inspectability_metaphysics: ~"./gesture-inspectability-metaphysics/index.spw"
-@plan_hero_image_whimsy: ~"./hero-image-whimsy/index.spw"
-@plan_instrumentation_legibility: ~"./instrumentation-legibility/index.spw"
-@plan_interaction_grammar: ~"./interaction-grammar/index.spw"
-@plan_js_runtime_composability: ~"./js-runtime-composability/index.spw"
-@plan_language_ladder_runtime_instrumentation: ~"./language-ladder-runtime-instrumentation/index.spw"
-@plan_learning_science_community_pass: ~"./learning-science-community-pass/index.spw"
-@plan_learning_science_enhancement: ~"./learning-science-enhancement/index.spw"
-@plan_living_learning_surface: ~"./living-learning-surface/index.spw"
-@plan_living_medium_copy_pass: ~"./living-medium-copy-pass/index.spw"
-@plan_locomotion_collapse_redistribution: ~"./locomotion-collapse-redistribution/index.spw"
-@plan_lore_land_marketing: ~"./lore-land-marketing/index.spw"
-@plan_math_topic_expansion: ~"./math-topic-expansion/index.spw"
-@plan_media_feature_brief: ~"./media-feature-brief/index.spw"
-@plan_media_publishing: ~"./media-publishing/index.spw"
-@plan_mindful_collection_controls: ~"./mindful-collection-controls/index.spw"
-@plan_minimal_brace_disclosure: ~"./minimal-brace-disclosure/index.spw"
-@plan_mobile_brace_path_polish: ~"./mobile-brace-path-polish/index.spw"
-@plan_mobile_runtime_foundation: ~"./mobile-runtime-foundation/index.spw"
-@plan_narration_markup_cold_reads: ~"./narration-markup-cold-reads/index.spw"
-@plan_narrative_grammar_infrastructure: ~"./narrative-grammar-infrastructure/index.spw"
-@plan_nutrition_crop_language: ~"./nutrition-crop-language/index.spw"
-@plan_operator_resonance_alignment: ~"./operator-resonance-alignment/index.spw"
-@plan_operator_semantics_refinement: ~"./operator-semantics-refinement/index.spw"
-@plan_palette_resonance: ~"./palette-resonance/index.spw"
-@plan_pretext_whimsy_lab: ~"./pretext-whimsy-lab/index.spw"
-@plan_production_demonstration_pass: ~"./production-demonstration-pass/index.spw"
-@plan_profile_character_card_development: ~"./profile-character-card-development/index.spw"
-@plan_promo_wonder_cycle: ~"./promo-wonder-cycle/index.spw"
-@plan_promptable_image_library_pass: ~"./promptable-image-library-pass/index.spw"
-@plan_pure_math_routes: ~"./pure-math-routes/index.spw"
-@plan_pwa_experience: ~"./pwa-experience/index.spw"
-@plan_reader_builder_entrances: ~"./reader-builder-entrances/index.spw"
-@plan_return_visitor_surface_pass: ~"./return-visitor-surface-pass/index.spw"
-@plan_review_surfaces_babbling: ~"./review-surfaces-babbling/index.spw"
-@plan_rpg_asset_capture_frames: ~"./rpg-asset-capture-frames/index.spw"
-@plan_rpg_boonwap_fabric: ~"./rpg-boonwap-fabric/index.spw"
-@plan_rpg_character_hub: ~"./rpg-character-hub/index.spw"
-@plan_rpg_live_session_atlas: ~"./rpg-live-session-atlas/index.spw"
-@plan_rpg_playable_copy: ~"./rpg-playable-copy/index.spw"
-@plan_rpg_seed_metacognition_pass: ~"./rpg-seed-metacognition-pass/index.spw"
-@plan_rpg_session_notes: ~"./rpg-session-notes/index.spw"
-@plan_rpg_wednesday_kit_refactor: ~"./rpg-wednesday-kit-refactor/index.spw"
-@plan_runtime_module_decomposition: ~"./runtime-module-decomposition/index.spw"
-@plan_screenshot_semantics: ~"./screenshot-semantics/index.spw"
-@plan_semantic_html_normalization: ~"./semantic-html-normalization/index.spw"
-@plan_settings_discoverability_consolidation: ~"./settings-discoverability-consolidation/index.spw"
-@plan_settings_theme_packs: ~"./settings-theme-packs/index.spw"
-@plan_settings_widgets_low_friction: ~"./settings-widgets-low-friction/index.spw"
-@plan_shell_harmony_pass: ~"./shell-harmony-pass/index.spw"
-@plan_shell_logo_branding: ~"./shell-logo-branding/index.spw"
-@plan_shell_semantic_physics: ~"./shell-semantic-physics/index.spw"
-@plan_site_copy_component_settings_june_2026: ~"./site-copy-component-settings-june-2026/index.spw"
-@plan_site_starter_component_kit: ~"./site-starter-component-kit/index.spw"
-@plan_skill_folio_operating_system: ~"./skill-folio-operating-system/index.spw"
-@plan_spell_cauldron_lifecycle_memory_gardening: ~"./spell-cauldron-lifecycle-memory-gardening/index.spw"
-@plan_spell_cauldron_microinteractions: ~"./spell-cauldron-microinteractions/index.spw"
-@plan_spell_cognition_familiarity: ~"./spell-cognition-familiarity/index.spw"
-@plan_spellbook_utility: ~"./spellbook-utility/index.spw"
-@plan_spw_operator_pages: ~"./spw-operator-pages/index.spw"
-@plan_state_block_projections: ~"./state-block-projections/index.spw"
-@plan_story_prompt_surface_pass: ~"./story-prompt-surface-pass/index.spw"
-@plan_svg_aesthetic_depth_pass: ~"./svg-aesthetic-depth-pass/index.spw"
-@plan_svg_handoff_copy_alignment: ~"./svg-handoff-copy-alignment/index.spw"
-@plan_svg_surface_integration: ~"./svg-surface-integration/index.spw"
-@plan_symphonic_loading_layered_editions: ~"./symphonic-loading-layered-editions/index.spw"
-@plan_team_orientation: ~"./team-orientation/index.spw"
-@plan_template_shell_refactor: ~"./template-shell-refactor/index.spw"
-@plan_theming_icon_packs_public_versioning: ~"./theming-icon-packs-public-versioning/index.spw"
-@plan_top_level_route_seo: ~"./top-level-route-seo/index.spw"
-@plan_topic_photo_svg_pass: ~"./topic-photo-svg-pass/index.spw"
-@plan_typography_reading_groove: ~"./typography-reading-groove/index.spw"
-@plan_vibe_setting_widgets: ~"./vibe-setting-widgets/index.spw"
-@plan_voice_grounding_pass: ~"./voice-grounding-pass/index.spw"
-@plan_wonder_memory: ~"./wonder-memory/index.spw"
-^"completed_reference"{
- label = "completed reference"
- count = 6
- members = #[
-  `card-anatomy-interactions`,
-  `menu-containment-navigation`,
-  `mobile-image-effects`,
-  `overlay-layer-ownership`,
-  `runtime-route-css-regressions`,
-  `state-satchel-card-gesture-fixes`,
- ][reg=set]
-}[reg=facet]
-
-@plan_card_anatomy_interactions: ~"./card-anatomy-interactions/index.spw"
-@plan_menu_containment_navigation: ~"./menu-containment-navigation/index.spw"
-@plan_mobile_image_effects: ~"./mobile-image-effects/index.spw"
-@plan_overlay_layer_ownership: ~"./overlay-layer-ownership/index.spw"
-@plan_runtime_route_css_regressions: ~"./runtime-route-css-regressions/index.spw"
-@plan_state_satchel_card_gesture_fixes: ~"./state-satchel-card-gesture-fixes/index.spw"
-^"archive"{
- label = "archive"
- count = 2
- members = #[
-  `css-semantic-modules`,
-  `spw-css-architecture`,
+  `wrap-job-utility`,
  ][reg=set]
 }[reg=facet]
 
 @plan_css_semantic_modules: ~"./archive/css-semantic-modules/index.spw"
 @plan_spw_css_architecture: ~"./archive/spw-css-architecture/index.spw"
+^"merged"{
+ label = "merged"
+ count = 0
+ note = `2026-07-12 disposition=merge, still citation-bound. Route new work through the owner named in archive/2026-07-12-review-execution.md. Citation-safe members moved to archive on 2026-09-07. 2026-09-17: every citation-safe member moved to archive/; hook-region-anatomy stays because CSS and the expression harvest cite it.`
+ members = #[
+ ][reg=set]
+}[reg=facet]
+^"since_2026_07_12"{
+ label = "since 2026-07-12"
+ count = 16
+ note = `Live folders the 2026-07-12 root index never named. Not automatic backlog. Author index.spw on next touch; do not batch-generate. Open-first without index.spw: history-reflow, dimensional-expression-navigation. Graduated on touch once a hand-authored index declared a bucket: core-css-spend-cut + landing-page-hierarchy-2026-08-21 -> css_layout_interaction; microinteraction-motion-lifecycle + region-attenuation-coverage -> active_backlog. production-season-rhythm and visual-capture-ecology carry an index but no declared bucket yet. 2026-09-17: six folders this index never named join here (component-variant-alignment, interaction-cache, mobile-chrome-alignment, module-contract-overhaul, release-day-resonance-2026-09-13, settings-ornament-resonance); sixteen landed slices left for archive/ (template migrations, catalog-demo-splits, production-season-rhythm, public-entrance-runtime-payload, semantic-classname-layers, resume-record, wrap-job-utility) with team-orientation, plan-wip-index-conventions, and runtime-load-instrumentation. 2026-09-27: eleven folders opened 2026-09-19 through 2026-09-26 join here (cauldron-lens-composition, design-surfaces-discoverability, editorial-readability, lens-seat-and-secondary-materials, portable-css, quest-workbench-feedback, release-day-discovery-2026-09-26, theme-text-contrast, topic-building-blocks, topical-learning-links, wonder-kin-routes); only topic-building-blocks carries an index.spw. The two dated release-day folders are archive candidates once their receipts are written into an owner. 2026-10-06: the release-day receipts went to promo-wonder-cycle and both folders were archived; four folders no bucket named join here (design-studio, ecosystem-offer-2026-10, projects-hub, spw-document-room). 2026-10-27: factshift-center opens here with a hand-authored index.spw and seven wonders. 2026-10-28: neuroplasticity-topic opens here with a hand-authored index.spw and three wonders; nothing built. 2026-11-05: brace-semantics and ecosystem-architecture joined (both had an index this file never named). Eight members gained an index.spw the same day: cauldron-lens-composition, deploy-module-graph, engagement-clusters, folio-worktable, history-reflow, layout-seat-squeeze, module-contract-overhaul and settings-ornament-resonance. Each was generated with --only and then given a hand-written thesis and concepts from its Status; the dispatch handles are generated, and the claim block is the tree's usual template, so read them as routing, not as reviewed disposition.`
+ members = #[
+  `brace-semantics`,
+  `cauldron-lens-composition`,
+  `deploy-module-graph`,
+  `ecosystem-architecture`,
+  `engagement-clusters`,
+  `factshift-center`,
+  `folio-worktable`,
+  `history-reflow`,
+  `layout-seat-squeeze`,
+  `module-contract-overhaul`,
+  `neuroplasticity-topic`,
+  `page-cluster-ontology-audit`,
+  `component-cluster-biology-audit`,
+  `experiential-audit`,
+  `germ-factory-development`,
+  `settings-ornament-resonance`,
+  `smut-today-crew`,
+  `spw-quest`,
+  `topic-building-blocks`,
+ ][reg=set]
+}[reg=facet]
+@plan_factshift_center: ~"./factshift-center/index.spw"
+@plan_brace_semantics: ~"./brace-semantics/index.spw"
+@plan_cauldron_lens_composition: ~"./cauldron-lens-composition/index.spw"
+@plan_deploy_module_graph: ~"./deploy-module-graph/index.spw"
+@plan_ecosystem_architecture: ~"./ecosystem-architecture/index.spw"
+@plan_engagement_clusters: ~"./engagement-clusters/index.spw"
+@plan_folio_worktable: ~"./folio-worktable/index.spw"
+@plan_history_reflow: ~"./history-reflow/index.spw"
+@plan_layout_seat_squeeze: ~"./layout-seat-squeeze/index.spw"
+@plan_module_contract_overhaul: ~"./module-contract-overhaul/index.spw"
+@plan_settings_ornament_resonance: ~"./settings-ornament-resonance/index.spw"
+@plan_neuroplasticity_topic: ~"./neuroplasticity-topic/index.spw"
+@plan_page_cluster_ontology_audit: ~"./page-cluster-ontology-audit/index.spw"
+@plan_component_cluster_biology_audit: ~"./component-cluster-biology-audit/index.spw"
+@plan_experiential_audit: ~"./experiential-audit/index.spw"
+@plan_germ_factory_development: ~"./germ-factory-development/index.spw"
+@plan_topic_building_blocks: ~"./topic-building-blocks/index.spw"
+@plan_landing_page_hierarchy_2026_08_21: ~"./archive/landing-page-hierarchy-2026-08-21/index.spw"
+@plan_microinteraction_motion_lifecycle: ~"./archive/microinteraction-motion-lifecycle/index.spw"
+@plan_production_season_rhythm: ~"./archive/production-season-rhythm/index.spw"
+@plan_region_attenuation_coverage: ~"./archive/region-attenuation-coverage/index.spw"
+@plan_visual_capture_ecology: ~"./archive/visual-capture-ecology/index.spw"
+^"templates_tooling"{
+ label = "templates tooling"
+ count = 0
+ members = #[
+ ][reg=set]
+}[reg=facet]
+@plan_recent_plan_templates: ~"./archive/recent-plan-templates/index.spw"
 dispatch: .{
  readme = @readme
  planning_ecology = @planning_ecology
@@ -492,6 +705,13 @@ dispatch: .{
  wip_notebook = @wip_notebook
  maintain_script = @maintain_script
  plan_ecology_semantics = @plan_ecology_semantics
+ plan_spw_tree_2026_09 = @plan_spw_tree_2026_09
+ plan_landing_page_hierarchy_2026_08_21 = @plan_landing_page_hierarchy_2026_08_21
+ plan_microinteraction_motion_lifecycle = @plan_microinteraction_motion_lifecycle
+ plan_production_season_rhythm = @plan_production_season_rhythm
+ plan_region_attenuation_coverage = @plan_region_attenuation_coverage
+ plan_visual_capture_ecology = @plan_visual_capture_ecology
+ plan_recent_plan_templates = @plan_recent_plan_templates
  plan_color_motion = @plan_color_motion
  plan_css_architecture_readability = @plan_css_architecture_readability
  plan_midjourney_design_concepts = @plan_midjourney_design_concepts
@@ -510,12 +730,14 @@ dispatch: .{
  plan_relational_attention_media = @plan_relational_attention_media
  plan_semantic_copy_depth = @plan_semantic_copy_depth
  plan_spw_architecture_ecology = @plan_spw_architecture_ecology
- plan_spw_language_v04 = @plan_spw_language_v04
+ plan_spw_inquiry_loop = @plan_spw_inquiry_loop
  plan_spw_metaphysical_language = @plan_spw_metaphysical_language
  plan_spw_surface_normalization = @plan_spw_surface_normalization
  plan_card_grid_density_audit = @plan_card_grid_density_audit
  plan_chrome_navigation_wonder = @plan_chrome_navigation_wonder
  plan_component_box_model_responsive_audit = @plan_component_box_model_responsive_audit
+ plan_compositional_css_electrostatics = @plan_compositional_css_electrostatics
+ plan_css_cascade_stratification = @plan_css_cascade_stratification
  plan_css_maintainability_refactor = @plan_css_maintainability_refactor
  plan_css_state_legibility = @plan_css_state_legibility
  plan_gesture_state_refinement = @plan_gesture_state_refinement
@@ -533,6 +755,7 @@ dispatch: .{
  plan_runtime_bootstrap_performance = @plan_runtime_bootstrap_performance
  plan_runtime_load_instrumentation = @plan_runtime_load_instrumentation
  plan_runtime_module_fluency = @plan_runtime_module_fluency
+ plan_runtime_plane_consolidation = @plan_runtime_plane_consolidation
  plan_runtime_settings = @plan_runtime_settings
  plan_site_source_layout = @plan_site_source_layout
  plan_typescript_integration = @plan_typescript_integration
@@ -677,6 +900,10 @@ dispatch: .{
  plan_state_satchel_card_gesture_fixes = @plan_state_satchel_card_gesture_fixes
  plan_css_semantic_modules = @plan_css_semantic_modules
  plan_spw_css_architecture = @plan_spw_css_architecture
+ plan_page_cluster_ontology_audit = @plan_page_cluster_ontology_audit
+ plan_component_cluster_biology_audit = @plan_component_cluster_biology_audit
+ plan_experiential_audit = @plan_experiential_audit
+ plan_germ_factory_development = @plan_germ_factory_development
 }[reg=facet]
 
 editor_prompts: #[

@@ -1,0 +1,19 @@
+#>persona_loops
+#:board #!loops #!production
+@archivist: ~"./archivist.spw"
+
+reference = ~"./folios/release.spw"
+ahead = #[`the holds`, `the scans`][reg=set]
+loops = {
+  archivist@scan{provenance},
+  designer@scan{placement},
+  editor@scan{caption}
+}
+each = path{~read; *note; ?ask; !hand_back}
+handoff = path{^gather; ?check; !release}
+relay = {archivist.provenance ~> editor.caption}
+
+?["What must one loop hand another before it can start?"]{
+  ~#expect: `only the caption waits, on provenance`
+  !probe{ "list what each loop reads; what another loop writes goes in the handoff" }
+}

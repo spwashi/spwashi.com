@@ -1,15 +1,40 @@
 {
   "id": "/",
   "name": "Spwashi",
-  "short_name": "Spw",
-  "description": "Local-first systems for language, tooling, and knowledge. Built on Spw grammar.",
+  "short_name": "Spwashi",
+  "description": "I'm Spwashi. I build software and make art. This app keeps the work, tools, and learning surfaces close at hand.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "browser"],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "file_handlers": [
+    {
+      "action": "/open/",
+      "accept": {
+        "application/x-spw": [".spw"],
+        "text/plain": [".spw"]
+      },
+      "launch_type": "single-client"
+    }
+  ],
+  "share_target": {
+    "action": "/share/spw",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "spw",
+          "accept": [".spw", "application/x-spw"]
+        }
+      ]
+    }
+  },
   "background_color": "#faf5ed",
   "theme_color": "#1a9999",
-  "version": "0.2.3",
   "orientation": "portrait-primary",
   "lang": "en-US",
   "categories": ["productivity", "education", "developer"],
@@ -35,6 +60,11 @@
   ],
   "shortcuts": [
     {
+      "name": "Art",
+      "short_name": "Art",
+      "url": "/design/folios/"
+    },
+    {
       "name": "Software",
       "short_name": "Software",
       "url": "/topics/software/"
@@ -48,6 +78,16 @@
       "name": "Spw Operators",
       "short_name": "Operators",
       "url": "/topics/software/spw/"
+    },
+    {
+      "name": "Open a Spw document",
+      "short_name": "Open",
+      "url": "/open/"
+    },
+    {
+      "name": "Literal Spw Parser",
+      "short_name": "Parser",
+      "url": "/tools/spw-parser/?spw_source=proof%5Bparser%5D%7Bliteral.ast.lossless%7D#literal-parser"
     },
     {
       "name": "Blog",
@@ -72,7 +112,7 @@
     {
       "name": "About",
       "short_name": "About",
-      "url": "/about"
+      "url": "/about/"
     },
     {
       "name": "Settings",

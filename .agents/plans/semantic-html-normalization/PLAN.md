@@ -1,5 +1,11 @@
 # Plan: semantic-html-normalization
 
+**Status 2026-11-06.** The landmark sweep holds: every tracked route `index.html` (210, October's folio drop page among them) carries `<main>` and the skip link, since e1123390 closed the last five on 2026-10-30. Scripts-off sensors since 09-27: `audit:page-structure` names buttons only a script answers (a838e0c1, da84eea9), and `component-snapshots.mjs` takes scripts-off stills (bdd5ac54). The code-block controls took `--touch-target-min` (a6f4a819). Next slice: H1, the JS-on/off landmark, heading and link diff, which reports only until its counts are read once in a browser on the demo routes. H2, the access report, comes after it. How the 223 script-only buttons read with scripts off is a call per family (`wonder_semantic_html_normalization_script_only_buttons`).
+
+**Review sitting:** [ui-review-sitting-2026-10](../../../.spw/caches/ui-review-sitting-2026-10.spw) — ungated.scripts_off_diff, ungated.code_block_controls, access.
+
+**Related:** [gesture-aria-hygiene](../archive/gesture-aria-hygiene/FIX.md) (archived) · [page-region-discoverability](../archive/page-region-discoverability/PLAN.md).
+
 Normalize the site's HTML semantics so landmarks, ids, and ARIA relationships are more consistent, while reducing how much semantic bookkeeping has to be hand-authored inline.
 
 ## Goal
@@ -11,57 +17,9 @@ The desired end state is a site where the static HTML carries a clearer, more co
 - **In scope**: normalize top-level landmarks and skip-target structure across route HTML files; add or derive ids and ARIA labels/relationships for repeated page regions; trim reliance on hand-authored semantic bookkeeping where the runtime can infer it; and simplify nearby CSS/JS that duplicates semantic state groupings or region-normalization behavior.
 - **Out of scope**: redesign route copy, rewrite every semantic data attribute out of the site, change major visual layout patterns, or touch unrelated local drift unless it directly intersects the normalization pass.
 
-## Files
+## Craft guard
 
-[NEW] .agents/plans/semantic-html-normalization/PLAN.md
-[NEW] .agents/plans/semantic-html-normalization/wip.spw
-[MOD] about/domains/*/index.html - normalize skip links, `main` targets, and landmark consistency for domain specimen pages
-[MOD] about/website/index.html - normalize landmarks and section semantics while preserving the current design-offer pass
-[MOD] newyear/index.html - add skip-target and landmark consistency
-[MOD] offline/index.html - normalize the standalone fallback route semantics
-[MOD] play/index.html - normalize top-level semantics for the play hub
-[MOD] play/rpg-wednesday/*/index.html - normalize repeated RPG route landmarks and section ids
-[MOD] recipes/fermentation/index.html - normalize top-level semantics
-[MOD] recipes/mise-en-place/index.html - normalize top-level semantics
-[MOD] recipes/reduction/index.html - normalize top-level semantics
-[MOD] rpg/index.html - normalize top-level semantics
-[MOD] services/index.html - normalize top-level semantics
-[MOD] settings/index.html - normalize top-level semantics while preserving the pending settings-order/runtime copy work
-[MOD] tools/*/index.html - normalize tool-route landmarks and skip-target structure
-[MOD] topics/architecture/index.html - normalize topic-route semantics and labeling
-[MOD] topics/craft/*/index.html - normalize craft-route semantics and labeling
-[MOD] topics/math/*.html - normalize math-route semantics and labeling
-[MOD] topics/pedagogy/index.html - normalize pedagogy-route semantics and labeling
-[MOD] topics/site-design/index.html - normalize design-route semantics while preserving the pending resonance/offer refinements
-[MOD] topics/software/*.html - normalize software-route semantics and labeling
-[MOD] topics/software/spw/index.html - normalize the syntax atlas semantics
-[MOD] topics/software/spw/operators/*/index.html - normalize repeated operator-page semantics and ids
-[MOD] public/js/spw-page-metadata.js - derive missing landmark ids and ARIA relationships, and reduce the need for hand-authored repeated metadata
-[MOD] public/js/spw-semantic-chrome.js - consume the normalized region metadata more directly if needed after the HTML/runtime cleanup
-[MOD] public/css/spw-components.css - simplify repeated semantic metadata display rules to match the normalized region contract
-[MOD?] public/css/spw-grammar.css - consolidate repeated role-group semantics if the HTML/runtime normalization makes the current selector duplication unnecessary
-
-### Craft guard
-
-This pass touches many HTML files, so the danger is churn without a tighter contract. The HTML changes should stay mostly mechanical: landmarks, ids, skip targets, and accessible names. `public/js/spw-page-metadata.js` is already concept-dense and should absorb inference/normalization logic instead of spreading another semantics helper across the runtime. Any CSS simplification should remove duplicated semantic-state rules, not introduce a new styling vocabulary.
-
-## Commits
-
-1. #[semantic-html-normalization] — record the plan artifacts and hygiene baseline
-2. &[semantic-html-normalization] — normalize route landmarks, skip targets, and top-level page semantics across HTML families
-3. &[semantic-html-normalization] — derive repeated region ids and ARIA relationships from the page-metadata runtime
-4. .[semantic-html-normalization] — simplify semantic display rules and document the reduced authored contract
-5. ![semantic-html-normalization] — verify markup integrity, metadata inference, and accessibility-oriented selectors
-
-## Agentic Hygiene
-
-- Rebase target: `main@9511b53`
-- Rebase cadence: before commit 2 and before merge
-- Hygiene split: the worktree already carries uncommitted follow-up edits in `about/website/index.html`, `index.html`, `settings/index.html`, `topics/math/index.html`, `topics/site-design/index.html`, `topics/software/index.html`, `public/css/settings-surface.css`, `public/css/spw-surfaces.css`, `public/js/site-settings.js`, `public/js/spw-palette-resonance.js`, and `.agents/plans/vibe-setting-widgets/wip.spw`; this pass will preserve that drift, integrate only the overlapping HTML files deliberately, and avoid unrelated settings/runtime files unless a direct semantic consolidation requires them.
-
-## Dependencies
-
-none
+Route HTML changes stay mostly mechanical: landmarks, ids, skip targets, and accessible names. `public/js/semantic/page-metadata.js` is already concept-dense and should absorb inference/normalization logic instead of spreading another semantics helper across the runtime; `public/js/interface/semantic-chrome.js` consumes what it derives. Any CSS simplification should remove duplicated semantic-state rules, not introduce a new styling vocabulary.
 
 ## Failure Modes
 
@@ -69,30 +27,32 @@ none
 - **Soft**: the runtime still depends on verbose authored metadata because the inference layer does not cover the repeated cases cleanly.
 - **Non-negotiable**: route content remains readable without JS, primary landmarks stay keyboard-accessible, and existing visual/state behaviors do not regress while semantics are normalized.
 
+## Landed
+
+- **The April sweep** (2026-04-16, wip): skip links and `main#main-content` across the public routes, each main labeled from its visible heading; `page-metadata.js` derives region heading ids, `aria-labelledby` links and `role="group"` for anonymous panels; repeated role-family selectors moved onto `data-spw-role-cluster`.
+- **The last five** (e1123390): four labs under `/design/experiments/` and `/topics/knowledge-bases/markdown/`.
+- **References resolve** (probe 2026-11-06): across the 210 pages, every `aria-controls`, `aria-labelledby` and `aria-describedby` names an id on its own page, and no id repeats outside an escaped code sample. The 06-19 audit's "a matching HTML target" check retires on that; its "CSS state owner" half has no sensor and no reported miss.
+
+## JS-off parity — 2026-09-27
+
+Progressive enhancement is doctrine in five places and owned by none: `AGENTS.md` (JS only when HTML and CSS cannot carry the behavior), `.spw/conventions/stylesheet-ecology.spw#progressive_enhancement` (the CSS delivery side), `.spw/caches/living-terms-2026-09.spw` with `npm run audit:living-terms` (a highlighted word must keep its promise with scripts off), `dimensional-expression-navigation` (archived; the dimensional path is ordinary links), and `spw-operator-pages` craft guard 3 (archived). This plan owns the HTML side of that rule, because the static skeleton is what remains when scripts are off.
+
+Facts: three routes carry a `<noscript>` block, one on home. The module catalog mounts 146 ids (4 core, 92 enhancement, 49 feature, 1 region; recounted 2026-10-25, 136 on 09-27), eight immediate. The runtime writes 115 custom properties and many `data-spw-*` states, and no sensor compares a JS-off render against a JS-on one.
+
+**H1. The scripts-off diff.** Load each demo route with scripts disabled and again enabled, and report landmarks, headings, and link and form counts side by side. Touches `scripts/component-snapshots.mjs`, whose `applyScriptExecution` already flips `Emulation.setScriptExecutionDisabled` (the headless harness has no such switch), or a small script beside it that reuses it. Demo routes: `/`, `/about/website/`, `/settings/`, `/topics/math/`, `/topics/software/parsers/`, `/topics/software/spw/operators/ref/`. Gate: a headless browser the sandbox allows (`npm run sense -- doctor`); it joins `check:local` only after its counts are read once in a browser. Proposed output, so a row reads at a glance and teaches the difference as Spw: one line per route whose scene turns, `about.website[skeleton]{landmarks.headings.links}(off)` beside `(on)`, with a count only where the two differ.
+
+## Access — 2026-10-25
+
+The [review sitting](../../../.spw/caches/ui-review-sitting-2026-10.spw)'s `^"access"` frame holds gaps no plan owns. This plan takes them as proposed owner.
+
+- **H2. Contrast and targets.** No sensor checks WCAG AA contrast or the 44px ground-control target; the dark operator colors in 8611520e were checked by hand. One report from computed styles: text contrast per route at pocket, light and dark, and coarse-pointer hit boxes under 44px outside `[data-spw-floating-chrome]`. Same browser gate as H1, after it.
+- **Code-block controls:** landed (a6f4a819). Edit and Copy on Spw code blocks take `--touch-target-min` in both axes on coarse pointers (`public/css/components/spw-source.css`); fine pointers keep `2rem`.
+- **Script-only buttons:** 223 on 25 pages on 2026-11-06 (`/design/` 40, `/services/care/` 28, `/settings/` 21, `/tools/spw-parser/` 15). Each needs a scripts-off reading that does not promise an action. Settings chips already show switched off with a note (the creator's call); the other families wait on the wonder.
+- **Math labs:** the inputs answer nothing with scripts off. The lab review belongs to [modular-experience-slices](../modular-experience-slices/PLAN.md).
+
 ## Validation
 
-- **Hypotheses**: most routes should converge on the same top-level semantic skeleton; repeated section frames should expose clearer accessible names; and the runtime should be able to infer more metadata with less HTML boilerplate.
-- **Negative controls**: page copy, route order, and existing interactive settings/image behaviors should remain functionally unchanged.
-- **Demo sequence**: open representative pages from `/`, `/about/website/`, `/settings/`, `/topics/math/`, `/topics/software/parsers/`, and `/topics/software/spw/operators/ref/`; verify skip-link behavior, `main` targeting, section labeling, and semantic metadata overlays still make sense.
-
-## Spw Artifact
-
-None beyond `wip.spw`; the branch memory is the retained operational surface.
-
-## Active Refinement - 2026-06-19 Conversation Audit
-
-This plan now owns the "html normalization audit" thread from the current conversation. The task is not a full content rewrite; it is a route-skeleton and alignment pass that should make HTML more predictable for CSS, runtime modules, accessibility, and `.spw` inspection.
-
-Redistributed tasks:
-
-- Verify every high-traffic route has one stable `main` target, one clear skip-link destination, and section ids that match visible headings or route purpose.
-- Align repeated card/frame HTML with the shared component anatomy: header, meta, body, figure, actions, footer.
-- Prefer existing `data-spw-*` families on meaningful clusters over new wrappers or one-off attributes.
-- Check that interactive controls using `aria-pressed`, `aria-expanded`, `aria-controls`, or `data-set-mode` have a matching HTML target and a CSS state owner.
-- Replace legacy file/path assumptions in this plan as files are touched; current code lives in layered `public/css/**` and `public/js/**` modules, not the older monolithic `spw-*` names.
-
-Validation additions:
-
-- `rg -n "href=\"#main-content\"|id=\"main-content\"|aria-controls|data-set-mode" **/index.html`
-- Targeted duplicate-id checks on edited routes.
-- Spot-check that normalized HTML still renders without JavaScript before relying on runtime inference.
+- **Hypotheses**: most routes converge on the same top-level semantic skeleton; repeated section frames expose clearer accessible names; and the runtime infers more metadata with less HTML boilerplate.
+- **Negative controls**: page copy, route order, and existing interactive settings/image behaviors remain functionally unchanged.
+- **Demo sequence**: the H1 routes; verify skip-link behavior, `main` targeting, section labeling, and semantic metadata overlays.
+- `npm run audit:page-structure` (0 unbalanced, 0 heading-skip, 0 section-id on 2026-11-06), targeted duplicate-id checks on edited routes, and a scripts-off read before relying on runtime inference.

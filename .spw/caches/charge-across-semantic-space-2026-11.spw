@@ -1,0 +1,225 @@
+# Charge across semantic space: operator consequence as affordance
+# (2026-11-28) — prime
+#
+# The creator: "consider how operator consequence can enable more
+# advanced UX affordances, particularly with the flow and storage of
+# charge across semantic space". Continues @spend (what the charge
+# model earns against what it spends) and builds on @cycle (phases,
+# discharge kinds by operator) and @consequence (pulse and residue).
+# Read from the runtime on disk: charge-field.js, haptics.js,
+# brace-pivots.js, expression-resonance.js, page-state.js,
+# visit-intent.js, and every stored key under public/js. Sensed with
+# npm run ecology and targeted reads; nothing here edits runtime.
+
+#>charge_across_semantic_space_2026_11
+#:prime #!charge #!operators #!consequence #!storage #!affordance
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = ^charge[space]{flow, storage, consequence}<affordance>
+
+summary = #[
+  `The site already has the parts: an eight-phase field, four
+    discharge kinds keyed by operator, two timescales (pulse and
+    residue), and stores of charge from one element up to a visit.
+    What it lacks is conduction: charge rarely moves from where it
+    was raised to where it could be spent.`,
+  `Measured gaps: salience never leaks (λ = 0), a cast fires no
+    discharge, a discharge carries kind but no sign, one attribute
+    holds four vocabularies from five writers, region materials are
+    read twice, and a carried operator lands only as a brief glow.`,
+  `The proposal reads each mark as a circuit element (a mnemonic
+    gloss) whose consequence is a charge law (the implementation), so
+    an affordance can be predicted from the mark that hosts it.`,
+  `Seven affordances are ranked, led by a cast that discharges into a
+    receipt, one view of kept charge with a forget verb, and a leak
+    with a pin, so warmth means recent travel.`,
+][reg=set]
+
+contents = #[
+  ~"./charge-across-semantic-space-2026-11.spw#semantic_space",
+  ~"./charge-across-semantic-space-2026-11.spw#stores",
+  ~"./charge-across-semantic-space-2026-11.spw#operator_consequence",
+  ~"./charge-across-semantic-space-2026-11.spw#gaps",
+  ~"./charge-across-semantic-space-2026-11.spw#affordances",
+  ~"./charge-across-semantic-space-2026-11.spw#constraints",
+  ~"./charge-across-semantic-space-2026-11.spw#checks",
+][reg=set]
+
+^"semantic_space"{
+  ~#note: "The axes along which charge can move. Each already exists as data; the question is which ones conduct."
+  kinship = `the token graph @consequence builds from authored expressions: subject, mode, part and projection edges; 423 of 441 expressions had at least one kin when it was measured. Hover lights kin (pulse); a gather shares salience with kin (residue).`
+  slots = `brace roles on routes: objective 211, subjective 173, objective-to-subjective 8 (ecology:language, 2026-11-28). Opening braces lean objective, closing braces subjective (@joins).`
+  regions = `materials with a number (@spend es-002): hook stores 1.15, hub conducts 1, cluster couples 0.85, path leaks 0.72, read resists 0.55.`
+  routes = `the information architecture's graph: data-spw-related-routes and data-spw-page-family on 724 hosts across 213 routes.`
+  visits = `a session (carried intent, one page handoff) and the days between visits (salience, rehearsal, familiarity).`
+  hosts = `the set; storage belongs to each origin, so nothing crosses a host except what rides in an address.`
+}[reg=facet]
+
+^"stores"{
+  ~#note: "Where charge is held today, from shortest to longest, with what writes it, what reads it and how it leaves. Measured 2026-11-28."
+  element = `data-spw-charge on a handle. Writers: haptics.js (arming, preview, charged), guide-badge.js ('3'), brace-pivots.js ('pulse' on body), design experiments (each behavior's own value); dom-contracts reads 'grounded'. Four vocabularies in one attribute. Pulse.`
+  document = `html[data-spw-charge-field] and --spw-charge-field (0..1), the spine (62 reads, @spend es-001). Discharge decays in about 2.8 s. charge-field.js hears charge:armed, preview, charged, settled, brace:discharged, spell:grounded and spell:capture. Pulse.`
+  page_boundary = `sessionStorage spw-page-handoff: operator, lens mode, climate, wonder and genome, fresh for 30 s, consumed once by the next page, which writes data-spw-transferred-* that only wonder.css reads, and only while transit momentum is active. One hop, landing as a glow.`
+  visit = `sessionStorage spw:intent:v1 and spw:lens:v1 (@intent): an operator carried across pages, read by the promo and by lens seats on other routes. Session-scoped by design: nothing learns who is visiting.`
+  token = `localStorage spw-expression-salience: dwell deposits 1, a gather 3, each kin of a gathered expression 1, compost 1; banded at 0, 2, 5, 12 and 30. No timestamp and no leak, so it only grows. Residue.`
+  vessel = `spw-cauldron and spw:cauldron-vessel: held fragments; compost ages them out and returns less than they deposited. Residue with loss.`
+  rehearsal = `spw-rehearsal: spaced returns wind the tape (met · spaced · /wk). The one store that knows time. Residue with rhythm.`
+  registry = `the grounded registry: spell:grounded sediments a value; named checkpoints save and restore it (kernel/grounded-registry.js). Sediment.`
+  familiarity = `cognitive-state's ladder (fresh, familiar, practiced, fluent, habitual), read by the familiarity gate to bring expert modules sooner. Residue.`
+  host = `none. The address is the only carrier between hosts, and it carries text (#spw64), never charge or intent (@routes grammar).`
+  disambiguation = `This is the document's charge field and what feeds it. forces.charge on factshift.center, the grain aperture, the valence pentad and the workbench's ChargePacket are other axes (@words charge_disambiguation).`
+}[reg=facet]
+
+^"operator_consequence"{
+  implementation = `charge-field.js OPERATOR_DISCHARGE maps every canon operator type and its aliases to release, transfer, ground or project; @cycle operator_charge_consequence says the same for ten marks; registers' VALENCE_BY_OPERATOR gives each a sign (credit, spend, ambient) that the field never reads (@spend es-005).`
+  circuit = .{
+    ~#note: "Mnemonic layer: a gloss that makes each mark's charge law predictable. Printed marks, data-spw-operator and runtime names follow canon (@canon); the kind in brackets is OPERATOR_DISCHARGE's and the sign is VALENCE_BY_OPERATOR's (cauldron/registers.js), or none where that table has no entry. Nothing is renamed."
+    action = `! a switch: closes the circuit, spends stored charge into a durable act (release, −1)`
+    wonder = `? a spark gap: opens an inspection that can be closed again; a question credits (release, +1)`
+    potential = `~ a line: carries charge along kin without spending or landing it (transfer, 0)`
+    path = `~> a directed line: carries charge from one part to the next, in order (a connector inside a body; no kind or sign of its own)`
+    binding = `= a capacitor: holds charge against the leak until released; a commitment costs (ground, −1)`
+    ground = `. ground: returns charge to baseline; the forget verb (ground, 0)`
+    substrate = `$ the store itself: revealing it shows where charge sits and what holds it (transfer, 0)`
+    normalize = `% a meter: reads the field and changes the scale, not the balance (release, 0)`
+    integration = `^ a bus: gathers several charges into one artifact, as a cast does; what is lifted is kept (project, +1)`
+    value = `* a lamp: where charge does visible work and leaves a receipt (project, +1)`
+    subject = `& a coupler: braids two held things so charge passes between them (transfer, no sign yet)`
+    perspective = `@ a lens: re-weights the whole field from one viewpoint, as a carried intent does (transfer, no sign yet)`
+    frame = `#> a terminal: an address charge can be sent back to (ground, no sign yet)`
+  }[reg=facet]
+  why = `@cycle's learning rule: wonder deepens when a visitor can predict what will charge, what will hold, and what discharge follows. A circuit element per mark makes the prediction one step: the mark on a handle says whether touching it will spend, carry, hold, ground, measure, gather, light, couple, re-weight or anchor.`
+}[reg=facet]
+
+^"gaps"{
+  ~#note: "Measured on 2026-11-28 against the stores above. Ids are this file's; where a gap is one of @spend's, it says so."
+  cg_001 = `Salience never leaks. The store has no timestamp; theory-map's wonder on intrigue dynamics (dE/dt = k·a·n − λE) is answered by the trace the site keeps: it fits with λ = 0, which never settles, so in time every travelled token is warm and warmth stops meaning recent travel, the outcome @consequence two_timescales warns against.`
+  cg_002 = `A cast fires no discharge. spell:cast is emitted (kernel/shared.js) and charge-field.js does not hear it; @spend es-004 is still open. The act the cauldron runs toward returns nothing to the field.`
+  cg_003 = `A discharge has kind and no sign. OPERATOR_DISCHARGE and VALENCE_BY_OPERATOR still key the same operators separately (@spend es-005), so nothing can balance what acts spent against what receipts landed.`
+  cg_004 = `One attribute, four vocabularies. data-spw-charge carries phases, a number, 'pulse' and design behaviors from five writers; @cycle disambiguation already queues three of them for unifying. No affordance can read element charge until it means one thing.`
+  cg_005 = `Places do not hold charge differently. The region materials are authored and read twice (@spend es-002); the same ? lingers no longer in a hook than in a reading seat.`
+  cg_006 = `A carried operator glows and is gone. The page handoff and the carried intent move an operator across a page boundary, but the destination's field never starts from it: it lands as transit momentum in wonder.css, not as charge.`
+  cg_007 = `Stores are scattered and unseen. Charge sits in at least nine places and no surface shows them together, so @cycle's rule that every significant charge be traceable holds in code and not for the reader.`
+  cg_008 = `Routes do not conduct. A link to a page whose tokens a reader has warmed looks like any other link; kinship flows on hover and on gather, never along the route graph.`
+  cg_009 = `Hosts carry text, not intent. A line crosses hosts whole; why the reader carried it does not. spw.quest guesses a lens from the referring host (lens.js) instead.`
+}[reg=facet]
+
+^"affordances"{
+  ~#note: "Ranked by how much stored charge each puts to work for the least new surface. Each names its first patch and its gate. Feel decisions end at a demo the creator approves."
+  a1_cast_into_receipt = .{
+    claim = `^ gathers and * lights: a cast discharges as project, carrying the cast's own operator set, and leaves a receipt naming the ingredients, what changed and how to replay it.`
+    from = `cg_002; @spend es-004's proposal, still waiting`
+    first_patch = `one spell:cast listener in charge-field.js and the payload; the receipt reuses the cauldron's mix result`
+    gate = `demo: a cast should feel like the cauldron's loudest moment`
+    dimension = `entertainment (the spark) and occupation (a receipt to replay)`
+  }[reg=facet]
+  a2_kept_charge_view = .{
+    claim = `$ reveals and . grounds: one read-only view of where the reader's charge sits (warmest tokens, held fragments, the rehearsal tape, checkpoints, carried intent), each line naming its store and offering one forget verb.`
+    from = `cg_007; the same move factshift.center's plan makes for its kept lines`
+    first_patch = `a panel in the existing settings or console surface, never a route (@routes grammar switch)`
+    gate = `demo; device-only, and forgetting a store forgets it everywhere it is read`
+    dimension = `occupation (tending one's own memory), and trust`
+  }[reg=facet]
+  a3_leak_and_pin = .{
+    claim = `~ leaks and = pins: salience gains a timestamp and a half-life, so warmth settles at k·a·n/λ and means recent travel; a pinned token holds against the leak until released; grounding returns it to zero.`
+    from = `cg_001; theory-map's intrigue wonder`
+    first_patch = `store {count, at} per token and decay on read; existing counts migrate as count now`
+    gate = `the half-life is the creator's (weeks, by reading); falsified if a reader cannot tell recent warmth from old`
+    dimension = `revisit: a return visit is warm where the reader went lately`
+  }[reg=facet]
+  a4_routes_conduct = .{
+    claim = `~ before you go: a related-route chip or link shows, banded, the charge already waiting at its destination (the reader's salience on that page's tokens), so the route reads as potential and the page refers instead of describing.`
+    from = `cg_008; @visit's finding that referential pages are the useful ones`
+    first_patch = `at idle, from the expression manifest and the salience store, one custom property per visible link, capped and batched`
+    gate = `zero reflow and one style pass; demo`
+    dimension = `occupation (where to go next) on a revisit`
+  }[reg=facet]
+  a5_material_capacitance = .{
+    claim = `places hold charge differently: hold time multiplies by the region's material, so the same ? lingers in a hook and fades in a reading seat.`
+    from = `cg_005; @spend es-002's one-multiplier proposal`
+    first_patch = `charge-field.js reads the host region's channel word and scales its decay`
+    gate = `demo at two regions side by side`
+    dimension = `a learnable law of the page`
+  }[reg=facet]
+  a6_sign_with_kind = .{
+    claim = `every discharge carries its valence beside its kind, so a ledger can show acts spent against receipts landed: the reader's attention economy, balanced.`
+    from = `cg_003; @spend es-005`
+    first_patch = `data only: valence on the discharge event; any picture is a later decision`
+    gate = `none for the data; demo for anything visible`
+    dimension = `occupation`
+  }[reg=facet]
+  a7_intent_in_the_fragment = .{
+    claim = `@ crosses hosts: a door between hosts may carry the operator intent in its fragment, read once by the destination and kept in its own session, so spw.quest opens on what the reader was doing rather than where they came from.`
+    from = `cg_009; @routes grammar fragment (private, page-only)`
+    first_patch = `a key name chosen against @routes rp-007's homonyms, read by lens.js beside from=`
+    gate = `the creator's ruling on the key; nothing stored across hosts`
+    dimension = `continuity across the set`
+  }[reg=facet]
+  p0_one_vocabulary = `Before any affordance reads element charge: data-spw-charge holds @cycle's phases only, written through one helper by every writer (cg_004; the unifying @cycle already queues, now five writers).`
+}[reg=facet]
+
+^"constraints"{
+  cycle = `Every significant charge is reversible, bounded and traceable to an operator or brace host (@cycle thesis).`
+  timescales = `A preview is never banked; residue needs a deliberate landing (@consequence two_timescales; @microstates reward_contract).`
+  paint = `Charge writes on html are root writes on a hot path: batch at idle, prefer custom properties to layout, never reflow on arrival.`
+  vocabulary = `No new data-spw-* family: @cycle already owns data-spw-charge*, data-spw-discharge-kind and data-spw-consequence-live, and @consequence the salience and kin attributes; new paint rides custom properties.`
+  privacy = `Charge stays on the reader's device; intent stays session-scoped; nothing is counted or sent.`
+  layers = `Circuit words are a gloss; when one appears beside a mark, say which layer it belongs to.`
+}[reg=facet]
+
+^"checks"{
+  k1_vocabulary = `A runtime contract test fails when data-spw-charge is written with a value outside @cycle's phases.`
+  k2_sign_and_kind = `Every operator in OPERATOR_DISCHARGE has a valence and every valence an operator.`
+  k3_events_heard = `Every spell:* event the runtime emits has a charge-field listener or a named reason not to (catches cg_002's class).`
+  k4_bounded_store = `A salience test with a fake clock: deposits settle, a pin holds, a ground zeroes, and the store has a ceiling.`
+  k5_every_store_listed = `The kept-charge view lists every key in the stores inventory; a new stored key without a line fails.`
+}[reg=facet]
+
+#>wonder_first_store_shown
+?["Which kept charge should a reader see first?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @cycle @consequence
+  ~#hypothesis: "The warmest tokens, because they are the only store a reader built without meaning to, and seeing them explains why the page lights where it does."
+  ~#expect: "Nine stores, none shown together; salience is the largest and least visible."
+  ~#probe(read)
+  !probe{ "Draft the kept-charge panel with three stores on paper; ask which line a returning reader would act on." }
+  $%[shown.tokens, shown.vessel, shown.tape, shown.intent]
+}
+
+#>wonder_half_life
+?["How long should warmth last?"]{
+  #:depth #!experiential ~#lens(measure)
+  ~#with: @consequence
+  ~#hypothesis: "A half-life near the production cycle (13 days) makes warmth mean this cycle's travel."
+  ~#expect: "Salience has no timestamp today; the rehearsal tape already measures spacing per week."
+  ~#probe(read)
+  !probe{ "Read the rehearsal tape's spacing rule in the cauldron; propose a half-life that agrees with it." }
+  $%[halflife.cycle, halflife.week, halflife.month]
+}
+
+^"stream"{
+ >>[2026-11-28 13:05] prime — read the charge field, its writers, the stores under public/js and the page and visit carriers; proposed a circuit reading of the marks, nine gaps and seven affordances led by a cast that discharges into a receipt.
+}
+
+~#taste: "Charge is worth storing only where it can be spent, and worth showing only where it can be forgotten."
+
+# About this file.
+operation = "prime"
+fixity = "experimental"
+source = `Runtime read on disk 2026-11-28; ecology run the same day; @spend's es-004 and es-005 confirmed still open.`
+
+# Handles: contracts this builds on.
+@cycle: ~"../conventions/charge-cycle.spw"
+@consequence: ~"../conventions/semantic-expression-consequence.spw"
+@microstates: ~"../conventions/interaction-microstates.spw"
+@words: ~"../conventions/word-sets.spw"
+@joins: ~"../language/dot-join.spw"
+@canon: ~"../../public/js/kernel/operator-detection.js"
+@intent: ~"../../public/js/kernel/visit-intent.js"
+
+# Handles: caches it continues or cites.
+@spend: ~"./electrostatic-spend-2026-09.spw"
+@routes: ~"./routes-and-payloads-2026-11.spw"
+@visit: ~"./visit-anatomy-2026-11.spw"

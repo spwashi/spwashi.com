@@ -15,23 +15,24 @@
 @naming_structured_values: ~"./naming-and-structured-values.spw"
 @operator_semantics: ~"./operator-semantics.spw"
 @metaphysical_plan: ~"../../.agents/plans/spw-metaphysical-language/PLAN.md"
-@reclustering_plan: ~"../../.agents/plans/language-reclustering/PLAN.md"
+@reclustering_plan: ~"../../.agents/plans/archive/language-reclustering/PLAN.md"
 @homonym_plan: ~"../../.agents/plans/homonym-renaming/PLAN.md"
-@v04_plan: ~"../../.agents/plans/spw-language-v04/PLAN.md"
+@inquiry_loop_plan: ~"../../.agents/plans/spw-inquiry-loop/PLAN.md"
 @shell_vocab_plan: ~"../../.agents/plans/shell-model-vocabulary-consolidation/PLAN.md"
 @language_census: ~"../audits/language-census.spw"
+@language_features: ~"../language/feature-utilization.spw"
 
 operation = "align"
 fixity = "tending"
 
 ^"routing"{
  owner_plan: "spw-metaphysical-language"
- grammar_substrate: "spw-language-v04"
+ grammar_substrate: "spw-inquiry-loop"
  cluster_work: "language-reclustering"
  rename_execution: "homonym-renaming"
  supreme_court: "construct-codex.spw + drift_ledger (wave D)"
  satellite_plans: #[`shell-model-vocabulary-consolidation`][reg=set]
- conventions: #[`data-spw-attribute-governance`, `naming-and-structured-values`, `operator-semantics`][reg=set]
+ conventions: #[`data-spw-attribute-governance`, `naming-and-structured-values`, `operator-semantics`, `../language/feature-utilization.spw`][reg=set]
  conflict_rule: "construct-codex drift ledger arbitrates glyph disputes; reclustering assigns clusters; homonym-renaming executes word moves — never all three at once on the same stem."
  event_grammar: "bus-local domain:verb vs broadcast spw:domain-verb — boundary declared here."
  bucket_note: "Promote language plans to semantic_rails in plans/index.spw (wave D)."
@@ -53,5 +54,6 @@ dispatch: .{
  governance = @attribute_governance
  naming = @naming_structured_values
  operators = @operator_semantics
+ features = @language_features
  census = @language_census
 }[reg=facet]

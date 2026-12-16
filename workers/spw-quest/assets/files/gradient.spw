@@ -1,0 +1,17 @@
+#>gradient_space
+#:board #!gradient
+
+reference = ~"./plans/index.spw"
+from = archivist@plans{keep}
+to = designer@plans{reshape}
+gradient = #[
+  `0.10 keep every line as written`,
+  `0.40 keep the dates, rewrite the slices`,
+  `0.70 keep the wonders, redraw the order`,
+  `0.90 rebuild around the reader`
+][reg=set]
+
+?["Where on this gradient does each plan sit today?"]{
+  ~#expect: `most sit near 0.40`
+  !probe{ "read each plan's head line and name its place" }
+}

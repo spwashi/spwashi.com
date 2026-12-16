@@ -13,16 +13,21 @@
 @component_region_personality: ~"./component-region-personality.spw"
 @living_medium_copy: ~"./living-medium-copy.spw"
 @copy_localization: ~"./copy-localization.spw"
+@copy_accessor: ~"./copy-accessor.spw"
+@copy_accessor_cluster: ~"../audits/copy-accessor-cluster-2026-09.spw"
+@copy_hypermedia_key: ~"../caches/copy-hypermedia-key-2026-09.spw"
+@copy_agentic_direction: ~"../caches/copy-agentic-direction-2026-09.spw"
 @coloring_depth: ~"./coloring-depth.spw"
 @semantic_copy_depth_plan: ~"../../.agents/plans/semantic-copy-depth/PLAN.md"
 @component_region_plan: ~"../../.agents/plans/component-region-personality/PLAN.md"
-@hook_region_plan: ~"../../.agents/plans/hook-region-anatomy/PLAN.md"
-@audience_onboarding_plan: ~"../../.agents/plans/audience-onboarding-copy/PLAN.md"
+@hook_region_plan: ~"../../.agents/plans/archive/hook-region-anatomy/PLAN.md"
+@audience_onboarding_plan: ~"../../.agents/plans/archive/audience-onboarding-copy/PLAN.md"
 @copy_localization_plan: ~"../../.agents/plans/copy-localization/PLAN.md"
 @metaphor_dimensional_lexicon: ~"./metaphor-dimensional-lexicon.spw"
 @internal_external_vocabulary_clusters: ~"../audits/internal-external-vocabulary-clusters-2026-07.spw"
 @vocabulary_metaphor_growth_synthesis: ~"../audits/vocabulary-metaphor-growth-synthesis-2026-07.spw"
 @metaphor_primitive_research_branching: ~"../audits/metaphor-primitive-research-branching-2026-07.spw"
+@consequential_editorial: ~"../../.agents/plans/archive/model-guided-refinement/caches/consequential-ecosystem-editorial-2026-09.spw"
 
 operation = "align"
 fixity = "tending"
@@ -39,13 +44,47 @@ fixity = "tending"
   `semantic-copy-depth — copy-depth ladder and display rules`
   `component-region-personality — referentiality, templates, voice surgery, copy-units`
  ][reg=set]
- satellite_plans: #[`hook-region-anatomy`, `audience-onboarding-copy`, `copy-localization`][reg=set]
- conventions: #[`living-medium-copy`, `copy-localization`, `coloring-depth`, `component-region-personality`, `metaphor-dimensional-lexicon`][reg=set]
- audits: #[`internal-external-vocabulary-clusters-2026-07`, `vocabulary-metaphor-growth-synthesis-2026-07`, `metaphor-primitive-research-branching-2026-07`][reg=set]
+ satellite_plans: #[`hook-region-anatomy`, `audience-onboarding-copy`, `copy-localization`, `resume-record`, `folio-worktable`, `promo-wonder-cycle`][reg=set]
+ conventions: #[`living-medium-copy`, `copy-localization`, `copy-accessor`, `coloring-depth`, `component-region-personality`, `metaphor-dimensional-lexicon`, `resume-record`][reg=set]
+ audits: #[`internal-external-vocabulary-clusters-2026-07`, `vocabulary-metaphor-growth-synthesis-2026-07`, `metaphor-primitive-research-branching-2026-07`, `copy-accessor-cluster-2026-09`][reg=set]
+ caches: #[`copy-hypermedia-key-2026-09`, `copy-agentic-direction-2026-09`][reg=set]
  register_disambiguation: `expressive_registers "register" = depth/valence channel; product-lines audience_register = offer taxonomy; viewing_reason = cross-media lens/persona axis — see @metaphor_dimensional_lexicon lexicon_registers.viewing_reason`
  conflict_rule: "Public route copy contracts beat plan prose; data-spw-copy-unit ids beat raw English strings."
- first_read: "component-region-personality for voice/templates; semantic-copy-depth for depth tiers; vocabulary_metaphor_growth_synthesis for cluster audit + promotion waves."
+ first_read: "copy-accessor for dotted key vs Spw handle and clustered-update working sets; @copy_hypermedia_key for copy-unit as place, shop-talk, and 140-route verification; component-region-personality for voice/templates; semantic-copy-depth for depth tiers; vocabulary_metaphor_growth_synthesis for metaphor cluster audit + promotion waves."
 }
+
+^"embedding_garden"{
+  metaphor = "Spw-native marks are a garden, not a catalog dump. Freshness is usefulness after return, not coverage."
+  plant = "Mark a stem only when it recurs, is taught, or opens a form seat. Prefer data-spw-topic with an explicit slug."
+  label = "Empty data-spw-topic beds get kebab text via node scripts/tend-spw-embeddings.mjs --apply. Do not invent slugs that disagree with visible words."
+  prune = "Do not wrap every noun. Do not stamp data-spw-form on every site-frame. Living terms inspect; topics jump conceptually."
+  compost = "Remove marks that no longer change navigation, parse demand, or reader literacy."
+  harvest = "Open combinatorics go to /topics/software/spw/#concept-form-lab and /tools/spw-parser/?spw_sample=beans. Practice, language-sync, film, and year-mix specimens: ?spw_sample=practices|sync|film|year."
+  seats = "<stem> conceptual · [stem] variant · {stem} practice · (stem) scene · postfix pairs stay hypotheses"
+  soil_harvest = "Beans open soil work, companion planting, and distinct microbial jobs (root-nodule nitrogen exchange vs light-fed soil and pond cultures). Keep mechanism, payload class, conditions, dose, and observed outcome separate on /recipes/#soil-companions — not as a reason to blend kitchen, parser, and garden into one metaphor."
+  source_boundary = "Named biological sources and research lineage live in @consequential_editorial and plant-ecology-operations.spw. General public copy carries the mechanism and uncertainty without becoming a shop referral or borrowing a grower's identity."
+  flux = "Biological claims and source context change. Update the research cache, the relevant copy-unit, and .spw/conventions/what-im-learning.spw together."
+  lineage_harvest = "Current attention is on deterministic identity, versioned expansion, semantic verification, conserving turns, and receipts. Named provenance stays in @consequential_editorial and dregg-lineage.spw; general public copy carries the mechanics without turning a neighboring project into a sitewide brand."
+  theme_chips = "A chip rail is a theme: linked chips navigate to rich HTML; a still of the rail conveys breadth. Living terms emphasize the words in the still. Tap on a living term inspects; chips navigate. data-spw-feature=theme-chips is the capture seat."
+}[reg=facet]
+
+^"consequential_route_arcs_2026_09"{
+  operation = `align`
+  fixity = `tending`
+  source = @consequential_editorial
+  grammar = `input → relation → consequence → receipt`
+  link_rule = `A neighboring route link should name why it is adjacent: compare a structure, test a threshold, preserve an invariant, apply a practice, inspect evidence, or carry a result. “Related” alone is not an arc.`
+  payload_rule = `A cauldron-ready term should answer what changes if it is gathered. If it only adds a noun, leave it ordinary prose.`
+  tool_timing = `Product history can remain on specialist history pages. Current-direction, home, blog, and general knowledge-base copy should lead with durable mechanics rather than a once-salient tool.`
+  voice = `Keep the creator and the ordinary room visible. Proof language should sharpen care and consequence, not turn every paragraph into protocol documentation.`
+}[reg=facet]
+
+^"reader_theory"{
+  stance = "Assume a busy reader arrived for this page's subject. Lead with what they can use, observe, or decide."
+  knowledge_base = "Each public page should function as a knowledge base for its domain: definitions, mechanisms, sources, next practice. Marks and forms are handles, not the content."
+  mindfulness = "Name what the reader already knows how to do, then add one distinction that changes the next action. Do not ask them to imagine a blend in order to earn the fact."
+  refuse = "Do not paste internal meta-commentary, shop talk, or defensive watermarks onto reader surfaces. Public sentences should be deliberate and authored, avoiding generic mechanical pacing and hollow hedges. Racial identity may be authored as situated fact. Do not represent Blackness as keywords, JSON-LD categories, data-spw-topic slugs, prompt filler, diversity chips, or inferred tags. Prefer a named program or project over demographic metadata. Search and runtime should not over-weight identity tokens relative to the work. School names and district-budget compares stay off unless the author writes them. Give space the way The Adult Learning Lab treats people in language and learning work: other people's names, interiors, and relationship texture are not public copy. Initials only when the author says so. Do not reconstruct a private life from PII the page does not need. Do not scrape a partner's portfolio onto the résumé. Unpaid credits for other people's named projects stay off. Family business names, partner names, and identifiable film titles stay off unless the author writes them. Name skills and years; do not name the unpaid project or the company that would identify the family. Do not identify the author as “a man.” Man can be named as a perception, and as a performance they do not mind. Do not spend “I am nonbinary” as a badge for a conversation that has not been given room. Do not pin gender copy to a partner or a dated relationship. Gender reflection stays off the public years until the author writes a sentence that keeps distance."
+}[reg=facet]
 
 ^"owner_claim"{
  claim_id = "ecology-copy-001"
@@ -66,4 +105,5 @@ dispatch: .{
  vocabulary_clusters = @internal_external_vocabulary_clusters
  vocabulary_synthesis = @vocabulary_metaphor_growth_synthesis
  primitive_research = @metaphor_primitive_research_branching
+ consequential_editorial = @consequential_editorial
 }[reg=facet]

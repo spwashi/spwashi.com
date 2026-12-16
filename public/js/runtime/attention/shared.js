@@ -13,6 +13,22 @@ export const NESTED_HOOK_SECTION_SELECTOR = [
   'main article [data-spw-component-kind="hook"]',
 ].join(', ');
 
+/* Some long-form routes group their authored regions under one structural
+   cluster so the page shell can pack them as a unit. The cluster is not the
+   navigable address; its direct section/article/aside children are. Hubs
+   (/design/, /now/, /play/, /services/, /cards/, /topics/software/) wrap
+   their clusters in one bare main > article, so both depths are read. */
+const CLUSTER_HOSTS = ['main > [data-spw-cluster]', 'main > article > [data-spw-cluster]'];
+export const CLUSTER_SECTION_SELECTOR = CLUSTER_HOSTS.flatMap((host) => [
+  `${host} > section[id]`,
+  `${host} > section[data-spw-kind]`,
+  `${host} > aside[id]`,
+  `${host} > aside[data-spw-kind]`,
+  `${host} > article[id]`,
+  `${host} > article[data-spw-kind]`,
+  `${host} > [data-spw-svg-host]`,
+]).join(', ');
+
 export const OPERATOR_SECTION_SELECTOR = [
   'main > section[id]',
   'main > section[data-spw-kind]',
@@ -26,14 +42,17 @@ export const OPERATOR_SECTION_SELECTOR = [
   'main > article > aside[data-spw-kind]',
   'main > [data-spw-svg-host]',
   'main > article > [data-spw-svg-host]',
+  CLUSTER_SECTION_SELECTOR,
   NESTED_HOOK_SECTION_SELECTOR,
 ].join(', ');
 export const PROBE_ATTR = 'data-spw-resonance-probe';
 export const RESONANCE_KEY_ATTR = 'data-spw-resonance-key';
-export const PROBE_TARGET_SELECTOR = '[data-spw-resonance-key], [data-spw-operator]';
+export const PROBE_TARGET_SELECTOR = '[data-spw-resonance-key], [data-spw-operator], [data-spw-concept], [data-spw-ingredient]';
 export const HANDLE_STATE_ATTR = 'data-spw-handle-state';
 export const HANDLE_LABEL_ATTR = 'data-spw-section-handle-label';
 export const HANDLE_OP_ATTR = 'data-spw-section-handle-op';
+export const HANDLE_CADENCE_ATTR = 'data-spw-handle-cadence';
+export const HANDLE_CADENCE_MOTION_ATTR = 'data-spw-handle-cadence-motion';
 export const HANDLE_PHASE_ATTR = 'data-spw-handle-phase';
 export const HANDLE_AVAILABILITY_ATTR = 'data-spw-handle-availability';
 export const HANDLE_ENHANCED_ATTR = 'data-spw-handle-enhanced';
@@ -87,10 +106,41 @@ export const READING_GROOVE_SELECTOR = [
   'main > section h3',
 ].join(', ');
 
+/** Relative to a matched <main> so a paragraph gate still collects the whole column. */
+export const READING_GROOVE_SCOPED_SELECTOR = [
+  'article p',
+  'article li',
+  'article blockquote',
+  'article figcaption',
+  'article .inline-note',
+  'article .frame-note',
+  'article h2',
+  'article h3',
+  ':scope > section p',
+  ':scope > section li',
+  ':scope > section blockquote',
+  ':scope > section figcaption',
+  ':scope > section .inline-note',
+  ':scope > section .frame-note',
+  ':scope > section h2',
+  ':scope > section h3',
+].join(', ');
+
 export const ATTENTION_ARCHITECTURE_CONTRACT = Object.freeze({
+  writable: false,
+  children: Object.freeze({
+    'scroll-cadence': 'idle',
+    'section-handle': 'idle',
+    'resonance-probe': 'visible',
+    'reading-groove': 'idle',
+    'pinch-scale': 'interaction',
+  }),
+  portableUse:
+    'Catalog mounts each child on its own when=. Loader calls SPW_MODULE_EXPORT.mount(ctx, root). resolveAttentionHost/Document/Main map that pair onto the page. initSpwAttentionArchitecture({ children }) is the compose/all-at-once facade. describeAttentionArchitecture() reads; it does not write.',
   selectors: Object.freeze({
     handle: HANDLE_SELECTOR,
     operatorSections: OPERATOR_SECTION_SELECTOR,
+    clusteredSections: CLUSTER_SECTION_SELECTOR,
     nestedHookSections: NESTED_HOOK_SECTION_SELECTOR,
   }),
   attributes: Object.freeze({
@@ -98,6 +148,8 @@ export const ATTENTION_ARCHITECTURE_CONTRACT = Object.freeze({
     handleState: HANDLE_STATE_ATTR,
     handleLabel: HANDLE_LABEL_ATTR,
     handleOperator: HANDLE_OP_ATTR,
+    handleCadence: HANDLE_CADENCE_ATTR,
+    handleCadenceMotion: HANDLE_CADENCE_MOTION_ATTR,
     handlePhase: HANDLE_PHASE_ATTR,
     handleAvailability: HANDLE_AVAILABILITY_ATTR,
     handleEnhanced: HANDLE_ENHANCED_ATTR,
@@ -122,6 +174,15 @@ export const ATTENTION_ARCHITECTURE_CONTRACT = Object.freeze({
     scrollCadence: SCROLL_CADENCE_ATTR,
     pinchTextScale: PINCH_TEXT_SCALE_ATTR,
     pinchScaling: PINCH_ACTIVE_ATTR,
+    pinchDirection: 'data-spw-pinch-direction',
+    pinchVariant: 'data-spw-pinch-variant',
+    flourish: 'data-spw-flourish',
+    probeRelation: 'data-spw-probe-relation',
+    probeFamily: 'data-spw-resonance-family',
+    probeConcept: 'data-spw-resonance-concept',
+    probeIngredient: 'data-spw-resonance-ingredient',
+    blockResonance: 'data-spw-block-resonance',
+    targetKin: 'data-spw-target-kin',
     subvocalRehearsal: SUBVOCAL_REHEARSAL_ATTR,
     cauldronResonance: CAULDRON_RESONANCE_ATTR,
     resonanceKey: RESONANCE_KEY_ATTR,
@@ -141,13 +202,58 @@ export const logger = createSpwLogger('attention-architecture', {
   role: 'runtime',
   metaphor: 'attention-field',
   owns: 'section locomotion, operator resonance probe',
-  writes: 'data-spw-page-section-*, data-spw-section-state, data-spw-resonance-probe, data-spw-subvocal-rehearsal, data-spw-cauldron-resonance, data-spw-wonder-entry, data-spw-approach',
+  writes: 'data-spw-page-section-*, data-spw-section-state, data-spw-handle-cadence, data-spw-handle-cadence-motion, data-spw-resonance-probe, data-spw-subvocal-rehearsal, data-spw-cauldron-resonance, data-spw-wonder-entry, data-spw-approach',
 });
 
 export { SPW_LOG_RELATIONSHIPS };
 
-export function getScrollBehavior() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+export function getScrollBehavior(doc = typeof document !== 'undefined' ? document : null) {
+  if (doc?.documentElement?.dataset?.spwReduceMotion === 'on') return 'auto';
+  const view = doc?.defaultView || globalThis;
+  return view.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth';
+}
+
+function isAttentionNode(value) {
+  return Boolean(value) && (value.nodeType === 1 || value.nodeType === 9 || typeof value.querySelector === 'function');
+}
+
+/** Matched catalog root, then ctx.root, then the document. */
+export function resolveAttentionHost(ctx, root) {
+  if (isAttentionNode(root)) return root;
+  if (isAttentionNode(ctx?.root)) return ctx.root;
+  return typeof document !== 'undefined' ? document : null;
+}
+
+/** Document that owns the matched host. Section-handle searches this for the authored anchor. */
+export function resolveAttentionDocument(ctx, root) {
+  const host = resolveAttentionHost(ctx, root);
+  if (!host) return typeof document !== 'undefined' ? document : null;
+  if (host.nodeType === 9) return host;
+  return host.ownerDocument || (typeof document !== 'undefined' ? document : null);
+}
+
+/** Main landmark when the catalog gated on a descendant. Pinch and reading groove pack here. */
+export function resolveAttentionMain(ctx, root) {
+  const host = resolveAttentionHost(ctx, root);
+  if (!host) {
+    return typeof document !== 'undefined' ? document.querySelector('main') : null;
+  }
+  if (host.matches?.('main')) return host;
+  if (host.nodeType === 9) return host.querySelector('main');
+  return host.closest?.('main') || host.querySelector?.('main') || host.ownerDocument?.querySelector?.('main') || null;
+}
+
+/**
+ * Read editorial rhythm already authored on a section. Attention mirrors this
+ * annotation while the section is current; it never infers dates or keeps a
+ * cadence history of its own.
+ */
+export function readCadenceAnnotation(node) {
+  const read = (name) => String(node?.getAttribute?.(name) || '').trim();
+  return Object.freeze({
+    cadence: read('data-spw-cadence'),
+    motion: read('data-spw-cadence-motion'),
+  });
 }
 
 export function writeAttributes(node, attributes = {}) {
@@ -169,14 +275,53 @@ export function clearAttributes(node, names = []) {
   });
 }
 
-export function getRootPreference(name, fallback = 'off') {
-  const htmlValue = document.documentElement?.dataset?.[name];
-  const bodyValue = document.body?.dataset?.[name];
+export function restoreAttribute(node, name, value) {
+  if (!(node instanceof HTMLElement) || !name) return;
+  if (value == null) node.removeAttribute(name);
+  else node.setAttribute(name, value);
+}
+
+export function getRootPreference(name, fallback = 'off', doc = typeof document !== 'undefined' ? document : null) {
+  const htmlValue = doc?.documentElement?.dataset?.[name];
+  const bodyValue = doc?.body?.dataset?.[name];
   return String(htmlValue || bodyValue || fallback);
 }
 
+export function describeAttentionArchitecture(root = typeof document !== 'undefined' ? document : null) {
+  const doc = resolveAttentionDocument({ root }, root);
+  const html = doc?.documentElement || null;
+  if (!html) return { ready: false };
+  const ds = html.dataset || {};
+  const handle = doc.querySelector?.('[data-spw-handle-cadence], [data-spw-handle-enhanced="true"]') || null;
+  return {
+    ready: true,
+    flourish: ds.spwFlourish || 'pending',
+    probe: ds.spwResonanceProbe || null,
+    probeRelation: ds.spwProbeRelation || null,
+    probeFamily: ds.spwResonanceFamily || null,
+    probeConcept: ds.spwResonanceConcept || null,
+    probeIngredient: ds.spwResonanceIngredient || null,
+    blockResonanceCount: doc.querySelectorAll?.('[data-spw-block-resonance]').length || 0,
+    readingGroove: ds.spwReadingGroove || 'off',
+    pinchScaling: ds.spwPinchScaling === 'true',
+    pinchVariant: ds.spwPinchVariant || null,
+    handleEnhanced: handle?.getAttribute(HANDLE_ENHANCED_ATTR) === 'true',
+    handleCadence: handle?.getAttribute(HANDLE_CADENCE_ATTR) || null,
+    sectionCurrent: ds.spwPageSectionCurrent || null,
+    scrollCadence: ds.spwScrollCadence || null,
+  };
+}
+
+/* Root inline style: a same-value write still costs a style pass for the whole
+   document on some engines, so the write only lands when the value moves. */
 export function writeSectionProgressStyle(node, progress, step) {
   if (!(node instanceof HTMLElement)) return;
-  node.style.setProperty('--spw-section-progress', progress.toFixed(4));
-  node.style.setProperty('--spw-section-step', step.toFixed(4));
+  const nextProgress = progress.toFixed(4);
+  const nextStep = step.toFixed(4);
+  if (node.style.getPropertyValue('--spw-section-progress') !== nextProgress) {
+    node.style.setProperty('--spw-section-progress', nextProgress);
+  }
+  if (node.style.getPropertyValue('--spw-section-step') !== nextStep) {
+    node.style.setProperty('--spw-section-step', nextStep);
+  }
 }

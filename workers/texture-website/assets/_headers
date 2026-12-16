@@ -1,0 +1,46 @@
+# Written by workers/texture-website/carry.mjs.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/*.txt
+  Cache-Control: public, max-age=300
+  Content-Type: text/plain; charset=UTF-8
+  Access-Control-Allow-Origin: *
+
+/*.spw
+  Cache-Control: public, max-age=300
+  Content-Type: text/plain; charset=UTF-8
+  Access-Control-Allow-Origin: *
+
+/*.png
+  Cache-Control: public, max-age=86400
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+
+/*-style.jpg
+  Cache-Control: public, max-age=86400
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: font/woff2
+
+/vocabulary.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=300
+  Content-Type: application/manifest+json; charset=UTF-8
+
+/favicon.svg
+  Cache-Control: public, max-age=86400
+  Content-Type: image/svg+xml

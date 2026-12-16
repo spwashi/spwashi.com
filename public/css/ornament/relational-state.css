@@ -5,24 +5,32 @@
    Implements Attentional Cueing and Relational Resonance.
    ========================================================================== */
 
-/* 1. Attentional Cueing (Environmental Dimming) — dim, don't mute. */
-:where(main:has(.site-frame[data-spw-attention="focused"])) .site-frame[data-spw-attention="dimmed"] {
-  opacity: 0.62;
-  filter: grayscale(0.18) contrast(0.96);
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+
+@layer ornament {
+
+/* 1. Attentional Cueing (Environmental Dimming) — dim, don't mute.
+   A dimmed frame still reads and still answers. It took pointer-events: none
+   as a soft lockout, and on a touch screen, where no hover comes first, that
+   left 83 of 93 links and buttons in the other frames of Home untappable
+   after one tap on a chip or a lens seat (2026-10-25). Muted prose in a
+   frame measured 6.4:1, then 2.7:1 at the old 0.62; it needs 0.86 to keep AA,
+   so opacity holds at 0.88 (4.8:1) and grayscale carries the recession. */
+:where(main:has(.spw-frame[data-spw-attention="focused"])) .spw-frame[data-spw-attention="dimmed"] {
+  opacity: 0.88;
+  filter: grayscale(0.45);
   transition:
     opacity var(--duration-deliberate, 360ms) var(--ease-settle, ease),
     filter var(--duration-deliberate, 360ms) var(--ease-settle, ease);
-  pointer-events: none; /* Soft lockout to encourage focus */
 }
 
-:where(main:has(.site-frame[data-spw-attention="focused"])) .site-frame[data-spw-attention="dimmed"]:hover {
-  opacity: 0.84;
-  filter: grayscale(0.08) contrast(0.98);
-  pointer-events: auto;
+:where(main:has(.spw-frame[data-spw-attention="focused"])) .spw-frame[data-spw-attention="dimmed"]:hover {
+  opacity: 1;
+  filter: grayscale(0.1);
 }
 
 /* 2. Arrival Pulse — single soft ring, no scale bounce. */
-:where(.site-frame[data-state~="arrival"]) {
+:where(.spw-frame[data-state~="arrival"]) {
   animation: spw-arrival-flare var(--duration-deliberate, 360ms) var(--ease-settle, ease) both;
 }
 
@@ -41,7 +49,7 @@
 }
 
 /* 3. Relational Resonance (Cross-Component Glow) */
-:where(.site-frame[data-state~="active"]:has([data-state~="resolved"])) {
+:where(.spw-frame[data-state~="active"]:has([data-state~="resolved"])) {
   --active-op-color: var(--teal);
   border-color: color-mix(in srgb, var(--active-op-color) 42%, transparent);
   box-shadow: var(--glow-soft);
@@ -58,4 +66,5 @@
 
 :where(html[data-state~="preview"]) .svc-cta {
   display: flex !important;
+}
 }

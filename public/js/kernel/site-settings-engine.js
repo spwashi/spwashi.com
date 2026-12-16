@@ -9,8 +9,8 @@
  * - currentDevelopmentalClimate: orient / anchor / weave / rehearse / offer
  *
  * The manager normalizes persisted settings, applies datasets and CSS custom
- * properties to the document, exposes derived modifiers, and binds settings
- * controls anywhere on the site.
+ * properties to the document, and exposes derived modifiers. Form bindings
+ * stay in site-settings-ui.js and load only when a settings scope exists.
  */
 
 import { bus } from '/public/js/kernel/bus.js';
@@ -35,14 +35,10 @@ import {
   DEFAULT_PALETTE_RESONANCE,
   PALETTE_RESONANCE_OPTIONS,
   getPaletteDepthSwatches,
-  getPaletteResonanceSwatches
-} from '/public/js/interface/palette-resonance.js';
+  getPaletteResonanceSwatches,
+  normalizePaletteResonance
+} from '/public/js/kernel/palette-resonance.js';
 import { shouldDisableServiceWorkerInDevelopment } from '/public/js/kernel/runtime-environment.js';
-import {
-  clearPins,
-  getPinStorageKey,
-  readPins,
-} from '/public/js/runtime/pin-registry.js';
 
 import {
   AUTHOR_WORKFLOW_TOKEN_VALUE,
@@ -91,6 +87,18 @@ import {
   buildSettingsQuerySearch,
   buildQueryString,
 } from './site-settings-profiles.js';
+import { ensureDebugStyles, ensureThemePackStyles } from './deferred-styles.js';
+import {
+  formatSettingsSpwExpression,
+  parseSettingsSpwExpression,
+  describeMachineEmpathy,
+  precipitateWonderReason,
+} from './spw-config-expression.js';
+
+const PWA_PROMPT_DISMISSAL_STORAGE_KEYS = Object.freeze({
+  install: 'spw-pwa-install-dismissed',
+  iosHint: 'spw-pwa-ios-hint-dismissed',
+});
 
 const QUERY_SETTING_ALIASES = Object.freeze({
   lighting: 'colorTuner',
@@ -98,6 +106,7 @@ const QUERY_SETTING_ALIASES = Object.freeze({
   layout: 'layoutTuner',
   spacing: 'spacingTuner',
   interaction: 'interactionTuner',
+  rhythm: 'rhythmAuthority',
   flavor: 'pedagogicalFlavor',
   lifecycle: 'componentLifecycle',
   narrative: 'narrativeMode',
@@ -129,6 +138,9 @@ const QUERY_SETTING_ALIASES = Object.freeze({
   global: 'attentionGlobalRelation',
   horizon: 'attentionGlobalRelation',
   'global-relation': 'attentionGlobalRelation',
+  legible: 'legibleChannel',
+  lens: 'legibleChannel',
+  'legible-channel': 'legibleChannel',
   'operational-visibility': 'operationalVisibility',
   'ops-visibility': 'operationalVisibility',
   motif: 'componentMotif',
@@ -146,6 +158,10 @@ const parseSettingsFromSearch = (search = window.location.search) => {
   });
 
   const paramsRaw = new URLSearchParams(String(search || '').replace(/^\?/, ''));
+  if (paramsRaw.has('spw')) {
+    const parsedSpw = parseSettingsSpwExpression(paramsRaw.get('spw') || '', { validateSetting });
+    Object.assign(next, parsedSpw.partial);
+  }
   paramsRaw.forEach((value, key) => {
     const normalizedKey = String(key || '').trim().toLowerCase();
     if (PARITY_QUERY_KEYS.has(normalizedKey)) return;
@@ -192,7 +208,9 @@ const normalizeSiteSettings = (value = {}) => {
   const settings = {...DEFAULT_SITE_SETTINGS};
 
   Object.keys(settings).forEach((key) => {
-    const candidate = value[key];
+    const candidate = key === 'paletteResonance'
+      ? normalizePaletteResonance(value[key])
+      : value[key];
     if (SETTING_OPTIONS[key]?.has(candidate)) settings[key] = candidate;
   });
 
@@ -207,7 +225,8 @@ const validateSetting = (name, value) => {
     return {valid: false, name, value, reason: 'unknown-setting', allowedValues: []};
   }
 
-  const valid = SETTING_OPTIONS[name]?.has(value) || false;
+  const resolved = name === 'paletteResonance' ? normalizePaletteResonance(value) : value;
+  const valid = SETTING_OPTIONS[name]?.has(resolved) || false;
 
   return {
     valid,
@@ -251,6 +270,7 @@ const getRootFontSize = (settings) => {
 };
 
 const getGrainOpacity = (settings) => {
+  if (settings.grainIntensity === 'none') return '0';
   const base = GRAIN_INTENSITY_VALUE[settings.grainIntensity] ?? GRAIN_INTENSITY_VALUE.subtle;
   const semanticOffset = SEMANTIC_GRAIN_OFFSET[settings.semanticDensity] ?? 0;
   return String(clampNumber(base + semanticOffset, 0, 0.08));
@@ -297,6 +317,46 @@ const safeParseStorageJson = (key, fallback) => {
   }
 };
 
+const normalizeStorageTimestamp = (value) => {
+  if (!value || value === true || value === 1) return '';
+
+  const numeric = typeof value === 'number'
+    ? value
+    : /^\d{10,13}$/.test(String(value))
+      ? Number(value)
+      : Number.NaN;
+  const date = new Date(Number.isFinite(numeric)
+    ? (numeric < 1e12 ? numeric * 1000 : numeric)
+    : value);
+
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString();
+};
+
+const readStorageMarker = (key) => {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return { active: false, timestamp: '' };
+
+    let value = raw;
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      // Existing markers are plain strings; future writers may store timestamped JSON.
+    }
+
+    const timestampValue = value && typeof value === 'object'
+      ? value.dismissedAt || value.timestamp || value.updatedAt
+      : value;
+
+    return {
+      active: true,
+      timestamp: normalizeStorageTimestamp(timestampValue),
+    };
+  } catch {
+    return { active: false, timestamp: '' };
+  }
+};
+
 const formatStorageTimestamp = (value) => {
   if (!value) return 'not recorded';
   try {
@@ -327,6 +387,14 @@ const clearVisitedImageState = () => {
   });
 };
 
+let pinRegistryApi = null;
+const loadPinRegistry = () => {
+  if (!pinRegistryApi) {
+    pinRegistryApi = import('/public/js/runtime/memory/pin-registry.js');
+  }
+  return pinRegistryApi;
+};
+
 const clearCurrentPinState = () => {
   document.querySelectorAll('[data-spw-pinned], [data-spw-latched]').forEach((node) => {
     if (!(node instanceof HTMLElement)) return;
@@ -336,13 +404,11 @@ const clearCurrentPinState = () => {
 };
 
 const clearComponentCollectionState = () => {
-  const html = document.documentElement;
-  if (!html) return;
-  html.dataset.spwCollectionKinds = '0';
-  html.dataset.spwCollectionTotal = '0';
-  html.dataset.spwCollectionTier = 'singular';
-  delete html.dataset.spwCollectionAchievements;
-  delete html.dataset.spwCollectionFresh;
+  // Component-collection owns html[data-spw-collection-*] tokens; delegate reset
+  // when mounted instead of writing another module's root attributes directly.
+  if (typeof window !== 'undefined' && typeof window.spwComponentCollection?.reset === 'function') {
+    window.spwComponentCollection.reset('settings-clear');
+  }
 };
 
 const buildPersistenceRegistries = () => ([
@@ -369,13 +435,55 @@ const buildPersistenceRegistries = () => ([
     },
   },
   {
+    id: 'pwa-prompts',
+    label: 'PWA prompt dismissals',
+    description: 'Install and iOS home-screen prompt dismissals remembered by this browser.',
+    scope: 'sitewide install prompt preferences',
+    source: 'PWA update handler',
+    storageKey: Object.values(PWA_PROMPT_DISMISSAL_STORAGE_KEYS).join(' / '),
+    read() {
+      const prompts = [
+        {
+          label: 'Install prompt',
+          ...readStorageMarker(PWA_PROMPT_DISMISSAL_STORAGE_KEYS.install),
+        },
+        {
+          label: 'iOS home-screen hint',
+          ...readStorageMarker(PWA_PROMPT_DISMISSAL_STORAGE_KEYS.iosHint),
+        },
+      ];
+      const dismissed = prompts.filter((prompt) => prompt.active);
+      const describePrompt = (prompt) => {
+        if (!prompt.active) return `${prompt.label}: not dismissed`;
+        return `${prompt.label}: dismissed (${formatStorageTimestamp(prompt.timestamp)})`;
+      };
+
+      return {
+        count: dismissed.length,
+        latest: getLatestTimestamp(dismissed, (prompt) => prompt.timestamp),
+        summary: prompts.map(describePrompt).join(' · '),
+      };
+    },
+    clear() {
+      Object.values(PWA_PROMPT_DISMISSAL_STORAGE_KEYS).forEach((key) => {
+        try {
+          localStorage.removeItem(key);
+        } catch {
+          // Storage can be unavailable in private or sandboxed contexts.
+        }
+      });
+    },
+  },
+  {
     id: 'pins',
     label: 'Pinned frames',
     description: 'Frames and sigils remembered through brace pinning and bookmark surfaces.',
     scope: 'route-aware memory register',
     source: 'brace gestures and bookmark register',
-    storageKey: getPinStorageKey(),
-    read() {
+    storageKey: 'spw-pins',
+    async read() {
+      const { getPinStorageKey, readPins } = await loadPinRegistry();
+      this.storageKey = getPinStorageKey();
       const pins = Object.values(readPins());
       return {
         count: pins.length,
@@ -385,7 +493,8 @@ const buildPersistenceRegistries = () => ([
           : 'No pinned frames',
       };
     },
-    clear() {
+    async clear() {
+      const { clearPins } = await loadPinRegistry();
       clearPins();
       clearCurrentPinState();
     },
@@ -409,7 +518,7 @@ const buildPersistenceRegistries = () => ([
     },
     clear() {
       localStorage.removeItem(CAULDRON_STORAGE_KEY);
-      // G1 bundle form (see interface/cauldron/contract.js); kernel avoids the interface import
+      // G1 bundle form (see semantic/cauldron/contract.js); kernel stays below semantic and keeps its own copy
       document.documentElement.dataset.spwCauldronState = 'phase:empty count:0';
       bus.emit?.('cauldron:cleared', {});
     },
@@ -581,16 +690,27 @@ const applyImageLoadingPreference = (settings, root = document) => {
 const setDatasetEntries = (root, entries = {}) => {
   if (!(root instanceof HTMLElement)) return;
   Object.entries(entries).forEach(([key, value]) => {
-    if (value === undefined || value === null) delete root.dataset[key];
-    else root.dataset[key] = String(value);
+    if (value === undefined || value === null) {
+      if (Object.hasOwn(root.dataset, key)) delete root.dataset[key];
+      return;
+    }
+    const next = String(value);
+    if (root.dataset[key] !== next) root.dataset[key] = next;
   });
 };
 
+/* apply() projects ~85 root custom properties on every settings change, and a
+   root custom-property write invalidates style across the whole tree. Only
+   changed values are written. */
 const setStyleProperties = (root, entries = {}) => {
   if (!(root instanceof HTMLElement)) return;
   Object.entries(entries).forEach(([name, value]) => {
-    if (value === undefined || value === null || value === '') root.style.removeProperty(name);
-    else root.style.setProperty(name, String(value));
+    if (value === undefined || value === null || value === '') {
+      if (root.style.getPropertyValue(name) !== '') root.style.removeProperty(name);
+      return;
+    }
+    const next = String(value);
+    if (root.style.getPropertyValue(name) !== next) root.style.setProperty(name, next);
   });
 };
 
@@ -704,7 +824,11 @@ const deriveArchitecturalModifiers = (settings) => {
       controlContrastLift: colorTuner.controlContrastLift,
       spacingScale: spacingTuner.scale,
       layoutMeasure: layoutTuner.measure,
-      layoutFrameMax: layoutTuner.frameMax,
+      /* Default tuner is "reading". That must not shrink an authored
+         newspaper/wide/atlas route to 56rem. Only a user deviation tightens. */
+      layoutFrameMax: settings.layoutTuner === DEFAULT_SITE_SETTINGS.layoutTuner
+        ? '100%'
+        : layoutTuner.frameMax,
       layoutColumnMin: layoutTuner.columnMin,
       interactionScale: interactionTuner.scale,
       pulseIntensity,
@@ -794,6 +918,7 @@ const buildDatasetEntries = (normalized, modifiers, deviations, climate) => {
     spwSpellPath: normalized.spellPathDisplay,
     spwConsole: normalized.consoleDisplay,
     spwRewardDisplay: normalized.rewardDisplay,
+    spwImageProvenance: normalized.imageProvenance,
     spwViewportActivation: normalized.viewportActivation,
     spwReduceMotion: normalized.reduceMotion,
     spwHighContrast: normalized.highContrast,
@@ -818,6 +943,7 @@ const buildDatasetEntries = (normalized, modifiers, deviations, climate) => {
     spwSpacingTuner: normalized.spacingTuner,
     spwLayoutTuner: normalized.layoutTuner,
     spwInteractionTuner: normalized.interactionTuner,
+    spwSiteRhythmAuthority: normalized.rhythmAuthority,
     spwComponentLifecycle: normalized.componentLifecycle,
     spwDebugMode: normalized.debugMode,
     spwShowFrameMetadata: normalized.showFrameMetadata,
@@ -894,7 +1020,6 @@ const buildDatasetEntries = (normalized, modifiers, deviations, climate) => {
 class SiteSettingsManager {
   constructor() {
     this.root = document.documentElement;
-    this.body = document.body;
     this._initialized = false;
     this._pwaInitialized = false;
     this._settingsCategoryRouting = null;
@@ -918,11 +1043,16 @@ class SiteSettingsManager {
     // Use extracted data builder (better composition + pipeline clarity in apply()).
     const datasetEntries = buildDatasetEntries(normalized, modifiers, deviations, climate);
 
+    // Settings live on <html> alone; a copy on <body> doubled every settings
+    // write and let component rules match the page (`npm run audit:root-ablation`).
     setDatasetEntries(this.root, datasetEntries);
-    if (this.body) {
-      const { spwLayout, ...bodyEntries } = datasetEntries;
-      setDatasetEntries(this.body, bodyEntries);
-    }
+
+    // Theme packs are token overrides in a stylesheet kept out of the core
+    // bundle (themes/packs.css). Fetch it only once a non-default pack is
+    // actually active — the attribute is already on the root above, so the
+    // packs apply the moment the sheet lands.
+    ensureThemePackStyles(normalized.themePack);
+    if (normalized.debugMode === 'on') ensureDebugStyles(true);
 
     const deviationCount = deviations.length;
     if (deviationCount > 0) {
@@ -934,6 +1064,13 @@ class SiteSettingsManager {
     }
 
     setStyleProperties(this.root, {
+      // prepaint-state.js writes this inline before first paint, so it outranks
+      // the html[data-spw-color-mode] rules; a live change must move it too, or
+      // every light-dark() token (all of themes/packs.css) keeps the old side.
+      // banked-ember starts near-black unless light mode is explicitly chosen.
+      'color-scheme': (normalized.themePack === 'banked-ember' && normalized.colorMode !== 'light')
+        ? 'dark'
+        : (normalized.colorMode === 'auto' ? 'light dark' : normalized.colorMode),
       '--author-annotation-strength': modifiers.author.annotationStrength,
       '--author-margin-presence': modifiers.author.marginPresence,
       '--author-thread-density': modifiers.author.threadDensity,
@@ -972,7 +1109,9 @@ class SiteSettingsManager {
       '--spw-microinteraction-pulse-intensity': modifiers.tuning.pulseIntensity.toFixed(2),
       '--spw-beat-interval-ms': String(modifiers.tuning.beatIntervalMs),
       '--spw-freshness-weight': modifiers.tuning.freshnessWeight.toFixed(2),
-      '--spw-site-rhythm-tempo': modifiers.tuning.beatTempo.toFixed(2),
+      /* One source of site rhythm tempo; the ornament layer resolves
+         --spw-site-rhythm-tempo from data-spw-site-rhythm-authority. */
+      '--spw-tuner-rhythm-tempo': modifiers.tuning.beatTempo.toFixed(2),
       '--shape-element': modifiers.contour.shapeElement,
       '--shape-component': modifiers.contour.shapeComponent,
       '--shape-surface': modifiers.contour.shapeSurface,
@@ -1119,14 +1258,17 @@ const applySiteSettings = (settings) => {
       bus.emit('spw:palette-state', { flavor, motif, themePack: applied?.themePack, colorMode: applied?.colorMode });
     }
 
-    // Spell/cauldron chainability: surface setting changes as primable, chainable expressions.
-    // This turns the settings workbench into a source of spells — a cluster or recipe can be
-    // directly primed into cauldron or composed into a personal replayable spell.
-    if (typeof bus !== 'undefined' && bus?.emit) {
+      // Spell/cauldron chainability waits for idle so first-paint apply stays dataset-only.
+    const emitSpellOffers = () => {
+      if (typeof bus === 'undefined' || !bus?.emit) return;
       const spellPayload = {
         source: 'settings',
         type: 'settings-bundle',
-        expression: `settings[${flavor || 'balanced'}]{${applied?.authorMode || 'draft'}+${applied?.currentDevelopmentalClimate || 'orient'}}`,
+        expression: formatSettingsSpwExpression(applied, { defaults: DEFAULT_SITE_SETTINGS, compact: true }),
+        wonderReason: precipitateWonderReason(applied, {
+          route: typeof location !== 'undefined' ? location.pathname : '/',
+          wonder: document?.body?.dataset?.spwWonder || '',
+        }),
         label: 'Current settings climate',
         destination: 'cauldron',
         canChain: true,
@@ -1134,7 +1276,9 @@ const applySiteSettings = (settings) => {
       };
       bus.emit('spell:primed', spellPayload);
       bus.emit('cauldron:offer', { type: 'settings-state', payload: spellPayload });
-    }
+    };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(emitSpellOffers, { timeout: 1200 });
+    else window.setTimeout(emitSpellOffers, 0);
   } catch (e) {
     if (isLocalDev()) {
       console.debug('[site-settings] progressive bus emit skipped (early/edge state)', e);
@@ -1270,6 +1414,7 @@ const setClearContrastMatte = (active = true) => {
 };
 
 
+let settingsUiModule = null;
 let settingsUiLoadPromise = null;
 
 const SETTINGS_UI_BINDING_SELECTOR = [
@@ -1284,18 +1429,121 @@ const SETTINGS_UI_BINDING_SELECTOR = [
   '[data-site-persistence-list]',
 ].join(', ');
 
+function loadSettingsUi() {
+  settingsUiLoadPromise ??= import('/public/js/interface/site-settings-ui.js').then((mod) => {
+    settingsUiModule = mod;
+    return mod;
+  });
+  return settingsUiLoadPromise;
+}
+
+function callSettingsUi(method, args) {
+  if (settingsUiModule?.[method]) {
+    return settingsUiModule[method](...args);
+  }
+  return loadSettingsUi().then((mod) => mod[method](...args));
+}
+
 function scheduleSettingsUiBindings() {
   if (manager._initialized) return;
-  if (!document.querySelector(SETTINGS_UI_BINDING_SELECTOR)) return;
-  settingsUiLoadPromise ??= import('./site-settings-ui.js').then((mod) => {
+  if (typeof document === 'undefined' || !document.querySelector(SETTINGS_UI_BINDING_SELECTOR)) return;
+  loadSettingsUi().then((mod) => {
     mod.initSiteSettingsBindings(manager);
   });
 }
 
+function installSiteSettingsConsole() {
+  if (typeof window === 'undefined' || window.spwSettings) return;
+  window.spwSettings = {
+    get: getSiteSettings,
+    getModifiers: getSiteSettingModifiers,
+    getValue: getSettingValue,
+    save: saveSiteSettings,
+    reset: resetSiteSettings,
+    resetOne: resetSingleSetting,
+    apply: applySiteSettings,
+    validateSetting,
+    validatePartialSettings,
+    sanitizePartialSettings,
+    bindSettingsScope: (...args) => callSettingsUi('bindSettingsScope', args),
+    bindSettingsField: (...args) => callSettingsUi('bindSettingsField', args),
+    bindStandaloneSettingTriggers: (...args) => callSettingsUi('bindStandaloneSettingTriggers', args),
+    bindSettingsReadouts: (...args) => callSettingsUi('bindSettingsReadouts', args),
+    bindDeviationControls: (...args) => callSettingsUi('bindDeviationControls', args),
+    listDeviations: getSiteSettingDeviations,
+    describeDeviation,
+    setBaseMetamaterial,
+    setHighContrast,
+    setFontSizeScale,
+    setClearContrastMatte,
+    presets: PRESETS,
+    presetLabels: PRESET_LABELS,
+    presetDescriptions: PRESET_DESCRIPTIONS,
+    queryRecipes: SETTINGS_QUERY_RECIPES,
+    buildSettingsQueryHref,
+    buildSettingsQuerySearch,
+    buildSettingsShareHref,
+    toSpw: (compact = false) => formatSettingsSpwExpression(getSiteSettings(), { defaults: DEFAULT_SITE_SETTINGS, compact }),
+    castSpw: (expression = '', { save = true } = {}) => {
+      const parsed = parseSettingsSpwExpression(expression, { validateSetting });
+      const applied = Object.keys(parsed.partial).length
+        ? (save ? saveSiteSettings(parsed.partial) : applySiteSettings({ ...getSiteSettings(), ...parsed.partial }))
+        : getSiteSettings();
+      return { ...parsed, settings: applied, spw: formatSettingsSpwExpression(applied) };
+    },
+    describeEmpathy: (settings = getSiteSettings()) => describeMachineEmpathy(settings),
+    precipitateWonder: (context = {}, settings = getSiteSettings()) => precipitateWonderReason(settings, {
+      route: typeof location !== 'undefined' ? location.pathname : '/',
+      wonder: typeof document !== 'undefined' ? (document.body?.dataset?.spwWonder || '') : '',
+      ...context,
+    }),
+    recipes: UX_RECIPES,
+    applyRecipe: (...args) => callSettingsUi('applyUxRecipe', args),
+    findActivePreset,
+    authorWorkflows: AUTHOR_WORKFLOW_DEFINITIONS,
+    developmentalClimates: DEVELOPMENTAL_CLIMATES,
+    syncUx: (...args) => callSettingsUi('syncSettingsUx', args),
+    describePreset: (name) => manager.describePreset(name),
+    initBindings: (...args) => callSettingsUi('initSiteSettingsBindings', args),
+    manager,
+  };
+}
+
+const SETTINGS_REQUEST_EVENT = 'spw:settings-request';
+
+function handleSettingsRequest(payload = {}) {
+  if (!payload || typeof payload !== 'object') return null;
+  if (typeof payload.resetKey === 'string' && payload.resetKey) {
+    return resetSingleSetting(payload.resetKey);
+  }
+  const patch = payload.patch && typeof payload.patch === 'object' ? payload.patch : null;
+  if (!patch || !Object.keys(patch).length) return null;
+  return saveSiteSettings(patch);
+}
+
+let settingsRequestListenersBound = false;
+function bindSettingsRequestListeners() {
+  if (settingsRequestListenersBound) return;
+  settingsRequestListenersBound = true;
+  if (typeof bus?.on === 'function') {
+    bus.on(SETTINGS_REQUEST_EVENT, handleSettingsRequest);
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener(SETTINGS_REQUEST_EVENT, (event) => {
+      handleSettingsRequest(event?.detail);
+    });
+  }
+}
+
+bindSettingsRequestListeners();
+installSiteSettingsConsole();
+
 
 export {
   manager,
+  SETTINGS_REQUEST_EVENT,
   buildPersistenceRegistries,
+  PWA_PROMPT_DISMISSAL_STORAGE_KEYS,
   humanizeSettingName,
   isKnownSetting,
   getAuthorWorkflowDefinition,
@@ -1332,4 +1580,15 @@ export {
   resolveTuningDiscoverability,
   parseSettingsFromSearch,
   buildSettingsShareHref,
+  formatSettingsSpwExpression,
+  parseSettingsSpwExpression,
+  describeMachineEmpathy,
+  precipitateWonderReason,
 };
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'site-settings',
+  mount: () => applySiteSettings(),
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

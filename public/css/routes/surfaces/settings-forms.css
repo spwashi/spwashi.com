@@ -17,9 +17,9 @@
   scroll-margin-top: calc(var(--shell-header-height, 4rem) + 1rem);
   box-shadow: var(--shadow-sm, 0 4px 12px rgba(0,0,0,0.04));
   transition:
-    background-color var(--duration-base, 180ms) var(--ease-mechanical, ease),
-    border-color var(--duration-base, 180ms) var(--ease-mechanical, ease),
-    box-shadow var(--duration-base, 180ms) var(--ease-mechanical, ease);
+    background-color var(--spw-time-surface, 200ms) var(--spw-ease-surface, ease),
+    border-color var(--spw-time-surface, 200ms) var(--spw-ease-surface, ease),
+    box-shadow var(--spw-time-surface, 200ms) var(--spw-ease-surface, ease);
 }
 
 :where(body[data-spw-surface="settings"] .settings-category[open]) {
@@ -55,8 +55,8 @@
   opacity: 0.62;
   transform: rotate(45deg) translateY(-0.1rem);
   transition:
-    opacity var(--duration-fast, 120ms) var(--ease-mechanical, ease),
-    transform var(--duration-fast, 120ms) var(--ease-mechanical, ease);
+    opacity var(--spw-time-ack, 90ms) var(--spw-ease-ack, ease),
+    transform var(--spw-time-control, 140ms) var(--spw-ease-control, ease);
 }
 
 :where(body[data-spw-surface="settings"] .settings-category[open] > .settings-category-header::after) {
@@ -79,10 +79,15 @@
    ========================================================================== */
 
 :where(body[data-spw-surface="settings"] .settings-fieldset) {
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+  max-inline-size: 100%;
   border: 1px solid var(--settings-control-line-soft);
   background: var(--settings-control-bg);
   padding: var(--inset-component, 1.2rem);
-  margin-bottom: var(--space-md, 1rem);
+  margin: 0 0 var(--space-md, 1rem);
+  margin-inline: 0;
   border-radius: var(--shape-component, 6px);
 }
 
@@ -111,9 +116,9 @@
   color: var(--settings-ink);
   cursor: pointer;
   transition:
-    background-color var(--duration-fast, 120ms) var(--ease-mechanical, ease),
-    border-color var(--duration-fast, 120ms) var(--ease-mechanical, ease),
-    transform var(--duration-fast, 120ms) var(--ease-mechanical, ease);
+    background-color var(--spw-time-ack, 90ms) var(--spw-ease-ack, ease),
+    border-color var(--spw-time-control, 140ms) var(--spw-ease-control, ease),
+    transform var(--spw-time-control, 140ms) var(--spw-ease-control, ease);
 }
 
 :where(body[data-spw-surface="settings"] .settings-option:not(:has(input[type="radio"], input[type="checkbox"]))) {
@@ -155,6 +160,13 @@
 }
 
 :where(body[data-spw-surface="settings"] .settings-option-copy) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+:where(body[data-spw-surface="settings"] .settings-option-copy > *) {
   min-inline-size: 0;
   max-inline-size: 100%;
 }
@@ -194,7 +206,7 @@
   font-size: var(--text-size-xs, 0.8rem);
   padding: var(--space-2xs, 0.4rem) var(--space-sm, 0.8rem);
   border-radius: var(--shape-element, 4px);
-  transition: opacity var(--duration-base, 180ms) var(--ease-mechanical, ease);
+  transition: opacity var(--spw-time-surface, 200ms) var(--spw-ease-surface, ease);
 }
 
 :where(body[data-spw-surface="settings"] .settings-status[data-status="success"]) {
@@ -222,7 +234,11 @@
 }
 
 :where(body[data-spw-surface="settings"] .settings-measure-preview) {
+  box-sizing: border-box;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  max-inline-size: 100%;
   gap: var(--space-sm, 0.75rem);
   padding: var(--inset-component, 1rem 1.25rem);
   border: 1px solid var(--settings-control-line-soft);
@@ -232,11 +248,30 @@
 
 :where(body[data-spw-surface="settings"] .settings-measure-preview__width) {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-sm, 0.75rem);
   font-family: var(--site-mono-font, 'JetBrains Mono', monospace);
   font-size: var(--text-size-sm, 0.85rem);
+}
+
+:where(body[data-spw-surface="settings"] .settings-measure-preview__width > span:first-child) {
+  grid-column: 1 / -1;
+}
+
+:where(body[data-spw-surface="settings"] .settings-measure-preview__width > input[type="range"]) {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+@media (min-width: 35rem) {
+  :where(body[data-spw-surface="settings"] .settings-measure-preview__width) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  :where(body[data-spw-surface="settings"] .settings-measure-preview__width > span:first-child) {
+    grid-column: auto;
+  }
 }
 
 :where(body[data-spw-surface="settings"] .settings-measure-preview__sample) {
@@ -261,12 +296,53 @@
   margin: 0;
   padding-left: 1.1rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.55rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
-@media (max-width: 720px) {
+:where(body[data-spw-surface="settings"] .settings-conversation-primitives > li) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 45rem) {
   :where(body[data-spw-surface="settings"] .settings-category-header) {
     flex-wrap: wrap;
     align-items: flex-start;
   }
+}
+
+/* Rhythm authority readout: the site-rhythm rail beside the resolved tempo and
+   the name of who set it. Wraps under the rail on narrow screens. */
+:where(body[data-spw-surface="settings"] .settings-rhythm-readout) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block: 0.25rem 0.5rem;
+}
+
+:where(body[data-spw-surface="settings"] .settings-rhythm-readout output) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Where the reader chooses the authority, the rail is the subject, not ambient
+   chrome: large enough to see the tempo, the author's color, and prime beats. */
+body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm {
+  font-size: 0.85rem;
+  opacity: 1;
+}
+
+body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm__rail {
+  height: 0.75rem;
+  min-width: 6.5rem;
+  padding-inline: 0.35rem;
+  justify-content: space-between;
+}
+
+body[data-spw-surface="settings"] .settings-rhythm-readout .spw-site-rhythm__node {
+  width: 0.45rem;
+  height: 0.45rem;
 }

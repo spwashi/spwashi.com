@@ -23,7 +23,7 @@
     data-spw-page-modes="reading inspect compare design"
     data-spw-page-role="design-register"
     data-spw-page-seed="page_design_interaction_design"
-    data-spw-related-routes="/|/design/|/design/website/|/design/accessibility/|/about/website/|/topics/software/browser/">
+    data-spw-related-routes="/|/design/|/design/website/|/design/accessibility/|/about/website/|/topics/software/browser/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
     <spw-site-header
         current="Interaction design"
@@ -34,9 +34,9 @@
 
     <main id="main-content" tabindex="-1" aria-labelledby="interaction-design-title">
         <article>
-            <section class="site-frame site-hero" id="interaction-design-hero" data-spw-kind="frame" data-spw-role="orientation">
-                <div class="frame-topline">
-                    <a class="frame-sigil" href="#interaction-design-hero">?["interaction_design"]</a>
+            <section class="spw-frame" id="interaction-design-hero" data-spw-kind="frame" data-spw-role="orientation" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+                <div class="frame-topline" data-spw-slot="header">
+                    <a class="frame-sigil" href="#interaction-design-hero" data-spw-operator="wonder">?["interaction_design"]</a>
                     <div class="spec-strip">
                         <span class="spec-pill">affordances</span>
                         <span class="spec-pill">state change</span>
@@ -45,74 +45,93 @@
                 </div>
                 <p class="spec-kicker">Design / Behavior</p>
                 <h1 id="interaction-design-title">Interaction Design</h1>
-                <p>This page is for the behavior layer of the site: what changes when a person hovers, tabs, clicks, opens, closes, tunes, or revisits a surface. The useful question is not only whether an interaction looks nice. It is whether the interaction makes structure clearer, consequences legible, and next actions easier to infer.</p>
+                <p id="design-interaction-lede" data-spw-copy-unit="design.interaction.hook.lede" data-spw-semantic-expression="interaction[behavior]{structure,consequences,actions}">
+                    <span id="design-interaction-lede-layer" data-spw-copy-unit="design.interaction.hook.lede.layer">This page is for the behavior layer of the site: what changes when a person hovers, tabs, clicks, opens, closes, tunes, or revisits a surface.</span>
+                    <span id="design-interaction-lede-question" data-spw-copy-unit="design.interaction.hook.lede.question">The useful question is not only whether an interaction looks nice.</span>
+                    <span id="design-interaction-lede-structure" data-spw-copy-unit="design.interaction.hook.lede.structure">It is whether the interaction makes structure clearer, consequences legible, and next actions easier to infer.</span>
+                </p>
                 <p>Good interaction design reduces ambiguity. A control should say what it is, what state it is in, what will happen next, and how to recover if the user changes their mind.</p>
-                <p>This page is also a specimen of its own subject. The sigils beside each heading are live handles — hold one, or right-click it, to open a menu that inspects the region it names, marks it, or traces others like it. Press <kbd>g</kbd> to open the surface map of every frame and route, <kbd>[</kbd> and <kbd>]</kbd> to step between frames, or <kbd>/</kbd> to filter them. The behavior described here is the behavior you are already using to read it.</p>
+                <p>This page is also a specimen of its own subject. The sigils beside each heading are live handles — hold one, or right-click it, to open a menu that inspects the region it names, marks it, or traces others like it. Press <kbd>g</kbd> to open the surface map of every frame and route, <kbd>{</kbd> and <kbd>}</kbd> to step between frames, <kbd>[</kbd> and <kbd>]</kbd> to open and sit in a mode, or <kbd>/</kbd> to filter them. The behavior described here is the behavior you are already using to read it.</p>
                 <nav class="frame-operators" aria-label="Interaction design routes">
-                    <a class="operator-chip" href="/design/website/">website</a>
-                    <a class="operator-chip" href="/design/accessibility/">accessibility</a>
-                    <a class="operator-chip" href="/about/website/#interaction-register">website interaction register</a>
-                    <a class="operator-chip" href="/topics/software/browser/">browser + TypeScript</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/website/" data-spw-operator="potential" data-spw-action="explore">~website</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/accessibility/" data-spw-operator="potential" data-spw-action="explore">~accessibility</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/about/website/#interaction-register" data-spw-operator="potential" data-spw-action="explore">~website_interaction_register</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/software/browser/" data-spw-operator="potential" data-spw-action="explore">~browser_typescript</a>
                 </nav>
             </section>
 
-            <section class="site-frame" id="interaction-questions" data-spw-kind="frame" data-spw-role="reference">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#interaction-questions">~"interaction_questions"</a>
-                    <h2>What this page should help answer</h2>
+            <section class="spw-frame" id="interaction-questions" aria-labelledby="interaction-questions-title" data-spw-kind="frame" data-spw-role="reference">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#interaction-questions" data-spw-operator="potential">~"interaction_questions"</a>
+                    <h2 id="interaction-questions-title">What this page should help answer</h2>
                 </header>
                 <ul>
                     <li>What should be visible before interaction, and what can wait until focus, hover, or expansion.</li>
                     <li>How to make state changes legible: open versus closed, selected versus unselected, saved versus unsaved.</li>
                     <li>When motion, color, or ornament help explain behavior, and when they only add noise.</li>
                     <li>How progressive enhancement changes the design boundary: what still works as plain HTML, and what requires JavaScript.</li>
+                    <li>When a gesture should move a person and when it should change what they hold. On the canvas, a swipe in from either edge steps back or forward; a selection names the part of a line an edit will change; the two never trade jobs.</li>
+                    <li>How a row of tools can show only what applies to the selection now, named for what it will act on (<em>drop · water</em>), without the row jumping under the thumb as the selection moves.</li>
+                    <li>How a person can tell where a link to another site will land, and what it will carry, before they press it. The rest of these questions, for the sites that share Spw, are on the <a href="/design/website/#ecosystem-questions">website page</a>.</li>
                 </ul>
             </section>
 
-            <section class="site-frame" id="working-principles" data-spw-kind="frame" data-spw-role="reference">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#working-principles">^"working_principles"</a>
-                    <h2>Working principles</h2>
+            <section class="spw-frame" id="working-principles" aria-labelledby="working-principles-title" data-spw-kind="frame" data-spw-role="reference">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#working-principles" data-spw-operator="integration">^"working_principles"</a>
+                    <h2 id="working-principles-title">Working principles</h2>
                 </header>
                 <div class="frame-grid">
-                    <div class="frame-panel">
+                    <div class="spw-panel">
                         <h3>Affordance before flourish</h3>
                         <p>A control should read like a control before any animation or decorative treatment is added. If the user cannot identify the action, the styling is premature.</p>
                     </div>
-                    <div class="frame-panel">
+                    <div class="spw-panel">
                         <h3>State should persist in more than one channel</h3>
                         <p>Do not rely on color alone. Labels, pressed state, expanded state, focus treatment, and region visibility should reinforce each other.</p>
                     </div>
-                    <div class="frame-panel">
+                    <div class="spw-panel">
                         <h3>Feedback should match consequence</h3>
                         <p>A small local change can use subtle feedback. Navigation, destructive actions, and async changes need clearer acknowledgment.</p>
                     </div>
-                    <div class="frame-panel">
+                    <div class="spw-panel">
                         <h3>Recovery matters</h3>
                         <p>Users should be able to back out, close, reset, or re-find where they were without having to reconstruct the interface from scratch.</p>
+                    </div>
+                    <div class="spw-panel">
+                        <h3>One hand, one meaning</h3>
+                        <p>A tap, a swipe, or a hold should mean the same thing wherever it lands. What changes is the thing under the hand: tap a word and the word is chosen, tap a frame and the frame is. The context chooses the object, never the verb.</p>
+                    </div>
+                    <div class="spw-panel">
+                        <h3>A swipe moves the content; an arrow names the way</h3>
+                        <p>Content follows the finger, so a finger moving right brings back what came before. An arrow key names where you are going, so &larr; is back. The two agree once both are said.</p>
+                    </div>
+                    <div class="spw-panel">
+                        <h3>Where you are is something you can turn</h3>
+                        <p>The place a reader stands can be written as one line of Spw, <code>page[lens]{section}</code>, with each part a handle. Moving is turning one part while the rest holds, and a step names where it lands before it is taken.</p>
                     </div>
                 </div>
             </section>
 
-            <section class="site-frame" id="reference-points" data-spw-kind="frame" data-spw-role="reference">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#reference-points">~"reference_points"</a>
-                    <h2>Reference points</h2>
+            <section class="spw-frame" id="reference-points" aria-labelledby="reference-points-title" data-spw-kind="frame" data-spw-role="reference">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#reference-points" data-spw-operator="potential">~"reference_points"</a>
+                    <h2 id="reference-points-title">Reference points</h2>
                 </header>
                 <div class="frame-grid">
-                    <div class="frame-panel">
+                    <div class="spw-panel">
                         <h3><a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener">ARIA Authoring Practices Guide</a></h3>
                         <p>Useful when a pattern becomes widget-like and needs explicit roles, states, keyboard behavior, and tested examples.</p>
                     </div>
-                    <div class="frame-panel">
+                    <div class="spw-panel">
                         <h3><a href="https://www.w3.org/WAI/ARIA/apg/practices/" target="_blank" rel="noopener">APG practices</a></h3>
                         <p>Use this when the question is about keyboard interaction, landmarks, names, descriptions, or widget semantics rather than pure visual behavior.</p>
                     </div>
-                    <div class="frame-panel">
+                    <div class="spw-panel">
                         <h3><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Keyboard" target="_blank" rel="noopener">MDN: Keyboard accessible</a></h3>
                         <p>A concise reference for the minimum behavioral discipline that interactive components need on the web.</p>
                     </div>
-                    <div class="frame-panel">
+                    <div class="spw-panel">
                         <h3><a href="/about/website/#interaction-register">Website interaction register</a></h3>
                         <p>The local site-facing reference for how this repo currently thinks about shell behavior, tuneable surfaces, and named interactions.</p>
                     </div>
@@ -207,30 +226,31 @@
                 }
             </style>
             <section
-                class="site-frame lens-specimen"
-                id="content-dimensionality"
+                class="spw-frame lens-specimen"
+                id="content-dimensionality" aria-labelledby="content-dimensionality-title"
                 data-spw-kind="frame"
                 data-spw-role="reference"
                 data-spw-feature="content-dimensionality"
                 data-spw-inspect-mode-group="dimensionality"
                 data-spw-wonder="resonance projection texture"
             >
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#content-dimensionality">?["content_dimensionality"]</a>
-                    <h2>One interaction, four lenses</h2>
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#content-dimensionality" data-spw-operator="wonder">?["content_dimensionality"]</a>
+                    <h2 id="content-dimensionality-title">One interaction, four lenses</h2>
                 </header>
-                <p class="frame-note">
+                <p data-spw-textual-role="note">
                     The same interaction — a press-and-hold on a sigil — read through shifting dimensions.
                     Switch lenses with the chips below, or manipulate this frame's own sigil (above, beside the
                     heading): click it to advance a lens, shift-click to step back. The content does not change;
                     your angle on it does — and the sigil you turn is the very gesture the lenses describe.
                 </p>
 
-                <div class="mode-switch lens-switch" role="group" aria-label="Dimensional lenses">
-                    <button type="button" class="operator-chip lens-switch__btn" data-mode-group="dimensionality" data-set-mode="surface" data-spw-operator="ref" aria-pressed="true">~ surface</button>
-                    <button type="button" class="operator-chip lens-switch__btn" data-mode-group="dimensionality" data-set-mode="structure" data-spw-operator="probe" aria-pressed="false">^ structure</button>
-                    <button type="button" class="operator-chip lens-switch__btn" data-mode-group="dimensionality" data-set-mode="resonance" data-spw-operator="pragma" aria-pressed="false">* resonance</button>
-                    <button type="button" class="operator-chip lens-switch__btn" data-mode-group="dimensionality" data-set-mode="dimension" data-spw-operator="topic" aria-pressed="false">&gt; dimension</button>
+                <p class="hook-invitation">These chips are a mode wrap. Open with <kbd>[</kbd>. Sit with <kbd>]</kbd>. <kbd>{</kbd> / <kbd>}</kbd> still moves between frames.</p>
+                <div class="mode-switch lens-switch" role="group" aria-label="Dimensional lenses" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="dimensional[surface]{open.sit}">
+                    <button type="button" class="spw-chip lens-switch__btn" data-spw-handle="true" data-mode-group="dimensionality" data-set-mode="surface" data-spw-operator="mode" aria-pressed="true">[ surface ]</button>
+                    <button type="button" class="spw-chip lens-switch__btn" data-spw-handle="true" data-mode-group="dimensionality" data-set-mode="structure" data-spw-operator="mode" aria-pressed="false">[ structure ]</button>
+                    <button type="button" class="spw-chip lens-switch__btn" data-spw-handle="true" data-mode-group="dimensionality" data-set-mode="resonance" data-spw-operator="mode" aria-pressed="false">[ resonance ]</button>
+                    <button type="button" class="spw-chip lens-switch__btn" data-spw-handle="true" data-mode-group="dimensionality" data-set-mode="dimension" data-spw-operator="mode" aria-pressed="false">[ dimension ]</button>
                 </div>
 
                 <div class="lens-stage" data-spw-lens-stage>

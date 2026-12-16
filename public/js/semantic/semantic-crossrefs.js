@@ -1,6 +1,8 @@
 import { bus } from '/public/js/kernel/bus.js';
+import { writeDatasetValue } from '/public/js/kernel/dom-contracts.js';
 import { deriveSemanticBraceExpression } from '/public/js/semantic/semantic-braces.js';
 import { humanizeToken, normalizeText, normalizeToken, unique } from '/public/js/semantic/semantic-utils.js';
+import { readElementTone } from '/public/js/semantic/expression-tone.js';
 
 const DEFAULT_SELECTOR = [
   '[data-spw-semantic-cluster]',
@@ -8,10 +10,17 @@ const DEFAULT_SELECTOR = [
   '[data-spw-semantic-expression]',
   '[data-spw-topic]',
   '.spw-topic',
+  '[data-spw-living-term]',
+  '.spw-living-term',
 ].join(', ');
 
 const SOURCE_ATTRIBUTE = 'spwCrossrefSource';
 const STATE_ATTRIBUTE = 'spwCrossref';
+
+// What the page shows as focused now. pointerover repeats for one target as the
+// pointer crosses its children, and every touch on a phone scroll lands one, so
+// a focus writes only its difference from this and an idle clear is skipped.
+const focused = { token: '', source: null, marked: new Set() };
 
 function splitTokens(value = '') {
   return normalizeText(value)
@@ -41,7 +50,7 @@ function getElementTokens(el) {
     normalizeToken(el.dataset.spwInput || ''),
     normalizeToken(el.dataset.spwOperation || ''),
     normalizeToken(el.dataset.spwReturn || ''),
-    normalizeToken(el.dataset.spwTone || ''),
+    normalizeToken(readElementTone(el)),
     getTopicToken(el),
   ];
 
@@ -65,7 +74,7 @@ function describeElement(el, tokens) {
     input: normalizeText(el.dataset.spwInput || ''),
     operation: normalizeText(el.dataset.spwOperation || ''),
     returnValue: normalizeText(el.dataset.spwReturn || ''),
-    tone: normalizeText(el.dataset.spwTone || ''),
+    tone: normalizeText(readElementTone(el)),
     signature: normalizeText(el.dataset.spwSignature || ''),
     tokens,
   };
@@ -109,6 +118,9 @@ function clearState(root = document) {
     delete el.dataset[SOURCE_ATTRIBUTE];
   });
 
+  focused.token = '';
+  focused.source = null;
+  focused.marked = new Set();
   bus.emit('semantic-crossref:cleared', {});
 }
 
@@ -116,22 +128,33 @@ function focusToken(registry, token, source = null) {
   const normalized = normalizeToken(token);
   if (!normalized) return [];
 
-  clearState();
-
   const matches = Array.from(registry.byToken.get(normalized) || []);
-  if (!matches.length) return [];
+  if (!matches.length) {
+    clearState();
+    return [];
+  }
+  if (normalized === focused.token && source === focused.source) return matches;
 
   const html = document.documentElement;
-  html.dataset.spwSemanticCrossref = normalized;
-  html.dataset.spwSemanticCrossrefLabel = humanizeToken(normalized);
+  writeDatasetValue(html, 'spwSemanticCrossref', normalized);
+  writeDatasetValue(html, 'spwSemanticCrossrefLabel', humanizeToken(normalized));
 
-  matches.forEach((el) => {
-    el.dataset[STATE_ATTRIBUTE] = el === source ? 'source' : 'peer';
+  const next = new Map(matches.map((el) => [el, el === source ? 'source' : 'peer']));
+  if (source instanceof Element && !next.has(source)) next.set(source, null);
+
+  focused.marked.forEach((el) => {
+    if (next.has(el)) return;
+    delete el.dataset[STATE_ATTRIBUTE];
+    delete el.dataset[SOURCE_ATTRIBUTE];
+  });
+  next.forEach((state, el) => {
+    writeDatasetValue(el, STATE_ATTRIBUTE, state);
+    writeDatasetValue(el, SOURCE_ATTRIBUTE, el === source ? 'true' : null);
   });
 
-  if (source instanceof Element) {
-    source.dataset[SOURCE_ATTRIBUTE] = 'true';
-  }
+  focused.token = normalized;
+  focused.source = source;
+  focused.marked = new Set(next.keys());
 
   bus.emit('semantic-crossref:focused', {
     token: normalized,
@@ -151,24 +174,55 @@ function findPreferredToken(el, registry) {
 function installEventHandlers(registry) {
   const cleanups = [];
   let clearTimer = 0;
+  // Hover previews kin; an open note holds them. A finger has no hover: its
+  // pointerover lands on every touch, a scroll's too, and its pointerout
+  // follows at once, so touch lights kin only through a living term's note,
+  // which stays open while the reader scrolls to find them and lets go when
+  // it closes. While a note holds, hover does not move the light.
+  let held = false;
 
-  const handleEnter = (event) => {
-    const target = event.target?.closest?.(DEFAULT_SELECTOR);
-    if (!target || !registry.metadata.has(target)) return;
+  const resolveTarget = (el) => {
+    const target = el?.closest?.(DEFAULT_SELECTOR);
+    return target && registry.metadata.has(target) ? target : null;
+  };
+
+  const focusTarget = (target) => {
     window.clearTimeout(clearTimer);
     const token = findPreferredToken(target, registry);
     focusToken(registry, token, target);
   };
 
-  const scheduleClear = () => {
+  const handleEnter = (event) => {
+    if (held || event.pointerType === 'touch') return;
+    const target = resolveTarget(event.target);
+    if (target) focusTarget(target);
+  };
+
+  const scheduleClear = (event) => {
     window.clearTimeout(clearTimer);
+    if (held || event?.pointerType === 'touch' || !focused.token) return;
     clearTimer = window.setTimeout(() => clearState(), 80);
+  };
+
+  const holdInspected = (event) => {
+    const target = resolveTarget(event.target);
+    if (!target) return;
+    held = true;
+    focusTarget(target);
+  };
+
+  const releaseInspected = () => {
+    if (!held) return;
+    held = false;
+    clearState();
   };
 
   document.addEventListener('pointerover', handleEnter);
   document.addEventListener('focusin', handleEnter);
   document.addEventListener('pointerout', scheduleClear);
   document.addEventListener('focusout', scheduleClear);
+  const offInspected = bus.on('concept:inspected', holdInspected);
+  const offReleased = bus.on('concept:released', releaseInspected);
 
   cleanups.push(() => {
     window.clearTimeout(clearTimer);
@@ -176,6 +230,8 @@ function installEventHandlers(registry) {
     document.removeEventListener('focusin', handleEnter);
     document.removeEventListener('pointerout', scheduleClear);
     document.removeEventListener('focusout', scheduleClear);
+    offInspected();
+    offReleased();
     clearState();
   });
 

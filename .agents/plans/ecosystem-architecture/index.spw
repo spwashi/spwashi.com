@@ -1,0 +1,206 @@
+# Review 2026-11-26 — keep: S0–S3, S6 and G landed; 2026-11-26 four-leg round-trip architecture queues S4c (gesture-measure.js) beside S4a (one paint) and upstream week_2026_11_26 asks; S5 and S7 wait on the creator.
+# Plan Index — ecosystem-architecture
+#
+# Status 2026-11-06. S0–S3, S6 and G landed; the instrument travels next (S4a, S4b), behind the creator's first-portable answer.
+
+#>plan_ecosystem_architecture_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>ecosystem_architecture[prime]{peer_kit.carries.releases}(cluster)<one_paint>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #<ecosystem_architecture>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip, @lore_land_support, @lore_land_plans }
+ goal = { { s0, s3, s6, g }; s4a[one_paint]; s4c[gesture_measure] } ~> cluster[peer_kit]{ spw_quest, factshift_center }<roundtrip>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = value[cross_page] & peer_kit ~> spw_quest[playground]{ construct, specimen }
+ concepts = { ranking, peer_kit, instrument, specimen_shelf, cascade }
+ surfaces = { @css, @css_manifest, @js, @operator_detection }
+ fixity = #!tending
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@css: ~"../../../public/css/"
+@css_manifest: ~"../../../scripts/ts/css-manifest.mts"
+@js: ~"../../../public/js/"
+@operator_detection: ~"../../../public/js/kernel/operator-detection.js"
+@template: ~"../../../scripts/template.mjs"
+@public: ~"../../../public/"
+@core: ~"../../../public/css/tokens/core.css"
+@fonts: ~"../../../public/css/tokens/fonts.css"
+@ecosystem_clusters: ~"../../../.spw/caches/ecosystem-clusters-2026-10.spw"
+@cognition: ~"../../../.spw/caches/cognitive-informatics-interaction-2026-11.spw"
+@planes_plan: ~"../spw-planes/PLAN.md"
+@domains: ~"../../../.spw/domains.spw"
+@lore_land_support: ~"./lore-land-support.spw"
+@lore_land_plans: ~"./lore-land-plans.spw"
+@ecosystem_audit: ~"../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw"
+@roundtrip_cache: ~"../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw"
+@aperture_cache: ~"../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+
+dispatch: .{
+ plan = @plan
+ css = @css
+ css_manifest = @css_manifest
+ js = @js
+ operator_detection = @operator_detection
+ template = @template
+ public = @public
+ core = @core
+ fonts = @fonts
+ ecosystem_audit = @ecosystem_audit
+ roundtrip_cache = @roundtrip_cache
+ aperture_cache = @aperture_cache
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #model_guided_refinement
+ related_plans = { @planes_plan, #spw_quest }
+ caches = { @ecosystem_clusters, @cognition, @roundtrip_cache, @aperture_cache }
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-ecosystem_architecture-001"
+ layer = "pragmatic"
+ expression = peer_instrument ~> spw_quest & cluster_peers ~> %measure{ cross_site_adoption }
+ hypothesis = "Work consumed by a peer worker or spw.quest outranks single-page polish, so shared instruments travel through the peer kit first."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../public/css/"
+ probe_ref = `npm run build:peer-kit -- --check && npm run check:workers`
+ falsification = "Peer workers duplicate CSS/JS tables locally or peer-kit checks fail to match shared tokens and descriptors."
+ status = "active"
+}[reg=facet]
+
+^"ecosystem_algebra"{
+ ~#with: @scholarly_utilization
+ roundtrip_leg = spwashi_com@hub ~> spw_quest@pivot ~> factshift_center@canvas ~> spwashi_com@bundle
+ travel_priority = { @core, @fonts, @operator_detection } ~> peer_kit[manifest]{ spw_quest, lore_land }
+ archival_triad = factshift_center[seconds] ~ spwashi_com[shelf] ~ spw_quest[address]
+}[reg=facet]
+
+^"measurements"{
+ %peer_kit_workers {
+  kind = "objective"
+  source = "wonder_ecosystem_lore_land_support (build:peer-kit)"
+  value = 6
+  unit = "workers"
+ }
+ %lore_land_operator_tables {
+  kind = "objective"
+  source = "wonder_ecosystem_lore_land_support (2026-11-08 probe)"
+  value = 4
+  unit = "duplicated operator tables"
+ }
+ %lore_land_line_readers {
+  kind = "objective"
+  source = "wonder_ecosystem_lore_land_support (2026-11-08 probe)"
+  value = 6
+  unit = "duplicated line readers"
+ }
+}[reg=facet]
+
+^"invariants"{
+ kit_source = peer_kit ~> { @core, @fonts } & source[single]
+ archival_return = spw_quest ~ factshift_center ~> spwashi_com@shelf
+ peer_boundary = @lore_land_support ~> serve_plans & ~!(write[remote])
+}
+
+^"validation"{
+ local = !run{ "npm run check:local" }
+ workers = !run{ "npm run check:workers" }
+ peer_kit = !run{ "npm run build:peer-kit -- --check" }
+ layer_flip = !run{ "npm run audit:layer-flip" }
+ css_payload = !run{ "npm run css:payload" }
+}
+
+
+#>wonder_ecosystem_what_travels
+?["Should what a peer may take from public/ be a list the peer kit reads, or a folder the site keeps for it?"]{
+  #:depth #!computational ~#lens(comparison)
+  ~#with: @plan
+  ~#taste: "A fork should find what it may take without reading a build script."
+  ~#hypothesis: "A list in scripts/build-peer-kit.mjs keeps each file beside the organ it belongs to and lets the kit check drift. A folder such as public/js/peer/ makes the boundary visible in the tree."
+  ~#tension: "The runtime gave every file a family so a reader finds the organ before the file (3ce41177); a travel folder would cut across those families."
+  ~#note: "A third form, proposed 2026-11-06: the list written as a .spw beside the kit, one @handle per file that travels, which build:peer-kit reads. A fork then reads what it may take in the language it is taking, and spw.quest could shelve that manifest as a specimen of its own."
+  ~#expect: "SCRIPTS still holds one entry, pinch-text-scale for spw-quest; a second appears only when S4a lands, so the list grows by use and not by plan."
+  ~#unblocks: "S4a's entry, and where a fork looks first"
+  ~#probe(run)
+  !probe{ "rg -n 'SCRIPTS = Object.freeze' -A4 scripts/build-peer-kit.mjs" }
+  $%[peer.list, peer.folder, peer.spw_manifest, fork.legibility]
+}
+
+#>wonder_ecosystem_specimen_host
+?["Should a specimen's host be the site's first runtime custom element, or stay pre > code.language-spw mounted by a catalog def?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @plan
+  ~#hypothesis: "A light-DOM element keeps a specimen's state on the specimen and travels to a peer as one tag, while the authored pre > code inside it still reads with scripts off. A catalog def keeps one mount path for the whole site."
+  ~#tension: "The runtime defines no custom element today; the first one is a second mount path that every later module may take."
+  ~#unblocks: "the pilot in the modules-as-custom-elements direction, and S4's specimen on spwashi.com"
+  ~#expect: "One hit, factshift-center's vendored bundle under workers/factshift-center/assets/; public/js defines no element until a pilot lands."
+  ~#probe(run)
+  !probe{ "rg -c 'customElements.define' public/js workers" }
+  $%[specimen.host, catalog.def, peer.tag]
+}
+
+#>wonder_ecosystem_interactive_archival
+?["Which surfaces are for playing and which are for keeping, and what does spwashi.com owe each?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @plan @planes_plan
+  ~#taste: "The creator, 2026-11-08: mind the architecture of spw.quest and factshift.center within the ecosystem of interactive and archival purposes. Ideally these sites would slant towards utilitarianism, with the caveat that our attention to wonder forms a hypersphere that is stabilized by oscillating into and out of social, academic, and professional play."
+  ~#note: "The three registers of play are the three skill domains @ecosystem_clusters already names: cluster[skillset]{social.academic.professional}<synergy>."
+  ~#hypothesis: "The planes pass found three clocks (@cognition, three_clocks): factshift.center forgets its motion in seconds, spwashi.com's wonder memory fades in under a minute, and spw.quest's address keeps a line indefinitely. Play and keeping meet at the line: the canvas plays it, the bench keeps it, the site shelves it."
+  ~#expect: "Each site already leans one way. factshift.center keeps its thread in this browser and nothing on a server; spw.quest keeps state in the address; spwashi.com keeps the authored shelf and the folios. The missing piece is a durable way back from play to the shelf."
+  ~#probe(read)
+  !probe{ "for each of the three sites, name what survives a reload, a new device, and a year; set the answers beside the three_clocks insight" }
+  $%[keep.address, keep.shelf, keep.thread, keep.none]
+}
+
+#>wonder_ecosystem_lore_land_support
+?["What should spwashi.com carry to lore.land, now that lore.land builds and lints its own Spw?"]{
+  #:depth #!computational ~#lens(comparison)
+  ~#with: @plan @domains
+  ~#taste: "The creator, 2026-11-08: lore.land has developed significantly recently; prepare for enhanced architectural support from spwashi.com to the other sites."
+  ~#aim: "The creator, 2026-11-08: lore.land's own plans (PLAN.A.spw to PLAN.E.spw in its repo) would ideally be able to aspirationally develop the theory and creative utility of that domain. Support from here serves those plans; it does not write them."
+  ~#hypothesis: "lore.land is its own repo with its own Spw tools (spw:export, spw:project, spw:lint, and a spw-seed bundle) and twenty commits since 2026-10-15. build:peer-kit already carries tokens, faces, sigil colors and one script to six workers; lore.land could take the same kit, the #spw64 codec, and the one operator descriptor the planes pass asked for, instead of keeping copies."
+  ~#expect: "lore.land bundles spw-seed itself and keeps its own tables; nothing from build:peer-kit reaches it yet."
+  ~#note: "Probed 2026-11-08 from both repos (@lore_land_support): the guess held, with more copies than guessed (four operator tables, a sigil-color table, six line readers). The evidence favours the reader and fonts first; the descriptor and the codec belong in the workbench lore.land already bundles. The creator decides."
+  ~#probe(read)
+  !probe{ "in a lore.land checkout, search package.json, vite.config.js and .spw/tools for peer-kit, spwashi.com, and an operator or sigil table" }
+  $%[carry.peer_kit, carry.codec, carry.descriptor, carry.none]
+}
+
+#>wonder_ecosystem_lore_land_plans
+?["Which of lore.land's plan-theories can this site spend without writing lore.land?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @lore_land_plans @lore_land_support @plan
+  ~#hypothesis: "Each theory already has a local file. Spending one means reading that file's grain on the next pass. lore.land stays in its own repo."
+  ~#expect: "The five wonders in lore-land-plans.spw each name a local file, and no path in this folder points into lore.land."
+  ~#probe(read)
+  !probe{ "Read lore-land-plans.spw. For each theory, name the local file it spends, and confirm the path stays inside this repo." }
+  $%[spend.variant_zero, spend.one_row, spend.weather, spend.witness, spend.precipitate, spend.none]
+  ~<"./lore-land-plans.spw"> ~<"./lore-land-support.spw"> ~<"./PLAN.md">
+}

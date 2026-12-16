@@ -1,0 +1,32 @@
+# texture.website
+
+A studio for building material prompts. The address is the prompt: each word in the path is a material, bottom first, written into the sentence as it stands; a hyphen is a space. A mark before a word is how it meets the material before it: . settled into, ^ lifted over, * heavy with, ~ drifting through, = held against, @ seen through, ? broken by, ! cut with, % measured against. In a path the ? mark is written %3F. Any word works; listed words carry a class with tactile qualities and a science note.
+
+Ladders, as query keys whose values are words (hyphens for spaces):
+- scale: macro, close, arm's length, room, far
+- light: raking dawn, overcast, noon, lamplight, sodium night
+- wear: pristine, handled, worn, weathered, ruined
+- process: as found, riso, engraving, relief, posterized, cyanotype
+- palette: as drawn, paper and ink, lamplight, sodium night, teal stripes, lantern, verdigris, plum diffusion, tidal enamel, iridescent nacre, celadon kiln, obsidian and ember, aizome indigo, kintsugi gold, fez zellige, oxblood and gilt, riso coral and teal
+- scene: wall, floor, table, costume, sky, page
+- format: tile, plate, sheet
+- lens: none, risograph botanica, civic brutalism, lunar laundromat, folk-tech embroidery, deep-sea archive, tidepool baroque, midnight municipal
+- beat: none, arrival, discovery, waiting, aftermath, return
+- trace: none, footprints, a dropped glove, candle wax, chalk marks, pooled rain
+- face: title, prompt, spw, facets
+- tone: paper, ink, signal
+With no material in the path, the day composes a pair and a look (scale, light, wear, process, scene, format), so each morning is a different picture. A cycle of the catalog visits each material once, and the next morning is not today's material or today's word on any of those six ladders. day=2026-12-01 fixes a date, d=2 moves from today by days. A ladder in the query keeps the reader's word. r rolls every ladder from a seed; say and as put words in a speech bubble. On a phone the picture, that sentence, the line and six steppers are the whole panel; studio opens the rungs, pivots and catalog. The page installs. After one visit the shell stays on the device, and a picture opened once stays for the next time there is no network.
+
+Views: a first path word ending in @ is whose eyes the page is seen through: /minimalist@/ (Minimalist@, the stage and one short prompt); /prompt-engineer@/ (PromptEngineer@, every part of the prompt named, every pivot and technique); /story-designer@/ (StoryDesigner@, a scene with a moment and a trace).
+
+Pivots, as query keys, each teaching one of 13 documented techniques: tile (format=tile seamless repeat), exclude (drop one quality via --no at -0.5 weight), perm (a ladder written as a permutation), weigh (materials as weighted multi-prompts), chaos, weird, stylize (numbers), raw, sref (random), seed (a number), invert (reverse the layers by reversing the path), and lens (aesthetic genre). Techniques with their sources are in /vocabulary.json.
+
+The page includes an inline material-layer composer, a 2×2 seamless tile preview, visual catalog swatches with class filters, steppers for the six look ladders (tap the word to step), and the line beside the picture. Scale, light, wear and process sit in the mode, so a sideways drag on a slot scrubs the look without leaving the line. Tap steps; the drag paints the picture while the finger is down:
+  ~terrazzo[close, lamplight, worn, riso]{~sea-glass}(wall)<tile>
+A plate or sheet is shown in its scene (a wall, a floor running to the horizon, a tabletop, hanging cloth, a sky, a printed page), seen from where the scale stands and standing in the page's room; a tile stays the flat repeat. On a wide screen the picture stays beside the ladders, and pointing at a word shows it there before the click. On a phone or tablet, tilt moves the lamp; pressing it again keeps the light.
+
+It writes a Midjourney prompt (with --tile or an aspect ratio by format), the same prompt with its materials' images in front (--sref), a plain prompt for any model, a CSS background snippet, a Spw line, and direct links to frame the surface on attention.productions (the material and the light), arrange that same line on factshift.center (?spw=), or open it on spw.quest (/build?script=, which still reads the query). Its card takes the composition as .txt, .spw, .json, .md, or a square .svg that marks the day.
+
+Readings: /vocabulary.json (classes, materials, ladders, phrases, techniques, pivots, views), /{material}.png (a seamless 384px tile, open to any origin, to hand an image model as an image prompt or style reference), /{material}.txt (prompt starters with that image's address), /{material}.spw (the material as a line), /images.json (each image's hash).
+
+Classes: paper, textile, stone, wood, metal, glass, ceramic, pigment, polymer, organic, phenomenon

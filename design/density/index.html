@@ -1,39 +1,28 @@
+<spw-page
+    title="Spwashi • Density &amp; Measure"
+    description="Component density, spacing, and reading measure across Spwashi."
+    canonical="https://spwashi.com/design/density/"
+    og_title="Spwashi • Density &amp; Measure"
+    og_description="Component density, spacing, and reading measure across Spwashi."
+    breadcrumb_label="Density &amp; Measure"
+    header_current="Density &amp; Measure"
+    header_current_href="/design/density/"
+    header_indicator="website"
+    surface="website"
+    page_family="spec"
+    page_role="design-reference"
+    page_modes="reading inspect compare design"
+    wonder="projection orientation locality"
+    route_family="editorial design systems"
+    layout="reading"
+    features="operators navigator console themes field-guide inspectability promptability"
+    related_routes="/design/|/design/website/|/design/materials/|/design/slots/|/design/affordance/"
+    stylesheet_mode="scoped"
+></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#1a9999"/>
-    <meta name="apple-mobile-web-app-capable" content="yes"/>
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    <meta name="apple-mobile-web-app-title" content="Spwashi"/>
-    <title>Spwashi • Density & Measure</title>
-    <meta name="description" content="A design hub utility covering component density and spacing measures across the Spwashi site.">
-    
-    <link rel="canonical" href="https://spwashi.com/design/density/">
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Spwashi"/>
-    <meta property="og:title" content="Spwashi • Density & Measure"/>
-    <meta property="og:description" content="A design hub utility covering component density and spacing measures across the Spwashi site."/>
-    <meta property="og:url" content="https://spwashi.com/design/density/"/>
-    
-    <script type="application/ld+json" data-spw-generated="breadcrumbs">
-        {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spwashi.com/" },
-                { "@type": "ListItem", "position": 2, "name": "Design", "item": "https://spwashi.com/design/" },
-                { "@type": "ListItem", "position": 3, "name": "Density", "item": "https://spwashi.com/design/density/" }
-            ]
-        }
-    </script>
-<script type="module" src="/public/js/site.js"></script>
-
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any">
-    <link rel="apple-touch-icon" href="/public/images/apple-touch-icon.png">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="stylesheet" href="/public/css/style.css">
+    <spw-site-head></spw-site-head>
 </head>
 <body
     data-spw-surface="website"
@@ -47,7 +36,7 @@
     data-spw-page-seed="page_design_density"
     data-spw-page-role="design-reference"
     data-spw-layout="reading"
-    data-spw-related-routes="/design/|/design/website/|/design/materials/|/design/slots/|/design/affordance/">
+    data-spw-related-routes="/design/|/design/website/|/design/materials/|/design/slots/|/design/affordance/" data-spw-display-layer="reader">
 
     <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -60,41 +49,88 @@
 
     <main data-spw-kind="surface" data-spw-role="reference" id="main-content" tabindex="-1">
         <article>
-            <section class="site-frame site-hero" data-spw-role="orientation" data-spw-kind="frame">
-                <div class="frame-topline">
-                    <a class="frame-sigil" href="/design/">#>design</a>
-                    <div class="spec-strip">
+            <section class="spw-frame" id="density-measure" data-spw-role="orientation" data-spw-kind="frame" data-spw-attentional-weight="1.25" data-spw-semantic-expression="density[spec]{balance.measure}<lattice>" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+                <div class="frame-topline" data-spw-slot="header">
+                    <a class="frame-sigil" href="/design/" data-spw-operator="frame">#>design</a>
+                    <div class="spec-strip" data-spw-cluster="spec">
                         <span class="spec-pill">spacing model</span>
                         <span class="spec-pill">environmental response</span>
                     </div>
                 </div>
 
-                <p class="spec-kicker">Component Options / Spacing</p>
+                <p class="spec-kicker" data-spw-textual-role="kicker">Component Options / Spacing</p>
                 <h1>Density & Measure</h1>
 
-                <p class="site-lede">
+                <p id="design-density-lede" data-spw-textual-role="lede" data-spw-copy-unit="design.density.hook.lede" data-spw-semantic-expression="spacing[scales]{density.attributes}">
                     Spacing scales smoothly when driven by density attributes rather than hard-coded inline values.
                 </p>
-                <p class="frame-note" data-spw-module-evaluates="semantic-density">
+
+                <figure class="image-study" data-spw-slot="figure">
+                    <img src="/public/images/assets/illustrations/papergami-cognitive-display.webp" alt="Papergami cognitive layout study with calibrated metric ladders and proportional spaces." loading="lazy" decoding="async" width="512" height="512">
+                </figure>
+
+                <p data-spw-textual-role="note" data-spw-module-evaluates="semantic-density">
                     Research note (for interns + designers): "rich" / high-density often compelling in business/inspection/tool contexts (high information per inch, registers, settings lists). "minimal" + roomy more useful for experiential/relationship reading (breathing room, calm presence). Use data-spw-density + data-spw-locality + data-spw-physics-reason in your own components for granular, vocabulary-building architecture. See /design/ bench and .spw page_architecture_vocabulary.
                 </p>
 
-                <div class="frame-grid frame-grid--dense">
-                    <article class="frame-panel" data-spw-density="dense">
-                        <h3>Density: dense</h3>
+                <figure class="spw-svg-figure"
+                        data-spw-svg-host="density-ladder"
+                        data-spw-svg-kind="addressable-diagram"
+                        data-spw-svg-scale="narrow-wide"
+                        data-spw-svg-motion="static"
+                        data-spw-svg-pointer="field"
+                        data-spw-svg-persona="designer builder"
+                        data-spw-slot="figure"
+                        data-spw-operator="frame">
+                    <svg class="spw-svg-surface spw-svg-surface--density-ladder" viewBox="0 0 720 220" role="img" aria-labelledby="density-ladder-title density-ladder-desc">
+                        <title id="density-ladder-title">Three density tiers as padding, gap, and grid minimum</title>
+                        <desc id="density-ladder-desc">Three stacked card outlines labeled dense, soft, and roomy. Each shows its padding inset as a dashed inner rectangle and its gap as a bracket between two blocks. Dense has the thinnest inset and bracket; roomy the widest. Beside each, the tokens it sets: component pad, component gap, and grid minimum.</desc>
+                        <g font-family="var(--site-mono-font, 'JetBrains Mono', monospace)" font-size="12" fill="currentColor" stroke="currentColor">
+                            <g transform="translate(20 18)">
+                                <rect width="200" height="52" rx="8" fill="none" stroke-opacity=".8"/>
+                                <rect x="8" y="8" width="184" height="36" rx="5" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" fill-opacity=".1" stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-dasharray="3 3"/>
+                                <rect x="14" y="14" width="82" height="24" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
+                                <rect x="104" y="14" width="82" height="24" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
+                                <text x="216" y="22" stroke="none" font-weight="700">dense</text>
+                                <text x="216" y="42" stroke="none" fill-opacity=".72">pad ↓ gap ↓ grid-min ↓ · registers, chips, settings lists</text>
+                            </g>
+                            <g transform="translate(20 84)">
+                                <rect width="200" height="60" rx="8" fill="none" stroke-opacity=".8"/>
+                                <rect x="14" y="14" width="172" height="32" rx="5" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" fill-opacity=".1" stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-dasharray="3 3"/>
+                                <rect x="20" y="20" width="72" height="20" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
+                                <rect x="108" y="20" width="72" height="20" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
+                                <text x="216" y="26" stroke="none" font-weight="700">soft</text>
+                                <text x="216" y="46" stroke="none" fill-opacity=".72">the default cadence · prose and article blocks</text>
+                            </g>
+                            <g transform="translate(20 158)">
+                                <rect width="200" height="52" rx="8" fill="none" stroke-opacity=".8"/>
+                                <rect x="20" y="12" width="160" height="28" rx="5" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" fill-opacity=".1" stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-dasharray="3 3"/>
+                                <rect x="26" y="18" width="58" height="16" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
+                                <rect x="116" y="18" width="58" height="16" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
+                                <text x="216" y="22" stroke="none" font-weight="700">roomy</text>
+                                <text x="216" y="42" stroke="none" fill-opacity=".72">pad ↑ gap ↑ grid-min ↑ · heroes, orientation, a pause in the scroll</text>
+                            </g>
+                        </g>
+                    </svg>
+                    <figcaption>Dashed inset is <code>--component-pad</code>; the space between the two blocks is <code>--component-gap</code>. A tier sets both plus <code>--spw-grid-min-active</code>. On a live page the packing runtime resolves the active tier per frame from measured occupancy, so a panel takes its frame's tier rather than a hard-coded one; the base tier lives in <a href="/settings/#semantic-settings">Settings</a>.</figcaption>
+                </figure>
+
+                <div class="frame-grid frame-grid--dense" data-spw-slot="body">
+                    <article class="spw-panel" data-spw-density="dense">
+                        <h2 data-spw-textual-role="subhead">Density: dense</h2>
                         <p>High information per inch. Pads tightly and condenses line-height. Great for data registers, lists of settings, or tightly packed chips.</p>
                     </article>
-                    <article class="frame-panel" data-spw-density="soft">
-                        <h3>Density: soft</h3>
+                    <article class="spw-panel" data-spw-density="soft">
+                        <h2 data-spw-textual-role="subhead">Density: soft</h2>
                         <p>The default cadence. Provides comfortable breathing room for prose and general article blocks. Balances text measure against frame width.</p>
                     </article>
-                    <article class="frame-panel" data-spw-density="roomy">
-                        <h3>Density: roomy</h3>
+                    <article class="spw-panel" data-spw-density="roomy">
+                        <h2 data-spw-textual-role="subhead">Density: roomy</h2>
                         <p>Expansive bounds for hero blocks, orientation frames, and introductory material. Creates a moment of pause inside the scroll.</p>
                     </article>
-                    <article class="frame-panel" data-spw-reading="measure">
-                        <h3>Reading: measure</h3>
-                        <p>Caps the width to roughly 65ch (characters) for ideal reading of long-form prose, avoiding eye fatigue on wide screens.</p>
+                    <article class="spw-panel" data-spw-reading="measure">
+                        <h2 data-spw-textual-role="subhead">Reading: measure</h2>
+                        <p>Caps the width to roughly 68ch (characters) for ideal reading of long-form prose, avoiding eye fatigue on wide screens.</p>
                     </article>
                 </div>
             </section>

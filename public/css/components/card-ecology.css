@@ -23,7 +23,7 @@
    storytelling, gardening).
    ========================================================================== */
 
-:where(.frame-card, .frame-panel, .topic-reference-card, .spw-principle-card, .operator-card, .plan-card) {
+:where(.spw-card, .spw-panel, .frame-card, :is(.spw-panel, .frame-panel), .topic-reference-card, .spw-principle-card, .operator-card, .plan-card) {
   /* Base card rhythm tokens already provide defaults; spacing attrs make "absent vs present"
      intent explicit for research, inclusive dynamics, and component ecology experiments. */
 }
@@ -31,8 +31,8 @@
 /* Explicit spacing states for cards/panels. Supports "make spacing explicit when interactive
    or descriptively absent or truly null". Values align with catalogued data-spw-spacing. */
 :where([data-spw-spacing="interactive"]) {
-  --card-internal-gap: clamp(0.65rem, 1.4vw, 1.05rem);
-  --card-rhythm: clamp(0.72rem, 1.5vw, 1.1rem);
+  --card-internal-gap: clamp(0.65rem, 1.4cqi, 1.05rem);
+  --card-rhythm: clamp(0.72rem, 1.5cqi, 1.1rem);
   padding: var(--spw-component-pad, 0.85rem);
   /* Generous for touch, combinatoric selection, skimming modes, badge tunability play. */
 }
@@ -51,7 +51,7 @@
      Use with data-spw-charge="0" or data-spw-card-state="compact" for full traversability. */
 }
 :where([data-spw-spacing="explicit"]) {
-  --card-internal-gap: clamp(0.55rem, 1.1vw, 0.9rem);
+  --card-internal-gap: clamp(0.55rem, 1.1cqi, 0.9rem);
   /* When the space itself is the described/interactive thing (e.g. layout experiments, prefix/postfix
      distinction visible as breathing room between sigil and concept label). */
 }
@@ -59,22 +59,22 @@
 /* Charge / discharge generalizable + steps for state traversability and ease of variability.
    Different "ease" via physics-reason or data-spw-variability on ancestor; steps 0-3+ let
    accuracy players count precise quanta while fantasy players feel the "speech bubble" swell. */
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-charge="0"],
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-charge=""] {
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-charge="0"],
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-charge=""] {
   /* discharged / null / resting */
   opacity: 0.92;
   filter: saturate(0.85);
 }
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-charge="1"] {
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-charge="1"] {
   border-color: color-mix(in srgb, var(--active-op-color, var(--component-accent)) 22%, transparent);
 }
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-charge="2"] {
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-charge="2"] {
   transform: translateY(-0.5px);
   box-shadow: var(--component-shadow-active);
 }
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-charge="3"],
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-charge="full"],
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-charge="artifact"] {
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-charge="3"],
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-charge="full"],
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-charge="artifact"] {
   /* charged / active / artifact relationship state (component as "artifact" in cauldron sense) */
   border-color: color-mix(in srgb, var(--active-op-color, var(--component-accent)) 48%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--component-accent)) 25%, transparent);
@@ -82,25 +82,25 @@
 
 /* Machinability / component state: how easily the card yields to tuning, selection, activation.
    High = loose, playful, combinatoric; low = deliberate, precise physics. */
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-machinability="high"],
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-state-contract*="machin"] {
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-machinability="high"],
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-state-contract*="machin"] {
   cursor: pointer;
   transition-duration: var(--component-transition-fast);
 }
-:where(.frame-card, .frame-panel, .operator-card)[data-spw-machinability="low"] {
+:where(.frame-card, :is(.spw-panel, .frame-panel), .operator-card)[data-spw-machinability="low"] {
   transition-duration: var(--component-transition-deliberate);
   /* slower, weightier for "real physics" or fantasy mass feel */
 }
-:where(.frame-card, .frame-panel)[data-spw-card-state="skim"] {
+:where(.frame-card, :is(.spw-panel, .frame-panel))[data-spw-card-state="skim"] {
   --card-secondary-opacity: 0.6;
   filter: saturate(0.7);
 }
-:where(.frame-card, .frame-panel)[data-spw-card-state="select"],
-:where(.frame-card, .frame-panel)[data-spw-selection="active"] {
+:where(.frame-card, :is(.spw-panel, .frame-panel))[data-spw-card-state="select"],
+:where(.frame-card, :is(.spw-panel, .frame-panel))[data-spw-selection="active"] {
   outline: 1px dashed color-mix(in srgb, var(--active-op-color, var(--component-accent)) 40%, transparent);
   outline-offset: 2px;
 }
-:where(.frame-card, .frame-panel)[data-spw-card-state="activate"] {
+:where(.frame-card, :is(.spw-panel, .frame-panel))[data-spw-card-state="activate"] {
   box-shadow: var(--component-shadow-active);
   border-color: color-mix(in srgb, var(--active-op-color, var(--component-accent)) 55%, transparent);
 }
@@ -114,8 +114,7 @@
   /* Hubs: more exploratory, combinatoric, layout sampling, collect-to-cauldron invitations. */
 }
 :where([data-spw-region="path"],
-       [data-spw-region-role="path-node"],
-       [data-spw-region-role="path"]) {
+       [data-spw-region-role="path-node"]) {
   /* Path nodes: grounded, stateful, traversable charge/cauldron, deeper notes. */
 }
 
@@ -138,9 +137,9 @@
   /* Shaded embedded: not page primary actions, but controls of the local surface (like paint mixing nook). */
 }
 :where(.spw-nook > button,
-       .spw-nook > .operator-chip,
+       .spw-nook > .spw-chip,
        [data-spw-region-role="nook"] > button,
-       [data-spw-region-role="nook"] > .operator-chip) {
+       [data-spw-region-role="nook"] > .spw-chip) {
   font-size: 0.76rem;
   padding: 0.12rem 0.42rem;
   min-height: 1.7rem;
@@ -216,11 +215,11 @@
    or "activated" glow for topical composition awareness + site layout (hubs vs paths). Ties to state traversability,
    charge/discharge general, modes (skim/activate), semantic density. */
 :where(ul, ol, .frame-operators, .topic-list, section[data-spw-kind="frame"])[data-spw-selection="active"],
-:where(li, .operator-chip, .frame-card)[data-spw-charge="full"] {
+:where(li, .spw-chip, .frame-card)[data-spw-charge="full"] {
   /* discharged or activated state visual */
   transition: filter 200ms, opacity 200ms;
 }
-:where(li, .operator-chip, .frame-card)[data-spw-gesture="discharged"],
+:where(li, .spw-chip, .frame-card)[data-spw-gesture="discharged"],
 :where(ul, section)[data-spw-charge="0"] {
   opacity: 0.7;
   filter: saturate(0.6);

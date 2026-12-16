@@ -1,0 +1,151 @@
+# Page Frame And Sizing Tokens
+#
+# Canonical theory for page column (frame) vs prose line length (measure)
+# vs spacing quantum (rhythm). Spent by shell/layout.css, tokens/core.css,
+# tokens/dimensions.css, systems/layout-postures.css, and settings tuners.
+
+#>page_frame_sizing
+#:convention #!layout #!tokens #!css
+#:layer #!pragmatics
+#:operation #!align
+#:fixity #!stable
+
+@css_layout: ~"../../public/css/shell/layout.css"
+@css_core: ~"../../public/css/tokens/core.css"
+@css_dimensions: ~"../../public/css/tokens/dimensions.css"
+@css_postures: ~"../../public/css/systems/layout-postures.css"
+@settings_profiles: ~"../../public/js/kernel/site-settings-profiles.js"
+@hypermedia_2d: ~"./hypermedia-2d.spw"
+@dimension_vocabulary: ~"./dimension-vocabulary.spw"
+@component_packing: ~"./component-packing.spw"
+@component_taxonomy: ~"./component-taxonomy.spw"
+@menu_field: ~"../surfaces/menu-field.spw"
+@anatomy_device: ~"../audits/component-anatomy-device-packing-2026-07.spw"
+@home_css: ~"../../public/css/routes/surfaces/home.css"
+@astra_design: ~"../caches/astra-design-direction-2026-09.spw"
+@shell_disclosure: ~"../../public/js/runtime/shell/shell-disclosure.js"
+
+^"unit_ladders"{
+  rhythm: .{
+    unit = `rem (derived)`
+    tokens = #[`--space-*`, `--spw-rhythm-unit`, `--page-gutter`, gaps, pads][reg=set]
+    spend = `spacing between things — never page max-width`
+  }
+  measure: .{
+    unit = `ch`
+    tokens = #[`--measure-*`, `--spw-layout-measure`, `--shell-reading-measure`, `--spw-real-estate-inline`][reg=set]
+    spend = `prose and reading max-inline-size inside a frame`
+  }
+  frame: .{
+    unit = `rem (or % of body content box)`
+    tokens = #[`--page-width-*`, `--spw-shell-frame-cap`, `--spw-layout-frame-max`, `--spw-shell-frame-max`, `--spw-main-width`, `--spw-real-estate-frame`][reg=set]
+    spend = `main/footer column max-width — not line length`
+  }
+  rule = `Do not assign rem page-width to real-estate-inline or ch measure to shell-frame-max.`
+}
+
+^"outside_in"{
+  1_body = `env(safe-area-*) only — device edge`
+  2_gutter = `--page-gutter-inline on header / main / footer — shared content edge`
+  3_frame_cap = `--spw-shell-frame-cap from data-spw-layout (route)`
+  4_frame_tuner = `--spw-layout-frame-max from layoutTuner settings`
+  5_frame_spent = `--spw-shell-frame-max = min(cap, tuner-or-100%, 100%); re-resolve on body with --spw-main-width. Tuner may tighten. Do not fall back to --page-width or atlas never spends.`
+  6_measure = `--spw-layout-measure / --shell-reading-measure for prose (ch)`
+  7_no_double_gutter = `never max-width: 100vw - 2*gutter when padding already owns gutter`
+}
+
+^"owners"{
+  route_layout = `body[data-spw-layout] sets --spw-shell-frame-cap`
+  settings_tuner = `layoutTuner profile writes --spw-layout-measure + --spw-layout-frame-max`
+  shell = `layout.css spends --spw-shell-frame-max on main; footer uses same frame max. Region desks may change main's display, but must preserve --spw-main-width and centered margins.`
+  postures = `layout-postures.css biases measure/grid; does not reassign rem to prose inline`
+  dimensions = `real-estate-frame ↔ frame; real-estate-inline ↔ measure; block/section ↔ vertical gaps`
+}
+
+^"canonical_page_widths"{
+  reading = `56rem`
+  newspaper = `68rem`
+  default = `72rem (--page-width)`
+  wide = `84rem`
+  atlas = `104rem`
+  note = `Fallbacks in JS/CSS must match these tokens exactly — no 68rem-for-reading or 96rem-for-atlas drift.`
+}
+
+^"device_reasons"{
+  claim: "Introspection and variant selection exist so each device can name why the page relates to itself — not so a column can shrink. Newspaper is the stem; the device is a [variant]."
+  refuse: "Do not blend pocket, fold, and broadsheet into one fluid scale. Mid mush is not a fourth reason."
+  dual_read: "CSS media queries spend the reason on first paint. html[data-spw-layout-reason] is an inspect receipt written by contextual-ui, not the source of the grid."
+  seats: .{
+    pocket = `[pocket] — one column because one hand and one attention. Relates to the grasp. compact|narrow. Tall aspect (≤3:4) prioritizes vertical step spines and thumb-zone actions.`
+    fold = `[fold] — two facing seats. Headline faces figure; leftover frames sit as a spread inside a cluster desk. mid. Aspects 3:4 to 4:3 (iPad and 1:1). Do not two-column main.`
+    shallow_landscape = `[landscape] — compact vertical clearance (≤34rem height). Streamlines regional padding and gaps.`
+    broadsheet = `[broadsheet] — modules share a row so they can be compared. regular|wide. Frame may spend wide so two measures fit.`
+    atlas = `[atlas] — spatial panorama (≥21:9). Generous framing and canvas anchor lines without measure elongation.`
+  }[reg=facet]
+  alignment: "A component packs by its own inline size (`data-spw-pack-local`). A region sits by the device reason and aspect ratio. Do not ask a card to restyle because the viewport changed if its container did not."
+  islands: "A floating island that is not seated in a named region is ungrounded `~`. Reader layer keeps inspect islands off; they are not a layout reason."
+}
+
+# Harvestable. Inquiry, not a backlog. `npm run wonder -- --surface page-frame`
+
+#>wonder_page_frame_component_device
+?["When a component sits in a newspaper fold, is its variant the device reason or its own inline-size?"]{
+  #:depth #!computational ~#lens(constraint)
+  ~#with: @component_packing
+  ~#hypothesis: "two altitudes already exist. The page/region sits by pocket|fold|broadsheet so the newspaper stem can name why it relates to the device. A component (frame, card, pack-local host) packs from its own inline-size. Three copies of a card per device are a fourth reason in disguise — mid mush."
+  ~#tension: "device-specific variants sound like a component matrix. the live miss is the opposite mix: home entry-spine h1 keys a 32rem viewport query in @home_css while .spw-frame is already container: spw-frame / inline-size. at fold the viewport is wider and the prose box may be narrower. f228f05f fixed that shape on settings by asking the container."
+  !probe{ "capture home-opening at fold (the band Gemini skipped). measure .spw-frame inline-size against the viewport. if they disagree and the heading query keys the viewport, the component restyled because the device changed while its container did not. compare the working-view hook on the same page, which already opted into data-spw-pack-local." }
+  $%[device.reason, component.packLocal, container.inline, viewport.fold]
+}
+
+#>wonder_page_frame_chrome_composition
+?["Do hamburger menus and composition gradients belong on the component, or on shell disclosure and named packing bands?"]{
+  #:depth #!computational ~#lens(comparison)
+  ~#with: @menu_field
+  ~#hypothesis: "hamburger is chrome: data-spw-menu-mode inline|toggle from @shell_disclosure, with hysteresis so it does not flicker. it is never pack-local — that restyle was the measured 'nav changes as the page loads.' composition is named bands (stack|split|feature, pocket|fold|broadsheet), not a continuous gradient. a gradient is mid mush, the fourth reason device_reasons already refuses."
+  ~#tension: "a hamburger looks like a pocket variant of the nav; a packing morph looks like a gradient of one card. both tempt a per-device component copy. @anatomy_device already split the axes: shell-width owns chrome, box-width owns packing, input-capability owns hit-size. mixing them is how fold crushes prose and how a drawer-only gesture family gets born."
+  !probe{ "grep data-spw-pack-local on .site-header — expect 0. at compact/narrow, confirm menu-mode=toggle without a second nav markup. on a pack-local card, confirm stack|split|feature steps at container rem, not vw interpolation. if a linear-gradient or clamp() is doing the layout personality, it is a gradient pretending to be a variant." }
+  $%[chrome.menuMode, pack.layoutBand, device.reason, gradient.refused]
+}
+
+^"selection"{
+  layout_tuner = `settings layoutTuner → data-spw-layout-tuner + data-spw-layout via resolveLayoutFromTuner (newspaper stays newspaper)`
+  layout_pulse = `data-spw-layout-selection-pulse for --spw-layout-selection-duration while measure/frame re-resolve`
+  variant = `spw:variant-selected + data-spw-variant-selection-pulse raise --spw-variant-selection-weight`
+  measure_spend = `region read / prose max-inline-size = measure * posture measure-bias (ch)`
+  frame_spend = `main max-inline-size = shell-frame-max (rem)`
+}
+
+^"search_geometry"{
+  index = `public/data/site-search-index.json — nest, kind, sigil, geometry, motion, brace per route`
+  facets = #[`all`, `nest`, `operators`, `places`, `labs`][reg=set]
+  motions = #[`pair`, `anchor`, `collapse`, `lift`, `tether`, `seal`, `discharge`][reg=set]
+  living = `data-spw-motion + data-spw-geometry on .spw-living-term; collectible via cauldron-candidate`
+  brace_physics = `operator-balance-physics.spw resolution moves; soft CSS in effects/living-motions.css`
+  demo = `/design/experiments/balance/`
+}
+
+^"timing"{
+  pulse_duration = `--spw-microinteraction-pulse-duration (settings interactionTuner)`
+  pulse_intensity = `--spw-microinteraction-pulse-intensity`
+  layout_selection_duration = `--spw-layout-selection-duration → aliases pulse duration`
+  variant_selection_duration = `--spw-variant-selection-duration → aliases pulse duration`
+  phase_ladder = `idle → approach → prime → charge → inspect → discover → settle; layout selection → approach; variant → prime`
+  @interaction_microstates = ~"./interaction-microstates.spw"
+}
+
+^"do_not"{
+  rules = #[
+    `Use 100vw for main frame when body already has safe-area padding`,
+    `Subtract page-gutter from max-width while also padding-inline: gutter`,
+    `Set --spw-real-estate-inline to a page-width rem (breaks typography ch math)`,
+    `Map layoutTuner newspaper → layout wide (loses page-width-newspaper)`,
+    `Invent route-local main max-width in px without going through --spw-main-width / frame-cap`,
+    `Let a region desk replace main's shell cap with max-inline-size: 100%`,
+    `Hardcode 220ms for micro pulses when --spw-microinteraction-pulse-duration exists`,
+  ][reg=set]
+}
+
+next_action: .{
+  step = `When changing layout width, edit frame-cap or layoutTuner profile — not prose measure tokens.`
+}

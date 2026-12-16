@@ -4,17 +4,31 @@
  *
  * Usage:
  *   node scripts/maintain-plan-directory-indexes.mjs --check
+ *   node scripts/maintain-plan-directory-indexes.mjs --check --receipt plan-receipt.json
  *   node scripts/maintain-plan-directory-indexes.mjs --force-generated
+ *   node scripts/maintain-plan-directory-indexes.mjs --only <slug> [--check]
  *
  * Reviewed plan trees are authored surfaces. The default write path refuses to
  * replace file-local review decisions; --force-generated is intentionally
  * destructive and exists only for an explicit, human-reviewed rebuild.
+ *
+ * --only <slug> onboards exactly one new plan directory (matched by its
+ * relative path or basename under .agents/plans/) without touching the rest
+ * of the reviewed tree: it writes that directory's index.spw only if the
+ * file does not already exist, and never rewrites an existing index.spw, a
+ * named .spw file, wip.spw, or the root plans/index.spw. A directory whose
+ * index.spw already exists must go through review + --force-generated like
+ * everything else. Root-index wiring for the new plan still waits on that
+ * next reviewed rebuild.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PLAN_REFINEMENTS } from './plan-refinements-data.mjs';
+import { extractPlanGoal } from './lib/plan-index-goal.mjs';
+import { problemsInPlanFiles } from './lib/plan-file-problems.mjs';
+import { isGitIgnored } from './lib/git-ignored.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -22,6 +36,16 @@ const PLANS_ROOT = path.join(REPO_ROOT, '.agents', 'plans');
 const PLANS_INDEX = path.join(PLANS_ROOT, 'index.spw');
 const CHECK = process.argv.includes('--check');
 const FORCE_GENERATED = process.argv.includes('--force-generated');
+const ONLY = (() => {
+  const flagIndex = process.argv.indexOf('--only');
+  return flagIndex === -1 ? null : process.argv[flagIndex + 1] || null;
+})();
+const RECEIPT = (() => {
+  const inline = process.argv.find((arg) => arg.startsWith('--receipt='));
+  if (inline) return inline.slice('--receipt='.length);
+  const flagIndex = process.argv.indexOf('--receipt');
+  return flagIndex === -1 ? null : process.argv[flagIndex + 1] || null;
+})();
 const REVIEW_MARKER = /^# Review \d{4}-\d{2}-\d{2} — /;
 
 const ARTIFACT_NAMES = new Set(['PLAN.md', 'FIX.md', 'wip.spw', 'index.spw']);
@@ -39,7 +63,7 @@ const CONTRACT_RAILS = new Set([
   'semantic-capacity',
   'plan-wip-index-conventions',
   'component-region-personality',
-  'spw-language-v04',
+  'spw-inquiry-loop',
   'module-export-uniformity',
   'language-reclustering',
   'relational-attention-media',
@@ -117,14 +141,13 @@ const BUCKETS = {
     'discovery-powerups',
     'plan-wip-index-conventions',
     'component-region-personality',
-    'spw-language-v04',
+    'spw-inquiry-loop',
     'module-export-uniformity',
     'language-reclustering',
     'spw-metaphysical-language',
     'homonym-renaming',
   ]),
   css_layout_interaction: new Set([
-    'css-maintainability-refactor',
     'css-state-legibility',
     'component-box-model-responsive-audit',
     'card-grid-density-audit',
@@ -154,15 +177,12 @@ const BUCKETS = {
     'typescript-integration',
     'runtime-settings',
     'runtime-route-css-regressions',
-    'curricularize-codebase-typescript',
-    'javascript-standalone-utility',
   ]),
   media_image_sensory: new Set([
     'style-image-cohesion',
     'midjourney-design-concepts',
     'relational-attention-media',
     'site-color-tuning',
-    'theme-palette-marketability',
     'image-metaphysics-aesthetic-pass',
     'image-visit-metaphysics',
     'mobile-image-effects',
@@ -254,7 +274,8 @@ function readText(filePath) {
 
 function listPlanSpwFiles(dir = PLANS_ROOT) {
   const files = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
     const absPath = path.join(dir, entry.name);
     if (entry.isDirectory()) files.push(...listPlanSpwFiles(absPath));
     else if (entry.isFile() && entry.name.endsWith('.spw')) files.push(absPath);
@@ -262,18 +283,62 @@ function listPlanSpwFiles(dir = PLANS_ROOT) {
   return files;
 }
 
+function planEntries(files) {
+  return files.map((filePath) => ({
+    path: path.relative(REPO_ROOT, filePath).split(path.sep).join('/'),
+    text: readText(filePath),
+  }));
+}
+
+function writePlanReceipt(problems) {
+  if (!RECEIPT) return;
+  const failures = problems.slice(0, 20).map((problem) => ({
+    where: problem.where,
+    reason: problem.reason,
+    detail: problem.detail,
+  }));
+  fs.mkdirSync(path.dirname(path.resolve(RECEIPT)), { recursive: true });
+  fs.writeFileSync(RECEIPT, `${JSON.stringify({
+    schema: 'plan-receipt.v0',
+    ok: problems.length === 0,
+    failures,
+    truncated: problems.length > 20,
+  }, null, 2)}\n`);
+}
+
 function guardReviewedPlanTree() {
   const files = listPlanSpwFiles();
   const reviewed = files.filter((filePath) => REVIEW_MARKER.test(readText(filePath)));
   if (!reviewed.length) return false;
 
-  const unreviewed = files.filter((filePath) => !REVIEW_MARKER.test(readText(filePath)));
+  const problems = problemsInPlanFiles(planEntries(files), {
+    treeReviewed: true,
+    // A gitignored target (the generated catalog, raw renders, local runtime
+    // state) is real on a machine that built and absent in a fresh checkout.
+    exists: (rel) => fs.existsSync(path.join(REPO_ROOT, rel)) || isGitIgnored(rel, { cwd: REPO_ROOT }),
+  });
   if (CHECK) {
+    const unreviewed = problems.filter((problem) => problem.reason === 'unreviewed');
+    const missing = problems.filter((problem) => problem.reason === 'missing-target');
+    writePlanReceipt(problems);
     if (unreviewed.length) {
       console.error(`Reviewed plan tree is incomplete: ${unreviewed.length} .spw file(s) lack a first-line review decision.`);
-      process.exit(1);
+      // Line 1 is where the review line belongs, so an editor can open it there.
+      for (const problem of unreviewed) {
+        console.error(`- ${problem.where}:1 -> ${problem.detail}`);
+      }
     }
-    console.log(`Reviewed plan .spw artifacts OK (${reviewed.length} authored decisions; generation skipped).`);
+    if (missing.length) {
+      console.error(`Reviewed plan index references are broken: ${missing.length} local target(s) are missing.`);
+      for (const problem of missing) {
+        console.error(`- ${problem.where} -> ${problem.detail}`);
+      }
+    }
+    if (problems.length) process.exit(1);
+
+    console.log(
+      `Reviewed plan .spw artifacts OK (${reviewed.length} authored decisions; local index refs resolved; generation skipped).`,
+    );
     return true;
   }
 
@@ -515,20 +580,10 @@ function parsePlanArtifact(absDir, slug, files, relDir = '') {
   const titleMatch = source.match(/^#\s+(?:Plan|Fix):\s*(.+)$/im) || source.match(/^#\s+(.+)$/m);
   const title = titleMatch ? titleMatch[1].trim() : slug;
 
-  let goal = '';
-  if (kind === 'fix') {
-    const planned = sectionText(source, 'Planned Fix');
-    const diagnosis = sectionText(source, 'Diagnosis');
-    goal =
-      bulletLines(planned, 1)[0] ||
-      firstParagraph(planned) ||
-      firstParagraph(diagnosis) ||
-      bulletLines(sectionText(source, 'Failures'), 1)[0] ||
-      firstParagraph(source);
-  } else {
-    goal = sectionText(source, 'Public Goal') || sectionText(source, 'Goal') || firstParagraph(source);
-  }
-  goal = goal.replace(/\s+/g, ' ').trim().replace(/^[-*]\s+/, '');
+  const goal = extractPlanGoal(source, {
+    kind,
+    override: PLAN_REFINEMENTS[slug]?.goal || '',
+  });
 
   const scopeSection = sectionText(source, 'Scope');
   const scopeIn = bulletLines(scopeSection.split(/out of scope/i)[0] || scopeSection, 4);
@@ -601,7 +656,11 @@ function artifactShape(files) {
 
 function buildOwnerClaim(meta, relDir) {
   const claimId = `plan-${slugToAnchor(meta.slug)}-001`;
-  const implRef = meta.refs[0] ? relUp(relDir, meta.refs[0]) : './PLAN.md';
+  const implRef = meta.refs[0]
+    ? relUp(relDir, meta.refs[0])
+    : meta.hasPlan
+      ? './PLAN.md'
+      : './FIX.md';
   const probeRef = meta.validation[0] || `rg '${meta.slug}' .agents/plans/${meta.slug}`;
   const falsification = meta.kind === 'fix'
     ? `The listed failure mode returns after the planned fix lands.`
@@ -719,9 +778,7 @@ function buildIndexContent(slug, relDir, files, meta) {
       : related;
     const relatedPath = path.join(PLANS_ROOT, relatedRel, 'index.spw');
     if (!fs.existsSync(relatedPath)) continue;
-    const relPath = relDir.includes('/')
-      ? `../${related}/index.spw`
-      : `./${related}/index.spw`;
+    const relPath = `../${related}/index.spw`;
     lines.push(`@${key}: ~"${relPath}"`);
     dispatch.push(` ${key} = @${key}`);
   }
@@ -1051,7 +1108,58 @@ function buildPlansRootIndex(planEntries) {
   return `${lines.join('\n')}\n`;
 }
 
+/**
+ * Onboard exactly one new plan directory without a --force-generated rebuild
+ * of the reviewed tree. Safe by construction: it can only ever create a file
+ * that does not exist yet. It never rewrites an existing index.spw, a named
+ * .spw file, wip.spw, or the root plans/index.spw — those still need review
+ * plus a normal --force-generated pass, same as everything else.
+ */
+function runOnlyMode(only) {
+  const planDirs = listPlanDirectories(PLANS_ROOT).sort();
+  const matches = planDirs.filter((dir) => dir === only || path.basename(dir) === only);
+
+  if (matches.length > 1) {
+    console.error(`--only ${only}: matched more than one directory (${matches.join(', ')}). Pass the full relative path to disambiguate.`);
+    process.exit(1);
+  }
+
+  const relDir = matches[0];
+  if (!relDir) {
+    console.error(`--only ${only}: no plan directory matched under .agents/plans (looked for a PLAN.md, FIX.md, or named .spw file).`);
+    process.exit(1);
+  }
+
+  const absDir = path.join(PLANS_ROOT, relDir);
+  const files = fs.readdirSync(absDir);
+  const indexPath = path.join(absDir, 'index.spw');
+
+  if (files.includes('index.spw')) {
+    console.error(
+      `--only ${relDir}: index.spw already exists. --only never overwrites an existing file — ` +
+        'edit it directly, or run a reviewed --force-generated rebuild if it needs regenerating.',
+    );
+    process.exit(1);
+  }
+
+  const slug = path.basename(relDir);
+  const meta = parsePlanArtifact(absDir, slug, files, relDir);
+  const content = buildIndexContent(slug, relDir, files, meta);
+
+  if (CHECK) {
+    console.error(`--only ${relDir}: index.spw missing (would create; --check makes no changes).`);
+    process.exit(1);
+  }
+
+  fs.writeFileSync(indexPath, content.endsWith('\n') ? content : `${content}\n`);
+  console.log(
+    `Created ${path.relative(REPO_ROOT, indexPath)}. ` +
+      'The root plans/index.spw was not touched — wire this plan into it on the next reviewed --force-generated pass.',
+  );
+}
+
 function main() {
+  if (ONLY) return runOnlyMode(ONLY);
   if (guardReviewedPlanTree()) return;
 
   const planDirs = listPlanDirectories(PLANS_ROOT).sort();
@@ -1112,6 +1220,10 @@ function main() {
   }
 
   if (CHECK) {
+    const problems = checkedMismatch
+      ? [{ where: 'plans', reason: 'generated-drift', detail: `${checkedMismatch} file(s)` }]
+      : [];
+    writePlanReceipt(problems);
     if (checkedMismatch) {
       console.error(`Plan .spw drift: ${checkedMismatch} file(s) need refresh.`);
       process.exit(1);
@@ -1123,4 +1235,6 @@ function main() {
   console.log(`Updated ${changed} plan .spw file(s) across ${planDirs.length} directories + root index.`);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

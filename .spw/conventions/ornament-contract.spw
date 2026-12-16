@@ -7,14 +7,17 @@
 #>spw_ornament_contract
 #:model #!ornament
 #:layer #!pragmatics
+#:operation #!contract
+#:fixity #!tending
 
 @attention_field: ~"./attention-field.spw"
 @page_model: ~"../surfaces/page-model.spw"
 @site_semantics: ~"./site-semantics.spw"
 @style_development: ~"./style-development.spw"
 @wonder_doctrine: ~"../philosophy/wonder-doctrine.spw"
-@wonder_memory_runtime: ~"../../public/js/interface/wonder-memory.js"
-@accent_palette_runtime: ~"../../public/js/interface/accent-palette.js"
+@wonder_architecture: ~"./wonder-architecture.spw"
+@wonder_memory_runtime: ~"../../public/js/runtime/memory/wonder-memory.js"
+@accent_palette_runtime: ~"../../public/js/semantic/accent-palette.js"
 @settings_runtime: ~"../../public/js/kernel/site-settings.js"
 @runtime_audit_seams: ~"../reviews/runtime-audit/seams.spw"
 @runtime_audit_settings: ~"../reviews/runtime-audit/settings-state.spw"
@@ -23,9 +26,20 @@
 @circuit_components: ~"./circuit-components.spw"
 
 thesis: .{
- claim = `An ornament is the visual projection layer of the attentional field. It renders semantic state + field state (resonance, collection, deviation, wonder trail) into inspectable, tunable visuals.`
+ claim = `An ornament is the visual projection layer of the attentional field. It renders semantic state + field state (resonance, collection, deviation, wonder trail) into inspectable, tunable visuals. This is the ornament altitude of @wonder_architecture — not a new wonder family.`
  naive_shape = `The current guide badge reads: I am an operator — here is my name. It does not show whether that operator is warm in the current field, explicitly collected, or deviating from default state.`
  updated_shape = `A badge (or any ornament) should read: I am an operator. My current field state is warm, resonant, collected, or default. My contribution to the attentional field is this token set. Ornament is the canonical visualization layer, not decoration.`
+}[reg=facet]
+
+cauldron_payload_clusters: .{
+  definition = `Partial groupings of gathered fragments that share an operator, region, liminality, or provenance route. Ornament cluster is the display; the payload attrs already on the ingredients are the concept.`
+  state_source = `clusterIngredients() in public/js/semantic/cauldron/storage.js — a reading of stored payloads, not a new family.`
+  visual_range = `.spw-ornament-cluster + .spw-ornament-kicker; operator clusters inherit operator accent; liminality clusters reuse the landmark seam colors (entry frame, threshold object, middle probe, return/exit ref).`
+  density = `data-spw-ornament-density medium at 2–3, high at 4+`
+  sibling_resonance = `data-spw-sibling-resonance=true on clustered groups only`
+  note = `Unclustered fragments remain a flat list. Ornament does not invent the grouping axis.`
+  issue_hint = `Route-clustered gatherings and same-page kin may label as this issue / this page in the kicker. That is a reading of provenance, not a new family. Seasonal collectibles stay imagined in copy until a later store earns them.`
+  setting_rails = `Mode-switch remains the lens. Compact .spw-ornament-rail hosts data-site-setting-set and data-preset chips as anatomy so climate, enhancement, and explore posture photograph inside the frame. No new family.`
 }[reg=facet]
 
 ornament_classes: .{
@@ -123,6 +137,18 @@ ornament_classes: .{
   visual_range = `Faint accent on visited or resonant links, stronger when recent.`
   note = `The wonder trail is session-scoped navigation memory, not explicit collection.`
  }[reg=facet]
+}[reg=facet]
+
+^"authored_marks"{
+  operation = "align"
+  fixity = "tending"
+  map = `/design/ornaments/ — each specimen has a fragment id; landing on one is the demo.`
+  role_rule = `Corners hold reference specimens, braces hold language, rules pace reading. One key, taught once on the map; a route earns variety by role, not by a new mark per page.`
+  rule = `hr[data-spw-ornament="rule"] — reads field state (resonance, landing). Keeps the reset's hr box so idle arrival moves nothing.`
+  corner = `.spw-ornament-corner — reads attention light and landing.`
+  brace = `.spw-ornament-brace — reads authored semantic state: only inside a frame that already says data-spw-form="brace". Spw { } drawn as one stretched SVG mask with a non-scaling stroke.`
+  landing = `:target on a frame, panel, or card sets --ornament-landing (navigation state, not a new family). One inset outline lifts and resettles; marks inside run full.`
+  ink = `Marks and hosts re-read --active-op-color locally; --ornament-accent is substituted on :root and cannot carry a route's own ink.`
 }[reg=facet]
 
 ^"distinct_marks_prime"{

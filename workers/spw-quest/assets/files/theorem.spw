@@ -1,0 +1,15 @@
+#>stokes_and_states
+#:study #!mathematics #!physics
+@numbers: ~"./numbers.spw"
+@calibration: ~"./calibration.spw"
+
+duality = {d_omega} ~ <boundary>{omega}
+hilbert = <hilbert>(unitary){ [ket] ~> [bra] }
+protocol = {prepare} ~> {evolve[t]} ~> {measure}
+chart = (manifold)integral[smooth]{d_omega}<boundary>
+
+?["When does a volume integral reduce to its boundary alone?"]{
+  ~#expect: `when the integrand is an exact differential d_omega on an orientable manifold`
+  !probe{ "check Stokes on an upper hemisphere and compare against the equator circle" }
+  $%[reduces.to_boundary, boundary.empty, orientation.flips]
+}

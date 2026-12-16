@@ -138,6 +138,69 @@
   initial-value: 0;
 }
 
+/* Hydration-arc presence (lex → semantic → pragmatic). Alias of --spw-lifecycle-presence. */
+@property --spw-lifecycle-presence {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.42;
+}
+
+/* Interaction-phase loudness. One room with --spw-field-intensity; climate multiplies via --spw-enhancement-factor. */
+@property --spw-interaction-phase-weight {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Continuous Gradient of Tangibility: 0.0 (radiant plasma / unconstrained field) -> 1.0 (invariant dense substrate) */
+@property --spw-tangibility {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+/* Viscous relaxation time & morphogenetic damping */
+@property --spw-viscosity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.3;
+}
+
+/* Phase order parameter / structural coherence: 0 (disordered) -> 1 (crystalline symmetry) */
+@property --spw-coherence {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+/* Local operator/theme pigment intensity. Authored on data-spw-accent-strength. */
+@property --spw-accent-strength {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Edge membrane tension across frame boundaries: 0 (relaxed) -> 1 (taut membrane) */
+@property --spw-edge-tension {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Regional lighting bias / field illumination */
+@property --spw-regional-lighting-bias {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Cauldron phase condensate perceptual tint */
+@property --spw-spell-perceptual-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
 /* Distribution entropy across a page or surface */
 @property --spw-field-entropy {
   syntax: "<number>";
@@ -168,34 +231,43 @@
    properties above so ornament.css and effects can remain decoupled from
    the full field model implementation.
 
-   Ornament should prefer these over inventing parallel --ornament-* state
-   variables where possible.
+   These inherited measures are producer inputs, not aliases that each mark
+   should redeclare. Zero means this channel contributes no signal. Rendering
+   may combine independent inputs; zero in one channel does not mute another.
+   Keep collection, deviation and trail distinct from transient resonance.
+   The number registration checks type, not a 0–1 range; clamp at bounded
+   paint consumers rather than changing the meaning of the stored measure.
    ========================================================================== */
 
+/* Transient field strength: context/media/runtime input to ornament opacity. */
 @property --ornament-field-intensity {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 
+/* Collection signal; inheritable vocabulary, not a claim of a painted mark. */
 @property --ornament-collection-mark {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 
+/* Departure from a default; distinct from hover or field strength. */
 @property --ornament-deviation-visibility {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 
+/* Memory residue; a separate channel from present attention. */
 @property --ornament-wonder-trail {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 
+/* Inherited ornament resonance; --spw-resonance above stays element-local. */
 @property --ornament-resonance {
   syntax: "<number>";
   inherits: true;
@@ -229,12 +301,6 @@
 }
 
 @property --spw-architecture-reward {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@property --spw-conceptual-nuance {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
@@ -289,6 +355,58 @@
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
+}
+
+/* Reading groove typographic focus & shift tokens */
+@property --spw-reading-rest-opacity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.86;
+}
+
+@property --spw-reading-near-opacity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.96;
+}
+
+@property --spw-reading-lead-opacity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --spw-reading-near-shift {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0.035rem;
+}
+
+@property --spw-reading-lead-shift {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0.06rem;
+}
+
+@property --spw-pinch-factor {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --spw-pinch-delta {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --spw-pinch-origin-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --spw-pinch-origin-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
 
 @property --spw-runtime-avg-module-ms {
@@ -365,13 +483,16 @@
   --space-4xl: 6rem;
 
   /* -- Shared Layout Rhythm --
-     Bottom-up rhythm starts with text. User typography scale, device size,
-     and spacing tuner state all feed this unit so containers breathe with
-     the words they hold instead of relying on unrelated rem constants. */
+     One quantum, four factors. Packing rung (compact|balanced|roomy) is not
+     a fifth multiplier — it chooses which derived pad/gap a card spends.
+       spacing-scale   → visitor tuner (html[data-spw-spacing-tuner])
+       type-space      → font-size scale
+       device-space    → viewport leftover (media)
+       container-space → line-spacing / leading
+     A selector that sets a factor must not restate pad, gap, or flow. */
   --spw-device-space-scale: 1;
   --spw-type-space-scale: 1;
   --spw-container-space-scale: 1;
-  --spw-density-space-scale: 1;
   --spw-spacing-scale: 1;
   --spw-rhythm-unit: calc(
     1rem
@@ -379,7 +500,6 @@
     * var(--spw-type-space-scale, 1)
     * var(--spw-device-space-scale, 1)
     * var(--spw-container-space-scale, 1)
-    * var(--spw-density-space-scale, 1)
   );
   --spw-rhythm-unit-tight: calc(var(--spw-rhythm-unit) * 0.58);
   --spw-rhythm-unit-compact: calc(var(--spw-rhythm-unit) * 0.72);
@@ -417,16 +537,16 @@
     calc(var(--spw-rhythm-unit) * 1.35)
   );
 
-  --spw-shell-row-gap: 0.45rem;
-  --spw-shell-trace-gap: 0.7rem;
-  --spw-shell-surface-padding-block: 0.42rem;
-  --spw-shell-surface-padding-inline: 0.52rem;
-  --spw-shell-link-gap: 0.38rem;
+  --spw-shell-row-gap: calc(var(--spw-rhythm-unit) * 0.45);
+  --spw-shell-trace-gap: calc(var(--spw-rhythm-unit) * 0.7);
+  --spw-shell-surface-padding-block: calc(var(--spw-rhythm-unit) * 0.42);
+  --spw-shell-surface-padding-inline: calc(var(--spw-rhythm-unit) * 0.52);
+  --spw-shell-link-gap: calc(var(--spw-rhythm-unit) * 0.38);
 
-  --spw-control-gap: 0.28rem;
-  --spw-control-min-height: 2.15rem;
-  --spw-control-padding-block: 0.26rem;
-  --spw-control-padding-inline: 0.68rem;
+  --spw-control-gap: calc(var(--spw-rhythm-unit) * 0.28);
+  --spw-control-min-height: var(--touch-target-compact, 2.15rem);
+  --spw-control-padding-block: calc(var(--spw-rhythm-unit) * 0.26);
+  --spw-control-padding-inline: calc(var(--spw-rhythm-unit) * 0.68);
   --spw-control-line-height: 1.04;
   --spw-control-radius: var(--shape-control, 0.78rem);
   --spw-control-transition-fast: var(--duration-snap, 90ms) var(--ease-mechanical, ease);
@@ -441,14 +561,22 @@
   --gap-inline-flow: var(--space-xs);
   --gap-inline-breath: var(--space-sm);
 
-  --gap-block-tight: var(--space-xs);
-  --gap-block-stack: var(--space-sm);
-  --gap-block-flow: var(--space-lg);
-  --gap-block-drift: var(--space-xl);
+  --gap-block-tight: var(--space-2xs);
+  --gap-block-stack: var(--space-xs);
+  --gap-block-flow: var(--space-md);
+  --gap-block-drift: var(--space-lg);
 
   --gap-surface: var(--spw-surface-gap);
-  --gap-panel: clamp(0.65rem, 1.2vw, 0.9rem);
-  --gap-cluster: clamp(0.35rem, 1vw, 0.6rem);
+  --gap-panel: clamp(
+    calc(var(--spw-rhythm-unit) * 0.65),
+    1.2vw,
+    calc(var(--spw-rhythm-unit) * 0.9)
+  );
+  --gap-cluster: clamp(
+    calc(var(--spw-rhythm-unit) * 0.35),
+    1vw,
+    calc(var(--spw-rhythm-unit) * 0.6)
+  );
 
   --inset-element: var(--space-2xs) var(--space-xs);
   --inset-component: var(--spw-component-pad) calc(var(--spw-component-pad) + 0.12rem);
@@ -458,18 +586,25 @@
   --inset-panel: var(--spw-component-pad-tight);
   --inset-ritual: clamp(1.2rem, 2.4vw, 1.8rem);
 
-  /* -- Spatial Anchors -- */
+  /* -- Spatial Anchors --
+     Three ladders, three units — do not cross them casually:
+       space-* / rhythm     → spacing quantum (rem, derived)
+       measure-*            → prose line length (ch)
+       page-width-*         → page column caps (rem)
+     Frame (page-width) owns main/footer max-width.
+     Measure (ch) owns prose max-inline-size inside frames.
+     Gutter is inset, never subtracted again from max-width. */
   --header-height: 4rem;
   --shell-header-height: var(--header-height);
   --page-width: 72rem;
   --page-width-reading: 56rem;
   --page-width-newspaper: 68rem;
-  --page-width-wide: 84rem;
-  --page-width-atlas: 104rem;
+  --page-width-wide: 88rem;
+  --page-width-atlas: 108rem;
   --page-gutter: clamp(
     calc(var(--spw-rhythm-unit) * 0.72),
-    2.5vw,
-    calc(var(--spw-rhythm-unit) * 1.5)
+    2.6vw,
+    calc(var(--spw-rhythm-unit) * 1.8)
   );
 
   --touch-target-min: 2.75rem;
@@ -482,6 +617,47 @@
   --attention-field-radius: 0.4;
   --attention-field-decay: 0.65;
   --attention-echo-duration: 480ms;
+  /* Shared field weights: semantic surfaces can tune emphasis without
+     rewriting the state machine or inventing route-specific selectors. */
+  --attention-ink-resonance-weight: 1;
+  --attention-ink-charge-weight: 0.45;
+  --attention-ink-awareness-weight: 0.25;
+  --attention-light-charge-weight: 0.32;
+  --attention-light-resonance-weight: 0.22;
+  --attention-light-awareness-weight: 0.12;
+  --attention-region-wash-weight: 0.08;
+  --attention-region-seam-weight: 0.14;
+
+  /* -- Reading Groove & Typographic Attention --
+     Named here so first paint and no-JS can interpolate. typesetting.css
+     restates the same names when data-spw-reading-groove is on. */
+  --spw-reading-rest-opacity: 0.86;
+  --spw-reading-near-opacity: 0.96;
+  --spw-reading-lead-opacity: 1;
+  /* Catalog recipe only. --charge and --spw-resonance do not inherit, so
+     this :root calc resolves at rest. Frames restate it from reports. */
+  --spw-attention-charge: 0;
+  --spw-attention-resonance: 0;
+  --spw-attention-opacity: var(--spw-reading-rest-opacity, 0.86);
+  --spw-attention-light: 0.48;
+  --spw-reading-near-shift: 0.035rem;
+  --spw-reading-lead-shift: 0.06rem;
+  --spw-reading-rest-color: color-mix(in oklab, var(--ink-soft, rgba(14, 18, 20, 0.74)) 96%, var(--ink, rgba(14, 18, 20, 0.92)) 4%);
+  --spw-reading-near-color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 98%, var(--active-op-color, #008080) 2%);
+  --spw-reading-lead-color: color-mix(in oklab, var(--ink-strong, #090b0c) 97%, var(--active-op-color, #008080) 3%);
+  --spw-reading-near-accent: color-mix(in oklab, var(--active-op-color, #008080) 4%, transparent);
+  --spw-reading-lead-accent: color-mix(in oklab, var(--active-op-color, #008080) 12%, transparent);
+  --spw-reading-lead-glow: inset 0.08rem 0 0 var(--spw-reading-lead-accent, transparent);
+
+  /* -- Wonder Memory (attention-field.spw#tunable_parameters) --
+     Same field_resonance_profile cluster as the three above; previously
+     JS-only fallback defaults (accent-palette.js / site-settings-engine.js)
+     with no CSS-level declaration. Values match those JS fallbacks exactly,
+     so this only makes the defaults inspectable/overridable at the CSS
+     layer — no behavior change. */
+  --spw-wonder-memory-strength: 0.56;
+  --spw-wonder-memory-reach: 0.54;
+  --spw-wonder-memory-ttl-ms: 28000; /* τ: signal half-life for the recent-path decay term */
 
   /* -- Grid Thresholds -- */
   --grid-min-compact: calc(var(--spw-rhythm-unit) * 12);
@@ -492,7 +668,6 @@
   --grid-min-reading: calc(var(--spw-rhythm-unit) * 28);
 
   /* -- Shape Primitives -- */
-  --radius-2xs: 3px;
   --radius-xs: 4px;
   --radius-sm: 5px;
   --radius-md: 8px;
@@ -506,7 +681,38 @@
   --shape-control: clamp(0.54rem, 0.5rem + 0.14vw, 0.68rem);
   --shape-surface: var(--radius-md);
   --shape-floating: var(--radius-lg);
-  --shape-cinematic: var(--radius-xl);
+}
+
+/* Local-first channels → inheriting reports. Spend ink/light from these,
+   not from --charge / --spw-resonance, or descendants stay at rest.
+   Do not redeclare the reports on cards or pseudos — that zeros them. */
+:where(.spw-frame, [data-spw-kind="frame"]) {
+  --spw-attention-charge: var(--charge);
+  --spw-attention-resonance: var(--spw-resonance);
+  --spw-attention-opacity: clamp(
+    0.72,
+    calc(
+      var(--spw-reading-rest-opacity, 0.86)
+      + ((1 - var(--spw-reading-rest-opacity, 0.86)) * var(--spw-attention-resonance, 0) * var(--attention-ink-resonance-weight, 1))
+      + ((1 - var(--spw-reading-rest-opacity, 0.86)) * var(--spw-attention-charge, 0) * var(--attention-ink-charge-weight, 0.45))
+      + ((1 - var(--spw-reading-rest-opacity, 0.86)) * var(--spw-attention, 0) * var(--attention-ink-awareness-weight, 0.25))
+    ),
+    1
+  );
+  --spw-attention-light: clamp(
+    0.32,
+    calc(
+      0.48
+      + (var(--spw-attention-charge, 0) * var(--attention-light-charge-weight, 0.32))
+      + (var(--spw-attention-resonance, 0) * var(--attention-light-resonance-weight, 0.22))
+      + (var(--spw-attention, 0) * var(--attention-light-awareness-weight, 0.12))
+    ),
+    0.95
+  );
+}
+
+:where([data-spw-operator]) {
+  --spw-attention-resonance: var(--spw-resonance);
 }
 
 
@@ -520,28 +726,65 @@
   --font-family-display: Inter, "Segoe UI", system-ui, sans-serif;
   --font-family-manuscript: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
-  --text-size-2xs: clamp(0.69rem, 0.67rem + 0.05vw, 0.74rem);
-  --text-size-xs: clamp(0.76rem, 0.73rem + 0.08vw, 0.82rem);
-  --text-size-sm: clamp(0.88rem, 0.84rem + 0.1vw, 0.95rem);
-  --text-size-base: clamp(1rem, 0.98rem + 0.12vw, 1.06rem);
-  --text-size-lg: clamp(1.1rem, 1.04rem + 0.2vw, 1.22rem);
-  --text-size-xl: clamp(1.22rem, 1.12rem + 0.36vw, 1.42rem);
-  --text-size-2xl: clamp(1.46rem, 1.28rem + 0.7vw, 1.86rem);
-  --text-size-3xl: clamp(1.82rem, 1.52rem + 1.1vw, 2.45rem);
+  --text-size-2xs: clamp(0.72rem, 0.7rem + 0.06vw, 0.76rem);
+  --text-size-xs: clamp(0.76rem, 0.74rem + 0.1vw, 0.84rem);
+  --text-size-sm: clamp(0.86rem, 0.82rem + 0.14vw, 0.96rem);
+  --text-size-base: clamp(0.96rem, 0.92rem + 0.2vw, 1.08rem);
+  --text-size-lg: clamp(1.08rem, 1.02rem + 0.3vw, 1.25rem);
+  --text-size-xl: clamp(1.22rem, 1.14rem + 0.45vw, 1.48rem);
+  --text-size-2xl: clamp(1.42rem, 1.3rem + 0.8vw, 1.92rem);
+  --text-size-3xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
 
-  --text-size-chip: clamp(0.78rem, 0.75rem + 0.08vw, 0.86rem);
-  --text-size-nav: clamp(0.82rem, 0.79rem + 0.12vw, 0.92rem);
-  --text-size-label: clamp(0.74rem, 0.71rem + 0.08vw, 0.81rem);
+  --text-size-chip: clamp(0.76rem, 0.74rem + 0.1vw, 0.85rem);
+  --text-size-nav: clamp(0.8rem, 0.76rem + 0.14vw, 0.92rem);
+  --text-size-label: clamp(0.74rem, 0.72rem + 0.08vw, 0.8rem);
 
   --site-root-font-size: 100%;
-  --site-line-height: 1.68;
-  --site-line-height-tight: 1.35;
-  --site-line-height-loose: 1.82;
+  --site-line-height: 1.64;
+  --site-line-height-tight: 1.32;
+  --site-line-height-loose: 1.8;
+  --line-height-heading: 1.15;
+  --line-height-heading-sm: 1.22;
+  --line-height-ui: 1.1;
+  --line-height-mono: 1.42;
+
+  /* Reading flow: the gaps reset/base.css stacks article, section, and aside with. */
+  --flow-gap-2xs: 0.35rem;
+  --flow-gap-xs: 0.55rem;
+  --flow-gap-sm: 0.8rem;
+  --flow-gap-md: 1rem;
+  --flow-gap-lg: 1.4rem;
+  --flow-gap-xl: 2rem;
+  --flow-gap-2xl: 3rem;
+  --flow-section-gap: clamp(1.4rem, 3vw, 2.6rem);
+  --flow-stack-gap: clamp(0.9rem, 1.8vw, 1.25rem);
+  --flow-reading-gap: clamp(0.8rem, 1.6vw, 1.1rem);
+
+  /* Focus and selection, spent by the reset on :focus-visible and ::selection. */
+  --focus-ring-color: var(--teal, #008080);
+  --focus-ring-offset: 3px;
+  --selection-bg: var(--active-op-bg-soft, rgba(0, 128, 128, 0.18));
+  --selection-ink: var(--ink, #161c1d);
 
   --site-mono-font: var(--font-family-mono);
   --site-sans-font: var(--font-family-sans);
   --site-display-font: var(--font-family-display);
+  --site-editorial-font: "Newsreader", var(--font-family-manuscript), Georgia, serif;
+  --site-serif-font: var(--site-editorial-font);
+  --font-mono: var(--site-mono-font);
+  --font-sans: var(--site-sans-font);
+  --font-serif: var(--site-editorial-font);
 
+  /* Interaction-progression defaults. Phase rules load later; these stay in core
+     so first paint has the token names even before the deferred sheet arrives. */
+  --spw-microinteraction-pulse-scale: 1;
+  --spw-microinteraction-pulse-duration: 280ms;
+  --spw-microinteraction-pulse-intensity: 1;
+  --spw-layout-selection-duration: var(--spw-microinteraction-pulse-duration, 280ms);
+  --spw-variant-selection-duration: var(--spw-microinteraction-pulse-duration, 280ms);
+  --spw-interaction-phase-weight: 0;
+
+  /* Prose measure ladder (ch) — line length, not page frame */
   --measure-compact: 32ch;
   --measure-card: 42ch;
   --measure-panel: 52ch;
@@ -612,41 +855,42 @@
   --charcoal-light: rgb(26, 32, 35);
   --charcoal-dark: rgb(6, 8, 10);
 
-  /* Page substrate */
-  --bg: hsl(42 62% 84%);
-  --bg-deep: hsl(43 44% 76%);
-  --bg-field: hsl(42 38% 94%);
-  --bg-ritual: hsl(40 48% 89%);
+  /* Page substrate: refined tactile editorial linen ground with luminous atmospheric warmth */
+  --bg: hsl(42 32% 90%);
+  --bg-deep: hsl(42 26% 82%);
+  --bg-field: hsl(44 34% 95%);
+  --bg-ritual: hsl(40 36% 89%);
 
   /* Manuscript substrate */
   --paper-hue: 42;
-  --paper-sat: 38%;
-  --paper-light: 94%;
+  --paper-sat: 34%;
+  --paper-light: 95%;
   --paper: hsl(var(--paper-hue) var(--paper-sat) var(--paper-light));
-  --paper-warm: hsl(39 50% 92%);
-  --paper-cool: hsl(210 24% 94%);
+  --paper-warm: hsl(39 44% 93%);
+  --paper-cool: hsl(210 24% 95%);
   --paper-ink: rgba(var(--charcoal-rgb), 0.92);
   --paper-rule: rgba(var(--charcoal-rgb), 0.12);
 
-  /* Surfaces */
-  --surface: rgba(255, 255, 255, 0.76);
-  --surface-strong: rgba(255, 255, 255, 0.9);
-  --surface-soft: rgba(255, 255, 255, 0.58);
+  /* Surfaces: multi-tier luminance lift above linen ground */
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --surface-soft: rgba(255, 255, 255, 0.65);
   --surface-code: rgba(18, 23, 27, 0.96);
-  --surface-matte: rgba(247, 244, 238, 0.93);
-  --surface-matte-strong: rgba(252, 249, 243, 0.98);
-  --surface-contrast: rgba(255, 253, 248, 0.98);
-  --surface-contrast-soft: rgba(247, 242, 232, 0.96);
-  --surface-panel: rgba(255, 255, 255, 0.82);
-  --surface-panel-strong: rgba(255, 255, 255, 0.92);
-  --surface-glass: rgba(255, 255, 255, 0.22);
-  --surface-shadowed: rgba(255, 255, 255, 0.68);
+  --surface-matte: rgba(250, 248, 243, 0.96);
+  --surface-matte-strong: rgba(255, 253, 248, 0.99);
+  --surface-contrast: rgba(255, 255, 255, 0.99);
+  --surface-contrast-soft: rgba(248, 244, 236, 0.96);
+  --surface-panel: rgba(255, 255, 255, 0.88);
+  --surface-panel-strong: rgba(255, 255, 255, 0.96);
+  --surface-glass: rgba(255, 255, 255, 0.32);
+  --surface-shadowed: rgba(255, 255, 255, 0.76);
 
   /* Ink */
   --ink-strong: rgba(var(--charcoal-rgb), 0.96);
   --ink: rgba(var(--charcoal-rgb), 0.92);
   --ink-soft: rgba(var(--charcoal-rgb), 0.8);
   --ink-mid: rgba(var(--charcoal-rgb), 0.68);
+  --ink-muted: rgba(var(--charcoal-rgb), 0.58);
   --ink-faint: rgba(var(--charcoal-rgb), 0.42);
   --ink-speculative: rgba(var(--charcoal-rgb), 0.24);
   --ink-disabled: rgba(var(--charcoal-rgb), 0.24);
@@ -669,6 +913,11 @@
   --text-on-matte-strong: var(--ink-on-matte-strong);
   --text-on-contrast: var(--ink-on-contrast);
   --text-on-contrast-soft: var(--ink-on-contrast-soft);
+  /* Dialects already spoken in the corpus (narrative, parser, chips).
+     One phenomenon, one canonical name; these only alias. */
+  --text-color: var(--ink);
+  --text-muted: var(--ink-muted);
+  --code-color: var(--ink);
 
   /* Material surface aliases (redistributed to tokens for earlier cascade value + broad availability).
      These provide a stable "tunable material surface" API: component authors and effects can use
@@ -694,8 +943,8 @@
   --material-text-on-matte-strong: var(--text-on-matte-strong, var(--ink-on-matte-strong));
   --material-line: var(--line, rgba(14, 18, 20, 0.14));
   --material-line-strong: var(--line-strong, rgba(0, 128, 128, 0.34));
-  --material-shadow-rest: var(--shadow-base, 0 4px 12px rgba(0, 0, 0, 0.06));
-  --material-shadow-lift: var(--shadow-active, 0 8px 28px rgba(0, 0, 0, 0.10));
+  --material-shadow-rest: var(--shadow-base, 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 18px -3px rgba(0, 0, 0, 0.07));
+  --material-shadow-lift: var(--shadow-active, 0 4px 8px rgba(0, 0, 0, 0.05), 0 12px 32px -4px rgba(0, 0, 0, 0.11));
 
   /* Lines */
   --line-hair: 0.5px;
@@ -708,6 +957,14 @@
   --line-strong: rgba(0, 128, 128, 0.34);
   --line-matte: rgba(var(--charcoal-rgb), 0.09);
   --line-quiet: rgba(var(--charcoal-rgb), 0.07);
+  --line-dim: var(--line-quiet);
+  --border-soft: var(--line-quiet);
+  --border-color: var(--line);
+  --card-border: var(--line);
+  --boundary-rail-width: var(--line-thick);
+  --boundary-rail-width-strong: var(--line-heavy);
+  --overlay-gradient-fade-bottom: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--surface) 88%, transparent) 100%);
+  --page-bg: var(--bg-field, #f8f7f5);
 
   /* SVG structural helpers */
   --spw-svg-stroke-scale: 1;
@@ -730,12 +987,12 @@
   --focus-ring: 0 0 0 3px rgba(0, 128, 128, 0.18);
 
   /* Material properties */
-  --material-blur: 6px;
-  --material-saturation: 1.02;
-  --material-specular: 0.22;
-  --material-transmission: 0.08;
-  --material-shadow-strength: 0.08;
-  --material-glow-strength: 0.08;
+  --material-blur: 8px;
+  --material-saturation: 1.04;
+  --material-specular: 0.28;
+  --material-transmission: 0.10;
+  --material-shadow-strength: 0.10;
+  --material-glow-strength: 0.10;
 
   --phase-paper-weight: 1;
   --phase-glass-weight: 0;
@@ -747,20 +1004,29 @@
   /* Depth */
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
-  --shadow-base: 0 4px 12px rgba(0, 0, 0, 0.06);
-  --shadow-active: 0 8px 28px rgba(0, 0, 0, 0.10);
-  --shadow-projecting: 0 14px 34px rgba(0, 0, 0, 0.14);
+  --shadow-base: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 18px -3px rgba(0, 0, 0, 0.07);
+  --shadow-active: 0 4px 8px rgba(0, 0, 0, 0.05), 0 12px 32px -4px rgba(0, 0, 0, 0.11);
+  --shadow-projecting: 0 8px 16px rgba(0, 0, 0, 0.06), 0 20px 48px -6px rgba(0, 0, 0, 0.15);
+  --shadow: var(--shadow-base);
+  --shadow-subtle: var(--shadow-xs);
+  --shadow-color: rgba(0, 0, 0, 0.08);
 
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05),
-  0 2px 8px rgba(0, 0, 0, 0.03);
-  --card-shadow-hover: 0 4px 18px rgba(0, 0, 0, 0.09),
-  0 2px 6px rgba(0, 0, 0, 0.04);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.52);
+  /* Specular spend. Light rooms get a paper glint; dark rooms keep a dim
+     rim so cards do not flash a white stripe. color-scheme selects the used value. */
+  --specular: rgba(255, 255, 255, 0.62);
+  --specular-soft: rgba(255, 255, 255, 0.28);
+  --surface-sheen: rgba(255, 255, 255, 0.10);
+
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+    0 6px 18px -3px rgba(0, 0, 0, 0.07);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.06),
+    0 16px 36px -4px rgba(0, 0, 0, 0.12);
+  --card-highlight: inset 0 1px 0 var(--specular);
 
   --floating-bg: var(--surface-strong);
   --floating-bg-warm: rgba(255, 251, 242, 0.92);
   --floating-shadow: 0 8px 32px rgba(0, 0, 0, 0.12),
-  0 2px 8px rgba(0, 0, 0, 0.06);
+    0 2px 8px rgba(0, 0, 0, 0.06);
   --floating-shadow-side: 2px 0 20px rgba(0, 0, 0, 0.09);
 
   /* Material elevation shadows (box-shadow stacks). Distinct from @property --spw-depth. */
@@ -789,8 +1055,8 @@
   --projection-lift-lg: 8px;
 
   --projection-scale-rest: 1;
-  --projection-scale-focus: 1.01;
-  --projection-scale-projecting: 1.03;
+  --projection-scale-focus: 1.004;
+  --projection-scale-projecting: 1.01;
 
   --glow-soft: 0 0 0 1px color-mix(in srgb, var(--active-op-color) 12%, transparent),
   0 0 12px color-mix(in srgb, var(--active-op-color) 10%, transparent);
@@ -804,6 +1070,7 @@
   --layer-overlay: 2;
   --layer-surface: 20;
   --layer-floating: 100;
+  --layer-handle: calc(var(--layer-floating) + 50);
   --layer-docked: 900;
   --layer-header: 1000;
   --layer-priority: 2000;
@@ -812,13 +1079,37 @@
   --layer-drawer: calc(var(--layer-priority) + 20);
   --layer-modal: calc(var(--layer-priority) + 30);
 
-  /* Canonical z-index aliases for runtime-created chrome. */
+  /* Canonical z-index aliases for runtime-created chrome.
+     ------------------------------------------------------------------
+     Stacking contract — one scale, defined here and nowhere else:
+
+     1. `--layer-*` above is canonical; every `--z-*` below is an alias.
+        Do not redeclare either family in another file or layer.
+     2. Runtime chrome is placed by `data-spw-chrome-tier` (8 values, written
+        by annotateFloatingChromeElement in kernel/dom-contracts.js) resolved
+        through `--spw-floating-tier-z` in components/floating-chrome.css.
+     3. `--component-layer-*`, `--material-layer-*` and `--spw-local-layer-*`
+        are the 0/1/2 LOCAL stack, for ordering inside a single component or
+        stacking context. Never use them for page-level rank, and never use
+        the global scale for within-component order.
+     4. Overlays live at `document.body`. Anything setting `backdrop-filter`,
+        `transform`, `filter`, `will-change`, or `contain: layout|paint`
+        creates a stacking context AND a containing block for
+        `position: fixed`, trapping every descendant regardless of z-index.
+        `.site-header` paints through `.header-surface` for exactly this
+        reason; `main` sets `container-type: inline-size` (shell/layout.css),
+        which implies `contain: layout` — a fixed overlay authored inside
+        route content would be trapped by it.
+     5. A raw numeric z-index is a bug. Use a token.
+     ------------------------------------------------------------------ */
+  --z-base: var(--layer-ground);
   --z-ground: var(--layer-ground);
   --z-substrate: var(--layer-substrate);
   --z-content: var(--layer-content);
   --z-overlay: var(--layer-overlay);
   --z-surface: var(--layer-surface);
   --z-floating: var(--layer-floating);
+  --z-handle: var(--layer-handle);
   --z-docked: var(--layer-docked);
   --z-header: var(--layer-header);
   --z-priority: var(--layer-priority);
@@ -861,7 +1152,7 @@
 /* ==========================================================================
    Preflight + runtime load timing contract (page load architecture)
    --------------------------------------------------------------------------
-   public/js/runtime/prepaint-state.js (inlined via template into <head> before
+   public/js/runtime/arrival/prepaint-state.js (inlined via template into <head> before
    the stylesheet <link>) writes critical data-* and style props synchronously
    on script parse. This guarantees first paint sees stable:
      colorMode, themePack, componentDensity, semanticDensity, enhancementLevel,
@@ -911,6 +1202,9 @@
   --ease-reveal: cubic-bezier(0, 0, 0, 1);
   --ease-pivot: var(--ease-paper);
   --ease-orbit: cubic-bezier(0.16, 0.84, 0.22, 1);
+  --ease-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.18, 1.25, 0.32, 1);
 
   --touch-acknowledge: 90ms;
   --touch-commit: 180ms;
@@ -919,12 +1213,26 @@
 
   /* Shared settling field: small offsets/opacities that page-state and components can spend together. */
   --spw-micro-lift-distance: 1px;
-  --spw-micro-press-scale: 0.997;
+  --spw-micro-press-scale: 0.985;
+  --spw-hover-scale: 1;
+  --spw-armed-scale: 1.01;
+  --spw-burst-scale: 1.012;
   /* Machined chassis: century-scale handles meant to be inspected, not merely clicked. */
   --spw-chassis-highlight: inset 0 1px 0 color-mix(in srgb, white 22%, transparent);
   --spw-chassis-shadow: inset 0 -1px 0 color-mix(in srgb, var(--shadow-color, #111) 6%, transparent);
   --spw-control-hover-lift: -1px;
-  --spw-control-press-depth: 0.75px;
+  --spw-control-press-depth: 1.5px;
+
+  /* Charge ladder. Contact is conduction; proximity is only induction, so a
+     press must outrank a hover. Rest -> proximity -> contact -> held. These are
+     the rungs handles/operators/primitive.css spends into --interaction-excitement,
+     which drives both the handle glow and its lift. Named here so the ladder is
+     readable in one place rather than inferred from four selectors.
+     Contract: .spw/conventions/electrostatic-affordances.spw. */
+  --spw-excitement-rest: 0;
+  --spw-excitement-proximity: 0.82;
+  --spw-excitement-contact: 0.94;
+  --spw-excitement-held: 1;
   --spw-interaction-acknowledge: var(--touch-acknowledge, 90ms) var(--ease-chassis, cubic-bezier(0.22, 0, 0, 1));
   --spw-interaction-commit: var(--touch-commit, 180ms) var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1));
   --spw-interaction-settle: var(--touch-recover, 520ms) var(--ease-settle, cubic-bezier(0.20, 0.80, 0.20, 1));
@@ -954,9 +1262,43 @@
   --charge-release-duration: var(--duration-fast);
   --charge-release-ease: var(--ease-mechanical);
 
-  --spw-motion-quick: var(--duration-fast) var(--ease-mechanical);
-  --spw-motion-settle: var(--duration-base) var(--ease-settle);
-  --spw-motion-expressive: var(--duration-deliberate) var(--ease-paper);
+  /* Durations pass through --spw-motion-scale, the second field scalar fed by
+     physics-reason and machinability (see components/foundation.css). Default 1
+     leaves every existing timing byte-identical; a page that declares a physics
+     reason retunes all 16 consumers at once instead of one component at a time. */
+  --spw-motion-quick: calc(var(--duration-fast) * var(--spw-motion-scale, 1)) var(--ease-mechanical);
+  --spw-motion-settle: calc(var(--duration-base) * var(--spw-motion-scale, 1)) var(--ease-settle);
+  --spw-motion-expressive: calc(var(--duration-deliberate) * var(--spw-motion-scale, 1)) var(--ease-paper);
+
+  /* Interaction timing bands (color-motion Patch 4). Aliases over the duration
+     primitives — reduced motion collapses the primitives, so every band
+     consumer inherits the reduction without restating it. Operator chips set
+     the tactile baseline; cards, controls, and SVG surfaces harmonize with
+     these bands instead of inventing local durations. */
+  --spw-time-ack: var(--duration-snap);          /* immediate hover/focus acknowledgement */
+  --spw-time-control: var(--duration-fast);      /* button/chip/control state */
+  --spw-time-surface: var(--duration-base);      /* card/panel settle */
+  --spw-time-reveal: var(--duration-deliberate); /* disclosures, metadata, labels */
+  --spw-time-ambient: var(--duration-slow);      /* resonance, attention echo */
+  --spw-time-ritual: var(--duration-ceremonial); /* rare expressive moments */
+
+  --spw-ease-ack: var(--ease-mechanical);
+  --spw-ease-control: var(--ease-precise);
+  --spw-ease-surface: var(--ease-settle);
+  --spw-ease-reveal: var(--ease-paper);
+  --spw-ease-ambient: var(--ease-orbit);
+
+  /* Springs. A sprung part overshoots a little and settles; one Bézier cannot.
+     contact is the pop of a released press, travel a piece moving between
+     places, settle text arriving with no overshoot. These Béziers are the
+     fallback; the @supports block after this rule swaps in linear() samples of
+     damped springs (damping ratio 0.62 / 0.74 / 1). Travel time rides the
+     duration primitives, so reduced motion collapses it with them.
+     Contract: .spw/conventions/interaction-microstates.spw#discharge_motion. */
+  --spw-spring-contact: var(--ease-release);
+  --spw-spring-travel: var(--ease-orbit);
+  --spw-spring-settle: var(--ease-settle);
+  --spw-time-travel: calc(var(--duration-slow) + var(--duration-snap)); /* a piece moving between places */
 
   /* Page/region timing aliases. Keep JS-readable values concrete. */
   --spw-page-arrival-step-1-delay: 0ms;
@@ -1007,7 +1349,6 @@
   --spw-effect-pulse: 0;
   /* Pulse windows: JS reads these for setTimeout; CSS spends them for outline/tempo. */
   --spw-effect-pulse-duration: var(--duration-ceremonial, 720ms);
-  --spw-module-effect-pulse-duration: var(--touch-recover, 520ms);
   --spw-ecology-phase-pulse-duration: var(--duration-deliberate, 360ms);
 
   /* Section locomotion progress (attention-architecture writes on section nodes). */
@@ -1025,6 +1366,16 @@
   --taste-drift-ease: var(--ease-joint);
   --projection-orbit-duration: var(--duration-ceremonial);
   --projection-orbit-ease: var(--ease-orbit);
+}
+
+/* Spring samples: scratch derivation x(t) = 1 - e^(-ζωt)(cos ω_d t + ζω/ω_d sin ω_d t),
+   ω chosen so the envelope reaches 0.2% at t = 1; overshoot 8.4% / 3.2% / none. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spw-spring-contact: linear(0, .006 1.113%, .036 2.836%, .098 4.903%, .191 7.23%, .58 15.389%, .712 18.429%, .829 21.605%, .925 24.908%, .997 28.328%, 1.046 31.859%, 1.074 35.494%, 1.083 39.229%, 1.08 43.059%, 1.009 63.493%, .993 81.212%, 1);
+    --spw-spring-travel: linear(0, .004 1.113%, .025 2.836%, .069 4.903%, .136 7.23%, .537 18.429%, .641 21.605%, .734 24.908%, .816 28.328%, .883 31.859%, .936 35.494%, .976 39.229%, 1.003 43.059%, 1.02 46.978%, 1.032 55.075%, 1);
+    --spw-spring-settle: linear(0, .014 2.836%, .038 4.903%, .124 9.771%, .458 24.908%, .589 31.859%, .7 39.229%, .789 46.978%, .856 55.075%, .904 63.493%, .951 76.678%, .981 95.209%, 1);
+  }
 }
 
 
@@ -1048,6 +1399,8 @@
   --resonance-accent: hsl(188 54% 45%);
   --valence-pos: hsl(160 45% 34%);
   --valence-neg: hsl(8 54% 42%);
+  --danger: var(--valence-neg, hsl(8 54% 42%));
+  --color-warning: var(--amber, hsl(42 78% 48%));
 
   /* Granular Spectral / Pigment Families
      Stable, theme-agnostic reference colors for art direction, SVG,
@@ -1094,14 +1447,33 @@
     --pigment-context-boost: 0.95;
     --active-op-color: var(--pigment-brass-warm);
   }
-  /* Minimalist motif for playful experimentation with material properties (glass/matte depth, ink strength, no ornament).
-     Use on design hub or any surface: data-spw-component-motif="minimal" + enhancement-level=minimal + density=minimal
-     for pure tunable material play without visual noise. Ties to prior material contract and physics-reason for storytellers/engineers.
-     Low boost keeps focus on surface/contrast tokens. */
   html[data-spw-component-motif="minimal"] {
     --pigment-context-boost: 0.7;
     --active-op-color: var(--ink-mid, rgba(var(--charcoal-rgb), 0.68));
   }
+
+  /* Palette resonance dimension modulation */
+  html:is([data-spw-palette-resonance="ludic"], [data-spw-palette-resonance="play"]) {
+    --pigment-context-boost: 1.12;
+    --active-op-color: var(--op-binding-color, hsl(24 48% 34%));
+  }
+  html:is([data-spw-palette-resonance="studio"], [data-spw-palette-resonance="author"]) {
+    --pigment-context-boost: 1.05;
+    --active-op-color: var(--pigment-brass-warm, hsl(38 64% 42%));
+  }
+  html:is([data-spw-palette-resonance="lattice"], [data-spw-palette-resonance="software"]) {
+    --pigment-context-boost: 1.10;
+    --active-op-color: var(--teal);
+  }
+  html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="math"]) {
+    --pigment-context-boost: 1.08;
+    --active-op-color: var(--op-probe-color, hsl(268 36% 42%));
+  }
+  html:is([data-spw-palette-resonance="hand"], [data-spw-palette-resonance="craft"]) {
+    --pigment-context-boost: 1.06;
+    --active-op-color: var(--op-object-color, hsl(36 62% 35%));
+  }
+
   --active-op-border: color-mix(in srgb, var(--active-op-color) 34%, transparent);
   --active-op-bg-soft: color-mix(in srgb, var(--active-op-color) 7%, transparent);
 
@@ -1112,139 +1484,191 @@
   --boon-glow: var(--objective-brace-wash);
   --bane-glow: var(--subjective-brace-wash);
 
-  --op-frame-color: var(--teal);
+  /* Workbench relation: mutation. The atlas aliases (probe, object, frame, action, ref, stream) carry the hues, and the kernel types alias them. */
+  /* ------------------------------------------------------------------------
+     6.1 Resonance Family (Address, Field & Vibration: #>, #:, #)
+     ------------------------------------------------------------------------ */
+  --op-frame-color: hsl(180 74% 28%);
   --op-frame-border: color-mix(in srgb, var(--op-frame-color) 32%, transparent);
   --op-frame-bg-soft: color-mix(in srgb, var(--op-frame-color) 7%, transparent);
-
-  --op-topic-color: hsl(192 48% 32%);
-  --op-topic-border: hsla(192, 48%, 32%, 0.24);
-  --op-topic-bg-soft: rgba(228, 246, 252, 0.72);
-
-  --op-object-color: hsl(36 62% 35%);
-  --op-object-border: hsla(36, 62%, 35%, 0.22);
-  --op-object-bg-soft: rgba(255, 248, 235, 0.72);
-
-  --op-ref-color: hsl(210 48% 38%);
-  --op-ref-border: hsla(210, 48%, 38%, 0.2);
-  --op-ref-bg-soft: rgba(235, 244, 255, 0.72);
-
-  --op-probe-color: hsl(268 36% 42%);
-  --op-probe-border: hsla(268, 36%, 42%, 0.2);
-  --op-probe-bg-soft: rgba(245, 238, 255, 0.72);
-  /* Balanced for lighting + motif composability (e.g., curriculum or lab motifs under ritual-vellum or electric-studio).
-     Uses pigment context for evolutionary semantic readability across conditions. */
-  --op-probe-color-balanced: color-mix(in srgb, var(--pigment-violet-ink) calc(100% * var(--pigment-context-boost, 1)), var(--op-probe-color));
-
-  --op-action-color: hsl(180 64% 25%);
-  --op-action-border: hsla(180, 64%, 25%, 0.35);
-  --op-action-bg-soft: rgba(230, 248, 248, 0.72);
+  --op-frame-glow: 0 0 12px color-mix(in srgb, var(--op-frame-color) 22%, transparent);
 
   --op-layer-color: var(--ink-soft);
-  --op-layer-border: rgba(14, 18, 20, 0.14);
-  --op-layer-bg-soft: rgba(255, 255, 255, 0.5);
+  --op-layer-border: var(--line);
+  --op-layer-bg-soft: color-mix(in srgb, var(--surface-strong) 50%, transparent);
+  --op-layer-glow: 0 0 8px color-mix(in srgb, var(--ink-soft) 16%, transparent);
 
-  --op-baseline-color: hsl(42 18% 30%);
-  --op-baseline-border: rgba(14, 18, 20, 0.16);
-  --op-baseline-bg-soft: rgba(255, 255, 255, 0.58);
+  --op-vibration-color: var(--op-frame-color);
+  --op-vibration-border: var(--op-frame-border);
+  --op-vibration-bg-soft: var(--op-frame-bg-soft);
+  --op-vibration-glow: var(--op-frame-glow);
 
-  --op-pragma-color: hsl(0 34% 38%);
-  --op-pragma-border: hsla(0, 34%, 38%, 0.18);
-  --op-pragma-bg-soft: rgba(255, 240, 240, 0.65);
+  /* ------------------------------------------------------------------------
+     6.2 Inquiry & Possibility Family (Wonder & Potential: ?, ~)
+     ------------------------------------------------------------------------ */
+  --op-probe-color: hsl(268 54% 44%);
+  --op-probe-border: hsla(268, 54%, 44%, 0.2);
+  --op-probe-bg-soft: rgba(245, 238, 255, 0.72);
+  --op-probe-glow: 0 0 14px color-mix(in srgb, var(--op-probe-color) 26%, transparent);
+  --op-probe-color-balanced: color-mix(in srgb, var(--pigment-violet-ink) calc(100% * var(--pigment-context-boost, 1)), var(--op-probe-color));
 
-  --op-stream-color: hsl(160 44% 32%);
-  --op-stream-border: hsla(160, 44%, 32%, 0.22);
-  --op-stream-bg-soft: rgba(231, 249, 242, 0.68);
+  --op-wonder-color: var(--op-probe-color);
+  --op-wonder-border: var(--op-probe-border);
+  --op-wonder-bg-soft: var(--op-probe-bg-soft);
+  --op-wonder-glow: var(--op-probe-glow);
+
+  --op-ref-color: hsl(214 66% 40%);
+  --op-ref-border: hsla(214, 66%, 40%, 0.2);
+  --op-ref-bg-soft: rgba(235, 244, 255, 0.72);
+  --op-ref-glow: 0 0 12px color-mix(in srgb, var(--op-ref-color) 24%, transparent);
+
+  --op-potential-color: var(--op-ref-color);
+  --op-potential-border: var(--op-ref-border);
+  --op-potential-bg-soft: var(--op-ref-bg-soft);
+  --op-potential-glow: var(--op-ref-glow);
+
+  /* ------------------------------------------------------------------------
+     6.3 Relational & Integration Family (Synthesis, Blend & Constraint: ^, &, =)
+     ------------------------------------------------------------------------ */
+  --op-object-color: hsl(36 82% 38%);
+  --op-object-border: hsla(36, 82%, 38%, 0.22);
+  --op-object-bg-soft: rgba(255, 248, 235, 0.72);
+  --op-object-glow: 0 0 12px color-mix(in srgb, var(--op-object-color) 24%, transparent);
+
+  --op-integration-color: var(--op-object-color);
+  --op-integration-border: var(--op-object-border);
+  --op-integration-bg-soft: var(--op-object-bg-soft);
+  --op-integration-glow: var(--op-object-glow);
 
   --op-merge-color: hsl(188 42% 34%);
   --op-merge-border: hsla(188, 42%, 34%, 0.22);
   --op-merge-bg-soft: rgba(232, 247, 250, 0.68);
+  --op-merge-glow: 0 0 10px color-mix(in srgb, var(--op-merge-color) 20%, transparent);
+
+  --op-subject-color: var(--op-merge-color);
+  --op-subject-border: var(--op-merge-border);
+  --op-subject-bg-soft: var(--op-merge-bg-soft);
+  --op-subject-glow: var(--op-merge-glow);
 
   --op-binding-color: hsl(24 48% 34%);
   --op-binding-border: hsla(24, 48%, 34%, 0.22);
   --op-binding-bg-soft: rgba(255, 242, 232, 0.68);
+  --op-binding-glow: 0 0 10px color-mix(in srgb, var(--op-binding-color) 20%, transparent);
 
+  /* ------------------------------------------------------------------------
+     6.4 Perspective & Operative Family (Viewpoint & Kinetic Commit: @, !)
+     ------------------------------------------------------------------------ */
+  --op-action-color: hsl(176 74% 24%);
+  --op-action-border: hsla(176, 74%, 24%, 0.35);
+  --op-action-bg-soft: rgba(230, 248, 248, 0.72);
+  --op-action-glow: 0 0 12px color-mix(in srgb, var(--op-action-color) 25%, transparent);
+
+  --op-perspective-color: var(--op-action-color);
+  --op-perspective-border: var(--op-action-border);
+  --op-perspective-bg-soft: var(--op-action-bg-soft);
+  --op-perspective-glow: var(--op-action-glow);
+
+  /* ------------------------------------------------------------------------
+     6.5 Conceptual & Morphic Family (Boundaries, Lenses & Staging: <, >, (, [, {)
+     ------------------------------------------------------------------------ */
+  --op-topic-color: hsl(168 62% 30%);
+  --op-topic-border: hsla(168, 62%, 30%, 0.24);
+  --op-topic-bg-soft: rgba(228, 248, 246, 0.72);
+  --op-topic-glow: 0 0 10px color-mix(in srgb, var(--op-topic-color) 22%, transparent);
+
+  --op-concept-color: var(--op-topic-color);
+  --op-concept-border: var(--op-topic-border);
+  --op-concept-bg-soft: var(--op-topic-bg-soft);
+  --op-concept-glow: var(--op-topic-glow);
+
+  --op-surface-color: hsl(180 52% 30%);
+  --op-surface-border: hsla(180, 52%, 30%, 0.24);
+  --op-surface-bg-soft: rgba(230, 248, 248, 0.6);
+  --op-surface-glow: 0 0 10px color-mix(in srgb, var(--op-surface-color) 20%, transparent);
+
+  --op-concept-edge-color: var(--op-surface-color);
+  --op-concept-edge-border: var(--op-surface-border);
+  --op-concept-edge-bg-soft: var(--op-surface-bg-soft);
+  --op-concept-edge-glow: var(--op-surface-glow);
+
+  --op-scene-color: var(--op-surface-color);
+  --op-scene-border: var(--op-surface-border);
+  --op-scene-bg-soft: var(--op-surface-bg-soft);
+  --op-scene-glow: var(--op-surface-glow);
+
+  --op-mode-color: var(--op-probe-color);
+  --op-mode-border: var(--op-probe-border);
+  --op-mode-bg-soft: var(--op-probe-bg-soft);
+  --op-mode-glow: var(--op-probe-glow);
+
+  --op-direction-color: var(--op-frame-color);
+  --op-direction-border: var(--op-frame-border);
+  --op-direction-bg-soft: var(--op-frame-bg-soft);
+  --op-direction-glow: var(--op-frame-glow);
+
+  /* ------------------------------------------------------------------------
+     6.6 Substrate, Flow & Grounding Family (Support, Measure & Base: $, *, ., %, pragma)
+     ------------------------------------------------------------------------ */
   --op-meta-color: hsl(220 34% 36%);
   --op-meta-border: hsla(220, 34%, 36%, 0.2);
   --op-meta-bg-soft: rgba(236, 241, 255, 0.68);
+  --op-meta-glow: 0 0 10px color-mix(in srgb, var(--op-meta-color) 20%, transparent);
 
-  /* Recommended semantic accent for surfaces that want a primary accent
-     without creating yet another local token. Falls back to the active
-     operator color but can be tuned per surface via data attributes or
-     the ornament field model.
+  --op-substrate-color: var(--op-meta-color);
+  --op-substrate-border: var(--op-meta-border);
+  --op-substrate-bg-soft: var(--op-meta-bg-soft);
+  --op-substrate-glow: var(--op-meta-glow);
 
-     Reference logic: semantic → active operator → hard teal fallback.
-     This three-layer fallback is intentional for maximum resilience. */
-  --semantic-accent: var(--active-op-color, var(--teal));
+  --op-stream-color: hsl(160 44% 32%);
+  --op-stream-border: hsla(160, 44%, 32%, 0.22);
+  --op-stream-bg-soft: rgba(231, 249, 242, 0.68);
+  --op-stream-glow: 0 0 10px color-mix(in srgb, var(--op-stream-color) 22%, transparent);
 
-  /* Secondary semantic accent — provides a clear second level of visual
-     weight within the same semantic system. Useful for contrast within
-     cards, sections, or when a surface needs two related but distinct
-     accent voices. */
-  --semantic-accent-secondary: var(--op-topic-color, color-mix(in srgb, var(--semantic-accent) 75%, var(--ink-soft)));
+  --op-value-color: var(--op-stream-color);
+  --op-value-border: var(--op-stream-border);
+  --op-value-bg-soft: var(--op-stream-bg-soft);
+  --op-value-glow: var(--op-stream-glow);
 
-  /* Subtle semantic accent — low-salience version for borders, faint
-     highlights, or background accents. Helps maintain visual hierarchy
-     without competing with the primary semantic accent. */
-  --semantic-accent-subtle: color-mix(in srgb, var(--semantic-accent) 18%, var(--line, transparent));
+  --op-baseline-color: hsl(42 18% 30%);
+  --op-baseline-border: rgba(14, 18, 20, 0.16);
+  --op-baseline-bg-soft: rgba(255, 255, 255, 0.58);
+  --op-baseline-glow: 0 0 8px color-mix(in srgb, var(--op-baseline-color) 16%, transparent);
 
-  /* Emphasis semantic accent — higher salience version for drawing
-     attention within a semantic context (e.g., active states, key
-     calls to action, or highlighted content). */
-  --semantic-accent-emphasis: var(--op-action-color, color-mix(in srgb, var(--semantic-accent) 85%, var(--ink-strong)));
-
-  /* Surface-aware semantic accents (utility for clear contrast on matte)
-     These allow accents that remain legible on the "clear opaque" matte
-     surfaces without local re-mixing. Material and route layers can fall
-     back to these. */
-  --semantic-accent-on-matte: color-mix(in srgb, var(--semantic-accent) 92%, var(--ink-on-matte) 8%);
-  --semantic-accent-on-matte-strong: color-mix(in srgb, var(--semantic-accent) 82%, var(--ink-on-matte-strong) 18%);
+  --op-ground-color: var(--op-baseline-color);
+  --op-ground-border: var(--op-baseline-border);
+  --op-ground-bg-soft: var(--op-baseline-bg-soft);
+  --op-ground-glow: var(--op-baseline-glow);
 
   --op-normalize-color: hsl(95 28% 34%);
   --op-normalize-border: hsla(95, 28%, 34%, 0.2);
   --op-normalize-bg-soft: rgba(239, 248, 230, 0.68);
 
-  --op-surface-color: hsl(180 52% 30%);
-  --op-surface-border: hsla(180, 52%, 30%, 0.24);
-  --op-surface-bg-soft: rgba(230, 248, 248, 0.6);
+  --op-pragma-color: hsl(0 34% 38%);
+  --op-pragma-border: hsla(0, 34%, 38%, 0.18);
+  --op-pragma-bg-soft: rgba(255, 240, 240, 0.65);
 
-  /* Canonical Spw sigil aliases. Older component names remain as CSS
-     compatibility handles while public semantics use the learnable map. */
-  --op-potential-color: var(--op-ref-color);
-  --op-potential-border: var(--op-ref-border);
-  --op-potential-bg-soft: var(--op-ref-bg-soft);
-  --op-vibration-color: var(--op-frame-color);
-  --op-vibration-border: var(--op-frame-border);
-  --op-vibration-bg-soft: var(--op-frame-bg-soft);
-  --op-ground-color: var(--op-baseline-color);
-  --op-ground-border: var(--op-baseline-border);
-  --op-ground-bg-soft: var(--op-baseline-bg-soft);
-  --op-wonder-color: var(--op-probe-color);
-  --op-wonder-border: var(--op-probe-border);
-  --op-wonder-bg-soft: var(--op-probe-bg-soft);
-  --op-value-color: var(--op-stream-color);
-  --op-value-border: var(--op-stream-border);
-  --op-value-bg-soft: var(--op-stream-bg-soft);
-  --op-subject-color: var(--op-merge-color);
-  --op-subject-border: var(--op-merge-border);
-  --op-subject-bg-soft: var(--op-merge-bg-soft);
-  --op-perspective-color: var(--op-action-color);
-  --op-perspective-border: var(--op-action-border);
-  --op-perspective-bg-soft: var(--op-action-bg-soft);
-  --op-integration-color: var(--op-object-color);
-  --op-integration-border: var(--op-object-border);
-  --op-integration-bg-soft: var(--op-object-bg-soft);
-  --op-concept-color: var(--op-topic-color);
-  --op-concept-border: var(--op-topic-border);
-  --op-concept-bg-soft: var(--op-topic-bg-soft);
-  --op-scene-color: var(--op-surface-color);
-  --op-scene-border: var(--op-surface-border);
-  --op-scene-bg-soft: var(--op-surface-bg-soft);
-  --op-mode-color: var(--op-probe-color);
-  --op-mode-border: var(--op-probe-border);
-  --op-mode-bg-soft: var(--op-probe-bg-soft);
-  --op-direction-color: var(--op-frame-color);
-  --op-direction-border: var(--op-frame-border);
-  --op-direction-bg-soft: var(--op-frame-bg-soft);
+  /* ------------------------------------------------------------------------
+     6.7 Semantic Accent Layer
+     ------------------------------------------------------------------------ */
+  /* Recommended semantic accent for surfaces that want a primary accent
+     without creating yet another local token. Falls back to the active
+     operator color but can be tuned per surface via data attributes or
+     the ornament field model. */
+  --semantic-accent: var(--active-op-color, var(--teal));
+
+  /* Secondary semantic accent — provides a clear second level of visual
+     weight within the same semantic system. */
+  --semantic-accent-secondary: var(--op-topic-color, color-mix(in srgb, var(--semantic-accent) 75%, var(--ink-soft)));
+
+  /* Subtle semantic accent — low-salience version for borders, faint highlights. */
+  --semantic-accent-subtle: color-mix(in srgb, var(--semantic-accent) 18%, var(--line, transparent));
+
+  /* Emphasis semantic accent — higher salience version for drawing attention. */
+  --semantic-accent-emphasis: var(--op-action-color, color-mix(in srgb, var(--semantic-accent) 85%, var(--ink-strong)));
+
+  /* Surface-aware semantic accents (utility for clear contrast on matte) */
+  --semantic-accent-on-matte: color-mix(in srgb, var(--semantic-accent) 92%, var(--ink-on-matte) 8%);
+  --semantic-accent-on-matte-strong: color-mix(in srgb, var(--semantic-accent) 82%, var(--ink-on-matte-strong) 18%);
 }
 
 
@@ -1571,7 +1995,20 @@ html[data-author-mode="archive"] {
    10. Runtime Density, Theme, Contrast, and Motion Modes
    ========================================================================== */
 
-/* Typography-to-container rhythm */
+/* Quantum factors only. Packing rung lives in dimensions.css + typography-packing.css.
+   Keep compact/balanced/roomy scales in sync with SPACING_TUNER_PROFILE. */
+html[data-spw-spacing-tuner="compact"] {
+  --spw-spacing-scale: 0.88;
+}
+
+html[data-spw-spacing-tuner="balanced"] {
+  --spw-spacing-scale: 1;
+}
+
+html[data-spw-spacing-tuner="roomy"] {
+  --spw-spacing-scale: 1.16;
+}
+
 html[data-spw-font-size-scale="70"] {
   --spw-type-space-scale: 0.86;
 }
@@ -1600,91 +2037,150 @@ html[data-spw-line-spacing="loose"] {
   --spw-container-space-scale: 1.08;
 }
 
-html[data-spw-viewport-tier="compact"],
-html[data-spw-viewport-tier="narrow"] {
-  --spw-device-space-scale: 0.94;
+/* Color-scheme is the switch light-dark() reads. Prepaint also writes this
+   as an inline style; these rules cover first paint and no-JS. Default light
+   so a dark OS cannot invert tokens before auto is authored. */
+html {
+  color-scheme: light;
+}
+html[data-spw-color-mode="light"] {
+  color-scheme: light;
+}
+html[data-spw-color-mode="dark"],
+html[data-spw-theme-pack="banked-ember"]:not([data-spw-color-mode="light"]) {
+  color-scheme: dark;
+}
+html[data-spw-color-mode="auto"] {
+  color-scheme: light dark;
 }
 
-html[data-spw-viewport-tier="wide"] {
-  --spw-device-space-scale: 1.04;
-}
+/* Auto mode: the same dark substrate as explicit dark, selected by color-scheme
+   instead of a duplicated selector matrix. Explicit dark still restates below
+   so a missing color-scheme cannot leave dark mode on the light half. */
+@supports (color: light-dark(black, white)) {
+  :root {
+    --bg: light-dark(hsl(42 32% 90%), hsl(218 20% 8.5%));
+    --bg-deep: light-dark(hsl(42 26% 82%), hsl(220 24% 6%));
+    --bg-field: light-dark(hsl(44 34% 95%), hsl(216 16% 12%));
+    --bg-ritual: light-dark(hsl(40 36% 89%), hsl(218 18% 13.5%));
 
-/* Density */
-html[data-spw-component-density="dense"] {
-  --spw-density-space-scale: 0.9;
-  --spw-flow-space: calc(var(--spw-rhythm-unit) * 0.9);
-  --spw-component-gap: calc(var(--spw-rhythm-unit) * 0.8);
-  --spw-component-gap-tight: calc(var(--spw-rhythm-unit) * 0.42);
-  --spw-component-gap-loose: calc(var(--spw-rhythm-unit) * 1);
-  --spw-component-gap-roomy: calc(var(--spw-rhythm-unit) * 1.28);
-  --spw-component-pad: calc(var(--spw-rhythm-unit) * 0.78);
-  --spw-component-pad-tight: calc(var(--spw-rhythm-unit) * 0.56);
-  --spw-component-pad-loose: calc(var(--spw-rhythm-unit) * 0.92);
-  --spw-component-pad-roomy: calc(var(--spw-rhythm-unit) * 1.12);
-  --spw-surface-gap: calc(var(--spw-rhythm-unit) * 0.8);
-  --spw-surface-padding: clamp(
-    calc(var(--spw-rhythm-unit) * 0.9),
-    2.1vw,
-    calc(var(--spw-rhythm-unit) * 1.35)
-  );
-  --spw-control-min-height: 2.05rem;
-  --spw-control-padding-block: 0.22rem;
-  --spw-control-padding-inline: 0.62rem;
-}
+    --paper: light-dark(hsl(42 34% 95%), hsl(216 14% 12.5%));
+    --paper-warm: light-dark(hsl(39 44% 93%), hsl(32 12% 14.5%));
+    --paper-cool: light-dark(hsl(210 24% 95%), hsl(214 14% 15.5%));
+    --paper-ink: light-dark(rgba(var(--charcoal-rgb), 0.92), rgba(232, 238, 236, 0.92));
+    --paper-rule: light-dark(rgba(var(--charcoal-rgb), 0.12), rgba(232, 238, 236, 0.14));
 
-html[data-spw-component-density="roomy"] {
-  --spw-density-space-scale: 1.12;
-  --spw-flow-space: calc(var(--spw-rhythm-unit) * 1.08);
-  --spw-component-gap: calc(var(--spw-rhythm-unit) * 1);
-  --spw-component-gap-tight: calc(var(--spw-rhythm-unit) * 0.66);
-  --spw-component-gap-loose: calc(var(--spw-rhythm-unit) * 1.3);
-  --spw-component-gap-roomy: calc(var(--spw-rhythm-unit) * 1.72);
-  --spw-component-pad: calc(var(--spw-rhythm-unit) * 1);
-  --spw-component-pad-tight: calc(var(--spw-rhythm-unit) * 0.74);
-  --spw-component-pad-loose: calc(var(--spw-rhythm-unit) * 1.24);
-  --spw-component-pad-roomy: calc(var(--spw-rhythm-unit) * 1.56);
-  --spw-surface-gap: calc(var(--spw-rhythm-unit) * 1);
-  --spw-surface-padding: clamp(
-    calc(var(--spw-rhythm-unit) * 1.15),
-    2.7vw,
-    calc(var(--spw-rhythm-unit) * 1.9)
-  );
-  --spw-control-min-height: 2.22rem;
-  --spw-control-padding-block: 0.3rem;
-  --spw-control-padding-inline: 0.76rem;
+    --surface: light-dark(rgba(255, 255, 255, 0.82), rgba(20, 26, 31, 0.82));
+    --surface-strong: light-dark(rgba(255, 255, 255, 0.94), rgba(28, 36, 42, 0.94));
+    --surface-soft: light-dark(rgba(255, 255, 255, 0.65), rgba(20, 26, 31, 0.62));
+    --surface-code: light-dark(rgba(18, 23, 27, 0.96), rgba(10, 14, 17, 0.98));
+    --surface-matte: light-dark(rgba(250, 248, 243, 0.96), rgba(26, 33, 39, 0.97));
+    --surface-matte-strong: light-dark(rgba(255, 253, 248, 0.99), rgba(33, 41, 48, 0.99));
+    --surface-contrast: light-dark(rgba(255, 255, 255, 0.99), rgba(36, 45, 52, 0.99));
+    --surface-contrast-soft: light-dark(rgba(248, 244, 236, 0.96), rgba(28, 36, 42, 0.97));
+    --surface-panel: light-dark(rgba(255, 255, 255, 0.88), rgba(26, 34, 40, 0.92));
+    --surface-panel-strong: light-dark(rgba(255, 255, 255, 0.96), rgba(33, 42, 49, 0.96));
+    --surface-glass: light-dark(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08));
+    --surface-shadowed: light-dark(rgba(255, 255, 255, 0.76), rgba(22, 28, 34, 0.76));
+
+    --ink-strong: light-dark(rgba(var(--charcoal-rgb), 0.96), rgba(236, 241, 238, 0.96));
+    --ink: light-dark(rgba(var(--charcoal-rgb), 0.92), rgba(228, 235, 232, 0.92));
+    --ink-soft: light-dark(rgba(var(--charcoal-rgb), 0.8), rgba(214, 224, 220, 0.90));
+    --ink-mid: light-dark(rgba(var(--charcoal-rgb), 0.68), rgba(214, 224, 220, 0.80));
+    --ink-muted: light-dark(rgba(var(--charcoal-rgb), 0.58), rgba(202, 214, 210, 0.72));
+    --ink-faint: light-dark(rgba(var(--charcoal-rgb), 0.42), rgba(202, 214, 210, 0.62));
+    --ink-speculative: light-dark(rgba(var(--charcoal-rgb), 0.24), rgba(190, 202, 198, 0.18));
+    --ink-disabled: light-dark(rgba(var(--charcoal-rgb), 0.24), rgba(190, 202, 198, 0.24));
+    --ink-on-matte: light-dark(rgba(var(--charcoal-rgb), 0.96), rgba(246, 250, 248, 0.97));
+    --ink-on-matte-soft: light-dark(rgba(var(--charcoal-rgb), 0.78), rgba(220, 230, 226, 0.84));
+    --ink-on-matte-strong: light-dark(rgba(var(--charcoal-rgb), 0.98), rgba(255, 255, 255, 0.98));
+    --ink-on-contrast: light-dark(rgba(var(--charcoal-rgb), 0.98), rgba(255, 255, 255, 0.98));
+    --ink-on-contrast-soft: light-dark(rgba(var(--charcoal-rgb), 0.86), rgba(240, 246, 245, 0.9));
+
+    --line: light-dark(rgba(var(--charcoal-rgb), 0.14), rgba(228, 235, 232, 0.14));
+    --line-strong: light-dark(rgba(0, 128, 128, 0.34), rgba(96, 210, 210, 0.34));
+    --line-matte: light-dark(rgba(var(--charcoal-rgb), 0.09), rgba(228, 235, 232, 0.09));
+    --line-quiet: light-dark(rgba(var(--charcoal-rgb), 0.07), rgba(228, 235, 232, 0.07));
+
+    --specular: light-dark(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.10));
+    --specular-soft: light-dark(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06));
+    --surface-sheen: light-dark(rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+    --shadow-color: light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.45));
+    --floating-bg-warm: light-dark(rgba(255, 251, 242, 0.92), rgba(36, 32, 28, 0.92));
+
+    --teal: light-dark(hsl(180 72% 30%), hsl(180 58% 58%));
+    --teal-deep: light-dark(hsl(180 70% 18%), hsl(180 52% 42%));
+    --teal-soft: light-dark(hsla(180, 72%, 30%, 0.7), hsla(180, 58%, 58%, 0.78));
+    --amber: light-dark(hsl(42 78% 48%), hsl(42 70% 62%));
+    --pink: light-dark(hsl(342 48% 46%), hsl(342 48% 68%));
+    --violet: light-dark(hsl(268 36% 42%), hsl(268 42% 70%));
+    --resonance-accent: light-dark(hsl(188 54% 45%), hsl(188 54% 62%));
+
+    --op-frame-color: light-dark(hsl(180 74% 28%), hsl(180 62% 62%));
+    --op-probe-color: light-dark(hsl(268 54% 44%), hsl(268 48% 72%));
+    --op-ref-color: light-dark(hsl(214 66% 40%), hsl(214 58% 68%));
+    --op-object-color: light-dark(hsl(36 82% 38%), hsl(36 70% 64%));
+    --op-merge-color: light-dark(hsl(188 42% 34%), hsl(188 42% 64%));
+    --op-binding-color: light-dark(hsl(24 48% 34%), hsl(24 48% 66%));
+    --op-action-color: light-dark(hsl(176 74% 24%), hsl(176 58% 58%));
+    --op-topic-color: light-dark(hsl(168 62% 30%), hsl(168 52% 62%));
+    --op-surface-color: light-dark(hsl(180 52% 30%), hsl(180 48% 62%));
+    --op-baseline-color: light-dark(hsl(42 18% 30%), hsl(42 24% 68%));
+    --op-stream-color: light-dark(hsl(160 44% 32%), hsl(160 42% 62%));
+    --op-meta-color: light-dark(hsl(220 34% 36%), hsl(220 38% 72%));
+    --op-normalize-color: light-dark(hsl(95 28% 34%), hsl(95 30% 66%));
+    --op-pragma-color: light-dark(hsl(0 34% 38%), hsl(0 44% 72%));
+
+    --op-frame-bg-soft: light-dark(
+      color-mix(in srgb, var(--op-frame-color) 7%, transparent),
+      color-mix(in srgb, var(--op-frame-color) 16%, transparent)
+    );
+    --op-probe-bg-soft: light-dark(rgba(245, 238, 255, 0.72), color-mix(in srgb, var(--op-probe-color) 16%, transparent));
+    --op-ref-bg-soft: light-dark(rgba(235, 244, 255, 0.72), color-mix(in srgb, var(--op-ref-color) 16%, transparent));
+    --op-object-bg-soft: light-dark(rgba(255, 248, 235, 0.72), color-mix(in srgb, var(--op-object-color) 16%, transparent));
+    --op-merge-bg-soft: light-dark(rgba(232, 247, 250, 0.68), color-mix(in srgb, var(--op-merge-color) 16%, transparent));
+    --op-binding-bg-soft: light-dark(rgba(255, 242, 232, 0.68), color-mix(in srgb, var(--op-binding-color) 16%, transparent));
+    --op-action-bg-soft: light-dark(rgba(230, 248, 248, 0.72), color-mix(in srgb, var(--op-action-color) 16%, transparent));
+    --op-topic-bg-soft: light-dark(rgba(228, 248, 246, 0.72), color-mix(in srgb, var(--op-topic-color) 16%, transparent));
+    --op-surface-bg-soft: light-dark(rgba(230, 248, 248, 0.6), color-mix(in srgb, var(--op-surface-color) 16%, transparent));
+    --op-layer-color: var(--ink-soft);
+    --op-layer-border: var(--line);
+    --op-layer-bg-soft: light-dark(rgba(255, 255, 255, 0.5), color-mix(in srgb, var(--surface-strong) 70%, transparent));
+  }
 }
 
 /* Dark mode */
 html[data-spw-color-mode="dark"] {
-  --bg: hsl(214 18% 10%);
-  --bg-deep: hsl(214 22% 7%);
-  --bg-field: hsl(214 15% 13%);
-  --bg-ritual: hsl(216 14% 15%);
+  --bg: hsl(218 20% 8.5%);
+  --bg-deep: hsl(220 24% 6%);
+  --bg-field: hsl(216 16% 12%);
+  --bg-ritual: hsl(218 18% 13.5%);
 
-  --paper: hsl(214 14% 13%);
-  --paper-warm: hsl(32 12% 15%);
-  --paper-cool: hsl(214 14% 16%);
-  --paper-ink: rgba(228, 235, 232, 0.92);
-  --paper-rule: rgba(228, 235, 232, 0.14);
+  --paper: hsl(216 14% 12.5%);
+  --paper-warm: hsl(32 12% 14.5%);
+  --paper-cool: hsl(214 14% 15.5%);
+  --paper-ink: rgba(232, 238, 236, 0.92);
+  --paper-rule: rgba(232, 238, 236, 0.14);
 
-  --surface: rgba(18, 24, 28, 0.78);
-  --surface-strong: rgba(25, 32, 37, 0.92);
-  --surface-soft: rgba(18, 24, 28, 0.58);
+  --surface: rgba(20, 26, 31, 0.82);
+  --surface-strong: rgba(28, 36, 42, 0.94);
+  --surface-soft: rgba(20, 26, 31, 0.62);
   --surface-code: rgba(10, 14, 17, 0.98);
-  --surface-matte: rgba(24, 30, 35, 0.96);
-  --surface-matte-strong: rgba(31, 38, 44, 0.98);
-  --surface-contrast: rgba(34, 42, 48, 0.98);
-  --surface-contrast-soft: rgba(26, 33, 39, 0.97);
-  --surface-panel: rgba(24, 31, 36, 0.9);
-  --surface-panel-strong: rgba(30, 38, 44, 0.95);
+  --surface-matte: rgba(26, 33, 39, 0.97);
+  --surface-matte-strong: rgba(33, 41, 48, 0.99);
+  --surface-contrast: rgba(36, 45, 52, 0.99);
+  --surface-contrast-soft: rgba(28, 36, 42, 0.97);
+  --surface-panel: rgba(26, 34, 40, 0.92);
+  --surface-panel-strong: rgba(33, 42, 49, 0.96);
   --surface-glass: rgba(255, 255, 255, 0.08);
-  --surface-shadowed: rgba(20, 26, 31, 0.72);
+  --surface-shadowed: rgba(22, 28, 34, 0.76);
 
   --ink-strong: rgba(236, 241, 238, 0.96);
   --ink: rgba(228, 235, 232, 0.92);
-  --ink-soft: rgba(202, 214, 210, 0.84);
-  --ink-mid: rgba(202, 214, 210, 0.68);
-  --ink-faint: rgba(202, 214, 210, 0.52);
+  --ink-soft: rgba(214, 224, 220, 0.90);
+  --ink-mid: rgba(214, 224, 220, 0.80);
+  --ink-muted: rgba(202, 214, 210, 0.72);
+  --ink-faint: rgba(202, 214, 210, 0.62);
   --ink-speculative: rgba(190, 202, 198, 0.18);
   --ink-disabled: rgba(190, 202, 198, 0.24);
   --ink-on-matte: rgba(246, 250, 248, 0.97);
@@ -1699,423 +2195,100 @@ html[data-spw-color-mode="dark"] {
   --text-on-matte-strong: var(--ink-on-matte-strong);
   --text-on-contrast: var(--ink-on-contrast);
   --text-on-contrast-soft: var(--ink-on-contrast-soft);
+  --text-color: var(--ink);
+  --text-muted: var(--ink-muted);
+  --code-color: var(--ink);
 
   --line: rgba(228, 235, 232, 0.14);
   --line-strong: rgba(96, 210, 210, 0.34);
   --line-matte: rgba(228, 235, 232, 0.09);
   --line-quiet: rgba(228, 235, 232, 0.07);
+  --line-dim: var(--line-quiet);
+  --border-soft: var(--line-quiet);
+  --border-color: var(--line);
+  --card-border: var(--line);
+  --page-bg: var(--bg-field);
 
   --focus-ring: 0 0 0 3px rgba(96, 210, 210, 0.22);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.18);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
-  --shadow-base: 0 4px 12px rgba(0, 0, 0, 0.22);
-  --shadow-active: 0 8px 28px rgba(0, 0, 0, 0.32);
-  --shadow-projecting: 0 14px 34px rgba(0, 0, 0, 0.38);
+  --specular: rgba(255, 255, 255, 0.10);
+  --specular-soft: rgba(255, 255, 255, 0.06);
+  --surface-sheen: rgba(255, 255, 255, 0.04);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-base: 0 2px 4px rgba(0, 0, 0, 0.28), 0 8px 24px -4px rgba(0, 0, 0, 0.44);
+  --shadow-active: 0 4px 10px rgba(0, 0, 0, 0.34), 0 16px 38px -4px rgba(0, 0, 0, 0.54);
+  --shadow-projecting: 0 8px 18px rgba(0, 0, 0, 0.38), 0 24px 54px -6px rgba(0, 0, 0, 0.62);
+  --shadow-color: rgba(0, 0, 0, 0.45);
+
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 28px -4px rgba(0, 0, 0, 0.44);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 40px -4px rgba(0, 0, 0, 0.54);
+  --card-highlight: inset 0 1px 0 var(--specular);
+  --floating-bg: var(--surface-strong);
+  --floating-bg-warm: rgba(36, 32, 28, 0.92);
+  --floating-shadow: 0 8px 32px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
+
+  --teal: hsl(180 58% 58%);
+  --teal-deep: hsl(180 52% 42%);
+  --teal-soft: hsla(180, 58%, 58%, 0.78);
+  --amber: hsl(42 70% 62%);
+  --pink: hsl(342 48% 68%);
+  --violet: hsl(268 42% 70%);
+  --resonance-accent: hsl(188 54% 62%);
+
+  --op-frame-color: hsl(180 62% 62%);
+  --op-probe-color: hsl(268 48% 72%);
+  --op-ref-color: hsl(214 58% 68%);
+  --op-object-color: hsl(36 70% 64%);
+  --op-merge-color: hsl(188 42% 64%);
+  --op-binding-color: hsl(24 48% 66%);
+  --op-action-color: hsl(176 58% 58%);
+  --op-topic-color: hsl(168 52% 62%);
+  --op-surface-color: hsl(180 48% 62%);
+  --op-baseline-color: hsl(42 24% 68%);
+  --op-stream-color: hsl(160 42% 62%);
+  --op-meta-color: hsl(220 38% 72%);
+  --op-normalize-color: hsl(95 30% 66%);
+  --op-pragma-color: hsl(0 44% 72%);
+  --op-frame-bg-soft: color-mix(in srgb, var(--op-frame-color) 16%, transparent);
+  --op-probe-bg-soft: color-mix(in srgb, var(--op-probe-color) 16%, transparent);
+  --op-ref-bg-soft: color-mix(in srgb, var(--op-ref-color) 16%, transparent);
+  --op-object-bg-soft: color-mix(in srgb, var(--op-object-color) 16%, transparent);
+  --op-merge-bg-soft: color-mix(in srgb, var(--op-merge-color) 16%, transparent);
+  --op-binding-bg-soft: color-mix(in srgb, var(--op-binding-color) 16%, transparent);
+  --op-action-bg-soft: color-mix(in srgb, var(--op-action-color) 16%, transparent);
+  --op-topic-bg-soft: color-mix(in srgb, var(--op-topic-color) 16%, transparent);
+  --op-surface-bg-soft: color-mix(in srgb, var(--op-surface-color) 16%, transparent);
+  --op-layer-color: var(--ink-soft);
+  --op-layer-border: var(--line);
+  --op-layer-bg-soft: color-mix(in srgb, var(--surface-strong) 70%, transparent);
 
   --climate-badge-bg: color-mix(in srgb, var(--climate-accent) 16%, var(--surface-strong));
-  --climate-badge-text: color-mix(in srgb, var(--climate-accent) 56%, white);
+  --climate-badge-text: color-mix(in srgb, var(--climate-accent) 56%, var(--ink-strong));
   --climate-menu-bg: color-mix(in srgb, var(--surface-strong) 90%, var(--climate-accent) 10%);
 }
 
-/* Theme packs */
-html[data-spw-theme-pack="neutral-paper"] {
-  --bg: hsl(42 28% 93%);
-  --bg-field: hsl(44 32% 97%);
-  --paper: hsl(42 30% 97%);
-  --paper-warm: hsl(40 30% 94%);
-  --surface: rgba(255, 253, 249, 0.78);
-  --surface-strong: rgba(255, 254, 251, 0.92);
-  --surface-matte: rgba(249, 244, 235, 0.96);
-  --surface-matte-strong: rgba(255, 251, 244, 0.98);
-  --surface-contrast: rgba(255, 254, 250, 0.99);
-  --surface-panel: rgba(253, 250, 245, 0.86);
-  --surface-panel-strong: rgba(255, 252, 248, 0.96);
-  --teal: hsl(184 60% 29%);
-  --amber: hsl(35 68% 42%);
-  --ink-strong: rgba(28, 26, 22, 0.98);
-  --ink: rgba(36, 33, 28, 0.94);
-  --ink-soft: rgba(62, 56, 48, 0.76);
-  --line: rgba(58, 48, 36, 0.14);
-  --line-strong: rgba(22, 110, 118, 0.26);
-}
-
-html[data-spw-theme-pack="ritual-vellum"] {
-  --bg: hsl(34 48% 86%);
-  --bg-field: hsl(40 40% 94%);
-  --surface: rgba(252, 244, 232, 0.78);
-  --surface-strong: rgba(254, 248, 238, 0.92);
-  --surface-panel: rgba(250, 241, 227, 0.86);
-  --surface-panel-strong: rgba(253, 246, 235, 0.95);
-  --surface-matte: rgba(250, 244, 230, 0.94);
-  --surface-matte-strong: rgba(255, 249, 238, 0.98);
-  --surface-contrast: rgba(255, 250, 242, 0.99);
-  --paper: hsl(38 46% 94%);
-  --paper-warm: hsl(32 54% 90%);
-  --teal: hsl(176 40% 28%);
-  --amber: hsl(34 74% 44%);
-  --violet: hsl(320 22% 40%);
-  --ink-strong: rgba(34, 26, 20, 0.98);
-  --ink: rgba(42, 33, 25, 0.94);
-  --ink-soft: rgba(78, 60, 44, 0.78);
-  --line: rgba(84, 61, 42, 0.15);
-  --line-strong: rgba(126, 82, 39, 0.26);
-}
-
-html[data-spw-theme-pack="oxide-ledger"] {
-  --bg: hsl(164 24% 84%);
-  --bg-field: hsl(170 30% 94%);
-  --paper: hsl(164 30% 95%);
-  --paper-warm: hsl(38 20% 91%);
-  --surface: rgba(244, 251, 248, 0.8);
-  --surface-strong: rgba(249, 254, 251, 0.93);
-  --surface-matte: rgba(238, 248, 244, 0.96);
-  --surface-matte-strong: rgba(247, 253, 250, 0.98);
-  --surface-contrast: rgba(251, 255, 253, 0.99);
-  --surface-panel: rgba(239, 248, 244, 0.88);
-  --surface-panel-strong: rgba(246, 252, 249, 0.96);
-  --teal: hsl(172 58% 26%);
-  --amber: hsl(24 48% 40%);
-  --ink-strong: rgba(19, 30, 28, 0.98);
-  --ink: rgba(24, 39, 36, 0.94);
-  --ink-soft: rgba(48, 72, 67, 0.78);
-  --line: rgba(31, 74, 66, 0.15);
-  --line-strong: hsla(172, 58%, 26%, 0.32);
-}
-
-html[data-spw-theme-pack="electric-studio"] {
-  --bg: hsl(208 54% 91%);
-  --bg-field: hsl(212 62% 97%);
-  --paper: hsl(208 58% 96%);
-  --paper-warm: hsl(222 36% 94%);
-  --surface: rgba(247, 251, 255, 0.76);
-  --surface-strong: rgba(251, 253, 255, 0.92);
-  --surface-matte: rgba(238, 246, 255, 0.96);
-  --surface-matte-strong: rgba(247, 252, 255, 0.98);
-  --surface-contrast: rgba(252, 254, 255, 0.99);
-  --surface-panel: rgba(241, 248, 255, 0.86);
-  --surface-panel-strong: rgba(247, 251, 255, 0.95);
-  --teal: hsl(186 78% 30%);
-  --violet: hsl(264 58% 48%);
-  --blue: hsl(214 74% 46%);
-  --resonance-accent: hsl(192 78% 50%);
-  --ink-strong: rgba(18, 24, 35, 0.98);
-  --ink: rgba(24, 30, 42, 0.94);
-  --ink-soft: rgba(53, 67, 92, 0.76);
-  --line: rgba(39, 83, 130, 0.16);
-  --line-strong: rgba(34, 138, 156, 0.3);
-}
-
-html[data-spw-theme-pack="copper-brace"] {
-  --bg: hsl(28 56% 86%);
-  --bg-field: hsl(34 50% 95%);
-  --paper: hsl(30 54% 95%);
-  --paper-warm: hsl(26 50% 91%);
-  --surface: rgba(253, 246, 238, 0.78);
-  --surface-strong: rgba(255, 249, 242, 0.92);
-  --surface-matte: rgba(250, 238, 225, 0.96);
-  --surface-matte-strong: rgba(255, 247, 238, 0.98);
-  --surface-contrast: rgba(255, 250, 244, 0.99);
-  --surface-panel: rgba(249, 239, 228, 0.87);
-  --surface-panel-strong: rgba(253, 244, 234, 0.95);
-  --teal: hsl(178 44% 27%);
-  --amber: hsl(30 72% 43%);
-  --op-binding-color: hsl(20 58% 34%);
-  --ink-strong: rgba(34, 23, 18, 0.98);
-  --ink: rgba(42, 29, 23, 0.94);
-  --ink-soft: rgba(80, 58, 45, 0.78);
-  --line: rgba(94, 63, 36, 0.16);
-  --line-strong: rgba(153, 91, 31, 0.28);
-}
-
-html[data-spw-theme-pack="glass-console"] {
-  --bg: hsl(204 28% 88%);
-  --bg-field: hsl(206 34% 95%);
-  --paper: hsl(206 34% 96%);
-  --paper-warm: hsl(198 20% 93%);
-  --surface: rgba(255, 255, 255, 0.72);
-  --surface-strong: rgba(255, 255, 255, 0.88);
-  --surface-matte: rgba(239, 247, 252, 0.96);
-  --surface-matte-strong: rgba(248, 252, 255, 0.98);
-  --surface-contrast: rgba(252, 254, 255, 0.99);
-  --surface-panel: rgba(255, 255, 255, 0.78);
-  --surface-panel-strong: rgba(255, 255, 255, 0.92);
-  --surface-glass: rgba(255, 255, 255, 0.24);
-  --teal: hsl(192 62% 30%);
-  --blue: hsl(214 62% 42%);
-  --ink-strong: rgba(var(--charcoal-rgb), 0.98);
-  --ink: rgba(var(--charcoal-rgb), 0.94);
-  --ink-soft: rgba(var(--charcoal-rgb), 0.82);
-  --ink-mid: rgba(var(--charcoal-rgb), 0.7);
-  --line: rgba(28, 64, 88, 0.14);
-  --line-strong: rgba(26, 122, 146, 0.24);
-  --material-blur: 10px;
-  --material-transmission: 0.18;
-}
-
-html[data-spw-color-mode="dark"][data-spw-theme-pack="neutral-paper"] {
-  --bg: hsl(34 14% 11%);
-  --bg-field: hsl(36 12% 14%);
-  --paper: hsl(34 12% 14%);
-  --paper-warm: hsl(28 14% 16%);
-  --surface: rgba(28, 24, 20, 0.78);
-  --surface-strong: rgba(36, 31, 26, 0.92);
-  --surface-matte: rgba(41, 35, 29, 0.96);
-  --surface-matte-strong: rgba(48, 41, 34, 0.98);
-  --surface-contrast: rgba(54, 46, 38, 0.98);
-  --surface-panel: rgba(33, 28, 24, 0.9);
-  --surface-panel-strong: rgba(40, 34, 29, 0.95);
-  --surface-glass: rgba(255, 245, 232, 0.06);
-  --teal: hsl(184 52% 63%);
-  --amber: hsl(36 66% 62%);
-  --ink-strong: rgba(242, 237, 230, 0.97);
-  --ink: rgba(234, 228, 220, 0.93);
-  --ink-soft: rgba(197, 188, 177, 0.78);
-  --ink-mid: rgba(197, 188, 177, 0.6);
-  --line: rgba(234, 228, 220, 0.14);
-  --line-strong: rgba(112, 196, 196, 0.3);
-}
-
-html[data-spw-color-mode="dark"][data-spw-theme-pack="glass-console"] {
-  --bg: hsl(214 18% 10%);
-  --bg-field: hsl(210 18% 13%);
-  --paper: hsl(212 16% 13%);
-  --paper-warm: hsl(206 12% 16%);
-  --surface: rgba(18, 24, 28, 0.78);
-  --surface-strong: rgba(25, 32, 37, 0.92);
-  --surface-matte: rgba(28, 36, 42, 0.96);
-  --surface-matte-strong: rgba(34, 43, 50, 0.98);
-  --surface-contrast: rgba(38, 48, 56, 0.98);
-  --surface-panel: rgba(24, 31, 36, 0.9);
-  --surface-panel-strong: rgba(30, 38, 44, 0.95);
-  --surface-glass: rgba(255, 255, 255, 0.08);
-  --teal: hsl(190 70% 64%);
-  --blue: hsl(214 70% 66%);
-  --ink-strong: rgba(236, 241, 238, 0.96);
-  --ink: rgba(228, 235, 232, 0.92);
-  --ink-soft: rgba(190, 202, 198, 0.78);
-  --ink-mid: rgba(190, 202, 198, 0.6);
-  --line: rgba(228, 235, 232, 0.14);
-  --line-strong: rgba(96, 210, 210, 0.34);
-}
-
-html[data-spw-color-mode="dark"][data-spw-theme-pack="ritual-vellum"] {
-  --bg: hsl(18 18% 11%);
-  --bg-field: hsl(24 18% 14%);
-  --paper: hsl(22 18% 14%);
-  --paper-warm: hsl(16 20% 17%);
-  --surface: rgba(36, 26, 22, 0.78);
-  --surface-strong: rgba(44, 32, 26, 0.92);
-  --surface-matte: rgba(48, 36, 30, 0.96);
-  --surface-matte-strong: rgba(56, 42, 34, 0.98);
-  --surface-contrast: rgba(64, 48, 38, 0.98);
-  --surface-panel: rgba(41, 30, 24, 0.9);
-  --surface-panel-strong: rgba(48, 35, 28, 0.95);
-  --surface-glass: rgba(255, 244, 232, 0.06);
-  --teal: hsl(176 42% 62%);
-  --amber: hsl(35 70% 60%);
-  --violet: hsl(330 30% 68%);
-  --ink-strong: rgba(245, 233, 224, 0.97);
-  --ink: rgba(237, 225, 216, 0.93);
-  --ink-soft: rgba(201, 183, 169, 0.78);
-  --ink-mid: rgba(201, 183, 169, 0.6);
-  --line: rgba(237, 225, 216, 0.14);
-  --line-strong: rgba(196, 145, 86, 0.32);
-}
-
-html[data-spw-color-mode="dark"][data-spw-theme-pack="oxide-ledger"] {
-  --bg: hsl(166 24% 10%);
-  --bg-field: hsl(170 22% 13%);
-  --paper: hsl(168 20% 13%);
-  --paper-warm: hsl(34 14% 15%);
-  --surface: rgba(18, 31, 28, 0.78);
-  --surface-strong: rgba(24, 39, 35, 0.92);
-  --surface-matte: rgba(27, 44, 39, 0.96);
-  --surface-matte-strong: rgba(33, 51, 46, 0.98);
-  --surface-contrast: rgba(38, 59, 53, 0.98);
-  --surface-panel: rgba(23, 36, 33, 0.9);
-  --surface-panel-strong: rgba(29, 43, 39, 0.95);
-  --surface-glass: rgba(229, 255, 248, 0.06);
-  --teal: hsl(168 58% 62%);
-  --amber: hsl(28 46% 61%);
-  --ink-strong: rgba(231, 244, 239, 0.97);
-  --ink: rgba(223, 236, 231, 0.93);
-  --ink-soft: rgba(181, 201, 194, 0.78);
-  --ink-mid: rgba(181, 201, 194, 0.6);
-  --line: rgba(223, 236, 231, 0.14);
-  --line-strong: rgba(92, 204, 183, 0.32);
-}
-
-html[data-spw-color-mode="dark"][data-spw-theme-pack="electric-studio"] {
-  --bg: hsl(226 26% 11%);
-  --bg-field: hsl(220 24% 14%);
-  --paper: hsl(222 22% 14%);
-  --paper-warm: hsl(234 16% 16%);
-  --surface: rgba(18, 25, 38, 0.8);
-  --surface-strong: rgba(25, 33, 48, 0.93);
-  --surface-matte: rgba(27, 36, 52, 0.96);
-  --surface-matte-strong: rgba(34, 44, 61, 0.98);
-  --surface-contrast: rgba(39, 51, 72, 0.98);
-  --surface-panel: rgba(24, 32, 46, 0.9);
-  --surface-panel-strong: rgba(30, 39, 54, 0.96);
-  --surface-glass: rgba(233, 246, 255, 0.07);
-  --teal: hsl(188 78% 62%);
-  --violet: hsl(266 70% 68%);
-  --blue: hsl(214 76% 68%);
-  --resonance-accent: hsl(194 84% 62%);
-  --ink-strong: rgba(235, 241, 250, 0.97);
-  --ink: rgba(226, 233, 244, 0.93);
-  --ink-soft: rgba(185, 197, 220, 0.79);
-  --ink-mid: rgba(185, 197, 220, 0.6);
-  --line: rgba(226, 233, 244, 0.14);
-  --line-strong: rgba(105, 191, 224, 0.34);
-}
-
-html[data-spw-color-mode="dark"][data-spw-theme-pack="copper-brace"] {
-  --bg: hsl(20 22% 10%);
-  --bg-field: hsl(28 22% 13%);
-  --paper: hsl(24 20% 13%);
-  --paper-warm: hsl(18 22% 16%);
-  --surface: rgba(36, 24, 19, 0.79);
-  --surface-strong: rgba(44, 30, 24, 0.93);
-  --surface-matte: rgba(49, 34, 27, 0.96);
-  --surface-matte-strong: rgba(58, 40, 31, 0.98);
-  --surface-contrast: rgba(66, 46, 36, 0.98);
-  --surface-panel: rgba(41, 28, 22, 0.9);
-  --surface-panel-strong: rgba(48, 34, 27, 0.96);
-  --surface-glass: rgba(255, 240, 230, 0.06);
-  --teal: hsl(178 46% 62%);
-  --amber: hsl(31 74% 60%);
-  --op-binding-color: hsl(20 62% 66%);
-  --ink-strong: rgba(244, 234, 226, 0.97);
-  --ink: rgba(236, 226, 218, 0.93);
-  --ink-soft: rgba(201, 184, 171, 0.78);
-  --ink-mid: rgba(201, 184, 171, 0.6);
-  --line: rgba(236, 226, 218, 0.14);
-  --line-strong: rgba(214, 141, 77, 0.32);
-}
-
+/* Shadows are not <color>, so light-dark() cannot carry them. Auto borrows
+   the explicit-dark stacks when the OS is dark; specular/ink already follow
+   color-scheme from the block above. */
 @media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="neutral-paper"] {
-    --bg: hsl(34 14% 11%);
-    --bg-field: hsl(36 12% 14%);
-    --paper: hsl(34 12% 14%);
-    --paper-warm: hsl(28 14% 16%);
-    --surface: rgba(28, 24, 20, 0.78);
-    --surface-strong: rgba(36, 31, 26, 0.92);
-    --surface-panel: rgba(33, 28, 24, 0.9);
-    --surface-panel-strong: rgba(40, 34, 29, 0.95);
-    --surface-glass: rgba(255, 245, 232, 0.06);
-    --teal: hsl(184 52% 63%);
-    --amber: hsl(36 66% 62%);
-    --ink-strong: rgba(242, 237, 230, 0.97);
-    --ink: rgba(234, 228, 220, 0.93);
-    --ink-soft: rgba(197, 188, 177, 0.78);
-    --ink-mid: rgba(197, 188, 177, 0.6);
-    --line: rgba(234, 228, 220, 0.14);
-    --line-strong: rgba(112, 196, 196, 0.3);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="glass-console"],
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="ritual-vellum"],
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="oxide-ledger"],
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="electric-studio"],
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="copper-brace"] {
-    --bg: hsl(214 18% 10%);
-    --bg-field: hsl(214 15% 13%);
-    --paper: hsl(214 14% 13%);
-    --paper-warm: hsl(32 12% 15%);
-    --surface: rgba(18, 24, 28, 0.78);
-    --surface-strong: rgba(25, 32, 37, 0.92);
-    --surface-panel: rgba(24, 31, 36, 0.9);
-    --surface-panel-strong: rgba(30, 38, 44, 0.95);
-    --surface-glass: rgba(255, 255, 255, 0.08);
-    --ink-strong: rgba(236, 241, 238, 0.96);
-    --ink: rgba(228, 235, 232, 0.92);
-    --ink-soft: rgba(190, 202, 198, 0.78);
-    --ink-mid: rgba(190, 202, 198, 0.6);
-    --line: rgba(228, 235, 232, 0.14);
-    --line-strong: rgba(96, 210, 210, 0.34);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="glass-console"] {
-    --bg: hsl(214 18% 10%);
-    --bg-field: hsl(210 18% 13%);
-    --paper: hsl(212 16% 13%);
-    --paper-warm: hsl(206 12% 16%);
-    --surface: rgba(18, 24, 28, 0.78);
-    --surface-strong: rgba(25, 32, 37, 0.92);
-    --surface-panel: rgba(24, 31, 36, 0.9);
-    --surface-panel-strong: rgba(30, 38, 44, 0.95);
-    --surface-glass: rgba(255, 255, 255, 0.08);
-    --teal: hsl(190 70% 64%);
-    --blue: hsl(214 70% 66%);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="ritual-vellum"] {
-    --bg: hsl(18 18% 11%);
-    --bg-field: hsl(24 18% 14%);
-    --paper: hsl(22 18% 14%);
-    --paper-warm: hsl(16 20% 17%);
-    --surface: rgba(36, 26, 22, 0.78);
-    --surface-strong: rgba(44, 32, 26, 0.92);
-    --surface-panel: rgba(41, 30, 24, 0.9);
-    --surface-panel-strong: rgba(48, 35, 28, 0.95);
-    --surface-glass: rgba(255, 244, 232, 0.06);
-    --teal: hsl(176 42% 62%);
-    --amber: hsl(35 70% 60%);
-    --violet: hsl(330 30% 68%);
-    --line-strong: rgba(196, 145, 86, 0.32);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="oxide-ledger"] {
-    --bg: hsl(166 24% 10%);
-    --bg-field: hsl(170 22% 13%);
-    --paper: hsl(168 20% 13%);
-    --paper-warm: hsl(34 14% 15%);
-    --surface: rgba(18, 31, 28, 0.78);
-    --surface-strong: rgba(24, 39, 35, 0.92);
-    --surface-panel: rgba(23, 36, 33, 0.9);
-    --surface-panel-strong: rgba(29, 43, 39, 0.95);
-    --surface-glass: rgba(229, 255, 248, 0.06);
-    --teal: hsl(168 58% 62%);
-    --amber: hsl(28 46% 61%);
-    --line-strong: rgba(92, 204, 183, 0.32);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="electric-studio"] {
-    --bg: hsl(226 26% 11%);
-    --bg-field: hsl(220 24% 14%);
-    --paper: hsl(222 22% 14%);
-    --paper-warm: hsl(234 16% 16%);
-    --surface: rgba(18, 25, 38, 0.8);
-    --surface-strong: rgba(25, 33, 48, 0.93);
-    --surface-panel: rgba(24, 32, 46, 0.9);
-    --surface-panel-strong: rgba(30, 39, 54, 0.96);
-    --surface-glass: rgba(233, 246, 255, 0.07);
-    --teal: hsl(188 78% 62%);
-    --violet: hsl(266 70% 68%);
-    --blue: hsl(214 76% 68%);
-    --resonance-accent: hsl(194 84% 62%);
-    --line-strong: rgba(105, 191, 224, 0.34);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-theme-pack="copper-brace"] {
-    --bg: hsl(20 22% 10%);
-    --bg-field: hsl(28 22% 13%);
-    --paper: hsl(24 20% 13%);
-    --paper-warm: hsl(18 22% 16%);
-    --surface: rgba(36, 24, 19, 0.79);
-    --surface-strong: rgba(44, 30, 24, 0.93);
-    --surface-panel: rgba(41, 28, 22, 0.9);
-    --surface-panel-strong: rgba(48, 34, 27, 0.96);
-    --surface-glass: rgba(255, 240, 230, 0.06);
-    --teal: hsl(178 46% 62%);
-    --amber: hsl(31 74% 60%);
-    --op-binding-color: hsl(20 62% 66%);
-    --line-strong: rgba(214, 141, 77, 0.32);
+  html[data-spw-color-mode="auto"] {
+    --focus-ring: 0 0 0 3px rgba(96, 210, 210, 0.22);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+    --shadow-base: 0 2px 4px rgba(0, 0, 0, 0.28), 0 8px 24px -4px rgba(0, 0, 0, 0.44);
+    --shadow-active: 0 4px 10px rgba(0, 0, 0, 0.34), 0 16px 38px -4px rgba(0, 0, 0, 0.54);
+    --shadow-projecting: 0 8px 18px rgba(0, 0, 0, 0.38), 0 24px 54px -6px rgba(0, 0, 0, 0.62);
+    --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 28px -4px rgba(0, 0, 0, 0.44);
+    --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 40px -4px rgba(0, 0, 0, 0.54);
+    --floating-shadow: 0 8px 32px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
   }
 }
+
+/* Theme packs live in themes/packs.css, loaded on demand by
+   kernel/theme-pack-loader.js — see that file's header. They are token
+   overrides only, so the :root defaults above stand in until it arrives. */
 
 /* ==========================================================================
    Motif + Lighting Balance (color + mind context composability)
@@ -2188,8 +2361,10 @@ html[data-spw-semantic-density="rich"] {
   --spw-region-fill-alpha: 0.07;
   --spw-control-contrast-lift: 0.16;
   --spw-spacing-scale: 1;
+  /* Settings layout tuner (site-settings-engine may overwrite).
+     measure = prose (ch); frame-max = column cap (rem); keep units distinct. */
   --spw-layout-measure: 72ch;
-  --spw-layout-frame-max: var(--page-width-reading, 68rem);
+  --spw-layout-frame-max: 100%;
   --spw-layout-column-min: 16rem;
   --spw-interaction-scale: 1;
   --spw-region-frame-line: color-mix(in srgb, var(--active-op-color) calc(var(--spw-region-frame-alpha) * 100%), var(--line));
@@ -2223,18 +2398,19 @@ html[data-spw-pedagogical-flavor="runtime"] {
 
 /* High contrast */
 html[data-spw-high-contrast="on"] {
-  --ink-strong: rgba(var(--charcoal-rgb), 1);
-  --ink: rgba(var(--charcoal-rgb), 0.98);
-  --ink-soft: rgba(var(--charcoal-rgb), 0.9);
-  --ink-on-matte: rgba(var(--charcoal-rgb), 1);
-  --ink-on-matte-strong: rgba(var(--charcoal-rgb), 1);
-  --line: rgba(var(--charcoal-rgb), 0.28);
-  --line-strong: color-mix(in srgb, var(--active-op-color) 58%, black);
+  --ink-strong: light-dark(rgba(var(--charcoal-rgb), 1), rgba(255, 255, 255, 0.98));
+  --ink: light-dark(rgba(var(--charcoal-rgb), 0.98), rgba(246, 248, 248, 0.96));
+  --ink-soft: light-dark(rgba(var(--charcoal-rgb), 0.9), rgba(230, 238, 236, 0.88));
+  --ink-on-matte: light-dark(rgba(var(--charcoal-rgb), 1), rgba(255, 255, 255, 0.98));
+  --ink-on-matte-strong: light-dark(rgba(var(--charcoal-rgb), 1), rgba(255, 255, 255, 0.99));
+  --line: light-dark(rgba(var(--charcoal-rgb), 0.28), rgba(246, 248, 248, 0.26));
+  --line-strong: color-mix(in srgb, var(--active-op-color) 58%, light-dark(black, white));
   --focus-ring: 0 0 0 4px color-mix(in srgb, var(--active-op-color) 32%, transparent);
   --climate-outline-strength: max(var(--climate-outline-strength), 0.36);
 }
 
-html[data-spw-color-mode="dark"][data-spw-high-contrast="on"] {
+html[data-spw-color-mode="dark"][data-spw-high-contrast="on"],
+html[data-spw-high-contrast="on"][data-spw-theme-pack="banked-ember"]:not([data-spw-color-mode="light"]) {
   --ink-strong: rgba(255, 255, 255, 0.98);
   --ink: rgba(246, 248, 248, 0.96);
   --ink-soft: rgba(230, 238, 236, 0.88);
@@ -2269,6 +2445,9 @@ html[data-spw-reduce-motion="on"] {
   --spw-component-settle-transition: 1ms linear;
   --spw-micro-lift-distance: 0px;
   --spw-micro-press-scale: 1;
+  --spw-hover-scale: 1;
+  --spw-armed-scale: 1;
+  --spw-burst-scale: 1;
   --spw-settle-offset-start: 0px;
   --spw-settle-offset-mid: 0px;
   --spw-settle-offset-end: 0px;
@@ -2277,86 +2456,50 @@ html[data-spw-reduce-motion="on"] {
   --spw-settle-opacity-end: 1;
 }
 
-/* Mobile rhythm */
-@media (max-width: 900px) {
+/* Device leftover is a viewport fact. Do not also restate pad/gap/flow here.
+   Atlas gutters may grow beyond the quantum on extra-wide frames. */
+@media (max-width: 56rem) {
   :root {
     --spw-device-space-scale: 0.97;
-    --spw-surface-padding: clamp(
-      calc(var(--spw-rhythm-unit) * 0.9),
-      2.4vw,
-      calc(var(--spw-rhythm-unit) * 1.3)
-    );
-    --spw-hero-gap: var(--spw-rhythm-unit);
-    --spw-slot-gap: calc(var(--spw-rhythm-unit) * 0.72);
-    --spw-shell-row-gap: 0.4rem;
-    --spw-shell-trace-gap: 0.58rem;
-    --spw-shell-surface-padding-inline: 0.46rem;
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 48rem) {
   :root {
     --spw-device-space-scale: 0.92;
-    --spw-flow-space: calc(var(--spw-rhythm-unit) * 0.88);
-    --spw-heading-flow-space-multiplier: 1.32;
-    --spw-component-gap: calc(var(--spw-rhythm-unit) * 0.78);
-    --spw-component-gap-tight: calc(var(--spw-rhythm-unit) * 0.4);
-    --spw-component-gap-loose: calc(var(--spw-rhythm-unit) * 0.96);
-    --spw-component-gap-roomy: calc(var(--spw-rhythm-unit) * 1.2);
-    --spw-component-pad: calc(var(--spw-rhythm-unit) * 0.76);
-    --spw-component-pad-tight: calc(var(--spw-rhythm-unit) * 0.56);
-    --spw-component-pad-loose: calc(var(--spw-rhythm-unit) * 0.92);
-    --spw-component-pad-roomy: calc(var(--spw-rhythm-unit) * 1.08);
-    --spw-surface-gap: calc(var(--spw-rhythm-unit) * 0.78);
-    --spw-surface-padding: calc(var(--spw-rhythm-unit) * 0.82);
-    --spw-slot-gap: calc(var(--spw-rhythm-unit) * 0.56);
-    --spw-slot-gap-tight: calc(var(--spw-rhythm-unit) * 0.34) calc(var(--spw-rhythm-unit) * 0.46);
-    --spw-hero-gap: calc(var(--spw-rhythm-unit) * 0.92);
-    --spw-shell-row-gap: 0.36rem;
-    --spw-shell-trace-gap: 0.46rem;
-    --spw-shell-surface-padding-block: 0.34rem;
-    --spw-shell-surface-padding-inline: 0.4rem;
-    --spw-shell-link-gap: 0.32rem;
-    --touch-target-compact: 2.08rem;
-    --spw-control-min-height: 2.02rem;
-    --spw-control-padding-block: 0.2rem;
-    --spw-control-padding-inline: 0.6rem;
-    --spw-control-gap: 0.24rem;
     --manuscript-margin-width: clamp(1rem, 5vw, 2rem);
     --manuscript-comment-width: min(100%, 20rem);
   }
 }
 
-@media (max-width: 760px) and (orientation: landscape), (max-width: 640px) and (max-height: 520px) {
+@media (max-width: 48rem) and (orientation: landscape), (max-width: 40rem) and (max-height: 520px) {
   :root {
     --spw-device-space-scale: 0.86;
-    --spw-flow-space: calc(var(--spw-rhythm-unit) * 0.8);
-    --spw-component-gap: calc(var(--spw-rhythm-unit) * 0.72);
-    --spw-component-gap-tight: calc(var(--spw-rhythm-unit) * 0.36);
-    --spw-component-pad: calc(var(--spw-rhythm-unit) * 0.7);
-    --spw-component-pad-tight: calc(var(--spw-rhythm-unit) * 0.5);
-    --spw-surface-gap: calc(var(--spw-rhythm-unit) * 0.72);
-    --spw-surface-padding: calc(var(--spw-rhythm-unit) * 0.72);
-    --spw-shell-row-gap: 0.3rem;
-    --spw-shell-surface-padding-block: 0.28rem;
-    --spw-shell-surface-padding-inline: 0.34rem;
-    --spw-shell-link-gap: 0.28rem;
-    --touch-target-compact: 1.98rem;
-    --spw-control-min-height: 1.96rem;
-    --spw-control-padding-block: 0.18rem;
-    --spw-control-padding-inline: 0.56rem;
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25rem) {
   :root {
     --spw-device-space-scale: 0.84;
-    --spw-flow-space: calc(var(--spw-rhythm-unit) * 0.78);
-    --spw-surface-padding: calc(var(--spw-rhythm-unit) * 0.68);
-    --spw-component-pad: calc(var(--spw-rhythm-unit) * 0.68);
-    --spw-shell-trace-gap: 0.38rem;
-    --spw-shell-surface-padding-inline: 0.3rem;
-    --spw-control-padding-inline: 0.54rem;
-    --spw-control-gap: 0.22rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  :root {
+    --spw-device-space-scale: 0.8;
+  }
+}
+
+@media (min-width: 90rem) {
+  :root {
+    --spw-device-space-scale: 1.05;
+    --page-gutter: clamp(1.5rem, 3.2vw, 2.75rem);
+  }
+}
+
+@media (min-width: 104rem) {
+  :root {
+    --spw-device-space-scale: 1.08;
+    --page-gutter: clamp(2rem, 3.8vw, 3.5rem);
   }
 }

@@ -1,0 +1,157 @@
+# Stylesheet Ecology
+#
+# A stylesheet is a standalone document, not a fragment of a bundle. It should
+# be readable, disposable, and probeable on its own — and it should say what it
+# senses. This names the practice the tree already follows, measures where it
+# lapses, and states the remaining failure: the trunk still arrives at once.
+# Flourish spend now idle-loads; cascade is not that schedule.
+
+#>stylesheet_ecology
+#:convention #!css #!architecture #!progressive-enhancement
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@css_instruction: ~"./css-instruction.spw"
+@component_packing: ~"./component-packing.spw"
+@coloring_depth: ~"./coloring-depth.spw"
+@attribute_governance: ~"./data-spw-attribute-governance.spw"
+@arrival_electrostatics: ~"./arrival-electrostatics.spw"
+@manifest: ~"../../public/css/style-core.css"
+@payload_report: ~"../../scripts/css-payload-report.mjs"
+@breakpoints: ~"../../scripts/normalize-breakpoints.mjs"
+@image_theming: ~"../../public/css/systems/image-theming.css"
+@paper_motif: ~"../../public/css/systems/paper-motif.css"
+@css_architecture: ~"../../.agents/plans/css-architecture-readability/PLAN.md"
+@core_css_spend_cut: ~"../../.agents/plans/core-css-spend-cut/PLAN.md"
+@portable_css: ~"../caches/portable-css-2026-09.spw"
+@flourish_pack: ~"../../public/css/effects/flourish-pack.css"
+@public_entrance: ~"../../.agents/plans/archive/public-entrance-runtime-payload/PLAN.md"
+@compositional_css_plan: ~"../../.agents/plans/archive/compositional-css-electrostatics/index.spw"
+
+operation = "align"
+fixity = "tending"
+
+^"thesis"{
+  claim: "A stylesheet earns its place by being legible alone. Opened cold, it should answer three questions without reference to any other file: what surface am I dressing, what state do I sense, and how would you prove I am doing it. The tree already believes this — 151 of 155 authored sheets open with a banner (184 of 188 on 2026-10-25) that answers at least the first — so this convention defends an existing practice rather than importing one."
+  refuse: "Do not let a stylesheet become a fragment that only makes sense once bundled. If a rule cannot be explained without naming three other files, the cluster is in the wrong document."
+}
+
+^"combinator_vs_authored_tree"{
+  claim: "Combinators are literature about the HTML that exists, not the HTML we remember."
+  cluster_wrap = "div[data-spw-cluster] makes frames cousins. Sibling `~` under main is a false kinship."
+  public_noun = ".spw-frame, .spw-chip. site-frame / operator-chip are retired public class tokens."
+  prove = "npm run audit:module-selectors after catalog selector edits. npm run visual:checks after ink/light token edits."
+}
+
+^"file_form"{
+  banner: "`/* ===` … `=== */` at the head. 151 of 155 files use it; 1 uses a `---` dialect and 3 have neither. The dialect is not decoration — it is how a reader knows the file declares itself rather than starting mid-thought."
+  reads_as: "One line naming the surface and the state it dresses."
+  was: "Provenance when a file was split from another, with the date. Splits lose their reason within a month otherwise."
+  genome: "`Genome — states sensed:` the `data-spw-*` attributes the file selects on, and `custom properties defined:` a count. Only 18 of 155 carry this today; it is the richest form and the least propagated."
+  probe: "How to see the file working — a DevTools toggle, a debug attribute, a route to open. A stylesheet with no probe is a claim with no falsification."
+}
+
+^"linguistic_register"{
+  claim: "CSS here is written as language, not as configuration. Selectors are phrases; a rule cluster is a paragraph; the file is an essay about one surface."
+  kinship: "The sentence is the combinator. `>` names a child, `+` the next sibling, ` ` a descendant, `:has()` a parent that knows what it holds. That is the worldbuilding. A banner that restates a 'law' is not."
+  nesting: "Nest a family when the subject is one kinship — a sequence and its next siblings, a ladder and its children — so the reader meets the relationship as structure, not as a repeated parent prefix."
+  pseudo_selectors: "`:where()` for zero-specificity defaults so packs and handles can override without an arms race; `:has()` where a parent's dressing genuinely depends on its contents (@arrival_electrostatics and paper-motif both rely on this). Specificity is a cost, not a tool."
+  naming: "Class names describe the thing, `data-spw-*` describes its state. When a class encodes state it has taken a job that belongs to an attribute — see @attribute_governance."
+}
+
+^"cascade_vs_delivery"{
+  claim: "@layer decides which rule wins. It does not decide which file is requested, when it is requested, or how it is cached."
+  refuse: "Do not treat the cascade layer list as a load-optimization technique. That misconception keeps spend in core because 'it already lives in effects/ornament'."
+  copy_units: "A copy-unit is not a delivery key. Prose collectibles do not decide which stylesheet is requested; feature packs and deferred-styles.js do. See .spw/caches/copy-hypermedia-key-2026-09.spw#hk-005."
+  delivery: "Core vs deferred is a request schedule. Flourish spend (wonder, grain, cinematic, ornament) stays in the same layers and arrives through effects/flourish-pack.css after interactive."
+  late_link: "A late <link> that omits the layer list is unlayered and beats the stack. flourish-pack restates the geology so idle arrival is restyle, not a cascade coup."
+  bundle: "The built core bundle itself carries no order statement (css-bundle.mts:45); the geology the deferred sheets restate is not the geology core.css ships. See css-instruction.spw#import_manifest.bundle_rule and .agents/plans/css-cascade-stratification/PLAN.md."
+  visitor: "The schedule is for the person, not the cascade. First paint is already a complete page. Idle flourish may only make that page more itself. A shift that hides or shoves what they already read will make them angry."
+}
+
+^"progressive_enhancement"{
+  claim: "This is where the ecology actually fails, and no amount of file hygiene fixes it."
+  measured: "2026-09-04: core.css is 1595 KiB against a 1638 KiB soft budget; observed scoped routes carry roughly 1622–1819 KiB and the all-bundle graph is 2518 KiB. Named first-paint tokens, @property interpolation, no-JS handle CSS, and :has() operator kinship belong in core when first paint depends on them. Route scoping trims the tail; the trunk remains the dominant delivery problem. 2026-10-25: core.css is 1721 KiB against 1741 KiB, from 188 source sheets."
+  weight: #[
+    `tokens/core.css ~91 KiB (103 KiB on 2026-10-25)`,
+    `grammar/syntax.css ~85 KiB (89 KiB)`,
+    `shell/chrome/navigation.css ~61 KiB (63 KiB)`,
+    `components/runtime-states.css ~49 KiB (51 KiB; inspect overlays extracted)`,
+    `shell/chrome/adaptive.css ~54 KiB (53 KiB)`
+  ][reg=set]
+  rule: "A sheet belongs in core only if a first paint without it is wrong rather than merely plainer. Ornament, wonder, and cinematic now idle-load. Metaphysical-paper still dresses a surface that is already legible."
+  audience: "Editors, agents, and returning readers who already know how assets load may treat the soft budget warning as a delivery note. Do not evict named PE substrate (tokens, @property, no-JS :has() / focus / scroll-timeline) just to go green."
+  precomputed_layout: "Packing, measure, type scale, and page width are chosen in core tokens before JS runs. The browser may resolve container queries and @property interpolation. That is the rough style. Flourish-pack (grain, cinematic, wonder, ornament) may only dress it. JS leftover-room (--spw-room-below) and reading-groove rects report state; they must not set the carrier's inline-size, max-inline-size, position, or display."
+  felt_arrival: "It is interesting, and wanted, when the chosen rough layout holds and atmosphere loads later. html[data-spw-flourish=ready] marks that dress. If a late sheet shoves geometry, the interesting arrival becomes a shove."
+  precedent: "themes/packs.css then flourish-pack.css: tokens stay in core; spend sheets append on demand through deferred-styles.js."
+}
+
+^"theme_reach"{
+  claim: "A theme pack that moves every colour token and stops at the image boundary is a palette with a hole in it. Seven packs shipped that way — grepping themes/packs.css for `filter`, `saturate` or `image` returned nothing — so a `banked-ember` visitor got the same bright warm-paper plate `neutral-paper` shows, burning out of a dim page."
+  contract: "systems/image-theming.css owns the tokens; packs set them. `--spw-image-brightness`, `--spw-image-contrast`, `--spw-image-saturation`, `--spw-image-tint`, `--spw-image-tint-strength`, `--spw-image-edge`. Every default is identity, so a pack that sets nothing changes nothing and an unthemed image looks exactly as it did."
+  tint_rule: "Tint lands through a `color-mix` overlay, never `hue-rotate`. Hue-rotate mangles the warm amber points these renders are built around while leaving the teal fields alone; mixing toward a hue keeps relative warmth intact."
+  materials: "systems/paper-motif.css places the papergami studies as substrate, one motif per `data-spw-page-family`, so variety comes from what a page already declares rather than from rotation. Packs drive its opacity and blend — paper packs multiply, dark packs screen, because multiply against a dark field erases the plate."
+  mobile_rule: "A treatment that switches itself off below a breakpoint has not been made responsive, it has been made desktop-only. The motif changes role on narrow viewports — beside the column becomes beneath it — rather than disappearing."
+  capture_rule: "Both systems go identity under a non-default `data-spw-capture-mode`. A screenshot read by another model should carry the image, not this site's mood applied to it."
+}
+
+^"capture_ready_passage"{
+  claim: "A viewport may become more composed as it passes, but scroll position is not semantic attention. Passage is a weak atmospheric input beneath explicit address, authored attentional weight, and interaction-field distribution."
+  ownership: "Scroll-linked effects animate existing decorative seams or specular pseudo-elements. They do not take ownership of a component's transform, opacity, border, or animation shorthand."
+  balance: "Differential salience is allowed and useful. Complexity is managed by making the addressed subject clearer while neighboring regions stay coherent, not by raising every visible surface to the same intensity."
+  capture: "Non-default capture mode freezes transient passage. A still must remain attractive and legible at rest rather than depending on an animation midpoint."
+  probe: `rg -n "scroll-passage|capture-mode" public/css/effects/material.css public/css/effects/living-motions.css`
+}
+
+^"compositional_parity_handoff"{
+  status: "Experimental execution work routes through @compositional_css_plan; this convention remains the stable stylesheet/document and cascade/delivery owner."
+  token_rule: "Compose independent authored, environmental, interaction, attention, and material channels into component-local outputs. A state-reporting channel does not own carrier geometry."
+  runtime_parity: "Audit catalog updates/effectScope against CSS readers and ARIA state before adding selectors. Parity is a trace, not a requirement that every JS field become a CSS token."
+  rule_usage: "Pair static host/source evidence with multiple browser route/posture traces. One coverage capture may call a rule unobserved in that scene; it may not call it dead."
+  theater: "Budgets should be appreciable through compact tables or design-runtime specimens, but never through visitor telemetry or debug chrome required for comprehension."
+}
+
+^"breakpoints"{
+  ladder: "Rungs are canonical only where usage already clustered — see @breakpoints. 58 distinct thresholds became 32 by snapping drift (719/720/721, 979/980/981, 760 beside 768 beside 48rem) with no move beyond 5%."
+  latest: "2026-08-19 alignment follow-up snapped the remaining 36rem layout thresholds (component container and section-context media query) to the established 35rem rung; the dry probe is clean again."
+  units: "rem, so a reader's text-size preference moves the layout with them. px media queries ignore it."
+  posture: "155 of 189 queries were `max-width`. Desktop-first means mobile is whatever survives subtraction, which is why it reads as unfinished. New work states `min-width`."
+  open: "Collapsing 16 rungs to a handful of semantic tiers moves layout and wants eyes on real pages. Not a codemod."
+}
+
+^"audit"{
+  probe_payload: `npm run css:payload — per-route bundle weight and what each route drops`
+  probe_breakpoints: `node scripts/normalize-breakpoints.mjs — dry run; reports drift without writing`
+  probe_banner: `for f in $(find public/css -name '*.css' -not -path '*/bundles/*'); do head -6 "$f" | grep -q '===' || echo "$f"; done`
+  probe_nesting: `find public/css -name '*.css' -not -path '*/bundles/*' -exec grep -l '^\s*&' {} \; | wc -l`
+  falsification: #[
+    `A sheet enters core that the page reads correctly without.`,
+    `A new stylesheet ships with no banner, or a banner with no probe.`,
+    `A width media query is authored in px, or at a threshold off the ladder.`
+  ][reg=set]
+}
+
+#>wonder_stylesheet_ecology_1
+?["Can a stylesheet declare its own arrival tier, or must the manifest decide?"]{
+  #:depth #!computational ~#lens(progressive enhancement)
+  ~#tension: "core membership is decided in style-core.css, a manifest a sheet cannot see. So a file that knows perfectly well it is ornament has no way to say so, and the only record of that judgment is an import line in another document."
+  ~#hypothesis: "the banner is already the right place — a `Tier:` line naming core | route | deferred would let the manifest be generated from the sheets rather than maintained against them."
+  !probe{ "add a Tier line to the six heaviest sheets, then try to generate style-core.css from the banners. if the generated manifest differs from the authored one, each difference is a membership nobody would defend out loud." }
+  $%[sheet.tier, bundle.coreBytes, route.droppedBytes]
+}
+
+^"validation"{
+  probe: `npm run css:payload && node scripts/normalize-breakpoints.mjs`
+  next: "metaphysical-paper.css already idle-loads through effects/flourish-pack.css (kernel/deferred-styles.js); measure the next atmosphere sheet in core before moving it. Combinator literature is practice when touching ornament or wonder."
+}
+
+^"dispatch"{
+  css_instruction = @css_instruction
+  css_architecture = @css_architecture
+  spend_cut = @core_css_spend_cut
+  flourish_pack = @flourish_pack
+  public_entrance = @public_entrance
+  payload_report = @payload_report
+  compositional_css_plan = @compositional_css_plan
+}

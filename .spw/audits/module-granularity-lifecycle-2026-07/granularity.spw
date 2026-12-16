@@ -6,14 +6,15 @@
 #:audit #!catalog #!modules #!decomposition
 #:operation #!audit
 #:fixity #!tending
+#:layer #!pragmatics
 
 @index: ~"./index.spw"
 @lifecycle: ~"./lifecycle.spw"
 @inertia: ~"./inertia.spw"
-@decomposition: ~"../../../.agents/plans/runtime-module-decomposition/PLAN.md"
+@decomposition: ~"../../../.agents/plans/archive/runtime-module-decomposition/PLAN.md"
 @medium: ~"../../surfaces/runtime-module-medium.spw"
 @brp_runtime: ~"../build-runtime-performance-2026-07/runtime.spw"
-@catalog: ~"../../../public/js/runtime/module-catalog.js"
+@catalog: ~"../../../public/js/runtime/catalog/index.js"
 
 ^"subclassification_levels"{
   rule = `Do not conflate levels. Prefer the lowest level that meets the need.`
@@ -168,6 +169,19 @@
   ][reg=set]
 }[reg=facet]
 
+^"landed_attention_L3_2026_08"{
+  status = `implemented downstream of the audit`
+  compatibility = `attention-architecture remains a direct-import facade and is no longer the catalog transport`
+  children: #[
+    .{ id = `attention-section-handle`, when = `idle-residue`, owner = `section locomotion + handle-local cauldron nudge; address model must exist in the first idle tranche even when a fragment settles outside the initial visibility sample` },
+    .{ id = `attention-resonance-probe`, when = `visible`, owner = `keyboard focus + fine-pointer resonance` },
+    .{ id = `attention-reading-groove`, when = `idle`, owner = `optional prose beat observation` },
+    .{ id = `attention-pinch-scale`, when = `interaction`, owner = `capability-gated multi-touch scale preview` },
+    .{ id = `attention-scroll-cadence`, when = `idle`, owner = `section cadence preference projection` }
+  ][reg=set]
+  result = `L4 review boundaries now have L3 transport and scheduling boundaries; authored HTML/CSS remains the zero-JS prior.`
+}[reg=facet]
+
 ^"proposed_catalog_fields"{
   optional_inspect = #[
     `parent` # soft group for DevTools
@@ -179,7 +193,7 @@
 }[reg=facet]
 
 ^"family_file_hygiene"{
-  issue = `ENHANCEMENT-layer defs live in module-catalog-feature.js (brace-physics, region-menu, sigil-anatomy)`
+  issue = `ENHANCEMENT-layer defs live in catalog/feature.js (brace-physics, region-menu, sigil-anatomy)`
   direction = `family file = MODULE_LAYERS membership for agent scan`
   plan_phase = `P3`
 }[reg=facet]

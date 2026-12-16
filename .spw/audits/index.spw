@@ -33,15 +33,34 @@
 @appendix_print: ~"./appendices/print-history-500y.spw"
 @component_anatomy_device_packing: ~"./component-anatomy-device-packing-2026-07.spw"
 @component_philosophy_harmony: ~"./component-philosophy-harmony-2026-07.spw"
+@aesthetic_alignment: ~"./aesthetic-alignment-2026-08.spw"
 @working_tree_index: ~"./working-tree-index-2026-07.spw"
 @commit_history_deep: ~"./commit-history-deep-2026-07/index.spw"
 @plan_ecology_semantics: ~"./plan-ecology-semantics-2026-07.spw"
+@plan_spw_tree_2026_09: ~"./plan-spw-tree-2026-09.spw"
 @html_component_audit: ~"./html-component-audit-2026-07.spw"
 @module_impact_audit: ~"./module-impact-audit-2026-07.spw"
+@module_ecology_kinship: ~"./module-ecology-kinship-2026-09.spw"
+@module_selector_depth: ~"./module-selector-depth-2026-09.spw"
+@js_tree_value: ~"./js-tree-value-2026-09.spw"  # per-file reach, wiring, layer; npm run audit:js-tree
+@operator_controls: ~"./operator-controls-2026-09.spw"  # sigil ↔ data-spw-operator ↔ stylesheet agreement; npm run audit:operator-controls, audit:operator-css
+@runtime_recalc_cost: ~"./runtime-recalc-cost-2026-09.spw"  # where a phone style pass goes: selectors 5%, per-element state the rest; forced-pass table; chrome lane, lens writer, satchel ownership landed
 @component_anatomy_theme_module: ~"./component-anatomy-theme-module-2026-07.spw"
 @module_granularity_lifecycle: ~"./module-granularity-lifecycle-2026-07/index.spw"
 @layout_qa_measurement: ~"./layout-qa-measurement-2026-07/index.spw"
+@page_pretext_measurement: ~"./page-pretext-measurement-2026-08/index.spw"
+@copy_accessor_cluster: ~"./copy-accessor-cluster-2026-09.spw"
 @progressive_css_module_scopes: ~"./progressive-css-module-scopes-2026-07/index.spw"
+@pointer_device_detection: ~"./pointer-device-detection-2026-09.spw"
+@touch_gesture_contracts: ~"./touch-gesture-contracts-2026-09.spw"
+@post_commit_route_coverage: ~"./post-commit-route-coverage-2026-09.spw"
+@root_property_invalidation: ~"./root-property-invalidation-2026-09.spw"
+@route_link_integrity: ~"./route-link-integrity-2026-09.spw"
+@brace_contract: ~"./brace-contract-2026-09.spw"
+@page_structure: ~"./page-structure-2026-10.spw"  # audit: do routes close what they open, and can each part be addressed; npm run audit:page-structure
+@factshift_center_verbs: ~"./factshift-center-verbs-2026-10.spw"  # audit: factshift.center's nouns, the verbs each answers, and the verbs about the nouns
+@timeline_copy_resonance: ~"./timeline-copy-resonance-2026-09.spw"  # audit: the timeline as a public practice surface, not a résumé claim
+@ecosystem_planes_pivots_ontologies: ~"./ecosystem-planes-pivots-ontologies-2026-11.spw"  # audit 2026-11-26: components, cognitive planes, pivots, and ontology/homonym drift across the cluster
 
 operation = "align"
 fixity = "tending"
@@ -57,12 +76,18 @@ fixity = "tending"
     build_runtime_performance = ~"./build-runtime-performance-2026-07/index.spw"
     module_granularity_lifecycle = ~"./module-granularity-lifecycle-2026-07/index.spw"
     layout_qa_measurement = ~"./layout-qa-measurement-2026-07/index.spw"
+    page_pretext_measurement = ~"./page-pretext-measurement-2026-08/index.spw"
+    copy_accessor_cluster = ~"./copy-accessor-cluster-2026-09.spw"
     progressive_css_module_scopes = ~"./progressive-css-module-scopes-2026-07/index.spw"
     commit_skill_induction = ~"./commit-skill-induction-2026-07/index.spw"
     commit_history_deep = ~"./commit-history-deep-2026-07/index.spw"
     plan_ecology_semantics = ~"./plan-ecology-semantics-2026-07.spw"
+    plan_spw_tree_2026_09 = ~"./plan-spw-tree-2026-09.spw"
     html_component_audit = ~"./html-component-audit-2026-07.spw"
     module_impact_audit = ~"./module-impact-audit-2026-07.spw"
+    module_ecology_kinship = ~"./module-ecology-kinship-2026-09.spw"
+    module_selector_depth = ~"./module-selector-depth-2026-09.spw"
+    js_tree_value = ~"./js-tree-value-2026-09.spw"
     component_anatomy_theme_module = ~"./component-anatomy-theme-module-2026-07.spw"
     component_anatomy_device_packing = ~"./component-anatomy-device-packing-2026-07.spw"
     component_philosophy_harmony = ~"./component-philosophy-harmony-2026-07.spw"
@@ -71,6 +96,10 @@ fixity = "tending"
     js_feature_connectivity_css_vars = ~"./js-feature-connectivity-css-vars-2026-07/index.spw"
     component_device_sizing = ~"./component-device-sizing-2026-07/index.spw"
     css_specificity_pe = ~"./css-specificity-pe-2026-07/index.spw"
+    pointer_device_detection = ~"./pointer-device-detection-2026-09.spw"
+    touch_gesture_contracts = ~"./touch-gesture-contracts-2026-09.spw"
+    post_commit_route_coverage = ~"./post-commit-route-coverage-2026-09.spw"
+    root_property_invalidation = ~"./root-property-invalidation-2026-09.spw"
     module_export_standalone = ~"./module-export-standalone-2026-07.spw"
     naming_grammar_js_types = ~"./naming-grammar-js-types-2026-07/index.spw"
     page_region_hydration_memory = ~"./page-region-hydration-memory-2026-07/index.spw"
@@ -93,6 +122,7 @@ fixity = "tending"
     appendix_film = ~"./appendices/film-history-500y.spw"
     appendix_print = ~"./appendices/print-history-500y.spw"
     working_tree_index = ~"./working-tree-index-2026-07.spw"
+    ecosystem_planes_pivots_ontologies = ~"./ecosystem-planes-pivots-ontologies-2026-11.spw"
   }[reg=facet]
 }[reg=facet]
 
@@ -114,7 +144,21 @@ fixity = "tending"
   session_2026_07_component_module_impact: .{
     reading_order = `html_component_audit → module_impact_audit → component_anatomy_theme_module → timing/effect token alignment`
     keys = #[`html_component_audit`, `module_impact_audit`, `component_anatomy_theme_module`, `page_component_census`, `javascript_module_census`][reg=set]
-    note = `2026-07-12: slot anatomy sparse; effectScope complete; pulse durations tokenized; anatomy↔theme↔semantics wired`
+    note = `2026-07-12: slot anatomy sparse; effectScope complete; pulse durations tokenized; anatomy↔theme↔semantics wired. 2026-09 successor: @module_ecology_kinship (113 defs, kinship/standalone, not a field fill).`
+  }[reg=facet]
+
+  session_2026_09_module_ecology: .{
+    reading_order = `module_impact_audit → module_ecology_kinship → module_load_contract`
+    keys = #[`module_ecology_kinship`, `module_impact_audit`, `javascript_module_census`, `module_granularity_lifecycle`][reg=set]
+    hub = @module_ecology_kinship
+    note = `2026-09-04: 113 MODULE_DEFS clustered by impact/kinship/standalone. Do not fill all electrostatics. July IMMEDIATE 43 is now 6.`
+  }[reg=facet]
+
+  session_2026_09_copy_accessor: .{
+    reading_order = `copy-localization → copy-accessor → copy-accessor-cluster-2026-09 → copy-hypermedia-key-2026-09`
+    keys = #[`copy_accessor_cluster`, `page_pretext_measurement`][reg=set]
+    hub = @copy_accessor_cluster
+    note = `2026-09-04: dotted copy-unit as i18n projection of Spw handle; voice vs X density complaints; clustered update IA. 2026-09-05: copy-unit + host id is the hypermedia key; 140-route verification is a runner + judgments, not per-route index.spw. Cache: ../caches/copy-hypermedia-key-2026-09.spw. No new data-spw-* family.`
   }[reg=facet]
 
   session_2026_07_module_lifecycle_granularity: .{
@@ -152,10 +196,18 @@ fixity = "tending"
   }[reg=facet]
 
   plan_ecology: .{
-    reading_order = `plan_ecology_semantics`
-    hub = @plan_ecology_semantics
-    keys = #[`plan_ecology_semantics`, `commit_skill_induction`][reg=set]
+    reading_order = `plan_ecology_semantics → plan_spw_tree_2026_09`
+    hub = @plan_spw_tree_2026_09
+    keys = #[`plan_spw_tree_2026_09`, `plan_ecology_semantics`, `commit_skill_induction`][reg=set]
     plans_dispatch = `../../.agents/plans/index.spw`
+    note = `2026-09-07: live census and root-index bucket truth. 2026-07-12 remains the disposition review; do not regenerate it.`
+  }[reg=facet]
+
+  session_2026_11_ecosystem_planes: .{
+    reading_order = `ecosystem_planes_pivots_ontologies`
+    hub = @ecosystem_planes_pivots_ontologies
+    keys = #[`ecosystem_planes_pivots_ontologies`, `module_selector_depth`, `touch_gesture_contracts`, `factshift_center_verbs`, `brace_contract`][reg=set]
+    note = `2026-11-26: cross-host audit of components (148 catalog defs, 3 charge writers, 6 scrubbers), cognitive-plane clocks, pivot commit policies, and ontology homonyms (5-way charge collision, operator/valence drift).`
   }[reg=facet]
 }
 
@@ -172,6 +224,7 @@ fixity = "tending"
 
   layout_qa_cascade = ?<
     @layout_qa_measurement,
+    @page_pretext_measurement,
     @alignment_shell_lifecycle,
     @component_anatomy_device_packing,
     @page_spacing_runtime_synthesis
@@ -181,7 +234,9 @@ fixity = "tending"
     @module_granularity_lifecycle,
     @build_runtime_performance,
     @alignment_shell_lifecycle,
-    @javascript_module_census
+    @javascript_module_census,
+    @module_ecology_kinship,
+    @module_selector_depth
   >[reg=stream]
 
   page_memory_features = ?<
@@ -214,7 +269,8 @@ fixity = "tending"
     @css_specificity_pe,
     @component_anatomy_device_packing,
     @component_philosophy_harmony,
-    @alignment_shell_lifecycle
+    @alignment_shell_lifecycle,
+    @pointer_device_detection
   >[reg=stream]
 
   page_spacing_cascade = ?<
@@ -282,6 +338,14 @@ fixity = "tending"
     @feature_utilization,
     @build_runtime_performance
   >[reg=stream]
+
+  ecosystem_planes_pivots_ontologies = ?<
+    @ecosystem_planes_pivots_ontologies,
+    @module_selector_depth,
+    @touch_gesture_contracts,
+    @factshift_center_verbs,
+    @brace_contract
+  >[reg=stream]
 }[reg=facet]
 
 ^"thoroughness_minimum"{
@@ -325,6 +389,24 @@ fixity = "tending"
   $cache_rule {
     rule = `New audit insights → semantic capacity cache or audits/index registry before HTML/CSS/JS sprawl`
   }
+}[reg=facet]
+
+^"tending_queue"{
+  ~#note: "Audits marked tending and live plans, least recently tended first. The order is computed, so there is no list to keep; tending an item writes a date into it, and the date sends it to the back."
+  command = `npm run tending:queue`
+  dated_by = #[
+    `audit: the latest date written in the file; with none, the month in its name or the day git added it (shown as ≥)`
+    `folder audit: one item, its index.spw, dated by its newest member`
+    `plan: its wip.spw's last >>[date] entry, or its Status line when it has no wip.spw`
+  ][reg=set]
+  tend_the_head = #[
+    `audit with a sensor: run it, compare with the numbers it recorded, add a dated line saying what held and what moved`
+    `audit with none: read it against the tree; add a dated line, or leave it listed for cooling`
+    `plan: read the Status line against the tree; add a >>[date] entry and a fresh ^"cache" to wip.spw (wip-notebook.spw)`
+  ][reg=set]
+  cooling = `An audit with no sensor and nothing dated in 60 days shows "cool?". Cooling (fixity cold, operation archive) is the creator's call; the queue names candidates and changes nothing.`
+  expression = tending[queue]{audit.plan}<oldest>
+  ~see = ~"../conventions/wip-notebook.spw"
 }[reg=facet]
 
 ^"owner_claim"{

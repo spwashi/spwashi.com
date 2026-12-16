@@ -1,0 +1,14 @@
+#>eight_nights
+#:social #!ritual
+
+nights = %candles[1..8]{menorah}
+house = {
+  @mira[window]{shamash, matches, foil}(sill)<light>,
+  @joel[table]{latkes, applesauce}(kitchen)<fry>,
+  @lea[songs]{maoz_tzur, one_new}(room)<voice>
+}
+
+?["Is the shamash lit before any guest adds a candle?"]{
+  ~#expect: `the helper candle burns before the first blessing`
+  !probe{ "count the flames at the window at sundown" }
+}

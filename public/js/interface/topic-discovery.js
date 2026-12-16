@@ -8,7 +8,7 @@
  * Interactions:
  *   click      — highlight all matching topics on the page, cycle between them
  *   long-press — show context popover (where else this topic appears, operator context)
- *   swipe      — on .spec-pill / .operator-chip badges, cycle through related concepts
+ *   swipe      — on .spec-pill / .spw-chip badges, cycle through related concepts
  *
  * Bus events emitted:
  *   topic:selected   { text, count, elements }
@@ -23,10 +23,12 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
+import { GESTURE_MEASURE } from '/public/js/kernel/gesture-measure.js';
 import { annotateFloatingChromeElement } from '/public/js/kernel/dom-contracts.js';
+import { readViewportBox, resolvePopoverPosition } from '/public/js/kernel/viewport.js';
 
 const TOPIC_SELECTOR = '.spw-topic, [data-spw-topic]';
-const BADGE_SELECTOR = '.spec-pill, .operator-chip';
+const BADGE_SELECTOR = '.spec-pill, .spw-chip';
 const HIGHLIGHT_CLASS = 'spw-topic--highlighted';
 const ACTIVE_CLASS = 'spw-topic--active';
 const POPOVER_CLASS = 'spw-topic-popover';
@@ -38,9 +40,29 @@ let activeIndex = -1;
 let longPressTimer = null;
 let popoverEl = null;
 
+function escapeHtml(value = '') {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
 function getTopicText(el) {
     // Strip the pseudo-element content (< >) from the visible text
     return (el.dataset.spwTopic || el.textContent || '').trim().toLowerCase();
+}
+
+function wrapTopicLabel(el, text) {
+    const form = el.dataset.spwForm
+        || el.closest('[data-spw-form]')?.dataset.spwForm
+        || '';
+    const operator = el.dataset.spwOperator
+        || el.closest('[data-spw-operator]')?.dataset.spwOperator
+        || '';
+    if (form === 'square' || operator === 'mode') return `[${text}]`;
+    if (form === 'brace' || operator === 'direction') return `{${text}}`;
+    if (form === 'circle' || operator === 'scene') return `(${text})`;
+    return `<${text}>`;
 }
 
 function getAllTopics() {
@@ -61,8 +83,8 @@ function buildIndex() {
             element: el,
             operator: el.closest('[data-spw-operator]')?.dataset.spwOperator ?? '',
             brace: el.closest('[data-spw-brace]')?.dataset.spwBrace ?? '',
-            section: el.closest('.site-frame')?.id ?? '',
-            sigil: el.closest('.site-frame')?.querySelector('.frame-sigil')?.textContent.trim() ?? '',
+            section: el.closest('.spw-frame')?.id ?? '',
+            sigil: el.closest('.spw-frame')?.querySelector('.frame-sigil')?.textContent.trim() ?? '',
             semanticRoot,
             semanticFamily,
             semanticKey,
@@ -117,7 +139,7 @@ function navigateToIndex(idx) {
     // Smooth scroll into view with offset for header
     const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64;
     const rect = target.getBoundingClientRect();
-    const inView = rect.top > headerH && rect.bottom < window.innerHeight;
+    const inView = rect.top > headerH && rect.bottom < readViewportBox().innerHeight;
     if (!inView) {
         target.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -171,7 +193,7 @@ function showPopover(el) {
     const operators = [...new Set(occurrences.map(o => o.operator).filter(Boolean))];
 
     let html = `<div class="spw-topic-popover-header">
-        <span class="spw-topic-popover-sigil">&lt;${text}&gt;</span>
+        <span class="spw-topic-popover-sigil">${escapeHtml(wrapTopicLabel(el, text))}</span>
         <span class="spw-topic-popover-count">${occurrences.length} occurrence${occurrences.length !== 1 ? 's' : ''}</span>
         <button type="button" class="spw-popover-dismiss" aria-label="Close topic context">×</button>
     </div>`;
@@ -198,20 +220,12 @@ function showPopover(el) {
     popoverEl.innerHTML = html;
     document.body.appendChild(popoverEl);
 
-    const edge = 10;
     const rect = el.getBoundingClientRect();
     const popRect = popoverEl.getBoundingClientRect();
-    const menuClearance = Number.parseFloat(
+    const bottomClearance = Number.parseFloat(
         getComputedStyle(document.documentElement).getPropertyValue('--spw-floating-menu-clearance')
     ) || 0;
-    const bottomLimit = window.innerHeight - edge - menuClearance;
-    let top = rect.bottom + edge;
-    let left = rect.left + rect.width / 2 - popRect.width / 2;
-
-    left = Math.max(edge, Math.min(left, window.innerWidth - popRect.width - edge));
-    if (top + popRect.height > bottomLimit) {
-        top = Math.max(edge, rect.top - popRect.height - edge);
-    }
+    const { top, left } = resolvePopoverPosition(rect, popRect, { edge: 10, bottomClearance });
 
     popoverEl.style.top = `${top}px`;
     popoverEl.style.left = `${left}px`;
@@ -248,7 +262,7 @@ function showPopover(el) {
 
 function initBadgeSwipe() {
     // Pointer events instead of touch events so mouse and pen drags swipe too.
-    const SWIPE_MIN_PX = 40;
+    const SWIPE_MIN_PX = GESTURE_MEASURE.swipeMinPx;
     const SWIPE_INTENT_PX = 12;
 
     const badgeContainers = document.querySelectorAll('.spec-strip, .frame-operators');
@@ -286,7 +300,7 @@ function initBadgeSwipe() {
             const dy = e.clientY - startY;
 
             // Only horizontal swipes
-            if (Math.abs(dx) > SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy) * 2) {
+            if (Math.abs(dx) > SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy) * GESTURE_MEASURE.swipeDominance) {
                 const badges = Array.from(container.querySelectorAll(BADGE_SELECTOR));
                 const currentActive = container.querySelector('.is-badge-active');
                 let idx = badges.indexOf(currentActive);
@@ -428,3 +442,13 @@ export function initTopicDiscovery() {
         })
     };
 }
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+    id: 'topic-discovery',
+    mount: () => initTopicDiscovery(),
+    describes: 'topic[context|popover|navigation] discovery',
+    timingArc: 'enhance-topic',
+    effectScope: ['listeners', 'floating-chrome', 'bus'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

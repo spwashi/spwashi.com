@@ -3,20 +3,22 @@
 
 #>runtime_audit_index
 #:review #!surface
+#:operation #!audit
+#:fixity #!tending
 #:layer #!pragmatics
 
 @spw: ~"../../index.spw"
 @site: ~"../../site.spw"
 @runtime: ~"../../../public/js/site.js"
-@page_metadata: ~"../../../public/js/kernel/page-metadata.js"
+@page_metadata: ~"../../../public/js/semantic/page-metadata.js"
 @component_semantics: ~"../../../public/js/semantic/component-semantics.js"
 @semantic_chrome: ~"../../../public/js/interface/semantic-chrome.js"
 @contextual_ui: ~"../../../public/js/interface/contextual-ui.js"
 @settings: ~"../../../public/js/kernel/site-settings.js"
-@brace_pivots: ~"../../../public/js/runtime/brace-pivots.js"
+@brace_pivots: ~"../../../public/js/runtime/interaction/brace-pivots.js"
 @bus: ~"../../../public/js/kernel/bus.js"
-@wonder_memory: ~"../../../public/js/interface/wonder-memory.js"
-@accent_palette: ~"../../../public/js/interface/accent-palette.js"
+@wonder_memory: ~"../../../public/js/runtime/memory/wonder-memory.js"
+@accent_palette: ~"../../../public/js/semantic/accent-palette.js"
 @ontology: ~"./ontology.spw"
 @composition_ownership: ~"./composition-ownership.spw"
 @seams: ~"./seams.spw"
@@ -49,13 +51,15 @@ dispatch: .{
 
 finding_index: .{
  high = #[
-  #settings_cleanup_contract,
-  #role_drift_between_layers
+  #settings_cleanup_contract
  ][reg=set]
  medium = #[
-  #stale_region_profiles,
+  #stale_region_profiles
+ ][reg=set]
+ landed_2026_08 = #[
   #brace_pivots_bypass_manager,
-  #contextual_ui_not_reinit_safe
+  #contextual_ui_not_reinit_safe,
+  #role_drift_between_layers
  ][reg=set]
  brand = #[
   #ontology_breaks_visual_grammar,
@@ -72,7 +76,7 @@ topic_summary: .{
  composition_ownership = `Leaky rules come from unclear ownership boundaries between page truth, feature identity, slot anatomy, and out-of-flow geometry roles.`
  seams = `The handoff points between authored HTML, metadata normalization, region profiling, component semantics, and contextual UI are real but under-specified.`
  lifecycles = `The runtime exposes a clean boot/destroy story, but some modules only partially obey that contract.`
- settings_state = `The settings manager is close to canonical, but at least one module still bypasses it and one event contract is shape-fragile.`
+ settings_state = `The settings manager is canonical for persist/apply. brace-pivots now uses saveSiteSettings; remaining risk is payload-shape drift, not a second storage writer.`
 }[reg=facet]
 
 editor_prompts: #[

@@ -1,4 +1,10 @@
-import { CAULDRON_PHASES, computeIngredientPhase } from './contract.js';
+import {
+  applyCauldronState,
+  computeCauldronBrew,
+  computeIngredientPhase,
+  publishCauldronCapacity,
+} from '/public/js/semantic/cauldron/contract.js';
+import { clusterIndexByExpression } from '/public/js/semantic/cauldron/storage.js';
 
 const GARDEN_PHASE_RANK = Object.freeze({
   empty: 0,
@@ -39,13 +45,19 @@ export function syncCollectedSourceMarks(ingredients = []) {
       || '';
     if (!expressions.has(expr)) {
       delete node.dataset.spwCauldronCollected;
+      /* The collected mark is what systems/field-physics.css animates. Clearing
+         the phase offset with it keeps a released source from carrying a stale
+         position in the wave if it is gathered again later. */
+      node.style.removeProperty('--spw-cluster-index');
       if (node.dataset.spwPrimeState === 'collected') {
         node.dataset.spwPrimeState = node.dataset.spwCauldronCandidate ? 'candidate' : '';
       }
     }
   });
 
-  ingredients.forEach((item) => {
+  const clusterIndex = clusterIndexByExpression(ingredients);
+
+  ingredients.forEach((item, index) => {
     const expr = item.expression;
     if (!expr) return;
     const escaped = CSS.escape(expr);
@@ -65,6 +77,10 @@ export function syncCollectedSourceMarks(ingredients = []) {
       if (node.closest('.cauldron-ingredient, [data-spw-cauldron]')) return;
       node.dataset.spwCauldronCollected = 'true';
       node.dataset.spwPrimeState = 'collected';
+      /* Conceptual cluster ordinal, not gather-order. Kin share a delay so the
+         twinkle reads as sibling resonance; unclustered fragments keep unique
+         later ordinals. field-physics.css spends this as animation-delay. */
+      node.style.setProperty('--spw-cluster-index', String(clusterIndex.get(expr) ?? index));
     });
   });
 }
@@ -72,10 +88,33 @@ export function syncCollectedSourceMarks(ingredients = []) {
 export function syncOperatorResonance(ingredients = []) {
   const root = document.documentElement;
   const operators = [...new Set(ingredients.map((item) => item.operator).filter(Boolean))];
+  const phases = ingredients.map((item) => item.phase || item.element).filter(Boolean);
+
   if (operators.length) {
     root.dataset.spwCauldronResonanceOperators = operators.join(' ');
   } else {
     delete root.dataset.spwCauldronResonanceOperators;
+  }
+
+  if (phases.length) {
+    const counts = {};
+    phases.forEach((p) => { counts[p] = (counts[p] || 0) + 1; });
+    const dominant = Object.keys(counts).reduce((a, b) => (counts[a] >= counts[b] ? a : b), phases[0]);
+    applyCauldronState(root, { element: dominant });
+  } else {
+    applyCauldronState(root, { element: '' });
+  }
+
+  /* Capacity, fill, and brew go on the document element rather than the
+     cauldron host, so the rest of the page can respond to what the visitor is
+     carrying without knowing the cauldron exists. */
+  publishCauldronCapacity(ingredients.length);
+
+  const brew = computeCauldronBrew(ingredients);
+  if (brew === 'empty') {
+    delete root.dataset.spwCauldronBrew;
+  } else {
+    root.dataset.spwCauldronBrew = brew;
   }
 }
 
@@ -127,8 +166,8 @@ export function pulseNewIngredient(container, expression = '') {
   if (!(container instanceof HTMLElement) || !expression) return;
   const escaped = CSS.escape(expression);
   const chip = container.querySelector(
-    `[data-spw-semantic-expression="${escaped}"], [data-spw-cauldron-ingredient]:last-child`,
-  );
+    `[data-spw-cauldron-ingredient][data-spw-semantic-expression="${escaped}"]`,
+  ) || [...container.querySelectorAll('[data-spw-cauldron-ingredient]')].at(-1);
   if (!(chip instanceof HTMLElement)) return;
   chip.classList.add('is-cauldron-ingredient-new');
   chip.dataset.spwCauldronResonance = 'arrived';
@@ -178,10 +217,4 @@ export function shouldHideStaleMixOutput(ingredients) {
 
 export function clearMixOutputState() {
   lastMixSignature = '';
-}
-
-export function isPhaseComplete(stepPhase, activePhase) {
-  const stepIndex = CAULDRON_PHASES.indexOf(stepPhase);
-  const activeIndex = CAULDRON_PHASES.indexOf(activePhase);
-  return stepIndex >= 0 && activeIndex >= 0 && stepIndex < activeIndex;
 }

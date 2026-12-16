@@ -28,74 +28,7 @@
    1. Root ornament variables
    ========================================================================== */
 
-:root {
-  --ornament-font: var(--site-mono-font, "JetBrains Mono", monospace);
 
-  --ornament-opacity-rest: 0.28;
-  --ornament-opacity-hover: 0.62;
-  --ornament-opacity-active: 0.88;
-  --ornament-opacity-quiet: 0.18;
-
-  --ornament-gap-1: 0.22rem;
-  --ornament-gap-2: 0.3rem;
-  --ornament-gap-3: 0.45rem;
-  --ornament-gap-4: 0.7rem;
-
-  --ornament-pad-1: 0.12rem;
-  --ornament-pad-2: 0.24rem;
-  --ornament-pad-3: 0.42rem;
-  --ornament-pad-4: 0.6rem;
-
-  --ornament-radius-tight: var(--shape-element, 0.22rem);
-  --ornament-radius: var(--shape-component, 0.42rem);
-  --ornament-radius-loose: var(--shape-surface, 0.7rem);
-  --ornament-pill-radius: 999px;
-
-  --ornament-line-width: 1px;
-  --ornament-line-strong-width: 1.5px;
-  --ornament-dash: 4px;
-  --ornament-dash-gap: 4px;
-
-  --ornament-duration-fast: var(--duration-fast, 120ms);
-  --ornament-duration-base: var(--duration-base, 180ms);
-  --ornament-duration-deliberate: var(--duration-deliberate, 320ms);
-
-  --ornament-ease: var(--ease-mechanical, ease);
-  --ornament-settle-ease: var(--brace-settle-ease, cubic-bezier(0.22, 0, 0.15, 1));
-
-  --ornament-accent: var(--semantic-accent, var(--active-op-color, var(--teal)));
-  /* These aliases prefer the new semantic accent tokens from core, falling back
-     to the previous ornament logic. This improves the reference chain while
-     maintaining backward compatibility for any existing local overrides. */
-  --ornament-accent-secondary: var(--semantic-accent-secondary, var(--ornament-accent));
-  --ornament-accent-subtle: var(--semantic-accent-subtle, color-mix(in srgb, var(--ornament-accent) 18%, var(--line, transparent)));
-  --ornament-accent-emphasis: var(--semantic-accent-emphasis, var(--ornament-accent));
-
-  --ornament-accent-soft:
-    color-mix(in srgb, var(--ornament-accent) 18%, transparent);
-  --ornament-line:
-    color-mix(in srgb, var(--ornament-accent) 24%, var(--line, transparent));
-  --ornament-line-quiet:
-    color-mix(in srgb, var(--ornament-accent-subtle) 65%, transparent);
-  --ornament-surface:
-    color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.82)) 90%, transparent);
-  --ornament-glow:
-    0 0 0 1px color-mix(in srgb, var(--ornament-accent) 18%, transparent),
-    0 2px 8px color-mix(in srgb, var(--ornament-accent) 8%, transparent);
-
-  --ornament-sequence-font-size: 0.95rem;
-  --ornament-sequence-letter-spacing: 0.1em;
-  --ornament-sequence-gap: 0.3em;
-
-  --ornament-rail-thickness: 2px;
-  --ornament-rail-length: 2.4rem;
-  --ornament-node-size: 0.36rem;
-  --ornament-node-ring: 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent);
-
-  --ornament-stage-entry-opacity: 0.34;
-  --ornament-stage-ground-opacity: 0.52;
-  --ornament-stage-exit-opacity: 0.28;
-}
 
 /* ==========================================================================
    2. Shared ornament host
@@ -108,7 +41,6 @@
   [data-spw-ornament-density],
   [data-spw-ornament-axis],
   .spw-ornament-host,
-  .spw-spirit-sequence,
   .spw-ornament-rail,
   .spw-ornament-ribbon,
   .spw-ornament-cluster,
@@ -128,19 +60,24 @@
   --spw-debug-layer-owner: "ornament";
   --spw-debug-layer-color: #b58900;
 
-  /* Local tokens — prefer the new field-visualization bridge when available */
-  --ornament-local-accent: var(--ornament-accent);
+  /* Local tokens. --ornament-accent is declared on :root, so the var() inside
+     it was substituted once, at the root; re-reading --active-op-color here
+     lets a route's own operator ink reach its ornaments. */
+  --ornament-local-accent: var(--active-op-color, var(--ornament-accent));
   --ornament-local-line: var(--ornament-line);
   --ornament-local-surface: var(--ornament-surface);
   --ornament-svg-accent: var(--spw-svg-brand-accent, var(--ornament-accent));
   --ornament-svg-field: var(--spw-svg-brand-field, var(--ornament-surface));
 
-  /* Field-driven ornament intensity (new canonical tokens) */
-  --ornament-field-intensity: var(--ornament-field-intensity, var(--spw-field-intensity, 0));
-  --ornament-collection-mark: var(--ornament-collection-mark, 0);
-  --ornament-deviation-visibility: var(--ornament-deviation-visibility, 0);
-  --ornament-wonder-trail: var(--ornament-wonder-trail, 0);
-  --ornament-resonance: var(--ornament-resonance, var(--spw-resonance, 0));
+  /* Field-driven ornament intensity. The five --ornament-* measures are
+     registered in tokens/core.css (number, inherited, initial 0), so they are
+     not re-declared here. A self-referencing var() is a cycle; a cycle
+     computes as unset, so the host merely inherited and the field fallback
+     inside it was never read. The live pair takes the stronger of an
+     ornament writer (image hosts, runtime layers) and the canonical field;
+     collection, deviation, and trail keep their own writers. */
+  --ornament-field-live: max(var(--ornament-field-intensity), var(--spw-field-intensity, 0));
+  --ornament-resonance-live: max(var(--ornament-resonance), var(--spw-resonance, 0));
 
   /* Balance semantics (field equilibrium) — prefer when expressing calm vs charged ornament */
   --ornament-field-balance: var(--field-balance, 0.5);
@@ -158,12 +95,19 @@
     background-color var(--ornament-duration-fast) var(--ornament-ease);
 
   /* Field-driven ornament (new tokens in action) */
-  opacity: calc(var(--ornament-opacity-rest) + (var(--ornament-field-intensity) * 0.3));
+  opacity: calc(var(--ornament-opacity-rest) + (var(--ornament-field-live) * 0.3));
   box-shadow: var(--ornament-glow),
-    0 0 0 calc(1px * var(--ornament-resonance)) color-mix(in srgb, var(--ornament-accent) 22%, transparent);
+    0 0 0 calc(1px * var(--ornament-resonance-live)) color-mix(in srgb, var(--ornament-accent) 22%, transparent);
 
   /* Layering / containment */
   position: relative;
+}
+
+/* What a reader holds is content, not ornament: the cauldron groups held
+   fragments in ornament clusters, and the rest opacity above left them at
+   0.28 ink, a scan thumbnail included. */
+.site-footer__cauldron-ingredients .spw-ornament-cluster {
+  opacity: 1;
 }
 
 /* Stage-aware ornament opacity can be inherited from container contexts. */
@@ -180,108 +124,7 @@
 }
 
 /* ==========================================================================
-   3. Spirit sequence display
-   --------------------------------------------------------------------------
-   This is the source component from your snippet, now expanded into a richer
-   tokenized surface and a better JS target.
-   ========================================================================== */
-
-.spw-spirit-sequence {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--ornament-sequence-gap);
-  margin: 0.6rem 0 0;
-  padding: 0;
-  font-family: var(--ornament-font);
-  font-size: var(--ornament-sequence-font-size);
-  letter-spacing: var(--ornament-sequence-letter-spacing);
-  opacity: var(--ornament-stage-opacity, var(--ornament-opacity-rest));
-  user-select: none;
-  -webkit-user-select: none;
-  list-style: none;
-  transition:
-    opacity var(--ornament-duration-deliberate) var(--ornament-ease),
-    filter var(--ornament-duration-base) var(--ornament-settle-ease),
-    transform var(--ornament-duration-fast) var(--ornament-settle-ease);
-}
-
-.spw-spirit-sequence:hover,
-.spw-spirit-sequence:focus-within {
-  opacity: var(--ornament-opacity-hover);
-}
-
-.spw-spirit-sequence[data-spw-sequence-state="playing"] {
-  opacity: var(--ornament-opacity-active);
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ornament-accent) 14%, transparent));
-}
-
-.spw-spirit-sequence[data-spw-sequence-state="paused"] {
-  opacity: 0.48;
-}
-
-.spw-spirit-sequence[data-spw-sequence-state="complete"] {
-  opacity: 0.72;
-}
-
-.spw-spirit-sequence > * {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1ch;
-}
-
-/* Sibling seams reveal rhythm and ordering. */
-.spw-spirit-sequence > * + *::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--ornament-sequence-gap) / 2);
-  top: 50%;
-  width: calc(var(--ornament-sequence-gap) * 0.55);
-  border-top: var(--ornament-line-width) dashed color-mix(in srgb, currentColor 22%, transparent);
-  transform: translate(-50%, -50%);
-  opacity: 0.52;
-}
-
-.spw-spirit-sequence[data-spw-sibling-resonance="true"] > * + *::before {
-  border-top-style: solid;
-  opacity: 0.74;
-}
-
-/* Child nodes can become active independently through JS. */
-.spw-spirit-sequence > [data-op] {
-  padding-inline: 0.08em;
-  border-radius: var(--ornament-radius-tight);
-  transition:
-    color var(--ornament-duration-fast) var(--ornament-ease),
-    text-shadow var(--ornament-duration-base) var(--ornament-settle-ease),
-    transform var(--ornament-duration-fast) var(--ornament-settle-ease),
-    opacity var(--ornament-duration-fast) var(--ornament-ease);
-}
-
-.spw-spirit-sequence > [data-op][data-spw-child-active="true"] {
-  transform: translateY(-1px);
-  text-shadow: 0 0 8px color-mix(in srgb, currentColor 20%, transparent);
-}
-
-.spw-spirit-sequence > [data-op][data-spw-ornament-state="glowing"] {
-  text-shadow: 0 0 12px color-mix(in srgb, currentColor 28%, transparent);
-}
-
-.spw-spirit-sequence > [data-op="probe"]  { color: var(--op-probe-color); }
-.spw-spirit-sequence > [data-op="ref"]    { color: var(--op-ref-color); }
-.spw-spirit-sequence > [data-op="action"] { color: var(--op-action-color); }
-.spw-spirit-sequence > [data-op="stream"] { color: var(--op-stream-color); }
-.spw-spirit-sequence > [data-op="object"] { color: var(--op-object-color); }
-.spw-spirit-sequence > [data-op="frame"]  { color: var(--op-frame-color); }
-.spw-spirit-sequence > [data-op="surface"] { color: var(--op-surface-color, var(--teal)); }
-.spw-spirit-sequence > [data-op="merge"] { color: var(--op-merge-color, var(--teal)); }
-.spw-spirit-sequence > [data-op="meta"] { color: var(--op-meta-color, var(--ink-soft)); }
-.spw-spirit-sequence > [data-op="pragma"] { color: var(--op-pragma-color, var(--ink-soft)); }
-
-/* ==========================================================================
-   4. Decorative operator rails
+   3. Decorative operator rails
    --------------------------------------------------------------------------
    Concrete implementation of token hierarchy as a visible sequence or meter.
    ========================================================================== */
@@ -335,7 +178,7 @@
   content: "";
   width: var(--ornament-node-size);
   height: var(--ornament-node-size);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: currentColor;
   box-shadow: var(--ornament-node-ring);
   opacity: 0.72;
@@ -343,11 +186,11 @@
 
 .spw-ornament-rail > .spw-ornament-node[data-spw-child-active="true"]::before {
   opacity: 1;
-  transform: scale(1.08);
+  transform: scale(var(--spw-armed-scale, 1.01));
 }
 
 /* ==========================================================================
-   5. Ornament ribbons and kickers
+   4. Ornament ribbons and kickers
    --------------------------------------------------------------------------
    Useful for frame toplines, captions, cards, and route descriptors.
    ========================================================================== */
@@ -407,7 +250,7 @@
 }
 
 /* ==========================================================================
-   6. Ladders, braids, and dimensional grouping
+   5. Ladders, braids, and dimensional grouping
    --------------------------------------------------------------------------
    These are ornamental implementations of hierarchy and sibling relations.
    ========================================================================== */
@@ -430,7 +273,7 @@
   bottom: 0.15rem;
   width: var(--ornament-rail-thickness);
   background: color-mix(in srgb, var(--ornament-accent) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 .spw-ornament-ladder > *::after {
@@ -474,7 +317,7 @@
 }
 
 /* ==========================================================================
-   7. Ornament field and cluster containers
+   6. Ornament field and cluster containers
    --------------------------------------------------------------------------
    Dimensional hierarchy and concrete token application.
    ========================================================================== */
@@ -535,7 +378,7 @@
 }
 
 /* ==========================================================================
-   8. Decorative meters
+   7. Decorative meters
    --------------------------------------------------------------------------
    Good for progress, semantic charge, reveal, or copy-generation guidance.
    ========================================================================== */
@@ -555,7 +398,7 @@
 .spw-ornament-meter__track {
   position: relative;
   height: 0.42rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--ornament-local-accent) 10%, transparent);
   overflow: hidden;
 }
@@ -582,13 +425,12 @@
 }
 
 /* ==========================================================================
-   9. Operator-aware ornament bias
+   8. Operator-aware ornament bias
    --------------------------------------------------------------------------
    Ornament should inherit the semantic physics of the operator palette.
    ========================================================================== */
 
 :where(
-  .spw-spirit-sequence,
   .spw-ornament-rail,
   .spw-ornament-ribbon,
   .spw-ornament-kicker,
@@ -604,7 +446,6 @@
 }
 
 :where(
-  .spw-spirit-sequence,
   .spw-ornament-rail,
   .spw-ornament-ribbon,
   .spw-ornament-kicker,
@@ -620,7 +461,7 @@
 }
 
 /* ==========================================================================
-   10. Role and stance integration
+   9. Role and stance integration
    --------------------------------------------------------------------------
    Lets ornament echo room semantics without owning layout.
    ========================================================================== */
@@ -645,6 +486,30 @@
   --ornament-local-accent: var(--op-pragma-color, var(--ink-soft));
 }
 
+.spw-ornament-cluster[data-spw-liminality="entry"],
+.spw-ornament-kicker[data-spw-liminality="entry"] {
+  --ornament-local-accent: var(--op-frame-color, #008080);
+}
+
+.spw-ornament-cluster[data-spw-liminality="threshold"],
+.spw-ornament-kicker[data-spw-liminality="threshold"] {
+  --ornament-local-accent: var(--op-object-color, #c68a22);
+}
+
+.spw-ornament-cluster[data-spw-liminality="middle"],
+.spw-ornament-cluster[data-spw-liminality="deep"],
+.spw-ornament-kicker[data-spw-liminality="middle"],
+.spw-ornament-kicker[data-spw-liminality="deep"] {
+  --ornament-local-accent: var(--op-probe-color, #6a3fb8);
+}
+
+.spw-ornament-cluster[data-spw-liminality="return"],
+.spw-ornament-cluster[data-spw-liminality="exit"],
+.spw-ornament-kicker[data-spw-liminality="return"],
+.spw-ornament-kicker[data-spw-liminality="exit"] {
+  --ornament-local-accent: var(--op-ref-color, #1d57a3);
+}
+
 :where(.spw-ornament-host, .spw-ornament-ribbon, .spw-ornament-kicker)[data-spw-stance="entry"] {
   opacity: var(--ornament-stage-entry-opacity);
 }
@@ -658,7 +523,7 @@
 }
 
 /* ==========================================================================
-   11. Pseudo-element examples for semantic scaffolding
+   10. Pseudo-element examples for semantic scaffolding
    --------------------------------------------------------------------------
    These are decorative, but teach good CSS by example.
    ========================================================================== */
@@ -699,7 +564,7 @@
 
 :where(
   .frame-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .media-card,
   .media-focus-card,
   .software-card,
@@ -714,7 +579,7 @@
 
 :where(
   .frame-card,
-  .frame-panel,
+  :is(.spw-panel, .frame-panel),
   .media-card,
   .media-focus-card,
   .software-card,
@@ -730,7 +595,7 @@
 @media (pointer: coarse) {
   :where(
     .frame-card,
-    .frame-panel,
+    :is(.spw-panel, .frame-panel),
     .media-card,
     .media-focus-card,
     .software-card,
@@ -744,18 +609,12 @@
 }
 
 /* ==========================================================================
-   12. Integration with existing site components
+   11. Integration with existing site components
    --------------------------------------------------------------------------
    These rules let ornament softly attach to known nouns from the site.
    ========================================================================== */
 
-:where(.frame-topline, .frame-heading) > .spw-spirit-sequence {
-  margin-top: 0;
-  margin-left: auto;
-  align-self: center;
-}
-
-:where(.site-frame, .frame-panel, .frame-card, .mode-panel) > .spw-ornament-kicker:first-child {
+:where(.spw-frame, :is(.spw-panel, .frame-panel), .frame-card, .mode-panel) > .spw-ornament-kicker:first-child {
   margin-top: -0.1rem;
 }
 
@@ -780,14 +639,13 @@
 }
 
 /* ==========================================================================
-   13. Interactive hints for JS
+   12. Interactive hints for JS
    --------------------------------------------------------------------------
    This is intentionally declarative: JS can toggle these attributes and the
    ornament will visibly explain the state transition.
    ========================================================================== */
 
 :where(
-  .spw-spirit-sequence,
   .spw-ornament-rail,
   .spw-ornament-ribbon,
   .spw-ornament-meter,
@@ -798,7 +656,32 @@
 }
 
 :where(
-  .spw-spirit-sequence,
+  .spw-svg-figure,
+  .image-study,
+  .topic-photo-card,
+  [data-spw-image-surface]
+)[data-spw-ornament-state="glowing"],
+:where(
+  .spw-svg-figure,
+  .image-study,
+  .topic-photo-card,
+  [data-spw-image-surface]
+)[data-spw-ornament-state="revealed"] {
+  box-shadow: var(--ornament-glow);
+}
+
+:where(
+  .spw-svg-figure,
+  .image-study,
+  .topic-photo-card,
+  [data-spw-image-surface]
+)[data-spw-ornament-state="active"] {
+  box-shadow:
+    var(--ornament-glow),
+    0 0 0 1px color-mix(in srgb, var(--ornament-local-accent, var(--wonder-accent-color, currentColor)) 22%, transparent);
+}
+
+:where(
   .spw-ornament-rail,
   .spw-ornament-ribbon,
   .spw-ornament-meter,
@@ -809,7 +692,6 @@
 }
 
 :where(
-  .spw-spirit-sequence,
   .spw-ornament-rail,
   .spw-ornament-ribbon,
   .spw-ornament-meter,
@@ -821,7 +703,6 @@
 }
 
 :where(
-  .spw-spirit-sequence,
   .spw-ornament-rail,
   .spw-ornament-ribbon,
   .spw-ornament-meter,
@@ -833,7 +714,6 @@
 }
 
 :where(
-  .spw-spirit-sequence,
   .spw-ornament-rail,
   .spw-ornament-ribbon,
   .spw-ornament-meter,
@@ -846,7 +726,7 @@
 }
 
 /* ==========================================================================
-   14. Responsive adjustments
+   13. Responsive adjustments
    ========================================================================== */
 
 @supports (container-type: inline-size) {
@@ -860,11 +740,6 @@
       width: 1.3rem;
     }
 
-    .spw-spirit-sequence {
-      --ornament-sequence-font-size: 0.84rem;
-      --ornament-sequence-gap: 0.22em;
-    }
-
     .spw-ornament-meter {
       grid-template-columns: auto 1fr;
     }
@@ -876,13 +751,12 @@
 }
 
 /* ==========================================================================
-   15. Reduced motion
+   14. Reduced motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   :where(
     .spw-ornament-host,
-    .spw-spirit-sequence,
     .spw-ornament-rail,
     .spw-ornament-ribbon,
     .spw-ornament-cluster,
@@ -978,7 +852,7 @@
   right: calc(var(--ornament-pad-1, 0.12rem) * -1);
   width: var(--ornament-collection-dot-size, 0.38rem);
   height: var(--ornament-collection-dot-size, 0.38rem);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(
     in srgb,
     var(--spw-collection-intention-color, var(--wonder-accent-color, currentColor)) 70%,
@@ -1167,7 +1041,7 @@
   height: 0.32rem;
   min-width: 3.8rem;
   padding-inline: 0.18rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, currentColor 9%, transparent);
   overflow: hidden;
 }
@@ -1176,7 +1050,7 @@
 .spw-site-rhythm__node {
   width: 0.18rem;
   height: 0.18rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: currentColor;
   opacity: 0.48;
   margin-inline: 0.08rem;
@@ -1197,6 +1071,51 @@
 @keyframes spw-site-rhythm-pulse {
   from { opacity: 0.28; transform: scale(0.92); }
   to   { opacity: 0.72; transform: scale(1.02); }
+}
+
+/* Rhythm authority is visible, not only felt. The rail takes the operator
+   color of whoever sets the tempo: ground for the authored baseline, binding
+   for the reader's tuner (their setting binds it), action for the live
+   runtime. Perspective is an alias of action in tokens/core.css, so it could
+   not tell the tuner from the runtime. The tempo
+   itself resolves in components/runtime-states.css, which always loads; this
+   pack only paints it. */
+:where(html[data-spw-site-rhythm-authority="authored"]) .spw-site-rhythm {
+  --ornament-local-accent: var(--op-ground-color, var(--ornament-accent));
+}
+
+:where(html[data-spw-site-rhythm-authority="tuner"]) .spw-site-rhythm {
+  --ornament-local-accent: var(--op-binding-color, var(--ornament-accent));
+}
+
+:where(html[data-spw-site-rhythm-authority="runtime"]) .spw-site-rhythm {
+  --ornament-local-accent: var(--op-action-color, var(--ornament-accent));
+}
+
+/* Scoped beats: prime beats 1, 5, and 9 each brighten one node and 13 lifts the
+   rail. These are descendant rules, so a beat restyles three nodes, not the
+   document. */
+:where(html[data-spw-playing="on"][data-spw-beat-prime="1"]) .spw-site-rhythm__node:nth-child(1),
+:where(html[data-spw-playing="on"][data-spw-beat-prime="5"]) .spw-site-rhythm__node:nth-child(2),
+:where(html[data-spw-playing="on"][data-spw-beat-prime="9"]) .spw-site-rhythm__node:nth-child(3) {
+  background: color-mix(in srgb, currentColor 82%, #fff);
+  box-shadow: 0 0 0 0.12rem color-mix(in srgb, currentColor 24%, transparent);
+}
+
+:where(html[data-spw-playing="on"][data-spw-beat-prime="13"]) .spw-site-rhythm__rail {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* While the reader tunes settings, the rail gains presence locally. */
+:where(html[data-spw-freshness-pulse="settings-tuning"]) .spw-site-rhythm {
+  --rhythm-density: max(
+    var(--spw-site-rhythm-density, 0.5),
+    calc(0.62 + (var(--spw-freshness-weight, 0.62) * 0.28))
+  );
+}
+
+:where(html[data-spw-reduce-motion="on"]) .spw-site-rhythm__node {
+  animation: none;
 }
 
 /* When the runtime reports high layer activity or recent enhancement work,
@@ -1241,29 +1160,20 @@
   justify-self: start;
   padding-block: 0.12rem;
   padding-inline: 0.36rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background-color: color-mix(in srgb, var(--rpg-accent, var(--active-op-color, #4bcedd)) 13%, transparent);
   color: color-mix(in srgb, var(--rpg-accent, var(--active-op-color, #4bcedd)) 72%, var(--ink, #eae4dc) 28%);
   text-decoration-color: color-mix(in srgb, var(--rpg-accent, var(--active-op-color, #4bcedd)) 44%, transparent);
 }
 
-/* Final visual layer: mobile route scrims must sit behind the active drawer. */
-@media (max-width: 720px) {
-  .site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:has(.spw-nav-toggle[aria-expanded="true"]),
-  body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:has(.spw-nav-toggle[aria-expanded="true"]) {
-    position: relative;
-    z-index: 2020;
-  }
-
-  .site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:has(.spw-nav-toggle[aria-expanded="true"]) nav,
-  body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:has(.spw-nav-toggle[aria-expanded="true"]) nav {
-    z-index: 2020;
-  }
-}
+/* The open-menu raise used to be duplicated here. It is owned by the shell
+   layer (shell/chrome/adaptive.css) — ornament is the last layer in the master
+   order, so a copy here silently outranked shell and made ornament the
+   authority on primary layout, which this file's own contract forbids. */
 
 /* Topics register: keep brace grammar at the card edge instead of as a layout rail. */
-body[data-spw-surface="topics"] #topics-register.site-frame[data-spw-form="brace"]::before,
-body[data-spw-surface="topics"] #topics-register.site-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter)::after {
+body[data-spw-surface="topics"] #topics-register.spw-frame[data-spw-form="brace"]::before,
+body[data-spw-surface="topics"] #topics-register.spw-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter)::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -1278,7 +1188,7 @@ body[data-spw-surface="topics"] #topics-register.site-frame:has(> :where(.frame-
   inline-size: clamp(1.4rem, 3vw, 2.6rem);
   block-size: 1px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(
       90deg,
@@ -1289,23 +1199,23 @@ body[data-spw-surface="topics"] #topics-register.site-frame:has(> :where(.frame-
   filter: none;
 }
 
-body[data-spw-surface="topics"] #topics-register.site-frame[data-spw-form="brace"]::before {
+body[data-spw-surface="topics"] #topics-register.spw-frame[data-spw-form="brace"]::before {
   top: 0.72rem;
   left: 0.72rem;
 }
 
-body[data-spw-surface="topics"] #topics-register.site-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter)::after {
+body[data-spw-surface="topics"] #topics-register.spw-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter)::after {
   bottom: 0.72rem;
   left: 0.72rem;
 }
 
-body[data-spw-surface="topics"] #topics-register.site-frame > :where(.frame-topline, .frame-heading):has(> .spw-delimiter) {
+body[data-spw-surface="topics"] #topics-register.spw-frame > :where(.frame-topline, .frame-heading):has(> .spw-delimiter) {
   position: relative;
   align-items: center;
   padding-inline-start: clamp(1.15rem, 2vw, 1.55rem);
 }
 
-body[data-spw-surface="topics"] #topics-register.site-frame > :where(.frame-topline, .frame-heading) > .spw-delimiter {
+body[data-spw-surface="topics"] #topics-register.spw-frame > :where(.frame-topline, .frame-heading) > .spw-delimiter {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 0;
@@ -1337,58 +1247,58 @@ body[data-spw-surface="topics"] #topics-register .frame-topline .spec-pill {
 }
 
 /* Compact reading clarity: avoid glow + screen overlays reading as a blur scrim. */
-@media (max-width: 720px) {
-  html[data-spw-scroll-cadence="on"] main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state]::before {
+@media (max-width: 45rem) {
+  html[data-spw-scroll-cadence="on"] main > :is(section.spw-frame, article > section.spw-frame)[data-spw-section-state]::before {
     opacity: 0.16;
     filter: none;
     mix-blend-mode: normal;
   }
 
-  html[data-spw-scroll-cadence="on"] main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state="active"]
-    :where(.page-lede, .frame-note, .inline-note) {
+  html[data-spw-scroll-cadence="on"] main > :is(section.spw-frame, article > section.spw-frame)[data-spw-section-state="active"]
+    :where([data-spw-textual-role="lede"], [data-spw-textual-role="note"], .inline-note) {
     opacity: 1;
     text-shadow: none;
   }
 
-  html[data-spw-scroll-cadence="on"] main > :is(section.site-frame, article > section.site-frame)[data-spw-section-state="active"]
-    :where(.frame-note, .inline-note) {
+  html[data-spw-scroll-cadence="on"] main > :is(section.spw-frame, article > section.spw-frame)[data-spw-section-state="active"]
+    :where([data-spw-textual-role="note"], .inline-note) {
     color: color-mix(in srgb, var(--ink, #eae4dc) 78%, var(--ink-muted, #c5bcb1) 22%);
   }
 
-  body[data-spw-surface="topics"] :is(main > section.site-frame, article > section.site-frame)::before {
+  body[data-spw-surface="topics"] :is(main > section.spw-frame, article > section.spw-frame)::before {
     opacity: 0.16;
     filter: none;
     mix-blend-mode: normal;
   }
 
-  body[data-spw-surface="topics"] :is(main > section.site-frame, article > section.site-frame) {
+  body[data-spw-surface="topics"] :is(main > section.spw-frame, article > section.spw-frame) {
     background: var(--topics-paper, var(--surface-strong, rgba(255, 255, 255, 0.94)));
   }
 
-  body[data-spw-surface="topics"] :is(main > section.site-frame, article > section.site-frame)::after {
+  body[data-spw-surface="topics"] :is(main > section.spw-frame, article > section.spw-frame)::after {
     background: none;
     opacity: 0;
   }
 
-  body[data-spw-surface="topics"] :is(main > section.site-frame, article > section.site-frame) .spec-strip {
+  body[data-spw-surface="topics"] :is(main > section.spw-frame, article > section.spw-frame) .spec-strip {
     display: none;
   }
 
-  body[data-spw-surface="topics"] :is(main > section.site-frame, article > section.site-frame)
-    :where(.page-lede, .frame-note, .inline-note) {
+  body[data-spw-surface="topics"] :is(main > section.spw-frame, article > section.spw-frame)
+    :where([data-spw-textual-role="lede"], [data-spw-textual-role="note"], .inline-note) {
     opacity: 1;
     transform: none;
     letter-spacing: 0;
     text-shadow: none;
   }
 
-  body[data-spw-surface="topics"] :is(main > section.site-frame, article > section.site-frame)
+  body[data-spw-surface="topics"] :is(main > section.spw-frame, article > section.spw-frame)
     :where(.frame-sigil, h1, h2, h3) {
     transform: none;
   }
 
-  body[data-spw-surface="topics"] :is(main > section.site-frame, article > section.site-frame)
-    :where(.frame-note, .inline-note) {
+  body[data-spw-surface="topics"] :is(main > section.spw-frame, article > section.spw-frame)
+    :where([data-spw-textual-role="note"], .inline-note) {
     color: color-mix(in srgb, var(--ink, #eae4dc) 78%, var(--ink-muted, #c5bcb1) 22%);
   }
 
@@ -1405,11 +1315,379 @@ body[data-spw-surface="topics"] #topics-register .frame-topline .spec-pill {
     scrollbar-width: thin;
   }
 
-  body[data-spw-surface="topics"] #topics-register .frame-operators > .operator-chip {
+  body[data-spw-surface="topics"] #topics-register .frame-operators > .spw-chip {
     flex: 0 0 auto;
     max-inline-size: min(78vw, 22rem);
     min-block-size: 2.05rem;
     scroll-snap-align: start;
     white-space: nowrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Stage, derived from position.
+
+   The three stage rules above are stamped zero times in the corpus and written
+   by no runtime, so an entry/ground/exit vocabulary sits fully styled and never
+   reached. Stamping it on 153 routes would be the wrong repair — the position
+   it describes is already unambiguous in the markup.
+
+   135 of 153 routes open with `.spw-frame` inside `<main>`. First is arrival,
+   last is departure, everything between is the body of the visit. That is the
+   same entry → ground → exit reading, available structurally, with no attribute
+   to author and no JavaScript to mount.
+
+   Explicit `data-spw-stage` still wins where a route genuinely differs; these
+   only fill in where nothing was said.
+   -------------------------------------------------------------------------- */
+
+main > :where(.spw-frame):first-of-type:not([data-spw-stage]) {
+  --ornament-stage-opacity: var(--ornament-stage-entry-opacity);
+}
+
+main > :where(.spw-frame):not(:first-of-type):not(:last-of-type):not([data-spw-stage]) {
+  --ornament-stage-opacity: var(--ornament-stage-ground-opacity);
+}
+
+main > :where(.spw-frame):last-of-type:not(:first-of-type):not([data-spw-stage]) {
+  --ornament-stage-opacity: var(--ornament-stage-exit-opacity);
+}
+
+/* 16. Magazine / seasonal tropes live in ornament/holiday-tropes.css
+   (idle flourish-pack). Theatrical timing stays behind enhancement-level=rich. */
+
+/* ==========================================================================
+   16. Embedded setting / mode rails
+   --------------------------------------------------------------------------
+   Mode-switch stays the lens. These rails host site-setting and preset
+   chips as ornament anatomy so a still can name climate without opening
+   Settings. No new attribute family: data-site-setting-set, data-preset,
+   aria-pressed, and data-site-setting-active already exist.
+   ========================================================================== */
+
+.spw-ornament-rail:has(.spw-chip, .frame-sigil, [data-site-setting-set], [data-preset]) {
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  white-space: normal;
+  gap: var(--ornament-gap-1, 0.22rem) var(--ornament-gap-2, 0.38rem);
+}
+
+.spw-ornament-rail:has([data-site-setting-set], [data-preset])::before,
+.spw-ornament-rail:has([data-site-setting-set], [data-preset])::after {
+  display: none;
+}
+
+.spw-ornament-rail:has(.spw-chip, [data-site-setting-set], [data-preset]) .spw-ornament-kicker {
+  opacity: 0.86;
+}
+
+.spw-ornament-rail :is(.spw-chip, .frame-sigil) {
+  min-height: 1.7rem;
+  padding: 0.1rem 0.48rem;
+  border-color: color-mix(in srgb, var(--ornament-local-accent, var(--ornament-accent)) 48%, var(--line, rgba(14, 18, 20, 0.14)) 52%);
+  background: color-mix(in srgb, var(--ornament-local-surface, var(--surface-strong, #fff)) 92%, var(--ornament-local-accent, var(--ornament-accent)) 8%);
+  color: color-mix(in srgb, var(--ink, #161c1d) 78%, var(--ornament-local-accent, var(--ornament-accent)) 22%);
+  font-size: 0.68rem;
+}
+
+.spw-ornament-rail :is(.spw-chip, .frame-sigil):is([data-site-setting-active="true"], [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--ornament-local-accent, var(--ornament-accent)) 18%, var(--ornament-local-surface, #fff) 82%);
+  box-shadow: var(--ornament-node-ring, 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent));
+  font-weight: 750;
+}
+
+.spw-ornament-rail :is(.spw-chip, .frame-sigil):focus-visible,
+.spw-ornament-ribbon:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring-color, var(--ornament-local-accent, var(--teal, #008080)));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.spw-frame > .spw-ornament-rail,
+.frame-topline > .spw-ornament-rail,
+.hook-call > .spw-ornament-rail {
+  margin-block: 0.42rem 0.15rem;
+}
+
+.frame-topline > .spw-ornament-rail {
+  flex: 1 1 12rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 45rem) {
+  .frame-topline > .spw-ornament-rail {
+    flex: 1 1 auto;
+    max-inline-size: 100%;
+  }
+}
+
+.frame-topline > .spw-ornament-rail > :is(.spw-chip, .frame-sigil, .spw-ornament-kicker) {
+  flex: 0 0 auto;
+}
+
+html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"]) .spw-ornament-rail {
+  outline: 1px dashed color-mix(in srgb, var(--ornament-local-accent, var(--ornament-accent)) 24%, transparent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   17. Authored marks: rule and corner
+   --------------------------------------------------------------------------
+   Two marks a page can author, both reading field state only:
+
+     hr[data-spw-ornament="rule"] — a hairline with an operator-colored notch
+       at the start. The notch lengthens with --ornament-resonance; the line
+       brightens with the host frame's --spw-attention-light.
+     .spw-ornament-corner — an empty child of a frame or panel; four ticks at
+       the host's corners, spending the same attention light. It is one
+       absolutely positioned element painted with gradients, so its arrival
+       with the idle pack moves nothing and needs no pseudo-element of the
+       host. A dimmed host sets it down.
+
+   Map: /design/ornaments/. Gate: ornament-contract.spw (calm at rest; read
+   the field, do not invent semantics). No new attribute family.
+   ========================================================================== */
+hr[data-spw-ornament="rule"],
+.spw-ornament-corner,
+.spw-ornament-brace {
+  --ornament-local-accent: var(--active-op-color, var(--ornament-accent));
+}
+
+hr[data-spw-ornament="rule"] {
+  --ornament-rule-light: clamp(0, var(--spw-attention-light, 0.48), 1);
+  /* The reset already boxes hr at 1px with its own margin; the idle pack
+     keeps that box and only repaints it, so the rule arrives without flow. */
+  position: relative;
+  block-size: 1px;
+  border: 0;
+  background: color-mix(in srgb, var(--ornament-local-line, var(--line, rgba(14, 18, 20, 0.14))) 88%, transparent);
+  opacity: calc(0.62 + (var(--ornament-rule-light) * 0.38));
+  overflow: visible;
+}
+
+hr[data-spw-ornament="rule"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  block-size: 3px;
+  inline-size: calc(1.4rem + (2.2rem * clamp(0, max(var(--ornament-resonance, 0), var(--spw-resonance, 0), var(--ornament-landing, 0)), 1)));
+  border-radius: var(--radius-pill, 999px);
+  background: var(--ornament-local-accent, var(--ornament-accent, var(--active-op-color, #008080)));
+  opacity: calc(0.72 + (var(--ornament-rule-light) * 0.28));
+  transition:
+    inline-size calc(var(--ornament-duration-base, 220ms) * var(--spw-attention-cadence, 1)) var(--ornament-ease, ease),
+    opacity calc(var(--ornament-duration-base, 220ms) * var(--spw-empathy-grace, 1)) var(--ornament-ease, ease);
+}
+
+:where(.spw-frame, .spw-panel, .frame-card):has(> .spw-ornament-corner) {
+  position: relative;
+}
+
+.spw-ornament-corner {
+  --ornament-corner-light: clamp(0, var(--spw-attention-light, 0.48), 1);
+  --ornament-corner-ink: color-mix(in srgb, var(--ornament-local-accent, var(--ornament-accent, var(--active-op-color, #008080))) 70%, var(--ink, #161c1d) 30%);
+  --ornament-corner-len: 0.7rem;
+  position: absolute;
+  inset: 0.42rem;
+  display: block;
+  pointer-events: none;
+  z-index: var(--material-layer-content, 1);
+  background-image:
+    linear-gradient(var(--ornament-corner-ink), var(--ornament-corner-ink)),
+    linear-gradient(var(--ornament-corner-ink), var(--ornament-corner-ink)),
+    linear-gradient(var(--ornament-corner-ink), var(--ornament-corner-ink)),
+    linear-gradient(var(--ornament-corner-ink), var(--ornament-corner-ink)),
+    linear-gradient(var(--ornament-corner-ink), var(--ornament-corner-ink)),
+    linear-gradient(var(--ornament-corner-ink), var(--ornament-corner-ink)),
+    linear-gradient(var(--ornament-corner-ink), var(--ornament-corner-ink)),
+    linear-gradient(var(--ornament-corner-ink), var(--ornament-corner-ink));
+  background-size:
+    var(--ornament-corner-len) 1px, 1px var(--ornament-corner-len),
+    var(--ornament-corner-len) 1px, 1px var(--ornament-corner-len),
+    var(--ornament-corner-len) 1px, 1px var(--ornament-corner-len),
+    var(--ornament-corner-len) 1px, 1px var(--ornament-corner-len);
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+  background-repeat: no-repeat;
+  opacity: calc(0.28 + (var(--ornament-corner-light) * 0.62));
+  transition: opacity calc(var(--ornament-duration-base, 220ms) * var(--spw-empathy-grace, 1)) var(--ornament-ease, ease);
+}
+
+:where([data-spw-attention="dimmed"]) > .spw-ornament-corner {
+  opacity: 0.12;
+}
+
+:where(.spw-frame, .spw-panel, .frame-card):is(:hover, :focus-within) > .spw-ornament-corner {
+  --ornament-corner-len: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  hr[data-spw-ornament="rule"]::before,
+  .spw-ornament-corner {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   18. Landing and brace
+   --------------------------------------------------------------------------
+   A link that names a region (#fragment) should be felt on arrival, not
+   only scrolled to. Landing is the fragment's reading of navigation state;
+   brace is the frame's reading of its own scope.
+
+     :target on a frame, panel, or card — --ornament-landing becomes 1 for
+       the host and every mark inside it. The rule's notch runs full, the
+       corners reach, the braces open. The host itself draws one inset
+       outline that lifts and resettles, then stays as a quiet "you came
+       here" until the fragment changes.
+     .spw-ornament-brace — an empty child; Spw's own { } drawn in the
+       host's padding, mid-edge, in the route's operator ink. It says the
+       frame is a scope. It spends attention light like the corner and opens
+       taller on focus, hover, or landing. Zero flow, pointer-transparent.
+
+   Role rule, so the variety is learnable: corners hold reference specimens,
+   braces hold language, rules pace reading. Map: /design/ornaments/.
+   ========================================================================== */
+:where(.spw-frame, .spw-panel, .frame-card):target {
+  --ornament-landing: 1;
+  outline: 1px solid color-mix(in srgb, var(--active-op-color, var(--ornament-accent, #008080)) 26%, transparent);
+  outline-offset: -3px;
+  animation: spw-ornament-landing var(--ornament-duration-deliberate, 320ms) var(--ornament-settle-ease, ease-out) 1 both;
+}
+
+@keyframes spw-ornament-landing {
+  0% {
+    outline-offset: -0.9rem;
+    outline-color: color-mix(in srgb, var(--active-op-color, var(--ornament-accent, #008080)) 64%, transparent);
+  }
+  62% {
+    outline-offset: -1px;
+  }
+  100% {
+    outline-offset: -3px;
+    outline-color: color-mix(in srgb, var(--active-op-color, var(--ornament-accent, #008080)) 26%, transparent);
+  }
+}
+
+:where(.spw-frame, .spw-panel, .frame-card):target > .spw-ornament-corner {
+  --ornament-corner-len: 1.25rem;
+  opacity: 0.94;
+}
+
+:where(.spw-frame, .spw-panel, .frame-card):has(> .spw-ornament-brace) {
+  position: relative;
+}
+
+.spw-ornament-brace {
+  --ornament-brace-light: clamp(0, var(--spw-attention-light, 0.48), 1);
+  --ornament-brace-ink: color-mix(in srgb, var(--ornament-local-accent, var(--active-op-color, var(--ornament-accent, #008080))) 78%, var(--ink, #161c1d) 22%);
+  --ornament-brace-span: calc(2.4rem + (2.2rem * clamp(0, max(var(--ornament-landing, 0), var(--spw-field-intensity, 0)), 1)));
+  --ornament-brace-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 40' preserveAspectRatio='none'%3E%3Cpath d='M8.5 1.2C4.6 1.2 5 4.4 5 8.2V15.6C5 18.6 3.6 20 1.4 20C3.6 20 5 21.4 5 24.4V31.8C5 35.6 4.6 38.8 8.5 38.8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  z-index: var(--material-layer-content, 1);
+}
+
+.spw-ornament-brace::before,
+.spw-ornament-brace::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 0.5rem;
+  block-size: var(--ornament-brace-span);
+  background: var(--ornament-brace-ink);
+  -webkit-mask: var(--ornament-brace-shape) center / 100% 100% no-repeat;
+  mask: var(--ornament-brace-shape) center / 100% 100% no-repeat;
+  opacity: calc(0.24 + (var(--ornament-brace-light) * 0.56));
+  translate: 0 -50%;
+  transition:
+    block-size calc(var(--ornament-duration-deliberate, 320ms) * var(--spw-empathy-grace, 1)) var(--ornament-settle-ease, ease),
+    opacity calc(var(--ornament-duration-base, 220ms) * var(--spw-attention-cadence, 1)) var(--ornament-ease, ease);
+}
+
+.spw-ornament-brace::before {
+  inset-inline-start: 0.14rem;
+}
+
+.spw-ornament-brace::after {
+  inset-inline-end: 0.14rem;
+  scale: -1 1;
+}
+
+:where(.spw-frame, .spw-panel, .frame-card):is(:hover, :focus-within, :target) > .spw-ornament-brace {
+  --ornament-brace-span: 4.6rem;
+}
+
+/* Pragmatic stance layering on active inspection without changing rest pixels:
+   explorer/integrator postures and wonder-marked containers invite deeper reach
+   once hovered, focused, or landed. */
+html:is([data-spw-metacognitive-stance="explorer"], [data-spw-metacognitive-stance="integrator"])
+  :where(.spw-frame, .spw-panel, .frame-card):is(:hover, :focus-within):not(:target) > .spw-ornament-corner,
+:where(.spw-frame, .spw-panel, .frame-card)[data-spw-wonder]:is(:hover, :focus-within):not(:target) > .spw-ornament-corner {
+  --ornament-corner-len: 1.08rem;
+}
+
+html:is([data-spw-metacognitive-stance="explorer"], [data-spw-metacognitive-stance="integrator"])
+  :where(.spw-frame, .spw-panel, .frame-card):is(:hover, :focus-within, :target) > .spw-ornament-brace,
+:where(.spw-frame, .spw-panel, .frame-card)[data-spw-wonder]:is(:hover, :focus-within, :target) > .spw-ornament-brace {
+  --ornament-brace-span: 4.95rem;
+}
+
+:where([data-spw-attention="dimmed"]) > .spw-ornament-brace::before,
+:where([data-spw-attention="dimmed"]) > .spw-ornament-brace::after {
+  opacity: 0.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.spw-frame, .spw-panel, .frame-card):target {
+    animation: none;
+  }
+
+  .spw-ornament-brace::before,
+  .spw-ornament-brace::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  hr[data-spw-ornament="rule"] {
+    background: none;
+    border-top: 1px solid CanvasText;
+  }
+
+  hr[data-spw-ornament="rule"]::before {
+    background: Highlight;
+  }
+
+  .spw-ornament-corner {
+    background: none;
+    border: 1px dotted CanvasText;
+  }
+
+  :where(.spw-frame, .spw-panel, .frame-card):target {
+    outline: 2px solid Highlight;
+  }
+
+  .spw-ornament-rail :is(.spw-chip, .frame-sigil):is([data-site-setting-active="true"], [aria-pressed="true"]) {
+    border-color: Highlight;
+    outline: 1px solid Highlight;
+  }
+
+  .spw-ornament-rail :is(.spw-chip, .frame-sigil):focus-visible,
+  .spw-ornament-ribbon:where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .spw-ornament-brace::before,
+  .spw-ornament-brace::after {
+    background: CanvasText;
   }
 }

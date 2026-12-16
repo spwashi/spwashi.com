@@ -1,9 +1,11 @@
 import {
   annotateFloatingChromeElement,
+  isInsideShellChrome,
   SEMANTIC_CHROME_SELECTOR,
   writeRuntimeDatasetValues,
 } from '/public/js/kernel/dom-contracts.js';
 import { snapshotComponentSemantics } from '/public/js/semantic/component-semantics.js';
+import { resolvePopoverPosition } from '/public/js/kernel/viewport.js';
 import {
   humanizeToken,
   normalizeText,
@@ -86,6 +88,8 @@ function shouldSkipTarget(host) {
   if (!(host instanceof HTMLElement)) return true;
   if (host.matches('main[data-spw-kind="surface"], article[data-spw-kind="surface"]')) return true;
   if (host.matches('.site-header, body > header, nav[data-spw-kind="shell"]')) return true;
+  // Meta and guide rows seated inside chrome reflow the header after load (kernel/dom-contracts.js).
+  if (isInsideShellChrome(host)) return true;
   return false;
 }
 
@@ -501,18 +505,10 @@ function createSemanticPopover(token, host) {
 function positionSemanticPopover(popover, token) {
   const rect = token.getBoundingClientRect();
   const popRect = popover.getBoundingClientRect();
-  const edge = 10;
-  const menuClearance = Number.parseFloat(
+  const bottomClearance = Number.parseFloat(
     getComputedStyle(document.documentElement).getPropertyValue('--spw-floating-menu-clearance')
   ) || 0;
-  const bottomLimit = window.innerHeight - edge - menuClearance;
-  let top = rect.bottom + edge;
-  let left = rect.left + rect.width / 2 - popRect.width / 2;
-
-  left = Math.max(edge, Math.min(left, window.innerWidth - popRect.width - edge));
-  if (top + popRect.height > bottomLimit) {
-    top = Math.max(edge, rect.top - popRect.height - edge);
-  }
+  const { top, left } = resolvePopoverPosition(rect, popRect, { edge: 10, bottomClearance });
 
   popover.style.top = `${top}px`;
   popover.style.left = `${left}px`;
@@ -716,8 +712,8 @@ function initSemanticTokenInteractions() {
   document.addEventListener('click', handleClick);
   document.addEventListener('keydown', handleKeydown);
   document.addEventListener('focusout', handleFocusOut);
-  window.addEventListener('scroll', handleViewportChange, true);
-  window.addEventListener('resize', handleViewportChange);
+  window.addEventListener('scroll', handleViewportChange, { passive: true, capture: true });
+  window.addEventListener('resize', handleViewportChange, { passive: true });
 
   return () => {
     dismissPopover();
@@ -729,7 +725,7 @@ function initSemanticTokenInteractions() {
     document.removeEventListener('click', handleClick);
     document.removeEventListener('keydown', handleKeydown);
     document.removeEventListener('focusout', handleFocusOut);
-    window.removeEventListener('scroll', handleViewportChange, true);
+    window.removeEventListener('scroll', handleViewportChange, { capture: true });
     window.removeEventListener('resize', handleViewportChange);
   };
 }

@@ -22,9 +22,51 @@
    while keeping the fallback semantics intact.
    ========================================================================== */
 
+/* Operator palette resonance for floating section handles */
+:where(.spw-section-handle, .spw-section-handle-shell) {
+  --active-op-color: var(--spw-handle-base-op-color);
+  --spw-handle-base-op-color: var(--semantic-accent, var(--spw-shell-chrome-accent, var(--teal, #008080)));
+}
+:where(.spw-section-handle, .spw-section-handle-shell):is([data-spw-handle-op*="?"], [data-spw-handle-op="probe"], [data-spw-operator="wonder"], [data-spw-operator="probe"]) {
+  --spw-handle-base-op-color: var(--op-probe-color, #7a4fb5);
+}
+:where(.spw-section-handle, .spw-section-handle-shell):is([data-spw-handle-op*="#>"], [data-spw-handle-op="frame"], [data-spw-operator="frame"], [data-spw-operator="address"]) {
+  --spw-handle-base-op-color: var(--op-frame-color, var(--teal, #008080));
+}
+:where(.spw-section-handle, .spw-section-handle-shell):is([data-spw-handle-op*="^"], [data-spw-handle-op="object"], [data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]) {
+  --spw-handle-base-op-color: var(--op-object-color, var(--amber, #c07a1e));
+}
+:where(.spw-section-handle, .spw-section-handle-shell):is([data-spw-handle-op*="~"], [data-spw-handle-op="ref"], [data-spw-operator="potential"], [data-spw-operator="ref"]) {
+  --spw-handle-base-op-color: var(--op-ref-color, var(--blue, #2d68c4));
+}
+:where(.spw-section-handle, .spw-section-handle-shell):is([data-spw-handle-op*="@"], [data-spw-handle-op="action"], [data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]) {
+  --spw-handle-base-op-color: var(--op-action-color, var(--teal-deep, #0d5f5f));
+}
+:where(.spw-section-handle, .spw-section-handle-shell):is([data-spw-handle-op*="<"], [data-spw-handle-op="topic"], [data-spw-operator="concept"], [data-spw-operator="topic"]) {
+  --spw-handle-base-op-color: var(--op-topic-color, #227c67);
+}
+:where(.spw-section-handle, .spw-section-handle-shell)[data-spw-consequence="model"],
+:where(.spw-section-handle, .spw-section-handle-shell)[data-spw-consequence="framing"] {
+  --spw-handle-base-op-color: var(--op-frame-color, var(--teal, #008080));
+}
+:where(.spw-section-handle, .spw-section-handle-shell)[data-spw-consequence="entry"] {
+  --spw-handle-base-op-color: var(--op-topic-color, #227c67);
+}
+:where(.spw-section-handle, .spw-section-handle-shell)[data-spw-consequence="memory"] {
+  --spw-handle-base-op-color: var(--op-ref-color, var(--blue, #2d68c4));
+}
+:where(.spw-section-handle, .spw-section-handle-shell)[data-spw-consequence="record"] {
+  --spw-handle-base-op-color: var(--op-object-color, var(--amber, #c07a1e));
+}
+:where(.spw-section-handle, .spw-section-handle-shell)[data-spw-consequence="practice"] {
+  --spw-handle-base-op-color: var(--op-action-color, var(--teal-deep, #0d5f5f));
+}
+:where(.spw-section-handle, .spw-section-handle-shell)[data-spw-consequence="spell"] {
+  --spw-handle-base-op-color: var(--op-probe-color, #7a4fb5);
+}
+
 .spw-section-handle,
 .spw-section-handle-shell {
-  --active-op-color: var(--semantic-accent, var(--spw-shell-chrome-accent, var(--teal, #008080)));
   --spw-handle-direction-glow: 0 0 0 transparent;
   position: fixed;
   left: 50%;
@@ -35,25 +77,26 @@
     + var(--spw-floating-menu-clearance, 0px)
   );
   transform: var(--spw-floating-handle-transform, translateX(-50%));
-  z-index: var(--spw-floating-tier-z, var(--z-floating, 100));
+  z-index: var(--spw-floating-tier-z, var(--z-handle, var(--layer-handle, 150)));
 
   display: none;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   min-height: var(--touch-target-compact, 2.25rem);
   max-width: var(--spw-floating-handle-max-inline-size, calc(100vw - 2rem));
-  padding: 0.36rem 0.8rem;
+  padding: 0.36rem 0.84rem;
 
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--semantic-accent, var(--active-op-color, var(--teal, #008080))) 28%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--card-border, rgba(0, 0, 0, 0.12)));
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 62%),
-    color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 92%, transparent);
-  backdrop-filter: blur(10px) saturate(1.08);
-  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 62%),
+    color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 93%, var(--active-op-color) 4%);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.38) inset,
-    0 6px 18px color-mix(in srgb, var(--semantic-accent, var(--active-op-color, var(--teal, #008080))) 10%, rgba(0, 0, 0, 0.08)),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 8px 24px -4px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, rgba(0, 0, 0, 0.12)),
+    0 2px 6px -1px rgba(0, 0, 0, 0.06),
     var(--spw-handle-direction-glow);
 
   color: var(--ink, rgba(14, 18, 20, 0.92));
@@ -68,16 +111,39 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 140ms var(--ease-settle, ease),
-    transform 140ms var(--ease-settle, ease),
-    border-color 140ms var(--ease-settle, ease);
+    opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
 }
 
 .spw-section-handle[data-spw-handle-state="visible"],
 .spw-section-handle-shell[data-spw-handle-state="visible"] {
-  opacity: 1;
+  opacity: 0.92;
   pointer-events: auto;
   transform: var(--spw-floating-handle-transform, translateX(-50%)) translateY(0);
+}
+
+html[data-spw-color-mode="dark"] :where(.spw-section-handle, .spw-section-handle-shell) {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-strong, #1a1f22) 88%, transparent), transparent 62%),
+    color-mix(in srgb, var(--surface-strong, #1a1f22) 92%, var(--active-op-color, #008080) 8%);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--ink, #eee) 12%, transparent) inset,
+    0 8px 24px -4px color-mix(in srgb, var(--active-op-color, #008080) 22%, rgba(0, 0, 0, 0.42)),
+    0 2px 6px -1px rgba(0, 0, 0, 0.28),
+    var(--spw-handle-direction-glow);
+}
+
+.spw-section-handle[data-spw-handle-state="visible"]:is(:hover, :focus-visible, :focus-within),
+.spw-section-handle-shell[data-spw-handle-state="visible"]:is(:hover, :focus-visible, :focus-within) {
+  opacity: 1;
+  transform: var(--spw-floating-handle-transform, translateX(-50%)) translateY(-1px) scale(1.015);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 12px 32px -4px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, rgba(0, 0, 0, 0.16)),
+    0 4px 12px -2px rgba(0, 0, 0, 0.08),
+    0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 35%, transparent);
 }
 
 .spw-section-handle[data-spw-handle-state="hidden"],
@@ -87,17 +153,93 @@
   transform: var(--spw-floating-handle-transform, translateX(-50%)) translateY(6px);
 }
 
+/* Progressive enhancement: unenhanced fallback anchor becomes visible when keyboard focused */
+:where(.spw-section-handle:not([data-spw-handle-enhanced="true"])):is(:focus, :focus-visible) {
+  display: inline-flex;
+  opacity: 1;
+  pointer-events: auto;
+  transform: var(--spw-floating-handle-transform, translateX(-50%)) translateY(0);
+  outline: 2px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 75%, transparent);
+  outline-offset: 2px;
+  z-index: var(--z-overlay, 200);
+}
+
+/* Progressive enhancement: scroll-driven reveal for no-JS or pre-hydration reading */
+@supports (animation-timeline: scroll()) {
+  @keyframes spw-fallback-handle-scroll-reveal {
+    0% {
+      opacity: 0;
+      pointer-events: none;
+      transform: var(--spw-floating-handle-transform, translateX(-50%)) translateY(6px);
+    }
+    100% {
+      opacity: 0.92;
+      pointer-events: auto;
+      transform: var(--spw-floating-handle-transform, translateX(-50%)) translateY(0);
+    }
+  }
+
+  @media (max-width: 45rem) {
+    :where(.spw-section-handle:not([data-spw-handle-enhanced="true"]):not([data-spw-handle-state="visible"])) {
+      animation: spw-fallback-handle-scroll-reveal linear both;
+      animation-timeline: scroll(root);
+      animation-range: 120px 240px;
+    }
+  }
+
+  :is(html, body)[data-spw-section-handle-desktop="auto"] :where(.spw-section-handle:not([data-spw-handle-enhanced="true"]):not([data-spw-handle-state="visible"])) {
+    animation: spw-fallback-handle-scroll-reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 120px 240px;
+  }
+}
+
+/* No-JS compact jump-to-top when the browser cannot drive the handle from scroll. */
+@supports not (animation-timeline: scroll()) {
+  @media (max-width: 45rem) {
+    :where(.spw-section-handle:not([data-spw-handle-enhanced="true"])) {
+      opacity: 0.92;
+      pointer-events: auto;
+      transform: var(--spw-floating-handle-transform, translateX(-50%)) translateY(0);
+    }
+  }
+}
+
 .spw-section-handle .spw-section-handle__op {
-  color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 82%, var(--ink));
+  color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 88%, var(--ink));
   font-weight: 600;
 }
 
 .spw-section-handle .spw-section-handle__label {
-  color: var(--ink-soft, rgba(14, 18, 20, 0.68));
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
   font-weight: 500;
   max-width: min(40ch, 64vw);
   overflow: hidden;
   text-overflow: ellipsis;
+  transition:
+    opacity 180ms var(--ease-settle, ease),
+    transform 180ms var(--ease-settle, ease),
+    color 180ms var(--ease-settle, ease);
+}
+
+/* flourish:data-spw-cauldron-resonance — soft operator echo without layout thrash */
+.spw-section-handle[data-spw-cauldron-resonance],
+.spw-section-handle-shell[data-spw-cauldron-resonance] {
+  border-color: color-mix(
+    in srgb,
+    var(--active-op-color, var(--teal, #008080)) 58%,
+    transparent
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, transparent),
+    0 0 18px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent),
+    var(--spw-local-shadow, none);
+}
+
+html[data-spw-reduce-motion="on"] .spw-section-handle .spw-section-handle__label,
+html[data-spw-reduce-motion="on"] .spw-section-handle[data-spw-cauldron-resonance],
+html[data-spw-reduce-motion="on"] .spw-section-handle-shell[data-spw-cauldron-resonance] {
+  transition: none;
 }
 
 .spw-section-handle:is(:hover, :focus-visible),
@@ -113,7 +255,7 @@
 .spw-section-handle-shell {
   gap: 0.24rem;
   min-height: calc(var(--touch-target-compact, 2.25rem) + 0.08rem);
-  max-width: min(42rem, calc(100vw - 1rem));
+  max-width: min(42rem, var(--spw-floating-handle-max-inline-size, calc(100vw - 1rem)));
   padding: 0.2rem;
   white-space: nowrap;
   overflow: hidden;
@@ -130,7 +272,7 @@
   inset-inline-start: 0.42rem;
   inset-inline-end: 0.42rem;
   block-size: 0.12rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   pointer-events: none;
 }
 
@@ -201,13 +343,14 @@
    - The handle becomes more "alive" and context-sensitive when near primable vocabulary terms
      or active wonder/resonance states (ties directly to recent interactive vocabulary work).
    - Supports page-specific attentional rhythm and cathartic, playful discovery.
-   - Modern, performant: attribute-driven, no new observers. */
-body:has([data-spw-vocabulary-term]:hover, [data-spw-vocabulary-term]:focus-visible) .spw-section-handle,
-body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) .spw-section-handle {
-  --active-op-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 15%, var(--op-probe-color, #6a3fb8));
+   - Vocabulary hover/focus is delegated by interaction progression.
+   - Blend from the base palette: self-reference invalidates custom properties. */
+html[data-spw-vocabulary-hover="true"] :is(.spw-section-handle, .spw-section-handle-shell),
+body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) :is(.spw-section-handle, .spw-section-handle-shell) {
+  --active-op-color: color-mix(in srgb, var(--spw-handle-base-op-color, var(--teal, #008080)) 15%, var(--op-probe-color, #6a3fb8));
 }
 
-body:has([data-spw-vocabulary-term]:hover, [data-spw-vocabulary-term]:focus-visible) .spw-section-handle-shell::after,
+html[data-spw-vocabulary-hover="true"] .spw-section-handle-shell::after,
 body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) .spw-section-handle-shell::after {
   opacity: 1;
   box-shadow:
@@ -340,7 +483,121 @@ html[data-spw-page-section-direction="back"] .spw-section-handle-shell {
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--ink, rgba(14, 18, 20, 0.92));
-  font-weight: 600;
+  /* A Spw position (#>release_set, folios.release_set), not the heading
+     sentence; the heading is the link's name and title. */
+  font-size: 0.75rem;
+  font-weight: 540;
+}
+
+/* The layer button carries the summary's operator, so the in-link token
+   would print it twice. */
+.spw-section-handle-shell:has(> .spw-section-handle-layer) .spw-section-handle-current-token {
+  display: none;
+}
+
+.spw-section-handle-layer {
+  color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 82%, var(--ink));
+  font-family: var(--grammar-mono-font, var(--site-mono-font, monospace));
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.spw-section-handle-current-form {
+  flex: 0 1 auto;
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: color-mix(
+    in srgb,
+    var(--active-op-color, var(--teal, #008080)) 58%,
+    var(--ink-soft, rgba(14, 18, 20, 0.68))
+  );
+  font-size: 0.6rem;
+  font-weight: 560;
+  letter-spacing: 0.035em;
+  opacity: 0.62;
+  transform: translateY(0);
+  transition:
+    color 160ms var(--ease-settle, ease),
+    opacity 160ms var(--ease-settle, ease),
+    transform 160ms var(--ease-settle, ease);
+}
+
+:where(.spw-section-handle, .spw-section-handle-shell)[data-spw-handle-cadence] {
+  --spw-handle-cadence-mark: 1;
+}
+
+/* Editorial cadence annotation. The active section authors the value; the
+   attention handle only mirrors it while that section is current. Text rather
+   than a pulse keeps this distinct from the runtime site-rhythm ornament and
+   preserves a calm reduced-motion posture. */
+.spw-section-handle-current-cadence {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.16rem;
+  padding: 0.03rem 0.28rem;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 66%, var(--ink-soft, #555));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.55rem;
+  font-weight: 720;
+  letter-spacing: 0.045em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.spw-section-handle-current-cadence::before {
+  content: "↻";
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.spw-section-handle-cauldron {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16rem;
+  padding: 0.04rem 0.28rem;
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 28%, transparent);
+  color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 88%, var(--ink, #111) 12%);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.spw-section-handle-cauldron:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 24%, transparent);
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 48%, transparent);
+}
+
+.spw-section-handle-cauldron-sigil {
+  font-size: 0.56rem;
+  opacity: 0.85;
+}
+
+.spw-section-handle-cauldron-count {
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+}
+
+.spw-section-handle-current:is(:hover, :focus-visible) .spw-section-handle-current-form {
+  color: color-mix(
+    in srgb,
+    var(--active-op-color, var(--teal, #008080)) 76%,
+    var(--ink, rgba(14, 18, 20, 0.92))
+  );
+  opacity: 0.94;
+}
+
+.spw-section-handle-shell[data-spw-handle-phase="traveling"] .spw-section-handle-current-form {
+  opacity: 0.38;
+  transform: translateX(0.18rem);
 }
 
 .spw-section-handle-progress {
@@ -351,12 +608,54 @@ html[data-spw-page-section-direction="back"] .spw-section-handle-shell {
   text-transform: uppercase;
 }
 
+.spw-section-handle-shell[data-spw-handle-shell-state="expanded"] .spw-section-handle-progress::after {
+  content: " · nearby";
+  margin-inline-start: 0.12rem;
+  color: color-mix(
+    in srgb,
+    var(--active-op-color, var(--teal, #008080)) 58%,
+    var(--ink-soft, rgba(14, 18, 20, 0.68))
+  );
+  font-weight: 560;
+  letter-spacing: 0.03em;
+}
+
 .spw-section-handle-shell[data-spw-handle-shell-state="collapsed"] [data-spw-handle-advanced="true"] {
   display: none;
 }
 
+.spw-section-handle-step[data-spw-region-relation="similar"] {
+  --active-op-color: var(--op-ref-color, #2b6cb0);
+}
+
+.spw-section-handle-step[data-spw-region-relation="contrast"] {
+  --active-op-color: var(--op-object-color, #a67c00);
+}
+
+.spw-section-handle-step[data-spw-region-relation="resonate"] {
+  --active-op-color: var(--op-frame-color, #178282);
+}
+
+.spw-region-kin-label[data-spw-kin-rung="balanced"] {
+  display: none;
+}
+
+@media (min-width: 35rem) {
+  .spw-section-handle-shell[data-spw-handle-shell-state="expanded"] .spw-region-kin-label[data-spw-kin-rung="compact"] {
+    display: none;
+  }
+  .spw-section-handle-shell[data-spw-handle-shell-state="expanded"] .spw-region-kin-label[data-spw-kin-rung="balanced"] {
+    display: inline;
+  }
+}
+
+:where(main .spw-frame[data-spw-region-preview="true"]) {
+  outline: 2px dashed color-mix(in srgb, var(--op-frame-color, #178282) 48%, transparent);
+  outline-offset: 4px;
+}
+
 .spw-section-handle-shell[data-spw-handle-shell-state="collapsed"] .spw-section-handle-current {
-  min-width: min(18rem, calc(100vw - 12rem));
+  min-width: 0;
 }
 
 .spw-section-handle-shell[data-spw-handle-shell-state="expanded"] {
@@ -398,7 +697,7 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
   display: none !important;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
   :where(.site-header[data-spw-menu-mode="toggle"], body > header[data-spw-menu-mode="toggle"]) {
     --shell-nav-min-height: 2.5rem;
   }
@@ -437,11 +736,11 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
     text-overflow: ellipsis;
   }
 
-  :where(.site-header[data-spw-menu-mode="toggle"] nav a, body > header[data-spw-menu-mode="toggle"] nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip) {
+  :where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header[data-spw-menu-mode="toggle"] nav a, body > header[data-spw-menu-mode="toggle"] nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip) {
     gap: 0.42rem;
   }
 
-  :where(.site-header[data-spw-menu-mode="toggle"] nav a, body > header[data-spw-menu-mode="toggle"] nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip)::before {
+  :where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header[data-spw-menu-mode="toggle"] nav a, body > header[data-spw-menu-mode="toggle"] nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip)::before {
     content: attr(data-spw-nav-prefix);
     display: inline-flex;
     align-items: center;
@@ -481,11 +780,11 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
     text-overflow: ellipsis;
   }
 
-  :where(.site-header[data-spw-menu-topology="screen-field"] nav a, body > header[data-spw-menu-topology="screen-field"] nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip) {
+  :where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header[data-spw-menu-topology="screen-field"] nav a, body > header[data-spw-menu-topology="screen-field"] nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip) {
     gap: 0.42rem;
   }
 
-  :where(.site-header[data-spw-menu-topology="screen-field"] nav a, body > header[data-spw-menu-topology="screen-field"] nav a)[data-spw-nav-tokenized="true"]:not(.operator-chip)::before {
+  :where(body[data-spw-display-layer="editor"], body[data-spw-display-layer="inspect"]) :where(.site-header[data-spw-menu-topology="screen-field"] nav a, body > header[data-spw-menu-topology="screen-field"] nav a)[data-spw-nav-tokenized="true"]:not(.spw-chip)::before {
     content: attr(data-spw-nav-prefix);
     display: inline-flex;
     align-items: center;
@@ -502,7 +801,7 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
   }
 
   .spw-nav-toggle {
-    margin-inline-end: calc(var(--subjective-brace-width, 28px) + 0.3rem);
+    margin-inline-end: 0;
     padding:
       calc(var(--spw-control-padding-block, 0.2rem) + 0.08rem)
       calc(var(--spw-control-padding-inline, 0.52rem) + 0.04rem);
@@ -525,7 +824,7 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
     gap: 0.18rem;
     flex-wrap: wrap;
     overflow-x: visible;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
     scroll-snap-type: none;
     scrollbar-width: auto;
     row-gap: 0.22rem;
@@ -557,7 +856,7 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
       + env(safe-area-inset-bottom)
       + var(--spw-floating-menu-clearance, 0px)
     );
-    max-width: calc(100vw - 0.75rem);
+    max-width: var(--spw-floating-handle-max-inline-size, calc(100vw - 0.75rem));
     padding: 0.16rem;
     gap: 0.16rem;
     border-radius: calc(var(--shape-control, 0.78rem) + 0.28rem);
@@ -572,13 +871,17 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
   }
 
   .spw-section-handle-current {
-    min-width: min(16.5rem, calc(100vw - 8rem));
+    min-width: 0;
     padding: 0.14rem 0.42rem;
     gap: 0.24rem;
   }
 
   .spw-section-handle-current-copy {
     gap: 0.2rem;
+  }
+
+  .spw-section-handle-current {
+    padding-inline: 0.4rem;
   }
 
   .spw-section-handle-current-token {
@@ -588,9 +891,10 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
   .spw-section-handle-progress {
     font-size: 0.58rem;
   }
+
 }
 
-@media (min-width: 520px) and (max-width: 720px) {
+@media (min-width: 32rem) and (max-width: 45rem) {
   :where(.site-header[data-spw-menu-mode="toggle"] ul,
          body > header[data-spw-menu-mode="toggle"] ul,
          .site-header[data-spw-menu-topology="screen-field"] ul,
@@ -599,7 +903,17 @@ body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-sect
   }
 }
 
-@media (min-width: 421px) and (max-width: 720px) {
+@media (max-width: 26.25rem) {
+  .spw-section-handle-current-form {
+    display: none;
+  }
+
+  .spw-section-handle-shell[data-spw-handle-shell-state="expanded"] .spw-section-handle-progress::after {
+    display: none;
+  }
+}
+
+@media (min-width: 26.25rem) and (max-width: 45rem) {
   .spw-section-handle-current-token {
     display: inline-flex;
     max-width: 7ch;
@@ -634,7 +948,7 @@ html[data-spw-section-handle="off"] .spw-section-handle-shell {
   transform: var(--spw-floating-handle-transform, translateX(-50%)) translateY(8px);
 }
 
-@media (max-width: 540px) {
+@media (max-width: 35rem) {
   :where(.site-header[data-spw-menu-mode="toggle"] ul, body > header[data-spw-menu-mode="toggle"] ul),
   :where(.site-header[data-spw-menu-topology="screen-field"] ul, body > header[data-spw-menu-topology="screen-field"] ul) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -647,11 +961,11 @@ html[data-spw-section-handle="off"] .spw-section-handle-shell {
   }
 
   .spw-section-handle-shell {
-    max-width: calc(100vw - 0.5rem);
+    max-width: var(--spw-floating-handle-max-inline-size, calc(100vw - 0.5rem));
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 22.5rem) {
   :where(.site-header[data-spw-menu-mode="toggle"] ul, body > header[data-spw-menu-mode="toggle"] ul),
   :where(.site-header[data-spw-menu-topology="screen-field"] ul, body > header[data-spw-menu-topology="screen-field"] ul) {
     grid-template-columns: 1fr;
@@ -662,7 +976,8 @@ html[data-spw-section-handle="off"] .spw-section-handle-shell {
   .spw-section-handle,
   .spw-section-handle-shell,
   .spw-section-handle-step,
-  .spw-section-handle-current {
+  .spw-section-handle-current,
+  .spw-section-handle-current-form {
     transition: none !important;
     animation: none !important;
   }
@@ -717,7 +1032,7 @@ body > nav.spw-section-handle-shell {
   }
 }
 
-:where(.site-header, body > header) {
+:where(.site-header, body > header) > .header-surface {
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--spw-shell-nav-polish-surface) 98%, transparent), var(--spw-shell-nav-polish-surface-soft));
   box-shadow:
@@ -787,10 +1102,13 @@ body > nav.spw-section-handle-shell {
   color: var(--spw-shell-nav-polish-ink);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56rem) {
   .site-header[data-spw-menu-mode="toggle"],
   body > header[data-spw-menu-mode="toggle"] {
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "sigil toggle"
+      "tools tools";
     align-items: center;
   }
 
@@ -798,7 +1116,8 @@ body > nav.spw-section-handle-shell {
   body > header[data-spw-menu-mode="toggle"] .header-brand,
   .site-header[data-spw-menu-mode="toggle"] .header-sigil,
   body > header[data-spw-menu-mode="toggle"] .header-sigil {
-    min-width: 0;
+    min-width: 11ch;
+    overflow: visible;
   }
 
   .site-header[data-spw-menu-mode="toggle"] .spw-header-actions,
@@ -810,7 +1129,12 @@ body > nav.spw-section-handle-shell {
   body > header[data-spw-menu-mode="toggle"] .spw-nav-toggle {
     grid-column: 2;
     justify-self: end;
-    max-inline-size: min(42vw, 12rem);
+    max-inline-size: min(38vw, 9.5rem);
+  }
+
+  .site-header[data-spw-menu-mode="toggle"] .header-op-indicator,
+  body > header[data-spw-menu-mode="toggle"] .header-op-indicator {
+    display: none;
   }
 
   .site-header[data-spw-menu-mode="toggle"][data-spw-menu="closed"] nav,
@@ -825,17 +1149,16 @@ body > nav.spw-section-handle-shell {
   }
 }
 
-@media (max-width: 720px) {
-  .site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:has(.spw-nav-toggle[aria-expanded="true"]),
-  body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:has(.spw-nav-toggle[aria-expanded="true"]) {
+@media (max-width: 45rem) {
+  /* In-header nav geometry. Screen-field is excluded throughout this file: it
+     is a viewport-anchored sheet owned end-to-end by shell/chrome/navigation.css
+     (its own position, insets, padding, surface and max-height), so any
+     in-header geometry applied here fights it. */
+  .site-header[data-spw-menu-mode="toggle"]:not([data-spw-menu-topology="screen-field"]) nav,
+  body > header[data-spw-menu-mode="toggle"]:not([data-spw-menu-topology="screen-field"]) nav {
     position: relative;
-    z-index: 2020;
-  }
-
-  .site-header[data-spw-menu-mode="toggle"] nav,
-  body > header[data-spw-menu-mode="toggle"] nav {
-    position: relative;
-    z-index: 2020;
+    /* Orders the nav within the header's stacking context only. */
+    z-index: var(--spw-local-layer-overlay);
     grid-column: 1 / -1;
     justify-self: stretch;
     width: 100%;
@@ -888,12 +1211,7 @@ body > header:not([data-spw-shell-disclosure-init]) {
   align-content: center;
 }
 
-.site-header:not([data-spw-shell-disclosure-init]) .spw-header-actions,
-body > header:not([data-spw-shell-disclosure-init]) .spw-header-actions,
-.site-header:not([data-spw-shell-disclosure-init]) .spw-shell-tools-disclosure,
-body > header:not([data-spw-shell-disclosure-init]) .spw-shell-tools-disclosure,
-.site-header:not([data-spw-shell-disclosure-init]) .spw-header-trace,
-body > header:not([data-spw-shell-disclosure-init]) .spw-header-trace {
+:where(.site-header, body > header):not([data-spw-shell-disclosure-init]) :where(.spw-header-actions, .spw-tools-disclosure, .spw-shell-tools-disclosure, .spw-shell-utility-disclosure, .spw-header-trace) {
   display: none;
 }
 
@@ -904,16 +1222,29 @@ body > header:not([data-spw-shell-disclosure-init]) nav {
   min-block-size: 0;
 }
 
-@media (max-width: 720px) {
+/* Pre-init pocket reserves the settled toggle-field row: sigil beside the
+   server-rendered toggle. A single "sigil" column pushed the toggle into an
+   implicit second row, so every phone booted a ~112px header that collapsed
+   to ~57px when shell-disclosure wrote toggle-field — a whole-page shift.
+   The row gap stays the settled one (adaptive.css): settled keeps it above
+   the empty tools row, and a zero gap here left a 5.2px shift (2026-11-29).
+   A coarse pointer shows the toggle before init up to the settled toggle
+   field's 56rem, so a touch tablet reserves the row too (6.6px at 768). */
+@media (max-width: 45rem), (pointer: coarse) and (max-width: 56rem) {
   .site-header:not([data-spw-shell-disclosure-init]),
   body > header:not([data-spw-shell-disclosure-init]) {
-    --spw-shell-grid-columns: minmax(0, 1fr);
+    --spw-shell-grid-columns: minmax(0, 1fr) auto;
     --spw-shell-grid-areas:
-      "sigil"
-      "nav";
-    row-gap: 0.35rem;
+      "sigil toggle"
+      "nav nav";
   }
+}
 
+/* The route indicator and the toggle share grid-area toggle until
+   shell-disclosure picks an end slot. Wherever the toggle is displayed before
+   init (the navigation.css coarse/pocket query), the indicator waits, or its
+   label paints under the toggle — "TOPICS" beside the hamburger on a tablet. */
+@media (pointer: coarse), (max-width: 45rem) {
   .site-header:not([data-spw-shell-disclosure-init]) .header-op-indicator,
   body > header:not([data-spw-shell-disclosure-init]) .header-op-indicator {
     display: none;
@@ -1008,25 +1339,34 @@ body > header[data-spw-menu-mode="inline"] .spw-route-menu-panel {
   margin-top: 0;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
+  /* Drawer-field topology's open state; same drawer tier as the overlay-active
+     raise in shell/chrome/adaptive.css, reached through a different attribute. */
   .site-header[data-spw-menu-mode="toggle"][data-spw-menu="open"],
   body > header[data-spw-menu-mode="toggle"][data-spw-menu="open"] {
     position: relative;
-    z-index: 2020;
+    z-index: var(--z-drawer);
     grid-template-rows: auto 0;
   }
 
+  /* Drawer-field geometry only. The overlay-active branches below must exclude
+     screen-field, which navigation.css anchors to the viewport bottom with
+     `inset-block-end`. Overriding `position` and `inset-block-start` here
+     without resetting `inset-block-end` leaves both block insets resolved, so
+     the nav's height is derived from the insets (~12px) instead of its
+     content, collapsing the menu. */
   .site-header[data-spw-menu-mode="toggle"][data-spw-menu-topology="drawer-field"][data-spw-menu="open"] nav,
   body > header[data-spw-menu-mode="toggle"][data-spw-menu-topology="drawer-field"][data-spw-menu="open"] nav,
-  .site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:has(.spw-nav-toggle[aria-expanded="true"]) nav,
-  body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:has(.spw-nav-toggle[aria-expanded="true"]) nav {
+  .site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:not([data-spw-menu-topology="screen-field"]):has(.spw-nav-toggle[aria-expanded="true"]) nav,
+  body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"]:not([data-spw-menu-topology="screen-field"]):has(.spw-nav-toggle[aria-expanded="true"]) nav {
     position: absolute;
     inset-block-start: calc(100% + 0.38rem);
     inset-inline: max(0.72rem, env(safe-area-inset-left)) max(0.72rem, env(safe-area-inset-right));
     grid-area: auto;
     grid-column: auto;
     justify-self: stretch;
-    z-index: 2020;
+    /* Local order within the raised header, not a page-level rank. */
+    z-index: var(--spw-local-layer-overlay);
     width: auto;
     inline-size: auto;
     max-width: none;

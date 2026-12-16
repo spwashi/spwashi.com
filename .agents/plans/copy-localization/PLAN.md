@@ -1,5 +1,9 @@
 # Plan: copy-localization
 
+**Status 2026-11-06.** Phase 0 pays off in search: a typed copy key lands on its sentence (9dc15388), and the home and design ledes are keyed by sentence (d7363de4, c84f98aa). Passes since 10-25 kept keying the units they had open (the November book note, `now.book.november`, came with bfaf31b0). `npm run audit:copy:accessor` counts 391 units on 210 pages with no hook lede unaddressed, and names one seed route with none: `/topics/software/`, in the curriculum-numericity cluster. Next slice: L1, key that page's hook. L2, a term table for the five words the accessor flags when unglossed, needs no locale. Phase 1 onward is dormant until the creator names a locale (`wonder_copy_localization_first_locale`). `scripts/template.mjs` already emits `lang`, `spw:source-locale`, `og:locale` and `hreflang` alternates (since ccafd1ac), and no route declares `alternate_locales`, so no alternate ships. A restatement still follows the smell cache: a higher effort setting is not a translation pass.
+
+**Related:** [blog-blob-spw](../blog-blob-spw/PLAN.md) · [component-region-personality](../component-region-personality/PLAN.md).
+
 Design a localization architecture for `spwashi.com` that preserves hand-authored routes, keeps English source legible, and prepares the site for Spw-authored translation work rather than flattening copy into generic string tables.
 
 ## Goal
@@ -13,17 +17,7 @@ The desired end state is a site that can publish multiple language variants with
 
 ## Files
 
-[NEW] .agents/plans/copy-localization/PLAN.md
-[NEW] .spw/conventions/copy-localization.spw
-[MOD] .spw/conventions/index.spw — expose copy-localization as a first-class site convention
-[MOD?] .spw/site.spw — reference localization as part of the site translation bridge
-[MOD?] scripts/template.mjs — support locale-scoped copy includes or translation projection hooks
-[MOD?] scripts/build.mjs — emit locale variants and preserve a source-vs-derived distinction in the build
-[MOD?] scripts/generate-sitemap.mjs — emit per-locale canonicals and alternate-language links
-[MOD?] _partials/head-meta.html — locale-aware canonical, `lang`, and `hreflang` metadata
-[MOD?] route `index.html` files — shift selected copy into locale-addressable authored units without flattening page structure
-[NEW?] source locale copy surfaces under a dedicated top-level like `content/` or `locales/`
-[NEW?] `.agents/plans/copy-localization/localization-architecture.spw` — only if implementation grows beyond the convention note
+Written: this plan and `.spw/conventions/copy-localization.spw`, which `.spw/conventions/index.spw` lists (`@copy_localization`). The key rule is `.spw/caches/copy-hypermedia-key-2026-09.spw`: copy-unit plus host id is the hypermedia key, and no route gets a `.spw/<url>/index.spw` twin. `scripts/template.mjs` reads `locale`, `source_locale` and `alternate_locales` from page vars (the `hreflang` writer beside `parseKeyedList`). Phase 1 would touch `scripts/build.mjs` (emit a locale variant) and `scripts/generate-sitemap.mjs` (per-locale canonicals and alternates); a `content/` or `locales/` source tree waits for Phase 2.
 
 Craft guard:
 - Route HTML must remain the primary authored page structure; localization should not force pages into opaque data blobs.
@@ -79,11 +73,14 @@ Craft guard:
 
 ## Implementation Phases
 
-1. **Phase 0: semantic preparation**
-   Define stable copy-unit ids, locale naming rules, and Spw translation vocabulary.
+1. **Phase 0: semantic preparation (keys land search on a sentence)**
+   - **L1.** Key `/topics/software/`'s hook, the `p.spw-playable-hook` that opens `#software-surface` and already carries `component[machine]{attention} ~ copy[hook]{wrap}`, as `software.hook.lede` with an id on its host. The sentence belongs to [semantic-copy-depth](../semantic-copy-depth/PLAN.md) C4. Touches `topics/software/index.html` and the ledger. Ungated; rides a pass that has the page open. Verify: `npm run audit:copy:accessor` drops `gaps=/topics/software/` from curriculum-numericity, and `npm run manifest:staged` before commit.
+   - **L2.** A term table before any locale. The accessor flags five words when a unit uses one without a gloss (`JARGON` in `scripts/lib/page-copy-audits/accessor.mjs`: boonhonk, cauldron, pretext, lattice, semantic resonance; today two units, `now.practice.direction` and `spw.workbench.cost`, both on lattice). Each gets a source-locale row under `^"term_policy_for_spw"` in `.spw/conventions/copy-localization.spw`: the gloss quoted from the term's own home on the site (its living-term note or its page), and a default policy (preserve, pair with gloss, translate). A first locale then fills one column, and the sensor that keeps English honest already names the words a translator will ask about. Ungated, since it quotes rather than writes copy. Verify: the file parses; the accessor's counts do not move.
+   Define stable copy-unit ids, locale naming rules, and Spw translation vocabulary. The felt outcome today is search: a typed key lands a reader on its sentence (9dc15388). Home and design ledes are keyed by sentence (d7363de4, c84f98aa); the audit ledger is `.spw/audits/copy-accessor-cluster-2026-09.spw`.
+   A copy-unit becomes a **hypermedia localization key** when its host has an `id` (route + hash). Track claims and intended tone in `.spw` audits, not a fourth HTML family. Do not twin routes with `.spw/<route>/index.spw`. See `.spw/caches/copy-hypermedia-key-2026-09.spw` and `.spw/conventions/copy-accessor.spw#authoring`.
 
-2. **Phase 1: build seam**
-   Add locale-aware template/build support without changing every route. Prove it on one route such as `/` or `/about/`.
+2. **Phase 1: build seam** (dormant until the creator names a locale)
+   Add locale-aware template/build support without changing every route. Prove it on one route such as `/` or `/about/`. The head metadata already exists in `scripts/template.mjs`; what is missing is emitting a locale variant route and its sitemap alternates.
 
 3. **Phase 2: first locale slice**
    Add one non-English locale for a small, high-signal route cluster and wire canonical/alternate metadata correctly.
@@ -107,6 +104,11 @@ Naming rules:
 - copy-unit ids should be semantic and route-aware, for example `home.hero.title` or `about.identity.summary`
 - ids should not encode raw English text
 - ids should be stable across wording changes when the semantic role remains the same
+- The dotted key is the **flat localization projection**. Spw `subject[mode]{direction}<capsule>` on `data-spw-semantic-expression` is the multidimensional handle for the same collectible. Extra dots nest categories; they do not add dimensions. Contract: `.spw/conventions/copy-accessor.spw`. Census: `npm run audit:copy:accessor`. Do not invent a fourth accessor family.
+
+## 2026-09-28 — a trace and a shelf are different units
+
+A link-dense paragraph is a thought trace or a display case. The owner is `.agents/plans/semantic-copy-depth/PLAN.md`, section "Thought trace". A trace is one claim that turns: scene `(turn)`, direction `{claim.then.turn}`. A shelf that stays a shelf uses mode `[case]` or a `data-spw-copy-depth="dense"` sibling, and it stays a list. Those slots already exist. A locale edition keeps the scene and the mode. It does not mint a copy-unit family for them, and it does not merge the shelf into the trace sentence. The smell constraints on the restatement are `.spw/caches/ai-writing-smells-2026-09.spw`. A 2026-10-25 pass there compares models across effort levels. A higher setting is not a translation pass. A restatement that announces its flow and then repeats it has imported the shape (cache ws-006, ws-007).
 
 ## Validation
 

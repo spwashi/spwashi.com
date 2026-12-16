@@ -20,7 +20,7 @@
   .tag,
   .pill,
   .spw-delimiter,
-  .operator-chip,
+  .spw-chip,
   [data-spw-handle="true"],
   :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator])
 ):is(:hover, :focus-visible) {
@@ -30,12 +30,12 @@
   outline: none;
 }
 
-:where(.spec-pill, .badge, .tag, .pill):hover {
+:where(.spec-pill, .badge, .tag, .pill, .spw-chip, .frame-sigil):hover {
   transform: none;
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .badge,
   .tag,
@@ -60,7 +60,7 @@
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .badge,
   .tag,
@@ -88,7 +88,7 @@
   html[data-spw-page-arrival]:not([data-spw-page-arrival="settled"]),
   html[data-spw-page-transition-phase]:not([data-spw-page-transition-phase="settled"])
 ) :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .badge,
   .tag,
@@ -102,7 +102,7 @@
 }
 
 :where(html[data-spw-page-arrival-step="1"]) :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .badge,
   .tag,
@@ -117,7 +117,7 @@
 }
 
 :where(html[data-spw-page-arrival-step="2"]) :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .badge,
   .tag,
@@ -145,11 +145,27 @@
    These seams help inline semantics remain readable inside prose.
    ========================================================================== */
 
+/*
+ * Scoped to what the seam is actually for.
+ *
+ * The selector previously included `a` and `button`, and measured against the
+ * routes that is 2,890 of the 3,028 elements it matched — 95% of them already
+ * carrying their own affordance treatment. The result was a page that underlined
+ * essentially every line of prose once the runtime settled, which is the
+ * opposite of "help inline semantics remain readable inside prose": a seam that
+ * marks everything marks nothing, and the reader loses the ability to tell an
+ * operator-bearing term from an ordinary link.
+ *
+ * Links and buttons are excluded. What remains is the 85 inline prose
+ * elements the rule was written for, where the seam is rare enough to read as
+ * a signal — and rare enough to serve as a prosodic anchor for someone scanning
+ * to recall something they heard.
+ */
 :where(
   .syntax-token,
   .spw-delimiter,
-  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator])
-):not(.operator-chip):not(.frame-sigil):not(.spw-component-tag):not(.spw-guide-chip) {
+  :where(span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator])
+):not(.spw-chip):not(.frame-sigil):not(.spw-component-tag):not(.spw-guide-chip) {
   text-decoration-line: underline;
   text-decoration-color: color-mix(in srgb, currentColor 28%, transparent);
   text-decoration-thickness: var(--handle-underline-thickness);
@@ -161,14 +177,14 @@
   .syntax-token,
   .spw-delimiter,
   :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator])
-):not(.operator-chip):not(.frame-sigil):not(.spw-component-tag):not(.spw-guide-chip):is(:hover, :focus-visible) {
+):not(.spw-chip):not(.frame-sigil):not(.spw-component-tag):not(.spw-guide-chip):is(:hover, :focus-visible) {
   text-decoration-color: color-mix(in srgb, currentColor 62%, transparent);
 }
 
 /* ARIA + navigation-spells hygiene: directional affordance for destination semantics on key link families.
    projection (cross-route) gets a distinct forward-leaning treatment; scope/settle stay more contained. */
 :where(
-  .operator-chip,
+  .spw-chip,
   .header-sigil,
   .frame-operators a,
   .site-header nav a,
@@ -180,7 +196,7 @@
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .header-sigil,
   .frame-operators a,
   .site-header nav a,
@@ -191,7 +207,7 @@
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .header-sigil,
   .frame-operators a,
   .site-header nav a,
@@ -207,3 +223,79 @@
   text-underline-offset: 0.18em;
 }
 
+
+/* ==========================================================================
+   Seam differentiation — the mark says what the operator does
+   --------------------------------------------------------------------------
+   Scoping the seam to prose left 122 elements that all looked identical, which
+   is the generic feeling: a reader learns "this word is marked" and never
+   learns what the mark means. A vocabulary of one carries no information.
+
+   The distinction is already derivable. An operator states what a term does to
+   charge, and electrostatic-roles.css reads that same vocabulary into circuit
+   roles. Here the decoration follows it, so the line style is a reading rather
+   than a palette choice:
+
+     potential    stores and resists change      dotted — latent, not yet spent
+     wonder       opens and holds open           dashed — an interval left open
+     action       commits and spends             solid — a closed circuit
+     integration  joins two into one held thing  double — two lines coupled
+     ground       something to return to         thin, low contrast — the floor
+
+   A reader who never reads this comment still gets the benefit: dotted terms
+   behave alike across the site, and that regularity is learnable by exposure.
+   That is the whole argument for an attention architecture that differentiates
+   — an undifferentiated mark can only be noticed, never understood.
+
+   Decoration only. Nothing here changes weight, size, or flow, so a settled
+   page does not move under a reader.
+   ========================================================================== */
+
+:where(span, strong, em, i, code, kbd, mark, small, time):is(
+  [data-spw-operator='potential'],
+  [data-spw-operator='ref']
+):not(.spw-chip):not(.frame-sigil) {
+  text-decoration-style: dotted;
+}
+
+:where(span, strong, em, i, code, kbd, mark, small, time):is(
+  [data-spw-operator='wonder'],
+  [data-spw-operator='probe']
+):not(.spw-chip):not(.frame-sigil) {
+  text-decoration-style: dashed;
+}
+
+:where(span, strong, em, i, code, kbd, mark, small, time)[data-spw-operator='action']:not(.spw-chip):not(.frame-sigil) {
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in srgb, var(--active-op-color, currentColor) 48%, transparent);
+}
+
+:where(span, strong, em, i, code, kbd, mark, small, time)[data-spw-operator='perspective']:not(.spw-chip):not(.frame-sigil) {
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in srgb, var(--active-op-color, currentColor) 48%, transparent);
+}
+
+:where(span, strong, em, i, code, kbd, mark, small, time):is(
+  [data-spw-operator='concept'],
+  [data-spw-operator='topic']
+):not(.spw-chip):not(.frame-sigil) {
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--op-topic-color, #227c67) 54%, transparent);
+}
+
+:where(span, strong, em, i, code, kbd, mark, small, time):is(
+  [data-spw-operator='integration'],
+  [data-spw-operator='object']
+):not(.spw-chip):not(.frame-sigil) {
+  text-decoration-style: double;
+}
+
+:where(span, strong, em, i, code, kbd, mark, small, time):is(
+  [data-spw-operator='ground'],
+  [data-spw-operator='frame'],
+  [data-spw-operator='address'],
+  [data-spw-operator='value']
+):not(.spw-chip):not(.frame-sigil) {
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in srgb, currentColor 18%, transparent);
+}

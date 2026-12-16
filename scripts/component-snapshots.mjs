@@ -1,34 +1,73 @@
 #!/usr/bin/env node
 /**
- * Component screenshot + capture pipeline (zero new npm deps).
+ * Component + region ecology capture (zero new npm deps).
  *
- * Flows (long-term handling strategy):
- *   page     — live specimen route full-viewport capture (context + chrome)
- *   component— clipped selector on specimen (review evidence, starter kit)
- *   template — isolated snippet under compose.css (portable unit, no site shell)
+ * QA track: device-reason viewports (pocket / fold / broadsheet) and their media queries.
+ * Social track: unique content-fit cards plus named feed crops for posting.
  *
- * Output is a review pack: PNGs + manifest.json + index.html gallery.
+ * Output is a review pack: stills + manifest.json + precipitate.json + index.html.
  * Not a pixel-diff baseline system until a fixture opts into baseline ownership.
  *
  * Usage:
- *   npm run component:screenshots -- --base http://127.0.0.1:4173
- *   npm run component:screenshots -- --base http://127.0.0.1:4173 --out design/components/captures --flows page,component,template
- *   npm run component:screenshots -- --base http://127.0.0.1:4173 --ids frame-card --viewports phone,desktop --json
+ *   npm run visual:capture -- --base http://127.0.0.1:4173
+ *   npm run visual:ecology
+ *   npm run visual:social -- --ids frame-card
+ *   npm run visual:capture -- --dry-plan
  */
 
-import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { fileURLToPath } from 'node:url';
-import { mkdtemp, rm } from 'node:fs/promises';
-
 import { COMPONENT_FIXTURES } from '../public/js/kernel/component-fixtures.js';
+import { REGION_ECOLOGY_FIXTURES } from '../public/js/kernel/region-ecology-fixtures.js';
 import {
-  VIEWPORTS,
+  FLOWS,
+  DEFAULT_QA_VIEWPORTS,
+  SOCIAL_ASPECTS,
+  VISIBILITY_LENSES,
+  routePath,
+  shouldSkipJob,
+  fingerprintJob,
+  buildCapturePlan,
+  formatCapturePlanSpw,
+  estimatePlanCost,
+  isMissedSpecimen,
+  isBlankStill,
+  captureRecoverSettleMs,
+  evaluateTimeoutMsFor,
+  classifyCaptureFailure,
+  attentionReceipt,
+  reviewChapterFor,
+  buildCaptureIndex,
+  captureScriptOff,
+  wanderBatch,
+  loadWanderSpell,
+  formatWanderReceipt,
+  WANDER_DEFAULT_COUNT,
+} from './lib/visual-capture-plan.mjs';
+import { VIEWPORT_STILL_RECIPES } from './lib/viewport-still-recipes.mjs';
+import {
+  CAPTURE_PROFILES,
+  DEFAULT_WALK_ROUTES,
+  captureRunLayout,
+  writeRunPointer,
+  writeRunsIndex,
+} from './lib/capture-profiles.mjs';
+import { routeSubjectSelectors } from './lib/visual-capture-germs.mjs';
+import {
+  archiveKeptPack,
+  writeArchiveIndex,
+  pruneArchivePacks,
+  sealWipToCommit,
+  isArchiveOnly,
+} from './lib/visual-capture-archive.mjs';
+import {
   CdpSession,
+  closePageTarget,
+  createChromeProfileDir,
   installShutdown,
+  isChromeSessionError,
   killProcessTree,
   navigateAndProbe,
   newPageTarget,
@@ -38,249 +77,37 @@ import {
   resolveChrome,
   spawnDevServer,
   waitForHttp,
-  applyViewport,
-  evaluateProbe,
+  sleep,
   ROOT,
 } from './lib/chrome-headless-harness.mjs';
-
-const FLOWS = Object.freeze(['page', 'component', 'template']);
-const DEFAULT_FLOWS = Object.freeze(['page', 'component', 'template']);
-const DEFAULT_VIEWPORTS = Object.freeze(['phone', 'desktop']);
-
-function parseArgs(argv) {
-  const options = {
-    base: null,
-    chrome: null,
-    flows: [...DEFAULT_FLOWS],
-    help: false,
-    ids: null,
-    json: false,
-    out: path.join(ROOT, 'design/components/captures'),
-    port: 0,
-    settleMs: 8000,
-    timeoutMs: 45000,
-    viewports: [...DEFAULT_VIEWPORTS],
-  };
-
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--help' || arg === '-h') options.help = true;
-    else if (arg === '--json') options.json = true;
-    else if (arg === '--base' && argv[i + 1]) options.base = argv[++i];
-    else if (arg.startsWith('--base=')) options.base = arg.slice(7);
-    else if (arg === '--out' && argv[i + 1]) options.out = argv[++i];
-    else if (arg.startsWith('--out=')) options.out = arg.slice(6);
-    else if (arg === '--chrome' && argv[i + 1]) options.chrome = argv[++i];
-    else if (arg.startsWith('--chrome=')) options.chrome = arg.slice(9);
-    else if (arg === '--ids' && argv[i + 1]) options.ids = argv[++i].split(',').filter(Boolean);
-    else if (arg.startsWith('--ids=')) options.ids = arg.slice(6).split(',').filter(Boolean);
-    else if (arg === '--flows' && argv[i + 1]) {
-      options.flows = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
-    } else if (arg.startsWith('--flows=')) {
-      options.flows = arg.slice(8).split(',').map((s) => s.trim()).filter(Boolean);
-    } else if (arg === '--viewports' && argv[i + 1]) {
-      options.viewports = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
-    } else if (arg.startsWith('--viewports=')) {
-      options.viewports = arg.slice(12).split(',').map((s) => s.trim()).filter(Boolean);
-    } else if (arg === '--settle-ms' && argv[i + 1]) options.settleMs = Number(argv[++i]) || options.settleMs;
-    else if (arg === '--timeout-ms' && argv[i + 1]) options.timeoutMs = Number(argv[++i]) || options.timeoutMs;
-    else if (arg === '--port' && argv[i + 1]) options.port = Number(argv[++i]) || 0;
-  }
-  return options;
-}
-
-function printHelp() {
-  console.log(`component-snapshots — multi-flow component capture pack
-
-Flows:
-  page       Full specimen route (context value for agents / design review)
-  component  Clipped selector on specimen (starter kit evidence)
-  template   Isolated snippet + compose.css (portable unit without shell)
-
-Usage:
-  npm run component:screenshots -- --base http://127.0.0.1:4173
-  npm run component:screenshots -- --base http://127.0.0.1:4173 --flows component,template
-  npm run component:screenshots -- --out design/components/captures --ids frame-card
-
-Options:
-  --base URL         Server base (optional: auto-spawn dev-server)
-  --out PATH         Review pack directory (default design/components/captures)
-  --ids a,b          Fixture ids
-  --flows a,b        page,component,template (default all)
-  --viewports a,b    phone,desktop,… (default phone,desktop)
-  --settle-ms N      Wait for specimen ready (default 8000)
-  --json             Emit manifest JSON to stdout
-  --chrome PATH
-`);
-}
-
-function sha8(text) {
-  return createHash('sha256').update(String(text || '')).digest('hex').slice(0, 8);
-}
-
-function captureQuery(url) {
-  // Prefer still / reduced-motion-ish capture posture without inventing new params.
-  const u = new URL(url);
-  if (!u.searchParams.has('interaction')) u.searchParams.set('interaction', 'calm');
-  return u.href;
-}
-
-async function screenshotPage(session, filePath) {
-  const { data } = await session.send('Page.captureScreenshot', {
-    format: 'png',
-    fromSurface: true,
-    captureBeyondViewport: false,
-  });
-  await writeFile(filePath, Buffer.from(data, 'base64'));
-}
-
-async function measureSelector(session, selector) {
-  const { result, exceptionDetails } = await session.send('Runtime.evaluate', {
-    expression: `(() => {
-      const el = document.querySelector(${JSON.stringify(selector)});
-      if (!el) return null;
-      el.scrollIntoView({ block: 'center', inline: 'nearest' });
-      const r = el.getBoundingClientRect();
-      const ds = el.dataset || {};
-      return {
-        x: r.x,
-        y: r.y,
-        width: r.width,
-        height: r.height,
-        top: r.top,
-        left: r.left,
-        semantics: {
-          kind: ds.spwKind || el.getAttribute('data-spw-kind') || null,
-          role: ds.spwRole || el.getAttribute('data-spw-role') || null,
-          feature: ds.spwFeature || el.getAttribute('data-spw-feature') || null,
-          operator: ds.spwOperator || el.getAttribute('data-spw-operator') || null,
-        },
-        text: (el.innerText || '').trim().slice(0, 240),
-      };
-    })()`,
-    returnByValue: true,
-    awaitPromise: true,
-  });
-  if (exceptionDetails) throw new Error(exceptionDetails.text || 'measureSelector failed');
-  return result?.value || null;
-}
-
-async function screenshotClip(session, filePath, box, padding = 12) {
-  const dpr = 1;
-  const x = Math.max(0, Math.floor(box.x - padding));
-  const y = Math.max(0, Math.floor(box.y - padding));
-  const width = Math.max(1, Math.ceil(box.width + padding * 2));
-  const height = Math.max(1, Math.ceil(box.height + padding * 2));
-  const { data } = await session.send('Page.captureScreenshot', {
-    format: 'png',
-    fromSurface: true,
-    clip: {
-      x, y, width, height, scale: dpr,
-    },
-    captureBeyondViewport: true,
-  });
-  await writeFile(filePath, Buffer.from(data, 'base64'));
-  return { x, y, width, height };
-}
-
-async function renderTemplateDocument(session, base, snippetHtml, viewport) {
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Spw component template capture</title>
-  <link rel="stylesheet" href="${base}/public/css/compose.css"/>
-  <style>
-    html, body { margin: 0; padding: 0; background: #f4f1ea; color: #1a1a1a; }
-    body { min-height: 100vh; display: grid; place-items: center; padding: 2rem; box-sizing: border-box; }
-    .spw-template-capture-host {
-      width: min(100%, 42rem);
-      container-type: inline-size;
-    }
-  </style>
-</head>
-<body data-spw-capture-flow="template">
-  <div class="spw-template-capture-host" data-spw-capture-host="template">
-    ${snippetHtml}
-  </div>
-</body>
-</html>`;
-  await applyViewport(session, viewport);
-  await session.send('Page.enable');
-  await session.send('Runtime.enable');
-  await session.send('Page.navigate', { url: 'about:blank' });
-  // CDP requires frameId for setDocumentContent
-  const { frameTree } = await session.send('Page.getFrameTree');
-  const frameId = frameTree?.frame?.id;
-  if (!frameId) throw new Error('No main frame id for template document');
-  await session.send('Page.setDocumentContent', { frameId, html });
-  // Allow CSS/fonts to settle
-  await new Promise((r) => setTimeout(r, 900));
-}
-
-function galleryHtml(manifest) {
-  const cards = (manifest.captures || []).map((c) => `
-    <figure class="card" data-flow="${c.flow}" data-fixture="${c.fixtureId}" data-viewport="${c.viewport}">
-      <img src="${c.file}" alt="${c.alt}" loading="lazy" width="${c.clip?.width || ''}" height="${c.clip?.height || ''}"/>
-      <figcaption>
-        <strong>${c.fixtureId}</strong> · ${c.flow} · ${c.viewport}
-        <br/><span class="meta">${c.label || ''}</span>
-        ${c.semantics ? `<br/><code>${JSON.stringify(c.semantics)}</code>` : ''}
-      </figcaption>
-    </figure>`).join('\n');
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Component capture pack · ${manifest.at || ''}</title>
-  <style>
-    :root { font-family: ui-sans-serif, system-ui, sans-serif; color: #1a1a1a; background: #f7f4ee; }
-    body { margin: 0; padding: 1.5rem; }
-    header { margin-bottom: 1.5rem; max-width: 60rem; }
-    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-    .meta { color: #555; font-size: 0.9rem; }
-    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-    .card { margin: 0; background: #fff; border: 1px solid #ddd4c4; border-radius: 0.5rem; overflow: hidden; }
-    .card img { display: block; width: 100%; height: auto; background: #eee; }
-    figcaption { padding: 0.65rem 0.75rem 0.85rem; font-size: 0.82rem; line-height: 1.35; }
-    code { font-size: 0.75rem; color: #444; }
-    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
-    .filters button { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 0.25rem 0.7rem; cursor: pointer; }
-    .filters button[aria-pressed="true"] { background: #1a9999; color: #fff; border-color: #1a9999; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Component capture pack</h1>
-    <p class="meta">Generated ${manifest.at || ''} · ${manifest.captures?.length || 0} images · strategy: page / component / template</p>
-    <p class="meta">Pipeline sources: specimen routes, fixture registry, compose.css isolation. Review evidence — not pixel CI unless opted in.</p>
-    <div class="filters" role="group" aria-label="Filter by flow">
-      <button type="button" data-filter="all" aria-pressed="true">all</button>
-      <button type="button" data-filter="page">page</button>
-      <button type="button" data-filter="component">component</button>
-      <button type="button" data-filter="template">template</button>
-    </div>
-  </header>
-  <div class="grid" id="grid">
-    ${cards}
-  </div>
-  <script>
-    document.querySelectorAll('.filters button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filters button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.card').forEach((card) => {
-          card.hidden = f !== 'all' && card.dataset.flow !== f;
-        });
-      });
-    });
-  </script>
-</body>
-</html>`;
-}
+import { parseArgs, printHelp } from './lib/snapshots/cli.mjs';
+import {
+  captureQuery,
+  applyScriptExecution,
+  applyEmulatedMedia,
+  awaitCaptureTheme,
+  gitChangedFiles,
+  layOutFramesForReal,
+} from './lib/snapshots/measure.mjs';
+import {
+  galleryHtml,
+  writeErrorArtifact,
+  germSubjectSources,
+  writeGermOutputs,
+  recordLedger,
+  resolvePackDir,
+  loadLatestErrorIds,
+  readPriorManifest,
+  existingCaptureFiles,
+  hashSources,
+} from './lib/snapshots/outputs.mjs';
+import {
+  resolveJobViewport,
+  capturePageWalk,
+  applyCapturePrepare,
+  isTargetGoneError,
+  captureJob,
+} from './lib/snapshots/prepare.mjs';
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
@@ -289,8 +116,66 @@ async function main() {
     process.exit(0);
   }
 
+  const wanderBudget = options.budgetExplicit && options.maxNavs > 0 ? options.maxNavs : null;
+  const wanderCount = options.count || CAPTURE_PROFILES.wander?.count || WANDER_DEFAULT_COUNT;
+  const wander = options.profile === 'wander'
+    ? wanderBatch({
+      seed: options.seed ?? undefined,
+      spell: loadWanderSpell(options.seed),
+      // The receipt names only stills the budget will visit, so a replay never claims a dropped one.
+      n: wanderBudget ? Math.min(wanderCount, wanderBudget) : wanderCount,
+    })
+    : null;
+  if (wander && !wanderBudget && options.maxNavs > 0) options.maxNavs = Math.max(options.maxNavs, wander.n);
+  if (wander) {
+    // The receipt picks each still's frame; Chrome needs every one of them.
+    options.viewports = wander.viewports;
+    process.stderr.write(formatWanderReceipt(wander));
+  }
+
+  if (options.stills && options.checks && !options.ids?.length && !options.dryPlan && !wander) {
+    process.stderr.write(
+      '[visual:checks] full pocket pack is dear. Cheap: npm run sense -- ink about-opening\n',
+    );
+    process.stderr.write('[visual:checks] list fixtures: npm run sense -- ids\n');
+  }
+
+  if (isArchiveOnly(options)) {
+    if (options.seal) {
+      const sealed = await sealWipToCommit(options.out);
+      process.stdout.write(
+        `[visual:seal] ${sealed.sealed} file${sealed.sealed === 1 ? '' : 's'} → ${sealed.cluster || 'nothing'}\n`,
+      );
+    }
+    if (options.prune) {
+      const dropped = await pruneArchivePacks(options.out, options.retain);
+      process.stdout.write(
+        `[visual:prune] dropped ${dropped.length} cluster${dropped.length === 1 ? '' : 's'} · retain ${options.retain}\n`,
+      );
+    }
+    await writeArchiveIndex(options.out);
+    process.stdout.write(`[visual:archive] skim ${path.join(options.out, 'archive', 'index.html')}\n`);
+    return 0;
+  }
+
+  if (options.rebuildGerms) {
+    const dir = await resolvePackDir(options.out, options.outExplicit);
+    const manifest = await readPriorManifest(dir);
+    if (!manifest) {
+      console.error(`[visual:germs] no manifest.json in ${path.relative(ROOT, dir) || dir}`);
+      return 1;
+    }
+    const { germs, summary } = await writeGermOutputs(dir, manifest);
+    await writeFile(path.join(dir, 'index.html'), galleryHtml(manifest, germs));
+    process.stdout.write(
+      `[visual:germs] ${summary.germs} germs from ${path.relative(ROOT, dir)} · ${summary.read} read in the page · gallery ${path.join(dir, 'index.html')}\n`,
+    );
+    await recordLedger(options, dir, manifest, germs, { replace: false });
+    return 0;
+  }
+
   if (typeof WebSocket === 'undefined') {
-    console.error('[component:screenshots] Node 22+ WebSocket required');
+    console.error('[visual:capture] Node 22+ WebSocket required');
     process.exit(2);
   }
 
@@ -298,16 +183,123 @@ async function main() {
   if (invalidFlows.length) {
     throw new Error(`Unknown flows: ${invalidFlows.join(', ')}. Use ${FLOWS.join(', ')}`);
   }
+  const invalidAspects = options.aspects.filter((id) => !SOCIAL_ASPECTS[id]);
+  if (invalidAspects.length) {
+    throw new Error(`Unknown aspects: ${invalidAspects.join(', ')}. Use ${Object.keys(SOCIAL_ASPECTS).join(', ')}`);
+  }
+  const invalidLenses = options.lenses.filter((id) => !VISIBILITY_LENSES[id]);
+  if (invalidLenses.length) {
+    throw new Error(`Unknown lenses: ${invalidLenses.join(', ')}. Use ${Object.keys(VISIBILITY_LENSES).join(', ')}`);
+  }
+  if (!['jpeg', 'png'].includes(options.format)) {
+    throw new Error('format must be jpeg or png');
+  }
+
+  const packRoot = options.out;
+  let runLayout = null;
+  if (!options.outExplicit && (options.stills || options.walk || options.profile)) {
+    const profileName = options.profile
+      || (options.walk && options.checks ? 'survey'
+        : options.walk ? 'walk'
+          : options.checks ? 'checks'
+            : 'ambient');
+    runLayout = captureRunLayout(packRoot, {
+      profile: profileName,
+      params: {
+        viewports: options.viewports,
+        stills: options.stills,
+        checks: options.checks,
+        walk: options.walk,
+        routes: options.walkRoutes,
+        seed: wander?.seed || null,
+      },
+    });
+    options.out = runLayout.dir;
+    process.stderr.write(`[visual:capture] run ${runLayout.rel}\n`);
+  }
+
+  if (options.retryErrors) {
+    const retryIds = await loadLatestErrorIds(packRoot);
+    if (!retryIds.length) {
+      process.stderr.write('[visual:capture] no named misses in the latest pack\n');
+      return 0;
+    }
+    options.ids = options.ids?.length
+      ? options.ids.filter((id) => retryIds.includes(id))
+      : retryIds;
+    process.stderr.write(`[visual:capture] retry ${options.ids.join(', ')}\n`);
+  }
+
+  const qaViewports = pickViewports(options.viewports, { fallback: [...DEFAULT_QA_VIEWPORTS] });
+  const changedFiles = options.changed ? gitChangedFiles() : null;
+  const plan = buildCapturePlan({
+    componentFixtures: COMPONENT_FIXTURES,
+    ecologyFixtures: REGION_ECOLOGY_FIXTURES,
+    flows: options.flows,
+    viewports: qaViewports,
+    aspects: options.aspects,
+    ids: options.ids,
+    maxNavs: options.maxNavs || 0,
+    themeViewport: options.themeViewport || null,
+    seats: options.seats,
+    includeComponents: !options.noComponents,
+    includeEcology: options.ecology,
+    includeSocial: options.social || options.precipitate,
+    includeQa: !options.socialOnly,
+    includeStills: options.stills,
+    includeChecks: options.checks,
+    includeWalk: options.walk,
+    walkRoutes: options.walkRoutes || DEFAULT_WALK_ROUTES,
+    maxSlices: options.maxSlices || 8,
+    stillRecipes: VIEWPORT_STILL_RECIPES,
+    format: options.format,
+    changedFiles,
+    lenses: options.lenses,
+    wander,
+  });
+
+  if (!plan.jobs.length) throw new Error('No capture jobs selected');
+
+  // Every known subject on a route, so a still can name what holds it and what it holds.
+  const germSources = germSubjectSources();
+  const subjectsByRoute = routeSubjectSelectors(germSources);
+  for (const job of plan.jobs) {
+    if (!job.specimenRoute || job.canvas === 'card') continue;
+    job.germSubjects = subjectsByRoute.get(routePath(job.specimenRoute)) || [];
+  }
+
+  const cost = estimatePlanCost(plan.jobs);
+  process.stderr.write(
+    `[visual:capture] ${plan.summary.jobs} jobs · ${cost.learn}\n`,
+  );
+
+  if (options.dryPlan) {
+    if (options.json) {
+      process.stdout.write(`${JSON.stringify({ run: runLayout, wander, summary: plan.summary, cost, jobs: plan.jobs }, null, 2)}\n`);
+    } else {
+      if (runLayout) process.stdout.write(`run = \`${runLayout.rel}\`\n`);
+      if (wander) process.stdout.write(`seed = \`${wander.seed}\`\n`);
+      process.stdout.write(formatCapturePlanSpw(plan, { cost }));
+    }
+    return 0;
+  }
+
+  const prior = options.keep ? await readPriorManifest(options.out) : null;
+  const priorFingerprints = new Set((prior?.captures || []).map((c) => c.fingerprint).filter(Boolean));
+  const existingFiles = options.keep ? await existingCaptureFiles(options.out) : new Set();
+
+  const hashedJobs = [];
+  for (const job of plan.jobs) {
+    const hashes = await hashSources(job);
+    job.fingerprint = fingerprintJob(job, hashes);
+    hashedJobs.push(job);
+  }
+  const runnable = hashedJobs.filter((job) => !shouldSkipJob(job, { priorFingerprints, existingFiles }));
+  const skipped = hashedJobs.length - runnable.length;
+  if (skipped) process.stderr.write(`[visual:capture] skip ${skipped} unchanged\n`);
 
   const chromePath = await resolveChrome(options.chrome);
   if (!chromePath) throw new Error('Chrome/Chromium not found; set CHROME_PATH or --chrome');
-
-  const fixtures = options.ids
-    ? COMPONENT_FIXTURES.filter((f) => options.ids.includes(f.id))
-    : [...COMPONENT_FIXTURES];
-  if (!fixtures.length) throw new Error('No fixtures selected');
-
-  const viewports = pickViewports(options.viewports, { fallback: [...DEFAULT_VIEWPORTS] });
 
   let base = options.base ? options.base.replace(/\/$/, '') : null;
   let devChild = null;
@@ -320,228 +312,505 @@ async function main() {
   ]);
 
   const capturesDir = path.join(options.out, 'captures');
+  if (!options.keep) await rm(capturesDir, { recursive: true, force: true }).catch(() => {});
   await mkdir(capturesDir, { recursive: true });
 
   const captures = [];
   const errors = [];
+  const errorArtifacts = [];
+  const snippetCache = new Map();
+  const captureHashes = new Map();
 
   try {
     if (!base) {
       const port = options.port > 0 ? options.port : await pickFreePort();
-      process.stderr.write(`[component:screenshots] starting dev-server on ${port}…\n`);
+      process.stderr.write(`[visual:capture] starting dev-server on ${port}…\n`);
       const spawned = spawnDevServer(port);
       devChild = spawned.child;
       base = await spawned.ready;
     } else {
       await waitForHttp(base);
     }
-    process.stderr.write(`[component:screenshots] base ${base}\n`);
-    process.stderr.write(`[component:screenshots] out ${options.out}\n`);
+    process.stderr.write(`[visual:capture] base ${base}\n`);
+    process.stderr.write(`[visual:capture] out ${options.out} · ${options.format}\n`);
 
-    userDataDir = await mkdtemp(path.join(tmpdir(), 'spw-comp-cap-'));
+    userDataDir = await createChromeProfileDir('spw-visual-cap-');
     chromeChild = await openChrome(chromePath, userDataDir, debugPort);
+    let target = await newPageTarget(debugPort);
+    let session = new CdpSession(target.webSocketDebuggerUrl);
+    await session.open();
 
-    for (const fixture of fixtures) {
-      let snippetText = '';
+    async function recoverChrome(reason = 'chrome wedged') {
+      process.stderr.write(`  ~ ${reason}, restart chrome\n`);
+      try { session.close(); } catch { /* ignore */ }
+      try { await closePageTarget(debugPort, target); } catch { /* ignore */ }
+      killProcessTree(chromeChild);
+      await sleep(400);
       try {
-        snippetText = await readFile(path.join(ROOT, fixture.snippet), 'utf8');
+        chromeChild = await openChrome(chromePath, userDataDir, debugPort);
       } catch {
-        errors.push(`${fixture.id}: cannot read snippet ${fixture.snippet}`);
-        continue;
+        userDataDir = await createChromeProfileDir('spw-visual-cap-');
+        chromeChild = await openChrome(chromePath, userDataDir, debugPort);
       }
-      const snippetHash = sha8(snippetText);
+      target = await newPageTarget(debugPort);
+      session = new CdpSession(target.webSocketDebuggerUrl);
+      await session.open();
+    }
 
-      const fixtureFlows = Array.isArray(fixture.captureFlows) && fixture.captureFlows.length
-        ? fixture.captureFlows
-        : FLOWS;
-      const activeFlows = options.flows.filter((f) => fixtureFlows.includes(f));
-      if (!activeFlows.length) continue;
-
-      for (const viewport of viewports) {
-        if (fixture.layoutScenarios?.length && !fixture.layoutScenarios.includes(viewport.id)) {
-          // Allow only declared scenarios when present
-          continue;
-        }
-
-        const target = await newPageTarget(debugPort);
-        const session = new CdpSession(target.webSocketDebuggerUrl);
+    async function recoverPage(reason = 'target closed') {
+      process.stderr.write(`  ~ ${reason}, new page target\n`);
+      try { session.close(); } catch { /* ignore */ }
+      try { await closePageTarget(debugPort, target); } catch { /* ignore */ }
+      try {
+        target = await newPageTarget(debugPort);
+        session = new CdpSession(target.webSocketDebuggerUrl);
         await session.open();
+      } catch (err) {
+        if (!isChromeSessionError(err)) throw err;
+        await recoverChrome('page target failed');
+      }
+    }
 
+    async function failJobs(jobs, err) {
+      for (const job of jobs) {
+        const kind = classifyCaptureFailure(err, job);
+        const artifact = await writeErrorArtifact(options.out, kind, job, {
+          message: `${job.id}@${job.viewportId}/${job.aspect || 'qa'} ${job.flow}: ${err.message}`,
+          attention: err.attention || null,
+        });
+        errorArtifacts.push(artifact);
+        errors.push(artifact.message);
+        process.stderr.write(`  ! ${kind} ${artifact.file}\n`);
+      }
+    }
+
+    try {
+      const runnableSet = new Set(runnable);
+      const groups = plan.groups.map((group) => ({
+        ...group,
+        jobs: group.jobs.filter((job) => runnableSet.has(job)),
+      })).filter((group) => group.jobs.length);
+
+      for (const group of groups) {
         try {
-          // --- page + component flows share specimen navigation ---
-          if (activeFlows.includes('page') || activeFlows.includes('component')) {
-            const specimenUrl = captureQuery(new URL(fixture.specimenRoute, `${base}/`).href);
-            process.stderr.write(`[component:screenshots] ${fixture.id} ${viewport.id} specimen\n`);
-            await navigateAndProbe(session, {
-              url: specimenUrl,
-              viewport,
-              settleMs: options.settleMs,
-              timeoutMs: options.timeoutMs,
-              retries: 1,
-            });
+        const viewport = resolveJobViewport(group.jobs[0], qaViewports);
 
-            if (activeFlows.includes('page')) {
-              const file = `captures/${fixture.id}--${viewport.id}--page.png`;
-              const abs = path.join(options.out, file);
-              await screenshotPage(session, abs);
-              captures.push({
-                fixtureId: fixture.id,
-                label: fixture.label,
-                flow: 'page',
-                viewport: viewport.id,
-                width: viewport.width,
-                height: viewport.height,
-                file,
-                abs,
-                source: 'specimen-route',
-                specimenRoute: fixture.specimenRoute,
-                selector: fixture.selector,
-                snippet: fixture.snippet,
-                snippetHash,
-                alt: `${fixture.label} on ${fixture.specimenRoute} at ${viewport.id} (full page context)`,
-                publish: ['design-review', 'agent-brief', 'page-pipeline'],
-              });
-              process.stderr.write(`  page -> ${file}\n`);
+        async function navSpecimen(job, jobViewport) {
+          const specimenUrl = captureQuery(new URL(routeHref(group.route || job.specimenRoute, base), `${base}/`).href, job);
+          const scriptOff = captureScriptOff(job.conditions || {});
+          await applyScriptExecution(session, job.conditions || {});
+          await applyEmulatedMedia(session, job.conditions || {});
+          // Scripts off never reports runtime-ready; settle once, briefly, and read the HTML.
+          await navigateAndProbe(session, {
+            url: specimenUrl,
+            viewport: jobViewport,
+            settleMs: scriptOff ? 1500 : captureRecoverSettleMs(options.settleMs),
+            timeoutMs: options.timeoutMs,
+            retries: 1,
+            partialGraceMs: scriptOff ? 0 : 2000,
+            observationMs: scriptOff ? 0 : undefined,
+          });
+          // With execution disabled, timers and rAF never fire, so the measure
+          // probes (which await them) hang to their timeout. The parser has
+          // already skipped the page's scripts, and they do not run on re-enable
+          // (checked: inline, module and defer), so the page stays JS-off.
+          if (scriptOff) await applyScriptExecution(session, {});
+          await awaitCaptureTheme(session, job.conditions || {}, evaluateTimeoutMsFor(job));
+          await layOutFramesForReal(session);
+        }
+
+        async function shotWithRecover(job, jobViewport) {
+          const run = () => captureJob(session, job, {
+            base,
+            viewport: jobViewport,
+            format: options.format,
+            quality: options.quality,
+            snippetCache,
+          });
+          try {
+            return await run();
+          } catch (firstErr) {
+            if (isChromeSessionError(firstErr) && group.canvas === 'specimen') {
+              await recoverChrome('chrome wedged');
+              await navSpecimen(job, jobViewport);
+              return await run();
             }
+            if (!isTargetGoneError(firstErr) || group.canvas !== 'specimen') throw firstErr;
+            await recoverPage('target closed');
+            await navSpecimen(job, jobViewport);
+            return await run();
+          }
+        }
 
-            if (activeFlows.includes('component')) {
-              const box = await measureSelector(session, fixture.selector);
-              if (!box || box.width < 2 || box.height < 2) {
-                errors.push(`${fixture.id}@${viewport.id}: selector ${fixture.selector} not found or empty on specimen`);
-              } else {
-                const file = `captures/${fixture.id}--${viewport.id}--component.png`;
-                const abs = path.join(options.out, file);
-                const clip = await screenshotClip(session, abs, box);
-                captures.push({
-                  fixtureId: fixture.id,
-                  label: fixture.label,
-                  flow: 'component',
-                  viewport: viewport.id,
-                  width: viewport.width,
-                  height: viewport.height,
-                  file,
-                  abs,
-                  source: 'specimen-clip',
-                  specimenRoute: fixture.specimenRoute,
-                  selector: fixture.selector,
-                  snippet: fixture.snippet,
-                  snippetHash,
-                  clip,
-                  semantics: box.semantics,
-                  textPreview: box.text,
-                  alt: `${fixture.label} component clip (${fixture.selector}) at ${viewport.id}`,
-                  publish: ['starter-kit', 'design-review', 'component-pipeline', 'agent-brief'],
-                });
-                process.stderr.write(`  component -> ${file} (${clip.width}×${clip.height})\n`);
+        if (group.canvas === 'specimen') {
+          process.stderr.write(`[visual:capture] nav ${group.key}\n`);
+          try {
+            await navSpecimen(group.jobs[0], viewport);
+          } catch (navErr) {
+            process.stderr.write(`  ! nav ${group.key}: ${navErr.message}\n`);
+            if (isChromeSessionError(navErr)) {
+              try { await recoverChrome('chrome wedged'); } catch (restartErr) {
+                await failJobs(group.jobs, restartErr);
+                continue;
               }
-            }
-          }
-
-          // --- template isolation (compose.css only) ---
-          if (activeFlows.includes('template')) {
-            process.stderr.write(`[component:screenshots] ${fixture.id} ${viewport.id} template\n`);
-            await renderTemplateDocument(session, base, snippetText, viewport);
-            // Prefer clip to host; fall back to page
-            let box = await measureSelector(session, fixture.selector);
-            if (!box) box = await measureSelector(session, '[data-spw-capture-host="template"]');
-            const file = `captures/${fixture.id}--${viewport.id}--template.png`;
-            const abs = path.join(options.out, file);
-            let clip = null;
-            if (box && box.width >= 2) {
-              clip = await screenshotClip(session, abs, box, 16);
+              try {
+                await navSpecimen(group.jobs[0], viewport);
+              } catch (retryErr) {
+                await failJobs(group.jobs, retryErr);
+                continue;
+              }
             } else {
-              await screenshotPage(session, abs);
+              await failJobs(group.jobs, navErr);
+              continue;
             }
-            captures.push({
-              fixtureId: fixture.id,
-              label: fixture.label,
-              flow: 'template',
-              viewport: viewport.id,
-              width: viewport.width,
-              height: viewport.height,
-              file,
-              abs,
-              source: 'snippet-isolation',
-              specimenRoute: null,
-              selector: fixture.selector,
-              snippet: fixture.snippet,
-              snippetHash,
-              clip,
-              semantics: box?.semantics || null,
-              alt: `${fixture.label} isolated template (compose.css) at ${viewport.id}`,
-              publish: ['starter-kit', 'template-pipeline', 'portable-export', 'agent-brief'],
-            });
-            process.stderr.write(`  template -> ${file}\n`);
           }
-        } finally {
-          session.close();
+        }
+
+        for (const job of group.jobs) {
+          const jobViewport = resolveJobViewport(job, qaViewports);
+          try {
+            if (job.walk) {
+              try {
+                await applyCapturePrepare(session, job);
+              } catch {
+                // walk still proceeds
+              }
+              const slices = await capturePageWalk(session, job, {
+                viewport: jobViewport,
+                format: options.format,
+                quality: options.quality,
+              });
+              for (const slice of slices) {
+                const abs = path.join(options.out, slice.file);
+                if (isBlankStill(slice.buffer, job, null)) {
+                  const artifact = await writeErrorArtifact(options.out, 'blank', { ...job, file: slice.file }, {
+                    buffer: slice.buffer,
+                    message: `Blank: ${slice.file} (${slice.buffer.length}B)`,
+                  });
+                  errorArtifacts.push(artifact);
+                  errors.push(artifact.message);
+                  process.stderr.write(`  ! blank ${artifact.file} (${slice.buffer.length}B)\n`);
+                  continue;
+                }
+                await mkdir(path.dirname(abs), { recursive: true });
+                await writeFile(abs, slice.buffer);
+                captures.push({
+                  id: `${job.id}--${String(slice.y).padStart(5, '0')}`,
+                  fixtureId: job.fixtureId,
+                  label: job.label,
+                  kind: job.kind,
+                  track: job.track,
+                  flow: job.flow,
+                  walk: true,
+                  viewport: job.viewportId,
+                  file: slice.file,
+                  scrollY: slice.y,
+                });
+                process.stderr.write(`  ${job.track} ${job.id} y=${slice.y} ${job.viewportId} -> ${slice.file}\n`);
+              }
+              continue;
+            }
+            let shot = await shotWithRecover(job, jobViewport);
+            if (isBlankStill(shot.buffer, job, shot.clip) && group.canvas === 'specimen') {
+              process.stderr.write(`  ~ blank, recapture ${job.id}\n`);
+              await recoverPage('blank still');
+              await navSpecimen(job, jobViewport);
+              shot = await captureJob(session, job, {
+                base,
+                viewport: jobViewport,
+                format: options.format,
+                quality: options.quality,
+                snippetCache,
+              });
+            }
+            const abs = path.join(options.out, job.file);
+            if (isBlankStill(shot.buffer, job, shot.clip)) {
+              const artifact = await writeErrorArtifact(options.out, 'blank', job, {
+                buffer: shot.buffer,
+                message: `Blank: ${job.file} (${shot.buffer.length}B)`,
+              });
+              errorArtifacts.push(artifact);
+              errors.push(artifact.message);
+              process.stderr.write(`  ! blank ${artifact.file} (${shot.buffer.length}B)\n`);
+              continue;
+            }
+            if (isMissedSpecimen(job, shot.box)) {
+              const artifact = await writeErrorArtifact(options.out, 'miss', job, {
+                buffer: shot.buffer,
+                message: `Miss: ${job.file} clipped shell chrome instead of ${job.selector}`,
+              });
+              errorArtifacts.push(artifact);
+              errors.push(artifact.message);
+              process.stderr.write(`  ! miss ${artifact.file}\n`);
+              continue;
+            }
+            await mkdir(path.dirname(abs), { recursive: true });
+            await writeFile(abs, shot.buffer);
+            if (captureHashes.has(shot.sha256)) {
+              const twin = captureHashes.get(shot.sha256);
+              const artifact = await writeErrorArtifact(options.out, 'collision', job, {
+                buffer: shot.buffer,
+                message: `Collision: ${job.file} identical to ${twin}`,
+                twin,
+              });
+              errorArtifacts.push(artifact);
+              errors.push(artifact.message);
+              process.stderr.write(`  ! collision ${artifact.file} twin of ${twin}\n`);
+            }
+            captureHashes.set(shot.sha256, job.file);
+            captures.push({
+              id: job.id,
+              fixtureId: job.fixtureId,
+              label: job.label,
+              kind: job.kind,
+              track: job.track,
+              flow: job.flow,
+              viewport: job.viewportId,
+              aspect: job.aspect,
+              ratioLabel: shot.ratioLabel,
+              seat: job.seat,
+              media: job.media,
+              wonder: job.wonder,
+              synergy: job.synergy || null,
+              sizeReason: job.sizeReason,
+              sizeToken: job.sizeToken,
+              lens: job.lens || null,
+              pretext: shot.pretext,
+              measurementError: shot.measurementError,
+              composition: shot.composition,
+              captureOccupancy: shot.captureOccupancy,
+              attention: shot.stillAttention || null,
+              subjectFit: shot.subjectFit || null,
+              still: Boolean(job.still),
+              chapter: job.chapter || reviewChapterFor(job),
+              liminality: job.liminality || null,
+              captureExpression: shot.captureExpression,
+              componentExpression: shot.componentExpression,
+              componentExpressionSource: shot.componentExpressionSource,
+              germContext: shot.germContext || null,
+              hint: shot.hint,
+              prompt: shot.prompt,
+              prompts: shot.prompts,
+              file: job.file,
+              fingerprint: job.fingerprint,
+              sha256: shot.sha256,
+              clip: shot.clip,
+              semantics: shot.semantics,
+              textPreview: shot.textPreview,
+              selector: job.selector,
+              specimenRoute: job.specimenRoute,
+              prepare: job.prepare,
+              conditions: job.conditions,
+              publish: job.publish,
+              alt: [
+                job.label,
+                job.track,
+                job.aspect || job.viewportId,
+                job.wonder,
+              ].filter(Boolean).join(' — '),
+              ms: shot.ms,
+            });
+            process.stderr.write(`  ${job.track} ${job.id} ${job.aspect || job.viewportId} ${job.flow} ${shot.ms}ms -> ${job.file}\n`);
+          } catch (err) {
+            const kind = classifyCaptureFailure(err, job);
+            const artifact = await writeErrorArtifact(options.out, kind, job, {
+              message: `${job.id}@${job.viewportId}/${job.aspect || 'qa'} ${job.flow}: ${err.message}`,
+              attention: err.attention || null,
+            });
+            errorArtifacts.push(artifact);
+            errors.push(artifact.message);
+            process.stderr.write(`  ! ${kind} ${artifact.file}\n`);
+            if (group.canvas === 'specimen' && (kind === 'gone' || kind === 'failed')) {
+              try {
+                if (isChromeSessionError(err)) await recoverChrome('chrome wedged');
+                else await recoverPage(kind === 'gone' ? 'target closed' : 'capture failed');
+              } catch { /* ignore */ }
+            }
+          }
+        }
+        } catch (groupErr) {
+          process.stderr.write(`[visual:capture] group ${group.key}: ${groupErr.message}\n`);
+          if (isChromeSessionError(groupErr)) {
+            try { await recoverChrome('group crashed'); } catch { /* ignore */ }
+          }
+          const pending = group.jobs.filter((job) => !captures.some((c) => c.id === job.id && c.viewport === job.viewportId));
+          await failJobs(pending, groupErr);
         }
       }
+    } finally {
+      session.close();
+      try { await closePageTarget(debugPort, target); } catch { /* ignore */ }
     }
 
     const manifest = {
       at: new Date().toISOString(),
-      kind: 'component-capture-pack',
-      strategy: {
-        flows: {
-          page: 'Live specimen route full viewport — page publishing / context for agents',
-          component: 'Clipped selector on specimen — component passport evidence',
-          template: 'Snippet + compose.css isolation — portable template publishing',
-        },
-        longTerm: [
-          'Fixtures own capture intent; screenshots are evidence until baseline-opt-in',
-          'Page flow feeds design review and route-level briefs',
-          'Component flow feeds starter kit and packing QA',
-          'Template flow feeds portable export and other pipeline sources (catalog, Midjourney refs, docs)',
-          'Do not commit noisy goldens by default; publish packs to design/components/captures/ (gitignored) or CI artifacts',
-        ],
-        otherPipelineSources: [
-          'design/catalog (attribute cross-ref, not pixels)',
-          'starter:inventory portable boundary',
-          'layout-qa / perf-matrix structural metrics',
-          'external art tools via clip exports (template/component)',
-        ],
+      kind: 'visual-capture-pack',
+      run: runLayout,
+      profile: options.profile || runLayout?.profile || null,
+      tracks: {
+        qa: 'Device-reason viewports and media queries — packing proof',
+        social: 'Unique content-fit cards and named feed crops — posting / intrigue',
       },
       base,
       chrome: chromePath,
-      fixtures: fixtures.map((f) => ({
-        id: f.id,
-        label: f.label,
-        selector: f.selector,
-        specimenRoute: f.specimenRoute,
-        snippet: f.snippet,
-        cssOwner: f.cssOwner,
-        states: f.states,
-        layoutScenarios: f.layoutScenarios,
-      })),
-      viewports: viewports.map((v) => ({ id: v.id, width: v.width, height: v.height })),
+      format: options.format,
       flows: options.flows,
-      captures: captures.map(({ abs, ...rest }) => rest),
+      viewports: qaViewports.map((v) => ({ id: v.id, width: v.width, height: v.height })),
+      aspects: options.aspects,
+      wander,
+      summary: plan.summary,
+      skipped,
+      captures,
       errors,
+      errorArtifacts,
       counts: {
         captures: captures.length,
-        errors: errors.length,
-        byFlow: Object.fromEntries(FLOWS.map((f) => [f, captures.filter((c) => c.flow === f).length])),
+        errors: errorArtifacts.length,
+        skipped,
+        byTrack: {
+          qa: captures.filter((c) => c.track === 'qa').length,
+          social: captures.filter((c) => c.track === 'social').length,
+        },
       },
     };
 
+    const captureIndex = buildCaptureIndex({ captures, errorArtifacts });
+    manifest.index = captureIndex;
+    await mkdir(options.out, { recursive: true });
     await writeFile(path.join(options.out, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-    await writeFile(path.join(options.out, 'index.html'), galleryHtml(manifest));
-
-    // Sidecar for pipeline consumers (catalog / agents)
+    await writeFile(
+      path.join(options.out, 'attention-receipt.json'),
+      `${JSON.stringify(attentionReceipt({ errorArtifacts, captures }), null, 2)}\n`,
+    );
+    await writeFile(path.join(options.out, 'index.json'), `${JSON.stringify(captureIndex, null, 2)}\n`);
+    const { germs, summary: germSummary } = await writeGermOutputs(options.out, manifest);
+    // A full profile run replaces its ledger; --ids, --changed and retries update their own germs.
+    await recordLedger(options, options.out, manifest, germs, {
+      replace: !options.ids?.length && !options.changed && !options.retryErrors,
+    });
+    await writeFile(path.join(options.out, 'index.html'), galleryHtml(manifest, germs));
+    if (runLayout) {
+      await writeFile(
+        path.join(options.out, 'profile.json'),
+        `${JSON.stringify({
+          profile: runLayout.profile,
+          runId: runLayout.runId,
+          day: runLayout.day,
+          stills: options.stills,
+          checks: options.checks,
+          walk: options.walk,
+          routes: options.walkRoutes || null,
+          viewports: options.viewports,
+          ...(wander ? { seed: wander.seed, count: wander.n, wander } : {}),
+        }, null, 2)}\n`,
+      );
+      await writeRunPointer(packRoot, runLayout, {
+        at: manifest.at,
+        stills: captures.length,
+        errors: errorArtifacts.length,
+      });
+      await writeRunsIndex(packRoot);
+    } else {
+      const archiveStamp = await archiveKeptPack(options.out, manifest, captures, errorArtifacts);
+      if (archiveStamp) {
+        process.stderr.write(`[visual:capture] archived archive/${archiveStamp}\n`);
+      }
+    }
+    if (options.prune) {
+      const dropped = await pruneArchivePacks(options.out, options.retain);
+      if (dropped.length) {
+        process.stderr.write(`[visual:capture] pruned ${dropped.length} older archive pack${dropped.length === 1 ? '' : 's'}\n`);
+      }
+    }
     await writeFile(
       path.join(options.out, 'pipeline.json'),
       `${JSON.stringify({
-        kind: 'component-capture-pipeline-pointer',
+        kind: 'visual-capture-pipeline-pointer',
         at: manifest.at,
         gallery: 'index.html',
+        archive: 'archive/',
         manifest: 'manifest.json',
+        precipitate: 'precipitate.json',
+        review: 'review.json',
+        germs: 'germs.json',
+        germsSpw: 'germs.spw',
         capturesDir: 'captures/',
         publishHints: {
-          page: 'route review, OG/social stills, agent page briefs',
-          component: 'starter kit evidence, packing review, passport cards',
-          template: 'portable export, docs embeds, external render tools',
+          qa: 'device-reason packing, layout QA, agent briefs',
+          social: 'unique component cards, feed crops, OG stills',
+          ecology: 'seat tropes, leftover wrap, years packing',
         },
+      }, null, 2)}\n`,
+    );
+
+    const stills = (options.precipitate ? captures : captures.filter((c) => c.track === 'social')).map((c) => ({
+      id: c.fixtureId || c.id,
+      kind: c.kind,
+      track: c.track,
+      flow: c.flow,
+      aspect: c.aspect || 'fit',
+      ratioLabel: c.ratioLabel,
+      seat: c.seat,
+      file: c.file,
+      sha256: c.sha256,
+      selector: c.selector,
+      expression: c.captureExpression,
+      componentExpression: c.componentExpression,
+      componentExpressionSource: c.componentExpressionSource,
+      semantics: c.semantics,
+      composition: c.composition,
+      pretext: c.pretext,
+      measurementError: c.measurementError,
+      occupancy: c.captureOccupancy,
+      attention: c.attention,
+      wonder: c.wonder,
+      prompt: c.prompt || c.wonder,
+      prompts: c.prompts,
+      sizeReason: c.sizeReason,
+      sizeToken: c.sizeToken,
+      synergy: c.synergy,
+      alt: c.alt,
+    }));
+    await writeFile(
+      path.join(options.out, 'precipitate.json'),
+      `${JSON.stringify({
+        kind: 'visual-precipitate',
+        at: manifest.at,
+        format: options.format,
+        note: 'Named stills + hashes. Binaries stay in the gitignored pack. Do not commit goldens.',
+        stills,
+      }, null, 2)}\n`,
+    );
+
+    const review = captures
+      .filter((c) => c.hint)
+      .map((c) => ({
+        id: c.fixtureId || c.id,
+        track: c.track,
+        flow: c.flow,
+        viewport: c.viewport,
+        aspect: c.aspect,
+        sizeReason: c.sizeReason,
+        sizeToken: c.sizeToken,
+        wrap: c.pretext?.wrap || null,
+        widthClass: c.pretext?.widthClass || null,
+        occupancy: c.captureOccupancy?.occupancy || null,
+        occupancyReason: c.captureOccupancy?.reason || null,
+        attention: c.attention?.verdict || null,
+        attentionReason: c.attention?.reason || null,
+        expression: c.captureExpression,
+        hint: c.hint,
+        prompt: c.prompt || c.wonder,
+        next: 'smallest honest patch, then npm run visual:capture -- --changed --keep',
+      }));
+    await writeFile(
+      path.join(options.out, 'review.json'),
+      `${JSON.stringify({
+        kind: 'visual-review-loop',
+        at: manifest.at,
+        loop: ['capture', 'review gallery + hints', 'enhance smallest surface', '--changed recapture', 'precipitate lock'],
+        open: review.length,
+        items: review,
       }, null, 2)}\n`,
     );
 
@@ -549,16 +818,38 @@ async function main() {
       process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`);
     } else {
       process.stdout.write(
-        `[component:screenshots] ${captures.length} captures · ${errors.length} errors · gallery ${path.join(options.out, 'index.html')}\n`,
+        `[visual:capture] ${captures.length} stills · ${skipped} skipped · ${errors.length} errors · gallery ${path.join(options.out, 'index.html')}\n`,
       );
+      if (germSummary.germs) {
+        const linked = germSummary.germs - germSummary.connected.alone;
+        process.stdout.write(
+          `[visual:germs] ${germSummary.germs} germs · ${linked} linked to another still · ${germSummary.writtenBy} lean on runtime-written attributes · ${path.join(options.out, 'germs.json')}\n`,
+        );
+      }
       if (errors.length) {
         for (const err of errors) process.stderr.write(`  ! ${err}\n`);
       }
     }
-
     return errors.length ? 1 : 0;
   } catch (error) {
-    console.error('[component:screenshots] fatal', error);
+    console.error('[visual:capture] fatal', error);
+    try {
+      await mkdir(options.out, { recursive: true });
+      // crashed: the checker broke, which the Drift notice keeps apart from a still that missed.
+      await writeFile(
+        path.join(options.out, 'attention-receipt.json'),
+        `${JSON.stringify({
+          ...attentionReceipt({
+            errorArtifacts: [{
+              id: 'capture',
+              kind: classifyCaptureFailure(error),
+              message: error?.message || String(error),
+            }],
+          }),
+          crashed: true,
+        }, null, 2)}\n`,
+      );
+    } catch { /* the log line above is the remaining record */ }
     return 1;
   } finally {
     shutdown();
@@ -568,4 +859,13 @@ async function main() {
   }
 }
 
-main().then((code) => process.exit(code ?? 0));
+function routeHref(route, base) {
+  if (!route) return `${base}/`;
+  return route.startsWith('http') ? route : route;
+}
+
+// Exit once stdout drains: a piped --json plan is longer than one pipe buffer.
+main().then((code) => {
+  process.exitCode = code ?? 0;
+  process.stdout.write('', () => process.exit(process.exitCode));
+});

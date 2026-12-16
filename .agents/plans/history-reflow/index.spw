@@ -1,0 +1,121 @@
+# Review 2026-11-06 — keep as the commit grammar and reflow method owner; the grammar holds unvalidated, and two of its rules wait on the creator (symbols, subject length).
+# Plan Index — history-reflow
+#
+# Rewrite the unpushed sequence so each commit reads as though we knew then what we know now: theory applied with retrospect, churn squashed, and the HTML audited at each step for whether the markup backs the claim.
+
+#>plan_history_reflow_index
+#:index #!plan
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>history_reflow[prime]{episode.symbols}(commits)<readable_history>
+
+operation = "prime"
+fixity = "tending"
+
+intent: .{
+ owner = #history_reflow
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = unpushed_commits ~> { squash_churn; apply_retrospect; verify_html } <readable_history>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = commit[symbol_scope] ~> { scene; change; verify }[episode]
+ concepts = { commit_grammar, episode_block, subject_symbol, history_reflow, html_verification }
+ surfaces = { @plan, @wip }
+ fixity = #!tending
+}[reg=facet]
+
+^"history_algebra"{
+ ~#with: @plan @wip
+ commit_form = symbol[scope] ~> { ~scene; !change; *verify }[episode]
+ reflow_step = { group_churn; rebase_retrospect; audit_html }
+ grammar_gate = ~!(check_local) & git_log[episode_probe]
+}[reg=facet]
+
+^"measurements"{
+ %subjects_over_72_recent {
+  kind = "objective"
+  source = "wonder_history_reflow_subject_length (git log since 2026-10-12, n=150)"
+  value = 133
+  unit = "commits"
+ }
+ %subject_mean_length_recent {
+  kind = "objective"
+  source = "wonder_history_reflow_subject_length (git log since 2026-10-12, n=150)"
+  value = 106
+  unit = "characters"
+ }
+ %subjects_over_72_august {
+  kind = "objective"
+  source = "wonder_history_reflow_subject_length (git log August, n=338)"
+  value = 73
+  unit = "commits"
+ }
+}[reg=facet]
+
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+
+dispatch: .{
+ plan = @plan
+ wip = @wip
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #model_guided_refinement
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-history_reflow-001"
+ layer = "pragmatic"
+ expression = commit[symbol_scope] ~> episode{ scene; change; verify }
+ hypothesis = "Reflowing unpushed commits into symbol[scope] subjects with one #[episode]{} holding scene, change, and verify keeps history auditable against HTML."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"./PLAN.md"
+ probe_ref = "git log --no-merges -50 --format=%B | grep -c '^#\\[episode\\]{'"
+ falsification = "A commit on main lacks a symbol[scope] subject or fails to close with one #[episode]{ ~[scene]{} ![change]{} *[verify]{} }."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ episode_close = commit_body ~> episode[one]{ ~scene; !change; *verify }
+ html_backing = reflow_step ~> { html_backs_claim; check_local }
+}[reg=facet]
+
+^"validation"{
+ !run{ "npm run audit:plans -- --slug=history-reflow --check" }
+ !run{ "npm run check:local" }
+ !run{ "git log --no-merges -50 --format=%B | grep -c '^#\\[episode\\]{'" }
+}[reg=facet]
+
+# Probed 2026-11-06: the subjects since 2026-10-12 outgrew the written length rule.
+#>wonder_history_reflow_subject_length
+?["Does the ~72-character subject rule still stand, or has this history chosen the sentence?"]{
+  #:depth #!linguistic ~#lens(choice)
+  ~#with: @plan @wip
+  ~#taste: "A rule stays written only while the history it governs keeps it; a rule nobody keeps teaches the next session to skip the rules beside it."
+  ~#hypothesis: "Since 2026-10-12, 133 of 150 subjects run past 72 characters, mean 106 and longest 189. In August 73 of 338 did, mean 65. Of those 133, 82 join two clauses with ', and' or ', so': the subject has become a sentence that carries its own why."
+  ~#tension: "A short subject fits git's one-line views and a terminal; a long one says why at a glance. Message discipline and the patch-consolidator skill still say 72, so each session either breaks the written rule or cuts its sentence short."
+  ~#expect: "Well over half of the 150 subjects since 2026-10-12 run past 72 characters."
+  ~#unblocks: "One line in Message discipline and one in .agents/skills/patch-consolidator/SKILL.md, changed together or left as they are."
+  ~#probe(run)
+  !probe{ `git log --no-merges --since=2026-10-12 --format=%s | grep -c '^.\{73\}'` }
+  $%[subject.short, subject.sentence, subject.claim_then_prose]
+  ~<"./PLAN.md"> ~<"../../skills/patch-consolidator/SKILL.md">
+}

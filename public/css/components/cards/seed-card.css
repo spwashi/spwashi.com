@@ -21,6 +21,9 @@
    ========================================================================== */
 
 .seed-card {
+  /* A card fills its column even where its host aligns items to start
+     (/design/folios/#folio-request), so an empty card never collapses. */
+  align-self: stretch;
   --card-charge: 0; /* 0 → 1, driven by JS as fields fill */
   --seed-depth: 1;
   --seed-surface-opacity: calc(0.92 + (var(--card-charge) * 0.04));
@@ -650,7 +653,7 @@
 
 .seed-card--screenshot .seed-card-state-chip,
 .seed-card--screenshot .seed-card-depth-chip {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--surface-soft, rgba(255, 255, 255, 0.72));
 }
 
 /* ==========================================================================
@@ -679,7 +682,7 @@
    11. Responsive
    ========================================================================== */
 
-@media (max-width: 560px) {
+@media (max-width: 35rem) {
   .seed-field {
     grid-template-columns: 1.6rem 4.7rem 1fr;
     padding-inline: 0.9rem;
@@ -700,18 +703,6 @@
    12. Reduced motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .seed-card,
-  .seed-card::after,
-  .seed-field,
-  .seed-field-op,
-  .seed-field-label,
-  .seed-output,
-  .seed-action,
-  .seed-pivot-btn {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-    filter: none !important;
-  }
-}
+/* Reduced-motion static-glyph contract for .seed-card and friends now lives
+   once, in effects/material.css ("Static Glyph Contract"), merged with the
+   equivalent rules for services-configurator and boonhonk-mixer. */

@@ -165,20 +165,184 @@ html[data-spw-theme-biome="glasshouse"] {
   list-style: none;
 }
 
-.spw-anatomy-strip--grid {
+.spw-anatomy-strip--grid,
+.spw-anatomy-key .spw-anatomy-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }
 
+/* Learnable page rooms. IDs stay; copy inside the rooms may change. */
+.spw-page-landmarks {
+  --landmark-mark: var(--op-frame-color, #008080);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  margin: 0.7rem 0 0.35rem;
+}
+
+.spw-page-landmarks__kicker {
+  flex: 0 1 auto;
+  margin: 0;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.62));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.spw-page-landmarks ol {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 16rem;
+  gap: inherit;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hook-invitation[data-spw-feature="wrap-jobs"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  align-items: center;
+}
+
+.spw-page-landmarks [data-spw-liminality] {
+  border: none;
+  box-shadow: none;
+  --card-lift: 0;
+  --card-scale: 1;
+}
+
+.spw-page-landmarks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min, 2.75rem);
+  padding: 0.28rem 0.7rem 0.28rem 0.55rem;
+  border: 0;
+  border-inline-start: 0.22rem solid var(--landmark-mark);
+  border-radius: 0 0.42rem 0.42rem 0;
+  background: color-mix(in srgb, var(--landmark-mark) 8%, var(--surface-strong, #fff));
+  color: color-mix(in srgb, var(--ink, #111) 86%, var(--landmark-mark));
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.spw-page-landmarks a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--landmark-mark) 16%, var(--surface-strong, #fff));
+  outline: none;
+}
+
+.spw-page-landmarks a[aria-current="location"],
+.spw-page-landmarks a[data-spw-loop-state="activated"] {
+  background: color-mix(in srgb, var(--landmark-mark) 22%, var(--surface-strong, #fff));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--landmark-mark) 30%, transparent);
+}
+
+.spw-page-landmarks a[data-spw-loop-state="resolved"] {
+  opacity: 0.88;
+}
+
+.spw-page-landmarks a:active {
+  transform: scale(0.985);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .spw-page-landmarks a:active {
+    background: color-mix(in srgb, var(--landmark-mark) 26%, var(--surface-strong, #fff));
+  }
+}
+
+.spw-page-landmarks [data-spw-liminality="entry"] { --landmark-mark: var(--op-frame-color, #008080); }
+.spw-page-landmarks [data-spw-liminality="threshold"] { --landmark-mark: var(--op-object-color, #c68a22); }
+.spw-page-landmarks [data-spw-liminality="middle"] { --landmark-mark: var(--op-probe-color, #6a3fb8); }
+.spw-page-landmarks [data-spw-liminality="return"],
+.spw-page-landmarks [data-spw-liminality="exit"] { --landmark-mark: var(--op-ref-color, #1d57a3); }
+
+/* Header rooms with wrapping reasons. Shape varies by hub: define, sequence, places. */
+.spw-room-path {
+  margin: 0.55rem 0 0;
+}
+
+.spw-room-path > p {
+  margin: 0 0 0.45rem;
+  max-inline-size: 62ch;
+}
+
+.spw-room-path a {
+  font-weight: 650;
+}
+
+/* Both of these declare display:grid, so both have to declare a track. An
+   implicit auto column sizes to max-content, and a definition list holds long
+   prose: measured on /about/ at broadsheet, this grid resolved a 380px track
+   inside a 182px container and its dt/dd painted 151px past .spw-frame, which
+   clips. Same shape as the .frame-body defect, found by probe rather than by
+   eye. 100% rather than 1fr for the same reason as there: an fr is a share of
+   free space and needs a definite width, and these are grid items themselves. */
+.spw-room-path--define {
+  display: grid;
+  grid-template-columns: minmax(0, 100%);
+  gap: 0.55rem 1.1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.spw-room-path--define > div {
+  display: grid;
+  grid-template-columns: minmax(0, 100%);
+  gap: 0.12rem;
+  padding-inline-start: 0.7rem;
+  border-inline-start: 2px solid color-mix(in srgb, var(--spw-anatomy-color, var(--op-frame-color, #008080)) 34%, transparent);
+}
+
+.spw-room-path--define dt {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.spw-room-path--define dd {
+  margin: 0;
+  max-inline-size: 48ch;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.68));
+}
+
+.spw-room-path--sequence,
+.spw-room-path--places {
+  display: grid;
+  gap: 0.42rem;
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.spw-room-path--sequence li,
+.spw-room-path--places li {
+  max-inline-size: 58ch;
+  padding-inline-start: 0.2rem;
+  line-height: 1.45;
+}
+
+/* The bare-attribute half is a courtesy for anchors that forgot the class; the
+   tag guard let region hosts (div, nav) take chip layout and overrun the frame.
+   Every host carries [data-spw-feature]; no anchor does. JS reads the same line:
+   isCompactAnatomyTarget in runtime/page/page-anatomy.js. */
 .spw-anatomy-anchor,
-:where([data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) {
+:where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   --spw-anatomy-color-local: var(--spw-anatomy-color, var(--active-op-color, var(--teal, #008080)));
   --spw-anatomy-surface-local: var(--surface-strong, #fff);
   --spw-anatomy-highlight: color-mix(in srgb, white 22%, transparent);
   position: relative;
   display: inline-flex;
-  min-width: 0;
+  min-width: min-content;
   min-height: 2.25rem;
+  overflow-wrap: normal;
+  /* One line when it can be, not when it cannot: nowrap promised the anchor is
+     always short. The ::before label keeps its own nowrap below. */
+  white-space: normal;
   align-items: center;
   gap: 0.42rem;
   padding: 0.34rem 0.58rem;
@@ -206,33 +370,33 @@ html[data-spw-theme-biome="glasshouse"] {
 }
 
 /* Theme + material synergy for interactive anatomy anchors */
-html[data-spw-color-mode="dark"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) {
+html[data-spw-color-mode="dark"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   --spw-anatomy-surface-local: color-mix(in srgb, var(--surface-strong, #1a1e20) 94%, var(--spw-anatomy-color-local) 6%);
   --spw-anatomy-highlight: color-mix(in srgb, white 8%, transparent);
 }
 
-html[data-spw-base-metamaterial="matte"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) {
+html[data-spw-base-metamaterial="matte"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   --spw-anatomy-surface-local: var(--matte-surface, var(--surface-strong, #fff));
   --spw-anatomy-highlight: transparent;
 }
 
-html[data-spw-base-metamaterial="glass"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) {
+html[data-spw-base-metamaterial="glass"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
-html[data-spw-gesture-anatomy="active"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) {
+html[data-spw-gesture-anatomy="active"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   /* Module bridge: when slot anatomy is live, page anchors share accent language. */
   border-color: color-mix(in srgb, var(--spw-anatomy-color-local) 28%, transparent);
 }
 
-html[data-spw-anatomy-ready="true"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) {
+html[data-spw-anatomy-ready="true"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   animation: spw-anatomy-arrive var(--duration-base, 220ms) var(--ease-settle, ease) both;
   animation-delay: calc(min(var(--spw-anatomy-order, 0), 12) * 18ms);
 }
 
 .spw-anatomy-anchor::before,
-:where([data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body))::before {
+:where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature])))::before {
   content: attr(data-spw-anatomy);
   flex: 0 1 auto;
   max-width: 18ch;
@@ -246,12 +410,12 @@ html[data-spw-anatomy-ready="true"] :where(.spw-anatomy-anchor, [data-spw-anatom
 }
 
 .spw-anatomy-anchor > *,
-:where([data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) > * {
+:where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) > * {
   min-width: 0;
 }
 
 .spw-anatomy-anchor:is(:hover, :focus-visible),
-:where([data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)):is(:hover, :focus-visible, [data-spw-anatomy-state="active"], [data-spw-anatomy-state="pinned"]) {
+:where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))):is(:hover, :focus-visible, [data-spw-anatomy-state="active"], [data-spw-anatomy-state="pinned"]) {
   border-color: color-mix(in srgb, var(--spw-anatomy-color-local) 44%, transparent);
   background:
     linear-gradient(180deg, color-mix(in srgb, white 26%, transparent), transparent 70%),
@@ -265,7 +429,7 @@ html[data-spw-anatomy-ready="true"] :where(.spw-anatomy-anchor, [data-spw-anatom
 }
 
 .spw-anatomy-anchor[data-spw-anatomy-state="pinned"],
-:where([data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body))[data-spw-anatomy-state="pinned"] {
+:where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature])))[data-spw-anatomy-state="pinned"] {
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, white 34%, transparent),
     0 0.65rem 1.35rem color-mix(in srgb, var(--spw-anatomy-color-local) 16%, transparent),
@@ -276,6 +440,8 @@ html[data-spw-anatomy-ready="true"] :where(.spw-anatomy-anchor, [data-spw-anatom
   display: grid;
   gap: 0.5rem;
   margin-block: 0.7rem;
+  justify-self: stretch;
+  min-inline-size: 0;
 }
 
 .spw-anatomy-key__label {
@@ -328,7 +494,7 @@ html[data-spw-anatomy-ready="true"] :where(.spw-anatomy-anchor, [data-spw-anatom
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   pointer-events: auto;
   transform: translateX(-50%);
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .spw-parallel-nav[hidden] {
@@ -378,13 +544,17 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
   --spw-overlay-shadow-rest: var(--spw-overlay-shadow-lift);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45rem) {
+  .spw-page-landmarks a {
+    flex: 1 1 auto;
+  }
+
   .spw-anatomy-strip {
     gap: 0.34rem;
   }
 
   .spw-anatomy-anchor,
-  :where([data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) {
+  :where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
     flex: 1 1 min(10rem, 100%);
     justify-content: space-between;
   }
@@ -412,13 +582,13 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
 
 @media (prefers-reduced-motion: reduce) {
   .spw-anatomy-anchor,
-  :where([data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)) {
+  :where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
     animation: none;
     transition: none;
   }
 
   .spw-anatomy-anchor:is(:hover, :focus-visible),
-  :where([data-spw-anatomy][data-spw-vocabulary]:not(section):not(article):not(main):not(body)):is(:hover, :focus-visible, [data-spw-anatomy-state="active"], [data-spw-anatomy-state="pinned"]) {
+  :where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))):is(:hover, :focus-visible, [data-spw-anatomy-state="active"], [data-spw-anatomy-state="pinned"]) {
     transform: none;
   }
 

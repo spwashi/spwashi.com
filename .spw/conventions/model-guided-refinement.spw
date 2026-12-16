@@ -6,14 +6,17 @@
 #>model_guided_refinement
 #:conventions #!agents #!semantics #!css #!marketing
 #:layer #!pragmatics
+#:operation #!contract
+#:fixity #!stable
 
-@plan: ~"../../.agents/plans/model-guided-refinement/PLAN.md"
+@plan: ~"../../.agents/plans/archive/model-guided-refinement/PLAN.md"
 @site_semantics: ~"./site-semantics.spw"
 @operator_site_projection: ~"./operator-site-projection.spw"
 @attention_field: ~"./attention-field.spw"
 @product_lines: ~"../surfaces/product-lines.spw"
 @promo_feed: ~"../../public/data/promo-wonder-cycle.json"
 @promo_runtime: ~"../../public/ts/promo-wonder-cycle.ts"
+@streaming_attention_rooms: ~"../caches/streaming-attention-rooms-2026-11.spw"
 @daily_kernel: ~"./daily-kernel.spw"
 
 ^"thesis"{
@@ -23,7 +26,7 @@
 }
 
 ^"focus_dimensions"{
-  audience = "animator | illustrator | designer | musician | visual-artist | writer-worldbuilder | engineer-toolmaker | patron-collaborator"
+  audience = "animator | illustrator | designer | musician | visual-artist | writer-worldbuilder | engineer-toolmaker | actor | puppeteer | fashion-designer | patron-collaborator"
   operator = "one canonical operator or operator family from operator-site-projection.spw"
   component = "operator-chip | frame-card | promo-wonder-cycle | tuning-strip | math-practice-lab | site-header"
   slice = "attention-resonance-field | creative-marketing-engine | daily-kernel | math-practice-labs | operator-grammar | cauldron-composition"
@@ -131,8 +134,18 @@
     good_routes = #[`/design/`, `/design/palettes/`, `/about/website/`, `/topics/craft/`, `/contact/`][reg=set]
     reason_to_extend = "The site exposes material systems and named visual contracts that can become commissions, editions, references, or shared studio language."
   }[reg=facet]
+  supporter_register = .{
+    values = #[`handle`, `notice`, `direction`, `coherence`, `commission`, `support`][reg=set]
+    good_routes = #[`/topics/software/spw/`, `/now/`, `/tools/midjourney/`, `/services/`, `/cards/`][reg=set]
+    reason_to_extend = "Copy names what a software-adjacent supporter of the arts might notice. Attention architecture and material models circulate that notice. Midjourney renders keep one world across rooms."
+  }[reg=facet]
   implementation_rule = "Before editing promo copy or visual marketing surfaces, name audience, offer, proof, resonance, extension, and next_action. If one is missing, fill the contract before polishing words."
   anti_pattern = "Generic creative marketing that says artists are welcome but gives them no motif, surface, proof, or way to extend the work."
+  wonder_promo_bridge = .{
+    rule = "Pair ?/~ wonder (zero-pressure curiosity or tool proof) with @/! promo (concrete next action) across features, onboarding, and community."
+    attention_gate = "Notices speak only from a resting seat and only when page tokens overlap (restingSeatDecision + scoreNoticeRelevance); prefer data-spw-cta-shape=here when the route hosts the capability."
+    pricing_layers = "Anchors (tangible micro-items + $250/$500/$750 Scope Card + 13th/26th micro-sprints) x Media (Heart Me/Sub, Patreon, Proof Cards) x Conversation (wide custom ranges). See @streaming_attention_rooms#sa-007_wonder_promo_psychology_and_pricing."
+  }[reg=facet]
 }
 
 ^"model_handoff_checklist"{
@@ -150,7 +163,7 @@
     layer = "pragmatic"
     hypothesis = "Future model-guided refinement patches will be safer and more useful when they declare focus dimension, fixity tier, elemental effect, owner surface, and validation before touching HTML/CSS/JS."
     spec_ref = ".spw/conventions/model-guided-refinement.spw#model_handoff_checklist"
-    impl_ref = ".agents/plans/model-guided-refinement/PLAN.md + any future slice or plan-local handoff note"
+    impl_ref = ".agents/plans/archive/model-guided-refinement/PLAN.md + any future slice or plan-local handoff note"
     probe_ref = "Read a proposed patch or plan note; confirm it names the checklist fields and does not edit outside its declared tier."
     falsification = "A patch makes broad CSS or JS changes while describing only a general vibe, with no focus dimension, fixity tier, or validation path."
     status = "active"

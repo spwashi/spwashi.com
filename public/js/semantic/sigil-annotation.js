@@ -14,6 +14,7 @@ import {
   parseSigilPosition,
 } from '/public/js/kernel/shared.js';
 
+// Workbench relation: extension. The site's material words for braces, as bare-spw-markup.js names them.
 const DELIMITER_FORM_BY_CLASS = Object.freeze({
   'spw-delimiter--brace': 'brace',
   'spw-delimiter--square': 'block',
@@ -49,12 +50,16 @@ const parseSigilParts = (element, op) => {
   const sigil = readSigilText(element);
   if (!sigil || !op) return null;
 
-  const prefix = op.prefix || extractOperatorPrefix(sigil);
-  const rawName = prefix ? sigil.slice(prefix.length) : sigil;
+  const position = parseSigilPosition(sigil);
+  const prefix = extractOperatorPrefix(sigil) || position.operator?.prefix || '';
+  const rawName = position.position === 'postfix' && prefix
+    ? sigil.slice(0, -prefix.length)
+    : sigil.slice(prefix.length);
   const name = normalizeToken(stripSigilWrapper(rawName));
 
   return {
     sigil,
+    position,
     prefix,
     name,
     label: name ? `${op.label}: ${name.replace(/_/g, ' ')}` : op.label,
@@ -65,13 +70,13 @@ export function applyOperatorGeometry(element, op) {
   const geometry = getOperatorGeometry(op?.type);
   if (!geometry) return;
 
-  element.dataset.spwOperatorLeftRole = element.dataset.spwOperatorLeftRole || geometry.leftRole;
-  element.dataset.spwOperatorRightRole = element.dataset.spwOperatorRightRole || geometry.rightRole;
-  element.dataset.spwOperatorFlow = element.dataset.spwOperatorFlow || geometry.flow;
-  element.dataset.spwOperatorBraceBias = element.dataset.spwOperatorBraceBias || geometry.braceBias;
-  element.dataset.spwOperatorGeometry = element.dataset.spwOperatorGeometry || geometry.geometry;
-  element.dataset.spwOperatorOverload = element.dataset.spwOperatorOverload || geometry.overload;
-  element.dataset.spwOperatorChargeRole = element.dataset.spwOperatorChargeRole || geometry.chargeRole;
+  writeIfChanged(element, 'spwOperatorLeftRole', element.dataset.spwOperatorLeftRole || geometry.leftRole);
+  writeIfChanged(element, 'spwOperatorRightRole', element.dataset.spwOperatorRightRole || geometry.rightRole);
+  writeIfChanged(element, 'spwOperatorFlow', element.dataset.spwOperatorFlow || geometry.flow);
+  writeIfChanged(element, 'spwOperatorBraceBias', element.dataset.spwOperatorBraceBias || geometry.braceBias);
+  writeIfChanged(element, 'spwOperatorGeometry', element.dataset.spwOperatorGeometry || geometry.geometry);
+  writeIfChanged(element, 'spwOperatorOverload', element.dataset.spwOperatorOverload || geometry.overload);
+  writeIfChanged(element, 'spwOperatorChargeRole', element.dataset.spwOperatorChargeRole || geometry.chargeRole);
 }
 
 const resolveStableIdentifier = (element) => {
@@ -99,16 +104,16 @@ const applySigilParts = (element, op) => {
   const parts = parseSigilParts(element, op);
   if (!parts) return;
 
-  element.dataset.spwSigil = element.dataset.spwSigil || parts.sigil;
-  element.dataset.spwSigilPrefix = element.dataset.spwSigilPrefix || parts.prefix;
-  element.dataset.spwSigilName = element.dataset.spwSigilName || parts.name;
-  element.dataset.spwSigilLabel = element.dataset.spwSigilLabel || parts.label;
-  element.dataset.spwSigilRole = element.dataset.spwSigilRole || 'grammar';
+  writeIfChanged(element, 'spwSigil', element.dataset.spwSigil || parts.sigil);
+  writeIfChanged(element, 'spwSigilPrefix', element.dataset.spwSigilPrefix || parts.prefix);
+  writeIfChanged(element, 'spwSigilName', element.dataset.spwSigilName || parts.name);
+  writeIfChanged(element, 'spwSigilLabel', element.dataset.spwSigilLabel || parts.label);
+  writeIfChanged(element, 'spwSigilRole', element.dataset.spwSigilRole || 'grammar');
 
-  const position = parseSigilPosition(parts.sigil);
+  const { position } = parts;
   if (position.position !== 'unknown') {
-    element.dataset.spwSigilPosition = element.dataset.spwSigilPosition || position.position;
-    element.dataset.spwFixityTier = element.dataset.spwFixityTier || position.fixity;
+    writeIfChanged(element, 'spwSigilPosition', element.dataset.spwSigilPosition || position.position);
+    writeIfChanged(element, 'spwFixityTier', element.dataset.spwFixityTier || position.fixity);
     if (position.delimiter && !element.dataset.spwDelimiter) {
       element.dataset.spwDelimiter = position.delimiter;
     }
@@ -116,31 +121,42 @@ const applySigilParts = (element, op) => {
 
   const identifier = resolveStableIdentifier(element);
   if (identifier) {
-    element.dataset.spwIdentifier = element.dataset.spwIdentifier || identifier;
-    element.dataset.spwAddressRole = element.dataset.spwAddressRole || 'identifier';
+    writeIfChanged(element, 'spwIdentifier', element.dataset.spwIdentifier || identifier);
+    writeIfChanged(element, 'spwAddressRole', element.dataset.spwAddressRole || 'identifier');
   }
 
-  if (!element.getAttribute('aria-label')) {
+  if (parts.prefix && !element.getAttribute('aria-label') && !element.getAttribute('aria-labelledby')) {
     element.setAttribute('aria-label', parts.label);
   }
+};
+
+/* Same-value dataset writes still queue mutation records for any observer
+   with a matching attribute filter; annotation runs on every refresh pass,
+   so write only on change to keep passes silent for settled elements. */
+const writeIfChanged = (element, key, value) => {
+  if (element.dataset[key] !== value) element.dataset[key] = value;
 };
 
 export function applyOperatorMetadata(element, op) {
   if (!(element instanceof HTMLElement) || !op) return;
 
-  element.dataset.spwOperator = element.dataset.spwOperator || op.type;
-  element.dataset.spwOperatorIntent = op.intent;
-  element.dataset.spwOperatorInteraction = op.interaction;
-  element.dataset.spwOperatorFamily = op.family;
-  element.dataset.spwOperatorResolved = op.type;
-  element.dataset.spwOperatorPublicLabel = op.label;
-  element.dataset.spwOperatorSpeech = op.speech;
-  element.dataset.spwOperatorReversibility = op.reversibility;
-  element.dataset.spwTransformation = `${op.intent}/${op.speech}`;
+  writeIfChanged(element, 'spwOperator', element.dataset.spwOperator || op.type);
+  writeIfChanged(element, 'spwOperatorIntent', op.intent);
+  writeIfChanged(element, 'spwOperatorInteraction', op.interaction);
+  writeIfChanged(element, 'spwOperatorFamily', op.family);
+  writeIfChanged(element, 'spwOperatorResolved', op.type);
+  writeIfChanged(element, 'spwOperatorPublicLabel', op.label);
+  writeIfChanged(element, 'spwOperatorSpeech', op.speech);
+  writeIfChanged(element, 'spwOperatorReversibility', op.reversibility);
+  writeIfChanged(element, 'spwTransformation', `${op.intent}/${op.speech}`);
 
   applySigilParts(element, op);
   applyOperatorGeometry(element, op);
 
+  if (!element.title && element.dataset.spwReadingCue) {
+    const shortcut = element.getAttribute('aria-keyshortcuts');
+    element.title = [element.dataset.spwReadingCue, shortcut].filter(Boolean).join(' · ');
+  }
   if (!element.title) {
     element.title = element.dataset.spwSigilLabel
       ? `${element.dataset.spwSigilLabel} — ${op.interaction}`
@@ -164,7 +180,7 @@ export function annotateDelimiters(root = document) {
 
     const char = element.textContent.trim();
     const form = inferDelimiterForm(element);
-    if (form) element.dataset.spwForm = form;
+    if (form) writeIfChanged(element, 'spwForm', form);
     if (!element.dataset.spwDelimiter && char) element.dataset.spwDelimiter = char;
 
     const perspective = DELIMITER_PERSPECTIVE[char];
@@ -185,10 +201,8 @@ export function annotateDelimiters(root = document) {
     }
 
     const isClosing = char === '}' || char === ')' || char === ']' || char === '>';
-    element.dataset.spwSigilPosition = element.dataset.spwSigilPosition
-      || (isClosing ? 'postfix' : 'infix');
-    element.dataset.spwFixityTier = element.dataset.spwFixityTier
-      || (isClosing ? 'tending' : 'stable');
+    writeIfChanged(element, 'spwSigilPosition', element.dataset.spwSigilPosition || (isClosing ? 'postfix' : 'infix'));
+    writeIfChanged(element, 'spwFixityTier', element.dataset.spwFixityTier || (isClosing ? 'tending' : 'stable'));
   });
 }
 
@@ -201,6 +215,6 @@ export function annotateSemanticExpressions(root = document) {
     if (parsed.position === 'unknown') return;
 
     element.dataset.spwSigilPosition = parsed.position;
-    element.dataset.spwFixityTier = element.dataset.spwFixityTier || parsed.fixity;
+    writeIfChanged(element, 'spwFixityTier', element.dataset.spwFixityTier || parsed.fixity);
   });
 }

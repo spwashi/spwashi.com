@@ -1,0 +1,1550 @@
+{
+  "site": "texture.website",
+  "note": "the science notes are drafts; parameters change between Midjourney versions, so each technique says where to check",
+  "classes": {
+    "paper": {
+      "science": "Plant fibres felted into a sheet; how long the fibres are and how the sheet is pressed decide its tooth, its translucency and how it takes ink.",
+      "qualities": [
+        "deckled edges",
+        "visible fibre",
+        "soft tooth",
+        "faint ruling",
+        "foxing"
+      ],
+      "materials": [
+        "ledger paper",
+        "kraft paper",
+        "vellum",
+        "mulberry paper",
+        "parchment",
+        "newsprint",
+        "card stock",
+        "tracing paper",
+        "blueprint",
+        "carbon copy",
+        "marbled endpaper"
+      ]
+    },
+    "textile": {
+      "science": "Yarns interlaced or looped; the weave or knit, not only the fibre, sets how a cloth drapes, catches light and wears.",
+      "qualities": [
+        "tight weave",
+        "raised pile",
+        "slubbed yarn",
+        "worn nap",
+        "visible stitching"
+      ],
+      "materials": [
+        "linen",
+        "moquette",
+        "bouclé",
+        "brocade",
+        "felt",
+        "quilted satin",
+        "gingham",
+        "velvet",
+        "ripstop",
+        "tweed",
+        "darned wool",
+        "tapestry back"
+      ]
+    },
+    "stone": {
+      "science": "Minerals bound by heat, pressure or cement; the grain size and what fills the gaps between grains decide its pattern and polish.",
+      "qualities": [
+        "polished face",
+        "honed matte",
+        "veining",
+        "fine aggregate",
+        "chipped arris"
+      ],
+      "materials": [
+        "marble",
+        "terrazzo",
+        "slate",
+        "travertine",
+        "granite",
+        "rammed earth",
+        "lime plaster",
+        "board-formed concrete",
+        "fossil limestone",
+        "pumice"
+      ]
+    },
+    "wood": {
+      "science": "Cellulose fibres laid down in yearly rings; cutting across, along or around the rings shows end grain, straight grain or figure.",
+      "qualities": [
+        "open grain",
+        "end grain",
+        "oiled sheen",
+        "saw marks",
+        "knots"
+      ],
+      "materials": [
+        "oak",
+        "cork",
+        "plywood edge",
+        "walnut burl",
+        "bamboo",
+        "driftwood"
+      ]
+    },
+    "metal": {
+      "science": "Crystals of metal, worked by hammer, roller or brush; the surface keeps every tool's direction, and air adds its own colour as patina.",
+      "qualities": [
+        "brushed direction",
+        "hammered dimples",
+        "patina",
+        "enamel chips",
+        "rivets"
+      ],
+      "materials": [
+        "brushed steel",
+        "patinated copper",
+        "enamelware",
+        "pewter",
+        "galvanized sheet",
+        "chrome",
+        "pressed tin ceiling",
+        "gold leaf"
+      ]
+    },
+    "glass": {
+      "science": "A cooled liquid with no crystal order; it bends light at every surface, so texture in glass is mostly what it does to what lies behind it.",
+      "qualities": [
+        "frosted",
+        "bubbled",
+        "rain beads",
+        "lead cames",
+        "bevelled edge"
+      ],
+      "materials": [
+        "rain on glass",
+        "frosted glass",
+        "stained glass",
+        "bottle glass",
+        "pressed glass",
+        "sea glass",
+        "dichroic glass"
+      ]
+    },
+    "ceramic": {
+      "science": "Clay fired until its grains fuse; a glaze is glass melted on top, and the crackle is the glaze and body shrinking by different amounts.",
+      "qualities": [
+        "crackle glaze",
+        "grout lines",
+        "speckled body",
+        "unglazed foot",
+        "drip"
+      ],
+      "materials": [
+        "glazed tile",
+        "terracotta",
+        "porcelain",
+        "zellige",
+        "raku",
+        "kintsugi"
+      ]
+    },
+    "pigment": {
+      "science": "Coloured particles carried in a binder or water; how the particles settle as the carrier leaves makes washes, blooms and granulation.",
+      "qualities": [
+        "granulation",
+        "bloom edges",
+        "misregistration",
+        "flat ink",
+        "brush drag"
+      ],
+      "materials": [
+        "watercolour wash",
+        "gouache",
+        "ink bloom",
+        "ink tide",
+        "risograph ink",
+        "chalk pastel",
+        "lacquer",
+        "suminagashi marbling",
+        "verdigris paint"
+      ]
+    },
+    "polymer": {
+      "science": "Long chain molecules, moulded or cast; the mould's surface is copied exactly, so studs, grain and gloss are all made on purpose.",
+      "qualities": [
+        "moulded studs",
+        "satin gloss",
+        "embossed grain",
+        "seams",
+        "scuffs"
+      ],
+      "materials": [
+        "rubber stud flooring",
+        "vinyl",
+        "foam",
+        "cast resin",
+        "linoleum",
+        "bakelite",
+        "holographic foil"
+      ]
+    },
+    "organic": {
+      "science": "Material a living thing made: cells and fibres arranged for a job, which is why bark, crust and honeycomb pattern themselves.",
+      "qualities": [
+        "growth rings",
+        "cells",
+        "crumb",
+        "lichen",
+        "fuzz"
+      ],
+      "materials": [
+        "pie crust",
+        "flour on marble",
+        "moss",
+        "bark",
+        "honeycomb",
+        "orange peel",
+        "mother of pearl",
+        "moth wing scales"
+      ]
+    },
+    "phenomenon": {
+      "science": "Patterns no one made: water, salt, frost and oxidation arranging themselves as they move, dry or grow, each by a rule a student can name.",
+      "qualities": [
+        "branching",
+        "concentric rings",
+        "iridescence",
+        "crystalline edges",
+        "ripple marks"
+      ],
+      "materials": [
+        "frost ferns",
+        "salt bloom",
+        "oil sheen on water",
+        "rust bloom",
+        "tide ripples in sand",
+        "caustic ripples",
+        "crazed mud",
+        "soap film",
+        "lichen map"
+      ]
+    }
+  },
+  "materials": [
+    {
+      "word": "ledger paper",
+      "slug": "ledger-paper",
+      "cls": "paper",
+      "image": "/ledger-paper.png"
+    },
+    {
+      "word": "kraft paper",
+      "slug": "kraft-paper",
+      "cls": "paper",
+      "image": "/kraft-paper.png"
+    },
+    {
+      "word": "vellum",
+      "slug": "vellum",
+      "cls": "paper",
+      "image": "/vellum.png"
+    },
+    {
+      "word": "mulberry paper",
+      "slug": "mulberry-paper",
+      "cls": "paper",
+      "image": "/mulberry-paper.png"
+    },
+    {
+      "word": "parchment",
+      "slug": "parchment",
+      "cls": "paper",
+      "image": "/parchment.png"
+    },
+    {
+      "word": "newsprint",
+      "slug": "newsprint",
+      "cls": "paper",
+      "image": "/newsprint.png"
+    },
+    {
+      "word": "card stock",
+      "slug": "card-stock",
+      "cls": "paper",
+      "image": "/card-stock.png"
+    },
+    {
+      "word": "tracing paper",
+      "slug": "tracing-paper",
+      "cls": "paper",
+      "image": "/tracing-paper.png"
+    },
+    {
+      "word": "blueprint",
+      "slug": "blueprint",
+      "cls": "paper",
+      "image": "/blueprint.png"
+    },
+    {
+      "word": "carbon copy",
+      "slug": "carbon-copy",
+      "cls": "paper",
+      "image": "/carbon-copy.png"
+    },
+    {
+      "word": "marbled endpaper",
+      "slug": "marbled-endpaper",
+      "cls": "paper",
+      "image": "/marbled-endpaper.png"
+    },
+    {
+      "word": "linen",
+      "slug": "linen",
+      "cls": "textile",
+      "image": "/linen.png"
+    },
+    {
+      "word": "moquette",
+      "slug": "moquette",
+      "cls": "textile",
+      "image": "/moquette.png"
+    },
+    {
+      "word": "bouclé",
+      "slug": "boucl",
+      "cls": "textile",
+      "image": "/boucl.png"
+    },
+    {
+      "word": "brocade",
+      "slug": "brocade",
+      "cls": "textile",
+      "image": "/brocade.png"
+    },
+    {
+      "word": "felt",
+      "slug": "felt",
+      "cls": "textile",
+      "image": "/felt.png"
+    },
+    {
+      "word": "quilted satin",
+      "slug": "quilted-satin",
+      "cls": "textile",
+      "image": "/quilted-satin.png"
+    },
+    {
+      "word": "gingham",
+      "slug": "gingham",
+      "cls": "textile",
+      "image": "/gingham.png"
+    },
+    {
+      "word": "velvet",
+      "slug": "velvet",
+      "cls": "textile",
+      "image": "/velvet.png"
+    },
+    {
+      "word": "ripstop",
+      "slug": "ripstop",
+      "cls": "textile",
+      "image": "/ripstop.png"
+    },
+    {
+      "word": "tweed",
+      "slug": "tweed",
+      "cls": "textile",
+      "image": "/tweed.png"
+    },
+    {
+      "word": "darned wool",
+      "slug": "darned-wool",
+      "cls": "textile",
+      "image": "/darned-wool.png"
+    },
+    {
+      "word": "tapestry back",
+      "slug": "tapestry-back",
+      "cls": "textile",
+      "image": "/tapestry-back.png"
+    },
+    {
+      "word": "marble",
+      "slug": "marble",
+      "cls": "stone",
+      "image": "/marble.png"
+    },
+    {
+      "word": "terrazzo",
+      "slug": "terrazzo",
+      "cls": "stone",
+      "image": "/terrazzo.png"
+    },
+    {
+      "word": "slate",
+      "slug": "slate",
+      "cls": "stone",
+      "image": "/slate.png"
+    },
+    {
+      "word": "travertine",
+      "slug": "travertine",
+      "cls": "stone",
+      "image": "/travertine.png"
+    },
+    {
+      "word": "granite",
+      "slug": "granite",
+      "cls": "stone",
+      "image": "/granite.png"
+    },
+    {
+      "word": "rammed earth",
+      "slug": "rammed-earth",
+      "cls": "stone",
+      "image": "/rammed-earth.png"
+    },
+    {
+      "word": "lime plaster",
+      "slug": "lime-plaster",
+      "cls": "stone",
+      "image": "/lime-plaster.png"
+    },
+    {
+      "word": "board-formed concrete",
+      "slug": "board-formed-concrete",
+      "cls": "stone",
+      "image": "/board-formed-concrete.png"
+    },
+    {
+      "word": "fossil limestone",
+      "slug": "fossil-limestone",
+      "cls": "stone",
+      "image": "/fossil-limestone.png"
+    },
+    {
+      "word": "pumice",
+      "slug": "pumice",
+      "cls": "stone",
+      "image": "/pumice.png"
+    },
+    {
+      "word": "oak",
+      "slug": "oak",
+      "cls": "wood",
+      "image": "/oak.png"
+    },
+    {
+      "word": "cork",
+      "slug": "cork",
+      "cls": "wood",
+      "image": "/cork.png"
+    },
+    {
+      "word": "plywood edge",
+      "slug": "plywood-edge",
+      "cls": "wood",
+      "image": "/plywood-edge.png"
+    },
+    {
+      "word": "walnut burl",
+      "slug": "walnut-burl",
+      "cls": "wood",
+      "image": "/walnut-burl.png"
+    },
+    {
+      "word": "bamboo",
+      "slug": "bamboo",
+      "cls": "wood",
+      "image": "/bamboo.png"
+    },
+    {
+      "word": "driftwood",
+      "slug": "driftwood",
+      "cls": "wood",
+      "image": "/driftwood.png"
+    },
+    {
+      "word": "brushed steel",
+      "slug": "brushed-steel",
+      "cls": "metal",
+      "image": "/brushed-steel.png"
+    },
+    {
+      "word": "patinated copper",
+      "slug": "patinated-copper",
+      "cls": "metal",
+      "image": "/patinated-copper.png"
+    },
+    {
+      "word": "enamelware",
+      "slug": "enamelware",
+      "cls": "metal",
+      "image": "/enamelware.png"
+    },
+    {
+      "word": "pewter",
+      "slug": "pewter",
+      "cls": "metal",
+      "image": "/pewter.png"
+    },
+    {
+      "word": "galvanized sheet",
+      "slug": "galvanized-sheet",
+      "cls": "metal",
+      "image": "/galvanized-sheet.png"
+    },
+    {
+      "word": "chrome",
+      "slug": "chrome",
+      "cls": "metal",
+      "image": "/chrome.png"
+    },
+    {
+      "word": "pressed tin ceiling",
+      "slug": "pressed-tin-ceiling",
+      "cls": "metal",
+      "image": "/pressed-tin-ceiling.png"
+    },
+    {
+      "word": "gold leaf",
+      "slug": "gold-leaf",
+      "cls": "metal",
+      "image": "/gold-leaf.png"
+    },
+    {
+      "word": "rain on glass",
+      "slug": "rain-on-glass",
+      "cls": "glass",
+      "image": "/rain-on-glass.png"
+    },
+    {
+      "word": "frosted glass",
+      "slug": "frosted-glass",
+      "cls": "glass",
+      "image": "/frosted-glass.png"
+    },
+    {
+      "word": "stained glass",
+      "slug": "stained-glass",
+      "cls": "glass",
+      "image": "/stained-glass.png"
+    },
+    {
+      "word": "bottle glass",
+      "slug": "bottle-glass",
+      "cls": "glass",
+      "image": "/bottle-glass.png"
+    },
+    {
+      "word": "pressed glass",
+      "slug": "pressed-glass",
+      "cls": "glass",
+      "image": "/pressed-glass.png"
+    },
+    {
+      "word": "sea glass",
+      "slug": "sea-glass",
+      "cls": "glass",
+      "image": "/sea-glass.png"
+    },
+    {
+      "word": "dichroic glass",
+      "slug": "dichroic-glass",
+      "cls": "glass",
+      "image": "/dichroic-glass.png"
+    },
+    {
+      "word": "glazed tile",
+      "slug": "glazed-tile",
+      "cls": "ceramic",
+      "image": "/glazed-tile.png"
+    },
+    {
+      "word": "terracotta",
+      "slug": "terracotta",
+      "cls": "ceramic",
+      "image": "/terracotta.png"
+    },
+    {
+      "word": "porcelain",
+      "slug": "porcelain",
+      "cls": "ceramic",
+      "image": "/porcelain.png"
+    },
+    {
+      "word": "zellige",
+      "slug": "zellige",
+      "cls": "ceramic",
+      "image": "/zellige.png"
+    },
+    {
+      "word": "raku",
+      "slug": "raku",
+      "cls": "ceramic",
+      "image": "/raku.png"
+    },
+    {
+      "word": "kintsugi",
+      "slug": "kintsugi",
+      "cls": "ceramic",
+      "image": "/kintsugi.png"
+    },
+    {
+      "word": "watercolour wash",
+      "slug": "watercolour-wash",
+      "cls": "pigment",
+      "image": "/watercolour-wash.png"
+    },
+    {
+      "word": "gouache",
+      "slug": "gouache",
+      "cls": "pigment",
+      "image": "/gouache.png"
+    },
+    {
+      "word": "ink bloom",
+      "slug": "ink-bloom",
+      "cls": "pigment",
+      "image": "/ink-bloom.png"
+    },
+    {
+      "word": "ink tide",
+      "slug": "ink-tide",
+      "cls": "pigment",
+      "image": "/ink-tide.png"
+    },
+    {
+      "word": "risograph ink",
+      "slug": "risograph-ink",
+      "cls": "pigment",
+      "image": "/risograph-ink.png"
+    },
+    {
+      "word": "chalk pastel",
+      "slug": "chalk-pastel",
+      "cls": "pigment",
+      "image": "/chalk-pastel.png"
+    },
+    {
+      "word": "lacquer",
+      "slug": "lacquer",
+      "cls": "pigment",
+      "image": "/lacquer.png"
+    },
+    {
+      "word": "suminagashi marbling",
+      "slug": "suminagashi-marbling",
+      "cls": "pigment",
+      "image": "/suminagashi-marbling.png"
+    },
+    {
+      "word": "verdigris paint",
+      "slug": "verdigris-paint",
+      "cls": "pigment",
+      "image": "/verdigris-paint.png"
+    },
+    {
+      "word": "rubber stud flooring",
+      "slug": "rubber-stud-flooring",
+      "cls": "polymer",
+      "image": "/rubber-stud-flooring.png"
+    },
+    {
+      "word": "vinyl",
+      "slug": "vinyl",
+      "cls": "polymer",
+      "image": "/vinyl.png"
+    },
+    {
+      "word": "foam",
+      "slug": "foam",
+      "cls": "polymer",
+      "image": "/foam.png"
+    },
+    {
+      "word": "cast resin",
+      "slug": "cast-resin",
+      "cls": "polymer",
+      "image": "/cast-resin.png"
+    },
+    {
+      "word": "linoleum",
+      "slug": "linoleum",
+      "cls": "polymer",
+      "image": "/linoleum.png"
+    },
+    {
+      "word": "bakelite",
+      "slug": "bakelite",
+      "cls": "polymer",
+      "image": "/bakelite.png"
+    },
+    {
+      "word": "holographic foil",
+      "slug": "holographic-foil",
+      "cls": "polymer",
+      "image": "/holographic-foil.png"
+    },
+    {
+      "word": "pie crust",
+      "slug": "pie-crust",
+      "cls": "organic",
+      "image": "/pie-crust.png"
+    },
+    {
+      "word": "flour on marble",
+      "slug": "flour-on-marble",
+      "cls": "organic",
+      "image": "/flour-on-marble.png"
+    },
+    {
+      "word": "moss",
+      "slug": "moss",
+      "cls": "organic",
+      "image": "/moss.png"
+    },
+    {
+      "word": "bark",
+      "slug": "bark",
+      "cls": "organic",
+      "image": "/bark.png"
+    },
+    {
+      "word": "honeycomb",
+      "slug": "honeycomb",
+      "cls": "organic",
+      "image": "/honeycomb.png"
+    },
+    {
+      "word": "orange peel",
+      "slug": "orange-peel",
+      "cls": "organic",
+      "image": "/orange-peel.png"
+    },
+    {
+      "word": "mother of pearl",
+      "slug": "mother-of-pearl",
+      "cls": "organic",
+      "image": "/mother-of-pearl.png"
+    },
+    {
+      "word": "moth wing scales",
+      "slug": "moth-wing-scales",
+      "cls": "organic",
+      "image": "/moth-wing-scales.png"
+    },
+    {
+      "word": "frost ferns",
+      "slug": "frost-ferns",
+      "cls": "phenomenon",
+      "image": "/frost-ferns.png"
+    },
+    {
+      "word": "salt bloom",
+      "slug": "salt-bloom",
+      "cls": "phenomenon",
+      "image": "/salt-bloom.png"
+    },
+    {
+      "word": "oil sheen on water",
+      "slug": "oil-sheen-on-water",
+      "cls": "phenomenon",
+      "image": "/oil-sheen-on-water.png"
+    },
+    {
+      "word": "rust bloom",
+      "slug": "rust-bloom",
+      "cls": "phenomenon",
+      "image": "/rust-bloom.png"
+    },
+    {
+      "word": "tide ripples in sand",
+      "slug": "tide-ripples-in-sand",
+      "cls": "phenomenon",
+      "image": "/tide-ripples-in-sand.png"
+    },
+    {
+      "word": "caustic ripples",
+      "slug": "caustic-ripples",
+      "cls": "phenomenon",
+      "image": "/caustic-ripples.png"
+    },
+    {
+      "word": "crazed mud",
+      "slug": "crazed-mud",
+      "cls": "phenomenon",
+      "image": "/crazed-mud.png"
+    },
+    {
+      "word": "soap film",
+      "slug": "soap-film",
+      "cls": "phenomenon",
+      "image": "/soap-film.png"
+    },
+    {
+      "word": "lichen map",
+      "slug": "lichen-map",
+      "cls": "phenomenon",
+      "image": "/lichen-map.png"
+    }
+  ],
+  "tile": 384,
+  "ladders": {
+    "scale": [
+      "macro",
+      "close",
+      "arm's length",
+      "room",
+      "far"
+    ],
+    "light": [
+      "raking dawn",
+      "overcast",
+      "noon",
+      "lamplight",
+      "sodium night"
+    ],
+    "wear": [
+      "pristine",
+      "handled",
+      "worn",
+      "weathered",
+      "ruined"
+    ],
+    "process": [
+      "as found",
+      "riso",
+      "engraving",
+      "relief",
+      "posterized",
+      "cyanotype"
+    ],
+    "palette": [
+      "as drawn",
+      "paper and ink",
+      "lamplight",
+      "sodium night",
+      "teal stripes",
+      "lantern",
+      "verdigris",
+      "plum diffusion",
+      "tidal enamel",
+      "iridescent nacre",
+      "celadon kiln",
+      "obsidian and ember",
+      "aizome indigo",
+      "kintsugi gold",
+      "fez zellige",
+      "oxblood and gilt",
+      "riso coral and teal"
+    ],
+    "scene": [
+      "wall",
+      "floor",
+      "table",
+      "costume",
+      "sky",
+      "page"
+    ],
+    "format": [
+      "tile",
+      "plate",
+      "sheet"
+    ],
+    "lens": [
+      "none",
+      "risograph botanica",
+      "civic brutalism",
+      "lunar laundromat",
+      "folk-tech embroidery",
+      "deep-sea archive",
+      "tidepool baroque",
+      "midnight municipal"
+    ],
+    "beat": [
+      "none",
+      "arrival",
+      "discovery",
+      "waiting",
+      "aftermath",
+      "return"
+    ],
+    "trace": [
+      "none",
+      "footprints",
+      "a dropped glove",
+      "candle wax",
+      "chalk marks",
+      "pooled rain"
+    ],
+    "face": [
+      "title",
+      "prompt",
+      "spw",
+      "facets"
+    ],
+    "tone": [
+      "paper",
+      "ink",
+      "signal"
+    ]
+  },
+  "near": {
+    "scale": {
+      "aliases": {
+        "extreme-close-up": "macro",
+        "ecu": "macro",
+        "detail": "macro",
+        "close-up": "close",
+        "cu": "close",
+        "near": "close",
+        "medium": "arm's length",
+        "mid": "arm's length",
+        "wide": "room",
+        "establishing": "far",
+        "distant": "far"
+      }
+    },
+    "light": {
+      "aliases": {
+        "golden-hour": "raking dawn",
+        "raking-sun": "raking dawn",
+        "dawn": "raking dawn",
+        "sunrise": "raking dawn",
+        "sunset": "raking dawn",
+        "dusk": "raking dawn",
+        "window-light": "overcast",
+        "cloudy": "overcast",
+        "diffuse": "overcast",
+        "soft": "overcast",
+        "midday": "noon",
+        "daylight": "noon",
+        "harsh": "noon",
+        "candlelight": "lamplight",
+        "candle": "lamplight",
+        "tungsten": "lamplight",
+        "lamp": "lamplight",
+        "neon": "sodium night",
+        "streetlight": "sodium night"
+      }
+    },
+    "format": {
+      "aliases": {
+        "square": "tile",
+        "widescreen": "plate",
+        "scope": "plate",
+        "photo": "plate",
+        "landscape": "plate",
+        "portrait": "sheet",
+        "vertical": "sheet",
+        "story": "sheet"
+      },
+      "measures": {
+        "tile": 1,
+        "plate": 1.7777777777777777,
+        "sheet": 0.8
+      }
+    }
+  },
+  "palettes": {
+    "paper and ink": [
+      "#1d1d1b",
+      "#f2f0eb"
+    ],
+    "lamplight": [
+      "#20151a",
+      "#ffb36b",
+      "#fff4e3"
+    ],
+    "sodium night": [
+      "#120c10",
+      "#ff9930",
+      "#ffe6c4"
+    ],
+    "teal stripes": [
+      "#0b3b3a",
+      "#14b8a6",
+      "#e6fffb"
+    ],
+    "lantern": [
+      "#11302c",
+      "#f5b041",
+      "#5eead4"
+    ],
+    "verdigris": [
+      "#14302b",
+      "#3f7f70",
+      "#e8f3ee"
+    ],
+    "plum diffusion": [
+      "#292d30",
+      "#806b75",
+      "#c3919a",
+      "#f5ccb0"
+    ],
+    "tidal enamel": [
+      "#0a2932",
+      "#24676a",
+      "#a0804c",
+      "#f1d7a7"
+    ],
+    "iridescent nacre": [
+      "#29394b",
+      "#719b9e",
+      "#e5a49e",
+      "#fae8cc"
+    ],
+    "celadon kiln": [
+      "#202b24",
+      "#60744c",
+      "#b1a875",
+      "#e8dfc5"
+    ],
+    "obsidian and ember": [
+      "#311e23",
+      "#a04f35",
+      "#da9b5c",
+      "#f6dfbd"
+    ],
+    "aizome indigo": [
+      "#202a41",
+      "#596987",
+      "#aaa4ae",
+      "#e6e1d8"
+    ],
+    "kintsugi gold": [
+      "#211f1b",
+      "#826429",
+      "#d2a74a",
+      "#f3e6c1"
+    ],
+    "fez zellige": [
+      "#112838",
+      "#236969",
+      "#71a895",
+      "#e8e4c8"
+    ],
+    "oxblood and gilt": [
+      "#30191d",
+      "#803b36",
+      "#bd8b46",
+      "#f3dfb5"
+    ],
+    "riso coral and teal": [
+      "#1c3541",
+      "#347a78",
+      "#d47d76",
+      "#f9dfc8"
+    ]
+  },
+  "lightFrom": {
+    "above": {
+      "az": 270,
+      "says": "from above"
+    },
+    "left": {
+      "az": 180,
+      "says": "from the left"
+    },
+    "right": {
+      "az": 0,
+      "says": "from the right"
+    },
+    "below": {
+      "az": 90,
+      "says": "from below"
+    },
+    "behind": {
+      "az": 270,
+      "el": 5,
+      "says": "from behind, grazing the surface"
+    }
+  },
+  "phrases": {
+    "scale": {
+      "macro": "macro detail",
+      "close": "close view",
+      "arm's length": "at arm's length",
+      "room": "across a room",
+      "far": "seen from afar"
+    },
+    "light": {
+      "raking dawn": "raking dawn light",
+      "overcast": "soft overcast light",
+      "noon": "flat noon light",
+      "lamplight": "warm lamplight",
+      "sodium night": "sodium streetlight at night"
+    },
+    "wear": {
+      "pristine": "pristine",
+      "handled": "lightly handled",
+      "worn": "worn",
+      "weathered": "weathered",
+      "ruined": "ruined and broken"
+    },
+    "process": {
+      "as found": "",
+      "riso": "printed as a two-colour risograph",
+      "engraving": "rendered as a fine line engraving",
+      "relief": "in low relief",
+      "posterized": "posterized into flat tones",
+      "cyanotype": "as a cyanotype print"
+    },
+    "palette": {
+      "as drawn": "",
+      "paper and ink": "in black ink on warm paper",
+      "lamplight": "in warm lamplit ambers",
+      "sodium night": "in sodium orange on night black",
+      "teal stripes": "in deep harbor teals up to sea foam",
+      "lantern": "in amber lamplight through teal glass",
+      "verdigris": "in verdigris copper greens",
+      "plum diffusion": "in plum and moss ink on warm peach paper",
+      "tidal enamel": "in deep teal enamel with amber highlights",
+      "iridescent nacre": "in opal blue, blush and dawn cream",
+      "celadon kiln": "in celadon green and aged parchment",
+      "obsidian and ember": "in oxblood, fired clay and amber",
+      "aizome indigo": "in indigo, lavender grey and pale fibre",
+      "kintsugi gold": "in charcoal and warm gold",
+      "fez zellige": "in deep blue and glazed green",
+      "oxblood and gilt": "in oxblood and aged gilt",
+      "riso coral and teal": "in coral and teal over warm paper"
+    },
+    "scene": {
+      "wall": "for a wall",
+      "floor": "underfoot, as a floor",
+      "table": "as a tabletop",
+      "costume": "as a costume fabric",
+      "sky": "as a sky backdrop",
+      "page": "as a printed page"
+    },
+    "lens": {
+      "none": "",
+      "risograph botanica": "risograph botanica aesthetic",
+      "civic brutalism": "civic brutalism aesthetic",
+      "lunar laundromat": "lunar laundromat aesthetic",
+      "folk-tech embroidery": "folk-tech embroidery aesthetic",
+      "deep-sea archive": "deep-sea archive aesthetic",
+      "tidepool baroque": "tidepool baroque aesthetic",
+      "midnight municipal": "midnight municipal aesthetic"
+    },
+    "beat": {
+      "none": "",
+      "arrival": "the moment someone arrives",
+      "discovery": "just before something is found",
+      "waiting": "while someone waits",
+      "aftermath": "after everyone has left",
+      "return": "as someone returns"
+    },
+    "trace": {
+      "none": "",
+      "footprints": "with footprints across it",
+      "a dropped glove": "with a dropped glove",
+      "candle wax": "with drips of candle wax",
+      "chalk marks": "with a child's chalk marks",
+      "pooled rain": "with rain pooling on it"
+    }
+  },
+  "formats": {
+    "tile": {
+      "lead": "seamless repeating texture of",
+      "params": "--tile --ar 1:1"
+    },
+    "plate": {
+      "lead": "wide backdrop of",
+      "params": "--ar 16:9"
+    },
+    "sheet": {
+      "lead": "flat sheet of",
+      "params": "--ar 4:5"
+    }
+  },
+  "relations": {
+    "": {
+      "says": "with",
+      "blend": "normal",
+      "opacity": 0.55
+    },
+    ".": {
+      "says": "settled into",
+      "blend": "multiply",
+      "opacity": 0.6
+    },
+    "^": {
+      "says": "lifted over",
+      "blend": "screen",
+      "opacity": 0.8
+    },
+    "*": {
+      "says": "heavy with",
+      "blend": "multiply",
+      "opacity": 1
+    },
+    "~": {
+      "says": "drifting through",
+      "blend": "soft-light",
+      "opacity": 1,
+      "drift": true
+    },
+    "=": {
+      "says": "held against",
+      "blend": "normal",
+      "opacity": 0.5
+    },
+    "@": {
+      "says": "seen through",
+      "blend": "overlay",
+      "opacity": 0.9
+    },
+    "?": {
+      "says": "broken by",
+      "blend": "difference",
+      "opacity": 0.8
+    },
+    "!": {
+      "says": "cut with",
+      "blend": "hard-light",
+      "opacity": 0.8
+    },
+    "%": {
+      "says": "measured against",
+      "blend": "luminosity",
+      "opacity": 0.9
+    }
+  },
+  "techniques": {
+    "describe": {
+      "name": "Say what you want",
+      "syntax": "subject, medium, setting, light, colour, mood, composition",
+      "note": "Name what should be there rather than what should not; a few specific words beat many vague ones.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics"
+    },
+    "tile": {
+      "name": "Seamless tile",
+      "syntax": "--tile",
+      "note": "An image whose edges meet, for surfaces that repeat; not with draft speed.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List"
+    },
+    "permute": {
+      "name": "Permutations",
+      "syntax": "{a, b, c}",
+      "note": "Braces make one job per option; plans cap the count (4 on Basic) and they run in Fast or Turbo.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32761322355597-Permutations"
+    },
+    "weigh": {
+      "name": "Multi-prompts and weights",
+      "syntax": "a::2 b::1",
+      "note": "A double colon weighs ideas apart; a negative weight excludes, and --no is a weight of -0.5.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32658968492557-Multi-Prompts-Weights"
+    },
+    "exclude": {
+      "name": "Exclude",
+      "syntax": "--no text, logo",
+      "note": "Removes what keeps appearing, rather than describing around it.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32173351982093-No"
+    },
+    "chaos": {
+      "name": "Chaos",
+      "syntax": "--chaos 0 to 100",
+      "note": "How far apart the results of one job are from each other.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List"
+    },
+    "weird": {
+      "name": "Weird",
+      "syntax": "--weird 0 to 3000",
+      "note": "Pushes toward the unusual; small values first.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List"
+    },
+    "stylize": {
+      "name": "Stylize",
+      "syntax": "--stylize 0 to 1000",
+      "note": "How strongly Midjourney's own taste is applied; 100 by default.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List"
+    },
+    "raw": {
+      "name": "Raw",
+      "syntax": "--raw (V8), --style raw (V7)",
+      "note": "Less default polish, closer to the words; the V8 flag is from a third-party guide.",
+      "source": "https://blakecrosley.com/guides/midjourney"
+    },
+    "sref": {
+      "name": "Style reference",
+      "syntax": "--sref URL or code, --sw 0 to 1000",
+      "note": "Borrows a look from this tile, a studio anchor, or --sref random.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference"
+    },
+    "sw": {
+      "name": "Style weight",
+      "syntax": "--sw 0 to 1000",
+      "note": "Sets how strongly --sref steers the material (100 subtle, 250 balanced, 500–750 dominant).",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference"
+    },
+    "version": {
+      "name": "Model version",
+      "syntax": "--v 8.2",
+      "note": "Pins the prompt to Midjourney V8.2 so style weight and raw flags stay predictable.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List"
+    },
+    "seed": {
+      "name": "Seed",
+      "syntax": "--seed n",
+      "note": "The same seed and prompt start from the same noise, so one change can be compared.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List"
+    }
+  },
+  "styleRefs": {
+    "self": {
+      "label": "this tile",
+      "sigil": "@",
+      "url": "",
+      "sw": 250,
+      "note": "use this material's own seamless 384px tile as --sref"
+    },
+    "vellum": {
+      "label": "vellum",
+      "sigil": "#",
+      "url": "https://texture.website/vellum.png",
+      "sw": 250,
+      "note": "pinned studio paper"
+    },
+    "stained-glass": {
+      "label": "teal glass",
+      "sigil": "~",
+      "url": "https://texture.website/stained-glass.png",
+      "sw": 300,
+      "note": "refracted teal and amber"
+    },
+    "risograph-ink": {
+      "label": "riso ink",
+      "sigil": "*",
+      "url": "https://texture.website/risograph-ink.png",
+      "sw": 280,
+      "note": "overprint ink grain"
+    },
+    "brocade": {
+      "label": "brocade",
+      "sigil": "&",
+      "url": "https://texture.website/brocade.png",
+      "sw": 320,
+      "note": "woven sheen on dark ground"
+    },
+    "kintsugi": {
+      "label": "kintsugi",
+      "sigil": "^",
+      "url": "https://texture.website/kintsugi.png",
+      "sw": 260,
+      "note": "gold-joined ceramic seams"
+    },
+    "refracted-glass": {
+      "label": "refracted glass",
+      "sigil": "~",
+      "preview": "/refracted-glass-style.jpg",
+      "note": "layered teal glass, amber refraction and fine ripples; generated from a metallic wave study",
+      "url": "https://texture.website/refracted-glass-style.jpg",
+      "sw": 250
+    },
+    "brass-weave": {
+      "label": "brass weave",
+      "sigil": "&",
+      "preview": "/brass-weave-style.jpg",
+      "note": "indigo and moss textile threaded with aged brass; generated from a brocade study",
+      "url": "https://texture.website/brass-weave-style.jpg",
+      "sw": 250
+    },
+    "plum-diffusion": {
+      "label": "plum diffusion",
+      "sigil": "~",
+      "preview": "/plum-diffusion-preview.webp",
+      "note": "translucent plum and moss ink over peach paper; generated from an ink-bloom study",
+      "url": "https://texture.website/plum-diffusion-style.jpg",
+      "sw": 250
+    },
+    "tidal-enamel": {
+      "label": "tidal enamel",
+      "sigil": "@",
+      "preview": "/tidal-enamel-preview.webp",
+      "note": "layered teal glaze, fine crazing and amber highlights; generated from an enamelware study",
+      "url": "https://texture.website/tidal-enamel-style.jpg",
+      "sw": 250
+    },
+    "random": {
+      "label": "random",
+      "sigil": "?",
+      "url": "random",
+      "sw": 250,
+      "note": "draw a new Midjourney style code"
+    }
+  },
+  "postures": {
+    "frame": {
+      "sigil": "#>",
+      "label": "frame",
+      "reads": "frame address",
+      "phrase": "pinned square edges, crisp architectural boundary"
+    },
+    "potential": {
+      "sigil": "~",
+      "label": "hold",
+      "reads": "potential",
+      "phrase": "translucent surface glow, soft internal refraction"
+    },
+    "probe": {
+      "sigil": "?",
+      "label": "probe",
+      "reads": "probe",
+      "phrase": "raking inspection light across micro-relief"
+    },
+    "action": {
+      "sigil": "!",
+      "label": "strike",
+      "reads": "action",
+      "phrase": "a single struck mark, crisp impact relief catching the light"
+    },
+    "integration": {
+      "sigil": "^",
+      "label": "stack",
+      "reads": "integration",
+      "phrase": "laminated layered strata, folded surface depth"
+    },
+    "confluence": {
+      "sigil": "&",
+      "label": "bind",
+      "reads": "subject",
+      "phrase": "interwoven dual-material boundary and seam"
+    },
+    "conduit": {
+      "sigil": "<>",
+      "label": "pass",
+      "reads": "concept walls, open",
+      "phrase": "directional light gradient crossing the surface"
+    }
+  },
+  "pivots": [
+    {
+      "id": "invert",
+      "label": "invert",
+      "technique": "describe",
+      "says": "the figure becomes the ground"
+    },
+    {
+      "id": "tile",
+      "label": "tile",
+      "technique": "tile",
+      "says": "edges meet so the surface repeats"
+    },
+    {
+      "id": "permute",
+      "label": "permute",
+      "technique": "permute",
+      "says": "one ladder becomes four jobs"
+    },
+    {
+      "id": "weigh",
+      "label": "weigh",
+      "technique": "weigh",
+      "says": "the first material counts twice"
+    },
+    {
+      "id": "exclude",
+      "label": "exclude",
+      "technique": "exclude",
+      "says": "drop one quality with --no (-0.5 weight)"
+    },
+    {
+      "id": "chaos",
+      "label": "chaos",
+      "technique": "chaos",
+      "says": "results spread apart",
+      "steps": [
+        0,
+        25,
+        50,
+        100
+      ]
+    },
+    {
+      "id": "weird",
+      "label": "weird",
+      "technique": "weird",
+      "says": "results turn strange",
+      "steps": [
+        0,
+        250,
+        1000
+      ]
+    },
+    {
+      "id": "stylize",
+      "label": "stylize",
+      "technique": "stylize",
+      "says": "Midjourney's own taste, more or less",
+      "steps": [
+        100,
+        250,
+        750,
+        0
+      ]
+    },
+    {
+      "id": "raw",
+      "label": "raw",
+      "technique": "raw",
+      "says": "closer to the words"
+    },
+    {
+      "id": "sref",
+      "label": "sref",
+      "technique": "sref",
+      "says": "attach this tile, a studio anchor, or random"
+    },
+    {
+      "id": "sw",
+      "label": "sw",
+      "technique": "sw",
+      "says": "how strongly --sref steers the material",
+      "steps": [
+        250,
+        500,
+        750,
+        100
+      ]
+    },
+    {
+      "id": "v82",
+      "label": "v 8.2",
+      "technique": "version",
+      "says": "pin Midjourney V8.2 parameters"
+    },
+    {
+      "id": "posture",
+      "label": "posture",
+      "technique": "describe",
+      "says": "Spw optical posture (frame, hold, probe, strike, stack, bind, pass)"
+    },
+    {
+      "id": "seed",
+      "label": "seed",
+      "technique": "seed",
+      "says": "a fixed start, to compare one change"
+    },
+    {
+      "id": "lens",
+      "label": "lens",
+      "technique": "describe",
+      "says": "a genre in the making"
+    }
+  ],
+  "views": {
+    "minimalist": {
+      "name": "Minimalist@",
+      "says": "the stage and one short prompt"
+    },
+    "prompt-engineer": {
+      "name": "PromptEngineer@",
+      "says": "every part of the prompt named, every pivot and technique"
+    },
+    "story-designer": {
+      "name": "StoryDesigner@",
+      "says": "a scene with a moment and a trace"
+    }
+  }
+}

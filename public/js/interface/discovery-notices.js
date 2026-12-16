@@ -7,7 +7,7 @@ import {
 } from '/public/js/kernel/feed-utils.js';
 import {
   annotateFloatingChromeElement,
-  syncFloatingChromeState,
+  requestFloatingChromeSync,
   writeRuntimeDatasetValues,
 } from '/public/js/kernel/dom-contracts.js';
 import { semanticToken } from '/public/js/kernel/text-normalization.js';
@@ -17,7 +17,9 @@ import {
   STORAGE_KEYS,
   writeJson,
 } from '/public/js/kernel/storage-utils.js';
-import { isInspectLabSurface, isReadingQuietChrome } from '/public/js/runtime/runtime-helpers.js';
+import { isInspectLabSurface, isReadingQuietChrome } from '/public/js/runtime/orchestration/policy.js';
+import { describeIntent, readVisitIntent } from '/public/js/kernel/visit-intent.js';
+import '/public/js/interface/intent-term-note-row.js';
 
 const FEED_URL = '/public/data/promo-wonder-cycle.json';
 const STORAGE_KEY = STORAGE_KEYS.DISCOVERY_DISMISSALS;
@@ -78,7 +80,7 @@ function syncDiscoveryChromeState(reason = 'discovery-notices') {
   });
 
   runCriticalPath('discovery:chrome-sync', () => {
-    syncFloatingChromeState(document, { source: 'discovery-notices', reason });
+    requestFloatingChromeSync({ source: 'discovery-notices', reason });
   }, null);
 }
 
@@ -189,6 +191,15 @@ function readInspectLabSurface() {
   }
 }
 
+function readCurrentSprintSurface() {
+  try {
+    if (typeof document === 'undefined') return false;
+    return document.body?.dataset?.spwPageRole === 'current-sprint';
+  } catch {
+    return false;
+  }
+}
+
 function readCompactViewport() {
   try {
     return typeof window !== 'undefined'
@@ -200,7 +211,7 @@ function readCompactViewport() {
 }
 
 export function shouldSuppressScheduledNotices() {
-  return readInspectLabSurface();
+  return readInspectLabSurface() || readCurrentSprintSurface();
 }
 
 export function resolveNoticePresentation(presentation, options = {}) {
@@ -252,6 +263,150 @@ export function selectScheduleItems(feed, date = new Date()) {
   }
 
   return selected;
+}
+
+/**
+ * Extract lowercase concept/wonder tokens from the current surface so
+ * scheduled wonder and promo entries match what the reader is actually exploring.
+ */
+export function readPageRelevanceTokens(doc = globalThis.document) {
+  const dataset = doc?.body?.dataset;
+  if (!dataset) return [];
+  const raw = [
+    dataset.spwWonder,
+    dataset.spwContextRelevance,
+    dataset.spwCopyMotifs,
+    dataset.spwRouteFamily,
+    dataset.spwSurface,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return [...new Set(cleanText(raw).toLowerCase().split(/[\s,/|.:;()[\]{}<>]+/).filter((token) => token.length >= 2))];
+}
+
+/** Score how strongly a notice matches a visitor's active surface tokens. */
+export function scoreNoticeRelevance(source = {}, contextTerms = []) {
+  const terms = new Set((Array.isArray(contextTerms) ? contextTerms : []).map((t) => String(t).toLowerCase()).filter(Boolean));
+  if (!terms.size) return 0;
+  const hay = [
+    ...(Array.isArray(source?.promotion?.handles) ? source.promotion.handles : []),
+    source?.promotion?.kind || '',
+    source?.title || '',
+    source?.href || '',
+  ]
+    .join(' ')
+    .toLowerCase();
+  let score = 0;
+  for (const term of terms) {
+    if (hay.includes(term)) score += 1;
+  }
+  return score;
+}
+
+/**
+ * The promo that meets the reader along their intent, or nothing.
+ *
+ * Every feed entry names the intents it serves (promo-wonder-cycle.json
+ * `intents`, operator sigils). The pool is the whole feed, promo and wonder
+ * halves alike, so a day's promo differs by intent; when surface relevance
+ * tokens are present, only matching entries stay in contention so unrelated
+ * promos never surface as noise. No intent, or no entry that serves it, says
+ * nothing (.spw/caches/intent-across-pages-2026-09.spw s3).
+ */
+export function selectIntentNotice(feed, date = new Date(), intent = null, options = {}) {
+  const sigil = cleanText(intent?.sigil || '');
+  if (!sigil) return [];
+  const current = options.currentPath ? normalizeHref(options.currentPath) : '';
+  const terms = Array.isArray(options.contextTerms) ? options.contextTerms.filter(Boolean) : [];
+  const pool = [];
+  for (const cadence of ['daily', 'weekly']) {
+    const rows = Array.isArray(feed?.[cadence]) ? feed[cadence] : [];
+    rows.forEach((row, index) => {
+      for (const half of ['promo', 'wonder']) {
+        const source = row?.[half];
+        if (!Array.isArray(source?.intents) || !source.intents.includes(sigil)) continue;
+        if (current && normalizeHref(source.href) === current) continue;
+        pool.push({ cadence, index, source, score: scoreNoticeRelevance(source, terms) });
+      }
+    });
+  }
+  if (!pool.length) return [];
+
+  let eligible = pool;
+  if (terms.length) {
+    const maxScore = Math.max(...pool.map((entry) => entry.score));
+    if (options.requireContextMatch && maxScore === 0) return [];
+    if (maxScore > 0) eligible = pool.filter((entry) => entry.score === maxScore);
+  }
+
+  const { isoDay } = getDateKeys(date);
+  const dayOrdinal = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+  const pick = eligible[clampIndex(dayOrdinal % eligible.length, eligible.length)];
+  return [{
+    cadence: pick.cadence,
+    scheduleKey: `${isoDay}:${sigil}`,
+    label: `Along your ${describeIntent(intent)}`,
+    source: pick.source,
+    index: pick.index,
+    presentation: 'toast',
+    intent,
+  }];
+}
+
+/**
+ * Whether a resting seat has arrived. Promotions speak after the read, never
+ * over it: the reader has reached the end of the page's reading, stopped
+ * scrolling for a breath, spent a little while here, and has no view open.
+ */
+export function restingSeatDecision({ atEnd = false, sinceScrollMs = 0, dwellMs = 0, blocked = false, pauseMs = 1400, minDwellMs = 12000 } = {}) {
+  if (!atEnd) return 'wait';
+  if (blocked) return 'hold';
+  if (sinceScrollMs < pauseMs || dwellMs < minDwellMs) return 'hold';
+  return 'speak';
+}
+
+function waitForRestingSeat(signal, { pauseMs = 1400, minDwellMs = 12000 } = {}) {
+  return new Promise((resolve) => {
+    const end = document.querySelector('spw-site-footer, body > footer, #site-footer') || document.querySelector('main > :last-child');
+    if (!end || signal.aborted || typeof IntersectionObserver !== 'function') {
+      resolve(false);
+      return;
+    }
+    const arrived = performance.now();
+    let lastScroll = arrived;
+    let atEnd = false;
+    let timer = 0;
+    const blocked = () => Boolean(
+      document.querySelector('dialog[open]')
+      || document.fullscreenElement
+      || document.visibilityState !== 'visible'
+      || String(globalThis.getSelection?.() || '').trim(),
+    );
+    const finish = (ok) => {
+      observer.disconnect();
+      removeEventListener('scroll', onScroll);
+      clearTimeout(timer);
+      resolve(ok);
+    };
+    const check = () => {
+      clearTimeout(timer);
+      const now = performance.now();
+      const decision = restingSeatDecision({ atEnd, sinceScrollMs: now - lastScroll, dwellMs: now - arrived, blocked: blocked(), pauseMs, minDwellMs });
+      if (decision === 'speak') finish(true);
+      else if (decision === 'hold') timer = setTimeout(check, Math.max(250, pauseMs - (now - lastScroll), minDwellMs - (now - arrived)));
+    };
+    const onScroll = () => {
+      lastScroll = performance.now();
+      if (atEnd) check();
+    };
+    const observer = new IntersectionObserver((entries) => {
+      atEnd = entries.some((entry) => entry.isIntersecting);
+      check();
+    }, { rootMargin: '0px 0px 20% 0px' });
+    observer.observe(end);
+    addEventListener('scroll', onScroll, { passive: true });
+    signal.addEventListener('abort', () => finish(false), { once: true });
+  });
 }
 
 export function isCurrentRoute(href, currentPath = window.location.pathname) {
@@ -348,9 +503,22 @@ function createNoticeElement(notice) {
     article.setAttribute('data-spw-metamaterial', 'matte');
   }
 
+  const head = document.createElement('div');
+  head.className = 'spw-discovery-notice__head';
+
   const label = document.createElement('p');
   label.className = 'spw-discovery-notice__label';
   label.textContent = notice.label;
+
+  /* Closure is the first thing a card owes: a way out that costs nothing and
+     names where you go. The head row carries it; the action row still offers
+     the same exit in words. */
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'spw-discovery-notice__close';
+  close.setAttribute('aria-label', `Close ${notice.label.toLowerCase()} and go back to reading`);
+  close.textContent = '×';
+  head.append(label, close);
 
   const title = document.createElement('p');
   title.className = 'spw-discovery-notice__title';
@@ -386,7 +554,16 @@ function createNoticeElement(notice) {
     const link = document.createElement('a');
     link.className = 'spw-discovery-notice__cta';
     link.href = notice.href;
-    link.textContent = notice.cta || 'Open';
+    /* Three CTA shapes, by where the link goes, so the button's form says
+       what accepting it costs: `here` stays on this page (an anchor),
+       `there` moves to another route, `out` leaves the site. */
+    const shape = resolveCtaShape(notice.href);
+    link.dataset.spwCtaShape = shape;
+    if (shape === 'out') {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    link.textContent = notice.cta || (shape === 'here' ? 'Show me' : shape === 'out' ? 'Open elsewhere' : 'Go there');
     actions.append(link);
   }
 
@@ -394,7 +571,7 @@ function createNoticeElement(notice) {
   dismiss.type = 'button';
   dismiss.className = 'spw-discovery-notice__dismiss';
   dismiss.setAttribute('aria-label', `Dismiss ${notice.label.toLowerCase()}`);
-  dismiss.textContent = 'Dismiss';
+  dismiss.textContent = isModal ? 'Back to reading' : 'Not now';
   actions.append(dismiss);
 
   if (isModal) {
@@ -413,7 +590,7 @@ function createNoticeElement(notice) {
     article.setAttribute('aria-label', `${notice.label} notice. ${notice.cta || 'Open related documentation'}`);
   }
 
-  const body = [label, title, summary];
+  const body = [head, title, summary];
   if (offerEl) body.push(offerEl);
   if (notice.handles.length) body.push(createHandleStrip(notice.handles));
   if (why) body.push(why);
@@ -422,7 +599,22 @@ function createNoticeElement(notice) {
 
   article.append(...body);
 
-  return { article, dismiss };
+  return { article, dismiss, close };
+}
+
+export function resolveCtaShape(href = '') {
+  const value = String(href || '').trim();
+  if (!value) return 'there';
+  if (value.startsWith('#')) return 'here';
+  if (/^https?:\/\//i.test(value)) {
+    try {
+      return new URL(value, window.location.href).origin === window.location.origin ? 'there' : 'out';
+    } catch {
+      return 'out';
+    }
+  }
+  const [path] = value.split(/[?#]/);
+  return path && path === window.location.pathname && value.includes('#') ? 'here' : 'there';
 }
 
 function ensureStackRoot() {
@@ -556,7 +748,19 @@ function dismissNotice(notice, root, dismissals) {
 }
 
 export function normalizeNotice(raw, cadence, scheduleKey, index, locale) {
-  const source = raw?.source || raw || {};
+  /* `source` means two different things depending on the caller.
+     selectScheduleItems() wraps a feed's real notice fields as
+     raw.source = dailyRow.promo (an object) — that unwrap is load-bearing,
+     not incidental. But several runtime dispatchers (state-inspector.js,
+     query-link-composer.js, this file's own handleFeatureLearningToast)
+     already pass a flat payload with their own source: '<string>' field for
+     plain provenance. `raw?.source || raw` treated that string as the
+     wrapper too, read title/href/summary off a String primitive (always
+     undefined), and silently dropped the notice — those three callers never
+     actually rendered anything. Only unwrap when raw.source is genuinely an
+     object; a string (or anything else) means raw itself already carries
+     the real fields. See .spw/conventions/interaction-microstates.spw. */
+  const source = (raw?.source && typeof raw.source === 'object') ? raw.source : (raw || {});
   const promotion = getPromotionDetails(source);
   const href = cleanText(source.href || '');
   const title = cleanText(source.title || promotion.offer || source.summary || 'Featured route');
@@ -568,13 +772,13 @@ export function normalizeNotice(raw, cadence, scheduleKey, index, locale) {
     cadence,
     scheduleKey,
     locale,
-    label: cleanText(source.label || `${cadence === 'daily' ? 'Today' : 'This week'} promo`),
+    label: cleanText((raw?.intent && raw.label) || source.label || `${cadence === 'daily' ? 'Today' : 'This week'} promo`),
     title,
     summary,
     href,
-    cta: cleanText(source.cta || 'Open'),
+    cta: cleanText(source.cta || ''),
     why: cleanText(source.why || promotion.proof || ''),
-    presentation: resolveNoticePresentation(promotion.presentation),
+    presentation: raw?.intent ? 'toast' : resolveNoticePresentation(promotion.presentation),
     kind: promotion.kind,
     audience: promotion.audience,
     offer: promotion.offer,
@@ -594,13 +798,19 @@ export function normalizeNotice(raw, cadence, scheduleKey, index, locale) {
   };
 }
 
-export function buildVisibleNotices(feed, date = new Date(), dismissals = readDismissals(), currentPath = window.location.pathname) {
+export function buildVisibleNotices(feed, date = new Date(), dismissals = readDismissals(), currentPath = window.location.pathname, options = {}) {
   if (shouldSuppressScheduledNotices()) {
     return { dismissals, visible: [] };
   }
 
   const locale = cleanText(feed?.sourceLocale || 'en') || 'en';
-  const selected = selectScheduleItems(feed, date);
+  const selected = 'intent' in options
+    ? selectIntentNotice(feed, date, options.intent, {
+        currentPath,
+        contextTerms: options.contextTerms,
+        requireContextMatch: Boolean(options.requireContextMatch),
+      })
+    : selectScheduleItems(feed, date);
   const visible = [];
 
   for (const item of selected) {
@@ -619,14 +829,25 @@ function mountNotices(visible, stack, dismissals) {
   const creditsRoot = ensureCreditsRoot();
 
   visible.forEach((notice) => {
-    const { article, dismiss } = createNoticeElement(notice);
+    const { article, dismiss, close } = createNoticeElement(notice);
     let root;
     if (notice.presentation === 'modal') root = modalRoot;
     else if (notice.presentation === 'credits') root = creditsRoot;
     else root = stack;
     root.append(article);
 
-    dismiss.addEventListener('click', () => dismissNotice({ ...notice, article }, root, dismissals));
+    const leave = () => {
+      dismissNotice({ ...notice, article }, root, dismissals);
+      if (notice.presentation === 'modal') {
+        const main = document.getElementById('main-content') || document.querySelector('main');
+        if (main instanceof HTMLElement) {
+          if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+          main.focus({ preventScroll: true });
+        }
+      }
+    };
+    dismiss.addEventListener('click', leave);
+    close.addEventListener('click', leave);
     article.querySelector('.spw-discovery-notice__cta')?.addEventListener('click', () => {
       dismissNotice({ ...notice, article }, root, dismissals);
     });
@@ -707,7 +928,7 @@ export function showSpwDiscoveryNotice(raw = {}, options = {}) {
   const modalRoot = notice.presentation === 'modal' ? ensureModalRoot() : null;
   const creditsRoot = notice.presentation === 'credits' ? ensureCreditsRoot() : null;
   const root = modalRoot || creditsRoot || stack;
-  const { article, dismiss } = createNoticeElement(notice);
+  const { article, dismiss, close } = createNoticeElement(notice);
   article.dataset.spwRuntimeReward = 'true';
   if (rewardPolicy.rewardKey) article.dataset.spwRewardKey = rewardPolicy.rewardKey;
 
@@ -733,7 +954,18 @@ export function showSpwDiscoveryNotice(raw = {}, options = {}) {
     if (rewardPolicy.rewardKey) runtimeRewardNotices.delete(rewardPolicy.rewardKey);
     removeNotice(article, root);
   };
-  dismiss.addEventListener('click', cleanup, { once: true });
+  const leave = () => {
+    cleanup();
+    if (notice.presentation === 'modal') {
+      const main = document.getElementById('main-content') || document.querySelector('main');
+      if (main instanceof HTMLElement) {
+        if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+        main.focus({ preventScroll: true });
+      }
+    }
+  };
+  dismiss.addEventListener('click', leave, { once: true });
+  close.addEventListener('click', leave, { once: true });
   article.querySelector('.spw-discovery-notice__cta')?.addEventListener('click', cleanup, { once: true });
 
   if (notice.presentation === 'credits' && notice.href) {
@@ -812,49 +1044,96 @@ function buildFeatureLearningHref(detail = {}) {
   return target?.id ? `#${target.id}` : window.location.pathname || '/';
 }
 
+/* What a feature lets the hand do, read off the contracts its root already
+   carries. A module with no root or no verb has nothing to teach a visitor
+   and stays out of the card. */
+function readFeatureVerbs(root) {
+  if (!(root instanceof HTMLElement)) return [];
+  const verbs = [];
+  const tap = cleanText(root.dataset.spwInteractionTap || '');
+  const hold = cleanText(root.dataset.spwInteractionHold || '');
+  if (tap) verbs.push(`tap: ${tap}`);
+  if (hold) verbs.push(`hold: ${hold}`);
+  const contract = cleanText(root.dataset.spwGestureContract || root.dataset.spwInteractionContract || '');
+  if (!verbs.length && contract) {
+    contract.split(/\s+/).slice(0, 3).forEach((pair) => {
+      const [gesture, effect] = pair.split(':');
+      if (gesture && effect) verbs.push(`${gesture}: ${effect.replace(/-/g, ' ')}`);
+    });
+  }
+  return verbs.slice(0, 2);
+}
+
+function readFeatureName(detail = {}, root) {
+  const heading = root?.querySelector?.('h1, h2, h3, [class*="kicker"], .frame-sigil');
+  const text = cleanText(heading?.textContent || '');
+  if (text) return text.slice(0, 60);
+  return cleanText(detail.baseId || detail.id || '').replace(/-/g, ' ');
+}
+
+let featureLearningBuffer = [];
+let featureLearningTimer = 0;
+
+function flushFeatureLearning() {
+  featureLearningTimer = 0;
+  const items = featureLearningBuffer.splice(0);
+  if (!items.length) return;
+  const state = readFeatureLearningState();
+  if (Number(state.count || 0) >= FEATURE_LEARNING_LIMIT) return;
+
+  const lines = items.map((item) => `${item.name} — ${item.verbs.join(' · ')}`);
+  const first = items[0];
+  showSpwDiscoveryNotice({
+    label: 'On this page',
+    title: items.length === 1
+      ? `You can ${first.verbs[0].replace(/^[a-z-]+:\s*/, '')} here`
+      : `${items.length} things you can do here`,
+    summary: lines.slice(0, 3).join('. '),
+    href: first.root?.id ? `#${first.root.id}` : (window.location.pathname || '/'),
+    cta: first.root?.id ? 'Show me' : 'Inspect route',
+    why: 'Read off the gestures these frames declare; nothing here is about the runtime.',
+    presentation: 'toast',
+    source: 'feature-learning',
+    promotion: {
+      kind: 'learning',
+      theme: 'signal',
+      handles: items.map((item) => item.id).slice(0, 3),
+      rewardKind: 'runtime-literacy',
+      productionSeed: first.id,
+    },
+  }, {
+    cadence: 'learning',
+    scheduleKey: `features-${window.location.pathname}`,
+  });
+
+  const shown = Array.isArray(state.shown) ? state.shown : [];
+  writeFeatureLearningState({
+    shown: [...shown, ...items.map((item) => item.id)].slice(-12),
+    count: Number(state.count || 0) + 1,
+  });
+}
+
 function handleFeatureLearningToast(event) {
   const detail = event.detail || {};
   const id = cleanText(detail.baseId || detail.id || '');
   if (!id || id === 'discovery-notices') return;
-  if (document.documentElement.dataset.spwFeatureLearning === 'off') return;
+  /* Mount diagnostics explain the runtime, not the visitor's task. Even with
+     feature learning on, a card earns the reading surface only by naming
+     something the hand can do, and one card per page says it for all of
+     them: "3 things you can do here", not twelve "x mounted" toasts. */
+  if (document.documentElement.dataset.spwFeatureLearning !== 'on') return;
   if (document.body?.dataset?.spwDiscoveryNotices === 'off') return;
 
   const state = readFeatureLearningState();
   const shown = Array.isArray(state.shown) ? state.shown : [];
   if (shown.includes(id) || Number(state.count || 0) >= FEATURE_LEARNING_LIMIT) return;
 
-  const layer = cleanText(detail.layer || 'feature');
-  const when = cleanText(detail.effectiveWhen || detail.requestedWhen || 'runtime');
-  const evaluates = cleanText(detail.evaluates || 'semantics');
   const root = detail.root instanceof HTMLElement ? detail.root : null;
-  const title = `${id.replace(/-/g, ' ')} mounted`;
-  const summary = `This ${layer} feature mounted because the page matched its ${when} trigger. It evaluates ${evaluates}.`;
+  const verbs = readFeatureVerbs(root);
+  if (!verbs.length || featureLearningBuffer.some((item) => item.id === id)) return;
 
-  showSpwDiscoveryNotice({
-    label: 'Feature learned',
-    title,
-    summary,
-    href: buildFeatureLearningHref(detail),
-    cta: root?.id ? 'Jump to feature' : 'Inspect route',
-    why: cleanText(detail.reason || 'Feature triggers are now visible in markup and console discovery.'),
-    presentation: 'toast',
-    source: 'feature-learning',
-    promotion: {
-      kind: 'learning',
-      theme: 'signal',
-      handles: [layer, when, 'mount-trigger'].filter(Boolean),
-      rewardKind: 'runtime-literacy',
-      productionSeed: id,
-    },
-  }, {
-    cadence: 'learning',
-    scheduleKey: `feature-${id}`,
-  });
-
-  writeFeatureLearningState({
-    shown: [...shown, id].slice(-12),
-    count: Number(state.count || 0) + 1,
-  });
+  featureLearningBuffer.push({ id, root, verbs, name: readFeatureName(detail, root) });
+  if (!featureLearningTimer) featureLearningTimer = window.setTimeout(flushFeatureLearning, 1600);
 }
 
 export async function initSpwDiscoveryNotices(ctx = {}) {
@@ -862,57 +1141,8 @@ export async function initSpwDiscoveryNotices(ctx = {}) {
   document.addEventListener(DISCOVERY_REWARD_EVENT, handleDiscoveryReward);
   document.addEventListener('spw:module-mounted', handleFeatureLearningToast);
   let cleanupBus = () => {};
+  let materialObserver = null;
 
-  const cleanupEventApi = () => {
-    document.removeEventListener(DISCOVERY_REWARD_EVENT, handleDiscoveryReward);
-    document.removeEventListener('spw:module-mounted', handleFeatureLearningToast);
-    cleanupBus();
-  };
-
-  if (document.querySelector('[data-promo-wonder-cycle]')) {
-    ctx.addCleanup?.(cleanupEventApi);
-    return cleanupEventApi;
-  }
-
-  const feed = await loadFeed();
-  const { dismissals, visible } = buildVisibleNotices(feed);
-  if (!visible.length) {
-    ctx.addCleanup?.(cleanupEventApi);
-    return cleanupEventApi;
-  }
-
-  const stack = ensureStackRoot();
-  const cleanupItems = mountNotices(visible, stack, dismissals);
-
-  const schedule = window.setTimeout(() => {
-    if (!stack.childElementCount) stack.remove();
-  }, 1200);
-
-  const cleanup = () => {
-    window.clearTimeout(schedule);
-    for (const fn of cleanupItems) {
-      try {
-        fn();
-      } catch {
-        // Ignore cleanup failures.
-      }
-    }
-    removeEscapeListener();
-    removeEscapeListener = () => {};
-    cleanupEventApi();
-    stack.remove();
-    document.querySelector(`[${MODAL_ATTR}]`)?.remove();
-    syncDiscoveryChromeState('module-cleanup');
-  };
-
-  ctx.addCleanup?.(cleanup);
-  syncDiscoveryChromeState('module-mounted');
-
-  // Reactive adoption of global material / matte-clear-contrast choice.
-  // When the design hub bench "apply matte clear globally" (or settings) updates
-  // the root dataset, open discovery notices / promos (like the collab modal in
-  // the reference screenshot) immediately switch to the clear matte surface + strong
-  // ink for legible text. Complements creation-time propagation.
   const adoptGlobalMaterial = () => {
     const base = document.documentElement.dataset.spwBaseMetamaterial;
     const notices = document.querySelectorAll(`[${NOTICE_ATTR}]`);
@@ -924,11 +1154,71 @@ export async function initSpwDiscoveryNotices(ctx = {}) {
       }
     });
   };
+
+  const cleanupEventApi = () => {
+    document.removeEventListener(DISCOVERY_REWARD_EVENT, handleDiscoveryReward);
+    document.removeEventListener('spw:module-mounted', handleFeatureLearningToast);
+    document.removeEventListener('spw:settings-change', adoptGlobalMaterial);
+    cleanupBus();
+    materialObserver?.disconnect();
+    materialObserver = null;
+  };
+
+  if (document.querySelector('[data-promo-wonder-cycle]')) {
+    return cleanupEventApi;
+  }
+
+  const feed = await loadFeed();
+  const { dismissals, visible } = buildVisibleNotices(feed, new Date(), readDismissals(), window.location.pathname, {
+    intent: readVisitIntent(document),
+    contextTerms: readPageRelevanceTokens(document),
+    requireContextMatch: true,
+  });
+  if (!visible.length) {
+    return cleanupEventApi;
+  }
+
+  /* Speak from a resting seat: after the read, not over it. The loader gets
+     its cleanup now; the notice mounts later, or never if the reader leaves. */
+  const resting = new AbortController();
+  let stack = null;
+  let cleanupItems = [];
+  waitForRestingSeat(resting.signal).then((ok) => {
+    if (!ok || resting.signal.aborted) return;
+    stack = ensureStackRoot();
+    cleanupItems = mountNotices(visible, stack, dismissals);
+    syncDiscoveryChromeState('notice-resting-seat');
+  });
+
+  const cleanup = () => {
+    resting.abort();
+    for (const fn of cleanupItems) {
+      try {
+        fn();
+      } catch {
+        // Ignore cleanup failures.
+      }
+    }
+    removeEscapeListener();
+    removeEscapeListener = () => {};
+    cleanupEventApi();
+    stack?.remove();
+    document.querySelector(`[${MODAL_ATTR}]`)?.remove();
+    syncDiscoveryChromeState('module-cleanup');
+  };
+
+  syncDiscoveryChromeState('module-mounted');
+
+  // Reactive adoption of global material / matte-clear-contrast choice.
+  // When the design hub bench "apply matte clear globally" (or settings) updates
+  // the root dataset, open discovery notices / promos (like the collab modal in
+  // the reference screenshot) immediately switch to the clear matte surface + strong
+  // ink for legible text. Complements creation-time propagation.
   const sharedBus = await getSharedBus();
   cleanupBus = sharedBus?.on?.('settings:changed', adoptGlobalMaterial) || (() => {});
   document.addEventListener('spw:settings-change', adoptGlobalMaterial, { passive: true });
 
-  const mo = new MutationObserver((muts) => {
+  materialObserver = new MutationObserver((muts) => {
     for (const m of muts) {
       if (m.type === 'attributes' && (m.attributeName === 'data-spw-base-metamaterial' || m.attributeName === 'data-spw-high-contrast')) {
         adoptGlobalMaterial();
@@ -936,10 +1226,9 @@ export async function initSpwDiscoveryNotices(ctx = {}) {
       }
     }
   });
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-spw-base-metamaterial', 'data-spw-high-contrast'] });
-
-  ctx.addCleanup?.(() => {
-    mo.disconnect();
+  materialObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-spw-base-metamaterial', 'data-spw-high-contrast'],
   });
 
   // Expose for pages / other modules to surface learnability/reward or module credits using the same ephemeral architecture.

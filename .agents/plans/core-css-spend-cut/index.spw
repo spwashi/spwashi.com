@@ -1,0 +1,190 @@
+# Review 2026-11-12 — keep as the core-CSS delivery-schedule owner under the css-architecture-readability rail; core 1,728.4 of 1,740.8 KiB (npm run css:payload); the per-sheet share landed, and css:payload names eleven sheets whose module mounts after first paint; next is one candidate sheet probed per session; the website ceiling is a wonder.
+# Plan Index — core-css-spend-cut
+#
+# First paint ships structure. Wonder, grain, cinematic, and ornament arrive
+# after interactive so core CSS can shrink. A late restyle may only add
+# atmosphere — never hide, move, or resize what the visitor already read.
+
+#>plan_core_css_spend_cut_index
+#:index #!plan
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>core_css_spend_cut[align]{first_paint.atmosphere}(core_css)<lighter_arrival>
+
+operation = "align"
+fixity = "tending"
+
+intent: .{
+ owner = #core_css_spend_cut
+ kind = #!plan
+ bucket = #!css_layout_interaction
+ artifacts = { @plan }
+ goal = @style_core[first_paint]{ structure } & @flourish_pack[idle]{ atmosphere } ~> bundles{ preserved_layer_order & ~!(late_restyle_shift) }
+}[reg=facet]
+
+^"dimensions"{
+ practice = { observation, align, tending }
+ layer = #!pragmatics
+ phase = { align, tending }
+ memory = #!warm
+ bucket = #!css_layout_interaction
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = css_layer[geology] ~ delivery{ fetch_schedule } ~> first_paint[structure]{ @style_core }
+ concepts = { cascade_delivery, first_paint_structure, idle_flourish_envelope, late_restyle_ban, combinator_literature, soft_core_budget }
+ surfaces = { @style_core, @flourish_defaults, @flourish_pack, @runtime_inspect, @deferred_styles, @css_contracts, @css_instruction, @stylesheet_ecology }
+ fixity = #!tending
+}[reg=facet]
+
+^"delivery_algebra"{
+ split_schedule = @style_core[first_paint]{ structure } ~> { @deferred_styles; @flourish_pack }[idle]{ atmosphere }
+ layer_conservation = layers@style_core & layers@flourish_pack ~> ~!(unlayered_override)
+ late_restyle_guard = late_sheet[atmosphere]{ paint } & ~!(hide, move, resize)
+ kinship_syntax = selector[literate]{ { child_direct; sibling_next; has_kin } } ~> %measure{ core_kib }
+}[reg=facet]
+
+^"measurements"{
+ %core_bundle_kib {
+  kind = "objective"
+  source = "Review 2026-11-12 (npm run css:payload)"
+  value = 1728.4
+  unit = "KiB (of 1740.8 KiB soft ceiling)"
+ }
+ %post_paint_sheets {
+  kind = "objective"
+  source = "Review 2026-11-12 (npm run css:payload)"
+  value = 11
+  unit = "sheets whose module mounts after first paint"
+ }
+ %core_measured_2026_09_07 {
+  kind = "objective"
+  source = "plan_refinement (2026-09-07)"
+  value = 1602.3
+  unit = "KiB (under 1638 KiB soft line)"
+ }
+ %route_website_kib {
+  kind = "objective"
+  source = "plan_refinement (2026-09-07)"
+  value = 129.3
+  unit = "KiB"
+ }
+ %website_bundle_bytes {
+  kind = "objective"
+  source = "#wonder_core_css_spend_cut_website_ceiling"
+  value = 143360
+  unit = "bytes (140 KiB soft budget across 38 pages)"
+ }
+ %design_css_kib {
+  kind = "objective"
+  source = "#wonder_core_css_spend_cut_website_ceiling"
+  value = 75.4
+  unit = "KiB"
+ }
+ %design_experiments_css_kib {
+  kind = "objective"
+  source = "#wonder_core_css_spend_cut_website_ceiling"
+  value = 25.0
+  unit = "KiB"
+ }
+ %website_css_kib {
+  kind = "objective"
+  source = "#wonder_core_css_spend_cut_website_ceiling"
+  value = 31.9
+  unit = "KiB"
+ }
+}[reg=facet]
+
+^"plan_refinement"{
+ tone = mechanic ~> { payload_schedule; combinator_kinship } & ~!(showrunner)
+ accuracy = core@1728_4_kib & post_paint@11_sheets & first_paint_pe[exempt]{ property_interp, groove_tokens, handle_focus, has_kinship }
+ direction = { probe_one_sheet; sync_grid[keep]; page_anatomy[hold] ~> ?probe }
+ inspiration = literate_selectors ~ quiet_first_paint & ~!(content_shove)
+ alignment = { @css_architecture_readability, @css_instruction, @stylesheet_ecology, @public_entrance_runtime_payload, @semantic_classname_layers }
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = @css_architecture_readability
+ related_plans = { @css_architecture_readability, @public_entrance_runtime_payload, @semantic_classname_layers, #compositional_css_electrostatics, #data_attribute_css_token_refinement }
+ public_surface = #about_plans
+}[reg=facet]
+
+^"research_bridge"{
+ local_research = { @css_instruction, @stylesheet_ecology, @arrival_perceptibility, #progressive_css_module_scopes_2026_07 }
+ rule = #repo_local_audits & ~!(external_web)
+}[reg=facet]
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@style_core: ~"../../../public/css/style-core.css"
+@flourish_defaults: ~"../../../public/css/tokens/flourish-defaults.css"
+@flourish_pack: ~"../../../public/css/effects/flourish-pack.css"
+@runtime_inspect: ~"../../../public/css/components/runtime-inspect.css"
+@deferred_styles: ~"../../../public/js/kernel/deferred-styles.js"
+@css_contracts: ~"../../../scripts/ts/css-contracts.mts"
+@css_instruction: ~"../../../.spw/conventions/css-instruction.spw"
+@stylesheet_ecology: ~"../../../.spw/conventions/stylesheet-ecology.spw"
+@arrival_perceptibility: ~"../../../.spw/caches/arrival-perceptibility-2026-08.spw"
+@css_architecture_readability: ~"../css-architecture-readability/index.spw"
+@public_entrance_runtime_payload: ~"../archive/public-entrance-runtime-payload/PLAN.md"
+@semantic_classname_layers: ~"../archive/semantic-classname-layers/PLAN.md"
+@css_manifest: ~"../../../scripts/ts/css-manifest.mts"
+
+dispatch: .{
+ plan = @plan
+ style_core = @style_core
+ flourish_defaults = @flourish_defaults
+ flourish_pack = @flourish_pack
+ runtime_inspect = @runtime_inspect
+ deferred_styles = @deferred_styles
+ css_contracts = @css_contracts
+ css_instruction = @css_instruction
+ stylesheet_ecology = @stylesheet_ecology
+ arrival_perceptibility = @arrival_perceptibility
+ css_architecture_readability = @css_architecture_readability
+ public_entrance_runtime_payload = @public_entrance_runtime_payload
+ semantic_classname_layers = @semantic_classname_layers
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-core_css_spend_cut-001"
+ layer = "pragmatic"
+ expression = @style_core[structure] & @flourish_pack[atmosphere] ~> bundles{ canonical_layers & ~!(layout_shift) }
+ hypothesis = "Deferring atmosphere sheets to runtime owners or idle flourish reduces core.css KiB while preserving canonical @layer order without late layout shifts."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../public/css/style-core.css"
+ probe_ref = `npm run css:payload && npm run check:css`
+ falsification = "A spend-cut patch leaves core.css KiB unchanged, drops the canonical @layer statement in deferred sheets, or shifts read content on late restyle."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ layer_order = css_layer{ cascade_order } & ~!(spend_reorder)
+ bundle_layers = @flourish_pack & @deferred_styles ~> head_restate{ layers@style_core }
+ no_late_shift = late_atmosphere[paint_only] & ~!(hide, move, resize)
+}[reg=facet]
+
+^"validation"{
+ !run{ "npm run build:css" }
+ !run{ "npm run css:payload" }
+ !run{ "npm run check:css" }
+ !run{ "npm run check:local" }
+}[reg=facet]
+
+#>wonder_core_css_spend_cut_website_ceiling
+?["The website route bundle sits exactly at its 140 KiB soft budget: should it get a hard ceiling, stay soft, or should /design/ get a bundle of its own?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @css_manifest @plan
+  ~#hypothesis: "Most of the bundle is design: design.css is 75.4 KiB and design-experiments.css 25.0 KiB of the 143,360 B, against 31.9 KiB of website.css. Because ROUTE_SURFACE_ALIASES sends design and folios to website, /about/website/ downloads the design atlas. A design bundle would leave website near 43 KiB, and design.css could then carry the route owner marker that css-architecture-readability left off for budget."
+  ~#tension: "A hard ceiling turns the next design specimen into a cut elsewhere. A split means a reader moving between /design/ and /about/website/ downloads two sheets where one serves today, and 38 pages ride this bundle."
+  ~#expect: "design.css is the largest of the five sheets, more than twice website.css, and the five sum to just under 143,360 B"
+  ~#unblocks: "the website line under Remaining, and design.css's route marker"
+  ~#probe(run)
+  !probe{ "wc -c public/css/routes/surfaces/website.css public/css/routes/surfaces/design.css public/css/routes/surfaces/design-experiments.css public/css/routes/surfaces/review-surfaces.css public/css/effects/enhancements.css" }
+  $%[route.hardCeiling, route.softOnly, route.designBundle]
+  ~<"./PLAN.md">
+}

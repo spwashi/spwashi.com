@@ -29,6 +29,8 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
+import { collapseText as cleanText } from '/public/js/kernel/text-normalization.js';
+import { expressionTone, readElementTone } from '/public/js/semantic/expression-tone.js';
 
 const GESTURE_VOCABULARY = {
     tap:        'charge — begins accumulation on the target',
@@ -78,7 +80,7 @@ function getPageMeta() {
 }
 
 function getSections() {
-    return Array.from(document.querySelectorAll('.site-frame[id]')).map(el => ({
+    return Array.from(document.querySelectorAll('.spw-frame[id]')).map(el => ({
         id:          el.id,
         liminality:  el.dataset.spwLiminality ?? '',
         form:        el.dataset.spwForm ?? '',
@@ -111,10 +113,6 @@ function getDiscoverabilityProfile() {
     };
 }
 
-function cleanText(value = '') {
-    return String(value).replace(/\s+/g, ' ').trim();
-}
-
 function getPublisherSignals() {
     return Array.from(document.querySelectorAll([
         '[data-spw-audience]',
@@ -129,7 +127,7 @@ function getPublisherSignals() {
         disclosure: el.dataset.spwDisclosure || '',
         timing: el.dataset.spwComedicTiming || '',
         affordance: el.dataset.spwSpatialAffordance || '',
-        tone: el.dataset.spwInlineTone || el.dataset.spwTone || '',
+        tone: el.dataset.spwInlineTone || readElementTone(el),
         label: cleanText(el.dataset.spwLabel || el.getAttribute('aria-label') || el.textContent || '').slice(0, 160),
         section: el.closest('[id]')?.id || '',
     }));
@@ -139,7 +137,7 @@ function getPublisherProfile() {
     return {
         audience: document.body.dataset.spwAudience || '',
         disclosure: document.body.dataset.spwDisclosure || '',
-        tone: document.body.dataset.spwTone || '',
+        tone: expressionTone(document.body.dataset.spwSemanticExpression || ''),
         readingPosture: document.documentElement.dataset.spwExplorePosture || 'reading',
         popupPosture: document.documentElement.dataset.spwPopupPosture || document.documentElement.dataset.spwInteractionTuner || 'calm',
         paletteTrace: document.documentElement.dataset.spwPaletteTraceRecent || '',

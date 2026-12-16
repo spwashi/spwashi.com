@@ -7,8 +7,9 @@
 #:layer #!pragmatics
 
 @module: ~"../../public/js/kernel/route-utils.js"
-@gesture_contract: ~"../../public/js/runtime/gesture-contract.js"
-@navigation_locomotion: ~"../../public/js/runtime/navigation-locomotion.js"
+@route_flow: ~"../../public/js/kernel/route-flow.js"
+@gesture_contract: ~"../../public/js/runtime/interaction/gesture-contract.js"
+@navigation_locomotion: ~"../../public/js/runtime/navigation/navigation-locomotion.js"
 @cognitive_navigation: ~"./cognitive-navigation.spw"
 @page_model: ~"../surfaces/page-model.spw"
 
@@ -31,7 +32,9 @@ fixity = "tending"
 
 ^"transition_priming"{
   triggers: #[
-    `focusin on same-origin nav anchors (navigation-locomotion)`
+    `focusin on same-origin internal anchors (navigation-locomotion)`
+    `pointerdown on primary/touch internal anchors (navigation-locomotion)`
+    `fine-pointer pointerover dwell (~85ms, cancelled on pointerout) on internal anchors`
     `future: spell momentum and frame-navigator intent`
   ][reg=set]
   attrs: #[
@@ -43,6 +46,12 @@ fixity = "tending"
 }
 
 ^"prefetch_policy"{
-  default: "prefetch on intent (focusin), not on every hover"
-  respect: "Save-Data and prefers-reduced-data should gate prefetch in a future pass"
+  default: "prefetch on intent (focusin, pointerdown, or fine-pointer dwell), never on casual sweeps"
+  respect: "canPrefetchRoute() gates prefetch on Save-Data, slow-2g/2g, and prefers-reduced-data"
+}
+
+^"exit_pairing"{
+  source: @route_flow
+  claim: "Footer Next: label and href resolve as one paired contract (resolvePageNextExit) shared by build templates and runtime metadata so scripts-off HTML is honest and same-page section anchors (#pricing, #stored-data) stay valid."
+  header_nav: "renderSiteHeader canonicalizes internal nav_items hrefs through normalizeRouteHref so trailing-slash drift cannot enter rendered HTML."
 }

@@ -1,0 +1,319 @@
+# Copy Accessor, Voice, and Clustered Update (2026-09-04)
+#
+# operation: audit
+# Scripts hold numbers. This file holds judgments.
+# Contract: .spw/conventions/copy-accessor.spw
+
+#>copy_accessor_cluster_2026_09
+#:audit #!copy #!localization #!voice #!information-architecture
+#:operation #!audit
+#:fixity #!tending
+#:layer #!pragmatics
+
+@copy_accessor: ~"../conventions/copy-accessor.spw"
+@copy_localization: ~"../conventions/copy-localization.spw"
+@living_medium_copy: ~"../conventions/living-medium-copy.spw"
+@page_copy_audit: ~"../conventions/page-copy-audit.spw"
+@copy_flow: ~"../conventions/copy-flow.spw"
+@copy_hypermedia_key: ~"../caches/copy-hypermedia-key-2026-09.spw"
+@semantic_expression_consequence: ~"../conventions/semantic-expression-consequence.spw"
+@runner: ~"../../scripts/page-copy-audit.mjs"
+@plugin: ~"../../scripts/lib/page-copy-audits/accessor.mjs"
+
+operation = "audit"
+fixity = "tending"
+
+audit_run: .{
+  at = `2026-09-04`
+  command = `npm run audit:copy:accessor`
+  pages = 148
+  content_blocks = 52
+  copy_units = 23
+  unique = 23
+  with_expression = 2
+  triple = 16
+  nested = 7
+  short = 0
+  hook_ledes_unaddressed = 29
+  method = `extract data-spw-copy-unit hosts plus hook-lede gaps from rendered source routes; parse namespace.cluster.slot; join semantic-expression; cluster by prefix; flag voice seams offline`
+}[reg=facet]
+
+^"thesis"{
+  claim = `The site already has the 3-part localization tag. It does not yet use Spw as the multidimensional version of that tag. 23 copy-units, 2 with a Spw handle. Voice complaints on X are about density and missing first-use gloss, not about the dotted key.`
+  expected = `Collectible ledes carry both projections. Topic clusters list a working set so a curriculum/numericity issue can open math, software, and recipes copy together.`
+}[reg=facet]
+
+^"accessor"{
+  f1_flat_projection_exists {
+    severity = "info"
+    claim = `data-spw-copy-unit is already the i18n-style accessor: namespace.cluster.slot. 16 triples (about.hook.lede), 7 nested (home.promoWonderCycle.daily.promo, math.combinatorics.hero.lede, services.creator.seriesHome.lede). Nested dots are categories, not dimensions.`
+    evidence = `23 unique keys, 0 short/invalid ids, 11 namespaces. Namespaces track routes: home, about, curriculum, math, recipes, services, topics, knowledge, membership, now, design.`
+    next = `Keep the dotted tree. Do not add data-spw-copy-key or a second scheme.`
+  }
+  f2_spw_handle_is_rare {
+    severity = "medium"
+    claim = `The multidimensional handle is almost unused on collectibles. Only about.hook.lede → about[reading]{person} and recipes.soilCompanions.lede → culture[context]{substrate;threshold;response}<residue>.`
+    evidence = `with-expression=2 of 23. variety/expr audits count many expressions sitewide; they are not joined to copy-units. 11 hook/page ledes are flat-only.`
+    next = `When a later copy pass touches a collectible lede, add the expression on that host. Do not backfill 21 keys in one kitchen-sink.`
+  }
+}[reg=facet]
+
+^"voice"{
+  source = `X 2026-05-25 @grok on https://spwashi.com/ (2058778452581396958): unique cookbook/boonhonk voice; dense poetic style risks first-time visitors. Asks for a plain-English opener (who + what), first-use definitions, scannable subheads, one concrete outcome per entrance card.`
+  broader = `Public complaints that still apply as tests: sales-pitch ("in a world", "dynamic"), AI-sounding "it's like x, y, and z", confident tone read as rude.`
+  f3_opener_already_landed {
+    severity = "info"
+    claim = `Home and about already answer the plain opener. Home h1 is "I'm Spwashi." / tagline "I build software and make art." About hook wraps that sentence as a living term. Do not flatten the rooms-as-map lede.`
+    evidence = `home.hook.lede is the map of header rooms, not a second identity paragraph. services-description still restates the creator sentence.`
+  }
+  f4_first_use_gloss {
+    severity = "low"
+    claim = `Four first-use seams remain. They are local, not a sitewide jargon dump.`
+    evidence = #[
+      `about.hook.lede — "lattice" unglossed next to a living-term kernel`,
+      `math.combinatorics.lab.lede — "boonhonk counts beats" without a living term or pointer to about.boonhonk.lede`,
+      `recipes.soilCompanions.lede — "cauldron" as the inspectable-number destination, unwrapped`,
+      `/play/ hook-lede — "cauldron" on an unaddressed lens line`
+    ][reg=set]
+    next = `Pair those four with living terms or a same-block gloss. Do not gloss every operator word.`
+  }
+  f5_density {
+    severity = "low"
+    claim = `Two collectible ledes run long enough to fail the scannable-opener test. Serial comma lists are not AI cadence here — they name rooms.`
+    evidence = `curriculum.hook.lede 352c; recipes.soilCompanions.lede 359c. Threshold 320. No sales-pitch or it's-like-x-y-and-z hits in the census.`
+    next = `Split the neighbor-link sentence from the mechanism sentence on those two. Keep cookbook/magazine voice.`
+  }
+  refuse = `Do not rewrite public copy from this audit. Do not flatten magic to generic product copy. Confirm with a human before a voice pass.`
+}[reg=facet]
+
+^"clustered_update"{
+  claim = `A development cluster is a working set of copy-units plus the related_routes graph, not a runtime table.`
+  curriculum_numericity = .{
+    units = 9
+    hosts = #[`/curriculum/`, `/topics/math/`, `/topics/math/combinatorics/`, `/recipes/`][reg=set]
+    copy_units = #[`curriculum.hook.lede`, `curriculum.memory.lede`, `curriculum.memory.boundary`, `math.hook.lede`, `math.combinatorics.hero.lede`, `math.combinatorics.lab.lede`, `recipes.soilCompanions.lede`, `recipes.soilCompanions.payloadBoundaries`, `recipes.season.lede`][reg=set]
+    seed_gap = `/topics/software/ has no copy-unit. The software grammar surface is in the related_routes of curriculum and math but cannot be revised as a collectible.`
+  }[reg=facet]
+  person_magazine = .{
+    units = 7
+    hosts = #[`/`, `/about/`, `/now/`, `/membership/`][reg=set]
+  }[reg=facet]
+  services_offer = .{
+    units = 4
+    hosts = #[`/services/`, `/services/creator/`, `/services/ecosystem/`][reg=set]
+  }[reg=facet]
+  neighbor_graph = `related_routes already links these hosts. Home's neighbor copy-unit hosts: /about/ /now/ /membership/ /services/ /recipes/ /curriculum/. Curriculum's: /topics/math/ /recipes/. That is the IA a clustered issue should open.`
+  f6_software_gap {
+    severity = "medium"
+    claim = `The curriculum-numericity cluster is missing its software collectible. An issue that retunes buffer-trace / week-step / dose-trace cannot name the software hook in the same working set.`
+    next = `On a later copy pass, add topics.software.hook.lede (or software.hook.lede) on /topics/software/ — do not flatten that route's HTML to do it.`
+  }
+  f7_unaddressed_hooks {
+    severity = "info"
+    claim = `29 hook-ledes without copy-units are mostly lens-panel variants (membership read/join, town visitor/world, research decide) and experiment beds. They are not missing collectibles.`
+    next = `Address a lens variant only when it will be translated separately from the canonical lede.`
+  }
+}[reg=facet]
+
+audit_run_2026_09_29: .{
+  at = `2026-09-29`
+  command = `npm run audit:copy:accessor`
+  parser_fix = `scripts/lib/page-copy-audit.mjs start tags now read a quote-aware attribute run (?:[^>"']|"[^"]*"|'[^']*')* in place of [^>]*, for the copy-unit loop, the hook-lede loop, extractExpressionHosts, <main>, and <body>. A capsule such as (route)<part> inside an attribute value no longer ends the tag.`
+  before = .{
+    pages = 201
+    content_blocks = 256
+    copy_units = 91
+    with_expression = 35
+    triple = 66
+    nested = 25
+    hook_ledes_unaddressed = 1
+    flat_only = 42
+    dense_lede = 6
+    unglossed_lattice = 1
+  }[reg=facet]
+  after = .{
+    pages = 201
+    content_blocks = 256
+    copy_units = 92
+    with_expression = 76
+    triple = 67
+    nested = 25
+    hook_ledes_unaddressed = 0
+    flat_only = 5
+    dense_lede = 5
+    unglossed_lattice = 1
+  }[reg=facet]
+  regression = #[
+    `scripts/tests/page-copy-audit.test.mjs — "a capsule inside an attribute value does not end the start tag", a design.hook.lede-shaped fixture carrying design[worktable]{slots.kinds.contracts}(route)<part>`,
+    `scripts/tests/page-copy-audit.test.mjs — "a capsule in an earlier attribute does not hide the attribute being read", where a capsule-bearing attribute on <body>, <main> and <p> comes before the one being read; each of its three assertions fails on HEAD`
+  ][reg=set]
+  working_tree = `before and after were read mid-session, while this session's spellcraft and folios route edits were still landing. The parser fix is what moved them; the route edits added copy-units.`
+  recheck = .{
+    at = `2026-09-29, final tree of the session, before commit`
+    content_blocks = 264
+    copy_units = 101
+    with_expression = 85
+    triple = 76
+    nested = 25
+    hook_ledes_unaddressed = 0
+    flat_only = 5
+    dense_lede = 5
+    note = `The rise from 92 to 101 units is the new wander spells on /design/experiments/spellcraft/ and #where-scans-live on /design/folios/; each carries an expression, so the flat-only list is the same five as f9.`
+  }[reg=facet]
+}[reg=facet]
+
+^"review_2026_09_29"{
+  claim = `The 09-29 numbers are re-recorded, not shifted. The 35 of 91 reading was the parser, not the pages. A '>' inside a capsule cut the start tag short, readSpwAttr then found no closing quote, and the host read as flat. About 41 hosts were misread that way.`
+  f8_parser_truncation {
+    severity = "medium"
+    claim = `Most of the 42 flat-only flags were false. design.hook.lede, the design components/composition ledes, home.hook.lede, the about.perspective trio, the quest ledes, plans.hook.lede and folios.hook.lede all carry an expression with a capsule and now read as tagged.`
+    evidence = #[
+      `with-expression 35 → 76; flat-only 42 → 5`,
+      `about.hook.lede was the one "unaddressed hook-lede" on /about/: the truncated tag hid its copy-unit, so units 91 → 92 and hook-ledes-unaddressed 1 → 0`,
+      `services.entry.lede was a false dense-lede (357c counted the attribute tail " data-spw-copy-lens=..." as text); dense-lede 6 → 5`,
+      `home.hook.live and quest.hook.lede stay dense-lede and drop flat-only`
+    ][reg=set]
+    next = `Read earlier with_expression counts in this file (2 of 23 on 09-04) as possibly low for the same reason. Do not backfill a correction into them.`
+  }
+  f9_tagging_backlog {
+    severity = "low"
+    claim = `The true tagging backlog is 16 copy-units with no Spw handle on the same host. Five are hook ledes and carry the flat-only flag. The other eleven are notes, promos and boundaries the flag does not look at. This is the worklist for mindful Spw tagging: add one expression when a later pass already has the host open, in the page's own imagery, never as a batch.`
+    flat_only = #[
+      `wap.hook.lede — /about/domains/wap.mom/`,
+      `folios.release.lede — /design/folios/`,
+      `folios.release.second.lede — /design/folios/`,
+      `folios.panels.lede — /design/folios/`,
+      `design.runtime.atlas.lede — /design/runtime/`
+    ][reg=set]
+    unit_without_expression = #[
+      `home.promoWonderCycle.cycle.promo — / (article)`,
+      `home.promoWonderCycle.cycle.wonder — / (article)`,
+      `about.boonhonk.lede — /about/ (note)`,
+      `plans.now.note — /about/plans/ (note)`,
+      `plans.production.note — /about/plans/ (note)`,
+      `curriculum.memory.lede — /curriculum/`,
+      `curriculum.memory.boundary — /curriculum/ (note)`,
+      `recipes.soilCompanions.payloadBoundaries — /recipes/ (aside)`,
+      `recipes.season.lede — /recipes/ (note)`,
+      `knowledge.versioned-holdings.lede — /topics/knowledge-bases/`,
+      `math.combinatorics.hero.lede — /topics/math/combinatorics/`
+    ][reg=set]
+    gaps = `0 hook-ledes without a copy-unit remain in the census.`
+    refuse = `The handle names what the passage does in its room. Do not derive it from the dotted key, and do not tag all 16 in one sitting.`
+    question = `Which of these rooms wants its handle first? folios (three ledes on one page) is the densest seam.`
+  }
+  f10_refused_families_in_markup {
+    severity = "medium"
+    claim = `^voice_register.refuse forbids data-spw-voice and data-spw-tone, yet tracked HTML still carries 21 uses. This audit names them and does not edit those routes.`
+    tone = #[
+      `about/index.html:534 data-spw-tone="navigational"`,
+      `about/index.html:1681 data-spw-tone="analytical"`,
+      `about/index.html:1996 data-spw-tone="threshold"`,
+      `recipes/index.html:1861 data-spw-tone="publisher-minded generous precise"`
+    ][reg=set]
+    voice = #[
+      `blog/index.html ×14 — operator sigils; each value repeats its title (e.g. "act · fires once", "bind · join without collapse")`,
+      `topics/software/spw/index.html:509 data-spw-voice="field-guide"`,
+      `topics/software/spw/index.html:514 data-spw-voice="spellbook"`,
+      `topics/software/spw/index.html:519 data-spw-voice="workshop"`
+    ][reg=set]
+    readers = `spwTone still has JS readers and one writer: page-anatomy.js, page-universe.js, region-menu.js, semantic-crossrefs.js read it; component-semantics.js reads and writes it. A migration must move those reads too, or drop them, in the same pass. No spwVoice reader was found.`
+    next = `Tone values move to data-spw-copy-motifs; the blog voice duplicates of title can go; the three spw voice cards can become expression modes such as voice[spellbook]. Human-confirmed, hunk-staged, since about/, recipes/ and blog/ are shared ground.`
+  }
+}[reg=facet]
+
+^"review_2026_10_06"{
+  claim = `An identifier pass. Namespaces track routes again, a key is a place on 43 more hosts, the five flat-only hook ledes carry a handle, and three dense ledes are back under the measure.`
+  f11_namespace_tracks_route {
+    severity = "medium"
+    claim = `Six units on the play routes carried the quest namespace, so the audit clustered RPG Wednesday copy with the Spw agent guide. They move to play and rpg. Five more ids take the shape of their siblings.`
+    renamed = #[
+      `quest.play.perspective.{orientation,memory,making,table} → play.perspective.* — /play/`,
+      `quest.rpg.doodler.lede → rpg.doodler.lede — /play/rpg-wednesday/`,
+      `quest.rpg.hook.lede → rpg.hook.lede — /rpg/`,
+      `holidays.costuming.sheet → holidays.costuming.sheet.lede`,
+      `holidays.costuming.returning → holidays.costuming.returning.note (sibling: culture.returning.note)`,
+      `culture.card.anatomy → culture.card.lede`,
+      `folios.hook.doodler → folios.doodler.note (sibling: rpg.doodler.lede)`,
+      `knowledge.versioned-holdings.lede → knowledge.versionedHoldings.lede (the one hyphenated cluster; camelCase is the nested form the contract cites)`
+    ][reg=set]
+    kept = `math.combinatorics.hero.lede keeps hero, since the contract cites it by name; the five-part symphony ids stay a tree.`
+  }
+  f12_working_sets {
+    severity = "low"
+    claim = `Three working sets join the cluster table, so a change to a way, a table rhythm or a folio term opens every unit it retunes: ways-season, play-table, folio-practice. Unclustered units 55 → 31.`
+    seeds = `@copy_accessor#clustered_update`
+  }
+  f13_key_is_a_place {
+    severity = "low"
+    claim = `43 units sat on hosts with no id, so the key named a string and not a place (@copy_hypermedia_key#hk-001). Each now carries the id its siblings already use: the dotted key with hook dropped and dots as hyphens (quest.start.lede on #quest-start-lede). Lens panels under perspective stay unanchored, as lens variants.`
+    remaining = `24 perspective units without an id, by design.`
+  }
+  f14_voice {
+    severity = "low"
+    claim = `flat-only 5 → 0: wap.hook.lede, folios.release.lede, folios.release.second.lede, folios.panels.lede and design.runtime.atlas.lede each gain a handle read from the passage. dense-lede 3 → 0: quest.hook.lede hands its install walk to a new quest.install.note; ornaments.hook.lede and math.hook.lede lose a clause each.`
+    held = `spw.workbench.cost stays flagged unglossed:lattice. There the word is a command name in a timing report, not the concept.`
+    backlog = `Eleven units still carry no handle (f9 unit_without_expression); f10 tone and voice attributes still wait for a human-confirmed migration.`
+  }
+  f15_tone_in_expression {
+    severity = "medium"
+    claim = `f10 is closed. The creator chose Spw semantics for tone: English tokens in an expression carry valence as written. The 21 authored uses are gone and the runtime no longer reads or writes a tone attribute.`
+    moved = #[
+      `about #about-index, #attention-register, #about-reentry: the tone word is the mode of a new expression on the frame (index[navigational], attention[analytical], kernel[threshold])`,
+      `recipes #culture-register: culture[publisher]{generous.precise.gather}<scene>`,
+      `topics/software/spw voice cards: voice[field_guide], voice[spellbook], voice[workshop]`,
+      `blog operator sigils: 14 voice values that repeated the title are removed`
+    ][reg=set]
+    readers = `semantic/expression-tone.js reads the mode slot, led by any boonhonk charge, and falls back to data-spw-context. component-semantics.js stops writing data-spw-tone; page-anatomy.js, page-universe.js, region-menu.js and semantic-crossrefs.js read through it.`
+    kept = `data-spw-inline-tone is a page-anatomy stem with its own sheet and is not part of this.`
+  }
+}[reg=facet]
+
+^"review_2026_10_08"{
+  claim = `A granularity pass on the home page. A unit can hold units; the first fold, the three reason cards and fifteen frame ledes are keys and places, and every one of two or more sentences holds a unit per sentence. Units 123 → 186; 47 held, all reading the outer handle. The visible text is unchanged.`
+  f16_nested_units {
+    severity = "low"
+    claim = `The audit balances tags, so a unit inside a unit is seen. Held units inherit the outer expression; nest-off-tree and echo-expression guard the tree; flat-only is reported once, on the outermost unit.`
+    contract = `@copy_accessor nested_hosts, no_echo, sentence_floor, cite_by_place`
+  }
+  f17_reason_cards {
+    severity = "low"
+    claim = `The unkeyed #home-reason-why named in hk-001 is a key. The three reason articles carry home.reason.{why,readers,takeaway} on the ids they already had, beside their expressions, and each title and sentence is a unit inside.`
+  }
+  f18_held_handles {
+    severity = "low"
+    claim = `Three keyed hosts have no expression: home.hook.note, home.library.lede, home.record.lede. An expression's mode word sets tone and draws the help cursor, hover tint and kin glow, so their handles wait for a browser look.`
+  }
+  f19_working_sets {
+    severity = "low"
+    claim = `home.reason joins person-magazine, home.folios joins folio-practice, home.library joins play-table. The other frame ledes are the page's own wayfinding and stay unclustered.`
+  }
+  f20_design_pages {
+    severity = "low"
+    claim = `The same pass through /design/: the hub's hero, spokes note and eleven frame ledes, and the opening lede of seventeen design pages, are keys and places, with a unit per sentence. Units 186 → 281; design-surface 8 → 98. Experiment labs below /design/experiments/ keep their pages unkeyed until one becomes a route. Search lands a typed key on its sentence (unitHosts in the index).`
+  }
+  f21_design_handles_held {
+    severity = "low"
+    claim = `Fifteen of those page ledes have no expression: accessibility, affordance, cards, cards.render, density, experiments, interaction, logos, materials, palettes, runtime, slots, theme, theme.colors, website. Held for the same reason as f18: each would set a page's opening tone and draw hover and kin.`
+  }
+  f22_newly_visible {
+    severity = "low"
+    claim = `Keying the affordance lede surfaced unglossed:cauldron in its runtime sentence. The flag was always true; the lede was simply not counted. Left for a copy pass, per the contract's do_not rewrite_now.`
+  }
+}[reg=facet]
+
+^"decision"{
+  text = `Name the projection, measure it, stop. No localization runtime. No new data-spw-* family. No public copy rewrite in this pass.`
+  later = #[
+    `voice pass: four glosses + two dense ledes, human-confirmed`,
+    `software hook copy-unit so curriculum-numericity has a complete working set`,
+    `add expressions onto hook ledes as those ledes are touched`,
+    `consequence plugin + person-magazine join table — @copy_hypermedia_key#hk-003; do not rewrite public copy from this file`
+  ][reg=set]
+}[reg=facet]
+
+validation: #[
+  `npm run audit:copy:accessor`
+  `node --test scripts/tests/page-copy-audit.test.mjs`
+  `rg 'copy_accessor_cluster|audit:copy:accessor' .spw/audits/index.spw package.json`
+][reg=set]

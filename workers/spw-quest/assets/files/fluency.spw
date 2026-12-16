@@ -1,0 +1,19 @@
+#>deliberate_practice_arc
+#:study #!development #!music
+@calibration: ~"./calibration.spw"
+@levels: ~"./levels.spw"
+
+novice = .count(hands_apart)[54bpm]{fingering, downbeat}<notes>
+apprentice = ~connect(pedal)[72bpm]{left_shell ~> right_melody}<phrase>
+fluent = ^shape(rubato)[92bpm]{voicing, breath, release}<room>
+teacher = @listen(student)[calm]{wrist_tension, inner_voice}<transfer>
+
+^"sessions"{
+  >>[2026-11-28 08:15] isolate — looped bars 9 to 12 left-hand shells until thumb stayed soft
+  >>[2026-12-01 08:20] join — sang the alto line aloud while playing only bass and soprano
+}
+
+?["Does singing the inner voice remove the rush into bar 13?"]{
+  ~#expect: `breathing before the cadence steadies the left hand without a metronome`
+  !probe{ "record four bars cold tomorrow morning before warming up" }
+}

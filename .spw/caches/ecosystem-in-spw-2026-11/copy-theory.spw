@@ -1,0 +1,210 @@
+#>ecosystem_copy_theory
+#:audit #!copy #!voice #!theory #!owners
+
+expression = ^copy[theory]{principles, voices, owners}<reader>
+
+summary = #[
+  `The theory behind the copy is rich and mostly written down:
+    eighteen principles, each with an owner, gathered here as rules
+    that lead with their mark.`,
+  `Three of the eighteen have a sensor and two more are sensed in
+    part; the rest hold because someone reads them. The cheapest new
+    sensors are named beside the rules they would hold.`,
+  `The theory is spwashi.com's alone: its copy conventions name no
+    other host. Each host keeps its words in code (house style,
+    ladders, seeds), and only mutex.buzz writes its rule in Spw.`,
+  `The set's verbosity is restatement of apparatus, not of content
+    (@visit verbose_or_referential); the rule that answers it, say
+    once where it lives, is the one principle with no owner yet.`,
+][reg=set]
+
+contents = #[
+  ~"./copy-theory.spw#principles",
+  ~"./copy-theory.spw#voices",
+  ~"./copy-theory.spw#apparatus_and_content",
+  ~"./copy-theory.spw#held_or_written",
+][reg=set]
+
+^"principles"{
+  ~#note: "Each rule is an expression whose mark says its job (! a move to make, = a binding, . a default, ~ a potential, ? an open question), then its owner, how it is held, and why."
+  creator_first = .{
+    rule = !open[creator]{person}<work>
+    owner = `@copy_accessor voice_register opener_rule: "I'm Spwashi. I build software and make art."`
+    held = `written`
+    why = `The person comes before the place, so a visitor knows who is speaking before what is offered.`
+  }[reg=facet]
+  in_medias_res = .{
+    rule = !open[phenomenon]{material, ratio, tension}
+    owner = `@copy_accessor voice_register beet_stain_rule`
+    held = `written; a phrase sensor for host-stand meta-copy ("This page holds", "Use this hub when") would hold it`
+    why = `A sentence about the container steals the reader's first glance from the craft inside it.`
+  }[reg=facet]
+  gloss_once = .{
+    rule = !gloss[first_use]{living_term}
+    owner = `@copy_accessor gloss_rule; @living_copy`
+    held = `written`
+    why = `Coined words (boonhonk, cauldron, lattice) earn their density once defined where they first appear.`
+  }[reg=facet]
+  tone_in_expression = .{
+    rule = =tone[mode_slot]{expression}
+    owner = `@copy_accessor voice_register tone_in_expression`
+    held = `sensed in part: the accessor audit reads expressions; no data-spw-tone exists to drift`
+    why = `Tone written in the expression's words cannot disagree with a separate tone attribute.`
+  }[reg=facet]
+  states_not_identities = .{
+    rule = @reader[state]{wandering, work}
+    owner = `@copy_accessor audience_states`
+    held = `written`
+    why = `A reader may be academic, a client, both or neither on different days; copy answers the state they arrive in.`
+  }[reg=facet]
+  key_frozen_expression_tuned = .{
+    rule = =key[place]{namespace.cluster.slot}
+    owner = `@copy_accessor two_projections and authoring`
+    held = `sensed: audit:copy:accessor (412 units, 153 with an expression, nest-off-tree and echo-expression flags)`
+    why = `The dotted key stays still for translators while the expression moves with the voice.`
+  }[reg=facet]
+  cite_by_place = .{
+    rule = ~cite[route]{host_id}
+    owner = `@copy_accessor authoring cite_by_place; @hypermedia_key`
+    held = `sensed: spw:integrity reports a missing anchor when a cited host id goes`
+    why = `A citation to a place breaks loudly; a citation to a key in prose rots quietly.`
+  }[reg=facet]
+  clustered_update = .{
+    rule = !edit[cluster]{working_set}
+    owner = `@copy_accessor clustered_update`
+    held = `sensed in part: the accessor audit lists each cluster's units (70 units on 14 routes are unclustered)`
+    why = `A term retuned on one page and not its siblings is a contradiction the reader finds first.`
+  }[reg=facet]
+  keep_the_magic = .{
+    rule = =voice[cookbook, magazine]{kept}
+    owner = `@copy_accessor do_not flatten`
+    held = `written`
+    why = `Density complaints are answered with registers and glosses, never by deleting the voice that makes the site its own.`
+  }[reg=facet]
+  joins_justified = .{
+    rule = =join[justified]{comma, semicolon, tight_dot, path}
+    owner = `@joins thesis: tight dots are one identifier; comma is company; semicolon is order`
+    held = `written; contradicted by 323 of 976 route expressions (nesting.spw expressions)`
+    why = `A join is meaning: company, order and one name are different claims about the same words.`
+  }[reg=facet]
+  words_first_in_word_sets = .{
+    rule = !change[word_sets]{then_code}
+    owner = `@word_sets`
+    held = `written`
+    why = `A word's ontology is edited where it is documented, so code follows meaning rather than the reverse.`
+  }[reg=facet]
+  sincere_structure = .{
+    rule = =sentence[meant]{no_wink}
+    owner = `@room HOUSE_STYLE: "Every sentence is meant. The periodical does not wink."`
+    held = `written, on wap.mom only`
+    why = `The whimsy is the structure played straight; a wink would spend it.`
+  }[reg=facet]
+  tool_voice = .{
+    rule = =address[call]{name, parameters, error}
+    owner = `@quest_addresses header: a link is a call and a page is its result`
+    held = `sensed: each example address is called in spw.quest's tests (and fails at the edge today, @routes rp-001)`
+    why = `An agent following links reads them as tools; naming parameters for what they hold makes them usable.`
+  }[reg=facet]
+  said_gift_open_story = .{
+    rule = !say[gift]{what_it_does}
+    owner = `@lore_page: what a gift does is said; the story stays open`
+    held = `written`
+    why = `Saying the mechanism keeps the live game fair; leaving the story unknown keeps it worth watching.`
+  }[reg=facet]
+  concrete_words = .{
+    rule = =word[tactile]{viable_for_a_picture}
+    owner = `@texture_vocabulary header; attention.productions' NO line (no text in a picture); the marks theory's no lettering (@marks)`
+    held = `written`
+    why = `A word an image model can render is a word a reader can picture.`
+  }[reg=facet]
+  teach_once_fold_on_return = .{
+    rule = ~fold[return]{explanation}
+    owner = `@mutex_visit; factshift.center's taught-twice landmarks (@loops)`
+    held = `built on mutex.buzz; proposed for the set (@visit proposals p3)`
+    why = `A returning reader wants the thing first and the explanation on request.`
+  }[reg=facet]
+  no_restated_ending = .{
+    rule = =ending[earned]{no_restatement}
+    owner = `@smells outline_close`
+    held = `written`
+    why = `A conclusion that repeats the thesis is the commonest tell of copy written without a reader in mind.`
+  }[reg=facet]
+  say_once_where_it_lives = .{
+    rule = ~say[once]{owner} ~> point
+    owner = `none yet: named by the creator on 2026-11-28 ("verbose instead of referential"), measured in @visit`
+    held = `unowned`
+    why = `A fact said in two places drifts in one of them (findings ea-008); a reference cannot.`
+  }[reg=facet]
+}[reg=facet]
+
+^"voices"{
+  ~#note: "Where each host keeps its words, and in what form. A voice room in code is the right owner for words the code prints; what is missing is a line in the theory that names it."
+  spwashi_com = `Spw: fifteen copy conventions (@copy_accessor, @copy_ecology, @living_copy, @word_sets and kin). None names another host.`
+  wap_mom = `JavaScript: HOUSE_STYLE, questions, series, corrections in @room, edited in conversation and on stream.`
+  attention_productions = `JavaScript: LADDERS, NEAR, PHRASES, SHAPES in @attention_vocabulary.`
+  texture_website = `JavaScript: CLASSES with a draft science note per class in @texture_vocabulary.`
+  tealstripesvibes = `JavaScript: SEEDS, each with a mood, in @vibe.`
+  mutex_buzz = `Spw: @lock, nine statements, one mark per job; the only host whose rule is a .spw file.`
+  spw_quest = `JavaScript: the addresses, starters and examples (@quest_addresses and its siblings).`
+  autonomous_feedback = `JavaScript: kinds and labels in @feedback_model, shaped per site by each site's client file.`
+  smut_today = `JavaScript holding a Spw dialect: presets such as @mood{ warm } ~pause{ 2200ms } in @smut_spw, read by its own parser.`
+  factshift_center = `the app's repository, outside this tree.`
+}[reg=facet]
+
+^"apparatus_and_content"{
+  claim = `The verbosity the creator names is apparatus (prose about controls, the notation, other hosts and the site), not content (wap.mom's issues, smut.today's fiction, lore.land's story), whose length is the entertainment (@visit verbose_or_referential va-003).`
+  rule = `Apparatus is cut, folded on return, or turned into a reference; content moves to the host that owns it and is never flattened (keep_the_magic).`
+}[reg=facet]
+
+^"held_or_written"{
+  sensed = #[`key_frozen_expression_tuned (audit:copy:accessor)`, `cite_by_place (spw:integrity)`, `tool_voice (spw.quest tests)`][reg=set]
+  sensed_in_part = #[`tone_in_expression (the accessor audit reads expressions, not their tone)`, `clustered_update (the accessor audit lists clusters, not whether a pass touched all of one)`][reg=set]
+  cheapest_next = #[
+    `joins_justified: report route expressions whose body is three or more tight dots, for the creator's ruling (findings ea-003)`,
+    `in_medias_res: report host-stand openers ("This page holds", "Use this hub when", "Choose the surface") in ledes`,
+    `say_once_where_it_lives: report a number on a page that disagrees with its source, and a host page that does not quote its host's line`,
+  ][reg=set]
+}[reg=facet]
+
+#>wonder_theory_across_hosts
+?["Should the copy theory name each host's voice room, so the theory covers the set?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @copy_accessor @room @lock
+  ~#hypothesis: "One line per host in the theory, pointing at its room, lets a writer on any host find the house rules without the rules moving out of the code that prints them."
+  ~#expect: "No copy convention names another host today; each host's words live in its own source."
+  ~#probe(read)
+  !probe{ "Read @copy_ecology dimensions. Say whether a voices section belongs there or in copy-accessor." }
+  $%[theory.voices_in_copy_ecology, theory.voices_in_copy_accessor, theory.hosts_own_it]
+}
+
+# About this file.
+operation = "audit"
+fixity = "experimental"
+source = `Principles read from their owners on 2026-11-28; sensors from audit:copy:accessor, spw:integrity and spw.quest's tests.`
+
+# Handles: the theory's owners.
+@copy_accessor: ~"../../conventions/copy-accessor.spw"
+@copy_ecology: ~"../../conventions/copy-ecology.spw"
+@living_copy: ~"../../conventions/living-medium-copy.spw"
+@word_sets: ~"../../conventions/word-sets.spw"
+@joins: ~"../../language/dot-join.spw"
+@hypermedia_key: ~"../copy-hypermedia-key-2026-09.spw"
+@smells: ~"../ai-writing-smells-2026-09.spw"
+
+# Handles: the hosts' rooms.
+@room: ~"../../../workers/wap-mom/src/room.js"
+@attention_vocabulary: ~"../../../workers/attention-productions/src/vocabulary.js"
+@texture_vocabulary: ~"../../../workers/texture-website/src/vocabulary.js"
+@vibe: ~"../../../workers/tealstripesvibes/src/vibe.js"
+@lock: ~"../../../workers/mutex-buzz/src/lock.spw"
+@mutex_visit: ~"../../../workers/mutex-buzz/assets/visit-head.js"
+@quest_addresses: ~"../../../workers/spw-quest/src/addresses.js"
+@feedback_model: ~"../../../workers/autonomous-feedback/src/model.js"
+@smut_spw: ~"../../../workers/smut-today/src/spw.js"
+@lore_page: ~"../../../about/domains/lore.land/index.html"
+
+# Handles: sibling caches.
+@visit: ~"../visit-anatomy-2026-11.spw"
+@routes: ~"../routes-and-payloads-2026-11.spw"
+@loops: ~"../behavior-loops-2026-11.spw"
+@marks: ~"../set-marks-render-brief-2026-11.spw"

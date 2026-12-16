@@ -39,6 +39,54 @@
   );
 }
 
+/* ==========================================================================
+   Phase-Field Planes & Cauldron Spell Perceptual Bias
+   --------------------------------------------------------------------------
+   Semantic planes mapped to the thermodynamic / morphogenetic continuum:
+   - Ground Metric Plane (coordinate bounds, mass, invariant frame #>)
+   - Fluid Flux Plane (vector flow, transition potential ~)
+   - Plastic Morphogenetic Plane (adaptive matter, interaction commit @ !)
+   - Crystalline Lattice Plane (order parameter, discrete symmetry ^)
+   - Radiant Plasma Plane (entropy, probability density, wonder ?)
+   - Topological Membrane Plane (interfaces, semantic envelopes < >)
+   ========================================================================== */
+
+/* Cauldron Phase-Condensate Perceptual Tint on <html>: the element axis of
+   the cauldron-state bundle names the dominant plane of what is held. */
+html[data-spw-cauldron-state~="element:radiant"] {
+  --spw-spell-perceptual-tint: var(--op-probe-color, hsl(268 54% 44%));
+  --spw-regional-lighting-bias: 1.15;
+}
+html[data-spw-cauldron-state~="element:fluid"] {
+  --spw-spell-perceptual-tint: var(--op-ref-color, hsl(214 66% 40%));
+  --spw-regional-lighting-bias: 1.08;
+}
+html[data-spw-cauldron-state~="element:plastic"] {
+  --spw-spell-perceptual-tint: var(--op-action-color, hsl(176 74% 24%));
+  --spw-regional-lighting-bias: 1.12;
+}
+html[data-spw-cauldron-state~="element:lattice"] {
+  --spw-spell-perceptual-tint: var(--op-object-color, hsl(36 82% 38%));
+  --spw-regional-lighting-bias: 1.06;
+}
+html[data-spw-cauldron-state~="element:ground"] {
+  --spw-spell-perceptual-tint: var(--op-frame-color, hsl(180 74% 28%));
+  --spw-regional-lighting-bias: 1.04;
+}
+html[data-spw-cauldron-state~="element:membrane"] {
+  --spw-spell-perceptual-tint: var(--op-topic-color, hsl(168 62% 30%));
+  --spw-regional-lighting-bias: 1.10;
+}
+
+/* Regional Activation Atmosphere */
+:where(section[data-spw-region], [data-spw-kind="region"], .spw-frame):is(:focus-within, [data-state~="active"], [data-spw-active="true"]) {
+  background-image: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
+    color-mix(in srgb, var(--spw-spell-perceptual-tint, var(--active-op-color)) calc(9% * var(--spw-regional-lighting-bias, 1)), transparent) 0%,
+    transparent 72%
+  );
+}
+
 html[data-spw-color-tuner="soft"] {
   --palette-depth-strength: 0.72;
   --pigment-lighting-guard: 0.22;
@@ -51,19 +99,31 @@ html[data-spw-high-contrast="on"] {
 }
 
 /* Resonance-specific depth bias */
-html[data-spw-palette-resonance="craft"] {
+html:is([data-spw-palette-resonance="hand"], [data-spw-palette-resonance="craft"]) {
   --spw-palette-depth-mid: color-mix(in srgb, var(--spw-palette-probe-2) 52%, var(--spw-palette-probe-3) 48%);
   --spw-palette-depth-wash: color-mix(in srgb, var(--spw-palette-probe-2) 11%, transparent);
 }
 
-html[data-spw-palette-resonance="software"] {
+html:is([data-spw-palette-resonance="lattice"], [data-spw-palette-resonance="software"]) {
   --spw-palette-depth-glow: color-mix(in srgb, var(--spw-palette-probe-3) 22%, transparent);
   --spw-palette-depth-field: color-mix(in srgb, var(--spw-palette-probe-1) 10%, var(--surface-strong) 90%);
 }
 
-html[data-spw-palette-resonance="math"] {
+html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="math"]) {
   --spw-palette-depth-highlight: color-mix(in srgb, var(--spw-palette-probe-4) 20%, #fff 80%);
   --spw-palette-depth-shadow: color-mix(in srgb, var(--spw-palette-probe-3) 48%, #0d1218 52%);
+}
+
+html:is([data-spw-palette-resonance="ludic"], [data-spw-palette-resonance="play"]) {
+  --spw-palette-depth-mid: color-mix(in srgb, var(--spw-palette-probe-1) 50%, var(--spw-palette-probe-4) 50%);
+  --spw-palette-depth-wash: color-mix(in srgb, var(--spw-palette-probe-4) 14%, transparent);
+  --spw-palette-depth-glow: color-mix(in srgb, var(--spw-palette-probe-1) 24%, transparent);
+}
+
+html:is([data-spw-palette-resonance="studio"], [data-spw-palette-resonance="author"]) {
+  --spw-palette-depth-highlight: color-mix(in srgb, var(--spw-palette-probe-1) 28%, #fff 72%);
+  --spw-palette-depth-shadow: color-mix(in srgb, var(--spw-palette-probe-4) 42%, #141210 58%);
+  --spw-palette-depth-wash: color-mix(in srgb, var(--spw-palette-probe-1) 12%, transparent);
 }
 
 /* Theme pack atmospheric depth */
@@ -139,7 +199,7 @@ html[data-spw-theme-pack="glass-console"] {
 :where(.palette-probe-chip--depth-shadow, .palette-probe-chip--depth-highlight, .palette-probe-chip--depth-glow) {
   inline-size: 1.02rem;
   block-size: 1.02rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
 }
 
 :where(.palette-probe-swatches) {
@@ -214,7 +274,7 @@ html[data-spw-theme-pack="glass-console"] {
   gap: 0.18rem;
   padding: 0.1rem;
   border: 1px solid color-mix(in srgb, var(--spw-palette-probe-1) 14%, var(--spw-shell-line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(180deg, var(--spw-palette-depth-highlight), transparent 58%),
     color-mix(in srgb, var(--surface-strong) 88%, var(--spw-palette-depth-wash) 12%);
@@ -224,7 +284,7 @@ html[data-spw-theme-pack="glass-console"] {
 :where(.spw-shell-theme-utility .theme-pack-chip-btn) {
   inline-size: 1.22rem;
   block-size: 1.22rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     0 2px 5px color-mix(in srgb, var(--spw-palette-depth-shadow) 18%, transparent);
@@ -243,7 +303,7 @@ html[data-spw-theme-pack="glass-console"] {
   gap: 0.1rem;
   padding: 0.1rem 0.14rem;
   border: 1px solid color-mix(in srgb, var(--spw-palette-probe-1) 12%, var(--spw-shell-line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     radial-gradient(circle at 80% 12%, var(--spw-palette-depth-glow), transparent 58%),
     color-mix(in srgb, var(--surface-strong) 90%, var(--spw-palette-depth-wash) 10%);
@@ -253,7 +313,7 @@ html[data-spw-theme-pack="glass-console"] {
 :where(.spw-shell-resonance-utility .palette-probe-chip--shell) {
   inline-size: 0.68rem;
   block-size: 0.68rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 1px 3px color-mix(in srgb, var(--spw-palette-depth-shadow) 14%, transparent);
@@ -273,4 +333,164 @@ html[data-spw-theme-pack="glass-console"] {
 
 :where(.spw-shell-resonance-utility .palette-probe-chip--shell:nth-child(4)) {
   background: var(--spw-palette-probe-4, var(--op-probe-color, #6a3fb8));
+}
+
+/* ==========================================================================
+   Micro-World Scale Perspective & Adventurous Per-Surface Themes
+   --------------------------------------------------------------------------
+   Environmental lighting as if the reader is 1-2rem in scale inside an
+   architectural world. Adds micro-lighting tokens, atmospheric horizons,
+   rim highlights, and curated oklch theme signatures per route surface.
+   ========================================================================== */
+
+:root {
+  --spw-reader-scale-perspective: 1.5rem;
+  --spw-color-mix-base-surface: var(--surface, #ffffff);
+  --spw-color-mix-base-ink: var(--ink, #161c1d);
+  --spw-color-mix-base-line: var(--line, rgba(14, 18, 20, 0.14));
+  --spw-theme-chroma-guard: 1;
+
+  --spw-micro-world-lighting: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    color-mix(in oklab, var(--spw-palette-probe-1, var(--active-op-color, #008080)) calc(14% * var(--spw-theme-chroma-guard, 1)), transparent),
+    transparent 70%
+  );
+  --spw-horizon-caustics: linear-gradient(
+    180deg,
+    transparent 85%,
+    color-mix(in oklab, var(--spw-palette-probe-2, var(--op-object-color, #c2872b)) calc(8% * var(--spw-theme-chroma-guard, 1)), transparent)
+  );
+  --spw-monolith-rim-light: inset 0 1px 0 color-mix(in oklab, #fff 42%, transparent);
+}
+
+html[data-spw-color-mode="dark"] {
+  --spw-color-mix-base-surface: var(--surface-matte, #101618);
+  --spw-color-mix-base-ink: var(--ink, #eef4f6);
+  --spw-color-mix-base-line: var(--line-strong, rgba(255, 255, 255, 0.18));
+  --spw-theme-chroma-guard: 1.18;
+  --spw-monolith-rim-light: inset 0 1px 0 color-mix(in oklab, #fff 18%, transparent);
+}
+
+/* Micro-world atmospheric lighting layer.
+
+   Gated on the attribute that was stamped to request it. Previously this hung
+   off bare `body::before`, so the layer painted on all 594 routes while
+   `data-spw-micro-world` — the opt-in — selected nothing at all: the attribute
+   was inert and the effect it named was unconditional. Both halves of that are
+   fixed by the selector, and a route now gets this atmosphere because it asked. */
+body[data-spw-micro-world="true"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--spw-micro-world-lighting), var(--spw-horizon-caustics);
+  opacity: 0.85;
+  transition: opacity 300ms ease;
+}
+
+/* Monolith rim highlights for frames and cards from 1-2rem perspective */
+:where(.spw-frame, .frame-card, .software-card, .topic-photo-card, .media-card, .specimen-index-card) {
+  box-shadow:
+    var(--spw-monolith-rim-light),
+    var(--material-local-shadow, var(--shadow-base, 0 4px 12px rgba(0, 0, 0, 0.06))),
+    0 0 1px color-mix(in oklab, var(--active-op-color, #008080) 18%, transparent);
+}
+
+/* Horizon Variants */
+:where([data-spw-horizon="monolith"], body[data-spw-horizon="monolith"] .spw-frame) {
+  --spw-monolith-rim-light: inset 0 1.5px 0 color-mix(in oklab, #fff 52%, transparent);
+  box-shadow:
+    var(--spw-monolith-rim-light),
+    0 12px 32px color-mix(in oklab, var(--active-op-color, #008080) 12%, transparent);
+}
+
+:where([data-spw-horizon="caustics"], body[data-spw-horizon="caustics"] .spw-frame) {
+  --spw-monolith-rim-light: inset 0 1px 0 color-mix(in oklab, var(--spw-palette-probe-1, #008080) 36%, transparent);
+  box-shadow:
+    var(--spw-monolith-rim-light),
+    0 8px 24px color-mix(in oklab, var(--spw-palette-probe-2, #c2872b) 10%, transparent);
+}
+
+/* Adventurous Surface Themes (Harmonized with route topics and media) */
+
+/* Software Surface: Ocean Teal, Cyber Cyan, & Amber Horizon */
+:where(body[data-spw-surface="software"]) {
+  --active-op-color: oklch(0.52 0.15 195);
+  --spw-palette-probe-1: oklch(0.52 0.15 195);
+  --spw-palette-probe-2: oklch(0.76 0.16 75);
+  --spw-palette-probe-3: oklch(0.58 0.18 210);
+  --spw-palette-probe-4: oklch(0.68 0.20 145);
+}
+
+/* Topics Directory Surface: Emerald Forest & Amethyst Probe */
+:where(body[data-spw-surface="topics"], body[data-spw-route-family~="curriculum"]) {
+  --active-op-color: oklch(0.52 0.16 160);
+  --spw-palette-probe-1: oklch(0.52 0.16 160);
+  --spw-palette-probe-2: oklch(0.78 0.15 85);
+  --spw-palette-probe-3: oklch(0.56 0.18 290);
+  --spw-palette-probe-4: oklch(0.60 0.17 230);
+}
+
+/* Craft Surface: Terracotta, Copper, & Unbleached Linen Glow */
+:where(body[data-spw-surface="craft"], body[data-spw-route-family~="craft"]) {
+  --active-op-color: oklch(0.54 0.15 45);
+  --spw-palette-probe-1: oklch(0.54 0.15 45);
+  --spw-palette-probe-2: oklch(0.72 0.14 65);
+  --spw-palette-probe-3: oklch(0.48 0.12 25);
+  --spw-palette-probe-4: oklch(0.65 0.13 80);
+}
+
+/* Math Surface: Prismatic Spectral Violet & Gold Lattice */
+:where(body[data-spw-surface="math"], body[data-spw-route-family~="math"]) {
+  --active-op-color: oklch(0.48 0.22 300);
+  --spw-palette-probe-1: oklch(0.48 0.22 300);
+  --spw-palette-probe-2: oklch(0.82 0.18 85);
+  --spw-palette-probe-3: oklch(0.58 0.19 250);
+  --spw-palette-probe-4: oklch(0.66 0.21 340);
+}
+
+/* Services Surface: Architectural Indigo & Brass Trim */
+:where(body[data-spw-surface="services"], body[data-spw-route-family~="services"]) {
+  --active-op-color: oklch(0.42 0.16 265);
+  --spw-palette-probe-1: oklch(0.42 0.16 265);
+  --spw-palette-probe-2: oklch(0.74 0.17 80);
+  --spw-palette-probe-3: oklch(0.50 0.15 200);
+  --spw-palette-probe-4: oklch(0.62 0.16 130);
+}
+
+/* About Surface: Cedar Studio Warmth & Paper Crease Matte */
+:where(body[data-spw-surface="about"], body[data-spw-route-family~="editorial"]) {
+  --active-op-color: oklch(0.46 0.12 50);
+  --spw-palette-probe-1: oklch(0.46 0.12 50);
+  --spw-palette-probe-2: oklch(0.80 0.11 80);
+  --spw-palette-probe-3: oklch(0.42 0.10 210);
+  --spw-palette-probe-4: oklch(0.58 0.14 170);
+}
+
+/* Play Surface: Bioluminescent Magenta & Neon Sea-Green */
+:where(body[data-spw-surface="play"], body[data-spw-route-family~="demos"]) {
+  --active-op-color: oklch(0.56 0.24 330);
+  --spw-palette-probe-1: oklch(0.56 0.24 330);
+  --spw-palette-probe-2: oklch(0.62 0.19 180);
+  --spw-palette-probe-3: oklch(0.52 0.22 280);
+  --spw-palette-probe-4: oklch(0.78 0.20 90);
+}
+
+/* Now Surface: Solar Gold & Twilight Blue Current */
+:where(body[data-spw-surface="now"]) {
+  --active-op-color: oklch(0.76 0.19 80);
+  --spw-palette-probe-1: oklch(0.76 0.19 80);
+  --spw-palette-probe-2: oklch(0.38 0.15 250);
+  --spw-palette-probe-3: oklch(0.58 0.17 190);
+  --spw-palette-probe-4: oklch(0.68 0.18 35);
+}
+
+/* Design Surface: Spectral Prism & Mint Glass */
+:where(body[data-spw-surface="design"], body[data-spw-route-family~="lab"]) {
+  --active-op-color: oklch(0.55 0.17 175);
+  --spw-palette-probe-1: oklch(0.55 0.17 175);
+  --spw-palette-probe-2: oklch(0.72 0.18 60);
+  --spw-palette-probe-3: oklch(0.50 0.20 270);
+  --spw-palette-probe-4: oklch(0.64 0.22 320);
 }

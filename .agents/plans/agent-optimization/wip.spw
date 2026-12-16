@@ -1,0 +1,43 @@
+# Review 2026-12-06 — A1–A3 landed (AGENTS.md 2708/3200w, site.spw 0 archive refs, nearBudget heaviest-section hint); A4 remains gated on a browser look.
+# wip — agent-optimization
+#
+#>plan_agent_optimization_wip
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@agents_gate: ~"../../../AGENTS.md"
+@agent_contracts: ~"../../../scripts/check-agent-contracts.mjs"
+@site_spw: ~"../../../.spw/site.spw"
+@prompt_utils: ~"../../../public/js/interface/prompt-utils.js"
+
+operation = "cache"
+fixity = "tending"
+
+^"stream"{
+ >>[2026-10-12 10:59] verify — AGENTS.md is still 3179 words against 3200, and its Build pipeline section is about 540 of them. The archived-plan line removal the Status waits on already landed in 2d9925d2, so the cut now waits only on the creator's review; check:agents prints spend by default, and --spend is a no-op alias. site.spw is 423 lines with 175 @ refs, 21 into .agents/plans/ and now 12 of those into archive/, not the 4 the wave H note counts.
+ >>[2026-11-06 12:05] verify — Status read against the tree. AGENTS.md is 3179/3200, untouched since 2d9925d2; Build pipeline (540 words) is its heaviest section, then Validation 506 and Open first 469, and it holds none of the required phrases. 52 live PLAN.md, 186 archived. site.spw: 430 lines, 179 @name: declarations, 23 into .agents/plans/, 12 into archive/, every one of the 12 used by a facet. The failure ledger's "Claude 9ba112ec" was never a commit here or in the workbench; the revert it means is 239bca44. site.spw:232 has moved; the facet is translations.ecologies. PLAN.md now names slices A1–A4.
+ >>[2026-11-06 12:10] verify — HYPERMEDIA's last open item narrowed to one file: public/js/interface/prompt-utils.js holds the only five .site-frame lookups left in public/js, no tracked page carries the class, 147 pages carry data-spw-promptability, and audit:module-selectors lists no legacy .site-frame in the catalog. Recorded as A4; its gate is a browser look, since the swap wakes code that has matched nothing.
+ >>[2026-11-06 12:14] probe — wonder_plan_wip_hot: 19 of 54 live wip.spw held one stream line at this review's first count and 13 at its second, as today's reviewers tended theirs; five of those 13 are this review's folders, which this pass tends. The expect held: the one-line wips are the ones no session has opened since 44b5d837 made them.
+ >>[2026-11-06 12:16] probe — wonder_plan_two_doors: fs-walk.ts:30 names .spw and .agents as AUTHORED_DOT_DIRS; doctor.ts:73 still lists .agents in DEFAULT_DOCTOR_SCAN_EXCLUSIONS. The expect held. Census and lattice can enter a plan; doctor cannot.
+ >>[2026-11-06 12:18] probe — wonder_plan_corpus_exclusion: the same fs-walk.ts line, from workbench a4e548d3 (2026-10-12, inside the pinned 850077ab), whose message records the creator calling the .agents skip a mistake. Answered corpus.agents in index.spw.
+ >>[2026-12-06 16:40] align — Landed A1, A2, A3. AGENTS.md dropped 3072 → 2708/3200w (239 → 214L) by moving ## Build pipeline into .agents/README.md (603w, 79/200L) and adding scholarly .spw authoring routing; .agents/skills/_shared/site-workflow.md shrank 838 → 267w (95 → 23L) by citing .spw/ contracts; .agents/MEMORY.md pruned stale 2026-09-07 line (863 → 821/1200w). .spw/site.spw dropped all 12 archive plan @ refs (434 → 414L, 0 archive refs) and .spw/conventions/agent-ecology.spw wired @scholarly_utilization + @workbench_reader. scripts/check-agent-contracts.mjs nearBudget() now names heaviest ## section (verified in scripts/tests/check-output.test.mjs, 4/4 pass).
+ >>[2026-12-06 17:14] align — Tooling consolidation sweep landed: root positive SITE_ENTRIES allow-list + split-css.js removal (752679714), 3 unreferenced one-off scripts pruned (a6695ea8b), component-snapshots.mjs split into scripts/lib/snapshots/ (02895aeb9), generate-design-catalog.mjs split into scripts/lib/catalog/ dropping 441L dead renderIndexHtml (0e2d1a86b), template.mjs split into scripts/lib/template/ + Vite watch (d82699d7e), and visual capture G1.1 + G1.3 + screenshot-semantics slice 1 (4de97e455).
+}
+
+^"open"{
+ wip_hot = ~"./index.spw#wonder_plan_wip_hot"
+ two_doors = ~"./index.spw#wonder_plan_two_doors"
+ last_retired_noun = "A4: wake prompt-utils' frame lookups as .spw-frame, or delete them. A browser look at one promptable route decides."
+}
+
+^"cache"{
+ ~#status: "tending"
+ ~#next_commit: "![agents] Move Build pipeline to README, thin site.spw archive refs, report heaviest near-budget section"
+ ~#files_hot: "public/js/interface/prompt-utils.js"
+ ~#gate: "A4 waits on a browser look at one promptable route"
+ ~#last_stream: "2026-12-06"
+}

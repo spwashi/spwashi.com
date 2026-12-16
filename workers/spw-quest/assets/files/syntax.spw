@@ -1,0 +1,13 @@
+#>syntax_stage
+#:showcase #!syntax
+@company: ~"./headings.spw#headings"
+
+company = {student, classmate, later}
+order = path{~read; *note; ?ask}
+reach = home ~> topics
+chain = draft -> page
+regard = student@indexing
+subject = &indexing{student, classmate}
+nest = shelf{chip{ring, pill}, card{lifted}}
+line = home[hook]{software.art}(atlas)<record>
+turned = home[live]{software.art}(atlas)<record>

@@ -149,6 +149,34 @@
 :where(.pretext-flow-scaffold > span) {
   white-space: nowrap;
 }
+
+:where(.pretext-line-text .pretext-expr-token) {
+  font: inherit;
+}
+
+:where(.pretext-line-text .pretext-expr-token[data-spw-expr-token="operator"],
+  .pretext-line-text .pretext-expr-token[data-spw-expr-token="boundary"]) {
+  color: color-mix(in srgb, var(--spw-operator-color, var(--op-frame-color, currentColor)) 82%, currentColor);
+}
+
+:where(.pretext-brace-fit) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  min-width: 0;
+  margin: 0.6rem 0 0.25rem;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+}
+
+:where(.pretext-brace-fit__open, .pretext-brace-fit__close) {
+  flex: 0 0 auto;
+  opacity: 0.55;
+}
+
+:where(.pretext-brace-fit #pretext-brace-expression) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 }
 
 /* /public/css/systems/pretext-physics.css */
@@ -617,20 +645,20 @@
    Useful when pretext lives inside richer semantic frames.
    ========================================================================== */
 
-:where(.site-frame[data-spw-role="probe"] [data-spw-flow="pretext"]) {
+:where(.spw-frame[data-spw-role="probe"] [data-spw-flow="pretext"]) {
   --pretext-rail-color: color-mix(in srgb, var(--op-probe-color, #4a2180) 26%, transparent);
   --pretext-edge-color: color-mix(in srgb, var(--op-probe-color, #4a2180) 72%, var(--ink-soft, rgba(14,18,20,0.68)));
 }
 
-:where(.site-frame[data-spw-role="reference"] [data-spw-flow="pretext"]) {
+:where(.spw-frame[data-spw-role="reference"] [data-spw-flow="pretext"]) {
   --pretext-rail-color: color-mix(in srgb, var(--op-ref-color, #1d57a3) 20%, transparent);
 }
 
-:where(.site-frame[data-spw-role="schema"] [data-spw-flow="pretext"]) {
+:where(.spw-frame[data-spw-role="schema"] [data-spw-flow="pretext"]) {
   --pretext-rail-color: color-mix(in srgb, var(--op-binding-color, #8f401f) 20%, transparent);
 }
 
-:where(.site-frame[data-spw-role="surface"] [data-spw-flow="pretext"]) {
+:where(.spw-frame[data-spw-role="surface"] [data-spw-flow="pretext"]) {
   --pretext-rail-color: color-mix(in srgb, var(--op-surface-color, #178282) 22%, transparent);
 }
 
@@ -805,7 +833,7 @@
   align-items: center;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft, var(--line-quiet, rgba(14, 18, 20, 0.1)));
 }
 
 :where(.inspect-label) {

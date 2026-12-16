@@ -8,6 +8,7 @@
 #>metaphor_primitive_research_branching_2026_07
 #:audit #!metaphor #!research #!navigation #!interaction #!rendering
 #:operation #!audit
+#:fixity #!tending
 #:layer #!pragmatics
 
 @metaphor_dimensional_lexicon: ~"../conventions/metaphor-dimensional-lexicon.spw"
@@ -82,7 +83,7 @@ audit_run: .{
     modules: #[
       .{ id = `shell-disclosure` ; register = `field` ; carriers = #[`stacked-field`, `pointer-field`, `cycle-resonance`, `explore-posture field`][reg=set] ; guild = `orientation/canopy` }[reg=facet],
       .{ id = `navigation-locomotion` ; register = `technical + spell` ; carriers = #[`data-spw-navigation-locomotion`, `data-spw-spell-momentum`, `#>section.*`][reg=set] ; note = `travel coordinate — avoid ecology nouns here` }[reg=facet],
-      .{ id = `frame-navigator` ; register = `technical` ; carriers = #[`data-spw-nav-state`, keyboard spells`][reg=set] ; gap = `JetBrains metaphor in comments only — no field/ecology contract` }[reg=facet],
+      .{ id = `frame-navigator` ; register = `technical` ; carriers = #[`data-spw-nav-state`, `keyboard spells`][reg=set] ; gap = `JetBrains metaphor in comments only — no field/ecology contract` }[reg=facet],
       .{ id = `attention/section-handle` ; register = `field` ; carriers = #[`--field-balance`, `data-spw-resonance-probe echo`, `data-spw-cauldron-resonance`][reg=set] ; guild = `orientation + symbiosis` }[reg=facet]
     ][reg=set]
     css = #[`shell/chrome/*`, `chrome.css`, `section-context.css`, `floating-chrome.css`][reg=set]
@@ -248,7 +249,7 @@ audit_run: .{
   cluster_d_cognition_cost_surface: .{
     question = `Can mount_when and cost_class appear in design/runtime map without new modules?`
     hypothesis = `module-catalog describes already carry cognition+ecology; state-inspector can project elaboration_stage + guild`
-    surfaces = #[`/design/runtime/`, `state-inspector`, `module-catalog-enhancement.js`][reg=set]
+    surfaces = #[`/design/runtime/`, `state-inspector`, `catalog/enhancement.js`][reg=set]
     disciplines = #[`cognitive_science.working_memory_load`][reg=set]
     validation = `rg 'MOUNT_WHEN|elaboration_stage|cost_class' public/js/runtime design/runtime`
     stop_rule = `Do not add visitor-facing "working set" prose on curriculum routes`
@@ -268,7 +269,7 @@ audit_run: .{
     hypothesis = `loading-ecology rhythm dimension + load-symphony movements are enough to prime musician register — no new runtime`
     surfaces = #[`design/experiments/load-symphony/`, `play/`, `hypermedia-2d film_scene_composition`][reg=set]
     disciplines = #[`acoustics_rhythm`][reg=set]
-    validation = `rg 'rhythm|twinkle|load-symphony' public/js/runtime/loading-ecology.js design/experiments`
+    validation = `rg 'rhythm|twinkle|load-symphony' public/js/runtime/arrival/loading-ecology.js design/experiments`
     stop_rule = `Prime .spw cache only — no new npm deps or audio engine`
   }[reg=facet]
 
@@ -337,7 +338,7 @@ audit_run: .{
   validation: #[
     `rg 'cluster_|primitive_matrix|discipline_branches' .spw/audits/metaphor-primitive-research-branching-2026-07.spw`,
     `rg 'data-spw-register' --glob '**/index.html'`,
-    `rg 'attention-field|loading-ecology|charge-field' public/js/runtime/module-catalog-enhancement.js`
+    `rg 'attention-field|loading-ecology|charge-field' public/js/runtime/catalog/enhancement.js`
   ][reg=set]
 }
 

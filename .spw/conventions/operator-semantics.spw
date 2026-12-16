@@ -1,6 +1,11 @@
+# Operator Semantics — bridging original intent, workbench canon, and site-specific interpretation through the physics and symmetry of the language
 #>operator_semantics_refined
 #:convention #!operators
 #:layer #!pragmatics
+#:operation #!align
+#:fixity #!tending
+
+workbench_relation = "extension: positional grammar, voices and the original-set lineage, read beside the workbench names; @ is perspective in both layers"
 
 ^"lineage"{
   ~#note: "Spw operators are rooted in an original set with deep meanings. This document bridges original intent, workbench canon, and site-specific interpretation through the physics and symmetry of the language."
@@ -43,6 +48,7 @@
     "?": "Wonder speech. A wonder control should open a reversible lens, filter, or inquiry path without forcing commitment."
     "!": "Action speech. An action should announce a visible move, reset, or rule with observable consequence."
     note: "Wonder and action should not feel interchangeable even when both are rendered as compact chips."
+    ~#now(landed 2026-09-19): "sigil-annotation.js applyOperatorMetadata writes data-spw-operator-family, -speech, -reversibility, and data-spw-transformation on every operator control the operators module reaches; attention-states.css reads reversibility. The markup half is gated: scripts/audit-operator-controls.mjs fails check:local when a label's sigil and its authored data-spw-operator disagree or when a sigil-led control authors none."
   }
 
   physics_interpretation: "The original meanings define not what operators do in isolation, but what they do when composed, sequenced, and brought into relationship through interaction."
@@ -51,9 +57,9 @@
     ~#note: "The .spw-notation sigil layer, per workbench canon. These are structural sigils used to write .spw files, distinct from the semantic operator set above; the two layers overlap only on & and @."
     "$": "substrate — introspection; the ground a form stands on"
     "&": "subject — confluence / bound reference (consistent with the operator-set sense above)"
-    "@": "ref — reference/address in notation, as in @name: ~\"path\""
+    "@": "perspective — an operation of perspective regarding its operand (the creator, 2026-10-27); in notation, @name: ~\"path\" declares a named vantage, and @name reads its operand from it"
     "_": "label / escape — a name or literal held out of interpretation"
-    overlap_resolution: "& is stable across both layers (subject in each). @ is the one open decision: in the sigil layer @ is ref/address; in the semantic-operator set @ is 'perspective'. Keep @ layered (notation sigil vs semantic operator) or unify it — resolve this before treating @ as drift to fix. The embedded operator set in shared.js OPERATOR_GEOMETRY and the operator atlas still ships the 'perspective' reading."
+    overlap_resolution: "& is stable across both layers (subject in each). @ was the one open decision, and the creator settled it on 2026-10-27: @ is an operation of perspective regarding its operand, in both layers. A notation handle reads as the vantage its name gives. Earlier wording: @ was ref/address in the sigil layer and perspective in the semantic-operator set."
   }
 }
 
@@ -61,6 +67,7 @@
   ~#context: "When the runtime 'spell' concept was introduced (grounded interaction serialization, checkpoints, replayable navigation units), some surface-level modeling treated operators primarily as hue sources rather than as positional sigils and force markers in a metacognitive physics of composition and liminality. This created a mild semantic drift between the technical 'spell' (site-owned serialization) and the deeper Spw intention of spells as practitioner-owned learned reflexes."
   correction_direction: "Operators (sigils) are best understood as markers of position, argument structure, and phase (liminality). Composition via braces and sequences is the primary site of meaning. Surface color should route through semantic accent families except where the operator itself is the semantic payload (e.g., explicit per-operator rails or emphasis tiers)."
   implication_for_learning_science: "This separation supports clearer mental models: learners can distinguish 'the force I am working with' (operator + brace + liminality) from 'the current tonal temperature of this surface' (semantic accent). It reduces inappropriate generalization from one mnemonic or prompt to an entire domain."
+  replayable_outcome_rule: "Spells and operator chips represent lightweight replayable outcomes (restoring checkpoints, navigating perspectives, resuming sets) rather than speculative tokens to be hoarded. The value of a spell is its reproducible effect on the browser session."
   related: ["site-semantics.spw#composition-spellcasting", "cognitive-surface.spw#practitioner_artist_model", "attention-field.spw"]
 }
 
@@ -69,8 +76,8 @@
 
   runtime_surface: [
     "public/js/kernel/shared.js OPERATOR_GEOMETRY",
-    "public/js/runtime/spells.js data-spw-operator-left-role/right-role/flow/geometry/charge-role",
-    "public/js/runtime/experiential.js data-spw-deep-link + data-spw-semantic-expression on link trails",
+    "public/js/runtime/memory/spells.js data-spw-operator-left-role/right-role/flow/geometry/charge-role",
+    "public/js/runtime/experiential/experiential.js data-spw-deep-link + data-spw-semantic-expression on link trails",
     "public/js/interface/composition.js data-spw-deep-link on cauldron fragments",
     "public/css/handles/operators.css + public/css/shell/chrome.css as low-specificity projections"
   ]
@@ -143,10 +150,18 @@
       role: "residue"
       definition: "Operator after the named unit. Marks what the structure leaves behind after contact — commitment spent, lift completed, ground recovered."
       timing: "after exit — acted-through, settled, projected, or closed"
-      examples: #[`commit!`, `token^`, `frame.`, `scene_close)`, `behavior}`][reg=set]
+      examples: #[`commit!`, `token^`, `frame.`, `scene_close)`, `behavior}`, `remember{rain}?`][reg=set]
       runtime_attrs: #[`data-spw-sigil-position="postfix"`, `data-spw-operator-right-role`, `data-spw-phase-postfix`][reg=set]
       fixity: "tending"
     }[reg=facet]
+  }
+
+  reflection: {
+    fixity: "tending"
+    particle: "Move the mark. Compare ?remember{rain}, remember?{rain} and remember{rain}? by ear. Only the last puts the question after the whole body."
+    field: "The visible handle names its operator. Its data-spw-reading-cue invites a reading of the separate data-spw-semantic-expression."
+    crease: "Fold the exact source inside ?{…} for one menu visit. Copy and parser follow the preview. Unfold restores the source. The handle stays put."
+    boundary: "This is a site reading. The workbench owns the parse."
   }
 
   brace_coupling: {
@@ -188,7 +203,7 @@
   runtime_surface: [
     "public/js/kernel/shared.js parseSigilPosition + resolveOperationalFixity"
     "public/js/semantic/operators.js data-spw-sigil-position + data-spw-fixity-tier"
-    "public/js/kernel/states.js phase prefix/mid/postfix charge ladder"
+    "public/js/runtime/page/states.js phase prefix/mid/postfix charge ladder"
     "public/css/handles/operators.css positional seam hints"
   ]
   @semantic_hierarchy: ~"./semantic-hierarchy.spw#positional_ladder"
@@ -354,7 +369,8 @@
     "?": "probe voice — opens uncertainty and permits curiosity"
     "~": "reference voice — keeps memory, source, or motif nearby"
     "^": "object voice — makes a phrase holdable as card, specimen, talisman, or tool"
-    "@": "action voice — turns language toward ritual, instruction, edit, or invitation"
+    "!": "action voice — turns language toward ritual, instruction, edit, or invitation"
+    "@": "perspective voice — regards a phrase from a named position: a reader's, a maker's, a tool's"
     "[]": "variant voice — lets a phrase try a costume without losing its root"
     "{}": "behavior voice — names what the phrase does in this encounter"
     ">": "surface voice — projects the same root into another readable form"
@@ -491,6 +507,6 @@
   @spatial_grammar: ~"../philosophy/spatial-grammar.spw"
   @brace_physics: ~"../_workbench/.spw/registries/brace-physics.spw"
   @operator_geometry_runtime: ~"../../public/js/kernel/shared.js"
-  @operator_geometry_projection: ~"../../public/css/handles/operators.css"
+  @operator_geometry_projection: ~"../../public/css/handles/operators/"
   @operator_atlas: ~"../../topics/software/spw/"
 }

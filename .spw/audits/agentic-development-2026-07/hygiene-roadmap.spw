@@ -6,6 +6,7 @@
 #:audit #!hygiene #!typescript #!css #!runtime
 #:operation #!prime
 #:fixity #!tending
+#:layer #!pragmatics
 
 @index: ~"./index.spw"
 @brp: ~"../build-runtime-performance-2026-07/index.spw"
@@ -23,9 +24,8 @@
 
 ^"tracks"{
   track_a_typescript = .{
+    landed_2026_09 = `types/module-catalog.d.ts SpwModuleDef; cost axes; export orchestration stamps cleanup; catalog sources must not ctx.addCleanup; module ecology census is agent state (.agents/state/runtime), not a public JSON feed`
     next = #[
-      `Export ModuleDef-ish type shared by runtime-contracts parse + future catalog JSDoc`,
-      `Optional public/ts for module-export-contract field names only`,
       `JSDoc on composition-box-model DEFAULT_SELECTOR + pack-local opts`
     ][reg=set]
     avoid = `Wholesale public/js → TS conversion`

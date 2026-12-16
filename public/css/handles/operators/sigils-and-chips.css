@@ -4,7 +4,7 @@
    Reads as: frame sigils, operator chips, spec pills, component tags: the faces readers actually touch
    Was: handles/operators.css §4–5 (split 2026-07-03, rule order preserved verbatim)
    Genome — states sensed: aria-current, aria-pressed, data-site-setting-active, data-spw-annotation-match, data-spw-annotation-state, data-spw-collected, data-spw-color-mode, data-spw-debug-mode, data-spw-fixity-tier, data-spw-grounded, data-spw-load-posture, data-spw-load-timing, data-spw-meaning-mode, data-spw-op (position axis), data-spw-op-disposition (charge/discharge/reference/dereference), data-spw-operator, data-spw-sigil-position
-   Genome — custom properties defined: 21; intent hooks consumed: --operator-chip-active-animation-intent, --operator-chip-active-bg-intent, --operator-chip-active-border-intent, --operator-chip-active-ink-intent, --operator-chip-active-lift-intent, --operator-chip-active-shadow-intent, --operator-chip-active-weight-intent
+   Genome — custom properties defined: 21; intent hooks consumed: --operator-chip-bg-intent, --operator-chip-border-intent, --operator-chip-shadow-intent, --operator-chip-hover-bg-intent, --operator-chip-active-animation-intent, --operator-chip-active-bg-intent, --operator-chip-active-border-intent, --operator-chip-active-ink-intent, --operator-chip-active-lift-intent, --operator-chip-active-shadow-intent, --operator-chip-active-weight-intent
    Probe: toggle me wholesale in DevTools > Sources, or set
    html[data-spw-debug-layers="on"] to see layer owners breathe.
    ========================================================================== */
@@ -27,19 +27,24 @@
 
 .frame-topline .frame-sigil,
 .frame-heading .frame-sigil {
+  --sigil-min-height: 1.62rem;
+  --sigil-padding-block: 0.12rem;
+  --sigil-padding-inline-end: 0.54rem;
+  --sigil-padding-inline-start: 0.62rem;
+  --sigil-border-start-width: 1.5px;
   position: static;
   display: inline-flex;
   inline-size: fit-content;
   width: auto;
   max-width: 100%;
   overflow: visible;
-  min-height: 1.62rem;
-  padding: 0.12rem 0.54rem 0.12rem 0.62rem;
+  min-height: var(--sigil-min-height);
+  padding: var(--sigil-padding-block) var(--sigil-padding-inline-end) var(--sigil-padding-block) var(--sigil-padding-inline-start);
   border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-  border-inline-start-width: 1.5px;
+  border-inline-start-width: var(--sigil-border-start-width);
   border-radius: var(--shape-control, 0.78rem);
   background: color-mix(in srgb, var(--surface-strong, #fff) 94%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.24);
+  box-shadow: inset 0 1px 0 var(--specular-soft, rgba(255,255,255,0.24));
   color: color-mix(in srgb, var(--ink-soft) 88%, var(--active-op-color, var(--teal)) 12%);
   font-size: var(--text-size-label, 0.76rem);
   line-height: var(--spw-frame-sigil-line-height, 1);
@@ -55,13 +60,36 @@
     border-color var(--handle-duration-fast) var(--handle-ease);
 }
 
-:where(.frame-topline .frame-sigil, .frame-heading .frame-sigil):hover,
-:where(.frame-topline .frame-sigil, .frame-heading .frame-sigil):focus-visible {
+/* Compact variant for dense rails/legends (page-region-rail, chart legends) —
+   same geometry contract, smaller reveal. Purely additive: nothing consumes
+   this class yet, so it changes no existing rendering. */
+.frame-sigil--compact {
+  --sigil-min-height: 1.3rem;
+  --sigil-padding-block: 0.06rem;
+  --sigil-padding-inline-end: 0.4rem;
+  --sigil-padding-inline-start: 0.46rem;
+  font-size: 0.66rem;
+}
+
+:where(.frame-topline .frame-sigil, .frame-heading .frame-sigil):is(:hover, :focus-visible) {
   opacity: 1;
   color: var(--active-op-color, var(--teal));
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 36%, transparent);
   background: color-mix(in srgb, var(--surface-strong, #fff) 90%, var(--active-op-color, var(--teal)) 10%);
-  outline: none;
+}
+
+:where(.frame-topline .frame-sigil, .frame-heading .frame-sigil):focus-visible {
+  outline: 2px solid var(--focus-ring-color, var(--active-op-color, var(--teal, #008080)));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.frame-topline > .spw-delimiter + .frame-sigil,
+.frame-heading > .spw-delimiter + .frame-sigil {
+  margin-inline-start: 0;
+  margin-left: 0;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: calc(100% - 1.75rem);
 }
 
 :where(.frame-topline .frame-sigil + .spec-strip, .frame-heading .frame-sigil + .spw-component-meta) {
@@ -80,25 +108,66 @@
    bundle carries position for atoms, data-spw-sigil-position for sigils. */
 :where([data-spw-sigil-position="prefix"], [data-spw-op~="position:prefix"]) {
   border-inline-start-width: 2px;
-  background-image: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent),
-    transparent 38%
-  );
-}
-
-:where([data-spw-sigil-position="infix"]) {
-  border-style: dashed;
-  border-color: color-mix(in srgb, currentColor 22%, transparent);
+  --sigil-flow: to right;
 }
 
 :where([data-spw-sigil-position="postfix"], [data-spw-op~="position:postfix"]) {
   border-inline-end-width: 2px;
+  --sigil-flow: to left;
+}
+
+:where([data-spw-sigil-position="prefix"], [data-spw-sigil-position="postfix"],
+       [data-spw-op~="position:prefix"], [data-spw-op~="position:postfix"]) {
   background-image: linear-gradient(
-    to left,
+    var(--sigil-flow),
     color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent),
     transparent 38%
   );
+}
+
+/* In a fused chip the mark is the particle. Attention reaches the operand
+   along the baseline, without moving the text or depending on color. */
+:where(.spw-chip:is(:hover, :focus-visible, [data-spw-region-menu-target])) > .spw-operand {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--active-op-color, currentColor);
+}
+
+:where(.frame-sigil[data-spw-reading-cue][aria-keyshortcuts]) {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.24em;
+}
+
+.spw-region-question {
+  flex: none;
+  justify-self: start;
+  min-block-size: var(--touch-target-compact, 2.15rem);
+  padding-inline: 0.6rem;
+  border: 1px dotted currentColor;
+  border-radius: var(--shape-control, 0.5rem);
+  color: var(--op-probe-color, var(--ink));
+  background: var(--paper);
+  font: 700 0.88rem var(--grammar-mono-font);
+  cursor: pointer;
+}
+
+.spw-region-question:is(:hover, :focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.site-footer__brand + .spw-region-question {
+  justify-self: center;
+}
+
+/* Infix restyles a border the host already draws; it never draws one.
+   sigil-annotation.js stamps infix on any semantic-expression host, and a
+   paragraph with no authored width resolved `medium` (3px) dashed boxes.
+   The zero-width floor lives in reset/base.css so every later layer's
+   authored width still wins. */
+:where([data-spw-sigil-position="infix"]) {
+  border-style: dashed;
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
 }
 
 /* ── Operational disposition physics ──────────────────────────────────────
@@ -108,22 +177,22 @@
    reference   - a name is minted that points at state        (checkpoint)
    dereference - a name resolves back into substance          (restore, decompose)
    Paint-only by the impact gradient; no layout, no timing changes. */
-:where([data-spw-op-disposition="charge"]) :where(.frame-sigil, .operator-chip, .cauldron-ingredient) {
+:where([data-spw-op-disposition="charge"]) :where(.frame-sigil, .spw-chip, .cauldron-ingredient) {
   box-shadow: inset 0 0 0.55em color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent);
 }
 
-:where(.operator-chip[data-spw-op-disposition="discharge"], [data-spw-op-disposition="discharge"] .frame-sigil) {
+:where(.spw-chip[data-spw-op-disposition="discharge"], [data-spw-op-disposition="discharge"] .frame-sigil) {
   box-shadow: 0 0 0.6em color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent);
 }
 
-:where(.operator-chip[data-spw-op-disposition="reference"]) {
+:where(.spw-chip[data-spw-op-disposition="reference"]) {
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 44%, transparent);
   text-underline-offset: var(--handle-underline-offset, 0.16em);
 }
 
-:where(.operator-chip[data-spw-op-disposition="dereference"]) {
+:where(.spw-chip[data-spw-op-disposition="dereference"]) {
   text-decoration-line: underline;
   text-decoration-style: solid;
   text-decoration-thickness: var(--handle-underline-thickness, 1.5px);
@@ -139,7 +208,7 @@
 :where([data-spw-op~="flavor:integrate"]) { --active-op-color: var(--op-integration-color, var(--op-object-color)); }
 :where([data-spw-op~="flavor:surface"]) { --active-op-color: var(--op-surface-color, var(--op-concept-color)); }
 :where([data-spw-op~="flavor:action"]) { --active-op-color: var(--op-action-color); }
-:where([data-spw-op~="flavor:route"]) { --active-op-color: var(--op-route-color, var(--op-frame-color)); }
+:where([data-spw-op~="flavor:route"]) { --active-op-color: var(--op-concept-edge-color, var(--op-surface-color)); }
 
 /* Sigil anatomy (hydrated): raw HTML keeps fused text; the sigil-anatomy
    module wraps sigil and operand in distinct spans with spacing preserved,
@@ -158,14 +227,87 @@
 /* Sigils in copy are references: an inline semantic carrier inside prose
    points at something primeable, so it wears the reference seam by default
    (dotted; dereferencing resolves it solid elsewhere). Reading stays calm -
-   the seam is quieter than link styling and never changes layout. */
-:where(p, li, dd, figcaption, .frame-note)
-  :where(a, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(.operator-chip, .frame-sigil) {
+   the seam is quieter than link styling and never changes layout. Header
+   navigation is chrome, not copy: its list items keep the shell's link box. */
+:where(p, li:not(:is(.site-header, body > header) nav li), dd, figcaption, [data-spw-textual-role="note"])
+  :where(a, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(.spw-chip, .frame-sigil) {
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 30%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: var(--handle-underline-offset, 0.16em);
+  /*
+   * "never changes layout" has to be true to be worth saying. The inline
+   * handle rule in primitive.css pads 0.24rem on both sides, which detaches
+   * trailing punctuation from the word it belongs to -- prose reads
+   * "let <software> , <math>" and a wrap can strand the comma at the start
+   * of the next line. It also lifts the term off the text baseline, which is
+   * what gives a marked sentence its ransom-note texture.
+   *
+   * That rule carries :not() x5, so it outranks this one on specificity.
+   * Retune the tokens it reads instead of escalating selectors: in running
+   * copy a handle is a word, so it takes word spacing and sits in the line.
+   * The dotted seam alone carries the reference.
+   */
+  --handle-pad-inline-inline: 0;
+  --handle-pad-block-inline: 0;
+  --handle-baseline-offset: 0;
+  /*
+   * A handle in running copy is a word, so it has to be laid out as text.
+   * The base handle rule makes every handle `inline-flex`, which is an atomic
+   * inline-level box: it does not sit on the text baseline the way a word
+   * does, and that is what lifted marked terms out of the line. Shrinking it
+   * to 0.86em on top of that is what made a marked sentence read as ransom
+   * note. Same family, same size, same baseline -- the dotted seam is the
+   * only thing that should distinguish it.
+   */
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+
+/* The same argument, one line up: a handle inside a heading is a label.
+ *
+ * The base handle rule sets min-height to max(2.2rem, --touch-target-min),
+ * which resolves to the 2.75rem ground-control floor on every pointer. That is
+ * correct for a chip you go and tap, and wrong for a price sitting inside its
+ * own <h3>: at 44px the pill is an atomic inline box far taller than the
+ * heading's line, so the heading text drops off its own baseline and
+ * "Seed original $35" reads as two things colliding rather than one label and
+ * its amount. Visible in the folio-prices still at every viewport.
+ *
+ * Shrinking it does not cost a tap target. These pills stay in haptics'
+ * GROUND_SELECTORS and stay tappable; WCAG's target-size criteria carry an
+ * explicit exception for a target whose size is constrained by the line-height
+ * of the surrounding non-target text, which is exactly this case. The floor
+ * applies to controls you aim at, not to a word set in a heading.
+ *
+ * Tokens rather than selectors, matching the running-copy block above.
+ * --handle-min-height-compact already exists for handles that must sit in a
+ * line; this is that situation one element up.
+ */
+:where(h1, h2, h3, h4, h5, h6, dt, summary, figcaption)
+  :where(.spec-pill, .spw-component-tag, .badge, .tag, .pill) {
+  --handle-min-height: var(--handle-min-height-compact, 1.64rem);
+  --handle-baseline-offset: 0;
+  /* An inline-flex box reports its content's baseline, and this one centres its
+     content inside padding, so aligning on that baseline still parks the pill
+     above the heading's cap height. Centring the box on the text's midline is
+     what makes "Seed original $35" read as one phrase. */
+  vertical-align: middle;
+}
+
+/* Same argument in a frame topline. A <span class="spec-pill"> there is a
+ * descriptor ("software", "local-first"), not a control: no href, no button,
+ * no tabindex. At the 44px floor it stood twice as tall as its row-mates — the
+ * frame sigil and the component tag already sit at the compact height — so the
+ * topline read as a row of unpressed buttons on every coarse pointer. Anything
+ * focusable or linked keeps the ground-control floor.
+ */
+:where(.frame-topline, .frame-heading) > :where(.spec-strip) > :where(span.spec-pill:not([tabindex])) {
+  --handle-min-height: var(--handle-min-height-compact, 1.64rem);
+  --handle-baseline-offset: 0;
 }
 
 :where([data-spw-fixity-tier="volatile"]) {
@@ -176,14 +318,21 @@
    5. Operator chips, spec pills, and component tags
    ========================================================================== */
 
-.operator-chip {
+.spw-chip,
+.spw-chip {
   --operator-chip-border-width: 1px;
   --operator-chip-border-style: solid;
-  --operator-chip-bg: color-mix(in oklab, var(--surface-strong, #fff) 92%, var(--active-op-color, var(--teal)) 8%);
-  --operator-chip-border: color-mix(in oklab, var(--active-op-color, var(--teal)) 18%, transparent);
+  /* Idle intents: the medium a chip sits on (a metamaterial host, a route)
+     may set --operator-chip-bg-intent, -border-intent, -shadow-intent, and
+     -hover-bg-intent; the chip consumes them here beside the active intents
+     below and never reads the material itself. Defaults are the values that
+     were literal before 2026-09-19, so nothing moves until a medium speaks.
+     See material-physics.spw#operators_on_material. */
+  --operator-chip-bg: var(--operator-chip-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 92%, var(--active-op-color, var(--teal)) 8%));
+  --operator-chip-border: var(--operator-chip-border-intent, color-mix(in oklab, var(--active-op-color, var(--teal)) 18%, transparent));
   --operator-chip-ink: color-mix(in oklab, var(--active-op-color, var(--teal)) 76%, var(--ink, rgba(14, 18, 20, 0.92)));
-  --operator-chip-shadow: none;
-  --operator-chip-hover-bg: color-mix(in oklab, var(--surface-strong, #fff) 88%, var(--active-op-color, var(--teal)) 12%);
+  --operator-chip-shadow: var(--operator-chip-shadow-intent, none);
+  --operator-chip-hover-bg: var(--operator-chip-hover-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 88%, var(--active-op-color, var(--teal)) 12%));
   --operator-chip-hover-border: var(--operator-chip-border);
   --operator-chip-hover-ink: var(--ink);
   --operator-chip-hover-shadow: var(--operator-chip-shadow);
@@ -207,8 +356,55 @@
   border-width: var(--operator-chip-border-width);
   border-style: var(--operator-chip-border-style);
   border-radius: var(--spw-control-radius, var(--shape-control, 0.78rem));
-  white-space: nowrap;
+  /* A chip is a label you aim at, not a fixed-width plate.
+   *
+   * The blanket nowrap that used to sit here is what cut
+   * "…entrance_sorter} next frame" in half on the home atlas, and clipped a
+   * label apiece on topics, play, services and about plus five on recipes.
+   * The mechanism is the same every time: the chip held its one line, the
+   * grid track it sits in held its width, and the label simply ran out past
+   * the pill. A reader loses the second half of the verb they were aiming at.
+   *
+   * A chip that cannot fit its label should grow a second line, not lose a
+   * word. Sigils and single-token operators are short enough that they never
+   * reach the wrap, so everything that reads as one glyph keeps its shape;
+   * only the labels that were already breaking change, and they change into
+   * something legible.
+   *
+   * --spw-control-white-space stays as the escape hatch for the rare control
+   * that genuinely must hold one line, and frame sigils keep their own
+   * nowrap-plus-ellipsis further up: an address that elides is still an
+   * address, where a verb that elides is a guess.
+   *
+   * Two materials sit on this one component, and they behave differently.
+   *
+   * "~mental_health" is stamped. It is one morsel of Spw — operator and
+   * operand pressed into a single mark — and it is meant to be picked up
+   * whole. A stamped thing does not tear: "~mental_h / ealth" is not a
+   * smaller morsel, it is a broken one, and the operator stops naming
+   * anything. "Move to home_frame" is written, not stamped. Writing reflows;
+   * that is what writing is for.
+   *
+   * min-content is the line between them, so CSS can tell them apart without
+   * a new attribute or a second class. A chip may never be squeezed narrower
+   * than its own longest unbreakable run: for a stamped token that is the
+   * whole token, so the morsel keeps its shape and the row wraps to give it
+   * room; for a written phrase it is one word, so the phrase wraps inside the
+   * pill as it should. overflow-wrap stays at break-word rather than
+   * anywhere — anywhere lets a token count as breakable while the track is
+   * measured, which is exactly the permission a morsel must not give.
+   *
+   * The squeeze this answers is runtime-states.css `flex: 1 1 11rem` on
+   * .frame-operators > .spw-chip: a shrinkable basis pulled these chips down
+   * to 118px against a 131px token. The tray was taking room from the morsel.
+   */
+  white-space: var(--spw-control-white-space, normal);
+  overflow-wrap: break-word;
+  min-inline-size: min-content;
+  max-inline-size: 100%;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
   line-height: var(--spw-control-line-height, 1.08);
   font-size: var(--text-size-chip, 0.82rem);
   background: var(--operator-chip-bg);
@@ -224,50 +420,54 @@
     transform var(--spw-interaction-acknowledge, var(--handle-duration-fast, 140ms) var(--handle-ease, ease));
 }
 
-.operator-chip:hover,
-.operator-chip:focus-visible {
+.spw-chip:hover,
+.spw-chip:focus-visible {
   background: var(--operator-chip-hover-bg);
   border-color: var(--operator-chip-hover-border);
   color: var(--operator-chip-hover-ink);
   box-shadow: var(--operator-chip-hover-shadow);
-  transform: translateY(var(--operator-chip-hover-lift));
   outline: none;
+}
+
+/* Keyboard location is not pointer feedback: the ring survives the shared
+   hover treatment above and the attention-states reset. */
+.spw-chip:focus-visible {
+  outline: 2px solid var(--focus-ring-color, var(--teal, #008080));
+  outline-offset: 2px;
 }
 
 /* Microinteraction refinement tied to runtime load posture/timing.
    When the page was loaded in a "quiet" or "defer" posture (user or editor choice),
    tone down the physical feedback (lift, shadow) for calmer feel.
    This is rule refinement using the explicit load attrs we added for discovery/customization. */
-html[data-spw-load-posture="quiet"] .operator-chip:hover,
-html[data-spw-load-posture="quiet"] .operator-chip:focus-visible,
-html[data-spw-load-timing="quiet"] .operator-chip:hover,
-html[data-spw-load-timing="quiet"] .operator-chip:focus-visible,
-html[data-spw-load-timing="defer"] .operator-chip:hover,
-html[data-spw-load-timing="defer"] .operator-chip:focus-visible {
+html[data-spw-load-posture="quiet"] .spw-chip:hover,
+html[data-spw-load-posture="quiet"] .spw-chip:focus-visible,
+html[data-spw-load-timing="quiet"] .spw-chip:hover,
+html[data-spw-load-timing="quiet"] .spw-chip:focus-visible,
+html[data-spw-load-timing="defer"] .spw-chip:hover,
+html[data-spw-load-timing="defer"] .spw-chip:focus-visible {
   transform: none;
   box-shadow: var(--operator-chip-hover-shadow, 0 1px 3px rgba(0,0,0,0.06));
 }
 
 /* Probe and pragma chips should not feel interchangeable.
    Probe stays open/reversible; pragma reads as a stronger local constraint. */
-.operator-chip[data-spw-operator="probe"],
-.operator-chip[data-spw-operator="wonder"] {
+.spw-chip:is([data-spw-operator="wonder"], [data-spw-operator="probe"]) {
   --operator-chip-border-style: dashed;
-  --operator-chip-bg: color-mix(in oklab, var(--surface-strong, #fff) 95%, var(--op-probe-color, var(--active-op-color, var(--teal))) 5%);
-  --operator-chip-border: color-mix(in oklab, var(--op-probe-color, var(--active-op-color, var(--teal))) 28%, transparent);
-  --operator-chip-hover-bg: color-mix(in oklab, var(--surface-strong, #fff) 90%, var(--op-probe-color, var(--active-op-color, var(--teal))) 10%);
+  --operator-chip-bg: var(--operator-chip-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 95%, var(--op-probe-color, var(--active-op-color, var(--teal))) 5%));
+  --operator-chip-border: var(--operator-chip-border-intent, color-mix(in oklab, var(--op-probe-color, var(--active-op-color, var(--teal))) 28%, transparent));
+  --operator-chip-hover-bg: var(--operator-chip-hover-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 90%, var(--op-probe-color, var(--active-op-color, var(--teal))) 10%));
 }
 
-.operator-chip[data-spw-operator="pragma"],
-.operator-chip[data-spw-operator="action"] {
-  --operator-chip-bg: color-mix(in oklab, var(--surface-strong, #fff) 88%, var(--op-pragma-color, var(--active-op-color, var(--teal))) 12%);
-  --operator-chip-border: color-mix(in oklab, var(--op-pragma-color, var(--active-op-color, var(--teal))) 34%, transparent);
-  --operator-chip-hover-bg: color-mix(in oklab, var(--surface-strong, #fff) 84%, var(--op-pragma-color, var(--active-op-color, var(--teal))) 16%);
+.spw-chip:is([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]) {
+  --operator-chip-bg: var(--operator-chip-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 88%, var(--op-pragma-color, var(--active-op-color, var(--teal))) 12%));
+  --operator-chip-border: var(--operator-chip-border-intent, color-mix(in oklab, var(--op-pragma-color, var(--active-op-color, var(--teal))) 34%, transparent));
+  --operator-chip-hover-bg: var(--operator-chip-hover-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 84%, var(--op-pragma-color, var(--active-op-color, var(--teal))) 16%));
   --operator-chip-hover-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--op-pragma-color, var(--active-op-color, var(--teal))) 16%, transparent);
 }
 
-:where(.operator-chip, .spec-pill, .syntax-token)[data-spw-collected="true"] {
+:where(.spw-chip, .spec-pill, .syntax-token)[data-spw-collected="true"] {
   --operator-chip-border-style: solid;
   --operator-chip-hover-lift: -1px;
   box-shadow:
@@ -276,7 +476,7 @@ html[data-spw-load-timing="defer"] .operator-chip:focus-visible {
     0 0 calc(0.7rem + var(--spw-collection-strength, 0) * 0.4rem) color-mix(in srgb, var(--spw-operator-color, var(--active-op-color, var(--teal))) 14%, transparent);
 }
 
-:where(.operator-chip:is([aria-pressed="true"], [data-site-setting-active="true"])) {
+:where(.spw-chip):is([aria-pressed="true"], [aria-current="true"], [data-site-setting-active="true"]) {
   background: var(--operator-chip-active-bg);
   border-color: var(--operator-chip-active-border);
   color: var(--operator-chip-active-ink);
@@ -286,11 +486,11 @@ html[data-spw-load-timing="defer"] .operator-chip:focus-visible {
   animation: var(--operator-chip-active-animation);
 }
 
-html[data-spw-color-mode="dark"] .operator-chip {
-  --operator-chip-bg: color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 88%, var(--active-op-color, var(--teal, #008080)) 12%);
-  --operator-chip-border: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, rgba(255, 255, 255, 0.16) 58%);
+html[data-spw-color-mode="dark"] .spw-chip {
+  --operator-chip-bg: var(--operator-chip-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 88%, var(--active-op-color, var(--teal, #008080)) 12%));
+  --operator-chip-border: var(--operator-chip-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, rgba(255, 255, 255, 0.16) 58%));
   --operator-chip-ink: color-mix(in srgb, var(--ink-strong, rgba(245, 247, 250, 0.98)) 90%, var(--active-op-color, var(--teal, #008080)) 10%);
-  --operator-chip-hover-bg: color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 78%, var(--active-op-color, var(--teal, #008080)) 22%);
+  --operator-chip-hover-bg: var(--operator-chip-hover-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 78%, var(--active-op-color, var(--teal, #008080)) 22%));
   --operator-chip-hover-border: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 54%, rgba(255, 255, 255, 0.18) 46%);
   --operator-chip-hover-ink: var(--ink-strong, rgba(245, 247, 250, 0.98));
   --operator-chip-active-bg: var(--operator-chip-active-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 66%, var(--active-op-color, var(--teal, #008080)) 34%));
@@ -300,20 +500,50 @@ html[data-spw-color-mode="dark"] .operator-chip {
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, transparent),
     0 0.18rem 0.85rem color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent));
-  --operator-chip-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.05),
-    0 0 0 1px rgba(0,0,0,0.08);
+  --operator-chip-shadow: var(--operator-chip-shadow-intent, inset 0 1px 0 rgba(255,255,255,0.05),
+    0 0 0 1px rgba(0,0,0,0.08));
   --operator-chip-hover-shadow:
     inset 0 1px 0 rgba(255,255,255,0.08),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent);
 }
 
+/* ==========================================================================
+   5b. Chip composition modifiers
+   --------------------------------------------------------------------------
+   .spw-chip already owns shape (via the shared --spw-control-* tokens)
+   and full interactive/active/dark-mode state (via --operator-chip-*).
+   Route-scoped chips should compose from these two token layers — override
+   --operator-chip-bg/border/ink(-hover/-active) for identity, add these
+   modifiers for shape — instead of re-deriving the pill from scratch.
+   Covers the two shapes the current chip census actually needs beyond the
+   interactive default: a non-interactive display tag, and a denser cell
+   for legend/grid contexts. See the cascade-audit composition proposal
+   for the full migration recipe and per-file mapping.
+   ========================================================================== */
+
+.spw-chip--static {
+  cursor: default;
+}
+
+.spw-chip--static:hover,
+.spw-chip--static:focus-visible {
+  transform: none;
+}
+
+.spw-chip--compact {
+  --spw-control-gap: 0.2rem;
+  --spw-control-min-height: 1.6rem;
+  --spw-control-padding-block: 0.16rem;
+  --spw-control-padding-inline: 0.5rem;
+  font-size: 0.72rem;
+}
+
 @media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"] .operator-chip {
-    --operator-chip-bg: color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 88%, var(--active-op-color, var(--teal, #008080)) 12%);
-    --operator-chip-border: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, rgba(255, 255, 255, 0.16) 58%);
+  html[data-spw-color-mode="auto"] .spw-chip {
+    --operator-chip-bg: var(--operator-chip-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 88%, var(--active-op-color, var(--teal, #008080)) 12%));
+    --operator-chip-border: var(--operator-chip-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, rgba(255, 255, 255, 0.16) 58%));
     --operator-chip-ink: color-mix(in srgb, var(--ink-strong, rgba(245, 247, 250, 0.98)) 90%, var(--active-op-color, var(--teal, #008080)) 10%);
-    --operator-chip-hover-bg: color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 78%, var(--active-op-color, var(--teal, #008080)) 22%);
+    --operator-chip-hover-bg: var(--operator-chip-hover-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 78%, var(--active-op-color, var(--teal, #008080)) 22%));
     --operator-chip-hover-border: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 54%, rgba(255, 255, 255, 0.18) 46%);
     --operator-chip-hover-ink: var(--ink-strong, rgba(245, 247, 250, 0.98));
     --operator-chip-active-bg: var(--operator-chip-active-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 66%, var(--active-op-color, var(--teal, #008080)) 34%));
@@ -323,21 +553,20 @@ html[data-spw-color-mode="dark"] .operator-chip {
       inset 0 1px 0 rgba(255, 255, 255, 0.08),
       0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, transparent),
       0 0.18rem 0.85rem color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent));
-    --operator-chip-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.05),
-      0 0 0 1px rgba(0,0,0,0.08);
+    --operator-chip-shadow: var(--operator-chip-shadow-intent, inset 0 1px 0 rgba(255,255,255,0.05),
+      0 0 0 1px rgba(0,0,0,0.08));
     --operator-chip-hover-shadow:
       inset 0 1px 0 rgba(255,255,255,0.08),
       0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent);
   }
 }
 
-.spec-pill {
+:where(.spec-pill) {
   color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 88%, var(--active-op-color, var(--teal)) 12%);
   border-color: color-mix(in oklab, var(--active-op-color, var(--teal)) 18%, var(--handle-line-soft) 82%);
   background: color-mix(in oklab, var(--surface-strong, #fff) 94%, var(--active-op-color, var(--teal)) 6%);
   border-radius: var(--shape-control, 0.78rem);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 0 var(--specular-soft, rgba(255, 255, 255, 0.34));
 }
 
 .spw-discovery-notice__handle.spec-pill {
@@ -351,17 +580,17 @@ html[data-spw-color-mode="dark"] .operator-chip {
   padding: 0.08rem 0.34rem;
   border-radius: var(--shape-element, 4px);
   background: color-mix(in srgb, var(--surface-strong, #fff) 88%, var(--active-op-color, var(--teal)) 12%);
-  color: color-mix(in srgb, rgba(14, 18, 20, 0.96) 88%, var(--active-op-color, var(--teal)) 12%);
+  color: color-mix(in srgb, var(--ink-strong, rgba(14, 18, 20, 0.96)) 88%, var(--active-op-color, var(--teal)) 12%);
   font-family: var(--site-mono-font, monospace);
   font-size: 0.68rem;
   font-weight: 650;
   line-height: 1.1;
   letter-spacing: 0.025em;
   text-transform: none;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, white 28%, transparent);
+  box-shadow: inset 0 1px 0 var(--specular-soft, color-mix(in srgb, white 28%, transparent));
 }
 
-:where(html[data-spw-color-mode="dark"]) :where(.site-frame, .frame-card, .frame-panel, .mode-panel) :where(.spw-component-tag, .spec-pill) {
+:where(html[data-spw-color-mode="dark"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, .spec-strip) :where(.spw-component-tag, .spec-pill) {
   background: color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 88%, var(--active-op-color, var(--teal, #008080)) 12%);
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 36%, rgba(255, 255, 255, 0.16) 64%);
   color: color-mix(in srgb, var(--ink-strong, rgba(245, 247, 250, 0.98)) 90%, var(--active-op-color, var(--teal, #008080)) 10%);
@@ -371,7 +600,7 @@ html[data-spw-color-mode="dark"] .operator-chip {
 }
 
 @media (prefers-color-scheme: dark) {
-  :where(html[data-spw-color-mode="auto"]) :where(.site-frame, .frame-card, .frame-panel, .mode-panel) :where(.spw-component-tag, .spec-pill) {
+  :where(html[data-spw-color-mode="auto"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, .spec-strip) :where(.spw-component-tag, .spec-pill) {
     background: color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 88%, var(--active-op-color, var(--teal, #008080)) 12%);
     border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 36%, rgba(255, 255, 255, 0.16) 64%);
     color: color-mix(in srgb, var(--ink-strong, rgba(245, 247, 250, 0.98)) 90%, var(--active-op-color, var(--teal, #008080)) 10%);
@@ -383,7 +612,7 @@ html[data-spw-color-mode="dark"] .operator-chip {
 
 .spw-discovery-notice__handle.spec-pill {
   background: color-mix(in srgb, var(--surface-strong, #fff) 88%, var(--active-op-color, var(--teal)) 12%);
-  color: color-mix(in srgb, rgba(14, 18, 20, 0.96) 88%, var(--active-op-color, var(--teal)) 12%);
+  color: color-mix(in srgb, var(--ink-strong, rgba(14, 18, 20, 0.96)) 88%, var(--active-op-color, var(--teal)) 12%);
 }
 
 :where(
@@ -401,14 +630,14 @@ html[data-spw-color-mode="dark"] .operator-chip {
   border-color: var(--handle-line-soft);
 }
 
-a.operator-chip:visited {
+a.spw-chip:visited {
   color: var(--operator-chip-ink);
   background: var(--operator-chip-bg);
   border-color: var(--operator-chip-border);
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .badge,
   .tag,
@@ -421,16 +650,16 @@ a.operator-chip:visited {
 )[data-spw-grounded="true"]:not([aria-current="page"]) {
   color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 82%, var(--active-op-color, var(--teal)) 18%);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.2), transparent 68%),
+    linear-gradient(180deg, var(--surface-sheen, rgba(255,255,255,0.2)), transparent 68%),
     color-mix(in oklab, var(--surface-strong, #fff) 90%, var(--active-op-color, var(--teal)) 10%);
   border-color: color-mix(in oklab, var(--active-op-color, var(--teal)) 18%, var(--handle-line-soft));
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.24),
+    inset 0 1px 0 var(--specular-soft, rgba(255,255,255,0.24)),
     0 0 0 1px color-mix(in oklab, var(--active-op-color, var(--teal)) 8%, transparent);
 }
 
 :where(html[data-spw-color-mode="dark"]) :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .badge,
   .tag,
@@ -453,7 +682,7 @@ a.operator-chip:visited {
 
 @media (prefers-color-scheme: dark) {
   :where(html[data-spw-color-mode="auto"]) :where(
-    .operator-chip,
+    .spw-chip,
     .spec-pill,
     .badge,
     .tag,
@@ -476,7 +705,7 @@ a.operator-chip:visited {
 }
 
 :where(
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   .badge,
   .tag,
@@ -488,11 +717,13 @@ a.operator-chip:visited {
   .header-annotation
 )[data-spw-grounded="true"]:not([aria-current="page"])::before {
   content: "";
+  position: absolute;
+  inset-block-start: 0.2rem;
+  inset-inline-end: 0.2rem;
   inline-size: 0.36rem;
   block-size: 0.36rem;
-  border-radius: 999px;
-  flex: 0 0 auto;
-  margin-inline-end: 0.14rem;
+  border-radius: var(--radius-pill, 999px);
+  pointer-events: none;
   background:
     radial-gradient(circle at 35% 35%, rgba(255,255,255,0.8), transparent 38%),
     color-mix(in oklab, var(--active-op-color, var(--teal)) 72%, transparent);
@@ -626,7 +857,7 @@ html[data-spw-debug-mode="on"] :where(.spw-component-tag, .spw-guide-chip)[data-
   .spw-component-tag,
   .spw-guide-chip,
   .header-annotation,
-  .operator-chip,
+  .spw-chip,
   .spec-pill,
   [data-spw-annotation-match="true"]
 ) {
@@ -635,3 +866,90 @@ html[data-spw-debug-mode="on"] :where(.spw-component-tag, .spw-guide-chip)[data-
   color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 88%, var(--active-op-color, var(--teal)) 12%);
 }
 
+/* ==========================================================================
+   Spw expression badges & embedded definition component support
+   ========================================================================== */
+
+.spw-expression-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--shape-control, 0.78rem);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--active-op-color, var(--teal, #008080)) 8%);
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, transparent);
+  color: var(--ink, rgba(14, 18, 20, 0.92));
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-size-label, 0.74rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), var(--shadow-subtle, 0 1px 2px rgba(0, 0, 0, 0.04));
+  transition:
+    border-color var(--spw-time-control, 140ms) ease,
+    background var(--spw-time-control, 140ms) ease,
+    transform var(--spw-time-control, 140ms) ease,
+    box-shadow var(--spw-time-control, 140ms) ease;
+}
+
+.spw-expression-badge:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 48%, transparent);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 86%, var(--active-op-color, var(--teal, #008080)) 14%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 16%, transparent),
+    var(--shadow-base, 0 2px 8px rgba(0, 0, 0, 0.06));
+}
+
+.spw-expression-subject {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 88%, var(--active-op-color, var(--teal, #008080)) 12%);
+}
+
+.spw-expression-mode {
+  color: var(--op-object-color, #a67c00);
+  opacity: 0.88;
+}
+
+.spw-expression-part {
+  color: var(--op-ref-color, #1d57a3);
+}
+
+.spw-expression-phase {
+  color: var(--op-probe-color, #6a3fb8);
+  font-style: italic;
+}
+
+/* Copy flash feedback animation */
+:where([data-spw-copied-state="flashed"]) {
+  outline: 2px solid var(--active-op-color, var(--teal, #008080));
+  outline-offset: 3px;
+  animation: spwCopyFlash 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes spwCopyFlash {
+  0% {
+    transform: scale(var(--spw-hover-scale, 1.006));
+    box-shadow: 0 0 16px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 45%, transparent);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+}
+
+/* Prose chips. A chip inside a hook's sentence ("Sketch the brief on the
+   ?character_sheet or ?budgeting_bench") is an inline target: the ground-
+   control floor is for standalone chips (CLAUDE.md), and at 44px each chip
+   broke its sentence into a stack on a phone. It flows as a word in its box;
+   an inline box's padding widens what a finger hits without lifting the
+   line. Home's chip row (wrap-jobs) stays standalone. */
+:is(.hook-lede, .hook-sub, .hook-invitation:not([data-spw-feature="wrap-jobs"])) > .spw-chip {
+  display: inline;
+  min-block-size: 0;
+  min-inline-size: 0;
+  min-height: 0;
+  padding-block: 0.14em;
+  line-height: inherit;
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

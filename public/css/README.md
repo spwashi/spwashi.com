@@ -1,6 +1,6 @@
 # CSS Tree
 
-`style.css` is the public stylesheet entrypoint and owns cascade layer order. Route HTML should link either `style.css` or a concrete layer file; root-level compatibility wrappers are no longer part of the source layout.
+`style.css` is the public stylesheet entrypoint and owns cascade layer order. Route HTML should link either `style.css` or a concrete layer file; root-level compatibility wrappers are no longer part of the source layout. Cascade layers decide which rule wins; they do not decide which file is requested or when.
 
 `compose.css` is the portable composition entrypoint. It exposes tokens, typography, grammar, components, handles, and light effects without the full site shell, route surfaces, or ornament layer.
 
@@ -57,11 +57,13 @@ still feel coherent when a reader moves to neighboring routes.
 
 Layer-owner debug labels use `--spw-debug-layer-owner` and `--spw-debug-layer-color` as inherited diagnostic markers. They show the cascade-resolved owner marker for selected elements when `html[data-spw-debug-layers="on"]` or `data-spw-debug="layers"` is active. They are not complete CSS provenance and should not be described as proof of which file supplied every declaration.
 
+A route surface sets its marker once, in the token block on `:where(body[data-spw-surface="..."])`, and nowhere on inner classes.
+
 Route surfaces can split under `routes/surfaces/` when a route grows into clear domains. Import those fragments directly from `style.css`; do not add one-file aliases or route shims.
 
 Focused review slices can live under `routes/surfaces/` as well when they are meant to sit beside a longer catalog or experiment page. Keep them narrow and route-local, and let shared enhancement JS fill in any generated rail or SVG summary.
 
-Reusable component styles belong under `components/`. The component layer is split by family (`foundation`, `surfaces`, `signals`, `cards`, `frames`, `pretext`, `content`, `controls`, and `runtime-states`) so filenames describe the local contract instead of repeating the project prefix. Card-specific component styles live in `components/cards/`; route folders should only own route-local layout and page identity.
+Reusable component styles belong under `components/`. The component layer is split by family (`foundation`, `surfaces`, `signals`, `cards`, `frames`, `pretext`, `content`, `controls`, and `runtime-states`) so filenames describe the local contract instead of repeating the project prefix. Card-specific component styles live in `components/cards/` (including `variants.css` and `hygiene.css` split from `cards.css`); route folders should only own route-local layout and page identity.
 
 Use `compose.css` when another site wants the theme/component language but should keep its own page shell and route layout. The durable boundary is tracked in `.spw/conventions/site-starter-component-kit.spw`.
 
@@ -156,7 +158,7 @@ Tree commands as invitations, not audits:
 - `html[data-spw-debug-layers="on"]` — paints layer ownership so readers see
   which stratum is speaking.
 - Editors tuning `@layer` order or chapter membership should do it in a demo
-  copy first (see `.agents/plans/symphonic-loading-layered-editions/demo/`),
+  copy first (see `.agents/plans/archive/symphonic-loading-layered-editions/demo/`),
   because layer choreography is a felt decision reviewed in a browser.
 
 ### Microinteraction and state documentation

@@ -7,6 +7,10 @@
 #>operator_alignment
 #:convention #!operators #!runtime #!prompt_mining
 #:layer #!pragmatics
+#:operation #!align
+#:fixity #!stable
+
+workbench_relation = "mutation: site labels for each canonical type, kept beside the workbench names; it governs copy and chips without replacing workbench canon"
 
 ^"north_star"{
   claim: "Spw sigils are transformation handles, not decoration."
@@ -189,6 +193,7 @@
     required_authoring: "visible sigil + verb + target"
     recommended_attributes: "data-spw-operator, data-spw-action, data-spw-target"
     example: "<a class='operator-chip' href='/tools/midjourney/#prompt-mining-loop' data-spw-operator='~' data-spw-action='mine' data-spw-target='prompt-handles'>~ mine prompt handles</a>"
+    ~#now(landed 2026-09-03): `data-spw-target was authored 25 times (mostly on the home quick-start rail) and read by nothing. attention/resonance-probe.js now marks every element sharing the hovered/focused chip's target value with data-spw-target-kin, and wonder.css gives that a resonance ring — a reader hovering "publish RPG images" sees any other chip that leads to the same place. Matched in JS, not enumerated in CSS: target values are freeform and one-off, unlike the fixed operator vocabulary.`
   }[reg=facet]
 
   capacity_card: .{
@@ -221,7 +226,9 @@
     "create global state for every sigil hover",
     "change basic gestures unpredictably"
   ]
-  additive_attributes: ["data-spw-operator-resolved", "data-spw-operator-family", "data-spw-operator-phase", "data-spw-operator-public-label", "data-spw-transformation"]
+  additive_attributes: ["data-spw-operator-resolved", "data-spw-operator-family", "data-spw-operator-public-label", "data-spw-transformation"]
+  ~#now(landed 2026-09-19): "the authored half has its own gate — scripts/audit-operator-controls.mjs — and the stylesheet half its own: scripts/audit-operator-css.mjs reads every rule keyed on data-spw-operator against OPERATOR_TYPE_ALIASES and fails when a rule reaches an operator through some of its authored spellings but not all. 114 such rules were closed; the ref/potential, probe/wonder, object/integration, stream/value pairs the resonance probe already echoed now hold with JS off too."
+  ~#now(landed 2026-09-03): "data-spw-operator-family was already written by applyOperatorMetadata in sigil-annotation.js, but nothing read it — pinning an operator via the resonance probe (attention/resonance-probe.js) only ever echoed its own exact type, never its OPERATOR_DEFINITIONS family kin. wonder.css now reads a matching html[data-spw-resonance-family] to give frame/layer/vibration, ground/binding, integration/subject, and concept-edge/concept a fainter shared echo. See AGENTS.md Resonance probe."
 }
 
 ^"compact_guide"{
@@ -239,5 +246,5 @@
   @operator_site_projection: ~"./operator-site-projection.spw"
   @charge_cycle: ~"./charge-cycle.spw"
   @measurement_contract: ~"./measurement-contract.spw"
-  @promptable_image_library_pass: ~"../../.agents/plans/promptable-image-library-pass/PLAN.md"
+  @promptable_image_library_pass: ~"../../.agents/plans/archive/promptable-image-library-pass/PLAN.md"
 }

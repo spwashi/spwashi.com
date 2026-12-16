@@ -1,11 +1,15 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-import { renderTemplate } from '../../template.mjs';
+import {
+  getTemplateStats,
+  renderTemplate,
+  resetTemplateStats,
+} from '../../template.mjs';
 import {
   DEFAULT_COPY_CONCURRENCY,
   DEFAULT_COPY_PROGRESS_INTERVAL,
@@ -16,6 +20,7 @@ import {
 } from './types.mjs';
 import {
   IMAGE_EXTENSIONS,
+  isErrnoCode,
   shouldExcludeBuildPath,
   toPosixPath,
 } from '../shared/build-topology.mjs';
@@ -27,8 +32,23 @@ function toPosix(value: string): string {
   return toPosixPath(value);
 }
 
-function relRepo(absPath: string): string {
+export function relRepo(absPath: string): string {
   return toPosix(path.relative(ROOT_DIR, absPath));
+}
+
+export async function listFilesRecursive(
+  directoryPath: string,
+  options: { includeSymlinks?: boolean } = {},
+): Promise<string[]> {
+  try {
+    const entries = await fs.readdir(directoryPath, { recursive: true, withFileTypes: true });
+    return entries
+      .filter((entry) => entry.isFile() || (options.includeSymlinks === true && entry.isSymbolicLink()))
+      .map((entry) => path.join(entry.parentPath || directoryPath, entry.name));
+  } catch (error) {
+    if (isErrnoCode(error, 'ENOENT')) return [];
+    throw error;
+  }
 }
 
 export function parsePositiveInteger(value: unknown, fallback: number): number {
@@ -60,6 +80,8 @@ export function parseArgs(argv: string[]): BuildOptions {
     sitemap: true,
     catalog: true,
     fingerprintAssets: true,
+    minifyJs: true,
+    minifyCss: true,
     local: false,
     quiet: false,
     copyConcurrency: parsePositiveInteger(process.env.BUILD_COPY_CONCURRENCY, DEFAULT_COPY_CONCURRENCY),
@@ -116,6 +138,18 @@ export function parseArgs(argv: string[]): BuildOptions {
       continue;
     }
 
+    if (arg === '--skip-minify') {
+      options.minifyJs = false;
+      options.minifyCss = false;
+      continue;
+    }
+
+    // Ship the CSS essays to the browser too, for a build meant to be read in DevTools.
+    if (arg === '--keep-css-comments') {
+      options.minifyCss = false;
+      continue;
+    }
+
     if (arg === '--quiet') {
       options.quiet = true;
       continue;
@@ -162,6 +196,10 @@ Modes:
                            and asset fingerprinting.
   --skip-fingerprint       Preserve core asset filenames instead of hashing them.
   --preserve-asset-names   Alias for --skip-fingerprint.
+  --skip-minify            Skip per-file minify of dist/public/js (rolldown)
+                           and the comment strip of dist/public/css.
+  --keep-css-comments      Keep comments in dist/public/css; JS still minifies.
+                           Stripping is the default.
 
 Paths:
   --out <dir>              Output directory. Default: dist
@@ -232,8 +270,29 @@ export async function rmrf(target: string): Promise<void> {
   await fs.rm(target, { recursive: true, force: true });
 }
 
-export async function copyFileOrRender(srcPath: string, dstPath: string): Promise<Exclude<CopyResult, 'skipped-directory' | 'skipped-missing' | 'skipped-special'>> {
-  await fs.mkdir(path.dirname(dstPath), { recursive: true });
+async function ensureDir(dirPath: string, cache?: Set<string>): Promise<void> {
+  if (cache) {
+    if (cache.has(dirPath)) return;
+    await fs.mkdir(dirPath, { recursive: true });
+    cache.add(dirPath);
+    let parent = path.dirname(dirPath);
+    while (parent && !cache.has(parent) && parent !== dirPath) {
+      cache.add(parent);
+      const next = path.dirname(parent);
+      if (next === parent) break;
+      parent = next;
+    }
+  } else {
+    await fs.mkdir(dirPath, { recursive: true });
+  }
+}
+
+export async function copyFileOrRender(
+  srcPath: string,
+  dstPath: string,
+  dirCache?: Set<string>,
+): Promise<Exclude<CopyResult, 'skipped-directory' | 'skipped-missing' | 'skipped-special'>> {
+  await ensureDir(path.dirname(dstPath), dirCache);
 
   if (srcPath.endsWith('.html')) {
     const source = await fs.readFile(srcPath, 'utf8');
@@ -247,29 +306,7 @@ export async function copyFileOrRender(srcPath: string, dstPath: string): Promis
 }
 
 export async function countFiles(dir: string): Promise<number> {
-  let count = 0;
-
-  let entries;
-  try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
-  } catch (error: any) {
-    if (error?.code === 'ENOENT') return 0;
-    throw error;
-  }
-
-  entries.sort((a, b) => a.name.localeCompare(b.name));
-
-  for (const entry of entries) {
-    const abs = path.join(dir, entry.name);
-
-    if (entry.isDirectory()) {
-      count += await countFiles(abs);
-    } else if (entry.isFile() || entry.isSymbolicLink()) {
-      count += 1;
-    }
-  }
-
-  return count;
+  return (await listFilesRecursive(dir, { includeSymlinks: true })).length;
 }
 
 export function runGit(args: string[]): string {
@@ -352,27 +389,31 @@ export function logDuplicateImages(duplicateGroups: string[][], logger: BuildLog
   }
 }
 
-export async function copyTrackedPath(repoPath: string, options: BuildOptions): Promise<CopyResult> {
+export async function copyTrackedPath(
+  repoPath: string,
+  options: BuildOptions,
+  dirCache?: Set<string>,
+): Promise<CopyResult> {
   const srcPath = path.join(ROOT_DIR, repoPath);
   const dstPath = path.join(options.outDir, repoPath);
   let stats;
 
   try {
     stats = await fs.lstat(srcPath);
-  } catch (error: any) {
-    if (error?.code === 'ENOENT') return 'skipped-missing';
+  } catch (error) {
+    if (isErrnoCode(error, 'ENOENT')) return 'skipped-missing';
     throw error;
   }
 
   if (stats.isDirectory()) return 'skipped-directory';
 
   if (stats.isSymbolicLink()) {
-    await fs.mkdir(path.dirname(dstPath), { recursive: true });
+    await ensureDir(path.dirname(dstPath), dirCache);
 
     try {
       await fs.unlink(dstPath);
-    } catch (error: any) {
-      if (error?.code !== 'ENOENT') throw error;
+    } catch (error) {
+      if (!isErrnoCode(error, 'ENOENT')) throw error;
     }
 
     const link = await fs.readlink(srcPath);
@@ -381,7 +422,7 @@ export async function copyTrackedPath(repoPath: string, options: BuildOptions): 
   }
 
   if (stats.isFile()) {
-    return copyFileOrRender(srcPath, dstPath);
+    return copyFileOrRender(srcPath, dstPath, dirCache);
   }
 
   return 'skipped-special';
@@ -396,13 +437,16 @@ export async function copyRepo(sourcePaths: string[], options: BuildOptions, log
     symlinked: 0,
     skipped: 0,
   };
+  const ensuredDirs = new Set<string>();
+
+  resetTemplateStats();
 
   async function worker(): Promise<void> {
     while (nextIndex < sourcePaths.length) {
       const repoPath = sourcePaths[nextIndex];
       nextIndex += 1;
 
-      const result = await copyTrackedPath(repoPath, options);
+      const result = await copyTrackedPath(repoPath, options, ensuredDirs);
 
       if (result === 'rendered') stats.rendered += 1;
       else if (result === 'copied') stats.copied += 1;
@@ -423,19 +467,45 @@ export async function copyRepo(sourcePaths: string[], options: BuildOptions, log
   const workerCount = Math.min(options.copyConcurrency, Math.max(sourcePaths.length, 1));
   await Promise.all(Array.from({ length: workerCount }, () => worker()));
 
+  const template = getTemplateStats();
+  stats.templateMs = template.renderMs;
+  stats.templatePartialHits = template.partialHits;
+  stats.templatePartialMisses = template.partialMisses;
+  stats.templateIncludes = template.includes;
+
+  if (stats.rendered > 0) {
+    logger.info(
+      `[build] template ms=${template.renderMs} includes=${template.includes}`
+      + ` partialHits=${template.partialHits} partialMisses=${template.partialMisses}`
+      + ` cacheSize=${template.partialCacheSize}`,
+    );
+  }
+
   return stats;
 }
 
-export function runNodeScript(scriptRelPath: string, args: string[] = []): void {
-  const result = spawnSync(process.execPath, [path.join(ROOT_DIR, scriptRelPath), ...args], {
-    cwd: ROOT_DIR,
-    stdio: 'inherit',
-    env: process.env,
+/**
+ * Run a generator beside the rest of the build. Output is buffered and handed
+ * back whole, so its lines never interleave with the build's own log.
+ */
+export function runNodeScript(scriptRelPath: string, args: string[] = []): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [path.join(ROOT_DIR, scriptRelPath), ...args], {
+      cwd: ROOT_DIR,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: process.env,
+    });
+    let output = '';
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', (chunk: string) => { output += chunk; });
+    child.stderr.on('data', (chunk: string) => { output += chunk; });
+    child.once('error', reject);
+    child.once('close', (status) => {
+      if (status === 0) resolve(output.trimEnd());
+      else reject(new Error(`[build] ${scriptRelPath} exited with code ${status}\n${output.trimEnd()}`));
+    });
   });
-
-  if (result.status !== 0) {
-    throw new Error(`[build] ${scriptRelPath} exited with code ${result.status}`);
-  }
 }
 
 export async function writeNoJekyll(outDir: string): Promise<void> {

@@ -10,18 +10,33 @@
 import { bus } from '/public/js/kernel/bus.js';
 import { annotateFloatingChromeElement } from '/public/js/kernel/dom-contracts.js';
 import { getOperatorDefinition, normalizeText } from '/public/js/kernel/shared.js';
+import { readViewportBox } from '/public/js/kernel/viewport.js';
 
 const HINT_CLASS = 'spw-pronunciation-hint';
 let initialized = false;
 let hintEl = null;
 
+let activeUnsubscribes = [];
+
 export function initPronunciationHints() {
   if (initialized) return;
   initialized = true;
 
-  bus.on('brace:charged', onBraceCharged);
-  bus.on('brace:discharged', onBraceDischarged);
+  const u1 = bus.on('brace:charged', onBraceCharged);
+  const u2 = bus.on('brace:discharged', onBraceDischarged);
+  activeUnsubscribes.push(u1, u2);
 }
+
+export function unmountPronunciationHints() {
+  hideHint();
+  for (const un of activeUnsubscribes) {
+    try { if (typeof un === 'function') un(); } catch (_) {}
+  }
+  activeUnsubscribes = [];
+  initialized = false;
+}
+
+export { unmountPronunciationHints as unmount };
 
 function onBraceCharged(event) {
   const { element, operator, targetKind } = event.detail;
@@ -69,7 +84,7 @@ function showHint(element, definition) {
 
   // Bounds check
   if (top < 8) top = rect.bottom + 8;
-  left = Math.max(8, Math.min(left, window.innerWidth - hintRect.width - 8));
+  left = Math.max(8, Math.min(left, readViewportBox().innerWidth - hintRect.width - 8));
 
   hintEl.style.top = `${top + window.scrollY}px`;
   hintEl.style.left = `${left}px`;

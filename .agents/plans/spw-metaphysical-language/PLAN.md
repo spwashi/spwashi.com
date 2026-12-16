@@ -1,10 +1,33 @@
 # Plan: spw-metaphysical-language
 
+**Status 2026-11-27.** Revisited at the creator's word (2026-10-27 and 2026-11-27), not archived: the theory advances through the four passes below plus **Curiosity as a Physics of Wonder** ([curiosity-physics-wonder-2026-11](../../../.spw/caches/curiosity-physics-wonder-2026-11.spw)) and **Spw as a CMS Ecosystem** ([spw-cms-mirrors-cauldron-2026-11](../../../.spw/caches/spw-cms-mirrors-cauldron-2026-11.spw)). Landed earlier: the plan, wip and index (`009acd60`); Pass 1's rewrite of the atlas language section (`a53d6477`) and expressiveness goals (`a75e6544`); the census of route expressions and variety roadmap (`00a1637c`, extended to 1,030 expressions in `expression-stagnation-and-variety-2026-11.spw`); and `@` settled as perspective regarding its operand in both layers (`25b7fb0a`). Active 2026-11-27 pass: make Spw do real structural work as a build-time `.spw` CMS projecting multi-lens copy (`[data-spw-copy-lens]`), Material Triptychs (`.prose · *scan · #>spw`), pre-reveal curiosity gaps (`~#expect`), and an `attention.productions` theater viewfinder, featured live on `/topics/software/spw/` and `/tools/spw-parser/`. Next after that refactor pass: the Pass 2 layout lab, the codex shell (`compound-expressions.spw#wonder_compound_consistency`), and the ground-up Spw-native cauldron register with [spellcraft-authoring](../spellcraft-authoring/PLAN.md).
+
+**Related:** [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) · [compositional-css-electrostatics](../archive/compositional-css-electrostatics/PLAN.md) · [language-reclustering](../archive/language-reclustering/PLAN.md). **Absorbed 2026-10-10:** [spw-architecture-ecology](../archive/spw-architecture-ecology/PLAN.md) (wave D).
+
 Mature Spw from a site grammar into a described metaphysical language: a complete
 construct codex, a sigil-property study that arbitrates semantic alignment, a
 production-and-manufacturing ladder that carries the language into physical and
 commercial form, and integration briefs that project the language into other
 industries without diluting its physics.
+
+## Passes (2026-10-27)
+
+Each pass ends with its wonder answered or its stream saying what the probe showed, and `npm run plans:twinkle` names the plans that cite what it moved. The workstreams below stay as the theory's reference.
+
+1. **Copy.** The atlas's language section (`/topics/software/spw/#language-evolution-v04`) and the two operator pages most read say what the language does in the theory's imagery: operators prime, braces hold, positions carry force. The id stays, since inbound links use it. Gate: the creator's words. Sensors: `audit:copy:accessor`, `audit:page-structure`. Wonder: `wonder_metaphysical_depth_copy`. Landed 2026-11-05: the section, now "Language evolution: capabilities, inquiry loop & open affordances (v0.4 track)", and the parser's specimen notes (a53d6477); the operator paragraph names prime, traverse and precipitate; `#expressiveness-goals` (a75e6544). A reading on 2026-11-06 found the section still mostly schema, now a capability ledger rather than a version roadmap. A proposal for the creator's pass: each capability card already wears a sigil head (`#:axes`, `~"path"#id`, `?probe !run`, `>stem`, `<channel>`, `{a}.{b}.{c}`), so one sentence per card saying what that mark does, in the theory's imagery (primes, holds, carries force), would teach the theory through cards a reader already scans.
+2. **Parse to layout.** One lab under `/design/experiments/` takes an authored expression that reads whole with scripts off (`pre > code.language-spw`) and, with scripts, lays out the workbench reader's parse as nested regions: a body inside a body, roles painted by `semantic/spw-highlight.js`, brace geometry from `semantic/spw-expression-geometry.js`. Specimens come from `.spw/language/expressions/`, since route expressions do not nest. No new `data-spw-*` family; the lab keeps its state on its own element. The floating chrome offers its pieces as the first live specimens ([floating-chrome-stack](../floating-chrome-stack/FIX.md), "Useful, Spw-native chrome"), and `[ ]` may be drawn as a frame around the word (`.spw/caches/operator-consistency-2026-10.spw#wonder_square_as_frame`). Waits on nothing to build; verified by the lab reading whole with scripts off and a phone still; the look is the creator's in a browser. Wonder: `wonder_metaphysical_depth_layout`.
+3. **CSS depth.** Brace depth and charge as static depth: elevation and offset from `systems/surfaces/palette-depth.css` tokens, perspective only inside the lab, nothing on the shell header (its containing-block guard), reduced motion honoured. It ends at a demo; the creator approves the look in a browser. Wonder: `wonder_metaphysical_depth_css`.
+4. **Field.** Runs only if pass 3's demo leaves charge unshown. Canvas 2D through `media/canvas-accents.js` first; WebGL after that, written by hand, since a library is a new package and needs review. The field is an addition: the layout is the reading, with or without it. Wonder: `wonder_metaphysical_depth_field`.
+
+### Expression variety (2026-11-05, proposed, not decided)
+
+The census and the roadmap live in `.spw/caches/expression-projection-precipitation-2026-11.spw` (`^"variety_roadmap_2026_11"`, 00a1637c), with the gates restated at `.spw/conventions/compound-expressions.spw:100`. Rechecked 2026-11-06 against `SPW_EXPRESSION_MANIFEST`: 986 expressions, 625 `ident` joins and no `project`, no nested brace on any route, 7 prefix-led and none postfix, and 17 of 17 charged expressions with no word.
+
+1. **Slot reader and manifest fidelity** (`expression-query.js`, `build-expression-manifest.mjs`). The prefix half is [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) Slice 2; the valence half waits on `#>wonder_compound_consistency_charge`.
+2. **The 17 wordless charges.** An alternative to slice 1's valence half; same wonder.
+3. **Herbarium forms on flagship routes.** The creator, route by route, only where a reader, lens, kinship or the cauldron reads the difference (the cache's `authoring_litmus_tests.test_4`).
+4. **Cross-route stems and mode rings** for `kinOf()` in `expression-resonance.js`. The creator; a shared mode vocabulary is a taste call.
+5. **A variety receipt** printed by `npm run manifest:expressions`. Waits on nothing.
 
 ## Public Goal
 
@@ -24,14 +47,14 @@ it is the product line maturing.
 
 The canon has grown faster than its self-description, and the seams show:
 
-- **Registry drift.** The original set (`~ # . ? ! * & @ ^ <> () [] {}`) in
-  `operator-semantics.spw#lineage`, the site registry in
-  `operator-alignment.spw`, and the fourteen-family list in
-  `spw-operator-pages/wip.spw` (`#> #: . ^ ~ ? @ * & = $ % ! >`) do not agree
-  on membership, and no surface says which list is authoritative for which
-  layer.
-- **Assignment drift.** `@` is glossed "enters perspective" in
-  `operator-alignment.spw` but corrected to **ref** in author feedback; `%` is
+- **Registry drift.** Resolved (868e9b6b, 2026-09): `public/js/kernel/operator-detection.js`
+  is the one character table; canonical types and atlas slugs are mapped in
+  `.spw/language/operator-namespace-alignment.spw` (`^"table"`), and each sigil
+  table names its relation to the workbench there (`^"workbench_relation"`,
+  7f7e091c). The blog legend now speaks the workbench's names, and `@`'s site aliases read perspective, situate, observer (`operator-site-projection.spw`, 25b7fb0a).
+- **Assignment drift.** `@` was two layers on one character; the creator
+  settled it on 2026-10-27 as perspective regarding its operand, in both
+  layers (`operator-semantics.spw`, `workbench_canon`); `%` is
   listed as "meta"/"normalize" while the author reads the glyph as
   **measurement/reduction** (ratio, partition, collapse-to-a-measure); `&`
   (subject) sits ambiguously between `.` and `^` and may reduce into `.`
@@ -110,9 +133,9 @@ drift-ledger entry (Workstream B), not a silent rewrite.
 ## Workstream B — Sigil Property Study & Alignment Protocol
 
 **Deliverables:**
-- `.agents/plans/spw-metaphysical-language/sigil-property-matrix.spw` — the
+- `.agents/plans/spw-metaphysical-language/sigil-property-matrix.spw` (proposed, never written) — the
   study artifact (plan-local until stable).
-- `.spw/conventions/sigil-alignment-protocol.spw` — the durable arbitration
+- `.spw/conventions/sigil-alignment-protocol.spw` (proposed) — the durable arbitration
   rule, promoted once the matrix has evidence.
 - A **drift ledger** section in the matrix with one claim chain per open drift.
 
@@ -168,7 +191,7 @@ drift-ledger entry (Workstream B), not a silent rewrite.
 
 | id | tension | evidence to gather |
 |---|---|---|
-| drift-at-001 | `@` = ref (author) vs perspective (registry) | glyph lineage (@ = address/handle), atlas copy, runtime `data-spw-operator='@'` uses; candidate synthesis: *ref-as-entered-perspective* — a reference you can stand inside |
+| drift-at-001 | `@` layering: perspective in the operator set vs ref/address in `.spw` notation (`@name: ~"path"`). **Settled 2026-10-27** (the creator, 25b7fb0a): perspective regarding its operand in both layers; `@name:` declares a named vantage | glyph lineage (@ = address/handle) stays as evidence for the matrix; the candidate synthesis held, *ref-as-entered-perspective*, a reference you can stand inside |
 | drift-pct-002 | `%` = meta/normalize vs measurement/reduction | glyph geometry (two masses over a divider), `measurement-contract.spw`, `%` chip uses |
 | drift-amp-003 | `&` subject placement; possible reduction into `.` (subject-as-traversal: pointing and reaching-into as one gesture) | composition-family uses of `&`, brace-gesture data, confluence copy |
 | drift-hash-004 | `#`-repetition as dimensional channel tuning (d1 time … d5 meaning) — undocumented | `#`/`##` uses in .spw files, dimension-vocabulary.spw, cognitive-navigation dimensions |
@@ -386,34 +409,20 @@ research and arbitration never fork.
 - This plan's `wip.spw` and `index.spw` as the working/index surfaces.
 
 **Out of scope (this plan):**
-- Rewriting operator atlas pages wholesale (route through `spw-operator-pages`
-  once drifts resolve).
-- Runtime widget development (route through `interaction-grammar` /
-  `interaction-loop-contract`).
+- Rewriting operator atlas pages wholesale (the archived
+  `spw-operator-pages` handed them to copy passes like Pass 1).
+- Runtime widget development (route through [interaction-grammar](../interaction-grammar/PLAN.md);
+  instruments that read and write a line are [brace-semantics](../brace-semantics/PLAN.md) D).
 - Any actual print vendor selection, fulfillment, or storefront.
 - Renaming `data-spw-*` attributes before their drift entry is arbitrated and
   validated (stability rule from `operator-alignment.spw` holds).
 - Workbench canon changes under `.spw/_workbench/` (site bridges only).
 
-## Predicted File Surfaces
+## File surfaces
 
-- `[NEW] .agents/plans/spw-metaphysical-language/PLAN.md` (this file)
-- `[NEW] .agents/plans/spw-metaphysical-language/wip.spw`
-- `[NEW] .agents/plans/spw-metaphysical-language/index.spw`
-- `[NEW] .agents/plans/spw-metaphysical-language/sigil-property-matrix.spw`
-- `[NEW] .agents/plans/spw-metaphysical-language/sigil-physics-research.spw`
-- `[NEW] .agents/plans/spw-metaphysical-language/industry-briefs/*.spw` (8)
-- `[NEW?] .spw/philosophy/evolution-fabric.spw` — gated on sigil-evolution-005
-  evidence
-- `[NEW] .spw/conventions/construct-codex.spw`
-- `[NEW] .spw/conventions/sigil-alignment-protocol.spw` (promoted from matrix)
-- `[MOD] .spw/conventions/index.spw` — register codex + protocol
-- `[MOD] .spw/site.spw` — root refs for the new conventions
-- `[MOD] .spw/conventions/operator-alignment.spw` — arbitrated drift updates
-- `[MOD] .agents/plans/README.md` — one index line
-- `[MOD?] topics/software/spw/index.html` — codex/atlas cross-link once codex
-  lands (copy only)
-- `[MOD?] .spw/surfaces/product-lines.spw` — manufactured-artifact rung note
+- Landed: `PLAN.md`, `wip.spw`, `index.spw` (009acd60), `sigil-physics-research.spw`, `data-model-qa.spw`, `public-workshop-ecology.spw`.
+- Proposed, never written: `.spw/conventions/construct-codex.spw` (registered in `.spw/conventions/index.spw` and `.spw/site.spw`), `sigil-property-matrix.spw`, `.spw/conventions/sigil-alignment-protocol.spw` (promoted from the matrix), `industry-briefs/*.spw` (eight), and `.spw/philosophy/evolution-fabric.spw` (gated on sigil-evolution-005 evidence).
+- Changed only through an arbitrated drift: `.spw/conventions/operator-alignment.spw`, the atlas (`topics/software/spw/index.html`, copy only), `.spw/surfaces/product-lines.spw` (a manufactured-artifact rung).
 
 ## Focus Dimension & Fixity
 
@@ -450,7 +459,7 @@ research and arbitration never fork.
 
 ## Validation Loop
 
-- `git diff --check`; `npm run check` after any HTML/CSS/JS touch.
+- `git diff --check`; `npm run check:local` after any HTML/CSS/JS touch.
 - Codex completeness probe: every `data-spw-operator` value and every sigil in
   `operator-alignment.spw#operator_registry` has a codex entry (`rg` audit).
 - Drift-ledger probe: each ledger row has claim_id, evidence refs, and status.
@@ -469,32 +478,23 @@ research and arbitration never fork.
 
 ## Phased Commits
 
-1. `#[spw-lang] — plan, wip, and index for the metaphysical-language track`
-2. `&[codex] — construct codex convention with census, entry shape, and bridges`
-3. `%[sigils] — sigil property matrix, drift ledger, and evidence gathering`
-4. `?[show] — sigil-physics research program, axes, claims, and segment format`
-5. `=[protocol] — sigil alignment protocol promoted with arbitration order`
-6. `![drift] — first arbitrated drift lands across registry, atlas copy, and codex`
-7. `^[manufacture] — production ladder contract + deck/object-kit/overlay pilots`
-8. `*[segment] — first show segment recorded: pre-registered probe, result, edition`
-9. `~[industries] — eight integration briefs; pilots for learning/RPG/agents/show`
-10. `.[maintenance] — plan-maintenance handoff, index wiring, archive notes`
+Landed: 1, the plan, wip and index (009acd60). Commits 2 to 10 (codex, matrix, show program, protocol, first arbitrated drift, manufacture, first segment, industries, maintenance) keep their order in `wip.spw` `^["commits"]`; since 2026-10-27 the passes lead, and commit 2, the codex shell, opens when a pass records a drift.
 
 ## Open Questions
 
 - Should the codex live as one dense file or a directory
-  (`.spw/conventions/codex/`) once entries exceed ~20? (Split rule from
+  (`.spw/conventions/codex/`, proposed) once entries exceed ~20? (Split rule from
   spw-surface-normalization applies.)
 - Is the sigil-craft correspondence (charged compressed intent) public copy or
   editor-layer lore? It is the strongest metaphysical claim and the easiest to
-  misread as decoration.
+  misread as decoration. Held as `#>wonder_metaphysical_sigil_craft_register`,
+  since Pass 1's words decide it in practice.
 - Does the labeled-brace coverage algebra deserve its own convention now, or
-  after the selection-span runtime stabilizes?
+  after the selection-span runtime stabilizes? It waits on
+  [brace-semantics](../brace-semantics/PLAN.md) decision 4 (nesting only, or overlap),
+  since the parser sets no label today.
 - Which industry brief earns the second physical artifact — recipe card
   (culinary) or cue sheet (show production)?
-- Where does the arbitrated `@` reading leave `~`? If `@` is ref, `~` may
-  narrow toward potential/thread exclusively — that cascade needs its own
-  ledger row before any copy changes.
 - Episode one: a single sigil, or one cross-sigil probe (the verso trial runs
   the whole set at once)?
 - Live-first or capture-first for the show — staged episodes, or TikTok-scale
@@ -504,14 +504,17 @@ research and arbitration never fork.
 - Do sound signatures need a notation of their own, or does the existing
   expression syntax suffice as a score?
 
+## Absorbed 2026-10-10 — spw-architecture-ecology
+
+[spw-architecture-ecology](../archive/spw-architecture-ecology/PLAN.md) landed its relational graph, ecology coordinators and owner registry (2248aea8). Two things are still owed, and both are here now:
+
+- **Wave D, the codex shell.** `.spw/conventions/construct-codex.spw` (not written yet) with a header, a `drift_ledger` facet, and operator entry stubs. It opens with the drifts the passes measured (Status above).
+- **Rule kept: the minimal shell first.** The shell bridges to owner conventions with `@refs` and adds only shape and drift notes. This plan owns any expansion past it.
+
+Not carried: `scripts/validate-conventions.mjs` was never written, and `.spw` checks now go through the workbench CLI (`spw:doctor`, `spw:format:check`). Wave H, slimming `site.spw`, goes to [agent-optimization](../agent-optimization/PLAN.md).
+
 ## Agentic Hygiene
 
-- Plan follows `spw-feature-planning`; maintenance routes through
-  `spw-plan-maintenance`.
-- Related owner plans: `operator-semantics-refinement` (lineage/physics),
-  `spw-operator-pages` (atlas routes), `operator-resonance-alignment`,
-  `production-demonstration-pass` (media pipeline),
-  `spw-surface-normalization` (.spw navigability), `relational-attention-media`
-  (media seeds), `professional-skill-development-worldbuilding` (proof loop).
-- New durable concepts wire through `site.spw`, `conventions/index.spw`, and
-  the planning ecology per its invariants.
+- Live neighbours: [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) (the loop each pass runs; the prefix half of variety slice 1), [brace-semantics](../brace-semantics/PLAN.md) (labels, the instrument, the element round trip), [operator-resonance-alignment](../operator-resonance-alignment/PLAN.md) (public sigil verbs), [floating-chrome-stack](../floating-chrome-stack/FIX.md) (chrome as Pass 2 specimens), [spw-quest](../spw-quest/PLAN.md) (`/constructs`, where the drifts were measured).
+- Archived owners cited above, under `../archive/`: `operator-semantics-refinement` (lineage, physics; its reference is `.spw/conventions/operator-semantics.spw`), `spw-operator-pages`, `production-demonstration-pass`, `promptable-image-library-pass`, `spw-surface-normalization`.
+- New durable concepts wire through `site.spw`, `conventions/index.spw`, and the planning ecology per its invariants.

@@ -1,0 +1,393 @@
+<spw-page
+    title="Literal Spw Parser · Spwashi Tools"
+    description="Edit real Spw source and inspect the workbench parser"
+    canonical="https://spwashi.com/tools/spw-parser/"
+    og_title="Literal Spw Parser · Spwashi Tools"
+    og_description="Proof that Spw parses: real source, real tokens, a real AST, and visible diagnostics in the browser."
+    og_image="https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg"
+    og_image_alt="Literal Spw Parser tool on Spwashi."
+    keywords="Spw parser, AST, tokens, diagnostics, language workbench, browser parser, local-first"
+    breadcrumb_label="Literal Spw Parser · Spwashi Tools"
+    header_current="Literal Spw Parser · Spwashi Tools"
+    header_current_href="/tools/spw-parser/"
+    header_indicator="tools-spw-parser"
+    surface="tools-spw-parser"
+    page_family="toolbench"
+    page_role="parser-proof"
+    page_modes="edit inspect compare load"
+    wonder="literal structure consequence"
+    route_family="toolbench language proof"
+    layout="atlas"
+    features="operators navigator console"
+    related_routes="/tools/|/about/|/topics/film/|/topics/software/spw/|/topics/software/parsers/|/tools/budgeting/|/topics/math/combinatorics/|https://github.com/spwashi/spw-workbench"
+    stylesheet_mode="scoped"
+></spw-page>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <spw-site-head></spw-site-head>
+</head>
+<body data-spw-surface="tools-spw-parser"
+    data-spw-stylesheet-mode="scoped"
+    data-spw-features="operators navigator console"
+    data-spw-route-family="toolbench language proof"
+    data-spw-context="analysis"
+    data-spw-wonder="literal structure consequence"
+    data-spw-page-family="toolbench"
+    data-spw-page-modes="edit inspect compare load"
+    data-spw-page-seed="page_tools_spw_parser"
+    data-spw-page-role="parser-proof"
+    data-spw-layout="atlas"
+    data-spw-section-handle-desktop="auto"
+    data-spw-related-routes="/tools/|/about/|/topics/film/|/topics/software/spw/|/topics/software/parsers/|/tools/budgeting/|/topics/math/combinatorics/|https://github.com/spwashi/spw-workbench" data-spw-display-layer="reader">
+    <a class="skip-link" href="#main-content">Skip to parser</a>
+
+    <spw-site-header
+        current="Spw Parser"
+        current_href="/tools/spw-parser/"
+        indicator="probe"
+        seed="page_tools_spw_parser__site_header"
+        related_routes="/tools/|/about/|/topics/film/|/topics/software/spw/|/topics/software/parsers/|/tools/budgeting/|/topics/math/combinatorics/|https://github.com/spwashi/spw-workbench"
+        context_relevance="Spw parser AST tokens diagnostics practices film year-mix language sync"
+        nav_items="Home:/|Tools:/tools/|Spw:/topics/software/spw/|Parsers:/topics/software/parsers/|Settings:/settings/"
+    ></spw-site-header>
+
+    <main id="main-content" tabindex="-1" aria-labelledby="parser-title"
+        data-spw-kind="surface"
+        data-spw-role="reference"
+        data-spw-context="analysis"
+        data-spw-seed="page_tools_spw_parser__main">
+        <article>
+            <section class="spw-frame" data-spw-region-role="entry-spine" id="parser-proof"
+                data-spw-kind="frame"
+                data-spw-role="orientation"
+                data-spw-form="brace"
+                data-spw-context="analysis"
+                data-spw-wonder="literal structure consequence"
+                data-spw-affordance="orient"
+                data-spw-liminality="entry"
+                data-spw-category-family="workshop"
+                data-spw-locality="high"
+                data-spw-consequence="framing"
+                data-spw-promptability="visible"
+                data-spw-collectability="high"
+                data-spw-seed="page_tools_spw_parser__hero"
+                data-spw-semantic-expression="^parser(browser){ source ~&gt; tokens ~&gt; ast }&lt;exact&gt;"
+                data-spw-region-purpose="public-spine"
+                data-spw-region-role="entry-spine">
+                <div class="frame-topline" data-spw-slot="header">
+                    <a class="frame-sigil" href="#literal-parser" data-spw-operator="frame">#&gt;literal_parser</a>
+                    <div class="spec-strip">
+                        <span class="spec-pill" data-cluster="tool">real parser</span>
+                        <span class="spec-pill" data-cluster="tool">browser-local</span>
+                        <span class="spec-pill" data-cluster="tool">lossless check</span>
+                    </div>
+                </div>
+                <h1 id="parser-title">Literal Spw Parser</h1>
+                <p id="parser-lede" data-spw-textual-role="lede" data-spw-copy-unit="parser.hook.lede" data-spw-semantic-expression="!parse{ source; tokens; ast; reconstruction }">This is the parser, running in your browser. Edit Spw on the left and inspect its live outline, tokens, AST, diagnostics, and exact reconstruction right beside it.</p>
+                <p class="literal-parser-intro-note">Runs the pinned <a href="https://github.com/spwashi/spw-workbench">spw-workbench</a> reader shared with <a href="https://spw.quest/parser/">spw.quest</a>. Pick a starter scene, click a specimen from across the site, or open any local <code>.spw</code> file.</p>
+                <nav class="frame-operators" aria-label="Parser proof routes">
+                    <a class="spw-chip" data-spw-handle="true" href="#literal-parser" data-spw-operator="perspective" data-spw-action="enter">@parse_source</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#proof-output" data-spw-operator="action">!inspect[ast]</a>
+                    <a class="spw-chip" data-spw-handle="true" href="?spw_sample=practices#literal-parser" data-spw-operator="integration">^practices</a>
+                    <a class="spw-chip" data-spw-handle="true" href="?spw_sample=year#literal-parser" data-spw-operator="potential">~year_mix</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#v04-specimen-suite" data-spw-operator="frame">#&gt;v04_specimens</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#what-this-proves" data-spw-operator="frame">#&gt;proof_boundary</a>
+                    <a class="spw-chip" data-spw-handle="true" href="https://github.com/spwashi/spw-workbench/tree/main/packages/spw-seed/src/parser" data-spw-operator="potential" data-spw-action="explore">~parser_source</a>
+                </nav>
+            </section>
+
+            <section class="spw-frame literal-parser" id="literal-parser"
+                data-parser-tool
+                data-parser-view="all"
+                data-spw-feature="spw-literal-parser"
+                data-spw-kind="frame"
+                data-spw-role="reference"
+                data-spw-form="square"
+                data-spw-context="analysis"
+                data-spw-wonder="literal structure consequence"
+                data-spw-affordance="act"
+                data-spw-liminality="threshold"
+                data-spw-category-family="workshop"
+                data-spw-locality="high"
+                data-spw-consequence="memory"
+                data-spw-promptability="visible"
+                data-spw-collectability="high"
+                data-spw-seed="page_tools_spw_parser__tool"
+                data-spw-semantic-expression="literal_parser[source]{tokens.ast.diagnostics.reconstruction}">
+                <header class="frame-heading literal-parser-topline" data-spw-slot="header">
+                    <div class="literal-parser-heading-main">
+                        <a class="frame-sigil" href="#literal-parser" data-spw-operator="perspective">@parse</a>
+                        <h2>Source → evidence</h2>
+                    </div>
+                    <p class="literal-parser-provenance-note" data-spw-textual-role="note">Parser build: <strong data-parser-provenance>spw-workbench</strong></p>
+                </header>
+
+                <nav class="literal-parser-scenes" aria-label="Start from a scene">
+                    <span class="literal-parser-tray-label">Scenes</span>
+                    <div class="literal-parser-scene-grid">
+                        <a class="literal-parser-scene-card" data-parser-scene="character-beat" href="?spw_source=%23%3Echaracter_beat%0Ascene%5Bcrossroads%5D%7B%0A++stance+%3D+%22hold+the+gate%22%0A++tension+%3D+%22two+promises+collide%22%0A++%7E%3Cnext%3E%22release+the+key%22%0A%7D&amp;spw_source_name=character-beat.spw#literal-parser">
+                            <strong>Character Beat</strong>
+                            <span>Stance, colliding tension, and a queued next turn.</span>
+                        </a>
+                        <a class="literal-parser-scene-card" data-parser-scene="site-card" href="?spw_source=%23%3Esite_card%0Acard%5Bcatalyst%5D%7B%0A++claim+%3D+%22proof+stays+local%22%0A++evidence+%3D+%23%5Bsource%2C+tokens%2C+ast%5D%0A%7D%3Cnext%3E&amp;spw_source_name=site-card.spw#literal-parser">
+                            <strong>Site Card</strong>
+                            <span>Catalyst claim holding evidence and projecting forward.</span>
+                        </a>
+                        <a class="literal-parser-scene-card" data-parser-scene="system-transition" href="?spw_source=%23%3Esystem_transition%0A%7Barrival%7D.%7Bprepare%7D.%7Bcommit%7D+%7E%3E+%5Bsettled%5D%0Atransition%5Bmode%5D%7B%0A++before+%3D+%22draft%22%0A++after+%3D+%22published%22%0A%7D&amp;spw_source_name=system-transition.spw#literal-parser">
+                            <strong>System Transition</strong>
+                            <span>Dot-crawl sequence resolving into a settled mode.</span>
+                        </a>
+                    </div>
+                </nav>
+
+                <div class="literal-parser-samples-row">
+                    <span class="literal-parser-tray-label">Specimens</span>
+                    <div class="literal-parser-samples" role="group" aria-label="Parser samples">
+                        <button type="button" data-parser-sample="proof">minimal proof</button>
+                        <button type="button" data-parser-sample="contract">contract</button>
+                        <button type="button" data-parser-sample="navigation">navigation</button>
+                        <button type="button" data-parser-sample="diagnostic">diagnostic</button>
+                        <button type="button" data-parser-sample="beans">beans combinatorics</button>
+                        <button type="button" data-parser-sample="practices">practices</button>
+                        <button type="button" data-parser-sample="sync">language sync</button>
+                        <button type="button" data-parser-sample="film">film</button>
+                        <button type="button" data-parser-sample="year">year mix</button>
+                        <button type="button" data-parser-sample="v04_claims">v0.4 claims</button>
+                        <button type="button" data-parser-sample="profiles">profiles</button>
+                        <button type="button" data-parser-sample="dot_crawl">dot crawl</button>
+                        <button type="button" data-parser-sample="stem_projection">stem projection</button>
+                        <button type="button" data-parser-sample="boonhonk">boonhonk genre</button>
+                        <button type="button" data-parser-sample="curiosity_physics">curiosity physics</button>
+                        <button type="button" data-parser-sample="cms_seed">CMS seed</button>
+                        <button type="button" data-parser-sample="attention_shot">attention shot</button>
+                    </div>
+                </div>
+
+                <p class="literal-parser-place" id="parser-place" data-parser-place hidden>
+                    <span data-parser-place-says></span>
+                    <a data-parser-place-link href="#what-this-proves">What this proves</a>
+                </p>
+
+                <div class="literal-parser-workspace">
+                    <div class="literal-parser-pane literal-parser-pane--source">
+                        <section class="literal-parser-editor" id="parser-source" aria-labelledby="parser-source-title">
+                            <header>
+                                <div class="literal-parser-editor-title">
+                                    <h3 id="parser-source-title">Literal source</h3>
+                                    <span class="literal-parser-source-name" data-parser-source-name>editable literal</span>
+                                </div>
+                                <div class="literal-parser-editor-controls">
+                                    <button type="button" class="literal-parser-tool-btn" data-parser-copy>Copy</button>
+                                    <button type="button" class="literal-parser-tool-btn" data-parser-clear>Clear</button>
+                                    <label class="literal-parser-file-action">
+                                        <span>Open .spw</span>
+                                        <input type="file" accept=".spw,text/plain" data-parser-file>
+                                    </label>
+                                </div>
+                            </header>
+                            <div class="literal-parser-field spw-source" data-parser-field>
+                                <pre class="literal-parser-paint" aria-hidden="true"><code data-parser-paint></code></pre>
+                                <textarea data-parser-source aria-label="Literal Spw source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="parser-live-status parser-keys">^[literal_parser]{
+  source = "Spw stays readable."
+  proof = #[tokens, ast, diagnostics]
+  ~&lt;authority&gt;"spw-workbench"
+}</textarea>
+                            </div>
+                            <footer class="literal-parser-editor-footer">
+                                <div class="literal-parser-editor-meta">
+                                    <output class="literal-parser-cursor" data-parser-cursor aria-label="Caret position">Ln 1, Col 1</output>
+                                    <p class="literal-parser-keys" id="parser-keys">Tab indent · Shift+Tab outdent · Enter keeps indent · Esc then Tab leaves</p>
+                                </div>
+                                <p data-spw-textual-role="note" id="parser-live-status" data-parser-status aria-live="polite">Waiting for the parser.</p>
+                            </footer>
+                        </section>
+
+                        <aside class="literal-parser-metrics" aria-label="Parse proof">
+                            <div>
+                                <span>parse</span>
+                                <output data-parser-metric="parse">—</output>
+                            </div>
+                            <div>
+                                <span>reconstruction</span>
+                                <output data-parser-metric="reconstruction">—</output>
+                            </div>
+                            <div>
+                                <span>tokens</span>
+                                <output data-parser-metric="tokens">—</output>
+                            </div>
+                            <div>
+                                <span>AST nodes</span>
+                                <output data-parser-metric="nodes">—</output>
+                            </div>
+                            <div>
+                                <span>depth</span>
+                                <output data-parser-metric="depth">—</output>
+                            </div>
+                            <div>
+                                <span>anchors</span>
+                                <output data-parser-metric="anchors">—</output>
+                            </div>
+                            <div>
+                                <span>time</span>
+                                <output data-parser-metric="time">—</output>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <section class="literal-parser-pane literal-parser-pane--inspector" id="proof-inspector" aria-label="Parse output inspector">
+                        <div class="literal-parser-view-bar" role="group" aria-label="Inspector view filter">
+                            <button type="button" data-parser-view="all" aria-pressed="true">All panes</button>
+                            <button type="button" data-parser-view="outline" aria-pressed="false">Outline <span class="literal-parser-count" data-parser-count="outline">0</span></button>
+                            <button type="button" data-parser-view="tokens" aria-pressed="false">Tokens <span class="literal-parser-count" data-parser-count="tokens">0</span></button>
+                            <button type="button" data-parser-view="ast" aria-pressed="false">AST <span class="literal-parser-count" data-parser-count="nodes">0</span></button>
+                            <button type="button" data-parser-view="diagnostics" aria-pressed="false">Diagnostics <span class="literal-parser-count" data-parser-count="diagnostics">0</span></button>
+                        </div>
+
+                        <div class="literal-parser-output" id="proof-output">
+                            <details open class="literal-parser-reading-panel" data-parser-panel="outline">
+                                <summary><span>Outline</span><small>select a row to jump cursor</small></summary>
+                                <ol class="literal-parser-outline" data-parser-outline aria-label="Outline, as the editor shows it"></ol>
+                            </details>
+                            <details open data-parser-panel="diagnostics">
+                                <summary><span>Diagnostics</span><small>errors, warnings, and file checks</small></summary>
+                                <ul class="literal-parser-diagnostics" data-parser-diagnostics aria-live="polite"></ul>
+                            </details>
+                            <details open data-parser-panel="tokens">
+                                <summary><span>Tokens</span><small>lexer order + spans</small></summary>
+                                <ol class="literal-parser-token-list" data-parser-tokens></ol>
+                            </details>
+                            <details open data-parser-panel="ast">
+                                <summary><span>AST</span><small>parser-owned node types + spans</small></summary>
+                                <pre class="literal-parser-ast" data-parser-ast aria-label="Abstract syntax tree">null</pre>
+                            </details>
+                        </div>
+                    </section>
+                </div>
+
+                <p class="spw-card-doors" data-parser-doors hidden></p>
+
+                <noscript>
+                    <p data-spw-textual-role="note">JavaScript is required to run the parser. The source remains readable without it.</p>
+                </noscript>
+
+                <div class="literal-parser-actions" id="app-loading">
+                    <a class="spw-chip" data-spw-handle="true" href="/tools/spw-parser/#literal-parser" data-parser-app-link data-spw-operator="action">!load[source_into_app]</a>
+                    <button class="spw-chip" data-spw-handle="true" type="button" data-parser-install data-spw-operator="potential" data-spw-action="explore">~install_spw_app</button>
+                    <p>Creates a shareable URL holding this exact source for the installed Spw app or direct <code>.spw</code> handoff.</p>
+                </div>
+            </section>
+
+            <section class="spw-frame" id="v04-specimen-suite"
+                data-spw-kind="frame"
+                data-spw-role="reference"
+                data-spw-form="brace"
+                data-spw-context="analysis"
+                data-spw-wonder="literal structure consequence"
+                data-spw-affordance="inspect"
+                data-spw-liminality="threshold"
+                data-spw-category-family="register"
+                data-spw-locality="high"
+                data-spw-consequence="model"
+                data-spw-promptability="visible"
+                data-spw-collectability="high"
+                data-spw-seed="page_tools_spw_parser__v04_specimens"
+                data-spw-semantic-expression="workbench[v04]{claims.profiles.crawl.stems}">
+                <i class="spw-ornament-brace" aria-hidden="true"></i>
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#v04-specimen-suite" data-spw-operator="frame">#&gt;v04_designer_specimens</a>
+                    <h2>Language capability &amp; v0.4 design specimens</h2>
+                </header>
+                <p data-spw-textual-role="note">These specimens test both settled language capabilities (runnable claims/probes, dot-crawl joins, separator algebra, combinatoric genre) and historical v0.4 design probes (<code>!:profile</code>, <code>&gt;stem</code>) against the live browser parser kernel. Load any specimen to inspect token spans, AST depth, and how candidate constructs either became capability contracts or retired into simpler conventions.</p>
+                <div class="frame-grid frame-grid--dense">
+                    <article class="spw-panel">
+                        <h3>Claims &amp; Probes (<a href="?spw_sample=v04_claims#literal-parser">load</a>)</h3>
+                        <p><code>owner_claim</code> and <code>#&gt;wonder_*</code> blocks pair hypotheses (<code>?["..."]{}</code>) with runnable probes (<code>!probe{ "..." }</code>); closing the loop onto a claim is the proposed <code>inquiry.loop/1</code>. See <a href="/topics/software/spw/#language-evolution-v04">inquiry loop &amp; claims</a>.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>File Profiles (<a href="?spw_sample=profiles#literal-parser">load</a>)</h3>
+                        <p>Historical <code>!:profile "convention"</code> specimen: tested as explicit syntax, now retired in favor of path-inferred file homes plus <code>#:layer</code> / <code>#:operation</code> / <code>#:fixity</code> headers (<code>header.axes/1</code>). See <a href="/topics/software/spw/#language-evolution-v04">header axes</a>.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Dot-Crawl Joins (<a href="?spw_sample=dot_crawl#literal-parser">load</a>)</h3>
+                        <p>Crawl traverses complete braces (<code>{a}.{b}.{c}</code>). Tight <code>a.b.c</code> is one identifier. Inside a brace, comma holds a co-present set; semicolon orders a sequence; <code>~&gt;</code> relays a path. Pillar: <a href="/topics/software/spw/#join-crawl">joins</a>.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Stem Projections (<a href="?spw_sample=stem_projection#literal-parser">load</a>)</h3>
+                        <p>Historical <code>&gt;stem[name]{...}</code> specimen: one semantic root projected across copy units, CSS tokens, runtime datasets, and <code>.spw</code> handles. The language census now traces stem families instead, and checking that each projection has a reader is proposed.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Combinatoric Genre (<a href="?spw_sample=boonhonk#literal-parser">load</a>)</h3>
+                        <p>Five voices, twenty pairs. Dummy for a first beat, not twenty-five SKUs. Parser still has to round-trip <code>boonhonk[genre]{...}</code>. The table is the <a href="/play/rpg-wednesday/#rpgw-boonhonk">RPG Wednesday pantry</a>.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Path count (<a href="?spw_sample=paths#literal-parser">load</a>)</h3>
+                        <p>The spatial twin of a pair: <code>paths[grid]{east.north}</code>. Count it in the <a href="/topics/math/combinatorics/#combinatorics-lab">counting lab</a>.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3 id="sample-gradient">Gradient slices (<a href="?spw_sample=gradient#literal-parser">load</a>)</h3>
+                        <p>Slice-specific rates as one uphill hint. This sample lives on this page.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Holdings (<a href="?spw_sample=holdings#literal-parser">load</a>)</h3>
+                        <p>Seed, season, table — a small book of holds. Capsule <code>&lt;policy&gt;</code> is the channel, not a ticker. The book is <a href="/topics/knowledge-bases/#versioned-holdings">versioned holdings</a>.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3 id="sample-genres">Files with a rule (<a href="?spw_source=%23%3Elab_notebook%0A%23%3Alog%20%23%21components%0A%0A%5E%22stream%22%7B%0A%20%3E%3E%5B2026-11-06%2009%3A10%5D%20catalog%20%E2%80%94%20the%20chip%2C%20in%20three%20dialects%3A%20pill%2C%20ring%2C%20plain%0A%20%3E%3E%5B2026-11-06%2011%3A40%5D%20try%20%E2%80%94%20the%20matte%20theme%20on%20the%20chip%3A%20the%20ring%20holds%20its%20edge%0A%20%3E%3E%5B2026-11-06%2017%3A30%5D%20land%20%E2%80%94%20one%20inset%20for%20every%20panel%20on%20a%20phone%0A%7D&amp;spw_source_name=lab-notebook.spw#literal-parser" data-genre-specimen="log">a log</a>, <a href="?spw_source=%23%3Ewonder_ring_on_glass%0A%3F%5B%22Does%20the%20ring%20chip%20read%20on%20the%20glass%20theme%20at%20a%20phone%27s%20width%3F%22%5D%7B%0A%20%20~%23expect%3A%20%60the%20ring%20holds%203%3A1%20against%20the%20busiest%20panel%60%0A%20%20%21probe%7B%20%22screenshot%20the%20chip%20row%20on%20glass%20at%20390px%20and%20measure%20each%20edge%22%20%7D%0A%7D&amp;spw_source_name=experiment.spw#literal-parser" data-genre-specimen="wonder">a question</a>, <a href="?spw_source=%23%5Bepisode%5D%7B%0A%20%20~%5Bscene%5D%7B%20a%20panel%20body%20drew%20a%20second%20wall%20on%20a%20phone%20%7D%0A%20%20%21%5Bchange%5D%7B%20a%20body%20slot%20keeps%20no%20wall%20of%20its%20own%20below%2045rem%20%7D%0A%20%20%2A%5Bverify%5D%7B%20heading%2C%20body%20and%20first%20line%20share%20one%20edge%20on%20fourteen%20frames%20%7D%0A%7D&amp;spw_source_name=change.spw#literal-parser" data-genre-specimen="episode">a change record</a>)</h3>
+                        <p>Parsing says a source is Spw. A kind of file asks more: a log's entries are dated and named, a question carries its <code>!probe</code>, a change record says how it was checked. Load one, break its rule, and the diagnostics give the rule and the reason for it. <a href="https://spw.quest/">spw.quest</a> reads fourteen such files by the same rules.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>First beat (<a href="?spw_sample=beat#literal-parser">load</a>)</h3>
+                        <p><code>beat[unary]{close}&lt;offer&gt;</code>, pair compose, season dwell. Same grammar as the <a href="/services/creator/#first-beat">first beat</a>.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Workbench Bridge</h3>
+                        <p>Upstream language design moves one capability at a time in <a href="https://github.com/spwashi/spw-workbench">spw-workbench</a>, often from <a href="https://github.com/spwashi/spwashi.com/blob/main/.spw/reviews/upstream-workbench-recommendations.spw">the asks this site files</a>. See <a href="/topics/software/spw/#language-evolution-v04">language evolution</a> and <a href="https://github.com/spwashi/spw-workbench/blob/main/packages/spw-seed/src/parser.ts">parser source</a>.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="spw-frame" id="what-this-proves"
+                data-spw-kind="frame"
+                data-spw-role="reference"
+                data-spw-form="brace"
+                data-spw-context="analysis"
+                data-spw-wonder="literal structure consequence"
+                data-spw-affordance="inspect"
+                data-spw-liminality="entry"
+                data-spw-category-family="register"
+                data-spw-locality="medium"
+                data-spw-consequence="memory"
+                data-spw-promptability="ambient"
+                data-spw-collectability="medium"
+                data-spw-seed="page_tools_spw_parser__claims"
+                data-spw-semantic-expression="proof[boundary]{works.claims.not_claimed}">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#what-this-proves" data-spw-operator="integration">^proof_boundary</a>
+                    <h2>What this proves</h2>
+                </header>
+                <div class="frame-grid frame-grid--dense">
+                    <article class="spw-panel">
+                        <h3>Literal structure</h3>
+                        <p>Source positions, token kinds, and AST spans remain inspectable. When the parser emits diagnostics they stay visible; permissive input remains accepted exactly as the parser reports.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Portable kernel</h3>
+                        <p>The parser has no DOM dependency. This page imports a browser bundle generated from the mounted workbench parser entrypoint.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Lossless evidence</h3>
+                        <p>The token stream is concatenated and compared with the original source. “Exact” means every emitted token reconstructs the literal input.</p>
+                    </article>
+                    <article class="spw-panel">
+                        <h3>Honest boundary</h3>
+                        <p>This proves parsing and source geometry. It does not claim evaluation, canonical normalization, runtime effects, or semantic correctness for every possible program.</p>
+                    </article>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <spw-site-footer></spw-site-footer>
+</body>
+</html>

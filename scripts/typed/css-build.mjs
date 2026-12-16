@@ -5,7 +5,7 @@ import process from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { buildBehaviorScopeModule, buildCssBundles, } from './css-bundle.mjs';
 import { isGeneratedCssHref, normalizeCssSourceHref, onlyTokensForTargets, readStyleCoreImports, targetsForSourcePaths, } from './css-manifest.mjs';
-import { shouldIgnoreValidationPath, toPosixPath, } from './shared/build-topology.mjs';
+import { isErrnoCode, shouldIgnoreValidationPath, toPosixPath, } from './shared/build-topology.mjs';
 const ROOT_DIR = path.resolve(import.meta.dirname, '..', '..');
 const SOURCE_ENTRIES_DIR = path.join(ROOT_DIR, 'src/styles/entries');
 const PUBLIC_CSS_DIR = path.join(ROOT_DIR, 'public/css');
@@ -43,13 +43,25 @@ async function walk(directoryPath, results = []) {
     }
     return results;
 }
-async function loadPostcssPipeline() {
+async function loadPostcssPlugins() {
     if (!(await pathExists(POSTCSS_CONFIG_PATH)))
         return null;
     try {
-        const postcss = await import('postcss');
         const configModule = await import(pathToFileURL(POSTCSS_CONFIG_PATH).href);
         const plugins = configModule.default?.plugins || configModule.plugins || [];
+        return plugins.length ? plugins : null;
+    }
+    catch (error) {
+        console.warn(`[css-build] PostCSS config unreadable; copying native CSS sources. ${error instanceof Error ? error.message : String(error)}`);
+        return null;
+    }
+}
+async function loadPostcssPipeline() {
+    const plugins = await loadPostcssPlugins();
+    if (!plugins)
+        return null;
+    try {
+        const postcss = await import('postcss');
         return postcss.default(plugins);
     }
     catch (error) {
@@ -76,16 +88,16 @@ function outputMapPathForEntry(entryPath) {
 }
 export async function collectCssBuildPlan() {
     const entries = (await walk(SOURCE_ENTRIES_DIR)).sort();
-    const hasPostcssConfig = await pathExists(POSTCSS_CONFIG_PATH);
+    const usePostcss = Boolean(await loadPostcssPlugins());
     return entries.map((entry) => {
         const outputPath = outputPathForEntry(entry);
         const mapOutputPath = outputMapPathForEntry(entry);
         return {
-            mode: hasPostcssConfig ? 'postcss' : 'copy',
+            mode: usePostcss ? 'postcss' : 'copy',
             output: relativeRepoPath(outputPath),
             outputPath,
-            mapOutput: hasPostcssConfig ? relativeRepoPath(mapOutputPath) : undefined,
-            mapOutputPath: hasPostcssConfig ? mapOutputPath : undefined,
+            mapOutput: usePostcss ? relativeRepoPath(mapOutputPath) : undefined,
+            mapOutputPath: usePostcss ? mapOutputPath : undefined,
             source: relativeRepoPath(entry),
             sourcePath: entry,
         };
@@ -96,7 +108,7 @@ async function readIfExists(absolutePath) {
         return await fs.readFile(absolutePath, 'utf8');
     }
     catch (error) {
-        if (error?.code === 'ENOENT')
+        if (isErrnoCode(error, 'ENOENT'))
             return null;
         throw error;
     }
@@ -147,7 +159,7 @@ function shouldIgnoreWatchPath(absolutePath) {
     // Never rebuild from watching generated outputs (feedback loop).
     if (relativePath.startsWith('public/css/bundles/'))
         return true;
-    if (relativePath === 'public/js/runtime/behavior-scopes.js')
+    if (relativePath === 'public/js/runtime/orchestration/behavior-scopes.js')
         return true;
     if (relativePath.endsWith('.css.map'))
         return true;
@@ -364,9 +376,18 @@ function logBuildSummary(params) {
         for (const bundle of bundleResults) {
             const suffix = options.check ? '' : bundle.written ? ' updated' : ' fresh';
             const budgetNote = bundle.overBudget
-                ? ` ⚠ over soft budget ${((bundle.budgetBytes || 0) / 1024).toFixed(0)} KiB`
+                ? ` ⚠ over soft budget ${((bundle.budgetBytes || 0) / 1024).toFixed(0)} KiB delivered`
                 : '';
-            log(`  bundle: ${bundle.kind}:${bundle.scope} ${(bundle.bytes / 1024).toFixed(1)} KiB ${bundle.ms}ms${suffix}${budgetNote}`);
+            log(`  bundle: ${bundle.kind}:${bundle.scope} ${(bundle.deliveredBytes / 1024).toFixed(1)} KiB`
+                + ` (${(bundle.deliveredGzipBytes / 1024).toFixed(1)} KiB gz, ${(bundle.bytes / 1024).toFixed(1)} KiB src)`
+                + ` ${bundle.ms}ms${suffix}${budgetNote}`);
+        }
+        // The room left is what a reader acts on; thirty sizes that held are not.
+        const near = bundleResults.filter((bundle) => !bundle.overBudget && bundle.budgetBytes
+            && bundle.deliveredBytes >= bundle.budgetBytes * 0.9);
+        if (near.length) {
+            log(`[css-build] near soft budget: ${near.map((bundle) => `${bundle.kind === 'core' ? 'core' : `${bundle.kind}:${bundle.scope}`} `
+                + `${(bundle.deliveredBytes / 1024).toFixed(1)} of ${((bundle.budgetBytes || 0) / 1024).toFixed(0)} KiB delivered`).join(', ')}`);
         }
     }
     if (behaviorScopeResult) {

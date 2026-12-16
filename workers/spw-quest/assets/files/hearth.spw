@@ -1,0 +1,15 @@
+#>winter_hearth
+#:social #!gathering
+@table: ~"./table.spw"
+
+night = %longest[solstice]{hearth}
+room = {
+  @sol[light]{candles, low_lamps}(sill)<dark>,
+  @wren[food]{soup, bread, citrus}(pot)<warm>,
+  @ash[gifts]{made, shared, none}(tree)<offer>
+}
+
+?["Does the room stay readable by candle once the lamps go down?"]{
+  ~#expect: `a path from door to seat stays lit, and the soup is labeled`
+  !probe{ "walk the path at dusk and read one label without a lamp" }
+}

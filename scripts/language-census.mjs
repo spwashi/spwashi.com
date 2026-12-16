@@ -33,6 +33,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { writeProjectionIndex } from './lib/spw-projections.mjs';
 import {
   ROOT,
   walkFiles,
@@ -283,17 +284,19 @@ if (JSON_OUT) {
 
 #>language_census
 #:audit #!language #!attributes #!events
-#:operation observe
+#:operation #!audit
+#:fixity #!volatile
+#:layer #!pragmatics
 
 @generator: ~"../../scripts/language-census.mjs"
 @inventory_core: ~"../../scripts/lib/spw-inventory-core.mjs"
 @governance: ~"../conventions/data-spw-attribute-governance.spw"
 @recursive_improvement: ~"../conventions/recursive-improvement.spw"
 @audits_index: ~"./index.spw"
-@reclustering_plan: ~"../../.agents/plans/language-reclustering/index.spw"
+@reclustering_plan: ~"../../.agents/plans/archive/language-reclustering/index.spw"
 @homonym_plan: ~"../../.agents/plans/homonym-renaming/index.spw"
 
-operation = "observe"
+operation = "audit"
 fixity = "tending"
 
 ${spwFacet('audit_run', {
@@ -333,6 +336,7 @@ note "css-only attributes are either authored-HTML-driven (fine) or dead selecto
 `;
 
   writeFileSync(OUT, out);
+  await writeProjectionIndex();
   console.log(`[language-census] ${attrs.size} attributes (${fullTrace.length} full-trace, ${unregistered.length} unregistered in .spw, ${contractAttrs.size} contract-enumerated), ${events.size} events (${broadcastEvents.length} broadcast / ${busLocalEvents.length} bus-local)`);
   console.log(`[language-census] ${contracts.length} SPW_*_CONTRACT objects; ${families.size} stem families`);
   console.log(`[language-census] wrote ${relative(ROOT, OUT)}`);

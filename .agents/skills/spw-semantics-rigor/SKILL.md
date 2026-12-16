@@ -5,74 +5,72 @@ description: Clean up naming and meaning across copy, data-spw attributes, CSS t
 
 # Spw Semantics Rigor for spwashi.com
 
-Read first: `../_shared/site-workflow.md`, `../_shared/site-vs-workbench.md`.
+* Read first: `../_shared/site-workflow.md`, `../_shared/site-vs-workbench.md`.
+* Adjacent measurement surface: [`.spw/skills/semantics-rigor.spw`](../../../.spw/skills/semantics-rigor.spw)
 
-## Intent (honest)
+---
 
-This skill grew when every concept felt like it needed HTML + CSS + JS + `.spw`
-alignment. Cross-language stems help **when a name is reused**. They hurt when
-every local label becomes a sitewide family.
+## 1. Spw Invocation Contract
 
-**Use this skill for cleanup and alignment.** Do not use it as a license to invent
-new attributes so the model “looks complete.”
+* **Default Operation:** `align` (or `audit` when measuring cross-layer drift).
+* **Sense (Pre-flight):** `npm run spw:integrity && npm run spw:lattice` (every citation and operator cell, before renaming; integrity takes about 80s, so run it once before and once after, not per edit).
+* **Probe (Falsification):** `npm run spw:integrity && npm run reasons && npm run spw:lattice`
+* **Precipitate:** Crystallize expression rules in `.spw/conventions/semantic-expression-consequence.spw`; attribute stems in `.spw/conventions/data-spw-attribute-governance.spw`; measurements in `.spw/skills/semantics-rigor.spw`.
 
-## When to use
+---
 
-- Two names mean the same thing in different layers
-- Authored truth is being overwritten by inference
-- Homonyms (settle, resonance, density, salience) are colliding
-- A real reusable contract is missing a home in `.spw`
+## 2. ⚡ Quick Strike & Stop Conditions
 
-## When not to use
+* **Purpose:** This skill is for **cleanup, pruning, and alignment**, not for inventing new attribute families.
+* **Reuse First:** Map onto existing `data-spw-*` families (`.spw/site.spw`) before proposing a new stem.
+* **Expression Manifest Flow:** When authoring `data-spw-semantic-expression`, remember the pipeline:
+  `data-spw-semantic-expression` → `npm run manifest:expressions` → `buildKinIndex` → 700ms dwell salience.
+  *If you rename an expression subject without re-running `npm run manifest:expressions`, kin ties vanish silently.*
+* **Stop Condition:** A pass that adds `.spw` files without resolving a naming collision or removing dead code is growing the ontology, not cleaning it. Stop and name the collision you meant to fix.
 
-- One-off copy on a single route
-- A volatile experiment that will die in a week
-- “Make it more inspectable” with no reader or agent job
+---
 
-## Workflow
+## 3. 🛡️ Constitutional Guardrails
 
-1. Name the layer you are actually changing (copy / attr / token / JS / `.spw`).
-2. Prefer **reuse**: does an existing `data-spw-*` family already cover it?
-3. If `.spw` is involved, pick an operation: `cache | audit | align | prime | contract | archive`
-   (archive is underused—use it when superseding).
-4. Fixity: fixed / stable / tending / experimental / volatile.
-5. Cross-language stem **only if** the concept already or will shortly appear in more than one layer.
-6. Write or update `.spw` when the name will outlive the patch—not for every intermediate thought.
-7. Wire `site.spw` / conventions index only for durable contracts.
+* 🚫 **No Attribute Proliferation:** Add a `data-spw-*` attribute to HTML only when a CSS rule, JS consumer (check `el.dataset.spwFoo` writes too, not just the literal string), or inspectable `.spw` contract depends on it.
+* 🚫 **No Ad-Hoc Stems:** Do not invent synonyms for existing operators. The character table in `public/js/kernel/operator-detection.js` is the reference until it moves upstream (`spw-operator-lattice` says how); atlas slugs are aliases.
+* 🚫 **Preserve Creator Truth:** Do not rephrase author copy into mechanical machine-speak. Spwashi is a creator first.
+* 🚫 **Public nouns:** `.spw-frame` / `.spw-chip`. Do not author `site-frame` or `operator-chip` on public routes. Catalog `selector` strings must name the same nouns (`npm run audit:module-selectors`).
+* 🚫 **Migration tools:** `scripts/rewrite-semantic-nouns.mjs` can empty `class=""` via a 500-char lookahead. Diff for dropped `data-spw-textual-role` before committing a bulk rename.
 
-Creator identity still wins: Spwashi = person; site = surface.
+---
 
-## Homonyms (do not invent parallel stems)
+## 4. 📐 Homonym & Disambiguation Matrix
 
-Map via coordinates, not new names:
+When concept names collide across layers, use explicit coordinates rather than inventing parallel names:
 
-- **settle** — interaction / box / page / capture altitudes
-- **resonance** — channel vs probe vs palette vs free-text accent
-- **density** — typography packing vs content-tone vs pack-fill
-- **salience** — gravity ranks vs module-field vs personas
-  See `.spw/conventions/metaphor-dimensional-lexicon.spw` and naming disambiguation.
+| Ambiguous Stem | Meaning 1 (CSS / Layout) | Meaning 2 (JS / Runtime) | Meaning 3 (.spw / Ontology) |
+| :--- | :--- | :--- | :--- |
+| **`region`** | `data-spw-region` (material seat) | `region-enhancer` (module family) | Boundary claim in `.spw` |
+| **`expression`** | `data-spw-semantic-expression` (copy grammar)| `spwExpression` (cauldron render) | `expression = ...` (.spw header) |
+| **`settle`** | Box/layout reflow settle phase | Transition end / event debounce | Cognitive agreement / equilibrium |
+| **`resonance`** | CSS `:has()` operator echo glow | Attention probe focus tracking | Topic/concept relational affinity |
+| **`density`** | Typographic line-height & packing | UI widget spacing mode | Semantic information density |
+| **`copy`** | `data-spw-copy-unit` (flat i18n projection) | `data-spw-semantic-expression` (multidimensional handle) | term_policy / copy-depth voice register |
 
-## Dimension vocabulary
+---
 
-Use when packing/medium/lifecycle **aliases are already drifting**—not to introduce
-new axes by default. See `dimension-vocabulary.spw` + `tokens/dimensions.css`.
+## 5. 🌌 Execution & Validation Ladder
 
-## Drift checklist
-
-- [ ] Existing family covers this?
-- [ ] Token lives in the right CSS layer?
-- [ ] JS writes through `dom-contracts` / `site-settings`?
-- [ ] Full-trace path (JS contract or CSS consumer) or explicitly volatile/local?
-- [ ] Copy still creator-first?
-
-## Good outputs
-
-- Fewer names, clearer owners
-- Rename tables with old → new and layers touched
-- Archive notes for dead families
-- Insight cache only when the insight is small and not ready to implement
-
-## Related hard lessons
-
-Language census (many attrs unregistered), commit-skill-induction (inspectability
-overgrowth). Prefer full-trace on high-traffic families over new families.
+1. **Sense:**
+   ```bash
+   npm run spw:integrity && npm run spw:lattice
+   ```
+2. **Rebuild Expression Kinship (if expressions touched):**
+   ```bash
+   npm run manifest:expressions
+   ```
+3. **Plan-Only Edit Probe (preview rewrites before mutating):**
+   ```bash
+   npm run spw -- pulse <file.spw>
+   ```
+4. **Local Verification Pass:**
+   ```bash
+   npm run ecology:language
+   npm run check:local
+   ```

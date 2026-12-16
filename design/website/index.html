@@ -23,7 +23,7 @@
     data-spw-page-modes="reading inspect compare design"
     data-spw-page-role="design-register"
     data-spw-page-seed="page_design_website"
-    data-spw-related-routes="/|/design/|/about/website/|/design/interaction-design/|/design/accessibility/">
+    data-spw-related-routes="/|/design/|/about/website/|/design/interaction-design/|/design/accessibility/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
     <spw-site-header
         current="Website"
@@ -34,9 +34,9 @@
 
     <main id="main-content" tabindex="-1" aria-labelledby="website-title">
         <article>
-            <section class="site-frame site-hero" id="website-hero" data-spw-kind="frame" data-spw-role="orientation">
-                <div class="frame-topline">
-                    <a class="frame-sigil" href="#website-hero">#&gt;website</a>
+            <section class="spw-frame" id="website-hero" data-spw-kind="frame" data-spw-role="orientation" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
+                <div class="frame-topline" data-spw-slot="header">
+                    <a class="frame-sigil" href="#website-hero" data-spw-operator="frame">#&gt;website</a>
                     <div class="spec-strip">
                         <span class="spec-pill">publishing surface</span>
                         <span class="spec-pill">readable html</span>
@@ -45,26 +45,76 @@
                 </div>
                 <p class="spec-kicker">Design / Website</p>
                 <h1 id="website-title">Website</h1>
-                <p>This route is the cleaner design-facing entry for the website as a publishing surface. The point is not only that a website exists, but that it can act as a readable instrument: visible thresholds, inspectable structure, deliberate navigation, and enough interaction to teach the surface without overwhelming it.</p>
+                <p id="design-website-lede" data-spw-copy-unit="design.website.hook.lede" data-spw-semantic-expression="website[instrument]{thresholds,structure,navigation,interaction}">
+                    <span id="design-website-lede-entry" data-spw-copy-unit="design.website.hook.lede.entry">This route is the cleaner design-facing entry for the website as a publishing surface.</span>
+                    <span id="design-website-lede-instrument" data-spw-copy-unit="design.website.hook.lede.instrument">The point is not only that a website exists, but that it can act as a readable instrument: visible thresholds, inspectable structure, deliberate navigation, and enough interaction to teach the surface without overwhelming it.</span>
+                </p>
                 <p>The deeper system write-up still lives at the <a href="/about/website/">website field guide</a>. This page is the shorter route for design categorization and for linking into the neighboring interaction and accessibility surfaces.</p>
                 <nav class="frame-operators" aria-label="Website routes">
-                    <a class="operator-chip" href="/about/website/">website field guide</a>
-                    <a class="operator-chip" href="/design/interaction-design/">interaction design</a>
-                    <a class="operator-chip" href="/design/accessibility/">accessibility</a>
-                    <a class="operator-chip" href="/design/">design hub</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/about/website/" data-spw-operator="potential" data-spw-action="explore">~website_field_guide</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/interaction-design/" data-spw-operator="potential" data-spw-action="explore">~interaction_design</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/accessibility/" data-spw-operator="potential" data-spw-action="explore">~accessibility</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/logos/" data-spw-operator="potential" data-spw-action="explore">~logo_studio</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/" data-spw-operator="potential" data-spw-action="explore">~design_hub</a>
                 </nav>
             </section>
 
-            <section class="site-frame" id="website-questions" data-spw-kind="frame" data-spw-role="reference">
-                <header class="frame-heading">
-                    <a class="frame-sigil" href="#website-questions">~"website_questions"</a>
-                    <h2>What this page should help answer</h2>
+            <section class="spw-frame" id="website-questions" aria-labelledby="website-questions-title" data-spw-kind="frame" data-spw-role="reference">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#website-questions" data-spw-operator="potential">~"website_questions"</a>
+                    <h2 id="website-questions-title">What this page should help answer</h2>
                 </header>
                 <ul>
-                    <li>What makes a website feel like a publishing surface instead of a generic shell.</li>
-                    <li>How structure, navigation, and interaction can stay readable instead of disappearing behind presentation.</li>
-                    <li>Which nearby routes hold the more specific discussions: field-guide rationale, interaction design, or accessibility.</li>
+                    <li>What makes a website feel like a continuous, habitable workspace—moving past rigid bordered cards toward fluid fields, foldable panes, and quiet liquid-glass depth.</li>
+                    <li>How structure, navigation, and CSS layers can stay readable and inviting for newer engineers instead of hiding behind heavy tooling.</li>
+                    <li>Which nearby routes hold the live playgrounds: the <a href="/design/experiments/css/">CSS lab</a>, <a href="/about/website/">field guide</a>, <a href="/design/interaction-design/">interaction design</a>, or <a href="/design/accessibility/">accessibility</a>.</li>
+                    <li>How this site works beside the others that share its language, and what about that is still undecided (<a href="#ecosystem-questions">below</a>).</li>
                 </ul>
+            </section>
+
+            <section class="spw-frame" id="ecosystem-questions" aria-labelledby="ecosystem-questions-title" data-spw-kind="frame" data-spw-role="reference">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#ecosystem-questions" data-spw-operator="wonder">?"ecosystem_questions"</a>
+                    <h2 id="ecosystem-questions-title">Questions the sites ask each other</h2>
+                </header>
+                <p>Three sites now share one language. This one reads and publishes. <a href="https://spw.quest/">spw.quest</a> teaches Spw and takes a line apart. <a href="https://factshift.center/">factshift.center</a> lays a line out as a canvas you can move. A line can travel between them, and each move raises a product question that does not have a settled answer yet. These are the ones still open.</p>
+
+                <h3>What travels with a line</h3>
+                <ul>
+                    <li>When a line leaves one site for another, what should go with it: the line alone, its name, or the view of the canvas it should open into?</li>
+                    <li>A short line can ride in the address, where anyone can read it; a named one rides encoded. Is a link you can read worth more than a link that remembers what it was called?</li>
+                    <li>Where should a carried line's name come from: the place it sat on the page, a label a reader gave it, or its own first word?</li>
+                    <li>Should every door to another site work with scripts off, even when that puts one more chip on a busy page?</li>
+                </ul>
+
+                <h3>Which reader sets the standard</h3>
+                <ul>
+                    <li>The canvas and the guide each read Spw, and they do not always agree: a body inside a body, a scene written before its word. Which one is the reference, and how should a disagreement be shown instead of smoothed over?</li>
+                    <li>A bench of test lines can press one feature at a time against the canvas. What belongs on a bench that a newcomer can also learn from?</li>
+                </ul>
+
+                <h3>Popular, for a language with no visitor counts</h3>
+                <ul>
+                    <li>Without tracking, "popular" can mean what the sites have been writing lately. Is that a fair signal, or should a reader's own choices (what they carry, what they come back to) count, kept on their device?</li>
+                    <li>Which pages should a search engine see: the stable rooms only, or every line as an address of its own?</li>
+                </ul>
+
+                <h3>Moving between ideas</h3>
+                <ul>
+                    <li>When stepping between ideas is the browser's own back and forward, which moves deserve a step (a new idea) and which are only edits to the one in hand?</li>
+                    <li>The edges of a screen move you, a selection names the thing, and an edit changes it. Does that one rule hold on every site, on a phone and with a keyboard?</li>
+                </ul>
+
+                <h3>What each site is for</h3>
+                <ul>
+                    <li>Installed side by side, each site needs a job a person can name in a few words. Where the jobs overlap, is the overlap a door or a duplicate?</li>
+                    <li>Someone arriving to hire and someone arriving to learn may want different first doors. Should the sites route them, or let both walk the same path and notice different things?</li>
+                </ul>
+                <nav class="frame-operators" aria-label="What the other sites are">
+                    <a class="spw-chip" data-spw-handle="true" href="/about/domains/spw.quest/" data-spw-operator="frame">#&gt;spw_quest</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/about/domains/factshift.center/" data-spw-operator="frame">#&gt;factshift_center</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/about/domains/" data-spw-operator="frame">#&gt;domains</a>
+                </nav>
             </section>
         </article>
     </main>

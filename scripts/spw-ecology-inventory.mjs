@@ -55,7 +55,7 @@ async function collectFeatureTokens() {
 }
 
 async function readBehaviorScopeKeys() {
-  const scopePath = path.join(ROOT, 'public/js/runtime/behavior-scopes.js');
+  const scopePath = path.join(ROOT, 'public/js/runtime/orchestration/behavior-scopes.js');
   try {
     const text = await fs.readFile(scopePath, 'utf8');
     const block = text.match(/BEHAVIOR_SCOPE_KEYS\s*=\s*Object\.freeze\(\[([\s\S]*?)\]\)/);
@@ -128,10 +128,10 @@ function classifyTokens(counts, tiers) {
 
 async function catalogHygiene() {
   const familyFiles = [
-    'module-catalog-core.js',
-    'module-catalog-feature.js',
-    'module-catalog-region.js',
-    'module-catalog-enhancement.js',
+    'catalog/core.js',
+    'catalog/feature.js',
+    'catalog/region.js',
+    'catalog/enhancement.js',
   ];
   let text;
   try {

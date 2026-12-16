@@ -1,63 +1,24 @@
-# Review 2026-07-12 — rework as a reference-assignment workflow; external concept images are inputs, not implementation authority.
+# Review 2026-11-06 — keep as the image owner. The creator's own art leads; a Midjourney render is an input placed only where it belongs to its page.
 # Plan Index — Midjourney-Inspired Focused Design Concepts Plan
-#
-# Use Midjourney as an inspiration and concept-sketching tool for focused UX directions, then translate the best ideas into repo-native CSS, HTML semantics, image treatments,…
 
 #>plan_midjourney_design_concepts_index
 #:index #!plan
 #:operation #!prime
+#:fixity #!tending
 #:layer #!pragmatics
+
+expression = #>midjourney_design_concepts[prime]{own_art.renders.intake}(images)<belongs_to_page>
 
 operation = "prime"
 fixity = "tending"
 
-intent: .{
- goal = `Use Midjourney as an inspiration and concept-sketching tool for focused UX directions, then translate the best ideas into repo-native CSS, HTML semantics, image treatments, behavior notes, and .spw inspection notes. The output should be design direction and interaction personality, not unfiltered generated-image decoration. The site should keep feeling authored by Spwashi. Midjourney can help discover palettes, materials, spatial metaphors, behavior metaphors, and visual motifs, but implementation should remain deliberate, accessible, and maintainable.`
- owner = `midjourney-design-concepts`
- kind = `plan`
- bucket = `canonical_tracks`
- artifact_shape = `PLAN.md | index.spw`
-}[reg=facet]
-
-^"dimensions"{
- practice_depth = "reading | observation | tending"
- semantic_layer = "pragmatics"
- collaboration_phase = "tending"
- memory_tier = "hot"
- bucket = "canonical_tracks"
-}[reg=facet]
-
-^"conceptual_model"{
- thesis = `UX concept studies and asset promotion — inspiration workflow with explicit promotion rules.`
- concepts = #[
-  `concept-study`,
-  `asset-promotion`,
-  `animation-reference`,
-  `unsorted-pipeline`,
-  `design-experiments`,
- ][reg=set]
- surfaces = #[
-  `design/experiments/`,
-  `public/images/`,
-  `00.unsorted/`,
- ][reg=set]
- fixity_tier = `tending`
-}[reg=facet]
-
-^"plan_refinement"{
- tone = `Sketchbook energy — studies stay studies until promoted.`
- accuracy = `Workflow documented; not every study has a promotion path.`
- direction = `Promote one study asset with image-naming-magic conventions.`
- inspiration = `Visual curiosity feeds the public site, not just the experiments folder.`
- alignment = `style-image-cohesion, unsorted-image-rollout`
-}[reg=facet]
-
 @plans_root: ~"../../../.agents/plans/index.spw"
 @plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
-@plan_color_motion: ~"./color-motion/index.spw"
-@raw: ~"../../../public/images/renders/_raw/"
+@plan_color_motion: ~"../color-motion/index.spw"
+@raw: `public/images/renders/_raw/ (gitignored: session zips unpack here locally, so no clean checkout has it)`
 @raw_2x2: ~"../../../public/images/renders/_raw-2x2/"
 @unsorted_curation: ~"../../../public/images/renders/unsorted-curation/"
 @2026_03_10_favicon_study: ~"../../../public/images/renders/2026-03-10-favicon-study/"
@@ -65,60 +26,202 @@ intent: .{
 @illustrations: ~"../../../public/images/assets/illustrations/"
 @motifs: ~"../../../public/images/assets/motifs/"
 @home: ~"../../../public/images/routes/home/"
+@design_experiments: ~"../../../design/experiments/index.html"
+@public_images: ~"../../../public/images/README.md"
+@image_provenance_js: ~"../../../public/js/runtime/expression/image-provenance.js"
+@image_review: ~"../../../.spw/caches/image-review-2026-09.spw"
+@asset_management: ~"../../../.spw/conventions/asset-management.spw"
+
+intent: .{
+  owner = #midjourney_design_concepts
+  kind = #!plan
+  bucket = #!canonical_tracks
+  artifacts = { @plan }
+  goal = { creator_scan, render_study } ~> sidecar & single_placement<page_bound>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = #!pragmatics
+  phase = #!tending
+  memory = #!hot
+  bucket = #!canonical_tracks
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = creator_hand[leads] ~ render_study[input] ~> promoted_asset{ sidecar, placement }
+  concepts = { concept_study, asset_promotion, animation_reference, unsorted_pipeline, design_experiments }
+  surfaces = { @design_experiments, @public_images, @unsorted_curation, @raw_2x2 }
+  fixity = #!tending
+}[reg=facet]
+
+^"plan_refinement"{
+  tone = #!sketchbook ~ study[held] ~> promotion[gated]
+  accuracy = { @image_provenance_js, @image_review } & ~?(unpromoted_studies)
+  direction = study_asset[image_naming_magic] ~> route_asset[promoted]
+  inspiration = curiosity[visual] ~> { @design_experiments, public_routes }
+  alignment = { #style_image_cohesion, #unsorted_image_rollout, @plan_color_motion }
+}[reg=facet]
 
 dispatch: .{
- plan = @plan
- plan_color_motion = @plan_color_motion
- raw = @raw
- raw_2x2 = @raw_2x2
- unsorted_curation = @unsorted_curation
- 2026_03_10_favicon_study = @2026_03_10_favicon_study
- papergami = @papergami
- illustrations = @illustrations
- motifs = @motifs
- home = @home
+  plan = @plan
+  plan_color_motion = @plan_color_motion
+  raw = @raw
+  raw_2x2 = @raw_2x2
+  unsorted_curation = @unsorted_curation
+  2026_03_10_favicon_study = @2026_03_10_favicon_study
+  papergami = @papergami
+  illustrations = @illustrations
+  motifs = @motifs
+  home = @home
+  image_provenance_js = @image_provenance_js
+  asset_management = @asset_management
+  scholarly_utilization = @scholarly_utilization
 }[reg=facet]
 
 ^"connection_points"{
- related_plans = #[
-  `color-motion`,
- ][reg=set]
+  related_plans = { @plan_color_motion }
 }[reg=facet]
 
 ^"review_disposition"{
- reviewed = `2026-07-12`
- disposition = `rework`
- note = `rework as a reference-assignment workflow`
- rescope = `required`
- status = `active`
+  reviewed = "2026-07-12"
+  disposition = #!rework
+  note = #reference_assignment_workflow
+  rescope = #!required
+  status = #!active
 }[reg=facet]
 
 ^"owner_claim"{
- claim_id = "plan-midjourney_design_concepts-001"
- layer = "pragmatic"
- hypothesis = `Use Midjourney as an inspiration and concept-sketching tool for focused UX directions, then translate the best ideas into repo-native CSS, HTML semantics, image treatments, behavior notes, and .spw inspection notes. The output should be design direction and interaction personality, not unfiltered generated-image decoration. The site should keep feeling authored by Spwashi. Midjourney can help discover palettes, materials, spatial metaphors, behavior metaphors, and visual motifs, but implementation should remain deliberate, accessible, and maintainable.`
- spec_ref = ~"./PLAN.md"
- impl_ref = ~"../../../public/images/renders/_raw/"
- probe_ref = `Target route at mobile and desktop widths.`
- falsification = `A patch cannot satisfy the public goal while leaving ../../../public/images/renders/_raw/ unchanged or untested.`
- status = "active"
+  claim_id = "plan-midjourney_design_concepts-001"
+  layer = "pragmatic"
+  expression = { *original, ~generated } ~> sidecar & placement<page_bound>
+  hypothesis = "Creator scans lead while promoted Midjourney studies enter only through a sidecar, provenance tag, and page-bound placement."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = ~"../../../public/js/runtime/expression/image-provenance.js"
+  probe_ref = `npm run images:provenance -- --check`
+  falsification = "Promoted assets lack provenance sidecars, manifests walk gitignored _raw directories, or unplaced renders decorate public routes."
+  status = "active"
 }[reg=facet]
 
-validation: #[
- `Target route at mobile and desktop widths.`,
- `/design/catalog/ for image references and sidecars.`,
- `Light, dark, and reduced-motion modes when the concept affects CSS.`,
-][reg=set]
+^"image_intake_algebra"{
+  ~#with: @scholarly_utilization
+  provenance_split = *scan[original] ~ ~render[generated]
+  promotion_gate = raw_study ~> { sidecar; registry_entry; route_placement } ~> public_asset
+  reading_lineage = midjourney_reading ~ source_scan ~> traceable_origin
+  manifest_hygiene = image_manifest & ~!(raw_paths[gitignored])
+}[reg=facet]
 
-editor_prompts: #[
- .{ ask = `What does midjourney-design-concepts own, and what should stay out of scope?`, see = @plan }[reg=facet],
- .{ ask = `Which file should I open first to implement the next slice of midjourney-design-concepts?`, see = @index }[reg=facet],
- .{ ask = `What is the tone, direction, and alignment for midjourney-design-concepts?`, see = @index#plan_refinement }[reg=facet],
- .{ ask = `What command or check falsifies whether midjourney-design-concepts still holds?`, see = @plan }[reg=facet],
-][reg=set]
+^"measurements"{
+  %cauldron_html_hosts {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_cauldron (2026-11-06)"
+    value = 13
+    unit = "HTML files"
+  }
+  %session_7_renders {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_mark (2026-11-06)"
+    value = 4
+    unit = "PNGs in _raw/2026-09-28-session-7"
+  }
+  %primes_scanned_master {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-05)"
+    value = 67
+    unit = "of 67 primes sidecars recording scanned master"
+  }
+  %illustrations_renders {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-05)"
+    value = 19
+    unit = "of 19 illustrations sidecars recording renders"
+  }
+  %routes_sidecar_count {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-06)"
+    value = 0
+    unit = "sidecars across 72 routes/ files"
+  }
+  %home_sidecar_count {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-06)"
+    value = 0
+    unit = "sidecars across 38 home/ files"
+  }
+  %scan_sidecar_total {
+    kind = "objective"
+    source = "wonder_midjourney_design_concepts_whose_hand (2026-11-06)"
+    value = 238
+    unit = "sidecars carrying scan: (237 six-family scans + 1 collectible)"
+  }
+}[reg=facet]
 
-invariants: #[
- `Owner intent: Use Midjourney as an inspiration and concept-sketching tool for focused UX directions, then translate the best ideas into repo-native CSS,…`,
- `PLAN.md or FIX.md sequences; index.spw routes inspection and selection.`,
- `Promote durable owner_claim patterns to .spw/slices/ or .spw/conventions/.`,
-][reg=set]
+^"invariants"{
+  hand_priority = creator_art[leads] & render_study[page_reason]
+  provenance_gate = public_asset ~> @image_provenance_js[verified]
+  raw_staging = @asset_management[staging] & ~!(raw_zips[tracked])
+}[reg=facet]
+
+^"validation"{
+  !run{ "npm run images:provenance" }
+  !run{ "npm run check:local" }
+}[reg=facet]
+
+#>wonder_midjourney_design_concepts_cauldron
+?["Two things are called a cauldron: the Media Cauldron on /play/ and the memory-garden cauldron in the footer. Should one be renamed?"]{
+  #:depth #!semantic ~#lens(naming)
+  ~#with: @plan @illustrations
+  ~#hypothesis: "The Media Cauldron (_partials/media-cauldron.html, on nine routes) turns the self/local/global attention triad into copyable seeds. The footer cauldron (#memory-garden-cauldron) holds words a reader presses and keeps. This plan art-directs the footer one (PLAN.md 'Next prompts', a skillet-cauldron of paper slips). A reader who meets both learns two meanings for one word. The copy has already started to split them: media-cauldron.html:33 calls the footer one 'the garden bed' and itself 'this workbench', while the footer pill still says 'Open cauldron' (site-footer.html:21)."
+  ~#tension: "Both cook something from ingredients, so the shared word may be a deliberate echo, like prime in homonym-renaming, rather than a collision. Renaming either touches public copy, a partial name and search keys. The creator decides whether it is an echo to ledger or a homonym to split. On 2026-11-06 the creator moved the footer cauldron to magic, not cooking (spellcraft-authoring PLAN.md, 'Operators, not verbs; magic, not cooking'), while the Media Cauldron still 'cooks what you name' (media-cauldron.html:33), so the two may already be parting."
+  ~#expect: "13 HTML files name one of the two; media-cauldron.html:33 still says the workbench cooks; the footer pill still reads 'Open cauldron' (site-footer.html:21)."
+  ~#probe(run)
+  !probe{ "rg -l 'media-cauldron|memory-garden-cauldron' --glob '*.html' ." }
+  ~#probed(2026-11-06): "13 files; media-cauldron.html:33 and site-footer.html:21 read as the hypothesis says."
+  $%[cauldron.echo_to_ledger, cauldron.rename_media_cauldron, cauldron.rename_footer_cauldron]
+  ~<"../../../_partials/media-cauldron.html"> ~<"../../../.spw/conventions/relational-attention-media.spw"> ~<"../homonym-renaming/PLAN.md">
+}
+
+#>wonder_midjourney_design_concepts_mark
+?["Which mark becomes the logo: one of the three directions on /design/logos/, the session-7 attention.productions bulb, or another?"]{
+  #:depth #!aesthetic ~#lens(identity)
+  ~#with: @plan @raw
+  ~#hypothesis: "/design/logos/ offers three spwashi.com directions (A frame and direction, which is the current install icon; B threshold opening; C frame and flow) and was design-studio's open pick. Session 7 (e2ecdc98) produced four attention.productions renders: render 1 is a hand-drawn Edison bulb over a script 'attention.', render 2 a pendant spotlight over a clean sans, and render 3 swaps the O for the bulb on teal. Nothing is promoted."
+  ~#tension: "The two picks may belong to different names: spwashi.com's mark and attention.productions' mark. If one mark serves both, the bulb carries salience into the shell. If they stay separate, the install icon (87857390) keeps direction A until the creator chooses. A render becomes an asset only with a sidecar, a registry entry and one placement."
+  ~#expect: "the session-7 folder exists only in a local checkout (renders/_raw is gitignored) and holds four PNGs; design/logos/ still offers directions A to C, with A as the install icon."
+  ~#probe(run)
+  !probe{ "ls public/images/renders/_raw/2026-09-28-session-7/ design/logos/" }
+  ~#probed(2026-11-06): "four session-7 PNGs (renders 0 to 3) in this checkout; design/logos/ still names A frame and direction (the install icon), B threshold opening, C frame and flow."
+  $%[mark.direction_a, mark.direction_b, mark.direction_c, mark.session_7_bulb, mark.two_marks_two_names]
+  ~<"../../../design/logos/index.html"> ~<"../../../.spw/caches/prompt-seeds-2026-09.spw"> ~<"../archive/design-studio/PLAN.md">
+}
+
+#>wonder_midjourney_design_concepts_whose_hand
+?["Which image families are the creator's own hand, and which are model renders: folios, pads, panels, scraps and worktable read as scans, but what are primes, illustrations, routes and home?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan @raw
+  ~#taste: "A rule that prefers the creator's art needs to know which art is theirs; a folder name is a guess."
+  ~#hypothesis: "primes and illustrations hold model renders promoted from the Midjourney sessions, and routes and home mix both; if so, about 430 link images between pages are renders outside the asset catalog."
+  ~#tension: "Some renders were made from the creator's prompts and direction, and some scans were edited; hand and model may need a third value for work that is both."
+  ~#unblocks: "the registry's made field, the sensor, and every placement slice after them"
+  ~#probe(read)
+  ~#probed(2026-11-05): "The sidecars answer most of it: primes record a scanned master (67 of 67), illustrations record Midjourney or describe renders (19 of 19), and folios, pads, panels, scraps and worktable are scans. routes/ and home/ carry no sidecars and read as generated route heroes; they are the part still the creator's to name."
+  ~#expect: "routes/ and home/ still have no sidecar, so no file can settle them; every sidecar in the six scan families carries a scan: entry in its source block."
+  !probe{ "find public/images/routes public/images/home -name '*.spw' | wc -l; rg -lF 'scan: {' public/images/assets -g '*.spw' | wc -l" }
+  ~#probed(2026-11-06): "0 sidecars across routes/ (72 files) and home/ (38 files). 238 sidecars carry scan:, namely all 237 in the six scan families plus one collectible whose maker: line names another maker (< ? >); 0 of the 19 in illustrations do. The open part is now only routes/ and home/. Slice 1 can read made from the sidecar for the rest, as long as it never counts a maker: sidecar as the creator's. The runtime already answers in its own words, * original and ~ generated (public/js/runtime/expression/image-provenance.js, 2873ba53), so made.hand reads as original and made.model as generated."
+  $%[made.hand, made.model, made.both]
+}
+
+#>wonder_midjourney_design_concepts_reading_of_a_scan
+?["When Midjourney reads one of the creator's scans into a more imaginative frame, what does the registry say made it?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @plan
+  ~#taste: "The creator named the path on 2026-11-06: washi-tape spells, scanned; Grok Imagine animating the scans; Midjourney interpreting the materials. A reader who taps the picture should be able to find the hand underneath it."
+  ~#hypothesis: "A reading is a generated image that names its source: its sidecar records generated plus the path of the scan it read. image-provenance.js then marks it ~, and its caption can link back to the scan, so the picture opens onto the hand underneath."
+  ~#tension: "Counted as generated, a page that opens on a reading of the creator's own spell scores the same as a page opening on an unrelated render. Counted as original, 'more of the creator's art' becomes easy to satisfy with renders. A Grok Imagine clip of a scan asks the same question in motion."
+  ~#expect: "No sidecar under public/images names a source image today, so whatever is chosen is a new sidecar field, not a data-spw attribute."
+  ~#unblocks: "slice 1's made values, the sensor's count, and the sidecar of the first washi-tape spell"
+  ~#probe(run)
+  !probe{ "rg -l 'source_scan|derived_from|source_image' public/images --glob '*.spw' --glob '*.json'" }
+  ~#probed(2026-11-06): "no file matches."
+  $%[generated_with_source, original, both, a_family_folder_of_its_own]
+}

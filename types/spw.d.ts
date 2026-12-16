@@ -54,7 +54,11 @@ declare global {
     /** Identifies a localized functional component layout */
     spwFeature?: string;
 
+    /** Chooses when an opted-in feature becomes a discovery encounter */
+    spwFeatureTrigger?: 'view' | 'attention-settle' | 'manual';
+
     /** Type classification of a sigil or operator */
+ // Workbench relation: mutation, via the kernel. Its types, then legacy aliases.
     spwOperator?:
       | 'frame'
       | 'layer'
@@ -67,7 +71,7 @@ declare global {
       | 'value'
       | 'subject'
       | 'binding'
-      | 'meta'
+      | 'substrate'
       | 'normalize'
       | 'action'
       | 'concept-edge'
@@ -77,6 +81,7 @@ declare global {
       | 'direction'
       // Legacy type aliases defined in shared.js:
       | 'baseline'
+      | 'meta'
       | 'object'
       | 'ref'
       | 'probe'
@@ -194,7 +199,7 @@ declare global {
        Bundles carry space-separated `axis:value` tokens so CSS can match
        combinatorially with [data-*~="axis:value"] and a reader can learn an
        element's whole story from one attribute. Contracts own the axes:
-       interface/cauldron/contract.js, kernel/shared.js, runtime/effect-ledger.js. */
+       semantic/cauldron/contract.js, kernel/shared.js, runtime/memory/effect-ledger.js. */
 
     /** Cauldron vessel state bundle, e.g. "phase:mixing count:4".
         Axes: phase | count | garden | resonance | collected | discoverability. */
@@ -215,7 +220,7 @@ declare global {
         checkpoints reference, restore/decompose dereference. */
     spwOpDisposition?: 'charge' | 'discharge' | 'reference' | 'dereference';
 
-    /** Sigil/operand anatomy state written by runtime/sigil-anatomy.js:
+    /** Sigil/operand anatomy state written by runtime/expression/sigil-anatomy.js:
         raw HTML ships fused text; "hydrated" means the module wrapped
         .spw-sigil/.spw-operand spans; "authored" means markup already had
         its own anatomy; "bare" means no sigil to split. */
@@ -245,10 +250,34 @@ declare global {
 
     /** Wonder-memory root projection (canvas-accents / wonder-memory.js) */
     spwWonderMemoryState?: 'active' | string;
+
+    /** Catalog describes dialect written by module-describes-contract.js */
+    spwModuleDescribes?: string;
+    spwModuleDescribesGrade?: 'expression' | 'mixed' | 'prose';
+    spwModuleDescribesSubject?: string;
+    spwModuleDescribesSpell?: string;
   }
 }
 
-/** A cauldron ingredient as normalized by interface/cauldron/storage.js. */
+/** A cauldron ingredient as normalized by semantic/cauldron/storage.js. */
+export interface SpwIngredientPayload {
+  scope?: string;
+  page?: string;
+  family?: string;
+  role?: string;
+  topic?: string;
+  region?: string;
+  liminality?: string;
+  affordance?: string;
+  consequence?: string;
+  cadence?: string;
+  cadenceMotion?: string;
+  fixity?: string;
+  phase?: string;
+  biome?: string;
+  [key: string]: unknown;
+}
+
 export interface SpwIngredient {
   expression: string;
   label: string;
@@ -257,13 +286,15 @@ export interface SpwIngredient {
   /** Expression with the operator prefix stripped. */
   operand?: string;
   wonder?: string;
+  /** Nearest authored semantic context preserved at capture time. */
+  payload?: SpwIngredientPayload;
   capturedAt: number;
   type?: 'numerical' | string;
   value?: number;
   unit?: string;
 }
 
-/** One precipitated effect recorded by runtime/effect-ledger.js. */
+/** One precipitated effect recorded by runtime/memory/effect-ledger.js. */
 export interface SpwEffectEntry {
   kind: string;
   label: string;
@@ -271,6 +302,10 @@ export interface SpwEffectEntry {
   rewardKind: string;
   path: string;
   at: number;
+  valence?: -1 | 0 | 1;
+  dischargeKind?: 'release' | 'transfer' | 'ground' | 'project' | '';
+  carrier?: string;
+  snippet?: string;
 }
 
 /** The transdimensional chip payload: the invariant a chip carries across

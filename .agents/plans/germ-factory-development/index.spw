@@ -1,0 +1,199 @@
+# Review 2026-12-06 — keep owner; G1.1–G1.3 and G2.1 landed (4de97e455, 24ef995a9) alongside scripts/lib/snapshots/ modularization (02895aeb9, b6090868a); G2.2 is next.
+# Plan Index — Germ Factory Development
+#
+# Evolve component/region snapshots, germ readings, and germs.spw into a
+# closed-loop operational Spw factory for connected design across spwashi.com
+# and sibling hosts.
+
+#>plan_germ_factory_development_index
+#:index #!plan #!prime #!germs #!capture #!operational #!factory
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = #>germ_factory_development[prime]{still.germ.kin.seed.restage}(factory)<connected_design>
+
+operation = "prime"
+fixity = "experimental"
+
+intent: .{
+ owner = #<germ_factory_development>
+ kind = #!plan
+ bucket = #!active_backlog
+ artifacts = { @plan, @wip }
+ goal = { capture_fixes, germ_diff[noscript], restage_recipes, peer_germs } ~> germ_factory[operational]<connected_design>
+}[reg=facet]
+
+^"dimensions"{
+ practice = { tending, building, observation }
+ layer = { pragmatics, operational }
+ phase = #!exchange
+ memory = #!hot
+ bucket = #!active_backlog
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = fixture ~> !capture ~> %guard{ clip, ink } ~> canonical_kin ~> kept_shelf ~> !restage
+ concepts = { factory_pipeline, operator_kin[canon], capture[line_scale], germ_diff[noscript], recipe[restage], ledger[peer, germ] }
+ surfaces = { @component_snapshots, @visual_capture_plan, @visual_capture_germs, @visual_capture_germ_keeping, @keep_germs, #germs_spw }
+ fixity = #!experimental
+}[reg=facet]
+
+^"plan_refinement"{
+ tone = factory_craft & evidence_first ~> { { gr_003, gr_007 }; ca_007 }
+ accuracy = #!planning & %ledger_germs
+ direction = { g1_1; g1_2; g1_3 } ~> g2_1[operator_kin]
+ inspiration = kept_germ ~> { qa_receipt; kin_node[route]; prompt[connected_design] }
+ alignment = { @component_capture_pipeline, @metamaterials_charge_germs, @component_assumptions_germs, @plan_experiential_audit, @plan_component_cluster_biology_audit }
+}[reg=facet]
+
+@plans_root: ~"../../../.agents/plans/index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@component_snapshots: ~"../../../scripts/component-snapshots.mjs"
+@visual_capture_plan: ~"../../../scripts/lib/visual-capture-plan.mjs"
+@visual_capture_germs: ~"../../../scripts/lib/visual-capture-germs.mjs"
+@visual_capture_germ_keeping: ~"../../../scripts/lib/visual-capture-germ-keeping.mjs"
+@keep_germs: ~"../../../scripts/keep-germs.mjs"
+@plan_experiential_audit: ~"../experiential-audit/index.spw"
+@plan_component_cluster_biology_audit: ~"../component-cluster-biology-audit/index.spw"
+@plan_page_cluster_ontology_audit: ~"../page-cluster-ontology-audit/index.spw"
+@plan_screenshot_semantics: ~"../screenshot-semantics/index.spw"
+@component_capture_pipeline: ~"../../../.spw/conventions/component-capture-pipeline.spw"
+@metamaterials_charge_germs: ~"../../../.spw/caches/metamaterials-charge-germs-2026-12.spw"
+@component_assumptions_germs: ~"../../../.spw/caches/component-assumptions-and-germs-2026-11.spw"
+@ecosystem_marketing_bundles: ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
+@plugin_ecology: ~"../../../.spw/caches/plugin-ecology-improvements-2026-11.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@upstream_recommendations: ~"../../../.spw/reviews/upstream-workbench-recommendations.spw"
+@operator_detection: ~"../../../public/js/kernel/operator-detection.js"
+
+dispatch: .{
+ plan = @plan
+ experiential_audit = @plan_experiential_audit
+ component_audit = @plan_component_cluster_biology_audit
+ page_audit = @plan_page_cluster_ontology_audit
+ screenshot_semantics = @plan_screenshot_semantics
+ capture_pipeline = @component_capture_pipeline
+ metamaterials_germs = @metamaterials_charge_germs
+ assumptions_germs = @component_assumptions_germs
+ bundles = @ecosystem_marketing_bundles
+ plugin_ecology = @plugin_ecology
+ scholarly_utilization = @scholarly_utilization
+ upstream_recommendations = @upstream_recommendations
+}[reg=facet]
+
+^"research_bridge"{
+ sources = { @component_capture_pipeline, @metamaterials_charge_germs, @component_assumptions_germs, @plugin_ecology }
+ grounding = gitignored_pixels & route_specimens & @scholarly_utilization
+}[reg=facet]
+
+^"connection_points"{
+ owner_rail = #screenshot_semantics
+ related_plans = { @plan_experiential_audit, @plan_component_cluster_biology_audit, @plan_page_cluster_ontology_audit, @plan_screenshot_semantics }
+}[reg=facet]
+
+^"owner_claim"{
+ claim_id = "plan-germ_factory_development-001"
+ layer = "pragmatic"
+ expression = factory[germs]{ fixture ~> capture ~> canonical_kin ~> germs_shelf }
+ hypothesis = "Fixing capture target/hash/floor defects and upgrading germs.spw into canonical Spw yields zero orphaned alias kin and reproducible restages."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../scripts/lib/visual-capture-germs.mjs"
+ probe_ref = `npm run audit:plans -- --slug=germ-factory-development --check && npm run visual:plan -- --profile germs`
+ falsification = `Same-route hash fixtures still trigger redundant navigations, scrolled clips tile 3x3, raw operator aliases still split kin graphs, or kept germs fail spw:integrity.`
+ status = "active"
+}[reg=facet]
+
+^"factory_algebra"{
+ ~#with: @scholarly_utilization
+ pipeline_morphism = ^fixture[flow, frame]{ selector, material } ~> !capture(viewport, scripts_mode) ~> %guard{ clip, ink, canopy } ~> ^germ{ within, holds, kin } ~> !keep(germs_shelf)
+ kin_canonicalization = { probe, object, ref, address } ~> ^operator_detection{ wonder, integration, potential, frame }
+ noscript_diff = scripts_on@fixture ~ scripts_off@fixture ~> %measure{ layout_delta, missing_organs }
+}[reg=facet]
+
+^"measurements"{
+ %ledger_germs {
+  kind = "objective"
+  source = ".spw/caches/metamaterials-charge-germs-2026-12.spw (2026-12-01)"
+  value = 129
+  unit = "germs"
+ }
+ %zero_kin_germs {
+  kind = "objective"
+  source = ".spw/caches/metamaterials-charge-germs-2026-12.spw (gr_005)"
+  value = 48
+  unit = "germs with zero kin"
+ }
+ %null_material_germs {
+  kind = "objective"
+  source = ".spw/caches/metamaterials-charge-germs-2026-12.spw (gr_006)"
+  value = 128
+  unit = "germs with ownMaterial null"
+ }
+ %redundant_hash_navs {
+  kind = "objective"
+  source = ".spw/caches/metamaterials-charge-germs-2026-12.spw (gr_004)"
+  value = 16
+  unit = "navigations (target 2 per viewport)"
+ }
+ %height_floor_px {
+  kind = "objective"
+  source = ".spw/caches/component-assumptions-and-germs-2026-11.spw (ca_007)"
+  value = 40
+  unit = "px minimum height excluding 20-27 px line-scale components"
+ }
+}[reg=facet]
+
+^"invariants"{
+ route_specimens = specimens@routes & gitignored_pixels & ~!(storybook)
+ operator_kin = kin[germ] ~> @operator_detection[canon]
+ citation_closure = germ[kept] ~> citation[resolved]
+}
+
+# ── Wonders: Operational Germ IR, Scripts-Off Diffs & Peer Germs ───────
+
+#>wonder_germ_factory_operational_ir
+?["Should a kept germ in design/components/germs.spw act as an executable operational recipe — directly driving npm run visual:plan -- --from-germs and deterministic restage variations?"]{
+  #:depth #!computational ~#lens(projection)
+  ~#with: @component_capture_pipeline @metamaterials_charge_germs @plugin_ecology
+  ~#taste: "One Spw germ record should serve human reading, model interpretation, and machine recapture without a parallel JSON schema."
+  ~#hypothesis: "Expressing selector, viewport, scripts mode, canonical kin, and restage variations as one Spw block lets the factory recapture and diff only the exact germs a patch touches."
+  ~#tension: "If germs.spw mixes volatile per-run measurements with authored keep notes, git diffs get noisy on every capture."
+  ~#expect: "stableGerm in visual-capture-germ-keeping.mjs already filters volatile fields, and upsertKeptBlock can write parseable Spw germ records directly into design/components/germs.spw."
+  !probe{ "rg -n 'stableGerm|upsertKeptBlock' scripts/lib/visual-capture-germ-keeping.mjs scripts/keep-germs.mjs" }
+  $%[factory.parseableKeptGerms, factory.restageFromSpw, factory.stableDiffNoise]
+}
+
+#>wonder_germ_factory_scripts_off_diff
+?["What does the Germ Factory reveal when every flagship fixture captures both scripts-on and scripts-off as paired operational states of one germ?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @component_assumptions_germs @plan_experiential_audit
+  ~#taste: "HTML and CSS must carry reading honestly with scripts off; 0 of 111 germs currently test that promise."
+  ~#hypothesis: "Paired scripts-on / scripts-off germs expose silent JS-only organs (6 on home alone) and quantify how much layout and ink stability survives progressive enhancement."
+  ~#tension: "Doubling captures per fixture increases Chrome runtime unless gated to changed fingerprints (--keep) and flagship bundle fixtures."
+  ~#expect: "component-assumptions-and-germs-2026-11 records 0 of 111 germs captured with scripts off and 6 subjects on Home that exist only via JS."
+  !probe{ "rg -n 'ca_001|scripts off' .spw/caches/component-assumptions-and-germs-2026-11.spw" }
+  $%[germs.scriptsOffCoverage, germs.jsOnlyOrgans, germs.layoutDeltaPx]
+}
+
+#>wonder_germ_factory_peer_germs
+?["How can peer worker hosts (spw.quest, factshift.center, texture.website, attention.productions, mutex.buzz, tealstripesvibes.com) feed one shared cross-ecosystem germ ledger without leaking infrastructure or duplicating Chrome harnesses?"]{
+  #:depth #!pragmatics ~#lens(resonance)
+  ~#with: @ecosystem_marketing_bundles @upstream_recommendations
+  ~#taste: "The Germ Factory should visualize connected design across the whole studio constellation, not only spwashi.com."
+  ~#hypothesis: "Running the same local capture harness against each worker's static assets/ or local wrangler dev server emits compatible germs linked by canonical operator kin and marketing bundle."
+  ~#tension: "Peer hosts use distinct CSS/DOM conventions (no .spw-frame on workers), so the germ reader needs a host-agnostic adapter layer."
+  ~#expect: "workers/cluster.json defines 16 files-tier units and rendered static assets/index.html files that a shared local Chrome harness can capture without touching production."
+  !probe{ "rg -n 'assets/index.html|serving' workers/cluster.json && ls -1 workers/*/assets/index.html | wc -l" }
+  $%[peers.germAdapterCount, peers.crossHostKinEdges, peers.zeroInfraLeak]
+}
+
+^"validation"{
+ plans = !run{ "npm run audit:plans -- --slug=germ-factory-development --check" }
+ germs = !run{ "npm run visual:plan -- --profile germs" }
+ integrity = !run{ "npm run spw:integrity" }
+ wonder = !run{ "npm run wonder -- --surface germ-factory-development" }
+}

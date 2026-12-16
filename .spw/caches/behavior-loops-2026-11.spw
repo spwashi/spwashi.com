@@ -1,0 +1,96 @@
+# Behavior loops, arcs and cognitive pumps on factshift.center and spw.quest (2026-11-28) — audit
+#
+# The creator, mid-session: "take a step back and audit the code for behavior
+# loops; where are there intentional loops, arcs, cognitive pumps". Read from
+# the code (factshift app 61d5bfd plus this session's working tree, spw.quest
+# at 911921cc) and from headless trials at 390 and 1440 px with spw.quest's
+# shelf files. What each loop is for is the code's own comment unless marked
+# as a reading; readings are not the creator's until confirmed.
+#
+# Terms. A loop: a cue, an act, an answer, a changed state, and a pull back to
+# the cue. An arc: a sequence that leads somewhere and says how to come back.
+# A pump: a loop that turns attention into more attention (an open question,
+# an unfinished set, a guess to check, a skill that grows). The reward
+# contract (@microstates#reward_contract) pays every touch in one of two
+# currencies: potential (charge-shaped, gone on lift) or landed (residue-shaped,
+# kept). A loop that pays in neither is broken; one whose answer lands where it
+# cannot be seen is a leak.
+
+#>behavior_loops_2026_11
+#:audit #!factshift #!quest #!loops #!arcs #!pumps
+#:operation #!audit
+#:fixity #!tending
+#:layer #!pragmatics
+
+@microstates: ~"../conventions/interaction-microstates.spw"
+@canvas_model: ~"../surfaces/factshift-center.spw"
+@interaction: ~"../../.agents/plans/factshift-center/INTERACTION.md"
+@quest_plan: ~"../../.agents/plans/spw-quest/PLAN.md"
+@upstream: ~"../reviews/upstream-workbench-recommendations.spw"
+
+operation = "audit"
+fixity = "tending"
+expression = ^loops[audit]{intentional.leaking.runtime}<pump>
+
+^"intentional_canvas"{
+  ~#note: "factshift.center, app source paths in backticks. Each line: cue ~> act ~> answer ~> what pulls back. Currency in brackets."
+  primed_actualized = `tool-primed.ts: a tool shows what it has ready, → or a tile's swipe takes it, the note beside the handle says what it did, and the tool stays as it was [potential, then landed]. The tightest loop on the canvas; it closes every time.`
+  receipts = `hotkey-buttons.ts formatSpwReceipt: every [...] verb says itself in Spw at the menu's foot (* ^+node ~1/2 · more). A pump for the language: each act is a line the hand can read back [landed].`
+  taught_twice = `handle-said.ts TAUGHT = 2: a landmark's words show the first two times it answers in a browser, then the landmark answers alone. A scaffold that fades on purpose: the loop teaches, then gets out of the way [landed, then potential].`
+  gestures_found = `gesture-found.ts: holding a surface teaches its gestures and counts what this viewer has found; the card never comes uninvited. A collection pump; whether the count is play or pressure is still open (INTERACTION.md, wonder_factshift_gestures).`
+  sown = `generate.ts + selection.scss sown: a batch arrives selected, seed by seed 22 ms apart from the stage mark, so the selection's verbs (larger, color, link in a row) act on it at once. A short act ~> see ~> shape loop [landed].`
+  hold_ring = `the canvas ring and the verb ring (hold, then grow, color, link…): potential while the finger is down, landed on release; past grow or shrink, more the farther, so distance is the pressure.`
+  thread = `spw-talk.ts: ↑ ↓ walk the file's lines, the count says where (2 of 5), the note names the line. An arc with a visible position; since this session it stays in the open file and names the file at its edge.`
+  history = `concept-history.ts: back and forward walk this visit's concepts, the browser's own history, on the 72 px edge bands on touch. An arc whose return is the platform's.`
+  kept = `spw-kept.ts: lines kept across visits, walked on the hash's ← →. The canvas's only memory that outlasts a visit; nothing on the stage shows it is there (canvas model gaps.unsurfaced_storage).`
+  reading_fit = `pinch.ts frameIfOverflowing (this session): each held line is shown whole, and the strip says the camera's scale (@stage · ×0.87). A loop between the reader and the camera that yields the moment a hand moves the view.`
+  dailies = `attention-dailies.ts: a link from attention.productions arrives with a clapper that claps and frames the stage. A cross-host arc; its return leg is not drawn (@upstream week_2026_11_26 roundtrip).`
+  live_lines = `mutex-feed.ts, mutex-lines.ts: the two live hold lines from mutex.buzz. A clock, not a pump: it changes whether or not the reader acts.`
+}
+
+^"intentional_quest"{
+  ~#note: "spw.quest, src paths under workers/spw-quest."
+  walk = `walk.js: each room opened adds a step to a file written in Spw (#>walk you@guide ~learn ~build ~forms) that stays in this browser, with "Still open: learn build forms" under it. The strongest pump on either site: an unfinished set (completion pull) written in the language being learned (each step is a lesson), flushable, and carried out to Build or the canvas.`
+  pivot_trail = `pivot.js ?t=: five steps kept as origin ~> step ~> now, with Back to the origin. An arc that always draws its way home.`
+  hand = `file-reader.js, the line in hand: ↑ ↓ through a file's lines with each slot as a chip; Pivot this line, Feel it at rest, Open it on the canvas. An arc from text to shape to motion across three rooms and two hosts.`
+  hear = `starters.js Hear (this session): a line, then how the reader says it. A comparison pump in one glance: the marks against their reading.`
+  trace = `index.js interactiveInterpretations: tap a coloured mark, see every place it is used (1 / 2 on page), step Prev and Next, open the definition or the partner. A find loop with a count; the partner link turns it into a pairs arc.`
+  try = `the file's Try line ("Add a line inside the braces: …") and Open in the editor. A next-act cue under every reading [potential].`
+  release = `shell-pin.js releaseNotice: a newer parser release shows as a line with a ?parser= link. A return pump for a regular; quiet by design (no poll).`
+  expect = `proposed, not built: ~#expect, a guess before the reading is revealed (@quest_plan Trajectory, wonder_spw_quest_pre_reveal_expect). The one pump the sites name and lack: prediction, which is what makes a reveal teach.`
+}
+
+^"leaks_and_breaks"{
+  ~#note: "Found in this session's trials. Fixed means built and checked in headless Chrome; open means named here only."
+  menu_covers_batch = `fixed (menu-give-way.ts): on a phone ↑ more sowed the batch under the open [...] menu, so the act's answer landed where it could not be seen. The menu now steps aside when anything it made is under it; on a desktop the batch lands clear and the menu stays for the next press.`
+  thread_crosses_files = `fixed (spw-talk.ts rows keep their file): ↓ past a file's last line walked into the previous file's lines with nothing saying so (incident.spw's line 5 of 10 was charter.spw's). The arc leaked into another; it now stops at the edge and names the file.`
+  tall_reading = `fixed (pinch.ts): on a phone a realistic line's last bodies sat under the strip; the reading is now fitted on arrival and on each step.`
+  undated_entry = `open, upstream (@upstream week_2026_11_28): at workbench 39bea1be a >> line with no [date] turns the whole file to prose, so the log check that names the missing date goes silent. The teaching loop breaks exactly when the learner needs it; the reader bundle is held at bcf0da18 until it is decided.`
+  tilde_arrow = `open, upstream: readLine reads ~> inside a pair as a closing >, so [0.1 ~> 4.8%] draws an unread box and a stray 8%] node. A reading loop that answers with the wrong shape.`
+  physics_announced = `open: the debug mode's address line (charge=-30 decay=0.52 alpha=0.35 links=0.1 nodes=13, mode-debug.ts addressLine) reaches the live region on every load, so a screen reader's first words are parameters. Saying without a cue: noise, not a loop.`
+  dash_of_n = `open: a line held from the address (?spw=) is not in the thread, and the count reads "– of 9" (the held line is not in the thread). The position cue exists but says nothing the reader can act on; reading: either add the arriving line to the thread or hide the count until it holds a place.`
+  pointers_unreached = `open: a file's frame and its pointers (@chip: ~"./chip.spw") are left out of ↑ ↓ on purpose (steppableRows: what a file says, not its frame, tags or pointers), and nothing else on the stage offers them. A reference with no affordance: the arc it promises cannot be started. A file from spw.quest arrives with no base address, so ./chip.spw cannot resolve even in principle.`
+  mark_colour = `built this session, unconfirmed: every mark's seat was the same blue (colour index 5), so ? read like !. Seats now take the language's colour from the host's palette (--spw-op-<type>, carried by the shell from peer-kit); the site's own palette gives ! and @ the same teal.`
+}
+
+^"runtime_loops"{
+  ~#note: "Loops in the code that run whether or not the reader acts. Costs are reasoned from the code, not profiled here."
+  simulation_heat = `force-config.ts alpha 0.35, decay 0.05, target 0: the simulation cools in about sixty ticks after any reheat, and entropyForce (dimensional-forces.ts) scales with alpha, so a settled stage is still. The leak is the one already named: one global alpha, so waking one body wakes every body (@canvas_model gaps.global_heat; target P1, per-body clocks as on spw.quest/physics).`
+  node_panel_poll = `node-panel.ts watchNodePanel: a 400 ms interval that runs for the rest of the visit once started and does work only while the node tool is open. Cheap, but a loop with no exit; it could stop when the tool closes.`
+  attention_follow = `attention-stage.ts: a 400 ms interval while the attention stage is shown, cleared and restarted on entry. Bounded.`
+  give_way = `menu-give-way.ts (this session): looks for a sown batch for at most thirty frames, then for four frames once drawn. Bounded.`
+  reading_fit = `spw-talk.ts hold ~> one frame ~> frameIfOverflowing: one eased camera move per held line, none once a hand has moved the view. Bounded, and it cannot feed itself: fitting does not hold a line.`
+  quest_shell = `spw.quest page.js registerShell: update() once per load; a waiting shell is offered, never forced. No poll.`
+}
+
+^"proposals"{
+  ~#note: "Ranked by how much loop each closes for the least new surface. Proposals only; sensation calls get a demo before they land."
+  p1_pointer_affordance = `Give a file's pointers a place to be touched: the tree trail already names the frame (#>lab_notebook › line); add the file's @handles after it, each a chip that, tapped, holds that pointer's line and says where it points. When spw.quest sends a file, send its address too (#spw64=…&from=spw.quest/build?example=record), so ./chip.spw resolves to the shelf file and the reference arc can close in two taps.`
+  p2_expect = `Build ~#expect where the reveal is cheapest: on /pivot, a row asks which slot will move before the pivots are shown, and the answer is said beside the result (you guessed mode; it was scene). Prediction is the pump both sites lack.`
+  p3_walk_on_canvas = `The canvas has no walk. Mirror spw.quest's walk on factshift.center: the lines held this visit, written as a ~> path in the strip's drawer, Still open listing the file's lines not yet held. The thread's count already knows the set; the walk would make finishing it a pull.`
+  p4_quiet_debug = `Keep the debug address line out of the live region (or say it only in debug mode), and say the arrival instead: held · the first with parts of its own.`
+  p5_return_legs = `Every cross-host arc names its way back: the canvas's Open on spw.quest for a line that came from there (from=), and attention.productions' clapper with a return link (@upstream roundtrip).`
+  p6_reading_scaffold_fade = `Let Hear fade as the receipts and landmarks do: shown in full on a visitor's first walk, then folded to a one-line reveal once the walk holds three rooms. Same TAUGHT idea, on spw.quest.`
+}
+
+~#taste: "A pump is honest when its pull is the language itself: the walk, the receipts and Hear all teach by being read. Counts and clocks that pull without teaching are the ones to keep quiet."

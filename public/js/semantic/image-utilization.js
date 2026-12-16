@@ -5,8 +5,11 @@
  * and utilization metadata for CSS performance surfaces.
  */
 
+import { observeAddedMatches } from '/public/js/kernel/dom-contracts.js';
+import { resolveOwnerDocument } from '/public/js/kernel/browser-primitives.js';
+
 const MAIN_IMAGE_SELECTOR = 'main img, main picture img, [data-spw-image-surface] img, [data-spw-image-reward] img, [data-spw-image-discovery] img';
-const HERO_SELECTOR = '[data-spw-frame="hero"] img, main > .site-frame:first-of-type img, main > article > .site-frame:first-of-type img';
+const HERO_SELECTOR = '[data-spw-frame="hero"] img, main > .spw-frame:first-of-type img, main > article > .spw-frame:first-of-type img';
 
 let initialized = false;
 
@@ -30,7 +33,7 @@ function annotateImage(img, index = 0, isHero = false) {
   }
 }
 
-export function initImageUtilization(root = document) {
+function initImageUtilizationInternal(root = document) {
   if (initialized) return () => {};
   initialized = true;
 
@@ -41,21 +44,55 @@ export function initImageUtilization(root = document) {
     annotateImage(img, index, heroImages.has(img));
   });
 
-  const observer = typeof MutationObserver === 'function'
-    ? new MutationObserver(() => {
-      root.querySelectorAll(MAIN_IMAGE_SELECTOR).forEach((img, index) => {
-        if (!img.dataset.spwImageUtilization) {
-          annotateImage(img, index, heroImages.has(img));
-        }
-      });
-    })
-    : null;
-
-  const observeRoot = root.body || root.documentElement;
-  observer?.observe(observeRoot, { childList: true, subtree: true });
+  const disconnect = observeAddedMatches('img', () => {
+    root.querySelectorAll(MAIN_IMAGE_SELECTOR).forEach((img, index) => {
+      if (!img.dataset.spwImageUtilization) {
+        annotateImage(img, index, heroImages.has(img));
+      }
+    });
+  }, { root: root.body || root.documentElement });
 
   return () => {
-    observer?.disconnect();
+    disconnect();
     initialized = false;
   };
 }
+
+let activeImageUtilizationCleanup = null;
+
+export function initImageUtilization(root = document) {
+  unmountImageUtilization();
+  activeImageUtilizationCleanup = initImageUtilizationInternal(root);
+  return activeImageUtilizationCleanup;
+}
+
+export function unmountImageUtilization() {
+  if (activeImageUtilizationCleanup) {
+    try { activeImageUtilizationCleanup(); } catch (_) {}
+    activeImageUtilizationCleanup = null;
+  }
+}
+
+export { unmountImageUtilization as unmount };
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'image-utilization',
+  mount: (ctx, root) => initImageUtilization(resolveOwnerDocument(ctx, root)),
+  describes: 'image[distribution|utilization] performance lazy-priority',
+  updates: [
+    'measure:data-spw-image-utilization',
+    'measure:data-spw-image-distribution',
+  ],
+  evaluates: ['visual', 'visual-model', 'spacing-semantics'],
+  timingArc: 'visible-media',
+  effectScope: ['local-dom', 'element-state'],
+  contract: Object.freeze({
+    story: 'Distinguishes hero anchor images from below-the-fold figures, setting fetchpriority, decoding, lazy hints, and readable distribution attributes.',
+    wonder: ['orientation', 'constraint'],
+    host: 'main img, [data-spw-image-surface], [data-spw-image-reward], [data-spw-image-discovery]',
+    css: ['public/css/systems/image-utilization.css'],
+    value: 'Makes image loading posture inspectable in HTML attributes rather than buried in ad-hoc markup attrs.',
+  }),
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

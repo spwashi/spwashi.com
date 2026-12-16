@@ -8,19 +8,58 @@
    data-spw-cauldron-action, data-spw-cauldron-collected, data-spw-cauldron-cue,
    data-spw-cauldron-discoverability, data-spw-cauldron-garden-phase,
    data-spw-cauldron-output-state, data-spw-cauldron-panel,
-   data-spw-cauldron-resonance(-operators), data-spw-spell-reveal, data-spw-spell-state
-   Contract: public/js/interface/cauldron/contract.js owns every attribute
-   name and the state-bundle grammar; a selector here without a contract
-   entry is a bug.
+   data-spw-cauldron-resonance(-operators), data-spw-spell-reveal, data-spw-spell-state,
+   data-spw-action-tier (authored in _partials/site-footer.html)
+   Contract: public/js/semantic/cauldron/contract.js owns every cauldron
+   attribute name and the state-bundle grammar; a data-spw-cauldron-* selector
+   here without a contract entry is a bug.
    Probe: toggle me wholesale in DevTools > Sources, or set
    html[data-spw-debug-layers="on"] to see layer owners breathe.
    ========================================================================== */
 
 .site-footer__cauldron-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+/* The count line is one Spw expression: the prefix is the state, [mode] is the
+   lens or relation, and the braces hold what is held. live-expression.js rewrites it. */
+.site-footer__cauldron-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+}
+
+.site-footer__cauldron-live-expression {
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  overflow-wrap: anywhere;
+}
+
+.site-footer__cauldron-live-op {
+  color: var(--active-op-color, var(--teal, #008080));
+  font-weight: 700;
+}
+
+.site-footer__cauldron-live-op[data-spw-operator="ground"] { color: var(--op-ground-color, var(--ink-soft, inherit)); }
+.site-footer__cauldron-live-op[data-spw-operator="potential"] { color: var(--op-potential-color, var(--ink-soft, inherit)); }
+.site-footer__cauldron-live-op[data-spw-operator="value"] { color: var(--op-value-color, var(--ink-soft, inherit)); }
+.site-footer__cauldron-live-op[data-spw-operator="wonder"] { color: var(--op-wonder-color, var(--ink-soft, inherit)); }
+.site-footer__cauldron-live-op[data-spw-operator="action"] { color: var(--op-action-color, var(--ink-soft, inherit)); }
+.site-footer__cauldron-live-op[data-spw-operator="integration"] { color: var(--op-integration-color, var(--ink-soft, inherit)); }
+
+.site-footer__cauldron-mode,
+.spw-cauldron-chip__mode {
+  color: var(--op-mode-color, var(--ink-soft, inherit));
+}
+
+.site-footer__cauldron-live-count {
+  font-size: 0.72em;
+  font-weight: 400;
+  color: var(--ink-muted, inherit);
 }
 
 .site-footer__cauldron-panel-toggle {
@@ -42,57 +81,40 @@
   color: var(--ink, rgba(14, 18, 20, 0.92));
 }
 
-.site-footer__cauldron-phase-rail {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.28rem;
-  margin: 0.12rem 0 0.2rem;
-}
-
-.site-footer__cauldron-phase-step {
-  display: grid;
-  gap: 0.08rem;
-  padding: 0.28rem 0.34rem;
-  border: 1px solid color-mix(in srgb, var(--footer-panel-line) 88%, transparent);
-  border-radius: calc(var(--shape-control, 0.78rem) - 0.22rem);
-  background: color-mix(in srgb, var(--surface-strong, #fff) 90%, transparent);
-  text-align: center;
-  transition:
-    border-color var(--spw-control-transition-fast, 120ms ease),
-    background-color var(--spw-control-transition-fast, 120ms ease);
-}
-
-.site-footer__cauldron-phase-step[data-spw-phase-active="true"] {
-  border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 34%, var(--footer-panel-line));
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 10%, transparent), transparent 72%),
-    color-mix(in srgb, var(--surface-strong, #fff) 84%, transparent);
-}
-
-.site-footer__cauldron-phase-label {
-  margin: 0;
-  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: var(--text-size-2xs, 0.72rem);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.site-footer__cauldron-phase-step[data-spw-phase-active="true"] .site-footer__cauldron-phase-label {
-  color: var(--ink, rgba(14, 18, 20, 0.92));
-}
-
 .site-footer__cauldron[data-spw-cauldron-panel="compact"] .site-footer__cauldron-body,
-.site-footer__cauldron[data-spw-cauldron-panel="compact"] .site-footer__cauldron-phase-rail {
+.site-footer__cauldron[data-spw-cauldron-panel="compact"] .site-footer__cauldron-expression {
+  display: none;
+}
+
+.site-footer__cauldron:not([data-spw-cauldron-held="true"]) .site-footer__cauldron-actions {
+  display: none;
+}
+
+/* Without scripts the footer pill is a plain hash link. Browsers that reveal a
+   fragment's closed <details> ancestor land here on the compact vessel; the
+   body opens under the target so the held count, the note and its two reading
+   links are there to read, not tucked behind a toggle that needs the module.
+   The vessel switch stays folded away: its buttons only answer once the module
+   runs. Both rules key off data-spw-cauldron-held, which composition.js writes
+   on every render. On mount a targeted panel stays open. */
+.site-footer__cauldron[data-spw-cauldron-panel="compact"]:not([data-spw-cauldron-held]):target .site-footer__cauldron-body {
+  display: block;
+}
+
+.site-footer__cauldron[data-spw-cauldron-panel="compact"]:not([data-spw-cauldron-held]):target .site-footer__cauldron-tools {
   display: none;
 }
 
 .site-footer__cauldron[data-spw-cauldron-panel="compact"] .site-footer__cauldron-header {
-  margin-bottom: 0;
+  margin-bottom: 0.45rem;
 }
 
+/* Compact is what a first visit sees. The vessel switch waits behind Show
+   (the rule sits in handles/operators/state-semantics.css, beside the
+   .mode-switch it has to outrank) and the kicker carries the one instruction
+   that matters. */
 .site-footer__cauldron[data-spw-cauldron-panel="compact"] .site-footer__cauldron-kicker::after {
-  content: " · hold terms to stash handles";
+  content: " · press and hold a highlighted word to drop it in";
   color: var(--ink-muted, rgba(14, 18, 20, 0.58));
   font-weight: 500;
   letter-spacing: normal;
@@ -109,15 +131,16 @@
 
 .spw-cauldron-chip {
   position: fixed;
-  inset: auto max(0.85rem, env(safe-area-inset-right)) calc(var(--spw-floating-slot-satchel, max(0.85rem, env(safe-area-inset-bottom))) + var(--spw-floating-menu-clearance, 0px)) auto;
+  inset: auto max(0.85rem, env(safe-area-inset-right)) var(--spw-floating-slot-cauldron, max(0.85rem, env(safe-area-inset-bottom))) auto;
   z-index: var(--spw-floating-tier-z, var(--z-docked, var(--layer-docked, 900)));
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
-  min-height: 2.35rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
   padding: 0.34rem 0.72rem;
   border: 1px solid color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 24%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 12%, transparent), transparent 58%),
     color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
@@ -147,27 +170,28 @@
   font-size: 0.95rem;
 }
 
-.spw-cauldron-chip__count {
-  font-weight: 600;
+.spw-cauldron-chip__expression {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--site-mono-font, var(--font-mono, ui-monospace, monospace));
+  white-space: nowrap;
 }
 
-.spw-cauldron-chip__phase {
-  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
-  font-size: var(--text-size-2xs, 0.72rem);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.spw-cauldron-chip__word {
+  color: var(--ink-soft, inherit);
+}
+
+/* A long gathering stays one line: the parts clip, and the whole expression is the title. */
+.spw-cauldron-chip__parts {
+  display: inline-block;
+  max-inline-size: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .spw-cauldron-chip[data-spw-cauldron-state~="phase:spell-ready"] {
-  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-dark)) 32%, var(--line));
-}
-
-.site-footer__cauldron-phase-step[data-spw-phase-complete="true"] {
-  border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 22%, var(--footer-panel-line));
-}
-
-.site-footer__cauldron-phase-step[data-spw-phase-complete="true"] .site-footer__cauldron-phase-label {
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 72%, var(--ink-muted, rgba(14, 18, 20, 0.58)));
+  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-deep)) 32%, var(--line));
 }
 
 .site-footer__cauldron[data-spw-cauldron-state~="phase:primed"] {
@@ -193,31 +217,27 @@
   color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 82%, var(--component-accent, var(--active-op-color, var(--teal))) 18%);
 }
 
-.site-footer__cauldron-actions .operator-chip:active:not(:disabled) {
+.site-footer__cauldron-actions .spw-chip:active:not(:disabled) {
   transform: translateY(1px) scale(0.985);
 }
 
-.site-footer__cauldron-actions .operator-chip[data-spw-cauldron-action-state] {
+.site-footer__cauldron-actions .spw-chip[data-spw-cauldron-action-state] {
   border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 42%, transparent);
   background: color-mix(in srgb, var(--surface-strong, #fff) 78%, var(--component-accent, var(--active-op-color, var(--teal))) 22%);
 }
 
-.site-footer__cauldron-actions .operator-chip[data-spw-cauldron-action-state="cast"] {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--op-action-color, var(--teal-dark)) 18%, transparent);
+.site-footer__cauldron-actions .spw-chip[data-spw-cauldron-action-state="cast"] {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--op-action-color, var(--teal-deep)) 18%, transparent);
 }
 
-.site-footer__cauldron-actions .operator-chip[data-spw-cauldron-action-state="plant"] {
+.site-footer__cauldron-actions .spw-chip[data-spw-cauldron-action-state="plant"] {
   border-style: solid;
   border-color: color-mix(in srgb, var(--op-object-color, #c48a28) 42%, transparent);
 }
 
-.site-footer__cauldron-actions .operator-chip:disabled {
+.site-footer__cauldron-actions .spw-chip:disabled {
   transform: none;
   cursor: not-allowed;
-}
-
-.site-footer__cauldron[data-spw-cauldron-discoverability="primable"] .site-footer__cauldron-phase-step[data-spw-phase-step="empty"] {
-  animation: cauldron-discover-pulse 2.4s ease-in-out infinite;
 }
 
 .site-footer__cauldron[data-spw-cauldron-discoverability="compose-next"] [data-spw-cauldron-action="mix"] {
@@ -237,6 +257,451 @@
   animation: cauldron-output-reveal 420ms ease-out 1;
 }
 
+/* ─── Cauldron Ingredients Container & Empty State ──────────────────────── */
+
+.site-footer__cauldron-ingredients,
+[data-cauldron-ingredients] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  margin-block: 0.45rem;
+  min-height: 2.2rem;
+}
+
+.site-footer__cauldron-ingredients:empty::before,
+[data-cauldron-ingredients]:empty::before {
+  content: "Empty gathering vessel · hold a highlighted term or inspect a handle to prime an ingredient";
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border: 1px dashed color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 22%, var(--footer-panel-line));
+  border-radius: var(--shape-control, 0.78rem);
+  color: var(--ink-muted, rgba(14, 18, 20, 0.52));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  letter-spacing: 0.02em;
+  text-align: center;
+  background: color-mix(in srgb, var(--surface-strong, #fff) 85%, transparent);
+}
+
+/* ─── Cauldron Ingredient Card & Token Ecology ───────────────────────────── */
+
+.cauldron-ingredient {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.32rem 0.42rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 24%, var(--footer-panel-line));
+  border-radius: var(--shape-control, 0.78rem);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 92%, var(--component-accent, var(--active-op-color, var(--teal))) 8%);
+  color: var(--ink, rgba(14, 18, 20, 0.92));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-xs, 0.8rem);
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    transform var(--spw-control-transition-fast, 140ms ease),
+    background-color var(--spw-control-transition-fast, 140ms ease),
+    border-color var(--spw-control-transition-fast, 140ms ease),
+    box-shadow var(--spw-control-transition-fast, 140ms ease);
+}
+
+.cauldron-ingredient:hover,
+.cauldron-ingredient:focus-visible {
+  transform: translateY(var(--spw-control-hover-lift, -1px)) scale(var(--spw-hover-scale, 1.006));
+  border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 44%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 14%, transparent);
+  outline: none;
+}
+
+.cauldron-ingredient-op {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: var(--spw-operator-color, var(--active-op-color, var(--teal)));
+}
+
+.cauldron-ingredient-op[data-spw-operator="frame"],
+.cauldron-ingredient-op[data-spw-operator="address"] { color: var(--op-frame-color, #008080); }
+.cauldron-ingredient-op[data-spw-operator="probe"],
+.cauldron-ingredient-op[data-spw-operator="wonder"] { color: var(--op-probe-color, #8b5cf6); }
+.cauldron-ingredient-op[data-spw-operator="object"],
+.cauldron-ingredient-op[data-spw-operator="integration"],
+.cauldron-ingredient-op[data-spw-operator="integrate"] { color: var(--op-object-color, #c48a28); }
+.cauldron-ingredient-op[data-spw-operator="ref"],
+.cauldron-ingredient-op[data-spw-operator="potential"] { color: var(--op-ref-color, #3b82f6); }
+.cauldron-ingredient-op[data-spw-operator="action"],
+.cauldron-ingredient-op[data-spw-operator="act"],
+.cauldron-ingredient-op[data-spw-operator="pragma"] { color: var(--op-action-color, #0d9488); }
+.cauldron-ingredient-op[data-spw-operator="topic"],
+.cauldron-ingredient-op[data-spw-operator="concept"] { color: var(--op-topic-color, #10b981); }
+
+/* An image ingredient carries its picture as a small laminated card. The
+   picture is shown whole (contain, never cover): a folio scan is paper in a
+   clear pouch and keeps every edge, so the square is a mat, not a crop. The
+   rim and edge come from the laminate tokens in systems/image-utilization.css. */
+.spw-cauldron-ingredient__thumb {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 1px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: calc(var(--shape-control, 0.78rem) * 0.35);
+  background: var(--material-surface-matte, var(--surface-strong, #fff));
+  box-shadow:
+    0 0 0 1px var(--laminate-edge, var(--footer-panel-line)),
+    inset 0 0 0 1px var(--laminate-rim, transparent),
+    0 1px 3px var(--laminate-shadow, transparent);
+}
+
+/* The same * original / ~ generated sigils the image-provenance mark wears,
+   in the same operator inks, set inline beside the thumb instead of over it. */
+.spw-cauldron-ingredient__provenance {
+  --spw-provenance-ink: var(--ink-soft, currentColor);
+  flex: 0 0 auto;
+  font-family: var(--site-mono-font, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--spw-provenance-ink);
+}
+
+.spw-cauldron-ingredient__provenance--original {
+  --spw-provenance-ink: var(--op-value-color, var(--op-stream-color, #208259));
+}
+
+.spw-cauldron-ingredient__provenance--generated {
+  --spw-provenance-ink: var(--op-potential-color, var(--op-ref-color, #1d57a3));
+}
+
+.cauldron-ingredient-expr {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ─── A held fragment as a tape ──────────────────────────────────────────
+   Appendix number, label, and a window with two reels. The reels are a
+   reading (interface/cauldron/tape.js): tape moves from the supply reel on
+   the right to the take-up reel on the left as a reader comes back to that
+   construct after time away. In the footer strip the tape stays a small
+   inline window; in the cauldron dialog each fragment opens into a card. */
+
+.cauldron-ingredient-index {
+  color: var(--ink-muted, rgba(14, 18, 20, 0.52));
+  font-size: 0.78em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.cauldron-ingredient-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.cauldron-ingredient-tape {
+  --tape-wound: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--ink, #161c1d) 8%, transparent);
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+  font-size: 0.78em;
+}
+
+.cauldron-ingredient-reel {
+  --reel: 0;
+  flex: none;
+  inline-size: calc(0.45rem + 0.8rem * var(--reel));
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0 24%, transparent 27%);
+}
+
+.cauldron-ingredient-reel[data-reel="taken"] { --reel: var(--tape-wound); }
+.cauldron-ingredient-reel[data-reel="supply"] { --reel: calc(1 - var(--tape-wound)); }
+
+.cauldron-ingredient-tape-run {
+  flex: 1 1 1.1rem;
+  min-inline-size: 1.1rem;
+  block-size: 2px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.cauldron-ingredient-tape-readout {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The handles layer keeps a fragment inline-flex, so the card is a wrapping
+   row: number, label and remove on the first line, then the tape window,
+   then the origin and reach lines. */
+.spw-cauldron-dialog .cauldron-ingredient {
+  flex: 1 1 14rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem 0.5rem;
+  max-inline-size: 100%;
+  padding: 0.5rem 0.6rem 0.55rem;
+  border-radius: 0.45rem;
+  text-align: start;
+  position: relative;
+  isolation: isolate;
+}
+
+/* The shell of the tape. The handles layer keeps an expression-bearing span
+   transparent, so the card face is drawn behind it: a paper face, a hairline,
+   and a band in the accent along the top edge like a cassette label. */
+.spw-cauldron-dialog .cauldron-ingredient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--material-surface, var(--surface-strong, #fff));
+  box-shadow:
+    inset 0 0 0 1px var(--material-line, var(--line, rgba(14, 18, 20, 0.14))),
+    inset 0 3px 0 0 color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal, #008080))) 55%, transparent);
+}
+
+.spw-cauldron-dialog .cauldron-ingredient-label {
+  flex: 1 1 0;
+}
+
+.spw-cauldron-dialog .cauldron-ingredient-remove {
+  order: 1;
+}
+
+.spw-cauldron-dialog .cauldron-ingredient-tape {
+  order: 2;
+  flex: 1 0 100%;
+  display: flex;
+  min-block-size: 1.9rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--ink, #161c1d) 10%, transparent);
+}
+
+.spw-cauldron-dialog .cauldron-ingredient-meta-group {
+  order: 3;
+  flex: 1 0 100%;
+}
+
+.cauldron-ingredient-meta-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+  font-size: 0.82em;
+}
+
+.cauldron-ingredient-meta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.32rem;
+  border-radius: calc(var(--shape-control, 0.78rem) - 0.35rem);
+  background: color-mix(in srgb, var(--ink, #161c1d) 5%, transparent);
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+  font-size: 0.88em;
+}
+
+.cauldron-ingredient-meta[data-spw-wonder] {
+  color: var(--op-probe-color, #8b5cf6);
+  background: color-mix(in srgb, var(--op-probe-color, #8b5cf6) 8%, transparent);
+}
+
+.cauldron-ingredient-meta.cauldron-primed,
+.cauldron-ingredient[data-spw-ingredient-primed] {
+  border-color: color-mix(in srgb, var(--op-object-color, #c48a28) 46%, var(--footer-panel-line));
+  background: color-mix(in srgb, var(--surface-strong, #fff) 88%, var(--op-object-color, #c48a28) 12%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--op-object-color, #c48a28) 18%, transparent);
+}
+
+.cauldron-ingredient-meta.cauldron-deep-link {
+  color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 84%, var(--ink));
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--spw-control-transition-fast, 120ms ease);
+}
+
+.cauldron-ingredient-meta.cauldron-deep-link:hover,
+.cauldron-ingredient-meta.cauldron-deep-link:focus-visible {
+  text-decoration: underline;
+  color: var(--ink, #161c1d);
+}
+
+.cauldron-ingredient-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  padding: 0 0.18rem;
+  border: none;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--ink-muted, rgba(14, 18, 20, 0.52));
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--spw-control-transition-fast, 120ms ease),
+    color var(--spw-control-transition-fast, 120ms ease),
+    transform var(--spw-control-transition-fast, 120ms ease);
+}
+
+.cauldron-ingredient-remove:hover,
+.cauldron-ingredient-remove:focus-visible {
+  background: color-mix(in srgb, var(--op-action-color, #0d9488) 14%, transparent);
+  color: var(--ink, #161c1d);
+  transform: scale(var(--spw-armed-scale, 1.01));
+}
+
+/* Lifecycle phase variations */
+.cauldron-ingredient[data-spw-ingredient-phase="resonant"] {
+  border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 46%, var(--footer-panel-line));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 18%, transparent);
+}
+
+.cauldron-ingredient[data-spw-ingredient-phase="decayed"] {
+  border-style: dashed;
+  opacity: 0.74;
+}
+
+/* ─── Cauldron Output & Crystallization Panel ────────────────────────────── */
+
+.site-footer__cauldron-output {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 26%, var(--footer-panel-line));
+  border-radius: var(--shape-control, 0.78rem);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 94%, var(--component-accent, var(--active-op-color, var(--teal))) 6%);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ink, #0e1214) 4%, transparent);
+}
+
+.cauldron-combination-record,
+.cauldron-crystallization {
+  display: grid;
+  gap: 0.38rem;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-xs, 0.8rem);
+}
+
+.cauldron-section-label {
+  margin: 0;
+  font-size: var(--text-size-2xs, 0.72rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.68));
+}
+
+.cauldron-forces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.cauldron-forces .op-chip {
+  padding: 0.12rem 0.42rem;
+  border-radius: var(--shape-control, 0.78rem);
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 24%, transparent);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent);
+  font-weight: 600;
+}
+
+.cauldron-expressions code {
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink, #161c1d) 6%, transparent);
+  font-weight: 600;
+}
+
+.cauldron-mnemonic {
+  padding: 0.55rem 0.75rem;
+  border-radius: calc(var(--shape-control, 0.78rem) - 0.2rem);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 96%, transparent);
+  border-left: 3px solid var(--component-accent, var(--active-op-color, var(--teal)));
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink, rgba(14, 18, 20, 0.95));
+}
+
+.cauldron-functional {
+  margin-top: 0.35rem;
+}
+
+.cauldron-functional summary {
+  cursor: pointer;
+  font-size: var(--text-size-2xs, 0.72rem);
+  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
+  user-select: none;
+}
+
+.cauldron-functional pre {
+  margin-top: 0.35rem;
+  padding: 0.55rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface-code, #161c1d) 96%, transparent);
+  color: #d1d5db;
+  font-size: 0.75rem;
+  overflow-x: auto;
+}
+
+.cauldron-garden-provenance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed color-mix(in srgb, var(--footer-panel-line) 75%, transparent);
+  font-size: var(--text-size-2xs, 0.72rem);
+}
+
+.spell-provenance__label {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.68));
+}
+
+.spell-provenance__trace {
+  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
+}
+
+.garden-action.spell-action {
+  padding: 0.12rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 28%, var(--footer-panel-line));
+  border-radius: var(--shape-control, 0.78rem);
+  background: color-mix(in srgb, var(--surface-strong, #fff) 90%, transparent);
+  color: var(--ink, rgba(14, 18, 20, 0.88));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  cursor: pointer;
+}
+
+.garden-action.spell-action:hover,
+.garden-action.spell-action:focus-visible {
+  border-color: var(--component-accent, var(--active-op-color, var(--teal)));
+  background: var(--surface-strong, #fff);
+}
+
 .cauldron-ingredient.is-cauldron-ingredient-new,
 .cauldron-ingredient[data-spw-cauldron-resonance="arrived"] {
   animation: cauldron-ingredient-arrive 1.2s ease-out 1;
@@ -252,7 +717,7 @@ html[data-spw-cauldron-cue="hold-to-gather"] .site-footer__cauldron-availability
 }
 
 html[data-spw-cauldron-resonance-operators] .site-footer__cauldron[data-spw-cauldron-state~="phase:spell-ready"] {
-  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-dark)) 30%, var(--footer-panel-line));
+  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-deep)) 30%, var(--footer-panel-line));
 }
 
 [data-spw-cauldron-collected="true"]:not(.cauldron-ingredient) {
@@ -321,18 +786,208 @@ html[data-spw-cauldron-resonance-operators] .site-footer__cauldron[data-spw-caul
   }
 }
 
-@media (max-width: 720px) {
-  .site-footer__cauldron-phase-rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* ─── Region Schema Slot Vessels & Specimen Seed Capture Seals ──────────── */
+
+.site-footer__cauldron-slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block: 0.38rem;
+}
+
+.site-footer__cauldron-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--shape-control, 0.78rem);
+  border: 1px dashed color-mix(in srgb, var(--active-op-color, var(--teal)) 32%, var(--line, rgba(14, 18, 20, 0.14)));
+  background: color-mix(in srgb, var(--surface-strong, #fff) 88%, transparent);
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.site-footer__cauldron-slot[data-spw-slot-state="filled"] {
+  border-style: solid;
+  border-color: var(--active-op-color, var(--teal));
+  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, var(--surface-strong, #fff));
+  color: var(--ink, #161c1d);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--active-op-color, var(--teal)) 24%, transparent);
+}
+
+/* Crystallized Spw Specimen Seal (Pristine Capture / Share Affordance) */
+.spw-specimen-seal {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 1.15rem;
+  margin-block: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 42%, var(--line, rgba(14, 18, 20, 0.14)));
+  border-radius: var(--shape-surface, 10px);
+  background:
+    radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 12%, transparent), transparent 60%),
+    linear-gradient(175deg, color-mix(in srgb, var(--surface-strong, #fff) 95%, var(--active-op-color, #008080) 5%), var(--surface-panel, #f4f8f8));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #fff 52%, transparent),
+    0 8px 24px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.spw-specimen-seal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  color: var(--ink-soft, rgba(14, 18, 20, 0.68));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.spw-specimen-seal__code {
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink, #161c1d);
+  letter-spacing: 0.02em;
+  padding-block: 0.2rem;
+}
+
+.spw-specimen-seal__coordinates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--site-mono-font, monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  color: color-mix(in srgb, var(--ink, #161c1d) 65%, var(--active-op-color, #008080));
+}
+
+.spw-specimen-seal__watermark {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  inset-block-end: 0.4rem;
+  font-family: var(--site-mono-font, monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  opacity: 0.35;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+
+/* ─── Action Row: one verb, then tend / keep / sweep ────────────────────────
+   The row reads by data-spw-action-tier. Mix (primary) spans the top; tend
+   (growth) and keep (output) sit side by side as two named groups; sweep
+   (cleanup) closes the row behind a dashed rule, its chips smallest and Clear
+   the farthest from Mix. Shell chip styling (shell/chrome/adaptive.css) still
+   paints every chip and keeps its width floor; this layer only arranges and
+   quiets. The track minimum is at least half the row, so the grid makes two
+   columns at most (tend | keep) and folds to one below 2 × 12.5rem; a third
+   track would never collapse, because Mix and sweep span it. */
+.site-footer__cauldron-actions {
+  --spw-cauldron-action-column-gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12.5rem, calc((100% - var(--spw-cauldron-action-column-gap)) / 2))), 1fr));
+  gap: 0.45rem var(--spw-cauldron-action-column-gap);
+  align-items: start;
+}
+
+.site-footer__cauldron-actions > [data-spw-action-tier="primary"] {
+  grid-column: 1 / -1;
+}
+
+.site-footer__cauldron-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.site-footer__cauldron-action-label {
+  flex: 1 0 100%;
+  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: var(--text-size-2xs, 0.72rem);
+  letter-spacing: 0.06em;
+}
+
+.site-footer__cauldron-action-group .spw-chip {
+  flex: 1 1 auto;
+}
+
+.site-footer__cauldron-action-group--sweep {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  padding-block-start: 0.4rem;
+  border-block-start: 1px dashed var(--footer-panel-line, var(--line));
+}
+
+.site-footer__cauldron-action-group--sweep .site-footer__cauldron-action-label {
+  flex: 1 1 auto;
+}
+
+/* Quiet by ink, not by opacity: the shell's 0.72 fade took cleanup below
+   comfortable contrast, and a quiet verb should still read cleanly. */
+.site-footer__cauldron-actions .spw-chip[data-spw-action-tier="cleanup"]:not(:disabled) {
+  opacity: 1;
+}
+
+.site-footer__cauldron-actions .spw-chip[data-spw-action-tier="cleanup"] {
+  flex: 0 0 auto;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--footer-panel-line, var(--line)) 70%, transparent);
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+  font-size: 0.74rem;
+}
+
+@media (max-width: 45rem) {
 
   .spw-cauldron-chip {
-    inset: auto max(0.65rem, env(safe-area-inset-right)) calc(max(0.65rem, env(safe-area-inset-bottom)) + 2.6rem) auto;
+    inset: auto max(0.65rem, env(safe-area-inset-right)) var(--spw-floating-slot-cauldron, calc(max(0.65rem, env(safe-area-inset-bottom)) + 2.6rem)) auto;
+  }
+}
+
+/* The compact cauldron is often met at the end of a phone page. Keep its one
+   instruction readable and preserve a distinct, comfortably reachable reveal. */
+@media (max-width: 32rem) {
+  .site-footer__cauldron-header {
+    align-items: flex-start;
+  }
+
+  .site-footer__cauldron[data-spw-cauldron-panel="compact"] .site-footer__cauldron-kicker {
+    flex: 1 1 12rem;
+  }
+
+  .site-footer__cauldron[data-spw-cauldron-panel="compact"] .site-footer__cauldron-kicker::after {
+    display: block;
+    margin-top: 0.16rem;
+  }
+
+  .site-footer__cauldron-panel-toggle {
+    min-block-size: var(--touch-target-min, 2.75rem);
+    padding-inline: 0.72rem;
+  }
+
+  .site-footer__cauldron-action-group--sweep .site-footer__cauldron-action-label {
+    flex-basis: 100%;
+  }
+
+  .site-footer__cauldron-actions .spw-chip[data-spw-action-tier="cleanup"] {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 24rem) {
+  .spw-cauldron-chip {
+    max-inline-size: calc(100vw - 1.3rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-footer__cauldron[data-spw-cauldron-discoverability="primable"] .site-footer__cauldron-phase-step[data-spw-phase-step="empty"],
   .cauldron-ingredient.is-cauldron-ingredient-new,
   .site-footer__cauldron.is-cauldron-pulsing,
   .spw-cauldron-chip.is-cauldron-pulsing,
@@ -340,4 +995,409 @@ html[data-spw-cauldron-resonance-operators] .site-footer__cauldron[data-spw-caul
   .site-footer__spell-preview[data-spw-spell-reveal="true"] {
     animation: none;
   }
+}
+
+/* One working palette, lifted from its footer seat into the browser top layer.
+   Material: a matte bench (--material-surface-matte-strong) under a glass
+   header (--material-surface-strong through --material-blur) with the surface
+   grain at the site's own ceiling. Every colour is a token, so the dark and
+   theme-pack blocks in tokens/core.css repaint it without a rule here. */
+.spw-cauldron-dialog {
+  --footer-panel-line: var(--material-line, var(--line));
+  --footer-panel-bg: var(--material-surface-matte-strong, var(--surface-strong, #fff));
+  --footer-panel-bg-soft: var(--material-surface-matte, var(--surface, #fff));
+  --spw-cauldron-well: color-mix(in srgb, var(--material-surface-matte, var(--surface, #fff)) 96%, var(--component-accent, var(--active-op-color, var(--teal))) 4%);
+  box-sizing: border-box;
+  inline-size: min(44rem, calc(100% - 1.5rem));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--shape-panel, 1rem);
+  background: var(--material-surface-matte-strong, var(--surface-strong, #fff));
+  color: var(--material-ink-matte, var(--ink, #182324));
+  /* The halo comes from components/dialog-edges.css: the cauldron is a vessel. */
+  --dialog-inset: var(--grain-panel-inset-highlight, 0 0 #0000);
+}
+
+/* ::backdrop inherits custom properties in current engines; the literal
+   fallbacks carry the older ones. The veil stays charcoal in both schemes. */
+.spw-cauldron-dialog::backdrop {
+  background: rgba(var(--charcoal-rgb, 14, 18, 20), 0.58);
+  backdrop-filter: blur(calc(var(--material-blur, 8px) * 0.5));
+}
+
+.spw-cauldron-dialog__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--material-line, var(--line));
+  background: color-mix(in srgb, var(--material-surface-strong, var(--surface-strong, #fff)) 88%, transparent);
+  backdrop-filter: blur(var(--material-blur, 8px)) saturate(var(--material-saturation, 1));
+}
+
+.spw-cauldron-dialog__header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain-texture-surface, none);
+  background-size: var(--grain-surface-scale, 176px);
+  mix-blend-mode: var(--grain-blend, multiply);
+  opacity: clamp(0, var(--grain-surface-opacity, 0.04), 0.08);
+  pointer-events: none;
+}
+
+.spw-cauldron-dialog__header > div {
+  min-inline-size: 0;
+}
+
+.spw-cauldron-dialog__header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.spw-cauldron-dialog__header p {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--material-ink-matte-soft, var(--ink-soft, inherit));
+}
+
+.spw-cauldron-dialog__close {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  min-block-size: var(--touch-target-min, 2.75rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--material-line, var(--line));
+  border-radius: var(--shape-control, 0.5rem);
+  background: var(--material-surface-matte-strong, var(--surface-strong, #fff));
+  color: inherit;
+  cursor: pointer;
+}
+
+.spw-cauldron-dialog .site-footer__cauldron {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  min-inline-size: 0;
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-header,
+.spw-cauldron-dialog .site-footer__cauldron-ingredients:empty {
+  display: none;
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-body {
+  display: grid;
+  gap: 1rem;
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-body > * {
+  min-inline-size: 0;
+  margin-block: 0;
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-copy {
+  color: var(--material-ink-matte-strong, var(--ink, inherit));
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.spw-cauldron-dialog :is(.site-footer__cauldron-status, .site-footer__composition-impact, .site-footer__cauldron-tools) {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--material-ink-matte-soft, var(--ink-soft, inherit));
+}
+
+/* The dialog is floating chrome, and that family's :where(label) max-content
+   floor (components layer) outranks the shell's packing; without this the lens
+   select sized to its longest option and ran under Intent. */
+.spw-cauldron-dialog .site-footer__composition-controls :is(p, label) {
+  min-inline-size: 0;
+}
+
+.spw-cauldron-dialog .site-footer__composition-controls {
+  padding: 1rem;
+  border: 1px solid var(--material-line, var(--line));
+  border-radius: var(--shape-control, 0.5rem);
+  background: var(--spw-cauldron-well);
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-tools summary {
+  cursor: pointer;
+  padding-block: 0.5rem;
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-ingredients {
+  padding: 0.6rem;
+  border: 1px solid var(--material-line, var(--line));
+  border-radius: var(--shape-control, 0.5rem);
+  background: var(--spw-cauldron-well);
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-output {
+  border-color: var(--material-line, var(--line));
+  background: var(--material-surface-contrast, var(--material-surface-matte-strong, var(--surface-strong, #fff)));
+  box-shadow: var(--material-shadow-rest, none);
+}
+
+/* The dialog is a drawer, not pocket chrome: its controls are ground-control
+   targets on a coarse pointer. On a fine pointer the sweep chips take the
+   compact size so the quiet row stays quiet. */
+.spw-cauldron-dialog :is(button, select, .cauldron-instruction-link) {
+  min-block-size: var(--touch-target-min, 2.75rem);
+}
+
+/* The two links inside the status sentence are inline targets. An inline
+   box's padding widens what a finger hits without lifting the line, so the
+   sentence keeps its leading instead of opening a 44px gap under each row. */
+.spw-cauldron-dialog .site-footer__cauldron-status .cauldron-instruction-link {
+  display: inline;
+  min-block-size: 0;
+  padding-block: 0.6em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spw-cauldron-dialog .spw-chip[data-spw-action-tier="cleanup"] {
+    min-block-size: var(--touch-target-compact, 2.15rem);
+  }
+}
+
+.spw-cauldron-dialog select {
+  max-inline-size: 100%;
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-actions {
+  --spw-cauldron-action-column-gap: 1rem;
+  gap: 0.75rem var(--spw-cauldron-action-column-gap);
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--material-line, var(--line));
+}
+
+.spw-cauldron-dialog .site-footer__cauldron-action-group {
+  gap: 0.4rem;
+}
+
+.spw-cauldron-dialog [data-spw-action-tier="primary"] {
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ─── Phase emphasis ─────────────────────────────────────────────────────────
+   The host's data-spw-cauldron-state phase moves the dialog's weight without
+   moving its order (reading and focus order stay the markup's):
+     empty        the invitation leads — the status line is the bench
+     primed       the held fragment leads — the ingredient well lifts
+     mixing, +    the verb and its result lead — Mix fills, output lifts */
+.spw-cauldron-dialog .site-footer__cauldron[data-spw-cauldron-state~="phase:empty"] .site-footer__cauldron-status {
+  padding: 0.85rem 1rem;
+  border: 1px dashed color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 36%, var(--material-line, var(--line)));
+  border-radius: var(--shape-control, 0.5rem);
+  background: var(--spw-cauldron-well);
+  color: var(--material-ink-matte, var(--ink, inherit));
+  font-size: 1rem;
+}
+
+.spw-cauldron-dialog .site-footer__cauldron[data-spw-cauldron-state~="phase:primed"] .site-footer__cauldron-ingredients {
+  border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 40%, var(--material-line, var(--line)));
+  box-shadow: var(--material-shadow-rest, none);
+}
+
+.spw-cauldron-dialog .site-footer__cauldron[data-spw-cauldron-state~="phase:primed"] .site-footer__cauldron-copy {
+  color: color-mix(in srgb, var(--material-ink-matte-strong, var(--ink)) 82%, var(--component-accent, var(--active-op-color, var(--teal))) 18%);
+}
+
+.spw-cauldron-dialog .site-footer__cauldron:is([data-spw-cauldron-state~="phase:mixing"], [data-spw-cauldron-state~="phase:spell-ready"]) [data-spw-action-tier="primary"]:not(:disabled) {
+  background: color-mix(in srgb, var(--material-surface-matte-strong, var(--surface-strong, #fff)) 70%, var(--component-accent, var(--active-op-color, var(--teal))) 30%);
+  border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 55%, transparent);
+  color: var(--material-ink-matte-strong, var(--ink, inherit));
+  box-shadow: var(--material-shadow-rest, none);
+}
+
+.spw-cauldron-dialog .site-footer__cauldron:is([data-spw-cauldron-state~="phase:mixing"], [data-spw-cauldron-state~="phase:spell-ready"]) .site-footer__cauldron-output {
+  border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 36%, var(--material-line, var(--line)));
+  box-shadow: var(--material-shadow-lift, none);
+}
+
+.spw-cauldron-dialog .site-footer__cauldron:is([data-spw-cauldron-state~="phase:mixing"], [data-spw-cauldron-state~="phase:spell-ready"]) .site-footer__cauldron-ingredients {
+  box-shadow: none;
+}
+
+.spw-cauldron-dialog :focus-visible {
+  outline: 2px solid var(--active-op-color, teal);
+  outline-offset: 3px;
+}
+
+/* A capture is read later, off a phone or by an image model: no blur behind
+   the header, no grain, solid matte everywhere, so every word lands. */
+html[data-spw-capture-mode="screenshot"] .spw-cauldron-dialog__header,
+html[data-spw-capture-mode="screenshot"] .spw-cauldron-dialog::backdrop {
+  backdrop-filter: none;
+}
+
+html[data-spw-capture-mode="screenshot"] .spw-cauldron-dialog__header {
+  background: var(--material-surface-matte-strong, var(--surface-strong, #fff));
+}
+
+html[data-spw-capture-mode="screenshot"] .spw-cauldron-dialog__header::before {
+  content: none;
+}
+
+html:has(.spw-cauldron-dialog[open]) {
+  overflow: hidden;
+}
+
+/* Mono is literal: lines in mono, sentences in sans, braces by role, rows as [category] verbs (read-aloud-typography-2026-11). */
+.site-footer__cauldron :is(.site-footer__cauldron-live-expression, .site-footer__cauldron-live-count, .site-footer__cauldron-expression, .site-footer__cauldron-action-label, .site-footer__spell-preview, .cauldron-ingredient),
+.spw-cauldron-chip {
+  font-feature-settings: "calt" 0, "zero" 1;
+  font-variant-ligatures: none;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.site-footer__cauldron :is(.site-footer__cauldron-status, .site-footer__cauldron-carry, .site-footer__composition-controls) {
+  font-family: var(--site-sans-font, Inter, system-ui, sans-serif);
+  letter-spacing: 0;
+}
+.site-footer__cauldron-brace[data-half="open"] { color: var(--grammar-objective-brace-color, hsl(188 58% 32%)); }
+.site-footer__cauldron-brace[data-half="close"] { color: var(--grammar-subjective-brace-color, hsl(342 48% 36%)); }
+.site-footer__cauldron-carry {
+  margin-block: 0.2rem 0.35rem;
+  color: var(--ink-muted, rgba(14, 18, 20, 0.62));
+  font-size: var(--text-size-xs, 0.8rem);
+}
+.site-footer__cauldron [data-cauldron-ingredients] { display: grid; justify-items: stretch; }
+.site-footer__cauldron .cauldron-ingredient {
+  display: grid;
+  grid-template-columns: 4ch minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.15rem 1ch;
+  text-align: start;
+}
+.site-footer__cauldron .cauldron-ingredient-index { grid-area: 1 / 1; justify-self: end; }
+.site-footer__cauldron .cauldron-ingredient-label { grid-area: 1 / 2; min-inline-size: 0; }
+.site-footer__cauldron .cauldron-ingredient-op { display: inline-block; inline-size: 2ch; text-align: center; }
+.site-footer__cauldron .cauldron-ingredient-expr { max-width: none; }
+.site-footer__cauldron .cauldron-ingredient-tape { grid-area: 1 / 3; }
+.site-footer__cauldron .cauldron-ingredient-remove { grid-area: 1 / 4; }
+.site-footer__cauldron .cauldron-ingredient-meta-group { grid-area: 2 / 2 / auto / -1; justify-content: flex-start; }
+.site-footer__cauldron-actions { grid-template-columns: minmax(0, 1fr); }
+.site-footer__cauldron-action-group {
+  display: grid;
+  grid-template-columns: 7ch repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  align-items: center;
+  gap: 0.3rem 1ch;
+}
+.site-footer__cauldron-action-group > .site-footer__cauldron-action-label {
+  grid-area: 1 / 1 / span 3;
+  align-self: start;
+  padding-block-start: 0.55rem;
+}
+.site-footer__cauldron-action-label::before { content: "[" / ""; }
+.site-footer__cauldron-action-label::after { content: "]" / ""; }
+@media (max-width: 40rem) {
+  .site-footer__cauldron .cauldron-ingredient-tape { grid-area: 2 / 2; justify-self: start; }
+  .site-footer__cauldron .cauldron-ingredient-meta-group { grid-area: 3 / 2 / auto / -1; }
+}
+
+/* A daily scene shares its command and its result with the touch controls. */
+.cauldron-scene:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+  color: var(--material-ink-matte-strong, var(--ink));
+  font: 1rem/1.45 var(--site-sans-font, sans-serif);
+}
+
+.spw-cauldron-dialog .cauldron-scene > * {
+  min-inline-size: 0;
+}
+
+.cauldron-scene > div:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cauldron-scene :is(button, input, textarea, select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--touch-target-min, 2.75rem);
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--footer-panel-line);
+  border-radius: var(--shape-control, 0.5rem);
+  background: var(--footer-panel-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.cauldron-scene button {
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.cauldron-scene :is(input, textarea, select) {
+  flex: 4 1 9rem;
+  inline-size: 100%;
+  font: inherit;
+  opacity: 1;
+}
+
+.cauldron-scene button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface-strong);
+  font-weight: 700;
+}
+
+.cauldron-scene button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.cauldron-scene output {
+  padding: 0.75rem;
+  border-inline-start: 3px solid var(--grammar-objective-brace-color, var(--teal));
+  background: var(--spw-cauldron-well, var(--footer-panel-bg-soft));
+  font: inherit;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.cauldron-scene [role="status"]:empty {
+  display: none;
+}
+
+.cauldron-scene :is(label, a, [role="status"]),
+.cauldron-scene-drawer > summary,
+.spw-cauldron-dialog__header :is(p, button) {
+  font: 1rem/1.45 var(--site-sans-font, sans-serif);
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.cauldron-scene textarea {
+  resize: vertical;
+}
+
+.cauldron-scene button[name="keep"] {
+  background: var(--ink);
+  color: var(--surface-strong);
+}
+
+.cauldron-scene-drawer > summary {
+  cursor: pointer;
+  padding-block: 0.65rem;
+  border-block-start: 1px solid var(--footer-panel-line);
 }

@@ -27,29 +27,48 @@
  * Public API kept as stable as possible for existing callers. New actions and phase attrs are additive.
  */
 
+import { requestLensMode } from '/public/js/runtime/page/lens-modes.js';
+import { composeLensPrompt } from '/public/js/semantic/cauldron/lens.js';
 import { bus } from '/public/js/kernel/bus.js';
-import { composeOpBundle } from '/public/js/kernel/shared.js';
+import { summarizeSpw } from '/public/js/kernel/spw-summary.js';
+import { ensureThemeResonanceStyles } from '/public/js/kernel/deferred-styles.js';
+import {
+  composeOpBundle,
+  detectOperator,
+  getOperatorDefinition,
+} from '/public/js/kernel/shared.js';
 import { guardCall } from '/public/js/kernel/dom-render.js';
 import {
   CAULDRON_CONTRACT,
+  CAULDRON_VESSEL_KEY,
   GARDEN_PRUNE_DAYS,
-  MAX_INGREDIENTS,
   applyCauldronState,
+  cauldronCapacity,
   computeCauldronPhase,
   computeIngredientPhase,
   countPrimeableSources,
   getCauldronStatusCopy,
-} from './cauldron/contract.js';
+  getCauldronVesselSpec,
+  normalizeCauldronVessel,
+} from '/public/js/semantic/cauldron/contract.js';
+import { bindSceneForm } from './cauldron/scene.js';
+import { renderLiveExpression } from '/public/js/interface/cauldron/live-expression.js';
+import { appendixIndex, readTape } from '/public/js/interface/cauldron/tape.js';
+import { readEncounter } from '/public/js/semantic/cauldron/rehearsal.js';
 import {
   bindCauldronPanelToggle,
+  openCauldronDialog,
+  closeCauldronDialog,
   setupCauldronChrome,
   syncCauldronPanelCollapse,
-  syncCauldronPhaseRail,
   syncFloatingChip,
 } from './cauldron/chrome.js';
-import { deriveNumericityQuantifiers, isNumericalConcept, parseNumericalValue } from './cauldron/helpers.js';
-import { escapeHtml, getCauldron, inferOperator, normalizeIngredient } from './cauldron/storage.js';
+import { deriveNumericityQuantifiers, isNumericalConcept, parseNumericalValue } from '/public/js/semantic/cauldron/helpers.js';
+import { broadcastCauldronSync, clusterIngredients, escapeHtml, getCauldron, inferOperator, ingredientNiche, normalizeIngredient, readSigilPayload, themeClusterCharge, toSpwExpression } from '/public/js/semantic/cauldron/storage.js';
+import { composeVisionSeed, enrichCapturePayload, renderImageIngredientMarkup, watchVariantSelections } from '/public/js/interface/cauldron/image-ingredient.js';
+import { readSpwHydration } from '../semantic/expression-query.js';
 import { cauldronTrace, recordGestureTrace, recordPlantedTrail } from './cauldron/trace.js';
+import './cauldron/term-note-row.js';
 import {
   clearMixOutputState,
   detectIngredientArrival,
@@ -67,6 +86,7 @@ import { canUndo, clearUndoStack, popUndoSnapshot, pushUndoSnapshot } from './ca
 let initialized = false;
 let cleanupHandle = null;
 let spellPreviewWasReady = false;
+let sceneForm;
 
 /**
  * Initialize the cauldron system.
@@ -77,20 +97,28 @@ export function initCauldron() {
   initialized = true;
 
   const unsubCapture = bus.on('spell:capture', onCapture);
+  const unwatchVariants = watchVariantSelections();
 
   document.body.addEventListener('click', handleCauldronUIActions, true);
   document.body.addEventListener('click', handleIngredientRemoval, true);
   document.body.addEventListener('click', handleIngredientInspect, true);
 
   setupCauldronChrome();
+  sceneForm = bindSceneForm({ read: getCauldron, keep: addIngredient, capacity: cauldronCapacity });
+  const cleanupLens = setupCompositionLens();
   bindCauldronPanelToggle();
   document.addEventListener('spw:settings:changed', syncCauldronState, { passive: true });
   document.addEventListener('spw:settings-change', syncCauldronState, { passive: true });
 
+  sitCauldronVessel(readStoredCauldronVessel(), { persist: false });
   syncCauldronState();
 
   cleanupHandle = () => {
     unsubCapture();
+    unwatchVariants();
+    cleanupLens();
+    sceneForm?.destroy();
+    sceneForm = null;
     document.body.removeEventListener('click', handleCauldronUIActions, true);
     document.body.removeEventListener('click', handleIngredientRemoval, true);
     document.body.removeEventListener('click', handleIngredientInspect, true);
@@ -109,6 +137,13 @@ export function initCauldron() {
 
 function handleCauldronUIActions(e) {
   if (!(e.target instanceof Element)) return;
+  const vesselBtn = e.target.closest('[data-set-cauldron-vessel]');
+  if (vesselBtn) {
+    sitCauldronVessel(vesselBtn.getAttribute('data-set-cauldron-vessel'));
+    flashCauldronAction(vesselBtn, 'sat');
+    e.preventDefault();
+    return;
+  }
   const mixBtn = e.target.closest('[data-spw-cauldron-action="mix"]');
   const clearBtn = e.target.closest('[data-spw-cauldron-action="clear"]');
   const pruneBtn = e.target.closest('[data-spw-cauldron-action="prune"]');
@@ -122,6 +157,12 @@ function handleCauldronUIActions(e) {
     const result = mixIngredients();
     const html = typeof result === 'string' ? result : result.html || result;
     showOutput(html, mixSignature);
+    announceCauldronStatus(`Mixed ${ingredients.length} fragments. Your composition is ready below; copy it or save the gathering as a trail.`);
+    const resultPanel = document.querySelector('.spw-cauldron-dialog[open] [data-cauldron-output]');
+    if (resultPanel) {
+      resultPanel.focus({ preventScroll: true });
+      resultPanel.scrollIntoView({ block: 'nearest' });
+    }
     flashCauldronAction(mixBtn, 'cast');
     // Functional result available for agents/spells: result.functional
     e.preventDefault();
@@ -186,7 +227,8 @@ function handleCauldronUIActions(e) {
         .filter(Boolean)
         .join('·');
       const trailSig = gestureSummary ? `garden{${expr}}·${gestureSummary}` : `garden{${expr}}`;
-      recordPlantedTrail(trailSig.length > 52 ? trailSig.slice(0, 49) + '…' : trailSig);
+      // Said as its fractal summary, so a long mix folds inside garden{…} and never drops the closer.
+      recordPlantedTrail(summarizeSpw(trailSig, 52));
 
       bus.emit('spell:capture', {
         expression: `cast[garden]{${expr}}`,
@@ -222,12 +264,19 @@ function handleCauldronUIActions(e) {
     if (ingredients.length) {
       const expr = ingredients.map(i => i.expression).join(' + ');
       const gestureHistory = ingredients.map(i => i.primedBy || i.chargeContext).filter(Boolean).join('·');
-      const promptSeed = `Daily observation as vision: ${expr}. Render with quiet domestic light, garden texture, subtle resonance. Use as Library ward or character private vision. Gesture history: ${gestureHistory || 'direct'}.`;
+      // One draft per theme cluster, then the scans/renders the drafts came from.
+      const seed = composeVisionSeed(ingredients, {
+        lead: 'Daily observation as vision',
+        gestureHistory,
+        use: 'Use as Library ward or character private vision.',
+      });
       // Store a lightweight vision seed for the bench to pick up
       try {
         sessionStorage.setItem('spw-pending-vision-seed', JSON.stringify({
           expression: expr,
-          prompt: promptSeed,
+          prompt: seed.prompt,
+          drafts: seed.drafts,
+          provenance: seed.provenance,
           origin: 'cauldron',
           capturedAt: Date.now(),
           gestureHistory,
@@ -235,6 +284,44 @@ function handleCauldronUIActions(e) {
       } catch (_) {}
       // Navigate to Midjourney bench (it will check for the pending seed on load)
       window.location.href = '/tools/midjourney/#reference-packets';
+    }
+    e.preventDefault();
+  }
+
+  const shareBtn = e.target.closest('[data-spw-cauldron-action="share"]');
+  const copyBtn = e.target.closest('[data-spw-cauldron-action="copy"]');
+  if (shareBtn || copyBtn) {
+    const ingredients = getCauldron();
+    if (ingredients.length) {
+      const expr = ingredients.map((i) => i.expression).join(' + ');
+      const vessel = normalizeCauldronVessel(document.documentElement.dataset.spwCauldronVessel || 'garden');
+      const spec = getCauldronVesselSpec(vessel);
+      const spwSignature = `${spec.expression.replace(/\{[^}]*\}/, `{${expr}}`)}`;
+      const shareData = {
+        title: 'Spw Cauldron Spell',
+        text: `Spw Cauldron Spell: ${spwSignature}\nGathered from: ${window.location.href}`,
+        url: window.location.href,
+      };
+
+      if (shareBtn && typeof navigator.share === 'function') {
+        navigator.share(shareData).catch(() => {
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(spwSignature);
+          }
+        });
+        flashCauldronAction(shareBtn, 'shared');
+      } else if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(spwSignature);
+        const targetBtn = shareBtn || copyBtn;
+        if (targetBtn) flashCauldronAction(targetBtn, 'copied');
+      }
+
+      if (typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate([15, 30, 15]); } catch {}
+      }
+
+      pulseCauldronFeedback('share');
+      announceCauldronStatus(`Shared gathering: ${spwSignature}`);
     }
     e.preventDefault();
   }
@@ -255,7 +342,7 @@ function handleCauldronUIActions(e) {
       // Surface the cauldron in the footer so the full history + re-gather affordances are reachable
       const footerCauldron = document.querySelector('.site-footer__cauldron, [data-spw-cauldron]');
       if (footerCauldron) {
-        footerCauldron.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        openCauldronDialog(e.target.closest('button, a'));
         footerCauldron.classList.add('is-recently-tended');
         setTimeout(() => footerCauldron.classList.remove('is-recently-tended'), 1400);
       }
@@ -267,7 +354,7 @@ function handleCauldronUIActions(e) {
     } else {
       // If nothing in cauldron yet but we have a trace, at least surface the footer as the place consequences live
       const footerCauldron = document.querySelector('.site-footer__cauldron, [data-spw-cauldron]');
-      if (footerCauldron) footerCauldron.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (footerCauldron) openCauldronDialog(e.target.closest('button, a'));
     }
     e.preventDefault();
   }
@@ -286,7 +373,7 @@ function handleCauldronUIActions(e) {
 
       const footerCauldron = document.querySelector('.site-footer__cauldron, [data-spw-cauldron]');
       if (footerCauldron) {
-        footerCauldron.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        openCauldronDialog(e.target.closest('button, a'));
         footerCauldron.classList.add('is-recently-tended');
         setTimeout(() => footerCauldron.classList.remove('is-recently-tended'), 1400);
       }
@@ -302,11 +389,19 @@ function handleCauldronUIActions(e) {
       const expr = ingredients.map(i => i.expression).join(' + ');
       const gestureHistory = ingredients.map(i => i.primedBy || i.chargeContext).filter(Boolean).join('·');
       const trail = spellVision.dataset.spwSpellTrail || '';
-      const promptSeed = `Spell trail as vision: ${expr}. From garden trace: ${gestureHistory || trail || 'direct'}. Render with quiet domestic light, garden texture, subtle resonance. Use as Library ward or character private vision.`;
+      const seed = composeVisionSeed(ingredients, {
+        lead: 'Spell trail as vision',
+        gestureHistory: gestureHistory || trail,
+        traceLabel: 'From garden trace',
+        use: 'Use as Library ward or character private vision.',
+        traceFirst: true,
+      });
       try {
         sessionStorage.setItem('spw-pending-vision-seed', JSON.stringify({
           expression: expr,
-          prompt: promptSeed,
+          prompt: seed.prompt,
+          drafts: seed.drafts,
+          provenance: seed.provenance,
           origin: 'spell-trail',
           capturedAt: Date.now(),
           gestureHistory: gestureHistory || trail,
@@ -384,6 +479,12 @@ function handleIngredientInspect(e) {
           window.history.replaceState(window.history.state, '', deepLinkState.href);
         }
       }
+      closeCauldronDialog();
+      if (!first.hasAttribute('tabindex')) {
+        first.setAttribute('tabindex', '-1');
+        first.addEventListener('blur', () => first.removeAttribute('tabindex'), { once: true });
+      }
+      first.focus({ preventScroll: true });
       first.scrollIntoView({ behavior: 'smooth', block: 'center' });
       first.classList.add('is-cauldron-jump-target', 'cauldron-highlight');
       const cat = ingEl.querySelector('[data-spw-wonder]')?.getAttribute('data-spw-wonder') ||
@@ -449,7 +550,7 @@ function findPageTargetsForCauldronIngredient(ingEl, expr) {
     const o = opMeta.getAttribute('data-spw-operator');
     if (o) document.querySelectorAll(`[data-spw-operator="${CSS.escape(o)}"]`).forEach(n => results.add(n));
   }
-  return Array.from(results);
+  return Array.from(results).filter((target) => !target.closest('[data-spw-cauldron], .spw-cauldron-dialog'));
 }
 
 function resolveCaptureDeepLink(detail = {}, sourceElement = null, expression = '') {
@@ -591,6 +692,14 @@ function rewardSpellCauldronAction(actionType, extra = {}) {
    Output Display
    ========================================================================== */
 
+function readLiveExpressionOptions(mixed = false) {
+  return {
+    mixed,
+    intent: document.getElementById('cauldron-compose-intent')?.value || 'connect',
+    lens: document.documentElement?.dataset?.spwActiveLensMode || '',
+  };
+}
+
 function showOutput(htmlContent, signature = '') {
   const output = document.querySelector('[data-cauldron-output]');
   const textBox = document.querySelector('[data-cauldron-text]');
@@ -598,6 +707,7 @@ function showOutput(htmlContent, signature = '') {
     textBox.innerHTML = htmlContent;
     output.hidden = false;
     output.dataset.spwCauldronOutputState = 'fresh';
+    renderLiveExpression(getCauldron(), readLiveExpressionOptions(true));
     setLastMixSignature(signature);
     pulseCauldronFeedback('mix');
   }
@@ -608,6 +718,7 @@ function hideOutput() {
   if (output) {
     output.hidden = true;
     delete output.dataset.spwCauldronOutputState;
+    renderLiveExpression(getCauldron(), readLiveExpressionOptions(false));
   }
   clearMixOutputState();
 }
@@ -621,8 +732,109 @@ function syncIngredientAvailability() {
   document.documentElement.dataset.spwIngredientAvailability = count > 0 ? 'available' : 'scarce';
   document.documentElement.dataset.spwIngredientSourceCount = String(count);
   document.querySelectorAll('[data-cauldron-availability]').forEach((node) => {
-    node.textContent = count > 0 ? ` ${count} possible ingredients nearby.` : ' Move through the page to find primeable handles.';
+    node.textContent = count > 0 ? '' : ' Switch to another topic or page to collect terms.';
   });
+}
+
+function setupCompositionLens() {
+  const controls = document.getElementById('cauldron-composition-controls');
+  const select = document.getElementById('cauldron-page-lens');
+  const intent = document.getElementById('cauldron-compose-intent');
+  const feedback = document.getElementById('cauldron-lens-impact');
+  if (!controls || !select || !intent || !feedback) return () => {};
+  const choices = [...document.querySelectorAll('[data-mode-group][data-set-mode]')];
+  const seen = new Set();
+  select.replaceChildren(new Option('Page context', ''));
+  select.options[0].disabled = true;
+  for (const button of choices) {
+    const value = JSON.stringify([button.dataset.modeGroup, button.dataset.setMode]);
+    if (seen.has(value)) continue;
+    seen.add(value);
+    const groupLabel = button.closest('.mode-switch')?.getAttribute('aria-label')
+      || button.dataset.modeGroup.replace(/[-_]+/g, ' ');
+    select.add(new Option(`${groupLabel}: ${button.textContent.trim()}`, value));
+  }
+  select.disabled = !choices.length;
+  const sync = () => {
+    const root = document.documentElement.dataset;
+    const value = JSON.stringify([root.spwActiveLensGroup, root.spwActiveLensMode]);
+    select.value = seen.has(value) ? value : '';
+    const purpose = {
+      connect: 'Parallel set (,)',
+      compare: 'Couple & contrast (<>)',
+      sequence: 'Ordered trail (;)',
+      apply: 'Directed hinge (~>)',
+    }[intent.value] || 'Parallel set (,)';
+    feedback.textContent = root.spwActiveLensMode
+      ? `${purpose} under [${root.spwActiveLensMode}]: ${(root.spwActiveLensImpact || '').replace(/[-_]+/g, ' ')}.`
+      : `${purpose} across all held expressions.`;
+    const mixOutput = document.querySelector('[data-cauldron-output]');
+    renderLiveExpression(getCauldron(), readLiveExpressionOptions(Boolean(mixOutput && !mixOutput.hidden)));
+    syncFloatingChip();
+  };
+  const change = () => {
+    if (select.value) {
+      const [group, mode] = JSON.parse(select.value);
+      requestLensMode(bus, { group, mode, source: 'cauldron' });
+    }
+    hideOutput();
+    sync();
+  };
+  const unsubscribe = bus.on('frame:mode', () => { hideOutput(); sync(); });
+  controls.addEventListener('change', change);
+  controls.hidden = getCauldron().length < 1;
+  sync();
+  return () => { unsubscribe(); controls.removeEventListener('change', change); };
+}
+
+function readStoredCauldronVessel() {
+  try {
+    return normalizeCauldronVessel(localStorage.getItem(CAULDRON_VESSEL_KEY) || 'register');
+  } catch {
+    return 'register';
+  }
+}
+
+function sitCauldronVessel(name, { persist = true } = {}) {
+  const id = normalizeCauldronVessel(name);
+  const spec = getCauldronVesselSpec(id);
+  const root = document.documentElement;
+  root.dataset.spwCauldronVessel = id;
+  document.querySelectorAll('[data-spw-cauldron]').forEach((host) => {
+    if (!(host instanceof HTMLElement)) return;
+    host.dataset.spwCauldronVessel = id;
+    host.setAttribute('data-spw-semantic-expression', spec.expression);
+    applyCauldronState(host, { vessel: id });
+    const kicker = host.querySelector('[data-cauldron-vessel-kicker], .site-footer__cauldron-kicker');
+    if (kicker) kicker.textContent = spec.kicker;
+    const expr = host.querySelector('[data-cauldron-vessel-expression]');
+    if (expr) {
+      expr.textContent = spec.expression;
+      expr.setAttribute('data-spw-semantic-expression', spec.expression);
+    }
+    const mix = host.querySelector('[data-spw-cauldron-action="mix"]');
+    if (mix) {
+      mix.textContent = '! Compose';
+      mix.title = `${spec.mix} — compose held expressions using your chosen relation form`;
+    }
+    const plant = host.querySelector('[data-spw-cauldron-action="plant"]');
+    if (plant) {
+      plant.textContent = '^ Save';
+      plant.title = `${spec.plant} — save this Spw register line in this browser`;
+    }
+  });
+  document.querySelectorAll('[data-set-cauldron-vessel]').forEach((btn) => {
+    const seated = btn.getAttribute('data-set-cauldron-vessel') === id;
+    btn.setAttribute('aria-pressed', seated ? 'true' : 'false');
+  });
+  if (persist) {
+    try {
+      localStorage.setItem(CAULDRON_VESSEL_KEY, id);
+    } catch {
+      /* vessel memory is best-effort */
+    }
+  }
+  bus.emit('cauldron:vessel', { vessel: id, expression: spec.expression });
 }
 
 function flashCauldronAction(button, state = 'active') {
@@ -664,13 +876,31 @@ function syncSpellPreview(ingredients, phase) {
   });
 }
 
+/**
+ * Prune, and compost what was pruned.
+ *
+ * Pruning used to delete. In a garden, pruned material becomes mulch and
+ * returns to the soil; here it vanished, so the one place the cauldron modelled
+ * decomposition was the one place nothing was fed. Eighteen stores accumulate
+ * and only this one shrinks, which made shrinking a pure loss.
+ *
+ * Composted ingredients now emit with the event, so their tokens can return to
+ * the substrate at a reduced weight. A fragment that aged out still shaped what
+ * the reader travelled through — the material is gone and the nutrients stay.
+ */
 function pruneStale(days = GARDEN_PRUNE_DAYS) {
   const ingredients = getCauldron();
   const cutoff = Date.now() - (days * 24 * 60 * 60 * 1000);
   const next = ingredients.filter(i => Number(i.capturedAt || 0) >= cutoff);
   if (next.length === ingredients.length) return ingredients; // nothing pruned
+  const composted = ingredients.filter(i => Number(i.capturedAt || 0) < cutoff);
   saveCauldron(next);
-  bus.emit('cauldron:gardened', { action: 'prune', pruned: ingredients.length - next.length, remaining: next.length });
+  bus.emit('cauldron:gardened', {
+    action: 'prune',
+    pruned: composted.length,
+    remaining: next.length,
+    composted,
+  });
   return next;
 }
 
@@ -685,7 +915,10 @@ function nourishIngredient(index) {
 
 function saveCauldron(cauldron, options = {}) {
   const { recordUndo = true } = options;
-  const trimmed = cauldron.slice(-MAX_INGREDIENTS);
+  /* Resolved per save rather than read once at import: capacity is a stat that
+     can be granted or reduced while the page is open, and the trim has to
+     honour the value in effect at the moment of the save. */
+  const trimmed = cauldron.slice(-cauldronCapacity());
   const serialized = JSON.stringify(trimmed);
   const existing = localStorage.getItem(CAULDRON_CONTRACT.storageKey);
 
@@ -694,6 +927,12 @@ function saveCauldron(cauldron, options = {}) {
   }
 
   localStorage.setItem(CAULDRON_CONTRACT.storageKey, serialized);
+  broadcastCauldronSync();
+
+  if (typeof navigator.vibrate === 'function') {
+    try { navigator.vibrate(12); } catch {}
+  }
+
   syncCauldronState();
   bus.emit('cauldron:updated', {
     count: trimmed.length,
@@ -730,7 +969,8 @@ function syncCauldronState() {
   syncCollectedSourceMarks(ingredients);
   syncOperatorResonance(ingredients);
   syncDiscoverabilityCues(count, phase, availableSources);
-  applyCauldronState(root, { phase, count });
+  const vessel = readStoredCauldronVessel();
+  applyCauldronState(root, { phase, count, vessel });
   syncCauldronHosts(ingredients, phase);
 
   if (count > 0) {
@@ -748,15 +988,32 @@ function syncCauldronState() {
   document.querySelectorAll('[data-cauldron-status-text]').forEach((node) => {
     node.textContent = getCauldronStatusCopy(count, phase);
   });
+  const mixOutput = document.querySelector('[data-cauldron-output]');
+  renderLiveExpression(ingredients, readLiveExpressionOptions(Boolean(mixOutput && !mixOutput.hidden)));
+  const lensControls = document.getElementById('cauldron-composition-controls');
+  if (lensControls) lensControls.hidden = count < 1;
   document.querySelectorAll('[data-cauldron-count]').forEach((node) => {
     node.textContent = String(count);
+  });
+  document.querySelectorAll('[data-spw-cauldron]').forEach((host) => {
+    host.dataset.spwCauldronHeld = count > 0 ? 'true' : 'false';
+  });
+  document.querySelectorAll('details.site-footer__more').forEach((details) => {
+    if (details.dataset.spwFooterMoreBound !== 'true') {
+      details.dataset.spwFooterMoreBound = 'true';
+      details.addEventListener('toggle', () => {
+        if (!details.open) details.dataset.spwFooterMoreUser = 'closed';
+        else delete details.dataset.spwFooterMoreUser;
+      });
+    }
+    if (count > 0 && details.dataset.spwFooterMoreUser !== 'closed') details.open = true;
   });
   /* Display mirrors only. The root and vessel hosts carry this attribute as
      state data; writing textContent into them erases the page or the vessel
      (it did — browser check, 2026-07-03). */
   document.querySelectorAll('[data-spw-cauldron-operators]:not(html):not([data-spw-cauldron])').forEach((node) => {
     const operators = root.dataset.spwCauldronOperators;
-    node.textContent = operators ? `· forces: ${operators}` : '';
+    node.textContent = operators ? ` · forces: ${operators}` : '';
   });
   document.querySelectorAll('[data-spw-cauldron-action="prune"], [data-spw-cauldron-action="nourish"], [data-spw-cauldron-action="plant"], [data-spw-cauldron-action="vision"]')
     .forEach((button) => {
@@ -771,10 +1028,10 @@ function syncCauldronState() {
     button.disabled = !canUndo();
   });
 
+  sceneForm?.refresh(ingredients);
   renderIngredientsList(ingredients);
   renderCauldronMirrors(ingredients, phase);
   syncSpellPreview(ingredients, phase);
-  syncCauldronPhaseRail(phase);
   syncCauldronPanelCollapse(count);
   syncFloatingChip();
 }
@@ -785,7 +1042,7 @@ function syncCauldronHosts(ingredients, phase) {
   const hosts = document.querySelectorAll('[data-spw-cauldron]');
   syncGardenHealth(hosts, ingredients);
   hosts.forEach((host) => {
-    applyCauldronState(host, { phase, count });
+    applyCauldronState(host, { phase, count, vessel: host.dataset.spwCauldronVessel || readStoredCauldronVessel() });
     /* Spatial physics: the vessel is a charging container; sigils inside it
        express accumulation until cast (discharge) or checkpoint (reference). */
     host.dataset.spwOpDisposition = 'charge';
@@ -839,11 +1096,11 @@ function renderCauldronMirrors(ingredients, phase) {
     const traceEl = mirror.querySelector('[data-spw-mirror-label="trace"]');
     const trailEl = mirror.querySelector('[data-spw-mirror-label="trail"]');
     if (lastGestureEl) {
-      lastGestureEl.textContent = lastGesture.length > 42 ? lastGesture.slice(0, 39) + '…' : lastGesture;
+      lastGestureEl.textContent = summarizeSpw(lastGesture, 42);
       lastGestureEl.dataset.spwGestureProvenance = lastGesture;
     }
     if (traceEl) {
-      traceEl.textContent = compactTrace ? `trace: ${compactTrace.length > 48 ? compactTrace.slice(0, 45) + '…' : compactTrace}` : '';
+      traceEl.textContent = compactTrace ? `trace: ${summarizeSpw(compactTrace, 48)}` : '';
       if (compactTrace) traceEl.dataset.spwGestureTrace = compactTrace;
     }
     if (trailEl) {
@@ -867,8 +1124,203 @@ function updateGardenCarriedDisplay(lastGesture, trace) {
   if (surface !== 'home') return;
 
   const display = lastGesture && lastGesture !== '—' ? lastGesture : (trace || '—');
-  carriedValue.textContent = display.length > 36 ? display.slice(0, 33) + '…' : display;
+  carriedValue.textContent = summarizeSpw(display, 36);
   carriedValue.dataset.spwLastCarried = display;
+}
+
+const CLUSTER_AXIS_ATTR = Object.freeze({
+  operator: 'data-spw-operator',
+  region: 'data-spw-region',
+  liminality: 'data-spw-liminality',
+  route: 'data-spw-source-route',
+});
+
+function renderIngredientChip(ing, idx) {
+  const rawOp = ing.operator || inferOperator(ing.expression || '');
+  const opDef = rawOp ? (getOperatorDefinition(rawOp) || detectOperator(rawOp)) : null;
+  const opType = opDef?.type || rawOp || '';
+  const opSigil = opDef?.prefix || rawOp || '';
+  const op = opSigil && opType
+    ? `<span class="cauldron-ingredient-op" data-spw-operator="${escapeHtml(opType)}" title="${escapeHtml(opDef?.label || opType)}">${escapeHtml(opSigil)}</span>`
+    : '';
+
+  // Show the payload-aligned native form when capture managed to read one -
+  // `~orient[media-field-guide]{about.website.deep}` says where the fragment
+  // was taken from; the bare `~orient` it falls back to does not. The parse
+  // depth rides along so a reader can tell a grounding from a guess, which is
+  // the whole point of storage.js reporting naive vs integrated.
+  const nativeExpression = ing.spwExpression || ing.expression;
+  const parseDepth = ing.spwParse || 'naive';
+  // Shown as its fractal summary, so a long one folds inside its braces and still closes; the title keeps it whole.
+  const expr = `<span class="cauldron-ingredient-expr" data-spw-expression data-spw-expression-parse="${parseDepth}" title="${escapeHtml(ing.expression)}">${escapeHtml(summarizeSpw(nativeExpression, 32))}</span>`;
+
+  const phase = computeIngredientPhase(ing);
+
+  // Breadcrumb anatomy. This was seven loose chips in one undifferentiated
+  // row - wonder, origin, age, primed, gesture, link, quantifiers, dimensions -
+  // which is the same wash problem the arrival work found, at component scale:
+  // everything present, nothing legible. They are the same three questions a
+  // reader actually has, so they are grouped as three named lanes and each
+  // lane is omitted entirely when it has nothing to say.
+  //
+  //   origin   where this came from and how long ago
+  //   gesture  what attention created it
+  //   reach    where it still points, and what it models
+  const lanes = { origin: [], gesture: [], reach: [] };
+
+  if (ing.wonder) {
+    lanes.origin.push(`<span class="cauldron-ingredient-meta" data-spw-wonder="${ing.wonder}">${ing.wonder}</span>`);
+  }
+  const originText = ing.originLabel || ing.origin || ing.context;
+  if (originText) {
+    lanes.origin.push(`<span class="cauldron-ingredient-meta cauldron-origin" data-spw-origin="${escapeHtml(originText)}">${escapeHtml(originText)}</span>`);
+  }
+  // The liminality shell the fragment stood in, when capture could read it.
+  // A fragment taken at `deep` was earned differently from one at `entry`.
+  if (ing.payload?.liminality) {
+    lanes.origin.push(`<span class="cauldron-ingredient-meta cauldron-shell" data-spw-liminality="${escapeHtml(ing.payload.liminality)}">${escapeHtml(ing.payload.liminality)}</span>`);
+  }
+  if (ing.capturedAt) {
+    const ageDays = Math.floor((Date.now() - Number(ing.capturedAt)) / (1000 * 60 * 60 * 24));
+    lanes.origin.push(`<span class="cauldron-ingredient-meta cauldron-age" data-spw-age="${ageDays}">${ageDays}d</span>`);
+  }
+  // The side the operator affords and the text never claimed — what this
+  // fragment can still accept. Absent when the form is complete.
+  const niche = ingredientNiche(ing);
+  if (niche) {
+    lanes.reach.push(`<span class="cauldron-ingredient-meta cauldron-niche" data-spw-niche="${escapeHtml(niche.open.join(' '))}" data-spw-operator-geometry="${escapeHtml(niche.geometry)}" title="open role — this fragment can still take a ${escapeHtml(niche.open.join(' or '))}">${escapeHtml(niche.open[0])}</span>`);
+  }
+
+  if (ing.primedBy) {
+    const primedLabel = ing.primedBy === 'brace-containment-charge' ? 'primed' : escapeHtml(ing.primedBy);
+    lanes.gesture.push(`<span class="cauldron-ingredient-meta cauldron-primed" data-spw-ingredient-primed="${escapeHtml(ing.primedBy)}">${primedLabel}</span>`);
+  }
+  if (ing.gestureHistory) {
+    lanes.gesture.push(`<span class="cauldron-ingredient-meta cauldron-gesture-trace" data-spw-gesture-trace title="Gesture chain that created this ingredient">${escapeHtml(ing.gestureHistory)}</span>`);
+  }
+  if (ing.payload?.cadence) {
+    const cadence = escapeHtml(ing.payload.cadence);
+    const motion = escapeHtml(ing.payload.cadenceMotion || '');
+    lanes.gesture.push(
+      `<span class="cauldron-ingredient-meta cauldron-cadence" data-spw-cadence="${cadence}"`
+      + (motion ? ` data-spw-cadence-motion="${motion}" title="Cadence motion: ${motion}"` : '')
+      + `>${cadence}</span>`,
+    );
+  }
+
+  /* Where it came from, as somewhere you can go.
+     This was a <span> labelled "hash anchor" or "route anchor" — it named the
+     KIND of link it held rather than the place, so a gathering of six
+     fragments showed six identical chips and none of them travelled. The
+     provenance route is both the useful label and a real destination, so the
+     chip now says "/design/#slots" and goes there. Falls back to the raw
+     deepLink for any ingredient whose link cannot be normalized. */
+  if (ing.provenance) {
+    const { route, anchor, href } = ing.provenance;
+    const label = anchor ? `${route}#${anchor}` : route;
+    const shown = label.length > 42 ? `${label.slice(0, 41)}…` : label;
+    lanes.reach.push(
+      `<a class="cauldron-ingredient-meta cauldron-deep-link"`
+      + ` href="${escapeHtml(href)}"`
+      + ` data-spw-deep-link="${escapeHtml(href)}"`
+      + ` data-spw-source-route="${escapeHtml(route)}"`
+      + (anchor ? ` data-spw-source-anchor="${escapeHtml(anchor)}"` : '')
+      + ` data-spw-affordance="navigate"`
+      + ` title="Gathered from ${escapeHtml(label)} — open where this fragment came from">`
+      + `${escapeHtml(shown)}</a>`,
+    );
+  } else if (ing.deepLink) {
+    const deepLinkLabel = ing.deepLinkLabel || 'saved link';
+    lanes.reach.push(`<a class="cauldron-ingredient-meta cauldron-deep-link" href="${escapeHtml(ing.deepLink)}" data-spw-deep-link="${escapeHtml(ing.deepLink)}" data-spw-affordance="navigate">${escapeHtml(deepLinkLabel)}</a>`);
+  }
+  if (ing.type === 'numerical' && Array.isArray(ing.quantifiers) && ing.quantifiers.length) {
+    const qList = ing.quantifiers.slice(0, 4).map(q => `<span class="cauldron-numericity-quantifier" data-spw-quantifier="${escapeHtml(q)}">${escapeHtml(q)}</span>`).join(' ');
+    lanes.reach.push(`<span class="cauldron-ingredient-meta cauldron-numericity">${qList}</span>`);
+  }
+  if (Array.isArray(ing.dimensions) && ing.dimensions.length) {
+    const dimList = ing.dimensions.slice(0, 5).map(d => `<span class="cauldron-dimension-chip" data-spw-dimension="${escapeHtml(d)}">${escapeHtml(d)}</span>`).join(' ');
+    lanes.reach.push(`<span class="cauldron-ingredient-meta cauldron-dimensions" data-higher-order="${ing.higherOrder ? 'true' : 'false'}">${dimList}</span>`);
+  }
+
+  const meta = Object.entries(lanes)
+    .filter(([, chips]) => chips.length)
+    .map(([lane, chips]) => `<span class="cauldron-ingredient-lane" data-spw-breadcrumb="${lane}">${chips.join('')}</span>`)
+    .join('');
+
+  // The tape window: how often this construct has been returned to, read
+  // from the rehearsal ledger. The take-up reel grows with spaced returns.
+  const tape = readTape(readEncounter(rawOp || ing.expression));
+  const tapeWindow = `<span class="cauldron-ingredient-tape" style="--tape-wound: ${tape.wound}" data-spw-tape-wound="${tape.wound}" title="${escapeHtml(tape.title)}">`
+    + '<i class="cauldron-ingredient-reel" data-reel="taken" aria-hidden="true"></i>'
+    + '<i class="cauldron-ingredient-tape-run" aria-hidden="true"></i>'
+    + '<i class="cauldron-ingredient-reel" data-reel="supply" aria-hidden="true"></i>'
+    + `<span class="cauldron-ingredient-tape-readout">${escapeHtml(tape.readout)}</span></span>`;
+
+  const title = `${ing.expression}${originText ? ` (from ${originText})` : ''}${ing.deepLink ? ` - ${ing.deepLink}` : ''}`;
+  const region = ing.payload?.region || '';
+  const liminality = ing.payload?.liminality || '';
+
+  return `
+      <span class="cauldron-ingredient"
+            data-spw-cauldron-ingredient
+            data-spw-ingredient-state="collected"
+            data-spw-op="${escapeHtml(composeOpBundle(ing.semanticExpression || ing.expression))}"
+            ${opType ? `data-spw-operator="${escapeHtml(opType)}"` : ''}
+            data-spw-semantic-expression="${escapeHtml(ing.semanticExpression || ing.expression)}"
+            data-spw-ingredient-phase="${phase}"
+            data-spw-fixity="${escapeHtml(ing.fixity || ing.payload?.fixity || 'tending')}"
+            data-spw-source-route="${escapeHtml(ing.provenance?.route || '')}"
+            ${ing.provenance?.anchor ? `data-spw-source-anchor="${escapeHtml(ing.provenance.anchor)}"` : ''}
+            ${region ? `data-spw-region="${escapeHtml(region)}"` : ''}
+            ${liminality ? `data-spw-liminality="${escapeHtml(liminality)}"` : ''}
+            data-spw-source-element="${escapeHtml(ing.sourceElement || ing.expression)}"
+            ${ing.deepLink ? `data-spw-deep-link="${escapeHtml(ing.deepLink)}"` : ''}
+            ${ing.deepLinkLabel ? `data-spw-deep-link-label="${escapeHtml(ing.deepLinkLabel)}"` : ''}
+            ${ing.origin ? `data-spw-origin="${escapeHtml(ing.origin)}"` : ''}
+            ${ing.primedBy ? `data-spw-ingredient-primed="${escapeHtml(ing.primedBy)}"` : ''}
+            ${ing.payload?.cadence ? `data-spw-cadence="${escapeHtml(ing.payload.cadence)}"` : ''}
+            ${ing.payload?.cadenceMotion ? `data-spw-cadence-motion="${escapeHtml(ing.payload.cadenceMotion)}"` : ''}
+            tabindex="0"
+            role="group"
+            data-spw-hypermedia-extension="state-fragment"
+            aria-label="Saved hypermedia fragment: ${escapeHtml(ing.expression)}"
+            title="${escapeHtml(title)}">
+        <span class="cauldron-ingredient-index" aria-hidden="true">${appendixIndex(idx)}</span>
+        <span class="cauldron-ingredient-label">${renderImageIngredientMarkup(ing.payload?.image, escapeHtml)}${op}${expr}</span>
+        ${tapeWindow}
+        ${meta ? `<span class="cauldron-ingredient-meta-group">${meta}</span>` : ''}
+        <button type="button" class="cauldron-ingredient-remove" data-spw-cauldron-remove="${idx}" aria-label="Remove ${escapeHtml(ing.expression)}">×</button>
+      </span>
+    `;
+}
+
+function clusterIssueHint(group) {
+  if (!group?.clustered) return '';
+  if (group.axis === 'route') return ' · this issue';
+  const routes = new Set(
+    group.items
+      .map(({ ingredient }) => String(ingredient?.provenance?.route || '').trim())
+      .filter(Boolean),
+  );
+  if (routes.size === 1) return ' · this page';
+  return '';
+}
+
+function renderIngredientCluster(group, clusterOrdinal = 0) {
+  const chips = group.items.map(({ ingredient, index }) => renderIngredientChip(ingredient, index)).join('');
+  if (!group.clustered) return chips;
+
+  const count = group.items.length;
+  const density = count >= 4 ? 'high' : 'medium';
+  const attrName = CLUSTER_AXIS_ATTR[group.axis];
+  const key = escapeHtml(group.key);
+  const axisAttr = attrName && group.key ? ` ${attrName}="${key}"` : '';
+  const issueHint = clusterIssueHint(group);
+  const kicker = `${key} · ${count}${issueHint}`;
+  const themeCharge = themeClusterCharge(group.items);
+  const themeAttr = themeCharge ? ` data-spw-theme-cluster="${themeCharge}"` : '';
+
+  return `<span class="spw-ornament-cluster" role="group" data-spw-sibling-resonance="true" data-spw-ornament-density="${density}" data-spw-ornament-state="revealed"${axisAttr}${themeAttr} style="--spw-theme-cluster-index:${clusterOrdinal};--spw-cluster-index:${clusterOrdinal}" aria-label="${count} ${key} fragments${issueHint}"><span class="spw-ornament-kicker">${kicker}</span>${chips}</span>`;
 }
 
 function renderIngredientsList(ingredients) {
@@ -878,6 +1330,7 @@ function renderIngredientsList(ingredients) {
   if (!ingredients.length) {
     container.innerHTML = '';
     delete container.dataset.lastSignature;
+    delete container.dataset.spwChildActive;
     return;
   }
 
@@ -887,86 +1340,19 @@ function renderIngredientsList(ingredients) {
   const arrival = detectIngredientArrival(ingredients, previousSignature);
   container.dataset.lastSignature = signature;
 
-  const html = ingredients.map((ing, idx) => {
-    const op = ing.operator ? `<span class="cauldron-ingredient-op" data-spw-operator="${ing.operator}">${ing.operator}</span>` : '';
-    const expr = `<span class="cauldron-ingredient-expr" data-spw-expression>${escapeHtml(ing.expression)}</span>`;
-
-    const phase = computeIngredientPhase(ing);
-    let meta = '';
-    if (ing.wonder) {
-      meta += `<span class="cauldron-ingredient-meta" data-spw-wonder="${ing.wonder}">${ing.wonder}</span>`;
-    }
-    // Surface origin context for better learning / reduced overgeneralization
-    const originText = ing.originLabel || ing.origin || ing.context;
-    if (originText) {
-      meta += `<span class="cauldron-ingredient-meta cauldron-origin" data-spw-origin="${escapeHtml(originText)}">${escapeHtml(originText)}</span>`;
-    }
-    // Lightweight age for memory gardening visibility (CSS can style .decayed etc.)
-    if (ing.capturedAt) {
-      const ageDays = Math.floor((Date.now() - Number(ing.capturedAt)) / (1000 * 60 * 60 * 24));
-      meta += `<span class="cauldron-ingredient-meta cauldron-age" data-spw-age="${ageDays}">${ageDays}d</span>`;
-    }
-    // Primed containment bridge (additive, inspectable): surfaced only when the
-    // ingredient arrived via charged brace gesture. Gives immediate learning signal
-    // that the cauldron gathered local value from a primed containment form.
-    if (ing.primedBy) {
-      const primedLabel = ing.primedBy === 'brace-containment-charge' ? 'primed' : escapeHtml(ing.primedBy);
-      meta += `<span class="cauldron-ingredient-meta cauldron-primed" data-spw-ingredient-primed="${escapeHtml(ing.primedBy)}">${primedLabel}</span>`;
-    }
-    // Traceability for effects (Patch 010): if this ingredient carries gesture history from a living-term or brace, surface a short trace so the user can see exactly which attention created it.
-    if (ing.gestureHistory) {
-      meta += `<span class="cauldron-ingredient-meta cauldron-gesture-trace" data-spw-gesture-trace title="Gesture chain that created this ingredient">${escapeHtml(ing.gestureHistory)}</span>`;
-    }
-
-    if (ing.deepLink) {
-      const deepLinkLabel = ing.deepLinkLabel || (String(ing.deepLink).includes('#') ? 'hash anchor' : 'route anchor');
-      meta += `<span class="cauldron-ingredient-meta cauldron-deep-link" data-spw-deep-link="${escapeHtml(ing.deepLink)}">${escapeHtml(deepLinkLabel)}</span>`;
-    }
-
-    // Numericity quantifier surfacing (integrated, not brittle): when a numerical ingredient is present,
-    // show its derived quantifiers as first-class options for selection/discovery in spells/navigation.
-    if (ing.type === 'numerical' && Array.isArray(ing.quantifiers) && ing.quantifiers.length) {
-      const qList = ing.quantifiers.slice(0, 4).map(q => `<span class="cauldron-numericity-quantifier" data-spw-quantifier="${escapeHtml(q)}">${escapeHtml(q)}</span>`).join(' ');
-      meta += `<span class="cauldron-ingredient-meta cauldron-numericity">${qList}</span>`;
-    }
-
-    // Deeper higher-order dimension / resource modeling wiring (from budgeting macros and similar tools).
-    // When an ingredient carries a dimensions array (higher-order resource model), surface it cleanly
-    // as inspectable meta chips. This makes complex, shareable, query-string-loaded models visible
-    // and traceable inside the cauldron without extra UI.
-    if (Array.isArray(ing.dimensions) && ing.dimensions.length) {
-      const dimList = ing.dimensions.slice(0, 5).map(d => `<span class="cauldron-dimension-chip" data-spw-dimension="${escapeHtml(d)}">${escapeHtml(d)}</span>`).join(' ');
-      meta += `<span class="cauldron-ingredient-meta cauldron-dimensions" data-higher-order="${ing.higherOrder ? 'true' : 'false'}">${dimList}</span>`;
-    }
-
-    const title = `${ing.expression}${originText ? ` (from ${originText})` : ''}${ing.deepLink ? ` - ${ing.deepLink}` : ''}`;
-
-    return `
-      <span class="cauldron-ingredient"
-            data-spw-cauldron-ingredient
-            data-spw-ingredient-state="collected"
-            data-spw-op="${escapeHtml(composeOpBundle(ing.semanticExpression || ing.expression))}"
-            data-spw-semantic-expression="${escapeHtml(ing.semanticExpression || ing.expression)}"
-            data-spw-ingredient-phase="${phase}"
-            data-spw-source-route="${escapeHtml(ing.origin || ing.context || '')}"
-            data-spw-source-element="${escapeHtml(ing.sourceElement || ing.expression)}"
-            ${ing.deepLink ? `data-spw-deep-link="${escapeHtml(ing.deepLink)}"` : ''}
-            ${ing.deepLinkLabel ? `data-spw-deep-link-label="${escapeHtml(ing.deepLinkLabel)}"` : ''}
-            ${ing.origin ? `data-spw-origin="${escapeHtml(ing.origin)}"` : ''}
-            ${ing.primedBy ? `data-spw-ingredient-primed="${escapeHtml(ing.primedBy)}"` : ''}
-            tabindex="0"
-            role="group"
-            data-spw-hypermedia-extension="state-fragment"
-            aria-label="Saved hypermedia fragment: ${escapeHtml(ing.expression)}"
-            title="${escapeHtml(title)}">
-        ${op}${expr}
-        ${meta ? `<span class="cauldron-ingredient-meta-group">${meta}</span>` : ''}
-        <button type="button" class="cauldron-ingredient-remove" data-spw-cauldron-remove="${idx}" aria-label="Remove ${escapeHtml(ing.expression)}">×</button>
-      </span>
-    `;
+  const clustered = clusterIngredients(ingredients);
+  let clusterOrdinal = 0;
+  if (clustered.axis) ensureThemeResonanceStyles();
+  container.innerHTML = clustered.groups.map((group) => {
+    const html = renderIngredientCluster(group, clusterOrdinal);
+    if (group.clustered) clusterOrdinal += 1;
+    return html;
   }).join('');
-
-  container.innerHTML = html;
+  if (clustered.axis) {
+    container.dataset.spwChildActive = 'true';
+  } else {
+    delete container.dataset.spwChildActive;
+  }
 
   if (arrival?.expression) {
     pulseNewIngredient(container, arrival.expression);
@@ -1014,7 +1400,23 @@ function onCapture(event) {
     deepLink: deepLinkState.href || null,
     deepLinkLabel: deepLinkState.label || null,
     semanticExpression: deepLinkState.semanticExpression || expression,
+    // Sigil payload alignment: the node already carried scope/page/family/role/
+    // topic/region and the shell it stood in. Capture kept only `origin`, so a
+    // gathered fragment forgot everything about where it was except the surface
+    // name. Recording it here makes the ingredient expressible in native Spw
+    // (see toSpwExpression) and lets a cast spell honour where it came from.
+    // A held picture keeps its key/stem (never a src); a selected component
+    // variant keeps its expression. See interface/cauldron/image-ingredient.js.
+    payload: enrichCapturePayload(detail.payload || readSigilPayload(sourceElement), sourceElement),
+    hydration: detail.hydration || (sourceElement ? readSpwHydration(sourceElement) : null),
+    // Filled below: the native-Spw rendering and whether it was read naively
+    // (string alone) or integrated against the payload it was taken from.
+    spwExpression: '',
+    spwParse: 'naive',
   };
+  const rendered = toSpwExpression(ingredient);
+  ingredient.spwExpression = rendered.text;
+  ingredient.spwParse = rendered.depth;
 
   // Numericity: if this capture is a number concept (from living-term on rhythm text etc.),
   // enrich it so the cauldron can derive responsive quantifiers automatically.
@@ -1118,6 +1520,13 @@ export function mixIngredients() {
     ingredients: ingredients.map(i => ({ ...i })),
     operators,
     expressions,
+    composition: {
+      intent: document.getElementById('cauldron-compose-intent')?.value || 'connect',
+      lens: document.documentElement.dataset.spwActiveLensMode || '',
+      group: document.documentElement.dataset.spwActiveLensGroup || '',
+      impact: document.documentElement.dataset.spwActiveLensImpact || '',
+      page: location.pathname,
+    },
     // Brace/physics context for enhanced emergence (reads current site state for "physics" of the cast)
     braceContext: document.documentElement?.dataset?.spwActiveBraceForm || 'brace',
     physicsContext: {
@@ -1129,15 +1538,20 @@ export function mixIngredients() {
   // Build a readable "Combination Record" using Spw-style markup
   let combinationHtml = `
     <div class="cauldron-combination-record">
-      <p class="cauldron-section-label">Combination Record — what was actually combined</p>
+      <p class="cauldron-section-label">What you mixed</p>
       <div class="cauldron-forces">
-        ${operators.length ? `Forces: ${operators.map(op => `<span class="op-chip" data-spw-operator="${op.replace(/[^#>?@~!*^<]+/g, '')}">${op}</span>`).join(' ')}` : ''}
+        ${operators.length ? `Forces: ${operators.map(rawOp => {
+          const def = getOperatorDefinition(rawOp) || detectOperator(rawOp);
+          const type = def?.type || rawOp;
+          const sigil = def?.prefix || rawOp;
+          return `<span class="op-chip" data-spw-operator="${escapeHtml(type)}" title="${escapeHtml(def?.label || type)}">${escapeHtml(sigil)} ${escapeHtml(type)}</span>`;
+        }).join(' ')}` : ''}
       </div>
       <div class="cauldron-expressions">
         ${expressions.map(expr => `<code data-spw-semantic-expression="${escapeHtml(expr)}">${escapeHtml(expr)}</code>`).join(' <span class="cauldron-plus">+</span> ')}
       </div>
       <details class="cauldron-functional" data-spw-functional-application>
-        <summary>Functional mix (for agents/spells)</summary>
+        <summary>As data, for scripts</summary>
         <pre data-spw-semantic-expression="mix[functional]{${operators.join('+')}}"><code>${escapeHtml(JSON.stringify(functionalMix, null, 2))}</code></pre>
       </details>
     </div>
@@ -1146,7 +1560,7 @@ export function mixIngredients() {
   // One deliberately non-authoritative crystallization, now enhanced with brace/physics awareness
   const labels = ingredients.map(i => i.label);
   const physicsNote = ` (rhythm ${functionalMix.physicsContext.rhythmTempo}, ${functionalMix.physicsContext.climate} climate, ${functionalMix.braceContext} form)`;
-  const prompt = `One scene in which ${labels.join(' and ')} interact, organized by the expressions above${physicsNote}.`;
+  const prompt = composeLensPrompt(labels, functionalMix.composition) + physicsNote + '.';
 
   // Deeper semantic projection: suggest a "cast form" that names the emergent liminality + physics
   const forceCount = operators.length;
@@ -1155,10 +1569,10 @@ export function mixIngredients() {
 
   let crystallizationHtml = `
     <div class="cauldron-crystallization" data-spw-cast-form="${escapeHtml(castForm)}" data-spw-liminality="${suggestedLiminality}" data-spw-brace-physics="${functionalMix.braceContext}">
-      <p class="cauldron-section-label">One possible crystallization (mnemonic / prompt) — brace/physics aware</p>
-      <p class="cauldron-mnemonic-note">This is one contingent phrasing someone derived from the combination above. Its value is not general — test it specifically against your own material and observe what actually transfers. Includes current brace form and site physics for richer emergence.</p>
+      <p class="cauldron-section-label">One way to say it</p>
+      <p class="cauldron-mnemonic-note">One phrasing of the mix, with the page it was made on. Try it on your own material.</p>
       <div class="cauldron-mnemonic">${escapeHtml(prompt)}</div>
-      <p class="cauldron-test-prompt">Try using the exact expressions from the Combination Record on a real page or frame. Notice what the operators actually do in situ. Suggested cast form: <code data-spw-semantic-expression="${escapeHtml(castForm)}">${escapeHtml(castForm)}</code></p>
+      <p class="cauldron-test-prompt">Cast form: <code data-spw-semantic-expression="${escapeHtml(castForm)}">${escapeHtml(castForm)}</code></p>
     </div>
   `;
 
@@ -1199,6 +1613,18 @@ export function clearCauldron() {
 /* Backwards-compatible alias for the mounting code in site.js */
 export const initCompositionSpell = initCauldron;
 
+export const SPW_MODULE_EXPORT = Object.freeze({
+  id: 'cauldron',
+  mount: () => initCauldron(),
+  refresh: refreshCauldronState,
+  describes: 'cauldron[gather|mix|garden] force[operator] emergence[composition]',
+  timingArc: 'enhance-collectible',
+  timingChunk: 'idle-collectible',
+  effectScope: ['root-state', 'floating-chrome', 'storage', 'bus'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;
+
 /* Public helpers for runtime mirrors, design labs, and inline instrumentation */
 export {
   CAULDRON_CONTRACT,
@@ -1207,6 +1633,7 @@ export {
   pruneStale,
   nourishIngredient,
   getCauldron as getCauldronIngredients,
+  sitCauldronVessel,
 };
 
 /**
@@ -1215,11 +1642,11 @@ export {
  */
 export async function captureBeatAsIngredient() {
   try {
-    const mod = await import('/public/js/runtime/observation-beats.js');
+    const mod = await import('/public/js/runtime/diagnostics/observation-beats.js');
     const artifact = mod.captureCurrentBeatArtifact({ source: 'cauldron-capture' });
     if (artifact) {
       const ingredients = getCauldron();
-      ingredients.push({
+      ingredients.push(normalizeIngredient({
         expression: `beat[qa]{${artifact.id || 'current'}}`,
         label: `Observation beat ${artifact.id?.slice(-6) || ''}`,
         operator: '#>',
@@ -1228,10 +1655,10 @@ export async function captureBeatAsIngredient() {
         origin: 'qa-beat',
         context: artifact.mode,
         beatArtifact: artifact,  // full functional payload
-      });
-      const trimmed = ingredients.slice(-6);
-      saveCauldron(trimmed);
-      bus.emit('cauldron:updated', { count: trimmed.length, source: 'beat-capture' });
+      }));
+      // saveCauldron trims to cauldronCapacity(), records undo like onCapture,
+      // and emits cauldron:updated itself.
+      saveCauldron(ingredients);
       return artifact;
     }
   } catch (e) {

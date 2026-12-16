@@ -1,0 +1,136 @@
+# Review 2026-11-06 — keep. Owner of the topic course, the root shelf, figure homes, and the shared tuner; the root shelf is still next.
+# Plan Index — topic-building-blocks
+#
+# Topics read as a course. The root lists areas, each hub keeps one ordered
+# path and one figure that is that subject, and every leaf points to a neighbor.
+
+#>plan_topic_building_blocks_index
+#:index #!plan
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>topic_building_blocks[align]{course.shelf.figures}(topics)<path>
+
+operation = "align"
+fixity = "tending"
+
+intent: .{
+ owner = #topic_building_blocks
+ kind = #!plan
+ bucket = #!content_learning
+ artifacts = { @plan, @wip }
+ goal = topics_root[areas] ~> area_hub[ordered_path; figure_home; lab_link] ~> leaf[neighbor_bridge]
+}[reg=facet]
+
+^"dimensions"{
+ practice = { reading, observation, tending }
+ layer = #!pragmatics
+ phase = #!tending
+ memory = #!warm
+ bucket = #!content_learning
+}[reg=facet]
+
+^"conceptual_model"{
+ thesis = hub[ordered_path, single_figure_home] & leaf[specific_claim, neighbor] ~> ~!(unwired_breadth)
+ concepts = { ordered_building_blocks, working_practice, field_portals, outward_wonder_pedagogy, introspective_andragogy, stub_shape, root_areas_only, single_figure_home, shared_topics_tuner }
+ surfaces = { @topic_wiring, @mental_health, @site_design, @fields_hub }
+ refuse = { generated_filler, naming_private_people, data_spw_family[new], second_topics_hub, splitting_diagrams_js }
+ fixity = #!tending
+}[reg=facet]
+
+^"curriculum_algebra"{
+ depth_partition = topics_root ~> { area_hubs, external_rooms } & ~!(direct_leaf_link)
+ ordered_path = area_hub[path]{ step_1; step_2; step_3 } ~> leaf ~> neighbor
+ figure_conservation = image_asset ~> one_subject_home & other_pages[link_home]
+ play_duality = pedagogy[outward_wonder] ~ andragogy[introspective_practice]
+}[reg=facet]
+
+^"depth_rule"{
+ root_allow = { topic_area_hub, external_room }
+ root_refuse = { topic_area_leaf }
+ areas = { software, math, craft, film, fields, andragogy, pedagogy, biochemistry, knowledge_bases, hypermedia, architecture, site_design, materials, nutrition, mental_health, search, slop }
+ test = @topic_wiring
+}[reg=facet]
+
+^"figure_homes"{
+ math_signal_field = topics_visual_card & ~!(leaf_claims[axis, vector])
+ papergami_kinetic = craft_svg & ~!(calculus_moving_diagram)
+ golden_spiral_display = nutrition & ~!(symmetry_png_twin)
+ scheduler_clockwork = software_schedulers
+ compression_crystals = software_compression
+ stage_facade_folio = film ~> link@site_design
+ constellation_studio = home ~> link@topics_root
+ ampersand_folio = math[temporary_home]
+}[reg=facet]
+
+^"controls"{
+ tuner = topics_tuning & linked_by{ software, math } ~ settings_presets
+ pedagogy_widgets = four_vibe_widgets ~> principle_cards
+ diagrams = math_diagrams_js[shared_query_string] & math_visual_mount[deferred]
+ maps = decorative_svg_repeat[remove] ~ data_math_visual[keep]
+}[reg=facet]
+
+^"open"{
+ pnsb = biochemistry_kb & gate[confirm_pnsb_expansion]
+ portals = { peer_fields, mentor_fields } ~> attribution[add_on]
+}[reg=facet]
+
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@mental_health: ~"../../../topics/mental-health/index.html"
+@site_design: ~"../../../topics/site-design/index.html"
+@fields_hub: ~"../../../topics/fields/index.html"
+@regional_lenses: ~"../../../topics/fields/index.html#fields-regions-title"
+@topic_wiring: ~"../../../scripts/tests/topic-wiring.test.mjs"
+
+^"owner_claim"{
+ claim_id = "plan-topic_building_blocks-001"
+ layer = "pragmatic"
+ expression = topics_root[areas] ~> area_hub[ordered_path, figure_home] ~> leaf[neighbor_bridge]
+ hypothesis = "Enforcing area-only root links, ordered hub paths, single figure homes, and neighbor links turns /topics/ into a navigable course."
+ spec_ref = ~"./PLAN.md"
+ impl_ref = ~"../../../scripts/tests/topic-wiring.test.mjs"
+ probe_ref = `node --test scripts/tests/topic-wiring.test.mjs`
+ falsification = "The topics root links directly to leaf pages, a leaf lacks a neighbor bridge, or a repeated subject figure drifts across multiple hubs."
+ status = "active"
+}[reg=facet]
+
+^"invariants"{
+ area_links_only = topics_root ~> area_hubs & ~!(direct_leaf_links)
+ single_figure_home = each_figure ~> one_primary_home & non_home_pages[link_only]
+ honest_leaf_stub = leaf_stub ~> { hero; sourced_essentials; neighbor_bridge } & ~!(generated_filler)
+}[reg=facet]
+
+^"validation"{
+ !run{ "node --test scripts/tests/topic-wiring.test.mjs" }
+ !run{ "npm run manifest" }
+ !run{ "npm run audit:copy:accessor" }
+ !run{ "npm run check:local" }
+}[reg=facet]
+
+#>wonder_topic_building_blocks_glyph_folio
+?["Which page keeps the pale glyph folio: the ladder, the hash knot, and the little house?"]{
+  #:depth #!pragmatics ~#lens(projection)
+  ~#with: @plan @mental_health @site_design
+  ~#tension: "The same drawing is the mental-health hero and a site-design study. The picture is glyphs and a house. Neither page is what the drawing depicts, so a new alt will not make a second home."
+  ~#expect: "Mental health shows it as its hero and its share image. Site design shows it as one of two studies (Loose glyphs) under a different hero since a4d43637. So a reader meets it first on mental health, and the choice is whether site design keeps a study or a link."
+  ~#unblocks: "the figure_homes entry for the glyph folio"
+  ~#probe(read)
+  !probe{ "Open /topics/mental-health/ and /topics/site-design/ and say which page a reader should meet the drawing on. The other page links it." }
+  ~<"../../../topics/mental-health/index.html"> ~<"../../../topics/site-design/index.html">
+  $%[home.mental_health, home.site_design]
+}
+
+#>wonder_topic_building_blocks_regional_lenses
+?["Should the regional lenses on /topics/fields/, which pair continents with kinds of infrastructure, stay public as written?"]{
+  #:depth #!sociological ~#lens(projection)
+  ~#with: @plan @fields_hub @regional_lenses
+  ~#tension: "The lenses read regions as parallel and competing theories, as the creator frames them. Pairing China, India and the U.S. with universities, student flows and digital rails; Africa, Europe and Australia with social insurance, folk high schools, universal care and reconciliation; and Central and South America with murals, youth orchestras, a theatre of rehearsal and an independent zero can also read as assigning each region one kind of strength. (Until 2026-11-06 this block said China and India alone; the page has named the U.S. since d0cf38cf.)"
+  ~#expect: "The lenses name institutions, not strengths, and that softens the one-strength reading. The snag is the frame sentence: it calls the lenses theories from elsewhere than principles that lean Western, while two of the three name Western places."
+  ~#unblocks: "whether /topics/fields/ keeps its regional lenses as written"
+  ~#probe(read)
+  !probe{ "Open /topics/fields/#fields-regions-title and read the lenses as a visitor from each named region would. Keep, reword, or trade the pairings for questions each region's own scholars have asked." }
+  $%[lenses.keep, lenses.reword, lenses.trade_for_questions]
+  ~<"./PLAN.md"> ~<"../../../topics/fields/index.html">
+}

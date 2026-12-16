@@ -1,0 +1,90 @@
+# Review 2026-11-06 — the survey behind the ranking: owner-plan rows the tree no longer matches, the probes, and the creator's open calls.
+# wip — ecosystem-architecture
+#
+#>plan_ecosystem_architecture_wip
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@peer_kit_script: ~"../../../scripts/build-peer-kit.mjs"
+@expression_manifest: ~"../../../scripts/build-expression-manifest.mjs"
+@expression_resonance: ~"../../../public/js/runtime/expression/expression-resonance.js"
+@operator_detection: ~"../../../public/js/kernel/operator-detection.js"
+@css_bundle: ~"../../../scripts/ts/css-bundle.mts"
+@spw_quest: ~"../spw-quest/PLAN.md"
+
+operation = "cache"
+fixity = "tending"
+
+^"stream"{
+ >>[2026-10-25 17:10] verify — Read the CSS, the runtime and spw.quest against their owner plans. The plan ranks eight site slices by what they are worth to peers, adoption, the codebase as an asset, and risk; spw.quest gains G, H and I. Two findings had no owner. 195 KB of the 338 KB expression manifest (SPW_PROJECTION_SEEDS, 33 KB gzip) loads wherever a page carries an expression, and getProjectionSeeds() has no caller. Three services route bundles are byte-identical.
+ >>[2026-10-25 17:21] verify — The parser equivalence probe: spw-workbench-reader.js parse and spw-workbench-parser.js parse agree on success, completeness, AST, tokens, errors, warnings and events for 990 of 990 git-tracked .spw files outside the workbench, once duration and event timestamps are left out. S3 loses its gate.
+ >>[2026-10-25 20:34] implement — S0: each owner plan keeps its dated figure and gains today's beside it (catalog 146; site.js 52.6 KB; flips 366, home 70, about 45, play 25; core 1721 of 1741 KiB; 184 of 188 sheets with a banner; pin 0eb1d1c0; two engages defs). Layer order is named at style-core.css:1 in readability and css-instruction.spw. runtime-plane-consolidation names both seams: expression-query reads slots and geometry reads layout (proposed, unowned), and per-pass recalc stays with runtime-bootstrap-performance. spw-quest's What it is now is re-measured and slice B is marked done.
+ >>[2026-10-25 20:39] implement — S1, the second option: the seeds leave the build until a reader asks, and getProjectionSeeds goes with its only write. spw-expressions.js 340,216 → 143,521 B, 63.3 → 30.7 KB gzip. The harvest read the .spw canon only for the seeds, so the expression stamp now counts routes and its harvester; a .spw edit no longer forces a manifest rebuild in any session. test:modules 702 pass; check:built 145 of 145 on a fresh build.
+ >>[2026-10-25 20:43] implement — S6: services-surface holds routes/surfaces/services.css alone, and services-creator, -ecosystem and -systems alias to it in ROUTE_SURFACE_ALIASES. The new bundle has the md5 the three shared; the rendered pages link it, services-care keeps its own, and css-bundle-filter gains the alias test (18 pass).
+ >>[2026-10-25 20:50] implement — S2: operator-info, the profile builder, shared.js (threshold, composite, prefix regex) and the geometry scanner read operator names from operator-detection.js. A before-and-after dump of every table is identical but for $ and meta (meta → substrate), % (label normalization) and 30 canon aliases now resolving, substrate among them. The boonhonk mixer's five rows are charges with a printed glyph and stay. operator-views.test.mjs 4 pass; test:modules 707; build:peer-kit --check current; check:workers green.
+ >>[2026-10-25 21:02] implement — S3: the reader gives the parser's parse on 993 of 993 tracked .spw files and its parseExpression on 974 of 974 route expressions (probe re-run with timing fields left out). spw-paste, spw-document-project, spw-runtime-parser, site.js's build line, four tests and the quest's reader, build and file-reader import the reader; build:spw-parser cuts one bundle, byte-identical to the reader before; carry-parser carries it, so the quest's /parser.js is 87,530 B where it was 75,779. The 75.8 KB parser bundle is deleted. test:modules 706; quest tests 52; check:built 145; check:local green.
+ >>[2026-10-25 21:20] implement — G on the local branch quest/specimens (a4d6c3ea), off main so the note deploys without it: /specimens, a slot search over 1019 specimens, and ground then edge for two lines; see that branch's spw-quest stream. Receipt for spw-language-v04: expression-query's slot reader takes nine herbarium forms only in part (nested bodies, three-way joins, ; lists, chained capsules) and every route line whole.
+ >>[2026-10-27 13:32] probe — wonder_ecosystem_what_travels: the list already exists. scripts/build-peer-kit.mjs keeps SCRIPTS by worker (one entry, pinch-text-scale for spw-quest) and writes PEER_SCRIPTS with peerScriptPath; nothing under public/ marks what travels. Run before any ~#expect was on record, so it measures and tests nothing.
+ >>[2026-10-27 13:32] probe — wonder_ecosystem_specimen_host: public/js defines no custom element; the two hits are workers/factshift-center's own app. A specimen host would be the runtime's first. Run before any ~#expect was on record.
+ >>[2026-11-05 23:30] verify — G, the specimens shelf, is live: the spw.quest worker deployed 2026-11-05 (version 10690dc2) with the note, constructs and pivot. S4 (what travels first), S5 (the cascade) and the playground's look wait on the creator.
+ >>[2026-11-06 12:04] probe — wonder_ecosystem_what_travels: SCRIPTS in scripts/build-peer-kit.mjs still holds one entry, pinch-text-scale for spw-quest. Nothing has travelled by plan alone since 10-27.
+ >>[2026-11-06 12:05] probe — wonder_ecosystem_specimen_host: one customElements.define hit, in factshift-center's vendored bundle; public/js still defines no element.
+ >>[2026-11-06 12:09] verify — audit:layer-flip gives 348 route rules in 17 bundles (home 70, about 45, play 25), against 363 on 10-25. ctx.routeFamily is still read by nothing, while gesture-contract.js and sample-dock.js read body.dataset.spwRouteFamily themselves. The owned paths moved once since 10-25: 5e3461bc, expression-query reads a brace pair as its slot in either order.
+ >>[2026-11-06 12:14] plan — PLAN.md collapses S0–S3, S6 and G into Landed lines with their commits and drops the table rows they settled. S4 splits into S4a, one paint (file-reader.js calls spw-highlight's highlightSpw in place of its own paint), and S4b, the syntax.css cut line. The what-travels wonder gains peer.spw_manifest as a proposal, not a decision.
+ >>[2026-11-08 10:57] creator — four notes while the planes pass was integrated. A broader wonder: line- and word-level mutation semantics, thematic supports and resonance across pages (cii-009 in .spw/caches/cognitive-informatics-interaction-2026-11.spw). lore.land has developed significantly (twenty commits since 2026-10-15, with its own Spw export, projection, lint and spw-seed bundle), so prepare enhanced architectural support from spwashi.com to the other sites (index.spw#wonder_ecosystem_lore_land_support). Mind spw.quest and factshift.center within the ecosystem of interactive and archival purposes; ideally the sites slant towards utilitarianism, with attention to wonder as a hypersphere stabilized by oscillating into and out of social, academic and professional play (index.spw#wonder_ecosystem_interactive_archival). The sentences are kept as said.
+ >>[2026-11-08 10:58] creator — two more notes. Developing the granularity and alignment of the plans is valuable for foresight and a communicable backlog (plans README, snapshot 2026-11-08). lore.land's own plans, PLAN.A to PLAN.E in its repo, would ideally develop that domain's theory and creative utility aspirationally; recorded as the lore.land wonder's aim.
+ >>[2026-11-08 11:17] probe — wonder_ecosystem_lore_land_support: lore-land-support.spw surveys both repos. The expectation holds: lore.land bundles spw-seed and keeps four operator tables, a sigil-color table and six line readers of its own, and build:peer-kit reaches only spw-quest here. Ranked carries: seed's reader instead of the whole seed (27,436 B against 133,782 B gzip, highlighter included), self-hosted fonts in place of an unversioned CDN font, and one operator descriptor upstream; the #spw64 codec belongs upstream too. lore.land keeps its canon, plans, palettes, display font, story grammar and tooling. Two stale lines handed back: spwashi.com says lore.land has thirteen chapters, and lore.land has fifteen chapter folders.
+ >>[2026-11-08 13:36] plan — lore-land-plans.spw reads lore.land's PLAN.A through PLAN.E as five theories: one row for a sigil, a claim that names what would prove it wrong, words staying in the light tree, a typed glide as narration, and a lesson of six seats over three clocks. Each owner plan keeps its next slice and holds one grain. Support writes this site, and lore.land stays in its own repo. Plan C's synthesis and Plan D's Firefox track sit outside this reading.
+ >>[2026-11-10 11:14] note — lore-land-plans.spw#value gives this plan its grain: a citeable line, the folio archive as provenance, beside lore.land's L18. S4a stays next.
+ >>[2026-11-10 11:25] revise — The academic sentence is the competency of telling which site a behavior lives on, with the people who keep the other site. A citeable line stays the library-and-information-sciences academic. S4a stays next.
+ >>[2026-11-16 20:05] plan — Shared function, host voice. Two cores stay: the workbench pin for the language, workers/lib for a function a second host would rewrite, copied byte for byte by each carry. The hold's two lines are the function already written twice (lock.js nowLine and turnLine, factshift liveLines); a workers/lib/hold.js would format the record and not parse. A theme record rides with the set ring (mark and the kind of start); the canvas, the shot, the mask, the forces and the brace seats stay home. S4a stays next. Nothing built.
+ >>[2026-11-16 20:16] align — workers/lib/hold.js is the hold's writer. mutex and tealstripes call it. liveLines still copies the pair, and the ring does not call the module. S4a stays next.
+ >>[2026-11-16 19:56] align — Peers re-counted (ten units) and the kit's one script now reaches four (1942a277). The hold's one writer and the theme record are workers-wonder-kit S3 and S5, since workers/lib is that plan's seam; this plan cites them, and S3 no longer waits on S4a because it does not touch public/.
+ >>[2026-11-17 09:24] align — Reconciled Status with 2026-11-11..2026-11-17 landings (workers-wonder-kit file units, set-ring, pinches, hold.js, spw.quest crawler/specimens.json 48ced6b6, attention.productions slot-handle 3af0b843, gemini-4-argon cache 77043b73) and added the return leg into spwashi.com (live Home door serialization, unconsumed reader speech/earcon parity, and modern web standards).
+ >>[2026-11-17 09:38] land — Return-leg live door serialization landed in public/js/modules/tools/spw-paste.js (syncStaticDoors keeps canvas and quest pivot doors synchronized with edited Spw and restores defaults on empty/prose input; tested in scripts/tests/spw-paste.test.mjs).
+ >>[2026-11-17 13:37] align — Deep refinement pass across spwashi.com and sibling repos: added texture-website/wip.spw (clearing missing-wip warning) + T6 collectible slot-handle syntax; synced spw-inquiry-loop mount reference to bcf0da18b840 + extended wonder (kept_open / ~#expect); elevated factshift-center interstitial delimiter/separator joints alongside brace pairs; expanded workers-wonder-kit across all domain clusters and number-theory linkages (wap.mom 22/7 & 355/113, mutex.buzz mod 97 golden-angle spiral, topics/math/number-theory mod-clock, lore.land Pythagorean commas).
+ >>[2026-11-17 21:46] align — Synced Status and Peers with late-day landings: kernel gestures (67261257), 8-commit portable decoupling arc (1739fcb1..2b7d8055, audit:portable at 45/71/32 with 11 blocked -> site-starter-component-kit K4), /tiktok/ + copy seams (2695d825), context-matched discovery-notices (60ec8391), tealstripesvibes rename (d5badb5d), and brainstorm.monster + autonomous.feedback personal loop (workers-wonder-kit S7). Flagged spw-quest specimens-data.js carry drift.
+ >>[2026-11-26 22:18] align — Recorded post-11-17 cluster commits (1a900096, dbdb3364, 6a1ddad3, 58ede179) and added the 2026-11-26 four-leg round-trip architecture to PLAN.md and index.spw (citing ecosystem-planes-pivots-ontologies-2026-11.spw, ecosystem-roundtrip-architecture-2026-11.spw, factshift-aperture-rederivation-2026-11.spw, and week_2026_11_26 upstream asks): queues S4c gesture-measure.js + swallowsTap beside S4a spw-highlight, unified 28px slot-scrub contract, from= return legs, factshift P0-P5, upstream operator_table/grainsAt/.d.ts, and spwashi.com charge-writer consolidation.
+}
+
+^"s0_rows"{  # owner plan text the tree no longer matches, measured 2026-10-25
+ catalog_defs = "146 live defs (core 4, feature 49, region 1, enhancement 92); runtime-plane-consolidation cites 96, module-contract-overhaul 114, deploy-module-graph 105"
+ bundle_note = "runtime-plane-consolidation says no bundle step; deploy-module-graph shipped the packs (f1029f18)"
+ bootstrap_baseline = "runtime-bootstrap-performance cites site.js at 121 KB and site-settings.js at 102 KB; today 52.6 KB and a 659 B barrel"
+ layer_order_home = "css-architecture-readability and css-instruction.spw import_manifest say style.css declares the layer order; it is public/css/style-core.css:1"
+ flip_counts = "css-cascade-stratification cites 365 flips (home 71, about 43); audit:layer-flip gives 363 (home 67, about 45)"
+ ecology_figures = "stylesheet-ecology.spw cites 1595 of 1638 KiB core, tokens/core.css about 91 KiB, and 151 of 155 sheets; today 1721 of 1741 KiB, 103 KiB, and 188 source files; metaphysical-paper.css already idle-loads"
+ workbench_pin = "spw-inquiry-loop cites 229aedcf; the mount and both generated parsers are at 0eb1d1c0"
+ browser_parser = "interaction-grammar puts a browser-side Spw parser out of scope; the site has shipped one since Phase 4 of spw-inquiry-loop"
+ engages = "engagement-clusters cites 3 engages fields; the catalog has 2"
+ quest_now = "spw-quest What it is now (measured 2026-10-12) lacks /read, /parser/ releases and /script.spw"
+ expression_reader = "runtime-plane-consolidation Phase 4 names spw-expression-geometry.js the one reader; spw-inquiry-loop extends expression-query.js"
+ recalc_owner = "core-css-spend-cut hands recalc to runtime-bootstrap-performance; runtime-plane-consolidation Phase 7 claims core CSS decomposition"
+}
+
+^"probes"{
+ seeds_reader = `rg -n "getProjectionSeeds" --glob '!**/node_modules/**' --glob '!**/_workbench/**' --glob '!dist/**' .`
+ parser_equivalence = `import both bundles from public/js/semantic/, parse every git-tracked .spw outside the workbench, and compare the results with duration left out`
+ services_bundles = `md5 public/css/bundles/routes/services-*.css`
+ layer_flip = `npm run -s audit:layer-flip`
+}
+
+^"open"{
+ what_travels = ~"./index.spw#wonder_ecosystem_what_travels"
+ specimen_host = ~"./index.spw#wonder_ecosystem_specimen_host"
+ first_portable = "site-starter-component-kit's wonder: a capability or the design specimen. This plan proposes a third answer, the Spw instrument, because spw.quest already consumes the peer kit. The creator's call."
+ arrival_lever = "runtime-plane-consolidation's wonder: route family or engagement. ctx.routeFamily is computed and unread. The creator's call."
+ quest_motion = ~"../spw-quest/index.spw#wonder_spw_quest_motion"
+}
+
+^"cache"{
+ ~#status: "waiting on the creator"
+ ~#next_commit: "S4a, one paint (spw-highlight) then S4c (gesture-measure.js + swallowsTap) through build:peer-kit, once the creator answers the first-portable wonder"
+ ~#files_hot: "scripts/build-peer-kit.mjs, workers/spw-quest/src/file-reader.js, public/js/semantic/spw-highlight.js, public/js/kernel/gesture-measure.js, workers/lib/pinch.js"
+  ~#gate: "the creator's answer to wonder_site_starter_first_portable for S4; S5 and the playground's look are also the creator's"
+ ~#last_stream: "2026-11-26"
+}

@@ -31,7 +31,7 @@
   --spw-image-interaction-scale: 1;
   --spw-image-interaction-filter: none;
   position: relative;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   border: 1px solid var(--spw-image-frame-line);
   border-radius: var(--component-radius-tight, 8px);
   background:
@@ -92,6 +92,23 @@
   aspect-ratio: 3 / 4;
 }
 
+/* The creator's scans stand in whole (image review 2026-09; the creator, 2026-11-05).
+   A folio, pad, panel, scrap, worktable sheet or cutout arrangement is never cropped
+   to its frame's shape: the box takes the piece's own ratio from its width and height,
+   and a tall piece is bounded and letterboxed rather than cut. The folder is the
+   provenance; each piece's sidecar records it as a scan. This sits after the shape
+   rules and outranks them and the components layer's cover fit.
+   A bare `auto` reads the piece's ratio only once it has loaded, so before that
+   the box collapsed to its mat and the page below it moved when the scan came
+   in. The second line hands the box the ratio its width and height attributes
+   already state, where typed attr() is supported; elsewhere the first stands. */
+.image-study img:is([src*="/assets/folios/"], [src*="/assets/primes/"], [src*="/assets/pads/"], [src*="/assets/panels/"], [src*="/assets/scraps/"], [src*="/assets/worktable/"]) {
+  aspect-ratio: auto;
+  aspect-ratio: auto attr(width type(<number>)) / attr(height type(<number>));
+  max-block-size: min(72svh, 38rem);
+  object-fit: contain;
+}
+
 :where([data-spw-image-lens-active="probe"]) {
   --spw-image-lens-accent: var(--op-probe-color, #6a3fb8);
 }
@@ -121,7 +138,7 @@
 }
 
 :where([data-spw-image-lens-active="integrate"]) {
-  --spw-image-lens-accent: var(--op-integrate-color, var(--teal, #008080));
+  --spw-image-lens-accent: var(--op-integration-color, var(--op-object-color, #a67c00));
 }
 
 :where([data-spw-image-lens-active="baseline"]) {
@@ -255,7 +272,7 @@
   opacity: var(--spw-settle-opacity-high, 1);
 }
 
-:where(html[data-spw-reduce-motion="on"]) {
+html[data-spw-reduce-motion="on"] {
   --spw-image-interaction-lift: 1;
   --spw-image-interaction-saturate: 1;
   --spw-image-interaction-contrast: 1;

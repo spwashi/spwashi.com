@@ -5,45 +5,91 @@
 # real canon paths rather than dead local sketches.
 
 #>spw_site_observations
-#:notebook #!open
+#:notebook #!open #!site
+#:operation #!align
+#:fixity #!tending
 #:layer #!pragmatics
 
+@language_utilization: ~"./language/feature-utilization.spw"
+@operator_semantics: ~"./conventions/operator-semantics.spw"
+@semantic_capacity: ~"./conventions/semantic-capacity.spw"
+@measurement: ~"./conventions/measurement-contract.spw"
+@page_copy_audit: ~"./conventions/page-copy-audit.spw"
+@copy_flow: ~"./conventions/copy-flow.spw"
+@intergenerational_literacy: ~"./conventions/intergenerational-literacy.spw"
+@page_pretext_measurement: ~"./audits/page-pretext-measurement-2026-08/index.spw"
 @conventions: ~"./conventions/index.spw"
+@cauldron_field_handoff: ~"./conventions/cauldron-dynamics.spw#field_handoff"
 @site_semantics: ~"./conventions/site-semantics.spw"
 @css_instruction: ~"./conventions/css-instruction.spw"
 @style_development: ~"./conventions/style-development.spw"
 @asset_management: ~"./conventions/asset-management.spw"
 @copy_localization: ~"./conventions/copy-localization.spw"
+@copy_accessor: ~"./conventions/copy-accessor.spw"
+@copy_hypermedia_key: ~"./caches/copy-hypermedia-key-2026-09.spw"
+@copy_agentic_direction: ~"./caches/copy-agentic-direction-2026-09.spw"
+@still_recipe_agency: ~"./caches/still-recipe-agency-2026-09.spw"
+@taste_research: ~"./caches/taste-research-2026-09.spw"
+@permaculture_data_model: ~"./caches/permaculture-data-model-2026-09.spw"
+@cognitive_toy: ~"./caches/cognitive-toy-2026-09.spw"
 @living_medium_copy: ~"./conventions/living-medium-copy.spw"
 @assets: ~"./assets.spw"
 @composable_art: ~"./conventions/composable-art-system.spw"
 @reviews: ~"./reviews/index.spw"
 @spw_maintenance_2026_06: ~"./reviews/spw-maintenance-2026-06.spw"
+@upstream_workbench_recommendations: ~"./reviews/upstream-workbench-recommendations.spw"
 @page_model: ~"./surfaces/page-model.spw"
 @approach_topography: ~"./surfaces/approach-topography.spw"
 @product_lines: ~"./surfaces/product-lines.spw"
+@ecosystem_marketing_bundles: ~"./surfaces/ecosystem-marketing-bundles.spw"
 @attention_field: ~"./conventions/attention-field.spw"
+@microinteraction_expressions: ~"./conventions/microinteraction-expressions.spw"
+@cognitive_navigation: ~"./conventions/cognitive-navigation.spw"
+@expression_geometry_runtime: ~"../public/js/semantic/spw-expression-geometry.js"
+@literal_parser_tool: ~"../tools/spw-parser/index.html"
+@literal_parser_runtime: ~"../public/js/modules/tools/spw-literal-parser.js"
+@literal_parser_bundle: ~"../public/js/semantic/spw-workbench-reader.js"
+@literal_parser_build: ~"../scripts/build-spw-literal-parser.mjs"
 @ornament_contract: ~"./conventions/ornament-contract.spw"
 @wonder_vocabulary: ~"./conventions/wonder-vocabulary.spw"
+@wonder_architecture: ~"./conventions/wonder-architecture.spw"
+@wonder_doctrine: ~"./philosophy/wonder-doctrine.spw"
 @page_anatomy_vocabulary: ~"./conventions/page-anatomy-vocabulary.spw"
+@page_template_authoring: ~"./conventions/page-template-authoring.spw"
+@template_renderer: ~"../scripts/template.mjs"
+@route_template_migrate: ~"../scripts/migrate-route-to-template.mjs"
 @codebase_perusal: ~"./conventions/codebase-perusal.spw"
+@history_strands: ~"./caches/history-conflict-strands-2026-09.spw"
 @site_starter_component_kit: ~"./conventions/site-starter-component-kit.spw"
 @expressive_registers: ~"./conventions/expressive-registers.spw"
 @annotation_layer: ~"./conventions/annotation-layer.spw"
 @semantic_braces: ~"./conventions/semantic-braces.spw"
+@html_spw_block_association: ~"./conventions/html-spw-block-association.spw"
+@spw_serialization_hydration: ~"./conventions/spw-serialization-hydration.spw"
+@surface_interaction_combinatorics: ~"./conventions/surface-interaction-combinatorics.spw"
+@module_load_contract: ~"./conventions/module-load-contract.spw"
 @narrative_instrumentation: ~"./conventions/narrative-instrumentation.spw"
 @query_disposition: ~"./conventions/query-disposition.spw"
 @composition_box_model: ~"./conventions/composition-box-model.spw"
+@dimensional_ascent: ~"./conventions/dimensional-ascent-script-patterns.spw"
 @philosophy: ~"./philosophy/index.spw"
 @timing_data_localization: ~"./philosophy/timing-data-localization.spw"
 @graph: ~"./graph.spw"
 @surfaces: ~"./surfaces.spw"
+@surfaces_menu_field: ~"./surfaces/menu-field.spw"
+@component_inventory: ~"./surfaces/component-inventory.spw"
+@caches: ~"./caches/index.spw"
+@feature_wiring_cache: ~"./caches/feature-wiring-timing-2026-07.spw"  # cold 2026-09-08; successor: conventions/feature-utilization.spw
+@component_capture_pipeline: ~"./conventions/component-capture-pipeline.spw"
 @agents: ~"../.agents/README.md"
 @plans: ~"../.agents/plans/README.md"
 @agent_optimization: ~"../.agents/plans/agent-optimization/PLAN.md"
+@agent_markdown_spend: ~"./caches/agent-markdown-spend-2026-09.spw"
 @agentic_contracts: ~"../.agents/plans/agentic-dev-contracts/PLAN.md"
 @plan_maintenance: ~"../.agents/skills/spw-plan-maintenance/SKILL.md"
 @planning_ecology: ~"./conventions/planning-ecology.spw"
+@agent_ecology: ~"./conventions/agent-ecology.spw"
+@skill_invocation: ~"./conventions/skill-invocation.spw"
 @wip_notebook: ~"./conventions/wip-notebook.spw"
 @plan_index: ~"./conventions/plan-index.spw"
 @plans_root: ~"../.agents/plans/index.spw"
@@ -53,50 +99,51 @@
 @operational_semantics: ~"./conventions/operational-semantics.spw"
 @measurement_contract: ~"./conventions/measurement-contract.spw"
 @model_guided_refinement: ~"./conventions/model-guided-refinement.spw"
-@semantic_capacity: ~"./conventions/semantic-capacity.spw"
 @discovery_powerups: ~"./conventions/discovery-powerups.spw"
 @daily_kernel: ~"./conventions/daily-kernel.spw"
 @data_spw_attribute_governance: ~"./conventions/data-spw-attribute-governance.spw"
 @naming_structured_values: ~"./conventions/naming-and-structured-values.spw"
-@pretext_whimsy_plan: ~"../.agents/plans/pretext-whimsy-lab/PLAN.md"
-@pretext_whimsy_model: ~"../.agents/plans/pretext-whimsy-lab/pretext-whimsy-lab.spw"
 @designer_conversation_plan: ~"../.agents/plans/designer-conversation-canvas/PLAN.md"
 @designer_conversation_model: ~"./conventions/designer-conversation-canvas.spw"
 @typography_packing: ~"./conventions/typography-packing.spw"
 @dimension_vocabulary: ~"./conventions/dimension-vocabulary.spw"
 @relational_attention_media: ~"./conventions/relational-attention-media.spw"
-@relational_attention_media_plan: ~"../.agents/plans/relational-attention-media/PLAN.md"
-@relational_attention_media_cache: ~"../.agents/plans/relational-attention-media/wip.spw"
-@professional_skill_worldbuilding: ~"../.agents/plans/professional-skill-development-worldbuilding/PLAN.md"
-@professional_skill_worldbuilding_cache: ~"../.agents/plans/professional-skill-development-worldbuilding/wip.spw"
-@interaction_loop_contract: ~"../.agents/plans/interaction-loop-contract/PLAN.md"
 @interaction_microstates: ~"./conventions/interaction-microstates.spw"
 @coloring_depth: ~"./conventions/coloring-depth.spw"
-@gesture_state_refinement: ~"../.agents/plans/gesture-state-refinement/PLAN.md"
-@navigation_header_disclosure: ~"../.agents/plans/navigation-header-disclosure/PLAN.md"
 @floating_chrome_stack: ~"../.agents/plans/floating-chrome-stack/FIX.md"
 @semantic_copy_depth: ~"../.agents/plans/semantic-copy-depth/PLAN.md"
 @component_region_personality: ~"./conventions/component-region-personality.spw"
 @component_region_personality_plan: ~"../.agents/plans/component-region-personality/PLAN.md"
 @spw_architecture_ecology: ~"./conventions/spw-architecture-ecology.spw"
-@spw_architecture_ecology_plan: ~"../.agents/plans/spw-architecture-ecology/PLAN.md"
 @modular_experience_slices: ~"../.agents/plans/modular-experience-slices/PLAN.md"
 @slices: ~"./slices/index.spw"
+@production_season_rhythm: ~"./slices/production-season-rhythm/index.spw"
+@scenes: ~"./scenes/index.spw"
+@local_mount: ~"./mount.spw"
+@local_workspace: ~"./workspace.spw"
 @canon: ~"./_workbench/.spw/index.spw"
-@mount: ~"./_workbench/.spw/mount.spw"
-@workspace: ~"./_workbench/.spw/workspace.spw"
+@workbench_mount: ~"./_workbench/.spw/mount.spw"
+@workbench_workspace: ~"./_workbench/.spw/workspace.spw"
+@workbench_canon_mount: ~"./_workbench/.spw/canon-mount.spw"
 @selection: ~"./_workbench/.spw/conventions/selection.spw"
 @naming: ~"./_workbench/.spw/conventions/naming.spw"
 @submodule: ~"./_workbench/.spw/conventions/submodule.spw"
+@workbench_cli: ~"./_workbench/.spw/conventions/cli.spw"
+@workbench_claim_protocol: ~"./_workbench/.spw/harness/claim-protocol.spw"
 @literate_ui: ~"./_workbench/.spw/patterns/literate-ui.spw"
+@query_composition: ~"./_workbench/.spw/patterns/query-composition.spw"
 @symmetry_ui: ~"./_workbench/.spw/applications/symmetry/symmetry-ui-design.spw"
 @ocean_ux: ~"./_workbench/.spw/biome/ocean/ux.spw"
 @surface_registry: ~"./_workbench/.spw/surfaces/index.spw"
+@surface_archetypes: ~"./_workbench/.spw/surfaces/surface-archetypes.spw"
+@brace_physics: ~"./_workbench/.spw/registries/brace-physics.spw"
+@precipitates_runtime: ~"./_workbench/.spw/runtime/precipitates.spw"
+@mounted_docs: ~"./_workbench/docs/runtime/md/mounted-workbench.md"
 @language: ~"./language/index.spw"
+@scholarly_utilization: ~"./language/scholarly-expression-utilization.spw"
 @language_v04: ~"./language/v04/index.spw"
-@spw_language_v04_plan: ~"../.agents/plans/spw-language-v04/PLAN.md"
-@spw_language_v04_plan_index: ~"../.agents/plans/spw-language-v04/index.spw"
-@module_export_uniformity: ~"../.agents/plans/module-export-uniformity/PLAN.md"
+@spw_inquiry_loop_plan: ~"../.agents/plans/spw-inquiry-loop/PLAN.md"
+@spw_inquiry_loop_plan_index: ~"../.agents/plans/spw-inquiry-loop/index.spw"
 @module_export_audit: ~"./audits/module-export-standalone-2026-07.spw"
 @runtime_medium_ecology: ~"./conventions/runtime-medium-ecology.spw"
 @js_architecture_cognition: ~"./conventions/js-architecture-cognition.spw"
@@ -122,13 +169,21 @@
 @recursive_improvement: ~"./conventions/recursive-improvement.spw"
 @component_taxonomy: ~"./conventions/component-taxonomy.spw"
 @component_packing: ~"./conventions/component-packing.spw"
+@spatial_gravity: ~"./conventions/spatial-gravity.spw"
 @region_component_ecology: ~"./conventions/region-component-ecology.spw"
+@copy_ecology: ~"./conventions/copy-ecology.spw"
+@language_ecology: ~"./conventions/language-ecology.spw"
+@interaction_cache: ~"./conventions/interaction-cache.spw"
+@interaction_ecology: ~"./conventions/interaction-ecology.spw"
+@capture_ecology: ~"./conventions/capture-ecology.spw"
+@projection_attenuation: ~"./conventions/projection-attenuation.spw"
+@expression_card: ~"./conventions/expression-card.spw"
 
-@operational_semantics: ~"./conventions/operational-semantics.spw"
-@measurement_contract: ~"./conventions/measurement-contract.spw"
+@owner_registry: ~"./conventions/owner-registry.spw"
 
 operational_layer: .{
   registry = @operational_semantics
+  owners = @owner_registry
   measurement = @measurement_contract
   note = "Central surfaces for the site's operational contracts — the primary place agents and editors should look when asking how concepts are made queryable, claim-bearing, and safely extensible."
 }[reg=facet]
@@ -152,7 +207,7 @@ surfaces: .{
 }[reg=facet]
 
 frame_patterns: #[
- `Every section is a .site-frame with a sigil (#>name) and metadata.`,
+ `Every section is a .spw-frame with a sigil (#>name) and metadata.`,
  `Mode switching via data-mode-group — Spw-flavored control labels are acceptable when the same viewport shows the consequence of the mode change; controls may carry data-spw-spell / data-spw-semantic-expression for inspectable mode changes.`,
  `Operator color tokens (--op-*-color) drive semantic visual hierarchy.`,
  `Operator pages expose interaction, metaphysics, brace physics, and prefix/postfix symmetry before runtime behavior.`,
@@ -161,40 +216,44 @@ frame_patterns: #[
 ][reg=set]
 
 translations: .{
+ ecologies = #[@copy_ecology, @region_component_ecology, @language_ecology, @interaction_ecology, @capture_ecology, @agent_ecology, @planning_ecology][reg=set]  # coordinator hub first; leaf resolution goes conventions/index.spw → coordinator → owner plan
  software_surface = #[@literate_ui, @symmetry_ui, @ocean_ux][reg=set]
- pretext_surface = #[@surface_registry, @selection, @pretext_whimsy_plan, @pretext_whimsy_model][reg=set]
+ pretext_surface = #[@surface_registry, @selection][reg=set]
  labels_and_tokens = #[@naming, @selection][reg=set]
- installation = #[@submodule, @mount][reg=set]
+ installation = #[@submodule, @local_mount, @workbench_mount, @mounted_docs][reg=set]
  site_semantics = #[@conventions, @site_semantics][reg=set]
- localization = #[@conventions, @copy_localization, @site_semantics][reg=set]
+ localization = #[@conventions, @copy_localization, @copy_accessor, @copy_hypermedia_key, @copy_agentic_direction, @site_semantics][reg=set]
  timing_and_data = #[@timing_data_localization, @copy_localization, @site_semantics][reg=set]
  style_development = #[@css_instruction, @style_development, @composable_art, @site_semantics][reg=set]
  philosophy = #[@philosophy][reg=set]
- relational_design = #[@spw_architecture_ecology, @graph, @semantic_capacity][reg=set]
+ relational_design = #[@spw_architecture_ecology, @owner_registry, @graph, @semantic_capacity][reg=set]
  reviews = #[@reviews, @site_semantics][reg=set]
- planning_tracks = #[@interaction_loop_contract, @gesture_state_refinement, @navigation_header_disclosure, @floating_chrome_stack, @semantic_copy_depth, @component_region_personality_plan, @spw_architecture_ecology_plan, @modular_experience_slices][reg=set]
- interaction_model = #[@page_model, @attention_field, @ornament_contract, @site_semantics][reg=set]
+ planning_tracks = #[@floating_chrome_stack, @semantic_copy_depth, @component_region_personality_plan, @modular_experience_slices][reg=set]
+ interaction_model = #[@page_model, @attention_field, @ornament_contract, @wonder_architecture, @cognitive_toy, @site_semantics][reg=set]
+ semantic_navigation_geometry = #[@cognitive_navigation, @expression_geometry_runtime, @attention_field, @semantic_braces][reg=set]
+ literal_parser_proof = #[@literal_parser_tool, @literal_parser_runtime, @literal_parser_bundle, @literal_parser_build, @cognitive_navigation, @language_utilization][reg=set]
  annotation_layer = #[@annotation_layer, @attention_field, @site_semantics][reg=set]
  narrative_instrumentation = #[@narrative_instrumentation, @annotation_layer, @attention_field, @site_semantics][reg=set]
  query_disposition = #[@query_disposition, @style_development, @site_semantics][reg=set]
  composition_box_model = #[@composition_box_model, @query_disposition, @site_semantics][reg=set]
- model_guided_refinement = #[@model_guided_refinement, @site_semantics, @product_lines][reg=set]
+ model_guided_refinement = #[@model_guided_refinement, @site_semantics, @product_lines, @taste_research][reg=set]
  semantic_capacity = #[@semantic_capacity, @model_guided_refinement, @planning_ecology][reg=set]
  discovery_powerups = #[@discovery_powerups, @semantic_capacity, @query_disposition][reg=set]
  daily_kernel = #[@daily_kernel, @semantic_capacity, @attention_field, @product_lines][reg=set]
- professional_skill_worldbuilding = #[@professional_skill_worldbuilding, @professional_skill_worldbuilding_cache, @product_lines][reg=set]
- relational_attention_media = #[@relational_attention_media, @relational_attention_media_plan, @relational_attention_media_cache, @attention_field, @product_lines][reg=set]
- approach_and_narrative = #[@approach_topography, @product_lines, @wonder_vocabulary][reg=set]
+ production_season_rhythm = #[@production_season_rhythm, @timing_data_localization, @attention_field, @ornament_contract][reg=set]
+ relational_attention_media = #[@relational_attention_media, @attention_field, @product_lines][reg=set]
+ approach_and_narrative = #[@approach_topography, @product_lines, @ecosystem_marketing_bundles, @wonder_vocabulary, @wonder_architecture, @wonder_doctrine][reg=set]
  page_anatomy_vocabulary = #[@page_anatomy_vocabulary, @page_model, @composition_box_model][reg=set]
+ page_template_authoring = #[@page_template_authoring, @template_renderer, @route_template_migrate, @page_model, @component_region_personality][reg=set]
  site_starter_component_kit = #[@site_starter_component_kit, @composition_box_model, @component_taxonomy, @modular_experience_slices][reg=set]
  expressive_registers = #[@expressive_registers, @attention_field, @approach_topography, @style_development][reg=set]
- component_harmony = #[@component_philosophy_harmony_audit, @component_anatomy_device_packing_audit, @component_taxonomy, @component_packing, @composition_box_model, @attention_field, @ornament_contract, @expressive_registers, @region_component_ecology, @naming_structured_values, @data_spw_attribute_governance][reg=set]
- codebase_perusal = #[@codebase_perusal, @spw_maintenance_2026_06, @semantic_capacity, @planning_ecology][reg=set]
+ component_harmony = #[@component_philosophy_harmony_audit, @component_anatomy_device_packing_audit, @component_taxonomy, @component_packing, @spatial_gravity, @composition_box_model, @attention_field, @ornament_contract, @expressive_registers, @region_component_ecology, @projection_attenuation, @expression_card, @naming_structured_values, @data_spw_attribute_governance][reg=set]
+ codebase_perusal = #[@codebase_perusal, @spw_maintenance_2026_06, @semantic_capacity, @planning_ecology, @history_strands][reg=set]
  spw_maintenance = #[@spw_maintenance_2026_06, @semantic_capacity, @planning_ecology][reg=set]
  public_routes = #[@surfaces, @surface_registry][reg=set]
- language_evolution = #[@language, @language_v04, @spw_language_v04_plan, @spw_language_v04_plan_index][reg=set]
- runtime_medium = #[@runtime_medium_ecology, @js_architecture_cognition, @module_export_contract, @module_export_audit, @runtime_module_medium, @module_export_uniformity][reg=set]
- js_architecture = #[@js_architecture_cognition, @runtime_medium_ecology, @metaphor_dimensional_lexicon, @kernel_rhizosphere, @runtime_kernel_consolidation_audit, @runtime_module_medium, @module_granularity_lifecycle_audit][reg=set]
+ language_evolution = #[@language, @scholarly_utilization, @language_v04, @spw_inquiry_loop_plan, @spw_inquiry_loop_plan_index][reg=set]
+ runtime_medium = #[@runtime_medium_ecology, @js_architecture_cognition, @module_export_contract, @module_export_audit, @runtime_module_medium][reg=set]
+ js_architecture = #[@js_architecture_cognition, @runtime_medium_ecology, @metaphor_dimensional_lexicon, @kernel_rhizosphere, @runtime_kernel_consolidation_audit, @runtime_module_medium, @module_granularity_lifecycle_audit, @permaculture_data_model][reg=set]
  metaphor_and_performance = #[@metaphor_dimensional_lexicon, @js_architecture_cognition, @component_philosophy_harmony_audit, @build_runtime_performance_audit, @module_granularity_lifecycle_audit, @dimension_vocabulary, @expressive_registers, @alignment_shell_lifecycle_sensitivity_audit, @component_anatomy_device_packing_audit, @css_module_attribute_impact_audit, @page_region_hydration_memory_audit][reg=set]
  naming_grammar_js_types = #[@naming_grammar_js_types_audit, @naming_structured_values, @module_export_contract, @module_export_audit, @language_v04, @js_architecture_cognition, @build_runtime_performance_audit][reg=set]
  commit_skill_induction = #[@commit_skill_induction_audit, @agent_optimization, @plan_maintenance, @naming_grammar_js_types_audit, @build_runtime_performance_audit][reg=set]
@@ -206,12 +265,54 @@ integration_contract: .{
  imported_role = `The installed spw-workbench supplies canon semantics, naming, selection, and interface patterns.`
  semantic_rule = `Local site semantics translate canon into kind, form, role, liminality, and selection for public components.`
  citation_rule = `When the site cites workbench sources, prefer installed paths under .spw/_workbench/.spw/ that actually exist.`
+ identity_vs_archetype = `domains.spw owns deployment identity; surface-archetypes owns interaction quality without hostnames.`
+ mount_vs_canon = `@local_mount is the site bridge; @workbench_mount / @workbench_workspace are instruments — never reverse the authority order.`
+}[reg=facet]
+
+^"clock"{
+  zone = "America/Chicago"
+  stamp = `YYYY-MM-DD HH:MM on this clock, with the zone said here rather than on every entry: >>[2026-10-12 10:54]`
+  note = `The site keeps the creator's clock. Stream entries, Status dates and every script's "today" read this zone; SPW_TZ overrides it for one run. An agent working in another zone converts to this one before it writes. npm run -s clock prints the stamp to paste.`
+  reader = ~"../scripts/lib/site-clock.mjs"
+}[reg=facet]
+
+^"spw_convention_use"{
+  ~source = @language_utilization
+  ~capacity = @semantic_capacity
+  ~operators = @operator_semantics
+  ~measure = @measurement
+
+  thesis = `Bridge and publish surfaces must use Spw as force + expression + claim, not only as path lists and prose.`
+
+  operator_lens: .{
+    .ground { role = `Authored HTML and public routes settle meaning before enhancement.` }
+    ^integration { role = `related_surfaces clusters lift domains into inspectable relation.` }
+    ?probe { role = `owner_claim.probe_ref keeps durable site contracts falsifiable.` }
+    %measure { role = `Objective doctor/path checks pair with subjective review notes when both matter.` }
+  }[reg=facet]
+
+  expression = site[bridge]{ground.integrate.probe}<publish>
+
+  claim #site-convention-use-001 {
+    layer = "semantic"
+    hypothesis = `Site .spw utilization improves when mount/workspace/domains/surfaces/index carry expression + owner_claim with probe_ref, and related_surfaces clusters stay queryable dispatch — not free prose only.`
+    expression = utilization[bridge]{expression.claim.probe}<site>
+    *evidence = `mount-bridge-001, workspace-roots-001, domains-identity-001, surfaces-routes-001, site-index-001`
+    probe_ref = `rg 'claim #mount-bridge-001|claim #workspace-roots-001|claim #domains-identity-001|claim #surfaces-routes-001|claim #site-index-001|claim #site-convention-use-001' .spw && npm run ecology:language 2>/dev/null | tail -5 || rg 'expression =' .spw/mount.spw .spw/workspace.spw .spw/domains.spw .spw/surfaces.spw .spw/index.spw .spw/site.spw`
+    falsification = `Bridge files lose probe_ref claims or operators appear only as commentary without expression lines.`
+    status = "active"
+  }
 }[reg=facet]
 
 dispatch: .{
  conventions = @conventions
  site_semantics = @site_semantics
  localization = @copy_localization
+ copy_accessor = @copy_accessor
+ copy_hypermedia_key = @copy_hypermedia_key
+ copy_agentic_direction = @copy_agentic_direction
+ taste_research = @taste_research
+ permaculture_data_model = @permaculture_data_model
  living_medium_copy = @living_medium_copy
  style_development = @style_development
  composable_art = @composable_art
@@ -219,10 +320,22 @@ dispatch: .{
  page_model = @page_model
  approach_topography = @approach_topography
  product_lines = @product_lines
+ ecosystem_marketing_bundles = @ecosystem_marketing_bundles
  attention_field = @attention_field
+ cognitive_navigation = @cognitive_navigation
+ expression_geometry_runtime = @expression_geometry_runtime
+ literal_parser_tool = @literal_parser_tool
+ literal_parser_runtime = @literal_parser_runtime
+ literal_parser_bundle = @literal_parser_bundle
+ literal_parser_build = @literal_parser_build
  ornament_contract = @ornament_contract
  wonder_vocabulary = @wonder_vocabulary
+ wonder_architecture = @wonder_architecture
+ wonder_doctrine = @wonder_doctrine
  page_anatomy_vocabulary = @page_anatomy_vocabulary
+ page_template_authoring = @page_template_authoring
+ template_renderer = @template_renderer
+ route_template_migrate = @route_template_migrate
  site_starter_component_kit = @site_starter_component_kit
  expressive_registers = @expressive_registers
  codebase_perusal = @codebase_perusal
@@ -236,20 +349,33 @@ dispatch: .{
  graph = @graph
  public_surfaces = @surfaces
  spw_maintenance_2026_06 = @spw_maintenance_2026_06
- interaction_loop_contract = @interaction_loop_contract
- gesture_state_refinement = @gesture_state_refinement
- navigation_header_disclosure = @navigation_header_disclosure
  floating_chrome_stack = @floating_chrome_stack
  semantic_copy_depth = @semantic_copy_depth
+ intergenerational_literacy = @intergenerational_literacy
  component_region_personality = @component_region_personality
  spw_architecture_ecology = @spw_architecture_ecology
+ owner_registry = @owner_registry
  modular_experience_slices = @modular_experience_slices
  slices = @slices
+ scenes = @scenes
  workbench = @canon
+ workbench_mount = @workbench_mount
+ workbench_workspace = @workbench_workspace
+ workbench_canon_mount = @workbench_canon_mount
+ local_mount = @local_mount
+ local_workspace = @local_workspace
+ surface_archetypes = @surface_archetypes
+ claim_protocol = @workbench_claim_protocol
+ brace_physics = @brace_physics
+ precipitates_runtime = @precipitates_runtime
+ query_composition = @query_composition
+ workbench_cli = @workbench_cli
+ mounted_docs = @mounted_docs
  agents = @agents
  plans = @plans
  agent_contracts = @agentic_contracts
  agent_optimization = @agent_optimization
+ agent_markdown_spend = @agent_markdown_spend
  plan_maintenance = @plan_maintenance
  planning_ecology = @planning_ecology
  wip_notebook = @wip_notebook
@@ -262,11 +388,9 @@ dispatch: .{
  semantic_capacity = @semantic_capacity
  discovery_powerups = @discovery_powerups
  daily_kernel = @daily_kernel
- pretext_whimsy = @pretext_whimsy_model
+ production_season_rhythm = @production_season_rhythm
  naming_structured_values = @naming_structured_values
  relational_attention_media = @relational_attention_media
- professional_skill_worldbuilding = @professional_skill_worldbuilding
- professional_skill_worldbuilding_cache = @professional_skill_worldbuilding_cache
  selection = @selection
  naming = @naming
  submodule = @submodule
@@ -275,9 +399,10 @@ dispatch: .{
  ocean_ux = @ocean_ux
  surfaces = @surface_registry
  language = @language
+ scholarly_utilization = @scholarly_utilization
  language_v04 = @language_v04
- spw_language_v04_plan = @spw_language_v04_plan
- spw_language_v04_plan_index = @spw_language_v04_plan_index
+ spw_inquiry_loop_plan = @spw_inquiry_loop_plan
+ spw_inquiry_loop_plan_index = @spw_inquiry_loop_plan_index
 }[reg=facet]
 
 open_questions: #[

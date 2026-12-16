@@ -1,0 +1,169 @@
+# Module Load Contract & Electrostatic Affordances
+#
+# A module is not a static script file; it is an organelle in a living medium.
+# Modules wake through interaction triggers, arm terminals, conduct charge
+# across boundaries, unlock reader affordances, and ground into persistent memory.
+
+#>module_load_contract
+#:convention #!runtime #!electrostatics #!affordances #!ecology #!subfeatures
+#:operation #!contract
+#:fixity #!stable
+#:layer #!pragmatics
+
+@runtime_medium_ecology: ~"./runtime-medium-ecology.spw"
+@electrostatic_affordances: ~"./electrostatic-affordances.spw"
+@arrival_electrostatics: ~"./arrival-electrostatics.spw"
+@interaction_microstates: ~"./interaction-microstates.spw"
+@attention_field: ~"./attention-field.spw"
+@wonder_vocabulary: ~"./wonder-vocabulary.spw"
+@wonder_architecture: ~"./wonder-architecture.spw"
+@charge_cycle: ~"./charge-cycle.spw"
+@module_updates_contract: ~"../../public/js/runtime/catalog/updates-contract.js"
+@module_catalog_constants: ~"../../public/js/runtime/catalog/constants.js"
+@module_catalog_normalize: ~"../../public/js/runtime/catalog/normalize.js"
+@module_export_contract: ~"../../public/js/runtime/catalog/export-contract.js"
+@catalog_types: ~"../../types/module-catalog.d.ts"  # SpwModuleDef + cost axes; costClass is the projection
+
+operation = "contract"
+fixity = "stable"
+
+^"selector_host_nouns"{
+  rule: "A catalog `selector` is a depth claim. It must name the same public nouns as CORE_COMPONENT_SELECTORS in kernel/dom-contracts.js."
+  public_frame = `.spw-frame and [data-spw-kind=frame]. 9d798913 finished the site-frame class migration; catalog selectors that still name only .site-frame miss public seats.`
+  public_chip = `.spw-chip with data-spw-handle. operator-chip is the retired class.`
+  combinator = "Sibling `~` under main fails when cluster wrappers make frames cousins. The catalog string is a mount gate; collectRegions() / MIN_REGIONS own the sibling business rule."
+  audit = `npm run audit:module-selectors — .spw/audits/module-selector-depth-2026-09.spw`
+  anti = "Do not add , main to a route-gated module to 'be safe'. settings-page did that and reported 124 hosts."
+}
+
+^"thesis"{
+  claim: "The site's JavaScript runtime is a living, magical ecology. Modules do not load as an undifferentiated heap; they awaken in response to interaction, conduct charge through material regions, and unlock concrete subfeature affordances for the reader. Perceptibility is potential difference; action is electrostatic discharge; memory is grounded residue."
+  subfeatures: "Subfeatures are discrete capability units within a module (e.g. section-handle-locomotion, resonance-echo, probe-elevation). They stay dormant until the reader's attention or interaction activates their circuit."
+  affordances: "Every module load changes what the visitor can do. Loading is justified only by the new affordance it brings into existence."
+}
+
+^"electrostatic_organelles"{
+  terminal = "Electrodes ([data-spw-operator], .frame-sigil) where conceptual potential accumulates. Sigils (?, ~, #>, ^, @, !, >, <) define the kind of electrode."
+  channel = "Material walls ([data-spw-form=brace], [data-spw-region-purpose]) that conduct current across regional boundaries."
+  capacitor = "Dielectric containers (image seats, satchel, wonder-memory) that store charge without conducting or leaking it."
+  transformer = "Perspective shifters (mode switches, palette resonance, lens variants) that convert charge into alternative registers without losing semantic fixity."
+  inductor = "Resonance loops (:has([data-spw-operator=X])) where kin tokens across the document share momentum and glow in unison."
+  ground = "Address anchors (#>), settled layout geometry (spatial-gravity), and localStorage checkpoints that permanently discharge energy into calm stability."
+}
+
+^"interaction_to_affordance_story"{
+  act_1_lexical_ground: .{
+    posture = "Zero-JS Authorial Equilibrium"
+    mechanics = "Authored HTML + static CSS tokens establish the climate, gravity, and ground truth. Text is 100% readable without JavaScript. Potential is pre-baked across liminality bands."
+    electrostatics = "Static potential difference exists across walls; zero current flows; no energy is spent prematurely."
+    affordance = "Reading, scanning, native scrolling, baseline semantic orientation."
+  }[reg=facet]
+
+  act_2_attention_and_arming: .{
+    posture = "Reader Enters the Medium (Gaze & Proximity)"
+    trigger = "Pointer approach, cursor dwell, viewport scroll across section boundary."
+    awoken_modules = #[`attention-section-handle`, `attention-resonance-probe`, `sigil-anatomy`, `operators`][reg=set]
+    electrostatics = "Latent terminals arm (data-spw-charge=armed). Resonance probe lights matching sigils across the page via CSS :has()."
+    affordance = "Sticky section handle surfaces current conceptual coordinates; matching operators echo softly in peripheral vision."
+    section_locomotion = "The lightweight section address model mounts in the first idle residue tranche after first paint. Its correctness cannot depend on which region a pre-settle visibility observer sampled, especially on fragment entry, and it should settle before collectible or lab flourishes."
+  }[reg=facet]
+
+  act_3_touch_and_conduction: .{
+    posture = "Direct Contact (Touch, Click, Drag, Keyboard Chord)"
+    trigger = "Operator tap, brace drag, mode-switch click, Alt+K chord."
+    awoken_modules = #[`charge-field`, `brace-actions`, `variant-selection`, `spw-key-events`][reg=set]
+    electrostatics = "Current conducts along the brace wall. Spark discharge fires (data-spw-last-discharge), setting data-spw-consequence-live."
+    affordance = "Projection edges open; math tokens scrub; hidden midprocess scenes and alternative lenses reveal."
+  }[reg=facet]
+
+  act_4_spells_and_sedimentation: .{
+    posture = "Outcome Replay & Grounded Memory"
+    trigger = "Casting a spell chip, pinning an insight, completing a reading groove."
+    awoken_modules = #[`navigation-locomotion`, `navigation-spells`, `wonder-memory`, `learnability-ledger`][reg=set]
+    electrostatics = "Charge sediments into localStorage and encounter memory. Capacitance of the seat rises for future return visits."
+    affordance = "Replaying small outcomes, restoring saved working sets, gliding seamlessly to bookmarked waypoints."
+  }[reg=facet]
+
+  act_5_calm_settling: .{
+    posture = "Equilibrium Restored (Settled Horizon)"
+    trigger = "Document fonts ready + double-rAF layout freeze."
+    awoken_modules = #[`spatial-gravity`, `layout-assumptions`, `loading-ecology`][reg=set]
+    electrostatics = "Field settles to resting state (V0). Floating chrome clearances lock with hysteresis; transient pulses decay."
+    affordance = "Rock-solid reading measure, zero scroll oscillation, visual tranquility."
+  }[reg=facet]
+}
+
+^"subfeature_granularity_matrix"{
+  charge_field: .{
+    subfeatures = #[`charge-accumulator`, `discharge-router`, `consequence-live-projector`, `resonance-echo`][reg=set]
+    triggers = #[`pointer-approach`, `operator-touch`, `brace-interact`][reg=set]
+    affordances = #[`inspect-charge-potential`, `preview-discharge-kind`, `trigger-consequence-live`][reg=set]
+    role = `channel`
+    discharge = `transfer`
+  }[reg=facet]
+
+  attention_architecture: .{
+    subfeatures = #[`section-handle-locomotion`, `resonance-probe`, `reading-groove`][reg=set]
+    triggers = #[`scroll-boundary`, `pointer-approach`][reg=set]
+    affordances = #[`jump-to-current-section`, `operator-echo-highlight`, `groove-aligned-reading`][reg=set]
+    role = `inductor`
+    discharge = `resonate`
+  }[reg=facet]
+
+  variant_selection: .{
+    subfeatures = #[`mode-switch-pivot`, `semantic-lens-activator`, `content-variant-framer`][reg=set]
+    triggers = #[`operator-touch`, `keyboard-chord`][reg=set]
+    affordances = #[`toggle-lens-state`, `switch-content-layer`, `compare-variants`][reg=set]
+    role = `transformer`
+    discharge = `project`
+  }[reg=facet]
+
+  brace_actions: .{
+    subfeatures = #[`brace-edge-projection`, `interactive-entry`, `delimit-scope`][reg=set]
+    triggers = #[`brace-interact`, `pointer-approach`][reg=set]
+    affordances = #[`open-brace-action-bar`, `inspect-projection-edge`, `fold-unfold-boundary`][reg=set]
+    role = `channel`
+    discharge = `transfer`
+  }[reg=facet]
+
+  navigation_locomotion: .{
+    subfeatures = #[`section-travel`, `spell-momentum`, `bottom-lane-sync`][reg=set]
+    triggers = #[`scroll-boundary`, `operator-touch`, `spell-cast`][reg=set]
+    affordances = #[`smooth-section-glide`, `spell-momentum-cast`, `floating-chrome-adjust`][reg=set]
+    role = `channel`
+    discharge = `transfer`
+  }[reg=facet]
+
+  spatial_gravity: .{
+    subfeatures = #[`measure-band-resolution`, `extent-calibration`, `viewport-gravity-bias`][reg=set]
+    triggers = #[`idle-settle`][reg=set]
+    affordances = #[`read-calm-layout`, `responsive-measure-packing`][reg=set]
+    role = `ground`
+    discharge = `settle`
+  }[reg=facet]
+}
+
+^"authoring_and_runtime_rules"{
+  rule_1 = "Never author an interaction effect without a declared affordance. If a module cannot name what the reader can now do, its activation is an ungrounded cost."
+  rule_2 = "Electrostatics are inferred from the operator and material. Do not author data-spw-charge=charged statically in HTML."
+  rule_3 = "Subfeatures must be fine-grained: a single module may house multiple subfeatures, but they must coordinate through the shared bus and DOM contracts."
+}
+
+^"orchestration_view_2026_08_31"{
+  operation = "align"
+  fixity = "stable"
+  flat_authoring = "Catalog definitions remain the one reviewable source: schedule, gates, subfeatures, triggers, affordances, effects, lifecycle adapters, and cost stay beside the module id."
+  derived_view = "@module_catalog_normalize#describeModuleOrchestration groups that flat source into schedule, gates, capabilities, effects, lifecycle, and cost for loaders, audits, and DevTools. Authors never hand-maintain the grouped copy."
+  capability_rule = "If any of subfeatures, triggers, affordances, or electrostatics is authored, orchestration coverage reports whether the whole capability story is complete. A decorative list that no loader or inspector reads is not a contract."
+  export_authority = "@module_export_contract owns portable mount/refresh behavior. Catalog timing and effects remain authoritative; export mirrors are diagnostic and drift is recorded after load rather than silently rescheduling the module."
+  lifecycle_rule = "Mounted records and lifecycle events carry the derived affordance story, so an orchestrator can answer what woke, what became possible, what changed, and what cleanup owns."
+  probe = `npm run check:runtime && node --import ./scripts/tests/setup-dom-globals.mjs --import ./scripts/tests/register-public-imports.mjs --test scripts/tests/infrastructure-contracts.test.mjs`
+}
+
+^"engagement_arming_2026_09_28"{
+  field = "engages: a closed ENGAGE_KIND (press, hover, focus, key, menu), a schedule field the scheduler reads when runtime policy arming=engage (?spw-arming=engage; d3525e91). Default arming is unchanged."
+  resolution = "kernel/engagement.js decides whether a reader engaged a host: focus, keys, a context menu, a press (mouse at once; a touch that lifts or holds, never one taken for a scroll or one that slides), a hover after a dwell. Focus already inside a host at arming counts; focus in a field engages the field, not the region around it. It hears the approach first so an import can be primed, and it interprets no verbs."
+  handoff = "The engagement that woke a def waits in ctx.engagements, so a module finishes the gesture it was not present for: region-menu opens on a waking hold. This is what keeps arming honest after touch-gesture-contracts f5, which took first-gesture modules off INTERACTION because the first hold only started the import."
+  gate_lesson = "The selector gate asks whether a host exists, and on a site where every page shares the shell and grammar that is always yes: 56 modules mounted on all six sampled routes. A contract that can say what wakes a module is the gate that can say no."
+  probe = `node --import ./scripts/tests/setup-dom-globals.mjs --import ./scripts/tests/register-public-imports.mjs --test scripts/tests/engagement.test.mjs`
+}

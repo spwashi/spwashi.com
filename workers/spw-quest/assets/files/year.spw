@@ -1,0 +1,13 @@
+#>year_threshold
+#:social #!keeping
+
+kept = ^"kept"{
+  >>[2026-12-31 21:10] close — one practice this year taught the hands
+  >>[2027-01-01 09:00] open — one make, one visit, one rest
+}
+next = ~open[january]{rest, one_make, one_visit}<year>
+
+?["Does the kept list name one thing to carry and one to leave?"]{
+  ~#expect: `two dated lines, one close and one open`
+  !probe{ "read both lines on the first morning and keep what you can say" }
+}

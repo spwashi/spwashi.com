@@ -1,0 +1,27 @@
+#>review_voice
+#:nuance #!review
+@pipeline: ~"./pipeline.spw#steps"
+
+point = keep{before ~> sum}
+
+^"valence"{
+  boon = `Good catch: no bad row reaches the sum.`
+  bone = `The keep runs before the sum.`
+  bane = `A bad row can still reach the sum.`
+  bonk = `The total doubled after this merge.`
+  honk = `This blocks the release.`
+}[reg=facet]
+
+^"stance"{
+  ask = ?point<curious>
+  offer = ~point<suggestion>
+  need = !point<blocking>
+  credit = *point<kept>
+  confidence = 0.8
+}[reg=facet]
+
+^"register"{
+  junior = explain[step]{why, how, try}
+  mid = weigh[trade]{cost, option}
+  senior = flag[risk]{scope, owner}
+}[reg=facet]

@@ -1,0 +1,12 @@
+#>component_chip
+#:record #!component
+@broader: ~"./control.spw"
+@related: ~"./sigil.spw"
+@tried: ~"./experiment.spw"
+
+^"record"{
+  title = `chip`
+  also_called = #[`pill`, `ring`, `plain`][reg=set]
+  subjects = #[`handle`, `operator`, `touch target`][reg=set]
+  provenance = `cataloged 2026-11-06 from three screens`
+}[reg=facet]

@@ -8,7 +8,12 @@
  * One method must always remain enabled (enforced on save).
  *
  * Tap-hold (420ms) on the card body → shows "adjust in settings" hint.
+ *
+ * One module serves two catalog ids. SPW_MODULE_EXPORT.mount dispatches on
+ * the matched host: #payment-settings-container → settings toggles, else cards.
  */
+
+import { resolveMountRoot, resolveOwnerDocument } from '/public/js/kernel/browser-primitives.js';
 
 // ── Identity ──────────────────────────────────────────────────────────────────
 const HANDLE = 'spwashi';
@@ -22,6 +27,30 @@ const HANDLE = 'spwashi';
 // amountUrl(n): builds a URL with a suggested amount pre-filled where supported.
 // PayPal.me supports /amount suffix. Cash App and Venmo do not have stable URL schemes for amounts.
 const PAYMENT_METHODS = [
+    {
+        id: 'patreon',
+        label: 'Patreon',
+        handle: HANDLE,
+        sigil: '◆',
+        url: `https://www.patreon.com/${HANDLE}`,
+        amountUrl: null,
+    },
+    {
+        id: 'github',
+        label: 'GitHub Sponsors',
+        handle: HANDLE,
+        sigil: '♥',
+        url: `https://github.com/sponsors/${HANDLE}`,
+        amountUrl: null,
+    },
+    {
+        id: 'paypal',
+        label: 'PayPal',
+        handle: HANDLE,
+        sigil: 'P',
+        url: `https://paypal.me/${HANDLE}`,
+        amountUrl: (n) => `https://paypal.me/${HANDLE}/${n}`,
+    },
     {
         id: 'cashapp',
         label: 'Cash App',
@@ -38,31 +67,16 @@ const PAYMENT_METHODS = [
         url: `https://venmo.com/${HANDLE}`,
         amountUrl: (n) => `https://venmo.com/u/${HANDLE}?txn=charge&amount=${n}&note=Support+spwashi`,
     },
-    {
-        id: 'paypal',
-        label: 'PayPal',
-        handle: HANDLE,
-        sigil: 'P',
-        url: `https://paypal.me/${HANDLE}`,
-        amountUrl: (n) => `https://paypal.me/${HANDLE}/${n}`,
-    },
-    {
-        id: 'github',
-        label: 'GitHub Sponsors',
-        handle: HANDLE,
-        sigil: '♥',
-        url: `https://github.com/sponsors/${HANDLE}`,
-        amountUrl: null,
-    },
 ];
 
 // ── Suggested amounts ─────────────────────────────────────────────────────────
 // Displayed as quick-tap chips above the payment links.
 // Selecting one updates PayPal's link to pre-fill the amount.
 const SUGGESTED_AMOUNTS = [
-    { value: 5,  label: '$5',  note: 'coffee' },
-    { value: 15, label: '$15', note: 'session' },
-    { value: 50, label: '$50', note: 'day' },
+    { value: 12,  label: '$12',  note: 'reader' },
+    { value: 30,  label: '$30',  note: 'studio' },
+    { value: 50,  label: '$50',  note: 'research' },
+    { value: 150, label: '$150', note: 'week' },
 ];
 
 export { PAYMENT_METHODS, SUGGESTED_AMOUNTS };
@@ -98,7 +112,7 @@ function buildUrl(method, amount = null) {
 function buildAmountChips(body) {
     const strip = document.createElement('div');
     strip.className = 'payment-card__amounts';
-    strip.setAttribute('data-spw-region', 'amounts');
+    strip.setAttribute('data-spw-slot', 'amounts');
     strip.setAttribute('data-spw-region-flow', 'cluster');
     strip.setAttribute('aria-label', 'Suggested amounts');
 
@@ -221,13 +235,32 @@ function attachHoldBehavior(card) {
 }
 
 // ── Init ──────────────────────────────────────────────────────────────────────
-export function initPaymentCards(root = document) {
-    root.querySelectorAll('[data-payment-card]').forEach(card => {
-        const body = card.querySelector('[data-spw-region="body"]');
-        if (!body) return;
+function collectPaymentCardHosts(ctx, root) {
+    const host = resolveMountRoot(ctx, root);
+    const cards = [];
+    const seen = new Set();
+    const add = (card) => {
+        if (!card || seen.has(card)) return;
+        seen.add(card);
+        cards.push(card);
+    };
+    if (host?.nodeType === 1 && host.matches?.('[data-payment-card]')) {
+        add(host);
+        host.querySelectorAll?.('[data-payment-card]').forEach(add);
+        return cards;
+    }
+    const scope = resolveOwnerDocument(ctx, root) || host;
+    scope?.querySelectorAll?.('[data-payment-card]').forEach(add);
+    return cards;
+}
 
-        body.setAttribute('data-spw-region-flow', 'stack');
-        const render = (ids) => renderLinks(body, ids);
+export function initPaymentCards(ctx, root) {
+    collectPaymentCardHosts(ctx, root).forEach((card) => {
+        const cardBody = card.querySelector('[data-spw-slot="body"]');
+        if (!cardBody) return;
+
+        cardBody.setAttribute('data-spw-region-flow', 'stack');
+        const render = (ids) => renderLinks(cardBody, ids);
         render(getPaymentEnabled());
         attachHoldBehavior(card);
 
@@ -292,3 +325,27 @@ export function initPaymentSettings(container) {
 
     group.addEventListener('change', save);
 }
+
+export function unmountPaymentCards(container) {
+    if (container) {
+        container.innerHTML = '';
+    }
+}
+
+export { unmountPaymentCards as unmount };
+
+export const SPW_MODULE_EXPORT = Object.freeze({
+    id: 'payment-cards',
+    mount: (ctx, root) => {
+        if (root?.id === 'payment-settings-container') {
+            initPaymentSettings(root);
+            return () => unmountPaymentCards(root);
+        }
+        return initPaymentCards(ctx, root);
+    },
+    describes: 'payment-card[method|amount|enabled] support routing',
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'storage'],
+});
+
+export const spwModule = SPW_MODULE_EXPORT;

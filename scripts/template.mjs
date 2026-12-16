@@ -41,788 +41,102 @@
  * Zero deps. Shared by build.mjs and dev-server.mjs so dev matches prod.
  */
 
-import { promises as fs, readFileSync } from 'node:fs';
+import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
+import { applyScopedStylesheets } from './typed/css-scopes.mjs';
 import {
-  applyScopedStylesheets,
-  parseStylesheetMode,
-  renderStylesheetLinks,
-  resolveRouteStylesheets,
-} from './typed/css-scopes.mjs';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, '..');
-const PARTIALS_DIR = path.join(REPO_ROOT, '_partials');
-
-const SPW_PAGE_RE = /<spw-page\b([^>]*?)(?:\/>|>\s*<\/spw-page>)/i;
-const SPW_INCLUDE_RE = /<spw-include\b([^>]*?)(?:\/>|>\s*<\/spw-include>)/gi;
-const SPW_SITE_HEAD_RE = /<spw-site-head\b([^>]*?)(?:\/>|>\s*<\/spw-site-head>)/gi;
-const SPW_SITE_HEADER_RE = /<spw-site-header\b([^>]*?)(?:\/>|>\s*<\/spw-site-header>)/gi;
-const SPW_SITE_FOOTER_RE = /<spw-site-footer\b([^>]*?)(?:\/>|>\s*<\/spw-site-footer>)/gi;
-const ATTR_RE = /([a-zA-Z][a-zA-Z0-9_:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/g;
-const VAR_RE = /\{\{\s*([a-zA-Z][a-zA-Z0-9_-]*)\s*\}\}/g;
-const HTML_OPEN_RE = /<html\b([^>]*)>/i;
-const BODY_OPEN_RE = /<body\b([^>]*)>/i;
-const HEAD_CLOSE_RE = /<\/head>/i;
-const PAGE_JSON_LD_RE = /<script\b(?=[^>]*type=["']application\/ld\+json["'])(?=[^>]*data-spw-generated=["']page["'])[^>]*>([\s\S]*?)<\/script>/i;
-const MAX_INCLUDE_DEPTH = 8;
-
-const PRIMARY_NAV_ITEMS = Object.freeze([
-  { href: '/', label: 'Home', note: 'Route sorter, current context, and nearby entrances.' },
-  { href: '/about/', label: 'About', note: 'Read the method, the kernel, and the route model.' },
-  { href: '/design/', label: 'Design', note: 'Compare CSS, SVG, layout, and inspection surfaces.' },
-  { href: '/topics/', label: 'Topics', note: 'Browse the atlas across software, math, craft, and design.' },
-  { href: '/topics/software/', label: 'Software', note: 'spw-workbench, parsers, renderers, and language tools.' },
-  { href: '/topics/math/', label: 'Math', note: 'Intuition routes for invariants, collapse, and structure.' },
-  { href: '/blog/', label: 'Blog', note: 'Working threads, copy drafts, and public process.' },
-  { href: '/about/domains/lore.land/', label: 'lore.land', note: 'A public bridge from notes into ebooks, lore, and narrative surfaces.' },
-  { href: '/settings/', label: 'Settings', note: 'Tune browser-local reading modes and inspector presets.' },
-]);
-
-const DERIVED_META_FIELDS = [
-  { attr: 'data-spw-surface', metaName: 'spw:surface', propertyName: 'spwSurface' },
-  { attr: 'data-spw-features', metaName: 'spw:features', propertyName: 'spwFeatures' },
-  { attr: 'data-spw-route-family', metaName: 'spw:route-family', propertyName: 'spwRouteFamily' },
-  { attr: 'data-spw-context', metaName: 'spw:context', propertyName: 'spwContext' },
-  { attr: 'data-spw-wonder', metaName: 'spw:wonder', propertyName: 'spwWonder' },
-  { attr: 'data-spw-page-family', metaName: 'spw:page-family', propertyName: 'spwPageFamily' },
-  { attr: 'data-spw-page-modes', metaName: 'spw:page-modes', propertyName: 'spwPageModes' },
-  { attr: 'data-spw-page-role', metaName: 'spw:page-role', propertyName: 'spwPageRole' },
-  { attr: 'data-spw-page-seed', metaName: 'spw:page-seed', propertyName: 'spwPageSeed' },
-  { attr: 'data-spw-related-routes', metaName: 'spw:related-routes', propertyName: 'spwRelatedRoutes' },
-  { attr: 'data-spw-layout', metaName: 'spw:layout', propertyName: 'spwLayout' },
-];
-
-function cloneRegex(pattern) {
-  return new RegExp(pattern.source, pattern.flags);
-}
-
-function htmlEscape(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[c]));
-}
-
-function attrEscape(value) {
-  return htmlEscape(value);
-}
-
-function parseAttrs(attrString) {
-  const out = {};
-  const attrRe = cloneRegex(ATTR_RE);
-  let match;
-  while ((match = attrRe.exec(attrString)) !== null) {
-    const name = match[1];
-    const value = match[2] ?? match[3] ?? match[4] ?? '';
-    out[name] = value;
-  }
-  return out;
-}
-
-function extractPageVars(source) {
-  const match = source.match(SPW_PAGE_RE);
-  if (!match) return { vars: {}, rest: source };
-  const attrs = parseAttrs(match[1]);
-  const before = source.slice(0, match.index);
-  const after = source.slice(match.index + match[0].length);
-  const rest = (before + after).replace(/^\s*\n/, '');
-  return { vars: attrs, rest };
-}
-
-function resolvePartialPath(name) {
-  const normalized = name.endsWith('.html') ? name : `${name}.html`;
-  const abs = path.resolve(PARTIALS_DIR, normalized);
-  const partialsRoot = PARTIALS_DIR.endsWith(path.sep) ? PARTIALS_DIR : PARTIALS_DIR + path.sep;
-  if (!abs.startsWith(partialsRoot)) {
-    throw new Error(`[template] partial path escapes _partials/: ${name}`);
-  }
-  return abs;
-}
-
-async function expandIncludes(text, scopeVars, depth, seen, warnings) {
-  if (depth > MAX_INCLUDE_DEPTH) {
-    throw new Error(`[template] include depth exceeded ${MAX_INCLUDE_DEPTH} (cycle?)`);
-  }
-  const parts = [];
-  let lastIndex = 0;
-  const includeRe = cloneRegex(SPW_INCLUDE_RE);
-  let match;
-  while ((match = includeRe.exec(text)) !== null) {
-    parts.push(text.slice(lastIndex, match.index));
-    const rawAttrs = parseAttrs(match[1]);
-    const attrs = {};
-    for (const [k, v] of Object.entries(rawAttrs)) {
-      attrs[k] = interpolateValue(v, scopeVars, warnings);
-    }
-    const src = attrs.src;
-    if (!src) {
-      warnings.push(`<spw-include> without src attribute at offset ${match.index}`);
-      parts.push(match[0]);
-      lastIndex = match.index + match[0].length;
-      continue;
-    }
-    const partialPath = resolvePartialPath(src);
-    if (seen.has(partialPath)) {
-      throw new Error(`[template] include cycle at ${path.relative(REPO_ROOT, partialPath)}`);
-    }
-    let partial;
-    try {
-      partial = await fs.readFile(partialPath, 'utf8');
-    } catch (err) {
-      if (err.code === 'ENOENT') {
-        warnings.push(`missing partial: ${path.relative(REPO_ROOT, partialPath)}`);
-        parts.push(match[0]);
-        lastIndex = match.index + match[0].length;
-        continue;
-      }
-      throw err;
-    }
-    const nextSeen = new Set(seen);
-    nextSeen.add(partialPath);
-    const localVars = { ...scopeVars };
-    for (const [k, v] of Object.entries(attrs)) {
-      if (k === 'src') continue;
-      localVars[k] = v;
-    }
-    const expanded = await expandIncludes(partial, localVars, depth + 1, nextSeen, warnings);
-    const substituted = substituteVars(expanded, localVars, warnings);
-    parts.push(substituted);
-    lastIndex = match.index + match[0].length;
-  }
-  parts.push(text.slice(lastIndex));
-  return parts.join('');
-}
-
-async function loadSiteFooterTemplate() {
-  return fs.readFile(resolvePartialPath('site-footer'), 'utf8');
-}
-
-function substituteVars(text, vars, warnings) {
-  const unknown = new Set();
-  const out = text.replace(cloneRegex(VAR_RE), (_m, key) => {
-    if (Object.prototype.hasOwnProperty.call(vars, key)) {
-      return htmlEscape(vars[key]);
-    }
-    unknown.add(key);
-    return `{{${key}}}`;
-  });
-  for (const key of unknown) warnings.push(`unknown var: {{${key}}}`);
-  return out;
-}
-
-function interpolateValue(text, vars, warnings) {
-  const unknown = new Set();
-  const out = text.replace(cloneRegex(VAR_RE), (_m, key) => {
-    if (Object.prototype.hasOwnProperty.call(vars, key)) {
-      return String(vars[key] ?? '');
-    }
-    unknown.add(key);
-    return `{{${key}}}`;
-  });
-  for (const key of unknown) warnings.push(`unknown var in include attribute: {{${key}}}`);
-  return out;
-}
-
-function shouldProcess(text) {
-  return /<spw-page\b/i.test(text)
-    || /<spw-include\b/i.test(text)
-    || /<spw-site-head\b/i.test(text)
-    || /<spw-site-header\b/i.test(text)
-    || /<spw-site-footer\b/i.test(text);
-}
-
-function escapeJsonForScript(value) {
-  return JSON.stringify(value, null, 8).replace(/</g, '\\u003c');
-}
-
-function normalizeContent(value) {
-  return String(value ?? '').trim().replace(/\s+/g, ' ');
-}
-
-function firstValue(...values) {
-  for (const value of values) {
-    const normalized = normalizeContent(value);
-    if (normalized) return normalized;
-  }
-  return '';
-}
-
-function splitList(value = '') {
-  return String(value)
-    .split(/[|,]/)
-    .map((item) => normalizeContent(item))
-    .filter(Boolean);
-}
-
-function splitLines(value = '') {
-  return String(value)
-    .split('|')
-    .map((item) => normalizeContent(item))
-    .filter(Boolean);
-}
-
-function parseKeyedList(value = '') {
-  return splitLines(value)
-    .map((item) => {
-      const separatorIndex = item.indexOf(':');
-      if (separatorIndex < 0) return null;
-      const key = normalizeContent(item.slice(0, separatorIndex));
-      const content = normalizeContent(item.slice(separatorIndex + 1));
-      if (!key || !content) return null;
-      return { key, content };
-    })
-    .filter(Boolean);
-}
-
-function normalizeUrlPath(value = '') {
-  const normalized = normalizeContent(value);
-  if (!normalized) return '';
-
-  try {
-    return new URL(normalized, 'https://spwashi.com').pathname.replace(/\/+$/, '/') || '/';
-  } catch {
-    return normalized.replace(/\/+$/, '/') || '/';
-  }
-}
-
-function normalizeLocaleCode(value = '') {
-  return normalizeContent(value).replace(/_/g, '-');
-}
-
-function localeToOgLocale(value = '') {
-  const locale = normalizeLocaleCode(value);
-  if (!locale) return '';
-  if (locale.toLowerCase() === 'en') return 'en_US';
-  return locale.replace(/-/g, '_');
-}
-
-function mergeScopeVars(scopeVars, rawAttrs, warnings) {
-  const attrs = {};
-  for (const [k, v] of Object.entries(rawAttrs)) {
-    attrs[k] = interpolateValue(v, scopeVars, warnings);
-  }
-  return { ...scopeVars, ...attrs };
-}
-
-function renderExtraStyles(value = '') {
-  return splitList(value)
-    .map((href) => `    <link href="${attrEscape(href)}" rel="stylesheet" />`)
-    .join('\n');
-}
-
-function renderExtraScripts(value = '') {
-  return splitList(value)
-    .map((src) => `    <script src="${attrEscape(src)}" type="module"></script>`)
-    .join('\n');
-}
-
-function isOff(value = '') {
-  return /^(?:0|false|no|off)$/i.test(normalizeContent(value));
-}
-
-function renderPreconnectLinks(value = '') {
-  return splitList(value)
-    .map((href) => {
-      const needsCrossorigin = /\/\/fonts\.gstatic\.com(?:\/|$)/i.test(href);
-      const crossorigin = needsCrossorigin ? ' crossorigin' : '';
-      return `    <link href="${attrEscape(href)}" rel="preconnect"${crossorigin} />`;
-    })
-    .join('\n');
-}
-
-function renderModulePreloadLinks(value = '') {
-  return splitList(value)
-    .map((href) => `    <link href="${attrEscape(href)}" rel="modulepreload" />`)
-    .join('\n');
-}
-
-function renderAnalyticsScript(vars) {
-  const engine = firstValue(vars.analytics_engine, vars.analytics, vars.head_analytics, 'none').toLowerCase();
-  if (!engine || isOff(engine) || engine === 'none') return '';
-
-  const src = firstValue(vars.analytics_src, vars.analytics_script_src);
-  if (!src) return '';
-
-  const attrs = [
-    `src="${attrEscape(src)}"`,
-    'defer',
-    `data-spw-analytics-engine="${attrEscape(engine)}"`,
-  ];
-
-  const site = firstValue(vars.analytics_site, vars.analytics_domain);
-  if (site) attrs.push(`data-site="${attrEscape(site)}"`);
-
-  return `    <script ${attrs.join(' ')}></script>`;
-}
-
-const PREPAINT_SOURCE_PATH = path.join(REPO_ROOT, 'public/js/runtime/prepaint-state.js');
-
-// Read the zero-dep preflight IIFE once and inline it into the head. Inlining
-// (rather than <script src>) removes a render-blocking network round-trip for a
-// script that must execute before first paint — so the saved theme / font /
-// color-scheme apply during parse instead of flashing the defaults and reflowing
-// once the external script lands. The file stays the single source of truth.
-let prepaintInlineSourceCache = null;
-function readPrepaintInlineSource() {
-  if (prepaintInlineSourceCache === null) {
-    // Escape any literal `</script` so the inlined body can't close the tag early.
-    prepaintInlineSourceCache = readFileSync(PREPAINT_SOURCE_PATH, 'utf8')
-      .replace(/<\/script/gi, '<\\/script')
-      .trim();
-  }
-  return prepaintInlineSourceCache;
-}
-
-function renderSettingsPreflightScript() {
-  return `    <script data-spw-settings-preflight>\n${readPrepaintInlineSource()}\n    </script>`;
-}
-
-function injectSettingsPreflight(source) {
-  if (source.includes('data-spw-settings-preflight') || source.includes('/public/js/runtime/prepaint-state.js')) return source;
-  const script = renderSettingsPreflightScript();
-  const styleLinkPattern = /(\s*<link\b[^>]*\bhref=["']\/public\/css\/style\.css[^>]*>)/i;
-  if (styleLinkPattern.test(source)) {
-    return source.replace(styleLinkPattern, `\n${script}$1`);
-  }
-  if (HEAD_CLOSE_RE.test(source)) {
-    return source.replace(HEAD_CLOSE_RE, `${script}\n</head>`);
-  }
-  return source;
-}
-
-function renderAlternateLocaleLinks(vars) {
-  return parseKeyedList(vars.alternate_locales || vars.alternates || '')
-    .map(({ key, content }) => `    <link rel="alternate" hreflang="${attrEscape(normalizeLocaleCode(key))}" href="${attrEscape(content)}" />`)
-    .join('\n');
-}
-
-function renderPageJsonLd(vars) {
-  const title = firstValue(vars.title, vars.og_title, 'Spwashi');
-  const description = firstValue(vars.description, vars.og_description);
-  const canonical = firstValue(vars.canonical, 'https://spwashi.com/');
-  const about = splitList(firstValue(vars.jsonld_about, vars.about, vars.keywords));
-  const payload = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: title,
-    description,
-    url: canonical,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: 'Spwashi',
-      url: 'https://spwashi.com/',
-    },
-  };
-
-  if (about.length) payload.about = about;
-
-  return `    <script data-spw-generated="page" type="application/ld+json">\n${escapeJsonForScript(payload).split('\n').map((line) => `        ${line}`).join('\n')}\n    </script>`;
-}
-
-function renderBreadcrumbJsonLd(vars) {
-  const label = firstValue(vars.breadcrumb_label, vars.nav_current, vars.header_current, vars.title);
-  const canonical = firstValue(vars.canonical);
-  if (!label || !canonical) return '';
-
-  const payload = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://spwashi.com/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: label.replace(/^Spwashi\s*[•-]\s*/i, ''),
-        item: canonical,
-      },
-    ],
-  };
-
-  return `    <script data-spw-generated="breadcrumbs" type="application/ld+json">\n${escapeJsonForScript(payload).split('\n').map((line) => `        ${line}`).join('\n')}\n    </script>`;
-}
-
-function renderSiteHead(vars) {
-  const title = firstValue(vars.title, vars.og_title, 'Spwashi');
-  const description = firstValue(vars.description, vars.og_description, 'Spwashi builds software and makes art.');
-  const canonical = firstValue(vars.canonical, 'https://spwashi.com/');
-  const ogTitle = firstValue(vars.og_title, title);
-  const ogDescription = firstValue(vars.og_description, description);
-  const ogImage = firstValue(vars.og_image, 'https://spwashi.com/public/images/assets/illustrations/home-og-card.jpg');
-  const ogImageAlt = firstValue(vars.og_image_alt, `${title} illustrated metadata card on Spwashi.`);
-  const keywords = firstValue(vars.keywords);
-  const locale = normalizeLocaleCode(firstValue(vars.locale, vars.lang, 'en'));
-  const sourceLocale = normalizeLocaleCode(firstValue(vars.source_locale, vars.source_lang, locale));
-  const alternateLocaleLinks = renderAlternateLocaleLinks(vars);
-  const preconnectLinks = renderPreconnectLinks(firstValue(vars.preconnect, vars.head_preconnect));
-  const modulePreloadLinks = renderModulePreloadLinks(firstValue(vars.modulepreloads, vars.module_preloads, vars.head_modulepreloads));
-  const extraStyles = renderExtraStyles(vars.extra_styles);
-  const extraScripts = renderExtraScripts(vars.extra_scripts);
-  const pageJsonLd = renderPageJsonLd(vars);
-  const breadcrumbs = renderBreadcrumbJsonLd(vars);
-  const analyticsScript = renderAnalyticsScript(vars);
-  const includePrepaint = !isOff(firstValue(vars.prepaint, vars.head_prepaint));
-  const includeSiteScript = !isOff(firstValue(vars.site_script, vars.head_site_script));
-  const stylesheetMode = parseStylesheetMode(firstValue(vars.stylesheet_mode, vars.site_stylesheet_mode, 'full'));
-  const stylesheetHref = firstValue(vars.stylesheet, vars.site_stylesheet, '/public/css/style.css');
-  const siteScriptSrc = firstValue(vars.site_script_src, vars.site_runtime, '/public/js/site.js');
-  const scopedStylesheets = stylesheetMode === 'scoped'
-    ? resolveRouteStylesheets({
-      surface: firstValue(vars.surface, vars.spw_surface),
-      // data-spw-features is space-separated (same as helpers.splitList / body attrs).
-      features: normalizeContent(firstValue(vars.features, vars.spw_features))
-        .split(/\s+/)
-        .filter(Boolean),
-      extraStyles: splitList(vars.extra_styles),
-      mode: 'scoped',
-    })
-    : null;
-
-  return [
-    `    <title>${htmlEscape(title)}</title>`,
-    '    <meta charset="utf-8" />',
-    '    <meta content="width=device-width, initial-scale=1" name="viewport" />',
-    '    <meta content="#1a9999" name="theme-color" />',
-    '    <meta content="yes" name="apple-mobile-web-app-capable" />',
-    '    <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style" />',
-    '    <meta content="Spwashi" name="apple-mobile-web-app-title" />',
-    `    <meta name="description" content="${attrEscape(description)}" />`,
-    `    <meta name="spw:locale" content="${attrEscape(locale)}" />`,
-    `    <meta name="spw:source-locale" content="${attrEscape(sourceLocale)}" />`,
-    '',
-    preconnectLinks,
-    modulePreloadLinks,
-    '',
-    '    <link href="/favicon.ico" rel="icon" type="image/x-icon" sizes="any" />',
-    '    <link href="/public/images/apple-touch-icon.png" rel="apple-touch-icon" />',
-    '    <link href="/manifest.webmanifest" rel="manifest" />',
-    includePrepaint ? renderSettingsPreflightScript() : '',
-    scopedStylesheets
-      ? renderStylesheetLinks(scopedStylesheets, '    ')
-      : `    <link href="${attrEscape(stylesheetHref)}" rel="stylesheet" />`,
-    extraStyles,
-    '',
-    analyticsScript,
-    includeSiteScript ? `    <script src="${attrEscape(siteScriptSrc)}" type="module"></script>` : '',
-    extraScripts,
-    '',
-    `    <link href="${attrEscape(canonical)}" rel="canonical" />`,
-    alternateLocaleLinks,
-    '',
-    '    <meta content="website" property="og:type" />',
-    '    <meta content="Spwashi" property="og:site_name" />',
-    `    <meta content="${attrEscape(ogTitle)}" property="og:title" />`,
-    `    <meta content="${attrEscape(ogDescription)}" property="og:description" />`,
-    `    <meta content="${attrEscape(canonical)}" property="og:url" />`,
-    `    <meta content="${attrEscape(localeToOgLocale(locale))}" property="og:locale" />`,
-    `    <meta content="${attrEscape(ogImage)}" property="og:image" />`,
-    `    <meta content="${attrEscape(ogImageAlt)}" property="og:image:alt" />`,
-    '    <meta content="1200" property="og:image:width" />',
-    '    <meta content="630" property="og:image:height" />',
-    '',
-    '    <meta content="summary_large_image" name="twitter:card" />',
-    `    <meta content="${attrEscape(ogTitle)}" name="twitter:title" />`,
-    `    <meta content="${attrEscape(ogDescription)}" name="twitter:description" />`,
-    `    <meta content="${attrEscape(ogImage)}" name="twitter:image" />`,
-    `    <meta content="${attrEscape(ogImageAlt)}" name="twitter:image:alt" />`,
-    keywords ? `    <meta name="keywords" content="${attrEscape(keywords)}" />` : '',
-    '',
-    pageJsonLd,
-    breadcrumbs,
-  ].filter((line) => line !== '').join('\n');
-}
-
-function renderSiteHeader(vars) {
-  const current = firstValue(vars.current, vars.header_current, vars.nav_current, vars.breadcrumb_label);
-  const currentHref = normalizeUrlPath(firstValue(vars.current_href, vars.header_current_href, vars.canonical));
-  const indicator = firstValue(vars.indicator, vars.header_indicator, current).toLowerCase();
-  const annotation = firstValue(vars.annotation, vars.header_annotation, vars.guide, vars.header_guide);
-  const configuredNavItems = parseKeyedList(firstValue(vars.nav_items, vars.header_nav, vars.primary_nav));
-  const navSource = configuredNavItems.length
-    ? configuredNavItems.map(({ key, content }) => ({ label: key, href: content }))
-    : PRIMARY_NAV_ITEMS;
-  const relatedRoutes = firstValue(vars.related_routes, vars.spw_related_routes);
-  const seed = firstValue(vars.seed, vars.header_seed);
-  const contextRelevance = firstValue(vars.context_relevance, vars.header_context_relevance);
-  const currentLabel = current.toLowerCase();
-  const attrs = [
-    'class="site-header"',
-    'role="banner"',
-    'data-spw-kind="shell"',
-    'data-spw-role="routing"',
-    'data-spw-category-family="portal"',
-    'data-spw-template="site-header"',
-    'data-spw-shell-microinteraction="pointer-field"',
-    seed ? `data-spw-seed="${attrEscape(seed)}"` : '',
-    relatedRoutes ? `data-spw-related-routes="${attrEscape(relatedRoutes)}"` : '',
-    contextRelevance ? `data-spw-context-relevance="${attrEscape(contextRelevance)}"` : '',
-    annotation ? `data-spw-header-annotation="${attrEscape(annotation)}"` : '',
-  ].filter(Boolean).join(' ');
-  const navItems = navSource.map((item) => {
-    const hrefPath = normalizeUrlPath(item.href);
-    const routeInfo = PRIMARY_NAV_ITEMS.find((route) => (
-      normalizeUrlPath(route.href) === hrefPath
-      || route.label.toLowerCase() === String(item.label || '').toLowerCase()
-    ));
-    const isCurrent = item.label.toLowerCase() === currentLabel || (currentHref && hrefPath === currentHref);
-    const aria = isCurrent ? ' aria-current="page"' : '';
-    const note = firstValue(item.note, routeInfo?.note);
-    const noteAttrs = note
-      ? ` title="${attrEscape(note)}" data-spw-route-note="${attrEscape(note)}" aria-label="${attrEscape(`${item.label}${isCurrent ? ', current page' : ''}. ${note}`)}"`
-      : '';
-    return `            <li><a${aria}${noteAttrs} href="${attrEscape(item.href)}">${htmlEscape(item.label)}</a></li>`;
-  }).join('\n');
-
-  return `<header ${attrs}>\n`
-    + '    <div class="header-brand">\n'
-    + '        <a aria-label="Spwashi home" class="header-sigil" href="/" data-spw-operator="frame" data-spw-sigil="#&gt;spwashi" data-spw-semantic-expression="identity[brand]{route.home}">#&gt;spwashi</a>\n'
-    + (annotation
-      ? `        <button type="button" class="header-annotation" data-spw-annotation-handle data-spw-annotation-kind="${attrEscape(annotation)}" aria-label="Inspect ${attrEscape(annotation)} annotation">${htmlEscape(annotation)}</button>\n`
-      : '')
-    + '    </div>\n\n'
-    + '    <nav aria-label="Primary">\n'
-    + '        <ul>\n'
-    + `${navItems}\n`
-    + '        </ul>\n'
-    + '    </nav>\n\n'
-    + '    <div class="spw-header-actions" data-spw-feature="shell-primary-actions" data-spw-semantic-expression="shell[actions]{attention.cauldron.tune}">\n'
-    + '        <a class="spw-header-action spw-header-action--cauldron" href="/play/#media-cauldron" data-spw-operator="action" data-spw-shell-action="open-media-cauldron" aria-label="Open the Media Cauldron">Cauldron</a>\n'
-    + '        <button type="button" class="spw-attention-posture-pill" data-spw-shell-action="preview-attention-posture" data-spw-attention-posture="self-local-global" aria-label="Preview attention posture">\n'
-    + '            <span class="spw-attention-posture-pill__kicker">Attention posture</span>\n'
-    + '            <span class="spw-attention-posture-pill__value" data-spw-attention-posture-label>self / local / global</span>\n'
-    + '        </button>\n'
-    + '    </div>\n\n'
-    + '    <span aria-hidden="true" class="header-op-indicator" data-header-op-slot>\n'
-    + `        <span class="header-op-indicator__token">${htmlEscape(indicator)}</span>\n`
-    + '    </span>\n'
-    + '    <div class="spw-header-trace" data-spw-template-slot="header-trace"></div>\n'
-    + '</header>';
-}
-
-function bodyScopeVarsFromDocument(text) {
-  const bodyMatch = text.match(/<body\b([^>]*)>/i);
-  if (!bodyMatch?.[1]) return {};
-  const attrs = parseAttrs(bodyMatch[1]);
-  const surface = normalizeContent(attrs['data-spw-surface']);
-  const features = normalizeContent(attrs['data-spw-features']);
-  const stylesheetMode = normalizeContent(attrs['data-spw-stylesheet-mode']);
-  const extraStyles = normalizeContent(attrs['data-spw-extra-styles']);
-  const vars = {};
-  if (surface) {
-    vars.surface = surface;
-    vars.spw_surface = surface;
-  }
-  if (features) {
-    vars.features = features;
-    vars.spw_features = features;
-  }
-  if (stylesheetMode) {
-    vars.stylesheet_mode = stylesheetMode;
-    vars.site_stylesheet_mode = stylesheetMode;
-  }
-  if (extraStyles) vars.extra_styles = extraStyles;
-  return vars;
-}
-
-async function expandSiteDirectives(text, scopeVars, warnings) {
-  const bodyScope = bodyScopeVarsFromDocument(text);
-  let output = text.replace(cloneRegex(SPW_SITE_HEAD_RE), (_match, attrString) => {
-    // Body data-spw-stylesheet-mode/surface/features drive scoped CSS for spw-site-head pages.
-    const vars = mergeScopeVars(
-      mergeScopeVars(bodyScope, scopeVars, warnings),
-      parseAttrs(attrString),
-      warnings,
-    );
-    return renderSiteHead(vars);
-  });
-
-  output = output.replace(cloneRegex(SPW_SITE_HEADER_RE), (_match, attrString) => {
-    const vars = mergeScopeVars(scopeVars, parseAttrs(attrString), warnings);
-    return renderSiteHeader(vars);
-  });
-
-  if (/<spw-site-footer\b/i.test(output)) {
-    const footerTemplate = await loadSiteFooterTemplate();
-    output = output.replace(cloneRegex(SPW_SITE_FOOTER_RE), (_match, attrString) => {
-      const vars = mergeScopeVars(scopeVars, parseAttrs(attrString), warnings);
-      return substituteVars(footerTemplate, vars, warnings);
-    });
-  }
-
-  return output;
-}
-
-function mergeHtmlAttributes(existingAttrs, nextAttrs) {
-  const attrs = { ...parseAttrs(existingAttrs) };
-  for (const [key, value] of Object.entries(nextAttrs)) {
-    const normalized = normalizeContent(value);
-    if (!normalized) continue;
-    attrs[key] = normalized;
-  }
-
-  return Object.entries(attrs)
-    .map(([key, value]) => ` ${key}="${attrEscape(value)}"`)
-    .join('');
-}
-
-function applyPageDocumentAttributes(source, vars) {
-  if (!/<html\b/i.test(source)) return source;
-
-  const lang = normalizeLocaleCode(firstValue(vars.lang, vars.locale));
-  const dir = firstValue(vars.dir, vars.text_direction);
-  if (!lang && !dir) return source;
-
-  return source.replace(HTML_OPEN_RE, (_match, attrs) => `<html${mergeHtmlAttributes(attrs || '', { lang, dir })}>`);
-}
-
-function parseDocumentSemanticMeta(source) {
-  const htmlMatch = source.match(HTML_OPEN_RE);
-  const bodyMatch = source.match(BODY_OPEN_RE);
-  if (!bodyMatch) return [];
-
-  const htmlAttrs = htmlMatch ? parseAttrs(htmlMatch[1]) : {};
-  const bodyAttrs = parseAttrs(bodyMatch[1]);
-  const entries = [];
-
-  for (const field of DERIVED_META_FIELDS) {
-    const rawValue = bodyAttrs[field.attr];
-    const value = normalizeContent(rawValue);
-    if (!value) continue;
-    entries.push({
-      metaName: field.metaName,
-      propertyName: field.propertyName,
-      value,
-    });
-  }
-
-  const sourceLocale = normalizeLocaleCode(bodyAttrs['data-spw-source-locale'] || htmlAttrs['data-spw-source-locale']);
-  if (sourceLocale) {
-    entries.push({
-      metaName: 'spw:source-locale',
-      propertyName: 'spwSourceLocale',
-      value: sourceLocale,
-    });
-  }
-
-  const lang = normalizeLocaleCode(htmlAttrs.lang);
-  if (lang) {
-    entries.push({
-      property: 'og:locale',
-      value: localeToOgLocale(lang),
-    });
-    entries.push({
-      metaName: 'spw:locale',
-      propertyName: 'spwLocale',
-      value: lang,
-    });
-  }
-
-  return entries;
-}
-
-function hasMetaTag(headHtml, { metaName, property }) {
-  if (metaName) {
-    const pattern = new RegExp(`<meta\\b[^>]*\\bname=["']${metaName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i');
-    return pattern.test(headHtml);
-  }
-  if (property) {
-    const pattern = new RegExp(`<meta\\b[^>]*\\bproperty=["']${property.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i');
-    return pattern.test(headHtml);
-  }
-  return false;
-}
-
-function injectDerivedMetaTags(source, entries) {
-  if (!entries.length || !HEAD_CLOSE_RE.test(source)) return source;
-
-  const headCloseMatch = source.match(HEAD_CLOSE_RE);
-  if (!headCloseMatch || headCloseMatch.index == null) return source;
-
-  const headSegment = source.slice(0, headCloseMatch.index);
-  const derivedTags = entries
-    .filter((entry) => !hasMetaTag(headSegment, entry))
-    .map((entry) => {
-      if (entry.property) {
-        return `    <meta property="${entry.property}" content="${htmlEscape(entry.value)}"/>`;
-      }
-      return `    <meta name="${entry.metaName}" content="${htmlEscape(entry.value)}"/>`;
-    });
-
-  if (!derivedTags.length) return source;
-
-  return source.replace(HEAD_CLOSE_RE, `${derivedTags.join('\n')}\n</head>`);
-}
-
-function enrichPageJsonLd(source, entries, warnings) {
-  if (!entries.length) return source;
-
-  return source.replace(PAGE_JSON_LD_RE, (fullMatch, jsonSource) => {
-    let parsed;
-    try {
-      parsed = JSON.parse(jsonSource.trim());
-    } catch (error) {
-      warnings.push(`unable to parse page json-ld for metadata enrichment: ${error.message}`);
-      return fullMatch;
-    }
-
-    const additionalProperty = Array.isArray(parsed.additionalProperty) ? [...parsed.additionalProperty] : [];
-    const knownNames = new Set(
-      additionalProperty
-        .map((item) => (item && typeof item.name === 'string' ? item.name : null))
-        .filter(Boolean),
-    );
-
-    let changed = false;
-    for (const entry of entries) {
-      if (!entry.propertyName || knownNames.has(entry.propertyName)) continue;
-      additionalProperty.push({
-        '@type': 'PropertyValue',
-        name: entry.propertyName,
-        value: entry.value,
-      });
-      knownNames.add(entry.propertyName);
-      changed = true;
-    }
-
-    if (!changed) return fullMatch;
-
-    parsed.additionalProperty = additionalProperty;
-    return fullMatch.replace(jsonSource, `\n${escapeJsonForScript(parsed)}\n`);
-  });
-}
-
-function enhanceHtmlMetadata(source, warnings) {
-  if (!/<html\b/i.test(source) || !/<head\b/i.test(source) || !/<body\b/i.test(source)) {
-    return source;
-  }
-
-  const entries = parseDocumentSemanticMeta(source);
-  if (!entries.length) return source;
-
-  let output = injectDerivedMetaTags(source, entries);
-  output = enrichPageJsonLd(output, entries, warnings);
-  return output;
-}
+  PAGE_FAMILY_PERSONALITY,
+  PAGE_VAR_BODY_ATTRS,
+  PARTIALS_DIR,
+  REPO_ROOT,
+  SPW_INCLUDE_RE,
+  SPW_PAGE_RE,
+  SPW_SITE_FOOTER_RE,
+  SPW_SITE_HEAD_RE,
+  SPW_SITE_HEADER_RE,
+  VAR_RE,
+} from './lib/template/constants.mjs';
+import {
+  clearTemplatePartialCache,
+  expandIncludes,
+  extractPageVars,
+  getTemplateStats,
+  resetTemplateStats,
+  shouldProcess,
+  substituteVars,
+  templateStats,
+} from './lib/template/partials.mjs';
+import {
+  firstValue,
+  injectPwaManifestLink,
+  injectSettingsPreflight,
+  isOff,
+  normalizePageFamily,
+  normalizeRelatedRoutes,
+  normalizeTokenList,
+  normalizeUrlPath,
+} from './lib/template/shell.mjs';
+import {
+  applyPageDocumentAttributes,
+  enhanceHtmlMetadata,
+  expandSiteDirectives,
+  listPageFamilyPersonalities,
+  resolvePageFamilyPersonality,
+} from './lib/template/metadata.mjs';
+
+export {
+  PAGE_FAMILY_PERSONALITY,
+  clearTemplatePartialCache,
+  getTemplateStats,
+  listPageFamilyPersonalities,
+  resetTemplateStats,
+  resolvePageFamilyPersonality,
+};
 
 /**
  * Render a template source string to HTML.
- * Returns `{ output, vars, warnings }`. If the source is not a template,
- * `output === source` unchanged.
+ * Returns `{ output, vars, warnings, ms }`. If the source is not a template,
+ * `output === source` unchanged (still may inject scoped CSS / PWA / preflight).
  */
 export async function renderTemplate(source, { sourceLabel = '<string>' } = {}) {
+  const started = performance.now();
   const warnings = [];
   if (!shouldProcess(source)) {
-    const output = enhanceHtmlMetadata(applyScopedStylesheets(injectSettingsPreflight(source)), warnings);
-    return { output, vars: {}, warnings };
+    templateStats.passthrough += 1;
+    const output = enhanceHtmlMetadata(
+      injectPwaManifestLink(applyScopedStylesheets(injectSettingsPreflight(source))),
+      warnings,
+    );
+    const ms = Math.round(performance.now() - started);
+    templateStats.renderMs += ms;
+    return { output, vars: {}, warnings, ms };
   }
-  const { vars, rest } = extractPageVars(source);
+  templateStats.renders += 1;
+  const { vars: rawVars, rest } = extractPageVars(source);
+  // Normalize common spw-page vars once so head/header/body share the same tokens
+  const vars = { ...rawVars };
+  if (vars.page_family) vars.page_family = normalizePageFamily(vars.page_family);
+  if (vars.features || vars.spw_features) {
+    const features = normalizeTokenList(firstValue(vars.features, vars.spw_features));
+    vars.features = features;
+    vars.spw_features = features;
+  }
+  if (vars.wonder) vars.wonder = normalizeTokenList(vars.wonder);
+  if (vars.route_family) vars.route_family = normalizeTokenList(vars.route_family);
+  if (vars.page_modes) vars.page_modes = normalizeTokenList(vars.page_modes);
+  if (vars.related_routes) vars.related_routes = normalizeRelatedRoutes(vars.related_routes);
+  if (vars.canonical) {
+    try {
+      const url = new URL(vars.canonical, 'https://spwashi.com');
+      if (url.pathname && !url.pathname.endsWith('/')) {
+        url.pathname = `${url.pathname}/`;
+      }
+      vars.canonical = url.href;
+    } catch {
+      // leave canonical as authored
+    }
+  }
   const expanded = await expandIncludes(rest, vars, 0, new Set(), warnings);
   const withSiteDirectives = await expandSiteDirectives(expanded, vars, warnings);
   const withPageAttrs = applyPageDocumentAttributes(withSiteDirectives, vars);
@@ -830,13 +144,18 @@ export async function renderTemplate(source, { sourceLabel = '<string>' } = {}) 
   const withPreflight = isOff(firstValue(vars.prepaint, vars.head_prepaint))
     ? substituted
     : injectSettingsPreflight(substituted);
-  const output = enhanceHtmlMetadata(applyScopedStylesheets(withPreflight), warnings);
+  const output = enhanceHtmlMetadata(
+    injectPwaManifestLink(applyScopedStylesheets(withPreflight)),
+    warnings,
+  );
   if (warnings.length) {
     for (const w of warnings) {
       console.warn(`[template] ${sourceLabel}: ${w}`);
     }
   }
-  return { output, vars, warnings };
+  const ms = Math.round(performance.now() - started);
+  templateStats.renderMs += ms;
+  return { output, vars, warnings, ms };
 }
 
 export async function renderTemplateFile(absPath) {
@@ -852,4 +171,10 @@ export const TEMPLATE_INTERNALS = {
   SPW_SITE_HEADER_RE,
   SPW_SITE_FOOTER_RE,
   VAR_RE,
+  PAGE_FAMILY_PERSONALITY,
+  PAGE_VAR_BODY_ATTRS,
+  normalizeTokenList,
+  normalizeRelatedRoutes,
+  normalizePageFamily,
+  normalizeUrlPath,
 };

@@ -7,15 +7,16 @@
 #>module_export_standalone_audit_2026_07
 #:audit #!runtime #!javascript
 #:operation #!audit
+#:fixity #!tending
 #:layer #!editor_inspectability
 
 @runtime_medium_ecology: ~"../conventions/runtime-medium-ecology.spw"
 @module_export_contract: ~"../conventions/module-export-contract.spw"
 @runtime_module_medium: ~"../surfaces/runtime-module-medium.spw"
-@module_updates_contract: ~"../../public/js/runtime/module-updates-contract.js"
+@module_updates_contract: ~"../../public/js/runtime/catalog/updates-contract.js"
 @compose_entry: ~"../../public/js/compose.js"
-@module_catalog: ~"../../public/js/runtime/module-catalog.js"
-@plan: ~"../../.agents/plans/module-export-uniformity/PLAN.md"
+@module_catalog: ~"../../public/js/runtime/catalog/index.js"
+@plan: ~"../../.agents/plans/archive/module-export-uniformity/PLAN.md"
 @naming_grammar_js_types_audit: ~"./naming-grammar-js-types-2026-07/index.spw"
 
 audit_run: .{
@@ -45,8 +46,8 @@ audit_run: .{
       `kernel/runtime-environment.js`
       `kernel/settings-query-parity.js`
       `modules/profile/builder.js`
-      `runtime/behavior-scopes.js`
-      `runtime/interaction-vocabulary.js`
+      `runtime/orchestration/behavior-scopes.js`
+      `runtime/interaction/vocabulary.js`
       `semantic/pretext-utils.js`
       `semantic/semantic-utils.js`
       `typed/json-feeds.js`
@@ -72,7 +73,7 @@ audit_run: .{
     files = #[
       `modules/math/diagrams.js`
       `modules/tools/budgeting.js`
-      `runtime/prepaint-state.js`
+      `runtime/arrival/prepaint-state.js`
     ][reg=set]
   }[reg=facet]
 }
@@ -86,11 +87,11 @@ audit_run: .{
 
   spw_module_files: #[
     `interface/state-inspector.js`
-    `runtime/interactive-medium.js`
-    `runtime/page-anatomy.js`
-    `runtime/scene-interaction.js`
-    `runtime/spw-key-events.js`
-    `runtime/topical-payload.js`
+    `runtime/shell/interactive-medium.js`
+    `runtime/page/page-anatomy.js`
+    `runtime/interaction/scene-interaction.js`
+    `runtime/interaction/spw-key-events.js`
+    `runtime/expression/topical-payload.js`
   ][reg=set]
 
   mount_resolver_today: `shared.js accepts module.spwModule.mount; module-catalog mount callbacks call init* directly — dual path`
@@ -106,12 +107,12 @@ audit_run: .{
 ^"orchestrator_watch"{
   note = `Largest browser modules: poor standalone decomposition candidates; growth should flow through guild splits and export contract first.`
   files: #[
-    .{ path = `runtime/shell-disclosure.js`, lines = 2283 }[reg=facet]
-    .{ path = `runtime/experiential.js`, lines = 2184 }[reg=facet]
+    .{ path = `runtime/shell/shell-disclosure.js`, lines = 2283 }[reg=facet]
+    .{ path = `runtime/experiential/experiential.js`, lines = 2184 }[reg=facet]
     .{ path = `kernel/shared.js`, lines = 1991 }[reg=facet]
     .{ path = `interface/haptics.js`, lines = 1168 }[reg=facet]
     .{ path = `interface/state-inspector.js`, lines = 1104 }[reg=facet]
-    .{ path = `runtime/page-anatomy.js`, lines = 1139 }[reg=facet]
+    .{ path = `runtime/page/page-anatomy.js`, lines = 1139 }[reg=facet]
   ][reg=set]
 }
 

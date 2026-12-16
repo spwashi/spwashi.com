@@ -4,27 +4,143 @@
 # Status reflects what currently exists, not what is planned.
 
 #>spw_site_domains
-#:registry #!domains
+#:registry #!domains #!identity
+#:operation #!contract
+#:fixity #!stable
 #:layer #!pragmatics
 
 @surfaces: ~"./surfaces.spw"
 @site_semantics: ~"./conventions/site-semantics.spw"
+@language_utilization: ~"./language/feature-utilization.spw"
+@operator_semantics: ~"./conventions/operator-semantics.spw"
+@measurement: ~"./conventions/measurement-contract.spw"
 @canon: ~"./_workbench/.spw/index.spw"
 @naming: ~"./_workbench/.spw/conventions/naming.spw"
 @selection: ~"./_workbench/.spw/conventions/selection.spw"
 @surface_registry: ~"./_workbench/.spw/surfaces/index.spw"
+# Workbench no longer binds surfaces to domain identity; archetypes name
+# function/cadence/evidence without predicting deployment form.
+@surface_archetypes: ~"./_workbench/.spw/surfaces/surface-archetypes.spw"
 @valence_architecture: ~"./_workbench/docs/theory/spw/valence-architecture.spw"
+@pnc_precipitate: ~"./caches/post-nut-clarity-2026-09.spw"
+@host_frame_2026_09: ~"./caches/host-frame-2026-09.spw"
+
+operation = "contract"
+fixity = "stable"
+
+boundary: .{
+  owns = `This file owns *deployment identity* — hostnames, hosting paths, valence for public land-cluster pages.`
+  does_not_own = `Interaction qualities (orienting_hub, installable_book, analytic_engine, …) live in @surface_archetypes.`
+  rule = `When adding a domain, name its identity here and optionally cite one archetype; never invent a parallel domains surface under _workbench.`
+}[reg=facet]
+
+^"operator_lens"{
+  #>identity {
+    on = `active_surfaces keys (hostnames)`
+    role = `Name each domain so it can be found by resonance — identity before quality.`
+  }
+  *value {
+    on = `valence fields`
+    role = `Valence is material worth of the land cluster (+1/−1/0/@/~), not decoration.`
+  }
+  @perspective {
+    on = `archetype citations`
+    role = `Archetype is a viewpoint on interaction quality, not a second hostname registry.`
+  }
+  <concept> {
+    on = `boundary.owns vs does_not_own`
+    role = `Keep identity and archetype as distinct conceptual conduits.`
+  }
+}[reg=facet]
+
+expression = domains[identity]{host.valence.archetype}<publish>
+
+^"owner_claim"{
+  claim #domains-identity-001 {
+    layer = "semantic"
+    hypothesis = `Domain identity (hostname + valence + host path) stays site-owned; workbench surface-archetypes supply optional interaction quality without binding deployment form.`
+    expression = identity[domain]{archetype.optional}<boundary>
+    *evidence = `active_surfaces list hostnames; archetype fields cite orienting_hub / installable_book / … keys from surface-archetypes.spw`
+    probe_ref = `rg 'archetype =' .spw/domains.spw && test -f .spw/_workbench/.spw/surfaces/surface-archetypes.spw && rg 'orienting_hub|installable_book|exploratory_biome' .spw/_workbench/.spw/surfaces/surface-archetypes.spw`
+    falsification = `A domain invents an archetype string missing from surface-archetypes, or a workbench file re-lists hostnames as canon domains.`
+    status = "active"
+  }
+}[reg=facet]
+
+validation: #[
+  `rg 'claim #domains-identity-001|expression = domains' .spw/domains.spw`,
+  `test -f .spw/_workbench/.spw/surfaces/surface-archetypes.spw`,
+  `rg 'boon\\.land|lore\\.land' .spw/domains.spw`,
+][reg=set]
 
 active_surfaces: .{
- `boon.land` = .{ status = `active-skeleton`, role = realm, valence = `+1 arrival/benefit`, hosted = `about/domains/boon.land/` }[reg=facet]
- `bane.land` = .{ status = `active-skeleton`, role = realm, valence = `-1 departure/cost`, hosted = `about/domains/bane.land/` }[reg=facet]
- `bone.land` = .{ status = `active-skeleton`, role = realm, valence = `0 structure/carrier`, hosted = `about/domains/bone.land/` }[reg=facet]
- `bonk.land` = .{ status = `active-skeleton`, role = realm, valence = `@ collision/event`, hosted = `about/domains/bonk.land/` }[reg=facet]
- `honk.land` = .{ status = `active-skeleton`, role = realm, valence = `~ signal/relay`, hosted = `about/domains/honk.land/` }[reg=facet]
- `factshift.com` = .{ status = linked, role = engine, note = `physics engine for narrative under transformation` }[reg=facet]
- `lore.land` = .{ status = linked, role = book, note = `installable-book PWA; home terrain for Boof` }[reg=facet]
- `rskrules.com` = .{ status = linked, role = secondary, note = `secondary domain` }[reg=facet]
- `tealstripesvibes.com` = .{ status = linked, role = secondary }[reg=facet]
+ `boon.land` = .{ status = `active-skeleton`, role = realm, valence = `+1 arrival/benefit`, hosted = `about/domains/boon.land/`, archetype = `exploratory_biome` }[reg=facet]
+ `bane.land` = .{ status = `active-skeleton`, role = realm, valence = `-1 departure/cost`, hosted = `about/domains/bane.land/`, archetype = `exploratory_biome` }[reg=facet]
+ `bone.land` = .{ status = `active-skeleton`, role = realm, valence = `0 structure/carrier`, hosted = `about/domains/bone.land/`, archetype = `exploratory_biome` }[reg=facet]
+ `factshift.com` = .{ status = linked, role = engine, note = `The prototype: a physics engine for narrative under transformation, settled October 2024. The examination lives at factshift.center.`, hosted = `about/domains/factshift.com/`, archetype = `analytic_engine` }[reg=facet]
+ `factshift.center` = .{
+   status = linked
+   role = examination
+   note = `Extends the factshift.com prototype by asking which concepts a particular set of physics can represent. Hesitance to engage with AI is understood and, for the engineer, not minded. Agentic development is how the examination adds cohesion and performance.`
+   hosted = `about/domains/factshift.center/`
+   href = `https://factshift.center`
+   worker = `workers/factshift-center/`
+   model = ~"./surfaces/factshift-center.spw"
+   archetype = `analytic_engine`
+ }[reg=facet]
+ `texture.website` = .{
+   status = linked
+   role = studio
+   note = `A studio for material prompts, live 2026-11-11: path words as materials, marks as relations, ladders of words, pivots that each teach a sourced Midjourney technique, three views, and a seamless tile per material an image model can fetch. Files only, no script.`
+   hosted = `about/domains/texture.website/`
+   href = `https://texture.website`
+   worker = `workers/texture-website/`
+   model = ~"./caches/texture-website-redesign-2026-11.spw"
+   archetype = `analytic_engine`
+ }[reg=facet]
+ `spw.quest` = .{
+   status = linked
+   role = guide
+   note = `A paced path into Spw: the sigils a mark at a time, thirty-eight example files across seven groups (Bench, Study, Board, Stage, Trial, Team, Practice), a line taken apart and put back. Moved here from the unlinked set on 2026-11-12; it was already linked from the footer and the domain register.`
+   hosted = `about/domains/spw.quest/`
+   href = `https://spw.quest`
+   worker = `workers/spw-quest/`
+   archetype = `guided_curriculum`
+ }[reg=facet]
+ `lore.land` = .{
+   status = linked
+   role = `show-and-book`
+   note = `A living serial. Book One, The Unspent Wish, is thirteen chapters; Book Two, Wonder About Pi(e), opened 2026-11-05 with its chapter 1 (each book is thirteen chapters, counted mod 13; lore.land's serial still numbers it 14), and new chapters are set on the 13th and 26th of each month (lore.land: book/content/serial.json). Meant to feel like a show that is also a book — episodic pacing over durable structure, so neither reading nor watching is the lesser mode.`
+   production = `Make assets and story elements for the serial's books. Post-Nut Clarity may precipitate from this making as from other projects — introspection as grounding, familiar bits iterated, not a lore.land sidecar. Prime: @pnc_precipitate.`
+   channel = `@lore.land on TikTok`
+   repo = `https://github.com/lore-land/lore.land`
+   archetype = `installable_book`
+ }[reg=facet]
+ `tealstripesvibes.com` = .{
+   status = linked
+   role = `generative-art`
+   note = `Generative stripe and vibe proof cards from URL seeds (harbor, lantern, ledger), six-facet mask (pramgs), Euclidean Bjorklund rhythms, golden-angle spacing, and moire filters, with /tuple JSON feeding factshift.center.`
+   hosted = `about/domains/tealstripesvibes.com/`
+   href = `https://tealstripesvibes.com`
+   worker = `workers/tealstripesvibes/`
+   archetype = `orienting_hub`
+ }[reg=facet]
+ `wap.mom` = .{
+   status = linked
+   role = periodical
+   note = `Wondering About Pi: a periodical of record about π and pie, set like print and numbered by π's expansion, with The e Supplement bound in; the straight man of the WAP clown lore, so the page here plays it straight too. Written in a writers' room (workers/wap-mom/src/room.js).`
+   hosted = `about/domains/wap.mom/`
+   worker = `workers/wap-mom/`
+   archetype = `installable_book`
+ }[reg=facet]
+ `attention.productions` = .{
+   status = linked
+   role = pictures
+   note = `Soft launch for the production season, October 1 through New Year 2026. A feature is due in 2027. The page names the season, the backing card, and the film paths. It does not promise a credit. The frame theory (mutex, the three lands, physics queries) is @host_frame_2026_09.`
+   href = `https://attention.productions/`
+   season = `2026-10-01/new-year`
+   backing = `/cards/#back-the-film`
+ }[reg=facet]
 }[reg=facet]
 
 workbench_crossrefs: .{
@@ -34,12 +150,14 @@ workbench_crossrefs: .{
  naming = @naming
  selection = @selection
  surface_registry = @surface_registry
+ surface_archetypes = @surface_archetypes
  valence_architecture = @valence_architecture
 }[reg=facet]
 
 translation_contract: .{
- boonhonk_cluster = `The local land-cluster pages stay public-facing and compressed; deeper valence theory lives in the installed workbench.`
+ boonhonk_cluster = `Public development is combinatoric genre of five transforms. A pair is a porch you can count, not a ceiling. Mixes travel handle → vector → form → field → replay. boon.land and bane.land stay compressed skeletons until a mix needs a realm. Deeper valence theory lives in the installed workbench.`
  site_registry = `The local surfaces.spw registry keeps route ownership on the site side of the boundary.`
+ archetype_rule = `Identity (this file) + archetype (@surface_archetypes) stay separate; cite both when a domain needs interaction quality without inventing a new registry.`
  citation_rule = `Domain semantics should point to installed canon surfaces when they need deeper explanation.`
 }[reg=facet]
 
@@ -48,12 +166,9 @@ non_sensitive_unlinked: .{
  `spwashi.ai` = .{ role = lab, brief = `AI-assisted generative systems` }[reg=facet]
  `spwashi.design` = .{ role = studio, brief = `design systems, interaction craft, visual language` }[reg=facet]
  `spwashi.ink` = .{ role = press, brief = `publishing imprint for ebooks and durable editions` }[reg=facet]
- `boonhonk.ing` = .{ role = engine, brief = `genre hybridization and biome construction` }[reg=facet]
- `boof.land` = .{ role = `character-realm`, brief = `Boof the dog, protagonist and lore carrier` }[reg=facet]
- `factshift.center` = .{ role = observatory, brief = `fact dynamics analytics and atlas` }[reg=facet]
- `spw.quest` = .{ role = guide, brief = `paced learning path into Spw and the boonhonk realms` }[reg=facet]
+ `boonhonk.ing` = .{ role = engine, brief = `combinatoric genre: five transforms, pair mixes` }[reg=facet]
+ `boof.land` = .{ status = `expired`, role = `character-realm`, brief = `Boof the dog, protagonist and lore carrier. The domain lapsed with honk.land and bonk.land (creator, 2026-11-07); Boof stays in the lore.` }[reg=facet]
  `wap.christmas` = .{ role = seasonal, brief = `Wondering About Pi with a holiday shell` }[reg=facet]
- `wap.mom` = .{ role = nurture, brief = `Wondering About Pi through care and domestic encouragement` }[reg=facet]
  `brainstorm.monster` = .{ role = `collective-ideation`, brief = `group concept development with hibernate behavior` }[reg=facet]
  `trope.wiki` = .{ role = taxonomy, brief = `narrative structure reference and long-horizon probe` }[reg=facet]
 }[reg=facet]

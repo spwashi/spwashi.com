@@ -22,19 +22,21 @@ For console-oriented work, it exports `createSpwLogger`,
 `installSpwCompositionConsole`. These helpers let a page expose
 `window.spwCompose` intentionally instead of relying on scattered ad hoc logs.
 
+Sense the tree before editing it: `npm run audit:js-tree` lists the files nothing loads and the imports that reach up the layer order (kernel < semantic < runtime < interface < modules, media beside runtime); `npm run check:runtime` reads the catalog's contracts. Since 2026-09-19 the audit is also a `check:local` gate (`--check`): a file nothing reaches, or a static import that reads up the order without being named a seam in `scripts/js-tree-value.mjs`, fails. A lazy `import()` is a bridge the caller pays for at call time and is reported apart. The audit's ledger is `.spw/audits/js-tree-value-2026-09.spw`.
+
 ## Reading Order
 
 If you are trying to learn the runtime, read in this order:
 
 1. `public/js/site.js` for boot orchestration and `__SPW_SITE__` surfaces.
-2. `public/js/runtime/module-catalog.js` for staged module definitions by layer.
-3. `public/js/runtime/module-loader.js` for mount scheduling, batching, and token cascades.
+2. `public/js/runtime/catalog/index.js` for staged module definitions by layer.
+3. `public/js/runtime/orchestration/loader.js` for mount scheduling, batching, and token cascades.
 4. `public/js/kernel/dom-contracts.js` for shared selector and dataset helpers.
 5. `public/js/semantic/role-inference.js` for canonical region collection and role inference.
 6. `public/js/kernel/shared.js` for the canonical operator registry and shared semantics.
-7. `public/js/kernel/site-settings.js` (+ `site-settings-engine.js`, `site-settings-profiles.js`, lazy `site-settings-ui.js`) for root settings state.
-8. `public/js/runtime/page-state.js` for the page lifecycle and attention contract.
-9. `public/js/runtime/page-hooks.js` for page-unique hooks and generalizable handles.
+7. `public/js/kernel/site-settings.js` (profiles + engine re-export). CORE mounts `site-settings-engine.js` to apply root datasets. `interface/site-settings-ui.js` (the form and readout bindings) loads only when a settings form/scope exists or the settings route mounts; the kernel engine reaches it by a lazy import, which is the one sanctioned direction for kernel to see interface.
+8. `public/js/runtime/page/page-state.js` for the page lifecycle and attention contract.
+9. `public/js/runtime/page/page-hooks.js` for page-unique hooks and generalizable handles.
 10. `public/js/runtime/` for mounted processes, lifecycles, and page-state producers.
 11. `public/js/interface/` for visible affordances and user-facing controls.
 12. `public/js/semantic/` for projection, inference, and semantic helpers.
@@ -43,9 +45,10 @@ If you are trying to learn the runtime, read in this order:
 ## Bootstrap Scheduling
 
 The runtime keeps immediate core modules ordered because settings, shell state,
-and minimal page behavior seed later layers. After core, `site.js` mounts
-eligible feature and enhancement immediate layers in parallel through
-`runtime/module-loader.js`. Module definitions that require strict ordering
+and minimal page behavior seed later layers. Feature, region, and enhancement
+catalog families load after that core wave so their definition text is not part
+of the first parse. Then `site.js` mounts eligible feature and enhancement
+immediate layers in parallel through `runtime/orchestration/loader.js`. Module definitions that require strict ordering
 should stay in `CORE_DEFS` or move behind `VISIBLE`, `IDLE`, `INTERACTION`, or
 `REGION` scheduling instead of depending on feature/enhancement array order.
 Interaction helpers, reward affordances, prompt utilities, and route-local labs
@@ -59,38 +62,133 @@ wave.
 
 ## Folder Roles
 
-- `kernel/`: durable primitives, settings (profiles/engine/ui split), shared contracts, and runtime bridges.
+- `kernel/`: durable primitives, settings (profiles/engine/ui split), shared contracts, and runtime bridges. `kernel/grounded-registry.js` is the reader's grounded memory (registry, couplings, sigils, checkpoints) as storage; `interface/haptics.js` is the hand that writes it, and every other reader imports the kernel file.
 - `semantic/`: operator grammar, projection machinery, region role inference, narrative token lenses, and pretext helpers.
-- `runtime/`: module catalog/loader, active processes, route grounding, page-state, frame-state, spells, inspectors, gates, and lifecycle loops.
-- `runtime/page-hooks.js`: page-unique hooks, named handles, and console-facing page play helpers.
-- `interface/`: visible affordances, guide behavior, haptics, local controls, and chrome response.
+- `runtime/`: module catalog/loader and every mounted process, grouped into families. The runtime root holds folders only; `check:runtime` fails on a loose file or an unnamed family (`ALLOWED_RUNTIME_FAMILIES` in `scripts/ts/runtime-contracts/imports.mts`). Basenames match catalog ids where one exists, so a search by id still lands.
+- `kernel/browser-primitives.js`: DOM queries, root resolution, idle callbacks, shared intersection lanes, and document readiness. It does not depend on catalog or orchestration.
+- `kernel/module-registry.js`: facade for the DOM-independent typed registry in `public/ts/module-registry.ts`; cleanup waves preserve replacement instances and join pending disposal.
+
+| Runtime family | Owns |
+|---|---|
+| `catalog/` | staged definitions (`core`, `feature`, `region`, `enhancement`), vocabularies, normalization, export/update/description contracts. `index.js` is the full-catalog entrypoint; `site.js` imports families one by one to stay lazy. Load paths resolve relative to `catalog/`. |
+| `orchestration/` | the loader (`loader.js` instances + inspection, `scheduler.js` mount strategies, `lifecycle.js` invocation + disposal, `features.js` + `policy.js` eligibility), the generated `behavior-scopes.js` gate table, and `dom-sync-hub.js`, the shared DOM projection queue. |
+| `arrival/` | how a page arrives: `prepaint-state.js` (inlined into `<head>`), arrival shells, frame size memory, hydration passes, loading ecology, module effect pulses, and the `load-trace.js` instrument. |
+| `shell/` | chrome settled at first paint: `shell-disclosure.js` and its measurement/scroll-lock/utility children, the medium register, tuning events, PWA update prompts. |
+| `page/` | page and frame lifecycle: `site-core-minimal.js`, page state, hooks, anatomy, category (the loader's page-gate reader), frame state and phases, lens modes and lens intent, frame metrics. |
+| `regions/` | region profiling and composition: profiler, enhancer, kin, menu, rail, box model, variants, positioning, layout assumptions, annotation layer. |
+| `interaction/` | visitor-gesture vocabulary (`loop`, `hops`, `vocabulary`, `progression`, `story`) and the processes that speak it: brace gestures/actions/pivots, key events, gesture contract and anatomy, scene interaction. |
+| `attention/` | the attention field: `attention-architecture.js` facade plus section handle, resonance probe, reading groove, pinch scale, scroll cadence, capture pins. |
+| `navigation/` | moving through the site: navigation spells and locomotion, frame navigator, site search, query link composer. |
+| `memory/` | what a visit keeps: spells, wonder memory, effect ledger, pins, visitation, collection + reward UI, learnability, cognitive state/core, cauldron fluency, and the familiarity gate the loader consults. |
+| `physics/` | the field a reader feels: `physical-model.js` over gravity, charge, beat, and climate, plus settings momentum and palette treats. |
+| `expression/` | authored Spw doing work: expression resonance, DOM probes, sigil anatomy, topical payloads, precipitation requests, reactive spine, semantics gate, image provenance marks. |
+| `experiential/` | `experiential.js` and its breadcrumb, memo, sample-dock, and operator-learning children. |
+| `discovery/` | field guides and presence overrides: feature discovery, tuning discovery, feature lab and its settings UI. |
+| `diagnostics/` | debug- and QA-gated instruments: layout-shift audit, layout QA, observation beats, fit report, and the `?debug`/`?qa` posture they share. |
+| `labs/` | route-local instruments: ingredient lab, expression lab, hero kinetic stage, toolmaker submissions. |
+- `interface/`: visible affordances, guide behavior, haptics, local controls, and chrome response. `interface/seed-exits.js` is how a card leaves the page (copy, `.spw.txt` download, screenshot posture); `interface/intake.js` is the chips → note → charge → card process that care intake is the first consumer of.
 - `modules/`: page or feature bundles clustered by owner. Keep the first level folder-only; see `public/js/modules/README.md`.
 - `media/`: image storage, image metaphysics, and SVG/media helpers.
 - `typed/`: generated browser-ready modules from `public/ts/`; do not hand-edit generated output.
 
+The build checker keeps its import/folder rules in
+`scripts/ts/runtime-contracts/imports.mts` and its compiler binding rules in
+`scripts/ts/runtime-contracts/bindings.mts`. `scripts/ts/runtime-contracts.mts`
+composes the runtime report; browser code does not import this tooling.
+The gate rejects static catalog imports of orchestration, browser primitive
+dependencies on runtime policy, and registry dependencies on browser modules.
+Catalog dynamic imports still schedule feature implementations in their owning folders.
+
+## Contract Fields
+
+Each catalog definition field has a kind, recorded with its readers in
+`CATALOG_DEF_FIELDS` (`runtime/catalog/constants.js`):
+
+| Kind | Fields | Data type |
+|---|---|---|
+| gate | `id`, `features`, `route`, `selector`, `rootMode`, `debugOnly`, `page*` | tokens or a selector the loader matches |
+| schedule | `layer`, `when`, `timingChunk`, `timingArc`, `familiarity` | closed tokens; `timingArc` is `<stem>-<noun>` |
+| effect | `updates`, `effectScope`, `evaluates`, `visual`, `cost` | closed token arrays: `updates` entries are `[scope:]role:name`, `effectScope` draws from `EFFECT_SCOPE` (each token has a host tier), `evaluates` from `MODULE_DIMENSION` |
+| capability | `subfeatures`, `triggers`, `affordances`, `electrostatics` | inspector coverage |
+| voice | `describes` | the one prose slot: `subject[mode]{direction}<capsule>` plus optional gloss |
+| lifecycle | `load`, `mount`, `unmount` | functions |
+
+`types/module-catalog.d.ts` types each vocabulary, and `check:runtime` holds
+the four family files to the full type checker, so a misspelled token fails
+with a suggestion. An authored field missing from `CATALOG_DEF_FIELDS` fails
+too: a field earns its place by naming who reads it.
+
+`catalog/contract-spw.js` reads any contract back as one Spw sentence
+(derived, never authored). `npm run atlas` gathers every contract, the
+stylesheets that read what each module writes, bus edges, and git's move
+ledger into `public/data/runtime-atlas.json`; `/design/runtime/#runtime-atlas`
+explores it, and `?spw-atlas=<id>` opens one module.
+
+## Lifecycle Contracts
+
+Portable exports mount with `(ctx, root)`. Catalog adapters mount with
+`(module, ctx, root)`. Either may return a cleanup function or a handle with
+`cleanup` (legacy alias: `destroy`) and `refresh`; cleanup may be asynchronous.
+An explicit catalog `unmount(record)` owns teardown and may call
+`record.cleanup()`. The loader never invokes both owners independently.
+Registry destruction and explicit module unmount share disposal; remount waits
+for that disposal to finish. This covers mounted instances, not cancellation
+of an import or mount that is still in flight.
+
+Shared types in `types/module-catalog.d.ts` use closed catalog vocabularies.
+Type and lifecycle regression tests cover the actual calling conventions.
+A loaded namespace without a mount adapter or resolvable export fails its
+lifecycle record instead of appearing mounted.
+
 ## Portable Modules
 
-These are the best candidates when you want to reuse a file on another site:
+These are the best candidates when you want to reuse a file on another site.
+Before importing one from another origin, read its host view:
+`describeModuleHost(def)` (catalog barrel) says `portable` (its markup and
+stylesheet suffice), `host-policy` (the page must accept the listed needs:
+document writes, origin storage, a bus, platform calls), or `site-only`.
+Mount it with `runtime/orchestration/host.js`:
+
+```js
+import { mountPortableModule } from 'https://spwashi.com/public/js/runtime/orchestration/host.js';
+const slice = await import('https://spwashi.com/public/js/media/texture-slice.js');
+const handle = await mountPortableModule(slice, document);
+// later: await handle.cleanup();
+```
+
+Paths under `/public/js/` are addresses other sites keep once they import
+them; moving a portable file needs the same care as renaming a route.
+
+`npm run audit:portable` checks the other half: what a module's static
+imports actually pull in (site-settings, the interface layer, the loader),
+strings that would resolve against the host page instead of spwashi.com, and
+context fields a host does not provide. The deploy build writes the modules
+that pass to `/public/data/portable-modules.json`, each with its entry, export,
+weight, and the stylesheets that style it (`css.primary`).
+
 
 - `compose.js` for a single import surface over the portable runtime helpers.
-- `runtime/module-catalog.js` + `runtime/module-loader.js` for staged mount
+- `media/texture-slice.js` plus `/public/css/effects/texture-slice.css` when another origin only needs `[data-spw-texture-slice]`. Motif URLs are stylesheet-relative so they keep resolving from this host. Do not load `site.js` there.
+- `runtime/catalog/index.js` + `runtime/orchestration/loader.js` for staged mount
   contracts without inlining bootstrap policy in a host page.
-- `runtime/gesture-contract.js` + `runtime/region-profiler.js` for gesture and
+- `runtime/interaction/gesture-contract.js` + `runtime/regions/region-profiler.js` for gesture and
   region harmony vocabulary shared with `site.js`.
 - `semantic/role-inference.js` for `collectRegions()`, `collectAnnotationRegions()`,
   and shared role/kind/context inference.
-- `runtime/runtime-helpers.js` for shared timing, parsing, mount, and registry
-  helpers that can be reused without booting `site.js`.
+- `kernel/browser-primitives.js` for browser scheduling and DOM roots;
+  `runtime/orchestration/policy.js` for query policy; `kernel/module-registry.js`
+  for typed instance ownership. `compose.js` preserves their portable exports.
 - `SPW_RUNTIME_HELPERS_CONTRACT` for a compact summary of the helper layer's
   timing and mount vocabulary.
 - `SPW_MODULE_LOADER_CONTRACT` + `MODULE_TIMING_STAGES` for mount lifecycle stages.
 - `kernel/dom-contracts.js` for selector, dataset, and style helpers.
-- `runtime/interaction-loop.js` for small interaction-state records and refresh events.
-- `runtime/page-state.js` for page state, attention timing, and visibility hooks.
-- `runtime/page-hooks.js` for page-unique hook discovery, focus, and pulse helpers.
-- `runtime/composition-box-model.js` for component box-model snapshots, composition roles, and presence/overflow clues.
-- `runtime/attention-architecture.js` for section locomotion and resonance pinning.
-- `runtime/state-orchestrator.js` for frame-state toggles and relational focus helpers.
+- `runtime/interaction/loop.js` for small interaction-state records and refresh events.
+- `runtime/page/page-state.js` for page state, attention timing, and visibility hooks.
+- `runtime/page/page-hooks.js` for page-unique hook discovery, focus, and pulse helpers.
+- `runtime/regions/composition-box-model.js` for component box-model snapshots, composition roles, and presence/overflow clues.
+- `semantic/interaction-expression.js` for dependency-light Spw narration on an existing durable interaction event; parsing remains in `spw-expression-geometry.js`.
+- `runtime/attention/attention-architecture.js` as the direct-import compatibility facade; catalog scheduling loads its `runtime/attention/*` children independently.
+- `runtime/page/state-orchestrator.js` for frame-state toggles and relational focus helpers.
 - `media/svg-tunability.js` for declarative SVG palette, pointer, stroke, spacing, and screenshot tuning.
 - `media/image-store.js` for IndexedDB-backed image persistence.
 - `semantic/pretext-utils.js` for CDN loading and pretext data fetch helpers.
@@ -217,13 +315,27 @@ Import implementation modules from the folder that owns the behavior. Keep
 compatibility wrappers unless a file truly needs a migration shim.
 
 `npm run check:runtime` enforces the hard part of that rule: runtime module IDs
-must be unique, dynamic imports must resolve inside `public/js/`, generated
-`typed/` modules must have `public/ts/` sources, only `site.js` plus
+must be unique, local static imports, re-exports, and literal dynamic imports
+must name existing `.js` files inside `public/js/`. HTTP(S) imports remain external;
+computed imports require an explicit owner allowance. Generated
+`typed/` modules and `public/ts/` sources must match in both directions, including
+nested folders. Only `site.js` plus
 `compose.js` may live as root-level JavaScript entrypoints, and top-level
 implementation folders must stay in the recognized ownership set:
 `kernel/`, `runtime/`, `interface/`, `semantic/`, `modules/`, `media/`, and
-`typed/`. Adding a new top-level family should be a contract change, not an
+`typed/`, plus build-owned `generated/`. Adding a new top-level family should be a contract change, not an
 incidental file placement.
+
+Kernel facades and generated typed modules may statically import typed output.
+Bootstrap and the four catalog definition families may load it dynamically;
+ordinary runtime/UI modules use the kernel facade. This preserves lazy scheduling
+without adding wrappers around the two existing typed feature entrypoints.
+
+`npm run check:bindings` uses compiler diagnostics to reject unresolved names,
+missing exports/imports (including side-effect imports), invalid configuration,
+and syntax errors. It is included in `check:runtime` and `check:local`. Legacy JS
+inference findings remain a separate audit. Emit projects inherit
+`noEmitOnError`, so a failed compile cannot overwrite generated modules.
 
 The same check also audits `element.style.setProperty(...)` calls. Literal
 custom-property writes should either be consumed or defined somewhere under

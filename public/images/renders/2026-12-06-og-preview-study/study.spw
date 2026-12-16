@@ -1,0 +1,31 @@
+# OG Preview Card Reference Study (2026-12-06)
+#
+# Declared Spw operation: cache
+# Reference-only 1200x630 composited studies pairing the installed app mark,
+# local typography, and scanned laminated folios. Held out of route HTML until
+# the shareable-voice and Spw-card outbound-projection wonder settles.
+
+#>og_preview_study_2026_12_06
+#:study #!renders #!og #!reference #!cards
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@home_study: ~"./spwashi-studio-folio-og.jpg"
+@now_study: ~"./spwashi-now-field-notes-og.jpg"
+@folios_study: ~"./spwashi-folio-worktable-og.jpg"
+@screenshot_plan: ~"../../../../.agents/plans/screenshot-semantics/PLAN.md"
+@copy_accessor: ~"../../../../.spw/conventions/copy-accessor.spw"
+@operator_typography: ~"../../../../.spw/language/operator-typography.spw"
+
+operation = "cache"
+fixity = "experimental"
+expression = study[og_reference]{ @home_study, @now_study, @folios_study } ~> ?wonder<shareable_voice>
+
+^"reference_scope"{
+  status = #!unintegrated_reference
+  specimens = { @home_study, @now_study, @folios_study }
+  keeps = { scan_pairing, mark_scale, aspect_1200x630 }
+  open_tension = placard_layout[container_voice] ~ peer_utterance[shareable_card]
+  gate = @screenshot_plan & @copy_accessor & @operator_typography
+}[reg=facet]

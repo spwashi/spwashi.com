@@ -12,12 +12,27 @@ jobs:
     name: Contracts and engagement tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
         with:
-          node-version: '20'
+          submodules: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .spw/_workbench/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix .spw/_workbench --ignore-scripts
+      # tsc incremental state and input-hash stamps. A stale entry is safe: a pass
+      # whose inputs changed misses its stamp and runs. Test stamps are not cached,
+      # so the module suite always runs here.
+      - uses: actions/cache@v6
+        with:
+          path: .tmp/tsc
+          key: tsc-${{ runner.os }}-node26-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            tsc-${{ runner.os }}-node26-${{ hashFiles('package-lock.json') }}-
       - run: npm run check:local
 
   browser-smoke:
@@ -25,10 +40,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
           cache: npm
       - run: npm ci
-      - run: npm run smoke:nav -- --routes /,/settings/,/topics/software/ --settle-ms 4000
+      - name: Require settled browser smoke with clean console and layout
+        run: npm run smoke:nav:ci -- --routes /,/settings/,/topics/software/

@@ -113,7 +113,7 @@
   min-inline-size: 0;
 }
 
-:where(:is(.vibe-widget, .wonder-memory, .palette-probe)-actions :is(.operator-chip, .spec-pill)[data-site-setting-active="true"],
+:where(:is(.vibe-widget, .wonder-memory, .palette-probe)-actions :is(.spw-chip, .spec-pill)[data-site-setting-active="true"],
        :is(.vibe-widget, .palette-probe)-actions [data-spw-palette-probe-active="true"]) {
   background:
     linear-gradient(180deg, rgba(255,255,255,0.18), transparent 64%),
@@ -131,6 +131,14 @@
   align-items: center;
 }
 
+/* A pill is nowrap because a pill is a label; the runtime writes sentences into
+   this meta row. Here the pill is a note, so it reads like one. */
+.vibe-widget-meta > .spec-pill {
+  white-space: normal;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
 :where(:is(.vibe-widget, .palette-probe)-state) {
   color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 74%, var(--ink) 26%);
   font-weight: 600;
@@ -140,6 +148,18 @@
   min-block-size: 1.15rem;
   color: var(--ink-soft);
   font-size: var(--text-size-xs, 0.8rem);
+}
+
+/* Field help under a textarea or beside an output: one quiet line that says
+   what the field is for, tied to it through aria-describedby. */
+:where(.vibe-widget-help, .settings-help) {
+  display: block;
+  margin-block: 0.28rem 0;
+  color: var(--ink-soft);
+  font-size: var(--text-size-xs, 0.8rem);
+  line-height: 1.45;
+  max-inline-size: var(--component-measure, 62ch);
+  text-wrap: pretty;
 }
 
 :where(.vibe-widget-status[data-status="info"]) {
@@ -167,7 +187,7 @@
     );
 }
 
-:where(.wonder-memory-actions .operator-chip[data-site-setting-active="true"]) {
+:where(.wonder-memory-actions .spw-chip[data-site-setting-active="true"]) {
   color: var(--wonder-accent-color, var(--active-op-color, #008080));
 }
 
@@ -180,7 +200,7 @@
   flex-wrap: wrap;
 }
 
-:where(:is(.vibe-widget, .wonder-memory, .palette-probe)-actions .operator-chip, .market-card .operator-chip) {
+:where(:is(.vibe-widget, .wonder-memory, .palette-probe)-actions .spw-chip, .market-card .spw-chip) {
   justify-content: center;
 }
 
@@ -199,6 +219,24 @@
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 18%, transparent),
     0 3px 8px rgba(17, 18, 20, 0.04);
+  cursor: pointer;
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms ease,
+    border-radius 160ms ease;
+}
+
+:where(.palette-probe-chip:is(:hover, :focus-visible)) {
+  transform: translateY(-2px) scale(1.18);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 6px 16px -2px color-mix(in srgb, var(--active-op-color, #008080) 40%, transparent);
+}
+
+:where(.palette-probe-chip:active) {
+  transform: scale(0.92);
+  transition-duration: 50ms;
 }
 
 :where(.palette-probe-chip:nth-child(1)) { background: var(--spw-palette-probe-1, var(--active-op-color, #008080)); }
@@ -323,7 +361,7 @@
 :where(.theme-pack-swatch__palette) {
   min-block-size: 0.6rem;
   border: 1px solid color-mix(in srgb, var(--line-strong) 12%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
@@ -365,32 +403,12 @@
   --theme-pack-preview-dark: linear-gradient(135deg, #141d24 0%, #2b4f69 100%);
 }
 
-:where(.context-readout) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-  gap: 0.45rem 0.6rem;
+:where([data-theme-pack-preview="banked-ember"]) {
+  --theme-pack-preview-light: linear-gradient(135deg, #e4ece7 0%, #b8d4c8 100%);
+  --theme-pack-preview-dark: linear-gradient(135deg, #1c2b2c 0%, #0d1617 100%);
 }
 
-:where(.context-readout > div) {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-:where(.context-readout dt, .context-readout dd) {
-  margin: 0;
-}
-
-:where(.context-readout dt) {
-  color: var(--ink-soft);
-  font-size: var(--text-size-xs, 0.78rem);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   :where(:is(.vibe-widget, .palette-probe)-actions, .palette-probe-paths) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -414,7 +432,7 @@
    data-site-setting-set + sync system 100%.
    ========================================================================== */
 
-:where(.tuning-strip, .vibe-widget--compact) {
+:where(.vibe-widget--compact) {
   --tuning-strip-gap: 0.4rem;
   display: flex;
   flex-wrap: wrap;
@@ -422,8 +440,7 @@
   align-items: center;
 }
 
-:where(.tuning-strip > .operator-chip,
-       .vibe-widget--compact .operator-chip) {
+:where(.vibe-widget--compact .spw-chip) {
   font-size: 0.8rem;
   padding: 0.18rem 0.55rem;
   min-height: 1.6rem; /* comfortable touch target while staying compact */
@@ -432,8 +449,8 @@
 /* Stronger, unmistakable active state for compact clusters.
    Uses the live resonance probe colors so it feels connected to the current
    paletteResonance setting. Wins over generic pressed states in most contexts. */
-:where(.tuning-strip, .vibe-widget--compact)
-  :is(.operator-chip, .spec-pill)[data-site-setting-active="true"] {
+:where(.vibe-widget--compact)
+  :is(.spw-chip, .spec-pill)[data-site-setting-active="true"] {
   background:
     linear-gradient(180deg, rgba(255,255,255,0.22), transparent 70%),
     color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 18%, var(--surface-strong, rgba(255,255,255,0.96)));
@@ -446,22 +463,34 @@
   transform: translateY(-0.5px);
 }
 
-:where(.tuning-strip .operator-chip[data-site-setting-active="true"]::after,
-       .vibe-widget--compact .operator-chip[data-site-setting-active="true"]::after) {
+@keyframes spw-palette-pip-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+    box-shadow: 0 0 6px var(--spw-palette-probe-1, var(--active-op-color, #008080));
+  }
+}
+
+:where(.vibe-widget--compact .spw-chip[data-site-setting-active="true"]::after,
+       .tuning-strip .spw-chip[data-site-setting-active="true"]::after) {
   content: "";
   display: inline-block;
-  width: 0.35em;
-  height: 0.35em;
+  width: 0.38em;
+  height: 0.38em;
   border-radius: 50%;
   background: var(--spw-palette-probe-1, var(--active-op-color, #008080));
-  margin-left: 0.35em;
+  margin-left: 0.38em;
   vertical-align: middle;
-  opacity: 0.9;
+  animation: spw-palette-pip-pulse 2.6s infinite ease-in-out;
 }
 
 /* Broad fallback: give every standalone data-site-setting-set operator-chip the strong resonance-colored active treatment.
    This improves visual clarity everywhere with zero markup changes (addresses scattered active styling across surfaces). */
-:where(.operator-chip[data-site-setting-active="true"]:not(.tuning-strip *):not(.vibe-widget--compact *)) {
+:where(.spw-chip[data-site-setting-active="true"]:not(.tuning-strip *):not(.vibe-widget--compact *)) {
   background:
     linear-gradient(180deg, rgba(255,255,255,0.18), transparent 68%),
     color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 14%, var(--surface-strong, rgba(255,255,255,0.94)));
@@ -473,12 +502,12 @@
 }
 
 /* Responsive packing: never let compact strips become awkward vertical stacks on narrow screens */
-@media (max-width: 520px) {
-  :where(.tuning-strip, .vibe-widget--compact) {
+@media (max-width: 32rem) {
+  :where(.vibe-widget--compact) {
     --tuning-strip-gap: 0.32rem;
   }
-  :where(.tuning-strip > .operator-chip,
-         .vibe-widget--compact .operator-chip) {
+
+  :where(.vibe-widget--compact .spw-chip) {
     font-size: 0.78rem;
     padding: 0.16rem 0.48rem;
   }

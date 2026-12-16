@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <spw-page
-    title="Spwashi - Privacy and Local State"
-    description="A plain-language privacy and local state guide for spwashi.com: analytics posture, local browser storage, notes, settings, service worker state, and reset paths."
+    title="Spwashi • Privacy, Thresholds, and Integrity"
+    description="Privacy on this site is mindfulness about liminality: what stays in this browser, what becomes public, and when higher-stakes work needs a tighter integrity scope."
     canonical="https://spwashi.com/privacy/"
-    og_title="Spwashi - Privacy and Local State"
-    og_description="A plain-language guide to what spwashi.com stores locally, what leaves the browser, and how to inspect or reset local state."
-    keywords="privacy, local state, local storage, settings, analytics, service worker, browser storage, spwashi"
+    og_title="Spwashi • Privacy, Thresholds, and Integrity"
+    og_description="What this site remembers locally, what can leave the browser, and how integrity scales from a casual visit to client work."
+    keywords="privacy, liminality, integrity, local state, client work, settings, analytics, browser storage, spwashi"
 ></spw-page>
 <html lang="en">
 <head>
@@ -22,9 +22,12 @@
     data-spw-page-modes="read inspect reset"
     data-spw-page-role="privacy-register"
     data-spw-layout="reading"
-    data-spw-related-routes="/settings/|/design/runtime/|/tools/|/care/|/services/care/">
+    data-spw-related-routes="/settings/|/design/runtime/|/tools/|/care/|/services/care/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<a class="spw-section-handle" href="#main-content" data-spw-handle-state="hidden" aria-label="Jump to current privacy section">
+<a class="spw-section-handle" href="#main-content" data-spw-handle-state="hidden"
+       data-spw-gravity
+       data-spw-seating="flush-viewport"
+       data-spw-salience="ambient" aria-label="Jump to current privacy section">
     <span class="spw-section-handle__op" aria-hidden="true">#&gt;</span>
     <span class="spw-section-handle__label">Privacy</span>
 </a>
@@ -37,54 +40,55 @@
 ></spw-site-header>
 
 <main id="main-content" tabindex="-1" aria-labelledby="privacy-title">
-    <article class="site-frame site-hero" id="privacy-overview" aria-labelledby="privacy-title" aria-describedby="privacy-lede" data-spw-frame="hero" data-spw-kind="frame" data-spw-role="privacy-register" data-spw-context="reference" data-spw-wonder="locality consent inspectability" data-spw-feature="privacy-register-entry" data-spw-attentional-weight="1.15" data-spw-gradient-boundary="hard" data-spw-composition-stability="anchored">
+    <article class="spw-frame" id="privacy-overview" aria-labelledby="privacy-title" aria-describedby="privacy-lede" data-spw-frame="hero" data-spw-kind="frame" data-spw-role="privacy-register" data-spw-context="reference" data-spw-wonder="locality consent inspectability" data-spw-feature="privacy-register-entry" data-spw-attentional-weight="1.15" data-spw-gradient-boundary="hard" data-spw-composition-stability="anchored" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine">
         <div class="frame-topline" data-spw-slot="header">
-            <a class="frame-sigil" href="#privacy-overview">#&gt;privacy</a>
+            <a class="frame-sigil" aria-keyshortcuts="Alt+Enter" data-spw-reading-cue="What should disappear when you leave?" data-spw-semantic-expression="trace[local]{keep, forget}" href="#privacy-overview" data-spw-operator="frame">#&gt;privacy</a>
             <div class="spec-strip">
-                <span class="spec-pill">no default third-party analytics</span>
-                <span class="spec-pill">local browser state</span>
-                <span class="spec-pill">reset paths</span>
+                <span class="spec-pill">liminal, not absolute</span>
+                <span class="spec-pill">scoped integrity</span>
+                <span class="spec-pill">local unless named</span>
             </div>
         </div>
 
-        <p class="page-kicker">Privacy / Local State / Browser Trust</p>
-        <h1 id="privacy-title">The privacy model should be easy to inspect.</h1>
-        <p id="privacy-lede" class="page-lede">
-            This page is a plain-language register for privacy, local state, and browser trust. It helps you inspect what stays in the browser, what can be reset, and what a return visit will remember.
+        <p data-spw-textual-role="kicker">Privacy / Liminality / Integrity</p>
+        <h1 id="privacy-title">Privacy here is a threshold, not a posture.</h1>
+        <p id="privacy-lede" data-spw-textual-role="lede">
+            Most of what this site remembers sits in a liminal place: not yet public, not yet gone. Settings, notes, visits, and drafts stay in this browser so a return can continue. That is ordinary human continuity. It is not a claim that every surface needs the same walls.
         </p>
         <p>
-            Spwashi is mostly a static site with progressive browser features. Some features remember preferences, visits, notes, checkpoints, or drafts in this browser so the surface can feel continuous across visits. Those records are local unless a specific feature says otherwise.
+            Integrity scales with the work. A casual reading visit can keep a theme and a checkpoint. A care note should stay small and local unless sharing is the point. Work with a higher-profile client needs a tighter scope: fewer traces, clearer handoff, and no casual projection of names or artifacts into public rooms.
         </p>
         <div class="spw-reason-strip" aria-label="Privacy reasons" data-spw-feature="privacy-reason-strip">
             <div>
                 <strong>This page exists because</strong>
-                <p>browser trust should be readable instead of hidden in implementation.</p>
+                <p>people need to know what a return visit will remember, and what a client engagement should not leak.</p>
             </div>
             <div>
                 <strong>Use this when</strong>
-                <p>you want to inspect local state, analytics posture, or reset paths before returning.</p>
+                <p>you are deciding how much state a visit, a note, or a commission actually needs.</p>
             </div>
             <div>
                 <strong>What it can produce</strong>
-                <p>a clearer privacy model, cleaner resets, and more confident repeat visits.</p>
+                <p>a realistic scope: local continuity for ordinary use, tighter integrity when the stakes rise.</p>
             </div>
         </div>
         <nav class="frame-operators" aria-label="Privacy shortcuts">
-            <a class="operator-chip" href="#analytics-posture">? analytics</a>
-            <a class="operator-chip" href="#local-state">^ local state</a>
-            <a class="operator-chip" href="#reset-paths">! reset paths</a>
-            <a class="operator-chip" href="/settings/#stored-data">@ saved data</a>
-            <a class="operator-chip" href="/design/runtime/">~ runtime lab</a>
+            <a class="spw-chip" data-spw-handle="true" href="#integrity-scopes" data-spw-operator="potential" data-spw-action="explore">~integrity_scopes</a>
+            <a class="spw-chip" data-spw-handle="true" href="#analytics-posture" data-spw-operator="wonder" data-spw-action="inspect">? analytics</a>
+            <a class="spw-chip" data-spw-handle="true" href="#local-state" data-spw-operator="integration" data-spw-action="publish">^local_state</a>
+            <a class="spw-chip" data-spw-handle="true" href="#reset-paths" data-spw-operator="action">!reset[paths]</a>
+            <a class="spw-chip" data-spw-handle="true" href="/settings/#stored-data" data-spw-operator="perspective" data-spw-action="enter">@saved_data</a>
+            <a class="spw-chip" data-spw-handle="true" href="/design/runtime/" data-spw-operator="potential" data-spw-action="explore">~runtime_lab</a>
         </nav>
     </article>
 
-    <section class="site-frame" id="analytics-posture" aria-labelledby="analytics-posture-title" data-spw-kind="frame" data-spw-role="analytics-policy" data-spw-feature="privacy-analytics-posture">
-        <header class="frame-heading">
-            <a class="frame-sigil" href="#analytics-posture">?"analytics_posture"</a>
+    <section class="spw-frame" id="analytics-posture" aria-labelledby="analytics-posture-title" data-spw-kind="frame" data-spw-role="analytics-policy" data-spw-feature="privacy-analytics-posture">
+        <header class="frame-heading" data-spw-slot="header">
+            <a class="frame-sigil" href="#analytics-posture" data-spw-operator="wonder">?"analytics_posture"</a>
             <h2 id="analytics-posture-title">Analytics posture</h2>
         </header>
         <p>
-            Analytics must now be declared explicitly. If no engine is configured, no analytics script is rendered.
+            Counting visitors is optional here, not a default. A page only loads an analytics script if it names an engine. If you do not see that declaration, nothing extra is being counted.
         </p>
         <pre><code>&lt;spw-page
   analytics_engine="custom"
@@ -92,38 +96,59 @@
 &lt;/spw-page&gt;</code></pre>
     </section>
 
-    <section class="site-frame" id="local-state" aria-labelledby="local-state-title" data-spw-kind="frame" data-spw-role="local-state-inventory" data-spw-feature="privacy-local-state-inventory">
-        <header class="frame-heading">
-            <a class="frame-sigil" href="#local-state">^"local_state"</a>
+    <section class="spw-frame" id="notes-you-send" aria-labelledby="notes-you-send-title" data-spw-kind="frame" data-spw-role="feedback-policy" data-spw-feature="privacy-notes-you-send">
+        <header class="frame-heading" data-spw-slot="header">
+            <a class="frame-sigil" href="#notes-you-send" data-spw-operator="perspective">@"notes_you_send"</a>
+            <h2 id="notes-you-send-title">Notes you send me</h2>
+        </header>
+        <p>
+            A note from the feedback links comes straight to my inbox, the way a letter would, and I read it. Unless I save it, its words are gone after three days; what stays is a count of which part of the site it was about and what kind of note it was. Your name is on it only if you wrote it there. You keep a card of what you sent, to share or not. Slips from <a href="https://lore.land/">Lore.Land</a> chapters work the same way.
+        </p>
+    </section>
+
+    <section class="spw-frame" id="local-state" aria-labelledby="local-state-title" data-spw-kind="frame" data-spw-role="local-state-inventory" data-spw-feature="privacy-local-state-inventory">
+        <header class="frame-heading" data-spw-slot="header">
+            <a class="frame-sigil" href="#local-state" data-spw-operator="integration">^"local_state"</a>
             <h2 id="local-state-title">Local state inventory</h2>
         </header>
         <div class="frame-grid">
-            <article class="frame-panel">
+            <article class="spw-panel">
                 <h3>Settings</h3>
                 <p>Theme, density, typography, runtime display, and accessibility preferences live under the site settings key.</p>
                 <code>spw-site-settings</code>
             </article>
-            <article class="frame-panel">
+            <article class="spw-panel">
                 <h3>Notes</h3>
                 <p>Footer and settings notes are stored in this browser and can be cleared from the settings page.</p>
                 <code>spw-local-notes</code>
             </article>
-            <article class="frame-panel">
+            <article class="spw-panel">
                 <h3>Guide and visit state</h3>
                 <p>Collected handles, grounded visits, pins, and checkpoints make repeated browsing easier.</p>
                 <code>spw:guide-collection</code>
             </article>
-            <article class="frame-panel">
+            <article class="spw-panel">
                 <h3>Tool state</h3>
                 <p>Some tools, such as care, budgeting, RPG Wednesday, and seed cards, keep working data locally.</p>
                 <code>tool-specific localStorage keys</code>
             </article>
+            <article class="spw-panel">
+                <h3>Install prompts and offline files</h3>
+                <p>Choosing “Later” on an install hint stores a local timestamp for up to 30 days. The service worker keeps the offline shell and recently used site files in Cache Storage. Opening a <code>.spw</code> file on <a href="/open/">/open/</a> keeps the text in this browser. A handoff between pages uses session storage and is deleted when that page reads it. A system share waits in Cache Storage as <code>spw-document-share</code> until the page reads it and deletes it. The file is not uploaded.</p>
+                <code>spw-pwa-install-dismissed</code><br>
+                <code>spw-pwa-ios-hint-dismissed</code>
+            </article>
+            <article class="spw-panel">
+                <h3>Web fonts</h3>
+                <p>JetBrains Mono and Newsreader load from this site under <code>/public/fonts/</code>. No font request leaves the browser for a third-party host. Offline visits use the cached local faces, then system fonts if those files are missing.</p>
+                <code>/public/fonts/</code>
+            </article>
         </div>
     </section>
 
-    <section class="site-frame" id="reset-paths" aria-labelledby="reset-paths-title" data-spw-kind="frame" data-spw-role="reset-guide" data-spw-feature="privacy-reset-paths">
-        <header class="frame-heading">
-            <a class="frame-sigil" href="#reset-paths">!"reset_paths"</a>
+    <section class="spw-frame" id="reset-paths" aria-labelledby="reset-paths-title" data-spw-kind="frame" data-spw-role="reset-guide" data-spw-feature="privacy-reset-paths">
+        <header class="frame-heading" data-spw-slot="header">
+            <a class="frame-sigil" href="#reset-paths" data-spw-operator="action">!"reset_paths"</a>
             <h2 id="reset-paths-title">Reset paths</h2>
         </header>
         <ul class="frame-list">
@@ -132,9 +157,35 @@
             <li>Use <a href="/settings/#stored-data">saved data and app status</a> to inspect service worker and cache state.</li>
             <li>Use browser storage tools when you want to clear every local trace for this origin.</li>
         </ul>
-        <p class="frame-note">
-            Sensitive working surfaces should say when data stays local. If a future feature sends data off-device, that should be visible in route copy, not hidden in implementation.
+        <p data-spw-textual-role="note">
+            Sensitive working surfaces should say when something stays local and when it is about to leave. That is enough for most visits. Client work may need a smaller surface than the public site: do not paste names, drafts, or artifacts into a tool just because the tool is convenient.
         </p>
+    </section>
+
+    <section class="spw-frame" id="integrity-scopes" aria-labelledby="integrity-scopes-title" data-spw-kind="frame" data-spw-role="orientation" data-spw-liminality="threshold">
+        <header class="frame-heading" data-spw-slot="header">
+            <a class="frame-sigil" href="#integrity-scopes" data-spw-operator="potential">~"integrity_scopes"</a>
+            <h2 id="integrity-scopes-title">Integrity has a scope</h2>
+        </header>
+        <p data-spw-textual-role="note">The same person can need different walls in the same week. Name the threshold before you treat every note as a secret or every page as a vault.</p>
+        <div class="frame-grid">
+            <article class="spw-panel">
+                <h3>A visit</h3>
+                <p>Theme, density, and a few return handles can stay in this browser. They make the site feel continuous. They are not a dossier.</p>
+            </article>
+            <article class="spw-panel">
+                <h3>A working note</h3>
+                <p>Care cards, drafts, and local notes sit on the threshold between thinking and sharing. Keep them here until a person actually needs them. Share the smallest useful slice.</p>
+            </article>
+            <article class="spw-panel">
+                <h3>A public page</h3>
+                <p>Published routes are meant to be found. Do not put a client’s unpublished work, a private name, or a midprocess artifact on a public route unless that handoff was the job.</p>
+            </article>
+            <article class="spw-panel">
+                <h3>A higher-stakes engagement</h3>
+                <p>Higher-profile clients raise the cost of a leak, a screenshot, or a casual model prompt. Use a narrower channel, fewer copies, and a clearer end of the work. Integrity here is realistic necessity, not a brand of secrecy.</p>
+            </article>
+        </div>
     </section>
 </main>
 
