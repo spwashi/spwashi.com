@@ -247,7 +247,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (isShellAssetRequest(request, url)) {
-    event.respondWith(networkFirst(request, CACHE.assets));
+    event.respondWith(networkFirst(event, request, CACHE.assets));
     return;
   }
 
@@ -257,11 +257,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.destination === 'document') {
-    event.respondWith(networkFirst(request, CACHE.pages));
+    event.respondWith(networkFirst(event, request, CACHE.pages));
     return;
   }
 
-  event.respondWith(networkFirst(request, CACHE.assets));
+  event.respondWith(networkFirst(event, request, CACHE.assets));
 });
 
 /* ==========================================================================
@@ -404,12 +404,15 @@ async function handleNavigationRequest(event) {
   }
 }
 
-async function networkFirst(request, cacheName) {
+// The page gets the response as soon as its headers arrive. Keeping a copy
+// reads the whole body and then walks the cache to trim it; awaiting that here
+// held every stylesheet and script until the copy was stored.
+async function networkFirst(event, request, cacheName) {
   try {
     const response = await fetch(request, { cache: 'no-cache' });
 
     if (isCacheableResponse(response)) {
-      await cacheResponse(cacheName, request, response.clone());
+      event.waitUntil(cacheResponse(cacheName, request, response.clone()));
     }
 
     return response;
@@ -437,11 +440,16 @@ async function staleWhileRevalidate(event, request, cacheName) {
   const cached = (await cache.match(cacheKey))
     || (await caches.match(cacheKey, { cacheName: CACHE.core }));
 
+  // On a miss the image is answered before its copy is stored, as in
+  // networkFirst; the store and the trim finish under waitUntil.
   const networkPromise = fetch(request)
-    .then(async (response) => {
+    .then((response) => {
       if (isCacheableResponse(response)) {
-        await cache.put(cacheKey, response.clone());
-        await trimRuntimeCache(CACHE.assets);
+        event.waitUntil(
+          cache.put(cacheKey, response.clone())
+            .then(() => trimRuntimeCache(CACHE.assets))
+            .catch((error) => console.warn(`[SW ${CACHE_SCHEMA_VERSION}] Cache put failed`, error)),
+        );
       }
       return response;
     })
