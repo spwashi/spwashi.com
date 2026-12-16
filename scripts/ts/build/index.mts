@@ -5,7 +5,6 @@ import { gzipSync } from 'node:zlib';
 import { promises as fs } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build as rolldownBuild, type OutputChunk } from 'rolldown';
-import { freeExternalMemory } from 'rolldown/experimental';
 import { minifySync } from 'rolldown/utils';
 import { resolvePublicSpecifier } from '../../lib/resolve-public-specifier.mjs';
 import { cssForDelivery } from '../css-delivery.mjs';
@@ -534,7 +533,8 @@ async function bundleSiteRuntimeGraph(
   // First discover the static closure without manual groups. A catalog target
   // that is already resident through a static import cannot truthfully be a
   // deferred pack; assigning it to one would pull that whole pack into boot.
-  // Copy plain JS metadata and immediately drop Rolldown's native Rust output.
+  // Copy plain JS metadata. Rolldown 1.4 reports its native output's memory to
+  // the garbage collector itself, so the output is freed once nothing holds it.
   let discoveryChunks: DiscoveryChunkSnapshot[] = [];
   {
     const discovery = await rolldownBuild({
@@ -545,18 +545,14 @@ async function bundleSiteRuntimeGraph(
         minify: false,
       },
     });
-    try {
-      discoveryChunks = discovery.output
-        .filter((output): output is OutputChunk => output.type === 'chunk')
-        .map((chunk) => ({
-          fileName: chunk.fileName,
-          isEntry: chunk.isEntry,
-          imports: [...chunk.imports],
-          moduleIds: [...chunk.moduleIds],
-        }));
-    } finally {
-      freeExternalMemory(discovery);
-    }
+    discoveryChunks = discovery.output
+      .filter((output): output is OutputChunk => output.type === 'chunk')
+      .map((chunk) => ({
+        fileName: chunk.fileName,
+        isEntry: chunk.isEntry,
+        imports: [...chunk.imports],
+        moduleIds: [...chunk.moduleIds],
+      }));
   }
   const residentModuleIds = new Set(
     collectStaticChunkClosure(discoveryChunks)
@@ -598,21 +594,17 @@ async function bundleSiteRuntimeGraph(
         },
       },
     });
-    try {
-      return result.output
-        .filter((output): output is OutputChunk => output.type === 'chunk')
-        .map((chunk) => ({
-          fileName: chunk.fileName,
-          name: chunk.name,
-          isEntry: chunk.isEntry,
-          imports: [...chunk.imports],
-          dynamicImports: [...chunk.dynamicImports],
-          moduleIds: [...chunk.moduleIds],
-          code: chunk.code,
-        }));
-    } finally {
-      freeExternalMemory(result);
-    }
+    return result.output
+      .filter((output): output is OutputChunk => output.type === 'chunk')
+      .map((chunk) => ({
+        fileName: chunk.fileName,
+        name: chunk.name,
+        isEntry: chunk.isEntry,
+        imports: [...chunk.imports],
+        dynamicImports: [...chunk.dynamicImports],
+        moduleIds: [...chunk.moduleIds],
+        code: chunk.code,
+      }));
   };
 
   // The module graph has no cycles; a cut of it into packs can. Fold each
