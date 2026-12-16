@@ -213,3 +213,26 @@ describe('site footer', () => {
     assert.match(html, /class="spw-scripts-off-note"/);
   });
 });
+
+describe('renderTemplate body font preload', () => {
+  const page = (attrs = '') => `<spw-page title="T" description="D" canonical="https://spwashi.com/t/"${attrs}></spw-page>
+<!DOCTYPE html>
+<html lang="en">
+<head><spw-site-head></spw-site-head></head>
+<body><main id="main-content"></main></body>
+</html>`;
+
+  it('preloads the body face once, at the address its @font-face asks for', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const fonts = await readFile(new URL('../../public/css/tokens/fonts.css', import.meta.url), 'utf8');
+    const { output } = await renderTemplate(page(), { sourceLabel: 'test-font-preload' });
+    const preloads = [...output.matchAll(/<link href="([^"]+)" rel="preload" as="font" type="font\/woff2" crossorigin \/>/g)].map((m) => m[1]);
+    assert.deepEqual(preloads, ['/public/fonts/jetbrains-mono-latin.woff2']);
+    assert.ok(fonts.includes(`url("${preloads[0]}")`), 'fonts.css loads the same file');
+  });
+
+  it('leaves the preload out when the page says font_preload="off"', async () => {
+    const { output } = await renderTemplate(page(' font_preload="off"'), { sourceLabel: 'test-font-preload-off' });
+    assert.doesNotMatch(output, /as="font"/);
+  });
+});
