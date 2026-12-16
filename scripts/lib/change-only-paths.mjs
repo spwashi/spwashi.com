@@ -19,7 +19,7 @@
  * can therefore miss a write behind a method; it does not invent one.
  */
 
-import ts from '@typescript/typescript6';
+import { isFunction, memberName, parseScript, sourceOf, walk as visit } from './js-syntax.mjs';
 
 /** Functions that take a callback the page will run again without a reader. */
 export const REPEAT_ROOT_CALLS = Object.freeze({
@@ -36,79 +36,65 @@ export const REPEAT_ROOT_CONSTRUCTORS = Object.freeze({
   IntersectionObserver: 'observer',
 });
 
-const isFunctionNode = (node) => ts.isArrowFunction(node) || ts.isFunctionExpression(node) || ts.isFunctionDeclaration(node);
-
 function readFile(file, text) {
-  const tree = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  const { program, lineAt } = parseScript(file, text, { lang: 'js', parents: true });
   const functions = new Map();
   const imports = new Map();
   const note = (name, node) => {
     if (!functions.has(name)) functions.set(name, []);
     functions.get(name).push(node);
   };
-  const visit = (node) => {
-    if (ts.isFunctionDeclaration(node) && node.name) note(node.name.text, node);
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && isFunctionNode(node.initializer)) {
-      note(node.name.text, node.initializer);
+  visit(program, (node) => {
+    if (node.type === 'FunctionDeclaration' && node.id) note(node.id.name, node);
+    if (node.type === 'VariableDeclarator' && node.id.type === 'Identifier' && isFunction(node.init)) {
+      note(node.id.name, node.init);
     }
-    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
-      const bindings = node.importClause?.namedBindings;
-      if (bindings && ts.isNamedImports(bindings)) {
-        for (const element of bindings.elements) {
-          imports.set(element.name.text, { specifier: node.moduleSpecifier.text, name: (element.propertyName || element.name).text });
-        }
+    if (node.type === 'ImportDeclaration' && typeof node.source.value === 'string') {
+      for (const specifier of node.specifiers) {
+        if (specifier.type !== 'ImportSpecifier') continue;
+        const imported = specifier.imported.type === 'Identifier' ? specifier.imported.name : specifier.imported.value;
+        imports.set(specifier.local.name, { specifier: node.source.value, name: imported });
       }
     }
-    ts.forEachChild(node, visit);
-  };
-  visit(tree);
-  return { file, text, tree, functions, imports };
+  });
+  return { file, text, program, lineAt, functions, imports };
 }
+
+const isPlainCall = (node, name) => node?.type === 'CallExpression' && node.callee.type === 'Identifier' && (!name || node.callee.name === name);
 
 /** `x.dataset.y`, `x.dataset[y]`, `x.textContent`, or `x.innerHTML` on the left of a plain `=`. */
 function rawWriteTarget(node) {
-  if (!ts.isBinaryExpression(node) || node.operatorToken.kind !== ts.SyntaxKind.EqualsToken) return '';
+  if (node.type !== 'AssignmentExpression' || node.operator !== '=') return '';
   const left = node.left;
-  if (ts.isPropertyAccessExpression(left)) {
-    if (left.name.text === 'textContent') return 'textContent';
-    if (left.name.text === 'innerHTML') return 'innerHTML';
-    if (ts.isPropertyAccessExpression(left.expression) && left.expression.name.text === 'dataset') return 'dataset';
-  }
-  if (ts.isElementAccessExpression(left) && ts.isPropertyAccessExpression(left.expression) && left.expression.name.text === 'dataset') {
-    return 'dataset';
-  }
+  if (left.type !== 'MemberExpression') return '';
+  const name = memberName(left);
+  if (name === 'textContent') return 'textContent';
+  if (name === 'innerHTML') return 'innerHTML';
+  if (memberName(left.object) === 'dataset') return 'dataset';
   return '';
 }
 
 /** True when a write sits inside a `renderIfChanged(...)` callback. */
 function isInsideRenderIfChanged(node) {
   for (let parent = node.parent; parent; parent = parent.parent) {
-    if (
-      ts.isCallExpression(parent)
-      && ts.isIdentifier(parent.expression)
-      && parent.expression.text === 'renderIfChanged'
-    ) {
-      return true;
-    }
+    if (isPlainCall(parent, 'renderIfChanged')) return true;
   }
   return false;
 }
 
 /** True when the write sits under `if (<same target> !== …)`: it already writes only on change. */
-function isGuarded(node, tree) {
-  const target = node.left.getText(tree);
-  for (let parent = node.parent; parent && !isFunctionNode(parent); parent = parent.parent) {
-    if (!ts.isIfStatement(parent)) continue;
+function isGuarded(node, text) {
+  const target = sourceOf(text, node.left);
+  for (let parent = node.parent; parent && !isFunction(parent); parent = parent.parent) {
+    if (parent.type !== 'IfStatement') continue;
     let compares = false;
-    const look = (inner) => {
+    visit(parent.test, (inner) => {
       if (
-        ts.isBinaryExpression(inner)
-        && (inner.operatorToken.kind === ts.SyntaxKind.ExclamationEqualsEqualsToken || inner.operatorToken.kind === ts.SyntaxKind.ExclamationEqualsToken)
-        && (inner.left.getText(tree) === target || inner.right.getText(tree) === target)
+        inner.type === 'BinaryExpression'
+        && (inner.operator === '!==' || inner.operator === '!=')
+        && (sourceOf(text, inner.left) === target || sourceOf(text, inner.right) === target)
       ) compares = true;
-      ts.forEachChild(inner, look);
-    };
-    look(parent.expression);
+    });
     if (compares) return true;
   }
   return false;
@@ -135,7 +121,7 @@ export function scanChangeOnlyPaths(sources, { resolve = () => null } = {}) {
 
   const follow = (name, info, root, trail) => {
     for (const target of targetsOf(name, info)) {
-      const key = `${target.info.file}:${target.node.pos}`;
+      const key = `${target.info.file}:${target.node.start}`;
       if (seen.has(key)) continue;
       seen.add(key);
       walk(target.node, target.info, root, [...trail, name]);
@@ -144,39 +130,41 @@ export function scanChangeOnlyPaths(sources, { resolve = () => null } = {}) {
 
   function walk(node, info, root, trail) {
     const kind = rawWriteTarget(node);
-    if (kind && !isGuarded(node, info.tree) && !(kind === 'innerHTML' && isInsideRenderIfChanged(node))) {
-      const { line } = info.tree.getLineAndCharacterOfPosition(node.getStart(info.tree));
+    if (kind && !isGuarded(node, info.text) && !(kind === 'innerHTML' && isInsideRenderIfChanged(node))) {
+      const line = info.lineAt(node.start);
       const key = `${info.file}:${line}`;
       if (!findings.has(key)) {
-        findings.set(key, { file: info.file, line: line + 1, text: node.getText(info.tree).split('\n')[0].trim(), kind, root, trail });
+        findings.set(key, { file: info.file, line, text: sourceOf(info.text, node).split('\n')[0].trim(), kind, root, trail });
       }
     }
-    if (ts.isCallExpression(node)) {
-      if (ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'addEventListener') {
-        walk(node.expression, info, root, trail);
+    if (node.type === 'CallExpression') {
+      if (memberName(node.callee) === 'addEventListener') {
+        walk(node.callee, info, root, trail);
         return;
       }
-      if (ts.isIdentifier(node.expression)) follow(node.expression.text, info, root, trail);
+      if (isPlainCall(node)) follow(node.callee.name, info, root, trail);
     }
-    ts.forEachChild(node, (child) => walk(child, info, root, trail));
+    visit(node, (child) => {
+      if (child === node) return true;
+      walk(child, info, root, trail);
+      return false;
+    });
   }
 
   const startAt = (argument, info, root) => {
-    if (ts.isIdentifier(argument)) follow(argument.text, info, root, []);
+    if (argument.type === 'Identifier') follow(argument.name, info, root, []);
     else walk(argument, info, root, []);
   };
 
   for (const info of files.values()) {
-    const findRoots = (node) => {
-      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && REPEAT_ROOT_CALLS[node.expression.text]) {
-        node.arguments.forEach((argument) => startAt(argument, info, REPEAT_ROOT_CALLS[node.expression.text]));
+    visit(info.program, (node) => {
+      if (isPlainCall(node) && REPEAT_ROOT_CALLS[node.callee.name]) {
+        node.arguments.forEach((argument) => startAt(argument, info, REPEAT_ROOT_CALLS[node.callee.name]));
       }
-      if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && REPEAT_ROOT_CONSTRUCTORS[node.expression.text]) {
-        (node.arguments || []).forEach((argument) => startAt(argument, info, REPEAT_ROOT_CONSTRUCTORS[node.expression.text]));
+      if (node.type === 'NewExpression' && node.callee.type === 'Identifier' && REPEAT_ROOT_CONSTRUCTORS[node.callee.name]) {
+        node.arguments.forEach((argument) => startAt(argument, info, REPEAT_ROOT_CONSTRUCTORS[node.callee.name]));
       }
-      ts.forEachChild(node, findRoots);
-    };
-    findRoots(info.tree);
+    });
   }
 
   return [...findings.values()].sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);

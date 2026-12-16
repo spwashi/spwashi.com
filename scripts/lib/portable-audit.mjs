@@ -7,9 +7,9 @@
 
 import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import ts from '@typescript/typescript6';
 
 import { buildCssReaderIndex } from './css-readers.mjs';
+import { parseScript, sourceOf, stringValue } from './js-syntax.mjs';
 import { parseBrowserModuleImports } from '../typed/runtime-contracts/imports.mjs';
 
 const CATALOG_DIR = 'public/js/runtime/catalog';
@@ -81,53 +81,54 @@ function resolveImport(from, specifier) {
 
 function unwrapObjectLiteral(expr) {
   if (!expr) return null;
-  if (ts.isObjectLiteralExpression(expr)) return expr;
-  if (ts.isCallExpression(expr) && expr.arguments.length === 1) {
+  if (expr.type === 'ObjectExpression') return expr;
+  if (expr.type === 'CallExpression' && expr.arguments.length === 1) {
     return unwrapObjectLiteral(expr.arguments[0]);
   }
-  if (ts.isParenthesizedExpression(expr)) return unwrapObjectLiteral(expr.expression);
+  if (expr.type === 'ParenthesizedExpression') return unwrapObjectLiteral(expr.expression);
   return null;
 }
 
 function readStaticValue(node) {
   if (!node) return null;
-  if (ts.isStringLiteralLike(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
-    return node.text.trim();
-  }
-  if (ts.isArrayLiteralExpression(node)) {
+  const text = stringValue(node);
+  if (text !== undefined) return text.trim();
+  if (node.type === 'ArrayExpression') {
     return node.elements.map(readStaticValue).filter(Boolean);
   }
-  if (ts.isCallExpression(node) && node.arguments.length === 1) {
+  if (node.type === 'CallExpression' && node.arguments.length === 1) {
     return readStaticValue(node.arguments[0]);
   }
   return null;
 }
 
+/** A property's key as written, quotes dropped: `contract`, `'contract'`, or `["contract"]`. */
+const propertyKey = (source, prop) => sourceOf(source, prop.key).replace(/['"]/g, '');
+
+const isPropertyAssignment = (prop) => prop.type === 'Property' && prop.kind === 'init' && !prop.method && !prop.shorthand;
+
 /** Side-effect-free extraction of SPW_MODULE_EXPORT.contract from an ES module file. */
 export function extractModuleExportContract(source = '', filename = 'module.js') {
   if (!source.includes('SPW_MODULE_EXPORT') && !source.includes('spwModule')) return null;
-  const sf = ts.createSourceFile(filename, source, ts.ScriptTarget.ES2022, false, ts.ScriptKind.JS);
-  for (const stmt of sf.statements) {
-    if (!ts.isVariableStatement(stmt)) continue;
-    const isExported = stmt.modifiers?.some((mod) => mod.kind === ts.SyntaxKind.ExportKeyword);
-    if (!isExported) continue;
-    for (const decl of stmt.declarationList.declarations) {
-      const name = decl.name?.getText?.(sf);
+  const { program } = parseScript(filename, source, { lang: 'js' });
+  for (const stmt of program.body) {
+    if (stmt.type !== 'ExportNamedDeclaration' || stmt.declaration?.type !== 'VariableDeclaration') continue;
+    for (const decl of stmt.declaration.declarations) {
+      const name = decl.id.type === 'Identifier' ? decl.id.name : undefined;
       if (name !== 'SPW_MODULE_EXPORT' && name !== 'spwModule') continue;
-      const obj = unwrapObjectLiteral(decl.initializer);
+      const obj = unwrapObjectLiteral(decl.init);
       if (!obj) continue;
       for (const prop of obj.properties) {
-        if (!ts.isPropertyAssignment(prop)) continue;
-        const key = prop.name?.getText?.(sf)?.replace(/['"]/g, '');
-        if (key !== 'contract') continue;
-        const contractObj = unwrapObjectLiteral(prop.initializer);
+        if (!isPropertyAssignment(prop)) continue;
+        if (propertyKey(source, prop) !== 'contract') continue;
+        const contractObj = unwrapObjectLiteral(prop.value);
         if (!contractObj) continue;
         const out = {};
         for (const field of contractObj.properties) {
-          if (!ts.isPropertyAssignment(field)) continue;
-          const fieldName = field.name?.getText?.(sf)?.replace(/['"]/g, '');
+          if (!isPropertyAssignment(field)) continue;
+          const fieldName = propertyKey(source, field);
           if (!fieldName) continue;
-          const value = readStaticValue(field.initializer);
+          const value = readStaticValue(field.value);
           if (value != null) out[fieldName] = value;
         }
         return Object.keys(out).length ? out : null;
