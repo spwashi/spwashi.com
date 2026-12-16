@@ -1,5 +1,5 @@
 import path from 'node:path';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 /** Binding failures are actionable independently of the legacy JS inference debt. */
 const BINDING_CODES = new Set([
     1192, // no default export

@@ -4,7 +4,7 @@ import { lstat, readFile, realpath } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { promisify } from 'node:util';
 import { findStartTags, parseTagAttributes } from '../typed/sitemap/helpers.mjs';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 import { isServedPath } from '../typed/shared/build-topology.mjs';
 
 const run = promisify(execFile);
