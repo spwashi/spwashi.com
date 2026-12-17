@@ -178,9 +178,9 @@
   }
 }
 
-/* Summoned satchel (?spw-satchel=rail, a demo): until it is open, the satchel
-   leaves the screen to the rail's $, and the rail keeps vertical swipes so a
-   swipe up on it can summon the satchel. */
+/* Summoned satchel (the phone default, or ?spw-satchel=rail): until it is open,
+   the satchel leaves the screen to the rail's $, and the rail keeps vertical
+   swipes so a swipe up on it can summon the satchel. */
 html[data-spw-satchel-summon="rail"] :where([data-spw-chrome-role="state-inspector"]:not([data-spw-state-inspector="open"])) {
   display: none;
 }

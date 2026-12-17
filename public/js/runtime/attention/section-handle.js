@@ -969,13 +969,19 @@ function noteActivation(target) {
   return true;
 }
 
-/* Summoned satchel, a demo behind ?spw-satchel=rail: the rail carries a small
-   $ (substrate, where the page's state is kept) and a swipe up on the rail asks
-   for the satchel, so the satchel's own launcher can leave the screen. */
+/* Summoned satchel: the rail carries a small $ (substrate, where the page's
+   state is kept) and a swipe up on the rail asks for the satchel, so the
+   satchel's own launcher can leave the screen. On a phone this is the default,
+   because a launcher stacked over the rail covers the text it floats over.
+   ?spw-satchel=rail turns it on at any width; ?spw-satchel=launcher keeps the
+   separate launcher. */
 function readSatchelSummon() {
   try {
-    return new URLSearchParams(globalThis.location?.search || '').get('spw-satchel') === 'rail'
-      || document.documentElement.dataset.spwSatchelSummon === 'rail';
+    const param = new URLSearchParams(globalThis.location?.search || '').get('spw-satchel');
+    if (param === 'launcher') return false;
+    return param === 'rail'
+      || document.documentElement.dataset.spwSatchelSummon === 'rail'
+      || Boolean(window.matchMedia?.(HANDLE_COMPACT_QUERY).matches);
   } catch {
     return false;
   }
