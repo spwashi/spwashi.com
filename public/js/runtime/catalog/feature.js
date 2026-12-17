@@ -588,6 +588,23 @@ export const FEATURE_DEFS = [
     load: () => import('../../modules/home/section-index.js'),
   },
   {
+    id: 'home-wonder-door',
+    layer: MODULE_LAYERS.FEATURE,
+    when: MOUNT_WHEN.VISIBLE,
+    route: 'home',
+    selector: '[data-home-wonder]',
+    rootMode: 'single',
+    describes: 'home[wonder]{date.pick}<door> the hero chip opens one topic or room a day, the same for every reader, chosen from the doors the page lists',
+    updates: [
+      'temporal:data-home-wonder-key',
+      'structural:aria-label',
+    ],
+    evaluates: [],
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'element-state'],
+    load: () => import('../../modules/home/wonder-door.js'),
+  },
+  {
     id: 'promo-wonder-cycle',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.VISIBLE,
