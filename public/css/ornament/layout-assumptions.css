@@ -33,7 +33,6 @@ html[data-spw-layout-assumptions-active="true"][data-spw-layout-correction*="tra
   .spw-section-handle-shell[data-spw-layout-assumption-correction="travel-row-split"]
 ) {
   max-inline-size: var(--spw-floating-handle-max-inline-size, calc(100vi - 1.3rem));
-  opacity: var(--spw-floating-secondary-opacity, 0.86);
 }
 
 html[data-spw-layout-assumptions-active="true"][data-spw-layout-correction*="clearance-measured"] :where(
