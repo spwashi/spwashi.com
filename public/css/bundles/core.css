@@ -26232,9 +26232,10 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
   }
 }
 
-/* Summoned satchel (the phone default, or ?spw-satchel=rail): until it is open,
-   the satchel leaves the screen to the rail's $, and the rail keeps vertical
-   swipes so a swipe up on it can summon the satchel. */
+/* Summoned satchel (the phone default, or ?spw-satchel=rail): while the rail is
+   on screen and the satchel is closed, the satchel leaves the screen to the
+   rail's $, and the rail keeps vertical swipes so a swipe up on it can summon
+   the satchel. section-handle.js sets the flag only while the rail shows. */
 html[data-spw-satchel-summon="rail"] :where([data-spw-chrome-role="state-inspector"]:not([data-spw-state-inspector="open"])) {
   display: none;
 }

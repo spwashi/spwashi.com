@@ -568,6 +568,7 @@ function createSectionHandleState() {
     travelTargetId: '',
     compact: window.matchMedia(HANDLE_COMPACT_QUERY).matches,
     manualCompact: false,
+    satchelSummon: false,
     storyOverlay: '',
     storyTimer: 0,
   };
@@ -634,9 +635,10 @@ function syncSectionHandlePhase(shell, handle, phase) {
   setHandlePhase(handle, phase);
 }
 
-function syncSectionHandleVisibility(handle, shell, visible) {
+function syncSectionHandleVisibility(handle, shell, visible, satchelSummon = false) {
   setHandleState(handle, visible ? 'visible' : 'hidden');
   setHandleState(shell, visible ? 'visible' : 'hidden');
+  syncSatchelSummonFlag(satchelSummon, visible);
   requestFloatingChromeSync({
     source: 'attention-architecture',
     reason: visible ? 'section-handle-visible' : 'section-handle-hidden',
@@ -974,17 +976,28 @@ function noteActivation(target) {
    satchel's own launcher can leave the screen. On a phone this is the default,
    because a launcher stacked over the rail covers the text it floats over.
    ?spw-satchel=rail turns it on at any width; ?spw-satchel=launcher keeps the
-   separate launcher. */
+   separate launcher. Only the URL is an override: the phone default is read
+   again whenever the viewport crosses the compact width, so a rotated phone
+   gets the answer for its new width. */
 function readSatchelSummon() {
   try {
     const param = new URLSearchParams(globalThis.location?.search || '').get('spw-satchel');
     if (param === 'launcher') return false;
-    return param === 'rail'
-      || document.documentElement.dataset.spwSatchelSummon === 'rail'
-      || Boolean(window.matchMedia?.(HANDLE_COMPACT_QUERY).matches);
+    if (param === 'rail') return true;
+    return Boolean(window.matchMedia?.(HANDLE_COMPACT_QUERY).matches);
   } catch {
     return false;
   }
+}
+
+/* The html flag is what hides the satchel's own launcher, so it is set only
+   while the rail that replaces it is on screen. At the top of a page, before
+   the rail appears, the launcher stays the way in. */
+function syncSatchelSummonFlag(summon, visible) {
+  const html = document.documentElement;
+  const want = summon && visible;
+  if (want && html.dataset.spwSatchelSummon !== 'rail') html.dataset.spwSatchelSummon = 'rail';
+  else if (!want && html.dataset.spwSatchelSummon) delete html.dataset.spwSatchelSummon;
 }
 
 async function summonSatchel(source) {
@@ -1093,7 +1106,7 @@ function updateSectionHandleState({
   syncSectionHandleSections(sections, state.activeIndex, approach);
   syncSectionHandleAvailability(refs, state.activeIndex, sections.length);
   syncRegionKinTravel(refs, sections, state.activeIndex);
-  syncSectionHandleVisibility(handle, shell, visible);
+  syncSectionHandleVisibility(handle, shell, visible, state.satchelSummon);
   syncBottomLaneHandlePressure(state, shell, refs.toggleButton);
 
   writePageSectionDatasets(snapshot);
@@ -1443,11 +1456,14 @@ function createSectionHandleController({
       syncCrumbExpression(shell, { section: railHandle(ensureSectionId(sections[state.activeIndex], state.activeIndex)) });
     }).catch(() => {});
   }
-  const satchelSummon = readSatchelSummon();
-  if (satchelSummon) {
-    if (refs.satchelButton instanceof HTMLButtonElement) refs.satchelButton.hidden = false;
-    if (document.documentElement.dataset.spwSatchelSummon !== 'rail') document.documentElement.dataset.spwSatchelSummon = 'rail';
-  }
+  const syncSatchelSummon = () => {
+    state.satchelSummon = readSatchelSummon();
+    if (refs.satchelButton instanceof HTMLButtonElement) refs.satchelButton.hidden = !state.satchelSummon;
+    // A resize that leaves the rail's reading unchanged skips the update, so
+    // the flag follows the new answer here too.
+    syncSatchelSummonFlag(state.satchelSummon, shell.getAttribute(HANDLE_STATE_ATTR) === 'visible');
+  };
+  syncSatchelSummon();
   let swipeArmed = false;
   let suppressClick = false;
   const armClickSuppress = () => {
@@ -1467,7 +1483,7 @@ function createSectionHandleController({
     swipeArmed = false;
     const dx = (event.clientX || 0) - swipeStartX;
     const dy = (event.clientY || 0) - swipeStartY;
-    if (satchelSummon && dy < -SECTION_HANDLE_SWIPE_DELTA_PX && Math.abs(dy) > Math.abs(dx)) {
+    if (state.satchelSummon && dy < -SECTION_HANDLE_SWIPE_DELTA_PX && Math.abs(dy) > Math.abs(dx)) {
       armClickSuppress();
       event.preventDefault();
       void summonSatchel('swipe');
@@ -1596,6 +1612,7 @@ function createSectionHandleController({
 
   const onResize = () => {
     syncCompactPreference();
+    syncSatchelSummon();
     runUpdate('resize');
   };
 
@@ -1712,6 +1729,7 @@ function createSectionHandleController({
     updateLane.cancel();
     window.clearTimeout(state.travelTimer);
     shell.remove();
+    syncSatchelSummonFlag(false, false);
     handle.hidden = false;
     clearAttributes(handle, [HANDLE_ENHANCED_ATTR, HANDLE_PHASE_ATTR, HANDLE_AVAILABILITY_ATTR, WONDER_ENTRY_ATTR, APPROACH_ATTR]);
     sections.forEach((section) => {
