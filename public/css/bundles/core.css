@@ -26232,9 +26232,10 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
   }
 }
 
-/* Summoned satchel (?spw-satchel=rail, a demo): until it is open, the satchel
-   leaves the screen to the rail's $, and the rail keeps vertical swipes so a
-   swipe up on it can summon the satchel. */
+/* Summoned satchel (the phone default, or ?spw-satchel=rail): while the rail is
+   on screen and the satchel is closed, the satchel leaves the screen to the
+   rail's $, and the rail keeps vertical swipes so a swipe up on it can summon
+   the satchel. section-handle.js sets the flag only while the rail shows. */
 html[data-spw-satchel-summon="rail"] :where([data-spw-chrome-role="state-inspector"]:not([data-spw-state-inspector="open"])) {
   display: none;
 }
@@ -26597,10 +26598,11 @@ html[data-spw-state-inspector][data-spw-state-inspector-open] :where(
     transform: var(--spw-floating-handle-transform, none) translateY(0);
   }
 
-  html[data-spw-bottom-lane-managed="true"][data-spw-bottom-lane-mode="crowded"] :where(
-    .spw-section-handle-shell[data-spw-handle-shell-state="collapsed"]
-  ) {
-    opacity: var(--spw-floating-secondary-opacity, 0.86);
+  /* On a phone the rail sits over the text it moves through, so it stays at
+     full opacity: a faded rail lets that text show through, and neither reads.
+     Crowding is answered by the lane math, not by fading. */
+  .spw-section-handle-shell[data-spw-handle-state="visible"] {
+    opacity: 1;
   }
 
   html[data-spw-bottom-lane-managed="true"][data-spw-bottom-lane-mode="crowded"] .spw-nav:not(.is-open) .spw-nav-strip {
