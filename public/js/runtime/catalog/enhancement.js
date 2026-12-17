@@ -471,6 +471,7 @@ export const ENHANCEMENT_DEFS = [
       'html:flourish:--spw-accent-color-2',
       'html:flourish:--field-balance',
       'html:flourish:data-spw-wonder-memory-state',
+      'html:flourish:data-spw-wonder-primed',
     ],
     evaluates: ['visual', 'visual-model'],
     timingArc: 'visible-visual',
@@ -887,6 +888,7 @@ export const ENHANCEMENT_DEFS = [
     describes: 'state[satchel]{inspect.modify.serialize.feedback}',
     updates: [
       'html:inspect:data-spw-state-inspector',
+      'html:inspect:data-spw-state-inspector-open',
       'html:inspect:data-spw-state-inspector-changed',
       'html:inspect:data-spw-state-serialization-dimensions',
       'html:inspect:data-spw-debug-mode',
@@ -1282,6 +1284,7 @@ export const ENHANCEMENT_DEFS = [
       'inspect:data-spw-annotation-state',
       'inspect:data-spw-annotation-match',
       'inspect:data-spw-annotation-source',
+      'html:inspect:data-spw-annotation-matched',
     ],
     evaluates: ['semantics'],
     timingArc: 'visible-annotation',

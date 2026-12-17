@@ -93,24 +93,24 @@
   --spw-chrome-floor-console: 5.5rem;
 }
 
-:root:has([data-spw-state-inspector-root]) {
+:root[data-spw-state-inspector] {
   --spw-chrome-floor-inspector: 3.35rem;
 }
 
-:root:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
+:root[data-spw-state-inspector][data-spw-state-inspector-open] {
   --spw-chrome-floor-inspector: 11.5rem;
 }
 
-:root:has(.spw-console):has([data-spw-state-inspector-root]) {
+:root:has(.spw-console)[data-spw-state-inspector] {
   --spw-chrome-floor-stack: 4.85rem;
 }
 
 @media (max-width: 45rem) {
-  :root:has([data-spw-state-inspector-root]) {
+  :root[data-spw-state-inspector] {
     --spw-chrome-floor-inspector: 4.1rem;
   }
 
-  :root:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
+  :root[data-spw-state-inspector][data-spw-state-inspector-open] {
     --spw-chrome-floor-inspector: 13.5rem;
   }
 
@@ -118,7 +118,7 @@
     --spw-chrome-floor-handle: 3.85rem;
   }
 
-  :root:has(.spw-section-handle[data-spw-handle-state="visible"], [data-spw-chrome-role="section-handle"][data-spw-handle-state="visible"]):has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
+  :root:has(.spw-section-handle[data-spw-handle-state="visible"], [data-spw-chrome-role="section-handle"][data-spw-handle-state="visible"])[data-spw-state-inspector][data-spw-state-inspector-open] {
     --spw-chrome-floor-stack: 14.25rem;
   }
 }

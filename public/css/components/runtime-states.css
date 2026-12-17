@@ -590,7 +590,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     opacity: 1;
   }
 
-  :root:has([data-spw-state-inspector-root]) .spw-state-inspector__launch[data-spw-page-state-mirror]::before {
+  :root[data-spw-state-inspector] .spw-state-inspector__launch[data-spw-page-state-mirror]::before {
     inset-inline-end: 0;
     max-inline-size: var(--spw-floating-satchel-lane, min(11.5rem, calc(50vw - 0.8rem)));
   }

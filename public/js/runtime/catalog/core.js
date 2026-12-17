@@ -131,6 +131,7 @@ export const CORE_DEFS = [
       'structural:data-spw-shell-tune-surface',
       'structural:data-spw-attention-posture',
       'html:structural:data-spw-shell-scroll-lock',
+      'html:structural:data-spw-menu-sheet',
       'html:measure:data-spw-shell-scroll-y',
       'html:measure:--spw-shell-menu-offset',
     ],

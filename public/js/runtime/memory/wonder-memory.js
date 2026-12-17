@@ -190,6 +190,15 @@ function clearRootState(root) {
     root.style.removeProperty('--field-balance');
 }
 
+const PRIMED_TARGET_SELECTOR = '[data-spw-wonder-state]:not([data-spw-wonder-state=""])';
+
+/* True when any target carries a wonder state. The module that applies wonder
+   memory mirrors this onto <html>, so page CSS can key off a root flag instead
+   of a page-wide body:has([data-spw-wonder-state]) query. */
+export function hasPrimedWonderTarget(root = document) {
+    return Boolean(root.querySelector?.(PRIMED_TARGET_SELECTOR));
+}
+
 function collectTargets(root = document) {
     if (root instanceof Element) {
         return [

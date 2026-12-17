@@ -1235,8 +1235,10 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
     z-index: var(--z-drawer);
   }
 
-  html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"])::after,
-  html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"])::after {
+  /* shell-disclosure.js mirrors the open toggle sheet onto <html>; an
+     html:has(.site-header ...) query here restyled the whole page on every
+     DOM insert. */
+  html[data-spw-menu-sheet="open"]::after {
     content: "";
     position: fixed;
     inset: 0;
@@ -1259,8 +1261,9 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
     z-index: var(--spw-local-layer-overlay);
   }
 
-  html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"]) .spw-state-inspector[data-spw-state-inspector="closed"]:not([data-spw-satchel-positioned="user"]),
-  html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"]) .spw-state-inspector[data-spw-state-inspector="closed"]:not([data-spw-satchel-positioned="user"]) {
+  /* The repeated attribute keeps the (0,5,1) weight the old :has() form had,
+     so these still outrank the floating chrome's own visibility rules. */
+  html[data-spw-menu-sheet="open"][data-spw-menu-sheet][data-spw-menu-sheet][data-spw-menu-sheet][data-spw-menu-sheet] .spw-state-inspector[data-spw-state-inspector="closed"]:not([data-spw-satchel-positioned="user"]) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1270,8 +1273,7 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
       transform 160ms var(--shell-ease, ease);
   }
 
-  html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"]) :where(.spw-section-handle, .spw-section-handle-shell, .hook-invitation, [data-spw-floating-chrome]:not([data-spw-chrome-role="site-search"])),
-  html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"]) :where(.spw-section-handle, .spw-section-handle-shell, .hook-invitation, [data-spw-floating-chrome]:not([data-spw-chrome-role="site-search"])) {
+  html[data-spw-menu-sheet="open"][data-spw-menu-sheet][data-spw-menu-sheet][data-spw-menu-sheet][data-spw-menu-sheet] :where(.spw-section-handle, .spw-section-handle-shell, .hook-invitation, [data-spw-floating-chrome]:not([data-spw-chrome-role="site-search"])) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;

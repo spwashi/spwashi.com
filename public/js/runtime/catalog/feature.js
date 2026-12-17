@@ -694,6 +694,7 @@ export const FEATURE_DEFS = [
       'html:inspect:data-spw-field-context',
       'html:flourish:data-spw-field-gesture',
       'html:flourish:data-spw-field-wonder',
+      'html:flourish:data-spw-brace-gesture',
     ],
     evaluates: ['routing', 'semantics', 'semantic-density', 'spacing-semantics'],
     timingArc: 'visible-gesture',

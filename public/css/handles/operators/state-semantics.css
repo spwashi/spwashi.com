@@ -1112,9 +1112,11 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 
 /* When a vocabulary term is primed (via wonder-memory, annotation, or explicit data attr)
    it participates in the larger resonance field — supports priming wonder mechanics
-   and easter-egg-like moments of recognition. */
-body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) [data-spw-vocabulary-term],
-body:has([data-spw-annotation-match]) [data-spw-vocabulary-term] {
+   and easter-egg-like moments of recognition. wonder-memory.js and
+   annotation-layer.js flag <html>; a body:has(...) query here restyled the
+   whole page on every DOM insert. The repeated attribute keeps its weight. */
+html[data-spw-wonder-primed="true"][data-spw-wonder-primed] [data-spw-vocabulary-term],
+html[data-spw-annotation-matched="true"] [data-spw-vocabulary-term] {
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 3px;
@@ -1144,13 +1146,11 @@ body:has([data-spw-annotation-match]) [data-spw-vocabulary-term] {
 
 /* Primed containment → cauldron tether (additive, inside gesture block).
    A charged/armed brace signals local value ready for gathering; the cauldron
-   host and any primed ingredients receive a soft visual echo without new tokens. */
-body:has([data-spw-gesture="armed"][data-spw-form="brace"]) [data-spw-cauldron],
-body:has([data-spw-gesture="charging"][data-spw-form="brace"]) [data-spw-cauldron],
-body:has([data-spw-gesture="sustained"][data-spw-form="brace"]) [data-spw-cauldron],
-body:has([data-spw-gesture="armed"][data-spw-form="brace"]) [data-spw-cauldron-mirror],
-body:has([data-spw-gesture="charging"][data-spw-form="brace"]) [data-spw-cauldron-mirror],
-body:has([data-spw-gesture="sustained"][data-spw-form="brace"]) [data-spw-cauldron-mirror] {
+   host and any primed ingredients receive a soft visual echo without new tokens.
+   brace-gestures.js flags <html> while any brace is armed, charging or
+   sustained; the repeated attribute keeps the old body:has() weight. */
+html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron],
+html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron-mirror] {
   --cauldron-tether: color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
   box-shadow: 0 0 0 1px var(--cauldron-tether);
 }

@@ -13,12 +13,20 @@ import {
     uniqueAccentValues,
     withAlpha
 } from '/public/js/semantic/accent-palette.js';
-import { applyWonderMemoryState } from '/public/js/runtime/memory/wonder-memory.js';
+import { writeDatasetValue } from '/public/js/kernel/dom-contracts.js';
+import { applyWonderMemoryState, hasPrimedWonderTarget } from '/public/js/runtime/memory/wonder-memory.js';
 const INSTANCE_MAP = new WeakMap();
 const activeInstances = new Set();
 const PARTICLE_TYPES = new Set(['wave', 'vortex', 'crystal', 'resonance']);
 let trackerCleanup = null;
 let settingsCleanup = null;
+/* Page CSS that reacts to any primed wonder target (vocabulary underline,
+   section handle tint) keys off this root flag; a body:has() query there
+   restyled the whole page on every DOM insert. */
+function applyWonderMemory() {
+    applyWonderMemoryState();
+    writeDatasetValue(document.documentElement, 'spwWonderPrimed', hasPrimedWonderTarget() ? 'true' : null);
+}
 function notifyRecentPathChange() {
     activeInstances.forEach((instance) => {
         try {
@@ -27,7 +35,7 @@ function notifyRecentPathChange() {
             console.warn('[CanvasAccent] Failed to refresh recent-path bias.', error);
         }
     });
-    applyWonderMemoryState();
+    applyWonderMemory();
 }
 function ensureSharedListeners() {
     if (!trackerCleanup) {
@@ -86,7 +94,7 @@ export function initSpwCanvasAccents(ctx, root) {
         activeInstances.add(instance);
         created.push(instance);
     });
-    applyWonderMemoryState();
+    applyWonderMemory();
     return () => {
         created.forEach((instance) => {
             instance.destroy();

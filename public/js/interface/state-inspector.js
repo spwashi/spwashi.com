@@ -878,6 +878,14 @@ function setOpen(satchelEl, open) {
   const panel = satchelEl.querySelector('.spw-state-inspector__panel');
   if (!(launch instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) return;
   satchelEl.dataset.spwStateInspector = open ? 'open' : 'closed';
+  // Mirror onto <html> so page CSS keys off a root attribute instead of a
+  // page-wide :root:has([data-spw-state-inspector-root]...) query.
+  writeRuntimeDatasetValues(document.documentElement, {
+    spwStateInspectorOpen: open ? 'true' : null,
+  }, {
+    source: 'state-inspector',
+    reason: open ? 'inspector-open' : 'inspector-closed',
+  });
   launch.setAttribute('aria-expanded', open ? 'true' : 'false');
   panel.hidden = !open;
   updateStatus(satchelEl, open ? 'Satchel opened.' : formatPageStateLabel());
@@ -1321,6 +1329,7 @@ export function initStateInspector() {
     root.remove();
     writeRuntimeDatasetValues(document.documentElement, {
       spwStateInspector: null,
+      spwStateInspectorOpen: null,
     }, {
       source: 'state-inspector',
       reason: 'inspector-cleanup',

@@ -497,6 +497,17 @@ function resolveStableId(el) {
    Gesture state + semantic field output
    ========================================================================== */
 
+const PRIMED_BRACE_SELECTOR = '[data-spw-form="brace"]:is([data-spw-gesture="armed"], [data-spw-gesture="charging"], [data-spw-gesture="sustained"])';
+
+/* The cauldron tether in state-semantics.css keys off this root flag instead
+   of a page-wide body:has([data-spw-gesture][data-spw-form="brace"]) query,
+   which restyled the whole page on every DOM insert. */
+function syncPrimedBraceRoot(el) {
+  const html = document.documentElement;
+  if (el?.dataset?.spwForm !== 'brace' && !html.dataset.spwBraceGesture) return;
+  writeDatasetValue(html, 'spwBraceGesture', document.querySelector(PRIMED_BRACE_SELECTOR) ? 'primed' : null);
+}
+
 function setGesture(el, meta, gesture, options = {}) {
   if (!el) return;
 
@@ -519,6 +530,7 @@ function setGesture(el, meta, gesture, options = {}) {
     if (el.hasAttribute && el.hasAttribute('aria-description')) {
       el.removeAttribute('aria-description');
     }
+    syncPrimedBraceRoot(el);
     return;
   }
 
@@ -560,6 +572,7 @@ function setGesture(el, meta, gesture, options = {}) {
   }
 
   updateFieldHormones(meta, gesture);
+  syncPrimedBraceRoot(el);
 }
 
 function updateFieldHormones(meta, gesture) {
@@ -1429,6 +1442,7 @@ export const SPW_MODULE_EXPORT = Object.freeze({
       const body = document.body;
       if (!body) return;
       delete body.dataset.braceGesturesInit;
+      writeDatasetValue(document.documentElement, 'spwBraceGesture', null);
       body.removeEventListener('pointerenter', onPointerEnter, true);
       body.removeEventListener('pointerleave', onPointerLeave, true);
       body.removeEventListener('pointerdown', onPointerDown, true);
