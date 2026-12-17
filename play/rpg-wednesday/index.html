@@ -65,7 +65,7 @@
                 <p data-spw-textual-role="lede">A homebrew tabletop game my team plays on Wednesdays, with a table you can pull a chair up to on your own time: make a character, bring a doodle for the table to try, or keep a sheet of your own. This page is the table between sessions: who is in town, what the market needs, and how a drawing becomes part of the world.</p>
                 <nav class="hook-invitation wrap-jobs" aria-label="Spw wrap jobs" data-spw-feature="wrap-jobs" data-spw-semantic-expression="rpg[wrap]{rail}">
                     <a class="spw-chip" data-spw-handle="true" href="#rpg-wednesday" data-spw-operator="mode" data-spw-action="sit" data-spw-semantic-expression="rpg[orientation]{sit[open]}<display>" aria-label="Sit a lens to change what this room shows"><span data-spw-copy-depth="entry">change view</span><span data-spw-copy-depth="normal">[orientation] sit lens</span><span data-spw-copy-depth="technical">rpg[orientation]{sit[open]}&lt;display&gt;</span></a>
-                    <a class="spw-chip" data-spw-handle="true" href="#weekly-affairs" data-spw-operator="direction" data-spw-action="travel" data-spw-semantic-expression="rooms{travel}<navigate>" aria-label="Move to this week's market pressure"><span data-spw-copy-depth="entry">next room</span><span data-spw-copy-depth="normal">{rooms} sale clock</span><span data-spw-copy-depth="technical">rooms{travel}&lt;navigate&gt;</span></a>
+                    <a class="spw-chip" data-spw-handle="true" href="#weekly-affairs" data-spw-operator="direction" data-spw-action="travel" data-spw-semantic-expression="rooms{travel}<navigate>" aria-label="Move to this week's table pressure"><span data-spw-copy-depth="entry">next room</span><span data-spw-copy-depth="normal">{rooms} this week</span><span data-spw-copy-depth="technical">rooms{travel}&lt;navigate&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="#rpg-wednesday" data-spw-operator="scene" data-spw-action="enter" data-spw-semantic-expression="(look){stage}<learn>" aria-label="Enter the table scene"><span data-spw-copy-depth="entry">look closer</span><span data-spw-copy-depth="normal">(look) learn more</span><span data-spw-copy-depth="technical">(look){stage}&lt;learn&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/search/?q=%5Borientation%5D" data-spw-operator="wonder" data-spw-action="inspect" data-spw-semantic-expression="?orientation{kin}<learn>" aria-label="Search expressions that sit in [orientation]"><span data-spw-copy-depth="entry">find related</span><span data-spw-copy-depth="normal">?[orientation]</span><span data-spw-copy-depth="technical">?orientation{kin}&lt;learn&gt;</span></a>
                 </nav>
@@ -85,10 +85,10 @@
                         <strong>Bring a doodle</strong>
                         <span>Paper, a photo, a screenshot. The table tries it before anyone hires anyone.</span>
                     </a>
-                    <a class="rpg-quick-action" href="#weekly-affairs" data-spw-concept="sale-clock" data-spw-domain="play" data-spw-grounding="late-summer-market" data-spw-attention="try" data-spw-behavior="open">
-                        <span class="frame-card-sigil">@sale_clock</span>
-                        <strong>Open the Sale Clock</strong>
-                        <span>Late-summer market pressure for August 26: coupon scroll, succotash pact, fridge pickle.</span>
+                    <a class="rpg-quick-action" href="#weekly-affairs" data-spw-concept="weekly-affairs" data-spw-domain="play" data-spw-grounding="december-host" data-spw-attention="try" data-spw-behavior="open">
+                        <span class="frame-card-sigil">@weekly_affairs</span>
+                        <strong>Open this week</strong>
+                        <span>Wednesday, December 16. One artifact that can travel: a card, a shared pot, pie service, or a recap.</span>
                     </a>
                     <a class="rpg-quick-action" href="#local-gameplay-kit" data-spw-concept="table-kit" data-spw-domain="play" data-spw-grounding="tonight-brief" data-spw-attention="try" data-spw-behavior="open">
                         <span class="frame-card-sigil">@local_kit</span>
@@ -173,7 +173,7 @@
                            data-spw-narrative-copy="playable-hook"
                            data-spw-copy-label="Playable hook"
                            data-spw-copy-purpose="read-aloud">
-                            Next table: Wednesday. Bring a doodle or one late-summer pressure. Leave with one artifact that can be read aloud.
+                            Next table: Wednesday, December 16. If you are in the live, name one thing the table should try. Leave with one sentence someone can read aloud.
                         </p>
                         <ul class="spw-copy-motif-strip" aria-label="RPG Wednesday copy motifs">
                             <li>session</li>
@@ -291,12 +291,13 @@
                            data-spw-copy-label="Cycle-end streak production"
                            data-spw-copy-role="ritual"
                            data-spw-copy-purpose="session-framing">
-                            Wednesday, August 26, 2026 is a stacked clock: B-cycle close and the weekly table on one night.
-                            The wager stays the same — can public play become language, story memory, and
-                            proof worth funding? This week’s seed is late-summer market pressure: a deal that expires,
-                            corn that will not wait, a coupon that is a one-use scroll. Bring one of those to the table
-                            and leave with one artifact — brief, card, scene prompt, image packet, or library note —
-                            that survives a read-aloud or screenshot.
+                            Wednesday, December 16, 2026 sits between closes. The December 13 close is written.
+                            The next close is December 26. The wager stays the same — can public play become language,
+                            story memory, and proof worth funding? This week’s seed is a hospitable artifact: a card,
+                            a shared pot, pie service, or a recap small enough to enter another household. The late-summer
+                            market record stays dated where it happened. Bring one of those to the table and leave with
+                            one artifact — brief, card, scene prompt, image packet, or library note — that survives a
+                            read-aloud or screenshot.
                         </p>
                         <div class="spw-reason-strip" aria-label="RPG Wednesday reasons">
                             <div>
@@ -392,7 +393,7 @@
                             </p>
                         </section>
                         <div class="spw-wisdom-deck" aria-label="RPG Wednesday repeatable wonder seeds">
-                            <article class="spw-wisdom-card" data-spw-semantic-cluster="play culinary" data-spw-semantic-expression="service[ritual]{repair.timing}">
+                            <article class="spw-wisdom-card" data-spw-semantic-cluster="play culinary" data-spw-semantic-expression="service[ritual]{repair, timing}">
                                 <strong>Service ritual</strong>
                                 <p>A shared meal can carry etiquette, debt, care, refusal, repair, and rank. Library tea cake, market-day stew, or lantern broth can say what a speech would flatten.</p>
                                 <code>meal -> relation</code>
@@ -483,11 +484,15 @@
                             <span>A local campaign surface can hold ritual greens, soft coral warnings, and a few stable signs without pretending this is canon art.</span>
                         </figcaption>
                     </figure>
-                    <figure class="image-study topic-photo-card campaign-mood-card">
-                        <img src="/public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-display.webp" alt="A physical brass balance scale holding market pies, showing physical weight trade mechanics." width="640" height="640" loading="lazy" decoding="async">
+                    <figure class="image-study topic-photo-card campaign-mood-card" data-spw-image-prominence="supporting" data-spw-image-shape="square" data-spw-accent="resonance" data-spw-accent-palette="warm" data-spw-accent-anchor="wapboy market pie balance portrayal" data-spw-accent-operator="potential">
+                        <picture>
+                            <source srcset="/public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-thumb.avif 320w, /public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-display.avif 640w, /public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-hero.avif 1024w" sizes="(max-width: 48rem) 92vw, 28rem" type="image/avif">
+                            <source srcset="/public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-thumb.webp 320w, /public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-display.webp 640w, /public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-hero.webp 1024w" sizes="(max-width: 48rem) 92vw, 28rem" type="image/webp">
+                            <img src="/public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-display.webp" alt="A small round orange-headed performer stands beneath an enormous berry pie balanced like a hat in a warmly lit market." width="640" height="640" loading="lazy" decoding="async">
+                        </picture>
                         <figcaption>
-                            <strong>Physical market prop: Pie Balance</strong>
-                            <span>Physical trade props like this market pie balance scale make scarcity, weight, and merchant exchanges tactile before numbers get written down.</span>
+                            <strong>Market balance rehearsal</strong>
+                            <span>Midjourney portrayal study. One possible performer holds an enormous berry pie in a warm market. It tests scale, service, and restraint. It does not replace WAPboy’s canonical drawing. The same study sits with the prophecy below.</span>
                         </figcaption>
                     </figure>
                     <figure class="image-study topic-photo-card campaign-mood-card">
@@ -948,10 +953,10 @@
                 </header>
                 <p data-spw-textual-role="note">A campaign can increment more than plot. Pantry state, crop experiments, local ingredients, recipes, and slow hobbies all give the week somewhere practical to accumulate. This is also a good place to practice <a href="/topics/math/statistical-analysis/">small evidence habits</a>, <a href="/topics/math/scale-intuition/">scale awareness</a>, and <a href="/topics/software/algorithms/">layout as procedure</a> without leaving the story surface behind.</p>
                 <div class="frame-grid" data-spw-composition-flow="grid" data-spw-pack="fill">
-                    <div class="spw-panel" data-spw-pack-span="full" data-spw-kind="panel" data-spw-role="reference" data-spw-semantic-expression="table[late_summer]{sale}">
-                        <p class="spec-kicker">This week’s pressure · Saturday, August 22</p>
-                        <h3>The Sale Clock</h3>
-                        <p>A grocery deal is a timer. A coupon is a one-use scroll. Cook or trade before the mark-down vanishes. Kitchen list: <a href="/recipes/#chicagoland-season">Early September, Chicagoland</a>. Food line: <a href="/now/">Now</a>. Keepers: <a href="/play/rpg-wednesday/world/#seasonal-ecology">seasonal ecology</a>. At the table, pick one beat: succotash pact, fridge pickle, peach hospitality, or a keeper (forage, trail, nest-cooling).</p>
+                    <div class="spw-panel" data-spw-pack-span="full" data-spw-kind="panel" data-spw-role="reference" data-spw-semantic-expression="table[december]{close; host; return}">
+                        <p class="spec-kicker">This week’s pressure · Wednesday, December 16</p>
+                        <h3>The Traveling Artifact</h3>
+                        <p>December keeps the 13th and the 26th. The <time datetime="2026-12-13">December 13</time> close is written. This table is the week between, before the <time datetime="2026-12-26">December 26</time> close. Cook, draw, or trade one thing that can enter another household. Season score: <a href="/recipes/#production-december">December holiday transition</a>. A pot that already has a method: <a href="/recipes/#halloween-lantern-pot">lantern pot</a>. Food line: <a href="/now/">Now</a>. The August market record stays on <a href="/play/rpg-wednesday/world/#seasonal-ecology">seasonal ecology</a>. At the table, pick one beat: traveling card, shared pot, pie service, or a recap someone else can read.</p>
                     </div>
                     <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
                         <h3>Crops as world-state</h3>
@@ -967,11 +972,11 @@
                     </div>
                     <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
                         <h3>Low-noise prompts are enough</h3>
-                        <p>This week’s titles: <em>The Sale Clock</em>, <em>Coupon Scroll</em>, <em>Three-sisters skillet</em>, <em>Fridge-jar dawn</em>, <em>Goldenrod forage</em>, <em>Nest cooling</em>. The rest can arrive later through card edits, screenshots, or exports.</p>
+                        <p>This week’s titles: <em>The Traveling Artifact</em>, <em>Shared Pot</em>, <em>Pie Service</em>, <em>Read-aloud Recap</em>, <em>December 26 Close</em>. The August titles — <em>The Sale Clock</em>, <em>Coupon Scroll</em>, <em>Three-sisters skillet</em> — stay in the late-summer record.</p>
                     </div>
                     <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-semantic-expression="hymenoptera[late_summer]{wasp}">
-                        <h3>Keepers, not a borrowed cast</h3>
-                        <p>Late August: bees on remaining bloom, paper wasps on the garden, ants on harvest trails. If a scene needs an insect beat, play forage, trail, or nest-cooling. Neighboring insect tables keep their own names.</p>
+                        <h3>Kept from late summer</h3>
+                        <p>The August garden note still stands: bees on remaining bloom, paper wasps on the garden, ants on harvest trails. It is not this week’s clock. If a scene needs that beat, play forage, trail, or nest-cooling, and keep neighboring insect tables on their own names. Record: <a href="/play/rpg-wednesday/world/#seasonal-ecology">seasonal ecology</a>.</p>
                     </div>
                 </div>
                 <p data-spw-textual-role="note">Weekly practice also lives on <a href="/topics/nutrition/">nutrition</a>. The kitchen and the table keep their own lists.</p>
@@ -1359,11 +1364,11 @@
                     </div>
                     <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="play" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_play_play_rpg_wednesday__panel_7">
                         <h3>Last public log</h3>
-                        <p data-spw-textual-role="note">The dated public log still starts at <a href="/play/rpg-wednesday/sessions/2026-05-13/">May 13</a>. Living pressure this week is late-summer market and the August 26 stacked close — not a recap of a night that has not been written. When the next page lands, capture one library-construction beat, one market-clock beat, and one language artifact. <a href="/play/rpg-wednesday/sessions/">Keep the log honest.</a></p>
+                        <p data-spw-textual-role="note">The dated public log still starts at <a href="/play/rpg-wednesday/sessions/2026-05-13/">May 13</a>. Living pressure this week is the December table between the 13th and the 26th — not a recap of a night that has not been written. When the next page lands, capture one library-construction beat, one traveling artifact, and one language artifact. <a href="/play/rpg-wednesday/sessions/">Keep the log honest.</a></p>
                     </div>
                     <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="play" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_play_play_rpg_wednesday__panel_8">
                         <h3>Next Session</h3>
-                        <p data-spw-textual-role="note">Wednesday, August 26, 2026 — <em>The Sale Clock</em>. B-cycle close and the weekly table on one night. Stage one late-summer beat (succotash pact, coupon scroll, fridge pickle, peach hospitality, or a hymenoptera keeper: forage, trail, nest-cooling), one library-construction beat, and one <a href="#language-evolution">language-evolution brief</a> that can be read aloud. A friend’s insect table keeps its own cast. Details belong in the <a href="/play/rpg-wednesday/sessions/">session log</a> after play, not before.</p>
+                        <p data-spw-textual-role="note">Wednesday, December 16, 2026 — <em>The Traveling Artifact</em>. The week between the December 13 close and the December 26 close. Stage one hospitable beat (a traveling card, a shared pot, pie service, or a recap someone else can read), one library-construction beat, and one <a href="#language-evolution">language-evolution brief</a> that can be read aloud. Details belong in the <a href="/play/rpg-wednesday/sessions/">session log</a> after play, not before.</p>
                     </div>
                     <div class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-context="play" data-spw-category-family="specimen" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_play_play_rpg_wednesday__panel_9">
                         <h3>Active Cast</h3>

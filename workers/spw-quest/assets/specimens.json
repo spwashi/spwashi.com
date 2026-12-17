@@ -2701,9 +2701,9 @@
       "line": "sauce[byproduct]{recover{value}}"
     },
     {
-      "id": "r-cd8ca7c8",
+      "id": "r-ca38dc40",
       "source": "routes",
-      "line": "service[ritual]{repair.timing}"
+      "line": "service[ritual]{repair, timing}"
     },
     {
       "id": "r-edc30dfe",
@@ -2741,9 +2741,9 @@
       "line": "streak[spark]{reward{production}}"
     },
     {
-      "id": "r-3e9e3afa",
+      "id": "r-bb7bb5cc",
       "source": "routes",
-      "line": "table[late_summer]{sale}"
+      "line": "table[december]{close; host; return}"
     },
     {
       "id": "r-8b719efa",
@@ -3551,19 +3551,19 @@
       "line": "wings[sauce]{technique ~ contrast}"
     },
     {
-      "id": "r-931d2f69",
+      "id": "r-90145fff",
       "source": "routes",
-      "line": "ferment[conditions]{expertise.domain}"
+      "line": "ferment[conditions]{expertise, domain}"
     },
     {
-      "id": "r-9a462155",
+      "id": "r-db0be343",
       "source": "routes",
-      "line": "mise[presence]{expertise.domain}"
+      "line": "mise[presence]{expertise, domain}"
     },
     {
-      "id": "r-f153df27",
+      "id": "r-55ae20fd",
       "source": "routes",
-      "line": "reduction[essence]{expertise.domain}"
+      "line": "reduction[essence]{expertise, domain}"
     },
     {
       "id": "r-c37052e7",
@@ -4381,9 +4381,9 @@
       "line": "author@fragment{ mark, threshold, card }<story>"
     },
     {
-      "id": "r-57572bbc",
+      "id": "r-afbcdebc",
       "source": "routes",
-      "line": "learning[depth]{transfer} ~ service[ritual]{repair.timing}"
+      "line": "learning[depth]{transfer} ~ service[ritual]{repair, timing}"
     },
     {
       "id": "r-15af9a2b",
@@ -5731,9 +5731,9 @@
       "line": "cauldron{elaborate}"
     },
     {
-      "id": "r-490808a2",
+      "id": "r-8dea56ac",
       "source": "routes",
-      "line": "cauldron{experiment.protocol}"
+      "line": "cauldron{inspect; carry; read}"
     },
     {
       "id": "r-57fe8d1c",
