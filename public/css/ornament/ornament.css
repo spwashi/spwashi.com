@@ -110,6 +110,15 @@
   opacity: 1;
 }
 
+/* An image the reader tapped is content too. Image metaphysics writes
+   data-spw-ornament-state onto the figure it manages, which pulled the
+   whole figure and its caption down to rest opacity on the first tap.
+   The glow from the figure states below still reads; the ink stays full.
+   SVG figures keep their own persona dimming. */
+.spw-metaphysics-host[data-spw-ornament-state]:not(.spw-svg-figure) {
+  opacity: 1;
+}
+
 /* Stage-aware ornament opacity can be inherited from container contexts. */
 :where([data-spw-stage="entry"]) {
   --ornament-stage-opacity: var(--ornament-stage-entry-opacity);
