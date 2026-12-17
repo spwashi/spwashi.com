@@ -1806,13 +1806,13 @@
       grid-column: 1 / -1;
     }
 
-    & [data-spw-cluster="orientation-overview"] > #services-tuning,
+    & [data-spw-cluster="share-and-tune"] > #services-tuning,
     & [data-spw-cluster="commercial-terms"] > :is(#pricing, #cadence),
     & [data-spw-cluster="public-proof-entry"] > #services-reentry {
       grid-column: span 5;
     }
 
-    & [data-spw-cluster="orientation-overview"] > #b2b-share,
+    & [data-spw-cluster="share-and-tune"] > #b2b-share,
     & [data-spw-cluster="commercial-terms"] > :is(#configure, #custom-quote),
     & [data-spw-cluster="public-proof-entry"] > #conversion-paths {
       grid-column: span 7;
