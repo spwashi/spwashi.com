@@ -28,6 +28,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/css-bundle-filter.test.mjs',
   'scripts/tests/css-layer-ablation.test.mjs',
   'scripts/tests/css-delivery.test.mjs',
+  'scripts/tests/has-subtree-invalidation.test.mjs',
   'scripts/tests/cauldron-live-expression.test.mjs',
   'scripts/tests/home-seat-line.test.mjs',
   'scripts/tests/cauldron-tape.test.mjs',

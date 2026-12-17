@@ -1634,7 +1634,9 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links):has(> :nth-child(7):last-child) > :last-child {
+  /* Same child as `:has(> :nth-child(7):last-child) > :last-child`, without a
+     :has() that makes every added node restyle the whole page. */
+  :where(body[data-spw-page-role="learning-register"] .spw-route-bridge__links) > :nth-child(7):last-child {
     grid-column: 1 / -1;
   }
 }
