@@ -346,12 +346,12 @@ html[data-spw-reduce-motion="on"] .spw-section-handle-shell[data-spw-cauldron-re
    - Vocabulary hover/focus is delegated by interaction progression.
    - Blend from the base palette: self-reference invalidates custom properties. */
 html[data-spw-vocabulary-hover="true"] :is(.spw-section-handle, .spw-section-handle-shell),
-body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) :is(.spw-section-handle, .spw-section-handle-shell) {
+html[data-spw-wonder-primed="true"][data-spw-wonder-primed] :is(.spw-section-handle, .spw-section-handle-shell) {
   --active-op-color: color-mix(in srgb, var(--spw-handle-base-op-color, var(--teal, #008080)) 15%, var(--op-probe-color, #6a3fb8));
 }
 
 html[data-spw-vocabulary-hover="true"] .spw-section-handle-shell::after,
-body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) .spw-section-handle-shell::after {
+html[data-spw-wonder-primed="true"][data-spw-wonder-primed] .spw-section-handle-shell::after {
   opacity: 1;
   box-shadow:
     0 0 0.55rem color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 35%, transparent),
@@ -693,7 +693,10 @@ html[data-spw-page-section-phase="traveling"] .spw-section-handle-shell {
   border: 0;
 }
 
-body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-section-handle:not(.spw-section-handle-shell) {
+/* section-handle.js marks the plain handle enhanced when it inserts the shell
+   beside it, and clears both on teardown; keying off the handle itself avoids
+   a page-wide body:has() query. */
+body > .spw-section-handle[data-spw-handle-enhanced="true"]:not(.spw-section-handle-shell) {
   display: none !important;
 }
 

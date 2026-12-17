@@ -31,6 +31,7 @@ const DATASET_KEYS = Object.freeze([
   'spwAnnotationScope',
   'spwAnnotationState',
   'spwAnnotationSource',
+  'spwAnnotationMatched',
 ]);
 
 function readTokenList(value = '') {
@@ -158,6 +159,11 @@ function writeHandleState(handles, activeHandle, snapshot) {
 
 function writeRegionState(regions, matches, snapshot) {
   const matchSet = new Set(matches.map((entry) => entry.region));
+  /* Page CSS keys off this root flag instead of a page-wide
+     body:has([data-spw-annotation-match]) query, which restyled the whole
+     page on every DOM insert. */
+  if (regions.some((region) => matchSet.has(region))) ROOT.dataset.spwAnnotationMatched = 'true';
+  else delete ROOT.dataset.spwAnnotationMatched;
   regions.forEach((region) => {
     if (matchSet.has(region)) {
       region.dataset.spwAnnotationMatch = 'true';

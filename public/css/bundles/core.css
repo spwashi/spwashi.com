@@ -5361,24 +5361,24 @@ body > header:empty {
   --spw-chrome-floor-console: 5.5rem;
 }
 
-:root:has([data-spw-state-inspector-root]) {
+:root[data-spw-state-inspector] {
   --spw-chrome-floor-inspector: 3.35rem;
 }
 
-:root:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
+:root[data-spw-state-inspector][data-spw-state-inspector-open] {
   --spw-chrome-floor-inspector: 11.5rem;
 }
 
-:root:has(.spw-console):has([data-spw-state-inspector-root]) {
+:root:has(.spw-console)[data-spw-state-inspector] {
   --spw-chrome-floor-stack: 4.85rem;
 }
 
 @media (max-width: 45rem) {
-  :root:has([data-spw-state-inspector-root]) {
+  :root[data-spw-state-inspector] {
     --spw-chrome-floor-inspector: 4.1rem;
   }
 
-  :root:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
+  :root[data-spw-state-inspector][data-spw-state-inspector-open] {
     --spw-chrome-floor-inspector: 13.5rem;
   }
 
@@ -5386,7 +5386,7 @@ body > header:empty {
     --spw-chrome-floor-handle: 3.85rem;
   }
 
-  :root:has(.spw-section-handle[data-spw-handle-state="visible"], [data-spw-chrome-role="section-handle"][data-spw-handle-state="visible"]):has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
+  :root:has(.spw-section-handle[data-spw-handle-state="visible"], [data-spw-chrome-role="section-handle"][data-spw-handle-state="visible"])[data-spw-state-inspector][data-spw-state-inspector-open] {
     --spw-chrome-floor-stack: 14.25rem;
   }
 }
@@ -10406,8 +10406,10 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
     z-index: var(--z-drawer);
   }
 
-  html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"])::after,
-  html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"])::after {
+  /* shell-disclosure.js mirrors the open toggle sheet onto <html>; an
+     html:has(.site-header ...) query here restyled the whole page on every
+     DOM insert. */
+  html[data-spw-menu-sheet="open"]::after {
     content: "";
     position: fixed;
     inset: 0;
@@ -10430,8 +10432,9 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
     z-index: var(--spw-local-layer-overlay);
   }
 
-  html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"]) .spw-state-inspector[data-spw-state-inspector="closed"]:not([data-spw-satchel-positioned="user"]),
-  html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"]) .spw-state-inspector[data-spw-state-inspector="closed"]:not([data-spw-satchel-positioned="user"]) {
+  /* The repeated attribute keeps the (0,5,1) weight the old :has() form had,
+     so these still outrank the floating chrome's own visibility rules. */
+  html[data-spw-menu-sheet="open"][data-spw-menu-sheet][data-spw-menu-sheet][data-spw-menu-sheet][data-spw-menu-sheet] .spw-state-inspector[data-spw-state-inspector="closed"]:not([data-spw-satchel-positioned="user"]) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -10441,8 +10444,7 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
       transform 160ms var(--shell-ease, ease);
   }
 
-  html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"]) :where(.spw-section-handle, .spw-section-handle-shell, .hook-invitation, [data-spw-floating-chrome]:not([data-spw-chrome-role="site-search"])),
-  html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu-overlay="active"] .spw-nav-toggle[aria-expanded="true"]) :where(.spw-section-handle, .spw-section-handle-shell, .hook-invitation, [data-spw-floating-chrome]:not([data-spw-chrome-role="site-search"])) {
+  html[data-spw-menu-sheet="open"][data-spw-menu-sheet][data-spw-menu-sheet][data-spw-menu-sheet][data-spw-menu-sheet] :where(.spw-section-handle, .spw-section-handle-shell, .hook-invitation, [data-spw-floating-chrome]:not([data-spw-chrome-role="site-search"])) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -10984,12 +10986,12 @@ html[data-spw-reduce-motion="on"] .spw-section-handle-shell[data-spw-cauldron-re
    - Vocabulary hover/focus is delegated by interaction progression.
    - Blend from the base palette: self-reference invalidates custom properties. */
 html[data-spw-vocabulary-hover="true"] :is(.spw-section-handle, .spw-section-handle-shell),
-body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) :is(.spw-section-handle, .spw-section-handle-shell) {
+html[data-spw-wonder-primed="true"][data-spw-wonder-primed] :is(.spw-section-handle, .spw-section-handle-shell) {
   --active-op-color: color-mix(in srgb, var(--spw-handle-base-op-color, var(--teal, #008080)) 15%, var(--op-probe-color, #6a3fb8));
 }
 
 html[data-spw-vocabulary-hover="true"] .spw-section-handle-shell::after,
-body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) .spw-section-handle-shell::after {
+html[data-spw-wonder-primed="true"][data-spw-wonder-primed] .spw-section-handle-shell::after {
   opacity: 1;
   box-shadow:
     0 0 0.55rem color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 35%, transparent),
@@ -11331,7 +11333,10 @@ html[data-spw-page-section-phase="traveling"] .spw-section-handle-shell {
   border: 0;
 }
 
-body:has(.spw-section-handle-shell[data-spw-handle-enhanced="true"]) > .spw-section-handle:not(.spw-section-handle-shell) {
+/* section-handle.js marks the plain handle enhanced when it inserts the shell
+   beside it, and clears both on teardown; keying off the handle itself avoids
+   a page-wide body:has() query. */
+body > .spw-section-handle[data-spw-handle-enhanced="true"]:not(.spw-section-handle-shell) {
   display: none !important;
 }
 
@@ -25997,7 +26002,7 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
     max-inline-size: min(28rem, calc(100vw - 8rem));
   }
 
-  :root:has([data-spw-state-inspector-root]) .spw-parallel-nav {
+  :root[data-spw-state-inspector] .spw-parallel-nav {
     inset-inline-start: var(--spw-floating-handle-inline-start, var(--spw-floating-inline-gutter, max(0.65rem, env(safe-area-inset-left))));
     inset-inline-end: auto;
     max-inline-size: max(9.5rem, var(--spw-floating-left-lane-max, calc(100vw - 13rem)));
@@ -26008,7 +26013,7 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
     min-inline-size: min(13rem, 46vw);
   }
 
-  :root:has([data-spw-state-inspector-root]) .spw-parallel-nav__state {
+  :root[data-spw-state-inspector] .spw-parallel-nav__state {
     min-inline-size: min(12rem, max(8rem, calc(var(--spw-floating-left-lane-max, 16rem) - 5.6rem)));
     max-inline-size: min(16rem, max(8rem, calc(var(--spw-floating-left-lane-max, 16rem) - 5.6rem)));
   }
@@ -26530,7 +26535,7 @@ html[data-spw-discovery-notices-active="true"][data-spw-bottom-lane-managed="tru
   );
 }
 
-html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :where(
+html[data-spw-state-inspector][data-spw-state-inspector-open] :where(
   [data-spw-floating-chrome="true"][data-spw-chrome-role$="toast-stack"]
 ) {
   inset-block-end: calc(
@@ -26564,21 +26569,21 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
     --spw-floating-slot-satchel: var(--spw-floating-slot-parallel-nav);
   }
 
-  :root:not([data-spw-bottom-lane-managed="true"]):has([data-spw-state-inspector-root]) {
+  :root:not([data-spw-bottom-lane-managed="true"])[data-spw-state-inspector] {
     --spw-floating-handle-inline-start: var(--spw-floating-inline-gutter);
     --spw-floating-handle-inline-end: auto;
     --spw-floating-handle-transform: none;
     --spw-floating-handle-max-inline-size: max(9.5rem, var(--spw-floating-left-lane-max));
   }
 
-  :root:not([data-spw-bottom-lane-managed="true"]):has([data-spw-state-inspector-root]) :where(
+  :root:not([data-spw-bottom-lane-managed="true"])[data-spw-state-inspector] :where(
     .spw-section-handle[data-spw-handle-state="visible"],
     .spw-section-handle-shell[data-spw-handle-state="visible"]
   ) {
     transform: var(--spw-floating-handle-transform, none) translateY(0);
   }
 
-  :root:not([data-spw-bottom-lane-managed="true"]):has([data-spw-state-inspector-root]) :where(
+  :root:not([data-spw-bottom-lane-managed="true"])[data-spw-state-inspector] :where(
     .spw-section-handle[data-spw-handle-state="hidden"],
     .spw-section-handle-shell[data-spw-handle-state="hidden"]
   ) {
@@ -26640,8 +26645,7 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
     justify-items: stretch;
   }
 
-  :where(html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu="open"]),
-         html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu="open"])) {
+  :where(html[data-spw-menu-sheet="open"]) {
     --spw-floating-menu-clearance: 4.25rem;
   }
 
@@ -27821,7 +27825,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     opacity: 1;
   }
 
-  :root:has([data-spw-state-inspector-root]) .spw-state-inspector__launch[data-spw-page-state-mirror]::before {
+  :root[data-spw-state-inspector] .spw-state-inspector__launch[data-spw-page-state-mirror]::before {
     inset-inline-end: 0;
     max-inline-size: var(--spw-floating-satchel-lane, min(11.5rem, calc(50vw - 0.8rem)));
   }
@@ -39996,7 +40000,7 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
     opacity: var(--spw-floating-quiet-opacity, 0.74);
   }
 
-  :root:has([data-spw-state-inspector-root]) .spw-console.is-collapsed {
+  :root[data-spw-state-inspector] .spw-console.is-collapsed {
     inline-size: min(9.4rem, calc(50vw - 0.9rem));
     max-inline-size: min(9.4rem, calc(50vw - 0.9rem));
   }
@@ -40022,12 +40026,12 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
   }
 }
 
-:root:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) {
+:root[data-spw-state-inspector][data-spw-state-inspector-open] {
   --spw-console-satchel-clearance: 0px;
 }
 
 @media (min-width: 45rem) {
-  :root:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) .spw-console.is-collapsed {
+  :root[data-spw-state-inspector][data-spw-state-inspector-open] .spw-console.is-collapsed {
     bottom: calc(max(0.6rem, env(safe-area-inset-bottom)) + var(--spw-floating-menu-clearance, 0px));
   }
 }
@@ -40155,13 +40159,11 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
 }
 
 @media (max-width: 45rem) {
-  :where(html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu="open"]),
-         html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu="open"])) .spw-console {
+  :where(html[data-spw-menu-sheet="open"]) .spw-console {
     --spw-floating-menu-clearance: 4.25rem;
   }
 
-  :where(html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu="open"]),
-         html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu="open"])) .spw-console.is-collapsed {
+  :where(html[data-spw-menu-sheet="open"]) .spw-console.is-collapsed {
     opacity: 0.82;
   }
 
@@ -43168,9 +43170,11 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 
 /* When a vocabulary term is primed (via wonder-memory, annotation, or explicit data attr)
    it participates in the larger resonance field — supports priming wonder mechanics
-   and easter-egg-like moments of recognition. */
-body:has([data-spw-wonder-state]:not([data-spw-wonder-state=""])) [data-spw-vocabulary-term],
-body:has([data-spw-annotation-match]) [data-spw-vocabulary-term] {
+   and easter-egg-like moments of recognition. wonder-memory.js and
+   annotation-layer.js flag <html>; a body:has(...) query here restyled the
+   whole page on every DOM insert. The repeated attribute keeps its weight. */
+html[data-spw-wonder-primed="true"][data-spw-wonder-primed] [data-spw-vocabulary-term],
+html[data-spw-annotation-matched="true"] [data-spw-vocabulary-term] {
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 3px;
@@ -43200,13 +43204,11 @@ body:has([data-spw-annotation-match]) [data-spw-vocabulary-term] {
 
 /* Primed containment → cauldron tether (additive, inside gesture block).
    A charged/armed brace signals local value ready for gathering; the cauldron
-   host and any primed ingredients receive a soft visual echo without new tokens. */
-body:has([data-spw-gesture="armed"][data-spw-form="brace"]) [data-spw-cauldron],
-body:has([data-spw-gesture="charging"][data-spw-form="brace"]) [data-spw-cauldron],
-body:has([data-spw-gesture="sustained"][data-spw-form="brace"]) [data-spw-cauldron],
-body:has([data-spw-gesture="armed"][data-spw-form="brace"]) [data-spw-cauldron-mirror],
-body:has([data-spw-gesture="charging"][data-spw-form="brace"]) [data-spw-cauldron-mirror],
-body:has([data-spw-gesture="sustained"][data-spw-form="brace"]) [data-spw-cauldron-mirror] {
+   host and any primed ingredients receive a soft visual echo without new tokens.
+   brace-gestures.js flags <html> while any brace is armed, charging or
+   sustained; the repeated attribute keeps the old body:has() weight. */
+html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron],
+html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron-mirror] {
   --cauldron-tether: color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
   box-shadow: 0 0 0 1px var(--cauldron-tether);
 }

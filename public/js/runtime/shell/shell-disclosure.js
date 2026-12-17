@@ -626,6 +626,10 @@ function applyMenuState(header, nav, navList, toggle, state, open, source = 'sys
   }
 
   writeMenuDatasets(header, snapshot, 'header');
+  // Page CSS that reacts to the open toggle sheet (backdrop, hiding floating
+  // chrome) keys off this root flag; an html:has(.site-header[...]) query
+  // there made every DOM insert restyle the whole page.
+  writeDatasetValue(document.documentElement, 'spwMenuSheet', snapshot.overlay === 'active' ? 'open' : null);
   syncShellChromeLayout(header, snapshot);
   writeMenuDatasets(nav, snapshot, 'nav');
   writeMenuDatasets(toggle, snapshot, 'toggle');
@@ -1235,7 +1239,7 @@ export function initSpwShellDisclosure(options = {}) {
       removeDatasetValues(header, MENU_DATASET_KEYS);
       removeDatasetValues(nav, MENU_DATASET_KEYS);
       removeDatasetValues(toggle, MENU_DATASET_KEYS);
-      removeDatasetValues(document.documentElement, ['spwShellMenuLock']);
+      removeDatasetValues(document.documentElement, ['spwShellMenuLock', 'spwMenuSheet']);
       removeDatasetValues(document.body, ['spwShellMenuLock']);
       releaseShellLock();
       document.documentElement.style.removeProperty('--spw-shell-menu-offset');

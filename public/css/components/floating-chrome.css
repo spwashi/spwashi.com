@@ -481,7 +481,7 @@ html[data-spw-discovery-notices-active="true"][data-spw-bottom-lane-managed="tru
   );
 }
 
-html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :where(
+html[data-spw-state-inspector][data-spw-state-inspector-open] :where(
   [data-spw-floating-chrome="true"][data-spw-chrome-role$="toast-stack"]
 ) {
   inset-block-end: calc(
@@ -515,21 +515,21 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
     --spw-floating-slot-satchel: var(--spw-floating-slot-parallel-nav);
   }
 
-  :root:not([data-spw-bottom-lane-managed="true"]):has([data-spw-state-inspector-root]) {
+  :root:not([data-spw-bottom-lane-managed="true"])[data-spw-state-inspector] {
     --spw-floating-handle-inline-start: var(--spw-floating-inline-gutter);
     --spw-floating-handle-inline-end: auto;
     --spw-floating-handle-transform: none;
     --spw-floating-handle-max-inline-size: max(9.5rem, var(--spw-floating-left-lane-max));
   }
 
-  :root:not([data-spw-bottom-lane-managed="true"]):has([data-spw-state-inspector-root]) :where(
+  :root:not([data-spw-bottom-lane-managed="true"])[data-spw-state-inspector] :where(
     .spw-section-handle[data-spw-handle-state="visible"],
     .spw-section-handle-shell[data-spw-handle-state="visible"]
   ) {
     transform: var(--spw-floating-handle-transform, none) translateY(0);
   }
 
-  :root:not([data-spw-bottom-lane-managed="true"]):has([data-spw-state-inspector-root]) :where(
+  :root:not([data-spw-bottom-lane-managed="true"])[data-spw-state-inspector] :where(
     .spw-section-handle[data-spw-handle-state="hidden"],
     .spw-section-handle-shell[data-spw-handle-state="hidden"]
   ) {
@@ -591,8 +591,7 @@ html:has([data-spw-state-inspector-root][data-spw-state-inspector="open"]) :wher
     justify-items: stretch;
   }
 
-  :where(html:has(.site-header[data-spw-menu-mode="toggle"][data-spw-menu="open"]),
-         html:has(body > header[data-spw-menu-mode="toggle"][data-spw-menu="open"])) {
+  :where(html[data-spw-menu-sheet="open"]) {
     --spw-floating-menu-clearance: 4.25rem;
   }
 
