@@ -3,12 +3,12 @@
   "version": "0.0.2-alpha",
   "script": "factshift-center",
   "host": "factshift.center",
-  "snapshot": "2026-12-17",
-  "revision": "ff2dc42",
+  "snapshot": "2026-12-18",
+  "revision": "4357cd3",
   "checkout": "workers/factshift-center/app",
   "reader": {
-    "release": "2026.12.13",
-    "workbench": "0ecd2af8"
+    "release": "2026.12.17",
+    "workbench": "f0fb9695"
   },
   "query": [
     "alpha",
