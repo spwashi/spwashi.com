@@ -4,7 +4,7 @@
   "script": "factshift-center",
   "host": "factshift.center",
   "snapshot": "2026-12-18",
-  "revision": "a2d1102",
+  "revision": "c2e121d",
   "checkout": "workers/factshift-center/app",
   "reader": {
     "release": "2026.12.17",
