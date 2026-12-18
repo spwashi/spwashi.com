@@ -16,9 +16,33 @@
 @factshift_tooling_2026_11: ~"./factshift-tooling-2026-11.spw"
 
 ^"ground"{
-  doctrine = `factshift.center is not a passive node graph: it is an operational instrument where linguistic syntax and topological force physics are identical representations of one thought. Every syntactic change carries physical consequence; every physical gesture rewrites a line byte for byte.`
+  doctrine = `A gesture can move a node, preview a change, or edit the held line. The reader describes what the line can accept. The canvas shows which occurrence a release would change.`
   paradigm = `Continuous spatial typography, multi-touch gesture grammar, chordal node sliders, and learnable combinatorics as an embeddable social product surface.`
 }[reg=facet]
+
+^"pocket_observations"{
+  evidence = "2026-12-18 Factshift 4357cd3, vendored workbench f0fb9695, reader 2026.12.17. Offsets are zero-based in the exact source passed to readReactant."
+  # source, verdict, ordered kind@offset
+  cases = #[
+    [`x[]`, "read", ""],
+    [`x[_]`, "read", "hole@2"],
+    [`x[role:]`, "open", "key@7"],
+    [`x[role:`, "open", "key@7 close@7"],
+    [`x{y[`, "open", "close@4 close@4"],
+    [`x["a`, "unread", "close@4"]
+  ]
+  boundary = `For x["a the reader owes ] while Factshift impliedClosers returns null. For x{y[ both give ]}. A close pocket alone cannot establish that appending the closer repairs the line.`
+  affinity = `In x[role:, role:] a bare sam gets null. For sam[role] keyAffinity returns the first role at 7 by mode. The second at 14 matches the same mode. The reader reports a choice without reporting uniqueness.`
+  canvas = "Factshift anatomy-drop.ts handles definition, scene and concept regions. Its ordered seats use layout anchors. These observations do not establish a key drop gesture."
+}
+
+^"pocket_preview_hypothesis"{
+  scope = "Inference for a future single-value drop on a held line. Existing reorder gestures, automatic syntax repair and changes to reader precedence are outside this model."
+  address = "Keep the source revision and the pocket's ordinal in reader order. Offset alone merges the two closes in x{y[. Show the inner ] before the outer }."
+  eligibility = "Pause on unread input. A close takes punctuation. A written _ takes a replacement at its span. An empty x[] offers neither. For key insertion, collect all occurrences matching the value's modes, otherwise the holder's open named keys, otherwise all open keys. A mode with no match stays unmatched."
+  preview = "With one eligible key, preview insertion there. With several, show each occurrence and wait for an explicit target. With none, leave the source alone. Motion and cancellation preserve the line."
+  release = `Recheck the source and target before writing. A change since preview cancels the edit. Choosing the second role for sam[role] should yield x[role:, role: sam[role]]. Reading again should leave only key@7. Swapping the nodes' screen positions must preserve that result.`
+}
 
 ^"pillar_1_frame_swipes_and_node_sliders"{
   # Node Slider Activation:

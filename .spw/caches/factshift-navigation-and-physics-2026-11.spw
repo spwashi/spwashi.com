@@ -65,6 +65,32 @@ contents = #[
   ~"./factshift-navigation-and-physics-2026-11.spw#stream",
 ][reg=set]
 
+^"title_and_return_2026_12_18"{
+  direction = "The creator expects an ordinary inward swipe from the left edge to return to the thing just viewed. Explore turning that swipe down and across while the finger stays down."
+  observed = "Factshift 4357cd3. tree-trail.ts replaces ?body when framing. concept-history.ts restores a changed line on popstate. frame-context.ts can prefer document neighbors. These separate paths cannot always retrace the last view."
+  hypothesis = "Count an explicit move into a body, whole line or other concept as a visit. Ignore passing highlights, camera drift and previews. Keep edits with the line. Test whether a change of representation deserves a visit too."
+  title = `Hold garden{seed{root,leaf},water} as the editable line. When seed fills the view, emphasize seed in that title and keep garden legible as its parent. In a narrow title show garden › seed. Keep the full source for editing and copying.`
+  contrast = `Start on rain. Visit the whole garden and then frame seed. Back shows garden. Repeat by arriving directly at the framed seed from rain. The same title now previews Back to rain. Up still frames garden. Forward from rain restores seed in garden.`
+}
+
+^"turning_the_swipe"{
+  status = "Design experiment for an unclaimed canvas edge. No change to an open tool's controls or to a scrub that starts vertically."
+  inward = "Preview the previous visit beside the title. Release here for ordinary Back. Mirror from the right for Forward. With no destination, stay put."
+  down = "After a deliberate downward turn, keep that first destination under the finger as the first row. Further down walks older visits, up retraces. Each row shows the focus and its containing line. Keep the live canvas still."
+  across = "Turn inward again to pin the row and walk outward through its enclosing bodies, one level per stop. Start at the visited focus. Reverse toward the edge to recover that focus and unlock the rows. A root has no further stop."
+  example = `Visit rain, then garden › seed directly, then pond, then sky. From sky pull right to preview pond, down to garden › seed, across to garden. Releasing on seed restores the actual visit with pond ahead. Releasing on garden opens a new view from sky, so Back returns to sky.`
+  exit = "Show the release action as Return to seed or Open garden. Commit once on release. Retreat to the starting edge or cancel the pointer to dismiss without changing view, source or history. Offer the same rows and parent buttons by tap and keyboard."
+  shared_probe = "Pause at seed before showing the across choices. Ask what the next movement should reveal. If the reader expects root and leaf, try descendants instead of ancestors with the same visit order. Ask where Back will land before release. Record both predictions separately."
+}
+
+^"across_as_bond_inspection"{
+  alternative = "Keep the same visit rows. At garden › seed, follow the connection from seed to garden. Let the junction show the other attached parts in written order. A fork needs a choice. Proximity on the canvas never decides which bond to follow."
+  display = "Underline the same source occurrence in the title that lights on the canvas. Trace the connecting brace back to its owner. Show the frame as a group attached to garden, with separate open sites for soil and water. Keep punctuation readable when the graph folds."
+  reader = `In the 2026.12.17 reader, garden[soil:,water:]{seed} has key pockets at 12 and 19. loam[soil] matches soil by mode. In garden[soil: loam[soil],water:]{seed} only water remains open. With soil:_ the first pocket is a written hole and keyAffinity does not aim loam[soil] there.`
+  orientation = `Compare seed%[count] with seed[count]%. The reader places the frame after or before the mark respectively. Keep that side visible through a camera turn. Neither expression has an open pocket.`
+  limit = "A bond here depicts a written relation. Reader affinity suggests a possible edit. A history scrub can inspect either and never inserts text. Try composition separately by bringing a value to a site and previewing the exact source change."
+}
+
 ^"triad_alignment"{
   id = "fnp-triad"
   claim = `spw.quest, attention.productions, and factshift.center form one closed linguistic-visual-spatial loop: each host keeps one verb, shares one bcf0da18+ reader family and one operator symmetry table, and hands off live expressions without a shared database.`
