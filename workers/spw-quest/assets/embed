@@ -598,7 +598,11 @@ const kit = (function fileKit(data) {
       return reading;
     }
     reading.tokens = (result.tokens || []).filter((t) => t.type !== "EOF");
-    reading.ok = result.success === true;
+    // Recovery preserves the tree and paint even when a key or closer is owed.
+    const keys = result.completeness?.keyHoles ?? [];
+    const closes = (result.completeness?.holes ?? []).map(hole => hole.close).reverse().join("");
+    const issue = result.errors?.[0];
+    reading.ok = result.success === true && !issue && !keys.length && !closes;
     reading.prose = Boolean(result.completeness && result.completeness.proseFallback);
     const nodes = nodesIn(result.ast);
 
@@ -731,9 +735,18 @@ const kit = (function fileKit(data) {
 
     // The questions a tool would ask of this file.
     const checks = reading.checks;
-    checks.push(reading.ok && !reading.prose
-      ? { state: "pass", says: "Spw read the whole file." }
-      : { state: "fail", says: "Part of this file did not close, so Spw kept it as plain words." });
+    if (issue) {
+      checks.push({ state: "fail", says: issue.data?.message || "Check the syntax before filling any open places." });
+    } else if (reading.prose || !result.success) {
+      checks.push({ state: "fail", says: "Part of this file did not close, so Spw kept it as plain words." });
+    } else if (keys.length || closes) {
+      const needs = keys.slice(0, 4).map(({ key, at }) => `Give ${key}: a value at line ${at.line}, column ${at.column}.`);
+      if (keys.length > 4) needs.push(`${keys.length - 4} more keys need values.`);
+      if (closes) needs.push(`Close the open brackets with ${closes}.`);
+      checks.push({ state: "fail", says: needs.join(" ") });
+    } else {
+      checks.push({ state: "pass", says: "Spw read the whole file." });
+    }
     if (reading.entries.length) {
       const loose = reading.entries.filter((e) => !e.date || !e.kind).length;
       checks.push(loose

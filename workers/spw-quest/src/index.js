@@ -1,6 +1,6 @@
 import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME } from "./guide.js";
 import { startersSection } from "./starters.js";
-import { EXAMPLE_FILE, EXAMPLE_FILE_HEADERS, EXAMPLES, EXAMPLE_GROUPS, exampleById } from "./examples.js";
+import { EXAMPLE_FILE, EXAMPLE_FILE_HEADERS, EXAMPLES, EXAMPLE_GROUPS, workedExample, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
 import { STEPS } from "./steps.js";
 import { spokenLine, SPW_PARSER_BUILD } from "./workbench.js";
@@ -11,7 +11,7 @@ import { FILE_CSS, FILE_LIMIT, SHELF_FROM_PAGE, editorField, handBar, keepReadin
 import { PANEL_EDGES, SHELF_LINKS } from "./readings-data.js";
 import { noteBootScript } from "./note.js";
 import { PANEL_CSS, QUEST_WORD, carriedWord, stepSurface, withWord } from "./panel.js";
-import { BUILD_CSS, BUILD_DEFAULTS, MAX_SCRIPT, assemble, buildFrom, buildSurface, factshiftScriptHref, focusLines, focusSlots, formatScript, readSpw64, safeName, toolActions } from "./build.js";
+import { BUILD_CSS, BUILD_DEFAULTS, MAX_SCRIPT, assemble, scriptAddress, buildFrom, buildSurface, factshiftScriptHref, focusLines, focusSlots, formatScript, readSpw64, safeName, toolActions } from "./build.js";
 import { PAPER_THEME } from "./paper.js";
 import { LIVE_CSP, masthead, page, pickRow, QUEST_HEAD, QUEST_SHEET, QUEST_SHEET_CSS, QUEST_SHEET_PATH, questLayout } from "./page.js";
 import { displayMenu, displayScript } from "./display.js";
@@ -426,7 +426,8 @@ const EDGES_IN = { ops: new Map(Object.entries(PANEL_EDGES.ops)), braces: new Ma
 // The guide's files never change, so each is read once an isolate, on first use.
 keepReadings(EXAMPLES.map((example) => example.script));
 /** The files open together, each with the files its paths name (carry-readings.mjs): a path in a reading is a way to the file it names. */
-const SHELF = EXAMPLES.map((example) => ({ ...example, links: SHELF_LINKS[example.id] }));
+const SHELF = EXAMPLES.map((example) => ({ ...example, links: SHELF_LINKS[example.id],
+  variation: example.edit ? scriptAddress(workedExample(example)) : null, }));
 
 /** Links to the panels in a set, as number and name. */
 const panelLinks = (indexes) => [...(indexes || [])].sort((a, b) => a - b)
@@ -859,6 +860,7 @@ ${displayScript()}`,
 
 /** The file area: a tab per example, the file as an editor with the line in hand under it, and what a tool reads from it. `at` names the line to land on. */
 function fileWorkspace(example, at = "") {
+  const variation = SHELF.find(item => item.id === example.id)?.variation;
   const reading = readFile(example.script);
   // The files open together: a path from one to another is a way between them.
   const shelf = { self: example.file, docs: SHELF };
@@ -868,8 +870,15 @@ function fileWorkspace(example, at = "") {
   const tabs = EXAMPLE_GROUPS.map((group) => `<div class="examples-row" role="group" aria-label="${escapeHtml(group)}"><span class="examples-group" aria-hidden="true">${escapeHtml(group)}</span><div class="examples-files">${EXAMPLES.filter((item) => item.group === group).map(link).join("")}</div></div>`).join("\n    ");
   const themeAttr = reading.theme ? ` data-theme="${escapeHtml(reading.theme)}"` : "";
   return `<section id="try" class="try" aria-labelledby="try-title">
-  <h2 id="try-title" class="eyebrow">${EXAMPLES.length} files, written in Spw: a bench, a study, a board, a stage, canvas snippets, a team's files, field practice, and the holidays</h2>
-  <p class="examples-lede">These files keep questions, observations, and ways to look again. Open a canvas snippet to see what its Spw formula does in Factshift, then change a mark or brace and compare. Edit a file here, keep it as a note, or download it. References between files open the line they name, and performing patterns can set the field's theme.</p>
+  <h2 id="try-title" class="eyebrow">Try an example</h2>
+  <p class="examples-lede">Change a line and watch the reading. Your edits stay in this browser as a note.</p>
+  <div class="example-steps" data-example-steps hidden>
+    <button type="button" class="quiet-button" data-previous>Previous</button>
+    <span data-example-position aria-live="polite"></span>
+    <button type="button" class="quiet-button" data-next>Next</button>
+  </div>
+  <details class="example-picker" data-example-picker>
+  <summary>Browse ${EXAMPLES.length} files</summary>
   <div class="examples-search" data-example-search>
     <label class="sr-only" for="example-filter">Filter example files</label>
     <input id="example-filter" type="search" placeholder="Filter ${EXAMPLES.length} files by name, topic, or sigil (e.g. ?, @, stokes, handoff)…" autocomplete="off" spellcheck="false" data-example-filter>
@@ -879,6 +888,7 @@ function fileWorkspace(example, at = "") {
   <nav class="examples" aria-label="Files">
     ${tabs}
   </nav>
+  </details>
   <div class="workspace">
     ${shelfBlock(SHELF)}
     <form class="file" data-file${themeAttr} method="post" action="/build#build">
@@ -900,10 +910,13 @@ function fileWorkspace(example, at = "") {
       <p class="says" data-file-says>${escapeHtml(example.says)}</p>
       <p class="says" data-file-asks${example.asks ? "" : " hidden"}>${escapeHtml(example.asks || "")}</p>
       <input type="hidden" name="filename" value="${escapeHtml(example.file)}">
+      <div class="example-task" data-example-task>
+        <p class="try-this" id="file-try"><span class="label">Try</span> <span data-file-try>${escapeHtml(example.try)}</span></p>
+        <a data-variation${variation ? ` href="${escapeHtml(variation)}"` : " hidden"}>See the sample edit in Build →</a>
+      </div>
       ${editorField({ id: "script", value: example.script, label: "The file", describedBy: "file-try" })}
       ${handBar(example.script, { line: landingLine(example.script, at) })}
       <div class="file-foot">
-        <p class="try-this" id="file-try"><span class="label">Try</span> <span data-file-try>${escapeHtml(example.try)}</span></p>
         <button type="submit" name="tool" value="read" data-tool="read" class="quiet-button">Open in the editor →</button>
       </div>
     </form>
@@ -1163,7 +1176,10 @@ async function handleQuest(request, url) {
     // ?word= carries one word of the reader's through the panels; anything but a plain name is ignored.
     response = page(renderLearn(carriedWord(url.searchParams.get("word"))), {}, LIVE_CSP);
   } else if (url.pathname === "/build") {
-    const asked = buildFrom(url.searchParams);
+    // Learn submits its text as "line". In Build that key normally selects a line number.
+    const params = url.searchParams;
+    const lesson = params.has("step") && params.has("line") && !params.has("script");
+    const asked = buildFrom(lesson ? new URLSearchParams({ script: params.get("line") }) : params);
     response = page(renderBuild(asked.slots, asked.script, asked.filename, asked, lens), { cache: "public, max-age=300" }, LIVE_CSP);
   } else if (url.pathname === "/script.spw") {
     const asked = buildFrom(url.searchParams);

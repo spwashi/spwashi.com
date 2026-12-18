@@ -91,7 +91,11 @@ export function fileKit(data) {
       return reading;
     }
     reading.tokens = (result.tokens || []).filter((t) => t.type !== "EOF");
-    reading.ok = result.success === true;
+    // Recovery preserves the tree and paint even when a key or closer is owed.
+    const keys = result.completeness?.keyHoles ?? [];
+    const closes = (result.completeness?.holes ?? []).map(hole => hole.close).reverse().join("");
+    const issue = result.errors?.[0];
+    reading.ok = result.success === true && !issue && !keys.length && !closes;
     reading.prose = Boolean(result.completeness && result.completeness.proseFallback);
     const nodes = nodesIn(result.ast);
 
@@ -224,9 +228,18 @@ export function fileKit(data) {
 
     // The questions a tool would ask of this file.
     const checks = reading.checks;
-    checks.push(reading.ok && !reading.prose
-      ? { state: "pass", says: "Spw read the whole file." }
-      : { state: "fail", says: "Part of this file did not close, so Spw kept it as plain words." });
+    if (issue) {
+      checks.push({ state: "fail", says: issue.data?.message || "Check the syntax before filling any open places." });
+    } else if (reading.prose || !result.success) {
+      checks.push({ state: "fail", says: "Part of this file did not close, so Spw kept it as plain words." });
+    } else if (keys.length || closes) {
+      const needs = keys.slice(0, 4).map(({ key, at }) => `Give ${key}: a value at line ${at.line}, column ${at.column}.`);
+      if (keys.length > 4) needs.push(`${keys.length - 4} more keys need values.`);
+      if (closes) needs.push(`Close the open brackets with ${closes}.`);
+      checks.push({ state: "fail", says: needs.join(" ") });
+    } else {
+      checks.push({ state: "pass", says: "Spw read the whole file." });
+    }
     if (reading.entries.length) {
       const loose = reading.entries.filter((e) => !e.date || !e.kind).length;
       checks.push(loose
@@ -835,7 +848,7 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
     if (!decision.write) return;
     note.write(decision.write);
     note.show("");
-    if (decision.from) note.chrome(decision.from);
+    if (decision.from) { note.chrome(decision.from); syncPicker(); }
     if (decision.url !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(null, "", decision.url);
   };
   const soon = () => {
@@ -855,6 +868,35 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
   const tabs = [...document.querySelectorAll(".examples a[data-example]")];
   const byId = new Map(examples.map((example) => [example.id, example]));
   const activeExample = () => byId.get(tabs.find((other) => other.getAttribute("aria-current"))?.dataset.example || "");
+  const picker = document.querySelector("[data-example-picker]");
+  const steps = document.querySelector("[data-example-steps]");
+  const previous = steps?.querySelector("[data-previous]");
+  const next = steps?.querySelector("[data-next]");
+  const syncPicker = () => {
+    if (!steps) return;
+    const current = activeExample();
+    const visible = tabs.filter(tab => !tab.hidden);
+    const i = visible.findIndex(tab => tab.dataset.example === current?.id);
+    const count = visible.length;
+    const filtered = count !== tabs.length;
+    steps.hidden = false;
+    steps.querySelector("[data-example-position]").textContent = i < 0
+      ? filtered ? `${count} matches` : "Your note"
+      : `${current.group} · ${i + 1} of ${count}${filtered ? " matches" : ""}`;
+    for (const [button, target] of [[previous, visible[i - 1]], [next, visible[i + 1]]]) {
+      button.disabled = !target;
+      button.dataset.target = target?.dataset.example || "";
+      button.title = byId.get(button.dataset.target)?.tab || "";
+    }
+    const sample = form.querySelector("[data-variation]");
+    sample.hidden = !current?.variation;
+    if (current?.variation) sample.href = current.variation;
+    else sample.removeAttribute("href");
+    form.querySelector("[data-example-task]").hidden = !current;
+    const asks = form.querySelector("[data-file-asks]");
+    asks.hidden = !current?.asks;
+    asks.textContent = current?.asks || "";
+  };
   field.spwSelectionRole = () => {
     const part = view?.parts.find(p => p.a === field.selectionStart && p.b === field.selectionEnd);
     return part?.kind === "brace" ? ({ "brace:[": "mode", "brace:{": "body", "brace:(": "scene", "brace:<": "concept" })[part.key] : part?.kind;
@@ -951,7 +993,7 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
     });
   }
   // A choice resolved, or boot painted the note: repaint, never write.
-  form.addEventListener("spw:note-painted", () => requestAnimationFrame(() => { run(); carryDoors(); }));
+  form.addEventListener("spw:note-painted", () => requestAnimationFrame(() => { run(); carryDoors(); syncPicker(); syncReset(); }));
 
   const resetBtn = form.querySelector('[data-tool="reset"]');
   const syncReset = () => {
@@ -970,9 +1012,7 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
     set("[data-file-name]", example.file);
     set("[data-file-says]", example.says);
     set("[data-file-try]", example.try);
-    set("[data-file-asks]", example.asks || "");
-    const asks = document.querySelector("[data-file-asks]");
-    if (asks) asks.hidden = !example.asks;
+    syncPicker();
     carryDoors();
     if (nameInput) nameInput.value = example.file;
     Object.assign(hand, { line: -1, path: [], held: -1, primed: null, receipt: null });
@@ -1012,6 +1052,7 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
       for (const row of rows) {
         row.hidden = Boolean(q) && ![...row.querySelectorAll("a[data-example]")].some((tab) => !tab.hidden);
       }
+      syncPicker();
       if (filterClear) filterClear.hidden = !q;
       if (filterCount) filterCount.textContent = q ? `${shown} of ${tabs.length} files` : `${tabs.length} files`;
     };
@@ -1036,6 +1077,11 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
     const example = byId.get(id);
     if (!example || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
+    if (picker && !steps.contains(event.target)) {
+      picker.open = false;
+      picker.querySelector("summary").focus({ preventScroll: true });
+      steps.scrollIntoView({ block: "start" });
+    }
     if (!note) {
       apply(example);
       history.replaceState(null, "", `?example=${example.id}#try`);
@@ -1056,6 +1102,9 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
     land(at);
     remember();
   };
+  for (const button of [previous, next]) {
+    button?.addEventListener("click", event => openExample(button.dataset.target, event));
+  }
   for (const tab of tabs) tab.addEventListener("click", (event) => openExample(tab.dataset.example, event));
   // A reading is redrawn on every edit, so its links to other files are heard from the card that holds them.
   out?.addEventListener("click", (event) => {
@@ -1077,6 +1126,9 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
         const name = document.querySelector("[data-file-name]");
         if (name) name.textContent = stored.filename;
         note.chrome(stored.from);
+        syncPicker();
+        syncReset();
+        carryDoors();
         note.show("");
         run();
       };
@@ -1115,14 +1167,14 @@ function liveFile(kit, parseFile, examples, noteApi, canvasSource) {
 export const SHELF_BLOCK_ID = "quest-shelf";
 export const SHELF_FROM_PAGE = `JSON.parse(document.getElementById(${JSON.stringify(SHELF_BLOCK_ID)}).textContent)`;
 export function shelfBlock(examples) {
-  const shelf = examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }) => ({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }));
+  const shelf = examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet, variation }) => ({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet, variation }));
   return `<script type="application/json" id="${SHELF_BLOCK_ID}">${JSON.stringify(shelf).replace(/</g, "\\u003c")}</script>`;
 }
 
 /** The file area's script. With { shelfInPage }, the files come from shelfBlock's block, which must come first in the page. */
 export function liveFileScript(examples = [], loader, { note = false, modulePath = "/parser.js", shelfInPage = false } = {}) {
   const data = JSON.stringify(FILE_DATA).replace(/</g, "\\u003c");
-  const shelf = shelfInPage ? SHELF_FROM_PAGE : JSON.stringify(examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }) => ({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet }))).replace(/</g, "\\u003c");
+  const shelf = shelfInPage ? SHELF_FROM_PAGE : JSON.stringify(examples.map(({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet, variation }) => ({ id, tab, group, file, says, try: attempt, asks, script, links, canvasSnippet, variation }))).replace(/</g, "\\u003c");
   const noteApi = note ? `(${noteKit.toString()})()` : "null";
   const start = `(${liveFile.toString()})((${fileKit.toString()})(${data}), parse, ${shelf}, ${noteApi}, (${snippetCanvasSource.toString()}));`;
   if (!loader) return `<script type="module">
@@ -1143,6 +1195,12 @@ ${loader.after}
  * parser runs), so the field never changes height when it turns live.
  */
 export const FILE_CSS = `.try { margin: 0; }
+    .example-steps:not([hidden]) { display: flex; gap: .5rem; align-items: center; justify-content: space-between; scroll-margin-top: 1rem; }
+    .example-steps span { font: .82rem/1.4 var(--mono); text-align: center; color: var(--muted); }
+    .example-steps button { min-height: 44px; }
+    .example-picker summary { cursor: pointer; color: var(--accent); padding: .65rem 0; min-height: 44px; }
+    .example-task:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; padding: .65rem 1rem; border-top: 1px dashed var(--line); }
+    .example-task a:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
     .examples-search { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; margin: 0 0 .65rem; }
     html:not(.js) .examples-search { display: none; }
     .examples-search input { flex: 1 1 16rem; min-height: 38px; margin: 0; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: var(--pill); background: var(--field); color: var(--fg); font: .88rem/1.3 var(--font); }

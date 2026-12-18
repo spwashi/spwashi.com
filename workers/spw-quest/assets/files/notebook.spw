@@ -4,8 +4,8 @@
 @matte: ~"./themes.spw#matte"
 
 ^"stream"{
- >>[2026-11-06 09:10] catalog — the chip, in three dialects on one screen: pill, ring, plain
- >>[2026-11-06 11:40] try — the matte theme on the chip: the ring holds its edge, the pill loses it
- >>[2026-11-06 14:05] measure — --shape-panel read 22 times in 11 files, with three fallbacks
- >>[2026-11-06 17:30] land — one inset for every panel on a phone
+ >>[2026-11-06 09:10] catalog — the chip appears as a pill, a ring and a plain label
+ >>[2026-11-06 11:40] try — on matte, the ring keeps its edge and the pill loses it
+ >>[2026-11-06 14:05] measure — the pill edge disappears on two of three panels
+ >>[2026-11-06 17:30] land — add an outline to the pill and check all three panels again
 }

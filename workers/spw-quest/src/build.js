@@ -5,7 +5,7 @@ import { quietParse, formatSpw } from "./workbench.js";
 import { readContainers } from "../../../public/js/semantic/expression-query.js";
 import { escapeHtml } from "../../lib/shell.js";
 import { CONTAINERS, OPERATORS, OPERATOR_BY_SIGIL, PARTICLE_AIMS } from "./guide.js";
-import { EXAMPLES } from "./examples.js";
+import { EXAMPLES, workedExample } from "./examples.js";
 import { editorField, handBar, keepReadings, outlineFile, readFile } from "./file-reader.js";
 import { displayMenu } from "./display.js";
 
@@ -519,6 +519,7 @@ function lineStrip(script, nth) {
 export function buildSurface(slots, script = assemble(slots), filename = `${slots.word || "line"}.spw`, { base = BUILD_DEFAULTS, kind = null, nth = 0 } = {}) {
   const line = assemble(slots);
   const shown = String(script ?? "");
+  const sample = EXAMPLES.find(item => item.edit && workedExample(item) === shown);
   const address = scriptAddress(shown);
   const held = shown.length <= SHARE_MAX ? shown : line;
   const at = held === shown ? nth : 0;
@@ -526,7 +527,7 @@ export function buildSurface(slots, script = assemble(slots), filename = `${slot
   const word = nameOf(slots.word);
   const display = displayMenu();
   return `<div class="build">
-    ${kinds(kind)}
+    ${sample ? `<p><a href="/?example=${sample.id}#try">← Original ${escapeHtml(sample.file)}</a> · ${escapeHtml(sample.try)}</p>` : kinds(kind)}
     <div class="workspace">
       <form class="script" data-file method="post" action="/build#build">
         <div class="file-head">

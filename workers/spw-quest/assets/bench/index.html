@@ -94,7 +94,7 @@
     var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
     var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
   </script>
-  <link rel="stylesheet" href="/styles/quest.dc29920b.css">
+  <link rel="stylesheet" href="/styles/quest.1b50e3f8.css">
   <style>.opening { margin: 0 0 1.2rem; }
     .on-shelf { margin: 1.6rem 0 0; color: var(--muted); font-size: .92rem; }
     .on-shelf a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -202,14 +202,16 @@
     .bench-cases .look, .bench-cases .read { grid-column: 1; color: var(--muted); font-size: .85rem; }
     .bench-cases .read code { font-size: .8rem; }
     .bench-cases .gap { color: var(--warn, var(--accent)); }
-    .bench-cases .open { grid-column: 2; grid-row: 2 / span 3; align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border: 1px solid var(--line); border-radius: var(--pill, 999px); font: .82rem/1 var(--mono); white-space: nowrap; text-decoration: none; }
-    .bench-cases .open:hover, .bench-cases .open:focus-visible { border-color: var(--accent); }</style>
+    .bench-actions { grid-column: 2; grid-row: 2 / span 3; align-self: center; display: grid; gap: .35rem; }
+    @media (max-width: 35rem) { .bench-actions { grid-column: 1 / -1; grid-row: 5; display: flex; flex-wrap: wrap; } }
+    .bench-actions a { justify-content: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border: 1px solid var(--line); border-radius: var(--pill, 999px); font: .82rem/1 var(--mono); white-space: nowrap; text-decoration: none; }
+    .bench-actions a:hover, .bench-actions a:focus-visible { border-color: var(--accent); }</style>
 </head>
 <body class="" data-spw-climate="garden" data-weather="clear">
   <a class="skip" href="#main">Skip to content</a>
   <main id="main" tabindex="-1"><header class="masthead">
   <a class="brand" href="/">spw.quest</a>
-  <nav class="top" aria-label="spw.quest"><a href="/learn">Learn</a><a href="/build">Build</a><a href="/specimens" aria-current="page">Shelf</a><a href="/parser/">Parser</a><a href="/install">Install</a></nav>
+  <nav class="top" aria-label="spw.quest"><a href="/learn">Learn</a><a href="/#try">Examples</a><a href="/build">Build</a><a href="/specimens" aria-current="page">Shelf</a><a href="/parser/">Parser</a><a href="/install">Install</a></nav>
   <nav class="shelf-rooms" aria-label="The shelf"><a href="/specimens">Specimens</a><a href="/pivot">Pivot</a><a href="/forms/">Forms</a><a href="/physics">Physics</a><a href="/constructs">Constructs</a><span class="workshop"><a href="/arcs/">Arcs</a><a href="/bench/" aria-current="page">Bench</a></span></nav>
 </header>
 <main class="bench-page">
@@ -225,58 +227,82 @@
     <li>
       <code class="line">garden</code>
       <span class="presses">a word alone</span>
-      <a class="open" href="https://factshift.center/?spw=garden">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden">on the canvas</a>
+      </span>
       <span class="look">one node, no regions</span>
       <span class="read">read here as <code>word</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-mode">[</span>care<span data-t="b-mode">]</span></code>
       <span class="presses">a mode, [ ]</span>
-      <a class="open" href="https://factshift.center/?spw=garden%5Bcare%5D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5Bcare%5D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5Bcare%5D">on the canvas</a>
+      </span>
       <span class="look">the word with its lens framed above it</span>
       <span class="read">read here as <code>word [ ]</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">a body, { }</span>
-      <a class="open" href="https://factshift.center/?spw=garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">one part inside a body region</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-scene">(</span>spring<span data-t="b-scene">)</span></code>
       <span class="presses">a scene, ( )</span>
-      <a class="open" href="https://factshift.center/?spw=garden(spring)">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden(spring)#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden(spring)">on the canvas</a>
+      </span>
       <span class="look">the scene as its own region</span>
       <span class="read">read here as <code>word ( )</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-concept">&lt;</span>harvest<span data-t="b-concept">&gt;</span></code>
       <span class="presses">a concept, &lt; &gt;</span>
-      <a class="open" href="https://factshift.center/?spw=garden%3Charvest%3E">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%3Charvest%3E#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%3Charvest%3E">on the canvas</a>
+      </span>
       <span class="look">a concept node the line points to</span>
       <span class="read">read here as <code>word &lt; &gt;</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-mode">[</span>care<span data-t="b-mode">]</span><span data-t="b-direction">{</span>seed, water<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>harvest<span data-t="b-concept">&gt;</span><span data-t="b-scene">(</span>spring<span data-t="b-scene">)</span></code>
       <span class="presses">all five rooms</span>
-      <a class="open" href="https://factshift.center/?spw=garden%5Bcare%5D%7Bseed%2C%20water%7D%3Charvest%3E(spring)">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5Bcare%5D%7Bseed%2C%20water%7D%3Charvest%3E(spring)#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5Bcare%5D%7Bseed%2C%20water%7D%3Charvest%3E(spring)">on the canvas</a>
+      </span>
       <span class="look">word, lens, body, concept and scene, each in its place</span>
       <span class="read">read here as <code>word [ ] { 2 parts } &lt; &gt; ( )</code></span>
     </li>
     <li>
       <code class="line"><span data-t="b-scene">(</span>spring<span data-t="b-scene">)</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">a scene written first</span>
-      <a class="open" href="https://factshift.center/?spw=(spring)garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=(spring)garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=(spring)garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the scene leads the word, as written</span>
-      <span class="read">read here as <code>word { 1 part } ( )</code> · <span class="gap">spw.quest reads the scene after the word; the canvas reads it whole</span></span>
+      <span class="read">read here as <code>word { 1 part } ( )</code> · <span class="gap">spw.quest reads the scene after the word</span></span>
     </li>
     <li>
       <code class="line"><span data-t="b-concept">&lt;</span>harvest<span data-t="b-concept">&gt;</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">a concept written first</span>
-      <a class="open" href="https://factshift.center/?spw=%3Charvest%3Egarden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%3Charvest%3Egarden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%3Charvest%3Egarden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the concept leads the word</span>
-      <span class="read">read here as <code>&lt; &gt;</code> · <span class="gap">spw.quest reads only the concept, and drops the word and its body; the canvas reads it whole</span></span>
+      <span class="read">read here as <code>&lt; &gt;</code> · <span class="gap">spw.quest reads only the concept, and drops the word and its body</span></span>
     </li>
   </ul>
 </section>
@@ -287,42 +313,60 @@
     <li>
       <code class="line">bread<span data-t="b-direction">{</span>flour, water, salt<span data-t="b-direction">}</span></code>
       <span class="presses">in common, ( , )</span>
-      <a class="open" href="https://factshift.center/?spw=bread%7Bflour%2C%20water%2C%20salt%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=bread%7Bflour%2C%20water%2C%20salt%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=bread%7Bflour%2C%20water%2C%20salt%7D">on the canvas</a>
+      </span>
       <span class="look">a ring of three</span>
       <span class="read">read here as <code>word { 3 parts }</code></span>
     </li>
     <li>
       <code class="line">bread<span data-t="b-direction">{</span>mix; rest; bake<span data-t="b-direction">}</span></code>
       <span class="presses">in order, ( ; )</span>
-      <a class="open" href="https://factshift.center/?spw=bread%7Bmix%3B%20rest%3B%20bake%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=bread%7Bmix%3B%20rest%3B%20bake%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=bread%7Bmix%3B%20rest%3B%20bake%7D">on the canvas</a>
+      </span>
       <span class="look">a row, read left to right</span>
       <span class="read">read here as <code>word { 3 parts }</code></span>
     </li>
     <li>
       <code class="line">bread<span data-t="b-direction">{</span>crust.crumb.steam<span data-t="b-direction">}</span></code>
       <span class="presses">one name, ( . )</span>
-      <a class="open" href="https://factshift.center/?spw=bread%7Bcrust.crumb.steam%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=bread%7Bcrust.crumb.steam%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=bread%7Bcrust.crumb.steam%7D">on the canvas</a>
+      </span>
       <span class="look">a tight chain</span>
       <span class="read">read here as <code>word { 3 parts }</code></span>
     </li>
     <li>
       <code class="line">bread<span data-t="b-direction">{</span>dough ~&gt; loaf ~&gt; toast<span data-t="b-direction">}</span></code>
       <span class="presses">a path, ( ~&gt; )</span>
-      <a class="open" href="https://factshift.center/?spw=bread%7Bdough%20~%3E%20loaf%20~%3E%20toast%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=bread%7Bdough%20~%3E%20loaf%20~%3E%20toast%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=bread%7Bdough%20~%3E%20loaf%20~%3E%20toast%7D">on the canvas</a>
+      </span>
       <span class="look">a path rising across the body</span>
       <span class="read">read here as <code>word { 3 parts }</code></span>
     </li>
     <li>
       <code class="line">bread<span data-t="b-direction">{</span><span data-t="b-direction">}</span></code>
       <span class="presses">an empty body</span>
-      <a class="open" href="https://factshift.center/?spw=bread%7B%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=bread%7B%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=bread%7B%7D">on the canvas</a>
+      </span>
       <span class="look">an open region waiting for a part</span>
-      <span class="read">read here as <code>word</code> · <span class="gap">spw.quest drops an empty body; the canvas reads it whole</span></span>
+      <span class="read">read here as <code>word</code> · <span class="gap">spw.quest drops an empty body</span></span>
     </li>
     <li>
       <code class="line">pantry<span data-t="b-direction">{</span>rice, oats, salt, oil, beans, tea, honey, flour, yeast, cocoa<span data-t="b-direction">}</span></code>
       <span class="presses">ten parts</span>
-      <a class="open" href="https://factshift.center/?spw=pantry%7Brice%2C%20oats%2C%20salt%2C%20oil%2C%20beans%2C%20tea%2C%20honey%2C%20flour%2C%20yeast%2C%20cocoa%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=pantry%7Brice%2C%20oats%2C%20salt%2C%20oil%2C%20beans%2C%20tea%2C%20honey%2C%20flour%2C%20yeast%2C%20cocoa%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=pantry%7Brice%2C%20oats%2C%20salt%2C%20oil%2C%20beans%2C%20tea%2C%20honey%2C%20flour%2C%20yeast%2C%20cocoa%7D">on the canvas</a>
+      </span>
       <span class="look">every part placed without overlap on a phone</span>
       <span class="read">read here as <code>word { 10 parts }</code></span>
     </li>
@@ -335,28 +379,40 @@
     <li>
       <code class="line">kitchen<span data-t="b-direction">{</span>bread<span data-t="b-direction">{</span>flour, water<span data-t="b-direction">}</span>, soup<span data-t="b-direction">{</span>stock<span data-t="b-direction">}</span><span data-t="b-direction">}</span></code>
       <span class="presses">two nested bodies side by side</span>
-      <a class="open" href="https://factshift.center/?spw=kitchen%7Bbread%7Bflour%2C%20water%7D%2C%20soup%7Bstock%7D%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=kitchen%7Bbread%7Bflour%2C%20water%7D%2C%20soup%7Bstock%7D%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=kitchen%7Bbread%7Bflour%2C%20water%7D%2C%20soup%7Bstock%7D%7D">on the canvas</a>
+      </span>
       <span class="look">two regions inside the body, bread before soup</span>
       <span class="read">read here as <code>word { 2 parts }</code></span>
     </li>
     <li>
       <code class="line">house<span data-t="b-direction">{</span>kitchen<span data-t="b-direction">{</span>shelf<span data-t="b-direction">{</span>jar<span data-t="b-direction">{</span>salt<span data-t="b-direction">}</span><span data-t="b-direction">}</span><span data-t="b-direction">}</span><span data-t="b-direction">}</span></code>
       <span class="presses">four deep</span>
-      <a class="open" href="https://factshift.center/?spw=house%7Bkitchen%7Bshelf%7Bjar%7Bsalt%7D%7D%7D%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=house%7Bkitchen%7Bshelf%7Bjar%7Bsalt%7D%7D%7D%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=house%7Bkitchen%7Bshelf%7Bjar%7Bsalt%7D%7D%7D%7D">on the canvas</a>
+      </span>
       <span class="look">regions within regions, each inside its part</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-mode">[</span>care<span data-t="b-mode">]</span><span data-t="b-direction">{</span>seed<span data-t="b-mode">[</span>slow<span data-t="b-mode">]</span><span data-t="b-direction">{</span>root<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>shoot<span data-t="b-concept">&gt;</span>, water<span data-t="b-direction">}</span></code>
       <span class="presses">a part with rooms of its own</span>
-      <a class="open" href="https://factshift.center/?spw=garden%5Bcare%5D%7Bseed%5Bslow%5D%7Broot%7D%3Cshoot%3E%2C%20water%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5Bcare%5D%7Bseed%5Bslow%5D%7Broot%7D%3Cshoot%3E%2C%20water%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5Bcare%5D%7Bseed%5Bslow%5D%7Broot%7D%3Cshoot%3E%2C%20water%7D">on the canvas</a>
+      </span>
       <span class="look">the seed's lens, body and concept drawn inside the garden's body</span>
       <span class="read">read here as <code>word [ ] { 2 parts }</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-direction">{</span>seed, water<span data-t="ground">.</span><span data-t="b-direction">{</span>deep<span data-t="b-direction">}</span><span data-t="b-direction">}</span></code>
       <span class="presses">a nested body after a plain part</span>
-      <a class="open" href="https://factshift.center/?spw=garden%7Bseed%2C%20water.%7Bdeep%7D%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%7Bseed%2C%20water.%7Bdeep%7D%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%7Bseed%2C%20water.%7Bdeep%7D%7D">on the canvas</a>
+      </span>
       <span class="look">seed first, then water with its body</span>
       <span class="read">read here as <code>word { 2 parts }</code></span>
     </li>
@@ -369,98 +425,140 @@
     <li>
       <code class="line"><span data-t="potential">~</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">~ potential</span>
-      <a class="open" href="https://factshift.center/?spw=~garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=~garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=~garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked potential</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="wonder">?</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">? wonder</span>
-      <a class="open" href="https://factshift.center/?spw=%3Fgarden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%3Fgarden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%3Fgarden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked wonder</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="action">!</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">! action</span>
-      <a class="open" href="https://factshift.center/?spw=!garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=!garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=!garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked action</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="value">*</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">* value</span>
-      <a class="open" href="https://factshift.center/?spw=*garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=*garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=*garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked value</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="ground">.</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">. ground</span>
-      <a class="open" href="https://factshift.center/?spw=.garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=.garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=.garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked ground</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="integration">^</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">^ ascension</span>
-      <a class="open" href="https://factshift.center/?spw=%5Egarden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%5Egarden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%5Egarden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked ascension</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="vibration">#</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses"># vibration</span>
-      <a class="open" href="https://factshift.center/?spw=%23garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%23garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%23garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked vibration</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="perspective">@</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">@ perspective</span>
-      <a class="open" href="https://factshift.center/?spw=%40garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%40garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%40garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked perspective</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="subject">&amp;</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">&amp; subject</span>
-      <a class="open" href="https://factshift.center/?spw=%26garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%26garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%26garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked subject</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="binding">=</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">= configuration</span>
-      <a class="open" href="https://factshift.center/?spw=%3Dgarden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%3Dgarden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%3Dgarden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked configuration</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="normalize">%</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">% measure</span>
-      <a class="open" href="https://factshift.center/?spw=%25garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%25garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%25garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked measure</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="substrate">$</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">$ substrate</span>
-      <a class="open" href="https://factshift.center/?spw=%24garden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%24garden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%24garden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the word marked substrate</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="potential">~</span><span data-t="wonder">?</span>garden<span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">two marks stacked</span>
-      <a class="open" href="https://factshift.center/?spw=~%3Fgarden%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=~%3Fgarden%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=~%3Fgarden%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">both marks read on the one word</span>
       <span class="read">read here as <code>word { 1 part }</code></span>
     </li>
     <li>
       <code class="line"><span data-t="frame">#&gt;garden</span><span data-t="b-direction">{</span>seed, water<span data-t="b-direction">}</span></code>
       <span class="presses">a frame, #&gt;</span>
-      <a class="open" href="https://factshift.center/?spw=%23%3Egarden%7Bseed%2C%20water%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%23%3Egarden%7Bseed%2C%20water%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%23%3Egarden%7Bseed%2C%20water%7D">on the canvas</a>
+      </span>
       <span class="look">a frame to enter, titled by its head</span>
       <span class="read">read here as <code>word { 2 parts }</code></span>
     </li>
@@ -473,37 +571,128 @@
     <li>
       <code class="line">seed<span data-t="b-direction">{</span>water<span data-t="b-direction">}</span> <span data-t="potential">~</span> sprout<span data-t="b-direction">{</span>light<span data-t="b-direction">}</span></code>
       <span class="presses">~ potential</span>
-      <a class="open" href="https://factshift.center/?spw=seed%7Bwater%7D%20~%20sprout%7Blight%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=seed%7Bwater%7D%20~%20sprout%7Blight%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=seed%7Bwater%7D%20~%20sprout%7Blight%7D">on the canvas</a>
+      </span>
       <span class="look">two forms, a loose edge between them</span>
       <span class="read">read here as <code>word { 1 part } ~  word…</code></span>
     </li>
     <li>
       <code class="line">seed<span data-t="b-direction">{</span>water<span data-t="b-direction">}</span> <span data-t="integration">^</span> sprout<span data-t="b-direction">{</span>light<span data-t="b-direction">}</span></code>
       <span class="presses">^ ascension</span>
-      <a class="open" href="https://factshift.center/?spw=seed%7Bwater%7D%20%5E%20sprout%7Blight%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=seed%7Bwater%7D%20%5E%20sprout%7Blight%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=seed%7Bwater%7D%20%5E%20sprout%7Blight%7D">on the canvas</a>
+      </span>
       <span class="look">the second form above the first</span>
       <span class="read">read here as <code>word { 1 part } ^  word…</code></span>
     </li>
     <li>
       <code class="line">seed<span data-t="b-direction">{</span>water<span data-t="b-direction">}</span> <span data-t="subject">&amp;</span> sprout<span data-t="b-direction">{</span>light<span data-t="b-direction">}</span></code>
       <span class="presses">&amp; subject</span>
-      <a class="open" href="https://factshift.center/?spw=seed%7Bwater%7D%20%26%20sprout%7Blight%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=seed%7Bwater%7D%20%26%20sprout%7Blight%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=seed%7Bwater%7D%20%26%20sprout%7Blight%7D">on the canvas</a>
+      </span>
       <span class="look">two forms held as one subject</span>
       <span class="read">read here as <code>word { 1 part } &amp;  word…</code></span>
     </li>
     <li>
       <code class="line"><span data-t="perspective">you</span><span data-t="perspective">@</span>guide</code>
       <span class="presses">@ perspective, unspaced: context @ subject</span>
-      <a class="open" href="https://factshift.center/?spw=you%40guide">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=you%40guide#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=you%40guide">on the canvas</a>
+      </span>
       <span class="look">the guide seen from you</span>
-      <span class="read">read here as <code>word</code> · <span class="gap">spw.quest reads an unspaced @ as part of the word; the canvas reads it whole</span></span>
+      <span class="read">read here as <code>word</code> · <span class="gap">spw.quest reads an unspaced @ as part of the word</span></span>
     </li>
     <li>
       <code class="line">seed <span data-t="potential">~</span> sprout <span data-t="potential">~</span> bloom</code>
       <span class="presses">three in a chain</span>
-      <a class="open" href="https://factshift.center/?spw=seed%20~%20sprout%20~%20bloom">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=seed%20~%20sprout%20~%20bloom#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=seed%20~%20sprout%20~%20bloom">on the canvas</a>
+      </span>
       <span class="look">each form joined to the next</span>
       <span class="read">read here as <code>word ~  word…</code></span>
+    </li>
+  </ul>
+</section>
+<section class="bench-group" aria-labelledby="bench-pockets">
+  <h2 id="bench-pockets">What still needs a value?</h2>
+  <p>Compare an empty frame, a written blank and a key waiting for a value. Then move the same mark across its frame.</p>
+  <ul class="bench-cases">
+    <li>
+      <code class="line">garden<span data-t="b-mode">[</span><span data-t="b-mode">]</span></code>
+      <span class="presses">an empty frame</span>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5B%5D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5B%5D">on the canvas</a>
+      </span>
+      <span class="look">The frame is complete. Nothing needs filling.</span>
+      <span class="read">read here as <code>word</code> · <span class="gap">the outline omits the empty frame</span></span>
+    </li>
+    <li>
+      <code class="line">garden<span data-t="b-mode">[</span>_<span data-t="b-mode">]</span></code>
+      <span class="presses">a written blank</span>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5B_%5D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5B_%5D">on the canvas</a>
+      </span>
+      <span class="look">The underscore marks a place you can replace. The brackets already close.</span>
+      <span class="read">read here as <code>word [ ]</code></span>
+    </li>
+    <li>
+      <code class="line">garden<span data-t="b-mode">[</span>role:</code>
+      <span class="presses">an unfinished frame</span>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5Brole%3A#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5Brole%3A">on the canvas</a>
+      </span>
+      <span class="look">Give role a value, then close the frame with ].</span>
+      <span class="read">read here as <code>word</code></span>
+    </li>
+    <li>
+      <code class="line">garden<span data-t="b-mode">[</span>role:<span data-t="b-mode">]</span></code>
+      <span class="presses">a missing value</span>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5Brole%3A%5D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5Brole%3A%5D">on the canvas</a>
+      </span>
+      <span class="look">The frame closes. The role key still needs a value.</span>
+      <span class="read">read here as <code>word [ ]</code></span>
+    </li>
+    <li>
+      <code class="line">garden<span data-t="b-mode">[</span>role:, team:<span data-t="b-mode">]</span></code>
+      <span class="presses">two possible destinations</span>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5Brole%3A%2C%20team%3A%5D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5Brole%3A%2C%20team%3A%5D">on the canvas</a>
+      </span>
+      <span class="look">The reader leaves sam unassigned. With sam[role], it can choose role.</span>
+      <span class="read">read here as <code>word [ ]</code></span>
+    </li>
+    <li>
+      <code class="line">x<span data-t="normalize">%</span><span data-t="b-mode">[</span>count<span data-t="b-mode">]</span></code>
+      <span class="presses">frame after the mark</span>
+      <span class="bench-actions">
+        <a href="/build?script=x%25%5Bcount%5D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=x%25%5Bcount%5D">on the canvas</a>
+      </span>
+      <span class="look">The % takes [count] as its frame.</span>
+      <span class="read">read here as <code>word [ ]</code></span>
+    </li>
+    <li>
+      <code class="line">x<span data-t="b-mode">[</span>count<span data-t="b-mode">]</span><span data-t="normalize">%</span></code>
+      <span class="presses">frame before the mark</span>
+      <span class="bench-actions">
+        <a href="/build?script=x%5Bcount%5D%25#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=x%5Bcount%5D%25">on the canvas</a>
+      </span>
+      <span class="look">The % acts on x with [count] already attached.</span>
+      <span class="read">read here as <code>word postfix [ ]</code> · <span class="gap">the canvas slot reader leaves the trailing mark outside its slots</span></span>
     </li>
   </ul>
 </section>
@@ -514,77 +703,110 @@
     <li>
       <code class="line">garden<span data-t="b-direction">{</span>seed, water</code>
       <span class="presses">a brace left open</span>
-      <a class="open" href="https://factshift.center/?spw=garden%7Bseed%2C%20water">on the canvas</a>
-      <span class="look">the word, with the open body shown as not read</span>
+      <span class="bench-actions">
+        <a href="/build?script=garden%7Bseed%2C%20water#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%7Bseed%2C%20water">on the canvas</a>
+      </span>
+      <span class="look">The reader keeps the body open and asks for }.</span>
       <span class="read">read here as <code>word</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-concept">&lt;</span>harvest</code>
       <span class="presses">a concept bound left open, &lt; &gt;</span>
-      <a class="open" href="https://factshift.center/?spw=garden%3Charvest">on the canvas</a>
-      <span class="look">the word, with the unclosed concept shown as not read</span>
+      <span class="bench-actions">
+        <a href="/build?script=garden%3Charvest#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%3Charvest">on the canvas</a>
+      </span>
+      <span class="look">The reader keeps the concept open and asks for &gt;.</span>
       <span class="read">read here as <code>word</code></span>
     </li>
     <li>
       <code class="line">true-story<span data-t="b-mode">[</span>draft<span data-t="b-mode">]</span><span data-t="b-direction">{</span>note<span data-t="b-direction">}</span></code>
       <span class="presses">hyphenated boolean word</span>
-      <a class="open" href="https://factshift.center/?spw=true-story%5Bdraft%5D%7Bnote%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=true-story%5Bdraft%5D%7Bnote%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=true-story%5Bdraft%5D%7Bnote%7D">on the canvas</a>
+      </span>
       <span class="look">true-story stays one identifier, not a boolean plus tail</span>
       <span class="read">read here as <code>word [ ] { 1 part }</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-direction">}</span>seed</code>
       <span class="presses">a stray closer</span>
-      <a class="open" href="https://factshift.center/?spw=garden%7Dseed">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%7Dseed#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%7Dseed">on the canvas</a>
+      </span>
       <span class="look">both readers take the closer into the word; a reader could refuse it</span>
       <span class="read">read here as <code>word</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-direction">{</span>seed<span data-t="b-mode">]</span></code>
       <span class="presses">pairs that do not match</span>
-      <a class="open" href="https://factshift.center/?spw=garden%7Bseed%5D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%7Bseed%5D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%7Bseed%5D">on the canvas</a>
+      </span>
       <span class="look">the word, the rest shown as not read</span>
       <span class="read">read here as <code>word</code></span>
     </li>
     <li>
       <code class="line">garden<span data-t="b-mode">[</span>care<span data-t="b-mode">]</span><span data-t="b-mode">[</span>rest<span data-t="b-mode">]</span><span data-t="b-direction">{</span>seed<span data-t="b-direction">}</span></code>
       <span class="presses">a room written twice</span>
-      <a class="open" href="https://factshift.center/?spw=garden%5Bcare%5D%5Brest%5D%7Bseed%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%5Bcare%5D%5Brest%5D%7Bseed%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%5Bcare%5D%5Brest%5D%7Bseed%7D">on the canvas</a>
+      </span>
       <span class="look">the first lens kept, the rest shown as not read</span>
       <span class="read">read here as <code>word [ ]</code></span>
     </li>
     <li>
       <code class="line">jardín<span data-t="b-mode">[</span>cuidado<span data-t="b-mode">]</span><span data-t="b-direction">{</span>semilla, agua<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>cosecha<span data-t="b-concept">&gt;</span></code>
       <span class="presses">letters beyond ASCII</span>
-      <a class="open" href="https://factshift.center/?spw=jard%C3%ADn%5Bcuidado%5D%7Bsemilla%2C%20agua%7D%3Ccosecha%3E">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=jard%C3%ADn%5Bcuidado%5D%7Bsemilla%2C%20agua%7D%3Ccosecha%3E#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=jard%C3%ADn%5Bcuidado%5D%7Bsemilla%2C%20agua%7D%3Ccosecha%3E">on the canvas</a>
+      </span>
       <span class="look">the same anatomy as garden</span>
       <span class="read">read here as <code>word [ ] { 2 parts } &lt; &gt;</code></span>
     </li>
     <li>
       <code class="line">🌱<span data-t="b-direction">{</span>seed, water<span data-t="b-direction">}</span></code>
       <span class="presses">an emoji for the word</span>
-      <a class="open" href="https://factshift.center/?spw=%F0%9F%8C%B1%7Bseed%2C%20water%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=%F0%9F%8C%B1%7Bseed%2C%20water%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=%F0%9F%8C%B1%7Bseed%2C%20water%7D">on the canvas</a>
+      </span>
       <span class="look">the emoji as the word's node</span>
       <span class="read">read here as <code>word { 2 parts }</code></span>
     </li>
     <li>
       <code class="line">2026<span data-t="b-mode">[</span>season<span data-t="b-mode">]</span><span data-t="b-direction">{</span>10, 11, 12<span data-t="b-direction">}</span></code>
       <span class="presses">numbers as words</span>
-      <a class="open" href="https://factshift.center/?spw=2026%5Bseason%5D%7B10%2C%2011%2C%2012%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=2026%5Bseason%5D%7B10%2C%2011%2C%2012%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=2026%5Bseason%5D%7B10%2C%2011%2C%2012%7D">on the canvas</a>
+      </span>
       <span class="look">a year with three months</span>
       <span class="read">read here as <code>word [ ] { 3 parts }</code></span>
     </li>
     <li>
       <code class="line">a-very-long-hyphenated-subject-that-will-not-fit<span data-t="b-mode">[</span>mode<span data-t="b-mode">]</span><span data-t="b-direction">{</span>part<span data-t="b-direction">}</span></code>
       <span class="presses">a word longer than the screen</span>
-      <a class="open" href="https://factshift.center/?spw=a-very-long-hyphenated-subject-that-will-not-fit%5Bmode%5D%7Bpart%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=a-very-long-hyphenated-subject-that-will-not-fit%5Bmode%5D%7Bpart%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=a-very-long-hyphenated-subject-that-will-not-fit%5Bmode%5D%7Bpart%7D">on the canvas</a>
+      </span>
       <span class="look">the label shortened, the whole word on focus</span>
       <span class="read">read here as <code>word [ ] { 1 part }</code></span>
     </li>
     <li>
       <code class="line">garden <span data-t="b-mode">[</span> care <span data-t="b-mode">]</span> <span data-t="b-direction">{</span> seed , water <span data-t="b-direction">}</span></code>
       <span class="presses">spaces inside and between rooms</span>
-      <a class="open" href="https://factshift.center/?spw=garden%20%5B%20care%20%5D%20%7B%20seed%20%2C%20water%20%7D">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=garden%20%5B%20care%20%5D%20%7B%20seed%20%2C%20water%20%7D#build">Build</a>
+        <a class="open" href="https://factshift.center/?spw=garden%20%5B%20care%20%5D%20%7B%20seed%20%2C%20water%20%7D">on the canvas</a>
+      </span>
       <span class="look">the same anatomy as without them</span>
       <span class="read">read here as <code>word [ ] { 2 parts }</code></span>
     </li>

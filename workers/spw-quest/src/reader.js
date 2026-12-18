@@ -114,7 +114,14 @@ export function readingKit(data) {
     } catch {
       return { ...reading, state: "fail", says: "The parser stopped on this line." };
     }
-    const verdict = CHECKS[panel.check](result, nodesIn(result.ast));
+    const key = result.completeness?.keyHoles?.[0];
+    const closes = (result.completeness?.holes ?? []).map(hole => hole.close).reverse().join("");
+    const issue = result.errors?.[0];
+    const verdict = issue
+      ? { pass: false, says: issue.data?.message || "Check the syntax of this line." }
+      : result.success && !result.completeness?.proseFallback && (key || closes)
+      ? { pass: false, says: [key && `Give ${key.key}: a value.`, closes && `Close the open brackets with ${closes}.`].filter(Boolean).join(" ") }
+      : CHECKS[panel.check](result, nodesIn(result.ast));
     reading.state = verdict.pass ? "pass" : "fail";
     reading.says = verdict.says;
     reading.prose = Boolean(result.completeness && result.completeness.proseFallback);

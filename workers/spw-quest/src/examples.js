@@ -53,18 +53,19 @@ export const EXAMPLES = Object.freeze([
     group: "Bench",
     tab: "Lab notebook",
     file: "lab-notebook.spw",
-    says: "A dated work log tagged by what happened: catalog something noticed, try an alternative, measure what changed, and land the fix.",
-    try: "Add a line inside the braces: >>[2026-11-07 10:00] catalog — the card, in two dialects: lifted and flat",
+    says: "Follow one chip through four notebook entries. Each entry needs a date and a word for what happened.",
+    try: "Remove the time and date from the measurement. Which entry does the check flag?",
+    edit: ["[2026-11-06 14:05] ", ""],
     script: `#>lab_notebook
 #:log #!components #!themes
 @chip: ~"./chip.spw"
 @matte: ~"./themes.spw#matte"
 
 ^"stream"{
- >>[2026-11-06 09:10] catalog — the chip, in three dialects on one screen: pill, ring, plain
- >>[2026-11-06 11:40] try — the matte theme on the chip: the ring holds its edge, the pill loses it
- >>[2026-11-06 14:05] measure — --shape-panel read 22 times in 11 files, with three fallbacks
- >>[2026-11-06 17:30] land — one inset for every panel on a phone
+ >>[2026-11-06 09:10] catalog — the chip appears as a pill, a ring and a plain label
+ >>[2026-11-06 11:40] try — on matte, the ring keeps its edge and the pill loses it
+ >>[2026-11-06 14:05] measure — the pill edge disappears on two of three panels
+ >>[2026-11-06 17:30] land — add an outline to the pill and check all three panels again
 }`,
   },
   {
@@ -72,8 +73,9 @@ export const EXAMPLES = Object.freeze([
     group: "Bench",
     tab: "Catalog record",
     file: "chip.spw",
-    says: "A compact library card for one UI component: canonical name, aliases across teams, searchable subjects, and links to related specs.",
-    try: "Add a see-also inside the braces: related_card = ~\"./card.spw\"",
+    says: "Three teams call the same control pill, ring and plain. One record keeps those names together.",
+    try: "Change the title from chip to badge. Check which names and links stay the same.",
+    edit: ["title = `chip`", "title = `badge`"],
     script: `#>component_chip
 #:record #!component
 @broader: ~"./control.spw"
@@ -92,8 +94,9 @@ export const EXAMPLES = Object.freeze([
     group: "Bench",
     tab: "Theme vocabulary",
     file: "themes.spw",
-    says: "A shared glossary so designers and engineers use one canonical term instead of drifting between synonyms.",
-    try: "Add a metamaterial term: ^\"vellum\"{ broader = `metamaterial` }[reg=facet]",
+    says: "A designer says “frosted.” Which theme should an engineer look up? Compare the names listed under glass and matte.",
+    try: "Add misted to the names for glass. Find it in the second use_for field.",
+    edit: ["`frosted`, `liquid`", "`frosted`, `liquid`, `misted`"],
     script: `#>theme_vocabulary
 #:vocabulary #!themes
 
@@ -114,8 +117,9 @@ export const EXAMPLES = Object.freeze([
     group: "Bench",
     tab: "Experiment",
     file: "experiment.spw",
-    says: "A testable UI question before opening a PR: state the hypothesis, predict the failing edge case, and name the screenshot or check that settles it.",
-    try: "Delete the !probe line to observe the cognitive check report an ungrounded inquiry.",
+    says: "Can you still see the edge of a ring on glass? The last part of the question tells a teammate how to check.",
+    try: "Remove the !probe line. The prediction stays, but the reader flags the missing check.",
+    edit: ["  !probe{ \"screenshot the chip row on glass at 390px and measure each edge's contrast\" }\n", ""],
     script: `#>wonder_ring_on_glass
 @chip: ~"./chip.spw"
 @glass: ~"./themes.spw#glass"
@@ -131,8 +135,9 @@ export const EXAMPLES = Object.freeze([
     group: "Bench",
     tab: "Session script",
     file: "session.spw",
-    says: "A short repeatable checklist in execution order, linking to the record it operates on.",
-    try: "Add a step: after !shelve, write ;?review",
+    says: "A cataloger gathers, describes, classifies and shelves a chip. Read the steps from left to right.",
+    try: "Add ?review after !shelve. Look at the last step in the path.",
+    edit: ["!shelve}", "!shelve; ?review}"],
     script: `#>catalog_session
 #:script #!session
 @record: ~"./chip.spw#record"
@@ -145,11 +150,12 @@ gather = shelf[ui]{chip.card}<record>`,
     group: "Bench",
     tab: "Change record",
     file: "change.spw",
-    says: "A three-part changelog or commit contract: what was broken in context, what changed, and how you verified it.",
-    try: "Delete the *[verify] line, and the check beside it changes.",
+    says: "A phone layout changed. The three lines record what went wrong, what changed and how someone checked it.",
+    try: "Remove *[verify]. Read the warning, then write the observation that would settle it.",
+    edit: ["  *[verify]{ heading, body and first line share one edge on fourteen frames }\n", ""],
     script: `#[episode]{
-  ~[scene]{ a panel body drew a second wall on a phone, and its text sat on the line }
-  ![change]{ a body slot keeps no wall of its own below 45rem }
+  ~[scene]{ two borders crowded the first line of text on a phone }
+  ![change]{ remove the inner border below 45rem }
   *[verify]{ heading, body and first line share one edge on fourteen frames }
 }`,
   },
@@ -158,8 +164,9 @@ gather = shelf[ui]{chip.card}<record>`,
     group: "Bench",
     tab: "Persona",
     file: "archivist.spw",
-    says: "A working persona card for an assistant or teammate: tone, vantage point, core promise, and daily habit.",
-    try: "Add a line inside the braces: still_learning = `when a record should stay open`",
+    says: "Read the catalog through an archivist’s eyes. What promise does the record make to its next reader?",
+    try: "Change the voice to “brief and curious.” Compare the new voice with the promise in affirms.",
+    edit: ["plain, exact, fond of see-also", "brief and curious"],
     script: `#>archivist_persona
 #:persona #!library
 
@@ -175,8 +182,9 @@ gather = shelf[ui]{chip.card}<record>`,
     group: "Study",
     tab: "Calibration",
     file: "calibration.spw",
-    says: "A confidence check before and after studying or shipping: capture prediction errors early so estimates improve next round.",
-    try: "Change the confidence after to 0.8, and the change between the two facets shows beside it.",
+    says: "Before studying, a reader predicts how confidently they can explain recall. Afterward, they remember two reasons out of three.",
+    try: "Raise the second confidence score from 0.5 to 0.8. How does it compare with the prediction of 0.7?",
+    edit: ["confidence = 0.5", "confidence = 0.8"],
     script: `#>calibration
 #:study #!metacognition
 
@@ -198,8 +206,9 @@ gather = shelf[ui]{chip.card}<record>`,
     group: "Study",
     tab: "Perspectives",
     file: "perspectives.spw",
-    says: "Four viewpoints on the same material — self, peer, future self, tutor — showing where each reader sees something different.",
-    try: "Add a reading: kin = parent@ch2[curious]{why}<dinner>",
+    says: "Four readers look at chapter two. Follow @ch2 down the page to see which part each reader keeps.",
+    try: "Change the peer’s lens from unsure to curious. Which question would they bring to class?",
+    edit: ["peer@ch2[unsure]", "peer@ch2[curious]"],
     script: `#>four_readings
 #:reflection #!metacognition
 @measured: ~"./calibration.spw"
@@ -425,8 +434,9 @@ roles = {
     group: "Stage",
     tab: "Syntax",
     file: "syntax.spw",
-    says: "Joins in pairs worth comparing: company and order (no order, then an order), reach and chain (~> goes toward, -> chains into), regard and subject (@ from where, & about what); a nest; and one line beside itself with one slot turned. In the current reader, glued arrows (draft->page, #>entry->page) keep particle, arrow, and target distinct.",
-    try: "Change regard to tutor@indexing, or remove the spaces around -> in chain.",
+    says: "Compare a list with a sequence, then follow the arrows from draft to page. The last lines put one expression inside another.",
+    try: "Change student@indexing to tutor@indexing. The viewpoint changes while the topic stays put.",
+    edit: ["regard = student@indexing", "regard = tutor@indexing"],
     script: `#>syntax_stage
 #:showcase #!syntax
 @company: ~"./headings.spw#headings"
@@ -446,8 +456,9 @@ turned = home[live]{software.art}(atlas)<record>`,
     group: "Stage",
     tab: "Headings",
     file: "headings.spw",
-    says: "Candidate taxonomy terms held together before committing one label across docs, navigation, or search.",
-    try: "Add kin inside the brace, or change @indexing to @aboutness. The field lists the company and the subject.",
+    says: "Three headings share one subject. Look for the names inside the braces and the subject after @.",
+    try: "Replace @indexing with @aboutness. Check that all three names still appear together.",
+    edit: ["@indexing", "@aboutness"],
     script: `#>subject_headings
 #:showcase #!indexing #!library
 
@@ -465,8 +476,9 @@ headings = {student, classmate, later}@indexing
     group: "Stage",
     tab: "Performs",
     file: "perform.spw",
-    says: "A live style directive: changing `theme` between glass, matte, and paper switches this workspace card's material on the spot.",
-    try: "Change theme from glass to matte and watch the field lose its shadow.",
+    says: "This file changes the surface you write on. Look at the edge of the editor before changing its theme.",
+    try: "Change glass to matte. Look for the shadow around the editor.",
+    edit: ["theme = glass", "theme = matte"],
     script: `#>pattern_performance
 #:showcase #!pattern #!theme
 @line: ~"./syntax.spw#line"
@@ -1415,3 +1427,10 @@ export const EXAMPLE_FILE_HEADERS = Object.freeze({
   "Access-Control-Allow-Origin": "*",
   "Cross-Origin-Resource-Policy": "cross-origin",
 });
+
+/** A worked edit always starts from the published example, never a saved note. */
+export function workedExample(example) {
+  if (!example?.edit) return null;
+  const [before, after] = example.edit;
+  return example.script.replace(before, () => after);
+}

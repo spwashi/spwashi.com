@@ -215,8 +215,8 @@ test('into a line and between lines: its parts as handles, the operators primed 
   assert.match(page, /<input type="radio" name="join" value="ordinal" checked>/, 'the body\'s own link is the one offered first');
 });
 
-test('workbench 0ecd2af8 reader keeps glued arrows, hyphenated boolean names, EOF strings, bare ~#, zero-parse hashOf, and attached act chains', () => {
-  assert.equal(SPW_PARSER_BUILD.commit, '0ecd2af8d218');
+test('workbench f0fb9695 reader keeps glued arrows, hyphenated boolean names, EOF strings, bare ~#, zero-parse hashOf, and attached act chains', () => {
+  assert.equal(SPW_PARSER_BUILD.commit, 'f0fb96953a91');
 
   const glued = parse('#>entry->page', { eventPolicy: 'none' });
   assert.equal(glued.success, true);

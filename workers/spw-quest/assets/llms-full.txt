@@ -128,7 +128,7 @@ Each address answers a fetch with text, or a page that reads with no script; At 
 
 ## Example files
 
-lab-notebook.spw: A dated work log tagged by what happened: catalog something noticed, try an alternative, measure what changed, and land the fix.
+lab-notebook.spw: Follow one chip through four notebook entries. Each entry needs a date and a word for what happened.
 
     #>lab_notebook
     #:log #!components #!themes
@@ -136,13 +136,13 @@ lab-notebook.spw: A dated work log tagged by what happened: catalog something no
     @matte: ~"./themes.spw#matte"
 
     ^"stream"{
-     >>[2026-11-06 09:10] catalog — the chip, in three dialects on one screen: pill, ring, plain
-     >>[2026-11-06 11:40] try — the matte theme on the chip: the ring holds its edge, the pill loses it
-     >>[2026-11-06 14:05] measure — --shape-panel read 22 times in 11 files, with three fallbacks
-     >>[2026-11-06 17:30] land — one inset for every panel on a phone
+     >>[2026-11-06 09:10] catalog — the chip appears as a pill, a ring and a plain label
+     >>[2026-11-06 11:40] try — on matte, the ring keeps its edge and the pill loses it
+     >>[2026-11-06 14:05] measure — the pill edge disappears on two of three panels
+     >>[2026-11-06 17:30] land — add an outline to the pill and check all three panels again
     }
 
-chip.spw: A compact library card for one UI component: canonical name, aliases across teams, searchable subjects, and links to related specs.
+chip.spw: Three teams call the same control pill, ring and plain. One record keeps those names together.
 
     #>component_chip
     #:record #!component
@@ -157,7 +157,7 @@ chip.spw: A compact library card for one UI component: canonical name, aliases a
       provenance = `cataloged 2026-11-06 from three screens`
     }[reg=facet]
 
-themes.spw: A shared glossary so designers and engineers use one canonical term instead of drifting between synonyms.
+themes.spw: A designer says “frosted.” Which theme should an engineer look up? Compare the names listed under glass and matte.
 
     #>theme_vocabulary
     #:vocabulary #!themes
@@ -174,7 +174,7 @@ themes.spw: A shared glossary so designers and engineers use one canonical term 
       broader = `metamaterial`
     }[reg=facet]
 
-experiment.spw: A testable UI question before opening a PR: state the hypothesis, predict the failing edge case, and name the screenshot or check that settles it.
+experiment.spw: Can you still see the edge of a ring on glass? The last part of the question tells a teammate how to check.
 
     #>wonder_ring_on_glass
     @chip: ~"./chip.spw"
@@ -186,7 +186,7 @@ experiment.spw: A testable UI question before opening a PR: state the hypothesis
       $%[ring.reads, pill.reads, neither]
     }
 
-session.spw: A short repeatable checklist in execution order, linking to the record it operates on.
+session.spw: A cataloger gathers, describes, classifies and shelves a chip. Read the steps from left to right.
 
     #>catalog_session
     #:script #!session
@@ -195,15 +195,15 @@ session.spw: A short repeatable checklist in execution order, linking to the rec
     steps = path{~gather; *describe; ^classify; !shelve}
     gather = shelf[ui]{chip.card}<record>
 
-change.spw: A three-part changelog or commit contract: what was broken in context, what changed, and how you verified it.
+change.spw: A phone layout changed. The three lines record what went wrong, what changed and how someone checked it.
 
     #[episode]{
-      ~[scene]{ a panel body drew a second wall on a phone, and its text sat on the line }
-      ![change]{ a body slot keeps no wall of its own below 45rem }
+      ~[scene]{ two borders crowded the first line of text on a phone }
+      ![change]{ remove the inner border below 45rem }
       *[verify]{ heading, body and first line share one edge on fourteen frames }
     }
 
-archivist.spw: A working persona card for an assistant or teammate: tone, vantage point, core promise, and daily habit.
+archivist.spw: Read the catalog through an archivist’s eyes. What promise does the record make to its next reader?
 
     #>archivist_persona
     #:persona #!library
@@ -215,7 +215,7 @@ archivist.spw: A working persona card for an assistant or teammate: tone, vantag
       stayed = `the habit of naming where each thing came from`
     }[reg=facet]
 
-calibration.spw: A confidence check before and after studying or shipping: capture prediction errors early so estimates improve next round.
+calibration.spw: Before studying, a reader predicts how confidently they can explain recall. Afterward, they remember two reasons out of three.
 
     #>calibration
     #:study #!metacognition
@@ -233,7 +233,7 @@ calibration.spw: A confidence check before and after studying or shipping: captu
 
     %confidence{before ~> after}
 
-perspectives.spw: Four viewpoints on the same material — self, peer, future self, tutor — showing where each reader sees something different.
+perspectives.spw: Four readers look at chapter two. Follow @ch2 down the page to see which part each reader keeps.
 
     #>four_readings
     #:reflection #!metacognition
@@ -414,7 +414,7 @@ ward-handoff.spw: A structured SBAR night-to-day professional handoff: stable fa
       !probe{ "confirm lab callback number on the whiteboard before night nurse signs out" }
     }
 
-syntax.spw: Joins in pairs worth comparing: company and order (no order, then an order), reach and chain (~> goes toward, -> chains into), regard and subject (@ from where, & about what); a nest; and one line beside itself with one slot turned. In the current reader, glued arrows (draft->page, #>entry->page) keep particle, arrow, and target distinct.
+syntax.spw: Compare a list with a sequence, then follow the arrows from draft to page. The last lines put one expression inside another.
 
     #>syntax_stage
     #:showcase #!syntax
@@ -430,7 +430,7 @@ syntax.spw: Joins in pairs worth comparing: company and order (no order, then an
     line = home[hook]{software.art}(atlas)<record>
     turned = home[live]{software.art}(atlas)<record>
 
-headings.spw: Candidate taxonomy terms held together before committing one label across docs, navigation, or search.
+headings.spw: Three headings share one subject. Look for the names inside the braces and the subject after @.
 
     #>subject_headings
     #:showcase #!indexing #!library
@@ -444,7 +444,7 @@ headings.spw: Candidate taxonomy terms held together before committing one label
       !probe{ "read the three names in the brace and say which one a shelf would authorize" }
     }
 
-perform.spw: A live style directive: changing `theme` between glass, matte, and paper switches this workspace card's material on the spot.
+perform.spw: This file changes the surface you write on. Look at the edge of the editor before changing its theme.
 
     #>pattern_performance
     #:showcase #!pattern #!theme

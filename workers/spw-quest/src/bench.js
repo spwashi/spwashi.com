@@ -4,7 +4,7 @@
 // show, and opens there by its line (?spw=).
 //
 // `expect` is what the canvas's reader (the workbench's slot reader the app
-// vendors, release 2026.12.13 @ 0ecd2af8) makes of the line:
+// vendors, release 2026.12.17 @ f0fb9695) makes of the line:
 //   slots   the rooms read, in the order written (subject, mode, body, scope, projection)
 //   parts   how many parts the body holds
 //   whole   false when the reader leaves a tail unread
@@ -90,12 +90,26 @@ export const BENCH = Object.freeze([
     ],
   },
   {
+    id: "pockets",
+    title: "What still needs a value?",
+    say: "Compare an empty frame, a written blank and a key waiting for a value. Then move the same mark across its frame.",
+    cases: [
+      { line: "garden[]", presses: "an empty frame", look: "The frame is complete. Nothing needs filling.", expect: { slots: rooms("subject", "mode"), whole: true }, gap: "the outline omits the empty frame" },
+      { line: "garden[_]", presses: "a written blank", look: "The underscore marks a place you can replace. The brackets already close.", expect: { slots: rooms("subject", "mode"), whole: true } },
+      { line: "garden[role:", presses: "an unfinished frame", look: "Give role a value, then close the frame with ].", expect: { slots: rooms("subject"), whole: false } },
+      { line: "garden[role:]", presses: "a missing value", look: "The frame closes. The role key still needs a value.", expect: { slots: rooms("subject", "mode"), whole: true } },
+      { line: "garden[role:, team:]", presses: "two possible destinations", look: "The reader leaves sam unassigned. With sam[role], it can choose role.", expect: { slots: rooms("subject", "mode"), whole: true } },
+      { line: "x%[count]", presses: "frame after the mark", look: "The % takes [count] as its frame.", expect: { slots: rooms("subject", "mode"), whole: true } },
+      { line: "x[count]%", presses: "frame before the mark", look: "The % acts on x with [count] already attached.", expect: { slots: rooms("subject", "mode"), whole: false }, gap: "the canvas slot reader leaves the trailing mark outside its slots" },
+    ],
+  },
+  {
     id: "edges",
     title: "Edges the reader must hold",
     say: "Lines a hand writes half-way, or in its own alphabet. The canvas should keep what it read and show what it did not.",
     cases: [
-      { line: "garden{seed, water", presses: "a brace left open", look: "the word, with the open body shown as not read", expect: { whole: false } },
-      { line: "garden<harvest", presses: "a concept bound left open, < >", look: "the word, with the unclosed concept shown as not read", expect: { slots: rooms("subject"), whole: false } },
+      { line: "garden{seed, water", presses: "a brace left open", look: "The reader keeps the body open and asks for }.", expect: { whole: false } },
+      { line: "garden<harvest", presses: "a concept bound left open, < >", look: "The reader keeps the concept open and asks for >.", expect: { slots: rooms("subject"), whole: false } },
       { line: "true-story[draft]{note}", presses: "hyphenated boolean word", look: "true-story stays one identifier, not a boolean plus tail", expect: { slots: rooms("subject", "mode", "body"), parts: 1, whole: true } },
       { line: "garden}seed", presses: "a stray closer", look: "both readers take the closer into the word; a reader could refuse it", expect: { slots: rooms("subject"), whole: true } },
       { line: "garden{seed]", presses: "pairs that do not match", look: "the word, the rest shown as not read", expect: { slots: rooms("subject"), whole: false } },
@@ -145,17 +159,22 @@ export const BENCH_CSS = `.bench-page > header { display: grid; gap: .5rem; max-
     .bench-cases .look, .bench-cases .read { grid-column: 1; color: var(--muted); font-size: .85rem; }
     .bench-cases .read code { font-size: .8rem; }
     .bench-cases .gap { color: var(--warn, var(--accent)); }
-    .bench-cases .open { grid-column: 2; grid-row: 2 / span 3; align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border: 1px solid var(--line); border-radius: var(--pill, 999px); font: .82rem/1 var(--mono); white-space: nowrap; text-decoration: none; }
-    .bench-cases .open:hover, .bench-cases .open:focus-visible { border-color: var(--accent); }`;
+    .bench-actions { grid-column: 2; grid-row: 2 / span 3; align-self: center; display: grid; gap: .35rem; }
+    @media (max-width: 35rem) { .bench-actions { grid-column: 1 / -1; grid-row: 5; display: flex; flex-wrap: wrap; } }
+    .bench-actions a { justify-content: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border: 1px solid var(--line); border-radius: var(--pill, 999px); font: .82rem/1 var(--mono); white-space: nowrap; text-decoration: none; }
+    .bench-actions a:hover, .bench-actions a:focus-visible { border-color: var(--accent); }`;
 
 function caseHtml(entry) {
   const { paint } = readSpecimen(entry.line);
   return `<li>
       <code class="line">${paint}</code>
       <span class="presses">${escapeHtml(entry.presses)}</span>
-      <a class="open" href="${escapeHtml(factshiftHref(entry.line))}">on the canvas</a>
+      <span class="bench-actions">
+        <a href="/build?script=${encodeURIComponent(entry.line)}#build">Build</a>
+        <a class="open" href="${escapeHtml(factshiftHref(entry.line))}">on the canvas</a>
+      </span>
       <span class="look">${escapeHtml(entry.look)}</span>
-      <span class="read">read here as <code>${escapeHtml(readingWords(entry.line))}</code>${entry.gap ? ` · <span class="gap">${escapeHtml(entry.gap)}; the canvas reads it whole</span>` : ""}</span>
+      <span class="read">read here as <code>${escapeHtml(readingWords(entry.line))}</code>${entry.gap ? ` · <span class="gap">${escapeHtml(entry.gap)}</span>` : ""}</span>
     </li>`;
 }
 

@@ -36,7 +36,7 @@ test('a check names its genre, its reason, and the line to go to; identity is re
   assert.deepEqual([reading.layers, reading.names], [['log'], ['lab_notebook']]);
   const [check] = reading.checks;
   assert.deepEqual([check.genre, check.state, check.why], ['log', 'fail', GENRE_REASONS.log]);
-  assert.equal(loose.split('\n')[check.line - 1].trim(), '>>measure — --shape-panel read 22 times in 11 files, with three fallbacks');
+  assert.equal(loose.split('\n')[check.line - 1].trim(), '>>measure — the pill edge disappears on two of three panels');
   // A file of no known kind is asked nothing, and that is not a failure.
   assert.deepEqual(readGenre(parse('~door[ajar]'), '~door[ajar]'), { layers: [], names: [], checks: [] });
   assert.deepEqual(readGenre(parse('door[ {'), 'door[ {').checks, []);

@@ -184,7 +184,7 @@ export const COMPOSITIONS = Object.freeze([
   Object.freeze({ id: "set", glyph: "#[a, b]", label: "set", says: "# vibration + [ ] mode enumerates an unordered category or member set." }),
   Object.freeze({ id: "facet", glyph: ".{k = v}", label: "facet", says: ". ground + { } definition groups named properties as one local record." }),
   Object.freeze({ id: "observer", glyph: "viewer@subject", label: "vantage", says: "@ perspective binds an observer directly to the line or @(scope) they read." }),
-  Object.freeze({ id: "wonder", glyph: "?[\"why?\"]{ !probe{…} }", label: "wonder", says: "? wonder + !probe pairs an open question with the check that settles it." }),
+  Object.freeze({ id: "wonder", glyph: "?[\"why?\"]{ !probe{compare} }", label: "wonder", says: "? wonder + !probe pairs an open question with the check that settles it." }),
   Object.freeze({ id: "particles", glyph: "#>name #:layer #!aim ~#expect", label: "particles", says: "Two-char sigil compounds point (#>), classify (#:), aim (#!), or hold expectation (~#)." }),
   Object.freeze({ id: "relay", glyph: "{a ~> b}", label: "relay", says: "~> inside or between forms carries state from one stage to the next without fusing them." }),
   Object.freeze({ id: "selectors", glyph: "part{ .} .] .) .>", label: "selectors", says: "Ground plus a close reads one slot: body (.}), mode (.]), scene (.)), or refs (.>)." }),

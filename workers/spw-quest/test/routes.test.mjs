@@ -9,9 +9,11 @@ import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME } from '../src/gu
 import { CHECKS, STEPS, STORYBOARD } from '../src/steps.js';
 import { BALLOON_BY_OPERATOR, BALLOON_WORDS, LAYERS, LINE_LIMIT, panelBalloon } from '../src/reader.js';
 import { PARSER_JS } from '../src/parser-text.js';
-import { EXAMPLES, exampleById } from '../src/examples.js';
+import { EXAMPLES, exampleById, workedExample } from '../src/examples.js';
 import { FILE_DATA, fileKit, outlineFile, paintFile, readFile } from '../src/file-reader.js';
-import { parse as parsePinned } from '../assets/parser/2026.12.13/reader.min.js';
+import { readLine } from '../src/reader.js';
+import { PINNED_READER } from '../src/shell-pin.js';
+import { parse as parsePinned, readReactant, keyAffinity } from '../assets/parser/2026.12.17/reader.min.js';
 import { PEER_FONTS, PEER_SCRIPTS } from '../../lib/peer-kit.js';
 import { BASE_SECURITY, escapeHtml } from '../../lib/shell.js';
 import { QUEST_SHEET, QUEST_SHEET_CSS } from '../src/page.js';
@@ -154,7 +156,7 @@ test('the guide opens with a file people keep, read by the worker with scripts o
   const text = page.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
   assert.doesNotMatch(text, /\bGod\b|\bOCD\b|\bADHD\b|\bautis(m|tic)\b|\bbipolar\b|\bdiagnos/i);
   // Scripts on, the guide reads with the reader it pins (shell-pin.js), from this origin, and the site's faces come from this origin too.
-  assert.match(page, /<script type="module">\nimport \{ parse \} from "\/parser\/2026\.12\.13\/reader\.min\.js";/);
+  assert.ok(page.includes(`<script type="module">\nimport { parse } from "${PINNED_READER}";`));
   assert.doesNotMatch(page, /src="https?:|url\("https?:/);
   for (const face of PEER_FONTS) {
     assert.ok(page.includes(`<link rel="preload" href="/fonts/${face.file}" as="font" type="font/woff2" crossorigin>`), face.file);
@@ -586,4 +588,61 @@ test('sigil and container abstractions stay symmetric, positional, and self-teac
 
   const build = await (await get('spw.quest', '/build')).text();
   for (const op of OPERATORS) assert.ok(build.includes(`>${escapeHtml(`${op.sigil} ${op.name}`)}</option>`), `${op.name} named in mark select`);
+});
+
+test('recovery keeps the source visible and checks open keys and closes before awarding a pass', () => {
+  const guide = new Function(`return (${fileKit.toString()});`)()(FILE_DATA);
+  for (const read of [readFile, source => guide.read(parsePinned, source)]) {
+    for (const text of ['garden[]', 'garden[_]', 'garden[role: grower]']) assert.equal(read(text).ok, true, text);
+    const source = 'garden[role:, team:';
+    const open = read(source);
+    assert.equal(open.ok, false);
+    assert.equal(open.checks[0].state, 'fail');
+    assert.match(open.checks[0].says, /role:.*column 13.*team:.*column 20.*\]/);
+    assert.equal(open.tokens.map(t => t.value).join(''), source);
+    assert.match(read('door[ {').checks[0].says, /\}\]/);
+    assert.match(read('x["a').checks[0].says, /unterminated string/i);
+  }
+  assert.equal(readLine('write', 'garden[role:]').state, 'fail');
+  assert.equal(readLine('write', 'garden[role: grower]').state, 'pass');
+});
+
+test('the Bench examples match the published reader’s pockets, key choice and bracket sides', () => {
+  assert.deepEqual(readReactant('garden[]').pockets, []);
+  assert.deepEqual(readReactant('garden[_]').pockets.map(p => p.kind), ['hole']);
+  const holder = readReactant('garden[role:, team:]');
+  assert.equal(keyAffinity(readReactant('sam'), holder), null);
+  assert.equal(keyAffinity(readReactant('sam[role]'), holder).hole.key, 'role');
+  for (const [line, side] of [['x%[count]', 'after'], ['x[count]%', 'before']]) {
+    assert.deepEqual(readReactant(line).atoms.find(a => a.value === '%').slots[side], ['frame']);
+  }
+});
+
+test('worked edits open the published variation in Build and link back to its original', async () => {
+  const samples = EXAMPLES.filter(item => item.edit);
+  assert.equal(samples.length, 12);
+  for (const item of samples) {
+    assert.equal(item.script.split(item.edit[0]).length, 2, item.id);
+    const script = workedExample(item);
+    assert.notEqual(script, item.script);
+    const guide = await (await get('spw.quest', '/?example=' + item.id)).text();
+    const href = guide.match(/<a data-variation href="([^"]+)"/)?.[1];
+    assert.ok(href, item.id);
+    assert.equal(new URL(href, 'https://spw.quest').searchParams.get('script'), script);
+    const build = await (await get('spw.quest', href)).text();
+    assert.ok(build.includes('href="/?example=' + item.id + '#try"'), item.id);
+    assert.ok(build.includes(escapeHtml(script)), item.id);
+  }
+});
+
+test('Learn passes the edited line through Build even with a carried word', async () => {
+  const lesson = await (await get('spw.quest', '/learn')).text();
+  assert.ok(lesson.includes('formaction="/build#build"'));
+  const script = '?other[held]{role:, subject:}';
+  const query = new URLSearchParams({ step: '1', word: 'garden', line: script });
+  const build = await (await get('spw.quest', '/build?' + query)).text();
+  assert.ok(build.includes(escapeHtml(script)));
+  assert.ok(build.includes('href="/#try">Examples</a>'));
+  const bench = readFileSync(new URL('../assets/bench/index.html', import.meta.url), 'utf8');
+  assert.match(bench, /class="bench-actions">\s*<a href="\/build\?script=[^"]+#build">Build<\/a>/);
 });

@@ -24,11 +24,11 @@
 // manifest or an icon: the shell serves those from its cache, so new bytes
 // reach an installed app only through a new shell (2: shortcuts, 2026-11-08).
 
-const SHELL_VERSION = "5";
-const PINNED_RELEASE = "2026.12.13";
-const PINNED_READER = "/parser/2026.12.13/reader.min.js";
-const PINNED_READER_SHA256 = "7cba0c3d1e66de898fd9799d387b3a4f8a1569882b8fc745dcf1e3fe3252ca73";
-const PINNED_READER_BYTES = 203892;
+const SHELL_VERSION = "6";
+const PINNED_RELEASE = "2026.12.17";
+const PINNED_READER = "/parser/2026.12.17/reader.min.js";
+const PINNED_READER_SHA256 = "1b5ca6f2dc9a09f52b8d56e642c852aef284e737e504e97fdcfd8277375e2377";
+const PINNED_READER_BYTES = 214483;
 
 const SHELL_CACHE = `spw-quest-shell-v${SHELL_VERSION}`;
 const PAGES_CACHE = `spw-quest-pages-v${SHELL_VERSION}`;

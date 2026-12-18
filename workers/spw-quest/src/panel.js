@@ -166,6 +166,7 @@ export function stepSurface(step, { index, line = step.try, heading = "h2", word
       <div class="line-actions">
         <button type="submit">Read</button>${terminal ? "" : `${TURNS.has(step.id) ? `
         <button type="submit" class="quiet-button" formaction="/pivot">Pivot it</button>` : ""}
+        <button type="submit" class="quiet-button" formaction="/build#build">Build</button>
         <a class="quiet-button" data-canvas href="/canvas?line=${encodeURIComponent(line)}" target="_blank" rel="noopener" title="Open this line on factshift.center's canvas">Canvas ↗</a>`}
         ${then.length ? `<p class="then">Then try ${then.join(" and ")}.</p>` : ""}
       </div>
