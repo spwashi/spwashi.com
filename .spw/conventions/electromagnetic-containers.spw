@@ -17,7 +17,7 @@
 
 ^"opt_in"{
   rule: "The field is opt-in. An element is a container only when its markup says data-container-type. No class, card or region becomes one on its own."
-  today: "No public page authors data-container-type (2026-10-12), so the module mounts nowhere. @module_ecology_kinship lists it as an unspent host: keep it gated, and author one seat when a page actually wants a paper container."
+  today: "One seat: /design/materials/#material-charge authors four paper containers (2026-12-19), idea, design, implementation and instance, each starting at its own charge. Before it, no page authored data-container-type and the module mounted nowhere (2026-10-12)."
   why: "A field on every card would make charge decoration instead of state: the click handler and the + and - keys would reach cards that never asked to hold a phase."
   ~#taste: "Documented opt-in for now. A global field stays open (wonder_electromagnetic_global_field)."
 }
@@ -28,7 +28,7 @@
   ~#with: @module @module_catalog @module_ecology_kinship
   ~#taste: "Charge should mean something where it shows. The creator is open to global fields at another time."
   ~#hypothesis: "A global field could be read-only: the room carries a charge that containers reflect through CSS, while a click or a key that steps charge stays on authored hosts. That keeps the reading of state apart from the right to change it."
-  ~#tension: "The click handler advances on any click inside a host, links included, so a global host would capture clicks the page meant for something else. A field nobody can change may also read as ornament."
+  ~#tension: "A click on a link or control inside a host now belongs to that control, but a global host would still step on every click that lands on text or space. A field nobody can change may also read as ornament."
   !probe{ "git grep -l 'data-container-type' -- '*.html'" }
   $%[container.charge, field.scope, host.authored]
   ~<"../audits/module-ecology-kinship-2026-09.spw">
@@ -202,7 +202,7 @@
     description: "A .frame-card stays a card. Nothing adds data-container-type to it; author the attribute to make it a container (^\"opt_in\")."
   }
 
-  without_script: "Every markup form above is read by electromagnetic-container.css alone, so an authored container shows its charge with scripts off. JavaScript adds the steps."
+  without_script: "Every markup form above is read by electromagnetic-container.css alone, so an authored container shows its charge with scripts off, when the page links that sheet in its head under the id spw-electromagnetic-container-styles, as /design/materials/ does. The runtime finds the link by that id and loads nothing twice. JavaScript adds the steps."
 }
 
 ^"api_and_control"{
@@ -210,11 +210,11 @@
 
   mount: "The enhancement catalog mounts the module when a [data-container-type] element is visible (@module_catalog, id electromagnetic-containers). With no host on the page, it does not load."
 
-  writes: "On each host: data-charge (one of conception, potential, kinetic, manifest; anything else reads as potential), data-charge-index, data-charge-label as #{state}, data-charge-transitioning for 800 ms after a change, and --spw-container-density from the semantic density setting (minimal 0.86, normal 1, rich 1.12)."
+  writes: "On each host: data-charge (one of conception, potential, kinetic, manifest; anything else reads as potential), data-charge-index, data-charge-label as #{state}, data-charge-transitioning for 800 ms after a change, and --spw-container-density from the semantic density setting (minimal 0.86, normal 1, rich 1.12). On each [data-charge-indicator] the host owns: the state in its attribute, and in its text when it was authored with text."
 
-  click: "A click anywhere inside a host steps it forward one state, stopping at manifest. A click never steps back."
+  click: "A click on a [data-charge-step] button inside a host steps it by the button: -1 back, anything else forward. A click on a link or any other control inside the host belongs to that control and steps nothing. Any other click on the host steps it forward. Steps stop at conception and manifest."
 
-  keys: "With focus inside a host, + or = steps forward and - steps back."
+  keys: "With focus inside a host, + or = steps forward and - steps back, except in a text field or with Control, Command or Alt held: those keys belong to typing and to browser zoom."
 
   setting: "When the settings change (bus settings:changed), every host rewrites its density weight; its charge is kept."
 
@@ -228,7 +228,7 @@
   reduced_motion: "No decorative motion; transitions disabled under prefers-reduced-motion"
   contrast: "High contrast mode increases border widths for visibility"
   semantics: "data-charge, data-container-slice attributes provide semantic meaning"
-  aria: "Controls that change charge should expose current state through aria-pressed, aria-expanded, or adjacent visible text; passive surfaces expose state through data-charge and data-charge-label"
+  aria: "Controls that change charge should expose current state through aria-pressed, aria-expanded, or adjacent visible text; passive surfaces expose state through data-charge and data-charge-label. An indicator authored with its state word and aria-live=polite is that adjacent text: the runtime rewrites the word, and its braces are generated and silent."
 }
 
 ^"dark_mode_and_contrast"{

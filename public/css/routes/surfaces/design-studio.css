@@ -25,6 +25,14 @@
     box-sizing: border-box;
   }
 
+  /* The live mark beside the drawn one: the logo runtime's states at a size
+     you can watch. logo.css sizes the mark in em, so the font size sets it. */
+  .design-studio-live-logo {
+    font-size: 5.5rem;
+    justify-self: center;
+    margin-block: 0.5rem;
+  }
+
   :where(.design-studio-size-test) {
     display: flex;
     align-items: center;

@@ -203,7 +203,6 @@ workbench_relation = "extension: positional grammar, voices and the original-set
   runtime_surface: [
     "public/js/kernel/shared.js parseSigilPosition + resolveOperationalFixity"
     "public/js/semantic/operators.js data-spw-sigil-position + data-spw-fixity-tier"
-    "public/js/runtime/page/states.js phase prefix/mid/postfix charge ladder"
     "public/css/handles/operators.css positional seam hints"
   ]
   @semantic_hierarchy: ~"./semantic-hierarchy.spw#positional_ladder"

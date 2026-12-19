@@ -166,7 +166,7 @@
    5. State Labels & Coherence Rings
    ========================================================================== */
 
-:where([data-charge-indicator])::before {
+:where([data-charge-indicator]:empty)::before {
     content: '#{' attr(data-charge-indicator) '}';
     position: absolute;
     top: 0.6rem;
@@ -177,6 +177,28 @@
     font-weight: 600;
     opacity: calc(var(--field-intensity) * 0.78);
     text-transform: lowercase;
+}
+
+/* An indicator authored with its state word is read in place, at full
+   contrast, so the word a screen reader hears is the one on the card. The
+   braces around it are decoration: generated, and silent. */
+:where([data-charge-indicator]:not(:empty)) {
+    margin: 0 0 0.35rem;
+    /* The state's hue, a third of the way to the reading ink: a light accent
+       (the manifest teal, an amber climate) still reads at AA. */
+    color: color-mix(in oklab, var(--charge-accent) 64%, var(--ink-strong, rgba(6, 8, 10, 0.96)));
+    font-family: var(--site-mono-font, 'JetBrains Mono', monospace);
+    font-size: var(--text-size-xs, 0.72rem);
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+:where([data-charge-indicator]:not(:empty))::before {
+    content: '#{' / '';
+}
+
+:where([data-charge-indicator]:not(:empty))::after {
+    content: '}' / '';
 }
 
 :where([data-field-coherence]) {
@@ -194,37 +216,51 @@
 
 :where([data-conception-level]) {
     position: relative;
-    opacity: calc(0.7 + (var(--charge-state) * 0.3));
-    transition:
-        opacity var(--resonance-freq) var(--resonance-ease),
-        color var(--resonance-freq) var(--resonance-ease);
+    /* A title inks in as its card moves along: its level's hue, drawn toward
+       the reading ink as the charge rises. The ramp lives in the color, not
+       in opacity, so the first state already reads at AA; --ink-strong turns
+       light in dark mode, so the ramp holds in either scheme. */
+    color: color-mix(
+        in oklab,
+        var(--conception-level-color, currentColor) calc(62% - var(--charge-state, 0.33) * 32%),
+        var(--ink-strong, rgba(6, 8, 10, 0.96))
+    );
+    transition: color var(--resonance-freq) var(--resonance-ease);
 }
 
 :where([data-conception-level="idea"]) {
-    color: var(--conception-color);
+    --conception-level-color: var(--conception-color);
     font-style: italic;
     font-weight: 400;
 }
 
 :where([data-conception-level="design"]) {
-    color: var(--potential-color);
+    --conception-level-color: var(--potential-color);
     font-weight: 500;
 }
 
 :where([data-conception-level="implementation"]) {
-    color: var(--kinetic-color);
+    --conception-level-color: var(--kinetic-color);
     font-family: var(--site-mono-font, monospace);
     font-weight: 600;
 }
 
 :where([data-conception-level="instance"]) {
-    color: var(--manifest-color);
+    --conception-level-color: var(--manifest-color);
     font-weight: 700;
 }
 
 /* ==========================================================================
    7. Accessibility & High Contrast Constraints
    ========================================================================== */
+
+/* A step button carries one glyph. On a coarse pointer it is as wide as it
+   is tall, so a thumb gets the full target rather than a 28px sliver. */
+@media (pointer: coarse) {
+    :where([data-charge-step]) {
+        min-inline-size: var(--touch-target-min, 44px);
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     :where(

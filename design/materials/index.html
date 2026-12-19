@@ -23,6 +23,7 @@
 <html lang="en">
 <head>
     <spw-site-head></spw-site-head>
+    <link rel="stylesheet" id="spw-electromagnetic-container-styles" href="/public/css/effects/electromagnetic-container.css">
 </head>
 <body
     data-spw-surface="website"
@@ -191,6 +192,50 @@
                         <li>Reading comes first. Anything that floats over a paragraph takes a ground the text cannot read through.</li>
                         <li>Braces are material too. An opening brace takes the teal of where a thing begins and a closing brace the rose of where it is seen from, so a form left open reads as a held note until it closes.</li>
                     </ul>
+                </section>
+
+                <section class="spw-frame" id="material-charge" aria-labelledby="material-charge-title" data-spw-kind="frame" data-spw-role="specimen">
+                    <p class="spec-kicker" data-spw-textual-role="kicker">Paper that holds a phase</p>
+                    <h2 id="material-charge-title">A card can carry how far along it is</h2>
+                    <p id="material-charge-lede" data-spw-textual-role="lede">Four states run from idea to instance. As a card moves along, its crease sharpens, its title inks in and, under a pointer, its wash deepens. Tap a card or its + to carry it one state on; − carries it back.</p>
+                    <div class="frame-grid frame-grid--dense" data-spw-slot="body">
+                        <article class="spw-panel" id="charge-idea" data-container-type="frame-card" data-charge="conception" data-spw-metamaterial="paper" aria-labelledby="charge-idea-title">
+                            <p data-charge-indicator="conception" aria-live="polite">conception</p>
+                            <h3 id="charge-idea-title" data-conception-level="idea">Idea</h3>
+                            <p>What if a card could show how far along it is?</p>
+                            <p class="frame-operators" role="group" aria-label="Step the idea" data-spw-slot="actions">
+                                <button type="button" class="spw-chip" data-charge-step="-1" aria-label="Carry the idea back one state">−</button>
+                                <button type="button" class="spw-chip" data-charge-step="1" aria-label="Carry the idea on one state">+</button>
+                            </p>
+                        </article>
+                        <article class="spw-panel" id="charge-design" data-container-type="frame-card" data-charge="potential" data-spw-metamaterial="paper" aria-labelledby="charge-design-title">
+                            <p data-charge-indicator="potential" aria-live="polite">potential</p>
+                            <h3 id="charge-design-title" data-conception-level="design">Design</h3>
+                            <p>Four states drawn into the paper: crease, wash and ink.</p>
+                            <p class="frame-operators" role="group" aria-label="Step the design" data-spw-slot="actions">
+                                <button type="button" class="spw-chip" data-charge-step="-1" aria-label="Carry the design back one state">−</button>
+                                <button type="button" class="spw-chip" data-charge-step="1" aria-label="Carry the design on one state">+</button>
+                            </p>
+                        </article>
+                        <article class="spw-panel" id="charge-implementation" data-container-type="frame-card" data-charge="kinetic" data-spw-metamaterial="paper" aria-labelledby="charge-implementation-title">
+                            <p data-charge-indicator="kinetic" aria-live="polite">kinetic</p>
+                            <h3 id="charge-implementation-title" data-conception-level="implementation">Implementation</h3>
+                            <p>Each tap moves it one state. The page forgets when you leave.</p>
+                            <p class="frame-operators" role="group" aria-label="Step the implementation" data-spw-slot="actions">
+                                <button type="button" class="spw-chip" data-charge-step="-1" aria-label="Carry the implementation back one state">−</button>
+                                <button type="button" class="spw-chip" data-charge-step="1" aria-label="Carry the implementation on one state">+</button>
+                            </p>
+                        </article>
+                        <article class="spw-panel" id="charge-instance" data-container-type="frame-card" data-charge="manifest" data-spw-metamaterial="paper" aria-labelledby="charge-instance-title">
+                            <p data-charge-indicator="manifest" aria-live="polite">manifest</p>
+                            <h3 id="charge-instance-title" data-conception-level="instance">Instance</h3>
+                            <p>These four cards, here.</p>
+                            <p class="frame-operators" role="group" aria-label="Step the instance" data-spw-slot="actions">
+                                <button type="button" class="spw-chip" data-charge-step="-1" aria-label="Carry the instance back one state">−</button>
+                                <button type="button" class="spw-chip" data-charge-step="1" aria-label="Carry the instance on one state">+</button>
+                            </p>
+                        </article>
+                    </div>
                 </section>
 
                 <section class="spw-frame" id="staged-theme-sets" aria-labelledby="staged-theme-sets-title" data-spw-kind="frame" data-spw-role="specimen" data-spw-feature="staged-theme-sets">

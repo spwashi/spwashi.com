@@ -924,7 +924,11 @@ function registerHoldGesture(host) {
         host.tabIndex = 0;
     }
 
+    // Enter and Space hold the image only while the figure itself has focus.
+    // A link or button inside the figure keeps its own keys: cancelling them
+    // here left it reachable by pointer alone.
     host.addEventListener('keydown', (event) => {
+        if (event.target !== host) return;
         if (event.code !== 'Space' && event.code !== 'Enter') return;
         if (event.repeat) return;
         event.preventDefault();
@@ -933,6 +937,7 @@ function registerHoldGesture(host) {
     });
 
     host.addEventListener('keyup', (event) => {
+        if (event.target !== host) return;
         if (event.code !== 'Space' && event.code !== 'Enter') return;
         event.preventDefault();
         finish({ emitReleased: true });

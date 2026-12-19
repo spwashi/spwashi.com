@@ -5,14 +5,28 @@
  * State contract: settled → preview → charged → emitting → settled
  *
  * HTML says what the logo is.
- * CSS says how each state manifests materially.
+ * CSS says how each state manifests materially (handles/logo.css).
  * This script says when and why state changes.
+ *
+ * Hover or focus previews; a press charges; letting go emits a pulse that
+ * settles on its own. Enter or Space plays the same press, so a keyboard
+ * reaches every state a pointer does. A finger leaves the moment it lifts,
+ * so a touch lets its pulse finish instead of settling at once. A grounded
+ * spell anywhere on the page pulses every logo.
+ *
+ * Scroll charge is opt-in: a logo that carries data-logo-scroll (a header
+ * logo; mountLogo adds it) builds charge over the first 320px of scroll. A
+ * logo that sits mid-page, like the specimen on /design/logos/, would
+ * otherwise read as charged the whole time it is on screen.
  */
 
 import { bus } from '/public/js/kernel/bus.js';
 import { createMeasuredLane } from '/public/js/kernel/measured-frame.js';
 
 const SCROLL_CHARGE_DEPTH = 320; // px of scroll over which charge builds
+const EMIT_SETTLE_MS = 420;
+const GROUND_SETTLE_MS = 520;
+const KEY_PRESS_MS = 140;
 
 /**
  * Set logo state + optional charge level.
@@ -32,64 +46,82 @@ let activeUnsubscribes = [];
 function bindLogo(logo) {
   const controller = new AbortController();
   const { signal } = controller;
+  let timer = 0;
 
-  // Pointer: preview on enter, charged on press, emitting on copy/export, settled on leave
+  const settleAfter = (ms) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => setLogoState(logo, 'settled', 0), ms);
+  };
+  const emit = (ms = EMIT_SETTLE_MS) => {
+    setLogoState(logo, 'emitting', 1);
+    settleAfter(ms);
+  };
+  const settle = () => {
+    window.clearTimeout(timer);
+    setLogoState(logo, 'settled', 0);
+  };
+  const isResting = () => !logo.dataset.logoState || logo.dataset.logoState === 'settled';
+
   logo.addEventListener('pointerenter', () => {
     setLogoState(logo, 'preview', 0.3);
   }, { signal });
 
-  logo.addEventListener('pointerleave', () => {
-    setLogoState(logo, 'settled', 0);
+  logo.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch' && logo.dataset.logoState === 'emitting') return;
+    settle();
   }, { signal });
 
   logo.addEventListener('pointerdown', () => {
+    window.clearTimeout(timer);
     setLogoState(logo, 'charged', 0.7);
   }, { signal });
 
-  logo.addEventListener('pointerup', () => {
-    setLogoState(logo, 'emitting', 1);
-    setTimeout(() => {
-      setLogoState(logo, 'settled', 0);
-    }, 420);
+  logo.addEventListener('pointerup', () => emit(), { signal });
+
+  logo.addEventListener('focus', () => {
+    if (isResting()) setLogoState(logo, 'preview', 0.3);
   }, { signal });
 
-  // Scroll charge: one scrollY read per frame after the frame's style pass
-  // (kernel/measured-frame.js), and a write only when the state or the charge
-  // (in hundredths) moves. Writing on every scroll event dirtied style between
-  // the frame and the lanes that measure after it, so each of them paid a
-  // full pass.
-  const scrollLane = createMeasuredLane({
-    name: 'logo-scroll',
-    measure: () => window.scrollY || 0,
-    apply: (scrollY) => {
-      if (logo.dataset.logoState === 'charged' || logo.dataset.logoState === 'emitting') return;
-      const charge = Math.min(1, scrollY / SCROLL_CHARGE_DEPTH);
-      const state = charge > 0.05 ? 'preview' : 'settled';
-      const level = state === 'preview' ? Math.round(charge * 40) / 100 : 0;
-      if (logo.dataset.logoState === state && logo.style.getPropertyValue('--logo-charge') === level.toFixed(3)) return;
-      setLogoState(logo, state, level);
-    },
-  });
-  const onScroll = () => {
-    scrollLane.schedule();
-  };
-  window.addEventListener('scroll', onScroll, { passive: true, signal });
+  logo.addEventListener('blur', settle, { signal });
 
-  const u1 = bus.on('wonder:memorized', () => {
-    setLogoState(logo, 'emitting', 1);
-    setTimeout(() => setLogoState(logo, 'settled', 0), 520);
-  });
+  logo.addEventListener('click', (event) => {
+    // A pointer click already played its press through pointerdown/up;
+    // detail 0 is a click from Enter or Space.
+    if (event.detail !== 0) return;
+    window.clearTimeout(timer);
+    setLogoState(logo, 'charged', 0.7);
+    timer = window.setTimeout(() => emit(), KEY_PRESS_MS);
+  }, { signal });
 
-  const u2 = bus.on('spell:grounded', () => {
-    setLogoState(logo, 'emitting', 1);
-    setTimeout(() => setLogoState(logo, 'settled', 0), 520);
-  });
+  let scrollLane = null;
+  if (logo.hasAttribute('data-logo-scroll')) {
+    // One scrollY read per frame after the frame's style pass
+    // (kernel/measured-frame.js), and a write only when the state or the
+    // charge (in hundredths) moves. Writing on every scroll event dirtied
+    // style between the frame and the lanes that measure after it, so each
+    // of them paid a full pass.
+    scrollLane = createMeasuredLane({
+      name: 'logo-scroll',
+      measure: () => window.scrollY || 0,
+      apply: (scrollY) => {
+        if (logo.dataset.logoState === 'charged' || logo.dataset.logoState === 'emitting') return;
+        const charge = Math.min(1, scrollY / SCROLL_CHARGE_DEPTH);
+        const state = charge > 0.05 ? 'preview' : 'settled';
+        const level = state === 'preview' ? Math.round(charge * 40) / 100 : 0;
+        if (logo.dataset.logoState === state && logo.style.getPropertyValue('--logo-charge') === level.toFixed(3)) return;
+        setLogoState(logo, state, level);
+      },
+    });
+    window.addEventListener('scroll', () => scrollLane.schedule(), { passive: true, signal });
+  }
+
+  const offGrounded = bus.on('spell:grounded', () => emit(GROUND_SETTLE_MS));
 
   activeUnsubscribes.push(() => {
     controller.abort();
-    scrollLane.cancel();
-    if (typeof u1 === 'function') u1();
-    if (typeof u2 === 'function') u2();
+    window.clearTimeout(timer);
+    scrollLane?.cancel();
+    if (typeof offGrounded === 'function') offGrounded();
   });
 }
 
@@ -117,19 +149,20 @@ export { unmountLogoRuntime as unmount };
  * Build the logo HTML component and insert it.
  * Replaces the first element matching `selector` with a proper .spw-logo.
  * @param {string} selector
- * @param {{ href?: string, wordmark?: string }} opts
+ * @param {{ href?: string, wordmark?: string, scroll?: boolean }} opts
  */
 export function mountLogo(selector, opts = {}) {
   const target = document.querySelector(selector);
   if (!target) return;
 
-  const { href = '/', wordmark = 'Spwashi' } = opts;
+  const { href = '/', wordmark = 'Spwashi', scroll = true } = opts;
   const isLink = !!href;
   const tag = isLink ? 'a' : 'span';
 
   const logo = document.createElement(tag);
   logo.className = 'spw-logo';
   logo.setAttribute('data-logo-state', 'settled');
+  if (scroll) logo.setAttribute('data-logo-scroll', '');
   logo.setAttribute('data-spw-kind', 'island');
   logo.setAttribute('data-spw-touch', 'tap');
   if (isLink) {
