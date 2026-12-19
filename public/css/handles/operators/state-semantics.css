@@ -726,7 +726,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   --mode-switch-focus-shadow: var(--mode-switch-focus-shadow-intent,
     0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 20%, transparent),
     var(--mode-switch-hover-shadow));
-  --mode-switch-pressed-animation: var(--mode-switch-pressed-animation-intent, spw-operator-breath 2s ease-in-out infinite);
+  --mode-switch-pressed-animation: var(--mode-switch-pressed-animation-intent, spw-operator-breath 2s ease-in-out 3 forwards);
   position: relative;
   top: auto;
   left: auto;

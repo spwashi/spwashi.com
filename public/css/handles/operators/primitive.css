@@ -131,7 +131,9 @@
   [data-spw-handle="true"]
 ):is([data-spw-selection="active"], [data-spw-selection="selected"], [aria-current="page"], [aria-pressed="true"]) {
   --interaction-excitement: var(--spw-excitement-held, 1);
-  animation: spw-operator-breath 2s ease-in-out infinite;
+  /* Three breaths, then the glow holds. An endless box-shadow cycle cost a
+     style pass every frame for as long as a chip stayed held. */
+  animation: spw-operator-breath 2s ease-in-out 3 forwards;
 }
 
 @keyframes spw-operator-ripple {

@@ -182,6 +182,23 @@ export function initInteractionProgression(root = document) {
     }
   };
 
+  // A touch that starts a scroll is not a press. Touch replays its down at
+  // pointerup; contact used to write the root phase and pulse on every swipe.
+  let pendingTouchDown = null;
+  const onPointerDownGate = (event) => {
+    if (event.pointerType !== 'touch') {
+      onPointerDown(event);
+      return;
+    }
+    pendingTouchDown = { event, pointerId: event.pointerId };
+  };
+  const onTouchPointerEnd = (event) => {
+    if (pendingTouchDown?.pointerId !== event.pointerId) return;
+    const down = pendingTouchDown.event;
+    pendingTouchDown = null;
+    if (event.type === 'pointerup') onPointerDown(down);
+  };
+
   const onFocusIn = (event) => {
     if (!(event.target instanceof HTMLElement)) return;
     if (!event.target.closest(GESTURE_TARGET_SELECTOR)) return;
@@ -386,7 +403,9 @@ export function initInteractionProgression(root = document) {
   document.addEventListener('spw:variant-selected', onVariantSelected, { signal });
   document.addEventListener('spw:settings:changed', onSettingsLayoutSelection, { signal });
   document.addEventListener('spw:settings-change', onSettingsLayoutSelection, { signal });
-  document.addEventListener('pointerdown', onPointerDown, { signal, capture: true });
+  document.addEventListener('pointerdown', onPointerDownGate, { signal, capture: true });
+  document.addEventListener('pointerup', onTouchPointerEnd, { signal, capture: true, passive: true });
+  document.addEventListener('pointercancel', onTouchPointerEnd, { signal, capture: true, passive: true });
   document.addEventListener('focusin', onFocusIn, { signal, capture: true });
   document.addEventListener('focusout', onFocusOut, { signal, capture: true });
   document.addEventListener('pointerenter', onPointerEnter, { signal, capture: true });

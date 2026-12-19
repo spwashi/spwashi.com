@@ -70,6 +70,7 @@ import {
 } from '/public/js/semantic/semantic-braces.js';
 
 const HOLD_THRESHOLD_MS = 420;
+const COARSE_PRESS_DELAY_MS = 90;
 const DRAG_THRESHOLD_PX = 8;
 const COARSE_RESIDUE_MS = 2800;
 const COARSE_POINTER_TYPES = new Set(['touch']);
@@ -948,6 +949,10 @@ function clearCardPointerHyperphysics(el) {
 }
 
 function onPointerLeave(event) {
+  // Enter ignores a finger, so leave does too. A touch "leaves" its target
+  // and every brace ancestor at each lift or cancel; discharging them all
+  // ran the root decay chain on every swipe and cut short the tap residue.
+  if (isCoarsePointerEvent(event)) return;
   const target = braceTarget(event.target);
   if (!target) return;
   if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) return;
@@ -980,13 +985,25 @@ function onPointerDown(event) {
   const meta = classifyTarget(target);
   const readableTextOrigin = isCoarsePointerEvent(event) && isReadableTextOrigin(event.target, target);
   const textFriendly = isTextFriendlyTarget(target) || readableTextOrigin;
-  setGesture(target, meta, 'active', { source: 'pointer', button: 0 });
-
-  emitBraceEvents(
-    ['brace:activated', 'brace:activate'],
-    buildDetail(meta),
-    target
-  );
+  const activate = () => {
+    setGesture(target, meta, 'active', { source: 'pointer', button: 0 });
+    emitBraceEvents(
+      ['brace:activated', 'brace:activate'],
+      buildDetail(meta),
+      target
+    );
+  };
+  // Most touches on a card start a scroll. Showing the press on contact, then
+  // cancelling it, woke the phase and pulse writers on the root each swipe.
+  // Touch shows the press after a beat or at pointerup, whichever comes first.
+  const pressTimer = isCoarsePointerEvent(event)
+    ? window.setTimeout(() => {
+      const current = gestureState.get(target);
+      if (current?.pressTimer !== pressTimer) return;
+      current.pressTimer = null;
+      activate();
+    }, COARSE_PRESS_DELAY_MS)
+    : (activate(), null);
 
   const timer = window.setTimeout(() => {
     const current = gestureState.get(target);
@@ -1035,6 +1052,8 @@ function onPointerDown(event) {
     meta,
     textFriendly,
     readableTextOrigin,
+    pressTimer,
+    activate,
   });
 
   if (!isCoarsePointerEvent(event) && target.setPointerCapture) {
@@ -1056,11 +1075,24 @@ function onPointerMove(event) {
 
   const state = gestureState.get(target);
   if (!state) return;
-  if (state.readableTextOrigin) return;
+  if (state.readableTextOrigin || state.pressSkipped) return;
 
   const dx = event.clientX - state.startX;
   const dy = event.clientY - state.startY;
   const distance = Math.sqrt(dx * dx + dy * dy);
+
+  if (!state.dragging && distance > DRAG_THRESHOLD_PX && state.pressTimer) {
+    // A finger that moves before its press showed is starting a scroll,
+    // unless the surface refuses panning and so asks to be dragged.
+    if (getComputedStyle(target).touchAction !== 'none') {
+      window.clearTimeout(state.pressTimer);
+      clearTimeout(state.timer);
+      state.pressTimer = null;
+      state.pressSkipped = true;
+      return;
+    }
+    flushPendingPress(state);
+  }
 
   if (!state.dragging && distance > DRAG_THRESHOLD_PX) {
     state.dragging = true;
@@ -1088,16 +1120,28 @@ function onPointerMove(event) {
   }
 }
 
+function flushPendingPress(state) {
+  if (!state?.pressTimer) return;
+  window.clearTimeout(state.pressTimer);
+  state.pressTimer = null;
+  state.activate?.();
+}
+
 function onPointerUp(event) {
   if (!event.isPrimary) return;
   const target = braceTarget(event.target);
   if (!target) return;
 
   const state = gestureState.get(target);
+  if (state?.pressSkipped) {
+    gestureState.delete(target);
+    return;
+  }
   const meta = state?.meta || classifyTarget(target);
 
   if (state) {
     clearTimeout(state.timer);
+    flushPendingPress(state);
     restoreGestureSelection(target, state);
 
     if (state.dragging) {
@@ -1182,6 +1226,14 @@ function onPointerCancel(event) {
 
   const state = gestureState.get(target);
   const meta = state?.meta || classifyTarget(target);
+
+  if (state?.pressTimer || state?.pressSkipped) {
+    // The press never showed, so there is nothing to undo or discharge.
+    window.clearTimeout(state.pressTimer);
+    clearHoldTimer(target);
+    gestureState.delete(target);
+    return;
+  }
 
   clearHoldTimer(target);
   restoreGestureSelection(target, state);

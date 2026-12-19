@@ -40578,7 +40578,9 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
   [data-spw-handle="true"]
 ):is([data-spw-selection="active"], [data-spw-selection="selected"], [aria-current="page"], [aria-pressed="true"]) {
   --interaction-excitement: var(--spw-excitement-held, 1);
-  animation: spw-operator-breath 2s ease-in-out infinite;
+  /* Three breaths, then the glow holds. An endless box-shadow cycle cost a
+     style pass every frame for as long as a chip stayed held. */
+  animation: spw-operator-breath 2s ease-in-out 3 forwards;
 }
 
 @keyframes spw-operator-ripple {
@@ -42833,7 +42835,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   --mode-switch-focus-shadow: var(--mode-switch-focus-shadow-intent,
     0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 20%, transparent),
     var(--mode-switch-hover-shadow));
-  --mode-switch-pressed-animation: var(--mode-switch-pressed-animation-intent, spw-operator-breath 2s ease-in-out infinite);
+  --mode-switch-pressed-animation: var(--mode-switch-pressed-animation-intent, spw-operator-breath 2s ease-in-out 3 forwards);
   position: relative;
   top: auto;
   left: auto;

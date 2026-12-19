@@ -413,7 +413,13 @@ function createChargeFieldInstance(ctx = null) {
       scheduleDecay();
       syncRoot({ field: 'quiet', intensity: 0, carrier: null, discharge: null });
     }),
-    bus.on('brace:discharged', (event) => onDischarge(event, 'brace:discharged')),
+    bus.on('brace:discharged', (event) => {
+      // A touch that turns into a scroll cancels a press that never charged.
+      // Discharging that empty field wrote the root and ran the decay chain,
+      // one full-page style pass per step, on every swipe.
+      if (event?.detail?.canceled && activeField === 'quiet' && activeIntensity === 0) return;
+      onDischarge(event, 'brace:discharged');
+    }),
     bus.on('spell:cast', onSpellCast),
     bus.on('spell:grounded', (event) => {
       const el = eventElement(event);
