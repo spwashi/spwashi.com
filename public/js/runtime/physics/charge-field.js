@@ -1,3 +1,26 @@
+/**
+ * Charge field: the page leans toward what a reader is about to do.
+ *
+ * Gestures arrive on the bus as phases (brace:armed, charge:preview,
+ * brace:charged, brace:discharged, spell:cast, spell:grounded). Each sets an
+ * intensity on <html> and a phase on the nearest frame, so CSS can answer at
+ * two scales: --spw-charge-field and the carrier's colour for the page,
+ * data-spw-charge-phase and data-spw-consequence-live for the piece touched.
+ *
+ * Charge decays like a capacitor. The surface's region seat and metamaterial
+ * multiply into a capacitance between 0.45 and 1.5 (charge-field-contract),
+ * and every decay and discharge timer scales by it: the same tap lingers on a
+ * hook made of field material and passes quickly through reading prose on
+ * matte. When a gesture discharges, the operator it carried names the kind
+ * (ground, transfer, release, project) and one of three rewards lights while
+ * the intensity holds: curiosity, relationship or architecture.
+ *
+ * Root writes restyle the whole page, so a press canceled before it charged
+ * writes nothing. Each discharge leaves a charge:discharged receipt that the
+ * effect ledger keeps. Catalog: charge-field in runtime/catalog/enhancement.js
+ * lists every write.
+ */
+
 import { bus } from '/public/js/kernel/bus.js';
 import { writeDatasetValues, writeStyleProperty } from '/public/js/kernel/dom-contracts.js';
 import { detectOperator, getOperatorDefinition } from '/public/js/kernel/shared.js';

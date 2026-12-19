@@ -1,3 +1,25 @@
+/**
+ * Shell disclosure: the header decides how much navigation to show.
+ *
+ * It mounts first (immediate) because every page opens on it. The header
+ * measures how much room its links have, and that pressure with the viewport
+ * tier picks a layout: an inline ribbon when the links fit, stacked or tablet
+ * rows as they tighten, a toggle when they cannot fit. The menu the toggle
+ * opens takes a topology the same way: a stacked field on a wide screen, a
+ * drawer when narrow, the whole screen when compact or crowded.
+ *
+ * The menu moves through phases (resting, approach, contact, projecting,
+ * settling) so CSS can answer a pointer near the header, focus inside it and
+ * an open menu differently. An open sheet locks page scroll and focuses the
+ * link to the current page (or the first link); Escape, a route or hash
+ * link, or a tap outside settles it. Each change is published as
+ * spw:shell-menu-state, and the header's measured height feeds the
+ * floating-chrome offsets other modules read. The open sheet is a root flag,
+ * html[data-spw-menu-sheet], rather than an html:has() query, so inserts
+ * elsewhere on the page do not restyle it.
+ * Catalog: shell-disclosure in runtime/catalog/core.js lists every write.
+ */
+
 import { emitSpwAction } from '/public/js/kernel/shared.js';
 import {
   removeDatasetValues,

@@ -1,3 +1,24 @@
+/**
+ * Region menu: ask any Spw-bearing piece what it is.
+ *
+ * Delimiters, sigils, chips, concepts, topics and other marked pieces answer
+ * with a popover: the expression they carry (authored, or a seed built from
+ * their frame), a one-line summary, the contract they keep, a link to parse
+ * the source and doors to the sites that do something with it, and moves:
+ * show related pieces on the page, copy the source, pin the region, clear
+ * the highlight, or try a reusable spell.
+ *
+ * Opening never takes a plain click from a link. A fine pointer previews
+ * after a hover whose delay follows the reader's popup posture (calm 780ms,
+ * responsive 520ms, expressive 360ms) and opens on right-click or a
+ * modified click; a finger opens it with a still hold or a double tap, and
+ * a hold that moves more than 10px is a scroll and cancels. Its listeners
+ * are passive and capture-phase, so arming a hold never makes a touch
+ * scroll wait. Escape or close returns focus to whatever opened it; a tap
+ * elsewhere just lets it go.
+ * Catalog: region-menu in runtime/catalog/feature.js lists every write.
+ */
+
 import { parserHref } from '../../kernel/parser-link.js';
 import { ECOSYSTEM_JOBS, ecosystemLinks } from '../../kernel/ecosystem-links.js';
 import {

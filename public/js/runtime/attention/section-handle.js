@@ -1,3 +1,24 @@
+/**
+ * Section handle: a floating place-keeper for long pages.
+ *
+ * Once a reader scrolls past the opening, a small handle names the section
+ * they are in and offers the ways on: tap to travel (previous, next, top,
+ * bottom), hold to preview, swipe to cycle rooms on a phone or nearby kin on
+ * a wide screen, and jump to the regions the page-region rail calls similar,
+ * contrasting or resonant. Its rail reads the position as one Spw form at a
+ * layer the reader picks and keeps: the region's frame address (#>), the
+ * dotted path to it (.), the component being read (&), or what they last
+ * engaged (!). The satchel button mounts the state inspector on demand.
+ *
+ * Scroll and resize only measure. Each reading folds into a signature, and a
+ * passive reading that matches the last one writes nothing, so scrolling
+ * within a section costs no style work. Explicit travel is announced through
+ * a live region; passive scrolling is not. Root state
+ * (data-spw-page-section-*) tells CSS and other chrome where the reader is.
+ * Catalog: attention-section-handle in runtime/catalog/enhancement.js lists
+ * every write.
+ */
+
 import { GESTURE_MEASURE } from '/public/js/kernel/gesture-measure.js';
 import {
   annotateFloatingChromeElement,

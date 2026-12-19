@@ -1,3 +1,23 @@
+/**
+ * Navigation spells: every link says, in Spw, where it goes.
+ *
+ * Header, footer, section, card and sigil links each get an expression that
+ * names the destination with an operator (#>home, .about, <topics>,
+ * @services, ~play, =settings, or a token read from the link and its
+ * route) and a postfix for the move: entering a local scope, returning to
+ * this surface, or projecting into another page. The expression, its
+ * operator geometry and a plain sentence ("projects into another surface as
+ * routes · ground to replay") land on the link as data and a title, so CSS
+ * and the region menu can read a link's intent without re-deriving it.
+ *
+ * A ground key (global:nav:<scope>:<path><hash>) lets a grounded link be
+ * replayed later. Links added after load are annotated as they arrive, and a
+ * settled section re-annotates the page; writes only land when a value
+ * changes.
+ * Catalog: navigation-spells in runtime/catalog/enhancement.js lists every
+ * write.
+ */
+
 import {
   applyInteractionSemanticsToLink,
   applyOperatorGeometryToElement,

@@ -1,3 +1,24 @@
+/**
+ * Page region rail: an index of the page's regions that knows their kin.
+ *
+ * On a page with two or more regions, a rail lists them by sigil and label
+ * (desktop shows it; CSS decides where). As the reader moves, the region
+ * most visible in a band from 20% to 45% down the viewport becomes active,
+ * and region-kin.js picks three relatives for it in document order:
+ * similar (~, the same seat), contrast (&, the complementary seat or
+ * operator) and resonate (#, a shared handle, subject or wonder). The
+ * section handle reads those three from <html> to offer its kin jumps, and
+ * each rail link carries its relation to the active region so CSS can show
+ * the family at a glance.
+ *
+ * The rail is itself body markup, and the dom-sync hub re-runs it on body
+ * mutations, so a refresh that would render the same rail for the same
+ * regions does nothing; rebuilding anyway once kept a settled page
+ * restyling every frame.
+ * Catalog: page-region-rail in runtime/catalog/enhancement.js lists every
+ * write.
+ */
+
 import { REGION_SELECTOR } from '/public/js/kernel/dom-contracts.js';
 import { writeDatasetValues } from '/public/js/kernel/dom-contracts.js';
 import { registerDomSyncTask } from '/public/js/runtime/orchestration/dom-sync-hub.js';
