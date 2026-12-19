@@ -29,12 +29,12 @@ test('agent adapters emphasize named focuses without exclusive ownership', () =>
     'This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.',
   );
   const byFile = Object.fromEntries(MODEL_SPECS.map((spec) => [spec.file, spec]));
-  assert.ok(byFile['CLAUDE.md'].requiredPhrases.includes('Constitutional Rigor'));
-  assert.ok(byFile['GROK.md'].requiredPhrases.includes('Anti-Bloat & Signal'));
-  assert.ok(byFile['GEMINI.md'].requiredPhrases.includes('Progressive Mastery'));
-  assert.ok(byFile['GPT.md'].requiredPhrases.includes('Contract Exactness'));
+  assert.ok(byFile['CLAUDE.md'].requiredPhrases.includes('Semantic and Interaction Coherence'));
+  assert.ok(byFile['GROK.md'].requiredPhrases.includes('Conceptual Economy'));
+  assert.ok(byFile['GEMINI.md'].requiredPhrases.includes('Multimodal Synthesis'));
+  assert.ok(byFile['GPT.md'].requiredPhrases.includes('Systems Integration and Empirical Verification'));
   assert.ok(byFile['GPT.md'].requiredPhrases.includes('verify-first'));
-  assert.ok(byFile['GPT.md'].requiredPhrases.includes('one named patch'));
+  assert.ok(byFile['GPT.md'].requiredPhrases.includes('authorized goal'));
   assert.ok(byFile['GPT.md'].requiredPhrases.includes('visual:checks -- --ids='));
   assert.ok(byFile['GROK.md'].requiredPhrases.includes('npm run wonder'));
   assert.ok(byFile['CLAUDE.md'].requiredPhrases.includes('spw:integrity'));

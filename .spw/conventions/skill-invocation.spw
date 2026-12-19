@@ -34,18 +34,19 @@ fixity = "stable"
 
 ^"focuses"{
   claim: "Adapters emphasize relative strengths. They do not exclusive-own a discipline. Any model still follows AGENTS.md Open first."
-  anti_bloat = `Stop-conditions, one named slice, no kitchen-sink. GROK.md emphasizes this.`
-  constitutional = `Negative bounds, a11y, no new data-spw-* family, smallest honest surface. CLAUDE.md emphasizes this.`
-  exactness = `ESM .js imports, CSS layer order, typed/runtime contracts. GPT.md emphasizes this.`
-  tool_mastery = `Mounted CLI, visual:checks, wonder/lattice, check:agents --spend, no background-task polling. GEMINI.md emphasizes this.`
-  computer_use = `A posture, not a fifth model lock: verify-first (audit:module-selectors, visual:checks, one pocket route), one named patch, stop. GPT.md states it because Codex computer-use is where kitchen-sink sessions started. An audit P1 list is not a patch list. User skip-visuals is a finding, not a packing waiver.`
+  anti_bloat = `GROK.md favors conceptual economy and rapid comparative experiments.`
+  constitutional = `CLAUDE.md favors sustained semantic synthesis and interaction coherence.`
+  exactness = `GPT.md favors systems integration and empirical verification across layers.`
+  tool_mastery = `GEMINI.md favors multimodal synthesis and instrument discovery.`
+  capabilities = `Discover host tools, model limits and permissions. Treat vendor positioning as a hypothesis; select tasks using repository evidence and actual capabilities. Record durable findings in the owner plan or memory.`
+  computer_use = `Verify-first: choose a relevant sensor, inspect the current experience, patch a coherent slice, verify, and continue toward the authorized goal.`
   shared = `This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.`
   prove = `npm run check:agents — adapters must be git-tracked; always-on files must fit word budgets; a green check on untracked files is a lie.`
 }[reg=facet]
 
 ^"roles"{
-  claim: "A session is one role. Explore/plan do not write. Patch writes one named slice. Review measures."
-  explore = `Read + sensors. Grok: spawn_subagent explore. Claude: plan mode.`
+  claim: "A task may transition across roles. Explore/plan do not write. Patch owns a coherent slice. Review measures."
+  explore = `Read + sensors. Delegate read-only work where authorized and supported.`
   plan = `Read + write-deny. Propose; do not patch.`
   patch = `Write the named slice after Sense first.`
   review = `Run sensors after the patch. Cheap visual: npm run sense -- ink <fixture>.`

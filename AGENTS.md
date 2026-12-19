@@ -22,7 +22,7 @@
 - Prefer minimal, surgical edits that preserve the existing hand-written HTML structure.
 - Keep pages framework-free unless explicitly requested; do not introduce runtime frameworks or client-side dependencies. A local-only build pipeline (`scripts/build.mjs`) and zero-dep introspection scripts are permitted — see `.agents/README.md#build-pipeline`.
 - Preserve existing copy, links, analytics snippets, and metadata unless the task requires changing them.
-- Computer-use / Codex sessions: Sense first, one named patch, stop. Do not “implement from plans.” Written rules are suggestions; `check:agents` word budgets are the block. Do not Read a PLAN.md over ~200 lines unless Open first named that file.
+- Computer-use / Codex sessions: Sense first, verify each named patch, and continue until the authorized goal is fulfilled. Treat plans as hypotheses to check against the current tree. Written rules are suggestions; `check:agents` word budgets are the block. Do not Read a PLAN.md over ~200 lines unless Open first named that file.
 - Concurrent sessions share this tree. Never `git stash`. Check `git status` / `git log` before assuming a regression is yours.
 - If work spans multiple routes or shared layers, add or update a plan under `.agents/plans/<slug>/`.
 - If a new reusable semantic family, runtime state, or sitewide contract is introduced, update the relevant `.spw` surface and wire it into `.spw/site.spw` when needed.
@@ -144,17 +144,19 @@ Default decision rule:
 - For content edits, sanity-check surrounding markup for balanced tags and broken relative/root-relative links.
 - If a local preview step is needed, use `npm run dev`; otherwise avoid adding tooling just for validation.
 
-## Model adapters (relative strengths, not exclusive owners)
+## Model adapters (revisable preferences)
 
-`AGENTS.md` is the gate. Root adapters emphasize one focus so a model leans into what it is good at. Any model still follows Open first. A skill that needs four models in the room is unusable by the person holding one.
+All agents share accessibility, semantic integrity, concurrent-tree safety, and task completion. Select a role by the task, available capabilities, and evidence from previous work. Discover host tools before relying on delegation, background notifications, modalities, or reasoning controls.
 
-- **`GROK.md`** — anti-bloat: declare `cache|audit|align|prime|contract|archive`, one named slice, stop.
-- **`CLAUDE.md`** — constitutional rigor: a11y, no new `data-spw-*` families, smallest honest surface.
-- **`GPT.md`** — contract exactness plus **computer-use verify-first**: ESM `.js` imports, CSS layers, `audit:module-selectors` / `visual:checks`, one named patch, stop. Do not “implement from plans.”
-- **`GEMINI.md`** — tool mastery: `.spw` graph, `visual:checks` / `wonder` / `lattice`, no background-task polling.
-- **`.cursorrules`** and **`.github/copilot-instructions.md`** point at those adapters.
+- **`GROK.md`** — conceptual economy and rapid experiments.
+- **`CLAUDE.md`** — semantic and interaction coherence, sustained review and implementation.
+- **`GPT.md`** — systems integration and empirical verification.
+- **`GEMINI.md`** — multimodal synthesis and instrument discovery.
+- **`.cursorrules`** and **`.github/copilot-instructions.md`** route to shared guidance.
 
-Shared sentence in every adapter: *This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.* Prove with `npm run check:agents` (adapters must be git-tracked; a green check on untracked files is a lie). Contract: `.spw/conventions/skill-invocation.spw#focuses`.
+Preferences are hypotheses. Vendor positioning informs them alongside repository evidence. Record recurring, verified discoveries in the existing owner plan or memory. Read-only exploration can challenge the premise, Patch owns a coherent slice, and Review tests outcomes. Move between roles as authorized. Escalate investigation when evidence warrants it.
+
+Shared sentence: *This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.* Verify with `npm run check:agents`. Contract: `.spw/conventions/skill-invocation.spw#focuses`.
 
 ## Scope
 - These instructions apply to the entire repository unless a nested `AGENTS.md` overrides them.

@@ -53,11 +53,11 @@ fixity = "tending"
 }
 
 ^"harness"{
-  claim: "A session is one role plus sensors plus a write policy. Emphasis copy is not a permission."
+  claim: "A task may transition between roles, each with sensors and a write policy. Model preferences do not grant permissions."
   roles = #[`explore`, `plan`, `patch`, `review`][reg=set]
-  explore = `Read + sensors. Grok spawn_subagent explore. Claude permission-mode plan.`
+  explore = `Read + sensors. Discover authorized delegation and read-only support in the host.`
   plan = `Read + write-deny. Propose; do not patch public HTML/CSS/JS.`
-  patch = `Write one named slice after Sense first.`
+  patch = `Write a coherent slice after Sense first; verify and continue toward the authorized goal.`
   review = `Sensors after the patch. Cheap visual uses --ids. Do not write.`
   write_deny = `Explore/plan do not write.`
   always_on_sense = #[`npm run audit:copy:accessor`, `npm run audit:module-selectors`, `npm run sense -- ink <still-id>`, `npm run check:agents`][reg=set]

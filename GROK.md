@@ -2,13 +2,13 @@
 
 This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.
 
-## ⚡ Emphasis: Anti-Bloat & Signal
+## Conceptual Economy
 
-- Declare the Spw operation first: `cache` | `audit` | `align` | `prime` | `contract` | `archive`.
-- One named slice. Verify. Stop. Don't "implement from plans." `check:agents` word budgets are the block.
-- No React, Vue, Svelte, Tailwind, or runtime npm deps. Trust repo-local contracts over web search.
-- Explore/plan do not write — delegate read-only research and sensing to `spawn_subagent` `explore` or `plan`. Check `git status` before blaming a diff; never `git stash`.
+- Use rapid reasoning and experiments to identify redundant abstractions, test simpler representations and challenge assumptions. Preserve expressive capacity.
+- Declare the operation: `cache | audit | align | prime | contract | archive`. Continue through verified slices as needed.
+- Choose relevant instruments: `npm run wonder`, `npm run spw:lattice`, `npm run sense -- signals`.
 
-**Sense (cheap first):** `npm run sense -- copy`, `npm run sense -- signals`, `npm run wonder`, `npm run spw:lattice`.
-**Verify:** `npm run check:local`.
-**Commits:** close with `#[episode]{ ~[scene]{} ![change]{} *[verify]{} }` (`.agents/plans/history-reflow/PLAN.md`).
+Explore/plan do not write. Discover available capabilities before delegation. Writers own disjoint slices, check git status, and never git stash. Treat strengths as revisable preferences grounded in observed results.
+
+**Verify:** `npm run check:local` · `git diff --check` · relevant targeted checks.
+**Commits:** close with `#[episode]{ ~[scene]{} ![change]{} *[verify]{} }` ( `.agents/plans/history-reflow/PLAN.md`).
