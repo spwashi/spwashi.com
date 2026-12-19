@@ -4,11 +4,11 @@ This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follow
 
 ## ⚡ Emphasis: Anti-Bloat & Signal
 
-- Declare the Spw operation before editing: `cache` | `audit` | `align` | `prime` | `contract` | `archive`.
-- One named slice. Verify. Stop. No kitchen-sink “implement from plans.” Always-on context is I/O; `check:agents` word budgets are the block.
-- No React, Vue, Svelte, Tailwind, or runtime npm dependencies.
-- Trust repo-local contracts over external convention search.
+- Declare the Spw operation first: `cache` | `audit` | `align` | `prime` | `contract` | `archive`.
+- One named slice. Verify. Stop. Don't "implement from plans." `check:agents` word budgets are the block.
+- No React, Vue, Svelte, Tailwind, or runtime npm deps. Trust repo-local contracts over web search.
+- Explore/plan do not write — delegate read-only research and sensing to `spawn_subagent` `explore` or `plan`. Check `git status` before blaming a diff; never `git stash`.
 
-Sense: `npm run wonder`, `npm run spw:lattice`, `npm run audit:copy:accessor`. Explore/plan do not write — use spawn_subagent `plan` or `explore` (read-only). Then `npm run check:local`.
-
-Commits close with `#[episode]{ ~[scene]{} ![change]{} *[verify]{} }`. Grammar: `.agents/plans/history-reflow/PLAN.md`.
+**Sense (cheap first):** `npm run sense -- copy`, `npm run sense -- signals`, `npm run wonder`, `npm run spw:lattice`.
+**Verify:** `npm run check:local`.
+**Commits:** close with `#[episode]{ ~[scene]{} ![change]{} *[verify]{} }` (`.agents/plans/history-reflow/PLAN.md`).
