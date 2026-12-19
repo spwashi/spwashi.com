@@ -226,6 +226,11 @@
   transform: translateY(-1px);
 }
 
+:where(.spw-route-bridge__links a:is(:hover, :focus-visible, [aria-current="page"]) > strong) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 :where(.spw-route-bridge__links strong) {
   color: color-mix(in srgb, var(--ink, #111) 80%, var(--spw-route-bridge-accent) 20%);
   font-size: 0.92rem;
@@ -260,10 +265,24 @@
     padding: 0.68rem;
   }
 
+  /* Short labels can lead the first line of a pocket link. Operator
+     handles and richer card bodies keep their own grid and focus affordances. */
+  :where(.spw-route-bridge__links > li > a:not([data-spw-operator]):has(> strong:first-child + span:last-child)) {
+    display: block;
+    min-block-size: max(100%, 2.75rem);
+    padding-block: 0.5rem;
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+
   :where(.spw-route-bridge__links strong) {
     max-inline-size: 100%;
     overflow-wrap: anywhere;
     word-break: normal;
+  }
+
+  :where(.spw-route-bridge__links > li > a:not([data-spw-operator]) > strong:first-child:has(+ span:last-child)) {
+    margin-inline-end: 0.55em;
   }
 }
 
@@ -278,14 +297,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
   gap: var(--component-gap-tight);
   margin-block: var(--component-gap) var(--component-gap-loose);
-}
-
-:where(.spw-wisdom-deck[data-spw-charge="arming"], [data-spw-charge="arming"] .spw-wisdom-deck) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
-}
-
-:where(.spw-wisdom-deck[data-spw-charge="preview"], [data-spw-charge="preview"] .spw-wisdom-deck) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
 
 :where(html[data-spw-semantic-density="rich"] [data-spw-vocab],
@@ -306,6 +317,7 @@ html[data-spw-font-size-scale="120"] [data-spw-vocab]) {
 :where(.spw-wisdom-card) {
   --spw-wisdom-accent: var(--active-op-color, var(--component-accent));
   display: grid;
+  align-content: start;
   gap: 0.42rem;
   min-width: 0;
   padding: 0.74rem 0.8rem;
@@ -319,6 +331,22 @@ html[data-spw-font-size-scale="120"] [data-spw-vocab]) {
     ),
     color-mix(in srgb, var(--component-surface-strong) 92%, var(--spw-wisdom-accent) 4%);
   box-shadow: var(--component-shadow-quiet);
+}
+
+/* A deck can signal proximity without moving the card under the pointer.
+   Keep the strongest mark local to the chosen card or keyboard destination. */
+:where(.spw-wisdom-deck[data-spw-charge="arming"], [data-spw-charge="arming"] .spw-wisdom-deck) > :where(.spw-wisdom-card) {
+  border-color: color-mix(in srgb, var(--spw-wisdom-accent) 40%, var(--line, transparent));
+}
+
+:where(.spw-wisdom-deck[data-spw-charge="preview"], [data-spw-charge="preview"] .spw-wisdom-deck) > :where(.spw-wisdom-card),
+:where(.spw-wisdom-card:hover) {
+  border-color: color-mix(in srgb, var(--spw-wisdom-accent) 58%, var(--line, transparent));
+}
+
+:where(.spw-wisdom-card:is([data-spw-component-variant="primary"], :focus-within),
+       :is(.spw-panel, .frame-card, .spw-wisdom-card)[data-spw-variant-selected="true"]) {
+  box-shadow: inset 0.2rem 0 var(--spw-variant-accent, var(--spw-wisdom-accent, var(--component-accent))), var(--component-shadow-quiet);
 }
 
 :where(.spw-wisdom-card[data-spw-semantic-cluster~="culinary"]) {
@@ -382,14 +410,14 @@ html[data-spw-font-size-scale="120"] [data-spw-vocab]) {
   line-height: 1.5;
 }
 
-:where(.spw-wisdom-card code) {
+:where(.spw-wisdom-card > code) {
   justify-self: start;
   padding: 0.12rem 0.4rem;
   border: 1px solid color-mix(in srgb, var(--spw-wisdom-accent) 22%, transparent);
   border-radius: var(--component-radius-pill, 999px);
   background: color-mix(in srgb, var(--component-surface-soft) 86%, var(--spw-wisdom-accent) 6%);
   color: color-mix(in srgb, var(--ink, #111) 72%, var(--spw-wisdom-accent) 28%);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
 }
 
 :where(.spw-cuisine-taxonomy) {

@@ -82,6 +82,9 @@
   --material-local-background: var(--material-local-surface);
   --material-local-border-color: color-mix(in oklab, var(--material-line) calc(100% * var(--spw-coherence, 0.5)), var(--material-prime-color) calc(18% * (1 - var(--spw-coherence, 0.5))));
   --material-local-shadow: var(--material-shadow-rest);
+  /* Rank seam (2c). Reset on every carrier so a ranked panel's seam does not
+     inherit into the cards it holds. */
+  --material-rank-seam: 0 0 #0000;
   --material-local-duration-base: calc(140ms + (240ms * var(--spw-viscosity, 0.3)));
   --material-local-duration-fast: calc(90ms + (120ms * var(--spw-viscosity, 0.3)));
 
@@ -95,6 +98,7 @@
   outline-offset: 2px;
   box-shadow:
     var(--material-highlight-inset),
+    var(--material-rank-seam),
     var(--material-local-shadow),
     var(--interaction-glow);
 
@@ -117,6 +121,18 @@
     --interaction-excitement: 0.16;
     --material-local-border-color: color-mix(in oklab, var(--material-prime-color) 38%, var(--material-line));
     outline-color: color-mix(in oklab, var(--material-prime-color) 28%, transparent);
+  }
+
+  /* The tint above is a container cue: focus is somewhere inside. When the
+     carrier is itself the focused control (a.frame-card, 120 link cards on 17
+     routes) it was also the only ring, because this block's 1px transparent
+     outline outranks the 2px site ring from reset and runtime-states. A
+     keyboard reader then followed a 28% hairline that hover out-drew. Restore
+     the site ring on interactive carriers only, so a frame focused by a jump
+     keeps the quiet tint. Outline paints outside the box: no reflow. */
+  &:is(a[href], button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--focus-ring-color, var(--material-prime-color));
+    outline-offset: 2px;
   }
 
   /* Contact. The carrier had hover, focus and a durable selected state but no
@@ -207,9 +223,13 @@
 ) {
   --spw-debug-layer-owner: "effects";
   --material-veil-opacity: calc(0.34 + (0.26 * var(--spw-tangibility, 0.5)));
+  /* Rank (2c) offsets the veil per member, so primary stays fuller than its
+     neighbors on every material instead of replacing the material's veil. */
+  --material-rank-veil: 0;
+  --material-rank-seam: 0 0 #0000;
   --material-secondary-veil: color-mix(
     in oklab,
-    var(--material-surface-strong) calc(var(--material-veil-opacity) * 100%),
+    var(--material-surface-strong) calc(clamp(0, var(--material-veil-opacity) + var(--material-rank-veil), 1) * 100%),
     transparent
   );
   --material-secondary-border: color-mix(
@@ -224,6 +244,7 @@
   border-color: var(--material-secondary-border);
   box-shadow:
     var(--material-highlight-inset),
+    var(--material-rank-seam),
     var(--material-secondary-shadow);
   transition:
     box-shadow   var(--material-local-duration-base, var(--material-duration-base)) var(--material-settle-ease),
@@ -244,14 +265,17 @@
 }
 
 /* Matte is the clear-contrast safeguard at every altitude: no specular return
-   on a secondary surface either, and a flat one-pixel foot instead of a lift. */
+   on a secondary surface either, and a flat one-pixel foot instead of a lift.
+   The inset is an empty shadow, not `none`: it sits in a comma list, and
+   `none, 0 1px 0 ...` is invalid, which dropped the foot (and any seam) and
+   left matte strips with no edge at all. */
 :where([data-spw-metamaterial="matte"]) :where(
   .spw-route-bridge,
   .spw-route-bridge__links > li > a,
   .spw-reason-strip > *,
   .mode-switch:not([data-spw-lens-chrome~="quiet"])
 ) {
-  --material-highlight-inset: none;
+  --material-highlight-inset: 0 0 #0000;
   --material-secondary-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 8%, transparent);
 }
 
@@ -263,6 +287,67 @@
   .mode-switch:not([data-spw-lens-chrome~="quiet"])
 ) {
   --material-veil-opacity: calc(0.22 + (0.2 * var(--spw-tangibility, 0.5)));
+}
+
+/* ==========================================================================
+   2c. Rank
+   --------------------------------------------------------------------------
+   Rank is authored, not a state. data-spw-emphasis on a strip member
+   (site-semantics.spw#semantic-emphasis) and data-spw-component-variant on a
+   carrier only retinted an accent this file then painted over, so /about/
+   and /research/ authored a primary, a neighbor and a later path that read
+   as three equal boxes.
+
+   One grammar at both altitudes, learned once:
+     primary              a prime seam on the leading edge, a fuller surface
+     secondary, reference the material default
+     tertiary, ambient    no lift, and the host shows through
+
+   Ink is not spent at any rank. Body copy keeps one contrast, so a quieter
+   member reads as later, never fainter. The seam is an inset shadow, not a
+   border width: no rank, authored or toggled by the design lab, moves a
+   line of text. The semantics pass writes other emphasis words (anchored,
+   indexed), so nothing here arrives after first paint.
+   ========================================================================== */
+:where(
+  .spw-reason-strip > [data-spw-emphasis="primary"],
+  .frame-card[data-spw-component-variant="primary"],
+  :is(.spw-panel, .frame-panel)[data-spw-component-variant="primary"]
+) {
+  --material-rank-accent: var(--spw-variant-accent, var(--material-prime-color));
+  --material-rank-seam: inset 3px 0 0 color-mix(in oklab, var(--material-rank-accent) 78%, var(--material-ink, currentColor));
+}
+
+/* Strip members tint the secondary seam and fill the veil. */
+:where(.spw-reason-strip > [data-spw-emphasis="primary"]) {
+  --material-rank-veil: 0.24;
+  --material-secondary-border: color-mix(
+    in oklab,
+    var(--material-local-border-color, var(--material-line)) 60%,
+    var(--material-rank-accent) 40%
+  );
+}
+
+/* Carriers tint the rest border only; hover, focus and contact still win. */
+:where(
+  .frame-card[data-spw-component-variant="primary"],
+  :is(.spw-panel, .frame-panel)[data-spw-component-variant="primary"]
+) {
+  --material-local-border-color: color-mix(in oklab, var(--material-rank-accent) 30%, var(--material-line));
+}
+
+:where(.spw-reason-strip > [data-spw-emphasis="tertiary"]) {
+  --material-rank-veil: -0.2;
+  --material-secondary-shadow: 0 0 #0000;
+}
+
+/* Below the rest depth (0.72 + 0.26t), so the host shows through. */
+:where(
+  .frame-card[data-spw-component-variant="ambient"],
+  :is(.spw-panel, .frame-panel)[data-spw-component-variant="ambient"]
+) {
+  --material-depth-opacity: calc(0.58 + (0.22 * var(--spw-tangibility, 0.5)));
+  --material-local-shadow: 0 0 #0000;
 }
 
 /* ==========================================================================
@@ -292,7 +377,8 @@
   .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
-  --material-highlight-inset: none;
+  /* Empty, not `none`: the baseline box-shadow is a list (see 2b matte). */
+  --material-highlight-inset: 0 0 #0000;
   --material-local-background:
     linear-gradient(
       180deg,

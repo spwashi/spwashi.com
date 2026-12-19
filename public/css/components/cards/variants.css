@@ -645,6 +645,14 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
   border-bottom: 1px dotted color-mix(in srgb, var(--active-op-color, var(--component-accent)) 22%, transparent);
 }
 
+/* Rank on the label rule, beside the seam effects/material.css#2c paints:
+   the primary member's rule closes, so a scan finds it without a color cue.
+   Label and body ink stay the same at every tier. */
+:where(.spw-reason-strip > [data-spw-emphasis="primary"] > strong) {
+  border-bottom-style: solid;
+  border-bottom-color: color-mix(in srgb, var(--material-prime-color, var(--active-op-color, var(--component-accent))) 46%, transparent);
+}
+
 :where(.spw-reason-strip p, .spw-role-hooks p, .spw-card-meta p) {
   margin: 0;
   color: color-mix(

@@ -644,7 +644,7 @@ body[data-spw-surface="topics"] #topics-register .topic-route-lane[hidden] {
   }
 
   :where(body[data-spw-surface="topics"] #topics-register .spw-visual-link-card) {
-    flex: 0 0 min(82vw, 15rem);
+    flex: 0 0 min(82%, 15rem);
     gap: 0.38rem;
     padding: 0.5rem;
     scroll-snap-align: start;
@@ -1143,22 +1143,88 @@ body[data-spw-surface="topics"] #topics-register > .topic-photo-card img {
   body[data-spw-surface="topics"] #topics-register .topic-route-lane > p:not(.topic-route-lane__kicker) {
     max-inline-size: 37rem;
   }
+}
 
-  body[data-spw-surface="topics"] #topics-register .spw-visual-link-board__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: visible;
-    padding-block-end: 0;
+/* Illustrated topic routes. /topics/ never sets data-spw-image-hero, so the
+   hero-split rules above stay inert and the register lays out as flex. The
+   board shrink-wrapped to its heading (~230px) and a viewport query then forced
+   four ~45px tracks. The board takes the register's whole measure in any
+   parent (flex column, flex wrap, or grid) without opting into a hero layout. */
+body[data-spw-surface="topics"] #topics-register > .spw-visual-link-board {
+  flex: 0 0 auto;
+  grid-column: 1 / -1;
+  align-self: stretch;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin-inline: 0;
+}
+
+/* Six routes pack against the grid's own width with the layout-squeeze six-set
+   switch: 3 up from 40rem, else 2 up from 24rem, else 1. Above pocket only;
+   pocket keeps the scroll strip. */
+@media (min-width: 45.01rem) {
+  body[data-spw-surface="topics"] #topics-register .spw-visual-link-board__grid:has(> :nth-child(6):last-child) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max((100% - 2.5rem) / 3, min((100% - 1.25rem) / 2, (40rem - 100%) * 999), (24rem - 100%) * 999)), 1fr));
+  }
+}
+
+/* Pocket strip feedback: edges fade where more routes wait. The trailing fade
+   lifts at the end and a leading fade arrives once the strip has moved, so the
+   swipe reports where it is. Without scroll timelines the strip stays unmasked;
+   snap and the peeking next card still carry the cue. */
+@property --topics-route-strip-lead {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --topics-route-strip-trail {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes topics-route-strip-edges {
+  from {
+    --topics-route-strip-lead: 0px;
+    --topics-route-strip-trail: 2.25rem;
   }
 
-  body[data-spw-surface="topics"] #topics-register .spw-visual-link-card {
-    flex: none;
-    min-width: 0;
-    max-inline-size: none;
+  8% {
+    --topics-route-strip-lead: 1.25rem;
   }
 
-  body[data-spw-surface="topics"] #topics-register .spw-visual-link-card__copy {
-    display: block;
+  92% {
+    --topics-route-strip-trail: 2.25rem;
+  }
+
+  to {
+    --topics-route-strip-lead: 1.25rem;
+    --topics-route-strip-trail: 0px;
+  }
+}
+
+@media (max-width: 45rem) {
+  @supports (animation-timeline: scroll()) {
+    body[data-spw-surface="topics"] #topics-register .spw-visual-link-board__grid {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--topics-route-strip-lead),
+        #000 calc(100% - var(--topics-route-strip-trail)),
+        transparent
+      );
+      animation: topics-route-strip-edges linear both;
+      animation-timeline: scroll(self inline);
+    }
+
+    /* A focused card may sit under the trailing fade: unmask while focus is
+       inside, so the ring is never the thing that fades. */
+    body[data-spw-surface="topics"] #topics-register .spw-visual-link-board__grid:focus-within {
+      mask-image: none;
+    }
   }
 }
 
@@ -1220,6 +1286,34 @@ body[data-spw-surface="topics"] #topics-register > .topic-photo-card img {
   body[data-spw-surface="topics"] .spw-discovery-notice__handles,
   body[data-spw-surface="topics"] .spw-discovery-notice__meta {
     display: none;
+  }
+}
+
+/* Keep literal spelling and give the explanation a full line in a narrow frame. */
+.spw-operator-table .spw-chip {
+  text-transform: none;
+  font-family: var(--site-mono-font, monospace);
+  min-block-size: 2.75rem;
+}
+
+@container spw-frame (max-width: 35rem) {
+  .spw-operator-table tbody {
+    display: block;
+  }
+
+  .spw-operator-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spw-operator-table td {
+    padding-inline: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .spw-operator-table td:first-child {
+    border: 0;
+    padding-block-end: 0;
   }
 }
 

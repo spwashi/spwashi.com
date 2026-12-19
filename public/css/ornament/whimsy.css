@@ -304,7 +304,8 @@
    7. Typography & Navigation Indicators
    ========================================================================== */
 
-:where(code) {
+/* A wisdom card gives its expression a quieter label beside the title. */
+:where(code:not(.spw-wisdom-card > code)) {
     font-family: var(--site-mono-font, 'JetBrains Mono', monospace);
     font-size: 0.9em;
     background: var(--surface-code, #12171b);

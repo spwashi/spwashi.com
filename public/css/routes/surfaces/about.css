@@ -269,14 +269,6 @@ body[data-spw-surface="about"] {
    2. Generic frame tuning
    ========================================================================== */
 
-/* Domain pages name each land in a few short panels (role, relation, visit).
-   The grid class had no grid; the panels sit side by side when there is room. */
-[data-spw-surface="about"] .domain-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: clamp(0.6rem, 1.4vw, 1rem);
-}
-
 [data-spw-surface="about"] .spw-frame > .frame-actions:has(> .spw-delimiter:only-child) {
   margin-block: 0;
   padding-block: 0.1rem 0;

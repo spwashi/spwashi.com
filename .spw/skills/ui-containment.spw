@@ -182,3 +182,11 @@ owners = `shell/chrome/footer.css; components/floating-chrome.css; components/ca
 measured = `320px about: overflow 0; promo 484–666, cauldron 695–739 (29px gap) after modal padding consumed --spw-bottom-chrome-clearance. 1280px: footer 2fr/1fr; satchel at header; cauldron bottom-right; promo 585–806 vs cauldron 835–879.`
 change = `Footer controls shrink intrinsically; copyright spans the grid. Collection and cauldron consume measured slots instead of sharing the travel/satchel anchors. Discovery modal padding uses the reserved bottom lane.`
 probe = `check:local -- --allow-dirty; visual:checks -- --ids=home-opening; browser rectangle inspection`
+
+#>card_packing_2026_12
+#:operation #!align
+#:fixity #!tending
+owners = `components/semantic-resonance.css, systems/layout-squeeze.css, routes/surfaces/design.css, routes/surfaces/topics.css`
+measured = `Chrome, 390px. Six links on /about/domains/spw.quest/ take 523px after packing, down from 693px. At 768px its three domain panels take 318px in one row, down from 382px in two. At 1280px the six Software editor panels take 324px in two rows, down from 633px in six.`
+interaction = `At 320, 390, 768 and 1280px the next Folio card held its top across both fold states and four growth states. The fold previously moved it 21px at 320px. At 768px the Components deck held three tracks through arming and preview. Recalculation still occurs.`
+scope = `Local Chrome geometry only. The archived germ settle sensor combines top and height deltas after forcing lazy frames visible. Avoid inferring load speed or CLS from that measurement.`

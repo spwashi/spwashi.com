@@ -310,7 +310,6 @@ body[data-spw-surface="contact"] {
     0 0 0 1px color-mix(in srgb, var(--contact-accent) 8%, transparent),
     0 14px 28px rgba(74, 51, 37, 0.08);
   transform: translateY(-1px);
-  outline: none;
 }
 
 [data-spw-surface="contact"] .frame-card strong {
