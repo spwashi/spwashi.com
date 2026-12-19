@@ -21,6 +21,7 @@
 
 import { ensureViewTransitionTap } from '/public/js/kernel/view-transition-tap.js';
 import { readViewportBox } from '/public/js/kernel/viewport.js';
+import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 
 const ROOT_SELECTOR = '.folio-release';
 const VIEW_SELECTOR = '.folio-view';
@@ -40,10 +41,9 @@ function supportsTypedTransitions() {
 function motionAllowed() {
   if (!supportsTypedTransitions()) return false;
   const html = document.documentElement;
-  if (html.dataset.spwReduceMotion === 'on') return false;
   const capture = html.dataset.spwCaptureMode;
   if (capture && capture !== 'default') return false;
-  return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  return !prefersReducedMotion();
 }
 
 const tileOf = (view) => view?.closest('.folio-tile') || null;

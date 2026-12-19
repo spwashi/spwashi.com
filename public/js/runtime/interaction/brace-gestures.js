@@ -57,6 +57,7 @@ import {
   writeStyleValue,
   FRAME_SELECTOR,
   SHELL_CHROME_SELECTOR,
+  prefersReducedMotion,
 } from '/public/js/kernel/dom-contracts.js';
 import {
   buildPinRecord,
@@ -144,7 +145,7 @@ const CLICK_SUPPRESS_MS = 600;
 
 function tick(pattern) {
   if (typeof navigator?.vibrate !== 'function') return;
-  if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+  if (prefersReducedMotion()) return;
   try {
     navigator.vibrate(pattern);
   } catch {

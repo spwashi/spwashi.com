@@ -1,6 +1,7 @@
 import {
   annotateFloatingChromeElement,
   FLOATING_CHROME_SETTLED_EVENT,
+  prefersReducedMotion,
   writeDatasetValue,
 } from '/public/js/kernel/dom-contracts.js';
 import { createMeasuredLane } from '/public/js/kernel/measured-frame.js';
@@ -239,11 +240,6 @@ const computeArrivalSettleDelay = (arrival = PAGE_ARRIVAL.ENTERING) => {
   const cascadeTail = step3 + regionRefresh + (staggerStep * 2);
   return Math.max(arrivalDuration, cascadeTail);
 };
-
-const prefersReducedMotion = () => (
-  document.documentElement.dataset.spwReduceMotion === 'on'
-  || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-);
 
 export function annotateFloatingChrome(root = document) {
   if (!root?.querySelectorAll) return;

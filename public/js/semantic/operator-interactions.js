@@ -5,6 +5,7 @@
  */
 
 import { isNavigationChrome } from '/public/js/kernel/navigation-chrome.js';
+import { listenForPress } from '/public/js/kernel/touch-intent.js';
 import { bus } from '/public/js/kernel/bus.js';
 import {
   REGION_SELECTOR,
@@ -407,9 +408,9 @@ export function wireSigilTransitions(root = document) {
   publishSigilTransitionApi();
 
   // A finger has no hover, and most touches on a chip start a scroll. Touch
-  // commits on pointerup instead: priming on contact wrote eight root
-  // attributes, then a settle and a clear, three full-page passes per swipe.
-  let pendingTouch = null;
+  // commits on pointerup instead (kernel/touch-intent.js): priming on contact
+  // wrote eight root attributes, then a settle and a clear, three full-page
+  // passes per swipe.
 
   document.addEventListener('pointerover', (event) => {
     if (event.pointerType === 'touch') return;
@@ -440,26 +441,10 @@ export function wireSigilTransitions(root = document) {
     settleSigil(target, 'focus');
   }, true);
 
-  document.addEventListener('pointerdown', (event) => {
+  listenForPress(document, (event) => {
     const target = findSigilTransitionTarget(event);
-    if (!target) return;
-    if (event.pointerType === 'touch') {
-      pendingTouch = { target, pointerId: event.pointerId };
-      return;
-    }
-    commitSigil(target, event.pointerType || 'pointer');
-  }, true);
-
-  document.addEventListener('pointerup', (event) => {
-    if (!pendingTouch || pendingTouch.pointerId !== event.pointerId) return;
-    const { target } = pendingTouch;
-    pendingTouch = null;
-    if (target.isConnected) commitSigil(target, 'touch');
-  }, true);
-
-  document.addEventListener('pointercancel', (event) => {
-    if (pendingTouch?.pointerId === event.pointerId) pendingTouch = null;
-  }, true);
+    if (target?.isConnected) commitSigil(target, event.pointerType || 'pointer');
+  });
 }
 
 export function wireProbeSigils(root = document) {

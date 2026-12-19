@@ -17,6 +17,8 @@
  * - initBlogSpecimens(root?, options?)
  */
 
+import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
+
 export function initBlogSpecimens(ctx, root, options = {}) {
   if (!(root instanceof Node)) {
     root = (typeof document !== 'undefined' && document.querySelector('main')) || document;
@@ -28,7 +30,7 @@ export function initBlogSpecimens(ctx, root, options = {}) {
   const flags = {
     enhance: html.dataset.spwEnhance !== 'off',
     filters: html.dataset.spwFilters !== 'off',
-    motion: html.dataset.spwReduceMotion !== 'on',
+    motion: !prefersReducedMotion(),
     charge: html.dataset.spwCharge !== 'off',
     ...options.flags,
   };

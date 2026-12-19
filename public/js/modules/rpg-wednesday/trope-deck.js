@@ -8,6 +8,7 @@
  */
 
 import { createElement } from '/public/js/modules/rpg-wednesday/dom.js';
+import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 
 const KIND_LABELS = {
     all: 'all',
@@ -16,11 +17,6 @@ const KIND_LABELS = {
     faction: 'factions',
     pattern: 'patterns'
 };
-
-const prefersReducedMotion = () => (
-    typeof window.matchMedia === 'function'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-);
 
 const tropeName = (card) => card.querySelector('h3')?.textContent.trim() || 'a trope';
 

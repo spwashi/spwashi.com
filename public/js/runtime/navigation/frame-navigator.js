@@ -1,6 +1,7 @@
 /** Surface map: native route links, visible frames, and reversible keyboard navigation. */
 import {
   annotateFloatingChromeElement,
+  prefersReducedMotion,
   requestFloatingChromeSync,
 } from '/public/js/kernel/dom-contracts.js';
 import { projectFeatureRouteContext } from '/public/js/kernel/feature-route-context.js';
@@ -26,7 +27,7 @@ const NAV_ROUTE_SELECTOR = [
 ].join(', ');
 
 const getCompactInternalHref = (url) => `${url.pathname || '/'}${url.search}${url.hash}`;
-const scrollBehavior = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const scrollBehavior = () => (prefersReducedMotion() ? 'auto' : 'smooth');
 const collectFrames = () => Array.from(document.querySelectorAll('main .spw-frame'))
     .filter(frame => !frame.closest('[hidden], [inert]'));
 const focusFrame = (frame) => {

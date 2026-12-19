@@ -31,7 +31,7 @@
 
 import { isNavigationChrome } from '/public/js/kernel/navigation-chrome.js';
 import { bus } from '/public/js/kernel/bus.js';
-import { COMPONENT_KIND_MIRROR_SELECTOR, groundInteraction, isOwnAffordanceTarget, observeAddedMatches, writeRuntimeDatasetValues } from '/public/js/kernel/dom-contracts.js';
+import { COMPONENT_KIND_MIRROR_SELECTOR, groundInteraction, isOwnAffordanceTarget, observeAddedMatches, prefersReducedMotion, writeRuntimeDatasetValues } from '/public/js/kernel/dom-contracts.js';
 import { guardCall } from '/public/js/kernel/dom-render.js';
 import { runCriticalPath } from '/public/js/kernel/storage-utils.js';
 import { resolvePopoverPosition } from '/public/js/kernel/viewport.js';
@@ -131,9 +131,6 @@ const DOUBLE_TAP_MS = 340;
 
 let lastPrimeTap = { target: null, at: 0 };
 
-function prefersQuietMotion() {
-  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
-}
 
 function isCoarsePointer() {
   return Boolean(window.matchMedia?.('(pointer: coarse)')?.matches);
@@ -149,7 +146,7 @@ function holdSlopPx() {
 
 /** Short device tick. Quiet when the reader asked for less motion. */
 function tick(pattern = 8) {
-  if (prefersQuietMotion()) return;
+  if (prefersReducedMotion()) return;
   if (typeof navigator?.vibrate !== 'function') return;
   try {
     navigator.vibrate(pattern);
@@ -1438,7 +1435,7 @@ function isPlainNavigableLink(target, event) {
 }
 
 function animateSettle(el, className) {
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  if (prefersReducedMotion()) return;
 
   el.classList.add(className);
   window.setTimeout(() => el.classList.remove(className), 200);

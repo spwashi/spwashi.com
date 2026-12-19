@@ -43,6 +43,7 @@
  */
 
 import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
+import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 
 const STORAGE_KEY = 'spw-arrival-grounded';
 
@@ -157,11 +158,7 @@ function readSuppression(doc) {
   const body = doc.body;
   if (body?.dataset?.spwCaptureMode && body.dataset.spwCaptureMode !== 'default') return 'capture';
   if (html?.dataset?.spwEnhancementLevel === 'minimal') return 'minimal';
-  try {
-    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return 'reduced-motion';
-  } catch {
-    // matchMedia absent (non-browser host); nothing to suppress.
-  }
+  if (prefersReducedMotion(doc)) return 'reduced-motion';
   return '';
 }
 

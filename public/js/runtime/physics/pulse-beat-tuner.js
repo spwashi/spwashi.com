@@ -13,6 +13,7 @@ import {
   readBeatIntervalMs,
   readPulseDurationMs,
 } from './pulse-timing.js';
+import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 
 const BEAT_CADENCE = 13;
 const PRIME_BEATS = new Set([1, 5, 9, 13]);
@@ -24,7 +25,7 @@ let freshnessTimer = null;
 let currentBeat = 0;
 
 function isRhythmEnabled(html) {
-  if (html.dataset.spwReduceMotion === 'on') return false;
+  if (prefersReducedMotion()) return false;
   if (html.dataset.spwAnimationThrottling === 'heavy') return false;
   const freshness = Number.parseFloat(html.dataset.spwFreshnessWeight || '');
   if (Number.isFinite(freshness) && freshness < 0.2) return false;

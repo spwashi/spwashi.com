@@ -29,7 +29,7 @@
  *     CSS can hook for rare-tier delight.
  */
 
-import { annotateFloatingChromeElement } from '/public/js/kernel/dom-contracts.js';
+import { annotateFloatingChromeElement, prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 import { el, clearChildren } from '/public/js/kernel/dom-render.js';
 import { getSiteSettings } from '/public/js/kernel/site-settings.js';
 import { ACHIEVEMENTS } from '/public/js/runtime/memory/component-collection.js';
@@ -82,14 +82,6 @@ function readRewardDisplay() {
   return 'docked';
 }
 
-function prefersReducedMotion() {
-  try {
-    return getSiteSettings()?.reduceMotion === 'on'
-      || document.documentElement.dataset.spwReduceMotion === 'on';
-  } catch {
-    return document.documentElement.dataset.spwReduceMotion === 'on';
-  }
-}
 
 export function initRewardUI(ctx = {}) {
   const html = ctx.html || document.documentElement;

@@ -42,6 +42,7 @@ import { applyFamiliarityGate } from '../memory/familiarity-gate.js';
 import { matchesFeatures, normalizeFeatureRequirements } from './features.js';
 import { normalizeRuntimeToken, SPW_RUNTIME_HELPERS_CONTRACT } from './policy.js';
 import { safeQuery, safeQueryAll } from '/public/js/kernel/browser-primitives.js';
+import { afterScrollRest } from '/public/js/kernel/scroll-rest.js';
 import {
   describePageCategory,
   isLiteracyPage,
@@ -139,14 +140,8 @@ export function createModuleLoader(config = {}) {
   // back over 200ms (a full-page pass per frame), and wrote the module summary
   // mid-flick. Past arrival, skip the hold and write once the scroll rests.
   let rootHeld = false;
-  let restFlushTimer = 0;
-  let lastScrollAt = 0;
-  const SCROLL_REST_MS = 220;
+  let cancelRestFlush = null;
   const pastArrival = () => !['booting', 'interactive', ''].includes(html?.dataset?.spwPageState || '');
-  const noteScroll = () => { lastScrollAt = performance.now(); };
-  if (typeof window !== 'undefined') {
-    window.addEventListener('scroll', noteScroll, { passive: true, capture: true });
-  }
   let activeResourceProbes = 0;
   const queuedResourceProbes = [];
   const { pendingUnmounts, unmountModuleRecord, unmountModuleById, unmountAllModules } = createModuleDisposal({
@@ -198,25 +193,20 @@ export function createModuleLoader(config = {}) {
   }
 
   function flushAtRest(ctx) {
-    if (!ctx || restFlushTimer) return;
-    const settle = () => {
-      if (performance.now() - lastScrollAt < SCROLL_REST_MS) {
-        restFlushTimer = window.setTimeout(settle, SCROLL_REST_MS);
-        return;
-      }
-      restFlushTimer = 0;
+    if (!ctx || cancelRestFlush) return;
+    cancelRestFlush = afterScrollRest(() => {
+      cancelRestFlush = null;
       if (mountBatchDepth > 0) return;
       flushRuntimeModuleSummary(ctx);
       flushRuntimeTokenUpdate(ctx);
-    };
-    restFlushTimer = window.setTimeout(settle, SCROLL_REST_MS);
+    });
   }
 
   function resetMountBatchState() {
     mountBatchDepth = 0;
     rootHeld = false;
-    if (restFlushTimer) window.clearTimeout(restFlushTimer);
-    restFlushTimer = 0;
+    cancelRestFlush?.();
+    cancelRestFlush = null;
     tokenFlushScheduled = false;
     summaryFlushScheduled = false;
     pendingSummaryRecord = null;
@@ -1379,7 +1369,6 @@ function refreshRuntime(ctx) {
       unsubscribeShift?.();
       delete ctx.runtimeTokensCleanup;
       resetMountBatchState();
-      if (typeof window !== 'undefined') window.removeEventListener('scroll', noteScroll, { capture: true });
       html?.style?.removeProperty('--spw-runtime-enhancement-intensity');
       html?.style?.removeProperty('--spw-runtime-feature-intensity');
       html?.style?.removeProperty('--spw-runtime-layer-count');

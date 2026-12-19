@@ -653,6 +653,24 @@ export function supportsFinePointerHover(view = globalThis) {
   return view?.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches === true;
 }
 
+/* The shared answer to "should this motion be skipped". Two voices can ask
+   for less motion and either is enough: the reader's system
+   (prefers-reduced-motion) and the site's own Reduce motion setting, which
+   writes html[data-spw-reduce-motion="on"] and starts off. Modules used to
+   hear one voice each: haptics, brace-gestures, frame-navigator and
+   lens-modes heard only the system, so turning the setting on left vibration
+   and smooth scrolls running; the freshness pulse, palette treats and reward
+   toasts heard only the setting, so a system preference left them moving.
+   CSS hears the system through its @media blocks and the setting through the
+   duration tokens the settings engine scales. Document-scoped, like
+   getScrollBehavior: the setting belongs to the document, the media query to
+   its view. */
+export function prefersReducedMotion(doc = globalThis.document) {
+  if (doc?.documentElement?.dataset?.spwReduceMotion === 'on') return true;
+  const view = doc?.defaultView || globalThis;
+  return view?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+}
+
 /* The two single-axis environment reads underneath contextual-ui.js,
    shell-disclosure.js, and svg-tunability.js's own pointer/hover
    classifiers — each authored the same '(pointer: coarse)' / '(hover:

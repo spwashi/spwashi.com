@@ -8,7 +8,7 @@
  * Writes root data attributes and bus events only — presentation stays in CSS.
  */
 
-import { writeDatasetValue } from '/public/js/kernel/dom-contracts.js';
+import { prefersReducedMotion, writeDatasetValue } from '/public/js/kernel/dom-contracts.js';
 import { projectFeatureRouteContext } from '/public/js/kernel/feature-route-context.js';
 import { markLayoutTrope } from '/public/js/kernel/instrumentation.js';
 import { runtimeToken as normalizeToken } from '/public/js/kernel/text-normalization.js';
@@ -241,7 +241,7 @@ function resolveDominantPhase(html) {
 }
 
 function shouldTwinkle(html) {
-  if (html.dataset.spwReduceMotion === 'on') return false;
+  if (prefersReducedMotion()) return false;
   const settling = html.dataset.spwPageSettling === 'true';
   const step = String(html.dataset.spwPageArrivalStep || '0');
   const regionSettling = document.querySelector('[data-spw-region-state="settling"]');

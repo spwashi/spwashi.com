@@ -8,6 +8,7 @@
 
 import { resolveOwnerDocument } from '/public/js/kernel/browser-primitives.js';
 import { readMicrointeractionPulseMs } from './pulse-timing.js';
+import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 
 // The palette probes are now one feature in the generic field guide, not a
 // bespoke reward mechanism. It declares its contract here; the engine owns
@@ -117,7 +118,7 @@ function unbindFeatureDiscoveryReady() {
 }
 
 function isTreatEnabled(html) {
-  if (html.dataset.spwReduceMotion === 'on') return false;
+  if (prefersReducedMotion()) return false;
   if (html.dataset.spwAnimationThrottling === 'heavy') return false;
   const freshness = Number.parseFloat(html.dataset.spwFreshnessWeight || '');
   if (Number.isFinite(freshness) && freshness < 0.2) return false;

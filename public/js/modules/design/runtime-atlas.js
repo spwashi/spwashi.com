@@ -13,6 +13,7 @@
  */
 
 import { parserHref } from '../../kernel/parser-link.js';
+import { prefersReducedMotion } from '../../kernel/dom-contracts.js';
 
 const HOST_SELECTOR = '[data-runtime-atlas]';
 const SOURCE = new URL('../../../data/runtime-atlas.json', import.meta.url).href;
@@ -203,7 +204,7 @@ function flip(stage, move, reduce) {
 }
 
 function renderMoves(atlas) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = prefersReducedMotion();
   const commits = atlas.moves;
   const box = h('div', { class: 'runtime-atlas__moves' });
   const stage = h('div', { class: 'runtime-atlas__stage', 'aria-live': 'polite' });

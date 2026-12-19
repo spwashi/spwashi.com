@@ -25,6 +25,8 @@ import { ensureInteractionProgressionStyles } from '../../kernel/deferred-styles
 import { INTERACTION_HYSTERESIS } from './hysteresis.js';
 import { createPhaseQueue } from './phase-queue.js';
 import { PHASE_ARC } from './arc-taxonomy.js';
+import { afterScrollRest, isScrollMoving } from '../../kernel/scroll-rest.js';
+import { listenForPress } from '../../kernel/touch-intent.js';
 
 const PHASE_EVENT = 'spw:interaction-phase';
 const RAIL = INTERACTION_HYSTERESIS.rail;
@@ -116,19 +118,12 @@ export function initInteractionProgression(root = document) {
   // arrival committed mid-flick wrote the root phase, its pulse and the
   // freshness beat in separate frames: full-page passes the reader paid for
   // while moving, for a cue they could not see. Taps, focus and keys stay live.
-  const SCROLL_REST_MS = 200;
-  let lastScrollAt = 0;
-  let restTimer = 0;
+  let cancelLanding = null;
   let deferredPhase = null;
-  window.addEventListener('scroll', () => { lastScrollAt = performance.now(); }, { signal, passive: true, capture: true });
   // The peak (furthest non-resting phase) lands first so the reward shows; a
   // later resting phase lands after its pulse so the page still ends at rest.
   const landAtRest = () => {
-    if (performance.now() - lastScrollAt < SCROLL_REST_MS) {
-      restTimer = window.setTimeout(landAtRest, SCROLL_REST_MS);
-      return;
-    }
-    restTimer = 0;
+    cancelLanding = null;
     const held = deferredPhase;
     deferredPhase = null;
     if (!held || signal.aborted) return;
@@ -142,7 +137,7 @@ export function initInteractionProgression(root = document) {
     }
   };
   const writePassivePhase = (phase, detail) => {
-    if (!restTimer && performance.now() - lastScrollAt >= SCROLL_REST_MS) {
+    if (!cancelLanding && !isScrollMoving()) {
       writePhase(html, phase, detail);
       return;
     }
@@ -154,9 +149,9 @@ export function initInteractionProgression(root = document) {
     }
     held.last = { phase, detail };
     deferredPhase = held;
-    if (!restTimer) restTimer = window.setTimeout(landAtRest, SCROLL_REST_MS);
+    if (!cancelLanding) cancelLanding = afterScrollRest(landAtRest);
   };
-  signal.addEventListener('abort', () => { if (restTimer) window.clearTimeout(restTimer); }, { once: true });
+  signal.addEventListener('abort', () => cancelLanding?.(), { once: true });
 
   const onDiscovery = () => {
     writePassivePhase('discover', { source: 'image-discovery', force: true });
@@ -229,22 +224,6 @@ export function initInteractionProgression(root = document) {
     }
   };
 
-  // A touch that starts a scroll is not a press. Touch replays its down at
-  // pointerup; contact used to write the root phase and pulse on every swipe.
-  let pendingTouchDown = null;
-  const onPointerDownGate = (event) => {
-    if (event.pointerType !== 'touch') {
-      onPointerDown(event);
-      return;
-    }
-    pendingTouchDown = { event, pointerId: event.pointerId };
-  };
-  const onTouchPointerEnd = (event) => {
-    if (pendingTouchDown?.pointerId !== event.pointerId) return;
-    const down = pendingTouchDown.event;
-    pendingTouchDown = null;
-    if (event.type === 'pointerup') onPointerDown(down);
-  };
 
   const onFocusIn = (event) => {
     if (!(event.target instanceof HTMLElement)) return;
@@ -450,9 +429,9 @@ export function initInteractionProgression(root = document) {
   document.addEventListener('spw:variant-selected', onVariantSelected, { signal });
   document.addEventListener('spw:settings:changed', onSettingsLayoutSelection, { signal });
   document.addEventListener('spw:settings-change', onSettingsLayoutSelection, { signal });
-  document.addEventListener('pointerdown', onPointerDownGate, { signal, capture: true });
-  document.addEventListener('pointerup', onTouchPointerEnd, { signal, capture: true, passive: true });
-  document.addEventListener('pointercancel', onTouchPointerEnd, { signal, capture: true, passive: true });
+  // A touch that starts a scroll is not a press: touch replays its down at
+  // pointerup (kernel/touch-intent.js), mouse and pen press at once.
+  listenForPress(document, onPointerDown, { signal });
   document.addEventListener('focusin', onFocusIn, { signal, capture: true });
   document.addEventListener('focusout', onFocusOut, { signal, capture: true });
   document.addEventListener('pointerenter', onPointerEnter, { signal, capture: true });

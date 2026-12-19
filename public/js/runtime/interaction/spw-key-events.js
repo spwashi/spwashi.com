@@ -13,7 +13,7 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
-import { writeDatasetValue, writeStyleValue, FRAME_SELECTOR } from '/public/js/kernel/dom-contracts.js';
+import { writeDatasetValue, writeStyleValue, FRAME_SELECTOR, prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 import { isInputFocused } from '/public/js/kernel/shared.js';
 import { collapseText as normalizeText } from '/public/js/kernel/text-normalization.js';
 import {
@@ -184,10 +184,6 @@ function potentiateTarget(element, detail = {}) {
     bubbles: true,
     detail: record,
   }));
-}
-
-function prefersReducedMotion(html = document.documentElement) {
-  return html.dataset.spwReduceMotion === 'on';
 }
 
 function readRevealTimings(html = document.documentElement) {

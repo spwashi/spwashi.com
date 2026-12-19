@@ -2,6 +2,7 @@ import {
   SPW_LOG_RELATIONSHIPS,
   createSpwLogger,
 } from '/public/js/kernel/instrumentation.js';
+import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 
 export const FONT_SCALE_STEPS = Object.freeze(['70', '80', '90', '100', '110', '120']);
 export const HANDLE_SELECTOR = '.spw-section-handle';
@@ -208,9 +209,7 @@ export const logger = createSpwLogger('attention-architecture', {
 export { SPW_LOG_RELATIONSHIPS };
 
 export function getScrollBehavior(doc = typeof document !== 'undefined' ? document : null) {
-  if (doc?.documentElement?.dataset?.spwReduceMotion === 'on') return 'auto';
-  const view = doc?.defaultView || globalThis;
-  return view.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth';
+  return prefersReducedMotion(doc) ? 'auto' : 'smooth';
 }
 
 function isAttentionNode(value) {

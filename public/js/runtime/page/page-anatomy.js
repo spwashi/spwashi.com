@@ -1,6 +1,7 @@
 import { bus } from '/public/js/kernel/bus.js';
 import {
   annotateFloatingChromeElement,
+  prefersReducedMotion,
   writeDatasetValue,
 } from '/public/js/kernel/dom-contracts.js';
 import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
@@ -49,9 +50,6 @@ function spwQuote(value = '') {
   return `\`${normalizeText(value).replace(/\\/g, '\\\\').replace(/`/g, '\\`')}\``;
 }
 
-function isReducedMotion() {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
-}
 
 function isCompactAnatomyTarget(element) {
   if (!(element instanceof HTMLElement)) return false;
@@ -454,7 +452,7 @@ function selectParallelTarget(groupKey = activeParallelGroup, nextIndex = 0, opt
   target.scrollIntoView({
     block: 'center',
     inline: 'nearest',
-    behavior: isReducedMotion() ? 'auto' : 'smooth',
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
   });
   target.focus?.({ preventScroll: true });
 

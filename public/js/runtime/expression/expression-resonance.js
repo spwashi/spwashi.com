@@ -36,7 +36,7 @@
  * full-document sweep.
  */
 
-import { FRAME_SELECTOR, NATIVE_CONTROL_SELECTOR } from '/public/js/kernel/dom-contracts.js';
+import { FRAME_SELECTOR, NATIVE_CONTROL_SELECTOR, prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 import { GESTURE_MEASURE } from '/public/js/kernel/gesture-measure.js';
 import { readJson, writeJson, STORAGE_KEYS } from '/public/js/kernel/storage-utils.js';
 import {
@@ -382,7 +382,7 @@ function cycleKin(step) {
     next.setAttribute('data-spw-kin-tab', '1');
     next.tabIndex = -1;
   }
-  const reduce = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  const reduce = prefersReducedMotion();
   next.focus({ preventScroll: Boolean(reduce) });
   if (!reduce) next.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   return true;
@@ -764,7 +764,7 @@ export async function initExpressionResonance(ctx = {}) {
       holdTimer: null,
       frame: 0,
       held: false,
-      reduce: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches,
+      reduce: prefersReducedMotion(),
     };
     noteTraceHost(host, expression);
     publishContract(host);

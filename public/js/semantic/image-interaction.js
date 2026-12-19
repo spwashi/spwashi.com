@@ -5,7 +5,7 @@
  * on horizontal swipe, discovered sync with reward surfaces.
  */
 
-import { isOwnAffordanceTarget, observeAddedMatches } from '/public/js/kernel/dom-contracts.js';
+import { isOwnAffordanceTarget, observeAddedMatches, prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 import { GESTURE_MEASURE } from '/public/js/kernel/gesture-measure.js';
 import { resolveOwnerDocument } from '/public/js/kernel/browser-primitives.js';
 import { syncEffectInterpretation } from './effect-interpretation.js';
@@ -39,10 +39,6 @@ function isInteractiveFigure(node) {
 
 function readDiscovered(figure) {
   return figure.dataset.spwImageDiscovered === 'true';
-}
-
-function readReduceMotion() {
-  return document.documentElement.dataset.spwReduceMotion === 'on';
 }
 
 function readLensCues(figure) {
@@ -223,7 +219,7 @@ function bindFigure(figure, controller) {
 
     if (readDiscovered(figure)) return;
 
-    if (!readReduceMotion()) {
+    if (!prefersReducedMotion()) {
       holdTimer = window.setTimeout(() => {
         holdActive = true;
         setInteractionState(figure, 'inspecting');

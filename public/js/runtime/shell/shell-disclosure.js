@@ -5,6 +5,7 @@ import {
   writeDatasetValues,
   writeDatasetValue,
   writeRuntimeDatasetValues,
+  prefersReducedMotion,
 } from '/public/js/kernel/dom-contracts.js';
 import { createMeasuredLane } from '/public/js/kernel/measured-frame.js';
 import { readViewportInlineSize } from '/public/js/kernel/viewport.js';
@@ -439,7 +440,7 @@ function syncShellOffset(header) {
 function syncHeaderPointerField(header, event) {
   if (!(header instanceof HTMLElement)) return;
   if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (prefersReducedMotion()) return;
 
   const rect = header.getBoundingClientRect();
   if (!rect.width || !rect.height) return;

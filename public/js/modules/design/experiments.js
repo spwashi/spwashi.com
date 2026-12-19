@@ -12,6 +12,7 @@ import {
   snapshotInstrumentationTarget,
 } from '/public/js/kernel/instrumentation.js';
 import { readJson, removeJson, writeJson } from '/public/js/kernel/storage-utils.js';
+import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
 
 const ROOT_SELECTOR = '[data-design-experiments-root]';
 const BUNDLE_SELECTOR = '[data-design-setting-bundle]';
@@ -583,10 +584,6 @@ function writeEcologyAttribute(element, name, value) {
   element.dataset[name] = String(value);
 }
 
-function prefersReducedEcologyMotion() {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
-}
-
 function classifyEcologyPacking(width = 0, state = {}) {
   const normalizedWidth = Number.isFinite(width) && width > 0 ? width : 0;
   if (state.posture === 'stack') return 'compact';
@@ -628,7 +625,7 @@ function settleEcologySpecimen(specimen, source = 'control') {
     },
   });
 
-  if (prefersReducedEcologyMotion()) {
+  if (prefersReducedMotion()) {
     setEcologySettleState(specimen, 'settled', source);
     return;
   }

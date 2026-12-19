@@ -2,6 +2,7 @@ import {
   isCoarsePointerEnvironment,
   supportsHoverEnvironment,
   FRAME_SELECTOR,
+  prefersReducedMotion,
 } from '/public/js/kernel/dom-contracts.js';
 import { composeModeSeatExpression } from '/public/js/semantic/spw-compose.js';
 import { ensureViewTransitionTap } from '/public/js/kernel/view-transition-tap.js';
@@ -335,7 +336,7 @@ export function writeLensModeState({
 
   const supportsTransition = typeof doc.startViewTransition === 'function';
   const view = doc.defaultView || globalThis;
-  const reduceMotion = view?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+  const reduceMotion = prefersReducedMotion(doc);
   const coarsePointer = isCoarsePointerEnvironment(view);
   const hoverNone = supportsHoverEnvironment(view) === false;
   if (shouldUseLensViewTransition({
@@ -362,7 +363,7 @@ export function writeLensModeState({
   }
 
   const readerChose = isReaderLensSource(source);
-  if (readerChose && typeof globalThis.navigator?.vibrate === 'function' && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+  if (readerChose && typeof globalThis.navigator?.vibrate === 'function' && !prefersReducedMotion()) {
     try {
       globalThis.navigator.vibrate(8);
     } catch {

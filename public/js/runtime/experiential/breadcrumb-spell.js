@@ -15,7 +15,7 @@
 import { getActiveRecentPathMemory } from '/public/js/semantic/accent-palette.js';
 import { bus } from '/public/js/kernel/bus.js';
 import { escapeAttr as escapeAttribute, escapeHtml } from '/public/js/kernel/dom-render.js';
-import { writeDatasetValues } from '/public/js/kernel/dom-contracts.js';
+import { prefersReducedMotion, writeDatasetValues } from '/public/js/kernel/dom-contracts.js';
 import {
   normalizeRouteHref,
   parseRouteList,
@@ -128,10 +128,6 @@ export function getInteractionHint() {
 
 export function isTouchPrimary() {
   return window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window;
-}
-
-export function prefersReducedMotion() {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
 }
 
 export function ensureStableId(element, prefix) {
