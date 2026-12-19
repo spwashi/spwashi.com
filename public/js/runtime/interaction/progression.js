@@ -24,6 +24,7 @@ import { ensureInteractionProgressionStyles } from '../../kernel/deferred-styles
 
 import { INTERACTION_HYSTERESIS } from './hysteresis.js';
 import { createPhaseQueue } from './phase-queue.js';
+import { PHASE_ARC } from './arc-taxonomy.js';
 
 const PHASE_EVENT = 'spw:interaction-phase';
 const RAIL = INTERACTION_HYSTERESIS.rail;
@@ -111,8 +112,54 @@ export function initInteractionProgression(root = document) {
     writePhase(html, 'charge', { source: 'image-lens', lens: event.detail?.lens, force: true });
   };
 
+  // Rewards met while scrolling land when the scroll rests. A discovery or an
+  // arrival committed mid-flick wrote the root phase, its pulse and the
+  // freshness beat in separate frames: full-page passes the reader paid for
+  // while moving, for a cue they could not see. Taps, focus and keys stay live.
+  const SCROLL_REST_MS = 200;
+  let lastScrollAt = 0;
+  let restTimer = 0;
+  let deferredPhase = null;
+  window.addEventListener('scroll', () => { lastScrollAt = performance.now(); }, { signal, passive: true, capture: true });
+  // The peak (furthest non-resting phase) lands first so the reward shows; a
+  // later resting phase lands after its pulse so the page still ends at rest.
+  const landAtRest = () => {
+    if (performance.now() - lastScrollAt < SCROLL_REST_MS) {
+      restTimer = window.setTimeout(landAtRest, SCROLL_REST_MS);
+      return;
+    }
+    restTimer = 0;
+    const held = deferredPhase;
+    deferredPhase = null;
+    if (!held || signal.aborted) return;
+    const { peak, last } = held;
+    if (peak) writePhase(html, peak.phase, peak.detail);
+    if (last && (!peak || last.phase !== peak.phase)) {
+      if (!peak) writePhase(html, last.phase, last.detail);
+      else window.setTimeout(() => {
+        if (!signal.aborted && !deferredPhase) writePhase(html, last.phase, last.detail);
+      }, readMicrointeractionPulseMs(html.ownerDocument || document));
+    }
+  };
+  const writePassivePhase = (phase, detail) => {
+    if (!restTimer && performance.now() - lastScrollAt >= SCROLL_REST_MS) {
+      writePhase(html, phase, detail);
+      return;
+    }
+    const held = deferredPhase || { peak: null, last: null };
+    if (!PHASE_ARC.resting.includes(phase)) {
+      held.peak = held.peak && strongestPhase(held.peak.phase, phase) === held.peak.phase
+        ? held.peak
+        : { phase, detail };
+    }
+    held.last = { phase, detail };
+    deferredPhase = held;
+    if (!restTimer) restTimer = window.setTimeout(landAtRest, SCROLL_REST_MS);
+  };
+  signal.addEventListener('abort', () => { if (restTimer) window.clearTimeout(restTimer); }, { once: true });
+
   const onDiscovery = () => {
-    writePhase(html, 'discover', { source: 'image-discovery', force: true });
+    writePassivePhase('discover', { source: 'image-discovery', force: true });
   };
 
   const onImageSwipe = () => {
@@ -122,10 +169,10 @@ export function initInteractionProgression(root = document) {
   const onEcology = (event) => {
     const phase = event.detail?.phase;
     if (phase === 'settling' || phase === 'personalizing') {
-      writePhase(html, 'approach', { source: 'ecology', ecology: phase, force: true });
+      writePassivePhase('approach', { source: 'ecology', ecology: phase, force: true });
     }
     if (phase === 'settled') {
-      writePhase(html, 'settle', { source: 'ecology', ecology: phase, force: true });
+      writePassivePhase('settle', { source: 'ecology', ecology: phase, force: true });
     }
   };
 

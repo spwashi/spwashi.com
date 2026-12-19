@@ -133,6 +133,20 @@ export function createModuleLoader(config = {}) {
   let tokenFlushScheduled = false;
   let pendingSummaryRecord = null;
   let summaryFlushScheduled = false;
+  // The batch hold and the per-batch root writes coalesce the arrival cascade.
+  // After hydration, lazy mounts land while a reader scrolls: toggling the root
+  // restyled the whole page twice per arrival, eased five inherited root tokens
+  // back over 200ms (a full-page pass per frame), and wrote the module summary
+  // mid-flick. Past arrival, skip the hold and write once the scroll rests.
+  let rootHeld = false;
+  let restFlushTimer = 0;
+  let lastScrollAt = 0;
+  const SCROLL_REST_MS = 220;
+  const pastArrival = () => !['booting', 'interactive', ''].includes(html?.dataset?.spwPageState || '');
+  const noteScroll = () => { lastScrollAt = performance.now(); };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('scroll', noteScroll, { passive: true, capture: true });
+  }
   let activeResourceProbes = 0;
   const queuedResourceProbes = [];
   const { pendingUnmounts, unmountModuleRecord, unmountModuleById, unmountAllModules } = createModuleDisposal({
@@ -162,7 +176,8 @@ export function createModuleLoader(config = {}) {
 
   function beginMountBatch() {
     mountBatchDepth += 1;
-    if (mountBatchDepth === 1) {
+    if (mountBatchDepth === 1 && !pastArrival()) {
+      rootHeld = true;
       writeDatasetValue(html, 'spwRuntimeMountBatch', 'active');
     }
   }
@@ -171,14 +186,37 @@ export function createModuleLoader(config = {}) {
     if (mountBatchDepth <= 0) return;
     mountBatchDepth -= 1;
     if (mountBatchDepth === 0) {
+      if (!rootHeld) {
+        flushAtRest(ctx);
+        return;
+      }
+      rootHeld = false;
       writeDatasetValue(html, 'spwRuntimeMountBatch', null);
       flushRuntimeModuleSummary(ctx);
       flushRuntimeTokenUpdate(ctx);
     }
   }
 
+  function flushAtRest(ctx) {
+    if (!ctx || restFlushTimer) return;
+    const settle = () => {
+      if (performance.now() - lastScrollAt < SCROLL_REST_MS) {
+        restFlushTimer = window.setTimeout(settle, SCROLL_REST_MS);
+        return;
+      }
+      restFlushTimer = 0;
+      if (mountBatchDepth > 0) return;
+      flushRuntimeModuleSummary(ctx);
+      flushRuntimeTokenUpdate(ctx);
+    };
+    restFlushTimer = window.setTimeout(settle, SCROLL_REST_MS);
+  }
+
   function resetMountBatchState() {
     mountBatchDepth = 0;
+    rootHeld = false;
+    if (restFlushTimer) window.clearTimeout(restFlushTimer);
+    restFlushTimer = 0;
     tokenFlushScheduled = false;
     summaryFlushScheduled = false;
     pendingSummaryRecord = null;
@@ -195,6 +233,10 @@ export function createModuleLoader(config = {}) {
     if (!ctx) return;
     if (mountBatchDepth > 0) return;
     if (tokenFlushScheduled) return;
+    if (pastArrival()) {
+      flushAtRest(ctx);
+      return;
+    }
     tokenFlushScheduled = true;
     queueMicrotask(() => flushRuntimeTokenUpdate(ctx));
   }
@@ -212,6 +254,10 @@ export function createModuleLoader(config = {}) {
     pendingSummaryRecord = record;
     if (mountBatchDepth > 0) return;
     if (summaryFlushScheduled) return;
+    if (pastArrival()) {
+      flushAtRest(ctx);
+      return;
+    }
     summaryFlushScheduled = true;
     queueMicrotask(() => flushRuntimeModuleSummary(ctx));
   }
@@ -1333,6 +1379,7 @@ function refreshRuntime(ctx) {
       unsubscribeShift?.();
       delete ctx.runtimeTokensCleanup;
       resetMountBatchState();
+      if (typeof window !== 'undefined') window.removeEventListener('scroll', noteScroll, { capture: true });
       html?.style?.removeProperty('--spw-runtime-enhancement-intensity');
       html?.style?.removeProperty('--spw-runtime-feature-intensity');
       html?.style?.removeProperty('--spw-runtime-layer-count');

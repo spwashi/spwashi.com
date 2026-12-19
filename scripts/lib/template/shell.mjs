@@ -181,6 +181,23 @@ function renderPreconnectLinks(value = '') {
     .join('\n');
 }
 
+const SPECULATION_RULES = Object.freeze({
+  prefetch: [{
+    where: {
+      and: [
+        { href_matches: '/*' },
+        { not: { href_matches: '/public/*' } },
+        { not: { selector_matches: '[download], [target="_blank"], [rel~="nofollow"]' } },
+      ],
+    },
+    eagerness: 'moderate',
+  }],
+});
+
+function renderSpeculationRules() {
+  return `    <script type="speculationrules">${JSON.stringify(SPECULATION_RULES)}</script>`;
+}
+
 function renderModulePreloadLinks(value = '') {
   return splitList(value)
     .map((href) => `    <link href="${attrEscape(href)}" rel="modulepreload" />`)
@@ -352,6 +369,10 @@ export function renderSiteHead(vars) {
   const breadcrumbs = renderBreadcrumbJsonLd(vars);
   const analyticsScript = renderAnalyticsScript(vars);
   const includePrepaint = !isOff(firstValue(vars.prepaint, vars.head_prepaint));
+  // Page to page: fetch a same-site page's HTML when a reader leans toward its
+  // link (hover on a laptop, the start of a tap on a phone), so the next room
+  // opens from cache. Prefetch only, never prerender: no script runs early.
+  const includeSpeculation = !isOff(firstValue(vars.speculation, vars.head_speculation));
   const stylesheetMode = parseStylesheetMode(firstValue(vars.stylesheet_mode, vars.site_stylesheet_mode, 'full'));
   const stylesheetHref = firstValue(vars.stylesheet, vars.site_stylesheet, '/public/css/style.css');
   const siteScriptSrc = firstValue(vars.site_script_src, vars.site_runtime, '/public/js/site.js');
@@ -398,6 +419,7 @@ export function renderSiteHead(vars) {
     analyticsScript,
     includeSiteScript ? `    <script src="${attrEscape(siteScriptSrc)}" type="module"></script>` : '',
     extraScripts,
+    includeSpeculation ? renderSpeculationRules() : '',
     '',
     `    <link href="${attrEscape(canonical)}" rel="canonical" />`,
     alternateLocaleLinks,
