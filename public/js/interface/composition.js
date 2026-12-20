@@ -82,6 +82,7 @@ import {
   syncOperatorResonance,
 } from './cauldron/resonance.js';
 import { canUndo, clearUndoStack, popUndoSnapshot, pushUndoSnapshot } from './cauldron/undo.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 let initialized = false;
 let cleanupHandle = null;
@@ -485,7 +486,7 @@ function handleIngredientInspect(e) {
         first.addEventListener('blur', () => first.removeAttribute('tabindex'), { once: true });
       }
       first.focus({ preventScroll: true });
-      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      landOn(first, { block: 'center' });
       first.classList.add('is-cauldron-jump-target', 'cauldron-highlight');
       const cat = ingEl.querySelector('[data-spw-wonder]')?.getAttribute('data-spw-wonder') ||
                   ingEl.querySelector('[data-spw-operator]')?.getAttribute('data-spw-operator');

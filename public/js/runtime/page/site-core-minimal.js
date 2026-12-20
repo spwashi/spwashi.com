@@ -3,6 +3,7 @@
  */
 
 import { FRAME_SELECTOR, writeDatasetValue } from '../../kernel/dom-contracts.js';
+import { holdLanding, landOn, releaseLanding } from '../../kernel/landing.js';
 import { readSustainedLens, writeSustainedLens } from '../../kernel/visit-intent.js';
 import { safeQuery, safeQueryAll } from '/public/js/kernel/browser-primitives.js';
 import {
@@ -408,51 +409,32 @@ function bindHashLandingState(ctx) {
   };
 }
 
-// A shared link lands on its piece and stays there while the page arrives.
-// Modules, images and chrome grow the page above the target for seconds after
-// the browser's fragment jump, and the layout tokens written with them keep
-// the browser's own scroll anchoring from holding the reader in place: a link
-// to the bundle composer woke up 4,000px short of it. Re-seat the target after
-// each growth until the reader moves on their own, the hash changes, or ten
-// seconds pass.
-const LANDING_HOLD_MS = 10000;
-const LANDING_RELEASE_EVENTS = Object.freeze(['wheel', 'touchstart', 'keydown', 'pointerdown', 'hashchange']);
+// A shared link lands on its piece and stays there while the page arrives,
+// and so does a link followed on the page: kernel/landing.js holds the
+// target through the growth that follows a jump, until the reader moves on
+// their own or ten seconds pass. A link to the bundle composer woke up
+// 4,000px short of it; a contents link to a long page's last frame, tens of
+// thousands.
+function readHashTarget() {
+  try {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    return id ? document.getElementById(id) : null;
+  } catch {
+    return null;
+  }
+}
 
 function keepHashLanding() {
-  let id = '';
-  try {
-    id = decodeURIComponent(window.location.hash.slice(1));
-  } catch {
-    return () => {};
-  }
-  const target = id ? document.getElementById(id) : null;
-  if (!target || typeof ResizeObserver !== 'function') return () => {};
-
-  let released = false;
-  const seat = () => {
-    if (released || !target.isConnected) return;
-    const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-    const offset = target.getBoundingClientRect().top - margin;
-    if (Math.abs(offset) > 2) window.scrollTo({ top: window.scrollY + offset, behavior: 'instant' });
-  };
-  // Resize callbacks run after layout, so reading the target here costs no
-  // extra pass; only growth (and its shrink) of the document wakes it.
-  const observer = new ResizeObserver(seat);
-  const release = () => {
-    if (released) return;
-    released = true;
-    observer.disconnect();
-    window.clearTimeout(cap);
-    for (const type of LANDING_RELEASE_EVENTS) window.removeEventListener(type, release, true);
-  };
-  for (const type of LANDING_RELEASE_EVENTS) window.addEventListener(type, release, { capture: true, passive: true });
-  const cap = window.setTimeout(release, LANDING_HOLD_MS);
-  observer.observe(document.documentElement);
-  return release;
+  const target = readHashTarget();
+  // The browser has already made this jump; hold from the first observation.
+  return target ? holdLanding(target, { seatOnStart: true }) : () => {};
 }
 
 function bindHashChangeRefresh(ctx) {
   const handler = () => {
+    const target = readHashTarget();
+    if (target) landOn(target);
+    else releaseLanding();
     activateHashTargetFrame(ctx);
   };
 

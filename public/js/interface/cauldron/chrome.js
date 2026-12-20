@@ -4,6 +4,7 @@ import { readViewportBox } from '/public/js/kernel/viewport.js';
 import { applyCauldronState, computeCauldronPhase } from '/public/js/semantic/cauldron/contract.js';
 import { getCauldron } from '/public/js/semantic/cauldron/storage.js';
 import { composeLiveExpression } from '/public/js/interface/cauldron/live-expression.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const CHIP_SELECTOR = '.spw-cauldron-chip';
 const PANEL_QUERY = '.site-footer__cauldron, [data-spw-cauldron]';
@@ -63,7 +64,7 @@ export function openCauldronDialog(trigger = document.activeElement) {
     host.closest('details')?.setAttribute('open', '');
     host.dataset.spwCauldronPanel = 'open';
     syncPanelToggleLabels(host);
-    host.scrollIntoView({ block: 'center' });
+    landOn(host, { block: 'center' });
     return;
   }
   if (dialog.open) return;

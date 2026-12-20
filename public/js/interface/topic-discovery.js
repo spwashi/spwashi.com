@@ -26,6 +26,7 @@ import { bus } from '/public/js/kernel/bus.js';
 import { GESTURE_MEASURE } from '/public/js/kernel/gesture-measure.js';
 import { annotateFloatingChromeElement } from '/public/js/kernel/dom-contracts.js';
 import { readViewportBox, resolvePopoverPosition } from '/public/js/kernel/viewport.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const TOPIC_SELECTOR = '.spw-topic, [data-spw-topic]';
 const BADGE_SELECTOR = '.spec-pill, .spw-chip';
@@ -141,7 +142,7 @@ function navigateToIndex(idx) {
     const rect = target.getBoundingClientRect();
     const inView = rect.top > headerH && rect.bottom < readViewportBox().innerHeight;
     if (!inView) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        landOn(target, { block: 'center' });
     }
 
     bus.emit('topic:navigated', {
@@ -244,7 +245,7 @@ function showPopover(el) {
             e.preventDefault();
             const id = link.getAttribute('href')?.slice(1);
             if (id) {
-                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                landOn(document.getElementById(id));
             }
             dismissPopover();
         });

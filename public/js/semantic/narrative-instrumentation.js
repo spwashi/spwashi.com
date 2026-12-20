@@ -10,6 +10,7 @@
 import { bus } from '/public/js/kernel/bus.js';
 import { ensureNarrativeStyles } from '/public/js/kernel/deferred-styles.js';
 import { annotateFloatingChromeElement } from '/public/js/kernel/dom-contracts.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const NARRATIVE_PROSE_SELECTOR = [
   'main p',
@@ -528,7 +529,7 @@ function wireSentenceJumpButtons(drawer, occurrences) {
 }
 
 function scrollNarrativeOccurrenceIntoView(element) {
-  element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  landOn(element, { block: 'center' });
   element.classList.add('prose-pulse-highlight');
   window.setTimeout(() => {
     element.classList.remove('prose-pulse-highlight');

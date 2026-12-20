@@ -1,5 +1,6 @@
 import { readJson, removeJson, writeJson } from '/public/js/kernel/storage-utils.js';
 import { readViewportBox } from '/public/js/kernel/viewport.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const LOCAL_NOTE_KEY = 'spwashi:local-notes:v1';
 const LOCAL_NOTE_LIMIT = 32;
@@ -334,7 +335,7 @@ export const initSpwLocalNotes = () => {
                 if (note?.anchor && (!note.route || note.route === window.location.pathname)) {
                     const target = document.getElementById(note.anchor.slice(1));
                     if (target instanceof HTMLElement) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        landOn(target);
                         setStatus(`Revisiting ${note.anchor}.`, 'info');
                     }
                 }

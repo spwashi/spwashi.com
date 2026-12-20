@@ -1,7 +1,6 @@
 import { bus } from '/public/js/kernel/bus.js';
 import {
   annotateFloatingChromeElement,
-  prefersReducedMotion,
   writeDatasetValue,
 } from '/public/js/kernel/dom-contracts.js';
 import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
@@ -10,6 +9,7 @@ import {
   collapseText as normalizeText,
 } from '/public/js/kernel/text-normalization.js';
 import { expressionTone, readElementTone } from '/public/js/semantic/expression-tone.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const ANATOMY_SELECTOR = '[data-spw-anatomy]';
 const INTERACTIVE_SELECTOR = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex]';
@@ -449,11 +449,7 @@ function selectParallelTarget(groupKey = activeParallelGroup, nextIndex = 0, opt
   });
   setActiveAnatomy(target, 'active');
 
-  target.scrollIntoView({
-    block: 'center',
-    inline: 'nearest',
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-  });
+  landOn(target, { block: 'center' });
   target.focus?.({ preventScroll: true });
 
   bus.emit?.('page-anatomy:parallel', {

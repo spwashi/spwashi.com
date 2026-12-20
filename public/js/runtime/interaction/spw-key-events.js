@@ -21,6 +21,7 @@ import {
   formatWrapJobVariants,
 } from '/public/js/semantic/spw-compose.js';
 import { readMicrointeractionPulseMs } from '../physics/pulse-timing.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const SCENE_HOST_SELECTOR = [
   '[data-spw-scene-interpret]',
@@ -597,7 +598,7 @@ function traverseFrames(direction = 1) {
 function focusFrame(frame) {
   if (!(frame instanceof HTMLElement)) return;
   writeInteractionContext('browsing', frame);
-  frame.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  landOn(frame);
   const focusTarget = frame.querySelector('a.frame-sigil, h1, h2, [data-spw-operator]') || frame;
   if (focusTarget instanceof HTMLElement) {
     if (!focusTarget.hasAttribute('tabindex') && focusTarget.tagName !== 'A' && focusTarget.tagName !== 'BUTTON') {

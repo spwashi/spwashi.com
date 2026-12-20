@@ -67,7 +67,6 @@ import {
   SUBVOCAL_REHEARSAL_ATTR,
   WONDER_ENTRY_ATTR,
   clearAttributes,
-  getScrollBehavior,
   logger,
   readCadenceAnnotation,
   resolveAttentionDocument,
@@ -78,6 +77,7 @@ import {
 import { applyAttentionCapturePins } from './capture-pins.js';
 import { PHASE_EVENT, readInteractionStory } from '/public/js/runtime/interaction/story.js';
 import { applyRailCrumb, crumbLabel, crumbPlace, isRailCrumb, mountCrumbExpression, readLensChoices, readRailCrumb, readRouteChoices, syncCrumbExpression, syncRailCrumbExpanded } from './rail-crumb.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 let lastSectionLogKey = '';
 let lastSectionIndex = 0;
@@ -1193,11 +1193,7 @@ function travelSectionHandleToIndex({
     syncSectionHandlePhase(shell, handle, 'settled');
     updateActiveState(`${source}-settled`);
   }, HANDLE_TRAVEL_SETTLE_MS);
-  target.scrollIntoView({
-    behavior: getScrollBehavior(),
-    block: scrollBlock,
-    inline: 'nearest',
-  });
+  landOn(target, { block: scrollBlock });
 
   // Announce explicit control travel only; passive scroll stays quiet.
   if (EXPLICIT_SECTION_TRAVEL_SOURCES.has(source)) {

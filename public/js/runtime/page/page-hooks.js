@@ -2,6 +2,7 @@ import {
   writeDatasetValue,
   writeDatasetValueIfMissing,
 } from '/public/js/kernel/dom-contracts.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 /**
  * Page hooks are named anchors in the page shell: places a reader, console,
@@ -145,11 +146,7 @@ export function focusPageHook(target, options = {}) {
   setPageHookState(element, PAGE_HOOK_STATES.FOCUSED);
 
   if (options.scroll !== false && typeof element.scrollIntoView === 'function') {
-    element.scrollIntoView({
-      behavior: options.behavior || 'smooth',
-      block: options.block || 'center',
-      inline: 'nearest',
-    });
+    landOn(element, { block: options.block || 'center', behavior: options.behavior });
   }
 
   return element;

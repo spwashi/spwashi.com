@@ -8,6 +8,7 @@ import {
 } from '/public/js/kernel/site-settings.js';
 import { registerDomSyncTask } from '/public/js/runtime/orchestration/dom-sync-hub.js';
 import { TUNING_SURFACES_EVENT } from '/public/js/runtime/shell/tuning-contract.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const EVENT_NAME = TUNING_SURFACES_EVENT;
 
@@ -284,7 +285,7 @@ export function scrollToNearestTuningSurface() {
     return distance < best.distance ? { node, distance } : best;
   }, null)?.node || surfaces[0];
 
-  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  landOn(target, { block: 'center' });
   target.dataset.spwTuningPulse = 'true';
   window.setTimeout(() => {
     delete target.dataset.spwTuningPulse;

@@ -15,7 +15,7 @@
 import { getActiveRecentPathMemory } from '/public/js/semantic/accent-palette.js';
 import { bus } from '/public/js/kernel/bus.js';
 import { escapeAttr as escapeAttribute, escapeHtml } from '/public/js/kernel/dom-render.js';
-import { prefersReducedMotion, writeDatasetValues } from '/public/js/kernel/dom-contracts.js';
+import { writeDatasetValues } from '/public/js/kernel/dom-contracts.js';
 import {
   normalizeRouteHref,
   parseRouteList,
@@ -28,6 +28,7 @@ import {
 } from '/public/js/runtime/regions/region-menu.js';
 import { isReadingQuietChrome } from '/public/js/runtime/orchestration/policy.js';
 import { collapseText as stripWhitespace } from '/public/js/kernel/text-normalization.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 /* ── Constants ──────────────────────────────────────────────────────────── */
 
@@ -202,10 +203,7 @@ export function navigateSpellPathTarget(sectionId, { source = 'breadcrumb' } = {
   if (!(section instanceof HTMLElement)) return false;
 
   syncSpellPathHash(section.id);
-  section.scrollIntoView({
-    block: 'start',
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-  });
+  landOn(section);
 
   if (!section.hasAttribute('tabindex')) {
     section.setAttribute('tabindex', '-1');

@@ -14,6 +14,7 @@ import {
 } from '/public/js/kernel/shared.js';
 import { getSiteSettings } from '/public/js/kernel/site-settings.js';
 import { collapseText as normalizeText } from '/public/js/kernel/text-normalization.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const NAV_ROUTE_SELECTOR = [
     'main .frame-operators a[href]',
@@ -36,7 +37,7 @@ const focusFrame = (frame) => {
         frame.addEventListener('blur', () => frame.removeAttribute('tabindex'), { once: true });
     }
     frame.focus({ preventScroll: true });
-    frame.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    landOn(frame);
 };
 
 const isNavigatorHidden = () => getSiteSettings().navigatorDisplay === 'hidden';

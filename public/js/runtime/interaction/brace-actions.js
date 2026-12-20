@@ -2,6 +2,7 @@ import { emitSpwAction } from '/public/js/kernel/shared.js';
 import { bus } from '/public/js/kernel/bus.js';
 import { requestLensMode } from '/public/js/runtime/page/lens-modes.js';
 import { FRAME_SELECTOR } from '/public/js/kernel/dom-contracts.js';
+import { landOn } from '/public/js/kernel/landing.js';
 
 const TARGET_SELECTOR = [
     '.spw-frame[data-spw-form="brace"], [data-spw-kind="frame"][data-spw-form="brace"]',
@@ -85,7 +86,7 @@ function projectToNextFrame(target) {
     }
     if (!next) return false;
 
-    next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    landOn(next);
     activateFrame(next, 'brace-projection');
     return true;
 }

@@ -46,6 +46,7 @@ import { detectOperatorFromElement, extractOperatorPrefix, getOperatorGeometry }
 import { OPERATOR_INFO } from '../experiential/operator-info.js';
 import { scanSpwExpression } from '/public/js/semantic/spw-expression-geometry.js';
 import { readElementTone } from '/public/js/semantic/expression-tone.js';
+import { landOn } from '../../kernel/landing.js';
 
 const TARGET_SELECTOR = [
   '.spw-delimiter',
@@ -1039,8 +1040,7 @@ function moveMatch(direction) {
     writeDatasetValue(node, 'spwInspectSemanticMatch', node === next ? null : 'true');
   });
 
-  const scrollBehavior = isCompactRegionViewport() ? 'auto' : 'smooth';
-  next.scrollIntoView({ block: 'center', inline: 'nearest', behavior: scrollBehavior });
+  landOn(next, { block: 'center', behavior: isCompactRegionViewport() ? 'instant' : undefined });
   if (!next.hasAttribute('tabindex')) {
     next.setAttribute('tabindex', '-1');
   }
