@@ -155,9 +155,13 @@
       margin-block-start: 0;
     }
 
+    /* The composer follows the two offerings on a row of its own. Left
+       unplaced it took one of the twelve tracks: a 78px column, its copy
+       wrapped a few letters to a line, the page 85,000px tall. */
     & [data-spw-cluster="orientation-overview"] > #services-frame,
     & [data-spw-cluster="commercial-terms"] > #render-queue,
-    & [data-spw-cluster="public-proof-entry"] > #learning-demos {
+    & [data-spw-cluster="public-proof-entry"] > #learning-demos,
+    & [data-spw-cluster="service-offerings"] > #compose-a-bundle {
       grid-column: 1 / -1;
     }
 
