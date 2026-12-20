@@ -10,6 +10,7 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
+import { NATIVE_CONTROL_SELECTOR } from '/public/js/kernel/dom-contracts.js';
 import { readJson, writeJson, STORAGE_KEYS } from '/public/js/kernel/storage-utils.js';
 import {
     readVisitedMap,
@@ -818,6 +819,10 @@ function registerHoldGesture(host) {
 
     const start = (event) => {
         if (event.target.closest('.spw-image-helper-strip')) return;
+        // A press on a control inside the figure (a caption link, a live
+        // mark) is that control's, as its Enter and Space already are.
+        const control = event.target.closest(NATIVE_CONTROL_SELECTOR);
+        if (control && control !== host && host.contains(control)) return;
         if (event.button !== undefined && event.button !== 0) return;
         if (event.isPrimary === false) return;
 
@@ -914,7 +919,11 @@ function registerHoldGesture(host) {
         queuePointerState(host);
         syncInteractionState(host);
     });
-    host.addEventListener('focusout', () => {
+    host.addEventListener('focusout', (event) => {
+        // Focus passing between the figure and a control inside it has not
+        // left the figure: a press on the figure after its live mark used to
+        // disarm the hold it had just armed.
+        if (event.relatedTarget instanceof Node && host.contains(event.relatedTarget)) return;
         finish({ emitReleased: true });
         clearPrimedState(host);
         resetPointerState(host);
