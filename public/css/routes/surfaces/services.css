@@ -290,6 +290,8 @@
       }
 
       & .spec-pill {
+        justify-content: center;
+        text-align: center;
         min-inline-size: 0;
         max-inline-size: 100%;
         min-height: 1.72rem;

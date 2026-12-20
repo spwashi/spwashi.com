@@ -1683,8 +1683,13 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
 .operator-detail-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: stretch;
   gap: var(--space-s, 0.6rem);
   margin-block: var(--space-s, 0.6rem);
+}
+
+.operator-detail-grid > .spw-panel {
+  align-content: start;
 }
 
 .operator-detail-grid > .spw-panel > h3 {

@@ -410,6 +410,7 @@ body[data-spw-surface="about"] {
 [data-spw-surface="about"] .about-years {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: stretch;
   gap: 0.55rem;
   margin-block: 1rem 1.15rem;
   padding: 0;
@@ -422,6 +423,7 @@ body[data-spw-surface="about"] {
   --material-line: color-mix(in srgb, var(--about-line-accent) 58%, var(--about-line));
   --material-prime-color: var(--about-accent);
   display: grid;
+  align-content: start;
   gap: 0.48rem;
   min-inline-size: 0;
   min-block-size: 0;
@@ -528,6 +530,7 @@ body[data-spw-surface="about"] {
 [data-spw-surface="about"] .about-story-map {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  align-items: stretch;
   gap: 0.65rem;
   margin-block: 1.15rem 1.25rem;
 }

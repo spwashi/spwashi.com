@@ -341,6 +341,7 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
 
 :where(body[data-spw-surface="home"] #returner-drift .returner-grid) {
   gap: clamp(0.78rem, 1.4vw, 1rem);
+  align-items: stretch;
   --spw-grid-min-base: 17rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--spw-grid-min-base, 17rem)), 1fr));
 }
@@ -366,6 +367,7 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
 
 :where(body[data-spw-surface="home"] #town-library-gateway .frame-grid--dense) {
   margin-block-start: 0.15rem;
+  align-items: stretch;
   --spw-grid-min-base: 17rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--spw-grid-min-base, 17rem)), 1fr));
 }
@@ -393,13 +395,14 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
 :where(body[data-spw-surface="home"] [data-spw-feature="reading-seats"]) {
   display: grid;
   gap: var(--home-gap-md);
-  align-items: start;
+  align-items: stretch;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
 
 :where(body[data-spw-surface="home"] [data-spw-feature="reading-seats"] > :is(.spw-panel, .frame-panel)) {
   display: grid;
   grid-template-columns: minmax(0, 100%);
+  align-content: start;
   gap: var(--home-gap-md);
   min-width: 0;
   padding: 1rem;
@@ -687,11 +690,16 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
 }
 
 @media (max-width: 48rem) {
+  :where(body[data-spw-surface="home"]) {
+    --home-mobile-pad: clamp(0.75rem, 3vw, 0.95rem);
+  }
+
   /* Every top-level section on the home route packs to the same inline pad
      below the fold. The route's structure names them: each is a frame inside
      one of main's clusters. A roster of ids once did this and missed four. */
   :where(main.home-atlas-flow > [data-spw-cluster] > .spw-frame) {
-    padding: 0.9rem;
+    padding-block: 0.9rem;
+    padding-inline: var(--home-mobile-pad);
     border-radius: var(--home-radius-sm);
   }
 
