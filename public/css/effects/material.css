@@ -157,6 +157,33 @@
       0 4px 20px -2px color-mix(in oklab, var(--material-prime-color) calc(14% * var(--spw-regional-lighting-bias, 1)), transparent);
   }
 
+  /* Lens reach, written by runtime/page/lens-reach.js for a seat a reader or a
+     link chose. It is drawn here because this block's own shadow and outline
+     outrank the systems layer, where the ring and the contours sat unseen.
+       card    an edge and a ring in the seat's color
+       frame   declared solid, parsed dashed, both double */
+  &[data-spw-lens-reach~="profile"]:not(section.spw-frame, [data-spw-copy-lens]) {
+    box-shadow:
+      inset 3px 0 0 color-mix(in srgb, var(--spw-active-lens-color, var(--material-prime-color)) 72%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--spw-active-lens-color, var(--material-prime-color)) 38%, transparent),
+      var(--material-local-shadow);
+  }
+
+  &:is(section.spw-frame)[data-spw-lens-reach]:not([data-spw-lens-reach="profile"], :target) {
+    outline: 2px solid color-mix(in srgb, var(--spw-active-lens-color, var(--material-prime-color)) 56%, transparent);
+    outline-offset: -2px;
+  }
+
+  &:is(section.spw-frame)[data-spw-lens-reach~="parsed"]:not(:target) {
+    outline-style: dashed;
+  }
+
+  &:is(section.spw-frame)[data-spw-lens-reach~="declared"][data-spw-lens-reach~="parsed"]:not(:target) {
+    outline-width: 4px;
+    outline-style: double;
+    outline-offset: -4px;
+  }
+
   &[data-spw-attention="dimmed"] {
     --material-depth-opacity: var(--material-depth-opacity-1);
     opacity: 0.5;

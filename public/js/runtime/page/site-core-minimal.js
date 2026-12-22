@@ -144,6 +144,7 @@ function bindModeGroups(ctx) {
       if (!group || !mode) return;
       const activeSource = document.documentElement.dataset.spwActiveLensSource || 'initial';
       const isEngagedSeat = button.getAttribute('aria-pressed') === 'true'
+        && document.documentElement.dataset.spwActiveLensGroup === group
         && document.documentElement.dataset.spwActiveLensMode === mode
         && activeSource !== 'initial';
       if (isEngagedSeat && !button.classList?.contains?.('is-carry-landed')) {

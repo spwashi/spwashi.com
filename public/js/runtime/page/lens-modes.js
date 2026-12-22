@@ -13,6 +13,7 @@ import {
   applyProfileLensField,
   describeLensReachSummary,
   pageTakesLensReach,
+  chosenProfile,
   readActiveProfile,
 } from './lens-reach.js';
 
@@ -294,7 +295,7 @@ export function resolveSustainedLensChoice(grouped, doc = globalThis.document) {
     }
   }
 
-  const profile = readActiveProfile(doc, { sustained });
+  const profile = chosenProfile(readActiveProfile(doc, { sustained }));
   if (!profile.isCustom) return null;
 
   let best = null;

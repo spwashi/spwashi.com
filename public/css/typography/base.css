@@ -280,6 +280,11 @@
 }
 
 /* Give adjacent prose paragraphs a little more air than other flow children. */
+/* A grid of cards ends flush; the prose after it needs its own breath. */
+:where(.prose > .frame-grid + :is(p, details)) {
+  margin-block-start: var(--space-md, 1rem);
+}
+
 :where(.prose > p + p, article > p + p, .frame-copy > p + p) {
   margin-block-start: calc(var(--flow-space, 1rem) * 1.15);
 }

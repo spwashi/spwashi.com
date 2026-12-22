@@ -808,7 +808,12 @@ export function matchesActiveProfile(candidate = '', profile = {}) {
     reasons.push('operator');
   }
 
-  const exprText = String(item.expression || '').trim();
+  // A declared pass is the author's answer for a lens. Reading the expression
+  // for a second opinion lit nearly every card on a page whose cards share a
+  // subject (`studio[...]` under the Studio lens), so it only speaks when the
+  // card declares nothing, or when no lens is asking.
+  const passAnswered = Boolean(terms.activeLens) && lensPass.length > 0;
+  const exprText = passAnswered ? '' : String(item.expression || '').trim();
   if (exprText) {
     const tokens = collectShapeTokens(shapeFromExpression(exprText));
     for (const tok of tokens.primary) {

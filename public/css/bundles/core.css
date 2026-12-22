@@ -12613,6 +12613,11 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 }
 
 /* Give adjacent prose paragraphs a little more air than other flow children. */
+/* A grid of cards ends flush; the prose after it needs its own breath. */
+:where(.prose > .frame-grid + :is(p, details)) {
+  margin-block-start: var(--space-md, 1rem);
+}
+
 :where(.prose > p + p, article > p + p, .frame-copy > p + p) {
   margin-block-start: calc(var(--flow-space, 1rem) * 1.15);
 }
@@ -38700,108 +38705,117 @@ html[data-spw-interactive-medium-ready="true"] {
     0 0 14px color-mix(in srgb, var(--spw-variant-accent, var(--active-op-color)) 12%, transparent);
 }
 
-/* Cross-route active lens color: derived without extra root DOM writes from
-   either the active seat's canonical operator or sustained mode token. */
-:where(
-  html[data-spw-active-lens-mode="reading"],
-  html[data-spw-active-lens-mode="surface"],
-  html[data-spw-active-lens-mode="read"]
-) {
+/* The color of the seat in force, by the operator its button declares. A table
+   of modes: asking the root which seat is pressed gives the wrong answer on a
+   page with several switches, where one seat is pressed in each. A mode that
+   is not listed, and every action seat, falls back to --active-op-color. */
+:where(html:is(
+  [data-spw-active-lens-mode="reading"],
+  [data-spw-active-lens-mode="read"],
+  [data-spw-active-lens-mode="art"],
+  [data-spw-active-lens-mode="bridges"],
+  [data-spw-active-lens-mode="cook"],
+  [data-spw-active-lens-mode="markdown"],
+  [data-spw-active-lens-mode="operators"],
+  [data-spw-active-lens-mode="orientation"],
+  [data-spw-active-lens-mode="prep"],
+  [data-spw-active-lens-mode="quiet"],
+  [data-spw-active-lens-mode="source"],
+  [data-spw-active-lens-mode="tactile"],
+  [data-spw-active-lens-mode="time"],
+  [data-spw-active-lens-mode="visitor"]
+)) {
   --spw-active-lens-color: var(--op-ground-color, var(--op-baseline-color, #594d3f));
 }
 
-:where(
-  html[data-spw-active-lens-mode="systems"],
-  html[data-spw-active-lens-mode="syntax"],
-  html[data-spw-active-lens-mode="workbench"],
-  html[data-spw-active-lens-mode="kernel"],
-  html[data-spw-active-lens-mode="operators"]
-) {
+:where(html:is(
+  [data-spw-active-lens-mode="systems"],
+  [data-spw-active-lens-mode="system"],
+  [data-spw-active-lens-mode="syntax"],
+  [data-spw-active-lens-mode="kernel"],
+  [data-spw-active-lens-mode="api"],
+  [data-spw-active-lens-mode="design"],
+  [data-spw-active-lens-mode="fragments"],
+  [data-spw-active-lens-mode="library"],
+  [data-spw-active-lens-mode="principles"],
+  [data-spw-active-lens-mode="recipes"],
+  [data-spw-active-lens-mode="space"],
+  [data-spw-active-lens-mode="spw"],
+  [data-spw-active-lens-mode="theory"],
+  [data-spw-active-lens-mode="release"]
+)) {
   --spw-active-lens-color: var(--op-integration-color, var(--op-object-color, #a67c00));
 }
 
-:where(
-  html[data-spw-active-lens-mode="play"],
-  html[data-spw-active-lens-mode="table"],
-  html[data-spw-active-lens-mode="lattice"]
-) {
+:where(html:is(
+  [data-spw-active-lens-mode="play"],
+  [data-spw-active-lens-mode="lattice"],
+  [data-spw-active-lens-mode="community"],
+  [data-spw-active-lens-mode="garden"],
+  [data-spw-active-lens-mode="reductions"],
+  [data-spw-active-lens-mode="svg"],
+  [data-spw-active-lens-mode="workbench"]
+)) {
   --spw-active-lens-color: var(--op-potential-color, var(--op-ref-color, #1d57a3));
 }
 
-:where(
-  html[data-spw-active-lens-mode="studio"],
-  html[data-spw-active-lens-mode="artifacts"],
-  html[data-spw-active-lens-mode="making"],
-  html[data-spw-active-lens-mode="cook"]
-) {
+:where(html:is(
+  [data-spw-active-lens-mode="studio"],
+  [data-spw-active-lens-mode="hospitality"],
+  [data-spw-active-lens-mode="collaboration"],
+  [data-spw-active-lens-mode="join"],
+  [data-spw-active-lens-mode="table"],
+  [data-spw-active-lens-mode="text-editing"],
+  [data-spw-active-lens-mode="world"]
+)) {
   --spw-active-lens-color: var(--op-perspective-color, var(--op-action-color, #005959));
 }
 
-:where(
-  html[data-spw-active-lens-mode="inspect"],
-  html[data-spw-active-lens-mode="theory"],
-  html[data-spw-active-lens-mode="principles"]
-) {
+:where(html:is(
+  [data-spw-active-lens-mode="inspect"],
+  [data-spw-active-lens-mode="cite"],
+  [data-spw-active-lens-mode="bubble"]
+)) {
   --spw-active-lens-color: var(--op-wonder-color, var(--op-probe-color, #4a2180));
 }
 
-:where(
-  html[data-spw-active-lens-mode="reuse"],
-  html[data-spw-active-lens-mode="website"],
-  html[data-spw-active-lens-mode="current"]
-) {
-  --spw-active-lens-color: var(--op-action-color, #005959);
-}
-
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="ground"], [data-spw-operator="baseline"], [data-spw-operator="intrinsic"]))) {
-  --spw-active-lens-color: var(--op-ground-color, var(--op-baseline-color, #594d3f));
-}
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"]))) {
-  --spw-active-lens-color: var(--op-integration-color, var(--op-object-color, #a67c00));
-}
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="potential"], [data-spw-operator="ref"]))) {
-  --spw-active-lens-color: var(--op-potential-color, var(--op-ref-color, #1d57a3));
-}
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="perspective"], [data-spw-operator="situate"]))) {
-  --spw-active-lens-color: var(--op-perspective-color, var(--op-action-color, #005959));
-}
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="wonder"], [data-spw-operator="probe"]))) {
-  --spw-active-lens-color: var(--op-wonder-color, var(--op-probe-color, #4a2180));
-}
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"]))) {
-  --spw-active-lens-color: var(--op-action-color, #005959);
-}
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="mode"], [data-spw-operator="select"]))) {
+:where(html:is(
+  [data-spw-active-lens-mode="current"],
+  [data-spw-active-lens-mode="dimension"],
+  [data-spw-active-lens-mode="learning"],
+  [data-spw-active-lens-mode="making"],
+  [data-spw-active-lens-mode="resonance"],
+  [data-spw-active-lens-mode="structure"]
+)) {
   --spw-active-lens-color: var(--op-mode-color, var(--op-probe-color, #4a2180));
 }
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"]))) {
+
+:where(html:is(
+  [data-spw-active-lens-mode="surface"],
+  [data-spw-active-lens-mode="pipelines"]
+)) {
   --spw-active-lens-color: var(--op-concept-edge-color, var(--op-surface-color, #178282));
 }
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="frame"], [data-spw-operator="address"]))) {
-  --spw-active-lens-color: var(--op-frame-color, #008080);
-}
-:where(html:has(main .mode-switch > .frame-sigil[aria-pressed="true"]:is([data-spw-operator="value"], [data-spw-operator="stream"]))) {
+
+:where(html:is(
+  [data-spw-active-lens-mode="memory"],
+  [data-spw-active-lens-mode="medium"],
+  [data-spw-active-lens-mode="pass"],
+  [data-spw-active-lens-mode="artifacts"]
+)) {
   --spw-active-lens-color: var(--op-value-color, var(--op-stream-color, #208259));
 }
 
-/* Cross-route frame contours: declared = solid, parsed = dashed, both = double.
-   Frames never recede; outlines cost zero layout geometry. */
-:where(main section.spw-frame[data-spw-lens-reach~="declared"]:not(:target)) {
-  outline: 2px solid color-mix(in srgb, var(--spw-active-lens-color, var(--active-op-color, #008080)) 56%, transparent);
-  outline-offset: -2px;
+:where(html:is(
+  [data-spw-active-lens-mode="camera"],
+  [data-spw-active-lens-mode="wide"]
+)) {
+  --spw-active-lens-color: var(--op-frame-color, #008080);
 }
 
-:where(main section.spw-frame[data-spw-lens-reach~="parsed"]:not([data-spw-lens-reach~="declared"]):not(:target)) {
-  outline: 2px dashed color-mix(in srgb, var(--spw-active-lens-color, var(--active-op-color, #008080)) 56%, transparent);
-  outline-offset: -2px;
-}
-
-:where(main section.spw-frame[data-spw-lens-reach~="declared"][data-spw-lens-reach~="parsed"]:not(:target)) {
-  outline: 4px double color-mix(in srgb, var(--spw-active-lens-color, var(--active-op-color, #008080)) 66%, transparent);
-  outline-offset: -4px;
-}
-
-/* Cross-route lens reach + progressive filter mode */
+/* Cross-route lens reach + progressive filter mode. Material carriers (frames,
+   panels, cards) draw theirs in effects/material.css, which outranks this
+   layer; this ring reaches the cards that are not carriers. */
 :where(main [data-spw-lens-reach~="profile"]:not([data-spw-copy-lens]):not(section.spw-frame)) {
   box-shadow:
     inset 3px 0 0 color-mix(in srgb, var(--spw-active-lens-color, var(--active-op-color, #008080)) 62%, transparent),
@@ -46365,6 +46379,33 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
     --material-local-shadow: var(--material-shadow-lift);
     --interaction-glow: 0 0 0 1px color-mix(in oklab, var(--material-prime-color) 16%, transparent),
       0 4px 20px -2px color-mix(in oklab, var(--material-prime-color) calc(14% * var(--spw-regional-lighting-bias, 1)), transparent);
+  }
+
+  /* Lens reach, written by runtime/page/lens-reach.js for a seat a reader or a
+     link chose. It is drawn here because this block's own shadow and outline
+     outrank the systems layer, where the ring and the contours sat unseen.
+       card    an edge and a ring in the seat's color
+       frame   declared solid, parsed dashed, both double */
+  &[data-spw-lens-reach~="profile"]:not(section.spw-frame, [data-spw-copy-lens]) {
+    box-shadow:
+      inset 3px 0 0 color-mix(in srgb, var(--spw-active-lens-color, var(--material-prime-color)) 72%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--spw-active-lens-color, var(--material-prime-color)) 38%, transparent),
+      var(--material-local-shadow);
+  }
+
+  &:is(section.spw-frame)[data-spw-lens-reach]:not([data-spw-lens-reach="profile"], :target) {
+    outline: 2px solid color-mix(in srgb, var(--spw-active-lens-color, var(--material-prime-color)) 56%, transparent);
+    outline-offset: -2px;
+  }
+
+  &:is(section.spw-frame)[data-spw-lens-reach~="parsed"]:not(:target) {
+    outline-style: dashed;
+  }
+
+  &:is(section.spw-frame)[data-spw-lens-reach~="declared"][data-spw-lens-reach~="parsed"]:not(:target) {
+    outline-width: 4px;
+    outline-style: double;
+    outline-offset: -4px;
   }
 
   &[data-spw-attention="dimmed"] {

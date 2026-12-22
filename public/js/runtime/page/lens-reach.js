@@ -40,6 +40,19 @@ const DEFAULT_PROFILE_SETTINGS = Object.freeze({
   density: 'minimal',
 });
 
+/**
+ * The profile with untouched settings left blank, for scoring. A default is not
+ * a choice: the default posture is called `reading`, so counting it lit every
+ * card marked `reading` under whichever lens the reader had picked.
+ */
+export function chosenProfile(profile = {}) {
+  const chosen = { ...profile };
+  for (const [key, standing] of Object.entries(DEFAULT_PROFILE_SETTINGS)) {
+    if (chosen[key] === standing) chosen[key] = '';
+  }
+  return chosen;
+}
+
 export function readActiveProfile(
   doc = globalThis.document,
   { sustained = undefined, carried = undefined, source = '', mode = '', operator: givenOperator = '' } = {},
@@ -286,9 +299,10 @@ export function applyProfileLensField(
 
   // On initial arrival without an active lens choice, only non-default theme/color/posture
   // settings should mark `profile` cards — not the page's passive opening seat token.
+  const chosen = chosenProfile(profile);
   const reachProfile = (source === 'initial' && !profile.hasActiveLens)
-    ? { ...profile, lens: '', sustainedLens: '' }
-    : profile;
+    ? { ...chosen, lens: '', sustainedLens: '' }
+    : chosen;
 
   const baseTokens = new Map();
   if (hasReachTargets && effectiveMode && operator && (source !== 'initial' || profile.hasActiveLens)) {

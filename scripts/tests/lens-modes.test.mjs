@@ -16,6 +16,7 @@ import {
 } from '../../public/js/runtime/page/lens-modes.js';
 import {
   applyProfileLensField,
+  chosenProfile,
   classifyLensReach,
   describeLensReachSummary,
   readActiveProfile,
@@ -145,7 +146,6 @@ function makeFakeEl(tagName = 'div', attrs = {}) {
       dataset[camel] = val;
     }
   }
-  makeFakeEl.matchesPanelGrid = true;
   const el = {
     tagName: tagName.toUpperCase(),
     parentElement: null,
@@ -459,6 +459,40 @@ test('writeLensModeState updates active lens before scoring reach and supports r
     assert.equal(
       clearLensModeLocation({ pathname: '/now/', search: '?spw-lens=now-lens%3Astudio&q=1', hash: '#studies' }),
       '/now/?q=1#studies',
+    );
+  } finally {
+    globalThis.sessionStorage = prevSession;
+  }
+});
+
+test('an untouched setting is not a choice: only the picked lens lights a card', () => {
+  assert.equal(chosenProfile({ posture: 'reading', lens: 'studio' }).posture, '');
+  assert.equal(chosenProfile({ posture: 'making' }).posture, 'making');
+
+  const cards = {
+    studio: makeFakeEl('article', { class: 'spw-card', 'data-spw-lens-pass': 'studio' }),
+    reading: makeFakeEl('article', { class: 'spw-card', 'data-spw-lens-pass': 'reading' }),
+    // The declared pass answers, whatever the expression's subject is called.
+    named: makeFakeEl('article', {
+      class: 'spw-card',
+      'data-spw-lens-pass': 'play',
+      'data-spw-semantic-expression': 'studio[story]{character, folio}<explore>',
+    }),
+  };
+  const fakeDoc = {
+    documentElement: {
+      dataset: { spwExplorePosture: 'reading', spwActiveLensMode: 'studio', spwActiveLensSource: 'mode-switch' },
+    },
+    querySelector: () => null,
+    querySelectorAll: (sel) => (String(sel).includes('main .spw-card') ? Object.values(cards) : []),
+  };
+  const prevSession = globalThis.sessionStorage;
+  globalThis.sessionStorage = makeFakeStorage();
+  try {
+    applyProfileLensField(fakeDoc, { mode: 'studio', operator: 'perspective', source: 'mode-switch' });
+    assert.deepEqual(
+      Object.values(cards).map((card) => card.getAttribute('data-spw-lens-reach')),
+      ['profile', 'recede', 'recede'],
     );
   } finally {
     globalThis.sessionStorage = prevSession;
