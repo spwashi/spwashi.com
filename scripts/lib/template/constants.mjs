@@ -23,7 +23,7 @@ export const MAX_INCLUDE_DEPTH = 8;
 
 export const PUBLIC_NAV_ITEMS = Object.freeze([
   { href: '/', label: 'Home', token: '#>home', operator: 'frame', note: 'Start here and find a nearby route.' },
-  { href: '/about/', label: 'About', token: '.about', operator: 'state', note: 'How I work and what guides the site.' },
+  { href: '/about/', label: 'About', token: '.about', operator: 'ground', note: 'How I work and what guides the site.' },
   { href: '/topics/', label: 'Topics', token: '<topics>', operator: 'concept', note: 'Software, math, craft, design, and related notes.' },
   { href: '/play/', label: 'Play', token: '~play', operator: 'potential', note: 'RPG Wednesday, session logs, world notes, and play.' },
   { href: '/design/folios/', label: 'Art', token: '>folios', operator: 'concept-edge', note: 'Folios, images, and studio surfaces.' },

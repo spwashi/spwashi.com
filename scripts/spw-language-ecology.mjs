@@ -34,6 +34,16 @@ const KNOWN_OPERATOR_TYPES = new Set([
   'annotation', 'ground_handle', 'direction', 'pragma',
 ]);
 
+const SKIP_DIRS = new Set([
+  'node_modules',
+  '.git',
+  'dist',
+  'dist-vite',
+  '.references',
+  '.tmp',
+  '.claude',
+]);
+
 async function walkFiles(dir, predicate, acc = []) {
   let entries;
   try {
@@ -42,7 +52,7 @@ async function walkFiles(dir, predicate, acc = []) {
     return acc;
   }
   for (const entry of entries) {
-    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === 'dist' || entry.name === 'dist-vite' || entry.name === '.references') continue;
+    if (SKIP_DIRS.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (entry.name === '_workbench' && dir.endsWith('.spw')) continue;
@@ -90,7 +100,10 @@ async function inventoryHtml() {
 }
 
 async function inventorySpwLanguage() {
-  const files = await walkFiles(path.join(ROOT, '.spw'), (f, name) => name.endsWith('.spw'));
+  const allFiles = await walkFiles(path.join(ROOT, '.spw'), (f, name) => name.endsWith('.spw'));
+  const genPrefix = path.join(ROOT, '.spw', 'gen') + path.sep;
+  const files = allFiles.filter((f) => !f.startsWith(genPrefix));
+  const generatedSpwFiles = allFiles.length - files.length;
   let ownerClaims = 0;
   let probeRefs = 0;
   let claims = 0;
@@ -107,6 +120,7 @@ async function inventorySpwLanguage() {
 
   return {
     spwFiles: files.length,
+    generatedSpwFiles,
     pillars: pillars.length,
     ownerClaims,
     probeRefs,
@@ -148,8 +162,9 @@ function printReport(html, spw) {
     console.log(`  ${String(n).padStart(4)}  ${k}`);
   }
 
-  console.log('\n.spw language / claims (site, no workbench):');
+  console.log('\n.spw language / claims (authored, no workbench or .spw/gen):');
   console.log('  spw files     ', spw.spwFiles);
+  console.log('  .spw/gen      ', spw.generatedSpwFiles, '(excluded from claim counts)');
   console.log('  v04 pillars   ', spw.pillars);
   console.log('  owner_claim/# ', spw.ownerClaims);
   console.log('  probe_ref=    ', spw.probeRefs);
