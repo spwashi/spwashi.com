@@ -1,0 +1,155 @@
+# Zero-Dep Script Spawners for Interactive Dimensionality (2026-12-21) — prime
+#
+# Asked: research maintainability best practices, extend potential work for
+# other agents to pick up creatively, and evaluate scripts for spawning
+# compelling interactive dimensionality without adding runtime frameworks or
+# npm dependencies.
+
+#>spw_dimensional_spawners_2026_12
+#:prime #!scripts #!spawners #!maintainability #!agents #!dimensionality
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = scripts[spawn]{seed.compile.probe.wonder}<dimensionality>
+
+summary = #[
+  `This repo already has rich sensing and projection scripts (spw-routes, spw-dimensional-index, spw-precipitate, wonder, audit:spw-tree, compile-spw-cms), yet only three CMS seeds compile .spw straight into scripts-off interactive HTML.`,
+  `Industry maintainability and progressive-enhancement best practices converge directly on spwashi.com's zero-dep ethos: ADR-like lifecycle superseding, automated architecture fitness functions, graph-ready agent context, light-DOM-first custom elements (with DSD/ElementInternals only where justified), and build-time Spw-to-HTML compilation.`,
+  `Four small, composable spawner archetypes (S1–S4) turn existing .spw seeds into interactive dials, motif strips/cards, wonder-substrate sensors, and slice practice beds — each shipping scripts-off HTML, layered CSS hooks, lazy JS, fixtures, and a falsifiable wonder in one repeatable pattern.`,
+][reg=set]
+
+operation = "prime"
+fixity = "experimental"
+
+^"best_practices_research"{
+  adr_lifecycle = `Keep architectural decisions versioned beside code with explicit status (Proposed -> Accepted -> Superseded, never silent deletion). Here: #:operation + #:fixity + archive pointing to successor; owner-registry.spw enforces one owner per concept stem.`
+  fitness_functions = `Docs without executable checks drift fast under multi-agent editing. Here: audit:spw-tree --check, spw:integrity, check:runtime, check:css, check:agents, and wonder --contour act as zero-dep ArchUnit/dependency-cruiser equivalents.`
+  graph_ready_context = `Multi-agent retrieval improves when knowledge lives in indexed, typed nodes with closed vocabularies rather than sprawling prose essays. Here: indexes, canonical #:depth (6+2) and ~#lens (8) sets, ~#with edges, and probe_ref + falsification claims.`
+  light_dom_first_pe = `Native browser standards favor light DOM as source of truth so content, links, and forms function with JS off; JS upgrades interactions rather than blanking and re-rendering. Pair with Declarative Shadow DOM (<template shadowrootmode="open">) only when encapsulation earns it, and ElementInternals when custom elements join native forms.`
+  layered_css_zero_fouc = `Keep structure and intrinsic @container geometry in declared @layer sheets loaded upfront; defer atmosphere/ornament and never inject unlayered <style> tags from runtime JS (which outrank every @layer).`
+  hypermedia_compilation = `Compile declarative seeds to static HTML partials at build time (the HTML-over-the-wire ethos, statically cached) so pages carry rich structure and semantic receptors at zero client-framework cost.`
+}[reg=facet]
+
+^"existing_script_inventory"{
+  compile_html = `scripts/compile-spw-cms.mjs — parses .spw/cms/*.spw via spw-workbench-reader.js into static _partials/cms/*.html (currently only 3 seeds: home-issue, recipes-ledger, spw-experiments).`
+  project_routes = `scripts/spw-routes.mjs — projects HTML routes into .spw/gen/routes/*.spw with --diff (ground, edge, own).`
+  index_axes = `scripts/spw-dimensional-index.mjs — builds .spw/dimensions.spw by operation x fixity x layer x freshness.`
+  precipitate = `scripts/spw-precipitate.mjs — lifts probe outputs (wonders, routes, expressions, corpus) into delta-tracking .spw caches.`
+  wonder_loop = `scripts/wonder.mjs — harvests ?["..."]{...}, tracks lifecycle (open/probed/answered/retired), runs safe read-only probes (--run), and maps unresolved $%[...] demands (wonder:measures).`
+  asset_primitives = `scripts/slice-render-primitives.mjs — turns one render into wash/edge/icon/nucleus crops via ImageMagick with zero npm deps.`
+  catalog_and_atlas = `scripts/generate-design-catalog.mjs and scripts/generate-runtime-atlas.mjs — index components, runtime contracts, and bus/CSS edges.`
+  template_migration = `scripts/migrate-route-to-template.mjs — moves legacy route heads onto <spw-page> + <spw-site-head|header|footer>.`
+  maintainability_gates = `scripts/audit-spw-tree.mjs, scripts/check-agent-contracts.mjs, scripts/check-runtime-bindings.mjs, scripts/css-contracts.mts.`
+  gap = `Strong observation, weak spawning: the tree measures itself thoroughly, but spawning a new interactive dial, motif strip, sensor, or practice bed still requires hand-wiring HTML, layered CSS, catalog entry, fixture, and wonder across five directories.`
+}[reg=facet]
+
+^"spawner_archetypes"{
+  ~#rule: "Every spawner is zero-dep, --dry-run by default (or --check in CI), emits scripts-off light-DOM HTML + layered CSS hooks + optional lazy JS, never mints a new data-spw-* family, and never touches dirty routes outside its target."
+  S1_expression_dial = .{
+    input = `One Spw line + slot choice table (or ROUTE_REGISTRY subset).`
+    emits = `Authored <spw-expression> with plain fallback <a> links in light DOM, data-spw-semantic-expression, typed component fixture entry, and matching wonder checking scripts-off reachability.`
+    utility = `Replaces repetitive prose route lists and static nav rows with one tactile, swipe/arrow/scrub instrument readable even with JS disabled.`
+    synergy = `Advances P4 in @crmp_prime and N1/N2 in component-region-personality.`
+  }[reg=facet]
+  S2_motif_compiler = .{
+    input = `A .spw/cms/ seed declaring motif entries (name, discharge_kind, operator, gloss, href).`
+    emits = `Static .spw-copy-motif-strip or .motif-grid HTML via extended compile-spw-cms.mjs, validating discharge_kind and operator against @literary_motifs before writing.`
+    utility = `Prevents drift like index.html:1450 omitting data-spw-discharge-kind or enhancements.css vs website.css disagreeing on operator hues.`
+    synergy = `Advances P2 in @crmp_prime.`
+  }[reg=facet]
+  S3_wonder_sensor = .{
+    input = `An unresolved $%[root.field] cluster from npm run wonder:measures (e.g., reader.*, route.*, surface.*).`
+    emits = `A tiny read-only scripts/ probe skeleton supporting --json and registered cleanly in wonder.mjs substrate resolution (plus one unit test under scripts/tests/).`
+    utility = `Turns unanswerable conceptual questions into falsifiable, repeatable instruments so the runtime can actually report what wonders ask.`
+    synergy = `Closes the substrate_loop in @wonder_architecture#question_quality_contract.`
+  }[reg=facet]
+  S4_slice_scaffold = .{
+    input = `A compact .spw/slices/<slug>/ contract (public goal, operator, motif, mount tier VISIBLE|INTERACTION|IDLE).`
+    emits = `--dry-run plan (and opt-in scaffold) for route partial, layer(components) stub, lazy catalog adapter stub, scripts/tests/<slug>.test.mjs, and one canonical #>wonder_* block.`
+    utility = `Makes spawning new interactive experiments fast, uniform, and reversible for both humans and specialized agents.`
+    synergy = `Aligns with modular-experience-slices and prevents immediate-mount inflation.`
+  }[reg=facet]
+}[reg=facet]
+
+^"agent_extension_playbook"{
+  orientation = `1. Run npm run audit:spw-tree -- --check, npm run spw:integrity, and npm run wonder:measures. 2. Check git status --short (concurrent tree; never git stash). 3. Open @owner_registry to confirm single ownership.`
+  pick_one_scene = `Each commit is one scene: symbol[scope] short claim, body explaining why, and one #[episode]{ ~[scene]{} ![change]{} *[verify]{} }. Separate .spw hygiene, wonder model, runtime/CSS patches, and route HTML into distinct commits.`
+  write_quality_wonders = `Every new wonder declares #:depth (6+2 core), ~#lens (8 core, optional colon qualifier), ~#with @ref, ~#hypothesis, ~#expect, ~#probe(run|read) + !probe{}, ~#unblocks, and $%[...].`
+  parse_before_commit = `Verify touched .spw files with public/js/semantic/spw-workbench-reader.js parse() expecting success: true, completeness.complete: true, proseFallback: false, errors: 0, warnings: 0.`
+  creative_lanes = #[
+    `Grok / rapid experiments: prototype one S1 expression dial or S2 motif seed behind a query flag or on a clean /design/ specimen.`,
+    `Claude / coherence & review: consolidate route tables (P1), trim duplicated prose frames into slot cards (P4), and reconcile wonder lifecycle verdicts.`,
+    `GPT / systems & verification: build S3 read-only sensors for unresolved $%[route.*] / $%[surface.*] demands and tighten audit:spw-tree warnings.`,
+    `Gemini / multimodal synthesis: pair S2 motif strips and slice-render-primitives.mjs crops with visual:checks stills to prove operator posture across pocket/desktop.`,
+  ][reg=set]
+}[reg=facet]
+
+^"open_maintenance_items"{
+  durable_files_over_400 = `audit:spw-tree flags 9 durable files over 400 lines (site-semantics 1484, workbench-report 616, cognitive-navigation 567, operator-semantics 512, graph 476, product-lines 455, spw-architecture-ecology 454, component-region-personality 425, site 415). Split only by semantic sub-owner when a task already touches that file.`
+  unindexed_creative_trees = `ecosystem-in-spw-2026-11/ (7 files lacking # title and #:layer), production/lore-land/ (15 files without index.spw), and production/post-nut-clarity/e01-no-thank-you.spw remain intentionally untouched until an owner pass reads their chapters.`
+  workbench_pin_drift = `spw:doctor reports declared pin bcf0da18b840 vs clean HEAD f0fb96953a91. Align mount.spw only after reviewing upstream _workbench changes.`
+}[reg=facet]
+
+#>wonder_spawner_cms_motif_first
+?["Should S2 (motif strip/card compiler in compile-spw-cms.mjs) ship before S1 (expression dial spawner), or should S1 lead?"]{
+  #:depth #!computational ~#lens(choice)
+  ~#with: @compile_cms @literary_motifs @spw_expression
+  ~#hypothesis: "S2 ships faster and prevents live attribute drift immediately because compile-spw-cms.mjs already parses .spw seeds into scripts-off HTML and has zero JS runtime risk."
+  ~#tension: "S1 unlocks stronger interactive dimensionality (<spw-expression> dials) sooner, while S2 fixes a smaller existing schema seam first."
+  ~#expect: "Extending compile-spw-cms.mjs with one motif seed passes --check with under 80 lines of code and validates discharge_kind + operator at build time."
+  ~#probe(read)
+  !probe{ "Read compile-spw-cms.mjs SEEDS and compare how a motif seed compiles vs an authored <spw-expression> light-DOM seed." }
+  ~#unblocks: "the first zero-dep interactive spawner extending compile-spw-cms.mjs"
+  $%[spawner.motif_first, spawner.expression_first, spawner.combined_seed]
+}
+
+#>wonder_spawner_unresolved_substrates
+?["Which unresolved $%[...] root in npm run wonder:measures gives the highest leverage for the first S3 sensor script?"]{
+  #:depth #!computational ~#lens(comparison)
+  ~#with: @wonder_script @spw_precipitate
+  ~#hypothesis: "route.* (14 unresolved demands) and surface.* (16 unresolved demands) are directly computable from static HTML and .spw ASTs without a browser, giving immediate signal over subjective reader.* demands."
+  ~#tension: "reader.* has the most demands (26), but many measure human comprehension or pauses that require live observation rather than static scripts."
+  ~#expect: "Running wonder:measures ranks reader (26), route (20, 6 resolved), and surface (16) at the top; route.* yields clean offline metrics first."
+  ~#probe(run)
+  !probe{ "npm run -s wonder:measures | head -60" }
+  ~#unblocks: "one read-only sensor under scripts/ feeding spw-precipitate.mjs"
+  $%[sensor.route_first, sensor.surface_first, sensor.reader_probe_protocol]
+}
+
+#>wonder_spawner_dsd_vs_light_dom
+?["Should <spw-expression> and future spawned custom elements stay pure light DOM, or adopt Declarative Shadow DOM (<template shadowrootmode=open>)?"]{
+  #:depth #!pragmatics ~#lens(constraint)
+  ~#with: @spw_expression @crmp_prime
+  ~#hypothesis: "Keep light DOM as the default for spwashi.com so global cascade-layer tokens, operator hues, debug overlays, and existing CSS combinators stay inspectable; reserve DSD for standalone cross-origin embeds where style isolation beats cascade sharing."
+  ~#tension: "DSD prevents global CSS bleed and gives instant SSR encapsulation, but blocks this site's shared cascade-layer system, :has() kinship, and theme-pack variables from crossing the shadow boundary cheaply."
+  ~#expect: "Light DOM plus a layered stylesheet (P3) eliminates unlayered style injection without cutting off theme packs or selector audits."
+  ~#probe(read)
+  !probe{ "Inspect spw-expression.js CSS vars (--op-*-color, --active-op-color, --surface-strong, --touch-target-compact) and decide whether Shadow DOM encapsulation helps or fights them." }
+  ~#unblocks: "the permanent authoring shape for spawned custom elements"
+  $%[element.light_dom, element.dsd_for_embeds, element.dsd_everywhere]
+}
+
+^"stream"{
+  >>[2026-12-21 18:56] prime — synthesized maintainability and PE best practices against the live script inventory, defined S1–S4 zero-dep spawner archetypes, documented the multi-agent creative handoff, and recorded remaining tree-hygiene warnings without rewriting unrelated durable or creative files.
+}
+
+# Handles, by role.
+@compile_cms: ~"../../scripts/compile-spw-cms.mjs"
+@spw_routes: ~"../../scripts/spw-routes.mjs"
+@spw_dim_index: ~"../../scripts/spw-dimensional-index.mjs"
+@spw_precipitate: ~"../../scripts/spw-precipitate.mjs"
+@wonder_script: ~"../../scripts/wonder.mjs"
+@slice_primitives: ~"../../scripts/slice-render-primitives.mjs"
+@migrate_template: ~"../../scripts/migrate-route-to-template.mjs"
+@design_catalog: ~"../../scripts/generate-design-catalog.mjs"
+@runtime_atlas: ~"../../scripts/generate-runtime-atlas.mjs"
+@audit_tree: ~"../../scripts/audit-spw-tree.mjs"
+@check_agents: ~"../../scripts/check-agent-contracts.mjs"
+@wonder_architecture: ~"../conventions/wonder-architecture.spw"
+@owner_registry: ~"../conventions/owner-registry.spw"
+@semantic_capacity: ~"../conventions/semantic-capacity.spw"
+@literary_motifs: ~"../conventions/literary-operational-motifs.spw"
+@crmp_prime: ~"./component-routing-motif-pe-2026-12.spw"
+@spw_expression: ~"../../public/js/interface/spw-expression.js"
+@route_flow: ~"../../public/js/kernel/route-flow.js"

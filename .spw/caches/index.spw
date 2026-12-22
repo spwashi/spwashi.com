@@ -212,6 +212,7 @@
 @texture_profession_resonance_2026_12: ~"./texture-profession-resonance-2026-12.spw"  # align: material pairings bridging texture.website addresses and spw.quest expressions across crafts
 @texture_style_studies_2026_12: ~"./texture-style-studies-2026-12.spw"  # align: refracted-glass and brass-weave style-reference studies and provenance vs procedural tiles
 @topic_share_images_2026_12: ~"./topic-share-images-2026-12.spw"  # align: subject-grounded topic share images across software, site design, craft, and fermentation
+@spw_dimensional_spawners_2026_12: ~"./spw-dimensional-spawners-2026-12.spw"  # prime: zero-dep script spawners (S1–S4) for interactive dimensionality, maintainability best practices, and multi-agent creative handoff
 
 operation = "align"
 fixity = "tending"
@@ -355,6 +356,7 @@ fixity = "tending"
   texture_profession_resonance_2026_12 = @texture_profession_resonance_2026_12
   texture_style_studies_2026_12 = @texture_style_studies_2026_12
   topic_share_images_2026_12 = @topic_share_images_2026_12
+  spw_dimensional_spawners_2026_12 = @spw_dimensional_spawners_2026_12
 }[reg=facet]
 
 ^"cache_rules"{
