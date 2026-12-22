@@ -214,10 +214,10 @@
                 </p>
                 <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="home-seed-expression" title="Click to inspect or edit">spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;</span></p>
                 <form class="spw-paste" id="home-paste" action="/tools/spw-parser/" method="get" data-paste-open="page" aria-labelledby="home-paste-label" data-spw-bare-spw="enhance">
-                    <label class="spw-paste__title" id="home-paste-label" for="home-paste-source"><strong>Live seed · edit any line:</strong> Edit this page’s expression. Read its syntax in the parser or explore its structure on the canvas.</label>
+                    <label class="spw-paste__title" id="home-paste-label" for="home-paste-source"><strong>Live seed · edit any line:</strong> Read its syntax in the parser or open its structure on the canvas.</label>
                     <textarea class="spw-paste__field" id="home-paste-source" name="spw_source" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off">#&gt;home_frame
 spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
-(production)season{ oct; nov; dec_13 }&lt;now&gt;
+(production)season{ oct; nov; dec_21 }&lt;now&gt;
 {d_omega} ~ &lt;boundary&gt;{omega}
 .about @now &lt;topics&gt; ~play @services</textarea>
                     <input type="hidden" name="spw_source_name" value="pasted.spw">
@@ -231,8 +231,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                     <div class="spw-paste__out" data-paste-out aria-live="polite"></div>
                 </form>
-                <p class="hook-invitation">What kind of snack would you be? <a href="/tools/character-sheet/#builder-form">Turn a few answers into a character and prompt &rarr;</a></p>
-                <p class="hook-invitation">Find a piece on the <a href="/design/folios/#collect-a-folio">folio worktable</a> · ask about a laminated folio, with guide prices around $8–$14. Or start a <a href="/services/creator/#pfp-drops">profile picture, banner, or visual direction</a>.</p>
+                <p class="hook-invitation">Roll a <a href="/tools/character-sheet/#builder-form">snack-based character seed</a>, browse the <a href="/design/folios/#collect-a-folio">folio worktable</a> ($8–$14 guide), or ask about a <a href="/services/creator/#pfp-drops">profile picture, banner, or visual direction</a>.</p>
                 <p class="home-hero-note" id="home-note" data-spw-textual-role="note" data-spw-copy-unit="home.hook.note" data-spw-semantic-expression="~prompt{ inspect; prime; rehearse }&lt;workbench&gt;" data-spw-operator="potential">
                     <span id="home-note-terms" data-spw-copy-unit="home.hook.note.terms">Underlined terms are <a href="#living-concepts" class="spw-living-term" data-spw-living-term data-spw-concept="living-concepts" data-spw-cauldron-candidate="true">living concepts</a> — tap to inspect, press-and-hold to carry between rooms.</span>
                     <span id="home-note-atlas" data-spw-copy-unit="home.hook.note.atlas"><a href="#living-concepts">Jump to the atlas</a>.</span>
@@ -433,17 +432,6 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                     </details>
                 </aside>
-
-                <nav class="frame-operators home-quick-start" aria-label="Header rooms, with a reason">
-                    <span class="home-quick-start__label">header rooms</span>
-                    <a class="spw-chip" data-spw-handle="true" href="/about/" data-spw-operator="wonder" data-spw-action="inspect" title="The person behind the rooms">?about</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="wonder" data-spw-action="inspect" title="Shelves when several domains pull on one idea">?topics</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/play/" data-spw-operator="potential" data-spw-action="explore" title="The table where a joke becomes evidence">~play</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/design/folios/#release-set" data-spw-operator="value" data-spw-action="browse-folios" title="Open the laminated folio shelf: follow a thread, open a scan, and flip through">*art</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/services/" data-spw-operator="perspective" data-spw-action="enter-perspective" title="When the ask has a shape">@services</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/now/" data-spw-operator="substrate" data-spw-action="inspect-substrate" title="What is open this week">$now</a>
-                    <a class="spw-chip" data-spw-handle="true" href="#living-concepts" data-spw-operator="concept" data-spw-action="enter" title="Handles that travel between rooms">&lt;living_concepts&gt;</a>
-                </nav>
             </div>
 
             <aside class="home-hero-rail" aria-label="Logo concepts and a landing image">
@@ -556,7 +544,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
         </p>
 
         <ul class="spw-role-hooks entrance-role-hooks" role="list" aria-label="Home page entry roles" data-spw-vocab="learning collaboration" data-spw-box-model="role-hook-grid" data-spw-composition-flow="grid" data-spw-pack="compact">
-            <li tabindex="0">
+            <li tabindex="0" data-spw-lens-pass="studio reading">
                 <strong>Producers, editors &amp; patrons</strong>
                 <p>Check what shipped this week, browse film and pacing notes, or scope a sprint or editorial pass.</p>
                 <p class="spw-role-hooks__routes">
@@ -567,7 +555,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <a class="spw-chip" data-spw-handle="true" href="/services/" data-spw-operator="perspective" data-spw-action="enter">@services</a>
                 </p>
             </li>
-            <li tabindex="0">
+            <li tabindex="0" data-spw-lens-pass="systems">
                 <strong>Systems, math &amp; web builders</strong>
                 <p>Measure a serving path, test a mathematical duality or morphism chain on the canvas, or read a component by its slots and material.</p>
                 <p class="spw-role-hooks__routes">
@@ -580,7 +568,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <a class="spw-chip" data-spw-handle="true" href="https://factshift.center/?spw=%7Bd_omega%7D%20~%20%3Cboundary%3E%7Bomega%7D" data-spw-operator="concept-edge" data-spw-action="show">&gt;canvas</a>
                 </p>
             </li>
-            <li tabindex="0">
+            <li tabindex="0" data-spw-lens-pass="studio">
                 <strong>Illustrators &amp; visual makers</strong>
                 <p>Browse laminated scan studies, character sheets, palette tests, and studio recipes.</p>
                 <p class="spw-role-hooks__routes">
@@ -590,7 +578,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <a class="spw-chip" data-spw-handle="true" href="/topics/craft/" data-spw-operator="concept">&lt;craft</a>
                 </p>
             </li>
-            <li tabindex="0">
+            <li tabindex="0" data-spw-lens-pass="reading play">
                 <strong>Writers &amp; worldbuilders</strong>
                 <p>Turn notebook fragments into serialized worlds, structured lore, and sharp editorial passes.</p>
                 <p class="spw-role-hooks__routes">
@@ -599,7 +587,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <a class="spw-chip" data-spw-handle="true" href="/services/ecosystem/#taste" data-spw-operator="value">*taste_pass</a>
                 </p>
             </li>
-            <li tabindex="0">
+            <li tabindex="0" data-spw-lens-pass="play">
                 <strong>Players &amp; tabletop crews</strong>
                 <p>Follow live RPG Wednesday sessions whose rulings, characters, and library cards carry forward.</p>
                 <p class="spw-role-hooks__routes">
@@ -706,7 +694,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                 <h3 id="home-component-discovery-title">Find the page region by the component you want to touch.</h3>
             </header>
             <div class="home-component-discovery__grid">
-                <a class="home-discovery-card" href="/topics/software/algorithms/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="probe"
+                <a class="home-discovery-card" href="/topics/software/algorithms/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="probe" data-spw-lens-pass="systems"
                    data-spw-accent-palette="cool" data-spw-accent-anchor="teal lattice amber nodes proof diagram constraint"
                    data-spw-visual-cues="pink spatter four stacked ink boxes hash marks inspectable stack">
                     <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Algorithm component" data-spw-discovery-title="Algorithm lattice" data-spw-discovery-why="Algorithm images route readers toward inspectable labs, proofs, and diagram components.">
@@ -719,7 +707,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <span data-spw-slot="body">Four boxes stacked and hashed on a pink-spattered folio. Use when diagrams, proof cards, and software routes need to expose the moving parts.</span>
                     <span class="home-discovery-card__cue">visual cue: stack / hash / proof pressure</span>
                 </a>
-                <a class="home-discovery-card" href="/topics/search/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="ref"
+                <a class="home-discovery-card" href="/topics/search/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="ref" data-spw-lens-pass="reading systems"
                    data-spw-accent-palette="cool" data-spw-accent-anchor="blue wash question marks wonder forms return"
                    data-spw-visual-cues="blue violet wash faint pencil lore cloud question marks wonder forms">
                     <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Lore cloud" data-spw-discovery-title="Lore cloud, wonder forms" data-spw-discovery-why="Questions surfacing through a wash make search, rediscovery, and route-neighbor flows easier to remember.">
@@ -737,7 +725,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <span data-spw-slot="body">Blue wash, faint pencil, question marks still surfacing. Use when vocabulary, route memory, or later rediscovery should stay traceable.</span>
                     <span class="home-discovery-card__cue">visual cue: wash / question mark / what surfaces</span>
                 </a>
-                <a class="home-discovery-card" href="/care/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="perspective"
+                <a class="home-discovery-card" href="/care/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="perspective" data-spw-lens-pass="reading studio"
                    data-spw-accent-palette="warm" data-spw-accent-anchor="ink cabinet drawers slots pink sea-green wash"
                    data-spw-visual-cues="ink drawn cabinet drawers and slots pink sea green wash small lettering">
                     <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Care protocol" data-spw-discovery-title="factshift cabinet" data-spw-discovery-why="Care images route readers toward protocols, translation cards, and low-friction next moves.">
@@ -755,7 +743,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <span data-spw-slot="body">Ink drawers under a pink and sea-green wash, one slot at a time. Use when the interface should reduce pressure before it asks for a bigger decision.</span>
                     <span class="home-discovery-card__cue">visual cue: cabinet / drawer / one slot at a time</span>
                 </a>
-                <a class="home-discovery-card" href="/about/#boonhonk-register" data-spw-kind="card" data-spw-role="routing" data-spw-operator="stream"
+                <a class="home-discovery-card" href="/about/#boonhonk-register" data-spw-kind="card" data-spw-role="routing" data-spw-operator="stream" data-spw-lens-pass="play"
                    data-spw-accent-palette="bright" data-spw-accent-anchor="marker sliders operator sigils honk tower"
                    data-spw-visual-cues="marker drawn mixing board sliders operator sigils arrows tower honk label">
                     <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Register component" data-spw-discovery-title="Honk mixing board" data-spw-discovery-why="Register images help playful system behavior stay concrete enough to inspect.">
@@ -807,12 +795,12 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                 <p>Color and picture say the room before the click.</p>
             </header>
             <div class="spw-visual-link-board__grid">
-                <a class="spw-visual-link-card" href="/topics/site-design/" data-spw-kind="card" data-spw-role="routing" data-spw-accent-palette="cool">
+                <a class="spw-visual-link-card" href="/topics/site-design/" data-spw-kind="card" data-spw-role="routing" data-spw-accent-palette="cool" data-spw-lens-pass="systems studio">
                     <span class="spw-visual-link-card__kicker">#&gt;site_design</span>
                     <strong>Inspect the site architecture</strong>
                     <span class="spw-visual-link-card__copy">When the page itself is the work.</span>
                 </a>
-                <a class="spw-visual-link-card" href="/topics/nutrition/" data-spw-kind="card" data-spw-role="routing" data-spw-accent-palette="warm" data-spw-visual-cues="ochre magenta folio how pomegranate braces external internal senses">
+                <a class="spw-visual-link-card" href="/topics/nutrition/" data-spw-kind="card" data-spw-role="routing" data-spw-accent-palette="warm" data-spw-lens-pass="reading studio" data-spw-visual-cues="ochre magenta folio how pomegranate braces external internal senses">
                     <figure class="spw-visual-link-card__media" data-spw-slot="figure" data-spw-image-discovery>
                         <img src="/public/images/assets/folios/folio-how-pomegranate-external-internal-display.webp"
                              srcset="/public/images/assets/folios/folio-how-pomegranate-external-internal-display.webp 402w, /public/images/assets/folios/folio-how-pomegranate-external-internal-hero.webp 804w"
@@ -828,7 +816,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <span class="spw-visual-link-card__copy">Ingredients, timing, and care you can repeat.</span>
                     <span class="spw-visual-link-card__cue">visual cue: pomegranate / external and internal / what the senses take in</span>
                 </a>
-                <a class="spw-visual-link-card" href="/play/rpg-wednesday/library/" data-spw-kind="card" data-spw-role="routing" data-spw-accent-palette="warm" data-spw-visual-cues="plum page cut paper cards boon bane bone mnemonic character introduction">
+                <a class="spw-visual-link-card" href="/play/rpg-wednesday/library/" data-spw-kind="card" data-spw-role="routing" data-spw-accent-palette="warm" data-spw-lens-pass="play reading" data-spw-visual-cues="plum page cut paper cards boon bane bone mnemonic character introduction">
                     <figure class="spw-visual-link-card__media" data-spw-slot="figure" data-spw-image-discovery>
                         <img src="/public/images/assets/folios/folio-boon-bane-bone-mnemonic-display.webp"
                              srcset="/public/images/assets/folios/folio-boon-bane-bone-mnemonic-display.webp 397w, /public/images/assets/folios/folio-boon-bane-bone-mnemonic-hero.webp 795w"
@@ -844,7 +832,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <span class="spw-visual-link-card__copy">A table detail that should stay in the world.</span>
                     <span class="spw-visual-link-card__cue">visual cue: mnemonic / boon, bane, bone / character cards</span>
                 </a>
-                <a class="spw-visual-link-card" href="/topics/software/algorithms/" data-spw-kind="card" data-spw-role="routing" data-spw-accent-palette="bright">
+                <a class="spw-visual-link-card" href="/topics/software/algorithms/" data-spw-kind="card" data-spw-role="routing" data-spw-accent-palette="bright" data-spw-lens-pass="systems">
                     <span class="spw-visual-link-card__kicker">?algorithms</span>
                     <strong>Open an algorithm field</strong>
                     <span class="spw-visual-link-card__copy">A concept that needs a visible structure.</span>
@@ -853,7 +841,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
         </aside>
 
         <div id="home-entry-panels" class="frame-grid frame-grid--dense" data-spw-box-model="entry-card-grid" data-spw-composition-flow="grid" data-spw-pack="compact dense">
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-input="commission referral direct ask" data-spw-operation="turn need into offer path" data-spw-return="services proof card contact path" data-spw-model-policy="summarize-only">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-lens-pass="studio" data-spw-input="commission referral direct ask" data-spw-operation="turn need into offer path" data-spw-return="services proof card contact path" data-spw-model-policy="summarize-only">
                     <h3>I have a concrete request.</h3>
                     <p>When the work should become an offer or a proof.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/services/" data-spw-operator="perspective" data-spw-action="enter">@services</a> <a class="spw-chip" data-spw-handle="true" href="/cards/" data-spw-operator="integration" data-spw-action="publish">^cards</a></p>
@@ -863,7 +851,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </details>
                 </article>
 
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-input="support coordination release cadence" data-spw-operation="make progress and cadence legible" data-spw-return="current sprint membership proof path" data-spw-model-policy="summarize-only">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-lens-pass="studio reading" data-spw-input="support coordination release cadence" data-spw-operation="make progress and cadence legible" data-spw-return="current sprint membership proof path" data-spw-model-policy="summarize-only">
                     <h3>I want to keep the cadence public.</h3>
                     <p>When the close, and how you stay near it, should stay public.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/now/" data-spw-operator="substrate" data-spw-action="support">$now</a> <a class="spw-chip" data-spw-handle="true" href="/membership/" data-spw-operator="frame" data-spw-action="address">#&gt;membership</a></p>
@@ -873,17 +861,17 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </details>
                 </article>
 
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-input="method architecture inspection" data-spw-operation="inspect authored and browser-local structure" data-spw-return="about settings field guide" data-spw-model-policy="summarize-only">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-lens-pass="reading systems" data-spw-input="method architecture inspection" data-spw-operation="inspect authored and browser-local structure" data-spw-return="about settings field guide" data-spw-model-policy="summarize-only">
                     <h3>I want to inspect the method.</h3>
                     <p>When you want the person and the field guide before you trust the rest.</p>
-                    <p><a class="spw-chip" data-spw-handle="true" href="/about/" data-spw-operator="wonder" data-spw-action="inspect">? about</a> <a class="spw-chip" data-spw-handle="true" href="/about/website/" data-spw-operator="frame" data-spw-action="address">#&gt;field_guide</a></p>
+                    <p><a class="spw-chip" data-spw-handle="true" href="/about/" data-spw-operator="wonder" data-spw-action="inspect">?about</a> <a class="spw-chip" data-spw-handle="true" href="/about/website/" data-spw-operator="frame" data-spw-action="address">#&gt;field_guide</a></p>
                     <details class="spw-card-reason" data-spw-operator="probe">
                         <summary>Why this card exists</summary>
                         <p>About is the person. The field guide is how the site is published.</p>
                     </details>
                 </article>
 
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-input="low energy uncertain footing" data-spw-operation="reduce friction and name one next move" data-spw-return="care topics proof card" data-spw-model-policy="summarize-only">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-lens-pass="reading" data-spw-input="low energy uncertain footing" data-spw-operation="reduce friction and name one next move" data-spw-return="care topics proof card" data-spw-model-policy="summarize-only">
                     <h3>I need a smaller next move.</h3>
                     <p>When the next move has to be small enough to finish.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/care/" data-spw-operator="potential" data-spw-action="apply">~care</a> <a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="value" data-spw-action="materialize">*topics</a> <a class="spw-chip" data-spw-handle="true" href="/cards/" data-spw-operator="integration" data-spw-action="publish">^cards</a></p>
@@ -893,17 +881,17 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </details>
                 </article>
 
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-pack-span="2" data-spw-input="sideways curiosity neighboring routes" data-spw-operation="move by relation instead of taxonomy" data-spw-return="topics town play research tools" data-spw-model-policy="summarize-only">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-pack-span="2" data-spw-lens-pass="reading play" data-spw-input="sideways curiosity neighboring routes" data-spw-operation="move by relation instead of taxonomy" data-spw-return="topics town play research tools" data-spw-model-policy="summarize-only">
                     <h3>I want neighboring routes.</h3>
                     <p>When you want the next room by what sits beside this one.</p>
-                    <p><a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="value" data-spw-action="materialize">*topics</a> <a class="spw-chip" data-spw-handle="true" href="/town/" data-spw-operator="frame" data-spw-action="address">#&gt;town_atlas</a> <a class="spw-chip" data-spw-handle="true" href="/play/" data-spw-operator="potential">~play</a> <a class="spw-chip" data-spw-handle="true" href="/research/" data-spw-operator="wonder" data-spw-action="inspect">? research</a></p>
+                    <p><a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="value" data-spw-action="materialize">*topics</a> <a class="spw-chip" data-spw-handle="true" href="/town/" data-spw-operator="frame" data-spw-action="address">#&gt;town_atlas</a> <a class="spw-chip" data-spw-handle="true" href="/play/" data-spw-operator="potential">~play</a> <a class="spw-chip" data-spw-handle="true" href="/research/" data-spw-operator="wonder" data-spw-action="inspect">?research</a></p>
                     <details class="spw-card-reason" data-spw-operator="probe">
                         <summary>Why this card exists</summary>
                         <p>Topics, Town, Play, and Research. Each chip is that room.</p>
                     </details>
                 </article>
 
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-input="tone signal recombination" data-spw-operation="tune playful-social system behavior" data-spw-return="boonhonk register rpg wednesday" data-spw-model-policy="summarize-only">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-content-variant="entry" data-spw-lens-pass="play" data-spw-input="tone signal recombination" data-spw-operation="tune playful-social system behavior" data-spw-return="boonhonk register rpg wednesday" data-spw-model-policy="summarize-only">
                     <h3>I want to tune the boonhonk register.</h3>
                     <p>Five transforms: boon, bane, bone, bonk, honk. A mix is how tone and structure stay in the same room.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/about/#boonhonk-register" data-spw-operator="value" data-spw-action="materialize">*boonhonk_register</a> <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/" data-spw-operator="potential" data-spw-action="explore">~rpg_wednesday</a></p>
@@ -1056,6 +1044,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
     <section
         class="spw-frame"
         id="promo-wonder-cycle"
+        data-spw-lens-pass="studio play"
         data-spw-region-purpose="section-hub"
         aria-labelledby="promo-wonder-cycle-title"
         data-promo-wonder-cycle
@@ -1193,7 +1182,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             <div class="frame-grid" data-spw-feature="reading-seats" data-spw-composition-flow="grid" data-spw-pack="fill dense">
                 <article class="spw-panel" data-spw-form="block"
                          data-spw-textual-role="prose" data-spw-discharge-kind="ground" data-spw-operator="frame"
-                         data-spw-liminality="projected" aria-labelledby="home-surface-title" data-spw-kind="seat">
+                         data-spw-liminality="projected" aria-labelledby="home-surface-title" data-spw-kind="seat" data-spw-lens-pass="reading">
                     <h3 id="home-surface-title">Prose</h3>
                     <p>
                         Prose keeps the homepage anchored in readable public language before asking you to inspect the machinery.
@@ -1214,7 +1203,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                         The same unit can be stressed differently depending on context. A word may be plain prose in one
                         paragraph,
                         a <span class="spw-topic" data-spw-topic="topic">topic handle</span> in another, an
-                        <span class="spw-chip" data-spw-handle="true" data-spw-form="angle" data-spw-operator="wonder" data-spw-action="inspect">? operator route</span>
+                        <span class="spw-chip" data-spw-handle="true" data-spw-form="angle" data-spw-operator="wonder" data-spw-action="inspect">?operator_route</span>
                         somewhere else,
                         or a label inside an SVG.
                     </p>
@@ -1222,7 +1211,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
 
                 <article class="spw-panel"
                          data-spw-textual-role="grammar" data-spw-discharge-kind="release" data-spw-operator="wonder"
-                         aria-labelledby="home-syntax-title" data-spw-kind="seat">
+                         aria-labelledby="home-syntax-title" data-spw-kind="seat" data-spw-lens-pass="systems">
                     <h3 id="home-syntax-title">Grammar</h3>
                     <p data-spw-textual-role="note" data-spw-copy-depth="normal">
                         Grammar makes the same homepage inspectable. Operators are vocabulary,
@@ -1247,11 +1236,11 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
 
                 <article class="spw-panel"
                          data-spw-form="square" data-spw-textual-role="outputs" data-spw-discharge-kind="project" data-spw-operator="value"
-                         data-spw-liminality="deep" aria-labelledby="home-artifacts-title" data-spw-kind="seat">
+                         data-spw-liminality="deep" aria-labelledby="home-artifacts-title" data-spw-kind="seat" data-spw-lens-pass="systems studio">
                     <h3 id="home-artifacts-title">Outputs</h3>
                     <div class="frame-grid" role="list">
                         <article class="frame-card" role="listitem" aria-labelledby="home-card-spw-workbench"
-                                 data-spw-category-family="workshop" data-spw-kind="card" data-spw-role="reference">
+                                 data-spw-category-family="workshop" data-spw-kind="card" data-spw-role="reference" data-spw-lens-pass="systems">
                             <a href="/projects/spw-workbench/" id="home-card-spw-workbench" data-spw-operator="address" data-spw-op="flavor:integrate">
                                 <span class="frame-card-sigil">#&gt;spw_workbench</span>
                                 <strong>spw-workbench</strong>
@@ -1260,7 +1249,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                             <p class="frame-card__supplement">Paste a phrase into the box at the top of this page, or try it in the <a href="/tools/spw-parser/">literal parser</a>; the <a href="/projects/">projects bench</a> sets it beside this site and the folios.</p>
                         </article>
                         <article class="frame-card" role="listitem" aria-labelledby="home-card-spw-quest"
-                                 data-spw-category-family="workshop" data-spw-kind="card" data-spw-role="reference">
+                                 data-spw-category-family="workshop" data-spw-kind="card" data-spw-role="reference" data-spw-lens-pass="reading systems">
                             <a href="https://spw.quest/" id="home-card-spw-quest" data-spw-operator="address">
                                 <span class="frame-card-sigil">#&gt;spw_quest</span>
                                 <strong>spw.quest</strong>
@@ -1269,7 +1258,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                             <p class="frame-card__supplement">The <a href="/about/domains/spw.quest/">domain note</a> keeps the contract. <a href="https://spw.quest/pivot?line=spwashi%40home%7B%20software%2C%20art%20~%3E%20print%20%7D%3Ctradition%3E">Pivot the home line</a> when you want one change.</p>
                         </article>
                         <article class="frame-card" role="listitem" aria-labelledby="home-card-factshift"
-                                 data-spw-category-family="workshop" data-spw-kind="card" data-spw-role="reference">
+                                 data-spw-category-family="workshop" data-spw-kind="card" data-spw-role="reference" data-spw-lens-pass="systems studio">
                             <a href="https://factshift.center/?spw=spwashi%40home%7B%20software%2C%20art%20~%3E%20print%20%7D%3Ctradition%3E" id="home-card-factshift" data-spw-operator="address">
                                 <span class="frame-card-sigil">#&gt;factshift_center</span>
                                 <strong>factshift.center</strong>
@@ -1278,7 +1267,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                             <p class="frame-card__supplement">The <a href="/about/domains/factshift.center/">domain note</a> says what the canvas keeps.</p>
                         </article>
                         <article class="frame-card" role="listitem" aria-labelledby="home-card-pretext"
-                                 data-spw-category-family="specimen" data-spw-kind="card" data-spw-role="reference">
+                                 data-spw-category-family="specimen" data-spw-kind="card" data-spw-role="reference" data-spw-lens-pass="reading systems">
                             <a href="/topics/software/pretext/" id="home-card-pretext" data-spw-operator="surface">
                                 <span class="frame-card-sigil">&gt;pretext_surface</span>
                                 <strong>Pretext wrap</strong>
@@ -1290,7 +1279,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
 
                 <article class="spw-panel"
                          data-spw-textual-role="system" data-spw-discharge-kind="situate" data-spw-operator="perspective"
-                         aria-labelledby="home-website-title" data-spw-kind="seat">
+                         aria-labelledby="home-website-title" data-spw-kind="seat" data-spw-lens-pass="systems reading">
                     <h3 id="home-website-title">System</h3>
                     <p>
                         The site itself is part of the practice: a field guide, a publishing surface,
@@ -1492,7 +1481,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                         <p data-spw-pack-region="body">Braces hold local value against a stable root. Charge one, and the garden cauldron can take that value as a primed ingredient instead of a leftover highlight.</p>
                         <p class="frame-operators" data-spw-pack-region="actions" role="group" aria-label="Brace physics actions">
                             <a class="spw-chip" data-spw-handle="true" href="#memory-garden-cauldron" data-spw-operator="potential" data-spw-action="explore">~prime_to_garden</a>
-                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/" data-spw-operator="wonder" data-spw-action="inspect">? operator_atlas</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/" data-spw-operator="wonder" data-spw-action="inspect">?operator_atlas</a>
                         </p>
                     </div>
                 </details>
@@ -1547,7 +1536,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <div class="living-concept-card__body" data-spw-pack-regions>
                         <p data-spw-pack-region="body">A low-stakes reading surface where a sticker becomes a portable handle. Repeated associations grow into a theme without forcing canon too early — prime one when it starts to recur.</p>
                         <p class="frame-operators" data-spw-pack-region="actions" role="group" aria-label="Motif Table actions">
-                            <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/world/" data-spw-operator="wonder" data-spw-action="inspect">? sticker reading</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/world/" data-spw-operator="wonder" data-spw-action="inspect">?sticker_reading</a>
                             <a class="spw-chip" data-spw-handle="true" href="/play/" data-spw-operator="potential" data-spw-action="apply">~stage_possibilities</a>
                         </p>
                     </div>
@@ -1615,28 +1604,28 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             <div class="spw-reason-strip" aria-label="Learning surface reasons" data-spw-role="schema">
                 <div>
                     <strong>What this loop protects</strong>
-                    <p>the site should help people learn something that survives the visit.</p>
+                    <p>Learning something concrete enough to survive the visit.</p>
                 </div>
                 <div>
                     <strong>Best use</strong>
-                    <p>you need a visible loop from question to artifact to return path.</p>
+                    <p>Tracing one visible loop from question to artifact to return path.</p>
                 </div>
                 <div>
                     <strong>Leave with</strong>
-                    <p>a proof card, a prompt packet, and a hireable brief: what the concept is, what the depiction tested, what a later illustrator should keep.</p>
+                    <p>A proof card, prompt packet, or working brief naming the concept, what the depiction tested, and what to keep.</p>
                 </div>
             </div>
 
             <div class="frame-grid frame-grid--dense">
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-component-variant="primary" data-spw-semantic-expression="learning.step[1]{question}">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-component-variant="primary" data-spw-lens-pass="reading" data-spw-semantic-expression="learning.step[1]{question}">
                     <h3>1. Start with the smallest honest question.</h3>
                     <p>Pick the route that matches your actual pressure now, not the most prestigious topic on the page.</p>
                 </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-semantic-expression="learning.step[2]{artifact}">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="studio reading" data-spw-semantic-expression="learning.step[2]{artifact}">
                     <h3>2. Separate the concept from a depiction, then keep both.</h3>
-                    <p>Name the idea in words. Test it as an image, card, or scene. The reward is the gap: you can see what the concept still needs before it is real enough to hire for.</p>
+                    <p>Name the idea in words. Test it as an image, card, or scene. The gap shows what the concept still needs before you hire or build for it.</p>
                 </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-semantic-expression="learning.step[3]{transfer}">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="reading play" data-spw-semantic-expression="learning.step[3]{transfer}">
                     <h3>3. Re-enter through a neighbor.</h3>
                     <p>Use topics, play, care, software, or search to test whether the pattern transfers when the context changes.</p>
                 </article>
@@ -1645,7 +1634,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
 
         <footer class="frame-actions" data-spw-slot="actions">
             <nav class="frame-operators learning-route-strip" aria-label="Learning surface routes">
-                <a class="spw-chip" data-spw-handle="true" href="/topics/pedagogy/" data-spw-operator="wonder" title="Read the learning-science routes" data-spw-action="inspect">? learning science</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/pedagogy/" data-spw-operator="wonder" title="Read the learning-science routes" data-spw-action="inspect">?learning_science</a>
                 <a class="spw-chip" data-spw-handle="true" href="/topics/search/#spell-ingredients" data-spw-operator="potential" title="Browse spell ingredients for semantic handles" data-spw-action="apply">~spell_ingredients</a>
                 <a class="spw-chip" data-spw-handle="true" href="/cards/" data-spw-operator="action" title="Turn a visit into a proof artifact">!make[artifact]</a>
                 <a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="value" title="Move sideways through the topic lattice">*routes</a>
@@ -1688,40 +1677,36 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
         </header>
 
         <div class="frame-body" data-spw-slot="body">
-            <p class="reader-paths-lede" id="home-paths-note" data-spw-textual-role="note" data-spw-copy-depth="normal" data-spw-copy-unit="home.paths.note">
+            <p class="reader-paths-lede" id="home-paths-note" data-spw-textual-role="note" data-spw-copy-depth="normal" data-spw-copy-unit="home.paths.note" data-spw-semantic-expression="component[machine]{attention}">
                 <span id="home-paths-note-fork" data-spw-copy-unit="home.paths.note.fork">Story or apparatus.</span>
-                <span id="home-paths-note-move" data-spw-copy-unit="home.paths.note.move">Each path should leave you with one next move.</span>
-            </p>
-
-            <p class="spw-playable-hook reader-paths-hook" data-spw-semantic-expression="component[machine]{attention}" data-spw-gesture-contract="tap:prime hold:inspect">
-                Each card here is a next move, not a tour.
+                <span id="home-paths-note-move" data-spw-copy-unit="home.paths.note.move">Each card is one next move, not a tour.</span>
             </p>
 
             <div class="frame-grid frame-grid--dense">
-                <article class="spw-panel" data-spw-textual-role="narration" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-textual-role="narration" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="reading">
                     <p class="spw-narration__cue" data-spw-textual-role="cue">For readers</p>
                     <p class="spw-narration__text" data-spw-textual-role="narration-text">
-                        Start with About, the Website Field Guide, Town Atlas, and Recipes when you want story, method, and craft in one readable loop.
+                        Start with About, the Website Field Guide, Town Atlas, and Recipes for story, method, and craft in one readable loop.
                     </p>
                     <p>
-                        <a class="spw-chip" data-spw-handle="true" href="/about/" data-spw-operator="wonder" data-spw-action="inspect">? about</a>
+                        <a class="spw-chip" data-spw-handle="true" href="/about/" data-spw-operator="wonder" data-spw-action="inspect">?about</a>
                         <a class="spw-chip" data-spw-handle="true" href="/about/website/" data-spw-operator="frame" data-spw-action="address">#&gt;website_guide</a>
                         <a class="spw-chip" data-spw-handle="true" href="/town/" data-spw-operator="integration" data-spw-action="publish">^town_atlas</a>
                         <a class="spw-chip" data-spw-handle="true" href="/recipes/" data-spw-operator="ground" data-spw-action="ground">.recipes</a>
                     </p>
                 </article>
 
-                <article class="spw-panel" data-spw-textual-role="narration" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-textual-role="narration" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="systems">
                     <p class="spw-narration__cue" data-spw-textual-role="cue">For builders</p>
                     <p class="spw-narration__text" data-spw-textual-role="narration-text">
-                        Start with Design, Settings, Software, Search, and the inspect query when you want browser-local controls, CSS, and data attributes to explain themselves — not just render.
+                        Start with Design, Settings, Software, Search, and the inspect query when you want browser-local controls, CSS, and data attributes to explain themselves.
                     </p>
                     <p>
                         <a class="spw-chip" data-spw-handle="true" href="/design/" data-spw-operator="frame" data-spw-action="address">#&gt;design</a>
                         <a class="spw-chip" data-spw-handle="true" href="/settings/" data-spw-operator="perspective" data-spw-action="configure">@configure_settings</a>
                         <a class="spw-chip" data-spw-handle="true" href="/topics/software/" data-spw-operator="integration" data-spw-action="publish">^software</a>
                         <a class="spw-chip" data-spw-handle="true" href="/topics/search/#spell-ingredients" data-spw-operator="potential" data-spw-action="apply">~semantic_spells</a>
-                        <a class="spw-chip" data-spw-handle="true" href="/settings/?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;log=site-settings&amp;log-level=debug" data-spw-operator="wonder">? query</a>
+                        <a class="spw-chip" data-spw-handle="true" href="/settings/?view=inspect&amp;meaning=inspect&amp;debug=css,layout&amp;log=site-settings&amp;log-level=debug" data-spw-operator="wonder">?query</a>
                     </p>
                 </article>
             </div>
@@ -1775,30 +1760,28 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             </p>
 
             <p data-spw-textual-role="note" data-spw-semantic-expression="library[story]{atlas}">
-                For the story substrate itself, move to the <a href="/town/" data-spw-operator="address">Town Atlas</a>. That keeps the practical
-                library and the world bible separate enough for humans and models to review without guessing which page is
-                doing which job.
+                For the world bible itself — districts, customs, and rules — open the <a href="/town/" data-spw-operator="address">Town Atlas</a>.
             </p>
 
             <div class="frame-grid frame-grid--dense">
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="play">
                     <h3>Start a first quest</h3>
                     <p>Make a route map, quest seed, or systems diagram in one sitting, then save the reflection as evidence.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/#starter-quests" data-spw-operator="action" data-spw-sigil="!starter_quests">!choose[quest]</a></p>
                 </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="play reading">
                     <h3>Meet the guides</h3>
                     <p>Use Grounding Rod, Cask, and Avalanche Evan as learning interfaces, not only character art.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/#guide-cards" data-spw-operator="potential" data-spw-sigil="~guide_cards" data-spw-action="explore">~guide_cards</a></p>
                 </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="reading play">
                     <h3>Practice the college bridge</h3>
                     <p>Notice, name, build, document, connect, and extend before committing to a major label.</p>
-                    <p><a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/#college-wonder-path" data-spw-operator="wonder" data-spw-sigil="?college_wonder_path" data-spw-action="inspect">? wonder path</a></p>
+                    <p><a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/#college-wonder-path" data-spw-operator="wonder" data-spw-sigil="?college_wonder_path" data-spw-action="inspect">?wonder_path</a></p>
                 </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="systems reading">
                     <h3>Study technical fundamentals</h3>
-                    <p>CS concepts through bounded economic analogies, mandatory boundary tests, local artifacts, and developmental climate as equity buffers.</p>
+                    <p>CS concepts through bounded economic analogies, boundary tests, local artifacts, and developmental climate.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/curriculum/" data-spw-operator="frame" data-spw-action="address">#&gt;living_learning_surface</a></p>
                 </article>
             </div>
@@ -1865,22 +1848,22 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             </p>
 
             <div class="frame-grid frame-grid--dense">
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="studio">
                     <h3>Fund the current sprint</h3>
                     <p>See the active target, what it unlocks, and how someone can help in thirty seconds.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/now/" data-spw-operator="substrate">$now</a></p>
                 </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="studio systems">
                     <h3>Create a local record card</h3>
                     <p>Make a screenshot-ready record for an ask, offer, pledge, reference, decision, or membership signal.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/cards/" data-spw-operator="integration">^cards</a></p>
                 </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="studio play">
                     <h3>Join the working field</h3>
                     <p>Choose an observer, reference, working, sponsor, or collaborator role without turning membership into a fan club.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/membership/" data-spw-operator="frame">#&gt;membership</a></p>
                 </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
+                <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference" data-spw-lens-pass="studio">
                     <h3>Commission work</h3>
                     <p>Use creator packages, business web work, consulting, or a direct support path to fund useful output.</p>
                     <p><a class="spw-chip" data-spw-handle="true" href="/services/" data-spw-operator="perspective">@services</a></p>
@@ -1937,11 +1920,11 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             <nav class="frame-operators frame-operators--probe" aria-label="Start here" data-spw-slot="actions">
                 <a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-form="angle"
                    data-spw-operator="concept" data-spw-action="enter">&lt;topics&gt;</a>
-                <a class="spw-chip" data-spw-handle="true" href="/topics/software/" data-spw-form="angle" data-spw-operator="wonder" data-spw-action="inspect">? software_surface</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/software/" data-spw-form="angle" data-spw-operator="wonder" data-spw-action="inspect">?software_surface</a>
                 <a class="spw-chip" data-spw-handle="true" href="/topics/software/spw/" data-spw-form="angle" data-spw-operator="frame" data-spw-action="address">#&gt;spw_language</a>
                 <a class="spw-chip" data-spw-handle="true" href="#living-concepts" data-spw-form="angle" data-spw-operator="concept" data-spw-action="enter">&lt;living_concepts&gt;</a>
                 <a class="spw-chip" data-spw-handle="true" href="/play/#media-cauldron" data-spw-form="angle" data-spw-operator="action">!media_cauldron</a>
-                <a class="spw-chip" data-spw-handle="true" href="/topics/search/" data-spw-form="angle" data-spw-operator="wonder" data-spw-action="inspect">? search_rediscovery</a>
+                <a class="spw-chip" data-spw-handle="true" href="/topics/search/" data-spw-form="angle" data-spw-operator="wonder" data-spw-action="inspect">?search_rediscovery</a>
                 <a class="spw-chip" data-spw-handle="true" href="/topics/math/" data-spw-form="angle"
                    data-spw-operator="value" data-spw-action="materialize">*math_routes</a>
                 <a class="spw-chip" data-spw-handle="true" href="/topics/craft/" data-spw-form="angle" data-spw-operator="ground" data-spw-action="apply">.craft</a>
@@ -1962,7 +1945,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
     <div data-spw-cluster="memory-integration">
     <section
         class="spw-frame"
-        id="returner-drift"
+        id="returner-drift" data-spw-lens-pass="reading play"
         aria-labelledby="returner-drift-title"
         data-spw-region="read"
         data-spw-region-role="re-entry"
@@ -1997,7 +1980,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             </p>
 
             <div class="returner-grid">
-                <article class="returner-card" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace">
+                <article class="returner-card" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace" data-spw-lens-pass="studio reading">
                     <p class="returner-card-kicker" data-spw-slot="meta">Changed center</p>
                     <h3 data-spw-slot="header">Follow whatever has pressure now.</h3>
                     <p data-spw-slot="body">Some visits are about support, some about proof, some about learning, and some about finding a route
@@ -2005,7 +1988,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <nav class="returner-chip-row" aria-label="Changed center routes" data-spw-slot="actions">
                         <a class="spw-chip" data-spw-handle="true" href="/now/" data-spw-operator="substrate" data-spw-action="inspect-substrate" data-spw-target="current-sprint">$current_substrate</a>
                         <a class="spw-chip" data-spw-handle="true" href="/services/" data-spw-operator="perspective" data-spw-action="enter-perspective" data-spw-target="service-fit">@discuss_services</a>
-                        <a class="spw-chip" data-spw-handle="true" href="/research/" data-spw-operator="wonder" data-spw-action="inspect" data-spw-target="research-questions">? research</a>
+                        <a class="spw-chip" data-spw-handle="true" href="/research/" data-spw-operator="wonder" data-spw-action="inspect" data-spw-target="research-questions">?research</a>
                         <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/" data-spw-operator="frame" data-spw-sigil="#&gt;town_library" data-spw-action="address">#&gt;town_library</a>
                     </nav>
                 </article>
@@ -2030,7 +2013,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                 </div>
 
-                <article class="returner-card returner-card--warm" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace">
+                <article class="returner-card returner-card--warm" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace" data-spw-lens-pass="reading play">
                     <p class="returner-card-kicker" data-spw-slot="meta">Fresh entry</p>
                     <h3 data-spw-slot="header">Pick the route that makes your next question stranger and smaller.</h3>
                     <p data-spw-slot="body">That might be <a href="/topics/" data-spw-operator="stream">topics</a> if you need a map, <a href="/topics/search/" data-spw-operator="wonder">search</a> if you need a term to return through, <a href="/cards/" data-spw-operator="integration">cards</a> if you
@@ -2083,32 +2066,32 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             </p>
 
             <div class="spw-wisdom-deck" aria-label="Cross-site integration loops" data-spw-box-model="wisdom-deck" data-spw-composition-flow="grid">
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary economics play" data-spw-semantic-expression="pantry[loop]{scarcity; substitute; trade}">
+                <article class="spw-wisdom-card" data-spw-lens-pass="play studio" data-spw-semantic-cluster="culinary economics play" data-spw-semantic-expression="pantry[loop]{scarcity; substitute; trade}">
                     <strong>Pantry microeconomics</strong>
                     <p>A limited pantry is a rules surface: substitution cost, batch base, trade route, spoilage clock, and who benefits when a byproduct becomes stock. Use <a href="/tools/budgeting/">budgeting</a> for sprint money, <a href="/recipes/">recipes</a> for ingredient grammar, and <a href="/play/rpg-wednesday/">RPG Wednesday</a> when scarcity should become scene pressure.</p>
                     <code>resource → price → choice</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="culinary learning craft" data-spw-semantic-expression="recipe[category]{technique, scene, prompt}">
+                <article class="spw-wisdom-card" data-spw-lens-pass="reading studio" data-spw-semantic-cluster="culinary learning craft" data-spw-semantic-expression="recipe[category]{technique, scene, prompt}">
                     <strong>Recipe category handles</strong>
                     <p>Principle routes teach verbs before dishes: <a href="/recipes/mise-en-place/">mise</a>, <a href="/recipes/reduction/">reduction</a>, <a href="/recipes/fermentation/">fermentation</a>. Category clusters — soup system, wing sauce, batch base, byproduct realm — are promptable without pretending the full recipe already exists.</p>
                     <code>verb → cluster → scene</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="design software craft" data-spw-semantic-expression="svg[behavior]{path, field, handoff}">
+                <article class="spw-wisdom-card" data-spw-lens-pass="systems studio" data-spw-semantic-cluster="design software craft" data-spw-semantic-expression="svg[behavior]{path, field, handoff}">
                     <strong>SVG behavior lab</strong>
                     <p>Path weight, label spacing, pointer fields, and wonder-memory carryover are easier to judge live. Start in <a href="/design/experiments/svg/">SVG experiments</a>, compare against <a href="/design/experiments/css/">CSS experiments</a>, then project a diagram into <a href="/tools/midjourney/">Midjourney bench</a> or a recipe card illustration.</p>
                     <code>stroke → field → screenshot</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="design interaction" data-spw-semantic-expression="css[behavior]{state, charge, gesture}">
+                <article class="spw-wisdom-card" data-spw-lens-pass="systems" data-spw-semantic-cluster="design interaction" data-spw-semantic-expression="css[behavior]{state, charge, gesture}">
                     <strong>CSS behavior lab</strong>
                     <p>Contour grammar, cascade layers, and gesture states (charge, armed, sustained) are the same family as cauldron microinteractions. Tune in <a href="/design/experiments/css/">CSS experiments</a>, inspect on <a href="/settings/">Settings</a>, then read the contract in <a href="/about/website/">the field guide</a>.</p>
                     <code>token → state → legibility</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="play character tools" data-spw-semantic-expression="character[hook]{pressure, voice, proof}">
+                <article class="spw-wisdom-card" data-spw-lens-pass="play" data-spw-semantic-cluster="play character tools" data-spw-semantic-expression="character[hook]{pressure, voice, proof}">
                     <strong>Character and world hooks</strong>
                     <p>Stock mentor, pickle trickster, and sauce mediator are recipe-native characters that can migrate to <a href="/play/rpg-wednesday/cast/">cast</a>, <a href="/play/rpg-wednesday/world/">world</a>, or <a href="/tools/character-sheet/">character sheet</a> without losing their kitchen logic.</p>
                     <code>ingredient → person → trace</code>
                 </article>
-                <article class="spw-wisdom-card" data-spw-semantic-cluster="tools membership creative" data-spw-semantic-expression="tool[loop]{local;seed;export}">
+                <article class="spw-wisdom-card" data-spw-lens-pass="systems studio" data-spw-semantic-cluster="tools membership creative" data-spw-semantic-expression="tool[loop]{local;seed;export}">
                     <strong>Tool evidence loops</strong>
                     <p>Profile, character sheet, budgeting, and Midjourney bench are local state machines: enter material, shape a record, screenshot the moment, export JSON when useful. No standalone games yet — play routes and table tools are the live game-like surfaces.</p>
                     <code>input → record → carry</code>
@@ -2140,7 +2123,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             <aside class="spw-route-bridge" data-spw-region-purpose="route-sorter" aria-label="Integration atlas exits" data-spw-transition-surface="bridge">
                 <header>
                     <h3>Pick a loop by material, not mood</h3>
-                    <p>Food, line, state, character, and ledger each have a honest workshop on the site already.</p>
+                    <p>Food, line, state, character, and ledger each have an honest workshop on the site already.</p>
                 </header>
                 <ul class="spw-route-bridge__links" data-spw-pack="compact dense">
                     <li><a href="/recipes/#cuisine-taxonomy-title"><strong>Recipe taxonomy</strong><span>Ingredient clusters, technique verbs, service scenes, and trade routes as shared vocabulary.</span></a></li>
@@ -2209,13 +2192,13 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             </div>
 
             <div class="gratitude-grid">
-                <article class="gratitude-card" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace">
+                <article class="gratitude-card" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace" data-spw-lens-pass="play reading">
                     <p class="gratitude-kicker" data-spw-slot="meta">Gratitude</p>
                     <h3 data-spw-slot="header">Thanks for staying with the strange routes long enough to find a handle.</h3>
                     <p data-spw-slot="body">Wonder is useful here because it keeps software, art, care, and play from sealing themselves off too early.</p>
                 </article>
 
-                <article class="gratitude-card gratitude-card--reward" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace">
+                <article class="gratitude-card gratitude-card--reward" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace" data-spw-lens-pass="reading play">
                     <p class="gratitude-kicker" data-spw-slot="meta">Rewards</p>
                     <div class="gratitude-list" aria-label="Wonder rewards" data-spw-slot="body">
                         <div class="gratitude-item" data-spw-semantic-expression="reward[next]{action}">
@@ -2241,16 +2224,16 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     </div>
                 </article>
 
-                <article class="gratitude-card" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace">
+                <article class="gratitude-card" data-spw-kind="card" data-spw-role="reference" data-spw-form="brace" data-spw-lens-pass="play systems">
                     <p class="gratitude-kicker" data-spw-slot="meta">Take it sideways</p>
                     <h3 data-spw-slot="header">Turn the wondering into movement.</h3>
                     <nav class="returner-chip-row" aria-label="Wonder reward routes" data-spw-slot="body">
                         <a class="spw-chip" data-spw-handle="true" href="/topics/software/" data-spw-operator="potential" data-spw-action="explore">~software</a>
                         <a class="spw-chip" data-spw-handle="true" href="/topics/craft/" data-spw-operator="potential" data-spw-action="explore">~craft</a>
                         <a class="spw-chip" data-spw-handle="true" href="/topics/math/" data-spw-operator="potential" data-spw-action="explore">~math</a>
-                        <a class="spw-chip" data-spw-handle="true" href="/topics/search/" data-spw-operator="wonder" data-spw-action="inspect">? search</a>
+                        <a class="spw-chip" data-spw-handle="true" href="/topics/search/" data-spw-operator="wonder" data-spw-action="inspect">?search</a>
                         <a class="spw-chip" data-spw-handle="true" href="/cards/" data-spw-operator="integration">^proof_cards</a>
-                        <a class="spw-chip" data-spw-handle="true" href="/settings/#semantic-settings" data-spw-operator="wonder" data-spw-action="inspect">? vocabulary lenses</a>
+                        <a class="spw-chip" data-spw-handle="true" href="/settings/#semantic-settings" data-spw-operator="wonder" data-spw-action="inspect">?vocabulary_lenses</a>
                     </nav>
                 </article>
             </div>
