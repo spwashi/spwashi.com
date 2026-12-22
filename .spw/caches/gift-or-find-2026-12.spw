@@ -1,6 +1,9 @@
+# Gift or Find
+
 #>gift_or_find
 #:operation #!align
 #:fixity #!tending
+#:layer #!pragmatics
 
 @town: ~"../../town/index.html#town-origin-leftovers"
 @trader: ~"../../play/rpg-wednesday/cast/index.html#cast-specimens"

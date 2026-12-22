@@ -1,6 +1,9 @@
+# Material Reference Cohesion
+
 #>material_reference_cohesion_2026_12
 #:operation #!cache
 #:fixity #!tending
+#:layer #!pragmatics
 
 operation = "cache"
 fixity = "tending"

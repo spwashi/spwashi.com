@@ -172,6 +172,7 @@
 @learnability_ledger: ~"./learnability-ledger.spw"  # posture, process attention, discoverability and layout-contract alignment across the runtime
 @narrative_instrumentation: ~"./narrative-instrumentation.spw"  # selected prose as inspectable narrative handles, readable without scripts
 @sidecar_references: ~"./sidecar-references.spw"  # neighboring checkouts kept gitignored under .references/ for reading and crawling
+@unit_stances: ~"./unit-stances.spw"  # worker unit conformance departures (@) and owed gaps (?) checked by workers/lib/conformance.js
 
 ecologies: .{
  note = `Coordinator dispatch per spw-architecture-ecology.spw#ecology_coordinators: route cross-plan work through one coordinator before adding leaf refs here or to site.spw.`
@@ -309,6 +310,7 @@ dispatch: .{
  plan_ecology_semantics_audit = @plan_ecology_semantics_audit
  plan_spw_tree_2026_09 = @plan_spw_tree_2026_09
  agentic_development_audit = @agentic_development_audit
+ unit_stances = @unit_stances
 }[reg=facet]
 
 invariants: #[

@@ -158,7 +158,7 @@
 @texture_website_redesign_2026_11: ~"./texture-website-redesign-2026-11.spw"  # cache: texture.website as a files-only studio for material prompts: the address is the prompt (path words as materials, marks as relations), ladders of words in place of sliders, pivots that each teach a sourced Midjourney technique, Minimalist@/PromptEngineer@/StoryDesigner@ views, a seamless PNG per material Midjourney can fetch, a square day card; theory of reading coordinates and layering; mutex.buzz still proposed
 @factshift_paste_grounding_2026_11: ~"./factshift-paste-grounding-2026-11.spw"  # cache: 29 inputs pasted into the canvas (17 of 18 spw.quest examples read; texture's line needed slot order; prompts and addresses misread as Spw; a paste replaces the held line undoably but unexplained); interpretive contexts by kind with a receipt; readings as form, perspective and focus; nesting from a focus; lore.land's rooms as what a reader may do in each container
 @spw_tree_shape_2026_11: ~"./spw-tree-shape-2026-11.spw"  # cache: the .spw tree measured (folders, depth, cache months, canon growth, promotion, fixity, wonders) and five wonders: theory stopped moving from caches into canon since September, what a cache becomes after its month, reading by subject without moving a file, the tree read from a focus, where the readings and rooms theory belongs
-@factshift_document_ia_2026_12: ~"./factshift-document-ia-2026-12.spw"  # cache: document value/configuration consequences, owned spells through spw.quest, multiple navigation foci, memory/reset boundaries, and expression summaries grounded in AST over mutable geometry
+@factshift_document_ia_2026_12: ~"./factshift-document-ia-2026-12.spw"  # cache+align: document value/configuration consequences, .spw tree boundary, containment-ordered navigation precedence, consequence-driven flow-yield policy, owned spells through spw.quest, and expression summaries grounded in AST over mutable geometry
 @next_session_prime_2026_11: ~"./next-session-prime-2026-11.spw"  # prime: before a session implements from plans: what this session landed (texture.website copy, its domain page, footer sites), the order of ungated slices across the curriculum, texture, component and module plans with each gate and check, the creator's current work as public facts, tensions (rooms, mark names, sediment), and the early rules that stuck without a reader
 @cross_product_rederivation_2026_11: ~"./cross-product-rederivation-2026-11.spw"  # cache: two cross products (lore.land and spw.quest against factshift.center) read for the rules that generate them: a join on the line's text and the address, rules that mostly read one table each, two blind re-derivations (8 of 59 cells from rules alone, 19 and 5 conditional with tables and definitions), eight coined factors, lossy loops, the canvas's kept records on a cache's lifecycle, label clusters, what this site can share, and a developmental reading
 @seven_passes_unreported_2026_11: ~"./seven-passes-unreported-2026-11.spw"  # cache: seven read-only passes asked after the cross-product reading (ecology, plans, language, types, products, routing, copy) and stopped before any report; the ask and the stop, then the launching session's own account as lines of Spw, a guess per pass, and, once all seven reported, found, differed and owner rows with one checked row each; ^across says what the seven show together
@@ -187,7 +187,6 @@
 @component_assumptions_and_germs_2026_11: ~"./component-assumptions-and-germs-2026-11.spw"  # audit: component assumptions read through the germ beside each page, region and component still; subjects are mostly runtime description (median 158 written attributes), inherit glass from the root, and speak in the profiler's fallback voice; the capture's own assumptions failed in four places (handle clip dead since September, lazy frames sliding stills blank, a truncated JSON plan, a 40 px floor), three fixed
 @metamaterials_charge_germs_2026_12: ~"./metamaterials-charge-germs-2026-12.spw"  # cache: seven-commit arc across metamaterial geometry/optics/pocket-chrome, owned bench fixtures, spell:cast discharge/valence/capacitance, salience half-life/pin/ground, and effect-ledger valence balance; 129-germ ledger plus live /design/materials/ review; six ranked next slices led by capture tiling/nav grouping, operator alias kin canonicalization, and ledger pocket-bar opacity
 @particle_animism_dimensional_interface_2026_12: ~"./particle-animism-dimensional-interface-2026-12.spw"  # prime: intrinsic particle animism (open radicals, composable membranes, catalysts, +q/-q dipoles, phase regimes) freed from model-tier locks and flat word[mode]{body}(scene)<concept> monoculture; incremental dimensional construction via wordless, lens-led, operator-headed, perspectival, morphism (~>), and crawl ({a}.{b}) forms; five operational ceilings across line-forms.ts, line-anatomy.ts, line-joints.ts, and germs (#padi-001..#padi-005)
-@factshift_document_ia_2026_12: ~"./factshift-document-ia-2026-12.spw"  # cache+align: Factshift document IA, .spw tree boundary, containment-ordered navigation precedence, and consequence-driven flow-yield policy
 @superliminal_interactive_theory_2026_12: ~"./superliminal-interactive-theory-2026-12.spw"  # prime: Midjourney derivatives as Spw lexical anchors, optical/containment/rhythm mapping of operators/braces/delimiters for superliminal expression, and portable five-axiom unified interactive theory
 @collectible_chip_typographic_ecology_2026_12: ~"./collectible-chip-typographic-ecology-2026-12.spw"  # prime: portable-parser Spw collectible/chip strategy (lenses, title/subtitle gradients, closing-brace collect apertures), regional typographical ecology uniting top-down component design with five marketing bundles, and eight allocated domain-agent wonders
 @card_trajectory_fruit_2026_12: ~"./card-trajectory-fruit-2026-12.spw"  # prime: unified Spw Card altitudes (atom ~> line ~> block), subvocal attentional trajectory prosody, derived supportive/ephemeral/transitionary regimes with single-owner leases, shareable OG/summary voice (with unintegrated 2026-12-06 study refs), and professional fruit across peer guilds
@@ -201,6 +200,18 @@
 @factshift_scrub_tuning_2026_12: ~"./factshift-scrub-tuning-2026-12.spw"  # cache: edge scrubs and the kinds of tuning; each stop says whether lift leans, holds for the visit, or keeps
 @test_pass_todos_2026_12: ~"./test-pass-todos-2026-12.spw"  # cache: what the December test pass left open, each with where a test holds it and its next patch: owed stances, owed routes, thirteen held modules, a dock tap, DOM-bound tests, stale kit comments; four decisions as wonders
 @component_routing_motif_pe_2026_12: ~"./component-routing-motif-pe-2026-12.spw"  # prime: unified prose-to-component, single ROUTE_REGISTRY on-site routing, and layered motif PE split; sequences P0–P5 across component-region-personality, chrome-navigation-wonder, and core-css-spend-cut
+@attention_focal_range_modalities_2026_11: ~"./attention-focal-range-modalities-2026-11.spw"  # cache: attention.productions as multi-modality focal-range compiler and local browser-memory navigation across embedded workers
+@character_guided_start_2026_12: ~"./character-guided-start-2026-12.spw"  # cache: character seed starting from imagined snack, sensation, and place; replaces tagline only
+@craft_creature_image_reading_2026_12: ~"./craft-creature-image-reading-2026-12.spw"  # cache: material, light, scale, and creature-seed readings from reviewed December Midjourney studies
+@folio_lore_materials_2026_12: ~"./folio-lore-materials-2026-12.spw"  # cache: interpretive reading of folio scans feeding character seed, striped arrow, and honk mixing board
+@gift_or_find_2026_12: ~"./gift-or-find-2026-12.spw"  # align: daily cauldron question pairing Deskar trade rules with empty Home cauldron first-ingredient affordance
+@home_folio_wonder_2026_12: ~"./home-folio-wonder-2026-12.spw"  # align: laminated folio offer ($8/$11/$14 provisional pricing ecology) anchored on folio archive scans
+@kept_record_evidence_2026_12: ~"./kept-record-evidence-2026-12.spw"  # audit: provisional care-arc evidence for the workbench kept-record contract (keeping vs holding)
+@lndr_portable_holiday_practice_2026_12: ~"./lndr-portable-holiday-practice-2026-12.spw"  # prime: 'l'n'd'r as a portable holiday spirit and linguistic practice informing factshift.center
+@material_reference_cohesion_2026_12: ~"./material-reference-cohesion-2026-12.spw"  # cache: ink, enamel, and weave palette progressions across 24 reviewed Midjourney references
+@texture_profession_resonance_2026_12: ~"./texture-profession-resonance-2026-12.spw"  # align: material pairings bridging texture.website addresses and spw.quest expressions across crafts
+@texture_style_studies_2026_12: ~"./texture-style-studies-2026-12.spw"  # align: refracted-glass and brass-weave style-reference studies and provenance vs procedural tiles
+@topic_share_images_2026_12: ~"./topic-share-images-2026-12.spw"  # align: subject-grounded topic share images across software, site design, craft, and fermentation
 
 operation = "align"
 fixity = "tending"
@@ -332,6 +343,18 @@ fixity = "tending"
   collectible_chip_typographic_ecology_2026_12 = @collectible_chip_typographic_ecology_2026_12
   card_trajectory_fruit_2026_12 = @card_trajectory_fruit_2026_12
   component_routing_motif_pe_2026_12 = @component_routing_motif_pe_2026_12
+  attention_focal_range_modalities_2026_11 = @attention_focal_range_modalities_2026_11
+  character_guided_start_2026_12 = @character_guided_start_2026_12
+  craft_creature_image_reading_2026_12 = @craft_creature_image_reading_2026_12
+  folio_lore_materials_2026_12 = @folio_lore_materials_2026_12
+  gift_or_find_2026_12 = @gift_or_find_2026_12
+  home_folio_wonder_2026_12 = @home_folio_wonder_2026_12
+  kept_record_evidence_2026_12 = @kept_record_evidence_2026_12
+  lndr_portable_holiday_practice_2026_12 = @lndr_portable_holiday_practice_2026_12
+  material_reference_cohesion_2026_12 = @material_reference_cohesion_2026_12
+  texture_profession_resonance_2026_12 = @texture_profession_resonance_2026_12
+  texture_style_studies_2026_12 = @texture_style_studies_2026_12
+  topic_share_images_2026_12 = @topic_share_images_2026_12
 }[reg=facet]
 
 ^"cache_rules"{

@@ -1,5 +1,8 @@
+# Craft Creature Image Reading
+
 #>craft_creature_image_reading_2026_12
 #:cache #!images #!materials #!creatures #!wonder
+#:layer #!pragmatics
 operation = "cache"
 fixity = "tending"
 

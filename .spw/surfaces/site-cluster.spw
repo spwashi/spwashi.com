@@ -1,5 +1,11 @@
+# Site Cluster
+#
+# Shared roles, carries, releases, and loops across spwashi.com, spw.quest, and factshift.center.
+
 #>site_cluster
 #:surface #!cluster #!carries #!releases
+#:operation #!align
+#:fixity #!tending
 #:layer #!pragmatics
 
 expression = cluster[sites]{spwashi.quest.factshift}(carries)<one_language>

@@ -1,5 +1,8 @@
+# Topic Share Images
+
 #>topic_share_images_2026_12
 #:cache #!images #!social_preview
+#:layer #!pragmatics
 operation = "align"
 fixity = "tending"
 

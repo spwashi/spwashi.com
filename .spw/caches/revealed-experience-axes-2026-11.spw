@@ -7,14 +7,14 @@
 #>revealed_experience_axes_2026_11
 #:cache #!wonder #!landing #!ecosystem
 #:operation #!cache
-#:fixity #!working
+#:fixity #!tending
 #:layer #!pragmatics
 
 @wonder_architecture: ~"../conventions/wonder-architecture.spw"
 @domains: ~"../domains.spw"
 
 operation = "cache"
-fixity = "working"
+fixity = "tending"
 
 ^"thesis"{
   claim = `First-time visitors recognize design and feel warmth faster when thematic axes reveal themselves through interaction, visual framing, and one clear invitation—rather than front-loading prose explanations.`

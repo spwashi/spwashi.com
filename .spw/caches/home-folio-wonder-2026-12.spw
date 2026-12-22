@@ -1,5 +1,8 @@
+# Home Folio Wonder
+
 #>home_folio_wonder_2026_12
 #:cache #!home #!folios #!wonder #!offer
+#:layer #!pragmatics
 operation = "align"
 fixity = "tending"
 

@@ -1,5 +1,8 @@
+# Texture Profession Resonance
+
 #>texture_profession_resonance_2026_12
 #:cache #!texture #!spw_quest #!practice
+#:layer #!pragmatics
 operation = "align"
 fixity = "tending"
 

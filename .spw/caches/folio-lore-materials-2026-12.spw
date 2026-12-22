@@ -1,5 +1,8 @@
+# Folio Lore Materials
+
 #>folio_lore_materials_2026_12
 #:cache #!folios #!lore #!materials
+#:layer #!pragmatics
 operation = "cache"
 fixity = "tending"
 

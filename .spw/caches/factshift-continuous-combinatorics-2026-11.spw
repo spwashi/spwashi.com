@@ -9,6 +9,7 @@
 #:cache #!interaction
 #:layer #!pragmatics
 #:operation #!cache
+#:fixity #!tending
 
 @factshift_cognitive_substrate_2026_11: ~"./factshift-cognitive-substrate-2026-11.spw"
 @swarm_distributed_memory_manifold_2026_11: ~"./swarm-distributed-memory-manifold-2026-11.spw"

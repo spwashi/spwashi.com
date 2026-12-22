@@ -1,6 +1,9 @@
+# Character Guided Start
+
 #>character_guided_start_2026_12
 #:operation #!cache
 #:fixity #!tending
+#:layer #!pragmatics
 
 operation = "cache"
 fixity = "tending"
