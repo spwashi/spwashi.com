@@ -210,7 +210,25 @@ function anchorSection() {
   const folios = Object.values(FOLIO_SYNERGIES).map((f) => `<li data-cycle="${f.cycle}"><b>${f.cycle}</b> <span>${escapeHtml(f.folio)}</span> <span class="syn-pair">${escapeHtml(f.material)} / ${escapeHtml(f.vibe)}</span></li>`).join("\n        ");
   return `<section class="anchor" aria-labelledby="anchor-title">
       <h2 class="kicker" id="anchor-title">Time anchor &amp; prime seed</h2>
-      <p class="anchor-lede">Nested prime intervals (13d · 3h · 97-step turn · 13m beat · 7s breath) stay coprime across the UTC day so every 13-minute beat yields a fresh deterministic seed for the resting folio.</p>
+      <p class="anchor-lede">The clock keeps moving. Take its current seed into a drawing and keep it as long as you like. Each repeat starts with the same marks.</p>
+      <section id="image-seed" hidden aria-labelledby="seed-title">
+        <h3 id="seed-title">Keep a shape. Change the light.</h3>
+        <div class="seed-desk">
+          <div class="seed-plate" role="img"></div>
+          <div class="seed-knobs">
+            <label>Cut<select name="pattern"></select></label>
+            <label>Repeats<select name="order"></select></label>
+            <label>Contours<select name="depth"></select></label>
+            <label>Lamp<select name="light"></select></label>
+            <label>Paper<select name="cycle"></select></label>
+            <label>Scale<select name="scale"></select></label>
+          </div>
+        </div>
+        <p id="seed-question"></p>
+        <div class="seed-tools"><button type="button" id="new-seed">Next variation</button><button type="button" id="live-seed">Use current beat</button></div>
+        <label>Image prompt<textarea id="seed-prompt" readonly rows="4"></textarea></label>
+        <nav aria-label="Use this pattern"><a id="seed-hold">Link to this seed</a><a id="seed-use">Light it on texture.website ↗</a><a id="seed-prop">Play the scene ↗</a><a id="seed-print">Save SVG</a></nav>
+      </section>
       <ul class="grains" aria-label="Prime time subdivisions">
         ${grains}
       </ul>
@@ -280,6 +298,7 @@ function home(source) {
       <p class="kicker">mutex.buzz · a lock on attention</p>
       <h1 id="t">One concept in the frame <code>at a time</code>.</h1>
       <p>A mutex lets one thread in and makes the rest wait. This one does that for attention: whatever holds the lock is the single thing the frame shows.</p>
+      <p class="data"><a href="#image-seed">Draw a pattern from this beat ↓</a></p>
       <details class="explain" id="explain" open>
         <summary><h2 class="kicker" id="what-title">What a mutex is</h2></summary>
         <p>A mutex, short for <em>mutual exclusion</em>, is a lock a program puts around something several threads might touch at once: a file, a counter, a printer. A thread acquires the lock before it touches the thing and releases it when it is done. If another thread already holds it, the newcomer waits. The code that runs while the lock is held is the critical section, and only one thread is ever inside it.</p>
@@ -450,7 +469,7 @@ function manifest() {
 }
 
 /** Everything the service worker keeps, so the lock opens and keeps time with no network. */
-const SHELL = ["/", "/now/", "/mutex.css", "/mutex.js", "/visit-head.js", "/lock.js", "/lock.spw", "/lib/hold.js", "/set-ring.js", "/set-ring.css", "/pinch.js", "/pinch.css", "/text-scale.js", "/text-scale.css", "/text-scale-head.js", PINCH_TEXT, "/now.json", "/favicon.svg", "/manifest.webmanifest", ...Object.keys(FOLIO_SOURCES).map((name) => `/folios/${name}`), ...Object.keys(ICONS).map((name) => `/icons/${name}`)];
+const SHELL = ["/", "/folio-pattern.js", "/now/", "/mutex.css", "/mutex.js", "/visit-head.js", "/lock.js", "/lock.spw", "/lib/hold.js", "/set-ring.js", "/set-ring.css", "/pinch.js", "/pinch.css", "/text-scale.js", "/text-scale.css", "/text-scale-head.js", PINCH_TEXT, "/now.json", "/favicon.svg", "/manifest.webmanifest", ...Object.keys(FOLIO_SOURCES).map((name) => `/folios/${name}`), ...Object.keys(ICONS).map((name) => `/icons/${name}`)];
 
 /**
  * The service worker. Pages come from the network when there is one and from
@@ -512,6 +531,7 @@ export async function carried() {
     ["lock.js", await readFile(path.join(HERE, "src/lock.js"), "utf8")],
     ["lib/hold.js", await readFile(path.join(HERE, "../lib/hold.js"), "utf8")],
     ["lock.spw", source],
+    ["folio-pattern.js", await readFile(path.join(HERE, "../lib/folio-pattern.js"), "utf8")],
     ["index.html", home(source)],
     ["now/index.html", now()],
     ["404.html", NOT_FOUND],

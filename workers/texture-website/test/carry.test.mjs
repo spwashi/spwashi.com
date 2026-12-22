@@ -116,3 +116,13 @@ test('the page installs: a manifest, a home-screen mark, and a shell that keeps 
   assert.match(readFileSync(path.join(assets, 'texture.js'), 'utf8'), /serviceWorker\.register\("\/sw\.js"\)/);
   assert.match(readFileSync(path.join(assets, '_headers'), 'utf8'), /^\/sw\.js\n  Cache-Control: no-cache$/m);
 });
+
+test('symmetry rail and shared folio-pattern.js carry cleanly in the shell', async () => {
+  const page = readFileSync(path.join(assets, 'index.html'), 'utf8');
+  assert.ok(page.includes('class="fold-print"') && page.includes('class="fold-rail"'));
+  const sw = readFileSync(path.join(assets, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('"/folio-pattern.js"'));
+  const { patternSvg, readPattern } = await import('../assets/folio-pattern.js');
+  const spec = readPattern(new URLSearchParams('pattern=cell&order=6&depth=3&seed=991'));
+  assert.match(patternSvg({ ...spec, stroke: 'currentColor' }), /stroke="currentColor"/);
+});

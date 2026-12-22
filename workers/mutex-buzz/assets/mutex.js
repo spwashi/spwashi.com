@@ -2,7 +2,8 @@
 // has left are worked out here, in the reader's browser, from the lock
 // (lock.js, carried from src/ by carry.mjs). Written by hand. With scripts off
 // the pages list the month's three holds and draw the mutex at rest.
-import { DIAL, clockLine, countdown, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, lastDay, monthDay, nowLine, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from "/lock.js";
+import { DIAL, FOLIO_SYNERGIES, clockLine, countdown, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, lastDay, monthDay, nowLine, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from "/lock.js";
+import { patternPhrase, patternSvg, patterns, readPattern } from "/folio-pattern.js";
 import { hasSetRing, mountSetRing, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch } from "/pinch.js";
 import { mountTextScale } from "/text-scale.js";
@@ -431,3 +432,95 @@ if (copySeed && navigator.clipboard) {
 
 // spwashi.com's pinch on the words sizes them; the dial and the holder keep their own pinch (text-scale.js).
 mountTextScale(document.querySelector("main"), { ignore: ".pinchable" });
+
+// Deterministic radial-symmetry pattern bench shared with texture.website (folio-pattern.js).
+const imageSeed = $("image-seed");
+if (imageSeed) {
+  const LIGHTS = ["daylight", "lamplight", "candlelight", "dusk", "dawn", "noon", "sunlit", "night"];
+  const SCALES = ["macro", "close", "arm's length", "room", "far"];
+  const pick = (name) => imageSeed.querySelector(`select[name="${name}"]`);
+  const fill = (select, entries) => {
+    select.replaceChildren();
+    for (const [value, label] of entries) select.add(new Option(label, value));
+  };
+  fill(pick("pattern"), Object.entries(patterns).map(([k, [name]]) => [k, name]));
+  fill(pick("order"), Array.from({ length: 10 }, (_, i) => [String(i + 3), `${i + 3}-fold`]));
+  fill(pick("depth"), Array.from({ length: 5 }, (_, i) => [String(i + 1), `${i + 1} ${i ? "contours" : "contour"}`]));
+  fill(pick("light"), LIGHTS.map((l) => [l, l]));
+  fill(pick("cycle"), Object.entries(FOLIO_SYNERGIES).map(([k, f]) => [k, `${k} · ${f.material.replace(/-/g, " ")}`]));
+  fill(pick("scale"), SCALES.map((s) => [s, s]));
+
+  const liveBeat = () => {
+    const now = new Date();
+    const s = seedOf(holder, now);
+    return { seed: s.number, light: s.watch.light, cycle: holder.cycle };
+  };
+  const q = new URLSearchParams(window.location.search);
+  const beat = liveBeat();
+  const base = readPattern(q, { pattern: "seam", order: 6, depth: 3, seed: beat.seed });
+  const st = {
+    ...base,
+    pattern: base.pattern || "seam",
+    light: LIGHTS.includes(q.get("light")) ? q.get("light") : beat.light,
+    cycle: Object.hasOwn(FOLIO_SYNERGIES, q.get("cycle")) ? q.get("cycle") : beat.cycle,
+    scale: SCALES.includes(q.get("scale")) ? q.get("scale") : "close",
+  };
+  let blobUrl = "";
+  const plate = imageSeed.querySelector(".seed-plate");
+  const drawSeed = (syncUrl = false) => {
+    pick("pattern").value = st.pattern;
+    pick("order").value = String(st.order);
+    pick("depth").value = String(st.depth);
+    pick("light").value = st.light;
+    pick("cycle").value = st.cycle;
+    pick("scale").value = st.scale;
+
+    const svg = patternSvg(st);
+    const phrase = patternPhrase(st);
+    const [, , question, prop] = patterns[st.pattern];
+    const folio = FOLIO_SYNERGIES[st.cycle] ?? FOLIO_SYNERGIES.A;
+    plate.innerHTML = svg;
+    plate.setAttribute("aria-label", `${phrase}, seed ${st.seed}`);
+    $("seed-question").textContent = question;
+    $("seed-prompt").value = `seamless material study on ${folio.material.replace(/-/g, " ")} with ${folio.companion.replace(/-/g, " ")}, ${phrase}, ${st.scale} view, ${st.light} light --tile --seed ${st.seed} --no text, letters, logo, watermark`;
+
+    const params = new URLSearchParams({
+      pattern: st.pattern, order: String(st.order), depth: String(st.depth),
+      seed: String(st.seed), light: st.light, cycle: st.cycle, scale: st.scale,
+    });
+    const holdHref = `/?${params}#image-seed`;
+    $("seed-hold").setAttribute("href", holdHref);
+    if (syncUrl) history.replaceState(null, "", holdHref);
+
+    const texParams = new URLSearchParams({
+      pattern: st.pattern, order: String(st.order), depth: String(st.depth),
+      seed: String(st.seed), light: st.light, scale: st.scale, format: "tile",
+    });
+    $("seed-use").setAttribute("href", `https://texture.website/${folio.material}/~${folio.companion}?${texParams}`);
+    $("seed-prop").setAttribute("href", `https://spwashi.com/play/rpg-wednesday/#prop-${prop}`);
+
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    const printLink = $("seed-print");
+    printLink.setAttribute("href", blobUrl);
+    printLink.setAttribute("download", `mutex-seed-${st.pattern}-${st.order}x${st.depth}-${st.seed}.svg`);
+  };
+
+  for (const name of ["pattern", "order", "depth", "light", "cycle", "scale"]) {
+    pick(name).addEventListener("change", () => {
+      const val = pick(name).value;
+      st[name] = (name === "order" || name === "depth") ? Number(val) : val;
+      drawSeed(true);
+    });
+  }
+  $("new-seed")?.addEventListener("click", () => {
+    st.seed = (((Math.imul(st.seed, 1664525) + 1013904223) >>> 0) % 999_983) + 1;
+    drawSeed(true);
+  });
+  $("live-seed")?.addEventListener("click", () => {
+    Object.assign(st, liveBeat());
+    drawSeed(true);
+  });
+  imageSeed.hidden = false;
+  drawSeed(false);
+}

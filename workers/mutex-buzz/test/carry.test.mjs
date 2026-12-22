@@ -265,4 +265,19 @@ test('prime subdivisions and folio synergies yield deterministic Spw seeds acros
   }
   const home = readFileSync(path.join(assets, 'index.html'), 'utf8');
   assert.ok(home.includes('id="prime-ticks"') && home.includes('id="seed-line"') && home.includes('id="copy-seed"'));
+  assert.ok(home.includes('id="image-seed"') && home.includes('id="seed-use"'));
+});
+
+test('shared folio-pattern.js produces deterministic radial symmetry identical to texture.website', async () => {
+  const { patternPhrase, patternSvg, patterns, readPattern } = await import('../assets/folio-pattern.js');
+  const texCopy = readFileSync(path.join(repo, 'workers/texture-website/assets/folio-pattern.js'), 'utf8');
+  assert.equal(readFileSync(path.join(assets, 'folio-pattern.js'), 'utf8'), texCopy);
+  const spec = readPattern(new URLSearchParams('pattern=seam&order=8&depth=4&seed=4213'));
+  assert.deepEqual(spec, { pattern: 'seam', order: 8, depth: 4, seed: 4213 });
+  assert.equal(Object.keys(patterns).length, 4);
+  const svgA = patternSvg(spec);
+  const svgB = patternSvg(spec);
+  assert.equal(svgA, svgB);
+  assert.match(svgA, /^<svg /);
+  assert.ok(patternPhrase(spec).includes('8-fold radial symmetry'));
 });

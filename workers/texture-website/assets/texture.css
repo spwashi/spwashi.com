@@ -55,7 +55,16 @@ body.composed .ladders:not([hidden]) { display: grid; }
 .slide-head .fig { color: var(--accent); font-weight: 600; }
 .slide-head .when { color: var(--muted); }
 
-.stage { position: relative; aspect-ratio: 1 / 1; max-height: 70vh; margin: 0 auto; overflow: hidden; background: var(--faint); outline: 1px solid var(--rule); cursor: grab; }
+.stage { position: relative; aspect-ratio: 1 / 1; max-height: 70vh; margin: 0 auto; overflow: hidden; background: var(--faint); outline: 1px solid var(--rule); cursor: grab; contain: layout paint; }
+.fold-print { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: grid; place-items: center; padding: 5%; color: color-mix(in srgb, var(--ink) 86%, var(--accent) 14%); filter: drop-shadow(0 0 1.2px color-mix(in srgb, var(--ground) 82%, transparent)); opacity: 0.88; }
+.fold-print:empty { display: none; }
+.fold-print svg { width: 100%; height: 100%; display: block; }
+.fold-print[data-tiled="1"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); padding: 0; }
+.fold-rail { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem 0.9rem; margin: 0 auto; padding: 0.5rem 0.85rem; border: 1px solid var(--faint); border-top: 0; background: var(--paper-lift); font: 500 0.66rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.09em; font-variant-numeric: tabular-nums; color: var(--muted); }
+.fold-rail label { display: inline-flex; align-items: center; gap: 0.42rem; }
+.fold-rail select { font: 500 0.74rem/1.2 var(--mono); text-transform: none; letter-spacing: 0; color: var(--ink); background: var(--ground); border: 1px solid var(--rule-soft); border-radius: 2px; padding: 0.28rem 0.48rem; min-height: 32px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.fold-rail select:disabled, .fold-rail button:disabled { opacity: 0.4; cursor: default; }
+:root[data-still] .fold-rail { display: none; }
 .stage.split { cursor: ew-resize; }
 .stage[data-relighting] { cursor: grabbing; touch-action: none; }
 .stage-light-ray { position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 160ms ease; background: radial-gradient(circle 120px at var(--lamp-x, 50%) var(--lamp-y, 50%), rgba(255, 245, 220, 0.32), transparent 72%); }
@@ -424,7 +433,7 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 :root[data-still="pure"] .still-context { display: none; }
 :root[data-still="pure"] .slide { border-top: 0; }
 @media (pointer: coarse) {
-  .rungs button, .rungs a, .views a, .ext, .pivot button, .pivot-link, .tools button, .tools a, .spw-persona-btn, .spw-slot, .tile-toggle, .layer-input, .layer-add, .layer-reset, .rel-select, .catalog-filters button, .day-step, .stepper button, .studio-toggle, .panel-actions .action { min-height: 44px; }
+  .rungs button, .rungs a, .views a, .ext, .pivot button, .pivot-link, .tools button, .tools a, .spw-persona-btn, .spw-slot, .tile-toggle, .fold-rail select, .fold-next, .layer-input, .layer-add, .layer-reset, .rel-select, .catalog-filters button, .day-step, .stepper button, .studio-toggle, .panel-actions .action { min-height: 44px; }
   .gradient-field input[type="range"] { min-height: 44px; }
 }
 

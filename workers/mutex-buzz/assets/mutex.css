@@ -146,6 +146,27 @@ html.return .explain:not(.read) > summary .kicker::after { content: " · open"; 
 #copy-seed { font: 600 0.8125rem/1 var(--mono); color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 0 14px; min-height: 40px; cursor: pointer; }
 #copy-seed:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 
+/* Deterministic symmetry seed bench shared with texture.website. */
+#image-seed { margin: 14px 0 16px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--well); container-type: inline-size; }
+#image-seed[hidden] { display: none; }
+#image-seed h3 { margin: 0 0 10px; font: 600 0.95rem/1.3 var(--mono); color: var(--accent); letter-spacing: 0.01em; }
+.seed-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+@container (min-width: 28rem) {
+  .seed-desk { grid-template-columns: minmax(9.5rem, 13rem) minmax(0, 1fr); }
+}
+.seed-plate { aspect-ratio: 1 / 1; width: 100%; display: grid; place-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(circle at center, rgba(255, 197, 61, 0.08), rgba(11, 8, 5, 0.96) 72%); overflow: hidden; }
+.seed-plate svg { width: 100%; height: 100%; display: block; }
+.seed-knobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.seed-knobs label, #image-seed > label { display: grid; gap: 4px; font: 500 0.75rem/1.3 var(--mono); color: var(--muted); }
+.seed-knobs select { width: 100%; min-width: 0; min-height: 40px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: 0.8125rem/1.3 var(--mono); font-variant-numeric: tabular-nums; cursor: pointer; }
+.seed-knobs select:focus-visible, #seed-prompt:focus-visible, .seed-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#seed-question { margin: 10px 0 8px; font-size: 0.92rem; color: var(--fg); }
+.seed-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.seed-tools button { font: 600 0.78rem/1 var(--mono); color: var(--ink); background: var(--accent); border: 0; border-radius: 999px; padding: 0 14px; min-height: 40px; cursor: pointer; }
+.seed-tools #live-seed { color: var(--accent); background: none; border: 1px solid var(--accent); }
+#seed-prompt { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: 0.78rem/1.45 var(--mono); resize: vertical; }
+#image-seed nav { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; font: 0.8125rem/1.4 var(--mono); }
+
 /* Use the lock: what another page, a calendar, or a program can take from it. */
 .uses { min-width: 0; }
 .uses code { font: 0.75rem/1.5 var(--mono); color: var(--fg); overflow-wrap: anywhere; }

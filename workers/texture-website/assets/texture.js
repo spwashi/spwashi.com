@@ -11,6 +11,7 @@ import { nearWord, readNote } from "/lib/near-word.js";
 import { attachPinch, wasPinch } from "/pinch.js";
 import { hasSetRing, mountSetRing, openSetRing, spw64 } from "/set-ring.js";
 import { mountTextScale } from "/text-scale.js";
+import { patternPhrase, patternSvg, patterns, readPattern } from "/folio-pattern.js";
 // prompt. Each word in the path is a material, bottom first; a mark before a word
 // is how it meets the one before (~ drifting through, * heavy with). Each ladder
 // (scale, light, wear, process, scene, format) is a row of words written into the
@@ -103,9 +104,11 @@ function stateOf(url, vocab) {
   const gradients = craftGradients(profile, craft?.values, baseGradients);
   const srefCustom = parseMidjourneyInput(q.get("sref-url"))["sref-url"] ?? null;
   const mix = Number.parseFloat(q.get("palMix") ?? "1");
+  const parsedSeed = num("seed", 0, 4294967295);
+  const symmetry = readPattern(q, { pattern: "", order: 6, depth: 3, seed: parsedSeed ?? (dayNumber(day) * 97 + 13) });
   return {
-    day, ladders, view, posture, gradients, baseGradients, craft, paletteMix: Number.isFinite(mix) ? Math.max(0, Math.min(1, mix)) : 1,
-    params: { chaos: num("chaos", 0, 100), weird: num("weird", 0, 3000), stylize: num("stylize", 0, 1000), seed: num("seed", 0, 4294967295), sw: num("sw", 0, 1000), raw: q.has("raw"), v82: q.get("v") === "8.2", sref, srefCustom },
+    day, ladders, view, posture, gradients, baseGradients, craft, symmetry, paletteMix: Number.isFinite(mix) ? Math.max(0, Math.min(1, mix)) : 1,
+    params: { chaos: num("chaos", 0, 100), weird: num("weird", 0, 3000), stylize: num("stylize", 0, 1000), seed: parsedSeed, sw: num("sw", 0, 1000), raw: q.has("raw"), v82: q.get("v") === "8.2", sref, srefCustom },
     perm: q.get("perm") in vocab.ladders ? q.get("perm") : null,
     weigh: q.has("weigh"),
     exclude: (q.get("exclude") ?? "").replace(/[^a-z0-9 -]+/gi, "").trim().slice(0, 40),
@@ -150,15 +153,16 @@ function anatomy(vocab, state) {
     : sentence(vocab, state.layers);
   const subject = [materialSubject, ...Object.entries(state.craft?.values ?? {}).map(([key, value]) => `${value} ${key}`)].join(", ");
   const posturePhrase = [state.posture ? vocab.postures?.[state.posture]?.phrase ?? "" : "", ...gradientPhrases(state.gradients ?? SHADER_DEFAULTS)].filter(Boolean).join(", ");
+  const symPhrase = state.symmetry?.pattern ? patternPhrase(state.symmetry) : "";
   // The palette is a look, so every view names it when it is set.
-  if (state.view === "minimalist") return [["subject", `${vocab.formats[format].lead} ${subject}`], ["light", lit(light)], ["posture", posturePhrase], ["palette", p.palette?.[palette] ?? ""]];
+  if (state.view === "minimalist") return [["subject", `${vocab.formats[format].lead} ${subject}`], ["symmetry", symPhrase], ["light", lit(light)], ["posture", posturePhrase], ["palette", p.palette?.[palette] ?? ""]];
   if (state.view === "story-designer") {
     // A story opens on its setting, then what it is made of: "a floor of rain on glass heavy with moquette".
     const SETTING = { wall: "a wall", floor: "a floor", table: "a tabletop", costume: "a costume", sky: "a sky", page: "a page" };
-    return [["setting", `${SETTING[scene]} of ${subject}`], ["light", lit(light)], ["posture", posturePhrase],
+    return [["setting", `${SETTING[scene]} of ${subject}`], ["symmetry", symPhrase], ["light", lit(light)], ["posture", posturePhrase],
       ["wear", p.wear[wear]], ["palette", p.palette?.[palette] ?? ""], ["trace", p.trace[trace]], ["moment", p.beat[beat]], ["lens", p.lens[lens]]];
   }
-  return [["subject", `${vocab.formats[format].lead} ${subject}`], ["scale", phrase("scale", scale)], ["light", lit(light)], ["posture", posturePhrase],
+  return [["subject", `${vocab.formats[format].lead} ${subject}`], ["symmetry", symPhrase], ["scale", phrase("scale", scale)], ["light", lit(light)], ["posture", posturePhrase],
     ["wear", [p.wear[wear], ...qualities(vocab, state.layers)].join(", ")], ["process", phrase("process", process)], ["palette", phrase("palette", palette)],
     ["scene", phrase("scene", scene)], ["lens", phrase("lens", lens)]];
 }
@@ -182,9 +186,10 @@ function parameters(vocab, state, styleImages = null) {
   const selected = resolveSref(vocab, state);
   const srefUrl = styleImages ? styleImages.join(" ") : selected.url;
   const sw = state.params.sw ?? (styleImages ? 250 : selected.sw);
+  const activeSeed = seed !== null ? seed : (state.symmetry?.pattern ? state.symmetry.seed : null);
   return [vocab.formats[state.ladders.format].params, no,
     chaos ? `--chaos ${chaos}` : "", weird ? `--weird ${weird}` : "", stylize !== null && stylize !== 100 ? `--stylize ${stylize}` : "",
-    raw ? "--raw" : "", srefUrl ? `--sref ${srefUrl} --sw ${sw}` : "", v82 ? "--v 8.2" : "", seed !== null ? `--seed ${seed}` : ""].filter(Boolean).join(" ");
+    raw ? "--raw" : "", srefUrl ? `--sref ${srefUrl} --sw ${sw}` : "", v82 ? "--v 8.2" : "", activeSeed !== null ? `--seed ${activeSeed}` : ""].filter(Boolean).join(" ");
 }
 
 function prompts(vocab, state, styleImages = null) {
@@ -349,6 +354,17 @@ function drawStage(vocab, state, stageGl = null) {
   $(".layers").style.filter = "url(#material)";
   const glOk = Boolean(stageGl?.update(vocab, state, { tiled, gradients: state.gradients ?? SHADER_DEFAULTS }));
   stage.dataset.gl = glOk ? "on" : "";
+  const foldPrint = $(".fold-print");
+  if (foldPrint) {
+    if (state.symmetry?.pattern) {
+      const svg = patternSvg({ ...state.symmetry, stroke: "currentColor" });
+      foldPrint.dataset.tiled = tiled ? "1" : "";
+      foldPrint.innerHTML = tiled ? svg.repeat(4) : svg;
+    } else {
+      foldPrint.dataset.tiled = "";
+      foldPrint.replaceChildren();
+    }
+  }
   // Split: the same layers with no filter, clipped to the left of the line, so the tuning reads as a before and after.
   const drawn = $(".layers-drawn");
   if (drawn) drawn.replaceChildren(...(stage.classList.contains("split") ? [...$(".layers").children].map((layer) => layer.cloneNode(true)) : []));
@@ -356,6 +372,54 @@ function drawStage(vocab, state, stageGl = null) {
   bubble.hidden = !state.say;
   bubble.textContent = state.say;
   bubble.dataset.shape = { "~": "thought", "?": "question", "!": "burst" }[state.as] ?? "statement";
+}
+
+/** Symmetric radial-cut controls shared with mutex.buzz (folio-pattern.js). */
+function drawFoldRail(state, url, onCommit) {
+  const rail = $(".fold-rail");
+  if (!rail) return;
+  const pick = (name) => rail.querySelector(`select[name="${name}"]`);
+  const patternSel = pick("pattern");
+  const orderSel = pick("order");
+  const depthSel = pick("depth");
+  const nextBtn = rail.querySelector(".fold-next");
+  if (!rail.dataset.bound) {
+    rail.dataset.bound = "1";
+    for (const [k, [name]] of Object.entries(patterns)) patternSel.add(new Option(name, k));
+    for (let i = 3; i <= 12; i += 1) orderSel.add(new Option(`${i}-fold`, String(i)));
+    for (let i = 1; i <= 5; i += 1) depthSel.add(new Option(`${i}`, String(i)));
+    const commit = () => {
+      const kind = patternSel.value;
+      if (!kind) {
+        url.searchParams.delete("pattern");
+        url.searchParams.delete("order");
+        url.searchParams.delete("depth");
+      } else {
+        url.searchParams.set("pattern", kind);
+        url.searchParams.set("order", orderSel.value);
+        url.searchParams.set("depth", depthSel.value);
+        if (!url.searchParams.has("seed")) url.searchParams.set("seed", String(state.symmetry?.seed ?? 13));
+      }
+      onCommit();
+    };
+    for (const sel of [patternSel, orderSel, depthSel]) sel.addEventListener("change", commit);
+    nextBtn?.addEventListener("click", () => {
+      const cur = Number.parseInt(url.searchParams.get("seed") ?? "", 10);
+      const base = Number.isFinite(cur) ? cur : (state.symmetry?.seed ?? 13);
+      const next = (((Math.imul(base, 1664525) + 1013904223) >>> 0) % 999_983) + 1;
+      if (!patternSel.value) url.searchParams.set("pattern", "seam");
+      url.searchParams.set("order", orderSel.value);
+      url.searchParams.set("depth", depthSel.value);
+      url.searchParams.set("seed", String(next));
+      onCommit();
+    });
+  }
+  const sym = state.symmetry ?? { pattern: "", order: 6, depth: 3 };
+  patternSel.value = sym.pattern || "";
+  orderSel.value = String(sym.order);
+  depthSel.value = String(sym.depth);
+  orderSel.disabled = !sym.pattern;
+  depthSel.disabled = !sym.pattern;
 }
 
 /** Tactile Midjourney study ingredients & 4 continuous optical gradient sliders (live at 60fps in WebGL). */
@@ -1316,6 +1380,10 @@ async function main() {
       render("persona");
     };
     drawStage(vocab, state, stageGl);
+    drawFoldRail(state, url, () => {
+      history.replaceState(null, "", url);
+      render();
+    });
     drawShaderConsole(vocab, state, url, stageGl, () => {
       history.replaceState(null, "", url);
       render();
