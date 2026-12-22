@@ -142,6 +142,7 @@ export function spawnDevServer(port) {
     'scripts/dev-server.mjs',
     '--host', '127.0.0.1',
     '--port', String(port),
+    '--no-watch',
   ], {
     cwd: ROOT,
     stdio: ['ignore', 'pipe', 'pipe'],

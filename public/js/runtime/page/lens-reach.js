@@ -25,8 +25,8 @@ export const LENS_REACH_LIFT = 1.8;
 export const LENS_REACH_MIN_HANDLES = 2;
 
 const FRAME_SELECTOR = 'section.spw-frame[id]';
-const PROFILE_TARGET_SELECTOR = 'section.spw-frame[id], main .spw-card, main .frame-card, main .spw-panel, main .spw-visual-link-card, main .home-discovery-card, main .spw-wisdom-card, main .returner-card, main .spw-chip[data-spw-semantic-expression]';
-const RECEDE_CARD_SELECTOR = '.spw-card, .frame-card, .frame-grid > .spw-panel, .spw-panel[data-spw-kind="card"], .spw-panel[data-spw-lens-pass], .spw-visual-link-card, .home-discovery-card, .spw-wisdom-card, .returner-card';
+const PROFILE_TARGET_SELECTOR = 'section.spw-frame[id], main .spw-card, main .frame-card, main .spw-panel, main .spw-visual-link-card, main .home-discovery-card, main .spw-wisdom-card, main .returner-card, main .gratitude-card, main .entrance-role-hooks > li, main .spw-chip[data-spw-semantic-expression]';
+const RECEDE_CARD_SELECTOR = '.spw-card, .frame-card, .frame-grid > .spw-panel, .spw-panel[data-spw-kind="card"], .spw-panel[data-spw-lens-pass], .spw-visual-link-card, .home-discovery-card, .spw-wisdom-card, .returner-card, .gratitude-card, .entrance-role-hooks > li';
 const HANDLE_SELECTOR = '[data-spw-operator]';
 
 const DEFAULT_PROFILE_SETTINGS = Object.freeze({

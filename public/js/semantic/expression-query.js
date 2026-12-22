@@ -639,18 +639,22 @@ const LENS_AFFINITY_TERMS = Object.freeze({
   reading: Object.freeze([
     'read', 'reading', 'editorial', 'narrative', 'prose', 'story', 'essay', 'person',
     'notes', 'field', 'kitchen', 'recipe', 'recipes', 'book', 'curriculum', 'topics', 'guide', 'dispatch', 'journal',
+    'learning', 'tactile', 'cook', 'visitor',
   ]),
   systems: Object.freeze([
     'systems', 'system', 'syntax', 'runtime', 'kernel', 'structure', 'build', 'software', 'workbench', 'parser', 'lattice', 'machine',
     'spw', 'component', 'components', 'css', 'layer', 'layers', 'tool', 'tools', 'protocol', 'architecture', 'audit', 'sense', 'gate',
+    'fragments', 'theory', 'design',
   ]),
   play: Object.freeze([
     'play', 'table', 'lore', 'game', 'boonhonk', 'magic', 'card', 'quest', 'world', 'rpg',
     'character', 'characters', 'wednesday', 'pie', 'town', 'library', 'cast', 'session', 'campaign', 'wonder', 'scene',
+    'lattice', 'garden', 'community', 'svg',
   ]),
   studio: Object.freeze([
     'studio', 'art', 'craft', 'design', 'folio', 'material', 'texture', 'canvas', 'visual', 'making',
     'folios', 'print', 'prints', 'edition', 'editions', 'commission', 'support', 'funding', 'cards', 'offer', 'services', 'broadside', 'client', 'work',
+    'hospitality', 'collaboration', 'join', 'world',
   ]),
   syntax: Object.freeze(['syntax', 'grammar', 'parser', 'operator', 'operators', 'brace', 'token', 'ast', 'spw', 'expression']),
   inspect: Object.freeze(['inspect', 'audit', 'diagnostics', 'probe', 'parse', 'structure', 'measure', 'receipt', 'sense', 'gate']),

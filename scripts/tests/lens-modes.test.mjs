@@ -465,6 +465,105 @@ test('writeLensModeState updates active lens before scoring reach and supports r
   }
 });
 
+test('resolveSustainedLensChoice translates cross-route lenses via affinity and unique seat operators', () => {
+  const prevSession = globalThis.sessionStorage;
+  const storage = makeFakeStorage();
+  globalThis.sessionStorage = storage;
+  try {
+    // Build (^systems) carried onto /about/ (.reading, ^kernel, ~lattice, @hospitality) -> ^kernel
+    writeSustainedLens({ mode: 'systems', group: 'home-lens', operator: 'integration' }, storage);
+    const aboutGroups = new Map([
+      ['about-lens', [
+        makeFakeEl('button', { 'data-set-mode': 'reading', 'data-spw-operator': 'ground' }),
+        makeFakeEl('button', { 'data-set-mode': 'kernel', 'data-spw-operator': 'integration' }),
+        makeFakeEl('button', { 'data-set-mode': 'lattice', 'data-spw-operator': 'potential' }),
+        makeFakeEl('button', { 'data-set-mode': 'hospitality', 'data-spw-operator': 'perspective' }),
+      ]],
+    ]);
+    assert.deepEqual(resolveSustainedLensChoice(aboutGroups, { documentElement: { dataset: {} } }), {
+      group: 'about-lens',
+      mode: 'kernel',
+      source: 'sustained',
+    });
+
+    // Studio (@studio) carried onto /topics/ ([systems], [learning], [making], [current] all mode operator) -> [making]
+    writeSustainedLens({ mode: 'studio', group: 'home-lens', operator: 'perspective' }, storage);
+    const topicsGroups = new Map([
+      ['topic-route-lanes', [
+        makeFakeEl('button', { 'data-set-mode': 'systems', 'data-spw-operator': 'mode' }),
+        makeFakeEl('button', { 'data-set-mode': 'learning', 'data-spw-operator': 'mode' }),
+        makeFakeEl('button', { 'data-set-mode': 'making', 'data-spw-operator': 'mode' }),
+        makeFakeEl('button', { 'data-set-mode': 'current', 'data-spw-operator': 'mode' }),
+      ]],
+    ]);
+    assert.deepEqual(resolveSustainedLensChoice(topicsGroups, { documentElement: { dataset: {} } }), {
+      group: 'topic-route-lanes',
+      mode: 'making',
+      source: 'sustained',
+    });
+
+    // Studio (@studio) carried onto /about/ -> @hospitality
+    assert.deepEqual(resolveSustainedLensChoice(aboutGroups, { documentElement: { dataset: {} } }), {
+      group: 'about-lens',
+      mode: 'hospitality',
+      source: 'sustained',
+    });
+  } finally {
+    globalThis.sessionStorage = prevSession;
+  }
+});
+
+test('secondary initial switches on multi-switch routes do not clobber an engaged root lens', () => {
+  const prevSession = globalThis.sessionStorage;
+  globalThis.sessionStorage = makeFakeStorage();
+  try {
+    const primaryBtn = makeFakeEl('button', {
+      'data-mode-group': 'syntax-lens',
+      'data-set-mode': 'syntax',
+      'data-spw-operator': 'integration',
+    });
+    const secondaryBtn = makeFakeEl('button', {
+      'data-mode-group': 'grammar-lens',
+      'data-set-mode': 'operators',
+      'data-spw-operator': 'ground',
+    });
+    const fakeDoc = {
+      nodeType: 9,
+      documentElement: { dataset: {} },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+
+    writeLensModeState({
+      group: 'syntax-lens',
+      mode: 'syntax',
+      buttons: [primaryBtn],
+      panels: [],
+      root: fakeDoc,
+      source: 'sustained',
+    });
+    assert.equal(fakeDoc.documentElement.dataset.spwActiveLensGroup, 'syntax-lens');
+    assert.equal(fakeDoc.documentElement.dataset.spwActiveLensMode, 'syntax');
+    assert.equal(fakeDoc.documentElement.dataset.spwActiveLensSource, 'sustained');
+
+    // Second switch on same page opens passively on its default seat
+    writeLensModeState({
+      group: 'grammar-lens',
+      mode: 'operators',
+      buttons: [secondaryBtn],
+      panels: [],
+      root: fakeDoc,
+      source: 'initial',
+    });
+    assert.equal(secondaryBtn.getAttribute('aria-pressed'), 'true');
+    assert.equal(fakeDoc.documentElement.dataset.spwActiveLensGroup, 'syntax-lens', 'keeps engaged primary group');
+    assert.equal(fakeDoc.documentElement.dataset.spwActiveLensMode, 'syntax', 'keeps engaged primary mode');
+    assert.equal(fakeDoc.documentElement.dataset.spwActiveLensSource, 'sustained', 'keeps sustained source');
+  } finally {
+    globalThis.sessionStorage = prevSession;
+  }
+});
+
 test('an untouched setting is not a choice: only the picked lens lights a card', () => {
   assert.equal(chosenProfile({ posture: 'reading', lens: 'studio' }).posture, '');
   assert.equal(chosenProfile({ posture: 'making' }).posture, 'making');

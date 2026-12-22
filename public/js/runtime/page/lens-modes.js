@@ -4,6 +4,7 @@ import {
   FRAME_SELECTOR,
   prefersReducedMotion,
 } from '/public/js/kernel/dom-contracts.js';
+import { getOperatorDefinition } from '/public/js/kernel/operator-detection.js';
 import { composeModeSeatExpression } from '/public/js/semantic/spw-compose.js';
 import { ensureViewTransitionTap } from '/public/js/kernel/view-transition-tap.js';
 import { readSustainedLens, writeSustainedLens } from '/public/js/kernel/visit-intent.js';
@@ -296,20 +297,33 @@ export function resolveSustainedLensChoice(grouped, doc = globalThis.document) {
   }
 
   const profile = chosenProfile(readActiveProfile(doc, { sustained }));
-  if (!profile.isCustom) return null;
+  const hasSustainedSignal = Boolean(sustained?.mode || sustained?.operator);
+  if (!profile.isCustom && !hasSustainedSignal) return null;
+
+  const sustainedOp = getOperatorDefinition(sustained?.operator || profile.operator || '')?.type || '';
+  const minScore = hasSustainedSignal ? 2 : 4;
+  const resolvedSource = hasSustainedSignal ? 'sustained' : 'profile';
 
   let best = null;
   for (const [group, buttons] of grouped.entries()) {
+    const opCounts = new Map();
+    for (const button of buttons) {
+      const btnOp = getOperatorDefinition(button.getAttribute?.('data-spw-operator') || button.dataset?.spwOperator || '')?.type || '';
+      if (btnOp) opCounts.set(btnOp, (opCounts.get(btnOp) || 0) + 1);
+    }
+
     for (const button of buttons) {
       const mode = button.getAttribute('data-set-mode');
       if (!mode) continue;
+      const btnOp = getOperatorDefinition(button.getAttribute?.('data-spw-operator') || button.dataset?.spwOperator || '')?.type || '';
       const match = matchesActiveProfile({
         lensPass: mode,
         expression: button.dataset?.spwSemanticExpression || '',
-        operator: button.getAttribute('data-spw-operator') || '',
       }, profile);
-      if (match.score >= 4 && (!best || match.score > best.score)) {
-        best = { group, mode, score: match.score, source: 'profile' };
+      const uniqueOpBonus = (sustainedOp && btnOp && btnOp === sustainedOp && opCounts.get(btnOp) === 1) ? 3 : 0;
+      const totalScore = match.score + uniqueOpBonus;
+      if (totalScore >= minScore && (!best || totalScore > best.score)) {
+        best = { group, mode, score: totalScore, source: resolvedSource };
       }
     }
   }
@@ -397,43 +411,54 @@ export function writeLensModeState({
   const lensImpact = activeButton?.dataset?.spwLensImpact
     || LENS_MODE_IMPACTS[resolvedMode] || `${group}-emphasis`;
 
-  // Commit document lens state and sustained session memory before evaluating
-  // profile reach so syncProfileCopySelections and matchesActiveProfile score
-  // the newly selected seat rather than the previous one.
-  doc.documentElement.dataset.spwActiveLensGroup = group;
-  doc.documentElement.dataset.spwActiveLensMode = resolvedMode;
-  doc.documentElement.dataset.spwActiveLensImpact = lensImpact;
-  // Route CSS reads the source to tell the seat a page opens on from one a
-  // reader or a link chose: the opening seat reweights nothing.
-  doc.documentElement.dataset.spwActiveLensSource = source;
+  const rootDataset = doc.documentElement?.dataset || {};
+  const preserveEngagedRoot = source === 'initial'
+    && !release
+    && Boolean(rootDataset.spwActiveLensSource)
+    && rootDataset.spwActiveLensSource !== 'initial'
+    && Boolean(rootDataset.spwActiveLensGroup)
+    && rootDataset.spwActiveLensGroup !== group;
 
   const activeOperator = activeButton?.dataset?.spwOperator
     || activeButton?.getAttribute?.('data-spw-operator')
     || (source !== 'initial' ? readSustainedLens()?.operator : '')
     || '';
 
-  if (release) {
-    forgetLensMode(view);
-    writeSustainedLens(null);
-  } else if (readerChose) {
-    rememberLensMode(group, resolvedMode, view);
-    const current = readSustainedLens();
-    writeSustainedLens({
+  let fieldResult = null;
+  if (!preserveEngagedRoot) {
+    // Commit document lens state and sustained session memory before evaluating
+    // profile reach so syncProfileCopySelections and matchesActiveProfile score
+    // the newly selected seat rather than the previous one.
+    rootDataset.spwActiveLensGroup = group;
+    rootDataset.spwActiveLensMode = resolvedMode;
+    rootDataset.spwActiveLensImpact = lensImpact;
+    // Route CSS reads the source to tell the seat a page opens on from one a
+    // reader or a link chose: the opening seat reweights nothing.
+    rootDataset.spwActiveLensSource = source;
+
+    if (release) {
+      forgetLensMode(view);
+      writeSustainedLens(null);
+    } else if (readerChose) {
+      rememberLensMode(group, resolvedMode, view);
+      const current = readSustainedLens();
+      writeSustainedLens({
+        mode: resolvedMode,
+        group,
+        operator: activeOperator,
+        filterMode: rootDataset.spwLensFilter || current?.filterMode || '',
+      });
+    }
+
+    // The page's two readings of the seat, declared and parsed, plus profile reach
+    // across cards/frames/copy layers when a reader or active profile drives the seat.
+    fieldResult = applyProfileLensField(doc, {
       mode: resolvedMode,
-      group,
       operator: activeOperator,
-      filterMode: doc.documentElement?.dataset?.spwLensFilter || current?.filterMode || '',
+      exclude: activeButton?.closest?.('section.spw-frame') || null,
+      source,
     });
   }
-
-  // The page's two readings of the seat, declared and parsed, plus profile reach
-  // across cards/frames/copy layers when a reader or active profile drives the seat.
-  const fieldResult = applyProfileLensField(doc, {
-    mode: resolvedMode,
-    operator: activeOperator,
-    exclude: activeButton?.closest?.('section.spw-frame') || null,
-    source,
-  });
   const reach = pageTakesLensReach(doc) && fieldResult?.reachSummary
     ? describeLensReachSummary(fieldResult.reachSummary)
     : (fieldResult?.profileMatched ? `${fieldResult.profileMatched} profile match${fieldResult.profileMatched === 1 ? '' : 'es'}` : '');
@@ -444,7 +469,9 @@ export function writeLensModeState({
     host: primaryHost,
     reach,
   });
-  doc.documentElement.dataset.spwActiveLensFeedback = lensFeedback;
+  if (!preserveEngagedRoot) {
+    rootDataset.spwActiveLensFeedback = lensFeedback;
+  }
 
   for (const switchEl of findLensModeSwitches(buttons)) {
     switchEl.dataset.spwLensGroup = group;

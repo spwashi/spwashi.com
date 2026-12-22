@@ -32,6 +32,10 @@ const IGNORED_PREFIXES = [
   'public/images/renders/_raw-2x2',
 ];
 
+const WATCH_IGNORED_PREFIXES = [
+  'design/components/captures/runs',
+];
+
 const MIME_TYPES = new Map([
   ['.css', 'text/css; charset=utf-8'],
   ['.gif', 'image/gif'],
@@ -107,6 +111,7 @@ function parseArgs(argv) {
     open: false,
     path: '',
     port: DEFAULT_PORT,
+    watch: true,
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -114,6 +119,11 @@ function parseArgs(argv) {
 
     if (arg === '--help' || arg === '-h') {
       options.help = true;
+      continue;
+    }
+
+    if (arg === '--no-watch') {
+      options.watch = false;
       continue;
     }
 
@@ -315,8 +325,16 @@ function scheduleChangeBroadcast(changedPath) {
   pendingTimer = setTimeout(flushPendingChanges, 80);
 }
 
+function shouldIgnoreWatchPath(targetPath) {
+  if (shouldIgnorePath(targetPath)) return true;
+  const relativePath = path.relative(ROOT_DIR, targetPath);
+  if (!relativePath || relativePath.startsWith('..')) return false;
+  const normalizedPath = toPosixPath(relativePath);
+  return WATCH_IGNORED_PREFIXES.some((prefix) => normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`));
+}
+
 async function watchTree(directoryPath) {
-  if (watcherRegistry.has(directoryPath) || shouldIgnorePath(directoryPath)) return;
+  if (watcherRegistry.has(directoryPath) || shouldIgnoreWatchPath(directoryPath)) return;
 
   let entries;
   try {
@@ -459,7 +477,9 @@ if (options.help) {
   process.exit(0);
 }
 
-await startWatchers();
+if (options.watch) {
+  await startWatchers();
+}
 
 const server = http.createServer((request, response) => {
   handleRequest(request, response).catch((error) => {

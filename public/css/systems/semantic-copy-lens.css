@@ -357,7 +357,7 @@
   filter: saturate(0.55);
 }
 
-:where(html[data-spw-lens-filter="matched"] main :is(.spw-card, .frame-card, .frame-grid > .spw-panel, .spw-panel[data-spw-kind="card"], .spw-panel[data-spw-lens-pass], .spw-visual-link-card, .home-discovery-card, .spw-wisdom-card, .returner-card)[data-spw-lens-reach="recede"]) {
+:where(html[data-spw-lens-filter="matched"] main :is(.spw-card, .frame-card, .frame-grid > .spw-panel, .spw-panel[data-spw-kind="card"], .spw-panel[data-spw-lens-pass], .spw-visual-link-card, .home-discovery-card, .spw-wisdom-card, .returner-card, .gratitude-card, .entrance-role-hooks > li)[data-spw-lens-reach="recede"]) {
   display: none;
 }
 

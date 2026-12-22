@@ -128,7 +128,7 @@
    Declared before the narrow-host drop below so a narrow box still wins; route
    layers still own their own strips (about keeps its three-up media query). */
 :where(.spw-reason-strip, .spw-role-hooks, .spw-route-bridge__links, .frame-grid--dense, .vibe-widget-grid--compact, .domain-grid):has(> :nth-child(3):last-child) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max((100% - 2.5rem) / 3, (36rem - 100%) * 999)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max((100% - 2.5rem) / 3, (42rem - 100%) * 999)), 1fr));
 }
 
 :where(.spw-route-bridge__links, .frame-grid--dense, .domain-grid):has(> :nth-child(4):last-child) {
