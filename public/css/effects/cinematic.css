@@ -499,8 +499,13 @@
   to { stroke-dashoffset: -40; }
 }
 
+/* Written out in full, not as a shorthand: this layer comes after svg-surfaces.css, and a
+   shorthand would reset the rate and the pause that a figure's tuning sets there. */
 :where(.spw-svg-flow--animated) {
-  animation: flow-dash 4s linear infinite;
+  animation-name: flow-dash;
+  animation-duration: var(--spw-svg-motion-rate, 4s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
 :where([data-spw-charge="active"] .spw-svg-flow--animated)    { animation-duration: 2.2s; }

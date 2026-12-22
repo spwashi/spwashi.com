@@ -778,42 +778,12 @@ body[data-spw-surface="topics"] #topics-register .topic-route-lane[hidden] {
   margin-block: 0.9rem 1.1rem;
 }
 
-:where(body[data-spw-surface="topics"] #learning-postures-diagram .spw-svg-surface) {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.2), transparent 46%),
-    color-mix(in srgb, var(--topics-surface-panel-strong) 92%, var(--topics-accent-soft));
-}
-
 :where(body[data-spw-surface="topics"] #learning-postures-diagram .spw-svg-rail) {
   max-inline-size: 100%;
 }
 
 :where(body[data-spw-surface="topics"] #learning-postures-diagram .spw-svg-rail .spec-pill) {
   max-inline-size: 100%;
-}
-
-:where(body[data-spw-surface="topics"] #learning-postures-diagram .posture-node) {
-  color: var(--topics-ink);
-}
-
-:where(body[data-spw-surface="topics"] #learning-postures-diagram .posture-node--center) {
-  color: var(--topics-accent);
-}
-
-:where(body[data-spw-surface="topics"] #learning-postures-diagram .posture-node--study) {
-  color: var(--op-probe-color);
-}
-
-:where(body[data-spw-surface="topics"] #learning-postures-diagram .posture-node--stabilize) {
-  color: var(--op-ref-color);
-}
-
-:where(body[data-spw-surface="topics"] #learning-postures-diagram .posture-node--build) {
-  color: var(--op-action-color);
-}
-
-:where(body[data-spw-surface="topics"] #learning-postures-diagram .posture-node--play) {
-  color: var(--op-frame-color);
 }
 
 @media (max-width: 45rem) {

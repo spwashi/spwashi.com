@@ -17,7 +17,7 @@
     page_modes="reading inspect compare build"
     wonder="growth constraint budget"
     route_family="editorial math field-guide"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/software/parsers/|/topics/math/category-theory/|/topics/math/combinatorics/|/topics/math/number-theory/|/topics/software/schedulers/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -27,7 +27,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="growth constraint budget" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_complexity" data-spw-page-role="complexity-register" data-spw-related-routes="/topics/math/|/topics/software/parsers/|/topics/math/category-theory/|/topics/math/combinatorics/|/topics/math/number-theory/|/topics/software/schedulers/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="growth constraint budget" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_complexity" data-spw-page-role="complexity-register" data-spw-related-routes="/topics/math/|/topics/software/parsers/|/topics/math/category-theory/|/topics/math/combinatorics/|/topics/math/number-theory/|/topics/software/schedulers/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -111,23 +111,25 @@
                     <h2>Growth Curves</h2>
                 </header>
                 <p data-spw-textual-role="note">Most of the emotional difference in complexity comes from curve shape, not constant factors. A slightly steeper curve may feel harmless until scale turns it into a wall. The intuition grammar here is: what is growing, what still looks cheap at small size, where the wall first appears, and what design habit might postpone it. If you want a route where those curves stop being abstract, jump from here to the <a href="/topics/software/parsers/#parser-map">parser map</a>.</p>
-                <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
-                    <svg viewBox="0 0 720 320" role="img" aria-labelledby="complexity-curves-title complexity-curves-desc">
+                <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-persona="learner teacher engineer rendering-model">
+                    <svg class="spw-plate-art spw-plate--action" viewBox="0 0 360 246" role="img" aria-labelledby="complexity-curves-title complexity-curves-desc">
                         <title id="complexity-curves-title">Complexity growth curves</title>
-                        <desc id="complexity-curves-desc">A chart comparing logarithmic, linear, quadratic, and exponential growth over increasing input sizes.</desc>
-                        <rect x="20" y="20" width="680" height="280" rx="24" fill="rgba(255,255,255,0.88)" stroke="rgba(0,128,128,0.16)"/>
-                        <line x1="90" y1="250" x2="640" y2="250" stroke="rgba(0,128,128,0.18)" stroke-width="2"/>
-                        <line x1="90" y1="250" x2="90" y2="60" stroke="rgba(0,128,128,0.18)" stroke-width="2"/>
-                        <path d="M 90 225 C 190 210 320 182 640 150" fill="none" stroke="var(--op-topic-color, #2a8c76)" stroke-width="4"/>
-                        <path d="M 90 232 C 200 218 360 170 640 104" fill="none" stroke="var(--op-frame-color, #178282)" stroke-width="4"/>
-                        <path d="M 90 238 C 220 232 360 198 640 70" fill="none" stroke="var(--op-object-color, #c68a22)" stroke-width="4"/>
-                        <path d="M 90 242 C 200 240 290 220 360 170 C 420 128 500 62 640 38" fill="none" stroke="var(--op-probe-color, #6a3fb8)" stroke-width="4"/>
-                        <text x="640" y="154" text-anchor="end" fill="var(--op-topic-color, #2a8c76)" font-size="15">log n</text>
-                        <text x="640" y="108" text-anchor="end" fill="var(--op-frame-color, #178282)" font-size="15">n</text>
-                        <text x="640" y="74" text-anchor="end" fill="var(--op-object-color, #c68a22)" font-size="15">n²</text>
-                        <text x="640" y="42" text-anchor="end" fill="var(--op-probe-color, #6a3fb8)" font-size="15">2ⁿ</text>
-                        <text x="365" y="284" text-anchor="middle" fill="var(--ink-soft)">input size</text>
-                        <text x="44" y="155" text-anchor="middle" fill="var(--ink-soft)" transform="rotate(-90 44 155)">cost</text>
+                        <desc id="complexity-curves-desc">Four curves plotted to the same scale over inputs from one to ten. Log n barely leaves the ground, n climbs steadily, n squared leaves the plate near eight, and two to the n leaves it near six.</desc>
+                        <!-- plotted: n from 1 to 10, cost from 0 to 62 -->
+                        <path class="plate-hair plate-dark" d="M67 208V213M94 208V213M121 208V213M148 208V213M175 208V213M202 208V213M229 208V213M256 208V213M283 208V213M310 208V213"/>
+                        <path d="M67 205c3.9-1.2 15.5-4.2 23.2-7.5 7.7-3.2 15.5-7.2 23.2-12 7.7-4.7 15.5-10.2 23.2-16.5 7.7-6.2 15.5-13.2 23.2-21 7.7-7.8 15.5-16.3 23.2-25.6 7.7-9.3 15.5-19.2 23.2-30 7.7-10.7 15.5-22.2 23.2-34.5 7.7-12.2 19.3-32.5 23.2-39L252.6 208L67 208Z" fill="var(--plate-shade)"/><path d="M67 205L310 177.5L310 208L67 208Z" fill="var(--plate-face)"/>
+                        <path class="plate-hair plate-dark" d="M67 205V205M76 203.9V202.6M85 202.9V199.5M94 201.9V195.8M103 200.9V191.4M112 199.9V186.3M121 198.9V180.6M130 197.8V174.1M139 196.8V167M148 195.8V159.2M157 194.8V150.7M166 193.8V141.6M175 192.8V131.8M184 191.7V121.2M193 190.7V110.1M202 189.7V98.2M211 188.7V85.7M220 187.7V72.4M229 186.7V58.6M238 185.6V44M247 184.6V28.7M256 183.6V18.9M265 182.6V18.9M274 181.6V18.9M283 180.6V18.9M292 179.5V18.9M301 178.5V18.9"/>
+                        <path class="plate-line plate-dark" d="M67 208c5.1-.6 20.3-2.4 30.4-3.3 10.1-.9 20.3-1.4 30.4-1.9 10.1-.5 20.2-.9 30.3-1.3 10.1-.4 20.3-.7 30.4-1 10.1-.3 20.3-.6 30.4-.8 10.1-.2 20.3-.5 30.4-.7 10.1-.2 20.2-.4 30.3-.6 10.1-.2 25.3-.4 30.4-.5"/>
+                        <path class="plate-edge plate-dark" d="M67 205L310 177.5"/>
+                        <path class="plate-edge plate-dark" d="M67 205c3.9-1.2 15.5-4.2 23.2-7.5 7.7-3.2 15.5-7.2 23.2-12 7.7-4.7 15.5-10.2 23.2-16.5 7.7-6.2 15.5-13.2 23.2-21 7.7-7.8 15.5-16.3 23.2-25.6 7.7-9.3 15.5-19.2 23.2-30 7.7-10.7 15.5-22.2 23.2-34.5 7.7-12.2 19.3-32.5 23.2-39"/>
+                        <path d="M67 201.9c2.8-.6 11.1-1.9 16.7-3.3 5.6-1.4 11.1-2.9 16.7-5 5.6-2.1 11.2-4.4 16.8-7.7 5.6-3.3 11.1-6.9 16.7-11.9 5.6-5 11.1-10.5 16.7-18.2 5.6-7.7 11.1-16.1 16.7-27.9 5.6-11.8 11.1-24.8 16.7-43 5.6-18.2 14-55 16.8-66" fill="none" stroke="var(--plate-bead)" stroke-width="3.6" stroke-linecap="round"/>
+                        <path class="plate-edge plate-dark" d="M40 14V208H332"/>
+                        <text class="plate-word" x="186" y="40" text-anchor="end">2ⁿ</text>
+                        <text class="plate-word" x="233" y="40" text-anchor="end">n²</text>
+                        <text class="plate-word" x="318" y="181">n</text>
+                        <text class="plate-word" x="176" y="232" text-anchor="middle">input size</text>
+                        <text class="plate-word" x="26" y="118" text-anchor="middle" transform="rotate(-90 26 118)">cost</text>
+                        <text class="plate-word" x="318" y="200" style="font-size:11.5px">log n</text>
                     </svg>
                     <figcaption data-spw-textual-role="note">Complexity is often felt as curve shape. The later sections connect that feeling back to parser design and memory management rather than leaving it as a detached graph. The main semantic move is simple: a curve is a picture of how quickly your luck runs out.</figcaption>
                 </figure>

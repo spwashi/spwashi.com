@@ -696,7 +696,7 @@ html[data-spw-high-contrast="on"] [data-spw-features~="svg-surfaces"] .spw-svg-f
 
 .spw-svg-rail {
     display: flex;
-    flex-wrap: wrap;
+    flex-flow: row wrap; /* a rail is an <aside>, and the shell lays those out as a column */
     gap: var(--space-2xs, 0.36rem);
     align-content: start;
     margin: 0;
@@ -863,9 +863,10 @@ html[data-spw-viewport-tier="mid"][data-spw-pointer-mode="coarse"] [data-spw-fea
 }
 
 /* ─── Persona facet ───────────────────────────────────────────────────── */
-/* Audiences live on data-spw-svg-persona; titles stay geometry-first. */
+/* Audiences live on data-spw-svg-persona; titles stay geometry-first. attr() reads only the
+   element it is on, so a figure that shows the line repeats the attribute on its caption. */
 
-:where(.spw-svg-figure[data-spw-svg-persona] > figcaption)::before {
+:where(.spw-svg-figure > figcaption[data-spw-svg-persona])::before {
     content: "audiences · " attr(data-spw-svg-persona);
     display: block;
     margin-block-end: 0.4rem;

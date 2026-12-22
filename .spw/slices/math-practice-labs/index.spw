@@ -20,6 +20,7 @@
 ][reg=set]
 
 @runtime_module: ~"../../../public/js/modules/math/diagrams.js"
+@drawings_module: ~"../../../public/js/modules/math/plates.js"
 
 @practice_beds: #[
   reading: "Static diagrams + prose that remain when JS is unavailable."
@@ -53,9 +54,9 @@
 ^"svg_instance_safety_claim"{
   claim_id = "math-lab-svg-ids-001"
   layer = "generated"
-  hypothesis = "SVG elements generated or mutated by math-diagrams.js use instance-safe identifiers (no hard-coded duplicate ids across multiple labs on the same page or across route loads)."
+  hypothesis = "SVG elements drawn by math/plates.js use instance-safe identifiers (no hard-coded duplicate ids across multiple labs on the same page or across route loads)."
   spec_ref = ".spw/slices/math-practice-labs/index.spw"
-  impl_ref = "public/js/modules/math/diagrams.js (createSvgNode, id generation logic)"
+  impl_ref = "public/js/modules/math/plates.js (clip ids named per drawing) + scripts/tests/math-plates.test.mjs"
   probe_ref = "Load a page with two different math labs (or the same lab mounted twice) and run a duplicate SVG id detector; no collisions."
   falsification = "Two <svg> or two elements inside different labs on one page share an id that is not namespaced by the lab instance."
   status = "active"
@@ -74,6 +75,7 @@
 
 validation: #[
   `node --check public/js/modules/math/diagrams.js`
+  `node scripts/math-plates.mjs` (each page carries the drawing the script makes)
   `npm run catalog` (the labs appear with correct dimensions)
   `browser smoke on /topics/math/vector-calculus/ and /topics/math/numerical-methods/ with JS on and off`
   `duplicate SVG id scan across a page containing multiple labs`

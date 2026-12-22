@@ -72,7 +72,7 @@ purpose: .{
   ][reg=set]
   register_css: .{
     intent = `figcaption ::before carries a compact "audiences · …" register when a figcaption exists`
-    fix = `attr() reads the element carrying the attribute — mirror data-spw-svg-persona onto figcaption or use a figure-level custom property; see @audit P0 register fix`
+    fix = `attr() reads the element carrying the attribute, so a figure that shows the register repeats data-spw-svg-persona on its figcaption in the markup. No script draws it, so nothing moves when one arrives`
   }[reg=facet]
 }
 

@@ -17,7 +17,7 @@
     page_modes="reading inspect compare tune"
     wonder="orientation publication locality"
     route_family="editorial system observatory"
-    features="operators navigator console demos svg-surfaces media-publishing feature-discovery field-guide inspectability profiles themes promptability collectability"
+    features="operators navigator console demos svg-surfaces media-publishing feature-discovery field-guide inspectability profiles themes promptability collectability figure-plates"
     related_routes="/|/about/|/topics/software/|/play/|/blog/|/contact/|/settings/|/topics/software/spw/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -30,7 +30,7 @@
     data-spw-surface="website"
     data-spw-stylesheet-mode="scoped"
     data-spw-context="publishing"
-    data-spw-features="operators navigator console demos svg-surfaces media-publishing feature-discovery field-guide inspectability profiles themes promptability collectability"
+    data-spw-features="operators navigator console demos svg-surfaces media-publishing feature-discovery field-guide inspectability profiles themes promptability collectability figure-plates"
     data-spw-route-family="editorial system observatory"
     data-spw-wonder="orientation publication locality"
  data-spw-page-family="observatory" data-spw-page-modes="reading inspect compare tune" data-spw-page-seed="page_about_about_website" data-spw-page-role="field-guide" data-spw-related-routes="/|/about/|/topics/software/|/play/|/blog/|/contact/|/settings/|/topics/software/spw/" data-spw-display-layer="reader">
@@ -854,53 +854,29 @@
                     how a cognitive surface can remain readable before enhancement and grow more dimensional after contact.
                 </p>
 
-                <figure
-                    class="spw-svg-figure"
-                    data-spw-svg-host="cognitive-machine"
-                    data-spw-svg-kind="addressable-diagram"
-                    data-spw-svg-scale="wide"
-                    data-spw-svg-motion="static"
-                    data-spw-svg-companion="rail"
-                    data-spw-svg-persona="visitor editor maintainer rendering-model"
-                    data-spw-role="illustration"
-                    data-spw-meaning="cognitive machine stage diagram"
-                    data-spw-accent="resonance"
-                    data-spw-accent-resonance="probe anchor recent"
-                    data-spw-accent-anchor="website machine settings routes cognition"
-                    data-spw-accent-operator="action"
-                >
-                    <svg class="spw-svg-surface spw-svg-surface--machine" viewBox="0 0 720 300" role="img" aria-labelledby="machine-svg-title machine-svg-desc">
-                        <title id="machine-svg-title">Cognitive machine stage diagram</title>
-                        <desc id="machine-svg-desc">Five connected chambers show orient, inspect, invoke, reflect, and pivot as a reversible sequence.</desc>
-                        <rect class="spw-svg-frame" x="26" y="26" width="668" height="248" rx="26"></rect>
-                        <path class="spw-svg-flow" d="M126 150 C196 70, 272 70, 342 150 S488 230, 566 150"></path>
-                        <path class="spw-svg-flow" d="M566 150 C506 94, 438 88, 376 132 S228 222, 126 150"></path>
-                        <g id="machine-stage-orient">
-                            <circle class="spw-svg-node spw-svg-node--probe" cx="126" cy="150" r="44"></circle>
-                            <text class="spw-svg-label" x="126" y="146" text-anchor="middle">orient</text>
-                            <text class="spw-svg-note" x="126" y="165" text-anchor="middle">visitor frame</text>
-                        </g>
-                        <g id="machine-stage-inspect">
-                            <circle class="spw-svg-node spw-svg-node--ref" cx="248" cy="94" r="42"></circle>
-                            <text class="spw-svg-label" x="248" y="90" text-anchor="middle">inspect</text>
-                            <text class="spw-svg-note" x="248" y="109" text-anchor="middle">editor probe</text>
-                        </g>
-                        <g id="machine-stage-invoke">
-                            <circle class="spw-svg-node spw-svg-node--action" cx="360" cy="150" r="46"></circle>
-                            <text class="spw-svg-label" x="360" y="146" text-anchor="middle">invoke</text>
-                            <text class="spw-svg-note" x="360" y="165" text-anchor="middle">action seam</text>
-                        </g>
-                        <g id="machine-stage-reflect">
-                            <circle class="spw-svg-node spw-svg-node--object" cx="472" cy="206" r="42"></circle>
-                            <text class="spw-svg-label" x="472" y="202" text-anchor="middle">reflect</text>
-                            <text class="spw-svg-note" x="472" y="221" text-anchor="middle">state mirror</text>
-                        </g>
-                        <g id="machine-stage-pivot">
-                            <circle class="spw-svg-node spw-svg-node--surface" cx="594" cy="150" r="44"></circle>
-                            <text class="spw-svg-label" x="594" y="146" text-anchor="middle">pivot</text>
-                            <text class="spw-svg-note" x="594" y="165" text-anchor="middle">route pivot</text>
-                        </g>
-                    </svg>
+                <figure class="spw-plate-figure" data-spw-svg-host="cognitive-machine" data-spw-svg-kind="addressable-diagram" data-spw-svg-persona="visitor editor maintainer rendering-model" data-spw-svg-companion="rail" data-spw-role="illustration" data-spw-meaning="cognitive machine stage diagram" data-spw-accent="resonance" data-spw-accent-resonance="probe anchor recent" data-spw-accent-anchor="website machine settings routes cognition" data-spw-accent-operator="action">
+                    <ol class="spw-plates" aria-label="Five connected chambers show orient, inspect, invoke, reflect, and pivot as a reversible sequence">
+                        <li class="spw-plate spw-plate--frame" id="machine-stage-orient">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#frame"/></svg>
+                            <b>orient</b> <span>visitor frame</span>
+                        </li>
+                        <li class="spw-plate spw-plate--wonder" id="machine-stage-inspect">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#wonder"/></svg>
+                            <b>inspect</b> <span>editor probe</span>
+                        </li>
+                        <li class="spw-plate spw-plate--action" id="machine-stage-invoke">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#action"/></svg>
+                            <b>invoke</b> <span>action seam</span>
+                        </li>
+                        <li class="spw-plate spw-plate--integration" id="machine-stage-reflect">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#integration"/></svg>
+                            <b>reflect</b> <span>state mirror</span>
+                        </li>
+                        <li class="spw-plate spw-plate--projection" id="machine-stage-pivot">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#projection"/></svg>
+                            <b>pivot</b> <span>route pivot</span>
+                        </li>
+                    </ol>
                     <aside class="spw-svg-rail" aria-label="Machine diagram register">
                         <a class="spw-chip" data-spw-handle="true" data-spw-operator="frame" href="#machine-stage-orient" data-spw-action="address">#&gt;visitor_frame</a>
                         <a class="spw-chip" data-spw-handle="true" data-spw-operator="potential" href="#machine-stage-inspect" data-spw-action="explore">~editor_probe</a>

@@ -20,7 +20,7 @@
     route_family="editorial topic atlas onboarding"
     context="routing"
     layout="atlas"
-    features="operators navigator console route-discovery svg-surfaces"
+    features="operators navigator console route-discovery svg-surfaces figure-plates"
     related_routes="/|/now/|/cards/|/membership/|/research/|/coordination/|/services/|/about/|/about/plans/|/about/website/|/topics/software/|/topics/craft/|/topics/knowledge-bases/|/topics/architecture/|/topics/pedagogy/|/topics/film/|/topics/search/|/topics/site-design/|/topics/math/|/play/|/blog/|/settings/"
     stylesheet_mode="scoped"
     extra_styles="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&amp;display=swap|https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap|/design/experiments/symphony/css/movement-1-2-reading.css|/design/experiments/symphony/css/movement-2b-route-topics.css|/design/experiments/symphony/css/movement-3-instruments.css|/design/experiments/symphony/css/movement-4-atmosphere.css|/design/experiments/symphony/css/movement-4-atmosphere.css"
@@ -31,7 +31,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-hydration="static" data-spw-display-layer="reader" data-spw-capture-mode="default" data-spw-features="operators navigator console route-discovery svg-surfaces" data-spw-route-family="editorial topic atlas onboarding" data-spw-context="routing" data-spw-wonder="orientation comparison projection" data-spw-page-family="atlas" data-spw-page-modes="navigate compare collect read onboard" data-spw-page-seed="page_topics_topics" data-spw-page-role="topic-portal" data-spw-layout="atlas" data-spw-context-relevance="atlas topics software craft math film search rediscovery research funding cards membership services onboarding" data-spw-related-routes="/|/now/|/cards/|/membership/|/research/|/coordination/|/services/|/about/|/about/plans/|/about/website/|/topics/software/|/topics/craft/|/topics/knowledge-bases/|/topics/architecture/|/topics/pedagogy/|/topics/film/|/topics/search/|/topics/site-design/|/topics/math/|/play/|/blog/|/settings/">
+    data-spw-stylesheet-mode="scoped" data-spw-hydration="static" data-spw-display-layer="reader" data-spw-capture-mode="default" data-spw-features="operators navigator console route-discovery svg-surfaces figure-plates" data-spw-route-family="editorial topic atlas onboarding" data-spw-context="routing" data-spw-wonder="orientation comparison projection" data-spw-page-family="atlas" data-spw-page-modes="navigate compare collect read onboard" data-spw-page-seed="page_topics_topics" data-spw-page-role="topic-portal" data-spw-layout="atlas" data-spw-context-relevance="atlas topics software craft math film search rediscovery research funding cards membership services onboarding" data-spw-related-routes="/|/now/|/cards/|/membership/|/research/|/coordination/|/services/|/about/|/about/plans/|/about/website/|/topics/software/|/topics/craft/|/topics/knowledge-bases/|/topics/architecture/|/topics/pedagogy/|/topics/film/|/topics/search/|/topics/site-design/|/topics/math/|/play/|/blog/|/settings/">
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -403,66 +403,23 @@
 
         <div class="frame-body" data-spw-slot="body">
             <p class="" data-spw-textual-role="note" data-spw-copy-depth="normal">A route atlas is more useful when it helps you name how you want to learn right now: study, stabilize, build, or play.</p>
-            <figure
-                class="spw-svg-figure"
-                id="learning-postures-diagram"
-                data-spw-slot="figure"
-                data-spw-svg-companion="rail"
-                data-spw-svg-pointer="trace"
-                data-spw-svg-pointer-state="active"
-            >
-                <svg
-                    class="spw-svg-surface"
-                    data-spw-svg-persona="learner maintainer maker explorer"
-                    viewBox="0 0 720 280"
-                    role="img"
-                    aria-labelledby="learning-postures-title-figure learning-postures-desc"
-                >
-                    <title id="learning-postures-title-figure">Learning posture atlas</title>
-                    <desc id="learning-postures-desc">
-                        Four route postures gathered around a central focus, with flows that make study, stabilization, build, and play legible.
-                    </desc>
-                    <defs>
-                        <linearGradient id="posture-bg" x1="0%" x2="100%" y1="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
-                            <stop offset="100%" stop-color="var(--topics-accent)" stop-opacity="0.12"/>
-                        </linearGradient>
-                        <radialGradient id="posture-glow" cx="50%" cy="48%" r="65%">
-                            <stop offset="0%" stop-color="var(--topics-accent)" stop-opacity="0.16"/>
-                            <stop offset="70%" stop-color="transparent"/>
-                        </radialGradient>
-                    </defs>
-                    <rect x="16" y="16" width="688" height="248" rx="26" fill="url(#posture-bg)"/>
-                    <ellipse cx="360" cy="136" rx="190" ry="90" fill="url(#posture-glow)" opacity="0.72"/>
-                    <path class="spw-svg-flow" d="M360 136 C 292 164, 228 190, 174 208"/>
-                    <path class="spw-svg-flow" d="M360 136 C 423 100, 482 88, 536 76"/>
-                    <path class="spw-svg-flow" d="M360 136 C 424 160, 480 188, 540 214"/>
-                    <path class="spw-svg-flow" d="M360 136 C 292 164, 228 190, 174 208"/>
-                    <g class="posture-node posture-node--center" data-spw-operator="concept">
-                        <circle cx="360" cy="136" r="34" fill="currentColor" opacity="0.18"/>
-                        <circle cx="360" cy="136" r="20" fill="currentColor"/>
-                        <text x="360" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">focus</text>
-                    </g>
-                    <g class="posture-node posture-node--study" data-spw-operator="concept">
-                        <circle cx="188" cy="74" r="28" fill="currentColor" opacity="0.18"/>
-                        <circle cx="188" cy="74" r="16" fill="currentColor"/>
-                        <text x="188" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">study</text>
-                    </g>
-                    <g class="posture-node posture-node--stabilize" data-spw-operator="concept">
-                        <circle cx="536" cy="76" r="28" fill="currentColor" opacity="0.18"/>
-                        <circle cx="536" cy="76" r="16" fill="currentColor"/>
-                        <text x="536" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">stabilize</text>
-                    </g>
-                    <g class="posture-node posture-node--build" data-spw-operator="concept">
-                        <circle cx="540" cy="214" r="28" fill="currentColor" opacity="0.18"/>
-                        <circle cx="540" cy="214" r="16" fill="currentColor"/>
-                        <text x="540" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">build</text>
-                    </g>
-                    <g class="posture-node posture-node--play" data-spw-operator="concept">
-                        <circle cx="174" cy="208" r="28" fill="currentColor" opacity="0.18"/>
-                        <circle cx="174" cy="208" r="16" fill="currentColor"/>
-                        <text x="174" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">play</text>
-                    </g>
+            <figure class="spw-plate-figure" id="learning-postures-diagram" data-spw-slot="figure" data-spw-svg-companion="rail" data-spw-svg-persona="learner maintainer maker explorer">
+                <svg class="spw-plate-art spw-plate--concept" viewBox="0 0 360 244" role="img" aria-labelledby="learning-postures-title learning-postures-desc">
+                    <title id="learning-postures-title">Learning posture atlas</title>
+                    <desc id="learning-postures-desc">Four route postures quartered around a central focus. Study is close rings, stabilize is level lines, build is laid courses, play is a run of hops.</desc>
+                    <path d="M10 10H180V122H10Z" fill="var(--plate-deep)"/><path d="M180 10H350V122H180Z" fill="var(--plate-shade)"/><path d="M180 122H350V234H180Z" fill="var(--plate-face)"/>
+                    <path class="plate-hair" d="M138 122A42 42 0 0 1 180 80M131 122A49 49 0 0 1 180 73M124 122A56 56 0 0 1 180 66M117 122A63 63 0 0 1 180 59M110 122A70 70 0 0 1 180 52M103 122A77 77 0 0 1 180 45M96 122A84 84 0 0 1 180 38M89 122A91 91 0 0 1 180 31M82 122A98 98 0 0 1 180 24M75 122A105 105 0 0 1 180 17M68 122A112 112 0 0 1 180 10M61 122A119 119 0 0 1 139.8 10M54 122A126 126 0 0 1 122.3 10M47 122A133 133 0 0 1 108.3 10M40 122A140 140 0 0 1 96 10M33 122A147 147 0 0 1 84.8 10M26 122A154 154 0 0 1 74.3 10M19 122A161 161 0 0 1 64.3 10M12 122A168 168 0 0 1 54.8 10M10 80.5A175 175 0 0 1 45.5 10M10 57A182 182 0 0 1 36.5 10M10 39.4A189 189 0 0 1 27.8 10M10 24.5A196 196 0 0 1 19.2 10"/>
+                    <path class="plate-hair" d="M180 17H350M180 24.4H350M180 31.8H350M180 39.2H350M180 46.6H350M180 54H350M180 61.4H350M180 68.8H350M180 76.2H350M180 83.6H350M180 91H350M180 98.4H350M180 105.8H350M180 113.2H350M180 120.6H350"/>
+                    <path class="plate-line plate-dark" d="M180 122H350M210 122V136M240 122V136M270 122V136M300 122V136M330 122V136M180 136H350M195 136V150M225 136V150M255 136V150M285 136V150M315 136V150M345 136V150M180 150H350M210 150V164M240 150V164M270 150V164M300 150V164M330 150V164M180 164H350M195 164V178M225 164V178M255 164V178M285 164V178M315 164V178M345 164V178M180 178H350M210 178V192M240 178V192M270 178V192M300 178V192M330 178V192M180 192H350M195 192V206M225 192V206M255 192V206M285 192V206M315 192V206M345 192V206M180 206H350M210 206V220M240 206V220M270 206V220M300 206V220M330 206V220M180 220H350M195 220V234M225 220V234M255 220V234M285 220V234M315 220V234M345 220V234M180 234H350"/>
+                    <path class="plate-line" d="M176 146A15 17.3 0 0 0 146 146A12 13.8 0 0 0 122 146A9.6 11 0 0 0 102.8 146A7.7 8.8 0 0 0 87.4 146A6.1 7.1 0 0 0 75.1 146A4.9 5.7 0 0 0 65.3 146A4.5 5.2 0 0 0 56.3 146A4.5 5.2 0 0 0 47.3 146A4.5 5.2 0 0 0 38.3 146A4.5 5.2 0 0 0 29.3 146A4.5 5.2 0 0 0 20.3 146M171 162A18 20.7 0 0 0 135 162A14.4 16.6 0 0 0 106.2 162A11.5 13.2 0 0 0 83.2 162A9.2 10.6 0 0 0 64.8 162A7.4 8.5 0 0 0 50.1 162A5.9 6.8 0 0 0 38.3 162A4.7 5.4 0 0 0 28.9 162A4.5 5.2 0 0 0 19.9 162M166 178A21 24.2 0 0 0 124 178A16.8 19.3 0 0 0 90.4 178A13.4 15.5 0 0 0 63.5 178A10.8 12.4 0 0 0 42 178A8.6 9.9 0 0 0 24.8 178M161 194A15 17.3 0 0 0 131 194A12 13.8 0 0 0 107 194A9.6 11 0 0 0 87.8 194A7.7 8.8 0 0 0 72.4 194A6.1 7.1 0 0 0 60.1 194A4.9 5.7 0 0 0 50.3 194A4.5 5.2 0 0 0 41.3 194A4.5 5.2 0 0 0 32.3 194A4.5 5.2 0 0 0 23.3 194A4.5 5.2 0 0 0 14.3 194M156 210A18 20.7 0 0 0 120 210A14.4 16.6 0 0 0 91.2 210A11.5 13.2 0 0 0 68.2 210A9.2 10.6 0 0 0 49.8 210A7.4 8.5 0 0 0 35.1 210A5.9 6.8 0 0 0 23.3 210A4.7 5.4 0 0 0 13.9 210M151 226A21 24.2 0 0 0 109 226A16.8 19.3 0 0 0 75.4 226A13.4 15.5 0 0 0 48.5 226A10.8 12.4 0 0 0 27 226"/>
+                    <path class="plate-edge plate-dark" d="M10 10H350V234H10ZM180 10V234M10 122H350"/>
+                    <circle class="plate-deep" cx="180" cy="122" r="36"/>
+                    <circle class="plate-line" cx="180" cy="122" r="32"/>
+                    <text class="plate-word" x="180" y="126.5" text-anchor="middle">focus</text>
+                    <rect x="18" y="18" width="55.5" height="22" fill="var(--plate-bead)"/><text class="plate-word" x="45.8" y="33.5" text-anchor="middle" style="fill:var(--plate-ink)">study</text>
+                    <rect x="254.9" y="18" width="87.1" height="22" fill="var(--plate-deep)"/><text class="plate-word" x="298.5" y="33.5" text-anchor="middle">stabilize</text>
+                    <rect x="286.5" y="204" width="55.5" height="22" fill="var(--plate-deep)"/><text class="plate-word" x="314.3" y="219.5" text-anchor="middle">build</text>
+                    <rect x="18" y="204" width="47.6" height="22" fill="var(--plate-bead)"/><text class="plate-word" x="41.8" y="219.5" text-anchor="middle" style="fill:var(--plate-ink)">play</text>
                 </svg>
                 <div class="spw-svg-rail" aria-label="Learning posture legend">
                     <span class="spec-pill">study = learner model</span>
@@ -471,8 +428,8 @@
                     <span class="spec-pill">play = explorer probe</span>
                 </div>
                 <figcaption>
-                    <strong>Postures over labels</strong>
-                    <span>The atlas gets easier to navigate when the diagram tells you what kind of attention you want to practice before you choose the route.</span>
+                <strong>Postures over labels</strong>
+                <span>The atlas gets easier to navigate when the diagram tells you what kind of attention you want to practice before you choose the route.</span>
                 </figcaption>
             </figure>
             <div class="frame-grid frame-grid--dense">

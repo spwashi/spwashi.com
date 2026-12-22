@@ -17,10 +17,10 @@
     page_modes="reading inspect compare build"
     wonder="counting adjacency recursion"
     route_family="editorial math field-guide"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/math/calculus/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/|/services/creator/|/tools/spw-parser/"
     stylesheet_mode="scoped"
-    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.2"
+    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.3"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +28,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_combinatorics" data-spw-page-role="combinatorics-register" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="counting adjacency recursion" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_combinatorics" data-spw-page-role="combinatorics-register" data-spw-related-routes="/topics/math/|/topics/math/topology/|/topics/math/symmetry/|/topics/software/lattices/|/topics/software/parsers/|/topics/software/schedulers/|/about/|/play/rpg-wednesday/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -112,51 +112,43 @@
                     <h2>Three Common Counting Pictures</h2>
                 </header>
                 <p data-spw-textual-role="note">Many combinatorial arguments begin by translating one problem into another picture: a path problem, a partition picture, or a graph relation.</p>
-                <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
-                    <svg viewBox="0 0 720 320" role="img" aria-labelledby="combinatorics-map-title combinatorics-map-desc">
-                        <title id="combinatorics-map-title">Combinatorics counting map</title>
-                        <desc id="combinatorics-map-desc">Three panels show lattice paths, partition boxes, and a small graph as common combinatorics pictures.</desc>
-                        <rect x="20" y="20" width="680" height="280" rx="24" fill="rgba(255,255,255,0.88)" stroke="rgba(0,128,128,0.16)"/>
-                        <line x1="246" y1="52" x2="246" y2="268" stroke="rgba(0,128,128,0.16)" stroke-width="2" stroke-dasharray="8 8"/>
-                        <line x1="474" y1="52" x2="474" y2="268" stroke="rgba(0,128,128,0.16)" stroke-width="2" stroke-dasharray="8 8"/>
-                        <text x="134" y="58" text-anchor="middle" font-size="18" fill="var(--ink)">paths</text>
-                        <text x="360" y="58" text-anchor="middle" font-size="18" fill="var(--ink)">partitions</text>
-                        <text x="586" y="58" text-anchor="middle" font-size="18" fill="var(--ink)">graphs</text>
-                        <g transform="translate(76 86)" stroke="rgba(0,128,128,0.24)" stroke-width="2">
-                            <path d="M0 0 H116 M0 29 H116 M0 58 H116 M0 87 H116 M0 116 H116"/>
-                            <path d="M0 0 V116 M29 0 V116 M58 0 V116 M87 0 V116 M116 0 V116"/>
-                            <path d="M0 116 H29 V87 H58 V58 H87 V29 H116 V0" fill="none" stroke="var(--op-frame-color, #178282)" stroke-width="4"/>
-                            <path d="M0 116 V87 H29 V58 H58 H87 V29 H116 V0" fill="none" stroke="var(--op-object-color, #c68a22)" stroke-width="4"/>
-                        </g>
-                        <g transform="translate(302 94)" fill="rgba(29,87,163,0.12)" stroke="var(--op-ref-color, #1d57a3)" stroke-width="2">
-                            <rect x="0" y="0" width="34" height="34"/>
-                            <rect x="34" y="0" width="34" height="34"/>
-                            <rect x="68" y="0" width="34" height="34"/>
-                            <rect x="102" y="0" width="34" height="34"/>
-                            <rect x="0" y="34" width="34" height="34"/>
-                            <rect x="34" y="34" width="34" height="34"/>
-                            <rect x="68" y="34" width="34" height="34"/>
-                            <rect x="0" y="68" width="34" height="34"/>
-                        </g>
-                        <g transform="translate(520 92)" stroke-width="3">
-                            <g stroke="rgba(0,128,128,0.3)">
-                                <line x1="0" y1="30" x2="66" y2="0"/>
-                                <line x1="0" y1="30" x2="66" y2="92"/>
-                                <line x1="66" y1="0" x2="132" y2="30"/>
-                                <line x1="66" y1="92" x2="132" y2="30"/>
-                                <line x1="66" y1="0" x2="66" y2="92"/>
-                            </g>
-                            <g fill="rgba(198,138,34,0.14)" stroke="var(--op-object-color, #c68a22)">
-                                <circle cx="0" cy="30" r="11"/>
-                                <circle cx="66" cy="0" r="11"/>
-                                <circle cx="66" cy="92" r="11"/>
-                                <circle cx="132" cy="30" r="11"/>
-                            </g>
-                        </g>
-                        <text x="134" y="264" text-anchor="middle" font-size="14" fill="var(--ink-soft)">count by tracing legal moves</text>
-                        <text x="360" y="264" text-anchor="middle" font-size="14" fill="var(--ink-soft)">count by stacking units into shape</text>
-                        <text x="586" y="264" text-anchor="middle" font-size="14" fill="var(--ink-soft)">count by naming adjacency relations</text>
-                    </svg>
+                <figure class="spw-plate-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
+                    <ul class="spw-plates spw-plates--read" aria-label="Combinatorics counting map">
+                        <li class="spw-plate spw-plate--potential">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <g fill="none" stroke="var(--plate-face)" stroke-linecap="round"><path stroke-width="3.9" d="M15 105L33 105M15 105L15 87M87 15L105 15M105 33L105 15"/><path stroke-width="2.7" d="M15 87L33 87M33 105L33 87M33 87L51 87M33 87L33 69M69 33L87 33M87 51L87 33M87 33L105 33M87 33L87 15"/><path stroke-width="2.4" d="M15 87L15 69M33 105L51 105M69 15L87 15M105 51L105 33"/><path stroke-width="1.9" d="M15 69L33 69M51 105L51 87M69 33L69 15M87 51L105 51"/><path stroke-width="1.5" d="M15 69L15 51M51 105L69 105M51 15L69 15M105 69L105 51"/><path stroke-width="1.3" d="M15 51L33 51M51 33L51 15M69 105L69 87M87 69L105 69"/><path stroke-width="0.9" d="M15 51L15 33M15 33L33 33M33 33L33 15M33 15L51 15M69 105L87 105M87 105L87 87M87 87L105 87M105 87L105 69"/><path stroke-width="0.7" d="M15 33L15 15M15 15L33 15M87 105L105 105M105 105L105 87"/><path stroke-width="2.5" d="M33 69L51 69M51 87L51 69M51 69L69 69M51 69L51 51M51 51L69 51M69 69L69 51M69 51L87 51M69 51L69 33"/><path stroke-width="2.1" d="M33 69L33 51M51 87L69 87M51 33L69 33M87 69L87 51"/><path stroke-width="2.0" d="M33 51L51 51M51 51L51 33M69 87L69 69M69 69L87 69"/><path stroke-width="1.4" d="M33 51L33 33M33 33L51 33M69 87L87 87M87 87L87 69"/></g>
+                                <path d="M15 105H33V69H69V51H87V15H105" fill="none" stroke="var(--plate-bead)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+                                <circle class="plate-bead" cx="15" cy="105" r="4.4"/>
+                                <circle class="plate-bead" cx="105" cy="15" r="4.4"/>
+                            </svg>
+                            <b>paths</b> <span>count by tracing legal moves</span>
+                        </li>
+                        <li class="spw-plate spw-plate--measure">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-face" d="M12 20h16v16h-16ZM28 20h16v16h-16ZM44 20h16v16h-16ZM60 20h16v16h-16ZM76 20h16v16h-16ZM92 20h16v16h-16ZM12 36h16v16h-16ZM28 36h16v16h-16ZM44 36h16v16h-16ZM60 36h16v16h-16ZM12 52h16v16h-16ZM28 52h16v16h-16ZM44 52h16v16h-16ZM60 52h16v16h-16ZM12 68h16v16h-16ZM28 68h16v16h-16ZM12 84h16v16h-16Z"/>
+                                <path class="plate-hair" d="M25.7 20L28 22.3M21.2 20L28 26.8M16.7 20L28 31.3M12.2 20L28 35.8M12 24.4L23.6 36M12 28.9L19.1 36M12 33.4L14.6 36M57.7 20L60 22.3M53.2 20L60 26.8M48.7 20L60 31.3M44.2 20L60 35.8M44 24.4L55.6 36M44 28.9L51.1 36M44 33.4L46.6 36M89.7 20L92 22.3M85.2 20L92 26.8M80.7 20L92 31.3M76.2 20L92 35.8M76 24.4L87.6 36M76 28.9L83.1 36M76 33.4L78.6 36M41.7 36L44 38.3M37.2 36L44 42.8M32.7 36L44 47.3M28.2 36L44 51.8M28 40.4L39.6 52M28 44.9L35.1 52M28 49.4L30.6 52M73.7 36L76 38.3M69.2 36L76 42.8M64.7 36L76 47.3M60.2 36L76 51.8M60 40.4L71.6 52M60 44.9L67.1 52M60 49.4L62.6 52M25.7 52L28 54.3M21.2 52L28 58.8M16.7 52L28 63.3M12.2 52L28 67.8M12 56.4L23.6 68M12 60.9L19.1 68M12 65.4L14.6 68M57.7 52L60 54.3M53.2 52L60 58.8M48.7 52L60 63.3M44.2 52L60 67.8M44 56.4L55.6 68M44 60.9L51.1 68M44 65.4L46.6 68M41.7 68L44 70.3M37.2 68L44 74.8M32.7 68L44 79.3M28.2 68L44 83.8M28 72.4L39.6 84M28 76.9L35.1 84M28 81.4L30.6 84M25.7 84L28 86.3M21.2 84L28 90.8M16.7 84L28 95.3M12.2 84L28 99.8M12 88.4L23.6 100M12 92.9L19.1 100M12 97.4L14.6 100"/>
+                                <path class="plate-edge" d="M12 20H108V36H76V68H44V84H28V100H12Z"/>
+                            </svg>
+                            <b>partitions</b> <span>count by stacking units into shape</span>
+                        </li>
+                        <li class="spw-plate spw-plate--value">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-line plate-dark" d="M60 16L103.7 47.8M60 16L60 40M60 40L72.9 79.8M103.7 47.8L87 99.2M103.7 47.8L80.9 55.2M80.9 55.2L47.1 79.8M87 99.2L33 99.2M87 99.2L72.9 79.8M72.9 79.8L39.1 55.2M33 99.2L16.3 47.8M33 99.2L47.1 79.8M47.1 79.8L60 40M16.3 47.8L60 16M16.3 47.8L39.1 55.2M39.1 55.2L80.9 55.2"/>
+                                <circle class="plate-bead" cx="60" cy="16" r="5"/>
+                                <circle class="plate-bead" cx="103.7" cy="47.8" r="5"/>
+                                <circle class="plate-bead" cx="87" cy="99.2" r="5"/>
+                                <circle class="plate-bead" cx="33" cy="99.2" r="5"/>
+                                <circle class="plate-bead" cx="16.3" cy="47.8" r="5"/>
+                                <circle class="plate-bead" cx="60" cy="40" r="5"/>
+                                <circle class="plate-bead" cx="80.9" cy="55.2" r="5"/>
+                                <circle class="plate-bead" cx="72.9" cy="79.8" r="5"/>
+                                <circle class="plate-bead" cx="47.1" cy="79.8" r="5"/>
+                                <circle class="plate-bead" cx="39.1" cy="55.2" r="5"/>
+                                <circle cx="60" cy="16" r="5" fill="var(--plate-face)" stroke="var(--plate-ink)" stroke-width="1.6"/>
+                            </svg>
+                            <b>graphs</b> <span>count by naming adjacency relations</span>
+                        </li>
+                    </ul>
                     <figcaption data-spw-textual-role="note">The strength of combinatorics is translation. A hard question often softens when it becomes a path count, a partition diagram, or a graph with a better notion of neighborhood. The labs below keep that picture live.</figcaption>
                 </figure>
             </section>
@@ -195,12 +187,26 @@
                             <input data-control="upSteps" type="range" min="1" max="6" value="3" aria-label="North steps">
                         </label>
                     </div>
-                    <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer">
-                        <svg viewBox="0 0 720 320" role="img" aria-labelledby="lattice-paths-title lattice-paths-desc">
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--potential" data-spw-svg-persona="learner teacher engineer">
+                        <svg class="spw-plate-art" viewBox="0 0 360 290" role="img" aria-labelledby="lattice-paths-title lattice-paths-desc">
                             <title id="lattice-paths-title">Lattice path count</title>
                             <desc id="lattice-paths-desc">A grid with two highlighted monotone paths from southwest to northeast. Path count is the binomial coefficient.</desc>
+                            <g fill="none" stroke="var(--plate-shade)" stroke-linecap="round"><path stroke-width="6.2" d="M103 227L165 227M103 227L103 165M227 41L289 41M289 103L289 41"/><path stroke-width="4.4" d="M103 165L165 165M165 227L165 165M165 165L227 165M165 165L165 103M165 103L227 103M227 165L227 103M227 103L289 103M227 103L227 41"/><path stroke-width="3.5" d="M103 165L103 103M165 227L227 227M165 41L227 41M289 165L289 103"/><path stroke-width="3.0" d="M103 103L165 103M165 103L165 41M227 227L227 165M227 165L289 165"/><path stroke-width="1.8" d="M103 103L103 41M103 41L165 41M227 227L289 227M289 227L289 165"/></g>
+                            <path class="plate-edge plate-warm" d="M103 227L289 227L289 41" style="--plate-weight:3.4px"/>
+                            <path class="plate-edge plate-cool" d="M103 227L165 227L165 165L227 165L227 103L289 103L289 41" style="--plate-weight:3.4px"/>
+                            <circle class="plate-bead" cx="103" cy="227" r="5.4"/>
+                            <circle class="plate-bead" cx="289" cy="41" r="5.4"/>
+                            <text class="plate-word" x="196" y="251" text-anchor="middle">3 east</text>
+                            <text class="plate-word" x="89" y="138.6" text-anchor="end">3 north</text>
                         </svg>
-                        <figcaption data-spw-textual-role="note">If the controls are unavailable, read a 3-by-3 grid: twenty monotone paths, two drawn. Orange runs east then north. Violet interleaves.</figcaption>
+                        <figcaption data-spw-textual-role="note">
+                            <ul class="spw-plate-keys" data-role="readout">
+                                <li><b data-output="choice">C(6, 3) = 20</b></li>
+                                <li><code>paths[grid]{east.north}</code></li>
+                                <li>a thicker line is shared by more paths</li>
+                            </ul>
+                            If the controls are unavailable, read a 3-by-3 grid: twenty monotone paths, two drawn. Orange runs east then north. Violet interleaves.
+                        </figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status" aria-live="polite">Three east and three north steps have 20 orders. With two east and one north there are 3; adding one east step gives 4.</p>
                     <p class="math-diagram-next" data-spw-semantic-expression="count[state]{next}<channel>"><span data-role="next-reason">Use an explicit list to check a small count before generalizing.</span> <a data-role="next" href="#cue-orders">Count the cue-card orders</a></p>
@@ -230,12 +236,25 @@
                             </select>
                         </label>
                     </div>
-                    <figure class="spw-svg-figure" data-spw-svg-persona="learner artist storyteller">
-                        <svg viewBox="0 0 720 320" role="img" aria-labelledby="boonhonk-count-title boonhonk-count-desc">
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--ground" data-spw-svg-persona="learner artist storyteller">
+                        <svg class="spw-plate-art" viewBox="0 0 360 300" role="img" aria-labelledby="boonhonk-count-title boonhonk-count-desc">
                             <title id="boonhonk-count-title">Boonhonk unary and pair count</title>
                             <desc id="boonhonk-count-desc">Five voices on a field. Selecting the same voice twice is a unary. Two different voices are an ordered pair. Five plus twenty is twenty-five scenes.</desc>
+                            <path class="plate-hair" d="M82 84L180 153M278 84L180 153M278 222L180 153M82 222L180 153" opacity=".6"/>
+                            <g><use href="/public/images/plates/voices.svg#boon" x="32" y="34" width="100" height="100"/></g><text class="plate-word" x="82" y="28" text-anchor="middle">boon</text>
+                            <g opacity=".4"><use href="/public/images/plates/voices.svg#bane" x="228" y="34" width="100" height="100"/></g><text class="plate-word" x="278" y="28" text-anchor="middle">bane</text>
+                            <g opacity=".4"><use href="/public/images/plates/voices.svg#bone" x="130" y="103" width="100" height="100"/></g><text class="plate-word" x="180" y="210" text-anchor="middle">bone</text>
+                            <g opacity=".4"><use href="/public/images/plates/voices.svg#bonk" x="228" y="172" width="100" height="100"/></g><text class="plate-word" x="278" y="286" text-anchor="middle">bonk</text>
+                            <g><use href="/public/images/plates/voices.svg#honk" x="32" y="172" width="100" height="100"/></g><text class="plate-word" x="82" y="286" text-anchor="middle">honk</text>
+                            <path d="M82 130Q82 153 82 172" fill="none" stroke="var(--plate-deep)" stroke-width="6"/><path d="M82 130Q82 153 82 172" fill="none" stroke="var(--plate-warm)" stroke-width="3"/><path d="M82 181L75 172L89 172Z" fill="var(--plate-warm)" stroke="var(--plate-ink)" stroke-width="1.6"/>
                         </svg>
-                        <figcaption data-spw-textual-role="note">Five choices in each position give 25 selections: 5 matching selections and 20 with different voices. Without the controls, compare “invite → signal” with “signal → invite,” then write what a performer would do in each order.</figcaption>
+                        <figcaption data-spw-textual-role="note">
+                            <ul class="spw-plate-keys" data-role="readout">
+                                <li><b data-output="expression">boon[honk]{invite.signal}</b></li>
+                                <li>5 matching + 20 different = 25 selections.</li>
+                            </ul>
+                            Five choices in each position give 25 selections: 5 matching selections and 20 with different voices. Without the controls, compare “invite → signal” with “signal → invite,” then write what a performer would do in each order.
+                        </figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status" aria-live="polite">Selected: invite → signal, one of 20 selections with different voices. Reversing it gives another selection with the same total count.</p>
                     <p class="math-diagram-next" data-spw-semantic-expression="beat[pair]{pieces}<channel>"><span data-role="next-reason">Give the selected order a timing instruction and see whether another person can perform it.</span> <a data-role="next" href="/play/#tiny-show-rehearsal">Rehearse an order</a></p>

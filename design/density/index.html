@@ -15,7 +15,7 @@
     wonder="projection orientation locality"
     route_family="editorial design systems"
     layout="reading"
-    features="operators navigator console themes field-guide inspectability promptability"
+    features="operators navigator console themes field-guide inspectability promptability figure-plates"
     related_routes="/design/|/design/website/|/design/materials/|/design/slots/|/design/affordance/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -27,7 +27,7 @@
 <body
     data-spw-surface="website"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console themes field-guide inspectability promptability"
+    data-spw-features="operators navigator console themes field-guide inspectability promptability figure-plates"
     data-spw-route-family="editorial design systems"
     data-spw-context="analysis"
     data-spw-wonder="projection orientation locality"
@@ -73,45 +73,36 @@
                     Research note (for interns + designers): "rich" / high-density often compelling in business/inspection/tool contexts (high information per inch, registers, settings lists). "minimal" + roomy more useful for experiential/relationship reading (breathing room, calm presence). Use data-spw-density + data-spw-locality + data-spw-physics-reason in your own components for granular, vocabulary-building architecture. See /design/ bench and .spw page_architecture_vocabulary.
                 </p>
 
-                <figure class="spw-svg-figure"
-                        data-spw-svg-host="density-ladder"
-                        data-spw-svg-kind="addressable-diagram"
-                        data-spw-svg-scale="narrow-wide"
-                        data-spw-svg-motion="static"
-                        data-spw-svg-pointer="field"
-                        data-spw-svg-persona="designer builder"
-                        data-spw-slot="figure"
-                        data-spw-operator="frame">
-                    <svg class="spw-svg-surface spw-svg-surface--density-ladder" viewBox="0 0 720 220" role="img" aria-labelledby="density-ladder-title density-ladder-desc">
-                        <title id="density-ladder-title">Three density tiers as padding, gap, and grid minimum</title>
-                        <desc id="density-ladder-desc">Three stacked card outlines labeled dense, soft, and roomy. Each shows its padding inset as a dashed inner rectangle and its gap as a bracket between two blocks. Dense has the thinnest inset and bracket; roomy the widest. Beside each, the tokens it sets: component pad, component gap, and grid minimum.</desc>
-                        <g font-family="var(--site-mono-font, 'JetBrains Mono', monospace)" font-size="12" fill="currentColor" stroke="currentColor">
-                            <g transform="translate(20 18)">
-                                <rect width="200" height="52" rx="8" fill="none" stroke-opacity=".8"/>
-                                <rect x="8" y="8" width="184" height="36" rx="5" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" fill-opacity=".1" stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-dasharray="3 3"/>
-                                <rect x="14" y="14" width="82" height="24" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
-                                <rect x="104" y="14" width="82" height="24" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
-                                <text x="216" y="22" stroke="none" font-weight="700">dense</text>
-                                <text x="216" y="42" stroke="none" fill-opacity=".72">pad ↓ gap ↓ grid-min ↓ · registers, chips, settings lists</text>
-                            </g>
-                            <g transform="translate(20 84)">
-                                <rect width="200" height="60" rx="8" fill="none" stroke-opacity=".8"/>
-                                <rect x="14" y="14" width="172" height="32" rx="5" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" fill-opacity=".1" stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-dasharray="3 3"/>
-                                <rect x="20" y="20" width="72" height="20" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
-                                <rect x="108" y="20" width="72" height="20" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
-                                <text x="216" y="26" stroke="none" font-weight="700">soft</text>
-                                <text x="216" y="46" stroke="none" fill-opacity=".72">the default cadence · prose and article blocks</text>
-                            </g>
-                            <g transform="translate(20 158)">
-                                <rect width="200" height="52" rx="8" fill="none" stroke-opacity=".8"/>
-                                <rect x="20" y="12" width="160" height="28" rx="5" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" fill-opacity=".1" stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-dasharray="3 3"/>
-                                <rect x="26" y="18" width="58" height="16" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
-                                <rect x="116" y="18" width="58" height="16" rx="3" fill="currentColor" fill-opacity=".18" stroke="none"/>
-                                <text x="216" y="22" stroke="none" font-weight="700">roomy</text>
-                                <text x="216" y="42" stroke="none" fill-opacity=".72">pad ↑ gap ↑ grid-min ↑ · heroes, orientation, a pause in the scroll</text>
-                            </g>
-                        </g>
-                    </svg>
+                <figure class="spw-plate-figure" data-spw-svg-host="density-ladder" data-spw-svg-kind="addressable-diagram" data-spw-svg-persona="designer builder" data-spw-slot="figure" data-spw-operator="frame">
+                    <ul class="spw-plates spw-plates--read" aria-label="Three density tiers as padding, gap, and grid minimum">
+                        <li class="spw-plate spw-plate--frame">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-face" d="M14 10h92v100h-92Z"/>
+                                <path d="M19 15h18.3v15.6h-18.2ZM40.3 15h18.3v15.6h-18.2ZM61.5 15h18.3v15.6h-18.2ZM82.8 15h18.3v15.6h-18.2ZM19 33.6h18.3v15.6h-18.2ZM40.3 33.6h18.3v15.6h-18.2ZM61.5 33.6h18.3v15.6h-18.2ZM82.8 33.6h18.3v15.6h-18.2ZM19 52.2h18.3v15.6h-18.2ZM40.3 52.2h18.3v15.6h-18.2ZM61.5 52.2h18.3v15.6h-18.2ZM82.8 52.2h18.3v15.6h-18.2ZM19 70.8h18.3v15.6h-18.2ZM40.3 70.8h18.3v15.6h-18.2ZM61.5 70.8h18.3v15.6h-18.2ZM82.8 70.8h18.3v15.6h-18.2ZM19 89.4h18.3v15.6h-18.2ZM40.3 89.4h18.3v15.6h-18.2ZM61.5 89.4h18.3v15.6h-18.2ZM82.8 89.4h18.3v15.6h-18.2Z" fill="var(--plate-shade)" stroke="var(--plate-ink)" stroke-width="1"/>
+                                <path class="plate-hair" d="M35.2 15L37.3 17.1M31.1 15L37.3 21.2M27 15L37.3 25.3M22.9 15L37.3 29.4M19 15.2L34.4 30.6M19 19.3L30.3 30.6M19 23.4L26.2 30.6M19 27.5L22.1 30.6M56.4 15L58.5 17.1M52.3 15L58.5 21.2M48.2 15L58.5 25.3M44.1 15L58.5 29.4M40.3 15.2L55.6 30.6M40.3 19.3L51.5 30.6M40.3 23.4L47.4 30.6M40.3 27.5L43.3 30.6M77.7 15L79.8 17.1M73.6 15L79.7 21.2M69.5 15L79.8 25.3M65.4 15L79.8 29.4M61.5 15.2L76.9 30.6M61.5 19.3L72.8 30.6M61.5 23.4L68.7 30.6M61.5 27.5L64.6 30.6M98.9 15L101 17.1M94.8 15L101 21.2M90.7 15L101 25.3M86.6 15L101 29.4M82.8 15.2L98.1 30.6M82.8 19.3L94 30.6M82.8 23.4L89.9 30.6M82.8 27.5L85.8 30.6M35.2 33.6L37.3 35.7M31.1 33.6L37.3 39.8M27 33.6L37.3 43.9M22.9 33.6L37.3 48M19 33.8L34.4 49.2M19 37.9L30.3 49.2M19 42L26.2 49.2M19 46.1L22.1 49.2M56.4 33.6L58.5 35.7M52.3 33.6L58.5 39.8M48.2 33.6L58.5 43.9M44.1 33.6L58.5 48M40.3 33.8L55.6 49.2M40.3 37.9L51.5 49.2M40.3 42L47.4 49.2M40.3 46.1L43.3 49.2M77.7 33.6L79.8 35.7M73.6 33.6L79.7 39.8M69.5 33.6L79.8 43.9M65.4 33.6L79.8 48M61.5 33.8L76.9 49.2M61.5 37.9L72.8 49.2M61.5 42L68.7 49.2M61.5 46.1L64.6 49.2M98.9 33.6L101 35.7M94.8 33.6L101 39.8M90.7 33.6L101 43.9M86.6 33.6L101 48M82.7 33.8L98.1 49.2M82.8 37.9L94 49.2M82.8 42L89.9 49.2M82.8 46.1L85.8 49.2M35.2 52.2L37.3 54.3M31.1 52.2L37.2 58.4M27 52.2L37.3 62.5M22.9 52.2L37.3 66.6M19 52.4L34.4 67.8M19 56.5L30.3 67.8M19 60.6L26.2 67.8M19 64.7L22.1 67.8M56.4 52.2L58.5 54.3M52.3 52.2L58.5 58.4M48.2 52.2L58.5 62.5M44.1 52.2L58.5 66.6M40.3 52.4L55.6 67.8M40.3 56.5L51.5 67.8M40.2 60.6L47.4 67.8M40.3 64.7L43.3 67.8M77.7 52.2L79.7 54.3M73.6 52.2L79.7 58.4M69.5 52.2L79.7 62.5M65.4 52.2L79.8 66.6M61.5 52.4L76.9 67.8M61.5 56.5L72.8 67.8M61.5 60.6L68.7 67.8M61.5 64.7L64.6 67.8M98.9 52.2L101 54.3M94.8 52.2L101 58.4M90.7 52.2L101 62.5M86.6 52.2L101 66.6M82.8 52.4L98.1 67.8M82.8 56.5L94 67.8M82.8 60.6L89.9 67.8M82.8 64.7L85.8 67.8M35.2 70.8L37.2 72.9M31.1 70.8L37.3 77M27 70.8L37.3 81.1M22.9 70.8L37.3 85.2M19 71L34.4 86.4M19 75.1L30.3 86.4M19 79.2L26.2 86.4M19 83.3L22.1 86.4M56.4 70.8L58.5 72.9M52.3 70.8L58.5 77M48.2 70.8L58.5 81.1M44.1 70.8L58.5 85.2M40.3 71L55.6 86.4M40.2 75.1L51.5 86.4M40.3 79.2L47.4 86.4M40.2 83.3L43.3 86.4M77.7 70.8L79.7 72.9M73.6 70.8L79.7 77M69.5 70.8L79.7 81.1M65.4 70.8L79.7 85.2M61.5 71L76.9 86.4M61.5 75.1L72.8 86.4M61.5 79.2L68.7 86.4M61.5 83.3L64.6 86.4M98.9 70.8L101 72.9M94.8 70.8L101 77M90.7 70.8L101 81.1M86.6 70.8L101 85.2M82.8 71L98.1 86.4M82.8 75.1L94 86.4M82.8 79.2L89.9 86.4M82.8 83.3L85.8 86.4M35.2 89.4L37.3 91.5M31.1 89.4L37.3 95.6M27 89.4L37.3 99.7M22.9 89.4L37.3 103.8M19 89.6L34.4 105M19 93.7L30.3 105M19 97.8L26.2 105M19 101.9L22.1 105M56.4 89.4L58.5 91.5M52.3 89.4L58.5 95.6M48.2 89.4L58.5 99.7M44.1 89.4L58.5 103.8M40.3 89.6L55.6 105M40.3 93.7L51.5 105M40.2 97.8L47.4 105M40.3 101.9L43.3 105M77.7 89.4L79.7 91.5M73.6 89.4L79.8 95.6M69.5 89.4L79.8 99.7M65.4 89.4L79.8 103.8M61.5 89.6L76.9 105M61.5 93.7L72.8 105M61.5 97.8L68.7 105M61.5 101.9L64.6 105M98.9 89.4L101 91.5M94.8 89.4L101 95.6M90.7 89.4L101 99.7M86.6 89.4L101 103.8M82.8 89.6L98.1 105M82.7 93.7L94 105M82.8 97.8L89.9 105M82.8 101.9L85.8 105"/>
+                                <path class="plate-hair" d="M19 15h82v90h-82Z" stroke-dasharray="2.4 2.4" stroke-width="1.1"/>
+                            </svg>
+                            <b>dense</b> <span>pad ↓ gap ↓ grid-min ↓ · registers, chips, settings lists</span>
+                        </li>
+                        <li class="spw-plate spw-plate--frame">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-face" d="M14 10h92v100h-92Z"/>
+                                <path d="M24 20h18.7v21.3h-18.7ZM50.7 20h18.7v21.3h-18.7ZM77.3 20h18.7v21.3h-18.7ZM24 49.3h18.7v21.3h-18.7ZM50.7 49.3h18.7v21.3h-18.7ZM77.3 49.3h18.7v21.3h-18.7ZM24 78.7h18.7v21.3h-18.7ZM50.7 78.7h18.7v21.3h-18.7ZM77.3 78.7h18.7v21.3h-18.7Z" fill="var(--plate-shade)" stroke="var(--plate-ink)" stroke-width="1"/>
+                                <path class="plate-hair" d="M40.6 20L42.7 22.1M36.5 20L42.7 26.2M32.4 20L42.7 30.3M28.3 20L42.7 34.4M24.2 20L42.7 38.5M24 23.9L41.4 41.3M24 28L37.3 41.3M24 32.1L33.2 41.3M24 36.2L29.1 41.3M24 40.3L25 41.3M67.3 20L69.3 22.1M63.2 20L69.3 26.2M59.1 20L69.3 30.3M55 20L69.3 34.4M50.9 20L69.3 38.5M50.7 23.9L68.1 41.3M50.7 28L64 41.3M50.7 32.1L59.9 41.3M50.7 36.2L55.8 41.3M50.7 40.3L51.7 41.3M93.9 20L96 22.1M89.8 20L96 26.2M85.7 20L96 30.3M81.6 20L96 34.4M77.5 20L96 38.5M77.3 23.9L94.8 41.3M77.3 28L90.7 41.3M77.3 32.1L86.6 41.3M77.3 36.2L82.5 41.3M77.3 40.3L78.4 41.3M40.6 49.3L42.7 51.4M36.5 49.3L42.7 55.5M32.4 49.3L42.7 59.6M28.3 49.3L42.7 63.7M24.2 49.3L42.7 67.8M24 53.2L41.4 70.7M24 57.3L37.3 70.7M24 61.4L33.2 70.7M24 65.5L29.1 70.7M24 69.6L25 70.7M67.3 49.3L69.3 51.4M63.2 49.3L69.3 55.5M59.1 49.3L69.3 59.6M55 49.3L69.3 63.7M50.9 49.3L69.3 67.8M50.7 53.2L68.1 70.7M50.7 57.3L64 70.7M50.7 61.4L59.9 70.7M50.7 65.5L55.8 70.7M50.7 69.6L51.7 70.7M93.9 49.3L96 51.4M89.8 49.3L96 55.5M85.7 49.3L96 59.6M81.6 49.3L96 63.7M77.5 49.3L96 67.8M77.3 53.2L94.8 70.7M77.3 57.3L90.7 70.7M77.3 61.4L86.6 70.7M77.3 65.5L82.5 70.7M77.3 69.6L78.4 70.7M40.6 78.7L42.7 80.7M36.5 78.7L42.7 84.8M32.4 78.7L42.7 88.9M28.3 78.7L42.7 93M24.2 78.7L42.7 97.1M24 82.6L41.4 100M24 86.7L37.3 100M24 90.8L33.2 100M24 94.9L29.1 100M24 99L25 100M67.3 78.7L69.3 80.7M63.2 78.7L69.3 84.8M59.1 78.7L69.3 88.9M55 78.7L69.3 93M50.9 78.7L69.3 97.1M50.7 82.6L68.1 100M50.7 86.7L64 100M50.7 90.8L59.9 100M50.7 94.9L55.8 100M50.7 99L51.7 100M93.9 78.7L96 80.7M89.8 78.7L96 84.8M85.7 78.7L96 88.9M81.6 78.7L96 93M77.5 78.7L96 97.1M77.3 82.6L94.8 100M77.3 86.7L90.7 100M77.3 90.8L86.6 100M77.3 94.9L82.5 100M77.3 99L78.4 100"/>
+                                <path class="plate-hair" d="M24 20h72v80h-72Z" stroke-dasharray="2.4 2.4" stroke-width="1.1"/>
+                            </svg>
+                            <b>soft</b> <span>the default cadence · prose and article blocks</span>
+                        </li>
+                        <li class="spw-plate spw-plate--frame">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-face" d="M14 10h92v100h-92Z"/>
+                                <path d="M31 27h22v26h-22ZM67 27h22v26h-22ZM31 67h22v26h-22ZM67 67h22v26h-22Z" fill="var(--plate-shade)" stroke="var(--plate-ink)" stroke-width="1"/>
+                                <path class="plate-hair" d="M50.2 27L53 29.8M44.5 27L53 35.5M38.9 27L53 41.1M33.2 27L53 46.8M31 30.5L53 52.5M31 36.1L47.9 53M31 41.8L42.2 53M31 47.4L36.6 53M86.2 27L89 29.8M80.5 27L89 35.5M74.9 27L89 41.1M69.2 27L89 46.8M67 30.5L89 52.5M67 36.1L83.9 53M67 41.8L78.2 53M67 47.4L72.6 53M50.2 67L53 69.8M44.5 67L53 75.5M38.9 67L53 81.1M33.2 67L53 86.8M31 70.5L53 92.5M31 76.1L47.9 93M31 81.8L42.2 93M31 87.4L36.6 93M86.2 67L89 69.8M80.5 67L89 75.5M74.9 67L89 81.1M69.2 67L89 86.8M67 70.5L89 92.5M67 76.1L83.9 93M67 81.8L78.2 93M67 87.4L72.6 93"/>
+                                <path class="plate-hair" d="M31 27h58v66h-58Z" stroke-dasharray="2.4 2.4" stroke-width="1.1"/>
+                            </svg>
+                            <b>roomy</b> <span>pad ↑ gap ↑ grid-min ↑ · heroes, orientation, a pause in the scroll</span>
+                        </li>
+                    </ul>
                     <figcaption>Dashed inset is <code>--component-pad</code>; the space between the two blocks is <code>--component-gap</code>. A tier sets both plus <code>--spw-grid-min-active</code>. On a live page the packing runtime resolves the active tier per frame from measured occupancy, so a panel takes its frame's tier rather than a hard-coded one; the base tier lives in <a href="/settings/#semantic-settings">Settings</a>.</figcaption>
                 </figure>
 

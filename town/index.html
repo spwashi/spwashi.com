@@ -18,7 +18,7 @@
     wonder="orientation comparison consequence"
     route_family="editorial story atlas"
     layout="atlas"
-    features="operators navigator console route-discovery svg-surfaces"
+    features="operators navigator console route-discovery figure-plates"
     related_routes="/|/play/|/play/rpg-wednesday/|/play/rpg-wednesday/library/|/cards/|/services/|/research/|/topics/|/about/domains/lore.land/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -30,7 +30,7 @@
 <body
     data-spw-surface="town"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console route-discovery svg-surfaces"
+    data-spw-features="operators navigator console route-discovery figure-plates"
     data-spw-route-family="editorial story atlas"
     data-spw-context="reading"
     data-spw-wonder="orientation comparison consequence"
@@ -83,38 +83,29 @@
                 <p id="town-atlas-description">There’s <span class="spw-living-term" data-spw-living-term data-spw-concept="last-slice" data-spw-cauldron-candidate="true">one slice of pie</span> on the table. In this town, a slice left for someone counts as a gift. A discarded slice counts as a find. <a href="/play/rpg-wednesday/cast/">One trader in town</a> has to know which before he can eat.</p>
                 <p><a href="#memory-garden-cauldron">Write a scene about the last slice</a> or <a href="#town-origin">read how the town began</a>.</p>
 
-                <figure class="spw-svg-figure" data-spw-svg-host="town-atlas" data-spw-svg-kind="addressable-diagram" data-spw-svg-scale="wide" data-spw-svg-persona="visitor worldbuilder librarian">
-                    <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 960 280" width="960" height="280" role="img" aria-labelledby="town-atlas-svg-title town-atlas-svg-desc" xmlns="http://www.w3.org/2000/svg">
-                        <title id="town-atlas-svg-title">Town atlas rooms</title>
-                        <desc id="town-atlas-svg-desc">A labeled path from the library through districts and factions to sessions, with the market as a side exchange.</desc>
-                        <rect class="spw-svg-frame" x="16" y="16" width="928" height="248" rx="18"></rect>
-                        <path class="spw-svg-flow" d="M128 140 H832"></path>
-                        <g>
-                            <circle class="spw-svg-node spw-svg-node--frame" cx="128" cy="140" r="42"></circle>
-                            <text class="spw-svg-label" x="98" y="136">#&gt;lib</text>
-                            <text class="spw-svg-note" x="86" y="156">library</text>
-                        </g>
-                        <g>
-                            <rect class="spw-svg-node spw-svg-node--object" x="248" y="92" width="120" height="96" rx="16"></rect>
-                            <text class="spw-svg-label" x="268" y="134">^ district</text>
-                            <text class="spw-svg-note" x="272" y="156">place</text>
-                        </g>
-                        <g>
-                            <rect class="spw-svg-node spw-svg-node--probe" x="424" y="92" width="120" height="96" rx="16"></rect>
-                            <text class="spw-svg-label" x="448" y="134">? faction</text>
-                            <text class="spw-svg-note" x="452" y="156">pressure</text>
-                        </g>
-                        <g>
-                            <rect class="spw-svg-node spw-svg-node--stream" x="600" y="92" width="120" height="96" rx="16"></rect>
-                            <text class="spw-svg-label" x="620" y="134">* session</text>
-                            <text class="spw-svg-note" x="628" y="156">table</text>
-                        </g>
-                        <g>
-                            <circle class="spw-svg-node spw-svg-node--action" cx="832" cy="140" r="42"></circle>
-                            <text class="spw-svg-label" x="806" y="136">@ card</text>
-                            <text class="spw-svg-note" x="798" y="156">receipt</text>
-                        </g>
-                    </svg>
+                <figure class="spw-plate-figure" data-spw-svg-host="town-atlas" data-spw-svg-kind="addressable-diagram" data-spw-svg-persona="visitor worldbuilder librarian">
+                    <ol class="spw-plates spw-svg-flow-diagram" aria-label="Town atlas rooms: a path from the library through districts and factions to sessions">
+                        <li class="spw-plate spw-plate--frame op-node--frame">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#frame"/></svg>
+                            <b>#&gt;lib</b> <span>library</span>
+                        </li>
+                        <li class="spw-plate spw-plate--integration op-node--object">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#integration"/></svg>
+                            <b>^ district</b> <span>place</span>
+                        </li>
+                        <li class="spw-plate spw-plate--wonder op-node--probe">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#wonder"/></svg>
+                            <b>? faction</b> <span>pressure</span>
+                        </li>
+                        <li class="spw-plate spw-plate--value op-node--stream">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#value"/></svg>
+                            <b>* session</b> <span>table</span>
+                        </li>
+                        <li class="spw-plate spw-plate--perspective op-node--action">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#perspective"/></svg>
+                            <b>@ card</b> <span>receipt</span>
+                        </li>
+                    </ol>
                     <figcaption>Follow an object from the library to the district that uses it. Bring its story back on a card.</figcaption>
                 </figure>
 

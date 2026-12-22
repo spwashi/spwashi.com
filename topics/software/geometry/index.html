@@ -18,7 +18,7 @@
     wonder="comparison constraint locality"
     route_family="editorial systems curriculum"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/|/about/|/topics/software/|/play/|/blog/|/topics/software/renderers/|/topics/software/lattices/"
     stylesheet_mode="scoped"
     extra_styles="/public/css/effects/cinematic.css|/public/css/effects/enrichment.css"
@@ -29,7 +29,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="software"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="curriculum" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_software_geometry" data-spw-page-role="topic-register" data-spw-related-routes="/|/about/|/topics/software/|/play/|/blog/|/topics/software/renderers/|/topics/software/lattices/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="curriculum" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_software_geometry" data-spw-page-role="topic-register" data-spw-related-routes="/|/about/|/topics/software/|/play/|/blog/|/topics/software/renderers/|/topics/software/lattices/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -69,34 +69,20 @@
                 </header>
                 <p data-spw-textual-role="note">A projection of the hyperbolic plane where the entire infinite space is contained within a unit circle. Lines are represented as circular arcs perpendicular to the boundary.</p>
 
-                <svg class="spw-svg-surface cinematic-host" data-spw-svg-persona="learner implementer reviewer rendering-model" viewBox="0 0 400 400" role="img" aria-labelledby="geom-title" xmlns="http://www.w3.org/2000/svg" style="max-width:320px; margin: 1rem auto; display: block;">
-                    <title id="geom-title">Hyperbolic Disk Projection</title>
-                    <defs>
-                        <filter id="disk-glow">
-                            <feGaussianBlur stdDeviation="3" result="blur"/>
-                            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                        </filter>
-                    </defs>
-
-                    <!-- Main Disk -->
-                    <circle cx="200" cy="200" r="180" fill="var(--surface)" stroke="var(--teal)" stroke-width="2" filter="url(#disk-glow)"/>
-
-                    <!-- Hyperbolic Lines (Circular Arcs) -->
-                    <path d="M 200 20 A 180 180 0 0 1 200 380" fill="none" stroke="var(--ink-soft)" stroke-width="0.8" opacity="0.4"/>
-                    <path d="M 20 200 A 180 180 0 0 0 380 200" fill="none" stroke="var(--ink-soft)" stroke-width="0.8" opacity="0.4"/>
-
-                    <!-- Tiling elements -->
-                    <g opacity="0.6">
-                        <path d="M 200 200 L 260 250 A 120 120 0 0 0 320 200 Z" fill="var(--op-frame-bg-soft)" stroke="var(--teal)" stroke-width="1"/>
-                        <path d="M 200 200 L 140 250 A 120 120 0 0 1 80 200 Z" fill="var(--op-frame-bg-soft)" stroke="var(--teal)" stroke-width="1"/>
-                        <path d="M 200 200 L 200 80 A 120 120 0 0 1 320 200 Z" fill="var(--op-frame-bg-soft)" stroke="var(--teal)" stroke-width="1"/>
-                    </g>
-
-                    <circle cx="200" cy="200" r="4" fill="var(--teal)"/>
-                    <text x="200" y="215" text-anchor="middle" font-size="8" fill="var(--ink)">Origin</text>
-
-                    <text x="50" y="380" font-size="7.5" fill="var(--ink-soft)" font-style="italic">Infinite space, finite projection.</text>
-                </svg>
+                <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-persona="learner implementer reviewer rendering-model">
+                    <svg class="spw-plate-art spw-plate--projection" viewBox="0 0 360 300" role="img" aria-labelledby="geom-title geom-desc">
+                        <title id="geom-title">Hyperbolic Disk Projection</title>
+                        <desc id="geom-desc">The hyperbolic plane tiled with pentagons, four at every corner, drawn inside one circle. Every edge is part of a circular arc that meets the rim at a right angle. The tiles shrink toward the rim without reaching it.</desc>
+                        <!-- the {5,4} tiling: each line is a circle that crosses the rim square; colour is parity -->
+                        <clipPath id="geom-rim"><circle cx="180" cy="150" r="132"/></clipPath>
+                        <circle class="plate-face" cx="180" cy="150" r="132"/>
+                        <path clip-path="url(#geom-rim)" fill="var(--plate-ground)" fill-rule="evenodd" stroke="var(--plate-ink)" stroke-width="1" d="M-17.4 -87.5a197.4 197.4 0 1 0 394.8 0a197.4 197.4 0 1 0 -394.8 0M208.4 76.6a197.4 197.4 0 1 0 394.8 0a197.4 197.4 0 1 0 -394.8 0M122.2 342.1a197.4 197.4 0 1 0 394.8 0a197.4 197.4 0 1 0 -394.8 0M-157.0 342.1a197.4 197.4 0 1 0 394.8 0a197.4 197.4 0 1 0 -394.8 0M-243.2 76.6a197.4 197.4 0 1 0 394.8 0a197.4 197.4 0 1 0 -394.8 0M240.0 240.7a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M26.8 240.7a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M80.1 279.4a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M14.2 76.6a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M166.4 13.9a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M-6.2 139.3a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M100.5 13.9a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M273.0 139.3a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M252.6 76.6a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M186.7 279.4a46.6 46.6 0 1 0 93.2 0a46.6 46.6 0 1 0 -93.2 0M200.0 21.9a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M153.6 284.6a26.4 26.4 0 1 0 52.8 0a26.4 26.4 0 1 0 -52.8 0M36.5 123.9a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M128.9 21.9a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M296.7 123.9a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M153.6 284.6a26.4 26.4 0 1 0 52.8 0a26.4 26.4 0 1 0 -52.8 0M151.2 18.2a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M297.3 144.2a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M25.6 191.6a26.4 26.4 0 1 0 52.8 0a26.4 26.4 0 1 0 -52.8 0M275.3 76.6a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M231.6 265.6a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M268.5 232.7a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M76.7 247.6a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M74.5 41.1a26.4 26.4 0 1 0 52.8 0a26.4 26.4 0 1 0 -52.8 0M287.2 94.7a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M211.0 274.5a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M232.7 41.1a26.4 26.4 0 1 0 52.8 0a26.4 26.4 0 1 0 -52.8 0M256.5 247.6a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M60.4 232.7a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M117.9 274.5a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M46.0 94.7a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M281.6 191.6a26.4 26.4 0 1 0 52.8 0a26.4 26.4 0 1 0 -52.8 0M101.5 265.6a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M53.6 76.6a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0M181.9 18.2a13.4 13.4 0 1 0 26.8 0a13.4 13.4 0 1 0 -26.8 0M31.7 144.2a15.5 15.5 0 1 0 31.1 0a15.5 15.5 0 1 0 -31.1 0"/>
+                        <circle cx="180" cy="150" r="132" fill="none" stroke="var(--plate-hair)" stroke-width="2.4"/>
+                        <circle class="plate-bead" cx="180" cy="150" r="5" stroke="var(--plate-ink)" stroke-width="1.2"/>
+                        <rect x="149.4" y="161.5" width="61.2" height="21" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="180" y="176.6" text-anchor="middle">origin</text>
+                    </svg>
+                    <figcaption data-spw-textual-role="note">Infinite space, finite projection.</figcaption>
+                </figure>
 
                 <div class="frame-grid ref-grid" data-spw-density="dense">
                     <article class="spw-panel ref-card">

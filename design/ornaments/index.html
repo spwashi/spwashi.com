@@ -15,7 +15,7 @@
     wonder="orientation projection comparison"
     route_family="editorial design systems"
     layout="reading"
-    features="operators navigator console themes field-guide inspectability promptability svg-surfaces"
+    features="operators navigator console themes field-guide inspectability promptability svg-surfaces figure-plates"
     related_routes="/design/|/design/materials/|/design/palettes/|/design/density/|/design/slots/|/design/experiments/svg/|/design/experiments/css/|/settings/#semantic-settings"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -28,7 +28,7 @@
 <body
     data-spw-surface="website"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console themes field-guide inspectability promptability svg-surfaces"
+    data-spw-features="operators navigator console themes field-guide inspectability promptability svg-surfaces figure-plates"
     data-spw-route-family="editorial design systems"
     data-spw-context="analysis"
     data-spw-wonder="orientation projection comparison"
@@ -92,56 +92,40 @@
                 <p data-spw-textual-role="note" data-spw-copy-depth="normal">
                     Semantic state is authored in HTML. Field state is written by the runtime as attention moves. Ornament reads both and paints. A mark that reads only the first is a label; a mark that reads only the second is fog.
                 </p>
-                <figure class="spw-svg-figure"
-                        data-spw-svg-host="ornament-altitudes"
-                        data-spw-svg-kind="addressable-diagram"
-                        data-spw-svg-scale="narrow-wide"
-                        data-spw-svg-motion="static"
-                        data-spw-svg-pointer="field"
-                        data-spw-svg-persona="designer builder reviewer"
-                        data-spw-slot="figure"
-                        data-spw-operator="frame">
-                    <svg class="spw-svg-surface spw-svg-surface--ornament-altitudes" viewBox="0 0 720 300" role="img" aria-labelledby="altitudes-title altitudes-desc">
+                <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-host="ornament-altitudes" data-spw-svg-kind="addressable-diagram" data-spw-svg-persona="designer builder reviewer" data-spw-slot="figure" data-spw-operator="frame">
+                    <svg class="spw-plate-art spw-plate--integration" viewBox="0 0 360 262" role="img" aria-labelledby="altitudes-title altitudes-desc">
                         <title id="altitudes-title">How an ornament is composed from semantic state and field state</title>
-                        <desc id="altitudes-desc">Three horizontal bands. The lowest band, semantic state, holds authored attributes such as operator, role, and collected. The middle band, field state, holds runtime attributes such as wonder state, resonance, and deviation. The top band, ornament, holds the painted marks: guide badge, ribbon, kicker, rail, rule, corner. Arrows rise from both lower bands into each mark.</desc>
-                        <defs>
-                            <marker id="alt-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                                <path d="M0 0 L8 4 L0 8 z" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))"/>
-                            </marker>
-                        </defs>
-                        <g font-family="var(--site-mono-font, 'JetBrains Mono', monospace)" font-size="12" fill="currentColor">
-                            <rect x="20" y="212" width="680" height="64" rx="10" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="4 4"/>
-                            <text x="36" y="234" font-weight="700">semantic state · authored in HTML</text>
-                            <text x="36" y="258" fill-opacity=".72">data-spw-operator · data-spw-role · data-spw-kind · data-spw-collected · data-spw-ornament</text>
-
-                            <rect x="20" y="124" width="680" height="64" rx="10" fill="none" stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-opacity=".5"/>
-                            <text x="36" y="146" font-weight="700">field state · written by the runtime</text>
-                            <text x="36" y="170" fill-opacity=".72">data-spw-wonder-state · --spw-resonance · --spw-attention-light · data-spw-deviation</text>
-
-                            <rect x="20" y="24" width="680" height="76" rx="10" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" fill-opacity=".08" stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-opacity=".8"/>
-                            <text x="36" y="48" font-weight="700">ornament · painted, idle-loaded, calm at rest</text>
-                            <g fill-opacity=".8">
-                                <text x="36" y="80">guide badge</text>
-                                <text x="150" y="80">ribbon</text>
-                                <text x="226" y="80">kicker</text>
-                                <text x="300" y="80">rail</text>
-                                <text x="352" y="80">meter</text>
-                                <text x="424" y="80">cluster</text>
-                                <text x="506" y="80">rule</text>
-                                <text x="564" y="80">corner</text>
-                                <text x="640" y="80">slice</text>
-                            </g>
-                        </g>
-                        <g stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-width="1.5" fill="none" marker-end="url(#alt-arrow)">
-                            <path d="M120 212 C120 200 120 196 120 190"/>
-                            <path d="M120 124 C120 112 120 108 120 104"/>
-                            <path d="M400 212 C400 200 400 196 400 190"/>
-                            <path d="M400 124 C400 112 400 108 400 104"/>
-                            <path d="M640 212 C640 200 640 196 640 190"/>
-                            <path d="M640 124 C640 112 640 108 640 104"/>
-                        </g>
+                        <desc id="altitudes-desc">Three layers of ground. The lowest, semantic state, is what the author wrote. Field state moves above it. Lines rise from both into a row of nine small marks: the ornaments.</desc>
+                        <!-- semantic state: bedrock -->
+                        <path d="M0 262L0 170.5L15 171L30 170.8L45 169.8L60 168.3L75 166.4L90 164.2L105 162L120 160L135 158.4L150 157.4L165 157L180 157.3L195 158.4L210 160L225 162L240 164.2L255 166.3L270 168.3L285 169.8L300 170.7L315 171L330 170.5L345 169.4L360 167.7L360 262Z" fill="var(--plate-shade)"/>
+                        <path class="plate-hair plate-dark" d="M0 176.8c2.5 0 10 .2 15 .2 5 0 10 0 15-.1 5-.1 10-.2 15-.4 5-.2 10-.3 15-.6 5-.2 10-.6 15-.9 5-.3 10-.6 15-.9 5-.3 10-.7 15-1 5-.3 10-.5 15-.8 5-.2 10-.5 15-.7 5-.2 10-.3 15-.4 5-.1 10-.2 15-.2 5 0 10 0 15 .1 5 .1 10 .3 15 .5 5 .2 10 .5 15 .7 5 .3 10 .5 15 .8 5 .3 10 .6 15 .9 5 .3 10 .6 15 .9 5 .3 10 .5 15 .8 5 .3 10 .5 15 .7 5 .2 10 .4 15 .5 5 .1 10 .1 15 .1 5 0 10-.1 15-.2 5-.1 10-.3 15-.5 5-.2 12.5-.6 15-.7M0 185.9c2.5 0 10 .2 15 .2 5 0 10 0 15-.1 5-.1 10-.2 15-.4 5-.2 10-.3 15-.5 5-.2 10-.5 15-.8 5-.3 10-.5 15-.8 5-.3 10-.6 15-.9 5-.3 10-.6 15-.8 5-.2 10-.4 15-.6 5-.2 10-.3 15-.4 5-.1 10-.1 15-.1 5 0 10 0 15 .1 5 .1 10 .2 15 .4 5 .2 10 .4 15 .6 5 .2 10 .4 15 .6 5 .2 10 .3 15 .4 5 .1 10 .1 15 .3 5 .2 10 .5 15 .8 5 .3 10 .8 15 1.1 5 .3 10 .6 15 .8 5 .2 10 .3 15 .3 5 0 10-.1 15-.2 5-.1 10-.2 15-.4 5-.2 12.5-.6 15-.7M0 195c2.5 0 10 .2 15 .2 5 0 10 0 15-.1 5-.1 10-.2 15-.3 5-.1 10-.3 15-.5 5-.2 10-.5 15-.7 5-.2 10-.4 15-.7 5-.2 10-.6 15-.8 5-.2 10-.5 15-.7 5-.2 10-.3 15-.5 5-.2 10-.3 15-.4 5-.1 10-.1 15-.1 5 0 10 0 15 .1 5 .1 10 .3 15 .4 5 .1 10 .2 15 .3 5 .1 10 .2 15 0 5-.2 10-.7 15-1 5-.3 10-1.1 15-1.1 5 0 10 .3 15 .8 5 .5 10 1.7 15 2.4 5 .7 10 1.6 15 2 5 .4 10 .6 15 .7 5 .1 10 .1 15 0 5-.1 10-.2 15-.3 5-.2 12.5-.5 15-.6M0 204.2c2.5 0 10 .1 15 .1 5 0 10 0 15-.1 5-.1 10-.2 15-.3 5-.1 10-.2 15-.4 5-.2 10-.4 15-.6 5-.2 10-.4 15-.6 5-.2 10-.5 15-.7 5-.2 10-.4 15-.6 5-.2 10-.4 15-.5 5-.1 10-.2 15-.3 5-.1 10-.1 15-.1 5 0 10 0 15 .1 5 .1 10 .2 15 .3 5 .1 10 .3 15 .2 5-.1 10-.2 15-.7 5-.5 10-1.6 15-2.5 5-.9 10-2.4 15-2.7 5-.3 10-.1 15 .7 5 .8 10 2.7 15 3.9 5 1.2 10 2.6 15 3.4 5 .8 10 1 15 1.2 5 .2 10 .1 15 .1 5 0 10-.2 15-.3 5-.1 12.5-.4 15-.5M0 213.3c2.5 0 10 .1 15 .1 5 0 10 0 15-.1 5-.1 10-.1 15-.2 5-.1 10-.2 15-.4 5-.2 10-.3 15-.5 5-.2 10-.4 15-.6 5-.2 10-.3 15-.5 5-.2 10-.3 15-.5 5-.2 10-.3 15-.4 5-.1 10-.2 15-.3 5-.1 10-.1 15-.1 5 0 10 0 15 .1 5 .1 10 .1 15 .3 5 .2 10 .2 15 .6 5 .4 10 .8 15 1.7 5 .8 10 2.3 15 3.4 5 1.2 10 2.8 15 3.5 5 .7 10 .8 15 .4 5-.4 10-1.8 15-2.7 5-.9 10-1.9 15-2.5 5-.6 10-.8 15-1 5-.2 10-.2 15-.3 5-.1 10-.2 15-.3 5-.1 12.5-.3 15-.4M0 222.4c2.5 0 10 .1 15 .1 5 0 10 0 15-.1 5-.1 10-.1 15-.2 5-.1 10-.2 15-.3 5-.1 10-.2 15-.4 5-.2 10-.3 15-.5 5-.2 10-.2 15-.4 5-.2 10-.4 15-.5 5-.1 10-.2 15-.3 5-.1 10-.2 15-.2 5-.1 10-.1 15-.1 5 0 10 0 15 .1 5 .1 10 .1 15 .2 5 .1 10 .3 15 .5 5 .2 10 .5 15 .9 5 .4 10 1.1 15 1.7 5 .6 10 1.3 15 1.7 5 .3 10 .5 15 .4 5-.1 10-.7 15-1 5-.3 10-.8 15-1 5-.2 10-.3 15-.4 5-.1 10-.1 15-.2 5-.1 10-.1 15-.2 5-.1 12.5-.3 15-.4M0 231.5c2.5 0 10 .1 15 .1 5 0 10 0 15 0 5 0 10-.1 15-.2 5-.1 10-.2 15-.3 5-.1 10-.2 15-.3 5-.1 10-.3 15-.4 5-.1 10-.2 15-.3 5-.1 10-.3 15-.4 5-.1 10-.2 15-.3 5-.1 10-.1 15-.1 5 0 10-.1 15-.1 5 0 10 .1 15 .1 5 0 10 0 15 .1 5 .1 10 .2 15 .3 5 .1 10 .3 15 .5 5 .2 10 .4 15 .6 5 .2 10 .5 15 .7 5 .2 10 .3 15 .3 5 .1 10 0 15 0 5 0 10-.1 15-.1 5 0 10-.1 15-.1 5 0 10 0 15-.1 5-.1 10-.1 15-.2 5-.1 12.5-.2 15-.3M0 240.6c2.5 0 10 .1 15 .1 5 0 10 0 15 0 5 0 10-.1 15-.2 5-.1 10 0 15-.1 5-.1 10-.2 15-.3 5-.1 10-.2 15-.3 5-.1 10-.2 15-.3 5-.1 10-.1 15-.2 5-.1 10-.1 15-.2 5-.1 10-.2 15-.2 5 0 10 0 15 0 5 0 10 0 15 0 5 0 10 .1 15 .2 5 .1 10 .1 15 .2 5 .1 10 .2 15 .3 5 .1 10 .2 15 .3 5 .1 10 .2 15 .3 5 .1 10 .1 15 .2 5 .1 10 .2 15 .2 5 0 10 .1 15 .1 5 0 10 0 15 0 5 0 10-.1 15-.1 5 0 10 0 15-.1 5-.1 12.5-.2 15-.2M0 249.8c2.5 0 10 0 15 0 5 0 10 0 15 0 5 0 10-.1 15-.1 5 0 10-.1 15-.1 5 0 10-.1 15-.2 5-.1 10-.1 15-.2 5-.1 10-.1 15-.2 5-.1 10 0 15-.1 5-.1 10-.2 15-.2 5-.1 10-.1 15-.1 5 0 10 0 15 0 5 0 10 0 15 0 5 0 10 0 15 .1 5 .1 10 .2 15 .2 5 .1 10 0 15 .1 5 .1 10 .1 15 .2 5 .1 10 .1 15 .2 5 .1 10 .2 15 .2 5 0 10 .1 15 .1 5 0 10 .1 15 .1 5 0 10 0 15 0 5 0 10 0 15 0 5 0 10-.1 15-.1 5-.1 12.5-.2 15-.2"/>
+                        <!-- field state: weather -->
+                        <path d="M0 164L0 92L15 96.9L30 98.1L45 95.9L60 93.9L75 94.6L90 96.2L105 95.2L120 90.7L135 85.9L150 84.7L165 87.4L180 90.7L195 91.3L210 90.2L225 90.6L240 94.4L255 98.8L270 99.8L285 96.5L300 92.2L315 90.4L330 91.4L345 91.7L360 89.1L360 167.7L345 169.4L330 170.5L315 171L300 170.7L285 169.8L270 168.3L255 166.3L240 164.2L225 162L210 160L195 158.4L180 157.3L165 157L150 157.4L135 158.4L120 160L105 162L90 164.2L75 166.4L60 168.3L45 169.8L30 170.8L15 171L0 170.5Z" fill="var(--plate-deep)"/>
+                        <path class="plate-hair" d="M0 97.6c2.5.8 10 3.7 15 4.7 5 1 10 1.4 15 1.3 5-.1 10-1.3 15-2 5-.7 10-1.7 15-2.1 5-.4 10-.3 15-.3 5 0 10 .7 15 .6 5-.1 10-.5 15-1.3 5-.8 10-2.5 15-3.7 5-1.2 10-2.9 15-3.6 5-.7 10-.8 15-.4 5 .4 10 1.7 15 2.6 5 .9 10 2.1 15 2.6 5 .5 10 .4 15 .2 5-.2 10-1.1 15-1.2 5-.1 10-.1 15 .6 5 .7 10 2.4 15 3.7 5 1.3 10 3.4 15 4.3 5 .9 10 1.4 15 1.1 5-.3 10-1.7 15-2.9 5-1.2 10-3.1 15-4 5-.9 10-1.5 15-1.6 5-.1 10 .6 15 .8 5 .2 10 .6 15 .2 5-.4 12.5-2.1 15-2.5M0 107.1c2.5.7 10 3.4 15 4.3 5 .9 10 1.4 15 1.3 5-.1 10-1.3 15-2.1 5-.8 10-2.1 15-2.9 5-.7 10-1.3 15-1.6 5-.3 10-.2 15-.3 5-.1 10-.2 15-.6 5-.4 10-1.1 15-1.6 5-.5 10-1.4 15-1.7 5-.3 10-.5 15-.3 5 .2 10 .9 15 1.3 5 .4 10 1 15 1.1 5 .1 10-.1 15-.3 5-.2 10-.9 15-.9 5 0 10 .3 15 1.1 5 .8 10 2.3 15 3.6 5 1.3 10 3.2 15 4.1 5 .9 10 1.5 15 1.3 5-.2 10-1.4 15-2.4 5-1 10-2.6 15-3.4 5-.8 10-1.2 15-1.3 5-.1 10 .5 15 .6 5 .1 10 .5 15 .1 5-.4 12.5-2.1 15-2.5M0 116.6c2.5.7 10 3.1 15 3.9 5 .8 10 1.2 15 .9 5-.3 10-1.5 15-2.6 5-1.1 10-2.8 15-3.8 5-1 10-1.8 15-2.1 5-.3 10 0 15 .2 5 .2 10 1 15 1.2 5 .3 10 .5 15 .3 5-.2 10-.8 15-1.3 5-.5 10-1.2 15-1.6 5-.4 10-.7 15-.8 5-.1 10 0 15 0 5 0 10-.1 15-.1 5 0 10-.3 15-.1 5 .3 10 .7 15 1.6 5 .9 10 2.4 15 3.6 5 1.3 10 3 15 3.9 5 .9 10 1.4 15 1.3 5-.1 10-1.1 15-1.9 5-.8 10-2.1 15-2.7 5-.6 10-1 15-1.1 5-.1 10 .5 15 .5 5 0 10 .2 15-.2 5-.4 12.5-1.9 15-2.3M0 126.1c2.5.5 10 2.6 15 3.2 5 .6 10 .7 15 .2 5-.5 10-1.8 15-3 5-1.2 10-3 15-3.9 5-.9 10-1.6 15-1.6 5 0 10 .8 15 1.5 5 .7 10 2.1 15 2.7 5 .6 10 1 15 .7 5-.3 10-1.5 15-2.5 5-1 10-2.7 15-3.7 5-1 10-1.8 15-2.2 5-.4 10-.2 15-.1 5 .1 10 .4 15 .7 5 .3 10 .4 15 .9 5 .5 10 1.1 15 2 5 .9 10 2.3 15 3.4 5 1.2 10 2.7 15 3.5 5 .8 10 1.3 15 1.3 5 0 10-.7 15-1.3 5-.6 10-1.6 15-2.1 5-.5 10-.7 15-.8 5-.1 10 .3 15 .3 5 0 10 .1 15-.3 5-.4 12.5-1.8 15-2.2M0 135.4c2.5.4 10 2.1 15 2.4 5 .3 10 .3 15-.3 5-.6 10-2 15-3.1 5-1.1 10-2.6 15-3.2 5-.6 10-.8 15-.4 5 .4 10 1.7 15 2.6 5 .9 10 2.4 15 2.8 5 .3 10 .2 15-.7 5-.8 10-2.8 15-4.4 5-1.6 10-3.9 15-5.1 5-1.2 10-2 15-2.3 5-.3 10 .2 15 .6 5 .4 10 1.2 15 1.8 5 .6 10 1 15 1.6 5 .6 10 1.3 15 2.1 5 .8 10 2 15 3 5 1 10 2.3 15 3.1 5 .8 10 1.4 15 1.5 5 .1 10-.3 15-.7 5-.4 10-1.2 15-1.5 5-.3 10-.5 15-.6 5-.1 10 .2 15 .1 5-.1 10-.1 15-.5 5-.4 12.5-1.7 15-2M0 144.6c2.5.3 10 1.4 15 1.6 5 .2 10-.1 15-.6 5-.5 10-1.7 15-2.5 5-.7 10-1.7 15-2 5-.2 10 0 15 .5 5 .5 10 1.8 15 2.4 5 .6 10 1.4 15 1.2 5-.2 10-1.2 15-2.6 5-1.4 10-3.9 15-5.7 5-1.7 10-3.8 15-4.8 5-1 10-1.5 15-1.4 5 .1 10 1 15 1.7 5 .7 10 1.7 15 2.4 5 .7 10 1.2 15 1.8 5 .6 10 1.1 15 1.9 5 .8 10 1.8 15 2.7 5 .9 10 2 15 2.7 5 .7 10 1.3 15 1.6 5 .3 10 .1 15-.1 5-.2 10-.7 15-.9 5-.2 10-.3 15-.4 5-.1 10 .1 15 0 5-.1 10-.2 15-.6 5-.4 12.5-1.7 15-2M0 153.7c2.5.2 10 1 15 1.1 5 .1 10-.2 15-.5 5-.3 10-1.1 15-1.6 5-.5 10-1 15-1.2 5-.2 10 .1 15 .3 5 .2 10 .9 15 .9 5 0 10-.1 15-.9 5-.8 10-2.3 15-3.8 5-1.5 10-3.8 15-5.2 5-1.4 10-2.8 15-3.4 5-.6 10-.4 15-.1 5 .3 10 1.4 15 2.1 5 .7 10 1.5 15 2.2 5 .7 10 1.1 15 1.7 5 .6 10 1.1 15 1.8 5 .7 10 1.5 15 2.3 5 .8 10 1.8 15 2.5 5 .7 10 1.3 15 1.7 5 .4 10 .4 15 .5 5 .1 10-.1 15-.2 5-.1 10-.2 15-.2 5-.1 10 .1 15-.1 5-.2 10-.3 15-.8 5-.4 12.5-1.6 15-1.9M0 163c2.5.1 10 .6 15 .7 5 .1 10-.1 15-.3 5-.2 10-.7 15-1 5-.3 10-.8 15-1.1 5-.3 10-.5 15-.8 5-.3 10-.4 15-1 5-.6 10-1.4 15-2.3 5-.9 10-2.3 15-3.4 5-1.1 10-2.5 15-3.3 5-.8 10-1.4 15-1.6 5-.2 10-.1 15 .2 5 .3 10 1 15 1.5 5 .5 10 1 15 1.5 5 .5 10 .9 15 1.5 5 .6 10 1.1 15 1.8 5 .7 10 1.4 15 2.2 5 .8 10 1.6 15 2.3 5 .7 10 1.4 15 1.9 5 .5 10 .8 15 1 5 .3 10 .4 15 .5 5 .1 10 .1 15 0 5-.1 10-.1 15-.3 5-.2 10-.6 15-1 5-.4 12.5-1.4 15-1.7"/>
+                        <path class="plate-line" d="M0 170.5c2.5.1 10 .4 15 .5 5 .1 10 0 15-.2 5-.2 10-.6 15-1 5-.4 10-.9 15-1.5 5-.6 10-1.2 15-1.9 5-.7 10-1.5 15-2.2 5-.7 10-1.5 15-2.2 5-.7 10-1.4 15-2 5-.6 10-1.2 15-1.6 5-.4 10-.8 15-1 5-.2 10-.4 15-.4 5 0 10 .1 15 .3 5 .2 10 .7 15 1.1 5 .4 10 1 15 1.6 5 .6 10 1.3 15 2 5 .7 10 1.5 15 2.2 5 .7 10 1.4 15 2.1 5 .7 10 1.4 15 2 5 .6 10 1.1 15 1.5 5 .4 10 .7 15 .9 5 .2 10 .3 15 .3 5 0 10-.2 15-.5 5-.3 10-.6 15-1.1 5-.5 12.5-1.4 15-1.7M0 92c2.5.8 10 3.9 15 4.9 5 1 10 1.4 15 1.2 5-.2 10-1.5 15-2.2 5-.7 10-1.8 15-2 5-.2 10 .3 15 .7 5 .4 10 1.5 15 1.6 5 .1 10-.1 15-1 5-.9 10-3 15-4.5 5-1.5 10-3.8 15-4.8 5-1 10-1.5 15-1.2 5 .3 10 1.7 15 2.7 5 1 10 2.7 15 3.3 5 .6 10 .7 15 .6 5-.1 10-1 15-1.1 5-.1 10-.3 15 .4 5 .7 10 2.4 15 3.8 5 1.4 10 3.5 15 4.4 5 .9 10 1.4 15 1 5-.4 10-2 15-3.3 5-1.3 10-3.3 15-4.3 5-1 10-1.7 15-1.8 5-.1 10 .8 15 1 5 .2 10 .7 15 .3 5-.4 12.5-2.2 15-2.6"/>
+                        <!-- both feed the paint -->
+                        <path class="plate-hair" d="M23.5 174.9V72M28.5 98.2V72M62 171.8V72M67 93.8V72M100.5 166.3V72M105.5 95.6V72M139 161.9V72M144 84.8V72M177.5 161.3V72M182.5 90.7V72M216 165.1V72M221 90V72M254.5 170.6V72M259.5 99.2V72M293 174.5V72M298 93.3V72M331.5 174.3V72M336.5 91.7V72"/>
+                        <circle class="plate-face" cx="26" cy="54" r="10"/><path class="plate-line plate-dark" d="M22 54l3 3.4l5.4 -6.6"/>
+                        <path class="plate-face" d="M51.5 48h26l-5 6l5 6h-26Z"/>
+                        <path class="plate-edge" d="M92 51h22"/><path class="plate-hair" d="M92 58h13"/>
+                        <path class="plate-edge" d="M141.5 40v28"/><path class="plate-hair" d="M141.55 40v28"/>
+                        <path class="plate-face" d="M175 40h10v28h-10Z"/><path d="M175 55h10v13h-10Z" fill="var(--plate-bead)"/>
+                        <g class="plate-bead"><circle cx="212.5" cy="59" r="5"/><circle cx="218.56" cy="59" r="5"/><circle cx="218.5" cy="48" r="5"/></g>
+                        <path class="plate-line" d="M243 54h10l4 -5l4 5h10"/>
+                        <path class="plate-line" d="M284.5 49v-6h6M295.55 43h6v6M295.511 59v6h-6M290.5 65h-6v-6"/>
+                        <path class="plate-shade" d="M325 42h18v24h-18Z"/><path class="plate-hair" d="M325 47q4.5 -4 9 0t9 0M325 51.6q4.5 -4 9 0t9 0M325 56.2q4.5 -4 9 0t9 0M325 60.8q4.5 -4 9 0t9 0M325 65.4q4.5 -4 9 0t9 0"/>
+                        <rect x="8" y="8" width="74" height="21" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="45" y="23" text-anchor="middle">ornament</text>
+                        <rect x="8" y="120" width="98" height="21" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="57" y="135" text-anchor="middle">field state</text>
+                        <rect x="8" y="226" width="124" height="21" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="70" y="241" text-anchor="middle">semantic state</text>
                     </svg>
-                    <figcaption>Two inputs, one paint. Every mark below names which of the two it reads.</figcaption>
+                    <figcaption>
+                        <ul class="spw-plate-keys">
+                            <li><b>ornament</b> painted, idle-loaded, calm at rest: guide badge, ribbon, kicker, rail, meter, cluster, rule, corner, slice</li>
+                            <li><b>field state</b> written by the runtime: data-spw-wonder-state · --spw-resonance · --spw-attention-light · data-spw-deviation</li>
+                            <li><b>semantic state</b> authored in HTML: data-spw-operator · data-spw-role · data-spw-kind · data-spw-collected · data-spw-ornament</li>
+                        </ul>
+                        Two inputs, one paint. Every mark below names which of the two it reads.
+                    </figcaption>
                 </figure>
             </section>
 

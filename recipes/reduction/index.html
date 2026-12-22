@@ -17,7 +17,7 @@
     page_modes="reading practice sequence host"
     wonder="memory projection consequence"
     route_family="editorial kitchen grammar"
-    features="operators navigator console svg-surfaces"
+    features="operators navigator console svg-surfaces figure-plates"
     related_routes="/|/about/|/topics/craft/|/topics/software/|/recipes/|/play/|/blog/|/settings/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -27,7 +27,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="recipes"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console svg-surfaces" data-spw-route-family="editorial kitchen grammar" data-spw-context="ritual" data-spw-wonder="memory projection consequence" data-spw-page-family="recipe-book" data-spw-page-modes="reading practice sequence host" data-spw-page-seed="page_recipes_recipes_reduction" data-spw-page-role="principle-register" data-spw-related-routes="/|/about/|/topics/craft/|/topics/software/|/recipes/|/play/|/blog/|/settings/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console svg-surfaces figure-plates" data-spw-route-family="editorial kitchen grammar" data-spw-context="ritual" data-spw-wonder="memory projection consequence" data-spw-page-family="recipe-book" data-spw-page-modes="reading practice sequence host" data-spw-page-seed="page_recipes_recipes_reduction" data-spw-page-role="principle-register" data-spw-related-routes="/|/about/|/topics/craft/|/topics/software/|/recipes/|/play/|/blog/|/settings/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -124,44 +124,37 @@
                 </header>
                 <p data-spw-textual-role="note">Reduction is abstraction. Remove implementation detail until only the contract remains. The interface IS the reduction — what survives when everything volatile is boiled away.</p>
 
-                <figure class="spw-svg-figure" data-spw-svg-persona="cook editor architect rendering-model" aria-label="Abstraction funnel: implementation to interface">
-                    <svg class="spw-svg-surface" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A funnel diagram showing implementation details reducing through layers to a minimal interface contract">
-                        <defs>
-                            <linearGradient id="funnel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="rgba(14,18,20,0.06)"/>
-                                <stop offset="100%" stop-color="color-mix(in srgb, hsl(180 100% 28%) 12%, transparent)"/>
-                            </linearGradient>
-                        </defs>
-
-                        <!-- Funnel shape -->
-                        <path d="M 80,24 L 640,24 L 460,210 L 260,210 Z" fill="url(#funnel-grad)" stroke="rgba(14,18,20,0.10)" stroke-width="1"/>
-
-                        <!-- Layer lines -->
-                        <line x1="110" y1="70" x2="610" y2="70" stroke="rgba(14,18,20,0.08)" stroke-width="0.8" stroke-dasharray="3 4"/>
-                        <line x1="160" y1="116" x2="560" y2="116" stroke="rgba(14,18,20,0.08)" stroke-width="0.8" stroke-dasharray="3 4"/>
-                        <line x1="220" y1="162" x2="500" y2="162" stroke="rgba(14,18,20,0.10)" stroke-width="0.8" stroke-dasharray="3 4"/>
-
-                        <!-- Implementation layer (wide) -->
-                        <text x="120" y="52" font-size="7.5" font-family="JetBrains Mono, monospace" fill="rgba(14,18,20,0.35)">malloc() · syscalls · registers · cache lines · branch prediction · pointer arithmetic</text>
-                        <text x="620" y="52" font-size="8" font-family="JetBrains Mono, monospace" fill="rgba(14,18,20,0.25)" text-anchor="end">volatile</text>
-
-                        <!-- Module layer -->
-                        <text x="160" y="96" font-size="8" font-family="JetBrains Mono, monospace" fill="rgba(14,18,20,0.40)">functions · structs · error handling · state machines · buffers</text>
-                        <text x="580" y="96" font-size="8" font-family="JetBrains Mono, monospace" fill="rgba(14,18,20,0.25)" text-anchor="end">internal</text>
-
-                        <!-- Interface layer -->
-                        <text x="200" y="142" font-size="8.5" font-family="JetBrains Mono, monospace" fill="hsl(180 100% 28%)" opacity="0.6">pub fn · trait · interface · protocol · schema</text>
-                        <text x="530" y="142" font-size="8" font-family="JetBrains Mono, monospace" fill="hsl(180 100% 28%)" opacity="0.4" text-anchor="end">contract</text>
-
-                        <!-- Contract layer (narrow) -->
-                        <rect x="280" y="182" width="160" height="24" rx="4" fill="color-mix(in srgb, hsl(180 100% 28%) 10%, transparent)" stroke="hsl(180 100% 28%)" stroke-width="1.2" opacity="0.6"/>
-                        <text x="360" y="198" text-anchor="middle" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace" fill="hsl(180 100% 28%)">%interface</text>
-
-                        <!-- Side annotation -->
-                        <text x="36" y="120" font-size="7" font-family="JetBrains Mono, monospace" fill="rgba(14,18,20,0.25)" transform="rotate(-90, 36, 120)">detail removed →</text>
-                        <text x="690" y="120" font-size="7" font-family="JetBrains Mono, monospace" fill="rgba(14,18,20,0.25)" transform="rotate(90, 690, 120)">← signal concentrated</text>
+                <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-persona="cook editor architect rendering-model">
+                    <svg class="spw-plate-art spw-plate--measure" viewBox="0 0 360 238" role="img" aria-labelledby="reduction-funnel-title reduction-funnel-desc">
+                        <title id="reduction-funnel-title">Abstraction funnel: implementation to interface</title>
+                        <desc id="reduction-funnel-desc">A pan in cross-section: implementation details boil off through three levels until a thick layer of interface is left on the bottom.</desc>
+                        <!-- steam: the detail that leaves -->
+                        <path class="plate-hair" d="M128 56c.7-1.7 4.3-6.5 4-10-.3-3.5-5.8-7.3-6-11-.2-3.7 4.8-7.3 5-11 .2-3.7-3.3-9.2-4-11M145 56c.7-1.7 4.3-6.5 4-10-.3-3.5-5.8-7.3-6-11-.2-3.7 4.8-7.3 5-11 .2-3.7-3.3-9.2-4-11M162 56c.7-1.7 4.3-6.5 4-10-.3-3.5-5.8-7.3-6-11-.2-3.7 4.8-7.3 5-11 .2-3.7-3.3-9.2-4-11M179 56c.7-1.7 4.3-6.5 4-10-.3-3.5-5.8-7.3-6-11-.2-3.7 4.8-7.3 5-11 .2-3.7-3.3-9.2-4-11M196 56c.7-1.7 4.3-6.5 4-10-.3-3.5-5.8-7.3-6-11-.2-3.7 4.8-7.3 5-11 .2-3.7-3.3-9.2-4-11M213 56c.7-1.7 4.3-6.5 4-10-.3-3.5-5.8-7.3-6-11-.2-3.7 4.8-7.3 5-11 .2-3.7-3.3-9.2-4-11M230 56c.7-1.7 4.3-6.5 4-10-.3-3.5-5.8-7.3-6-11-.2-3.7 4.8-7.3 5-11 .2-3.7-3.3-9.2-4-11"/>
+                        <!-- four levels, each closer packed than the one above -->
+                        <path d="M45.8 66H256.2L223.2 180Q216 196 202 198H100Q86 196 78.8 180Z" fill="var(--plate-face)"/>
+                        <path d="M75.9 170H226.1L223.2 180Q216 196 202 198H100Q86 196 78.8 180Z" fill="var(--plate-bead)"/>
+                        <path class="plate-hair" d="M48.8 66H253.2M50.9 73.2H251.1M53 80.4H249M55 87.6H247M57.1 94.8H244.9M59.5 103H242.5M60.9 108H241.1M62.4 113H239.6M63.8 118H238.2M65.3 123H236.7M66.7 128H235.3M68.2 133H233.8M69.9 139H232.1M70.8 142H231.2M71.7 145H230.3M72.5 148H229.5M73.4 151H228.6M74.3 154H227.7M75.1 157H226.9M76 160H226M76.9 163H225.1M77.7 166H224.3"/>
+                        <path class="plate-line" d="M45.8 66H256.2M56.5 103H245.5M66.6 138H235.4M75.9 170H226.1"/>
+                        <!-- the pan -->
+                        <path class="plate-edge" d="M40 46L78 178Q84 200 100 200H202Q218 200 224 178L262 46"/>
+                        <path class="plate-edge" d="M33 46H45M257 46H269"/>
+                        <path class="plate-face" d="M262 47L352 32V43L259 61Z"/>
+                        <path class="plate-hair" d="M254.4 86H266M244.3 121H266M234.7 154H266M227.5 186H266"/>
+                        <text class="plate-word" x="271" y="90.5">volatile</text>
+                        <text class="plate-word" x="271" y="125.5">internal</text>
+                        <text class="plate-word" x="271" y="158.5">contract</text>
+                        <text class="plate-word" x="271" y="190.5">%interface</text>
+                        <text class="plate-word" x="14" y="22" style="font-size:12px">detail<tspan x="14" dy="14">removed →</tspan></text>
+                        <text class="plate-word" x="151" y="224" text-anchor="middle" style="font-size:12px">signal concentrated</text>
                     </svg>
-                    <figcaption data-spw-textual-role="note">The abstraction funnel. Implementation detail (volatile) evaporates through layers. What remains at the narrow end is the interface — the contract other code depends on. The reduction is complete when nothing left can be removed.</figcaption>
+                    <figcaption data-spw-textual-role="note">
+                        <ul class="spw-plate-keys">
+                            <li><b>volatile</b> malloc() · syscalls · registers · cache lines · branch prediction · pointer arithmetic</li>
+                            <li><b>internal</b> functions · structs · error handling · state machines · buffers</li>
+                            <li><b>contract</b> pub fn · trait · interface · protocol · schema</li>
+                        </ul>
+                        The abstraction funnel. Implementation detail (volatile) evaporates through layers. What remains at the narrow end is the interface — the contract other code depends on. The reduction is complete when nothing left can be removed.
+                    </figcaption>
                 </figure>
 
                 <div class="frame-grid">

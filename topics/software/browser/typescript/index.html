@@ -18,7 +18,7 @@
     wonder="comparison constraint locality"
     route_family="editorial systems curriculum"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="/public/css/routes/software-browser.css">
 </head>
 <body data-spw-surface="software"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare" data-spw-page-seed="page_topics_topics_software_browser_typescript" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare" data-spw-page-seed="page_topics_topics_software_browser_typescript" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
     <spw-site-header
         current="TypeScript Types"
@@ -66,148 +66,35 @@
                 <p data-spw-textual-role="note">TypeScript uses <em>structural</em> (duck) typing — compatibility is determined by shape, not identity. The type system forms a lattice: <code>unknown</code> is the top type (all values are assignable to it); <code>never</code> is the bottom type (no value inhabits it). <code>any</code> escapes the lattice entirely.</p>
 
                 <!-- Type Lattice SVG -->
-                <svg class="diagram" data-spw-svg-persona="learner library-author reviewer rendering-model" viewBox="0 0 560 200"
-                     role="img" aria-labelledby="tl-title" aria-describedby="tl-desc"
-                     xmlns="http://www.w3.org/2000/svg" style="max-height:220px">
-                    <title id="tl-title">TypeScript Type Lattice</title>
-                    <desc id="tl-desc">
-                        Type hierarchy: unknown at top (all types assignable to it).
-                        Below: primitive types (string, number, boolean, symbol, bigint, object).
-                        Below primitives: literal types (string literals, numeric literals, true/false).
-                        never at bottom (assignable to everything, inhabited by nothing).
-                        any shown separately as a bypass that escapes the lattice bidirectionally.
-                        Arrows point from supertype to subtype (assignment direction).
-                    </desc>
-
-                    <defs>
-                        <marker id="tl-a" viewBox="0 0 8 8" refX="7" refY="4"
-                                markerWidth="5" markerHeight="5" orient="auto">
-                            <path d="M0,1 L7,4 L0,7 Z" fill="rgba(24,123,135,0.35)"/>
-                        </marker>
-                        <marker id="tl-b" viewBox="0 0 8 8" refX="7" refY="4"
-                                markerWidth="5" markerHeight="5" orient="auto">
-                            <path d="M0,1 L7,4 L0,7 Z" fill="rgba(160,42,77,0.35)"/>
-                        </marker>
-                    </defs>
-
-                    <!-- unknown (top type) -->
-                    <g aria-label="unknown: top type — all values assignable to it, must narrow before use">
-                        <rect x="200" y="8" width="120" height="28" rx="4"
-                              fill="rgba(24,123,135,0.12)" stroke="rgba(24,123,135,0.55)" stroke-width="1.8"/>
-                        <text x="260" y="26" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="10"
-                              fill="rgba(24,123,135,0.95)" font-weight="700">unknown</text>
-                    </g>
-                    <text x="260" y="6" text-anchor="middle"
-                          font-family="'JetBrains Mono',monospace" font-size="6"
-                          fill="rgba(24,123,135,0.45)">top type — require narrowing before use</text>
-
-                    <!-- Arrows: unknown → primitives -->
-                    <path d="M 235 36 L 55 68" stroke="rgba(24,123,135,0.25)" stroke-width="0.8" fill="none" marker-end="url(#tl-a)"/>
-                    <path d="M 245 36 L 145 68" stroke="rgba(24,123,135,0.25)" stroke-width="0.8" fill="none" marker-end="url(#tl-a)"/>
-                    <path d="M 255 36 L 225 68" stroke="rgba(24,123,135,0.25)" stroke-width="0.8" fill="none" marker-end="url(#tl-a)"/>
-                    <path d="M 268 36 L 315 68" stroke="rgba(24,123,135,0.22)" stroke-width="0.8" fill="none" marker-end="url(#tl-a)"/>
-                    <path d="M 278 36 L 390 68" stroke="rgba(24,123,135,0.2)" stroke-width="0.8" fill="none" marker-end="url(#tl-a)"/>
-                    <path d="M 285 36 L 458 68" stroke="rgba(24,123,135,0.18)" stroke-width="0.8" fill="none" marker-end="url(#tl-a)"/>
-
-                    <!-- Primitive types row -->
-                    <g aria-label="string primitive">
-                        <rect x="8" y="68" width="60" height="22" rx="3"
-                              fill="rgba(24,123,135,0.07)" stroke="rgba(24,123,135,0.28)" stroke-width="1"/>
-                        <text x="38" y="82" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.88)">string</text>
-                    </g>
-                    <g aria-label="number primitive">
-                        <rect x="78" y="68" width="60" height="22" rx="3"
-                              fill="rgba(24,123,135,0.07)" stroke="rgba(24,123,135,0.28)" stroke-width="1"/>
-                        <text x="108" y="82" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.88)">number</text>
-                    </g>
-                    <g aria-label="boolean primitive">
-                        <rect x="148" y="68" width="66" height="22" rx="3"
-                              fill="rgba(24,123,135,0.07)" stroke="rgba(24,123,135,0.25)" stroke-width="1"/>
-                        <text x="181" y="82" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.85)">boolean</text>
-                    </g>
-                    <g aria-label="bigint primitive">
-                        <rect x="224" y="68" width="56" height="22" rx="3"
-                              fill="rgba(24,123,135,0.06)" stroke="rgba(24,123,135,0.22)" stroke-width="1"/>
-                        <text x="252" y="82" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.78)">bigint</text>
-                    </g>
-                    <g aria-label="object type">
-                        <rect x="290" y="68" width="56" height="22" rx="3"
-                              fill="rgba(24,123,135,0.05)" stroke="rgba(24,123,135,0.2)" stroke-width="1"/>
-                        <text x="318" y="82" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.75)">object</text>
-                    </g>
-                    <g aria-label="symbol type">
-                        <rect x="356" y="68" width="56" height="22" rx="3"
-                              fill="rgba(24,123,135,0.05)" stroke="rgba(24,123,135,0.18)" stroke-width="1"/>
-                        <text x="384" y="82" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.72)">symbol</text>
-                    </g>
-                    <g aria-label="undefined and null types">
-                        <rect x="422" y="68" width="80" height="22" rx="3"
-                              fill="rgba(24,123,135,0.04)" stroke="rgba(24,123,135,0.15)" stroke-width="1"/>
-                        <text x="462" y="82" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="rgba(24,123,135,0.65)">undef | null</text>
-                    </g>
-
-                    <!-- Arrows: primitives → literals -->
-                    <path d="M 38 90 L 38 114" stroke="rgba(24,123,135,0.2)" stroke-width="0.7" fill="none" marker-end="url(#tl-a)"/>
-                    <path d="M 108 90 L 108 114" stroke="rgba(24,123,135,0.2)" stroke-width="0.7" fill="none" marker-end="url(#tl-a)"/>
-                    <path d="M 181 90 L 181 114" stroke="rgba(24,123,135,0.2)" stroke-width="0.7" fill="none" marker-end="url(#tl-a)"/>
-
-                    <!-- Literal types row -->
-                    <g aria-label="string literal types">
-                        <rect x="8" y="114" width="60" height="22" rx="3"
-                              fill="rgba(24,123,135,0.04)" stroke="rgba(24,123,135,0.14)"
-                              stroke-width="0.8" stroke-dasharray="3,2"/>
-                        <text x="38" y="128" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(24,123,135,0.7)">"hello"…</text>
-                    </g>
-                    <g aria-label="numeric literal types">
-                        <rect x="78" y="114" width="60" height="22" rx="3"
-                              fill="rgba(24,123,135,0.04)" stroke="rgba(24,123,135,0.12)"
-                              stroke-width="0.8" stroke-dasharray="3,2"/>
-                        <text x="108" y="128" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(24,123,135,0.65)">0|1|42…</text>
-                    </g>
-                    <g aria-label="boolean literal types: true, false">
-                        <rect x="148" y="114" width="66" height="22" rx="3"
-                              fill="rgba(24,123,135,0.04)" stroke="rgba(24,123,135,0.12)"
-                              stroke-width="0.8" stroke-dasharray="3,2"/>
-                        <text x="181" y="128" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(24,123,135,0.62)">true|false</text>
-                    </g>
-                    <text x="230" y="128" font-family="'JetBrains Mono',monospace" font-size="7" fill="rgba(14,18,20,0.3)">← literal types are subtypes of their primitive</text>
-
-                    <!-- Arrows to never -->
-                    <path d="M 38 136 L 230 162" stroke="rgba(160,42,77,0.18)" stroke-width="0.7" fill="none" marker-end="url(#tl-b)"/>
-                    <path d="M 108 136 L 242 162" stroke="rgba(160,42,77,0.16)" stroke-width="0.7" fill="none" marker-end="url(#tl-b)"/>
-                    <path d="M 181 136 L 254 162" stroke="rgba(160,42,77,0.15)" stroke-width="0.7" fill="none" marker-end="url(#tl-b)"/>
-                    <path d="M 252 90 L 260 162" stroke="rgba(160,42,77,0.14)" stroke-width="0.7" fill="none" marker-end="url(#tl-b)"/>
-                    <path d="M 318 90 L 268 162" stroke="rgba(160,42,77,0.12)" stroke-width="0.7" fill="none" marker-end="url(#tl-b)"/>
-
-                    <!-- never (bottom type) -->
-                    <g aria-label="never: bottom type — no values inhabit it; assignable to every type">
-                        <rect x="210" y="162" width="110" height="28" rx="4"
-                              fill="rgba(160,42,77,0.10)" stroke="rgba(160,42,77,0.48)" stroke-width="1.8"/>
-                        <text x="265" y="180" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="10"
-                              fill="rgba(160,42,77,0.92)" font-weight="700">never</text>
-                    </g>
-                    <text x="265" y="198" text-anchor="middle"
-                          font-family="'JetBrains Mono',monospace" font-size="6"
-                          fill="rgba(160,42,77,0.45)">bottom type — assignable to everything, inhabited by nothing</text>
-
-                    <!-- any (lattice bypass) -->
-                    <g aria-label="any: escapes the type lattice bidirectionally, bypasses type checking">
-                        <rect x="475" y="88" width="72" height="28" rx="4"
-                              fill="rgba(120,80,0,0.10)" stroke="rgba(120,80,0,0.38)"
-                              stroke-width="1.4" stroke-dasharray="5,2.5"/>
-                        <text x="511" y="106" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="10"
-                              fill="rgba(120,80,0,0.85)" font-weight="600">any</text>
-                        <text x="511" y="128" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="6.5"
-                              fill="rgba(120,80,0,0.6)">⚠ lattice bypass</text>
-                        <!-- Bypass arrows: any ↔ unknown, any ↔ never -->
-                        <path d="M 490 88 Q 460 55 330 36" stroke="rgba(120,80,0,0.28)" stroke-width="0.8" fill="none" stroke-dasharray="3,2" marker-end="url(#tl-a)"/>
-                        <path d="M 490 116 Q 470 155 325 170" stroke="rgba(120,80,0,0.28)" stroke-width="0.8" fill="none" stroke-dasharray="3,2" marker-end="url(#tl-b)"/>
-                    </g>
-                </svg>
+                <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-persona="learner library-author reviewer rendering-model">
+                    <svg class="spw-plate-art spw-plate--concept" viewBox="0 0 360 288" role="img" aria-labelledby="tl-title tl-desc">
+                        <title id="tl-title">TypeScript Type Lattice</title>
+                        <desc id="tl-desc">Type hierarchy: unknown at top (all types assignable to it). Below: primitive types. Below primitives: literal types (string literals, numeric literals, true/false). never at bottom (assignable to everything, inhabited by nothing). any runs outside the lattice, from top to bottom.</desc>
+                        <path class="plate-hair" d="M168 26C165 56 31 53 31 86M168 26C168 56 34 53 34 86M168 26C171 56 37 53 37 86M168 26C165 71 75 66.5 75 116M168 26C168 71 78 66.5 78 116M168 26C171 71 81 66.5 81 116M168 26C165 56 118 53 118 86M168 26C168 56 121 53 121 86M168 26C171 56 124 53 124 86M168 26C165 71 161 66.5 161 116M168 26C168 71 164 66.5 164 116M168 26C171 71 167 66.5 167 116M168 26C165 56 202 53 202 86M168 26C168 56 205 53 205 86M168 26C171 56 208 53 208 86M168 26C165 71 243 66.5 243 116M168 26C168 71 246 66.5 246 116M168 26C171 71 249 66.5 249 116M168 26C165 56 286 53 286 86M168 26C168 56 289 53 289 86M168 26C171 56 292 53 292 86M161 116C161 203.6 165 189 168 262M164 116C164 203.6 168 189 168 262M167 116C167 203.6 171 189 168 262M202 86C202 191.6 165 174 168 262M205 86C205 191.6 168 174 168 262M208 86C208 191.6 171 174 168 262M243 116C243 203.6 165 189 168 262M246 116C246 203.6 168 189 168 262M249 116C249 203.6 171 189 168 262M286 86C286 191.6 165 174 168 262M289 86C289 191.6 168 174 168 262M292 86C292 191.6 171 174 168 262M34 86C31 129 41 124.7 41 172M34 86C34 129 44 124.7 44 172M34 86C37 129 47 124.7 47 172M41 172C41 226 165 217 168 262M44 172C44 226 168 217 168 262M47 172C47 226 171 217 168 262M78 116C75 159 77 154.7 77 202M78 116C78 159 80 154.7 80 202M78 116C81 159 83 154.7 83 202M77 202C77 238 165 232 168 262M80 202C80 238 168 232 168 262M83 202C83 238 171 232 168 262M121 86C118 129 137 124.7 137 172M121 86C121 129 140 124.7 140 172M121 86C124 129 143 124.7 143 172M137 172C137 226 165 217 168 262M140 172C140 226 168 217 168 262M143 172C143 226 171 217 168 262"/>
+                        <path d="M168,26C300 0 354 60 349 150C344 214 284 264 168,262" fill="none" stroke="var(--plate-bead)" stroke-width="2.4"/>
+                        <rect x="5.2" y="76" width="57.6" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="34" y="90.2" text-anchor="middle" style="font-size:12px">string</text>
+                        <rect x="49.2" y="106" width="57.6" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="78" y="120.2" text-anchor="middle" style="font-size:12px">number</text>
+                        <rect x="88.6" y="76" width="64.8" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="121" y="90.2" text-anchor="middle" style="font-size:12px">boolean</text>
+                        <rect x="135.2" y="106" width="57.6" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="164" y="120.2" text-anchor="middle" style="font-size:12px">bigint</text>
+                        <rect x="176.2" y="76" width="57.6" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="205" y="90.2" text-anchor="middle" style="font-size:12px">object</text>
+                        <rect x="217.2" y="106" width="57.6" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="246" y="120.2" text-anchor="middle" style="font-size:12px">symbol</text>
+                        <rect x="245.7" y="76" width="86.6" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="289" y="90.2" text-anchor="middle" style="font-size:12px">undef|null</text>
+                        <rect x="8" y="162" width="72.1" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="44" y="176.2" text-anchor="middle" style="font-size:12px">"hello"…</text>
+                        <rect x="47.6" y="192" width="64.8" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="80" y="206.2" text-anchor="middle" style="font-size:12px">0|1|42…</text>
+                        <rect x="96.7" y="162" width="86.6" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="140" y="176.2" text-anchor="middle" style="font-size:12px">true|false</text>
+                        <rect x="133.5" y="15.5" width="69.1" height="21" rx="2" fill="var(--plate-bead)"/><text class="plate-word" x="168" y="30.6" text-anchor="middle" style="fill:var(--plate-ink);">unknown</text>
+                        <rect x="141.3" y="251.5" width="53.3" height="21" rx="2" fill="var(--plate-bead)"/><text class="plate-word" x="168" y="266.6" text-anchor="middle" style="fill:var(--plate-ink);">never</text>
+                        <rect x="319.2" y="149.5" width="37.6" height="21" rx="2" fill="var(--plate-bead)"/><text class="plate-word" x="338" y="164.6" text-anchor="middle" style="fill:var(--plate-ink);">any</text>
+                    </svg>
+                    <figcaption>
+                        <ul class="spw-plate-keys">
+                            <li><b>unknown</b> top type — require narrowing before use</li>
+                            <li><b>literal types</b> are subtypes of their primitive</li>
+                            <li><b>never</b> bottom type — assignable to everything, inhabited by nothing</li>
+                            <li><b>any</b> ⚠ lattice bypass</li>
+                        </ul>
+                    </figcaption>
+                </figure>
 
                 <div class="ref-grid" style="margin-top:1rem">
                     <div class="ref-card">

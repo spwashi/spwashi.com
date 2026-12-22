@@ -18,7 +18,7 @@
     wonder="comparison constraint locality"
     route_family="editorial systems curriculum"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/software/browser/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/browser/typescript/|/topics/software/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="/public/css/routes/software-browser.css">
 </head>
 <body data-spw-surface="software"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare" data-spw-page-seed="page_topics_topics_software_browser_event_loop" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/browser/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/browser/typescript/|/topics/software/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare" data-spw-page-seed="page_topics_topics_software_browser_event_loop" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/browser/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/browser/typescript/|/topics/software/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
     <spw-site-header
         current="Event Loop"
@@ -74,141 +74,40 @@
                     ⑥ Browser paints
                     ↺ repeat
                 -->
-                <svg class="diagram" data-spw-svg-persona="learner frontend-engineer performance-reviewer rendering-model" viewBox="0 0 640 196"
-                     role="img" aria-labelledby="el-title" aria-describedby="el-desc"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <title id="el-title">JavaScript Event Loop — execution priority diagram</title>
-                    <desc id="el-desc">
-                        Execution order: ① synchronous code on call stack;
-                        ② drain all microtasks (Promise.then, queueMicrotask, MutationObserver);
-                        ③ dequeue one macrotask (setTimeout, I/O, MessageChannel);
-                        ④ drain all microtasks again;
-                        ⑤ requestAnimationFrame callbacks before paint;
-                        ⑥ browser paints. Then repeat.
-                    </desc>
-
-                    <defs>
-                        <marker id="el-a" viewBox="0 0 8 8" refX="7" refY="4"
-                                markerWidth="5" markerHeight="5" orient="auto">
-                            <path d="M0,1 L7,4 L0,7 Z" fill="rgba(24,123,135,0.55)"/>
-                        </marker>
-                        <marker id="el-b" viewBox="0 0 8 8" refX="7" refY="4"
-                                markerWidth="5" markerHeight="5" orient="auto">
-                            <path d="M0,1 L7,4 L0,7 Z" fill="rgba(160,42,77,0.45)"/>
-                        </marker>
-                        <marker id="el-c" viewBox="0 0 8 8" refX="7" refY="4"
-                                markerWidth="5" markerHeight="5" orient="auto">
-                            <path d="M0,1 L7,4 L0,7 Z" fill="rgba(120,80,0,0.45)"/>
-                        </marker>
-                    </defs>
-
-                    <!-- Step pipeline row -->
-                    <!-- ① Sync -->
-                    <g aria-label="Step 1: synchronous code">
-                        <rect x="8" y="14" width="80" height="36" rx="4"
-                              fill="rgba(24,123,135,0.10)" stroke="rgba(24,123,135,0.40)" stroke-width="1.2"/>
-                        <text x="48" y="28" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8.5"
-                              fill="rgba(24,123,135,0.6)">① sync</text>
-                        <text x="48" y="42" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8.5"
-                              fill="rgba(24,123,135,0.9)" font-weight="600">call stack</text>
-                    </g>
-                    <path d="M 88 32 L 104 32" stroke="rgba(24,123,135,0.45)" stroke-width="1.2" fill="none" marker-end="url(#el-a)"/>
-
-                    <!-- ② Microtask drain -->
-                    <g aria-label="Step 2: drain all microtasks">
-                        <rect x="104" y="14" width="112" height="36" rx="4"
-                              fill="rgba(24,123,135,0.08)" stroke="rgba(24,123,135,0.38)" stroke-width="1.2"/>
-                        <text x="160" y="28" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8.5"
-                              fill="rgba(24,123,135,0.55)">② microtasks</text>
-                        <text x="160" y="42" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8"
-                              fill="rgba(24,123,135,0.75)">drain ALL</text>
-                    </g>
-                    <path d="M 216 32 L 232 32" stroke="rgba(160,42,77,0.4)" stroke-width="1.2" fill="none" marker-end="url(#el-b)"/>
-
-                    <!-- ③ One task -->
-                    <g aria-label="Step 3: dequeue one macrotask">
-                        <rect x="232" y="14" width="100" height="36" rx="4"
-                              fill="rgba(160,42,77,0.07)" stroke="rgba(160,42,77,0.32)" stroke-width="1.2"/>
-                        <text x="282" y="28" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8.5"
-                              fill="rgba(160,42,77,0.55)">③ one task</text>
-                        <text x="282" y="42" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8"
-                              fill="rgba(160,42,77,0.8)">task queue</text>
-                    </g>
-                    <path d="M 332 32 L 348 32" stroke="rgba(24,123,135,0.4)" stroke-width="1.2" fill="none" marker-end="url(#el-a)"/>
-
-                    <!-- ④ Microtask drain again -->
-                    <g aria-label="Step 4: drain all microtasks again">
-                        <rect x="348" y="14" width="100" height="36" rx="4"
-                              fill="rgba(24,123,135,0.06)" stroke="rgba(24,123,135,0.3)" stroke-width="1"/>
-                        <text x="398" y="28" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8.5"
-                              fill="rgba(24,123,135,0.5)">④ microtasks</text>
-                        <text x="398" y="42" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8"
-                              fill="rgba(24,123,135,0.7)">drain ALL</text>
-                    </g>
-                    <path d="M 448 32 L 464 32" stroke="rgba(120,80,0,0.4)" stroke-width="1.2" fill="none" marker-end="url(#el-c)"/>
-
-                    <!-- ⑤ rAF + paint -->
-                    <g aria-label="Step 5: requestAnimationFrame, then browser paint">
-                        <rect x="464" y="14" width="90" height="36" rx="4"
-                              fill="rgba(120,80,0,0.07)" stroke="rgba(120,80,0,0.28)" stroke-width="1"/>
-                        <text x="509" y="28" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8.5"
-                              fill="rgba(120,80,0,0.55)">⑤ rAF</text>
-                        <text x="509" y="42" text-anchor="middle"
-                              font-family="'JetBrains Mono',monospace" font-size="8"
-                              fill="rgba(120,80,0,0.8)">→ paint</text>
-                    </g>
-
-                    <!-- ↺ repeat arrow -->
-                    <path d="M 554 32 Q 610 32 610 80 Q 610 150 48 150 Q 8 150 8 50"
-                          stroke="rgba(24,123,135,0.2)" stroke-width="1" fill="none"
-                          stroke-dasharray="4,3" marker-end="url(#el-a)"/>
-                    <text x="580" y="95" text-anchor="middle"
-                          font-family="'JetBrains Mono',monospace" font-size="7"
-                          fill="rgba(24,123,135,0.35)">↺</text>
-
-                    <!-- Queue detail boxes -->
-                    <!-- Microtask queue contents -->
-                    <g aria-label="Microtask queue contents: Promise.then, queueMicrotask, MutationObserver">
-                        <rect x="104" y="72" width="112" height="56" rx="3"
-                              fill="rgba(24,123,135,0.04)" stroke="rgba(24,123,135,0.18)" stroke-width="0.8"/>
-                        <text x="112" y="87" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(24,123,135,0.75)">Promise .then/.catch</text>
-                        <text x="112" y="100" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(24,123,135,0.7)">queueMicrotask()</text>
-                        <text x="112" y="113" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(24,123,135,0.65)">MutationObserver cbs</text>
-                        <text x="112" y="124" font-family="'JetBrains Mono',monospace" font-size="6.5" fill="rgba(24,123,135,0.4)">async/await desugars to .then</text>
-                    </g>
-
-                    <!-- Task queue contents -->
-                    <g aria-label="Task queue (macrotask) contents: setTimeout, I/O events, MessageChannel">
-                        <rect x="232" y="72" width="100" height="56" rx="3"
-                              fill="rgba(160,42,77,0.04)" stroke="rgba(160,42,77,0.15)" stroke-width="0.8"/>
-                        <text x="240" y="87" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(160,42,77,0.75)">setTimeout / setInterval</text>
-                        <text x="240" y="100" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(160,42,77,0.7)">MessageChannel</text>
-                        <text x="240" y="113" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(160,42,77,0.65)">I/O · UI events</text>
-                        <text x="240" y="124" font-family="'JetBrains Mono',monospace" font-size="6.5" fill="rgba(160,42,77,0.4)">one task per loop tick</text>
-                    </g>
-
-                    <!-- rAF contents -->
-                    <g aria-label="requestAnimationFrame contents">
-                        <rect x="464" y="72" width="90" height="56" rx="3"
-                              fill="rgba(120,80,0,0.04)" stroke="rgba(120,80,0,0.15)" stroke-width="0.8"/>
-                        <text x="472" y="87" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(120,80,0,0.75)">requestAnimationFrame</text>
-                        <text x="472" y="100" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(120,80,0,0.65)">ResizeObserver cbs</text>
-                        <text x="472" y="113" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(120,80,0,0.6)">IntersectionObserver cbs</text>
-                        <text x="472" y="124" font-family="'JetBrains Mono',monospace" font-size="6.5" fill="rgba(120,80,0,0.4)">if browser decides to paint</text>
-                    </g>
-
-                    <!-- Key insight annotation -->
-                    <text x="10" y="186" font-family="'JetBrains Mono',monospace" font-size="7" fill="rgba(14,18,20,0.35)">Key: microtasks starve the loop if infinite — no paint until the µ-queue empties. MessageChannel beats setTimeout(0) for high-priority tasks.</text>
-                </svg>
+                <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-persona="learner frontend-engineer performance-reviewer rendering-model">
+                    <svg class="spw-plate-art spw-plate--potential" viewBox="0 0 360 292" role="img" aria-labelledby="el-title el-desc">
+                        <title id="el-title">JavaScript Event Loop — execution priority diagram</title>
+                        <desc id="el-desc">Execution order: ① synchronous code on call stack; ② drain all microtasks (Promise.then, queueMicrotask, MutationObserver); ③ dequeue one macrotask (setTimeout, I/O, MessageChannel); ④ drain all microtasks again; ⑤ requestAnimationFrame callbacks before paint; ⑥ browser paints. Then the loop repeats.</desc>
+                        <!-- one turn; the two microtask stops take in every waiting bead, the task stop takes one -->
+                        <path class="plate-hair" d="M255 144A75 75 0 0 1 105 144M105 144A75 75 0 0 1 255 144M257.5 144A77.5 77.5 0 0 1 102.5 144M102.5 144A77.5 77.5 0 0 1 257.5 144M266.5 144A86.5 86.5 0 0 1 93.5 144M93.5 144A86.5 86.5 0 0 1 266.5 144M269 144A89 89 0 0 1 91 144M91 144A89 89 0 0 1 269 144"/>
+                        <path class="plate-edge" d="M262 144A82 82 0 0 1 98 144M98 144A82 82 0 0 1 262 144"/>
+                        <path class="plate-bead" d="M233.1 81.2L220.6 79.6L227.7 69.9ZM256.1 175L253.8 162.7L265.2 166.4ZM174 226L185 220L185 232ZM100.2 163.6L109.3 172.2L97.9 175.9ZM136.7 74.1L131.3 85.5L124.2 75.7Z"/>
+                        <circle class="plate-face" cx="228.6" cy="112.4" r="3.4"/><circle class="plate-face" cx="224.1" cy="120.5" r="3.4"/><circle class="plate-face" cx="233.4" cy="121.3" r="3.4"/><circle class="plate-face" cx="227.6" cy="128.5" r="3.4"/><circle class="plate-face" cx="236.5" cy="131" r="3.4"/><circle class="plate-face" cx="229.5" cy="137" r="3.4"/><circle class="plate-face" cx="237.9" cy="141" r="3.4"/><path class="plate-hair" d="M232 110.2L245 110.9M227.7 118.6L246.7 114.3M237.1 119.8L248.2 117.8M231.4 127.3L249.4 121.4M240.4 130.1L250.5 125.1M233.5 136.5L251.4 128.8M241.9 140.8L252.1 132.6"/>
+                        <circle class="plate-face" cx="159.2" cy="198.1" r="3.4"/><circle class="plate-face" cx="158.1" cy="188.9" r="3.4"/><circle class="plate-face" cx="150.1" cy="193.7" r="3.4"/><circle class="plate-face" cx="150.6" cy="184.5" r="3.4"/><circle class="plate-face" cx="141.9" cy="187.8" r="3.4"/><circle class="plate-face" cx="144" cy="178.7" r="3.4"/><circle class="plate-face" cx="134.9" cy="180.5" r="3.4"/><path class="plate-hair" d="M157.8 201.9L146.9 209M156.3 192.5L143.5 207.2M148.1 197.1L140.2 205.2M148.3 187.7L137.1 203.1M139.3 190.8L134.1 200.7M141.2 181.5L131.2 198.2M131.8 183L128.4 195.6"/>
+                        <path class="plate-hair" d="M215.3 192.5L222.9 203.1"/><circle class="plate-bead" cx="212.3" cy="188.5" r="5"/>
+                        <circle cx="180" cy="62" r="14" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1.6"/><text class="plate-word" x="180" y="66.6" text-anchor="middle">1</text>
+                        <circle cx="258" cy="118.7" r="14" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1.6"/><text class="plate-word" x="258" y="123.3" text-anchor="middle">2</text>
+                        <circle cx="228.2" cy="210.3" r="14" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1.6"/><text class="plate-word" x="228.2" y="214.9" text-anchor="middle">3</text>
+                        <circle cx="131.8" cy="210.3" r="14" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1.6"/><text class="plate-word" x="131.8" y="214.9" text-anchor="middle">4</text>
+                        <circle cx="102" cy="118.7" r="14" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1.6"/><text class="plate-word" x="102" y="123.3" text-anchor="middle">5</text>
+                        <text class="plate-word" x="180" y="34" text-anchor="middle">sync</text>
+                        <text class="plate-word" x="277" y="112" style="font-size:12.5px">microtasks</text>
+                        <text class="plate-word" x="248" y="232">one task</text>
+                        <text class="plate-word" x="112" y="232" text-anchor="end">microtasks</text>
+                        <text class="plate-word" x="80" y="106" text-anchor="end">rAF<tspan x="80" dy="15">→ paint</tspan></text>
+                        <text class="plate-word" x="180" y="150" text-anchor="middle" style="font-size:24px">↺</text>
+                    </svg>
+                    <figcaption>
+                        <ul class="spw-plate-keys">
+                            <li><b>1 sync</b> call stack</li>
+                            <li><b>2 microtasks</b> drain ALL: Promise .then/.catch, queueMicrotask(), MutationObserver callbacks. async/await desugars to .then</li>
+                            <li><b>3 one task</b> task queue, one per loop tick: setTimeout / setInterval, MessageChannel, I/O, UI events</li>
+                            <li><b>4 microtasks</b> drain ALL</li>
+                            <li><b>5 rAF → paint</b> if the browser decides to paint: requestAnimationFrame, ResizeObserver callbacks, IntersectionObserver callbacks</li>
+                        </ul>
+                        Microtasks starve the loop if infinite: no paint until the µ-queue empties. MessageChannel beats setTimeout(0) for high-priority tasks.
+                    </figcaption>
+                </figure>
 
                 <div class="ref-grid" style="margin-top:1rem">
                     <div class="ref-card">

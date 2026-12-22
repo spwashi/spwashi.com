@@ -365,60 +365,38 @@
   margin: 0;
 }
 
-[data-spw-page-family="experiment-lab"] .design-rule-map .spw-svg-surface {
-  display: block;
-  width: 100%;
-  max-width: none;
-  border-radius: var(--shape-surface);
-}
-
-[data-spw-page-family="experiment-lab"] .design-rule-map__frame,
-[data-spw-page-family="experiment-lab"] .design-rule-map__node rect {
-  fill: color-mix(in srgb, var(--surface-strong) 92%, transparent);
-  stroke: color-mix(in srgb, var(--design-rule-accent) 42%, var(--line));
-  stroke-width: calc(var(--line-mid) * var(--spw-svg-stroke-scale, 1));
-}
-
+/* The sheet the controls have picked comes forward; the ring is the selector's reach. */
 [data-spw-page-family="experiment-lab"] .design-rule-map__path {
-  fill: none;
-  stroke: color-mix(in srgb, var(--design-rule-accent) 68%, transparent);
-  stroke-linecap: round;
-  stroke-width: calc(2.5px * var(--spw-svg-stroke-scale, 1));
-  opacity: 0.42;
-}
-
-[data-spw-page-family="experiment-lab"] .design-rule-map__node text,
-[data-spw-page-family="experiment-lab"] .design-rule-map__scope text {
-  fill: var(--ink);
-  font-family: var(--site-mono-font);
-  font-size: 20px;
-  letter-spacing: 0.03em;
+  fill: var(--plate-deep);
+  fill-opacity: 0.72;
+  stroke: var(--plate-hair);
+  stroke-width: calc(1.1px * var(--spw-svg-stroke-scale, 1));
 }
 
 [data-spw-page-family="experiment-lab"] .design-rule-map__scope circle {
   fill: none;
-  stroke: color-mix(in srgb, var(--design-rule-accent) 28%, transparent);
-  stroke-dasharray: 8 10;
-  stroke-width: 2;
+  stroke: var(--plate-bead);
+  stroke-width: 2.6;
 }
 
 [data-design-cascade-layer="tokens"] .design-rule-map__path--tokens,
 [data-design-cascade-layer="components"] .design-rule-map__path--components,
 [data-design-cascade-layer="ornament"] .design-rule-map__path--ornament {
-  opacity: 1;
-  stroke-width: calc(4px * var(--spw-svg-stroke-scale, 1));
+  fill: var(--plate-shade);
+  fill-opacity: 0.9;
+  stroke-width: calc(2.6px * var(--spw-svg-stroke-scale, 1));
 }
 
 [data-design-selector-scope="region"] .design-rule-map__scope circle {
-  r: 142px;
+  r: 62px;
 }
 
 [data-design-selector-scope="component"] .design-rule-map__scope circle {
-  r: 104px;
+  r: 42px;
 }
 
 [data-design-selector-scope="slot"] .design-rule-map__scope circle {
-  r: 58px;
+  r: 20px;
 }
 
 [data-design-cascade-layer="tokens"] .design-rule-stage {
@@ -542,18 +520,81 @@
   gap: var(--gap-surface);
 }
 
-[data-spw-page-family="experiment-lab"] .design-svg-stage .spw-svg-surface {
-  max-width: var(--spw-svg-surface-max, none);
+/* A plate the tuner paints. It draws with the pencil case in figure-plates.css, but every colour is
+   worked out from one accent and one field, which is what a palette sets. So a new palette reaches
+   all of it, and the two below are only where each drawing starts. */
+[data-spw-page-family="experiment-lab"] .design-svg-stage {
+  --spw-svg-brand-field: #1f4a4d;
+  --spw-svg-brand-accent: #efe0b2;
+  --plate-hair: var(--spw-svg-brand-accent);
+  --plate-ink: var(--spw-svg-brand-accent);
+  --plate-bead: var(--spw-svg-brand-accent);
+  --plate-word: var(--spw-svg-brand-accent);
+  --plate-face: color-mix(in srgb, var(--spw-svg-brand-accent) calc(var(--spw-svg-node-fill-mix) * 1.2), var(--spw-svg-brand-field));
+  --plate-shade: color-mix(in srgb, var(--spw-svg-brand-accent) calc(var(--spw-svg-node-fill-mix) * 2.6), var(--spw-svg-brand-field));
 }
 
+[data-spw-page-family="experiment-lab"] .design-svg-stage[data-spw-svg-host="brand-screenshot-card"] {
+  --spw-svg-brand-field: #ddc9a3;
+  --spw-svg-brand-accent: #3a2717;
+}
+
+[data-spw-page-family="experiment-lab"] .design-svg-stage .spw-svg-surface {
+  max-width: calc(35rem * var(--spw-svg-scale-factor, 1));
+  color: var(--spw-svg-brand-accent);
+}
+
+[data-spw-page-family="experiment-lab"] .design-svg-stage :is(.spw-svg-label, .spw-svg-note) {
+  fill: var(--spw-svg-brand-accent);
+  font-size: 13px;
+  font-style: normal;
+  stroke: none;
+}
+
+[data-spw-page-family="experiment-lab"] .design-svg-stage .spw-svg-note { font-size: 12px; }
+[data-spw-page-family="experiment-lab"] .design-svg-stage .spw-svg-flow { stroke: var(--spw-svg-brand-accent); opacity: 0.8; }
+
+/* The chips stand beside a drawing only where there is room for both. */
+@media (max-width: 63.99rem) {
+  [data-spw-page-family="experiment-lab"] .design-svg-stage {
+    grid-template: "surface" auto "rail" auto "caption" auto / minmax(0, 1fr);
+  }
+  [data-spw-page-family="experiment-lab"] .design-svg-stage > .spw-svg-rail {
+    flex-flow: row wrap;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* On its own in a wide section, the card keeps its register and caption beside it. */
+@media (min-width: 64rem) {
+  [data-spw-page-family="experiment-lab"] .design-svg-stage[data-spw-svg-host="brand-screenshot-card"] {
+    grid-template: "surface rail" auto "surface caption" 1fr / minmax(0, 35rem) minmax(14rem, 1fr);
+    column-gap: 1.6rem;
+  }
+  [data-spw-page-family="experiment-lab"] .design-svg-stage[data-spw-svg-host="brand-screenshot-card"] > .spw-svg-rail {
+    flex-flow: row wrap;
+    align-items: start;
+    position: static;
+    max-height: none;
+  }
+}
+
+/* Settings change corners by a pixel or two, so the drawing doubles them to be seen. */
 [data-spw-page-family="experiment-lab"] .design-svg-frame-rect {
-  rx: var(--shape-surface);
-  ry: var(--shape-surface);
+  rx: calc(var(--shape-surface) * 2);
+  ry: calc(var(--shape-surface) * 2);
 }
 
 [data-spw-page-family="experiment-lab"] .design-svg-node-rect {
-  rx: var(--shape-component);
-  ry: var(--shape-component);
+  rx: calc(var(--shape-component) * 1.6);
+  ry: calc(var(--shape-component) * 1.6);
+}
+
+/* Rings that reach further as the field setting opens: local, field, choral. */
+[data-spw-page-family="experiment-lab"] .design-svg-reach {
+  opacity: calc(0.12 + 2.1 * var(--spw-region-field-intensity, 0.22));
 }
 
 [data-spw-page-family="experiment-lab"] .design-svg-legend {

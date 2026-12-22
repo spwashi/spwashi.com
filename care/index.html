@@ -18,7 +18,7 @@
     wonder="translation consequence community"
     route_family="editorial care community translation"
     layout="wide"
-    features="operators navigator console route-discovery svg-surfaces"
+    features="operators navigator console route-discovery figure-plates"
     related_routes="/|/topics/mental-health/|/services/care/|/services/ecosystem/|/topics/software/algorithms/|/topics/pedagogy/|/play/rpg-wednesday/|/settings/|/contact/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -28,7 +28,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="care"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console route-discovery svg-surfaces" data-spw-route-family="editorial care community translation" data-spw-context="reflection" data-spw-wonder="translation consequence community" data-spw-page-family="care-interface" data-spw-page-modes="read reflect prepare share escalate" data-spw-page-seed="page_care" data-spw-page-role="translation-atlas" data-spw-layout="wide" data-spw-related-routes="/|/topics/mental-health/|/services/care/|/services/ecosystem/|/topics/software/algorithms/|/topics/pedagogy/|/play/rpg-wednesday/|/settings/|/contact/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console route-discovery figure-plates" data-spw-route-family="editorial care community translation" data-spw-context="reflection" data-spw-wonder="translation consequence community" data-spw-page-family="care-interface" data-spw-page-modes="read reflect prepare share escalate" data-spw-page-seed="page_care" data-spw-page-role="translation-atlas" data-spw-layout="wide" data-spw-related-routes="/|/topics/mental-health/|/services/care/|/services/ecosystem/|/topics/software/algorithms/|/topics/pedagogy/|/play/rpg-wednesday/|/settings/|/contact/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <a class="spw-section-handle" href="#main-content" data-spw-handle-state="hidden"
        data-spw-gravity
@@ -206,50 +206,38 @@
                     <h2>Care Interface Model</h2>
                 </header>
                 <p data-spw-textual-role="note">The shape is simple: need -> language -> card -> protocol -> share boundary -> escalation path -> local record.</p>
-                <figure class="spw-svg-figure" data-spw-svg-host="care-model" data-spw-svg-kind="addressable-diagram" data-spw-svg-scale="wide" data-spw-svg-persona="client helper coordinator reviewer">
-                    <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 960 360" role="img" aria-labelledby="care-model-svg-title care-model-svg-desc" xmlns="http://www.w3.org/2000/svg">
-                        <title id="care-model-svg-title">Care interface model flow</title>
-                        <desc id="care-model-svg-desc">A flow diagram showing need moving through language, card, protocol, share boundary, escalation path, and local record.</desc>
-                        <rect class="spw-svg-frame" x="18" y="18" width="924" height="324" rx="18"></rect>
-                        <path class="spw-svg-flow spw-svg-flow--animated" d="M112 182 H842"></path>
-                        <path class="spw-svg-flow" d="M128 224 C242 302 420 304 538 236 S724 142 834 206"></path>
-
-                        <g class="op-node--probe">
-                            <circle class="spw-svg-node spw-svg-node--probe" cx="112" cy="182" r="44"></circle>
-                            <text class="spw-svg-label" x="82" y="178">? need</text>
-                            <text class="spw-svg-note" x="72" y="200">client signal</text>
-                        </g>
-                        <g class="op-node--ref">
-                            <rect class="spw-svg-node spw-svg-node--ref" x="196" y="134" width="116" height="96" rx="16"></rect>
-                            <text class="spw-svg-label" x="222" y="176">~ name</text>
-                            <text class="spw-svg-note" x="214" y="199">shared language</text>
-                        </g>
-                        <g class="op-node--object">
-                            <rect class="spw-svg-node spw-svg-node--object" x="352" y="134" width="116" height="96" rx="16"></rect>
-                            <text class="spw-svg-label" x="380" y="176">^ card</text>
-                            <text class="spw-svg-note" x="374" y="199">private record</text>
-                        </g>
-                        <g class="op-node--stream">
-                            <rect class="spw-svg-node spw-svg-node--stream" x="508" y="134" width="136" height="96" rx="16"></rect>
-                            <text class="spw-svg-label" x="536" y="176">* protocol</text>
-                            <text class="spw-svg-note" x="532" y="199">repeat safely</text>
-                        </g>
-                        <g class="op-node--action">
-                            <rect class="spw-svg-node spw-svg-node--action" x="684" y="134" width="136" height="96" rx="16"></rect>
-                            <text class="spw-svg-label" x="716" y="176">@ share</text>
-                            <text class="spw-svg-note" x="708" y="199">choose audience</text>
-                        </g>
-                        <g class="op-node--pragma">
-                            <circle class="spw-svg-node spw-svg-node--pragma" cx="842" cy="182" r="44"></circle>
-                            <text class="spw-svg-label" x="814" y="178">! route</text>
-                            <text class="spw-svg-note" x="802" y="200">escalate?</text>
-                        </g>
-                        <text class="spw-svg-note" x="54" y="58">Use structure to lower translation cost before the next conversation.</text>
-                        <text class="spw-svg-note" x="640" y="318">archive locally when the record should stay private</text>
-                    </svg>
+                <figure class="spw-plate-figure" data-spw-svg-host="care-model" data-spw-svg-kind="addressable-diagram" data-spw-svg-persona="client helper coordinator reviewer" aria-describedby="care-model-svg-desc">
+                    <p class="spw-plate-line">Use structure to lower translation cost before the next conversation.</p>
+                    <ol class="spw-plates spw-svg-flow-diagram" aria-label="Care interface model flow">
+                        <li class="spw-plate spw-plate--wonder op-node--probe">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#wonder"/></svg>
+                            <b>? need</b> <span>client signal</span>
+                        </li>
+                        <li class="spw-plate spw-plate--potential op-node--ref">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#potential"/></svg>
+                            <b>~ name</b> <span>shared language</span>
+                        </li>
+                        <li class="spw-plate spw-plate--integration op-node--object">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#integration"/></svg>
+                            <b>^ card</b> <span>private record</span>
+                        </li>
+                        <li class="spw-plate spw-plate--value op-node--stream">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#value"/></svg>
+                            <b>* protocol</b> <span>repeat safely</span>
+                        </li>
+                        <li class="spw-plate spw-plate--perspective op-node--action">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#perspective"/></svg>
+                            <b>@ share</b> <span>choose audience</span>
+                        </li>
+                        <li class="spw-plate spw-plate--action op-node--pragma">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#action"/></svg>
+                            <b>! route</b> <span>escalate?</span>
+                        </li>
+                    </ol>
+                    <p class="spw-plate-line">archive locally when the record should stay private</p>
                     <figcaption>
                         <strong>Need becomes routable when it has structure.</strong>
-                        <span>The model is not a treatment path. It is a translation path: notice, name, hold, share, escalate, or archive.</span>
+                        <span id="care-model-svg-desc">The model is not a treatment path. It is a translation path: notice, name, hold, share, escalate, or archive.</span>
                     </figcaption>
                 </figure>
                 <div class="frame-grid">
@@ -383,50 +371,37 @@
                     <div class="spw-panel"><h3>Package</h3><p>Turn the useful part into a card: debug log, witness card, both-can-be-true card, or helper translation sheet.</p></div>
                     <div class="spw-panel"><h3>Route</h3><p>Choose the next audience: self, friend, group, professional, public post, or crisis support. The audience is part of the care decision.</p></div>
                 </div>
-                <figure class="spw-svg-figure" data-spw-svg-host="social-care-routing" data-spw-svg-kind="addressable-diagram" data-spw-svg-scale="wide" data-spw-svg-persona="client friend facilitator publisher">
-                    <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 960 300" role="img" aria-labelledby="social-care-svg-title social-care-svg-desc" xmlns="http://www.w3.org/2000/svg">
-                        <title id="social-care-svg-title">Social prompt to care structure</title>
-                        <desc id="social-care-svg-desc">A diagram showing a social prompt moving into private processing, a local card, and separate sharing routes.</desc>
-                        <rect class="spw-svg-frame" x="18" y="18" width="924" height="264" rx="18"></rect>
-                        <path class="spw-svg-flow spw-svg-flow--animated" d="M104 150 C198 92 286 94 378 150 S558 208 650 150 790 94 856 130"></path>
-                        <path class="spw-svg-flow" d="M476 184 V238 H748"></path>
-                        <path class="spw-svg-flow" d="M476 116 V62 H748"></path>
-
-                        <g class="op-node--probe">
-                            <rect class="spw-svg-node spw-svg-node--probe" x="58" y="106" width="120" height="88" rx="16"></rect>
-                            <text class="spw-svg-label" x="86" y="145">? prompt</text>
-                            <text class="spw-svg-note" x="82" y="168">new angle</text>
-                        </g>
-                        <g class="op-node--stream">
-                            <rect class="spw-svg-node spw-svg-node--stream" x="258" y="106" width="132" height="88" rx="16"></rect>
-                            <text class="spw-svg-label" x="286" y="145">* process</text>
-                            <text class="spw-svg-note" x="282" y="168">voice + draft</text>
-                        </g>
-                        <g class="op-node--object">
-                            <rect class="spw-svg-node spw-svg-node--object" x="450" y="106" width="120" height="88" rx="16"></rect>
-                            <text class="spw-svg-label" x="482" y="145">^ card</text>
-                            <text class="spw-svg-note" x="474" y="168">local first</text>
-                        </g>
-                        <g class="op-node--ref">
-                            <rect class="spw-svg-node spw-svg-node--ref" x="704" y="42" width="150" height="76" rx="16"></rect>
-                            <text class="spw-svg-label" x="736" y="76">~ witness</text>
-                            <text class="spw-svg-note" x="730" y="98">friend / group</text>
-                        </g>
-                        <g class="op-node--action">
-                            <rect class="spw-svg-node spw-svg-node--action" x="704" y="182" width="150" height="76" rx="16"></rect>
-                            <text class="spw-svg-label" x="734" y="216">@ publish</text>
-                            <text class="spw-svg-note" x="724" y="238">video / post</text>
-                        </g>
-                        <g class="op-node--pragma">
-                            <circle class="spw-svg-node spw-svg-node--pragma" cx="858" cy="150" r="34"></circle>
-                            <text class="spw-svg-label" x="840" y="154">!</text>
-                        </g>
-                        <text class="spw-svg-note" x="54" y="54">The platform can start the thought; the card decides each audience boundary.</text>
-                        <text class="spw-svg-note" x="798" y="154">boundary</text>
-                    </svg>
+                <figure class="spw-plate-figure" data-spw-svg-host="social-care-routing" data-spw-svg-kind="addressable-diagram" data-spw-svg-persona="client friend facilitator publisher" aria-describedby="social-care-svg-desc">
+                    <p class="spw-plate-line">The platform can start the thought; the card decides each audience boundary.</p>
+                    <ol class="spw-plates spw-svg-flow-diagram" aria-label="Social prompt to care structure">
+                        <li class="spw-plate spw-plate--wonder op-node--probe">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#wonder"/></svg>
+                            <b>? prompt</b> <span>new angle</span>
+                        </li>
+                        <li class="spw-plate spw-plate--value op-node--stream">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#value"/></svg>
+                            <b>* process</b> <span>voice + draft</span>
+                        </li>
+                        <li class="spw-plate spw-plate--integration op-node--object">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#integration"/></svg>
+                            <b>^ card</b> <span>local first</span>
+                        </li>
+                        <li class="spw-plate spw-plate--action op-node--pragma">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#action"/></svg>
+                            <b>!</b> <span>boundary</span>
+                        </li>
+                        <li class="spw-plate spw-plate--potential op-node--ref">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#potential"/></svg>
+                            <b>~ witness</b> <span>friend / group</span>
+                        </li>
+                        <li class="spw-plate spw-plate--perspective spw-plate--or op-node--action">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#perspective"/></svg>
+                            <b>@ publish</b> <span>video / post</span>
+                        </li>
+                    </ol>
                     <figcaption>
                         <strong>Discovery is not the same as disclosure.</strong>
-                        <span>A social prompt can become a private card before it becomes a public opinion, a peer check-in, or a handoff to a professional.</span>
+                        <span id="social-care-svg-desc">A social prompt can become a private card before it becomes a public opinion, a peer check-in, or a handoff to a professional.</span>
                     </figcaption>
                 </figure>
             </section>

@@ -17,10 +17,10 @@
     page_modes="reading inspect compare build"
     wonder="rotation projection recurrence"
     route_family="editorial math field-guide"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/math/symmetry/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/statistical-analysis/|/topics/software/geometry/|/topics/software/renderers/|/play/rpg-wednesday/world/|/play/rpg-wednesday/arcs/"
     stylesheet_mode="scoped"
-    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.1"
+    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.3"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +28,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="rotation projection recurrence" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_trigonometry" data-spw-page-role="trigonometry-register" data-spw-related-routes="/topics/math/|/topics/math/symmetry/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/statistical-analysis/|/topics/software/geometry/|/topics/software/renderers/|/play/rpg-wednesday/world/|/play/rpg-wednesday/arcs/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="rotation projection recurrence" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_trigonometry" data-spw-page-role="trigonometry-register" data-spw-related-routes="/topics/math/|/topics/math/symmetry/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/statistical-analysis/|/topics/software/geometry/|/topics/software/renderers/|/play/rpg-wednesday/world/|/play/rpg-wednesday/arcs/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <a class="spw-section-handle"
@@ -138,12 +138,37 @@
                             <input data-control="angle" type="range" min="0" max="360" value="45">
                         </label>
                     </div>
-                    <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
-                        <svg viewBox="0 0 620 380" role="img" aria-labelledby="trig-unit-circle-title trig-unit-circle-desc">
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--projection" data-spw-svg-persona="learner teacher engineer rendering-model">
+                        <svg class="spw-plate-art" viewBox="0 0 360 292" role="img" aria-labelledby="trig-unit-circle-title trig-unit-circle-desc">
                             <title id="trig-unit-circle-title">Interactive trigonometry unit circle</title>
                             <desc id="trig-unit-circle-desc">A unit circle with a rotating point, axis projections, and live identity labels for sine, cosine, and tangent.</desc>
+                            <path class="plate-hair" d="M290 146L301 146M291.6 136.2L295.6 135.9M290.3 126.6L294.2 125.9M288.2 117L292 116M285.2 107.7L289 106.3M281.5 98.7L285.1 97M277 90L280.5 88M271.7 81.8L275 79.5M265.8 74L268.9 71.4M257.8 68.2L265.6 60.4M252 60.2L254.6 57.1M244.2 54.3L246.5 51M236 49L238 45.5M227.3 44.5L229 40.9M218.3 40.8L219.7 37M209 37.8L210 34M199.4 35.7L200.1 31.8M189.8 34.4L190.1 30.4M180 36L180 25M170.2 34.4L169.9 30.4M160.6 35.7L159.9 31.8M151 37.8L150 34M141.7 40.8L140.3 37M132.7 44.5L131 40.9M124 49L122 45.5M115.8 54.3L113.5 51M108 60.2L105.4 57.1M102.2 68.2L94.4 60.4M94.2 74L91.1 71.4M88.3 81.8L85 79.5M83 90L79.5 88M78.5 98.7L74.9 97M74.8 107.7L71 106.3M71.8 117L68 116M69.7 126.6L65.8 125.9M68.4 136.2L64.4 135.9M70 146L59 146M68.4 155.8L64.4 156.1M69.7 165.4L65.8 166.1M71.8 175L68 176M74.8 184.3L71 185.7M78.5 193.3L74.9 195M83 202L79.5 204M88.3 210.2L85 212.5M94.2 218L91.1 220.6M102.2 223.8L94.4 231.6M108 231.8L105.4 234.9M115.8 237.7L113.5 241M124 243L122 246.5M132.7 247.5L131 251.1M141.7 251.2L140.3 255M151 254.2L150 258M160.6 256.3L159.9 260.2M170.2 257.6L169.9 261.6M180 256L180 267M189.8 257.6L190.1 261.6M199.4 256.3L200.1 260.2M209 254.2L210 258M218.3 251.2L219.7 255M227.3 247.5L229 251.1M236 243L238 246.5M244.2 237.7L246.5 241M252 231.8L254.6 234.9M257.8 223.8L265.6 231.6M265.8 218L268.9 220.6M271.7 210.2L275 212.5M277 202L280.5 204M281.5 193.3L285.1 195M285.2 184.3L289 185.7M288.2 175L292 176M290.3 165.4L294.2 166.1M291.6 155.8L295.6 156.1"/>
+                            <circle class="plate-line" cx="180" cy="146" r="108"/>
+                            <path class="plate-hair" d="M288 146V146M287.7 138.3V146M286.9 130.6V146M285.5 123V146M283.6 115.6V146M281.2 108.3V146M278.2 101.1V146M274.8 94.2V146M270.9 87.6V146M266.5 81.3V146M261.6 75.3V146M256.4 69.6V146"/>
+                            <path class="plate-face" d="M180 146L256.4 146L256.4 69.6Z" fill-opacity=".9"/>
+                            <path class="plate-line" d="M46 146H314M180 20V272"/>
+                            <path class="plate-edge plate-dark" d="M180 146L256.4 69.6" style="--plate-weight:5px"/>
+                            <path class="plate-edge plate-warm" d="M180 146H256.4" style="--plate-weight:4px"/>
+                            <path class="plate-edge plate-cool" d="M256.4 146V69.6" style="--plate-weight:4px"/>
+                            <path class="plate-edge" d="M180 146L256.4 69.6"/>
+                            <circle class="plate-bead" cx="256.4" cy="69.6" r="6" stroke="var(--plate-ink)" stroke-width="1.4"/>
+                            <rect x="200.3" y="136" width="35.7" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="218.2" y="150.6" text-anchor="middle">cos</text>
+                            <rect x="238.5" y="97.8" width="35.7" height="20" rx="2" fill="var(--plate-deep)"/><text class="plate-word" x="256.4" y="112.4" text-anchor="middle">sin</text>
+                            <text class="plate-word" x="326" y="150.6" text-anchor="middle">1</text>
+                            <text class="plate-word" x="30" y="150.6" text-anchor="middle">−1</text>
+                            <text class="plate-word" x="180" y="16" text-anchor="middle" style="font-size:12px">1</text>
+                            <text class="plate-word" x="180" y="286" text-anchor="middle" style="font-size:12px">−1</text>
                         </svg>
-                        <figcaption data-spw-textual-role="note">If the controls are unavailable, read the default state as one point in the first quadrant. The main contract still holds: cosine is the x-projection, sine is the y-projection, and the circle radius remains one.</figcaption>
+                        <figcaption data-spw-textual-role="note">
+                            <ul class="spw-plate-keys spw-plate-keys--pairs" data-role="readout">
+                                <li class="plate-warm">cos θ&nbsp;=&nbsp;<b data-output="cosine">0.71</b></li>
+                                <li class="plate-cool">sin θ&nbsp;=&nbsp;<b data-output="sine">0.71</b></li>
+                                <li>tan θ&nbsp;=&nbsp;<b data-output="tangent">1</b></li>
+                                <li>sin²θ + cos²θ&nbsp;=&nbsp;<b data-output="identity">1</b></li>
+                                <li class="spw-plate-keys__whole">identities are reuse rules for the same rotation</li>
+                            </ul>
+                            If the controls are unavailable, read the default state as one point in the first quadrant. The main contract still holds: cosine is the x-projection, sine is the y-projection, and the circle radius remains one.
+                        </figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status">Move the angle to compare signs, projections, and quadrant behavior.</p>
                     <div class="topic-reference-grid">

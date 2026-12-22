@@ -18,7 +18,7 @@
     wonder="comparison constraint locality"
     route_family="editorial systems curriculum"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/browser/typescript/|/topics/software/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="/public/css/routes/software-browser.css">
 </head>
 <body data-spw-surface="software"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare" data-spw-page-seed="page_topics_topics_software_browser_render_pipeline" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/browser/typescript/|/topics/software/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare" data-spw-page-seed="page_topics_topics_software_browser_render_pipeline" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/platform-apis/|/topics/software/browser/security-model/|/topics/software/browser/typescript/|/topics/software/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
     <spw-site-header
         current="Render Pipeline"
@@ -65,119 +65,76 @@
                 <h2>Browser Render Pipeline</h2>
                 <p data-spw-textual-role="note">Which pipeline stages a CSS property triggers determines its cost. Properties like <code>transform</code> and <code>opacity</code> on composited layers skip layout and paint entirely — the GPU reassembles pre-rasterized layers. Properties like <code>width</code> invalidate all stages.</p>
 
-                <svg class="diagram" data-spw-svg-persona="learner frontend-engineer performance-reviewer rendering-model" viewBox="0 0 640 140"
-                     role="img" aria-labelledby="rp-title" aria-describedby="rp-desc"
-                     xmlns="http://www.w3.org/2000/svg" style="max-height:160px">
-                    <title id="rp-title">Browser Render Pipeline</title>
-                    <desc id="rp-desc">
-                        Stages: HTML + CSS are parsed into DOM and CSSOM; merged into the Render Tree;
-                        Layout computes geometry (reflow); Paint rasterizes pixels per layer;
-                        Composite assembles layers on the GPU and outputs to screen.
-                        transform/opacity trigger composite only (cheap fast path).
-                        width/height/top trigger layout + paint + composite (expensive).
-                    </desc>
-
-                    <defs>
-                        <marker id="rp-a" viewBox="0 0 8 8" refX="7" refY="4"
-                                markerWidth="5" markerHeight="5" orient="auto">
-                            <path d="M0,1 L7,4 L0,7 Z" fill="rgba(24,123,135,0.45)"/>
-                        </marker>
-                        <marker id="rp-b" viewBox="0 0 8 8" refX="7" refY="4"
-                                markerWidth="5" markerHeight="5" orient="auto">
-                            <path d="M0,1 L7,4 L0,7 Z" fill="rgba(120,80,0,0.5)"/>
-                        </marker>
-                    </defs>
-
-                    <!-- HTML+CSS input -->
-                    <g aria-label="HTML and CSS source">
-                        <rect x="8" y="22" width="58" height="40" rx="3"
-                              fill="rgba(24,123,135,0.08)" stroke="rgba(24,123,135,0.3)" stroke-width="1"/>
-                        <text x="37" y="38" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="rgba(24,123,135,0.85)">HTML</text>
-                        <text x="37" y="52" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="rgba(24,123,135,0.8)">+ CSS</text>
-                    </g>
-
-                    <!-- Fork arrows to DOM and CSSOM -->
-                    <path d="M 66 35 Q 80 22 94 25" stroke="rgba(24,123,135,0.35)" stroke-width="1" fill="none" marker-end="url(#rp-a)"/>
-                    <path d="M 66 49 Q 80 60 94 57" stroke="rgba(24,123,135,0.3)" stroke-width="1" fill="none" marker-end="url(#rp-a)"/>
-
-                    <!-- DOM -->
-                    <g aria-label="DOM: Document Object Model tree">
-                        <rect x="94" y="14" width="56" height="24" rx="3"
-                              fill="rgba(24,123,135,0.08)" stroke="rgba(24,123,135,0.3)" stroke-width="1"/>
-                        <text x="122" y="29" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.9)">DOM</text>
-                    </g>
-
-                    <!-- CSSOM -->
-                    <g aria-label="CSSOM: CSS Object Model">
-                        <rect x="94" y="46" width="56" height="24" rx="3"
-                              fill="rgba(24,123,135,0.06)" stroke="rgba(24,123,135,0.22)" stroke-width="1"/>
-                        <text x="122" y="61" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.78)">CSSOM</text>
-                    </g>
-
-                    <!-- Merge arrows to render tree -->
-                    <path d="M 150 26 Q 164 26 170 38" stroke="rgba(24,123,135,0.32)" stroke-width="1" fill="none" marker-end="url(#rp-a)"/>
-                    <path d="M 150 58 Q 164 58 170 50" stroke="rgba(24,123,135,0.28)" stroke-width="1" fill="none" marker-end="url(#rp-a)"/>
-
-                    <!-- Render Tree -->
-                    <g aria-label="Render Tree: merged DOM and resolved styles, excludes display:none">
-                        <rect x="170" y="22" width="76" height="40" rx="3"
-                              fill="rgba(24,123,135,0.09)" stroke="rgba(24,123,135,0.32)" stroke-width="1.2"/>
-                        <text x="208" y="37" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.9)">Render</text>
-                        <text x="208" y="52" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.9)">Tree</text>
-                        <text x="208" y="8" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6.5" fill="rgba(24,123,135,0.45)">excludes display:none</text>
-                    </g>
-                    <path d="M 246 42 L 264 42" stroke="rgba(24,123,135,0.4)" stroke-width="1.2" fill="none" marker-end="url(#rp-a)"/>
-
-                    <!-- Layout (reflow) -->
-                    <g aria-label="Layout (reflow): compute geometry, position, size of each box">
-                        <rect x="264" y="22" width="72" height="40" rx="3"
-                              fill="rgba(160,42,77,0.07)" stroke="rgba(160,42,77,0.28)" stroke-width="1.2"/>
-                        <text x="300" y="37" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(160,42,77,0.9)">Layout</text>
-                        <text x="300" y="52" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(160,42,77,0.6)">(reflow)</text>
-                    </g>
-                    <path d="M 336 42 L 354 42" stroke="rgba(160,42,77,0.38)" stroke-width="1.2" fill="none" marker-end="url(#rp-a)"/>
-
-                    <!-- Paint -->
-                    <g aria-label="Paint (rasterize): draw pixels per layer into bitmaps">
-                        <rect x="354" y="22" width="66" height="40" rx="3"
-                              fill="rgba(160,42,77,0.06)" stroke="rgba(160,42,77,0.22)" stroke-width="1.2"/>
-                        <text x="387" y="37" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(160,42,77,0.85)">Paint</text>
-                        <text x="387" y="52" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(160,42,77,0.55)">(rasterize)</text>
-                    </g>
-                    <path d="M 420 42 L 438 42" stroke="rgba(160,42,77,0.32)" stroke-width="1.2" fill="none" marker-end="url(#rp-a)"/>
-
-                    <!-- Composite -->
-                    <g aria-label="Composite: GPU assembles layers, handles transform and opacity cheaply">
-                        <rect x="438" y="22" width="78" height="40" rx="3"
-                              fill="rgba(120,80,0,0.07)" stroke="rgba(120,80,0,0.25)" stroke-width="1.2"/>
-                        <text x="477" y="37" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(120,80,0,0.85)">Composite</text>
-                        <text x="477" y="52" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="rgba(120,80,0,0.55)">(GPU layers)</text>
-                    </g>
-                    <path d="M 516 42 L 534 42" stroke="rgba(120,80,0,0.38)" stroke-width="1.2" fill="none" marker-end="url(#rp-b)"/>
-
-                    <!-- Screen -->
-                    <g aria-label="Screen: final rendered output">
-                        <rect x="534" y="22" width="62" height="40" rx="3"
-                              fill="rgba(24,123,135,0.05)" stroke="rgba(24,123,135,0.2)" stroke-width="1"/>
-                        <text x="565" y="44" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="rgba(24,123,135,0.7)">Screen</text>
-                    </g>
-
-                    <!-- Cheap composite-only path annotation -->
-                    <path d="M 462 62 Q 462 90 477 90 Q 492 90 516 90 Q 565 90 565 62"
-                          stroke="rgba(120,80,0,0.28)" stroke-width="0.9" fill="none"
-                          stroke-dasharray="4,2.5" marker-end="url(#rp-b)"/>
-                    <text x="477" y="105" text-anchor="middle"
-                          font-family="'JetBrains Mono',monospace" font-size="7"
-                          fill="rgba(120,80,0,0.6)">transform / opacity → composite only (fast path)</text>
-
-                    <!-- Expensive path annotation -->
-                    <text x="300" y="105" text-anchor="middle"
-                          font-family="'JetBrains Mono',monospace" font-size="7"
-                          fill="rgba(160,42,77,0.5)">width / top / font-size → layout + paint + composite (expensive)</text>
-
-                    <text x="8" y="128" font-family="'JetBrains Mono',monospace" font-size="6.5"
-                          fill="rgba(14,18,20,0.3)">Forced sync layout: reading offsetWidth after a write flushes the pipeline. Batch reads before writes in rAF.</text>
-                </svg>
+                <figure class="spw-plate-figure" data-spw-svg-persona="learner frontend-engineer performance-reviewer rendering-model">
+                    <ol class="spw-plates" aria-label="Browser Render Pipeline">
+                        <li class="spw-plate spw-plate--potential">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-hair" d="M12 24l-5 5l5 5M34 24l5 5l-5 5M12 58l-5 5l5 5M34 58l5 5l-5 5M12 92l-5 5l5 5M34 92l5 5l-5 5" stroke-width="2"/>
+                                <path class="plate-line" d="M46 29H100M52 41H90M46 63H94M52 75H108M46 97H86"/>
+                            </svg>
+                            <b>HTML + CSS</b>
+                        </li>
+                        <li class="spw-plate spw-plate--subject">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-line" d="M32 28C32 48 17 44 17 62M32 28C32 48 47 44 47 62M17 66C17 80 17 80 17 92M47 66C47 80 47 80 47 92" style="--plate-pen:var(--plate-hair)"/>
+                                <circle class="plate-face" cx="32" cy="24" r="5.6"/>
+                                <circle class="plate-face" cx="17" cy="62" r="5.6"/>
+                                <circle class="plate-face" cx="47" cy="62" r="5.6"/>
+                                <circle class="plate-face" cx="17" cy="94" r="5.6"/>
+                                <circle class="plate-face" cx="47" cy="94" r="5.6"/>
+                                <path class="plate-line" d="M88 28C88 48 73 44 73 62M88 28C88 48 103 44 103 62M73 66C73 80 73 80 73 92M103 66C103 80 103 80 103 92" style="--plate-pen:var(--plate-bead)"/>
+                                <circle class="plate-bead" cx="88" cy="24" r="5.6"/>
+                                <circle class="plate-bead" cx="73" cy="62" r="5.6"/>
+                                <circle class="plate-bead" cx="103" cy="62" r="5.6"/>
+                                <circle class="plate-bead" cx="73" cy="94" r="5.6"/>
+                                <circle class="plate-bead" cx="103" cy="94" r="5.6"/>
+                            </svg>
+                            <b>DOM, CSSOM</b>
+                        </li>
+                        <li class="spw-plate spw-plate--integration">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-line" d="M60 26C60 44 34 42 34 58M60 26V56M60 26C60 44 86 42 86 58M34 62V92M86 62C86 78 72 76 72 92M86 62C86 78 100 76 100 92"/>
+                                <path class="plate-shade" d="M52 14H68V30H52ZM26 52H42V68H26ZM78 52H94V68H78ZM26 86H42V102H26ZM64 86H80V102H64ZM92 86H108V102H92Z"/>
+                                <path d="M53 53h14v14h-14z" fill="none" stroke="var(--plate-hair)" stroke-width="1.2" stroke-dasharray="2.4 2.6"/>
+                            </svg>
+                            <b>Render Tree</b> <span>excludes display:<wbr>none</span>
+                        </li>
+                        <li class="spw-plate spw-plate--measure">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-line" d="M22 12H98V108H22ZM22 28H98M30 36H90V60H30ZM30 68H56V100H30ZM64 68H90V100H64Z"/>
+                                <path class="plate-hair" d="M12 12V108M9 12H15M9 108H15M22 114H98M22 111V117M98 111V117M30 48H90M43 68V100"/>
+                            </svg>
+                            <b>Layout</b> <span>reflow</span>
+                        </li>
+                        <li class="spw-plate spw-plate--frame">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-face" d="M22 12H98V108H22Z"/>
+                                <path class="plate-shade" d="M22 12H98V28H22Z"/>
+                                <path class="plate-deep" d="M30 36H90V60H30Z"/>
+                                <path class="plate-hair" d="M87.5 36L90 38.5M82.4 36L90 43.6M77.3 36L90 48.7M72.2 36L90 53.8M67.1 36L90 58.9M62 36L86 60M56.9 36L80.9 60M51.8 36L75.8 60M46.7 36L70.7 60M41.6 36L65.6 60M36.5 36L60.5 60M31.5 36L55.5 60M30 39.6L50.4 60M30 44.7L45.3 60M30 49.8L40.2 60M30 54.9L35.1 60"/>
+                                <path d="M30 68H56V100H30Z" fill="var(--plate-bead)" stroke="var(--plate-ink)"/>
+                                <path class="plate-hair plate-dark" d="M64 70H90M64 74.2H86M64 78.4H90M64 82.6H84M64 86.8H90M64 91H88M64 95.2H90M64 99.4H76"/>
+                            </svg>
+                            <b>Paint</b> <span>rasterize</span>
+                        </li>
+                        <li class="spw-plate spw-plate--projection">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <g transform="translate(-2 58)"><path class="plate-face" d="M32.4 0L98.4 0L74 36L8 36Z"/></g>
+                                <g transform="translate(-2 38)"><path class="plate-deep" d="M25.2 5L75.2 5L66 18.6L16 18.6Z"/><path class="plate-hair" d="M25.9 7.4L67.9 7.4L62 16.1L20 16.1Z"/></g>
+                                <g transform="translate(-2 16)"><path d="M26.9 14.9L52.9 14.9L42 31L16 31Z" fill="var(--plate-bead)" stroke="var(--plate-ink)"/></g>
+                                <path class="plate-hair" d="M107 34V92M104 38L107 34L110 38"/>
+                            </svg>
+                            <b>Composite</b> <span>GPU layers → screen</span>
+                        </li>
+                    </ol>
+                    <figcaption>
+                        <ul class="spw-plate-keys">
+                            <li><b>transform / opacity</b> → composite only (fast path)</li>
+                            <li><b>width / top / font-size</b> → layout + paint + composite (expensive)</li>
+                        </ul>
+                        Forced sync layout: reading offsetWidth after a write flushes the pipeline. Batch reads before writes in rAF.
+                    </figcaption>
+                </figure>
 
                 <div class="ref-grid" style="margin-top:1rem">
                     <div class="ref-card">

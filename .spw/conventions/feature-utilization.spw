@@ -59,6 +59,7 @@ fixity = "tending"
       `console`
       `demos`
       `feature-discovery`
+      `figure-plates`
       `media-publishing`
       `metrics`
       `pretext-lab`

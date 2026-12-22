@@ -17,7 +17,7 @@
     page_modes="reading inspect compare build"
     wonder="inverse extension arithmetic"
     route_family="editorial math field-guide"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/"
     next_href="/topics/math/number-theory/#modular-clock"
     next_label="Pivot to the modular clock"
@@ -29,7 +29,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_field_theory" data-spw-page-role="field-theory-register" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="inverse extension arithmetic" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_field_theory" data-spw-page-role="field-theory-register" data-spw-related-routes="/topics/math/|/topics/math/number-theory/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/geometry/|/topics/software/parsers/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -116,33 +116,70 @@
                     <h2>Prime Fields</h2>
                 </header>
                 <p data-spw-textual-role="note">A quick visual way to compare modular systems is to ask whether every nonzero residue can be paired with an inverse. Prime moduli say yes. Composite moduli can fail because zero divisors get in the way. Read the picture by asking what arithmetic remains legal, what breaks, and why prime structure keeps the habitat cleaner. This is the short bridge back to <a href="/topics/math/number-theory/#modular-clock">number theory</a> and forward to <a href="/topics/math/category-theory/#category-insight">structure-preserving maps</a>.</p>
-                <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
-                    <svg viewBox="0 0 720 320" role="img" aria-labelledby="prime-fields-title prime-fields-desc">
-                        <title id="prime-fields-title">Prime fields versus composite modulus</title>
-                        <desc id="prime-fields-desc">Three small modular arithmetic panels compare a prime modulus, another prime modulus, and a composite modulus where inverses fail.</desc>
-                        <rect x="20" y="20" width="680" height="280" rx="24" fill="rgba(255,255,255,0.88)" stroke="rgba(0,128,128,0.16)"/>
-                        <line x1="246" y1="54" x2="246" y2="266" stroke="rgba(0,128,128,0.16)" stroke-width="2" stroke-dasharray="8 8"/>
-                        <line x1="474" y1="54" x2="474" y2="266" stroke="rgba(0,128,128,0.16)" stroke-width="2" stroke-dasharray="8 8"/>
-                        <text x="133" y="58" text-anchor="middle" fill="var(--ink)" font-size="18">mod 5</text>
-                        <text x="360" y="58" text-anchor="middle" fill="var(--ink)" font-size="18">mod 7</text>
-                        <text x="586" y="58" text-anchor="middle" fill="var(--ink)" font-size="18">mod 6</text>
-                        <g fill="rgba(23,130,130,0.1)" stroke="var(--op-frame-color, #178282)" stroke-width="2">
-                            <circle cx="133" cy="118" r="56"/>
-                            <circle cx="360" cy="118" r="56"/>
-                        </g>
-                        <g fill="rgba(198,138,34,0.1)" stroke="var(--op-object-color, #c68a22)" stroke-width="2">
-                            <circle cx="586" cy="118" r="56"/>
-                        </g>
-                        <text x="133" y="124" text-anchor="middle" fill="var(--ink)">all nonzero</text>
-                        <text x="133" y="144" text-anchor="middle" fill="var(--ink)">have inverses</text>
-                        <text x="360" y="124" text-anchor="middle" fill="var(--ink)">all nonzero</text>
-                        <text x="360" y="144" text-anchor="middle" fill="var(--ink)">have inverses</text>
-                        <text x="586" y="124" text-anchor="middle" fill="var(--ink)">2 × 3 ≡ 0</text>
-                        <text x="586" y="144" text-anchor="middle" fill="var(--ink)">zero divisors</text>
-                        <text x="133" y="232" text-anchor="middle" fill="var(--ink-soft)" font-size="14">prime modulus → field</text>
-                        <text x="360" y="232" text-anchor="middle" fill="var(--ink-soft)" font-size="14">prime modulus → field</text>
-                        <text x="586" y="232" text-anchor="middle" fill="var(--ink-soft)" font-size="14">composite modulus → not a field</text>
-                    </svg>
+                <figure class="spw-plate-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
+                    <ul class="spw-plates spw-plates--read" aria-label="Prime fields versus composite modulus">
+                        <li class="spw-plate spw-plate--binding">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="plate-line" cx="60" cy="60" r="36"/>
+                                <path class="plate-hair" d="M81.2 89.1Q60 75.4 38.8 89.1M81.2 89.1Q60 72.8 38.8 89.1M81.2 89.1Q60 70.2 38.8 89.1M81.2 89.1Q60 67.6 38.8 89.1M81.2 89.1Q60 65 38.8 89.1"/>
+                                <path class="plate-line" d="M101.8 48.9A7.6 7.6 0 0 1 86.6 48.9M86.6 48.9A7.6 7.6 0 0 1 101.8 48.9M33.4 48.9A7.6 7.6 0 0 1 18.2 48.9M18.2 48.9A7.6 7.6 0 0 1 33.4 48.9"/>
+                                <circle cx="60" cy="24" r="3.4" fill="var(--plate-ground)" stroke="var(--plate-hair)" stroke-width="1.3"/>
+                                <circle cx="94.2" cy="48.9" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="81.2" cy="89.1" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="38.8" cy="89.1" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="25.8" cy="48.9" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <text class="plate-word" x="60" y="14.9" text-anchor="middle" style="font-size:12.5px">0</text>
+                                <text class="plate-word" x="107.1" y="49.1" text-anchor="middle" style="font-size:12.5px">1</text>
+                                <text class="plate-word" x="89.1" y="104.4" text-anchor="middle" style="font-size:12.5px">2</text>
+                                <text class="plate-word" x="30.9" y="104.4" text-anchor="middle" style="font-size:12.5px">3</text>
+                                <text class="plate-word" x="12.9" y="49.1" text-anchor="middle" style="font-size:12.5px">4</text>
+                            </svg>
+                            <b>mod 5</b> <span>all nonzero have inverses · prime modulus → field</span>
+                        </li>
+                        <li class="spw-plate spw-plate--binding">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="plate-line" cx="60" cy="60" r="36"/>
+                                <path class="plate-hair" d="M95.1 68Q65.2 70.7 44.4 92.4M95.1 68Q64.3 68.9 44.4 92.4M95.1 68Q63.4 67.1 44.4 92.4M95.1 68Q62.5 65.3 44.4 92.4M95.1 68Q61.7 63.4 44.4 92.4M75.6 92.4Q54.8 70.7 24.9 68M75.6 92.4Q55.7 68.9 24.9 68M75.6 92.4Q56.6 67.1 24.9 68M75.6 92.4Q57.5 65.3 24.9 68M75.6 92.4Q58.3 63.4 24.9 68"/>
+                                <path class="plate-line" d="M95.7 37.6A7.6 7.6 0 0 1 80.5 37.6M80.5 37.6A7.6 7.6 0 0 1 95.7 37.6M39.5 37.6A7.6 7.6 0 0 1 24.3 37.6M24.3 37.6A7.6 7.6 0 0 1 39.5 37.6"/>
+                                <circle cx="60" cy="24" r="3.4" fill="var(--plate-ground)" stroke="var(--plate-hair)" stroke-width="1.3"/>
+                                <circle cx="88.1" cy="37.6" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="95.1" cy="68" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="75.6" cy="92.4" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="44.4" cy="92.4" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="24.9" cy="68" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="31.9" cy="37.6" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <text class="plate-word" x="60" y="14.9" text-anchor="middle" style="font-size:12.5px">0</text>
+                                <text class="plate-word" x="98.7" y="33.5" text-anchor="middle" style="font-size:12.5px">1</text>
+                                <text class="plate-word" x="108.3" y="75.4" text-anchor="middle" style="font-size:12.5px">2</text>
+                                <text class="plate-word" x="81.5" y="109" text-anchor="middle" style="font-size:12.5px">3</text>
+                                <text class="plate-word" x="38.5" y="109" text-anchor="middle" style="font-size:12.5px">4</text>
+                                <text class="plate-word" x="11.7" y="75.4" text-anchor="middle" style="font-size:12.5px">5</text>
+                                <text class="plate-word" x="21.3" y="33.5" text-anchor="middle" style="font-size:12.5px">6</text>
+                            </svg>
+                            <b>mod 7</b> <span>all nonzero have inverses · prime modulus → field</span>
+                        </li>
+                        <li class="spw-plate spw-plate--perspective">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="plate-line" cx="60" cy="60" r="36"/>
+                                <path class="plate-hair" d=""/>
+                                <path class="plate-line" d="M98.8 42A7.6 7.6 0 0 1 83.6 42M83.6 42A7.6 7.6 0 0 1 98.8 42M36.4 42A7.6 7.6 0 0 1 21.2 42M21.2 42A7.6 7.6 0 0 1 36.4 42"/>
+                                <path d="M91.2 78L60 24L60 96M28.8 78L60 24" fill="none" stroke="#d2603f" stroke-width="2.4" stroke-linecap="round"/>
+                                <circle cx="60" cy="24" r="3.4" fill="#d2603f" stroke="var(--plate-hair)" stroke-width="1.3"/>
+                                <circle cx="91.2" cy="42" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="91.2" cy="78" r="4.6" fill="#d2603f" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="60" cy="96" r="4.6" fill="#d2603f" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="28.8" cy="78" r="4.6" fill="#d2603f" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <circle cx="28.8" cy="42" r="4.6" fill="var(--plate-bead)" stroke="var(--plate-deep)" stroke-width="1.3"/>
+                                <text class="plate-word" x="60" y="14.9" text-anchor="middle" style="font-size:12.5px">0</text>
+                                <text class="plate-word" x="102.9" y="39.7" text-anchor="middle" style="font-size:12.5px">1</text>
+                                <text class="plate-word" x="102.9" y="89.2" text-anchor="middle" style="font-size:12.5px">2</text>
+                                <text class="plate-word" x="60" y="113.9" text-anchor="middle" style="font-size:12.5px">3</text>
+                                <text class="plate-word" x="17.1" y="89.2" text-anchor="middle" style="font-size:12.5px">4</text>
+                                <text class="plate-word" x="17.1" y="39.6" text-anchor="middle" style="font-size:12.5px">5</text>
+                            </svg>
+                            <b>mod 6</b> <span>2 × 3 ≡ 0, zero divisors · composite modulus → not a field</span>
+                        </li>
+                    </ul>
                     <figcaption data-spw-textual-role="note">This is the shortest bridge from number theory into field theory: prime moduli produce a clean arithmetic habitat, while composite moduli can break the inverse structure. The diagram is really classifying which modular worlds support dependable division.</figcaption>
                 </figure>
                 <div class="topic-reference-grid">

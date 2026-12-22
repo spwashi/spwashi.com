@@ -17,10 +17,10 @@
     page_modes="reading inspect compare build"
     wonder="residue divisibility recurrence"
     route_family="editorial math field-guide"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/"
     stylesheet_mode="scoped"
-    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.1"
+    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.3"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +28,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_number_theory" data-spw-page-role="number-theory-register" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="residue divisibility recurrence" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_number_theory" data-spw-page-role="number-theory-register" data-spw-related-routes="/topics/math/|/topics/math/field-theory/|/topics/math/combinatorics/|/topics/math/category-theory/|/topics/math/complexity/|/topics/software/parsers/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -104,12 +104,46 @@
                             <input data-control="multiplier" type="range" min="2" max="11" value="5">
                         </label>
                     </div>
-                    <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
-                        <svg viewBox="0 0 620 380" role="img" aria-labelledby="number-clock-title number-clock-desc">
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--binding" data-spw-svg-persona="learner teacher engineer rendering-model">
+                        <svg class="spw-plate-art" viewBox="0 0 360 300" role="img" aria-labelledby="number-clock-title number-clock-desc">
                             <title id="number-clock-title">Modular multiplication clock</title>
                             <desc id="number-clock-desc">A modular arithmetic clock diagram that updates when the modulus and multiplier controls move.</desc>
+                            <!-- the same rule applied all the way round, between the marks -->
+                            <path class="plate-hair" d="M180 38L180 38M185.9 38.2L209 41.8M191.7 38.6L236 53M197.5 39.4L259.2 70.8M203.3 40.4L277 94M209 41.8L288.2 121M214.6 43.5L292 150M220.1 45.4L288.2 179M225.6 47.7L277 206M230.8 50.2L259.2 229.2M236 53L236 247M241 56.1L209 258.2M245.8 59.4L180 262M250.5 63L151 258.2M254.9 66.8L124 247M259.2 70.8L100.8 229.2M263.2 75.1L83 206M267 79.5L71.8 179M270.6 84.2L68 150M273.9 89L71.8 121M277 94L83 94M279.8 99.2L100.8 70.8M282.3 104.4L124 53M284.6 109.9L151 41.8M286.5 115.4L180 38M288.2 121L209 41.8M289.6 126.7L236 53M290.6 132.5L259.2 70.8M291.4 138.3L277 94M291.8 144.1L288.2 121M292 150L292 150M291.8 155.9L288.2 179M291.4 161.7L277 206M290.6 167.5L259.2 229.2M289.6 173.3L236 247M288.2 179L209 258.2M286.5 184.6L180 262M284.6 190.1L151 258.2M282.3 195.6L124 247M279.8 200.8L100.8 229.2M277 206L83 206M273.9 211L71.8 179M270.6 215.8L68 150M267 220.5L71.8 121M263.2 224.9L83 94M259.2 229.2L100.8 70.8M254.9 233.2L124 53M250.5 237L151 41.8M245.8 240.6L180 38M241 243.9L209 41.8M236 247L236 53M230.8 249.8L259.2 70.8M225.6 252.3L277 94M220.1 254.6L288.2 121M214.6 256.5L292 150M209 258.2L288.2 179M203.3 259.6L277 206M197.5 260.6L259.2 229.2M191.7 261.4L236 247M185.9 261.8L209 258.2M180 262L180 262M174.1 261.8L151 258.2M168.3 261.4L124 247M162.5 260.6L100.8 229.2M156.7 259.6L83 206M151 258.2L71.8 179M145.4 256.5L68 150M139.9 254.6L71.8 121M134.4 252.3L83 94M129.2 249.8L100.8 70.8M124 247L124 53M119 243.9L151 41.8M114.2 240.6L180 38M109.5 237L209 41.8M105.1 233.2L236 53M100.8 229.2L259.2 70.8M96.8 224.9L277 94M93 220.5L288.2 121M89.4 215.8L292 150M86.1 211L288.2 179M83 206L277 206M80.2 200.8L259.2 229.2M77.7 195.6L236 247M75.4 190.1L209 258.2M73.5 184.6L180 262M71.8 179L151 258.2M70.4 173.3L124 247M69.4 167.5L100.8 229.2M68.6 161.7L83 206M68.2 155.9L71.8 179M68 150L68 150M68.2 144.1L71.8 121M68.6 138.3L83 94M69.4 132.5L100.8 70.8M70.4 126.7L124 53M71.8 121L151 41.8M73.5 115.4L180 38M75.4 109.9L209 41.8M77.7 104.4L236 53M80.2 99.2L259.2 70.8M83 94L277 94M86.1 89L288.2 121M89.4 84.2L292 150M93 79.5L288.2 179M96.8 75.1L277 206M100.8 70.8L259.2 229.2M105.1 66.8L236 247M109.5 63L209 258.2M114.2 59.4L180 262M119 56.1L151 258.2M124 53L124 247M129.2 50.2L100.8 229.2M134.4 47.7L83 206M139.9 45.4L71.8 179M145.4 43.5L68 150M151 41.8L71.8 121M156.7 40.4L83 94M162.5 39.4L100.8 70.8M168.3 38.6L124 53M174.1 38.2L151 41.8" opacity=".42"/>
+                            <circle class="plate-line" cx="180" cy="150" r="112"/>
+                            <path class="plate-line plate-warm" d="M180 38L180 38M236 53L236 247M277 94L83 94M292 150L292 150M277 206L83 206M236 247L236 53M180 262L180 262M124 247L124 53M83 206L277 206M68 150L68 150M83 94L277 94M124 53L124 247"/>
+                            <circle class="plate-bead" cx="180" cy="38" r="4.8"/>
+                            <circle class="plate-bead" cx="236" cy="53" r="4.8"/>
+                            <circle class="plate-bead" cx="277" cy="94" r="4.8"/>
+                            <circle class="plate-bead" cx="292" cy="150" r="4.8"/>
+                            <circle class="plate-bead" cx="277" cy="206" r="4.8"/>
+                            <circle class="plate-bead" cx="236" cy="247" r="4.8"/>
+                            <circle class="plate-bead" cx="180" cy="262" r="4.8"/>
+                            <circle class="plate-bead" cx="124" cy="247" r="4.8"/>
+                            <circle class="plate-bead" cx="83" cy="206" r="4.8"/>
+                            <circle class="plate-bead" cx="68" cy="150" r="4.8"/>
+                            <circle class="plate-bead" cx="83" cy="94" r="4.8"/>
+                            <circle class="plate-bead" cx="124" cy="53" r="4.8"/>
+                            <text class="plate-word" x="180" y="24.6" text-anchor="middle">0</text>
+                            <text class="plate-word" x="245" y="42" text-anchor="middle">1</text>
+                            <text class="plate-word" x="292.6" y="89.6" text-anchor="middle">2</text>
+                            <text class="plate-word" x="310" y="154.6" text-anchor="middle">3</text>
+                            <text class="plate-word" x="292.6" y="219.6" text-anchor="middle">4</text>
+                            <text class="plate-word" x="245" y="267.2" text-anchor="middle">5</text>
+                            <text class="plate-word" x="180" y="284.6" text-anchor="middle">6</text>
+                            <text class="plate-word" x="115" y="267.2" text-anchor="middle">7</text>
+                            <text class="plate-word" x="67.4" y="219.6" text-anchor="middle">8</text>
+                            <text class="plate-word" x="50" y="154.6" text-anchor="middle">9</text>
+                            <text class="plate-word" x="67.4" y="89.6" text-anchor="middle">10</text>
+                            <text class="plate-word" x="115" y="42" text-anchor="middle">11</text>
                         </svg>
-                        <figcaption data-spw-textual-role="note">Default state (scripts off): multiplication by 5 on a 12-hour clock — coprime stride, zero collapsed spokes.</figcaption>
+                        <figcaption data-spw-textual-role="note">
+                            <ul class="spw-plate-keys" data-role="readout">
+                                <li>map each residue i to <b data-output="multiplier">5</b> × i (mod <b data-output="modulus">12</b>)</li>
+                                <li>a hollow mark is one that no line lands on</li>
+                            </ul>
+                            Default state (scripts off): multiplication by 5 on a 12-hour clock — coprime stride, zero collapsed spokes.
+                        </figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status">Move the controls to compare prime and composite moduli.</p>
                 </div>

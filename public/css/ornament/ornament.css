@@ -113,10 +113,15 @@
 /* An image the reader tapped is content too. Image metaphysics writes
    data-spw-ornament-state onto the figure it manages, which pulled the
    whole figure and its caption down to rest opacity on the first tap.
-   The glow from the figure states below still reads; the ink stays full.
-   SVG figures keep their own persona dimming. */
+   The glow from the figure states below still reads; the ink stays full. */
 .spw-metaphysics-host[data-spw-ornament-state]:not(.spw-svg-figure) {
   opacity: 1;
+}
+
+/* A drawing is content as well. Its ink belongs to systems/svg-surfaces.css, which
+   dims it only for a persona lens that skips it, so this layer hands the choice back. */
+.spw-svg-figure[data-spw-ornament-state] {
+  opacity: revert-layer;
 }
 
 /* Stage-aware ornament opacity can be inherited from container contexts. */

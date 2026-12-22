@@ -18,7 +18,7 @@
     wonder="comparison constraint locality"
     route_family="editorial systems curriculum"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/|/about/|/topics/software/|/play/|/blog/|/contact/"
     stylesheet_mode="scoped"
     extra_styles="/public/css/effects/cinematic.css|/public/css/effects/enrichment.css"
@@ -29,7 +29,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="software"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="curriculum" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_software_renderers" data-spw-page-role="topic-register" data-spw-related-routes="/|/about/|/topics/software/|/play/|/blog/|/contact/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="curriculum" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_software_renderers" data-spw-page-role="topic-register" data-spw-related-routes="/|/about/|/topics/software/|/play/|/blog/|/contact/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -75,41 +75,40 @@
                 <h2>2D Primitives and Matrix Math</h2>
                 <p data-spw-textual-role="note">Every visual mark on the web starts with coordinates. Understanding how the browser transforms point <code>(x, y)</code> into a screen position requires a descent into matrix multiplication and the geometry of vector paths.</p>
 
-                <svg class="spw-svg-surface cinematic-host" data-spw-svg-persona="learner implementer reviewer rendering-model" viewBox="0 0 640 180" role="img" aria-labelledby="matrix-title" xmlns="http://www.w3.org/2000/svg">
-                    <title id="matrix-title">Matrix Transformation Pipeline</title>
-                    <defs>
-                        <filter id="cinematic-glow" x="-20%" y="-20%" width="140%" height="140%">
-                            <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                        </filter>
-                    </defs>
-
-                    <!-- Coordinate Space Nodes -->
-                    <g class="spw-svg-node" transform="translate(40, 70)">
-                        <rect width="90" height="40" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
-                        <text x="45" y="25" text-anchor="middle" font-size="8" fill="var(--teal)">Object Space</text>
-                    </g>
-
-                    <g class="spw-svg-node" transform="translate(240, 70)">
-                        <rect width="110" height="40" rx="4" fill="var(--surface)" stroke="var(--ink-soft)" stroke-width="1.5"/>
-                        <text x="55" y="25" text-anchor="middle" font-size="8" fill="var(--ink)">World Transform</text>
-                    </g>
-
-                    <g class="spw-svg-node" transform="translate(480, 70)">
-                        <rect width="90" height="40" rx="4" fill="var(--surface)" stroke="var(--op-surface-color)" stroke-width="2"/>
-                        <text x="45" y="25" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--ink)">Viewport</text>
-                    </g>
-
-                    <!-- Flow lines -->
-                    <path class="spw-svg-flow spw-svg-flow--animated" d="M 130 90 L 240 90" stroke="var(--teal)" fill="none" stroke-width="1.5" stroke-dasharray="5 5"/>
-                    <path class="spw-svg-flow spw-svg-flow--animated" d="M 350 90 L 480 90" stroke="var(--teal)" fill="none" stroke-width="1.5" stroke-dasharray="5 5"/>
-
-                    <!-- Matrix Math Floating Note -->
-                    <text x="185" y="80" text-anchor="middle" font-size="7" fill="var(--teal)" opacity="0.6">[x, y, 1] × [M]</text>
-                    <text x="415" y="80" text-anchor="middle" font-size="7" fill="var(--teal)" opacity="0.6">Clip + Rasterize</text>
-
-                    <text x="10" y="165" font-size="6.5" fill="var(--ink-soft)" font-style="italic">The matrix is the spell: shared state that rotates the world around the observer.</text>
-                </svg>
+                <figure class="spw-plate-figure" data-spw-svg-persona="learner implementer reviewer rendering-model">
+                    <ol class="spw-plates" aria-label="Matrix Transformation Pipeline">
+                        <li class="spw-plate spw-plate--substrate">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-line" d="M60 10V110M10 62H110"/>
+                                <path class="plate-face" d="M37.1 82.3L37.1 52.6L60 31L83 52.6L83 82.3Z"/>
+                                <path class="plate-hair plate-dark" d="M57.9 33L62.1 33M53.6 37L66.4 37M49.4 41L70.6 41M45.1 45L74.9 45M40.9 49L79.1 49M37.1 53L83 53M37.1 57L83 57M37.1 61L83 61M37.1 65L83 65M37.1 69L83 69M37.1 73L83 73M37.1 77L83 77M37.1 81L83 81"/>
+                                <circle class="plate-bead" cx="60" cy="62" r="3.4"/>
+                            </svg>
+                            <b>object space</b>
+                        </li>
+                        <li class="spw-plate spw-plate--binding">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <clipPath id="world-edge"><path d="M5 5H115V115H5Z"/></clipPath>
+                                <g clip-path="url(#world-edge)"><path class="plate-hair" d="M-42.9 20.7L32.7 162.9M-42.9 20.7L99.3-54.9M-28.7 13.2L46.9 155.3M-35.3 34.9L106.8-40.7M-14.4 5.6L61.1 147.8M-27.8 49.1L114.4-26.4M-.2-2L75.4 140.2M-20.2 63.4L122-12.2M14-9.5L89.6 132.6M-12.6 77.6L129.5 2M28.2-17.1L103.8 125.1M-5.1 91.8L137.1 16.2M42.4-24.6L118 117.5M2.5 106L144.6 30.4M56.6-32.2L132.2 110M10 120.2L152.2 44.6M70.9-39.8L146.4 102.4M17.6 134.4L159.8 58.9M85.1-47.3L160.7 94.8M25.2 148.7L167.3 73.1M99.3-54.9L174.9 87.3M32.7 162.9L174.9 87.3"/></g>
+                                <path class="plate-face" d="M56.8 78.4L45 56.1L53.6 30.6L79.5 37.7L91.4 60.1Z"/>
+                                <path class="plate-hair plate-dark" d="M52.6 33.4L56.4 31.4M50.8 38.9L62 33M48.9 44.5L67.7 34.5M47 50L73.3 36M45.1 55.5L78.9 37.6M46.6 59.2L81.2 40.9M48.5 62.8L83.1 44.4M50.4 66.3L84.9 48M52.3 69.8L86.8 51.5M54.2 73.4L88.7 55M56 76.9L90.6 58.6"/>
+                                <circle class="plate-bead" cx="66" cy="54" r="3.4"/>
+                            </svg>
+                            <b>world transform</b> <span>[x, y, 1] × [M]</span>
+                        </li>
+                        <li class="spw-plate spw-plate--projection">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-deep" d="M14 22h91.2v76H14Z"/>
+                                <path d="M52 29.6h6.8v6.8h-6.8ZM59.6 29.6h6.8v6.8h-6.8ZM52 37.2h6.8v6.8h-6.8ZM59.6 37.2h6.8v6.8h-6.8ZM67.2 37.2h6.8v6.8h-6.8ZM74.8 37.2h6.8v6.8h-6.8ZM82.4 37.2h6.8v6.8h-6.8ZM52 44.8h6.8v6.8h-6.8ZM59.6 44.8h6.8v6.8h-6.8ZM67.2 44.8h6.8v6.8h-6.8ZM74.8 44.8h6.8v6.8h-6.8ZM82.4 44.8h6.8v6.8h-6.8ZM90 44.8h6.8v6.8h-6.8ZM44.4 52.4h6.8v6.8h-6.8ZM52 52.4h6.8v6.8h-6.8ZM59.6 52.4h6.8v6.8h-6.8ZM67.2 52.4h6.8v6.8h-6.8ZM74.8 52.4h6.8v6.8h-6.8ZM82.4 52.4h6.8v6.8h-6.8ZM90 52.4h6.8v6.8h-6.8ZM97.6 52.4h6.8v6.8h-6.8ZM44.4 60h6.8v6.8h-6.8ZM52 60h6.8v6.8h-6.8ZM59.6 60h6.8v6.8h-6.8ZM67.2 60h6.8v6.8h-6.8ZM74.8 60h6.8v6.8h-6.8ZM82.4 60h6.8v6.8h-6.8ZM90 60h6.8v6.8h-6.8ZM97.6 60h6.8v6.8h-6.8ZM44.4 67.6h6.8v6.8h-6.8ZM52 67.6h6.8v6.8h-6.8ZM59.6 67.6h6.8v6.8h-6.8ZM67.2 67.6h6.8v6.8h-6.8ZM74.8 67.6h6.8v6.8h-6.8ZM82.4 67.6h6.8v6.8h-6.8ZM90 67.6h6.8v6.8h-6.8ZM97.6 67.6h6.8v6.8h-6.8ZM44.4 75.2h6.8v6.8h-6.8ZM52 75.2h6.8v6.8h-6.8ZM59.6 75.2h6.8v6.8h-6.8ZM67.2 75.2h6.8v6.8h-6.8ZM74.8 75.2h6.8v6.8h-6.8ZM82.4 75.2h6.8v6.8h-6.8ZM90 75.2h6.8v6.8h-6.8ZM97.6 75.2h6.8v6.8h-6.8ZM52 82.8h6.8v6.8h-6.8ZM59.6 82.8h6.8v6.8h-6.8ZM67.2 82.8h6.8v6.8h-6.8ZM74.8 82.8h6.8v6.8h-6.8ZM82.4 82.8h6.8v6.8h-6.8ZM52 90.4h6.8v6.8h-6.8ZM59.6 90.4h6.8v6.8h-6.8ZM67.2 90.4h6.8v6.8h-6.8Z" fill="var(--plate-face)"/>
+                                <path d="M60.1 103.1L42 69.2L55.1 30.5L94.5 41.2L112.6 75.2Z" fill="none" stroke="var(--plate-hair)" stroke-width="1" clip-path="url(#view-edge)"/>
+                                <clipPath id="view-edge"><path d="M14 22h91.2v76H14Z"/></clipPath>
+                                <path class="plate-edge" d="M14 22h91.2v76H14Z"/>
+                            </svg>
+                            <b>viewport</b> <span>clip + rasterize</span>
+                        </li>
+                    </ol>
+                    <figcaption data-spw-textual-role="note">The matrix is the spell: shared state that rotates the world around the observer.</figcaption>
+                </figure>
 
                 <div class="frame-grid ref-grid" data-spw-density="dense" style="margin-top:1rem">
                     <article class="spw-panel ref-card" data-spw-accent="lattice">

@@ -18,7 +18,7 @@
     wonder="memory projection consequence resonance"
     route_family="editorial kitchen culture workbench"
     layout="newspaper"
-    features="operators navigator console demos svg-surfaces"
+    features="operators navigator console demos svg-surfaces figure-plates"
     related_routes="/|/about/|/topics/craft/|/topics/software/|/play/|/blog/|/settings/|/recipes/mise-en-place/|/recipes/reduction/|/recipes/fermentation/|/topics/math/|/tools/|/curriculum/|/topics/nutrition/|/coordination/#what-im-learning"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -30,7 +30,7 @@
 <body
     data-spw-surface="recipes"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console demos svg-surfaces"
+    data-spw-features="operators navigator console demos svg-surfaces figure-plates"
     data-spw-route-family="editorial kitchen culture workbench"
     data-spw-context="ritual"
     data-spw-wonder="memory projection consequence resonance"
@@ -1141,56 +1141,36 @@
                     contrast. Menu design is culinary composition at the scale of time.</p></article>
         </div>
 
-        <figure class="spw-svg-figure" aria-labelledby="composition-wheel-title" data-spw-svg-persona="cook host writer rendering-model">
-            <svg class="spw-svg-surface" viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img"
-                 aria-labelledby="composition-wheel-title composition-wheel-desc">
+        <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-persona="cook host writer rendering-model">
+            <svg class="spw-plate-art spw-plate--integration" viewBox="0 0 360 286" role="img" aria-labelledby="composition-wheel-title composition-wheel-desc">
                 <title id="composition-wheel-title">Composition wheel</title>
-                <desc id="composition-wheel-desc">A radial diagram showing flavor, texture, aroma, temperature, color,
-                    and timing orbiting a composed dish.
-                </desc>
-                <defs>
-                    <linearGradient id="comp-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="hsl(188 58% 32%)" stop-opacity="0.75"/>
-                        <stop offset="100%" stop-color="hsl(36 80% 36%)" stop-opacity="0.75"/>
-                    </linearGradient>
-                </defs>
-                <circle cx="260" cy="150" r="52" fill="none" stroke="url(#comp-grad)" stroke-width="5"/>
-                <circle cx="260" cy="42" r="28" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <circle cx="404" cy="96" r="28" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <circle cx="404" cy="204" r="28" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <circle cx="260" cy="258" r="28" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <circle cx="116" cy="204" r="28" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <circle cx="116" cy="96" r="28" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="260" y1="98" x2="260" y2="70" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="304" y1="122" x2="377" y2="105" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="304" y1="178" x2="377" y2="195" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="260" y1="202" x2="260" y2="230" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="216" y1="178" x2="143" y2="195" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="216" y1="122" x2="143" y2="105" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <text x="260" y="155" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace"
-                      fill="hsl(188 58% 32%)">dish
-                </text>
-                <text x="260" y="46" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    flavor
-                </text>
-                <text x="404" y="100" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    texture
-                </text>
-                <text x="404" y="208" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    aroma
-                </text>
-                <text x="260" y="262" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    timing
-                </text>
-                <text x="116" y="208" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    color
-                </text>
-                <text x="116" y="100" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    temperature
-                </text>
+                <desc id="composition-wheel-desc">A radial diagram showing flavor, texture, aroma, temperature, color, and timing orbiting a composed dish.</desc>
+                <!-- the dish -->
+                <circle class="plate-face" cx="180" cy="146" r="99"/>
+                <circle class="plate-hair plate-dark" cx="180" cy="146" r="93"/>
+                <!-- flavor nests; texture crosses; aroma rises; timing ticks; temperature crowds outward; color is swatched -->
+                <path class="plate-hair plate-dark" d="M186.8 78.3c.1-.6-.2-1.3-.7-1.9-.5-.6-1.5-1.2-2.5-1.6-1-.4-2.4-.5-3.6-.5-1.2 0-2.6.1-3.6.5-1 .4-2 1-2.5 1.6-.5.6-.8 1.3-.7 1.9 .1.6.5 1.3 1.1 1.8 .6.5 1.6.9 2.5 1.2 .9.3 2.1.5 3.2.5 1.1 0 2.3-.2 3.2-.5 .9-.3 1.9-.7 2.5-1.2 .6-.5 1-1.2 1.1-1.8zM193.6 79.4c.2-1.2-.2-2.9-1.2-4.1-1-1.2-2.8-2.6-4.9-3.4-2.1-.8-5-1.4-7.5-1.4-2.5 0-5.4.6-7.5 1.4-2.1.8-3.9 2.1-4.9 3.4-1 1.3-1.4 2.9-1.2 4.1 .2 1.2 1.3 2.4 2.5 3.3 1.2.9 3.1 1.6 4.9 2.1 1.8.5 4.1.7 6.2.7 2.1 0 4.3-.2 6.2-.7 1.8-.5 3.7-1.2 4.9-2.1 1.2-.9 2.3-2.1 2.5-3.3zM200.2 81.1c.5-1.8.2-4.2-1.2-6.2-1.4-2-4.1-4.5-7.3-5.8-3.2-1.3-7.8-2.3-11.7-2.3-3.9 0-8.5 1-11.7 2.3-3.2 1.3-5.9 3.8-7.3 5.8-1.4 2-1.7 4.4-1.2 6.2 .5 1.8 2.2 3.4 4.1 4.6 1.9 1.2 4.7 2.1 7.4 2.7 2.7.6 5.8.9 8.7.9 2.9 0 6-.3 8.7-.9 2.7-.6 5.5-1.5 7.4-2.7 1.9-1.2 3.6-2.8 4.1-4.6zM206.6 83.4c.8-2.3.8-5.6-.9-8.4-1.7-2.8-5.3-6.4-9.6-8.4-4.3-2-10.7-3.6-16.1-3.6-5.4 0-11.8 1.6-16.1 3.6-4.3 2-7.8 5.6-9.6 8.4-1.7 2.8-1.7 6.1-.9 8.4 .8 2.3 3.4 4.2 6 5.7 2.6 1.5 6.2 2.3 9.6 3 3.4.7 7.3.9 11 .9 3.7 0 7.6-.2 11-.9 3.4-.7 7-1.5 9.6-3 2.6-1.5 5.2-3.3 6-5.7z"/>
+                <path class="plate-hair plate-dark" d="M209.8 103.4A52 52 0 0 1 231.8 141.5M213 98.8A57.6 57.6 0 0 1 237.4 141M216.3 94.2A63.2 63.2 0 0 1 243 140.5M219.5 89.6A68.8 68.8 0 0 1 248.5 140M222.7 85.1A74.4 74.4 0 0 1 254.1 139.5M225.9 80.5A80 80 0 0 1 259.7 139M229.1 75.9A85.6 85.6 0 0 1 265.3 138.5M209.8 103.4L229.1 75.9M214.3 106.9L236.4 81.6M218.3 110.9L243.1 88.2M221.9 115.3L249 95.4M225 120L254.1 103.2M227.6 125.1L258.4 111.5M229.6 130.4L261.6 120.3M231 135.9L264 129.3M231.8 141.5L265.3 138.5"/>
+                <path class="plate-hair plate-dark" d="M232 156.1c.9.6 3.5 3.4 5.6 3.5 2.1.1 4.7-2.5 6.9-2.8 2.2-.3 4.2 0 6.1 1.2 1.9 1.2 3.1 5.3 5.1 5.9 2 .6 5.7-1.7 6.8-2.1M230.8 161c.9.7 3.2 3.7 5.3 4 2.1.3 4.9-2 7.1-2.1 2.2-.1 4.2.3 5.9 1.7 1.8 1.3 2.7 5.6 4.6 6.4 1.9.8 5.8-1.2 7-1.5M229.2 165.7c.8.7 2.9 3.9 4.9 4.4 2 .5 5-1.6 7.2-1.4 2.2.2 4.2.8 5.8 2.3 1.6 1.5 2.1 5.8 3.9 6.8 1.8 1 5.9-.7 7.1-.9M227.1 170.2c.7.8 2.4 4.2 4.4 4.9 2 .7 5.3-1.1 7.4-.7 2.2.4 4 1.3 5.5 2.9 1.5 1.7 1.6 5.8 3.3 7 1.7 1.2 5.9-.1 7.1-.1M224.6 174.6c.7.9 2.1 4.3 4 5.2 1.9.9 5.3-.6 7.4 0 2.1.6 3.9 1.6 5.2 3.4 1.3 1.8 1 6 2.6 7.3 1.6 1.3 5.9.4 7.1.5M221.8 178.6c.6 1 1.6 4.7 3.4 5.7 1.8 1.1 5.4-.2 7.4.6 2 .8 3.7 2 4.8 3.9 1.1 1.9.4 6.1 1.9 7.5 1.5 1.4 5.9 1 7.1 1.2M218.5 182.4c.5 1 1.2 4.7 2.9 5.9 1.7 1.2 5.3.4 7.3 1.4 1.9.9 3.5 2.3 4.4 4.3 .9 2-.1 6.1 1.2 7.7 1.3 1.6 5.7 1.5 6.9 1.8M214.9 185.9c.4 1 .7 4.8 2.3 6.2 1.6 1.4 5.2.9 7.1 2 1.9 1.1 3.3 2.6 4.1 4.7 .8 2.1-.8 6.1.4 7.8 1.2 1.7 5.6 2 6.7 2.4"/>
+                <path class="plate-hair plate-dark" d="M202 195.3L215 224.6M205.3 215.5L209.4 226.8M200.4 217.1L203.7 228.7M191.2 198.8L197.9 230.1M190.3 219.3L192 231.2M185.2 219.8L186 231.8M180 200L180 232M174.8 219.8L174 231.8M169.7 219.3L168 231.2M168.8 198.8L162.1 230.1M159.6 217.1L156.3 228.7M154.7 215.5L150.6 226.8M158 195.3L145 224.6"/>
+                <path class="plate-hair plate-dark" d="M150.2 188.6A52 52 0 0 1 128.2 150.5M145.6 195.1A60 60 0 0 1 120.2 151.2M141.6 200.9A67 67 0 0 1 113.3 151.8M138.1 205.8A73 73 0 0 1 107.3 152.4M135.3 209.9A78 78 0 0 1 102.3 152.8M133 213.2A82 82 0 0 1 98.3 153.1M131 216A85.4 85.4 0 0 1 94.9 153.4"/>
+                <path class="plate-deep" d="M94.2 140A86 86 0 0 1 97.8 120.9L130.3 130.8A52 52 0 0 0 128.1 142.4Z" stroke="var(--plate-ink)" stroke-width="1.2"/>
+                <path class="plate-shade" d="M97.8 120.9A86 86 0 0 1 105.5 103L135 120A52 52 0 0 0 130.3 130.8Z"/>
+                <path class="plate-bead" d="M105.5 103A86 86 0 0 1 117.1 87.3L142 110.5A52 52 0 0 0 135 120Z" stroke="var(--plate-ink)" stroke-width="1.2"/>
+                <path class="plate-face" d="M117.1 87.3A86 86 0 0 1 131.9 74.7L150.9 102.9A52 52 0 0 0 142 110.5Z"/>
+                <path class="plate-line plate-dark" d="M202.5 107L226.5 65.5M224.3 153.8L271.6 162.1M187.8 190.3L196.1 237.6M141 168.5L99.5 192.5M145.5 117.1L108.8 86.2M195.4 103.7L211.8 58.6"/>
+                <circle class="plate-deep" cx="180" cy="146" r="45"/>
+                <circle class="plate-hair" cx="180" cy="146" r="40"/>
+                <text class="plate-word" x="180" y="150.5" text-anchor="middle">dish</text>
+                <text class="plate-word" x="180" y="34" text-anchor="middle">flavor</text>
+                <text class="plate-word" x="284" y="94">texture</text>
+                <text class="plate-word" x="284" y="208">aroma</text>
+                <text class="plate-word" x="180" y="268" text-anchor="middle">timing</text>
+                <text class="plate-word" x="97" y="232" text-anchor="end">temperature</text>
+                <text class="plate-word" x="76" y="94" text-anchor="end">color</text>
             </svg>
             <figcaption data-spw-textual-role="note">A composed dish is not one variable made perfect. It is a relationship among
-                multiple variables that can each lead or support.
+            multiple variables that can each lead or support.
             </figcaption>
         </figure>
     </section>
@@ -1432,60 +1412,86 @@ https://spwashi.com/curriculum/ and https://spwashi.com/about/</code></pre>
             </article>
         </div>
 
-        <figure class="spw-svg-figure" aria-labelledby="blogger-handoff-title" data-spw-svg-persona="cook photographer writer archivist">
-            <svg class="spw-svg-surface" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img"
-                 aria-labelledby="blogger-handoff-title blogger-handoff-desc">
-                <title id="blogger-handoff-title">Recipe publishing handoff</title>
-                <desc id="blogger-handoff-desc">A flow diagram from dish to notes, photos, SVG, blog, clip, and
-                    archive.
-                </desc>
-                <defs>
-                    <linearGradient id="handoff-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="hsl(188 58% 32%)" stop-opacity="0.7"/>
-                        <stop offset="100%" stop-color="hsl(36 80% 36%)" stop-opacity="0.7"/>
-                    </linearGradient>
-                </defs>
-                <rect x="30" y="84" width="88" height="48" rx="14" fill="none" stroke="url(#handoff-grad)"
-                      stroke-width="3"/>
-                <rect x="154" y="34" width="88" height="48" rx="14" fill="none" stroke="rgba(14,18,20,0.18)"
-                      stroke-width="2"/>
-                <rect x="154" y="138" width="88" height="48" rx="14" fill="none" stroke="rgba(14,18,20,0.18)"
-                      stroke-width="2"/>
-                <rect x="278" y="34" width="88" height="48" rx="14" fill="none" stroke="rgba(14,18,20,0.18)"
-                      stroke-width="2"/>
-                <rect x="278" y="138" width="88" height="48" rx="14" fill="none" stroke="rgba(14,18,20,0.18)"
-                      stroke-width="2"/>
-                <rect x="402" y="34" width="88" height="48" rx="14" fill="none" stroke="rgba(14,18,20,0.18)"
-                      stroke-width="2"/>
-                <rect x="402" y="138" width="88" height="48" rx="14" fill="none" stroke="rgba(14,18,20,0.18)"
-                      stroke-width="2"/>
-                <line x1="118" y1="108" x2="154" y2="58" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="118" y1="108" x2="154" y2="162" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="242" y1="58" x2="278" y2="58" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="242" y1="162" x2="278" y2="162" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="366" y1="58" x2="402" y2="58" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="366" y1="162" x2="402" y2="162" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <text x="74" y="112" text-anchor="middle" font-size="12" font-family="JetBrains Mono, monospace"
-                      fill="hsl(188 58% 32%)">dish
-                </text>
-                <text x="198" y="62" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">notes
-                </text>
-                <text x="198" y="166" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    photos
-                </text>
-                <text x="322" y="62" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">svg
-                </text>
-                <text x="322" y="166" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    captions
-                </text>
-                <text x="446" y="62" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">blog
-                </text>
-                <text x="446" y="166" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    clips
-                </text>
-            </svg>
+        <figure class="spw-plate-figure" data-spw-svg-persona="cook photographer writer archivist">
+            <div class="spw-plate-fork" role="group" aria-label="Recipe publishing handoff">
+                <ul class="spw-plates">
+                    <li class="spw-plate spw-plate--value">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="plate-face" cx="60" cy="60" r="45"/>
+                            <circle class="plate-hair plate-dark" cx="60" cy="60" r="40"/>
+                            <circle class="plate-line plate-dark" cx="60" cy="60" r="27"/>
+                            <path class="plate-hair plate-dark" d="M82 60A22 22 0 0 1 38 60M38 60A22 22 0 0 1 82 60M77 60A17 17 0 0 1 43 60M43 60A17 17 0 0 1 77 60M72 60A12 12 0 0 1 48 60M48 60A12 12 0 0 1 72 60"/>
+                            <path class="plate-shade" d="M60 60C53 52 53 44 60 37C67 44 67 52 60 60Z"/>
+                            <path class="plate-shade" d="M60 60C53 52 53 44 60 37C67 44 67 52 60 60Z" transform="rotate(72 60 60)"/>
+                            <path class="plate-shade" d="M60 60C53 52 53 44 60 37C67 44 67 52 60 60Z" transform="rotate(144 60 60)"/>
+                            <path class="plate-shade" d="M60 60C53 52 53 44 60 37C67 44 67 52 60 60Z" transform="rotate(216 60 60)"/>
+                            <path class="plate-shade" d="M60 60C53 52 53 44 60 37C67 44 67 52 60 60Z" transform="rotate(288 60 60)"/>
+                            <circle class="plate-bead" cx="60" cy="60" r="4.4"/>
+                        </svg>
+                        <b>dish</b>
+                    </li>
+                </ul>
+                <ol class="spw-plates">
+                    <li class="spw-plate spw-plate--potential">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                            <path class="plate-face" d="M28 14H76L94 32V106H28Z"/>
+                            <path class="plate-shade" d="M76 14V32H94Z"/>
+                            <path class="plate-hair plate-dark" d="M35 40.8c.8-.4 3.3-2.3 5-2.1 1.7.2 3.3 3 5 3.1 1.7 0 3.3-2.8 5-2.8 1.7 0 3.3 2.6 5 2.6 1.7 0 3.3-2.4 5-2.4 1.7 0 3.3 2.3 5 2.1 1.7-.2 3.3-3 5-3.1 1.7 0 3.3 2.8 5 2.8 1.7 0 3.3-2.6 5-2.6 1.7 0 3.3 2.4 5 2.4 1.7 0 4.2-1.7 5-2.1M35 48.6c.8-.4 3.3-2.4 5-2.4 1.7 0 3.3 2.3 5 2.1 1.7-.2 3.3-3 5-3.1 1.7 0 3.3 2.8 5 2.8 1.7 0 3.3-2.6 5-2.6 1.7 0 3.3 2.4 5 2.4 1.7 0 3.3-2.3 5-2.1 1.7.2 3.3 3 5 3.1 1.7 0 4.2-2.3 5-2.8M35 55c.8-.4 3.3-2.6 5-2.6 1.7 0 3.3 2.4 5 2.4 1.7 0 3.3-2.3 5-2.1 1.7.2 3.3 3 5 3.1 1.7 0 3.3-2.8 5-2.8 1.7 0 3.3 2.6 5 2.6 1.7 0 3.3-2.4 5-2.4 1.7 0 3.3 2.3 5 2.1 1.7-.2 3.3-3 5-3.1 1.7 0 3.3 2.8 5 2.8 1.7 0 4.2-2.2 5-2.6M35 62.8c.8-.5 3.3-2.8 5-2.8 1.7 0 3.3 2.6 5 2.6 1.7 0 3.3-2.4 5-2.4 1.7 0 3.3 2.3 5 2.1 1.7-.2 3.3-3 5-3.1 1.7 0 3.3 2.8 5 2.8 1.7 0 4.2-2.2 5-2.6M35 69.3c.8-.5 3.3-3 5-3.1 1.7 0 3.3 2.8 5 2.8 1.7 0 3.3-2.6 5-2.6 1.7 0 3.3 2.3 5 2.4 1.7 0 3.3-2.3 5-2.1 1.7.2 3.3 3 5 3.1 1.7 0 3.3-2.8 5-2.8 1.7 0 3.3 2.6 5 2.6 1.7 0 3.3-2.3 5-2.4 1.7 0 4.2 1.8 5 2.1M35 75.8c.8-.3 3.3-2.3 5-2.1 1.7.2 3.3 3 5 3.1 1.7 0 3.3-2.8 5-2.8 1.7 0 3.3 2.6 5 2.6 1.7 0 3.3-2.3 5-2.4 1.7 0 3.3 2.3 5 2.1 1.7-.2 3.3-3 5-3.1 1.7 0 3.3 2.8 5 2.8 1.7 0 3.3-2.6 5-2.6 1.7 0 3.3 2.3 5 2.4 1.7 0 4.2-1.7 5-2.1M35 83.6c.8-.4 3.3-2.3 5-2.4 1.7 0 3.3 2.3 5 2.1 1.7-.2 3.3-3 5-3.1 1.7 0 3.3 2.8 5 2.8 1.7 0 3.3-2.6 5-2.6 1.7 0 3.3 2.3 5 2.4 1.7 0 3.3-2.3 5-2.1 1.7.2 3.3 3 5 3.1 1.7 0 4.2-2.3 5-2.8M35 90c.8-.4 3.3-2.6 5-2.6 1.7 0 3.3 2.3 5 2.4 1.7 0 3.3-2.3 5-2.1 1.7.2 3.3 3 5 3.1 1.7 0 3.3-2.8 5-2.8 1.7 0 3.3 2.6 5 2.6 1.7 0 3.3-2.3 5-2.4 1.7 0 3.3 2.3 5 2.1 1.7-.2 3.3-3 5-3.1 1.7 0 4.2 2.3 5 2.8M35 97.8c.8-.5 3.3-2.8 5-2.8 1.7 0 3.3 2.6 5 2.6 1.7 0 3.3-2.3 5-2.4 1.7 0 3.3 2.3 5 2.1 1.7-.2 4.2-2.6 5-3.1"/>
+                            <path class="plate-line plate-dark" d="M35 28H62"/>
+                        </svg>
+                        <b>notes</b>
+                    </li>
+                    <li class="spw-plate spw-plate--binding">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                            <path class="plate-hair" d="M11 9V111M9 11H111M25 9V111M9 25H111M39 9V111M9 39H111M53 9V111M9 53H111M67 9V111M9 67H111M81 9V111M9 81H111M95 9V111M9 95H111M109 9V111M9 109H111" opacity=".3"/>
+                            <path class="plate-edge" d="M25 95C25 25 95 95 95 25"/>
+                            <path class="plate-hair" d="M25 95V25M95 25V95"/>
+                            <g fill="var(--plate-ground)" stroke="var(--plate-hair)" stroke-width="1.4"><path d="M21 91h8v8h-8zM91 21h8v8h-8z"/></g>
+                            <circle class="plate-bead" cx="25" cy="25" r="4.4"/>
+                            <circle class="plate-bead" cx="95" cy="95" r="4.4"/>
+                        </svg>
+                        <b>svg</b>
+                    </li>
+                    <li class="spw-plate spw-plate--frame">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                            <path class="plate-face" d="M20 14H100V106H20Z"/>
+                            <path class="plate-line plate-dark" d="M20 28H100M27 21H52"/>
+                            <path class="plate-shade" d="M28 36H92V62H28Z"/>
+                            <path class="plate-hair plate-dark" d="M89.5 36L92 38.5M84.4 36L92 43.6M79.3 36L92 48.7M74.2 36L92 53.8M69.1 36L92 58.9M64 36L90 62M58.9 36L84.9 62M53.8 36L79.8 62M48.7 36L74.7 62M43.6 36L69.6 62M38.5 36L64.5 62M33.5 36L59.5 62M28.4 36L54.4 62M28 40.7L49.3 62M28 45.8L44.2 62M28 50.9L39.1 62M28 56L34 62M28 61.1L28.9 62"/>
+                            <path class="plate-hair plate-dark" d="M28 70H56M64 70H92M28 74.6H56M64 74.6H92M28 79.2H56M64 79.2H92M28 83.8H56M64 83.8H92M28 88.4H56M64 88.4H92M28 93H56M64 93H92M28 97.6H44M64 97.6H78"/>
+                            <circle class="plate-bead" cx="93" cy="21" r="2.6"/>
+                        </svg>
+                        <b>blog</b>
+                    </li>
+                </ol>
+                <ol class="spw-plates">
+                    <li class="spw-plate spw-plate--wonder">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#wonder"/></svg>
+                        <b>photos</b>
+                    </li>
+                    <li class="spw-plate spw-plate--subject">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                            <path class="plate-line" d="M16 16H104V80H16Z"/>
+                            <path class="plate-hair" d="M16 74c3-2.3 11.7-8.3 18-14 6.3-5.7 13.3-18.7 20-20 6.7-1.3 11.7 11.3 20 12 8.3.7 25-6.7 30-8M16 74.4c3-2.2 11.7-7.8 18-13.1 6.3-5.3 13.3-17.4 20-18.6 6.7-1.2 11.7 10.6 20 11.2 8.3.6 25-6.2 30-7.5M16 75c3-2 11.7-7 18-11.7 6.3-4.7 13.3-15.6 20-16.7 6.7-1.1 11.7 9.5 20 10 8.3.5 25-5.6 30-6.7M16 75.7c3-1.7 11.7-6 18-10.1 6.3-4.1 13.3-13.4 20-14.4 6.7-1 11.7 8.1 20 8.6 8.3.5 25-4.7 30-5.7M16 76.4c3-1.4 11.7-4.9 18-8.3 6.3-3.4 13.3-11.1 20-11.9 6.7-.8 11.7 6.8 20 7.2 8.3.4 25-4 30-4.8M16 77.3c3-1.1 11.7-3.8 18-6.4 6.3-2.6 13.3-8.6 20-9.2 6.7-.6 11.7 5.2 20 5.5 8.3.3 25-3.1 30-3.7M16 78.1c3-.7 11.7-2.5 18-4.3 6.3-1.8 13.3-5.9 20-6.3 6.7-.4 11.7 3.6 20 3.8 8.3.2 25-2.1 30-2.5M16 79c3-.4 11.7-1.3 18-2.2 6.3-.9 13.3-3 20-3.2 6.7-.2 11.7 1.8 20 1.9 8.3.1 25-1 30-1.2M16 80c3 0 11.7 0 18 0 6.3 0 13.3 0 20 0 6.7 0 11.7 0 20 0 8.3 0 25 0 30 0"/>
+                            <circle class="plate-bead" cx="84" cy="30" r="5"/>
+                            <path class="plate-line" d="M16 92H92M16 102H66"/>
+                        </svg>
+                        <b>captions</b>
+                    </li>
+                    <li class="spw-plate spw-plate--action">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                            <path class="plate-deep" d="M8 30H112V90H8Z"/>
+                            <path class="plate-face" d="M12 42H42V78H12ZM45 42H75V78H45ZM78 42H108V78H78Z"/>
+                            <path d="M11 33.6h4v4.4h-4zM11 82h4v4.4h-4zM18.8 33.6h4v4.4h-4zM18.8 82h4v4.4h-4zM26.6 33.6h4v4.4h-4zM26.6 82h4v4.4h-4zM34.4 33.6h4v4.4h-4zM34.4 82h4v4.4h-4zM42.2 33.6h4v4.4h-4zM42.2 82h4v4.4h-4zM50 33.6h4v4.4h-4zM50 82h4v4.4h-4zM57.8 33.6h4v4.4h-4zM57.8 82h4v4.4h-4zM65.6 33.6h4v4.4h-4zM65.6 82h4v4.4h-4zM73.4 33.6h4v4.4h-4zM73.4 82h4v4.4h-4zM81.2 33.6h4v4.4h-4zM81.2 82h4v4.4h-4zM89 33.6h4v4.4h-4zM89 82h4v4.4h-4zM96.8 33.6h4v4.4h-4zM96.8 82h4v4.4h-4zM104.6 33.6h4v4.4h-4zM104.6 82h4v4.4h-4z" fill="var(--plate-hair)"/>
+                            <path class="plate-hair plate-dark" d="M14 72C22 66 30 74 40 68M47 72C55 66 63 74 73 68M80 72C88 66 96 74 106 68"/>
+                            <g class="plate-bead"><circle cx="19" cy="62" r="4"/><circle cx="60" cy="53" r="4"/><circle cx="101" cy="60" r="4"/></g>
+                        </svg>
+                        <b>clips</b>
+                    </li>
+                </ol>
+            </div>
             <figcaption data-spw-textual-role="note">One cooking event can branch into notes, photos, SVG diagrams, captions, blog
-                posts, and short-form clips.
+            posts, and short-form clips.
             </figcaption>
         </figure>
     </section>
@@ -1671,42 +1677,43 @@ https://spwashi.com/curriculum/ and https://spwashi.com/about/</code></pre>
             </article>
         </div>
 
-        <figure class="spw-svg-figure production-season-score" aria-labelledby="production-season-score-title"
-                data-spw-svg-host="production-season-score" data-spw-svg-companion="rail"
-                data-spw-svg-semantic="diagram" data-spw-svg-responsive="project" data-spw-svg-interactive="hover"
-                data-spw-svg-environment="studio" data-spw-svg-persona="writer illustrator cook host rendering-model">
-            <svg class="spw-svg-surface" viewBox="0 0 640 224" xmlns="http://www.w3.org/2000/svg" role="img"
-                 aria-labelledby="production-season-score-title production-season-score-desc">
+        <figure class="spw-plate-figure spw-plate-figure--wide" data-spw-svg-host="production-season-score" data-spw-svg-companion="rail" data-spw-svg-semantic="diagram" data-spw-svg-interactive="hover" data-spw-svg-persona="writer illustrator cook host rendering-model">
+            <svg class="spw-plate-art spw-plate--measure" viewBox="0 0 360 158" role="img" aria-labelledby="production-season-score-title production-season-score-desc">
                 <title id="production-season-score-title">Ninety-six day production season score</title>
                 <desc id="production-season-score-desc">A proportional timeline with 31 days for October illustration, 30 for November writing, 31 for December holiday releases, and a four-day January coda.</desc>
-                <line class="production-season-score__ground" x1="32" y1="116" x2="608" y2="116"/>
-                <g id="production-october" class="production-season-score__movement production-season-score__movement--ink"
-                   data-spw-role="movement" data-spw-cadence="daily" data-spw-cadence-motion="ink.gather">
-                    <rect x="32" y="88" width="186" height="56" rx="12"/>
-                    <text class="spw-svg-label" x="125" y="109" text-anchor="middle">OCT · 31</text>
-                    <text class="spw-svg-note" x="125" y="129" text-anchor="middle">ink → Halloween</text>
+                <!-- one line per day; a line grows with the work due that day; beads are releases -->
+                <g id="production-october" data-spw-role="movement" data-spw-cadence="daily" data-spw-cadence-motion="ink.gather">
+                    <path class="plate-line" d="M13 108V96M16.5 108V92.8M20 108V95.5M23.5 108V92M27 108V94.4M30.5 108V90.6M34 108V92.8M37.5 108V88.8M41 108V90.7M44.5 108V86.5M48 108V88.3M51.5 108V83.9M55 108V85.5M58.5 108V80.9M62 108V82.3M65.5 108V77.6M69 108V78.8M72.5 108V74M76 108V75M79.5 108V70M83 108V70.9M86.5 108V65.7M90 108V66.5M93.5 108V61.2M97 108V61.8M100.5 108V56.3M104 108V56.8M107.5 108V51.2M111 108V51.5M114.5 108V45.8M118 108V46"/>
+                    <g class="plate-bead"><circle cx="118" cy="40" r="3.4"/></g>
+                    <path class="plate-line" d="M12 114V119H119V114"/>
+                    <text class="plate-word" x="65.6" y="133" text-anchor="middle" style="font-size:12px">OCT · 31</text>
                 </g>
-                <g id="production-november" class="production-season-score__movement production-season-score__movement--novel"
-                   data-spw-role="movement" data-spw-cadence="weekly" data-spw-cadence-motion="write.release">
-                    <rect x="218" y="88" width="180" height="56" rx="12"/>
-                    <text class="spw-svg-label" x="308" y="109" text-anchor="middle">NOV · 30</text>
-                    <text class="spw-svg-note" x="308" y="129" text-anchor="middle">write → 5 episodes</text>
+                <g id="production-november" data-spw-role="movement" data-spw-cadence="weekly" data-spw-cadence-motion="write.release">
+                    <path class="plate-line" d="M121.5 108V82.9M125 108V67.1M128.5 108V55.6M132 108V55.6M135.5 108V67.1M139 108V82.9M142.5 108V82.9M146 108V67.1M149.5 108V55.6M153 108V55.6M156.5 108V67.1M160 108V82.9M163.5 108V82.9M167 108V67.1M170.5 108V55.6M174 108V55.6M177.5 108V67.1M181 108V82.9M184.5 108V82.9M188 108V67.1M191.5 108V55.6M195 108V55.6M198.5 108V67.1M202 108V82.9M205.5 108V82.9M209 108V67.1M212.5 108V55.6M216 108V55.6M219.5 108V67.1M223 108V82.9"/>
+                    <g class="plate-bead"><circle cx="130.3" cy="49.6" r="3.4"/><circle cx="151.3" cy="49.6" r="3.4"/><circle cx="172.3" cy="49.6" r="3.4"/><circle cx="193.3" cy="49.6" r="3.4"/><circle cx="214.3" cy="49.6" r="3.4"/></g>
+                    <path class="plate-line" d="M120.5 114V119H224V114"/>
+                    <text class="plate-word" x="172.3" y="133" text-anchor="middle" style="font-size:12px">NOV · 30</text>
                 </g>
-                <g id="production-december" class="production-season-score__movement production-season-score__movement--holiday"
-                   data-spw-role="movement" data-spw-cadence="cycle" data-spw-cadence-motion="close.host">
-                    <rect x="398" y="88" width="186" height="56" rx="12"/>
-                    <text class="spw-svg-label" x="491" y="109" text-anchor="middle">DEC · 31</text>
-                    <text class="spw-svg-note" x="491" y="129" text-anchor="middle">13 / 26 → host</text>
+                <g id="production-december" data-spw-role="movement" data-spw-cadence="cycle" data-spw-cadence-motion="close.host">
+                    <path class="plate-line" d="M226.5 108V94M230 108V94M233.5 108V94M237 108V94M240.5 108V93.8M244 108V93.4M247.5 108V92M251 108V88.9M254.5 108V83M258 108V73.8M261.5 108V62.9M265 108V53.6M268.5 108V50M272 108V53.6M275.5 108V62.9M279 108V73.8M282.5 108V83M286 108V88.9M289.5 108V91.8M293 108V92.4M296.5 108V90.7M300 108V85.5M303.5 108V75.6M307 108V61.9M310.5 108V49.3M314 108V44M317.5 108V49.3M321 108V61.9M324.5 108V75.6M328 108V85.5M331.5 108V90.9"/>
+                    <g class="plate-bead"><circle cx="268.5" cy="44" r="3.4"/><circle cx="314" cy="38" r="3.4"/></g>
+                    <path class="plate-line" d="M225.5 114V119H332.5V114"/>
+                    <text class="plate-word" x="279.1" y="133" text-anchor="middle" style="font-size:12px">DEC · 31</text>
                 </g>
-                <g id="production-january" class="production-season-score__movement production-season-score__movement--coda"
-                   data-spw-role="movement" data-spw-cadence="cycle" data-spw-cadence-motion="archive.return">
-                    <rect x="584" y="88" width="24" height="56" rx="10"/>
-                    <text class="spw-svg-label" x="596" y="72" text-anchor="middle">JAN · 4</text>
-                    <line class="production-season-score__coda-mark" x1="596" y1="78" x2="596" y2="88"/>
+                <g id="production-january" data-spw-role="movement" data-spw-cadence="cycle" data-spw-cadence-motion="archive.return">
+                    <path class="plate-line" d="M335 108V93M338.5 108V96M342 108V99M345.5 108V102"/>
+                    <path class="plate-line" d="M340.3 113V136"/>
+                    <text class="plate-word" x="350" y="149" text-anchor="end" style="font-size:12px">JAN · 4</text>
                 </g>
-                <text class="spw-svg-note" x="32" y="176">31 + 30 + 31 + 4 = 96 days</text>
-                <text class="spw-svg-note" x="608" y="176" text-anchor="end">mark · draft · release · return</text>
+                <path class="plate-edge" d="M10 109.2H350"/>
             </svg>
+            <ul class="spw-plate-keys">
+                <li><b>OCT · 31</b> ink → Halloween</li>
+                <li><b>NOV · 30</b> write → 5 episodes</li>
+                <li><b>DEC · 31</b> 13 / 26 → host</li>
+                <li><b>JAN · 4</b> close the room</li>
+            </ul>
+            <p class="spw-plate-line">31 + 30 + 31 + 4 = 96 days<br>mark · draft · release · return</p>
             <nav class="spw-svg-rail" aria-label="Production season movements">
                 <a class="spw-chip" href="#production-october" data-spw-operator="potential">~October · 31/96</a>
                 <a class="spw-chip" href="#production-november" data-spw-operator="perspective">@November · 30/96</a>
@@ -1798,49 +1805,28 @@ https://spwashi.com/curriculum/ and https://spwashi.com/about/</code></pre>
                     or suite.</p></article>
         </div>
 
-        <figure class="spw-svg-figure" aria-labelledby="synesthesia-map-title" data-spw-svg-persona="cook writer designer rendering-model">
-            <svg class="spw-svg-surface" viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" role="img"
-                 aria-labelledby="synesthesia-map-title synesthesia-map-desc">
+        <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-persona="cook writer designer rendering-model">
+            <svg class="spw-plate-art spw-plate--frame" viewBox="0 0 360 312" role="img" aria-labelledby="synesthesia-map-title synesthesia-map-desc">
                 <title id="synesthesia-map-title">Cross-modal flavor map</title>
-                <desc id="synesthesia-map-desc">A diagram linking color, sound, texture, aroma, and taste around a
-                    shared sensory center.
-                </desc>
-                <defs>
-                    <linearGradient id="syn-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="hsl(188 58% 32%)" stop-opacity="0.78"/>
-                        <stop offset="100%" stop-color="hsl(36 80% 36%)" stop-opacity="0.78"/>
-                    </linearGradient>
-                </defs>
-                <circle cx="280" cy="140" r="48" fill="none" stroke="url(#syn-grad)" stroke-width="4"/>
-                <ellipse cx="140" cy="72" rx="56" ry="26" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <ellipse cx="420" cy="72" rx="56" ry="26" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <ellipse cx="472" cy="196" rx="56" ry="26" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <ellipse cx="280" cy="236" rx="56" ry="26" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <ellipse cx="88" cy="196" rx="56" ry="26" fill="none" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="233" y1="118" x2="184" y2="85" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="327" y1="118" x2="376" y2="85" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="328" y1="163" x2="417" y2="188" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="280" y1="188" x2="280" y2="210" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <line x1="232" y1="163" x2="143" y2="188" stroke="rgba(14,18,20,0.18)" stroke-width="2"/>
-                <text x="280" y="145" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace"
-                      fill="hsl(188 58% 32%)">flavor field
-                </text>
-                <text x="140" y="76" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">color
-                </text>
-                <text x="420" y="76" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">sound
-                </text>
-                <text x="472" y="200" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    texture
-                </text>
-                <text x="280" y="240" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    aroma
-                </text>
-                <text x="88" y="200" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">
-                    gesture
-                </text>
+                <desc id="synesthesia-map-desc">A diagram linking color, sound, texture, aroma, and taste around a shared sensory center.</desc>
+                <!-- one struck plate: five lobes, each echoing toward the word it carries -->
+                <path class="plate-face" d="M180 118C194 108 222 98 230 68C238 40 214 15 180 15C146 15 122 40 130 68C138 98 166 108 180 118Z"/>
+                <path class="plate-face" d="M223.7 149.8C237.6 160 255.7 183.5 286.8 181.9C315.9 180.8 332.2 150.3 321.7 118C311.2 85.6 280 70.5 255.9 86.8C229.8 103.7 228.9 133.4 223.7 149.8Z"/>
+                <path class="plate-face" d="M207 201.2C201.6 217.5 184.8 242.1 196 271.1C206 298.4 240.1 304.5 267.6 284.5C295.1 264.6 299.8 230.2 276.9 212.3C252.8 192.7 224.2 201.1 207 201.2Z"/>
+                <path class="plate-face" d="M153 201.2C135.8 201.1 107.2 192.7 83.1 212.3C60.2 230.2 64.9 264.6 92.4 284.5C119.9 304.5 154 298.4 164 271.1C175.2 242.1 158.4 217.5 153 201.2Z"/>
+                <path class="plate-face" d="M136.3 149.8C131.1 133.4 130.2 103.7 104.1 86.8C80 70.5 48.8 85.6 38.3 118C27.8 150.3 44.1 180.8 73.2 181.9C104.3 183.5 122.4 160 136.3 149.8Z"/>
+                <path class="plate-hair" d="M180 114.3C193 105 219.1 95.7 226.5 67.8C233.9 41.8 211.6 18.5 180 18.5C148.4 18.5 126.1 41.8 133.5 67.8C140.9 95.7 167 105 180 114.3ZM180 111C192.2 102.3 216.5 93.6 223.4 67.6C230.3 43.3 209.5 21.6 180 21.6C150.5 21.6 129.7 43.3 136.6 67.6C143.5 93.6 167.8 102.3 180 111ZM180 107.7C191.3 99.7 213.9 91.6 220.3 67.4C226.7 44.8 207.4 24.7 180 24.7C152.6 24.7 133.3 44.8 139.7 67.4C146.1 91.6 168.7 99.7 180 107.7ZM180 104.4C190.4 97 211.2 89.6 217.2 67.2C223.2 46.4 205.3 27.8 180 27.8C154.7 27.8 136.8 46.4 142.8 67.2C148.8 89.6 169.6 97 180 104.4ZM180 101.1C189.5 94.3 208.6 87.5 214.1 67C219.6 48 203.2 30.9 180 30.9C156.8 30.9 140.4 48 145.9 67C151.4 87.5 170.5 94.3 180 101.1ZM180 97.9C188.7 91.7 206 85.5 211 66.9C216 49.5 201.1 34 180 34C158.9 34 144 49.5 149 66.9C154 85.5 171.3 91.7 180 97.9ZM227.3 148.6C240.1 158.1 257 180 285.9 178.5C312.9 177.5 328.1 149.1 318.4 119C308.6 89 279.6 74.9 257.1 90C232.9 105.7 232.1 133.4 227.3 148.6ZM230.4 147.6C242.4 156.5 258.2 176.9 285.1 175.5C310.3 174.6 324.6 148.1 315.4 120C306.3 91.9 279.2 78.8 258.3 92.9C235.6 107.6 234.9 133.4 230.4 147.6ZM233.5 146.6C244.7 154.8 259.3 173.8 284.3 172.5C307.8 171.6 321 147 312.5 121C304 94.9 278.9 82.7 259.4 95.8C238.4 109.4 237.7 133.4 233.5 146.6ZM236.7 145.6C246.9 153.2 260.5 170.7 283.5 169.5C305.2 168.7 317.4 146 309.5 121.9C301.7 97.9 278.5 86.6 260.5 98.7C241.1 111.3 240.5 133.4 236.7 145.6ZM239.8 144.6C249.2 151.6 261.6 167.6 282.7 166.5C302.6 165.8 313.8 144.9 306.6 122.9C299.4 100.8 278.1 90.5 261.7 101.6C243.9 113.1 243.3 133.4 239.8 144.6ZM242.9 143.6C251.5 149.9 262.7 164.5 282 163.5C300 162.8 310.2 143.9 303.6 123.8C297.1 103.8 277.8 94.4 262.8 104.5C246.6 115 246.1 133.4 242.9 143.6ZM209.2 204.2C204.2 219.4 188.6 242.2 198.9 269.2C208.2 294.6 239.9 300.3 265.5 281.7C291.1 263.1 295.5 231.2 274.2 214.5C251.8 196.3 225.2 204.1 209.2 204.2ZM211.2 206.9C206.4 221 191.9 242.3 201.5 267.5C210.2 291.2 239.8 296.6 263.7 279.2C287.6 261.9 291.7 232.1 271.8 216.5C250.8 199.5 226.1 206.8 211.2 206.9ZM213.1 209.5C208.7 222.7 195.2 242.5 204.2 265.8C212.2 287.9 239.7 292.8 261.9 276.7C284 260.6 287.9 232.9 269.4 218.4C249.9 202.7 226.9 209.4 213.1 209.5ZM215 212.2C211 224.3 198.5 242.6 206.8 264.2C214.2 284.5 239.6 289.1 260.1 274.2C280.5 259.3 284 233.8 267 220.4C249 205.9 227.8 212.1 215 212.2ZM216.9 214.8C213.2 226 201.8 242.7 209.4 262.5C216.2 281.1 239.5 285.3 258.2 271.7C277 258.1 280.2 234.6 264.6 222.4C248.1 209 228.7 214.8 216.9 214.8ZM218.9 217.5C215.5 227.6 205.1 242.8 212 260.8C218.2 277.8 239.4 281.6 256.4 269.2C273.5 256.8 276.4 235.5 262.2 224.4C247.2 212.2 229.5 217.4 218.9 217.5ZM150.8 204.2C134.8 204.1 108.2 196.3 85.8 214.5C64.5 231.2 68.9 263.1 94.5 281.7C120.1 300.3 151.8 294.6 161.1 269.2C171.4 242.2 155.8 219.4 150.8 204.2ZM148.8 206.9C133.9 206.8 109.2 199.5 88.2 216.5C68.3 232.1 72.4 261.9 96.3 279.2C120.2 296.6 149.8 291.2 158.5 267.5C168.1 242.3 153.6 221 148.8 206.9ZM146.9 209.5C133.1 209.4 110.1 202.7 90.6 218.4C72.1 232.9 76 260.6 98.1 276.7C120.3 292.8 147.8 287.9 155.8 265.8C164.8 242.5 151.3 222.7 146.9 209.5ZM145 212.2C132.2 212.1 111 205.9 93 220.4C76 233.8 79.5 259.3 99.9 274.2C120.4 289.1 145.8 284.5 153.2 264.2C161.5 242.6 149 224.3 145 212.2ZM143.1 214.8C131.3 214.8 111.9 209 95.4 222.4C79.8 234.6 83 258.1 101.8 271.7C120.5 285.3 143.8 281.1 150.6 262.5C158.2 242.7 146.8 226 143.1 214.8ZM141.1 217.5C130.5 217.4 112.8 212.2 97.8 224.4C83.6 235.5 86.5 256.8 103.6 269.2C120.6 281.6 141.8 277.8 148 260.8C154.9 242.8 144.5 227.6 141.1 217.5ZM132.7 148.6C127.9 133.4 127.1 105.7 102.9 90C80.4 74.9 51.4 89 41.6 119C31.9 149.1 47.1 177.5 74.1 178.5C103 180 119.9 158.1 132.7 148.6ZM129.6 147.6C125.1 133.4 124.4 107.6 101.7 92.9C80.8 78.8 53.7 91.9 44.6 120C35.4 148.1 49.7 174.6 74.9 175.5C101.8 176.9 117.6 156.5 129.6 147.6ZM126.5 146.6C122.3 133.4 121.6 109.4 100.6 95.8C81.1 82.7 56 94.9 47.5 121C39 147 52.2 171.6 75.7 172.5C100.7 173.8 115.3 154.8 126.5 146.6ZM123.3 145.6C119.5 133.4 118.9 111.3 99.5 98.7C81.5 86.6 58.3 97.9 50.5 121.9C42.6 146 54.8 168.7 76.5 169.5C99.5 170.7 113.1 153.2 123.3 145.6ZM120.2 144.6C116.7 133.4 116.1 113.1 98.3 101.6C81.9 90.5 60.6 100.8 53.4 122.9C46.2 144.9 57.4 165.8 77.3 166.5C98.4 167.6 110.8 151.6 120.2 144.6ZM117.1 143.6C113.9 133.4 113.4 115 97.2 104.5C82.2 94.4 62.9 103.8 56.4 123.8C49.8 143.9 60 162.8 78 163.5C97.3 164.5 108.5 149.9 117.1 143.6Z"/>
+                <circle class="plate-face" cx="180" cy="164" r="41"/>
+                <circle class="plate-hair" cx="180" cy="164" r="37"/>
+                <text class="plate-word" x="180" y="161" text-anchor="middle">flavor<tspan x="180" dy="15">field</tspan></text>
+                <text class="plate-word" x="180" y="69.5" text-anchor="middle">color</text>
+                <text class="plate-word" x="274.2" y="137.9" text-anchor="middle">sound</text>
+                <text class="plate-word" x="238.2" y="248.6" text-anchor="middle">texture</text>
+                <text class="plate-word" x="121.8" y="248.6" text-anchor="middle">aroma</text>
+                <text class="plate-word" x="85.8" y="137.9" text-anchor="middle">gesture</text>
             </svg>
             <figcaption data-spw-textual-role="note">Cross-modal mapping can help teams describe taste more vividly, generate
-                better prompts, and design richer kitchen scenes for writing or video.
+            better prompts, and design richer kitchen scenes for writing or video.
             </figcaption>
         </figure>
     </section>

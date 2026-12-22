@@ -18,7 +18,7 @@
     wonder="comparison constraint locality"
     route_family="editorial systems curriculum"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/typescript/|/topics/software/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="/public/css/routes/software-browser.css">
 </head>
 <body data-spw-surface="software"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare" data-spw-page-seed="page_topics_topics_software_browser_security_model" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/typescript/|/topics/software/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison constraint locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare" data-spw-page-seed="page_topics_topics_software_browser_security_model" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/browser/|/topics/software/browser/event-loop/|/topics/software/browser/render-pipeline/|/topics/software/browser/platform-apis/|/topics/software/browser/typescript/|/topics/software/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
     <spw-site-header
         current="Browser Security Model"
@@ -66,62 +66,32 @@
                 <h2>Browser Security Model</h2>
 
                 <!-- Concentric security layers diagram -->
-                <svg class="diagram" data-spw-svg-persona="learner security-reviewer implementer rendering-model" viewBox="0 0 540 170"
-                     role="img" aria-labelledby="sec-title" aria-describedby="sec-desc"
-                     xmlns="http://www.w3.org/2000/svg" style="max-height:190px">
-                    <title id="sec-title">Browser Security Model — concentric layers</title>
-                    <desc id="sec-desc">
-                        Security layers from innermost to outermost:
-                        Execution context at center.
-                        Same-Origin Policy (origin = scheme + host + port).
-                        CORS headers for cross-origin resource access.
-                        Content-Security-Policy allowlisting resource origins.
-                        HTTPS/TLS at the outermost transport layer.
-                    </desc>
-
-                    <!-- HTTPS outermost -->
-                    <ellipse cx="270" cy="85" rx="250" ry="75"
-                             fill="rgba(24,123,135,0.03)" stroke="rgba(24,123,135,0.15)"
-                             stroke-width="1" stroke-dasharray="5,3"/>
-                    <text x="32" y="30" font-family="'JetBrains Mono',monospace"
-                          font-size="7.5" fill="rgba(24,123,135,0.65)">HTTPS / TLS</text>
-
-                    <!-- CSP -->
-                    <ellipse cx="270" cy="85" rx="205" ry="60"
-                             fill="rgba(24,123,135,0.03)" stroke="rgba(24,123,135,0.2)"
-                             stroke-width="1" stroke-dasharray="4,3"/>
-                    <text x="75" y="38" font-family="'JetBrains Mono',monospace"
-                          font-size="7.5" fill="rgba(24,123,135,0.72)">Content-Security-Policy</text>
-
-                    <!-- CORS -->
-                    <ellipse cx="270" cy="85" rx="158" ry="46"
-                             fill="rgba(160,42,77,0.04)" stroke="rgba(160,42,77,0.22)"
-                             stroke-width="1" stroke-dasharray="3,3"/>
-                    <text x="120" y="52" font-family="'JetBrains Mono',monospace"
-                          font-size="7.5" fill="rgba(160,42,77,0.75)">CORS headers</text>
-
-                    <!-- SOP -->
-                    <ellipse cx="270" cy="85" rx="110" ry="32"
-                             fill="rgba(160,42,77,0.05)" stroke="rgba(160,42,77,0.30)"
-                             stroke-width="1.2"/>
-                    <text x="170" y="65" font-family="'JetBrains Mono',monospace"
-                          font-size="7.5" fill="rgba(160,42,77,0.85)">Same-Origin Policy</text>
-
-                    <!-- Execution context center -->
-                    <ellipse cx="270" cy="85" rx="62" ry="20"
-                             fill="rgba(160,42,77,0.09)" stroke="rgba(160,42,77,0.42)"
-                             stroke-width="1.5"/>
-                    <text x="270" y="82" text-anchor="middle"
-                          font-family="'JetBrains Mono',monospace" font-size="7.5"
-                          fill="rgba(160,42,77,0.9)" font-weight="600">execution</text>
-                    <text x="270" y="93" text-anchor="middle"
-                          font-family="'JetBrains Mono',monospace" font-size="7"
-                          fill="rgba(160,42,77,0.7)">context</text>
-
-                    <text x="270" y="158" text-anchor="middle"
-                          font-family="'JetBrains Mono',monospace" font-size="6.5"
-                          fill="rgba(14,18,20,0.35)">origin = scheme + host + port · SameSite controls cookie dispatch · SRI validates subresource integrity</text>
-                </svg>
+                <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-persona="learner security-reviewer implementer rendering-model">
+                    <svg class="spw-plate-art spw-plate--value" viewBox="0 0 360 272" role="img" aria-labelledby="sec-title sec-desc">
+                        <title id="sec-title">Browser Security Model — concentric layers</title>
+                        <desc id="sec-desc">Security layers from innermost to outermost: Execution context at center. Same-Origin Policy (origin = scheme + host + port). CORS headers for cross-origin resource access. Content-Security-Policy allowlisting resource origins. HTTPS/TLS at the outermost transport layer.</desc>
+                        <path class="plate-shade" d="M10 10h340v252h-340Z"/>
+                        <path class="plate-hair" d="M10 40h24M326 40h24M10 51h24M326 51h24M10 62h24M326 62h24M10 73h24M326 73h24M10 84h24M326 84h24M10 95h24M326 95h24M10 106h24M326 106h24M10 117h24M326 117h24M10 128h24M326 128h24M10 139h24M326 139h24M10 150h24M326 150h24M10 161h24M326 161h24M10 172h24M326 172h24M10 183h24M326 183h24M10 194h24M326 194h24M10 205h24M326 205h24M10 216h24M326 216h24M10 227h24M326 227h24M10 238h24M326 238h24M10 249h340M10 260h340"/>
+                        <text class="plate-word" x="20" y="30" style="fill:var(--plate-ink)">HTTPS / TLS</text>
+                        <path class="plate-deep" d="M34 40h292v207h-292Z"/>
+                        <path class="plate-hair" d="M34 70h24M302 70h24M34 81h24M302 81h24M34 92h24M302 92h24M34 103h24M302 103h24M34 114h24M302 114h24M34 125h24M302 125h24M34 136h24M302 136h24M34 147h24M302 147h24M34 158h24M302 158h24M34 169h24M302 169h24M34 180h24M302 180h24M34 191h24M302 191h24M34 202h24M302 202h24M34 213h24M302 213h24M34 224h24M302 224h24M34 235h292M34 246h292"/>
+                        <text class="plate-word" x="44" y="60" style="fill:var(--plate-face)">Content-Security-Policy</text>
+                        <path class="plate-face" d="M58 70h244v162h-244Z"/>
+                        <path class="plate-hair plate-dark" d="M58 100h24M278 100h24M58 111h24M278 111h24M58 122h24M278 122h24M58 133h24M278 133h24M58 144h24M278 144h24M58 155h24M278 155h24M58 166h24M278 166h24M58 177h24M278 177h24M58 188h24M278 188h24M58 199h24M278 199h24M58 210h24M278 210h24M58 221h244"/>
+                        <text class="plate-word" x="68" y="90" style="fill:var(--plate-ink)">CORS headers</text>
+                        <path class="plate-deep" d="M82 100h196v117h-196Z"/>
+                        <path class="plate-hair" d="M82 130h24M254 130h24M82 141h24M254 141h24M82 152h24M254 152h24M82 163h24M254 163h24M82 174h24M254 174h24M82 185h24M254 185h24M82 196h24M254 196h24M82 207h196"/>
+                        <text class="plate-word" x="92" y="120" style="fill:var(--plate-face)">Same-Origin Policy</text>
+                        <path class="plate-face" d="M106 130h148v72h-148Z"/><path class="plate-line plate-dark" d="M111 135h138v62h-138Z"/><text class="plate-word" x="180" y="164" text-anchor="middle" style="fill:var(--plate-ink)">execution<tspan x="180" dy="15">context</tspan></text>
+                    </svg>
+                    <figcaption>
+                        <ul class="spw-plate-keys">
+                            <li><b>origin</b> = scheme + host + port</li>
+                            <li><b>SameSite</b> controls cookie dispatch</li>
+                            <li><b>SRI</b> validates subresource integrity</li>
+                        </ul>
+                    </figcaption>
+                </figure>
 
                 <div class="ref-grid" style="margin-top:1rem">
                     <div class="ref-card">

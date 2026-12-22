@@ -193,11 +193,12 @@ object {
   display: block;
   max-width: 100%;
   height: auto;
-  font-style: italic;
+  font-style: italic; /* sets alt text apart while an image is missing */
 }
 
 svg {
   color: inherit;
+  font-style: normal; /* words in a drawing are not alt text */
 }
 
 svg text {
@@ -23578,34 +23579,20 @@ main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong >
   }
 }
 
-/* One line as syntax, then the packages that run it. Ink and brace color
-   follow the reader's settings. The viewBox is the phone width, so a wide
-   page only grows the same drawing. */
-:where(.workbench-dimensions) {
-  display: block;
-  inline-size: 100%;
-  max-inline-size: 22rem;
-  block-size: auto;
+/* One line of Spw at reading size. Ink and brace colour follow the reader's
+   settings. */
+:where(.spw-line-ink) {
+  margin: 0;
   color: var(--ink, currentColor);
+  font: 500 1.05rem/1.5 var(--site-mono-font, ui-monospace, monospace);
 }
 
-:where(.workbench-dimensions text) {
-  fill: currentColor;
-  font-family: var(--site-mono-font, ui-monospace, monospace);
+:where(.spw-line-ink .dim-open) {
+  color: var(--grammar-objective-brace-color);
 }
 
-:where(.workbench-dimensions .dim-open) {
-  fill: var(--grammar-objective-brace-color);
-}
-
-:where(.workbench-dimensions .dim-close) {
-  fill: var(--grammar-subjective-brace-color);
-}
-
-:where(.workbench-dimensions .dim-box) {
-  fill: color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
-  stroke: currentColor;
-  stroke-width: 1;
+:where(.spw-line-ink .dim-close) {
+  color: var(--grammar-subjective-brace-color);
 }
 }
 

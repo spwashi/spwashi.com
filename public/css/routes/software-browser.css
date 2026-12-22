@@ -71,16 +71,6 @@
             font-size: 0.62rem;
         }
 
-        /* diagram SVGs */
-        .diagram {
-            display: block;
-            width: 100%;
-            max-height: 210px;
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            background: rgba(24,123,135,0.025);
-        }
-
         /* topic nav grid in hero */
         .topic-index {
             display: grid;

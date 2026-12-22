@@ -12,6 +12,7 @@ import { FRAME_SELECTOR } from '/public/js/kernel/dom-contracts.js';
 
 const STATE_ATTR = 'data-state';
 const ATTENTION_ATTR = 'data-spw-attention';
+const ANSWERS_ELSEWHERE = '[data-set-mode], [data-site-setting-set], [data-site-settings-reset], [data-spw-svg-workbench]';
 
 export function setState(el, state, active = true) {
   if (!el) return;
@@ -50,6 +51,9 @@ export function focusFrame(el, scope = 'main') {
     if (sibling === el) {
       sibling.setAttribute(ATTENTION_ATTR, 'focused');
       setState(sibling, 'active', true);
+    } else if (el.contains(sibling)) {
+      // A figure inside the frame being read is part of it, not something beside it.
+      sibling.removeAttribute(ATTENTION_ATTR);
     } else {
       sibling.setAttribute(ATTENTION_ATTR, 'dimmed');
       setState(sibling, 'active', false);
@@ -70,7 +74,8 @@ export function bindGlobalInteractions() {
   document.addEventListener('click', (event) => {
     // A lens seat answers for the whole page (site-semantics.spw
     // reader_contract): picking one does not focus its frame or dim the rest.
-    if (event.target.closest?.('[data-set-mode]')) return;
+    // Neither does a site setting, or the SVG bench, whose drawing sits in another frame.
+    if (event.target.closest?.(ANSWERS_ELSEWHERE)) return;
     const frame = event.target.closest(FRAME_SELECTOR);
     if (frame && !frame.matches('[data-state~="active"]')) {
       focusFrame(frame);

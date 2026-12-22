@@ -15,7 +15,7 @@
     wonder="projection orientation locality"
     route_family="editorial design systems"
     layout="reading"
-    features="operators navigator console themes field-guide inspectability promptability"
+    features="operators navigator console themes field-guide inspectability promptability figure-plates"
     related_routes="/design/|/design/website/|/design/materials/|/design/affordance/|/design/density/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -27,7 +27,7 @@
 <body
     data-spw-surface="website"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console themes field-guide inspectability promptability"
+    data-spw-features="operators navigator console themes field-guide inspectability promptability figure-plates"
     data-spw-route-family="editorial design systems"
     data-spw-context="analysis"
     data-spw-wonder="projection orientation locality"
@@ -82,49 +82,41 @@
                 <spw-include src="scripts-off-tuning"></spw-include>
                 <p data-spw-textual-role="note" data-spw-copy-depth="normal">Show, and every operator chip and allocated slot on the site, including this page, names its token in place. Hide to read again. The diagram is the same contract drawn once.</p>
 
-                <figure class="spw-svg-figure"
-                        data-spw-svg-host="slot-anatomy"
-                        data-spw-svg-kind="addressable-diagram"
-                        data-spw-svg-scale="narrow-wide"
-                        data-spw-svg-motion="static"
-                        data-spw-svg-pointer="field"
-                        data-spw-svg-persona="designer builder rendering-model"
-                        data-spw-slot="figure"
-                        data-spw-operator="frame">
-                    <svg class="spw-svg-surface spw-svg-surface--slot-anatomy" viewBox="0 0 720 260" role="img" aria-labelledby="slot-anatomy-title slot-anatomy-desc">
+                <figure class="spw-plate-figure spw-plate-figure--beside" data-spw-svg-host="slot-anatomy" data-spw-svg-kind="addressable-diagram" data-spw-svg-persona="designer builder rendering-model" data-spw-slot="figure" data-spw-operator="frame">
+                    <svg class="spw-plate-art spw-plate--frame" viewBox="0 0 360 298" role="img" aria-labelledby="slot-anatomy-title slot-anatomy-desc">
                         <title id="slot-anatomy-title">The universal slot stack of a frame or panel</title>
-                        <desc id="slot-anatomy-desc">A card outline containing six stacked bands labeled header, meta, figure, body, actions, and footer. Header and meta are thin bands at the top; figure and body are the tall middle; actions and footer are thin bands at the bottom. A bracket on the right names the order: identity first, evidence and prose in the middle, exits last.</desc>
-                        <g font-family="var(--site-mono-font, 'JetBrains Mono', monospace)" font-size="12" fill="currentColor">
-                            <rect x="24" y="16" width="420" height="228" rx="12" fill="none" stroke="currentColor" stroke-opacity=".82"/>
-                            <g stroke="var(--spw-svg-brand-accent, var(--active-op-color, #008080))" stroke-opacity=".7" fill="var(--spw-svg-brand-accent, var(--active-op-color, #008080))">
-                                <rect x="36" y="28" width="396" height="22" rx="5" fill-opacity=".16"/>
-                                <rect x="36" y="56" width="396" height="16" rx="4" fill-opacity=".1"/>
-                                <rect x="36" y="80" width="190" height="98" rx="6" fill-opacity=".08"/>
-                                <rect x="236" y="80" width="196" height="98" rx="6" fill-opacity=".05"/>
-                                <rect x="36" y="186" width="396" height="24" rx="5" fill-opacity=".14"/>
-                                <rect x="36" y="216" width="396" height="18" rx="4" fill-opacity=".06"/>
-                            </g>
-                            <g fill-opacity=".9">
-                                <text x="46" y="43">[data-spw-slot="header"]</text>
-                                <text x="46" y="68">[data-spw-slot="meta"]</text>
-                                <text x="46" y="134">[data-spw-slot="figure"]</text>
-                                <text x="246" y="134">[data-spw-slot="body"]</text>
-                                <text x="46" y="202">[data-spw-slot="actions"]</text>
-                                <text x="46" y="229">[data-spw-slot="footer"]</text>
-                            </g>
-                            <g stroke="currentColor" stroke-opacity=".5" fill="none">
-                                <path d="M470 30 h14 v58 h-14"/>
-                                <path d="M470 84 h14 v92 h-14"/>
-                                <path d="M470 190 h14 v42 h-14"/>
-                            </g>
-                            <g fill-opacity=".78">
-                                <text x="496" y="62">identity before interaction</text>
-                                <text x="496" y="134">evidence, then prose</text>
-                                <text x="496" y="214">exits and traces last</text>
-                            </g>
-                        </g>
+                        <desc id="slot-anatomy-desc">One sheet creased into six bands. From the top: header and meta, thin; figure and body, tall; actions and footer, thin. A crease holds each band in its place.</desc>
+                        <path class="plate-face" d="M12 18L208 18L222 52L26 52Z"/>
+                        <path class="plate-shade" d="M26 52L222 52L208 78L12 78Z"/>
+                        <path class="plate-face" d="M12 78L208 78L222 152L26 152Z"/>
+                        <path class="plate-shade" d="M26 152L222 152L208 218L12 218Z"/>
+                        <path class="plate-face" d="M12 218L208 218L222 252L26 252Z"/>
+                        <path class="plate-shade" d="M26 252L222 252L208 278L12 278Z"/>
+                        <!-- what each band holds -->
+                        <path class="plate-edge" d="M53 35L137 35"/>
+                        <path class="plate-bead" d="M30.2 28.2L42.2 28.2L47.8 41.8L35.8 41.8Z"/>
+                        <path class="plate-line" d="M33 65L63 65M71 65L111 65M119 65L137 65"/>
+                        <path class="plate-hair" d="M37.7 139.8c2.3-.3 9.2-.5 13.6-1.9 4.4-1.4 8.7-3.5 12.8-6.7 4.1-3.2 7.7-8.7 11.6-12.5 3.9-3.8 7.6-9 12-10.3 4.4-1.3 9.4.1 14.5 2.5 5.1 2.4 11 8.7 16.3 11.8 5.3 3.1 10.4 6.2 15.2 6.6 4.8.4 8.9-2.7 13.3-3.9 4.4-1.2 8.6-3.7 13.4-3.1 4.8.6 10.1 4.1 15.2 6.5 5.1 2.4 10.5 5.9 15.5 7.7 5 1.8 12.2 2.6 14.6 3.1M36.8 134.8c2.3-.3 9.2-.5 13.6-1.8 4.4-1.3 8.7-3.2 12.8-6.1 4.1-3 7.9-8.1 11.9-11.6 4-3.5 7.7-8.4 12.1-9.6 4.4-1.2 9.4.1 14.5 2.3 5.1 2.2 10.8 8.2 16 11 5.2 2.8 10.5 5.7 15.2 6.1 4.8.4 8.8-2.5 13.3-3.6 4.5-1.1 8.7-3.3 13.5-2.8 4.8.5 10 3.7 15.1 5.9 5.1 2.2 10.4 5.5 15.4 7.2 5 1.7 12.1 2.3 14.5 2.8M35.8 129.9c2.3-.3 9.3-.5 13.7-1.7 4.4-1.2 8.8-3 12.9-5.7 4.1-2.7 8-7.4 12-10.7 4-3.3 7.8-7.8 12.3-8.9 4.5-1.1 9.3.1 14.4 2.2 5 2 10.7 7.5 15.9 10.1 5.2 2.6 10.3 5.3 15.1 5.7 4.8.4 8.9-2.3 13.4-3.3 4.5-1 8.8-3.1 13.5-2.6 4.8.5 9.9 3.5 15 5.5 5.1 2 10.3 5.1 15.3 6.6 5 1.5 12.1 2.2 14.5 2.6M34.9 124.9c2.3-.2 9.3-.4 13.7-1.5 4.5-1.1 8.8-2.7 13-5.2 4.2-2.5 8-6.8 12.1-9.8 4.1-3 8-7.2 12.5-8.2 4.5-1 9.4.1 14.4 2 5 1.9 10.6 6.9 15.7 9.3 5.1 2.4 10.3 4.8 15 5.2 4.8.4 9-2.1 13.5-3 4.5-.9 8.8-2.8 13.5-2.4 4.8.4 10 3.1 15 5 5 1.9 10.2 4.7 15.1 6.1 4.9 1.4 12 1.9 14.4 2.3M33.9 119.9c2.3-.2 9.3-.4 13.8-1.4 4.5-1 8.9-2.4 13.1-4.7 4.2-2.3 8.1-6.2 12.3-8.9 4.2-2.7 8.1-6.5 12.6-7.4 4.5-.9 9.3.1 14.3 1.8 5 1.7 10.5 6.2 15.6 8.4 5.1 2.2 10.2 4.5 14.9 4.8 4.7.3 9-1.9 13.5-2.7 4.5-.8 8.8-2.5 13.6-2.1 4.8.4 9.9 2.8 14.9 4.5 5 1.7 10.1 4.2 15 5.5 4.9 1.3 12 1.8 14.4 2.1M33 114.9c2.3-.2 9.3-.3 13.8-1.2 4.5-.9 8.8-2.2 13.1-4.3 4.3-2 8.3-5.6 12.5-8 4.2-2.4 8.3-5.8 12.8-6.6 4.5-.8 9.3.1 14.3 1.6 5 1.5 10.4 5.6 15.4 7.6 5 2 10.1 4 14.8 4.3 4.7.3 9.1-1.7 13.6-2.4 4.5-.7 8.9-2.3 13.6-1.9 4.7.4 9.8 2.6 14.8 4.1 4.9 1.5 10 3.7 14.9 4.8 4.9 1.1 12 1.6 14.4 1.9M32.1 110c2.3-.2 9.2-.3 13.7-1.1 4.5-.8 9-2 13.3-3.8 4.3-1.8 8.4-4.9 12.7-7.1 4.3-2.2 8.4-5.2 12.9-5.9 4.5-.7 9.3.1 14.2 1.4 4.9 1.3 10.3 4.9 15.3 6.7 5 1.8 10 3.6 14.7 3.9 4.7.3 9-1.5 13.6-2.1 4.6-.6 9-1.9 13.7-1.6 4.7.3 9.8 2.2 14.7 3.5 4.9 1.3 9.9 3.3 14.8 4.3 4.8 1 11.9 1.4 14.3 1.7M31.1 105c2.3-.2 9.3-.3 13.8-1 4.5-.7 9-1.7 13.4-3.3 4.4-1.6 8.5-4.3 12.8-6.2 4.3-1.9 8.5-4.5 13-5.2 4.5-.7 9.4.1 14.3 1.3 4.9 1.2 10.1 4.4 15.1 5.9 5 1.5 9.9 3.1 14.6 3.4 4.7.3 9.1-1.2 13.7-1.7 4.6-.5 9-1.8 13.7-1.5 4.7.3 9.7 2 14.6 3.1 4.9 1.1 9.9 2.9 14.7 3.7 4.8.8 11.9 1.2 14.3 1.4M30.2 100c2.3-.1 9.3-.2 13.8-.8 4.5-.6 9.1-1.4 13.5-2.8 4.4-1.4 8.7-3.8 13-5.4 4.3-1.6 8.5-3.9 13.1-4.4 4.5-.5 9.3.1 14.2 1.1 4.9 1 10.1 3.8 15 5.1 4.9 1.3 9.8 2.7 14.5 2.9 4.7.3 9.2-1 13.8-1.4 4.6-.4 9-1.4 13.7-1.2 4.7.2 9.7 1.5 14.5 2.5 4.8 1 9.8 2.5 14.6 3.2 4.8.7 11.9 1 14.3 1.2"/>
+                        <path class="plate-hair" d="M38.2 160.6L206.2 160.6M36.7 167.5L198.7 167.5M35.2 174.4L201.2 174.4M33.8 181.4L189.8 181.4M32.3 188.3L200.3 188.3M30.8 195.2L190.8 195.2M29.4 202.2L194.4 202.2M27.9 209.1L109.9 209.1"/>
+                        <g fill="none" stroke="var(--plate-ink)" stroke-width="1.4"><rect x="29.9" y="227.5" width="40" height="15" rx="7.5"/><rect x="77.9" y="227.5" width="40" height="15" rx="7.5"/><rect x="125.9" y="227.5" width="40" height="15" rx="7.5"/></g>
+                        <path class="plate-hair" d="M35.2 260.8L203.2 260.8M30.5 269.7L86.5 269.7M166.5 269.7L198.5 269.7"/>
+                        <!-- its name -->
+                        <path class="plate-hair" d="M220 35H246M220 65H246M220 115H246M220 185H246M220 235H246M220 265H246"/>
+                        <text class="plate-word" x="252" y="39.5">header</text>
+                        <text class="plate-word" x="252" y="69.5">meta</text>
+                        <text class="plate-word" x="252" y="119.5">figure</text>
+                        <text class="plate-word" x="252" y="189.5">body</text>
+                        <text class="plate-word" x="252" y="239.5">actions</text>
+                        <text class="plate-word" x="252" y="269.5">footer</text>
                     </svg>
-                    <figcaption>Order is the contract: a slot may be empty, but it may not move.</figcaption>
+                    <figcaption>
+                        <ul class="spw-plate-keys">
+                            <li><b>header · meta</b> identity before interaction</li>
+                            <li><b>figure · body</b> evidence, then prose</li>
+                            <li><b>actions · footer</b> exits and traces last</li>
+                        </ul>
+                        Order is the contract: a slot may be empty, but it may not move.
+                    </figcaption>
                 </figure>
 
                 <div class="frame-grid frame-grid--dense" data-spw-slot="body">

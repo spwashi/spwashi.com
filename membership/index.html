@@ -18,7 +18,7 @@
     wonder="belonging locality consequence"
     route_family="membership coordination support"
     layout="wide"
-    features="operators navigator console route-discovery svg-surfaces"
+    features="operators navigator console route-discovery figure-plates"
     related_routes="/|/now/|/cards/|/coordination/|/services/|/contact/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -28,7 +28,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="membership"
-    data-spw-stylesheet-mode="scoped" data-spw-hydration="static" data-spw-display-layer="reader" data-spw-capture-mode="default" data-spw-features="operators navigator console route-discovery svg-surfaces" data-spw-route-family="membership coordination support" data-spw-context="participation" data-spw-wonder="belonging locality consequence" data-spw-page-family="membership" data-spw-page-modes="read join support collaborate" data-spw-page-role="membership-register" data-spw-layout="wide" data-spw-copy-motifs="return loop role issue belong" data-spw-page-seed="page_membership_register" data-spw-context-relevance="membership observer reference working sponsor collaborator roles coordination card" data-spw-related-routes="/|/now/|/cards/|/coordination/|/services/|/contact/">
+    data-spw-stylesheet-mode="scoped" data-spw-hydration="static" data-spw-display-layer="reader" data-spw-capture-mode="default" data-spw-features="operators navigator console route-discovery figure-plates" data-spw-route-family="membership coordination support" data-spw-context="participation" data-spw-wonder="belonging locality consequence" data-spw-page-family="membership" data-spw-page-modes="read join support collaborate" data-spw-page-role="membership-register" data-spw-layout="wide" data-spw-copy-motifs="return loop role issue belong" data-spw-page-seed="page_membership_register" data-spw-context-relevance="membership observer reference working sponsor collaborator roles coordination card" data-spw-related-routes="/|/now/|/cards/|/coordination/|/services/|/contact/">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <spw-site-header
@@ -69,35 +69,29 @@
                     <p class="hook-lede" data-spw-textual-role="lede" data-spw-copy-unit="membership.perspective.join" data-spw-semantic-expression="membership[join]{role, offer}(card)<cycle>">Send a card: your role, what you offer, what you need.</p>
                 </section>
             </div>
-            <figure class="spw-svg-figure" data-spw-svg-host="membership-roles" data-spw-svg-kind="addressable-diagram" data-spw-svg-scale="wide">
-                <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 960 220" width="960" height="220" role="img" aria-labelledby="membership-roles-svg-title membership-roles-svg-desc" xmlns="http://www.w3.org/2000/svg">
-                    <title id="membership-roles-svg-title">Membership roles as a shared field</title>
-                    <desc id="membership-roles-svg-desc">Five labeled roles around one cauldron: observer, reference, working, sponsor, collaborator.</desc>
-                    <rect class="spw-svg-frame" x="16" y="16" width="928" height="188" rx="16"></rect>
-                    <circle class="spw-svg-node spw-svg-node--frame" cx="480" cy="110" r="40"></circle>
-                    <text class="spw-svg-label" x="452" y="106">#&gt;bed</text>
-                    <text class="spw-svg-note" x="444" y="124">issue</text>
-                    <g>
-                        <circle class="spw-svg-node spw-svg-node--ref" cx="140" cy="110" r="34"></circle>
-                        <text class="spw-svg-label" x="108" y="106">~ observe</text>
-                        <text class="spw-svg-note" x="112" y="124">near</text>
-                    </g>
-                    <g>
-                        <rect class="spw-svg-node spw-svg-node--object" x="236" y="74" width="108" height="72" rx="14"></rect>
-                        <text class="spw-svg-label" x="250" y="108">^ cite</text>
-                        <text class="spw-svg-note" x="248" y="126">reference</text>
-                    </g>
-                    <g>
-                        <rect class="spw-svg-node spw-svg-node--stream" x="616" y="74" width="108" height="72" rx="14"></rect>
-                        <text class="spw-svg-label" x="632" y="108">* work</text>
-                        <text class="spw-svg-note" x="636" y="126">make</text>
-                    </g>
-                    <g>
-                        <circle class="spw-svg-node spw-svg-node--action" cx="820" cy="110" r="34"></circle>
-                        <text class="spw-svg-label" x="792" y="106">@ join</text>
-                        <text class="spw-svg-note" x="788" y="124">sponsor</text>
-                    </g>
-                </svg>
+            <figure class="spw-plate-figure" data-spw-svg-host="membership-roles" data-spw-svg-kind="addressable-diagram">
+                <ol class="spw-plates spw-svg-flow-diagram" aria-label="Membership roles as a shared field: five labeled roles around one cauldron">
+                    <li class="spw-plate spw-plate--potential op-node--ref">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#potential"/></svg>
+                        <b>~ observe</b> <span>near</span>
+                    </li>
+                    <li class="spw-plate spw-plate--integration op-node--object">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#integration"/></svg>
+                        <b>^ cite</b> <span>reference</span>
+                    </li>
+                    <li class="spw-plate spw-plate--frame op-node--frame">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#frame"/></svg>
+                        <b>#&gt;bed</b> <span>issue</span>
+                    </li>
+                    <li class="spw-plate spw-plate--value op-node--stream">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#value"/></svg>
+                        <b>* work</b> <span>make</span>
+                    </li>
+                    <li class="spw-plate spw-plate--perspective op-node--action">
+                        <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true"><use href="/public/images/plates/operators.svg#perspective"/></svg>
+                        <b>@ join</b> <span>sponsor</span>
+                    </li>
+                </ol>
             </figure>
             <div class="spw-ornament-rail" data-spw-ornament-state="revealed" data-spw-operator="mode" role="group" aria-label="Membership climate">
                 <span class="spw-ornament-kicker">climate</span>

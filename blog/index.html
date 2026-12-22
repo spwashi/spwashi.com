@@ -18,7 +18,7 @@
     wonder="orientation resonance projection"
     route_family="editorial laboratory"
     layout="wide"
-    features="operators navigator console demos route-discovery blog-interpreter svg-surfaces"
+    features="operators navigator console demos route-discovery blog-interpreter svg-surfaces figure-plates"
     related_routes="/|/about/|/topics/craft/|/topics/software/|/play/|/settings/|/topics/software/spw/operators/frame/|/topics/software/spw/operators/layer/|/topics/|/design/folios/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -30,7 +30,7 @@
 <body
     data-spw-surface="blog"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console demos route-discovery blog-interpreter svg-surfaces"
+    data-spw-features="operators navigator console demos route-discovery blog-interpreter svg-surfaces figure-plates"
     data-spw-route-family="editorial laboratory"
     data-spw-context="publishing"
     data-spw-wonder="orientation resonance projection" data-spw-page-family="laboratory" data-spw-page-modes="reading inspect interpret compose" data-spw-layout="wide" data-spw-page-seed="page_blog_blog" data-spw-page-role="editorial-lab" data-spw-related-routes="/|/about/|/topics/craft/|/topics/software/|/play/|/settings/|/topics/software/spw/operators/frame/|/topics/software/spw/operators/layer/" data-spw-display-layer="reader">
@@ -42,10 +42,6 @@
                 <feColorMatrix type="saturate" values="0" in="noise" result="grey"/>
                 <feBlend in="SourceGraphic" in2="grey" mode="multiply" result="blended"/>
                 <feComposite in="blended" in2="SourceGraphic" operator="in"/>
-            </filter>
-            <filter id="f-weave-warp" x="-5%" y="-5%" width="110%" height="110%">
-                <feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="2" seed="3" result="warp"/>
-                <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G"/>
             </filter>
             <filter id="f-svg-demo" x="-10%" y="-10%" width="120%" height="120%">
                 <feTurbulence id="demo-turbulence" type="turbulence" baseFrequency="0.04" numOctaves="2" seed="1" result="turb"/>
@@ -159,36 +155,27 @@
                     </ul>
                 </nav>
 
-                <svg class="blog-hero-svg" data-spw-svg-persona="reader writer editor rendering-model" viewBox="0 0 800 220" aria-label="Fiber weave diagram: self/world plates, charged nodes, signal path" role="img" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="800" height="220" fill="rgba(24, 123, 135, 0.04)" stroke="rgba(24, 123, 135, 0.18)" rx="6"/>
-                    <g filter="url(#f-weave-warp)" opacity="0.35" stroke="hsl(192,40%,55%)" stroke-width="0.8" fill="none">
-                        <line x1="80" y1="0" x2="80" y2="220"/>
-                        <line x1="160" y1="0" x2="160" y2="220"/>
-                        <line x1="240" y1="0" x2="240" y2="220"/>
-                        <line x1="320" y1="0" x2="320" y2="220"/>
-                        <line x1="400" y1="0" x2="400" y2="220"/>
-                        <line x1="480" y1="0" x2="480" y2="220"/>
-                        <line x1="560" y1="0" x2="560" y2="220"/>
-                        <line x1="640" y1="0" x2="640" y2="220"/>
-                        <line x1="720" y1="0" x2="720" y2="220"/>
-                    </g>
-                    <g filter="url(#f-weave-warp)" opacity="0.25" stroke="hsl(344,40%,55%)" stroke-width="0.7" fill="none">
-                        <line x1="0" y1="44" x2="800" y2="44"/>
-                        <line x1="0" y1="88" x2="800" y2="88"/>
-                        <line x1="0" y1="132" x2="800" y2="132"/>
-                        <line x1="0" y1="176" x2="800" y2="176"/>
-                    </g>
-                    <path d="M 60,110 C 160,60 240,160 360,100 S 560,140 740,110" stroke="hsl(188,64%,32%)" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    <circle cx="160" cy="80" r="6" fill="rgba(24, 123, 135, 0.16)" stroke="hsl(192,62%,34%)" stroke-width="1.5"/>
-                    <circle cx="320" cy="130" r="5" fill="rgba(24, 123, 135, 0.16)" stroke="hsl(192,62%,34%)" stroke-width="1.5"/>
-                    <circle cx="480" cy="95" r="7" fill="rgba(24, 123, 135, 0.16)" stroke="hsl(192,62%,34%)" stroke-width="1.5"/>
-                    <circle cx="620" cy="140" r="5" fill="rgba(160, 42, 77, 0.14)" stroke="hsl(344,58%,36%)" stroke-width="1.5"/>
-                    <circle cx="740" cy="110" r="6" fill="rgba(160, 42, 77, 0.14)" stroke="hsl(344,58%,36%)" stroke-width="1.5"/>
-                    <text x="12" y="114" font-family="'JetBrains Mono',monospace" font-size="9" fill="hsl(192,40%,55%)" opacity="0.7">self</text>
-                    <text x="752" y="114" font-family="'JetBrains Mono',monospace" font-size="9" fill="hsl(344,40%,55%)" opacity="0.7">world</text>
-                    <text x="390" y="14" font-family="'JetBrains Mono',monospace" font-size="9" fill="currentColor" opacity="0.4" text-anchor="middle">time</text>
-                    <text x="390" y="214" font-family="'JetBrains Mono',monospace" font-size="9" fill="currentColor" opacity="0.4" text-anchor="middle">meaning / draft</text>
-                </svg>
+                <div class="spw-plate-figure spw-plate-figure--cap">
+                    <svg class="spw-plate-art blog-hero-svg spw-plate--binding" viewBox="0 0 360 212" role="img" aria-labelledby="blog-weave-title blog-weave-desc" data-spw-svg-persona="reader writer editor rendering-model">
+                        <title id="blog-weave-title">Fiber weave diagram</title>
+                        <desc id="blog-weave-desc">Threads from self and threads from world cross the long threads of time. Below the cloth is its draft, the small grid a weaver reads the pattern from.</desc>
+                        <!-- time runs down, self comes from the left, world from the right -->
+                        <g fill="none" stroke-width="4.6">
+                            <path stroke="var(--plate-hair)" d="M92 34V154M100 34V154M108 34V154M116 34V154M124 34V154M132 34V154M140 34V154M148 34V154M156 34V154M164 34V154M172 34V154M180 34V154M188 34V154M196 34V154M204 34V154M212 34V154M220 34V154M228 34V154M236 34V154M244 34V154M252 34V154M260 34V154M268 34V154"/>
+                            <path stroke="var(--plate-deep)" stroke-width="6.6" d="M12 48H276M12 64H276M12 80H276M12 96H276M12 112H276M12 128H276M348 56H84M348 72H84M348 88H84M348 104H84M348 120H84M348 136H84"/>
+                            <path stroke="#e9dcc0" d="M12 48H276M12 64H276M12 80H276M12 96H276M12 112H276M12 128H276"/>
+                            <path stroke="#6fa39a" d="M348 56H84M348 72H84M348 88H84M348 104H84M348 120H84M348 136H84"/>
+                            <path stroke="var(--plate-deep)" stroke-width="6.4" d="M92 52v8M92 60v8M92 84v8M92 92v8M92 116v8M92 124v8M100 60v8M100 68v8M100 92v8M100 100v8M100 124v8M100 132v8M108 44v8M108 68v8M108 76v8M108 100v8M108 108v8M108 132v8M116 44v8M116 52v8M116 76v8M116 84v8M116 108v8M116 116v8M124 52v8M124 60v8M124 84v8M124 92v8M124 116v8M124 124v8M132 60v8M132 68v8M132 92v8M132 100v8M132 124v8M132 132v8M140 44v8M140 68v8M140 76v8M140 100v8M140 108v8M140 132v8M148 44v8M148 52v8M148 76v8M148 84v8M148 108v8M148 116v8M156 52v8M156 60v8M156 84v8M156 92v8M156 116v8M156 124v8M164 60v8M164 68v8M164 92v8M164 100v8M164 124v8M164 132v8M172 44v8M172 68v8M172 76v8M172 100v8M172 108v8M172 132v8M180 44v8M180 52v8M180 76v8M180 84v8M180 108v8M180 116v8M188 44v8M188 68v8M188 76v8M188 100v8M188 108v8M188 132v8M196 60v8M196 68v8M196 92v8M196 100v8M196 124v8M196 132v8M204 52v8M204 60v8M204 84v8M204 92v8M204 116v8M204 124v8M212 44v8M212 52v8M212 76v8M212 84v8M212 108v8M212 116v8M220 44v8M220 68v8M220 76v8M220 100v8M220 108v8M220 132v8M228 60v8M228 68v8M228 92v8M228 100v8M228 124v8M228 132v8M236 52v8M236 60v8M236 84v8M236 92v8M236 116v8M236 124v8M244 44v8M244 52v8M244 76v8M244 84v8M244 108v8M244 116v8M252 44v8M252 68v8M252 76v8M252 100v8M252 108v8M252 132v8M260 60v8M260 68v8M260 92v8M260 100v8M260 124v8M260 132v8M268 52v8M268 60v8M268 84v8M268 92v8M268 116v8M268 124v8"/>
+                            <path stroke="var(--plate-hair)" d="M92 52v8M92 60v8M92 84v8M92 92v8M92 116v8M92 124v8M100 60v8M100 68v8M100 92v8M100 100v8M100 124v8M100 132v8M108 44v8M108 68v8M108 76v8M108 100v8M108 108v8M108 132v8M116 44v8M116 52v8M116 76v8M116 84v8M116 108v8M116 116v8M124 52v8M124 60v8M124 84v8M124 92v8M124 116v8M124 124v8M132 60v8M132 68v8M132 92v8M132 100v8M132 124v8M132 132v8M140 44v8M140 68v8M140 76v8M140 100v8M140 108v8M140 132v8M148 44v8M148 52v8M148 76v8M148 84v8M148 108v8M148 116v8M156 52v8M156 60v8M156 84v8M156 92v8M156 116v8M156 124v8M164 60v8M164 68v8M164 92v8M164 100v8M164 124v8M164 132v8M172 44v8M172 68v8M172 76v8M172 100v8M172 108v8M172 132v8M180 44v8M180 52v8M180 76v8M180 84v8M180 108v8M180 116v8M188 44v8M188 68v8M188 76v8M188 100v8M188 108v8M188 132v8M196 60v8M196 68v8M196 92v8M196 100v8M196 124v8M196 132v8M204 52v8M204 60v8M204 84v8M204 92v8M204 116v8M204 124v8M212 44v8M212 52v8M212 76v8M212 84v8M212 108v8M212 116v8M220 44v8M220 68v8M220 76v8M220 100v8M220 108v8M220 132v8M228 60v8M228 68v8M228 92v8M228 100v8M228 124v8M228 132v8M236 52v8M236 60v8M236 84v8M236 92v8M236 116v8M236 124v8M244 44v8M244 52v8M244 76v8M244 84v8M244 108v8M244 116v8M252 44v8M252 68v8M252 76v8M252 100v8M252 108v8M252 132v8M260 60v8M260 68v8M260 92v8M260 100v8M260 124v8M260 132v8M268 52v8M268 60v8M268 84v8M268 92v8M268 116v8M268 124v8"/>
+                        </g>
+                        <!-- the draft of the same cloth -->
+                        <path d="M105.6 166h4.8v4.4h-4.8zM113.6 166h4.8v4.4h-4.8zM137.6 166h4.8v4.4h-4.8zM145.6 166h4.8v4.4h-4.8zM169.6 166h4.8v4.4h-4.8zM177.6 166h4.8v4.4h-4.8zM185.6 166h4.8v4.4h-4.8zM209.6 166h4.8v4.4h-4.8zM217.6 166h4.8v4.4h-4.8zM241.6 166h4.8v4.4h-4.8zM249.6 166h4.8v4.4h-4.8zM89.6 172h4.8v4.4h-4.8zM113.6 172h4.8v4.4h-4.8zM121.6 172h4.8v4.4h-4.8zM145.6 172h4.8v4.4h-4.8zM153.6 172h4.8v4.4h-4.8zM177.6 172h4.8v4.4h-4.8zM201.6 172h4.8v4.4h-4.8zM209.6 172h4.8v4.4h-4.8zM233.6 172h4.8v4.4h-4.8zM241.6 172h4.8v4.4h-4.8zM265.6 172h4.8v4.4h-4.8zM89.6 178h4.8v4.4h-4.8zM97.6 178h4.8v4.4h-4.8zM121.6 178h4.8v4.4h-4.8zM129.6 178h4.8v4.4h-4.8zM153.6 178h4.8v4.4h-4.8zM161.6 178h4.8v4.4h-4.8zM193.6 178h4.8v4.4h-4.8zM201.6 178h4.8v4.4h-4.8zM225.6 178h4.8v4.4h-4.8zM233.6 178h4.8v4.4h-4.8zM257.6 178h4.8v4.4h-4.8zM265.6 178h4.8v4.4h-4.8z" fill="var(--plate-hair)"/>
+                        <text class="plate-word" x="12" y="34">self</text>
+                        <text class="plate-word" x="348" y="34" text-anchor="end">world</text>
+                        <text class="plate-word" x="180" y="24" text-anchor="middle">time</text>
+                        <text class="plate-word" x="180" y="203" text-anchor="middle">meaning / draft</text>
+                    </svg>
+                </div>
 
                 <p class="spec-kicker">Reading list</p>
                 <h1 id="blog-title">The blog is where site threads become readable arcs.</h1>

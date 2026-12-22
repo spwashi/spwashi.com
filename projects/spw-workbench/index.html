@@ -17,7 +17,7 @@
     page_modes="read inspect compare"
     wonder="memory consequence locality"
     route_family="editorial records systems"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/|/projects/|/tools/spw-parser/|/topics/software/spw/|/design/runtime/|/about/website/|https://spw.quest|https://factshift.center"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -27,7 +27,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="projects"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial records systems" data-spw-context="reading" data-spw-wonder="memory consequence locality" data-spw-page-family="chronicle" data-spw-page-modes="read inspect compare" data-spw-page-role="project-leaf" data-spw-page-seed="page_projects_spw_workbench" data-spw-related-routes="/|/projects/|/tools/spw-parser/|/topics/software/spw/|/design/runtime/|/about/website/|https://spw.quest|https://factshift.center" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial records systems" data-spw-context="reading" data-spw-wonder="memory consequence locality" data-spw-page-family="chronicle" data-spw-page-modes="read inspect compare" data-spw-page-role="project-leaf" data-spw-page-seed="page_projects_spw_workbench" data-spw-related-routes="/|/projects/|/tools/spw-parser/|/topics/software/spw/|/design/runtime/|/about/website/|https://spw.quest|https://factshift.center" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <spw-site-header current="Spw Workbench" current_href="/projects/spw-workbench/" indicator="projects" nav_items="Home:/|Projects:/projects/|Spw Workbench:/projects/spw-workbench/"></spw-site-header>
 <main id="main-content" tabindex="-1" aria-labelledby="workbench-title">
@@ -54,31 +54,51 @@
             </div>
         </div>
         <p data-spw-textual-role="note">The workbench is an organelle, not a center: this site owns <code>.spw/</code>, the workbench owns <code>.spw/_workbench</code>, and either can be upgraded or removed without making the other illegible. The site mounts it at <code>f0fb9695</code> (<time datetime="2026-12-18">2026-12-18</time>).</p>
-        <figure class="spw-svg-figure">
-            <svg class="spw-svg-surface workbench-dimensions" viewBox="0 0 360 248" role="img" aria-labelledby="workbench-dimensions-title workbench-dimensions-desc">
-                <title id="workbench-dimensions-title">Syntax and runtime of one line</title>
-                <desc id="workbench-dimensions-desc">The line workbench[tool]{parse; report} as syntax, then the four packages that run a line: seed, runtime, language server, and command line.</desc>
-                <text x="8" y="22" font-size="12">syntax</text>
-                <text x="8" y="52" font-size="13">workbench<tspan class="dim-open">[</tspan>tool<tspan class="dim-close">]</tspan><tspan class="dim-open">{</tspan>parse; report<tspan class="dim-close">}</tspan></text>
-                <text x="8" y="78" font-size="11">what is written</text>
-                <text x="8" y="112" font-size="12">runtime</text>
-                <g>
-                    <rect class="dim-box" x="8" y="124" width="166" height="44" rx="6"/>
-                    <text x="16" y="151" font-size="13">spw-seed</text>
-                </g>
-                <g>
-                    <rect class="dim-box" x="186" y="124" width="166" height="44" rx="6"/>
-                    <text x="194" y="151" font-size="13">spw-runtime</text>
-                </g>
-                <g>
-                    <rect class="dim-box" x="8" y="180" width="166" height="44" rx="6"/>
-                    <text x="16" y="207" font-size="13">spw-lsp</text>
-                </g>
-                <g>
-                    <rect class="dim-box" x="186" y="180" width="166" height="44" rx="6"/>
-                    <text x="194" y="207" font-size="13">spw-cli</text>
-                </g>
-            </svg>
+        <figure class="spw-plate-figure">
+            <p class="spw-plate-line"><b>syntax</b> what is written</p>
+            <p class="spw-line-ink">workbench<span class="dim-open">[</span>tool<span class="dim-close">]</span><span class="dim-open">{</span>parse; report<span class="dim-close">}</span></p>
+            <p class="spw-plate-line"><b>runtime</b></p>
+            <ul class="spw-plates" aria-label="The four packages that run a line: seed, runtime, language server, and command line">
+                <li class="spw-plate spw-plate--ground">
+                    <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                        <path class="plate-face" d="M60 18C80 40 93 62 93 78A33 33 0 0 1 27 78C27 62 40 40 60 18Z"/>
+                        <path class="plate-hair plate-dark" d="M60 22.8C78 42.6 89.7 62.4 89.7 76.8A29.7 29.7 0 0 1 30.3 76.8C30.3 62.4 42 42.6 60 22.8ZM60 27.6C76 45.2 86.4 62.8 86.4 75.6A26.4 26.4 0 0 1 33.6 75.6C33.6 62.8 44 45.2 60 27.6ZM60 32.4C74 47.8 83.1 63.2 83.1 74.4A23.1 23.1 0 0 1 36.9 74.4C36.9 63.2 46 47.8 60 32.4ZM60 37.2C72 50.4 79.8 63.6 79.8 73.2A19.8 19.8 0 0 1 40.2 73.2C40.2 63.6 48 50.4 60 37.2ZM60 42C70 53 76.5 64 76.5 72A16.5 16.5 0 0 1 43.5 72C43.5 64 50 53 60 42Z"/>
+                        <path class="plate-deep" d="M60 47.8C67.6 56.1 72.5 64.5 72.5 70.6A12.5 12.5 0 0 1 47.5 70.6C47.5 64.5 52.4 56.1 60 47.8Z"/>
+                        <path class="plate-line" d="M60 88V66C60 58 66 56 68 50M60 72C55 68 53 64 53 59"/>
+                    </svg>
+                    <b>spw-seed</b>
+                </li>
+                <li class="spw-plate spw-plate--value">
+                    <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="plate-face" cx="60" cy="60" r="51"/>
+                        <path d="M99.6 79.1A44 44 0 0 1 87.3 94.5M87.4 94.4A44 44 0 0 1 79.7 99.4M50.2 102.9A44 44 0 0 1 43.6 100.8M32.6 94.4A44 44 0 0 1 20.3 78.9M16 60A44 44 0 0 1 18.2 46.4M20.4 40.9A44 44 0 0 1 23.8 34.9M50.2 17.1A44 44 0 0 1 59.3 16M69.8 17.1A44 44 0 0 1 82.6 22.2M99.6 40.9A44 44 0 0 1 104 60.2M96.3 67.1A37 37 0 0 1 89.5 82.3M86.7 85.6A37 37 0 0 1 80.8 90.6M47.8 94.9A37 37 0 0 1 42.5 92.6M30.9 82.8A37 37 0 0 1 23.8 67.8M27.1 43A37 37 0 0 1 34 33.7M41.6 27.9A37 37 0 0 1 46.8 25.4M81.5 29.9A37 37 0 0 1 87.3 35M94.4 46.3A37 37 0 0 1 96.9 57.6M87.8 71.2A30 30 0 0 1 84.9 76.8M53.8 89.3A30 30 0 0 1 49.2 88M36.4 78.5A30 30 0 0 1 30.7 66.2M37.7 39.9A30 30 0 0 1 45 34M55.8 30.3A30 30 0 0 1 60.5 30M88.5 50.7A30 30 0 0 1 89.8 56.9M62.2 82.9A23 23 0 0 1 58.6 83M43.5 76A23 23 0 0 1 38.1 67.2M48.1 40.3A23 23 0 0 1 54.7 37.6M67.9 38.4A23 23 0 0 1 71.2 39.9" fill="none" stroke="var(--plate-ink)" stroke-width="4.4" stroke-linecap="round"/>
+                        <path class="plate-hair plate-dark" d="M107.5 60A47.5 47.5 0 0 1 12.5 60M12.5 60A47.5 47.5 0 0 1 107.5 60M100.5 60A40.5 40.5 0 0 1 19.5 60M19.5 60A40.5 40.5 0 0 1 100.5 60M93.5 60A33.5 33.5 0 0 1 26.5 60M26.5 60A33.5 33.5 0 0 1 93.5 60M86.5 60A26.5 26.5 0 0 1 33.5 60M33.5 60A26.5 26.5 0 0 1 86.5 60M79 60A19 19 0 0 1 41 60M41 60A19 19 0 0 1 79 60"/>
+                        <circle class="plate-deep" cx="60" cy="60" r="12"/>
+                        <circle class="plate-bead" cx="60" cy="60" r="4"/>
+                        <path class="plate-edge" d="M60 9V41"/>
+                    </svg>
+                    <b>spw-runtime</b>
+                </li>
+                <li class="spw-plate spw-plate--subject">
+                    <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                        <path class="plate-hair" d="M26.6 49A14 14 0 0 1 26.6 71M31.3 43A21.6 21.6 0 0 1 31.3 77M36 37A29.2 29.2 0 0 1 36 83M40.7 31A36.8 36.8 0 0 1 40.7 89M45.3 25A44.4 44.4 0 0 1 45.3 95M50 19A52 52 0 0 1 50 101M54.7 13A59.6 59.6 0 0 1 54.7 107"/>
+                        <path class="plate-hair" d="M93.4 71A14 14 0 0 1 93.4 49M88.7 77A21.6 21.6 0 0 1 88.7 43M84 83A29.2 29.2 0 0 1 84 37M79.3 89A36.8 36.8 0 0 1 79.3 31M74.7 95A44.4 44.4 0 0 1 74.7 25M70 101A52 52 0 0 1 70 19M65.3 107A59.6 59.6 0 0 1 65.3 13" style="--plate-pen:var(--plate-bead)"/>
+                        <circle class="plate-face" cx="18" cy="60" r="9"/>
+                        <circle class="plate-bead" cx="102" cy="60" r="9"/>
+                    </svg>
+                    <b>spw-lsp</b>
+                </li>
+                <li class="spw-plate spw-plate--projection">
+                    <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                        <path class="plate-deep" d="M12 18H108V102H12Z"/>
+                        <path class="plate-line" d="M12 32H108M12 18H108V102H12Z"/>
+                        <g class="plate-bead"><circle cx="20" cy="25" r="2.4"/><circle cx="28" cy="25" r="2.4"/><circle cx="36" cy="25" r="2.4"/></g>
+                        <path d="M22 44L36 56L22 68" fill="none" stroke="var(--plate-hair)" stroke-width="6" stroke-linejoin="miter"/><path d="M46 62h20v6h-20z" fill="var(--plate-bead)"/>
+                        <path class="plate-hair" d="M22 80H78M22 87H94M22 94H58"/>
+                    </svg>
+                    <b>spw-cli</b>
+                </li>
+            </ul>
             <figcaption>Syntax is the line. Runtime is the four packages that read it. The ink and the brace color follow the settings on this site.</figcaption>
         </figure>
         <nav class="spw-card-doors" aria-label="factshift.center and spw.quest">

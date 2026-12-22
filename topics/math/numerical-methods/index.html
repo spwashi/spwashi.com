@@ -17,10 +17,10 @@
     page_modes="reading inspect compare build"
     wonder="approximation iteration consequence"
     route_family="editorial math field-guide"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/vector-calculus/|/topics/software/algorithms/|/topics/math/statistical-analysis/|/play/rpg-wednesday/world/"
     stylesheet_mode="scoped"
-    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.1"
+    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.3"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +28,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="approximation iteration consequence" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_numerical_methods" data-spw-page-role="numerical-methods-register" data-spw-related-routes="/topics/math/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/vector-calculus/|/topics/software/algorithms/|/topics/math/statistical-analysis/|/play/rpg-wednesday/world/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="approximation iteration consequence" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_numerical_methods" data-spw-page-role="numerical-methods-register" data-spw-related-routes="/topics/math/|/topics/math/calculus/|/topics/math/differential-equations/|/topics/math/vector-calculus/|/topics/software/algorithms/|/topics/math/statistical-analysis/|/play/rpg-wednesday/world/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <a class="spw-section-handle"
@@ -142,12 +142,27 @@
                             <input data-control="initial-y" type="range" min="0.1" max="4.8" step="0.1" value="0.5">
                         </label>
                     </div>
-                    <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
-                        <svg viewBox="0 0 720 380" role="img" aria-labelledby="stepping-lab-title stepping-lab-desc">
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--potential" data-spw-svg-persona="learner teacher engineer rendering-model">
+                        <svg class="spw-plate-art" viewBox="0 0 360 240" role="img" aria-labelledby="stepping-lab-title stepping-lab-desc">
                             <title id="stepping-lab-title">Interactive numerical stepping visualizer</title>
                             <desc id="stepping-lab-desc">A graph comparing exact logistic growth with Euler's approximation, showing step points and convergence or divergence behavior.</desc>
+                            <clipPath id="step-window"><path d="M58 14H346V212H58Z"/></clipPath>
+                            <path class="plate-line" d="M52 64H346" opacity=".7"/>
+                            <g clip-path="url(#step-window)"><path class="plate-hair" d="M58 193.5V193.5M62 192.1V192.2M66 190.6V190.8M70 189.1V189.5M74 187.4V188.1M78 185.6V186.8M82 183.8V185.4M86 181.8V183.6M90 179.8V181.8M94 177.6V180M98 175.4V178.1M102 173V176.3M106 170.6V174.5M110 168.1V172.2M114 165.5V169.8M118 162.8V167.5M122 160V165.2M126 157.1V162.8M130 154.2V160.5M134 151.3V157.7M138 148.3V154.9M142 145.2V152.1M146 142.2V149.3M150 139.1V146.5M154 136V143.7M158 132.9V140.6M162 129.9V137.6M166 126.8V134.5M170 123.8V131.4M174 120.9V128.4M178 118V125.3M182 115.2V122.3M186 112.4V119.3M190 109.8V116.3M194 107.2V113.3M198 104.7V110.4M202 102.2V107.4M206 99.9V104.8M210 97.7V102.3M214 95.6V99.7M218 93.6V97.1M222 91.7V94.6M226 89.8V92M230 88.1V90.1M234 86.5V88.2M238 84.9V86.4M242 83.5V84.5M246 82.1V82.6M250 80.8V80.7M254 79.6V79.4M258 78.5V78.2M262 77.4V77M266 76.5V75.7M270 75.5V74.5M274 74.7V73.3M278 73.9V72.6M282 73.1V71.8M286 72.5V71.1M290 71.8V70.4M294 71.2V69.7M298 70.7V68.9M302 70.2V68.5M306 69.7V68.1M310 69.2V67.7M314 68.8V67.3M318 68.5V66.9M322 68.1V66.5M326 67.8V66.3M330 67.5V66.1M334 67.2V65.9M338 67V65.7M342 66.7V65.5M346 66.5V65.3"/><path class="plate-edge" d="M58 193.5L64 191.4L70 189.1L76 186.5L82 183.8L88 180.8L94 177.6L100 174.2L106 170.6L112 166.8L118 162.8L124 158.6L130 154.2L136 149.8L142 145.2L148 140.6L154 136L160 131.4L166 126.8L172 122.4L178 118L184 113.8L190 109.8L196 105.9L202 102.2L208 98.8L214 95.6L220 92.6L226 89.8L232 87.3L238 84.9L244 82.8L250 80.8L256 79L262 77.4L268 76L274 74.7L280 73.5L286 72.5L292 71.5L298 70.7L304 69.9L310 69.2L316 68.6L322 68.1L328 67.6L334 67.2L340 66.9L346 66.5" style="--plate-weight:3.4px"/><path d="M58 193.5L82 185.4L106 174.5L130 160.5L154 143.7L178 125.3L202 107.4L226 92L250 80.7L274 73.3L298 68.9L322 66.5L346 65.3" fill="none" stroke="var(--plate-bead)" stroke-width="2.6" stroke-dasharray="7 5"/><circle class="plate-bead" cx="58" cy="193.5" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="82" cy="185.4" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="106" cy="174.5" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="130" cy="160.5" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="154" cy="143.7" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="178" cy="125.3" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="202" cy="107.4" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="226" cy="92" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="250" cy="80.7" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="274" cy="73.3" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="298" cy="68.9" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="322" cy="66.5" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/><circle class="plate-bead" cx="346" cy="65.3" r="4" stroke="var(--plate-deep)" stroke-width="1.4"/></g>
+                            <path class="plate-line" d="M58 14V212H346"/>
+                            <text class="plate-word" x="48" y="68.6" text-anchor="end">K = 4</text>
+                            <text class="plate-word" x="340" y="230" text-anchor="end">t</text>
+                            <text class="plate-word" x="48" y="24" text-anchor="end">y</text>
                         </svg>
-                        <figcaption data-spw-textual-role="note">If the controls are unavailable, read the default state with h = 0.5. The dashed yellow path steps alongside the solid green curve, converging smoothly on the carrying capacity K = 4.0.</figcaption>
+                        <figcaption data-spw-textual-role="note">
+                            <ul class="spw-plate-keys" data-role="readout">
+                                <li class="plate-hair">Exact: y(6)&nbsp;=&nbsp;<b data-output="exact-end">3.932</b></li>
+                                <li class="plate-bead">Euler: y(6)&nbsp;=&nbsp;<b data-output="euler-end">3.965</b></li>
+                                <li>Error: <b data-output="final-error">0.0332</b></li>
+                                <li>dy/dt = y(1 − y/4)</li>
+                            </ul>
+                            If the controls are unavailable, read the default state with h = 0.5. The dashed yellow path steps alongside the solid green curve, converging smoothly on the carrying capacity K = 4.0.
+                        </figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status">Change the step size to test stability limits.</p>
                     <div class="topic-reference-grid">

@@ -11,7 +11,7 @@
 <body
     data-spw-surface="website"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console themes inspectability promptability svg-surfaces"
+    data-spw-features="operators navigator console themes inspectability promptability svg-surfaces figure-plates"
     data-spw-route-family="design experiments systems"
     data-spw-context="analysis"
     data-spw-wonder="projection resonance locality tunability branding screenshots"
@@ -210,50 +210,54 @@
                 </p>
 
                 <div class="design-specimen-grid design-specimen-grid--wide">
-                    <figure class="spw-svg-figure design-svg-stage" data-spw-svg-host="diagram-posture" data-spw-svg-kind="addressable-diagram" data-spw-svg-scale="wide" data-spw-svg-motion="static" data-spw-svg-companion="rail" data-spw-svg-pointer="field" data-spw-svg-persona="designer builder reviewer rendering-model" data-spw-image-model="diagram showing how authored SVG nodes respond to brand color, stroke, spacing, motion, and pointer-field tuning" aria-labelledby="diagram-figure-title">
-                        <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 960 520" role="img" aria-labelledby="diagram-figure-title diagram-figure-desc">
+                    <figure class="spw-svg-figure design-svg-stage" data-spw-svg-host="diagram-posture" data-spw-svg-kind="addressable-diagram" data-spw-svg-motion="static" data-spw-svg-companion="rail" data-spw-svg-pointer="field" data-spw-svg-persona="designer builder reviewer rendering-model" data-spw-image-model="diagram showing how authored SVG nodes respond to brand color, stroke, spacing, motion, and pointer-field tuning" aria-labelledby="diagram-figure-title">
+                        <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 360 300" role="img" aria-labelledby="diagram-figure-title diagram-figure-desc">
                             <title id="diagram-figure-title">Diagram posture specimen</title>
-                            <desc id="diagram-figure-desc">A staged diagram showing authored seed, contour grammar, stroke grammar, field resonance, and route carryover.</desc>
-
-                            <rect class="spw-svg-frame design-svg-frame-rect" x="18" y="18" width="924" height="484"></rect>
-                            <rect class="spw-svg-frame design-svg-frame-rect" x="52" y="72" width="856" height="382"></rect>
-
-                            <path class="spw-svg-flow spw-svg-flow--animated" d="M154 162 C238 126 304 124 388 162 S530 228 614 196 748 134 830 164"></path>
-                            <path class="spw-svg-flow spw-svg-flow--animated" d="M154 338 C236 370 318 368 402 330 S550 246 632 280 748 370 830 340"></path>
-                            <path class="spw-svg-flow" d="M230 252 H730"></path>
-
-                            <g class="op-node--frame" id="diagram-authored-seed">
-                                <rect class="spw-svg-node spw-svg-node--frame design-svg-node-rect" x="94" y="128" width="152" height="70"></rect>
-                                <text class="spw-svg-label" x="118" y="169">#&gt;authored_seed</text>
-                                <text class="spw-svg-note" x="118" y="190">base surface intent</text>
+                            <desc id="diagram-figure-desc">One thread runs through a seed, a nest of frames, a set of lines from thin to thick, and rings spreading from a point, then leaves the frame carrying the seed with it.</desc>
+                            <rect class="plate-line design-svg-frame-rect" x="10" y="10" width="340" height="280"/>
+                            <!-- one thread, seed to carryover; dash, gap and motion are read here -->
+                            <path class="spw-svg-flow spw-svg-flow--animated" d="M64 68H292C346 68 346 148 292 148H64C18 148 18 214 64 214H360"/>
+                            <g id="diagram-authored-seed">
+                                <path class="plate-face" d="M64 34C94 50 94 86 64 102Z"/>
+                                <path class="plate-shade" d="M64 34C34 50 34 86 64 102Z"/>
+                                <path class="plate-hair" d="M64 48Q67.1 47 69.3 39M64 48Q60.9 47 58.7 39M64 57.2Q71.4 56.2 76.8 48.2M64 57.2Q56.6 56.2 51.2 48.2M64 66.4Q74.2 65.4 81.5 57.4M64 66.4Q53.8 65.4 46.5 57.4M64 75.6Q75.2 74.6 83.3 66.6M64 75.6Q52.8 74.6 44.7 66.6M64 84.8Q74.7 83.8 82.3 75.8M64 84.8Q53.3 83.8 45.7 75.8M64 94Q72.4 93 78.5 85M64 94Q55.6 93 49.5 85"/>
+                                <text class="spw-svg-label plate-word" x="64" y="126" text-anchor="middle">seed</text>
                             </g>
-
-                            <g class="op-node--probe" id="diagram-contour-profile">
-                                <rect class="spw-svg-node spw-svg-node--probe design-svg-node-rect" x="314" y="124" width="182" height="78"></rect>
-                                <text class="spw-svg-label" x="338" y="168">? contour_profile</text>
-                                <text class="spw-svg-note" x="338" y="191">tight | balanced | soft</text>
+                            <!-- corners follow the contour setting, doubled so a small change shows -->
+                            <g id="diagram-contour-profile">
+                                <rect class="plate-face design-svg-frame-rect" x="138" y="32" width="84" height="72"/>
+                                <rect class="plate-shade design-svg-node-rect" x="151" y="44" width="58" height="48"/>
+                                <rect class="plate-face design-svg-node-rect" x="164" y="56" width="32" height="24"/>
+                                <text class="spw-svg-label plate-word" x="180" y="126" text-anchor="middle">contour</text>
                             </g>
-
-                            <g class="op-node--binding" id="diagram-stroke-profile">
-                                <rect class="spw-svg-node spw-svg-node--binding design-svg-node-rect" x="560" y="120" width="176" height="84"></rect>
-                                <text class="spw-svg-label" x="584" y="166">= stroke_profile</text>
-                                <text class="spw-svg-note" x="584" y="190">hairline | structural | bold</text>
+                            <!-- hairline to bold; the stroke setting scales all five -->
+                            <g id="diagram-stroke-profile">
+                                <path class="plate-edge" d="M254 37H318" style="--plate-weight:0.7px"/>
+                                <path class="plate-edge" d="M254 47H318" style="--plate-weight:1.5px"/>
+                                <path class="plate-edge" d="M254 59H318" style="--plate-weight:3px"/>
+                                <path class="plate-edge" d="M254 74H318" style="--plate-weight:5.5px"/>
+                                <path class="plate-edge" d="M254 94H318" style="--plate-weight:9px"/>
+                                <text class="spw-svg-label plate-word" x="286" y="126" text-anchor="middle">stroke</text>
                             </g>
-
-                            <g class="op-node--surface" id="diagram-field-resonance">
-                                <rect class="spw-svg-node spw-svg-node--surface design-svg-node-rect" x="212" y="286" width="198" height="84"></rect>
-                                <text class="spw-svg-label" x="236" y="332">&gt; field_resonance</text>
-                                <text class="spw-svg-note" x="236" y="356">local | field | choral</text>
+                            <!-- the outer rings answer the field setting: local, field, choral -->
+                            <g id="diagram-field-resonance">
+                                <circle class="plate-face" cx="104" cy="214" r="13"/>
+                                <circle class="plate-bead" cx="104" cy="214" r="4.5"/>
+                                <circle class="plate-line" cx="104" cy="214" r="22"/>
+                                <circle class="plate-line design-svg-reach" cx="104" cy="214" r="31"/>
+                                <circle class="plate-line design-svg-reach" cx="104" cy="214" r="40"/>
+                                <circle class="plate-line design-svg-reach" cx="104" cy="214" r="49"/>
+                                <text class="spw-svg-label plate-word" x="104" y="282" text-anchor="middle">resonance</text>
                             </g>
-
-                            <g class="op-node--stream" id="diagram-route-carryover">
-                                <rect class="spw-svg-node spw-svg-node--stream design-svg-node-rect" x="542" y="286" width="224" height="84"></rect>
-                                <text class="spw-svg-label" x="566" y="332">* route_carryover</text>
-                                <text class="spw-svg-note" x="566" y="356">wonder memory persists</text>
+                            <!-- the same seed, still itself on the way out -->
+                            <g id="diagram-route-carryover">
+                                <path class="plate-face" d="M214 182.7C241.6 197.4 241.6 230.6 214 245.3Z"/>
+                                <path class="plate-shade" d="M214 182.7C186.4 197.4 186.4 230.6 214 245.3Z"/>
+                                <path class="plate-hair" d="M214 195.6Q216.8 194.7 218.9 187.3M214 195.6Q211.2 194.7 209.1 187.3M214 206.2Q221.6 205.3 227.1 197.9M214 206.2Q206.4 205.3 200.9 197.9M214 216.8Q224 215.8 231.2 208.5M214 216.8Q204 215.8 196.8 208.5M214 227.3Q224.1 226.4 231.3 219.1M214 227.3Q203.9 226.4 196.7 219.1M214 237.9Q221.8 237 227.4 229.6M214 237.9Q206.2 237 200.6 229.6"/>
+                                <g opacity=".8"><path class="plate-face" d="M268 190.9C288.4 201.8 288.4 226.2 268 237.1Z"/><path class="plate-shade" d="M268 190.9C247.6 201.8 247.6 226.2 268 237.1Z"/><path class="plate-hair" d="M268 200.4Q270.1 199.7 271.6 194.3M268 200.4Q265.9 199.7 264.4 194.3M268 210.8Q274.4 210.1 279 204.7M268 210.8Q261.6 210.1 257 204.7M268 221.3Q275.6 220.6 281.1 215.1M268 221.3Q260.4 220.6 254.9 215.1M268 231.7Q273.7 231 277.9 225.6M268 231.7Q262.3 231 258.1 225.6"/></g>
+                                <g opacity=".6"><path class="plate-face" d="M312 197.7C326.4 205.4 326.4 222.6 312 230.3Z"/><path class="plate-shade" d="M312 197.7C297.6 205.4 297.6 222.6 312 230.3Z"/></g>
+                                <text class="spw-svg-label plate-word" x="258" y="282" text-anchor="middle">carryover</text>
                             </g>
-
-                            <text class="spw-svg-note" x="76" y="56">diagram host responds to contour, stroke, and field settings from the same root state as the rest of the site</text>
-                            <text class="spw-svg-note" x="724" y="480">follow the tuned state into nearby routes</text>
                         </svg>
                         <aside class="spw-svg-rail" aria-label="Diagram handoff register">
                             <a class="spw-chip" data-spw-handle="true" data-spw-operator="frame" href="#diagram-authored-seed" data-spw-action="address">#&gt;authored_seed</a>
@@ -265,8 +269,15 @@
                             <button class="spw-chip" data-spw-handle="true" type="button" data-spw-svg-action="copy-source" data-spw-operator="potential">~copy_svg_source</button>
                         </aside>
 
-                        <figcaption>
-                            <p>The outer frame responds most clearly to contour profile. The paths and node seams respond most clearly to stroke profile. The felt carryover into neighboring links depends on field resonance plus wonder memory. The named nodes make the host easier to discuss, revise, and hand off.</p>
+                        <figcaption data-spw-svg-persona="designer builder reviewer rendering-model">
+                            <ul class="spw-plate-keys">
+                                <li><b>seed</b> base surface intent</li>
+                                <li><b>contour</b> tight | balanced | soft</li>
+                                <li><b>stroke</b> hairline | structural | bold</li>
+                                <li><b>resonance</b> local | field | choral</li>
+                                <li><b>carryover</b> wonder memory persists: follow the tuned state into nearby routes</li>
+                            </ul>
+                            <p>This diagram host responds to contour, stroke, and field settings from the same root state as the rest of the site. The outer frame responds most clearly to contour profile. The paths and node seams respond most clearly to stroke profile. The felt carryover into neighboring links depends on field resonance plus wonder memory. The named nodes make the host easier to discuss, revise, and hand off.</p>
                         </figcaption>
                     </figure>
 
@@ -495,41 +506,53 @@ applySvgQueryTunability(document);</code></pre>
                     A reviewer should not have to squint at this specimen for long. The regions are labeled, the color roles are named, one material note is visible, and the host attributes say what the card is trying to do.
                 </p>
 
-                <figure class="spw-svg-figure design-svg-stage" data-spw-svg-host="brand-screenshot-card" data-spw-svg-kind="branded-screenshot-card" data-spw-svg-scale="wide" data-spw-svg-pointer="tilt" data-spw-svg-companion="rail" data-spw-svg-persona="reviewer capture-model rendering-model" data-spw-svg-semantic="project-motif material-process-factoid" data-spw-svg-responsive="project" data-spw-svg-interactive="note" data-spw-image-model="screenshot-ready SVG card with brand accent, offer/action region, trust notes, interpretation labels, and one visible material-process note. Unique local/regional value for project documentation and regional motif capture." aria-labelledby="brand-screenshot-title">
-                    <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 920 420" role="img" aria-labelledby="brand-screenshot-title brand-screenshot-desc">
+                <figure class="spw-svg-figure design-svg-stage" data-spw-svg-host="brand-screenshot-card" data-spw-svg-kind="branded-screenshot-card" data-spw-svg-pointer="tilt" data-spw-svg-companion="rail" data-spw-svg-persona="reviewer capture-model rendering-model" data-spw-svg-semantic="project-motif material-process-factoid" data-spw-svg-responsive="project" data-spw-svg-interactive="note" data-spw-image-model="screenshot-ready SVG card with brand accent, offer/action region, trust notes, interpretation labels, and one visible material-process note. Unique local/regional value for project documentation and regional motif capture." aria-labelledby="brand-screenshot-title">
+                    <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 360 350" role="img" aria-labelledby="brand-screenshot-title brand-screenshot-desc">
                         <title id="brand-screenshot-title">Brand screenshot interpretation specimen</title>
-                        <desc id="brand-screenshot-desc">A reusable SVG card with brand accent rail, offer block, trust notes, action target, and semantic labels for image interpretation.</desc>
-
-                        <rect class="spw-svg-frame" x="22" y="22" width="876" height="376"></rect>
-
-                        <g class="op-node--frame" id="brand-screenshot-field" data-spw-svg-plane="ground">
-                            <rect class="spw-svg-node spw-svg-node--frame" x="62" y="62" width="156" height="296" rx="18"></rect>
-                            <text class="spw-svg-label" x="92" y="132">brand field</text>
-                            <text class="spw-svg-note" x="92" y="162">accent + surface</text>
-                            <circle class="spw-svg-node spw-svg-node--surface" cx="140" cy="238" r="42"></circle>
-                            <text class="spw-svg-note" x="94" y="316">screenshot source</text>
+                        <desc id="brand-screenshot-desc">A card in four layers, stitched down its left edge: a brand band, a felt offer panel with three pressed dimples, three ticket stubs for deadline, venue and terms, and one raised button.</desc>
+                        <!-- the seam: it starts at the brand and ends at the button -->
+                        <path class="spw-svg-flow spw-svg-flow--animated" d="M14 46C5 46 6 58 6 74V304C6 321 20 321 96 321"/>
+                        <g id="brand-screenshot-field" data-spw-svg-plane="ground">
+                            <rect class="plate-shade" x="14" y="14" width="332" height="64" rx="3"/>
+                            <circle class="plate-face" cx="46" cy="46" r="21"/>
+                            <circle class="plate-line" cx="46" cy="46" r="15"/>
+                            <circle class="plate-line" cx="46" cy="46" r="9"/>
+                            <circle class="plate-bead" cx="46" cy="46" r="3.6"/>
+                            <text class="spw-svg-label plate-word" x="80" y="41">brand field</text>
+                            <text class="spw-svg-note" x="80" y="61">accent + surface</text>
+                            <text class="spw-svg-note" x="334" y="41" text-anchor="end">screenshot source</text>
                         </g>
-
-                        <g class="op-node--object" id="brand-screenshot-offer" data-spw-svg-plane="figure">
-                            <rect class="spw-svg-node spw-svg-node--object" x="272" y="82" width="284" height="118" rx="16"></rect>
-                            <text class="spw-svg-label" x="304" y="132">semantic offer</text>
-                            <text class="spw-svg-note" x="304" y="164">event | deal | service</text>
-                            <text class="spw-svg-note" x="304" y="184">material note: fiber + pressure</text>
+                        <g id="brand-screenshot-offer" data-spw-svg-plane="figure">
+                            <rect class="plate-face" x="14" y="88" width="332" height="122" rx="3"/>
+                            <text class="spw-svg-label plate-word" x="28" y="112">semantic offer</text>
+                            <text class="spw-svg-note" x="28" y="131">event | deal | service</text>
+                            <!-- felt: loose fibres, and three places where a thumb pressed them flat -->
+                            <path class="plate-hair" d="M232.1 170q20.3 -4.7 37.1 -5.7M217.3 169.4q23.7 -1.4 41.6 2.9M127.9 156.4q10.3 6.4 25.4 8M96.8 167.5q21.2 -4.3 41.6 -7.8M239 183.7q12 -5.3 23.2 -9.7M25.4 163.9q20.4 -5.4 34.9 -4.9M122.5 165.8q16.5 -3.2 31.5 -4.8M206.1 170.3q16.9 -1.1 31.1 .5M303.3 160.2q12.7 1.7 24.1 4.6M114.7 162.1q21.9 -4.5 38.5 -3.8M46.9 182.2q10.8 -2.9 26.5 -10.6M59.7 163.6q13.7 -2.1 21.5 1.8M278.9 172.2q21.4 5.2 39.1 14.1M101.1 151.6q6.2 1.2 19.5 -4.5M201 153.6q16.3 2 30 6.6M292.4 153.1q11.9 -3 18.1 -.2M66.1 180.9q16.2 2.7 35.6 2.1M26.1 148.8q11.3 2.6 19.9 7.9M121.2 167.3q14.6 1.2 26.1 5.6M134.7 159.4q25 -7.1 43 -7.4M210 174.4q11.8 3.2 21.6 8.5M48.7 164.9q22.1 -2.1 38 2M214.5 165.9q17.4 -.9 31.1 1.7M125.9 179.9q12 -5.6 23.5 -10.7M211.5 170.7q19.9 -9.4 35.3 -14.2M286.8 176.5q17.9 6.8 42.4 7M27.7 157.5q6.8 -.9 19.3 -7.7M55.2 154q11.7 2.2 24 3.8M137.2 167.8q13.2 -6.8 22.1 -9.2M52.5 155.1q8.2 4 22.3 2.1M94.8 170.2q18.7 -2.7 30.5 1.5M40.2 164.6q5.5 2 17.9 -3M132.9 157.1q22.4 -6.9 40.8 -10M135 166q17.9 -1.6 32.8 -.2M210.8 166.3q22.5 1.8 40.1 8.4M276.9 168.5q22.9 2.5 41.9 9.1M289.9 174q18.4 2 36.2 4.4M142.1 177.5q18.7 2.8 40.6 2.3M226.1 164.8q12 -1.7 22.8 -2.2M224.1 183.2q15.2 -7.4 24.5 -8.8M228.1 182.9q14.4 -6.5 22.5 -6.8M225.4 160.8q12.7 -2.4 32.3 -11.6M113.2 166.9q15.4 5.8 29.6 12.8M45 149.3q12.4 .6 23.7 2.4M221.8 158.3q19.1 2.4 33.9 9.1M38.5 180.2q19.2 .5 39.4 0M272.4 171.7q22.9 1.7 40.7 8.4M309 185.3q7.5 -2.2 18.4 -7.8M304.2 173.5q9.4 7.1 23.1 10.1M24.3 164.4q9.6 1.8 21.6 1.2M35.3 171q21.1 -2.2 39 -1.1M202.4 179.2q11 -4.5 18.8 -5.7M211.2 163.1q14 .6 28 1.1M50.9 156.3q11.6 -3.9 25.3 -10.1M213.7 168.1q12.1 -6.4 20.5 -9.2M239.6 151.3q17.3 7.5 37.1 12.4M273.7 172.1q22.5 -2.3 40.5 -.1M93.9 176.4q17.6 -.8 40 -6.4M66.7 148.4q20.4 .5 39 2.7M277.6 175.2q11.7 2.8 22.5 6.5M230.5 177.5q12.9 -3 24.2 -4.5M194.6 166.5q13.9 4.4 32.6 4M281.9 172.2q12.7 -.6 26.9 -2.7M50.7 160.2q13.1 -5.1 28 -11.9M39.3 171.9q12.1 1.5 29.8 -2.6M189.2 170.7q17.5 1.3 29.8 7.8M218.3 151q21.2 -.7 36.9 4.1M183.1 186q18.3 -.9 43.1 -8.2M38.2 152.9q21.2 5 39.3 13M302 167.1q17 -7.7 33.8 -15.3M205.7 171q10.9 .1 18.9 3.1M105.6 168q16 5.5 30.3 12.6M37.8 157.9q13.1 2.8 28.8 3M100.8 153.2q15.5 -2.7 29 -3.4M282.7 181.8q23.2 -4 39.6 -1.3M216.1 161.6q8.1 2.6 19.2 2.2M23.3 181.7q12.5 -5.3 22.8 -8.3M111.6 168.1q11.2 -.2 17.9 4.2M297.5 171.2q6.9 6.2 18.3 7.9M25.3 182.7q12.8 -.4 25.2 -.5M51.4 167.7q8.4 3.7 19.8 4.5M133.8 172.5q14.6 5.1 34 5.4M294.3 181q15.9 4.3 36.6 3.9M282 157q17.3 -2 35.8 -5.1M218.6 155.8q13.3 -5.7 21.8 -6.6M118.9 182.5q10.5 .5 21.3 .8M143.9 162.7q15.5 -6.1 31.9 -13.1M47.1 186q20.5 -10.3 37.9 -17.5M280.4 168.5q18.1 4.8 39.3 6.5M224.6 169.4q6.7 -1.7 19.1 -9.2M32.8 170.5q10.2 -3 22.4 -8M209.7 161.5q19.6 -5.9 35.7 -8.3M223.6 181.9q12.4 -3.9 24.2 -7.2M134.4 170.5q18.8 -4 32.2 -2.7M232.8 185.8q23.9 -8 41.8 -10M225.3 165.6q18.2 5 40.9 5.5M227.5 175.3q13.4 -7.4 23.2 -11.1M177.6 149.2q17.6 4.4 42.1 2M124.5 178q10.4 -2.2 26.8 -10.4M105.6 163.9q10.5 1.1 27.7 -4.7M129.3 157.9q15.8 8.4 37.9 10.5M50.5 167.8q12.7 -6.2 23.1 -10M62.3 161q12 2.7 25 4.6M112.3 164.7q6.8 -.5 17.5 -4.9M198.5 180q16.5 -5.8 38.7 -17.4M41.7 170.7q18.1 2.4 35.2 5.9M304.7 153.6q9.9 -1.6 21.7 -5.1M116.6 160.4q10.1 -4.6 20.1 -9M47 177.3q21.2 -.2 36.3 5.8M224.2 155.5q13.2 0 29.5 -3M55.1 158.3q18 3.3 33.5 9M113.4 178.9q20.7 .4 36.7 5.5M133.8 177.1q12.5 1.4 31.7 -4M183.1 148.9q14.6 1 30.7 .4M58.5 170.4q12.5 -1.6 30.5 -8.9M131.3 181.4q10.5 1.7 27.5 -3.1M225.7 159.9q10 -5.4 17.2 -8.2M243.1 166.8q8.8 2.1 19.6 2.1M210.5 163.4q15.6 .2 26.3 5.4M79.3 151.7q8.8 -2 18.4 -4.8M213.5 171.5q16.7 1.6 39.9 -3.2M208.8 150.5q17.7 4.6 42 2.4M296.5 156.4q12.2 -1.9 18.8 1.7M204.5 156.3q13.6 1.3 27 2.8M280.9 154q15.5 -3.5 30.4 -6.4M51 172.1q14.5 -4 27.5 -6.5M212.7 183.7q18.3 -9 31.3 -12.8M47.9 166.7q20 -3.5 37.8 -4.7M30.8 153.7q22.3 -2.5 42.3 -2.8M109.8 168.1q18 4.1 36 8.3M211.9 172q13.9 -1.8 22.5 1.8M239.7 157.3q13.2 -3.7 21.5 -2.5M234.9 149.4q15.8 6.5 38.6 6M242.7 165.3q7 -.7 17.8 -5.2M150.5 181q13.9 4.7 34.3 3M145.8 152.1q7.6 6 18.8 8.2M213.7 154.2q8.3 6.2 20.4 8.7M25 177.9q16.7 -3.8 27.6 -1.9M206.7 171.1q16 -.7 26.5 4.2M241.2 148.8q9.5 .3 19.3 .4M125.5 173.6q12.4 -3.3 18.4 -.2M287.5 175.1q16.9 -.1 33.4 .4M219.4 180q20.7 -6 35.3 -5.7M226.4 169.1q19.9 2.6 34.8 10.2M35.1 169q18.8 .6 42.3 -3.5M238.6 159.4q11.7 3.6 29.9 .7M220.4 151.7q7.1 2.8 20.6 -.8M281.2 176.7q24.6 -2.5 42.5 1.7M317 163.1q7.6 1.8 19 -.1M217.1 164.5q12.2 1.3 27.1 0M142.6 172q10.5 2.7 26.3 .1M139.2 163.6q12.4 .1 20.3 4.7M53.9 181.3q16.9 -1.7 33.3 -2.9M290.9 161.3q12 6.2 30.4 6.1M130.3 161.3q15.6 -7 27.5 -10.3M101.7 185.7q14.6 -5.9 23.9 -6.5M196.1 174.7q19 6.6 39.1 12.1M208.1 157.8q19.2 .8 31.7 8.4M30.2 175.1q15.5 3.8 33.5 5M140.6 169.3q15.9 6.5 30.6 14.4M293.4 168.2q12.9 2.3 22.3 8.3M119.8 168.4q17.4 2.4 39.2 .4M285.1 164.5q22 -1 42 -.1M129 171.4q18 4.1 34.8 9.4M276.5 153.9q21.6 -1.6 40.3 -.2M96.4 156.8q13.5 5.9 30.2 8.7M213.1 169.1q15.6 -1.7 25.6 2.2M282.1 157.8q9.3 -1.6 20.6 -5.3M193.3 150.4q13.1 0 28.9 -2.8M137.5 157q11.2 -2.9 19.1 -2.4" opacity=".6"/>
+                            <circle class="plate-shade" cx="92" cy="166" r="13"/>,<path class="plate-hair" d="M83.2 166a8.8 7.1 0 0 0 17.7 0M87.1 166a4.9 4 0 0 0 9.9 0"/>
+                            <circle class="plate-shade" cx="182" cy="168" r="16"/>,<path class="plate-hair" d="M171.1 168a10.9 8.7 0 0 0 21.8 0M175.9 168a6.1 4.9 0 0 0 12.2 0"/>
+                            <circle class="plate-shade" cx="276" cy="165" r="12"/>,<path class="plate-hair" d="M267.8 165a8.2 6.5 0 0 0 16.3 0M271.4 165a4.6 3.6 0 0 0 9.1 0"/>
+                            <text class="spw-svg-note" x="28" y="201">material note: fiber + pressure</text>
                         </g>
-
-                        <g class="op-node--probe" id="brand-screenshot-trust" data-spw-svg-plane="annotation">
-                            <rect class="spw-svg-node spw-svg-node--probe" x="604" y="82" width="222" height="118" rx="16"></rect>
-                            <text class="spw-svg-label" x="634" y="132">trust cues</text>
-                            <text class="spw-svg-note" x="634" y="164">deadline, venue, terms</text>
+                        <path class="spw-svg-flow" d="M14 219H346"/>
+                        <g id="brand-screenshot-trust" data-spw-svg-plane="annotation">
+                            <text class="spw-svg-label plate-word" x="14" y="239">trust cues</text>
+                            <path class="plate-face" d="M14 246h104v19.5a5.5 5.5 0 0 0 0 11v19.5h-104v-19.5a5.5 5.5 0 0 0 0 -11z"/>
+                            <path class="plate-face" d="M128 246h104v19.5a5.5 5.5 0 0 0 0 11v19.5h-104v-19.5a5.5 5.5 0 0 0 0 -11z"/>
+                            <path class="plate-face" d="M242 246h104v19.5a5.5 5.5 0 0 0 0 11v19.5h-104v-19.5a5.5 5.5 0 0 0 0 -11z"/>
+                            <!-- a clock, a doorway, a ruled sheet -->
+                            <circle class="plate-line" cx="33" cy="271" r="9"/>
+                            <path class="plate-line" d="M33 265V271L37.5 273.6"/>
+                            <path class="plate-line" d="M139 281V269a9 9 0 0 1 18 0V281ZM144 281V271a4 4 0 0 1 8 0V281"/>
+                            <path class="plate-line" d="M253 261H267L272 266V281H253ZM257 268H266M257 272.5H268M257 277H265"/>
+                            <text class="spw-svg-note" x="47" y="275">deadline</text>
+                            <text class="spw-svg-note" x="166" y="275">venue</text>
+                            <text class="spw-svg-note" x="280" y="275">terms</text>
                         </g>
-
-                        <path class="spw-svg-flow spw-svg-flow--animated" d="M220 238 C318 184 386 194 472 238 S654 302 800 236"></path>
-                        <path class="spw-svg-flow" d="M414 240 H728"></path>
-
-                        <g class="op-node--action" id="brand-screenshot-cta" data-spw-svg-plane="liminal">
-                            <rect class="spw-svg-node spw-svg-node--action" x="512" y="268" width="224" height="62" rx="16"></rect>
-                            <text class="spw-svg-label" x="548" y="306">@ actualized_cta</text>
-                            <text class="spw-svg-note" x="754" y="326">visible next step</text>
+                        <g id="brand-screenshot-cta" data-spw-svg-plane="liminal">
+                            <rect class="plate-shade" x="96" y="307" width="250" height="36" rx="4"/>
+                            <rect class="plate-face" x="96" y="303" width="250" height="36" rx="4"/>
+                            <text class="spw-svg-label plate-word" x="221" y="318" text-anchor="middle">@ actualized_cta</text>
+                            <text class="spw-svg-note" x="221" y="333" text-anchor="middle">visible next step</text>
                         </g>
                     </svg>
                     <aside class="spw-svg-rail" aria-label="Screenshot interpretation register">
@@ -540,7 +563,7 @@ applySvgQueryTunability(document);</code></pre>
                         <button class="spw-chip" data-spw-handle="true" type="button" data-spw-svg-action="copy-url" data-spw-operator="potential">~copy_tuned_url</button>
                         <button class="spw-chip" data-spw-handle="true" type="button" data-spw-svg-action="copy-source" data-spw-operator="potential">~copy_svg_source</button>
                     </aside>
-                    <figcaption>
+                    <figcaption data-spw-svg-persona="reviewer capture-model rendering-model">
                         <p>Use this as a QA fixture: change query values, capture the same anchored SVG, and compare whether the brand, interpretation labels, and one stubborn material note survive the visual treatment.</p>
                     </figcaption>
                 </figure>

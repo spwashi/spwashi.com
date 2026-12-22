@@ -1015,11 +1015,14 @@ body[data-spw-surface="about"] {
   margin-block: 1rem 1.15rem;
 }
 
-[data-spw-surface="about"] #boonhonk-disposition-diagram .spw-svg-surface {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 44%),
-    color-mix(in srgb, var(--about-surface-strong) 92%, var(--about-accent-soft));
-}
+/* The mixer under the drawing sets each voice's loudness, 0 to 1. A thread is as heavy as
+   its voice is loud. The fallbacks are the mixer's own starting mix. */
+[data-spw-surface="about"] #boonhonk-disposition-diagram .voice-thread { --plate-weight: calc(0.3px + 1.5px * var(--loud)); }
+[data-spw-surface="about"] #boonhonk-disposition-diagram .voice-thread--boon { --loud: var(--boon, 0.55); }
+[data-spw-surface="about"] #boonhonk-disposition-diagram .voice-thread--bone { --loud: var(--bone, 0.25); }
+[data-spw-surface="about"] #boonhonk-disposition-diagram .voice-thread--bonk { --loud: var(--bonk, 0.07); }
+[data-spw-surface="about"] #boonhonk-disposition-diagram .voice-thread--honk { --loud: var(--honk, 0.12); }
+[data-spw-surface="about"] #boonhonk-disposition-diagram .voice-thread--bane { --loud: var(--bane, 0.08); }
 
 [data-spw-surface="about"] #boonhonk-disposition-diagram .spw-svg-rail {
   max-inline-size: 100%;
@@ -1027,30 +1030,6 @@ body[data-spw-surface="about"] {
 
 [data-spw-surface="about"] #boonhonk-disposition-diagram .spw-svg-rail .spec-pill {
   max-inline-size: 100%;
-}
-
-[data-spw-surface="about"] #boonhonk-disposition-diagram .boonhonk-node {
-  color: var(--about-ink);
-}
-
-[data-spw-surface="about"] #boonhonk-disposition-diagram .boonhonk-node--bone {
-  color: var(--bone-color);
-}
-
-[data-spw-surface="about"] #boonhonk-disposition-diagram .boonhonk-node--boon {
-  color: var(--boon-color);
-}
-
-[data-spw-surface="about"] #boonhonk-disposition-diagram .boonhonk-node--bane {
-  color: var(--bane-color);
-}
-
-[data-spw-surface="about"] #boonhonk-disposition-diagram .boonhonk-node--bonk {
-  color: var(--bonk-color);
-}
-
-[data-spw-surface="about"] #boonhonk-disposition-diagram .boonhonk-node--honk {
-  color: var(--honk-color);
 }
 
 @media (max-width: 45rem) {

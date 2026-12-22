@@ -291,11 +291,10 @@ export function applySvgTunability(target, options = {}) {
     });
   }
 
-  Object.entries(NUMERIC_TUNINGS).forEach(([key, property]) => {
-    writeStyleValue(host, property, options[key]);
-  });
-  Object.entries(CSS_TUNINGS).forEach(([key, property]) => {
-    writeStyleValue(host, property, options[key]);
+  // Everything was cleared above, so write only what was asked for: an absent accent or
+  // field would otherwise take back the one the palette just set.
+  Object.entries({ ...NUMERIC_TUNINGS, ...CSS_TUNINGS }).forEach(([key, property]) => {
+    if (options[key] != null && options[key] !== '') writeStyleValue(host, property, options[key]);
   });
   writeStyleValue(host, '--spw-svg-label-spacing', options.labelSpacing);
 
@@ -512,7 +511,9 @@ const copyText = async (text) => {
   }
 };
 
-const getNamedGroups = (host) => [...(host.querySelectorAll?.('svg g[id]') || [])];
+// A named part is a group inside a drawing, or a whole plate in a run of them.
+const NAMED_PART = ':is(svg g, .spw-plate)';
+const getNamedGroups = (host) => [...(host.querySelectorAll?.(`${NAMED_PART}[id]`) || [])];
 
 const setNodeFocus = (host, targetId = '') => {
   const groups = getNamedGroups(host);
@@ -543,7 +544,7 @@ function initRailCompanion(host) {
 
   const chips = [...rail.querySelectorAll('a[href^="#"]')].filter((chip) => {
     const id = (chip.getAttribute('href') || '').slice(1);
-    return id && host.querySelector(`svg g[id="${globalThis.CSS?.escape?.(id) ?? id}"]`);
+    return id && host.querySelector(`${NAMED_PART}[id="${globalThis.CSS?.escape?.(id) ?? id}"]`);
   });
   if (!chips.length) return;
 

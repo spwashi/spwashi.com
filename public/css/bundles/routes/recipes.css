@@ -480,55 +480,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   background: color-mix(in srgb, var(--recipes-surface) 92%, transparent);
 }
 
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score) {
-  margin-block: clamp(1rem, 2.6cqi, 1.6rem);
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__ground) {
-  stroke: color-mix(in srgb, var(--recipes-ink) 18%, transparent);
-  stroke-width: 2;
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement) {
-  color: var(--production-score-color, var(--recipes-accent));
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement rect) {
-  fill: color-mix(in srgb, currentColor 15%, var(--recipes-surface-strong));
-  stroke: color-mix(in srgb, currentColor 72%, var(--recipes-line));
-  stroke-width: 2;
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement--ink) {
-  --production-score-color: var(--op-action-color, #006d6d);
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement--novel) {
-  --production-score-color: var(--op-probe-color, #4a2180);
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement--holiday) {
-  --production-score-color: var(--recipes-ember);
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement--coda) {
-  --production-score-color: var(--op-frame-color, #008080);
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement .spw-svg-label) {
-  fill: color-mix(in srgb, currentColor 78%, var(--recipes-ink));
-  font-weight: 800;
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__movement .spw-svg-note) {
-  fill: color-mix(in srgb, currentColor 54%, var(--recipes-ink-soft));
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-score__coda-mark) {
-  stroke: var(--op-frame-color, var(--recipes-accent));
-  stroke-width: 2;
-}
-
 @container production-season (max-width: 30rem) {
   :where(body[data-spw-surface="recipes"] #production-season .production-season-grid) {
     grid-template-columns: 1fr;

@@ -17,10 +17,10 @@
     page_modes="reading inspect compare build"
     wonder="growth accumulation locality"
     route_family="editorial math field-guide"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/math/trigonometry/|/topics/math/differential-equations/|/topics/math/vector-calculus/|/topics/math/numerical-methods/|/topics/math/scale-intuition/|/topics/math/statistical-analysis/|/topics/software/algorithms/|/topics/software/spw/|/topics/software/differential-lambda-calculus/|/play/rpg-wednesday/world/|/play/rpg-wednesday/arcs/"
     stylesheet_mode="scoped"
-    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.2"
+    extra_scripts="/public/js/modules/math/diagrams.js?v=0.0.3"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +28,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="growth accumulation locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_calculus" data-spw-page-role="calculus-register" data-spw-related-routes="/topics/math/|/topics/math/trigonometry/|/topics/math/differential-equations/|/topics/math/vector-calculus/|/topics/math/numerical-methods/|/topics/math/scale-intuition/|/topics/math/statistical-analysis/|/topics/software/algorithms/|/topics/software/spw/|/topics/software/differential-lambda-calculus/|/play/rpg-wednesday/world/|/play/rpg-wednesday/arcs/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="growth accumulation locality" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_calculus" data-spw-page-role="calculus-register" data-spw-related-routes="/topics/math/|/topics/math/trigonometry/|/topics/math/differential-equations/|/topics/math/vector-calculus/|/topics/math/numerical-methods/|/topics/math/scale-intuition/|/topics/math/statistical-analysis/|/topics/software/algorithms/|/topics/software/spw/|/topics/software/differential-lambda-calculus/|/play/rpg-wednesday/world/|/play/rpg-wednesday/arcs/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <a class="spw-section-handle"
@@ -159,12 +159,31 @@
                             <input data-control="position" type="range" min="-5" max="5" step="0.1" value="0">
                         </label>
                     </div>
-                    <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher engineer rendering-model">
-                        <svg viewBox="0 0 720 400" role="img" aria-labelledby="calculus-relationships-title calculus-relationships-desc">
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--integration" data-spw-svg-persona="learner teacher engineer rendering-model">
+                        <svg class="spw-plate-art" viewBox="0 0 360 218" role="img" aria-labelledby="calculus-relationships-title calculus-relationships-desc">
                             <title id="calculus-relationships-title">Interactive calculus relationship diagram</title>
                             <desc id="calculus-relationships-desc">A graph with a highlighted point, tangent line, and shaded accumulated area showing derivative and integral together.</desc>
+                            <!-- what has gathered so far, one slat for every 0.2 -->
+                            <path class="plate-face" d="M22 192L22 83.3L27.3 89.9L32.5 96.5L37.8 102.9L43.1 109.2L48.3 115.3L53.6 121.3L58.9 127L64.1 132.5L69.4 137.8L74.7 142.7L79.9 147.2L85.2 151.4L90.5 155.3L95.7 158.7L101 161.7L106.3 164.2L111.5 166.3L116.8 167.9L122.1 169.1L127.3 169.8L132.6 170L137.9 169.8L143.1 169.2L148.4 168.2L153.7 166.7L158.9 164.9L164.2 162.7L169.5 160.2L174.7 157.4L180 154.4L180 192Z"/>
+                            <path class="plate-hair plate-dark" d="M22 192V83.3M28.3 192V91.3M34.6 192V99.1M41 192V106.7M47.3 192V114.1M53.6 192V121.3M59.9 192V128.2M66.2 192V134.7M72.6 192V140.7M78.9 192V146.3M85.2 192V151.4M91.5 192V156M97.8 192V159.9M104.2 192V163.2M110.5 192V165.9M116.8 192V167.9M123.1 192V169.3M129.4 192V170M135.8 192V170M142.1 192V169.4M148.4 192V168.2M154.7 192V166.4M161 192V164.1M167.4 192V161.3M173.7 192V158M180 192V154.4"/>
+                            <path class="plate-line" d="M14 192H346M180 206V22"/>
+                            <path class="plate-edge" d="M22 83.3L27.3 89.9L32.5 96.5L37.8 102.9L43.1 109.2L48.3 115.3L53.6 121.3L58.9 127L64.1 132.5L69.4 137.8L74.7 142.7L79.9 147.2L85.2 151.4L90.5 155.3L95.7 158.7L101 161.7L106.3 164.2L111.5 166.3L116.8 167.9L122.1 169.1L127.3 169.8L132.6 170L137.9 169.8L143.1 169.2L148.4 168.2L153.7 166.7L158.9 164.9L164.2 162.7L169.5 160.2L174.7 157.4L180 154.4L185.3 151.1L190.5 147.7L195.8 144L201.1 140.2L206.3 136.3L211.6 132.4L216.9 128.3L222.1 124.2L227.4 120.1L232.7 116L237.9 111.9L243.2 107.8L248.5 103.7L253.7 99.6L259 95.4L264.3 91.3L269.5 87.1L274.8 82.9L280.1 78.6L285.3 74.2L290.6 69.7L295.9 65.1L301.1 60.2L306.4 55.2L311.7 49.9L316.9 44.3L322.2 38.4L327.5 32.2L332.7 25.6L338 18.7"/>
+                            <!-- the rate right here -->
+                            <path class="plate-edge plate-dark" d="M126.3 186.7L233.7 122.1" style="--plate-weight:6px"/>
+                            <path class="plate-edge plate-warm" d="M126.3 186.7L233.7 122.1" style="--plate-weight:3.4px"/>
+                            <circle class="plate-bead" cx="180" cy="154.4" r="5.6" stroke="var(--plate-ink)" stroke-width="1.4"/>
+                            <text class="plate-word" x="188" y="32" text-anchor="start">f(x)</text>
+                            <text class="plate-word" x="338" y="208" text-anchor="end">x</text>
                         </svg>
-                        <figcaption data-spw-textual-role="note">If the controls are unavailable, read the default state as a point on one sample curve. The main structure still holds: the tangent line approximates local behavior, and the shaded region records accumulated contribution over an interval.</figcaption>
+                        <figcaption data-spw-textual-role="note">
+                            <ul class="spw-plate-keys" data-role="readout">
+                                <li class="plate-warm">derivative = local rate, f′(x)&nbsp;=&nbsp;<b data-output="slope">1.01</b></li>
+                                <li class="plate-face">integral = accumulated area, A(x)&nbsp;=&nbsp;<b data-output="area">12.09</b></li>
+                                <li>f(x)&nbsp;=&nbsp;<b data-output="height">2</b></li>
+                                <li>same curve, two questions</li>
+                            </ul>
+                            If the controls are unavailable, read the default state as a point on one sample curve. The main structure still holds: the tangent line approximates local behavior, and the shaded region records accumulated contribution over an interval.
+                        </figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status">Move the position to compare local slope and accumulated area.</p>
                     <div class="topic-reference-grid">
@@ -235,12 +254,37 @@
                             <input data-control="upperBound" type="range" min="1" max="6" step="0.1" value="4">
                         </label>
                     </div>
-                    <figure class="spw-svg-figure" data-spw-svg-persona="learner teacher proof-reviewer rendering-model">
-                        <svg viewBox="0 0 720 380" role="img" aria-labelledby="integration-by-parts-title integration-by-parts-desc">
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--integration" data-spw-svg-persona="learner teacher proof-reviewer rendering-model">
+                        <svg class="spw-plate-art" viewBox="0 0 360 264" role="img" aria-labelledby="integration-by-parts-title integration-by-parts-desc">
                             <title id="integration-by-parts-title">Integration by parts area decomposition</title>
                             <desc id="integration-by-parts-desc">A square split by a diagonal into two equal triangles alongside a panel showing integration by parts for the integral of x from zero to a.</desc>
+                            <path class="plate-face" d="M44 236L172 236L172 108Z"/>
+                            <path class="plate-shade" d="M44 236L44 108L172 108Z"/>
+                            <!-- slices across x, then slices across the other way -->
+                            <path class="plate-hair plate-dark" d="M49.3 236V230.7M54.7 236V225.3M60 236V220M65.3 236V214.7M70.7 236V209.3M76 236V204M81.3 236V198.7M86.7 236V193.3M92 236V188M97.3 236V182.7M102.7 236V177.3M108 236V172M113.3 236V166.7M118.7 236V161.3M124 236V156M129.3 236V150.7M134.7 236V145.3M140 236V140M145.3 236V134.7M150.7 236V129.3M156 236V124M161.3 236V118.7M166.7 236V113.3"/>
+                            <path class="plate-hair" d="M44 230.7H49.3M44 225.3H54.7M44 220H60M44 214.7H65.3M44 209.3H70.7M44 204H76M44 198.7H81.3M44 193.3H86.7M44 188H92M44 182.7H97.3M44 177.3H102.7M44 172H108M44 166.7H113.3M44 161.3H118.7M44 156H124M44 150.7H129.3M44 145.3H134.7M44 140H140M44 134.7H145.3M44 129.3H150.7M44 124H156M44 118.7H161.3M44 113.3H166.7"/>
+                            <path class="plate-edge" d="M44 236L172 108"/>
+                            <path class="plate-line" d="M44 24V236H346"/>
+                            <path class="plate-hair" d="M151.5 197.6L184 220"/>
+                            <text class="plate-word" x="188" y="210" text-anchor="start" style="font-size:12px">area under</text>
+                            <text class="plate-word" x="188" y="227" text-anchor="start" style="font-size:12px">y = x</text>
+                            <text class="plate-word" x="52" y="100" text-anchor="start" style="font-size:12px">matching triangle</text>
+                            <text class="plate-word" x="172" y="254" text-anchor="middle">a</text>
+                            <text class="plate-word" x="31" y="117" text-anchor="middle">a</text>
                         </svg>
-                        <figcaption data-spw-textual-role="note">The formula <code>∫u dv = uv - ∫v du</code> is easiest to trust once one concrete picture shows what the boundary term and swapped integral are doing.</figcaption>
+                        <figcaption data-spw-textual-role="note">
+                            <ol class="spw-plate-keys" data-role="readout">
+                                <li>I(a) = ∫₀ᵃ x dx</li>
+                                <li>choose u = x, dv = dx</li>
+                                <li>then du = dx, v = x</li>
+                                <li>I(a) = [uv]₀ᵃ − ∫₀ᵃ v du</li>
+                                <li>I(a)&nbsp;=&nbsp;<b data-output="boundaryTerm">16</b> − I(a)</li>
+                                <li>2I(a)&nbsp;=&nbsp;<b data-output="boundaryTerm">16</b></li>
+                                <li>I(a)&nbsp;=&nbsp;<b data-output="triangleArea">8</b></li>
+                                <li>reverse product rule: rectangle = two equal triangles</li>
+                            </ol>
+                            The formula <code>∫u dv = uv - ∫v du</code> is easiest to trust once one concrete picture shows what the boundary term and swapped integral are doing.
+                        </figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status">Move the upper bound to keep the square, diagonal, and reverse product rule in sync.</p>
                     <div class="topic-reference-grid">
@@ -315,12 +359,48 @@
                             <input data-control="surfaceY" type="range" min="-2.5" max="2.5" step="0.1" value="0">
                         </label>
                     </div>
-                    <figure class="spw-svg-figure" data-spw-svg-persona="learner surface-analyst engineer rendering-model">
-                        <svg viewBox="0 0 760 420" role="img" aria-labelledby="partial-derivatives-title partial-derivatives-desc">
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--perspective" data-spw-svg-persona="learner surface-analyst engineer rendering-model">
+                        <svg class="spw-plate-art" viewBox="0 0 360 262" role="img" aria-labelledby="partial-derivatives-title partial-derivatives-desc">
                             <title id="partial-derivatives-title">Partial derivatives on a multivariable surface</title>
                             <desc id="partial-derivatives-desc">A wireframe surface with highlighted x and y slices, tangent segments, and live partial derivative values at a chosen point.</desc>
+                            <path d="M17.5 51.6L34.4 64.6L51.3 77L68.1 88.1L85 97.6L101.9 105.1L118.8 110.1L135.6 112.6L152.5 112.3L169.4 109.5L186.3 104.3L203.1 97L220 88.2L236.9 78.2L253.8 67.5L270.6 56.5L287.5 45.7V256H17.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M17.5 51.6L34.4 64.6L51.3 77L68.1 88.1L85 97.6L101.9 105.1L118.8 110.1L135.6 112.6L152.5 112.3L169.4 109.5L186.3 104.3L203.1 97L220 88.2L236.9 78.2L253.8 67.5L270.6 56.5L287.5 45.7"/>
+                            <path d="M20 54.3L36.9 67.5L53.8 79.9L70.6 90.9L87.5 100.1L104.4 107.1L121.3 111.7L138.1 113.6L155 112.8L171.9 109.5L188.8 103.9L205.6 96.4L222.5 87.5L239.4 77.6L256.3 67.2L273.1 56.7L290 46.3V256H20Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M20 54.3L36.9 67.5L53.8 79.9L70.6 90.9L87.5 100.1L104.4 107.1L121.3 111.7L138.1 113.6L155 112.8L171.9 109.5L188.8 103.9L205.6 96.4L222.5 87.5L239.4 77.6L256.3 67.2L273.1 56.7L290 46.3"/>
+                            <path d="M22.5 57.5L39.4 70.9L56.3 83.2L73.1 94.1L90 102.9L106.9 109.5L123.8 113.5L140.6 114.8L157.5 113.5L174.4 109.8L191.3 103.9L208.1 96.3L225 87.4L241.9 77.7L258.8 67.6L275.6 57.5L292.5 47.7V256H22.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M22.5 57.5L39.4 70.9L56.3 83.2L73.1 94.1L90 102.9L106.9 109.5L123.8 113.5L140.6 114.8L157.5 113.5L174.4 109.8L191.3 103.9L208.1 96.3L225 87.4L241.9 77.7L258.8 67.6L275.6 57.5L292.5 47.7"/>
+                            <path d="M25 61.3L41.9 74.8L58.8 87L75.6 97.6L92.5 106.1L109.4 112.2L126.3 115.6L143.1 116.4L160 114.6L176.9 110.5L193.8 104.3L210.6 96.6L227.5 87.7L244.4 78.3L261.3 68.6L278.1 59L295 49.7V256H25Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M25 61.3L41.9 74.8L58.8 87L75.6 97.6L92.5 106.1L109.4 112.2L126.3 115.6L143.1 116.4L160 114.6L176.9 110.5L193.8 104.3L210.6 96.6L227.5 87.7L244.4 78.3L261.3 68.6L278.1 59L295 49.7"/>
+                            <path d="M27.5 65.6L44.4 79.1L61.3 91.2L78.1 101.5L95 109.6L111.9 115.1L128.8 118L145.6 118.3L162.5 116L179.4 111.5L196.3 105.1L213.1 97.3L230 88.6L246.9 79.5L263.8 70.2L280.6 61.1L297.5 52.4V256H27.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M27.5 65.6L44.4 79.1L61.3 91.2L78.1 101.5L95 109.6L111.9 115.1L128.8 118L145.6 118.3L162.5 116L179.4 111.5L196.3 105.1L213.1 97.3L230 88.6L246.9 79.5L263.8 70.2L280.6 61.1L297.5 52.4"/>
+                            <path d="M30 70.4L46.9 83.9L63.8 95.8L80.6 105.7L97.5 113.3L114.4 118.3L131.3 120.7L148.1 120.4L165 117.7L181.9 112.9L198.8 106.4L215.6 98.6L232.5 90.1L249.4 81.3L266.3 72.5L283.1 63.9L300 55.8V256H30Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M30 70.4L46.9 83.9L63.8 95.8L80.6 105.7L97.5 113.3L114.4 118.3L131.3 120.7L148.1 120.4L165 117.7L181.9 112.9L198.8 106.4L215.6 98.6L232.5 90.1L249.4 81.3L266.3 72.5L283.1 63.9L300 55.8"/>
+                            <path d="M32.5 75.7L49.4 89.1L66.3 100.7L83.1 110.3L100 117.4L116.9 121.8L133.8 123.6L150.6 122.9L167.5 119.8L184.4 114.7L201.3 108.1L218.1 100.4L235 92.2L251.9 83.7L268.8 75.4L285.6 67.4L302.5 59.8V256H32.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M32.5 75.7L49.4 89.1L66.3 100.7L83.1 110.3L100 117.4L116.9 121.8L133.8 123.6L150.6 122.9L167.5 119.8L184.4 114.7L201.3 108.1L218.1 100.4L235 92.2L251.9 83.7L268.8 75.4L285.6 67.4L302.5 59.8"/>
+                            <path d="M35 81.5L51.9 94.7L68.8 106L85.6 115.1L102.5 121.7L119.4 125.6L136.3 126.9L153.1 125.6L170 122.2L186.9 116.9L203.8 110.3L220.6 102.8L237.5 94.8L254.4 86.8L271.3 79L288.1 71.6L305 64.5V256H35Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M35 81.5L51.9 94.7L68.8 106L85.6 115.1L102.5 121.7L119.4 125.6L136.3 126.9L153.1 125.6L170 122.2L186.9 116.9L203.8 110.3L220.6 102.8L237.5 94.8L254.4 86.8L271.3 79L288.1 71.6L305 64.5"/>
+                            <path d="M37.5 87.7L54.4 100.7L71.3 111.7L88.1 120.3L105 126.3L121.9 129.7L138.8 130.4L155.6 128.7L172.5 125L189.4 119.6L206.3 113L223.1 105.7L240 98.1L256.9 90.6L273.8 83.3L290.6 76.4L307.5 69.9V256H37.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M37.5 87.7L54.4 100.7L71.3 111.7L88.1 120.3L105 126.3L121.9 129.7L138.8 130.4L155.6 128.7L172.5 125L189.4 119.6L206.3 113L223.1 105.7L240 98.1L256.9 90.6L273.8 83.3L290.6 76.4L307.5 69.9"/>
+                            <path d="M40 94.3L56.9 107L73.8 117.6L90.6 125.7L107.5 131.2L124.4 134L141.3 134.2L158.1 132.2L175 128.2L191.9 122.8L208.8 116.3L225.6 109.2L242.5 102.1L259.4 95L276.3 88.3L293.1 82L310 75.9V256H40Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M40 94.3L56.9 107L73.8 117.6L90.6 125.7L107.5 131.2L124.4 134L141.3 134.2L158.1 132.2L175 128.2L191.9 122.8L208.8 116.3L225.6 109.2L242.5 102.1L259.4 95L276.3 88.3L293.1 82L310 75.9"/>
+                            <path d="M42.5 101.3L59.4 113.7L76.3 123.8L93.1 131.4L110 136.3L126.9 138.6L143.8 138.4L160.6 136L177.5 131.9L194.4 126.4L211.3 120.1L228.1 113.4L245 106.6L261.9 100.1L278.8 94L295.6 88.2L312.5 82.6V256H42.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M42.5 101.3L59.4 113.7L76.3 123.8L93.1 131.4L110 136.3L126.9 138.6L143.8 138.4L160.6 136L177.5 131.9L194.4 126.4L211.3 120.1L228.1 113.4L245 106.6L261.9 100.1L278.8 94L295.6 88.2L312.5 82.6"/>
+                            <path d="M45 108.7L61.9 120.7L78.8 130.4L95.6 137.4L112.5 141.8L129.4 143.5L146.3 142.9L163.1 140.3L180 136L196.9 130.6L213.8 124.5L230.6 118.1L247.5 111.9L264.4 105.9L281.3 100.3L298.1 95L315 89.8V256H45Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M45 108.7L61.9 120.7L78.8 130.4L95.6 137.4L112.5 141.8L129.4 143.5L146.3 142.9L163.1 140.3L180 136L196.9 130.6L213.8 124.5L230.6 118.1L247.5 111.9L264.4 105.9L281.3 100.3L298.1 95L315 89.8"/>
+                            <path d="M47.5 116.4L64.4 128L81.3 137.2L98.1 143.7L115 147.5L131.9 148.8L148.8 147.8L165.6 144.9L182.5 140.6L199.4 135.3L216.3 129.5L233.1 123.5L250 117.8L266.9 112.4L283.8 107.3L300.6 102.5L317.5 97.7V256H47.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M47.5 116.4L64.4 128L81.3 137.2L98.1 143.7L115 147.5L131.9 148.8L148.8 147.8L165.6 144.9L182.5 140.6L199.4 135.3L216.3 129.5L233.1 123.5L250 117.8L266.9 112.4L283.8 107.3L300.6 102.5L317.5 97.7"/>
+                            <path d="M50 124.5L66.9 135.7L83.8 144.3L100.6 150.2L117.5 153.5L134.4 154.3L151.3 153L168.1 150L185 145.7L201.9 140.6L218.8 135.1L235.6 129.6L252.5 124.4L269.4 119.5L286.3 115L303.1 110.6L320 106.1V256H50Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M50 124.5L66.9 135.7L83.8 144.3L100.6 150.2L117.5 153.5L134.4 154.3L151.3 153L168.1 150L185 145.7L201.9 140.6L218.8 135.1L235.6 129.6L252.5 124.4L269.4 119.5L286.3 115L303.1 110.6L320 106.1"/>
+                            <path d="M52.5 132.9L69.4 143.6L86.3 151.6L103.1 157L120 159.8L136.9 160.2L153.8 158.7L170.6 155.5L187.5 151.3L204.4 146.4L221.3 141.3L238.1 136.3L255 131.6L271.9 127.3L288.8 123.3L305.6 119.4L322.5 115.1V256H52.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M52.5 132.9L69.4 143.6L86.3 151.6L103.1 157L120 159.8L136.9 160.2L153.8 158.7L170.6 155.5L187.5 151.3L204.4 146.4L221.3 141.3L238.1 136.3L255 131.6L271.9 127.3L288.8 123.3L305.6 119.4L322.5 115.1"/>
+                            <path d="M55 141.6L71.9 151.8L88.8 159.3L105.6 164.1L122.5 166.4L139.4 166.5L156.3 164.7L173.1 161.6L190 157.4L206.9 152.9L223.8 148.2L240.6 143.7L257.5 139.6L274.4 135.8L291.3 132.3L308.1 128.7L325 124.7V256H55Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M55 141.6L71.9 151.8L88.8 159.3L105.6 164.1L122.5 166.4L139.4 166.5L156.3 164.7L173.1 161.6L190 157.4L206.9 152.9L223.8 148.2L240.6 143.7L257.5 139.6L274.4 135.8L291.3 132.3L308.1 128.7L325 124.7"/>
+                            <path d="M57.5 150.6L74.4 160.2L91.3 167.2L108.1 171.5L125 173.4L141.9 173.2L158.8 171.2L175.6 168.1L192.5 164.2L209.4 159.9L226.3 155.7L243.1 151.8L260 148.2L276.9 144.9L293.8 141.8L310.6 138.6L327.5 134.7V256H57.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M57.5 150.6L74.4 160.2L91.3 167.2L108.1 171.5L125 173.4L141.9 173.2L158.8 171.2L175.6 168.1L192.5 164.2L209.4 159.9L226.3 155.7L243.1 151.8L260 148.2L276.9 144.9L293.8 141.8L310.6 138.6L327.5 134.7"/>
+                            <path d="M60 159.9L76.9 169L93.8 175.4L110.6 179.2L127.5 180.7L144.4 180.2L161.3 178.2L178.1 175.1L195 171.5L211.9 167.6L228.8 163.9L245.6 160.5L262.5 157.5L279.4 154.7L296.3 152L313.1 149L330 145.3V256H60Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M60 159.9L76.9 169L93.8 175.4L110.6 179.2L127.5 180.7L144.4 180.2L161.3 178.2L178.1 175.1L195 171.5L211.9 167.6L228.8 163.9L245.6 160.5L262.5 157.5L279.4 154.7L296.3 152L313.1 149L330 145.3"/>
+                            <path d="M62.5 169.5L79.4 178L96.3 183.9L113.1 187.2L130 188.4L146.9 187.7L163.8 185.7L180.6 182.8L197.5 179.4L214.4 176L231.3 172.8L248.1 169.9L265 167.5L281.9 165.2L298.8 162.8L315.6 160L332.5 156.3V256H62.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M62.5 169.5L79.4 178L96.3 183.9L113.1 187.2L130 188.4L146.9 187.7L163.8 185.7L180.6 182.8L197.5 179.4L214.4 176L231.3 172.8L248.1 169.9L265 167.5L281.9 165.2L298.8 162.8L315.6 160L332.5 156.3"/>
+                            <path d="M65 179.4L81.9 187.3L98.8 192.6L115.6 195.6L132.5 196.4L149.4 195.6L166.3 193.7L183.1 190.9L200 187.9L216.9 185L233.8 182.3L250.6 180L267.5 178.1L284.4 176.2L301.3 174.2L318.1 171.5L335 167.8V256H65Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M65 179.4L81.9 187.3L98.8 192.6L115.6 195.6L132.5 196.4L149.4 195.6L166.3 193.7L183.1 190.9L200 187.9L216.9 185L233.8 182.3L250.6 180L267.5 178.1L284.4 176.2L301.3 174.2L318.1 171.5L335 167.8"/>
+                            <path d="M67.5 189.5L84.4 196.9L101.3 201.7L118.1 204.3L135 204.9L151.9 204L168.8 202.2L185.6 199.7L202.5 197.1L219.4 194.7L236.3 192.6L253.1 190.8L270 189.3L286.9 187.9L303.8 186.1L320.6 183.5L337.5 179.7V256H67.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M67.5 189.5L84.4 196.9L101.3 201.7L118.1 204.3L135 204.9L151.9 204L168.8 202.2L185.6 199.7L202.5 197.1L219.4 194.7L236.3 192.6L253.1 190.8L270 189.3L286.9 187.9L303.8 186.1L320.6 183.5L337.5 179.7"/>
+                            <path d="M70 199.9L86.9 206.8L103.8 211.2L120.6 213.4L137.5 213.8L154.4 212.9L171.3 211.2L188.1 209.1L205 206.9L221.9 205L238.8 203.5L255.6 202.3L272.5 201.2L289.4 200.1L306.3 198.5L323.1 195.9L340 192V256H70Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M70 199.9L86.9 206.8L103.8 211.2L120.6 213.4L137.5 213.8L154.4 212.9L171.3 211.2L188.1 209.1L205 206.9L221.9 205L238.8 203.5L255.6 202.3L272.5 201.2L289.4 200.1L306.3 198.5L323.1 195.9L340 192"/>
+                            <path d="M72.5 210.6L89.4 216.9L106.3 220.9L123.1 222.9L140 223.2L156.9 222.4L173.8 220.9L190.6 219.1L207.5 217.4L224.4 216.1L241.3 215.1L258.1 214.4L275 213.8L291.9 212.9L308.8 211.4L325.6 208.8L342.5 204.6V256H72.5Z" fill="var(--plate-rim)"/><path class="plate-hair" d="M72.5 210.6L89.4 216.9L106.3 220.9L123.1 222.9L140 223.2L156.9 222.4L173.8 220.9L190.6 219.1L207.5 217.4L224.4 216.1L241.3 215.1L258.1 214.4L275 213.8L291.9 212.9L308.8 211.4L325.6 208.8L342.5 204.6"/>
+                            <path class="plate-line plate-warm" d="M45 108.7L61.9 120.7L78.8 130.4L95.6 137.4L112.5 141.8L129.4 143.5L146.3 142.9L163.1 140.3L180 136L196.9 130.6L213.8 124.5L230.6 118.1L247.5 111.9L264.4 105.9L281.3 100.3L298.1 95L315 89.8" style="--plate-weight:2.6px"/>
+                            <path class="plate-line plate-cool" d="M152.5 112.3L155.9 113L159.4 114.3L162.8 116.2L166.3 118.7L169.7 121.9L173.1 125.8L176.6 130.5L180 136L183.4 142.4L186.9 149.8L190.3 158.3L193.8 167.8L197.2 178.4L200.6 190.2L204.1 203.2L207.5 217.4" style="--plate-weight:2.6px"/>
+                            <path class="plate-edge plate-warm" d="M142.2 147L217.8 125" style="--plate-weight:5px"/>
+                            <path class="plate-edge plate-cool" d="M172.3 122.6L187.7 149.4" style="--plate-weight:5px"/>
+                            <circle class="plate-bead" cx="180" cy="136" r="5.6" stroke="var(--plate-ink)" stroke-width="1.4"/>
                         </svg>
-                        <figcaption data-spw-textual-role="note">The orange slice holds y fixed. The violet slice holds x fixed. Their slopes are different because a surface carries directional local behavior.</figcaption>
+                        <figcaption data-spw-textual-role="note">
+                            <ul class="spw-plate-keys" data-role="readout">
+                                <li class="plate-warm">x-slice: hold y fixed, ∂f/∂x&nbsp;=&nbsp;<b data-output="partialX">0.75</b></li>
+                                <li class="plate-cool">y-slice: hold x fixed, ∂f/∂y&nbsp;=&nbsp;<b data-output="partialY">0.38</b></li>
+                                <li>f(x, y)&nbsp;=&nbsp;<b data-output="surfaceHeight">0</b></li>
+                                <li>gradient = local uphill map</li>
+                            </ul>
+                            The orange slice holds y fixed. The violet slice holds x fixed. Their slopes are different because a surface carries directional local behavior.
+                        </figcaption>
                     </figure>
                     <p class="math-diagram-status" data-role="status">Move x and y to compare the slice-specific slopes on the same surface.</p>
                     <p class="math-diagram-next" data-spw-semantic-expression="slice[state]{next}<channel>"><span data-role="next-reason">Slice-specific rates package into a local uphill hint.</span> <a data-role="next" href="/topics/math/vector-calculus/#vector-field-lab">vector field lab</a></p>

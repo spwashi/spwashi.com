@@ -18,7 +18,7 @@
     wonder="syntax memory formalization"
     route_family="editorial systems curriculum"
     context="analysis"
-    features="operators navigator console svg-surfaces"
+    features="operators navigator console svg-surfaces figure-plates"
     related_routes="/|/topics/software/|/topics/software/spw/|/topics/math/complexity/|/topics/math/category-theory/|/topics/math/number-theory/|/topics/math/field-theory/|/topics/software/compilers/"
     stylesheet_mode="scoped"
     extra_styles="/public/css/effects/cinematic.css"
@@ -29,7 +29,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="software"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console svg-surfaces" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="syntax memory formalization" data-spw-page-family="curriculum" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_software_parsers" data-spw-page-role="topic-register" data-spw-related-routes="/|/topics/software/|/topics/software/spw/|/topics/math/complexity/|/topics/math/category-theory/|/topics/math/number-theory/|/topics/math/field-theory/|/topics/software/compilers/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console svg-surfaces figure-plates" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="syntax memory formalization" data-spw-page-family="curriculum" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_software_parsers" data-spw-page-role="topic-register" data-spw-related-routes="/|/topics/software/|/topics/software/spw/|/topics/math/complexity/|/topics/math/category-theory/|/topics/math/number-theory/|/topics/math/field-theory/|/topics/software/compilers/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -120,50 +120,70 @@
                     <h2>Portable Diagram: From Marks To Memory</h2>
                 </header>
                 <p data-spw-textual-role="note">This is the parser pipeline as a structural story. Characters become tokens. Tokens become a concrete syntax tree that still remembers punctuation and local grouping. That tree can be normalized into an AST or library layer. Eventually the objects you keep, discard, intern, or cache become part of the runtime memory strategy. Read it alongside the <a href="/topics/math/category-theory/#commuting-square">commuting square</a> if you want a more compositional lens, or the <a href="/topics/math/complexity/#parser-budgets">complexity page</a> if you want the cost model.</p>
-                <figure class="spw-svg-figure" data-spw-svg-persona="learner implementer reviewer rendering-model">
-                    <svg class="spw-svg-surface spw-svg-flow-diagram" viewBox="0 0 980 340" role="img" aria-labelledby="parser-map-title parser-map-desc">
-                        <title id="parser-map-title">Parser map from characters to memory</title>
-                        <desc id="parser-map-desc">A flow diagram showing characters becoming tokens, tokens becoming a concrete syntax tree, then an abstract syntax tree, a normalized library layer, and finally runtime memory policies.</desc>
-                        <rect class="spw-svg-frame" x="20" y="20" width="940" height="300" rx="24"/>
-                        <path class="spw-svg-flow spw-svg-flow--animated" d="M 118 160 H 232"/>
-                        <path class="spw-svg-flow spw-svg-flow--animated" d="M 318 160 H 432"/>
-                        <path class="spw-svg-flow spw-svg-flow--animated" d="M 518 160 H 632"/>
-                        <path class="spw-svg-flow spw-svg-flow--animated" d="M 718 160 H 832"/>
-                        <g class="op-node--baseline">
-                            <rect class="spw-svg-node spw-svg-node--baseline" x="52" y="102" width="132" height="116" rx="18"/>
-                            <text class="spw-svg-label" x="118" y="138" text-anchor="middle">source text</text>
-                            <text class="spw-svg-note" x="118" y="164" text-anchor="middle">glyphs, spaces,</text>
-                            <text class="spw-svg-note" x="118" y="184" text-anchor="middle">operator marks</text>
-                        </g>
-                        <g class="op-node--probe">
-                            <rect class="spw-svg-node spw-svg-node--probe" x="252" y="102" width="132" height="116" rx="18"/>
-                            <text class="spw-svg-label" x="318" y="138" text-anchor="middle">tokens</text>
-                            <text class="spw-svg-note" x="318" y="164" text-anchor="middle">kinds, spans,</text>
-                            <text class="spw-svg-note" x="318" y="184" text-anchor="middle">operator classes</text>
-                        </g>
-                        <g class="op-node--frame">
-                            <rect class="spw-svg-node spw-svg-node--frame" x="452" y="102" width="132" height="116" rx="18"/>
-                            <text class="spw-svg-label" x="518" y="138" text-anchor="middle">CST</text>
-                            <text class="spw-svg-note" x="518" y="164" text-anchor="middle">grouping, braces,</text>
-                            <text class="spw-svg-note" x="518" y="184" text-anchor="middle">surface fidelity</text>
-                        </g>
-                        <g class="op-node--object">
-                            <rect class="spw-svg-node spw-svg-node--object" x="652" y="102" width="132" height="116" rx="18"/>
-                            <text class="spw-svg-label" x="718" y="138" text-anchor="middle">AST / schema</text>
-                            <text class="spw-svg-note" x="718" y="164" text-anchor="middle">normalized meaning,</text>
-                            <text class="spw-svg-note" x="718" y="184" text-anchor="middle">named handles</text>
-                        </g>
-                        <g class="op-node--stream">
-                            <rect class="spw-svg-node spw-svg-node--stream" x="852" y="102" width="88" height="116" rx="18"/>
-                            <text class="spw-svg-label" x="896" y="138" text-anchor="middle">memory</text>
-                            <text class="spw-svg-note" x="896" y="164" text-anchor="middle">arenas,</text>
-                            <text class="spw-svg-note" x="896" y="184" text-anchor="middle">caches</text>
-                        </g>
-                        <text class="spw-svg-note" x="318" y="258" text-anchor="middle">lexing chooses boundaries</text>
-                        <text class="spw-svg-note" x="518" y="258" text-anchor="middle">parsing chooses grouping</text>
-                        <text class="spw-svg-note" x="718" y="258" text-anchor="middle">formalization chooses invariants</text>
-                        <text class="spw-svg-note" x="896" y="258" text-anchor="middle">retention chooses cost</text>
-                    </svg>
+                <figure class="spw-plate-figure" data-spw-svg-persona="learner implementer reviewer rendering-model">
+                    <ol class="spw-plates spw-plates--read spw-svg-flow-diagram" aria-label="Parser map from characters to memory">
+                        <li class="spw-plate spw-plate--potential">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-hair" d="M10 28H110M10 39H110M10 50H110M10 61H110M10 72H110M10 83H110M10 94H110" opacity=".45"/>
+                                <path d="M21 51Q13 61 21 71" fill="none" stroke="var(--plate-hair)" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle class="plate-face" cx="38" cy="61" r="6"/>
+                                <path d="M54.5 61h11M60 55.5v11" stroke="var(--plate-bead)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                                <path class="plate-face" d="M76.5 55.5h11v11h-11Z"/>
+                                <path d="M99 51Q107 61 99 71" fill="none" stroke="var(--plate-hair)" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                            <b>source text</b> <span>glyphs, spaces, operator marks</span>
+                        </li>
+                        <li class="spw-plate spw-plate--binding">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-line" d="M9 42h18v36h-18ZM29 42h18v36h-18ZM51 42h18v36h-18ZM73 42h18v36h-18ZM93 42h18v36h-18Z"/>
+                                <path class="plate-hair" d="M9 84h18M12 89h12M15 94h6M29 84h18M32 89h12M35 94h6M51 84h18M54 89h12M57 94h6M73 84h18M76 89h12M79 94h6M93 84h18M96 89h12M99 94h6"/>
+                                <path d="M21 50Q13 60 21 70" fill="none" stroke="var(--plate-hair)" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle class="plate-face" cx="38" cy="60" r="6"/>
+                                <path d="M54.5 60h11M60 54.5v11" stroke="var(--plate-bead)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                                <path class="plate-face" d="M76.5 54.5h11v11h-11Z"/>
+                                <path d="M99 50Q107 60 99 70" fill="none" stroke="var(--plate-hair)" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                            <b>tokens</b> <span>kinds, spans, operator classes: lexing chooses boundaries</span>
+                        </li>
+                        <li class="spw-plate spw-plate--wonder">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-line" d="M60 26C60 52 18 52 18 80M60 26C60 52 38 52 38 80M60 26C60 52 60 52 60 80M60 26C60 52 82 52 82 80M60 26C60 52 102 52 102 80"/>
+                                <circle cx="18" cy="88" r="10.5" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1"/>
+                                <circle cx="38" cy="88" r="10.5" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1"/>
+                                <circle cx="60" cy="88" r="10.5" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1"/>
+                                <circle cx="82" cy="88" r="10.5" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1"/>
+                                <circle cx="102" cy="88" r="10.5" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1"/>
+                                <path d="M20.22 80.6Q14.3 88 20.22 95.4" fill="none" stroke="var(--plate-hair)" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle class="plate-face" cx="38" cy="88" r="4.4399999999999995"/>
+                                <path d="M55.93 88h8.14M60 83.93v8.14" stroke="var(--plate-bead)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                                <path class="plate-face" d="M77.93 83.93h8.14v8.14h-8.14Z"/>
+                                <path d="M99.78 80.6Q105.7 88 99.78 95.4" fill="none" stroke="var(--plate-hair)" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle class="plate-bead" cx="60" cy="24" r="7"/>
+                            </svg>
+                            <b>CST</b> <span>grouping, braces, surface fidelity: parsing chooses grouping</span>
+                        </li>
+                        <li class="spw-plate spw-plate--integration">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path class="plate-edge" d="M60 36C60 60 34 58 34 82M60 36C60 60 86 58 86 82"/>
+                                <circle cx="60" cy="32" r="15" fill="var(--plate-deep)" stroke="var(--plate-hair)" stroke-width="1.6"/>
+                                <path d="M53.4 32h13.2M60 25.4v13.2" stroke="var(--plate-bead)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                                <circle class="plate-face" cx="34" cy="88" r="10.8"/>
+                                <path class="plate-face" d="M76.65 78.65h18.7v18.7h-18.7Z"/>
+                            </svg>
+                            <b>AST / schema</b> <span>normalized meaning, named handles: formalization chooses invariants</span>
+                        </li>
+                        <li class="spw-plate spw-plate--subject">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">
+                                <path d="M14 26h13v15h-13ZM29.6 26h13v15h-13ZM45.2 26h13v15h-13ZM60.8 26h13v15h-13ZM76.4 26h13v15h-13ZM92 26h13v15h-13ZM14 43.6h13v15h-13ZM29.6 43.6h13v15h-13ZM45.2 43.6h13v15h-13ZM60.8 43.6h13v15h-13ZM76.4 43.6h13v15h-13ZM92 43.6h13v15h-13ZM14 61.2h13v15h-13ZM29.6 61.2h13v15h-13ZM45.2 61.2h13v15h-13ZM60.8 61.2h13v15h-13ZM76.4 61.2h13v15h-13ZM92 61.2h13v15h-13ZM14 78.8h13v15h-13ZM29.6 78.8h13v15h-13ZM45.2 78.8h13v15h-13ZM60.8 78.8h13v15h-13ZM76.4 78.8h13v15h-13ZM92 78.8h13v15h-13Z" fill="none" stroke="var(--plate-hair)" stroke-width="1"/>
+                                <path class="plate-face" d="M14 26h13v15h-13ZM29.6 26h13v15h-13ZM45.2 26h13v15h-13ZM60.8 26h13v15h-13ZM76.4 26h13v15h-13ZM92 26h13v15h-13ZM14 43.6h13v15h-13Z"/>
+                                <path class="plate-shade" d="M14 61.2h13v15h-13ZM29.6 61.2h13v15h-13ZM45.2 61.2h13v15h-13Z"/>
+                                <path class="plate-hair plate-dark" d="M24.6 26L27 28.4M19.8 26L27 33.2M15 26L27 38M14 29.8L25.2 41M14 34.6L20.4 41M14 39.4L15.6 41M40.2 26L42.6 28.4M35.4 26L42.6 33.2M30.6 26L42.6 38M29.6 29.8L40.8 41M29.6 34.6L36 41M29.6 39.4L31.2 41M55.8 26L58.2 28.4M51 26L58.2 33.2M46.2 26L58.2 38M45.2 29.8L56.4 41M45.2 34.6L51.6 41M45.2 39.4L46.8 41M71.4 26L73.8 28.4M66.6 26L73.8 33.2M61.8 26L73.8 38M60.8 29.8L72 41M60.8 34.6L67.2 41M60.8 39.4L62.4 41M87 26L89.4 28.4M82.2 26L89.4 33.2M77.4 26L89.4 38M76.4 29.8L87.6 41M76.4 34.6L82.8 41M76.4 39.4L78 41M102.6 26L105 28.4M97.8 26L105 33.2M93 26L105 38M92 29.8L103.2 41M92 34.6L98.4 41M92 39.4L93.6 41M24.6 43.6L27 46M19.8 43.6L27 50.8M15 43.6L27 55.6M14 47.4L25.2 58.6M14 52.2L20.4 58.6M14 57L15.6 58.6"/>
+                                <path class="plate-line" d="M40 98V104H66M64 100.6L68 104L64 107.4"/>
+                                <circle class="plate-bead" cx="40" cy="96" r="3.2"/>
+                            </svg>
+                            <b>memory</b> <span>arenas, caches: retention chooses cost</span>
+                        </li>
+                    </ol>
                     <figcaption data-spw-textual-role="note">The same diagram can be read as a parser pipeline, a category-style composition chain, or a complexity budget. That overlap is part of the point.</figcaption>
                 </figure>
             </section>

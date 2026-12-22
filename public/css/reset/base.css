@@ -190,11 +190,12 @@ object {
   display: block;
   max-width: 100%;
   height: auto;
-  font-style: italic;
+  font-style: italic; /* sets alt text apart while an image is missing */
 }
 
 svg {
   color: inherit;
+  font-style: normal; /* words in a drawing are not alt text */
 }
 
 svg text {

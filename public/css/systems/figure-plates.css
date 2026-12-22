@@ -1,0 +1,309 @@
+/* ==========================================================================
+   systems/figure-plates.css
+   --------------------------------------------------------------------------
+   A figure is drawn on plates. The SVG draws the picture and HTML carries the
+   words, so a narrow column re-lays the plates instead of shrinking the type.
+
+     <figure class="spw-plate-figure">
+       <ol class="spw-plates">                 an <ol> is a sequence: it gets a thread
+         <li class="spw-plate spw-plate--wonder">
+           <svg class="spw-plate-art" viewBox="0 0 120 120" aria-hidden="true">…</svg>
+           <b>? need</b> <span>client signal</span>
+         </li>
+       </ol>                                   a <ul> is a set: it does not
+       <figcaption>…</figcaption>
+     </figure>
+
+   One key to learn: the ground names the mark. Violet is always ? and moss is
+   always ^, on every page, so a drawing takes the ground of the operator it
+   leans on. The fourteen marks live in public/images/plates/operators.svg.
+
+   Contents: 1 grounds · 2 the art · 3 the pencil case · 4 runs · 5 one drawing
+   beside its words · 6 states
+   ========================================================================== */
+
+/* ── 1. Grounds ───────────────────────────────────────────────────────────
+   Sampled from panel three of the creator's operator strips. A plate is an
+   object with its own colours, like a tile, so it keeps them day and night.
+
+     --plate-ground / -rim   centre and edge of the ground
+     --plate-ink             the dark outline, and all line work on a pale ground
+     --plate-hair            the light line, for dark grounds
+     --plate-face / -shade   the two tones of a creased sheet
+     --plate-bead            the one mark that should be found first
+     --plate-word            type set on the ground, 4.5:1 or better anywhere on it
+     --plate-warm / -cool / -teal / -blue
+                             four inks for drawings that compare lines by colour
+   ------------------------------------------------------------------------- */
+
+.spw-plate-figure,
+.spw-plate--perspective {
+  --plate-ground: #1d1b15; --plate-rim: #0f0e0a; --plate-ink: #0b0a07; --plate-hair: #c79a68;
+  --plate-face: #a98a5e; --plate-shade: #6d5638; --plate-deep: #0b0a07; --plate-bead: #cf6a45; --plate-word: #ecdcc0;
+  --plate-warm: #f0a04c; --plate-cool: #bda2ea; --plate-teal: #45c4b0; --plate-blue: #7fb0e6;
+}
+.spw-plate--wonder {
+  --plate-ground: #6d5468; --plate-rim: #4e394b; --plate-ink: #2b1812; --plate-hair: #e6c88f;
+  --plate-face: #7a5236; --plate-shade: #8a7a55; --plate-deep: #3c2433; --plate-bead: #e6c88f; --plate-word: #f8ecd6;
+}
+.spw-plate--action {
+  --plate-ground: #84633a; --plate-rim: #5b4122; --plate-ink: #22150d; --plate-hair: #f0d9a4;
+  --plate-face: #c9a366; --plate-shade: #7a5a2e; --plate-deep: #3b2916; --plate-bead: #b4472f; --plate-word: #fdf0d2;
+}
+.spw-plate--potential {
+  --plate-ground: #16252f; --plate-rim: #0c161d; --plate-ink: #070d12; --plate-hair: #a5cda6;
+  --plate-face: #5f8f7d; --plate-shade: #35594f; --plate-deep: #0a1319; --plate-bead: #efd9a8; --plate-word: #e3eeda;
+}
+.spw-plate--subject {
+  --plate-ground: #1f2824; --plate-rim: #101512; --plate-ink: #0a0e0c; --plate-hair: #86b38d;
+  --plate-face: #8e856a; --plate-shade: #b0664c; --plate-deep: #0e1310; --plate-bead: #ef8f74; --plate-word: #e6ead8;
+}
+.spw-plate--integration {
+  --plate-ground: #56603d; --plate-rim: #2f3822; --plate-ink: #1a2110; --plate-hair: #efe0a6;
+  --plate-face: #d6c27e; --plate-shade: #6f8148; --plate-deep: #262e18; --plate-bead: #f3e2a0; --plate-word: #f8f0d0;
+}
+.spw-plate--frame {
+  --plate-ground: #a3a27c; --plate-rim: #7f7d5f; --plate-ink: #6d1f4a; --plate-hair: #6d1f4a;
+  --plate-face: #c3bd93; --plate-shade: #8b8a66; --plate-deep: #4d1534; --plate-bead: #6d1f4a; --plate-word: #26180f;
+}
+.spw-plate--value {
+  --plate-ground: #c9ac7e; --plate-rim: #a3865b; --plate-ink: #3c2a18; --plate-hair: #e9d5ac;
+  --plate-face: #dcc59b; --plate-shade: #b08f60; --plate-deep: #2a1e12; --plate-bead: #54493d; --plate-word: #24180c;
+}
+.spw-plate--ground {
+  --plate-ground: #8a936e; --plate-rim: #747d5c; --plate-ink: #1f2618; --plate-hair: #dfe3c2;
+  --plate-face: #6f9a78; --plate-shade: #566a4e; --plate-deep: #1f2618; --plate-bead: #3f7a5d; --plate-word: #12170d;
+}
+.spw-plate--binding {
+  --plate-ground: #17292d; --plate-rim: #0b1517; --plate-ink: #081012; --plate-hair: #c98c52;
+  --plate-face: #a67446; --plate-shade: #6b4c33; --plate-deep: #0a1214; --plate-bead: #c98c52; --plate-word: #efe0c4;
+}
+.spw-plate--measure {
+  --plate-ground: #b9b68c; --plate-rim: #97936b; --plate-ink: #28261a; --plate-hair: #28261a;
+  --plate-face: #d3cfa6; --plate-shade: #9d9970; --plate-deep: #3a3725; --plate-bead: #8a4a26; --plate-word: #1c1b11;
+}
+.spw-plate--substrate {
+  --plate-ground: #c08140; --plate-rim: #8f592a; --plate-ink: #4a2612; --plate-hair: #f1cf96;
+  --plate-face: #d79c58; --plate-shade: #a2652f; --plate-deep: #3a1c0c; --plate-bead: #5d2a10; --plate-word: #251006;
+}
+.spw-plate--projection {
+  --plate-ground: #1f4a4d; --plate-rim: #112c30; --plate-ink: #10292b; --plate-hair: #e4d3a4;
+  --plate-face: #d9c08c; --plate-shade: #b98f55; --plate-deep: #0c2023; --plate-bead: #d98a4f; --plate-word: #f4ead0;
+}
+.spw-plate--concept {
+  --plate-ground: #4b2c3c; --plate-rim: #2e1a26; --plate-ink: #241119; --plate-hair: #e2bda0;
+  --plate-face: #c98d6c; --plate-shade: #8d4f49; --plate-deep: #1f0f17; --plate-bead: #f0d6a8; --plate-word: #f7e4d3;
+}
+
+/* ── 2. The art ───────────────────────────────────────────────────────────
+   Any SVG that paints its own ground. A dark rim, then one worn line inside it,
+   as the strips have. No falloff outside the edge.
+   ------------------------------------------------------------------------- */
+
+.spw-plate-art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 46% 40%, var(--plate-ground) 30%, var(--plate-rim));
+  box-shadow:
+    inset 0 0 0 2.5px color-mix(in srgb, var(--plate-rim) 82%, #000),
+    inset 0 0 0 3.4px color-mix(in srgb, var(--plate-ground) 74%, #ffe9b8);
+  color: var(--plate-word);
+  font-style: normal;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
+/* ── 3. The pencil case ───────────────────────────────────────────────────
+   Six things a drawing is made of. They answer to the reader's stroke setting
+   and match inside <use>, so they stay single classes.
+   ------------------------------------------------------------------------- */
+
+.plate-hair, .plate-line, .plate-edge { fill: none; stroke: var(--plate-pen, var(--plate-hair)); stroke-linecap: round; stroke-linejoin: round; }
+.plate-hair { stroke-width: calc(var(--plate-weight, 0.75px) * var(--spw-svg-stroke-scale, 1)); }
+.plate-line { stroke-width: calc(var(--plate-weight, 1.3px) * var(--spw-svg-stroke-scale, 1)); }
+.plate-edge { stroke-width: calc(var(--plate-weight, 2.4px) * var(--spw-svg-stroke-scale, 1)); }
+.plate-dark { --plate-pen: var(--plate-ink); }
+.plate-warm { --plate-pen: var(--plate-warm); }
+.plate-cool { --plate-pen: var(--plate-cool); }
+.plate-teal { --plate-pen: var(--plate-teal); }
+.plate-blue { --plate-pen: var(--plate-blue); }
+.plate-face, .plate-shade { stroke: var(--plate-ink); stroke-width: 1.2px; stroke-linejoin: round; }
+.plate-face { fill: var(--plate-face); }
+.plate-shade { fill: var(--plate-shade); }
+.plate-deep { fill: var(--plate-deep); }
+.plate-bead { fill: var(--plate-bead); }
+.plate-word { fill: var(--plate-word); font: 600 13px/1 var(--site-mono-font, "JetBrains Mono", monospace); }
+
+/* ── 4. Runs ──────────────────────────────────────────────────────────────
+   A wide column holds the whole run in one row; a narrow one lays it three
+   across (four plates go two and two), so no plate is left over by accident.
+   In an <ol> the thread passes behind each plate and carries on where the row
+   turns. .spw-plate--or marks another ending: the thread stops short of it.
+   ------------------------------------------------------------------------- */
+
+.spw-plate-figure {
+  --plate-size: calc(10rem * var(--spw-svg-scale-factor, 1)); /* the reader's SVG scale setting */
+  display: grid;
+  gap: 0.9rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  flex: none; /* frames are flex columns, and would squeeze it */
+  margin: 0;
+  container: plate-figure / inline-size;
+}
+.spw-plate-figure > * { margin: 0; }
+
+.spw-plates {
+  --plate-gap: clamp(0.8rem, 2.4cqi, 1.1rem);
+  display: grid;
+  max-inline-size: none;
+  grid-template-columns: repeat(3, minmax(0, var(--plate-size)));
+  gap: 1.1rem var(--plate-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container plate-figure (max-width: 34rem) {
+  .spw-plates:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, var(--plate-size))); }
+}
+@container plate-figure (min-width: 34rem) {
+  .spw-plates { grid-auto-flow: column; grid-auto-columns: minmax(0, var(--plate-size)); grid-template-columns: none; }
+}
+
+/* The key: every mark at once, five across or three. */
+.spw-plates.spw-plates--key { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@container plate-figure (min-width: 34rem) {
+  .spw-plates.spw-plates--key { grid-template-columns: repeat(5, minmax(0, calc(var(--plate-size) * 1.1))); }
+}
+
+.spw-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long word wraps; it never widens its plate */
+  align-content: start;
+  gap: 0.15rem;
+  min-inline-size: 0;
+  max-inline-size: none;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.spw-plate > * { grid-column: 1; }
+.spw-plate > svg { grid-row: 1; margin-block-end: 0.4rem; }
+.spw-plate > b { font: 600 0.86rem/1.3 var(--site-mono-font, "JetBrains Mono", monospace); overflow-wrap: anywhere; }
+.spw-plate { position: relative; }
+.spw-plate > b > a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.22em; }
+.spw-plate > b > a::after { content: ""; position: absolute; inset: 0; }
+.spw-plate:has(> b > a:is(:hover, :focus-visible)) > svg { outline: 2px solid var(--plate-bead); outline-offset: 2px; }
+.spw-plate > span { font-size: 0.8rem; line-height: 1.4; color: var(--ink-soft); text-wrap: pretty; overflow-wrap: anywhere; }
+
+ol.spw-plates > .spw-plate::before {
+  content: "";
+  grid-area: 1 / 1;
+  align-self: center;
+  block-size: 1.5px;
+  margin-inline: calc(var(--plate-gap) / -2);
+  background: color-mix(in srgb, var(--ink) 46%, transparent);
+}
+ol.spw-plates > .spw-plate:first-child::before { margin-inline-start: 50%; }
+ol.spw-plates > .spw-plate:is(:last-child, :has(+ .spw-plate--or))::before { margin-inline-end: 50%; }
+ol.spw-plates > .spw-plate--or::before {
+  content: "or";
+  block-size: auto;
+  margin-inline: calc(var(--plate-gap) * -1) 0;
+  inline-size: var(--plate-gap);
+  background: none;
+  font-size: 0.66rem;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+/* Where the words matter as much as the picture, they get the wider column, and
+   anything narrower sets them beside each plate instead of squeezing them under
+   it. The thread then runs down. */
+@container plate-figure (min-width: 44rem) {
+  .spw-plates--read { grid-auto-columns: minmax(0, calc(var(--plate-size) * 1.7)); }
+  .spw-plates--read > .spw-plate > svg { max-inline-size: var(--plate-size); }
+  .spw-plates--read:has(> :nth-child(2):last-child) > .spw-plate > svg { max-inline-size: calc(var(--plate-size) * 1.4); }
+}
+@container plate-figure (max-width: 44rem) {
+  .spw-plates.spw-plates--read { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .spw-plates--read > .spw-plate { grid-template-columns: clamp(6.4rem, 30cqi, 8.5rem) minmax(0, 1fr); column-gap: 0.9rem; align-content: center; }
+  .spw-plates--read > .spw-plate > * { grid-column: 2; }
+  .spw-plates--read > .spw-plate > svg { grid-area: 1 / 1 / span 6; margin: 0; }
+  ol.spw-plates.spw-plates--read > .spw-plate::before { grid-area: 1 / 1 / span 6; place-self: stretch center; inline-size: 1.5px; block-size: auto; margin: 50% 0 -0.9rem; }
+  ol.spw-plates.spw-plates--read > .spw-plate:last-child::before { content: none; }
+}
+
+/* ── 5. One drawing beside its words ─────────────────────────────────────── */
+
+.spw-plate-figure--beside {
+  container: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: 0.9rem 1.4rem;
+  align-items: center;
+}
+.spw-plate-figure--beside > .spw-plate-art { max-inline-size: calc(var(--plate-size) * 3); }
+
+.spw-plate-figure figcaption { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5; max-inline-size: 60ch; }
+.spw-plate-figure figcaption strong { display: block; color: var(--ink); font-size: 1.02rem; }
+.spw-plate-line { font-size: 0.86rem; line-height: 1.45; color: var(--ink-soft); max-inline-size: 60ch; }
+
+/* The words a drawing is keyed by, one line each. */
+.spw-plate-keys { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; max-inline-size: 60ch; }
+.spw-plate-keys > li { font-size: 0.84rem; line-height: 1.45; color: var(--ink-soft); overflow-wrap: anywhere; }
+figcaption > .spw-plate-keys { margin-block-end: 0.7rem; }
+.spw-plate-keys--pairs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr)); column-gap: 1rem; }
+.spw-plate-keys--pairs > .spw-plate-keys__whole { grid-column: 1 / -1; }
+/* A line that names a colour begins with a chip cut from the plate. */
+.spw-plate-keys > :is(.plate-warm, .plate-cool, .plate-teal, .plate-blue, .plate-bead, .plate-hair, .plate-face)::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1.7em;
+  block-size: 0.85em;
+  margin-inline-end: 0.55em;
+  vertical-align: -0.08em;
+  border-radius: 2px;
+  background: linear-gradient(var(--plate-pen, var(--plate-hair)) 0 0) center / 62% 3px no-repeat var(--plate-ground);
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+.spw-plate-keys > .plate-bead { --plate-pen: var(--plate-bead); }
+.spw-plate-keys > .plate-face::before { background: var(--plate-face); box-shadow: 0 0 0 1px var(--plate-ink); }
+.spw-plate-keys b, .spw-plate-line b { font: 600 0.96em/1 var(--site-mono-font, "JetBrains Mono", monospace); color: var(--ink); }
+.spw-plate-figure--wide > .spw-plate-art { max-inline-size: calc(var(--plate-size) * 4.6); }
+.spw-plate-figure--wide > .spw-plate-keys { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); max-inline-size: calc(var(--plate-size) * 4.6); }
+.spw-plate-figure > .spw-svg-rail { display: flex; flex-flow: row wrap; gap: 0.4rem; }
+.spw-plate-figure--cap { max-inline-size: 38rem; }
+
+/* One drawing and a short run made from it: side by side once both fit. */
+.spw-plate-figure--spread { grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 0.9rem 1.4rem; align-items: center; }
+.spw-plate-figure--spread > :is(.spw-svg-rail, figcaption) { grid-column: 1 / -1; }
+@container plate-figure (min-width: 58rem) {
+  .spw-plate-figure--spread > .spw-plates { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, calc(var(--plate-size) * 1.1))); }
+}
+.spw-plate-figure--spread > .spw-plate-art { max-inline-size: calc(var(--plate-size) * 4); }
+
+/* One start, two threads: the first plate stands beside both. */
+.spw-plate-fork {
+  --plate-gap: clamp(0.8rem, 2.4cqi, 1.1rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, var(--plate-size)));
+  align-items: center;
+  gap: 1.1rem var(--plate-gap);
+}
+.spw-plate-fork > .spw-plates { grid-column: 2 / -1; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.spw-plate-fork > .spw-plates:first-child { grid-area: 1 / 1 / span 2; grid-template-columns: minmax(0, 1fr); }
+.spw-plate-fork > ol > .spw-plate:first-child::before { margin-inline-start: calc(var(--plate-gap) * -0.8); }
+
+/* ── 6. States ────────────────────────────────────────────────────────────
+   A live event marks the plate it belongs to by its edge alone.
+   ------------------------------------------------------------------------- */
+
+/* Named plates answer a rail chip that points at them, and a link that lands on them. */
+.spw-plate[id] { transition: opacity var(--spw-time-surface, 200ms) var(--spw-ease-surface, ease); }
+:is(.op-node--charged, .spw-plate:target, .spw-plate[data-spw-svg-node-state="focused"]) > .spw-plate-art { outline: 2px solid var(--plate-bead); outline-offset: 2px; }
+:is(.spw-plate-art g, .spw-plate)[data-spw-svg-node-state="dimmed"] { opacity: 0.35; }

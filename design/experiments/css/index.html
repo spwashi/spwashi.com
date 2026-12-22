@@ -16,7 +16,7 @@
     route_family="design experiments systems"
     context="analysis"
     layout="wide"
-    features="operators navigator console themes inspectability promptability svg-surfaces"
+    features="operators navigator console themes inspectability promptability svg-surfaces figure-plates"
     related_routes="/design/|/design/website/|/design/experiments/svg/|/settings/|/about/website/"
     stylesheet_mode="scoped"
 ></spw-page>
@@ -28,7 +28,7 @@
 <body
     data-spw-surface="website"
     data-spw-stylesheet-mode="scoped"
-    data-spw-features="operators navigator console themes inspectability promptability svg-surfaces"
+    data-spw-features="operators navigator console themes inspectability promptability svg-surfaces figure-plates"
     data-spw-route-family="design experiments systems"
     data-spw-context="analysis"
     data-spw-wonder="resonance constraint locality"
@@ -357,34 +357,38 @@
                 </div>
 
                 <div class="design-rule-stage" aria-label="CSS rule anatomy specimen">
-                    <figure class="design-rule-map spw-svg-figure" data-spw-svg-host="css-rule-map" data-spw-svg-persona="designer learner maintainer rendering-model" data-spw-svg-kind="cascade-map" data-spw-svg-pointer="field">
-                        <svg class="spw-svg-surface" data-design-rule-map viewBox="0 0 640 360" role="img" aria-labelledby="css-rule-map-title css-rule-map-desc">
+                    <figure class="spw-plate-figure design-rule-map" data-spw-svg-host="css-rule-map" data-spw-svg-kind="cascade-map" data-spw-svg-persona="designer learner maintainer rendering-model">
+                        <svg class="spw-plate-art spw-plate--projection" viewBox="0 0 360 292" role="img" aria-labelledby="css-rule-map-title css-rule-map-desc" data-design-rule-map>
                             <title id="css-rule-map-title">CSS cascade rule map</title>
                             <desc id="css-rule-map-desc">A three-layer SVG diagram connecting tokens, components, ornament, selector scope, and box model behavior.</desc>
-                            <rect class="spw-svg-frame design-rule-map__frame" x="18" y="18" width="604" height="324"></rect>
-                            <path class="spw-svg-flow design-rule-map__path design-rule-map__path--tokens" d="M110 96 C190 52 278 52 358 96 S492 138 542 92"></path>
-                            <path class="spw-svg-flow design-rule-map__path design-rule-map__path--components" d="M110 180 H542"></path>
-                            <path class="spw-svg-flow design-rule-map__path design-rule-map__path--ornament" d="M110 264 C190 310 278 310 358 264 S492 220 542 268"></path>
                             <g class="design-rule-map__node design-rule-map__node--tokens">
-                                <rect x="68" y="62" width="122" height="68" rx="14"></rect>
-                                <text x="129" y="102" text-anchor="middle">tokens</text>
+                                <path class="design-rule-map__path design-rule-map__path--tokens" d="M134 135.2L262.8 194L134 252.8L5.2 194Z"/>
+                                <path d="M134 148.6h.01M150.6 156.2h.01M167.1 163.8h.01M183.7 171.3h.01M200.2 178.9h.01M216.8 186.4h.01M233.4 194h.01M117.4 156.2h.01M134 163.8h.01M150.6 171.3h.01M167.1 178.9h.01M183.7 186.4h.01M200.2 194h.01M216.8 201.6h.01M100.9 163.8h.01M117.4 171.3h.01M134 178.9h.01M150.6 186.4h.01M167.1 194h.01M183.7 201.6h.01M200.2 209.1h.01M84.3 171.3h.01M100.9 178.9h.01M117.4 186.4h.01M134 194h.01M150.6 201.6h.01M167.1 209.1h.01M183.7 216.7h.01M67.8 178.9h.01M84.3 186.4h.01M100.9 194h.01M117.4 201.6h.01M134 209.1h.01M150.6 216.7h.01M167.1 224.2h.01M51.2 186.4h.01M67.8 194h.01M84.3 201.6h.01M100.9 209.1h.01M117.4 216.7h.01M134 224.2h.01M150.6 231.8h.01M34.6 194h.01M51.2 201.6h.01M67.8 209.1h.01M84.3 216.7h.01M100.9 224.2h.01M117.4 231.8h.01M134 239.4h.01" fill="none" stroke="var(--plate-hair)" stroke-width="4" stroke-linecap="round"/>
+                                <path class="plate-hair" d="M266.8 194H276"/>
+                                <text class="plate-word" x="281" y="198.5">tokens</text>
                             </g>
                             <g class="design-rule-map__node design-rule-map__node--components">
-                                <rect x="252" y="146" width="136" height="68" rx="14"></rect>
-                                <text x="320" y="186" text-anchor="middle">component</text>
+                                <path class="design-rule-map__path design-rule-map__path--components" d="M134 75.2L262.8 134L134 192.8L5.2 134Z"/>
+                                <path class="plate-line" d="M134 87L237 134M237 134L215 144.1M215 144.1L111.9 97M111.9 97L134 87M102.7 101.2L148.7 122.2M148.7 122.2L77 155M77 155L31 134M31 134L102.7 101.2M157.9 126.4L205.8 148.3M205.8 148.3L174.5 162.6M174.5 162.6L126.6 140.7M126.6 140.7L157.9 126.4M117.4 144.9L165.3 166.8M165.3 166.8L134 181M134 181L86.2 159.2M86.2 159.2L117.4 144.9"/>
+                                <path class="plate-hair" d="M266.8 134H276"/>
+                                <text class="plate-word" x="281" y="138.5">component</text>
                             </g>
                             <g class="design-rule-map__node design-rule-map__node--ornament">
-                                <rect x="450" y="230" width="124" height="68" rx="14"></rect>
-                                <text x="512" y="270" text-anchor="middle">ornament</text>
+                                <path class="design-rule-map__path design-rule-map__path--ornament" d="M134 15.2L262.8 74L134 132.8L5.2 74Z"/>
+                                <path class="plate-hair" d="M191.6 100.3c-6.3 2.9-21.1 3.2-30.7 3.3-9.6.1-17.9-2.7-26.9-2.7-9 0-17.3 2.8-26.9 2.7-9.6-.1-24.4-.4-30.7-3.3-6.3-2.9-7.1-9.6-7.3-14-.2-4.4 5.9-8.2 5.9-12.3 0-4.1-6.1-7.9-5.9-12.3 .2-4.4 1-11.1 7.3-14 6.3-2.9 21.1-3.2 30.7-3.3 9.6-.1 17.9 2.7 26.9 2.7 9 0 17.3-2.8 26.9-2.7 9.6.1 24.4.4 30.7 3.3 6.3 2.9 7.1 9.6 7.3 14 .2 4.4-5.9 8.2-5.9 12.3 0 4.1 6.1 7.9 5.9 12.3-.2 4.4-1 11.1-7.3 14zM182 95.9c-5.3 2.4-17.6 2.7-25.6 2.8-8 .1-14.9-2.2-22.4-2.2-7.5 0-14.4 2.3-22.4 2.2-8-.1-20.3-.4-25.6-2.8-5.3-2.4-5.9-8-6.1-11.7-.2-3.7 4.9-6.8 4.9-10.2 0-3.4-5.1-6.5-4.9-10.2 .2-3.6.8-9.3 6.1-11.7 5.3-2.4 17.6-2.7 25.6-2.8 8-.1 14.9 2.2 22.4 2.2 7.5 0 14.4-2.3 22.4-2.2 8 .1 20.3.4 25.6 2.8 5.3 2.4 5.9 8 6.1 11.7 .2 3.7-4.9 6.8-4.9 10.2 0 3.4 5.1 6.5 4.9 10.2-.2 3.7-.8 9.3-6.1 11.7zM172.4 91.5c-4.2 1.9-14.1 2.2-20.5 2.3-6.4.1-11.9-1.8-17.9-1.8-6 0-11.5 1.9-17.9 1.8-6.4-.1-16.3-.4-20.5-2.3-4.2-1.9-4.7-6.4-4.9-9.3-.1-2.9 4-5.5 4-8.2 0-2.7-4.1-5.3-4-8.2 .1-2.9.7-7.4 4.9-9.3 4.2-1.9 14.1-2.2 20.5-2.3 6.4-.1 11.9 1.8 17.9 1.8 6 0 11.5-1.9 17.9-1.8 6.4.1 16.3.4 20.5 2.3 4.2 1.9 4.8 6.4 4.9 9.3 .2 2.9-4 5.5-4 8.2 0 2.7 4.2 5.3 4 8.2-.2 2.9-.7 7.4-4.9 9.3zM162.8 87.2c-3.2 1.5-10.6 1.5-15.4 1.6-4.8 0-8.9-1.3-13.4-1.3-4.5 0-8.6 1.3-13.4 1.3-4.8 0-12.2-.1-15.4-1.6-3.2-1.5-3.6-4.9-3.7-7.1-.1-2.2 3-4.1 3-6.1 0-2-3.1-3.9-3-6.1 .1-2.2.5-5.7 3.7-7.1 3.2-1.5 10.6-1.5 15.4-1.6 4.8 0 8.9 1.3 13.4 1.3 4.5 0 8.6-1.3 13.4-1.3 4.8 0 12.2.1 15.4 1.6 3.2 1.5 3.6 4.9 3.7 7.1 .1 2.2-3 4.1-3 6.1 0 2 3.1 3.9 3 6.1-.1 2.2-.5 5.7-3.7 7.1zM153.2 82.8c-2.1 1-7 1.1-10.2 1.1-3.2 0-6-.9-9-.9-3 0-5.8.9-9 .9-3.2 0-8.1-.1-10.2-1.1-2.1-1-2.3-3.2-2.4-4.7-.1-1.5 1.9-2.7 1.9-4.1 0-1.4-2-2.6-1.9-4.1 .1-1.5.3-3.7 2.4-4.7 2.1-1 7-1.1 10.2-1.1 3.2 0 6 .9 9 .9 3 0 5.8-.9 9-.9 3.2 0 8.1.1 10.2 1.1 2.1 1 2.3 3.2 2.4 4.7 .1 1.5-1.9 2.7-1.9 4.1 0 1.4 2 2.6 1.9 4.1-.1 1.5-.3 3.7-2.4 4.7zM143.6 78.4c-1.1.5-3.5.5-5.1.5-1.6 0-3-.4-4.5-.4-1.5 0-2.9.4-4.5.4-1.6 0-4 0-5.1-.5-1-.5-1.2-1.7-1.2-2.4 0-.7 1-1.3 1-2 0-.7-1-1.3-1-2 0-.7.2-1.9 1.2-2.4 1-.5 3.5-.5 5.1-.5 1.6 0 3 .4 4.5.4 1.5 0 2.9-.4 4.5-.4 1.6 0 4 0 5.1.5 1.1.5 1.2 1.7 1.2 2.4 0 .7-1 1.3-1 2 0 .7 1 1.3 1 2 0 .7-.2 1.9-1.2 2.4z"/>
+                                <path class="plate-hair" d="M266.8 74H276"/>
+                                <text class="plate-word" x="281" y="78.5">ornament</text>
                             </g>
                             <g class="design-rule-map__scope">
-                                <circle cx="320" cy="180" r="118"></circle>
-                                <text x="320" y="321" text-anchor="middle">selector scope changes the address</text>
+                                <circle cx="134" cy="0" r="50" transform="translate(0 74) scale(1 .456)" style="transform-origin:134px 0"/>
+                                <circle cx="134" cy="0" r="50" transform="translate(0 134) scale(1 .456)" style="transform-origin:134px 0"/>
+                                <circle cx="134" cy="0" r="50" transform="translate(0 194) scale(1 .456)" style="transform-origin:134px 0"/>
+                                <text class="plate-word" x="180" y="277" text-anchor="middle">selector scope changes the address</text>
                             </g>
                         </svg>
                         <figcaption>
-                            <strong>Rule map</strong>
-                            <span>The highlighted layer follows the controls. Use the console API to inspect the same state as data.</span>
+                        <strong>Rule map</strong>
+                        <span>The highlighted layer follows the controls. Use the console API to inspect the same state as data.</span>
                         </figcaption>
                     </figure>
 
