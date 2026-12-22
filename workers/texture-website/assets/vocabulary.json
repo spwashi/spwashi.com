@@ -1366,6 +1366,38 @@
       "url": "https://texture.website/tidal-enamel-style.jpg",
       "sw": 250
     },
+    "pine-resin": {
+      "label": "pine resin",
+      "sigil": "!",
+      "preview": "/pine-resin-preview.webp",
+      "note": "copper-amber pine resin running down sage bark; Midjourney V9 living-material study",
+      "url": "https://texture.website/pine-resin-style.jpg",
+      "sw": 250
+    },
+    "cicada-wing": {
+      "label": "cicada wing",
+      "sigil": "?",
+      "preview": "/cicada-wing-preview.webp",
+      "note": "pale veined translucent cicada wings overlapping in warm light; Midjourney V9 living-material study",
+      "url": "https://texture.website/cicada-wing-style.jpg",
+      "sw": 250
+    },
+    "mycelium-paper": {
+      "label": "mycelium paper",
+      "sigil": "^",
+      "preview": "/mycelium-paper-preview.webp",
+      "note": "cream mycelium fiber pressed with bark flecks; Midjourney V9 living-material study",
+      "url": "https://texture.website/mycelium-paper-style.jpg",
+      "sw": 250
+    },
+    "honeycomb-wax": {
+      "label": "honeycomb wax",
+      "sigil": "*",
+      "preview": "/honeycomb-wax-preview.webp",
+      "note": "warm amber wax cells repeating with translucent depth; Midjourney V9 living-material study",
+      "url": "https://texture.website/honeycomb-wax-style.jpg",
+      "sw": 250
+    },
     "random": {
       "label": "random",
       "sigil": "?",
@@ -1536,15 +1568,21 @@
   "views": {
     "minimalist": {
       "name": "Minimalist@",
-      "says": "the stage and one short prompt"
+      "says": "the stage and one short prompt",
+      "brief": "Hold the picture still with one clean sentence. Press p for a bare plate.",
+      "pace": "quiet"
     },
     "prompt-engineer": {
       "name": "PromptEngineer@",
-      "says": "every part of the prompt named, every pivot and technique"
+      "says": "every part of the prompt named, every pivot and technique",
+      "brief": "Every phrase named, every flag exposed. Change one seed or weight and compare.",
+      "pace": "crisp"
     },
     "story-designer": {
       "name": "StoryDesigner@",
-      "says": "a scene with a moment and a trace"
+      "says": "a scene with a moment and a trace",
+      "brief": "Begin with a room, a moment, and what was left behind on the surface.",
+      "pace": "measured"
     }
   }
 }

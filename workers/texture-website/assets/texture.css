@@ -12,7 +12,15 @@
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --serif: "Newsreader", "Iowan Old Style", Charter, Georgia, serif;
   --sans: Inter, "Helvetica Neue", Helvetica, system-ui, sans-serif;
+  --mode-dur: 220ms;
+  --mode-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: light dark;
+}
+body[data-view="minimalist"] { --mode-dur: 340ms; --mode-ease: cubic-bezier(0.22, 0.61, 0.36, 1); }
+body[data-view="prompt-engineer"] { --mode-dur: 120ms; --mode-ease: cubic-bezier(0.32, 0, 0, 1); }
+body[data-view="story-designer"] { --mode-dur: 300ms; --mode-ease: cubic-bezier(0.4, 0, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  :root, body[data-view] { --mode-dur: 0ms; }
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -47,11 +55,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Without the script there is no composition; the catalog carries the page. */
 .slide, .ladders { display: none; }
-body.composed .slide { display: block; margin: 0; border-top: 1.5px solid var(--rule); }
+body.composed .slide { display: block; margin: 0; border-top: 2px solid var(--rule); box-shadow: inset 0 3px 0 var(--ground), inset 0 4px 0 var(--rule-soft); transition: border-color var(--mode-dur) var(--mode-ease); }
 body.composed .ladders:not([hidden]) { display: grid; }
 
-.slide-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; align-items: baseline; padding: 0.9rem 0 0.85rem; font: 500 0.72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.11em; font-variant-numeric: tabular-nums; }
-.slide-head .title { flex: 1 1 16rem; font: 400 clamp(1.8rem, 4.2vw, 2.95rem)/1.05 var(--serif); font-optical-sizing: auto; font-variation-settings: "opsz" 72; text-transform: none; letter-spacing: -0.024em; text-wrap: balance; }
+.mode-brief { margin: 0; padding: 0.35rem 0 0.55rem; border-bottom: 1px solid var(--faint); font: 300 0.92rem/1.45 var(--serif); font-optical-sizing: auto; color: var(--muted); text-wrap: pretty; transition: color var(--mode-dur) var(--mode-ease); }
+body.composed[data-view="prompt-engineer"] .mode-brief { font: 400 0.74rem/1.45 var(--mono); letter-spacing: 0.02em; }
+body.composed[data-view="story-designer"] .mode-brief { font-style: italic; color: color-mix(in srgb, var(--ink) 74%, var(--accent) 26%); }
+body.composed[data-view="minimalist"] .mode-brief { text-align: center; border-bottom-color: transparent; }
+
+.slide-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; align-items: baseline; padding: 0.85rem 0 0.85rem; font: 500 0.72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.11em; font-variant-numeric: tabular-nums; }
+.slide-head .title { flex: 1 1 16rem; font: 400 clamp(1.7rem, 1.15rem + 2.3vw, 3.1rem)/1.04 var(--serif); font-optical-sizing: auto; font-variation-settings: "opsz" 72; text-transform: none; letter-spacing: -0.026em; text-wrap: balance; transition: letter-spacing var(--mode-dur) var(--mode-ease), color var(--mode-dur) var(--mode-ease); }
+body.composed[data-view="minimalist"] .slide-head { justify-content: center; text-align: center; }
+body.composed[data-view="minimalist"] .slide-head .title { letter-spacing: -0.03em; }
 .slide-head .fig { color: var(--accent); font-weight: 600; }
 .slide-head .when { color: var(--muted); }
 
@@ -84,6 +99,12 @@ body.composed .ladders:not([hidden]) { display: grid; }
 .study-pill img { width: 24px; height: 24px; object-fit: cover; display: block; border-radius: 1px; }
 .study-pill:hover { border-color: var(--rule-soft); }
 .study-pill[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--ground)); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+.jazz-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.45rem; padding-top: 0.45rem; border-top: 1px dashed var(--faint); }
+.jazz-bar .key { margin-right: 0.2rem; }
+.jazz-btn { min-height: 32px; padding: 0.32em 0.72em; font: 500 0.68rem/1 var(--mono); text-transform: lowercase; letter-spacing: 0.05em; border: 1px solid var(--rule-soft); background: var(--ground); color: var(--ink); transition: background-color var(--mode-dur) var(--mode-ease), border-color var(--mode-dur) var(--mode-ease), color var(--mode-dur) var(--mode-ease); }
+.jazz-btn--lead { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--ground)); }
+.jazz-btn--lead:hover { background: var(--accent); color: var(--ground); border-color: var(--accent); }
+.jazz-note { margin-left: auto; font: 400 0.72rem/1.3 var(--mono); color: var(--muted); }
 .gradient-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.55rem 1.25rem; }
 .gradient-field { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.55rem; font: 500 0.66rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 .gradient-field output { font-variant-numeric: tabular-nums; color: var(--ink); min-width: 3.2ch; text-align: right; }
@@ -250,15 +271,42 @@ body.composed[data-view="prompt-engineer"] .band-make { border-top-color: var(--
   }
 }
 
-/* The square style card: the sketch, the day marked in its corners, a band of words. */
-.style-card { position: relative; aspect-ratio: 1 / 1; width: min(100% - 1.8rem, 30rem); margin: 0 auto 0.9rem; overflow: hidden; outline: 1px solid var(--rule); background: var(--faint); }
+/* Social framing & creative Midjourney slice presets on the style card. */
+.social-studio { display: grid; gap: 0.45rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint); background: color-mix(in srgb, var(--ink) 2.2%, var(--paper-lift)); }
+.social-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; }
+.social-row .key { min-width: 3.4rem; }
+.social-chip { min-height: 30px; padding: 0.25em 0.62em; font: 500 0.66rem/1 var(--mono); text-transform: lowercase; letter-spacing: 0.04em; border: 1px solid var(--faint); background: var(--ground); color: var(--muted); }
+.social-chip:hover { color: var(--ink); border-color: var(--rule-soft); }
+.social-chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.social-export { margin-left: auto; border-color: var(--accent); color: var(--accent); }
+.social-export:hover { background: var(--accent); color: var(--ground); }
+.social-stage { padding: 1rem 1.1rem 1.15rem; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 3%, var(--ground)); }
+.style-card { position: relative; aspect-ratio: var(--card-ratio, 1 / 1); width: min(100%, var(--card-max, 30rem)); margin: 0 auto; overflow: hidden; outline: 1px solid var(--rule); background: var(--band, var(--faint)); transition: aspect-ratio var(--mode-dur) var(--mode-ease), width var(--mode-dur) var(--mode-ease); }
+.style-card.frame-og { --card-ratio: 1200 / 630; --card-max: 38rem; }
+.style-card.frame-cinema { --card-ratio: 16 / 9; --card-max: 38rem; }
+.style-card.frame-portrait { --card-ratio: 4 / 5; --card-max: 25rem; }
+.style-card.frame-story { --card-ratio: 9 / 16; --card-max: 19rem; }
 .style-card .layers { position: absolute; inset: 0; }
-.style-mark { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 0.55rem 0.8rem; background: var(--band); color: var(--band-ink); font: 0.78rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.style-card .style-study { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--study-alpha, 0); mix-blend-mode: soft-light; pointer-events: none; }
+.style-card .style-fold { position: absolute; inset: 0; display: grid; place-items: center; padding: 7%; color: var(--band-ink); opacity: 0.72; pointer-events: none; }
+.style-card .style-fold:empty { display: none; }
+.style-card .style-fold svg { width: 100%; height: 100%; display: block; }
+.style-card .style-art { position: absolute; inset: 0; overflow: hidden; }
+.style-card.slice-inset .style-art { inset: 3.1rem 1.35rem 5.4rem; outline: 1px solid color-mix(in srgb, var(--band-ink) 26%, transparent); }
+.style-card.slice-split .style-art { inset: 0 38% 0 0; }
+.style-card.slice-split .style-mark { inset: 0 0 auto 62%; border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 16%, transparent); }
+.style-card.slice-split .style-band { inset: 2.4rem 0 0 62%; display: flex; align-items: center; }
+.style-card.slice-filmstrip .style-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--band); inset: 2.6rem 0 4.6rem; }
+.style-card.slice-filmstrip .style-pane { position: relative; overflow: hidden; }
+.style-card.slice-filmstrip .style-pane img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.style-card.slice-corner .style-art { inset: 0; }
+.style-card.slice-corner .style-band { inset: 14% 11%; display: flex; flex-direction: column; justify-content: center; gap: 0.45rem; border: 1px solid color-mix(in srgb, var(--band-ink) 22%, transparent); background: color-mix(in srgb, var(--band) 92%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.style-mark { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; padding: 0.5rem 0.8rem; background: var(--band); color: var(--band-ink); font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .style-mark span:first-child { color: var(--band-mark); }
-.style-band { position: absolute; inset: auto 0 0; margin: 0; padding: 0.85rem; background: var(--band); color: var(--band-ink); font: 400 1rem/1.38 var(--serif); font-optical-sizing: auto; }
-.style-card.face-title .style-band { font: 500 1.65rem/1.12 var(--serif); font-optical-sizing: auto; }
-.style-card.face-spw .style-band, .style-card.face-facets .style-band { font: 0.82rem/1.4 var(--mono); }
-body.composed[data-view="minimalist"] .style-card { display: none; }
+.style-band { position: absolute; inset: auto 0 0; z-index: 3; margin: 0; padding: 0.8rem 0.9rem; background: var(--band); color: var(--band-ink); font: 400 0.98rem/1.38 var(--serif); font-optical-sizing: auto; text-wrap: pretty; }
+.style-card.face-title .style-band { font: 500 clamp(1.15rem, 2.2vw, 1.6rem)/1.12 var(--serif); font-optical-sizing: auto; text-wrap: balance; }
+.style-card.face-spw .style-band, .style-card.face-facets .style-band { font: 0.78rem/1.4 var(--mono); }
+body.composed[data-view="minimalist"] :is(.social-studio, .social-stage, .style-card) { display: none; }
 
 /* Images to hand an image model: each material's file, its link, one click to copy it. */
 .images { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.6rem 0.9rem; border-top: 1px solid var(--faint); }
@@ -413,6 +461,7 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 
 /* Clean still capture (clean-still.js): show only the active texture stage and chosen context, hiding all unselected options. */
 :root[data-still] .views,
+:root[data-still] .mode-brief,
 :root[data-still] .tile-toggle,
 :root[data-still] .split-toggle,
 :root[data-still] .split-handle,
@@ -433,7 +482,7 @@ body.composed[data-view="minimalist"] .style-card { display: none; }
 :root[data-still="pure"] .still-context { display: none; }
 :root[data-still="pure"] .slide { border-top: 0; }
 @media (pointer: coarse) {
-  .rungs button, .rungs a, .views a, .ext, .pivot button, .pivot-link, .tools button, .tools a, .spw-persona-btn, .spw-slot, .tile-toggle, .fold-rail select, .fold-next, .layer-input, .layer-add, .layer-reset, .rel-select, .catalog-filters button, .day-step, .stepper button, .studio-toggle, .panel-actions .action { min-height: 44px; }
+  .rungs button, .rungs a, .views a, .ext, .pivot button, .pivot-link, .tools button, .tools a, .spw-persona-btn, .spw-slot, .tile-toggle, .fold-rail select, .fold-next, .jazz-btn, .social-chip, .layer-input, .layer-add, .layer-reset, .rel-select, .catalog-filters button, .day-step, .stepper button, .studio-toggle, .panel-actions .action { min-height: 44px; }
   .gradient-field input[type="range"] { min-height: 44px; }
 }
 
@@ -466,6 +515,7 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
     display: flex; flex-direction: column; margin: 0; border-top: 0;
   }
   body.composed:not(.studio-open) .views,
+  body.composed:not(.studio-open) .mode-brief,
   body.composed:not(.studio-open) .slide-head,
   body.composed:not(.studio-open) .layer-bar,
   body.composed:not(.studio-open) .day-prompt,
@@ -502,6 +552,8 @@ body.composed .panel-line:not([hidden]) { display: block; margin: 0.35rem 0 0; f
   /* The title already names the two materials. The relation lives in the sentence.
      Adding a layer is studio work, and the bar was a second row the phone could not hold. */
   body.composed:not(.studio-open) .layer-bar,
+  body.composed:not(.studio-open) .mode-brief,
+  body.composed:not(.studio-open) .fold-rail,
   body.composed:not(.studio-open) .shader-console { display: none; }
   body.composed:not(.studio-open) .day-prompt:not([hidden]) {
     display: -webkit-box; -webkit-line-clamp: 2; margin: 0.2rem 0 0; font-size: 0.88rem; line-height: 1.25;

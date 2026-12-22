@@ -265,7 +265,22 @@ export const PIVOTS = Object.freeze([
 
 /** The views: a name before @ is whose eyes the page is seen through. */
 export const VIEWS = Object.freeze({
-  minimalist: { name: "Minimalist@", says: "the stage and one short prompt" },
-  "prompt-engineer": { name: "PromptEngineer@", says: "every part of the prompt named, every pivot and technique" },
-  "story-designer": { name: "StoryDesigner@", says: "a scene with a moment and a trace" },
+  minimalist: {
+    name: "Minimalist@",
+    says: "the stage and one short prompt",
+    brief: "Hold the picture still with one clean sentence. Press p for a bare plate.",
+    pace: "quiet",
+  },
+  "prompt-engineer": {
+    name: "PromptEngineer@",
+    says: "every part of the prompt named, every pivot and technique",
+    brief: "Every phrase named, every flag exposed. Change one seed or weight and compare.",
+    pace: "crisp",
+  },
+  "story-designer": {
+    name: "StoryDesigner@",
+    says: "a scene with a moment and a trace",
+    brief: "Begin with a room, a moment, and what was left behind on the surface.",
+    pace: "measured",
+  },
 });

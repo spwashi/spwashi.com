@@ -119,9 +119,16 @@ test('the page installs: a manifest, a home-screen mark, and a shell that keeps 
 
 test('symmetry rail and shared folio-pattern.js carry cleanly in the shell', async () => {
   const page = readFileSync(path.join(assets, 'index.html'), 'utf8');
-  assert.ok(page.includes('class="fold-print"') && page.includes('class="fold-rail"'));
+  assert.ok(page.includes('class="fold-print"') && page.includes('class="fold-rail"') && page.includes('class="mode-brief"'));
   const sw = readFileSync(path.join(assets, 'sw.js'), 'utf8');
   assert.ok(sw.includes('"/folio-pattern.js"'));
+  for (const key of ['pine-resin', 'cicada-wing', 'mycelium-paper', 'honeycomb-wax']) {
+    const ref = STYLE_REFS[key];
+    assert.ok(ref && existsSync(path.join(assets, ref.preview.slice(1))), `${key} preview carried`);
+    assert.ok(readFileSync(path.join(assets, ref.preview.slice(1))).length < 10 * 1024, `${key} preview small`);
+    assert.ok(readFileSync(path.join(assets, `${key}-style.jpg`)).length < 200 * 1024, `${key} style small`);
+  }
+  for (const view of Object.values(VIEWS)) assert.ok(view.brief && view.pace, `${view.name} has brief and pace`);
   const { patternSvg, readPattern } = await import('../assets/folio-pattern.js');
   const spec = readPattern(new URLSearchParams('pattern=cell&order=6&depth=3&seed=991'));
   assert.match(patternSvg({ ...spec, stroke: 'currentColor' }), /stroke="currentColor"/);

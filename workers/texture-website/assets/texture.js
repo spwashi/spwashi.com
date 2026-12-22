@@ -26,7 +26,27 @@ import { patternPhrase, patternSvg, patterns, readPattern } from "/folio-pattern
 const MARKS = ".^*~=@?!%";
 const NO = "--no text, letters, logo, watermark";
 const LEARNED = "texture.learned";
+const STUDIO_BRIEF = "Two materials, a Midjourney reference pool, and a lamp you can aim across the plate.";
+const SOCIAL_FRAMES = Object.freeze({
+  square: { label: "1:1 square", w: 1080, h: 1080 },
+  og: { label: "1.91:1 OG", w: 1200, h: 630 },
+  portrait: { label: "4:5 sheet", w: 1080, h: 1350 },
+  story: { label: "9:16 story", w: 1080, h: 1920 },
+  cinema: { label: "16:9 slide", w: 1920, h: 1080 },
+});
+const SOCIAL_SLICES = Object.freeze({
+  full: "full plate",
+  split: "editorial split",
+  inset: "gallery mat",
+  filmstrip: "triptych slice",
+  corner: "living edge",
+});
 const $ = (selector) => document.querySelector(selector);
+const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+const withTransition = (fn) => {
+  if (!reduceMotion() && typeof document.startViewTransition === "function") document.startViewTransition(fn);
+  else fn();
+};
 
 /** True when the property has a setter. `list` on an input is a getter only; assigning it throws and used to drop the whole studio. */
 function writable(obj, key) {
@@ -106,8 +126,12 @@ function stateOf(url, vocab) {
   const mix = Number.parseFloat(q.get("palMix") ?? "1");
   const parsedSeed = num("seed", 0, 4294967295);
   const symmetry = readPattern(q, { pattern: "", order: 6, depth: 3, seed: parsedSeed ?? (dayNumber(day) * 97 + 13) });
+  const rawFrame = slug(q.get("frame") ?? "");
+  const frame = rawFrame in SOCIAL_FRAMES ? rawFrame : "square";
+  const rawSlice = slug(q.get("slice") ?? "");
+  const slice = rawSlice in SOCIAL_SLICES ? rawSlice : "full";
   return {
-    day, ladders, view, posture, gradients, baseGradients, craft, symmetry, paletteMix: Number.isFinite(mix) ? Math.max(0, Math.min(1, mix)) : 1,
+    day, ladders, view, posture, gradients, baseGradients, craft, symmetry, frame, slice, paletteMix: Number.isFinite(mix) ? Math.max(0, Math.min(1, mix)) : 1,
     params: { chaos: num("chaos", 0, 100), weird: num("weird", 0, 3000), stylize: num("stylize", 0, 1000), seed: parsedSeed, sw: num("sw", 0, 1000), raw: q.has("raw"), v82: q.get("v") === "8.2", sref, srefCustom },
     perm: q.get("perm") in vocab.ladders ? q.get("perm") : null,
     weigh: q.has("weigh"),
@@ -524,7 +548,64 @@ function drawShaderConsole(vocab, state, url, stageGl, onCommit, library) {
   const mixInput = node("input", { type: "range", min: "0", max: "1", step: "0.01", value: String(state.paletteMix), "aria-label": "Palette intensity" });
   mixInput.addEventListener("input", () => { const value = Number(mixInput.value); mixOut.textContent = `${Math.round(value * 100)}%`; stageGl?.setPaletteMix(value); });
   mixInput.addEventListener("change", () => { url.searchParams.set("palMix", Number(mixInput.value).toFixed(2)); onCommit(); });
-  host.replaceChildren(studyStrip, local, modes, grid, node("label", { class: "gradient-field palette-mix" }, [node("span", {}, ["palette mix"]), mixInput, mixOut]));
+
+  // UI jazz bar: playful, reversible improvisations over the 8-piece Midjourney reference pool.
+  const sliceKeys = Object.keys(SOCIAL_SLICES);
+  const studyModes = ["infuse", "relight", "blend"];
+  const lampDirs = ["left", "above", "right", "below"];
+  const riffStudy = (stride) => {
+    const idx = STUDY_INGREDIENTS.findIndex((s) => s.id === activeSref);
+    return STUDY_INGREDIENTS[(idx < 0 ? 0 : idx + stride) % STUDY_INGREDIENTS.length];
+  };
+  const jazzBar = node("div", { class: "jazz-bar", role: "group", "aria-label": "Midjourney reference pool jazz moves" }, [
+    node("span", { class: "key" }, ["ui jazz"]),
+    node("button", { type: "button", class: "jazz-btn jazz-btn--lead", title: "Sample the next Midjourney study with its paired symmetry cut and light", onclick: () => {
+      library.clear();
+      const next = riffStudy(3);
+      const nextSeed = (((Math.imul(state.symmetry?.seed ?? 13, 1664525) + 1013904223) >>> 0) % 999_983) + 1;
+      url.searchParams.set("sref", next.id);
+      url.searchParams.delete("sref-url");
+      url.searchParams.set("infuse", "0.58");
+      url.searchParams.set("sw", "320");
+      url.searchParams.set("pattern", next.cut || "seam");
+      url.searchParams.set("seed", String(nextSeed));
+      if (next.light) url.searchParams.set("light", slug(next.light));
+      withTransition(onCommit);
+    } }, ["riff pool"]),
+    node("button", { type: "button", class: "jazz-btn", title: "Hold material and seed steady; trade Midjourney study, repeats, and lamp angle", onclick: () => {
+      library.clear();
+      const next = riffStudy(1);
+      const orders = [6, 8, 5, 10, 4];
+      const nextOrder = orders[(orders.indexOf(state.symmetry?.order ?? 6) + 1) % orders.length];
+      const nextFrom = lampDirs[(lampDirs.indexOf(state.from) + 1) % lampDirs.length];
+      url.searchParams.set("sref", next.id);
+      url.searchParams.set("infuse", "0.52");
+      url.searchParams.set("pattern", next.cut || "pane");
+      url.searchParams.set("order", String(nextOrder));
+      url.searchParams.set("from", nextFrom);
+      withTransition(onCommit);
+    } }, ["call & response"]),
+    node("button", { type: "button", class: "jazz-btn", title: "Flip figure/ground study mode and cycle the social card slice", onclick: () => {
+      const nextMode = studyModes[(studyModes.indexOf(state.studyMode) + 1) % studyModes.length];
+      const nextSlice = sliceKeys[(sliceKeys.indexOf(state.slice) + 1) % sliceKeys.length];
+      url.searchParams.set("study-mode", nextMode);
+      url.searchParams.set("slice", nextSlice);
+      if (!hasStudy) {
+        url.searchParams.set("sref", STUDY_INGREDIENTS[4]?.id ?? STUDY_INGREDIENTS[0].id);
+        url.searchParams.set("infuse", "0.55");
+      }
+      withTransition(onCommit);
+    } }, ["invert slice"]),
+    node("button", { type: "button", class: "jazz-btn", title: "Return to a calm, uninflected paper plate", onclick: () => {
+      library.clear();
+      for (const k of ["sref", "sref-url", "infuse", "pattern", "order", "depth", "from"]) url.searchParams.delete(k);
+      url.searchParams.set("slice", "full");
+      withTransition(onCommit);
+    } }, ["quiet rest"]),
+    node("span", { class: "jazz-note" }, [`${STUDY_INGREDIENTS.length} studies · ${state.slice}`]),
+  ]);
+
+  host.replaceChildren(studyStrip, jazzBar, local, modes, grid, node("label", { class: "gradient-field palette-mix" }, [node("span", {}, ["palette mix"]), mixInput, mixOut]));
 }
 
 /* ── the slide, the ladders, the prompts ─────────────────────── */
@@ -532,6 +613,8 @@ function drawShaderConsole(vocab, state, url, stageGl, onCommit, library) {
 const figureOf = (iso) => dayNumber(iso) - dayNumber(`${iso.slice(0, 4)}-01-01`) + 1;
 
 function drawSlide(vocab, state, onDay) {
+  const brief = $(".mode-brief");
+  if (brief) brief.textContent = vocab.views[state.view]?.brief ?? STUDIO_BRIEF;
   $(".slide .fig").textContent = `Fig. ${figureOf(state.day)}`;
   $(".slide .title").textContent = state.layers.map(({ material }) => material.word).join(" · ");
   const when = $(".slide .when");
@@ -1001,42 +1084,259 @@ function faceText(vocab, state) {
 const lines = (text, n) => text.split(" ").reduce((out, word) => { const last = out[out.length - 1]; if (last && (last + " " + word).length <= n) out[out.length - 1] = `${last} ${word}`; else out.push(word); return out; }, []);
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-/** The card as one SVG file: the sketch in a foreignObject under its filter, the band and the day's mark as type. */
+/** The card as one SVG file at the selected social frame ratio. */
 function styleCardSvg(vocab, state, address) {
   const tone = TONES[state.ladders.tone];
-  // Images by their full address, so the card still draws once it is saved elsewhere.
+  const { w, h } = SOCIAL_FRAMES[state.frame] ?? SOCIAL_FRAMES.square;
   const layers = [...$(".layers").children].map((layer) => `<div xmlns="http://www.w3.org/1999/xhtml" style="${esc(`position:absolute;inset:0;background-repeat:repeat;${layer.style.cssText.replaceAll('url("/', `url("${ORIGIN}/`)}`)}"></div>`).join("");
   const text = faceText(vocab, state);
   const big = state.ladders.face === "title";
-  const body = lines(text, big ? 26 : 46).slice(0, big ? 3 : 6);
-  const size = big ? 64 : 34, lead = big ? 72 : 44;
-  const bandTop = 1080 - 120 - body.length * lead;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  const split = state.slice === "split";
+  const pad = Math.round(w * 0.045);
+  const colW = split ? Math.round(w * 0.38) : w;
+  const chars = big ? Math.max(14, Math.round(colW / 38)) : Math.max(24, Math.round(colW / 22));
+  const body = lines(text, chars).slice(0, big ? 4 : 6);
+  const size = big ? Math.round(Math.min(w, h) * 0.056) : Math.round(Math.min(w, h) * 0.031);
+  const lead = Math.round(size * 1.24);
+  const artW = split ? Math.round(w * 0.62) : w;
+  const bandTop = split ? 88 : h - Math.round(h * 0.09) - body.length * lead - 34;
+  const textX = split ? artW + pad : pad;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
 <defs><filter id="material" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">${filterMarkup(state, vocab.palettes, vocab.lightFrom)}</filter></defs>
-<foreignObject x="0" y="0" width="1080" height="1080"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:1080px;height:1080px;filter:url(#material)">${layers}</div></foreignObject>
-<rect x="0" y="0" width="1080" height="96" fill="${tone.band}"/>
-<text x="48" y="62" font-family="ui-monospace, Menlo, monospace" font-size="30" letter-spacing="3" fill="${tone.mark}">FIG. ${figureOf(state.day)}</text>
-<text x="1032" y="62" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="30" letter-spacing="3" fill="${tone.ink}">${state.day}</text>
-<rect x="0" y="${bandTop}" width="1080" height="${1080 - bandTop}" fill="${tone.band}"/>
-${body.map((line, i) => `<text x="48" y="${bandTop + 64 + i * lead}" font-family="Georgia, serif" font-size="${size}" fill="${tone.ink}">${esc(line)}</text>`).join("\n")}
-<text x="48" y="1048" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="${tone.mark}">${esc(address.replace(/^https?:\/\//, "").slice(0, 84))}</text>
+<rect width="${w}" height="${h}" fill="${tone.band}"/>
+<foreignObject x="0" y="0" width="${artW}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${artW}px;height:${h}px;filter:url(#material)">${layers}</div></foreignObject>
+<rect x="${split ? artW : 0}" y="0" width="${colW}" height="88" fill="${tone.band}"/>
+<text x="${textX}" y="56" font-family="ui-monospace, Menlo, monospace" font-size="26" letter-spacing="3" fill="${tone.mark}">FIG. ${figureOf(state.day)}</text>
+<text x="${w - pad}" y="56" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="26" letter-spacing="3" fill="${tone.ink}">${state.day}</text>
+<rect x="${split ? artW : 0}" y="${bandTop}" width="${colW}" height="${h - bandTop}" fill="${tone.band}"/>
+${body.map((line, i) => `<text x="${textX}" y="${bandTop + Math.round(size * 1.45) + i * lead}" font-family="Georgia, serif" font-size="${size}" fill="${tone.ink}">${esc(line)}</text>`).join("\n")}
+<text x="${textX}" y="${h - 28}" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="${tone.mark}">${esc(address.replace(/^https?:\/\//, "").slice(0, split ? 36 : 80))}</text>
 </svg>
 `;
 }
 
-/** The card on the page, square, as it will be saved. */
-function drawStyleCard(vocab, state) {
+/** Rasterize the active social frame preset directly to PNG (no foreignObject issues when posting). */
+async function exportSocialPng(vocab, state, address, filename) {
+  const { w, h } = SOCIAL_FRAMES[state.frame] ?? SOCIAL_FRAMES.square;
   const tone = TONES[state.ladders.tone];
-  const sketch = $(".layers").cloneNode(true);
-  const square = node("figure", { class: `style-card face-${state.ladders.face}`, "aria-label": "Square style card" }, [
-    sketch,
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const loadImg = (src) => new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+  const coverDraw = (img, x, y, dw, dh) => {
+    if (!img) return;
+    const r = Math.max(dw / img.width, dh / img.height);
+    const sw = dw / r, sh = dh / r;
+    ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, dw, dh);
+  };
+  const tileDraw = (img, x, y, dw, dh) => {
+    if (!img) return;
+    const pat = ctx.createPattern(img, "repeat");
+    if (!pat) return coverDraw(img, x, y, dw, dh);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, dw, dh);
+    ctx.clip();
+    ctx.fillStyle = pat;
+    ctx.fillRect(x, y, dw, dh);
+    ctx.restore();
+  };
+
+  const primary = state.layers.find(({ material }) => material.cls)?.material ?? null;
+  const studyUrl = studySrcFor(vocab, state);
+  const symSvg = state.symmetry?.pattern ? patternSvg({ ...state.symmetry, stroke: tone.ink }) : "";
+  const symUrl = symSvg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(symSvg)}` : "";
+  const [matImg, studyImg, symImg] = await Promise.all([
+    loadImg(primary ? `/${primary.slug}.png` : ""),
+    loadImg(studyUrl),
+    loadImg(symUrl),
+  ]);
+
+  ctx.fillStyle = tone.band;
+  ctx.fillRect(0, 0, w, h);
+
+  const split = state.slice === "split";
+  const inset = state.slice === "inset";
+  const filmstrip = state.slice === "filmstrip";
+  const corner = state.slice === "corner";
+  const pad = Math.round(w * 0.045);
+  const headerH = Math.round(Math.min(w, h) * 0.082);
+  const text = faceText(vocab, state);
+  const big = state.ladders.face === "title";
+  const colW = split ? Math.round(w * 0.38) : (corner ? Math.round(w * 0.78) : w);
+  const fontSize = big ? Math.round(Math.min(w, h) * 0.054) : Math.round(Math.min(w, h) * 0.03);
+  const lineH = Math.round(fontSize * 1.28);
+  const bodyLines = lines(text, big ? Math.max(14, Math.round(colW / (fontSize * 0.58))) : Math.max(22, Math.round(colW / (fontSize * 0.56)))).slice(0, big ? 4 : 6);
+  const footerH = Math.round(bodyLines.length * lineH + Math.min(w, h) * 0.11);
+
+  const drawComposite = (x, y, dw, dh) => {
+    tileDraw(matImg, x, y, dw, dh);
+    if (studyImg) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0.42, state.baseGradients?.infuse ?? 0.55);
+      coverDraw(studyImg, x, y, dw, dh);
+      ctx.restore();
+    }
+    if (symImg) {
+      const s = Math.min(dw, dh) * 0.86;
+      ctx.save();
+      ctx.globalAlpha = 0.78;
+      ctx.drawImage(symImg, x + (dw - s) / 2, y + (dh - s) / 2, s, s);
+      ctx.restore();
+    }
+  };
+
+  if (filmstrip) {
+    const y = headerH, dh = h - headerH - footerH, gap = 6, pw = (w - gap * 2) / 3;
+    tileDraw(matImg, 0, y, pw, dh);
+    coverDraw(studyImg || matImg, pw + gap, y, pw, dh);
+    drawComposite((pw + gap) * 2, y, pw, dh);
+  } else if (split) {
+    drawComposite(0, 0, Math.round(w * 0.62), h);
+  } else if (inset) {
+    const mx = Math.round(w * 0.06), my = headerH + Math.round(h * 0.025);
+    const dw = w - mx * 2, dh = h - my - footerH - Math.round(h * 0.025);
+    drawComposite(mx, my, dw, dh);
+    ctx.strokeStyle = tone.ink;
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(mx, my, dw, dh);
+    ctx.globalAlpha = 1;
+  } else {
+    drawComposite(0, 0, w, h);
+  }
+
+  // Register bar + typographic band
+  const bandX = split ? Math.round(w * 0.62) : (corner ? Math.round(w * 0.11) : 0);
+  const bandW = split ? w - bandX : (corner ? Math.round(w * 0.78) : w);
+  if (!corner) {
+    ctx.fillStyle = tone.band;
+    ctx.fillRect(split ? bandX : 0, 0, split ? bandW : w, headerH);
+    ctx.fillRect(bandX, split ? headerH : h - footerH, bandW, split ? h - headerH : footerH);
+  } else {
+    const cy = Math.round(h * 0.16), ch = Math.round(h * 0.68);
+    ctx.fillStyle = tone.band;
+    ctx.globalAlpha = 0.92;
+    ctx.fillRect(bandX, cy, bandW, ch);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = tone.ink;
+    ctx.globalAlpha = 0.25;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(bandX, cy, bandW, ch);
+    ctx.globalAlpha = 1;
+  }
+
+  const monoSize = Math.round(Math.min(w, h) * 0.023);
+  ctx.font = `600 ${monoSize}px ui-monospace, Menlo, monospace`;
+  ctx.fillStyle = tone.mark;
+  const markX = split ? bandX + pad : (corner ? bandX + pad : pad);
+  const markY = corner ? Math.round(h * 0.16) + monoSize + pad : Math.round(headerH * 0.64);
+  ctx.fillText(`FIG. ${figureOf(state.day)}`, markX, markY);
+  ctx.fillStyle = tone.ink;
+  ctx.textAlign = "right";
+  ctx.fillText(state.day, (corner ? bandX + bandW : w) - pad, markY);
+  ctx.textAlign = "left";
+
+  ctx.font = `${big ? 500 : 400} ${fontSize}px Georgia, serif`;
+  ctx.fillStyle = tone.ink;
+  const textStartY = split
+    ? Math.round(h * 0.44) - Math.round((bodyLines.length * lineH) / 2)
+    : corner
+      ? Math.round(h * 0.5) - Math.round((bodyLines.length * lineH) / 2)
+      : h - footerH + Math.round(fontSize * 1.45);
+  bodyLines.forEach((line, i) => ctx.fillText(line, markX, textStartY + i * lineH));
+
+  ctx.font = `500 ${Math.round(monoSize * 0.85)}px ui-monospace, Menlo, monospace`;
+  ctx.fillStyle = tone.mark;
+  const footY = corner ? Math.round(h * 0.84) - pad : h - Math.round(monoSize * 1.1);
+  ctx.fillText(address.replace(/^https?:\/\//, "").slice(0, split ? 34 : 72), markX, footY);
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  if (!blob) return;
+  const href = URL.createObjectURL(blob);
+  const link = node("a", { href, download: `${filename}-${state.frame}-${state.slice}.png` });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(href), 1500);
+}
+
+/** The social card preview + framing & slice preset studio. */
+function drawStyleCard(vocab, state, url, address, filename, onCommit) {
+  const tone = TONES[state.ladders.tone];
+  const studyUrl = studySrcFor(vocab, state);
+  const symSvg = state.symmetry?.pattern ? patternSvg({ ...state.symmetry, stroke: "currentColor" }) : "";
+
+  const makeArt = () => {
+    if (state.slice === "filmstrip") {
+      const p1 = node("div", { class: "style-pane" }, [$(".layers").cloneNode(true)]);
+      const p2 = node("div", { class: "style-pane" }, [studyUrl ? node("img", { src: studyUrl, alt: "" }) : $(".layers").cloneNode(true)]);
+      const p3Fold = node("div", { class: "style-fold", "aria-hidden": "true" });
+      if (symSvg) p3Fold.innerHTML = symSvg;
+      const p3 = node("div", { class: "style-pane" }, [$(".layers").cloneNode(true), p3Fold]);
+      return node("div", { class: "style-art" }, [p1, p2, p3]);
+    }
+    const children = [$(".layers").cloneNode(true)];
+    if (studyUrl) children.push(node("img", { class: "style-study", src: studyUrl, alt: "" }));
+    const fold = node("div", { class: "style-fold", "aria-hidden": "true" });
+    if (symSvg) fold.innerHTML = symSvg;
+    children.push(fold);
+    return node("div", { class: "style-art" }, children);
+  };
+
+  const card = node("figure", { class: `style-card face-${state.ladders.face} frame-${state.frame} slice-${state.slice}`, "aria-label": `${SOCIAL_FRAMES[state.frame]?.label ?? "Square"} style card` }, [
+    makeArt(),
     node("figcaption", { class: "style-mark" }, [node("span", {}, [`Fig. ${figureOf(state.day)}`]), node("span", {}, [state.day])]),
     node("p", { class: "style-band" }, [faceText(vocab, state)]),
   ]);
-  square.style.setProperty("--band", tone.band);
-  square.style.setProperty("--band-ink", tone.ink);
-  square.style.setProperty("--band-mark", tone.mark);
-  return square;
+  card.style.setProperty("--band", tone.band);
+  card.style.setProperty("--band-ink", tone.ink);
+  card.style.setProperty("--band-mark", tone.mark);
+  card.style.setProperty("--study-alpha", studyUrl ? String(Math.max(0.4, state.baseGradients?.infuse ?? 0.55)) : "0");
+
+  const studio = node("div", { class: "social-studio", role: "group", "aria-label": "Social framing and slice presets" }, [
+    node("div", { class: "social-row" }, [
+      node("span", { class: "key" }, ["frame"]),
+      ...Object.entries(SOCIAL_FRAMES).map(([key, info]) => node("button", {
+        type: "button",
+        class: "social-chip",
+        "aria-pressed": String(state.frame === key),
+        onclick: () => {
+          url.searchParams.set("frame", key);
+          withTransition(onCommit);
+        },
+      }, [info.label])),
+      node("button", {
+        type: "button",
+        class: "social-chip social-export",
+        onclick: () => { void exportSocialPng(vocab, state, address, filename); },
+      }, [`save ${SOCIAL_FRAMES[state.frame]?.w}×${SOCIAL_FRAMES[state.frame]?.h} png`]),
+    ]),
+    node("div", { class: "social-row" }, [
+      node("span", { class: "key" }, ["slice"]),
+      ...Object.entries(SOCIAL_SLICES).map(([key, label]) => node("button", {
+        type: "button",
+        class: "social-chip",
+        "aria-pressed": String(state.slice === key),
+        onclick: () => {
+          url.searchParams.set("slice", key);
+          withTransition(onCommit);
+        },
+      }, [label])),
+    ]),
+  ]);
+
+  return [studio, node("div", { class: "social-stage" }, [card])];
 }
 
 /**
@@ -1081,7 +1381,7 @@ function joinTheSet(vocab, url) {
   mountTextScale(document.querySelector("main"), { ignore: ".stage" });
 }
 
-function drawCard(vocab, state, address, onStep, onCycleView) {
+function drawCard(vocab, state, url, address, onStep, onCycleView, onCommit) {
   const { midjourney, plain } = prompts(vocab, state);
   const line = spwLine(state);
   const name = state.layers.map(({ material, mark }) => `${mark === "?" ? "q" : mark === "." ? "" : mark}${material.slug}`).join("").replace(/[^a-z0-9~*^=@!%-]/g, "") || "texture";
@@ -1111,7 +1411,7 @@ function drawCard(vocab, state, address, onStep, onCycleView) {
         node("p", { class: "card-line" }, [onStep ? spwLineNode(vocab, state, onStep, onCycleView) : node("code", {}, [line])]),
       ]),
     ]),
-    drawStyleCard(vocab, state),
+    ...drawStyleCard(vocab, state, url, address, name, onCommit),
     node("div", { class: "card-actions" }, [
       copyButton("midjourney", midjourney),
       ...(images.length ? [copyButton("midjourney + images", prompts(vocab, state, images).midjourney)] : []),
@@ -1445,7 +1745,10 @@ async function main() {
       drawStage(vocab, shown, stageGl);
       showStageHud(`@${key} · ${word} · click to keep`);
     });
-    drawCard(vocab, state, url.href, onSlot, onCycleView);
+    drawCard(vocab, state, url, url.href, onSlot, onCycleView, () => {
+      history.replaceState(null, "", url);
+      render();
+    });
     if (focusKey === "persona") {
       const personas = [...document.querySelectorAll(".spw-persona-btn")];
       (personas.find((el) => el.offsetParent) ?? personas[0])?.focus();

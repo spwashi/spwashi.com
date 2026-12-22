@@ -131,7 +131,7 @@ const PAGE = `<!doctype html>
   <script src="/text-scale-head.js"></script>
   <link rel="modulepreload" id="text-pinch" href="${PINCH_TEXT}">
   <!-- The studio's module graph and its vocabulary, asked for with the page instead of one after another (the picture waits on both). -->
-  ${["/texture.js", "/daily.js", "/craft.js", "/study-library.js", "/studies.js", "/filters.js", "/shader.js", "/lib/near-word.js", "/pinch.js", "/clean-still.js", "/slot-scrub.js", "/set-ring.js", "/text-scale.js"].map((href) => `<link rel="modulepreload" href="${href}">`).join("\n  ")}
+  ${["/texture.js", "/daily.js", "/craft.js", "/study-library.js", "/studies.js", "/filters.js", "/shader.js", "/folio-pattern.js", "/lib/near-word.js", "/pinch.js", "/clean-still.js", "/slot-scrub.js", "/set-ring.js", "/text-scale.js"].map((href) => `<link rel="modulepreload" href="${href}">`).join("\n  ")}
   <link rel="preload" href="/vocabulary.json" as="fetch" crossorigin>
   <script type="module" src="/texture.js"></script>
 </head>
@@ -140,6 +140,7 @@ const PAGE = `<!doctype html>
   <main id="texture">
     <figure class="slide">
       <nav class="views" aria-label="Views"><a href="/">texture.website</a>${Object.entries(VIEWS).map(([key, v]) => `<a href="/${key}@/">${escapeHtml(v.name)}</a>`).join("")}</nav>
+      <p class="mode-brief" aria-live="polite">Two materials, a Midjourney reference pool, and a lamp you can aim across the plate.</p>
       <header class="slide-head"><span class="fig">Fig.</span> <span class="title">texture.website</span> <span class="when"></span> <span class="view-tools" role="group" aria-label="How the picture is shown"><button type="button" class="tile-toggle" aria-pressed="false" title="Inspect 2×2 tile repeat and seam lines">2×2 tile</button><button type="button" class="split-toggle" aria-pressed="false" title="Compare the drawn materials with the tuned picture; drag across the picture to move the line">split</button></span></header>
       <div class="stage" aria-label="A sketch of the prompt"><div class="layers"></div><canvas class="stage-gl" aria-hidden="true"></canvas><div class="fold-print" aria-hidden="true"></div><div class="layers-drawn" aria-hidden="true"></div><div class="seam-grid" aria-hidden="true"></div><div class="stage-light-ray" aria-hidden="true"></div><div class="stage-hud" role="status" aria-live="polite" hidden></div><button type="button" class="split-handle" role="slider" aria-label="Where the drawn materials meet the tuned picture" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50" hidden></button><p class="bubble" hidden></p><button type="button" class="tilt-toggle" aria-pressed="false" hidden title="Tilt the device to move the lamp; press again to keep the light">tilt</button></div>
       <div class="fold-rail" role="group" aria-label="Symmetry">

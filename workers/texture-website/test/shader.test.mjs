@@ -10,7 +10,10 @@ import { FRAG_SRC, SHADER_DEFAULTS, STUDY_INGREDIENTS, gradientPhrases, readShad
 const ASSETS = path.dirname(fileURLToPath(new URL("../assets/index.html", import.meta.url)));
 
 test("every featured Midjourney study ingredient exists on disk and aligns with STYLE_REFS", () => {
-  assert.ok(STUDY_INGREDIENTS.length >= 4);
+  assert.ok(STUDY_INGREDIENTS.length >= 8);
+  for (const id of ["pine-resin", "cicada-wing", "mycelium-paper", "honeycomb-wax"]) {
+    assert.ok(STUDY_INGREDIENTS.some((s) => s.id === id), `includes ${id}`);
+  }
   for (const study of STUDY_INGREDIENTS) {
     assert.ok(study.id in STYLE_REFS, study.id);
     assert.ok(existsSync(path.join(ASSETS, study.src.replace(/^\//, ""))), study.src);
