@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Start from MODULE_DEFS. Measure selector specificity, combinator depth,
- * and HTML host nesting across authored routes.
+ * and HTML host nesting across authored routes. Prints which modules never
+ * find an element; --all adds the full tables.
  *
  *   node --import ./scripts/lib/register-public-imports.mjs \
  *     scripts/module-selector-depth-audit.mjs
@@ -188,6 +189,19 @@ export async function auditModuleSelectors({ root = ROOT, defs = MODULE_DEFS } =
   };
 }
 
+/** The answer first: which modules can never mount, and where a selector is brittle. `--all` has the tables. */
+export function summarizeReport(report) {
+  const byId = new Map(report.modules.map((row) => [row.id, row]));
+  const found = report.gated - report.orphans.length;
+  const lines = [`${found} of ${report.gated} modules with a selector find an element on ${report.routes} pages; ${report.orphans.length || 'none'} never do${report.noSelector ? ` (${report.noSelector} more mount everywhere)` : ''}`];
+  for (const id of report.orphans) lines.push(`  never mounts  ${id.padEnd(26)} ${byId.get(id).selector}`);
+  if (report.orphans.length) lines.push('                (a selector a script switches on counts as never: the pages are read as authored)');
+  if (report.legacySiteFrame.length) lines.push(`  old name      ${report.legacySiteFrame.join(', ')} still ask for .site-frame`);
+  if (report.combinatorHeavy.length) lines.push(`  brittle       ${report.combinatorHeavy.map((entry) => entry.split(':')[0]).join(', ')} depend on how elements nest`);
+  lines.push('  --all lists every selector, its hosts and its depth; --json has the same as data');
+  return lines.join('\n');
+}
+
 function printReport(report) {
   const lines = [];
   lines.push(`module-selector-depth  catalog=${report.catalog} routes=${report.routes} gated=${report.gated} no-selector=${report.noSelector}`);
@@ -227,7 +241,8 @@ async function main(argv = process.argv.slice(2)) {
   const json = argv.includes('--json');
   const report = await auditModuleSelectors();
   if (json) process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
-  else printReport(report);
+  else if (argv.includes('--all')) printReport(report);
+  else process.stdout.write(`${summarizeReport(report)}\n`);
   return 0;
 }
 

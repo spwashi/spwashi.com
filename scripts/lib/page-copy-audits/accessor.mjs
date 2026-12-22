@@ -254,7 +254,33 @@ export function decorateAccessorPages(pages = []) {
   };
 }
 
+/**
+ * The answer first: how much copy is addressed, what is not, and where the
+ * voice slips. `--all` has the namespaces and clusters.
+ */
+export function summarizeAccessorReport(report) {
+  const flags = Object.entries(report.flags || {});
+  const flagged = flags.reduce((sum, [, count]) => sum + count, 0);
+  const lines = [
+    `${report.unitHosts || 0} copy units; ${report.unaddressedHooks || 'no'} opening lede${report.unaddressedHooks === 1 ? '' : 's'} without a name; ${flagged || 'no'} voice slip${flagged === 1 ? '' : 's'}`,
+    `  ${report.withExpression || 0} carry their own expression, ${report.inherit || 0} read the one around them`,
+  ];
+  if ((report.uniqueUnits || 0) < (report.unitHosts || 0)) lines.push(`  ${report.unitHosts - report.uniqueUnits} share a name with another unit`);
+  const units = (report.pages || []).flatMap((page) => (page.units || []).map((unit) => ({ route: page.route, ...unit })));
+  for (const unit of units.filter((entry) => !entry.copyUnit || (entry.flags || []).length).slice(0, 12)) {
+    lines.push(`  ${unit.route}  ${unit.copyUnit || 'unnamed lede'}${unit.flags?.length ? `  ${unit.flags.join(', ')}` : ''}`);
+  }
+  const gaps = [...new Set(Object.values(report.clusters || {}).flatMap((cluster) => cluster.seedGaps || []))];
+  if (gaps.length) lines.push(`  topic pages with no unit yet: ${gaps.join(' ')}`);
+  lines.push('  --all lists namespaces and clusters. How copy is named: .spw/conventions/copy-accessor.spw');
+  return lines.join('\n');
+}
+
 function printAccessorReport(report) {
+  if (!process.argv.includes('--all')) {
+    process.stdout.write(`${summarizeAccessorReport(report)}\n`);
+    return;
+  }
   const totals = report.shapes || {};
   process.stdout.write(`\ncopy-flow accessor  ${report.at}\n`);
   process.stdout.write(

@@ -101,6 +101,6 @@ test('TTY and --status print the harness, piped JSON does not', () => {
   assert.equal(wantsStatus(['--hook'], { isTTY: true }), false);
   const status = formatHarnessStatus({ role: 'plan' });
   assert.match(status, /role=plan write=deny/);
-  assert.match(status, /npm run sense -- copy\|nouns\|ink/);
+  assert.match(status, /npm run sense names the checks/);
   assert.match(status, new RegExp(WRITE_DENY_HINT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });

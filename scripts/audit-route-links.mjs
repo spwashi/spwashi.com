@@ -81,7 +81,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       nonCanonicalNavHrefsCount: nonCanonicalNavHrefs.length,
     }, null, 2));
   } else {
-    console.log(`[route-links] ${count} routes; ${missingRoutes.size} missing routes, ${missingAnchors.size} missing anchors, ${nonCanonicalNavHrefs.length} non-canonical nav_items hrefs (normalized at render)`);
+    const broken = missingRoutes.size + missingAnchors.size;
+    console.log(`[route-links] ${broken ? `${broken} link target${broken === 1 ? '' : 's'} missing` : 'every link arrives'} across ${count} routes: ${missingRoutes.size} missing routes, ${missingAnchors.size} missing anchors (${nonCanonicalNavHrefs.length} nav hrefs lack a slash; the build adds it)`);
     for (const [target, from] of missingRoutes) console.log(`  route  ${target} ← ${[...new Set(from)].join(', ')}`);
     for (const [target, from] of missingAnchors) console.log(`  anchor ${target} ← ${[...new Set(from)].join(', ')}`);
   }

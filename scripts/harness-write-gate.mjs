@@ -104,8 +104,7 @@ export function formatHarnessStatus({ role } = {}, env = process.env) {
   const write = isWriteDeniedRole(current) ? 'deny' : 'allow';
   return [
     `[harness] role=${current} write=${write}`,
-    '[harness] sense: npm run sense -- copy|nouns|ink',
-    '[harness] fixtures: npm run sense -- ids',
+    '[harness] npm run sense names the checks for what changed; -- find <words> searches the tools',
     `[harness] ${WRITE_DENY_REASON} ${WRITE_DENY_HINT}`,
   ].join('\n');
 }

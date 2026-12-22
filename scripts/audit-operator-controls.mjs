@@ -230,6 +230,8 @@ function run() {
       for (const [file, count] of rows.slice(0, 20)) console.log(`  ${String(count).padStart(3)}  ${file}`);
       if (rows.length > 20) console.log(`  … ${rows.length - 20} more routes (--list=${category})`);
     }
+    const off = report.disagreement.length + report.missing.length + report.unknown.length;
+    console.log(`\n${report.controls} controls read; ${off ? `${off} do not match their sigil` : 'every sigil matches its operator'}`);
   }
 
   const failing = report.disagreement.length + report.missing.length + report.unknown.length

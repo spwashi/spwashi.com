@@ -39,6 +39,7 @@
  *   node scripts/wonder.mjs --probes        # probe lines only, for running
  *   node scripts/wonder.mjs --surface wonder_plan
  *   node scripts/wonder.mjs --json
+ *   node scripts/wonder.mjs --digest        # what is open, a verdict away, or one command away
  *   node scripts/wonder.mjs --contour       # each wonder's lifecycle and what its block lacks
  *   node scripts/wonder.mjs --run [--surface x] [--limit n] [--write]
  *                                           # run read-only probes; keep the receipts in .spw/gen/
@@ -613,6 +614,23 @@ export function renderCountLine(wonders) {
   return `[wonder] ${wonders.length} open on ${surfaces} surfaces · ${unprobed} without a probe`;
 }
 
+/**
+ * The questions as a short errand list: how many are truly open, which have a
+ * probe that only reads and has not been run, and how to go further.
+ */
+export function renderDigest(wonders, probed, { limit = 6 } = {}) {
+  const at = (stage) => wonders.filter((wonder) => lifecycleOf(wonder, probed) === stage);
+  const [open, looked, answered, retired] = ['open', 'probed', 'answered', 'retired'].map(at);
+  const ready = open.filter((wonder) => probeRecords(wonder).some((record) => record.kind === 'run' && record.safe));
+  const verdict = looked.filter((wonder) => wonder.expect);
+  const line = (wonder) => `  ${wonder.file}:${wonder.line}\n    ${wonder.question}`;
+  const lines = [`${open.length} questions open; ${looked.length} looked into and waiting for a verdict; ${answered.length} answered${retired.length ? `; ${retired.length} retired` : ''}`];
+  if (verdict.length) lines.push('', `a verdict away (${Math.min(limit, verdict.length)} of ${verdict.length})`, ...verdict.slice(0, limit).map(line));
+  if (ready.length) lines.push('', `a command would show it (${Math.min(limit, ready.length)} of ${ready.length})`, ...ready.slice(0, limit).map(line));
+  lines.push('', '--surface <word> narrows by file or name; --run --limit 5 runs the read-only probes; --contour says what each lacks');
+  return lines.join('\n');
+}
+
 /** The terms of a $%[…] line, as written. */
 const termsOf = (measure) => measure.replace(/^\$%\[/, '').replace(/\]$/, '').split(',').map((term) => term.trim()).filter(Boolean);
 
@@ -926,6 +944,10 @@ async function main() {
   if (args.includes('--run')) {
     const limit = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) || Infinity : Infinity;
     await runWonders(wonders, probed, { limit, write: args.includes('--write'), json: asJson });
+    return;
+  }
+  if (args.includes('--digest')) {
+    console.log(renderDigest(wonders, probed));
     return;
   }
   if (args.includes('--contour')) {
