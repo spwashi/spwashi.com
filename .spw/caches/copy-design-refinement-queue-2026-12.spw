@@ -1,0 +1,217 @@
+# Copy and Design Refinement Queue (2026-12-21) — prime
+#
+# Asked: prepare for copy and design refinements with high granularity and
+# idiomatic Spw expressions so multiple sessions or agents can execute disjoint
+# slices without colliding on dirty routes or repeating template prose.
+
+#>copy_design_refinement_queue_2026_12
+#:prime #!copy #!design #!queue #!signals #!refinement
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = ~queue[refine]{ .copy(routes & headings); .signals(ecology); .design(P0-P5 & S1-S4) } ~> @patch <disjoint>
+
+summary = #[
+  `This prime stages concrete, non-colliding copy, heading, signal-hygiene, and design patches grounded in live 2026-12-21 measurements across 483 clean HTML files (excluding .tmp, .claude, dist, dist-vite, .references, .spw, _workbench, and workers).`,
+  `Copy refinement splits into two lanes: section-sized cuts across six deep clean routes high in negative parallelism (ws-008), and domain-noun renaming for the 19 "Where this connects" and 13 "Parallel and Competing Theories" template headings.`,
+  `Signal ecology surfaced a real sensor bug: all 749 [UNKNOWN] data-spw-operator="state" hits live in .tmp/ build snapshots rendered from scripts/lib/template/constants.mjs:26, while scripts/spw-language-ecology.mjs neither ignores .tmp/.claude nor lists "state" in KNOWN_OPERATOR_TYPES — inflating total HTML and expression counts by 4x-10x.`,
+][reg=set]
+
+operation = "prime"
+fixity = "experimental"
+
+^"negative_scope"{
+  no_dirty_routes = `Skip uncommitted routes belonging to concurrent work (index.html, about/index.html, services/index.html, tiktok/index.html, topics/index.html, topics/software/index.html, workers/spw-quest/assets/shelf/index.html) until clean.`
+  keep_copy_unit_ids = `Preserve data-spw-copy-unit keys when revising route copy; run npm run audit:copy:accessor and npm run manifest:staged on HTML commits.`
+  no_sterile_voice = `Do not strip creator warmth, concrete lived examples, or intentional rhetorical rhythm while cutting strawman contrasts and lobby openers.`
+  one_section_per_slice = `Edit 1-3 sections per deep route commit so diffs stay reviewable and return-visit quality improves without churning whole pages.`
+}[reg=facet]
+
+^"deep_route_slices"{
+  ~#source: @ai_smells
+  ~#expression: .route[np_rank]{ slice_a; slice_b } ~> !edit(keep_copy_unit_ids) <concrete>
+
+  topics_software_spw = .{
+    path = `topics/software/spw/index.html`
+    ws008_np = 31
+    first_slices = #[
+      `operator-symmetry + concept-form-lab + operator-philosophy — replace negative-parallelism definitions with direct operational claims`,
+      `voice-marker-palette + sentence-rhythm-sampler + structural-reduction-bridge — tighten repetitive comparison lead-ins`,
+      `cauldron-workbench + semantic-hierarchy + expressiveness-goals — pair prose notes with concrete slot examples`,
+    ][reg=set]
+    design_link = `Pairs with S1 expression dial prototypes and @career_academic#academic_scholarly_tracks (pl_parsing_theory).`
+  }[reg=facet]
+
+  play_rpg_wednesday = .{
+    path = `play/rpg-wednesday/index.html`
+    ws008_np = 22
+    first_slices = #[
+      `rpgw-start-here + rpgw-promotion-ladder — cut host-stand openers so returning players jump straight to the next table move`,
+      `realworld-analogs + story-trope-forge + language-evolution — convert restated contrast prose into tight trope cards`,
+      `rpgw-investor-proof + local-gameplay-kit + journal-to-canon — separate concrete receipts from speculative framing`,
+    ][reg=set]
+    design_link = `Highest raw paragraph count in @crmp_prime (219 <p>); strong second candidate after P4.`
+  }[reg=facet]
+
+  about_plans = .{
+    path = `about/plans/index.html`
+    ws008_np = 18
+    words = 2402
+    first_slices = #[
+      `plans-surface + plan-buckets + plans-now — name live tracks directly instead of defining what the plans page is not`,
+      `verb-register + operator-semantics + interaction-patterns — tighten parallel definitions into scannable reference items`,
+      `supporting-plans + plan-relationships + plan-discovery — remove redundant routing preamble`,
+    ][reg=set]
+    design_link = `Smallest word count among the top six; quickest full-route win for a single focused copy patch.`
+  }[reg=facet]
+
+  design_hub = .{
+    path = `design/index.html`
+    ws008_np = 15
+    words = 4836
+    first_slices = #[
+      `design-hub + design-hub-hook + bench-live — drop lobby framing and foreground interactive benches`,
+      `component-anatomy + component-ecology-specimens + ecology-environment — trim defensive contrast claims`,
+      `design-circuits + material-contrast-bench — align descriptions with live P2/P3 cascade physics`,
+    ][reg=set]
+    design_link = `Proof surface for @career_academic#career_evidence_tracks (staff_frontend_design_systems).`
+  }[reg=facet]
+
+  recipes_hub = .{
+    path = `recipes/index.html`
+    ws008_np = 14
+    words = 8002
+    first_slices = #[
+      `recipe-field + classic-pivot-lab + prep-trope — open with technique/temperature/timing cues, not meta explanation`,
+      `material-grammar-cards + principle-register + composition-register — compress duplicate theory paragraphs into compact card claims`,
+      `soil-companions + grower-start + garden-register — keep living provenance while tightening cross-link lead-ins`,
+    ][reg=set]
+    design_link = `Named prose-to-component pilot alternative in @crmp_prime#track_1_prose_to_components.`
+  }[reg=facet]
+
+  design_components = .{
+    path = `design/components/index.html`
+    ws008_np = 12
+    words = 4612
+    first_slices = #[
+      `structural-vocabulary + components-glossary-hook + frame-internals — tie claims directly to .spw-frame/.spw-card/.spw-chip contracts`,
+      `chips-strips + lens-seats + metamaterial-states — align copy with P2 motif contract (data-spw-motif/discharge-kind/operator)`,
+      `inline-annotations + interactive-physics-lab + operator-intent-registry — remove repeated "not X, Y" contrast frames`,
+    ][reg=set]
+    design_link = `Primary P4 pilot candidate in @crmp_prime (technical tier, clean route).`
+  }[reg=facet]
+}[reg=facet]
+
+^"repeated_headings_queue"{
+  rule = `Replace boilerplate headings with the domain noun the section actually connects or compares (e.g., "Buffer and protocol neighbors", "Competing models of working memory", "Fermentation cousins"). Keep section id anchors intact so deep links never break.`
+
+  where_this_connects = .{
+    count = 19
+    heading = `Where this connects`
+    routes = #[
+      `topics/biochemistry/index.html`,
+      `topics/film/release-rhythm/index.html`,
+      `topics/hypermedia/index.html`,
+      `topics/knowledge-bases/markdown/index.html`,
+      `topics/slop/index.html`,
+      `topics/software/browser/index.html`,
+      `topics/software/compression/index.html`,
+      `topics/software/databases/index.html`,
+      `topics/software/distributed/index.html`,
+      `topics/software/editor-tooling/index.html`,
+      `topics/software/language-models/index.html`,
+      `topics/software/performance/index.html`,
+      `topics/software/protocols/index.html`,
+      `topics/software/renderers/index.html`,
+      `topics/software/schedulers/index.html`,
+      `topics/software/security/index.html`,
+      `topics/software/testing/index.html`,
+      `topics/software/version-control/index.html`,
+      `topics/software/visualization/index.html`,
+    ][reg=set]
+    suggested_batches = `Batch A: 5 non-software routes (biochemistry, release-rhythm, hypermedia, markdown, slop); Batch B: 7 core runtime software routes; Batch C: 7 tooling/data/security software routes.`
+  }[reg=facet]
+
+  parallel_and_competing_theories = .{
+    count = 13
+    heading = `Parallel and Competing Theories`
+    routes = #[
+      `topics/andragogy/index.html`,
+      `topics/biochemistry/index.html`,
+      `topics/fields/counseling/index.html`,
+      `topics/fields/development/index.html`,
+      `topics/fields/educational-psychology/index.html`,
+      `topics/fields/electrical-engineering/index.html`,
+      `topics/fields/geology/index.html`,
+      `topics/fields/global-technical-exchange/index.html`,
+      `topics/fields/human-development/index.html`,
+      `topics/fields/industrial-engineering/index.html`,
+      `topics/fields/teaching/index.html`,
+      `topics/math/linear-algebra/index.html`,
+      `topics/math/logic/index.html`,
+    ][reg=set]
+    suggested_batches = `Batch D: andragogy, biochemistry, linear-algebra, logic; Batch E: 9 topics/fields/* routes.`
+  }[reg=facet]
+}[reg=facet]
+
+^"signal_ecology_findings"{
+  measured = `2026-12-21 across 483 clean HTML files (excluding .tmp, .claude, dist, dist-vite, .references, .spw, _workbench, workers)`
+
+  operator_state_anomaly = .{
+    reported_by_script = `npm run ecology:language printed 749 [UNKNOWN] data-spw-operator="state" and scanned 1,853 HTML files (13,364 expression hosts).`
+    actual_origin = `0 hits in 483 clean authored HTML files; all 749 hits live in .tmp/ snapshots (.tmp/landing-glide-in: 151, .tmp/runtime-families: 145, .tmp/scroll-build: 151, .tmp/scroll-build-after: 151, .tmp/scroll-build-next: 151), rendered from @template_constants line 26 ({ href: '/about/', token: '.about', operator: 'state' }).`
+    sensor_fix = `Update @language_ecology to skip .tmp/ and .claude/ worktrees (matching clean corpus: 483 HTML files, 1,239 data-spw-semantic-expression hosts), and align 'state' between @template_constants and KNOWN_OPERATOR_TYPES (either rename to 'baseline' or register 'state' as canonical alias if intended).`
+  }[reg=facet]
+
+  under_taught_signals = .{
+    note = `Counts across 483 clean HTML files — opportunities where future design/copy passes can teach the full original Spw signal set instead of leaning on potential/frame/action.`
+    %measure = .{ baseline = 7 ; subject = 55 ; scene = 72 ; diamond = 2 ; objective_to_subjective = 0 ; balanced = 0 ; direction = 0 }[reg=facet]
+    opportunity = `Introduce baseline (.), subject, and scene (()) honestly inside P4 pilot cards and /topics/software/spw/ examples where the semantic role actually fits — never sprinkle dummy attributes.`
+  }[reg=facet]
+}[reg=facet]
+
+^"coupled_design_backlog"{
+  ~#expression: ^tracks{ P0-P5 & S1-S4 } ~> !verify(check_css & audit_copy) <shippable>
+  routing_and_pe = `See @crmp_prime for P0 (/curriculum/ -> /topics/software/memory/), P1 (ROUTE_REGISTRY), P2 (motif contract on /about/website/), P3 (remove unlayered JS styles in spw-expression.js and rail-crumb.js), P4 (scripts-off <spw-expression> + prose-to-card pilot), and P5 (core CSS ablation).`
+  script_spawners = `See @spawner_prime for S1 (expression dial), S2 (compile-spw-cms motif compiler), S3 (route/surface wonder sensors), and S4 (slice scaffold).`
+  pairing_rule = `Run P2 or P3 before refreshing design/components/ screenshots so portfolio stills in @career_academic capture the unified cascade-layer physics.`
+}[reg=facet]
+
+#>wonder_queue_state_operator_decision
+?["Should scripts/lib/template/constants.mjs rename /about/'s header nav operator from 'state' to 'baseline', or should 'state' join KNOWN_OPERATOR_TYPES as an alias for the dot sigil?"]{
+  #:depth #!semantic ~#lens(choice: canonical alias vs rename)
+  ~#with: @template_constants @language_ecology
+  ~#hypothesis: "Renaming constants.mjs to 'baseline' aligns /about/ (.about) with the existing canonical operator set and lifts baseline visibility beyond 7 clean HTML occurrences without adding another alias."
+  ~#tension: "If downstream CSS or JS matches [data-spw-operator='state'], renaming could miss a selector; keeping 'state' requires documenting yet another alias across tables."
+  ~#expect: "Searching public/css and public/js for data-spw-operator='state' returns 0 hits, making a clean rename safe once scripts/spw-language-ecology.mjs also excludes .tmp/ and .claude/."
+  ~#probe(run)
+  !probe{ "rg -n \"data-spw-operator=.state.|spwOperator.*state\" public/ scripts/ --glob '!public/data/*' --glob '!public/css/bundles/*'" }
+  ~#unblocks: "accurate ecology:language reporting and canonical /about/ nav semantics"
+  $%[signal.rename_state_to_baseline, signal.alias_state_in_ecology]
+}
+
+#>wonder_queue_first_copy_slice
+?["Should the next copy refinement commit clear about/plans/index.html end-to-end (smallest top-six route, 18 np) or rename the 19 'Where this connects' headings across topics/?"]{
+  #:depth #!pragmatics ~#lens(comparison: deep single route vs cross-route template echo)
+  ~#with: @ai_smells @crmp_prime @career_academic
+  ~#hypothesis: "Renaming the 19 'Where this connects' headings removes the most audible cross-page template echo for returning visitors immediately, while about/plans/ pairs better with career/plan legibility."
+  ~#tension: "A 19-file heading sweep touches many routes with small diffs (fast manifest rebuild), whereas one deep route cut measurably trims negative parallelism and redundant framing inside a single subject."
+  ~#expect: "Batch A (5 non-software 'Where this connects' routes) takes under 15 minutes and cuts template repetition on topics/biochemistry, topics/film/release-rhythm, topics/hypermedia, topics/knowledge-bases/markdown, and topics/slop."
+  ~#probe(read)
+  !probe{ "Inspect the 'Where this connects' section headings across the 5 Batch A routes and draft one domain-noun heading per route." }
+  ~#unblocks: "the next disjoint copy commit after ws-008 batch 1"
+  $%[copy.heading_batch_a_first, copy.about_plans_first, copy.design_components_p4_first]
+}
+
+^"stream"{
+  >>[2026-12-21 19:29] prime — staged six deep clean routes with section IDs, enumerated all 19 "Where this connects" and 13 "Parallel and Competing Theories" routes, traced the 749 [UNKNOWN] operator="state" count to .tmp/ snapshots from template constants.mjs:26, and linked P0-P5 and S1-S4 for disjoint execution.
+}
+
+# Handles, by role.
+@ai_smells: ~"./ai-writing-smells-2026-09.spw"
+@crmp_prime: ~"./component-routing-motif-pe-2026-12.spw"
+@spawner_prime: ~"./spw-dimensional-spawners-2026-12.spw"
+@career_academic: ~"./career-academic-dimensions-2026-12.spw"
+@template_constants: ~"../../scripts/lib/template/constants.mjs"
+@language_ecology: ~"../../scripts/spw-language-ecology.mjs"

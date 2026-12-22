@@ -214,6 +214,7 @@
 @topic_share_images_2026_12: ~"./topic-share-images-2026-12.spw"  # align: subject-grounded topic share images across software, site design, craft, and fermentation
 @spw_dimensional_spawners_2026_12: ~"./spw-dimensional-spawners-2026-12.spw"  # prime: zero-dep script spawners (S1–S4) for interactive dimensionality, maintainability best practices, and multi-agent creative handoff
 @career_academic_dimensions_2026_12: ~"./career-academic-dimensions-2026-12.spw"  # prime: verified repo artifacts mapped onto four career evidence tracks and five academic/scholarly tracks with zero invented credentials
+@copy_design_refinement_queue_2026_12: ~"./copy-design-refinement-queue-2026-12.spw"  # prime: disjoint copy, heading, signal-ecology, and design refinement queue across 483 clean HTML files
 
 operation = "align"
 fixity = "tending"
@@ -359,6 +360,7 @@ fixity = "tending"
   topic_share_images_2026_12 = @topic_share_images_2026_12
   spw_dimensional_spawners_2026_12 = @spw_dimensional_spawners_2026_12
   career_academic_dimensions_2026_12 = @career_academic_dimensions_2026_12
+  copy_design_refinement_queue_2026_12 = @copy_design_refinement_queue_2026_12
 }[reg=facet]
 
 ^"cache_rules"{
