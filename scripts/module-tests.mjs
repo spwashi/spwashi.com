@@ -88,6 +88,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/cauldron-chrome.test.mjs',
   'scripts/tests/chrome-place.test.mjs',
   'scripts/tests/pointer-answer.test.mjs',
+  'scripts/tests/css-width-containment.test.mjs',
   'scripts/tests/production-season-runtime.test.mjs',
   'scripts/tests/template-migration.test.mjs',
   'scripts/tests/template-personality.test.mjs',
