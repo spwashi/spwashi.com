@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1226,
+  "count": 1243,
   "specimens": [
     {
       "id": "h-capsule",
@@ -2281,9 +2281,9 @@
       "line": "year(threshold){keep, release}"
     },
     {
-      "id": "r-f0600fd7",
+      "id": "r-98d7b59a",
       "source": "routes",
-      "line": "!dispatch(dec_13){ flow; register; reflection; seeds }<now>"
+      "line": "!dispatch(dec_21){ crossings; lenses; seeds }<now>"
     },
     {
       "id": "r-d9a760e5",
@@ -2291,14 +2291,19 @@
       "line": "(live)stream[tiktok]{ fan, subscriber }<door>"
     },
     {
-      "id": "r-d417b0e1",
+      "id": "r-db6dce4a",
       "source": "routes",
-      "line": "^receipt(dec_13){ reflection; register; seeds }<close>"
+      "line": "^receipt(dec_21){ crossings; lenses }<close>"
     },
     {
       "id": "r-6403f1e4",
       "source": "routes",
       "line": "~archive(sept_oct){ css; shelf }<record>"
+    },
+    {
+      "id": "r-2a4c7660",
+      "source": "routes",
+      "line": "art[studio]{folios, scans, marks}<shelf>"
     },
     {
       "id": "r-ead1a2b5",
@@ -2316,6 +2321,11 @@
       "line": "home{ hook; doors } ~ now{ receipt; close }"
     },
     {
+      "id": "r-be715c37",
+      "source": "routes",
+      "line": "now[reading]{sit[open]}"
+    },
+    {
       "id": "r-1f9639d7",
       "source": "routes",
       "line": "now{making, waiting}"
@@ -2324,6 +2334,46 @@
       "id": "r-a6a3e75c",
       "source": "routes",
       "line": "practice{ math, art ~> language }<trace>"
+    },
+    {
+      "id": "r-dd8ae0ae",
+      "source": "routes",
+      "line": "rung[reading]{guides, cadence}<seat>"
+    },
+    {
+      "id": "r-4577163f",
+      "source": "routes",
+      "line": "rung[reading]{note, proof}<signal>"
+    },
+    {
+      "id": "r-c39ffdc5",
+      "source": "routes",
+      "line": "rung[studio]{brief, patch, memo}<scope>"
+    },
+    {
+      "id": "r-68bafc71",
+      "source": "routes",
+      "line": "rung[studio]{studies, media}<seat>"
+    },
+    {
+      "id": "r-16ea025c",
+      "source": "routes",
+      "line": "rung[systems]{build, week}<anchor>"
+    },
+    {
+      "id": "r-c13b74f7",
+      "source": "routes",
+      "line": "rung[systems]{feature, bench, close}<sprint>"
+    },
+    {
+      "id": "r-558b9d00",
+      "source": "routes",
+      "line": "sister[play]{quest, factshift, pie}<worlds>"
+    },
+    {
+      "id": "r-c5db1fe3",
+      "source": "routes",
+      "line": "site[systems]{home, logos, experiments}<receipt>"
     },
     {
       "id": "r-365dd082",
@@ -2344,6 +2394,21 @@
       "id": "r-b55b6cdf",
       "source": "routes",
       "line": "studio[story]{character, folio}<explore>"
+    },
+    {
+      "id": "r-c42d586b",
+      "source": "routes",
+      "line": "study[play]{primes, clocks, table}<rhythm>"
+    },
+    {
+      "id": "r-d543dd68",
+      "source": "routes",
+      "line": "study[studio]{physics, light, depth}<canvas>"
+    },
+    {
+      "id": "r-334efafd",
+      "source": "routes",
+      "line": "study[systems]{reflection, ast, parser}<workbench>"
     },
     {
       "id": "r-7fa2aeb2",
@@ -5356,6 +5421,11 @@
       "line": "taste[refuse]{milliseconds, complexity}<review>"
     },
     {
+      "id": "r-8db83c46",
+      "source": "routes",
+      "line": "tell[announce]{thesis, map, echo}<paragraph>"
+    },
+    {
       "id": "r-4059ce96",
       "source": "routes",
       "line": "tell[authority]{source[unnamed]}<claim>"
@@ -5364,6 +5434,11 @@
       "id": "r-746bcad4",
       "source": "routes",
       "line": "tell[balance]{hedge, nostance}<paragraph>"
+    },
+    {
+      "id": "r-cfa9fc8e",
+      "source": "routes",
+      "line": "tell[contrast]{strawman, pivot}<sentence>"
     },
     {
       "id": "r-07bf14b7",
@@ -5376,6 +5451,11 @@
       "line": "tell[glue]{opener, hedge}<sentence>"
     },
     {
+      "id": "r-c7f0c92e",
+      "source": "routes",
+      "line": "tell[host]{permission, preamble}<route>"
+    },
+    {
       "id": "r-fdde3b51",
       "source": "routes",
       "line": "tell[picture]{poster, tilt}<image>"
@@ -5384,6 +5464,11 @@
       "id": "r-047419cf",
       "source": "routes",
       "line": "tell[shape]{triad, echo}<page>"
+    },
+    {
+      "id": "r-3dbfa642",
+      "source": "routes",
+      "line": "tell[tail]{copula, participle}<sentence>"
     },
     {
       "id": "r-abb9bf87",
