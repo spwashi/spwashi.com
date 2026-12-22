@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1263,
+  "count": 1253,
   "specimens": [
     {
       "id": "h-capsule",
@@ -456,9 +456,9 @@
       "line": "@studio{ briefs, prints, editions }"
     },
     {
-      "id": "r-872ff387",
+      "id": "r-e9c198d7",
       "source": "routes",
-      "line": "#>atlas[integration]{loop, category, behavior, tool}"
+      "line": "#>atlas[folds]{note; canvas; record; return}"
     },
     {
       "id": "r-afdcc892",
@@ -506,6 +506,11 @@
       "line": "brace[containment]{charge;prime;release}"
     },
     {
+      "id": "r-a7b7fcd8",
+      "source": "routes",
+      "line": "cast[dynamics]{temperament; pair; friction}"
+    },
+    {
       "id": "r-1f23a6e7",
       "source": "routes",
       "line": "cauldron[garden]{hold; grow}"
@@ -521,11 +526,6 @@
       "line": "cauldron[garden]{sow;tend;harvest} ~ media[cauldron]{attention;prime;generate}"
     },
     {
-      "id": "r-395ecd94",
-      "source": "routes",
-      "line": "character[hook]{pressure, voice, proof}"
-    },
-    {
       "id": "r-3457158a",
       "source": "routes",
       "line": "climate[reading]{orient; anchor; offer}"
@@ -534,11 +534,6 @@
       "id": "r-60df099e",
       "source": "routes",
       "line": "component[hydration]{canopy ~ system[local]}"
-    },
-    {
-      "id": "r-0a09caaf",
-      "source": "routes",
-      "line": "component[machine]{attention}"
     },
     {
       "id": "r-866add7a",
@@ -556,14 +551,24 @@
       "line": "concepts[living]{inspect;prime;carry}"
     },
     {
-      "id": "r-9346b312",
-      "source": "routes",
-      "line": "css[behavior]{state, charge, gesture}"
-    },
-    {
       "id": "r-cd08e594",
       "source": "routes",
       "line": "culture[context]{substrate;threshold;response}<residue> ~ arc[relation]{input;condition;consequence}<receipt>"
+    },
+    {
+      "id": "r-c1bf981c",
+      "source": "routes",
+      "line": "fold[canvas]{line; chamber; prompt}"
+    },
+    {
+      "id": "r-feb16d16",
+      "source": "routes",
+      "line": "fold[margins]{scan; diagram; state}"
+    },
+    {
+      "id": "r-7b5063f3",
+      "source": "routes",
+      "line": "fold[return]{seed; cycle; collaborate}"
     },
     {
       "id": "r-e4ef05bf",
@@ -616,29 +621,14 @@
       "line": "kernel[entry]{orient}"
     },
     {
-      "id": "r-e4055fc8",
-      "source": "routes",
-      "line": "learning.step[1]{question}"
-    },
-    {
-      "id": "r-002866e9",
-      "source": "routes",
-      "line": "learning.step[2]{artifact}"
-    },
-    {
-      "id": "r-720f3e1f",
-      "source": "routes",
-      "line": "learning.step[3]{transfer}"
-    },
-    {
       "id": "r-ec505db5",
       "source": "routes",
       "line": "library[playable]{role;artifact;evidence}"
     },
     {
-      "id": "r-29138c20",
+      "id": "r-9bc68e5b",
       "source": "routes",
-      "line": "library[story]{atlas}"
+      "line": "library[quest]{notice; build; keep}"
     },
     {
       "id": "r-ca63394d",
@@ -661,24 +651,29 @@
       "line": "operator[handle]{address; probe; commit}"
     },
     {
-      "id": "r-99e14e37",
+      "id": "r-1e3cd9eb",
       "source": "routes",
-      "line": "pantry[loop]{scarcity; substitute; trade}"
+      "line": "practice[code]{parse; inspect; trace}"
     },
     {
-      "id": "r-416a3cbb",
+      "id": "r-d572bb21",
       "source": "routes",
-      "line": "privacy[direct]{local}"
+      "line": "practice[craft]{cut; light; seed}"
+    },
+    {
+      "id": "r-24c88367",
+      "source": "routes",
+      "line": "practice[kitchen]{mise; reduce; ferment}"
+    },
+    {
+      "id": "r-59af3c55",
+      "source": "routes",
+      "line": "practice[math]{prime; symmetry; rate}"
     },
     {
       "id": "r-f0b99a6a",
       "source": "routes",
       "line": "proof[card]{claim, evidence, action}"
-    },
-    {
-      "id": "r-7b333033",
-      "source": "routes",
-      "line": "recipe[category]{technique, scene, prompt}"
     },
     {
       "id": "r-9e2a0ef7",
@@ -694,51 +689,6 @@
       "id": "r-f13c7a7f",
       "source": "routes",
       "line": "resonance[projection]{practice}"
-    },
-    {
-      "id": "r-37fc5523",
-      "source": "routes",
-      "line": "return[change]{welcome}"
-    },
-    {
-      "id": "r-169f6e5b",
-      "source": "routes",
-      "line": "return[depth]{novelty, integration}"
-    },
-    {
-      "id": "r-11e14347",
-      "source": "routes",
-      "line": "return[proof]{artifact}"
-    },
-    {
-      "id": "r-78a21404",
-      "source": "routes",
-      "line": "return[wonder]{neighbor}"
-    },
-    {
-      "id": "r-3f5c8f6a",
-      "source": "routes",
-      "line": "reward[collection]{notice}"
-    },
-    {
-      "id": "r-32520dea",
-      "source": "routes",
-      "line": "reward[cross-link]{transfer}"
-    },
-    {
-      "id": "r-b572c1af",
-      "source": "routes",
-      "line": "reward[next]{action}"
-    },
-    {
-      "id": "r-9cf7dcf3",
-      "source": "routes",
-      "line": "reward[rediscovery]{search}"
-    },
-    {
-      "id": "r-8a467f27",
-      "source": "routes",
-      "line": "reward[spell]{replay}"
     },
     {
       "id": "r-b6d13ca5",
@@ -766,19 +716,14 @@
       "line": "studio[entry]{visual, story, web, language, practice}<explore>"
     },
     {
-      "id": "r-612f3978",
+      "id": "r-2da00680",
       "source": "routes",
-      "line": "svg[behavior]{path, field, handoff}"
+      "line": "table[open_turn]{guest; trope; pass}"
     },
     {
       "id": "r-89d5be31",
       "source": "routes",
       "line": "technique[list]{inventory}"
-    },
-    {
-      "id": "r-06de3b4d",
-      "source": "routes",
-      "line": "tool[loop]{local;seed;export}"
     },
     {
       "id": "r-87c742b5",
@@ -794,6 +739,11 @@
       "id": "r-392d7a52",
       "source": "routes",
       "line": "workshop[scene]{logo; moon; cut}<studio>"
+    },
+    {
+      "id": "r-ed7004ae",
+      "source": "routes",
+      "line": "world[history]{rulings; scarcity; memory}"
     },
     {
       "id": "r-8651490e",
@@ -1124,21 +1074,6 @@
       "id": "r-ca22f527",
       "source": "routes",
       "line": "practice[software]{meditation}"
-    },
-    {
-      "id": "r-b480ea98",
-      "source": "routes",
-      "line": "return[context]{changed}"
-    },
-    {
-      "id": "r-dcfa6b9e",
-      "source": "routes",
-      "line": "return[practice]{changed}"
-    },
-    {
-      "id": "r-dee0b698",
-      "source": "routes",
-      "line": "return[wonder]{changed}"
     },
     {
       "id": "r-535959b8",
@@ -4334,6 +4269,21 @@
       "id": "r-3ccd2523",
       "source": "routes",
       "line": "faith[question]{purpose[claim]{mission},choice[interpretation]{willingness},timing[question]{readiness}}"
+    },
+    {
+      "id": "r-2435e89c",
+      "source": "routes",
+      "line": "hub[folds]{note; canvas; card}"
+    },
+    {
+      "id": "r-30d9ecf3",
+      "source": "routes",
+      "line": "hub[practice]{lab; cut; drill}"
+    },
+    {
+      "id": "r-b1a227c0",
+      "source": "routes",
+      "line": "hub[worlds]{history; cast; table}"
     },
     {
       "id": "r-53e22742",

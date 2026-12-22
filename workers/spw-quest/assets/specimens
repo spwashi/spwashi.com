@@ -446,7 +446,7 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1150.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1140.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
@@ -671,10 +671,10 @@
       <p class="line"><code><span data-t="perspective">@</span>studio<span data-t="b-direction">{</span> briefs, prints, editions <span data-t="b-direction">}</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-6f521d93">Change a slot</a> <span class="more"><a href="/specimens?a=r-6f521d93#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%40studio%7B%20briefs%2C%20prints%2C%20editions%20%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-6f521d93">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/#home-lens-studio">spwashi.com/#home-lens-studio</a></span></p>
     </li>
-      <li class="specimen" id="s-r-872ff387">
+      <li class="specimen" id="s-r-e9c198d7">
       <p class="name">/</p>
-      <p class="line"><code><span data-t="frame">#&gt;atlas</span><span data-t="b-mode">[</span>integration<span data-t="b-mode">]</span><span data-t="b-direction">{</span>loop, category, behavior, tool<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-872ff387">Change a slot</a> <span class="more"><a href="/specimens?a=r-872ff387#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Eatlas%5Bintegration%5D%7Bloop%2C%20category%2C%20behavior%2C%20tool%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-872ff387">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/#integration-atlas">spwashi.com/#integration-atlas</a></span></p>
+      <p class="line"><code><span data-t="frame">#&gt;atlas</span><span data-t="b-mode">[</span>folds<span data-t="b-mode">]</span><span data-t="b-direction">{</span>note; canvas; record; return<span data-t="b-direction">}</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-e9c198d7">Change a slot</a> <span class="more"><a href="/specimens?a=r-e9c198d7#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Eatlas%5Bfolds%5D%7Bnote%3B%20canvas%3B%20record%3B%20return%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-e9c198d7">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/#integration-atlas">spwashi.com/#integration-atlas</a></span></p>
     </li>
       <li class="specimen" id="s-r-afdcc892">
       <p class="name">/</p>
