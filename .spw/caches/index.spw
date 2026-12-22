@@ -216,6 +216,8 @@
 @career_academic_dimensions_2026_12: ~"./career-academic-dimensions-2026-12.spw"  # prime: verified repo artifacts mapped onto four career evidence tracks and five academic/scholarly tracks with zero invented credentials
 @copy_design_refinement_queue_2026_12: ~"./copy-design-refinement-queue-2026-12.spw"  # prime: disjoint copy, heading, signal-ecology, and design refinement queue across 483 clean HTML files
 @multi_agent_sync_strategy_2026_12: ~"./multi-agent-sync-strategy-2026-12.spw"  # prime: cross-lab adapters + Antigravity Gemini tier sync protocol, handoff envelope, and strategic slice routing board
+@video_notes_2026_12: ~"./video-notes-2026-12.spw"  # cache: 22 machine-summarized livestream transcripts precipitated into five provenance-bounded strands (rooms, visual/folio/AI craft, creative worlds, ecosystem engineering, studio pacing)
+@conversational_flow_2027_practice_2026_12: ~"./conversational-flow-2027-practice-2026-12.spw"  # prime: cross-page conversational corridors, mindful identity/character/brand pockets, and 2027 multimodal craft practice
 
 operation = "align"
 fixity = "tending"
@@ -363,6 +365,8 @@ fixity = "tending"
   career_academic_dimensions_2026_12 = @career_academic_dimensions_2026_12
   copy_design_refinement_queue_2026_12 = @copy_design_refinement_queue_2026_12
   multi_agent_sync_strategy_2026_12 = @multi_agent_sync_strategy_2026_12
+  video_notes_2026_12 = @video_notes_2026_12
+  conversational_flow_2027_practice_2026_12 = @conversational_flow_2027_practice_2026_12
 }[reg=facet]
 
 ^"cache_rules"{

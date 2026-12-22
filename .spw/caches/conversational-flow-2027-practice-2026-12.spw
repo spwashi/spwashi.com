@@ -1,0 +1,103 @@
+# Conversational Flow, Identity Pockets, and 2027 Multimodal Practice (2026-12-22)
+#
+# operation: prime | fixity: experimental
+# Maps recurring conversation shapes from video-notes-2026-12.spw onto existing
+# cross-page corridors, mindful character/identity/brand pockets, and a grounded
+# 2027 multimodal making practice. Zero new data-spw-* families; zero clinical claims.
+
+#>conversational_flow_2027_practice_2026_12
+#:prime #!flow #!identity #!character #!brand #!multimodal #!practice
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@video_notes: ~"./video-notes-2026-12.spw"
+@streaming_rooms: ~"./streaming-attention-rooms-2026-11.spw"
+@healing_process: ~"./healing-process-daily-wonder-2026-09.spw"
+@career_academic: ~"./career-academic-dimensions-2026-12.spw"
+@material_reference: ~"./material-reference-cohesion-2026-12.spw"
+@material_physics: ~"../conventions/material-physics.spw"
+@daily_kernel: ~"../conventions/daily-kernel.spw"
+@producer_movie: ~"../production/movie-2027.spw"
+@pnc_series: ~"../production/post-nut-clarity/series.spw"
+@pnc_dragon: ~"../production/post-nut-clarity/city-dragon.spw"
+@design_folios: ~"../../design/folios/index.html"
+@design_materials: ~"../../design/materials/index.html"
+@design_theme: ~"../../design/theme/index.html"
+@topics_craft: ~"../../topics/craft/index.html"
+@rpg_table: ~"../../play/rpg-wednesday/index.html"
+@rpg_character: ~"../../play/rpg-wednesday/character/index.html"
+@rpg_tropes: ~"../../play/rpg-wednesday/tropes/index.html"
+@play_pie: ~"../../play/pie/index.html"
+@play_pie_studio: ~"../../play/pie/studio/index.html"
+@now_route: ~"../../now/index.html"
+@services_route: ~"../../services/index.html"
+@cards_route: ~"../../cards/index.html"
+
+operation = "prime"
+fixity = "experimental"
+
+expression = (conversation)[open_turn]{ mark; light; table; carry } ~> ^pockets{ identity ~ character ~ brand } <practice_2027>
+
+^"conversational_corridors"{
+  # Shape observed across streams and tables: leave one turn unfinished on purpose
+  # so a visitor can add a mark, change the lamp, take a turn, or pass cleanly.
+  material_loop = { @design_folios }.{ @design_materials }.{ @topics_craft }.{ @rpg_table }.{ @play_pie }
+  living_quartet = .{
+    resin     = .{ trope = force   ; pie = ember   ; cut = split_seam   ; heat = softens   }[reg=facet]
+    cicada    = .{ trope = figure  ; pie = lantern ; cut = round_window ; heat = splits    }[reg=facet]
+    mycelium  = .{ trope = faction ; pie = vellum  ; cut = woven_strips ; heat = sets_hard }[reg=facet]
+    honeycomb = .{ trope = pattern ; pie = baize   ; cut = empty_cell   ; heat = yields    }[reg=facet]
+  }[reg=facet]
+  pass_rule = every_pocket ~> { enter; try_one_move; keep_local | release }
+}[reg=facet]
+
+^"mindful_pockets"{
+  # Keep personal exploration, fictional character work, and professional brand
+  # cleanly separated by room so none of them swallows the others.
+  identity_abstraction = .{
+    posture = non_clinical & browser_local & reversible
+    surfaces = { @rpg_character, @rpg_tropes, @play_pie_studio }
+    rule = { perspective_shift, mask_or_role, boundary_check } ~> !refuse[clinical_claim & forced_disclosure]
+    ground = @healing_process
+  }[reg=facet]
+
+  character_development = .{
+    posture = scene_work[open_turn]
+    surfaces = { @rpg_table, @rpg_character, @rpg_tropes, @play_pie }
+    held_worlds = !refuse[merge]{ starlock(@rpg_table), pnc(@pnc_series, @pnc_dragon) }
+    rule = guest_turn ~> local_atlas & !refuse[overwrite_canon]
+  }[reg=facet]
+
+  brand_and_craft = .{
+    posture = inspectable_evidence
+    surfaces = { @design_materials, @design_theme, @topics_craft, @services_route, @cards_route }
+    rule = { multimodal_asset & working_code & dated_receipt } ~> @career_academic
+    porch = @streaming_rooms ~> @now_route
+  }[reg=facet]
+}[reg=facet]
+
+^"practice_2027"{
+  # Applying a proven repeatable practice with modern multimodal assets.
+  assets = { hand_folio_scan, midjourney_edge_or_scene, procedural_svg_symmetry, spw_expression }
+  cadence = @daily_kernel ~> { pick_one_subject; pair_scan_and_light; pack_cleanly; verify_in_tree; leave_receipt(@now_route) }
+  editorial_packing_law = .{
+    aspect_honesty = wide_panoramas(21_9) ~ portrait_or_square(3_2, 16_10) ~> brick_bond_bento
+    edge_over_wallpaper = midjourney_grain[edges] & quiet_field[prose] & hand_scan[center]
+    container_first = @container_queries ~> zero_ragged_void
+  }[reg=facet]
+  horizon = @producer_movie & @pnc_series & !refuse[collapse_movie_into_show]
+}[reg=facet]
+
+#>wonder_2027_pocket_separation
+?["Does keeping identity exploration (character/trope benches), fictional worlds (Starlock vs held PNC), and brand craft (/design/materials/, /topics/craft/, /services/) as distinct linked pockets preserve clearer trust than merging them into one persona hub?"]{
+  #:depth #!pragmatics ~#lens(comparison)
+  ~#with: @video_notes @healing_process @pnc_dragon @design_materials
+  ~#hypothesis: "Distinct pockets linked by one shared material-and-turn loop let visitors enter at their own comfort level (reading, mixing light, playing a table turn, or hiring) without collapsing personal identity, fictional satire, and client craft."
+  ~#tension: "Separate pockets require clear cross-page doors (like living-edges -> Visual DJ -> RPG table) so the site still feels authored by one person."
+  ~#expect: "Every living-material card on /design/materials/#living-edges, /topics/craft/#visual-dj, and /play/rpg-wednesday/#material-table links cleanly across the loop with zero broken anchors."
+  ~#probe(read)
+  !probe{ "Trace one material (resin) across design/materials/index.html#living-edges, topics/craft/index.html#visual-dj, play/rpg-wednesday/index.html#prop-resin, and play/pie/studio/#brief-ember." }
+  ~#unblocks: "2027 cross-page editorial flow and character/brand pocket boundaries"
+  $%[pockets.distinct_linked_rooms, pockets.single_persona_hub]
+}

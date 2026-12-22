@@ -1,0 +1,175 @@
+# Livestream Video Notes Precipitate (2026-12-22)
+#
+# operation: cache | fixity: experimental
+# Source: .tmp/2026-12-22.video-notes.spw (22 diarization-free summaries, untracked).
+
+#>video_notes_2026_12
+#:cache #!streaming #!tiktok #!visuals #!community #!production #!ecosystem
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@streaming_attention_rooms: ~"./streaming-attention-rooms-2026-11.spw"
+@material_reference_cohesion: ~"./material-reference-cohesion-2026-12.spw"
+@texture_style_studies: ~"./texture-style-studies-2026-12.spw"
+@folio_lore_materials: ~"./folio-lore-materials-2026-12.spw"
+@folio_soil_ecosystem: ~"./folio-soil-ecosystem-2026-09.spw"
+@lndr_portable_holiday: ~"./lndr-portable-holiday-practice-2026-12.spw"
+@post_nut_clarity: ~"./post-nut-clarity-2026-09.spw"
+@healing_process: ~"./healing-process-daily-wonder-2026-09.spw"
+@career_academic: ~"./career-academic-dimensions-2026-12.spw"
+@multi_agent_sync: ~"./multi-agent-sync-strategy-2026-12.spw"
+@factshift_doc_ia: ~"./factshift-document-ia-2026-12.spw"
+@material_physics: ~"../conventions/material-physics.spw"
+@daily_kernel: ~"../conventions/daily-kernel.spw"
+@producer_movie_2027: ~"../production/movie-2027.spw"
+@domains: ~"../domains.spw"
+@now_route: ~"../../now/index.html"
+@rpg_route: ~"../../play/rpg-wednesday/index.html"
+@rpg_tropes_route: ~"../../play/rpg-wednesday/tropes/index.html"
+@design_materials_route: ~"../../design/materials/index.html"
+@tiktok_route: ~"../../tiktok/index.html"
+
+operation = "cache"
+fixity = "experimental"
+source = ".tmp/2026-12-22.video-notes.spw"
+
+expression = (tiktok_live){ host@spwashi ~ guest@room } ~> !filter[repo_anchored]{ rooms, craft, worlds, tooling, pacing } <precipitate>
+
+^"provenance_boundary"{
+  # Automated summarizer had no diarization: host and guests collapsed into one voice.
+  collapse = (live_battle){ host@spwashi ~ guest@cohost } ~> !summarizer[single_voice]{ flat_speaker } <unverified>
+
+  asr_map = .{
+    splashy ~> spwashi_com
+    swashy ~> spwashi_com
+    swoop_quest ~> spw_quest
+    grock ~> grok
+    fact_shift ~> factshift_center
+  }[reg=facet]
+
+  .ground[repo_anchored]{
+    @domains, @folio_soil_ecosystem, @material_reference_cohesion,
+    @rpg_route, @producer_movie_2027, @post_nut_clarity,
+    @factshift_doc_ia, @multi_agent_sync, @career_academic
+  }
+
+  !quarantine[mixed_room_unverified]{
+    guest_biography, external_agency, crypto_promo,
+    shop_pitch, pop_up_food_movie, personal_health_banter
+  } ~> ?verify(@career_academic)
+
+  !rule {
+    dedup = entries(1, 6, 7, 14) ~> single_strand
+    privacy = personal_banter ~> structural_constraint{ pacing, consent, return }
+    gate = mixed_room_unverified ~> !refuse[public_copy]
+  }
+}[reg=facet]
+
+^"measures"{
+  %raw_summaries {
+    kind = "objective"
+    source = ".tmp/2026-12-22.video-notes.spw"
+    value = 22
+    unit = "blocks"
+  }
+  %raw_lines {
+    kind = "objective"
+    source = ".tmp/2026-12-22.video-notes.spw"
+    value = 294
+    unit = "lines"
+  }
+  %precipitated_strands {
+    kind = "objective"
+    source = ".spw/caches/video-notes-2026-12.spw"
+    value = 5
+    unit = "insights"
+  }
+}[reg=facet]
+
+^"strands"{
+  insight #vn-001 {
+    status = "open"
+    voice = repo_anchored ~ mixed_room
+    expression = (tiktok_live){ battle, gift, clip } ~> !anchor{ @now_route, @rpg_route, @tiktok_route } <continuity>
+    porch_crawl = { battle_energy }.{ visible_work }.{ owned_fragment }
+    friction = { passive_viewing, opaque_battle_rules, chat_takedown, host_fatigue }
+    owners = { @streaming_attention_rooms, @now_route, @rpg_route, @tiktok_route }
+    !refuse = { platform_points, per_video_cms }
+    probe_ref = `rg 'tiktok-seed|material-table' now/index.html play/rpg-wednesday/index.html`
+  }
+
+  insight #vn-002 {
+    status = "tending"
+    voice = repo_anchored
+    expression = (*folio & doodle & graph_nodes) ~ (midjourney & suno) ~> ^substrate[edge_framed]{ resin, cicada, mycelium, honeycomb } <craft_led>
+    tension = bulk_ai_bucket ~ hand_laminated_folio
+    visual_crawl = { doodle, scan, lens }.{ germ_still }.{ edge_substrate }
+    owners = { @material_physics, @material_reference_cohesion, @texture_style_studies, @folio_soil_ecosystem }
+    target = { @design_materials_route, @rpg_tropes_route }
+    !refuse = { full_bleed_ai_wallpaper, opaque_bulk_sorting }
+    probe_ref = `rg 'resin|cicada|mycelium|honeycomb' public/images/assets/motifs/texture-session-12.spw public/css/effects/texture-slice.css`
+  }
+
+  insight #vn-003 {
+    status = "open"
+    voice = repo_anchored
+    expression = (scene_work)[open_turn]{ lore_land(ecological_fairy_tale), rpg_wednesday, (boonwap ~ banewap), holiday_arc(oct ~> jan) } ~> ~horizon(2027)
+    collaboration = { host_seed; guest_turn; revisitable_trace }
+    owners = { @rpg_route, @lndr_portable_holiday, @folio_lore_materials, @producer_movie_2027, @post_nut_clarity }
+    !refuse = collapse{ @producer_movie_2027, @post_nut_clarity, lore_land }
+    probe_ref = `rg 'prop-resin|prop-wing|prop-paper|prop-wax' play/rpg-wednesday/index.html`
+  }
+
+  insight #vn-004 {
+    status = "tending"
+    voice = repo_anchored
+    expression = @cluster[ten_domains]{ spwashi_com, lore_land, factshift_center, spw_quest, mutex_buzz, attention_productions } & { parser_speed; touch_44px; cauldron_physics; capability_adapters }
+    pedagogy = ai_code[opaque] ~ human_reasoning{ tradeoffs, patterns } ~> @career_academic
+    owners = { @domains, @factshift_doc_ia, @multi_agent_sync, @career_academic, @streaming_attention_rooms }
+    probe_ref = `npm run sense -- spw .spw/caches/video-notes-2026-12.spw`
+  }
+
+  insight #vn-005 {
+    status = "open"
+    voice = mixed_room ~ repo_owners
+    expression = $stamina[bounded]{ @daily_kernel } & (room)[non_clinical]{ consent, return } & ^offer[verified]{ services, folios, membership }
+    pressure = { stream_fatigue, holiday_rest, irregular_revenue, subscription_cost }
+    mixed_room_topics = ?(free_agent_agency, gift_reciprocity, trauma_informed_media, workplace_fairness)
+    owners = { @healing_process, @daily_kernel, @streaming_attention_rooms }
+    !refuse = { clinical_claim, unverified_guest_offer }
+    probe_ref = `rg 'not a clinic|single_voice' .spw/caches/healing-process-daily-wonder-2026-09.spw .spw/caches/video-notes-2026-12.spw`
+  }
+}[reg=facet]
+
+#>wonder_video_notes_visual_ground_bridge
+?["Should Midjourney renders enter the thematic architecture as edge-framed substrates and scene props, or as full-palette theme packs?"]{
+  #:depth #!stylistic ~#lens(comparison)
+  ~#with: @material_physics @material_reference_cohesion @design_materials_route
+  ~#hypothesis: "Edge-framed living-material substrates plus palette-derived optical studies reconcile AI ambivalence: Midjourney adds tactile atmosphere while keeping prose quiet and laminated-folio craft primary."
+  ~#tension: "Full-bleed render packs shift mood fast, but risk competing with typography and colliding with the 7-pack + 6-metamaterial split."
+  ~#expect: "Lifting quiet-center edge masks out of [data-rpg-trope] in texture-slice.css lets any route adopt living-material grounds with zero new data-spw-* families."
+  ~#probe(read)
+  !probe{ "Compare texture-slice.css ([data-rpg-trope] mask), public/pie/material.css (.pie-cabinet trim), and packs.css (banked-ember) against a Room / Metamaterial / Ground-Trim split." }
+  ~#unblocks: "thematic architecture coordination across texture-slice, packs.css, and /design/materials/"
+  $%[theme.edge_substrate_with_folio_lens, theme.full_bleed_ai_pack]
+}
+
+#>wonder_video_notes_live_porch_receipt
+?["Should reusable live-stream turns land on existing #fragment anchors (/now/, /play/rpg-wednesday/) instead of a per-stream archive?"]{
+  #:depth #!pragmatics ~#lens(choice)
+  ~#with: @streaming_attention_rooms @now_route @rpg_route
+  ~#hypothesis: "Routing stream outcomes to existing #fragment receipts preserves continuity across platform churn without creating an unmaintained video CMS."
+  ~#tension: "Existing fragments stay cheap to maintain, while clip viewers sometimes want a landing context tied to the moment they saw."
+  ~#expect: "Deep-linking clips to /play/rpg-wednesday/#prop-resin or /now/#tiktok-seed covers clip continuity with zero new routes."
+  ~#probe(read)
+  !probe{ "Check active #fragment anchors on now/index.html, tiktok/index.html, and play/rpg-wednesday/index.html against vn-001 and vn-003." }
+  ~#unblocks: "lightweight handoff between live clips and owned site routes"
+  $%[live.existing_fragment_receipts, live.dedicated_stream_archive]
+}
+
+validation: #[
+  `npm run sense -- spw .spw/caches/video-notes-2026-12.spw`
+  `node scripts/wonder.mjs --surface video-notes-2026-12`
+  `rg 'video_notes_2026_12' .spw/caches/index.spw`
+][reg=set]
