@@ -84,10 +84,10 @@
                 <div class="frame-grid frame-grid--dense">
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen">
                         <h3>Its own axis</h3>
-                        <p>Affordance writes <code>--spw-salience-affordance</code>, not the shared salience property. That matters: the older feeders all declare <code>--spw-architecture-salience</code> directly, so two of them on one element do not stack &mdash; the cascade picks a winner. A separate axis lets affordance multiply <em>with</em> charge and region on the same element.</p>
+                        <p>Affordance writes <code>--spw-salience-affordance</code>, not the shared salience property. That matters: the older feeders all declare <code>--spw-architecture-salience</code> directly, so putting two on one element lets the cascade drop the first. A separate axis lets affordance multiply <em>with</em> charge and region on the same element.</p>
                     </article>
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen">
-                        <h3>Composition, not paint</h3>
+                        <h3>One axis, twelve values</h3>
                         <p>Twelve values, one renderer. Adding a thirteenth value &mdash; or a whole new module &mdash; is a one-line declaration with a default of <code>1</code>. Nothing new gets painted, and no selector has to win a specificity fight to be heard.</p>
                     </article>
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen" data-spw-affordance="tune">
@@ -97,7 +97,7 @@
                 </div>
 
                 <p data-spw-textual-role="note">
-                    This panel carries <code>data-spw-affordance="tune"</code> &mdash; the strongest request in the vocabulary. The panels in the next section each carry their own value, so the section below is not an illustration of the scale. It is the scale.
+                    This panel carries <code>data-spw-affordance="tune"</code> &mdash; the strongest request in the vocabulary. Each panel below carries its own live value directly on the page.
                 </p>
             </section>
 
@@ -107,12 +107,12 @@
                     <h2 id="vocabulary-title">The twelve values in use</h2>
                 </header>
 
-                <p>Counts are occurrences in the site's HTML. The long tail is not dead weight &mdash; it is where the surface is still deciding what it wants to be.</p>
+                <p>Counts are occurrences in the site's HTML. The smaller counts mark values still settling into regular use.</p>
 
                 <div class="frame-grid frame-grid--dense">
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen" data-spw-affordance="read">
                         <h3>read <span class="spec-pill">359</span></h3>
-                        <p>Reference material. The component expects to be taken in, not operated. By far the default across topic and editorial surfaces.</p>
+                        <p>Reference material meant to be read straight through. By far the default across topic and editorial surfaces.</p>
                     </article>
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen" data-spw-affordance="orient">
                         <h3>orient <span class="spec-pill">78</span></h3>
@@ -140,7 +140,7 @@
                     </article>
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen" data-spw-affordance="revisit">
                         <h3>revisit <span class="spec-pill">8</span></h3>
-                        <p>Built for return rather than first contact. Assumes you have been here and are coming back with context.</p>
+                        <p>Assumes prior context from an earlier visit so returning readers skip the preamble.</p>
                     </article>
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen" data-spw-affordance="reward">
                         <h3>reward <span class="spec-pill">4</span></h3>
@@ -148,7 +148,7 @@
                     </article>
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen" data-spw-affordance="reflect">
                         <h3>reflect <span class="spec-pill">4</span></h3>
-                        <p>Asks for consideration rather than input. No correct answer to submit.</p>
+                        <p>Leaves a question open for thought, with nothing to submit.</p>
                     </article>
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="specimen" data-spw-affordance="choose">
                         <h3>choose <span class="spec-pill">4</span></h3>
