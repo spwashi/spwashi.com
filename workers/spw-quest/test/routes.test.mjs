@@ -620,7 +620,7 @@ test('the Bench examples match the published reader’s pockets, key choice and 
 
 test('worked edits open the published variation in Build and link back to its original', async () => {
   const samples = EXAMPLES.filter(item => item.edit);
-  assert.equal(samples.length, 12);
+  assert.equal(samples.length, 13);
   for (const item of samples) {
     assert.equal(item.script.split(item.edit[0]).length, 2, item.id);
     const script = workedExample(item);

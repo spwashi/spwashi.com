@@ -44,6 +44,7 @@ export const SHELF_LINKS = Object.freeze({
   "onboarding": [{"name":"pipeline","file":"pipeline.spw","at":""},{"name":"review","file":"review.spw","at":"register"},{"name":"records","file":"records.spw","at":""},{"name":"surfaces","file":"surfaces.spw","at":""},{"name":"levels","file":"levels.spw","at":""}],
   "cinema": [{"name":"notes","file":"notebook.spw","at":""},{"name":"feedback","file":"review.spw","at":"valence"}],
   "checkin": [],
+  "fit": [],
   "texting": [{"name":"debate","file":"debate.spw","at":""},{"name":"valence","file":"review.spw","at":"valence"}],
   "decision": [{"name":"records","file":"records.spw","at":""}],
   "gathering": [{"name":"debate","file":"debate.spw","at":""}],

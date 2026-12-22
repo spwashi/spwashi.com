@@ -895,6 +895,25 @@ studio-sync.spw: Short (6 lines). A lightweight weekly household or shared-studi
       !probe{ "reply in the kitchen chat with an emoji if picked up" }
     }
 
+will-it-fit.spw: Three plans, each with what you have, what it takes, and the share you can really use. Multiply the first by the last and see what is left.
+
+    #>will_it_fit
+    #:planning #!routine
+
+    visit[scenario]{
+      available[estimate]{40USD}, required[estimate]{30USD}, fit[estimate]{80%}
+    }
+    evening[scenario]{
+      available[estimate]{3hours}, required[target]{2hours}, fit[estimate]{75%},
+      basis{after_dinner}, period{one_evening}
+    }
+    shelf[scenario]{
+      available[observed]{90cm}, required[observed]{84cm}
+    }
+    ?["Which number is a guess?"]{
+      !probe{ "ask whoever paid last time what it came to" }
+    }
+
 hard-text.spw: Short (9 lines). Modern conversational drafting when canceling late or repairing friction: separate the raw defensive draft from the clear, warm message you actually send.
 
     #>repair_message

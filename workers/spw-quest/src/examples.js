@@ -1057,6 +1057,33 @@ $pot[shared]{%balance[42usd]; need{filter, tape, soap}}
 }`,
   },
   {
+    id: "fit",
+    canvasSnippet: "visit[scenario]{available[estimate]{40USD}, required[estimate]{30USD}, fit[estimate]{80%}}",
+    group: "Practice",
+    tab: "Will it fit?",
+    file: "will-it-fit.spw",
+    says: "Three plans, each with what you have, what it takes, and the share you can really use. Multiply the first by the last and see what is left.",
+    try: "Lower the visit's fit from 80% to 70%. Is 40USD still enough?",
+    edit: ["fit[estimate]{80%}", "fit[estimate]{70%}"],
+    asks: "Choose the visit and inspect it. How low can the fit go before the money runs short?",
+    script: `#>will_it_fit
+#:planning #!routine
+
+visit[scenario]{
+  available[estimate]{40USD}, required[estimate]{30USD}, fit[estimate]{80%}
+}
+evening[scenario]{
+  available[estimate]{3hours}, required[target]{2hours}, fit[estimate]{75%},
+  basis{after_dinner}, period{one_evening}
+}
+shelf[scenario]{
+  available[observed]{90cm}, required[observed]{84cm}
+}
+?["Which number is a guess?"]{
+  !probe{ "ask whoever paid last time what it came to" }
+}`,
+  },
+  {
     id: "texting",
     group: "Practice",
     tab: "Hard text",
