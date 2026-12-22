@@ -1,0 +1,57 @@
+# lore.land Production Index
+#
+# Index for the held November book outline: thirteen chapters along the
+# thirteen-operator spine plus spoken-take scratch and series metadata.
+# Held here as production outline; chapters are ported to lore.land by hand
+# and do not create public routes on spwashi.com.
+
+#>lore_land_production_index
+#:index #!production #!lore_land #!november
+#:operation #!align
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@production: ~"../index.spw"
+@series: ~"./series.spw"
+@scratch: ~"./scratch.spw"
+@ch00: ~"./ch00-potential.spw"
+@ch01: ~"./ch01-vibration.spw"
+@ch02: ~"./ch02-ground.spw"
+@ch03: ~"./ch03-wonder.spw"
+@ch04: ~"./ch04-action.spw"
+@ch05: ~"./ch05-value.spw"
+@ch06: ~"./ch06-subject.spw"
+@ch07: ~"./ch07-perspective.spw"
+@ch08: ~"./ch08-concept.spw"
+@ch09: ~"./ch09-scene.spw"
+@ch10: ~"./ch10-mode.spw"
+@ch11: ~"./ch11-structure.spw"
+@ch12: ~"./ch12-integration.spw"
+
+operation = "align"
+fixity = "experimental"
+
+expression = @series[november]{ chapters & @scratch } ~> ~lore_land <held>
+
+^"chapters"{
+  note = `Ordered 00-12 along the lore.land thirteen-operator spine (@series#spine). Moments are counted via npm run moments.`
+  ch00_potential = @ch00
+  ch01_vibration = @ch01
+  ch02_ground = @ch02
+  ch03_wonder = @ch03
+  ch04_action = @ch04
+  ch05_value = @ch05
+  ch06_subject = @ch06
+  ch07_perspective = @ch07
+  ch08_concept = @ch08
+  ch09_scene = @ch09
+  ch10_mode = @ch10
+  ch11_structure = @ch11
+  ch12_integration = @ch12
+}[reg=facet]
+
+dispatch: .{
+  parent = @production
+  series = @series
+  scratch = @scratch
+}[reg=facet]

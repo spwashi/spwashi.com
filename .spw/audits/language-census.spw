@@ -20,7 +20,7 @@
 @homonym_plan: ~"../../.agents/plans/homonym-renaming/index.spw"
 
 operation = "audit"
-fixity = "tending"
+fixity = "volatile"
 
 audit_run: .{
   at = `2026-09-03`

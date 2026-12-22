@@ -297,7 +297,7 @@ if (JSON_OUT) {
 @homonym_plan: ~"../../.agents/plans/homonym-renaming/index.spw"
 
 operation = "audit"
-fixity = "tending"
+fixity = "volatile"
 
 ${spwFacet('audit_run', {
     at: `\`${today}\``,

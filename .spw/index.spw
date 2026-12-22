@@ -36,6 +36,13 @@
 @mounted_docs: ~"./_workbench/docs/runtime/md/mounted-workbench.md"
 @language: ~"./language/index.spw"
 @language_v04: ~"./language/v04/index.spw"
+@philosophy: ~"./philosophy/index.spw"
+@production: ~"./production/index.spw"
+@scenes: ~"./scenes/index.spw"
+@slices: ~"./slices/index.spw"
+@skills: ~"./skills/index.spw"
+@surfaces_index: ~"./surfaces/index.spw"
+@cms: ~"./cms/index.spw"
 @assets: ~"./assets.spw"  # the image register: images by purpose and surface, each with a .spw sidecar
 @graph: ~"./graph.spw"  # typed relations between documents: authority, dependency, projection, navigation, evidence, validation, lifecycle
 
@@ -59,6 +66,13 @@ dispatch: .{
  mounted_docs = @mounted_docs
  language = @language
  language_v04 = @language_v04
+ philosophy = @philosophy
+ production = @production
+ scenes = @scenes
+ slices = @slices
+ skills = @skills
+ surfaces_index = @surfaces_index
+ cms = @cms
  about = ~"../about/index.html"
  play = ~"../play/index.html"
  software = ~"../topics/software/index.html"
@@ -102,13 +116,13 @@ invariants: #[
   }
 }[reg=facet]
 
-expression = index[entry]{orient.dispatch.workbench}<bridge>
+expression = .entry[bridge]{ orient; dispatch } ~> ~workbench <thin>
 
 ^"owner_claim"{
   claim #site-index-001 {
     layer = "pragmatic"
     hypothesis = `The site index is thin: first_reads + dispatch name every durable cluster, and workbench aliases never replace local mount/workspace authority.`
-    expression = entry[thin]{dispatch.authority}<index>
+    expression = .entry[thin]{ dispatch & authority } <index>
     probe_ref = `rg 'first_reads|runtime_feature_utilization = @feature_utilization|language_feature_utilization = @language_utilization' .spw/index.spw && test -f .spw/README.md && npm run spw:doctor`
     falsification = `Index grows into prose essays, omits language/caches, or points @mount at workbench instead of local mount.`
     status = "active"
@@ -117,6 +131,6 @@ expression = index[entry]{orient.dispatch.workbench}<bridge>
 
 validation: #[
   `npm run spw:doctor`,
-  `rg 'claim #site-index-001|expression = index' .spw/index.spw`,
+  `rg 'claim #site-index-001|expression = \\.entry' .spw/index.spw`,
   `test -f .spw/mount.spw && test -f .spw/workspace.spw`,
 ][reg=set]

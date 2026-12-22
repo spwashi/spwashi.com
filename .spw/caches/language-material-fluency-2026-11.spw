@@ -239,24 +239,36 @@ expression = language[material]{mark.field.residue}<fluency>
 
 #>wonder_language_material_clock
 ?["Which clock is this seat on?"]{
-  #:depth #!structural ~#lens(time)
+  #:depth #!structural ~#lens(arc: time)
   ~#tension: "Charge, handle travel, the 13-beat, climate, and wonder-memory are five clocks. A seat that stays bright after all of them would have forgotten which one minted it."
   ~#hypothesis: "A seat that names one of those clocks goes quiet on that clock's term, and the prose sentence can still be read."
+  ~#expect: "Inspecting data-spw-charge, data-spw-wonder-memory, and climate writers in public/js/runtime/ shows each attribute clears or decays on one declared clock rather than holding active brightness indefinitely."
+  ~#probe(run)
+  !probe{ "rg -n 'data-spw-charge|data-spw-wonder-memory|DEVELOPMENTAL_CLIMATES' public/js/runtime/" }
+  ~#unblocks: "explicit clock-decay attribution per runtime seat"
   $%[seat.names_a_clock, seat.stays_bright, seat.follows_the_beat]
 }
 
 #>wonder_language_material_metamer
 ?["Under which light do these two literacies match?"]{
-  #:depth #!stylistic ~#lens(fluency)
+  #:depth #!stylistic ~#lens(comparison: fluency)
   ~#tension: "A sentence, a mono line, a hand, and a material can agree in reading light and split in play, or agree for a person and split for a model."
   ~#hypothesis: "Declare the sharp slot. If the other media move for that same distinction, the match is real. If a second medium issues a second instruction, the mark was a brightener."
+  ~#expect: "Comparing spokenLine() output in spw-workbench-reader.js against CSS slot selectors in grammar/syntax.css reveals whether prose, speech, and visual slots pivot on the same bracket boundary."
+  ~#probe(read)
+  !probe{ "Compare spokenLine() in public/js/semantic/spw-workbench-reader.js against [data-spw-form] and slot rules in public/css/grammar/syntax.css on one four-slot line." }
+  ~#unblocks: "cross-medium metamer test between reading light and interactive play"
   $%[fluency.one_sharp_slot, fluency.two_instructions, fluency.model_gloss_only]
 }
 
 #>wonder_language_material_voicing
 ?["Is this take a voicing or a modulation?"]{
-  #:depth #!structural ~#lens(performance)
+  #:depth #!structural ~#lens(projection: performance)
   ~#tension: "An equivalence rewrite and a real edit can look like the same keystrokes. One should keep the geometry hash. The other should change it and name the axis."
   ~#hypothesis: "On a beat, a voicing holds the hash and a modulation reports the axis. The corpus is written only on the downbeat."
+  ~#expect: "Parsing whitespace/register-equivalent lines vs slot-mutated lines through spw-workbench-reader.js distinguishes structural AST identity from axis-changing edits."
+  ~#probe(read)
+  !probe{ "Parse two whitespace-variant Spw lines and one slot-changed line via public/js/semantic/spw-workbench-reader.js and compare normalized AST container sequences." }
+  ~#unblocks: "voicing-vs-modulation classification on downbeat saves"
   $%[take.holds_the_hash, take.names_the_axis, take.writes_every_keystroke]
 }
