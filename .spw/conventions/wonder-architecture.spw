@@ -94,6 +94,39 @@ fixity = "stable"
   q_pruning = `Natural field decay plus the seven-type cap is enough. Do not prune by inventing a meta-type.`
 }[reg=facet]
 
+^"question_quality_contract"{
+  ~#measured: "2026-12-21 via wonder:json — 567 wonders (452 open, 92 probed, 23 answered); missing ~#expect: 168; missing ~#hypothesis: 146; missing ~#with refs: 433; missing ~#unblocks: 421; missing ~#probe(run|read): 212; 15 distinct #:depth values + 77 none; 100+ ad-hoc ~#lens(...) strings + 80 none."
+  canonical_depths = #[`computational`, `semantic`, `pragmatics`, `experiential`, `stylistic`, `educational`][reg=set]
+  domain_depths = #[`mathematical`, `structural`][reg=set]
+  canonical_lenses = #[`choice`, `comparison`, `projection`, `constraint`, `inquiry`, `memory`, `resonance`, `arc`][reg=set]
+  lens_rule = `Prefer one canonical lens word; add nuance with a colon qualifier (~#lens(comparison: ground vs edge)) rather than minting a singleton lens string. Existing non-canonical lenses remain readable until tended.`
+  minimum_block = #[
+    `#>wonder_<scope>_<topic> — stable anchor (avoid anonymous wonder@line)`,
+    `#:depth #!<canonical> ~#lens(<canonical>)`,
+    `~#with: @owner_or_target — graph edge so neighbours show up in wonder output`,
+    `~#hypothesis: "..." — current falsifiable guess`,
+    `~#expect: "..." — what the probe should print or reveal before running it`,
+    `~#probe(run|read) + !probe{ "..." } — explicit command or judgment`,
+    `~#unblocks: "..." — the slice, decision, or surface that moves once answered`,
+    `$%[root.alt_a, root.alt_b] — closed answer set; unresolved roots in wonder:measures name sensors worth building`,
+  ][reg=set]
+  lifecycle = `open -> probed (>>[YYYY-MM-DD HH:MM] probe — wonder_id: ...) -> answered (~#answer(YYYY-MM-DD): "<alt from $%> — evidence") or retired (~#retired(YYYY-MM-DD): "reason").`
+  substrate_loop = `Run npm run wonder:measures before inventing a new audit script: unresolved $%[reader.*], $%[route.*], and $%[surface.*] clusters name the exact zero-dep inspection probes agents can build next.`
+}[reg=facet]
+
+#>wonder_architecture_lens_normalization
+?["Should scripts/wonder.mjs warn on non-canonical #:depth / ~#lens values and missing ~#hypothesis / ~#unblocks, or keep --contour focused solely on probe/expect/answer gaps?"]{
+  #:depth #!computational ~#lens(choice)
+  ~#with: @wonder_script
+  ~#hypothesis: "Warn softly in --contour without failing check:local, so new agent-authored wonders converge on the 6+2 depths and 8 lenses while existing 567 blocks stay untouched until edited."
+  ~#tension: "Hard-failing on legacy singleton lenses creates noisy churn; warning nothing lets the 100+ lens sprawl keep growing."
+  ~#expect: "wonder:json exposes depth/lens distributions; a soft --contour line catches new drift without turning check:local red."
+  ~#probe(read)
+  !probe{ "Read gapsOf() in scripts/wonder.mjs and compare against the 2026-12-21 wonder:json counts (168 missing expect, 146 missing hypothesis, 421 missing unblocks, 100+ lens strings)." }
+  ~#unblocks: "a zero-noise quality gauge in scripts/wonder.mjs"
+  $%[wonder.soft_contour_warn, wonder.keep_gaps_minimal]
+}
+
 ^"astra_prime"{
   operation = "prime"
   partner = `Astra plans, creates, and implements against this architecture. Not a fifth model lock. AGENTS.md remains the gate.`
