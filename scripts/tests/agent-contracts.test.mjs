@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 
 import {
@@ -14,13 +17,16 @@ import {
   collectOpenFirstTargets,
   countLines,
   countWords,
+  findRetired,
   inspectAgentAdapter,
   inspectAgentAdapters,
   inspectAlwaysOnFiles,
   inspectHarnessFiles,
   inspectOpenFirstFiles,
+  inspectVocabulary,
   inspectWordBudget,
   openFirstSpecs,
+  retiredTerms,
 } from '../check-agent-contracts.mjs';
 
 test('agent adapters emphasize named focuses without exclusive ownership', () => {
@@ -28,19 +34,34 @@ test('agent adapters emphasize named focuses without exclusive ownership', () =>
     SHARED_EMPHASIS,
     'This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.',
   );
-  const byFile = Object.fromEntries(MODEL_SPECS.map((spec) => [spec.file, spec]));
-  assert.ok(byFile['CLAUDE.md'].requiredPhrases.includes('Semantic and Interaction Coherence'));
-  assert.ok(byFile['GROK.md'].requiredPhrases.includes('Conceptual Economy'));
-  assert.ok(byFile['GEMINI.md'].requiredPhrases.includes('Multimodal Synthesis'));
-  assert.ok(byFile['GPT.md'].requiredPhrases.includes('Systems Integration and Empirical Verification'));
-  assert.ok(byFile['GPT.md'].requiredPhrases.includes('verify-first'));
-  assert.ok(byFile['GPT.md'].requiredPhrases.includes('authorized goal'));
-  assert.ok(byFile['GPT.md'].requiredPhrases.includes('visual:checks -- --ids='));
-  assert.ok(byFile['GROK.md'].requiredPhrases.includes('npm run wonder'));
-  assert.ok(byFile['CLAUDE.md'].requiredPhrases.includes('spw:integrity'));
-  for (const spec of MODEL_SPECS) {
-    assert.ok(spec.requiredPhrases.includes(SHARED_WRITE_DENY), spec.file);
+  for (const spec of MODEL_SPECS) assert.ok(spec.requiredPhrases.includes(SHARED_EMPHASIS), spec.file);
+  const focuses = MODEL_SPECS.map((spec) => spec.focus).filter(Boolean);
+  assert.equal(new Set(focuses).size, 4, 'four models, four focuses');
+});
+
+test('a host that reads only its own file imports the gate, on a line of its own', () => {
+  const claude = MODEL_SPECS.find((spec) => spec.file === 'CLAUDE.md');
+  assert.equal(claude.imports, '@AGENTS.md');
+  const root = mkdtempSync(path.join(tmpdir(), 'agents-'));
+  try {
+    writeFileSync(path.join(root, 'CLAUDE.md'), `Read @AGENTS.md please.\n${SHARED_EMPHASIS}\n${claude.focus}\n`);
+    const report = inspectAgentAdapter(claude, { root, requireTracked: false });
+    assert.match(report.issues.join('\n'), /does not import AGENTS\.md/);
+    writeFileSync(path.join(root, 'CLAUDE.md'), `@AGENTS.md\n\n${SHARED_EMPHASIS}\n${claude.focus}\n`);
+    assert.deepEqual(inspectAgentAdapter(claude, { root, requireTracked: false }).issues, []);
+  } finally {
+    rmSync(root, { recursive: true });
   }
+});
+
+test('the Words table is the only list of retired words, and no file read first still uses one', () => {
+  const table = '## Words\n\n| Word | Means | Retired |\n|---|---|---|\n| voice | the work | "magic copy" |\n| gate | blocks | |\n\n## Next\n| x | y | "z" |';
+  const terms = retiredTerms(table);
+  assert.deepEqual(terms, [{ term: 'magic copy', use: 'voice' }]);
+  assert.deepEqual(findRetired('AGENTS.md', table, terms), [], 'naming it in the table is not using it');
+  assert.deepEqual(findRetired('GPT.md', 'keep\nthe Magic copy', terms), ['line 2 says "magic copy"; the word is voice']);
+  assert.ok(retiredTerms(readFileSync(new URL('../../AGENTS.md', import.meta.url), 'utf8')).length >= 3);
+  assert.deepEqual(inspectVocabulary(), []);
 });
 
 test('adapter files on disk carry the shared emphasis sentence', () => {
@@ -146,9 +167,9 @@ test('harness files carry write-deny and cheap visual', () => {
 
 test('AGENTS.md Sense first is a failing check, not a suggestion', () => {
   const agents = ALWAYS_ON_SPECS.find((spec) => spec.file === 'AGENTS.md');
-  assert.ok(agents.requiredPhrases.includes('Sense first'));
+  assert.ok(agents.requiredPhrases.includes('## Sense first'));
   assert.ok(agents.requiredPhrases.includes(SHARED_WRITE_DENY));
-  assert.ok(agents.requiredPhrases.includes('visual:checks -- --ids'));
+  assert.ok(agents.requiredPhrases.includes('## Words'));
   assert.ok(agents.requiredPhrases.includes('npm run sense'));
 });
 

@@ -1,216 +1,109 @@
 # AGENTS.md
 
-## Project Overview
-- This repository is a hand-authored site for `spwashi.com`: static routes, shared CSS/JS runtime, and editor-facing `.spw` inspection surfaces.
-- Public nouns on routes: `.spw-frame`, `.spw-chip`. Do not author `.site-frame` or `.operator-chip` on public HTML.
-- The main edit surfaces are:
-  - route HTML in directory `index.html` files
-  - shared CSS under `public/css/` (layer folders; `style.css` is the import registry)
-  - shared JavaScript under `public/js/` (`kernel/`, `runtime/`, `interface/`, `semantic/`, `modules/`)
-  - `.spw/` conventions and `.agents/plans/` notes when a concept should stay inspectable beyond one patch
-- Treat `.spw/_workbench` as optional reference/tooling, not the default source of truth for site changes. Consume it (parser, lattice, doctor); do not fork grammar here.
-- Creator-first copy: _"I'm Spwashi. I build software and make art."_
+`spwashi.com` is a hand-authored static site: route HTML, layered CSS, progressive JavaScript, and `.spw` files that hold the concepts. Copy leads with the person: _"I'm Spwashi. I build software and make art."_
 
-## Working Guidelines
-- Clarify the public goal first: copy, route flow, interaction, semantic naming, or editor inspectability.
-- Declare the Spw operation before editing: `cache` | `audit` | `align` | `prime` | `contract` | `archive`. If the task is two operations, it is two patches.
-- Patch the smallest honest surface:
-  - route HTML for copy, structure, and semantic attributes
-  - shared CSS tokens/components/surfaces before page-local CSS
-  - progressive-enhancement JS only when HTML/CSS cannot carry the behavior
-  - `.spw` files when the concept or contract matters beyond one patch
-- Prefer minimal, surgical edits that preserve the existing hand-written HTML structure.
-- Keep pages framework-free unless explicitly requested; do not introduce runtime frameworks or client-side dependencies. A local-only build pipeline (`scripts/build.mjs`) and zero-dep introspection scripts are permitted — see `.agents/README.md#build-pipeline`.
-- Preserve existing copy, links, analytics snippets, and metadata unless the task requires changing them.
-- Computer-use / Codex sessions: Sense first, verify each named patch, and continue until the authorized goal is fulfilled. Treat plans as hypotheses to check against the current tree. Written rules are suggestions; `check:agents` word budgets are the block. Do not Read a PLAN.md over ~200 lines unless Open first named that file.
-- Concurrent sessions share this tree. Never `git stash`. Check `git status` / `git log` before assuming a regression is yours.
-- If work spans multiple routes or shared layers, add or update a plan under `.agents/plans/<slug>/`.
-- If a new reusable semantic family, runtime state, or sitewide contract is introduced, update the relevant `.spw` surface and wire it into `.spw/site.spw` when needed.
-- If the work improves the agent/editor operating environment itself, use `.agents/plans/agent-optimization/PLAN.md` as the tracking document and invoke `spw-plan-maintenance` for plan, skill, `.spw`, and public editor-surface wiring. Success is a smaller next census, not more `index.spw` files.
-- For repository-local questions, inspect local files, plans, and `.spw` surfaces before reaching for external web lookups. Use the network only when the user asks for external/current information, dependency installation/audit requires it, or local context cannot answer the question.
+## Work
+
+1. `npm run sense -- find <words>` names the tool or the document for a task.
+2. Change the smallest file that owns the thing: route HTML for copy and structure, shared CSS before route CSS, JavaScript only where HTML and CSS cannot, `.spw` when a concept outlives the patch.
+3. `npm run sense` reads your diff and names the checks that can judge it. `npm run sense -- diff --run` runs the quick ones together and prints one answer each. Add paths to judge only your files.
+4. `npm run check:local` before a commit. The pre-push hook runs it again on the pushed commit.
+
+What no check can tell you:
+
+- **Others are working here.** Sessions share this tree and commit to `main`. Look at `git status` and `git log` before calling a regression yours. Stage only your files. Never `git stash`.
+- **Explore/plan do not write.** Patch is the only role that does (`npm run harness`).
+- **Finish what was authorized.** Plans are hypotheses; test them against the tree. Skip any PLAN.md over 200 lines unless a table below names it.
+- **Ask before** a push, a deploy, a new npm package, or landing a change to how something feels in motion.
+- **Keep** existing copy, links, analytics and metadata unless the task is about them.
+- **Green is not proof.** Stale CSS bundles and fixtures that moved with their host both pass `check:local`. Look at the page.
+
+## Words
+
+One word for one thing. `check:agents` refuses the retired ones.
+
+| Word | Means | Retired |
+|---|---|---|
+| voice | copy that is the work: Spwashi speaking, a story, a line meant to be kept. Ask before rewriting it. | "magic copy" |
+| apparatus | copy that runs the page: labels, hints, counts, notes on provenance. Cut it freely. | |
+| instrument | a command that answers one question and changes nothing | |
+| gate | a check that blocks | |
+| receipt | the saved output of a run | |
+| owner | the one file a rule lives in; everywhere else cites it | "honest surface" |
+| still | one captured view, by id (`about-opening`); a family like `home-hook` is many | |
+| slow | takes over 30 seconds; say how many | "is dear" |
+
+Name one operation per patch. **cache** writes a finding down. **audit** measures and changes nothing. **align** makes two things that disagree agree. **prime** sets up a question for later. **contract** states a rule and the check that holds it. **archive** retires.
+
+## Sense first
+
+An instrument beats a rule. `npm run sense -- list` has them all; four are easy to miss:
+
+| Question | Instrument |
+|---|---|
+| Does this `.spw` parse without recovery? | `npm run sense -- spw` |
+| Who writes to the page root on arrival? | `npm run sense -- roots` |
+| Did ink or pocket chrome move? | `npm run sense -- ink <still>` |
+| What has the gate been saying? | `npm run sense -- signals` |
 
 ## Open first
 
-AGENTS is the always-on gate. Open the matching plan or contract instead of inventing a parallel rule here.
+**Copy and language**
 
-**Sense first**
-
-Open first names the file. Sense first runs the instrument. Guides without sensors are suggestions.
-
-| Kind | Instrument |
+| Task | Open |
 |---|---|
-| copy / voice | `npm run audit:copy:accessor` |
-| catalog nouns | `npm run audit:module-selectors` |
-| ink / chrome | `npm run visual:checks -- --ids=<fixture>` |
-
-Explore/plan do not write. Patch is the only write role. `npm run harness` · `npm run sense`. Contract: `.spw/conventions/agent-ecology.spw#harness`.
-
-**Copy, language, voice**
-
-| If the task is… | Open first |
-|---|---|
-| page-copy / pretext measure | `.spw/conventions/copy-flow.spw` plus `npm run audit:copy` |
-| copy-unit / voice tone / clustered copy update | `.spw/conventions/copy-accessor.spw` plus `npm run audit:copy:accessor` |
-| copy-unit as place / first-fold copy / 140-route verification | `.spw/caches/copy-hypermedia-key-2026-09.spw` plus `copy-accessor.spw` — do not twin routes with `.spw/<route>/index.spw` |
-| Spw language (operators, braces, v04) vs runtime packs | `.spw/language/feature-utilization.spw` plus `npm run ecology:language` — do not conflate with `body[data-spw-features]` |
-| scholarly `.spw` authoring (algebra, atomic tokens, claims) | `.spw/language/scholarly-expression-utilization.spw` plus `npm run spw:integrity` — parse touched Spw files with `public/js/semantic/spw-workbench-reader.js` |
-| creative capacity / dual-path language / agent preference | `.spw/caches/creative-capacity-2026-09.spw` plus `skill-invocation.spw#introspection` |
+| page copy, measure | `.spw/conventions/copy-flow.spw` |
+| naming copy, voice, tone | `.spw/conventions/copy-accessor.spw` |
+| copy as a place; no `.spw` twin per route | `.spw/caches/copy-hypermedia-key-2026-09.spw` |
+| Spw operators, braces, v04 (not `body[data-spw-features]`) | `.spw/language/feature-utilization.spw` |
+| writing `.spw`: algebra, tokens, claims | `.spw/language/scholarly-expression-utilization.spw` |
+| new `.spw` meaning, operations | `.spw/conventions/semantic-capacity.spw` |
+| creative capacity, preference | `.spw/caches/creative-capacity-2026-09.spw` |
 
 **CSS, attention, chrome**
 
-| If the task is… | Open first |
+| Task | Open |
 |---|---|
-| CSS first-paint spend or `@layer` vs load | `.agents/plans/core-css-spend-cut/PLAN.md` plus `.spw/conventions/css-instruction.spw` and `stylesheet-ecology.spw` |
-| literate CSS / selector kinship | `.agents/plans/css-architecture-readability/PLAN.md` |
-| catalog selector vs public HTML hosts | `.spw/audits/module-selector-depth-2026-09.spw` plus `npm run audit:module-selectors` |
-| opacity / lighting ignoring attention | `.spw/conventions/attention-field.spw#ink_and_light_spend` plus `npm run visual:checks` |
-| stills, germs, capture packs | `.spw/conventions/component-capture-pipeline.spw#navigate` plus `npm run visual:plan` |
-| wonder types / field / ornament / doctrine | `.spw/conventions/wonder-architecture.spw` — six altitudes; do not add `data-spw-wonder-type` |
-| pocket chrome missing or off-screen | `.spw/conventions/css-instruction.spw#flow_ownership` — do not `contain` or `position:relative` `html` / floating chrome |
-| always-on context / token spend | `.spw/caches/agent-markdown-spend-2026-09.spw` plus `npm run check:agents` — I/O is not thinking |
+| first paint, `@layer`, flow ownership | `.spw/conventions/css-instruction.spw`, `.agents/plans/core-css-spend-cut/PLAN.md` |
+| what loads when | `.spw/conventions/stylesheet-ecology.spw` |
+| literate CSS, selector kinship | `.agents/plans/css-architecture-readability/PLAN.md` |
+| a module that never mounts | `.spw/audits/module-selector-depth-2026-09.spw` |
+| ink and light against attention | `.spw/conventions/attention-field.spw` |
+| stills, germs, capture packs | `.spw/conventions/component-capture-pipeline.spw` |
+| wonder, ornament, doctrine | `.spw/conventions/wonder-architecture.spw` |
 
 **Plans, agents, commits**
 
-| If the task is… | Open first |
+| Task | Open |
 |---|---|
-| commit / history wording | `.agents/plans/history-reflow/PLAN.md` plus one full recent commit body (`git log -1 --format=%B`) |
-| multi-route / shared layer | `.agents/plans/<slug>/` |
-| recurring repo bond / unresolved historical churn | `.spw/caches/history-conflict-strands-2026-09.spw` plus `npm run wonder -- --surface history-conflict` |
-| agent / editor environment | `.agents/plans/agent-optimization/PLAN.md` (gate, not diary) and `spw-plan-maintenance` |
-| harness / write-deny | `.spw/conventions/agent-ecology.spw#harness` plus `npm run check:agents` — no ASTRA.md |
-| model adapters (Claude, Grok, Gemini, GPT) | `CLAUDE.md`, `GROK.md`, `GEMINI.md`, `GPT.md` (backed by this file). No adapter for your model yet: this file alone is the gate — do not write a speculative `<MODEL>.md` |
-| skill wrappers vs workbench | `.agents/README.md` |
-| repo gotchas another agent already found | `.agents/MEMORY.md` — verified misses, not a note dump |
-| PWA / service worker | `npm run check:pwa` plus `npm run icons:pwa:check` |
+| commit wording, history | `.agents/plans/history-reflow/PLAN.md` |
+| several routes or a shared layer | a plan under `.agents/plans/<slug>/` |
+| art, music or collaborator offers | `.spw/conventions/model-guided-refinement.spw` |
+| work across disciplines | `.spw/conventions/daily-kernel.spw` |
+| churn that keeps returning | `.spw/caches/history-conflict-strands-2026-09.spw` |
+| agent and editor environment | `.agents/plans/agent-optimization/PLAN.md` |
+| roles, write-deny | `.spw/conventions/agent-ecology.spw` |
+| what always-on context costs | `.spw/caches/agent-markdown-spend-2026-09.spw` |
+| misses another agent verified | `.agents/MEMORY.md` |
+| build, deploy, skills | `.agents/README.md` |
 
 ## Commits
 
-When proposing or writing a commit message:
+`symbol[scope] short claim`, then prose, then one closing `#[episode]{ ~[scene]{} ![change]{} *[verify]{} }`. Read a full recent body first (`git log -1 --format=%B`); no check reads this grammar. When a page changes, stage it, run `npm run manifest:staged`, and commit the search index, its stamp and the expression list with it.
 
-- Sample a **full recent body**, not just subjects.
-- Subject shape: `symbol[scope] short claim`.
-- Close with **one** `#[episode]{}` that contains `~[scene]{}`, `![change]{}`, and `*[verify]{}`.
-- Full grammar and rebase recipe live in `.agents/plans/history-reflow/PLAN.md`. Do not copy that plan into this file.
-- `npm run check:local` does **not** validate commit grammar.
+## Markup and style
 
-## Current Semantic Rails
+- Public nouns: `.spw-frame` with `data-spw-kind="frame"`, `a.spw-chip[data-spw-operator]`. Never `.site-frame` or `.operator-chip`.
+- Copy units: `data-spw-copy-unit`, with an optional `data-spw-semantic-expression`. There is no voice, tone, style or wonder-type attribute, and no new `data-spw-*` family without its owner in `.spw/site.spw`.
+- Layers rank rules; they do not schedule loading: `reset → tokens → shell → typography → grammar → components → systems → routes → handles → effects → ornament`. Tokens live in `public/css/tokens/core.css`. Never edit `public/css/bundles/`.
+- Never `contain: layout` or `position: relative` on `html` or `[data-spw-floating-chrome]`. Never derive `--spw-attention-opacity` on `:root` from `--charge` or `--spw-resonance`.
+- Settings are written by `public/js/kernel/site-settings-engine.js`, never straight to `localStorage`. JavaScript reading order: `public/js/README.md`.
+- No runtime frameworks. Root-relative links. Semantic landmarks, real headings, `alt` text.
+- `el.dataset.spwFooBar =` writes an attribute that a search for `data-spw-foo-bar` misses. `rg` skips `.spw` and `.agents` without `--hidden`.
+- `.spw/_workbench` is a read-only mount. Consume its parser; do not fork its grammar.
 
-Use these rails before broad creative, semantic, CSS, JS, or marketing work:
+`data-spw-operator` names what its sigil does: `#>` frame, address a handle · `?` wonder, open a probe · `^` integration, lift a register · `~` potential, hold a path open · `@` perspective, take a view · `!` action, commit a move · `>` concept-edge, project outward · `<` concept, open a topic · `[ ]` mode, pick a variant · `{ }` direction, hold a practice · `( )` scene, stage the middle. `~` is not a generic link. New operators start in `public/js/kernel/operator-detection.js`.
 
-- **Model-guided refinement:** Use `.spw/conventions/model-guided-refinement.spw` when a task needs explicit focus dimensions, semantic fixity tiers, elemental effects, cross-language CSS/HTML/JS/.spw tracing, or a creative marketing contract.
-- **Semantic capacity:** Use `.spw/conventions/semantic-capacity.spw` when adding `.spw` meaning. Name the operation first: `cache`, `audit`, `align`, `prime`, `contract`, or `archive`. For small valuable insights that are not ready for implementation, use `.agents/plans/reference-assignment-template/templates/semantic-insight-cache.spw`.
-- **Daily kernel:** Use `.spw/conventions/daily-kernel.spw` when engineering work intersects animators, illustrators, designers, musicians, artists, or other collaborators. A daily kernel must name one focus, one discipline pair, one region, one brand-physics variable, one intensity, one semantic operation, one output, one validation path, and what not to touch.
-- **Creative marketing engine:** Use `.spw/surfaces/product-lines.spw` plus `.spw/conventions/model-guided-refinement.spw#creative_marketing_engine` before changing promo/wonder, artist, musician, commission, or collaborator-facing offers. Each offer should name audience, offer, proof, resonance, extension, and next action.
-- **Experience slices:** Use `.agents/plans/modular-experience-slices/PLAN.md` and `.spw/slices/` contracts when work needs durable ownership across route HTML, CSS, JS, `.spw`, validation, and practice beds.
-- **Copy accessor:** Use `.spw/conventions/copy-accessor.spw` when naming or translating collectible copy. The dotted `data-spw-copy-unit` is the flat localization projection; `data-spw-semantic-expression` is the multidimensional handle. Extra dots nest categories; they are not extra dimensions. Do not invent a fourth accessor family.
-- **Linguistic dual-path:** Consume the pinned workbench (v04, lattice, `/tools/spw-parser/`) or experiment through web semantics (HTML expressions, operator chips, CSS kinship). Walk one path per patch. See `.spw/language/feature-utilization.spw#dual_path`.
-- **Wonder architecture:** Use `.spw/conventions/wonder-architecture.spw` before adding a wonder type, token, or attribute. Doctrine, the seven types, copy vocabulary, field state, ornament, and the engaged-wonder loop are six altitudes of one architecture. Astra planning/creativity/implementation primes on that file; harvest LSP questions with `npm run wonder`. Recurring bonds from this repo's history live in `.spw/caches/history-conflict-strands-2026-09.spw`. Do not add `data-spw-wonder-type`. Do not implement a lens from the prime.
+## Who loads this file
 
-Default decision rule:
-
-1. If the task is a broad idea, create or update a `.spw` cache/audit/prime before touching HTML/CSS/JS.
-2. If the task is cross-discipline but small, create a daily-kernel note or follow the daily-kernel fields.
-3. If the task is an implementation, declare the semantic fixity tier and edit the smallest honest surface.
-4. If the task introduces a reusable contract, wire it through `.spw/site.spw`, `.spw/conventions/index.spw`, and the relevant plan/index.
-
-## Creator Identity
-
-**Spwashi is a creator identity first, not just a place.** The canonical self-description is: _"I'm Spwashi. I build software and make art."_ Copy should lead with the person. The site can describe itself as a surface or space for the work, but Spwashi = the creator first.
-
-## HTML And Assets
-- Maintain semantic HTML structure with `header`, `nav`, `main`, and `footer` where applicable.
-- Keep directory routing consistent: page changes should generally go in that route's `index.html`.
-- Use root-relative asset links like `/public/css/style.css` to match the existing site.
-- Favor accessibility basics: meaningful headings, descriptive link text, and `alt` text for images.
-- Place shared CSS in `public/css/` and images in `public/images/` unless there is a clear existing subpattern to follow.
-- Do not rename or move assets unless the task specifically requires it.
-
-## Validation
-- Run `git diff --check` after edits.
-- Run `node --check <file>` for edited JS modules. TypeScript uses `npm run typecheck` (pre-commit does not `node --check` `.ts` / `.mts`).
-- For **site runtime** feature packs (`data-spw-features`) or multi-audit work, run `npm run ecology`. Thoroughness: `.spw/audits/index.spw`. Loop: `.spw/conventions/recursive-improvement.spw`.
-- For **Spw language** features (operators, braces, claims, v04 pillars), run `npm run ecology:language`. Entry: `.spw/language/feature-utilization.spw`. Loop: `.spw/language/recursive-improvement.spw`. Do not conflate language operators with the runtime pack token `operators`.
-- For ordinary HTML/CSS/JS/`.spw` work that does not touch dependencies, prefer `npm run check:local`; it runs the local build, CSS/runtime/site contracts, generated-output checks, `check:agents`, module tests, and `git diff --check` without the network-backed npm audit. Versioned git hooks in `scripts/githooks/` run a fast staged syntax/whitespace gate and the search-index stamp on commit. The push runs `check:local` on that commit, reusing `.tmp/tsc` stamps, then checks plan-index targets and citations in the commit's own files (`node scripts/check-commit-structure.mjs --staged` is that structural check for the session's index; `SKIP_GIT_HOOKS=1` skips the hook). `npm run hooks:install` sets `core.hooksPath`.
-- `check:local` can be green with stale committed CSS bundles and with fixture hosts a capture commit retargeted. Trace bundle hunks to the source commit; update fixture tests in the same commit as the host change. It does **not** validate commit grammar.
-- After catalog selector or public class-noun edits: `npm run audit:module-selectors`.
-- After ink, resonance, or pocket chrome: `npm run visual:checks` (attention-miss receipts, not JPEG goldens).
-- After copy-unit / collectible lede / `data-spw-semantic-expression` HTML: `npm run audit:copy:accessor` and `npm run manifest`. Commit `public/data/site-search-index.json`, its stamp `site-search-index.stamp.json` and `public/js/generated/spw-expressions.js` when they move. The stamp hashes the pages, partials and the generator's imports: `check-site` compares it to the pages on disk, pre-commit to the pages staged, and a failure names the staged inputs that moved it. Build it with `npm run manifest:staged` so another session's unstaged pages stay out. A matching stamp younger than one hour reuses the shared cache at `.agents/state/runtime/`.
-- After model-adapter edits: `npm run check:agents` (adapters must be git-tracked; always-on files must fit their word budgets).
-- When touching `sw.js`, `manifest.webmanifest`, offline routes, or PWA runtime, also run `npm run check:pwa`.
-- When proposing or writing a commit message, read one recent full body and include a closing `#[episode]{}`. Local check scripts do not catch a missing episode.
-- Run `npm run audit` (or `npm run check`, which includes it) before landing changes that touch dependencies: `devDependencies`, `dependencies`, `package-lock.json`, install tooling, or any package resolution surface. A script-only `package.json` edit may use `check:local` plus targeted review unless the dependency graph changes.
-- Agents must not introduce new npm packages (via `npm install`, `npx`, etc.) without an accompanying plan note under `.agents/plans/` (or `agent-optimization/`) and human review. Prefer `npm ci --ignore-scripts` for any temporary installs.
-- Use targeted `rg` checks for anchors, asset paths, and semantic data attributes. `el.dataset.spwFooBar =` writers do not show up in a literal `data-spw-*` grep — check both forms.
-- For content edits, sanity-check surrounding markup for balanced tags and broken relative/root-relative links.
-- If a local preview step is needed, use `npm run dev`; otherwise avoid adding tooling just for validation.
-
-## Model adapters (revisable preferences)
-
-All agents share accessibility, semantic integrity, concurrent-tree safety, and task completion. Select a role by the task, available capabilities, and evidence from previous work. Discover host tools before relying on delegation, background notifications, modalities, or reasoning controls.
-
-- **`GROK.md`** — conceptual economy and rapid experiments.
-- **`CLAUDE.md`** — semantic and interaction coherence, sustained review and implementation.
-- **`GPT.md`** — systems integration and empirical verification.
-- **`GEMINI.md`** — multimodal synthesis and instrument discovery.
-- **`.cursorrules`** and **`.github/copilot-instructions.md`** route to shared guidance.
-
-Preferences are hypotheses. Vendor positioning informs them alongside repository evidence. Record recurring, verified discoveries in the existing owner plan or memory. Read-only exploration can challenge the premise, Patch owns a coherent slice, and Review tests outcomes. Move between roles as authorized. Escalate investigation when evidence warrants it.
-
-Shared sentence: *This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.* Verify with `npm run check:agents`. Contract: `.spw/conventions/skill-invocation.spw#focuses`.
-
-## Scope
-- These instructions apply to the entire repository unless a nested `AGENTS.md` overrides them.
-
----
-
-## Build pipeline
-
-Local build (`scripts/build.mjs` → `dist/`), deploy (`.github/workflows/deploy.yml`, `nightly.yml`), design catalog (`scripts/generate-design-catalog.mjs`), and full npm script table live in `.agents/README.md#build-pipeline`.
-
----
-
-## Spw Design System
-
-Public nouns: `.spw-frame` + `data-spw-kind="frame"`; chips are `.spw-chip`. Catalog `MODULE_DEFS.selector` must name those nouns (`npm run audit:module-selectors`). JS reading order: `public/js/README.md`.
-
-CSS layers are cascade priority, not a load schedule: `reset → tokens → shell → typography → grammar → components → systems → routes → handles → effects → ornament`. `!important` only in `ornament`. Delivery lives in `style-core`, route/behavior bundles, and `deferred-styles.js`.
-
-| Task | File |
-|------|------|
-| Colors, spacing, thresholds | `public/css/tokens/core.css` |
-| Card glass/matte | `public/css/effects/material.css` |
-| Brace / structural grammar | `public/css/grammar/syntax.css` |
-| Shared / feature-gated layout | `public/css/systems/surfaces/*.css` or `public/css/components/*.css` |
-| Route-only layout | `public/css/routes/*.css` |
-| Wonder memory / ornament | `public/js/runtime/memory/wonder-memory.js` + `public/css/effects/wonder.css` + `public/css/ornament/ornament.css` |
-| Settings / root dataset | `public/js/kernel/site-settings.js` + `site-settings-engine.js` (`setDatasetEntries`) |
-| Navigation / spells / haptics | `public/js/runtime/navigation/navigation-spells.js`, `spells.js`, `experiential.js` |
-| Section-handle / resonance | `public/js/runtime/attention/attention-architecture.js` |
-| New operator type | `operator-detection.js` (`OPERATOR_DEFINITIONS`) + `tokens/core.css` |
-| Collectible lede | `data-spw-copy-unit` + optional `data-spw-semantic-expression`; `.spw/conventions/copy-accessor.spw` |
-
-`body[data-spw-features]` gates shared CSS/JS packs. `data-spw-feature="name"` names an existing cluster. Do not wrap empty hosts. Body shell families (`data-spw-surface`, `data-spw-wonder`, page-family/role/modes) are listed in `.spw/surfaces/page-model.spw`.
-
-Public chips: `a.spw-chip[data-spw-operator]`. Braces: `data-spw-form="brace"` + `data-spw-brace="objective|subjective"`. Accents: `data-spw-accent`. Canonical settings writes go through `site-settings-engine.js`, not ad-hoc `localStorage`.
-
-| Sigil | Type | Use when |
-|-------|------|----------|
-| `#>` | frame | address a named handle |
-| `?` | wonder | open a probe |
-| `^` | integration | lift an inspectable register |
-| `~` | potential | hold a path without collapsing it |
-| `@` | perspective | situate a viewpoint |
-| `!` | action | commit a move |
-| `>` | concept-edge | project onto another surface |
-| `<` | concept | open a topical boundary |
-| `[` `]` | mode | select a variant |
-| `{` `}` | direction | hold a practice |
-| `(` `)` | scene | stage midprocess |
-
-`data-spw-operator` matches the sigil (aliases: `object`→integration, `ref`→potential, `probe`→wonder, `surface`→concept-edge, `topic`→concept); `audit:operator-controls` gates it, `audit:operator-css` keeps rules keyed on the whole class. Do not use `~` as a generic link.
-
-Do not: change `style.css` layer order; add runtime frameworks; inline styles except JS-driven values; rename CSS without the `@import`; invent `data-spw-voice` / `data-spw-style` / a fourth copy-accessor; author `.site-frame` or `.operator-chip`; `contain:layout` or `position:relative` on `html` or `[data-spw-floating-chrome]`; spend `--spw-attention-opacity` from a `:root` calc of `--charge` / `--spw-resonance`.
-
-Not always-on — Open first already names the owner: attention/ink → `attention-field.spw` + `visual:checks`; layout variants → `public/css/shell/layout.css`; hydration skeletons → `public/css/components/controls.css`.
-
-Always-on context is I/O, not thinking. `npm run check:agents` fails if this file, MEMORY, an adapter, or the agent-optimization gate exceeds its word budget.
+Codex, Cursor and Copilot read it themselves. `CLAUDE.md` and `GEMINI.md` import it, because their hosts stop at their own file. An adapter adds one focus and nothing this file already says. No adapter for your model: this file is enough. A nested `AGENTS.md` overrides it for its folder.

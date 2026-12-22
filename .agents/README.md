@@ -13,18 +13,9 @@ are discoverable from this repository without forking the workbench canon.
 - State conventions: `.spw/_workbench/.agents/state/*`
 - Knowledge base: `.spw/_workbench/.agents/kb/*`
 
-## Multi-model adapters
+## Model adapters
 
-Root adapters emphasize one focus. They do not replace `AGENTS.md`. Shared sentence: *This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.*
-
-- **`GROK.md`** — anti-bloat (declare operation, one named slice, stop)
-- **`CLAUDE.md`** — constitutional rigor (a11y, no new `data-spw-*` families)
-- **`GPT.md`** — contract exactness + computer-use verify-first
-- **`GEMINI.md`** — tool mastery (`visual:checks`, wonder, lattice, no polling)
-- Editor stubs: `.cursorrules`, `.github/copilot-instructions.md`
-- Prove with `npm run check:agents` (adapters must be git-tracked; always-on word budgets are the block). Roles: explore|plan|patch|review. Explore/plan do not write. CLI: `npm run harness`, `npm run sense`.
-
-Introspection ledger: `.agents/state/agent-preference.spw` (`skill-invocation.spw#introspection`).
+Each root adapter adds one focus to `AGENTS.md` and repeats none of it. `AGENTS.md` says which hosts load it themselves and which import it. `npm run check:agents` holds the budgets, the imports and the retired words. Preference ledger: `.agents/state/agent-preference.spw`.
 
 ## Command translation
 
@@ -55,12 +46,13 @@ Canonical tracks and the active backlog live under `.agents/plans/`. Index: `.ag
 Prefer `.spw/` contracts and live sensors over duplicating rules in markdown:
 
 - **Routing & owners:** `.spw/site.spw`, `.spw/conventions/agent-ecology.spw`, `.spw/conventions/skill-invocation.spw`, `.spw/conventions/owner-registry.spw`.
-- **Scholarly `.spw` authoring (`r1`–`r7`):** `.spw/language/scholarly-expression-utilization.spw` — live algebra, atomic 1–2 word tokens, typed `%measure`, falsifiable `claim #id`. Parse touched `.spw` with `public/js/semantic/spw-workbench-reader.js` to catch parser recovery errors.
-- **Core `.spw` sensors:** `npm run spw:integrity`, `npm run wonder`, `npm run spw:lattice`, `npm run ecology:language`, `npm run plans:index:check`, `npm run audit:plans -- --slug=<slug> --check`, `npm run sense -- copy|nouns|ink|doctor`.
+- **Writing `.spw`:** `.spw/language/scholarly-expression-utilization.spw` (`r1`–`r7`). `npm run sense -- spw` parses what you touched.
 
 ## Build pipeline
 
 The site publishes through a local build step (`scripts/build.mjs` → `dist/`) for design-catalog traceability, HTML composition, and dev/publish separation.
+
+These build or serve. For checks and audits, ask `npm run sense`.
 
 | Command | What it does |
 |---------|--------------|
@@ -70,10 +62,7 @@ The site publishes through a local build step (`scripts/build.mjs` → `dist/`) 
 | `npm run build:vite` | Vite smoke build into `dist-vite/` (not the deploy artifact). |
 | `npm run catalog` / `manifest` / `sitemap` | Regenerate `design/catalog/` (gitignored), route manifest, and `dist/sitemap.xml`. |
 | `npm run check:local` / `check` | Offline validation (compile, CSS, site/runtime contracts, generated, `check:agents`, tests) / full + `npm audit`. |
-| `npm run check:agents` | Tracked adapters, open-first caps, and always-on word budgets (names heaviest `##` section when near budget). |
 | `npm run check:pwa` / `check:runtime` | Service-worker/PWA contracts and JS runtime module/import boundaries. |
-| `npm run audit:copy:accessor` / `audit:module-selectors` | Copy-unit vs Spw handles/voice seams; `MODULE_DEFS.selector` vs public HTML hosts. |
-| `npm run visual:checks` | Pocket stills; fail when ink/light ignore attention (`-- --ids=<recipe>` for one still). |
 | `npm run ecology` / `ecology:language` | Runtime feature packs vs Spw language inventories (keep separate). |
 
 **Deploy & catalog:** `.github/workflows/deploy.yml` runs `check:local`, then `build:site:run`, then publishes `dist/` to GitHub Pages. `.github/workflows/nightly.yml` writes `notice.json` (smoke, plans, citations, `about-opening` receipt). `design/catalog/index.html` (`scripts/generate-design-catalog.mjs`) cross-references `data-spw-*`, tokens, CSS, and `.spw` docs.

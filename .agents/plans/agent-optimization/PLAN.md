@@ -1,6 +1,6 @@
 # Agent Optimization for spwashi.com
 
-**Status 2026-12-06.** The gate holds and A1–A3 landed. `AGENTS.md` dropped from 3072w (96%) to 2708/3200w (84.6%, 214L) after moving `## Build pipeline` to `.agents/README.md` (603w, 79/200L) and adding scholarly `.spw` authoring routing; `.agents/skills/_shared/site-workflow.md` shrank from 838w/95L to 267w/23L by citing `.spw/` contracts; `.agents/MEMORY.md` pruned its stale `2026-09-07` next-session line (863w → 821/1200w). `.spw/site.spw` dropped all 12 `@` refs into `.agents/plans/archive/` (434L → 414L, `0` archive refs), and `nearBudget()` in `scripts/check-agent-contracts.mjs` now names the heaviest `##` section for near-budget `.md` files. Next: A4 waits on a browser look at one promptable route.
+**Status 2026-12-21.** `sense` is the one door. It reads the diff, names the instruments that can judge it, runs the quick ones together and searches every npm script and the Open first table (`scripts/lib/instruments.mjs` holds the table). With that knowledge in a tool, `AGENTS.md` went from 2717 to about 1,130 words and `.agents/MEMORY.md` from 821 to 369. `CLAUDE.md` and `GEMINI.md` now import `AGENTS.md`; before this their hosts never loaded it. `check:agents` holds the lower budgets, the imports, and the words the `AGENTS.md` Words table retires. Next: A4 waits on a browser look at one promptable route.
 
 **Related:** [history-reflow](../history-reflow/PLAN.md) · [agentic-dev-contracts](../agentic-dev-contracts/PLAN.md) (archive candidate) · [spw-architecture-ecology](../archive/spw-architecture-ecology/PLAN.md) (wave H absorbed 2026-10-10).
 
@@ -33,7 +33,7 @@ Do not apply AI onto a 12k PLAN as if that were the process.
 ## Current Baseline
 
 - `AGENTS.md` is the always-on gate. Adapters emphasize; they do not exclusive-own.
-- Harness: roles explore|plan|patch|review; explore and plan do not write (`scripts/harness-write-gate.mjs` + `.claude/settings.json`). `npm run sense -- copy|nouns|ink` is Sense first. Contract: `.spw/conventions/agent-ecology.spw#harness`.
+- Harness: roles explore|plan|patch|review; explore and plan do not write (`scripts/harness-write-gate.mjs` + `.claude/settings.json`). `npm run sense` is Sense first. Contract: `.spw/conventions/agent-ecology.spw#harness`.
 - Skills are thin wrappers over the pinned workbench. Site-workflow holds layers and focuses.
 - `agentic-dev-contracts` landed the cheap "what is this route?" + "did I break it?" questions.
 - Public `/about/plans/` is still kept by hand: 36 plan links, 22 into `archive/`.
@@ -41,9 +41,6 @@ Do not apply AI onto a 12k PLAN as if that were the process.
 
 ## Next slices
 
-- **A1 (landed 2026-12-06).** Moved the Build pipeline table out of `AGENTS.md` into `.agents/README.md#build-pipeline` alongside `.spw` architecture/tooling pointers, and slimmed `.agents/skills/_shared/site-workflow.md` (838w → 267w) to cite `.spw/` contracts. Verified: `AGENTS.md` 2708/3200w (clear of near-budget).
-- **A2 (landed 2026-12-06).** Thinned all 12 archived plan `@` refs and their facet uses out of `.spw/site.spw` (434L → 414L) and wired `@scholarly_utilization` + `@workbench_reader` into `.spw/conventions/agent-ecology.spw`. Verified: `rg -c 'agents/plans/archive' .spw/site.spw` is `0`.
-- **A3 (landed 2026-12-06).** `nearBudget()` in `scripts/check-agent-contracts.mjs` now appends `(heaviest: <Heading> <N>w)` for near-budget `.md` files via `heaviestMarkdownSection()`. Verified: `node --test scripts/tests/check-output.test.mjs` (4/4 pass).
 - **A4. The last retired noun.** `public/js/interface/prompt-utils.js` alone still queries `.site-frame` (five lookups). No tracked page carries that class, so they match nothing on the 147 pages that mount it. `.spw-frame` wakes prompt behaviour that has never run; deleting them keeps today's page. Gate: a browser look at one promptable route. Verify: `rg -c site-frame public/js` reaches 0.
 
 ## Failure ledger (do not relearn)
@@ -58,7 +55,7 @@ Do not apply AI onto a 12k PLAN as if that were the process.
 - Generated plan `index.spw` that validates can still be thinner than hand-authored (239bca44).
 - Always-on context is I/O, not thinking (Spotify Portal analogue, RT 2026-09-06). Word budgets live in `scripts/check-agent-contracts.mjs`.
 - Guides without sensors are suggestions. Open first names the file; Sense first runs the instrument.
-- Full `visual:checks` is dear. Cheap proof is `npm run visual:checks -- --ids=<fixture>`.
+- Full `visual:checks` is slow. Cheap proof is `npm run visual:checks -- --ids=<fixture>`.
 - `--force-generated` plan indexes must not concatenate Goal bullets. Goal is first paragraph or `PLAN_REFINEMENTS[slug].goal`.
 - `npm run census` rewrites tracked `.spw/audits/language-census.spw`. As a sensor, revert it.
 - A headless timeout is ground before it is page. `npm run sense -- doctor` (<1s) names sandboxed loopback, orphaned probes (`--reap`), stale bundles, sibling CSS. `smoke:nav` exits 3 on loopback.

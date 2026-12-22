@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * `check:agents` — verify model adapters exist, stay tracked, and emphasize
- * a focus without pretending one model owns the whole operating contract.
+ * Do the agent files stay short, tracked, loaded and in one vocabulary?
  *
- * AGENTS.md is the gate. Adapters are short relative-strength reminders.
+ * AGENTS.md is the gate. An adapter adds one focus; where a host reads only
+ * its own file, the adapter must import AGENTS.md, or the gate never loads.
+ * The words AGENTS.md retires in its Words table are refused in every file
+ * an agent reads first, so the table is the only list.
  *
- * Word budgets are the block. Written rules in markdown are suggestions;
- * a failing check is not. Always-on context is I/O, not thinking.
- * Spend prints by default; `--quiet` hides the table. `--spend` is kept as a no-op alias.
+ * Prints near-budget files and a verdict. `--spend` adds the table of words
+ * and lines per file.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -50,82 +51,24 @@ export const OPEN_FIRST_LINE_OVERRIDES = Object.freeze({
   '.agents/plans/css-architecture-readability/PLAN.md': 405,
 });
 
-export const ADAPTER_MAX_WORDS = 280;
+export const ADAPTER_MAX_WORDS = 120;
 
+/** `imports` is the line a host needs when it does not read AGENTS.md itself. */
 export const MODEL_SPECS = Object.freeze([
-  {
-    name: 'Claude',
-    file: 'CLAUDE.md',
-    maxWords: ADAPTER_MAX_WORDS,
-    requiredPhrases: [
-      'AGENTS.md',
-      'check:local',
-      '#[episode]{',
-      SHARED_EMPHASIS,
-      SHARED_WRITE_DENY,
-      'Semantic and Interaction Coherence',
-      'spw:integrity',
-    ],
-  },
-  {
-    name: 'Grok',
-    file: 'GROK.md',
-    maxWords: ADAPTER_MAX_WORDS,
-    requiredPhrases: [
-      'AGENTS.md',
-      'check:local',
-      '#[episode]{',
-      SHARED_EMPHASIS,
-      SHARED_WRITE_DENY,
-      'Conceptual Economy',
-      'cache',
-      'npm run wonder',
-      'npm run spw:lattice',
-    ],
-  },
-  {
-    name: 'Gemini',
-    file: 'GEMINI.md',
-    maxWords: ADAPTER_MAX_WORDS,
-    requiredPhrases: [
-      'AGENTS.md',
-      'check:local',
-      '#[episode]{',
-      SHARED_EMPHASIS,
-      SHARED_WRITE_DENY,
-      'Multimodal Synthesis',
-      'visual:checks',
-    ],
-  },
-  {
-    name: 'GPT',
-    file: 'GPT.md',
-    maxWords: ADAPTER_MAX_WORDS,
-    requiredPhrases: [
-      'AGENTS.md',
-      'check:local',
-      '#[episode]{',
-      SHARED_EMPHASIS,
-      SHARED_WRITE_DENY,
-      'Systems Integration and Empirical Verification',
-      'verify-first',
-      'authorized goal',
-      'visual:checks -- --ids=',
-    ],
-  },
-  {
-    name: 'Cursor',
-    file: '.cursorrules',
-    maxWords: ADAPTER_MAX_WORDS,
-    requiredPhrases: ['AGENTS.md', 'check:local', '#[episode]{', SHARED_EMPHASIS, SHARED_WRITE_DENY],
-  },
-  {
-    name: 'GitHub Copilot',
-    file: '.github/copilot-instructions.md',
-    maxWords: ADAPTER_MAX_WORDS,
-    requiredPhrases: ['AGENTS.md', 'check:local', '#[episode]{', SHARED_EMPHASIS, SHARED_WRITE_DENY],
-  },
-]);
+  { name: 'Claude', file: 'CLAUDE.md', imports: '@AGENTS.md', focus: 'Semantic and Interaction Coherence' },
+  { name: 'Gemini', file: 'GEMINI.md', imports: '@./AGENTS.md', focus: 'Multimodal Synthesis' },
+  { name: 'GPT', file: 'GPT.md', focus: 'Systems Integration and Empirical Verification' },
+  { name: 'Grok', file: 'GROK.md', focus: 'Conceptual Economy' },
+  { name: 'Cursor', file: '.cursorrules' },
+  { name: 'GitHub Copilot', file: '.github/copilot-instructions.md' },
+].map((spec) => Object.freeze({
+  ...spec,
+  maxWords: ADAPTER_MAX_WORDS,
+  requiredPhrases: Object.freeze([SHARED_EMPHASIS, ...(spec.focus ? [spec.focus] : [])]),
+})));
+
+/** Read early by an agent and held to the same vocabulary, without a budget of their own here. */
+export const VOCABULARY_FILES = Object.freeze(['.agents/README.md', '.agents/skills/_shared/site-workflow.md']);
 
 export const HARNESS_SPECS = Object.freeze([
   {
@@ -145,11 +88,11 @@ export const HARNESS_SPECS = Object.freeze([
 export const ALWAYS_ON_SPECS = Object.freeze([
   {
     file: 'AGENTS.md',
-    maxWords: 3200,
+    maxWords: 1500,
     kind: 'gate',
-    requiredPhrases: ['Sense first', SHARED_WRITE_DENY, 'visual:checks -- --ids', 'npm run sense'],
+    requiredPhrases: ['## Sense first', '## Open first', '## Words', SHARED_WRITE_DENY, 'npm run sense', '#[episode]{', 'Others are working here'],
   },
-  { file: '.agents/MEMORY.md', maxWords: 1200, kind: 'memory' },
+  { file: '.agents/MEMORY.md', maxWords: 700, kind: 'memory' },
   {
     file: '.agents/plans/agent-optimization/PLAN.md',
     maxWords: 1500,
@@ -213,6 +156,10 @@ export function inspectAgentAdapter(spec, { root = REPO_ROOT, requireTracked = t
     if (!haystack.includes(String(phrase).toLowerCase())) {
       issues.push(`missing phrase "${phrase}"`);
     }
+  }
+  // The import must stand on its own line to be read as one.
+  if (spec.imports && !content.split('\n').some((line) => line.trim() === spec.imports)) {
+    issues.push(`does not import AGENTS.md: ${spec.name} reads only this file, so it needs the line ${spec.imports}`);
   }
   if (requireTracked && !isGitTracked(spec.file, root)) {
     issues.push(`untracked ${spec.file} — a green check on an untracked adapter is a lie`);
@@ -374,6 +321,31 @@ export function inspectOpenFirstFiles(options = {}) {
   return reports;
 }
 
+/** The words AGENTS.md retires: the quoted entries in its Words table, each with the word to use. */
+export function retiredTerms(markdown) {
+  const section = String(markdown).split(/^## Words\s*$/m)[1]?.split(/^## /m)[0] || '';
+  return section.split('\n').filter((line) => line.startsWith('|')).flatMap((line) => {
+    const [word, , retired] = line.split('|').slice(1, -1).map((cell) => cell.trim());
+    return [...(retired || '').matchAll(/"([^"]+)"/g)].map((match) => ({ term: match[1].toLowerCase(), use: word }));
+  });
+}
+
+/** Lines of a file that still use a retired word. The Words table itself is where they are named. */
+export function findRetired(file, content, terms) {
+  return String(content).split('\n').flatMap((line, index) => {
+    if (file === 'AGENTS.md' && line.startsWith('|')) return [];
+    const said = line.toLowerCase();
+    return terms.filter(({ term }) => said.includes(term)).map(({ term, use }) => `line ${index + 1} says "${term}"; the word is ${use}`);
+  });
+}
+
+export function inspectVocabulary({ root = REPO_ROOT } = {}) {
+  const read = (file) => (fs.existsSync(path.join(root, file)) ? fs.readFileSync(path.join(root, file), 'utf8') : '');
+  const terms = retiredTerms(read('AGENTS.md'));
+  const files = [...ALWAYS_ON_SPECS, ...MODEL_SPECS].map((spec) => spec.file).concat(VOCABULARY_FILES);
+  return files.map((file) => ({ file, issues: findRetired(file, read(file), terms) })).filter(({ issues }) => issues.length);
+}
+
 function formatSpendLine(reports) {
   return reports
     .map((report) => {
@@ -443,7 +415,7 @@ function printSpendTable(adapterReports, alwaysOnReports, harnessReports = [], o
 }
 
 function main() {
-  const quiet = process.argv.includes('--quiet');
+  const spend = process.argv.includes('--spend');
   const adapterReports = inspectAgentAdapters();
   const alwaysOnReports = inspectAlwaysOnFiles();
   const harnessReports = inspectHarnessFiles();
@@ -457,7 +429,11 @@ function main() {
       process.stderr.write(`[check:agents] ${report.spec.file}: ${issue}\n`);
     }
   }
-  if (!quiet) {
+  for (const { file, issues } of inspectVocabulary()) {
+    failed = true;
+    for (const issue of issues) process.stderr.write(`[check:agents] ${file}: ${issue}\n`);
+  }
+  if (spend) {
     printSpendTable(adapterReports, alwaysOnReports, harnessReports, openFirstReports);
   }
   const near = nearBudget(reports);

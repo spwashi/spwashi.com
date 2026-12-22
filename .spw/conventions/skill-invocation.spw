@@ -43,7 +43,7 @@ fixity = "stable"
   capabilities = `Discover host tools, model limits and permissions. Treat vendor positioning as a hypothesis; select tasks using repository evidence and actual capabilities. Record durable findings in the owner plan or memory.`
   computer_use = `Verify-first: choose a relevant sensor, inspect the current experience, patch a coherent slice, verify, and continue toward the authorized goal.`
   shared = `This adapter emphasizes one focus. AGENTS.md is the gate. Any model still follows Open first.`
-  prove = `npm run check:agents — adapters must be git-tracked; always-on files must fit word budgets; a green check on untracked files is a lie.`
+  prove = `npm run check:agents — adapters must be git-tracked and import AGENTS.md where the host does not read it; always-on files must fit word budgets and avoid the words AGENTS.md retires; a green check on untracked files is a lie.`
 }[reg=facet]
 
 ^"roles"{
@@ -99,7 +99,7 @@ fixity = "stable"
   copy_accessor = "npm run audit:copy:accessor — dotted copy-unit vs Spw handle, topic clusters, voice seams"
   module_hosts = "npm run audit:module-selectors — catalog selector vs public HTML hosts"
   attention_ink = "npm run visual:checks — ink/light spend receipts, not JPEG goldens"
-  agent_adapters = "npm run check:agents — tracked adapters + always-on word budgets; --spend prints the table"
+  agent_adapters = "npm run check:agents — tracked adapters + always-on word budgets; --spend prints the table, the default prints the verdict"
   wonder_architecture = "open .spw/conventions/wonder-architecture.spw; rg 'data-spw-wonder-type' --glob '*.html' — expect 0"
 }
 

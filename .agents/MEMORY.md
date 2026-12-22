@@ -1,23 +1,26 @@
-# Project Memory — Spw Workbench
+# Verified misses
 
-- [Spw cognitive texture and liminality](project_spw_cognitive_texture.md) — charge thresholds, operator typography, ground as substrate, cognitive surface auto-rendering, and personas (viewer@, doodler@, scribe@).
-- [Precipitates and Projections System](precipitates_and_projections.md) — mindful patch consolidation through Spw semantics; changes crystallize from idea→design→implementation→instance.
-- [Spw operator corrections](feedback_spw_operators.md) — canonical operator-sigil mappings; $ is substrate, & is subject, @ is ref; _ as label/escape; labeled braces overlap.
-- [Selection spans as labeled braces](project_selection_as_braces.md) — visitor highlights map to {_A }_A overlapping scopes with modes: remember, screenshot, bias, swap.
+Things an agent got wrong here and another confirmed. The rules themselves live in `AGENTS.md`; this file keeps the evidence.
 
-## Cross-agent misses (added 2026-09-04 — verified in-session, not carried over from another agent's report)
+Longer notes: [cognitive texture and liminality](project_spw_cognitive_texture.md) · [precipitates and projections](precipitates_and_projections.md) · [operator corrections](feedback_spw_operators.md) (`$` substrate, `&` subject, `_` label or escape) · [selections as labeled braces](project_selection_as_braces.md).
 
-- **Concurrent sessions share this working tree.** Multiple agents (Claude, Grok, others) commit straight to `main` in overlapping windows. Never `git stash` here — a concurrent session's uncommitted work isn't yours to shelve. Check `git log`/`git status` before assuming a regression is yours; it may be a sibling session's commit that landed mid-turn. Foundational shared files (`components/surfaces.css`, module-catalog defs, `AGENTS.md`) are the highest-collision-risk targets — expect them to move under you.
-- **Commit format is load-bearing, not decorative.** Subject: `symbol[category] short claim`. Body closes with exactly one `#[episode]{ ~[scene]{} ![change]{} *[verify]{} }`. `npm run check:local` does not validate this grammar — nothing else will catch a malformed one. Full grammar: `.agents/plans/history-reflow/PLAN.md`.
-- **A catalog/CSS selector citing an old class name is a silent-failure class, not a syntax error.** `.site-frame` → `.spw-frame` (landed `b0a04492`) left six `MODULE_DEFS` selectors and dozens of live-route class attributes stale for weeks — nothing errored, the modules just never mounted. Before trusting any selector string (JS catalog or CSS), grep the actual current HTML for what it claims to match; don't assume a rename propagated everywhere it was cited. `npm run audit:module-selectors` catches the catalog half of this; it does not catch build-time `<spw-include>` partials (source-only scan — see `.spw/audits/module-selector-depth-2026-09.spw`'s `scanner_false_positive` note before calling something orphaned).
-- **A green check is not proof a fix works.** `contain: paint` + an identity `transform` on `.frame-panel` looked like it explained an intermittent blank-render bug; it didn't — live, repeated, fresh-tab trials (not a single screenshot) were what actually disproved it. Prefer reproducing or disproving a claim in a real browser over reasoning from source alone when the question is "does this actually render/behave correctly."
-- **Pacing, motion-feel, and sensation decisions get a human demo before landing**, not just a passing test suite — this is a taste call, not a correctness one.
-- **`grep`-ing literal `data-spw-*` strings misses `el.dataset.spwFooBar =` writers.** Check both forms before claiming "nothing writes this attribute."
-- **A components-layer `:where(button)` 2.75rem floor beats shell compact chrome.** `check:local` stays green. Pocket travel rails (`[data-spw-floating-chrome]`, `.spw-section-handle-shell`) keep `--touch-target-compact`. The `spw-craft-quality` table used to say “44px on every coarse button in components/*.css” — that is the instruction Claude/Codex followed. Open `.spw/caches/touch-control-class-2026-09.spw`.
-- **An audit P1 list is not a patch list.** Compact tokens and `* 0.75` restatements in later layers are packing altitude. Unifying TOUCH / GESTURE / progression selectors makes inspect lie.
-- **A generated plan `index.spw` that passes `plans:index:check` can still be thinner than the hand-authored file** (noise tokens, empty research_bridge, truncated scope). Compare before swapping. Passing validation is not the richness bar. Origin: Claude session 9ba112ec, commit `239bca44`.
-- **User “don’t verify the visuals” is a finding, not a waiver.** Codex 01a0780b skipped `visual:checks` while landing teardown next to an uncommitted CSS bundle from a sibling session. Still do not steal pocket chrome. `visual:checks` remains the instrument when ink or floating chrome moved.
-- **Agent markdown spend:** Always-on context is I/O, not thinking. `npm run check:agents` fails if `AGENTS.md`, MEMORY, an adapter, or the agent-optimization gate exceeds its word budget. The 12k optimization diary lives at `.agents/plans/archive/2026-09-06-agent-optimization-diary.md`. Team-orientation copy dump is archived, not in the active plan tree. Census: `.spw/caches/agent-markdown-spend-2026-09.spw`. Do not rewrite AGENTS from a cache. Do not apply AI onto a diary PLAN as if that were the process.
-- **Guides without sensors are suggestions.** Open first names the file; Sense first runs it. Explore/plan do not write — Claude plan mode + `scripts/harness-write-gate.mjs`; Grok `spawn_subagent` plan|explore. Full `visual:checks` is dear; cheap proof is `npm run sense -- ink <still-id>`. Contract: `.spw/conventions/agent-ecology.spw#harness`. Do not add ASTRA.md.
-- **`--ids=home-hook` is a fixture family, not a still.** Codex 01a07f00 ran the 12-job pack, hit closed tabs, and called pocket/desktop sound. Model replies in `/tmp` are not in the tree — put them in the `.spw` cache that asked the question. Do not SIGINT sibling exec sessions. Open `.spw/caches/still-recipe-agency-2026-09.spw#sr-007` and `.spw/caches/creator-masthead-2026-09.spw`.
-- **Spw tree traps (verified 2026-10-27).** `rg` skips `.agents/` and `.spw/` without `--hidden`, and `'!_workbench/**'` keeps the mount (use `'!**/_workbench/**'`). Move a `.spw` file with `npm run spw -- refactor .spw .agents --rename path:from=to` (dry run first) or the editor's rename; both re-aim citations, neither touches markdown or HTML. `spw lint` and `spw:integrity` stay green on files the parser only recovers from; parse a touched file with `public/js/semantic/spw-workbench-reader.js` to see its errors.
+**Rendering**
+
+- **A renamed class fails silently.** `.site-frame` → `.spw-frame` (`b0a04492`) left six module selectors matching nothing for weeks, with no error. Search the current HTML for whatever a selector claims to match. `npm run sense -- nouns` covers the catalog; it reads pages as authored, so an element a script adds counts as missing.
+- **One screenshot disproves nothing.** `contain: paint` with an identity `transform` on `.frame-panel` looked like the cause of an intermittent blank render. Repeated fresh tabs showed it was not.
+- **The 44px floor is not for floating chrome.** A components-layer `:where(button)` minimum beats compact shell chrome while `check:local` stays green. `[data-spw-floating-chrome]` and `.spw-section-handle-shell` keep `--touch-target-compact`. See `.spw/caches/touch-control-class-2026-09.spw`.
+- **"Don't verify the visuals" is a finding, not a waiver.** A session skipped them while its change sat beside another session's uncommitted bundle. When ink or floating chrome moves, capture one still.
+
+**Instruments**
+
+- **`home-hook` is a family of stills.** Passing it ran twelve captures, hit closed tabs, and was reported as sound. Pass one id. See `.spw/caches/still-recipe-agency-2026-09.spw#sr-007`.
+- **An audit's P1 list is not a patch list.** Compact tokens restated in later layers are deliberate. Merging the TOUCH, GESTURE and progression selectors makes inspection lie.
+- **Valid can be thinner.** A generated plan `index.spw` passed its check while holding less than the hand-written file (`239bca44`). Compare before swapping.
+- **Linters stay green on `.spw` the parser only recovers from.** `npm run sense -- spw` reports the recovery.
+
+**Working in the tree**
+
+- **`'!_workbench/**'` does not exclude the mount.** Use `'!**/_workbench/**'`.
+- **Move a `.spw` file with a rename that re-aims citations:** `npm run spw -- refactor .spw .agents --rename path:from=to`, dry run first. It leaves markdown and HTML alone.
+- **Answers left in `/tmp` are lost.** Put them in the `.spw` cache that asked. Never interrupt another session's processes.
+- **Expect `components/surfaces.css`, the module catalog and `AGENTS.md` to move under you.** They are where sessions collide.

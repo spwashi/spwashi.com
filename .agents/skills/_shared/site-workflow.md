@@ -9,9 +9,9 @@ Shared operational reference for local skills. Keep rules in `.spw/` contracts; 
 ## 2. Spw Invocation Lifecycle
 Contract: `.spw/conventions/skill-invocation.spw` (`#lens`, `#shape`, `#sense_instruments`, `#focuses`).
 
-1. **Sense first:** Run the read-only sensor (`npm run sense -- copy|nouns|ink|doctor`, `npm run css:payload`, `npm run spw:integrity`, `npm run wonder`). If the premise fails, stop.
+1. **Sense first:** Run the read-only sensor (`npm run sense` names the ones for your diff; `npm run sense -- find <words>` finds the rest). If the premise fails, stop.
 2. **Declare operation & fixity:** One operation (`cache | audit | align | prime | contract | archive`) and fixity (`fixed | stable | tending | experimental | volatile`) per patch.
-3. **Patch smallest honest surface:** Route HTML → shared CSS → progressive JS → `.spw` contract (follow `.spw/language/scholarly-expression-utilization.spw` `r1`–`r7`).
+3. **Patch the smallest owner:** Route HTML → shared CSS → progressive JS → `.spw` contract (follow `.spw/language/scholarly-expression-utilization.spw` `r1`–`r7`).
 4. **Probe & precipitate:** Run the falsifying probe and record durable findings in a `.spw` cache, wonder, or owner plan.
 
 ## 3. Runtime & CSS Authorities
@@ -20,4 +20,4 @@ Contract: `.spw/conventions/skill-invocation.spw` (`#lens`, `#shape`, `#sense_in
 - **Focuses & adapters:** Defined in `AGENTS.md` and `.spw/conventions/skill-invocation.spw#focuses`. Prove with `npm run check:agents`.
 
 ## 4. Validation
-Full script table: `.agents/README.md#build-pipeline`. Core gates: `node --check <js>`, `git diff --check`, `npm run check:agents`, `npm run check:local`, and `public/js/semantic/spw-workbench-reader.js` parse on touched `.spw` files.
+Full script table: `.agents/README.md#build-pipeline`. Core gates: `node --check <js>`, `git diff --check`, `npm run check:agents`, `npm run check:local`, and `npm run sense -- spw` on touched `.spw` files.

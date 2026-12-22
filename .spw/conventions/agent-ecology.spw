@@ -61,9 +61,9 @@ fixity = "tending"
   review = `Sensors after the patch. Cheap visual uses --ids. Do not write.`
   write_deny = `Explore/plan do not write.`
   always_on_sense = #[`npm run audit:copy:accessor`, `npm run audit:module-selectors`, `npm run sense -- ink <still-id>`, `npm run check:agents`][reg=set]
-  spw_authoring = `Follow @scholarly_utilization (r1-r7: live algebra, atomic tokens, typed %measures, falsifiable claims) and parse touched .spw files with @workbench_reader.`
+  spw_authoring = `Follow @scholarly_utilization (r1-r7: live algebra, atomic tokens, typed %measures, falsifiable claims) and parse touched .spw files with npm run sense -- spw (@workbench_reader).`
   cheap_visual = `npm run sense -- ink <still-id> — recipe id (home-opening), not fixture family (home-hook). Same instrument as visual:checks -- --ids=. One pocket still, not the pack.`
-  dx = `npm run harness. npm run sense -- copy|nouns|ink. Ink without an id lists fixtures instead of starting the full pack.`
+  dx = `npm run sense reads the diff and names its instruments; sense -- diff --run answers the quick ones together; sense -- find searches every script and the Open first table. The table is scripts/lib/instruments.mjs. Ink without an id lists stills instead of starting the full pack.`
   sleep = `npm run sense -- sleep re-runs the read-only probes, compares with last night, and writes one note under .spw/gen. npm run sense -- wake prints it, and nothing runs. It settles and forgets; it never asks, and a verdict stays a reader's. Measured by answered rising or open falling.`
   grok_sensors = #[`npm run wonder`, `npm run spw:lattice`, `npm run sense -- copy`, `npm run sense -- signals`][reg=set]
   claude_sensors = #[`npm run sense -- copy`, `npm run sense -- nouns`, `npm run sense -- signals`, `npm run spw:integrity (only when .spw citations move; ~80s)`][reg=set]
