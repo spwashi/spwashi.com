@@ -11,7 +11,8 @@ import { isCoarsePointerEnvironment } from '/public/js/kernel/dom-contracts.js';
 const HOST_SELECTOR = '[data-spw-texture-slice]';
 // `auto` hashes into this pool. Adding a family here reshuffles every auto host.
 const AUTO_FAMILIES = Object.freeze(['paper', 'linen', 'harlequin', 'wash']);
-const FAMILIES = Object.freeze([...AUTO_FAMILIES, 'resin', 'cicada', 'mycelium', 'honeycomb']);
+const LIVING_FAMILIES = Object.freeze(['resin', 'cicada', 'mycelium', 'honeycomb']);
+const FAMILIES = Object.freeze([...AUTO_FAMILIES, ...LIVING_FAMILIES]);
 const SLICE_CLASS = 'spw-texture-slice';
 const PARALLAX = 2.25;
 const HOST_ATTRS = Object.freeze({
@@ -189,7 +190,8 @@ function annotate(host) {
 }
 
 function bindParallax(host, signal) {
-  if (host.hasAttribute('data-rpg-trope')) return;
+  const family = host.getAttribute(HOST_ATTRS.family) || '';
+  if (LIVING_FAMILIES.includes(family) && host.matches('.spw-panel, .rpg-prop, [data-rpg-trope]')) return;
   let frame = 0;
 
   const onMove = (event) => {
@@ -291,7 +293,7 @@ export function initTextureSlice() {
 export const SPW_MODULE_EXPORT = Object.freeze({
   id: 'texture-slice',
   mount: () => initTextureSlice(),
-  describes: 'texture[slice]{paper.linen.harlequin.wash.auto}<glitch.lift.screenshot>',
+  describes: 'texture[slice]{paper, linen, harlequin, wash, resin, cicada, mycelium, honeycomb, auto}<glitch, lift, edge>',
   updates: [
     'flourish:data-spw-slice-ground',
     'flourish:data-spw-overlay',
@@ -306,7 +308,7 @@ export const SPW_MODULE_EXPORT = Object.freeze({
   timingArc: 'visible-media',
   effectScope: ['local-dom', 'css-vars', 'listeners'],
   contract: Object.freeze({
-    story: 'Surfaces tagged for texture-slice receive tactile paper, linen, harlequin, or wash crops that respond smoothly to pointer approach and freeze cleanly for capture.',
+    story: 'Surfaces tagged for texture-slice receive tactile morning crops (paper, linen, harlequin, wash) or edge-masked Midjourney living-material cuts (resin, cicada, mycelium, honeycomb) that seat cleanly in light and dark rooms and freeze for capture.',
     wonder: ['resonance', 'comparison'],
     host: '[data-spw-texture-slice]',
     css: ['public/css/effects/texture-slice.css'],

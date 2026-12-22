@@ -67,6 +67,7 @@ expression = %canopy(arrival) ^ %material{ transmission, specular, blur } ~> .su
     authored = `data-spw-texture-slice: paper | linen | harlequin | wash | resin | cicada | mycelium | honeycomb | auto`
     resolved = `data-spw-slice-family: any authored family; auto resolves to the first four only`
     seed = `data-spw-image-key || data-spw-seed || id`
+    edge_cuts = `resin = diagonal fracture seam; cicada = corner wing-vein aperture; mycelium = top/bottom stitched bands; honeycomb = perimeter cell frame with hollow center — dark and banked-ember rooms seat opacity cleanly (0.11–0.16)`
     ~#note: "crop, opacity, and saturate on one axis. charge and hold-to-visit raise the coefficient; they are not a third rest-state. Runtime must not overwrite the authored family."
     consumers = #[`hover fine-pointer`, `focus-within`, `data-spw-gesture charging|armed`, `data-spw-hold-state arming`, `data-spw-image-state primed|engaged`][reg=set]
   }[reg=facet]

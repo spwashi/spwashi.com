@@ -15,7 +15,8 @@
    data-spw-gesture, data-spw-hold-state, data-spw-image-state,
    data-spw-collected, data-spw-visited, html[data-spw-capture-mode],
    html[data-spw-reduce-motion], html[data-spw-color-mode],
-   html[data-spw-high-contrast], html[data-spw-base-metamaterial]
+   html[data-spw-theme-pack], html[data-spw-high-contrast],
+   html[data-spw-base-metamaterial]
    Genome — custom properties defined: --spw-slice-lift, --spw-slice-u/v,
    --spw-slice-size, --spw-slice-px/py, --spw-texture-slice-image/opacity
    Probe: open /about/ or /topics/craft/; hover or focus a sliced figure.
@@ -100,18 +101,24 @@
   --spw-texture-slice-image: var(--spw-texture-wash);
 }
 
-/* Living materials. Authored by name only; auto keeps to the first four. */
+/* Living materials. Authored by name only; auto keeps to the first four.
+   Each wears a cut mask earned by its own material geometry while keeping the
+   reading field in the center calm. */
 :is([data-spw-texture-slice='resin'], [data-spw-slice-family='resin']) {
   --spw-texture-slice-image: var(--spw-texture-resin);
+  --spw-slice-mask: linear-gradient(114deg, #000, #0002 28% 72%, #000);
 }
 :is([data-spw-texture-slice='cicada'], [data-spw-slice-family='cicada']) {
   --spw-texture-slice-image: var(--spw-texture-cicada);
+  --spw-slice-mask: radial-gradient(ellipse 72% 62% at 50% 50%, #0001 38%, #000 100%);
 }
 :is([data-spw-texture-slice='mycelium'], [data-spw-slice-family='mycelium']) {
   --spw-texture-slice-image: var(--spw-texture-mycelium);
+  --spw-slice-mask: linear-gradient(180deg, #000, #0002 22% 78%, #000);
 }
 :is([data-spw-texture-slice='honeycomb'], [data-spw-slice-family='honeycomb']) {
   --spw-texture-slice-image: var(--spw-texture-honeycomb);
+  --spw-slice-mask: radial-gradient(closest-side at 50% 50%, #0000 42%, #0003 68%, #000 100%);
 }
 :is(
   [data-spw-texture-slice='resin'],
@@ -119,18 +126,14 @@
   [data-spw-texture-slice='mycelium'],
   [data-spw-texture-slice='honeycomb']
 ) {
-  --spw-texture-slice-opacity: 0.24;
-  --spw-slice-mask: linear-gradient(110deg, #000, #0002 30% 68%, #000);
+  --spw-texture-slice-opacity: 0.22;
 }
 
-/* The card edge carries the grain. Leave a quiet field behind the words. */
+/* The card edge carries the grain. Leave a quiet field behind the words, with
+   gentle specular presence on focus/hover and zero crop swim. */
 .spw-panel[data-spw-texture-slice] {
-  --spw-slice-lift-invite: 0;
-  --spw-slice-lift-charge: 0;
-}
-
-html[data-spw-high-contrast='on'] .spw-panel[data-spw-texture-slice] {
-  --spw-texture-slice-opacity: 0;
+  --spw-slice-lift-invite: 0.25;
+  --spw-slice-lift-charge: 0.45;
 }
 
 /* The overlay is prepended, so a panel's real first child stops being first
@@ -348,9 +351,30 @@ html[data-spw-color-mode='dark'] :is(
   --spw-texture-slice-opacity: 0.045;
 }
 
+/* Dark and banked-ember rooms seat living-material edges without pale washout. */
+:is(
+  html[data-spw-color-mode='dark'],
+  html[data-spw-theme-pack='banked-ember']:not([data-spw-color-mode='light'])
+) :is([data-spw-texture-slice='resin'], [data-spw-slice-family='resin'], [data-spw-texture-slice='honeycomb'], [data-spw-slice-family='honeycomb']),
+[data-spw-texture-slice][data-spw-slice-ground='dark']:is([data-spw-texture-slice='resin'], [data-spw-slice-family='resin'], [data-spw-texture-slice='honeycomb'], [data-spw-slice-family='honeycomb']) {
+  --spw-texture-slice-opacity: 0.16;
+}
+
+:is(
+  html[data-spw-color-mode='dark'],
+  html[data-spw-theme-pack='banked-ember']:not([data-spw-color-mode='light'])
+) :is([data-spw-texture-slice='cicada'], [data-spw-slice-family='cicada'], [data-spw-texture-slice='mycelium'], [data-spw-slice-family='mycelium']),
+[data-spw-texture-slice][data-spw-slice-ground='dark']:is([data-spw-texture-slice='cicada'], [data-spw-slice-family='cicada'], [data-spw-texture-slice='mycelium'], [data-spw-slice-family='mycelium']) {
+  --spw-texture-slice-opacity: 0.11;
+}
+
 html[data-spw-high-contrast='on'] {
   --spw-texture-slice-opacity: 0.025;
   --spw-slice-lift-invite: 0.28;
+}
+
+html[data-spw-high-contrast='on'] .spw-panel[data-spw-texture-slice] {
+  --spw-texture-slice-opacity: 0;
 }
 
 html[data-spw-high-contrast='on'] [data-spw-texture-slice]:is(:hover, :focus-within) {

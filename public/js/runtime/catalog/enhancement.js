@@ -547,7 +547,7 @@ export const ENHANCEMENT_DEFS = [
     electrostatics: { role: 'capacitor', discharge: 'settle', dielectric: true, field: '--spw-slice-lift' },
     selector: '[data-spw-texture-slice]',
     rootMode: 'single',
-    describes: 'texture[slice]{paper.linen.harlequin.wash.auto}<glitch.lift.screenshot>',
+    describes: 'texture[slice]{paper, linen, harlequin, wash, resin, cicada, mycelium, honeycomb, auto}<glitch, lift, edge>',
     updates: [
       'flourish:data-spw-slice-ground',
       'flourish:data-spw-overlay',
