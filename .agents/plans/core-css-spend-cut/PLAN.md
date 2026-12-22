@@ -31,6 +31,13 @@ The literature is the selectors: `>` a child, `+` the next sibling, `:has()` a p
 - **Cascade clarity:** Keep `@layer` order explicit upfront in standalone and deferred sheets (`css-cascade-stratification` Phase 1 owns emitting it in bundles).
 - **Semantic tree & Language Arts legibility:** Track folder-to-selector coherence via `npm run css:tree` (`routes/widgets`, `components/spw`, `routes/surfaces/tools`, and `systems/component` currently measure `fit 0.00`) and keep `ornament/` layered as communicative handles reading `--spw-field-intensity`, `--spw-resonance`, and `--active-op-color`.
 
+## Layered progressive enhancement & motif split — 2026-12-21
+
+Primed in [component-routing-motif-pe-2026-12](../../../.spw/caches/component-routing-motif-pe-2026-12.spw#track_3_motif_component_pe). Generalize the working `systems/paper-motif.css` (first-paint physics) + `effects/paper-motif-plate.css` (idle flourish-pack plate) split across all motifs and widgets. Live baseline (`npm run css:payload`): `core.css` is **1,309 / 1,360 KiB** delivered (1,740 KiB committed, 103 sheets; 9 sheets / 97.4 KiB share IDs with visible/idle modules); 151 `@container` rules across 45 files vs 96 `@supports` rules across 46 files.
+
+- **P3 · Move unlayered JS `<style>` blocks into `@layer`.** `public/js/interface/spw-expression.js:105-143` and `public/js/runtime/attention/rail-crumb.js:70-165` both inject unlayered `<style>` tags into `<head>`, beating all 11 cascade layers. Move them to layered sheets (or deferred sheets restating `@layer` order), clear the 7 pseudo-in-logical sites in `public/css/effects/enhancements.css` (`scripts/css-pseudo-in-logical-baseline.json:12`), and update the stale "34KB currently shipped in core.css" header comment at `public/css/effects/metaphysical-paper.css:17`. Gate: 390px `?spw-rail=crumb` look. Check: `npm run check:css && npm run test:modules`.
+- **P5 · Probe remaining core candidates & `@container` PE.** Test `page-anatomy.css` (22.2 KiB), `gesture-anatomy.css` (18.1 KiB), `spw-key-events.css` (13.7 KiB), and `tuning.css` via CDP ablation outside the sandbox; add `@supports` guards only where fallback layout actually differs. Check: `npm run css:payload && npm run check:css`.
+
 ## Landed
 - `public/css/tokens/flourish-defaults.css` — always-on `:root` / `@property` names
 - `public/css/effects/flourish-pack.css` — idle envelope; restates the layer list

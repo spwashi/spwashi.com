@@ -159,6 +159,13 @@ npm run check:local
 npm run catalog   # after copy-unit + component catalog updates
 ```
 
+## Prose to components & unified motif contract — 2026-12-21
+
+Primed in [component-routing-motif-pe-2026-12](../../../.spw/caches/component-routing-motif-pe-2026-12.spw). Keep creator voice, narrative transitions, and single-sentence ledes in prose; move parallel nouns, specs, and item explanations into `.spw-copy-motif-strip`, `.spw-reason-strip`, and typed `.spw-card` slots. No new `data-spw-*` family.
+
+- **P2 · Unified motif card contract.** Align `about/website/index.html:1043-1077` onto `data-spw-motif`, `data-spw-discharge-kind`, and `data-spw-operator` (matching the authored sigils `?`, `~`, `*`, `=`, `>`, `@`); retire the disagreeing operator colors in `public/css/effects/enhancements.css:93-96` and `public/css/routes/surfaces/website.css:476-491` (they currently conflict on `land`, `constellation`, and `archive`) in favor of `--spw-operator-color`. Gate: pocket + desktop look on `/about/website/`. Check: `npm run check:css`, `npm run audit:operator-css`, `npm run visual:checks`.
+- **P4 · Prose→component pilot + scripts-off `<spw-expression>`.** Convert one high-prose frame on a clean route (`/design/components/`, 174 `<p>` / 24,195c, or `/recipes/`, 172 `<p>` / 46,566c) into typed `.spw-card` / strip markup, and pair with one authored scripts-off `<spw-expression>` (N2). Keep `index.html:1450-1454` (`data-spw-discharge-kind` omission) queued until concurrent `index.html` edits settle. Gate: creator look at 390px and 1440px. Check: `npm run audit:copy:inventory`, `npm run audit:copy:accessor`, `npm run manifest:staged`.
+
 ## Related Plans
 
 - `semantic-copy-depth/` — copy-depth ladder and display rules

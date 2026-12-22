@@ -200,6 +200,7 @@
 @factshift_line_cursors_2026_12: ~"./factshift-line-cursors-2026-12.spw"  # cache: line ranges, cycling through lines or nodes, and the title and hash, after 45e001a
 @factshift_scrub_tuning_2026_12: ~"./factshift-scrub-tuning-2026-12.spw"  # cache: edge scrubs and the kinds of tuning; each stop says whether lift leans, holds for the visit, or keeps
 @test_pass_todos_2026_12: ~"./test-pass-todos-2026-12.spw"  # cache: what the December test pass left open, each with where a test holds it and its next patch: owed stances, owed routes, thirteen held modules, a dock tap, DOM-bound tests, stale kit comments; four decisions as wonders
+@component_routing_motif_pe_2026_12: ~"./component-routing-motif-pe-2026-12.spw"  # prime: unified prose-to-component, single ROUTE_REGISTRY on-site routing, and layered motif PE split; sequences P0–P5 across component-region-personality, chrome-navigation-wonder, and core-css-spend-cut
 
 operation = "align"
 fixity = "tending"
@@ -330,6 +331,7 @@ fixity = "tending"
   superliminal_interactive_theory_2026_12 = @superliminal_interactive_theory_2026_12
   collectible_chip_typographic_ecology_2026_12 = @collectible_chip_typographic_ecology_2026_12
   card_trajectory_fruit_2026_12 = @card_trajectory_fruit_2026_12
+  component_routing_motif_pe_2026_12 = @component_routing_motif_pe_2026_12
 }[reg=facet]
 
 ^"cache_rules"{
