@@ -368,6 +368,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 }
 
 .spw-state-inspector__panel h2,
+.spw-state-inspector__place,
 .spw-state-inspector__summary,
 .spw-state-inspector__status {
   margin: 0;
@@ -375,6 +376,22 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 
 .spw-state-inspector__panel h2 {
   font-size: 0.9rem;
+}
+
+.spw-state-inspector__place {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.28rem 0.48rem;
+  border-radius: calc(var(--shape-control, 0.78rem) - 0.24rem);
+  border: 1px solid color-mix(in srgb, var(--state-inspector-accent) 20%, var(--line, rgba(14, 18, 20, 0.14)));
+  background: color-mix(in srgb, var(--state-inspector-accent) 8%, var(--surface-strong, #fff));
+  color: var(--ink, rgba(14, 18, 20, 0.9));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.67rem;
+  font-weight: 560;
+  line-height: 1.35;
 }
 
 .spw-state-inspector__summary,

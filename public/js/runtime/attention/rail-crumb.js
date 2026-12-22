@@ -160,10 +160,6 @@ const CSS = `
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.spw-section-handle-shell[${FORM_ATTR}="${FORM}"] .spw-section-handle-cauldron {
-  margin-inline-end: 0.45em;
-  white-space: nowrap;
-}
 `;
 
 function ensureStyles(doc) {
@@ -227,8 +223,6 @@ export function applyRailCrumb(shell) {
     copy.insertBefore(brace(doc, 'open', '{'), label);
     label.after(brace(doc, 'close', '}'));
   }
-  const sigil = shell.querySelector('.spw-section-handle-cauldron-sigil');
-  if (sigil) sigil.textContent = '~';
 
   relabel(shell.querySelector('[data-spw-handle-target="top"]'), '^', '^', 'Lift to the top of the page');
   const contrast = shell.querySelector('[data-spw-handle-target="contrast"]');

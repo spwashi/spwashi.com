@@ -153,7 +153,7 @@
 }
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(.spw-section-handle-current) {
-  min-inline-size: 8ch;
+  min-inline-size: 9ch;
   min-width: 0;
   flex: 1 1 auto;
   overflow: hidden;
@@ -178,11 +178,23 @@
   }
 }
 
+/* The three nearby sections share the expanded rail's last row, each wide
+   enough to name where it goes and cut short before it pushes a neighbour out.
+   Collapsed, the rail hides them, so no state is asked here. */
+:where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) > :where(.spw-region-kin-particle) {
+  order: 1;
+  flex: 1 1 30%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
 /* Summoned satchel (the phone default, or ?spw-satchel=rail): while the rail is
    on screen and the satchel is closed, the satchel leaves the screen to the
    rail's $, and the rail keeps vertical swipes so a swipe up on it can summon
-   the satchel. section-handle.js sets the flag only while the rail shows. */
-html[data-spw-satchel-summon="rail"] :where([data-spw-chrome-role="state-inspector"]:not([data-spw-state-inspector="open"])) {
+   the satchel. The cauldron chip leaves too: the rail's own count opens the
+   same dialog. section-handle.js sets the flag only while the rail shows. */
+html[data-spw-satchel-summon="rail"] :where([data-spw-chrome-role="state-inspector"]:not([data-spw-state-inspector="open"]), .spw-cauldron-chip) {
   display: none;
 }
 
@@ -191,9 +203,8 @@ html[data-spw-satchel-summon="rail"] :where([data-spw-floating-chrome="true"][da
   touch-action: none;
 }
 
-/* The $ takes the rail's room; the cauldron count stays in the expanded rail. */
-html[data-spw-satchel-summon="rail"] :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"][data-spw-handle-shell-state="collapsed"]) :where(.spw-section-handle-cauldron) {
-  display: none;
+:where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(.spw-section-handle-cauldron) {
+  min-inline-size: var(--touch-target-compact, 2.15rem);
 }
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(.spw-section-handle-satchel) {

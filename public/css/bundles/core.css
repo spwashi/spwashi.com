@@ -11203,32 +11203,39 @@ html[data-spw-page-section-direction="back"] .spw-section-handle-shell {
 .spw-section-handle-cauldron {
   display: inline-flex;
   align-items: center;
-  gap: 0.16rem;
-  padding: 0.04rem 0.28rem;
+  gap: 0.2rem;
+  padding-inline: 0.48rem;
   border-radius: var(--radius-pill, 999px);
-  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 28%, transparent);
+  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 12%, var(--surface-strong, rgba(255, 255, 255, 0.96)));
+  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 30%, transparent);
   color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 88%, var(--ink, #111) 12%);
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.03em;
-  vertical-align: middle;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  letter-spacing: 0.02em;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.spw-section-handle-cauldron[data-spw-operator="value"] {
+  --active-op-color: var(--op-value-color, var(--op-object-color, #a67c00));
+  background: color-mix(in srgb, var(--active-op-color) 16%, var(--surface-strong, rgba(255, 255, 255, 0.96)));
+  border-color: color-mix(in srgb, var(--active-op-color) 44%, transparent);
 }
 
 .spw-section-handle-cauldron:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 24%, transparent);
-  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 48%, transparent);
+  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, var(--surface-strong, rgba(255, 255, 255, 0.96)));
+  border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 52%, transparent);
 }
 
 .spw-section-handle-cauldron-sigil {
-  font-size: 0.56rem;
-  opacity: 0.85;
+  font-size: 0.72rem;
+  font-weight: 760;
+  opacity: 0.9;
 }
 
 .spw-section-handle-cauldron-count {
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-variant-numeric: tabular-nums;
 }
 
 .spw-section-handle-current:is(:hover, :focus-visible) .spw-section-handle-current-form {
@@ -11281,17 +11288,15 @@ html[data-spw-page-section-direction="back"] .spw-section-handle-shell {
   --active-op-color: var(--op-frame-color, #178282);
 }
 
-.spw-region-kin-label[data-spw-kin-rung="balanced"] {
+/* The compact rung is only the glyph, kept for the breadcrumb form to rewrite. */
+.spw-region-kin-label[data-spw-kin-rung="compact"] {
   display: none;
 }
 
-@media (min-width: 35rem) {
-  .spw-section-handle-shell[data-spw-handle-shell-state="expanded"] .spw-region-kin-label[data-spw-kin-rung="compact"] {
-    display: none;
-  }
-  .spw-section-handle-shell[data-spw-handle-shell-state="expanded"] .spw-region-kin-label[data-spw-kin-rung="balanced"] {
-    display: inline;
-  }
+.spw-region-kin-label[data-spw-kin-rung="balanced"] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 :where(main .spw-frame[data-spw-region-preview="true"]) {
@@ -26281,7 +26286,7 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
 }
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(.spw-section-handle-current) {
-  min-inline-size: 8ch;
+  min-inline-size: 9ch;
   min-width: 0;
   flex: 1 1 auto;
   overflow: hidden;
@@ -26306,11 +26311,23 @@ html[data-spw-popup-posture="expressive"] .spw-parallel-nav {
   }
 }
 
+/* The three nearby sections share the expanded rail's last row, each wide
+   enough to name where it goes and cut short before it pushes a neighbour out.
+   Collapsed, the rail hides them, so no state is asked here. */
+:where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) > :where(.spw-region-kin-particle) {
+  order: 1;
+  flex: 1 1 30%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
 /* Summoned satchel (the phone default, or ?spw-satchel=rail): while the rail is
    on screen and the satchel is closed, the satchel leaves the screen to the
    rail's $, and the rail keeps vertical swipes so a swipe up on it can summon
-   the satchel. section-handle.js sets the flag only while the rail shows. */
-html[data-spw-satchel-summon="rail"] :where([data-spw-chrome-role="state-inspector"]:not([data-spw-state-inspector="open"])) {
+   the satchel. The cauldron chip leaves too: the rail's own count opens the
+   same dialog. section-handle.js sets the flag only while the rail shows. */
+html[data-spw-satchel-summon="rail"] :where([data-spw-chrome-role="state-inspector"]:not([data-spw-state-inspector="open"]), .spw-cauldron-chip) {
   display: none;
 }
 
@@ -26319,9 +26336,8 @@ html[data-spw-satchel-summon="rail"] :where([data-spw-floating-chrome="true"][da
   touch-action: none;
 }
 
-/* The $ takes the rail's room; the cauldron count stays in the expanded rail. */
-html[data-spw-satchel-summon="rail"] :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"][data-spw-handle-shell-state="collapsed"]) :where(.spw-section-handle-cauldron) {
-  display: none;
+:where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(.spw-section-handle-cauldron) {
+  min-inline-size: var(--touch-target-compact, 2.15rem);
 }
 
 :where([data-spw-floating-chrome="true"][data-spw-chrome-role="section-handle-shell"]) :where(.spw-section-handle-satchel) {
@@ -27679,6 +27695,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 }
 
 .spw-state-inspector__panel h2,
+.spw-state-inspector__place,
 .spw-state-inspector__summary,
 .spw-state-inspector__status {
   margin: 0;
@@ -27686,6 +27703,22 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 
 .spw-state-inspector__panel h2 {
   font-size: 0.9rem;
+}
+
+.spw-state-inspector__place {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.28rem 0.48rem;
+  border-radius: calc(var(--shape-control, 0.78rem) - 0.24rem);
+  border: 1px solid color-mix(in srgb, var(--state-inspector-accent) 20%, var(--line, rgba(14, 18, 20, 0.14)));
+  background: color-mix(in srgb, var(--state-inspector-accent) 8%, var(--surface-strong, #fff));
+  color: var(--ink, rgba(14, 18, 20, 0.9));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.67rem;
+  font-weight: 560;
+  line-height: 1.35;
 }
 
 .spw-state-inspector__summary,
@@ -37522,6 +37555,10 @@ body[data-spw-micro-world="true"]::before {
 /* Now Surface: Solar Gold & Twilight Blue Current */
 :where(body[data-spw-surface="now"]) {
   --active-op-color: oklch(0.76 0.19 80);
+  /* This gold is the one pale accent, so words written in it need more ink:
+     at the usual mix a chip read 3.3:1 and a held one 2.3:1. */
+  --operator-chip-ink-intent: color-mix(in oklab, var(--active-op-color) 48%, var(--ink));
+  --operator-chip-active-ink-intent: var(--operator-chip-ink-intent);
   --spw-palette-probe-1: oklch(0.76 0.19 80);
   --spw-palette-probe-2: oklch(0.38 0.15 250);
   --spw-palette-probe-3: oklch(0.58 0.17 190);
@@ -40697,7 +40734,7 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
   .spw-guide-chip,
   .persona-chip,
   [data-spw-handle="true"],
-  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a)
+  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .spw-section-handle-shell button)
 ) {
   --handle-arrival-lift: 0px;
   --handle-arrival-opacity: 1;
@@ -40825,11 +40862,12 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
 }
 
 /* Inline handles should read like annotated language before they read as pills. */
-/* The :not() list keeps full controls from flattening into prose tokens. */
+/* The :not() list keeps full controls from flattening into prose tokens. A rail
+   button names its operator too, and without its exception it shrank to 19px. */
 :where(
   .syntax-token,
   .spw-delimiter,
-  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a)
+  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .spw-section-handle-shell button)
 ):not(.spw-chip):not(.frame-sigil):not(.spec-pill):not(.spw-component-tag):not(.spw-guide-chip):not(:where(.header-brand > a)) {
   min-height: auto;
   padding-inline: var(--handle-pad-inline-inline);
@@ -41064,7 +41102,7 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
    Reads as: frame sigils, operator chips, spec pills, component tags: the faces readers actually touch
    Was: handles/operators.css §4–5 (split 2026-07-03, rule order preserved verbatim)
    Genome — states sensed: aria-current, aria-pressed, data-site-setting-active, data-spw-annotation-match, data-spw-annotation-state, data-spw-collected, data-spw-color-mode, data-spw-debug-mode, data-spw-fixity-tier, data-spw-grounded, data-spw-load-posture, data-spw-load-timing, data-spw-meaning-mode, data-spw-op (position axis), data-spw-op-disposition (charge/discharge/reference/dereference), data-spw-operator, data-spw-sigil-position
-   Genome — custom properties defined: 21; intent hooks consumed: --operator-chip-bg-intent, --operator-chip-border-intent, --operator-chip-shadow-intent, --operator-chip-hover-bg-intent, --operator-chip-active-animation-intent, --operator-chip-active-bg-intent, --operator-chip-active-border-intent, --operator-chip-active-ink-intent, --operator-chip-active-lift-intent, --operator-chip-active-shadow-intent, --operator-chip-active-weight-intent
+   Genome — custom properties defined: 21; intent hooks consumed: --operator-chip-bg-intent, --operator-chip-ink-intent, --operator-chip-border-intent, --operator-chip-shadow-intent, --operator-chip-hover-bg-intent, --operator-chip-active-animation-intent, --operator-chip-active-bg-intent, --operator-chip-active-border-intent, --operator-chip-active-ink-intent, --operator-chip-active-lift-intent, --operator-chip-active-shadow-intent, --operator-chip-active-weight-intent
    Probe: toggle me wholesale in DevTools > Sources, or set
    html[data-spw-debug-layers="on"] to see layer owners breathe.
    ========================================================================== */
@@ -41390,7 +41428,7 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
      See material-physics.spw#operators_on_material. */
   --operator-chip-bg: var(--operator-chip-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 92%, var(--active-op-color, var(--teal)) 8%));
   --operator-chip-border: var(--operator-chip-border-intent, color-mix(in oklab, var(--active-op-color, var(--teal)) 18%, transparent));
-  --operator-chip-ink: color-mix(in oklab, var(--active-op-color, var(--teal)) 76%, var(--ink, rgba(14, 18, 20, 0.92)));
+  --operator-chip-ink: var(--operator-chip-ink-intent, color-mix(in oklab, var(--active-op-color, var(--teal)) 76%, var(--ink, rgba(14, 18, 20, 0.92))));
   --operator-chip-shadow: var(--operator-chip-shadow-intent, none);
   --operator-chip-hover-bg: var(--operator-chip-hover-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 88%, var(--active-op-color, var(--teal)) 12%));
   --operator-chip-hover-border: var(--operator-chip-border);

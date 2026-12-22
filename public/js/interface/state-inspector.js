@@ -12,6 +12,7 @@ import {
   STORAGE_KEYS,
   writeJson,
 } from '/public/js/kernel/storage-utils.js';
+import { readHeldCount } from '/public/js/semantic/cauldron/contract.js';
 import { readRoom } from '/public/js/semantic/room-signal.js';
 import { saveSiteSettings } from '/public/js/kernel/site-settings.js';
 import { ensureDebugStyles } from '/public/js/kernel/deferred-styles.js';
@@ -723,10 +724,13 @@ function createInspector() {
   const launch = document.createElement('button');
   const panel = document.createElement('div');
   const title = document.createElement('h2');
+  const place = document.createElement('p');
   const summary = document.createElement('p');
   const actions = document.createElement('div');
   const copy = document.createElement('button');
   const copySpw = document.createElement('button');
+  const gatherSpw = document.createElement('button');
+  const openCauldronBtn = document.createElement('button');
   const spwRow = document.createElement('div');
   const spwLine = document.createElement('code');
   const pivotLink = document.createElement('a');
@@ -773,8 +777,12 @@ function createInspector() {
   title.id = 'spw-state-inspector-title';
   title.innerHTML = '<span aria-hidden="true">$</span>satchel';
 
+  place.className = 'spw-state-inspector__place';
+  place.dataset.spwStateInspectorPlace = '';
+  place.textContent = formatSatchelPlace({ route: window.location?.pathname || '/' });
+
   summary.className = 'spw-state-inspector__summary';
-  summary.textContent = 'This page as Spw, then the temporary state it rests on. Changes are announced and visible as data-spw-* attributes. Drag or snap the satchel to a clear rail when it competes with reading.';
+  summary.textContent = 'This section as Spw, then temporary view settings.';
 
   actions.className = 'spw-state-inspector__actions';
   TOGGLES.forEach((config) => actions.append(createToggleButton(config)));
@@ -787,11 +795,28 @@ function createInspector() {
   copySpw.type = 'button';
   copySpw.className = 'spw-chip';
   copySpw.dataset.spwStateInspectorCopy = 'page-spw';
-  copySpw.textContent = 'copy page Spw';
+  copySpw.textContent = 'copy Spw';
+
+  gatherSpw.type = 'button';
+  gatherSpw.className = 'spw-chip';
+  gatherSpw.dataset.spwStateInspectorGather = 'true';
+  gatherSpw.dataset.spwOperator = 'potential';
+  gatherSpw.textContent = '~ gather';
+  gatherSpw.title = 'Add this room expression to the cauldron';
+  gatherSpw.hidden = true;
+
+  openCauldronBtn.type = 'button';
+  openCauldronBtn.className = 'spw-chip';
+  openCauldronBtn.dataset.spwStateInspectorCauldron = 'true';
+  openCauldronBtn.dataset.spwOperator = 'integration';
+  openCauldronBtn.setAttribute('aria-haspopup', 'dialog');
+  openCauldronBtn.setAttribute('aria-controls', 'spw-cauldron-dialog');
+  openCauldronBtn.textContent = '^ cauldron';
+  openCauldronBtn.title = 'Open the cauldron register';
 
   // First offer: the page's own Spw. A visitor rarely arrives holding a line,
   // so the satchel hands over the one nearest the middle of the screen, ready
-  // to copy, pivot or take apart on spw.quest (floating-chrome-stack FIX.md),
+  // to gather, open in the cauldron, copy, pivot or take apart on spw.quest,
   // or lay out on factshift.center's canvas; the addresses are ecosystem-links.js's.
   spwRow.className = 'spw-state-inspector__spw';
   spwRow.setAttribute('aria-label', "This page's Spw");
@@ -806,7 +831,7 @@ function createInspector() {
     link.rel = 'noopener';
     link.hidden = true;
   }
-  spwRow.append(spwLine, copySpw, pivotLink, buildLink, canvasLink);
+  spwRow.append(spwLine, gatherSpw, openCauldronBtn, copySpw, pivotLink, buildLink, canvasLink);
 
   close.type = 'button';
   close.className = 'spw-chip';
@@ -854,7 +879,7 @@ function createInspector() {
   shareNote.textContent = 'Expand to build a link. Offer to cauldron joins spells/collectibles.';
   shareHost.append(shareKicker, shareNote);
 
-  panel.append(title, summary, spwRow, actions, shareHost, positionActions, copy, close, status);
+  panel.append(title, place, summary, spwRow, actions, shareHost, positionActions, copy, close, status);
   satchelEl.append(launch, panel);
   return satchelEl;
 }
@@ -939,14 +964,41 @@ async function copySnapshot(root) {
   }
 }
 
-/** The expression nearest the middle of the screen, or the first one the page carries. */
+/** Concise location-subjective readout for the satchel header. */
+export function formatSatchelPlace({ route = '/', section = '', lens = '', heldCount = 0 } = {}) {
+  const parts = [];
+  const cleanSection = String(section || '').trim();
+  const cleanRoute = String(route || '/').trim() || '/';
+  if (cleanSection) parts.push(`#${cleanSection}`);
+  parts.push(cleanRoute);
+  const cleanLens = String(lens || '').trim();
+  if (cleanLens && cleanLens !== 'all') parts.push(`${cleanLens} lens`);
+  const count = Number(heldCount) || 0;
+  parts.push(count > 0 ? `${count} held` : 'cauldron empty');
+  return parts.join(' · ');
+}
+
+/**
+ * The expression at the middle of the screen, else the current section's first,
+ * else the page's. The probe looks through the stack, because the open satchel
+ * covers the point it asks about.
+ */
 function readPageLine() {
   const main = document.querySelector('main') || document.body;
-  const probe = document.elementFromPoint?.(innerWidth / 2, innerHeight / 2);
-  const near = probe instanceof Element ? probe.closest('[data-spw-semantic-expression]') : null;
-  const host = near && main.contains(near) ? near : main.querySelector('[data-spw-semantic-expression]');
+  // nav[…] is link-copy.js naming where a link goes, not a line the section holds.
+  const lined = '[data-spw-semantic-expression]:not([data-spw-semantic-expression^="nav["])';
+  const under = document.elementsFromPoint?.(innerWidth / 2, innerHeight / 2).find((node) => main.contains(node));
+  const near = under?.closest(lined);
+  const section = document.getElementById(document.documentElement.dataset.spwPageSectionCurrent || '');
+  const host = (near && main.contains(near) ? near : null)
+    || (section?.matches(lined) ? section : section?.querySelector(lined))
+    || main.querySelector(lined);
   // The host's id names the line where a door has room for a name (ecosystem-links.js).
-  return { line: String(host?.getAttribute('data-spw-semantic-expression') || '').trim(), name: host?.id || '' };
+  return {
+    line: String(host?.getAttribute('data-spw-semantic-expression') || '').trim(),
+    name: host?.id || '',
+    host: host instanceof HTMLElement ? host : null,
+  };
 }
 
 function syncPageLine(root) {
@@ -956,6 +1008,27 @@ function syncPageLine(root) {
     if (code.textContent !== line) code.textContent = line;
     code.hidden = !line;
   }
+  const gatherButton = root.querySelector('[data-spw-state-inspector-gather]');
+  if (gatherButton instanceof HTMLButtonElement) {
+    gatherButton.hidden = !line;
+  }
+  const heldCount = readHeldCount();
+  const cauldronButton = root.querySelector('[data-spw-state-inspector-cauldron]');
+  if (cauldronButton instanceof HTMLButtonElement) {
+    cauldronButton.textContent = heldCount > 0 ? `* cauldron (${heldCount})` : '^ cauldron';
+  }
+  const placeNode = root.querySelector('[data-spw-state-inspector-place]');
+  if (placeNode instanceof HTMLElement) {
+    const htmlData = document.documentElement?.dataset || {};
+    const section = htmlData.spwPageSectionCurrent || document.querySelector('.spw-section-handle-shell')?.dataset?.spwHandleCurrent || '';
+    const lens = htmlData.spwActiveLensMode || '';
+    placeNode.textContent = formatSatchelPlace({
+      route: window.location?.pathname || '/',
+      section,
+      lens,
+      heldCount,
+    });
+  }
   const doors = new Map(ecosystemLinks(line, { jobs: ['pivot', 'build', 'canvas'], name }).map((door) => [door.job, door.href]));
   for (const link of root.querySelectorAll('[data-spw-state-inspector-quest]')) {
     if (!(link instanceof HTMLAnchorElement)) continue;
@@ -963,6 +1036,54 @@ function syncPageLine(root) {
     const href = job === 'build' && doors.has('pivot') ? '' : (doors.get(job) || '');
     if (href && link.href !== href) link.href = href;
     link.hidden = !href;
+  }
+}
+
+async function gatherLineToCauldron(root) {
+  const { line, host } = readPageLine();
+  if (!line) {
+    updateStatus(root, 'No Spw expression found in this room.');
+    return;
+  }
+  try {
+    await window.__SPW_SITE__?.mountModule?.('cauldron');
+  } catch {
+    // Allow direct dispatch if cauldron already mounted.
+  }
+  const section = host?.closest?.('section[id], article[id]') || document.querySelector('main section[id]');
+  const heading = section?.querySelector?.('h1, h2, h3')?.textContent?.trim() || '';
+  const originLabel = heading || document.body?.dataset?.spwSurface || window.location?.pathname || 'page';
+  // The cauldron listens on the bus (composition.js#onCapture), not the document.
+  bus.emit('spell:capture', {
+    expression: line,
+    label: line,
+    element: host,
+    origin: document.body?.dataset?.spwSurface || window.location?.pathname || 'page',
+    originLabel,
+  });
+  syncPageLine(root);
+  updateStatus(root, readHeldCount() > 0 ? `Gathered ${line}.` : 'The cauldron is not ready yet, so nothing was gathered.');
+}
+
+async function openCauldronFromSatchel(root) {
+  setOpen(root, false);
+  // Closing the cauldron hands focus back, so name an opener that is on screen:
+  // on a phone the launch button gives its place to the rail's $.
+  const trigger = [
+    root.querySelector('.spw-state-inspector__launch'),
+    document.querySelector('[data-spw-handle-target="satchel"]'),
+  ].find((node) => node?.getClientRects().length);
+  try {
+    await window.__SPW_SITE__?.mountModule?.('cauldron');
+  } catch {
+    // Direct chrome import fallback.
+  }
+  try {
+    const mod = await import('/public/js/interface/cauldron/chrome.js');
+    mod.openCauldronDialog?.(trigger);
+  } catch {
+    const anchor = document.getElementById('memory-garden-cauldron');
+    anchor?.scrollIntoView?.({ block: 'center' });
   }
 }
 
@@ -1022,6 +1143,17 @@ function bindInspector(root) {
         return;
       }
       void copySnapshot(root);
+      return;
+    }
+
+    if (event.target.closest('[data-spw-state-inspector-gather]')) {
+      void gatherLineToCauldron(root);
+      return;
+    }
+
+    const cauldronTrigger = event.target.closest('[data-spw-state-inspector-cauldron]');
+    if (cauldronTrigger instanceof HTMLButtonElement) {
+      void openCauldronFromSatchel(root);
       return;
     }
 

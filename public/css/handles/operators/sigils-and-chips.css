@@ -4,7 +4,7 @@
    Reads as: frame sigils, operator chips, spec pills, component tags: the faces readers actually touch
    Was: handles/operators.css §4–5 (split 2026-07-03, rule order preserved verbatim)
    Genome — states sensed: aria-current, aria-pressed, data-site-setting-active, data-spw-annotation-match, data-spw-annotation-state, data-spw-collected, data-spw-color-mode, data-spw-debug-mode, data-spw-fixity-tier, data-spw-grounded, data-spw-load-posture, data-spw-load-timing, data-spw-meaning-mode, data-spw-op (position axis), data-spw-op-disposition (charge/discharge/reference/dereference), data-spw-operator, data-spw-sigil-position
-   Genome — custom properties defined: 21; intent hooks consumed: --operator-chip-bg-intent, --operator-chip-border-intent, --operator-chip-shadow-intent, --operator-chip-hover-bg-intent, --operator-chip-active-animation-intent, --operator-chip-active-bg-intent, --operator-chip-active-border-intent, --operator-chip-active-ink-intent, --operator-chip-active-lift-intent, --operator-chip-active-shadow-intent, --operator-chip-active-weight-intent
+   Genome — custom properties defined: 21; intent hooks consumed: --operator-chip-bg-intent, --operator-chip-ink-intent, --operator-chip-border-intent, --operator-chip-shadow-intent, --operator-chip-hover-bg-intent, --operator-chip-active-animation-intent, --operator-chip-active-bg-intent, --operator-chip-active-border-intent, --operator-chip-active-ink-intent, --operator-chip-active-lift-intent, --operator-chip-active-shadow-intent, --operator-chip-active-weight-intent
    Probe: toggle me wholesale in DevTools > Sources, or set
    html[data-spw-debug-layers="on"] to see layer owners breathe.
    ========================================================================== */
@@ -330,7 +330,7 @@
      See material-physics.spw#operators_on_material. */
   --operator-chip-bg: var(--operator-chip-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 92%, var(--active-op-color, var(--teal)) 8%));
   --operator-chip-border: var(--operator-chip-border-intent, color-mix(in oklab, var(--active-op-color, var(--teal)) 18%, transparent));
-  --operator-chip-ink: color-mix(in oklab, var(--active-op-color, var(--teal)) 76%, var(--ink, rgba(14, 18, 20, 0.92)));
+  --operator-chip-ink: var(--operator-chip-ink-intent, color-mix(in oklab, var(--active-op-color, var(--teal)) 76%, var(--ink, rgba(14, 18, 20, 0.92))));
   --operator-chip-shadow: var(--operator-chip-shadow-intent, none);
   --operator-chip-hover-bg: var(--operator-chip-hover-bg-intent, color-mix(in oklab, var(--surface-strong, #fff) 88%, var(--active-op-color, var(--teal)) 12%));
   --operator-chip-hover-border: var(--operator-chip-border);

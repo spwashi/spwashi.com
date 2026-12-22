@@ -245,6 +245,11 @@ export function readCauldronState(el) {
   return parsed;
 }
 
+/** How many fragments the cauldron holds, as the page root announces it. */
+export function readHeldCount(root = document.documentElement) {
+  return Number(readCauldronState(root).count) || 0;
+}
+
 /**
  * Merge parts into an element's existing bundle (unnamed axes survive).
  * @param {{ dataset?: DOMStringMap } | null | undefined} el

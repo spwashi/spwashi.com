@@ -78,6 +78,7 @@ import { applyAttentionCapturePins } from './capture-pins.js';
 import { PHASE_EVENT, readInteractionStory } from '/public/js/runtime/interaction/story.js';
 import { applyRailCrumb, crumbLabel, crumbPlace, isRailCrumb, mountCrumbExpression, readLensChoices, readRailCrumb, readRouteChoices, syncCrumbExpression, syncRailCrumbExpanded } from './rail-crumb.js';
 import { landOn } from '/public/js/kernel/landing.js';
+import { readHeldCount } from '/public/js/semantic/cauldron/contract.js';
 
 let lastSectionLogKey = '';
 let lastSectionIndex = 0;
@@ -199,6 +200,7 @@ function syncHandleContent(parts, info, activeIndex, sectionCount, storyOverlay 
     prevButton,
     nextButton,
     cauldronNode,
+    cauldronSigil,
     cauldronCount,
   } = parts;
 
@@ -224,12 +226,32 @@ function syncHandleContent(parts, info, activeIndex, sectionCount, storyOverlay 
     writeFlag(currentCadence, 'hidden', !info.cadence);
   }
   if (cauldronNode instanceof HTMLElement) {
-    const gathered = info.ingredientsCount > 0;
-    writeFlag(cauldronNode, 'hidden', !gathered);
-    if (gathered) {
-      writeTextContent(cauldronCount, String(info.ingredientsCount));
+    const heldCount = readHeldCount();
+    const roomCount = info.ingredientsCount || 0;
+    const show = heldCount > 0 || roomCount > 0;
+    writeFlag(cauldronNode, 'hidden', !show);
+    if (show) {
+      const showingHeld = heldCount > 0;
+      const sigil = showingHeld ? '*' : '~';
+      const count = showingHeld ? heldCount : roomCount;
+      const operator = showingHeld ? 'value' : 'potential';
+      const roomNote = roomCount > 0
+        ? `${roomCount} gatherable here${info.ingredientNames ? `: ${info.ingredientNames}` : ''}`
+        : '';
+      const title = showingHeld
+        ? `${heldCount} held in cauldron${roomNote ? ` · ${roomNote}` : ''} — open cauldron`
+        : `${roomNote} — open cauldron`;
+      const ariaLabel = showingHeld
+        ? `Open cauldron: ${heldCount} held${roomCount > 0 ? `, ${roomCount} in this room` : ''}`
+        : `Open cauldron: ${roomCount} gatherable in this room`;
+      writeTextContent(cauldronSigil, sigil);
+      writeTextContent(cauldronCount, String(count));
       writeAttributes(cauldronNode, {
-        title: `${info.ingredientsCount} gatherable concept(s): ${info.ingredientNames}`,
+        'data-spw-operator': operator,
+        // What is held stays on the collapsed rail; what is only nearby waits for the expanded one.
+        'data-spw-handle-advanced': showingHeld ? 'false' : 'true',
+        'aria-label': ariaLabel,
+        title,
       });
     }
   }
@@ -237,10 +259,13 @@ function syncHandleContent(parts, info, activeIndex, sectionCount, storyOverlay 
   // syncSectionHandleSwipeHint writes it right after this, once.
   writeTextContent(progressNode, `${activeIndex + 1}/${sectionCount}`);
   if (currentLink instanceof HTMLAnchorElement) {
+    const locationTitle = info.consequence
+      ? `${info.label} · ${info.consequence}`
+      : info.label;
     writeAttributes(currentLink, {
       href: `#${info.id}`,
       'aria-label': `Jump to ${info.label}`,
-      title: info.label,
+      title: locationTitle,
     });
   }
   // Breadcrumb form (?spw-rail=crumb, rail-crumb.js): the section's own sigil holds its heading.
@@ -529,7 +554,7 @@ function createHandleShell(origin, doc = document) {
   shell.dataset.spwHandleOrigin = origin;
   shell.innerHTML = `
     <button type="button" class="spw-section-handle-toggle" data-spw-handle-target="toggle" aria-expanded="false" aria-label="Expand page travel rail">
-      <span aria-hidden="true">rail</span>
+      <span aria-hidden="true">moves</span>
     </button>
     <button type="button" class="spw-section-handle-step" data-spw-handle-target="top" data-spw-handle-advanced="true" aria-label="Jump to top of page">
       <span aria-hidden="true">↑</span>
@@ -546,13 +571,13 @@ function createHandleShell(origin, doc = document) {
         <span class="spw-section-handle-current-label">section</span>
         <span class="spw-section-handle-current-form" aria-hidden="true" hidden></span>
         <span class="spw-section-handle-current-cadence" aria-hidden="true" hidden></span>
-        <span class="spw-section-handle-cauldron" aria-label="Section ingredients" hidden>
-          <span class="spw-section-handle-cauldron-sigil" aria-hidden="true">⌁</span>
-          <span class="spw-section-handle-cauldron-count">0</span>
-        </span>
         <span class="spw-section-handle-progress">1 / 1</span>
       </span>
     </a>
+    <button type="button" class="spw-section-handle-step spw-section-handle-cauldron" data-spw-handle-target="cauldron" aria-haspopup="dialog" aria-controls="spw-cauldron-dialog" aria-label="Open cauldron" hidden>
+      <span class="spw-section-handle-cauldron-sigil" aria-hidden="true">~</span>
+      <span class="spw-section-handle-cauldron-count">0</span>
+    </button>
     <button type="button" class="spw-section-handle-step" data-spw-handle-target="next" aria-label="Jump to next section">
       <span aria-hidden="true">›</span>
     </button>
@@ -607,6 +632,7 @@ function getSectionHandleRefs(handle, shell) {
     currentForm: shell.querySelector('.spw-section-handle-current-form'),
     currentCadence: shell.querySelector('.spw-section-handle-current-cadence'),
     cauldronNode: shell.querySelector('.spw-section-handle-cauldron'),
+    cauldronSigil: shell.querySelector('.spw-section-handle-cauldron-sigil'),
     cauldronCount: shell.querySelector('.spw-section-handle-cauldron-count'),
     progressNode: shell.querySelector('.spw-section-handle-progress'),
     toggleButton: shell.querySelector('[data-spw-handle-target="toggle"]'),
@@ -647,7 +673,7 @@ function syncSectionHandleShellState(shell, toggleButton, compact) {
     'aria-label': compact ? 'Expand page travel rail' : 'Collapse page travel rail',
     title: compact ? 'Open page travel rail' : 'Compact page travel rail',
   });
-  writeTextContent(toggleButton, compact ? 'rail' : 'trim');
+  writeTextContent(toggleButton, compact ? 'moves' : 'less');
   syncRailCrumbExpanded(shell, compact);
 }
 
@@ -694,6 +720,23 @@ function regionKinRecords(sections) {
   });
 }
 
+/**
+ * A nearby-section button names where it goes. The glyph is the button's own
+ * compact label, so the breadcrumb rail can write a different one.
+ */
+export function formatKinChipLabel(glyph, targetLabel = '', maxLen = 16) {
+  const cleaned = String(targetLabel || '')
+    .trim()
+    .replace(/^[#>~&?!@^$%*.\s]+/, '')
+    .replace(/\s+/g, ' ');
+  if (!cleaned) return glyph;
+  if (cleaned.length <= maxLen) return `${glyph} ${cleaned}`;
+  const slice = cleaned.slice(0, maxLen);
+  const boundary = slice.lastIndexOf(' ');
+  const shortened = boundary >= Math.floor(maxLen * 0.55) ? slice.slice(0, boundary) : slice.trimEnd();
+  return `${glyph} ${shortened}…`;
+}
+
 function syncRegionKinTravel(refs, sections, activeIndex) {
   const records = regionKinRecords(sections);
   const active = records[activeIndex];
@@ -712,12 +755,19 @@ function syncRegionKinTravel(refs, sections, activeIndex) {
       'data-spw-region-target': id || '',
       'data-spw-region-relation': relation,
     });
+    const balancedLabel = button.querySelector('.spw-region-kin-label[data-spw-kin-rung="balanced"]');
+    const glyph = button.querySelector('.spw-region-kin-label[data-spw-kin-rung="compact"]')?.textContent || '~';
     if (enabled) {
       const target = sections.find((section, index) => (
         (section.id || ensureSectionId(section, index)) === id
       ));
       const label = target ? getSectionLabel(target) : relation;
-      writeAttributes(button, { 'aria-label': `Jump to ${relation} region: ${label}` });
+      const aria = `Jump to ${relation} region: ${label}`;
+      writeAttributes(button, { 'aria-label': aria, title: aria });
+      writeTextContent(balancedLabel, formatKinChipLabel(glyph, label));
+    } else {
+      writeTextContent(balancedLabel, `${glyph}${relation}`);
+      button.removeAttribute('title');
     }
   });
   writeAttributes(refs.shell, {
@@ -1021,6 +1071,22 @@ function syncSatchelSummonFlag(summon, visible) {
   else if (!want && html.dataset.spwSatchelSummon) delete html.dataset.spwSatchelSummon;
 }
 
+async function summonCauldron(trigger) {
+  const site = globalThis.__SPW_SITE__;
+  try {
+    await site?.mountModule?.('cauldron');
+  } catch {
+    // Fall back to direct chrome import if module registry is unavailable.
+  }
+  try {
+    const mod = await import('/public/js/interface/cauldron/chrome.js');
+    mod.openCauldronDialog?.(trigger);
+  } catch {
+    const anchor = document.getElementById('memory-garden-cauldron');
+    if (anchor instanceof HTMLElement) landOn(anchor, { block: 'center' });
+  }
+}
+
 async function summonSatchel(source) {
   const site = globalThis.__SPW_SITE__;
   if (!document.querySelector('[data-spw-state-inspector-root]')) {
@@ -1063,6 +1129,7 @@ function measureSectionHandleState(sections, state) {
     railLayer === 'activation' ? lastActivation : '',
     railLayer === 'component' ? (readingLead()?.textContent || '').slice(0, 24) : '',
     root.spwBottomLaneHandle || '',
+    root.spwCauldronState || '',
     root.spwActiveRegionSimilar || root.spwRegionSimilar || '',
     root.spwActiveRegionContrast || root.spwRegionContrast || '',
     root.spwActiveRegionResonate || root.spwRegionResonate || '',
@@ -1112,6 +1179,7 @@ function updateSectionHandleState({
       prevButton: refs.prevButton,
       nextButton: refs.nextButton,
       cauldronNode: refs.cauldronNode,
+      cauldronSigil: refs.cauldronSigil,
       cauldronCount: refs.cauldronCount,
     },
     info,
@@ -1308,6 +1376,9 @@ function createSectionHandleController({
     if (!(button instanceof HTMLButtonElement)) return;
     const target = button.dataset.spwHandleTarget || '';
     switch (target) {
+      case 'cauldron':
+        void summonCauldron(button);
+        return;
       case 'satchel':
         void summonSatchel('rail');
         return;
@@ -1661,7 +1732,7 @@ function createSectionHandleController({
   const contextObserver = new MutationObserver(onWrapContext);
   contextObserver.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-spw-interaction-context'],
+    attributeFilter: ['data-spw-interaction-context', 'data-spw-cauldron-state'],
   });
 
   const STORY_SOURCES = new Set([

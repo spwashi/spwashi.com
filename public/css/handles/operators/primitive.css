@@ -35,7 +35,7 @@
   .spw-guide-chip,
   .persona-chip,
   [data-spw-handle="true"],
-  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a)
+  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .spw-section-handle-shell button)
 ) {
   --handle-arrival-lift: 0px;
   --handle-arrival-opacity: 1;
@@ -163,11 +163,12 @@
 }
 
 /* Inline handles should read like annotated language before they read as pills. */
-/* The :not() list keeps full controls from flattening into prose tokens. */
+/* The :not() list keeps full controls from flattening into prose tokens. A rail
+   button names its operator too, and without its exception it shrank to 19px. */
 :where(
   .syntax-token,
   .spw-delimiter,
-  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a)
+  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .spw-section-handle-shell button)
 ):not(.spw-chip):not(.frame-sigil):not(.spec-pill):not(.spw-component-tag):not(.spw-guide-chip):not(:where(.header-brand > a)) {
   min-height: auto;
   padding-inline: var(--handle-pad-inline-inline);

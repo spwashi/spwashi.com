@@ -5,11 +5,138 @@ import { applyCauldronState, computeCauldronPhase } from '/public/js/semantic/ca
 import { getCauldron } from '/public/js/semantic/cauldron/storage.js';
 import { composeLiveExpression } from '/public/js/interface/cauldron/live-expression.js';
 import { landOn } from '/public/js/kernel/landing.js';
+import { bus } from '/public/js/kernel/bus.js';
 
 const CHIP_SELECTOR = '.spw-cauldron-chip';
 const PANEL_QUERY = '.site-footer__cauldron, [data-spw-cauldron]';
+const GATHERABLE_SELECTOR = '[data-spw-living-term], [data-spw-concept], [data-spw-semantic-expression]';
+const HERE_MAX = 4;
 let cauldronDialog = null;
 let restorePanel = null;
+// The section the dialog was opened over; once the modal is up, the page can't be probed.
+let openedFrom = null;
+
+/** The dialog's header line: where it was opened, and what is already held. */
+export function describeCauldronPlace({ route = '/', room = '', lens = '', held = 0, fromHere = 0 } = {}) {
+  const parts = [];
+  const cleanRoom = String(room || '').trim().replace(/\s+/g, ' ').replace(/[.:,;]+$/, '');
+  parts.push(cleanRoom ? `In ${cleanRoom}` : `On ${route}`);
+  const cleanLens = String(lens || '').trim();
+  if (cleanLens && cleanLens !== 'all') parts.push(`${cleanLens} lens`);
+  const count = Number(held) || 0;
+  if (count === 0) {
+    parts.push('nothing held yet');
+  } else {
+    const here = Math.min(Number(fromHere) || 0, count);
+    parts.push(here ? `${count} held, ${here === count ? 'all' : here} from this page` : `${count} held`);
+  }
+  return parts.join(' · ');
+}
+
+/**
+ * Up to `max` gatherable expressions from one room, the room's own line first.
+ * Skips floating chrome, repeats, and a bare head of a line already taken
+ * (`#>home_frame` beside `#>home_frame{…}`). The element travels with each entry
+ * so what is gathered links back to its place on the page.
+ */
+export function harvestRoomGatherables(room, max = HERE_MAX) {
+  if (!room || typeof room.querySelectorAll !== 'function') return [];
+  const seen = new Set();
+  const out = [];
+  const take = (el, preferExpression = false) => {
+    if (out.length >= max || !el) return;
+    if (el.closest?.('[data-spw-floating-chrome="true"]')) return;
+    const text = String(el.textContent || '').trim().replace(/\s+/g, ' ');
+    const line = el.getAttribute?.('data-spw-semantic-expression') || '';
+    const expression = String(
+      // link-copy.js stamps nav[…]{…} on every plain link: that says where a link
+      // goes, not what the section holds, so its own words stand in.
+      (line.startsWith('nav[') ? '' : line)
+      || el.getAttribute?.('data-spw-concept')
+      || text,
+    ).trim();
+    if (!expression || seen.has(expression) || expression.length > 96) return;
+    if (out.some((entry) => /^[{[(<]/.test(entry.expression.slice(expression.length)) && entry.expression.startsWith(expression))) return;
+    seen.add(expression);
+    const concept = el.getAttribute?.('data-spw-concept') || '';
+    const shortText = text.length <= 28 ? text : '';
+    out.push({ expression, label: preferExpression ? expression : (concept || shortText || expression), element: el });
+  };
+  if (room.hasAttribute?.('data-spw-semantic-expression')) take(room, true);
+  room.querySelectorAll(GATHERABLE_SELECTOR).forEach((el) => take(el));
+  return out;
+}
+
+function readActiveRoom() {
+  const id = document.documentElement?.dataset?.spwPageSectionCurrent || '';
+  const byId = id ? document.getElementById(id) : null;
+  if (byId) return byId;
+  const probe = document.elementFromPoint?.(innerWidth / 2, innerHeight / 2);
+  const near = probe?.closest?.('main section, main article');
+  return near || document.querySelector('main section, main article');
+}
+
+function roomLabel(room) {
+  return String(room?.querySelector?.('h1, h2, h3')?.textContent || room?.getAttribute?.('aria-label') || '')
+    .trim().replace(/\s+/g, ' ').slice(0, 48);
+}
+
+function syncCauldronHere(dialog, room) {
+  if (!dialog) return;
+  const ingredients = getCauldron();
+  const route = globalThis.location?.pathname || '/';
+  const purpose = dialog.querySelector('#spw-cauldron-purpose');
+  if (purpose) {
+    const fromHere = ingredients.filter((ing) => (ing?.provenance?.route || '') === route).length;
+    purpose.textContent = describeCauldronPlace({
+      route,
+      room: roomLabel(room),
+      lens: document.documentElement?.dataset?.spwActiveLensMode || '',
+      held: ingredients.length,
+      fromHere,
+    });
+  }
+  const shelf = dialog.querySelector('.spw-cauldron-dialog__here');
+  const chips = shelf?.querySelector('.spw-cauldron-dialog__here-chips');
+  if (!shelf || !chips) return;
+  const held = new Set(ingredients.map((ing) => ing.expression));
+  const gatherables = harvestRoomGatherables(room);
+  shelf.hidden = gatherables.length === 0;
+  chips.replaceChildren(...gatherables.map(({ expression, label }) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'spw-chip spw-cauldron-dialog__here-chip';
+    button.dataset.cauldronGather = expression;
+    button.dataset.spwOperator = 'potential';
+    button.title = expression;
+    const isHeld = held.has(expression);
+    button.setAttribute('aria-pressed', isHeld ? 'true' : 'false');
+    button.disabled = isHeld;
+    button.textContent = `${isHeld ? '*' : '~'} ${label}`;
+    return button;
+  }));
+}
+
+function gatherFromHere(button, dialog) {
+  const expression = button.dataset.cauldronGather || '';
+  if (!expression) return;
+  const room = openedFrom;
+  const entry = harvestRoomGatherables(room).find((item) => item.expression === expression);
+  // Link to the piece itself, or to its section when it has no address.
+  const place = entry?.element?.id || room?.id || '';
+  bus.emit('spell:capture', {
+    expression,
+    label: entry?.label || expression,
+    element: entry?.element || null,
+    deepLink: `${globalThis.location?.pathname || '/'}${place ? `#${place}` : ''}`,
+    origin: document.body?.dataset?.spwSurface || globalThis.location?.pathname || 'page',
+    originLabel: roomLabel(room) || globalThis.location?.pathname || 'page',
+  });
+  syncCauldronHere(dialog, room);
+  // The shelf is rebuilt, so hand focus to the next thing to gather.
+  (dialog.querySelector('[data-cauldron-gather]:not(:disabled)') || dialog.querySelector('#spw-cauldron-title'))
+    ?.focus({ preventScroll: true });
+}
 
 function ensureCauldronDialog() {
   if (cauldronDialog) return cauldronDialog;
@@ -28,8 +155,16 @@ function ensureCauldronDialog() {
       <div><h2 id="spw-cauldron-title" tabindex="-1" autofocus>Cauldron</h2>
       <p id="spw-cauldron-purpose">Spw register · held in this browser</p></div>
       <button type="button" class="spw-cauldron-dialog__close" aria-label="Close cauldron">Close <span aria-hidden="true">×</span></button>
-    </header>`;
+    </header>
+    <section class="spw-cauldron-dialog__here" aria-labelledby="spw-cauldron-here-title" hidden>
+      <p class="spw-cauldron-dialog__here-title" id="spw-cauldron-here-title">Gather from here</p>
+      <div class="spw-cauldron-dialog__here-chips"></div>
+    </section>`;
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    const gather = event.target.closest?.('[data-cauldron-gather]');
+    if (gather instanceof HTMLElement && !gather.disabled) gatherFromHere(gather, dialog);
+  });
   let backdropPress = false;
   const outside = (event) => {
     const rect = dialog.getBoundingClientRect();
@@ -68,6 +203,8 @@ export function openCauldronDialog(trigger = document.activeElement) {
     return;
   }
   if (dialog.open) return;
+  // Read the room before the modal covers the page.
+  openedFrom = readActiveRoom();
   restorePanel?.();
   restorePanel = null;
   const placeholder = document.createComment('cauldron home');
@@ -88,6 +225,7 @@ export function openCauldronDialog(trigger = document.activeElement) {
   };
   host.dataset.spwCauldronPanel = 'open';
   dialog.append(host);
+  guardCall(syncCauldronHere, 'cauldron:here')(dialog, openedFrom);
   dialog.showModal();
   dialog.scrollTop = 0;
   safeSyncFloatingChip();

@@ -1087,6 +1087,47 @@ html[data-spw-cauldron-resonance-operators] .site-footer__cauldron[data-spw-caul
   cursor: pointer;
 }
 
+/* "Gather from here": lines from the section the dialog was opened over. */
+.spw-cauldron-dialog__here {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.85rem clamp(1rem, 3vw, 1.5rem);
+}
+
+.spw-cauldron-dialog__here[hidden] {
+  display: none;
+}
+
+.spw-cauldron-dialog__here-title {
+  margin: 0;
+  color: var(--material-ink-matte-soft, var(--ink-soft, inherit));
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.spw-cauldron-dialog__here-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.spw-cauldron-dialog__here-chip {
+  max-inline-size: 100%;
+  min-block-size: var(--touch-target-compact, 2.25rem);
+  line-height: 1.4;
+  text-align: start;
+}
+
+.spw-cauldron-dialog__here-chip[aria-pressed="true"] {
+  opacity: 1;
+  border-style: solid;
+  border-color: currentColor;
+  cursor: default;
+}
+
 .spw-cauldron-dialog .site-footer__cauldron {
   margin: 0;
   padding: clamp(1rem, 3vw, 1.5rem);
