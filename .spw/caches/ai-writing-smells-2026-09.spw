@@ -138,3 +138,14 @@ expression = smell[catalog]{word.sentence.paragraph}(decay)<style>
   sensor = `A later audit could list paragraphs with three or more links and no (turn) or [case] expression. Is that list worth a script, or is reading the two named slices enough?`
   effort_slop = `ToneBench can chart Slop Score against effort. The Grok 4.7 card already says the Elo climb is length and that voice and substance barely move. Does the slop column fall as effort rises for Grok 4.7 and for Claude Opus 5.5, or does the dial buy a longer script in the same voice?`
 }[reg=facet]
+
+^"ws-008_site_scan_2026_12"{
+  id = "ws-008"
+  operation = "audit"
+  measured = "2026-12-21 across 210 clean index.html routes (excluding 6 uncommitted routes); paired with Wikipedia:Signs of AI writing (em dash reclassified under historical indicators as newer tuned models suppress it, while negative parallelism and mechanical triads persist)."
+  negative_parallelism = `364 instances of rather than / not just / not only / instead of / more than a / ", not a" across the top 25 clean routes alone (topics/software/spw 31, play/rpg-wednesday 22, about/website 16, design 15, about/plans 18, recipes 14, design/components 12). Worst headline pattern: strawman contrast ("publishing surface, not only a portfolio", "threshold, not a posture", "conditions, not outcomes", "Composition, not paint").`
+  cross_page_fatigue = `Identical headings repeat across 4–20 clean routes ("where this connects" x19, "example" x19, "what it means" x16, "before and after" x16, "parallel and competing theories" x13, "neighbor routes" x12, "where to use these" x10, "same questions, other rooms" x8, "what to read next" x7, "return paths" x5, "what this page should help answer" x4). After 3–4 pages the reader hears the template before the topic.`
+  return_friction = `55 host-stand openers ("use this page/route/hub", "return here when", "this page holds/is/explains", "start here when", "come back when") treat every visit like day one and explain permission to visit instead of offering a concrete move, changed state, or sharp question for a returning reader.`
+  refinement_rule = `Say what the thing does, cut the strawman defense, vary section headings by domain noun, keep copy-unit IDs frozen, and preserve creator-first warmth (never sand voice into sterile minimalism).`
+  first_batch = `Updated /topics/slop/#tells to the 2026 structural layer (closing ws-004); refined headlines, comparison syntax, and host-stand openers on about/website, design/website, design/affordance, privacy, recipes/fermentation, topics/search, topics/site-design, and topics/software/text-editing.`
+}[reg=facet]
