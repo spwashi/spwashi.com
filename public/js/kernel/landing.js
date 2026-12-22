@@ -10,15 +10,18 @@
  * written as things arrive also keep the browser's own scroll anchoring from
  * holding the reader in place.
  *
- * landOn(target) glides to the target, as the page always has, and steers the
- * glide when the page grows under it; once the glide rests, it holds the
+ * landOn(target) glides to a target nearby and steers the glide when the page
+ * grows under it. A target more than LONG_JUMP_SCREENS away is reached at
+ * once, because a glide that far makes every frame between render as it
+ * passes (up to nine seconds); the sections passed over fold shut over the
+ * landed page instead (kernel/crossing.js). Once arrived, landOn holds the
  * target at its scroll margin (block 'start') or mid-viewport ('center')
  * through any growth after. Reduce motion, or a caller's 'instant', jumps at
- * once. The hold lets go when the reader takes over (a wheel, a touch, a key,
- * a press) or after ten seconds. A scrollbar drag fires none of these, and a
- * scroll event cannot tell it from growth the observer has not reported yet:
- * judging by scroll released shared links mid-arrival, so within those ten
- * seconds growth can still bring a dragging reader back once.
+ * once with no fold. The hold lets go when the reader takes over (a wheel, a
+ * touch, a key, a press) or after ten seconds. A scrollbar drag fires none of
+ * these, and a scroll event cannot tell it from growth the observer has not
+ * reported yet: judging by scroll released shared links mid-arrival, so
+ * within those ten seconds growth can still bring a dragging reader back once.
  *
  * A target inside a fixed or sticky layer or its own scrolling box (a menu, a
  * shelf, a deck), and any other block value, is left to the browser's
@@ -27,6 +30,7 @@
  * on arrival).
  */
 
+import { LONG_JUMP_SCREENS, foldCrossing, measureCrossing, takeDeparture } from './crossing.js';
 import { prefersReducedMotion } from './dom-contracts.js';
 
 export const LANDING_HOLD_MS = 10000;
@@ -104,6 +108,7 @@ function hold(target, view, { block = 'start', holdMs = LANDING_HOLD_MS, seatOnS
     released = true;
     observer.disconnect();
     view.clearTimeout(cap);
+    view.removeEventListener('scrollend', seat);
     quiet();
     for (const type of RELEASE_EVENTS) view.removeEventListener(type, release, true);
     if (active?.release === release) active = null;
@@ -118,7 +123,15 @@ function hold(target, view, { block = 'start', holdMs = LANDING_HOLD_MS, seatOnS
     rest = view.setTimeout(settle, GLIDE_REST_MS);
   }
   observer.observe(target.ownerDocument.documentElement);
-  active = { target, release };
+  // Asked for the same place again (the browser reports a link we already
+  // landed): seat now, and once more when its own small glide to the fragment
+  // ends. One scrollend only, so a later drag is never judged.
+  const reseat = () => {
+    if (gliding) return;
+    seat();
+    view.addEventListener('scrollend', seat, { passive: true, once: true });
+  };
+  active = { target, release, reseat };
   return release;
 }
 
@@ -142,25 +155,42 @@ export function releaseLanding() {
   active?.release();
 }
 
+/** Whether a jump to the target is one landOn makes at once, not a glide. */
+export function isFarJump(target, { block = 'start', from } = {}) {
+  const view = viewOf(target);
+  return Math.abs(view.scrollY + offsetOf(target, block, view) - (from ?? view.scrollY)) > view.innerHeight * LONG_JUMP_SCREENS;
+}
+
 /**
  * Scroll the page to a target and hold it there while the page grows.
  * @param {Element} target
  * @param {{ block?: 'start'|'center'|'nearest'|'end', behavior?: ScrollBehavior }} [options]
- *   behavior 'instant' or 'auto' never animates; otherwise the jump glides
- *   unless motion is reduced.
+ *   behavior 'instant' or 'auto' never animates; otherwise a near jump
+ *   glides and a far one folds, unless motion is reduced.
  * @returns {() => void} release
  */
 export function landOn(target, { block = 'start', behavior } = {}) {
   if (!target?.isConnected) return () => {};
-  if (active?.target === target) return active.release;
+  if (active?.target === target) {
+    active.reseat();
+    return active.release;
+  }
   active?.release();
   const view = viewOf(target);
-  const glide = behavior !== 'instant' && behavior !== 'auto' && !prefersReducedMotion(target.ownerDocument);
+  const doc = target.ownerDocument;
+  const moves = behavior !== 'instant' && behavior !== 'auto' && !prefersReducedMotion(doc);
   if (!HELD_BLOCKS.has(block) || !pageCarries(target, view)) {
-    target.scrollIntoView({ block, inline: 'nearest', behavior: glide ? 'smooth' : 'instant' });
+    target.scrollIntoView({ block, inline: 'nearest', behavior: moves ? 'smooth' : 'instant' });
     return () => {};
   }
-  view.scrollTo({ top: view.scrollY + offsetOf(target, block, view), behavior: glide ? 'smooth' : 'instant' });
+  const from = takeDeparture(view);
+  const to = view.scrollY + offsetOf(target, block, view);
+  const far = isFarJump(target, { block, from });
+  const glide = moves && !far;
+  // Weigh what lies between before moving: the read is one layout either way.
+  const crossing = moves && far ? measureCrossing(doc, { from, to }) : null;
+  view.scrollTo({ top: to, behavior: glide ? 'smooth' : 'instant' });
+  if (crossing) foldCrossing(crossing, doc);
   if (typeof view.ResizeObserver !== 'function') return () => {};
   return hold(target, view, { block, glide });
 }

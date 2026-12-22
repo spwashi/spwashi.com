@@ -2,8 +2,9 @@
  * Minimal core bindings mounted before feature and enhancement layers.
  */
 
+import { watchReading } from '../../kernel/crossing.js';
 import { FRAME_SELECTOR, writeDatasetValue } from '../../kernel/dom-contracts.js';
-import { holdLanding, landOn, releaseLanding } from '../../kernel/landing.js';
+import { holdLanding, isFarJump, landOn, releaseLanding } from '../../kernel/landing.js';
 import { readSustainedLens, writeSustainedLens } from '../../kernel/visit-intent.js';
 import { safeQuery, safeQueryAll } from '/public/js/kernel/browser-primitives.js';
 import {
@@ -34,6 +35,7 @@ export function initMinimalSiteCore(ctx) {
   cleanups.push(bindExplicitFrameActivation(ctx));
   cleanups.push(bindHashLandingState(ctx));
   cleanups.push(bindHashChangeRefresh(ctx));
+  cleanups.push(watchReading());
   cleanups.push(bindRegionPrimeObserver(ctx));
 
   return {
@@ -415,9 +417,9 @@ function bindHashLandingState(ctx) {
 // their own or ten seconds pass. A link to the bundle composer woke up
 // 4,000px short of it; a contents link to a long page's last frame, tens of
 // thousands.
-function readHashTarget() {
+function readHashTarget(hash = window.location.hash) {
   try {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const id = decodeURIComponent(hash.slice(1));
     return id ? document.getElementById(id) : null;
   } catch {
     return null;
@@ -438,8 +440,23 @@ function bindHashChangeRefresh(ctx) {
     activateHashTargetFrame(ctx);
   };
 
+  // A far jump lands at the press. The browser would start gliding first and
+  // render every frame it passed for half a second before hashchange arrives;
+  // the link still navigates, so the address, :target and focus stay its own.
+  const onClick = (event) => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target?.closest?.('a[href*="#"]');
+    if (!link?.hash || link.target === '_blank' || link.pathname !== window.location.pathname || link.search !== window.location.search) return;
+    const target = readHashTarget(link.hash);
+    if (target?.getClientRects().length && isFarJump(target)) landOn(target);
+  };
+
+  window.addEventListener('click', onClick);
   window.addEventListener('hashchange', handler);
-  return () => window.removeEventListener('hashchange', handler);
+  return () => {
+    window.removeEventListener('click', onClick);
+    window.removeEventListener('hashchange', handler);
+  };
 }
 
 function bindRegionPrimeObserver(ctx) {

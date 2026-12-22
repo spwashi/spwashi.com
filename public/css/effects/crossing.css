@@ -1,0 +1,55 @@
+/* ==========================================================================
+   effects/crossing.css
+   --------------------------------------------------------------------------
+   The sections a long jump passed over, standing as pleats of folded paper
+   for as long as they take to close (kernel/crossing.js sets each pleat's
+   height and fold). Paint over a page that has already landed: no press, no
+   layout, no announcement. The header stays above it.
+
+   Knobs, on .spw-crossing:
+   - --spw-crossing-paper / -shade: the lit and the turned face of the fold
+   - --spw-crossing-ink: the section names
+   Loaded after paint by watchReading() (kernel/deferred-styles.js).
+   ========================================================================== */
+
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+
+@layer effects {
+
+.spw-crossing {
+  --spw-crossing-paper: var(--bg, #f7f4ee);
+  --spw-crossing-shade: color-mix(in oklab, var(--ink, #161c1d) 9%, var(--spw-crossing-paper));
+  --spw-crossing-ink: var(--ink-soft, var(--ink, #161c1d));
+
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-header, 1000) - 1);
+  overflow: clip;
+  contain: strict;
+  pointer-events: none;
+}
+
+.spw-crossing-pleat {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin-block-end: -1px;
+  overflow: clip;
+  padding-inline: max(var(--page-gutter, 1rem), (100vw - var(--page-width, 72rem)) / 2);
+  background-color: var(--spw-crossing-paper);
+  color: var(--spw-crossing-ink);
+  font: 500 clamp(1.05rem, 0.9rem + 0.8vw, 1.6rem) / 1.2 var(--font-serif, Georgia, serif);
+  text-wrap: balance;
+  will-change: transform;
+}
+
+/* Alternate faces of the paper: one catches the light, the next turns from it. */
+.spw-crossing-pleat:nth-child(odd) {
+  background-image: linear-gradient(to bottom, var(--spw-crossing-paper), var(--spw-crossing-shade));
+}
+
+.spw-crossing-pleat:nth-child(even) {
+  background-image: linear-gradient(to bottom, var(--spw-crossing-shade), var(--spw-crossing-paper));
+}
+
+}

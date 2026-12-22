@@ -166,6 +166,11 @@ export function ensureModuleArrivalStyles() {
   return ensureDeferredStyles('spw-module-arrival-styles', '/public/css/ornament/module-arrival.css');
 }
 
+/** The pleats a long in-page jump folds shut, loaded by watchReading() in kernel/crossing.js. */
+export function ensureCrossingStyles() {
+  return ensureDeferredStyles('spw-crossing-styles', '/public/css/effects/crossing.css');
+}
+
 /** Frame focus, arrival, and relation cues, loaded when interactions bind. */
 export function ensureRelationalStateStyles() {
   return ensureDeferredStyles('spw-relational-state-styles', '/public/css/ornament/relational-state.css');

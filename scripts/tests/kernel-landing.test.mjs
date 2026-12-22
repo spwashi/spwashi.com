@@ -53,11 +53,26 @@ function world({ reduce = false, scrollend = false } = {}) {
 
 test.afterEach(() => releaseLanding());
 
-test('a jump glides to the scroll margin; growth mid-glide steers it, growth after re-seats it', () => {
+test('a far jump arrives at once and is held; only a near one glides', () => {
   const w = world();
   const last = w.at(20000);
   landOn(last);
-  assert.deepEqual(w.scrolls, [{ top: 19916, behavior: 'smooth' }], 'aimed at the scroll margin, gliding as the page always has');
+  assert.deepEqual(w.scrolls, [{ top: 19916, behavior: 'instant' }]);
+  w.grow();
+  last.pageTop = 26000;
+  w.grow();
+  assert.deepEqual(w.scrolls.at(-1), { top: 25916, behavior: 'instant' });
+  releaseLanding();
+  const near = world();
+  landOn(near.at(84 + 800 * 1.5));
+  assert.equal(near.scrolls.at(-1).behavior, 'smooth', 'a screen and a half away still glides');
+});
+
+test('a glide aims at the scroll margin; growth mid-glide steers it, growth after re-seats it', () => {
+  const w = world();
+  const last = w.at(1200);
+  landOn(last);
+  assert.deepEqual(w.scrolls, [{ top: 1116, behavior: 'smooth' }], 'aimed at the scroll margin, gliding as the page always has');
 
   w.grow();
   assert.equal(w.scrolls.length, 1, 'the first observation is the size the jump began from');
@@ -123,21 +138,21 @@ test('a scroll the hold did not make never lets go: the browser re-seating its f
 
 test('a glide that rests short of its seat, where scrollend is missing, is seated at once', () => {
   const w = world();
-  const target = w.at(20000);
+  const target = w.at(1200);
   landOn(target);
-  w.scrollTo(15000);
+  w.scrollTo(700);
   w.fire(GLIDE_REST_MS);
-  assert.deepEqual(w.scrolls.at(-1), { top: 19916, behavior: 'instant' });
+  assert.deepEqual(w.scrolls.at(-1), { top: 1116, behavior: 'instant' });
   assert.equal(w.listeners.get('scroll')?.size || 0, 0, 'the rest timer stops listening once the glide is over');
 });
 
 test('where scrollend exists, only scrollend rests a glide: a busy page that holds scroll events back keeps steering', () => {
   const w = world({ scrollend: true });
-  const target = w.at(20000);
+  const target = w.at(1200);
   landOn(target);
   assert.equal(w.timers.filter((timer) => timer.ms === GLIDE_REST_MS).length, 0, 'no rest timer to misfire');
   w.grow();
-  w.scrollTo(12000);
+  w.scrollTo(600);
   target.pageTop = 26000;
   w.grow();
   assert.deepEqual(w.scrolls.at(-1), { top: 25916, behavior: 'smooth' }, 'still gliding, still steered');
@@ -156,6 +171,12 @@ test('a new landing lets go of the last; the same target twice jumps once', () =
   landOn(first);
   landOn(first);
   assert.equal(w.scrolls.length, 1);
+  w.view.scrollY -= 73;
+  landOn(first);
+  assert.equal(w.view.scrollY, 19916, 'the browser drifted to its own seat for the fragment; the same landing takes it back');
+  w.view.scrollY -= 73;
+  w.emit('scrollend');
+  assert.equal(w.view.scrollY, 19916, 'and once more when that drift ends');
   landOn(w.at(40000));
   assert.equal(w.observers[0].connected, false, 'the first hold is released');
   assert.equal(w.scrolls.at(-1).top, 39916);
