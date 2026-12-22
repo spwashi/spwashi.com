@@ -34,6 +34,7 @@ import {
     getActiveActor,
     getPressureClock,
     makeId,
+    normalizeAsset,
     normalizeState,
     persistImportedAssetImages,
     previewText,
@@ -636,6 +637,63 @@ export const initRpgWednesday = () => {
         getState: () => state,
         save
     });
+
+    // One hold per table. !~ releases it, *~ writes it to the existing atlas.
+    const table = document.getElementById('material-table');
+    if (table) {
+        const openLinkedProp = () => {
+            const prop = document.getElementById(location.hash.slice(1));
+            if (prop?.matches('.rpg-prop') && table.contains(prop)) prop.open = true;
+        };
+        openLinkedProp();
+        window.addEventListener('hashchange', openLinkedProp);
+        const actions = table.querySelectorAll('.rpg-prop-actions');
+        const status = table.querySelector('output');
+        const onProp = (event) => {
+            const button = event.target.closest('.rpg-prop-actions button');
+            if (!button) return;
+            const prop = button.closest('details');
+            const title = prop.querySelector('strong').textContent;
+            const draft = prop.querySelector('input');
+            const answer = draft.value.trim();
+            const line = answer && 'Guest · ' + answer;
+            if (button.dataset.spwOperator === 'value') {
+                const existing = state.assets.find(asset => asset.id === prop.id);
+                const now = new Date().toISOString();
+                if (existing && (!line || existing.notes.split('\n').includes(line))) {
+                    status.textContent = `${title} is already in the atlas.`;
+                } else {
+                    if (existing) {
+                        existing.notes = [existing.notes, line].filter(Boolean).join('\n');
+                        existing.updatedAt = now;
+                    } else state.assets.push(normalizeAsset({
+                        id: prop.id, title, kind: 'scene', namespace: 'starlock', preset: 'wide',
+                        imageUrl: prop.querySelector('summary > img').getAttribute('src'),
+                        context: 'Fire Utility · table proposal · Midjourney · ' + prop.querySelector('p a').textContent,
+                        prompt: prop.querySelector('.rpg-prop-move').textContent,
+                        notes: [prop.querySelector('.rpg-prop-question').textContent,
+                            prop.querySelector('.rpg-prop-trace').textContent, line].filter(Boolean).join('\n'),
+                        collected: true, createdAt: now, updatedAt: now
+                    }));
+                    save('kept a Starlock scene');
+                    void assetAtlas.render();
+                    status.textContent = existing ? `Answer added to ${title}.` : `${title} added to the atlas.`;
+                }
+            } else {
+                status.textContent = `${title} released. Atlas unchanged.`;
+            }
+            draft.value = '';
+            prop.open = false;
+            prop.querySelector('summary').focus({ preventScroll: true });
+        };
+        actions.forEach(row => { row.hidden = false; });
+        table.addEventListener('click', onProp);
+        controllers.push({ destroy() {
+            window.removeEventListener('hashchange', openLinkedProp);
+            table.removeEventListener('click', onProp);
+            actions.forEach(row => { row.hidden = true; });
+        } });
+    }
 
     const renderInitiative = () => {
         initiativeList.replaceChildren();

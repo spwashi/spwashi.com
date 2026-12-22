@@ -1,0 +1,530 @@
+{
+  "chapterNumber": 3,
+  "title": "A Discount Genie on the Salt-Whale Roads",
+  "logline": "Where two old routes want to be one turn, Boof digs up a Discount Genie who can grant anything — except see what she wants.",
+  "hub": "Two old routes want to be one turn. Boof digs up a Discount Genie who can grant anything — except see what she wants.",
+  "epigraph": "Perfect version costs a miracle. Mediocre version costs one coincidence and a Thursday.",
+  "description": "Chapter 3 of Lore.Land: A Discount Genie on the Salt-Whale Roads. Boof carries the unspent wish onto the wind-cut flats, where two buried routes, old salt-whale roads, want to be one turn, and finds the Off-Season Genie folded in a half-buried bottle — retired, deadpan, and unable to read a want as small as hers.",
+  "mood": "paradox",
+  "period": "spring",
+  "pillars": [
+    "worldbuilding",
+    "wish-physics",
+    "intrigue"
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "label": "Old routes",
+      "href": "/topics/#memory"
+    },
+    {
+      "id": "reward",
+      "label": "Small wants",
+      "href": "/topics/#reward"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Wishes & ledgers",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "experience",
+      "label": "Karmic momentum",
+      "href": "/scriptorium/#experience-path"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 02 · Breath",
+      "href": "/book/chapter/02/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Boof · dog of the land",
+      "href": "/characters/boof.html",
+      "kicker": "Guide"
+    },
+    {
+      "label": "bone.land · the old roads office",
+      "href": "/?/bone.land/*the-old-roads-office",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 04 · Key",
+      "href": "/book/chapter/04/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "memory",
+      "label": "Old routes",
+      "href": "/topics/#memory",
+      "terms": [
+        "flats",
+        "sand",
+        "dunes",
+        "map",
+        "routes",
+        "signpost",
+        "turn",
+        "seam",
+        "crust",
+        "salt-whales",
+        "salt-whale",
+        "whale-roads",
+        "salt-rakers",
+        "signal stones",
+        "signal-skinks",
+        "signal-skink",
+        "drift-sand"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Wishes & ledgers",
+      "href": "/topics/#motif",
+      "terms": [
+        "wish",
+        "genie",
+        "bottle",
+        "ledger",
+        "instruments",
+        "hummed",
+        "egg",
+        "sling",
+        "want-needle",
+        "resolution glass",
+        "wish-scale",
+        "bottle-desk",
+        "baize"
+      ]
+    },
+    {
+      "id": "experience",
+      "label": "Karmic momentum",
+      "href": "/scriptorium/#experience-path",
+      "terms": [
+        "momentum",
+        "direction",
+        "coincidence",
+        "Thursday",
+        "paradox",
+        "correction",
+        "coincidences",
+        "Thursdays"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "?{signal_stones}@boof",
+        "air": "Two whale-roads almost meeting under the salt, and a ring of skinks pointing where to dig."
+      },
+      "data-mood": "paradox",
+      "data-motif": "egg",
+      "climate": {
+        "tempo": "dusk",
+        "tint": "gold",
+        "hook": "two-routes"
+      },
+      "scene": {
+        "vantage": "nose an inch off the ground where the flats begin, one print deep in the crust",
+        "light": "last level amber; every ridge of sand throws a long teal shadow; faint answering glow under the grains",
+        "scent": "hot dust cooling, dry salt pan, cold brine rising through the cracks, old weathered rope, distant rain that fell in another valley",
+        "edges": [
+          "the glowing routes fork and rejoin like a sentence being remembered",
+          "a wooden route-marker leans, its painted arrow long faded, its shadow pointing truer",
+          "dawnward, the routes run toward a horizon notch shaped like a gate",
+          "half-buried in the seam, something glassy catches the last light",
+          "finger-long pale skinks bask on a ring of black signal stones around the signpost's foot, every tail pointing down its shadow",
+          "salt flakes stand up and lie down on the crust as something vast moves slowly along one glowing road beneath"
+        ],
+        "hint": "desert flat at low amber sunset from ground level; faint gold route-lines glowing beneath the sand crust, forking toward a notched horizon; a leaning faded signpost; a glint of buried glass at the fork; long teal shadows, warm light skimming every ripple"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The grove fell away behind her into a vast, wind-scoured plain of dry salt and baked earth, rime-white where the crust was thin. Boof stood at the edge of the ",
+          "children": [
+            {
+              "type": "custom-paradox",
+              "content": "Fool's Paradox"
+            },
+            {
+              "type": "text",
+              "text": ". The crust forked and would not be two places at once. Under the rippled dunes, two older routes glowed like habits the land had never broken, both wanting the same next step—two directions of travel that had spent so many years almost meeting that they had worn a want of their own into the ground."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Then the ground spoke under her pads: one long, low note, and every salt flake on the crust stood up and lay down again like the hair along a dog's back. Along one route the glow brightened and moved, slow as a barge, toward the seam, and stopped a whisker short. Along the other, something answered. Boof put her nose to a crack and smelled brine, old and cold: a sea that had moved downstairs.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "The salt-rakers at the edge of the flats called the crust the roof and the glowing routes the salt-whales' roads; on the roof, you did not stamp. Two whales, two roads, one turn, and neither in a hurry to give way. The egg against her ribs hummed louder whenever she faced the seam, the way a wish leans toward other unfinished things."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof filed it where she filed everything, by nose, beside the ant-streets under the berry rows. The field had streets too small for any map, and the flats had roads too big for one, and both smelled of somebody patient going home. She was beginning to suspect the whole land was like that: kept by things too small or too slow to be asked, each one keeping something else."
+        },
+        {
+          "type": "paragraph",
+          "text": "A leaning wooden signpost stood half-swallowed by drift-sand. Its painted lettering had flaked off seasons ago, but its long evening shadow stretched across the flats like an unyielding black needle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Around its foot lay a ring of flat black signal stones, set out so long ago the reason had worn off with the paint. Signal-skinks basked on every one, finger-long and salt-pale, tails busy as a clerk's pen. They flicked — {{stone-code}} — and each stone answered with a faint tick of warmth. Nobody could read it. When Boof's shadow crossed the ring, every tail stopped mid-sentence and pointed down the signpost's shadow.",
+          "slots": {
+            "stone-code": {
+              "clock": "minute",
+              "variants": [
+                "short, short, long",
+                "long, short, short",
+                "short, long, short",
+                "short, short, short, long",
+                "long, short, long, short"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "At the tip of the shadow, right where the two routes wanted to become one turn, a curve of green glass broke the crust. Boof dug. The flats gave up a bottle, stoppered, sand-scoured, and warm in the way of a chair somebody has only just left."
+        }
+      ]
+    },
+    {
+      "type": "custom-paradox",
+      "room": {
+        "spw": "!(green_bottle)@genie",
+        "air": "Steam finds sleeves, and a closed practice unfolds a desk with one drawer marked Thursdays."
+      },
+      "scene": {
+        "vantage": "crouched on the crest of a wind-ribbed dune, looking down at a green bottle lying across two tracks of gold fire",
+        "light": "raking sunset light setting the dune crests ablaze; gold lines crossing under the dust",
+        "scent": "scorched sand, dry ozone, old brass polish, something faintly like tea",
+        "edges": [
+          "two gold tracks under the sand meet exactly beneath the half-buried bottle",
+          "wind blows dry sand across the seam without snuffing the glow",
+          "the bottle's stopper turns by itself, unhurried, like a man finishing a chapter first",
+          "a folding desk no bigger than a tea-tray stands on the salt beside the bottle, one gilt-labelled drawer shut tight"
+        ],
+        "hint": "ground-level angle of a scoured green glass bottle half-buried where two golden glowing tracks meet under fine wind-blown sand on a desert ridge at sunset"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "data-content_id": "paradox-intro",
+          "text": "The stopper turned. Steam rose, folded, found sleeves. Out came the Off-Season Genie, neat as a handkerchief and dressed like a clerk on his first day without a desk, smelling faintly of tea and brass polish. He looked from egg to dog to glowing sand."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Two routes. One turn. Used to settle these before breakfast.” He took a pinch of salt from one road and laid it across the other. “See? Both going that way already. All you have to do is get them there on the same day.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "One coincidence and a Thursday would have done it. He brushed his cuffs. “Whales will wait for anything. It’s the turn that won’t.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Of course, I’m closed.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof pushed the stopper towards him."
+        },
+        {
+          "type": "paragraph",
+          "text": "“I didn’t say put me back.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He had recognised the egg. Of all the business he had wound up and put away, here was the one piece still warm."
+        },
+        {
+          "type": "paragraph",
+          "text": "Closed or not, he reached into the bottle's neck and drew out the bottle-desk. It came folded, the way a heron comes out of reeds: a leg, a hinge, another leg, a baize top no bigger than a tea-tray, pigeonholes, a dry inkwell. Its one drawer was labelled Thursdays. He opened it a finger's width, glanced in, and shut it before Boof's nose could count."
+        },
+        {
+          "type": "paragraph",
+          "text": "What escaped smelled of rain on shop shutters and a fish supper eaten standing up. It was the most interesting thing he had shown her yet."
+        }
+      ]
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "*<dune_ridge>@the_fool",
+        "air": "Somebody walks backward down the dune, turning an old song over. His prints fill behind him."
+      },
+      "data-trope": "genie-in-the-bottle",
+      "data-mask": "off-season",
+      "scene": {
+        "vantage": "looking up the dune slope as the Fool walks backward down the ridge",
+        "light": "halo of blinding amber sunset behind the Fool's silhouette; shadows pooling teal",
+        "scent": "dust, sagebrush, peppermint, warm wool",
+        "edges": [
+          "the Fool leaves footprints that fill with sand the moment his heels lift",
+          "he spins an empty brass lamp on one finger like a coin",
+          "the horizon behind him is cut by distant tablelands"
+        ],
+        "hint": "a traveler walking backward down a sandy ridge against a huge amber sun, spinning a small brass lamp on one finger, casting a long shadow forward"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "You know the trope: rub the lamp, mind the fine print. HONK. The fine print was never the trap. The wholesale price was."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Fool trotted backward down the dune, spinning an empty brass lamp on one finger, salt crusting the hems of his patchwork. He had sampled the old song of genies, and he handed it back changed. It was never three wishes and a catch, he honked. It was a price list all along, and the grand wishes were the loss leaders. Footprints filled with sand the moment his heels lifted."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/03.png",
+        "alt": "A lamp-dark cracked egg on a dune beside a half-buried green bottle, two gold routes under the sand converging toward them.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The flats: two signals, one turn, one retired genie."
+    },
+    {
+      "type": "section",
+      "title": "The Seam in the Sand",
+      "room": {
+        "spw": "%{sand_seam}@genie",
+        "air": "Brass pans, a glass for wants bigger than a loaf, and a needle that cannot find hers."
+      },
+      "data-motif": "small-want",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The Genie set the desk square on the sand and laid his instruments out on its baize: the wish-scale, its brass pans balanced against coincidences instead of weights, each one stamped small; the resolution glass, long as a forearm, ground to show any want larger than a loaf; and the want-needle, quick to find a want. He had made emperors with these. Moved rivers. Unmade two emperors at cost."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof sat still. The wish-scale stayed level. He set his lightest coincidence in the far pan, a met-on-the-stair no bigger than a lentil, and it sank with a clink, as if the question of her weighed nothing.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Through the resolution glass she was a smudge with a field behind her, a crop in the field, a harvest in the crop. The glass, which could not see anything smaller than a loaf, saw everything around her and nothing of her. The want-needle circled, slowed, and tried again."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Below my resolution,” he said. “Emperors want loudly. Ants want small, but there are so many of them, all wanting the same warm inch, that it comes to a loud sound in the end. I did good business with ants. You appear to want—” He tapped the glass."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Something these don't show.” He cleaned the lens on his sleeve, although there was no dust on it. Boof waited with the patience she used beside a cupboard someone had forgotten opening. The needle caught {{needle-glint}}, pointed briefly toward the bottle, then swung away. The Genie moved the bottle behind him. Neither mentioned it.",
+          "slots": {
+            "needle-glint": {
+              "clock": "hour",
+              "variants": [
+                "a glint of evening",
+                "a coin of low sun",
+                "a red thread of sunset",
+                "a splinter of the last light",
+                "a wink of dusk"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Across the flats the wind brushed their footprints shallow, and the two old routes continued their long, unfinished turn. Far down the seam a whale groaned once, {{deep-groan}}. For all his instruments, he had no measure for the length of this particular silence.",
+          "slots": {
+            "deep-groan": {
+              "clock": "minute",
+              "variants": [
+                "the way a sleeper complains about the blankets",
+                "the way an old house complains about the frost",
+                "the way a cellar door complains about the damp",
+                "the way a barn beam complains about the snow",
+                "the way a moored boat complains about the tide"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof huffed and looked at the seam, where two old routes still leaned toward each other like tired dancers. Could he not simply grant the turn, seal the wish, mend the map? \"I'm not saying no,\" said the Genie."
+        },
+        {
+          "type": "paragraph",
+          "text": "\"I'm saying reality is already moving very quickly in another direction, and every correction has to come out of somewhere. Perfect version costs a miracle. Mediocre version costs one coincidence and a Thursday. Your version—\" and here his voice did something it had not done in years, which was lift \"—I can't price your version. I can't even read it.\" A want too small for the instruments of empire. He had liquidated his whole practice without ever once seeing one."
+        },
+        {
+          "type": "paragraph",
+          "text": "He had one thing left that was free, because he had never found a way to sell it. He gave it to her the way he used to give it to emperors at the door, after the bill: “Build where the land already leans. Never cut a road the land does not want.” The emperors had all gone off and cut roads anyway. Two of them he had later unmade, at cost. Boof looked at the seam."
+        }
+      ],
+      "climate": {
+        "tempo": "sunset",
+        "tint": "ember",
+        "hook": "seam-sand"
+      },
+      "scene": {
+        "vantage": "low on the dune, the egg set between two faint gold tracks, the Genie's instruments laid out on a cloth",
+        "light": "dusk teal, gold heat along buried routes",
+        "scent": "hot brass, velvet, cold dust, old paper of a closed ledger",
+        "edges": [
+          "two routes under sand converge on the egg and the bottle",
+          "a wish-scale with one lentil-sized coincidence in its sunk pan; a long glass that sees only loaves and larger; a brass needle spins, embarrassed",
+          "the egg hums warmest exactly at the meeting",
+          "no map marks the seam"
+        ],
+        "hint": "wind-cut sand flats at dusk, two older routes glowing under the sand, converging on a lamp-dark cracked egg beside a green bottle and a cloth of small brass instruments; teal shadow, one gold heat-source"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "&<one_turn>@boof",
+        "air": "Her weight in the seam, and two old roads settle into one turn. No miracle asked."
+      },
+      "data-motif": "small-want",
+      "scene": {
+        "vantage": "looking ahead from the crest of the final dune toward a stormy hill on the horizon, a folded figure walking at heel",
+        "light": "twilight falling; purple sky cut by lightning on a distant hilltop; egg glowing gold in the sling",
+        "scent": "approaching storm, wet ozone, damp earth carried on a rising gale",
+        "edges": [
+          "the sand flats end at the base of Council Hill",
+          "the two glowing tracks have merged into a single crisp trail of packed earth",
+          "the Genie carries his own bottle under one arm like an umbrella he doesn't trust the weather with"
+        ],
+        "hint": "a brave dog with a glowing egg sling and a neat, clerk-like genie walking together across the edge of desert dunes toward a dark, storm-lit hill with silhouetted banners"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof huffed and walked between the routes, paws in the seam, her weight enough to give their leaning somewhere to go. Under her pads the crust shivered; far down, two long notes found each other. Behind her the two lines settled into one turn. A long-held chord came home. No miracle was billed. The Genie watched the dust settle over work he would have charged a Thursday for."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the signal stones every skink flicked at once — long, long, long — and every stone ticked warm, as if a message had waited a century to be sent. The Genie folded the bottle-desk back into its bottle, drawer last, without looking at the drawer."
+        },
+        {
+          "type": "paragraph",
+          "text": "\"I'm coming with you,\" he said, tucking the bottle under one arm. \"Not to grant anything. Understand that. I am closed.\" But a want too small to read had just done, for free, what he would have billed a Thursday for, and a small want was the one wonder his price list had never carried."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ahead, where the desert gave way to saltbush and rising stone, Council Hill lifted its stormy silhouette against {{hill-sky}}, its storm grey-green, just as a moth had smudged it. The egg hummed against Boof's ribs, one word short of finished, and the three of them—dog, wish, and the only professional who had ever refused to guess it—walked toward the hill together.",
+          "slots": {
+            "hill-sky": {
+              "clock": "hour",
+              "variants": [
+                "the evening sky",
+                "a plum-dark sky",
+                "a sky going smoke-blue",
+                "the last green of the sky",
+                "a bruise-coloured sky"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "The Off-Season Genie is a retired Discount Genie who liquidated his practice: grandiose wishes turned out to be cheap magic, and small honest wishes the expensive kind. The egg is the last line in his closed ledger."
+      },
+      {
+        "description": "Wish-physics is karmic momentum: a wish doesn't create from nothing, it redirects momentum reality already has. Perfect version costs a miracle; mediocre version costs one coincidence and a Thursday."
+      },
+      {
+        "description": "The Genie can grant anything except see what Boof wants — her want sits below the resolution of instruments built for emperors. The low ambition fascinates him, and he joins the walk."
+      },
+      {
+        "description": "Two old routes wanting one turn settle for free under a traveler who asks nothing grander than a way through. The Genie recognizes his own trade performed by weather."
+      },
+      {
+        "description": "Salt-whales move under the flats; the flats are the roof of their road, and the glowing old routes are whale-roads. Salt-rakers do not stamp on the roof. Two whale-roads that wanted the same turn settled under Boof's weight into one long chord."
+      },
+      {
+        "description": "Signal-skinks bask on a ring of black signal stones around the old signpost and flick their tails in a code only the stones answer, each stone ticking warm in reply. When Boof's shadow crossed them, every tail pointed down the signpost's shadow to the buried bottle."
+      },
+      {
+        "description": "The Genie's instruments have names: the wish-scale, balanced against small stamped brass coincidences; the resolution glass, which shows only wants larger than a loaf; and the want-needle, which circles, slows, and tries again. Boof's want weighed less than his lightest coincidence, a met-on-the-stair."
+      },
+      {
+        "description": "The bottle-desk folds out of the Genie's bottle leg by leg: baize top, pigeonholes, a dry inkwell, and one drawer labelled Thursdays that he never lets anyone count. What escapes it smells of rain on shop shutters."
+      },
+      {
+        "description": "Build where the land already leans: the Off-Season Genie's oldest advice, the one thing his practice never charged for. A wish redirects what is already moving. The emperors who heard it cut roads anyway."
+      }
+    ]
+  },
+  "table": {
+    "place": "The salt flats past the last split tree: a wind-scoured plain of dry salt and baked earth, rime-white where the crust is thin, with two old gold roads glowing under it that fork and rejoin like a sentence being remembered. This is the roof of the salt-whales' road, and on the roof nobody stamps. In the middle, a signpost half-swallowed by drift-sand, its paint and its reason long gone, and round its foot a ring of flat black signal stones where salt-pale skinks bask and flick. At the far edge, saltbush, rising stone, and a hill under its own storm.",
+    "light": "A harsh amber that breaks out of the grove's shade like a door opening, then a long level dusk in which every ridge throws a teal shadow and the roads under the grains glow brighter. All session the signpost's shadow swings across the flats like a black needle, and the skinks point down it.",
+    "people": [
+      {
+        "name": "a salt-raker",
+        "want": "to rake the morning's crop without once stamping on the roof",
+        "voice": "Walks flat-footed, talks low, and calls the whales the neighbours downstairs."
+      },
+      {
+        "name": "the Off-Season Genie",
+        "want": "to stay closed, and to be asked for advice instead of wishes",
+        "voice": "Neat as a handkerchief. Qualifies, counts and prices everything, then gives away the one thing he cannot sell."
+      },
+      {
+        "name": "a sign-painter from the hill",
+        "want": "to repaint the signpost's arrow, if anyone can tell her which way it pointed",
+        "voice": "Brush behind one ear; asks everyone the way, and paints nothing until two of them agree."
+      }
+    ],
+    "hooks": [
+      "Lay a bottle on its side. The one inside wants a day off. The one outside needs two roads joined before a salt-whale turns in its sleep. Each time the bottle rolls, trade places. What can you offer that you would still agree to from inside?",
+      "Another seam. The salt-rakers know two more old roads, out past the signal stones, that have been almost meeting for longer than anyone has raked. No genie will take the job; the only one about is closed. Build where the land already leans: find the place where both roads want the same next step, and give their leaning somewhere to go.",
+      "Where the sign pointed. The sign-painter will not paint an arrow she cannot vouch for. The skinks point down the signpost's shadow, the stones answer in a code nobody reads, and every raker remembers the arrow differently. Find out where it pointed before the paint flaked — or decide, and live with it."
+    ],
+    "encounters": [
+      "The ground speaks under your boots, one long low note, and every salt flake on the crust stands up and lies down again like the hair along a dog's back.",
+      "Skinks flick short, short, long, and each stone ticks warm. Let a shadow cross the ring and every tail stops mid-sentence and points down the signpost's shadow.",
+      "A salt-raker lays her rake flat and lies down beside it with an ear to a crack. She asks you, very politely, to stand still until something has passed underneath.",
+      "Far down the seam a whale groans like a moored boat complaining about the tide, and the crust under the party goes warm through the soles.",
+      "The wind brushes your footprints shallow and brings the smell of rain that fell in another valley. Look back and the way you came is gone; only the glow under the grains says where the roads run.",
+      "At the tip of a long shadow, a glint: an empty brass lamp half in the drift, a price ticket still tied to its spout in a hand nobody knows."
+    ],
+    "finds": [
+      {
+        "wonder": "salt-whales",
+        "use": "Lie with an ear to a crack and the whales tell you where the roads run and which way something enormous is turning; walk the glow and you cross the flats safely. The catch: on the roof you do not stamp. A stamp stops the whale beneath you mid-turn, and a turn once stopped can take a century to start again."
+      },
+      {
+        "wonder": "signal-skinks",
+        "use": "Their tails point down the signpost's shadow toward wherever something is waiting to be found, and the stones answer. The catch: nobody can read the code, and the moment a shadow touches the ring the message stops mid-sentence. Someone always has to stand in the sun."
+      },
+      {
+        "wonder": "want-needle",
+        "use": "If the Genie lends it, ask it who in a crowd wants most and it swings to the loudest want. The catch: a small want sets it circling and trying again for ever, and it always points for a moment at its owner's own bottle before swinging away. He will move the bottle. Nobody mentions it."
+      }
+    ],
+    "bracework": {
+      "spw": "<salt ~ sea>",
+      "does": "A passage where the salt dreams it is the sea again. Step in at one end and you cross the thin crust buoyant as a swimmer, too light to stamp, and come out dry at the other.",
+      "costs": "Everything you carry comes out salt-stiff, bread included. And for an hour the whale beneath believes the sea has come back upstairs and rises to look; someone on the roof will have to tell it, gently, that it has not."
+    },
+    "question": "Two things in your character's life have been almost meeting for years. What are they — and whose weight, set down between them, would give their leaning somewhere to go?"
+  }
+}

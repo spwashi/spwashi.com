@@ -64,11 +64,23 @@ expression = %canopy(arrival) ^ %material{ transmission, specular, blur } ~> .su
     rest = `--spw-slice-lift: 0`
     lift = `--spw-slice-lift`
     owner = `public/css/effects/texture-slice.css`
-    authored = `data-spw-texture-slice: paper | linen | harlequin | wash | auto`
-    resolved = `data-spw-slice-family: paper | linen | harlequin | wash`
+    authored = `data-spw-texture-slice: paper | linen | harlequin | wash | resin | cicada | mycelium | honeycomb | auto`
+    resolved = `data-spw-slice-family: any authored family; auto resolves to the first four only`
     seed = `data-spw-image-key || data-spw-seed || id`
     ~#note: "crop, opacity, and saturate on one axis. charge and hold-to-visit raise the coefficient; they are not a third rest-state. Runtime must not overwrite the authored family."
     consumers = #[`hover fine-pointer`, `focus-within`, `data-spw-gesture charging|armed`, `data-spw-hold-state arming`, `data-spw-image-state primed|engaged`][reg=set]
+  }[reg=facet]
+  folio_mix: .{
+    owner = `public/js/media/visual-dj.js`
+    bench = `/topics/craft/#visual-dj`
+    order = `two scans, optional scene, cut, transmitted light, directional lamp`
+    force = `resin / broken seam / ember market / find the narrowest visible repair`
+    figure = `wing / round opening / lantern roof / isolate one identifying mark`
+    faction = `paper / interleaved strips / notice desk / test which order remains legible`
+    pattern = `wax / repeated cells / baize canopy / let a shadow fill the empty seat`
+    budget = `Load the selected scans on approach. Only the selected ground may load. A lamp change costs no new image. No ambient render loop.`
+    handoff = `A cue carries archive keys, cut, fade, lamp and ground. A local file can leave only in a user-exported print.`
+    topics = `folio-mix-wax and folio-mix-resin are 768 x 600 WebP prints at q78 from the linked cues.`
   }[reg=facet]
   pleat: .{
     owner = `public/css/effects/crossing.css`

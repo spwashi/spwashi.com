@@ -1,0 +1,563 @@
+{
+  "chapterNumber": 4,
+  "title": "The Largest Key Ever Cut",
+  "logline": "No law on the hill covers the egg — a wish is the largest key ever cut, and Mr. BaneWAP wants it filed, appraised, and auctioned to himself.",
+  "hub": "A wish is the largest key there is. A baneberry off Mr. BaneWAP's crust says what will go wrong, and it does; no key yet covers the egg.",
+  "epigraph": "A key may be filed smaller in the open. It may never be grown in the dark.",
+  "description": "Chapter 4 of Lore.Land: The Largest Key Ever Cut. Boof carries the unspent wish to the hilltop table, where a bitter pie in a banker's crust argues it should be filed and auctioned — and the mirror shows every delegate what wanting becomes when it hoards.",
+  "mood": "mirror",
+  "period": "spring",
+  "pillars": [
+    "worldbuilding",
+    "intrigue",
+    "code-craft"
+  ],
+  "topics": [
+    {
+      "id": "polarity",
+      "label": "Held polarity",
+      "href": "/topics/#polarity"
+    },
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "voice",
+      "label": "The Boonberry Fool",
+      "href": "/world/civic-magic.html#fool"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 03 · Salt-Whales",
+      "href": "/book/chapter/03/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Crosswind Council",
+      "href": "/world/civic-magic.html#council",
+      "kicker": "Office"
+    },
+    {
+      "label": "bane.land · the auction of small things",
+      "href": "/?/bane.land/*the-auction-of-small-things",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 05 · Note",
+      "href": "/book/chapter/05/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "polarity",
+      "label": "Held polarity",
+      "href": "/topics/#polarity",
+      "terms": [
+        "council",
+        "boon",
+        "bane",
+        "weather",
+        "squall",
+        "crosswind",
+        "table",
+        "hill",
+        "weathercocks",
+        "weathercock",
+        "crosswind loom",
+        "tablecloth",
+        "&[boon, bane]{table}",
+        "bracework"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "key",
+        "keys",
+        "file",
+        "filed",
+        "iron",
+        "brass",
+        "mirror",
+        "egg",
+        "key-file bench",
+        "honest jar",
+        "filings",
+        "vise"
+      ]
+    },
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise",
+      "terms": [
+        "wish",
+        "auction",
+        "ledger",
+        "finder"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "&(council_table)@boof",
+        "air": "Seven weathercocks disagreeing make the weather. A law cut in the pine keeps both sides at one table."
+      },
+      "data-mood": "mirror",
+      "data-motif": "key",
+      "climate": {
+        "tempo": "day",
+        "tint": "brass",
+        "hook": "largest-key"
+      },
+      "scene": {
+        "vantage": "under the council table on the windy hilltop, looking between muddy delegate boots and the Genie's neatly folded travel slippers",
+        "light": "split sky overhead — warm gold sunbreak dawnward, cold teal squall rushing from the far ridge; the table straddles the seam",
+        "scent": "rain about to break on one cheek, dry dust on the other, wet wool cloaks, warm shell — and under it, faintly, burnt sugar gone sour, resin, iron filings",
+        "edges": [
+          "two banners strain toward each other, whipped by opposing crosswinds",
+          "a rack of civic keys hangs at the table's center, every one of them filed visibly smaller",
+          "the egg sits in its feed-sack sling on the pine, warm and unranked",
+          "a wide bitter-smelling pie in a dark lattice crust has taken the bane-side chair",
+          "seven iron weathercocks on the ring posts, no two facing the same way",
+          "the crosswind loom at the slab's head, its shuttle flying without a weaver, the tablecloth hem changing colour at dog height",
+          "&[boon, bane]{table} cut into the slab's edge at nose height, worn smooth by thumbs"
+        ],
+        "hint": "hilltop council table seen from underneath, framed by delegates' boots; sky split between warm gold break and cold teal squall; a rack of filed-down keys, a coal-warm cracked egg, and a dark bitter pie seated like a banker at the far end"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Council Hill kept a great slab of split pine that refused to pick a side, and it was there, under crosswind weather, that Boof brought the egg to be argued over. She slipped beneath the trestle, chin on the timber, and found herself nose to frame with the ",
+          "children": [
+            {
+              "type": "custom-mirror",
+              "content": "Fool’s Mirror"
+            },
+            {
+              "type": "text",
+              "text": "—an upright pane of polished weather that returned not your face but the exact shape of your wanting."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The hill smelled of two weathers at once. Round the council ring stood seven posts, and on every post an iron weathercock, rust-red at the comb. They did not follow the wind. They turned toward whatever they favoured, and the wind followed them. The crosswind was only the weathercocks disagreeing, made weather."
+        },
+        {
+          "type": "paragraph",
+          "text": "Twice in living memory all seven had agreed, and the hill went so still that papers stayed where they were put. Nobody remembered the vote. Everybody remembered the papers."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the head of the slab the crosswind loom worked without a weaver: dawn-wind for the warp, squall for the weft, the shuttle flying between them on its own. It wove the council's tablecloth an inch an hour, honey-gold and squall-teal, and when the vote turned, the weave changed colour.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cut into the slab's edge, at nose height, was the hill's first law: &[boon, bane]{table}. The founders had chiselled it in bracework before the first argument, the way a joiner writes a joint before she saws, so it could be leaned on and checked while tempers were cool. Two sides in one frame, merged without whitening either. One table round the lot, like a room you agree to stay in.",
+          "lean": "bone"
+        },
+        {
+          "type": "bracework",
+          "spw": "&[boon, bane]{table}",
+          "gloss": "Two sides held in one frame, neither whitened, with a single table round the lot, like a room everyone has agreed to stay in.",
+          "maker": "the hill's founders, before the first argument"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each delegate thumbed the braces before sitting, to be sure nobody had filed them open in the night. Nobody ever had. Boof sniffed the cut: {{cut-smell}}. The ferry delegate thumbed it last, said “Two springs, one bed,” as if that were the whole of the law, and sat.",
+          "slots": {
+            "cut-smell": {
+              "clock": "hour",
+              "variants": [
+                "resin and old thumbs",
+                "resin and rain",
+                "pine-pitch and pocket-lint",
+                "resin and somebody's mutton breakfast",
+                "resin and a little wet wool"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Above her, the law of the hill was recited as it had been recited for generations: every permission in Boon.land is a key, iron or brass, and a key may be filed smaller in the open, before witnesses, with the shavings swept into the honest jar. A key may never be grown in secret. The jar had never once been emptied, which the hill considered the point."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Genie stood at the table's edge, hands folded, and added the one fact that mattered: a wish is the largest key ever cut. It opens the momentum of the world itself. That was when the bane-side chair creaked."
+        },
+        {
+          "type": "paragraph",
+          "text": "In rolled Mr. BaneWAP on a hired cart, a pie with a tight lattice crust over berries he’d kept too long. He offered nobody a slice."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Put the wish up for sale,” he said. “I know someone who would bear the expense.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Who?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“A man of great discretion.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Who?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He waited. He had hoped for a third question. “Me.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "As the cart tipped, a berry worked loose from his lattice, plum-black with a thorn on its stem, and rolled across the pine to the youngest clerk's elbow. Boof smelled it before she saw it: cold, violet, a cellar smell, and under that something being said. On the hill they say a baneberry tells you what will go wrong, and that it goes wrong because you were told. The clerk heard, or thought he heard, that the wind would have his cap. So he took it off to keep it safe, and set it on the slab beside his chalk.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nothing is argued on the hill until it has been written. Write it before you argue it, the founders said, and cut their own law first to show how. So while the pie was still being reasonable, the youngest clerk chalked his motion on the pine beside the law: [wish]{BaneWAP}. A window, with one man's room round it, where the law had a table. Nobody needed to raise a voice. Boof sniffed both. The law smelled of resin. The motion smelled of chalk, which comes off."
+        },
+        {
+          "type": "paragraph",
+          "text": "All round the ring the weathercocks swung: three to face the pie, three tails to him, the seventh spinning on its pin. The crosswind doubled, lifted the youngest clerk's cap off the slab where he had set it to keep it safe, and hung it in the gorse. Boof flattened her ears. She did not know how iron voted. She knew what it smelled like when it was cross.",
+          "lean": "bane"
+        }
+      ]
+    },
+    {
+      "type": "custom-mirror",
+      "room": {
+        "spw": "@[weather_pane]@the_mirror",
+        "air": "Not your face in the glass, but what your wanting is becoming."
+      },
+      "scene": {
+        "vantage": "gazing into the upright glass pane on the table at eye level",
+        "light": "the glass shimmers with trapped storm-clouds and sudden flashes of gold lightning",
+        "scent": "static electricity, cold glass, burnt sugar",
+        "edges": [
+          "the mirror frame is carved from two different woods that meet at a tongue-and-groove joint",
+          "in the reflection, BaneWAP's crust shows every hoarded berry pressed flat and sour",
+          "the egg reflected in the glass shows no price tag at all"
+        ],
+        "hint": "an ornate glass mirror on a stormy council table reflecting a dark bitter pie whose crust is stuffed with flattened berries, while a cracked warm egg beside it reflects clean and unpriced"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "data-content_id": "mirror-intro",
+          "text": "The Fool’s Mirror shimmered with the fury of the split sky. It whispered in a tone like wind through eaves: \"What you see is not what is, but what your wanting is becoming.\" The delegates looked, one by one. The boon-side saw their small wants, snug as filed keys."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mr. BaneWAP looked longest. There in the glass lay every berry he had hoarded, pressed airless under crust, gone from sweet to bitter."
+        },
+        {
+          "type": "paragraph",
+          "text": "He edged a little to the left. So did the pie in the glass."
+        },
+        {
+          "type": "paragraph",
+          "text": "He put a hand over the worst of it. From the other side a small hand came up to meet his."
+        },
+        {
+          "type": "paragraph",
+          "text": "The egg, reflected beside him, showed no bidder's number and no bounding box — a wish keeps its own law, and no appraisal on the hill could get purchase on its shell."
+        }
+      ]
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "!<tabletop>@the_fool",
+        "air": "A hot hand-pie set down with a bow. In Boon.land the vizier is baked goods."
+      },
+      "data-trope": "vizier-at-court",
+      "data-mask": "councilor",
+      "scene": {
+        "vantage": "looking up through the table planks as the Fool balances on the tabletop",
+        "light": "the Fool's silhouette backlit by a fork of lightning split between dawn-gold and squall-blue",
+        "scent": "singed wool, rain, clove, warm pastry",
+        "edges": [
+          "the Fool stands one-footed atop the auction ledger nobody signed",
+          "he holds up a small hand-pie, steam curling from its vents",
+          "the wind tears at his patchwork scarf without blowing him off balance"
+        ],
+        "hint": "a jester figure balanced on one foot on a stormy council table, offering a small steaming hand-pie toward a dark bitter banker-pie, grinning through wind and fluttering parchment"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "Every court gets a vizier. I sampled that trope, folks — and honked it back as pastry."
+        },
+        {
+          "type": "paragraph",
+          "text": "One-footed on the unsigned auction ledger, the Fool produced a small hot hand-pie from nowhere polite — clove and windfall apple — and set it before Mr. BaneWAP with a bow. The whisperer-at-the-throne, the schemer in the sleeve — an old trope, sampled a thousand times. He returned it changed, with interest: in Boon.land the vizier is baked goods, and you can smell exactly what he's been hoarding."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/04.png",
+        "alt": "A council table under storm-light: filed keys, a coal-dark cracked egg no key covers, and a bitter pie in a banker's crust arguing for an auction.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The Largest Key Ever Cut: keys narrow in the open; a wish is too large to file."
+    },
+    {
+      "type": "section",
+      "title": "No Key Covers the Egg",
+      "room": {
+        "spw": "?{key_rack}@boof",
+        "air": "Every civic key tried, and none fits. From under the table, the hem shows the vote first."
+      },
+      "data-motif": "egg",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof watched the argument cross the pine grain like weather. Boon and bane sat under one shared squall and bargained without declaring war; that was the table's whole genius. But when the clerks brought out the rack of civic keys — iron ones honestly narrowed, brass ones watched for secret growing — not one of them matched the egg."
+        },
+        {
+          "type": "paragraph",
+          "text": "The youngest clerk carried the largest key to the key-file bench anyway and set it in the vise. He drew the file once, from habit, before remembering that the bench only makes keys smaller. He swept the grey filings into the honest jar and hung the key back, a hair lighter and no nearer. Blowing the last filings off his thumb, he said the register ought to have a box for what you do not know. Nobody wrote that down.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Genie explained it the way he priced everything, flatly and without pity: a wish is not property, because it is not a thing; it is a redirection of momentum the world already has. You cannot auction a bend in the river. You can only stand where it bends."
+        },
+        {
+          "type": "paragraph",
+          "text": "From beneath the table, Boof could see the parts of the meeting the mirror missed: wet hems, hobnailed boots braced against the slope, {{under-table}}. Whenever a delegate struck the pine, dust shook loose beside her nose. They wanted the rain kept off their roofs and the paths kept open to their doors; some wanted more, but those wants were there beneath the grander words.",
+          "slots": {
+            "under-table": {
+              "clock": "minute",
+              "variants": [
+                "a clerk warming cramped fingers under one arm",
+                "a delegate's pasty going cold in a coat pocket",
+                "a toe working its way out of a darned stocking",
+                "a twist of toffee passed hand to hand along the bench",
+                "a knitting bag with its needles still going"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "And she could see the tablecloth's hem, which showed her the vote before anyone above: teal when the bane-side spoke well, gold for the boon-side, and a muddy wet-straw weave whenever somebody spoke only to be heard. There was a good deal of wet straw."
+        },
+        {
+          "type": "paragraph",
+          "text": "She shifted the egg away from a drip. Above her, someone asked who would be responsible for keeping it safe."
+        },
+        {
+          "type": "paragraph",
+          "text": "None of the keys fitted. The oldest clerk tried the last one, set it down, and wrote: the wish stays with its finder. Round the ring the weathercocks came slowly to rest, every one pointing at the gap between the banners, which on Council Hill is how a tie is recorded. The youngest clerk wiped the pie's motion off the pine with his sleeve. “Chalk is cheaper than oak,” said a joiner on the bench, though the slab was pine."
+        },
+        {
+          "type": "paragraph",
+          "text": "{{rain-on-table}} on the tabletop. Across it, the pie smiled. “And who,” he asked, “inherits from the finder?” Boof's fur lifted along her back. The clerk kept his pen above the page.",
+          "slots": {
+            "rain-on-table": {
+              "clock": "hour",
+              "variants": [
+                "Rain ticked",
+                "Hail skipped",
+                "Sleet hissed",
+                "Fat drops knocked",
+                "Rain pattered"
+              ]
+            }
+          }
+        }
+      ],
+      "climate": {
+        "tempo": "storm",
+        "tint": "mirror",
+        "hook": "no-key-covers"
+      },
+      "scene": {
+        "vantage": "table-height, egg between the key-rack and the bitter pie, storm behind",
+        "light": "crosswind storm-light, gold seams in the grain",
+        "scent": "wet wood, brass, iron, warm shell, sour crust, oiled iron filings",
+        "edges": [
+          "the key-rack: every key honestly narrowed",
+          "the egg unmatched by any of them",
+          "BaneWAP's lattice crust like a shut ledger",
+          "the weather still refusing to pick a side",
+          "the key-file bench and its vise, the honest jar half full of grey filings",
+          "the tablecloth fringe at dog height, changing colour with the vote",
+          "seven weathercocks come to rest, all pointing at the gap between the banners"
+        ],
+        "hint": "council table on a windy hill, a rack of filed-down keys, a coal-warm cracked egg no key fits, and a dark banker-crusted pie leaning close; storm-light, gold seams in the wood"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "~<hill_stairs>@boof",
+        "air": "Down steps dished by boots that disagreed, toward two claims pinned side by side."
+      },
+      "data-motif": "key",
+      "data-foreshadow": "bane-wish",
+      "scene": {
+        "vantage": "descending the stone stairs of Council Hill toward the slate roofs of the valley counting house",
+        "light": "dusk settling; storm clouds parting to reveal a single bright evening star above the valley",
+        "scent": "damp moss, stone steps, chimney smoke, cold ledger ink",
+        "edges": [
+          "the key-rack remains on the table behind her, complete and useless",
+          "the egg in the sling glows steadily against the damp night",
+          "far behind, a cart with a bitter smell turns down a different road at the same fork",
+          "a folded yard of gold-and-teal tablecloth carried down the steps toward a leaking roof",
+          "on the hilltop behind her, the weathercocks black against the parting cloud"
+        ],
+        "hint": "a dog trotting down ancient stone steps from a hilltop council ring, carrying a glowing warm egg, while a dark cart takes the parallel road into the same valley"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof left the hill with the wish she had never asked to hold, down hill-slate steps dished by centuries of boots that had come down still disagreeing. Finder, the clerk had written, as if finding were a small thing a dog did with her nose and not a door the world had opened under her paws."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Genie walked beside her, unhurried. \"He will not steal it,\" he said of the pie on the other road. \"Stealing costs a miracle. Paperwork costs pocket change, and he knows which one he can afford.\""
+        },
+        {
+          "type": "paragraph",
+          "text": "Behind them, at sundown, the clerks cut the day's end off the tablecloth and folded it for {{worst-roof}} whose roof had leaked worst that week: the one custom on the hill that has never needed a vote.",
+          "slots": {
+            "worst-roof": {
+              "clock": "day",
+              "variants": [
+                "the shepherd",
+                "the cooper",
+                "the goose-girl",
+                "the hedger at the top gate",
+                "the widow by the ford"
+              ]
+            }
+          },
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Below the hill, two claims reached the hall of arches before supper. One named Boof. One called the wish an asset. The clerks pinned them side by side, shut the door, and went home. Under the desk, where no one thought to listen, the floor began to sing."
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "Council law: a key may be filed smaller in the open, never grown in secret. A wish is the largest key ever cut — too large for the rack."
+      },
+      {
+        "description": "Mr. BaneWAP debuts: a pie of hoarded berries gone bitter in a banker's crust. He wants the wish filed, appraised, and auctioned — to himself."
+      },
+      {
+        "description": "The mirror chamber's truth: BaneWAP is not a foreign villain. He is the reflection of what wanting becomes when it hoards instead of serving slices."
+      },
+      {
+        "description": "No key covers the egg, so the council cannot rule. The wish stays with its finder. The Fool samples the evil-vizier trope and honks it back as pastry."
+      },
+      {
+        "description": "Council Hill's iron weathercocks vote by turning, and the crosswind is their disagreement made weather. A tie is recorded when every one of them points at the gap between the banners."
+      },
+      {
+        "description": "The council slab carries the hill's first law, cut in bracework before any argument: &[boon, bane]{table} — two sides, one table. Written first so it can be leaned on and checked; delegates thumb the braces before sitting to be sure nobody filed them open."
+      },
+      {
+        "description": "The key-file bench can only make a key smaller; its filings go into the honest jar, never emptied. The crosswind loom weaves the council's tablecloth from the hill's two winds, and the vote shows first in its hem."
+      },
+      {
+        "description": "At sundown the day's end of the tablecloth is cut and given to whoever's roof leaked worst that week — the one custom on the hill that has never needed a vote."
+      },
+      {
+        "description": "Write it before you argue it: on Council Hill a motion is chalked in braces on the pine beside the founders' law before anyone may speak to it, so the ring can see its shape while tempers are cool. Laws are cut; motions are chalked, and chalk comes off."
+      }
+    ]
+  },
+  "table": {
+    "place": "The top of Council Hill in crosswind weather: seven posts in a ring, an iron weathercock on each, and inside it a great slab of split pine with the hill's first law cut at nose height and worn smooth by thumbs. At the slab's head the crosswind loom weaves the tablecloth with no weaver; to one side stand the key-file bench, its vise, and an honest jar of grey filings that has never been emptied. Rain on one cheek, dust on the other, wet wool, resin — and a sourness like burnt sugar whenever the bitter pie is in session.",
+    "light": "A split sky, warm gold sunbreak on the dawnward side and cold teal squall off the far ridge, with the table straddling the seam. The seam moves whenever the weathercocks do; if all seven ever agree, the light goes so still that papers stay where they are put.",
+    "people": [
+      {
+        "name": "the oldest clerk",
+        "want": "to record whatever the hill decides, even when what it decides is a tie",
+        "voice": "Pen held above the page until he is sure. Writes first, speaks second, and not much."
+      },
+      {
+        "name": "the youngest clerk",
+        "want": "to be useful, which on this hill mostly means chalking motions and filing keys",
+        "voice": "Eager, grey to the cuffs with filings; says the true thing out loud and is surprised when nobody writes it down."
+      },
+      {
+        "name": "Mr. BaneWAP",
+        "want": "to have something valued, filed and sold to someone prepared to bear its responsibilities — himself",
+        "voice": "A bitter pie in a lattice crust, reasonable to the last crumb. Pauses to let you imagine. Never offers a slice."
+      },
+      {
+        "name": "the seventh weathercock",
+        "want": "to be persuaded, properly, for once",
+        "voice": "Iron, rust-red at the comb. Spins on its pin while it thinks, and the wind goes wherever it finally faces."
+      }
+    ],
+    "hooks": [
+      "Auction the windless side of the table. One bidder needs to dry a map. One has a candle to keep alight. One has already sold the wind. Anyone may turn a weathercock with a finger, provided they can make the other two look away.",
+      "The honest jar. The jar of filings has never once been emptied, which the hill considers the point. Last night someone tried. Find out who wanted the filings, and what key they meant to grow from them in secret.",
+      "A motion for the slate. You need a permission from the hill: a ford, a mill-race, a path through a commons. Here a motion is chalked in braces on the pine before anyone may argue it, and the whole ring reads its shape before it hears a word. Write it so it holds, then argue it while tempers are cool."
+    ],
+    "encounters": [
+      "The seventh weathercock spins on its pin; the crosswind doubles and hangs somebody's cap in the gorse, and the vote waits while they fetch it.",
+      "The tablecloth's hem goes the colour of wet straw under one of you. On this hill that means you are speaking only to be heard.",
+      "Under the table a delegate's pasty goes cold in a coat pocket and a twist of toffee is passed hand to hand along the bench. The hill's real wants are down here: rain off the roofs, paths open to the doors.",
+      "Rain ticks on the tabletop, then hail skips, then sleet hisses; every chalked motion on the pine begins to run, and the clerks argue whether a smudged brace still counts.",
+      "Someone looks into the Fool's Mirror and sees not their face but the exact shape of their wanting — and so does everyone standing behind them.",
+      "At sundown the clerks cut the day's end off the tablecloth and fold it for whoever's roof leaked worst that week. This week it might be one of you, and refusing is not done."
+    ],
+    "finds": [
+      {
+        "wonder": "crosswind-loom",
+        "use": "Read its hem and you know how a vote is going before anyone says so: gold for the boon-side speaking well, teal for the bane-side, wet straw for anyone talking only to be heard. The catch: it weaves everyone at the table, you included, an inch an hour, and the cloth is kept."
+      },
+      {
+        "wonder": "key-file-bench",
+        "use": "File a permission smaller in the open, before witnesses, and it is honestly yours. The catch: the bench only ever makes things smaller; anything you want to grow has to be argued at the table instead, in front of the jar."
+      },
+      {
+        "wonder": "weathercocks",
+        "use": "Win one over and the wind follows it; the weather on the hill leans your way for as long as it faces you. The catch: they turn toward what they favour, not toward whoever asked, and an iron rooster that has turned its tail to you does not turn back the same day."
+      }
+    ],
+    "bracework": {
+      "spw": "&[shepherd, miller]{ford}",
+      "does": "The slab's own shape, borrowed: two sides of a quarrel held in one frame with one room round them. Chalk it on the pine and the shepherd and the miller can argue the ford all day without either being whitened, and neither may leave until it is settled.",
+      "costs": "Chalked, it lasts until the rain. Cut, it lasts as long as the hill, and binds whoever cut it long after they have changed their mind."
+    },
+    "question": "All seven weathercocks have agreed twice in living memory. Nobody remembers either vote, only that the papers stayed where they were put. What did the hill agree on?"
+  }
+}

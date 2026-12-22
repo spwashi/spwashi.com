@@ -1,0 +1,452 @@
+{
+  "chapterNumber": 18,
+  "title": "Flour in the Bell-Tower",
+  "logline": "Up steep wooden stairs dusted in feast flour, one misplaced step lifts a white cloud that muffles Bonk City's loudest bell into an irreversible hush.",
+  "hub": "One misplaced step fills the belfry loft with sifted wheat, turning Bonk City’s loudest bronze bell into a white hush everyone hears at once.",
+  "epigraph": "A bell does not need to ring to make the whole square look up.",
+  "inWhich": "one misplaced step fills the belfry with flour, and the city’s loudest bell strikes in white silence",
+  "description": "Chapter 18 of Lore.Land: Flour in the Bell-Tower. High above Bonk City's square, porters stack dry feast flour beneath the belfry louvres where chimney-swifts and rehearsal moths shelter. One loose plank turns the whole timber loft into suspended white haze, a mime leans against an invisible bell rope, and the great bronze clapper lands in soft flour-hushed silence.",
+  "mood": "labyrinth",
+  "period": "winter",
+  "pillars": [
+    "wonder",
+    "worldbuilding",
+    "intrigue"
+  ],
+  "topics": [
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "provenance",
+      "label": "Posted receipts",
+      "href": "/topics/#provenance"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 17 · Payable on Arrival",
+      "href": "/book/chapter/17/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Civic magic",
+      "href": "/world/civic-magic.html",
+      "kicker": "World"
+    },
+    {
+      "label": "boon.land · the soft landing",
+      "href": "/?/boon.land/*the-soft-landing",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 19 · The Snails Who Ate the Prices",
+      "href": "/book/chapter/19/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "flour",
+        "bell",
+        "belfry",
+        "clapper",
+        "louvres",
+        "chimney-swifts",
+        "rehearsal moths",
+        "load-bells"
+      ]
+    },
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise",
+      "terms": [
+        "strike",
+        "hour",
+        "rope",
+        "mime",
+        "silence",
+        "haze"
+      ]
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html",
+      "terms": [
+        "Boof",
+        "ears",
+        "nose",
+        "paws"
+      ]
+    },
+    {
+      "id": "provenance",
+      "label": "Posted receipts",
+      "href": "/topics/#provenance",
+      "terms": [
+        "porter",
+        "sacks",
+        "plank",
+        "rafters",
+        "watches"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "section",
+      "title": "The Steep Timber Stair",
+      "room": {
+        "spw": "![belfry_stair]@porter",
+        "air": "Ninety narrow oak treads coated in fine white meal, rising into bright slats of winter sun."
+      },
+      "data-motif": "flour",
+      "climate": {
+        "tempo": "day",
+        "tint": "gold",
+        "hook": "belfry-stair"
+      },
+      "scene": {
+        "vantage": "looking up a steep spiraling oak stairway dusted white with bakery flour toward slatted belfry louvres",
+        "light": "sharp shafts of low amber afternoon sun slicing through suspended flour dust",
+        "scent": "sweet sifted wheat, dry oak dust, old hemp rope, cold bronze, woodsmoke from the chimney-swifts",
+        "edges": [
+          "porters hoisting spare sacks of feast flour to the dry upper loft below the great bell",
+          "chimney-swifts wheeling in and out of the timber louvres carrying small loops of street noise",
+          "small brass load-bells hanging quietly from the tie-beams to warn when the loft takes too many sacks",
+          "crisp black footprints of a plain-line figure climbing without lifting a speck of flour"
+        ],
+        "hint": "looking straight down the spiral of a wooden bell tower, shoulder-wide sacks and flour-white eyebrows, toes turning on narrow oak treads, tiny brass bells on waxed threads catching one bar of dusty daylight"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "After three sacks spoiled in the damp at the parcel gate, Bonk City’s porters hauled the remaining feast flour to the driest room in town: the timber loft directly under the belfry louvres. Ninety narrow oak treads spiraled up the inside of the tower. By mid-afternoon every step lay powdered soft as {{step-powder}}.",
+          "slots": {
+            "step-powder": {
+              "clock": "hour",
+              "variants": [
+                "fresh chalk",
+                "winter rime",
+                "milled wheat",
+                "dry snow"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "“How many more?” called the apprentice, bringing up the rear."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Eight,” called the porter, a sack of flour on his shoulder."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Eight steps?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Eight turns.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The apprentice had to ring the hour at four. To ring the hour he had to get past the sack. On the left of the sack was a wall. On the right of the sack was a wall."
+        },
+        {
+          "type": "paragraph",
+          "text": "“The feast warden’s coming to inspect us at four!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Let him climb ninety stairs first,” said the porter. “Wardens talk slower when they’re out of breath.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Small brass load-bells hung from the loft tie-beams on waxed twine — Bone.land joinery borrowed for the tower so the timber could ring one soft warning note if anyone stacked one sack too many. Above the beams hung the city’s great hour bell, cast thick enough to rattle teacups across three wards."
+        },
+        {
+          "type": "paragraph",
+          "text": "Through the slatted louvres wheeled dark chimney-swifts, banking in tight loops and dropping stray shreds of plaza chatter into the rafters — half a price from the fish stall, two bars of a baker’s whistle, a laugh from three alleys away. Boof climbed patiently at the porter’s heels, shaking white dust off her whiskers every tenth tread."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ahead of all three of them, the plain-line figure climbed the center of the stair in quiet ink. Not a grain of flour lifted under his shoes, and his floating bowler hat cleared every low beam by the same calm inch.",
+          "lean": "bone"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/18.png",
+        "alt": "Inside the timber belfry filled with swirling luminous flour haze: shafts of gold sun slice through wooden louvres around a swinging bronze bell; chimney-swifts bank near the rafters while the plain-line ink figure stands untouched in crisp black lines beside a mime leaning on an invisible rope.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "Flour in the Bell-Tower: one misplaced step turns the hour into white silence."
+    },
+    {
+      "type": "custom-bonk",
+      "room": {
+        "spw": "!{flour_cloud}@the_land",
+        "air": "One loose board tips, and twenty pounds of sifted wheat become the room's whole weather."
+      },
+      "data-motif": "flour",
+      "data-trope": "plain-lines",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "ember",
+        "hook": "flour-cloud"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "At the top landing, one single oak floorboard had worked its wooden peg half an inch proud during the morning freeze. The porter had stepped cleanly over it, feeling the give through his sole. Behind him, the hurried apprentice bell-ringer was watching the brass clockwork gear instead of his own boots."
+        },
+        {
+          "type": "paragraph",
+          "text": "He lunged forward to check the strike-cord and came down heel-first on the proud lip. The board kicked upward like a yard seesaw. Its far end caught an open wooden bin of sifted pastry flour and tossed twenty pounds of fine white meal straight into the louvre draft.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "The move was crisp, loud, and completely irreversible. In two breaths the belfry stopped being a room with air in it and became a slow white lantern. Every shaft of low sun slanting through the slatted louvres turned solid enough to hang a coat on."
+        },
+        {
+          "type": "paragraph",
+          "text": "Woken early from the high tie-beams, a dozen rehearsal moths tumbled out into the luminous haze, spinning tipsy loops with tomorrow’s weather blurred pale across their wings. Overhead, one brass load-bell gave a single quiet ping, not from weight, only from sheer surprise."
+        },
+        {
+          "type": "paragraph",
+          "text": "The apprentice froze with both flour-white hands clapped over his mouth. “Oh, no—the warden—the strike-cord—I can clear the lip before four—”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Don’t touch the strike-cord,” the porter called from the stairhead, coughing gently into his sleeve. “And don’t swing a broom in a cloud, boy. Listen before you mend — let it settle first.”",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "“It’s thirty seconds to the hour!” the apprentice whispered, eyes wide through two rings of clean blink-marks. “The whole square sets its tea by four!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Then the whole square can wait thirty seconds,” the porter said steadily, setting his sack flat on the soundest beam. “Flour takes longer to rush than to fall.”"
+        }
+      ]
+    },
+    {
+      "type": "custom-echo",
+      "room": {
+        "spw": "@[silent_rope]@mime",
+        "air": "A mime pulls an invisible bell rope, and the real bronze clapper answers in thick white velvet."
+      },
+      "data-motif": "silence",
+      "data-trope": "silent-protest",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "teal",
+        "hook": "silent-rope"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "True to the porter’s word, nobody laid a finger on the hemp strike-cord. Across the far side of the loft, however, someone else had climbed up ten minutes earlier to escape a crowded rehearsal of Mimes Against WAP in the square below."
+        },
+        {
+          "type": "paragraph",
+          "text": "It was a solitary loft mime in a neat striped waistcoat, carrying a blank placard tucked politely under one elbow. He set his placard against an invisible hook in thin air, checked an invisible pocket watch, and gripped an invisible bell rope with both white-gloved palms. At the exact second the brass gear tripped, he leaned his whole weight backward with grave, impeccable timing.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Up in the rafters, the great bronze bell swung on its oak yoke. Inside the dense drifting white cloud, the heavy iron clapper met the cast lip — and instead of the brass roar that rattled every saucer from the kiln to the canal, it landed with a soft, velvety {{bell-sound}}.",
+          "slots": {
+            "bell-sound": {
+              "clock": "minute",
+              "variants": [
+                "muffled thump",
+                "wool-wrapped knock",
+                "pillow-soft bump",
+                "hushed click"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "A clean pale ring of pure pastry flour puffed straight out of all four belfry louvres at once. It held its circle in the cold winter air, rising three feet above the eaves like a luminous white halo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside the loft, the porter’s cap, the apprentice’s apron, the stacked sacks, and even the mime’s silent eyebrows wore an even coat of pale wheat meal. Everyone and everything turned winter white — except the figure in plain lines. Not a single grain clung to him. He stood sharp black ink inside the glowing haze, looking calmly up at the silent bell."
+        },
+        {
+          "type": "paragraph",
+          "text": "The apprentice stared at the mime, then at the unsmudged figure, then back at the bell. “Did he just pull the hour?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The mime released his invisible rope, wiped both palms cleanly on his invisible apron, and gave the apprentice one solemn, approving nod."
+        }
+      ]
+    },
+    {
+      "type": "custom-reflection",
+      "room": {
+        "spw": ".{settled_loft}@boof",
+        "air": "Down in the square, everyone looks up at the missed chime and sets their watches together."
+      },
+      "data-motif": "flour",
+      "climate": {
+        "tempo": "night",
+        "tint": "archive",
+        "hook": "after-the-strike"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Down in Bonk City’s square, three hundred conversations stopped at the same heartbeat. Citizens can talk straight through a bronze bell without dropping a comma; they have done it for forty years. Yet one single hour that fails to ring stops every boot on the cobbles.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Three hundred chins tilted upward toward the white ring drifting lazily off the belfry louvres. A baker wiped his hands and called to a lamplighter. “Was that four?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Four on the dot,” the lamplighter called back, flipping open his brass pocket case. “Mine’s two minutes fast — wait, hold on.”"
+        },
+        {
+          "type": "bracework",
+          "spw": "!{dropped_heel & muffled_clapper}",
+          "gloss": "An action that cannot be undone turns loud brass into a pause everybody hears at once.",
+          "maker": "the belfry loft"
+        },
+        {
+          "type": "paragraph",
+          "text": "All across the square, shopkeepers, porters, and clerks pulled out pocket watches and compared hands while the pale halo floated slowly past the gables. For the first time all winter, every watch in Bonk City agreed to the exact minute."
+        },
+        {
+          "type": "paragraph",
+          "text": "Up in the settling loft, the porter looked through the slats and let out a quiet laugh. “Well,” he told the apprentice. “Tell the feast warden the four-o’clock chime went out in pastry silk. And hand me that wooden mallet.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Before the apprentice could fetch it, Boof sneezed twice, walked cleanly up to the proud floorboard, and tapped its loose edge straight back into its mortise with one steady paw. The plank clicked flush. The loft mime tipped an invisible cap to the dog, tucked his blank placard under his arm, and stepped lightly toward the stair."
+        }
+      ]
+    },
+    {
+      "type": "custom-path",
+      "room": {
+        "spw": "~<kiln_alley_steps>@porter",
+        "air": "Down at street level, the pale flour ring drifts toward the glaziers' alley where chalk ticks on glass."
+      },
+      "data-motif": "glass",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "teal",
+        "hook": "kiln-alley-steps"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Descending ninety white-dusted treads took half the time of climbing them. At the tower door, the porter shook the last flour from his cuffs and pointed down the narrow cut between the lantern market and the old kiln."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Look at that,” he said. The pale ring from the belfry had settled onto the wet eaves of the glaziers’ alley, catching amber fire from the dent-lanterns below. Through the lane came the dry tap of chalk ticking upward on framed glass, and Boof was already trotting toward the smell of linseed putty with the figure’s ink steps keeping calm pace behind her.",
+          "lean": "bone"
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "Bonk City stores its dry feast flour in the timber loft directly under the belfry louvres, guarded by Bone.land load-bells."
+      },
+      {
+        "description": "One loose floorboard launches a suspended flour cloud that muffles the great bronze bell into a soft white halo above the square."
+      },
+      {
+        "description": "Even inside thick airborne flour, not a grain clings to the figure drawn in plain black ink."
+      },
+      {
+        "description": "When the hour strikes in silence, every citizen in the square looks up and sets their watch to the same minute."
+      }
+    ]
+  },
+  "table": {
+    "place": "The timber belfry loft high above Bonk City square: ninety oak treads dusted in flour, slatted louvres letting in low sun, brass load-bells on twine, and a massive bronze hour bell.",
+    "light": "Solid golden shafts cutting across drifting white flour haze; crisp ink shadows where light refuses to scatter.",
+    "people": [
+      {
+        "name": "the apprentice bell-ringer",
+        "want": "the loft swept and the loose plank nailed before the feast warden inspects the sacks",
+        "voice": "flour-dusted eyebrows, speaks in hurried whispers"
+      },
+      {
+        "name": "the loft mime",
+        "want": "to rehearse pulling a rope that makes no noise at all",
+        "voice": "silent; gestures with astonishing precision toward rafters nobody else sees"
+      },
+      {
+        "name": "the tower porter",
+        "want": "the remaining dry sacks kept dry and off the tie-beams",
+        "voice": "steady, unhurried, listens to timber before lifting"
+      }
+    ],
+    "hooks": [
+      "The bell must strike in four breaths. The person climbing the stairs can see a split seam in the sack ahead. The person carrying it has both ears full of flour. A mime has one landing to get the warning across. Let the audience count the breaths.",
+      "One of the brass load-bells has started ringing softly even though no new sacks were brought up the stair; find what invisible weight is leaning on the tie-beam.",
+      "Rehearsal moths dusted in flour have scattered illegible weather forecasts over the market; gather three clean wings before the baker sets tomorrow's ovens."
+    ],
+    "encounters": [
+      "A chimney-swift dives through the louvres carrying half a sentence overheard three alleys away.",
+      "A loose floorboard creaks; stepping lightly turns it into a hidden cache of old rope-tags.",
+      "The loft mime pulls an invisible cord and a very real draft slams the lower hatch.",
+      "Flour drifts through the sunbeams so thick that lanterns appear two yards closer than they are.",
+      "A load-bell chimes a single clear note when someone tells a boast too heavy for the beam.",
+      "Through the louvres, the whole square stops to watch a white ring float lazily across the rooftops."
+    ],
+    "finds": [
+      {
+        "wonder": "load-bells",
+        "use": "Each person takes a brass load-bell and a patch of floor. Pick a sound for safe and a different sound for too much. Guide a carrier with eyes shut across a map traced on a table. One bell has flour in it. How can the carrier find out which?"
+      },
+      {
+        "wonder": "chimney-swifts",
+        "use": "Whisper a short message near a warm flue at dusk; the swifts will drop it neatly one ward farther than your voice can reach."
+      }
+    ],
+    "bracework": {
+      "spw": "!{dropped_heel & muffled_clapper}",
+      "does": "Turns one noisy announcement into a brief, unmistakable hush that gets the entire square looking up together.",
+      "costs": "Everything in the room except plain ink wears a fine coat of white dust until morning."
+    },
+    "question": "What becomes audible only when the loudest bell in town misses its note?"
+  }
+}

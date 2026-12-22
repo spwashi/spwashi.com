@@ -25,6 +25,8 @@
 <html lang="en">
 <head>
     <spw-site-head></spw-site-head>
+    <link rel="stylesheet" href="/public/css/routes/visual-dj.css">
+    <script type="module" src="/public/js/media/visual-dj.js"></script>
 </head>
 <body data-spw-surface="craft"
     data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console svg-surfaces" data-spw-route-family="editorial craft studio" data-spw-context="publishing" data-spw-wonder="projection resonance comparison" data-spw-page-family="studio" data-spw-page-modes="reading inspect make publish" data-spw-page-seed="page_topics_topics_craft" data-spw-page-role="craft-register" data-spw-related-routes="/|/about/|/about/plans/|/topics/software/|/play/|/blog/|/settings/|/topics/craft/fragments/" data-spw-display-layer="reader">
@@ -146,6 +148,7 @@
                             <li>Attach one true material behavior: clay shrinks as it dries, linen remembers tension, copper patinates, beeswax resists water, seed spacing changes yield.</li>
                         </ol>
                         <div class="craft-link-run" data-spw-slot="actions">
+                            <a class="spw-chip" href="#visual-dj" data-spw-operator="frame">Mix two scans</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/craft/fragments/" data-spw-operator="potential">~fragments</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/craft/svg/" data-spw-operator="action" data-spw-action="explore">!shape[motifs]</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/craft/files/" data-spw-operator="potential" data-spw-action="explore">~map_files</a>
@@ -157,6 +160,72 @@
                 <footer class="frame-actions" data-spw-slot="actions">
                     <span class="spw-delimiter spw-delimiter--brace" aria-hidden="true">}</span>
                 </footer>
+            </section>
+
+            <section class="spw-frame" data-spw-kind="frame" id="visual-dj" aria-labelledby="dj-title">
+                <p class="spec-kicker">Folio worktable · Visual DJ</p>
+                <h2 id="dj-title">Who gets the light?</h2>
+                <p>Give one player the drawings and another the lamp. Take turns moving a single control. Stop when a mark you missed becomes the subject.</p>
+                <nav class="dj-presets" aria-label="Living-material cut presets">
+                    <a class="dj-preset" href="/topics/craft/?a=honk&amp;b=seed&amp;cut=resin&amp;fade=43&amp;light=-32#visual-dj">
+                        <img src="/public/images/play/rpg-wednesday/rpg-pine-resin.webp" width="144" height="144" loading="lazy" decoding="async" alt="">
+                        <span><strong>Resin</strong><small>split seam</small></span>
+                    </a>
+                    <a class="dj-preset" href="/topics/craft/?a=graph&amp;b=stars&amp;cut=wing&amp;fade=42&amp;light=70#visual-dj">
+                        <img src="/public/images/play/rpg-wednesday/rpg-cicada-wing.webp" width="144" height="144" loading="lazy" decoding="async" alt="">
+                        <span><strong>Wing</strong><small>round window</small></span>
+                    </a>
+                    <a class="dj-preset" href="/topics/craft/?a=pie&amp;b=arrow&amp;cut=paper&amp;fade=47&amp;light=-20#visual-dj">
+                        <img src="/public/images/play/rpg-wednesday/rpg-mycelium-paper.webp" width="144" height="144" loading="lazy" decoding="async" alt="">
+                        <span><strong>Mycelium</strong><small>woven strips</small></span>
+                    </a>
+                    <a class="dj-preset" href="/topics/craft/?a=stars&amp;b=pie&amp;cut=wax&amp;fade=54&amp;light=-60#visual-dj">
+                        <img src="/public/images/play/rpg-wednesday/rpg-honeycomb-wax.webp" width="144" height="144" loading="lazy" decoding="async" alt="">
+                        <span><strong>Wax</strong><small>empty cell</small></span>
+                    </a>
+                </nav>
+                <div class="dj-desk">
+                    <div class="dj-print">
+                        <img src="/public/images/assets/folios/folio-honk-mixing-board-display.webp" width="512" height="401" loading="lazy" alt="Honk mixing board, a hand-drawn bank of sliders feeding a tower.">
+                        <canvas width="1280" height="1000" hidden role="img" aria-label="Folio mix"></canvas>
+                        <div class="dj-actions" hidden>
+                            <button type="button" id="dj-save">Save PNG</button>
+                            <a id="dj-link">Link to this mix</a>
+                            <button type="button" id="dj-reset">Reset</button>
+                        </div>
+                        <p id="dj-status" role="status"></p>
+                    </div>
+                    <fieldset hidden>
+                        <legend>Mix the scans</legend>
+                        <div class="dj-pair">
+                            <label>Deck A <select id="dj-a"></select></label>
+                            <label>Deck B <select id="dj-b"></select></label>
+                        </div>
+                        <label>Crossfade <output for="dj-fade"></output>
+                            <input type="range" id="dj-fade" min="0" max="100" value="43">
+                        </label>
+                        <div class="dj-pair">
+                            <label>Cut and ground
+                                <select id="dj-cut">
+                                    <option value="resin">Resin · broken seam</option>
+                                    <option value="wing">Wing · round window</option>
+                                    <option value="paper">Mycelium · woven notices</option>
+                                    <option value="wax">Wax · missing cell</option>
+                                </select>
+                            </label>
+                            <label class="dj-toggle"><input id="dj-ground" type="checkbox" checked> Midjourney ground</label>
+                        </div>
+                        <label>Lamp <output for="dj-light"></output>
+                            <input type="range" id="dj-light" min="-100" max="100" value="-32">
+                        </label>
+                        <details><summary>Use a local scan</summary>
+                            <p>Choose a PNG, JPEG or WebP for deck B. It stays in this tab. Mix links are off while it’s in use.</p>
+                            <input type="file" id="dj-file" aria-label="Local scan for deck B" accept="image/png,image/jpeg,image/webp">
+                        </details>
+                    </fieldset>
+                </div>
+                <p id="dj-sources">Start with the <a href="/design/folios/#folio-02">Honk mixing board</a> and the <a href="/design/folios/october-2026/#folio-1020-12">character seed</a>.</p>
+                <p id="dj-test"><a href="/design/materials/#living-edges">Compare the four edges</a> or bring a drawing to <a href="/play/rpg-wednesday/#material-table">RPG Wednesday</a>.</p>
             </section>
 
             <section class="spw-frame" data-spw-kind="frame" id="craft-map" data-spw-form="brace" data-spw-liminality="threshold" data-spw-region="ramps" data-spw-feature="craft-three-ramps">

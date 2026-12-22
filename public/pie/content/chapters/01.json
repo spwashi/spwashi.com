@@ -1,0 +1,716 @@
+{
+  "chapterNumber": 1,
+  "title": "The Maps That Look Away",
+  "logline": "At dawn, Boof digs a warm egg out of a frozen furrow — an unspent wish, humming like a held breath, that every map in Boon.land refuses to write down.",
+  "hub": "Where the ants keep the roots warm, one furrow is too warm. Boof digs out an egg — an unspent wish no map will write down.",
+  "epigraph": "A wish is not a thing. It is a direction the world has not agreed to turn yet.",
+  "description": "Chapter 1 of Lore.Land: The Maps That Look Away. Boof—a dog who works for the land and trusts an honest scent—unearths a warm egg in a frozen furrow: an unspent wish a genie never finished granting, which the maps cannot hold because it has not happened yet.",
+  "mood": "boon",
+  "period": "spring",
+  "pillars": [
+    "worldbuilding",
+    "wish-physics",
+    "wonder"
+  ],
+  "topics": [
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html"
+    },
+    {
+      "id": "reward",
+      "label": "Small wants",
+      "href": "/topics/#reward"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Wishes & ledgers",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "memory",
+      "label": "What maps admit",
+      "href": "/topics/#memory"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Boof · dog of the land",
+      "href": "/characters/boof.html",
+      "kicker": "Guide"
+    },
+    {
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html",
+      "kicker": "World"
+    },
+    {
+      "label": "Wonder path",
+      "href": "/scriptorium/#experience-path",
+      "kicker": "Experience"
+    },
+    {
+      "label": "boon.land · the warm furrow",
+      "href": "/?/boon.land/*the-warm-furrow",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 02 · Breath",
+      "href": "/book/chapter/02/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "reward",
+      "label": "Small wants",
+      "href": "/topics/#reward",
+      "terms": [
+        "blueberry",
+        "blueberries",
+        "fruit",
+        "nose",
+        "scent",
+        "trail",
+        "want",
+        "wanting",
+        "rind-cheese"
+      ]
+    },
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html",
+      "terms": [
+        "boonberry",
+        "boonberries",
+        "ants",
+        "ant-hearth",
+        "dawnward",
+        "hearthward",
+        "gold seam",
+        "light",
+        "constellation",
+        "torch-ants",
+        "torch-ant",
+        "hearth-drift",
+        "jazz-geese",
+        "berry-lamps"
+      ]
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html",
+      "terms": [
+        "Boof",
+        "paw",
+        "whiskers",
+        "furrow"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Wishes & ledgers",
+      "href": "/topics/#motif",
+      "terms": [
+        "wish",
+        "egg",
+        "shell",
+        "warm",
+        "warmth",
+        "unspent",
+        "ledger",
+        "granting",
+        "breath",
+        "hum",
+        "door",
+        "crack",
+        "cost",
+        "receipt"
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "What maps admit",
+      "href": "/topics/#memory",
+      "terms": [
+        "grove",
+        "echoes",
+        "route book",
+        "map",
+        "maps",
+        "archivist",
+        "record",
+        "census",
+        "treeline",
+        "press-stones",
+        "press-stone",
+        "drying-line",
+        "shelf-owl",
+        "map-house",
+        "margin",
+        "the downhill trees"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "section",
+      "title": "The Warm Furrow",
+      "room": {
+        "spw": "~{warm_furrow}@boof",
+        "air": "Frost everywhere but here. The ground is keeping something warm, and it hums."
+      },
+      "data-motif": "unspent-wish",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Dawn smelled of {{dawn-smell}}. Before the sun got over the fence, a dog called Boof set out to count every living soul in the field.",
+          "slots": {
+            "dawn-smell": {
+              "clock": "hour",
+              "variants": [
+                "frost and wet fur",
+                "frost and woodsmoke",
+                "frost and wet sheep",
+                "rime and the miller's first fire",
+                "frost and the last of the night's rain"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "How many?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Well, she got as far as one. Then she turned over a leaf."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ants."
+        },
+        {
+          "type": "paragraph",
+          "text": "The latch lifted at the kitchen. The bucket knocked the well. A blackbird tried the same few notes until one pleased it. Boof went down the rows again, nose to the ground. Loam under the rime. Burrs at the fence. A thousand little fires under her feet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Down there the torch-ants warmed the roots all winter. Up here the boonberries slept under ice, each holding a drop of light. What light they let slip ran downhill with the meltwater to the miller's pond. That pond never freezes quite dark."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the coldest nights a crack would open in the frost. You could see a pin of fire go down a root. Then another. Then a whole street going home to supper."
+        },
+        {
+          "type": "paragraph",
+          "text": "“All home?” the children would call, flat on their bellies in the snow."
+        },
+        {
+          "type": "paragraph",
+          "text": "And every time a last little light came bobbing round the bend, somebody had to yell, “Count again!”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof knew better than to put a paw through a street. Let one torch go out at the wrong corner and the whole row stopped. Ear to the frost, you could hear the feet start up again, a dry ticking like seeds in a gourd.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof followed the rows past the fence that leaned into last year's weeds, past the scraping-post where the miller knocked the loam off his boots. She sniffed a root here and there, and the field gave back its usual answers: {{field-answers}}.",
+          "slots": {
+            "field-answers": {
+              "clock": "hour",
+              "variants": [
+                "vole, frost-bitten clover, the sour ghost of a fox who had thought better of it",
+                "mole, cold chickweed, the musky ghost of a stoat who had found nothing worth stopping for",
+                "vole, frost-bitten sorrel, the damp ghost of a hare who had only been passing through",
+                "shrew, crushed clover, the sleepy ghost of a hedgehog who had wintered in the wrong row",
+                "vole, frost-bitten dock, the rank ghost of a badger who had been looking for somebody else"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof knew this field. She worked for the land, wherever the fences stood. Nobody paid her, and nobody had needed to; the land kept her the way it kept the ants, without either side signing anything. She did not especially like blueberries. She appreciated them, which is a different thing, and which the field seemed to know.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "She sniffed. Stepped. Stopped. One furrow was warm. Too warm. Beneath it, the ants had stopped working. Or not stopped — gathered, the way they gather at a hearth when a new coal is laid."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof dug. First frost, then soft earth, then a little cloud of steam. At the bottom lay an egg the size of a curled cat, dark as an old lamp."
+        },
+        {
+          "type": "paragraph",
+          "text": "She touched it with one paw. It hummed."
+        },
+        {
+          "type": "paragraph",
+          "text": "The steam climbed past her ears, met the cold, and came down as snow that did not sting, because it was warm. Children have a name for warm snow, and a way of making it they explain only to other children: a hearth-drift. Nobody had taught the field how."
+        },
+        {
+          "type": "paragraph",
+          "text": "Down the walls of the hole, the torch-ants were already at their business. Her digging had cut one of their streets clean through. They did not complain; they carried their torches around the break in single file, a detour of pinpricks bending across the shell. One stopped and held its torch against the egg, the way a lamplighter tests a wick, then went back down a shade brighter."
+        },
+        {
+          "type": "paragraph",
+          "text": "No nest. No tracks. No mother-scent. She went around the hole once more, slowly. Whatever had brought it here had left no way to follow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside the shell, an unspent wish waited. Boof heard only the hum."
+        }
+      ],
+      "climate": {
+        "tempo": "dawn",
+        "tint": "gold",
+        "hook": "warm-furrow"
+      },
+      "scene": {
+        "vantage": "dog-height at the bottom of a dug furrow, nose a breath from the shell",
+        "light": "first grey dawn over a frost-white field; the only warm light leaks up out of the hole",
+        "scent": "frost, wet fur, thawed loam, ant-warmth like bread under a cloth—and under it snuffed candle where there should be none",
+        "edges": [
+          "a single furrow steams in a field otherwise skinned with ice",
+          "the egg lies in a cup of melt, lamp-dark, humming like a held breath",
+          "boonberries along the row lie banked and cold, remembering something",
+          "no nest, no track, no mother-scent—only the heat of a thing not yet happened",
+          "torch-ants detour in single file around the cut in their street; one holds its pin of torch against the shell like a lamplighter testing a wick",
+          "the steam above the hole falls back as warm snow, a hearth-drift nobody made"
+        ],
+        "hint": "a dark lamp-colored egg the size of a curled cat, half-unearthed in steaming loam at the bottom of a dug furrow; a frost-white glowing-berry field all around under grey dawn; hairline cracks in the shell leaking warm gold light, a faint held-breath shimmer; teal cold, one warm source"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": ".[furrow_rim]@boof",
+        "air": "A candle just blown out, where only ant-warmth should be. She would have preferred a trail."
+      },
+      "data-mood": "boon",
+      "valence": "boon",
+      "climate": {
+        "tempo": "dawn",
+        "tint": "teal",
+        "hook": "who-boof-is"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Ant-warmth smelled earthy and even, like bread left under a cloth. This was sharper. A candle just blown out. Boof knew the paths to the kitchens, the mill with its flour-pale doorstep, and the grove nobody liked to name after dark; after supper people said the downhill trees, as if the grove might hear its name and come up to see what was wanted. She had never found an egg on any of them. Certainly not one that warmed a whole furrow."
+        },
+        {
+          "type": "paragraph",
+          "text": "She rested her chin on the rim of the hole. The egg hummed against the earth. Under her chin, she felt it answer."
+        },
+        {
+          "type": "paragraph",
+          "text": "She would have preferred a trail. Trails usually ended with something you could eat: a dropped crust, a vole, once a whole wheel of cheese gone into the ditch to think things over."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "When a Berry Remembers",
+      "room": {
+        "spw": "=[berry_row]@the_berries",
+        "air": "One berry wakes with a gold seam, and row by row the field leans toward the trees."
+      },
+      "data-motif": "berry-memory",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Every boonberry had been a blueberry once. A wish had passed over it on the way to being granted, leaving a little of its light behind. Most slept through everything: snow, crows, harvest."
+        },
+        {
+          "type": "paragraph",
+          "text": "The town used them for supper and lanterns: berry-lamps in {{lamp-jars}}, crust-gold pies at harvest. Nobody ate one warm. By the time a boonberry reached a table it had given its light to a lamp or a pie, and what was left was sweet and ordinary. Boof had never wondered what the light was for. She had been busy.",
+          "slots": {
+            "lamp-jars": {
+              "clock": "day",
+              "variants": [
+                "jam jars on the porch posts",
+                "pickle jars along the window sills",
+                "bottle-ends hung from the eaves",
+                "mustard pots on the gateposts",
+                "jelly jars along the garden walls"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "The berry nearest the egg shed its frost. A gold seam opened in its skin with a small sound, like a thumbnail on a jar lid. Its light leaned toward the shell, then past it, down the slope."
+        },
+        {
+          "type": "paragraph",
+          "text": "The next berry turned. Then the next. Frost slid off the leaves in glass-clear sheets and broke on the furrows like a tray of cups set down too fast. Row by row, a low glow led toward the grove. Boof followed with her nose. The berries remembered this hum. Long ago, it had passed them going the other way."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof put her nose to the nearest berry, and it told her something. It did not speak; it was more as if she remembered being told. Trees. The sack warm against her ribs. A long note out of the dark, rather pleased with itself. Nothing in it was wrong. Then it was a cold berry with a gold seam, and she could not have said whether it had shown her what was coming or reminded her of something that already had. Boonberries only ever foresee kindly, the field-hands say. Whether kind things are all they can see, or all they will tell, nobody has thought to ask them.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "She looked back at the hole. Something had come home. Why had nobody come to fetch it?"
+        }
+      ],
+      "climate": {
+        "tempo": "dawn",
+        "tint": "berry",
+        "hook": "berry-remembers",
+        "strength": 1.1
+      },
+      "scene": {
+        "vantage": "nose-level along the berry row, the egg humming just behind",
+        "light": "one thin gold seam in a single berry, brighter than the grey dawn; frost sliding off the row",
+        "scent": "cold juice, sweet skin, snuffed candle, and the ozone of something being remembered",
+        "edges": [
+          "the awakened berry sits third along the row, its frost freshly melted",
+          "its light leans past the egg, downhill toward a dark treeline",
+          "berry by berry the row turns the same way, ice sliding off like sleep",
+          "the constellation of light points off the edge of any route Boof knows"
+        ],
+        "hint": "macro row of boonberries skinned in frost: clusters of glassy teal drupelets, an amber ember at the core of each; one berry split by a hairline gold seam, its light streaming past a lamp-dark humming egg toward a distant dark treeline; shallow depth, deep leaf-green dark, vignette and grain"
+      }
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/seeds/2026-03-01/spwashi_lore.land_hero_ab096673-48d1-42cc-806e-88f43001c127.webp",
+        "alt": "Studies from the dawnward field—frost, berry-light, and the warm furrow where the unspent wish surfaced.",
+        "loading": "eager",
+        "width": 2048,
+        "height": 2048
+      },
+      "figcaption": "Dawnward field studies, the morning the unspent wish came up humming."
+    },
+    {
+      "type": "section",
+      "title": "The Maps That Look Away",
+      "room": {
+        "spw": "#{map_house}@the_archivist",
+        "air": "Ink beads and rolls off the page. Only a pencilled tilde will hold."
+      },
+      "data-motif": "ledger",
+      "data-foreshadow": "genie",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Before the frost was off the fences, Boof had carried the egg to the map-house in an old feed-sack. It was warm as a loaf and considerably heavier. She set it on the reading table. The archivist fetched a book."
+        },
+        {
+          "type": "paragraph",
+          "text": "The map-house smelled of {{reading-room-smell}}. Along the back wall ran the drying-line, where new maps hung by their corners like washing over a slate trough. In a loaf-wide gap between rolled maps in the rafters, a young shelf-owl sat as if it had been shelved there.",
+          "slots": {
+            "reading-room-smell": {
+              "clock": "hour",
+              "variants": [
+                "oak-gall ink and cold slate",
+                "oak-gall ink and lamp-oil",
+                "pounce-dust and cold slate",
+                "beeswax and damp vellum",
+                "oak-gall ink and somebody's porridge"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Along a fold in the map, two roads touched. Boof knew those roads. A day's walk lay between them. Outside, a cart bell rang beneath the window."
+        },
+        {
+          "type": "paragraph",
+          "text": "The archivist smoothed the fold. The bell dwindled to a far, thin chime. “Leave room for the path,” he murmured, to the map or to the bell, and did not say which path."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof lifted her head. The archivist put a press-stone on the crease. Neither looked away first."
+        },
+        {
+          "type": "paragraph",
+          "text": "His press-stones sat along the table's lip, river-flat, six in a rack cut for seven. One is always missing; it is the first thing an apprentice learns and the last thing anybody finds."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then he tried to enter the egg in the book. First, as archivists do, he pencilled it small in the margin in the makers' old shorthand, to see whether it would bear ink: .[egg], a thing that stays where it is put. The pencil skidded. He rubbed it out and tried ~[egg], a thing still on its way. That one held, faint as a hair.",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "So he dipped the pen. Egg, one. Dawnward field. Unclaimed. The ink gathered into beads and rolled off the page.",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "He tried a second pen, and then the good steel nib he kept for boundary disputes. Boof waited."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maps keep what has happened. An unspent wish has not happened yet, and the page had nowhere to put it."
+        },
+        {
+          "type": "paragraph",
+          "text": "At last he pegged the page on the drying-line, since a stubborn entry sometimes sets when nobody is watching. The beads ran down and dropped into the trough until the page hung clean as a washed collar, all but the pencilled tilde. Below, the ink sat in one black drop and would not mix with the water."
+        },
+        {
+          "type": "paragraph",
+          "text": "He unpegged the page and laid it in the book beside the old field map: an ordinary field, in some long-dead surveyor's brown ink. “First ink stays,” he said. Nobody scrapes the first hand on a map; whatever comes after goes in pencil beside it, so whoever opens the book next can see what changed, and what it changed from. Beside the ordinary field, faint as a hair, the tilde waited."
+        },
+        {
+          "type": "paragraph",
+          "text": "The archivist wiped the table. Boof watched the stone. That, at least, he had known how to hold down."
+        }
+      ],
+      "climate": {
+        "tempo": "morning",
+        "tint": "archive",
+        "hook": "maps-look-away"
+      },
+      "scene": {
+        "vantage": "front paws up on a reading table, the egg between open books that will not hold its name",
+        "light": "high dusty window-light; the egg the warmest thing in a cool grey room",
+        "scent": "old paper, oak-gall ink, rabbit-skin size, cold stone, beeswax—and snuffed candle that does not belong in a library",
+        "edges": [
+          "the egg sits on an open route book that shows no road to where it was found",
+          "ink beads and runs off the page wherever the archivist tries to write it",
+          "the field map ends at the berry rows as if the ground stopped there",
+          "every shelf in the house leans its attention politely away from what has not happened yet",
+          "a waxed drying-line runs along the back wall, maps pegged by their corners over a slate trough; one blank page hangs dripping",
+          "a rack of river-flat press-stones cut for seven holds six; one sits on the fold where two roads touch",
+          "high in the rafters a young owl sits in a loaf-wide gap between rolled maps"
+        ],
+        "hint": "a lamp-warm cracked egg on a reading table in a tall dim archive; open maps and ledgers around it with ink beading and running off the paper; dust-lit air, a working dog's paws on the table edge; cool grey stone, one warm ember source"
+      }
+    },
+    {
+      "type": "section",
+      "title": "Following the Hum",
+      "room": {
+        "spw": "!<sloe_hedge>@boof",
+        "air": "Down the slope with a warm thing at her chest, past a baneberry very sure of itself."
+      },
+      "data-motif": "unspent-wish",
+      "data-foreshadow": "genie",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Outside, the berries still leaned toward the grove, every row combed one way like wet fur. Boof had spent the morning asking a book. The field had been pointing all along."
+        },
+        {
+          "type": "paragraph",
+          "text": "She settled the feed-sack against her chest, where a pup might ride. A fine gold crack had opened at the egg's crown. It looked like a door left slightly ajar. The hum kept its steady measure. Her paws found another."
+        },
+        {
+          "type": "paragraph",
+          "text": "Down the slope. Past the fogged cold-frames, past the last row, to the sloe hedge where the field gave up being a field. There she paused. Behind her stood a house full of maps. Ahead lay the way the berries remembered."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the hedge-bottom lay a scatter of baneberries, plum-black, a thorn on every stem, dropped where nobody picks. Boof smelled what they were saying before she reached them, cold and very sure of itself: that whoever carried a warm thing into the grove would come out without it. Baneberries tell you what will go wrong, the field-hands warn, and then it goes wrong because you were told. Boof put a paw on the nearest, the way the field-hands do, and leaned. It split with a small sour sound and said nothing more.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "She went ahead."
+        }
+      ],
+      "climate": {
+        "tempo": "morning",
+        "tint": "hearth",
+        "hook": "following-hum",
+        "strength": 1.05
+      },
+      "scene": {
+        "vantage": "low behind Boof as she leaves the map-house steps, the treeline dark at the bottom of the slope",
+        "light": "clear cold morning; the egg glowing gold against her chest, the grove in shadow ahead",
+        "scent": "warm shell, cold air, and the green breath of the grove rising uphill to meet her",
+        "edges": [
+          "the egg rides in a feed-sack sling against Boof's chest",
+          "a hairline of gold has opened along the shell's crown, shaped like a door left ajar",
+          "the berry rows behind her still lean downhill, pointing the way a granting once went",
+          "the treeline at the bottom of the slope is already whispering"
+        ],
+        "hint": "a working dog descending a frosted slope with a glowing lamp-warm cracked egg slung against her chest, a line of gold light opening on the shell; a dark whispering treeline below, berry rows leaning the same way; cold morning blue, one warm carried light"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "&(grove_mouth)@boof",
+        "air": "One bent honk out of the trees, nine geese a beat behind, and the egg humming in time."
+      },
+      "climate": {
+        "tempo": "sunset",
+        "tint": "ember",
+        "hook": "on-the-trail"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Evening laid long light across the field. Boof was hungry; somewhere uphill a kitchen was {{supper-smell}}, and the smell followed her like a dog that had not been told to stay. The egg was warm. For a while, that was all. Behind her, the berries glowed under their leaves. Ahead, the first trees crowded close.",
+          "slots": {
+            "supper-smell": {
+              "clock": "hour",
+              "variants": [
+                "frying onions",
+                "toasting oatcakes",
+                "stewing leeks in butter",
+                "roasting the last of the parsnips",
+                "browning butter for pancakes"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Then a sound came out of the grove. HONK."
+        },
+        {
+          "type": "paragraph",
+          "text": "Long, bent, and rather pleased with itself. Like a goose that had learned jazz. Boof stopped with one paw raised. The egg's hum slipped into time with it. She had heard it once already, that morning, with her nose in a berry, and could not have said which time was the first."
+        },
+        {
+          "type": "paragraph",
+          "text": "High over the treeline, nine geese crossed the last light in a ragged, swinging line and answered, each honk a little behind where a sensible goose would put it. Jazz-geese, people called that kind, and shut their windows."
+        },
+        {
+          "type": "paragraph",
+          "text": "She waited for a second note from the grove. Leaves stirred. Nothing more."
+        },
+        {
+          "type": "paragraph",
+          "text": "She put her paw down and entered the trees."
+        }
+      ],
+      "scene": {
+        "vantage": "the mouth of the grove at sunset, Boof a dark shape against amber, the treeline swallowing the light ahead",
+        "light": "level amber behind, deep teal shadow under the trees ahead; the egg the one steady warm point",
+        "scent": "warm stone of the shell, cold coming up from the grove, the sun leaving the field",
+        "edges": [
+          "the berry rows behind glow like banked coals, all leaning one way",
+          "the egg's crown-crack shows a thin line of gold in the dusk",
+          "a single far-off honk hangs in the air over the first dark trees",
+          "the trail ahead is open and unwished",
+          "nine geese cross the last light in a ragged swinging line, honking a beat off"
+        ],
+        "hint": "a dog silhouetted at the mouth of a dark grove at sunset, a glowing cracked egg slung against her chest, amber berry field behind, teal shadow ahead; one bent brass note hanging in the air; elegiac and mysterious, a warm point of light entering darkness"
+      }
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "Boof is a dog based on Spwashi's dog. She works for the land, not an owner—paid in blueberries, honest scents, and trails that end in something real. Her wants are small, and small wants are the hardest magic."
+      },
+      {
+        "description": "Boonberries are blueberries a wish once passed over. Each holds a drop of the granting; they wake when they remember being wished over. They grow in cold weather only because ants warm the soil beneath them with a small, patient magic—the ant-hearths, a warmth the town spends without naming."
+      },
+      {
+        "description": "The egg is an unspent wish—the last item in the ledger of a Discount Genie who closed his practice. Its hum is a held breath: a sentence stopped one word before the wishing word."
+      },
+      {
+        "description": "Boon.land's records hold only what has happened. An ungranted wish has not happened yet, so ink beads off the page; the maps end where its hum begins."
+      },
+      {
+        "description": "The field remembers a direction before the people do—the berries lean toward the grove, the way a granting once went."
+      },
+      {
+        "description": "A hairline crack shaped like a door left ajar opens along the egg's crown as it warms. Something inside is waiting to be finished, not hatched."
+      },
+      {
+        "description": "The grove downhill keeps echoes and will not be named after dark; Boof carries the wish toward it. (Chamber 02.)"
+      },
+      {
+        "description": "At dusk, one far-off HONK rises from the treeline—one note, like a goose that learned jazz. It is a signature, though no one has met the signer yet."
+      },
+      {
+        "description": "Torch-ants keep the field's lit streets along the berry roots all winter. They are businesslike and particular about torches: one that goes out at the wrong corner stops the whole street until it is relit from the right one. When Boof's digging cut a street, they detoured around the break, and one tested its torch against the egg like a lamplighter testing a wick, and went home brighter."
+      },
+      {
+        "description": "The map-house hangs new maps on a drying-line over a slate trough; an entry that will not take ink drips back into the trough and sits there unmixed. Its press-stones live in a rack cut for seven that holds six — one is always missing. A young owl roosts in a loaf-wide gap in the rafters."
+      },
+      {
+        "description": "Archivists pencil an entry small in the margin, in the makers' old shorthand, before they ink it, to see whether it will bear. The egg would not take .[egg], a thing that stays where it is put; it held only ~[egg], a thing still on its way."
+      },
+      {
+        "description": "Steam from the warm furrow fell back as warm snow — what children call a hearth-drift, and make by a method they explain only to other children. The field made one by itself."
+      },
+      {
+        "description": "First ink stays: the map-house never scrapes the first hand on a map. Whatever comes after goes in pencil beside it, so the next reader can see what changed and what it changed from. The egg's only entry is a pencilled tilde beside an ordinary field."
+      }
+    ]
+  },
+  "table": {
+    "place": "The dawnward field at first light: frost-skinned berry rows, a fence leaning into last year's weeds, the miller's scraping-post, and one furrow steaming where it ought to be iron-hard. Lie with an ear to the rime and you can hear the torch-ants keeping their corners underneath, a dry ticking like seeds in a gourd. Uphill, the map-house: oak-gall ink and cold slate, new maps pegged on the drying-line like washing, a rack of press-stones cut for seven that holds six, and a young owl shelved in the rafters. Downhill, past the sloe hedge, the grove nobody names after dark.",
+    "light": "Grey dawn over white frost, the only warm light leaking up out of the ground; high, dusty window-light in the map-house by mid-morning; and by evening a long amber that leaves the berry rows glowing under their leaves like banked coals, every one of them leaning the same way.",
+    "people": [
+      {
+        "name": "Boof",
+        "want": "to read the field the way she reads it every morning, and to learn who left something warm in it without leaving a trail",
+        "voice": "Nose before name. She appreciates a blueberry, follows an honest scent, works for the land and is nobody's to send."
+      },
+      {
+        "name": "the archivist",
+        "want": "to get the morning's entries into the book before the frost lifts, and to find the seventh press-stone, which he has stopped admitting he looks for",
+        "voice": "Talks to maps like nervous horses; pencils before he inks, never scrapes, and murmurs his rules aloud in case the paper forgets them."
+      },
+      {
+        "name": "a frost-eared child",
+        "want": "to hear every ant-street in the field, and to find out who taught the field to make warm snow",
+        "voice": "Cup an ear to the floor. Wait for the quietest person to make a sound. You hear a whole street in it."
+      },
+      {
+        "name": "a torch-ant street-warden",
+        "want": "every torch on its street lit from the right corner, and nothing dug through it",
+        "voice": "Carry a pin of light between finger and thumb. Every time a big boot comes near, hold perfectly still. The whole street stops with you."
+      }
+    ],
+    "hooks": [
+      "Get the last light home. One of you leads a torch-ant down a root with a fingertip. Another plays the child whose mitten is frozen to that very spot. The rest tap the marching feet. When the tapping stops, only the child can see why. What would make you leave a good mitten behind?",
+      "A dark corner. A torch went out at the wrong corner overnight and a whole ant-street has stopped; one berry row is freezing through, and the frost is feeling its way toward the miller's cellar. The ants will not take a light from a lantern, a candle or a well-meaning stranger. Find the right corner, on streets no map has room for, and wait to be allowed.",
+      "A boundary that will not take ink. Two neighbours bring a fence dispute to the map-house, and the good steel nib the archivist keeps for boundary disputes takes only one of their lines; the other beads off the page and drops into the trough. Something one of them is claiming has not happened yet. Find out what, before it does."
+    ],
+    "encounters": [
+      "Children lying with their ears to the rime shush you hard: an ant-street is ticking under your boots, and one careless step puts a corner out.",
+      "Steam off a warm furrow meets the cold and comes down as snow that does not sting. The children call it a hearth-drift and will explain the method only to another child; one of you will have to be one, convincingly.",
+      "A scent-trail through the rows — vole, frost-bitten clover, the sour ghost of a fox who thought better of it — ends at a whole wheel of cheese gone into the ditch to think things over. Somebody is missing a cheese and will want to know who found it.",
+      "A cart bell rings under the map-house window while a map lies folded on the table; for as long as it rings, two roads a day's walk apart lie touching along the crease, and the archivist reaches for a press-stone.",
+      "The young shelf-owl in the rafters will not let anyone shelve a rolled map in its loaf-wide gap. It is keeping the space for something nobody has written yet, and says so with its beak.",
+      "At dusk nine jazz-geese cross the last light in a ragged, swinging line, each honk a little behind the beat. Every window on the lane shuts. In the downhill trees, something answers once."
+    ],
+    "finds": [
+      {
+        "wonder": "torch-ants",
+        "use": "Follow the brightest torch-ant: they test their torches against anything warm and unfinished and go home a shade brighter, so a bright one has just come from something worth finding. The catch: cut a street and they detour without complaint, but a torch out at the wrong corner stops the whole street, and a stopped street is a frozen row by morning."
+      },
+      {
+        "wonder": "drying-line",
+        "use": "Peg a page on it and leave the room. An entry that is so will set while nobody watches; one that has not happened yet beads off and drops into the trough, unmixed. The catch: it tells you only that a thing is not yet so, never what it will be — and the archivist counts his pegs."
+      },
+      {
+        "wonder": "press-stones",
+        "use": "Borrowed from the rack, one holds flat anything that keeps curling: a map, a letter, an argument somebody keeps unfolding. The catch: the rack is cut for seven and holds six; take one and it holds five, and the archivist knows before you reach the door."
+      }
+    ],
+    "bracework": {
+      "spw": "[map @ field]",
+      "does": "A window the size of a page. Look in and you see the map as the field sees it: every ant-street, scent-trail and leaning row drawn in, for as long as you can hold your breath.",
+      "costs": "Perspective changes both sides a little. The map keeps one line it cannot account for, which the archivist must pencil beside the first ink, never over it; the row that did the watching forgets for a day which way it was leaning. And the torch-ants will want to know whose warmth you borrowed."
+    },
+    "question": "When a berry leans its light toward one of you instead of toward the grove, what unfinished thing are you carrying?"
+  }
+}

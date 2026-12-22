@@ -1,0 +1,556 @@
+{
+  "chapterNumber": 11,
+  "title": "The Crown Was Wasps",
+  "logline": "BaneWAP seizes the egg and wishes huge — and the wish grants at once, minimum-viable, an empire hollow as a rented crown.",
+  "hub": "BaneWAP wishes huge — and it grants at once, minimum-viable, an empire hollow as a rented crown.",
+  "epigraph": "A grand wish grants easily. It is the finishing that never comes.",
+  "description": "Chapter 11 of Lore.Land: The Crown Was Wasps. BaneWAP snatches the unspent wish and wishes an empire; karmic momentum obliges one coincidence at a time, delivering it mediocre and hollow. Bloom arrives before seed, his hoarded berries wake inside him, and the egg — unfinished, unfinishable — rolls back warm to Boof's paws.",
+  "mood": "awakening",
+  "period": "spring",
+  "pillars": [
+    "code-craft",
+    "wonder",
+    "intrigue"
+  ],
+  "topics": [
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html"
+    },
+    {
+      "id": "experience",
+      "label": "Wish-physics",
+      "href": "/scriptorium/#experience-path"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "voice",
+      "label": "The Boonberry Fool",
+      "href": "/world/civic-magic.html#fool"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 10 · Bone.land",
+      "href": "/book/chapter/10/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html",
+      "kicker": "World"
+    },
+    {
+      "label": "bane.land · the minimum viable empire",
+      "href": "/?/bane.land/*the-minimum-viable-empire",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 12 · Furrow",
+      "href": "/book/chapter/12/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html",
+      "terms": [
+        "berry",
+        "berries",
+        "hoarded",
+        "sweet",
+        "bitter",
+        "crust",
+        "filling",
+        "crown-wasps",
+        "crown-wasp",
+        "early bees",
+        "early bee",
+        "rehearsal moths",
+        "rehearsal moth",
+        "bloom garden",
+        "quince",
+        "blackthorn",
+        "bee-skep"
+      ]
+    },
+    {
+      "id": "experience",
+      "label": "Wish-physics",
+      "href": "/scriptorium/#experience-path",
+      "terms": [
+        "wish",
+        "coincidence",
+        "momentum",
+        "correction",
+        "grant",
+        "granted",
+        "empire"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "egg",
+        "crack",
+        "door",
+        "crown",
+        "shell",
+        "warm",
+        "gold",
+        "paper crown",
+        "wasp-work"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "!(bloom_garden)@banewap",
+        "air": "Every bud opens at once, for him, with a sound like a drawer pulled out. The empire arrives in pieces."
+      },
+      "data-mood": "awakening",
+      "data-motif": "egg",
+      "climate": {
+        "tempo": "morning",
+        "tint": "gold",
+        "hook": "bloom-before-seed"
+      },
+      "scene": {
+        "vantage": "dog-height on the road out of Bone.land, the feed-sack sling suddenly light, BaneWAP's banker-crust silhouette only a few paces off, the egg in his tin lockbox",
+        "light": "clean morning light going strange at the edges, as if the sky were being rented",
+        "scent": "sap and sloe-blossom, a sun-warmed straw bee-skep, then cold pastry, bitter berries, wasp paper, and under it all the warm-iron scent of the egg receding fast",
+        "edges": [
+          "BaneWAP's crimped banker's crust flakes as he runs, dropping bitter crumbs that no bird will take",
+          "the egg glows through his tin lockbox like a coal through a keyhole",
+          "behind them the ringing timbers of Bone.land still hang in the air, unblinking",
+          "the road ahead is already, impossibly, rearranging itself to be convenient for him",
+          "the road runs through an old bloom garden gone to riot: quince over the walls, blackthorn in white flower, a moss-thick sundial",
+          "early bees wait, humming, at quince buds that have not opened"
+        ],
+        "hint": "knee-high view through quince blossom, a woman balancing a loaf on her hip directing a lattice-crusted emperor as he shifts a cheap gilded chair out of her way, brass tacks and raw pine visible underneath, shadow of a paper crown in flight"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Below Bone.land the road ran through an old bloom garden nobody had kept for years. Quince had gone to riot over the walls, the blackthorn hedge stood white with flower, and a moss-thick sundial pointed at the wrong hour without minding. Boof smelled sap, sloe-blossom, {{garden-scent}}. Then cold pastry.",
+          "slots": {
+            "garden-scent": {
+              "clock": "hour",
+              "variants": [
+                "a straw bee-skep warming in the sun",
+                "dew lifting off the moss-thick sundial",
+                "wild garlic bruised along the wall-foot",
+                "violets keeping to the cool of the wall",
+                "old brick warming under the quince"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "It happened between one honest sniff and the next. Where the frame's note still hung in the air, Mr. BaneWAP stopped shadowing and simply took — banker's crust cracking with the effort, tin lockbox open and shut, the egg gone from Boof's sling before her growl could finish forming. He did not run far. He did not need to."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Behold!” he announced to the bloom garden, which had not asked. “A wish the size of an empire, spent all at once, and not one clause about giving it back.” There was a clause. There is always a clause. He had written it himself, at the bottom, very small, and he never read the bottom of anything.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "All around the rise, on the shut quince buds, the early bees were already waiting. They come a week before the blossom and hum at closed petals as if the bloom owed them. Boof had always thought it a poor way to spend a spring."
+        },
+        {
+          "type": "paragraph",
+          "text": "He had been saying it for a week, to anyone who would stand still: an empire, whole, at once. That is how a baneberry foretells, and he was made of them. Say a thing that will go wrong often enough, and loudly enough, and the world begins arranging itself to have heard you. Boof had smelled it on the wheel-tracks all the way down from the pass: not the crust, the saying, cold and plum-dark and sure of itself. Nobody had stepped on it in time.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "He stood on a low rise with the warm shell in both crimped hands and wished the wish he had been drafting since the auction failed: an empire, whole, at once. And the wish — this is the part no one had priced — granted instantly. It was a moment of  ",
+          "children": [
+            {
+              "type": "custom-awakening",
+              "content": "bloom before seed"
+            },
+            {
+              "type": "text",
+              "text": ". Every bud in the garden opened at once, for him, with a sound like a drawer pulled out. The early bees went in and came straight out again. A flower opened on demand has not had time to fill."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Over the wall came the beekeeper whose skeps stood along its foot, her veil half on. Her bees were walking the open petals and coming away with nothing. She looked at the flowers, and at the pie on the rise, and said to nobody who would listen, “Open nothing before it has filled.” Then she went down the row stopping each skep door with a twist of grass, so her bees would stay home until there was something to fetch. It has been the beekeepers’ rule ever since."
+        },
+        {
+          "type": "paragraph",
+          "text": "A {{coincidence-deed}} blew against his crust. A road bent to end at his feet. A distant clerk misfiled a fortune in his name. By the time he drew breath to say “my empire,” he had one.",
+          "lean": "bane",
+          "slots": {
+            "coincidence-deed": {
+              "clock": "day",
+              "variants": [
+                "barn deed",
+                "mill deed",
+                "orchard deed",
+                "quarry deed",
+                "pasture deed"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "It arrived second-hand."
+        },
+        {
+          "type": "paragraph",
+          "text": "It arrived in pieces. The throne came first, shed at the garden gate by a players' wagon that hit a rut at the convenient moment — a stage prop, gilt over pine. The throne smelled rented: {{rented-smell}} and other people's sitting. Banners came after, lifted off a dyer's line by an obliging gust, in colors nobody had ordered. Subjects arrived halfway through errands. One still held a loaf. A man with a pen was trying to get her to sign for the honour.",
+          "slots": {
+            "rented-smell": {
+              "clock": "hour",
+              "variants": [
+                "hire-straw",
+                "greasepaint",
+                "stage-dust",
+                "tallow-smoke",
+                "trunk-camphor"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "“Rise,” said the emperor."
+        },
+        {
+          "type": "paragraph",
+          "text": "“I was up at four,” said the woman with the loaf. “Move your chair. You’re in my path.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He moved it. She went by. He moved it back. Six more people were waiting."
+        },
+        {
+          "type": "paragraph",
+          "text": "The crown came last, as crowns do. The wish did not make one; it found one. All spring the crown-wasps had been building in the blackthorn — grey paper chewed from fence rails and old auction notices, ribbed and turreted and very fine — and the nearest of their crowns came loose and settled on his crust. It was beautiful. It was hollow. It was still occupied."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof heard it before he did: a dry, papery hum, a rented thing with tenants. Every rented crown is wasp-work, if you hold it to your ear.",
+          "lean": "bane"
+        }
+      ]
+    },
+    {
+      "type": "custom-awakening",
+      "room": {
+        "spw": "*[split_crust]@banewap",
+        "air": "Deep under the bitter crust a berry wakes, and he tastes what he kept from everyone: sweet, all along."
+      },
+      "data-motif": "berry-memory",
+      "scene": {
+        "vantage": "snout-level with BaneWAP's split crust, where a single hoarded berry has begun to glow through the bitter filling",
+        "light": "one thin gold seam opening inside a dark banker's crust, brighter than the whole rented empire around it",
+        "scent": "old bitter filling going, berry by berry, impossibly sweet",
+        "edges": [
+          "the hoarded berries wake in sequence, ice-of-years sliding off them like sleep",
+          "each waking berry leans its light toward the egg in his hands",
+          "BaneWAP's crust flakes where the sweetness pushes from inside",
+          "crown-wasps trickling out of a grey paper crown toward the sweetness"
+        ],
+        "hint": "macro close-up of a dark bitter pie's cracked crust with hoarded berries waking one by one into gold seams of light inside it, the light leaning toward a warm egg held in crimped pastry hands"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "data-content_id": "awakening-intro",
+          "text": "Deep beneath his crust, a berry woke. The wish had passed through him, leaving its drop of light just as it had in the fields. One seam shone, then another. Warmth worked through the bitter filling. He tasted what he had kept from everyone, himself included. Sweet. It had been sweet all along. Around him, the banners {{banner-motion}}. He made a small sound the throne did nothing to support.",
+          "slots": {
+            "banner-motion": {
+              "clock": "minute",
+              "variants": [
+                "stirred",
+                "lifted and settled",
+                "sagged on their poles",
+                "snapped once and hung still",
+                "turned their wrong colors to the light"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "“It was only ever rented,” he said, to nobody. Then, because a foiled pie always says one thing more than it means to: “The crown was wasps.”",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wasps know sweetness before anyone. The crown-wasps came down out of their paper crown in a slow grey trickle, walked the flaking crust where the sweet was pushing through, and drifted off toward the quince. The crown stayed on his head, empty now. It weighed exactly what it was.",
+          "lean": "boon"
+        }
+      ]
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "$<throne_step>@the_fool",
+        "air": "One tap on the rented throne. Hollow, gilt over pine."
+      },
+      "data-trope": "midas-touch",
+      "data-mask": "bloom",
+      "scene": {
+        "vantage": "the Fool seated on a rented throne-step of the minimum-viable empire, tuning fork resting across one knee, watching the grant fail to finish",
+        "light": "stage-set morning; every banner slightly wrong, and the Fool lit correctly anyway",
+        "scent": "new paint over old wood, bitter crumbs, waking sweetness",
+        "edges": [
+          "the Fool does not stop the theft and does not gloat at the grant",
+          "he taps the tuning fork once against the rented throne and it rings hollow",
+          "his eyes follow the egg, not the empire"
+        ],
+        "hint": "a patchwork fool seated calmly on the steps of a hastily-assembled hollow throne, tapping a tuning fork against it while a bitter pie king glows from within; wry, knowing, unhurried"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "The Midas touch, sampled: everything he grasped turned to more, and none of it to enough. Sound it, send it back sweeter. That is the whole law."
+        },
+        {
+          "type": "paragraph",
+          "text": "He tapped the rented throne once — hollow, gilt over pine — and let the note say what the timber had: interest is owed on every borrowed want."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/11.png",
+        "alt": "A hollow instant empire assembling around a bitter crusted pie whose hoarded berries wake in gold seams; the coal-dark egg still warm at the center of the grant.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The Crown Was Wasps: the empire arrives; the wish does not finish."
+    },
+    {
+      "type": "section",
+      "title": "The Wish That Would Not Finish",
+      "room": {
+        "spw": "~{quince_rise}@boof",
+        "air": "Spent and unspent at once, the egg rolls back down through petals that opened too soon."
+      },
+      "data-motif": "egg",
+      "data-foreshadow": "ninth-honk",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Here is the paradox the timber had circled without naming: a wish only leaves its shell when it is finished, and a wish the size of an empire is never finishable. There is always one more coincidence owed, one more correction pending in some far county where a stranger's luck must be bent to balance a king's. The grant kept arriving and kept not being done."
+        },
+        {
+          "type": "paragraph",
+          "text": "The empire stood, hollow as a rented crown, and the egg in BaneWAP's hands stayed exactly as warm as it had been in the frozen furrow — spent and unspent at once, a note held but not released."
+        },
+        {
+          "type": "paragraph",
+          "text": "The banners had shaken the hedges, and rehearsal moths blundered out into daylight like guests at the wrong hour, a long way from the grove. Their wings carry tomorrow's weather, a little smudged. Today they carried the empire's: rain coming on over a court with no roof, arriving in instalments."
+        },
+        {
+          "type": "paragraph",
+          "text": "The woman with the loaf had made it as far as the garden gate. The road had bent again. There she was at the foot of the throne, rain opening and closing on the wings of a moth on her basket."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Your Majesty,” she said. “May I go home?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "No one answered; the emperor was staring at his own hands. Boof could smell bread cooling in the basket, {{basket-loaf}} still warm on its underside, and dust rising where the throne had scraped the ground. The empire needed this woman to be a subject.",
+          "slots": {
+            "basket-loaf": {
+              "clock": "hour",
+              "variants": [
+                "a seed-loaf",
+                "a rye cob",
+                "a plaited milk-loaf",
+                "a barley bannock",
+                "a crust-gold oat loaf"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "She needed to get the bread indoors before rain; she had read the moth. Boof watched her take one step backward, then another. The banner lifted, and she slipped beneath it."
+        },
+        {
+          "type": "paragraph",
+          "text": "His crimped hands softened. The egg slipped, tipped, rolled down the rise, past a banner dragging in the dust, through quince petals that had opened too soon. Boof stepped forward. It came to rest against her paws, warm as ever. The crack had widened enough to show gold within. She checked the shell with her nose: hot iron, sap, a little sweetened crust. Still humming. Still waiting. She left the crack alone. She had watched a whole garden opened early that morning."
+        },
+        {
+          "type": "paragraph",
+          "text": "That night, wherever she set the sling down, the ground beneath it was busy by morning: torch-lines bent toward the shell from every root within reach, and the frost drew back a hand's width, as if something under the loam had been given more to work with. Whatever was in the egg, it was not keeping its warmth to itself. An early bee was waiting on the sling's knot, as if the egg owed it something too. Boof let it wait."
+        }
+      ],
+      "climate": {
+        "tempo": "morning",
+        "tint": "awakening",
+        "hook": "unfinished-wish"
+      },
+      "scene": {
+        "vantage": "ground-level as the egg rolls downhill back to Boof's paws, the hollow empire out of focus behind",
+        "light": "morning gold on the shell; the empire's banners flat and dim behind it",
+        "scent": "warm shell, crushed grass, sweetness leaking from a broken crust uphill",
+        "edges": [
+          "the egg rolls of its own weight, unhurried, certain",
+          "the crack-door on its crown is a coin wide now",
+          "BaneWAP kneels in his own empire, tasting his hoard for the first time",
+          "the wish remains unspent because it remains unfinished",
+          "rehearsal moths shaken out of the hedge into daylight, tomorrow's rain smudged on their wings",
+          "quince petals opened too soon, drifting under the rolling egg"
+        ],
+        "hint": "a coal-dark egg with a coin-wide door-shaped crack leaking gold, rolling downhill through grass toward a waiting dog's paws; a hollow stage-set empire and a kneeling softened pie blurred behind; warm foreground, hollow background"
+      }
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "=<blackthorn_gap>@boof",
+        "air": "Past the last blackthorn, toward two rivers that have not agreed to forget their springs."
+      },
+      "data-trope": "midas-touch",
+      "data-mask": "beginning",
+      "scene": {
+        "vantage": "looking downhill past Boof and the returned egg toward two great sparkling rivers meeting in the valley below",
+        "light": "high morning sun sparkling on two distinctly colored waters joining at a low bridge",
+        "scent": "mountain river spray, crushed mint, warm hemp rope",
+        "edges": [
+          "the dark berry river and the pale chalk river meet under the wooden bridge",
+          "the seam between them shines like a ribbon of spun gold",
+          "the egg in Boof's sling hums, warm and unspent, toward the water"
+        ],
+        "hint": "panoramic view from a sunny rise looking down at two vibrant rivers merging under a low bridge, with gold current lines; a dog with a warm egg in a sling in the near frame"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "Eight honks sounded. The ninth still sleeps in the shell. Small wishes travel farthest."
+        },
+        {
+          "type": "paragraph",
+          "text": "He pointed downhill, {{downhill-past}}, to two rivers that had not yet agreed to forget their springs, and Boof — who finally almost knew her want — went to meet them.",
+          "slots": {
+            "downhill-past": {
+              "clock": "hour",
+              "variants": [
+                "past the last of the blackthorn",
+                "past the last of the quince walls",
+                "past a stile gone green with moss",
+                "past the garden's last tumbled wall"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "A grand wish grants instantly and minimum-viable: karmic momentum pays it out one coincidence at a time, corrections deferred elsewhere."
+      },
+      {
+        "description": "A wish only leaves the shell when it is finished. An empire-sized wish is never finishable, so the egg survives its own spending and rolls home."
+      },
+      {
+        "description": "BaneWAP's hoarded berries wake inside him — a berry notices the story it is sitting inside — and he tastes his hoard for the first time in years. Sweetness is the correction."
+      },
+      {
+        "description": "Crown-wasps build paper crowns in the bloom garden's blackthorn, chewed from fence rails and old auction notices. BaneWAP's crown was found, not made: wasp-work, beautiful, hollow and tenanted — and the wasps left it the moment his hoard turned sweet."
+      },
+      {
+        "description": "Early bees wait at shut buds as if the bloom owed them. A grand wish opens every flower at once, and a flower opened on demand has nothing in it yet."
+      },
+      {
+        "description": "Rehearsal moths shaken from the hedge wear the empire's weather — rain over a court with no roof, arriving in instalments. A subject who reads the moth goes home with her bread."
+      },
+      {
+        "description": "Open nothing before it has filled: the beekeepers’ rule, learned the morning every bud in the garden opened on demand and held nothing. The beekeeper stopped her skep doors with grass so her bees stayed home until the flowers had something to give; Boof, with the egg back at her paws, left the crack alone."
+      }
+    ]
+  },
+  "table": {
+    "place": "The bloom garden below Bone.land, the morning a wish granted all at once. Quince has rioted over the old walls, the blackthorn hedge stands white with flower and grey with crown-wasp paper, and a moss-thick sundial points at the wrong hour without minding. Every bud is open and nothing in them is ready; on a low rise stands a throne of gilt over pine shed by a players’ wagon, ringed by banners in colours nobody ordered and subjects still halfway through their errands. It smells of sap, sloe-blossom and sun-warm straw skeps — then cold pastry, greasepaint and wasp paper.",
+    "light": "Clean morning light that goes strange at the edges, as if the sky were being rented. By afternoon the moths’ smudged forecast comes true: rain over a court with no roof, arriving in instalments.",
+    "people": [
+      {
+        "name": "the beekeeper",
+        "want": "to keep her bees at home, doors stopped with grass, until the opened flowers have something in them",
+        "voice": "veil half on; gentle with bees, short with anyone who wants anything now"
+      },
+      {
+        "name": "the woman with the market basket",
+        "want": "to get her bread indoors before the rain the moth on her basket promised",
+        "voice": "polite, apologetic, and one step farther backward every time you look"
+      },
+      {
+        "name": "the players’ stage-keeper",
+        "want": "the throne back on the wagon before tonight’s performance two villages on",
+        "voice": "talks like a prompter, feeding you your next line before you have found it"
+      },
+      {
+        "name": "Boof",
+        "want": "the egg back at her paws, by its own weight if it will come that way",
+        "voice": "nose first; growls once and means it; walks beside people, never sent"
+      }
+    ],
+    "hooks": [
+      "The rented throne is due back for a play. A neighbour needs it moved to get her bread home. The actor who rented it has an entrance in three breaths. The emperor will grant any request that lets him stay seated. Start the scene by lifting one corner.",
+      "A clerk far off misfiled a fortune in the emperor’s name, and the deed it belonged to blew against his crust this morning. Carry it back to the household it was meant for before the correction reaches them the slow way, one bent coincidence at a time.",
+      "The beekeeper asks the party to keep the garden shut for a week — no picking, no wishing, no shortcuts — while the flowers fill. Everyone who passes through has an excellent reason to open something now."
+    ],
+    "encounters": [
+      "A deed (roll: barn, mill, orchard, quarry, pasture) blows against someone’s legs and will not come unstuck until they agree to own a little of it.",
+      "A banner in a colour nobody ordered drops over the party, and for the rest of the scene everyone in the garden treats them as subjects of the realm.",
+      "Rehearsal moths blunder out of the hedge wearing tomorrow’s weather; whoever reads the smudge right knows when the next instalment of rain will fall.",
+      "A paper crown comes loose from the blackthorn and settles on the nearest head: beautiful, hollow, and humming with tenants who leave only when the wearer does something sweet.",
+      "Early bees hang humming at something shut — a box, a door, a letter in a pocket — certain it owes them an opening.",
+      "A subject arrives halfway through an errand, still holding a loaf (roll: seed-loaf, rye cob, plaited milk-loaf, barley bannock, crust-gold oat loaf), and asks politely which way is home."
+    ],
+    "finds": [
+      {
+        "wonder": "crown-wasps",
+        "use": "A paper crown from the blackthorn makes strangers defer to whoever wears it, for exactly as long as it stays occupied. Hold it to your ear and you can hear it is rented; the wasps move out the moment the wearer turns sweet, and then it weighs exactly what it is."
+      },
+      {
+        "wonder": "early-bees",
+        "use": "Follow an early bee to whatever is about to open — a bud, a letter, a door, a decision. It waits there humming, and so must you: open the thing before it has filled and it holds nothing at all."
+      },
+      {
+        "wonder": "rehearsal-moths",
+        "use": "Tilt the wings of a rehearsal moth towards the nearest light. One player describes the patch of tomorrow’s weather that shows through. Give the moth to someone with washing out, bread to carry or a crown made of paper. How do they spend the next five minutes?"
+      }
+    ],
+    "bracework": {
+      "spw": "{bud ~ honey}",
+      "does": "A room you can stand in for a minute, where a shut bud dreams of being honey. Step in and you can smell whether the thing you are waiting on will be worth the wait — never what it will hold, only whether it will fill.",
+      "costs": "The minute is borrowed from your own patience: the next time you wait for anything, it takes a minute longer. The box runs on borrowed warmth, and the ants under the walls will notice whose."
+    },
+    "question": "What is your party carrying that has not filled yet — and who among you keeps wanting to open it?"
+  }
+}

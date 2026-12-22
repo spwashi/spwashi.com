@@ -1,0 +1,511 @@
+{
+  "chapterNumber": 26,
+  "title": "The Feast of the Uneven Slice",
+  "logline": "At the Turning of the Year, Bonk City's Great Table spans plaza, gate, and river mist — and asks for exactly one spill so an unclosed circle can turn onward without resetting.",
+  "hub": "Bonk City’s Great Table gathers every voice from both books, one uneven slice spills honestly, and the ring turns onward with the furrow still warm.",
+  "epigraph": "Exactly one pie spills, the sliver stays unrounded, and the ring turns cleanly on.",
+  "inWhich": "Bonk City’s Great Table gathers every voice, exactly one slice spills, and the ring closes whole without resetting",
+  "description": "Chapter 26 of Lore.Land: The Feast of the Uneven Slice. Stretching from Bonk City's plaza past the parcel gate into the winter river mist, the Great Table gathers every neighbour across Books One and Two while confetti cut from voided Thursday slips drifts overhead. The unnamed figure stands ninety degrees to the seating plan, one slice spills cleanly to satisfy the prophecy without erasing its mystery, and in the quiet furrow beyond the town the warm Egg remains unexplained.",
+  "mood": "reflection",
+  "period": "turning",
+  "pillars": [
+    "wonder",
+    "stewardship",
+    "worldbuilding"
+  ],
+  "topics": [
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "provenance",
+      "label": "Posted receipts",
+      "href": "/topics/#provenance"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 25 · The Clowns Wait Politely",
+      "href": "/book/chapter/25/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "All 26 Chambers · Timeline",
+      "href": "/book/timeline.html",
+      "kicker": "Rings"
+    },
+    {
+      "label": "Book One · The Maps That Look Away",
+      "href": "/book/chapter/01/",
+      "kicker": "Begin Again"
+    },
+    {
+      "label": "boon.land · the long table, unset",
+      "href": "/?/boon.land/*the-long-table-unset",
+      "kicker": "Twinned"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise",
+      "terms": [
+        "Great Table",
+        "feast",
+        "slice",
+        "spill",
+        "prophecy",
+        "pie",
+        "BoonWAP",
+        "Turning"
+      ]
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html",
+      "terms": [
+        "Boof",
+        "nose",
+        "furrow",
+        "paws",
+        "ears"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "hat",
+        "lines",
+        "torch-ants",
+        "jazz-geese",
+        "open brace",
+        "egg",
+        "confetti"
+      ]
+    },
+    {
+      "id": "provenance",
+      "label": "Posted receipts",
+      "href": "/topics/#provenance",
+      "terms": [
+        "Thursday",
+        "slips",
+        "washer",
+        "Genie",
+        "BoneWAP",
+        "BaneWAP",
+        "seating"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "section",
+      "title": "The Great Table",
+      "room": {
+        "spw": "^{great_table}@boonwap",
+        "air": "Linen stretching from plaza to parcel gate into river mist, bright with lanterns and voided Thursday slips."
+      },
+      "data-motif": "feast",
+      "data-trope": "exactly-one",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "gold",
+        "hook": "great-table"
+      },
+      "scene": {
+        "vantage": "looking along Bonk City's Great Table stretched end-to-end from the plaza past the parcel gate out into the twilight river mist",
+        "light": "hundreds of amber lanterns warming deep teal winter dusk; confetti of voided paper slips glinting in the breeze",
+        "scent": "steaming boonberry crust, hot spiced cider, clean starched linen, brass forks, cold winter river air",
+        "edges": [
+          "the washer-up seated comfortably in the place of honour while Mr. BoonWAP carries a steaming tray of plates himself",
+          "Clem Furrow, Ida Bell, Noor, the porter, the glazier, Mx. BoneWAP, Mr. BaneWAP, and the Genie off-season gathered along the same cloth",
+          "nine jazz-geese banking in uneven rhythm high across the lantern-lit dusk",
+          "standing ninety degrees to the entire seating plan, the unnamed plain-line figure beneath his calm floating hat beside one spilled amber slice"
+        ],
+        "hint": "at cobblestone height under the feast table, a crumb road lit by tiny torches, a fallen slice crust-up, tangled mop heads, through a gap in the tablecloth two clean hands buttering a roll, many lanterns dissolving into river mist"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "At the Turning of the Year, Bonk City ran its Great Table out past the plaza, straight through the propped-open parcel gate, and down into the cold river mist. Three hundred dent-lanterns swung overhead. From the upper windows, clerks tossed cheerful handfuls of confetti cut from voided Thursday slips — bright specks drifting like {{confetti-kind}}.",
+          "slots": {
+            "confetti-kind": {
+              "clock": "hour",
+              "variants": [
+                "dry snow",
+                "paper petals",
+                "pale chaff",
+                "winter moths"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "The porter turned his brass place marker upside down. He sat beside the carpenter who’d measured the gate. Between them they had three official receipts for one arrival. They tucked two under their chins and used the third to steady the cider jug. Far down the table Clem Furrow was laughing. You could follow that laugh home in a fog."
+        },
+        {
+          "type": "paragraph",
+          "text": "The benches came from locks and kitchens, foundries and schoolrooms. A long cloth covered the gaps. Mx. BoneWAP went under it with a felt mallet. Knock, knock, knock. Halfway down, a small fist knocked back."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Sound,” said the pie, and came out at the other end with a child riding on the handle."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/26.png",
+        "alt": "The Feast of the Uneven Slice: Bonk City's lantern-lit Great Table stretching from the plaza through the parcel gate into river mist, confetti of voided slips falling through teal dusk, Boof sitting watch by the trestle, and the unnamed plain-line figure standing ninety degrees to the seating plan beside one spilled amber slice.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The Feast of the Uneven Slice: one spill kept honestly, so the circle turns onward without resetting."
+    },
+    {
+      "type": "custom-boonberry",
+      "room": {
+        "spw": "&{washer_honour}@washer",
+        "air": "The washer-up sits with dry hands while Mr. BoonWAP learns the honest weight of stoneware."
+      },
+      "data-motif": "feast",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "gold",
+        "hook": "washer-honour"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "At the head of the table sat the woman who had washed four hundred and forty-eight plates. Both hands were dry. Here came BoonWAP, picking his way over the cobbles. He carried a stack of warm stoneware plates out from the bakehouse himself.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "She knew him by his feet."
+        },
+        {
+          "type": "paragraph",
+          "text": "“How many pies?” she called."
+        },
+        {
+          "type": "paragraph",
+          "text": "“One!” cried the table."
+        },
+        {
+          "type": "paragraph",
+          "text": "“How many plates?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“I could tell you,” said Mr. BoonWAP from behind the stack, “if somebody would come and take the top six off my eyes.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Six hands reached out. Six more followed. By the time he got to her, he was carrying one plate. She slid along the bench and made him room."
+        },
+        {
+          "type": "paragraph",
+          "text": "Halfway down the benches, Mr. BaneWAP passed a little stone pot of bitter orchard jam to a delighted clown. The clown spread one careful pinch across a warm wedge and declared it the finest supper of the decade. Mr. BaneWAP murmured “sometimes” into his cuff. He did not take the jar back."
+        },
+        {
+          "type": "paragraph",
+          "text": "Across from them sat the Genie, off-season, balancing a teacup on his palm. Judge Four offered him a little book of dates to settle on a day for tea.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Thursday,” he said, without looking at the book."
+        },
+        {
+          "type": "paragraph",
+          "text": "“What shall we do?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“This.”"
+        }
+      ]
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "@(seating_plan)@boof",
+        "air": "Everyone takes a chair except one ink silhouette standing cleanly at ninety degrees to the cloth."
+      },
+      "data-motif": "hat",
+      "data-trope": "floating-title",
+      "climate": {
+        "tempo": "night",
+        "tint": "hearth",
+        "hook": "seating-plan"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof sat calmly beside the trestle leg with a marrow bone, a heel of fresh bread saved by the neighbour from the bloom garden, and a saucer of roasted boneberries. No ribbon hung at her collar. Nobody asked her for a speech. The Boonberry Fool leaned his heels against the next bench leg with a plain wooden spoon in his belt, eating tart berries off a tin lid without trying to look solemn."
+        },
+        {
+          "type": "paragraph",
+          "text": "“All fed?” called the Fool."
+        },
+        {
+          "type": "paragraph",
+          "text": "“All fed!” came the answer, down the linen and back."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof got up. The Fool knew that look. He laid down his spoon."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Count again.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "From fourteen inches up she saw every boot settled comfortably under the cloth, and one pair of crisp black ink shoes just past the end of the table."
+        },
+        {
+          "type": "paragraph",
+          "text": "The figure in plain lines stood ninety degrees to the entire seating plan, facing out toward the open lane rather than down the benches. One circle, one rectangle, four lines, two dots. Always ink. Above him, the black bowler hat hovered steady in the lantern breeze. It neither landed nor left.",
+          "lean": "bone"
+        }
+      ]
+    },
+    {
+      "type": "custom-awakening",
+      "room": {
+        "spw": "!{uneven_slice}@the_land",
+        "air": "One heel catches a voided Thursday slip, and exactly one warm slice meets the winter cobbles."
+      },
+      "data-motif": "pie",
+      "data-trope": "exactly-one",
+      "climate": {
+        "tempo": "night",
+        "tint": "ember",
+        "hook": "uneven-slice"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Everyone had prepared for the spill. The mimes stood by with invisible mops, the clowns with real ones. The clerks had filed the answer at ten, and the gate-pigeons waited in neat rows on the lintel. Then the great ceremonial pie came down the line — the uneven slice cut slightly wider than its neighbours by the night school’s brass dividers. Ida Bell had chalked it out before baking: three whole measures, then a tenth, then four hundredths more, stopping where honest brass gave way to patience.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "The young clerk who had slipped his lunch under the door was carrying the saucer. A clown bowed. The clerk bowed back. The clown, delighted, bowed lower. The clerk took one step back to give him room."
+        },
+        {
+          "type": "paragraph",
+          "text": "Under his heel, a wet curl of Thursday."
+        },
+        {
+          "type": "paragraph",
+          "text": "Up went the saucer. Down came exactly one warm slice, crust-up on the cobblestones between the table leg and the figure’s ink shoes, right in front of the washer-up."
+        },
+        {
+          "type": "paragraph",
+          "text": "One heartbeat. Two. Three.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Four hundred and forty-eight plates she’d washed. Every eye went to her hands."
+        },
+        {
+          "type": "paragraph",
+          "text": "She used them to butter a roll."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then the whole town dived under the table. Real mops tangled with invisible ones. Nine jazz-geese banked over the plaza, honking all nine notes cleanly, and there in the crack between two stones came a pin of fire. Then another. Then a whole street coming out to supper."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Mind where you put that mop,” said the woman with the loaf. She broke the heel into crumbs and laid them end to end along the kerb. “We’ve got company.”",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ask the clerk what made him spill and he’ll show you the wet paper. Ask the clown and you’ll get a bow so low you’ll have to catch him. Ask a torch-ant and see how long you can keep up."
+        }
+      ]
+    },
+    {
+      "type": "custom-boonberry",
+      "room": {
+        "spw": "~(hallway_brass)@the_city",
+        "air": "Brass horns answer from the river mist while the winter moon keeps its silver gate overhead."
+      },
+      "data-motif": "lantern",
+      "climate": {
+        "tempo": "night",
+        "tint": "amber",
+        "hook": "hallway-brass"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Near the parcel gate, two brass players from the warm-overflow hallways lifted a pocket cornet and a battered slide horn, answering the nine geese in a loose swing. Clem Furrow raised his cider mug toward the lantern smoke and toasted Gravy Davis — whoever he had been, and whichever hallway first taught a locked room to keep time."
+        },
+        {
+          "type": "paragraph",
+          "text": "A ripple of clinking cups ran from the bakery cobbles all the way out to the misty bank. Ida sang the long line they’d made up at school. “An uneven slice lets the ring turn onward without resetting.” She made the last word last three bars. By the end even the carpenter had found a part."
+        },
+        {
+          "type": "paragraph",
+          "text": "High above the river mist, the winter moon silvered the rim of every saucer. On the roofs, for the third time in living memory, all seven weathercocks agreed, and every paper stayed where it was put. Old towpath stories said a quiet door to Boon.land waited up in that white dust whenever a town grew too tidy. Tonight, nobody needed to climb for it.",
+          "lean": "boon"
+        }
+      ]
+    },
+    {
+      "type": "custom-reflection",
+      "room": {
+        "spw": "^{open_ring}@boof",
+        "air": "Beyond the lanterns, the Round Archive keeps its open brace, and the warm furrow stays unexplained."
+      },
+      "data-motif": "egg",
+      "climate": {
+        "tempo": "night",
+        "tint": "teal",
+        "hook": "open-ring"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Fork brass rang again along the linen, and laughter rose warm into the river mist. The figure lifted his shorter right arm once — a brief, quiet turn of one line — and stepped smoothly along the open lane where the lanterns met the meadow. Above him, the hat followed at its exact distance.",
+          "lean": "boon"
+        },
+        {
+          "type": "bracework",
+          "spw": "^{uneven_slice & open_ring}",
+          "gloss": "Integration that keeps its remainder: when one slice spills honestly, thirteen chambers close whole and still leave room for the path.",
+          "maker": "Bonk City"
+        },
+        {
+          "type": "paragraph",
+          "text": "Late that night Boof trotted past the Round Archive. The shell-shaped door stood ajar, an open brace of light on the grass. Leave room for the path. Beyond the wall the dawnward field lay under {{midnight-frost}}.",
+          "slots": {
+            "midnight-frost": {
+              "clock": "day",
+              "variants": [
+                "clear starlight",
+                "silver rime",
+                "calm winter air",
+                "blue midnight"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "The last little light went bobbing round the bend."
+        },
+        {
+          "type": "paragraph",
+          "text": "All home?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof lay down with her ear to the ground."
+        },
+        {
+          "type": "paragraph",
+          "text": "Go on. You count."
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "At the Turning of the Year, Bonk City's Great Table stretches from the plaza through the parcel gate into the river mist, showered with confetti cut from voided Thursday slips."
+      },
+      {
+        "description": "At the Great Table, the unnamed washer-up sits in honour while Mr. BoonWAP carries steaming stoneware plates himself."
+      },
+      {
+        "description": "A single spilled uneven slice satisfies the prophecy while preserving its ambiguity: nobody knows whether it was luck, manners, or arithmetic, only that the ring turns onward."
+      },
+      {
+        "description": "The figure in plain lines stands ninety degrees to the seating plan and leaves still unnamed; out in the dawnward furrow, the Egg remains warm and unexplained."
+      }
+    ]
+  },
+  "table": {
+    "place": "Bonk City's Great Table at the Turning of the Year: endless linen trestles stretching from the lantern-lit plaza through the open parcel gate down to the misty riverbank.",
+    "light": "Warm golden lantern chains swaying through deep winter teal dusk, catching falling confetti cut from voided calendar slips.",
+    "people": [
+      {
+        "name": "the washer-up (guest of honour)",
+        "want": "a second helping of warm pie and nobody sliding a dirty plate within ten yards of her elbow",
+        "voice": "easy laugh, clinks her brass fork against every toast"
+      },
+      {
+        "name": "Mr. BoonWAP",
+        "want": "to carry every tray cleanly and learn how heavy wet stoneware actually is",
+        "voice": "cheerful, slightly breathless, genuinely proud of his apron"
+      },
+      {
+        "name": "the Genie (off-season)",
+        "want": "one cup of hot cider with zero coincidences attached",
+        "voice": "dry, amused, refuses to bring out his pan scale"
+      },
+      {
+        "name": "the unnamed figure",
+        "want": "nothing announced; stands ninety degrees to the cloth and lets the uneven slice fall where it will",
+        "voice": "silent; plain black ink against lantern-lit twilight"
+      }
+    ],
+    "hooks": [
+      "One guest has come to eat and is tired of being asked to work. One has quietly set an extra place. One is carrying the last slice. Pass a saucer round the circle. When somebody calls “Count again!” leave a gap and let the next player invent who comes through it, what they brought and whom they came to thank.",
+      "Nine jazz-geese have landed on the far end of the trestle in the river mist and will not rise until somebody shares the uneven ninth sliver.",
+      "Trace the warm glow beneath the dawnward furrow after the lamps go down — knowing beforehand that the Egg will answer no question directly."
+    ],
+    "encounters": [
+      "A burst of voided-slip confetti drifts across the lanterns, turning every face bright gold for a heartbeat.",
+      "Mr. BaneWAP offers the party a crisp slice brushed with a single honest pinch of bitter orchard jam.",
+      "A clown bows so low he nearly knocks a water pitcher; a mime catches the ripple in mid-air without spilling a drop.",
+      "Nine jazz-geese pass overhead in uneven swinging rhythm, and every cup on the cloth rings softly in harmony.",
+      "Torch-ants form a neat ember ring around a single fallen berry crumb on the cobblestones.",
+      "At the far edge of the lantern light, a bowler hat floats calmly above a quiet silhouette turning down the meadow path."
+    ],
+    "finds": [
+      {
+        "wonder": "jazz-geese",
+        "use": "Give out eight sounds of a meal. A spoon on a cup, a chair drawn in, a crust torn. Keep one beat empty for a guest who arrived late. Take their sound back to the start and see whose tune it has become."
+      },
+      {
+        "wonder": "open-brace",
+        "use": "Leave one deliberate gap at the close of any chronicle so what arrives next year does not have to break the door."
+      }
+    ],
+    "bracework": {
+      "spw": "^{uneven_slice & open_ring}",
+      "does": "Closes a thirteen-chapter ring cleanly without sealing it shut, turning the remainder into momentum for whatever comes after.",
+      "costs": "Nobody gets a perfectly tidy answer; the prophecy stays slightly crooked on purpose."
+    },
+    "question": "When the feast ends whole, what uneven sliver do you leave on purpose so the story can keep turning?"
+  }
+}

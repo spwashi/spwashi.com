@@ -1,0 +1,242 @@
+# Exactly One Pie: the levels — each chapter's music, and the rhythm hidden in it
+# Read at runtime (book/scripts/home/pie/story/level-sheet.mjs); npm run book:check
+# reads it again with the Spw interpreter (book/scripts/vendor/spw-seed.mjs) and holds the two reads to agree.
+# A level is the lanes of one chapter: the tempo they keep, the key they sing in, the motif every catch
+# spells out, and the rhythm the land keeps in one of its rooms. A level may lean: %swing says where in
+# the eighth its off-sixteenths fall (50 even, 66 a triplet; left out, it is even). =develop may order
+# prime, fragment, sequence, retrograde, inversion, augment, answer and resolve for jazz motif memory.
+# The game keeps its own defaults. Under !levels, write one ^chapter[n] with its score first and its road next.
+# Use an unpadded chapter number. The #>level_n anchor gives that score a stable citation.
+# A new rhythm still goes under !rhythms by name.
+# Each level also says how its leg plays, as the chapter develops it (the chapter-tuned trial, pie-game.mjs): &meets
+# what the leg brings in for the first time, &kinds the mix it keeps in its own place, @cast who may come, !schemes
+# what Mr. BaneWAP may try, ~pace how taut the leg is at five points through it (0 to 9), %egg the chance in a hundred
+# that the Egg is passed, ^beat a beat the game plays there. A term left out leaves the game its own rule. !grounds
+# says where the book first names each thing (a phrase book:check finds in that chapter and none before), and !turns
+# what a chapter ends for every leg after it.
+#>lore_land_runtime_pie_levels
+#:surface #!runtime
+#:layer #!pragmatics
+#:status #!live
+
+~<rationale>{
+  A chapter has a voice in the book and a sound in the lanes, and they should rhyme. Each level gives its chapter a tempo (the rows arrive on its beats), a key (a root in hertz, sung pentatonic), a motif (the melody that catches spell out, in semitones above the root), whose theme it carries, and the rhythm the land keeps in one of its rooms. A rhythm is found by playing it: in its room the land keeps it softly, and steps, hops and throws in time with its hits find it. A rhythm found is kept, and plays under the carry from then on (Setup, Music and rhythm). The steps of a rhythm are sixteen to the bar: X a strong hit, x a hit, . a rest. Six chapters lean, each for a reason in its story: the grove answers a beat late (two), the clowns shuffle (six, and most at the nine honks), the oath is counted never quite even (seven), two currents keep one bar (twelve), and the porter knocks three ways (fifteen). A march, a hall and a well stay even. The land keeps its rhythm with the lean, the answers that wait for the pulse wait with it, and a step is heard against it the same way.
+}
+
+!levels{
+  #>level_1
+  ^chapter[1]{
+    %tempo[96] %root[293.66] ~motif[0 2 4 7 9 7] =develop[prime augment answer sequence fragment answer augment resolve] @theme[boof] *rhythm[torch_march] .room["warm_furrow"] ~way["> . > ."]
+    &meets[stone, hole, frost, furrow, baneberry] @cast[boof] ~pace[2 6 4 3 7] %egg[50]
+  }
+  #>level_2
+  ^chapter[2]{
+    %tempo[92] %root[261.63] %swing[58] ~motif[7 4 7 4 2 0] =develop[prime answer fragment retrograde sequence inversion augment resolve] @theme[echo] *rhythm[echo_wrens] .room["forked_path"] ~way["< > < >"]
+    &meets[ditch, puddle] @cast[boof] ~pace[3 4 4 6 4] %egg[20]
+  }
+  #>level_3
+  ^chapter[3]{
+    %tempo[104] %root[329.63] ~motif[0 7 9 7 4 2] =develop[prime sequence answer fragment retrograde sequence augment resolve] @theme[genie] *rhythm[sand_signals] .room["signal_stones"] ~way["> > < <"]
+    &meets[sack] &kinds[stone, stone, hole, hole] @cast[boof] ~pace[3 5 4 6 3] %egg[20]
+  }
+  #>level_4
+  ^chapter[4]{
+    %tempo[88] %root[311.13] ~motif[4 2 4 7 4 0] =develop[prime inversion fragment retrograde inversion sequence augment resolve] @theme[council] *rhythm[crosswind] .room["weather_pane"] ~way["< < > ^ ."]
+    &meets[chair, vane, arrow, horn] &kinds[chair, chair, stone, hole] @cast[boof, banewap] !schemes[wind, tax, relet] ~pace[4 4 7 4 6] %egg[20]
+  }
+  #>level_5
+  ^chapter[5]{
+    %tempo[100] %root[277.18] ~motif[9 7 4 2 4 7] =develop[prime fragment inversion answer retrograde fragment augment resolve] @theme[rift] *rhythm[quiet_rift] .room["crack_gauge"] ~way[". ^ *"]
+    &meets[mime] &kinds[stone, hole, chair, mime] @cast[boof, banewap] !schemes[wind, tax, relet] ~pace[4 6 4 5 4] %egg[20]
+  }
+  #>level_6
+  ^chapter[6]{
+    %tempo[108] %root[349.23] %swing[60] ~motif[0 4 7 12 7 4] =develop[prime sequence fragment answer inversion augment retrograde resolve] @theme[clowns] *rhythm[lantern_glass] .room["lamp_ladder"] ~way["^ ^ . ^ ^ ."]
+    &meets[post, pane, snail, pigeon, boneberry, dividers, march] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[6 5 3 4 6] %egg[20]
+  }
+  #>level_7
+  ^chapter[7]{
+    %tempo[96] %root[293.66] %swing[56] ~motif[2 4 7 4 2 0] =develop[prime answer fragment sequence inversion answer augment resolve] @theme[oath] *rhythm[oath_fruit] .room["oath_stone"] ~way["* . * * ."]
+    &meets[spool] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[4 3 6 3 2] %egg[20]
+  }
+  #>level_8
+  ^chapter[8]{
+    %tempo[92] %root[261.63] ~motif[0 0 2 2 4 2] =develop[prime augment fragment answer sequence fragment augment resolve] @theme[well] *rhythm[well_drips] .room["well_rim"] ~way[". ."]
+    &meets[beaver] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[3 5 4 3 4] %egg[20]
+  }
+  #>level_9
+  ^chapter[9]{
+    %tempo[112] %root[392] %swing[62] ~motif[7 9 12 9 7 4] =develop[prime fragment answer retrograde sequence inversion augment resolve] @theme[honks] *rhythm[nine_honks] .room["eight_shards"] ~way["< > < > < > < >"]
+    @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[5 4 7 4 4] %egg[20]
+  }
+  #>level_10
+  ^chapter[10]{
+    %tempo[84] %root[220] ~motif[0 2 7 9 12 9] =develop[prime retrograde sequence fragment retrograde answer augment resolve] @theme[hall] *rhythm[bone_hall] .room["timber_hall"] ~way["~ . ~"]
+    @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[3 4 6 4 8] %egg[20]
+  }
+  #>level_11
+  ^chapter[11]{
+    %tempo[100] %root[246.94] ~motif[4 7 9 7 4 2] =develop[prime inversion sequence fragment answer retrograde augment resolve] @theme[bloom] *rhythm[early_bloom] .room["bloom_garden"] ~way["^ ^ ^ *"]
+    &meets[throne, bread_neighbor, wasps, banner] @cast[boof, banewap, boonwap] !schemes[wind, tax, relet, march] ~pace[9 6 4 3 2] %egg[70] ^beat[bloom]
+  }
+  #>level_12
+  ^chapter[12]{
+    %tempo[104] %root[329.63] %swing[54] ~motif[0 4 2 7 4 9] =develop[prime sequence inversion answer fragment retrograde augment resolve] @theme[rivers] *rhythm[confluence] .room["bridge_deck"] ~way["< > . > < ."]
+    @cast[boof, boonwap] ~pace[3 4 3 4 2] %egg[20]
+  }
+  #>level_13
+  ^chapter[13]{
+    %tempo[96] %root[293.66] ~motif[2 4 7 9 7 4] =develop[prime augment answer sequence fragment retrograde augment resolve] @theme[door] *rhythm[shell_door] .room["shell_door"] ~way["~ . . . . ~"]
+    @cast[boof, boonwap] ~pace[6 1 2 3 4] %egg[90]
+  }
+  #>level_14
+  ^chapter[14]{
+    %tempo[90] %root[261.63] ~motif[7 4 2 0] =develop[prime fragment retrograde answer inversion fragment augment resolve] @theme[thursday] *rhythm[kept_thursday] .room["frost_lane"] ~way["."]
+    @cast[boof, boonwap] ~pace[2 4 4 3 6] %egg[0] ^beat[thursday]
+  }
+  #>level_15
+  ^chapter[15]{
+    %tempo[108] %root[349.23] %swing[57] ~motif[0 7 4 7 0 9] =develop[prime fragment sequence answer inversion augment retrograde resolve] @theme[porter] *rhythm[parcel_knock] .room["parcel_gate"] ~way["> ^ *"]
+    &meets[clerk, table] &kinds[sack, sack, pigeon, post, table, clerk, dividers] @cast[boof, boonwap] ~pace[4 7 4 4 5] %egg[0]
+  }
+  #>level_16
+  ^chapter[16]{
+    %tempo[104] %root[329.63] ~motif[0 4 7 4 2 0] =develop[prime answer sequence fragment retrograde answer augment resolve] @theme[scullery] *rhythm[scullery_stack] .room["scullery_steam"] ~way["< . > * ."]
+    &kinds[table, chair, clerk, dividers] @cast[boof, boonwap] ~pace[3 5 6 4 3] %egg[0]
+  }
+  #>level_17
+  ^chapter[17]{
+    %tempo[88] %root[311.13] ~motif[0 2 5 7 5 2] =develop[prime fragment answer inversion sequence fragment augment resolve] @theme[pavilion] *rhythm[unasked_stamp] .room["blank_ledger"] ~way["< > ^ . >"]
+    &kinds[chair, clerk, vane, stone] @cast[boof, boonwap] ~pace[3 4 6 5 4] %egg[0]
+  }
+  #>level_18
+  ^chapter[18]{
+    %tempo[100] %root[277.18] ~motif[7 4 2 7 4 0] =develop[prime augment fragment retrograde sequence augment answer resolve] @theme[belfry] *rhythm[flour_hush] .room["flour_cloud"] ~way[". < >"]
+    &kinds[sack, mime, post, pigeon] @cast[boof, boonwap] ~pace[4 7 8 3 2] %egg[0]
+  }
+  #>level_19
+  ^chapter[19]{
+    %tempo[108] %root[349.23] %swing[58] ~motif[0 4 7 9 7 4] =develop[prime sequence retrograde answer inversion fragment augment resolve] @theme[glazier] *rhythm[snail_clear] .room["tariff_pane"] ~way["< . > ."]
+    &kinds[pane, snail, post, clerk] @cast[boof, boonwap] ~pace[4 5 6 4 3] %egg[0]
+  }
+  #>level_20
+  ^chapter[20]{
+    %tempo[96] %root[293.66] %swing[56] ~motif[0 2 5 7 5 0] =develop[prime answer sequence inversion fragment retrograde augment resolve] @theme[canal] *rhythm[third_chime] .room["canal_lock"] ~way["< . > . ^"]
+    &kinds[ditch, puddle, mime, beaver] @cast[boof, boonwap] ~pace[3 5 5 6 4] %egg[0]
+  }
+  #>level_21
+  ^chapter[21]{
+    %tempo[92] %root[261.63] ~motif[0 2 4 7 4 2] =develop[prime fragment sequence answer retrograde fragment augment resolve] @theme[cobble] *rhythm[fourteen_inches] .room["cobble_level"] ~way["> < ^ ~ < >"]
+    &kinds[stone, puddle, post, sack] @cast[boof, boonwap] ~pace[3 4 5 5 4] %egg[0]
+  }
+  #>level_22
+  ^chapter[22]{
+    %tempo[112] %root[392] %swing[62] ~motif[7 9 12 7 4 2] =develop[prime fragment sequence retrograde answer inversion augment resolve] @theme[chute] *rhythm[copper_drop] .room["copper_chute"] ~way["~ > * ~ < *"]
+    &kinds[sack, pigeon, post, clerk] @cast[boof, boonwap] ~pace[5 7 7 5 4] %egg[0]
+  }
+  #>level_23
+  ^chapter[23]{
+    %tempo[84] %root[220] ~motif[0 5 7 5 2 0] =develop[prime augment answer sequence augment inversion retrograde resolve] @theme[night_school] *rhythm[night_dividers] .room["chalk_circle"] ~way["< > ."]
+    &kinds[dividers, chair, table, clerk] @cast[boof, boonwap] ~pace[2 3 5 4 3] %egg[0]
+  }
+  #>level_24
+  ^chapter[24]{
+    %tempo[100] %root[246.94] ~motif[0 3 7 10 7 3] =develop[prime fragment inversion fragment sequence answer augment resolve] @theme[shutters] *rhythm[four_shutters] .room["four_shutters"] ~way["< > < >"]
+    &kinds[pane, chair, clerk, mime] @cast[boof, boonwap] ~pace[4 6 7 6 4] %egg[0]
+  }
+  #>level_25
+  ^chapter[25]{
+    %tempo[104] %root[329.63] %swing[54] ~motif[0 4 7 9 12 9] =develop[prime sequence answer inversion fragment augment retrograde resolve] @theme[vault] *rhythm[hearth_vent] .room["bakehouse_vault"] ~way["< > ^ . * ."]
+    &kinds[sack, table, mime, dividers] @cast[boof, boonwap] ~pace[5 6 8 7 5] %egg[0]
+  }
+  #>level_26
+  ^chapter[26]{
+    %tempo[96] %root[293.66] %swing[56] ~motif[0 2 4 7 9 12] =develop[prime answer sequence inversion fragment retrograde augment resolve] @theme[feast] *rhythm[uneven_slice] .room["great_table"] ~way["< > ^ * . ^"]
+    &kinds[table, chair, dividers, clerk, pigeon] @cast[boof, boonwap] ~pace[4 5 7 5 3] %egg[0]
+  }
+}
+
+!rhythms{
+  *torch_march{ .steps["X...x...X...x..."] !voice[tock] &chapter[1] #name["The torch-ant march"] #says["Four to the bar, under the frost: the torch-ants keep their streets lit by keeping time."] ~"book/chapter/01#the-warm-furrow" }
+  *echo_wrens{ .steps["X..x....X..x...."] !voice[kalimba] &chapter[2] #name["The echo wrens"] #says["A call, and the grove answering a beat late, and not swearing to it."] ~"book/chapter/02#a-beat-late" }
+  *sand_signals{ .steps["X.x.....X.x....."] !voice[shaker] &chapter[3] #name["Two roads, one step"] #says["Two signals so close they could be one, and are not."] ~"book/chapter/03" }
+  *crosswind{ .steps["X..x..x.X...x..."] !voice[tock] &chapter[4] #name["The crosswind's gusts"] #says["Three, three and two: the wind that files the keys smaller."] ~"book/chapter/04" }
+  *quiet_rift{ .steps["X.......X.x....."] !voice[marimba] &chapter[5] #name["Two slips, one harvest"] #says["A long rest, then two slips that try to be one."] ~"book/chapter/05" }
+  *lantern_glass{ .steps["X.x.x...X.x.x..."] !voice[glass] &chapter[6] #name["Lantern glass"] #says["Bonk City's glass rings in threes, a light it does not own."] ~"book/chapter/06" }
+  *oath_fruit{ .steps["X..x..x...x..x.."] !voice[vibes] &chapter[7] #name["An oath paid in fruit"] #says["Counted out berry by berry, never quite even."] ~"book/chapter/07" }
+  *well_drips{ .steps["X.......x......."] !voice[drip] &chapter[8] #name["Drips at the well's rim"] #says["The well keeps a face and a slow time, and steals neither."] ~"book/chapter/08" }
+  *nine_honks{ .steps["X.x.x.x.x.x.x.x."] !voice[honk] &chapter[9] #name["Nine honks, the ninth missing"] #says["Eight honks and a warm place where the ninth should be."] ~"book/chapter/09" }
+  *bone_hall{ .steps["X.....x.....x..."] !voice[bass] &chapter[10] #name["A hall that tells the truth"] #says["Three long beats in a bar of four: the hall's weight, telling."] ~"book/chapter/10" }
+  *early_bloom{ .steps["..x...x...x...X."] !voice[musicbox] &chapter[11] #name["Before the seed"] #says["Every hit a little before the beat, the way the garden blooms before its seed arrives."] ~"book/chapter/11" }
+  *confluence{ .steps["X..x..x.X..x..x."] !voice[kalimba] &chapter[12] #name["Rivers that remember"] #says["Two currents in one bar, each keeping its own name."] ~"book/chapter/12" }
+  *shell_door{ .steps["X...x.x.X...x.x."] !voice[vibes] &chapter[13] #name["The door that stays open"] #says["It knocks, and leaves room after the knock."] ~"book/chapter/13" }
+  *kept_thursday{ .steps["X..............."] !voice[tock] &chapter[14] #name["The Thursday nobody kept"] #says["One beat to the bar, and the rest of the week missing. The field keeps it anyway."] ~"book/chapter/14" }
+  *parcel_knock{ .steps["X..x..X........."] !voice[tock] &chapter[15] #name["The porter's knock"] #says["One stranger, knocked three ways. All three are right."] ~"book/chapter/15" }
+  *scullery_stack{ .steps["X...x..xX...x..."] !voice[drip] &chapter[16] #name["Plates behind the curtain"] #says["Every toast at the front answers with a stoneware rinse at the back."] ~"book/chapter/16#behind-the-curtain" }
+  *unasked_stamp{ .steps["X.x...x.X...x..."] !voice[tock] &chapter[17] #name["Stamps before the question"] #says["Yes and no stamped early, with one open rest the owl keeps clear."] ~"book/chapter/17#the-checkered-pavilion" }
+  *flour_hush{ .steps["X.......x...x..."] !voice[shaker] &chapter[18] #name["Clapper in white air"] #says["One soft puff where the bronze chime belonged, and a silence the whole square hears."] ~"book/chapter/18#the-clapper-in-white-air" }
+  *snail_clear{ .steps["X..x....x..x...."] !voice[glass] &chapter[19] #name["Grazed clear by dusk"] #says["Slow silver loops wiping chalk numerals clean off the pane."] ~"book/chapter/19#the-snails-own-tariff" }
+  *third_chime{ .steps["X..x..X..x..X..."] !voice[kalimba] &chapter[20] #name["Every third chime"] #says["Two swollen lock gates taking turns cleanly without blending their waters."] ~"book/chapter/20#one-gate-at-a-time" }
+  *fourteen_inches{ .steps["X.x.x...X...x.x."] !voice[marimba] &chapter[21] #name["Fourteen inches up"] #says["Boot-heels, grate steam, and ant detours keeping brisk time along the kerb."] ~"book/chapter/21#fourteen-inches-up" }
+  *copper_drop{ .steps["X..x.x..X..x.x.."] !voice[shaker] &chapter[22] #name["Down the copper chute"] #says["Bundles slide down on the strong beat while pink receipts blow back up the off-beat."] ~"book/chapter/22#the-copper-drop" }
+  *night_dividers{ .steps["X....x....x....."] !voice[vibes] &chapter[23] #name["Three widths and a sliver"] #says["Three even steps round the tin, and an honest remainder left ringing."] ~"book/chapter/23#the-string-around-the-tin" }
+  *four_shutters{ .steps["X...X...X...x..."] !voice[tock] &chapter[24] #name["Four shutters in one wall"] #says["Four separate frames knocking out four laws until two swing open together."] ~"book/chapter/24#four-cleanly-opposite-laws" }
+  *hearth_vent{ .steps["X.x..x..X.x..x.."] !voice[bass] &chapter[25] #name["Embers before the latch"] #says["Oak heat and rising yeast pressing steadily against the bakehouse damper."] ~"book/chapter/25#under-one-vault" }
+  *uneven_slice{ .steps["X..x..x.X..x.x.."] !voice[honk] &chapter[26] #name["The uneven slice"] #says["Nine geese overhead, fork brass along the linen, and one honest spill that turns the ring."] ~"book/chapter/26#exactly-one-spill" }
+}
+
+!grounds{
+  *boof{ &chapter[1] #term["Boof"] }
+  *banewap{ &chapter[4] #term["Mr. BaneWAP"] }
+  *boonwap{ &chapter[6] #term["BoonWAP"] }
+  *stone{ &chapter[1] #term["stone"] }
+  *hole{ &chapter[1] #term["the hole"] }
+  *frost{ &chapter[1] #term["frost"] }
+  *furrow{ &chapter[1] #term["furrow"] }
+  *ditch{ &chapter[1] #term["into the ditch"] }
+  *baneberry{ &chapter[1] #term["baneberries"] }
+  *sack{ &chapter[1] #term["feed-sack"] }
+  *chair{ &chapter[4] #term["the bane-side chair"] }
+  *vane{ &chapter[4] #term["weathercock"] }
+  *post{ &chapter[6] #term["bronze posts"] }
+  *pane{ &chapter[6] #term["leaning panes"] }
+  *snail{ &chapter[6] #term["pane-snails"] }
+  *pigeon{ &chapter[6] #term["gate-pigeons"] }
+  *boneberry{ &chapter[6] #term["boneberries"] }
+  *dividers{ &chapter[6] #term["pie-dividers"] }
+  *spool{ &chapter[7] #term["a rolling spool"] }
+  *beaver{ &chapter[8] #term["beavers"] }
+  *throne{ &chapter[11] #term["gilt over pine"] }
+  *bread_neighbor{ &chapter[11] #term["Subjects arrived"] }
+  *wasps{ &chapter[11] #term["crown-wasps"] }
+  *banner{ &chapter[11] #term["Banners came after"] }
+  *clerk{ &chapter[15] #term["The feast clerks keep a slip"] }
+  *table{ &chapter[15] #term["set a second place"] }
+  *bloom{ &chapter[11] #term["Every bud in the garden opened at once"] }
+  *thursday{ &chapter[14] #term["The people were not in this day"] }
+  *clown{ .native[lanes] }
+  *mime{ .native[lanes] }
+  *march{ .native[lanes] }
+  *puddle{ .native[lanes] }
+  *arrow{ .native[lanes] }
+  *horn{ .native[lanes] }
+}
+
+!turns{
+  *banewap{ &from[12] !ends[schemes] &chapter[12] #term["re-sweetened him from the inside out"] ~"book/chapter/12#both-receipts-posted" }
+  *egg{ &from[14] !ends[egg] &chapter[13] #term["On the desk sat the shell"] ~"book/chapter/13" }
+}
+
+# A slip travels between the rented court and the parcel gate, in either order.
+!raincheck{
+  *clerk{
+    #offer["The clerk draws a house on a slip marked DAMAGE. ‘For the woman with the loaf. Did I get it right?’"]
+    #again["‘I’ve drawn her six chimneys. If she says it’s still cold in there, I give up.’"]
+    #answer["‘A crumb?’ He presses it into the window. ‘Oh. Somebody’s home.’ He folds the slip into a roof for your pie."]
+  }
+  *bread_neighbor{
+    #offer["She breaks a crumb off her loaf. ‘Give this to the clerk who drew my house. Tell him it goes in the window.’"]
+    #again["‘He got the stairs right. Even the step we skip.’ She skips it, here in the road."]
+    #answer["‘He’s forgotten the light.’ She sets a golden crumb in the window. ‘Now I’m home.’ She folds the slip into a roof for your pie."]
+  }
+}

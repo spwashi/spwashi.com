@@ -1,0 +1,485 @@
+{
+  "chapterNumber": 17,
+  "title": "Payable on Arrival",
+  "logline": "In the checkered inquiry pavilion, clerks file every answer before anyone poses a question, and an unspent coincidence from the market stone turns up in a tray nobody owns.",
+  "hub": "In the checkered inquiry pavilion, clerks file every answer early while a shelf-owl guards an open slot for an unspent coincidence.",
+  "epigraph": "An answer filed early has nowhere to put the stranger who arrives with four corners.",
+  "inWhich": "clerks file answers before anyone asks a question, and an unspent coincidence turns up as a form nobody owns",
+  "description": "Chapter 17 of Lore.Land: Payable on Arrival. Beneath the checkered tiles of the inquiry pavilion on Council Hill, clerks sort pre-stamped replies into yes-and-no boxes while shelf-owls guard empty pigeonholes. When the figure submits a four-cornered drawing and a blue-inked coincidence from the market stone resurfaces, municipal questionnaires meet a question they cannot fold in half.",
+  "mood": "inquiry",
+  "period": "winter",
+  "pillars": [
+    "intrigue",
+    "worldbuilding",
+    "wonder"
+  ],
+  "topics": [
+    {
+      "id": "provenance",
+      "label": "Posted receipts",
+      "href": "/topics/#provenance"
+    },
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 16 · Behind the Baize Curtain",
+      "href": "/book/chapter/16/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Civic magic",
+      "href": "/world/civic-magic.html",
+      "kicker": "World"
+    },
+    {
+      "label": "bane.land · the form with two boxes",
+      "href": "/?/bane.land/*the-form-with-two-boxes",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 18 · Flour in the Bell-Tower",
+      "href": "/book/chapter/18/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "provenance",
+      "label": "Posted receipts",
+      "href": "/topics/#provenance",
+      "terms": [
+        "ledger",
+        "clerk",
+        "clerks",
+        "form",
+        "tray",
+        "blotter",
+        "pigeonhole",
+        "slip",
+        "box"
+      ]
+    },
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise",
+      "terms": [
+        "coincidence",
+        "oath",
+        "oath-moths",
+        "stranger",
+        "question",
+        "answer"
+      ]
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html",
+      "terms": [
+        "Boof",
+        "nose",
+        "whiskers",
+        "paws"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "checkered",
+        "pavilion",
+        "shelf-owl",
+        "weathercocks",
+        "corners",
+        "ink"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "section",
+      "title": "The Checkered Pavilion",
+      "room": {
+        "spw": "?[blank_ledger]@clerk",
+        "air": "Black-and-white tiles, blotter paper, and six shelves of stamped answers waiting for a question."
+      },
+      "data-motif": "receipt",
+      "data-trope": "records",
+      "climate": {
+        "tempo": "morning",
+        "tint": "archive",
+        "hook": "checkered-pavilion"
+      },
+      "scene": {
+        "vantage": "across a checkered black-and-white stone pavilion floor swept by hilltop cross-breeze dust",
+        "light": "bright cool winter morning slanting between open timber pillars onto stacked blotter pads",
+        "scent": "dry iron-gall ink, blotter dust, cold slate, winter wind off the weathercocks",
+        "edges": [
+          "three clerks at narrow desks stamping YES and NO onto fresh sheets before any petitioner arrives",
+          "tall cedar pigeonholes filled with folded answers, with one wide gap kept clear by a round grey shelf-owl",
+          "outside the pillars, iron weathercocks turning in four disagreed directions",
+          "a plain-line figure standing patiently at the counter holding a four-cornered sheet of blank paper"
+        ],
+        "hint": "an open-sided checkered stone inquiry pavilion on a windy hill; clerks filing answers before questions arrive; cedar pigeonholes with a grey shelf-owl guarding an empty slot; an ink-drawn figure beneath a floating bowler hat holding a square sheet"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "If you wanted an answer in Bonk City you climbed Council Hill. If you wanted to know the question, you stood on the steps and listened to the people coming down."
+        },
+        {
+          "type": "paragraph",
+          "text": "“In part,” said one."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Subject to geese,” said another."
+        },
+        {
+          "type": "paragraph",
+          "text": "A miller coming up the steps took off his cap to let the wind cool his head. He had a very simple question. He went into the checkered pavilion. Sixteen pillars held up the slate roof. The wind had a choice of fifteen ways in."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside, three municipal clerks worked at narrow desks before the noon bell. Thump, blot, fold. Thump, blot, fold. They were stamping {{stamp-words}} onto clean slips and shelving them in tall cedar rows long before any citizen climbed the steps.",
+          "slots": {
+            "stamp-words": {
+              "clock": "hour",
+              "variants": [
+                "settled answers",
+                "approved replies",
+                "neat decisions",
+                "final rulings"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "“Saves half the afternoon,” said the man who ran the place. “We stamp the answers at ten. You bring your question at two. By five we’re all home.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The youngest clerk, whose job was to blot the ink before anyone got it on a cuff, whispered, “What if the question won’t fit?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Then the citizen phrased it carelessly,” the senior clerk replied without looking up. “Every proper civic question comes in two shapes: yes and no. That is why the cedar wall has four hundred pigeonholes and two stamps.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "A miller in a flour-dusted coat stood at the rail, leaning both elbows on a notched measuring stick. He had waited politely through twelve stamps. “Morning,” he said. “Will the wind turn before the winter rye sprouts, or only after the feast bell rings?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The senior clerk did not miss a beat. He pulled a crisp slip from the second row, slid it across the oak counter, and tapped it twice. “Yes, in part. Next, please.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The miller squinted at the paper. “That doesn’t say which half.”",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“The pavilion supplies answers,” the senior clerk said warmly. “Sorting halves belongs to the agricultural ward.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Along the back cedar wall, three hundred and ninety-nine compartments sat packed tight with slips trimmed to one side of a hinge. Only the highest wide compartment stayed empty. Inside it sat a round grey shelf-owl with one amber eye open. Whenever a clerk reached up with a brass stamp, she clacked her beak once, and the clerk remembered another errand downstairs.",
+          "lean": "bone"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/17.png",
+        "alt": "The checkered inquiry pavilion: tall cedar pigeonholes packed with YES and NO slips, a grey shelf-owl guarding one empty slot, and the plain-line ink figure under a floating bowler hat holding up a four-cornered drawing that refuses both trays.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "Payable on Arrival: two boxes on the desk, and a four-cornered sheet that refuses to fold."
+    },
+    {
+      "type": "custom-labyrinth",
+      "room": {
+        "spw": "?{four_corners}@the_land",
+        "air": "Every municipal box has two sides. The drawing placed on the counter has four."
+      },
+      "data-motif": "receipt",
+      "data-trope": "plain-lines",
+      "climate": {
+        "tempo": "day",
+        "tint": "teal",
+        "hook": "four-corners"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The miller stepped aside, folding his yes-in-part into his hatband, and made room for the next visitor at the rail. Nobody had heard boots on the steps. Yet there stood the figure in plain lines — one circle, one rectangle, four lines, two dots, always ink — with his black bowler hat hovering two quiet inches above his head in the hilltop wind."
+        },
+        {
+          "type": "paragraph",
+          "text": "He lifted his left hand and set a square sheet of coarse paper flat on the senior clerk’s blotter. Drawn on it in clean black ink were four right-angled corners pointing out toward four separate edges. Nothing was written inside the middle. No name, no ward, no fee."
+        },
+        {
+          "type": "paragraph",
+          "text": "The pavilion went quiet except for the creak of the weathercocks outside. The senior clerk put on his spectacles, reached across the counter, and turned the sheet ninety degrees clockwise."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Is this a yes?” he asked."
+        },
+        {
+          "type": "paragraph",
+          "text": "The figure did not speak. Plain lines have no throat, and his floating hat stayed level as a spirit bubble."
+        },
+        {
+          "type": "paragraph",
+          "text": "The second clerk leaned over from the middle desk and turned the paper ninety degrees back. “Looks rather more like a no from this angle,” he muttered. “Or possibly a fence plan.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“A fence has a gate,” the junior blotter keeper said. He slid a wooden ruler along all four edges, frowned, and pulled a crumpled circular from his coat pocket. “Wait. The parcel gate sent up a memo last Tuesday. Their revised stationery includes a box for what you do not know.”",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Has the revised stationery arrived?” the senior clerk asked stiffly."
+        },
+        {
+          "type": "paragraph",
+          "text": "“No, sir. The cart broke an axle on the cobbles.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Then until the axle mends, we do not know nothing in this pavilion.” The senior clerk dipped his nib with brisk dignity. “Copy it onto four slips. File one corner under Yes, one under No, one under Deferred, and the fourth under Weather. Let the trays sort their own geometry.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Three clerks copied, blotted, and filed at top speed. Yet when they slid the four cedar drawers home, every single tray stuck half an inch proud of the cabinet. Four right-angled corners simply refused to lie flat in a box built for halves."
+        },
+        {
+          "type": "paragraph",
+          "text": "By the rail, the miller let out a low whistle. “You’ve just jammed the whole hill with one piece of blank paper.”"
+        }
+      ]
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "&(stray_coincidence)@boof",
+        "air": "An old blueberry-stained slip from the market stone waits in a tray nobody claims."
+      },
+      "data-motif": "oath",
+      "data-trope": "right-angle-companion",
+      "climate": {
+        "tempo": "day",
+        "tint": "gold",
+        "hook": "stray-coincidence"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "While the three clerks pried gently at the Deferred drawer with a letter opener, Boof trotted through the open pillars at her own unhurried pace. She ignored the desks entirely. Her dark nose went straight to the lowest cedar shelf, where forgotten slips gather under {{shelf-lint}}.",
+          "slots": {
+            "shelf-lint": {
+              "clock": "day",
+              "variants": [
+                "blotter shavings",
+                "dried quill fluff",
+                "chalk crumbs",
+                "folded string"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Halfway back, wedged behind a green brass paperweight shaped like a sleeping goose, she caught a smell that did not belong to winter ink. Sweet slate. Crushed summer blueberry. The warm, damp chalk of the market stone from half a year ago."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof hooked the folded slip out with one careful claw and laid it cleanly on a white tile. The paper was creased along its middle and stained deep violet along one thumbprint edge."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before the junior clerk could bend for it, two grey oath-moths drifted down from the timber rafters. They circled the slip twice without hurry, touched their antennae to the dried berry groove, and folded their wings flat on top of the paper.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Hold still,” the junior clerk breathed, kneeling beside Boof so his sleeve stayed clear of the wings. He read the fading lines sideways. “Owed to a stranger. Payable on arrival. Witness: warm, and had no pen.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The miller leaned over his flour stick and grinned. “I was at the market stone that morning in Book One! That’s the unspent coincidence from the oath. Everybody thought the rain washed it into the ditch.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The senior clerk peered over the counter as though Boof had dragged a live crab onto his tiles. “That,” he announced stiffly, “is an orphan liability. It arrived in August with no ward stamp. We tried filing it under Asset and it slid onto the floor. We tried Mischief and the drawer bit my thumb.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Maybe it’s waiting for the stranger,” the junior clerk murmured."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Strangers do not have shelf numbers,” the senior clerk said. “Put it back behind the goose before it upsets the afternoon ledger.”"
+        }
+      ]
+    },
+    {
+      "type": "custom-reflection",
+      "room": {
+        "spw": ".{blotter_dust}@clerk",
+        "air": "The owl keeps the gap clear; the unspent coincidence goes back into the open air."
+      },
+      "data-motif": "receipt",
+      "data-trope": "records",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "archive",
+        "hook": "unasked-question"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Nobody put the slip behind the goose. The figure stepped cleanly along the edge of the counter — right arm slightly shorter than the left, never brushing a single desk — and lifted the violet-stained paper by its dry corner without disturbing either oath-moth."
+        },
+        {
+          "type": "paragraph",
+          "text": "He reached up and tapped the wooden lip of the highest pigeonhole where the round grey shelf-owl sat. The owl did not clack her beak. She blinked one wide amber eye, lifted a wing half an inch, and let the unspent coincidence slide neatly into the warm feathers underneath. Then she settled round as a hearth loaf.",
+          "lean": "bone"
+        },
+        {
+          "type": "bracework",
+          "spw": "?{filed_answer & unasked_question}",
+          "gloss": "A probe holding both halves apart: an answer loses its shape the moment it refuses to wait for what asks it.",
+          "maker": "the pavilion shelf-owl"
+        },
+        {
+          "type": "paragraph",
+          "text": "Silence hung under the slate roof for three slow beats. Even the shelf-owls in the rafters above stopped rustling. Then the junior blotter keeper picked up a clean slip, dipped his pen, and drew a neat third box in the bottom margin beside Yes and No. He did not label it."
+        },
+        {
+          "type": "paragraph",
+          "text": "“What is that box for?” the senior clerk asked, peering down his nose."
+        },
+        {
+          "type": "paragraph",
+          "text": "“For whatever walks up the steps next,” the junior clerk said calmly, and slid the slip across the oak to the miller. “Try asking your rye question again on Tuesday. We’ll wait for the wind before we stamp it.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The miller pocketed the fresh slip with a nod, tapped his stick twice on the black tile, and walked out humming. Inside the pavilion, four trays still stood half an inch ajar, and one empty pigeonhole stayed exactly full enough to hold what had not been asked yet."
+        }
+      ]
+    },
+    {
+      "type": "custom-path",
+      "room": {
+        "spw": "~<bell_hill_path>@boof",
+        "air": "Down the hill steps, a pale puff of wheat drifts out of the belfry louvres across the winter roofs."
+      },
+      "data-motif": "flour",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "gold",
+        "hook": "bell-hill-path"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Outside the pillars, all four iron weathercocks groaned together and swung half a turn toward the town roofs. Boof sneezed a puff of blotter dust off her muzzle and trotted onto the steep stone path leading down from Council Hill."
+        },
+        {
+          "type": "paragraph",
+          "text": "Halfway down the steps, she paused with her ears pricked toward Bonk City’s square. From the timber belfry tower rising above the bakery roofs, a faint white feather of sifted wheat drifted out through the wooden slats into the cold afternoon light. Behind her, two crisp ink shoes stepped cleanly off the last hill tile, and the floating bowler hat turned straight toward the tower door.",
+          "lean": "boon"
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "In the checkered inquiry pavilion on Council Hill, clerks stamp Yes and No answers before petitioners arrive, leaving no tray for a four-cornered drawing."
+      },
+      {
+        "description": "A round grey shelf-owl guards one open pigeonhole in the pavilion wall, keeping space for questions not yet posed."
+      },
+      {
+        "description": "The unspent coincidence from Chapter Seven's market oath resurfaces in the pavilion's orphan tray, verified by two oath-moths and kept unspent under the owl's wing."
+      }
+    ]
+  },
+  "table": {
+    "place": "An open-sided checkered stone pavilion near the crest of Council Hill. Wind off the weathercocks lifts blotter dust across cedar filing walls packed with pre-stamped replies.",
+    "light": "Cool crisp hill daylight sliced into stripes by sixteen timber pillars, with one amber lamp-oil eye glowing in the highest empty pigeonhole.",
+    "people": [
+      {
+        "name": "the senior inquiry clerk",
+        "want": "every petition sorted cleanly into Yes or No before the bell",
+        "voice": "clipped, polite, deeply suspicious of right angles"
+      },
+      {
+        "name": "the junior blotter keeper",
+        "want": "to smuggle a box for what you do not know onto the official stationery",
+        "voice": "ink-stained fingers, whispers sideways while stamping"
+      },
+      {
+        "name": "a petitioner from the mill",
+        "want": "an answer to a question nobody has ever written a form for",
+        "voice": "patient, leaning on a flour stick"
+      }
+    ],
+    "hooks": [
+      "Put two answers face down before the questioner comes in. The clerk must sell one of them, the miller must learn when to sow, and the owl can sit on any paper it likes. The first person to ask the owl a question gets the blank side.",
+      "An unspent coincidence slipped out of the orphan tray in a crosswind; follow the oath-moths across Council Hill before a merchant tries to cash it twice.",
+      "The shelf-owl has left her pigeonhole empty for the first time in ten years; discover which unasked question finally walked up the steps."
+    ],
+    "encounters": [
+      "A gust lifts twelve pre-stamped YES slips across the checkered tiles; stepping on two at once counts as a municipal quorum.",
+      "Two oath-moths alight on a party member's sleeve, weighing whether the last promise spoken aloud was true.",
+      "A clerk slides a binary questionnaire across the desk where both boxes read YES IN PART.",
+      "Overhead, seven iron weathercocks spin into seven different opinions and stir up a dust devil inside the pillars.",
+      "The shelf-owl clacks her beak once; a hidden drawer pops open containing a slip written in blueberry ink.",
+      "The plain-line figure folds a blank questionnaire into four corners and sets it upright on the windward sill, where it refuses to blow away."
+    ],
+    "finds": [
+      {
+        "wonder": "shelf-owls",
+        "use": "Set an empty shelf-gap aside in your plans; whatever you refuse to fill early stays open for the right arrival."
+      },
+      {
+        "wonder": "oath-moths",
+        "use": "Hold a doubtful slip still at noon; if the grey moths settle flat along its crease, the promise underneath holds."
+      }
+    ],
+    "bracework": {
+      "spw": "?{filed_answer & unasked_question}",
+      "does": "Suspends a premature ruling until the person it touches has spoken their own question aloud.",
+      "costs": "Every desk in the room loses its tidy schedule for the afternoon."
+    },
+    "question": "Which answer have you already filed before letting the room ask?"
+  }
+}

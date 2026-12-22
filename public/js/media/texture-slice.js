@@ -9,7 +9,9 @@
 import { isCoarsePointerEnvironment } from '/public/js/kernel/dom-contracts.js';
 
 const HOST_SELECTOR = '[data-spw-texture-slice]';
-const FAMILIES = Object.freeze(['paper', 'linen', 'harlequin', 'wash']);
+// `auto` hashes into this pool. Adding a family here reshuffles every auto host.
+const AUTO_FAMILIES = Object.freeze(['paper', 'linen', 'harlequin', 'wash']);
+const FAMILIES = Object.freeze([...AUTO_FAMILIES, 'resin', 'cicada', 'mycelium', 'honeycomb']);
 const SLICE_CLASS = 'spw-texture-slice';
 const PARALLAX = 2.25;
 const HOST_ATTRS = Object.freeze({
@@ -48,7 +50,7 @@ function hashSeed(value = '') {
 function familyFor(host, hash) {
   const authored = host.getAttribute(HOST_ATTRS.family) || '';
   if (FAMILIES.includes(authored)) return authored;
-  return FAMILIES[hash % FAMILIES.length];
+  return AUTO_FAMILIES[hash % AUTO_FAMILIES.length];
 }
 
 function canMountOverlay(host) {
@@ -187,6 +189,7 @@ function annotate(host) {
 }
 
 function bindParallax(host, signal) {
+  if (host.hasAttribute('data-rpg-trope')) return;
   let frame = 0;
 
   const onMove = (event) => {

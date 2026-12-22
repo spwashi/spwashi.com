@@ -1,0 +1,624 @@
+{
+  "chapterNumber": 6,
+  "title": "Forgiven into Glass",
+  "logline": "In a labyrinth of lantern-light, Mr. BoonWAP — a warm pie who serves himself and is never smaller — asks Boof the one question she cannot answer yet.",
+  "hub": "Mr. BoonWAP holds court — a warm pie who is never smaller — and asks Boof the question she cannot answer yet.",
+  "epigraph": "A wish you can't say yet is still proofing.",
+  "description": "Chapter 6 of Lore.Land: Forgiven into Glass. Boof winds through streets of glass made from old impacts, past a forgiving kiln and a stall of boxed weathers, and meets Mr. BoonWAP, the sentient boonberry pie who serves himself in slices and is never smaller — while Mr. BaneWAP shadows the gates.",
+  "mood": "labyrinth",
+  "period": "spring",
+  "pillars": [
+    "worldbuilding",
+    "wonder",
+    "intrigue"
+  ],
+  "topics": [
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "voice",
+      "label": "The Boonberry Fool",
+      "href": "/world/civic-magic.html#fool"
+    },
+    {
+      "id": "experience",
+      "label": "Experience path",
+      "href": "/scriptorium/#experience-path"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 05 · Note",
+      "href": "/book/chapter/05/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "kicker": "Topic"
+    },
+    {
+      "label": "boon.land · the lantern exchange",
+      "href": "/?/boon.land/*the-lantern-exchange",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 07 · Oath",
+      "href": "/book/chapter/07/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "lantern",
+        "lanterns",
+        "glass",
+        "pane",
+        "panes",
+        "labyrinth",
+        "lamplighter",
+        "gates",
+        "bonk-kiln",
+        "kiln",
+        "dent-lanterns",
+        "dent-lantern",
+        "chime-gutters",
+        "chime-gutter",
+        "lamp-ladders",
+        "lamp-ladder",
+        "pane-snails",
+        "pane-snail",
+        "# face",
+        ". face",
+        "glazier",
+        "storm-weight",
+        "gate-pigeons"
+      ]
+    },
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html",
+      "terms": [
+        "Bonk City",
+        "boonberry",
+        "boonberries",
+        "pie",
+        "slice",
+        "slices",
+        "warm",
+        "streets",
+        "brace-boxes",
+        "brace-box",
+        "folio press",
+        "folios",
+        "pie-dividers"
+      ]
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html",
+      "terms": [
+        "paws",
+        "nose",
+        "scent",
+        "egg",
+        "wish",
+        "heat"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "${kiln_gate}@boof",
+        "air": "Every pane was once a blow. The kiln melts the hurt out and pours it off clear."
+      },
+      "data-mood": "labyrinth",
+      "data-motif": "egg",
+      "climate": {
+        "tempo": "night",
+        "tint": "ember",
+        "hook": "glass-not-light"
+      },
+      "scene": {
+        "vantage": "at the curb of a crooked street-corner, shoulder leaning against a bronze lamp post that is warm where it was once dented",
+        "light": "deep blue dusk; every lantern along the winding alleys glows from a pane of old-impact glass; long gold reflections across wet stones",
+        "scent": "warm bronze, supper smoke, wet cobbles, lamp oil — and somewhere ahead, unmistakably, hot pie, hot iron from the kiln doors",
+        "edges": [
+          "each lamp post carries its old collision like a civic signature, light pooling in the crease",
+          "a municipal lamplighter taps not with a flame but with a small brass bell — one sharp ring, one golden flare",
+          "the labyrinth of streets glows in a traced network of past impacts",
+          "at the city gates behind her, one archway stays dark, and the dark has a lattice pattern",
+          "the bonk-kiln's iron doors just inside the gate, breathing heat, a soot-furred keeper with tongs",
+          "dent-lanterns throwing bright creases on the wet stones — streets the light remembers, some since moved",
+          "chime-gutters ringing along the eaves in the rain; one rings flat",
+          "a lamplighter folding her hinged lamp-ladder back into a walking staff"
+        ],
+        "hint": "dusk city street at dog height, lamp posts each dented and glowing from the dent; a lamplighter ringing a small bell; lit maze-streets receding; one gate arch behind holding an unmoving lattice-patterned shadow; deep teal night, warm gold pools"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof trotted into Bonk City the way you step into the acoustic chamber of a struck bell. The streets did not follow straight surveyor lines; they formed a ",
+          "children": [
+            {
+              "type": "custom-labyrinth",
+              "content": "Fool’s Labyrinth"
+            },
+            {
+              "type": "text",
+              "text": " of curving bronze posts, rain-slick arches, and leaning panes."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The glass of Bonk City was not blown from river sand alone. It was made of old impacts. Anything struck — a dented kettle, a cart's bent rim, a bell cracked one frost-bitten morning — went to the bonk-kiln, which melted the blow out and poured it off clear. So the panes remembered being struck, and had forgiven it into transparency.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "The kiln stood just inside the gate, breathing a smell like {{kiln-smell}}. Its soot-furred keeper saw the gold crack in the egg's crown and lifted her tongs. “We take cracks,” she said kindly. Boof stepped wide. This crack was not hers to shut.",
+          "slots": {
+            "kiln-smell": {
+              "clock": "hour",
+              "variants": [
+                "a hot coin",
+                "a scorched thimble",
+                "struck flint",
+                "a kettle boiled dry",
+                "a horseshoe off the anvil"
+              ]
+            }
+          },
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "The lanterns were honest in the one way that mattered — they showed light without claiming to be it. Most were dent-lanterns, and every dent threw a bright crease on the cobbles: a street the light remembers. Some of those streets had since moved. Boof followed one round a bakery and came out where she began, smelling of {{bakery-air}}.",
+          "slots": {
+            "bakery-air": {
+              "clock": "hour",
+              "variants": [
+                "bread",
+                "caraway",
+                "treacle",
+                "seed-cake",
+                "hot rye"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Every one of them turned its faceted face toward the warm egg in her sling, casting its heat across the cobbles while owning not a single ember of the flame."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then rain came, fine as {{rain-fine}}, and the city rang. Its chime-gutters are tuned like a shelf of cups, and a sound roof rings bell-bright. Two lanes along, one rang flat. A roofer stopped mid-bite, said “Cobbler's, back corner,” and went off with the rest of his bun.",
+          "slots": {
+            "rain-fine": {
+              "clock": "hour",
+              "variants": [
+                "flour",
+                "sifted sugar",
+                "kiln-ash",
+                "pollen",
+                "chalk-dust"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "A lamplighter came down the lane, ringing each post alight with a small brass bell. At every post she shook her lamp-ladder out of its walking-staff shape in three clacks, climbed, rang, and folded it again. “Pie's that way,” she said. “Everything's that way, eventually.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "And ahead, down the widest winding street, the smell of boonberries baking rose over the rooftops like a second dusk — because the patron of Bonk City was holding court, and the patron of Bonk City is a pie."
+        }
+      ]
+    },
+    {
+      "type": "custom-labyrinth",
+      "room": {
+        "spw": ".<mirrored_alley>@the_labyrinth",
+        "air": "Panes hung backward show you yourself. Follow the silver loops the snails have cleared."
+      },
+      "scene": {
+        "vantage": "standing in a narrow alley between two mirrored bay windows reflecting endless corridors of light",
+        "light": "endless recursive golden reflections bouncing between glass panes",
+        "scent": "rainwater, tallow candles, damp mortar, warm crust",
+        "edges": [
+          "windows lean outward over the alleyway, nearly touching at the eaves",
+          "each pane multiplies the egg's warm silhouette into a hundred false guides",
+          "the true path is paved with cobblestones worn smooth by working paws, and it smells of pie",
+          "silver pane-snail trails looping through the soot, clear windows among the reflections",
+          "a # and a . etched in each pane's lower corner, the whole row hung . face out"
+        ],
+        "hint": "night alley lined with tall leaning glass bay windows reflecting infinite glowing corridors of gold light; a small stout dog pausing at a fork, nose lifted toward a warm smell"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "“Every pane will offer you your own warmth,” said a voice behind the glass. Boof turned. Three reflections turned with her."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Very flattering. Very little supper.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "In the corner of every pane a glazier had etched two marks: # toward the street, . toward the room. The # face travels, glaziers say; it meets rain and strangers. The . face stays home. This whole alley had been hung backward, and every pane was busy staying, showing Boof herself instead of the way.",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "But pane-snails had been at the soot, grazing it off by night in slow silver loops, and where one had passed the glass was forgiven clear right through: no Boof, no warmth, only a wet step, {{through-the-pane}}, a corner. Boof sniffed a trail, chalk and cold rain, and went the way it showed her.",
+          "slots": {
+            "through-the-pane": {
+              "clock": "minute",
+              "variants": [
+                "a cat on a sill",
+                "a sparrow on a railing",
+                "a mop in a pail",
+                "a boot on a scraper",
+                "a crow on a chimney-pot"
+              ]
+            }
+          },
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the corner she lifted her nose. Through the rain and brass came the smell of crust. “There you are,” said the voice. “Glass can show a flame. It can't bake a pie.”"
+        }
+      ]
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "^<lamp_ladder>@the_fool",
+        "air": "One tap of a brass bell into a dent, and the post remembers heat."
+      },
+      "data-trope": "labyrinth-city",
+      "data-mask": "labyrinth",
+      "scene": {
+        "vantage": "looking up at a lamplighter's ladder propped against a glowing bronze post",
+        "light": "golden light pouring down from the lamp crease onto the Fool's face",
+        "scent": "hot glass, brass polish, rain on woolen sleeves",
+        "edges": [
+          "the Fool balances on the top rung with a small brass bell suspended by a cord",
+          "he taps the bell against the post, sending ripples of amber light down the shaft",
+          "below him, water swirls down an iron drain-grate"
+        ],
+        "hint": "a jester perched on a wooden ladder beside a glowing dented lamppost at night, tapping a small brass bell to ignite the light, rain falling"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "A lantern is a bruise that learned to give directions."
+        },
+        {
+          "type": "paragraph",
+          "text": "From the top rung of the lamplighter’s lamp-ladder he tapped the brass bell into a crease, and the post remembered heat. Old impact, sampled; returned as light, with interest. That, he remarked to no one and everyone, is the whole city in one honk."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/06.png",
+        "alt": "Night streets of glass lanterns leaning toward a coal-warm cracked egg, and a wide warm pie holding court at the center of the labyrinth.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "Bonk City: the glass shows the light. The pie is never smaller."
+    },
+    {
+      "type": "section",
+      "title": "The Pie at the Table",
+      "room": {
+        "spw": "?(round_plaza)@boonwap",
+        "air": "Eleven slices out and the pie still whole, and one question she cannot answer yet."
+      },
+      "data-motif": "small-want",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Every street eventually arrived at a round plaza. At its center, on an oak table, a warm boonberry pie held court. Rain had followed them into the plaza in the folds of coats and the soles of shoes. It steamed from the porters' shoulders while they ate."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before pie, the porters ate boneberries off a brazier at the plaza's rim, a paper cone each, the skins blistered black at the edges. In Bonk City they taste of burnt ends: smoke and crust and a dark sweetness that sticks to the paper. They grow on the kiln walls, where the forgiving heat comes through the brick all winter. Grown, not raised, said the brazier-man, handing Boof the last one in a cone a porter had counted wrong, and he said it the way glaziers say the glass forgives. Boof filed the smell beside the kiln's hot coin, where it belonged."
+        },
+        {
+          "type": "paragraph",
+          "text": "A stall between {{stall-neighbour}} and the umbrella-mender sold brace-boxes: small glass boxes with sigil-etched lids, each fogged with a weather nobody had planned. The stall-keeper wrote every lid before she sealed it, so a box could be checked, and refused, before it was made.",
+          "slots": {
+            "stall-neighbour": {
+              "clock": "day",
+              "variants": [
+                "the chestnut drum",
+                "the cider urn",
+                "the toffee pan",
+                "the tinker's barrow",
+                "the bootlace-seller"
+              ]
+            }
+          },
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "{frost & hearth} snowed warm flakes on a thumbnail of hearthstone. (cat & bath) held nothing at all. Boof stopped at [grove @ dog], where cedars no taller than barley turned, very slightly, to look at her. Then every box on the shelf brightened toward the egg.",
+          "lean": "boon"
+        },
+        {
+          "type": "bracework",
+          "spw": "[grove @ dog]",
+          "gloss": "Square braces make a window you can only look into, and the @ lets the grove watch the dog back, which changes both a little.",
+          "maker": "the brace-box keeper"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Only what both nouns agree on,” said the stall-keeper, “and they run on borrowed warmth. A week, if nobody holds them.” Boof stepped back and took her warmth with her. The ants at home would not have approved. They knew where warmth came from.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof settled where she could watch the table legs and the lanes between them, the dropped crumb, the swinging heel, a spoon rescued before it reached the stones. Above her, conversation passed with the plates. Somebody had lost a button; somebody knew a shortcut home; a porter grumbled that the parcel gate's storm-weight groaned on the way up."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the table's end a porter's two children walked brass pie-dividers round a paper pie. It never came out even. There was always a sliver left, thin as a paring, and they argued over it like judges."
+        },
+        {
+          "type": "paragraph",
+          "text": "Between courses their father unrolled something on the table's edge for the younger one to see: a page pressed flat under a sheet of Bonk glass, thin as a leaf and warm from his coat. Under the glass a drawn hill, a drawn dog, a smear where rain had once got in before the glassing and been kept there, forgiven."
+        },
+        {
+          "type": "paragraph",
+          "text": "He turned it over. A second page lay glassed beneath, older, the same hill drawn smaller. Folios, he told the younger one: whenever the story changed you took one to the folio press, which glassed it flat and warm over the last, so nothing known was lost, only layered. Boof put her nose to the edge. It smelled of pressure and heat and, faintly, of the day it was made.",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "The younger one licked a thumb to rub the rain-smear out. “Glass over, never scrape,” said their father before it landed, the glaziers' first law, and the thumb went flat on the glass instead. It left a small print that smelled, to Boof, of boonberry. “Next time this goes under the press, so does that,” said the porter. “Then you're in it.” Across the table a glazier with lead under her nails nodded. “At the map-house they say first ink stays. Same law. Wetter town.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The egg warmed her chest, the ovens warmed her face, and for a little while she could sit among people whose largest unanswered question was whether to have another slice."
+        },
+        {
+          "type": "paragraph",
+          "text": "The knife went in. A slice came out. The pie stayed whole."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof watched it happen eleven times. A lamplighter ate. A porter took seconds. A child who ought to have been asleep licked the plate. Boof checked beneath the table."
+        },
+        {
+          "type": "paragraph",
+          "text": "No second pie."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Enough for everyone!” cried Mr. BoonWAP. He was a pie who could serve himself all night and never get any smaller. “Look at me. Eleven plates gone. How many pies left?”",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "“One!” shouted the table."
+        },
+        {
+          "type": "paragraph",
+          "text": "“There you are. Arithmetic.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Count again,” said the woman who had brought the plates."
+        },
+        {
+          "type": "paragraph",
+          "text": "He counted himself very carefully."
+        },
+        {
+          "type": "paragraph",
+          "text": "She held out both hands. Red across the knuckles. A white ring where the handle of the tray had rested. “How many of me?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof got off the stool. The server sat."
+        },
+        {
+          "type": "paragraph",
+          "text": "“One,” said the pie, much more quietly."
+        },
+        {
+          "type": "paragraph",
+          "text": "Steam rose from the crust. The pie considered the egg. “If you spent the wish tonight, what would you ask?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof opened her mouth. A furrow. A door. The smell of next spring. She could feel the want, but couldn't get its pieces into words. She shut her mouth again."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Good,” said the pie. “Still proofing.” At the far gate, something lattice-crusted shifted in the dark. “Take it out too soon,” he added, more quietly, “and see what you get.”"
+        }
+      ],
+      "climate": {
+        "tempo": "night",
+        "tint": "ember",
+        "hook": "still-proofing"
+      },
+      "scene": {
+        "vantage": "table-height in the round plaza, the egg beside a plate, the pie wide and warm at the center",
+        "light": "lantern-gold pooling on the oak table; the egg and the pie the two warmest things in the city",
+        "scent": "boonberry filling, brown crust, rain on cobbles, warm shell",
+        "edges": [
+          "a broad pie serving itself in slices, never smaller",
+          "eleven plates, one whole pie",
+          "the egg beside it like a guest of honor",
+          "a lattice-patterned shadow keeping to the gate arch",
+          "a stall of fogged brace-boxes at the plaza rim, sigils etched on every lid",
+          "two children with brass pie-dividers and a paper pie that will not come out even",
+          "a glassed folio on the table's edge, a second page layered beneath"
+        ],
+        "hint": "at stool height in a wet lantern plaza, a whole golden berry pie behind eleven empty plates, two red hands held palm up, a dog slipping off the only stool, rain steaming off the diners’ shoulders"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "~<iron_gate>@boof",
+        "air": "A slice kept warm in waxed paper, saved for she cannot say what, and wheel-tracks that smell of hoarding."
+      },
+      "data-motif": "berry-memory",
+      "data-foreshadow": "bane-wish",
+      "scene": {
+        "vantage": "leaving the lantern labyrinth through an iron gate opening onto the open market square",
+        "light": "the glare of a hundred lanterns falls away; ahead, a single ancient stone rests under the moonlight",
+        "scent": "fresh mountain air, crushed blueberries, wet granite, night wind",
+        "edges": [
+          "the lantern city glows behind like a clustered hive of gold sparks",
+          "ahead, the oath stone sits in the center of an empty square",
+          "a second set of wheel-tracks, bitter-smelling, already marks the road she is taking",
+          "over the city's back wall, two sleeping gate-pigeons rising and sinking"
+        ],
+        "hint": "a dog stepping out from the radiant archway of a lantern-filled city into a quiet, moonlit market square centered around a solitary carved stone, cart tracks ahead of her in the dew"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof paused at the last curb of the labyrinth and shook the rain from her ears. She carried a slice of BoonWAP wrapped in waxed paper, and the pie behind her was exactly as large as before, and her wish was still wordless and rising somewhere behind her ribs, and all of that was, apparently, correct."
+        },
+        {
+          "type": "paragraph",
+          "text": "She had not eaten the slice. It was warm through the paper, and she was saving it. She could not have said for what. The glass had shown her light without claiming it. The pie had fed a plaza without shrinking. There were ways of being warm in this world that did not require owning the heat.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Over the back wall, where no street went, a pair of gate-pigeons rose slowly into the lamplight, fast asleep, hung there a moment, and sank out of sight."
+        },
+        {
+          "type": "paragraph",
+          "text": "She stepped past the last glowing pane into the quiet square. Under the open stars waited an ancient stone slab with a deep circular groove carved into its granite top: the place where oaths are given in public and paid in the honest currency of fruit. The wheel-tracks in the dew ahead of her smelled of hoarded berries. BaneWAP had left the gates before her, and he had come this way."
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "Bonk City's glass is made of old impacts — collisions melted down and forgiven into transparency. Its lanterns show light without claiming to be it."
+      },
+      {
+        "description": "Mr. BoonWAP debuts: a sentient pie of boonberries — berries a wish once passed over, each holding a drop of the granting. He serves himself in slices and is never smaller."
+      },
+      {
+        "description": "Asked what she would wish for, Boof cannot say. BoonWAP approves: a wish you can't say yet is still proofing."
+      },
+      {
+        "description": "Mr. BaneWAP shadows the city gates, lattice-crusted, keeping out of the light — and leaves ahead of Boof on the road to the oath stone."
+      },
+      {
+        "description": "The bonk-kiln melts the blow out of anything struck and pours it off as clear glass. Its keeper offered to forgive the egg's crack; Boof stepped wide of the tongs."
+      },
+      {
+        "description": "Dent-lanterns throw bright creases on the cobbles — streets the light remembers, some since moved. Chime-gutters ring in the rain so a roofer can hear which roof leaks; lamplighters' lamp-ladders fold into walking staffs."
+      },
+      {
+        "description": "Glaziers etch # on a pane's street face (the face that travels) and . on its inside face (the face that stays); a pane hung backward shows you yourself. Pane-snails graze soot by night, and their trails forgive the glass clear."
+      },
+      {
+        "description": "A plaza stall sells brace-boxes: pocket weathers combined from two nouns, a sigil, and braces, written on the lid first so they can be checked and refused. They hold only what both nouns agree on and run on borrowed warmth — every one brightened toward the egg."
+      },
+      {
+        "description": "Glass over, never scrape — the glaziers' first law. A folio is never scraped to mend it: the new page is glassed over the old, and a child's thumbprint left on the glass goes under the press with it. A glazier at BoonWAP's table calls it the map-house rule, first ink stays, in a wetter town."
+      }
+    ]
+  },
+  "table": {
+    "place": "Bonk City at lamp-lighting: a labyrinth of crooked, rain-slick lanes where every pane was melted down from something struck and every lantern post is warm where it was once dented. Put a palm to a pane and you can feel, faintly, the blow it forgave; follow the bright crease a dent-lantern throws on the cobbles and you may walk a street that has since moved. The air is hot crust, kiln-iron, lamp oil and wet brass, and every lane winds, eventually, to a round plaza where a pie holds court and is never smaller.",
+    "light": "Deep blue dusk, then lantern-gold pooling in every dent and crease; rain turns the cobbles to long gold mirrors and sets the chime-gutters ringing. In the small hours the lamps burn low, pane-snails come out to graze the soot, and the one clear pane in a backward-hung alley is the only honest window in it.",
+    "people": [
+      {
+        "name": "the kiln-keeper",
+        "want": "one more cracked thing to forgive before the fire banks; a kiln with nothing in it sulks",
+        "voice": "Soot-furred to the elbows and kind as a nurse; reaches for anything cracked with her tongs — “We take cracks” — and takes no for an answer, the first time."
+      },
+      {
+        "name": "the lamplighter",
+        "want": "to finish her round before the rain does, because every dark post is a lane somebody will walk wrong",
+        "voice": "Three clacks of the lamp-ladder, one ring of the bell, and directions that are true eventually: “Everything's that way.”"
+      },
+      {
+        "name": "the brace-box keeper",
+        "want": "to sell a box nobody will regret, which means reading every lid aloud before she seals it",
+        "voice": "Writes first, seals second, refuses third; says “Only what both nouns agree on” the way a baker says “Mind, it's hot.”"
+      },
+      {
+        "name": "the server",
+        "want": "to sit down for one whole slice; the pie is never smaller, and neither is the washing-up",
+        "voice": "Cheerful, rubbing her wrist — “Enough for everyone. Always.” — then a long look at the sink."
+      }
+    ],
+    "hooks": [
+      "Give the host one plate. Every time the host offers seconds, the server names another thing that needs doing before anyone gets them. A hungry guest can take a job or persuade the host to sit down. Who gets the first hot mouthful?",
+      "Someone scraped a folio. A lane's page was rubbed clean to fix a mistake instead of being glassed over, and now three households remember three different streets and none of them can prove it. The glaziers will not press a new page over a hole. Find out what was scraped and why, and rebuild the lost layer from what neighbours, lanterns and pane-snail trails still remember.",
+      "Something in the cobbler's lane has gone cold: the oven, the cat, the cobbler's temper. In a back room, a brace-box bought at the plaza stall — its lid smudged past reading — is fogging a small, glad weather on borrowed warmth. Trace what it is borrowing from, then decide: hold the box and keep its weather, or let it go cold in its week and give the lane its warmth back. The child who bought it has opinions."
+    ],
+    "encounters": [
+      "Rain fine as kiln-ash, and the chime-gutters ring like a shelf of cups — except one roof, two lanes over, ringing flat. A roofer with half a bun asks whoever is nearest to hold his ladder.",
+      "A backward-hung alley: every pane shows the party themselves, warmly lit, flattering and no help at all, until someone finds a pane-snail's clear silver trail and looks through it.",
+      "The kiln-keeper spots something cracked in someone's kit — a cup, a fiddle, a shield — and offers, kindly, to forgive it into glass. It will come back clear, and it will never ring the same.",
+      "By the chestnut drum, two children walking brass pie-dividers round a paper pie demand that an adult judge the leftover sliver. Whoever rules will be argued with, at length, by both.",
+      "A lamplighter's lamp-ladder jams half out of its walking-staff shape. Until it is freed, three lanes stay dark, and the creases on their cobbles point to streets that are no longer there.",
+      "Over the back wall, where no street goes, two gate-pigeons rise into the lamplight fast asleep and sink again; a porter mutters that the storm-weight groaned worse tonight."
+    ],
+    "finds": [
+      {
+        "wonder": "folio-press",
+        "use": "Glass a page flat and warm over the last one: the new story of a place is kept, and the old one stays readable underneath. The catch: a folio only ever gets heavier, nothing pressed comes back out, and the press refuses any page with a scraped hole in it."
+      },
+      {
+        "wonder": "dent-lanterns",
+        "use": "Follow a lantern's bright crease and walk a street the light remembers, including streets that have since moved. The catch: you arrive where the street used to go, which may now be someone's kitchen, and the crease only shows while the lamp is lit."
+      },
+      {
+        "wonder": "brace-boxes",
+        "use": "Etch two nouns, a sigil and braces on the lid and the box fogs into a small weather of only what both nouns agree on. The catch: it runs on borrowed warmth — a week, if nobody holds it — and something nearby goes that much colder. The torch-ants could tell you where from."
+      }
+    ],
+    "bracework": {
+      "spw": "<dent ~ street>",
+      "does": "A passage where a lantern's dent dreams it is a street again: for one crossing you can walk a lane the light remembers, even one that moved away years ago. You can go through. You cannot stay.",
+      "costs": "The lantern it was struck from goes dark for a night, the lamplighter's round comes up one post short, and somebody, somewhere, walks the wrong way home."
+    },
+    "question": "What crack does each of you carry that is not the kiln's to shut — and what would the glass remember of it if you let her?"
+  }
+}

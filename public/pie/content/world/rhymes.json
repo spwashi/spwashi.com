@@ -1,0 +1,4752 @@
+{
+  "note": "The shapes the book writes more than once (book/scripts/tools/rhymes-build.mjs; npm run rhymes:build), found by the workbench parser’s findRhymes over the released chapter mirrors and the trope and character canon. A rhyme is a shape written again with other words (a template with holes); a refrain is the same shape, same words. Each names the tropes it serves; trope-reveal.mjs counts them as evidence a trope has turned. Generated: do not edit by hand.",
+  "source": {
+    "workbench": "34089081",
+    "released": 26,
+    "files": [
+      ".spw/chapters/01.spw",
+      ".spw/chapters/02.spw",
+      ".spw/chapters/03.spw",
+      ".spw/chapters/04.spw",
+      ".spw/chapters/05.spw",
+      ".spw/chapters/06.spw",
+      ".spw/chapters/07.spw",
+      ".spw/chapters/08.spw",
+      ".spw/chapters/09.spw",
+      ".spw/chapters/10.spw",
+      ".spw/chapters/11.spw",
+      ".spw/chapters/12.spw",
+      ".spw/chapters/13.spw",
+      ".spw/chapters/14.spw",
+      ".spw/chapters/15.spw",
+      ".spw/chapters/16.spw",
+      ".spw/chapters/17.spw",
+      ".spw/chapters/18.spw",
+      ".spw/chapters/19.spw",
+      ".spw/chapters/20.spw",
+      ".spw/chapters/21.spw",
+      ".spw/chapters/22.spw",
+      ".spw/chapters/23.spw",
+      ".spw/chapters/24.spw",
+      ".spw/chapters/25.spw",
+      ".spw/chapters/26.spw",
+      ".spw/surfaces/tropes.spw",
+      ".spw/surfaces/characters.spw"
+    ],
+    "skipped": []
+  },
+  "counts": {
+    "found": 117,
+    "kept": 80,
+    "rhymes": 80,
+    "refrains": 0,
+    "held_out": 19,
+    "serving_a_trope": 41
+  },
+  "rhymes": [
+    {
+      "id": "rhyme-01",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 34,
+      "instances": 26,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "template": "&[chapter/_/routes]{ web: _ timeline: _ motif: ~[motif/_]{optional} }",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "distinct": 26
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"/book/chapter/01/\"",
+            "\"/book/chapter/02/\"",
+            "\"/book/chapter/03/\"",
+            "\"/book/chapter/04/\""
+          ],
+          "distinct": 26
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"/book/timeline.html#chapter-01\"",
+            "\"/book/timeline.html#chapter-02\"",
+            "\"/book/timeline.html#chapter-03\"",
+            "\"/book/timeline.html#chapter-04\""
+          ],
+          "distinct": 26
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "chapter-01",
+            "chapter-02",
+            "chapter-03",
+            "chapter-04"
+          ],
+          "distinct": 26
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-02",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 30,
+      "instances": 26,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "template": "%[chapter/_/measures]{ %sections: _ %prose: _ %plates: 1 %voices: _ }",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "distinct": 26
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "7",
+            "6",
+            "9",
+            "8"
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "4",
+            "2",
+            "1",
+            "3"
+          ],
+          "distinct": 5
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "1",
+            "4",
+            "3",
+            "2"
+          ],
+          "distinct": 5
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-03",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 25,
+      "instances": 26,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "template": "~[chapter/_/adaptation]{ intent: \"Readable raw text first, interactive runtime second.\" extension_rule: \"Prefer additive section handles over mutating existing handle meaning.\" test_probe: \"lore:spw-selection + lore:ebook-section-change\" }",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "distinct": 26
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-04",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 22,
+      "instances": 26,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "template": "_: [ handle: _ type: \"figure\" image: _ route: ^[chapter/_/_]{open} ]",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s04",
+            "s05",
+            "s06",
+            "s02"
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"figure/04\"",
+            "\"figure/05\"",
+            "\"figure/06\"",
+            "\"figure/02\""
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"/seeds/2026-03-01/spwashi_lore.land_hero_ab096673-48d1-42cc-806e-88f43001c127.webp\"",
+            "\"/book/images/02.png\"",
+            "\"/book/images/03.png\"",
+            "\"/book/images/04.png\""
+          ],
+          "distinct": 26
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "distinct": 26
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "s04",
+            "s05",
+            "s06",
+            "s02"
+          ],
+          "distinct": 4
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-05",
+      "kind": "rhyme",
+      "head": "Frame",
+      "nodes": 6,
+      "instances": 32,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "template": "[chapter/_/_]",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "distinct": 26
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "made_of",
+            "cast",
+            "lore"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-06",
+      "kind": "rhyme",
+      "head": "Operation",
+      "nodes": 7,
+      "instances": 26,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "template": "^[chapter/_/sections]",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "distinct": 26
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-07",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 6,
+      "instances": 27,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "template": "=_[_]",
+      "holes": [
+        {
+          "kind": "Operation",
+          "fillers": [
+            "palette",
+            ""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "pool",
+            "grove_echo",
+            "legal_pad",
+            "announce"
+          ],
+          "distinct": 27
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-08",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 34,
+      "instances": 24,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "template": "^[chapter/_/spine]{ =prev{ ~_ } =next{ ~_ } weave: _ reading: _ }",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "02",
+            "03",
+            "04",
+            "05"
+          ],
+          "distinct": 24
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\".spw/chapters/01.spw#chapter_01\"",
+            "\".spw/chapters/02.spw#chapter_02\"",
+            "\".spw/chapters/03.spw#chapter_03\"",
+            "\".spw/chapters/04.spw#chapter_04\""
+          ],
+          "distinct": 24
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\".spw/chapters/03.spw#chapter_03\"",
+            "\".spw/chapters/04.spw#chapter_04\"",
+            "\".spw/chapters/05.spw#chapter_05\"",
+            "\".spw/chapters/06.spw#chapter_06\""
+          ],
+          "distinct": 24
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"{} <> <> <> [] {} <>\"",
+            "\"<> <> <> [] {} <>\"",
+            "\"{} <> <> {} <> [] <> {} <>\"",
+            "\"<> {} <> <> [] {} <>\""
+          ],
+          "distinct": 11
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"the telling opens; Boof pads in on a thread of scent; the boonberries kindle; an echo answers in a borrowed voice; the plate catches the light; the telling gathers; the Fool takes the last word and vanishes with it\"",
+            "\"Boof pads in on a thread of scent; a paradox braids the path; the Fool sidles in through a painted door; the plate catches the light; the telling gathers; Boof closes the day with the trail still warm\"",
+            "\"Boof pads in on a thread of scent; the mirror turns its silver; the Fool sidles in through a painted door; the plate catches the light; the telling gathers; Boof closes the day with the trail still warm\"",
+            "\"Boof pads in on a thread of scent; a song slips through the wards; the Fool sidles in through a painted door; the plate catches the light; the telling gathers; Boof closes the day with the trail still warm\""
+          ],
+          "distinct": 24
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "missing-day"
+      ]
+    },
+    {
+      "id": "rhyme-09",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 15,
+      "instances": 35,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        21,
+        23,
+        24,
+        25,
+        26
+      ],
+      "template": "route: ^[chapter/_/_]{open}",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "distinct": 22
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "s02",
+            "s03",
+            "s06",
+            "s01"
+          ],
+          "distinct": 8
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-10",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 48,
+      "instances": 16,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24
+      ],
+      "template": "_: < handle: _ type: _ room: ~<_>@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s04",
+            "s06",
+            "s03",
+            "s07"
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-echo/04\"",
+            "\"custom-boof/06\"",
+            "\"custom-fool/06\"",
+            "\"custom-fool/03\""
+          ],
+          "distinct": 6
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-echo\"",
+            "\"custom-boof\"",
+            "\"custom-fool\"",
+            "\"custom-path\""
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "forked_path",
+            "hill_stairs",
+            "iron_gate",
+            "long_alley"
+          ],
+          "distinct": 16
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_echo",
+            "boof",
+            "the_stranger",
+            "the_fool"
+          ],
+          "distinct": 6
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Her own younger voice says follow me, and the path forks only to meet itself again.\"",
+            "\"Down steps dished by boots that disagreed, toward two claims pinned side by side.\"",
+            "\"A slice kept warm in waxed paper, saved for she cannot say what, and wheel-tracks that smell of hoarding.\"",
+            "\"Stalls fold into barrows, and far away a cart keeps someone waiting.\""
+          ],
+          "distinct": 16
+        }
+      ],
+      "tropes": [
+        "never-smaller",
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-11",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 58,
+      "instances": 14,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        25
+      ],
+      "template": "&[chapter/_/cast]{ _: < register: _ .enters: _ > _: < register: _ .enters: _ > _: < register: _ .enters: _ > }",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "03",
+            "04",
+            "05",
+            "06"
+          ],
+          "distinct": 14
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boof",
+            "labyrinth",
+            "boonberry"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"working dog of Boon.land; works for the land, trusts an honest scent before a name, and keeps a map of what keeps what\"",
+            "\"a maze that grows a corridor for every wrong turn, and remembers each one\"",
+            "\"lantern-fruit of the grove; kindles wherever a phrase is repeated until it hardens into law\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/01\"",
+            "\"custom-boof/02\"",
+            "\"custom-labyrinth/01\"",
+            "\"custom-boonberry/03\""
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "paradox",
+            "mirror",
+            "song",
+            "labyrinth"
+          ],
+          "distinct": 13
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"twin truths braided into one rope, pulling opposite ways\"",
+            "\"a glass that returns the council’s procedure with the spell reversed\"",
+            "\"a melody that pockets what the minutes leave out and hums it elsewhere\"",
+            "\"a maze that grows a corridor for every wrong turn, and remembers each one\""
+          ],
+          "distinct": 13
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "never-smaller"
+      ]
+    },
+    {
+      "id": "rhyme-12",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 15,
+      "instances": 14,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        25
+      ],
+      "template": "@told_by[_ _ _ _]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boof",
+            "narrator",
+            "labyrinth"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "paradox",
+            "mirror",
+            "song",
+            "labyrinth"
+          ],
+          "distinct": 14
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "fool",
+            "boonberry",
+            "boof"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "narrator",
+            "path",
+            "reflection"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "glimpse"
+      ]
+    },
+    {
+      "id": "rhyme-13",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 10,
+      "instances": 12,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        12,
+        15,
+        17,
+        18,
+        23,
+        24
+      ],
+      "template": "~berries{ $boneberry[_] }",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "mushroom_broth",
+            "roast_chestnut_and_sage",
+            "burnt_ends",
+            "rib_tips"
+          ],
+          "distinct": 7
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-14",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 12,
+      "instances": 10,
+      "files": [
+        ".spw/chapters/04.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        4,
+        6,
+        11,
+        16,
+        19,
+        20,
+        21,
+        22,
+        25,
+        26
+      ],
+      "template": "~berries{ _ $boneberry[_] }",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "baneberry",
+            "boonberry"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "salted_flatbread",
+            "burnt_ends",
+            "grilled_river_corn",
+            "falafel"
+          ],
+          "distinct": 5
+        }
+      ],
+      "tropes": [
+        "said-so",
+        "glimpse"
+      ]
+    },
+    {
+      "id": "rhyme-15",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 10,
+      "files": [
+        ".spw/chapters/07.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        7,
+        10,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        25
+      ],
+      "template": ".{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "cooling_stone",
+            "timber_hall",
+            "brass_marker",
+            "blotter_dust"
+          ],
+          "distinct": 10
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-16",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 6,
+      "instances": 10,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/06.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        3,
+        4,
+        6,
+        10,
+        16,
+        19,
+        20,
+        21,
+        23,
+        25
+      ],
+      "template": "&_[_]",
+      "holes": [
+        {
+          "kind": "Operation",
+          "fillers": [
+            "met",
+            ""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "genie",
+            "banewap",
+            "boonwap",
+            "bonewap"
+          ],
+          "distinct": 10
+        }
+      ],
+      "tropes": [
+        "floating-title"
+      ]
+    },
+    {
+      "id": "rhyme-17",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 74,
+      "instances": 8,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        2,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        26
+      ],
+      "template": "&[chapter/_/cast]{ _: < register: _ .enters: _ > _: < register: _ .enters: _ > _: < register: _ .enters: _ > _: < register: _ .enters: _ > }",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "02",
+            "17",
+            "18",
+            "20"
+          ],
+          "distinct": 8
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boof",
+            "labyrinth",
+            "bonk",
+            "mirror"
+          ],
+          "distinct": 7
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"working dog of Boon.land; works for the land, trusts an honest scent before a name, and keeps a map of what keeps what\"",
+            "\"a maze that grows a corridor for every wrong turn, and remembers each one\"",
+            "\"a blunt bell-note that shakes stray magic out of the meter\"",
+            "\"a glass that returns the council’s procedure with the spell reversed\""
+          ],
+          "distinct": 7
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/02\"",
+            "\"custom-labyrinth/03\"",
+            "\"custom-bonk/03\"",
+            "\"custom-mirror/03\""
+          ],
+          "distinct": 8
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boonberry",
+            "boof",
+            "echo",
+            "path"
+          ],
+          "distinct": 5
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"lantern-fruit of the grove; kindles wherever a phrase is repeated until it hardens into law\"",
+            "\"working dog of Boon.land; works for the land, trusts an honest scent before a name, and keeps a map of what keeps what\"",
+            "\"an old scent re-lit; a summons wearing a borrowed voice, never proof\"",
+            "\"a road conjured by walking; it unwalks itself behind you\""
+          ],
+          "distinct": 5
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "never-smaller"
+      ]
+    },
+    {
+      "id": "rhyme-18",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 8,
+      "files": [
+        ".spw/chapters/10.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        10,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        25
+      ],
+      "template": "_: < handle: _ type: _ room: .{_}@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s01",
+            "s05",
+            "s06"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/01\"",
+            "\"custom-reflection/05\"",
+            "\"custom-reflection/06\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof\"",
+            "\"custom-reflection\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "timber_hall",
+            "blotter_dust",
+            "settled_loft",
+            "unpriced_glass"
+          ],
+          "distinct": 8
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "clerk",
+            "the_land",
+            "lockkeeper"
+          ],
+          "distinct": 5
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Nothing painted, nothing glued: a caret where a beam lifts, a dot where it stands, and the sling set on the dot.\"",
+            "\"The owl keeps the gap clear; the unspent coincidence goes back into the open air.\"",
+            "\"Down in the square, everyone looks up at the missed chime and sets their watches together.\"",
+            "\"Through the unpriced sash, the winter moon shows its dark sea without promising an easy escape.\""
+          ],
+          "distinct": 8
+        }
+      ],
+      "tropes": [
+        "records",
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-19",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 18,
+      "instances": 8,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        2,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        26
+      ],
+      "template": "@told_by[_ _ _ _ _]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "narrator",
+            "boof"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boof",
+            "labyrinth",
+            "the_bonk",
+            "mirror"
+          ],
+          "distinct": 8
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boonberry",
+            "boof",
+            "echo",
+            "path"
+          ],
+          "distinct": 6
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "echo",
+            "reflection",
+            "boof",
+            "awakening"
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "fool",
+            "path",
+            "reflection"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "glimpse"
+      ]
+    },
+    {
+      "id": "rhyme-20",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 8,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        1,
+        4,
+        9,
+        12,
+        16,
+        17,
+        23,
+        24
+      ],
+      "template": "&(_)",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "grove_mouth",
+            "council_table",
+            "eight_shards",
+            "bridge_deck"
+          ],
+          "distinct": 8
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-21",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 7,
+      "instances": 8,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/11.spw"
+      ],
+      "chapters": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "template": "handles: [_]",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"grove\"",
+            "\"paradox-intro\"",
+            "\"mirror-intro\"",
+            "\"shadow-intro\""
+          ],
+          "distinct": 8
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-22",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 7,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/03.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/17.spw"
+      ],
+      "chapters": [
+        2,
+        3,
+        4,
+        10,
+        14,
+        16,
+        17
+      ],
+      "template": "?{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "hollow_cedar",
+            "signal_stones",
+            "key_rack",
+            "sill_beam"
+          ],
+          "distinct": 7
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-23",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 6,
+      "instances": 8,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/04.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        1,
+        4,
+        10,
+        13,
+        16,
+        22,
+        25
+      ],
+      "template": "!<_>@_",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "sloe_hedge",
+            "tabletop",
+            "collar_beam",
+            "shell_door"
+          ],
+          "distinct": 8
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "the_fool",
+            "fool",
+            "porter"
+          ],
+          "distinct": 5
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "floating-title"
+      ]
+    },
+    {
+      "id": "rhyme-24",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 47,
+      "instances": 5,
+      "files": [
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw"
+      ],
+      "chapters": [
+        8,
+        9,
+        11,
+        14,
+        15
+      ],
+      "template": "_: < handle: _ type: _ room: =<_>@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s03",
+            "s06",
+            "s09",
+            "s01"
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-fool/03\"",
+            "\"custom-boof/06\"",
+            "\"custom-fool/06\"",
+            "\"custom-boof/09\""
+          ],
+          "distinct": 5
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-fool\"",
+            "\"custom-boof\"",
+            "\"custom-labyrinth\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "trapdoor",
+            "pass_road",
+            "blackthorn_gap",
+            "field_edge"
+          ],
+          "distinct": 5
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_fool",
+            "boof",
+            "the_city"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Boots over the shaft, a tap on the iron ring, and the tavern song handed back on-key.\"",
+            "\"The others can sing to the chimneys. This one needs walking.\"",
+            "\"Past the last blackthorn, toward two rivers that have not agreed to forget their springs.\"",
+            "\"The road goes to the feast, where the story means to happen. She goes where it has not said.\""
+          ],
+          "distinct": 5
+        }
+      ],
+      "tropes": [
+        "plain-lines",
+        "floating-title"
+      ]
+    },
+    {
+      "id": "rhyme-25",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 5,
+      "files": [
+        ".spw/chapters/17.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/23.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        17,
+        20,
+        21,
+        23,
+        24
+      ],
+      "template": "?[_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "blank_ledger",
+            "dry_bank",
+            "wet_ring",
+            "fourth_sliver"
+          ],
+          "distinct": 5
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-26",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 6,
+      "instances": 5,
+      "files": [
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw"
+      ],
+      "chapters": [
+        8,
+        9,
+        11,
+        14,
+        15
+      ],
+      "template": "=<_>@_",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "trapdoor",
+            "pass_road",
+            "blackthorn_gap",
+            "field_edge"
+          ],
+          "distinct": 5
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_fool",
+            "boof",
+            "the_city"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-27",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 47,
+      "instances": 5,
+      "files": [
+        ".spw/chapters/04.spw",
+        ".spw/chapters/10.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/22.spw"
+      ],
+      "chapters": [
+        4,
+        10,
+        13,
+        22
+      ],
+      "template": "_: < handle: _ type: _ room: !<_>@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s03",
+            "s06",
+            "s07"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-fool/03\"",
+            "\"custom-boof/06\"",
+            "\"custom-path/07\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-fool\"",
+            "\"custom-boof\"",
+            "\"custom-path\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "tabletop",
+            "collar_beam",
+            "shell_door",
+            "unmarked_hatch"
+          ],
+          "distinct": 5
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_fool",
+            "boof",
+            "fool",
+            "porter"
+          ],
+          "distinct": 4
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"A hot hand-pie set down with a bow. In Boon.land the vizier is baked goods.\"",
+            "\"Plaster sneezes. Oak does not. One knock from overhead, and the pie below signs it.\"",
+            "\"Through the shell-shaped arch, into a morning that smells of gravel, grain, and places not yet visited.\"",
+            "\"Bells, copper static, and dry irreverence: the Boonberry Fool drops out of the elbow to trade truth with Boof.\""
+          ],
+          "distinct": 5
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "records"
+      ]
+    },
+    {
+      "id": "rhyme-28",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 14,
+      "instances": 4,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/14.spw"
+      ],
+      "chapters": [
+        1,
+        7,
+        13,
+        14
+      ],
+      "template": "~berries{ boonberry baneberry $boneberry[_] }",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "roast_chestnut_and_sage",
+            "grilled_river_corn",
+            "burnt_ends"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-29",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 4,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/19.spw"
+      ],
+      "chapters": [
+        3,
+        11,
+        14,
+        19
+      ],
+      "template": "!(_)",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "green_bottle",
+            "bloom_garden",
+            "crier_cart",
+            "chalk_thumb"
+          ],
+          "distinct": 4
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-30",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 4,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        1,
+        8,
+        14,
+        24
+      ],
+      "template": ".[_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "furrow_rim",
+            "folded_faces",
+            "frost_lane",
+            "open_courtyard"
+          ],
+          "distinct": 4
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-31",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 4,
+      "files": [
+        ".spw/chapters/04.spw",
+        ".spw/chapters/15.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw"
+      ],
+      "chapters": [
+        4,
+        15,
+        18,
+        19
+      ],
+      "template": "@[_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "weather_pane",
+            "horn_button",
+            "silent_rope",
+            "putty_frame"
+          ],
+          "distinct": 4
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-32",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 4,
+      "files": [
+        ".spw/chapters/14.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw"
+      ],
+      "chapters": [
+        14,
+        16,
+        20,
+        21
+      ],
+      "template": "@{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "warm_furrow",
+            "second_place",
+            "bitter_jam",
+            "cobble_level"
+          ],
+          "distinct": 4
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-33",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 4,
+      "files": [
+        ".spw/chapters/20.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/25.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        20,
+        22,
+        25,
+        26
+      ],
+      "template": "&{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "canal_lock",
+            "hand_carry",
+            "bakehouse_vault",
+            "washer_honour"
+          ],
+          "distinct": 4
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-34",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 4,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/08.spw",
+        ".spw/chapters/09.spw",
+        ".spw/chapters/15.spw"
+      ],
+      "chapters": [
+        1,
+        8,
+        9,
+        15
+      ],
+      "template": "#{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "map_house",
+            "well_rim",
+            "roof_ridge",
+            "three_records"
+          ],
+          "distinct": 4
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-35",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 4,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/11.spw",
+        ".spw/chapters/13.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        1,
+        11,
+        13,
+        25
+      ],
+      "template": "~{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "warm_furrow",
+            "quince_rise",
+            "last_line",
+            "warming_rack"
+          ],
+          "distinct": 4
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-36",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 55,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/20.spw",
+        ".spw/chapters/22.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        20,
+        22,
+        25
+      ],
+      "template": "_: { handle: _ type: \"section\" title: _ room: &{_}@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} }",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s01",
+            "s05"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"section/01\"",
+            "\"section/05\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The Swollen Lock\"",
+            "\"Carried Three Flights by Hand\"",
+            "\"Under One Vault\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "canal_lock",
+            "hand_carry",
+            "bakehouse_vault"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "lockkeeper",
+            "porter",
+            "baker"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Sweetened brine on one beam, bitter orchard water on the other, and wet oak swelling shut between them.\"",
+            "\"Up narrow plaster stairwells where kitchen voices edit recipes across landings, the warm tin keeps its weight.\"",
+            "\"Oak embers, rising yeast carbonation, and every ingredient from eleven chambers simmering under one arch.\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "forgiving-glass"
+      ]
+    },
+    {
+      "id": "rhyme-37",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 52,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        1,
+        16,
+        25
+      ],
+      "template": "_: { handle: _ type: \"section\" title: _ room: !<_>@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} }",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s06",
+            "s08",
+            "s07"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"section/06\"",
+            "\"section/08\"",
+            "\"section/07\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Following the Hum\"",
+            "\"The Back Lane\"",
+            "\"Through the Arch to the Trestles\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "sloe_hedge",
+            "back_lane",
+            "plaza_trestle"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "baker"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Down the slope with a warm thing at her chest, past a baneberry very sure of itself.\"",
+            "\"A clerk finds the ribbon on a peg, the floating title settles on the wrong shoulder for one quiet beat, and the trail stays warm.\"",
+            "\"The oven peels swing out beneath the lintel, and winter air meets the warmth of forty crusts.\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "floating-title",
+        "warm-question"
+      ]
+    },
+    {
+      "id": "rhyme-38",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/13.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        13,
+        18,
+        26
+      ],
+      "template": "_: < handle: _ type: _ room: !{_}@the_land air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s01",
+            "s03",
+            "s05"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/01\"",
+            "\"custom-bonk/03\"",
+            "\"custom-awakening/05\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof\"",
+            "\"custom-bonk\"",
+            "\"custom-awakening\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "round_archive",
+            "flour_cloud",
+            "uneven_slice"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The ninth honk rolls out over the whole land at once, and the maps finally take the ink.\"",
+            "\"One loose board tips, and twenty pounds of sifted wheat become the room's whole weather.\"",
+            "\"One heel catches a voided Thursday slip, and exactly one warm slice meets the winter cobbles.\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The round room at the end of the river path was smaller and quieter than any map had promised. The seam-otters that had swum beside Boof down the bank turned back at its steps, where the rivers blended and left them n...\"",
+            "\"At the top landing, one single oak floorboard had worked its wooden peg half an inch proud during the morning freeze. The porter had stepped cleanly over it, feeling the give through his sole. Behind him, the hurried ...\"",
+            "\"Everyone had prepared for the spill. The mimes stood by with invisible mops, the clowns with real ones. The clerks had filed the answer at ten, and the gate-pigeons waited in neat rows on the lintel. Then the great ce...\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "never-smaller",
+        "floating-title"
+      ]
+    },
+    {
+      "id": "rhyme-39",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/08.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        8,
+        14,
+        24
+      ],
+      "template": "_: < handle: _ type: _ room: .[_]@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s01",
+            "s02",
+            "s06"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/01\"",
+            "\"custom-boof/02\"",
+            "\"custom-reflection/06\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof\"",
+            "\"custom-reflection\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "folded_faces",
+            "frost_lane",
+            "open_courtyard"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_well",
+            "boof",
+            "judge"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The water shows an older face first, and under it every face it has kept, folded like linen.\"",
+            "\"A dog keeps mornings, not weeks. Hob-deer crop the verge on a day nobody kept.\"",
+            "\"Every quarter happened, none of them was the lane, and all four scorecards go into one honest stack.\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "missing-day",
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-40",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/15.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/19.spw"
+      ],
+      "chapters": [
+        15,
+        18,
+        19
+      ],
+      "template": "_: < handle: _ type: _ room: @[_]@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s03",
+            "s04"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/03\"",
+            "\"custom-echo/04\"",
+            "\"custom-mirror/03\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof\"",
+            "\"custom-echo\"",
+            "\"custom-mirror\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "horn_button",
+            "silent_rope",
+            "putty_frame"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "mime",
+            "glazier"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"A horn button with two holes. For a moment it is hard to say who is looking at whom.\"",
+            "\"A mime pulls an invisible bell rope, and the real bronze clapper answers in thick white velvet.\"",
+            "\"Every glazier peers only through panes they can afford, so half the alley stays unseen.\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "silent-protest",
+        "plain-lines"
+      ]
+    },
+    {
+      "id": "rhyme-41",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/16.spw",
+        ".spw/chapters/20.spw",
+        ".spw/chapters/21.spw"
+      ],
+      "chapters": [
+        16,
+        20,
+        21
+      ],
+      "template": "_: < handle: _ type: \"custom-boof\" room: @{_}@boof air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s03",
+            "s05",
+            "s01"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/03\"",
+            "\"custom-boof/05\"",
+            "\"custom-boof/01\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "second_place",
+            "bitter_jam",
+            "cobble_level"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"She wears the title for one honest course, then follows the cold water under the baize.\"",
+            "\"On the coping stone, Mr. BaneWAP sits without a single scheme, tasting jam from a tin spoon.\"",
+            "\"Fourteen inches off the paving slabs: tallow polish, drain steam, and the whole town in plain boots.\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Boof gave the city one full course of good manners. She kept her paws off the cloth. She did not snap when an alderman reached down to pat her head with jam on his thumb. She let three elders shake her right front foo...\"",
+            "\"On the dry coping wall beside the lower sluice sat Mr. BaneWAP — smaller, tidier, and far quieter than he had been back in Book One, before his schemes gave out at the confluence. Beside his crust rested a little ston...\"",
+            "\"At six feet up, Bonk City is mostly gables, speeches, and people holding their hats in the breeze. At fourteen inches up — which is where Boof keeps her nose and where the actual work of the town lands — the paving sl...\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "16",
+            "20",
+            "21"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "plain-lines"
+      ]
+    },
+    {
+      "id": "rhyme-42",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 48,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/06.spw"
+      ],
+      "chapters": [
+        2,
+        5,
+        6
+      ],
+      "template": "_: < handle: _ type: _ room: ^<_>@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s07",
+            "s06",
+            "s03"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-fool/07\"",
+            "\"custom-boof/06\"",
+            "\"custom-fool/03\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-fool\"",
+            "\"custom-boof\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "cedar_fork",
+            "archway",
+            "lamp_ladder"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "the_fool"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Someone in a cedar counts wishes wrong. Boof writes the note on the air and trots past.\"",
+            "\"A map of what keeps what, her own nose in the middle, and the avenue toward Bonk City.\"",
+            "\"One tap of a brass bell into a dent, and the post remembers heat.\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "forgiving-glass"
+      ]
+    },
+    {
+      "id": "rhyme-43",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 47,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/22.spw"
+      ],
+      "chapters": [
+        3,
+        7,
+        22
+      ],
+      "template": "_: < handle: _ type: _ room: *<_>@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s03",
+            "s04"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-fool/03\"",
+            "\"custom-labyrinth/04\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-fool\"",
+            "\"custom-labyrinth\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "dune_ridge",
+            "awning_beam",
+            "parcel_bundle"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_fool",
+            "the_land"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Somebody walks backward down the dune, turning an old song over. His prints fill behind him.\"",
+            "\"Kings swear on swords. Here it is one berry, and the clause the old songs always skip.\"",
+            "\"Every bundle packed upstairs lands downstairs as a clean description of somebody else's parcel.\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "records",
+        "floating-title"
+      ]
+    },
+    {
+      "id": "rhyme-44",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 47,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/20.spw"
+      ],
+      "chapters": [
+        3,
+        14,
+        20
+      ],
+      "template": "_: < handle: _ type: _ room: &<_>@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s06",
+            "s07",
+            "s04"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/06\"",
+            "\"custom-path/07\"",
+            "\"custom-path/04\""
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof\"",
+            "\"custom-path\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "one_turn",
+            "bent_lane",
+            "third_chime"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "the_land"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Her weight in the seam, and two old roads settle into one turn. No miracle asked.\"",
+            "\"All that Thursday they cross the land two ways, his straight and hers bent, with nobody in it but the land at work.\"",
+            "\"The otters knot reeds, a mime paddles without a boat, and the sill takes turns by threes.\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "missing-day",
+        "plain-lines"
+      ]
+    },
+    {
+      "id": "rhyme-45",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 9,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/15.spw"
+      ],
+      "chapters": [
+        1,
+        14,
+        15
+      ],
+      "template": "&met[_ _]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boof",
+            "figure",
+            "porter"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "ants",
+            "crier",
+            "clerk"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "floating-title",
+        "plain-lines"
+      ]
+    },
+    {
+      "id": "rhyme-46",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 9,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/11.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/19.spw"
+      ],
+      "chapters": [
+        11,
+        14,
+        19
+      ],
+      "template": "room: *[_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "split_crust",
+            "ant_torch",
+            "tariff_pane"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-47",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/13.spw",
+        ".spw/chapters/18.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        13,
+        18,
+        26
+      ],
+      "template": "!{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "round_archive",
+            "flour_cloud",
+            "uneven_slice"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-48",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/11.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/19.spw"
+      ],
+      "chapters": [
+        11,
+        14,
+        19
+      ],
+      "template": "*[_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "split_crust",
+            "ant_torch",
+            "tariff_pane"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-49",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/02.spw",
+        ".spw/chapters/12.spw",
+        ".spw/chapters/19.spw"
+      ],
+      "chapters": [
+        2,
+        12,
+        19
+      ],
+      "template": "*{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "mossy_stone",
+            "plank_bridge",
+            "silver_trail"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-50",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw",
+        ".spw/chapters/21.spw"
+      ],
+      "chapters": [
+        15,
+        16,
+        21
+      ],
+      "template": "&[_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "arrivals_board",
+            "scullery_steam",
+            "three_scents"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-51",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/05.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        3,
+        5,
+        25
+      ],
+      "template": "%{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "sand_seam",
+            "crack_gauge",
+            "ember_pressure"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-52",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        1,
+        14,
+        24
+      ],
+      "template": "=[_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "berry_row",
+            "quarter_turn",
+            "shutter_wall"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-53",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 6,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/07.spw",
+        ".spw/chapters/22.spw"
+      ],
+      "chapters": [
+        3,
+        7,
+        22
+      ],
+      "template": "*<_>@_",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "dune_ridge",
+            "awning_beam",
+            "parcel_bundle"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_fool",
+            "the_land"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-54",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 6,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/17.spw",
+        ".spw/chapters/19.spw",
+        ".spw/chapters/20.spw"
+      ],
+      "chapters": [
+        17,
+        19,
+        20
+      ],
+      "template": "*wonders{ *_ }",
+      "holes": [
+        {
+          "kind": "Operation",
+          "fillers": [
+            "four_corner_sheet",
+            "chalk_tariffs",
+            "bitter_orchard_jam"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-55",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 6,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/18.spw",
+        ".spw/chapters/21.spw",
+        ".spw/chapters/25.spw"
+      ],
+      "chapters": [
+        18,
+        21,
+        25
+      ],
+      "template": "*wonders{ $_ }",
+      "holes": [
+        {
+          "kind": "Operation",
+          "fillers": [
+            "belfry_louvres",
+            "kitchen_drain_grates",
+            "brass_vent_lever"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-56",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 6,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/14.spw",
+        ".spw/chapters/20.spw"
+      ],
+      "chapters": [
+        3,
+        14,
+        20
+      ],
+      "template": "&<_>@_",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "one_turn",
+            "bent_lane",
+            "third_chime"
+          ],
+          "distinct": 3
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "the_land"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-57",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 90,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/19.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        19,
+        24
+      ],
+      "template": "&[chapter/_/cast]{ _: < register: _ .enters: _ > _: < register: _ .enters: _ > _: < register: _ .enters: _ > reflection: < register: \"the book reading itself back by candlelight, tallying its own spells\" .enters: \"custom-reflection/06\" > path: < register: \"a road conjured by walk",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "19",
+            "24"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "mirror",
+            "paradox"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"a glass that returns the council’s procedure with the spell reversed\"",
+            "\"twin truths braided into one rope, pulling opposite ways\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-mirror/03\"",
+            "\"custom-paradox/03\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "bonk",
+            "echo"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"a blunt bell-note that shakes stray magic out of the meter\"",
+            "\"an old scent re-lit; a summons wearing a borrowed voice, never proof\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "forgiving-glass"
+      ]
+    },
+    {
+      "id": "rhyme-58",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 55,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/07.spw",
+        ".spw/chapters/16.spw"
+      ],
+      "chapters": [
+        7,
+        16
+      ],
+      "template": "_: { handle: _ type: \"section\" title: _ room: .{_}@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} }",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s05",
+            "s01"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"section/05\"",
+            "\"section/01\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The Shadow Price\"",
+            "\"The Brass Place Marker\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "cooling_stone",
+            "brass_marker"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "boonwap"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"She stays until the stone cools and the crowd becomes people again.\"",
+            "\"Coarse linen, polished brass, and a pie that loses nothing while the crowd applauds the dog.\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "plain-lines"
+      ]
+    },
+    {
+      "id": "rhyme-59",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 55,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/12.spw",
+        ".spw/chapters/16.spw"
+      ],
+      "chapters": [
+        12,
+        16
+      ],
+      "template": "_: { handle: _ type: \"section\" title: _ room: &(_)@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} }",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s05",
+            "s06"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"section/05\"",
+            "\"section/06\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Both Receipts Posted\"",
+            "\"Broken Crusts by the Tub\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "bridge_deck",
+            "broken_crusts"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "washer"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Every thread comes down the road at once. A bitter pie splits clean down the crimp and is received warm.\"",
+            "\"The hall thins out, the porter arrives with flour on his cuffs, and someone sets a chipped plate in a second place.\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "beyond-the-frame",
+        "floating-title"
+      ]
+    },
+    {
+      "id": "rhyme-60",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 55,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/15.spw",
+        ".spw/chapters/16.spw"
+      ],
+      "chapters": [
+        15,
+        16
+      ],
+      "template": "_: { handle: _ type: \"section\" title: _ room: &[_]@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} }",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s06",
+            "s05"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"section/06\"",
+            "\"section/05\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Three Receipts\"",
+            "\"Behind the Curtain\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "arrivals_board",
+            "scullery_steam"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "bonewap",
+            "washer"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Three records pinned side by side, sources named, and one more box ruled for what nobody knows.\"",
+            "\"Cold spring water, red knuckles, and a plate from the stack handed cleanly to two ink lines.\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "plain-lines",
+        "beyond-the-frame"
+      ]
+    },
+    {
+      "id": "rhyme-61",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 55,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/10.spw",
+        ".spw/chapters/23.spw"
+      ],
+      "chapters": [
+        10,
+        23
+      ],
+      "template": "_: { handle: _ type: \"section\" title: _ room: ^(_)@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} }",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s05",
+            "s06"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"section/05\"",
+            "\"section/06\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"What the Frame Would Bear\"",
+            "\"Roll Called Quietly\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "anchor_stones",
+            "sliver_left"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_valley",
+            "boof"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Struck true, the hall is heard in every kitchen, and the saying softens at its edges the way told things do.\"",
+            "\"The roll closes with one blank line kept cleanly, and Boof leaves an unpriced chalk mark on the slate.\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "missing-day",
+        "plain-lines"
+      ]
+    },
+    {
+      "id": "rhyme-62",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 55,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        1,
+        24
+      ],
+      "template": "_: { handle: _ type: \"section\" title: _ room: =[_]@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} }",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s03",
+            "s01"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"section/03\"",
+            "\"section/01\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"When a Berry Remembers\"",
+            "\"The Partitioned Booth\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "berry_row",
+            "shutter_wall"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_berries",
+            "judge"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"One berry wakes with a gold seam, and row by row the field leans toward the trees.\"",
+            "\"Four wooden partitions, four hinged masking shutters, and fresh paint thinner stinging every nose.\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "glimpse"
+      ]
+    },
+    {
+      "id": "rhyme-63",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 55,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/05.spw",
+        ".spw/chapters/12.spw"
+      ],
+      "chapters": [
+        5,
+        12
+      ],
+      "template": "s02: < handle: _ type: _ room: ^<_>@_ air: _ excerpt: _ handles: [_] route: ^[chapter/_/s02]{open} >",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-song/02\"",
+            "\"custom-path/02\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-song\"",
+            "\"custom-path\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "note_stair",
+            "far_furrow"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_song",
+            "the_land"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"One note for a wish shared out, one for a wish locked away, and a sound you feel in your teeth.\"",
+            "\"Far upcountry one furrow stays warm, and a beetle cold since autumn finds a lit street.\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The song climbed the rafters by a narrow stair of notes. One rose for a wish shared out; one held for a wish locked away. Together they made a sound Boof could feel in her teeth, and down in the crack the crickets too...\"",
+            "\"Far upcountry, frost loosened along one furrow. The ground warmed and stayed warm. That night the torch-ants moved beneath it. With less heat to make, they could tend more roots; their torch-lines ran farther along th...\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "torch-arm",
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-64",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 55,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/05.spw"
+      ],
+      "chapters": [
+        3,
+        5
+      ],
+      "template": "s05: { handle: \"section/05\" type: \"section\" title: _ room: %{_}@genie air: _ excerpt: _ route: ^[chapter/_/s05]{open} }",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The Seam in the Sand\"",
+            "\"Wish-Physics Over the Crack\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "sand_seam",
+            "crack_gauge"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Brass pans, a glass for wants bigger than a loaf, and a needle that cannot find hers.\"",
+            "\"Calipers that measure in notes. Listen before you mend.\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The Genie set the desk square on the sand and laid his instruments out on its baize: the wish-scale, its brass pans balanced against coincidences instead of weights, each one stamped small; the resolution glass, long ...\"",
+            "\"Where the crack left the desk leg for the floor, the clerks had set the crack-gauge: brass calipers as long as a forearm, one jaw on each lip of slate, a small bell at the hinge. It measured in notes, not inches. Ever...\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "03",
+            "05"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-65",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 53,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/16.spw",
+        ".spw/chapters/22.spw"
+      ],
+      "chapters": [
+        16,
+        22
+      ],
+      "template": "_: { handle: _ type: \"section\" title: _ room: ~<_>@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} }",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s04",
+            "s01"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"section/04\"",
+            "\"section/01\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The Tray Run\"",
+            "\"The Copper Drop\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "tray_passage",
+            "copper_chute"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "steward",
+            "porter"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Cheers go out on clean plates, and wet stacks come back through the swinging wool.\"",
+            "\"Riveted copper humming with static, warm cinnamon air, and two gate-pigeons asleep on the upper latch.\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "forgiving-glass",
+        "beyond-the-frame"
+      ]
+    },
+    {
+      "id": "rhyme-66",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/11.spw",
+        ".spw/chapters/19.spw"
+      ],
+      "chapters": [
+        11,
+        19
+      ],
+      "template": "_: < handle: _ type: _ room: !(_)@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s01",
+            "s04"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/01\"",
+            "\"custom-bonk/04\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof\"",
+            "\"custom-bonk\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "bloom_garden",
+            "chalk_thumb"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "banewap",
+            "glazier"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Every bud opens at once, for him, with a sound like a drawer pulled out. The empire arrives in pieces.\"",
+            "\"Toma risks his copper deposit to thumb a warm circle through the chalk before the light dies.\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "missing-day",
+        "forgiving-glass"
+      ]
+    },
+    {
+      "id": "rhyme-67",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/09.spw",
+        ".spw/chapters/15.spw"
+      ],
+      "chapters": [
+        9,
+        15
+      ],
+      "template": "_: < handle: _ type: _ room: #{_}@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s01",
+            "s04"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/01\"",
+            "\"custom-reflection/04\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof\"",
+            "\"custom-reflection\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "roof_ridge",
+            "three_records"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "the_city"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Eight shards ring back to eight geese. The ninth honk passes over and finds nothing to answer it.\"",
+            "\"Written down three times by three careful hands, and every one of them right.\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "floating-title"
+      ]
+    },
+    {
+      "id": "rhyme-68",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/12.spw",
+        ".spw/chapters/19.spw"
+      ],
+      "chapters": [
+        12,
+        19
+      ],
+      "template": "_: < handle: _ type: \"custom-boof\" room: *{_}@boof air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s01",
+            "s05"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/01\"",
+            "\"custom-boof/05\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "plank_bridge",
+            "silver_trail"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Two springs share one bed without forgetting, and the wish is small enough to hold in a mouth.\"",
+            "\"Boof declines sweet glaze for savory boneberries while pane-snails graze every price clean.\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The confluence smelled of two springs at once: one water chalk-pale and quarry-cold, the other berry-dark and sweet with far orchards. {{bridge-smell}}. Under it all, warm shell. Two great mountain rivers met beneath ...\"",
+            "\"When five o’clock sounded and the tariff clerk marched indoors for tea, Toma knelt on the wet setts beside Boof. Grateful for the silent company she had kept during the row, he broke the sugared purple corner off his ...\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "12",
+            "19"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "plain-lines",
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-69",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 50,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/07.spw",
+        ".spw/chapters/15.spw"
+      ],
+      "chapters": [
+        7,
+        15
+      ],
+      "template": "_: < handle: _ type: \"custom-boof\" room: =(_)@_ air: _ excerpt: _ route: ^[chapter/_/_]{open} >",
+      "holes": [
+        {
+          "kind": "Parameter",
+          "fillers": [
+            "s01",
+            "s07"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/01\"",
+            "\"custom-boof/07\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "oath_stone",
+            "long_table"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "boof",
+            "the_city"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"One blueberry on the oath-scale, the whole square hushed, and moths that settle only on a true promise.\"",
+            "\"The city decides it was the dog and sets her at the second place, which was never for whoever sits in it.\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"Boof smelled the market before she saw it: cut cress, wet wool, the chandler's warm tallow, {{cheese-stall}}, last autumn's apples gone wrinkled and crumb-sweet in the dark of a cart. Under all of it lay the sharp blu...\"",
+            "\"None of which was what the city was talking about. By noon the word had gone round every curve of Bonk City, as word does there, bouncing off the glass: the crier's notice had been right. Someone had come in at the pa...\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "forgiving-glass"
+      ]
+    },
+    {
+      "id": "rhyme-70",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 48,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/05.spw",
+        ".spw/chapters/11.spw"
+      ],
+      "chapters": [
+        5,
+        11
+      ],
+      "template": "s03: < handle: \"custom-fool/03\" type: \"custom-fool\" room: $<_>@_ air: _ excerpt: _ route: ^[chapter/_/s03]{open} >",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "split_desk",
+            "throne_step"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Reference",
+          "fillers": [
+            "the_floor",
+            "the_fool"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"A tuning fork against the split desk, and it is the wood that sings, in a key older than the room.\"",
+            "\"One tap on the rented throne. Hollow, gilt over pine.\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"The tuning fork hummed against the split desk. The wood, not the Fool, was singing — a very old melody, in a key nobody had budgeted for. Dust stood still in the light to listen.\"",
+            "\"He tapped the rented throne once — hollow, gilt over pine — and let the note say what the timber had: interest is owed on every borrowed want.\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "05",
+            "11"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "missing-day",
+        "silent-protest"
+      ]
+    },
+    {
+      "id": "rhyme-71",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 27,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        1,
+        26
+      ],
+      "template": "^[chapter/_/spine]{ =_{ ~_ } weave: _ reading: _ }",
+      "holes": [
+        {
+          "kind": "Literal",
+          "fillers": [
+            "01",
+            "26"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Operation",
+          "fillers": [
+            "next",
+            "prev"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\".spw/chapters/02.spw#chapter_02\"",
+            "\".spw/chapters/25.spw#chapter_25\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"{} <> {} [] {} {} <>\"",
+            "\"{} [] <> <> <> <> <>\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"the telling opens; Boof pads in on a thread of scent; the telling gathers; the plate catches the light; the telling gathers; the telling gathers; Boof closes the day with the trail still warm\"",
+            "\"the telling opens; the plate catches the light; the boonberries kindle; Boof pads in on a thread of scent; something old stirs awake; the boonberry returns; the reflection reads back by candlelight\""
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "warm-question"
+      ]
+    },
+    {
+      "id": "rhyme-72",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 16,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/01.spw",
+        ".spw/chapters/16.spw"
+      ],
+      "chapters": [
+        1,
+        16
+      ],
+      "template": "_: < register: _ .enters: _ >",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boof",
+            "reflection"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"working dog of Boon.land; works for the land, trusts an honest scent before a name, and keeps a map of what keeps what\"",
+            "\"the book reading itself back by candlelight, tallying its own spells\""
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Literal",
+          "fillers": [
+            "\"custom-boof/02\"",
+            "\"custom-boof/03\"",
+            "\"custom-reflection/07\""
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": [
+        "right-angle-companion",
+        "never-smaller"
+      ]
+    },
+    {
+      "id": "rhyme-73",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 21,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/19.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        19,
+        24
+      ],
+      "template": "@told_by[narrator _ _ _ reflection path]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "mirror",
+            "paradox"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "the_bonk",
+            "echo"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "boof",
+            "game"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": [
+        "right-angle-companion"
+      ]
+    },
+    {
+      "id": "rhyme-74",
+      "kind": "rhyme",
+      "head": "Parameter",
+      "nodes": 7,
+      "instances": 3,
+      "files": [
+        ".spw/chapters/09.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        9,
+        26
+      ],
+      "template": "^{_}",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "shard_ring",
+            "great_table",
+            "open_ring"
+          ],
+          "distinct": 3
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-75",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 10,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/07.spw",
+        ".spw/chapters/08.spw"
+      ],
+      "chapters": [
+        7,
+        8
+      ],
+      "template": "*wonders{ @_ ._ #_ }",
+      "holes": [
+        {
+          "kind": "Reference",
+          "fillers": [
+            "oath_moths",
+            "remembrancers"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Operation",
+          "fillers": [
+            "oath_scale",
+            "well_winch"
+          ],
+          "distinct": 2
+        },
+        {
+          "kind": "Operation",
+          "fillers": [
+            "promise_the_next_stone",
+            "the_winch_song_underneath"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-76",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 9,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/03.spw",
+        ".spw/chapters/14.spw"
+      ],
+      "chapters": [
+        3,
+        14
+      ],
+      "template": "room: !(_)",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "green_bottle",
+            "crier_cart"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-77",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 9,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/18.spw",
+        ".spw/chapters/24.spw"
+      ],
+      "chapters": [
+        18,
+        24
+      ],
+      "template": "room: ![_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "belfry_stair",
+            "double_shutter"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-78",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 9,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/21.spw",
+        ".spw/chapters/26.spw"
+      ],
+      "chapters": [
+        21,
+        26
+      ],
+      "template": "room: @(_)",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "under_table",
+            "seating_plan"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-79",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 9,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/07.spw",
+        ".spw/chapters/13.spw"
+      ],
+      "chapters": [
+        7,
+        13
+      ],
+      "template": "room: #[_]",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "oath_shadow",
+            "great_book"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": []
+    },
+    {
+      "id": "rhyme-80",
+      "kind": "rhyme",
+      "head": "Expression",
+      "nodes": 9,
+      "instances": 2,
+      "files": [
+        ".spw/chapters/08.spw",
+        ".spw/chapters/23.spw"
+      ],
+      "chapters": [
+        8,
+        23
+      ],
+      "template": "room: %(_)",
+      "holes": [
+        {
+          "kind": "Identifier",
+          "fillers": [
+            "taproom",
+            "chalk_circle"
+          ],
+          "distinct": 2
+        }
+      ],
+      "tropes": []
+    }
+  ]
+}

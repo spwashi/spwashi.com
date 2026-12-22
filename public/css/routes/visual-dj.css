@@ -1,0 +1,101 @@
+/* visual-dj.css · Craft worktable. The controls stay on a dark rail so changing the room never recolors a print. */
+#visual-dj {
+    flex-basis: 100%;
+    max-inline-size: none;
+    container-type: inline-size;
+}
+#visual-dj .dj-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    gap: .5rem;
+    margin-block: .75rem .35rem;
+}
+#visual-dj .dj-preset {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-block-size: var(--spw-medium-touch-min, 44px);
+    padding: .3rem .65rem .3rem .3rem;
+    border: 1px solid color-mix(in srgb, var(--line, rgba(24, 30, 32, 0.18)) 95%, transparent);
+    border-radius: .55rem;
+    background: color-mix(in srgb, var(--surface-panel, #faf6ef) 92%, transparent);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 140ms ease, transform 140ms ease;
+}
+#visual-dj .dj-preset:is(:hover, :focus-visible) {
+    border-color: var(--teal, #1c6f76);
+    transform: translateY(-1px);
+}
+#visual-dj .dj-preset img {
+    flex: none;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
+    border-radius: .35rem;
+    object-fit: cover;
+}
+#visual-dj .dj-preset span {
+    display: grid;
+    line-height: 1.2;
+    min-inline-size: 0;
+}
+#visual-dj .dj-preset small {
+    font-size: .78rem;
+    opacity: .76;
+}
+#visual-dj .dj-desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: .9rem 1.15rem;
+    max-inline-size: none;
+    margin-block: .65rem 1rem;
+    background: #1c2429;
+    color: #fcf0da;
+    padding: clamp(.7rem, 2vw, 1.25rem);
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 1px #baa57a;
+}
+#visual-dj .dj-desk [hidden] { display: none; }
+#visual-dj :is(.dj-print, fieldset) { margin: 0; min-inline-size: 0; border: 0; padding: 0; }
+#visual-dj .dj-print :is(canvas, img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: .35rem;
+    box-shadow: 0 0 0 1px rgba(252, 240, 218, 0.14), 0 10px 28px rgba(7, 10, 14, 0.45);
+}
+#visual-dj fieldset, #visual-dj label { display: grid; gap: .25rem; font: 500 .88rem/1.35 system-ui, sans-serif; }
+#visual-dj fieldset { gap: .55rem; align-content: start; }
+#visual-dj .dj-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: .55rem;
+    align-items: end;
+}
+#visual-dj legend { font: 1.35rem/1.25 Georgia, serif; padding: 0; margin-block-end: .2rem; }
+#visual-dj :is(legend, summary, label, #dj-status, details p) { color: #fcf0da; }
+#visual-dj :is(select, input, button) {
+    font: inherit;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--spw-medium-touch-min, 44px);
+    accent-color: #ffb574;
+    cursor: pointer;
+}
+#visual-dj :is(select, button) { border: 1px solid #af976f; color: #202329; background: #fcf0da; padding: .42rem .65rem; border-radius: .35rem; }
+#visual-dj label:has(output) { grid-template-columns: 1fr auto; }
+#visual-dj input[type=range] { grid-column: 1 / -1; margin: 0; padding: 0; }
+#visual-dj :is(output, #dj-link) { color: #ffcc8e; }
+#visual-dj :is(.dj-toggle, .dj-actions) { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+#visual-dj input[type=checkbox] { width: 1.3rem; min-height: 1.3rem; }
+#visual-dj .dj-toggle, #visual-dj summary { min-height: 44px; cursor: pointer; }
+#visual-dj summary { padding-block: .5rem; }
+#visual-dj :is(details, input[type=file]) { min-inline-size: 0; max-inline-size: 100%; }
+#visual-dj .dj-actions { margin-block-start: .75rem; font: 500 .88rem/1.4 system-ui, sans-serif; }
+#visual-dj button { width: auto; }
+#visual-dj :focus-visible { outline: 3px solid #63e0d7; outline-offset: 2px; }
+#visual-dj #dj-status:empty { display: none; }
+@container (min-width: 45rem) {
+    #visual-dj .dj-desk { grid-template-columns: minmax(0, 1.55fr) minmax(15.5rem, 1fr); }
+}

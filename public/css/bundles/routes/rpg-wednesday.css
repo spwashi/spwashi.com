@@ -1665,6 +1665,199 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
     border-radius: var(--shape-element, 0.4rem);
   }
 }
+
+/* The material table pairs each scene with its living-material trim and medallion.
+   7:5 / 5:7 brick-bond packing at wide container widths honors the 21:9 panoramas
+   (resin, wing) alongside the fuller 3:2 / 16:9 scenes (paper, wax). */
+.rpg-material-table {
+  container-type: inline-size;
+  margin-block: 1rem;
+  padding: clamp(.7rem, 2vw, 1.35rem);
+  border: 1px solid var(--rpg-bench-line);
+  border-radius: var(--shape-surface, 12px);
+  background: var(--rpg-panel);
+  box-shadow: var(--rpg-bench-inset);
+}
+
+.rpg-materials {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: dense;
+  align-items: stretch;
+  gap: .75rem;
+  margin-block: .85rem;
+}
+
+.rpg-prop {
+  --rpg-prop-trim: none;
+  min-inline-size: 0;
+  overflow: clip;
+  border: 1px solid var(--rpg-bench-line);
+  border-radius: .7rem;
+  background: var(--rpg-paper);
+  box-shadow: 0 3px 0 var(--rpg-bench-line), 0 .55rem 1rem #28150812;
+}
+
+#prop-resin { --rpg-prop-trim: url('/public/images/play/rpg-wednesday/rpg-resin-edge.webp'); }
+#prop-wing  { --rpg-prop-trim: url('/public/images/play/rpg-wednesday/rpg-teal-scales.webp'); }
+#prop-paper { --rpg-prop-trim: url('/public/images/play/rpg-wednesday/rpg-mycelium-thread.webp'); }
+#prop-wax   { --rpg-prop-trim: url('/public/images/play/rpg-wednesday/rpg-woven-crust.webp'); }
+
+.rpg-prop[data-spw-texture-slice] {
+  --spw-slice-lift-invite: 0;
+  --spw-slice-lift-charge: 0;
+  --spw-texture-slice-opacity: 0.18;
+}
+
+html[data-spw-high-contrast='on'] .rpg-prop[data-spw-texture-slice] {
+  --spw-texture-slice-opacity: 0;
+}
+
+.rpg-prop summary {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.rpg-prop summary::-webkit-details-marker { display: none; }
+.rpg-prop summary:focus-visible { outline: 3px solid var(--rpg-accent); outline-offset: -3px; }
+
+.rpg-prop summary > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+:is(#prop-resin, #prop-wing) summary > img {
+  aspect-ratio: 21 / 9;
+}
+
+.rpg-prop summary span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .5rem .75rem .55rem;
+  background: color-mix(in srgb, var(--rpg-paper) 94%, transparent);
+  border-block-start: 4px solid transparent;
+  border-image: var(--rpg-prop-trim) 12 repeat;
+}
+
+.rpg-prop summary span::after {
+  content: "+";
+  margin-inline-start: auto;
+  font-weight: 700;
+  opacity: .75;
+}
+.rpg-prop[open] summary span::after { content: "−"; }
+
+.rpg-prop summary span img {
+  flex: none;
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+  margin-block-start: -1.45rem;
+  border: 2px solid var(--rpg-bench-brass);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(24, 14, 8, 0.28);
+  object-fit: cover;
+}
+
+.rpg-prop-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem 1.1rem;
+  padding: .25rem .85rem .85rem;
+}
+
+.rpg-prop-story,
+.rpg-prop-desk {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  min-inline-size: 0;
+}
+
+.rpg-prop-body p,
+.rpg-prop-actions { margin: 0; }
+.rpg-prop-tag { font-size: .82rem; letter-spacing: .02em; text-transform: uppercase; opacity: .82; }
+.rpg-prop-links { font-size: .88rem; }
+
+.rpg-material-table footer,
+.rpg-prop-actions:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.rpg-prop-actions, .rpg-material-table footer { flex-wrap: wrap; }
+.rpg-prop-actions label { inline-size: 100%; font-size: .88rem; }
+.rpg-prop-actions input {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--touch-target-min, 44px);
+  margin-block-start: .25rem;
+  padding: .45rem .6rem;
+  font: inherit;
+}
+.rpg-prop-actions button { min-block-size: var(--touch-target-min, 44px); }
+.rpg-material-table footer { font-size: .88rem; }
+
+.rpg-material-table header p { max-inline-size: 72ch; }
+.rpg-prop-trace { border-inline-start: .2rem solid var(--rpg-bench-brass); padding-inline-start: .6rem; }
+.rpg-prop-question { font-weight: 650; }
+.rpg-material-table footer output:not(:empty) { flex-basis: 100%; }
+
+@container (min-width: 34rem) {
+  .rpg-materials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rpg-prop summary > img,
+  :is(#prop-resin, #prop-wing) summary > img {
+    aspect-ratio: 16 / 9;
+  }
+  .rpg-prop[open] {
+    grid-column: 1 / -1;
+  }
+  .rpg-prop[open] summary > img {
+    aspect-ratio: 21 / 9;
+    max-block-size: clamp(11rem, 26cqi, 16rem);
+  }
+}
+
+@container (min-width: 45rem) {
+  .rpg-prop[open] .rpg-prop-body {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@container (min-width: 56rem) {
+  .rpg-materials {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  :is(#prop-resin, #prop-wing) {
+    grid-column: span 7;
+  }
+  :is(#prop-paper, #prop-wax) {
+    grid-column: span 5;
+  }
+  :is(#prop-resin, #prop-wing):not([open]) summary > img {
+    aspect-ratio: 21 / 9;
+  }
+  :is(#prop-paper, #prop-wax):not([open]) summary > img {
+    aspect-ratio: 15 / 9;
+  }
+  .rpg-prop[open] {
+    grid-column: 1 / -1;
+  }
+}
 }
 
 /* /public/css/systems/film-scene-composition.css */

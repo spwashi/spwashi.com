@@ -1697,6 +1697,89 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   outline-offset: 1px;
 }
 
+/* Uniform 16:10 crop on metamaterial study figures so mixed 1:1 and 16:9
+   illustrations align cleanly across the 6-card bench (folio scans stay contain). */
+:where(body[data-spw-page-seed="page_design_materials"]) #metamaterial-attributes .image-study img:not([src*="/public/images/assets/folios/"]) {
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Living-edges 2x2 contact sheet: each card packs scene + grain swatch + trim
+   into one interlocked 3-pane visual bar and uses subgrid so captions align. */
+:where(body[data-spw-page-seed="page_design_materials"]) #living-edges {
+  container-type: inline-size;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-block: 0.85rem;
+}
+
+@container (min-width: 40rem) {
+  :where(body[data-spw-page-seed="page_design_materials"]) .living-edge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.55rem;
+  min-inline-size: 0;
+  align-content: start;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(3.6rem, 16%, 4.75rem);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-radius: calc(var(--shape-control, 6px) + 1px);
+  border: 1px solid color-mix(in srgb, var(--line, rgba(24, 30, 32, 0.16)) 85%, transparent);
+  background: color-mix(in srgb, var(--ink, #14181b) 12%, transparent);
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-specimen img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-specimen__scene {
+  grid-row: 1 / -1;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.6rem;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-card__head h3 {
+  margin: 0;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-card p {
+  margin: 0;
+}
+
+:where(body[data-spw-page-seed="page_design_materials"]) .living-edge-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
+
 /* ==========================================================================
    Lens seats — /design/components/#lens-seats bench (experimental, 2026-09-19)
    A lens chooses the panel a frame shows. The authored chassis (A) spends a

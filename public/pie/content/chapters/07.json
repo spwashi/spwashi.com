@@ -1,0 +1,503 @@
+{
+  "chapterNumber": 7,
+  "title": "The Shadow Price",
+  "logline": "At the market stone Boof swears the only oath a wish allows: to spend it when the want is true — and learns the shadow price, that every spent wish owes a coincidence to a stranger.",
+  "hub": "An oath paid in a blueberry, the one berry that foretells nothing: spend the wish only when the want is true. Every spent wish owes a coincidence to a stranger.",
+  "epigraph": "Every wish is paid twice: once by the wisher, once by someone who never hears about it.",
+  "description": "Chapter 7 of Lore.Land: The Shadow Price. An oath is a key given in public, paid in fruit on the oath-scale, with the unspent wish as witness. Boof swears to spend the wish only when the want is true, and the grey oath-moths settle in the groove; the Fool samples the sworn-oath trope and the shadow names the correction someone else will pay.",
+  "mood": "shadow",
+  "period": "spring",
+  "pillars": [
+    "intrigue",
+    "worldbuilding",
+    "wonder"
+  ],
+  "topics": [
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise"
+    },
+    {
+      "id": "reward",
+      "label": "Reward currents",
+      "href": "/topics/#reward"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "polarity",
+      "label": "Held polarity",
+      "href": "/topics/#polarity"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 06 · Lanterns",
+      "href": "/book/chapter/06/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html",
+      "kicker": "World"
+    },
+    {
+      "label": "bone.land · the oath groove",
+      "href": "/?/bone.land/*the-oath-groove",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 08 · Well",
+      "href": "/book/chapter/08/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise",
+      "terms": [
+        "oath",
+        "stone",
+        "market",
+        "swear",
+        "sworn",
+        "witness",
+        "public",
+        "groove",
+        "key",
+        "oath-moths",
+        "oath-moth",
+        "oath-scale",
+        "oath-clerk",
+        "weathercock",
+        "key-file bench",
+        "bell-arch"
+      ]
+    },
+    {
+      "id": "reward",
+      "label": "Reward currents",
+      "href": "/topics/#reward",
+      "terms": [
+        "blueberry",
+        "blueberries",
+        "fruit",
+        "juice",
+        "price",
+        "paid",
+        "cress",
+        "tallow",
+        "dried-fruit"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "shadow",
+        "wish",
+        "egg",
+        "heat",
+        "coincidence",
+        "correction",
+        "stranger",
+        "moths"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "=(oath_stone)@boof",
+        "air": "One blueberry on the oath-scale, the whole square hushed, and moths that settle only on a true promise."
+      },
+      "data-mood": "shadow",
+      "data-motif": "small-want",
+      "climate": {
+        "tempo": "dusk",
+        "tint": "berry",
+        "hook": "oath-is-a-key"
+      },
+      "scene": {
+        "vantage": "pressed in among market-day knees, rough wool skirts, and wicker baskets, eye-level with the oath stone's worn top",
+        "light": "hard honest noon on the open square; the pressed paw and crushed fruit in bright focus, while an unnatural long shadow reaches into an alley",
+        "scent": "sun-warmed granite, ripe blueberry juice sharp and sweet, crowd wool, cold cellar draft moving out of the alley alone, tallow and cut cress from the stalls, the pocket-dust smell of moths",
+        "edges": [
+          "a paw presses flat upon the granite, one berry crushed beneath it, juice filling the ancient concentric grooves",
+          "the grooves hold dried residue from oaths sworn across centuries, stained in different shades of deep blue",
+          "witnesses stand in a tight circle — townsfolk, the Genie, and a warm slice of pie on a plate someone carried from the city",
+          "in the alley shade, a long shadow with a lattice edge listens without stepping into the sun",
+          "beside the stone, the oath-scale's brass pan with one berry on it, the needle settled at one",
+          "lint-grey oath-moths coming down from the awning seams to settle along the juice line, wings shut flat as purses",
+          "over the bell-arch, the market's iron weathercock turned against the wind to watch"
+        ],
+        "hint": "sunlit market square at crowd-knee height; a dog's paw pressing a blueberry to a worn oath stone, juice tracing old grooves; ringed witnesses in noon light; a lattice-edged shadow stretching from a dark alley toward the stone; bright noon against one cold dark"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof smelled the market before she saw it: cut cress, wet wool, the chandler's warm tallow, {{cheese-stall}}, last autumn's apples gone wrinkled and crumb-sweet in the dark of a cart. Under all of it lay the sharp blue smell of oaths. Over the bell-arch creaked the market's own weathercock, an iron cousin of the roosters on Council Hill, bought down the slope the year the hill had one opinion too many.",
+          "slots": {
+            "cheese-stall": {
+              "clock": "day",
+              "variants": [
+                "a nettle cheese in dock leaves",
+                "a sage cheese in muslin",
+                "a ewe's cheese rolled in ash",
+                "a soft cheese under burdock",
+                "a smoked cheese in a wicker cage"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "The great market stone stood at the center of the square, its granite top worn smooth and dished by centuries of pressing palms. Boof had come to do the one thing the council could not do for her and BaneWAP could not undo: bind herself, in public, to the wish. For an oath here was understood exactly as the Genie had taught her to understand keys — it was a ",
+          "children": [
+            {
+              "type": "custom-shadow",
+              "content": "key given away in daylight"
+            },
+            {
+              "type": "text",
+              "text": ", handed to the whole watching town at once, so that no one hand could ever secretly grow it."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The public half was the words. The private half was paid in fruit, pressed into the rock where centuries of sworn juice had gone before. And the witness was the egg itself, set warm upon the lip of the stone: an unspent wish, watching a promise being made about its own spending."
+        },
+        {
+          "type": "paragraph",
+          "text": "First the fruit was weighed. The oath-clerk had filed keys at the key-file bench on Council Hill until her knees chose the flatter town; her apron was still grey with filings. She took the blueberry Boof had carried in, unbruised in a soft mouth, and set it on the oath-scale, which weighs the fruit an oath is paid in and ignores the hand that pays."
+        },
+        {
+          "type": "paragraph",
+          "text": "A wool-merchant once leaned a ringed thumb on its brass pan for good measure. The needle ignored the thumb, the rings, and the merchant. For Boof's berry it trembled and settled at one: the smallest oath the stone accepts and, the clerk said, the commonest true one.",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "Oaths at the stone are paid in blueberries and nothing else. A boonberry would show the swearer the promise already kept, kindly, a moment early, and who keeps a promise they have already watched come true? A baneberry would say how the promise was going to be broken, and then it would be. A blueberry says nothing at all. Boof, who appreciated blueberries without especially liking them, thought it the best thing she had yet heard said for them."
+        },
+        {
+          "type": "paragraph",
+          "text": "Behind Boof stood a young drover, a basket of apples on his arm and a mule breathing down his collar. He meant to swear he’d mend the whole pass road for the rest of his life."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Promise the next stone, not the road,” said the oath-clerk. “A road is for hoping.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He thought it over. The fallen milestone at the ford, then. Upright by market-day. He traded one apple for a blueberry. The rest went to the mule, who had sworn nothing and was delighted."
+        },
+        {
+          "type": "paragraph",
+          "text": "Around the square, stall-holders lifted the weights off their scales, as is done for an oath, so no turnip would be weighed against a promise. Boof pressed the blueberry into the stone. Skin split; juice slipped into the groove worn by other paws and palms. She would spend the wish when the want was true. Not for spite, not for show. Not because a crowd was waiting. The square fell quiet enough to hear {{quiet-sound}}. Beneath her other paw, the egg grew warmer.",
+          "slots": {
+            "quiet-sound": {
+              "clock": "minute",
+              "variants": [
+                "a stall-cloth flap",
+                "a sparrow land",
+                "a scale-pan tick",
+                "a hen settle",
+                "a donkey sigh"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof smelled them first: dust and old wool, the inside of a coat pocket. Then the oath-moths came down out of the awning seams, lint-grey. They settle in the groove only when a promise is true. One landed on the juice line. Then three. Then a dozen, wings shut flat as purses, drinking nothing. The whole square watched them instead of the dog.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "A cheese-wife said moths only liked sugar; the clerk asked why they never sat on her jam. Up on its pin the weathercock turned against the wind to watch — a market weathercock's only vote — and stayed turned."
+        }
+      ]
+    },
+    {
+      "type": "custom-shadow",
+      "room": {
+        "spw": "#[oath_shadow]@genie",
+        "air": "Every oath sworn at noon casts one: the clause nobody reads aloud, and a stranger it lands on."
+      },
+      "scene": {
+        "vantage": "low against the flagstones, watching the shadow stretch toward the mouth of a dark alleyway",
+        "light": "cold, flat silhouette refusing the bright noon sun overhead",
+        "scent": "damp mold, cold air, absent heat",
+        "edges": [
+          "the shadow has the shape of a dog and an egg, but no warmth radiates from the outline",
+          "it lies across the oath grooves without wetting them",
+          "where it touches the stone, no juice dries",
+          "grey moths sitting on in the shadowed groove, unbothered by the cold"
+        ],
+        "hint": "a dark silhouetted dog-and-egg shadow stretching across bright sunny cobblestones toward a pitch-black alley, lying over an oath stone's grooves without touching their color"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "data-content_id": "shadow-intro",
+          "text": "But every oath sworn in noon light casts one. The shadow lay across the grooves, dog-shaped, egg-shaped, cold, and it was not BaneWAP's — it was the oath's own dark half, the clause nobody reads aloud. The moths sat on in it, unbothered. The Genie read the clause anyway, because pricing things was the one habit he had not liquidated."
+        },
+        {
+          "type": "paragraph",
+          "text": "\"Understand what you have promised to spend,\" he said quietly. \"A wish redirects momentum. Redirected momentum lands somewhere. Every spent wish — mine, yours, anyone's — owes one coincidence to a stranger. A cart delayed, a letter misdelivered, a rain moved to a different field. Someone always pays the correction, and they are never at the ceremony.\""
+        },
+        {
+          "type": "paragraph",
+          "text": "He nodded at the oath-scale. \"That weighs what you pay. Nothing in this square weighs what they pay.\"",
+          "lean": "bane"
+        }
+      ]
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "*<awning_beam>@the_fool",
+        "air": "Kings swear on swords. Here it is one berry, and the clause the old songs always skip."
+      },
+      "data-trope": "sworn-oath",
+      "data-mask": "shadow",
+      "scene": {
+        "vantage": "looking up into the overhang of an old market awning where the Fool perches",
+        "light": "striped sunlight and shadow playing across the Fool's grin",
+        "scent": "dry canvas, dried blueberries, nutmeg",
+        "edges": [
+          "the Fool sits on the crossbeam of a fruit stall, tossing a shriveled berry in his hand",
+          "his own shadow dances on the wall behind him in a completely different rhythm",
+          "below him, the crowd haggles over winter squash"
+        ],
+        "hint": "a jester perched on a striped canvas awning above a bustling market, tossing a berry, his shadow behind him moving independently"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "The sworn oath — oldest trope on the shelf. Kings swear on swords. She swore on fruit. Returned with interest."
+        },
+        {
+          "type": "paragraph",
+          "text": "From the dried-fruit stall's crossbeam, among strings of shrivelled berries, he laid it out like a set: the hero's vow, sampled from every saga that ever rattled a mead-hall — swords kissed, blood mingled, thrones promised. He honked it back changed: no blade, no blood, one blueberry, one working dog, and a clause the sagas always skipped — the stranger's bill. That was the interest. An oath that admits its shadow is worth ten that don't."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/07.png",
+        "alt": "A worn market stone with blueberry juice in its grooves, a coal-dark egg as witness, and a long cold shadow lying across the oath.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The oath-stone: public words, private fruit, one warm witness — and the clause in shadow."
+    },
+    {
+      "type": "section",
+      "title": "The Shadow Price",
+      "room": {
+        "spw": ".{cooling_stone}@boof",
+        "air": "She stays until the stone cools and the crowd becomes people again."
+      },
+      "data-motif": "egg",
+      "data-foreshadow": "bane-wish",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "After the crowd thinned, Boof stayed, chin against the granite. Purple juice dried beside older stains, and the moths kept their places along it like a grey stitch in blue cloth. Somewhere, a stranger would be late because she had wished: a cart missed, a letter lost, rain on the wrong field."
+        },
+        {
+          "type": "paragraph",
+          "text": "She could neither find them nor warn them. The oath gave her no way around that. She sat until the stone cooled beneath her chin. Around her, the square returned to its smaller business. A merchant shook rain from an awning, {{trough-chore}} at the trough, a child chased a rolling spool, and two neighbors resumed an argument they had set aside for the ceremony. None of them knew which stranger would catch the turn of her wish.",
+          "slots": {
+            "trough-chore": {
+              "clock": "hour",
+              "variants": [
+                "the cress-seller sluiced her baskets",
+                "a drover watered his mule",
+                "the potter wetted her clay",
+                "a tinker cooled a mended pan",
+                "the wool-boy rinsed a fleece"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Perhaps that stranger was having an ordinary afternoon too, expecting a letter, counting the hours to supper. Boof watched the spool lodge between two stones. The child knelt to free it. She stayed a little longer, until the crowd had become people again. At the cheese stall a boy wheedled for a wheel cut cheap at the day's end, and was told, as boys in that market are always told, to open nothing before it has filled."
+        },
+        {
+          "type": "paragraph",
+          "text": "She pressed one last blueberry into the central groove until the purple juice welled up and filled the old gold-veined cracks. Payment that smelled true. The lattice-edged shadow at the alley mouth withdrew without a sound — an oath witnessed in public is a poor thing to bid on."
+        },
+        {
+          "type": "paragraph",
+          "text": "The market bell rang the close. The oath-moths lifted all together and went back into the awnings, and the awnings were rolled up with them inside, which they did not seem to mind. Boof lifted the egg back into her sling and turned her nose duskward, toward the ancient well that keeps every face without stealing a single soul."
+        }
+      ],
+      "climate": {
+        "tempo": "twilight",
+        "tint": "oath",
+        "hook": "shadow-price"
+      },
+      "scene": {
+        "vantage": "cobble-level, stone, berries, egg, long shadow",
+        "light": "dusk teal, gold in the stone's cracks, no heat in the shadow",
+        "scent": "blueberries, wet stone, warm shell",
+        "edges": [
+          "oath groove in the market stone, freshly blue",
+          "fruit as the private price",
+          "the egg as witness, one degree warmer",
+          "a shadow that names the stranger's bill",
+          "grey moths lifting at the close bell into awnings being rolled for the night"
+        ],
+        "hint": "public market stone at twilight, gold-veined cracks, crushed blueberries, coal-dark cracked egg, one long cold shadow withdrawing into an alley"
+      }
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "~<long_alley>@the_stranger",
+        "air": "Stalls fold into barrows, and far away a cart keeps someone waiting."
+      },
+      "data-trope": "sworn-oath",
+      "data-mask": "shadow",
+      "scene": {
+        "vantage": "looking down the long alley leading out of the market square toward the misty hollows",
+        "light": "twilight deepening into violet; the market lanterns being lit behind, dark woods ahead",
+        "scent": "damp ferns, cold spring water, old stone well-curb",
+        "edges": [
+          "the market noise recedes into the distance",
+          "the shadow on the ground grows thin and long, finally dissolving into true night",
+          "ahead, the stone coping of the Watering Eye glints under rising mist"
+        ],
+        "hint": "a dog trotting down a misty cobblestone road at twilight away from market lanterns toward a dark stone well surrounded by weeping willows"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "Swear small, pay in fruit, and tip the stranger you will never meet."
+        },
+        {
+          "type": "paragraph",
+          "text": "His voice thinned with the market bell. {{closing-up}}, shadows lengthened, and far away a cart kept someone waiting. No one in the square heard its driver call.",
+          "slots": {
+            "closing-up": {
+              "clock": "hour",
+              "variants": [
+                "Stalls folded into barrows",
+                "Trestles folded flat for the night",
+                "Baskets nested into baskets",
+                "Weights went back on the scales",
+                "Awning-poles rattled into bundles"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "An oath is a key given in public and paid in fruit, with the egg — the unspent wish — as witness to a promise about its own spending."
+      },
+      {
+        "description": "Boof's oath: never spend the wish for spite, show, or hurry — only when the want is true and finally sayable."
+      },
+      {
+        "description": "The shadow price: every spent wish owes one coincidence to a stranger. Someone always pays the correction, and they are never at the ceremony."
+      },
+      {
+        "description": "The Fool samples the sworn-oath trope — swords and blood in every saga — and returns it with interest: one blueberry, one dog, and the clause the sagas skip."
+      },
+      {
+        "description": "Oath-moths fold lint-grey in the market's awning seams and come down to settle in the oath groove only when a promise is true. They settled for Boof's oath, and sat on unbothered in its shadow: a true oath may have a dark half and still be true."
+      },
+      {
+        "description": "The oath-scale weighs the fruit an oath is paid in and ignores the hand that pays. One berry is the smallest oath the stone accepts — and, the oath-clerk says, the commonest true one."
+      },
+      {
+        "description": "The market keeps its own weathercock, bought down from Council Hill the year the hill had one opinion too many; turning against the wind to watch an oath is its only vote. The oath-clerk once filed keys at the hill's key-file bench."
+      },
+      {
+        "description": "When an oath is sworn, stall-holders lift the weights off their own scales so that no turnip is weighed against a promise."
+      },
+      {
+        "description": "Promise the next stone, not the road: the oath-clerk hands back any basket brought to pay for an enormous oath. A drover who came to swear the whole pass road mended swore instead to set the ford's fallen milestone upright by market-day, and paid one apple."
+      }
+    ]
+  },
+  "table": {
+    "place": "The market square on an oath day: a great granite stone at the centre, its top dished smooth by centuries of palms, a groove worn into it and stained blue-black with sworn juice. Around it, stalls of cut cress, warm tallow, cheeses in dock leaves and muslin, last autumn's apples wrinkling in a cart; over the bell-arch, an iron weathercock bought down from Council Hill. When someone is about to swear, every stall-holder lifts the weights off their scale, and the square goes quiet enough to hear a sparrow land.",
+    "light": "Hard, honest noon that throws each oath's shadow long and cold across the grooves; by teal dusk the awnings are rolled up with the moths still inside, the close bell rings, and the stone gives the day's heat back to whoever stays to lean on it.",
+    "people": [
+      {
+        "name": "the oath-clerk",
+        "want": "oaths small enough to be kept; she has handed back a great many baskets",
+        "voice": "Apron grey with key-filings, knees that chose the flatter town; puts the basket back in your arms and says “Promise the next stone, not the road.”"
+      },
+      {
+        "name": "the young drover",
+        "want": "to keep the oath he shrank — the ford's fallen milestone upright by market-day — and the stone is heavier than he swore it was",
+        "voice": "Red to the ears, one apple in his pocket, and a mule who thinks the whole business went splendidly."
+      },
+      {
+        "name": "the cheese-wife",
+        "want": "to sell her ripe wheels and keep knives off the rest",
+        "voice": "Certain moths only like sugar and says so to everyone; to anyone holding a knife: “Open nothing before it has filled.”"
+      },
+      {
+        "name": "the wool-merchant",
+        "want": "a scale, anywhere, that will notice his rings",
+        "voice": "A ringed thumb that drifts toward every pan in the market; generous, loud, and quite sure the rules were made for smaller merchants."
+      }
+    ],
+    "hooks": [
+      "Set a single berry between two neighbours. One needs the ford cleared by morning. The other has promised the same morning to a child. Anyone may play the mule and eat a piece of the proposed bargain. Which promise will fit on the stone?",
+      "The stranger's bill. A wish was spent somewhere far off, and today someone in this square is paying its coincidence: a cart delayed, a letter gone astray, rain moved onto the wrong field. Nobody can undo a correction. But the party can find out who is paying it, and make their afternoon kinder than it was going to be.",
+      "The moths stayed up. A respected merchant swore in public at noon, paid well, and not one oath-moth came down from the awning seams. The square has gone very quiet. Is the oath false, or only too big to be true yet? Find out before the close bell, without accusing anyone in daylight."
+    ],
+    "encounters": [
+      "A stall-holder lifts the weights off her scale and the hush spreads stall by stall: someone is about to swear. Anyone haggling must stop mid-word, and mean it.",
+      "The wool-merchant leans a ringed thumb on the oath-scale's brass pan. The needle ignores the thumb, the rings and the merchant. He tries the other thumb.",
+      "Lint-grey oath-moths drift down out of the awning and settle on someone's sleeve: somebody at the table has just promised something true without noticing they had.",
+      "A tinker cools a mended pan in the trough with a hiss and asks whether anyone has seen a letter go by; his has been late three days, for no reason anybody can find.",
+      "A child's spool rolls under the dried-fruit stall and lodges between two stones; freeing it takes three people, a turnip-knife and a great deal of advice.",
+      "The weathercock over the bell-arch turns against the wind and stays turned. It only does that to watch an oath, and nobody is swearing one — not out loud."
+    ],
+    "finds": [
+      {
+        "wonder": "oath-scale",
+        "use": "Weighs the fruit an oath is paid in and ignores the hand that pays: no thumb, ring, title or bribe moves its needle. The catch: it weighs only what you pay. Nothing in the square weighs what the stranger pays."
+      },
+      {
+        "wonder": "oath-moths",
+        "use": "A pocketful will come down and settle on a promise only when it is true. The catch: they judge promises, not people — they will settle for the worst person in the market if the promise is true — and to a moth, an oath too big to keep yet looks like no oath at all."
+      }
+    ],
+    "bracework": {
+      "spw": "{stone ^ berry}",
+      "does": "For one minute, in a room no wider than a market stall, a single pressed berry lifts a stone the way an oath lifts a person: enough to stand a fallen milestone upright, or hold a cart-wheel off a child.",
+      "costs": "The berry, pressed and gone; a hush the whole square must keep while it works, every scale unweighted; and it lifts only as much as the promise behind it is small. Swear the road inside the braces and the stone comes down on your foot."
+    },
+    "question": "What is the smallest true thing each of you would swear on this stone — and who, somewhere you will never see, pays the coincidence for it?"
+  }
+}

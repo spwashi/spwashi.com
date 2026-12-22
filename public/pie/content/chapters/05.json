@@ -1,0 +1,509 @@
+{
+  "chapterNumber": 5,
+  "title": "The Crickets Who Hush at a Lie",
+  "logline": "Two claims pull at one warm egg until the floor itself parts — and the crack beneath the hall is still singing the price of a grand wish granted centuries ago.",
+  "hub": "Two claims pull at one warm egg until the floor parts. The crack is still singing an old wish.",
+  "epigraph": "Silence is not empty. It is two wants holding the same breath.",
+  "description": "Chapter 5 of Lore.Land: The Crickets Who Hush at a Lie. In a hushed hall of tall arches, a boon-claim and a bane-claim pull at the unspent wish until the slate floor parts beneath it, and the Genie stands astride the crack to teach the physics of wishing: a small turn costs a little; a grand one is still being paid. Redirect, don't create.",
+  "mood": "song",
+  "period": "spring",
+  "pillars": [
+    "intrigue",
+    "code-craft",
+    "worldbuilding"
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "label": "Living memory",
+      "href": "/topics/#memory"
+    },
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "voice",
+      "label": "The Boonberry Fool",
+      "href": "/world/civic-magic.html#fool"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 04 · Key",
+      "href": "/book/chapter/04/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Town Archive",
+      "href": "/world/civic-magic.html#archive",
+      "kicker": "Office"
+    },
+    {
+      "label": "bane.land · the hall of instalments",
+      "href": "/?/bane.land/*the-hall-of-instalments",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 06 · Lanterns",
+      "href": "/book/chapter/06/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise",
+      "terms": [
+        "counting room",
+        "ledger",
+        "claim",
+        "claims",
+        "boon-claim",
+        "bane-claim",
+        "post",
+        "unreconciled",
+        "balance"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "rift",
+        "crack",
+        "fracture",
+        "hairline",
+        "egg",
+        "wish",
+        "stone",
+        "hum-crickets",
+        "hum-cricket",
+        "crickets",
+        "crack-gauge",
+        "calipers",
+        "door-rule"
+      ]
+    },
+    {
+      "id": "voice",
+      "label": "The Boonberry Fool",
+      "href": "/world/civic-magic.html#fool",
+      "terms": [
+        "song",
+        "melody",
+        "hum",
+        "note",
+        "tuning fork",
+        "pitch",
+        "semitones",
+        "bell"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "={arched_hall}@boof",
+        "air": "Two slips lean toward the egg, the egg leans toward neither, and the floor hums under both."
+      },
+      "data-mood": "song",
+      "data-motif": "egg",
+      "data-foreshadow": "bane-wish",
+      "climate": {
+        "tempo": "lamplight",
+        "tint": "archive",
+        "hook": "two-claims"
+      },
+      "scene": {
+        "vantage": "on a counting-room stool's crossbar, chin at cedar desk height, where the vellum spread fills the field of view",
+        "light": "wide calm afternoon sunlight through clean arched windows; on the sunlit page, one hairline of pure dark that light refuses to cross",
+        "scent": "ink dust, linseed floor wax, cold tea gone glassy in a porcelain cup, stone kept excessively quiet, seed-cake crumbs",
+        "edges": [
+          "the master ledger lies open to a spread balanced to the penny, except for the hairline fracture",
+          "the crack runs off the vellum, across the desk grain, down the carved leg, and into the slate floor",
+          "two claim-slips hang pinned above the split — one smelling of shared kitchens, one of a shut vault",
+          "the Genie stands at the window with his back to the room, listening to the floor",
+          "chalk-pale hum-crickets at the lip of the crack, keeping its pitch",
+          "felt hush-slippers in a row by the door"
+        ],
+        "hint": "sunlit counting room from low at the desk edge; an open ledger with a single hairline crack of darkness running across page, desk, and wall; two pinned claim-slips fluttering without wind; a tall quiet figure at the window; warm paper tones split by one thin dark seam"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The hall under the tall stone arches was calm the way a drawn bowstring is calm. Sunlight lay across cedar shelves and a long desk worn pale by elbows, and across the slate floor ran a hairline crack that hummed. Boof padded in on quiet paws, following the vibration before she could hear it — the ",
+          "children": [
+            {
+              "type": "custom-song",
+              "content": "Fool’s Song"
+            },
+            {
+              "type": "text",
+              "text": " running the crack like a held breath."
+            }
+          ],
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "It was not only the crack that hummed. Down in the dark of it lived the hum-crickets, chalk-pale and no longer than a barleycorn, and they kept its pitch the way a choir keeps a note for a singer who has stepped out. The clerks fed them {{elevenses}} at elevenses and crossed the floor in felt hush-slippers. A cricket that went silent, they said, meant somebody near the floor was lying.",
+          "slots": {
+            "elevenses": {
+              "clock": "day",
+              "variants": [
+                "seed-cake crumbs",
+                "oatcake crumbs",
+                "crumbs of caraway bun",
+                "parkin crumbs",
+                "shortbread crumbs"
+              ]
+            }
+          },
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Two slips hung over the desk, pinned with silver bodkins, and both of them were pulling. One was the boon-claim: the wish belongs to whoever found it, and through her to everyone. The other had arrived at first light in Mr. BaneWAP's crust-brown envelope, sealed twice and smelling faintly of sour pastry: the wish is a thing, and things belong to whoever can hold them longest.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each slip leaned toward the egg in Boof's sling. The egg leaned toward neither. Below the desk its warmth found the hairline, and the floor began, very quietly, to part."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof lay down beside the crack to hear it better, chin on the cold slate. Every cricket in the hall stopped at once. So did the pens. Three clerks found themselves looking very hard at a dog. Boof looked back, owl-quiet. She had only lain down."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Genie did not turn from the window. “Lying has two meanings,” he said. “Nobody has ever told the crickets which.” Boof stood. The hum came back as if it had never left."
+        },
+        {
+          "type": "paragraph",
+          "text": "The youngest clerk looked at the dog. He looked at the open door. Very slowly, keeping one eye on the other clerks, he bent his knees."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Don’t you dare,” said the oldest."
+        },
+        {
+          "type": "paragraph",
+          "text": "The crickets missed a beat."
+        }
+      ]
+    },
+    {
+      "type": "custom-song",
+      "room": {
+        "spw": "^<note_stair>@the_song",
+        "air": "One note for a wish shared out, one for a wish locked away, and a sound you feel in your teeth."
+      },
+      "scene": {
+        "vantage": "inches from the open ledger, watching the silver bodkins vibrate",
+        "light": "amber lamplight casting long dual shadows from the two pinned slips",
+        "scent": "iron gall ink, old dried sheepskin, brass filings",
+        "edges": [
+          "the boon-claim is stamped with the seal of the communal winter kitchens",
+          "the bane-claim is stamped with a private vault seal, twice",
+          "the vellum fibers around the crack shiver in harmonic resonance"
+        ],
+        "hint": "macro close-up of two parchment claim-slips pinned over an open ledger split by a thin black hairline; vibrating silver pins catching gold lamplight"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "data-content_id": "song-verse",
+          "text": "The song climbed the rafters by a narrow stair of notes. One rose for a wish shared out; one held for a wish locked away. Together they made a sound Boof could feel in her teeth, and down in the crack the crickets took the lower note and held it, patient as hens on a cold clutch."
+        },
+        {
+          "type": "paragraph",
+          "text": "She shifted her paw. The crack ran on beneath it, under {{floor-litter}}. Whatever the slips said, the floor could not keep both promises.",
+          "slots": {
+            "floor-litter": {
+              "clock": "hour",
+              "variants": [
+                "a pounce-pot and a dropped quill",
+                "a sand-shaker and a curl of string",
+                "a pen-wiper and a lost button",
+                "a blotter and a fallen stick of sealing wax",
+                "a tea-tray and a spill of pencil shavings"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "$<split_desk>@the_floor",
+        "air": "A tuning fork against the split desk, and it is the wood that sings, in a key older than the room."
+      },
+      "data-trope": "two-receipts",
+      "data-mask": "song",
+      "scene": {
+        "vantage": "looking up at the tall clerk's high-backed chair where the Fool sits cross-legged",
+        "light": "afternoon dust motes swirling around the Fool's raised silver tuning fork",
+        "scent": "cinnamon, old ledger glue, dry paper shavings",
+        "edges": [
+          "the Fool holds a tuning fork against the edge of the split desk",
+          "his patchwork boots rest on the bottom shelf of tax rolls",
+          "his smile is solemn, listening to the pitch of the wood"
+        ],
+        "hint": "a jester figure sitting cross-legged in a tall leather counting-house chair, holding a humming tuning fork to a split wooden desk"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "Two receipts on one warmth — the oldest quarrel on the shelf. Somebody wished big here once, and the floor is still paying the note."
+        },
+        {
+          "type": "paragraph",
+          "text": "The tuning fork hummed against the split desk. The wood, not the Fool, was singing — a very old melody, in a key nobody had budgeted for. Dust stood still in the light to listen."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/05.png",
+        "alt": "A ledger split by a gold rift, a boon-claim and a bane-claim that cannot both post, the cracked egg warming the fracture from below.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The Crickets Who Hush at a Lie: two claims, one warm egg, and a crack older than anyone's claim."
+    },
+    {
+      "type": "section",
+      "title": "Wish-Physics Over the Crack",
+      "room": {
+        "spw": "%{crack_gauge}@genie",
+        "air": "Calipers that measure in notes. Listen before you mend."
+      },
+      "data-motif": "egg",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Where the crack left the desk leg for the floor, the clerks had set the crack-gauge: brass calipers as long as a forearm, one jaw on each lip of slate, a small bell at the hinge. It measured in notes, not inches. Every morning the oldest clerk took the note with a fingernail and wrote it in the margin. F at the thaw. F sharp by lambing. When Boof's tail brushed the calipers, the bell gave a note nobody had written yet.",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "The youngest clerk had the wax pot open before the bell had stopped. The oldest put two fingers on her wrist. “Listen before you mend,” he said. It had been the floor's rule since the winter a mason poured lead into the crack without taking its note, and the slate went on singing through the lead all spring, a tone lower and sulking, until they chipped it out. He wrote the new note in the margin first. Then he shut the wax pot himself."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Genie stood astride the crack. “A cart rolling. Rain falling. A Thursday on its way. A wish can turn those.” He nudged a loose edge of slate. “Ask for a little turn, pay a little. Ask the world to swing around you, and somebody else catches the weight.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He bent to the gauge and read it the way he read a price tag. “There's the interest,” he said. “In semitones.” Long ago, someone had wished grandly here. Gold, perhaps. A throne. Nobody remembered the wish. The crack remembered its weight. “Still paying,” he said. Under his slipper, the note went on.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "The egg did not pick a side. A wish keeps its own law; it is not there to settle other people's wanting. Its heat kept the hairline open and honest, so no one could smooth the seam over with wax and a confident voice and call the quarrel finished. The crickets edged up the crack to sit near it, the way old men edge their chairs toward a stove."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof left both slips where they hung, pulling at nothing, and turned toward the duskward gate — toward the city that had learned to turn its old breakages into light. A little dried ink clung to the edge of the desk."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof watched it quiver when the note rose, then rest when it fell. The room had been swept with care. Pens lay straight; the stools were tucked away; whoever worked here had tried to leave things ready for morning. Yet the crack ran beneath all that order, passing under the stool where someone would sit and between the shelves where someone would reach."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the window sill lay a carpenter's door-rule, boxwood and brass, folded shut on a size that matched no door in the hall. Nobody claimed it. It had the look of a thing set down mid-measure."
+        },
+        {
+          "type": "paragraph",
+          "text": "She could follow the crack farther than she could see. Somewhere beyond the wall, {{far-rattle}}.",
+          "slots": {
+            "far-rattle": {
+              "clock": "minute",
+              "variants": [
+                "a cup began to rattle",
+                "a spoon began to chatter in its saucer",
+                "a windowpane began to buzz",
+                "a row of jars began to tick against each other",
+                "a kettle lid began to tap"
+              ]
+            }
+          }
+        }
+      ],
+      "climate": {
+        "tempo": "afternoon",
+        "tint": "song",
+        "hook": "redirect-dont-create"
+      },
+      "scene": {
+        "vantage": "floor-level at the ledger crack, egg below the stone, the Genie's slippers either side of the seam",
+        "light": "lamplight on paper; gold rift; warm shell under the table",
+        "scent": "old paper, stone dust, hot iron",
+        "edges": [
+          "two claims over one ledger",
+          "the crack is a song-shaped hairline of old correction-debt",
+          "the egg warms the fracture, does not close it",
+          "neither claim posts",
+          "the crack-gauge's brass calipers straddling the seam, a small bell at the hinge",
+          "a carpenter's door-rule folded on the window sill, set to no door in the room"
+        ],
+        "hint": "quiet counting room, hairline gold rift through stone and paper, two claim-slips that cannot both post, a coal-dark cracked egg warming the fracture from below while a tall figure lectures over the seam"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "^<archway>@boof",
+        "air": "A map of what keeps what, her own nose in the middle, and the avenue toward Bonk City."
+      },
+      "scene": {
+        "vantage": "trotting through the counting house archway into the cobblestone avenue leading toward Bonk City",
+        "light": "late afternoon shadows lengthening across the cobbles; the egg glowing warm gold in the sling",
+        "scent": "fresh air, distant street food, rain on bronze roofs ahead",
+        "edges": [
+          "the counting house door remains ajar behind her",
+          "the sound of the humming ledger fades into the busy noise of the avenue",
+          "ahead, the skyline of Bonk City glints with glass lantern towers",
+          "a knife-grinder's wheel throwing sparks at the avenue's edge"
+        ],
+        "hint": "a working dog carrying a glowing egg emerging from an old stone doorway onto a wide paved road leading toward a city of gleaming glass lantern spires"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof understood the physics better than the hall did, because she had lived it at bowl-height her whole life. A dog who works for the land knows you cannot wish a bowl full; you can only be standing under the bush when the fruit was already going to fall. Redirect, don't create. Her wants had always been small enough to afford. She had simply never known that was a kind of wealth."
+        },
+        {
+          "type": "paragraph",
+          "text": "She had begun, without meaning to, to keep a map. Not the archivist's kind, with roads in it. A map of what kept what: the ants kept the roots warm, the roots kept the berries, the berries kept a little light for whoever came; the grove kept the wants the town would not; the crickets kept the crack's note so it could be heard out. Nothing on it was owned. Everything on it was keeping something else. She did not know yet where the egg went. Her own nose went in the middle, since that was where she read it from."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the archway she looked back once. The door stood ajar on a gold, still room, and from under its floor came the hum, a little higher than it had been that morning."
+        },
+        {
+          "type": "paragraph",
+          "text": "Out in the avenue, the thin song faded into footfall, wheel-rattle, evening trade: a knife-grinder's sparks, a chestnut drum, {{avenue-cart}}. Boof kept the egg close. Ahead, Bonk City's windows caught the last light: old impacts melted into glass, a skyline of things that had been struck and still let someone see through.",
+          "slots": {
+            "avenue-cart": {
+              "clock": "hour",
+              "variants": [
+                "a coal cart backing into a lane with a great deal of advice",
+                "a brewer's dray backing into a yard with a great deal of advice",
+                "a hay wain turning in the street with a great deal of advice",
+                "a barrow of slates going round a corner with everyone's help",
+                "a carrier's van reversing up an alley to a chorus of opinions"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "Two claims on the wish — a boon-claim and a bane-claim — cannot both post. The rift is the song of that disagreement made audible."
+      },
+      {
+        "description": "Wish-physics, taught properly: a wish redirects momentum the world already has. Small and aligned costs one coincidence and a Thursday; grand and crosswise bills a correction to someone else's floor."
+      },
+      {
+        "description": "The rift itself is old correction-debt from a grandiose wish granted centuries ago and never paid down. The land pays the interest a hairline at a time."
+      },
+      {
+        "description": "The egg warms the crack and leaves it honest. A wish does not reconcile other people's wanting."
+      },
+      {
+        "description": "Hum-crickets live in the Quiet Rift's crack and keep its pitch. They go silent when someone lies near the floor — in either sense; nobody has ever told them which."
+      },
+      {
+        "description": "The crack-gauge, brass calipers set across the rift, measures in notes, not inches; each morning a clerk takes the note. With the egg in the hall it rang a note nobody had written yet — the old wish's interest, in semitones."
+      },
+      {
+        "description": "A carpenter's door-rule lies folded on the hall's sill, shut on a size that fits no door in the room. Nobody has claimed it."
+      },
+      {
+        "description": "Listen before you mend: the clerks' rule for the singing floor. The crack's note is taken and written in the margin before anyone touches the slate. A floor once leaded over unheard sang on underneath all spring, a tone lower, until it was chipped out."
+      }
+    ]
+  },
+  "table": {
+    "place": "The hall of arches below Council Hill: cedar shelves, a long desk worn pale by elbows, clean arched windows, and across the slate floor a hairline crack that hums. Clerks cross it in felt hush-slippers; two claim-slips hang over the desk on silver bodkins, both pulling; brass calipers straddle the crack with a small bell at the hinge, and the ledger margin keeps a column of notes. It smells of ink dust, linseed wax, cold tea gone glassy and seed-cake crumbs, and through the door comes the evening trade of the avenue to Bonk City.",
+    "light": "Wide, calm afternoon light that will not cross one dark hairline on the floor, with a faint gold down inside the crack. By lamplight the two pinned slips throw doubled shadows across the desk, and the gold in the crack is the brightest thing in the room.",
+    "people": [
+      {
+        "name": "the oldest clerk of the hall",
+        "want": "to take the crack's note every morning before anything is touched, and to keep the margin true",
+        "voice": "A fingernail on the bell; speaks in pitches; two fingers on your wrist if you reach for the wax."
+      },
+      {
+        "name": "the youngest clerk",
+        "want": "to mend something, anything, today",
+        "voice": "Sleeves rolled, wax pot always open; quick, kind, and learning to wait."
+      },
+      {
+        "name": "the hum-crickets",
+        "want": "elevenses at the crack's lip, and nobody lying near the floor",
+        "voice": "A chalk-pale choir holding the lower note. They fall silent all at once and never say which kind of lying they meant."
+      },
+      {
+        "name": "the Off-Season Genie",
+        "want": "to stand at the window and not be involved",
+        "voice": "Reads the gauge like a price tag, in semitones, and reminds you that lying has two meanings."
+      }
+    ],
+    "hooks": [
+      "Try a case with a chorus of humming crickets. Somebody needs a minute of quiet to hear the floor. Somebody else has sworn to tell the truth until sundown. A perfectly honest dog wants a nap. Give the dog the first move.",
+      "A silence at noon. Every cricket in the hall went quiet at once this morning, and nobody was lying down. Somebody near the floor is lying — or lying in some way the crickets have never been told about. The clerks want to know which before tomorrow's note is taken.",
+      "The rule on the sill. A carpenter's door-rule lies on the window sill, folded shut on a size that matches no door in the hall. Unfold it hinge by hinge and go looking for the door it was measuring — a cellar, a bread-oven, a dovecote, a vestry — and find every one wrong by a hair. Whoever set it down mid-measure has not come back for it, and the rule will not say whose it is."
+    ],
+    "encounters": [
+      "A tail, a hem or a boot brushes the crack-gauge and the bell gives a note nobody has written yet. The oldest clerk wants it in the margin before anyone moves.",
+      "Someone lies down on the cold slate to hear the floor better, and every cricket stops. Three clerks look very hard at them.",
+      "Elevenses: seed-cake crumbs at the crack's lip. The crickets edge up to eat, and the room's note dips a hair while they chew.",
+      "Beyond the wall a cup begins to rattle, then a spoon in its saucer, then a row of jars: the crack runs farther than anyone can see.",
+      "A runner arrives with a crust-brown envelope, sealed twice and smelling of sour pastry. Over the desk, the silver bodkins start to pull.",
+      "Out in the avenue a coal cart backs into a lane with a great deal of advice, and its jolting sets the hall's note a semitone sharp until it has gone round the corner."
+    ],
+    "finds": [
+      {
+        "wonder": "hum-crickets",
+        "use": "Ask your question near the crack: if every cricket stops, someone near the floor is lying. The catch: lying has two meanings and nobody has ever told the crickets which, so sit down on the slate to rest and a whole choir will call you a liar."
+      },
+      {
+        "wonder": "crack-gauge",
+        "use": "Set across any break — a floor, a beam, a friendship — it measures in notes, not inches, and the bell tells you how much is still owed. The catch: it gives you the interest, never the wish behind it, and once you have taken a note, somebody has to take it again every morning after."
+      },
+      {
+        "wonder": "door-rule",
+        "use": "Unfold it hinge by hinge against a doorway and it stops with a click on an honest size. The catch: this one is folded shut on a size no door in the hall matches, nobody claims it, and it will not say whose it is."
+      }
+    ],
+    "bracework": {
+      "spw": "[ledger @ cricket]",
+      "does": "A window on the account book as the crickets hear it: for a minute every entry sings at its own pitch, and anything still owing rings flat.",
+      "costs": "It runs on the crack's own warmth. For a week the floor sings a semitone sharp, the oldest clerk needs an extra line in the margin every morning, and the crickets keep the lower note to themselves out of pique."
+    },
+    "question": "Somebody wished grandly over this floor once, and the crack is still paying the note. Nobody remembers the wish. What was it — and who, today, is still catching the weight?"
+  }
+}

@@ -1,0 +1,835 @@
+{
+  "title": "References of the land",
+  "preface": "A tale refers. These are the rooms, creatures, objects, and rumours it points at without stopping for.",
+  "inWhich": {
+    "1": "a dog finds an egg the maps will not admit",
+    "2": "the grove answers a beat late, and will not swear to it",
+    "3": "two roads claim the same step",
+    "4": "keys are filed smaller, and none of them fit",
+    "5": "two slips try to be one harvest",
+    "6": "glass shows a light it does not own",
+    "7": "an oath is paid in fruit",
+    "8": "water keeps a face without stealing it",
+    "9": "the ninth honk is missing, and warms",
+    "10": "a hall tells the truth with its weight",
+    "11": "a garden blooms before its seed arrives",
+    "12": "rivers meet and remember their names",
+    "13": "the last door is shaped like a shell, and stays open",
+    "14": "a Thursday leaves every week and stays in the field, where Boof meets a figure drawn in plain lines",
+    "15": "one stranger is written down three ways, and all three are right",
+    "16": "Boof wears the chosen title for one supper, and the figure dries plates behind the curtain beside the unnamed washer-up",
+    "17": "clerks file answers before anyone asks a question, and an unspent coincidence turns up as a form nobody owns",
+    "18": "one misplaced step fills the belfry with flour, and the city’s loudest bell strikes in white silence",
+    "19": "glaziers chalk rising tariffs onto every pane while pane-snails slowly graze the prices back to clear glass",
+    "20": "two canal gates share a swollen sill by taking turns every third chime, while Mr. BaneWAP tastes bitter jam",
+    "21": "the whole city is read from fourteen inches above the cobblestones, where crumbs tell what tall tables hide",
+    "22": "parcels slide down a copper chute as descriptions of someone else’s bundle while receipts blow up the return duct",
+    "23": "grown-ups gather by tallow light to measure a circle with string and dividers that refuses to close evenly",
+    "24": "four masking shutters prove four opposite laws until two open at once and show the unbroken courtyard",
+    "25": "every unfinished ingredient from the season simmers under one bakehouse vault while hungry clowns wait politely outside",
+    "26": "Bonk City’s Great Table gathers every voice, exactly one slice spills, and the ring closes whole without resetting"
+  },
+  "entries": [
+    {
+      "id": "egg",
+      "kind": "item",
+      "title": "The unnamed egg",
+      "note": "Warm where it ought to have been cold. No nest. No mother. The maps will not write it down. Carry it if you must; naming it is a kind of debt.",
+      "href": "/book/chapter/01/",
+      "terms": [
+        "egg",
+        "shell",
+        "clutch",
+        "hatch",
+        "crack",
+        "dregg",
+        "dregs"
+      ],
+      "chambers": [
+        1,
+        2,
+        9,
+        11,
+        13
+      ],
+      "track": {
+        "lanes": "Warm where it ought to have been cold, they say in the margins; no nest, no mother, and the maps will not write it down.",
+        "after": {
+          "count": "egg",
+          "says": "Warm where it ought to have been cold. No nest. No mother. The maps will not write it down. Somebody carrying a pie has passed something warm like it {{n}} time{{s}}, and each time the pie settled. Carry it if you must; naming it is a kind of debt."
+        }
+      }
+    },
+    {
+      "id": "boof",
+      "kind": "creature",
+      "title": "Boof",
+      "note": "A dog. She works for the land, not for pay. She trusts a scent that ends in something real, and is suspicious of applause.",
+      "href": "/characters/boof.html",
+      "terms": [
+        "Boof",
+        "dog",
+        "paws",
+        "nose",
+        "furrow"
+      ],
+      "chambers": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "id": "boonberry",
+      "kind": "item",
+      "title": "Boonberries",
+      "note": "Ordinary magic: fruit, lantern-fuel, seed, and supper. Now and then one of them notices the story it is sitting in, which is more than most fruit will do.",
+      "href": "/world/boonberry-commons.html",
+      "terms": [
+        "boonberry",
+        "boonberries",
+        "berry",
+        "berries",
+        "constellation"
+      ],
+      "chambers": [
+        1,
+        2,
+        6
+      ],
+      "track": {
+        "lanes": "Now and then a boonberry notices the story it is sitting in, they say in the margins, which is more than most fruit will do.",
+        "after": {
+          "count": "boonberry",
+          "says": "Ordinary magic: fruit, lantern-fuel, seed, and supper. Somebody carrying a pie has eaten {{n}} in passing and seen the clear way a breath before they needed it; whether the berry showed it or they remembered it, nobody can say."
+        }
+      }
+    },
+    {
+      "id": "commons-scale",
+      "kind": "place",
+      "title": "The Commons Scale",
+      "note": "Where the harvest is counted in public. A scale that belongs to the commons, not to a landlord. Intact seals have been known to lie.",
+      "href": "/world/civic-magic.html#commons-scale",
+      "terms": [
+        "scale",
+        "measure",
+        "harvest",
+        "seal"
+      ],
+      "chambers": [
+        1,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "maps",
+      "kind": "item",
+      "title": "The maps that look away",
+      "note": "Boon.land's records hold only what the world has agreed exists. Ink that beads and will not take is not a metaphor. It is a refusal.",
+      "href": "/world/civic-magic.html#archive",
+      "terms": [
+        "map",
+        "maps",
+        "ink",
+        "archive",
+        "record",
+        "census",
+        "route book"
+      ],
+      "chambers": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "id": "grove",
+      "kind": "place",
+      "title": "The Grove of Echoes",
+      "note": "A thicket that replays testimony. Workers will not name it after dark. An echo is a summons, not evidence, which has disappointed several clerks.",
+      "href": "/world/civic-magic.html#grove",
+      "terms": [
+        "grove",
+        "echo",
+        "echoes",
+        "thicket",
+        "pollen"
+      ],
+      "chambers": [
+        2
+      ]
+    },
+    {
+      "id": "council",
+      "kind": "place",
+      "title": "Crosswind Council",
+      "note": "Boon and bane sit under one weather. Keys may be filed smaller. They may not be grown while the room is asleep.",
+      "href": "/world/civic-magic.html#council",
+      "terms": [
+        "council",
+        "key",
+        "keys",
+        "boon",
+        "bane",
+        "weather"
+      ],
+      "chambers": [
+        4
+      ]
+    },
+    {
+      "id": "receipt",
+      "kind": "item",
+      "title": "A slip",
+      "note": "The paper a turn leaves behind. Two slips for one harvest cannot both post. A false slip is refused, which is how you know the walk means it.",
+      "href": "/world/civic-magic.html#small-constitution",
+      "terms": [
+        "receipt",
+        "receipts",
+        "slip",
+        "slips",
+        "ledger"
+      ],
+      "chambers": [
+        5,
+        8,
+        13
+      ]
+    },
+    {
+      "id": "glass",
+      "kind": "item",
+      "title": "Lantern glass",
+      "note": "Bonk City's lanterns show light. They are not the light. Confusing the pane with the flame has started several small fires, all of them rhetorical.",
+      "href": "/book/chapter/06/",
+      "terms": [
+        "glass",
+        "lantern",
+        "lanterns",
+        "pane"
+      ],
+      "chambers": [
+        6
+      ],
+      "track": {
+        "lanes": "Every pane here was once a blow, they say in the margins. The kiln melts the hurt out and pours it off clear.",
+        "after": {
+          "count": "pane_struck",
+          "says": "Bonk City's lanterns show light. They are not the light. Somebody carrying a pie has struck {{n}} pane{{s}} in the lanes, and the kiln has taken every one back without asking whose. Put a palm to the glass and they are in there with the rest."
+        }
+      }
+    },
+    {
+      "id": "oath-stone",
+      "kind": "place",
+      "title": "The market stone",
+      "note": "An oath is public. The fruit is private. The egg, if present, is the witness, and does not sign.",
+      "href": "/book/chapter/07/",
+      "terms": [
+        "oath",
+        "blueberry",
+        "blueberries",
+        "shadow",
+        "bond"
+      ],
+      "chambers": [
+        7
+      ]
+    },
+    {
+      "id": "watering-eye",
+      "kind": "place",
+      "title": "The Watering Eye",
+      "note": "A well that folds a face without stealing it. Water keeps what you put in. It will not call it yours.",
+      "href": "/book/chapter/08/",
+      "terms": [
+        "well",
+        "water",
+        "watering",
+        "face",
+        "debt"
+      ],
+      "chambers": [
+        8
+      ]
+    },
+    {
+      "id": "rumour-slow-dam",
+      "kind": "rumour",
+      "title": "A dam, worded exactly",
+      "note": "Two beavers took a whole evening over a dam and went out to build it before anyone could quote a price. Below it the water comes to the well slow and clear.",
+      "href": "/book/chapter/08/",
+      "terms": [
+        "beaver",
+        "beavers",
+        "dam",
+        "creek"
+      ],
+      "chambers": [
+        8
+      ],
+      "track": {
+        "lanes": "Two beavers took a whole evening over one dam, they say in the margins, and finished it themselves.",
+        "after": {
+          "count": "beaver_time",
+          "says": "Two beavers took a whole evening over a dam and went out to build it before anyone could quote a price. Somebody carrying a pie has been lent their pace {{n}} time{{s}} since, and the water below the dam is in no more of a hurry for it. Whose dam? They would want that worded exactly."
+        }
+      }
+    },
+    {
+      "id": "ninth-honk",
+      "kind": "rumour",
+      "title": "The ninth honk",
+      "note": "Eight were sounded. The ninth was not. Its shard, if you believe the ridge, is warm and egg-shaped. No single keeper can hold the whole call.",
+      "href": "/book/chapter/09/",
+      "terms": [
+        "honk",
+        "honks",
+        "shard",
+        "shards",
+        "relic"
+      ],
+      "chambers": [
+        9
+      ]
+    },
+    {
+      "id": "bone-hall",
+      "kind": "place",
+      "title": "Bone.land",
+      "note": "The chassis. Joints exposed on purpose. A hall that would rather bonk you than flatter you. Plaster stories do not last here.",
+      "href": "/book/chapter/10/",
+      "terms": [
+        "Bone.land",
+        "beam",
+        "timber",
+        "bonk",
+        "frame",
+        "joint"
+      ],
+      "chambers": [
+        10
+      ]
+    },
+    {
+      "id": "fool",
+      "kind": "creature",
+      "title": "The Boonberry Fool",
+      "note": "A spirit of wonder who keeps the town from growing too tidy. Often upside down. Rarely helpful in the way one hopes.",
+      "href": "/world/civic-magic.html#fool",
+      "terms": [
+        "Fool",
+        "fool",
+        "jest"
+      ],
+      "chambers": [
+        2,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "cell-law",
+      "kind": "law",
+      "title": "A cell keeps its own law",
+      "note": "What remains the same under every honest test. The egg is one. The maps are not its jurisdiction.",
+      "href": "/world/civic-magic.html#small-constitution",
+      "terms": [
+        "cell",
+        "law",
+        "warmth"
+      ],
+      "chambers": [
+        1,
+        4,
+        10,
+        13
+      ]
+    },
+    {
+      "id": "key-law",
+      "kind": "law",
+      "title": "A key files smaller",
+      "note": "Permission may be narrowed. It may not be secretly widened. Brass that grows teeth overnight is a crime and a joke.",
+      "href": "/world/civic-magic.html#small-constitution",
+      "terms": [
+        "key",
+        "keys",
+        "permission",
+        "filed"
+      ],
+      "chambers": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "turn-law",
+      "kind": "law",
+      "title": "A turn is admitted, or not",
+      "note": "Two routes that want the same next step must post as one. The sand is particular about this.",
+      "href": "/world/civic-magic.html#small-constitution",
+      "terms": [
+        "turn",
+        "admitted",
+        "step",
+        "seam"
+      ],
+      "chambers": [
+        3,
+        12
+      ]
+    },
+    {
+      "id": "scriptorium",
+      "kind": "place",
+      "title": "The Scriptorium",
+      "note": "Where chambers are seeded, revised, and set on a calendar of stones. Patron seals buy presence, not rewrite rights.",
+      "href": "/scriptorium/",
+      "terms": [
+        "scriptorium",
+        "chamberwright",
+        "seal-keeper"
+      ],
+      "chambers": []
+    },
+    {
+      "id": "sighting-sand",
+      "kind": "rumour",
+      "title": "Lines in the sand",
+      "note": "Near the signal stones someone has drawn a circle over a rectangle, with four straight lines for limbs. Above it, a hat — drawn, but not touching.",
+      "href": "/book/chapter/03/",
+      "terms": [
+        "sand",
+        "signal",
+        "signals",
+        "drawn",
+        "lines",
+        "stones"
+      ],
+      "chambers": [
+        3
+      ]
+    },
+    {
+      "id": "sighting-records",
+      "kind": "rumour",
+      "title": "Three records of one visitor",
+      "note": "The council keeps three entries for a guest nobody invited: a pupil, a parcel, a door. The clerks have compared them. All three are correct.",
+      "href": "/book/chapter/04/",
+      "terms": [
+        "council",
+        "door",
+        "guest",
+        "table",
+        "delegate",
+        "delegates"
+      ],
+      "chambers": [
+        4
+      ]
+    },
+    {
+      "id": "sighting-hat",
+      "kind": "rumour",
+      "title": "A hat, first",
+      "note": "Lamplighters report a bowler hat above the crowd on the glass bridge, moving against the traffic. Nobody reports a face. Everybody reports the hat.",
+      "href": "/book/chapter/06/",
+      "terms": [
+        "lantern",
+        "lanterns",
+        "crowd",
+        "glass",
+        "bridge",
+        "lamplighter"
+      ],
+      "chambers": [
+        6
+      ]
+    },
+    {
+      "id": "sighting-corners",
+      "kind": "rumour",
+      "title": "A puzzle with corners",
+      "note": "Laid out on the ridge, the shards fit best where they make right angles. Nobody set them that way. The honks came out square.",
+      "href": "/book/chapter/09/",
+      "terms": [
+        "shard",
+        "shards",
+        "puzzle",
+        "shape",
+        "hole",
+        "ridge"
+      ],
+      "chambers": [
+        9
+      ]
+    },
+    {
+      "id": "sighting-orthogonal",
+      "kind": "rumour",
+      "title": "Facing another way",
+      "note": "In the bloom every head turned toward the throne. One small figure at the back faced ninety degrees away, toward the garden wall, as if the story were over there.",
+      "href": "/book/chapter/11/",
+      "terms": [
+        "bloom",
+        "throne",
+        "garden",
+        "wall",
+        "seed"
+      ],
+      "chambers": [
+        11
+      ]
+    },
+    {
+      "id": "sighting-scent",
+      "kind": "rumour",
+      "title": "A true scent",
+      "note": "At the confluence Boof stops, nose up, at an empty place on the bridge rail. The map shows no one there. She waits the way she waits for someone she knows.",
+      "href": "/book/chapter/12/",
+      "terms": [
+        "bridge",
+        "rail",
+        "confluence",
+        "scent",
+        "river",
+        "rivers"
+      ],
+      "chambers": [
+        12
+      ]
+    },
+    {
+      "id": "ant-hearths",
+      "kind": "place",
+      "title": "The ant hearths",
+      "note": "Under the berry rows, small streets no map has room for. The ants keep torches along the roots and hold the winter off with other cold-blooded neighbours. They have never asked anyone for anything.",
+      "href": "/world/boonberry-commons.html#ant-hearths",
+      "terms": [
+        "ants",
+        "ant",
+        "hearth",
+        "hearths",
+        "torch",
+        "torches",
+        "roots",
+        "beetle"
+      ],
+      "chambers": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "id": "folio",
+      "kind": "item",
+      "title": "A glassed folio",
+      "note": "A page pressed under a sheet of Bonk glass. It stops taking ink and starts keeping it, weather or no weather. When the story changes you glass a new page over the old; the older lines stay legible underneath. Anyone can make one. The round room's last page has never been glassed.",
+      "href": "/book/chapter/06/",
+      "terms": [
+        "folio",
+        "folios",
+        "glassed",
+        "glass",
+        "pressed",
+        "layered",
+        "page",
+        "pages"
+      ],
+      "chambers": [
+        6,
+        13
+      ]
+    },
+    {
+      "id": "rumour-clowns",
+      "kind": "rumour",
+      "title": "Clowns, going home",
+      "note": "All evening, at the edge of the plaza, clowns went home with pie on their faces, delighted. Nobody at the table saw where the pie had come from. The pie on the table was no smaller.",
+      "href": "/pie/",
+      "terms": [
+        "pie",
+        "slice",
+        "face",
+        "faces",
+        "plaza",
+        "honk"
+      ],
+      "chambers": [
+        6
+      ],
+      "track": {
+        "lanes": "Clowns go home delighted from the plaza's edge, they say, and nobody at the table sees where the pie came from.",
+        "after": {
+          "count": "satisfied",
+          "chapter": 6,
+          "says": "All evening, at the edge of the plaza, clowns went home with pie on their faces: {{n}} of them so far, from somebody's carries through here. Nobody at the table saw where the pie had come from. The pie on the table was no smaller."
+        }
+      }
+    },
+    {
+      "id": "rumour-placard",
+      "kind": "rumour",
+      "title": "A notice with nothing on it",
+      "note": "Someone has pasted a placard to the garden wall with nothing written on it. Passers-by stop to agree with it, silently. One has drawn a pie on it, and crossed the pie out.",
+      "href": "/pie/",
+      "terms": [
+        "wall",
+        "walls",
+        "garden",
+        "bloom",
+        "announced",
+        "behold"
+      ],
+      "chambers": [
+        11
+      ],
+      "track": {
+        "lanes": "Someone pasted a placard with nothing on it to the garden wall; passers-by agreed with it, silently, and one drew a pie on it and crossed the pie out.",
+        "after": {
+          "count": "held",
+          "says": "Someone has pasted a placard to the garden wall with nothing written on it. There are {{n}} more like it now, one in every chapter the mimes hold. Passers-by agree with them, silently; one has drawn a pie on each and crossed it out."
+        }
+      }
+    },
+    {
+      "id": "rumour-plates",
+      "kind": "rumour",
+      "title": "Plates, after",
+      "note": "By the cold spring water someone has stacked the plates from a meal nobody here remembers eating. The stack is taller than the meal could have been. Nobody saw who washed them.",
+      "href": "/book/chapter/13/",
+      "terms": [
+        "water",
+        "spring",
+        "bowl",
+        "plates",
+        "cold",
+        "washed",
+        "drank"
+      ],
+      "chambers": [
+        13
+      ],
+      "track": {
+        "lanes": "Plates are stacked by the cold spring water, taller than the meal could have been, and nobody saw who washed them.",
+        "after": {
+          "count": "waps",
+          "says": "By the cold spring water someone has stacked the plates from a meal nobody here remembers eating: {{n}} plate{{s}}, one for every pie that went into a delighted face. The stack is taller than the meal could have been. Nobody saw who washed them."
+        }
+      }
+    },
+    {
+      "id": "rumour-prints",
+      "kind": "rumour",
+      "title": "Prints at right angles",
+      "note": "The frost on the field that kept the Thursday holds the prints of nobody: a step, a right angle, a step, straight across, the way no road goes.",
+      "href": "/book/chapter/14/",
+      "terms": [
+        "frost",
+        "field",
+        "furrow",
+        "hedge",
+        "straight",
+        "across"
+      ],
+      "chambers": [
+        14
+      ],
+      "track": {
+        "lanes": "The frost on the field holds the prints of nobody, they say: a step, a right angle, a step.",
+        "after": {
+          "count": "carried",
+          "chapter": 14,
+          "says": "The frost on the field that kept the Thursday holds a second set of prints now, a lane apart and level, as if someone had carried something across it without spilling it: {{n}} time{{s}}. Nobody was in the day to see who."
+        }
+      }
+    },
+    {
+      "id": "rumour-unsaid",
+      "kind": "rumour",
+      "title": "Foretellings, unsaid",
+      "note": "On the hill they say a baneberry tells you what will go wrong, and that it goes wrong because you were told. Nobody on the hill has ever heard of one that kept quiet.",
+      "href": "/book/chapter/04/",
+      "terms": [
+        "hill",
+        "baneberry",
+        "baneberries",
+        "cellar",
+        "foretell",
+        "foretells"
+      ],
+      "chambers": [
+        4
+      ],
+      "track": {
+        "lanes": "On the hill they say a baneberry tells you what will go wrong, and that it goes wrong because you were told.",
+        "after": {
+          "count": "squashed",
+          "says": "On the hill they say a baneberry tells you what will go wrong, and that it goes wrong because you were told. Lately some have kept quiet: {{n}} stepped on before they could say a thing, somewhere in the lanes, and nothing went wrong that day because of them."
+        }
+      }
+    },
+    {
+      "id": "rumour-haggle",
+      "kind": "rumour",
+      "title": "Priced against himself",
+      "note": "At the crack they say the Genie cannot pass three of a thing without pricing them, and that he has never once won a haggle against somebody who says nothing.",
+      "href": "/book/chapter/05/",
+      "terms": [
+        "gauge",
+        "price tag"
+      ],
+      "chambers": [
+        5
+      ],
+      "track": {
+        "lanes": "They say the Genie cannot pass three of a thing without pricing them, and that he has never won a haggle against somebody who says nothing.",
+        "after": {
+          "count": "find_haggle",
+          "says": "At the crack they say the Genie cannot pass three of a thing without pricing them. Somebody carrying a pie as him has proved it {{n}} time{{s}}: three for the price of two, then two for one, then a coin handed back to nobody in particular. Nobody was selling. He lost anyway."
+        }
+      }
+    },
+    {
+      "id": "rumour-sniff",
+      "kind": "rumour",
+      "title": "Stopped to smell",
+      "note": "In the bloom garden they say Mr. BaneWAP has never once stopped to smell a thing he announced.",
+      "href": "/book/chapter/11/",
+      "terms": [
+        "every bud",
+        "bloom garden",
+        "quince"
+      ],
+      "chambers": [
+        11
+      ],
+      "track": {
+        "lanes": "In the bloom garden they say Mr. BaneWAP has never once stopped to smell a thing he announced.",
+        "after": {
+          "count": "find_sniff",
+          "says": "In the bloom garden they say Mr. BaneWAP has never once stopped to smell a thing he announced. Somebody carrying a pie has stopped him {{n}} time{{s}}: a thorned rose cleared, his own off switch thrown before it could fade, and he stood smelling it as if it might last."
+        }
+      }
+    },
+    {
+      "id": "rumour-dry-bank",
+      "kind": "rumour",
+      "title": "The dry-bank mime’s chalk square",
+      "note": "Along the canal lock, off-duty mimes trace dry squares on the stones. Most neighbours treat it as good courtesy toward wet hems; a few treat it as a fence against anyone else’s joy.",
+      "href": "/book/chapter/20/",
+      "terms": [
+        "dry-bank",
+        "chalk square",
+        "lockkeeper",
+        "mime"
+      ],
+      "chambers": [
+        20,
+        25
+      ],
+      "late": {
+        "notice": "late",
+        "door": "Step into the late-table margin · dry bank",
+        "text": "At the late table, neighbours admit how thin the line runs between asking for a dry coat and drafting a bylaw against laughter. Courtesy leaves a doorway in the chalk; fussiness locks the gate and calls it neatness."
+      }
+    },
+    {
+      "id": "rumour-moon-portal",
+      "kind": "rumour",
+      "title": "The silver door on the winter moon",
+      "note": "Towpath lore says the moon carries a quiet portal back to Boon.land whenever a town grows too tidy — a story that tracks the real winter perigee tide almost closely enough to fool an astronomer.",
+      "href": "/book/chapter/20/",
+      "terms": [
+        "winter moon",
+        "perigee",
+        "lunar",
+        "moon"
+      ],
+      "chambers": [
+        19,
+        20,
+        23,
+        26
+      ],
+      "late": {
+        "notice": "reread",
+        "door": "Step into the late-table margin · lunar myth",
+        "text": "Older readers notice the joke underneath the silver tide: every generation invents a distant door on the moon whenever the kitchen table feels too small, then discovers the warmth was sitting in the furrow at their feet all along."
+      }
+    },
+    {
+      "id": "rumour-boneberry-reward",
+      "kind": "rumour",
+      "title": "Smoked boneberries, never pay",
+      "note": "Boof leaves sweet boonberry jam to the singers and keeps her nose for savoury smoked boneberries from Bone.land — a real reward traded hand to paw, never a salary.",
+      "href": "/book/chapter/22/",
+      "terms": [
+        "boneberry",
+        "boneberries",
+        "smoked boneberry",
+        "Fool"
+      ],
+      "chambers": [
+        21,
+        22,
+        25,
+        26
+      ],
+      "late": {
+        "notice": "kept",
+        "door": "Step into the late-table margin · salt over sugar",
+        "text": "The Boonberry Fool knows why a working hound prefers salt and smoke over syrup: sweetness flatters the crowd, while savoury reward acknowledges the work without pretending to buy the worker."
+      }
+    },
+    {
+      "id": "rumour-gravy-davis",
+      "kind": "rumour",
+      "title": "Gravy Davis and the hallway players",
+      "note": "Night-school tables pass down the folk rumour of Gravy Davis — the warm overflow who spilled too many pies to count, leaving an open hallway that brass and rhythm players filled with Jazz.",
+      "href": "/book/chapter/23/",
+      "terms": [
+        "Gravy Davis",
+        "hallway",
+        "brass",
+        "overflow"
+      ],
+      "chambers": [
+        23,
+        26
+      ],
+      "late": {
+        "notice": "late",
+        "door": "Step into the late-table margin · warm overflow",
+        "text": "Nobody in Bonk City claims one legend invented Jazz alone; the rumour says Gravy Davis simply refused to halt the spill, and the players down the hallway turned an unclosed remainder into swing."
+      }
+    },
+    {
+      "id": "rumour-uneven-pi",
+      "kind": "rumour",
+      "title": "Three, then a tenth, then four hundredths",
+      "note": "At the night school, Clem Furrow refuses to fudge brass dividers past 3.14. An uneven slice keeps the Great Table turning without forcing the circle to reset.",
+      "href": "/book/chapter/26/",
+      "terms": [
+        "dividers",
+        "uneven slice",
+        "sliver",
+        "3.14"
+      ],
+      "chambers": [
+        23,
+        25,
+        26
+      ],
+      "late": {
+        "notice": "reread",
+        "door": "Step into the late-table margin · honest remainder",
+        "text": "Rounding a circle early makes the ledger tidy and the wheel stiff. Leaving the irrational sliver on the cobbles is how a town admits it does not own tomorrow’s arithmetic."
+      }
+    }
+  ]
+}

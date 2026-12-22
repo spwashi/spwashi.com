@@ -1,0 +1,42 @@
+#>asset_metadata
+#:layer #!motifs
+
+^"spirit"{
+  name: "living-material-tiles"
+  title: "Living material tiles"
+  description: "Four grounds made by living things: pine resin, cicada wing, mycelium paper, honeycomb wax. One for each kind of trope."
+  visual_qualities: "copper resin on sage bark, pale veined wing, cream fibre with bark flecks, amber wax cells"
+}
+
+^"provenance"{
+  generator: "Midjourney V9"
+  generated_on: "2026-12-22"
+  imported_on: "2026-12-22"
+  jobs: #[`ff9d183f`, `d2597cb6`, `db0c22dd`, `6fe724ec`][reg=set]
+  note: "Cut from the full-size Living materials PNGs, variants 3, 3, 0 and 0 in job order."
+}
+
+^"usage"{
+  surface: "motifs"
+  role: "css-slice-tile"
+  deck: ~"../../../../play/rpg-wednesday/tropes/index.html"
+  force: "Resin moves first and hardens later."
+  figure: "A cicada leaves a shape behind when the singer goes."
+  faction: "Mycelium binds loose scraps into one sheet."
+  pattern: "A cell repeats until the wax can carry weight."
+  families: #[`resin`, `cicada`, `mycelium`, `honeycomb`][reg=set]
+  files: #[
+    "texture-pine-resin",
+    "texture-cicada-wing",
+    "texture-mycelium-paper",
+    "texture-honeycomb-wax"
+  ][reg=set]
+  formats_available: ["avif", "webp"]
+  consume: `public/css/effects/texture-slice.css + public/js/media/texture-slice.js`
+}
+
+^"optimization"{
+  variants: [
+    { tier: "display", size: "640x640", formats: ["avif", "webp"] }
+  ]
+}

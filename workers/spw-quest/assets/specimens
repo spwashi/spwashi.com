@@ -446,7 +446,7 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1133.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1145.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
@@ -664,7 +664,7 @@
     <p class="kind-more">24 of 27. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-marked">
-    <summary>With a mark in front <span class="count">175</span></summary>
+    <summary>With a mark in front <span class="count">187</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-6f521d93">
       <p class="name">/</p>
@@ -787,7 +787,7 @@
       <p class="moves"><a class="main" href="/pivot?s=r-156863d4">Change a slot</a> <span class="more"><a href="/specimens?a=r-156863d4#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=~prompt%5Baddress%5D%7Bmaterial%2C%20relation%2C%20ladder%7D%3Cmidjourney%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-156863d4">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/domains/texture.website/#texture-lede">spwashi.com/about/domains/texture.website/#texture-lede</a></span></p>
     </li>
     </ol>
-    <p class="kind-more">24 of 175. <a href="#q">Find</a> reads the rest.</p>
+    <p class="kind-more">24 of 187. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-scened">
     <summary>Held in a scene <span class="count">106</span></summary>

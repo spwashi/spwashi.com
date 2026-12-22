@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T01:40:03.295Z",
+  "generatedAt": "2026-12-22T19:39:47.707Z",
   "sourceRoot": "/public/images/",
-  "count": 2593,
+  "count": 2626,
   "concepts": [
     "about",
     "algorithm",
@@ -96,6 +96,50 @@
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/collectibles/collectible-gothic-letters-dark-sun-thumb.webp when a thumbnail visual needs a stable tracked asset."
+    },
+    {
+      "id": "compression-crystals",
+      "title": "Compression Crystals",
+      "path": "/public/images/assets/compression-crystals-display.avif",
+      "directory": "public/images/assets",
+      "format": "avif",
+      "bytes": 44233,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/compression-crystals-display.avif when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "compression-crystals",
+      "title": "Compression Crystals",
+      "path": "/public/images/assets/compression-crystals-display.webp",
+      "directory": "public/images/assets",
+      "format": "webp",
+      "bytes": 61694,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/compression-crystals-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "compression-crystals",
+      "title": "Compression Crystals",
+      "path": "/public/images/assets/compression-crystals-hero.avif",
+      "directory": "public/images/assets",
+      "format": "avif",
+      "bytes": 222948,
+      "role": "hero",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/compression-crystals-hero.avif when a hero visual needs a stable tracked asset."
+    },
+    {
+      "id": "compression-crystals",
+      "title": "Compression Crystals",
+      "path": "/public/images/assets/compression-crystals-hero.webp",
+      "directory": "public/images/assets",
+      "format": "webp",
+      "bytes": 441826,
+      "role": "hero",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/compression-crystals-hero.webp when a hero visual needs a stable tracked asset."
     },
     {
       "id": "compression-crystals",
@@ -576,7 +620,7 @@
       "path": "/public/images/assets/folios/folio-bonk-three-balls-ledge-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 103997,
+      "bytes": 187985,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-bonk-three-balls-ledge-hero.avif when a hero visual needs a stable tracked asset."
@@ -1690,7 +1734,7 @@
       "path": "/public/images/assets/folios/folio-custom-instructions-augmentation-language-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 100829,
+      "bytes": 182080,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-custom-instructions-augmentation-language-hero.avif when a hero visual needs a stable tracked asset."
@@ -3134,7 +3178,7 @@
       "path": "/public/images/assets/folios/folio-honk-bazongas-graph-paper-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 44366,
+      "bytes": 79917,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-honk-bazongas-graph-paper-display.avif when a display visual needs a stable tracked asset."
@@ -3855,7 +3899,7 @@
       "path": "/public/images/assets/folios/folio-lore-cloud-wonder-forms-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 72281,
+      "bytes": 130907,
       "role": "hero",
       "concepts": [
         "library",
@@ -5251,7 +5295,7 @@
       "path": "/public/images/assets/folios/folio-poem-count-the-boring-ones-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 27415,
+      "bytes": 49281,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-poem-count-the-boring-ones-display.avif when a display visual needs a stable tracked asset."
@@ -5636,7 +5680,7 @@
       "path": "/public/images/assets/folios/folio-spiral-chip-ochre-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 110097,
+      "bytes": 199457,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-spiral-chip-ochre-hero.avif when a hero visual needs a stable tracked asset."
@@ -6452,7 +6496,7 @@
       "path": "/public/images/assets/folios/folio-we-need-better-plating-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 116845,
+      "bytes": 211285,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-we-need-better-plating-hero.avif when a hero visual needs a stable tracked asset."
@@ -6771,7 +6815,7 @@
       "path": "/public/images/assets/folios/folio-zine-design-declaration-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 30231,
+      "bytes": 54218,
       "role": "display",
       "concepts": [
         "design"
@@ -8218,7 +8262,7 @@
       "path": "/public/images/assets/illustrations/papergami-architecture-thumb.avif",
       "directory": "public/images/assets/illustrations",
       "format": "avif",
-      "bytes": 3876,
+      "bytes": 6830,
       "role": "thumbnail",
       "concepts": [
         "style-reference",
@@ -8872,6 +8916,28 @@
       "swapHint": "Use /public/images/assets/motifs/spwashi-alchemy-token.png when a image visual needs a stable tracked asset."
     },
     {
+      "id": "texture-cicada-wing",
+      "title": "Texture Cicada Wing",
+      "path": "/public/images/assets/motifs/texture-cicada-wing-display.avif",
+      "directory": "public/images/assets/motifs",
+      "format": "avif",
+      "bytes": 67973,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/texture-cicada-wing-display.avif when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "texture-cicada-wing",
+      "title": "Texture Cicada Wing",
+      "path": "/public/images/assets/motifs/texture-cicada-wing-display.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 83358,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/texture-cicada-wing-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
       "id": "texture-cream-ochre-wash",
       "title": "Texture Cream Ochre Wash",
       "path": "/public/images/assets/motifs/texture-cream-ochre-wash-display.avif",
@@ -8922,6 +8988,28 @@
       "swapHint": "Use /public/images/assets/motifs/texture-harlequin-diamonds-display.webp when a display visual needs a stable tracked asset."
     },
     {
+      "id": "texture-honeycomb-wax",
+      "title": "Texture Honeycomb Wax",
+      "path": "/public/images/assets/motifs/texture-honeycomb-wax-display.avif",
+      "directory": "public/images/assets/motifs",
+      "format": "avif",
+      "bytes": 69379,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/texture-honeycomb-wax-display.avif when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "texture-honeycomb-wax",
+      "title": "Texture Honeycomb Wax",
+      "path": "/public/images/assets/motifs/texture-honeycomb-wax-display.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 94370,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/texture-honeycomb-wax-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
       "id": "texture-linen-weave",
       "title": "Texture Linen Weave",
       "path": "/public/images/assets/motifs/texture-linen-weave-display.avif",
@@ -8944,6 +9032,28 @@
       "swapHint": "Use /public/images/assets/motifs/texture-linen-weave-display.webp when a display visual needs a stable tracked asset."
     },
     {
+      "id": "texture-mycelium-paper",
+      "title": "Texture Mycelium Paper",
+      "path": "/public/images/assets/motifs/texture-mycelium-paper-display.avif",
+      "directory": "public/images/assets/motifs",
+      "format": "avif",
+      "bytes": 79973,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/texture-mycelium-paper-display.avif when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "texture-mycelium-paper",
+      "title": "Texture Mycelium Paper",
+      "path": "/public/images/assets/motifs/texture-mycelium-paper-display.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 102764,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/texture-mycelium-paper-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
       "id": "texture-paper-fiber",
       "title": "Texture Paper Fiber",
       "path": "/public/images/assets/motifs/texture-paper-fiber-display.avif",
@@ -8964,6 +9074,28 @@
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/motifs/texture-paper-fiber-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "texture-pine-resin",
+      "title": "Texture Pine Resin",
+      "path": "/public/images/assets/motifs/texture-pine-resin-display.avif",
+      "directory": "public/images/assets/motifs",
+      "format": "avif",
+      "bytes": 53075,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/texture-pine-resin-display.avif when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "texture-pine-resin",
+      "title": "Texture Pine Resin",
+      "path": "/public/images/assets/motifs/texture-pine-resin-display.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 76920,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/texture-pine-resin-display.webp when a display visual needs a stable tracked asset."
     },
     {
       "id": "pad-about-rhythm-pricing-services",
@@ -9401,7 +9533,7 @@
       "path": "/public/images/assets/pads/pad-career-php-typescript-hero.avif",
       "directory": "public/images/assets/pads",
       "format": "avif",
-      "bytes": 64311,
+      "bytes": 116224,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/pads/pad-career-php-typescript-hero.avif when a hero visual needs a stable tracked asset."
@@ -10699,7 +10831,7 @@
       "path": "/public/images/assets/pads/pad-uncle-ar-why-unclear-display.avif",
       "directory": "public/images/assets/pads",
       "format": "avif",
-      "bytes": 25096,
+      "bytes": 45384,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/pads/pad-uncle-ar-why-unclear-display.avif when a display visual needs a stable tracked asset."
@@ -11119,7 +11251,7 @@
       "path": "/public/images/assets/panels/panel-blue-sky-grey-moon-rose-display.avif",
       "directory": "public/images/assets/panels",
       "format": "avif",
-      "bytes": 14618,
+      "bytes": 26384,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/panels/panel-blue-sky-grey-moon-rose-display.avif when a display visual needs a stable tracked asset."
@@ -13065,7 +13197,7 @@
       "path": "/public/images/assets/primes/prime-alfredo-sauce-rpg-wednesday-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 113958,
+      "bytes": 205790,
       "role": "hero",
       "concepts": [
         "rpg-wednesday",
@@ -13537,7 +13669,7 @@
       "path": "/public/images/assets/primes/prime-boon-pi-bane-bone-board-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 40675,
+      "bytes": 73504,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-boon-pi-bane-bone-board-display.avif when a display visual needs a stable tracked asset."
@@ -13801,7 +13933,7 @@
       "path": "/public/images/assets/primes/prime-daydreaming-boat-over-about-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 38698,
+      "bytes": 69796,
       "role": "display",
       "concepts": [
         "about"
@@ -14143,7 +14275,7 @@
       "path": "/public/images/assets/primes/prime-domain-stencil-upside-down-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 24552,
+      "bytes": 44533,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-domain-stencil-upside-down-display.avif when a display visual needs a stable tracked asset."
@@ -14759,7 +14891,7 @@
       "path": "/public/images/assets/primes/prime-like-i-am-wapboy-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 99970,
+      "bytes": 180917,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-like-i-am-wapboy-hero.avif when a hero visual needs a stable tracked asset."
@@ -15433,7 +15565,7 @@
       "path": "/public/images/assets/primes/prime-olympic-cycles-biphasic-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 16843,
+      "bytes": 30138,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-olympic-cycles-biphasic-display.avif when a display visual needs a stable tracked asset."
@@ -15499,7 +15631,7 @@
       "path": "/public/images/assets/primes/prime-once-weekly-app-ecology-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 48930,
+      "bytes": 88222,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-once-weekly-app-ecology-display.avif when a display visual needs a stable tracked asset."
@@ -15697,7 +15829,7 @@
       "path": "/public/images/assets/primes/prime-operator-years-valence-lands-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 45820,
+      "bytes": 82610,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-years-valence-lands-display.avif when a display visual needs a stable tracked asset."
@@ -15995,7 +16127,7 @@
       "path": "/public/images/assets/primes/prime-pick-a-lens-kraft-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 54648,
+      "bytes": 98963,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-pick-a-lens-kraft-hero.avif when a hero visual needs a stable tracked asset."
@@ -17033,7 +17165,7 @@
       "path": "/public/images/assets/primes/prime-thirteen-page-arc-wap-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 60279,
+      "bytes": 108848,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-thirteen-page-arc-wap-hero.avif when a hero visual needs a stable tracked asset."
@@ -17231,7 +17363,7 @@
       "path": "/public/images/assets/primes/prime-web-apis-html-tags-storage-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 121188,
+      "bytes": 219315,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-web-apis-html-tags-storage-hero.avif when a hero visual needs a stable tracked asset."
@@ -17917,7 +18049,7 @@
       "path": "/public/images/assets/rpg-wednesday/rpg-scene-wapboy-one-drop-prophecy-display.avif",
       "directory": "public/images/assets/rpg-wednesday",
       "format": "avif",
-      "bytes": 35021,
+      "bytes": 62891,
       "role": "display",
       "concepts": [
         "rpg-wednesday",
@@ -18102,6 +18234,66 @@
         "rpg"
       ],
       "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-thumb.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "scheduler-clockwork",
+      "title": "Scheduler Clockwork",
+      "path": "/public/images/assets/scheduler-clockwork-display.avif",
+      "directory": "public/images/assets",
+      "format": "avif",
+      "bytes": 64166,
+      "role": "display",
+      "concepts": [
+        "software",
+        "algorithm",
+        "architecture"
+      ],
+      "swapHint": "Use /public/images/assets/scheduler-clockwork-display.avif when a software / algorithm / architecture visual needs a stable tracked asset."
+    },
+    {
+      "id": "scheduler-clockwork",
+      "title": "Scheduler Clockwork",
+      "path": "/public/images/assets/scheduler-clockwork-display.webp",
+      "directory": "public/images/assets",
+      "format": "webp",
+      "bytes": 91142,
+      "role": "display",
+      "concepts": [
+        "software",
+        "algorithm",
+        "architecture"
+      ],
+      "swapHint": "Use /public/images/assets/scheduler-clockwork-display.webp when a software / algorithm / architecture visual needs a stable tracked asset."
+    },
+    {
+      "id": "scheduler-clockwork",
+      "title": "Scheduler Clockwork",
+      "path": "/public/images/assets/scheduler-clockwork-hero.avif",
+      "directory": "public/images/assets",
+      "format": "avif",
+      "bytes": 335277,
+      "role": "hero",
+      "concepts": [
+        "software",
+        "algorithm",
+        "architecture"
+      ],
+      "swapHint": "Use /public/images/assets/scheduler-clockwork-hero.avif when a software / algorithm / architecture visual needs a stable tracked asset."
+    },
+    {
+      "id": "scheduler-clockwork",
+      "title": "Scheduler Clockwork",
+      "path": "/public/images/assets/scheduler-clockwork-hero.webp",
+      "directory": "public/images/assets",
+      "format": "webp",
+      "bytes": 559572,
+      "role": "hero",
+      "concepts": [
+        "software",
+        "algorithm",
+        "architecture"
+      ],
+      "swapHint": "Use /public/images/assets/scheduler-clockwork-hero.webp when a software / algorithm / architecture visual needs a stable tracked asset."
     },
     {
       "id": "scheduler-clockwork",
@@ -19155,7 +19347,7 @@
       "path": "/public/images/home/luminous-geometry-study-0-display.avif",
       "directory": "public/images/home",
       "format": "avif",
-      "bytes": 22188,
+      "bytes": 40068,
       "role": "display",
       "concepts": [
         "home"
@@ -19729,6 +19921,210 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/logo/spwashi.logo-concept.premium.png when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-baize-canopy",
+      "title": "Rpg Baize Canopy",
+      "path": "/public/images/play/rpg-wednesday/rpg-baize-canopy.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 32978,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-baize-canopy.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-cicada-wing",
+      "title": "Rpg Cicada Wing",
+      "path": "/public/images/play/rpg-wednesday/rpg-cicada-wing.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 4860,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-cicada-wing.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-ember-market",
+      "title": "Rpg Ember Market",
+      "path": "/public/images/play/rpg-wednesday/rpg-ember-market.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 33518,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-ember-market.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-honeycomb-wax",
+      "title": "Rpg Honeycomb Wax",
+      "path": "/public/images/play/rpg-wednesday/rpg-honeycomb-wax.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 6248,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-honeycomb-wax.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-lantern-roof",
+      "title": "Rpg Lantern Roof",
+      "path": "/public/images/play/rpg-wednesday/rpg-lantern-roof.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 32572,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-lantern-roof.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-mycelium-paper",
+      "title": "Rpg Mycelium Paper",
+      "path": "/public/images/play/rpg-wednesday/rpg-mycelium-paper.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 4470,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-mycelium-paper.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-mycelium-thread",
+      "title": "Rpg Mycelium Thread",
+      "path": "/public/images/play/rpg-wednesday/rpg-mycelium-thread.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 7036,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-mycelium-thread.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-notice-desk",
+      "title": "Rpg Notice Desk",
+      "path": "/public/images/play/rpg-wednesday/rpg-notice-desk.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 33760,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-notice-desk.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-pine-resin",
+      "title": "Rpg Pine Resin",
+      "path": "/public/images/play/rpg-wednesday/rpg-pine-resin.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 4424,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-pine-resin.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-resin-edge",
+      "title": "Rpg Resin Edge",
+      "path": "/public/images/play/rpg-wednesday/rpg-resin-edge.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 9332,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-resin-edge.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-teal-scales",
+      "title": "Rpg Teal Scales",
+      "path": "/public/images/play/rpg-wednesday/rpg-teal-scales.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 5060,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-teal-scales.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-woven-crust",
+      "title": "Rpg Woven Crust",
+      "path": "/public/images/play/rpg-wednesday/rpg-woven-crust.webp",
+      "directory": "public/images/play/rpg-wednesday",
+      "format": "webp",
+      "bytes": 12904,
+      "role": "image",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "play",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/play/rpg-wednesday/rpg-woven-crust.webp when a rpg-wednesday / session-memory / character / play / rpg visual needs a stable tracked asset."
     },
     {
       "id": "sticker-canon-field-study",
@@ -28905,7 +29301,7 @@
       "path": "/public/images/renders/2026-08-13-spw-fluid-study/boonhonk-attentional-fluid.avif",
       "directory": "public/images/renders/2026-08-13-spw-fluid-study",
       "format": "avif",
-      "bytes": 179005,
+      "bytes": 323680,
       "role": "render",
       "concepts": [],
       "swapHint": "Use /public/images/renders/2026-08-13-spw-fluid-study/boonhonk-attentional-fluid.avif when a render visual needs a stable tracked asset."
@@ -29023,6 +29419,39 @@
         "architecture"
       ],
       "swapHint": "Use /public/images/renders/2026-09-07-scaffold-tiles/ornament-scaffold-lattice.jpg when a software / algorithm / architecture visual needs a stable tracked asset."
+    },
+    {
+      "id": "spwashi-folio-worktable",
+      "title": "Folio Worktable",
+      "path": "/public/images/renders/2026-12-06-og-preview-study/spwashi-folio-worktable-og.jpg",
+      "directory": "public/images/renders/2026-12-06-og-preview-study",
+      "format": "jpg",
+      "bytes": 127858,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/renders/2026-12-06-og-preview-study/spwashi-folio-worktable-og.jpg when a social-card visual needs a stable tracked asset."
+    },
+    {
+      "id": "spwashi-now-field-notes",
+      "title": "Now Field Notes",
+      "path": "/public/images/renders/2026-12-06-og-preview-study/spwashi-now-field-notes-og.jpg",
+      "directory": "public/images/renders/2026-12-06-og-preview-study",
+      "format": "jpg",
+      "bytes": 129645,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/renders/2026-12-06-og-preview-study/spwashi-now-field-notes-og.jpg when a social-card visual needs a stable tracked asset."
+    },
+    {
+      "id": "spwashi-studio-folio",
+      "title": "Studio Folio",
+      "path": "/public/images/renders/2026-12-06-og-preview-study/spwashi-studio-folio-og.jpg",
+      "directory": "public/images/renders/2026-12-06-og-preview-study",
+      "format": "jpg",
+      "bytes": 143463,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/renders/2026-12-06-og-preview-study/spwashi-studio-folio-og.jpg when a social-card visual needs a stable tracked asset."
     },
     {
       "id": "papergami-architecture",
@@ -29630,6 +30059,28 @@
       "role": "social-card",
       "concepts": [],
       "swapHint": "Use /public/images/routes/film-optics-workbench-og.jpg when a social-card visual needs a stable tracked asset."
+    },
+    {
+      "id": "folio-mix-resin",
+      "title": "Folio Mix Resin",
+      "path": "/public/images/routes/folio-mix-resin.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 48300,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/folio-mix-resin.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "folio-mix-wax",
+      "title": "Folio Mix Wax",
+      "path": "/public/images/routes/folio-mix-wax.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 48264,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/folio-mix-wax.webp when a image visual needs a stable tracked asset."
     },
     {
       "id": "home-workbench-atlas",

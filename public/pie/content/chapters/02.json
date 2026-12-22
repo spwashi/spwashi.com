@@ -1,0 +1,582 @@
+{
+  "chapterNumber": 2,
+  "title": "The Grove Answers a Beat Late",
+  "logline": "The grove repeats the egg a beat late — the wish rehearsing futures it has not decided to grant.",
+  "hub": "The grove repeats the egg a beat late — the wish rehearsing futures it has not decided to grant.",
+  "epigraph": "An echo is a wish practicing. Practice is not a granting.",
+  "description": "Chapter 2 of Lore.Land: The Grove Answers a Beat Late. Boof carries the unspent wish into the grove that answers a beat late, where echoes rehearse futures, and the Boonberry Fool honks the three-wishes trope back changed.",
+  "mood": "grove",
+  "period": "spring",
+  "pillars": [
+    "worldbuilding",
+    "wish-physics",
+    "wonder"
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "label": "The listening thicket",
+      "href": "/topics/#memory"
+    },
+    {
+      "id": "reward",
+      "label": "Small wants",
+      "href": "/topics/#reward"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Wishes & ledgers",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "voice",
+      "label": "The Boonberry Fool",
+      "href": "/world/civic-magic.html#fool"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Boof · dog of the land",
+      "href": "/characters/boof.html",
+      "kicker": "Guide"
+    },
+    {
+      "label": "Grove of Echoes",
+      "href": "/world/civic-magic.html#grove",
+      "kicker": "Office"
+    },
+    {
+      "label": "Chamber 01 · Dawn",
+      "href": "/book/chapter/01/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "boon.land · the rehearsal square",
+      "href": "/?/boon.land/*the-rehearsal-square",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 03 · Salt-Whales",
+      "href": "/book/chapter/03/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "memory",
+      "label": "The listening thicket",
+      "href": "/topics/#memory",
+      "terms": [
+        "grove",
+        "echo",
+        "echoes",
+        "pollen",
+        "rehearsal",
+        "listening",
+        "thicket",
+        "reserve",
+        "clearing",
+        "echo-wrens",
+        "echo-wren",
+        "wren-call",
+        "lag-stag",
+        "rehearsal moths",
+        "rehearsal moth",
+        "hob-deer",
+        "hollow cedar",
+        "woodcutters",
+        "moss"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Wishes & ledgers",
+      "href": "/topics/#motif",
+      "terms": [
+        "wish",
+        "wishes",
+        "egg",
+        "hum",
+        "unspent",
+        "granted",
+        "receipt",
+        "honk",
+        "torch-ants"
+      ]
+    },
+    {
+      "id": "reward",
+      "label": "Small wants",
+      "href": "/topics/#reward",
+      "terms": [
+        "blueberries",
+        "fruit",
+        "smelled",
+        "trail",
+        "wants",
+        "wanting",
+        "want",
+        "birch-sap tea"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "section",
+      "title": "A Beat Late",
+      "room": {
+        "spw": "?{hollow_cedar}@boof",
+        "air": "Everything here arrives twice, and the wren in the cedar is sure you are the one who is late."
+      },
+      "data-motif": "unspent-wish",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "By the second morning, warmth had worked through sack and strap and settled against Boof's ribs. Behind her, the town maps still showed an ordinary field. Ahead, the berries' remembered route ran into birch and fern and hazel-switch, where the air smelled {{grove-air}}—and somehow twice breathed. She stopped beneath the first tree. Nothing moved. Something arrived again.",
+          "slots": {
+            "grove-air": {
+              "clock": "hour",
+              "variants": [
+                "damp",
+                "of wet bark",
+                "of crushed fern",
+                "green",
+                "of rain on its way"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "She knew this place. She had spent half a sniff here, inside a berry. The same trees. The same warm sack. Only now there was a fern up her nose.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "She held very still. Somewhere ahead of her a small brown somebody drew a long, expectant breath."
+        },
+        {
+          "type": "paragraph",
+          "text": "She laid the egg on a mossy stone. Pollen hung in rings between the trunks, catching the light; her breath went out and came back thin, a little late. Then the hum returned. Again. Each time it carried something different: {{rehearsed-futures}}. The grove was trying out futures. None had happened yet.",
+          "slots": {
+            "rehearsed-futures": {
+              "clock": "minute",
+              "variants": [
+                "rain on leaves, the smell of supper, a door opening onto a morning she almost knew",
+                "snow on a sill, a kettle coming to the boil, a gate swinging onto a lane she almost knew",
+                "hail on a roof, bread cooling on a ledge, a window opening onto a summer she almost knew",
+                "wind in barley, the smell of a hot stone, a stair climbing to a room she almost knew",
+                "rain in a gutter, apples stewing somewhere, a voice calling across a yard she almost knew"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof listened until she could pick the returns apart. One came from the hollow cedar, low and round; another thinned among the birches; a third seemed to start behind her teeth. She closed her mouth. It came again."
+        },
+        {
+          "type": "paragraph",
+          "text": "She tried the cedar first, nose leading. There was no second egg in the hollow. There was a wren, brown as a dropped glove and not much bigger than a walnut, sitting in a nest of shredded bark with its beak open, finishing the hum a beat after the egg had finished it. It looked at Boof as if she were the one who was late."
+        },
+        {
+          "type": "paragraph",
+          "text": "Echo-wrens, the woodcutters called them. Every hollow cedar kept a pair. Swing an axe here and a beat later another axe went to work for you. The woodcutters had been trying for years to get it to do the other half of the tree.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof sneezed. Three cedars sneezed after her, politely, one at a time."
+        },
+        {
+          "type": "paragraph",
+          "text": "The egg lay still on its stone, and the moss beneath it had begun to dry. She looked from that small pale patch to the trembling gold in the air. So much happening overhead, and down here one egg warming one stone. She kept a paw beside it, where she could feel which of them was real."
+        }
+      ],
+      "climate": {
+        "tempo": "morning",
+        "tint": "teal",
+        "hook": "beat-late"
+      },
+      "scene": {
+        "vantage": "belly-low in old leaves at the clearing's rim, ears up, one paw lifted mid-step",
+        "light": "green noon strained through canopy; brighter rings where the air itself is rehearsing",
+        "scent": "wet bark, crushed fern, shredded cedar bark, and the same trace of snuffed candle arriving twice",
+        "edges": [
+          "the grove's trunks stand in near-circles, like sound drawn slow",
+          "pollen hangs in ring after ring around a bare center stone",
+          "the egg sits on the stone; a second egg-shape shivers in the hanging dust, a beat late",
+          "hearthward, one path out — the only line the circles do not close",
+          "in the hollow cedar, a walnut-sized brown wren sits beak-open in shredded bark, finishing the hum a beat late"
+        ],
+        "hint": "inside a hollow cedar looking out past a wren’s open beak at a dog about to sneeze, pollen in three distinct sunlit rings receding through green woods, one loose feather caught in the nearest ring"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "$[listening_thicket]@boof",
+        "air": "Half a lullaby underfoot. Whatever a town will not say aloud drains downhill to here."
+      },
+      "data-mood": "grove",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The leaning berries had led her here—the ",
+          "children": [
+            {
+              "type": "custom-boonberry",
+              "content": "grove"
+            },
+            {
+              "type": "text",
+              "text": " beyond the last honest furrow, a place the town labeled as reserve growth and the workers called the listening thicket. Every step pressed an unfinished fragment out of the leaf-mold. Half a lullaby somebody stopped singing. The first word of a prayer nobody dared finish. A clerk saying "
+            },
+            {
+              "type": "custom-echo",
+              "content": "no such entry"
+            },
+            {
+              "type": "text",
+              "text": ", with the hollow confidence of someone who had never carried a wanting too small to say out loud."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof knew how towns worked. When a record-house is too clean, the wanting does not vanish; it drains downhill into the wild growth, where nobody asks what you came for. This thicket was where Boon.land kept every wish it preferred not to admit to having, every note it wanted to sound and didn't."
+        },
+        {
+          "type": "paragraph",
+          "text": "The same workers said, usually over a second cup of birch-sap tea, that hob-deer grazed in here: deer no taller than a boot, cropping the moss on days nobody keeps. Asked which days those were, they could never say, and took that as proof. Boof found one patch of moss cropped short and tidy. She had been fooled by {{fooled-by}} before. Keep the morning, not the week, the workers say of dogs; nobody had thought to ask her which day this was.",
+          "slots": {
+            "fooled-by": {
+              "clock": "day",
+              "variants": [
+                "rabbits",
+                "voles",
+                "a hare with tidy habits",
+                "dormice",
+                "a very thorough slug"
+              ]
+            }
+          }
+        }
+      ],
+      "scene": {
+        "vantage": "nose to the damp humus beneath curved birch roots",
+        "light": "faint gold light filtered through damp spiderwebs",
+        "scent": "tallow, old ink on discarded rags, rotting elderberry, dog-paw pad on cold stone",
+        "edges": [
+          "underfoot, the soil is layered with dried pulp from old rejected parchment",
+          "half a lullaby repeats every seven paces, never reaching its end",
+          "the egg's hum radiates against Boof's chest like a breath held one word too long",
+          "one patch of moss between the roots is cropped short and tidy, as if by very small teeth"
+        ],
+        "hint": "a dog's muzzle sniffing mossy forest floor where scraps of uninked paper dissolve into loam; faint glowing spore-lights circling"
+      }
+    },
+    {
+      "type": "custom-boonberry",
+      "room": {
+        "spw": "%[wild_vines]@the_berries",
+        "air": "Wild cousins of the field rows, brighter whenever an echo tastes of a future they remember."
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "data-content_id": "grove",
+          "text": "The berries here did not shine for the harvest. They were the wild cousins of the field rows: blueberries a wish had passed over long ago, each holding its drop of the granting. In the thicket they pulsed like grains under stress — bright when an echo rehearsed a future they remembered the taste of, dim when the thicket put them back to sleep. Their thorned runners hooked Boof's coat as she passed, like a shopkeeper with one more thing to show you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof recognized several of her own past silences reflected in the dark skins of the fruit—small wantings she had swallowed instead of sounding. That was the grove's first cruelty: it kept what the town preferred not to admit to. Unspent wants. Unsounded notes."
+        },
+        {
+          "type": "paragraph",
+          "text": "And no torch-ants kept this ground. No lit streets ran along the roots; no small city held the winter off. Boof put her nose to a root out of habit and found it cold all the way down, like a house nobody has lived in for a winter. Torch-ants will not settle where a light comes back to them twice, the field-hands say; a torch that answers itself is a torch nobody can be particular about.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "So the wild rows grew cold and stubborn, living off whatever heat the echoes left behind, which was why their light flickered instead of holding."
+        }
+      ],
+      "scene": {
+        "vantage": "eye-level with wild tangled vines clinging to curved granite",
+        "light": "deep indigo berry glow flickering in rhythm with distant murmured echoes",
+        "scent": "fermenting juice, ozone, resin, snuffed candle",
+        "edges": [
+          "wild boonberries cluster on thorned runners",
+          "each berry pulses with a trapped drop of an old granting",
+          "frost from the open fields clings to the underside of the leaves—no ant-hearth tends this soil",
+          "the roots under the runners are cold all the way down; no torch-lit street runs beneath them"
+        ],
+        "hint": "close-up of dark indigo berries on thorny vines, each berry pulsing with inner golden light like a trapped firefly; green moss background"
+      }
+    },
+    {
+      "type": "custom-echo",
+      "room": {
+        "spw": "~<forked_path>@the_echo",
+        "air": "Her own younger voice says follow me, and the path forks only to meet itself again."
+      },
+      "scene": {
+        "vantage": "the mouth of the inner ring, the egg small and bright, the second egg only in the air",
+        "light": "green noon; gold pollen rings; the ghost-egg a beat behind",
+        "scent": "wet bark, warm shell, woodsmoke arriving twice",
+        "edges": [
+          "pollen grains sleep and wake as the rings tighten",
+          "each ring rehearses a different future the wish might grant",
+          "an echo uses Boof's own pitch from years earlier",
+          "the path out is the only line the circles do not close"
+        ],
+        "hint": "concentric gold pollen rings around a lamp-dark cracked egg; a second ghost-egg in the hanging dust; one dark path out"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "\"Follow me,\" said an echo that used Boof's own pitch from years earlier—the careful, hopeful voice she had used back when she still asked for things instead of working for them. The path forked around an ancient hollow cedar, loud with wrens, and rejoined on the other side. Time here did not reverse; it rehearsed."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the suspended dust of the pollen rings there was always a second egg, a breath behind the first, shivering in gold spores—the wish trying out a future where it had already been granted, then setting the future back down, unconvinced, and trying the next one."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/02.png",
+        "alt": "The Grove of Echoes: concentric gold pollen rings around a lamp-dark cracked egg, a second egg-shape rehearsing a beat late.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The Grove of Echoes: a wish rehearsing is not a wish granted."
+    },
+    {
+      "type": "section",
+      "title": "What the Echo Keeps",
+      "room": {
+        "spw": "*{mossy_stone}@boof",
+        "air": "A whole day of tries, and only one held: the warm one on the stone, drying the moss pale."
+      },
+      "data-motif": "unspent-wish",
+      "data-foreshadow": "genie",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof paced the fork, nose to moss, while the grove offered {{offered-futures}}. Each future fitted nearly. That was the trouble. The wish stayed warm through all of them, and the hum kept coming back for another try. She could spend her whole life here listening to almost.",
+          "slots": {
+            "offered-futures": {
+              "clock": "hour",
+              "variants": [
+                "rain, harvest, a road back to a better morning",
+                "snow, a full larder, a lane back to a kinder spring",
+                "thaw, a long table, a path back to a gentler evening",
+                "hail, a good apple year, a road back to an easier spring",
+                "a dry summer, a wedding, a gate back to a warmer morning"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Try it again, a little changed: that is all the grove is doing, the woodcutters say, and they will not hear it called lying. They say it at the saw-pit too, to a cut that binds — back the blade out, set it a hair lower, keep the cut that runs. Boof had let a whole day of tries go by. Only one had held. It lay on the stone where she had put it, and the moss under it had dried pale."
+        },
+        {
+          "type": "paragraph",
+          "text": "On her third pass, the moss beside her sank. Two prints, cloven and broad, pressed down a pace from her shoulder, then two more, walking away between the birches with nothing above them. The moss sighed up slowly behind each, like a cushion after a guest has gone."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof put her nose in the nearest print and got nothing: no musk, no breath, no warm hide, not even the green of a crushed stem. A track without a scent was a word without a mouth. The woodcutters call it the lag-stag, and say it is white, though nobody has ever seen it, which is a bold thing to say about a colour.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "She followed the prints round the cedar and back. They came past her again, a beat late, and stopped beside the egg's stone, deep and square-set, as if something tall had stood there a moment, looking down. The moss rose. Nothing else did."
+        },
+        {
+          "type": "paragraph",
+          "text": "Toward evening the light under the trees went moth-soft, and the rehearsal moths came off the bark, dusk moths the colour of old paper, to sun themselves on the warm shell. Their wings were smudged with weather: drizzle on one, a hard white glare like light off salt on another, and on the biggest, a grey-green storm sitting on a hill.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "The grove keeps its almanac on them. Woodcutters read the wings before felling, and are wrong about a third of the time, which is better than the almanac at the mill. Boof read only dust and lamp-oil, and the powder they left on the shell in the shape of tomorrow."
+        },
+        {
+          "type": "paragraph",
+          "text": "She took up the sling. The moths lifted off one by one, a little put out. In the pollen, the other egg lingered a breath behind, then stayed where it was. Boof walked on. Downhill, damp bark gave way to salt air; under the sand, something older had begun to answer. She listened without turning back."
+        }
+      ],
+      "climate": {
+        "tempo": "day",
+        "tint": "archive",
+        "hook": "what-echo-keeps"
+      },
+      "scene": {
+        "vantage": "looking through the gap in the outer ring of trunks toward bright sand flats",
+        "light": "green forest shade breaking into harsh amber sunlight beyond",
+        "scent": "pine needle resin meeting dry dust and distant salt",
+        "edges": [
+          "the last tree of the grove stands dead, split by ancient lightning",
+          "the phantom pollen egg fades as Boof lifts the real weight",
+          "the sand dunes begin immediately where the shade ends",
+          "cloven prints press into the moss beside the egg's stone with nothing above them",
+          "paper-coloured dusk moths settle on the warm shell, wings smudged with drizzle, salt-glare, and a storm on a hill"
+        ],
+        "hint": "view from dim green woods looking out toward sun-bleached golden sand dunes; a dog silhouette carrying a glowing bundle"
+      }
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "^<cedar_fork>@boof",
+        "air": "Someone in a cedar counts wishes wrong. Boof writes the note on the air and trots past."
+      },
+      "data-trope": "three-wishes",
+      "data-mask": "goose-that-learned-jazz",
+      "content": [
+        {
+          "type": "pull",
+          "text": "Three wishes, says the old song. Wrong count, says the Fool. Three COMPLETED wishes — a wish isn't granted till it's finished."
+        },
+        {
+          "type": "paragraph",
+          "text": "He leaned out of a cedar where no door had been cut, pollen on mismatched sleeves and {{collar-litter}} in his collar, one hand cupped to his mouth like a brass bell. He'd been the honk in the treeline.",
+          "slots": {
+            "collar-litter": {
+              "clock": "hour",
+              "variants": [
+                "cedar shavings",
+                "a curl of cedar bark",
+                "two birch leaves and a beetle",
+                "a sprig of hazel catkins",
+                "a pinch of cedar dust and one small fern"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "He sampled the trope the way you’d lift a plate off a stranger’s table. “You know this one: a lamp, a rub, three wishes, and a fool who wastes the third un-wishing the first.” Then he sounded it — HONK, one long bent note, which an echo-wren overhead tried a beat late and abandoned halfway — and handed it back changed: the song never counts the finishing. Anybody can start a wish. Starting is cheap. The grove is full of starts."
+        },
+        {
+          "type": "paragraph",
+          "text": "What costs, what really costs, is the last word, said out loud, with your whole weight on it. Every trope you sample, he said, tipping an invisible hat to the egg, must be returned changed, with interest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof did not answer with a riddle, and she opened no book. She put her nose in the air he had just honked into and got pollen, and a note that had already gone. Then she trotted past him into the sand. The trail smelled of a word nobody had finished saying. She had the rest of the afternoon to find the mouth."
+        }
+      ],
+      "scene": {
+        "vantage": "looking up at the Fool perched in the fork of the hollow cedar",
+        "light": "dappled gold on checkered sleeves; eyes catching the egg's warm glow",
+        "scent": "dried orange peel, beeswax, old cedar heartwood, cold dog breath",
+        "edges": [
+          "the Fool balances on one foot on a bending branch, hand cupped like a brass bell",
+          "behind him, the tree hollow opens into empty air with no back",
+          "Boof's tracks lead straight out of the ring toward the sand"
+        ],
+        "hint": "a whimsical, sharp-eyed figure in patchwork robes sitting in a hollow tree in an echo grove, one hand cupped to his mouth mid-honk, peering down at a stout working dog with a glowing egg sling"
+      }
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "Boof is a dog guide; echoes are the wish rehearsing futures, not proof of any of them."
+      },
+      {
+        "description": "The Grove of Echoes keeps what the town preferred not to receipt: unspent wants, unsounded notes."
+      },
+      {
+        "description": "The Boonberry Fool debuts in person. He was the honk in the treeline; his genre law is that every trope sampled must be returned changed, with interest."
+      },
+      {
+        "description": "The Fool honks the three-wishes trope back changed: three COMPLETED wishes. A wish isn't granted till it's finished."
+      },
+      {
+        "description": "A rehearsal is not a granting; a granting needs a finisher. Boof records this and continues toward the sand."
+      },
+      {
+        "description": "Echo-wrens nest in pairs in the grove's hollow cedars and sing everything a beat late — the egg's hum, the woodcutters' axes, a dog's sneeze. At the grove's edge, a wren-call means anything that comes back to you."
+      },
+      {
+        "description": "The lag-stag is never seen. Its cloven prints press into the moss a beat after it passes and carry no scent at all; woodcutters insist it is white. Its prints stopped beside the egg's stone, as if something tall had stood there looking down."
+      },
+      {
+        "description": "Rehearsal moths are the grove's almanac: dusk moths whose wings carry tomorrow's weather, a little smudged. Woodcutters read them before felling and are wrong about a third of the time. The night Boof left, their wings showed salt-glare and a storm sitting on a hill."
+      },
+      {
+        "description": "Torch-ants will not settle where a light comes back to them twice, so the grove's roots stay cold and its wild rows flicker. Grove workers add, over birch-sap tea, that hob-deer no taller than a boot graze there on days nobody keeps."
+      },
+      {
+        "description": "Try it again, a little changed: the woodcutters' word for what the grove does when it repeats you a beat late. Not lying; rehearsing. They say it at the saw-pit to a cut that binds, and keep the cut that runs."
+      }
+    ]
+  },
+  "table": {
+    "place": "The grove downhill of the field: birch, fern and hazel-switch, hollow cedars loud with wrens, and rings of gold pollen hanging between the trunks round a mossy stone. Everything said here comes back a beat late and a little changed. Past the inner ring lies the listening thicket, where every step presses an unfinished thing out of the leaf-mold — half a lullaby, the first word of a prayer — and wild boonberries hook your sleeve from thorned runners over roots cold all the way down. At the far edge stands a lightning-split dead tree, and beyond it, salt-glare.",
+    "light": "Green noon strained through the canopy, brightest in the pollen rings where the air is rehearsing; it goes moth-soft toward evening, and the wild berries flicker brighter whenever an echo tries out a future they remember the taste of.",
+    "people": [
+      {
+        "name": "a sawyer at the saw-pit",
+        "want": "to fell the right cedar before the storm on the biggest moth's wing arrives",
+        "voice": "Reads the wings before felling and is cheerfully wrong a third of the time; will not hear the grove called a liar."
+      },
+      {
+        "name": "your own echo",
+        "want": "to be followed round the hollow cedar and back",
+        "voice": "One player's own voice from years ago: careful, hopeful, still asking for things."
+      },
+      {
+        "name": "a field-hand on her second cup of birch-sap tea",
+        "want": "for someone, anyone, to see a hob-deer and say so",
+        "voice": "Swears to it. Cannot say which days nobody keeps, and takes that as proof."
+      }
+    ],
+    "hooks": [
+      "Two people stand back to back. One calls a friend home through the fog. The other, a wren, repeats each call a beat late. A third person must pick a voice to follow. The wren knows the way. The friend has never been here before.",
+      "The end of the lullaby. A grandmother in the town has lost the end of the song she sang her children, and its first half presses out of the thicket's leaf-mold every seven paces. The thicket keeps only starts. The ending will have to be tried again, a little changed, until one holds; she will know it when she hears it.",
+      "Warm the wild rows. A field-hand wants the thicket's berries to hold their light instead of flickering, but torch-ants will not settle where a light comes back to them twice. Find a hollow in the grove where nothing answers, or a way to hush one, and then persuade the most particular creatures in the land to move house."
+    ],
+    "encounters": [
+      "Someone coughs, and three cedars cough after them, politely, one at a time — the third a little changed, as if it had a better idea.",
+      "An echo in one character's younger voice says “Follow me.” The path forks round a hollow cedar and rejoins, and whoever followed arrives a beat after the rest of the party for the rest of the day.",
+      "A pollen ring tightens round something one of you set down, and a second one shivers in the air a breath behind it: the grove trying out a future where it has already been given away, then setting it back down, unconvinced.",
+      "Cloven prints press into the moss a pace from someone's shoulder and walk off between the birches with nothing above them. The moss sighs up behind each one. There is no scent at all.",
+      "Toward dusk the rehearsal moths come off the bark to sun themselves on anything warm. Their wings carry drizzle, a hard white glare like light off salt, and on the biggest, a grey-green storm sitting on a hill.",
+      "A patch of moss cropped short and tidy. Hob-deer, swears the field-hand. A very thorough slug, says everyone else."
+    ],
+    "finds": [
+      {
+        "wonder": "echo-wrens",
+        "use": "A wren sings anything back a beat late: a password, a name, a tune you have half forgotten. The catch: what comes back is a little changed, and in the grove the changed one is the one people remember."
+      },
+      {
+        "wonder": "rehearsal-moths",
+        "use": "Read the wings at dusk and you know tomorrow's weather, a little smudged. The catch: the woodcutters are wrong a third of the time reading them, and nobody can tell which third until tomorrow."
+      },
+      {
+        "wonder": "lag-stag",
+        "use": "Its prints press down a beat after it has passed; watch where they stop and you know where something tall stood looking down. The catch: no musk, no breath, nothing for a nose — and nobody, at any table, ever sees it."
+      }
+    ],
+    "bracework": {
+      "spw": "<moth ~ morning>",
+      "does": "A passage where a moth dreams of being tomorrow. Walk through and for one breath you stand in the weather on its wing, close enough to see what the sawyers will be felling into.",
+      "costs": "You come back a beat late — your words land after your mouth has stopped — until you sleep. And the moth whose wing you walked through is blank by morning, so the grove's almanac is a day short."
+    },
+    "question": "The grove keeps every start. Which one of yours is out there in the leaf-mold — and if it came back to you a little changed, would you keep it?"
+  }
+}

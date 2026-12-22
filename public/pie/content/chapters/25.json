@@ -1,0 +1,454 @@
+{
+  "chapterNumber": 25,
+  "title": "The Clowns Wait Politely",
+  "logline": "Inside Bonk City's crowded bakehouse vault, every unfinished ingredient from Book Two simmers under one brick arch while hungry clowns wait with startling politeness outside the doors.",
+  "hub": "Every unfinished ingredient from Book Two simmers under one brick bakehouse vault while hungry clowns wait politely outside the arch.",
+  "epigraph": "Open nothing before it has filled; wait one breath too long, and the vault opens itself.",
+  "inWhich": "every unfinished ingredient from the season simmers under one bakehouse vault while hungry clowns wait politely outside",
+  "description": "Chapter 25 of Lore.Land: The Clowns Wait Politely. Beneath the glowing brick arches of the great bakehouse vault, every ingredient gathered across Book Two — boonberries, smoked boneberries, a sharp pinch of orchard jam, sifted flour, rising yeast — builds warmth faster than the flues can vent. Bakers hustle, clowns wait politely outside the arch, mimes lean against invisible warming racks, and the bowler hat still floats unsettled above the figure until the feast itself.",
+  "mood": "boon",
+  "period": "winter",
+  "pillars": [
+    "wonder",
+    "worldbuilding",
+    "stewardship"
+  ],
+  "topics": [
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "provenance",
+      "label": "Posted receipts",
+      "href": "/topics/#provenance"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 24 · Four Windows in One Wall",
+      "href": "/book/chapter/24/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html",
+      "kicker": "World"
+    },
+    {
+      "label": "boon.land · the promised pie",
+      "href": "/?/boon.land/*the-promised-pie",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 26 · The Feast of the Uneven Slice",
+      "href": "/book/chapter/26/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "promise",
+      "label": "Public promise",
+      "href": "/topics/#promise",
+      "terms": [
+        "bakehouse",
+        "vault",
+        "hearth",
+        "yeast",
+        "ovens",
+        "clowns",
+        "BoonWAP",
+        "crust"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "hearth-drift",
+        "bonk-kiln",
+        "early bees",
+        "embers",
+        "steam",
+        "vents"
+      ]
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html",
+      "terms": [
+        "Boof",
+        "hearth",
+        "latch",
+        "nose",
+        "paws"
+      ]
+    },
+    {
+      "id": "provenance",
+      "label": "Posted receipts",
+      "href": "/topics/#provenance",
+      "terms": [
+        "bakers",
+        "mimes",
+        "racks",
+        "hat",
+        "fork",
+        "chime"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "section",
+      "title": "Under One Vault",
+      "room": {
+        "spw": "&{bakehouse_vault}@baker",
+        "air": "Oak embers, rising yeast carbonation, and every ingredient from eleven chambers simmering under one arch."
+      },
+      "data-motif": "hearth",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "ember",
+        "hook": "bakehouse-vault"
+      },
+      "scene": {
+        "vantage": "inside a crowded domed brick bakehouse vault glowing with twin oak-fired hearth arches",
+        "light": "rich orange-gold ember light pouring off brick domes through thick amber berry steam",
+        "scent": "rising sourdough yeast, simmering boonberries, smoked boneberries, sharp bitter orchard jam, oak embers, hot iron",
+        "edges": [
+          "long tables stacked with crust tins holding every ingredient carried in across the season",
+          "bakers sliding wooden peels in and out of the glowing oven mouths beside the shared flue from the bonk-kiln",
+          "a crowd of hungry clowns waiting with extraordinary politeness in single file outside the open courtyard arch",
+          "the plain-line ink figure holding an iron oven-latch coolly ajar under his still-floating bowler hat"
+        ],
+        "hint": "cold blue street seen through a glowing brick arch, a queue of hungry clowns holding their hats, a baker peering round the door, in the foreground an empty cider mug and the print of a tub in white flour"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "An hour before dusk on the Turning of the Year, the bakehouse smelled of {{vault-scent}}. The head baker stepped outside to see what had happened to the noise.",
+          "slots": {
+            "vault-scent": {
+              "clock": "hour",
+              "variants": [
+                "fizz of bread-air",
+                "singing crust-warmth",
+                "fermenting sweetness",
+                "toasted grain-glow"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Forty clowns stood waiting."
+        },
+        {
+          "type": "paragraph",
+          "text": "He went back in and locked the door."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside the bakehouse vault the oak embers glowed. A handful of early bees woke in the warmth and tried the window. The bonk-kiln next door shared the flue."
+        },
+        {
+          "type": "paragraph",
+          "text": "Every table carried an arrival from the winter’s roads. Teal boonberries waited beside smoked boneberries from Bone.land, thawed by torch-ants from the dawnward furrows. Dry flour stood in sacks hauled down from the belfry loft. Beside the sugar bowl sat one small stone jar of Mr. BaneWAP’s bitter orchard jam, with a tin spoon standing upright in it."
+        },
+        {
+          "type": "paragraph",
+          "text": "The head baker had written no timetable on the brickwork. He worked by ear and wrist. He listened to oak sap hiss in the shared flue, and weighed each wooden peel to judge whether a crust could carry its own filling across a cold yard."
+        },
+        {
+          "type": "paragraph",
+          "text": "Steam curled into the brickwork faster than the high iron vents could pull it away. Warm hearth-drift dusted the rafters, smelling like summer remembered through a winter coat. Every pan sat one degree short of readiness. Each held its heat in trust for the hour ahead.",
+          "lean": "boon"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/25.png",
+        "alt": "The crowded brick bakehouse vault before the feast: golden oak embers, billowing berry steam, stacked pie tins, hungry clowns waiting politely outside the arched doorway, mimes leaning against invisible warming racks, and the plain-line ink figure steadying an oven door under his floating hat.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The Clowns Wait Politely: every ingredient under one vault, rising faster than the vents can let it go."
+    },
+    {
+      "type": "custom-boonberry",
+      "room": {
+        "spw": "~{warming_rack}@boonwap",
+        "air": "Hungry clowns wait outdoors with astonishing manners while mimes lean invisibly against warm air."
+      },
+      "data-motif": "feast",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "gold",
+        "hook": "warming-rack"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The baker opened the door an inch. Forty hats came off. “What do you want?” “To wait here, please.” Forty mouths recited the rule. “Open nothing before it has filled.” He left the door wide open so he could keep an eye on them.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside along the warm brick wall, six off-duty mimes from the dry-bank guild leaned comfortably with crossed ankles against completely invisible warming racks. They warmed their white-gloved palms in front of imaginary dampers while real bakers hurried past with genuine loaves."
+        },
+        {
+          "type": "paragraph",
+          "text": "When the porter wheeled a flour cart straight toward an invisible shelf, the mime beside it made a gap the exact width of a sack, and a clown bowed both sack and porter through. Neither party wasted a syllable on who owned the air."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the edge of the arch, the same clown who had walked into invisible walls in Bonk City and at the canal lock stopped short and knocked politely on thin air. From the far side of the nothing, a mime lifted a latch that was not there and swung it wide. The wall that saved the hot tray still blocked the cart; both were true at once."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mr. BoonWAP stood in the middle of the floor directing three oven doors at once. On an upturned flour tub sat the washer-up, drinking hot cider."
+        },
+        {
+          "type": "paragraph",
+          "text": "“I’ve saved you a seat,” he called."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Have you?” She took the folded slip out of her pocket. “And who’s on plates?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He looked round for the person who generally knew the answer to that question. She blew on her cider."
+        }
+      ]
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "*(arch_courtesy)@clown",
+        "air": "The Boonberry Fool trades a smoked boneberry by the sill while one clown goes home full of wonder."
+      },
+      "data-motif": "clown",
+      "climate": {
+        "tempo": "sunset",
+        "tint": "amber",
+        "hook": "arch-courtesy"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Near the stone cheek of the archway, the Boonberry Fool set his tin cup upside down on a post so nobody would mistake him for a collector. His wool cuffs were still damp from the school cellar. In one hand he carried a folded twist of brown paper from the Bone.land road."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Brought your sort, not mine,” he muttered to Boof without bending a knee. Three dark smoked boneberries dropped onto the dry brick beside her nose. “Sweet berries are for songs. Salt berries are for the work before the singing starts.”",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof ate one boneberry. She rolled the second to the Fool. The third she kept between her paws. The Fool ate his in two bites, which is difficult with a berry. He was trying to make it last."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two paces outside the arch, a thin clown in patched yellow sleeves stared through the amber steam at a lattice-topped pie cooling on the far bench. He did not reach for it, nor ask when the bell would ring. He leaned his chin on his knuckles, wondered at it for two full minutes, tipped his cap to the baker’s shadow, and strolled cheerfully home.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "The line closed up. At the back the last clown moved forward one place, looked at the empty space behind him and took off his hat to it."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Fool rubbed a little salt off his lip. Boof rolled him the third berry."
+        }
+      ]
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "%{ember_pressure}@boof",
+        "air": "The room's charge climbs faster than the flues can pull, and the hat still hovers untouched."
+      },
+      "data-motif": "hat",
+      "climate": {
+        "tempo": "night",
+        "tint": "hearth",
+        "hook": "ember-pressure"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Boof went round the brick pier, feeling the heat through her paws. The porter stood beside Ida Bell and Noor from night school. The lockkeeper smelled of canal oak. The oldest glazier had brought a window nobody had put a price on. It made a splendid tray.",
+          "lean": "bone"
+        },
+        {
+          "type": "paragraph",
+          "text": "Clem Furrow rubbed chalk dust off his thumbs beside the flour bins. The young docket clerk from Judge Four’s bench balanced folded linen napkins like a fragile brief. Every craft in Bonk City had brought its own patience and set it down beside the ovens."
+        },
+        {
+          "type": "paragraph",
+          "text": "The charge inside the vault rose beat by beat. Yeast pushed at tin lids. Oak embers ticked louder, and berry juice bubbled over crust rims in amber beads. Every wall hummed like a kettle two seconds before its whistle. A closed vessel that will not vent does not keep its warmth; it breaks its seal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Beside the central oven door stood the figure in plain lines, watching the crust turn gold. Above his circle head, the black bowler hat floated at its exact quiet distance. Even here, it refused to land. Whatever waited for the Turning of the Year had not settled yet.",
+          "lean": "bone"
+        }
+      ]
+    },
+    {
+      "type": "custom-reflection",
+      "room": {
+        "spw": ".{feast_eve}@the_land",
+        "air": "Boof nudges the damper latch before a crust can scorch, and the first fork rings out in the plaza."
+      },
+      "data-motif": "hearth",
+      "climate": {
+        "tempo": "night",
+        "tint": "archive",
+        "hook": "feast-eve"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Two heartbeats before the central pie could scorch along its rim, Boof stepped forward and nudged the brass vent lever with her nose. The high damper swung open with {{damper-sound}}. A bright ribbon of sweet berry steam curled straight out over the plaza roofs.",
+          "slots": {
+            "damper-sound": {
+              "clock": "minute",
+              "variants": [
+                "a clean iron clack",
+                "a warm brass sigh",
+                "a soft brick thrum",
+                "a crisp metallic ring"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "The head baker let out a laugh that shook flour from his collar and reached for the long birch peel. “Good nose,” he told the hound. “Two breaths later and the glaze would have turned to glass.”"
+        },
+        {
+          "type": "bracework",
+          "spw": "{yeast_rise & open_vent}",
+          "gloss": "A body held at full charge: keep the warmth inside until the crust sets, then unlatch the vent before anything scorches.",
+          "maker": "the bakehouse vault"
+        },
+        {
+          "type": "paragraph",
+          "text": "Out in the twilight plaza, somebody tapped a brass fork three times against a water glass. The waiting clowns beamed. The mimes stepped off their invisible racks, and the bakers hoisted the long peels onto their shoulders. The feast was ready to walk outside.",
+          "lean": "boon"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Through the Arch to the Trestles",
+      "room": {
+        "spw": "!<plaza_trestle>@baker",
+        "air": "The oven peels swing out beneath the lintel, and winter air meets the warmth of forty crusts."
+      },
+      "data-motif": "feast",
+      "climate": {
+        "tempo": "night",
+        "tint": "gold",
+        "hook": "plaza-trestle"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "First through the doorway went the plain tin pies for the outer benches. Next came the spiced cider kettles. Last went the ceremonial crust, brushed with one thin spoon of Mr. BaneWAP’s bitter orchard jam so the sweetness would hold its edge in the cold air."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the flour on the floor lay a perfect print of the bottom of a tub. The washer-up was on her way to supper. Mr. BoonWAP stood in her place, tying on an apron with his teeth."
+        },
+        {
+          "type": "paragraph",
+          "text": "Behind them the vault opened itself, as it does once a year. Thirty-nine clowns said thank you. From the far end of the street came the fortieth."
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "Bonk City's brick bakehouse vault shares a back flue with the bonk-kiln; on Feast Eve, every ingredient gathered across Book Two simmers together under its arches."
+      },
+      {
+        "description": "Hungry clowns wait outside the bakehouse arch in polite single file while off-duty mimes lean invisibly against imaginary warming racks inside."
+      },
+      {
+        "description": "Even inside the charged warmth of the vault, the figure's bowler hat stays unsettled until the Great Table gathers in Chapter Twenty-Six."
+      }
+    ]
+  },
+  "table": {
+    "place": "The crowded brick bakehouse vault on Feast Eve: twin oak-fired hearths glowing red-gold, billowing berry steam, rising yeast tubs, stacked peels, and an open archway onto the twilight plaza.",
+    "light": "Deep ember orange reflected off vaulted brick, catching warm hearth-drift and golden crust steam.",
+    "people": [
+      {
+        "name": "the head baker",
+        "want": "forty pies out of the brick mouths without a single scorched rim",
+        "voice": "flour to the elbows, counts oven seconds in his head"
+      },
+      {
+        "name": "the polite clown captain",
+        "want": "every clown kept strictly outside the threshold until the first fork chimes",
+        "voice": "whispers urgently while hiding three spare napkins"
+      },
+      {
+        "name": "the washer-up (off duty)",
+        "want": "to finish her mug of hot cider before anyone remembers where the towels live",
+        "voice": "relaxed, smiling, refuses to rise from the flour tub"
+      }
+    ],
+    "hooks": [
+      "Put a pie where everyone can see it. The baker needs someone to take the first slice before it cools. Each clown has a secret reason to offer it to somebody else. The person with the apron can end the wait by asking for a favour. What do they ask?",
+      "Someone misplaced Mr. BaneWAP's small jar of bitter jam; find it before the bakers glaze the main pie too sweet to hold its crust.",
+      "Early bees woken by the kiln warmth have settled on the oven latch; persuade them onto a saucer of warm syrup without losing a minute."
+    ],
+    "encounters": [
+      "Yeast carbonation pops the wooden lid off a dough trough with a cheerful drum-note.",
+      "A mime leans against thin air right where a baker meant to set a cooling rack, forcing a graceful unspoken negotiation.",
+      "Warm hearth-drift falls softly from the brick vault like toasted snow.",
+      "Two polite clowns peek around the arch, bow simultaneously, and step back three paces.",
+      "Early bees hum a tight warm chord along the sunlit window glass.",
+      "The first brass fork chime echoes across the plaza, and every tin in the vault seems to lift half an ounce."
+    ],
+    "finds": [
+      {
+        "wonder": "hearth-drift",
+        "use": "Catch a pinch of warm vault-snow in a pocket; it keeps cold fingers steady through an entire winter crossing."
+      },
+      {
+        "wonder": "early-bees",
+        "use": "Set a warm saucer by a shut door; their steady hum tells you exactly when a room is ready to open."
+      }
+    ],
+    "bracework": {
+      "spw": "{yeast_rise & open_vent}",
+      "does": "Holds a crowded room's energy right at peak warmth without boiling over until the moment the door opens.",
+      "costs": "Wait one beat too long to touch the damper and the whole vault smells faintly of singed crust."
+    },
+    "question": "How do you tell the exact breath between letting a thing finish rising and letting it scorch?"
+  }
+}

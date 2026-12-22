@@ -1,0 +1,524 @@
+{
+  "chapterNumber": 8,
+  "title": "The Well That Brings Up Faces",
+  "logline": "At a tavern leaning over a well that folds every face it has held, the Genie prices wishes for locals — and Boof's small asks come back unpriceable.",
+  "hub": "Over the well that folds every face, kept full by slow beavers, the Genie quotes wishes. Boof's small asks come back unpriceable.",
+  "epigraph": "The well keeps every face; the tavern keeps every round. Between them, all debts are known.",
+  "description": "Chapter 8 of Lore.Land: The Well That Brings Up Faces. A tavern leans over a well that folds every face it has held, where pale remembrancers tuck the kept faces so they fit. The Off-Season Genie runs his negotiation game, pricing wishes for locals, and finds that ordinary desires resist his machinery more than empires do. The water names the debt in the egg's heat.",
+  "mood": "game",
+  "period": "spring",
+  "pillars": [
+    "worldbuilding",
+    "intrigue",
+    "wonder"
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "label": "Living memory",
+      "href": "/topics/#memory"
+    },
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "voice",
+      "label": "Voice & register",
+      "href": "/world/civic-magic.html#fool"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 07 · Oath",
+      "href": "/book/chapter/07/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "The Watering Eye",
+      "href": "/world/civic-magic.html#grove",
+      "kicker": "Office"
+    },
+    {
+      "label": "bone.land · the strata library",
+      "href": "/?/bone.land/*the-strata-library",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 09 · Shards",
+      "href": "/book/chapter/09/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "memory",
+      "label": "Living memory",
+      "href": "/topics/#memory",
+      "terms": [
+        "well",
+        "water",
+        "Watering Eye",
+        "face",
+        "faces",
+        "coping",
+        "depth",
+        "fold",
+        "folds",
+        "source",
+        "remembrancers",
+        "remembrancer",
+        "well-winch",
+        "bucket",
+        "winch song",
+        "rain-butt"
+      ]
+    },
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "debt",
+        "egg",
+        "heat",
+        "coincidence",
+        "Thursday",
+        "wish",
+        "wishes",
+        "ledger"
+      ]
+    },
+    {
+      "id": "voice",
+      "label": "Voice & register",
+      "href": "/world/civic-magic.html#fool",
+      "terms": [
+        "game",
+        "price",
+        "priced",
+        "quote",
+        "lager",
+        "tavern",
+        "unpriceable",
+        "want-needle",
+        "resolution glass",
+        "torch-ants",
+        "potboy",
+        "tankards",
+        "pickled walnuts"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": ".[folded_faces]@the_well",
+        "air": "The water shows an older face first, and under it every face it has kept, folded like linen."
+      },
+      "data-mood": "game",
+      "data-motif": "berry-memory",
+      "climate": {
+        "tempo": "night",
+        "tint": "teal",
+        "hook": "well-fold"
+      },
+      "scene": {
+        "vantage": "front paws propped on the mossy granite well-coping under the tavern's leaning floorboards, nose a breath from still black water",
+        "light": "tavern lamplight spilling through gaps in the floor above; the water reflects not tonight's lamps but earlier lamps, and under them, layered faces from other years",
+        "scent": "wet granite, spilled lager, damp hemp rope, cold mineral water — and the hot-iron scent of the egg in its sling, a tin-cup coldness where the pale fish turn",
+        "edges": [
+          "the tavern leans over the well like a drinker leaning over a confession",
+          "the water surface is motionless, holding a face mid-wish, mouth open on a want never spoken aloud",
+          "folds of older faces stack beneath the surface like pressed linen going down into the dark",
+          "the Genie's brass instruments are set up on a barrel-head like a card game",
+          "chalk-pale remembrancers no longer than a spoon, folding the kept faces so they fit",
+          "the well-winch's bucket coming down on wet hemp rope, and on a still night coming up with a face in it"
+        ],
+        "hint": "an old stone well beneath a leaning timber tavern at night; still black water holding faint layered faces; lamplight through floorboards; a working dog with paws on the mossy coping, a glowing egg slung at her chest"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The Watering Eye was a well before it was a witness, and a witness long before anyone built a tavern leaning over it like a drinker over a confession. Boof came in under the sagging floorboards, nose first through spilled lager and {{tavern-floor}}, and set her front paws on the mossy coping. The water below was black and perfectly still, and it did not show her own face first.",
+          "slots": {
+            "tavern-floor": {
+              "clock": "hour",
+              "variants": [
+                "wet rope",
+                "sawdust",
+                "pipe-ash",
+                "damp straw",
+                "onion skins"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "It showed her an older one — a woman mid-wish, mouth open on a want she had never said aloud — and under that face, folded like pressed linen going down into the dark, every other face the well had ever held. From the barrel-head behind her came the  ",
+          "children": [
+            {
+              "type": "custom-game",
+              "content": "Genie's quoting voice"
+            },
+            {
+              "type": "text",
+              "text": ", brisk as a market morning: \"I can make you famous by Tuesday, or respected by November. Fame is cheap — reality already leans that way for loud people. Respect requires corrections. Choose.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A face said into deep water is not stolen; it is folded, and it stays the property of whoever wore it. The well kept the faces the way good ground keeps rain: patiently, and without letting anyone else spend them."
+        },
+        {
+          "type": "paragraph",
+          "text": "Something down there smelled of a tin cup left in a stream. Then Boof saw them: chalk-pale fish no longer than a spoon, swimming between the faces. Remembrancers, the tavern called them. They went through the faces the way a laundress goes through a basket, tucking a loose chin under, smoothing a brow flat, folding each face gently so it would fit beside the others. One rose to look at Boof and turned politely away, as if she were a face it had not been asked to keep.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Overhead the well-winch creaked. The tavern bucket came down past her nose on its wet hemp rope, sank, and was wound up again to the winch song, honey-slow, four beats a turn, so it would not knock anyone on the way. It was a still night. On still nights the bucket comes up holding a face instead of water. The potboy looked in, said \"Evening,\" to whoever it was, and let it back down. The kitchen drew from the rain-butt instead, and {{kitchen-pot}} tasted faintly of roof.",
+          "slots": {
+            "kitchen-pot": {
+              "clock": "day",
+              "variants": [
+                "the soup",
+                "the leek broth",
+                "the barley stew",
+                "the pea soup",
+                "the dumplings"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "custom-game",
+      "room": {
+        "spw": "%(taproom)@genie",
+        "air": "Name a want and hear what it costs. An empire is easy. Supper everyone agrees on is not."
+      },
+      "scene": {
+        "vantage": "the tavern floor above the well, looking down the long table where the Genie sits pricing wishes like a card dealer",
+        "light": "amber lamplight, brass instruments glinting, a needle on a karmic gauge that will not settle",
+        "scent": "lager, candle tallow, old oak table, the mineral breath of the well rising through the floor",
+        "edges": [
+          "the Genie's instruments were built for emperors and hum with boredom",
+          "a regular at the bar raises one finger for another lager",
+          "locals queue with wants: a roof mended, a cousin forgiven, supper agreed upon",
+          "every small want makes the pricing needle swing wider than a kingdom would",
+          "a file of torch-ants on the barrel-head, their torch relit from the Genie's match",
+          "a crock of pickled walnuts going down the queue of pewter tankards"
+        ],
+        "hint": "a warm crowded tavern interior at night, a genie in a worn coat pricing wishes at a long table with brass instruments, locals queued with humble wants, a trapdoor in the floor open over dark well-water"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "data-content_id": "game-intro",
+          "text": "All night the Genie dealt in wants. Name one, hear the price, pay or fold. An empire? Quite manageable; the world was forever tipping toward a throne. Supper everyone agreed on? His needle swung so wide it rang against its case; he counted the company twice and quoted three coincidences and a fortnight of Thursdays. At the bar, the regular raised his glass. “Six violations of the natural order,” the Genie told him. “Lager,” said the regular. The Genie wrote it down. After a moment, he underlined it."
+        },
+        {
+          "type": "paragraph",
+          "text": "The locals queued with their wants the way they queued at the winch: a roof mended before the rains, a cousin forgiven, {{queued-want}}. They held pewter tankards while they waited and drank them while they thought. A crock of pickled walnuts went round. Every want was smaller than a throne, and every one cost more.",
+          "slots": {
+            "queued-want": {
+              "clock": "hour",
+              "variants": [
+                "a goat talked back over a wall",
+                "a hen coaxed down from the rafters",
+                "a lost ewe walked home",
+                "a sulking stove taught to draw",
+                "a mule argued out of a ditch"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "A line of torch-ants had come up through a knot-hole at dusk, a long walk from the field, and left a crumb on the barrel-head; the well-damp had put their torch out on the stair. He quoted them nothing, struck a match for their torch-bearer, and wrote nothing down. Old customers."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two beavers, smelling of {{beaver-smell}} and creek mud, took the whole evening over a dam. They wanted the wording exact: the bend, the height, the arrangement of the sticks. By the time they had it right they had drawn it on the table in spilled lager, argued the drawing into a better one, and gone out to build it before the Genie could quote a price. He watched them go with something like professional respect. Beavers, he told Boof, always wished slowly enough to finish the job themselves.",
+          "slots": {
+            "beaver-smell": {
+              "clock": "hour",
+              "variants": [
+                "willow bark",
+                "alder sap",
+                "birch shavings",
+                "wet hazel",
+                "chewed aspen"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof had smelled their work all the way up the creek: the water held back in steps, pond over pond, so that it came down to the well slow and clear and never all at once. That was why the Watering Eye had never run dry, and why its faces lay so still. The beavers had never asked the tavern for anything. The tavern left the bark off its firewood on the back step for them, and nobody wrote that down either. Slow work, Boof thought, like the ants: nobody in a hurry, and the whole valley drinking from it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Later the taproom sang: a reel about a miller's daughter, too quick, with clapping, and a carter from over the pass clapped quickest of all. Down the shaft the bucket began to swing. The regular put one hand flat on the bar. Table by table the clapping stopped, the carter's last, and Boof felt it through the boards before anyone heard it: four slow beats a turn, under the reel like a floor under dancers. “The winch song underneath,” said the potboy, winding. “They all are.” The bucket came up even, and knocked nobody."
+        }
+      ]
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "=<trapdoor>@the_fool",
+        "air": "Boots over the shaft, a tap on the iron ring, and the tavern song handed back on-key."
+      },
+      "data-trope": "tavern-game",
+      "data-mask": "game",
+      "scene": {
+        "vantage": "looking across the taproom at the Fool perched on the trapdoor's edge, boots swinging over the open well-shaft",
+        "light": "lamplight on his silver rings; well-water reflecting gold up into his face from below",
+        "scent": "river mint, spilled lager, cold night air rising through the floor",
+        "edges": [
+          "the Fool taps the rhythm of the pricing game on the trapdoor's iron ring",
+          "his reflection in the water below wears an expression of deep, ancient solemnity",
+          "the taproom sings off-key behind him and he samples it anyway"
+        ],
+        "hint": "a jester sitting on the edge of an open trapdoor in a tavern floor at night, feet dangling over dark well-water, lamplight above and gold reflections below"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "Eighth honk: the tavern game, sampled and returned — small wants priced dear, because they are the ones the world was not already planning to grant."
+        },
+        {
+          "type": "paragraph",
+          "text": "He sat the trapdoor's edge with his boots over the dark, tapping the game's rhythm on the iron ring, taking the tavern's off-key song — a winch song underneath, like every song in the Watering Eye — and handing it back on-key, with interest."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/08.png",
+        "alt": "A tavern leaning over a stone well at night; faces folded under black water, a genie pricing wishes above, the cracked egg warming the rim.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "The Watering Eye: the tavern names the wants; the water names the debts."
+    },
+    {
+      "type": "section",
+      "title": "The Unpriceable Want",
+      "room": {
+        "spw": "#{well_rim}@the_well",
+        "air": "The needle comes back blank, the glass finds only the potboy, and the water names what nobody can read."
+      },
+      "data-motif": "small-want",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Near closing, he tried Boof again. “Anything. Name it.” She thought of the furrow, the warmth, a trail with something real at its end. His want-needle swung past the numbers and came back blank. He reset it with a thumbnail. She tried again. Same small click, same empty dial. He had the baize case half open to mend the needle when he remembered the clerks at the Rift: listen before you mend. He held it to his ear instead. It ticked as sweetly as the day he bought it."
+        },
+        {
+          "type": "paragraph",
+          "text": "The resolution glass could see no want smaller than a loaf. He turned it on the boy collecting cups. Up sprang a loaf as big as a boat.",
+          "lean": "bane"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Is it accurate?” asked the Genie."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Down to the last caraway seed,” said the boy. “Can you get it out?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Genie shut the glass. He cut the heel off the real loaf and slid it down the bar. For once he remembered to cut himself a piece too."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof lowered the egg onto the wet stone around the well. Heat spread under her paws, through the coping, down. The folded faces stirred. One by one they turned toward the warmth the way the berries once had."
+        },
+        {
+          "type": "paragraph",
+          "text": "The remembrancers went quick among them, re-folding every face that turned, and for once they fell behind. One rose to the egg's reflection and nosed along it for an edge to fold. It found none. It hung there a moment, pale as a fingernail, then sank back to its work.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Then the water said, in the plain way water says things, what every face down there had in common: each one owed a coincidence to a stranger. The egg — an unspent wish — was the debt still standing warm above the fold. The well could not price it either."
+        },
+        {
+          "type": "paragraph",
+          "text": "It only named it, and kept the account open. Boof leaned over the rim without touching the water. Some faces were clear enough to count the lines around a mouth; others drifted beneath reflections of {{reflected-light}}. A laugh came through the floorboards overhead, and for a moment she could not tell whether one of the faces had laughed too.",
+          "slots": {
+            "reflected-light": {
+              "clock": "minute",
+              "variants": [
+                "the tavern windows",
+                "the stair candles",
+                "the copper pots",
+                "the hanging lamps",
+                "the hearth-glow"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "She moved the egg closer. Ripples reached the far wall and came back through the reflected light. The Genie stood beside her with his instruments shut in their baize case. She was glad he had stopped asking her to name it."
+        }
+      ],
+      "climate": {
+        "tempo": "midnight",
+        "tint": "game",
+        "hook": "unpriceable-want"
+      },
+      "scene": {
+        "vantage": "rim of the well below the emptying tavern, egg on the wet coping, faces turning in the water",
+        "light": "last lamplight above; gold folds under black water; shell-warmth on the stones",
+        "scent": "wet stone, cooling lager, warm iron",
+        "edges": [
+          "the pricing needle blank on Boof's want",
+          "folded faces turning toward the egg's heat",
+          "every spent wish owing a coincidence to a stranger",
+          "the account named and left open",
+          "the resolution glass showing only the potboy's want for the last loaf",
+          "a pale remembrancer nosing the egg's reflection for an edge it cannot find"
+        ],
+        "hint": "dark stone well at night beneath tavern floorboards, still water full of faint upturned faces, gold folds of light stacked beneath them, coal-dark cracked egg glowing on the rim"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "~<rocky_ridge>@boof",
+        "air": "Up the ridge with the well’s answer warm against her ribs, listening for the ninth note."
+      },
+      "data-motif": "ninth-honk",
+      "data-foreshadow": "ninth-honk",
+      "scene": {
+        "vantage": "trotting up a steep rocky ridge away from the tavern's last lamp, toward high slate roofs above the pass road",
+        "light": "cold starlight; behind her, eight faint golden streaks hang in the clouds above the town like held notes",
+        "scent": "mountain slate, dry grass, cold high wind, the fading lager-warmth of the tavern",
+        "edges": [
+          "the glen of the well lies behind in deep purple mist",
+          "the ridge rises ahead like the spine of a great slumbering beast",
+          "the egg against her chest pulses in rhythm with a distant horn-call"
+        ],
+        "hint": "a sturdy dog climbing a rocky mountain ridge at night under a starry sky, faint golden note-trails hanging over the town behind her"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "\"What did I win?\" Boof wondered, taking the egg back into her sling. The Genie had priced fame, thrones, and six lagers, and had folded on her — the only player at the table whose want his game could not hold. Behind her the regular raised one finger at the dark, on principle."
+        },
+        {
+          "type": "paragraph",
+          "text": "She climbed toward the roofs with the well's answer warming her ribs. Behind her, slow, four beats a turn, the potboy was singing up the last bucket of the night. The egg was a debt. The faces below had turned toward it together, though no voice had called them. Above the ridge, eight old notes hung in the dark. She listened for the missing one and felt it humming against her chest."
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "The Watering Eye folds a face without stealing it — a want said into deep water still belongs to its wanter."
+      },
+      {
+        "description": "Ordinary desires resist wish fulfillment more than spectacular ones: thrones are cheap, supper agreements are advanced karmic problems."
+      },
+      {
+        "description": "The water names the debt in the egg's heat: an unspent wish standing warm above the fold, owing a coincidence to a stranger."
+      },
+      {
+        "description": "Remembrancers — chalk-pale fish no longer than a spoon — swim through the faces the Watering Eye has kept and fold them gently so they fit. One nosed the egg's reflection for an edge to fold and found none."
+      },
+      {
+        "description": "On still nights the well-winch brings the bucket up holding a face instead of water. The potboy greets it and lets it back down, and the kitchen draws from the rain-butt; the soup tastes faintly of roof."
+      },
+      {
+        "description": "Every song in the Watering Eye is a winch song underneath — honey-slow, four beats a turn — so the bucket never knocks a face on the way up."
+      },
+      {
+        "description": "The Genie's resolution glass, which cannot see a want smaller than a loaf, found the potboy's want for the heel of the last loaf; of Boof it showed only wet stones and an egg. The torch-ants who came up to the barrel-head had their torch relit for nothing."
+      },
+      {
+        "description": "Every song the Watering Eye sings has the winch song underneath; the regulars say you can hear it if you stop clapping. When a too-quick reel set the bucket swinging, the regular laid a hand flat on the bar, the room stopped clapping, and the bucket came up even and knocked nobody."
+      },
+      {
+        "description": "Finding his want-needle blank on Boof, the Genie had its case half open to mend it before he remembered the Rift clerks' rule — listen before you mend — and heard it ticking perfectly."
+      }
+    ]
+  },
+  "table": {
+    "place": "The Watering Eye: a tavern built leaning over an ancient well like a drinker over a confession. Down under the sagging floorboards, mossy coping rings black water that shows not your face but older ones, folded like pressed linen into the dark, with chalk-pale fish moving among them. Up in the taproom: pewter tankards, a crock of pickled walnuts going round, a long table where an out-of-season genie prices wants, and a well-winch whose slow four-beat song is under every tune anyone sings.",
+    "light": "Amber lamplight leaking down through gaps in the floor onto still water that reflects earlier lamps than tonight's. Toward closing the lamps go out one by one, until the folded faces in the well are the brightest thing in the building.",
+    "people": [
+      {
+        "name": "the potboy",
+        "want": "the heel of the last loaf, and the last bucket wound up without knocking anybody",
+        "voice": "Says “Evening” to whatever the bucket brings up; sings four beats a turn without noticing he is doing it."
+      },
+      {
+        "name": "the regular",
+        "want": "another lager, and nobody clapping over the winch",
+        "voice": "One raised finger, one word, and — when the room forgets the song underneath — one hand laid flat on the bar."
+      },
+      {
+        "name": "the Genie",
+        "want": "a want he can price properly; thrones bore him, suppers fascinate him",
+        "voice": "Brisk as a market morning; qualifies everything, counts the company twice, writes it down and, after a moment, underlines it."
+      },
+      {
+        "name": "the elder beaver",
+        "want": "the exact wording of a dam: the bend, the height, the arrangement of the sticks",
+        "voice": "Smells of willow bark and creek mud; argues the younger one's drawings into better ones in spilled lager, slowly, and leaves to build before anyone can quote a price."
+      }
+    ],
+    "hooks": [
+      "A face at the bottom of the well mouths the words of a customer upstairs. The potboy knows the customer has gone home. One player mouths a request, one works the squeaking winch, one must fill a cup for the right face. What else comes up in the bucket?",
+      "The Genie's game. Name a want, hear the price, pay or fold. Thrones are cheap; a supper everyone agrees on costs three coincidences and a fortnight of Thursdays. Each player names something they want, the table decides what they will pay and what they will fold, and somebody out in the valley catches the correction.",
+      "The rope is going. The well-winch's hemp is fraying and the cooper wants to splice it tonight, before market. The potboy says listen before you mend: the winch sings a beat flat a turn before it fails, and a splice in the wrong place will knock a face on the way up. Someone has to listen through a whole night of songs to find the flat beat."
+    ],
+    "encounters": [
+      "A line of torch-ants comes up through a knot-hole with a crumb for the barrel-head; their torch went out on the damp stair. Somebody has to strike a match. The Genie never charges them.",
+      "A reel starts, too quick, with clapping, and down the shaft the bucket begins to swing. Somebody has to get the room to stop clapping and find the winch song underneath.",
+      "The bucket comes up holding a face instead of water, and the face looks at one of the party as if it knows them. The potboy says “Evening” and waits to see whether they will let it back down.",
+      "A local in the Genie's queue wants a sulking stove taught to draw. The Genie quotes three coincidences. Anyone with a chimney-brush could fix it by supper, for a bowl of soup that tastes faintly of roof.",
+      "A remembrancer rises through the faces, looks one of the party over, and turns politely away, as if they were a face it had not been asked to keep. Yet.",
+      "The Genie's resolution glass, swinging idly across the room, finds a want larger than a loaf. It is not the one anybody said out loud."
+    ],
+    "finds": [
+      {
+        "wonder": "well-winch",
+        "use": "Wound to the four-beat song on a still night, the bucket may come up holding a face instead of water: someone who once said a want into the well. The catch: the face stays its owner's. You may look, greet it and let it back down, never keep it — and the kitchen drinks rain-water till morning."
+      },
+      {
+        "wonder": "want-needle",
+        "use": "Held near someone, the brass needle circles toward their want, slows, and tries again. The catch: it finds big wants fast and small ones never, and a blank dial does not mean nobody wants anything — only that the want is too small and too true for brass."
+      }
+    ],
+    "bracework": {
+      "spw": "{reel & winch}",
+      "does": "A room where the quick song and the slow one run together without either giving way: for a minute everything inside moves at four beats a turn under whatever is being sung. Thrown tankards arrive gently, a fist lands as a handshake, the bucket comes up without knocking.",
+      "costs": "Warmth borrowed from the hearth, which drops a notch and sulks; and a debt of tempo — whoever wrote it cannot hurry at anything until the next still night."
+    },
+    "question": "If the bucket came up tonight holding your face, what want would it still be keeping — and would you say “Evening” and let it back down?"
+  }
+}

@@ -25,6 +25,7 @@
 <html lang="en">
 <head>
     <spw-site-head></spw-site-head>
+    <style>@import url('/public/css/effects/texture-slice.css') layer(effects);</style>
 </head>
 <body data-spw-surface="rpg-wednesday"
     data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console route-discovery rpg-gameplay rpg-capture spells" data-spw-route-family="editorial campaign ledger live" data-spw-context="play" data-spw-wonder="memory consequence resonance" data-spw-page-family="campaign" data-spw-page-modes="read track play recall live" data-spw-page-seed="page_play_play_rpg_wednesday" data-spw-page-role="campaign-register" data-spw-region-role="rpg-hub" data-spw-related-routes="/|/about/|/topics/|/topics/software/|/play/|/blog/|/contact/|/tools/|/tools/character-sheet/|/tools/midjourney/|/settings/|/play/rpg-wednesday/library/|/play/rpg-wednesday/sessions/|/rpg/|/design/folios/|/about/domains/lore.land/" data-spw-display-layer="reader">
@@ -69,6 +70,110 @@
                     <a class="spw-chip" data-spw-handle="true" href="#rpg-wednesday" data-spw-operator="scene" data-spw-action="enter" data-spw-semantic-expression="(look){stage}<learn>" aria-label="Enter the table scene"><span data-spw-copy-depth="entry">look closer</span><span data-spw-copy-depth="normal">(look) learn more</span><span data-spw-copy-depth="technical">(look){stage}&lt;learn&gt;</span></a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/search/?q=%5Borientation%5D" data-spw-operator="wonder" data-spw-action="inspect" data-spw-semantic-expression="?orientation{kin}<learn>" aria-label="Search expressions that sit in [orientation]"><span data-spw-copy-depth="entry">find related</span><span data-spw-copy-depth="normal">?[orientation]</span><span data-spw-copy-depth="technical">?orientation{kin}&lt;learn&gt;</span></a>
                 </nav>
+                <section class="rpg-material-table" id="material-table" aria-labelledby="material-title">
+                    <header>
+                        <p class="spec-kicker">Starlock · Four scenes to try at the table</p>
+                        <h2 id="material-title">Who pays for the warmth?</h2>
+                        <p>The dragons want a hearth they can use in public. The officials want warm houses. Nobody has asked the luckwrights what holds the houses up. <a href="#fire-utility">Read the charter scene.</a></p>
+                        <p>Try this rule for one night. Everything holding Starlock together used to be alive. Light the first hearth and pick a place where the heat arrives.</p>
+                        <p>Ask a guest for one line or let them pass. Keep saves the scene and any answer in this browser’s atlas. Release forgets the draft. The scene link carries only the question.</p>
+                    </header>
+                    <div class="rpg-materials">
+                        <details class="rpg-prop" id="prop-resin" name="table-prop" data-spw-texture-slice="resin">
+                            <summary data-spw-operator="potential" data-spw-semantic-expression="~[resin]">
+                                <img src="/public/images/play/rpg-wednesday/rpg-ember-market.webp" width="900" height="386" alt="A brass scale stands between a warm stall and a cool one above a dark drop." decoding="async">
+                                <span><img src="/public/images/play/rpg-wednesday/rpg-pine-resin.webp" width="144" height="144" alt=""><strong>The singing wall</strong></span>
+                            </summary>
+                            <div class="rpg-prop-body">
+                                <div class="rpg-prop-story">
+                                    <p class="rpg-prop-tag"><a href="/play/rpg-wednesday/tropes/#trope-forces">Pine resin · force</a></p>
+                                    <p class="rpg-prop-move">The wall sings the same three notes every night. The new hearth softens a bright seam. Tonight it sings a fourth. A luckwright recognizes her mother’s invoice number.</p>
+                                    <p class="rpg-prop-question">Pay the family out of the fuel fund or let the seam sing through the vote?</p>
+                                    <p class="rpg-prop-trace">Next Wednesday, read the names on the first cold block.</p>
+                                </div>
+                                <div class="rpg-prop-desk">
+                                    <p class="rpg-prop-links"><a href="/play/pie/?board=%5Eboard%7B%20%3Dboard_ink%5Bember%5D%20%3Dboard_hour%5Bnoon%5D%20%3Dboard_edge%5Bruled%5D%20%7D">Play Pie · Market</a> · <a href="/play/pie/studio/#brief-ember">Design brief</a> · <a href="#prop-resin">Scene link</a></p>
+                                    <div class="rpg-prop-actions" hidden>
+                                        <label>Which block goes cold? <input type="text" maxlength="160" autocomplete="off" placeholder="Optional guest turn"></label>
+                                        <button class="spw-chip" type="button" data-spw-operator="value" data-spw-semantic-expression="*~[resin]">* Keep in atlas</button>
+                                        <button class="spw-chip" type="button" data-spw-operator="action" data-spw-semantic-expression="!~[resin]">! Release</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="rpg-prop" id="prop-paper" name="table-prop" data-spw-texture-slice="mycelium">
+                            <summary data-spw-operator="potential" data-spw-semantic-expression="~[paper]">
+                                <img src="/public/images/play/rpg-wednesday/rpg-notice-desk.webp" width="900" height="600" alt="A little green clerk faces a stack of paper many times its height." decoding="async">
+                                <span><img src="/public/images/play/rpg-wednesday/rpg-mycelium-paper.webp" width="144" height="144" alt=""><strong>Both laws stand</strong></span>
+                            </summary>
+                            <div class="rpg-prop-body">
+                                <div class="rpg-prop-story">
+                                    <p class="rpg-prop-tag"><a href="/play/rpg-wednesday/tropes/#trope-factions">Mycelium paper · faction</a></p>
+                                    <p class="rpg-prop-move">The hearth notice grows into an older law against open flames. The heat sets both hard. A dragon reads the whole thing, then asks for the wall to be called as a witness.</p>
+                                    <p class="rpg-prop-question">Cut out the old law or leave the hearth unlit? The board holds up the roof.</p>
+                                    <p class="rpg-prop-trace">Next Wednesday, give the first word to whoever spent the night holding it up.</p>
+                                </div>
+                                <div class="rpg-prop-desk">
+                                    <p class="rpg-prop-links"><a href="/play/pie/?board=%5Eboard%7B%20%3Dboard_ink%5Bvellum%5D%20%3Dboard_hour%5Bdawn%5D%20%3Dboard_edge%5Bruled%5D%20%7D">Play Pie · Notice hall</a> · <a href="/play/pie/studio/#brief-vellum">Design brief</a> · <a href="#prop-paper">Scene link</a></p>
+                                    <div class="rpg-prop-actions" hidden>
+                                        <label>Who holds up the roof? <input type="text" maxlength="160" autocomplete="off" placeholder="Optional guest turn"></label>
+                                        <button class="spw-chip" type="button" data-spw-operator="value" data-spw-semantic-expression="*~[paper]">* Keep in atlas</button>
+                                        <button class="spw-chip" type="button" data-spw-operator="action" data-spw-semantic-expression="!~[paper]">! Release</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="rpg-prop" id="prop-wax" name="table-prop" data-spw-texture-slice="honeycomb">
+                            <summary data-spw-operator="potential" data-spw-semantic-expression="~[wax]">
+                                <img src="/public/images/play/rpg-wednesday/rpg-baize-canopy.webp" width="900" height="504" alt="Gold cells of light run through a green vaulted room." decoding="async">
+                                <span><img src="/public/images/play/rpg-wednesday/rpg-honeycomb-wax.webp" width="144" height="144" alt=""><strong>The empty chair</strong></span>
+                            </summary>
+                            <div class="rpg-prop-body">
+                                <div class="rpg-prop-story">
+                                    <p class="rpg-prop-tag"><a href="/play/rpg-wednesday/tropes/#trope-patterns">Honeycomb wax · pattern</a></p>
+                                    <p class="rpg-prop-move">Every week the same chair stays empty. The floor softens around its feet. The bees bring a seating plan. That chair is the only one above a cool patch of nursery.</p>
+                                    <p class="rpg-prop-question">WAPboy arrives with the pie. Who offers him a table, and who moves the hearth?</p>
+                                    <p class="rpg-prop-trace">Next Wednesday, set a place for the person who carried the table.</p>
+                                </div>
+                                <div class="rpg-prop-desk">
+                                    <p class="rpg-prop-links"><a href="/play/pie/?board=%5Eboard%7B%20%3Dboard_ink%5Bbaize%5D%20%3Dboard_hour%5Bnight%5D%20%3Dboard_edge%5Blush%5D%20%7D">Play Pie · Nursery</a> · <a href="/play/pie/studio/#brief-baize">Design brief</a> · <a href="#prop-wax">Scene link</a></p>
+                                    <div class="rpg-prop-actions" hidden>
+                                        <label>Who carries the table? <input type="text" maxlength="160" autocomplete="off" placeholder="Optional guest turn"></label>
+                                        <button class="spw-chip" type="button" data-spw-operator="value" data-spw-semantic-expression="*~[wax]">* Keep in atlas</button>
+                                        <button class="spw-chip" type="button" data-spw-operator="action" data-spw-semantic-expression="!~[wax]">! Release</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="rpg-prop" id="prop-wing" name="table-prop" data-spw-texture-slice="cicada">
+                            <summary data-spw-operator="potential" data-spw-semantic-expression="~[wing]">
+                                <img src="/public/images/play/rpg-wednesday/rpg-lantern-roof.webp" width="900" height="386" alt="A veined canopy glows above shuttered windows." decoding="async">
+                                <span><img src="/public/images/play/rpg-wednesday/rpg-cicada-wing.webp" width="144" height="144" alt=""><strong>The wrong Starlock</strong></span>
+                            </summary>
+                            <div class="rpg-prop-body">
+                                <div class="rpg-prop-story">
+                                    <p class="rpg-prop-tag"><a href="/play/rpg-wednesday/tropes/#trope-figures">Cicada wing · figure</a></p>
+                                    <p class="rpg-prop-move">Every evening the clerk salutes a silhouette in the window. Heat splits the pane just as the clerk asks Starlock to sign. The official’s kid is holding the pen.</p>
+                                    <p class="rpg-prop-question">Does the kid sign for the town? The clerk has left room for one name.</p>
+                                    <p class="rpg-prop-trace">Next Wednesday, deliver the first bill to whoever signed.</p>
+                                </div>
+                                <div class="rpg-prop-desk">
+                                    <p class="rpg-prop-links"><a href="/play/pie/?board=%5Eboard%7B%20%3Dboard_ink%5Blantern%5D%20%3Dboard_hour%5Bdusk%5D%20%3Dboard_edge%5Bdressed%5D%20%7D">Play Pie · Arcade</a> · <a href="/play/pie/studio/#brief-lantern">Design brief</a> · <a href="#prop-wing">Scene link</a></p>
+                                    <div class="rpg-prop-actions" hidden>
+                                        <label>Whose name goes on the bill? <input type="text" maxlength="160" autocomplete="off" placeholder="Optional guest turn"></label>
+                                        <button class="spw-chip" type="button" data-spw-operator="value" data-spw-semantic-expression="*~[wing]">* Keep in atlas</button>
+                                        <button class="spw-chip" type="button" data-spw-operator="action" data-spw-semantic-expression="!~[wing]">! Release</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                    <footer>
+                        <span>Midjourney studies · <a href="/play/pie/studio/#briefs">Make a Pie invite</a></span>
+                        <a href="#local-gameplay-kit">Open the table kit</a>
+                        <output aria-live="polite"></output>
+                    </footer>
+                </section>
                 <nav class="rpg-quick-actions" aria-label="RPG Wednesday primary actions" data-spw-feature="rpg-session-actions">
                     <a class="rpg-quick-action" href="/play/rpg-wednesday/character/#character-development" data-spw-concept="character-lab" data-spw-domain="play" data-spw-grounding="player-artifact" data-spw-attention="try" data-spw-behavior="open">
                         <span class="frame-card-sigil">@make_a_character</span>

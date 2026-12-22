@@ -1,0 +1,69 @@
+/* Pie keeps the canvas clear. The ground follows the board, the texture sits at its edges. */
+.pie-grounds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  font: 600 .84rem/1.2 Georgia, serif;
+}
+.pie-grounds :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  border: 1px solid #95754c;
+  border-radius: .4rem;
+  background: #fff9ea;
+  color: #193e39;
+  padding: .2rem .65rem .2rem .2rem;
+  cursor: pointer;
+}
+.pie-grounds img { width: 3rem; height: 2.3rem; object-fit: cover; border-radius: .2rem; }
+.pie-grounds :is(a, button):is(:hover, :focus-visible) { outline: 2px solid #896337; outline-offset: 2px; }
+.pie-copy-lead .pie-grounds { margin-left: auto; }
+.pie-voyage:is([data-board-ink="lantern"], [data-board-ink="baize"], [data-board-ink="vellum"], [data-board-ink="ember"]) .pie-card-art {
+  background: var(--pie-scene) center / cover;
+}
+.pie-voyage:is([data-board-ink="lantern"], [data-board-ink="baize"], [data-board-ink="vellum"], [data-board-ink="ember"]) .pie-card-art svg { opacity: .1; }
+.pie-voyage .pie-cabinet {
+  background-image: linear-gradient(color-mix(in srgb, var(--hub-panel) 52%, transparent),var(--hub-panel) 58%), var(--pie-trim, none);
+  background-size: auto, 9rem;
+}
+.pie-voyage .pie-flow { border-top: .45rem solid transparent; border-image: var(--pie-trim, none) 10 repeat; }
+@media (max-width: 62rem) {
+  body[data-surface="monument"] .hub-topbar { display: flex; flex-wrap: wrap; gap: .3rem .8rem; }
+  body[data-surface="monument"] .hub-topbar .hub-nav {
+    display: flex; flex-wrap: wrap; position: static; gap: .65rem;
+    padding: 0; background: none; box-shadow: none; border: none;
+  }
+  .hub-topbar .hub-nav a { min-height: 24px; font-size: .8rem; }
+  .pie-copy-lead .pie-grounds { margin: 1rem 0; }
+}
+
+/* Four print briefs, sized so the question and its proof stay together. */
+.pie-briefs { margin: 2rem auto; padding-block: 1.5rem; border-top: 1px solid var(--hub-line); }
+.pie-briefs > p { max-width: 68ch; margin-block: .7rem; }
+.pie-proofs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); margin-block: 1.5rem; }
+.pie-proofs article { display: flex; flex-direction: column; gap: .7rem; padding: 1rem; border: 1px solid var(--hub-line); background: var(--hub-panel); border-radius: .6rem; scroll-margin-top: 6rem; }
+.pie-proofs article:target { outline: 3px solid var(--hub-gold); }
+.pie-proofs article > :is(p, h3) { margin: 0; }
+.pie-proofs article h3 { font: 500 1.8rem/1.05 Georgia, serif; }
+.pie-proof-art { display: grid; grid-template-columns: 4fr 1fr; gap: .2rem; }
+.pie-proof-art img { width: 100%; height: clamp(7rem, 14vw, 11rem); object-fit: cover; }
+.pie-proofs code { margin-top: auto; font-size: .78rem; white-space: normal; overflow-wrap: anywhere; }
+.pie-proofs button { margin-right: 1rem; min-height: 44px; }
+.pie-grounds button[aria-pressed=true], .pie-proofs button[aria-pressed=true] { color: #fff9ea; background: #163e39; }
+body[data-spw-surface="play"] main.hub-main { padding-inline: 0; margin-block: 0; }
+body[data-spw-surface="play"] .pie-stage { padding: 0; background: none; box-shadow: none; border: none; }
+.pie-copy-lead .hub-eyebrow { display: none; }
+@media print {
+  body[data-current-scene='editor']:has(.pie-proofs :target) :is(.hub-topbar, .hub-footer, .editor-workbench, .pie-proofs article:not(:target), .pie-proofs button) { display: none; }
+  .pie-proofs article { break-inside: avoid; }
+}
+
+/* A dark film card always carries light type, independent of the site ink. */
+.pie-screen .pie-card-title { color: var(--pie-film-paper); }
+.pie-cabinet.is-compact-controls .pie-tools > button { min-inline-size: 0; }
+.pie-cabinet.is-compact-controls .pie-tools .tool-icon { color: var(--hub-ink); }
+.pie-cabinet .pie-card { gap: .55rem; padding-block: .9rem; }
+.pie-flow a { color: inherit; }

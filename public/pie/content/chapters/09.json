@@ -1,0 +1,524 @@
+{
+  "chapterNumber": 9,
+  "title": "Eight Honks and a Turnip",
+  "logline": "On the ridge, eight honks lie out as shards of sound — and the pieces assemble into a shape with one hole, exactly egg-sized.",
+  "hub": "Eight shards on the ridge make a shape with one egg-sized hole — and far off, the pond she drinks from, lit from underneath all along.",
+  "epigraph": "An unspent wish is an unsounded note. Everything else in the set was arranged around its silence.",
+  "description": "Chapter 9 of Lore.Land: Eight Honks and a Turnip. Nine honks are nine sampled tropes, and the Fool's set has sounded eight of them. Laid out on the ridge from the shard-rack while jazz-geese pass in nines, the shards assemble into a shape with one hole, egg-sized — the ninth honk that was never sounded.",
+  "mood": "puzzle",
+  "period": "spring",
+  "pillars": [
+    "code-craft",
+    "worldbuilding",
+    "intrigue"
+  ],
+  "topics": [
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif"
+    },
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html"
+    },
+    {
+      "id": "guide",
+      "label": "Boof",
+      "href": "/characters/boof.html"
+    },
+    {
+      "id": "voice",
+      "label": "Voice & register",
+      "href": "/world/civic-magic.html#fool"
+    },
+    {
+      "id": "experience",
+      "label": "Experience path",
+      "href": "/scriptorium/#experience-path"
+    }
+  ],
+  "relatedRoutes": [
+    {
+      "label": "Chamber 08 · Well",
+      "href": "/book/chapter/08/",
+      "kicker": "Prev"
+    },
+    {
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "kicker": "Topic"
+    },
+    {
+      "label": "bone.land · the repair with two marks",
+      "href": "/?/bone.land/*the-repair-with-two-marks",
+      "kicker": "Twinned"
+    },
+    {
+      "label": "Chamber 10 · Bone.land",
+      "href": "/book/chapter/10/",
+      "kicker": "Next"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "motif",
+      "label": "Marks & lanterns",
+      "href": "/topics/#motif",
+      "terms": [
+        "shard",
+        "shards",
+        "honk",
+        "honks",
+        "trope",
+        "tropes",
+        "sample",
+        "sampled",
+        "egg",
+        "shard-rack",
+        "combine"
+      ]
+    },
+    {
+      "id": "wonder",
+      "label": "Boonberry commons",
+      "href": "/world/boonberry-commons.html",
+      "terms": [
+        "ridge",
+        "slate",
+        "chimney",
+        "skyline",
+        "arc",
+        "set",
+        "chamber",
+        "chambers",
+        "jazz-geese",
+        "jazz-goose",
+        "chimney-swifts",
+        "chimney-swift",
+        "signal-skinks",
+        "salt-whale",
+        "dent-lanterns",
+        "whale-roads",
+        "slate-cakes",
+        "flue"
+      ]
+    },
+    {
+      "id": "voice",
+      "label": "Voice & register",
+      "href": "/world/civic-magic.html#fool",
+      "terms": [
+        "puzzle",
+        "Boonhonk",
+        "Fool",
+        "lineage",
+        "hole",
+        "note",
+        "chalk",
+        "ampersand"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "#{roof_ridge}@boof",
+        "air": "Eight shards ring back to eight geese. The ninth honk passes over and finds nothing to answer it."
+      },
+      "data-mood": "puzzle",
+      "data-motif": "ninth-honk",
+      "climate": {
+        "tempo": "night",
+        "tint": "gold",
+        "hook": "ninth-honk"
+      },
+      "scene": {
+        "vantage": "crouched on a high roof-ridge beside a cold stone chimney, paws gripping the slate, watching the Fool lay out glowing shards in a crescent",
+        "light": "deep violet evening; eight curved shards glow gold on the slate, each humming a different old story",
+        "scent": "chimney smoke banked for the night, cold damp slate, warm brass, the hot-iron breath of the egg, oatcake crumbs baked onto warm slate",
+        "edges": [
+          "eight curved shards lie in an open crescent on the slate, one per sampled trope",
+          "each shard hums the shape of the tale it was cut from",
+          "the crescent closes on itself with one gap — a hole exactly the size of a curled cat",
+          "the Fool counts on his fingers and grins at the arithmetic",
+          "a shard-rack of smoked ash beside the crescent, nine felt-lined slots, the ninth egg-shaped and empty",
+          "nine jazz-geese crossing the dusk in a loose wedge, honking in uneven time",
+          "a few finger-long signal-skinks basking on the warm slates"
+        ],
+        "hint": "ridge of blue-black slates at violet dusk, a fool and a dog listening to a broom striking the roof from below, eight curved brass shards ringing in a gold crescent, an empty oval in the felt, a wedge of nine geese overhead"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "High on the roof the Fool opened a long wooden case. Out came what he called a ",
+          "children": [
+            {
+              "type": "custom-puzzle",
+              "content": "lineage in nine pieces"
+            },
+            {
+              "type": "text",
+              "text": ". He laid the pieces in a crescent on the slates. Each little shard hummed an old tale. Boof counted eight."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Fool’s shard-rack was smoked ash with nine felt-lined slots. Eight for the pieces of sound. The ninth, egg-shaped, stood empty. For years he’d kept a turnip there so the rack wouldn’t look sad."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Does a turnip play?” asked Boof."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Once,” said the Fool. “I played it at a wedding.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boof waited."
+        },
+        {
+          "type": "paragraph",
+          "text": "“They were married by the time I got a sound out of it.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "He knocked twice on the rack. Boof tapped twice on the slate."
+        },
+        {
+          "type": "paragraph",
+          "text": "“That’s mine,” he said."
+        },
+        {
+          "type": "paragraph",
+          "text": "She tapped twice, then dragged a claw the whole length of the roof. The roofer below hit the ceiling with a broom."
+        },
+        {
+          "type": "paragraph",
+          "text": "“And there’s the interest.” Every trope you sample must be returned changed, with interest. A honk that only repeats is a debt. A honk that returns is a harvest."
+        },
+        {
+          "type": "paragraph",
+          "text": "The slates still smelled of noon's slate-cakes, {{slate-cake}}. A few signal-skinks, come up from the flats in a roofer's cart, basked there flicking their tails at the chimney stones, which keep another code.",
+          "slots": {
+            "slate-cake": {
+              "clock": "day",
+              "variants": [
+                "oat and soot",
+                "barley and soot",
+                "rye and chimney-smoke",
+                "honey and ash",
+                "caraway and soot"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Then, out of the dusk, the geese: nine in a loose wedge, honking in uneven time. Jazz-geese always fly in nines. As each one honked, a shard on the slate rang back. Eight rang. The ninth honk passed over the crescent, found nothing to answer it, and went on into the dark. Boof knew that bent note from the edge of the grove. One goose had taught the Fool his note, or the other way round; neither would say.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Eight bells in uneven time is weather, not a set, and Boof's ears had gone flat under it. “One shard at a time,” said the Fool, “or it's only hail.” He lifted the lamp's shard, sounded it against his thumbnail, and set it back in its place before he touched the next. It rang the way the woodcutters say the grove does everything: try it again, a little changed."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then the tree's, then the bottle's, each returned before the next came up. By the fourth Boof could smell where every one had come from: cedar, salt, the iron of a windy hill. The well's came last and slowest, four beats a turn, the winch song underneath, and her paws remembered wet coping. Sounded one by one, they made a road she could follow back."
+        }
+      ]
+    },
+    {
+      "type": "custom-puzzle",
+      "room": {
+        "spw": "&(eight_shards)@boof",
+        "air": "Eight pieces of a nine-piece combine are not a smaller combine. They are a heap that hums."
+      },
+      "scene": {
+        "vantage": "inches from the eight humming shards on the chimney slate, each glowing with the tale it was sampled from",
+        "light": "golden light pulses along the jagged brass curves, brighter as each is counted",
+        "scent": "singed metal, cold slate dust, old stories warming",
+        "edges": [
+          "each shard bears the ghost of a trope: a lamp, a tree, a bottle, a court",
+          "the crescent assembles into a nearly closed shape",
+          "one hole remains at its heart, precisely egg-sized",
+          "on the next slate, a chalked line in round braces: eight names joined by ampersands, and a blank after the last"
+        ],
+        "hint": "macro close-up of jagged glowing brass shards arranged in a near-circle on dark roof slates, one egg-sized hole at the center of the assembled shape"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "data-content_id": "puzzle-intro",
+          "text": "The Fool laid out the shards. Three wishes; a trickster in a tree; a genie lately out of business. A vizier, baked bitter. Two claims splitting a floor. Glass streets, a blueberry oath, a tavern game that couldn't price its quietest player. He touched each piece as he named it, letting the little rings overlap. “Eight.” He slid them together. One space remained. Boof looked at the space, then down at her sling."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then he chalked it on the next slate, as makers do, to check a thing before anyone leans on it: (lamp & tree & bottle & crust & receipt & glass & berry & well & ). Round braces: everything inside must arrive together. Eight pieces of a nine-piece combine are not a smaller combine. They are a heap that hums.",
+          "lean": "bone"
+        },
+        {
+          "type": "bracework",
+          "spw": "(lamp & tree & bottle & crust & receipt & glass & berry & well & )",
+          "gloss": "Round braces gather what must arrive together, so eight things with the ninth place left blank are not a smaller combine but a heap that hums.",
+          "maker": "the Fool"
+        }
+      ]
+    },
+    {
+      "type": "custom-fool",
+      "room": {
+        "spw": "~<chimney_rim>@the_fool",
+        "air": "Amber steam through an empty mouthpiece. Not sound. Not yet."
+      },
+      "data-trope": "nine-honks",
+      "data-mask": "shard",
+      "scene": {
+        "vantage": "looking up at the top of the stone chimney where the Fool sits with legs dangling down the flue",
+        "light": "starlight catching the silver threads in his cowl; the assembled shards illuminating his hands from below",
+        "scent": "wood ash, roasted chestnuts, night wind",
+        "edges": [
+          "the Fool holds an empty horn mouthpiece made of dark horn",
+          "he blows through it, producing no sound but a warm puff of amber steam",
+          "below him, the assembled crescent waits around its egg-sized hole"
+        ],
+        "hint": "a jester sitting atop a tall stone chimney at night, blowing into an empty horn mouthpiece that emits a puff of glowing golden mist over a ring of shards with a hole at its heart"
+      },
+      "content": [
+        {
+          "type": "pull",
+          "text": "The ninth honk was never sounded. An unspent wish is an unsounded note — and the set was built around its silence."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the chimney rim he breathed through an empty mouthpiece of dark horn. Steam came out, amber. Not sound. Not yet."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "img": {
+        "src": "/book/images/09.png",
+        "alt": "Eight glowing shards of the Fool's set assembled on a night ridge into one shape with one egg-sized hole; the coal-dark egg waits beside it.",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 720
+      },
+      "figcaption": "Nine honks: eight tropes sampled and returned, and one note still folded warm inside its shell."
+    },
+    {
+      "type": "section",
+      "title": "The Shape with One Hole",
+      "room": {
+        "spw": "^{shard_ring}@boof",
+        "air": "The egg fits without a push, and from up here the whole field shows lit from underneath."
+      },
+      "data-motif": "egg",
+      "data-foreshadow": "ninth-honk",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The egg fitted without a push, and the heap stopped being a heap: eight shards answered together, their separate sounds drawing into one hum. Boof felt it through her nose. Here were the places she had walked, close enough to touch, with a space for what she still carried. The Fool let her look. For once, he had nothing to add, and he chalked nothing into the blank. The slates still held the day's warmth."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the first note the chimney-swifts poured out of the flue in a soot-furred whirl and carried the hum down over the roofs, a little farther than it meant to go. Nothing said on the ridge stays on the ridge; the swifts see to that.",
+          "lean": "boon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Below them, somebody was {{evening-chore}}, humming a note she had not had at supper, while a late cart worked its way toward the gate. Boof could have followed any of those sounds to an ordinary evening. Instead she stayed with the pieces. This one caught the light like the grove; that edge brought back the hard feel of the market stone beneath her paw.",
+          "slots": {
+            "evening-chore": {
+              "clock": "minute",
+              "variants": [
+                "closing shutters, one clap after another down the street",
+                "beating a rug, one thump after another over a rail",
+                "calling hens in, one name after another across a yard",
+                "setting out milk-pails, one clank after another along a step"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Some of the places were in sight. Far off, Bonk City's dent-lanterns were coming on, every dent a lane the light remembered. Farther still the salt flats glowed along their whale-roads; where two had wanted one turn, a single line now bent, and a salt-whale was travelling it, {{whale-pace}}.",
+          "slots": {
+            "whale-pace": {
+              "clock": "hour",
+              "variants": [
+                "slow as weather",
+                "slow as a thaw",
+                "slow as rising dough",
+                "slow as honey off a spoon",
+                "slow as a season turning"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "And at the very edge of sight, back where she had started, a faint teal glow sat low in the dark like a dropped coin: the miller's pond, holding the light the berry rows let slip, as it did every winter under the ice. She had drunk from that pond every morning of her life and never once thought of it as lit. From up here it was plain that the whole field had been lit from underneath all along: ants to roots, roots to berries, berries to the pond, and the pond to a dog's morning drink."
+        },
+        {
+          "type": "paragraph",
+          "text": "They made a shape together, but she remembered the distance between them, the meals and mud and waiting. No one could have handed her that at the beginning."
+        },
+        {
+          "type": "paragraph",
+          "text": "\"A honk is spent breath,\" the Fool said, lifting the egg free and settling it back in her sling. \"A wish is breath still held. Same lineage, opposite ends.\" The ninth honk would sound when the wish was spent — no sooner, and by the Blueberry Oath, not before the want was true."
+        },
+        {
+          "type": "paragraph",
+          "text": "She left the eight shards singing softly on the rooftop beside the shard-rack, its egg-shaped slot empty again; nobody mentioned the turnip. Then she turned down toward the pass, where the great timber spine of Bone.land waited to be asked what a small thing can hold."
+        }
+      ],
+      "climate": {
+        "tempo": "night",
+        "tint": "puzzle",
+        "hook": "shape-one-hole"
+      },
+      "scene": {
+        "vantage": "ridge-low, eight shards assembled around the egg at the heart",
+        "light": "night; gold shard-glow; egg-warm center",
+        "scent": "cold stone, warm iron, old brass",
+        "edges": [
+          "eight honks sounded and returned",
+          "the ninth hole filled and unfilled again",
+          "the set as a table of contents",
+          "the wish as breath still held",
+          "chimney-swifts pouring from the flue in a soot-furred whirl, carrying the hum downhill",
+          "far off, Bonk City's dent-lanterns coming on, and beyond them the glowing whale-roads of the salt flats"
+        ],
+        "hint": "night ridge, eight glowing gold shards locked into a single shape, the coal-dark cracked egg glowing at the heart of the assembly"
+      }
+    },
+    {
+      "type": "custom-boof",
+      "room": {
+        "spw": "=<pass_road>@boof",
+        "air": "The others can sing to the chimneys. This one needs walking."
+      },
+      "data-motif": "ninth-honk",
+      "scene": {
+        "vantage": "standing at the timber threshold of Bone.land's colossal open-truss hall",
+        "light": "vast internal space illuminated by massive shafts of white-gold morning light cutting through towering beams",
+        "scent": "freshly planed white oak, quarry chalk, tallow rope, structural honesty",
+        "edges": [
+          "soaring wooden trusses rise like the ribs of an ancient leviathan",
+          "every joint is pegged with visible wooden trunnels, devoid of paint or veneer",
+          "the egg in the sling hums the withheld ninth note against the massive timber chassis"
+        ],
+        "hint": "a dog standing at the entrance of a monumental cathedral-like timber hall with exposed structural beams and soaring geometric trusses"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Down the ridge, past {{ridge-sights}}, Boof carried the unsounded note against her ribs. The others could stay on the roof and sing to the chimneys. This one needed walking. She had promised to wait until the want was true; now she knew the silence had been waiting with her.",
+          "slots": {
+            "ridge-sights": {
+              "clock": "hour",
+              "variants": [
+                "roofers' ladders lashed for the night",
+                "dovecotes shut for the night",
+                "washing left out on the leads",
+                "chimney-pots capped against the dew",
+                "slate-stacks roped under sacking"
+              ]
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "She did not need the eight shards to know her place in the lineage. She had the ninth, folded in its shell against her ribs, and it was leading straight into the massive timber spine of Bone.land, where nothing is trusted until it has proved it can bear weight."
+        }
+      ]
+    }
+  ],
+  "lore": {
+    "loreItems": [
+      {
+        "description": "Nine honks are nine sampled tropes: the Fool's set has sounded eight — three-wishes, trickster-in-the-tree, genie-in-the-bottle, vizier-at-court, two-receipts, labyrinth-city, sworn-oath, tavern-game."
+      },
+      {
+        "description": "The ninth honk was never sounded. Its shard is the egg: an unspent wish is an unsounded note."
+      },
+      {
+        "description": "Assembled, the set is a shape with one hole, egg-sized — the whole serial arranged around a held breath."
+      },
+      {
+        "description": "Jazz-geese fly in nines and honk in uneven time. Passing over the ridge, eight of their honks each rang a shard; the ninth found nothing to answer it. One goose taught the Fool his note, or the Fool taught the goose — neither will say."
+      },
+      {
+        "description": "Chimney-swifts roost in the ridge flues and carry a sound a little farther than it meant to go: nothing said on the ridge stays on the ridge. They took the assembled hum down into the town before supper was cleared."
+      },
+      {
+        "description": "The Fool keeps his set in a shard-rack of smoked ash — nine felt-lined slots, the ninth egg-shaped since before he knew why; for years it held a turnip so the rack would not look sad."
+      },
+      {
+        "description": "Chalked as a combine, the set is a round brace — everything inside must arrive together — with eight names joined by ampersands and a blank after the last. Eight pieces of a nine-piece combine make only a heap that hums, and no one chalks a name into the blank."
+      },
+      {
+        "description": "One shard at a time: how the Fool says a set is learned. Eight shards rung together in uneven time are only weather; sounded one by one, each returned before the next is touched, they make a road you can follow back — the lamp's shard ringing the way the grove does everything (try it again, a little changed), the well's with the winch song underneath."
+      }
+    ]
+  },
+  "table": {
+    "place": "A high slate roof-ridge above the town at dusk: cold chimney stones, slates still warm from noon and crusted with slate-cake crumbs, signal-skinks basking where the heat lingers. Below, the town is closing up for the night, shutter by shutter; far off, Bonk City's dent-lanterns are coming on, and farther still the salt flats glow along their whale-roads. The Fool's shard-rack of smoked ash lies open on the slates: nine felt-lined slots, the ninth egg-shaped.",
+    "light": "Violet dusk, gold shard-glow on the slate and lamps coming on in the valley below. Full night brings starlight and wind; the town's lamps go out one clap of a shutter at a time, until the shards are the warmest light left on the roof.",
+    "people": [
+      {
+        "name": "the Fool",
+        "want": "someone to learn a set properly, one shard at a time, and return each one changed",
+        "voice": "Offer the crowd a beat, then hold out a palm for the change. The worse the joke, the longer you wait."
+      },
+      {
+        "name": "the roofer",
+        "want": "his ladders lashed before the dew, and the signal-skinks out of his cart; they rode up from the flats with him and will not go home",
+        "voice": "You have to be up at dawn. Answer every flourish overhead with one increasingly musical bang."
+      },
+      {
+        "name": "the shutter-closer",
+        "want": "to know where she got the note she has been humming since supper",
+        "voice": "One clap of a shutter at a time down the street; deeply suspicious of chimney-swifts."
+      }
+    ],
+    "hooks": [
+      "Borrow a beat. The Fool taps it on a cup, the roofer wants to sleep, and the wedding party downstairs has paid for nine notes. Pass the beat around, changing one sound at a time. When the ninth place comes round, who can make a whole room lean in without making a sound?",
+      "Learn a honk. The Fool will teach one player one honk: an old tale sampled, sounded in a new mouth, and returned changed, with interest. The law is short enough for a dog to carry, and a honk that only repeats is a debt the ridge collects — so the player has to find what, in their own story, the old tale gets back.",
+      "The missing turnip. For years the Fool kept a turnip in the rack's ninth slot so it would not look sad. The turnip is gone, and down in the town someone is boasting of a vegetable that hums. Get it back, without asking out loud what the slot was for."
+    ],
+    "encounters": [
+      "Jazz-geese pass over in a loose wedge of nine, honking in uneven time, and everything tuned on the ridge rings back: shards, a belt-buckle, someone's back teeth.",
+      "Signal-skinks flick their tails at the chimney stones, and the stones tick warm in answer. Copy the flick and you get an answer too, in a code nobody alive can read.",
+      "Chimney-swifts pour out of a flue in a soot-furred whirl and carry the last thing anyone said a little farther than it meant to go — down into somebody's supper.",
+      "A roofer's ladder, lashed for the night, works loose in the wind. The slates are warm. The drop is not.",
+      "Below, someone is calling hens in, one name after another across a yard; by the end the party knows nine hens' names and the shape of a family argument.",
+      "Far off, a salt-whale turns along a whale-road, slow as a thaw, and the whole ridge hums faintly with it, like a shard nobody has sounded."
+    ],
+    "finds": [
+      {
+        "wonder": "shard-rack",
+        "use": "Each felt-lined slot keeps a shard's note; lift one out and sound it and you hear the shape of the tale it was cut from. The catch: every shard sampled must be returned changed, with interest, before the next is touched — and the ninth slot is egg-shaped and takes nothing else. It put up with a turnip once, out of kindness."
+      },
+      {
+        "wonder": "chimney-swifts",
+        "use": "Say something into a flue and the swifts will carry it off the ridge, flue to flue, to kitchens by supper. The catch: always a little farther than it meant to go, never exactly where it was sent — and nothing said on the ridge stays on the ridge, including what you meant to keep."
+      },
+      {
+        "wonder": "jazz-geese",
+        "use": "Hum a note at a passing wedge and, if they like it, they will honk it back in uneven time from wherever they are going. The catch: they only ever return a note changed, and none of them will tell you who taught it to whom."
+      }
+    ],
+    "bracework": {
+      "spw": "(goose ^ note)",
+      "does": "A gathering that rises: one note — a warning, a name, a tune — is lifted into a passing wedge of jazz-geese and carried wherever they are going, to land when they do.",
+      "costs": "Round braces mean everything must arrive together, so the note lands only when all nine geese do, and one goose is always late. Until it lands, whoever wrote it cannot hum, whistle or carry a tune."
+    },
+    "question": "Which old tale would each of you sample into a shard — and what would you have to give back, changed, so it isn't a debt?"
+  }
+}

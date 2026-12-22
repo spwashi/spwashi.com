@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1246,
+  "count": 1258,
   "specimens": [
     {
       "id": "h-capsule",
@@ -2526,9 +2526,49 @@
       "line": "soup[system]{base; integrate; serve}"
     },
     {
+      "id": "r-5cc90bba",
+      "source": "routes",
+      "line": "!~[paper]"
+    },
+    {
+      "id": "r-98ceec83",
+      "source": "routes",
+      "line": "!~[resin]"
+    },
+    {
+      "id": "r-1ca88fa4",
+      "source": "routes",
+      "line": "!~[wax]"
+    },
+    {
+      "id": "r-4788e2cf",
+      "source": "routes",
+      "line": "!~[wing]"
+    },
+    {
       "id": "r-7e2e5e80",
       "source": "routes",
       "line": "?orientation{kin}<learn>"
+    },
+    {
+      "id": "r-0b5b778f",
+      "source": "routes",
+      "line": "*~[paper]"
+    },
+    {
+      "id": "r-864ed21e",
+      "source": "routes",
+      "line": "*~[resin]"
+    },
+    {
+      "id": "r-6df4dae5",
+      "source": "routes",
+      "line": "*~[wax]"
+    },
+    {
+      "id": "r-778963b8",
+      "source": "routes",
+      "line": "*~[wing]"
     },
     {
       "id": "r-23127eb0",
@@ -2564,6 +2604,26 @@
       "id": "r-68dd44bb",
       "source": "routes",
       "line": ">rail[dimension]{select{posture}}"
+    },
+    {
+      "id": "r-4a5a48c7",
+      "source": "routes",
+      "line": "~[paper]"
+    },
+    {
+      "id": "r-e3b0df16",
+      "source": "routes",
+      "line": "~[resin]"
+    },
+    {
+      "id": "r-b8515c2d",
+      "source": "routes",
+      "line": "~[wax]"
+    },
+    {
+      "id": "r-32712640",
+      "source": "routes",
+      "line": "~[wing]"
     },
     {
       "id": "r-ad0f6692",

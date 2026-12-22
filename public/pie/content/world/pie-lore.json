@@ -1,0 +1,729 @@
+{
+  "note": "What the pies let slip (home/pie-game.mjs; canon .spw/surfaces/wonder-about-pie.spw#exactly_one_pie). Mr. BoonWAP says one of these while he holds court; Mr. BaneWAP blurts one when he is foiled. A line can be said once it is unlocked by what the visitor has found — chapters read, wonders kept, sightings noticed, tellings heard — or done in the game. Each says one true thing about the land and grounds it in a chapter where it can be read. Rules: the Egg stays a mystery; the figure under the hat is never named; the warm slice is never explained. Unlock kinds: always · chapters (count read) · chapter (that chapter read) · wonders · sightings · tellings · waps · satisfied (clowns satisfied) · shared (slices shared with clerks or subjects) · sweetened (baneberries sweetened) · perfects · foils · reached (the furthest chapter a carry has reached, 1–15) · carried (chapters carried through) · wonback (chapters won back from Mimes Against WAP) · mimes (chapters the mimes have ever taken).",
+  "speakers": {
+    "boon": {
+      "name": "Mr. BoonWAP",
+      "when": "while he holds court"
+    },
+    "bane": {
+      "name": "Mr. BaneWAP",
+      "when": "when he is foiled"
+    }
+  },
+  "lines": [
+    {
+      "id": "boon-arithmetic",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "always"
+      },
+      "line": "A pie is never smaller. People hear a boast. It is only arithmetic, and I am very good at arithmetic.",
+      "ground": {
+        "chapter": 6,
+        "anchor": "the-pie-at-the-table",
+        "label": "never smaller, the pie at the table"
+      }
+    },
+    {
+      "id": "boon-clowns",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "always"
+      },
+      "line": "Clowns understand pie better than bakers do. A baker wants it whole. A clown wants it shared, quickly, and in the eye."
+    },
+    {
+      "id": "boon-glass",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "chapters",
+        "n": 3
+      },
+      "hint": "Read three chapters.",
+      "line": "This city's glass is made of every knock it ever took. I have been bonked into a good deal of it. It holds me beautifully.",
+      "ground": {
+        "chapter": 6,
+        "label": "glass made of old impacts"
+      }
+    },
+    {
+      "id": "boon-ants",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "wonders",
+        "n": 3
+      },
+      "hint": "Keep three wonders in your almanac.",
+      "line": "The ants under the field keep torch-lit streets and do their business with the Genie. Not with me. I am, they tell me, too large to invoice.",
+      "ground": {
+        "chapter": 14,
+        "label": "the torch-ants at their hearths"
+      }
+    },
+    {
+      "id": "boon-cup",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "sightings",
+        "n": 3
+      },
+      "hint": "Notice the figure under the hat three times.",
+      "line": "Someone keeps standing at my second place without sitting down. I have never once seen the hat land. I have poured the cup anyway.",
+      "ground": {
+        "chapter": 14,
+        "anchor": "the-hat-above-the-furrow",
+        "label": "the hat above the furrow"
+      }
+    },
+    {
+      "id": "boon-ways",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "tellings",
+        "n": 10
+      },
+      "hint": "Hear ten tellings.",
+      "line": "Every sentence in this city can be said a few ways. I have heard most of them. I prefer the ones with me in."
+    },
+    {
+      "id": "boon-widely-known",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "waps",
+        "n": 10
+      },
+      "hint": "Give clowns WAP ten times.",
+      "line": "Every pie in a clown's eye is a slice of me. Do not fret on my account. I am never smaller. I am only, now, more widely known."
+    },
+    {
+      "id": "boon-second-place",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 13
+      },
+      "hint": "Carry the pie as far as Chapter Thirteen, the long table.",
+      "line": "The second place is not for whoever sits in it. It is for whoever it was set for. In my experience those are rarely the same guest.",
+      "ground": {
+        "chapter": 15,
+        "label": "a second place, set"
+      }
+    },
+    {
+      "id": "boon-egg",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "chapter",
+        "n": 13
+      },
+      "hint": "Read Chapter Thirteen.",
+      "line": "The egg? I smelled it across the whole plaza once. Warm, unspent, and not for eating. I asked. Politely. Twice.",
+      "ground": {
+        "chapter": 1,
+        "label": "the warm furrow"
+      }
+    },
+    {
+      "id": "boon-lonely",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "foils",
+        "n": 3
+      },
+      "hint": "Foil Mr. BaneWAP three times.",
+      "line": "Mr. BaneWAP was re-sweetened at the bridge, and he still schemes. I think he would be lonely otherwise. So, I am told, would I.",
+      "ground": {
+        "chapter": 12,
+        "label": "kind to him first, at the bridge"
+      }
+    },
+    {
+      "id": "boon-five",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "perfects",
+        "n": 5
+      },
+      "hint": "Throw five perfect slices.",
+      "line": "There are five of us, you know. Everyone counts four and stops."
+    },
+    {
+      "id": "boon-mimes",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "satisfied",
+        "n": 5
+      },
+      "hint": "Satisfy five clowns.",
+      "line": "The mimes are against me, I am told. Silently, and with great feeling. I have never felt so understood."
+    },
+    {
+      "id": "boon-shared",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "shared",
+        "n": 3
+      },
+      "hint": "Share three slices with a feast clerk or a subject on an errand.",
+      "line": "A clerk with a DAMAGE slip only wants to write down that something happened. Give him a slice and he writes SETTLED, which is shorter and leaves more afternoon.",
+      "ground": {
+        "chapter": 15,
+        "anchor": "the-parcel-gate",
+        "label": "the damage signed in his own name"
+      }
+    },
+    {
+      "id": "boon-carried",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "carried",
+        "n": 5
+      },
+      "hint": "Carry the pie through five chapters.",
+      "line": "Five chapters carried, and not one of them smaller. A book is a pie too, you know. I have checked the arithmetic.",
+      "ground": {
+        "chapter": 6,
+        "anchor": "the-pie-at-the-table",
+        "label": "never smaller"
+      }
+    },
+    {
+      "id": "boon-wonback",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "wonback",
+        "n": 1
+      },
+      "hint": "Win a chapter back from Mimes Against WAP.",
+      "line": "You won a chapter back from the mimes. I heard it. Well, I saw it. They were very expressive about it."
+    },
+    {
+      "id": "bane-wind",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "always"
+      },
+      "line": "Foiled! Do you know what it costs to rent a wind? Neither do I. I have never once paid."
+    },
+    {
+      "id": "bane-contract",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "always"
+      },
+      "line": "Every scheme of mine has an off switch. It is in my contract. I wrote my contract. Badly.",
+      "ground": {
+        "chapter": 11,
+        "label": "a clause he never read"
+      }
+    },
+    {
+      "id": "bane-rented",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "chapter",
+        "n": 11
+      },
+      "hint": "Read Chapter Eleven.",
+      "line": "The empire was rented. The throne was rented. The crown was wasps. I have been meaning to speak to someone about the wasps.",
+      "ground": {
+        "chapter": 11,
+        "label": "the crown was wasps"
+      }
+    },
+    {
+      "id": "bane-sweet",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "chapter",
+        "n": 12
+      },
+      "hint": "Read Chapter Twelve.",
+      "line": "Something under my crust went sweet at the bridge. I am still deciding whether to be furious about it.",
+      "ground": {
+        "chapter": 12,
+        "label": "the bridge"
+      }
+    },
+    {
+      "id": "bane-seen",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "wonders",
+        "n": 5
+      },
+      "hint": "Keep five wonders in your almanac.",
+      "line": "You think the egg was the prize. The prize was being seen holding it. Nobody saw. Nobody ever sees a pie properly.",
+      "ground": {
+        "chapter": 11,
+        "label": "the theft"
+      }
+    },
+    {
+      "id": "bane-machine",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 11
+      },
+      "hint": "Carry the pie as far as Chapter Eleven, the rented court.",
+      "line": "Mx. BoneWAP built me a machine that measures a scheme's chances. It says no in a very kind voice.",
+      "ground": {
+        "chapter": 15,
+        "anchor": "three-receipts",
+        "label": "Mx. BoneWAP, listening"
+      }
+    },
+    {
+      "id": "bane-hat",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "sightings",
+        "n": 5
+      },
+      "hint": "Notice the figure under the hat five times.",
+      "line": "The hat is not mine. I tried it on. It would not come down to me.",
+      "ground": {
+        "chapter": 14,
+        "anchor": "the-hat-above-the-furrow",
+        "label": "the hat above the furrow"
+      }
+    },
+    {
+      "id": "bane-foil",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "foils",
+        "n": 5
+      },
+      "hint": "Foil Mr. BaneWAP five times.",
+      "line": "BoonWAP and I need each other, you understand. Without a foil, a pie is only lunch.",
+      "ground": {
+        "chapter": 12,
+        "label": "the bridge"
+      }
+    },
+    {
+      "id": "bane-auction",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "waps",
+        "n": 25
+      },
+      "hint": "Give clowns WAP twenty-five times.",
+      "line": "Clowns. Clowns! Every WAP is a pie I never got to auction."
+    },
+    {
+      "id": "bane-five-ways",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "tellings",
+        "n": 20
+      },
+      "hint": "Hear twenty tellings.",
+      "line": "I tried telling the story my way. There were already five ways, and none of them were mine."
+    },
+    {
+      "id": "bane-mimes",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "foils",
+        "n": 2
+      },
+      "hint": "Foil Mr. BaneWAP twice.",
+      "line": "Mimes Against WAP are not mine. They agree with me in silence, which is the only way anyone has ever agreed with me."
+    },
+    {
+      "id": "bane-baneberries",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "always"
+      },
+      "line": "I am made of baneberries. Bitter is a flavour, not a failing. The mimes understand this. They gather for me, and ask nothing, and say less."
+    },
+    {
+      "id": "bane-sweetened",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "sweetened",
+        "n": 3
+      },
+      "hint": "Sweeten three baneberry clusters with a thrown slice.",
+      "line": "Stop throwing warm pie through my baneberries! They come back sweet at the core, and a sweetened berry refuses to scheme properly.",
+      "ground": {
+        "chapter": 12,
+        "label": "bitter starting tomorrow, unless"
+      }
+    },
+    {
+      "id": "bane-held",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "mimes",
+        "n": 1
+      },
+      "hint": "Let Mimes Against WAP take a chapter.",
+      "line": "The mimes have taken a chapter for me. They will not tell me which. They never tell anyone anything. It is the best service I have ever had.",
+      "ground": {
+        "chapter": 11,
+        "label": "a clause he never read"
+      }
+    },
+    {
+      "id": "boon-a-beat-late",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 2
+      },
+      "hint": "Carry the pie as far as Chapter Two.",
+      "line": "The grove answers a beat late. I have counted. A beat late is still an answer, and an answer is worth waiting a beat for.",
+      "ground": {
+        "chapter": 2,
+        "anchor": "a-beat-late",
+        "label": "a beat late"
+      }
+    },
+    {
+      "id": "bane-two-roads",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 3
+      },
+      "hint": "Carry the pie as far as Chapter Three.",
+      "line": "Two roads claim the same step. I announced that one of them would win. Now both of them will, the bad way, and you will have to walk them both.",
+      "ground": {
+        "chapter": 3,
+        "anchor": "the-seam-in-the-sand",
+        "label": "two roads, one step"
+      }
+    },
+    {
+      "id": "boon-no-key",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 4
+      },
+      "hint": "Carry the pie as far as Chapter Four.",
+      "line": "Keys get filed smaller every year. Mine stays the size it is. Some doors are not for keys, and I have never once tried to slice one.",
+      "ground": {
+        "chapter": 4,
+        "anchor": "no-key-covers-the-egg",
+        "label": "no key covers it"
+      }
+    },
+    {
+      "id": "bane-the-crack",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 5
+      },
+      "hint": "Carry the pie as far as Chapter Five.",
+      "line": "Two slips trying to be one harvest. I said the crack would widen. Saying it is most of the work; the rest is gravity, which is very loyal to me.",
+      "ground": {
+        "chapter": 5,
+        "anchor": "wish-physics-over-the-crack",
+        "label": "over the crack"
+      }
+    },
+    {
+      "id": "boon-an-oath-in-fruit",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 7
+      },
+      "hint": "Carry the pie as far as Chapter Seven.",
+      "line": "An oath kept in fruit is still kept. I have kept one in pie, which is only fruit with ambitions.",
+      "ground": {
+        "chapter": 7,
+        "anchor": "the-shadow-price",
+        "label": "an oath, kept"
+      }
+    },
+    {
+      "id": "bane-the-pond",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 8
+      },
+      "hint": "Carry the pie as far as Chapter Eight.",
+      "line": "Water keeps a face without stealing it. I tried to teach it otherwise. The pond was polite about it, and did not learn.",
+      "ground": {
+        "chapter": 8,
+        "anchor": "the-unpriceable-want",
+        "label": "the pond, polite"
+      }
+    },
+    {
+      "id": "boon-the-ninth-honk",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 9
+      },
+      "hint": "Carry the pie as far as Chapter Nine.",
+      "line": "Nine honks, eight heard. The ninth is missing, and warm. I would not count it missing. I would count it kept somewhere.",
+      "ground": {
+        "chapter": 9,
+        "anchor": "the-shape-with-one-hole",
+        "label": "the ninth honk"
+      }
+    },
+    {
+      "id": "bane-the-hall",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 10
+      },
+      "hint": "Carry the pie as far as Chapter Ten.",
+      "line": "I announced the hall would tell the truth. It did. I had not asked which truth, and the beams had been waiting years to say it.",
+      "ground": {
+        "chapter": 10,
+        "anchor": "what-the-frame-would-bear",
+        "label": "the hall, weighing"
+      }
+    },
+    {
+      "id": "boon-the-blank-line",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 13
+      },
+      "hint": "Carry the pie as far as Chapter Thirteen.",
+      "line": "The last door is shaped like a shell, and stays open. I leave the last line blank as well. It is the only slice anyone ever finishes.",
+      "ground": {
+        "chapter": 13,
+        "anchor": "the-blank-last-line",
+        "label": "the blank last line"
+      }
+    },
+    {
+      "id": "boon-scullery-plates",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 16
+      },
+      "hint": "Carry the pie as far as Chapter Sixteen.",
+      "line": "I had genuinely assumed the plates rinsed themselves on the way behind the curtain. Stoneware, it turns out, is remarkably heavy when wet.",
+      "ground": {
+        "chapter": 16,
+        "anchor": "behind-the-curtain",
+        "label": "behind the curtain"
+      }
+    },
+    {
+      "id": "bane-unasked-trays",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 17
+      },
+      "hint": "Carry the pie as far as Chapter Seventeen.",
+      "line": "Filing the answers before noon was my best idea in years, and an owl ruined it simply by sitting in one empty pigeonhole.",
+      "ground": {
+        "chapter": 17,
+        "anchor": "the-checkered-pavilion",
+        "label": "the checkered pavilion"
+      }
+    },
+    {
+      "id": "boon-flour-hush",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 18
+      },
+      "hint": "Carry the pie as far as Chapter Eighteen.",
+      "line": "A whole tower of brass rang out in sifted wheat, and not a soul missed a word. Silence, properly dusted in flour, carries remarkably well.",
+      "ground": {
+        "chapter": 18,
+        "anchor": "the-clapper-in-white-air",
+        "label": "the clapper in white air"
+      }
+    },
+    {
+      "id": "boon-priced-glass",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 19
+      },
+      "hint": "Carry the pie as far as Chapter Nineteen.",
+      "line": "Put chalk in the corner of a window and the street bends out of shape. Let a snail eat the price and you get the whole alley back for free.",
+      "ground": {
+        "chapter": 19,
+        "anchor": "the-glaziers-alley",
+        "label": "the glaziers' alley"
+      }
+    },
+    {
+      "id": "bane-bitter-pinch",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 20
+      },
+      "hint": "Carry the pie as far as Chapter Twenty.",
+      "line": "A single pinch of baneberry sets a pot of jam cleanly. A whole scheme ruins supper. I do not enjoy admitting that, yet the spoon agrees.",
+      "ground": {
+        "chapter": 20,
+        "anchor": "jam-on-the-coping-stone",
+        "label": "jam on the coping stone"
+      }
+    },
+    {
+      "id": "boon-fourteen-inches",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 21
+      },
+      "hint": "Carry the pie as far as Chapter Twenty-One.",
+      "line": "From fourteen inches off the cobbles, every grand speech looks remarkably like two fidgeting boots and a trail of dropped crumbs.",
+      "ground": {
+        "chapter": 21,
+        "anchor": "under-the-tall-tables",
+        "label": "under the tall tables"
+      }
+    },
+    {
+      "id": "bane-copper-chute",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 22
+      },
+      "hint": "Carry the pie as far as Chapter Twenty-Two.",
+      "line": "I once tried sending a proclamation down the copper chute. It came out in the cellar as an honest list of somebody else's lamp-wicks.",
+      "ground": {
+        "chapter": 22,
+        "anchor": "the-copper-drop",
+        "label": "the copper drop"
+      }
+    },
+    {
+      "id": "boon-unclosed-circle",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 23
+      },
+      "hint": "Carry the pie as far as Chapter Twenty-Three.",
+      "line": "Three widths of twine and one stubborn sliver over. I am a round pie myself, and I have never once consented to being rounded off.",
+      "ground": {
+        "chapter": 23,
+        "anchor": "the-string-around-the-tin",
+        "label": "the string around the tin"
+      }
+    },
+    {
+      "id": "bane-four-shutters",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "reached",
+        "n": 24
+      },
+      "hint": "Carry the pie as far as Chapter Twenty-Four.",
+      "line": "Give four judges four narrow windows and they will invent four splendid emergencies before lunch. Open two shutters and the whole disaster turns into a broom.",
+      "ground": {
+        "chapter": 24,
+        "anchor": "four-cleanly-opposite-laws",
+        "label": "four cleanly opposite laws"
+      }
+    },
+    {
+      "id": "boon-warm-vault",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 25
+      },
+      "hint": "Carry the pie as far as Chapter Twenty-Five.",
+      "line": "Forty hungry clowns waiting politely outside a steaming bakehouse arch is the finest piece of civic manners Bonk City has ever pulled off.",
+      "ground": {
+        "chapter": 25,
+        "anchor": "waiting-outside-the-arch",
+        "label": "waiting outside the arch"
+      }
+    },
+    {
+      "id": "boon-uneven-slice",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "reached",
+        "n": 26
+      },
+      "hint": "Carry the pie as far as Chapter Twenty-Six.",
+      "line": "Exactly one uneven slice met the cobbles, the torch-ants warmed it, and the ring turned cleanly onward. Never smaller — only finally shared whole.",
+      "ground": {
+        "chapter": 26,
+        "anchor": "exactly-one-spill",
+        "label": "exactly one spill"
+      }
+    },
+    {
+      "id": "boon-boneberry-reward",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "chapter",
+        "n": 20
+      },
+      "hint": "Read Chapter Twenty.",
+      "line": "I offered the dog my finest warm boonberry glaze and she stepped politely round it for a smoked boneberry smelling of oak ribs. No pay, mind you — only honest thanks.",
+      "ground": {
+        "chapter": 20,
+        "label": "a smoked boneberry over sweet glaze"
+      }
+    },
+    {
+      "id": "bane-moon-portal",
+      "speaker": "bane",
+      "unlock": {
+        "kind": "chapter",
+        "n": 20
+      },
+      "hint": "Read Chapter Twenty.",
+      "line": "Half the tavern swears there is a portal to Boon.land tucked on the winter moon. Every engineer who aimed for it landed where the beams hold load instead — and slept much better for it.",
+      "ground": {
+        "chapter": 20,
+        "label": "perigee tide and the moon portal myth"
+      }
+    },
+    {
+      "id": "boon-fool-chute",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "chapter",
+        "n": 22
+      },
+      "hint": "Read Chapter Twenty-Two.",
+      "line": "The Boonberry Fool says serious business is only clown lore with a stiff collar. Trust a copper pipe and your pie arrives as a memo; carry the tin up three flights and the whole hallway swings.",
+      "ground": {
+        "chapter": 22,
+        "label": "the Boonberry Fool at the unmarked hatch"
+      }
+    },
+    {
+      "id": "boon-gravy-hallway",
+      "speaker": "boon",
+      "unlock": {
+        "kind": "waps",
+        "n": 22
+      },
+      "hint": "Give clowns WAP twenty-two times.",
+      "line": "At the late tables they say old Gravy Davis spilled infinitely many pies and never once mopped the warmth dry — which left just enough unclosed room for the hallway players to invent jazz.",
+      "ground": {
+        "chapter": 23,
+        "label": "the unclosed sliver and the hallway horns"
+      }
+    }
+  ]
+}

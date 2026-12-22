@@ -45,6 +45,22 @@
     url('../../images/assets/motifs/texture-cream-ochre-wash-display.avif') type('image/avif'),
     url('../../images/assets/motifs/texture-cream-ochre-wash-display.webp') type('image/webp')
   );
+  --spw-texture-resin: image-set(
+    url('../../images/assets/motifs/texture-pine-resin-display.avif') type('image/avif'),
+    url('../../images/assets/motifs/texture-pine-resin-display.webp') type('image/webp')
+  );
+  --spw-texture-cicada: image-set(
+    url('../../images/assets/motifs/texture-cicada-wing-display.avif') type('image/avif'),
+    url('../../images/assets/motifs/texture-cicada-wing-display.webp') type('image/webp')
+  );
+  --spw-texture-mycelium: image-set(
+    url('../../images/assets/motifs/texture-mycelium-paper-display.avif') type('image/avif'),
+    url('../../images/assets/motifs/texture-mycelium-paper-display.webp') type('image/webp')
+  );
+  --spw-texture-honeycomb: image-set(
+    url('../../images/assets/motifs/texture-honeycomb-wax-display.avif') type('image/avif'),
+    url('../../images/assets/motifs/texture-honeycomb-wax-display.webp') type('image/webp')
+  );
 
   --spw-texture-slice-image: var(--spw-texture-paper);
   --spw-texture-slice-opacity: 0.075;
@@ -82,6 +98,50 @@
 }
 :is([data-spw-texture-slice='wash'], [data-spw-slice-family='wash']) {
   --spw-texture-slice-image: var(--spw-texture-wash);
+}
+
+/* Living materials. Authored by name only; auto keeps to the first four. */
+:is([data-spw-texture-slice='resin'], [data-spw-slice-family='resin']) {
+  --spw-texture-slice-image: var(--spw-texture-resin);
+}
+:is([data-spw-texture-slice='cicada'], [data-spw-slice-family='cicada']) {
+  --spw-texture-slice-image: var(--spw-texture-cicada);
+}
+:is([data-spw-texture-slice='mycelium'], [data-spw-slice-family='mycelium']) {
+  --spw-texture-slice-image: var(--spw-texture-mycelium);
+}
+:is([data-spw-texture-slice='honeycomb'], [data-spw-slice-family='honeycomb']) {
+  --spw-texture-slice-image: var(--spw-texture-honeycomb);
+}
+:is(
+  [data-spw-texture-slice='resin'],
+  [data-spw-texture-slice='cicada'],
+  [data-spw-texture-slice='mycelium'],
+  [data-spw-texture-slice='honeycomb']
+) {
+  --spw-texture-slice-opacity: 0.24;
+  --spw-slice-mask: linear-gradient(110deg, #000, #0002 30% 68%, #000);
+}
+
+/* The card edge carries the grain. Leave a quiet field behind the words. */
+.spw-panel[data-spw-texture-slice] {
+  --spw-slice-lift-invite: 0;
+  --spw-slice-lift-charge: 0;
+}
+
+html[data-spw-high-contrast='on'] .spw-panel[data-spw-texture-slice] {
+  --spw-texture-slice-opacity: 0;
+}
+
+/* The overlay is prepended, so a panel's real first child stops being first
+   and picks up a stack margin. Give it back, or every sliced card grows. */
+.spw-panel[data-spw-texture-slice] > .spw-texture-slice + * {
+  margin-block-start: 0;
+}
+
+/* Panels cap their children at a reading measure. The ground is not prose. */
+.spw-panel[data-spw-texture-slice] > .spw-texture-slice {
+  max-inline-size: none;
 }
 
 /* Seed last nibble as a no-JS crop so stills vary before idle JS. */
@@ -157,22 +217,22 @@
   opacity: calc(var(--spw-texture-slice-opacity) + (var(--spw-slice-lift) * 0.018));
   mix-blend-mode: normal;
   filter: saturate(calc(1 + (var(--spw-slice-lift) * 0.06)));
-  -webkit-mask-image: linear-gradient(
+  -webkit-mask-image: var(--spw-slice-mask, linear-gradient(
     166deg,
     transparent 0 10%,
     #000 19% 26%,
     transparent 35% 63%,
     #000 72% 79%,
     transparent 88%
-  );
-  mask-image: linear-gradient(
+  ));
+  mask-image: var(--spw-slice-mask, linear-gradient(
     166deg,
     transparent 0 10%,
     #000 19% 26%,
     transparent 35% 63%,
     #000 72% 79%,
     transparent 88%
-  );
+  ));
   transition: opacity var(--spw-slice-motion);
 }
 
