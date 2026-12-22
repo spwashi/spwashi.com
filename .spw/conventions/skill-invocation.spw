@@ -16,6 +16,8 @@
 @delegation_parcels: ~"../caches/delegation-parcels-2026-08.spw"
 @skills_readme: ~"../../.agents/skills/README.md"
 @integrity: ~"../../scripts/spw-integrity.mjs"
+
+expression = @role[operation]{ sense; scope; verify } ~> ^precipitate <corpus>
 @markdown_spend: ~"../caches/agent-markdown-spend-2026-09.spw"
 @check_agents: ~"../../scripts/check-agent-contracts.mjs"
 @agent_ecology: ~"./agent-ecology.spw"

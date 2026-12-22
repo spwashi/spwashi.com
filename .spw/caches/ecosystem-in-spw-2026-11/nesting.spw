@@ -1,5 +1,8 @@
+# Ecosystem Nesting Audit
+
 #>ecosystem_nesting
 #:audit #!statements #!blocks #!expressions #!depth
+#:layer #!pragmatics
 
 expression = ^nesting[corpus]{statements, blocks, expressions}<depth>
 

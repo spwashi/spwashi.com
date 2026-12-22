@@ -17,6 +17,8 @@
 @spatial_grammar: ~"../philosophy/spatial-grammar.spw"
 @site: ~"../site.spw"
 
+expression = page[identity]{ region(feature){ component & slot } } ~> ^field{ attention, resonance } <runtime>
+
 thesis: .{
  claims = #[
   `A page is a nested field of attentional possibility, not a flat sequence of content blocks.`,

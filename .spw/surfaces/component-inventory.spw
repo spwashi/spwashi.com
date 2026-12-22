@@ -6,14 +6,17 @@
 #:fixity #!stable
 #:archetype #!scientifically_social
 
+expression = .component[contract]{ { header, meta, body, figure, actions, footer } & @container } <reusable>
+
 ^"thesis"{
-  claim: "Components on spwashi.com are not arbitrary HTML/CSS boxes—they are stable, scientifically-social interaction patterns between operator forces, thermodynamic phase fields, and attentional real estate."
+  claim: "Components on spwashi.com are stable interaction patterns linking operator forces, phase fields, and attentional real estate."
   grounding: "Every component adheres to a strict slot contract (header → meta → body → figure → actions → footer), container-relative spatial awareness, and progressive-enhancement JavaScript kinematics."
 }
 
 ^"component_species"{
   site_frame: {
-    selector: ".site-frame, section.site-frame"
+    selector: ".spw-frame, section.spw-frame"
+    note: "Public noun is .spw-frame; legacy .site-frame is retired on public HTML."
     role: "Primary structural vessel and regional hero container"
     slots: ["header", "meta", "body", "figure", "actions", "footer"]
     container: "container: spw-frame / inline-size"
@@ -44,7 +47,8 @@
   }
 
   operator_chip: {
-    selector: ".operator-chip, a.operator-chip, button.operator-chip"
+    selector: ".spw-chip, a.spw-chip[data-spw-operator], button.spw-chip[data-spw-operator]"
+    note: "Public noun is .spw-chip; legacy .operator-chip is retired on public HTML."
     role: "Atomic semantic handle, navigation vector, and operator operand"
     grammar: "Sigil prefix (#>, ?, ^, ~, @, !, <, >) + label"
     resonance: "Attentional echo glow via :has() and --spw-resonance"
@@ -95,7 +99,7 @@
 }
 
 ^"component_relationships"{
-  hierarchy: "shell (layout.css) → site_frame (foundation.css) → frame_grid (surfaces.css) → frame_card (cards.css) → operator_chip (sigils-and-chips.css)"
+  hierarchy: "shell (layout.css) → spw-frame (foundation.css) → frame_grid (surfaces.css) → frame_card (cards.css) → spw-chip (sigils-and-chips.css)"
   inductance: "Focusing an operator-chip induces resonance across all sibling chips sharing the same sigil or operator role."
   ingestion: "Activating or pinning an item sends an event across the kernel bus to the cauldron vessel."
   synchronization: "DOM data attributes (data-spw-phase, data-spw-tangibility) synchronize bi-directionally with CSS properties (--spw-tangibility) and Spw AST projections."

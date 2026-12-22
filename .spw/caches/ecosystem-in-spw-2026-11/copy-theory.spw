@@ -1,5 +1,8 @@
+# Ecosystem Copy Theory
+
 #>ecosystem_copy_theory
 #:audit #!copy #!voice #!theory #!owners
+#:layer #!pragmatics
 
 expression = ^copy[theory]{principles, voices, owners}<reader>
 

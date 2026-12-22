@@ -1,6 +1,9 @@
+# Ecosystem in Spw (2026-11)
+
 #>ecosystem_in_spw_2026_11
 #:audit #!copy #!references #!nesting #!architecture
 #:index #!cache
+#:layer #!pragmatics
 
 expression = ^ecosystem[reasons]{copy, references, nesting}<apparent>
 

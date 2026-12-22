@@ -1,5 +1,8 @@
+# Ecosystem Architecture in Spw
+
 #>ecosystem_architecture
 #:architecture #!hosts #!carries #!perspectives #!reasons
+#:layer #!pragmatics
 
 expression = ^ecosystem[set]{ground, substrate, hosts, edges, perspectives}<one_language>
 

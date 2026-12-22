@@ -17,6 +17,8 @@
 @cognitive_surface: ~"../philosophy/cognitive-surface.spw"
 @spatial_grammar: ~"../philosophy/spatial-grammar.spw"
 
+expression = ~approach(distance){ ground; threshold; arrival } ~> @reader <felt>
+
 thesis: .{
  claim = `A page should develop as the visitor moves through it. The far should become near; the near should reward arrival; the ambient should hold the journey. Visual hierarchy is not a static arrangement — it is the topography of an approach.`
  metaphor = `Walking through a prairie: distant features resolve gradually; grasses, breeze, and shadow are substrate, not focus; reaching a specific rise or tree is a felt arrival; the light itself carries time.`

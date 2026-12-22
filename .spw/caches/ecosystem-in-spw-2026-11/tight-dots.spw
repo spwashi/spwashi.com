@@ -1,5 +1,8 @@
+# Tight Dots Report
+
 #>tight_dots_report
 #:audit #!joins #!handles #!report
+#:layer #!pragmatics
 
 expression = ?joins[tight_dots]{company, order, path, name}<ruling>
 

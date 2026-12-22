@@ -19,6 +19,8 @@
 operation = "prime"
 fixity = "experimental"
 
+expression = @charge & %facet & operator{ ground, transfer, release, project, situate } ~> *motif <register>
+
 ^"thesis"{
   claim: "A literary motif names how operational physics *reads*, not which panel to show. Cookbook, magazine, research, prompt, and lore are projections of discharge kinds. They compose with charged `@` and facet bias."
   refuse: "Do not make lore a mode that hides research. Do not blend kitchen practice into the parser. Do not teach `@website` as a public alias."

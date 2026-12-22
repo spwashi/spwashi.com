@@ -32,6 +32,8 @@
 operation = "align"
 fixity = "tending"
 
+expression = .sheet[owner]{ combinators & tokens } ~> @layer(cascade) ~ $delivery(schedule) <legible>
+
 ^"thesis"{
   claim: "A stylesheet earns its place by being legible alone. Opened cold, it should answer three questions without reference to any other file: what surface am I dressing, what state do I sense, and how would you prove I am doing it. The tree already believes this — 151 of 155 authored sheets open with a banner (184 of 188 on 2026-10-25) that answers at least the first — so this convention defends an existing practice rather than importing one."
   refuse: "Do not let a stylesheet become a fragment that only makes sense once bundled. If a rule cannot be explained without naming three other files, the cluster is in the wrong document."

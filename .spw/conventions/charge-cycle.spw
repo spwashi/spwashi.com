@@ -16,6 +16,8 @@
 @haptics_runtime: ~"../../public/js/interface/haptics.js"
 @charge_field_runtime: ~"../../public/js/runtime/physics/charge-field.js"
 @brace_gestures_runtime: ~"../../public/js/runtime/interaction/brace-gestures.js"
+
+expression = { charge; hold; transfer; discharge } ~> $residue(return) <revisible>
 @brace_pivots_runtime: ~"../../public/js/runtime/interaction/brace-pivots.js"
 @charge_bridge: ~"../_workbench/docs/theory/spw/charge-valence-brace-bridge.spw"
 @ecosystem_audit: ~"../audits/ecosystem-planes-pivots-ontologies-2026-11.spw"

@@ -1,5 +1,8 @@
+# Ecosystem Reference Kinds
+
 #>ecosystem_references
 #:audit #!references #!graph #!registries #!handles
+#:layer #!pragmatics
 
 expression = ~references[kinds]{path, handle, place, registry, handoff}<owner>
 
