@@ -15,6 +15,7 @@
 @movie: ~"./movie-2027.spw"
 @pnc: ~"./post-nut-clarity/series.spw"
 @pnc_e01: ~"./post-nut-clarity/e01-no-thank-you.spw"
+@pnc_city_dragon: ~"./post-nut-clarity/city-dragon.spw"
 @pnc_ground: ~"../caches/post-nut-clarity-2026-09.spw"
 @lore_land: ~"./lore-land/series.spw"
 @lore_land_index: ~"./lore-land/index.spw"
@@ -41,6 +42,7 @@ dispatch: .{
   movie_2027 = @movie
   post_nut_clarity = @pnc
   post_nut_clarity_e01 = @pnc_e01
+  post_nut_clarity_city_dragon = @pnc_city_dragon
   lore_land = @lore_land
   lore_land_index = @lore_land_index
 }

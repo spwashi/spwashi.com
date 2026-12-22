@@ -13,6 +13,7 @@
 @ground: ~"../../caches/post-nut-clarity-2026-09.spw"
 @movie: ~"../movie-2027.spw"
 @e01: ~"./e01-no-thank-you.spw"
+@city_dragon: ~"./city-dragon.spw"
 @template: ~"../_template/series.spw"
 @lore_land: ~"../lore-land/series.spw"
 
@@ -33,7 +34,8 @@ namespace = `pnc`
     `thirteen-year inventory against a season a project can hold`
   ][reg=set]
   episodes = #[
-    `e01-no-thank-you`
+    `e01-no-thank-you`,
+    `city-dragon`
   ][reg=set]
   status = `held`
   refuse = `No public PNC route. Do not collapse another project into this title. Do not write thirteen years of unused episodes.`

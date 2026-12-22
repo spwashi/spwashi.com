@@ -1,0 +1,129 @@
+# pnc / city-dragon — Addendum 3: Post-Nut Clarity, the city, and its dragon
+#
+# Held production architecture for the show inside the 2027 producer movie.
+# Builds on series.spw and e01-no-thank-you.spw. Not a public route.
+# Starlock and Post-Nut Clarity stay separate worlds.
+
+#>pnc_city_dragon
+#:episode #!pnc #!dragon #!city #!science #!comedy
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@series: ~"./series.spw"
+@e01: ~"./e01-no-thank-you.spw"
+@movie: ~"../movie-2027.spw"
+@ground: ~"../../caches/post-nut-clarity-2026-09.spw"
+
+operation = "prime"
+fixity = "experimental"
+namespace = "pnc"
+status = "held"
+
+expression = city[refuse_to_understand]{ noise_under_street ~> dragon } ~ writer[refuse_to_recognize]{ life ~> tv_show } <budgeted_avoidance>
+
+^"joining_law"{
+  axiom = question ~> !swap[production]{ tv_show ~ municipal_dragon }
+  rule = { science[correct_units] & paperwork[valid] } ~> conclusion[wrong_for_human_reason]
+  clarity = (made_up & real) + %residual(0.03)[unexplained]
+  pause_parity = "we've always had a dragon" ~ "we've always been happy"
+}[reg=facet]
+
+^"four_floors"{
+  # A scene works when a line on one floor holds true on another.
+  writers_room = .{ who = producer_writer ; blind_spot = plot_is_their_life }[reg=facet]
+  party        = .{ who = { juniper, bram, rat } ; blind_spot = decision_predates_rat }[reg=facet]
+  city         = .{ who = { agencies, crews, dragon_lobby } ; blind_spot = dragon_is_line_item }[reg=facet]
+  under_street = .{ who = { pipes, heat, roots, breathing } ; blind_spot = nobody_asked_her }[reg=facet]
+
+  three_tellings = { rat; stayed; left } & pass_through(city_worker, same_form) ~> third_telling[legible]
+}[reg=facet]
+
+^"municipal_genesis"{
+  # Mysteries do not get funded; dragons do.
+  ladder = { anomaly(warm_sidewalk_jan); placeholder(clerk_writes_dragon); line_item(funded_hearing); mascot(schoolchildren_name); constituency(jobs, holidays, grandmothers) }
+}[reg=facet]
+
+^"physics_estimates"{
+  # Allow one impossible fact (dragons exist); pay full price in physics.
+  # Guardrail: creator/draft estimates — check primary science before airing.
+  axiom = dragons_exist ~> full_price(physics)
+
+  %bus_dragon_heat {
+    kind = "hybrid"
+    source = "Addendum 3 estimate (verify before air)"
+    value = 9
+    unit = "kW (mammal scaling; ~115 dragons per 1 MW boiler)"
+  }
+  %daily_pecan_ration {
+    kind = "hybrid"
+    source = "Addendum 3 estimate (verify before air)"
+    value = 26
+    unit = "kg_pecans_per_day (vs 16 g squirrel; nut_economy)"
+  }
+  %methane_flame_window {
+    kind = "hybrid"
+    source = "Addendum 3 estimate (verify before air)"
+    value = 15
+    unit = "seconds_per_day (10-15s cow_output; contract_day_off)"
+  }
+
+  eggshell_cycle = { eggshell; heat ~> quicklime; add(water, sand) ~> mortar; absorb(co2) ~> stone }
+  upstate_route = { rosendale_cement, upstate_water, juniper } ~> new_york_city
+}[reg=facet]
+
+^"squirrel_science_plot"{
+  white_oak = sprout[immediate] ~> eat_now
+  red_oak   = keep[dormant] ~> bury_later
+  tip_bite  = bram[careful_love]{ bite_growing_tip ~> stops_sprouting } ~> ?learn(pamphlet)
+  forgotten = forgotten_nuts ~> forest
+  permit    = (instinct & nut) ~ square_of_dirt[agency_permit]
+}[reg=facet]
+
+^"org_chart_comedy"{
+  departments = .{
+    unscheduled_warmth = .{ staff = 11 ; dragon = none }[reg=facet]
+    water              = .{ dragon = present ; mentioned = false }[reg=facet]
+  }[reg=facet]
+  traditions = (fire & hoard) ~ (rain & river & fortune) ~> forty_year_turf_fight(heat, water)
+  respect_rule = org_chart[joke] & !refuse[mock_belief]
+  institutions = .{
+    species_form  = checkbox{ squirrel, rat, other } & permanent_ink
+    headmaster_lid = teaches(municipal_mythology) & final_exam(zoning_appeal)
+    rho_alpha_tau = haze(read_charter_aloud) ~> lawyers
+    upper_crust   = wants(historic_dragon) & prefers(not_warm)
+    public_hearing = engineer[disproves_dragon] & dragon[public_comment]{ followup_question }
+  }[reg=facet]
+}[reg=facet]
+
+^"season_six_moves"{
+  arc = {
+    m1_warm_sidewalk(juniper_buries_nut ~> gone_by_morning);
+    m2_costume_contest(rat_wins);
+    m3_hearing(city_votes & bram_testifies_loyalty);
+    m4_arithmetic(numbers_almost_close);
+    m5_visit(go_down_ask & complaints_since_1911_noise);
+    m6_no_thank_you(dragon_declines_parade & writer_cuts_scene_for_time)
+  }
+}[reg=facet]
+
+^"guardrails"{
+  !separate    = !refuse[merge]{ starlock, pnc }  # shared dragon theory only; neither town knows the other
+  !owner_raven = clementine_orange ~> raven_answers
+  !no_news     = !refuse[real_couples_in_script]
+  !verify_sci  = { heat, food, flame, rosendale, squirrel_oak } ~> ?check_primary_sources[before_air]
+  !no_public   = status[held] ~> !refuse[public_route]
+}[reg=facet]
+
+#>wonder_pnc_city_dragon_real
+?["Inside Post-Nut Clarity, is the city dragon physically real (met at move five after filing noise complaints since 1911), or strictly a municipal projection?"]{
+  #:depth #!experiential ~#lens(choice)
+  ~#with: @series @e01 @movie
+  ~#hypothesis: "Yes — she is real, has been filing noise complaints since 1911, and nobody in government met her until move five; declining the parade while the writer cuts the scene locks all four floors together."
+  ~#tension: "Making her real grounds the physics estimates and the 1911 complaint gag; keeping her purely projected sharpens pure satire at the cost of under-street payoff."
+  ~#expect: "Testing move five against e01's three tellings shows whether an actual dragon under the street strengthens or dilutes the writer's missed recognition."
+  ~#probe(read)
+  !probe{ "Read e01-no-thank-you.spw#turn beside city-dragon.spw#season_six_moves and verify that Starlock and PNC remain completely separate worlds." }
+  ~#unblocks: "season-arc alignment between e01 and moves 2-6 of held pnc drafts"
+  $%[pnc.dragon_real_met_m5, pnc.dragon_pure_projection]
+}
