@@ -1,0 +1,183 @@
+# Multi-Agent Direction and Synchronization Strategy (2026-12-21) — prime
+#
+# Asked: create a cache for direction and synchronization across agents that
+# honors their respective strengths and enhances execution strategies around
+# spwashi.com. Builds directly on AGENTS.md, agent-ecology.spw, and
+# skill-invocation.spw — no fifth model adapter, no new daemon, no new
+# data-spw-* family.
+
+#>multi_agent_sync_strategy_2026_12
+#:prime #!agents #!sync #!strategy #!delegation #!governance
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = @roster[sense & align]{ @claude; @gpt; @grok; @gemini } ~> ^sync{ disjoint_slice; probe; precipitate } <coherence>
+
+summary = #[
+  `Multiple agents and model tiers already share this working tree concurrently (25 active uncommitted sibling entries observed 2026-12-21), so coordination succeeds through small executable contracts and disjoint slices rather than prose rules or chat memory.`,
+  `Combining cross-lab focus adapters (CLAUDE.md, GROK.md, GPT.md, GEMINI.md) with Antigravity's verified Gemini tiers (Helium, Hydrogen, Neon, Carbon, Orchestrator) lets each sitting match blast radius and cognitive posture to real queued patches (P0-P5, S1-S4, ws-008 copy batches, and career/academic case studies).`,
+  `A compact Spw handoff envelope, dated/sourced evidence rule, and manifest:staged isolation turn .spw/caches/ and scripts/wonder.mjs into an asynchronous bulletin board any model can enter, verify, and leave cleaner than it found.`,
+][reg=set]
+
+operation = "prime"
+fixity = "experimental"
+
+^"verified_baseline"{
+  measured = `2026-12-21`
+  sensors = #[
+    `npm run ecology:language: 551 HTML files, 1,245 expression hosts, 567 authored .spw (+273 .spw/gen), 0 unknown operators (after excluding .tmp/.claude and aligning constants.mjs:26 state -> ground)`,
+    `npm run audit:operator-controls: 278 routes, 5,268 controls read, 0 disagreements, 0 missing, 0 unknown`,
+    `npm run audit:spw-tree -- --check: 567 files, 0 hard, 25 warn (.spw/caches: 0 hard, 0 warn)`,
+    `npm run spw:integrity: 549 surfaces, 8,506/8,506 refs resolved, 1,121/1,121 expressions parse`,
+  ][reg=set]
+  open_lead_spotted = `scripts/lib/template/constants.mjs:29 carries { href: '/services/', token: '@services', operator: 'action' } — verify in a separate patch whether @services should align with 'perspective' or intentionally remain 'action'. (Not changed in the state -> ground fix.)`
+  concurrent_tree_reality = `25 uncommitted entries belonged to sibling sessions on 2026-12-21 (incl. index.html, about/index.html, services/index.html, workers/spw-quest/*, crossing.css/js). Coordination rules must survive live overlap.`
+}[reg=facet]
+
+^"strength_matrix"{
+  ~#note: `Relative focus hypotheses over the shared AGENTS.md gate, never exclusive discipline locks (per @skill_invocation#focuses).`
+
+  cross_lab_adapters = .{
+    claude = .{ file = @claude ; lens = `semantic and interaction coherence` ; best_for = `checking whether copy, markup, hierarchy, and behavior agree; keeping expressive voice; sustained cross-file review` ; watch_for = `run spw:integrity (~80s) only when .spw citations move` }[reg=facet]
+    grok = .{ file = @grok ; lens = `conceptual economy` ; best_for = `anti-bloat wedge framing, spotting repeated abstractions, staging single-slot #staged -> #reply diffs` ; watch_for = `keep expressive value when pruning; pair with hard checks` }[reg=facet]
+    gpt = .{ file = @gpt ; lens = `systems integration and empirical verification` ; best_for = `tracing HTML -> CSS -> JS -> Spw -> runtime state, verifying pocket chrome via ink stills, driving multi-step fixes to green` ; watch_for = `green CLI checks never substitute for visual:checks on layout/chrome` }[reg=facet]
+    gemini = .{ file = @gemini ; lens = `multimodal synthesis and instrument discovery` ; best_for = `comparing screenshots against markup/CSS, traversing large .spw graphs, live parser/sensor probes, end-to-end execution` ; watch_for = `date and source every count from a live command; mark constructs absent from conventions as proposed` }[reg=facet]
+  }[reg=facet]
+
+  antigravity_gemini_tiers = .{
+    source = `verified against antigravity.google/docs/models.md (2026-12-21); synced with @metacognition`
+    helium = `Lightweight parallel fan-out: route heading triage, anchor checks, read-only scans, draft batch lists for a heavier model.`
+    hydrogen = `Fast single-operation edits: P0 link fix, sensor exclusions, small unit tests, .spw header hygiene, single-route heading renames.`
+    neon = `Sweet-spot multi-file engineering, CSS/UI craft, diagnostic sweeps, and visual reviews (low/medium/high/xhigh). Pair Neon high with an explicit stop fence (one probe, one slice, or one #reply slot).`
+    carbon = `Heaviest frontier planner (medium/high): cross-repo invariants (spwashi.com x spw.quest x factshift.center x lore.land), workbench pin bumps, Phase 1 cascade-layer review, compiler/AST algebra. End with one !probe{} or diffable handoff.`
+    orchestrator = `Dynamic bidirectional planner + executor (Orchestrator Neon | Carbon): ideal for 1 design decision + 5-15 edits and checks (P4 pilots, heading batches B-E).`
+    argon_external = `External gemini-4-argon (not in Antigravity built-in selector): reserved for rare first-principles theory re-derivation threads in @argon.`
+  }[reg=facet]
+}[reg=facet]
+
+^"sync_protocol"{
+  ~#expression: { sense; claim; isolate; verify; precipitate } ~> @next_agent <reproducible>
+
+  steps = #[
+    `1. Sense first: run the matching instrument (ecology:language, audit:copy:accessor, audit:module-selectors, wonder, visual:checks -- --ids=<still>) before proposing edits.`,
+    `2. Claim by git status: read git status --short before touching any file. Treat every existing modified/untracked path outside your slice as owned by another session. Never git stash; never git add . or git commit -a.`,
+    `3. Isolate manifests & bundles: whenever HTML routes or scripts/lib/template/* move, build stamps with npm run manifest:staged so sibling unstaged pages stay out of the commit index. Use a separate worktree only when two writers must touch the same file or rebuild public/css/bundles/* concurrently.`,
+    `4. Declare one operation + stop fence: cache | audit | align | prime | contract | archive. Two operations = two commits. Name the exact stop check so high-momentum sessions finish cleanly.`,
+    `5. Evidence discipline: every number names its command and date; every construct absent from .spw/conventions/ says proposed; parse every touched .spw file strictly with spw-workbench-reader.js (complete: true, errors: 0, warnings: 0).`,
+    `6. Precipitate & hand off: close the commit with one #[episode]{ ~[scene]{} ![change]{} *[verify]{} }, flip resolved wonders via ~#answer(YYYY-MM-DD) + >>[YYYY-MM-DD HH:MM] stream line, and emit the handoff envelope below when work passes to another agent.`,
+  ][reg=set]
+}[reg=facet]
+
+^"handoff_envelope"{
+  note = `Paste this compact block into a cache stream or task prompt when handing work between sessions or model tiers. Do not invent a JSON daemon or a parallel todo file.`
+  template = #[
+    `#>handoff_<slug>`,
+    `operation = "align"  # cache | audit | align | prime | contract | archive`,
+    `recommended_fit = "neon[medium] | orchestrator(neon) | claude | gpt | grok"`,
+    `owner_paths = #["exact/path/a", "exact/path/b"][reg=set]`,
+    `excluded_dirty = #["concurrent/paths/from/git-status"][reg=set]`,
+    `evidence_cmd = "npm run -s <sensor>"`,
+    `stop_fence = "one slice + named check passes; stop before adjacent programs"`,
+    `unblocks_wonder = "wonder_<id>"`,
+  ][reg=set]
+}[reg=facet]
+
+^"strategic_routing_board"{
+  ~#note: `Matches open verified slices across @crmp_prime, @spawner_prime, @copy_queue, and @career_academic to the leanest effective agent/model combination.`
+
+  slices = #[
+    .{ id = `P0` ; task = `Fix /curriculum/ -> /topics/software/memory/ (audit:route-links -> 0 missing)` ; best = `Hydrogen (low/med) or Grok` ; check = `npm run audit:route-links` }[reg=facet],
+    .{ id = `constants-services` ; task = `Verify @services operator ('action' vs 'perspective') in scripts/lib/template/constants.mjs:29` ; best = `Hydrogen (med) or Claude` ; check = `npm run audit:operator-controls && npm run manifest:staged` }[reg=facet],
+    .{ id = `P1` ; task = `Extract ROUTE_REGISTRY in public/js/kernel/route-flow.js; drop dead /software/ and /wonder/ entries` ; best = `Orchestrator (Neon) or GPT` ; check = `npm run test:modules && npm run check:runtime` }[reg=facet],
+    .{ id = `P2` ; task = `Unify motif card contract on about/website/index.html + enhancements.css/website.css colors` ; best = `Neon (high) + Claude review` ; check = `npm run check:css && npm run audit:operator-css && npm run visual:checks` }[reg=facet],
+    .{ id = `P3` ; task = `Move unlayered JS <style> out of spw-expression.js and rail-crumb.js into cascade-layer sheets (flagship Staff Frontend case study)` ; best = `Neon (high) or GPT` ; check = `npm run check:css && npm run test:modules` }[reg=facet],
+    .{ id = `P4` ; task = `Pilot scripts-off <spw-expression> + convert one design/components/ section to typed .spw-card/strip` ; best = `Orchestrator (Neon) + Gemini visual check` ; check = `npm run audit:copy:inventory && npm run manifest:staged` }[reg=facet],
+    .{ id = `S2` ; task = `Add motif seed compiler validation to scripts/compile-spw-cms.mjs` ; best = `Neon (med) or GPT` ; check = `node scripts/compile-spw-cms.mjs --check` }[reg=facet],
+    .{ id = `S3` ; task = `Build first read-only sensor for unresolved route.*/surface.* wonder demands` ; best = `GPT or Hydrogen (high)` ; check = `npm run wonder:measures` }[reg=facet],
+    .{ id = `copy-batch-a` ; task = `Rename 5 non-software 'Where this connects' headings to domain nouns` ; best = `Hydrogen (low) + Claude voice spot-check` ; check = `npm run audit:copy:accessor && npm run manifest:staged` }[reg=facet],
+    .{ id = `copy-batches-be` ; task = `Rename remaining 14 'Where this connects' + 13 'Parallel and Competing Theories' headings` ; best = `Helium drafts -> Orchestrator (Neon) applies` ; check = `npm run audit:copy:accessor && npm run manifest:staged` }[reg=facet],
+    .{ id = `copy-about-plans` ; task = `Trim negative parallelism (18 np) on about/plans/index.html (2,402 words)` ; best = `Claude or Grok` ; check = `npm run audit:copy:accessor && npm run manifest:staged` }[reg=facet],
+    .{ id = `cross-repo-invariants` ; task = `Workbench pin review (bcf0da18b840 -> f0fb96953a91) & spwashi.com x spw.quest x factshift.center contracts` ; best = `Carbon (high)` ; check = `npm run spw:doctor && npm run spw:integrity` }[reg=facet],
+    .{ id = `case-study-note` ; task = `Turn one shipped P3 or S2 slice into a reproducible /research/ or /services/systems/ specimen` ; best = `Claude + Carbon/Neon receipt check` ; check = `npm run audit:spw-tree -- --check && npm run manifest:staged` }[reg=facet],
+  ][reg=set]
+}[reg=facet]
+
+^"owner_claim"{
+  claim #sync-disjoint-001 {
+    layer = "pragmatic"
+    hypothesis = `Routing slices by operation, explicit owner_paths, and manifest:staged prevents concurrent sessions from colliding or leaking unstaged pages into search-index stamps.`
+    spec_ref = ~"./multi-agent-sync-strategy-2026-12.spw#sync_protocol"
+    impl_ref = @agent_ecology
+    probe_ref = `git status --short`
+    falsification = `Two concurrent commits touch the same unstaged sibling file, or a commit lands with a stale site-search-index.stamp.json.`
+    status = "active"
+  }
+  claim #sync-evidence-001 {
+    layer = "pragmatic"
+    hypothesis = `Pairing live command-sourced counts and explicit stop fences with model-tier routing cuts wasted sweeping and stale cross-cache claims across sessions.`
+    spec_ref = ~"./multi-agent-sync-strategy-2026-12.spw#strength_matrix"
+    impl_ref = @metacognition
+    probe_ref = `npm run -s ecology:language && npm run -s check:agents`
+    falsification = `A subsequent cache quotes an undated snapshot count or repeats the retired Carbon/Neon atomic ordering without noting the live lineup.`
+    status = "active"
+  }
+}
+
+#>wonder_sync_shared_tree_vs_worktrees
+?["At what concurrency level should spwashi.com switch default multi-agent writes from the shared working tree (with manifest:staged) to isolated git worktrees?"]{
+  #:depth #!pragmatics ~#lens(constraint: coordination cost vs isolation)
+  ~#with: @agent_ecology @skill_invocation
+  ~#hypothesis: "Keep the shared working tree while writers stay disjoint on HTML/JS/.spw; switch to a worktree only when two writers touch the same file, rebuild shared CSS bundles, or run multi-commit refactors."
+  ~#tension: "Shared trees eliminate merge overhead and expose live neighbor changes immediately, but increase accidental manifest or staging noise as concurrent sessions grow past two or three."
+  ~#expect: "Counting git status entries and staging collisions across 10 sessions shows disjoint commits remain clean as long as manifest:staged is used; bundle rebuilds are the first conflict trigger."
+  ~#probe(run)
+  !probe{ "git log -n 10 --stat --oneline && git status --short | wc -l" }
+  ~#unblocks: "a clear threshold rule for when agents spawn branch/worktree workspaces"
+  $%[sync.shared_tree_with_disjoint_slices, sync.worktrees_for_bundle_writers, sync.worktrees_always]
+}
+
+#>wonder_sync_handoff_adoption
+?["Should handoff_envelope live inside individual .spw caches and task prompts, or become a lightweight validated check in scripts/check-agent-contracts.mjs?"]{
+  #:depth #!computational ~#lens(choice: lightweight convention vs enforced gate)
+  ~#with: @agent_ecology @metacognition
+  ~#hypothesis: "Keep handoff_envelope as a lightweight cache/prompt convention first; automate it only after three real cross-agent handoffs reveal a repeating dropped field."
+  ~#tension: "Unchecked templates drift quietly, whereas premature contract checks bloat check:agents and add friction to quick single-agent slices."
+  ~#expect: "Testing three real handoffs (e.g., Helium -> Orchestrator Neon, Neon -> Claude review, Carbon -> Hydrogen fix) reveals whether excluded_dirty or stop_fence gets skipped most often."
+  ~#probe(read)
+  !probe{ "Read .spw/conventions/agent-ecology.spw#harness and compare against .spw/caches/multi-agent-sync-strategy-2026-12.spw#handoff_envelope." }
+  ~#unblocks: "whether handoff hygiene stays prose convention or joins check:agents"
+  $%[sync.convention_first, sync.add_check_agents_gate, sync.retire_envelope]
+}
+
+#>wonder_sync_services_operator_check
+?["In scripts/lib/template/constants.mjs:29, should /services/ (@services) stay operator 'action' or align with 'perspective' to match the '@' sigil?"]{
+  #:depth #!semantic ~#lens(inquiry)
+  ~#with: @template_constants @copy_queue
+  ~#hypothesis: "Check operator-detection.js and audit:operator-controls first: '@' maps to perspective in the operator table, so 'action' may either be a deliberate nav intent override or a legacy mismatch like /about/'s 'state'."
+  ~#tension: "Changing 'action' to 'perspective' alters dist/ header nav semantics and requires manifest:staged; leaving it undocumented teaches future agents the wrong sigil-to-type pairing."
+  ~#expect: "Reading the '@' entry in public/js/kernel/operator-detection.js and grep hits for '@services' clarifies whether constants.mjs:29 should change in one isolated align commit."
+  ~#probe(run)
+  !probe{ "rg -n \"@services|pattern: /\\^@/\" scripts/lib/template/constants.mjs public/js/kernel/operator-detection.js" }
+  ~#unblocks: "one clean follow-up align commit matching the state -> ground fix"
+  $%[nav.services_perspective, nav.services_keep_action_documented]
+}
+
+^"stream"{
+  >>[2026-12-21 19:33] prime — synthesized cross-lab adapters (Claude, Grok, GPT, Gemini) and verified Antigravity Gemini tiers (Helium, Hydrogen, Neon, Carbon, Orchestrator, external Argon) into one sync protocol, handoff envelope, and strategic routing board grounded in live 2026-12-21 sensors.
+}
+
+# Handles, by role.
+@claude: ~"../../CLAUDE.md"
+@grok: ~"../../GROK.md"
+@gpt: ~"../../GPT.md"
+@gemini: ~"../../GEMINI.md"
+@agent_ecology: ~"../conventions/agent-ecology.spw"
+@skill_invocation: ~"../conventions/skill-invocation.spw"
+@metacognition: ~"./model-metacognition-and-elemental-tasks-2026-11.spw"
+@argon: ~"./gemini-4-argon-2026-11.spw"
+@crmp_prime: ~"./component-routing-motif-pe-2026-12.spw"
+@spawner_prime: ~"./spw-dimensional-spawners-2026-12.spw"
+@copy_queue: ~"./copy-design-refinement-queue-2026-12.spw"
+@career_academic: ~"./career-academic-dimensions-2026-12.spw"
+@template_constants: ~"../../scripts/lib/template/constants.mjs"
