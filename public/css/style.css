@@ -11,6 +11,9 @@
 @import url('/public/css/components/cards/seed-card.css') layer(components);
 @import url('/public/css/components/spw-paste.css') layer(components);
 @import url('/public/css/components/folio-day.css') layer(components);
+@import url('/public/css/components/folio-strip.css') layer(components);
+@import url('/public/css/components/site-search.css') layer(components);
+@import url('/public/css/components/query-composer.css') layer(components);
 @import url('/public/css/components/spw-hero-kinetic-stage.css') layer(components);
 @import url('/public/css/components/spw-cms.css') layer(components);
 

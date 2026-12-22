@@ -45,6 +45,18 @@
   --spw-palette-probe-4: var(--op-probe-color, #6a3fb8);
 }
 
+/* Anchor context authored at first paint so idle tuning-discovery does not flip positioning. */
+:where(
+  [data-site-settings-scope],
+  [data-spw-affordance="tune"],
+  .page-panel,
+  .generic-panel,
+  .reading-card,
+  .note-card
+) {
+  position: relative;
+}
+
 /* Generic shell card/panel rhythm */
 :where(
   .media-focus-card,

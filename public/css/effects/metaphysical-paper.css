@@ -14,9 +14,8 @@
    Probe: open /topics/craft/ or /design/materials/ and hold on a figure; the
    visited glow persists after release. html[data-spw-debug-layers="on"] shows
    which layer owns each treatment.
-   Tier: enhancement — 34KB currently shipped in core.css, though every surface
-   it dresses is legible without it. See .spw/conventions/stylesheet-ecology.spw
-   #progressive_enhancement; this is one of the named eviction candidates.
+   Tier: enhancement — idle-loaded via effects/flourish-pack.css so first paint
+   never pays its 34KB weight while keeping every surface legible before arrival.
    ========================================================================== */
 
 .spw-metaphysics-host {

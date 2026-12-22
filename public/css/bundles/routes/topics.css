@@ -1751,6 +1751,77 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
 }
 }
 
+/* /public/css/components/site-search.css */
+@layer routes {
+/* ==========================================================================
+   site-search.css — progressive page host (/topics/search/)
+   --------------------------------------------------------------------------
+   Dialog overlay rules moved to components/site-search-dialog.css and load
+   on demand when public/js/runtime/navigation/site-search.js creates the
+   dialog.
+   ========================================================================== */
+
+/* Page host (topics/search progressive form) */
+.spw-site-search-host .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.spw-site-search-host {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 0.65rem 0.2rem;
+}
+
+.spw-site-search-host__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  align-items: stretch;
+}
+
+.spw-site-search-host__facets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.spw-site-search-host__input {
+  min-height: var(--touch-target-min, 2.75rem);
+  padding: 0.45rem 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--line, rgba(14, 18, 20, 0.14)) 82%, transparent);
+  border-radius: var(--shape-control, 0.78rem);
+  background: color-mix(in oklab, var(--surface-strong, #fff) 94%, transparent);
+  color: inherit;
+  font: inherit;
+}
+
+.spw-site-search-host__submit {
+  min-height: var(--touch-target-min, 2.75rem);
+  padding-inline: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--op-probe-color, #6a3fb8) 28%, transparent);
+  border-radius: var(--shape-control, 0.78rem);
+  background: color-mix(in oklab, var(--op-probe-color, #6a3fb8) 12%, var(--surface-strong, #fff));
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@media (max-width: 40rem) {
+  .spw-site-search-host__form {
+    grid-template-columns: 1fr;
+  }
+}
+}
+
 /* /public/css/components/spw-cms.css */
 @layer routes {
 /* ==========================================================================
@@ -2518,7 +2589,7 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
     background: var(--surface-strong, rgba(255, 255, 255, 0.88));
 }
 
-:where(.motif-card::before, .capture-preset::before) {
+:where(.motif-card, .capture-preset)::before {
     content: '';
     position: absolute;
     inset: 0 auto 0 0;
@@ -2530,8 +2601,8 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
         opacity var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
-:where(.motif-card:hover::before, .capture-preset:hover::before,
-       .motif-card:focus-within::before, .capture-preset:focus-within::before) {
+:where(.motif-card:hover, .capture-preset:hover,
+       .motif-card:focus-within, .capture-preset:focus-within)::before {
     width: 0.35rem;
     opacity: 0.85;
 }
@@ -2542,10 +2613,10 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
 }
 
 /* Operator Tints for Motif Cards */
-:where(.motif-card--operator::before)     { background: var(--op-probe-color, #4a2180); }
-:where(.motif-card--land::before)         { background: var(--op-ref-color, #1d57a3); }
-:where(.motif-card--constellation::before){ background: var(--op-stream-color, #208259); }
-:where(.motif-card--archive::before)      { background: var(--op-binding-color, #8f401f); }
+:where(.motif-card--operator)::before      { background: var(--op-probe-color, #4a2180); }
+:where(.motif-card--land)::before          { background: var(--op-ref-color, #1d57a3); }
+:where(.motif-card--constellation)::before { background: var(--op-stream-color, #208259); }
+:where(.motif-card--archive)::before       { background: var(--op-binding-color, #8f401f); }
 
 :where(.capture-preset-grid) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2586,7 +2657,8 @@ body[data-spw-surface="software"] .spw-dimensional-navigator__edge {
  * ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    :where(.motif-card, .capture-preset, .motif-card::before, .capture-preset::before) {
+    :where(.motif-card, .capture-preset),
+    :where(.motif-card, .capture-preset)::before {
         transition: none !important;
         transform: none !important;
     }

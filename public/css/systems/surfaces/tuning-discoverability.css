@@ -3,6 +3,8 @@
    --------------------------------------------------------------------------
    Marginalia and discoverability for embedded extension surfaces: layout,
    material, and gesture controls without rewriting content.
+   Idle-loaded via effects/flourish-pack.css; first-paint positioning anchor
+   remains in systems/surfaces/base.css.
    ========================================================================== */
 
 :where(html[data-spw-tuning-discoverability="ambient"], html[data-spw-tuning-discoverability="revealed"]) {
@@ -14,18 +16,6 @@
 :where(html[data-spw-tuning-discoverability="revealed"]) {
   --tuning-marginalia-opacity: 0.88;
   --tuning-edge-strength: 0.28;
-}
-
-/* Anchor context authored at first paint so idle tuning-discovery does not flip positioning. */
-:where(
-  [data-site-settings-scope],
-  [data-spw-affordance="tune"],
-  .page-panel,
-  .generic-panel,
-  .reading-card,
-  .note-card
-) {
-  position: relative;
 }
 
 /* Ambient vellum edge on outermost tunable scopes */

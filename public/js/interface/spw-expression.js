@@ -104,6 +104,8 @@ const normalizeModel = (model = {}) => ({
 
 const STYLE_ID = 'spw-expression-style';
 const CSS = `
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+@layer handles {
 spw-expression { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; min-inline-size: 0; font-family: var(--site-mono-font, ui-monospace, monospace); }
 spw-expression .spw-expression__op { color: var(--op-frame-color, currentColor); font-weight: 700; }
 spw-expression .spw-expression__op[data-op="integration"] { color: var(--op-integration-color, var(--op-frame-color, currentColor)); }
@@ -142,6 +144,7 @@ spw-expression .spw-expression__choices .spw-expression__choice-label { margin-i
 spw-expression .spw-expression__peek { flex-basis: 100%; margin: 0.2rem 0 0; color: var(--ink-soft, currentColor); font-size: 0.8em; }
 spw-expression .spw-expression__peek:empty { display: none; }
 @media (pointer: coarse) { spw-expression .spw-expression__slot, spw-expression .spw-expression__choices button { min-block-size: var(--touch-target-min, 44px); } }
+}
 `;
 
 function ensureStyles(doc) {

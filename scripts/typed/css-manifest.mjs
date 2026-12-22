@@ -68,12 +68,14 @@ export const ROUTE_SCOPES = Object.freeze({
         '/public/css/routes/surfaces/home-panels.css',
         '/public/css/components/spw-paste.css',
         '/public/css/components/folio-day.css',
+        '/public/css/components/folio-strip.css',
         '/public/css/components/spw-cms.css',
     ],
     membership: [],
     newyear: ['/public/css/components/cards/seed-card.css'],
     now: [
         '/public/css/components/folio-day.css',
+        '/public/css/components/folio-strip.css',
     ],
     offline: [],
     plans: [
@@ -121,9 +123,11 @@ export const ROUTE_SCOPES = Object.freeze({
         '/public/css/routes/surfaces/settings-runtime.css',
         '/public/css/routes/surfaces/settings-cues.css',
         '/public/css/routes/surfaces/settings-shelf.css',
+        '/public/css/components/query-composer.css',
     ],
     topics: [
         '/public/css/routes/surfaces/topics.css',
+        '/public/css/components/site-search.css',
         '/public/css/components/spw-cms.css',
         '/public/css/systems/film-scene-composition.css',
         '/public/css/systems/scene-interaction.css',
@@ -142,6 +146,7 @@ export const ROUTE_SCOPES = Object.freeze({
         '/public/css/routes/surfaces/design.css',
         '/public/css/routes/surfaces/design-experiments.css',
         '/public/css/routes/surfaces/review-surfaces.css',
+        '/public/css/components/query-composer.css',
         '/public/css/effects/enhancements.css',
     ],
 });

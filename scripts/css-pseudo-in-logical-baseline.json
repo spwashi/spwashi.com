@@ -1,7 +1,7 @@
 {
   "note": "Selectors that put a pseudo-element inside :where()/:is(), held per file. Such a branch never matches. Shrink toward zero; never grow.",
   "generatedAt": "2026-12-13",
-  "total": 97,
+  "total": 90,
   "files": {
     "public/css/components/controls.css": 1,
     "public/css/components/gesture-anatomy.css": 1,
@@ -9,7 +9,6 @@
     "public/css/effects/demos.css": 2,
     "public/css/effects/developmental-climate.css": 1,
     "public/css/effects/electromagnetic-container.css": 4,
-    "public/css/effects/enhancements.css": 7,
     "public/css/effects/enrichment.css": 3,
     "public/css/effects/material.css": 1,
     "public/css/grammar/syntax.css": 14,

@@ -39,6 +39,13 @@
 .folio-tile {
   min-inline-size: 0;
   counter-increment: folio-shown;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 13rem;
+}
+
+.folio-tile:target,
+.folio-tile:has(> .folio-view:popover-open) {
+  content-visibility: visible;
 }
 
 .folio-tile__open {

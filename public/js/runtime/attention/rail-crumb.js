@@ -69,6 +69,8 @@ export function crumbLabel(place, activeIndex, sectionCount, compact) {
 }
 
 const CSS = `
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+@layer handles {
 .spw-section-handle-shell[${FORM_ATTR}="${FORM}"] {
   background:
     linear-gradient(var(--surface-strong, rgba(255, 255, 255, 0.94)), var(--surface-strong, rgba(255, 255, 255, 0.94))),
@@ -159,6 +161,7 @@ const CSS = `
   color: var(--ink-soft, currentColor);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
 }
 `;
 

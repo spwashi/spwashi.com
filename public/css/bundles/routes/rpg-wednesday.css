@@ -2198,7 +2198,7 @@ html[data-spw-high-contrast='on'] .rpg-prop[data-spw-texture-slice] {
     background: var(--surface-strong, rgba(255, 255, 255, 0.88));
 }
 
-:where(.motif-card::before, .capture-preset::before) {
+:where(.motif-card, .capture-preset)::before {
     content: '';
     position: absolute;
     inset: 0 auto 0 0;
@@ -2210,8 +2210,8 @@ html[data-spw-high-contrast='on'] .rpg-prop[data-spw-texture-slice] {
         opacity var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
-:where(.motif-card:hover::before, .capture-preset:hover::before,
-       .motif-card:focus-within::before, .capture-preset:focus-within::before) {
+:where(.motif-card:hover, .capture-preset:hover,
+       .motif-card:focus-within, .capture-preset:focus-within)::before {
     width: 0.35rem;
     opacity: 0.85;
 }
@@ -2222,10 +2222,10 @@ html[data-spw-high-contrast='on'] .rpg-prop[data-spw-texture-slice] {
 }
 
 /* Operator Tints for Motif Cards */
-:where(.motif-card--operator::before)     { background: var(--op-probe-color, #4a2180); }
-:where(.motif-card--land::before)         { background: var(--op-ref-color, #1d57a3); }
-:where(.motif-card--constellation::before){ background: var(--op-stream-color, #208259); }
-:where(.motif-card--archive::before)      { background: var(--op-binding-color, #8f401f); }
+:where(.motif-card--operator)::before      { background: var(--op-probe-color, #4a2180); }
+:where(.motif-card--land)::before          { background: var(--op-ref-color, #1d57a3); }
+:where(.motif-card--constellation)::before { background: var(--op-stream-color, #208259); }
+:where(.motif-card--archive)::before       { background: var(--op-binding-color, #8f401f); }
 
 :where(.capture-preset-grid) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2266,7 +2266,8 @@ html[data-spw-high-contrast='on'] .rpg-prop[data-spw-texture-slice] {
  * ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    :where(.motif-card, .capture-preset, .motif-card::before, .capture-preset::before) {
+    :where(.motif-card, .capture-preset),
+    :where(.motif-card, .capture-preset)::before {
         transition: none !important;
         transform: none !important;
     }

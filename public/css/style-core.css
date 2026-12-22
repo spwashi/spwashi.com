@@ -32,7 +32,7 @@
 @import url('/public/css/components/cards.css') layer(components);
 @import url('/public/css/components/cards/variants.css') layer(components);
 @import url('/public/css/components/cards/hygiene.css') layer(components);
-@import url('/public/css/components/folio-strip.css') layer(components);
+/* folio-strip.css moved to home + now route bundles (used on 2 routes). */
 @import url('/public/css/components/hook-visual.css') layer(components);
 /* profile-card.css moved to the tools-profile route bundle 2026-08-12:
    32KB of card CSS for markup only modules/profile/builder.js generates,
@@ -50,9 +50,9 @@
 @import url('/public/css/components/page-anatomy.css') layer(components);
 @import url('/public/css/components/floating-chrome.css') layer(components);
 @import url('/public/css/components/dialog-edges.css') layer(components);
-@import url('/public/css/components/site-search.css') layer(components);
+/* site-search.css moved to topics route bundle (only used on /topics/search/). */
 @import url('/public/css/components/runtime-states.css') layer(components);
-@import url('/public/css/components/query-composer.css') layer(components);
+/* query-composer.css moved to settings + website route bundles (used on 2 routes). */
 @import url('/public/css/components/embedded-workshop.css') layer(components);
 @import url('/public/css/components/interactive-expression.css') layer(components);
 @import url('/public/css/components/frame-controls.css') layer(components);
@@ -88,10 +88,10 @@
 @import url('/public/css/systems/surfaces/topics.css') layer(systems);
 @import url('/public/css/systems/surfaces/drift.css') layer(systems);
 @import url('/public/css/systems/surfaces/tuning.css') layer(systems);
-@import url('/public/css/systems/surfaces/tuning-discoverability.css') layer(systems);
+/* tuning-discoverability.css and spw-key-events.css idle-load via effects/flourish-pack.css;
+   first-paint position: relative anchor stays in systems/surfaces/base.css. */
 @import url('/public/css/systems/surfaces/palette-depth.css') layer(systems);
 @import url('/public/css/systems/palette-treat.css') layer(systems);
-@import url('/public/css/systems/spw-key-events.css') layer(systems);
 @import url('/public/css/systems/interactive-medium.css') layer(systems);
 @import url('/public/css/systems/coloring-depth.css') layer(systems);
 @import url('/public/css/systems/semantic-copy-lens.css') layer(systems);
