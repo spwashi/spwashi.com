@@ -155,7 +155,7 @@ async function main() {
   lines.push('operation = "align"');
   lines.push('fixity = "stable"');
   lines.push('');
-  lines.push('expression = corpus[dimensions]{operation.fixity.layer}<index>');
+  lines.push('expression = ^corpus[axes]{ operation & fixity & layer & %freshness } ~> .dimensions <index>');
   lines.push('');
   lines.push(`^"census"{`);
   lines.push(`  surfaces = ${surfaces.length}`);
