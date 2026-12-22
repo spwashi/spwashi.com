@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { escapeHtml } from "../lib/http.js";
 import { writeOrCheck } from "../lib/carry.js";
 import { ecosystemJson } from "../doors/ecosystem.js";
-import { CYCLES, DIAL, FOLIOS, FOLIO_SYNERGIES, PRIME_SUBDIVISIONS, QUEUE, dialOf, scheduleBetween } from "./src/lock.js";
+import { CYCLES, DIAL, FOLIOS, FOLIO_SYNERGIES, PRIME_SUBDIVISIONS, QUEUE, cellularGlyphOf, dialOf, scheduleBetween } from "./src/lock.js";
 import { ICONS } from "./src/icon.js";
 import { assertIconPng } from "../lib/png.js";
 import { parse } from "../../public/js/semantic/spw-workbench-reader.js";
@@ -120,6 +120,13 @@ function dial() {
           <clipPath id="cell-clip"><polygon points="${hexagon(c, c, R)}"/></clipPath>
         </defs>
         <circle class="comb" cx="${c}" cy="${c}" r="${DIAL.r - 14}"/>
+        <g class="vernier-ring" id="vernier-ring" aria-hidden="true">${Array.from({ length: 37 }, (_, i) => {
+          const deg = (i * 360) / 37 - 90;
+          const a = (deg * Math.PI) / 180;
+          const r1 = DIAL.r - 36;
+          const r2 = DIAL.r - (i % 5 === 0 ? 29 : 32);
+          return `<line data-p37="${i}" x1="${(c + r1 * Math.cos(a)).toFixed(1)}" y1="${(c + r1 * Math.sin(a)).toFixed(1)}" x2="${(c + r2 * Math.cos(a)).toFixed(1)}" y2="${(c + r2 * Math.sin(a)).toFixed(1)}"/>`;
+        }).join("")}</g>
         <g class="prime-ticks" id="prime-ticks" aria-hidden="true">${Array.from({ length: 13 }, (_, i) => {
           const deg = (i * 360) / 13 - 90;
           const a = (deg * Math.PI) / 180;
@@ -133,7 +140,7 @@ function dial() {
         <g class="labels">${d.holds.map((h) => `<text data-cycle="${h.cycle}" x="${h.label.x}" y="${h.label.y}">${h.cycle}</text>`).join("")}</g>
         <path class="rest" id="rest" d=""/>
         <polygon class="window" points="${hexagon(c, c, R)}"/>
-        <g clip-path="url(#cell-clip)"><image class="holder" id="holder-image" x="${Math.round((c - w / 2) * 10) / 10}" y="${c - R}" width="${w}" height="${2 * R}" preserveAspectRatio="xMidYMid meet"/></g>
+        <g clip-path="url(#cell-clip)"><image class="holder" id="holder-image" x="${Math.round((c - w / 2) * 10) / 10}" y="${c - R}" width="${w}" height="${2 * R}" preserveAspectRatio="xMidYMid meet"/><g class="turn-reticle" id="turn-reticle" aria-hidden="true"><circle cx="${c}" cy="${c}" r="22"/><line x1="${c - 32}" y1="${c}" x2="${c - 14}" y2="${c}"/><line x1="${c + 14}" y1="${c}" x2="${c + 32}" y2="${c}"/><line x1="${c}" y1="${c - 32}" x2="${c}" y2="${c - 14}"/><line x1="${c}" y1="${c + 14}" x2="${c}" y2="${c + 32}"/></g></g>
         <text class="window-word" id="window-word" x="${c}" y="${c + 6}">one to a cell</text>
         <g class="bee" id="bee" transform="translate(${c} ${c - DIAL.r}) scale(1.5)">${BEE}</g>
       </svg>`;
@@ -194,7 +201,7 @@ export function paintLock(source) {
 function sample(source) {
   const b64 = Buffer.from(source, "utf8").toString("base64url");
   return `<section class="sample" aria-labelledby="sample-title">
-      <h2 class="kicker" id="sample-title">The rule, in Spw</h2>
+      <h2 class="kicker" id="sample-title">02 // The rule, in Spw</h2>
       <pre class="spw" id="lock-spw">${paintLock(source)}
 <span class="line now-line" data-part="now" id="now-line" hidden></span>
 <span class="line" data-part="clock" id="clock-line" hidden></span>
@@ -204,30 +211,71 @@ function sample(source) {
     </section>`;
 }
 
+/** Algopunk hardware register strip: increments visibly on every cycle, beat, breath, and thread acquire. */
+function algoRegister() {
+  const bits = cellularGlyphOf(202611, 1, 0);
+  const cells = bits.map((on, i) => {
+    const col = i % 5;
+    const row = Math.floor(i / 5);
+    return `<rect data-cell="${i}" class="${on ? "on" : ""}" x="${col * 7 + 1}" y="${row * 7 + 1}" width="5" height="5" rx="1"/>`;
+  }).join("");
+  const beatPips = Array.from({ length: 13 }, (_, i) => `<i data-beat-pip="${i}"></i>`).join("");
+  const breathPips = Array.from({ length: 7 }, (_, i) => `<i data-breath-pip="${i}"></i>`).join("");
+  return `<div class="algo-register" id="algo-register" aria-label="Live lock digital register">
+        <svg class="algo-glyph" id="algo-glyph" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">${cells}</svg>
+        <div class="algo-readout">
+          <div class="algo-row"><span>REV <b id="algo-rev">0x0000</b></span><span>CRT <b id="algo-crt">0/979797</b></span><span>ACQ <b id="algo-acq">#1</b></span></div>
+          <div class="algo-rails">
+            <span class="bit-strip" id="beat-bits" title="13-minute prime beat residue (mod 13)" aria-hidden="true">${beatPips}</span>
+            <span class="breath-strip" id="breath-bar" title="7-second breath pulse" aria-hidden="true">${breathPips}</span>
+          </div>
+        </div>
+      </div>`;
+}
+
 /** Prime-cadence time subdivisions and folio synergies seeded by the active hold. */
 function anchorSection() {
   const grains = PRIME_SUBDIVISIONS.map((g) => `<li data-grain="${g.id}"><b>${g.prime} ${g.unit}</b> <span class="grain-name">${g.id}</span> <span class="grain-val" id="grain-${g.id}">${escapeHtml(g.says)}</span></li>`).join("\n        ");
   const folios = Object.values(FOLIO_SYNERGIES).map((f) => `<li data-cycle="${f.cycle}"><b>${f.cycle}</b> <span>${escapeHtml(f.folio)}</span> <span class="syn-pair">${escapeHtml(f.material)} / ${escapeHtml(f.vibe)}</span></li>`).join("\n        ");
   return `<section class="anchor" aria-labelledby="anchor-title">
-      <h2 class="kicker" id="anchor-title">Time anchor &amp; prime seed</h2>
-      <p class="anchor-lede">The clock keeps moving. Take its current seed into a drawing and keep it as long as you like. Each repeat starts with the same marks.</p>
+      <h2 class="kicker" id="anchor-title">03 // Time anchor &amp; Midjourney seed forge</h2>
+      <p class="anchor-lede">The clock keeps moving. Step the lock across 13-minute prime beats or mutate its chord to forge deterministic Midjourney V8.2 seeds, reference plates, and calibrated prompts.</p>
       <section id="image-seed" hidden aria-labelledby="seed-title">
-        <h3 id="seed-title">Keep a shape. Change the light.</h3>
+        <div class="seed-head">
+          <h3 id="seed-title">Midjourney Seed Forge</h3>
+          <span class="seed-badge" id="mj-beat-tag">LIVE BEAT</span>
+        </div>
         <div class="seed-desk">
           <div class="seed-plate" role="img"></div>
           <div class="seed-knobs">
+            <label>Lens<select name="lens"></select></label>
             <label>Cut<select name="pattern"></select></label>
             <label>Repeats<select name="order"></select></label>
             <label>Contours<select name="depth"></select></label>
+            <label>Optics<select name="optics"></select></label>
             <label>Lamp<select name="light"></select></label>
             <label>Paper<select name="cycle"></select></label>
+            <label>Aspect<select name="aspect"></select></label>
             <label>Scale<select name="scale"></select></label>
+            <label>Plate<select name="plate"></select></label>
           </div>
         </div>
+        <div class="mj-params" id="mj-params">
+          <code id="mj-flags">--v 8.2</code>
+          <code id="mj-spw">=forge[A]{algopunk}</code>
+        </div>
         <p id="seed-question"></p>
-        <div class="seed-tools"><button type="button" id="new-seed">Next variation</button><button type="button" id="live-seed">Use current beat</button></div>
-        <label>Image prompt<textarea id="seed-prompt" readonly rows="4"></textarea></label>
-        <nav aria-label="Use this pattern"><a id="seed-hold">Link to this seed</a><a id="seed-use">Light it on texture.website ↗</a><a id="seed-prop">Play the scene ↗</a><a id="seed-print">Save SVG</a></nav>
+        <div class="seed-tools">
+          <button type="button" id="prev-beat" title="Step lock back one 13-minute prime beat">−1 beat</button>
+          <button type="button" id="next-beat" title="Step lock forward one 13-minute prime beat">+1 beat</button>
+          <button type="button" id="new-seed">Next seed</button>
+          <button type="button" id="mutate-chord">Mutate chord</button>
+          <button type="button" id="live-seed">Live beat</button>
+          <button type="button" id="copy-prompt">Copy prompt</button>
+        </div>
+        <div class="seed-tape" id="seed-tape" aria-label="Recent forged seeds"></div>
+        <label>Midjourney V8.2 prompt<textarea id="seed-prompt" readonly rows="4"></textarea></label>
+        <nav aria-label="Use this pattern"><a id="seed-hold">Link seed</a><a id="seed-use">Light on texture.website ↗</a><a id="seed-prop">Play scene ↗</a><a id="seed-print">Save SVG</a><button type="button" id="seed-png">Save PNG (1024px)</button></nav>
       </section>
       <ul class="grains" aria-label="Prime time subdivisions">
         ${grains}
@@ -319,6 +367,7 @@ function home(source) {
     <figure class="lock">
       ${dial()}
       <figcaption>
+        ${algoRegister()}
         <p class="holding"><strong id="holder-title">A folio</strong> <span id="holder-when">holds the lock this cycle.</span></p>
         <p class="since" id="since">A new detail of the holder every hour, and a new holder at each close.</p>
       ${holdsList()}
@@ -338,12 +387,12 @@ function home(source) {
 const EMBED = `<iframe src="${ORIGIN}/now/" title="What holds the lock on mutex.buzz" width="480" height="300" loading="lazy"></iframe>`;
 function uses() {
   return `<section class="uses" aria-labelledby="uses-title">
-      <h2 class="kicker" id="uses-title">Use the lock</h2>
+      <h2 class="kicker" id="uses-title">04 // Use the lock</h2>
       <ul class="rules">
         <li><b>embed</b>What holds now, on your own page, keeping time there: <code id="embed-code">${escapeHtml(EMBED)}</code> <button type="button" id="copy-embed" hidden>Copy</button></li>
         <li><b>calendar</b>A day-long event wherever a hold begins, through 2027: <a href="webcal://mutex.buzz/closes.ics">subscribe</a> · <a href="/closes.ics">closes.ics</a></li>
         <li><b>schedule</b><a href="/now.json">/now.json</a>: every hold through 2027, with its holder and its times in UTC.</li>
-        <li><b>module</b>The clock and prime seeder this page keeps, for your own: <code>import { holderFor, seedOf, folioSynergyOf, sinceWords } from "${ORIGIN}/lock.js"</code></li>
+        <li><b>module</b>The clock, CRT register, and Midjourney seed engine, for your own page: <code>import { holderFor, seedOf, registerOf, midjourneyPacket, folioSynergyOf } from "${ORIGIN}/lock.js"</code></li>
       </ul>
     </section>`;
 }
@@ -406,7 +455,7 @@ function now() {
   <a class="frame" id="frame" href="/" target="_top">
     <img id="now-image" alt="" hidden>
     <svg class="rider" id="rider" viewBox="-20 -18 40 30" aria-hidden="true" hidden>${BEE}</svg>
-    <p class="lock-line"><strong id="holder-title">One concept holds the frame.</strong> <span id="holder-when">A to the 13th, B to the 26th, C to the last day.</span>
+    <p class="lock-line"><strong id="holder-title">One concept holds the frame.</strong> <span id="holder-when">A to the 13th, B to the 26th, C to the last day.</span> <span class="now-seed" id="now-seed"></span>
       <svg class="progress" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><line class="track" x1="0" y1="2" x2="100" y2="2"/><line class="spent" id="spent" x1="0" y1="2" x2="0" y2="2"/></svg>
     </p>
   </a>
@@ -443,8 +492,8 @@ A mutex (mutual exclusion) is a lock a program puts around something several thr
 - Each hold is cut into turns of an hour: each turn the cell shows a different detail of the holder, whole on the first and last turns. The page says which turn it is as Spw, %turn[62/312]{hour}, and counts down to the release by the second.
 - /now/: what holds the lock now. Any https page may frame it: <iframe src="https://mutex.buzz/now/" title="What holds the lock on mutex.buzz" width="480" height="300"></iframe>. attention.productions does.
 - /closes.ics: every hold as a day-long calendar event on the day it begins (subscribe at webcal://mutex.buzz/closes.ics).
-- /lock.js: the clock as an ES module (CORS open): holderFor(date), turnOf, dayOf, isoWeek, clockLine, primesOf, seedOf, seedLine, folioSynergyOf, and sinceWords(seen, now) for a page that remembers its reader's last look.
-- Prime subdivisions: 13d hold, 3h watch, 1h golden-angle turn (mod 97), 13m prime beat (coprime to 24h), and 7s breath produce a deterministic seed (=seed[cycle]{beat_n, watch, p13_p37_p97}(sN)<folio>) and folio pairings across texture.website, tealstripesvibes.com, attention.productions, and factshift.center.
+- /lock.js: the clock as an ES module (CORS open): holderFor(date), turnOf, dayOf, isoWeek, clockLine, primesOf, seedOf, seedLine, registerOf, midjourneyPacket, folioSynergyOf, and sinceWords(seen, now) for a page that remembers its reader's last look.
+- Prime subdivisions: 13d hold, 3h watch, 1h golden-angle turn (mod 97), 13m prime beat (coprime to 24h), and 7s breath produce a deterministic CRT register (979,797 coprime beat states), 5x5 cellular lock glyph, Spw seed (=seed[cycle]{beat_n, watch, p13_p37_p97}(sN)<folio>), and six Midjourney V8.2 render lenses (algopunk, tile, architectural, botanical, monolith, ui-artifact) paired with texture.website, tealstripesvibes.com, attention.productions, and factshift.center.
 - The page also says the moment's clock as Spw, beside the rule's own: $clock[utc]{w48, day 1/4}, the ISO week and the day of the hold (A and B run thirteen days, so the day is the month's day modulo 13).
 - /now.json: the schedule, schema mutex.schedule.v1: every hold from ${SCHEDULE.from} up to ${SCHEDULE.until}, each with its cycle, since, releasesAt and holder. What holds now is the hold whose since is at or before now and whose releasesAt is after it.
 `;

@@ -2,7 +2,7 @@
 // has left are worked out here, in the reader's browser, from the lock
 // (lock.js, carried from src/ by carry.mjs). Written by hand. With scripts off
 // the pages list the month's three holds and draw the mutex at rest.
-import { DIAL, FOLIO_SYNERGIES, clockLine, countdown, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, lastDay, monthDay, nowLine, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from "/lock.js";
+import { DIAL, FOLIO_SYNERGIES, MIDJOURNEY_ASPECTS, MIDJOURNEY_LENSES, MIDJOURNEY_OPTICS, clockLine, countdown, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, lastDay, midjourneyPacket, monthDay, nowLine, registerOf, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from "/lock.js";
 import { patternPhrase, patternSvg, patterns, readPattern } from "/folio-pattern.js";
 import { hasSetRing, mountSetRing, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch } from "/pinch.js";
@@ -186,6 +186,13 @@ function showTurn(turn) {
     const w = Number(picture.getAttribute("width")), h = Number(picture.getAttribute("height"));
     const c = DIAL.size / 2;
     picture.style.transform = `translate(${c}px, ${c}px) scale(${turn.zoom}) translate(${-(x + w * turn.fx)}px, ${-(y + h * turn.fy)}px)`;
+    const reticle = $("turn-reticle");
+    if (reticle) {
+      const rx = (turn.fx - 0.5) * 140;
+      const ry = (turn.fy - 0.5) * 140;
+      reticle.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px)`;
+      reticle.classList.toggle("active", turn.zoom > 1);
+    }
   }
   if (image) {
     image.style.transformOrigin = `${(turn.fx * 100).toFixed(1)}% ${(turn.fy * 100).toFixed(1)}%`;
@@ -203,7 +210,46 @@ function showTurn(turn) {
 // The clock: the countdown each second, a new turn each hour, a prime beat every 13 minutes, the next holder at the close.
 let lastTurn = -1;
 let lastBeat = -1;
+let lastBreath = -1;
+let liveAcquires = 1;
 let activeSeedText = "";
+let pulseTimer = 0;
+let onLiveBeatAdvance = null;
+
+function renderAlgoRegister(now, { pulse = false } = {}) {
+  const reg = registerOf(holder, now, { acquires: liveAcquires });
+  document.body.dataset.cycle = reg.holder.cycle;
+  document.body.dataset.p13 = String(reg.chord.p13);
+  document.body.dataset.breath = String(reg.breath % 7);
+  document.body.dataset.rev = reg.revHex;
+  if ($("algo-rev")) $("algo-rev").textContent = `0x${reg.revHex}`;
+  if ($("algo-crt")) $("algo-crt").textContent = `${reg.crt.toLocaleString("en-US")}/${reg.crtModulus.toLocaleString("en-US")}`;
+  if ($("algo-acq")) $("algo-acq").textContent = `#${liveAcquires}`;
+  if ($("now-seed")) $("now-seed").textContent = `0x${reg.revHex} · s${reg.seed}`;
+  const glyph = $("algo-glyph");
+  if (glyph) {
+    const cells = glyph.querySelectorAll("rect[data-cell]");
+    for (const cell of cells) cell.classList.toggle("on", Boolean(reg.glyph[Number(cell.dataset.cell)]));
+  }
+  for (const pip of document.querySelectorAll("#beat-bits i")) {
+    const idx = Number(pip.dataset.beatPip);
+    pip.classList.toggle("lit", idx === reg.chord.p13);
+    pip.classList.toggle("past", idx < reg.chord.p13);
+  }
+  const breathIdx = reg.breath % 7;
+  for (const pip of document.querySelectorAll("#breath-bar i")) {
+    pip.classList.toggle("lit", Number(pip.dataset.breathPip) === breathIdx);
+  }
+  for (const tick of document.querySelectorAll("#vernier-ring line")) {
+    tick.classList.toggle("lit", Number(tick.dataset.p37) === reg.chord.p37);
+  }
+  if (pulse && $("algo-register")) {
+    const el = $("algo-register");
+    el.classList.add("pulse");
+    window.clearTimeout(pulseTimer);
+    pulseTimer = window.setTimeout(() => el.classList.remove("pulse"), 520);
+  }
+}
 
 function showPrimeAnchor(now) {
   const s = seedOf(holder, now);
@@ -232,6 +278,7 @@ function showPrimeAnchor(now) {
   for (const tick of document.querySelectorAll("#prime-ticks line")) {
     tick.classList.toggle("lit", Number(tick.dataset.p13) === s.chord.p13);
   }
+  renderAlgoRegister(now, { pulse: true });
 }
 
 function tick() {
@@ -244,13 +291,20 @@ function tick() {
   }
   const s = seedOf(holder, now);
   if (s.beat.index !== lastBeat) {
+    const hadBeat = lastBeat !== -1;
     lastBeat = s.beat.index;
+    lastBreath = s.breath;
     showPrimeAnchor(now);
+    if (hadBeat && typeof onLiveBeatAdvance === "function") onLiveBeatAdvance();
   } else {
     const m = Math.floor(s.beat.nextSec / 60);
     const sec = String(s.beat.nextSec % 60).padStart(2, "0");
     if ($("grain-beat")) $("grain-beat").textContent = `beat ${s.beat.index + 1}/${s.beat.of} · next in ${m}m ${sec}s`;
     if ($("grain-breath")) $("grain-breath").textContent = `pulse ${(s.breath % 7) + 1}/7`;
+    if (s.breath !== lastBreath) {
+      lastBreath = s.breath;
+      renderAlgoRegister(now);
+    }
   }
   const share = (now.getTime() - since) / (until - since);
   const away = navigator.onLine === false ? " · offline, kept by this device" : "";
@@ -347,7 +401,13 @@ if (threads) {
     }
     if (!inside) {
       const next = waiting()[0];
-      if (next) { inside = next; heldSince = now; acquired += 1; }
+      if (next) {
+        inside = next;
+        heldSince = now;
+        acquired += 1;
+        liveAcquires = acquired;
+        renderAlgoRegister(new Date(), { pulse: true });
+      }
     }
     cell.classList.toggle("held", Boolean(inside));
     ring.style.strokeDashoffset = inside && !reduce ? String(1 - Math.min(1, (now - heldSince) / HOLD_MS)) : inside ? "0" : "1";
@@ -433,68 +493,387 @@ if (copySeed && navigator.clipboard) {
 // spwashi.com's pinch on the words sizes them; the dial and the holder keep their own pinch (text-scale.js).
 mountTextScale(document.querySelector("main"), { ignore: ".pinchable" });
 
-// Deterministic radial-symmetry pattern bench shared with texture.website (folio-pattern.js).
+// Deterministic Midjourney Seed Forge & algopunk calibration plate (shares folio-pattern.js with texture.website).
 const imageSeed = $("image-seed");
 if (imageSeed) {
   const LIGHTS = ["daylight", "lamplight", "candlelight", "dusk", "dawn", "noon", "sunlit", "night"];
   const SCALES = ["macro", "close", "arm's length", "room", "far"];
+  const PLATES = [["algopunk", "Algopunk plate"], ["clean", "Clean geometry"]];
+  const ASPECT_DIMS = {
+    "1:1": [1024, 1024],
+    "4:5": [1024, 1280],
+    "16:9": [1280, 720],
+    "9:16": [720, 1280],
+    "21:9": [1344, 576],
+  };
+  const TEXTURE_FRAME = {
+    "1:1": "square",
+    "4:5": "portrait",
+    "16:9": "og",
+    "9:16": "story",
+    "21:9": "cinema",
+  };
+  const PATTERN_SLICE = {
+    seam: "filmstrip",
+    pane: "inset",
+    braid: "split",
+    cell: "corner",
+  };
   const pick = (name) => imageSeed.querySelector(`select[name="${name}"]`);
   const fill = (select, entries) => {
     select.replaceChildren();
     for (const [value, label] of entries) select.add(new Option(label, value));
   };
+  fill(pick("lens"), Object.values(MIDJOURNEY_LENSES).map((l) => [l.id, l.label]));
   fill(pick("pattern"), Object.entries(patterns).map(([k, [name]]) => [k, name]));
   fill(pick("order"), Array.from({ length: 10 }, (_, i) => [String(i + 3), `${i + 3}-fold`]));
   fill(pick("depth"), Array.from({ length: 5 }, (_, i) => [String(i + 1), `${i + 1} ${i ? "contours" : "contour"}`]));
+  fill(pick("optics"), Object.values(MIDJOURNEY_OPTICS).map((o) => [o.id, o.label]));
   fill(pick("light"), LIGHTS.map((l) => [l, l]));
   fill(pick("cycle"), Object.entries(FOLIO_SYNERGIES).map(([k, f]) => [k, `${k} · ${f.material.replace(/-/g, " ")}`]));
+  fill(pick("aspect"), MIDJOURNEY_ASPECTS.map((a) => [a, a]));
   fill(pick("scale"), SCALES.map((s) => [s, s]));
+  fill(pick("plate"), PLATES);
 
-  const liveBeat = () => {
-    const now = new Date();
-    const s = seedOf(holder, now);
-    return { seed: s.number, light: s.watch.light, cycle: holder.cycle };
+  const liveBeat = (beatOffset = 0) => {
+    const reg = registerOf(holder, new Date(), { acquires: liveAcquires, beatOffset });
+    return { seed: reg.seed, light: reg.watch.light, cycle: reg.holder.cycle, beatOffset };
   };
   const q = new URLSearchParams(window.location.search);
-  const beat = liveBeat();
+  const parsedOffset = /^-?\d{1,3}$/.test(q.get("offset") ?? "") ? Math.max(-96, Math.min(96, Number(q.get("offset")))) : 0;
+  const beat = liveBeat(parsedOffset);
   const base = readPattern(q, { pattern: "seam", order: 6, depth: 3, seed: beat.seed });
+  const initialLens = Object.hasOwn(MIDJOURNEY_LENSES, q.get("lens")) ? q.get("lens") : "algopunk";
   const st = {
     ...base,
     pattern: base.pattern || "seam",
+    lens: initialLens,
+    optics: Object.hasOwn(MIDJOURNEY_OPTICS, q.get("optics")) ? q.get("optics") : "macro",
     light: LIGHTS.includes(q.get("light")) ? q.get("light") : beat.light,
     cycle: Object.hasOwn(FOLIO_SYNERGIES, q.get("cycle")) ? q.get("cycle") : beat.cycle,
+    aspect: MIDJOURNEY_ASPECTS.includes(q.get("aspect")) ? q.get("aspect") : MIDJOURNEY_LENSES[initialLens].defaultAspect,
     scale: SCALES.includes(q.get("scale")) ? q.get("scale") : "close",
+    plate: q.get("plate") === "clean" ? "clean" : "algopunk",
+    beatOffset: parsedOffset,
+    customSeed: q.has("seed"),
   };
+
+  /** Compose an algopunk calibration plate wrapping the exact shared folio-pattern geometry. */
+  function buildPlateSvg(state, packet) {
+    const reg = packet.register;
+    const stroke = reg.signal.hex;
+    const rawSvg = patternSvg({ pattern: state.pattern, order: state.order, depth: state.depth, seed: state.seed, stroke });
+    if (state.plate === "clean") return rawSvg;
+    const inner = rawSvg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+    const ticks13 = Array.from({ length: 13 }, (_, i) => {
+      const a = ((i * 360) / 13 - 90) * (Math.PI / 180);
+      const lit = i === reg.chord.p13;
+      const r1 = lit ? 105 : 107;
+      const r2 = 114;
+      return `<line x1="${(r1 * Math.cos(a)).toFixed(1)}" y1="${(r1 * Math.sin(a)).toFixed(1)}" x2="${(r2 * Math.cos(a)).toFixed(1)}" y2="${(r2 * Math.sin(a)).toFixed(1)}" stroke="${lit ? "#ffc53d" : stroke}" stroke-opacity="${lit ? "0.95" : "0.28"}" stroke-width="${lit ? "1.6" : "0.7"}"/>`;
+    }).join("");
+    const ticks37 = Array.from({ length: 37 }, (_, i) => {
+      const a = ((i * 360) / 37 - 90) * (Math.PI / 180);
+      const lit = i === reg.chord.p37;
+      const r1 = 99;
+      const r2 = lit ? 104 : 101.8;
+      return `<line x1="${(r1 * Math.cos(a)).toFixed(1)}" y1="${(r1 * Math.sin(a)).toFixed(1)}" x2="${(r2 * Math.cos(a)).toFixed(1)}" y2="${(r2 * Math.sin(a)).toFixed(1)}" stroke="${stroke}" stroke-opacity="${lit ? "0.95" : "0.18"}" stroke-width="${lit ? "1.3" : "0.5"}"/>`;
+    }).join("");
+    const glyphCells = reg.glyph.map((on, i) => {
+      if (!on) return "";
+      const col = i % 5;
+      const row = Math.floor(i / 5);
+      return `<rect x="${-114 + col * 4}" y="${95 + row * 4}" width="3" height="3" fill="${i === 12 ? "#ffc53d" : stroke}" fill-opacity="0.85"/>`;
+    }).join("");
+    const corners = [
+      "M-116 -104V-116H-104",
+      "M104 -116H116V-104",
+      "M-116 104V116H-104",
+      "M104 116H116V104",
+    ].map((d) => `<path d="${d}" stroke="${stroke}" stroke-opacity="0.5" stroke-width="1"/>`).join("");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-124 -124 248 248" fill="none">
+      <rect x="-124" y="-124" width="248" height="248" fill="#0b0805"/>
+      <circle cx="0" cy="0" r="106" stroke="${stroke}" stroke-opacity="0.14" stroke-width="0.6" stroke-dasharray="2 4"/>
+      ${ticks37}${ticks13}${corners}
+      <g stroke="${stroke}" stroke-width=".62" stroke-linejoin="round">${inner}</g>
+      ${glyphCells}
+      <g font-family="ui-monospace, Menlo, monospace" font-size="7" fill="#cfc2a3" fill-opacity="0.78">
+        <text x="-114" y="-105">CYC:${state.cycle} · ${state.lens.toUpperCase()}</text>
+        <text x="114" y="-105" text-anchor="end">0x${reg.revHex}</text>
+        <text x="114" y="109" text-anchor="end">SEED ${state.seed}</text>
+        <text x="114" y="117" text-anchor="end" fill="${stroke}">CRT ${reg.crt}</text>
+      </g>
+    </svg>`;
+  }
+
+  /**
+   * Native Canvas2D PNG renderer (100% CSP img-src 'self' safe — never loads blob:/data: into <img>).
+   * Reproduces the exact folio-pattern.js LCG sector geometry + optional algopunk vernier plate.
+   */
+  function drawPatternCanvas(state, packet) {
+    const [cw, ch] = ASPECT_DIMS[state.aspect] ?? [1024, 1024];
+    const canvas = document.createElement("canvas");
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext("2d");
+    const reg = packet.register;
+    const stroke = reg.signal.hex;
+
+    // Ground & radial depth vignette
+    ctx.fillStyle = "#0b0805";
+    ctx.fillRect(0, 0, cw, ch);
+    const grad = ctx.createRadialGradient(cw / 2, ch / 2, 10, cw / 2, ch / 2, Math.max(cw, ch) * 0.56);
+    grad.addColorStop(0, "rgba(255, 197, 61, 0.09)");
+    grad.addColorStop(1, "rgba(11, 8, 5, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // Subtle algopunk dot lattice
+    if (state.plate === "algopunk") {
+      ctx.fillStyle = "rgba(248, 239, 217, 0.06)";
+      const step = Math.round(Math.min(cw, ch) / 28);
+      for (let y = step; y < ch; y += step) {
+        for (let x = step; x < cw; x += step) ctx.fillRect(x, y, 2, 2);
+      }
+    }
+
+    // Exact LCG matching workers/lib/folio-pattern.js
+    let rng = state.seed >>> 0;
+    const sample = () => {
+      rng = (Math.imul(1664525, rng) + 1013904223) >>> 0;
+      return rng / 4294967296;
+    };
+    const b = Math.round(12 + sample() * 29);
+    const r = Math.round(78 + sample() * 17);
+    const w = Math.round(Math.tan(Math.PI / state.order) * (24 + sample() * 16));
+    const rib = Math.round(41 + sample() * 23);
+
+    const scaleUnit = Math.min(cw, ch) / (state.plate === "algopunk" ? 260 : 215);
+    ctx.save();
+    ctx.translate(cw / 2, ch / 2);
+    ctx.scale(scaleUnit, scaleUnit);
+    ctx.strokeStyle = stroke;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.lineWidth = 0.7;
+
+    // Outer & inner rings
+    ctx.beginPath(); ctx.arc(0, 0, r + 2, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, b * 0.4, 0, Math.PI * 2); ctx.stroke();
+
+    const traceSector = () => {
+      ctx.beginPath();
+      if (state.pattern === "seam") {
+        ctx.moveTo(0, b); ctx.lineTo(w / 3, rib); ctx.lineTo(2, rib + 6); ctx.lineTo(w, r);
+        ctx.moveTo(w / 3, rib); ctx.lineTo(w, rib - 6);
+      } else if (state.pattern === "pane") {
+        ctx.moveTo(0, b);
+        ctx.quadraticCurveTo(w * 1.9, rib, 0, r);
+        ctx.quadraticCurveTo(w * 0.7, rib, 0, b);
+        ctx.closePath();
+      } else if (state.pattern === "braid") {
+        ctx.moveTo(0, b);
+        ctx.bezierCurveTo(w * 2, rib, -w * 1.2, r, 0, r);
+        ctx.bezierCurveTo(w * 1.2, r, w * 2, rib, 0, b);
+        ctx.closePath();
+      } else {
+        ctx.moveTo(0, b); ctx.lineTo(w, rib - 4); ctx.lineTo(w, r - 12); ctx.lineTo(0, r);
+      }
+      ctx.stroke();
+    };
+
+    for (let k = 0; k < state.order; k += 1) {
+      ctx.save();
+      ctx.rotate((Math.PI * 2 * k) / state.order);
+      for (const mirror of [1, -1]) {
+        ctx.save();
+        ctx.scale(mirror, 1);
+        for (let d = 0; d < state.depth; d += 1) {
+          const sc = 1 - d * 0.127;
+          ctx.save();
+          ctx.scale(sc, sc);
+          traceSector();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    if (state.plate === "algopunk") {
+      // 37-tick & 13-tick vernier rings
+      for (let i = 0; i < 37; i += 1) {
+        const a = ((i * 360) / 37 - 90) * (Math.PI / 180);
+        const lit = i === reg.chord.p37;
+        ctx.strokeStyle = stroke;
+        ctx.globalAlpha = lit ? 0.95 : 0.22;
+        ctx.lineWidth = lit ? 1.5 : 0.6;
+        ctx.beginPath();
+        ctx.moveTo(99 * Math.cos(a), 99 * Math.sin(a));
+        ctx.lineTo((lit ? 105 : 102) * Math.cos(a), (lit ? 105 : 102) * Math.sin(a));
+        ctx.stroke();
+      }
+      for (let i = 0; i < 13; i += 1) {
+        const a = ((i * 360) / 13 - 90) * (Math.PI / 180);
+        const lit = i === reg.chord.p13;
+        ctx.strokeStyle = lit ? "#ffc53d" : stroke;
+        ctx.globalAlpha = lit ? 0.96 : 0.34;
+        ctx.lineWidth = lit ? 1.8 : 0.8;
+        ctx.beginPath();
+        ctx.moveTo((lit ? 106 : 108) * Math.cos(a), (lit ? 106 : 108) * Math.sin(a));
+        ctx.lineTo(116 * Math.cos(a), 116 * Math.sin(a));
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+
+    if (state.plate === "algopunk") {
+      const pad = Math.round(Math.min(cw, ch) * 0.045);
+      const tick = Math.round(pad * 0.6);
+      ctx.strokeStyle = stroke;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 2;
+      // Corner registration brackets
+      for (const [x, y, dx, dy] of [
+        [pad, pad, tick, tick],
+        [cw - pad, pad, -tick, tick],
+        [pad, ch - pad, tick, -tick],
+        [cw - pad, ch - pad, -tick, -tick],
+      ]) {
+        ctx.beginPath(); ctx.moveTo(x + dx, y); ctx.lineTo(x, y); ctx.lineTo(x, y + dy); ctx.stroke();
+      }
+      // 5x5 cellular glyph stamp bottom-left
+      const cellSz = Math.max(8, Math.round(Math.min(cw, ch) * 0.012));
+      const gx = pad + 8;
+      const gy = ch - pad - cellSz * 6 - 4;
+      reg.glyph.forEach((on, idx) => {
+        if (!on) return;
+        ctx.fillStyle = idx === 12 ? "#ffc53d" : stroke;
+        ctx.globalAlpha = 0.88;
+        ctx.fillRect(gx + (idx % 5) * (cellSz + 2), gy + Math.floor(idx / 5) * (cellSz + 2), cellSz, cellSz);
+      });
+      // Calibration labels
+      ctx.globalAlpha = 0.85;
+      ctx.font = `600 ${Math.max(16, Math.round(Math.min(cw, ch) * 0.019))}px ui-monospace, Menlo, monospace`;
+      ctx.fillStyle = "#cfc2a3";
+      ctx.textAlign = "left";
+      ctx.fillText(`MUTEX.BUZZ // CYC:${state.cycle} · ${state.lens.toUpperCase()}`, pad + 10, pad + 26);
+      ctx.textAlign = "right";
+      ctx.fillText(`REV 0x${reg.revHex} · AR ${state.aspect}`, cw - pad - 10, pad + 26);
+      ctx.fillText(`SEED ${state.seed} · CRT ${reg.crt}/${reg.crtModulus}`, cw - pad - 10, ch - pad - 14);
+      ctx.fillStyle = stroke;
+      ctx.fillText(packet.spw, cw - pad - 10, ch - pad - 40);
+    }
+    return canvas;
+  }
+
   let blobUrl = "";
+  let lastPacket = null;
+  const tape = [];
   const plate = imageSeed.querySelector(".seed-plate");
-  const drawSeed = (syncUrl = false) => {
+  const tapeEl = $("seed-tape");
+
+  const renderTape = () => {
+    if (!tapeEl) return;
+    tapeEl.replaceChildren();
+    tape.forEach((entry, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = `#${idx + 1} ${entry.seed} · ${entry.lens}`;
+      if (entry.seed === st.seed && entry.lens === st.lens && entry.pattern === st.pattern) {
+        btn.setAttribute("aria-current", "true");
+      }
+      btn.addEventListener("click", () => {
+        Object.assign(st, entry);
+        drawSeed(true, false);
+      });
+      tapeEl.append(btn);
+    });
+  };
+
+  const recordTape = () => {
+    const snap = {
+      lens: st.lens, pattern: st.pattern, order: st.order, depth: st.depth,
+      optics: st.optics, light: st.light, cycle: st.cycle, aspect: st.aspect,
+      scale: st.scale, plate: st.plate, seed: st.seed, beatOffset: st.beatOffset, customSeed: st.customSeed,
+    };
+    const key = `${snap.seed}:${snap.lens}:${snap.pattern}:${snap.order}`;
+    const existing = tape.findIndex((t) => `${t.seed}:${t.lens}:${t.pattern}:${t.order}` === key);
+    if (existing !== -1) tape.splice(existing, 1);
+    tape.unshift(snap);
+    if (tape.length > 6) tape.pop();
+    renderTape();
+  };
+
+  const drawSeed = (syncUrl = false, pushTape = true) => {
+    pick("lens").value = st.lens;
     pick("pattern").value = st.pattern;
     pick("order").value = String(st.order);
     pick("depth").value = String(st.depth);
+    pick("optics").value = st.optics;
     pick("light").value = st.light;
     pick("cycle").value = st.cycle;
+    pick("aspect").value = st.aspect;
     pick("scale").value = st.scale;
+    pick("plate").value = st.plate;
 
-    const svg = patternSvg(st);
     const phrase = patternPhrase(st);
     const [, , question, prop] = patterns[st.pattern];
     const folio = FOLIO_SYNERGIES[st.cycle] ?? FOLIO_SYNERGIES.A;
+    const packet = midjourneyPacket(holder, new Date(), {
+      cycle: st.cycle,
+      lens: st.lens,
+      optics: st.optics,
+      aspect: st.aspect,
+      seed: st.seed,
+      light: st.light,
+      scale: st.scale,
+      pattern: st.pattern,
+      order: st.order,
+      depth: st.depth,
+      phrase,
+      acquires: liveAcquires,
+      beatOffset: st.beatOffset,
+    });
+    lastPacket = packet;
+
+    const svg = buildPlateSvg(st, packet);
     plate.innerHTML = svg;
-    plate.setAttribute("aria-label", `${phrase}, seed ${st.seed}`);
+    plate.setAttribute("aria-label", `${phrase}, ${st.lens} lens, seed ${st.seed}`);
     $("seed-question").textContent = question;
-    $("seed-prompt").value = `seamless material study on ${folio.material.replace(/-/g, " ")} with ${folio.companion.replace(/-/g, " ")}, ${phrase}, ${st.scale} view, ${st.light} light --tile --seed ${st.seed} --no text, letters, logo, watermark`;
+    $("seed-prompt").value = packet.prompt;
+    if ($("mj-flags")) {
+      const wPart = packet.weird ? ` --w ${packet.weird}` : "";
+      const tPart = packet.tile ? " --tile" : "";
+      $("mj-flags").textContent = `--ar ${packet.aspect}${tPart} --s ${packet.stylize} --c ${packet.chaos}${wPart} --seed ${packet.seed} --v 8.2`;
+    }
+    if ($("mj-spw")) $("mj-spw").textContent = packet.spw;
+    if ($("mj-beat-tag")) {
+      $("mj-beat-tag").textContent = st.customSeed
+        ? `CUSTOM · 0x${packet.register.revHex}`
+        : st.beatOffset === 0
+          ? `LIVE BEAT · 0x${packet.register.revHex}`
+          : `BEAT ${st.beatOffset > 0 ? `+${st.beatOffset}` : st.beatOffset} · 0x${packet.register.revHex}`;
+    }
 
     const params = new URLSearchParams({
-      pattern: st.pattern, order: String(st.order), depth: String(st.depth),
-      seed: String(st.seed), light: st.light, cycle: st.cycle, scale: st.scale,
+      lens: st.lens, pattern: st.pattern, order: String(st.order), depth: String(st.depth),
+      optics: st.optics, seed: String(st.seed), light: st.light, cycle: st.cycle,
+      aspect: st.aspect, scale: st.scale, plate: st.plate,
     });
+    if (st.beatOffset) params.set("offset", String(st.beatOffset));
     const holdHref = `/?${params}#image-seed`;
     $("seed-hold").setAttribute("href", holdHref);
     if (syncUrl) history.replaceState(null, "", holdHref);
 
     const texParams = new URLSearchParams({
       pattern: st.pattern, order: String(st.order), depth: String(st.depth),
-      seed: String(st.seed), light: st.light, scale: st.scale, format: "tile",
+      seed: String(st.seed), light: st.light, scale: st.scale,
+      sref: packet.srefStudy,
+      frame: TEXTURE_FRAME[st.aspect] ?? "square",
+      slice: PATTERN_SLICE[st.pattern] ?? "full",
+      format: packet.tile ? "tile" : "card",
     });
     $("seed-use").setAttribute("href", `https://texture.website/${folio.material}/~${folio.companion}?${texParams}`);
     $("seed-prop").setAttribute("href", `https://spwashi.com/play/rpg-wednesday/#prop-${prop}`);
@@ -503,24 +882,85 @@ if (imageSeed) {
     blobUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     const printLink = $("seed-print");
     printLink.setAttribute("href", blobUrl);
-    printLink.setAttribute("download", `mutex-seed-${st.pattern}-${st.order}x${st.depth}-${st.seed}.svg`);
+    printLink.setAttribute("download", `mutex-seed-${st.lens}-${st.pattern}-${st.order}x${st.depth}-${st.seed}.svg`);
+    if (pushTape) recordTape();
+    else renderTape();
   };
 
-  for (const name of ["pattern", "order", "depth", "light", "cycle", "scale"]) {
+  for (const name of ["lens", "pattern", "order", "depth", "optics", "light", "cycle", "aspect", "scale", "plate"]) {
     pick(name).addEventListener("change", () => {
       const val = pick(name).value;
       st[name] = (name === "order" || name === "depth") ? Number(val) : val;
+      if (name === "lens") st.aspect = MIDJOURNEY_LENSES[st.lens].defaultAspect;
       drawSeed(true);
     });
   }
+  const stepBeat = (delta) => {
+    st.beatOffset = Math.max(-96, Math.min(96, st.beatOffset + delta));
+    st.customSeed = false;
+    const next = liveBeat(st.beatOffset);
+    st.seed = next.seed;
+    st.light = next.light;
+    st.cycle = next.cycle;
+    drawSeed(true);
+  };
+  $("prev-beat")?.addEventListener("click", () => stepBeat(-1));
+  $("next-beat")?.addEventListener("click", () => stepBeat(1));
   $("new-seed")?.addEventListener("click", () => {
     st.seed = (((Math.imul(st.seed, 1664525) + 1013904223) >>> 0) % 999_983) + 1;
+    st.customSeed = true;
+    drawSeed(true);
+  });
+  $("mutate-chord")?.addEventListener("click", () => {
+    const lensKeys = Object.keys(MIDJOURNEY_LENSES);
+    const patKeys = Object.keys(patterns);
+    const optKeys = Object.keys(MIDJOURNEY_OPTICS);
+    const nextSeed = (((Math.imul(st.seed ^ (liveAcquires * 2654435761), 1664525) + 1013904223) >>> 0) % 999_983) + 1;
+    st.seed = nextSeed;
+    st.lens = lensKeys[nextSeed % lensKeys.length];
+    st.pattern = patKeys[(nextSeed >> 3) % patKeys.length];
+    st.optics = optKeys[(nextSeed >> 5) % optKeys.length];
+    st.order = 3 + ((nextSeed >> 7) % 10);
+    st.depth = 1 + ((nextSeed >> 11) % 5);
+    st.aspect = MIDJOURNEY_LENSES[st.lens].defaultAspect;
+    st.customSeed = true;
     drawSeed(true);
   });
   $("live-seed")?.addEventListener("click", () => {
-    Object.assign(st, liveBeat());
+    st.customSeed = false;
+    Object.assign(st, liveBeat(0));
     drawSeed(true);
   });
+  $("copy-prompt")?.addEventListener("click", async () => {
+    const btn = $("copy-prompt");
+    if (!navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText($("seed-prompt").value);
+      btn.textContent = "Copied prompt";
+    } catch {
+      btn.textContent = "Select below";
+    }
+    setTimeout(() => { btn.textContent = "Copy prompt"; }, 1800);
+  });
+  $("seed-png")?.addEventListener("click", () => {
+    if (!lastPacket) return;
+    const canvas = drawPatternCanvas(st, lastPacket);
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mutex-mj-${st.lens}-${st.pattern}-${st.seed}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }, "image/png");
+  });
+  onLiveBeatAdvance = () => {
+    if (!st.customSeed && st.beatOffset === 0) {
+      Object.assign(st, liveBeat(0));
+      drawSeed(false, false);
+    }
+  };
   imageSeed.hidden = false;
   drawSeed(false);
 }

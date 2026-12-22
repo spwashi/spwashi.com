@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { CSP_HOME, CSP_NOW, FOLIO_SOURCES, SCHEDULE, carried, carriedWithWorker, paintLock } from '../carry.mjs';
 import { ICONS } from '../src/icon.js';
 import { assertIconPng } from '../../lib/png.js';
-import { CYCLES, DIAL, FOLIOS, FOLIO_SYNERGIES, PRIME_SUBDIVISIONS, TURN_MS, clockLine, countdown, cycleFor, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, nextTurnIn, nowLine, primesOf, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from '../src/lock.js';
+import { CRT_MODULUS, CYCLES, DIAL, FOLIOS, FOLIO_SYNERGIES, MIDJOURNEY_ASPECTS, MIDJOURNEY_LENSES, MIDJOURNEY_OPTICS, PRIME_SUBDIVISIONS, TURN_MS, cellularGlyphOf, clockLine, countdown, crtIndexOf, cycleFor, dayOf, dialOf, folioSynergyOf, holderFor, isoWeek, midjourneyPacket, nextTurnIn, nowLine, primesOf, registerOf, seedLine, seedOf, seenAt, sinceWords, turnLine, turnOf } from '../src/lock.js';
 import { parse } from '../../../public/js/semantic/spw-workbench-reader.js';
 import { parse as parsePinned } from '../../spw-quest/assets/parser/2026.10.13/reader.min.js';
 
@@ -280,4 +280,60 @@ test('shared folio-pattern.js produces deterministic radial symmetry identical t
   assert.equal(svgA, svgB);
   assert.match(svgA, /^<svg /);
   assert.ok(patternPhrase(spec).includes('8-fold radial symmetry'));
+});
+
+test('algopunk register satisfies exact CRT residues, bilateral 5x5 glyph symmetry, and beat/acquire incrementation', () => {
+  assert.equal(CRT_MODULUS, 3 * 7 * 13 * 37 * 97);
+  const moments = ['2026-12-03T07:19:00Z', '2026-12-18T16:41:00Z', '2026-12-30T22:55:00Z'];
+  for (const iso of moments) {
+    const now = new Date(iso);
+    const holder = holderFor(now);
+    const reg0 = registerOf(holder, now, { acquires: 1, beatOffset: 0 });
+    const regNext = registerOf(holder, now, { acquires: 1, beatOffset: 1 });
+    const regAcq = registerOf(holder, now, { acquires: 2, beatOffset: 0 });
+    assert.ok(reg0.crt >= 0 && reg0.crt < CRT_MODULUS);
+    assert.equal(reg0.crt % 3, reg0.chord.p3);
+    assert.equal(reg0.crt % 7, reg0.chord.p7);
+    assert.equal(reg0.crt % 13, reg0.chord.p13);
+    assert.equal(reg0.crt % 37, reg0.chord.p37);
+    assert.equal(reg0.crt % 97, reg0.chord.p97);
+    assert.equal(crtIndexOf(reg0.chord), reg0.crt);
+    assert.notEqual(reg0.seed, regNext.seed, 'stepping +1 beat advances the seed');
+    assert.notEqual(reg0.revHex, regAcq.revHex, 'acquiring the lock increments the hex revision');
+    assert.equal(reg0.glyph.length, 25);
+    assert.equal(reg0.glyph[12], true, 'center lock cell stays anchored');
+    for (let row = 0; row < 5; row += 1) {
+      assert.equal(reg0.glyph[row * 5 + 0], reg0.glyph[row * 5 + 4], `row ${row} outer symmetry`);
+      assert.equal(reg0.glyph[row * 5 + 1], reg0.glyph[row * 5 + 3], `row ${row} inner symmetry`);
+    }
+    assert.notDeepEqual(cellularGlyphOf(reg0.seed, 1, 0), cellularGlyphOf(reg0.seed, 2, 0), 'thread acquires mutate the 5x5 stamp');
+  }
+});
+
+test('Midjourney Seed Forge derives novel V8.2 packets and parser-verified Spw lines across all lenses and optics', () => {
+  const now = new Date('2026-12-22T20:13:00Z');
+  const holder = holderFor(now);
+  assert.equal(Object.keys(MIDJOURNEY_LENSES).length, 6);
+  assert.equal(Object.keys(MIDJOURNEY_OPTICS).length, 5);
+  assert.equal(MIDJOURNEY_ASPECTS.length, 5);
+  const prompts = new Set();
+  for (const lens of Object.keys(MIDJOURNEY_LENSES)) {
+    for (const optics of Object.keys(MIDJOURNEY_OPTICS)) {
+      const packet = midjourneyPacket(holder, now, { lens, optics, pattern: 'seam', order: 7, depth: 3 });
+      assert.ok(whole(packet.spw), `${packet.spw} reads whole on both parsers`);
+      assert.match(packet.prompt, /--v 8\.2/);
+      assert.match(packet.prompt, /--seed \d+/);
+      assert.match(packet.prompt, /--ar \d+:\d+/);
+      assert.match(packet.prompt, /--s \d+/);
+      assert.match(packet.prompt, /--c \d+/);
+      assert.match(packet.prompt, /--no text, letters, logo, watermark$/);
+      prompts.add(packet.prompt);
+    }
+  }
+  assert.equal(prompts.size, 30, 'every lens x optics combination produces a distinct prompt');
+  const home = readFileSync(path.join(assets, 'index.html'), 'utf8');
+  for (const id of ['algo-register', 'algo-glyph', 'vernier-ring', 'turn-reticle', 'beat-bits', 'breath-bar', 'prev-beat', 'next-beat', 'mutate-chord', 'copy-prompt', 'seed-png', 'seed-tape', 'mj-flags', 'mj-spw']) {
+    assert.ok(home.includes(`id="${id}"`), `index.html carries #${id}`);
+  }
+  assert.ok(readFileSync(path.join(assets, 'now/index.html'), 'utf8').includes('id="now-seed"'));
 });

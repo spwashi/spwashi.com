@@ -309,7 +309,7 @@ const WATCH_MS = 3 * 3_600_000;
  *   - watch (0..7, 3-hour UTC slice + lighting name)
  *   - beat (13-minute prime quantum inside the hold + progress 0..1)
  *   - breath (7-second micro-pulse inside the beat)
- *   - chord: coprime residues over [3, 7, 13, 37, 97] (980,767 unique beats)
+ *   - chord: coprime residues over [3, 7, 13, 37, 97] (979,797 unique beats)
  */
 export function primesOf(holder, now) {
   const since = Date.parse(holder.since);
@@ -379,5 +379,250 @@ export function folioSynergyOf(holder, now) {
       canvas: `https://factshift.center/?spw=${encodeURIComponent(line)}`,
       quest: `https://spw.quest/build?script=${encodeURIComponent(line)}#build`,
     },
+  };
+}
+
+/* ---------- Algopunk digital register & novel Midjourney seed forge ---------- */
+
+export const CRT_MODULUS = 3 * 7 * 13 * 37 * 97; // 979,797 coprime beat states
+
+/**
+ * Six compositional render archetypes for Midjourney V8.2. Each translates the
+ * same temporal lock beat and radial cut geometry into a distinct physical or
+ * algopunk visual discipline.
+ */
+export const MIDJOURNEY_LENSES = Object.freeze({
+  algopunk: Object.freeze({
+    id: "algopunk",
+    label: "Algopunk hardware plate",
+    defaultAspect: "4:5",
+    defaultTile: false,
+    stylizeBias: 180,
+    chaosBias: 12,
+    weirdBias: 60,
+    srefStudy: "pine-resin",
+    describe: (ctx) =>
+      `hand-etched copper circuit plate potted in beeswax and ${ctx.material}, ${ctx.phrase}, punchcard prime perforations (${ctx.chordTag}), phosphor oscilloscope reticle ticks, tactile brutalist bevels, dark anodized brass housing`,
+  }),
+  tile: Object.freeze({
+    id: "tile",
+    label: "Seamless material tile",
+    defaultAspect: "1:1",
+    defaultTile: true,
+    stylizeBias: 120,
+    chaosBias: 6,
+    weirdBias: 0,
+    srefStudy: "honeycomb-wax",
+    describe: (ctx) =>
+      `seamless material surface study on ${ctx.material} laminated with ${ctx.companion}, ${ctx.phrase}, subtle hand-ruled registration grain, edge-to-edge uniform relief`,
+  }),
+  architectural: Object.freeze({
+    id: "architectural",
+    label: "Cutaway chamber maquette",
+    defaultAspect: "16:9",
+    defaultTile: false,
+    stylizeBias: 240,
+    chaosBias: 10,
+    weirdBias: 25,
+    srefStudy: "mycelium-paper",
+    describe: (ctx) =>
+      `architectural scale model of a quiet sanctuary chamber cut from ${ctx.material} and ${ctx.companion}, radial skylight oculus echoing ${ctx.phrase}, raking shadow shafts, museum maquette craft`,
+  }),
+  botanical: Object.freeze({
+    id: "botanical",
+    label: "Speculative specimen folio",
+    defaultAspect: "4:5",
+    defaultTile: false,
+    stylizeBias: 210,
+    chaosBias: 14,
+    weirdBias: 45,
+    srefStudy: "cicada-wing",
+    describe: (ctx) =>
+      `archival natural-history specimen plate mounted on ${ctx.material} with translucent ${ctx.companion} wings, mineral-botanical hybrid structure showing ${ctx.phrase}, copperplate vernier ruler ticks along margin`,
+  }),
+  monolith: Object.freeze({
+    id: "monolith",
+    label: "Brutalist signal totem",
+    defaultAspect: "9:16",
+    defaultTile: false,
+    stylizeBias: 260,
+    chaosBias: 16,
+    weirdBias: 40,
+    srefStudy: "pine-resin",
+    describe: (ctx) =>
+      `weathered cast ceramic and brushed brass temporal lock monolith in still mist, recessed hexagonal aperture bearing ${ctx.phrase}, carved ${ctx.material} relief bands, quiet monumental scale`,
+  }),
+  "ui-artifact": Object.freeze({
+    id: "ui-artifact",
+    label: "Tactile synth faceplate",
+    defaultAspect: "16:9",
+    defaultTile: false,
+    stylizeBias: 160,
+    chaosBias: 8,
+    weirdBias: 30,
+    srefStudy: "honeycomb-wax",
+    describe: (ctx) =>
+      `overhead industrial design photograph of a bespoke field-recorder and clockwork synthesizer faceplate, dark walnut and ${ctx.material} inlay, engraved radial dial geometry (${ctx.phrase}), warm amber micro-LEDs and knurled brass dials`,
+  }),
+});
+
+/** Optical / photographic capture finishes paired with any Midjourney lens. */
+export const MIDJOURNEY_OPTICS = Object.freeze({
+  macro: Object.freeze({ id: "macro", label: "100mm macro bellows", cue: "100mm macro bellows lens, crisp micro-relief texture, shallow raking edge light" }),
+  flatbed: Object.freeze({ id: "flatbed", label: "Orthographic flatbed scan", cue: "orthographic high-resolution flatbed archival scan, even cross-polarized illumination, zero lens distortion" }),
+  shift: Object.freeze({ id: "shift", label: "4x5 architectural shift", cue: "4x5 large-format tilt-shift film photograph, razor edge geometry, fine natural grain" }),
+  copy: Object.freeze({ id: "copy", label: "Cross-polarized copy stand", cue: "cross-polarized museum copy-stand documentation, matte shadow control, true pigment fidelity" }),
+  anamorphic: Object.freeze({ id: "anamorphic", label: "Anamorphic tungsten plate", cue: "anamorphic medium-format tungsten cinema plate, subtle amber halation, deep wax shadows" }),
+});
+
+export const MIDJOURNEY_ASPECTS = Object.freeze(["1:1", "4:5", "16:9", "9:16", "21:9"]);
+
+const CYCLE_SIGNALS = Object.freeze({
+  A: Object.freeze({ name: "amber-ledger", hex: "#ffc53d", ink: "#ff9f43" }),
+  B: Object.freeze({ name: "phosphor-teal", hex: "#7be8c7", ink: "#a7e3b4" }),
+  C: Object.freeze({ name: "logic-violet", hex: "#d9bcff", ink: "#ffc53d" }),
+});
+
+/**
+ * Exact Chinese Remainder Theorem index in [0, 979,797) for a prime chord
+ * (p3, p7, p13, p37, p97). Pairwise coprime inverses are precomputed constants.
+ */
+export function crtIndexOf({ p3, p7, p13, p37, p97 }) {
+  const sum =
+    p3 * 326_599 * 1 +
+    p7 * 139_971 * 6 +
+    p13 * 75_369 * 5 +
+    p37 * 26_481 * 10 +
+    p97 * 10_101 * 15;
+  return ((sum % CRT_MODULUS) + CRT_MODULUS) % CRT_MODULUS;
+}
+
+/**
+ * Deterministic 5x5 bilaterally symmetric algopunk cellular bit-matrix (25 booleans)
+ * stepped by seed hash, prime beat, and live thread acquire count.
+ */
+export function cellularGlyphOf(seedNumber, acquires = 0, breath = 0) {
+  let state = ((seedNumber >>> 0) ^ Math.imul((acquires + 1) >>> 0, 2654435761) ^ Math.imul((breath + 1) >>> 0, 2246822519)) >>> 0;
+  const nextBit = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return ((state >>> 24) & 1) === 1;
+  };
+  const grid = new Array(25).fill(false);
+  for (let row = 0; row < 5; row += 1) {
+    const a = nextBit();
+    const b = nextBit();
+    const c = nextBit();
+    grid[row * 5 + 0] = a;
+    grid[row * 5 + 1] = b;
+    grid[row * 5 + 2] = c;
+    grid[row * 5 + 3] = b;
+    grid[row * 5 + 4] = a;
+  }
+  // Keep center cell anchored so the 5x5 stamp always reads as a centered lock mark.
+  grid[12] = true;
+  return grid;
+}
+
+/**
+ * Algopunk digital design register for any moment (or stepped beat offset).
+ * Increments deterministically across cycles, hour turns, 13-minute prime beats,
+ * 7-second breaths, and live thread acquires.
+ */
+export function registerOf(holder, now, { acquires = 0, beatOffset = 0 } = {}) {
+  const steppedDate = beatOffset ? new Date(now.getTime() + beatOffset * BEAT_MS) : now;
+  const activeHolder = beatOffset ? holderFor(steppedDate) : holder;
+  const s = seedOf(activeHolder, steppedDate);
+  const crt = crtIndexOf(s.chord);
+  const revNum = ((s.epochBeat + acquires) >>> 0) & 0xffff;
+  const revHex = revNum.toString(16).toUpperCase().padStart(4, "0");
+  const glyph = cellularGlyphOf(s.number, acquires, s.breath);
+  const signal = CYCLE_SIGNALS[activeHolder.cycle] ?? CYCLE_SIGNALS.A;
+  // Deterministic Midjourney parameter drifts bounded to clean studio ranges.
+  const stylize = 80 + (s.chord.p37 * 15);
+  const chaos = (s.chord.p13 * 2) + s.chord.p3;
+  const weird = s.chord.p7 * 25;
+  return {
+    holder: activeHolder,
+    at: steppedDate.toISOString(),
+    beatOffset,
+    acquires,
+    seed: s.number,
+    hex: s.hex.toUpperCase(),
+    revHex,
+    crt,
+    crtModulus: CRT_MODULUS,
+    chord: s.chord,
+    beat: s.beat,
+    breath: s.breath,
+    turn: s.turn,
+    watch: s.watch,
+    signal,
+    glyph,
+    tuning: { stylize, chaos, weird },
+  };
+}
+
+/**
+ * Derive a complete, novel Midjourney V8.2 prompt packet + parser-verified Spw
+ * forge expression from a lock register and visual seed knobs.
+ */
+export function midjourneyPacket(holder, now, opts = {}) {
+  const reg = registerOf(holder, now, {
+    acquires: Number.isFinite(opts.acquires) ? opts.acquires : 0,
+    beatOffset: Number.isFinite(opts.beatOffset) ? opts.beatOffset : 0,
+  });
+  const cycle = Object.hasOwn(FOLIO_SYNERGIES, opts.cycle) ? opts.cycle : reg.holder.cycle;
+  const folio = FOLIO_SYNERGIES[cycle] ?? FOLIO_SYNERGIES.A;
+  const lens = MIDJOURNEY_LENSES[opts.lens] ?? MIDJOURNEY_LENSES.algopunk;
+  const optics = MIDJOURNEY_OPTICS[opts.optics] ?? MIDJOURNEY_OPTICS.macro;
+  const aspect = MIDJOURNEY_ASPECTS.includes(opts.aspect) ? opts.aspect : lens.defaultAspect;
+  const tile = typeof opts.tile === "boolean" ? opts.tile : lens.defaultTile;
+  const seed = Number.isInteger(opts.seed) && opts.seed >= 0 ? opts.seed : reg.seed;
+  const light = typeof opts.light === "string" && opts.light ? opts.light : reg.watch.light;
+  const scale = typeof opts.scale === "string" && opts.scale ? opts.scale : "close";
+  const pattern = typeof opts.pattern === "string" && opts.pattern ? opts.pattern : "seam";
+  const order = Number.isInteger(opts.order) ? opts.order : 6;
+  const depth = Number.isInteger(opts.depth) ? opts.depth : 3;
+  const phrase = typeof opts.phrase === "string" && opts.phrase
+    ? opts.phrase
+    : `${order}-fold radial symmetry, ${depth} nested contours`;
+
+  const stylize = Math.min(750, Math.max(50, Math.round((reg.tuning.stylize + lens.stylizeBias) / 2)));
+  const chaos = Math.min(40, Math.max(0, Math.round((reg.tuning.chaos + lens.chaosBias) / 2)));
+  const weird = lens.weirdBias > 0 ? Math.min(300, Math.round((reg.tuning.weird + lens.weirdBias) / 2)) : 0;
+
+  const chordTag = `p${reg.chord.p13}·p${reg.chord.p37}·p${reg.chord.p97}`;
+  const material = folio.material.replace(/-/g, " ");
+  const companion = folio.companion.replace(/-/g, " ");
+  const body = lens.describe({ material, companion, phrase, chordTag, light, scale, revHex: reg.revHex });
+
+  const flags = [
+    `--ar ${aspect}`,
+    ...(tile ? ["--tile"] : []),
+    `--s ${stylize}`,
+    `--c ${chaos}`,
+    ...(weird > 0 ? [`--w ${weird}`] : []),
+    `--seed ${seed}`,
+    "--v 8.2",
+    "--no text, letters, logo, watermark",
+  ];
+  const prompt = `${body}, ${scale} framing, ${light} light, ${optics.cue} ${flags.join(" ")}`;
+  const lensTag = lens.id.replace(/-/g, "_");
+  const spw = `=forge[${cycle}]{${lensTag}, ${pattern}, o${order}_d${depth}}(s${seed})<mj_v8_2>`;
+
+  return {
+    register: reg,
+    cycle,
+    lens: lens.id,
+    optics: optics.id,
+    aspect,
+    tile,
+    seed,
+    stylize,
+    chaos,
+    weird,
+    srefStudy: lens.srefStudy,
+    spw,
+    prompt,
   };
 }
