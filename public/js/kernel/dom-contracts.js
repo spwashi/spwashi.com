@@ -677,12 +677,10 @@ export function prefersReducedMotion(doc = globalThis.document) {
    hover)' queries independently and combined them into a three-way token
    with its own vocabulary and precedence. Sharing these two booleans lets
    each caller keep its own output tokens (coarse/fine, hover/touch,
-   hoverless/coarse/fine, ...) without re-typing the query. Named to match
-   image-metaphysics.js's existing isCoarsePointerEnvironment rather than
-   adding a third naming style; that file and the *Event(event) variants in
-   region-menu.js/brace-gestures.js (per-interaction pointerType, not an
-   environment query) are a separate consolidation, out of scope here — see
-   .spw/audits/pointer-device-detection-2026-09.spw. */
+   hoverless/coarse/fine, ...) without re-typing the query. Every module asks
+   here (pointer-answer.test.mjs holds that). measurement.js mirrors the answer
+   to html[data-spw-pointer-mode] for CSS; it is a copy, never an override. The *Event(event) checks in region-menu.js and
+   brace-gestures.js ask a different thing: which pointer made this touch. */
 export function isCoarsePointerEnvironment(view = globalThis) {
   return view?.matchMedia?.('(pointer: coarse)')?.matches === true;
 }

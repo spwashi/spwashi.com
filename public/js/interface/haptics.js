@@ -31,7 +31,7 @@
 
 import { isNavigationChrome } from '/public/js/kernel/navigation-chrome.js';
 import { bus } from '/public/js/kernel/bus.js';
-import { COMPONENT_KIND_MIRROR_SELECTOR, groundInteraction, isOwnAffordanceTarget, observeAddedMatches, prefersReducedMotion, writeRuntimeDatasetValues } from '/public/js/kernel/dom-contracts.js';
+import { COMPONENT_KIND_MIRROR_SELECTOR, groundInteraction, isCoarsePointerEnvironment, isOwnAffordanceTarget, observeAddedMatches, prefersReducedMotion, writeRuntimeDatasetValues } from '/public/js/kernel/dom-contracts.js';
 import { guardCall } from '/public/js/kernel/dom-render.js';
 import { runCriticalPath } from '/public/js/kernel/storage-utils.js';
 import { resolvePopoverPosition } from '/public/js/kernel/viewport.js';
@@ -132,16 +132,12 @@ const DOUBLE_TAP_MS = 340;
 let lastPrimeTap = { target: null, at: 0 };
 
 
-function isCoarsePointer() {
-  return Boolean(window.matchMedia?.('(pointer: coarse)')?.matches);
-}
-
 function holdPrimeDelayMs() {
-  return isCoarsePointer() ? HOLD_PRIME_DELAY_COARSE_MS : HOLD_PRIME_DELAY_MS;
+  return isCoarsePointerEnvironment() ? HOLD_PRIME_DELAY_COARSE_MS : HOLD_PRIME_DELAY_MS;
 }
 
 function holdSlopPx() {
-  return isCoarsePointer() ? HOLD_SLOP_COARSE_PX : HOLD_SLOP_PX;
+  return isCoarsePointerEnvironment() ? HOLD_SLOP_COARSE_PX : HOLD_SLOP_PX;
 }
 
 /** Short device tick. Quiet when the reader asked for less motion. */

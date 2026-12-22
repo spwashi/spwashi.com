@@ -6,6 +6,8 @@
  * coarse pointers stay still (gesture-state-refinement). Capture freezes.
  */
 
+import { isCoarsePointerEnvironment } from '/public/js/kernel/dom-contracts.js';
+
 const HOST_SELECTOR = '[data-spw-texture-slice]';
 const FAMILIES = Object.freeze(['paper', 'linen', 'harlequin', 'wash']);
 const SLICE_CLASS = 'spw-texture-slice';
@@ -75,11 +77,6 @@ function prefersReducedMotion() {
     || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
 }
 
-function isCoarsePointer() {
-  return document.documentElement.dataset.spwPointerMode === 'coarse'
-    || window.matchMedia?.('(pointer: coarse)')?.matches === true;
-}
-
 function isCapturing() {
   return Boolean(document.documentElement.dataset.spwCaptureMode);
 }
@@ -114,7 +111,7 @@ function parallaxAmount() {
 }
 
 function canParallax() {
-  return !prefersReducedMotion() && !isCoarsePointer() && !isCapturing();
+  return !prefersReducedMotion() && !isCoarsePointerEnvironment() && !isCapturing();
 }
 
 function resetParallax(host) {

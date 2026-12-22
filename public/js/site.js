@@ -5,6 +5,7 @@ import {
 import {
   FEATURE_CLUSTER_CONTRACT,
   describeFeatureClusterElement,
+  isCoarsePointerEnvironment,
   writeDatasetValue,
 } from './kernel/dom-contracts.js';
 import {
@@ -335,8 +336,7 @@ function shouldPrefetchRuntimeResources(ctx) {
   // the fold. Explicit eager timing remains the QA/editor escape hatch.
   if (ctx.runtimePolicy.timing !== 'eager') {
     const pocket = window.matchMedia?.('(max-width: 45rem)').matches;
-    const coarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
-    if (pocket || coarsePointer) return false;
+    if (pocket || isCoarsePointerEnvironment()) return false;
   }
 
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;

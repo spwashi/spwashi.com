@@ -10,7 +10,7 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
-import { NATIVE_CONTROL_SELECTOR } from '/public/js/kernel/dom-contracts.js';
+import { isCoarsePointerEnvironment, NATIVE_CONTROL_SELECTOR } from '/public/js/kernel/dom-contracts.js';
 import { readJson, writeJson, STORAGE_KEYS } from '/public/js/kernel/storage-utils.js';
 import {
     readVisitedMap,
@@ -122,10 +122,6 @@ const HOST_RESIZE_OBSERVER = typeof ResizeObserver === 'function'
 
 const getMedium = (host) => (host.querySelector('svg') ? 'vector' : 'raster');
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const isCoarsePointerEnvironment = () => (
-    document.documentElement.dataset.spwPointerMode === 'coarse'
-    || window.matchMedia?.('(pointer: coarse)')?.matches === true
-);
 
 function getHostRuntime(host) {
     let runtime = HOST_RUNTIME.get(host);

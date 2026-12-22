@@ -15,7 +15,7 @@
 import { getActiveRecentPathMemory } from '/public/js/semantic/accent-palette.js';
 import { bus } from '/public/js/kernel/bus.js';
 import { escapeAttr as escapeAttribute, escapeHtml } from '/public/js/kernel/dom-render.js';
-import { writeDatasetValues } from '/public/js/kernel/dom-contracts.js';
+import { isCoarsePointerEnvironment, writeDatasetValues } from '/public/js/kernel/dom-contracts.js';
 import {
   normalizeRouteHref,
   parseRouteList,
@@ -120,15 +120,15 @@ let _onUpdate = () => {};
 /* ── Device & String Utilities ──────────────────────────────────────────── */
 
 export function getInteractionHint() {
-  const isCoarse = window.matchMedia?.('(pointer: coarse)').matches;
-  if (isCoarse) {
+  if (isTouchPrimary()) {
     return 'tap to ground, long-press to inspect, swipe to cycle';
   }
   return 'click to ground, hold to inspect, swipe or arrow keys to cycle';
 }
 
+/** The primary pointer decides: a laptop with a touch screen is still told to click. */
 export function isTouchPrimary() {
-  return window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window;
+  return isCoarsePointerEnvironment();
 }
 
 export function ensureStableId(element, prefix) {

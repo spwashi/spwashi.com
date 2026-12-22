@@ -27,6 +27,7 @@ import {
   SPW_DEBUG_QA_PRESETS,
 } from './debug-qa-posture.js';
 import { getLayoutShiftAudit } from './layout-shift-audit.js';
+import { isCoarsePointerEnvironment } from '/public/js/kernel/dom-contracts.js';
 
 export const SPW_LAYOUT_QA_CONTRACT = Object.freeze({
   id: 'layout-qa',
@@ -133,7 +134,7 @@ export function snapshotPageSizing(doc = document) {
     tokens,
     main: mainRect,
     measureBand,
-    pointerCoarse: globalThis.matchMedia?.('(pointer: coarse)')?.matches ?? false,
+    pointerCoarse: isCoarsePointerEnvironment(),
     reducedMotion: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false,
   };
 }
