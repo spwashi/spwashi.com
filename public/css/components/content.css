@@ -267,13 +267,15 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 }
 
 /* Cluster C — stages stay single-column flex even if display:grid is used for gap.
-   Missing flow is treated as stack so a late JS write of the attribute does not reflow. */
+   Missing flow is treated as stack so a late JS write of the attribute does not reflow.
+   A hero split has said how it lays out (frames.css), so it is not missing a flow: read as
+   one, it became a column that kept the split's align-items: start, and its children folded. */
 :where(
-  .spw-frame:not([data-spw-composition-flow]):not([hidden]),
+  .spw-frame:not([data-spw-composition-flow], [data-spw-anatomy="hero-split"]):not([hidden]),
   :is(.spw-panel, .frame-panel):not([data-spw-composition-flow]):not([hidden]),
   .mode-panel:not([data-spw-composition-flow]):not([hidden]),
-  [data-spw-kind="frame"]:not([data-spw-composition-flow]):not([hidden]),
-  [data-spw-box-model="stage"]:not([data-spw-composition-flow]):not([hidden]),
+  [data-spw-kind="frame"]:not([data-spw-composition-flow], [data-spw-anatomy="hero-split"]):not([hidden]),
+  [data-spw-box-model="stage"]:not([data-spw-composition-flow], [data-spw-anatomy="hero-split"]):not([hidden]),
   .spw-frame[data-spw-composition-flow="stack"]:not([hidden]),
   :is(.spw-panel, .frame-panel)[data-spw-composition-flow="stack"]:not([hidden]),
   .mode-panel[data-spw-composition-flow="stack"]:not([hidden]),
@@ -746,6 +748,11 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   }
 }
 
+/* The grid is auto-fit, so it needs the column's width to fit anything into. */
+:where(.spw-panel, .frame-panel, .frame-card) > :where(.spw-character-card-grid) {
+  align-self: stretch;
+}
+
 
 /* ==========================================================================
    19. Reference cards
@@ -1008,6 +1015,8 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
    list itself has room. Surfaces may recolor; they should not re-invent the grid. */
 :where(.syntax-list) {
   container: syntax-list / inline-size;
+  /* A size container has no width of its own: it fills its column or folds. */
+  align-self: stretch;
   display: grid;
   gap: var(--component-gap-tight, 0.55rem);
   margin-block: 0.4rem 0;

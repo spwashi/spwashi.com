@@ -205,7 +205,8 @@
 
 :where(body[data-spw-surface="curriculum"] .curriculum-modules-grid) {
   display: grid;
-  grid-template-columns: 1fr;
+  /* From the grid's own width: the desk can seat this region in a 256px column. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: clamp(0.75rem, 1.6vw, 1rem);
   align-items: stretch;
 }
@@ -484,10 +485,6 @@
     column-gap: 1.4rem;
   }
 
-  :where(body[data-spw-surface="curriculum"] .curriculum-modules-grid) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   :where(body[data-spw-surface="curriculum"] .progress-map) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -536,10 +533,6 @@
 
   :where(body[data-spw-surface="curriculum"] .curriculum-tracks-grid > :nth-child(3):last-child ol) {
     grid-template-columns: 1fr;
-  }
-
-  :where(body[data-spw-surface="curriculum"] .curriculum-modules-grid) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   :where(body[data-spw-surface="curriculum"] .progress-map) {

@@ -1077,7 +1077,7 @@ body[data-spw-surface="topics"] #topics-register > .topic-photo-card img {
   object-fit: cover;
 }
 
-@media (min-width: 72rem) {
+@container (min-width: 60rem) {
   body[data-spw-surface="topics"] #topics-register[data-spw-anatomy="hero-split"][data-spw-image-hero="true"] {
     grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem);
     column-gap: clamp(0.95rem, 2vw, 1.3rem);
@@ -1142,8 +1142,8 @@ body[data-spw-surface="topics"] #topics-register > .topic-photo-card img {
   }
 }
 
-/* Illustrated topic routes. /topics/ never sets data-spw-image-hero, so the
-   hero-split rules above stay inert and the register lays out as flex. The
+/* Illustrated topic routes. /topics/ never sets data-spw-image-hero, so it
+   takes the shared hero split (frames.css), not the rules above. The
    board shrink-wrapped to its heading (~230px) and a viewport query then forced
    four ~45px tracks. The board takes the register's whole measure in any
    parent (flex column, flex wrap, or grid) without opting into a hero layout. */

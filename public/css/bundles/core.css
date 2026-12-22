@@ -112,7 +112,11 @@ main > aside {
 article:not([data-spw-floating-chrome="true"]),
 section:not([data-spw-floating-chrome="true"]),
 aside:not([data-spw-floating-chrome="true"]) {
-  contain: inline-size style;
+  /* Never inline-size here. It takes away an element's own width, so a section
+     folded to its border wherever a parent sizes to content, then sprang open
+     when a later rule lifted it on arrival. min-width: 0 above already stops a
+     long word from widening a track. */
+  contain: style;
 }
 
 :where(main > article),
@@ -4385,7 +4389,8 @@ main {
 @media (min-width: 72rem) and (max-width: 82rem) {
   :where(body[data-spw-layout="split"]) main,
   main[data-spw-layout="split"] {
-    grid-template-columns: minmax(0, 1fr) minmax(12.5rem, max-content);
+    /* Bounded: max-content let a rail with one long line take the whole page. */
+    grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 16rem);
     column-gap: clamp(0.75rem, 1.4vw, 1rem);
   }
 }
@@ -21936,6 +21941,12 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   align-content: start;
 }
 
+/* Every child takes the whole row unless the split below seats it. Left to
+   auto-place, a bridge or a board took one track of twelve. */
+:where([data-spw-anatomy="hero-split"]) > * {
+  grid-column: 1 / -1;
+}
+
 :where([data-spw-anatomy="hero-split"]) > [data-spw-slot="body"] {
   display: grid;
   gap: var(--spw-surface-gap, var(--space-md, 1rem));
@@ -21978,7 +21989,7 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
       .topic-hero-copy,
       .recipe-hero-copy
     ) {
-      grid-column: 1 / span 6;
+      grid-column: 1 / span 7;
       grid-row: 2;
     }
 
@@ -21991,9 +22002,21 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
       width: 100%;
     }
 
-    :where([data-spw-anatomy="hero-split"]:has(> :is(figure, [data-spw-slot="figure"]))) > [data-spw-slot="actions"] {
-      grid-column: 1 / span 7;
+    /* A second picture stands under the first. The copy spans both, and the
+       last row takes its extra height so the pictures stay together. */
+    :where([data-spw-anatomy="hero-split"]:has(> [data-spw-slot="figure"] ~ [data-spw-slot="figure"])) {
+      grid-template-rows: auto auto 1fr;
+    }
+
+    :where([data-spw-anatomy="hero-split"] > [data-spw-slot="figure"]) ~ [data-spw-slot="figure"] {
       grid-row: 3;
+    }
+
+    :where([data-spw-anatomy="hero-split"]:has(> [data-spw-slot="figure"] ~ [data-spw-slot="figure"])) > :is(
+      [data-spw-slot="body"],
+      .topic-hero-copy
+    ) {
+      grid-row: 2 / span 2;
     }
   }
 }
@@ -22498,13 +22521,15 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 }
 
 /* Cluster C — stages stay single-column flex even if display:grid is used for gap.
-   Missing flow is treated as stack so a late JS write of the attribute does not reflow. */
+   Missing flow is treated as stack so a late JS write of the attribute does not reflow.
+   A hero split has said how it lays out (frames.css), so it is not missing a flow: read as
+   one, it became a column that kept the split's align-items: start, and its children folded. */
 :where(
-  .spw-frame:not([data-spw-composition-flow]):not([hidden]),
+  .spw-frame:not([data-spw-composition-flow], [data-spw-anatomy="hero-split"]):not([hidden]),
   :is(.spw-panel, .frame-panel):not([data-spw-composition-flow]):not([hidden]),
   .mode-panel:not([data-spw-composition-flow]):not([hidden]),
-  [data-spw-kind="frame"]:not([data-spw-composition-flow]):not([hidden]),
-  [data-spw-box-model="stage"]:not([data-spw-composition-flow]):not([hidden]),
+  [data-spw-kind="frame"]:not([data-spw-composition-flow], [data-spw-anatomy="hero-split"]):not([hidden]),
+  [data-spw-box-model="stage"]:not([data-spw-composition-flow], [data-spw-anatomy="hero-split"]):not([hidden]),
   .spw-frame[data-spw-composition-flow="stack"]:not([hidden]),
   :is(.spw-panel, .frame-panel)[data-spw-composition-flow="stack"]:not([hidden]),
   .mode-panel[data-spw-composition-flow="stack"]:not([hidden]),
@@ -22977,6 +23002,11 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
   }
 }
 
+/* The grid is auto-fit, so it needs the column's width to fit anything into. */
+:where(.spw-panel, .frame-panel, .frame-card) > :where(.spw-character-card-grid) {
+  align-self: stretch;
+}
+
 
 /* ==========================================================================
    19. Reference cards
@@ -23239,6 +23269,8 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
    list itself has room. Surfaces may recolor; they should not re-invent the grid. */
 :where(.syntax-list) {
   container: syntax-list / inline-size;
+  /* A size container has no width of its own: it fills its column or folds. */
+  align-self: stretch;
   display: grid;
   gap: var(--component-gap-tight, 0.55rem);
   margin-block: 0.4rem 0;

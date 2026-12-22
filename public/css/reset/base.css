@@ -109,7 +109,11 @@ main > aside {
 article:not([data-spw-floating-chrome="true"]),
 section:not([data-spw-floating-chrome="true"]),
 aside:not([data-spw-floating-chrome="true"]) {
-  contain: inline-size style;
+  /* Never inline-size here. It takes away an element's own width, so a section
+     folded to its border wherever a parent sizes to content, then sprang open
+     when a later rule lifted it on arrival. min-width: 0 above already stops a
+     long word from widening a track. */
+  contain: style;
 }
 
 :where(main > article),
