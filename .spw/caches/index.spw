@@ -213,6 +213,7 @@
 @texture_style_studies_2026_12: ~"./texture-style-studies-2026-12.spw"  # align: refracted-glass and brass-weave style-reference studies and provenance vs procedural tiles
 @topic_share_images_2026_12: ~"./topic-share-images-2026-12.spw"  # align: subject-grounded topic share images across software, site design, craft, and fermentation
 @spw_dimensional_spawners_2026_12: ~"./spw-dimensional-spawners-2026-12.spw"  # prime: zero-dep script spawners (S1–S4) for interactive dimensionality, maintainability best practices, and multi-agent creative handoff
+@career_academic_dimensions_2026_12: ~"./career-academic-dimensions-2026-12.spw"  # prime: verified repo artifacts mapped onto four career evidence tracks and five academic/scholarly tracks with zero invented credentials
 
 operation = "align"
 fixity = "tending"
@@ -357,6 +358,7 @@ fixity = "tending"
   texture_style_studies_2026_12 = @texture_style_studies_2026_12
   topic_share_images_2026_12 = @topic_share_images_2026_12
   spw_dimensional_spawners_2026_12 = @spw_dimensional_spawners_2026_12
+  career_academic_dimensions_2026_12 = @career_academic_dimensions_2026_12
 }[reg=facet]
 
 ^"cache_rules"{

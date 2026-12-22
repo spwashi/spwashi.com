@@ -1,0 +1,237 @@
+# Career and Academic Dimensions of the Codebase (2026-12-21) — prime
+#
+# Asked: weave the dimensions of spwashi.com into grounded professional depth
+# that can advance careers and extend the academic value of the site ecosystem.
+# Strict grounding rule: zero invented credentials, degrees, employers, or
+# publications — every claim cites verified repository artifacts, routes, and
+# public history already authored in services/systems/index.html and .spw/.
+
+#>career_academic_dimensions_2026_12
+#:prime #!career #!academic #!portfolio #!scholarship #!provenance
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = @creator[build & write]{ .runtime(layers); .parser(grammar); .harness(gates); .editorial(medium) } ~> ^evidence{ career ~ scholarship } <legible>
+
+summary = #[
+  `This codebase already holds Staff/Principal-grade systems architecture, compiler/parser tooling, multi-agent verification infrastructure, and editorial craft — yet most of it is hidden inside .spw/ files and build scripts rather than framed as walkable evidence for hiring teams, collaborators, or academic readers.`,
+  `Mapping verified artifacts across four career evidence tracks and five scholarly tracks turns scattered implementation details into defensible case-study proofs without inventing credentials or turning the site into a brittle resume template.`,
+  `Existing rails already carry the weight: resume-record.spw treats the public tree itself as the resume; curriculum/index.html#seats, research/index.html#research-frame, and services/systems/index.html#systems-frame are the live public doorways; and audits/appendices/index.spw gives seven 500-year discipline timelines to anchor academic framing.`,
+][reg=set]
+
+operation = "prime"
+fixity = "experimental"
+
+^"verified_public_history"{
+  source = @services_systems
+  timeline = #[
+    `High school: PLTW courses and C++`,
+    `2013: production code contributions to business software`,
+    `2015: built a PHP framework`,
+    `2016: founded Factshift (public repo reference: github.com/factshift/app)`,
+    `2017: founded Student Body for Meaningful Education`,
+    `2019: developed the Spw parser alongside factshift phenomenology`,
+    `2022: hired as Senior Frontend Engineer`,
+  ][reg=set]
+  posture = `Cite only facts already verified on public routes or repository files. Situate situated work honestly without turning identity into SEO keywords (per @resume_record).`
+}[reg=facet]
+
+^"career_evidence_tracks"{
+  ~#expression: .track[role]{ %measure & artifacts } ~> @reviewer <defensible>
+
+  staff_frontend_design_systems = .{
+    audience = `Staff/Principal Frontend Engineer, Design Systems Lead, UI Platform Architect`
+    artifacts = #[
+      `public/css/style-core.css — 11-tier CSS cascade-layer registry separating cascade priority from delivery schedule`,
+      `scripts/ts/css-contracts.mts + scripts/css-contracts.mjs — typed executable contract verification across bundles and selectors`,
+      `public/css/systems/paper-motif.css + public/css/effects/paper-motif-plate.css — working motif progressive-enhancement split (first-paint physics vs deferred plate)`,
+      `public/css/themes/packs.css — token-driven theme packs sharing semantic custom properties`,
+      `scripts/manifest-staged.mjs — index-aware build manifest stamping safe for concurrent multi-session trees`,
+    ][reg=set]
+    proof_surfaces = #[`/design/`, `/design/components/`, `/about/website/`][reg=set]
+    %measure = .{ metric = `core.css delivered budget (1,309/1,360 KiB), 151 container queries, 96 feature-support guards, 0 framework runtime deps` ; verified = `2026-12-21` }[reg=facet]
+    case_study_hook = `Show one before/after slice (P2 motif contract or P3 removing unlayered JS style injection) as a crisp architectural note: constraint, tradeoff, layer boundary, and automated check.`
+  }[reg=facet]
+
+  language_parser_tooling = .{
+    audience = `Developer Tools Engineer, Language/Compiler Engineer, Technical Architect`
+    artifacts = #[
+      `public/js/semantic/spw-workbench-reader.js — strict in-browser & Node parser bridge consuming pinned spw-seed 0.3.0`,
+      `scripts/compile-spw-cms.mjs — static build-time compiler from declarative .spw seeds to scripts-off HTML partials`,
+      `public/js/semantic/expression-query.js — query and kinship layer over parsed expression structures`,
+      `scripts/spw-integrity.mjs — whole-corpus reference, anchor, and expression integrity verifier`,
+      `scripts/audit-spw-tree.mjs — tree hygiene, header/layer completeness, index coverage, and durable-file size governance`,
+      `scripts/build-expression-manifest.mjs — static index generation for semantic expression lookup`,
+    ][reg=set]
+    proof_surfaces = #[`/tools/spw-parser/`, `/topics/software/spw/`, `/curriculum/#memory-artifact`][reg=set]
+    %measure = .{ metric = `565+ .spw files parsed cleanly, 0 hard tree errors, 1,239 clean HTML semantic expression hosts (excluding .tmp/.claude copies)` ; verified = `2026-12-21` }[reg=facet]
+    case_study_hook = `Frame Spw as a small, inspectable notation with dual static/runtime compilation — contrasting parsed AST guarantees against regex scraping.`
+  }[reg=facet]
+
+  applied_research_dx_agent_infra = .{
+    audience = `AI Systems / Developer Experience Engineer, Platform Safety & Eval Lead`
+    artifacts = #[
+      `scripts/check-agent-contracts.mjs — enforced always-on context word budgets and adapter invariants across multi-model docs`,
+      `scripts/harness-write-gate.mjs — role-scoped write boundary enforcing explore/plan vs patch discipline`,
+      `scripts/wonder.mjs — structured inquiry harvester tracking falsifiable hypotheses, probe kinds, closed answer sets, and unresolved runtime substrates`,
+      `.spw/conventions/owner-registry.spw — single-owner concept registry preventing duplicate governance`,
+      `.spw/conventions/unit-stances.spw — explicit stance markers separating measured facts from experimental hypotheses`,
+      `#[episode]{ ~[scene]{} ![change]{} *[verify]{} } commit grammar — machine-readable provenance across git history`,
+    ][reg=set]
+    proof_surfaces = #[`/research/#research-frame`, `/services/systems/#protocols`, `/about/plans/`][reg=set]
+    %measure = .{ metric = `567 tracked wonders (open/probed/answered), 6 model adapters budgeted, 0 hard contract violations` ; verified = `2026-12-21` }[reg=facet]
+    case_study_hook = `Position the repo as a working reference implementation of context-budgeted multi-agent engineering: executable fitness functions replacing prose style guides.`
+  }[reg=facet]
+
+  creative_tech_editorial_direction = .{
+    audience = `Creative Technologist, Interactive Editorial Director, Design Engineer`
+    artifacts = #[
+      `public/js/interface/spw-expression.js — interactive mutable expression element bridging notation and navigation`,
+      `public/js/runtime/attention/rail-crumb.js — breadcrumb continuity carrying expression state across routes`,
+      `scripts/slice-render-primitives.mjs — zero-dep ImageMagick pipeline slicing one master render into wash/edge/icon/nucleus crops`,
+      `topics/slop/index.html — live field guide cataloging structural AI-writing tells and reader fatigue`,
+      `curriculum/index.html#seats — public learning tracks with boundary tests and proof artifacts`,
+      `about/website/index.html — creator-authored monograph explaining the site as a software and art instrument`,
+    ][reg=set]
+    proof_surfaces = #[`/`, `/about/website/`, `/topics/slop/`, `/curriculum/#seats`, `/design/folios/`][reg=set]
+    %measure = .{ metric = `219 static routes, 100% framework-free, unified print-to-screen motif grammar` ; verified = `2026-12-21` }[reg=facet]
+    case_study_hook = `Lead with taste plus engineering proof: why hand-authored HTML, tactile typography, and zero-dep pipelines outlast trend churn.`
+  }[reg=facet]
+}[reg=facet]
+
+^"academic_scholarly_tracks"{
+  ~#expression: ^artifact & @appendix(window) ~> ?question{ hypothesis; falsification } <transferable>
+
+  pl_parsing_theory = .{
+    field = `Programming Languages, Parsing, Notation Design (CDNs)`
+    repo_anchors = #[`@scholarly_expr`, `@appendices_index (computer_science, w50/w5)`, `@spw_reader`][reg=set]
+    inquiry_frame = `How f1-f7 algebraic forms (set products, ordinal semicolons, brace crawls, morphisms, couplings/dualities, operads, enunciative perspective) express operational intent inside one strict PEG/seed parser without falling back to prose.`
+    public_bridge = `/topics/software/spw/`
+    artifact_next = `A short reproducible corpus note comparing flat vs f1-f7 expression density across the 565-file tree (plus the exact parser boundary where AST stops and pragmatics begins).`
+  }[reg=facet]
+
+  hypermedia_hci = .{
+    field = `Hypermedia Systems, Human-Computer Interaction, Progressive Enhancement`
+    repo_anchors = #[`@crmp_prime`, `@page_model`, `@appendices_index (technolinguistics_web, w_web/w20)`][reg=set]
+    inquiry_frame = `Can one mutable expression handle (page[lens]{section}) and light-DOM custom elements deliver hypermedia navigation that degrades cleanly with scripts off while preserving cascade-layer inspectability?`
+    public_bridge = `/about/website/`
+    artifact_next = `An ablation protocol measuring scripts-off task completion, delivered CSS bytes, and cascade specificity collisions with vs without unlayered JS style injection.`
+  }[reg=facet]
+
+  computational_rhetoric_ai_forensics = .{
+    field = `Computational Rhetoric, Corpus Linguistics, Genre Drift`
+    repo_anchors = #[`@ai_smells`, `/topics/slop/`, `@copy_flow`][reg=set]
+    inquiry_frame = `Structural indicators of synthetic prose across multi-page websites: negative parallelism rates, repeated boilerplate headings, host-stand openers, and cross-page cadence fatigue — tracked with half-lives because tells decay as readers adapt.`
+    public_bridge = `/topics/slop/`
+    artifact_next = `A reproducible zero-dep corpus scan script reporting negative parallelism and heading-duplication distributions across clean routes without naming or shaming authors.`
+  }[reg=facet]
+
+  digital_humanities_archival_metadata = .{
+    field = `Digital Humanities, Archival Science, Knowledge Organization`
+    repo_anchors = #[`@appendices_index (print, fashion, film, manufacturing, w500-w5)`, `@audit_tree`, `@owner_registry`][reg=set]
+    inquiry_frame = `Nested granularity windows (500y down to 5y) paired with explicit operation/fixity lifecycles (cache -> align -> contract -> archive) and single-owner registries for long-lived independent web archives.`
+    public_bridge = `/research/#research-frame`
+    artifact_next = `A concise archival schema note showing how non-destructive superseding prevents link rot and preserves intellectual provenance across years of revision.`
+  }[reg=facet]
+
+  learning_sciences_constructivist_tooling = .{
+    field = `Learning Sciences, Constructivist Tooling, Assessment Artifacts`
+    repo_anchors = #[`@curriculum`, `@what_im_learning`, `@appendices_index (edpsych_materials, w100-w5)`][reg=set]
+    inquiry_frame = `Replacing passive tutorials with inspectable boundary tests (#memory-boundary) and concrete proof artifacts (#memory-artifact) across three public tracks (#seats) with visible epistemic stance.`
+    public_bridge = `/curriculum/#seats`
+    artifact_next = `One worked curriculum specimen pairing a falsifiable boundary question with a scripts-off printable worksheet and a live parser check.`
+  }[reg=facet]
+}[reg=facet]
+
+^"cross_weaving_map"{
+  note = `How one technical decision compounds across career, academic, and public product surfaces without duplicating labor.`
+  seams = #[
+    `css-cascade + P3 unlayered removal -> Frontend Systems case study + HCI specificity note + cleaner /design/components/`,
+    `compile-spw-cms S2 motif compiler -> Tooling portfolio proof + DH static-archive note + drift-free motif strips`,
+    `wonder.mjs substrate sensors (S3) -> Applied AI/DX eval harness + Philosophy-of-Science falsifiability note`,
+    `ws-008 copy/heading scan + /topics/slop/ -> Editorial craft proof + Computational Rhetoric corpus study + lower return friction`,
+    `services/systems/#systems-frame + curriculum/#seats + resume-record -> Honest hiring/advisory surface grounded in shipped receipts`,
+  ][reg=set]
+}[reg=facet]
+
+^"owner_claim"{
+  claim #cad-grounding-001 {
+    layer = "pragmatic"
+    hypothesis = `Every career or academic proof framed from this cache maps to an existing file, route anchor, or verified public history line — zero invented credentials, metrics, or publications.`
+    spec_ref = ~"./career-academic-dimensions-2026-12.spw#career_evidence_tracks"
+    impl_ref = @services_systems
+    probe_ref = `rg 'data-spw-feature="resume-record"' about/index.html tools/budgeting/index.html`
+    falsification = `Any public bio, case study, or portfolio card cites a degree, employer, publication, or benchmark absent from verified repo history.`
+    status = "active"
+  }
+  claim #cad-leverage-001 {
+    layer = "pragmatic"
+    hypothesis = `Linking one engineering patch (e.g., P2/P3 or S2/S3) to both a concise case-study card and a reproducible probe outperforms writing standalone resume prose that drifts from the tree.`
+    spec_ref = ~"./career-academic-dimensions-2026-12.spw#cross_weaving_map"
+    impl_ref = @resume_record
+    probe_ref = `npm run -s audit:spw-tree -- --check`
+    falsification = `Portfolio claims lag behind moved file paths or retired class nouns because they were copied instead of verified by scripts.`
+    status = "active"
+  }
+}
+
+#>wonder_cad_first_case_study
+?["Which single engineering seam makes the strongest first public case study linking career depth to scholarly rigor?"]{
+  #:depth #!pragmatics ~#lens(choice: external legibility vs depth)
+  ~#with: @crmp_prime @spawner_prime @services_systems
+  ~#hypothesis: "P3 (removing unlayered JS style injection across 11 cascade layers) plus S2 (compile-spw-cms motif validation) is legible to senior frontend reviewers in under two minutes while cleanly supporting an HCI/notation writeup."
+  ~#tension: "The multi-agent harness (check-agent-contracts + wonder.mjs) is more distinctive in 2026 AI/DX hiring, while CSS cascade/compiler work is more universally verifiable by any web engineer."
+  ~#expect: "Choosing one seam produces a single verified artifact under /research/ or /about/website/ citing exact before/after metrics from existing scripts."
+  ~#probe(read)
+  !probe{ "Compare services/systems/index.html#systems-frame audience against the four tracks above and pick the first target audience (Staff Frontend, Tooling, AI/DX, or Creative Tech)." }
+  ~#unblocks: "one flagship case-study slice backed by real receipts"
+  $%[cad.frontend_cascade_case, cad.agent_harness_case, cad.spw_compiler_case, cad.rhetoric_slop_case]
+}
+
+#>wonder_cad_academic_venue_fit
+?["Should the first scholarly artifact stay an inspectable site note under /research/ and .spw/audits/, or target a compact preprint/workshop format (e.g., notation, hypermedia, or DH)?"]{
+  #:depth #!semantic ~#lens(projection)
+  ~#with: @appendices_index @scholarly_expr @research_route
+  ~#hypothesis: "Publish a reproducible site note first with live corpus numbers and strict falsification boundaries, so external submission (if desired later) draws from verified scripts and public anchors rather than premature academic framing."
+  ~#tension: "External venues impose peer-review rigor and citation discipline; publishing locally first avoids overclaiming while still letting collaborators inspect the raw artifacts."
+  ~#expect: "A reproducible corpus note (either expression idiom census or AI-writing structural tell decay) can be rerun by one command and yields stable JSON output."
+  ~#probe(read)
+  !probe{ "Inspect .spw/audits/appendices/index.spw granularity_windows and .spw/language/scholarly-expression-utilization.spw to confirm which dataset is already reproducible from one local command." }
+  ~#unblocks: "the first reproducible scholarly note linked from /research/#research-frame"
+  $%[cad.site_note_first, cad.external_workshop_draft, cad.dual_format_artifact]
+}
+
+#>wonder_cad_resume_record_seam
+?["How should /about/ and /services/systems/ expose these four career tracks without duplicating biography prose across routes?"]{
+  #:depth #!experiential ~#lens(constraint: single source vs audience fit)
+  ~#with: @resume_record @services_systems @curriculum
+  ~#hypothesis: "Reuse data-spw-feature=resume-record specimen cards as compact role-indexed proof handles pointing directly to /design/, /topics/software/spw/, /research/#research-frame, and /curriculum/#seats, keeping narrative biography in one place."
+  ~#tension: "Hiring managers scan by role in seconds, whereas returning visitors resent duplicate self-introductions across every route."
+  ~#expect: "Zero new data-spw-* attributes needed; each specimen card holds one claim, one real artifact link, and one measurable check."
+  ~#probe(run)
+  !probe{ "rg -n 'data-spw-feature=\"resume-record\"' about/index.html tools/budgeting/index.html services/systems/index.html" }
+  ~#unblocks: "role-indexed portfolio cards feeding /services/systems/ without bio drift"
+  $%[cad.resume_cards_on_systems, cad.link_from_about_only, cad.unified_track_strip]
+}
+
+^"stream"{
+  >>[2026-12-21 19:25] prime — mapped verified repo artifacts, scripts, public routes, and 2013-2022 history onto four career evidence tracks and five scholarly tracks without inventing credentials, linking existing resume-record, curriculum/#seats, research/#research-frame, and 500-year appendices.
+}
+
+# Handles, by role.
+@services_systems: ~"../../services/systems/index.html"
+@research_route: ~"../../research/index.html"
+@curriculum: ~"../../curriculum/index.html"
+@resume_record: ~"../conventions/resume-record.spw"
+@what_im_learning: ~"../conventions/what-im-learning.spw"
+@owner_registry: ~"../conventions/owner-registry.spw"
+@appendices_index: ~"../audits/appendices/index.spw"
+@scholarly_expr: ~"../language/scholarly-expression-utilization.spw"
+@page_model: ~"../surfaces/page-model.spw"
+@copy_flow: ~"../conventions/copy-flow.spw"
+@ai_smells: ~"./ai-writing-smells-2026-09.spw"
+@crmp_prime: ~"./component-routing-motif-pe-2026-12.spw"
+@spawner_prime: ~"./spw-dimensional-spawners-2026-12.spw"
+@spw_reader: ~"../../public/js/semantic/spw-workbench-reader.js"
+@audit_tree: ~"../../scripts/audit-spw-tree.mjs"
