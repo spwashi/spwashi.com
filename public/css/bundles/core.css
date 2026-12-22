@@ -20925,9 +20925,10 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
     padding: 0.68rem;
   }
 
-  /* Short labels can lead the first line of a pocket link. Operator
-     handles and richer card bodies keep their own grid and focus affordances. */
-  :where(.spw-route-bridge__links > li > a:not([data-spw-operator]):has(> strong:first-child + span:last-child)) {
+  /* Short labels can lead the first line of a pocket link. Richer card bodies
+     keep their own grid. An operator is no exception: scripts may add one on
+     arrival, and the line must not move when they do. */
+  :where(.spw-route-bridge__links > li > a:has(> strong:first-child + span:last-child)) {
     display: block;
     min-block-size: max(100%, 2.75rem);
     padding-block: 0.5rem;
@@ -20941,7 +20942,7 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
     word-break: normal;
   }
 
-  :where(.spw-route-bridge__links > li > a:not([data-spw-operator]) > strong:first-child:has(+ span:last-child)) {
+  :where(.spw-route-bridge__links > li > a > strong:first-child:has(+ span:last-child)) {
     margin-inline-end: 0.55em;
   }
 }
