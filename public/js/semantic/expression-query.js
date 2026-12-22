@@ -591,17 +591,77 @@ const THEME_PROFILE_TERMS = Object.freeze({
   'banked-ember': Object.freeze(['ember', 'dark', 'charge', 'mood', 'night', 'contrast', 'depth', 'fire']),
 });
 
+const CANONICAL_OPERATOR_ALIASES = Object.freeze({
+  '.': 'ground',
+  ground: 'ground',
+  baseline: 'ground',
+  intrinsic: 'ground',
+  '^': 'integration',
+  integration: 'integration',
+  object: 'integration',
+  integrate: 'integration',
+  '~': 'potential',
+  potential: 'potential',
+  ref: 'potential',
+  '@': 'perspective',
+  perspective: 'perspective',
+  situate: 'perspective',
+  '?': 'wonder',
+  wonder: 'wonder',
+  probe: 'wonder',
+  '!': 'action',
+  action: 'action',
+  act: 'action',
+  pragma: 'action',
+  '*': 'value',
+  value: 'value',
+  stream: 'value',
+  '#>': 'frame',
+  frame: 'frame',
+  address: 'frame',
+  '>': 'concept-edge',
+  'concept-edge': 'concept-edge',
+  route: 'concept-edge',
+  surface: 'concept-edge',
+  '<': 'concept',
+  concept: 'concept',
+  '[]': 'mode',
+  mode: 'mode',
+  select: 'mode',
+});
+
+function canonicalProfileOperator(raw = '') {
+  const key = String(raw || '').trim().toLowerCase();
+  return CANONICAL_OPERATOR_ALIASES[key] || key;
+}
+
 const LENS_AFFINITY_TERMS = Object.freeze({
-  reading: Object.freeze(['read', 'reading', 'editorial', 'narrative', 'prose', 'story', 'essay', 'person']),
-  systems: Object.freeze(['systems', 'system', 'syntax', 'runtime', 'kernel', 'structure', 'build', 'software', 'workbench', 'parser', 'lattice', 'machine']),
-  play: Object.freeze(['play', 'table', 'lore', 'game', 'boonhonk', 'magic', 'card', 'quest', 'world', 'rpg']),
-  studio: Object.freeze(['studio', 'art', 'craft', 'design', 'folio', 'material', 'texture', 'canvas', 'visual', 'making']),
-  syntax: Object.freeze(['syntax', 'grammar', 'parser', 'operator', 'operators', 'brace', 'token', 'ast']),
-  inspect: Object.freeze(['inspect', 'audit', 'diagnostics', 'probe', 'parse', 'structure', 'measure', 'receipt']),
-  workbench: Object.freeze(['workbench', 'parser', 'cli', 'lsp', 'seed', 'runtime', 'kernel']),
-  memory: Object.freeze(['memory', 'archive', 'folio', 'history', 'lineage', 'session', 'record', 'return']),
-  making: Object.freeze(['making', 'craft', 'build', 'workshop', 'practice', 'tool']),
-  reuse: Object.freeze(['reuse', 'portable', 'bundle', 'library', 'compose', 'token']),
+  reading: Object.freeze([
+    'read', 'reading', 'editorial', 'narrative', 'prose', 'story', 'essay', 'person',
+    'notes', 'field', 'kitchen', 'recipe', 'recipes', 'book', 'curriculum', 'topics', 'guide', 'dispatch', 'journal',
+  ]),
+  systems: Object.freeze([
+    'systems', 'system', 'syntax', 'runtime', 'kernel', 'structure', 'build', 'software', 'workbench', 'parser', 'lattice', 'machine',
+    'spw', 'component', 'components', 'css', 'layer', 'layers', 'tool', 'tools', 'protocol', 'architecture', 'audit', 'sense', 'gate',
+  ]),
+  play: Object.freeze([
+    'play', 'table', 'lore', 'game', 'boonhonk', 'magic', 'card', 'quest', 'world', 'rpg',
+    'character', 'characters', 'wednesday', 'pie', 'town', 'library', 'cast', 'session', 'campaign', 'wonder', 'scene',
+  ]),
+  studio: Object.freeze([
+    'studio', 'art', 'craft', 'design', 'folio', 'material', 'texture', 'canvas', 'visual', 'making',
+    'folios', 'print', 'prints', 'edition', 'editions', 'commission', 'support', 'funding', 'cards', 'offer', 'services', 'broadside', 'client', 'work',
+  ]),
+  syntax: Object.freeze(['syntax', 'grammar', 'parser', 'operator', 'operators', 'brace', 'token', 'ast', 'spw', 'expression']),
+  inspect: Object.freeze(['inspect', 'audit', 'diagnostics', 'probe', 'parse', 'structure', 'measure', 'receipt', 'sense', 'gate']),
+  workbench: Object.freeze(['workbench', 'parser', 'cli', 'lsp', 'seed', 'runtime', 'kernel', 'spw', 'tools']),
+  memory: Object.freeze(['memory', 'archive', 'folio', 'history', 'lineage', 'session', 'record', 'return', 'cache', 'receipt']),
+  making: Object.freeze(['making', 'craft', 'build', 'workshop', 'practice', 'tool', 'studio', 'folio']),
+  reuse: Object.freeze(['reuse', 'portable', 'bundle', 'library', 'compose', 'token', 'component', 'components']),
+  kernel: Object.freeze(['kernel', 'identity', 'invariant', 'invariants', 'core', 'ground', 'person', 'practice']),
+  lattice: Object.freeze(['lattice', 'medium', 'crossing', 'crossings', 'operator', 'operators', 'graph', 'routes']),
+  surface: Object.freeze(['surface', 'read', 'reading', 'orient', 'orientation', 'overview', 'entry']),
+  artifacts: Object.freeze(['artifacts', 'folio', 'folios', 'print', 'edition', 'receipt', 'specimen', 'studio']),
 });
 
 function splitProfileTerms(value = '') {
@@ -740,9 +800,11 @@ export function matchesActiveProfile(candidate = '', profile = {}) {
     }
   }
 
-  if (terms.operator && itemOperator && itemOperator === terms.operator) {
+  const normalizedTargetOp = canonicalProfileOperator(terms.operator);
+  const normalizedItemOp = canonicalProfileOperator(itemOperator);
+  if (normalizedTargetOp && normalizedItemOp && normalizedItemOp === normalizedTargetOp && lensPass.length === 0) {
     score += 2;
-    matchedTerms.push(itemOperator);
+    matchedTerms.push(normalizedItemOp);
     reasons.push('operator');
   }
 

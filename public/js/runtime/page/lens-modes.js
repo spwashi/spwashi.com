@@ -230,6 +230,13 @@ export function buildLensModeLocation(group, mode, locationRef = globalThis.loca
   return `${locationRef.pathname}?${params.toString()}${locationRef.hash || ''}`;
 }
 
+export function clearLensModeLocation(locationRef = globalThis.location || FALLBACK_LOCATION) {
+  const params = new URLSearchParams(locationRef.search || '');
+  params.delete('spw-lens');
+  const search = params.toString();
+  return `${locationRef.pathname}${search ? `?${search}` : ''}${locationRef.hash || ''}`;
+}
+
 function rememberLensMode(group, mode, view) {
   const history = view?.history;
   if (typeof history?.replaceState !== 'function' || !view.location) return;
@@ -237,6 +244,16 @@ function rememberLensMode(group, mode, view) {
     history.replaceState(history.state, '', buildLensModeLocation(group, mode, view.location));
   } catch {
     /* an address that cannot be rewritten keeps the seat for this visit only */
+  }
+}
+
+function forgetLensMode(view) {
+  const history = view?.history;
+  if (typeof history?.replaceState !== 'function' || !view.location) return;
+  try {
+    history.replaceState(history.state, '', clearLensModeLocation(view.location));
+  } catch {
+    /* ignore non-writable location history */
   }
 }
 
@@ -306,6 +323,7 @@ export function writeLensModeState({
   panels = null,
   root = document,
   source = 'mode-switch',
+  release = false,
   setTransientState = null,
 } = {}) {
   if (!group || !mode) return null;
@@ -377,9 +395,38 @@ export function writeLensModeState({
   const deepLink = buildLensModeDeepLink(group, resolvedMode, primaryHost, getLocationRef(doc));
   const lensImpact = activeButton?.dataset?.spwLensImpact
     || LENS_MODE_IMPACTS[resolvedMode] || `${group}-emphasis`;
+
+  // Commit document lens state and sustained session memory before evaluating
+  // profile reach so syncProfileCopySelections and matchesActiveProfile score
+  // the newly selected seat rather than the previous one.
+  doc.documentElement.dataset.spwActiveLensGroup = group;
+  doc.documentElement.dataset.spwActiveLensMode = resolvedMode;
+  doc.documentElement.dataset.spwActiveLensImpact = lensImpact;
+  // Route CSS reads the source to tell the seat a page opens on from one a
+  // reader or a link chose: the opening seat reweights nothing.
+  doc.documentElement.dataset.spwActiveLensSource = source;
+
+  const activeOperator = activeButton?.dataset?.spwOperator
+    || activeButton?.getAttribute?.('data-spw-operator')
+    || (source !== 'initial' ? readSustainedLens()?.operator : '')
+    || '';
+
+  if (release) {
+    forgetLensMode(view);
+    writeSustainedLens(null);
+  } else if (readerChose) {
+    rememberLensMode(group, resolvedMode, view);
+    const current = readSustainedLens();
+    writeSustainedLens({
+      mode: resolvedMode,
+      group,
+      operator: activeOperator,
+      filterMode: doc.documentElement?.dataset?.spwLensFilter || current?.filterMode || '',
+    });
+  }
+
   // The page's two readings of the seat, declared and parsed, plus profile reach
   // across cards/frames/copy layers when a reader or active profile drives the seat.
-  const activeOperator = activeButton?.dataset?.spwOperator || readSustainedLens()?.operator || '';
   const fieldResult = applyProfileLensField(doc, {
     mode: resolvedMode,
     operator: activeOperator,
@@ -396,6 +443,7 @@ export function writeLensModeState({
     host: primaryHost,
     reach,
   });
+  doc.documentElement.dataset.spwActiveLensFeedback = lensFeedback;
 
   for (const switchEl of findLensModeSwitches(buttons)) {
     switchEl.dataset.spwLensGroup = group;
@@ -422,24 +470,6 @@ export function writeLensModeState({
     host.dataset.spwDeepLinkState = `lens:${group}:${resolvedMode}`;
     host.dataset.spwLensDeepLink = deepLink;
     setTransientState?.(host);
-  }
-
-  doc.documentElement.dataset.spwActiveLensGroup = group;
-  doc.documentElement.dataset.spwActiveLensMode = resolvedMode;
-  doc.documentElement.dataset.spwActiveLensImpact = lensImpact;
-  doc.documentElement.dataset.spwActiveLensFeedback = lensFeedback;
-  // Route CSS reads the source to tell the seat a page opens on from one a
-  // reader or a link chose: the opening seat reweights nothing.
-  doc.documentElement.dataset.spwActiveLensSource = source;
-  if (readerChose) {
-    rememberLensMode(group, resolvedMode, view);
-    const current = readSustainedLens();
-    writeSustainedLens({
-      mode: resolvedMode,
-      group,
-      operator: activeButton?.dataset?.spwOperator || '',
-      filterMode: doc.documentElement?.dataset?.spwLensFilter || current?.filterMode || '',
-    });
   }
 
   return {

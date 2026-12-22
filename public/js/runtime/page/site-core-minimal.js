@@ -126,6 +126,7 @@ function bindModeGroups(ctx) {
       mode,
       buttons: groupButtons,
       source: options.source || 'mode-switch',
+      release: Boolean(options.release),
       setTransientState: (element) => setTransientState(element, options.initial ? 'settled' : 'changed'),
     });
     if (detail) ctx.bus.emit('frame:mode', detail);
@@ -141,6 +142,16 @@ function bindModeGroups(ctx) {
       const group = button.getAttribute('data-mode-group');
       const mode = button.getAttribute('data-set-mode');
       if (!group || !mode) return;
+      const activeSource = document.documentElement.dataset.spwActiveLensSource || 'initial';
+      const isEngagedSeat = button.getAttribute('aria-pressed') === 'true'
+        && document.documentElement.dataset.spwActiveLensMode === mode
+        && activeSource !== 'initial';
+      if (isEngagedSeat && !button.classList?.contains?.('is-carry-landed')) {
+        writeDatasetValue(document.documentElement, 'spwLensFilter', null);
+        syncFilterToggleControls();
+        applyMode(group, mode, { source: 'initial', initial: true, release: true });
+        return;
+      }
       applyMode(group, mode, { source: 'mode-switch' });
     };
     // Roving tabindex lives with the writer: arrows move within the group and

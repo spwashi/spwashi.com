@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   LENS_MODE_REQUEST_EVENT,
   buildLensModeLocation,
+  clearLensModeLocation,
   isReaderLensSource,
   requestLensMode,
   resolveLensRovingIndex,
@@ -11,6 +12,7 @@ import {
   lensFilterToggleCopy,
   resolveSustainedLensChoice,
   shouldUseLensViewTransition,
+  writeLensModeState,
 } from '../../public/js/runtime/page/lens-modes.js';
 import {
   applyProfileLensField,
@@ -143,12 +145,17 @@ function makeFakeEl(tagName = 'div', attrs = {}) {
       dataset[camel] = val;
     }
   }
+  makeFakeEl.matchesPanelGrid = true;
   const el = {
     tagName: tagName.toUpperCase(),
     parentElement: null,
     children,
     dataset,
     attrs: map,
+    style: {
+      props: new Map(),
+      setProperty(k, v) { this.props.set(k, String(v)); },
+    },
     getAttribute: (name) => (map.has(name) ? map.get(name) : null),
     setAttribute(name, value) {
       const next = String(value);
@@ -173,8 +180,12 @@ function makeFakeEl(tagName = 'div', attrs = {}) {
     },
     matches(selector) {
       const s = String(selector);
-      if (s.includes('.spw-card') && (map.get('class') || '').includes('spw-card')) return true;
-      if (s.includes('.frame-card') && (map.get('class') || '').includes('frame-card')) return true;
+      const cls = map.get('class') || '';
+      const parentCls = el.parentElement?.getAttribute?.('class') || '';
+      if (s.includes('.spw-card') && cls.includes('spw-card')) return true;
+      if (s.includes('.frame-card') && cls.includes('frame-card')) return true;
+      if (s.includes('.frame-grid > .spw-panel') && cls.includes('spw-panel') && parentCls.includes('frame-grid')) return true;
+      if (s.includes('.spw-panel[data-spw-lens-pass]') && cls.includes('spw-panel') && map.has('data-spw-lens-pass')) return true;
       if (s.includes('section.spw-frame[id]') && el.tagName === 'SECTION' && map.has('id')) return true;
       return false;
     },
@@ -295,4 +306,161 @@ test('applyProfileLensField weights matching cards as profile and keeps parent s
   assert.equal(matchCard.getAttribute('data-spw-lens-reach'), 'profile');
   assert.equal(otherCard.getAttribute('data-spw-lens-reach'), 'recede');
   assert.equal(section.getAttribute('data-spw-lens-reach'), null, 'parent section holding a matched card does not recede');
+});
+
+test('unmatched section.spw-frame landmarks never take recede, while grid .spw-panel cards do', () => {
+  const matchedSection = makeFakeEl('section', { id: 'systems-frame', class: 'spw-frame' });
+  const matchGrid = matchedSection.append(makeFakeEl('div', { class: 'frame-grid' }));
+  const matchPanel = matchGrid.append(makeFakeEl('article', {
+    class: 'spw-panel',
+    'data-spw-lens-pass': 'systems',
+  }));
+
+  const unmatchedSection = makeFakeEl('section', { id: 'play-frame', class: 'spw-frame' });
+  const unmatchedGrid = unmatchedSection.append(makeFakeEl('div', { class: 'frame-grid' }));
+  const unmatchedPanel = unmatchedGrid.append(makeFakeEl('article', {
+    class: 'spw-panel',
+    'data-spw-lens-pass': 'play',
+  }));
+  const editorialCallout = unmatchedSection.append(makeFakeEl('div', { class: 'spw-panel' }));
+
+  const targets = [matchedSection, matchPanel, unmatchedSection, unmatchedPanel, editorialCallout];
+  const fakeDoc = {
+    documentElement: {
+      dataset: {
+        spwActiveLensMode: 'systems',
+        spwActiveLensSource: 'mode-switch',
+      },
+    },
+    querySelector: (sel) => (String(sel).includes('[data-spw-lens-pass]') ? matchPanel : null),
+    querySelectorAll(sel) {
+      if (String(sel).includes('section.spw-frame[id], main .spw-card')) return targets;
+      return [];
+    },
+  };
+
+  const res = applyProfileLensField(fakeDoc, { mode: 'systems', source: 'mode-switch' });
+  assert.equal(res.profileMatched, 1);
+  assert.equal(matchPanel.getAttribute('data-spw-lens-reach'), 'profile');
+  assert.equal(unmatchedPanel.getAttribute('data-spw-lens-reach'), 'recede');
+  assert.equal(unmatchedSection.getAttribute('data-spw-lens-reach'), null, 'whole frame never recedes');
+  assert.equal(editorialCallout.getAttribute('data-spw-lens-reach'), null, 'standalone callout panel never recedes');
+});
+
+test('dark mode or theme pack alone does not dim non-matching cards on initial arrival', () => {
+  const darkCard = makeFakeEl('article', {
+    class: 'spw-card',
+    'data-spw-theme-affinity': 'banked-ember dark',
+  });
+  const plainCard = makeFakeEl('article', {
+    class: 'spw-card',
+    'data-spw-semantic-expression': 'recipes[reading]{kitchen}<craft>',
+  });
+  const fakeDoc = {
+    documentElement: {
+      dataset: {
+        spwColorMode: 'dark',
+        spwThemePack: 'banked-ember',
+        spwActiveLensMode: 'reading',
+        spwActiveLensSource: 'initial',
+      },
+    },
+    querySelector: () => null,
+    querySelectorAll: (sel) => (String(sel).includes('section.spw-frame[id], main .spw-card') ? [darkCard, plainCard] : []),
+  };
+
+  const prevSession = globalThis.sessionStorage;
+  globalThis.sessionStorage = makeFakeStorage();
+  try {
+    applyProfileLensField(fakeDoc, { mode: 'reading', source: 'initial' });
+    assert.equal(darkCard.getAttribute('data-spw-lens-reach'), 'profile');
+    assert.equal(plainCard.getAttribute('data-spw-lens-reach'), null, 'plain cards stay full contrast in dark mode');
+  } finally {
+    globalThis.sessionStorage = prevSession;
+  }
+});
+
+test('writeLensModeState updates active lens before scoring reach and supports releasing back to initial', () => {
+  const prevSession = globalThis.sessionStorage;
+  const storage = makeFakeStorage();
+  globalThis.sessionStorage = storage;
+  try {
+    const btnReading = makeFakeEl('button', {
+      'data-mode-group': 'now-lens',
+      'data-set-mode': 'reading',
+      'data-spw-operator': 'ground',
+      'aria-pressed': 'true',
+    });
+    const btnStudio = makeFakeEl('button', {
+      'data-mode-group': 'now-lens',
+      'data-set-mode': 'studio',
+      'data-spw-operator': 'perspective',
+      'aria-pressed': 'false',
+    });
+    const studioCard = makeFakeEl('article', {
+      class: 'spw-card',
+      'data-spw-semantic-expression': 'support[studio]{folios.commission}<now>',
+    });
+    const systemsCard = makeFakeEl('article', {
+      class: 'spw-card',
+      'data-spw-semantic-expression': 'gate[systems]{parser.sense}<runtime>',
+    });
+    const fakeDoc = {
+      nodeType: 9,
+      documentElement: {
+        dataset: {
+          spwActiveLensGroup: 'now-lens',
+          spwActiveLensMode: 'reading',
+          spwActiveLensSource: 'initial',
+        },
+      },
+      defaultView: {
+        location: { pathname: '/now/', search: '?spw-lens=now-lens%3Astudio', hash: '' },
+      },
+      querySelector: () => null,
+      querySelectorAll(sel) {
+        if (sel === '[data-spw-lens-reach]') {
+          return [studioCard, systemsCard].filter((el) => el.hasAttribute('data-spw-lens-reach'));
+        }
+        if (String(sel).includes('section.spw-frame[id], main .spw-card')) return [studioCard, systemsCard];
+        return [];
+      },
+    };
+
+    writeLensModeState({
+      group: 'now-lens',
+      mode: 'studio',
+      buttons: [btnReading, btnStudio],
+      panels: [],
+      root: fakeDoc,
+      source: 'mode-switch',
+    });
+
+    assert.equal(fakeDoc.documentElement.dataset.spwActiveLensMode, 'studio');
+    assert.equal(studioCard.getAttribute('data-spw-lens-reach'), 'profile', 'scores against newly clicked mode immediately');
+    assert.equal(systemsCard.getAttribute('data-spw-lens-reach'), 'recede');
+    assert.equal(readSustainedLens(storage)?.mode, 'studio');
+
+    // Releasing the active seat clears reach and sustained storage while keeping the seat active
+    writeLensModeState({
+      group: 'now-lens',
+      mode: 'studio',
+      buttons: [btnReading, btnStudio],
+      panels: [],
+      root: fakeDoc,
+      source: 'initial',
+      release: true,
+    });
+
+    assert.equal(fakeDoc.documentElement.dataset.spwActiveLensSource, 'initial');
+    assert.equal(readSustainedLens(storage), null);
+    assert.equal(studioCard.getAttribute('data-spw-lens-reach'), null);
+    assert.equal(systemsCard.getAttribute('data-spw-lens-reach'), null);
+    assert.equal(
+      clearLensModeLocation({ pathname: '/now/', search: '?spw-lens=now-lens%3Astudio&q=1', hash: '#studies' }),
+      '/now/?q=1#studies',
+    );
+  } finally {
+    globalThis.sessionStorage = prevSession;
+  }
 });

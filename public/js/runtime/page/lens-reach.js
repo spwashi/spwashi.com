@@ -25,7 +25,8 @@ export const LENS_REACH_LIFT = 1.8;
 export const LENS_REACH_MIN_HANDLES = 2;
 
 const FRAME_SELECTOR = 'section.spw-frame[id]';
-const PROFILE_TARGET_SELECTOR = 'section.spw-frame[id], main .spw-card, main .frame-card, main .spw-panel, main .spw-chip[data-spw-semantic-expression]';
+const PROFILE_TARGET_SELECTOR = 'section.spw-frame[id], main .spw-card, main .frame-card, main .spw-panel, main .spw-visual-link-card, main .home-discovery-card, main .spw-wisdom-card, main .returner-card, main .spw-chip[data-spw-semantic-expression]';
+const RECEDE_CARD_SELECTOR = '.spw-card, .frame-card, .frame-grid > .spw-panel, .spw-panel[data-spw-kind="card"], .spw-panel[data-spw-lens-pass], .spw-visual-link-card, .home-discovery-card, .spw-wisdom-card, .returner-card';
 const HANDLE_SELECTOR = '[data-spw-operator]';
 
 const DEFAULT_PROFILE_SETTINGS = Object.freeze({
@@ -39,12 +40,21 @@ const DEFAULT_PROFILE_SETTINGS = Object.freeze({
   density: 'minimal',
 });
 
-export function readActiveProfile(doc = globalThis.document, { sustained = undefined, carried = undefined, source = '' } = {}) {
+export function readActiveProfile(
+  doc = globalThis.document,
+  { sustained = undefined, carried = undefined, source = '', mode = '', operator: givenOperator = '' } = {},
+) {
   const dataset = doc?.documentElement?.dataset || {};
   const sustainedLens = sustained === undefined ? readSustainedLens() : sustained;
   const carriedIntent = carried === undefined ? readCarriedIntent() : carried;
 
-  const lens = String(dataset.spwActiveLensMode || sustainedLens?.mode || '').trim();
+  const activeSource = source || dataset.spwActiveLensSource || '';
+  const lens = String(
+    mode
+    || dataset.spwActiveLensMode
+    || (activeSource !== 'initial' ? sustainedLens?.mode : '')
+    || '',
+  ).trim();
   const themePack = String(dataset.spwThemePack || '').trim();
   const colorMode = String(dataset.spwColorMode || '').trim();
   const posture = String(dataset.spwExplorePosture || '').trim();
@@ -53,7 +63,12 @@ export function readActiveProfile(doc = globalThis.document, { sustained = undef
   const density = String(dataset.spwSemanticDensity || '').trim();
   const climate = String(dataset.spwDevelopmentalClimate || '').trim();
   const stance = String(dataset.spwMetacognitiveStance || '').trim();
-  const operator = String(carriedIntent?.operator || sustainedLens?.operator || '').trim();
+  const operator = String(
+    givenOperator
+    || carriedIntent?.operator
+    || (activeSource !== 'initial' ? sustainedLens?.operator : '')
+    || '',
+  ).trim();
   const filterMode = String(dataset.spwLensFilter || sustainedLens?.filterMode || '').trim();
 
   const hasCustomSetting = Boolean(
@@ -67,11 +82,9 @@ export function readActiveProfile(doc = globalThis.document, { sustained = undef
     || (density && density !== DEFAULT_PROFILE_SETTINGS.density),
   );
 
-  const activeSource = source || dataset.spwActiveLensSource || '';
   const hasActiveLensSignal = Boolean(
-    sustainedLens?.mode
-    || (lens && activeSource && activeSource !== 'initial')
-    || operator
+    (activeSource !== 'initial' && (lens || sustainedLens?.mode))
+    || Boolean(carriedIntent?.operator)
     || filterMode === 'matched',
   );
 
@@ -88,6 +101,7 @@ export function readActiveProfile(doc = globalThis.document, { sustained = undef
     stance,
     operator,
     filterMode,
+    hasActiveLens: hasActiveLensSignal,
     isCustom: hasCustomSetting || hasActiveLensSignal,
   };
 }
@@ -257,7 +271,7 @@ export function applyProfileLensField(
   doc = globalThis.document,
   { mode = '', operator = '', exclude = null, source = 'initial', profile: givenProfile = null } = {},
 ) {
-  const profile = givenProfile || readActiveProfile(doc, { source });
+  const profile = givenProfile || readActiveProfile(doc, { source, mode, operator });
   const copySummary = syncProfileCopySelections(doc, profile);
 
   const effectiveMode = mode || profile.lens || '';
@@ -270,8 +284,14 @@ export function applyProfileLensField(
     return { reachSummary, profileMatched: 0, copySummary, profile };
   }
 
+  // On initial arrival without an active lens choice, only non-default theme/color/posture
+  // settings should mark `profile` cards — not the page's passive opening seat token.
+  const reachProfile = (source === 'initial' && !profile.hasActiveLens)
+    ? { ...profile, lens: '', sustainedLens: '' }
+    : profile;
+
   const baseTokens = new Map();
-  if (hasReachTargets && effectiveMode && operator) {
+  if (hasReachTargets && effectiveMode && operator && (source !== 'initial' || profile.hasActiveLens)) {
     const entries = readLensReach(doc, { mode: effectiveMode, operator, exclude });
     reachSummary = writeLensReach(entries);
     for (const { frame, tokens } of entries) {
@@ -288,7 +308,7 @@ export function applyProfileLensField(
   const matchedEls = new Set();
   for (const el of targets) {
     if (el === exclude) continue;
-    const match = matchesActiveProfile(readCandidateSpwMetadata(el), profile);
+    const match = matchesActiveProfile(readCandidateSpwMetadata(el), reachProfile);
     const tokens = baseTokens.get(el) ? new Set(baseTokens.get(el)) : new Set();
     if (match.matched) {
       tokens.add('profile');
@@ -309,12 +329,15 @@ export function applyProfileLensField(
     return false;
   };
 
-  const allowRecede = matchedTotal > 0 && (profile.filterMode === 'matched' || profile.isCustom || source !== 'initial');
+  const allowRecede = Boolean(
+    matchedTotal > 0
+    && (profile.filterMode === 'matched' || profile.hasActiveLens || source !== 'initial'),
+  );
   for (const { el, match, tokens } of results) {
     if (allowRecede && !match.matched && !tokens.has('declared') && !tokens.has('parsed') && !containsMatch(el)) {
       const hasSwitch = Boolean(el.querySelector?.('.mode-switch'));
-      const isCardOrFrame = el.matches?.('.spw-card, .frame-card, section.spw-frame[id]');
-      if (isCardOrFrame && !hasSwitch) {
+      const isRecedeCard = Boolean(el.matches?.(RECEDE_CARD_SELECTOR));
+      if (isRecedeCard && !hasSwitch) {
         tokens.clear();
         tokens.add('recede');
       }
