@@ -1,0 +1,140 @@
+# FactShift Abstract Design Direction (2026-12-22)
+#
+# operation: prime | fixity: tending
+# Scholarly Spw synthesis of factshift.center's abstract design direction:
+# architectural drafting ground, Spw-native menu topology, kinship clustering
+# physics, and self-describing component operads for payload composition,
+# operational pivoting, Midjourney still seeding, and concept-art direction.
+
+#>factshift_abstract_design_direction_2026_12
+#:cache #!factshift #!design #!operad #!physics #!menus #!prompt
+#:operation #!prime
+#:fixity #!tending
+#:layer #!semantics
+
+@scholarly_spw: ~"../language/scholarly-expression-utilization.spw"
+@context_inertia: ~"./factshift-context-inertia-2026-12.spw"
+@particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
+@navigation_physics: ~"./factshift-navigation-and-physics-2026-11.spw"
+@material_cohesion: ~"./material-reference-cohesion-2026-12.spw"
+@conversational_flow: ~"./conversational-flow-2027-practice-2026-12.spw"
+@factshift_anatomy: ~"../../workers/factshift-center/app/.spw/surfaces/anatomy.spw"
+@prompt_packet: ~"../../workers/factshift-center/app/src/ts/spw/prompt-packet.ts"
+@cluster_physics: ~"../../workers/factshift-center/app/src/ts/simulation/cluster-physics.ts"
+@factshift_version: ~"../../workers/factshift-center/version.json"
+
+operation = "prime"
+fixity = "tending"
+
+expression = { #>seal ~ ^tray }.{ ~loom ~> .field & ^vessel }.{ @reticle & *rack & !cabinet } ~> ^prompt(still ~ operad)<cockpit>
+
+^"thesis"{
+  claim #fs-design-001 {
+    layer = "semantic"
+    hypothesis = `When a spatial canvas unifies its ground and corner chrome under one architectural material contract, scans menus natively in Spw sigils, clusters loose tokens by kinship without contesting authored slots, and formalizes every landmark as a composable Spw operad, the interface becomes both a tactile thinking table and a self-describing prompt instrument.`
+    expression = cockpit[architectural]{ { ground, chrome, menus, physics } & (operad ~> !stage ~ ^prompt) }<cohesion>
+    *evidence = `App commits d9d746a and 0784b57 (carried in 2212882ad, deployed live as 94488ed9) pass 277/277 tests with 0 parse issues across all 9 operads, 4 algebraic joins, anatomy.spw, and emitted .spw prompt blocks.`
+    spec_ref = ~"./factshift-abstract-design-direction-2026-12.spw"
+    impl_ref = @prompt_packet
+    probe_ref = `npm --prefix workers/factshift-center/app test && npm run check:workers`
+    falsification = `Chrome pieces diverge in material tokens, menus hide Spw sigils behind plain prose, kinship clustering moves anchored slots, or any component operad fails spw-reader parsing.`
+    status = "active"
+  }
+}
+
+^"architectural_axioms"{
+  a1_drafting_ground = .field[limestone]{ matte_midtone, dot_grid_28px, vignette } & (ink_dark ~ rim_brass) & (contrast_auto ~ contrast_high)
+  a2_housing_parity  = #>chrome[obsidian]{ translucent, hairline_brass, top_sheen } ~> { #>seal, ?aperture, ^tray, !cabinet, @reticle }
+  a3_sigil_scanning  = menus[spw_native]{ prefix_sigil ~> peripheral_recognition } & !refuse[all_caps_sigil_distortion]
+  a4_kinship_physics = %cluster[loose]{ (colorindex ~ lead_sigil) & (constellation_cohesion ~ gutter_separation) } & !refuse[contest_anchors & wall_ricochet]
+  a5_operadic_organs = organ[self_describing]{ head[mode]{ body }<lens> } ~> { pivot(mode, lens), compose(morphism, coupling, duality, crawl), !stage, ^prompt }
+}[reg=facet]
+
+^"cockpit_operads"{
+  ~#source: @factshift_anatomy
+  naming_seal      = #>seal[sovereign]{ identity & { obsidian, brass } ~> ^title(corner) }<anchor>
+  inquiry_aperture = ?aperture[open]{ question ~ silence ~> !prompt(threshold) }<inquiry>
+  drafting_field   = .field[gravitational]{ { limestone, grid, tokens } & (cohesion ~ separation) ~> %settle }<plane>
+  folded_vessels   = ^vessel[nested]{ { rim, lip, tab } & (well ~ card) ~> =depth(chamber) }<containment>
+  focusing_reticle = @reticle[compass]{ { cross, oxblood_nub } & (origin ~> window) ~> !aim(center) }<perspective>
+  instrument_rack  = *rack[clustered]{ { &spw, ^story, $debug, #>query }.{ .node, ?filter, ~map }.{ @color, !reflex } }<lenses>
+  register_tray    = ^tray[ledger]{ { line; thread; scale } & (compact ~ drawer) ~> carry(corner) }<specimen>
+  syntax_loom      = ~loom[weave]{ { sigil; slot; brace } ~> !parse(field) & (coral ~ sage ~ amber) }<notation>
+  verb_cabinet     = !cabinet[indexed]{ { cluster; row; verb } & (lateral ~ expanded) ~> *receipt(foot) }<dispatch>
+}[reg=facet]
+
+^"menu_topology"{
+  instrument_rack = { &spw, ^story, $debug, #>query }.{ .node, ?filter, ~map }.{ @color, !reflex }
+  node_panel      = { .make, @select, ?inspect }.{ ^prompt, ^arrange }.{ $store, ~feel, !move }
+  register_tray   = { @edit, ^prompt, ?inspect }
+  verb_cabinet    = moment_lead ~> contiguous_category_cluster ~> lateral_turn ~> *receipt(foot)
+  prompt_targets  = { *midjourney, *concept_art, .spw } & { !copy, !stage, ~refresh, @spw }
+}[reg=facet]
+
+^"physics_regime"{
+  authored_sovereignty = { node_anchor, hand_pin, flight } ~> !refuse[cluster_pull]
+  kinship_key          = colorindex ~ lead_sigil
+  constellation_law    = (beyond_ideal ~> cohesion_inward) & (within_gutter ~> separation_outward)
+  wall_absorption      = edge_contact ~> velocity_scale(0.38) & !refuse[sharp_ricochet]
+  scene_coupling       = { field, parlour, hall, carnival, hush } ~> { %cohesion, %heat, =light }
+}[reg=facet]
+
+^"next_horizon"{
+  ~#note: "Four abstract evolution tracks primed for subsequent passes once browser stills are reviewed."
+
+  h1_material_grounds = .field[skin]{ limestone, vellum, slate, enamel } & (contrast_invariant ~> dark_node_ink)
+  h2_cluster_membranes = %cluster[loose] ~> ^halo[dashed]{ soft_contour ~ authored_well }
+  h3_still_choreography = { =labels[hidden]; tuck_chrome; aspect_frame } ~> ^seed(sref ~ iw) & *concept_art(sheet)
+  h4_live_operad_binding = !stage(organ[mode]{ body }<lens>) ~> (canvas_edit ~> live_ui_posture)
+}[reg=facet]
+
+^"measures"{
+  %cockpit_operads {
+    kind = "objective"
+    source = "workers/factshift-center/app/src/ts/spw/prompt-packet.ts INTERFACE_ANATOMY"
+    value = 9
+    unit = "parse-verified operads"
+  }
+  %composition_joins {
+    kind = "objective"
+    source = "workers/factshift-center/app/src/ts/spw/prompt-packet.ts CompositionJoin"
+    value = 4
+    unit = "algebraic joins (~>, &, ~, crawl)"
+  }
+  %wall_velocity_multiplier {
+    kind = "objective"
+    source = "workers/factshift-center/app/src/ts/simulation/forces.ts DEFAULT_BOUNDING_VELOCITY_MULTIPLIER"
+    value = 0.38
+    unit = "bounce retention ratio"
+  }
+  %app_unit_tests {
+    kind = "objective"
+    source = "npm --prefix workers/factshift-center/app test (2026-12-22, rev 0784b57)"
+    value = 277
+    unit = "passing tests"
+  }
+}
+
+#>wonder_factshift_cluster_membranes
+?["Should emergent %cluster constellations render faint dashed topographic halos around loose sibling tokens, or keep empty negative-space gutters so only authored braces carry drawn perimeters?"]{
+  #:depth #!spatial ~#lens(comparison)
+  ~#with: @cluster_physics @particle_animism @navigation_physics
+  ~#taste: "Reserve crisp recessed wells for authored braces; test whether subtle dashed kinship halos clarify color clusters or add visual noise."
+  ~#hypothesis: "A low-opacity halo that appears only while =contrast[high] or during @color selection keeps everyday drafting calm while making kinship boundaries inspectable on demand."
+  ~#expect: "Currently %cluster acts purely through velocity cohesion and gutter separation with 0 drawn SVG envelopes around loose clusters."
+  ~#tension: "Too many nested perimeters flatten the visual hierarchy between authored ^vessel chambers and emergent loose groups."
+  !probe{ "rg -n 'clusterForce|region-body' workers/factshift-center/app/src/" }
+  $%[clusters.gutterLegibility, clusters.perimeterNoise, clusters.stillSeedClarity]
+}
+
+#>wonder_factshift_self_modifying_operads
+?["When an author stages a component operad onto the drafting field via !stage and edits its [mode] or <lens> node on the canvas, should that mutation live-bind back into the real interface component?"]{
+  #:depth #!computational ~#lens(inquiry)
+  ~#with: @prompt_packet @factshift_anatomy @context_inertia
+  ~#taste: "Let the canvas inspect and reshape its own organs through the exact same grammar it uses for ideas, while keeping cancel/undo reversible."
+  ~#hypothesis: "Two-way binding on safe posture modes (e.g., ^vessel[folded] toggling brace folds, .field[still] toggling =labels[hidden], *rack[collapsed] collapsing the mode rail) turns the prompt workbench into a reflexive Spw cockpit."
+  ~#expect: "Currently !stage projects any pivoted or composed operad onto the simulation via setHeldLine() without mutating live UI posture back from node edits."
+  ~#tension: "Accidental live chrome mutation while brainstorming concept art could disorient the hand unless explicitly opted into via =bind[reflexive]."
+  !probe{ "rg -n 'stageBtn|setHeldLine' workers/factshift-center/app/src/js/ui/prompt-card.ts" }
+  $%[operads.roundtripSafeModes, operads.accidentalChromeShifts, operads.pivotDiscovery]
+}
