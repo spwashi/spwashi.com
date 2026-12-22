@@ -65,7 +65,7 @@ fixity = "experimental"
       `scripts/build-expression-manifest.mjs — static index generation for semantic expression lookup`,
     ][reg=set]
     proof_surfaces = #[`/tools/spw-parser/`, `/topics/software/spw/`, `/curriculum/#memory-artifact`][reg=set]
-    %measure = .{ metric = `565+ .spw files parsed cleanly, 0 hard tree errors, 1,239 clean HTML semantic expression hosts (excluding .tmp/.claude copies)` ; verified = `2026-12-21` }[reg=facet]
+    %measure = .{ metric = `567 authored .spw files parsed cleanly, 0 hard tree errors, 1,245 HTML semantic expression hosts via npm run ecology:language (551 HTML files, 0 unknown operators)` ; verified = `2026-12-21` }[reg=facet]
     case_study_hook = `Frame Spw as a small, inspectable notation with dual static/runtime compilation — contrasting parsed AST guarantees against regex scraping.`
   }[reg=facet]
 

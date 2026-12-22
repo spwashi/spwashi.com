@@ -68,7 +68,7 @@ contents = #[
 ^"leg_4_return"{
   owner_plans = #[@brace_plan, @interaction_plan, @homonym_plan, @ecosystem_plan, @inquiry_plan][reg=set]
   moves = #[
-    `Consume upstream operator_table in public/js/kernel/operator-detection.js, workers/spw-quest/src/guide.js, and factshift operators.ts; eliminate 145 unknown data-spw-operator="state" occurrences and align boon/bane/bone sigil tables`,
+    `Consume upstream operator_table in public/js/kernel/operator-detection.js, workers/spw-quest/src/guide.js, and factshift operators.ts; align boon/bane/bone sigil tables (the historical 145 unknown data-spw-operator="state" occurrences were resolved 2026-12-21 via constants.mjs:26 state -> ground and spw-language-ecology.mjs excluding .tmp/.claude; rebuild dist/ to refresh published HTML)`,
     `Unify spwashi.com's three data-spw-charge writers (brace-gestures.js, haptics.js, brace-pivots.js) onto one canonical 4-rung ladder (quiet -> lean -> hold -> commit/discharge), bridge brace arming/preview into charge-field.js, and wire spw:achievement-unlocked + math diagrams into effect-ledger.js`,
     `Adopt upstream grainsAt/addressOf in <spw-expression> (rail-crumb.js), spw.quest /pivot, and factshift #tree-trail so navigating a page, a line, and a canvas uses one address model`,
     `Activate already-shipped unconsumed reader exports (spokenLine, pairSound, TEXTURES, readNumberForm) in spwashi.com copy/accessibility/math surfaces without adding new runtime weight`,

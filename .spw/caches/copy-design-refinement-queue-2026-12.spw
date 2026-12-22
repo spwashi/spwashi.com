@@ -15,7 +15,7 @@ expression = ~queue[refine]{ .copy(routes & headings); .signals(ecology); .desig
 summary = #[
   `This prime stages concrete, non-colliding copy, heading, signal-hygiene, and design patches grounded in live 2026-12-21 measurements across 483 clean HTML files (excluding .tmp, .claude, dist, dist-vite, .references, .spw, _workbench, and workers).`,
   `Copy refinement splits into two lanes: section-sized cuts across six deep clean routes high in negative parallelism (ws-008), and domain-noun renaming for the 19 "Where this connects" and 13 "Parallel and Competing Theories" template headings.`,
-  `Signal ecology surfaced a real sensor bug: all 749 [UNKNOWN] data-spw-operator="state" hits live in .tmp/ build snapshots rendered from scripts/lib/template/constants.mjs:26, while scripts/spw-language-ecology.mjs neither ignores .tmp/.claude nor lists "state" in KNOWN_OPERATOR_TYPES — inflating total HTML and expression counts by 4x-10x.`,
+  `Signal ecology hygiene landed 2026-12-21: scripts/spw-language-ecology.mjs now excludes .tmp and .claude and separates .spw/gen (273) from authored .spw (567), while scripts/lib/template/constants.mjs:26 aligns /about/ (.about) from non-canonical 'state' to canonical 'ground' — yielding 551 HTML files, 1,245 expression hosts, and 0 unknown operators (rebuild dist/ to refresh published snapshots).`,
 ][reg=set]
 
 operation = "prime"
@@ -156,18 +156,19 @@ fixity = "experimental"
 }[reg=facet]
 
 ^"signal_ecology_findings"{
-  measured = `2026-12-21 across 483 clean HTML files (excluding .tmp, .claude, dist, dist-vite, .references, .spw, _workbench, workers)`
+  measured = `2026-12-21 via fixed npm run ecology:language (551 HTML files incl. workers, excluding .tmp, .claude, dist, dist-vite, .references; 567 authored .spw + 273 .spw/gen)`
 
   operator_state_anomaly = .{
-    reported_by_script = `npm run ecology:language printed 749 [UNKNOWN] data-spw-operator="state" and scanned 1,853 HTML files (13,364 expression hosts).`
-    actual_origin = `0 hits in 483 clean authored HTML files; all 749 hits live in .tmp/ snapshots (.tmp/landing-glide-in: 151, .tmp/runtime-families: 145, .tmp/scroll-build: 151, .tmp/scroll-build-after: 151, .tmp/scroll-build-next: 151), rendered from @template_constants line 26 ({ href: '/about/', token: '.about', operator: 'state' }).`
-    sensor_fix = `Update @language_ecology to skip .tmp/ and .claude/ worktrees (matching clean corpus: 483 HTML files, 1,239 data-spw-semantic-expression hosts), and align 'state' between @template_constants and KNOWN_OPERATOR_TYPES (either rename to 'baseline' or register 'state' as canonical alias if intended).`
+    status = `resolved_2026_12_21`
+    before = `npm run ecology:language printed 749 [UNKNOWN] data-spw-operator="state" and scanned 1,853 HTML files (13,364 expression hosts, 840 .spw).`
+    root_cause = `0 hits in clean authored HTML; 749 hits lived in .tmp/ snapshots (plus rendered dist/ pages) generated from @template_constants line 26 ({ href: '/about/', token: '.about', operator: 'state' }).`
+    resolution = `Excluded .tmp and .claude and separated .spw/gen in @language_ecology; renamed 'state' to canonical 'ground' (matching public/js/kernel/operator-detection.js:88 for the dot sigil, where baseline aliases to ground) in @template_constants. Live ecology:language now reports 551 HTML files, 1,245 expression hosts, 567 authored .spw (+273 .spw/gen), and 0 unknown operators. audit:operator-controls passed 5,268/5,268.`
   }[reg=facet]
 
   under_taught_signals = .{
-    note = `Counts across 483 clean HTML files — opportunities where future design/copy passes can teach the full original Spw signal set instead of leaning on potential/frame/action.`
-    %measure = .{ baseline = 7 ; subject = 55 ; scene = 72 ; diamond = 2 ; objective_to_subjective = 0 ; balanced = 0 ; direction = 0 }[reg=facet]
-    opportunity = `Introduce baseline (.), subject, and scene (()) honestly inside P4 pilot cards and /topics/software/spw/ examples where the semantic role actually fits — never sprinkle dummy attributes.`
+    note = `Live counts from fixed npm run ecology:language (551 HTML files) — opportunities where future design/copy passes can teach the full original Spw signal set instead of leaning on potential/frame/action.`
+    %measure = .{ ground = 120 ; baseline = 7 ; value = 455 ; subject = 55 ; scene = 72 ; mode = 176 ; concept = 106 ; wonder = 437 ; brace_form = 228 ; circle_form = 176 ; square_form = 128 ; angle_form = 81 ; block_form = 20 ; diamond_form = 2 ; objective_brace = 60 ; subjective_brace = 47 }[reg=facet]
+    opportunity = `Introduce ground/baseline (.), subject, and scene (()) honestly inside P4 pilot cards and /topics/software/spw/ examples where the semantic role actually fits — never sprinkle dummy attributes.`
   }[reg=facet]
 }[reg=facet]
 
@@ -187,6 +188,7 @@ fixity = "experimental"
   ~#expect: "Searching public/css and public/js for data-spw-operator='state' returns 0 hits, making a clean rename safe once scripts/spw-language-ecology.mjs also excludes .tmp/ and .claude/."
   ~#probe(run)
   !probe{ "rg -n \"data-spw-operator=.state.|spwOperator.*state\" public/ scripts/ --glob '!public/data/*' --glob '!public/css/bundles/*'" }
+  ~#answer(2026-12-21): "signal.rename_state_to_baseline (refined to canonical 'ground') — operator-detection.js:88 binds '.' to type 'ground' with line 337 aliasing baseline -> ground; renamed constants.mjs:26 to 'ground' and excluded .tmp/.claude/.spw/gen in spw-language-ecology.mjs (551 HTML, 1,245 expressions, 0 unknown; audit:operator-controls 5,268/5,268)."
   ~#unblocks: "accurate ecology:language reporting and canonical /about/ nav semantics"
   $%[signal.rename_state_to_baseline, signal.alias_state_in_ecology]
 }
@@ -206,6 +208,7 @@ fixity = "experimental"
 
 ^"stream"{
   >>[2026-12-21 19:29] prime — staged six deep clean routes with section IDs, enumerated all 19 "Where this connects" and 13 "Parallel and Competing Theories" routes, traced the 749 [UNKNOWN] operator="state" count to .tmp/ snapshots from template constants.mjs:26, and linked P0-P5 and S1-S4 for disjoint execution.
+  >>[2026-12-21 19:33] answer — wonder_queue_state_operator_decision resolved: constants.mjs:26 aligned state -> ground (matching operator-detection.js:88), spw-language-ecology.mjs excludes .tmp/.claude and separates .spw/gen (551 HTML, 1,245 expressions, 567 authored .spw + 273 .spw/gen, 0 unknown operators).
 }
 
 # Handles, by role.

@@ -88,46 +88,64 @@ contents = #[
 
 ^"elemental_task_router"{
   id = "mmet-elements"
-  claim = `Each elemental tier names a cognitive posture and bond valence, not a rank on one leaderboard. Match the task's blast radius and depth to the element.`
+  claim = `Each elemental tier names a cognitive posture, not a single leaderboard. Updated 2026-12-21 against live Antigravity docs (antigravity.google/docs/models.md): the original atomic-number metaphor inverted Carbon and Neon. In Antigravity's actual lineup, Carbon is the heaviest frontier planner and Neon is the efficient sweet-spot reasoning/probe model; Hydrogen is the fast everyday executor; Helium handles lightweight parallel fan-out; Orchestrator pairs a planner (Neon or Carbon) with a fast executor (Hydrogen/Helium).`
+
+  helium: .{
+    valence = `Antigravity high-efficiency fan-out · lowest-cost parallel subagent`
+    owns = #[
+      `Read-only parallel scans, route heading triage, anchor/asset checks, and candidate draft lists handed to a heavier model.`,
+    ][reg=set]
+    avoid = `Multi-layer CSS edits, architectural judgment, or unverified bulk rewrites.`
+    gate = `Read-only or single mechanical transform checked by script.`
+  }[reg=facet]
 
   hydrogen: .{
-    valence = `atomic #1 · single-bond ignition · lowest latency`
+    valence = `original metaphor: atomic #1 · Antigravity fast everyday executor`
     owns = #[
-      `Fast lookups, single-file copy/alt-text tweaks, mechanical renames, quick parse or link checks.`,
-      `High-volume fan-out triage (scanning many routes, summarizing diffs, drafting candidate lists for a heavier element).`,
+      `Fast lookups, single-file copy/alt-text tweaks, mechanical renames, quick parse or link checks, and targeted debugging.`,
+      `High-frequency agentic edits paired with a planner inside Orchestrator.`,
     ][reg=set]
     avoid = `Multi-layer CSS cascade edits, architectural trade-offs, or ambiguous tasks without a hard check.`
     gate = `Keep scope to one file or one mechanical transform with an immediate pass/fail check.`
   }[reg=facet]
 
   carbon: .{
-    valence = `atomic #6 · tetravalent backbone · durable structural chains`
+    valence = `original metaphor: atomic #6 (inverted vs Antigravity) · Antigravity heaviest frontier reasoning model`
     owns = #[
-      `Day-to-day feature slices bonding HTML, CSS, JS, and .spw cleanly (route upgrades, worker modules, unit tests, manifest sync).`,
-      `Turning an approved cache or plan into one clean, verifiable commit with check:local.`,
+      `Cross-repo contracts (spwashi.com x spw.quest x factshift.center x lore.land), multi-worktree engineering, compiler/AST algebra, and hard architectural planning.`,
+      `High-stakes invariant review (e.g., workbench pin bumps, Phase 1 css-cascade-stratification review) ending in one diffable handoff.`,
     ][reg=set]
-    avoid = `Inventing speculative frameworks or adding new data-spw-* families before a second consumer exists.`
-    gate = `One declared Spw operation per patch; smallest honest surface; tests updated in the same commit.`
+    avoid = `Routine copy sweeps, single-file fixes, or staying in pure theory when a 5-line probe falsifies the claim.`
+    gate = `End every Carbon sitting with one falsifiable !probe{} or one scoped handoff for Orchestrator/Neon/Hydrogen.`
   }[reg=facet]
 
   neon: .{
-    valence = `atomic #10 · excited noble gas · high-contrast illumination and precision probes`
+    valence = `original metaphor: atomic #10 · Antigravity sweet-spot reasoning and probe model (low/medium/high/xhigh)`
     owns = #[
-      `Targeted diagnostic sweeps (arrival reflow audits, CSS delivered-byte budgets, expression stagnation censuses, parser ceiling repros).`,
-      `High-craft UX and interactivity slices where visual/behavioral clarity needs sharp contrast (e.g., spw.quest two-way dock, workbench agent queue).`,
+      `Day-to-day multi-file slices (HTML, CSS, JS, .spw, tests), targeted diagnostic sweeps (arrival reflow, CSS budgets, expression censuses), and multimodal UI/still reviews.`,
+      `High-craft UX and interactivity slices where visual/behavioral clarity needs sharp contrast (e.g., P1-P3, S2, spw.quest two-way dock).`,
     ][reg=set]
-    avoid = `Unbounded post-probe momentum — Neon high tends to land the probe and keep sweeping into adjacent programs unless given an explicit stop fence.`
-    gate = `Pair every Neon task with one stop condition: one probe, one named slice, or one #reply slot.`
+    avoid = `Unbounded post-probe momentum - Neon high tends to land the probe and keep sweeping into adjacent programs unless given an explicit stop fence.`
+    gate = `Pair every Neon task with one stop condition: one probe, one named slice, or one #reply slot. Use xhigh only when high misses a coupling.`
+  }[reg=facet]
+
+  orchestrator: .{
+    valence = `Antigravity dynamic bidirectional planner + executor (Orchestrator Neon | Carbon)`
+    owns = #[
+      `Multi-step slices combining one architectural decision with 5-15 edits and checks (e.g., P4 pilots, heading batches B-E).`,
+      `Automatic handback to planner when executor hits an unexpected test or contract failure.`,
+    ][reg=set]
+    avoid = `Open-ended exploration where no target slice or stop check is named.`
+    gate = `Name the target files, excluded concurrent-session paths, and verification command up front.`
   }[reg=facet]
 
   argon: .{
-    valence = `atomic #18 · heavy noble shield · inert contemplation, re-derivation, and invariants`
+    valence = `external gemini-4-argon (not in Antigravity built-in subagent selector) · inert contemplation and re-derivation`
     owns = #[
-      `First-principles theory re-derivation across domains (lore.land x factshift.center x spw.quest).`,
-      `Deep compiler/AST algebra (spw-seed combinators, stack-aware digraph priority, cross-domain contracts) and auditing whether repository constraints still measure the right thing.`,
+      `External first-principles re-derivation passes cached in @argon (digraph priority, tagged-bot llms.txt forms, silent angle-bracket speech/earcon exports, math-as-music).`,
     ][reg=set]
-    avoid = `Staying in pure theory when a 5-line node probe or screenshot still would falsify the hypothesis immediately.`
-    gate = `End every Argon sitting with one falsifiable !probe{} or one concrete diffable handoff for Carbon/Neon.`
+    avoid = `Treating external argon caches as active implementation mandates without a local probe.`
+    gate = `End every Argon sitting with one falsifiable !probe{} or one concrete handoff.`
   }[reg=facet]
 
   cross_lab_complements: .{
@@ -164,4 +182,5 @@ contents = #[
 
 ^"stream"{
   >>[2026-11-19 07:12] cache — Created cross-model metacognition bench and hydrogen/carbon/neon/argon elemental task router, seeded with the 2026-11-19 @wedge and @expression_variety receipts.
+  >>[2026-12-21 19:33] align — Corrected Carbon/Neon inversion against live Antigravity docs (Carbon = heaviest frontier planner, Neon = efficient sweet-spot reasoning/probe model), added Helium and Orchestrator facets, and marked Argon as external (not in Antigravity built-in selector).
 }[reg=facet]

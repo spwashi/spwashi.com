@@ -45,10 +45,19 @@ expression = evaluation[gemini]{syntax.runtime.interaction}<multimodal>
     claim = `32 site sigil tables declare harmony, extension, or mutation (@operator_namespace); 6 regex copies still re-derive operator prefixes by hand by that file's count (operator-consistency-2026-10 counts nine drifted prefix regexes by a wider net).`
     surfaces = #[@operator_namespace, @operator_canon, @lite_scanner, @expression_geometry][reg=set]
     measured = .{
-      semantic_expressions_html = 4192  # ecology:language, 2026-11-05; drifts as routes move
+      semantic_expressions_html = 4192  # ecology:language, 2026-11-05 (pre-fix; included snapshot copies)
       operator_chips_html = 250
-      unknown_alias_state = 145
+      unknown_alias_state = 145  # resolved 2026-12-21: constants.mjs:26 state -> ground; 0 unknown in live ecology:language
       regex_copies_remaining = 6
+    }[reg=facet]
+    measured_2026_12_21 = .{
+      source = `npm run ecology:language (after excluding .tmp, .claude, and .spw/gen)`
+      html_files = 551
+      semantic_expressions_html = 1245
+      operator_chip_mentions = 200
+      unknown_alias_state = 0
+      spw_files_authored = 567
+      spw_files_gen = 273
     }[reg=facet]
     multimodal_edge = `Cross-check AST token spans and /tools/spw-parser/ visual reconstructions against the 6 drifted regex copies (spells.js, page-anatomy.js, navigation-spells.js, semantic-meta.js, region-menu.js, pretext-physics.js) so one sigil table governs both layers.`
     probe = `node --test scripts/tests/sigil-table-relations.test.mjs && npm run ecology:language`
@@ -125,7 +134,7 @@ expression = evaluation[gemini]{syntax.runtime.interaction}<multimodal>
   slice_2_sigil_copies: .{
     operation = "align"
     target = @operator_namespace
-    does = `Replace hand-rolled operator prefix regexes in the 6 drifted runtime/semantic modules with OPERATOR_PREFIX_RE / detectOperator from operator-detection.js, or resolve the 145 data-spw-operator="state" hosts.`
+    does = `Replace hand-rolled operator prefix regexes in the 6 drifted runtime/semantic modules with OPERATOR_PREFIX_RE / detectOperator from operator-detection.js. (The historical data-spw-operator="state" issue was resolved 2026-12-21: constants.mjs:26 aligned state -> ground and spw-language-ecology.mjs now excludes .tmp/.claude.)`
     probe = `npm run ecology:language && node --test scripts/tests/sigil-table-relations.test.mjs`
   }[reg=facet]
 
@@ -151,6 +160,7 @@ expression = evaluation[gemini]{syntax.runtime.interaction}<multimodal>
 ^"stream"{
  >>[2026-11-05 22:20] integrate — this file moved here from .spw/tmp.spw, and its batch (two route pages, four caches, this file) was read against the tree before landing. The drift matched this file's own classes. Proposed constructs were presented as settled: capability states, reader checks on projections, | as a separator, the gesture-to-operator mapping (hue_without_force, unfalsifiable_invariants). About twenty numbers were credited to sources that do not hold them, or were stale without a date. Six anchors were dead; a prefix sigil glued onto a subject (~operator) split an expression from its kin. What held and landed: the capability framing, the history of what retired, the before/after specimens, the ecology lenses, observer@subject.
  >>[2026-11-05 22:20] propose — one line for GEMINI.md would catch most of it: "A count names its source and its date; a construct not in a convention says proposed." Adapters are always-on, so the line waits on the creator.
+ >>[2026-12-21 19:33] align — Added measured_2026_12_21 from fixed npm run ecology:language (551 HTML, 1,245 expressions, 567 authored .spw + 273 .spw/gen, 0 unknown operators) and marked the historical 145 unknown data-spw-operator="state" count resolved via constants.mjs:26 (state -> ground).
 }
 
 # Handles, declared last.
