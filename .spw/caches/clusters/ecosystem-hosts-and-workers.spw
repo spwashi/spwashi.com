@@ -1,0 +1,55 @@
+# Ecosystem Hosts, Workers, and Routing Caches
+#
+# operation: align | fixity: tending
+# Semantic cache cluster indexed by .spw/caches/index.spw.
+
+#>spw_caches_ecosystem_workers
+#:index #!cache #!cluster
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@caches_index: ~"../index.spw"
+@attention_focal_range_modalities_2026_11: ~"../attention-focal-range-modalities-2026-11.spw"  # cache: attention.productions as multi-modality focal-range compiler and local browser-memory navigation across embedded workers
+@boonhonk_combinatoric_genre: ~"../boonhonk-combinatoric-genre.spw"
+@cluster_feedback_inbox_2026_09: ~"../cluster-feedback-inbox-2026-09.spw"  # /{host} inbox on autonomous.feedback (/for/ retired 2026-09-22); NFT is a later ownership adapter
+@domain_natural_history_2026_12: ~"../domain-natural-history-2026-12.spw"  # cache: domain membranes, signature family and folio provenance
+@ecosystem_clusters_2026_10: ~"../ecosystem-clusters-2026-10.spw"  # prime: six skill clusters and the business shape each suits (studio, press, bench, kitchen garden, desk, lab), the loop they feed, what comp
+@ecosystem_direction_2026_11: ~"../ecosystem-direction-2026-11.spw"  # cache: a file answers and a script computes (the 2026-11-11 outage, factshift static, spw.quest answers and wap.mom pages as files); one add
+@ecosystem_in_spw_2026_11: ~"../ecosystem-in-spw-2026-11/index.spw"  # audit directory: the theory behind the copy (18 principles, 3 sensed), ten kinds of reference and five registries that disagree, the stateme
+@ecosystem_productization_2026_11: ~"../ecosystem-productization-2026-11.spw"  # cache: lite interpreters as lite + one dialect profile + one codec, one release every consumer takes, the workbench's sockets and asks; lore
+@ecosystem_roundtrip_architecture_2026_11: ~"../ecosystem-roundtrip-architecture-2026-11.spw"  # cache: four-leg round-trip architecture (ecosystem -> factshift.center -> spw-workbench -> return into spwashi.com and peers) sequencing sha
+@feedback_contour_2026_11: ~"../feedback-contour-2026-11.spw"  # cache: a note is a kind, a claim, and a limit. The URL is the choice. Quest and the canvas elaborate the line. A reply is not promised. M2 s
+@feedback_mutex_curriculum_2026_11: ~"../feedback-mutex-curriculum-2026-11.spw"  # cache: creative utility and a file-order curriculum for autonomous.feedback and mutex.buzz. The note is one kind and a card. The lock is one
+@feedback_product_2026_09: ~"../feedback-product-2026-09.spw"  # prime: reader first; the file is free, the desk is paid; subjects and common notes (fb-008, landed); serial fiction and lore.land readers (f
+@feedback_well_known_2026_11: ~"../feedback-well-known-2026-11.spw"  # cache: the well-known file keeps schema v0 because only the creator's hosts publish it. An optional edition is YYYY-MM.L, as in 2026-11.A. T
+@folio_soil_ecosystem_2026_09: ~"../folio-soil-ecosystem-2026-09.spw"  # laminated folios as soil artists add nutrients to over years; creator notes 2026-09-17; WAP = Wonder About Pi(e)
+@golden_voyager_window: ~"../golden-voyager-window.spw"
+@host_frame_2026_09: ~"../host-frame-2026-09.spw"  # one job per host; mutex is one concept per moment; lands share the factshift frame; attention.productions spends a physics query
+@leftover_peer_ecology_2026_09: ~"../leftover-peer-ecology-2026-09.spw"
+@lore_arcs_2026_09: ~"../lore-arcs-2026-09.spw"  # prime: the arc bench at /projects/#arc-bench, deep-link only and removable; writer names element, audiences, beats; taste[arc] keeps the wor
+@pie_loop_memory_2026_11: ~"../pie-loop-memory-2026-11.spw"  # cache: wap.mom as live wonder about pi(e) for readers lore.land would keep, with a door into lore.land and back; a Spw line as a key routed
+@plugin_ecology_improvements_2026_11: ~"../plugin-ecology-improvements-2026-11.spw"  # cache: plugin improvements across the three layers — surface/CLI protocol (readers, effect, residue, Spw frame pipes, multi-root discovery),
+@plugin_surface_prime_2026_11: ~"../plugin-surface-prime-2026-11.spw"  # prime: the plugin surface is the address. One wonder is the plan: one host, one seat (path, query, fragment, Accept, method), one probe. Thr
+@pwa_roles_2026_11: ~"../pwa-roles-2026-11.spw"  # prime: spwashi.com, spw.quest and factshift.center as three apps with three jobs (person, notation, canvas); what each manifest says, what l
+@quest_library_router_2026_11: ~"../quest-library-router-2026-11.spw"  # cache: spw.quest's routes as verbs over a library, with /cluster and /document; one selection grammar across apps; diffs at the highest stra
+@routes_and_payloads_2026_11: ~"../routes-and-payloads-2026-11.spw"  # prime: routes and payloads across the set: a four-part address grammar (route a place, query what a script must see, fragment private page s
+@texture_profession_resonance_2026_12: ~"../texture-profession-resonance-2026-12.spw"  # align: material pairings bridging texture.website addresses and spw.quest expressions across crafts
+@texture_style_studies_2026_12: ~"../texture-style-studies-2026-12.spw"  # align: refracted-glass and brass-weave style-reference studies and provenance vs procedural tiles
+@texture_website_redesign_2026_11: ~"../texture-website-redesign-2026-11.spw"  # cache: texture.website as a files-only studio for material prompts: the address is the prompt (path words as materials, marks as relations),
+@visit_anatomy_2026_11: ~"../visit-anatomy-2026-11.spw"  # audit: 93 pages measured; verbosity is restatement (host pages re-describe hosts in a second voice, quote none of their own job lines, and d
+@ways_2026_10: ~"../ways-2026-10.spw"  # prime: ways are calendar-free clusters of Spw applications (regard, gather, give, cross, keep time, remember), each acting on one expression
+
+operation = "align"
+fixity = "tending"
+
+expression = ^cluster[ecosystem]{ hosts & workers & routing & plugins }<lattice>
+
+^"measures"{
+  %cluster_entries {
+    kind = "objective"
+    source = ".spw/caches/clusters/ecosystem-hosts-and-workers.spw"
+    value = 29
+    unit = "caches"
+  }
+}

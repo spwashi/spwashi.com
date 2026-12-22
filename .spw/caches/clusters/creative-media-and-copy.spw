@@ -1,0 +1,65 @@
+# Creative Media, Visual Craft, Social, and Copy Caches
+#
+# operation: align | fixity: tending
+# Semantic cache cluster indexed by .spw/caches/index.spw.
+
+#>spw_caches_creative_copy
+#:index #!cache #!cluster
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@caches_index: ~"../index.spw"
+@ai_writing_smells_2026_09: ~"../ai-writing-smells-2026-09.spw"  # smell catalog with a half-life; 2026-10-25 adds effort ladders (not an edit) and SlopShape's tidy self-announcing post; does not name an aut
+@character_constraint_onboarding_2026_11: ~"../character-constraint-onboarding-2026-11.spw"  # cache: one constrained character, a goal and a limit. The table reading is homebrew. The professional reading is the same sheet. Intake, as
+@character_guided_start_2026_12: ~"../character-guided-start-2026-12.spw"  # cache: character seed starting from imagined snack, sensation, and place; replaces tagline only
+@cognitive_toy_2026_09: ~"../cognitive-toy-2026-09.spw"  # the site as an adult cognitive toy; five electrostatic loops, promo/wonder as one mechanic; ct-005 is the demo-gated patch order
+@conversational_flow_2027_practice_2026_12: ~"../conversational-flow-2027-practice-2026-12.spw"  # prime: cross-page conversational corridors, mindful identity/character/brand pockets, and 2027 multimodal craft practice
+@copy_agentic_direction_2026_09: ~"../copy-agentic-direction-2026-09.spw"  # ad-008 is the 2026-09-19 recency pass: Now, home live note, cycle promo, two dense ledes
+@copy_decay_2026_09: ~"../copy-decay-2026-09.spw"  # copy that names a time as an isotope: forms with half-lives, receipts (<time>, git, /now, scene), lens as <mark>, strong/em/ins/del semantic
+@copy_hypermedia_key_2026_09: ~"../copy-hypermedia-key-2026-09.spw"
+@craft_creature_image_reading_2026_12: ~"../craft-creature-image-reading-2026-12.spw"  # cache: material, light, scale, and creature-seed readings from reviewed December Midjourney studies
+@craft_shelves_2026_10: ~"../craft-shelves-2026-10.spw"  # prime: shelves of stability for craft while tools change; settling interactivity, live state expressions, one anatomy reader for breadcrumbs
+@creative_capacity_2026_09: ~"../creative-capacity-2026-09.spw"
+@creator_masthead_2026_09: ~"../creator-masthead-2026-09.spw"  # home h1/lede scale; the newspaper entry-spine alignment landed 2026-09-09
+@example_leads_2026_11: ~"../example-leads-2026-11.spw"  # cache: the belief leads, the example is the answer from the bench. Watching peers through months of looking for work, while hiring, training
+@folio_lore_materials_2026_12: ~"../folio-lore-materials-2026-12.spw"  # cache: interpretive reading of folio scans feeding character seed, striped arrow, and honk mixing board
+@gift_or_find_2026_12: ~"../gift-or-find-2026-12.spw"  # align: daily cauldron question pairing Deskar trade rules with empty Home cauldron first-ingredient affordance
+@healing_process_daily_wonder_2026_09: ~"../healing-process-daily-wonder-2026-09.spw"  # civic walk: cheap return after therapy; daily wonder + dated receipts; not a clinic
+@holiday_infrastructure_2026_09: ~"../holiday-infrastructure-2026-09.spw"  # a holiday is a day a group agrees to notice; four turns (mask, table, gift, threshold); the holiday as a season boundary; /holidays/
+@home_folio_wonder_2026_12: ~"../home-folio-wonder-2026-12.spw"  # align: laminated folio offer ($8/$11/$14 provisional pricing ecology) anchored on folio archive scans
+@image_review_2026_09: ~"../image-review-2026-09.spw"  # contact-sheet verdicts: 27 keep, 21 replace, 6 cut; folios stand in where a scan belongs; Lndr, fermentation, and four bench families held
+@inktober_items_2026_10: ~"../inktober-items-2026-10.spw"  # thirty-one October slots: official 2026 words, closes A/B/C, one ChatGPT line and one Midjourney line each, no scans yet
+@kept_record_evidence_2026_12: ~"../kept-record-evidence-2026-12.spw"  # audit: provisional care-arc evidence for the workbench kept-record contract (keeping vs holding)
+@lndr_portable_holiday_practice_2026_12: ~"../lndr-portable-holiday-practice-2026-12.spw"  # prime: 'l'n'd'r as a portable holiday spirit and linguistic practice informing factshift.center
+@low_sight_wonder_2026_11: ~"../low-sight-wonder-2026-11.spw"  # cache: the wonder about presentation and interactivity asked of a reader who hears or who sees a small window: what the canvas, this site an
+@material_reference_cohesion_2026_12: ~"../material-reference-cohesion-2026-12.spw"  # cache: ink, enamel, and weave palette progressions across 24 reviewed Midjourney references
+@october_lettering_2026_10: ~"../october-lettering-2026-10.spw"  # cache: lines lettered on the October drop, verbatim, each beside its piece; fodder for copy, questions, prompts
+@pantry_ingredients_2026_11: ~"../pantry-ingredients-2026-11.spw"  # prime: ingredients for character builders, mood tuners, and world generators, with thirteen recipes (tropes) from November's work; riffs on
+@permaculture_data_model_2026_09: ~"../permaculture-data-model-2026-09.spw"
+@post_nut_clarity_2026_09: ~"../post-nut-clarity-2026-09.spw"
+@producer_media_studio: ~"../producer-media-studio-2026-08.spw"
+@prompt_seeds_2026_09: ~"../prompt-seeds-2026-09.spw"  # cache: Midjourney prompts kept as seeds; pages load images from promoted seeds only
+@read_aloud_typography_2026_11: ~"../read-aloud-typography-2026-11.spw"  # cache: copy read out loud: spoken twins for Spw built from operator and slot names, stress carried by em and end focus, mono that reads as t
+@set_marks_render_brief_2026_11: ~"../set-marks-render-brief-2026-11.spw"  # prime: the set's marks and share pictures as a brief an image model can render: one silhouette per site, one material per site, one light fr
+@situation_print_set_2026_08: ~"../situation-print-set-2026-08.spw"
+@social_editorial_media_precipitation_2026_12: ~"../social-editorial-media-precipitation-2026-12.spw"  # prime: local-first social interactive affordances across components, five bounded editorial input channels, and four-stage media precipitati
+@speech_bubble_voices_2026_09: ~"../speech-bubble-voices-2026-09.spw"  # thought trace re-voiced by a character: genre sibling on a (turn), speaker in the mode slot, page_persona altitude; bubbles as scanned image
+@streaming_attention_rooms_2026_11: ~"../streaming-attention-rooms-2026-11.spw"  # cache: streaming vs. physical-media attention economics, TikTok ebb-and-flow and co-host room contracts, bio-link and promoted-video windows
+@taste_research_2026_09: ~"../taste-research-2026-09.spw"
+@topic_share_images_2026_12: ~"../topic-share-images-2026-12.spw"  # align: subject-grounded topic share images across software, site design, craft, and fermentation
+@video_notes_2026_12: ~"../video-notes-2026-12.spw"  # cache: 22 machine-summarized livestream transcripts precipitated into five provenance-bounded strands (rooms, visual/folio/AI craft, creativ
+
+operation = "align"
+fixity = "tending"
+
+expression = ^cluster[creative]{ voice & folios & materials & social & precipitation }<studio>
+
+^"measures"{
+  %cluster_entries {
+    kind = "objective"
+    source = ".spw/caches/clusters/creative-media-and-copy.spw"
+    value = 39
+    unit = "caches"
+  }
+}

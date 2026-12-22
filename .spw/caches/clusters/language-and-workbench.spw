@@ -1,0 +1,58 @@
+# Language, Theory, and Workbench Caches
+#
+# operation: align | fixity: tending
+# Semantic cache cluster indexed by .spw/caches/index.spw.
+
+#>spw_caches_language_workbench
+#:index #!cache #!cluster
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@caches_index: ~"../index.spw"
+@bidirectional_parsing_runtime_evolution_2026_11: ~"../bidirectional-parsing-runtime-evolution-2026-11.spw"  # cache: bidirectional script interpretation (forward declarative specification vs. backward operational reduction with trail rewinds), topolo
+@brace_hysteresis_crease_2026_09: ~"../brace-hysteresis-crease-2026-09.spw"
+@charge_across_semantic_space_2026_11: ~"../charge-across-semantic-space-2026-11.spw"  # prime: operator consequence as affordance; where charge is stored from element to visit, a circuit reading of the marks (mnemonic gloss on d
+@collectible_chip_typographic_ecology_2026_12: ~"../collectible-chip-typographic-ecology-2026-12.spw"  # prime: portable-parser Spw collectible/chip strategy (lenses, title/subtitle gradients, closing-brace collect apertures), regional typograph
+@collectible_expressions_2026_09: ~"../collectible-expressions-2026-09.spw"  # ?[mode] / ?<setting> as pocketable atoms; operator + noun + one bracket form; owner still open
+@expression_charge_sign_2026_09: ~"../expression-charge-sign-2026-09.spw"  # prime: a valence modifier rides an expression as a charge-sign
+@expression_projection_precipitation_2026_11: ~"../expression-projection-precipitation-2026-11.spw"  # cache: why 986 site expressions read as static filing labels, how each construct slot projects or precipitates experience, and before/after
+@expression_stagnation_and_variety_2026_11: ~"../expression-stagnation-and-variety-2026-11.spw"  # cache: 1,030-expression stagnation census (94% flat abc[def]{ghi}<jkl>), five false container implications, 32-shape live spw-seed 0.3.0 par
+@gemini_multimodal_evaluation_2026_11: ~"../gemini-multimodal-evaluation-2026-11.spw"  # prime: where a multimodal model could improve cohesion across syntax theory, runtime physics and interaction semantics, with three bounded s
+@language_material_fluency_2026_11: ~"../language-material-fluency-2026-11.spw"  # cache: the runtime read as a small computer; what would make the language interesting to learn; legal combinatoric neighbors; wonder across
+@language_surface_wonders_2026_11: ~"../language-surface-wonders-2026-11.spw"  # prime: six wonders of 2026-11-08 (component combinatorics, a Spw localization by lens and space, braces as folds, recency, SVGs that paint r
+@linguistic_affordances_2026_11: ~"../linguistic-affordances-2026-11.spw"  # cache: unsupported mathematical, semiotic, and indexing affordances that the 434 authored .spw files reach for
+@multimodal_midjourney_svg_spw_theory_2026_12: ~"../multimodal-midjourney-svg-spw-theory-2026-12.spw"  # prime: tri-modal complementarity uniting Spw symbolic invariants, SVG exact geometry, and Midjourney V8.2 materiality for frontier multimoda
+@operator_consistency_2026_10: ~"../operator-consistency-2026-10.spw"  # cache: one character, several names: every layer agrees on the sigils and disagrees on their names (workbench against kernel), about thirty
+@operator_hardware_organelle_2026_09: ~"../operator-hardware-organelle-2026-09.spw"
+@semantic_after_charge_sign_2026_09: ~"../semantic-after-charge-sign-2026-09.spw"  # prime: site shape records charge, scope, and capsule after that workbench gate
+@semantic_convenience_arcs_2026_09: ~"../semantic-convenience-arcs-2026-09.spw"
+@serialization_register_verbs_2026_09: ~"../serialization-register-verbs-2026-09.spw"  # $ names where a serialization lands, not the copy act; the frame copy button stays dormant until the verbs pass browser review
+@spw_as_handle_2026_09: ~"../spw-as-handle-2026-09.spw"  # one expression grammar as the handle for search, cauldron, satchel, texture.website; worked example <theme> ~@[cream] ?#; parser drops force
+@spw_assembly_2026_09: ~"../spw-assembly-2026-09.spw"  # prime: Spw read as an assembly of parts, wraps and thresholds; the wrap chain is the index key
+@spw_design_improvements_2026_11: ~"../spw-design-improvements-2026-11.spw"  # cache: five structural seams (reader unification, canonical sigil table, inquiry loop closure, first-screen and residue, public surface cons
+@spw_dimensional_spawners_2026_12: ~"../spw-dimensional-spawners-2026-12.spw"  # prime: zero-dep script spawners (S1–S4) for interactive dimensionality, maintainability best practices, and multi-agent creative handoff
+@spw_navigation_ergonomics_2026_11: ~"../spw-navigation-ergonomics-2026-11.spw"  # prime: navigation as turning the slots of one mutable expression, page[lens]{section}; <spw-expression>, the first authored custom element,
+@spw_origin_modality_pivots: ~"../spw-origin-modality-pivots.spw"  # the public job predates the operator lattice: modality pivots, not an exploded grammar
+@spw_readable_by_tooling_2026_09: ~"../spw-readable-by-tooling-2026-09.spw"  # prime: CLI help precipitated into navigable cards; design rules read through the card structure; the readable-because-checkable pitch with i
+@spw_settings_integration_2026_11: ~"../spw-settings-integration-2026-11.spw"  # cache: settings have words and readable query keys but never a Spw line; the ladder from one spelling per setting to the look as a mutating
+@spw_tree_shape_2026_11: ~"../spw-tree-shape-2026-11.spw"  # cache: the .spw tree measured (folders, depth, cache months, canon growth, promotion, fixity, wonders) and five wonders: theory stopped movi
+@syntax_runtime_theory_enhancements_2026_11: ~"../syntax-runtime-theory-enhancements-2026-11.spw"  # cache: intermediate forms (lossless ONF, span-preserving desugar, FileFactsIR/ResidueIR), CLI envelopes (--spw on select/query, zero-alloc e
+@theory_map_2026_10: ~"../theory-map-2026-10.spw"  # prime: eleven questions tying Spw ideas to theory (anti-unification, query lattices, concept lattices, inquisitive answer sets, value of a p
+@workbench_algorithmic_practicality_2026_11: ~"../workbench-algorithmic-practicality-2026-11.spw"  # cache: what this consumer could not write while writing algorithms and numbers for spw.quest: a comparison in a check, a group that opens a
+@workbench_interaction_theory_2026_11: ~"../workbench-interaction-theory-2026-11.spw"  # cache: what the canvas has learned for the workbench to grow from: rest as balance, a pivot ring and reach as rim and fog, one kept line per
+@workbench_memory_topography_2026_12: ~"../workbench-memory-topography-2026-12.spw"  # prime: workbench memory-architecture challenge (content arena, thermal manifold, sheaf perspective, anti-unification neighborhood), upgraded
+
+operation = "align"
+fixity = "tending"
+
+expression = ^cluster[language]{ syntax & operads & memory & topography }<workbench>
+
+^"measures"{
+  %cluster_entries {
+    kind = "objective"
+    source = ".spw/caches/clusters/language-and-workbench.spw"
+    value = 32
+    unit = "caches"
+  }
+}

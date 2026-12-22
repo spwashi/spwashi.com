@@ -15,6 +15,8 @@
 @plan: ~"../../.agents/plans/midjourney-design-concepts/PLAN.md"
 @assets: ~"../assets.spw"
 @host_frame: ~"./host-frame-2026-09.spw"
+@material_cohesion_2026_12: ~"./material-reference-cohesion-2026-12.spw"
+@multimodal_theory_2026_12: ~"./multimodal-midjourney-svg-spw-theory-2026-12.spw"
 
 operation = "cache"
 fixity = "experimental"
@@ -61,3 +63,10 @@ do_not = #[
   `promote more than one render from a session`,
   `call a render a mark before the creator picks it`
 ][reg=set]
+
+^"refresh_2026_12"{
+  ~#note: "Extended in December 2026 for Midjourney V8.2 reference-pool jazz, label-free canvas still plates, and tri-modal SVG/Spw handoff."
+  material_studies = @material_cohesion_2026_12
+  tri_modal_theory = @multimodal_theory_2026_12
+  live_path = ~seed(operad & label_free_still) ~> ^mj_v8(sref ~ iw) ~> *promoted_plate
+}[reg=facet]

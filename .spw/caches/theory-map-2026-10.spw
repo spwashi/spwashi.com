@@ -221,6 +221,7 @@ contents = #[
 
 ^"stream"{
  >>[2026-10-27 11:25] prime — Written from the morning's conversation about probes, wonders, hovers and theory. Eleven questions, each with an answer set, a prediction and a probe kind; three probes were run once to check they work (the lattice probe printed true, the join probe read both orders as induct). The packet, the brief and the receipt prepare a Gemini cut.
+ >>[2026-12-22 16:30] refresh — Extended into tri-modal Midjourney/SVG/Spw intelligence theory (@multimodal_theory_2026_12) and tiered sheaf/topography workbench memory (@workbench_memory_topography_2026_12); operadic prompting and anti-unification probes now bridge directly into factshift.center's live >prompt workbench.
 }
 
 # About this file
@@ -231,6 +232,8 @@ source = "creator, 2026-10-27: what could make probes and wonders more ergonomic
 # Handles, by role. Declared last; each one links wherever the text names it.
 # Neighbors
 @ecosystem_clusters: ~"./ecosystem-clusters-2026-10.spw"
+@multimodal_theory_2026_12: ~"./multimodal-midjourney-svg-spw-theory-2026-12.spw"
+@workbench_memory_topography_2026_12: ~"./workbench-memory-topography-2026-12.spw"
 @tree_review: ~"../reviews/spw-tree-dx-2026-10.spw"
 @upstream_asks: ~"../reviews/upstream-workbench-recommendations/plugins-and-tooling.spw"
 @wonder_architecture: ~"../conventions/wonder-architecture.spw"

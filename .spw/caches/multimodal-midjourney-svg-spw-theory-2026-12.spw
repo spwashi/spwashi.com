@@ -1,0 +1,123 @@
+# Multimodal Theory: Midjourney, SVG, and Spw as Model Intelligence Evolves (2026-12-22)
+#
+# operation: prime | fixity: experimental
+# Refreshes and unites Midjourney prompt-seed discipline (2026-09), Spw theory
+# questions (2026-10), and SVG interactive geometry into one tri-modal theory
+# built for frontier multimodal, spatial-reasoning, and tool-using models.
+
+#>multimodal_midjourney_svg_spw_theory_2026_12
+#:cache #!theory #!midjourney #!svg #!spw #!multimodal #!intelligence
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!semantics
+
+@prompt_seeds_2026_09: ~"./prompt-seeds-2026-09.spw"
+@theory_map_2026_10: ~"./theory-map-2026-10.spw"
+@material_cohesion: ~"./material-reference-cohesion-2026-12.spw"
+@superliminal_theory: ~"./superliminal-interactive-theory-2026-12.spw"
+@factshift_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+@scholarly_spw: ~"../language/scholarly-expression-utilization.spw"
+@midjourney_bench: ~"../../tools/midjourney/index.html"
+@svg_lab: ~"../../design/experiments/svg/index.html"
+
+operation = "prime"
+fixity = "experimental"
+
+expression = { ^spw(topology & invariants) & *svg(exact_geometry & interaction) & ~midjourney(grain & atmosphere) } ~> ^intelligence(2027)<tri_modal>
+
+^"thesis"{
+  claim #trimodal-theory-001 {
+    layer = "semantic"
+    hypothesis = `As AI models gain native spatial reasoning, multimodal vision, and executable tool loops, dividing labor across Spw (symbolic invariants and pivots), SVG (exact vector geometry and live state), and Midjourney/image models (tactile grain, light, and material weather seeded from label-free plates) outperforms asking any single medium to fake the other two.`
+    expression = tri_modal[division_of_labor]{ spw(structure) & svg(geometry) & diffusion(materiality) }<clarity>
+    spec_ref = ~"./multimodal-midjourney-svg-spw-theory-2026-12.spw"
+    impl_ref = @midjourney_bench
+    probe_ref = `rg -n 'reference-pool-jazz|labelsHidden|data-spw-svg' tools/midjourney/index.html workers/factshift-center/app/src/ts/spw/prompt-packet.ts design/experiments/svg/index.html`
+    falsification = `Prompts ask diffusion models to render dense UI typography, SVG diagrams imitate noisy textures, or Spw files degrade into unstructured prose bags.`
+    status = "active"
+  }
+}
+
+^"tri_modal_complementarity"{
+  ~#note: "Each medium holds what it does with mathematical honesty and hands off cleanly at its seam."
+
+  spw_plane = .{
+    owns = { symbolic_topology, operational_pivots, falsifiable_claims, typed_measures }
+    strength_for_models = `Gives reasoning models an executable, anti-unifiable graph rather than ambiguous prose.`
+    anti = `Never use Spw to describe pixel curves better expressed in SVG or organic patina better rendered in image synthesis.`
+  }[reg=facet]
+
+  svg_plane = .{
+    owns = { exact_coordinates, semantic_paths, non_scaling_strokes, pointer_fields, accessible_labels }
+    strength_for_models = `Gives multimodal models crisp, editable, resolution-independent structural scaffolds and clean =labels[hidden] still plates.`
+    anti = `Never overload inline SVG with heavy raster drop-shadows or fake photographic grain.`
+  }[reg=facet]
+
+  midjourney_plane = .{
+    owns = { tactile_materiality, optical_refraction, edge_weather, reference_pool_jazz, lighting_mood }
+    strength_for_models = `Turns clean structural seeds (--iw, --sref, edge framing) into rich physical studies that feed back into living-material edges and folios.`
+    anti = `Never ask image models to invent legible UI copy, canonical brand geometry, or unverified factual diagrams.`
+  }[reg=facet]
+}[reg=facet]
+
+^"midjourney_v8_discipline"{
+  ~#note: "Evolution beyond @prompt_seeds_2026_09 session intake toward composable multimodal studio loops."
+
+  seed_grammar = ^mj_seed[v8_2]{ subject_operad & material_register & light_posture & { ar, iw, sref } }<plate>
+  edge_not_wallpaper = diffusion_grain(edges & slices) & quiet_field(prose) & hand_scan(center)
+  still_bridge = factshift_canvas(labels_hidden) ~> screenshot_plate ~> mj_seed(iw_1_5) ~> ^study(concept_art)
+  jazz_pool    = reference_pool{ resin, cicada, mycelium, honeycomb, ink_bloom, enamel } ~> !riff(texture_website ~ mutex_buzz)
+  promotion_gate = raw_render ~> one_line_read ~> optimize_avif_webp ~> spw_sidecar ~> public_route
+}[reg=facet]
+
+^"svg_semantic_evolution"{
+  ~#note: "Upgrading @svg_lab documentation for AI-assisted vector synthesis and browser-native interactivity."
+
+  layer_discipline = { backdrop_field; tension_edges; recessed_wells; mineral_tokens; accessible_text }
+  non_scaling_law  = vector_effect(non_scaling_stroke) & crisp_hairlines(1px_to_2px)
+  state_coupling   = css_custom_properties & data_spw_operator ~> zero_framework_mutation
+  dual_export      = svg[labeled](human_reading & a11y) ~ svg[clean_plate](diffusion_seed & print_stencil)
+}[reg=facet]
+
+^"spw_theory_for_frontier_models"{
+  ~#note: "Extending @theory_map_2026_10 as models develop stronger formal reasoning, code execution, and multimodal attention."
+
+  t1_operadic_prompting    = head[mode]{ body }<lens> ~> { pivot(mode, lens), compose(morphism, coupling, duality, crawl) }
+  t2_anti_unification_lgg  = lgg(specimen_a, specimen_b) ~> { invariant_skeleton, slot_variables }
+  t3_inquisitive_probes    = ?["question"]{ ~#expect; !probe{}; $%[metrics] } ~> falsifiable_agent_loop
+  t4_sheaf_attention       = @observer{ local_reading ~> restriction ~> global_gluing } & multi_agent_coherence
+  t5_embodied_physics      = operator_glyph ~> { force_vector, light_tint, thermal_heat, cluster_cohesion }
+}[reg=facet]
+
+^"measures"{
+  %theory_questions_baseline {
+    kind = "objective"
+    source = ".spw/caches/theory-map-2026-10.spw"
+    value = 11
+    unit = "foundational theory wonders"
+  }
+  %material_studies_reviewed {
+    kind = "objective"
+    source = ".spw/caches/material-reference-cohesion-2026-12.spw"
+    value = 24
+    unit = "reviewed December reference studies"
+  }
+  %live_operad_benchmarks {
+    kind = "objective"
+    source = "workers/factshift-center/app/src/ts/spw/prompt-packet.ts"
+    value = 9
+    unit = "parse-verified visual-seed operads"
+  }
+}
+
+#>wonder_trimodal_roundtrip
+?["When a frontier multimodal model receives a tri-modal packet — (1) a parse-verified Spw operad, (2) a clean label-free SVG/canvas still plate, and (3) one promoted living-material reference tile — does the resulting concept art preserve structural topology measurably better than a text-only prompt?"]{
+  #:depth #!multimodal ~#lens(comparison)
+  ~#with: @factshift_direction @material_cohesion @superliminal_theory
+  ~#taste: "Measure structural fidelity (chamber count, corner anchor placement, calm negative space) rather than glossy surface polish."
+  ~#hypothesis: "Pairing symbolic Spw topology with a label-free geometric plate anchors layout while the material tile constrains grain and palette, eliminating generic sci-fi UI hallucinations."
+  ~#expect: "factshift.center now emits both the =labels[hidden] still and the scholarly Spw operad brief in one panel, ready for side-by-side GPT Image and Midjourney V8.2 trials."
+  ~#tension: "Too tight a geometric anchor can stifle surprising compositional discoveries when exploring early mood."
+  !probe{ "Open factshift.center, select ^vessel[folded]<still>, toggle =labels[hidden], capture still, and compare text-only vs tri-modal outputs." }
+  $%[trimodal.topologyFidelity, trimodal.materialCohesion, trimodal.surpriseYield]
+}

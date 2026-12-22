@@ -1,0 +1,127 @@
+# Germs Value, Combinatorial Meme Ecology, and Gaming Structures (2026-12-22)
+#
+# operation: prime | fixity: experimental
+# Elevates component capture germs from passive QA receipts into composable
+# design units, verifiable screenshot memes, and low-stakes gaming structures
+# bridging engineering craft, visual studies, and tabletop world-building.
+
+#>germs_meme_gaming_ecology_2026_12
+#:cache #!germs #!components #!memes #!gaming #!capture #!design
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@germs_assumptions: ~"./component-assumptions-and-germs-2026-11.spw"
+@metamaterials_germs: ~"./metamaterials-charge-germs-2026-12.spw"
+@capture_pipeline: ~"../conventions/component-capture-pipeline.spw"
+@germs_lib: ~"../../scripts/lib/visual-capture-germs.mjs"
+@cards_route: ~"../../cards/index.html"
+@play_route: ~"../../play/index.html"
+@rpg_route: ~"../../play/rpg-wednesday/index.html"
+@conversational_flow: ~"./conversational-flow-2027-practice-2026-12.spw"
+
+operation = "prime"
+fixity = "experimental"
+
+expression = *germ[composable]{ still & metadata & material & operator } ~> { meme(contrast ~ receipt), game(draft; breed; score_free) }<ecology>
+
+^"thesis"{
+  claim #germs-meme-001 {
+    layer = "pragmatic"
+    hypothesis = `When captured component germs carry canonicalized operator tags, owned metamaterials, and a live Spw seed expression, pairs of germs function simultaneously as regression sensors, legible design memes (contrast + provenance), and tabletop/studio game cards without inventing a separate gamification score layer.`
+    expression = *germ[dual_use]{ { qa_sensor, contrast_meme, studio_card } & !refuse[vanity_score] }<craft>
+    *evidence = `2026-12-01 germs review measured 129 ledger germs with 128 lacking owned material, 48 zero-kin orphans, and raw operator aliases (probe/wonder, ref/potential, address/frame) fracturing kinship graphs (@metamaterials_germs).`
+    spec_ref = ~"./germs-meme-gaming-ecology-2026-12.spw"
+    impl_ref = @germs_lib
+    probe_ref = `rg -n 'ownMaterial|operator|kin' scripts/lib/visual-capture-germs.mjs`
+    falsification = `Germ combinations obscure real layout defects, depend on unverified renders, or collapse engineering QA into arbitrary points/badges.`
+    status = "active"
+  }
+}
+
+^"germ_algebra"{
+  ~#note: "Four operations for composing captured germs into design comparisons, memes, and prompts."
+
+  atom     = *germ[id]{ still & { route, viewport, material, operator } & %bounds }<specimen>
+  hybrid   = (*germ[a] & *germ[b]) ~> ^crossbreed{ material(a) & geometry(b) }<study>
+  foil     = (*germ[a] ~ *germ[b]) ~> ^contrast{ same_copy & different_material }<meme>
+  mutation = *germ[before] ~> ![patch]{ one_change } ~> *germ[after]<receipt>
+  deck     = { *germ[hook] }.{ *germ[surface] }.{ *germ[control] }.{ *germ[card] }<trail>
+}[reg=facet]
+
+^"value_upgrades"{
+  ~#note: "Concrete seams that turn the 129-germ ledger from noisy telemetry into high-signal creative fuel."
+
+  v1_canonical_kin = operator_aliases{ probe, object, ref, address } ~> canonical{ wonder, integration, potential, frame } & !cut(zero_kin_orphans)
+  v2_owned_material = root_glass_fallback(128_of_129) ~> explicit_material{ paper, matte, ledger, field, bioplastic, glass }
+  v3_scripts_off_twin = *germ[hydrated] ~ *germ[noscript] ~> %honesty_delta
+  v4_line_scale_floor = capture_floor(40px) ~> inline_tier(20px){ chip, seat_line, sigil }
+  v5_authored_spw_seed = *germ[host] ~> ^extract(data_spw_semantic_expression) ~> ?stage(factshift ~ quest)
+}[reg=facet]
+
+^"meme_grammar"{
+  ~#note: "Why paired germs have high organic meme value: instant visual contrast, zero explanation debt, and verifiable build provenance."
+
+  m1_material_foil = (*germ[paper_2px] ~ *germ[glass_12px]) ~> "same component, two physical worlds"
+  m2_operator_flip = (*germ[wonder_probe] ~ *germ[action_commit]) ~> "one sigil changes the room's posture"
+  m3_honesty_split = (*germ[hydrated] ~ *germ[noscript]) ~> "what survives when scripts leave the table"
+  m4_clip_catch    = (*germ[overflow_31px] ~> !fix ~> *germ[contained]) ~> "receipt meme: the bug that paid rent"
+  m5_pocket_broad  = (*germ[390px] ~ *germ[1280px]) ~> "same grammar under two gravities"
+}[reg=facet]
+
+^"gaming_structures"{
+  ~#note: "Low-stakes, browser-local game loops powered by real site germs — collection means 'this helped me notice', never a leaderboard."
+
+  g1_germ_draft = .{
+    loop = { draw(two_routes); name_shared_tension; pick_one_mutation; mint_proof_card(@cards_route) }
+    reward = ^artifact{ prompt_seed & design_note }
+  }[reg=facet]
+
+  g2_orphan_rescue = .{
+    loop = { pick(zero_kin_germ); find_neighbor_by_material_or_operator; align_spelling; verify_kin_edge }
+    reward = ^graph_health{ fewer_orphans & sharper_atlas }
+  }[reg=facet]
+
+  g3_cadence_hand = .{
+    loop = { hold_3_germs(cycle_13d); combine_into_close_plate; publish_at_13_or_26 }
+    reward = *folio_specimen & dated_receipt
+  }[reg=facet]
+
+  g4_tabletop_prop_bridge = .{
+    loop = { promote(visual_germ) ~> @rpg_route{ prop_card & scarcity_cost & faction_tell } }
+    guardrail = !refuse[blur_qa_and_canon] & keep_rooms_distinct(@conversational_flow)
+  }[reg=facet]
+}[reg=facet]
+
+^"measures"{
+  %ledger_germs {
+    kind = "objective"
+    source = ".spw/caches/metamaterials-charge-germs-2026-12.spw (2026-12-01)"
+    value = 129
+    unit = "germs"
+  }
+  %germs_missing_owned_material {
+    kind = "objective"
+    source = ".spw/caches/metamaterials-charge-germs-2026-12.spw gr_006"
+    value = 128
+    unit = "germs"
+  }
+  %germs_zero_kin {
+    kind = "objective"
+    source = ".spw/caches/metamaterials-charge-germs-2026-12.spw gr_005"
+    value = 48
+    unit = "orphan germs"
+  }
+}
+
+#>wonder_germs_meme_cards
+?["Does pairing two contrasting germs (e.g., paper vs ledger, or hydrated vs scripts-off) into a single screenshot-ready proof card drive more thoughtful design feedback than showing isolated full-page screenshots?"]{
+  #:depth #!pragmatics ~#lens(comparison)
+  ~#with: @germs_assumptions @metamaterials_germs @cards_route
+  ~#taste: "A meme earns its keep when someone laughs, immediately sees the structural distinction, and can test the exact URL themselves."
+  ~#hypothesis: "Side-by-side germ foils lower the vocabulary barrier for non-engineers (artists, editors, table players) to critique spacing, material feel, and operator intent."
+  ~#expect: "Currently germs emit individual stills and JSON metadata; no paired foil template exists yet in /cards/ or component-snapshots.mjs."
+  ~#tension: "Over-curating memes could distract from unglamorous accessibility and overflow repairs."
+  !probe{ "rg -n 'foil|pair|compare' scripts/lib/visual-capture-germs.mjs cards/index.html" }
+  $%[germs.foilEngagement, germs.defectCatchRate, germs.zeroKinReduction]
+}

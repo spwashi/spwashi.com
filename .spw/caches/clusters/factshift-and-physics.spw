@@ -1,0 +1,54 @@
+# FactShift, Spatial Canvas, and Physics Caches
+#
+# operation: align | fixity: tending
+# Semantic cache cluster indexed by .spw/caches/index.spw.
+
+#>spw_caches_factshift_physics
+#:index #!cache #!cluster
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@caches_index: ~"../index.spw"
+@brace_literal_local_law_2026_11: ~"../brace-literal-local-law-2026-11.spw"  # cache: a body folds to its braces as written and opens again, the operator before a brace is its body's law felt only by its own members, a
+@canvas_corpus_design_2026_11: ~"../canvas-corpus-design-2026-11.spw"  # cache: every statement of spw-workbench and spwashi.com (48,407) through the canvas's readers: a summary overflow found and fixed (app c4b0c
+@concept_route_physics_2026_11: ~"../concept-route-physics-2026-11.spw"  # cache: five studio jobs as readings of one held line; a file is a world of lines; the runtime, the quest examples, and the canvas read that
+@factshift_abstract_design_direction_2026_12: ~"../factshift-abstract-design-direction-2026-12.spw"  # prime: scholarly Spw abstract design direction for factshift.center (limestone/obsidian material contract, Spw-native three-phase menus, %cl
+@factshift_aperture_rederivation_2026_11: ~"../factshift-aperture-rederivation-2026-11.spw"  # cache: evaluation of signed frame-brace scrub proposal (6 structural cracks), 6 distributed interaction principles, component re-derivation,
+@factshift_cognitive_substrate_2026_11: ~"../factshift-cognitive-substrate-2026-11.spw"  # cache: factshift.center continuous 5-simplex combinatorics, multi-tier indexing, thermal/trope/dwell gradient manifolds, spatial narrative e
+@factshift_composition_2026_11: ~"../factshift-composition-2026-11.spw"  # cache: a few abstractions sit on those two instruments. The canvas is a conversational frame that links to a blog or a story about the subje
+@factshift_context_inertia_2026_12: ~"../factshift-context-inertia-2026-12.spw"  # cache: a change of context reads when one thing stays in hand, the changed scope shows, and the return restores the place
+@factshift_continuous_combinatorics_2026_11: ~"../factshift-continuous-combinatorics-2026-11.spw"  # cache: continuous 5-simplex combinatorics, radial node value scrubbers, learnable combinatoric physics, nested reference navigation, modal c
+@factshift_control_alignment_2026_11: ~"../factshift-control-alignment-2026-11.spw"  # prime: factshift.center's 26 controls read against the fractal ladder; one grammar every grain answers (the context picks the object, never
+@factshift_controls_creative_agency_2026_12: ~"../factshift-controls-creative-agency-2026-12.spw"  # cache: controls for clarity, invitation and artistic agency; the held strip's truncation and unexplained dash
+@factshift_document_ia_2026_12: ~"../factshift-document-ia-2026-12.spw"  # cache+align: document value/configuration consequences, .spw tree boundary, containment-ordered navigation precedence, consequence-driven fl
+@factshift_ipad_2026_11: ~"../factshift-ipad-2026-11.spw"  # cache: a full-screen iPad is wider than the 40rem phone band and reports a fine pointer, so the stage's touch grammar is surrounded by deskt
+@factshift_line_cursors_2026_12: ~"../factshift-line-cursors-2026-12.spw"  # cache: line ranges, cycling through lines or nodes, and the title and hash, after 45e001a
+@factshift_map_menu_states_2026_12: ~"../factshift-map-menu-states-2026-12.spw"  # cache: the Map menu's hierarchy, motifs and state machine from a screenshot and the app at 10b3725
+@factshift_navigation_and_physics_2026_11: ~"../factshift-navigation-and-physics-2026-11.spw"  # cache: factshift.center as spatial fulcrum of the spw.quest / attention.productions / factshift.center triad — live bcf0da18 & attention-sta
+@factshift_paste_grounding_2026_11: ~"../factshift-paste-grounding-2026-11.spw"  # cache: 29 inputs pasted into the canvas (17 of 18 spw.quest examples read; texture's line needed slot order; prompts and addresses misread a
+@factshift_representation_challenge_2026_12: ~"../factshift-representation-challenge-2026-12.spw"  # cache: Quest examples opened on desktop Chrome at 10b3725 to challenge what the canvas's layout can represent
+@factshift_scrub_tuning_2026_12: ~"../factshift-scrub-tuning-2026-12.spw"  # cache: edge scrubs and the kinds of tuning; each stop says whether lift leans, holds for the visit, or keeps
+@factshift_selection_surface_force_2026_12: ~"../factshift-selection-surface-force-2026-12.spw"  # cache: selection, surfaces, edges and forces as the code draws them; not yet a claim about what a reader perceives
+@factshift_substrate_frames_2026_11: ~"../factshift-substrate-frames-2026-11.spw"  # prime: the monospace line and the canvas are different instruments. A document, a reading, and a snippet are different times. Each face name
+@factshift_theory_of_mind_2026_11: ~"../factshift-theory-of-mind-2026-11.spw"  # cache: what each reader (phone, desk, image model, agent, performer, learner) predicts a hand does; three axes (breadth across, depth by pin
+@factshift_tool_palette_attention_2026_12: ~"../factshift-tool-palette-attention-2026-12.spw"  # cache: hypothesis from source: the tool palette may hide available actions behind the active tool, most without hover
+@factshift_tooling_2026_11: ~"../factshift-tooling-2026-11.spw"  # cache: tooling selection and behavior read against TOOLS.md: two tool systems under one word, grow with six laws, a tap verb that raises ale
+@particle_animism_dimensional_interface_2026_12: ~"../particle-animism-dimensional-interface-2026-12.spw"  # prime: intrinsic particle animism (open radicals, composable membranes, catalysts, +q/-q dipoles, phase regimes) freed from model-tier locks
+@reasoned_physics_2026_11: ~"../reasoned-physics-2026-11.spw"  # cache: a local law says itself as a precipitate, a file arrives on what it is about and says why, a reason has a free size and a kept size,
+@stage_fractal_differentials_2026_11: ~"../stage-fractal-differentials-2026-11.spw"  # cache: the quest stage row as a pattern whose theme is the consequence of its performance, beside factshift.center's fractal (spread to ente
+@superliminal_interactive_theory_2026_12: ~"../superliminal-interactive-theory-2026-12.spw"  # prime: Midjourney derivatives as Spw lexical anchors, optical/containment/rhythm mapping of operators/braces/delimiters for superliminal exp
+
+operation = "align"
+fixity = "tending"
+
+expression = ^cluster[factshift]{ field & vessels & physics & inertia }<canvas>
+
+^"measures"{
+  %cluster_entries {
+    kind = "objective"
+    source = ".spw/caches/clusters/factshift-and-physics.spw"
+    value = 28
+    unit = "caches"
+  }
+}

@@ -1,0 +1,124 @@
+# Workbench Memory Architecture, Syntax Upgrade, and Topographical Probing (2026-12-22)
+#
+# operation: prime | fixity: experimental
+# Reviews spw-workbench's mounted direction (register-bank, topology, agent-surface,
+# upstream recommendations), upgrades syntax examples to scholarly algebra,
+# challenges single-tier register memory, and proposes multi-tier memory
+# architectures and topographical CLI/LSP probing instruments.
+
+#>workbench_memory_topography_2026_12
+#:cache #!workbench #!memory #!topography #!syntax #!probing #!challenge
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!semantics
+
+@scholarly_spw: ~"../language/scholarly-expression-utilization.spw"
+@upstream_recs: ~"../reviews/upstream-workbench-recommendations.spw"
+@syntax_enhancements: ~"./syntax-runtime-theory-enhancements-2026-11.spw"
+@workbench_registers: ~"../_workbench/.spw/registries/register-bank.spw"
+@workbench_topology: ~"../_workbench/.spw/topology.spw"
+@workbench_agent_surface: ~"../_workbench/.spw/agent-surface.spw"
+@factshift_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+
+operation = "prime"
+fixity = "experimental"
+
+expression = ?challenge(workbench){ register_bank ~ sheaf_memory } ~> ^topography{ probe; cluster; measure }<architecture>
+
+^"thesis"{
+  claim #wb-topo-001 {
+    layer = "semantic"
+    hypothesis = `Replacing a flat Vim-style register bank with four composable memory tiers (content-addressed arena, thermal salience manifold, sheaf-scoped perspective frames, and anti-unification neighborhood index) turns spw-workbench from a file linter into a live topographical research instrument.`
+    expression = memory[tiered]{ { arena, manifold, sheaf, neighborhood } & (probe ~> %topography) }<workbench>
+    spec_ref = ~"./workbench-memory-topography-2026-12.spw"
+    impl_ref = @upstream_recs
+    probe_ref = `npm run spw:integrity && rg -n 'storage:|lock_conflict_policy|depth_budget' .spw/_workbench/.spw/`
+    falsification = `Any proposed memory tier breaks deterministic relative-path resolution, leaks private session state across observers, or increases cold walk latency over pruned consumer traversal.`
+    status = "active"
+  }
+}
+
+^"challenges_to_workbench_design"{
+  ~#note: "Constructive architectural challenges anchored directly in mounted .spw/_workbench/.spw/ specs."
+
+  c1_flat_register_bank = .{
+    observed = @workbench_registers
+    tension = `storage: default + 0..9 + a..z mimics a 1D text-editor clipboard; spatial canvases, agent swarms, and multi-day study outgrow 26 single-letter slots.`
+    proposal = $memory[stratified]{ $arena(sha256) & $manifold(half_life_13d) & @sheaf(observer) & %neighborhood(lgg) }
+  }[reg=facet]
+
+  c2_coarse_agent_locks = .{
+    observed = @workbench_agent_surface
+    tension = `lock_conflict_policy pause-both and a static depth_budget of 4 stall parallel sessions editing disjoint frames or folding deep membranes cleanly.`
+    proposal = !lease[path_scoped]{ frame_anchor & optimistic_merge } & %depth[effective]{ open_nesting ~ folded_cards }
+  }[reg=facet]
+
+  c3_prose_fallback_silence = .{
+    observed = @upstream_recs
+    tension = `ok true alongside proseFallback true lets downstream tools mistake a degraded parse for structured geometry, and bare > tokens trigger unexpected CAPSULE_CLOSE degradation.`
+    proposal = ^parse_receipt{ status & { complete, degraded_spans, utf16_ranges } ~> !gate(strict ~ tolerant) }
+  }[reg=facet]
+
+  c4_subroot_vs_semantic_gravity = .{
+    observed = @workbench_topology
+    tension = `Fixed folder subroots (biome, harness, hot, agents) enforce ownership cleanly but hide cross-cutting conceptual clusters spanning conventions, caches, and workers.`
+    proposal = ^topology[dual]{ directory_owner & concept_lattice(slot_hash ~ shared_operator) }
+  }[reg=facet]
+}[reg=facet]
+
+^"varying_memory_affordances"{
+  m1_content_arena = $arena[immutable]{ { sha256, parser_ver, dialect } ~> ^ast_memo & !rebind(relative_paths) }
+  m2_thermal_manifold = $manifold[decay]{ { liminality_0_3, tau_13d, pin, ground } & (heat ~ rest) ~> %salience }
+  m3_sheaf_perspective = @observer[scoped]{ local_section ~> restriction_map ~> global_gluing } & !refuse[silent_clobber]
+  m4_associative_field = %neighborhood[structural]{ anti_unify(a, b) ~> { shared_frame, variable_residue }<kinship> }
+}[reg=facet]
+
+^"upgraded_syntax_examples"{
+  ~#note: "Parse-verified scholarly syntax patterns showing how probes, pipelines, and memory tiers compose cleanly."
+
+  ex1_topographical_probe = ?probe[topography]{ { .spw, workers } ~> ^measure(operator_density & brace_depth) ~> %contour }<audit>
+  ex2_sheaf_reading       = @reader_factshift{ ^vessel[nested]{ well ~ card } } & @reader_quest{ ^vessel[text]{ pivot ~ diff } } ~> ^glue(span_map)<parity>
+  ex3_staged_memory_walk  = { $arena[warm]{ parse_once } }.{ $manifold[salient]{ decay_13d } }.{ %neighborhood[kin]{ lgg_cluster } }<pipeline>
+  ex4_guarded_mutation    = ?(edit_preview) ~> ![apply]{ span_checked & reversible } ~> ^receipt{ before ~ after }<safe>
+}[reg=facet]
+
+^"topographical_probing_tools"{
+  t1_topo_field = `spw topo --from .spw --by operator,depth,citation — emit elevation contours of expression density, coupling hubs, and isolated plateaus`
+  t2_lgg_factor = `spw lgg --cluster .spw/caches/ — compute least-general-generalization templates across sibling files to surface hidden laws and boilerplate`
+  t3_wake_blast = `spw wake <path#anchor> — trace incoming citations, worker mirrors, and test contracts disturbed by mutating one anchor before writing`
+  t4_sheaf_lint = `spw sheaf --check — verify every emitted manifest or cache has >= 1 live interpretant consumer (Object ~> Representamen ~> Interpretant)`
+  t5_memory_inspect = `spw memory --tier arena,manifold,sheaf — inspect cache hits, decaying bindings, and observer-local overlays without mutating disk`
+}[reg=facet]
+
+^"measures"{
+  %consumer_walk_ms {
+    kind = "objective"
+    source = ".spw/reviews/upstream-workbench-recommendations.spw performance_and_traversal"
+    value = 11
+    unit = "ms (pruned consumer walk)"
+  }
+  %site_surfaces_verified {
+    kind = "objective"
+    source = "npm run spw:integrity (2026-12-22)"
+    value = 555
+    unit = "surfaces"
+  }
+  %site_citations_resolved {
+    kind = "objective"
+    source = "npm run spw:integrity (2026-12-22)"
+    value = 9307
+    unit = "resolved path references"
+  }
+}
+
+#>wonder_workbench_sheaf_memory
+?["Does adding sheaf-scoped observer frames (@observer) to spw-runtime eliminate cross-tool register collisions between factshift.center, spw.quest, and CLI probes without complicating single-file authoring?"]{
+  #:depth #!computational ~#lens(comparison)
+  ~#with: @workbench_registers @factshift_direction @upstream_recs
+  ~#taste: "A single author should never feel multi-agent lock ceremony; observer scoping should stay invisible until two lenses inspect the same line."
+  ~#hypothesis: "Defaulting to an implicit single observer while allowing explicit @lens{...} overlays preserves zero-friction authoring and gives multi-agent and cross-host tools deterministic isolation."
+  ~#expect: "register-bank.spw currently declares @ as observe -> ScopeFrame without a gluing/conflict rule between concurrent observers."
+  ~#tension: "Sheaf gluing errors can feel overly academic unless surfaced as plain-language diff cards naming the conflicting slot."
+  !probe{ "rg -n 'observe|ScopeFrame|storage' .spw/_workbench/.spw/registries/register-bank.spw" }
+  $%[memory.zeroCollisionRate, memory.authorFriction, memory.gluingClarity]
+}

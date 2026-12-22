@@ -1,0 +1,136 @@
+# Episodic Commit History and 2027 Trajectory Ledger (2026-12-22)
+#
+# operation: cache | fixity: tending
+# Distills the repository's 2,718-commit episodic arc across 2024–2026 into
+# named developmental phases, objective %measures, durable lessons, and
+# operational guardrails for 2027.
+
+#>episodic_commit_history_2027_2026_12
+#:cache #!history #!episodes #!2027 #!trajectory #!architecture
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@history_conflicts: ~"./history-conflict-strands-2026-09.spw"
+@repo_time: ~"./repo-time-2026-09.spw"
+@conversational_flow: ~"./conversational-flow-2027-practice-2026-12.spw"
+@factshift_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+@daily_kernel: ~"../conventions/daily-kernel.spw"
+@now_route: ~"../../now/index.html"
+
+operation = "cache"
+fixity = "tending"
+
+expression = { .foundation(apr_may) }.{ ^grammar(jun_jul) }.{ ~expansion(aug_sep) }.{ *folios(oct) }.{ &workers(nov) }.{ !synthesis(dec) } ~> ^practice(2027)<trajectory>
+
+^"thesis"{
+  claim #history-2027-001 {
+    layer = "pragmatic"
+    hypothesis = `Across 2,718 commits and 1,927 structured #[episode] records, durable compounding came from small-kernel contracts, automated sense instruments, ejected domain workers, and periodic 13/26 closes — whereas velocity spikes without pruning created CSS bloat, duplicated route boilerplate, and flat index sprawl.`
+    expression = trajectory[2026_to_2027]{ (sense & small_kernel & cadence_13_26) ~> !refuse[monolith_churn] }<readiness>
+    *evidence = `git log census (2026-12-22): 2,718 commits (1,927 with #[episode] blocks); peak churn in 2026-09 (622 commits) and 2026-11 (493 commits); top scopes runtime (193), css (145), plans (132), quest (100), spw (94), copy (85), workers (78), factshift (77).`
+    spec_ref = ~"./episodic-commit-history-2027-2026-12.spw"
+    impl_ref = ~"../../AGENTS.md"
+    probe_ref = `git rev-list --count HEAD && git log --grep='#\\[episode\\]' --oneline | wc -l`
+    falsification = `2027 passes recreate monolithic route clones, drop #[episode] verification receipts, or ship unlayered CSS/JS without sense checks.`
+    status = "active"
+  }
+}
+
+^"episodic_arcs_2024_2026"{
+  e0_seed_2024 = .{
+    span = "2024-01 to 2024-02"
+    commits = 30
+    pattern = .seed{ static_site_origin }
+  }[reg=facet]
+
+  e1_spring_foundation = .{
+    span = "2026-04 to 2026-05"
+    commits = 504
+    anchors = #[`dda999221`, `893876eac`, `e50ab620d`][reg=set]
+    pattern = .ground{ template_heads; curriculum_surface; responsive_shell; engagement_tests }
+  }[reg=facet]
+
+  e2_summer_grammar = .{
+    span = "2026-06 to 2026-07"
+    commits = 207
+    anchors = #[`8626a8ed4`, `e95bd88d6`, `5a676ac0f`][reg=set]
+    pattern = ^grammar{ workbench_mount; canonical_operators; starter_kit; threshold_physics }
+  }[reg=facet]
+
+  e3_late_summer_expansion = .{
+    span = "2026-08 to 2026-09"
+    commits = 961
+    anchors = #[`f59c5c441`, `d6497dee7`, `285860a0a`, `3af3f33cf`][reg=set]
+    pattern = ~expansion{ living_terms; two_cauldrons; packing_laws; push_citation_gates; peak_churn }
+  }[reg=facet]
+
+  e4_autumn_folios_and_rhythm = .{
+    span = "2026-10"
+    commits = 227
+    anchors = #[`8e2f0edb5`, `28fa11c5e`, `d931a6e55`][reg=set]
+    pattern = *folios{ high_res_scans; lid_key_pipeline; 13_26_close_cadence; wonder_lifecycle }
+  }[reg=facet]
+
+  e5_november_ecosystem_hardening = .{
+    span = "2026-11"
+    commits = 493
+    anchors = #[`56590b7e7`, `8a11183b7`, `8cd4d9801`][reg=set]
+    pattern = &workers{ 19_worker_hosts; factshift_canvas; germs_capture; charge_discharge; scholarly_spw }
+  }[reg=facet]
+
+  e6_december_synthesis_and_cut = .{
+    span = "2026-12"
+    commits = 296
+    anchors = #[`6159750e2`, `4cd3763a8`, `eae0be8a1`, `59eb0ec42`, `89154751f`, `2212882ad`][reg=set]
+    pattern = !synthesis{ living_material_jazz; mutex_seed_forge; core_css_cut; hub_trim_650L; operad_cockpit }
+  }[reg=facet]
+}[reg=facet]
+
+^"measures"{
+  %total_commits {
+    kind = "objective"
+    source = "git rev-list --count HEAD (2026-12-22)"
+    value = 2718
+    unit = "commits"
+  }
+  %structured_episodes {
+    kind = "objective"
+    source = "git log --grep='#\\[episode\\]' --oneline | wc -l (2026-12-22)"
+    value = 1927
+    unit = "commits (70.9% episode coverage)"
+  }
+  %monthly_peak_2026_09 {
+    kind = "objective"
+    source = "git log --format=%ad --date=format:%Y-%m (2026-12-22)"
+    value = 622
+    unit = "commits in 2026-09"
+  }
+  %top_scopes_share {
+    kind = "objective"
+    source = "git log scope histogram (runtime 193, css 145, plans 132, quest 100, spw 94, copy 85, workers 78, factshift 77)"
+    value = 904
+    unit = "commits across top 8 scopes"
+  }
+}
+
+^"playbook_for_2027"{
+  keep_1_instrument_first = `Prefer npm run sense -- diff --run and typed %measure receipts over hand-maintained markdown checklists.`
+  keep_2_cadence_closes   = `Use the 13th and 26th closes (@daily_kernel, @now_route) to precipitate open threads into finite public editions.`
+  keep_3_ejected_workers  = `Keep spwashi.com as the small stable kernel while peer workers (factshift.center, spw.quest, texture.website, mutex.buzz) mutate freely over one URL/Spw socket.`
+  keep_4_trim_as_you_grow = `Every expansion pass pairs with a cut pass (CSS spend, dead selectors, duplicated lower-page frames, clustered cache indexes).`
+  retire_1_flat_sprawl    = `Never let an index.spw grow past 250 lines without domain sub-clusters, or clone /settings/ onto editorial routes.`
+  retire_2_unlayered_css  = `Every runtime-injected <style> declares @layer handles; every heavy gallery carries content-visibility containment.`
+}[reg=facet]
+
+#>wonder_2027_episode_compression
+?["Can the 1,927 #[episode] blocks in git history be automatically digested into a quarterly 2027 studio almanac without losing the concrete failure-and-repair scenes that made each commit teach?"]{
+  #:depth #!computational ~#lens(projection)
+  ~#with: @history_conflicts @repo_time @conversational_flow
+  ~#taste: "Keep the honest friction in ~[scene] and the exact commands in *[verify]; omit triumphalist summaries."
+  ~#hypothesis: "Extracting ~[scene] ~> ![change] ~> *[verify] triples grouped by scope and 13/26 cycle gives collaborators and 2027 agents a compact institutional memory in under 150 lines per quarter."
+  ~#expect: "1,927 commits already carry machine-parseable #[episode]{ ~[scene] ![change] *[verify] } blocks, while no quarterly digest generator exists yet."
+  ~#tension: "Automated history digests risk flattening author taste unless a human curates the 3–5 turning points per cycle."
+  !probe{ "git log -n 20 --grep='#\\[episode\\]' --format='%h %ad %s' --date=short" }
+  $%[episodes.parseCoverage, episodes.quarterlyLineBudget, episodes.recurrenceCatch]
+}

@@ -1,0 +1,90 @@
+# Social Interactive Affordances, Editorial Input, and Media Precipitation (2026-12-22)
+#
+# operation: prime | fixity: experimental
+# Maps how components across spwashi.com and its worker hosts support
+# low-friction social interaction, structured editorial input, and clean
+# media precipitation without collapsing into an algorithmic feed.
+
+#>social_editorial_media_precipitation_2026_12
+#:cache #!social #!editorial #!media #!precipitation #!affordances
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@feedback_product: ~"./feedback-product-2026-09.spw"
+@streaming_rooms: ~"./streaming-attention-rooms-2026-11.spw"
+@conversational_flow: ~"./conversational-flow-2027-practice-2026-12.spw"
+@model_refinement: ~"../conventions/model-guided-refinement.spw"
+@cards_route: ~"../../cards/index.html"
+@play_route: ~"../../play/index.html"
+@now_route: ~"../../now/index.html"
+@factshift_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+
+operation = "prime"
+fixity = "experimental"
+
+expression = (visit)[open_turn]{ notice; react; annotate } ~> ^editorial{ inbox ~ proof_card ~ cauldron } ~> *precipitate(folio ~ plate ~ edition)<social>
+
+^"thesis"{
+  claim #social-precip-001 {
+    layer = "pragmatic"
+    hypothesis = `Components foster healthier social exchange when every interactive affordance produces a portable, inspectable artifact (a URL-encoded Spw line, proof card, cauldron mix, or scoped feedback note) that enters a bounded editorial queue before precipitating into public media.`
+    expression = social[local_first]{ { card, url_seed, cauldron, inbox } ~> !curate ~> *edition }<trust>
+    spec_ref = ~"./social-editorial-media-precipitation-2026-12.spw"
+    impl_ref = @feedback_product
+    probe_ref = `rg -n 'data-spw-cauldron|autonomous\.feedback|spw\.quest/pivot|factshift\.center/\?spw=' index.html play/index.html cards/index.html`
+    falsification = `Social controls require accounts/tracking, overwrite author voice directly without review, or trap visitor reactions inside non-exportable DOM state.`
+    status = "active"
+  }
+}
+
+^"component_social_affordances"{
+  ~#note: "Seven existing surfaces where solitary reading opens cleanly into shared exchange."
+
+  s1_proof_cards     = @cards_route{ ask ~ offer ~ decision ~ reference } ~> screenshot_record(local)
+  s2_garden_cauldron = #memory_garden{ hold(term_a) & hold(term_b) ~> !mix(spell) } ~> ^carry(cross_route)
+  s3_media_cauldron  = @play_route{ ingredient & posture ~> !cook(seed) } ~> { card, town_note, prompt_pack }
+  s4_operad_urls     = factshift_center{ spw_query_operad } & spw_quest{ pivot_line } ~> shareable_state(zero_login)
+  s5_jazz_surfaces   = texture_website{ framing_preset & material_slice } & mutex_buzz{ prime_lock_seed } ~> visual_riff
+  s6_open_table_turn = rpg_wednesday{ snack_character_seed & trope_room & pie_turn } ~> guest_play(local_atlas)
+  s7_scoped_inbox    = autonomous_feedback{ host_inbox & subject_tag } ~> bounded_reply(@feedback_product)
+}[reg=facet]
+
+^"editorial_input_channels"{
+  ~#note: "Structured shapes for collaborator, reader, and guest input that preserve voice boundaries."
+
+  ch1_margin_gloss     = ?gloss{ route_anchor & reader_question } ~> !queue(inbox) & !refuse[inline_hijack]
+  ch2_counter_example  = ?counter{ claim_id & failing_case } ~> ^strengthen(probe_ref)
+  ch3_still_critique   = ?critique{ germ_foil & viewport & material_note } ~> ^queue(next_craft_pass)
+  ch4_world_rumor      = ~rumor{ district & character_hook & open_turn } ~> local_canon_candidate
+  ch5_voice_check      = @patron{ passage_read_aloud & cadence_note } ~> !preserve(creator_voice)
+}[reg=facet]
+
+^"media_precipitation_ladder"{
+  ~#note: "How volatile conversation and session output condenses into durable multimodal assets."
+
+  stage_1_signal     = ~signal{ livestream_turn, voice_memo, raw_render, sketch_scan }
+  stage_2_precipitate = ^precipitate{ dated_cache(.spw) & optimized_plate(avif_webp) & sidecar_metadata }
+  stage_3_specimen   = *specimen{ proof_card & folio_panel & svg_study & operad_still }
+  stage_4_edition    = #>edition{ close_13_26(@now_route) & laminated_folio & worker_deploy }
+  pipeline           = { stage_1_signal }.{ stage_2_precipitate }.{ stage_3_specimen }.{ stage_4_edition }
+}[reg=facet]
+
+^"guardrails"{
+  g1_no_surveillance_feed = !refuse[likes_counter & infinite_scroll & implicit_publishing]
+  g2_voice_sovereignty    = creator_voice ~ apparatus_copy & !refuse[auto_rewrite_voice]
+  g3_consent_before_share = browser_local_draft ~> explicit_screenshot_or_submit ~> public_edition
+  g4_room_separation      = { identity_pocket, fictional_table, client_studio } & !refuse[collapse_into_one_persona]
+}[reg=facet]
+
+#>wonder_social_editorial_bridge
+?["Which lightweight editorial input affordance on public routes yields the highest-signal reader contributions without adding form chrome: a single pre-filled autonomous.feedback margin link per hub, or a Proof Card export button that embeds the active route anchor and held cauldron terms?"]{
+  #:depth #!pragmatics ~#lens(comparison)
+  ~#with: @feedback_product @cards_route @streaming_rooms
+  ~#taste: "A reader should feel invited to leave a thoughtful note in ten seconds, never badgered by comment widgets."
+  ~#hypothesis: "Pre-filled host-and-anchor links into autonomous.feedback paired with Proof Card screenshots cover both private text notes and public visual references with zero extra client JS."
+  ~#expect: "Proof Cards (/cards/) and autonomous.feedback both run today, but hubs on index.html and topics/index.html do not yet pass #anchor context directly into feedback links."
+  ~#tension: "Adding feedback links to every section becomes noisy apparatus; placing one calm door per hub preserves editorial poise."
+  !probe{ "rg -n 'autonomous\\.feedback' index.html topics/index.html about/index.html play/index.html" }
+  $%[editorial.noteSignalQuality, editorial.chromeWeight, editorial.cardShareRate]
+}

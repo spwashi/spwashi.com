@@ -1,0 +1,69 @@
+# Components, Germs, Materials, and Chrome Caches
+#
+# operation: align | fixity: tending
+# Semantic cache cluster indexed by .spw/caches/index.spw.
+
+#>spw_caches_components_germs
+#:index #!cache #!cluster
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@caches_index: ~"../index.spw"
+@aesthetic_refactor_2026_11: ~"../aesthetic-refactor-2026-11.spw"  # baseline and 4-track refactor ledger for runtime, CSS, regional composition, copy, and plans (started 2026-11-13)
+@arc_axes_2026_08: ~"../arc-axes-2026-08.spw"  # vertical shells, grounded links, topic kin as one field; settling damps, it adds no fourth animation
+@arrival_and_volatility_2026_11: ~"../arrival-and-volatility-2026-11.spw"  # audit: what moves after first paint and who owns it (header grid, flourish pack pseudo-elements, region-state containment on inline links, d
+@arrival_perceptibility: ~"../arrival-perceptibility-2026-08.spw"
+@astra_design_direction_2026_09: ~"../astra-design-direction-2026-09.spw"
+@card_trajectory_fruit_2026_12: ~"../card-trajectory-fruit-2026-12.spw"  # prime: unified Spw Card altitudes (atom ~> line ~> block), subvocal attentional trajectory prosody, derived supportive/ephemeral/transitiona
+@cauldron_design_theory_2026_11: ~"../cauldron-design-theory-2026-11.spw"  # prime: the cauldron as one Spw line whose slots are its controls (prefix state, [mode] lens, body of held expressions joined by meaning, <pr
+@cauldron_lens_composition_2026_09: ~"../cauldron-lens-composition-2026-09.spw"  # page lens reaches the mix, landed 9cb4bde2; how pocket chrome shares a corner is still open in its plan
+@chrome_ecology_2026_11: ~"../chrome-ecology-2026-11.spw"  # prime: the floating chrome theory read against what runs (one ladder, slots as labels, tiers against time, an ornament rule over the size to
+@component_assumptions_and_germs_2026_11: ~"../component-assumptions-and-germs-2026-11.spw"  # audit: component assumptions read through the germ beside each page, region and component still; subjects are mostly runtime description (me
+@component_ecology_theory_2026_11: ~"../component-ecology-theory-2026-11.spw"  # cache: five extensions to component ecology theory (trophic RETURN pass, allometric scale separation, Gause competitive exclusion and region
+@component_fit_lens_journey_2026_09: ~"../component-fit-lens-journey-2026-09.spw"
+@component_llm_intelligence_2026_08: ~"../component-llm-intelligence-2026-08.spw"
+@component_routing_motif_pe_2026_12: ~"../component-routing-motif-pe-2026-12.spw"  # prime: unified prose-to-component, single ROUTE_REGISTRY on-site routing, and layered motif PE split; sequences P0–P5 across component-regio
+@component_runtime_review_2026_09: ~"../component-runtime-review-2026-09.spw"  # measured component/runtime findings; crr-001 starts with desktop speculation
+@copy_design_refinement_queue_2026_12: ~"../copy-design-refinement-queue-2026-12.spw"  # prime: disjoint copy, heading, signal-ecology, and design refinement queue across 483 clean HTML files
+@css_cascade_stratification_2026_09: ~"../css-cascade-stratification-2026-09.spw"  # layer list as care signal: reach / cure / hand per layer; two cascades (declared vs shipped); reset care ledger; owner .agents/plans/css-cas
+@css_combinatorics: ~"../css-combinatorics.spw"
+@design_constants_and_realities_2026_11: ~"../design-constants-and-realities-2026-11.spw"  # audit: which reality re-binds each design constant (material, light, body, room, motion, reading, role); materials bind paint only, geometry
+@design_direction_2026_11: ~"../design-direction-2026-11.spw"  # cache: the design read from outside the codebase then inside its physics; a standalone specimen surface beside the established one; what eac
+@electrostatic_spend_2026_09: ~"../electrostatic-spend-2026-09.spw"  # what the charge model earns vs where it spends it; es-005 is the two-table finding
+@germs_meme_gaming_ecology_2026_12: ~"../germs-meme-gaming-ecology-2026-12.spw"  # prime: component germ algebra (hybrid, foil, mutation, deck), canonical kin and owned-material upgrades, verifiable screenshot meme grammar,
+@home_renovation_2026_11: ~"../home-renovation-2026-11.spw"  # prime: the home page read top down and bottom up (17 frames, about 14 card families, a rail that names the wrong place, a cassette for retur
+@implicit_attention_arcs: ~"../implicit-attention-arcs.spw"
+@interaction_paint_cost_2026_09: ~"../interaction-paint-cost-2026-09.spw"
+@layout_resonance_ecology_loop: ~"../layout-resonance-ecology-loop-2026-08.spw"
+@living_terms_2026_09: ~"../living-terms-2026-09.spw"  # a living term is living when markup alone honours it (definition title or a home href); runtime deepens; sensor npm run audit:living-terms
+@living_terms_batch_01_2026_09: ~"../living-terms-batch-01-2026-09.spw"  # prime: batch 1 of the living-term voice work; seven decorated concepts with hosts, readings, sparks (drafts, not definitions), wonders and e
+@metamaterials_charge_germs_2026_12: ~"../metamaterials-charge-germs-2026-12.spw"  # cache: seven-commit arc across metamaterial geometry/optics/pocket-chrome, owned bench fixtures, spell:cast discharge/valence/capacitance, s
+@morph_shader_handles: ~"../morph-shader-handles.spw"
+@notice_attention_refinement_2026_09: ~"../notice-attention-refinement-2026-09.spw"  # daily wonder as an attention object: subject · meaning · value · closure · shape · relevance · cadence; landed closure, CTA shapes, one on-t
+@portable_css_2026_09: ~"../portable-css-2026-09.spw"  # seed: one built sheet other origins can link; not style.css, not core, no shell chrome; unbuilt
+@region_ecology_materials: ~"../region-ecology-materials.spw"
+@runtime_library_architecture_2026_11: ~"../runtime-library-architecture-2026-11.spw"  # prime: public/js read by folder (layers audited but unsaid, "runtime" not meaning mounted, one concept in up to four folders, compose.js rea
+@signs_of_life_2026_09: ~"../signs-of-life-2026-09.spw"  # ambient life is all earned, so a cold page runs one animation; sol-005 is the true-signal proposal
+@slot_anatomy_ecology_2026_09: ~"../slot-anatomy-ecology-2026-09.spw"
+@spw_cms_mirrors_cauldron_2026_11: ~"../spw-cms-mirrors-cauldron-2026-11.spw"  # cache: Spw as build-time CMS ecosystem (.spw/cms -> _partials/cms), route-family genres, attention.productions theater endpoint, native peer
+@spw_native_components_2026_11: ~"../spw-native-components-2026-11.spw"  # cache: a component spends the slot reader, the operator table, and the brace tokens that already exist; mono is the instrument; each enhance
+@still_alignment_ladder_2026_09: ~"../still-alignment-ladder-2026-09.spw"  # edge agreement read off the 2026-09-09/10 stills; al-001 is the measured mechanism
+@still_recipe_agency_2026_09: ~"../still-recipe-agency-2026-09.spw"
+@timing_bands_handoff_2026_09: ~"../timing-bands-handoff-2026-09.spw"  # bands landed (patches 4–5); patches 6–7 open: material, cards, wonder, ornament still read raw --duration-* (2026-09-22)
+@touch_control_class_2026_09: ~"../touch-control-class-2026-09.spw"
+@wonder_chrome_retune_2026_09: ~"../wonder-chrome-retune-2026-09.spw"  # the 2026-09-19 retune request as sixteen owned lines; wr-001 is the settings register squeeze, landed
+
+operation = "align"
+fixity = "tending"
+
+expression = ^cluster[components]{ germs & materials & electrostatics & chrome }<ui>
+
+^"measures"{
+  %cluster_entries {
+    kind = "objective"
+    source = ".spw/caches/clusters/components-germs-and-chrome.spw"
+    value = 43
+    unit = "caches"
+  }
+}

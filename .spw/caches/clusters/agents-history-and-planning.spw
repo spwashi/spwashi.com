@@ -1,0 +1,65 @@
+# Agents, Episodic History, and Planning Caches
+#
+# operation: align | fixity: tending
+# Semantic cache cluster indexed by .spw/caches/index.spw.
+
+#>spw_caches_agents_history
+#:index #!cache #!cluster
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@caches_index: ~"../index.spw"
+@agent_markdown_spend_2026_09: ~"../agent-markdown-spend-2026-09.spw"
+@behavior_loops_2026_11: ~"../behavior-loops-2026-11.spw"  # audit: the loops, arcs and cognitive pumps of factshift.center and spw.quest (cue, act, answer, pull back), what leaks (an answer landing ou
+@career_academic_dimensions_2026_12: ~"../career-academic-dimensions-2026-12.spw"  # prime: verified repo artifacts mapped onto four career evidence tracks and five academic/scholarly tracks with zero invented credentials
+@claude_session_precipitate_2026_09: ~"../claude-session-precipitate-2026-09.spw"
+@claude_sitting_harvest_2026_09_10: ~"../claude-sitting-harvest-2026-09-10.spw"  # reply to Grok's precipitate request; ch-001 is the worktree jsonl key gap
+@cognitive_informatics_interaction_2026_11: ~"../cognitive-informatics-interaction-2026-11.spw"  # cache: cognitive surface taxonomy, epistemic vs pragmatic actions (Kirsh & Maglio), Cognitive Dimensions of Notations, hormonal/circuit/nutr
+@cross_product_rederivation_2026_11: ~"../cross-product-rederivation-2026-11.spw"  # cache: two cross products (lore.land and spw.quest against factshift.center) read for the rules that generate them: a join on the line's tex
+@curiosity_physics_wonder_2026_11: ~"../curiosity-physics-wonder-2026-11.spw"  # cache: curiosity as directional gradient across information gaps (.ground -> ~gap -> ~#expect -> ~>hinge -> !act -> *precipitate -> ?wonder)
+@delegation_parcels: ~"../delegation-parcels-2026-08.spw"
+@dreamable_codebases_2026_11: ~"../dreamable-codebases-2026-11.spw"  # cache: what makes a codebase good to sleep on; precipitates, intermediate forms, contexts, supports, the line as a social object
+@episodic_commit_history_2027_2026_12: ~"../episodic-commit-history-2027-2026-12.spw"  # cache: 2,718-commit / 1,927-episode history across 2024-2026 distilled into six arcs, objective %measures, and 2027 operational playbook
+@fable_session_2026_11: ~"../fable-session-2026-11.spw"  # cache: a Fable 5.2 briefing. One channel, one owner cache, one precipitate. Ephemeral design returns the floor to rest and lets the visitor
+@gemini_4_argon_2026_11: ~"../gemini-4-argon-2026-11.spw"  # cache: what the creator asked Claude, extended across misplaced digraph priority (>> beside (() on a frame round-trip, tagged bots on llms.t
+@gemini_neon_high_wedge_2026_11: ~"../gemini-neon-high-wedge-2026-11.spw"  # cache: one question for Gemini 4 Neon high. The open work is staged as bench[open]{arrival, example, copy}, and the reply moves one slot so
+@history_conflict_strands_2026_09: ~"../history-conflict-strands-2026-09.spw"
+@hypermedia_geometry_2026_09: ~"../hypermedia-geometry-2026-09.spw"
+@intent_across_pages_2026_09: ~"../intent-across-pages-2026-09.spw"
+@model_metacognition_and_elemental_tasks_2026_11: ~"../model-metacognition-and-elemental-tasks-2026-11.spw"  # cache: cross-model metacognitive calibration protocol (4 fixed wedges, pre-registered ~#expect, consensus-vs-divergence rule), hydrogen/carb
+@module_effect_arc_options_2026_09: ~"../module-effect-arc-options-2026-09.spw"  # four clocks: cascade, delivery, mount, arc; none selected
+@motion_and_marks_2026_11: ~"../motion-and-marks-2026-11.spw"  # cache: spwashi.com holds still, then jumps; factshift.center answers in beats. Ephemera told in marks with braces as material, the mnemonic
+@multi_agent_sync_strategy_2026_12: ~"../multi-agent-sync-strategy-2026-12.spw"  # prime: cross-lab adapters + Antigravity Gemini tier sync protocol, handoff envelope, and strategic slice routing board
+@next_session_prime_2026_11: ~"../next-session-prime-2026-11.spw"  # prime: before a session implements from plans: what this session landed (texture.website copy, its domain page, footer sites), the order of
+@offer_rhythm_2026_10: ~"../offer-rhythm-2026-10.spw"  # prime: the 13-day rhythm applied to offers; the numbers are the creator's to set
+@precipitate_2026_08_14: ~"../precipitate-2026-08-14.spw"  # probe output lifted into corpus; deltas accrue per run
+@pricing_lattice_2026_09: ~"../pricing-lattice-2026-09.spw"  # cited comps vs live ladder; no checkout from this cache
+@repo_time_2026_09: ~"../repo-time-2026-09.spw"  # time spent per public repo (commits, active days) read as arcs from factshift 2016 to the workbench; public on /projects/; mentoring arcs ha
+@revealed_experience_axes_2026_11: ~"../revealed-experience-axes-2026-11.spw"
+@seven_passes_unreported_2026_11: ~"../seven-passes-unreported-2026-11.spw"  # cache: seven read-only passes asked after the cross-product reading (ecology, plans, language, types, products, routing, copy) and stopped b
+@site_alignment_2026_11: ~"../site-alignment-2026-11.spw"  # cache: components and illustrations read against the runtime; built: a reader-free fractal summary in the kernel used where cauldron chips c
+@spatial_development_pacing_2026_11: ~"../spatial-development-pacing-2026-11.spw"  # cache: spatial mathematical typographical modeling, development theory of mind across emerging language models and advanced browser capabili
+@structure_ecology_2026_08: ~"../structure-ecology-2026-08.spw"
+@swarm_distributed_memory_manifold_2026_11: ~"../swarm-distributed-memory-manifold-2026-11.spw"  # cache: critique of creatively limiting rules (monospace line length tyranny, single-patch bottleneck, compound operator ban), agent swarm co
+@tangibility_contours_2026_10: ~"../tangibility-contours-2026-10.spw"  # prime: a research project between materials science and education; attention contours as one graphic moves from screen to print to laminated
+@test_pass_todos_2026_12: ~"../test-pass-todos-2026-12.spw"  # cache: what the December test pass left open, each with where a test holds it and its next patch: owed stances, owed routes, thirteen held m
+@thinking_dreaming_runtime: ~"../thinking-dreaming-runtime.spw"
+@tooling_output_2026_11: ~"../tooling-output-2026-11.spw"  # cache: the paste line is the noisy-crash token. The door, the audit laws, and the receipt are the gestalt. Lean, Bend, Go, and Rust stay pot
+@tree_reading_2026_11: ~"../tree-reading-2026-11.spw"  # cache: after the working tree was committed. The menu is notes only, the workbench pin is be2df2ff, and the Fable briefing and plugin prime
+@ui_review_sitting_2026_10: ~"../ui-review-sitting-2026-10.spw"  # prime: every look the spwashi.com UI plans wait on, grouped by where the reader stands; what lands without a look; the files two plans claim
+@wander_spells_2026_09: ~"../wander-spells-2026-09.spw"  # QA by walking spells: seed = slug, route, hold, cast, notice, upkeep; six on the spellcraft bench #wander-spells; spell-term definitions han
+
+operation = "align"
+fixity = "tending"
+
+expression = ^cluster[history]{ agents & episodes & telemetry & cadence }<2027>
+
+^"measures"{
+  %cluster_entries {
+    kind = "objective"
+    source = ".spw/caches/clusters/agents-history-and-planning.spw"
+    value = 39
+    unit = "caches"
+  }
+}
